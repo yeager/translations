@@ -53766,5 +53766,187 @@
       "other": "``sql``, och ``reverse_sql`` om det tillhandahålls, bör vara strängar av SQL som ska köras på databasen. På de flesta databasbackends (alla utom PostgreSQL) kommer Django att dela upp SQL i enskilda uttalanden innan de körs."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a94c93dca641147981429c9b76e63c63",
+    "source": {
+      "other": "The ``reverse_sql`` queries are executed when the migration is unapplied. They should undo what is done by the ``sql`` queries. For example, to undo the above insertion with a deletion::"
+    },
+    "target": {
+      "other": "Frågorna i ``reverse_sql`` körs när migreringen återställs. De ska göra motsatsen till frågorna i ``sql``. För att exempelvis ångra infogningen ovan med en borttagning::"
+    },
+    "previous_target": {
+      "other": "Frågorna ``reverse_sql`` körs när migreringen inte tillämpas. De bör ångra det som gjorts av ``sql``-frågorna. Till exempel:, för att ångra ovanstående infogning med en borttagning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1f8f003a262b61d41a67444a6ef4b6a8",
+    "source": {
+      "other": "The ``state_operations`` argument allows you to supply operations that are equivalent to the SQL in terms of project state. For example, if you are manually creating a column, you should pass in a list containing an ``AddField`` operation here so that the autodetector still has an up-to-date state of the model. If you don't, when you next run ``makemigrations``, it won't see any operation that adds that field and so will try to run it again. For example::"
+    },
+    "target": {
+      "other": "Med argumentet ``state_operations`` kan du ange operationer som motsvarar SQL-koden för projektets tillstånd. Om du exempelvis skapar en kolumn manuellt bör du ange en lista med en ``AddField``-operation här, så att automatiken fortfarande har ett aktuellt tillstånd för modellen. Annars ser den ingen operation som lägger till fältet nästa gång du kör ``makemigrations`` och försöker därför köra den igen. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Med argumentet ``state_operations`` kan du ange operationer som är likvärdiga med SQL när det gäller projektstatus. Om du till exempel skapar en kolumn manuellt bör du skicka in en lista som innehåller en ``AddField`` operation här så att autodetektorn fortfarande har ett uppdaterat tillstånd för modellen. Om du inte gör det, när du nästa gång kör ``makemigrations``, kommer den inte att se någon operation som lägger till det fältet och kommer därför att försöka köra den igen. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1bcf3bff91a378ee1a3a5a1c93c2e7c8",
+    "source": {
+      "other": "The optional ``hints`` argument will be passed as ``**hints`` to the :meth:`allow_migrate` method of database routers to assist them in making routing decisions. See :ref:`topics-db-multi-db-hints` for more details on database hints."
+    },
+    "target": {
+      "other": "Det valfria argumentet ``hints`` skickas som ``**hints`` till metoden :meth:`allow_migrate` i databasroutrar för att hjälpa dem att fatta routningsbeslut. Se :ref:`topics-db-multi-db-hints` för mer information om databastips."
+    },
+    "previous_target": {
+      "other": "Det valfria argumentet ``hints`` kommer att skickas som ``**hints`` till metoden :meth:`allow_migrate`` i databasroutrar för att hjälpa dem att fatta beslut om routning. Se :ref:`topics-db-multi-db-hints` för mer information om databastips."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e1488483c23aa2c6311f7fd2f0a65a1c",
+    "source": {
+      "other": "The optional ``elidable`` argument determines whether or not the operation will be removed (elided) when :ref:`squashing migrations <migration-squashing>`."
+    },
+    "target": {
+      "other": "Det valfria argumentet ``elidable`` avgör om operationen ska tas bort när migreringar slås samman, se :ref:`squashing migrations <migration-squashing>`."
+    },
+    "previous_target": {
+      "other": "Det valfria argumentet ``elidable`` avgör om åtgärden ska tas bort (elided) när :ref:`squashing migrations <migration-squashing>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a317b4e4eecc3843362e63e43db95962",
+    "source": {
+      "other": "Runs custom Python code in a historical context. ``code`` (and ``reverse_code`` if supplied) should be callable objects that accept two arguments; the first is an instance of ``django.apps.registry.Apps`` containing historical models that match the operation's place in the project history, and the second is an instance of :class:`SchemaEditor <django.db.backends.base.schema.BaseDatabaseSchemaEditor>`."
+    },
+    "target": {
+      "other": "Kör anpassad Python-kod i ett historiskt sammanhang. ``code`` (och ``reverse_code`` om det anges) ska vara anropsbara objekt som tar två argument. Det första är en instans av ``django.apps.registry.Apps`` med historiska modeller som motsvarar operationens plats i projekthistoriken och det andra är en instans av :class:`SchemaEditor <django.db.backends.base.schema.BaseDatabaseSchemaEditor>`."
+    },
+    "previous_target": {
+      "other": "Kör anpassad Python-kod i ett historiskt sammanhang. ``code`` (och ``reverse_code`` om det tillhandahålls) ska vara anropsbara objekt som accepterar två argument; det första är en instans av ``django.apps.registry.Apps`` som innehåller historiska modeller som matchar operationens plats i projekthistoriken, och det andra är en instans av :class:`SchemaEditor <django.db.backends.base.schema.BaseDatabaseSchemaEditor>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0379cbb9eaa970ecd432f83e8898c908",
+    "source": {
+      "other": "The ``reverse_code`` argument is called when unapplying migrations. This callable should undo what is done in the ``code`` callable so that the migration is reversible. If ``reverse_code`` is ``None`` (the default), the ``RunPython`` operation is irreversible."
+    },
+    "target": {
+      "other": "Argumentet ``reverse_code`` anropas när migreringar återställs. Funktionen ska ångra det som gjorts av ``code`` så att migreringen blir reversibel. Om ``reverse_code`` är ``None`` (standard) är ``RunPython``-operationen irreversibel."
+    },
+    "previous_target": {
+      "other": "Argumentet ``reverse_code`` anropas vid avapplicering av migreringar. Denna anropbara bör ångra vad som gjorts i den anropbara ``code`` så att migreringen är reversibel. Om ``reverse_code`` är ``None`` (standard), är ``RunPython``-operationen irreversibel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6578356d4023c3a609f11c23a5557160",
+    "source": {
+      "other": "The optional ``hints`` argument will be passed as ``**hints`` to the :meth:`allow_migrate` method of database routers to assist them in making a routing decision. See :ref:`topics-db-multi-db-hints` for more details on database hints."
+    },
+    "target": {
+      "other": "Det valfria argumentet ``hints`` skickas som ``**hints`` till metoden :meth:`allow_migrate` i databasroutrar för att hjälpa dem att fatta routningsbeslut. Se :ref:`topics-db-multi-db-hints` för mer information om databastips."
+    },
+    "previous_target": {
+      "other": "Det valfria argumentet ``hints`` kommer att skickas som ``**hints`` till metoden :meth:`allow_migrate`` i databasroutrar för att hjälpa dem att fatta ett routningsbeslut. Se :ref:`topics-db-multi-db-hints` för mer information om databastips."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:716831061ec70fa2a72b3f0cf2244c0f",
+    "source": {
+      "other": "Much like :class:`RunSQL`, ensure that if you change schema inside here you're either doing it outside the scope of the Django model system (e.g. triggers) or that you use :class:`SeparateDatabaseAndState` to add in operations that will reflect your changes to the model state - otherwise, the versioned ORM and the autodetector will stop working correctly."
+    },
+    "target": {
+      "other": "Precis som med :class:`RunSQL` måste schemaändringar här antingen göras utanför Djangos modellsystem (t.ex. utlösare) eller motsvaras av operationer i :class:`SeparateDatabaseAndState` som återspeglar ändringarna i modellens tillstånd. Annars slutar den versionerade ORM:en och automatiken att fungera korrekt."
+    },
+    "previous_target": {
+      "other": "Precis som :class:`RunSQL`, se till att om du ändrar schema här inne gör du det antingen utanför omfattningen av Djangos modellsystem (t.ex. triggers) eller att du använder :class:`SeparateDatabaseAndState` för att lägga till operationer som återspeglar dina ändringar i modelltillståndet - annars kommer den versionerade ORM och autodetektorn att sluta fungera korrekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb3d8ee2ef294b2b0006eef0df162ced",
+    "source": {
+      "other": "By default, ``RunPython`` will run its contents inside a transaction on databases that do not support DDL transactions (for example, MySQL and Oracle). This should be safe, but may cause a crash if you attempt to use the ``schema_editor`` provided on these backends; in this case, pass ``atomic=False`` to the ``RunPython`` operation."
+    },
+    "target": {
+      "other": "Som standard kör ``RunPython`` sitt innehåll i en transaktion i databaser som inte stöder DDL-transaktioner (till exempel MySQL och Oracle). Det bör vara säkert, men kan orsaka en krasch om du försöker använda den ``schema_editor`` som tillhandahålls i dessa bakändar. Ange då ``atomic=False`` för ``RunPython``-operationen."
+    },
+    "previous_target": {
+      "other": "Som standard kommer ``RunPython`` att köra sitt innehåll inuti en transaktion på databaser som inte stöder DDL-transaktioner (till exempel MySQL och Oracle). Detta bör vara säkert, men kan orsaka en krasch om du försöker använda ``schema_editor`` som tillhandahålls på dessa backends; i detta fall, skicka ``atomic=False`` till ``RunPython``-operationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fa3cd9c91cf00ee2e1472e6078f2933a",
+    "source": {
+      "other": "On databases that do support DDL transactions (SQLite and PostgreSQL), ``RunPython`` operations do not have any transactions automatically added besides the transactions created for each migration. Thus, on PostgreSQL, for example, you should avoid combining schema changes and ``RunPython`` operations in the same migration or you may hit errors like ``OperationalError: cannot ALTER TABLE \"mytable\" because it has pending trigger events``."
+    },
+    "target": {
+      "other": "I databaser som stöder DDL-transaktioner (SQLite och PostgreSQL) läggs inga transaktioner automatiskt till för ``RunPython`` utöver dem som skapas för varje migrering. I PostgreSQL bör du därför exempelvis undvika att kombinera schemaändringar och ``RunPython`` i samma migrering, eftersom det kan ge fel som ``OperationalError: cannot ALTER TABLE \"mytable\" because it has pending trigger events``."
+    },
+    "previous_target": {
+      "other": "På databaser som stöder DDL-transaktioner (SQLite och PostgreSQL) har ``RunPython`` -operationer inga transaktioner som automatiskt läggs till förutom de transaktioner som skapas för varje migrering. Således, till exempel på PostgreSQL, bör du undvika att kombinera schemaändringar och ``RunPython``-operationer i samma migrering, annars kan du träffa fel som ``OperationalError: cannot ALTER TABLE \"mytable\" because it has pending trigger events``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d15e3e8b1f2841fb7606e8dcaffdb27c",
+    "source": {
+      "other": "``RunPython`` does not magically alter the connection of the models for you; any model methods you call will go to the default database unless you give them the current database alias (available from ``schema_editor.connection.alias``, where ``schema_editor`` is the second argument to your function)."
+    },
+    "target": {
+      "other": "``RunPython`` ändrar inte automatiskt modellernas anslutning. Alla modellmetoder du anropar använder standarddatabasen om du inte anger det aktuella databasaliaset (som finns i ``schema_editor.connection.alias``, där ``schema_editor`` är funktionens andra argument)."
+    },
+    "previous_target": {
+      "other": "``RunPython`` ändrar inte magiskt anslutningen av modellerna åt dig; alla modellmetoder du anropar kommer att gå till standarddatabasen om du inte ger dem det aktuella databasaliaset (tillgängligt från ``schema_editor.connection.alias``, där ``schema_editor`` är det andra argumentet till din funktion)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eaec2029a21b0221e2315b61aff9ef83",
+    "source": {
+      "other": "``SeparateDatabaseAndState``"
+    },
+    "target": {
+      "other": "``SeparateDatabaseAndState``"
+    },
+    "previous_target": {
+      "other": "``SepareraDatabasOchStatus``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c23ebb445e5dbcd71e213bd82f8278a6",
+    "source": {
+      "other": "A highly specialized operation that lets you mix and match the database (schema-changing) and state (autodetector-powering) aspects of operations."
+    },
+    "target": {
+      "other": "En mycket specialiserad operation som låter dig kombinera operationernas databasdelar (schemaändringar) och tillståndsdelar (som används av automatiken)."
+    },
+    "previous_target": {
+      "other": "En mycket specialiserad operation som gör det möjligt att kombinera databasaspekter (schemaändring) och statliga aspekter (autodetektorkraft) av operationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07b99eb55625f43e87812a811913fa27",
+    "source": {
+      "other": "It accepts two lists of operations. When asked to apply state, it will use the ``state_operations`` list (this is a generalized version of :class:`RunSQL`'s ``state_operations`` argument). When asked to apply changes to the database, it will use the ``database_operations`` list."
+    },
+    "target": {
+      "other": "Den tar två listor med operationer. När den ska tillämpa ett tillstånd använder den listan ``state_operations`` (en generalisering av argumentet ``state_operations`` i :class:`RunSQL`). När den ska tillämpa ändringar i databasen använder den listan ``database_operations``."
+    },
+    "previous_target": {
+      "other": "Den accepterar två listor med operationer. När du blir ombedd att tillämpa tillstånd kommer den att använda listan `` state_operations`` (detta är en generaliserad version av :class:`RunSQL`'s `` state_operations`` argument). När den ombeds att tillämpa ändringar i databasen kommer den att använda listan ``database_operations``."
+    },
+    "readback_verified": true
   }
 ]
