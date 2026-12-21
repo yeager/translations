@@ -92584,5 +92584,187 @@
       "other": "För att öka flexibiliteten i felloggningen för begäranden anropas nu loggern ``'django.request'`` oavsett värdet på :setting:`DEBUG`, och standardinställningsfilen för nya projekt innehåller nu ett separat filter kopplat till :class:`django.utils.log.AdminEmailHandler` för att förhindra e-postmeddelanden om administratörsfel i ``DEBUG``-läge::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1253a363c95c0b2a2e069a1091e1b87f",
+    "source": {
+      "other": "Django 1.4.10 fixes a Python-compatibility bug in the 1.4 series."
+    },
+    "target": {
+      "other": "Django 1.4.10 rättar ett kompatibilitetsfel med Python i 1.4-serien."
+    },
+    "previous_target": {
+      "other": "Django 1.4.10 åtgärdar en Python-kompatibilitetsbugg i 1.4-serien."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:82ff951f0dbbba8057ec6ae4a8091bdf",
+    "source": {
+      "other": "Django 1.4.9 inadvertently introduced issues with Python 2.5 compatibility. Django 1.4.10 restores Python 2.5 compatibility. This was issue #21362 in Django's Trac."
+    },
+    "target": {
+      "other": "Django 1.4.9 orsakade oavsiktligt kompatibilitetsproblem med Python 2.5. Django 1.4.10 återställer kompatibiliteten. Problemet hade nummer 21362 i Djangos Trac."
+    },
+    "previous_target": {
+      "other": "Django 1.4.9 introducerade oavsiktligt problem med Python 2.5-kompatibilitet. Django 1.4.10 återställer Python 2.5-kompatibilitet. Detta var problem #21362 i Djangos Trac."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:478dfc23349ef44bb96c79e41f73487f",
+    "source": {
+      "other": "Django 1.4.11 fixes three security issues in 1.4.10. Additionally, Django's vendored version of six, ``django.utils.six``, has been upgraded to the latest release (1.6.1)."
+    },
+    "target": {
+      "other": "Django 1.4.11 rättar tre säkerhetsproblem i 1.4.10. Dessutom har Djangos medföljande version av six, ``django.utils.six``, uppgraderats till den senaste versionen (1.6.1)."
+    },
+    "previous_target": {
+      "other": "Django 1.4.11 åtgärdar tre säkerhetsproblem i 1.4.10. Dessutom har Djangos vendored version av six, ``django.utils.six``, uppgraderats till den senaste versionen (1.6.1)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b42d1b941059c0a5d3503e7371fab87e",
+    "source": {
+      "other": "Unexpected code execution using ``reverse()``"
+    },
+    "target": {
+      "other": "Oväntad kodkörning med ``reverse()``"
+    },
+    "previous_target": {
+      "other": "Oväntad exekvering av kod med ``reverse()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:37ca45d3ec2d0bad1f8174ed199f5c77",
+    "source": {
+      "other": "Django's URL handling is based on a mapping of regex patterns (representing the URLs) to callable views, and Django's own processing consists of matching a requested URL against those patterns to determine the appropriate view to invoke."
+    },
+    "target": {
+      "other": "Djangos URL-hantering bygger på en mappning av reguljära uttryck som representerar URL:er till anropbara vyer. Django matchar en begärd URL mot mönstren för att avgöra vilken vy som ska anropas."
+    },
+    "previous_target": {
+      "other": "Djangos URL-hantering baseras på en mappning av regex-mönster (som representerar URL:erna) till anropsbara vyer, och Djangos egen bearbetning består av att matcha en begärd URL mot dessa mönster för att avgöra vilken vy som är lämplig att anropa."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:46f84f0078f11b2dc7571dfc45768232",
+    "source": {
+      "other": "Thus it is possible for an attacker to cause unexpected code execution, given the following conditions:"
+    },
+    "target": {
+      "other": "En angripare kan därför orsaka oväntad kodkörning under följande förutsättningar:"
+    },
+    "previous_target": {
+      "other": "Det är därför möjligt för en angripare att orsaka oväntad exekvering av kod under följande förutsättningar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:96744790bdbaff092f1a9908bec77398",
+    "source": {
+      "other": "One or more modules are known to an attacker to exist on the server's Python import path, which perform code execution with side effects on importing."
+    },
+    "target": {
+      "other": "Angriparen känner till en eller flera moduler på serverns importsökväg för Python som kör kod med sidoeffekter vid import."
+    },
+    "previous_target": {
+      "other": "En eller flera moduler är kända av en angripare för att finnas på serverns Python-importväg, som utför kodkörning med sidoeffekter vid import."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:37167c013bd048224f187f5da85ade80",
+    "source": {
+      "other": "To remedy this, ``reverse()`` will now only accept and import dotted paths based on the view-containing modules listed in the project's :doc:`URL pattern configuration </topics/http/urls>`, so as to ensure that only modules the developer intended to be imported in this fashion can or will be imported."
+    },
+    "target": {
+      "other": "För att rätta detta accepterar och importerar ``reverse()`` nu bara punktseparerade sökvägar baserade på de moduler med vyer som anges i projektets :doc:`konfiguration av URL-mönster </topics/http/urls>`. Därmed kan endast moduler som utvecklaren avsett att importera på detta sätt importeras."
+    },
+    "previous_target": {
+      "other": "För att åtgärda detta kommer ``reverse()`` nu endast att acceptera och importera prickade sökvägar baserade på de moduler som innehåller vyer och som listas i projektets :doc:`URL pattern configuration </topics/http/urls>`, för att säkerställa att endast moduler som utvecklaren avsett att importeras på detta sätt kan eller kommer att importeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ccf6642b8ad1d4742183c5a3dac5df1",
+    "source": {
+      "other": "Django includes both a :doc:`caching framework </topics/cache>` and a system for :doc:`preventing cross-site request forgery (CSRF) attacks </ref/csrf/>`. The CSRF-protection system is based on a random nonce sent to the client in a cookie which must be sent by the client on future requests and, in forms, a hidden value which must be submitted back with the form."
+    },
+    "target": {
+      "other": "Django har både ett :doc:`cacheramverk </topics/cache>` och ett system för att :doc:`förhindra förfalskade begäranden mellan webbplatser (CSRF) </ref/csrf/>`. CSRF-skyddet bygger på ett slumpmässigt engångsvärde som skickas till klienten i en kaka. Klienten måste skicka tillbaka kakan vid kommande begäranden och ett dolt värde med varje formulär."
+    },
+    "previous_target": {
+      "other": "Django innehåller både ett :doc:`caching-ramverk </topics/cache>` och ett system för att :doc:`förhindra CSRF-attacker (cross-site request forgery) </ref/csrf/>`. CSRF-skyddssystemet är baserat på en slumpmässig nonce som skickas till klienten i en cookie som måste skickas av klienten vid framtida förfrågningar och, i formulär, ett dolt värde som måste skickas tillbaka med formuläret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:60effb9a92574ed7235d00bf7e72a27b",
+    "source": {
+      "other": "When the first anonymous request to a given page is by a client which did not have a CSRF cookie, the cache framework will also cache the CSRF cookie and serve the same nonce to other anonymous clients who do not have a CSRF cookie. This can allow an attacker to obtain a valid CSRF cookie value and perform attacks which bypass the check for the cookie."
+    },
+    "target": {
+      "other": "När den första anonyma begäran till en viss sida kommer från en klient utan CSRF-kaka cachar ramverket även kakan och skickar samma engångsvärde till andra anonyma klienter utan CSRF-kaka. Det kan låta en angripare få ett giltigt värde och utföra attacker som kringgår kontrollen av kakan."
+    },
+    "previous_target": {
+      "other": "När den första anonyma begäran till en viss sida görs av en klient som inte har en CSRF-cookie, kommer cache-ramverket även att cachelagra CSRF-cookien och servera samma nonce till andra anonyma klienter som inte har en CSRF-cookie. Detta kan göra det möjligt för en angripare att få ett giltigt CSRF-cookievärde och utföra attacker som kringgår kontrollen av cookien."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a935d849751e6e215891c115de81446c",
+    "source": {
+      "other": "To remedy this, the caching framework will no longer cache such responses. The heuristic for this will be:"
+    },
+    "target": {
+      "other": "För att rätta detta kommer cacheramverket inte längre att cacha sådana svar. Följande regel används:"
+    },
+    "previous_target": {
+      "other": "För att åtgärda detta kommer cachningsramverket inte längre att cacha sådana svar. Heuristiken för detta kommer att vara:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:880f81440d402c88efbbda5a55ffad59",
+    "source": {
+      "other": "MySQL typecasting"
+    },
+    "target": {
+      "other": "Typkonvertering i MySQL"
+    },
+    "previous_target": {
+      "other": "MySQL typberäkning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:873d1bae8c52e16926586cb5c62709e3",
+    "source": {
+      "other": "These three fields have been updated to convert their arguments to the correct types before querying."
+    },
+    "target": {
+      "other": "Dessa tre fält har uppdaterats så att deras argument konverteras till rätt typer innan frågan ställs."
+    },
+    "previous_target": {
+      "other": "Dessa tre fält har uppdaterats för att konvertera sina argument till rätt typ före förfrågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f3d4dbb1b6cab7624249f4f53142f08d",
+    "source": {
+      "other": "Additionally, developers of custom model fields are now warned via documentation to ensure their custom field classes will perform appropriate type conversions, and users of the :meth:`raw() <django.db.models.query.QuerySet.raw>` and :meth:`extra() <django.db.models.query.QuerySet.extra>` query methods -- which allow the developer to supply raw SQL or SQL fragments -- will be advised to ensure they perform appropriate manual type conversions prior to executing queries."
+    },
+    "target": {
+      "other": "Dokumentationen uppmanar nu också utvecklare av egna modellfält att se till att fältklasserna utför lämpliga typkonverteringar. Användare av frågemetoderna :meth:`raw() <django.db.models.query.QuerySet.raw>` och :meth:`extra() <django.db.models.query.QuerySet.extra>`, som låter utvecklare ange rå SQL eller SQL-fragment, uppmanas att göra lämpliga manuella typkonverteringar innan frågorna körs."
+    },
+    "previous_target": {
+      "other": "Dessutom varnas nu utvecklare av anpassade modellfält via dokumentation för att säkerställa att deras anpassade fältklasser kommer att utföra lämpliga typkonverteringar, och användare av frågemetoderna :meth:`raw() <django.db.models.query.QuerySet.raw>` och :meth:`extra() <django.db.models.query.QuerySet.extra>` - som gör det möjligt för utvecklaren att tillhandahålla rå SQL eller SQL-fragment - rekommenderas att säkerställa att de utför lämpliga manuella typkonverteringar innan de kör frågor."
+    },
+    "readback_verified": true
   }
 ]
