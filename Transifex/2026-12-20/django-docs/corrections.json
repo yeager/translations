@@ -85330,5 +85330,200 @@
       "other": "Tillåt att egenskaperna ``User.is_authenticated`` och ``User.is_anonymous`` testas för medlemskap i ``set`` (:ticket:`27309`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ff214e19862370f7e4f467de7825c06",
+    "source": {
+      "other": "Fixed a performance regression when running ``migrate`` in projects with ``RenameModel`` operations (:ticket:`27279`)."
+    },
+    "target": {
+      "other": "Rättade en prestandaförsämring när ``migrate`` kördes i projekt med ``RenameModel``-operationer (:ticket:`27279`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en prestandaförlust när ``migrate`` kördes i projekt med ``RenameModel`` operationer (:ticket:`27279`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:08deb552283ab323dbfa286eeb6b2bce",
+    "source": {
+      "other": "Added ``model_name`` to the ``allow_migrate()`` calls in ``makemigrations`` (:ticket:`27200`)."
+    },
+    "target": {
+      "other": "Lade till ``model_name`` i anropen till ``allow_migrate()`` i ``makemigrations`` (:ticket:`27200`)."
+    },
+    "previous_target": {
+      "other": "Lade till ``model_name`` till ``allow_migrate()``-anropen i ``makemigrations`` (:ticket:`27200`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3025a505821de479125722f0dec50ef7",
+    "source": {
+      "other": "Made the ``JavaScriptCatalog`` view respect the ``packages`` argument; previously it was ignored (:ticket:`27374`)."
+    },
+    "target": {
+      "other": "Lät vyn ``JavaScriptCatalog`` ta hänsyn till argumentet ``packages``, som tidigare ignorerades (:ticket:`27374`)."
+    },
+    "previous_target": {
+      "other": "``JavaScriptCatalog`` vyn respekterar ``packages`` argumentet; tidigare ignorerades det (:ticket:`27374`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:acab1ca881119710904cd705b835e4ae",
+    "source": {
+      "other": "Fixed ``QuerySet.bulk_create()`` on PostgreSQL when the number of objects is a multiple plus one of ``batch_size`` (:ticket:`27385`)."
+    },
+    "target": {
+      "other": "Rättade ``QuerySet.bulk_create()`` på PostgreSQL när antalet objekt är en multipel av ``batch_size`` plus ett (:ticket:`27385`)."
+    },
+    "previous_target": {
+      "other": "Fixad ``QuerySet.bulk_create() `` på PostgreSQL när antalet objekt är en multipel plus en av ``batch_size`` (:ticket:`27385`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:958d16afa0f6747aaee74d47a8ba361b",
+    "source": {
+      "other": "Prevented ``i18n_patterns()`` from using too much of the URL as the language to fix a use case for ``prefix_default_language=False`` (:ticket:`27063`)."
+    },
+    "target": {
+      "other": "Hindrade ``i18n_patterns()`` från att tolka en för stor del av URL:en som språkkod för att rätta ett fall med ``prefix_default_language=False`` (:ticket:`27063`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade ``i18n_patterns()`` från att använda för mycket av URL:en som språk för att åtgärda ett användningsfall för ``prefix_default_language=False`` (:ticket:`27063``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:24348b1148276dfd36097270426ae90e",
+    "source": {
+      "other": "Replaced a possibly incorrect redirect from ``SessionMiddleware`` when a session is destroyed in a concurrent request with a ``SuspiciousOperation`` to indicate that the request can't be completed (:ticket:`27363`)."
+    },
+    "target": {
+      "other": "Ersatte en eventuellt felaktig omdirigering från ``SessionMiddleware`` när en session avslutas i en samtidig begäran med ``SuspiciousOperation``, som anger att begäran inte kan slutföras (:ticket:`27363`)."
+    },
+    "previous_target": {
+      "other": "Ersatte en eventuellt felaktig omdirigering från ``SessionMiddleware`` när en session förstörs i en samtidig begäran med en ``SuspiciousOperation`` för att indikera att begäran inte kan slutföras (:ticket:`27363``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9ca8d38474ae8ff39b46ffb984f5289f",
+    "source": {
+      "other": "Django 1.10.4 fixes several bugs in 1.10.3."
+    },
+    "target": {
+      "other": "Django 1.10.4 rättar flera fel i 1.10.3."
+    },
+    "previous_target": {
+      "other": "Django 1.10.4 åtgärdar flera buggar i 1.10.3."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:668d7c2a1e68c0f65734949fcb64a311",
+    "source": {
+      "other": "Fixed incorrect ``app_label`` / ``model_name`` arguments for ``allow_migrate()`` in ``makemigrations`` migration consistency checks (:ticket:`27461`)."
+    },
+    "target": {
+      "other": "Rättade felaktiga argument för ``app_label`` och ``model_name`` vid anrop till ``allow_migrate()`` i ``makemigrations`` kontroller av migreringskonsistens (:ticket:`27461`)."
+    },
+    "previous_target": {
+      "other": "Korrigerade felaktiga ``app_label`` / ``model_name`` argument för ``allow_migrate()`` i ``makemigrations`` migreringskonsistenskontroller (:ticket:`27461``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bc69505aab5d569dee504f014ad4f3e4",
+    "source": {
+      "other": "Made ``Model.delete(keep_parents=True)`` preserve parent reverse relationships in multi-table inheritance (:ticket:`27407`)."
+    },
+    "target": {
+      "other": "Lät ``Model.delete(keep_parents=True)`` bevara omvända relationer för överordnade modeller vid arv över flera tabeller (:ticket:`27407`)."
+    },
+    "previous_target": {
+      "other": "Gjorde att ``Model.delete(keep_parents=True)`` bevarar omvända relationer mellan föräldrar i arv med flera tabeller (:ticket:`27407`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a2ba5494847f7b4a44905fef09b6bfb3",
+    "source": {
+      "other": "Fixed a ``QuerySet.update()`` crash on SQLite when updating a ``DateTimeField`` with an ``F()`` expression and a ``timedelta`` (:ticket:`27544`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i ``QuerySet.update()`` på SQLite vid uppdatering av ett ``DateTimeField`` med ett ``F()``-uttryck och ett ``timedelta`` (:ticket:`27544`)."
+    },
+    "previous_target": {
+      "other": "Fixade en ``QuerySet.update()``-krasch i SQLite när en ``DateTimeField`` uppdaterades med ett ``F()``-uttryck och en ``timedelta`` (:ticket:`27544`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6f8ad080989caab9babc2a5b12afd5fa",
+    "source": {
+      "other": "Prevented ``LocaleMiddleware`` from redirecting on URLs that should return 404 when using ``prefix_default_language=False`` (:ticket:`27402`)."
+    },
+    "target": {
+      "other": "Hindrade ``LocaleMiddleware`` från att omdirigera URL:er som ska ge 404 när ``prefix_default_language=False`` används (:ticket:`27402`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade ``LocaleMiddleware`` från att omdirigera på URL:er som borde returnera 404 när ``prefix_default_language=False`` används (:ticket:`27402``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4393fd61483e141106886c45cfffbb89",
+    "source": {
+      "other": "Prevented an unnecessary index from being created on an InnoDB ``ForeignKey`` when the field was added after the model was created (:ticket:`27558`)."
+    },
+    "target": {
+      "other": "Hindrade att ett onödigt index skapades för en InnoDB-``ForeignKey`` när fältet lades till efter att modellen skapats (:ticket:`27558`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade att ett onödigt index skapades på en InnoDB ``ForeignKey`` när fältet lades till efter att modellen skapats (:ticket:`27558`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9362e036d6e170c18f8f3c9df3019a0a",
+    "source": {
+      "other": "Django 1.10.5 fixes several bugs in 1.10.4."
+    },
+    "target": {
+      "other": "Django 1.10.5 rättar flera fel i 1.10.4."
+    },
+    "previous_target": {
+      "other": "Django 1.10.5 åtgärdar flera buggar i 1.10.4."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1f68ae4f670c3acb7490b4c97f470d99",
+    "source": {
+      "other": "Fixed a crash in the debug view if ``request.user`` can't be retrieved, such as if the database is unavailable (:ticket:`27567`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i felsökningsvyn om ``request.user`` inte kan hämtas, till exempel när databasen är otillgänglig (:ticket:`27567`)."
+    },
+    "previous_target": {
+      "other": "Fixat en krasch i felsökningsvyn om ``request.user`` inte kan hämtas, t.ex. om databasen inte är tillgänglig (:ticket:`27567`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0a518c7294471308d17405fa7b65ade0",
+    "source": {
+      "other": "Fixed occasional missing plural forms in ``JavaScriptCatalog`` (:ticket:`27418`)."
+    },
+    "target": {
+      "other": "Rättade att pluralformer ibland saknades i ``JavaScriptCatalog`` (:ticket:`27418`)."
+    },
+    "previous_target": {
+      "other": "Korrigerade ibland saknade pluralformer i ``JavaScriptCatalog`` (:ticket:`27418`)."
+    },
+    "readback_verified": true
   }
 ]
