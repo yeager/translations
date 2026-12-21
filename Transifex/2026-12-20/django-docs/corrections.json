@@ -81820,5 +81820,83 @@
       "other": "Om du tidigare förlitade dig på att ``_()`` alltid skulle finnas, bör du nu uttryckligen importera ``ugettext`` eller ``ugettext_lazy``, om det är lämpligt, och alias det till ``_`` själv::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a4296868b412e9c7e1afd9d095d4f686",
+    "source": {
+      "other": "Dictionary access to ``HttpRequest``"
+    },
+    "target": {
+      "other": "Ordboksliknande åtkomst till ``HttpRequest``"
+    },
+    "previous_target": {
+      "other": "Dictionary-åtkomst till ``HttpRequest``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f09c5c0111d260b8f137189ec7de1685",
+    "source": {
+      "other": "``HttpRequest`` objects no longer directly support dictionary-style access; previously, both ``GET`` and ``POST`` data were directly available on the ``HttpRequest`` object (e.g., you could check for a piece of form data by using ``if 'some_form_key' in request`` or by reading ``request['some_form_key']``). This is no longer supported; if you need access to the combined ``GET`` and ``POST`` data, use ``request.REQUEST`` instead."
+    },
+    "target": {
+      "other": "Objekt av typen ``HttpRequest`` stöder inte längre direkt åtkomst som till en ordbok. Tidigare fanns både ``GET``- och ``POST``-data direkt i objektet. Du kunde till exempel kontrollera formulärdata med ``if 'some_form_key' in request`` eller läsa ``request['some_form_key']``. Det stöds inte längre. Använd ``request.REQUEST`` om du behöver kombinerade ``GET``- och ``POST``-data i den här versionen."
+    },
+    "previous_target": {
+      "other": "Objekt av typen ``HttpRequest`` stöder inte längre åtkomst i ordboksstil direkt. Tidigare fanns både ``GET``- och ``POST``-data direkt tillgängliga i objektet ``HttpRequest`` (du kunde till exempel kontrollera formulärdata med ``if 'some_form_key' in request`` eller läsa ``request['some_form_key']``). Detta stöds inte längre; om du behöver åtkomst till kombinerade ``GET``- och ``POST``-data använder du ``request.REQUEST`` i stället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f3fde3f4c5b0a85986255d24a33d3e84",
+    "source": {
+      "other": "It is strongly suggested, however, that you always explicitly look in the appropriate dictionary for the type of request you expect to receive (``request.GET`` or ``request.POST``); relying on the combined ``request.REQUEST`` dictionary can mask the origin of incoming data."
+    },
+    "target": {
+      "other": "Läs helst alltid från den ordbok som motsvarar den typ av begäran du väntar dig, ``request.GET`` eller ``request.POST``. Den kombinerade ordboken ``request.REQUEST`` kan dölja varifrån inkommande data kommer."
+    },
+    "previous_target": {
+      "other": "Det rekommenderas dock starkt att du alltid uttryckligen letar i lämplig ordbok efter den typ av begäran du förväntar dig att få (``request.GET`` eller ``request.POST``); att förlita sig på den kombinerade ordboken ``request.REQUEST`` kan maskera ursprunget till inkommande data."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:656dda0f9d337a9fa26846624289a524",
+    "source": {
+      "other": "``django.http.HttpResponse.headers`` has been renamed to ``_headers`` and :class:`~django.http.HttpResponse` now supports containment checking directly. So use ``if header in response:`` instead of ``if header in response.headers:``."
+    },
+    "target": {
+      "other": "``django.http.HttpResponse.headers`` har bytt namn till ``_headers`` och :class:`~django.http.HttpResponse` stöder nu medlemskontroll direkt. Använd därför ``if header in response:`` i stället för ``if header in response.headers:``."
+    },
+    "previous_target": {
+      "other": "``django.http.HttpResponse.headers`` har bytt namn till ``_headers`` och :class:`~django.http.HttpResponse` stöder nu containment checking direkt. Så använd ``if header in response:`` istället för ``if header in response.headers:``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5e3624922fd98d849652fc8440d3ccbb",
+    "source": {
+      "other": "Management commands"
+    },
+    "target": {
+      "other": "Hanteringskommandon"
+    },
+    "previous_target": {
+      "other": "Ledningskommandon"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1e7f703bc0f937844984f4f807169e0e",
+    "source": {
+      "other": "Calls to management services in your code now need to use ``call_command``. For example, if you have some test code that calls flush and load_data::"
+    },
+    "target": {
+      "other": "Anrop till hanteringskommandon i koden måste nu använda ``call_command``. Om du till exempel har testkod som anropar flush och load_data::"
+    },
+    "previous_target": {
+      "other": "Anrop till hanteringstjänster i din kod måste nu använda ``call_command``. Om du till exempel har en testkod som anropar flush och load_data::"
+    },
+    "readback_verified": true
   }
 ]
