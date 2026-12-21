@@ -57068,5 +57068,83 @@
       "other": "Den maximala längden (i tecken) på fältet. ``max_length`` verkställs på databasnivå och i Djangos validering med hjälp av :class:`~django.core.validators.MaxLengthValidator`. Det krävs för alla databasbackends som ingår i Django utom PostgreSQL och SQLite, som stöder obegränsade ``VARCHAR``-kolumner."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3b5e5292c4372915bd09d44208868566",
+    "source": {
+      "other": "Collation names are not standardized. As such, this will not be portable across multiple database backends."
+    },
+    "target": {
+      "other": "Kollationsnamn är inte standardiserade och kan därför inte användas oförändrade i olika databasbakändar."
+    },
+    "previous_target": {
+      "other": "Kollationeringsnamn är inte standardiserade. Därför kommer detta inte att vara portabelt mellan olika databasbackends."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ec374d0d3f45e6e6cc87d10b6e2d0ead",
+    "source": {
+      "other": "A date, represented in Python by a ``datetime.date`` instance. Has a few extra, optional arguments:"
+    },
+    "target": {
+      "other": "Ett datum som i Python representeras av en ``datetime.date``-instans. Har några extra, valfria argument:"
+    },
+    "previous_target": {
+      "other": "Ett datum, representerat i Python av en ``datetime.date``-instans. Har några extra, valfria argument:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c3091504805b4ea522e1d7c0b7c78fbd",
+    "source": {
+      "other": "Automatically set the field to now every time the object is saved. Useful for \"last-modified\" timestamps. Note that the current date is *always* used; it's not just a default value that you can override."
+    },
+    "target": {
+      "other": "Sätt automatiskt fältet till aktuellt datum varje gång objektet sparas. Det är användbart för tidsstämplar för senaste ändring. Observera att det aktuella datumet *alltid* används. Det är inte bara ett standardvärde som du kan åsidosätta."
+    },
+    "previous_target": {
+      "other": "Ställ automatiskt in fältet på now varje gång objektet sparas. Användbart för tidsstämplar för \"senast ändrad\". Observera att det aktuella datumet *alltid* används; det är inte bara ett standardvärde som du kan åsidosätta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9c0f2d47392a3a9eae167085699e172a",
+    "source": {
+      "other": "Automatically set the field to now when the object is first created. Useful for creation of timestamps. Note that the current date is *always* used; it's not just a default value that you can override. So even if you set a value for this field when creating the object, it will be ignored. If you want to be able to modify this field, set the following instead of ``auto_now_add=True``:"
+    },
+    "target": {
+      "other": "Sätt automatiskt fältet till aktuellt datum när objektet skapas första gången. Det är användbart när du skapar tidsstämplar. Det aktuella datumet används *alltid*. Även om du anger ett värde för fältet när du skapar objektet ignoreras det. Om du vill kunna ändra fältet anger du följande i stället för ``auto_now_add=True``:"
+    },
+    "previous_target": {
+      "other": "Ställ automatiskt in fältet på now när objektet skapas för första gången. Användbart för skapande av tidsstämplar. Observera att det aktuella datumet *alltid* används; det är inte bara ett standardvärde som du kan åsidosätta. Så även om du anger ett värde för det här fältet när du skapar objektet kommer det att ignoreras. Om du vill kunna ändra det här fältet anger du följande i stället för ``auto_now_add=True``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6634bf3233bf4d37f29ef98edbfb5921",
+    "source": {
+      "other": "The default form widget for this field is a :class:`~django.forms.DateInput`. The admin adds a JavaScript calendar, and a shortcut for \"Today\". Includes an additional ``invalid_date`` error message key."
+    },
+    "target": {
+      "other": "Standardwidgeten för fältet i formulär är en :class:`~django.forms.DateInput`. Administrationsgränssnittet lägger till en JavaScript-kalender och en genväg för ”Today”. En ytterligare nyckel för felmeddelanden, ``invalid_date``, ingår."
+    },
+    "previous_target": {
+      "other": "Standardformulärwidgeten för detta fält är en :class:`~django.forms.DateInput`. Administratören lägger till en JavaScript-kalender och en genväg för \"Today\". Inkluderar ytterligare en nyckel för felmeddelandet ``invalid_date``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a083d74939b1276406d53692cc80d7b9",
+    "source": {
+      "other": "The ``auto_now`` and ``auto_now_add`` options will always use the date in the :ref:`default timezone <default-current-time-zone>` at the moment of creation or update. If you need something different, you may want to consider using your own callable default or overriding ``save()`` instead of using ``auto_now`` or ``auto_now_add``; or using a ``DateTimeField`` instead of a ``DateField`` and deciding how to handle the conversion from datetime to date at display time."
+    },
+    "target": {
+      "other": "Alternativen ``auto_now`` och ``auto_now_add`` använder alltid datumet i :ref:`default timezone <default-current-time-zone>` vid skapandet eller uppdateringen. Om du behöver något annat kan du använda ett eget anropsbart standardvärde eller åsidosätta ``save()``. Du kan också använda ett ``DateTimeField`` i stället för ett ``DateField`` och bestämma hur konverteringen från datum och tid till datum ska ske vid visning."
+    },
+    "previous_target": {
+      "other": "Alternativen ``auto_now`` och ``auto_now_add`` kommer alltid att använda datumet i :ref:`default timezone <default-current-time-zone>`` vid skapandet eller uppdateringen. Om du behöver något annat kan du överväga att använda din egen anropsbara standard eller åsidosätta ``save()`` istället för att använda ``auto_now`` eller ``auto_now_add``; eller använda en ``DateTimeField`` istället för en ``DateField`` och bestämma hur konverteringen från datetime till datum ska hanteras vid visningstillfället."
+    },
+    "readback_verified": true
   }
 ]
