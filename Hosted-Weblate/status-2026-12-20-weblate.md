@@ -1306,3 +1306,11 @@ LinuxCNC batch 3530–3689: 160 strings reviewed; 118 new and 42 existing (inclu
 
 
 LinuxCNC batch 3690–3876: 159 strängar kompletterade (142 nya och 17 fuzzy rättade), uppladdade och verifierade enhetsvis via API. Statistik 3 718/3 877 + 17 fuzzy → 3 877/3 877, 0 fuzzy. Efter helfilsgranskning korrigerades ytterligare 60 befintliga svenska strängar; alla 60 värden verifierades via API. Slutstatistik kvarstår 3 877/3 877, 0 fuzzy. Batch- och helfilsvalidering: msgfmt godkänd med endast standardvarning för versionsfältet i PO-huvudet; l10n-lint på ändringsmängden 0 fel/0 varningar. Helfil: 0 platshållar-/radbrytnings-/acceleratorfel och 0 pluralavvikelser; kvar finns 1 avsiktlig blank layoutpost (`_:`), 1 falsk markupträff för fältvärdet `<Orientation>`, och 28 l10n-lint-varningar om punctuation, procentmellanrum, tekniska paketnamn och promptvärden. Hunspell-sv, svlang och TBX-resultat samt undantag är dokumenterade. Fullständig fil hämtades inte om; lokal spegling byggdes av sparad enhetslista och granskade deltafiler. Komponentens senaste release v2.10.0-pre2 (2026-09-28); aktiv och olåst. Dokumentationskomponenten är fortsatt låst.
+
+## Axion Notes (2026-12-21)
+
+Latest release v0.5.0 (2026-12-08), active and unlocked. Current Swedish UI 434/434, 0 fuzzy, 0 failing; matched all 434 source/target pairs to the prior review from 2026-12-01. No upload or re-review needed. Glossary 0/0. Screenshot inventory metadata updated in the archived manifest. No blockers.
+
+## AntiMicroX (2026-12-21)
+
+Latest release 3.6.2 (2026-11-13), active and unlocked. GUI before 1,238/1,241, 0 fuzzy, 29 failing; after 1,238/1,241, 0 fuzzy, 28 failing. Five existing strings corrected and uploaded, each verified via API readback. Glossary 3/3, unchanged. `lrelease6` passed (1,238 finished); full l10n-lint 3 errors/22 warnings (3 blocked empty strings); svlang clean; hunspell flags manually reviewed; markup/format/newline/plural/accelerator checks documented. Blockers: two long HTML strings rejected as too long and have blank API sources; GPLv3 full license text has blank API source and was not newly translated. Whitespace-only source values are stripped by import. Details and artifacts are in `2026-12-21-antimicrox/`.
