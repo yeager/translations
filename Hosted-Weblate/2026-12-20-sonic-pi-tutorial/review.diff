@@ -3127,3 +3127,135 @@
 +++ 7055005 (sv)
 @@ -0,0 +1 @@
 +Ringkonstruktorer
+--- 7055006
++++ 7055006 (sv)
+@@ -0,0 +1 @@
++Utöver `ring` finns det flera andra funktioner som skapar ringar åt oss.
+--- 7055007
++++ 7055007 (sv)
+@@ -0,0 +1 @@
++Med `range` anger du en startpunkt, en slutpunkt och en steglängd.
+--- 7055008
++++ 7055008 (sv)
+@@ -0,0 +1 @@
++Med `bools` kan du kortfattat uttrycka booleska värden med `1` och `0`.
+--- 7055009
++++ 7055009 (sv)
+@@ -0,0 +1 @@
++Med `knit` kan du skapa en följd av upprepade värden.
+--- 7055010
++++ 7055010 (sv)
+@@ -0,0 +1 @@
++`spread` skapar en ring med booleska värden enligt en euklidisk fördelning.
+--- 7055011
++++ 7055011 (sv)
+@@ -0,0 +1 @@
++Läs mer i respektive funktions dokumentation.
+--- 7055012
++++ 7055012 (sv)
+@@ -0,0 +1 @@
++8.5 Kedja ringoperationer
+--- 7055013
++++ 7055013 (sv)
+@@ -0,0 +1 @@
++Kedja ringoperationer
+--- 7055014
++++ 7055014 (sv)
+@@ -0,0 +1 @@
++Utöver konstruktorer som `range` och `spread` kan vi skapa nya ringar genom att bearbeta befintliga ringar.
+--- 7055015
++++ 7055015 (sv)
+@@ -0,0 +1 @@
++Kedjekommandon
+--- 7055016
++++ 7055016 (sv)
+@@ -0,0 +1 @@
++Vi börjar med en enkel ring:
+--- 7055017
++++ 7055017 (sv)
+@@ -0,0 +1 @@
++(ring 10, 20, 30, 40, 50)
+--- 7055018
++++ 7055018 (sv)
+@@ -0,0 +1 @@
++Tänk om vi vill ha den baklänges? Då använder vi kedjekommandot `.reverse` för att vända på ringen:
+--- 7055019
++++ 7055019 (sv)
+@@ -0,0 +1 @@
++(ring 10, 20, 30, 40, 50).reverse  #=> (ring 50, 40, 30, 20, 10)
+--- 7055020
++++ 7055020 (sv)
+@@ -0,0 +1 @@
++Och om vi vill ha de tre första värdena i ringen?
+--- 7055021
++++ 7055021 (sv)
+@@ -0,0 +1 @@
++(ring 10, 20, 30, 40, 50).take(3)  #=> (ring 10, 20, 30)
+--- 7055022
++++ 7055022 (sv)
+@@ -0,0 +1 @@
++Till sist, tänk om vi vill blanda om ringen?
+--- 7055023
++++ 7055023 (sv)
+@@ -0,0 +1 @@
++(ring 10, 20, 30, 40, 50).shuffle  #=> (ring 40, 30, 10, 50, 20)
+--- 7055024
++++ 7055024 (sv)
+@@ -0,0 +1 @@
++Flera kedjade kommandon
+--- 7055025
++++ 7055025 (sv)
+@@ -0,0 +1 @@
++Det här är redan ett kraftfullt sätt att skapa nya ringar. Men den *verkliga* styrkan visar sig när du kedjar ihop några av kommandona.
+--- 7055026
++++ 7055026 (sv)
+@@ -0,0 +1 @@
++Hur vore det att blanda om ringen, släppa det första elementet och sedan ta de följande tre?
+--- 7055027
++++ 7055027 (sv)
+@@ -0,0 +1 @@
++Vi tar det steg för steg:
+--- 7055028
++++ 7055028 (sv)
+@@ -0,0 +1 @@
++`(ring 10, 20, 30, 40, 50)` - vår ursprungliga ring
+--- 7055029
++++ 7055029 (sv)
+@@ -0,0 +1 @@
++`(ring 10, 20, 30, 40, 50).shuffle` - blandar om - `(ring 40, 30, 10, 50, 20)`
+--- 7055030
++++ 7055030 (sv)
+@@ -0,0 +1 @@
++`(ring 10, 20, 30, 40, 50).shuffle.drop(1)` - släpper 1 - `(ring 30, 10, 50, 20)`
+--- 7055031
++++ 7055031 (sv)
+@@ -0,0 +1 @@
++`(ring 10, 20, 30, 40, 50).shuffle.drop(1).take(3)` - tar 3 - `(ring 30, 10, 50)`
+--- 7055032
++++ 7055032 (sv)
+@@ -0,0 +1 @@
++Ser du hur vi kan skapa en lång kedja av de här metoderna genom att bara *sätta dem efter varandra*? Vi kan kombinera dem i valfri ordning och får på så sätt ett mycket kraftfullt sätt att skapa nya ringar ur befintliga.
+--- 7055033
++++ 7055033 (sv)
+@@ -0,0 +1 @@
++Oföränderlighet
+--- 7055034
++++ 7055034 (sv)
+@@ -0,0 +1 @@
++Ringarna har en kraftfull och viktig egenskap. De är oföränderliga, vilket betyder att de inte kan ändras. Kedjemetoderna i det här avsnittet *ändrar alltså inte ringar* utan *skapar nya ringar*. Du kan därför dela ringar mellan trådar och börja kedja operationer på dem i en tråd utan att påverka andra trådar som använder samma ring.
+--- 7055035
++++ 7055035 (sv)
+@@ -0,0 +1 @@
++Tillgängliga kedjemetoder
+--- 7055036
++++ 7055036 (sv)
+@@ -0,0 +1 @@
++Här är en lista över kedjemetoder som du kan prova:
+--- 7055037
++++ 7055037 (sv)
+@@ -0,0 +1 @@
++`.reverse` - returnerar en omvänd version av ringen
+--- 7055038
++++ 7055038 (sv)
+@@ -0,0 +1 @@
++`.sort` - skapar en sorterad version av ringen

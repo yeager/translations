@@ -1123,3 +1123,36 @@ Anta att vi använder en variabel för att representera det aktuella taktslagets
 Skalor och ackord är ringar
 Bra att veta är att listorna som `scale` och `chord` returnerar också är ringar och att du kan komma åt dem med valfria index.
 Ringkonstruktorer
+Utöver `ring` finns det flera andra funktioner som skapar ringar åt oss.
+Med `range` anger du en startpunkt, en slutpunkt och en steglängd.
+Med `bools` kan du kortfattat uttrycka booleska värden med `1` och `0`.
+Med `knit` kan du skapa en följd av upprepade värden.
+`spread` skapar en ring med booleska värden enligt en euklidisk fördelning.
+Läs mer i respektive funktions dokumentation.
+8.5 Kedja ringoperationer
+Kedja ringoperationer
+Utöver konstruktorer som `range` och `spread` kan vi skapa nya ringar genom att bearbeta befintliga ringar.
+Kedjekommandon
+Vi börjar med en enkel ring:
+(ring 10, 20, 30, 40, 50)
+Tänk om vi vill ha den baklänges? Då använder vi kedjekommandot `.reverse` för att vända på ringen:
+(ring 10, 20, 30, 40, 50).reverse  #=> (ring 50, 40, 30, 20, 10)
+Och om vi vill ha de tre första värdena i ringen?
+(ring 10, 20, 30, 40, 50).take(3)  #=> (ring 10, 20, 30)
+Till sist, tänk om vi vill blanda om ringen?
+(ring 10, 20, 30, 40, 50).shuffle  #=> (ring 40, 30, 10, 50, 20)
+Flera kedjade kommandon
+Det här är redan ett kraftfullt sätt att skapa nya ringar. Men den *verkliga* styrkan visar sig när du kedjar ihop några av kommandona.
+Hur vore det att blanda om ringen, släppa det första elementet och sedan ta de följande tre?
+Vi tar det steg för steg:
+`(ring 10, 20, 30, 40, 50)` - vår ursprungliga ring
+`(ring 10, 20, 30, 40, 50).shuffle` - blandar om - `(ring 40, 30, 10, 50, 20)`
+`(ring 10, 20, 30, 40, 50).shuffle.drop(1)` - släpper 1 - `(ring 30, 10, 50, 20)`
+`(ring 10, 20, 30, 40, 50).shuffle.drop(1).take(3)` - tar 3 - `(ring 30, 10, 50)`
+Ser du hur vi kan skapa en lång kedja av de här metoderna genom att bara *sätta dem efter varandra*? Vi kan kombinera dem i valfri ordning och får på så sätt ett mycket kraftfullt sätt att skapa nya ringar ur befintliga.
+Oföränderlighet
+Ringarna har en kraftfull och viktig egenskap. De är oföränderliga, vilket betyder att de inte kan ändras. Kedjemetoderna i det här avsnittet *ändrar alltså inte ringar* utan *skapar nya ringar*. Du kan därför dela ringar mellan trådar och börja kedja operationer på dem i en tråd utan att påverka andra trådar som använder samma ring.
+Tillgängliga kedjemetoder
+Här är en lista över kedjemetoder som du kan prova:
+`.reverse` - returnerar en omvänd version av ringen
+`.sort` - skapar en sorterad version av ringen
