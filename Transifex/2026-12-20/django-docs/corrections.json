@@ -16066,5 +16066,109 @@
       "other": "``klass Meta``"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:639637f6a350896950a3d88bba9e5263",
+    "source": {
+      "other": "However, if any setting is accessed before the ``settings.configure`` line, this will not work. (Internally, ``settings`` is a ``LazyObject`` which configures itself automatically when the settings are accessed if it has not already been configured)."
+    },
+    "target": {
+      "other": "Om du däremot läser någon inställning före raden ``settings.configure`` fungerar det inte. Internt är ``settings`` ett ``LazyObject`` som konfigurerar sig självt när inställningarna läses, om det inte redan har konfigurerats."
+    },
+    "previous_target": {
+      "other": "Men om någon inställning används före raden ``settings.configure`` fungerar inte detta. (Internt är ``settings`` ett ``LazyObject`` som konfigurerar sig själv automatiskt när inställningarna öppnas om det inte redan har konfigurerats)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f80f4367d2c2af6ffb954de0eac5fe27",
+    "source": {
+      "other": "...then importing this module will cause the settings object to be configured. That means that the ability for third parties to import the module at the top level is incompatible with the ability to configure the settings object manually, or makes it very difficult in some circumstances."
+    },
+    "target": {
+      "other": "...då gör en import av modulen att inställningsobjektet konfigureras. Tredje parts möjlighet att importera modulen på toppnivå är därför oförenlig med manuell konfiguration av inställningsobjektet, eller gör den mycket svår i vissa fall."
+    },
+    "previous_target": {
+      "other": "...så kommer import av denna modul att leda till att inställningsobjektet konfigureras. Det innebär att möjligheten för tredje part att importera modulen på högsta nivå är oförenlig med möjligheten att konfigurera inställningsobjektet manuellt, eller gör det mycket svårt under vissa omständigheter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:420167c41983d9f10ed3d8e75e1e53dd",
+    "source": {
+      "other": "Instead of the above code, a level of laziness or indirection must be used, such as ``django.utils.functional.LazyObject``, ``django.utils.functional.lazy()`` or ``lambda``."
+    },
+    "target": {
+      "other": "I stället för koden ovan måste du använda fördröjd utvärdering eller indirektion, till exempel ``django.utils.functional.LazyObject``, ``django.utils.functional.lazy()`` eller ``lambda``."
+    },
+    "previous_target": {
+      "other": "Istället för ovanstående kod måste en nivå av lathet eller indirektion användas, till exempel ``django.utils.functional.LazyObject``, ``django.utils.functional.lazy()`` eller ``lambda``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:92dd814f565c9c0caedd31584e68cd69",
+    "source": {
+      "other": "Remove ``import`` statements that are no longer used when you change code. :pypi:`flake8` will identify these imports for you. If an unused import needs to remain for backwards-compatibility, mark the end of with ``# NOQA`` to silence the flake8 warning."
+    },
+    "target": {
+      "other": "Ta bort ``import``-satser som inte längre används när du ändrar kod. :pypi:`flake8` hittar dem åt dig. Om en oanvänd import måste finnas kvar för bakåtkompatibilitet anger du ``# NOQA`` sist på raden för att tysta varningen från flake8."
+    },
+    "previous_target": {
+      "other": "Ta bort ``import``-satser som inte längre används när du ändrar kod. :pypi:`flake8` kommer att identifiera dessa importer åt dig. Om en oanvänd import måste finnas kvar för bakåtkompatibilitet, markera slutet av med ``# NOQA`` för att tysta flake8-varningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f0b5e0f20a9877b115a210f997c6aa29",
+    "source": {
+      "other": "Systematically remove all trailing whitespaces from your code as those add unnecessary bytes, add visual clutter to the patches and can also occasionally cause unnecessary merge conflicts. Some IDE's can be configured to automatically remove them and most VCS tools can be set to highlight them in diff outputs."
+    },
+    "target": {
+      "other": "Ta bort alla avslutande blanksteg i koden. De tar onödigt utrymme, gör ändringarna rörigare att läsa och kan ibland orsaka onödiga sammanslagningskonflikter. Vissa utvecklingsmiljöer kan ta bort dem automatiskt och de flesta versionshanteringsverktyg kan markera dem i differensutdata."
+    },
+    "previous_target": {
+      "other": "Ta systematiskt bort alla efterföljande blanksteg från din kod eftersom de lägger till onödiga byte, lägger till visuell röra i patcherna och ibland också kan orsaka onödiga sammanfogningskonflikter. Vissa IDE:er kan konfigureras så att de automatiskt tar bort dem och de flesta VCS-verktyg kan ställas in så att de markerar dem i diff-utdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:1c5c34de77f0480daa0730157570d79f",
+    "source": {
+      "other": "Please don't put your name in the code you contribute. Our policy is to keep contributors' names in the ``AUTHORS`` file distributed with Django -- not scattered throughout the codebase itself. Feel free to include a change to the ``AUTHORS`` file in your patch if you make more than a single trivial change."
+    },
+    "target": {
+      "other": "Skriv inte ditt namn i koden du bidrar med. Enligt vår policy ska de medverkandes namn finnas i filen ``AUTHORS`` som distribueras med Django. Om du gör mer än en enda trivial ändring får du gärna uppdatera filen i ditt förslag."
+    },
+    "previous_target": {
+      "other": "Skriv inte ditt namn i den kod du bidrar med. Vår policy är att hålla bidragsgivarnas namn i filen ``AUTHORS`` som distribueras med Django - inte utspridda i själva kodbasen. Inkludera gärna en ändring av filen ``AUTHORS`` i din patch om du gör mer än en enda trivial ändring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:37702c82b871739ef7a4794a518f89b4",
+    "source": {
+      "other": "So you'd like to write some code, documentation or tests to improve Django? There are several ways you can help Django's development."
+    },
+    "target": {
+      "other": "Vill du skriva kod, dokumentation eller tester för att förbättra Django? Det finns flera sätt att bidra till utvecklingen."
+    },
+    "previous_target": {
+      "other": "Så du skulle vilja skriva kod, dokumentation eller tester för att förbättra Django? Det finns flera sätt du kan hjälpa Djangos utveckling på."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:b96d13e2f492f92e4745834e516e3e9b",
+    "source": {
+      "other": "The Django tutorial contains a whole section that walks you step-by-step through the contributing code process."
+    },
+    "target": {
+      "other": "Django-handledningen har ett helt avsnitt som steg för steg visar hur du bidrar med kod."
+    },
+    "previous_target": {
+      "other": "Django-handledningen innehåller ett helt avsnitt som steg för steg leder dig genom processen för att bidra med kod."
+    },
+    "readback_verified": true
   }
 ]
