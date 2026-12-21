@@ -1284,3 +1284,4 @@ LinuxCNC batch 650: 160 further entries reviewed and verified, including a direc
 LinuxCNC batch 810: 160 further entries reviewed and API-verified. Full-file checks repeated, including TBX, markup and accelerators.
 LinuxCNC batch 970: 160 further entries reviewed and API-verified. Full-file checks repeated.
 LinuxCNC batch 1130: 160 further entries reviewed and API-verified. Full-file checks repeated.
+LinuxCNC batch 1290: 160 further entries reviewed and API-verified. Full-file checks repeated.
