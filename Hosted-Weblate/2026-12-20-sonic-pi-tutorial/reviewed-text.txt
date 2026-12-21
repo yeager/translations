@@ -2656,3 +2656,64 @@ synth :tri, note: :d4, amp: 0.4
 Prova nu att skapa egna ljud genom att kombinera 2 eller fler syntar i olika oktaver och med olika amplitud. Du kan också ändra tillvalen för varje synt och påverka varje ljud innan det blandas in. Då får du ännu fler kombinationer.
 Avstämning
 Hittills har vi kombinerat syntarna på samma tonhöjd eller bytt oktav. Hur skulle det låta om vi i stället valde en något högre eller lägre ton? Vi provar:
+detune = 0.7
+synth :square, note: :e3
+synth :square, note: :e3 + detune
+Om vi stämmer om fyrkantsvågorna med 0.7 halvtoner hör vi något som kanske låter falskt – en ”felaktig” ton. Men när vi närmar oss 0 låter det allt mindre falskt, eftersom vågornas tonhöjder blir alltmer lika. Prova själv! Ändra tillvalet `detune:` från `0.7` till `0.5` och lyssna på det nya ljudet. Prova `0.2`, `0.1`, `0.05`, `0`. Lyssna varje gång och hör hur ljudet förändras. Små värden som `0.1` ger ett riktigt fint ”tjockt” ljud när de något olika tonhöjderna samverkar på intressanta och ofta överraskande sätt.
+Forma amplituden
+Ett annat sätt att finputsa ljudet är att använda olika höljen och tillval för varje syntstart. Då kan vissa delar av ljudet bli slagverksartade medan andra klingar ut en stund.
+detune = 0.1
+synth :square, note: :e1, release: 2
+synth :square, note: :e1 + detune, amp: 2, release: 2
+synth :gnoise, release: 2, amp: 1, cutoff: 60
+synth :gnoise, release: 0.5, amp: 1, cutoff: 100
+synth :noise, release: 0.2, amp: 1, cutoff: 90
+I exemplet ovan har jag blandat in ett brusigt, slagverksliknande inslag tillsammans med ett mer ihållande muller i bakgrunden. Det gjorde jag dels med två brusyntar med måttliga gränsfrekvenser (`90` och `100`) och korta avklingningstider, dels med brus med längre avklingning och lägre gränsfrekvens, vilket gör det mindre vasst och mer mullrande.
+A.19 Ljuddesign – subtraktiv syntes
+Subtraktiv syntes
+Det här är den andra artikeln i en serie om ljuddesign med Sonic Pi. Förra månaden tittade vi på additiv syntes, där flera ljud spelas samtidigt för att bilda ett nytt ljud. Vi kunde till exempel kombinera syntar med olika klang eller samma synt vid olika tonhöjder och bygga ett komplext ljud av enkla delar. Den här månaden tittar vi på *subtraktiv syntes*, där vi tar ett befintligt komplext ljud och tar bort delar av det för att skapa något nytt. Tekniken förknippas ofta med analoga syntar från 1960- och 1970-talen, men också med den senaste renässansen för modulära analoga syntar genom populära standarder som Eurorack.
+Det kan låta som en särskilt komplicerad och avancerad teknik, men Sonic Pi gör den förvånansvärt enkel. Vi sätter i gång direkt.
+En komplex källsignal
+För att fungera bra med subtraktiv syntes behöver ljudet vara ganska rikt och intressant. Det måste ändå inte vara särskilt komplext. En vanlig `:square`- eller `:saw`-våg räcker:
+synth :saw, note: :e2, release: 4
+Lägg märke till att ljudet redan är ganska intressant och innehåller många olika frekvenser över `:e2`, det andra e:et på ett piano, som bidrar till klangfärgen. Jämför med `:beep` om det var svårt att höra:
+synth :beep, note: :e2, release: 4
+Eftersom synten `:beep` bara är en sinusvåg hör du en mycket renare ton, bara vid `:e2`, utan de höga vassa, surrande ljuden från `:saw`. Det är just surret och avvikelsen från en ren sinusvåg som vi kan arbeta med i subtraktiv syntes.
+När vi har vår råa källsignal är nästa steg att låta den passera genom ett filter som förändrar ljudet genom att ta bort eller dämpa delar av det. Ett av de vanligaste filtren i subtraktiv syntes är lågpassfiltret. Det släpper igenom de låga frekvenserna men dämpar eller tar bort de höga. Sonic Pi har ett kraftfullt och lättanvänt effektsystem med ett lågpassfilter som heter `:lpf`. Vi provar:
+with_fx :lpf, cutoff: 100 do
+  synth :saw, note: :e2, release: 4
+end
+Lyssnar du noga hör du att en del av surret och skärpan har försvunnit. Alla frekvenser över tonen `100` har faktiskt dämpats eller tagits bort och bara de lägre finns kvar. Prova att ändra gränsvärdet `cutoff:` till lägre toner, exempelvis `70` och sedan `50`, och jämför ljuden.
+`:lpf` är förstås inte det enda filtret för att bearbeta källsignalen. En annan viktig effekt är högpassfiltret, som kallas `:hpf` i Sonic Pi. Det gör tvärtom mot `:lpf` och släpper igenom de höga frekvenserna men skär bort de låga.
+with_fx :hpf, cutoff: 90 do
+  synth :saw, note: :e2, release: 4
+end
+Lägg märke till hur mycket surrigare och raspigare det låter när de låga frekvenserna är borta. Ändra gränsfrekvensen. Lägre värden släpper igenom mer av källsignalens bas, medan högre värden låter allt tunnare och tystare.
+Lågpassfiltret är så viktigt inom subtraktiv syntes att vi bör titta närmare på hur det fungerar. Diagrammet visar samma ljudvåg från synten `:prophet` med olika mycket filtrering. Överst i A ser du vågen utan filter. Lägg märke till de spetsiga och skarpa kanterna. Det är dessa skarpa vinklar som ger ljudet dess höga, vassa och surrande delar. I B ser du lågpassfiltret i arbete. Vågen är mindre spetsig och rundare än ovanför. Ljudet får färre höga frekvenser och en mjukare klang. I C har lågpassfiltret ett ganska lågt gränsvärde, så ännu fler höga frekvenser har tagits bort och vågen blir ännu mjukare och rundare. Lägg till sist märke till hur vågens storlek, som motsvarar amplituden, minskar från A till C. Subtraktiv syntes tar bort delar av signalen, så den totala amplituden minskar när filtreringen ökar.
+Filtermodulering
+Hittills har vi skapat ganska statiska ljud. De förändras alltså inte alls under sin varaktighet. Ofta vill man ha lite rörelse i ljudet för att ge klangfärgen liv. Ett sätt är filtermodulering, att ändra filtrets tillval över tid. Sonic Pi ger dig kraftfulla verktyg för att styra en effekts tillval över tid. Du kan till exempel ange en glidningstid för varje modulerbart tillval och bestämma hur lång tid det ska ta att gå linjärt från det aktuella värdet till målvärdet:
+with_fx :lpf, cutoff: 50 do |fx|
+  control fx, cutoff_slide: 3, cutoff: 130
+  synth :prophet, note: :e2, sustain: 3.5
+end
+Vi avslutar med att utforma en funktion som spelar ett nytt ljud skapat med subtraktiv syntes. Se om du kan lista ut vad som händer här. Om du kan mer om Sonic Pi, försök också förstå varför jag lade allt inuti ett anrop till `at` (skicka gärna svar till @samaaron på Twitter).
+define :subt_synth do |note, sus|
+  at do
+    with_fx :lpf, cutoff: 40, amp: 2 do |fx|
+      control fx, cutoff_slide: 6, cutoff: 100
+      synth :prophet, note: note, sustain: sus
+    end
+    with_fx :hpf, cutoff_slide: 0.01 do |fx|
+      synth :dsaw, note: note + 12, sustain: sus
+      (sus * 8).times do
+        control fx, cutoff: rrand(70, 110)
+        sleep 0.125
+      end
+    end
+  end
+end
+subt_synth :e1, 8
+sleep 8
+subt_synth :e1 - 4, 8
+B Grundläggande kunskaper
+Grundläggande kunskaper
