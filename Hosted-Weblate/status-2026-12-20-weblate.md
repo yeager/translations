@@ -758,3 +758,7 @@ Samtliga nio komponenter med ofärdig svenska verifierade på servern. Lint, sta
 ## jamulus
 
 14 komponenter med ändringar verifierade. Svensk statistik visar inga återstående strängar i tillgängliga komponenter. command-line-options gav 404 för sv. Senaste release r3_12_6. Lint, stavning och TBX kontrollerade. Kod och tekniska värden bevarade.
+
+## loot
+
+220 strängar i LOOT och 4 i förordet verifierade. Lint, stavning och TBX kontrollerade. Acceleratorer och pluralformer bevarade.
