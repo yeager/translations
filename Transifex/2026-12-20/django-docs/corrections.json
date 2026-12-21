@@ -93130,5 +93130,83 @@
       "other": "Åtgärdade en liten regression i adminfiltren där felaktigt formaterade datum som skickades som url-parametrar orsakade ett ohanterat ValidationError (#18530)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce525613a8474a3cb2d93a2acd6ed2e1",
+    "source": {
+      "other": "Made the context option in ``trans`` and ``blocktrans`` tags accept literals wrapped in single quotes (#18881)."
+    },
+    "target": {
+      "other": "Kontextalternativet i taggarna ``trans`` och ``blocktrans`` accepterar nu literaler inom enkla citattecken (#18881)."
+    },
+    "previous_target": {
+      "other": "Kontextalternativet i taggarna ``trans`` och ``blocktrans`` accepterade bokstavstecken med enkla citattecken (#18881)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6251271328910c19e7d29fb172eded7e",
+    "source": {
+      "other": "In previous versions of Django, the session backends created a new empty record in the session storage anytime ``request.session`` was accessed and there was a session key provided in the request cookies that didn't already have a session record. This could allow an attacker to easily create many new session records simply by sending repeated requests with unknown session keys, potentially filling up the session store or causing other users' session records to be evicted."
+    },
+    "target": {
+      "other": "I tidigare versioner av Django skapade sessionsmotorerna en ny tom post i sessionslagret varje gång ``request.session`` öppnades och begärans kakor innehöll en sessionsnyckel som saknade sessionspost. Det kunde göra det enkelt för en angripare att skapa många nya sessionsposter genom att skicka upprepade begäranden med okända sessionsnycklar, vilket kunde fylla sessionslagret eller leda till att andra användares sessionsposter rensades bort."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner av Django skapade sessionsbackends en ny tom post i sessionslagret varje gång ``request.session`` öppnades och det fanns en sessionsnyckel som tillhandahölls i begäran cookies som inte redan hade en sessionspost. Detta kan göra det möjligt för en angripare att enkelt skapa många nya sessionsposter helt enkelt genom att skicka upprepade förfrågningar med okända sessionsnycklar, vilket potentiellt kan fylla upp sessionslagret eller orsaka att andra användares sessionsposter kastas ut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:89f8de3fba69a101cfe907cada2df093",
+    "source": {
+      "other": "The undocumented, internally unused ``validate_integer()`` function is now stricter as it validates using a regular expression instead of simply casting the value using ``int()`` and checking if an exception was raised."
+    },
+    "target": {
+      "other": "Den odokumenterade och internt oanvända funktionen ``validate_integer()`` är nu striktare. Den validerar med ett reguljärt uttryck i stället för att bara omvandla värdet med ``int()`` och kontrollera om ett undantag uppstod."
+    },
+    "previous_target": {
+      "other": "Den odokumenterade, internt oanvända funktionen ``validate_integer()`` är nu striktare eftersom den validerar med hjälp av ett reguljärt uttryck istället för att bara kasta värdet med ``int()`` och kontrollera om ett undantag uppstod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cff3ae00b5671142dd7e1a1093b39581",
+    "source": {
+      "other": "It also fixes support with pip 7+ by disabling wheel support. Older versions of 1.4 would silently build a broken wheel when installed with those versions of pip."
+    },
+    "target": {
+      "other": "Den åtgärdar också stödet för pip 7+ genom att inaktivera stöd för wheel-paket. Äldre versioner av 1.4 kunde utan varning bygga ett trasigt wheel-paket när de installerades med dessa versioner av pip."
+    },
+    "previous_target": {
+      "other": "Den åtgärdar också stöd för pip 7+ genom att inaktivera stöd för hjul. Äldre versioner av 1.4 skulle i tysthet bygga ett trasigt hjul när de installerades med dessa versioner av pip."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f9587f951853cc0a5cecffc416f22c27",
+    "source": {
+      "other": "The :class:`~django.contrib.sessions.middleware.SessionMiddleware` has been modified to no longer create empty session records, including when :setting:`SESSION_SAVE_EVERY_REQUEST` is active."
+    },
+    "target": {
+      "other": ":class:`~django.contrib.sessions.middleware.SessionMiddleware` har ändrats så att den inte längre skapar tomma sessionsposter, även när :setting:`SESSION_SAVE_EVERY_REQUEST` är aktiv."
+    },
+    "previous_target": {
+      "other": "Klassen:`~django.contrib.sessions.middleware.SessionMiddleware` har ändrats så att den inte längre skapar tomma sessionsposter, inklusive när :setting:`SESSION_SAVE_EVERY_REQUEST` är aktiv."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a297cea4a21245b2bf503c34883593e",
+    "source": {
+      "other": "In Django 1.4.4, all formsets have a strictly-enforced maximum number of forms (1000 by default, though it can be set higher via the ``max_num`` formset factory argument)."
+    },
+    "target": {
+      "other": "I Django 1.4.4 har alla formuläruppsättningar en strikt gräns för antalet formulär (1000 som standard, men gränsen kan höjas med fabriksargumentet ``max_num``)."
+    },
+    "previous_target": {
+      "other": "I Django 1.4.4 har alla formulär ett strikt påtvingat maximalt antal formulär (1000 som standard, men det kan ställas in högre via fabriksargumentet ``max_num`` för formulär)."
+    },
+    "readback_verified": true
   }
 ]
