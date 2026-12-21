@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Bugbane</string>
+
+    <!-- Navigation strings -->
+    <string name="back">Back</string>
+    <string name="main_nav_scan">Acquire</string>
+    <string name="main_nav_acquisitions">Acquisitions</string>
+    <string name="main_nav_settings">Settings</string>
+
+    <!-- Slideshow strings -->
+    <string name="slideshow_welcome_title">Welcome to Bugbane</string>
+    <string name="slideshow_welcome_description">This application helps with consensual forensic analysis of Android devices to identify signs of compromise or surveillance.
+    \n\n
+    The absence of detection from this app does not mean that your device is safe or secure.
+    \n</string>
+    <string name="slideshow_unsupported_version">Bugbane needs Android 11 or newer. Use AndroidQF or MVT from a trusted computer instead.</string>
+    <string name="slideshow_button_exit">Exit</string>
+    <string name="slideshow_restricted_title">This device is managed</string>
+    <string name="slideshow_restricted_description">Bugbane cannot run on this device: a device administrator (for example a work or school policy) has disabled debugging.</string>
+    <string name="slideshow_restricted_button">Show who manages this device</string>
+    <string name="slideshow_welcome_button">I understand</string>
+
+    <string name="slideshow_wifi_title">Connect to a Trusted Wi-Fi Network</string>
+    <string name="slideshow_wifi_description">To continue, connect your device to a protected Wi-Fi network, such as your home network or a personal hotspot.</string>
+    <string name="slideshow_wifi_button">Open Wi-Fi Settings</string>
+    <string name="slideshow_button_continue">Continue</string>
+
+    <string name="slideshow_notification_title">Enable Notification Permissions</string>
+    <string name="slideshow_notification_description">To use this app, you need to enable notification permissions.
+    \n\n
+    Bugbane shows a notification so you can enter the pairing code for ADB Wireless Debugging.</string>
+    <string name="slideshow_notification_button">Enable</string>
+
+    <string name="slideshow_developer_title">Enable Developer Options</string>
+    <string name="slideshow_developer_description">To use this app, enable Developer Options in your device settings.
+    \n\n
+    The application acquires data using ADB Wireless Debugging, which is available only when Developer Options are enabled.</string>
+    <string name="slideshow_button_text_enable">Enable</string>
+    <string name="slideshow_developer_already_enabled">I\'ve already enabled Developer options, continue</string>
+
+    <!-- ADB wireless-debugging vulnerability warning (CVE-2026-0073) -->
+    <string name="adb_vuln_title">Your device needs an update</string>
+    <string name="adb_vuln_description">This phone is missing an Android security fix (CVE-2026-0073). While Bugbane scans, other people on the same Wi-Fi network could use that flaw to access the phone. Install system updates first.</string>
+    <string name="adb_vuln_network_warning">Can\'t update now? Scan only while connected to a personal hotspot made by another phone or computer you trust — never on shared or public Wi-Fi. Turn Wireless Debugging off right after.</string>
+    <string name="adb_vuln_update_button">Check for updates</string>
+    <string name="adb_vuln_continue_button">I understand, continue anyway</string>
+
+    <!-- Shown when the app leaves the foreground while an acquisition runs -->
+    <string name="notification_channel_scan_in_background">Acquisition in progress</string>
+    <string name="scan_in_background_title">Keep Bugbane open</string>
+    <string name="scan_in_background_text">An acquisition is running. In the background, or with the screen off, it is much slower and the connection can drop. Tap to return to Bugbane and keep the screen on until it finishes.</string>
+
+    <!-- Ongoing notification: wireless debugging is on and the device is unpatched -->
+    <string name="notification_channel_adb_exposure">Wireless debugging exposure</string>
+    <string name="adb_exposure_notification_title">Turn off Wireless Debugging</string>
+    <string name="adb_exposure_notification_text">This device is missing the CVE-2026-0073 fix and Wireless Debugging is on, so it can be attacked over the network. Turn it off until your next acquisition — tap to open Developer Options.</string>
+
+    <string name="slideshow_wireless_and_pair_title">Enable Wireless Debugging and Pair</string>
+    <string name="slideshow_wireless_and_pair_description">Connect to Wi-Fi, enable ADB Wireless Debugging, tap “Pair device with pairing code,” then enter the code in the Bugbane notification.</string>
+    <string name="slideshow_wireless_and_pair_button">Pair</string>
+
+    <string name="slideshow_wireless_title">Enable Wireless Debugging</string>
+    <string name="slideshow_wireless_description">Connect to Wi-Fi and enable ADB Wireless Debugging.</string>
+
+    <string name="slideshow_ready_title">Ready to Start</string>
+    <string name="slideshow_ready_description">You\'re all set. You can now acquire data and run analyses, then share results with trusted third parties.</string>
+    <string name="slideshow_ready_button">Get Started</string>
+
+    <string name="button_working_adb_pairing">Waiting for ADB Pairing…</string>
+
+    <!-- Home screen checklist strings -->
+    <string name="home_checklist_title">Forensic Checklist</string>
+    <string name="home_scan_button">Start Acquisition</string>
+    <string name="home_scanning_button">Acquiring…</string>
+    <string name="home_permissions_button">Enable Permissions</string>
+    <string name="scan_disable_dialog_title">After each acquisition, it\'s recommended to disable Developer Options until the next session.</string>
+    <string name="scan_disable_dialog_button">Disable</string>
+    <string name="scan_disable_dialog_close_button">Close</string>
+    <string name="scan_cancel_button">Stop Acquisition</string>
+    <string name="scan_cancelling_button">Cancelling...</string>
+    <string name="scan_module_running">Running %1$s: %2$s</string>
+    <string name="scan_module_completed">Completed %1$s: %2$s</string>
+    <!-- Acquisition steps shown under the running module -->
+    <string name="step_copying_file">Copying %1$s</string>
+    <string name="step_bugreport_generating">Waiting for Android to generate the bugreport, this can take a few minutes</string>
+    <string name="step_bugreport_generating_percent">Android is generating the bugreport: %1$d%%</string>
+    <string name="step_bugreport_copying">Copying the bugreport</string>
+    <string name="step_packages_listing">Listing installed apps</string>
+    <string name="step_packages_paths">Locating app files</string>
+    <string name="step_packages_apk">Checking %1$s (%2$d of %3$d)</string>
+    <string name="step_packages_copying">Copying suspicious app %1$s</string>
+    <string name="step_packages_copying_app">Copying app %1$s</string>
+    <string name="step_dumpsys_service">Collecting the state of %1$s</string>
+    <string name="step_logcat_current">Copying the system log</string>
+    <string name="step_logcat_old">Copying the system log from before the last reboot</string>
+    <string name="step_files_listing">Listing files in %1$s</string>
+    <string name="scan_acquisition_failed_message">Warning: Acquisition is incomplete.\nYou can find it in the Acquisitions screen.\nFailed modules: %1$s</string>
+    <string name="scan_acquisition_failed_rescan">Perform another acquisition</string>
+    <string name="scan_acquisition_low_space_message">Skipped, not enough free space: %1$s</string>
+    <string name="scan_acquisition_low_space_dismiss">OK</string>
+
+    <string name="beta_label" translatable="false">Beta</string>
+    <string name="beta_warning_title">Beta Version Warning</string>
+    <string name="beta_warning_message">This is a beta version: use it at your own risk. Please report any bugs on GitHub.</string>
+    <string name="beta_warning_github_url" translatable="false">https://github.com/osservatorionessuno/bugbane/issues</string>
+    <string name="beta_warning_understand">I understand</string>
+    <string name="beta_warning_quit">Quit the app</string>
+
+    <!-- Settings screen strings -->
+    <string name="settings_general">General Settings</string>
+    <string name="settings_developer_options">Disable Developer Options</string>
+    <string name="settings_developer_options_desc">Disable Developer Options after each session and re-enable them only when needed.</string>
+    <string name="settings_indicators_title">Indicators of Compromise (IoCs)</string>
+    <string name="settings_indicators_version">Version: %1$s</string>
+    <string name="settings_indicators_last_fetch">Last fetch: %1$s</string>
+    <string name="settings_indicators_last_update">Last update: %1$s</string>
+    <string name="settings_indicators_count">Indicators: %1$s</string>
+    <string name="settings_indicators_desc">Indicators of compromise (IoCs) identify signs of infection or surveillance on Android devices.</string>
+    <string name="settings_custom_indicators_title">Custom indicators</string>
+    <string name="settings_custom_indicators_desc">Import your own indicator files (STIX 2, as used by MVT). Analyses use them together with the built-in set.</string>
+    <string name="settings_custom_indicators_import">Import indicators file</string>
+    <string name="settings_custom_indicators_empty">No custom indicators imported.</string>
+    <plurals name="settings_custom_indicators_count">
+        <item quantity="one">%1$d indicator</item>
+        <item quantity="other">%1$d indicators</item>
+    </plurals>
+    <string name="settings_custom_indicators_families">Families: %1$s</string>
+    <string name="settings_custom_indicators_imported_on">Imported %1$s</string>
+    <string name="settings_custom_indicators_sha256">SHA-256</string>
+    <string name="settings_custom_indicators_remove">Remove %1$s</string>
+    <string name="settings_custom_indicators_remove_title">Remove custom indicators?</string>
+    <string name="settings_custom_indicators_remove_message">%1$s will no longer be used in analyses.</string>
+    <string name="settings_custom_indicators_remove_confirm">Remove</string>
+    <string name="settings_custom_indicators_removed">Custom indicators removed</string>
+    <string name="settings_custom_indicators_success">Imported %1$s</string>
+    <string name="settings_custom_indicators_duplicate">This file is already imported</string>
+    <string name="settings_custom_indicators_malformed">Not a valid JSON file</string>
+    <string name="settings_custom_indicators_unsupported">Not a STIX 2 indicators file</string>
+    <string name="settings_custom_indicators_none_found">No usable indicators found in this file</string>
+    <string name="settings_custom_indicators_too_large">File too large (max %1$d MB)</string>
+    <string name="settings_custom_indicators_read_error">Couldn\'t read the selected file</string>
+    <string name="settings_about">About Us &amp; Credits</string>
+    <string name="settings_about_desc">Bugbane is an open-source project developed by Osservatorio Nessuno OdV.</string>
+    <string name="settings_version">Bugbane version: %1$s</string>
+
+    <!-- Indicator update notification -->
+    <string name="notification_channel_indicators">Indicators</string>
+    <string name="notification_indicators_updated">Downloaded %1$d new indicators</string>
+
+    <!-- Crash report notification (ACRA) -->
+    <string name="notification_channel_crash">Crash reports</string>
+    <string name="crash_notification_channel_desc">Shown when Bugbane crashes so you can send a report to the developers.</string>
+    <string name="crash_notification_title">Bugbane crashed</string>
+    <string name="crash_notification_text">Tap to send a crash report by email.</string>
+    <string name="crash_notification_ticker">Bugbane crashed — tap to send a report</string>
+    <string name="crash_report_mail_subject">Bugbane crash report</string>
+    <string name="crash_report_mail_body">A crash report is attached. Please describe what you were doing when the app crashed.</string>
+
+    <!-- Acquisitions screen strings -->
+    <string name="acquisitions_title">Acquisitions</string>
+    <string name="acquisitions_rename">Rename</string>
+    <string name="acquisitions_delete">Delete</string>
+    <string name="acquisitions_delete_confirm_title">Delete Acquisition</string>
+    <string name="acquisitions_delete_confirm_message">Are you sure you want to delete %1$s? This action cannot be undone.</string>
+    <string name="acquisitions_deleted_message">%1$s deleted</string>
+    <string name="acquisitions_empty_message">No acquisitions yet. Perform one to see it here.</string>
+    <string name="acquisitions_rename_invalid">Invalid name</string>
+    <string name="acquisitions_rename_failed">Unable to rename acquisition</string>
+
+    <!-- Scan/Analysis screen strings -->
+    <string name="scan_welcome_title">Acquire Data</string>
+    <string name="scan_welcome_description">Press “Start Acquisition” to begin.</string>
+
+    <!-- ADB Pairing Service strings -->
+    <string name="notification_channel_adb_pairing">ADB Pairing</string>
+    <string name="notification_adb_pairing_succeed_title">ADB Pairing Successful</string>
+    <string name="notification_adb_pairing_succeed_text">Tap to continue in Bugbane.</string>
+    <string name="notification_adb_pairing_failed_title">ADB Pairing Failed</string>
+    <string name="notification_adb_pairing_failed_text">Wrong code? Open “Pair device with pairing code” again and tap Retry.</string>
+    <string name="notification_adb_pairing_retry">Retry</string>
+    <string name="notification_adb_pairing_input_code">Enter pairing code</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Searching for ADB pairing service</string>
+    <string name="notification_adb_pairing_searching_for_service_text">Turn on Wireless debugging, then tap “Pair device with pairing code”.</string>
+    <string name="notification_guide_developer_title">Enable Developer options</string>
+    <string name="notification_guide_developer_text">Tap “Build number” seven times, then come back to Bugbane.</string>
+    <string name="notification_guide_developer_done_title">Developer options enabled</string>
+    <string name="notification_guide_developer_done_text">Tap to continue in Bugbane.</string>
+    <string name="notification_adb_pairing_stop_searching">Stop searching</string>
+    <string name="notification_adb_pairing_service_found_title">ADB pairing service found on port %d</string>
+    <string name="notification_adb_pairing_working_title">Pairing with ADB service</string>
+
+    <!-- Acquisition details strings -->
+    <string name="acquisition_details_title">Acquisition Details</string>
+    <string name="acquisition_details_size">Size: %1$s</string>
+    <string name="acquisition_details_name">Name: %1$s</string>
+    <string name="acquisition_details_completed">Completed: %1$s</string>
+    <string name="acquisition_details_files">Files</string>
+    <string name="acquisition_details_view_files">View files</string>
+    <string name="acquisition_analyses_date">Analysis Date</string>
+    <string name="acquisition_analyses_indicators">Indicator Version</string>
+    <string name="acquisition_analyses_level">Level</string>
+    <string name="acquisition_details_export">Export</string>
+    <string name="acquisition_details_share">Share</string>
+    <string name="acquisition_details_rescan">Run Analysis</string>
+    <string name="analysis_in_progress">Analysis in progress...</string>
+    <string name="export_in_progress">Export in progress...</string>
+
+    <!-- Messages for export/share passphrases -->
+    <string name="acquisition_export_passphrase">The exported archive is encrypted because it may contain private information. The password is shown only once:\n\n%1$s</string>
+    <string name="acquisition_share_message">Acquisition archive. Passphrase: %1$s</string>
+    <string name="acquisition_passphrase_copy">Copy to clipboard</string>
+    <string name="acquisition_passphrase_close">Close</string>
+
+    <!-- Acquisition protection: system prompts (biometric / credential) -->
+    <string name="acquisition_protect_prompt_title">Protect acquisitions</string>
+    <string name="acquisition_protect_prompt_subtitle">Confirm your screen lock to protect acquisition data on this device</string>
+    <string name="acquisition_unlock_prompt_title">Unlock acquisitions</string>
+    <string name="acquisition_unlock_prompt_subtitle">Confirm your screen lock to read this acquisition</string>
+
+    <!-- Acquisition protection: password unlock dialog -->
+    <string name="acquisition_unlock_password_title">Enter acquisition password</string>
+    <string name="acquisition_password_label">Acquisition password</string>
+    <string name="acquisition_unlock_password_wrong">Incorrect password</string>
+    <string name="acquisition_unlock_password_checking">Checking password…</string>
+    <string name="acquisition_unlock_button">Unlock</string>
+    <string name="acquisition_unlock_failed">Couldn\'t unlock acquisition storage</string>
+
+    <!-- Onboarding: acquisition protection step (fingerprint) -->
+    <string name="slideshow_protection_title">Protect your acquisitions</string>
+    <string name="slideshow_protection_biometric_description">Acquisitions are encrypted and the key is locked to your fingerprint or screen lock, so not even a forensic tool can read them without you.\n\nRemoving the screen lock erases the key. To keep acquisitions readable in that case, set an acquisition password in Settings.</string>
+    <string name="slideshow_protection_biometric_button">Protect with screen lock</string>
+    <string name="slideshow_protection_error">Couldn\'t set up acquisition protection. Please try again.</string>
+
+    <!-- Post-acquisition: set a password (tutorial-style screen) -->
+    <string name="set_password_title">Set an acquisition password</string>
+    <string name="set_password_mandatory_description">This device has no screen lock, so a password is the only protection. It is needed to open or export acquisitions and can\'t be recovered. Leaving without one discards this acquisition.</string>
+    <string name="set_password_tee_description">Add a password for stronger protection: on this device it guards acquisitions against a forensic tool better than the screen lock alone.</string>
+    <string name="set_password_se_description">Optionally add a password on top of your screen lock. Both are then needed to read acquisitions, even if this phone is fully compromised, and they stay readable if you remove the screen lock.</string>
+
+    <!-- Screen lock removed: the biometric-gated key was permanently invalidated -->
+    <string name="acquisition_identity_lost_title">Acquisitions can no longer be unlocked</string>
+    <string name="acquisition_identity_lost_message">Your screen lock was removed, so Android erased the key protecting your acquisitions; they can no longer be decrypted.\n\nReset protection to keep using Bugbane. The old acquisitions will be removed.</string>
+    <string name="acquisition_identity_lost_reset">Reset protection</string>
+
+    <!-- Re-establish protection (onboarding chooser + post-invalidation recovery) -->
+    <string name="protection_recovery_description">Set up protection again to keep using Bugbane: add a screen lock, or set an acquisition password that survives a lock removal.</string>
+    <string name="protection_set_screen_lock">Set a screen lock</string>
+    <string name="protection_use_password">Set a password instead</string>
+    <string name="protection_set_password">Set a password</string>
+    <string name="set_password_chooser_description">Choose an acquisition password. It is needed to open or export acquisitions, can\'t be recovered, and keeps them protected if the screen lock is later removed.</string>
+    <string name="set_password_field_label">Password</string>
+    <string name="set_password_confirm_label">Confirm password</string>
+    <string name="set_password_too_short">Use at least %1$d characters</string>
+    <string name="set_password_mismatch">Passwords don\'t match</string>
+    <string name="set_password_set_button">Set password</string>
+    <string name="set_password_skip_button">Not now</string>
+    <string name="set_password_skip_link">Continue without a password</string>
+    <string name="set_password_error">Couldn\'t set the password. Please try again.</string>
+    <string name="set_password_skip_tee_title">Continue without a password?</string>
+    <string name="set_password_skip_tee_message">Without a password, only your screen lock protects acquisitions: a forensic tool, or someone who learns your PIN, may read them. Use a strong screen lock of at least 10 characters, ideally letters and numbers.</string>
+    <string name="set_password_skip_tee_confirm">Continue anyway</string>
+    <string name="set_password_skip_tee_cancel">Set a password</string>
+
+    <!-- Settings: change acquisition password -->
+    <string name="settings_change_password">Acquisition password</string>
+    <string name="settings_change_password_desc">Change the password that protects your acquisitions.</string>
+    <string name="settings_change_password_button">Change password</string>
+    <string name="settings_change_password_current">Current password</string>
+    <string name="settings_change_password_new">New password</string>
+    <string name="settings_change_password_confirm">Change</string>
+    <string name="settings_change_password_success">Acquisition password changed</string>
+    <string name="settings_change_password_error">Couldn\'t change the password</string>
+
+    <!-- Settings: manage protection factors -->
+    <string name="settings_protection_title">Protection factors</string>
+    <string name="settings_add_password">Add a password</string>
+    <string name="settings_add_password_desc">Require a password in addition to your fingerprint or screen lock.</string>
+    <string name="settings_remove_password">Remove password</string>
+    <string name="settings_remove_password_desc">Keep only the fingerprint / screen-lock requirement.</string>
+    <string name="settings_remove_fingerprint">Remove fingerprint requirement</string>
+    <string name="settings_remove_fingerprint_desc">Protect with the password alone; it survives removing your screen lock. Do it before removing the lock to keep your acquisitions.</string>
+    <string name="settings_protection_confirm_remove">Remove</string>
+    <string name="settings_protection_updated">Protection updated</string>
+    <string name="settings_auth_mode_title">Unlock confirmation</string>
+    <string name="settings_auth_mode_window">Recent unlock</string>
+    <string name="settings_auth_mode_window_desc">No prompt while the device was unlocked within the last %1$d minutes.</string>
+    <string name="settings_auth_mode_per_op">Every operation</string>
+    <string name="settings_auth_mode_per_op_desc">Confirm your fingerprint or screen lock every time.</string>
+    <string name="settings_protection_error">Couldn\'t update protection</string>
+
+    <!-- Scan details strings -->
+    <string name="analysis_details_title">Analysis Details</string>
+    <string name="analysis_details_artifact">Level</string>
+    <string name="analysis_details_type">Type</string>
+    <string name="analysis_details_ioc">IOC</string>
+    <string name="analysis_details_context_dialog_title">Context</string>
+    <string name="analysis_details_acquisition_completed">Acquisition date: %1$s</string>
+    <string name="analysis_details_analysis_completed">Analysis date: %1$s</string>
+    <string name="analysis_details_share">Share results</string>
+    <string name="analysis_delete">Delete Analysis</string>
+    <string name="analysis_delete_confirm_title">Delete Analysis</string>
+    <string name="analysis_delete_confirm_message">Are you sure you want to delete this analysis? This action cannot be undone.</string>
+    <string name="analysis_spyware_warning_title">Potential spyware indicators were found. For help, consider contacting a trusted helpline.</string>
+    <string name="analysis_spyware_warning_button">Contact support</string>
+
+    <!-- About screen strings -->
+    <string name="about_organization_title">Osservatorio Nessuno</string>
+    <string name="about_organization_description">Osservatorio Nessuno OdV is a registered non-profit Italian organization, run entirely by volunteers. We are committed to defending the right to privacy, anonymity, freedom of information, expression, and communication, as well as digital rights more broadly.</string>
+    <string name="about_contact_button">Contact Us</string>
+    <string name="about_contact_url">https://osservatorionessuno.org/contacts/</string>
+    <string name="about_donate_button">Donate</string>
+    <string name="about_donate_url">https://osservatorionessuno.org/donate/</string>
+    <string name="about_credits_title">Credits</string>
+    <string name="about_credits_description">Bugbane has been developed by Osservatorio Nessuno OdV with the help of the following volunteers:</string>
+    <string name="credits">Giulio @lsd-cat (maintainer)
+    Davide @thez3ro (maintainer)
+    Rowen @rocodes (maintainer)
+    </string>
+    <string name="more_credits_button">Translators</string>
+    <string name="more_credits_url">https://hosted.weblate.org/credits/bugbane/</string>
+    
+    <string name="spyware_support_url">https://bugbane.org/support/</string>
+
+    <!-- Acquisition completion notification -->
+    <string name="notification_channel_acquisition">Acquisitions</string>
+    <string name="notification_acquisition_complete_title">Acquisition complete</string>
+    <string name="notification_acquisition_complete_text">Tap to view the results</string>
+    <string name="notification_acquisition_complete_analyzed_text">Analysis finished. Tap to view the results</string>
+    <string name="notification_acquisition_failed_title">Acquisition failed</string>
+    <string name="notification_acquisition_failed_text">Failed modules: %1$s</string>
+    <string name="notification_acquisition_low_space_title">Storage ran low</string>
+    <string name="notification_acquisition_low_space_text">Some modules were skipped. Tap to view the results.</string>
+
+    <!-- MVT strings -->
+    <string name="mvt_ioc_title">Indicators of Compromise found</string>
+    <string name="mvt_ioc_message">The following indicators of compromise were found:</string>
+    <string name="mvt_adb_fingerprint_title">ADB Fingerprints</string>
+    <string name="mvt_adb_fingerprint_message">Fingerprints of past devices connected via Android Debug Bridge (ADB) were found:</string>
+    <string name="mvt_adb_host_fingerprint_title">Acquisition ADB key</string>
+    <string name="mvt_adb_host_fingerprint_message">This ADB key belongs to the tool that performed the acquisition:</string>
+    <string name="mvt_appops_risky_permission_title">Apps with risky permissions</string>
+    <string name="mvt_appops_risky_permission_message">The following apps have risky permissions set:</string>
+    <string name="mvt_packages_root_package_title">Root package installed</string>
+    <string name="mvt_packages_root_package_message">The following root-linked apps and packages were found:</string>
+    <string name="mvt_getprop_security_patch_title">Missing security update</string>
+    <string name="mvt_getprop_security_patch_message">This phone has not received security updates for more than six months. Last update:</string>
+    <string name="mvt_mounts_system_title">System partitions mounted as read-write</string>
+    <string name="mvt_mounts_system_message">The following system partitions were mounted as read-write (rw). This may indicate system modifications.</string>
+    <string name="mvt_mounts_suspicious_title">Suspicious mount options</string>
+    <string name="mvt_mounts_suspicious_message">The following partitions have suspicious mount options:</string>
+    <string name="mvt_dangerous_settings_title">Dangerous settings</string>
+    <string name="mvt_dangerous_settings_message">The following dangerous settings were found:</string>
+    <string name="mvt_tombstone_crashes_uid_title">Suspicious crashes</string>
+    <string name="mvt_tombstone_crashes_uid_message">The following suspicious crashes were found:</string>
+    <string name="mvt_files_suspicious_path_title">Suspicious files</string>
+    <string name="mvt_files_suspicious_path_message">The following files were found at suspicious paths:</string>
+    <string name="mvt_packages_non_system_package_title">Packages installed via adb or insecure method</string>
+    <string name="mvt_packages_non_system_package_message">The following packages were installed via adb or another insecure method:</string>
+    <string name="mvt_packages_third_party_store_package_title">Packages installed via a third party store</string>
+    <string name="mvt_packages_third_party_store_package_message">The following packages were installed via a third party store:</string>
+    <string name="mvt_packages_browser_package_title">Packages installed via a browser</string>
+    <string name="mvt_packages_browser_package_message">The following packages were installed via a browser:</string>
+    <string name="mvt_packages_security_package_title">Security package disabled</string>
+    <string name="mvt_packages_security_package_message">The following security-related packages were disabled:</string>
+    <string name="mvt_packages_system_update_package_title">System OTA update package disabled</string>
+    <string name="mvt_packages_system_update_package_message">The following system OTA update packages were disabled:</string>
+    <string name="mvt_root_binaries_title">Root software</string>
+    <string name="mvt_root_binaries_message">The following root software binaries were found:</string>
+    <string name="mvt_dumpsys_receivers_intercept_outgoing_sms_title">Receivers to intercept outgoing SMS messages</string>
+    <string name="mvt_dumpsys_receivers_intercept_outgoing_sms_message">The following receivers were found to intercept outgoing SMS messages:</string>
+    <string name="mvt_dumpsys_receivers_intercept_incoming_sms_title">Receivers to intercept incoming SMS messages</string>
+    <string name="mvt_dumpsys_receivers_intercept_incoming_sms_message">The following receivers were found to intercept incoming SMS messages:</string>
+    <string name="mvt_dumpsys_receivers_intercept_data_sms_title">Receivers to intercept incoming data SMS messages</string>
+    <string name="mvt_dumpsys_receivers_intercept_data_sms_message">The following receivers were found to intercept incoming data SMS messages:</string>
+    <string name="mvt_dumpsys_receivers_intercept_phone_state_title">Receivers monitoring telephony state/incoming calls</string>
+    <string name="mvt_dumpsys_receivers_intercept_phone_state_message">The following receivers were found to monitor telephony state/incoming calls:</string>
+    <string name="mvt_dumpsys_receivers_intercept_outgoing_call_title">Receivers monitoring outgoing calls</string>
+    <string name="mvt_dumpsys_receivers_intercept_outgoing_call_message">The following receivers were found to monitor outgoing calls:</string>
+    <string name="mvt_anr_package_name_title">Suspicious ANR crashes</string>
+    <string name="mvt_anr_package_name_message">The following potentially suspicious ANR crashes were found:</string>
+    <string name="mvt_selinux_status_title">SELinux protection status</string>
+    <string name="mvt_selinux_status_message">SELinux is not being enforced.</string>
+    <string name="mvt_artifact_parse_failed_title">Incomplete analysis</string>
+    <string name="mvt_artifact_parse_failed_message">These parts of the acquisition could not be read, so they were left unanalysed:</string>
+
+    <!-- Role slide (once per install) -->
+    <string name="slideshow_role_title">Who is using Bugbane?</string>
+    <string name="slideshow_role_description">Bugbane checks this phone for signs of spyware.\n\nAnalysts scanning other people\'s devices from this phone should choose analyst mode below. The choice is permanent: to change it, clear the app\'s data.</string>
+    <string name="slideshow_role_user_button">Check this device</string>
+    <string name="slideshow_role_analyst_button">I\'m an analyst: scan other devices instead</string>
+    <string name="slideshow_protection_analyst_description">An analyst install holds other people\'s data, so a screen lock and an acquisition password are both required. Set a screen lock first if this phone has none.</string>
+    <string name="set_password_analyst_description">Choose the acquisition password. With your screen lock, it is needed to open or export acquisitions. It can\'t be recovered, so store it safely.</string>
+
+    <!-- Analyst home -->
+    <string name="home_scan_device_button">Scan a device</string>
+    <string name="scan_analyst_welcome_title">Scan a device</string>
+    <string name="scan_analyst_welcome_description">Have the device to scan at hand and a USB cable if possible, then press “Scan a device”.</string>
+
+    <!-- Analyst scan wizard -->
+    <string name="remote_transport_title">How is the device connected?</string>
+    <string name="remote_transport_description">A USB cable is faster and more reliable. Over Wi‑Fi, this phone shares a network with no internet access for the other device to join.</string>
+    <string name="remote_transport_usb_button">Via USB</string>
+    <string name="remote_transport_wifi_direct_button">Via Wi‑Fi Direct</string>
+    <string name="remote_transport_hotspot_button">Via Wi‑Fi hotspot</string>
+    <string name="remote_transport_usb_unsupported">This phone can\'t act as a USB host.</string>
+    <string name="remote_next_button">Next</string>
+    <string name="remote_retry_button">Retry</string>
+    <string name="remote_error_title">Something went wrong</string>
+    <string name="remote_usb_cable_title">Connect the cable</string>
+    <string name="remote_usb_cable_description">Connect the two phones with a USB cable.</string>
+    <string name="remote_usb_role_title">Swap the USB roles</string>
+    <string name="remote_usb_role_description">The other device is controlling this phone\'s USB port. Open the USB notification on this phone and set “USB controlled by” to “Connected device”.</string>
+    <string name="remote_usb_debugging_title">Enable USB debugging on the other device</string>
+    <string name="remote_usb_debugging_description">On the device to scan, open Settings › About phone and tap “Build number” seven times to enable Developer options. Then open Developer options and turn on “USB debugging”.</string>
+    <string name="remote_usb_waiting">Waiting for the device…</string>
+    <string name="remote_usb_permission_denied">Access to the USB device was denied. Reconnect the cable and allow Bugbane to access it.</string>
+    <string name="remote_usb_connect_failed">The USB connection failed. Check USB debugging is on and the prompt on the other device was accepted, then retry.</string>
+    <string name="remote_usb_allow_title">Allow USB debugging</string>
+    <string name="remote_usb_allow_description">On the other device, accept “Allow USB debugging?”. Leave “Always allow” unticked so this phone\'s key is not kept on it.</string>
+    <string name="remote_connecting_title">Connecting…</string>
+    <string name="remote_connecting_description">Pairing with the device and opening the connection.</string>
+    <string name="remote_hotspot_title">Join this phone\'s network</string>
+    <string name="remote_hotspot_description">This phone is sharing a Wi‑Fi network without internet. On the device to scan, scan this code with the camera or from Wi‑Fi settings, or enter the details by hand.</string>
+    <string name="remote_hotspot_permission">Android needs the nearby devices permission to share a network. Bugbane does not use your location.</string>
+    <string name="remote_hotspot_permission_button">Allow</string>
+    <string name="remote_hotspot_location_hint">On this Android version, Location must be on for the network to start.</string>
+    <string name="remote_hotspot_error">Couldn\'t share the network. Make sure Wi‑Fi is on and no other Wi‑Fi Direct connection, hotspot or tethering is active, then try again.</string>
+    <string name="remote_hotspot_switch_band">Can\'t see the network? Switch to 2.4 GHz Wi‑Fi Direct</string>
+    <string name="remote_hotspot_keep_open">Keep Bugbane open: on this phone the shared network stops if you leave the app.</string>
+    <string name="remote_wifi_pairing_title">Pair with the device</string>
+    <string name="remote_wifi_pairing_description">On the device to scan, enable Developer options (tap “Build number” seven times in About phone), then open Developer options › Wireless debugging, turn it on, tap “Pair device with QR code” and scan this code.</string>
+    <string name="remote_wifi_waiting">Waiting for the device to scan the code…</string>
+    <string name="remote_qr_scanned">QR code %1$d of %2$d scanned</string>
+    <string name="remote_wifi_pairing_failed">Pairing failed. Turn Wireless debugging off and on again on the other device, then retry.</string>
+    <string name="remote_connected_title">Device connected</string>
+    <string name="scan_advanced_options">Advanced options</string>
+    <string name="scan_copy_all_apks">Copy every third-party app</string>
+    <string name="scan_copy_all_apks_desc">Larger and slower acquisition. Otherwise only the apps the analysis flags are copied.</string>
+    <string name="remote_connected_unknown_device">Unknown device</string>
+    <string name="remote_connected_android">Android %1$s</string>
+    <string name="remote_connected_patch">Security patch: %1$s</string>
+    <string name="remote_connected_serial">Serial: %1$s</string>
+    <string name="remote_connected_imei">IMEI: %1$s</string>
+    <string name="remote_connected_android_id">Android ID: %1$s</string>
+    <string name="remote_connected_description">Check this is the right device, then start the acquisition.</string>
+    <string name="remote_disconnect_button">Disconnect</string>
+    <string name="remote_wifi_connect_failed">The device was paired but could not be reached. Check it is still on this phone\'s network with Wireless debugging on, then retry.</string>
+
+    <!-- Acquisition device identity -->
+    <string name="acquisitions_completed">Completed: %1$s</string>
+    <string name="acquisition_details_incomplete">This acquisition is incomplete</string>
+    <string name="acquisition_details_cancelled">This acquisition was cancelled before it finished</string>
+    <string name="acquisition_details_module_failed">%1$s failed</string>
+    <string name="acquisition_details_module_failed_error">%1$s failed: %2$s</string>
+    <string name="acquisition_details_modules_skipped">Skipped because storage ran out: %1$s</string>
+    <string name="acquisition_details_device">Device: %1$s</string>
+    <string name="acquisition_details_transport">Connection: %1$s</string>
+    <string name="acquisition_transport_local">this phone (wireless debugging)</string>
+    <string name="acquisition_transport_usb">USB cable</string>
+    <string name="acquisition_transport_wifi">Wi‑Fi Direct network “%1$s”</string>
+    <string name="acquisition_transport_hotspot">Wi‑Fi hotspot “%1$s”</string>
+
+    <!-- Settings: role -->
+    <string name="settings_role_title">Mode</string>
+    <string name="settings_role_user">User: this phone is the one being checked.</string>
+    <string name="settings_role_analyst">Analyst: other devices are scanned from this phone.</string>
+    <string name="settings_role_desc">The mode is permanent. To change it, clear the app\'s storage from App info; this deletes every acquisition.</string>
+    <string name="settings_role_button">Open App info</string>
+</resources>

@@ -1186,3 +1186,7 @@ Release v5.3.0 (2026-11-28). Main 782/1 131 → 1 131/1 131, 349 new. Sparks 13/
 ## Parabolic (Nickvision Tube Converter)
 
 Release 2026.5.0 (2026-05-24). App 148/356 → 356/356, 208 new, 0 fuzzy. PO format checked with msgfmt, lint, spelling, svlang, TBX and placeholder checks. Server values verified via API. Default PO header warning retained from upstream.
+
+## Bugbane
+
+Release 0.3.0-beta (2026-12-02). Skipped because it is an Android app, per the user's instruction to wait with Android apps. No upload.
