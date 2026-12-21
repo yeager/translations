@@ -119492,5 +119492,317 @@
       "other": ":meth:`.HttpResponse.set_cookie` och :meth:`.HttpResponse.set_signed_cookie` tillåter nu användning av ``samesite='None'`` (sträng) för att uttryckligen ange att cookien skickas med alla förfrågningar på samma webbplats och mellan olika webbplatser."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3b1213c824c780d25d7fd77dc68c4e79:l:sv",
+    "source": {
+      "other": "The new :meth:`.HttpRequest.accepts` method returns whether the request accepts the given MIME type according to the ``Accept`` HTTP header."
+    },
+    "target": {
+      "other": "Den nya metoden :meth:`.HttpRequest.accepts` returnerar om begäran accepterar den angivna MIME-typen enligt HTTP-rubriken ``Accept``."
+    },
+    "previous_target": {
+      "other": "Den nya :meth:`.HttpRequest.accepts`-metoden returnerar om begäran accepterar den angivna MIME-typen enligt HTTP-headern ``Accept``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c7c9ead9ff71af9ae31f8e635612320a:l:sv",
+    "source": {
+      "other": "The :setting:`SECURE_REFERRER_POLICY` setting now defaults to ``'same-origin'``. With this configured, :class:`~django.middleware.security.SecurityMiddleware` sets the :ref:`referrer-policy` header to ``same-origin`` on all responses that do not already have it. This prevents the ``Referer`` header being sent to other origins. If you need the previous behavior, explicitly set :setting:`SECURE_REFERRER_POLICY` to ``None``."
+    },
+    "target": {
+      "other": "Inställningen :setting:`SECURE_REFERRER_POLICY` har nu standardvärdet ``'same-origin'``. När den är inställd anger :class:`~django.middleware.security.SecurityMiddleware` värdet ``same-origin`` för HTTP-rubriken :ref:`referrer-policy` i alla svar som saknar rubriken. Då skickas HTTP-rubriken ``Referer`` inte till andra ursprung. Om du vill behålla det tidigare beteendet anger du uttryckligen ``None`` för :setting:`SECURE_REFERRER_POLICY`."
+    },
+    "previous_target": {
+      "other": "Inställningen :setting:`SECURE_REFERRER_POLICY` har nu standardvärdet ``'same-origin'``. Med detta konfigurerat ställer :class:`~django.middleware.security.SecurityMiddleware` in :ref:`referrer-policy`-huvudet till ``same-origin`` på alla svar som inte redan har det. Detta förhindrar att rubriken ``Referer`` skickas till andra ursprung. Om du behöver det tidigare beteendet, sätt uttryckligen :setting:`SECURE_REFERRER_POLICY` till ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b62f11232050cac9ed8fa0070ef65bbf:l:sv",
+    "source": {
+      "other": "The default algorithm of :class:`django.core.signing.Signer`, :meth:`django.core.signing.loads`, and :meth:`django.core.signing.dumps` is changed to the SHA-256. Support for signatures made with the old SHA-1 algorithm remains until Django 4.0."
+    },
+    "target": {
+      "other": "Standardalgoritmen för :class:`django.core.signing.Signer`, :meth:`django.core.signing.loads` och :meth:`django.core.signing.dumps` ändras till SHA-256. Stöd för signaturer som skapats med den äldre algoritmen SHA-1 finns kvar till Django 4.0."
+    },
+    "previous_target": {
+      "other": "Standardalgoritmen för :class:`django.core.signing.Signer`, :meth:`django.core.signing.loads`, och :meth:`django.core.signing.dumps` ändras till SHA-256. Stöd för signaturer gjorda med den gamla SHA-1-algoritmen finns kvar fram till Django 4.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2a60f2837ac7eb15d979101cd609e752:l:sv",
+    "source": {
+      "other": "Also, the new ``algorithm`` parameter of the :class:`~django.core.signing.Signer` allows customizing the hashing algorithm."
+    },
+    "target": {
+      "other": "Den nya parametern ``algorithm`` för :class:`~django.core.signing.Signer` gör det också möjligt att anpassa hash-algoritmen."
+    },
+    "previous_target": {
+      "other": "Den nya parametern ``algoritm`` i :class:`~django.core.signing.Signer` gör det också möjligt att anpassa hashingalgoritmen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:281ddd80493f93e3ac364342ece41dd0:l:sv",
+    "source": {
+      "other": "The renamed :ttag:`translate` and :ttag:`blocktranslate` template tags are introduced for internationalization in template code. The older :ttag:`trans` and :ttag:`blocktrans` template tags aliases continue to work, and will be retained for the foreseeable future."
+    },
+    "target": {
+      "other": "Malltaggarna :ttag:`translate` och :ttag:`blocktranslate` introduceras för internationalisering i mallkod och ersätter de äldre malltaggarna. Aliasen :ttag:`trans` och :ttag:`blocktrans` fortsätter att fungera och behålls under överskådlig framtid."
+    },
+    "previous_target": {
+      "other": "De omdöpta :ttag:`translate` och :ttag:`blocktranslate` malltaggarna introduceras för internationalisering i mallkoden. De äldre malltaggarnas alias :ttag:`trans` och :ttag:`blocktrans` fortsätter att fungera och kommer att behållas under överskådlig framtid."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:159dd5b43126c603bdcae29f46e3018d:l:sv",
+    "source": {
+      "other": "The :ttag:`include` template tag now accepts iterables of template names."
+    },
+    "target": {
+      "other": "Malltaggen :ttag:`include` godtar nu itererbara samlingar av mallnamn."
+    },
+    "previous_target": {
+      "other": "Malltaggen :ttag:`include` accepterar nu iterabler av mallnamn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:53f619404c4daf689e75750c41f516c8:l:sv",
+    "source": {
+      "other": ":class:`~django.test.SimpleTestCase` now implements the ``debug()`` method to allow running a test without collecting the result and catching exceptions. This can be used to support running tests under a debugger."
+    },
+    "target": {
+      "other": ":class:`~django.test.SimpleTestCase` har nu metoden ``debug()``, som gör det möjligt att köra ett test utan att samla in testresultatet eller fånga undantag. Det kan användas för att köra tester i en debugger."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.SimpleTestCase` implementerar nu metoden ``debug()`` som gör det möjligt att köra ett test utan att samla in resultatet och fånga upp undantag. Detta kan användas för att stödja körning av tester under en debugger."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75cb043160bbf9ea291b0709f038674d:l:sv",
+    "source": {
+      "other": "The new :setting:`MIGRATE <TEST_MIGRATE>` test database setting allows disabling of migrations during a test database creation."
+    },
+    "target": {
+      "other": "Den nya inställningen :setting:`MIGRATE <TEST_MIGRATE>` för testdatabaser gör det möjligt att inaktivera migreringar när en testdatabas skapas."
+    },
+    "previous_target": {
+      "other": "Den nya inställningen :setting:`MIGRATE <TEST_MIGRATE>` för testdatabaser gör det möjligt att inaktivera migreringar under skapandet av en testdatabas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e47b4a38732a4336b06a6506f5120eb3:l:sv",
+    "source": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` can now discard output for passing tests using the :option:`test --buffer` option."
+    },
+    "target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` kan nu undertrycka utdata från godkända tester med alternativet :option:`test --buffer`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` kan nu kassera utdata för godkända tester med hjälp av :option:`test --buffer`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:331f8aa18eb1d779373ecf1af23cedfc:l:sv",
+    "source": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` now skips running the system checks on databases not :ref:`referenced by tests<testing-multi-db>`."
+    },
+    "target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` hoppar nu över systemkontroller för databaser som inte :ref:`används av testerna <testing-multi-db>`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` hoppar nu över att köra systemkontrollerna på databaser som inte :ref:`refereras av tester<testing-multi-db>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4b0386e0a38ad3b6dda81143dd199def:l:sv",
+    "source": {
+      "other": ":class:`~django.test.TransactionTestCase` teardown is now faster on MySQL due to :djadmin:`flush` command improvements. As a side effect the latter doesn't automatically reset sequences on teardown anymore. Enable :attr:`.TransactionTestCase.reset_sequences` if your tests require this feature."
+    },
+    "target": {
+      "other": "Rensningen efter :class:`~django.test.TransactionTestCase` går nu snabbare i MySQL tack vare förbättringar i kommandot :djadmin:`flush`. Som en bieffekt återställs sekvenser inte längre automatiskt vid rensningen. Aktivera :attr:`.TransactionTestCase.reset_sequences` om testerna behöver återställa sekvenser."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.TransactionTestCase` teardown är nu snabbare på MySQL på grund av förbättringar av kommandot :djadmin:`flush`. Som en bieffekt återställer det senare inte automatiskt sekvenser vid nedmontering längre. Aktivera :attr:`.TransactionTestCase.reset_sequences` om dina tester kräver den här funktionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a3660fafef3d4aa70cd96a965558e88:l:sv",
+    "source": {
+      "other": ":ref:`Path converters <registering-custom-path-converters>` can now raise ``ValueError`` in ``to_url()`` to indicate no match when reversing URLs."
+    },
+    "target": {
+      "other": ":ref:`Sökvägskonverterare <registering-custom-path-converters>` kan nu kasta ``ValueError`` i ``to_url()`` för att ange att ingen träff finns när URL:er återskapas."
+    },
+    "previous_target": {
+      "other": ":ref:`Path converters <registering-custom-path-converters>` kan nu skapa ``ValueError`` i ``to_url()`` för att indikera att det inte finns någon matchning när URL:er vänds."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3d93b20719d69ba0605824c24a8a1c2d:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.encoding.filepath_to_uri` now supports :class:`pathlib.Path`."
+    },
+    "target": {
+      "other": ":func:`~django.utils.encoding.filepath_to_uri` stöder nu :class:`pathlib.Path`."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.encoding.filepath_to_uri` stöder nu :class:`pathlib.Path`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f67f2d285c7b546c054ef9f9dbffe8ca:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.dateparse.parse_duration` now supports comma separators for decimal fractions in the ISO 8601 format."
+    },
+    "target": {
+      "other": ":func:`~django.utils.dateparse.parse_duration` stöder nu komma som decimaltecken för decimaldelar i ISO 8601-format."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.dateparse.parse_duration` stöder nu kommaseparatorer för decimalfraktioner i ISO 8601-formatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e3e27cd71d30f47be9db70ddd4e8a2be:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.dateparse.parse_datetime`, :func:`~django.utils.dateparse.parse_duration`, and :func:`~django.utils.dateparse.parse_time` now support comma separators for milliseconds."
+    },
+    "target": {
+      "other": ":func:`~django.utils.dateparse.parse_datetime`, :func:`~django.utils.dateparse.parse_duration` och :func:`~django.utils.dateparse.parse_time` stöder nu komma som decimaltecken för millisekunder."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.dateparse.parse_datetime`, :func:`~django.utils.dateparse.parse_duration` och :func:`~django.utils.dateparse.parse_time` stöder nu kommaseparatorer för millisekunder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2b633015ea791e800d0a67f3b9a4dc4c:l:sv",
+    "source": {
+      "other": "The SQLite backend now supports :class:`pathlib.Path` for the ``NAME`` setting."
+    },
+    "target": {
+      "other": "SQLite-databasmotorn stöder nu :class:`pathlib.Path` för inställningen ``NAME``."
+    },
+    "previous_target": {
+      "other": "SQLite-backend har nu stöd för :class:`pathlib.Path` för inställningen ``NAME``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:82f806f090075276a85a847b321c2141:l:sv",
+    "source": {
+      "other": "The ``settings.py`` generated by the :djadmin:`startproject` command now uses :class:`pathlib.Path` instead of :mod:`os.path` for building filesystem paths."
+    },
+    "target": {
+      "other": "Filen ``settings.py`` som skapas med kommandot :djadmin:`startproject` använder nu :class:`pathlib.Path` i stället för :mod:`os.path` för att skapa sökvägar i filsystemet."
+    },
+    "previous_target": {
+      "other": "``settings.py`` som genereras av kommandot :djadmin:`startproject` använder nu :class:`pathlib.Path` istället för :mod:`os.path` för att bygga filsystemssökvägar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d5fc826d961c7c4eff861712cf4bb375:l:sv",
+    "source": {
+      "other": "The :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` setting is now allowed on databases that support time zones."
+    },
+    "target": {
+      "other": "Inställningen :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` kan nu anges för databaser som stöder tidszoner."
+    },
+    "previous_target": {
+      "other": "Inställningen :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` är nu tillåten för databaser som stöder tidszoner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:89a4ba806ecd932a6d0e4ffa54c6b030:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.fetch_returned_insert_columns()`` now requires an additional ``returning_params`` argument."
+    },
+    "target": {
+      "other": "``DatabaseOperations.fetch_returned_insert_columns()`` kräver nu ytterligare argumentet ``returning_params``."
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations.fetch_returned_insert_columns()`` kräver nu ett ytterligare ``returning_params`` argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a4f0bbeaf8695cd1e2d5eeecf8665b85:l:sv",
+    "source": {
+      "other": "``connection.timezone`` property is now ``'UTC'`` by default, or the :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` when :setting:`USE_TZ` is ``True`` on databases that support time zones. Previously, it was ``None`` on databases that support time zones."
+    },
+    "target": {
+      "other": "Egenskapen ``connection.timezone`` har nu standardvärdet ``'UTC'``. I databaser som stöder tidszoner får den i stället värdet från :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` när :setting:`USE_TZ` är ``True``. Tidigare var värdet ``None`` i databaser med stöd för tidszoner."
+    },
+    "previous_target": {
+      "other": "egenskapen ``connection.timezone`` är nu ``'UTC'`` som standard, eller :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` när :setting:`USE_TZ` är ``True`` på databaser som stöder tidszoner. Tidigare var det ``None`` på databaser som stödjer tidszoner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:998f8dc9e2db3d4e9b5750de3db4b5b9:l:sv",
+    "source": {
+      "other": "``connection._nodb_connection`` property is changed to the ``connection._nodb_cursor()`` method and now returns a context manager that yields a cursor and automatically closes the cursor and connection upon exiting the ``with`` statement."
+    },
+    "target": {
+      "other": "Egenskapen ``connection._nodb_connection`` har ersatts med metoden ``connection._nodb_cursor()``. Metoden returnerar nu en kontexthanterare som ger en markör och automatiskt stänger markören och anslutningen när ``with``-satsen avslutas."
+    },
+    "previous_target": {
+      "other": "egenskapen ``connection._nodb_connection`` ändras till metoden ``connection._nodb_cursor()`` och returnerar nu en kontexthanterare som ger en markör och automatiskt stänger markören och anslutningen när ``with``-satsen avslutas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a7a04ac6382007e81a99a75ed6741c95:l:sv",
+    "source": {
+      "other": "``DatabaseClient.runshell()`` now requires an additional ``parameters`` argument as a list of extra arguments to pass on to the command-line client."
+    },
+    "target": {
+      "other": "``DatabaseClient.runshell()`` kräver nu ytterligare argumentet ``parameters``, en lista med extra argument som skickas vidare till kommandoradsklienten."
+    },
+    "previous_target": {
+      "other": "``DatabaseClient.runshell()`` kräver nu ett ytterligare ``parameters`` argument som en lista med extra argument att skicka vidare till kommandoradsklienten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a24b8094db35b9a7ccec7e645d36a89c:l:sv",
+    "source": {
+      "other": "The ``sequences`` positional argument of ``DatabaseOperations.sql_flush()`` is replaced by the boolean keyword-only argument ``reset_sequences``. If ``True``, the sequences of the truncated tables will be reset."
+    },
+    "target": {
+      "other": "Det positionella argumentet ``sequences`` i ``DatabaseOperations.sql_flush()`` ersätts med det booleska argumentet ``reset_sequences``, som endast kan anges med nyckelord. Om det är ``True`` återställs sekvenserna för de tömda tabellerna."
+    },
+    "previous_target": {
+      "other": "Det positionella argumentet ``sequences`` i ``DatabaseOperations.sql_flush()`` ersätts av det booleska nyckelordsbara argumentet ``reset_sequences``. Om ``True``, kommer sekvenserna för de avkortade tabellerna att återställas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cd6017b9d7e631e111f57044e2329923:l:sv",
+    "source": {
+      "other": "The ``allow_cascade`` argument of ``DatabaseOperations.sql_flush()`` is now a keyword-only argument."
+    },
+    "target": {
+      "other": "Argumentet ``allow_cascade`` i ``DatabaseOperations.sql_flush()`` kan nu endast anges med nyckelord."
+    },
+    "previous_target": {
+      "other": "Argumentet ``allow_cascade`` i ``DatabaseOperations.sql_flush()`` är nu ett argument som endast innehåller nyckelord."
+    },
+    "readback_verified": true
   }
 ]
