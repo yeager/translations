@@ -746,3 +746,7 @@ App: 281 ändringar verifierade, 100 %. Lint, stavning och TBX kontrollerade. St
 ## majority-judgment-web-app
 
 257 gränssnittssträngar och 14 e-poststrängar verifierade på servern. Lint, stavning och TBX kontrollerade. Senaste tagg v1.1.
+
+## pretendonetwork
+
+Website 91 och Juxtaposition 129 strängar verifierade på servern. Lint, stavning och TBX kontrollerade. Weblate normaliserar br-taggar. Inkay gav inget giltigt statistikresultat och behöver kontrolleras separat.
