@@ -674,3 +674,7 @@ how-to-misunderstand-free-software: 32 ändringar nu verifierade, inklusive HTML
 ## getgnulinux
 
 stand-for-a-free-society: 26 verifierade ändringar. Lint, stavning och TBX kontrollerade.
+
+## getgnulinux
+
+frequently-asked-questions: 56 ändringar verifierade. Lint, stavning och TBX kontrollerade.
