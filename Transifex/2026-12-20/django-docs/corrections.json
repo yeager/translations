@@ -11620,5 +11620,200 @@
       "other": "I exemplet skapas en fil i ``templates/admin/base_site.html`` som använder den konfigurerade katalogen ``templates`` på projektnivå för att åsidosätta ``admin/base_site.html``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e851fc46c87d6b77eb93044487ce9383",
+    "source": {
+      "other": "This technique works because the template loader does not consider the already loaded override template (at ``templates/admin/base_site.html``) when resolving the ``extends`` tag. Combined with ``block.super`` it is a powerful technique to make small customizations."
+    },
+    "target": {
+      "other": "Tekniken fungerar eftersom malladdaren bortser från den redan inlästa ersättningsmallen (i ``templates/admin/base_site.html``) när den tolkar taggen ``extends``. Tillsammans med ``block.super`` är det ett smidigt sätt att göra små anpassningar."
+    },
+    "previous_target": {
+      "other": "Den här tekniken fungerar eftersom malladdaren inte tar hänsyn till den redan laddade override-mallen (på ``templates/admin/base_site.html``) när den löser ``extends``-taggen. Kombinerat med ``block.super`` är det en kraftfull teknik för att göra små anpassningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3d482c3f4ac7ac415f2a31e1af279823",
+    "source": {
+      "other": "The basic outline of putting static files into production consists of two steps: run the :djadmin:`collectstatic` command when static files change, then arrange for the collected static files directory (:setting:`STATIC_ROOT`) to be moved to the static file server and served. Depending on the ``staticfiles`` :setting:`STORAGES` alias, files may need to be moved to a new location manually or the :func:`post_process <django.contrib.staticfiles.storage.StaticFilesStorage.post_process>` method of the ``Storage`` class might take care of that."
+    },
+    "target": {
+      "other": "Driftsättningen av statiska filer består i grunden av två steg. Kör kommandot :djadmin:`collectstatic` när filerna ändras och se sedan till att katalogen med de insamlade filerna (:setting:`STATIC_ROOT`) flyttas till servern för statiska filer och att filerna tillhandahålls där. Beroende på aliaset ``staticfiles`` i :setting:`STORAGES` kan du behöva flytta filerna manuellt, eller så sköter metoden :func:`post_process <django.contrib.staticfiles.storage.StaticFilesStorage.post_process>` i klassen ``Storage`` det."
+    },
+    "previous_target": {
+      "other": "Den grundläggande beskrivningen av att sätta statiska filer i produktion består av två steg: kör kommandot :djadmin:`collectstatic` när statiska filer ändras, ordna sedan så att den samlade katalogen för statiska filer (:setting:`STATIC_ROOT`) flyttas till servern för statiska filer och serveras. Beroende på aliaset ``staticfiles`` :setting:`STORAGES` kan filer behöva flyttas till en ny plats manuellt eller så kan metoden :func:`post_process <django.contrib.staticfiles.storage.StaticFilesStorage.post_process>` i klassen ``Storage`` ta hand om det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2bae9696c115803c4a836c0f4955147c",
+    "source": {
+      "other": "As with all deployment tasks, the devil's in the details. Every production setup will be a bit different, so you'll need to adapt the basic outline to fit your needs. Below are a few common patterns that might help."
+    },
+    "target": {
+      "other": "Som med alla driftsättningsuppgifter ligger svårigheten i detaljerna. Varje produktionsmiljö ser lite annorlunda ut, så du behöver anpassa grundstegen efter dina behov. Här är några vanliga lösningar som kan vara till hjälp."
+    },
+    "previous_target": {
+      "other": "Som med alla driftsättningsuppgifter ligger djävulen i detaljerna. Varje produktionsinstallation kommer att vara lite annorlunda, så du måste anpassa den grundläggande skissen för att passa dina behov. Nedan finns några vanliga mönster som kan vara till hjälp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1424599b3d4ae6cc68da23965eef96f1",
+    "source": {
+      "other": "While web servers are much better and faster at serving static files, it is possible to have Django serve them using community-maintained packages. There are static file packages highlighted on the `Community Ecosystem`_ page. The Django Packages `Static Builders grid`_ has even more options for you!"
+    },
+    "target": {
+      "other": "Webbservrar är betydligt bättre och snabbare på att tillhandahålla statiska filer, men Django kan göra det med paket som underhålls av gemenskapen. På sidan `Community Ecosystem`_ presenteras paket för statiska filer. Django Packages lista `Static Builders grid`_ har ännu fler alternativ!"
+    },
+    "previous_target": {
+      "other": "Även om webbservrar är betydligt bättre och snabbare på att hantera statiska filer kan Django göra det med paket som underhålls av communityn. På sidan `Community Ecosystem`_ lyfts paket för statiska filer fram. Django Packages `Static Builders grid`_ ger dig ännu fler alternativ!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:642e7ebff137f52a920fee8f47bdfbac",
+    "source": {
+      "other": "Serving the site and your static files from the same server"
+    },
+    "target": {
+      "other": "Tillhandahålla webbplatsen och de statiska filerna från samma server"
+    },
+    "previous_target": {
+      "other": "Servera webbplatsen och dina statiska filer från samma server"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8bbb4ed1047926fa60b80f018b7ba55e",
+    "source": {
+      "other": "If you want to serve your static files from the same server that's already serving your site, the process may look something like:"
+    },
+    "target": {
+      "other": "Om du vill tillhandahålla statiska filer från samma server som redan tillhandahåller webbplatsen kan processen se ut ungefär så här:"
+    },
+    "previous_target": {
+      "other": "Om du vill servera dina statiska filer från samma server som redan serverar din webbplats kan processen se ut ungefär som följer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d94c7c84b010c74e6eda18795a057d2a",
+    "source": {
+      "other": "Push your code up to the deployment server."
+    },
+    "target": {
+      "other": "Skicka koden till driftsättningsservern."
+    },
+    "previous_target": {
+      "other": "Skicka upp din kod till deployment-servern."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:781eec77d64f5410f8307de7b4f6e62a",
+    "source": {
+      "other": "Configure your web server to serve the files in :setting:`STATIC_ROOT` under the URL :setting:`STATIC_URL`. For example, here's :ref:`how to do this with Apache and mod_wsgi <serving-files>`."
+    },
+    "target": {
+      "other": "Konfigurera webbservern så att den tillhandahåller filerna i :setting:`STATIC_ROOT` under webbadressen :setting:`STATIC_URL`. Se till exempel :ref:`hur du gör detta med Apache och mod_wsgi <serving-files>`."
+    },
+    "previous_target": {
+      "other": "Konfigurera din webbserver så att den serverar filerna i :setting:`STATIC_ROOT` under URL:en :setting:`STATIC_URL`. Här är till exempel :ref:`hur man gör detta med Apache och mod_wsgi <serving-files>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:35fc8d642d29814d931f3c30228208f7",
+    "source": {
+      "other": "Serving static files from a dedicated server"
+    },
+    "target": {
+      "other": "Tillhandahålla statiska filer från en separat server"
+    },
+    "previous_target": {
+      "other": "Servering av statiska filer från en dedikerad server"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e7513a042dd7464afcc3021fac89329e",
+    "source": {
+      "other": "Most larger Django sites use a separate web server -- i.e., one that's not also running Django -- for serving static files. This server often runs a different type of web server -- faster but less full-featured. Some common choices are:"
+    },
+    "target": {
+      "other": "De flesta större Django-webbplatser använder en separat webbserver som inte också kör Django för att tillhandahålla statiska filer. Den kör ofta en annan typ av webbserver som är snabbare men har färre funktioner. Några vanliga alternativ är:"
+    },
+    "previous_target": {
+      "other": "De flesta större Django-webbplatser använder en separat webbserver - dvs. en som inte också kör Django - för att servera statiska filer. Denna server kör ofta en annan typ av webbserver - snabbare men mindre fullfjädrad. Några vanliga val är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d2fd3a5ebd0953963e01cc17049011ed",
+    "source": {
+      "other": "Since your static file server won't be running Django, you'll need to modify the deployment strategy to look something like:"
+    },
+    "target": {
+      "other": "Eftersom servern för statiska filer inte kör Django behöver du ändra driftsättningsförfarandet ungefär så här:"
+    },
+    "previous_target": {
+      "other": "Eftersom din statiska filserver inte kommer att köra Django måste du ändra distributionsstrategin så att den ser ut ungefär som följer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:32623d0cb07838adecdac92ce3b6f9a8",
+    "source": {
+      "other": "Push your local :setting:`STATIC_ROOT` up to the static file server into the directory that's being served. `rsync <https://rsync.samba.org/>`_ is a common choice for this step since it only needs to transfer the bits of static files that have changed."
+    },
+    "target": {
+      "other": "Skicka innehållet i din lokala :setting:`STATIC_ROOT` till katalogen som tillhandahålls av servern för statiska filer. `rsync <https://rsync.samba.org/>`_ är ett vanligt val eftersom det bara behöver överföra de delar av filerna som har ändrats."
+    },
+    "previous_target": {
+      "other": "Skicka din lokala :setting:`STATIC_ROOT` upp till den statiska filservern till den katalog som serveras. `rsync <https://rsync.samba.org/>`_ är ett vanligt val för det här steget eftersom det bara behöver överföra de delar av statiska filer som har ändrats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8b44cc32ec2090b00e9aa3956175f410",
+    "source": {
+      "other": "Another common tactic is to serve static files from a cloud storage provider like Amazon's S3 and/or a CDN (content delivery network). This lets you ignore the problems of serving static files and can often make for faster-loading web pages (especially when using a CDN)."
+    },
+    "target": {
+      "other": "Ett annat vanligt sätt är att tillhandahålla statiska filer från en molnlagringstjänst som Amazons S3 och/eller ett innehållsleveransnätverk (CDN). Då slipper du hantera leveransen av statiska filer själv och kan ofta få snabbare laddning av webbsidor, särskilt med ett CDN."
+    },
+    "previous_target": {
+      "other": "En annan vanlig taktik är att servera statiska filer från en molnlagringsleverantör som Amazons S3 och/eller ett CDN (content delivery network). Detta gör att du kan ignorera problemen med att servera statiska filer och kan ofta ge snabbare laddning av webbsidor (särskilt när du använder ett CDN)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cb07e43a80554198dcaf138de226a509",
+    "source": {
+      "other": "When using these services, the basic workflow would look a bit like the above, except that instead of using ``rsync`` to transfer your static files to the server you'd need to transfer the static files to the storage provider or CDN."
+    },
+    "target": {
+      "other": "Med dessa tjänster ser arbetsflödet i stort sett ut som ovan. I stället för att överföra filerna till servern med ``rsync`` överför du dem till lagringsleverantören eller CDN-tjänsten."
+    },
+    "previous_target": {
+      "other": "När du använder dessa tjänster ser det grundläggande arbetsflödet ut ungefär som ovan, förutom att du istället för att använda ``rsync`` för att överföra dina statiska filer till servern måste överföra de statiska filerna till lagringsleverantören eller CDN."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bf54358ca4e8ca2216dae36b09cf118c",
+    "source": {
+      "other": "There's any number of ways you might do this, but if the provider has an API, you can use a :doc:`custom file storage backend </howto/custom-file-storage>` to integrate the CDN with your Django project. If you've written or are using a 3rd party custom storage backend, you can tell :djadmin:`collectstatic` to use it by setting ``staticfiles`` in :setting:`STORAGES`."
+    },
+    "target": {
+      "other": "Det finns flera sätt att göra detta. Om leverantören har ett API kan du använda en :doc:`egen bakände för fillagring </howto/custom-file-storage>` för att integrera CDN-tjänsten med Django-projektet. Om du har skrivit eller använder en egen lagringsbakände från tredje part kan du låta :djadmin:`collectstatic` använda den genom att ange den för ``staticfiles`` i :setting:`STORAGES`."
+    },
+    "previous_target": {
+      "other": "Det finns ett antal olika sätt att göra detta på, men om leverantören har ett API kan du använda :doc:`custom file storage backend </howto/custom-file-storage>` för att integrera CDN med ditt Django-projekt. Om du har skrivit eller använder en anpassad lagringsbackend från tredje part kan du berätta för :djadmin:`collectstatic` att använda den genom att ställa in ``staticfiles`` i :setting:`STORAGES`."
+    },
+    "readback_verified": true
   }
 ]
