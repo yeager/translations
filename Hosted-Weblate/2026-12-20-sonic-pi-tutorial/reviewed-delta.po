@@ -12,248 +12,337 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 03.5-Partial-Samples.md:41
+#: 03.7-Sample-Packs.md:17
+msgid "For example, say you have the following folder on your machine:"
+msgstr "Anta till exempel att du har följande mapp på datorn:"
+
+#: 03.7-Sample-Packs.md:19
+#, no-wrap
+msgid "/path/to/my/samples/"
+msgstr "/path/to/my/samples/"
+
+#: 03.7-Sample-Packs.md:23
+msgid "When we look inside that folder we find the following samples:"
+msgstr "I mappen hittar vi följande samplingar:"
+
+#: 03.7-Sample-Packs.md:25 03.7-Sample-Packs.md:86
+msgid "`100_A#_melody1.wav`"
+msgstr "`100_A#_melody1.wav`"
+
+#: 03.7-Sample-Packs.md:26 03.7-Sample-Packs.md:87
+msgid "`100_A#_melody2.wav`"
+msgstr "`100_A#_melody2.wav`"
+
+#: 03.7-Sample-Packs.md:27 03.7-Sample-Packs.md:88
+msgid "`100_A#_melody3.wav`"
+msgstr "`100_A#_melody3.wav`"
+
+#: 03.7-Sample-Packs.md:28 03.7-Sample-Packs.md:89
+msgid "`120_A#_melody4.wav`"
+msgstr "`120_A#_melody4.wav`"
+
+#: 03.7-Sample-Packs.md:29 03.7-Sample-Packs.md:90
+msgid "`120_Bb_guit1.wav`"
+msgstr "`120_Bb_guit1.wav`"
+
+#: 03.7-Sample-Packs.md:30 03.7-Sample-Packs.md:91
+msgid "`120_Bb_piano1.wav`"
+msgstr "`120_Bb_piano1.wav`"
+
+#: 03.7-Sample-Packs.md:32
+msgid "Typically in order to play the piano sample we can use the full path:"
+msgstr "För att spela pianots sampling kan vi använda hela sökvägen:"
+
+#: 03.7-Sample-Packs.md:34
+#, no-wrap
+msgid "sample \"/path/to/my/samples/120_Bb_piano1.wav\""
+msgstr "sample \"/path/to/my/samples/120_Bb_piano1.wav\""
+
+#: 03.7-Sample-Packs.md:38
 msgid ""
-"It is possible to choose an arbitrary starting point in the sample as a "
-"value between 0 and 1 where 0 is the start of the sample, 1 is the end and "
-"0.5 is half way through the sample. Let's try playing only the last half of "
-"the amen break:"
+"If we want to then play the guitar sample we can use its full path too:"
 msgstr ""
-"Du kan välja valfri startpunkt i samplingen med ett värde mellan 0 och 1. "
-"Noll är början, ett är slutet och 0.5 är mitt i. Vi provar att bara spela "
-"sista halvan av amen break:"
+"Vill vi sedan spela gitarrens sampling kan vi också använda hela dess "
+"sökväg:"
 
-#: 03.5-Partial-Samples.md:46
+#: 03.7-Sample-Packs.md:40
 #, no-wrap
-msgid "sample :loop_amen, start: 0.5"
-msgstr "sample :loop_amen, start: 0.5"
+msgid "sample \"/path/to/my/samples/120_Bb_guit.wav\""
+msgstr "sample \"/path/to/my/samples/120_Bb_guit.wav\""
 
-#: 03.5-Partial-Samples.md:50
-msgid "How about the last quarter of the sample:"
-msgstr "Och sista fjärdedelen?"
-
-#: 03.5-Partial-Samples.md:52
-#, no-wrap
-msgid "sample :loop_amen, start: 0.75"
-msgstr "sample :loop_amen, start: 0.75"
-
-#: 03.5-Partial-Samples.md:56
-msgid "Choosing a finish point"
-msgstr "Välj en slutpunkt"
-
-#: 03.5-Partial-Samples.md:58
+#: 03.7-Sample-Packs.md:44
 msgid ""
-"Similarly, it is possible to choose an arbitrary finish point in the sample "
-"as a value between 0 and 1. Let's finish the amen break half way through:"
+"However, both of these calls to sample requires us to *know* the names of "
+"the samples within our directory. What if we just want to listen to each "
+"sample in turn quickly?"
 msgstr ""
-"På samma sätt kan du välja valfri slutpunkt mellan 0 och 1. Vi avslutar amen"
-" break halvvägs:"
+"Men för båda anropen till sample måste vi *känna till* samplingarnas namn i "
+"mappen. Tänk om vi bara snabbt vill lyssna på varje sampling i tur och "
+"ordning?"
 
-#: 03.5-Partial-Samples.md:62 A.12-sample-slicing.md:62
-#, no-wrap
-msgid "sample :loop_amen, finish: 0.5"
-msgstr "sample :loop_amen, finish: 0.5"
+#: 03.7-Sample-Packs.md:48
+msgid "Indexing Sample Packs"
+msgstr "Indexera samplingspaket"
 
-#: 03.5-Partial-Samples.md:66
-msgid "Specifying start and finish"
-msgstr "Ange start och slut"
-
-#: 03.5-Partial-Samples.md:68
+#: 03.7-Sample-Packs.md:50
 msgid ""
-"Of course, we can combine these two to play arbitrary segments of the audio "
-"file. How about only a small section in the middle:"
+"If we want to play the first sample in a directory we just need to pass the "
+"directory's name to `sample` and the index `0` as follows:"
 msgstr ""
-"Vi kan förstås kombinera dem för att spela valfria delar av ljudfilen. Hur "
-"blir det om vi bara spelar en liten del i mitten?"
+"För att spela den första samplingen i en katalog behöver vi bara ange "
+"katalogens namn till `sample` och indexet `0` så här:"
 
-#: 03.5-Partial-Samples.md:71
+#: 03.7-Sample-Packs.md:53
 #, no-wrap
-msgid "sample :loop_amen, start: 0.4, finish: 0.6"
-msgstr "sample :loop_amen, start: 0.4, finish: 0.6"
+msgid "sample \"/path/to/my/samples/\", 0"
+msgstr "sample \"/path/to/my/samples/\", 0"
 
-#: 03.5-Partial-Samples.md:75
-msgid "What happens if we choose a start position after the finish position?"
-msgstr "Vad händer om startpunkten ligger efter slutpunkten?"
-
-#: 03.5-Partial-Samples.md:78
-#, no-wrap
-msgid "sample :loop_amen, start: 0.6, finish: 0.4"
-msgstr "sample :loop_amen, start: 0.6, finish: 0.4"
-
-#: 03.5-Partial-Samples.md:82
-msgid "Cool! It plays it backwards!"
-msgstr "Snyggt! Den spelas baklänges!"
-
-#: 03.5-Partial-Samples.md:84
-msgid "Combining with rate"
-msgstr "Kombinera med hastighet"
-
-#: 03.5-Partial-Samples.md:86
-msgid ""
-"We can combine this new ability to play arbitrary segments of audio with our"
-" friend `rate:`. For example, we can play a very small section of the middle"
-" of the amen break very slowly:"
+#: 03.7-Sample-Packs.md:57
+msgid "We can even make a shortcut to our directory path using a variable:"
 msgstr ""
-"Vi kan kombinera möjligheten att spela valfria delar av ljudet med vår vän "
-"`rate:`. Vi kan till exempel spela en mycket liten del mitt i amen break, "
-"riktigt långsamt:"
+"Vi kan till och med göra en genväg till katalogens sökväg med en variabel:"
 
-#: 03.5-Partial-Samples.md:90
-#, no-wrap
-msgid "sample :loop_amen, start: 0.5, finish: 0.7, rate: 0.2"
-msgstr "sample :loop_amen, start: 0.5, finish: 0.7, rate: 0.2"
-
-#: 03.5-Partial-Samples.md:94
-msgid "Combining with envelopes"
-msgstr "Kombinera med ljudkurvor"
-
-#: 03.5-Partial-Samples.md:96
-msgid ""
-"Finally, we can combine all of this with our ADSR envelopes to produce "
-"interesting results:"
-msgstr ""
-"Till sist kan vi kombinera allt detta med våra ADSR-kurvor och få "
-"intressanta resultat:"
-
-#: 03.5-Partial-Samples.md:99
+#: 03.7-Sample-Packs.md:59
 #, no-wrap
 msgid ""
-"sample :loop_amen, start: 0.5, finish: 0.8, rate: -0.2, attack: 0.3, "
-"release: 1"
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, 0"
 msgstr ""
-"sample :loop_amen, start: 0.5, finish: 0.8, rate: -0.2, attack: 0.3, "
-"release: 1"
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, 0"
 
-#: 03.5-Partial-Samples.md:103
+#: 03.7-Sample-Packs.md:64
 msgid ""
-"Now go and have a play mashing up samples with all of this fun stuff..."
-msgstr "Prova nu att blanda om samplingar med allt detta roliga …"
-
-#: 03.6-External-Samples.md:1
-msgid "3.6 External Samples"
-msgstr "3.6 Externa samplingar"
-
-#: 03.6-External-Samples.md:3
-msgid "External Samples"
-msgstr "Externa samplingar"
-
-#: 03.6-External-Samples.md:5
-msgid ""
-"Whilst the built-in samples can get you up and started quickly, you might "
-"wish to experiment with other recorded sounds in your music. Sonic Pi "
-"totally supports this. First though, let's have a quick discussion on the "
-"portability of your piece."
+"Now, if we want to play the second sample in our directory, we just need to "
+"add 1 to our index:"
 msgstr ""
-"De inbyggda samplingarna hjälper dig snabbt att komma igång, men du kanske "
-"vill experimentera med andra inspelade ljud i din musik. Det går utmärkt i "
-"Sonic Pi. Först ska vi bara prata lite om hur lätt ditt musikstycke är att "
-"dela."
+"Om vi nu vill spela den andra samplingen i katalogen behöver vi bara lägga "
+"till 1 på indexet:"
 
-#: 03.6-External-Samples.md:10
-msgid "Portability"
-msgstr "Att dela musikstycket"
-
-#: 03.6-External-Samples.md:12
-msgid ""
-"When you compose your piece purely with built-in synths and samples, the "
-"code is all you need to faithfully reproduce your music. Think about that "
-"for a moment - that's amazing! A simple piece of text you can email around "
-"or stick in a [Gist](https://gist.github.com) represents everything you need"
-" to reproduce your sounds. That makes it *really easy to share* with your "
-"friends as they just need to get hold of the code."
-msgstr ""
-"När du komponerar enbart med inbyggda syntar och samplingar räcker koden för"
-" att troget återskapa musiken. Tänk på det en stund – det är fantastiskt! En"
-" enkel text som du kan skicka med e-post eller lägga i en "
-"[Gist](https://gist.github.com) innehåller allt som behövs för att återskapa"
-" ljuden. Det gör det *riktigt enkelt att dela* med vänner, eftersom de bara "
-"behöver få tag i koden."
-
-#: 03.6-External-Samples.md:19
-msgid ""
-"However, if you start using your own pre-recorded samples, you lose this "
-"portability. This is because to reproduce your music other people not only "
-"need your code, they need your samples too. This limits the ability for "
-"others to manipulate, mash-up and experiment with your work. Of course this "
-"shouldn't stop you from using your own samples, it's just something to "
-"consider."
-msgstr ""
-"Om du börjar använda egna förinspelade samplingar blir musikstycket däremot "
-"svårare att dela. För att andra ska kunna återskapa musiken behöver de både "
-"koden och dina samplingar. Det begränsar deras möjligheter att bearbeta, "
-"blanda om och experimentera med ditt verk. Låt det förstås inte hindra dig "
-"från att använda egna samplingar, men ha det i åtanke."
-
-#: 03.6-External-Samples.md:26
-msgid "Local Samples"
-msgstr "Lokala samplingar"
-
-#: 03.6-External-Samples.md:31
+#: 03.7-Sample-Packs.md:67
 #, no-wrap
 msgid ""
-"# Raspberry Pi, Mac, Linux\n"
-"sample \"/Users/sam/Desktop/my-sound.wav\"\n"
-"# Windows\n"
-"sample \"C:/Users/sam/Desktop/my-sound.wav\""
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, 1"
 msgstr ""
-"# Raspberry Pi, Mac, Linux\n"
-"sample \"/Users/sam/Desktop/my-sound.wav\"\n"
-"# Windows\n"
-"sample \"C:/Users/sam/Desktop/my-sound.wav\""
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, 1"
 
-#: 03.6-External-Samples.md:38
+#: 03.7-Sample-Packs.md:72
 msgid ""
-"Sonic Pi will automatically load and play the sample. You can also pass all "
-"the standard params you're used to passing `sample`:"
+"Notice that we no longer need to know the names of the samples in the "
+"directory - we just need to know the directory itself (or have a shortcut to"
+" it). If we ask for an index which is larger than the number of samples, it "
+"simply wraps round just like Rings. Therefore, whatever number we use we're "
+"guaranteed to get one of the samples in that directory."
 msgstr ""
-"Sonic Pi läser automatiskt in och spelar upp samplingen. Du kan också skicka"
-" med alla vanliga parametrar som du brukar använda med `sample`:"
+"Vi behöver alltså inte längre känna till samplingarnas namn i katalogen. Det"
+" räcker att känna till själva katalogen eller ha en genväg till den. Om "
+"indexet är större än antalet samplingar börjar det helt enkelt om från "
+"början, precis som för ringar. Därför får vi alltid någon av samplingarna i "
+"katalogen, oavsett vilket index vi använder."
 
-#: 03.6-External-Samples.md:41
+#: 03.7-Sample-Packs.md:79
+msgid "Filtering Sample Packs"
+msgstr "Filtrera samplingspaket"
+
+#: 03.7-Sample-Packs.md:81
+msgid ""
+"Usually indexing is enough, but sometimes we need more power to sort and "
+"organise our samples. Luckily many sample packs add useful information in "
+"the filenames. Let's take another look at the sample file names in our "
+"directory:"
+msgstr ""
+"Ofta räcker indexering, men ibland behöver vi bättre möjligheter att sortera"
+" och ordna samplingarna. Som tur är lägger många samplingspaket in användbar"
+" information i filnamnen. Vi tittar på filnamnen i vår katalog igen:"
+
+#: 03.7-Sample-Packs.md:93
+msgid ""
+"Notice that in these filenames we have quite a bit of information. Firstly, "
+"we have the BPM of the sample (beats per minute) at the start. So, the piano"
+" sample is at 120 BPM and our first three melodies are at 100 BPM. Also, our"
+" sample names contain the key. So the guitar sample is in Bb and the "
+"melodies are in A#. This information is very useful for mixing in these "
+"samples with our other code. For example, we know we can only play the piano"
+" sample with code that's in 120 BPM and in the key of Bb."
+msgstr ""
+"I filnamnen finns en hel del information. Först har vi samplingens tempo i "
+"slag per minut (BPM). Pianots sampling har alltså 120 BPM och de tre första "
+"melodierna 100 BPM. Namnen innehåller också tonarten. Gitarrens sampling går"
+" i Bess och melodierna i Aiss. Det är användbart när vi vill blanda "
+"samplingarna med vår övriga kod. Vi vet till exempel att vi bara kan spela "
+"pianots sampling med kod som har 120 BPM och går i Bess."
+
+#: 03.7-Sample-Packs.md:102
+msgid ""
+"It turns out that we can use this particular naming convention of our sample"
+" sets in the code to help us filter out the ones we want. For example, if "
+"we're working at 120 BPM, we can filter down to all the samples that contain"
+" the string `\"120\"` with the following:"
+msgstr ""
+"Vi kan använda den här namngivningen av samplingsuppsättningarna i koden för"
+" att filtrera fram dem vi vill ha. Om vi arbetar i 120 BPM kan vi till "
+"exempel filtrera fram alla samplingar som innehåller strängen `\"120\"` så "
+"här:"
+
+#: 03.7-Sample-Packs.md:107
 #, no-wrap
 msgid ""
-"# Raspberry Pi, Mac, Linux\n"
-"sample \"/Users/sam/Desktop/my-sound.wav\", rate: 0.5, amp: 0.3\n"
-"# Windows\n"
-"sample \"C:/Users/sam/Desktop/my-sound.wav\", rate: 0.5, amp: 0.3"
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\""
 msgstr ""
-"# Raspberry Pi, Mac, Linux\n"
-"sample \"/Users/sam/Desktop/my-sound.wav\", rate: 0.5, amp: 0.3\n"
-"# Windows\n"
-"sample \"C:/Users/sam/Desktop/my-sound.wav\", rate: 0.5, amp: 0.3"
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\""
 
-#: 03.7-Sample-Packs.md:1
-msgid "3.7 Sample Packs"
-msgstr "3.7 Samplingspaket"
-
-#: 03.7-Sample-Packs.md:3
-msgid "Sample Packs"
-msgstr "Samplingspaket"
-
-#: 03.7-Sample-Packs.md:5
+#: 03.7-Sample-Packs.md:112
 msgid ""
-"**Note: this section of the tutorial covers the advanced topic of working "
-"with large directories of your own samples. This will be the case if you've "
-"downloaded or bought your own sample packs and wish to use them within Sonic"
-" Pi.**"
+"This will play us the first match. If we want the second match we just need "
+"to use the index:"
 msgstr ""
-"**Obs! Det här avsnittet i handledningen handlar om det mer avancerade ämnet"
-" att arbeta med stora kataloger med egna samplingar. Det kan vara aktuellt "
-"om du har hämtat eller köpt egna samplingspaket och vill använda dem i Sonic"
-" Pi.**"
+"Det spelar den första träffen. Vill vi ha den andra behöver vi bara ange "
+"indexet:"
 
-#: 03.7-Sample-Packs.md:10
+#: 03.7-Sample-Packs.md:115
+#, no-wrap
 msgid ""
-"**Feel free to skip this if you're happy working with the built-in "
-"samples.**"
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\", 1"
 msgstr ""
-"**Hoppa gärna över det här om du är nöjd med de inbyggda samplingarna.**"
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\", 1"
 
-#: 03.7-Sample-Packs.md:13
+#: 03.7-Sample-Packs.md:124
+#, no-wrap
 msgid ""
-"When working with large folders of external samples it can be cumbersome to "
-"have to type the whole path every time to trigger an individual sample."
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\", \"A#\""
 msgstr ""
-"När du arbetar med stora mappar med externa samplingar kan det bli "
-"besvärligt att behöva skriva hela sökvägen varje gång du vill spela upp en "
-"enskild sampling."
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\", \"A#\""
+
+#: 03.7-Sample-Packs.md:129
+msgid ""
+"Finally, we're still free to add our usual opts to the call to `sample`:"
+msgstr ""
+"Vi kan förstås fortfarande lägga till våra vanliga tillval till anropet till"
+" `sample`:"
+
+#: 03.7-Sample-Packs.md:131
+#, no-wrap
+msgid ""
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\", \"Bb\", 1, lpf: 70, amp: 2"
+msgstr ""
+"samps = \"/path/to/my/samples/\"\n"
+"sample samps, \"120\", \"Bb\", 1, lpf: 70, amp: 2"
+
+#: 03.7-Sample-Packs.md:136
+msgid "Sources"
+msgstr "Källor"
+
+#: 03.7-Sample-Packs.md:150
+msgid "For example, take a look at the following code:"
+msgstr "Titta till exempel på följande kod:"
+
+#: 03.7-Sample-Packs.md:152
+#, no-wrap
+msgid ""
+"samps = \"/path/to/my/samples/\"\n"
+"samps2 = \"/path/to/my/samples2/\"\n"
+"path = \"/path/to/my/samples3/foo.wav\"\n"
+"sample samps, samps2, path, 0"
+msgstr ""
+"samps = \"/path/to/my/samples/\"\n"
+"samps2 = \"/path/to/my/samples2/\"\n"
+"path = \"/path/to/my/samples3/foo.wav\"\n"
+"sample samps, samps2, path, 0"
+
+#: 03.7-Sample-Packs.md:160
+msgid ""
+"Here, we're combining the contents of the samples within two directories and"
+" adding a specific sample. If `\"/path/to/my/samples/\"` contained 3 samples"
+" and `\"/path/to/my/samples2/\"` contained 12, we'd have 16 potential "
+"samples to index and filter (3 + 12 + 1)."
+msgstr ""
+"Här kombinerar vi samplingarna i två kataloger och lägger till en specifik "
+"sampling. Om `\"/path/to/my/samples/\"` innehöll 3 samplingar och "
+"`\"/path/to/my/samples2/\"` innehöll 12 skulle vi ha 16 möjliga samplingar "
+"att indexera och filtrera (3 + 12 + 1)."
+
+#: 03.7-Sample-Packs.md:165
+msgid ""
+"By default, only the sample files within a directory are gathered into the "
+"candidate list. Sometimes you might have a number of nested folders of "
+"samples you wish to search and filter within. You can therefore do a "
+"recursive search for all samples within all subfolders of a particular "
+"folder by adding `**` to the end of the path:"
+msgstr ""
+"Som standard hämtas bara samplingsfilerna direkt i en katalog till listan "
+"med kandidater. Ibland kanske du vill söka och filtrera i flera underordnade"
+" mappar. Lägg då till `**` sist i sökvägen för att söka rekursivt efter alla"
+" samplingar i mappens underkataloger:"
+
+#: 03.7-Sample-Packs.md:171
+#, no-wrap
+msgid ""
+"samps = \"/path/to/nested/samples/**\"\n"
+"sample samps, 0"
+msgstr ""
+"samps = \"/path/to/nested/samples/**\"\n"
+"sample samps, 0"
+
+#: 03.7-Sample-Packs.md:176
+msgid ""
+"Take care though as searching through a very large set of folders may take a"
+" long time. However, the contents of all folder sources are cached, so the "
+"delay will only happen the first time."
+msgstr ""
+"Tänk på att det kan ta lång tid att söka igenom en mycket stor uppsättning "
+"mappar. Innehållet i alla källmappar cachas dock, så fördröjningen uppstår "
+"bara första gången."
+
+#: 03.7-Sample-Packs.md:180
+msgid ""
+"Finally, note that the sources *must go first*. If no source is given, then "
+"the set of built-in samples will be selected as the default list of "
+"candidates to work with."
+msgstr ""
+"Observera slutligen att källorna *måste anges först*. Om ingen källa anges "
+"används de inbyggda samplingarna som standardlista med kandidater."
+
+#: 03.7-Sample-Packs.md:184 A.19-subtractive-synthesis.md:47
+msgid "Filters"
+msgstr "Filter"
+
+#: 03.7-Sample-Packs.md:186
+msgid ""
+"Once you have a list of candidates you may use the following filtering types"
+" to further reduce the selection:"
+msgstr ""
+"När du har en lista med kandidater kan du begränsa urvalet ytterligare med "
+"följande filtertyper:"
+
+#: 03.7-Sample-Packs.md:189
+msgid ""
+"`\"foo\"` Strings will filter on substring occurrence within file name "
+"(minus directory path and extension)."
+msgstr ""
+"`\"foo\"` Strängar filtrerar efter förekomst av en delsträng i filnamnet, "
+"utan katalogsökväg och filändelse."
+
+#: 03.7-Sample-Packs.md:190
+msgid ""
+"`/fo[oO]/` Regular Expressions will filter on pattern matching of file name "
+"(minus directory path and extension)."
+msgstr ""
+"`/fo[oO]/` Reguljära uttryck matchar filnamnet, utan katalogsökväg och "
+"filändelse."
+
+#: 03.7-Sample-Packs.md:191
+msgid ""
+"`:foo` - Keywords will filter candidates on whether the keyword is a direct "
+"match of the filename (minus directory path and extension)."
+msgstr ""
+"`:foo` – Nyckelord filtrerar kandidater efter om nyckelordet exakt matchar "
+"filnamnet, utan katalogsökväg och filändelse."

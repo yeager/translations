@@ -238,3 +238,58 @@ Samplingspaket
 **Obs! Det här avsnittet i handledningen handlar om det mer avancerade ämnet att arbeta med stora kataloger med egna samplingar. Det kan vara aktuellt om du har hämtat eller köpt egna samplingspaket och vill använda dem i Sonic Pi.**
 **Hoppa gärna över det här om du är nöjd med de inbyggda samplingarna.**
 När du arbetar med stora mappar med externa samplingar kan det bli besvärligt att behöva skriva hela sökvägen varje gång du vill spela upp en enskild sampling.
+Anta till exempel att du har följande mapp på datorn:
+/path/to/my/samples/
+I mappen hittar vi följande samplingar:
+`100_A#_melody1.wav`
+`100_A#_melody2.wav`
+`100_A#_melody3.wav`
+`120_A#_melody4.wav`
+`120_Bb_guit1.wav`
+`120_Bb_piano1.wav`
+För att spela pianots sampling kan vi använda hela sökvägen:
+sample "/path/to/my/samples/120_Bb_piano1.wav"
+Vill vi sedan spela gitarrens sampling kan vi också använda hela dess sökväg:
+sample "/path/to/my/samples/120_Bb_guit.wav"
+Men för båda anropen till sample måste vi *känna till* samplingarnas namn i mappen. Tänk om vi bara snabbt vill lyssna på varje sampling i tur och ordning?
+Indexera samplingspaket
+För att spela den första samplingen i en katalog behöver vi bara ange katalogens namn till `sample` och indexet `0` så här:
+sample "/path/to/my/samples/", 0
+Vi kan till och med göra en genväg till katalogens sökväg med en variabel:
+samps = "/path/to/my/samples/"
+sample samps, 0
+Om vi nu vill spela den andra samplingen i katalogen behöver vi bara lägga till 1 på indexet:
+samps = "/path/to/my/samples/"
+sample samps, 1
+Vi behöver alltså inte längre känna till samplingarnas namn i katalogen. Det räcker att känna till själva katalogen eller ha en genväg till den. Om indexet är större än antalet samplingar börjar det helt enkelt om från början, precis som för ringar. Därför får vi alltid någon av samplingarna i katalogen, oavsett vilket index vi använder.
+Filtrera samplingspaket
+Ofta räcker indexering, men ibland behöver vi bättre möjligheter att sortera och ordna samplingarna. Som tur är lägger många samplingspaket in användbar information i filnamnen. Vi tittar på filnamnen i vår katalog igen:
+I filnamnen finns en hel del information. Först har vi samplingens tempo i slag per minut (BPM). Pianots sampling har alltså 120 BPM och de tre första melodierna 100 BPM. Namnen innehåller också tonarten. Gitarrens sampling går i Bess och melodierna i Aiss. Det är användbart när vi vill blanda samplingarna med vår övriga kod. Vi vet till exempel att vi bara kan spela pianots sampling med kod som har 120 BPM och går i Bess.
+Vi kan använda den här namngivningen av samplingsuppsättningarna i koden för att filtrera fram dem vi vill ha. Om vi arbetar i 120 BPM kan vi till exempel filtrera fram alla samplingar som innehåller strängen `"120"` så här:
+samps = "/path/to/my/samples/"
+sample samps, "120"
+Det spelar den första träffen. Vill vi ha den andra behöver vi bara ange indexet:
+samps = "/path/to/my/samples/"
+sample samps, "120", 1
+samps = "/path/to/my/samples/"
+sample samps, "120", "A#"
+Vi kan förstås fortfarande lägga till våra vanliga tillval till anropet till `sample`:
+samps = "/path/to/my/samples/"
+sample samps, "120", "Bb", 1, lpf: 70, amp: 2
+Källor
+Titta till exempel på följande kod:
+samps = "/path/to/my/samples/"
+samps2 = "/path/to/my/samples2/"
+path = "/path/to/my/samples3/foo.wav"
+sample samps, samps2, path, 0
+Här kombinerar vi samplingarna i två kataloger och lägger till en specifik sampling. Om `"/path/to/my/samples/"` innehöll 3 samplingar och `"/path/to/my/samples2/"` innehöll 12 skulle vi ha 16 möjliga samplingar att indexera och filtrera (3 + 12 + 1).
+Som standard hämtas bara samplingsfilerna direkt i en katalog till listan med kandidater. Ibland kanske du vill söka och filtrera i flera underordnade mappar. Lägg då till `**` sist i sökvägen för att söka rekursivt efter alla samplingar i mappens underkataloger:
+samps = "/path/to/nested/samples/**"
+sample samps, 0
+Tänk på att det kan ta lång tid att söka igenom en mycket stor uppsättning mappar. Innehållet i alla källmappar cachas dock, så fördröjningen uppstår bara första gången.
+Observera slutligen att källorna *måste anges först*. Om ingen källa anges används de inbyggda samplingarna som standardlista med kandidater.
+Filter
+När du har en lista med kandidater kan du begränsa urvalet ytterligare med följande filtertyper:
+`"foo"` Strängar filtrerar efter förekomst av en delsträng i filnamnet, utan katalogsökväg och filändelse.
+`/fo[oO]/` Reguljära uttryck matchar filnamnet, utan katalogsökväg och filändelse.
+`:foo` – Nyckelord filtrerar kandidater efter om nyckelordet exakt matchar filnamnet, utan katalogsökväg och filändelse.

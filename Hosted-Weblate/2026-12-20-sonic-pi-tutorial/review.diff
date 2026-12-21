@@ -874,3 +874,193 @@
 +++ 7054533 (sv)
 @@ -0,0 +1 @@
 +När du arbetar med stora mappar med externa samplingar kan det bli besvärligt att behöva skriva hela sökvägen varje gång du vill spela upp en enskild sampling.
+--- 7054534
++++ 7054534 (sv)
+@@ -0,0 +1 @@
++Anta till exempel att du har följande mapp på datorn:
+--- 7054535
++++ 7054535 (sv)
+@@ -0,0 +1 @@
++/path/to/my/samples/
+--- 7054536
++++ 7054536 (sv)
+@@ -0,0 +1 @@
++I mappen hittar vi följande samplingar:
+--- 7054537
++++ 7054537 (sv)
+@@ -0,0 +1 @@
++`100_A#_melody1.wav`
+--- 7054538
++++ 7054538 (sv)
+@@ -0,0 +1 @@
++`100_A#_melody2.wav`
+--- 7054539
++++ 7054539 (sv)
+@@ -0,0 +1 @@
++`100_A#_melody3.wav`
+--- 7054540
++++ 7054540 (sv)
+@@ -0,0 +1 @@
++`120_A#_melody4.wav`
+--- 7054541
++++ 7054541 (sv)
+@@ -0,0 +1 @@
++`120_Bb_guit1.wav`
+--- 7054542
++++ 7054542 (sv)
+@@ -0,0 +1 @@
++`120_Bb_piano1.wav`
+--- 7054543
++++ 7054543 (sv)
+@@ -0,0 +1 @@
++För att spela pianots sampling kan vi använda hela sökvägen:
+--- 7054544
++++ 7054544 (sv)
+@@ -0,0 +1 @@
++sample "/path/to/my/samples/120_Bb_piano1.wav"
+--- 7054545
++++ 7054545 (sv)
+@@ -0,0 +1 @@
++Vill vi sedan spela gitarrens sampling kan vi också använda hela dess sökväg:
+--- 7054546
++++ 7054546 (sv)
+@@ -0,0 +1 @@
++sample "/path/to/my/samples/120_Bb_guit.wav"
+--- 7054547
++++ 7054547 (sv)
+@@ -0,0 +1 @@
++Men för båda anropen till sample måste vi *känna till* samplingarnas namn i mappen. Tänk om vi bara snabbt vill lyssna på varje sampling i tur och ordning?
+--- 7054548
++++ 7054548 (sv)
+@@ -0,0 +1 @@
++Indexera samplingspaket
+--- 7054549
++++ 7054549 (sv)
+@@ -0,0 +1 @@
++För att spela den första samplingen i en katalog behöver vi bara ange katalogens namn till `sample` och indexet `0` så här:
+--- 7054550
++++ 7054550 (sv)
+@@ -0,0 +1 @@
++sample "/path/to/my/samples/", 0
+--- 7054551
++++ 7054551 (sv)
+@@ -0,0 +1 @@
++Vi kan till och med göra en genväg till katalogens sökväg med en variabel:
+--- 7054552
++++ 7054552 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/my/samples/"
++sample samps, 0
+--- 7054553
++++ 7054553 (sv)
+@@ -0,0 +1 @@
++Om vi nu vill spela den andra samplingen i katalogen behöver vi bara lägga till 1 på indexet:
+--- 7054554
++++ 7054554 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/my/samples/"
++sample samps, 1
+--- 7054555
++++ 7054555 (sv)
+@@ -0,0 +1 @@
++Vi behöver alltså inte längre känna till samplingarnas namn i katalogen. Det räcker att känna till själva katalogen eller ha en genväg till den. Om indexet är större än antalet samplingar börjar det helt enkelt om från början, precis som för ringar. Därför får vi alltid någon av samplingarna i katalogen, oavsett vilket index vi använder.
+--- 7054556
++++ 7054556 (sv)
+@@ -0,0 +1 @@
++Filtrera samplingspaket
+--- 7054557
++++ 7054557 (sv)
+@@ -0,0 +1 @@
++Ofta räcker indexering, men ibland behöver vi bättre möjligheter att sortera och ordna samplingarna. Som tur är lägger många samplingspaket in användbar information i filnamnen. Vi tittar på filnamnen i vår katalog igen:
+--- 7054558
++++ 7054558 (sv)
+@@ -0,0 +1 @@
++I filnamnen finns en hel del information. Först har vi samplingens tempo i slag per minut (BPM). Pianots sampling har alltså 120 BPM och de tre första melodierna 100 BPM. Namnen innehåller också tonarten. Gitarrens sampling går i Bess och melodierna i Aiss. Det är användbart när vi vill blanda samplingarna med vår övriga kod. Vi vet till exempel att vi bara kan spela pianots sampling med kod som har 120 BPM och går i Bess.
+--- 7054559
++++ 7054559 (sv)
+@@ -0,0 +1 @@
++Vi kan använda den här namngivningen av samplingsuppsättningarna i koden för att filtrera fram dem vi vill ha. Om vi arbetar i 120 BPM kan vi till exempel filtrera fram alla samplingar som innehåller strängen `"120"` så här:
+--- 7054560
++++ 7054560 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/my/samples/"
++sample samps, "120"
+--- 7054561
++++ 7054561 (sv)
+@@ -0,0 +1 @@
++Det spelar den första träffen. Vill vi ha den andra behöver vi bara ange indexet:
+--- 7054562
++++ 7054562 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/my/samples/"
++sample samps, "120", 1
+--- 7054564
++++ 7054564 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/my/samples/"
++sample samps, "120", "A#"
+--- 7054565
++++ 7054565 (sv)
+@@ -0,0 +1 @@
++Vi kan förstås fortfarande lägga till våra vanliga tillval till anropet till `sample`:
+--- 7054566
++++ 7054566 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/my/samples/"
++sample samps, "120", "Bb", 1, lpf: 70, amp: 2
+--- 7054567
++++ 7054567 (sv)
+@@ -0,0 +1 @@
++Källor
+--- 7054572
++++ 7054572 (sv)
+@@ -0,0 +1 @@
++Titta till exempel på följande kod:
+--- 7054573
++++ 7054573 (sv)
+@@ -0,0 +1,4 @@
++samps = "/path/to/my/samples/"
++samps2 = "/path/to/my/samples2/"
++path = "/path/to/my/samples3/foo.wav"
++sample samps, samps2, path, 0
+--- 7054574
++++ 7054574 (sv)
+@@ -0,0 +1 @@
++Här kombinerar vi samplingarna i två kataloger och lägger till en specifik sampling. Om `"/path/to/my/samples/"` innehöll 3 samplingar och `"/path/to/my/samples2/"` innehöll 12 skulle vi ha 16 möjliga samplingar att indexera och filtrera (3 + 12 + 1).
+--- 7054575
++++ 7054575 (sv)
+@@ -0,0 +1 @@
++Som standard hämtas bara samplingsfilerna direkt i en katalog till listan med kandidater. Ibland kanske du vill söka och filtrera i flera underordnade mappar. Lägg då till `**` sist i sökvägen för att söka rekursivt efter alla samplingar i mappens underkataloger:
+--- 7054576
++++ 7054576 (sv)
+@@ -0,0 +1,2 @@
++samps = "/path/to/nested/samples/**"
++sample samps, 0
+--- 7054577
++++ 7054577 (sv)
+@@ -0,0 +1 @@
++Tänk på att det kan ta lång tid att söka igenom en mycket stor uppsättning mappar. Innehållet i alla källmappar cachas dock, så fördröjningen uppstår bara första gången.
+--- 7054578
++++ 7054578 (sv)
+@@ -0,0 +1 @@
++Observera slutligen att källorna *måste anges först*. Om ingen källa anges används de inbyggda samplingarna som standardlista med kandidater.
+--- 7054579
++++ 7054579 (sv)
+@@ -0,0 +1 @@
++Filter
+--- 7054580
++++ 7054580 (sv)
+@@ -0,0 +1 @@
++När du har en lista med kandidater kan du begränsa urvalet ytterligare med följande filtertyper:
+--- 7054581
++++ 7054581 (sv)
+@@ -0,0 +1 @@
++`"foo"` Strängar filtrerar efter förekomst av en delsträng i filnamnet, utan katalogsökväg och filändelse.
+--- 7054582
++++ 7054582 (sv)
+@@ -0,0 +1 @@
++`/fo[oO]/` Reguljära uttryck matchar filnamnet, utan katalogsökväg och filändelse.
+--- 7054583
++++ 7054583 (sv)
+@@ -0,0 +1 @@
++`:foo` – Nyckelord filtrerar kandidater efter om nyckelordet exakt matchar filnamnet, utan katalogsökväg och filändelse.
