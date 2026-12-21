@@ -1237,3 +1237,7 @@ Release v0.23.0 (2026-12-20). App 1 950/2 368 → 2 368/2 368, 171 new and 247 f
 ## HushMic
 
 Release v1.0.0 (2026-11-26). Application 0/640 → 640/640, 640 new. Fluent syntax parsed successfully, variable and plural branches checked, lint (0 errors, 37 warnings), spelling, svlang and TBX run. API values verified.
+
+## TeslaLogger
+
+Release V1.63.24 (2026-11-17). 96/568 → 568/568, 472 new. Joomla INI, placeholders and markup checked, lint 0 errors and 17 warnings, spelling, svlang and TBX run. API values verified.
