@@ -963,7 +963,7 @@ INFO CLASSICLADDER--- Serverns socket stängd!
 
 Bitstatusfönster
 Bevakningsfönster
-Ett variabelnamn börjar alltid med procenttecknet!
+Ett variabelnamn börjar alltid med tecknet '%' character!
 SYMBOLER öppnades. Tryck igen för att stänga
 Symbolnamn
 Okänd symbol för variabelnamnet
@@ -1859,29 +1859,54 @@ Rensa aktuell banritning [Ctrl-K]
 Manuell styrning [F3]
 MDI [F5]
 Axis:
-Hemmaläge
+Referenskör axel
+Ställ in nollpunkt
+Ställ in verktygets nollpunkt
 Spindel:
+-
++
 Broms
-Kylvätska:
-Historia
-MDI-Kommando:
-Aktiva G-Koder
-Matnings överjusterning (%): #guessing again
-Matnings överjusterning (%): #guessing again
-_Om AXIS
-AXIS Snabbguide
-AXIS (Ingen fil)
+Kylmedel:
+Dimma
+Flöde
+Historik:
+MDI-kommando:
+Kör
+Positionsvisning
+Aktiva G-koder:
+Jogghastighet:
+Maximal hastighet:
+Spindeljustering:
+%
+Snabbtransportjustering:
+LinuxCNC/AXIS version $version
+
+Copyright (C) 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016 Jeff Epler och Chris Radek.
+
+Detta är fri programvara och du får vidaredistribuera den på vissa villkor. Se filen COPYING som medföljer LinuxCNC.
+
+Besök LinuxCNC:s webbplats: 
+Om AXIS
+AXIS snabbguide
+AXIS $::version på $::machine
+(ingen fil)
 Position:
 Maskin
-Position:
-MDI-Kommando:
-Kör spindel moturs [F10]
-Kör spindel medurs [F9]
-Stanna spindel [F9/F10]
-Kör spindel medurs [F9]
-Kör spindel medurs [F9]
-Flytta vald axel till hemmaläge
-Använd nuvarande läge som G54 förskutning för vald axel
+Relativ
+Faktisk
+Kommenderad
+Led:
+_Rensa listan över senaste
+Rotera spindeln moturs [F10]
+Rotera spindeln medurs [F9]
+Stoppa spindeln [F9/F10]
+Öka spindelvarvtalet [F12]
+Minska spindelvarvtalet [F11]
+Aktivera spindelbromsen [Skift-B] eller släpp den [B]
+Slå på eller av flödeskylningen [F8]
+Slå på eller av dimkylningen [F7]
+Referenskör aktiv axel [Home]
+Ange G54-förskjutning för aktiv axel [End]
 Använd nuvarande läge som G54 förskutning för vald axel
 Aktivera axel [X]
 Aktivera axel [Y]
@@ -1889,30 +1914,117 @@ Aktivera axel [Z]
 Aktivera axel [A]
 Aktivera axel [4]
 Aktivera axel [5]
-Flytta vald axel till hemmaläge
-Spindel:
-Spindel:
-_Förtsätt
-Manuell kontroll
-Visa EMC Status
-Spindelbroms på
-Av_bryt
-_Förtsätt
-Stanna #Guessing again
-Maskin
-Maskin
-Hemmaläge
-Flytta vald axel till hemmaläge
-Kylvätska:
-Försjutning
+Joggkör markerad axel
+Tillåt tillfälligt joggning utanför maskinens gränser [L]
+Följ systemets tema
+Spindel medurs
+Spindel moturs
+Ange verktygsnummer
+Indatastyrning
+Rak snabbtransport
+Rak matning
+Båge medurs
+Båge moturs
+Väntetid
+Konfiguration
+Spindelsynkroniserad matning
+Styv gängning
+Mätning
+Radiekompensation vänster
+Radiekompensation höger
+Radiekompensation vänster, omedelbar
+Radiekompensation höger, omedelbar
+Verktygslängdsförskjutning
+Verktygslängdsförskjutning omedelbart
+Ytterligare verktygslängdsförskjutning
+Rörelse i oförskjutna koordinater
+Kontinuerligt läge
+Borra
+Borra med väntetid
+Borra stegvis
+Borra med spånbrytning
+Borra ur
+Borra ur med väntetid
+Förskjut alla koordinatsystem
+CSS-läge
+Moturs
+Stoppad
+Medurs
+LinuxCNC/Touchy
+xa
+xd
+yr
+ya
+yd
+zr
+za
+zd
+DTG
+Absolut
+xr
+ar
+br
+cr
+ur
+vr
+wr
+aa
+ba
+ca
+ua
+va
+wa
+ad
+bd
+cd
+ud
+vd
+wd
+Återställ nödstopp
+Nödstopp
+Maskin på
+Maskin av
+<b>Ström</b>
+Upphäv all referenskörning
+Referenskör markerade
+Upphäv referenskörning för markerade
+<b>Referenskörning</b>
+Start
+Ange verktyg
+Ange origo
+Makro
+G
+.
+0
+3
+2
+1
+6
+5
+4
+9
+8
+7
+Flöde på
+Flöde av
+Dimma på
+Dimma av
 <b>Kylmedel</b>
-Spindelbroms på
-Spindelbroms på
-Spindelbroms av
-Spindelbroms på
-Spindel:
-Matnings överjusterning (%): #guessing again
+Spindel framåt
+Spindel bakåt
+Spindel av
+Öka spindelvarvtalet
+Minska spindelvarvtalet
+Spindelvarvtal:
+label26
 <b>Spindel</b>
+file.ngc
+M2
+<b>Sida</b>
+<span foreground="blue" weight="bold">Startpunkt</span>
+<b>Inläst fil</b>
+Inläst fil:
+Tolkad rad:
 Spindelbroms på
 Inget verktyg
 Position:
@@ -1921,6 +2033,7 @@ Försjutning
 Försjutning
 Visa _program
 _Pausa
+window1
 Position:
 Scrollhjulsknapp
 Axel:
