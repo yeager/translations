@@ -100553,5 +100553,174 @@
       "other": "Fixade en regression i 1.8.8 som orsakade felaktig indexhantering i migreringar på PostgreSQL när man lägger till ``db_index=True`` eller ``unique=True`` till ett ``CharField`` eller ``TextField`` som redan hade den andra specificerad, eller när man tar bort en av dem från ett fält som hade båda, eller när man lägger till ``unique=True`` till ett fält som redan listas i ``unique_together`` (:ticket:`26034``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:64239ce6285be575a623e13db31f828b",
+    "source": {
+      "other": "Fixed a regression in Django 1.8.5 that broke copying a ``SimpleLazyObject`` with ``copy.copy()`` (:ticket:`26122`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 1.8.5 som hindrade kopiering av ``SimpleLazyObject`` med ``copy.copy()`` (:ticket:`26122`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 1.8.5 som bröt kopiering av ett ``SimpleLazyObject`` med ``copy.copy()`` (:ticket:`26122``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f5fd0194f4d3ed6279f9a2a7a35a8ea6",
+    "source": {
+      "other": "Fixed the ``contrib.gis`` map widgets when using ``USE_THOUSAND_SEPARATOR=True`` (:ticket:`20415`)."
+    },
+    "target": {
+      "other": "Åtgärdade kartkomponenterna i ``contrib.gis`` när ``USE_THOUSAND_SEPARATOR=True`` används (:ticket:`20415`)."
+    },
+    "previous_target": {
+      "other": "Fixade kartwidgetarna ``contrib.gis`` när ``USE_THOUSAND_SEPARATOR=True`` används (:ticket:`20415`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:76a01d6dcc7bff0ccb1596d8b2fe90f8",
+    "source": {
+      "other": "Django 1.9 requires Python 2.7, 3.4, or 3.5. We **highly recommend** and only officially support the latest release of each series."
+    },
+    "target": {
+      "other": "Django 1.9 kräver Python 2.7, 3.4 eller 3.5. Vi rekommenderar **starkt** den senaste utgåvan i varje serie och ger bara officiellt stöd för den."
+    },
+    "previous_target": {
+      "other": "Django 1.9 kräver Python 2.7, 3.4 eller 3.5. Vi rekommenderar **starkt** och stöder endast officiellt den senaste versionen av varje serie."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:71731feb3435ba8cada6a258073590d5",
+    "source": {
+      "other": "Performing actions after a transaction commit"
+    },
+    "target": {
+      "other": "Utföra åtgärder efter att en transaktion har genomförts"
+    },
+    "previous_target": {
+      "other": "Utföra åtgärder efter en transaktionspassning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2767b8eb3bbbb54a6ae38ea4b1ad8c00",
+    "source": {
+      "other": "The new :func:`~django.db.transaction.on_commit` hook allows performing actions after a database transaction is successfully committed. This is useful for tasks such as sending notification emails, creating queued tasks, or invalidating caches."
+    },
+    "target": {
+      "other": "Den nya kroken :func:`~django.db.transaction.on_commit` gör det möjligt att utföra åtgärder efter att en databastransaktion har genomförts. Det är användbart för exempelvis att skicka aviseringsmeddelanden, skapa köade uppgifter eller ogiltigförklara cacheposter."
+    },
+    "previous_target": {
+      "other": "Den nya :func:`~django.db.transaction.on_commit`-hook gör det möjligt att utföra åtgärder efter att en databastransaktion har genomförts. Detta är användbart för uppgifter som att skicka e-postmeddelanden, skapa köade uppgifter eller inaktivera cacheminnen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:793602628f944d4fb5f86f011435184b",
+    "source": {
+      "other": "Permission mixins for class-based views"
+    },
+    "target": {
+      "other": "Mixin-klasser för behörighetskontroll i klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Behörighetsmixins för klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b035d108974eeb056d2109ee95ee040d",
+    "source": {
+      "other": "Django now ships with the mixins :class:`~django.contrib.auth.mixins.AccessMixin`, :class:`~django.contrib.auth.mixins.LoginRequiredMixin`, :class:`~django.contrib.auth.mixins.PermissionRequiredMixin`, and :class:`~django.contrib.auth.mixins.UserPassesTestMixin` to provide the functionality of the ``django.contrib.auth.decorators`` for class-based views. These mixins have been taken from, or are at least inspired by, the `django-braces`_ project."
+    },
+    "target": {
+      "other": "Django innehåller nu mixin-klasserna :class:`~django.contrib.auth.mixins.AccessMixin`, :class:`~django.contrib.auth.mixins.LoginRequiredMixin`, :class:`~django.contrib.auth.mixins.PermissionRequiredMixin` och :class:`~django.contrib.auth.mixins.UserPassesTestMixin`. De ger klassbaserade vyer samma funktioner som dekoratorerna i ``django.contrib.auth.decorators``. Klasserna har hämtats från eller åtminstone inspirerats av projektet `django-braces`_."
+    },
+    "previous_target": {
+      "other": "Django levereras nu med mixinerna :class:`~django.contrib.auth.mixins.AccessMixin`, :class:`~django.contrib.auth.mixins.LoginRequiredMixin`, :class:`~django.contrib.auth.mixins.PermissionRequiredMixin`, och :class:`~django.contrib.auth.mixins.UserPassesTestMixin` för att tillhandahålla funktionaliteten i ``django.contrib.auth.decorators`` för klassbaserade vyer. Dessa mixins har hämtats från, eller är åtminstone inspirerade av, projektet `django-braces`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea34dc5fd33bed42e7fadce42b6f4944",
+    "source": {
+      "other": "There are a few differences between Django's and ``django-braces``\\' implementation, though:"
+    },
+    "target": {
+      "other": "Det finns dock några skillnader mellan Djangos implementation och implementationen i ``django-braces``:"
+    },
+    "previous_target": {
+      "other": "Det finns dock några skillnader mellan Djangos och ``django-braces`` implementering:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:310f7357f4c41f50ccf73549ae7f5f00",
+    "source": {
+      "other": "The :attr:`~django.contrib.auth.mixins.AccessMixin.raise_exception` attribute can only be ``True`` or ``False``. Custom exceptions or callables are not supported."
+    },
+    "target": {
+      "other": "Attributet :attr:`~django.contrib.auth.mixins.AccessMixin.raise_exception` kan bara vara ``True`` eller ``False``. Egna undantag och anropbara objekt stöds inte."
+    },
+    "previous_target": {
+      "other": "Attributet :attr:`~django.contrib.auth.mixins.AccessMixin.raise_exception` kan endast vara ``True`` eller ``False``. Egna undantag eller callables stöds inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:810e108e47335d6c494a1e327429481c",
+    "source": {
+      "other": "The :meth:`~django.contrib.auth.mixins.AccessMixin.handle_no_permission` method does not take a ``request`` argument. The current request is available in ``self.request``."
+    },
+    "target": {
+      "other": "Metoden :meth:`~django.contrib.auth.mixins.AccessMixin.handle_no_permission` tar inget argument ``request``. Den aktuella begäran finns i ``self.request``."
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~django.contrib.auth.mixins.AccessMixin.handle_no_permission` tar inte ett ``request`` argument. Den aktuella begäran finns tillgänglig i ``self.request``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d689ccfeb30d697ad108f4d245db88da",
+    "source": {
+      "other": "The custom ``test_func()`` of :class:`~django.contrib.auth.mixins.UserPassesTestMixin` does not take a ``user`` argument. The current user is available in ``self.request.user``."
+    },
+    "target": {
+      "other": "Den anpassade metoden ``test_func()`` i :class:`~django.contrib.auth.mixins.UserPassesTestMixin` tar inget argument ``user``. Den aktuella användaren finns i ``self.request.user``."
+    },
+    "previous_target": {
+      "other": "Den anpassade ``test_func()`` av :class:`~django.contrib.auth.mixins.UserPassesTestMixin` tar inte ett ``user`` argument. Den aktuella användaren finns tillgänglig i ``self.request.user``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bd8c3bb8a1d8fa3c4b587ea0bc14876d",
+    "source": {
+      "other": "The :attr:`permission_required <django.contrib.auth.mixins.PermissionRequiredMixin>` attribute supports a string (defining one permission) or a list/tuple of strings (defining multiple permissions) that need to be fulfilled to grant access."
+    },
+    "target": {
+      "other": "Attributet :attr:`permission_required <django.contrib.auth.mixins.PermissionRequiredMixin>` stöder en sträng för en behörighet eller en lista/tuppel med strängar för flera behörigheter som måste vara uppfyllda för att ge åtkomst."
+    },
+    "previous_target": {
+      "other": "Attributet :attr:`permission_required <django.contrib.auth.mixins.PermissionRequiredMixin>` stöder en sträng (som definierar en behörighet) eller en lista/tupel av strängar (som definierar flera behörigheter) som måste uppfyllas för att ge åtkomst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:49e562378651ebffd73ae7c9a2ce24a4",
+    "source": {
+      "other": "The new :attr:`~django.contrib.auth.mixins.AccessMixin.permission_denied_message` attribute allows passing a message to the ``PermissionDenied`` exception."
+    },
+    "target": {
+      "other": "Med det nya attributet :attr:`~django.contrib.auth.mixins.AccessMixin.permission_denied_message` kan du ange ett meddelande för undantaget ``PermissionDenied``."
+    },
+    "previous_target": {
+      "other": "Det nya attributet :attr:`~django.contrib.auth.mixins.AccessMixin.permission_denied_message` gör det möjligt att skicka ett meddelande till undantaget ``PermissionDenied``."
+    },
+    "readback_verified": true
   }
 ]
