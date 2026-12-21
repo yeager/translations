@@ -1221,3 +1221,7 @@ Cellarion frontend 5 919/6 203 → 6 203/6 203, 272 new and 12 fuzzy corrected. 
 
 Release v9.6.4 (2026-10-02). Strings 85/509 → 509/509, 397 new and 27 fuzzy corrected. JSON, placeholders, markup, lint, spelling, svlang and TBX checked. API values verified. Glossary contains seven untranslated terms and requires a separate terminology review.
 TagStudio glossary 0/7 → 7/7. Terminology checked and API values verified.
+
+## MPC-QT
+
+Release v26.07 (2026-07-09). 239/1 083 → 1 083/1 083, 836 new and 8 fuzzy corrected. Qt TS compiled with lrelease6. Lint 0 errors, 127 warnings (primarily accelerator and punctuation checks); spelling, svlang, TBX and placeholder checks run. API values verified.
