@@ -690,3 +690,7 @@ gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning o
 ## caffeine-health
 
 282 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Tekniska intent-fält och formatkoder bevarade. Senaste release v3.0.0 (2026-12-20).
+
+## chronograph
+
+285 förslag verifierade i Weblate. Direktöversättning nekades eftersom komponenten är låst. Lint, stavning och TBX kontrollerade. Senaste release v49 (2026-01-23).
