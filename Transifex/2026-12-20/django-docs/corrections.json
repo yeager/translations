@@ -93624,5 +93624,96 @@
       "other": ":ref:`Som förklaras nedan <simplejson-deprecation>`, Django 1.5 avskaffar ``django.utils.simplejson`` till förmån för Python 2.6:s inbyggda :mod:`json`-modul. I teorin är denna förändring harmlös. Tyvärr, på grund av inkompatibilitet mellan versioner av ``simplejson``, kan det utlösa fel under vissa omständigheter."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3cc98e04c6c5b99c4627ddd2180328f5",
+    "source": {
+      "other": "A system version of ``simplejson``, if one was available (i.e. ``import simplejson`` works), if it was more recent than Django's built-in copy or it had the C speedups, or"
+    },
+    "target": {
+      "other": "En systemversion av ``simplejson``, om en sådan fanns tillgänglig (dvs. om ``import simplejson`` fungerar), om den var nyare än Djangos inbyggda kopia eller hade hastighetsoptimeringar i C, eller"
+    },
+    "previous_target": {
+      "other": "En systemversion av ``simplejson``, om en sådan fanns tillgänglig (dvs. ``import simplejson`` fungerar), om den var nyare än Djangos inbyggda kopia eller om den hade C-hastigheterna, eller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:88a3c510dbf473c22c556d8047a38eba",
+    "source": {
+      "other": "While the ``simplejson`` API is documented as always returning Unicode strings, the optional C implementation can return a bytestring. This was fixed in Python 2.7."
+    },
+    "target": {
+      "other": "API:et för ``simplejson`` är dokumenterat att alltid returnera Unicode-strängar, men den valfria C-implementationen kan returnera en bytesträng. Detta åtgärdades i Python 2.7."
+    },
+    "previous_target": {
+      "other": "Medan API:et ``simplejson`` är dokumenterat som att det alltid returnerar Unicode-strängar, kan den valfria C-implementationen returnera en bytestring. Detta åtgärdades i Python 2.7."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8ebbd503f6315f2e654d93df120e48cb",
+    "source": {
+      "other": "The net result is that, if you have installed ``simplejson`` and your code uses Django's serialization internals directly -- for instance ``django.core.serializers.json.DjangoJSONEncoder``, the switch from ``simplejson`` to :mod:`json` could break your code. (In general, changes to internals aren't documented; we're making an exception here.)"
+    },
+    "target": {
+      "other": "Om du har installerat ``simplejson`` och koden använder Djangos interna serialiseringsfunktioner direkt, exempelvis ``django.core.serializers.json.DjangoJSONEncoder``, kan bytet från ``simplejson`` till :mod:`json` göra att koden slutar fungera. (Ändringar av interna funktioner dokumenteras vanligtvis inte. Här gör vi ett undantag.)"
+    },
+    "previous_target": {
+      "other": "Nettoresultatet är att om du har installerat ``simplejson`` och din kod använder Djangos serialiseringsinterna direkt - till exempel ``django.core.serializers.json.DjangoJSONEncoder``, kan bytet från ``simplejson`` till :mod:`json`` bryta din kod. (I allmänhet dokumenteras inte ändringar av interna funktioner; vi gör ett undantag här)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:01a938c3fdd9815d593ba85a529d493d",
+    "source": {
+      "other": "String types of hasher method parameters"
+    },
+    "target": {
+      "other": "Strängtyper för parametrar till hashmetoder"
+    },
+    "previous_target": {
+      "other": "Strängtyper av parametrar för hashermetoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:68b3ddb41fc477014229096da48f2381",
+    "source": {
+      "other": "When using :doc:`object pagination </topics/pagination>`, the ``previous_page_number()`` and ``next_page_number()`` methods of the :class:`~django.core.paginator.Page` object did not check if the returned number was inside the existing page range. It does check it now and raises an :exc:`~django.core.paginator.InvalidPage` exception when the number is either too low or too high."
+    },
+    "target": {
+      "other": "Vid :doc:`sidindelning av objekt </topics/pagination>` kontrollerade metoderna ``previous_page_number()`` och ``next_page_number()`` i objektet :class:`~django.core.paginator.Page` tidigare inte om det returnerade numret låg inom sidintervallet. Nu gör de det och utlöser ett :exc:`~django.core.paginator.InvalidPage`-undantag om numret är för lågt eller för högt."
+    },
+    "previous_target": {
+      "other": "Vid användning av :doc:`object pagination </topics/pagination>`, kontrollerade inte metoderna ``previous_page_number()`` och ``next_page_number()`` i objektet :class:`~django.core.paginator.Page` om det returnerade numret låg inom det befintliga sidintervallet. Nu kontrolleras det och ett :exc:`~django.core.paginator.InvalidPage`-undantag uppstår när antalet är antingen för lågt eller för högt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:053558a32a0bdf7bed5506c1b9fd1190",
+    "source": {
+      "other": "Session not saved on 500 responses"
+    },
+    "target": {
+      "other": "Sessionen sparas inte vid svar med statuskod 500"
+    },
+    "previous_target": {
+      "other": "Sessionen sparades inte på 500 svar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6b9d2afa64bdbd8a501951981a544f3",
+    "source": {
+      "other": "Django's session middleware will skip saving the session data if the response's status code is 500."
+    },
+    "target": {
+      "other": "Djangos mellanprogram för sessioner avstår från att spara sessionsdata om svarets statuskod är 500."
+    },
+    "previous_target": {
+      "other": "Djangos session middleware kommer att hoppa över att spara sessionsdata om svarets statuskod är 500."
+    },
+    "readback_verified": true
   }
 ]
