@@ -132219,5 +132219,265 @@
       "other": "Åtgärdade en regression i Django 4.2 där ``i18n_patterns()`` inte respekterade ``prefix_default_language``-argumentet när ett reservspråk för standardspråket användes (:ticket:`34455`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:746550981c6ea896e936e6541dd9067f:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 where translated URLs of the default language from ``i18n_patterns()`` with ``prefix_default_language`` set to ``False`` raised 404 errors for a request with a different language (:ticket:`34515`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2 där översatta URL:er för standardspråket från ``i18n_patterns()`` gav 404-fel när ``prefix_default_language`` var ``False`` och en begäran gjordes på ett annat språk (:ticket:`34515`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2 där översatta webbadresser med standardspråket från ``i18n_patterns()`` med ``prefix_default_language`` inställt på ``False`` gav upphov till 404-fel för en begäran med ett annat språk (:ticket:`34515``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fa027d7602c3473ec7dccaba0b8cc29e:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 where creating copies and deep copies of ``HttpRequest``, ``HttpResponse``, and their subclasses didn't always work correctly (:ticket:`34482`, :ticket:`34484`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2 som gjorde att det inte alltid gick att skapa vanliga kopior och djupkopior av ``HttpRequest``, ``HttpResponse`` och deras underklasser (:ticket:`34482`, :ticket:`34484`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2 där skapandet av kopior och djupa kopior av ``HttpRequest``, ``HttpResponse`` och deras underklasser inte alltid fungerade korrekt (:ticket:`34482`, :ticket:`34484`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19bba53bbc445f39d4d888da37c56202:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 where ``timesince`` and ``timeuntil`` template filters returned incorrect results for a datetime with a non-UTC timezone when a time difference is less than 1 day (:ticket:`34483`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2 där mallfiltren ``timesince`` och ``timeuntil`` gav fel resultat för datum och tider i en annan tidszon än UTC när tidsskillnaden var mindre än ett dygn (:ticket:`34483`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2 där mallfiltren ``timesince`` och ``timeuntil`` gav felaktiga resultat för en datatid med en tidszon som inte är UTC när tidsskillnaden är mindre än 1 dag (:ticket:`34483``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8fa95f82c29d92563c21461b54536eca:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 that caused a crash of :class:`~django.contrib.postgres.search.SearchHeadline` function with ``psycopg`` 3 (:ticket:`34486`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats som i Django 4.2 gjorde att funktionen :class:`~django.contrib.postgres.search.SearchHeadline` kraschade med ``psycopg`` 3 (:ticket:`34486`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2 som orsakade en krasch av :class:`~django.contrib.postgres.search.SearchHeadline`-funktionen med ``psycopg`` 3 (:ticket:`34486``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:58c2b01f35e7674b5211b3f704c023dd:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 that caused incorrect ``ClearableFileInput`` margins in the admin (:ticket:`34506`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2 som gav felaktiga marginaler för ``ClearableFileInput`` i administrationsgränssnittet (:ticket:`34506`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2 som orsakade felaktiga ``ClearableFileInput``-marginaler i admin (:ticket:`34506`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0c3448927fc1661adafc7bb7df2ea908:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 where breadcrumbs didn't appear on admin site app index views (:ticket:`34512`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2 som gjorde att brödsmulor inte visades på administrationssidorna med appöversikter (:ticket:`34512`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2 där brödsmulor inte visades på admin-webbplatsens appindexvyer (:ticket:`34512`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1f5a5d588a116056ae06332eac259549:l:sv",
+    "source": {
+      "other": "Made squashing migrations reduce ``AddIndex``, ``RemoveIndex``, ``RenameIndex``, and ``CreateModel`` operations which allows removing a deprecated ``Meta.index_together`` option from historical migrations and use ``Meta.indexes`` instead (:ticket:`34525`)."
+    },
+    "target": {
+      "other": "När migreringar slås ihop reduceras nu åtgärderna ``AddIndex``, ``RemoveIndex``, ``RenameIndex`` och ``CreateModel``. Därmed går det att ta bort det utfasade alternativet ``Meta.index_together`` från äldre migreringar och använda ``Meta.indexes`` i stället (:ticket:`34525`)."
+    },
+    "previous_target": {
+      "other": "Gjorde squashing migreringar minska ``AddIndex``, ``RemoveIndex``, ``RenameIndex`` och ``CreateModel`` operationer som gör det möjligt att ta bort ett föråldrat ``Meta.index_together`` alternativ från historiska migreringar och använda ``Meta.indexes`` istället (:ticket:`34525``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ad953c3e817ac09bdf934b98c9e71331:l:sv",
+    "source": {
+      "other": "Django 4.2.10 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.10"
+    },
+    "previous_target": {
+      "other": "Django 4.2.10 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b2c429d1f234272d0e3ee9b8502d01e:l:sv",
+    "source": {
+      "other": "Django 4.2.10 fixes a security issue with severity \"moderate\" in 4.2.9."
+    },
+    "target": {
+      "other": "Django 4.2.10 åtgärdar ett säkerhetsproblem med måttlig allvarlighetsgrad i version 4.2.9."
+    },
+    "previous_target": {
+      "other": "Django 4.2.10 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" i 4.2.9."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a219a55f811f4bd6408d6bfc98e09d2e:l:sv",
+    "source": {
+      "other": "Django 4.2.11 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.11"
+    },
+    "previous_target": {
+      "other": "Django 4.2.11 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:61c863c25135304a720ec4ef3185808c:l:sv",
+    "source": {
+      "other": "Django 4.2.11 fixes a security issue with severity \"moderate\" and a regression in 4.2.10."
+    },
+    "target": {
+      "other": "Django 4.2.11 åtgärdar ett säkerhetsproblem med måttlig allvarlighetsgrad och ett regressionsfel i version 4.2.10."
+    },
+    "previous_target": {
+      "other": "Django 4.2.11 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" och en regression i 4.2.10."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5935efadc11647bcf09f9f9d4d103178:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2.10 where ``intcomma`` template filter could return a leading comma for string representation of floats (:ticket:`35172`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2.10 där mallfiltret ``intcomma`` kunde lägga till ett inledande kommatecken i strängrepresentationen av flyttal (:ticket:`35172`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2.10 där ``intcomma`` mallfilter kunde returnera ett ledande kommatecken för strängrepresentation av flottor (:ticket:`35172``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:98766a12041fb9a98061b66caf8fe7cd:l:sv",
+    "source": {
+      "other": "Django 4.2.12 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.12"
+    },
+    "previous_target": {
+      "other": "Django 4.2.12 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:961d5748f375b79b76dd1fc2239aa367:l:sv",
+    "source": {
+      "other": "Django 4.2.12 fixes a compatibility issue with Python 3.11.9+ and 3.12.3+."
+    },
+    "target": {
+      "other": "Django 4.2.12 åtgärdar ett kompatibilitetsproblem med Python 3.11.9 och senare samt 3.12.3 och senare."
+    },
+    "previous_target": {
+      "other": "Django 4.2.12 åtgärdar ett kompatibilitetsproblem med Python 3.11.9+ och 3.12.3+."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:23416732a54faffc80378d7baba17ce0:l:sv",
+    "source": {
+      "other": "Django 4.2.13 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.13"
+    },
+    "previous_target": {
+      "other": "Django 4.2.13 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:31c7515e1de895df902cb6c5d0f94b56:l:sv",
+    "source": {
+      "other": "Django 4.2.13 fixes a packaging error in 4.2.12."
+    },
+    "target": {
+      "other": "Django 4.2.13 åtgärdar ett paketeringsfel i version 4.2.12."
+    },
+    "previous_target": {
+      "other": "Django 4.2.13 åtgärdar ett förpackningsfel i 4.2.12."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6de7a06f4c7232ffa288b8b62c436f54:l:sv",
+    "source": {
+      "other": "Django 4.2.14 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.14"
+    },
+    "previous_target": {
+      "other": "Django 4.2.14 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:33bdd6aa4f35003adf509c5236da886f:l:sv",
+    "source": {
+      "other": "Django 4.2.14 fixes two security issues with severity \"moderate\" and two security issues with severity \"low\" in 4.2.13."
+    },
+    "target": {
+      "other": "Django 4.2.14 åtgärdar två säkerhetsproblem med måttlig allvarlighetsgrad och två med låg allvarlighetsgrad i version 4.2.13."
+    },
+    "previous_target": {
+      "other": "Django 4.2.14 åtgärdar två säkerhetsproblem med allvarlighetsgrad \"måttlig\" och två säkerhetsproblem med allvarlighetsgrad \"låg\" i 4.2.13."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:68ec86c119c4b50cc0e5cafbedc3c788:l:sv",
+    "source": {
+      "other": "CVE-2024-38875: Potential denial-of-service vulnerability in ``django.utils.html.urlize()``"
+    },
+    "target": {
+      "other": "CVE-2024-38875: Potentiell överbelastningssårbarhet i ``django.utils.html.urlize()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-38875: Potentiell sårbarhet för övergrepp i tjänsten i ``django.utils.html.urlize()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41760015f841a8d3ce14f04dd24aa474:l:sv",
+    "source": {
+      "other": ":tfilter:`urlize` and :tfilter:`urlizetrunc` were subject to a potential denial-of-service attack via certain inputs with a very large number of brackets."
+    },
+    "target": {
+      "other": ":tfilter:`urlize` och :tfilter:`urlizetrunc` kunde utsättas för överbelastningsangrepp via vissa indata med mycket många parenteser."
+    },
+    "previous_target": {
+      "other": ":tfilter:`urlize` och :tfilter:`urlizetrunc` var föremål för en potentiell överbelastningsattack via vissa indata med ett mycket stort antal parenteser."
+    },
+    "readback_verified": true
   }
 ]
