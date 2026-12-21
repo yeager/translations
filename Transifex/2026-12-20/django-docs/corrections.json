@@ -86188,5 +86188,135 @@
       "other": "Widgetarna i ``contrib.gis.forms.widgets`` och admins ``OpenLayersWidget`` använder :doc:`form rendering API </ref/forms/renderers>` snarare än ``loader.render_to_string()``. Om du använder en anpassad widgetmall måste du se till att din formulärrenderare kan hitta den. Du kan till exempel använda :class:`~django.forms.renderers.TemplatesSetting` renderer."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:61babd96576c2316dd3ff960192530fa",
+    "source": {
+      "other": "This section describes changes that may be needed in third-party database backends."
+    },
+    "target": {
+      "other": "I det här avsnittet beskrivs ändringar som kan behövas i databasmoduler från tredje part."
+    },
+    "previous_target": {
+      "other": "I det här avsnittet beskrivs ändringar som kan behövas i tredjeparts databasbackends."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:793bb03ec497e8b9843c1fe0ca84fec7",
+    "source": {
+      "other": "The ``DatabaseOperations.time_trunc_sql()`` method is added to support ``TimeField`` truncation. It accepts a ``lookup_type`` and ``field_name`` arguments and returns the appropriate SQL to truncate the given time field ``field_name`` to a time object with only the given specificity. The ``lookup_type`` argument can be either ``'hour'``, ``'minute'``, or ``'second'``."
+    },
+    "target": {
+      "other": "Metoden ``DatabaseOperations.time_trunc_sql()`` har lagts till för att stödja trunkering av ``TimeField``. Den tar emot argumenten ``lookup_type`` och ``field_name`` och returnerar lämplig SQL för att trunkera tidsfältet ``field_name`` till den angivna precisionen. Argumentet ``lookup_type`` kan vara ``'hour'``, ``'minute'`` eller ``'second'``."
+    },
+    "previous_target": {
+      "other": "Metoden ``DatabaseOperations.time_trunc_sql()`` har lagts till för att stödja trunkering av ``TimeField``. Den accepterar argumenten ``lookup_type`` och ``field_name`` och returnerar lämplig SQL för att trunkera det angivna tidsfältet ``field_name`` till ett tidsobjekt med endast den angivna specificiteten. Argumentet ``lookup_type`` kan vara antingen ``'hour'``, ``'minute'`` eller ``'second'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9149a895fd338a7c9b85704506d6f167",
+    "source": {
+      "other": ":djadmin:`inspectdb` no longer calls ``DatabaseIntrospection.get_indexes()`` which is deprecated. Custom database backends should ensure all types of indexes are returned by ``DatabaseIntrospection.get_constraints()``."
+    },
+    "target": {
+      "other": ":djadmin:`inspectdb` anropar inte längre ``DatabaseIntrospection.get_indexes()``, som fasas ut. Egna databasmoduler bör se till att alla typer av index returneras av ``DatabaseIntrospection.get_constraints()``."
+    },
+    "previous_target": {
+      "other": ":djadmin:`inspectdb` anropar inte längre ``DatabaseIntrospection.get_indexes()`` som är föråldrad. Anpassade databasbackends bör säkerställa att alla typer av index returneras av ``DatabaseIntrospection.get_constraints()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:73ffbd90af0ed777f8527b6727e9d651",
+    "source": {
+      "other": "Renamed the ``ignores_quoted_identifier_case`` feature to ``ignores_table_name_case`` to more accurately reflect how it is used."
+    },
+    "target": {
+      "other": "Funktionen ``ignores_quoted_identifier_case`` har bytt namn till ``ignores_table_name_case`` för att bättre beskriva hur den används."
+    },
+    "previous_target": {
+      "other": "Döpte om funktionen ``ignores_quoted_identifier_case`` till ``ignores_table_name_case`` för att mer exakt återspegla hur den används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ac5ef9012d09625df1861989e98d3875",
+    "source": {
+      "other": "The ``name`` keyword argument is added to the ``DatabaseWrapper.create_cursor(self, name=None)`` method to allow usage of server-side cursors on backends that support it."
+    },
+    "target": {
+      "other": "Nyckelordsargumentet ``name`` har lagts till i metoden ``DatabaseWrapper.create_cursor(self, name=None)`` för att tillåta markörer på serversidan i databasmoduler som stöder dem."
+    },
+    "previous_target": {
+      "other": "Nyckelordsargumentet ``name`` läggs till i metoden ``DatabaseWrapper.create_cursor(self, name=None)`` för att tillåta användning av markörer på serversidan på backends som stöder det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ae4a47b5096918f66726ac508f1295d0",
+    "source": {
+      "other": "Upstream support for PostgreSQL 9.2 ends in September 2017. As a consequence, Django 1.11 sets PostgreSQL 9.3 as the minimum version it officially supports."
+    },
+    "target": {
+      "other": "Det officiella stödet för PostgreSQL 9.2 upphör i september 2017. Därför är PostgreSQL 9.3 den lägsta version som Django 1.11 officiellt stöder."
+    },
+    "previous_target": {
+      "other": "Uppströmsstöd för PostgreSQL 9.2 slutar i september 2017. Som en följd av detta ställer Django 1.11 PostgreSQL 9.3 som den minsta version som den officiellt stöder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9c82757386f841d38f8633690f6520b5",
+    "source": {
+      "other": "Support for PostGIS 2.0 is also removed as PostgreSQL 9.2 is the last version to support it."
+    },
+    "target": {
+      "other": "Stödet för PostGIS 2.0 tas också bort eftersom PostgreSQL 9.2 är den sista versionen som stöder det."
+    },
+    "previous_target": {
+      "other": "Stöd för PostGIS 2.0 tas också bort eftersom PostgreSQL 9.2 är den sista versionen som stöder den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f951bbac7382e5d2a561c14ff6c499bf",
+    "source": {
+      "other": "Also, the minimum supported version of psycopg2 is increased from 2.4.5 to 2.5.4."
+    },
+    "target": {
+      "other": "Dessutom har den lägsta versionen av psycopg2 som stöds höjts från 2.4.5 till 2.5.4."
+    },
+    "previous_target": {
+      "other": "Dessutom har den minsta versionen av psycopg2 som stöds ökats från 2.4.5 till 2.5.4."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:89f89a62c401add44b42cafb97a32292",
+    "source": {
+      "other": "Rather than taking a port range and iterating to find a free port, ``LiveServerTestCase`` binds to port zero and relies on the operating system to assign a free port. The ``DJANGO_LIVE_TEST_SERVER_ADDRESS`` environment variable is no longer used, and as it's also no longer used, the ``manage.py test --liveserver`` option is removed."
+    },
+    "target": {
+      "other": "I stället för att ta ett portintervall och söka efter en ledig port binder ``LiveServerTestCase`` till port noll och låter operativsystemet tilldela en ledig port. Miljövariabeln ``DJANGO_LIVE_TEST_SERVER_ADDRESS`` används inte längre, och alternativet ``manage.py test --liveserver`` tas bort eftersom det inte heller används längre."
+    },
+    "previous_target": {
+      "other": "Istället för att ta ett portintervall och iterera för att hitta en ledig port, binder ``LiveServerTestCase`` till port noll och förlitar sig på att operativsystemet tilldelar en ledig port. Miljövariabeln ``DJANGO_LIVE_TEST_SERVER_ADDRESS`` används inte längre, och eftersom den inte heller används längre, tas alternativet ``manage.py test --liveserver`` bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5254166a0fc8363927016543578daa7d",
+    "source": {
+      "other": "To prevent typos from passing silently, :meth:`~django.db.models.query.QuerySet.get_or_create` and :meth:`~django.db.models.query.QuerySet.update_or_create` check that their arguments are model fields. This should be backwards-incompatible only in the fact that it might expose a bug in your project."
+    },
+    "target": {
+      "other": "För att upptäcka skrivfel kontrollerar :meth:`~django.db.models.query.QuerySet.get_or_create` och :meth:`~django.db.models.query.QuerySet.update_or_create` att argumenten är modellfält. Den enda möjliga bakåtinkompatibiliteten är att detta kan avslöja ett fel i ditt projekt."
+    },
+    "previous_target": {
+      "other": "För att förhindra att typfel passerar tyst kontrollerar :meth:`~django.db.models.query.QuerySet.get_or_create` och :meth:`~django.db.models.query.QuerySet.update_or_create` att deras argument är modellfält. Detta bör vara bakåtkompatibelt endast i det faktum att det kan avslöja en bugg i ditt projekt."
+    },
+    "readback_verified": true
   }
 ]
