@@ -782,3 +782,7 @@ Sex mindre komponenter granskade. Direktändringar och förslag verifierade enli
 ## openrefine
 
 Wikidata och övriga granskade komponenter arkiverade. Förslagsflöde användes där direktändringar nekades. Lint, stavning och TBX kontrollerade. Återstående komponenter kräver fortsatt granskning.
+
+## galette
+
+Sex dokumentationskomponenter verifierade via direktändringar eller förslag. Senaste release 1.3.5 (2026-12-15). Lint, stavning och TBX kontrollerade.

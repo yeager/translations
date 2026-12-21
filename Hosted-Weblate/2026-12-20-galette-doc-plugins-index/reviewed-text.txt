@@ -1,0 +1,33 @@
+Utöka Galette med insticksmoduler: installera och hantera dem samt läs om officiella insticksmoduler och tredjepartsmoduler.
+:doc:`Dokumentation för insticksmoduler <index>`
+Insticksmoduler
+Systemet för insticksmoduler gör det möjligt att lägga till särskilda funktioner som de flesta användare inte behöver. Inkompatibla insticksmoduler inaktiveras automatiskt. Då bör du överväga att uppgradera till en nyare version.
+Varje insticksmodul är en katalog i ``{galette}/plugins/``. Följ sedan modulens dokumentation för att installera den.
+Befintliga insticksmoduler
+`Organisationen galette-plugins <https://github.com/galette-plugins/>`_ är värd för alla insticksmoduler. Se :doc:`hur du lägger till din insticksmodul <plugins-tiers>` om du vill ansluta den.
+`Auto <https://galette-plugins.github.io/plugin-auto/>`_
+`Events <https://galette-plugins.github.io/plugin-events/>`_
+`ObjectsLend <https://galette-plugins.github.io/plugin-objectslend/>`_
+`Activities <https://galette-plugins.github.io/plugin-activities/>`_
+`oAuth2 <https://galette-plugins.github.io/plugin-oauth2/>`_
+`Stripe <https://galette-plugins.github.io/plugin-stripe/>`_
+`HelloAsso <https://galette-plugins.github.io/plugin-helloasso/>`_
+`LegalNotices <https://galette-plugins.github.io/plugin-legalnotices/>`_
+Gränssnittet för hantering av insticksmoduler
+Du hittar hanteringen av insticksmoduler på instrumentpanelen eller i konfigurationsmenyn. När du har hämtat insticksmodulerna till Galettes ``plugins``-katalog visas en lista:
+Hantera insticksmoduler
+Om en insticksmodul behöver en databas kan du köra installations- och uppdateringsskripten från gränssnittet.
+Databasens åtkomsträttigheter kontrolleras sedan. Till skillnad från vid installation av Galette behöver du inte ange några uppgifter eftersom de redan finns i den aktuella installationen.
+Varje insticksmodul har nu en egen databasversion och uppdateras separat. Sidan visar först aktiva moduler och sedan inaktiva med orsaken till att de är inaktiva.
+En ikon bredvid namnet på en inaktiv insticksmodul visar varför den inte är aktiv:
+**Inte installerad**: modulen behöver databastabeller som ännu inte har skapats. Klicka på databasikonen i kolumnen **Åtgärder** för att installera dem,
+**Behöver uppdateras**: modulfilerna är nyare än databasen. Klicka på databasikonen för att köra uppdateringen,
+**Uttryckligen inaktiverad**: modulen har inaktiverats från den här sidan eller via :doc:`kommandoraden </command-line>`. Klicka på aktiveringsikonen för att aktivera den igen,
+**Inkompatibel med aktuell version**: modulen är gjord för en annan Galette-version. Leta efter en nyare version av modulen,
+**En nödvändig fil saknas**: modulfilerna är ofullständiga. Hämta modulen på nytt,
+Namnet på en aktiv insticksmodul öppnar ett fönster med information om version, författare, rutter och åtkomsträttigheter.
+Säkerhetskopiera databasen innan du installerar eller uppdaterar en moduls databas, precis som före en uppdatering av Galette.
+Om webbservern har skrivrättigheter till katalogen ``data/plugins`` kan du aktivera eller inaktivera en modul med motsvarande ikon.
+**Databasversion saknas**: Galette kan inte avgöra vilken version av modulens databas som är installerad,
+**Ogiltig moduldefinition**: modulens fil ``_define.php`` är ogiltig. Leta efter en nyare version av modulen,
+**Ingår nu i Galette och kan tas bort**: funktionen finns nu i själva Galette, som :ref:`kartor <maps>` gör. Ta bort modulens katalog.
