@@ -1158,3 +1158,7 @@ Sonic Pi: handledningen är 100 % översatt. Kodmarkering rättad och verifierad
 ## dnGrep
 
 Application 136/1,142 → 1,142/1,142 translated, 79 → 0 fuzzy. 1,006 newly translated, 37 corrections. XML, structural, lint, spell and TBX checks run. 14 Weblate failing checks remain for short labels/technical values; details unavailable via API. Server RESX matches all 1,142 reviewed values. Release v5.1.15.0 (2026-12-08).
+
+## Hedy slides
+
+792/794 translated, 0 fuzzy. Two empty source entries. 792 changes verified. YAML, lint, spelling, TBX and placeholder checks. Release 26.12.20. Workbooks locked.
