@@ -81105,5 +81105,122 @@
       "other": "För att ge förbättrad säkerhet mot XSS-sårbarheter (cross-site scripting) escapar Djangos mallsystem nu automatiskt utdata från variabler. Detta beteende är konfigurerbart och gör att både variabler och större mallkonstruktioner kan markeras som säkra (kräver ingen escaping) eller osäkra (kräver escaping). En fullständig guide till den här funktionen finns i dokumentationen för taggen :ttag:`autoescape`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2dff500c19cf29375f27f07014e3fd8e",
+    "source": {
+      "other": "Django's built-in ``FileField`` and ``ImageField`` now can take advantage of pluggable file-storage backends, allowing extensive customization of where and how uploaded files get stored by Django. For details, see :doc:`the files documentation </topics/files>`; big thanks go to Marty Alchin for putting in the hard work to get this completed."
+    },
+    "target": {
+      "other": "Djangos inbyggda ``FileField`` och ``ImageField`` kan nu använda utbytbara bakändar för fillagring. Det gör att du kan anpassa var och hur Django lagrar uppladdade filer. Se :doc:`fildokumentationen </topics/files>` för mer information. Stort tack till Marty Alchin för arbetet med detta."
+    },
+    "previous_target": {
+      "other": "Djangos inbyggda ``FileField`` och ``ImageField`` kan nu dra nytta av pluggbara backends för fillagring, vilket möjliggör omfattande anpassning av var och hur uppladdade filer lagras av Django. För detaljer, se :doc:`fildokumentationen </topics/files>`; stort tack till Marty Alchin för det hårda arbetet med att få detta slutfört."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b403c677384b3a2096b1a5bebdc1c9f3",
+    "source": {
+      "other": "Classes are now included in ``django.contrib.contenttypes`` which can be used to support generic relations in both the admin interface and in end-user forms. See :ref:`the documentation for generic relations <generic-relations>` for details."
+    },
+    "target": {
+      "other": "I ``django.contrib.contenttypes`` finns nu klasser som stöder generiska relationer i både administrationsgränssnittet och slutanvändarnas formulär. Se :ref:`dokumentationen om generiska relationer <generic-relations>` för mer information."
+    },
+    "previous_target": {
+      "other": "Klasser ingår nu i ``django.contrib.contenttypes`` som kan användas för att stödja generiska relationer i både administratörsgränssnittet och i slutanvändarformulär. Se :ref:`dokumentationen för generiska relationer <generic-relations>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a4b01ea311b97ae37332f3ad290f48c2",
+    "source": {
+      "other": "``INSERT``/``UPDATE`` distinction"
+    },
+    "target": {
+      "other": "Skillnaden mellan ``INSERT`` och ``UPDATE``"
+    },
+    "previous_target": {
+      "other": "skillnad mellan ``INSERT`` och ``UPDATE``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:77882514787dd1b66f219ee9c7118c64",
+    "source": {
+      "other": "Although Django's default behavior of having a model's ``save()`` method automatically determine whether to perform an ``INSERT`` or an ``UPDATE`` at the SQL level is suitable for the majority of cases, there are occasional situations where forcing one or the other is useful. As a result, models can now support an additional parameter to ``save()`` which can force a specific operation."
+    },
+    "target": {
+      "other": "Djangos standardbeteende är att modellens ``save()`` automatiskt avgör om SQL ska använda ``INSERT`` eller ``UPDATE``. Det passar i de flesta fall. När du behöver tvinga fram en viss åtgärd kan modeller nu använda en extra parameter till ``save()``."
+    },
+    "previous_target": {
+      "other": "Även om Djangos standardbeteende att låta en modells ``save()``-metod automatiskt avgöra om en ``INSERT`` eller en ``UPDATE`` ska utföras på SQL-nivå är lämpligt för de flesta fall, finns det enstaka situationer där det är användbart att tvinga fram det ena eller det andra. Därför kan modeller nu stödja en ytterligare parameter till ``save()`` som kan tvinga fram en specifik operation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd38abd2415bfe5004fa0d8801238b56",
+    "source": {
+      "other": "Split ``CacheMiddleware``"
+    },
+    "target": {
+      "other": "Uppdelad ``CacheMiddleware``"
+    },
+    "previous_target": {
+      "other": "Dela upp ``CacheMiddleware``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ffe038b0d01c0a370cc028ac41103034",
+    "source": {
+      "other": "Django's ``CacheMiddleware`` has been split into three classes: ``CacheMiddleware`` itself still exists and retains all of its previous functionality, but it is now built from two separate middleware classes which handle the two parts of caching (inserting into and reading from the cache) separately, offering additional flexibility for situations where combining these functions into a single middleware posed problems."
+    },
+    "target": {
+      "other": "Djangos ``CacheMiddleware`` har delats upp i tre klasser. ``CacheMiddleware`` finns kvar med all tidigare funktionalitet, men bygger nu på två separata mellanprogramsklasser som hanterar skrivning till respektive läsning från cachen. Det ger större flexibilitet när det var problematiskt att kombinera funktionerna i ett enda mellanprogram."
+    },
+    "previous_target": {
+      "other": "Djangos ``CacheMiddleware`` har delats upp i tre klasser: ``CacheMiddleware`` i sig existerar fortfarande och behåller all sin tidigare funktionalitet, men det är nu byggt från två separata middleware-klasser som hanterar de två delarna av caching (infoga i och läsa från cachen) separat, vilket ger ytterligare flexibilitet för situationer där kombinationen av dessa funktioner i en enda middleware utgjorde problem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5cd3acdf3e8b8d1463031e230ac6558b",
+    "source": {
+      "other": "Refactored ``django.contrib.comments``"
+    },
+    "target": {
+      "other": "Refaktorisering av ``django.contrib.comments``"
+    },
+    "previous_target": {
+      "other": "Refaktoriserade ``django.contrib.comments``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d1e19bf524a57f7dedd8b1ab8192cbdd",
+    "source": {
+      "other": "A number of features and methods which had previously been marked as deprecated, and which were scheduled for removal prior to the 1.0 release, are no longer present in Django. These include imports of the form library from ``django.newforms`` (now located simply at ``django.forms``), the ``form_for_model`` and ``form_for_instance`` helper functions (which have been replaced by ``ModelForm``) and a number of deprecated features which were replaced by the dispatcher, file-uploading and file-storage refactoring introduced in the Django 1.0 alpha releases."
+    },
+    "target": {
+      "other": "Flera funktioner och metoder som tidigare markerats som föråldrade och skulle tas bort före 1.0 finns inte längre i Django. Bland dem finns import från ``django.newforms``, som nu heter ``django.forms``, och hjälpfunktionerna ``form_for_model`` och ``form_for_instance``, som ersatts av ``ModelForm``. Även flera andra föråldrade funktioner ersattes när hanteringen av händelseförmedling, filuppladdning och fillagring omarbetades i Django 1.0-alfa."
+    },
+    "previous_target": {
+      "other": "Ett antal funktioner och metoder som tidigare hade markerats som föråldrade, och som var planerade att tas bort före 1.0-utgåvan, finns inte längre i Django. Dessa inkluderar import av formulärbiblioteket från ``django.newforms`` (som nu helt enkelt finns på ``django.forms``), hjälpfunktionerna ``form_for_model`` och ``form_for_instance`` (som har ersatts av ``ModelForm``) och ett antal föråldrade funktioner som ersattes av dispatcher, filuppladdning och filförvaring som introducerades i Django 1.0 alpha-versionerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a27a4ad7e64c0d7a375d2cf9b5cfc904",
+    "source": {
+      "other": "We've done our best to make Django 1.0 as solid as possible, but unfortunately there are a couple of issues that we know about in the release."
+    },
+    "target": {
+      "other": "Vi har gjort vårt bästa för att göra Django 1.0 så stabilt som möjligt, men tyvärr känner vi till ett par problem i utgåvan."
+    },
+    "previous_target": {
+      "other": "Vi har gjort vårt bästa för att göra Django 1.0 så solid som möjligt, men tyvärr finns det ett par problem som vi känner till i utgåvan."
+    },
+    "readback_verified": true
   }
 ]
