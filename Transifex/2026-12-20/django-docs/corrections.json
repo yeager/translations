@@ -78115,5 +78115,96 @@
       "other": "När HTML genereras från mallar finns det alltid en risk att en variabel innehåller tecken som påverkar den resulterande HTML:en. Tänk till exempel på detta mallfragment:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a48255edffcc5fe5552559a9cec05f4",
+    "source": {
+      "other": "Two, you can take advantage of Django's automatic HTML escaping. The remainder of this section describes how auto-escaping works."
+    },
+    "target": {
+      "other": "För det andra kan du använda Djangos automatiska HTML-escapning. Resten av avsnittet beskriver hur den fungerar."
+    },
+    "previous_target": {
+      "other": "För det andra kan du dra nytta av Djangos automatiska HTML-escaping. Resten av detta avsnitt beskriver hur automatisk eskapning fungerar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee25ce2a840489222eaa67eb1ddfe748",
+    "source": {
+      "other": "By default in Django, every template automatically escapes the output of every variable tag. Specifically, these five characters are escaped:"
+    },
+    "target": {
+      "other": "Som standard escaper Django automatiskt utdata från varje variabeltagg i varje mall. Följande fem tecken escapas:"
+    },
+    "previous_target": {
+      "other": "Som standard i Django escapar varje mall automatiskt utdata från varje variabel tagg. Specifikt är dessa fem tecken escapade:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:617bb1e1a21cab2dcebc61a17ebc0cbf",
+    "source": {
+      "other": "If you don't want data to be auto-escaped, on a per-site, per-template level or per-variable level, you can turn it off in several ways."
+    },
+    "target": {
+      "other": "Om du vill stänga av automatisk escapning för en webbplats, en mall eller en variabel finns det flera sätt att göra det."
+    },
+    "previous_target": {
+      "other": "Om du inte vill att data ska förslutas automatiskt, per webbplats, per mall eller per variabel, kan du stänga av det på flera olika sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:faf4b9215c897b7abbe794c43f95d953",
+    "source": {
+      "other": "Why would you want to turn it off? Because sometimes, template variables contain data that you *intend* to be rendered as raw HTML, in which case you don't want their contents to be escaped. For example, you might store a blob of HTML in your database and want to embed that directly into your template. Or, you might be using Django's template system to produce text that is *not* HTML -- like an email message, for instance."
+    },
+    "target": {
+      "other": "Varför skulle du vilja stänga av den? Ibland innehåller mallvariabler data som du *vill* återge som rå HTML. Då ska innehållet inte escapas. Du kanske till exempel lagrar ett HTML-block i databasen och vill bädda in det direkt i mallen. Du kanske också använder Djangos mallsystem för att skapa text som *inte* är HTML, till exempel ett e-postmeddelande."
+    },
+    "previous_target": {
+      "other": "Varför skulle du vilja stänga av det? För att mallvariabler ibland innehåller data som du *menar* ska återges som rå HTML, och då vill du inte att deras innehåll ska escapas. Du kanske till exempel lagrar en HTML-blobb i din databas och vill bädda in den direkt i din mall. Eller så kanske du använder Djangos mallsystem för att producera text som *inte* är HTML - som ett e-postmeddelande, till exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:820d7e1ac7359cabb30bc41cf7299639",
+    "source": {
+      "other": "To control auto-escaping for a template, wrap the template (or a particular section of the template) in the :ttag:`autoescape` tag, like so:"
+    },
+    "target": {
+      "other": "För att styra automatisk escapning för en mall omger du mallen, eller en viss del av den, med taggen :ttag:`autoescape`, så här:"
+    },
+    "previous_target": {
+      "other": "För att styra automatisk avstavning för en mall, linda in mallen (eller en viss del av mallen) i :ttag:`autoescape` taggen, så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cd0fd0e6aa41f559c49746744fddbfbd",
+    "source": {
+      "other": "The auto-escaping tag passes its effect onto templates that extend the current one as well as templates included via the :ttag:`include` tag, just like all block tags. For example:"
+    },
+    "target": {
+      "other": "Taggen för automatisk escapning påverkar, precis som alla blocktaggar, både mallar som utgår från den aktuella och mallar som inkluderas med taggen :ttag:`include`. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Auto-escaping-taggen överför sin effekt till mallar som utökar den aktuella samt mallar som inkluderas via taggen :ttag:`include`, precis som alla blocktaggar. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5a43312270d15ef6ea69bc3deed72fb5",
+    "source": {
+      "other": "Because auto-escaping is turned off in the base template, it will also be turned off in the child template, resulting in the following rendered HTML when the ``greeting`` variable contains the string ``<b>Hello!</b>``:"
+    },
+    "target": {
+      "other": "Eftersom automatisk escapning är avstängd i grundmallen är den också avstängd i den underordnade mallen. När variabeln ``greeting`` innehåller strängen ``<b>Hello!</b>`` blir resultatet följande HTML:"
+    },
+    "previous_target": {
+      "other": "Eftersom auto-escaping är avstängt i basmallen kommer det också att vara avstängt i underordnad mall, vilket resulterar i följande renderade HTML när variabeln ``greeting`` innehåller strängen ``Hello<b>!</b>``:"
+    },
+    "readback_verified": true
   }
 ]
