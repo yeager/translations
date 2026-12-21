@@ -1894,3 +1894,53 @@ live_loop :landing do
 end
 A.4 Syntiff
 Syntiff
+Oavsett om det är det kusliga svävandet hos mullrande oscillatorer eller det feta anslaget från ostämda sågvågor som skär igenom mixen spelar solosynthen en viktig roll i alla elektroniska låtar. I förra månadens avsnitt lärde vi oss koda våra rytmer. Nu ska vi koda de tre grunddelarna i ett syntiff, klangfärgen, melodin och rytmen.
+Starta nu din Raspberry Pi, öppna Sonic Pi v2.6+ och låt oss göra lite oväsen!
+Klangfärgens möjligheter
+En viktig del av alla syntiff är att ändra och leka med ljudens klangfärg. I Sonic Pi kan vi styra klangfärgen på två sätt. Vi kan välja olika syntar för en stor förändring eller ställa in syntarnas olika tillval för finare ändringar. Vi kan också använda effekter, men det får bli en annan handledning …
+Vi skapar en enkel liveloop där vi hela tiden byter synt:
+live_loop :timbre do
+  use_synth (ring :tb303, :blade, :prophet, :saw, :beep, :tri).tick
+  play :e2, attack: 0, release: 0.5, cutoff: 100
+  sleep 0.5
+end
+Titta på koden. Vi stegar helt enkelt genom en ring med syntnamn och går igenom listan om och om igen. Vi skickar syntnamnet till funktionen `use_synth`, som byter den aktuella synten i `live_loop`. Vi spelar också tonen `:e2` (E i andra oktaven), med utklingningstiden 0,5 taktslag, alltså en halv sekund vid standardtempot 60 BPM, och med tillvalet `cutoff:` satt till 100.
+Hör hur olika syntarna låter trots att de spelar samma ton. Experimentera och lek lite. Ändra utklingningstiden till större och mindre värden. Ändra till exempel tillvalen `attack:` och `release:` för att höra hur mycket olika in- och uttoningstider påverkar ljudet. Ändra sedan tillvalet `cutoff:` och hör hur gränsfrekvensen också påverkar klangfärgen mycket. Värden mellan 60 och 130 fungerar bra. Se hur många ljud du kan skapa genom att bara ändra några värden. När du fått grepp om det kan du gå till fliken Synths i hjälpsystemet. Där finns alla syntar och deras tillgängliga tillval, så att du kan se hur mycket du har att leka med.
+Klangfärg
+Klangfärg är ett finare ord för hur ett ljud låter. Om du spelar samma ton på olika instrument, som fiol, gitarr och piano, har den samma tonhöjd men olika klang. Det är klangfärgen som gör att du kan skilja ett piano från en gitarr.
+Melodisk komposition
+En annan viktig del av vår ledsynth är vilka toner vi vill spela. Om du redan har en bra idé kan du helt enkelt skapa en ring med tonerna och stega genom dem:
+live_loop :riff do
+  use_synth :prophet
+  riff = (ring :e3, :e3, :r, :g3, :r, :r, :r, :a3)
+  play riff.tick, release: 0.5, cutoff: 80
+  sleep 0.25
+end
+Här har vi definierat melodin med en ring som innehåller både toner som `:e3` och pauser som representeras av `:r`. Med `.tick` stegar vi sedan genom tonerna och får ett upprepat riff.
+Automatisk melodi
+Det är inte alltid lätt att komma på ett bra riff från grunden. Ofta är det enklare att be Sonic Pi om ett urval slumpmässiga riff och välja det du gillar bäst. Då behöver vi kombinera tre saker, ringar, slumpning och slumpfrön. Vi tittar på ett exempel:
+live_loop :random_riff do
+  use_synth :dsaw
+  use_random_seed 3
+  notes = (scale :e3, :minor_pentatonic).shuffle
+  play notes.tick, release: 0.25, cutoff: 80
+  sleep 0.25
+end
+Det händer en del här. Vi tar en sak i taget. Först anger vi att vi använder slumpfrö 3. Vad betyder det? När vi ställer in fröet kan vi förutse nästa slumptal. Det blir samma som förra gången vi satte fröet till 3! Att blanda en ring med toner fungerar på samma sätt. I exemplet ber vi i princip om den ”tredje blandningen” i standardföljden av blandningar. Den blir också densamma varje gång eftersom vi alltid anger samma slumpfrö precis före blandningen. Till sist stegar vi genom de omblandade tonerna och spelar riffet.
+Nu börjar det roliga. Om vi ändrar slumpfröet till ett annat tal, säg 3000, får vi en helt annan ordning på tonerna. Nu är det alltså väldigt enkelt att utforska nya melodier. Välj listan med toner som ska blandas, gärna en skala, och välj sedan vilket frö du ska blanda med. Om du inte gillar melodin ändrar du bara någon av de två sakerna och försöker igen. Upprepa tills du gillar det du hör!
+Pseudoslumpning
+Slumpningen i Sonic Pi är inte verkligt slumpmässig, utan kallas pseudoslump. Tänk dig att du kastar en tärning 100 gånger och skriver ner varje resultat på ett papper. Sonic Pi har motsvarigheten till den listan med resultat och använder den när du ber om ett slumptal. I stället för att kasta en riktig tärning väljer programmet bara nästa värde i listan. Att ställa in slumpfröet är som att hoppa till en viss punkt i listan.
+Hitta rytmen
+En annan viktig del av vårt riff är rytmen, alltså när vi ska spela en ton och när vi ska låta bli. Som vi såg ovan kan vi använda `:r` i ringarna för att lägga in pauser. Ett annat kraftfullt sätt är att använda fördelningar, som vi tar upp i en senare handledning. I dag använder vi slumpning för att hitta rytmen. I stället för att spela varje ton kan vi använda ett villkor och spela en ton med en viss sannolikhet. Vi tittar:
+live_loop :random_riff do
+  use_synth :dsaw
+  use_random_seed 30
+  notes = (scale :e3, :minor_pentatonic).shuffle
+  16.times do
+    play notes.tick, release: 0.2, cutoff: 90 if one_in(2)
+    sleep 0.125
+  end
+end
+En mycket användbar funktion är `one_in`, som ger oss värdet `true` eller `false` med en angiven sannolikhet. Här använder vi värdet 2, så i genomsnitt ger vartannat anrop till `one_in` värdet `true`. Med andra ord blir det `true` 50 % av gångerna. Högre värden gör att det oftare blir `false`, vilket ger mer utrymme mellan tonerna i riffet.
+Lägg märke till att vi har lagt till en iteration med `16.times`. Vi vill nämligen bara återställa slumpfröet var 16:e ton så att rytmen upprepas efter 16 steg. Det påverkar inte omblandningen, eftersom den fortfarande sker direkt efter att fröet ställts in. Vi kan ändra riffets längd med antalet iterationer. Prova att ändra 16 till 8 eller till och med 4 eller 3 och hör hur det påverkar rytmen.
+Då sätter vi ihop allt vi lärt oss i ett sista exempel. Vi ses nästa gång!
