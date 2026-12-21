@@ -9813,5 +9813,174 @@
       "other": "Om en funktion (antingen en vy eller en vanlig callback) i din kod använder lokala variabler som kan innehålla känslig information, kan du förhindra att värdena på dessa variabler inkluderas i felrapporter med hjälp av dekoratorn ``sensitive_variables``::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ad0180046547d5a41afdc46ae5903556",
+    "source": {
+      "other": "If the variable you want to hide is also a function argument (e.g. '``user``’ in the following example), and if the decorated function has multiple decorators, then make sure to place ``@sensitive_variables`` at the top of the decorator chain. This way it will also hide the function argument as it gets passed through the other decorators::"
+    },
+    "target": {
+      "other": "Om variabeln du vill dölja också är ett funktionsargument, som ``user`` i följande exempel, och funktionen har flera dekoratorer bör du placera ``@sensitive_variables`` överst i kedjan. Då döljs även funktionsargumentet när det passerar genom de andra dekoratorerna::"
+    },
+    "previous_target": {
+      "other": "Om variabeln du vill dölja också är ett funktionsargument (t.ex. '``user``' i följande exempel), och om den dekorerade funktionen har flera dekoratorer, se då till att placera ``@sensitive_variables`` högst upp i dekoratorkedjan. På så sätt kommer det också att dölja funktionsargumentet när det passerar genom de andra dekoratörerna::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a35054e3fcc06fb7d1dda1ba8da49311",
+    "source": {
+      "other": "In the above example, the values for the ``pass_word`` and ``credit_card_number`` POST parameters will be hidden and replaced with stars (``**********``) in the request's representation inside the error reports, whereas the value of the ``name`` parameter will be disclosed."
+    },
+    "target": {
+      "other": "I exemplet ovan döljs värdena för POST-parametrarna ``pass_word`` och ``credit_card_number`` och ersätts med stjärnor (``**********``) i felrapporternas representation av begäran. Värdet för parametern ``name`` visas däremot."
+    },
+    "previous_target": {
+      "other": "I exemplet ovan kommer värdena för POST-parametrarna ``pass_word`` och ``credit_card_number`` att döljas och ersättas med stjärnor (``**********``) i framställningen av begäran i felrapporterna, medan värdet för parametern ``name`` kommer att avslöjas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:600a4a7e8a940ac60bba160df3010c8c",
+    "source": {
+      "other": "To systematically hide all POST parameters of a request in error reports, do not provide any argument to the ``sensitive_post_parameters`` decorator::"
+    },
+    "target": {
+      "other": "Om du vill dölja alla POST-parametrar i en begärans felrapporter ska du inte ange något argument till dekoratorn ``sensitive_post_parameters``::"
+    },
+    "previous_target": {
+      "other": "För att systematiskt dölja alla POST-parametrar i en begäran i felrapporter, ange inte något argument till dekoratorn ``sensitive_post_parameters``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2cc89a1af1de1e852fd5d92efdd3127f",
+    "source": {
+      "other": "All :func:`sensitive_variables` and :func:`sensitive_post_parameters` do is, respectively, annotate the decorated function with the names of sensitive variables and annotate the ``HttpRequest`` object with the names of sensitive POST parameters, so that this sensitive information can later be filtered out of reports when an error occurs. The actual filtering is done by Django's default error reporter filter: :class:`django.views.debug.SafeExceptionReporterFilter`. This filter uses the decorators' annotations to replace the corresponding values with stars (``**********``) when the error reports are produced. If you wish to override or customize this default behavior for your entire site, you need to define your own filter class and tell Django to use it via the :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER` setting::"
+    },
+    "target": {
+      "other": "Funktionerna :func:`sensitive_variables` och :func:`sensitive_post_parameters` märker den dekorerade funktionen respektive objektet ``HttpRequest`` med namnen på känsliga variabler respektive POST-parametrar. På så sätt kan informationen filtreras bort ur felrapporter. Själva filtreringen sköts av Djangos standardfilter för felrapporter, :class:`django.views.debug.SafeExceptionReporterFilter`. Filtret använder dekoratorernas märkning för att ersätta motsvarande värden med stjärnor (``**********``) när rapporterna skapas. Om du vill åsidosätta eller anpassa standardbeteendet för hela webbplatsen behöver du definiera en egen filterklass och ange den i inställningen :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER`::"
+    },
+    "previous_target": {
+      "other": "Allt :func:`sensitive_variables` och :func:`sensitive_post_parameters` gör är att annotera den dekorerade funktionen med namnen på känsliga variabler och annotera ``HttpRequest``-objektet med namnen på känsliga POST-parametrar, så att denna känsliga information senare kan filtreras bort från rapporter när ett fel inträffar. Den faktiska filtreringen görs av Djangos standardfilter för felrapporter: :class:`django.views.debug.SafeExceptionReporterFilter`. Detta filter använder dekoratörernas anteckningar för att ersätta motsvarande värden med stjärnor (``**********``) när felrapporterna produceras. Om du vill åsidosätta eller anpassa detta standardbeteende för hela din webbplats måste du definiera din egen filterklass och berätta för Django att använda den via inställningen :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a87e4a9c85521578c5aed1e81bc3ce1e",
+    "source": {
+      "other": "You may also control in a more granular way which filter to use within any given view by setting the ``HttpRequest``’s ``exception_reporter_filter`` attribute::"
+    },
+    "target": {
+      "other": "Du kan också styra vilket filter en viss vy använder genom att ange attributet ``exception_reporter_filter`` för ``HttpRequest``::"
+    },
+    "previous_target": {
+      "other": "Du kan också styra på ett mer detaljerat sätt vilket filter som ska användas i en viss vy genom att ställa in ``HttpRequest``'s ``exception_reporter_filter`` attribut::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9d5f3e328891eb90c52ace6d5e28ae52",
+    "source": {
+      "other": "The string value to replace sensitive value with. By default it replaces the values of sensitive variables with stars (``**********``)."
+    },
+    "target": {
+      "other": "Strängvärdet som ersätter känsliga värden. Som standard ersätts värdena för känsliga variabler med stjärnor (``**********``)."
+    },
+    "previous_target": {
+      "other": "Strängvärdet att ersätta känsligt värde med. Som standard ersätts värdena för känsliga variabler med stjärnor (``**********``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cab3ed2d09cebd584bccfdc46d5cd560",
+    "source": {
+      "other": "A compiled regular expression object used to match settings and ``request.META`` values considered as sensitive. By default equivalent to::"
+    },
+    "target": {
+      "other": "Ett kompilerat reguljärt uttryck som används för att matcha inställningar och värden i ``request.META`` som betraktas som känsliga. Som standard motsvarar det::"
+    },
+    "previous_target": {
+      "other": "Ett kompilerat objekt för reguljära uttryck som används för att matcha inställningar och ``request.META``-värden som anses vara känsliga. Som standard likvärdigt med::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7112b34847b6523512ce645a0dd8f29c",
+    "source": {
+      "other": "If you need to customize error reports beyond filtering you may specify a custom error reporter class by defining the :setting:`DEFAULT_EXCEPTION_REPORTER` setting::"
+    },
+    "target": {
+      "other": "Om du behöver anpassa felrapporterna mer än vad filtreringen medger kan du ange en egen felrapports­klass genom inställningen :setting:`DEFAULT_EXCEPTION_REPORTER`::"
+    },
+    "previous_target": {
+      "other": "Om du behöver anpassa felrapporter utöver filtreringen kan du ange en anpassad felrapportörsklass genom att definiera inställningen :setting:`DEFAULT_EXCEPTION_REPORTER`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:be8f8594ca398ddc04a321d812072ca9",
+    "source": {
+      "other": "The exception reporter is responsible for compiling the exception report data, and formatting it as text or HTML appropriately. (The exception reporter uses :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER` when preparing the exception report data.)"
+    },
+    "target": {
+      "other": "Felrapportören sammanställer uppgifterna för undantagsrapporten och formaterar dem som text eller HTML. När rapportören förbereder uppgifterna används :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER`."
+    },
+    "previous_target": {
+      "other": "Undantagsrapportören ansvarar för att sammanställa data för undantagsrapporten och formatera den som text eller HTML på lämpligt sätt. (Undantagsrapportören använder :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER` när han förbereder data för undantagsrapporten)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c49fced03e9bba898811998c1f247e01",
+    "source": {
+      "other": "Your custom reporter class needs to inherit from :class:`django.views.debug.ExceptionReporter`."
+    },
+    "target": {
+      "other": "Din egen rapportklass måste ärva från :class:`django.views.debug.ExceptionReporter`."
+    },
+    "previous_target": {
+      "other": "Din anpassade reporterklass måste ärva från :class:`django.views.debug.ExceptionReporter`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4cfd72c263692f04b12e1afcf983d43b",
+    "source": {
+      "other": "Property that returns a :class:`pathlib.Path` representing the absolute filesystem path to a template for rendering the HTML representation of the exception. Defaults to the Django provided template."
+    },
+    "target": {
+      "other": "En egenskap som returnerar en :class:`pathlib.Path` med den absoluta sökvägen i filsystemet till en mall för att rendera undantaget som HTML. Som standard används Djangos mall."
+    },
+    "previous_target": {
+      "other": "Egenskap som returnerar en :class:`pathlib.Path` som representerar den absoluta filsystemssökvägen till en mall för rendering av HTML-representationen av undantaget. Standard är den mall som tillhandahålls av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:add298d9c73201cdb2c80879f5376ad5",
+    "source": {
+      "other": "Property that returns a :class:`pathlib.Path` representing the absolute filesystem path to a template for rendering the plain-text representation of the exception. Defaults to the Django provided template."
+    },
+    "target": {
+      "other": "En egenskap som returnerar en :class:`pathlib.Path` med den absoluta sökvägen i filsystemet till en mall för att rendera undantaget som oformaterad text. Som standard används Djangos mall."
+    },
+    "previous_target": {
+      "other": "Egenskap som returnerar en :class:`pathlib.Path` som representerar den absoluta filsystemssökvägen till en mall för rendering av klartextrepresentationen av undantaget. Standard är den mall som tillhandahålls av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c602a549d622c30079f783e230ecf2a4",
+    "source": {
+      "other": "This is the main extension point for customizing exception reports, for example::"
+    },
+    "target": {
+      "other": "Det här är den viktigaste möjligheten att utöka och anpassa undantagsrapporterna, till exempel::"
+    },
+    "previous_target": {
+      "other": "Detta är den huvudsakliga förlängningspunkten för att anpassa undantagsrapporter, till exempel::"
+    },
+    "readback_verified": true
   }
 ]
