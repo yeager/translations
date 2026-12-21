@@ -494,3 +494,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## magic-areas
 
 225 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Tekniska tillståndsnamn och länkar bevarade. Senaste GitHub-release 4.4.2 (2026-09-05).
+
+## deltachat
+
+En svensk Android-metadatapost verifierad på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v2.69.0 (2026-11-10).
