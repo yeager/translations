@@ -16781,5 +16781,174 @@
       "other": "Ibland kommer Django att inkludera en backport av ett Python-bibliotek som inte ingår i en version av Python som Django för närvarande stöder. När Django inte längre behöver stödja den äldre versionen av Python som inte innehåller biblioteket, kommer biblioteket att avskrivas i Django."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:e1d346aeb850e4e22eb1afe90c4dd0a1",
+    "source": {
+      "other": "The first step is to remove any use of the deprecated behavior by Django itself. Next you can silence warnings in tests that actually test the deprecated behavior by using the ``ignore_warnings`` decorator, either at the test or class level:"
+    },
+    "target": {
+      "other": "Börja med att ta bort Djangos egen användning av det utfasade beteendet. I tester som faktiskt testar beteendet kan du sedan tysta varningarna med dekoratorn ``ignore_warnings`` på test- eller klassnivå:"
+    },
+    "previous_target": {
+      "other": "Det första steget är att ta bort all användning av det föråldrade beteendet av Django själv. Därefter kan du tysta varningar i tester som faktiskt testar det föråldrade beteendet genom att använda dekoratorn ``ignore_warnings``, antingen på test- eller klassnivå:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:69de3f9588a06c9dcf86e7a85b2ddc3b",
+    "source": {
+      "other": "You should also add a test for the deprecation warning::"
+    },
+    "target": {
+      "other": "Du bör också lägga till ett test för utfasningsvarningen::"
+    },
+    "previous_target": {
+      "other": "Du bör också lägga till ett test för deprecation warning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f7ad1711d4df09c7f226b066e79ecd03",
+    "source": {
+      "other": "It's important to include a ``RemovedInDjangoXXXXWarning`` comment above code which has no warning reference, but will need to be changed or removed when the deprecation ends. This could include hooks which have been added to keep the previous behavior, or standalone items that are unnecessary or unused when the deprecation ends. For example::"
+    },
+    "target": {
+      "other": "Lägg till en kommentar med ``RemovedInDjangoXXXXWarning`` ovanför kod som saknar en varningsreferens men måste ändras eller tas bort när utfasningen är klar. Det kan vara hakar som bevarar tidigare beteende eller fristående delar som då blir onödiga eller oanvända. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Det är viktigt att lägga till en ``RemovedInDjangoXXXXWarning``-kommentar ovanför kod som saknar varningsreferens, men som behöver ändras eller tas bort när utfasningen upphör. Det kan gälla hookar som har lagts till för att bevara tidigare beteende, eller fristående delar som är onödiga eller oanvända när utfasningen upphör. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:bc5d23fa2b590ef635ea7646384bec0c",
+    "source": {
+      "other": "If the existing feature is documented, mark it deprecated in documentation using the ``.. deprecated:: A.B`` annotation. Include a short description and a note about the upgrade path if applicable."
+    },
+    "target": {
+      "other": "Om den befintliga funktionen är dokumenterad markerar du den som utfasad med direktivet ``.. deprecated:: A.B``. Lägg till en kort beskrivning och vid behov en anvisning om hur man uppgraderar."
+    },
+    "previous_target": {
+      "other": "Om den befintliga funktionen är dokumenterad, markera den som föråldrad i dokumentationen med hjälp av ``...deprecated:: A.B`` annotation. Inkludera en kort beskrivning och en anmärkning om uppgraderingsvägen om det är tillämpligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:98c568ef12c944d5a7f473e3a341aee6",
+    "source": {
+      "other": "Add a description of the deprecated behavior, and the upgrade path if applicable, to the current release notes (``docs/releases/A.B.txt``) under the \"Features deprecated in A.B\" heading."
+    },
+    "target": {
+      "other": "Lägg till en beskrivning av det utfasade beteendet och vid behov anvisningar för uppgradering i den aktuella versionsinformationen (``docs/releases/A.B.txt``) under rubriken ”Features deprecated in A.B”."
+    },
+    "previous_target": {
+      "other": "Lägg till en beskrivning av det borttagna beteendet, och uppgraderingsvägen om tillämpligt, i de aktuella versionsinformation (``docs/releases/A.B.txt``) under rubriken \"Funktioner utfasade i A.B\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:2dc4147d6f54683fe879e1422bc361b9",
+    "source": {
+      "other": "Add an entry in the deprecation timeline (``docs/internals/deprecation.txt``) under the appropriate version describing what code will be removed."
+    },
+    "target": {
+      "other": "Lägg till en post under rätt version i tidsplanen för utfasningar (``docs/internals/deprecation.txt``) som beskriver vilken kod som ska tas bort."
+    },
+    "previous_target": {
+      "other": "Lägg till en post i deprecation-tidslinjen (``docs/internals/deprecation.txt``) under rätt version som beskriver vilken kod som kommer att tas bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:cfcfee72febccbd7fbc7edb1dc080d26",
+    "source": {
+      "other": "It's important to test local changes using a Django project. This allows ensuring that the changes behave as expected in a real environment, especially for user-facing features such as templates, forms, or the admin."
+    },
+    "target": {
+      "other": "Det är viktigt att testa lokala ändringar med ett Django-projekt. Då kan du kontrollera att de fungerar som väntat i en verklig miljö, särskilt för användarnära funktioner som mallar, formulär och administrationen."
+    },
+    "previous_target": {
+      "other": "Det är viktigt att testa lokala ändringar med hjälp av ett Django-projekt. Detta gör det möjligt att säkerställa att ändringarna beter sig som förväntat i en verklig miljö, särskilt för användarvänliga funktioner som mallar, formulär eller administratören."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:b117c46f5e1562d85c5853b7e4b3ca6e",
+    "source": {
+      "other": "With this setup, any changes made to the Django checkout will take effect immediately in the test project, allowing manual testing of contributions against a new or existing app."
+    },
+    "target": {
+      "other": "Med den här konfigurationen får ändringar i din lokala Django-kopia omedelbart genomslag i testprojektet. Då kan du testa bidragen manuellt i en ny eller befintlig app."
+    },
+    "previous_target": {
+      "other": "Med den här inställningen kommer alla ändringar som görs i Django-utcheckningen att träda i kraft omedelbart i testprojektet, vilket möjliggör manuell testning av bidrag mot en ny eller befintlig app."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:85795552cf6074caee36a3510ea239a5",
+    "source": {
+      "other": "JavaScript contributions"
+    },
+    "target": {
+      "other": "JavaScript-bidrag"
+    },
+    "previous_target": {
+      "other": "Bidrag från JavaScript"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:6952e478ce883ef5d4e2f691a75f3e8f",
+    "source": {
+      "other": "Optimization patches"
+    },
+    "target": {
+      "other": "Optimeringsförslag"
+    },
+    "previous_target": {
+      "other": "Optimeringsplåster"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f43a0619d66fe3d57d767df1ff6388b7",
+    "source": {
+      "other": "Patches aiming to deliver a performance improvement should provide benchmarks showing the before and after impact of the patch and sharing the commands for reviewers to reproduce."
+    },
+    "target": {
+      "other": "Förslag som ska förbättra prestandan bör innehålla mätningar som visar effekten före och efter ändringen samt de kommandon som granskarna behöver för att återskapa resultaten."
+    },
+    "previous_target": {
+      "other": "Uppdateringar som syftar till att förbättra prestandan bör innehålla riktmärken som visar effekten av uppdateringen före och efter och dela med sig av kommandona så att granskarna kan reproducera dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:530c4dfeae0880624507db7f515fc942",
+    "source": {
+      "other": "``django-asv`` benchmarks"
+    },
+    "target": {
+      "other": "Prestandamätningar med ``django-asv``"
+    },
+    "previous_target": {
+      "other": "``django-asv`` riktmärken"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0af38abeb8c8d47d5cc3cba2f28aeeb8",
+    "source": {
+      "other": "`django-asv`_ monitors the performance of Django code over time. These benchmarks can be run on a pull request by labeling the pull request with ``benchmark``. Adding to these benchmarks is highly encouraged."
+    },
+    "target": {
+      "other": "`django-asv`_ följer prestandan hos Djangos kod över tid. Du kan köra mätningarna för en pull request genom att märka den med ``benchmark``. Vi uppmuntrar fler sådana mätningar."
+    },
+    "previous_target": {
+      "other": "`django-asv`_ övervakar Django-kodens prestanda över tid. Dessa riktmärken kan köras på en dragbegäran genom att märka dragbegäran med ``benchmark``. Att lägga till dessa riktmärken uppmuntras starkt."
+    },
+    "readback_verified": true
   }
 ]
