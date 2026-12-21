@@ -88151,5 +88151,174 @@
       "other": "Åtgärdade en regression i 1.11.3 på Python 2 där icke-ASCII ``format``-värden för datum/tid-widgets resulterade i ett tomt ``värde`` i widgetens HTML (:ticket:`28355`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fcaf37ec5d6b151473b85794fdc3f25d",
+    "source": {
+      "other": "Fixed a regression in pickling of ``LazyObject`` on Python 2 when the wrapped object doesn't have ``__reduce__()`` (:ticket:`28389`)."
+    },
+    "target": {
+      "other": "Rättade en regression vid serialisering av ``LazyObject`` med pickle på Python 2 när det omslutna objektet saknar ``__reduce__()`` (:ticket:`28389`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i pickling av ``LazyObject`` på Python 2 när det omslutna objektet inte har ``__reduce__()`` (:ticket:`28389`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea0263c31b4cafc827f75a6fb56f1dab",
+    "source": {
+      "other": "Fixed crash in ``runserver``'s ``autoreload`` with Python 2 on Windows with non-``str`` environment variables (:ticket:`28174`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i ``autoreload`` för ``runserver`` med Python 2 på Windows när miljövariabler inte är av typen ``str`` (:ticket:`28174`)."
+    },
+    "previous_target": {
+      "other": "Fixad krasch i ``runserver``'s ``autoreload`` med Python 2 på Windows med miljövariabler som inte är ``str`` (:ticket:`28174`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d8f9ffb59b40c0f1bd51f6639c921f9",
+    "source": {
+      "other": "Fixed ``QuerySet.count()`` for ``union()``, ``difference()``, and ``intersection()`` queries. (:ticket:`28399`)."
+    },
+    "target": {
+      "other": "Rättade ``QuerySet.count()`` för frågor med ``union()``, ``difference()`` och ``intersection()`` (:ticket:`28399`)."
+    },
+    "previous_target": {
+      "other": "Fixade ``QuerySet.count()`` för ``union()``, ``difference()`` och ``intersection()`` frågor. (:ticket:`28399`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86a51d386ac9a909d7bf82bcc30ec4d6",
+    "source": {
+      "other": "Fixed ``ClearableFileInput`` rendering as a subwidget of ``MultiWidget`` (:ticket:`28414`). Custom ``clearable_file_input.html`` widget templates will need to adapt for the fact that context values ``checkbox_name``, ``checkbox_id``, ``is_initial``, ``input_text``, ``initial_text``, and ``clear_checkbox_label`` are now attributes of ``widget`` rather than appearing in the top-level context."
+    },
+    "target": {
+      "other": "Rättade renderingen av ``ClearableFileInput`` som en underwidget till ``MultiWidget`` (:ticket:`28414`). Egna widgetmallar för ``clearable_file_input.html`` behöver anpassas eftersom kontextvärdena ``checkbox_name``, ``checkbox_id``, ``is_initial``, ``input_text``, ``initial_text`` och ``clear_checkbox_label`` nu är attribut i ``widget`` i stället för att finnas på kontextens översta nivå."
+    },
+    "previous_target": {
+      "other": "Fixat att ``ClearableFileInput`` återges som en underwidget till ``MultiWidget`` (:ticket:`28414`). Anpassade widgetmallar för ``clearable_file_input.html`` måste anpassas till det faktum att kontextvärdena ``checkbox_name``, ``checkbox_id``, ``is_initial``, ``input_text``, ``initial_text`` och ``clear_checkbox_label`` nu är attribut för ``widget`` istället för att visas i kontexten på högsta nivån."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:97475c8b613320c560e52e8c3228113e",
+    "source": {
+      "other": "Fixed queryset crash when using a ``GenericRelation`` to a proxy model (:ticket:`28418`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i queryset vid användning av en ``GenericRelation`` till en proxymodell (:ticket:`28418`)."
+    },
+    "previous_target": {
+      "other": "Fixad queryset-krasch när man använder en ``GenericRelation`` till en proxy-modell (:ticket:`28418`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:36a94ca3555b22cdf6c63d105a2b2d12",
+    "source": {
+      "other": "Django 1.11.5 fixes a security issue and several bugs in 1.11.4."
+    },
+    "target": {
+      "other": "Django 1.11.5 rättar ett säkerhetsproblem och flera fel i 1.11.4."
+    },
+    "previous_target": {
+      "other": "Django 1.11.5 åtgärdar ett säkerhetsproblem och flera buggar i 1.11.4."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:30d50c2e2a0537fb308d3a92d74a9737",
+    "source": {
+      "other": "Fixed GEOS version parsing if the version has a commit hash at the end (new in GEOS 3.6.2) (:ticket:`28441`)."
+    },
+    "target": {
+      "other": "Rättade tolkningen av GEOS-versioner när versionen avslutas med en commit-hash, vilket är nytt i GEOS 3.6.2 (:ticket:`28441`)."
+    },
+    "previous_target": {
+      "other": "Fixad GEOS-versionsparsning om versionen har en commit-hash i slutet (nytt i GEOS 3.6.2) (:ticket:`28441`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:65370490f379c3b9130bd7f9f89d0cf6",
+    "source": {
+      "other": "Fixed select widget rendering when option values are tuples (:ticket:`28502`)."
+    },
+    "target": {
+      "other": "Rättade renderingen av en valwidget när alternativvärdena är tupler (:ticket:`28502`)."
+    },
+    "previous_target": {
+      "other": "Fixat rendering av select widget när alternativvärden är tuples (:ticket:`28502`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d339bbc9579e2eefc67f74e8763ee72",
+    "source": {
+      "other": "Added POST request support to ``LogoutView``, for equivalence with the function-based ``logout()`` view (:ticket:`28513`)."
+    },
+    "target": {
+      "other": "Lade till stöd för POST-begäranden i ``LogoutView`` så att den motsvarar den funktionsbaserade vyn ``logout()`` (:ticket:`28513`)."
+    },
+    "previous_target": {
+      "other": "Lagt till stöd för POST-begäran i ``LogoutView``, för likvärdighet med den funktionsbaserade ``logout()``-vyn (:ticket:`28513`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:017df7ba42d5a87a2506a0d554591692",
+    "source": {
+      "other": "Fixed a regression where ``SelectDateWidget`` localized the years in the select box (:ticket:`28530`)."
+    },
+    "target": {
+      "other": "Rättade en regression där ``SelectDateWidget`` lokaliserade årtalen i valrutan (:ticket:`28530`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression där ``SelectDateWidget`` lokaliserade årtalen i valboxen (:ticket:`28530`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2fbc04e68cf099deacfda47eb10a385e",
+    "source": {
+      "other": "Fixed a regression in Django 1.10 where changes to a ``ManyToManyField`` weren't logged in the admin change history (:ticket:`27998`) and prevented ``ManyToManyField`` initial data in model forms from being affected by subsequent model changes (:ticket:`28543`)."
+    },
+    "target": {
+      "other": "Rättade en regression i Django 1.10 där ändringar i ett ``ManyToManyField`` inte loggades i administrationsgränssnittets ändringshistorik (:ticket:`27998`) och hindrade att initialdata för ``ManyToManyField`` i modellformulär påverkades av senare modelländringar (:ticket:`28543`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 1.10 där ändringar av en ``ManyToManyField`` inte loggades i adminändringshistoriken (:ticket:`27998`) och förhindrade att ``ManyToManyField`` initialdata i modellformulär påverkades av efterföljande modelländringar (:ticket:`28543`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2d8c1694f0882f06344963ea031c64e6",
+    "source": {
+      "other": "Fixed a regression in ``contrib.auth``'s ``login()`` and ``logout()`` views where they ignored positional arguments (:ticket:`28550`)."
+    },
+    "target": {
+      "other": "Rättade en regression i vyerna ``login()`` och ``logout()`` i ``contrib.auth`` där positionella argument ignorerades (:ticket:`28550`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i ``contrib.auth`` ``login()`` och ``logout()`` vyerna där de ignorerade positionella argument (:ticket:`28550`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:018a51715ae07771a9a185ed43d9ffd8",
+    "source": {
+      "other": "Django 1.11.6 fixes several bugs in 1.11.5."
+    },
+    "target": {
+      "other": "Django 1.11.6 rättar flera fel i 1.11.5."
+    },
+    "previous_target": {
+      "other": "Django 1.11.6 åtgärdar flera buggar i 1.11.5."
+    },
+    "readback_verified": true
   }
 ]
