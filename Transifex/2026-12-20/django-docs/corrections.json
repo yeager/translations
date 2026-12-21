@@ -95886,5 +95886,109 @@
       "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck plus en slumpmässig alfanumerisk sträng med 7 tecken (t.ex. ``\"_x3a1gho\"``), snarare än att iterera genom ett understreck följt av ett nummer (t.ex. ``\"_1\"``, ``\"_2\"``, etc.) för att förhindra en överbelastningsattack. Den här ändringen gjordes även i säkerhetsversionerna 1.6.6, 1.5.9 och 1.4.14."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:63b69f6d3e1ab9e97716d86241ef2b09",
+    "source": {
+      "other": ":attr:`SelectDateWidget.months <django.forms.SelectDateWidget.months>` can be used to customize the wording of the months displayed in the select widget."
+    },
+    "target": {
+      "other": ":attr:`SelectDateWidget.months <django.forms.SelectDateWidget.months>` kan användas för att anpassa namnen på månaderna som visas i valkomponenten."
+    },
+    "previous_target": {
+      "other": ":attr:`SelectDateWidget.months <django.forms.SelectDateWidget.months>` kan användas för att anpassa ordalydelsen för de månader som visas i Select Widget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:509caea6370b39bdbe6d54986d543d58",
+    "source": {
+      "other": "It's now possible to customize the error messages for ``ModelForm``’s ``unique``, ``unique_for_date``, and ``unique_together`` constraints. In order to support ``unique_together`` or any other ``NON_FIELD_ERROR``, ``ModelForm`` now looks for the ``NON_FIELD_ERROR`` key in the ``error_messages`` dictionary of the ``ModelForm``’s inner ``Meta`` class. See :ref:`considerations regarding model's error_messages <considerations-regarding-model-errormessages>` for more details."
+    },
+    "target": {
+      "other": "Det går nu att anpassa felmeddelandena för begränsningarna ``unique``, ``unique_for_date`` och ``unique_together`` i ``ModelForm``. För att stödja ``unique_together`` och andra ``NON_FIELD_ERROR`` söker ``ModelForm`` nu efter nyckeln ``NON_FIELD_ERROR`` i ordboken ``error_messages`` i den inre klassen ``Meta``. Se :ref:`överväganden kring modellens error_messages <considerations-regarding-model-errormessages>` för mer information."
+    },
+    "previous_target": {
+      "other": "Det är nu möjligt att anpassa felmeddelandena för ``ModelForm`` begränsningarna ``unique``, ``unique_for_date`` och ``unique_together``. För att stödja ``unique_together`` eller någon annan ``NON_FIELD_ERROR``, letar ``ModelForm`` nu efter ``NON_FIELD_ERROR`` nyckeln i ``error_messages`` dictionariet i ``ModelForm`` inre ``Meta`` klass. Se :ref:`överväganden angående modellens error_messages <considerations-regarding-model-errormessages>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6cd6a8e88ffbc836b3a62b82e3a56f2",
+    "source": {
+      "other": "The :class:`~django.middleware.locale.LocaleMiddleware` now stores the user's selected language with the session key ``_language``. This should only be accessed using the ``LANGUAGE_SESSION_KEY`` constant. Previously it was stored with the key ``django_language`` and the ``LANGUAGE_SESSION_KEY`` constant did not exist, but keys reserved for Django should start with an underscore. For backwards compatibility ``django_language`` is still read from in 1.7. Sessions will be migrated to the new key as they are written."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.locale.LocaleMiddleware` lagrar nu användarens valda språk under sessionsnyckeln ``_language``. Använd konstanten ``LANGUAGE_SESSION_KEY`` för att komma åt nyckeln. Tidigare lagrades språket under nyckeln ``django_language`` och konstanten ``LANGUAGE_SESSION_KEY`` saknades, men nycklar som reserverats för Django bör börja med understreck. För bakåtkompatibilitet läses ``django_language`` fortfarande i 1.7. När sessioner skrivs migreras de till den nya nyckeln."
+    },
+    "previous_target": {
+      "other": "Klassen:`~django.middleware.locale.LocaleMiddleware` lagrar nu användarens valda språk med sessionsnyckeln ``_language``. Detta bör endast nås med hjälp av konstanten ``LANGUAGE_SESSION_KEY``. Tidigare lagrades det med nyckeln ``django_language`` och konstanten ``LANGUAGE_SESSION_KEY`` fanns inte, men nycklar som är reserverade för Django bör börja med ett understreck. För bakåtkompatibilitet läses ``django_language`` fortfarande från i 1.7. Sessioner kommer att migreras till den nya nyckeln när de skrivs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cfa58bfcdd83b4bd79698445879ec553",
+    "source": {
+      "other": "The :ttag:`blocktrans` tag now supports a ``trimmed`` option. This option will remove newline characters from the beginning and the end of the content of the ``{% blocktrans %}`` tag, replace any whitespace at the beginning and end of a line and merge all lines into one using a space character to separate them. This is quite useful for indenting the content of a ``{% blocktrans %}`` tag without having the indentation characters end up in the corresponding entry in the ``.po`` file, which makes the translation process easier."
+    },
+    "target": {
+      "other": "Taggen :ttag:`blocktrans` stöder nu alternativet ``trimmed``. Det tar bort radbrytningar i början och slutet av innehållet i taggen ``{% blocktrans %}``, ersätter blanktecken i början och slutet av raderna och slår ihop raderna med mellanslag mellan dem. Det är användbart när innehållet i en ``{% blocktrans %}``-tagg ska dras in utan att indragstecknen hamnar i motsvarande post i filen ``.po``. Det underlättar översättningen."
+    },
+    "previous_target": {
+      "other": "Taggen :ttag:`blocktrans` har nu stöd för alternativet ``trimmed``. Detta alternativ kommer att ta bort tecken för nya rader från början och slutet av innehållet i taggen ``{% blocktrans %}``, ersätta alla blanksteg i början och slutet av en rad och slå samman alla rader till en med ett mellanslagstecken för att separera dem. Detta är mycket användbart för att indentera innehållet i en ``{% blocktrans %}`` tagg utan att indentationstecknen hamnar i motsvarande post i filen ``.po``, vilket gör översättningsprocessen enklare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e38565e0e23bceed7296465b7fa38c47",
+    "source": {
+      "other": "The :djadmin:`makemessages` command now always adds the ``--previous`` command line flag to the ``msgmerge`` command, keeping previously translated strings in ``.po`` files for fuzzy strings."
+    },
+    "target": {
+      "other": "Kommandot :djadmin:`makemessages` lägger nu alltid till kommandoradsflaggan ``--previous`` till kommandot ``msgmerge``. Då behålls tidigare översatta strängar i ``.po``-filer för osäkra översättningar."
+    },
+    "previous_target": {
+      "other": "Kommandot :djadmin:`makemessages` lägger nu alltid till kommandoradsflaggan ``--previous`` till kommandot ``msgmerge``, vilket gör att tidigare översatta strängar i ``.po``-filer behålls för luddiga strängar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e26f992096714b94492d1e104ce8c12a",
+    "source": {
+      "other": "The new :option:`--no-color` option for ``django-admin`` disables the colorization of management command output."
+    },
+    "target": {
+      "other": "Det nya alternativet :option:`--no-color` för ``django-admin`` stänger av färger i hanteringskommandonas utdata."
+    },
+    "previous_target": {
+      "other": "Det nya :option:`--no-color`-alternativet för ``django-admin`` inaktiverar färgläggning av kommandoutmatningen för hantering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fa5d3677ee0ba9822b0f9d1f5a5403d9",
+    "source": {
+      "other": ":djadmin:`collectstatic` command with symlink option is now supported on Windows NT 6 (Windows Vista and newer)."
+    },
+    "target": {
+      "other": "Kommandot :djadmin:`collectstatic` med alternativet för symboliska länkar stöds nu i Windows NT 6 (Windows Vista och senare)."
+    },
+    "previous_target": {
+      "other": ":djadmin:`collectstatic`-kommandot med symlink-alternativet stöds nu på Windows NT 6 (Windows Vista och senare)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e108812ae9a4e605ce4d5329535b70b7",
+    "source": {
+      "other": "Note that it's deprecated in favor of the :class:`~django.db.migrations.operations.RunSQL` operation of migrations, which benefits from the improved behavior."
+    },
+    "target": {
+      "other": "Observera att funktionen har fasats ut till förmån för migreringsåtgärden :class:`~django.db.migrations.operations.RunSQL`, som drar nytta av det förbättrade beteendet."
+    },
+    "previous_target": {
+      "other": "Observera att det är föråldrat till förmån för :class:`~django.db.migrations.operations.RunSQL` operation av migreringar, som drar nytta av det förbättrade beteendet."
+    },
+    "readback_verified": true
   }
 ]
