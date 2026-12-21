@@ -11100,5 +11100,122 @@
       "other": "Anpassade implementationer av ``EmailBackend`` kan behöva uppdateras för kompatibilitet med mailers."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c92ab30b441f9ac175743b92e1c54b36",
+    "source": {
+      "other": "Accept variable ``**kwargs`` and pass them to superclass init. (This will include a new ``alias`` argument which must be passed to the superclass.) Ensure that any ``**kwargs`` used by the backend are *not* passed to superclass init, as that would generate an ``InvalidMailer`` error for unknown OPTIONS."
+    },
+    "target": {
+      "other": "Ta emot variabla ``**kwargs`` och skicka dem vidare till basklassens initieringsmetod. Där ingår det nya argumentet ``alias``, som måste skickas vidare. Se till att *inte* skicka de ``**kwargs`` som bakänden använder till basklassen, eftersom det skulle ge ett ``InvalidMailer``-fel för okända alternativ."
+    },
+    "previous_target": {
+      "other": "Acceptera variabla ``**kwargs`` och skicka dem till superklassens init. (Detta inkluderar ett nytt argument ``alias`` som måste skickas till superklassen.) Säkerställ att ``**kwargs`` som används av backend *inte* skickas till superklassens init, eftersom det skulle generera ett ``InvalidMailer``-fel för okända OPTIONS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a08ac39f79e9f94593868864bd29a570",
+    "source": {
+      "other": "Backends must now handle ``fail_silently`` themselves, if they want to support it. There is no requirement to support ``fail_silently``, and backends that don't offer it should eliminate that keyword argument. (Do not pass an explicit ``fail_silently`` arg to superclass init.)"
+    },
+    "target": {
+      "other": "Bakänder måste nu själva hantera ``fail_silently`` om de vill stödja det. Det finns inget krav på stöd för ``fail_silently``, och bakänder som saknar stöd bör ta bort nyckelordsargumentet. Skicka inte ett uttryckligt ``fail_silently`` till basklassens initieringsmetod."
+    },
+    "previous_target": {
+      "other": "Backendar måste nu själva hantera ``fail_silently`` om de vill stödja det. Det finns inget krav på att stödja ``fail_silently``, och backendar som inte erbjuder det bör ta bort det nyckelordsargumentet. (Skicka inte ett explicit argument ``fail_silently`` till superklassens init.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:83038c3e045ce21125f99fdd4b567219",
+    "source": {
+      "other": "Do not accept variable positional ``*args`` or pass them to superclass init."
+    },
+    "target": {
+      "other": "Ta inte emot variabla positionsargument ``*args`` och skicka dem inte till basklassens initieringsmetod."
+    },
+    "previous_target": {
+      "other": "Acceptera inte variabla positionsargument ``*args`` och skicka dem inte till superklassens init."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5eb1e1e427679535a5c26c27bc61ae27",
+    "source": {
+      "other": "The ``BaseEmailBackend`` superclass now initializes an ``alias`` attribute. This is useful for error messages (e.g., ``raise InvalidMailer(f\"Bad host {host}\", alias=self.alias)``), but should not be used for accessing ``settings.MAILERS`` directly. All OPTIONS for a mailer configuration are passed to backend init as keyword arguments."
+    },
+    "target": {
+      "other": "Basklassen ``BaseEmailBackend`` initierar nu attributet ``alias``. Det är användbart i felmeddelanden, till exempel ``raise InvalidMailer(f\"Bad host {host}\", alias=self.alias)``, men bör inte användas för direkt åtkomst till ``settings.MAILERS``. Alla alternativ i en konfiguration för en e-posthanterare skickas som nyckelordsargument till bakändens initieringsmetod."
+    },
+    "previous_target": {
+      "other": "Superklassen ``BaseEmailBackend`` initierar nu attributet ``alias``. Det är användbart för felmeddelanden (till exempel ``raise InvalidMailer(f\"Bad host {host}\", alias=self.alias)``), men bör inte användas för att komma åt ``settings.MAILERS`` direkt. Alla OPTIONS för en mailer-konfiguration skickas till backendens init som nyckelordsargument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:abda0871405d4a52cf1c056d72dc34f6",
+    "source": {
+      "other": "For reusable libraries that want to support compatibility with deprecated mail functions and settings, or that support older Django versions:"
+    },
+    "target": {
+      "other": "För återanvändbara bibliotek som vill vara kompatibla med utfasade e-postfunktioner och inställningar eller som stöder äldre Django-versioner gäller följande:"
+    },
+    "previous_target": {
+      "other": "För återanvändbara bibliotek som vill stödja kompatibilitet med utfasade e-postfunktioner och inställningar, eller som stöder äldre Django-versioner:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7513d8b3a11ce09237ebca10e3544577",
+    "source": {
+      "other": "A backend can detect it is being initialized without :setting:`MAILERS` by checking if ``self.alias is None``. (Django's built-in backends check this to decide whether deprecated settings should be used.) Libraries supporting older Django versions will need to use ``getattr(self, \"alias\", None)``."
+    },
+    "target": {
+      "other": "En bakände kan upptäcka att den initieras utan :setting:`MAILERS` genom att kontrollera om ``self.alias is None``. Djangos inbyggda bakänder kontrollerar detta för att avgöra om utfasade inställningar ska användas. Bibliotek som stöder äldre Django-versioner behöver använda ``getattr(self, \"alias\", None)``."
+    },
+    "previous_target": {
+      "other": "En backend kan upptäcka att den initieras utan :setting:`MAILERS` genom att kontrollera om ``self.alias is None``. (Djangos inbyggda backendar kontrollerar detta för att avgöra om utfasade inställningar ska användas.) Bibliotek som stöder äldre Django-versioner behöver använda ``getattr(self, \"alias\", None)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a8867a126854a3f7d98fa58d812ddfcf",
+    "source": {
+      "other": "Libraries supporting multiple Django versions can identify support for mailers with either ``hasattr(django.core.mail, \"mailers\")`` or ``django.VERSION >= (6, 1)``."
+    },
+    "target": {
+      "other": "Bibliotek som stöder flera Django-versioner kan kontrollera stödet för e-posthanterare med antingen ``hasattr(django.core.mail, \"mailers\")`` eller ``django.VERSION >= (6, 1)``."
+    },
+    "previous_target": {
+      "other": "Bibliotek som stöder flera Django-versioner kan identifiera stöd för mailers med antingen ``hasattr(django.core.mail, \"mailers\")`` eller ``django.VERSION >= (6, 1)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bfb0169c69b5c57e4d03d6751877b9d5",
+    "source": {
+      "other": "The deprecated ``email_backend`` argument to the logging :class:`.AdminEmailHandler` can be replaced with a custom :setting:`MAILERS` configuration, referring to it with the ``using`` argument."
+    },
+    "target": {
+      "other": "Det utfasade argumentet ``email_backend`` till loggningsklassen :class:`.AdminEmailHandler` kan ersättas med en egen :setting:`MAILERS`-konfiguration som du hänvisar till med argumentet ``using``."
+    },
+    "previous_target": {
+      "other": "Det utfasade argumentet ``email_backend`` till loggningsklassen :class:`.AdminEmailHandler` kan ersättas med en anpassad :setting:`MAILERS`-konfiguration, som hänvisas till med argumentet ``using``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a25b6c268caa3e9aacf28656f72abde4",
+    "source": {
+      "other": "Django includes two features that report errors via email: :class:`.AdminEmailHandler` and :class:`.BrokenLinkEmailsMiddleware`. In earlier releases, those features used the deprecated :ref:`fail_silently <migrating-to-mailers-fail-silently>` argument. Starting in Django 2028 -- or immediately once the :setting:`MAILERS` setting is defined -- those features no longer use ``fail_silently`` so no longer ignore certain backend-specific errors."
+    },
+    "target": {
+      "other": "Django har två funktioner som rapporterar fel via e-post, :class:`.AdminEmailHandler` och :class:`.BrokenLinkEmailsMiddleware`. I tidigare versioner använde de det utfasade argumentet :ref:`fail_silently <migrating-to-mailers-fail-silently>`. Från och med Django 2028, eller direkt när inställningen :setting:`MAILERS` har definierats, använder funktionerna inte längre ``fail_silently`` och ignorerar därför inte längre vissa fel som är specifika för bakänden."
+    },
+    "previous_target": {
+      "other": "Django innehåller två funktioner som rapporterar fel via e-post: :class:`.AdminEmailHandler` och :class:`.BrokenLinkEmailsMiddleware`. I tidigare versioner använde dessa funktioner det föråldrade argumentet :ref:`fail_silently <migrating-to-mailers-fail-silently>`. Från och med Django 2028 – eller så snart inställningen :setting:`MAILERS` har definierats – använder funktionerna inte längre ``fail_silently`` och ignorerar därför inte längre vissa fel som är specifika för e-postbackendar."
+    },
+    "readback_verified": true
   }
 ]
