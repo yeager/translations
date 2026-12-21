@@ -68157,5 +68157,96 @@
       "other": "Om databasens backend stöder tidszoner (t.ex. PostgreSQL), ställs databasanslutningens tidszon in på detta värde."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:93a8d5106f8704f2f22c375292ee1128",
+    "source": {
+      "other": "Although setting the ``TIME_ZONE`` option is very rarely needed, there are situations where it becomes necessary. Specifically, it's recommended to match the general :setting:`TIME_ZONE` setting when dealing with raw queries involving date/time functions like PostgreSQL's ``date_trunc()`` or ``generate_series()``, especially when generating time-based series that transition daylight savings."
+    },
+    "target": {
+      "other": "Alternativet ``TIME_ZONE`` behövs mycket sällan, men i vissa situationer är det nödvändigt. När du använder råa frågor med datum- och tidsfunktioner som PostgreSQL:s ``date_trunc()`` eller ``generate_series()`` rekommenderas att värdet matchar den allmänna inställningen :setting:`TIME_ZONE`. Det gäller särskilt när du skapar tidsbaserade serier som passerar en sommartidsomställning."
+    },
+    "previous_target": {
+      "other": "Även om inställningen av alternativet ``TIME_ZONE`` mycket sällan behövs, finns det situationer där det blir nödvändigt. Specifikt rekommenderas att matcha den allmänna inställningen :setting:`TIME_ZONE` när du hanterar råa frågor som involverar datum / tidsfunktioner som PostgreSQLs `` date_trunc() `` eller `` generate_series() ``, särskilt när du genererar tidsbaserade serier som övergår dagsljusbesparingar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e50b167b0d281de0c5aba66421b41c24",
+    "source": {
+      "other": "This value can be changed at any time, the database will handle the conversion of datetimes to the configured time zone."
+    },
+    "target": {
+      "other": "Värdet kan ändras när som helst. Databasen konverterar datum- och tidsvärdena till den konfigurerade tidszonen."
+    },
+    "previous_target": {
+      "other": "Detta värde kan ändras när som helst, databasen kommer att hantera konverteringen av datatider till den konfigurerade tidszonen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0dceffab995495737068cd07f683ddd6",
+    "source": {
+      "other": "However, this has a downside: receiving all datetimes in local time makes datetime arithmetic more tricky — you must account for possible offset changes over DST transitions."
+    },
+    "target": {
+      "other": "Det har dock en nackdel. Om alla datum- och tidsvärden tas emot i lokal tid blir tidsberäkningarna mer komplicerade, eftersom du måste ta hänsyn till möjliga ändringar i tidsförskjutningen vid sommartidsomställningar."
+    },
+    "previous_target": {
+      "other": "Detta har dock en nackdel: att ta emot alla datatider i lokal tid gör datatidsaritmetik mer knepigt - du måste ta hänsyn till eventuella offsetändringar under DST-övergångar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:53ceafac1f73d7d888fa23195df36c3d",
+    "source": {
+      "other": "Consider converting to local time explicitly with ``AT TIME ZONE`` in raw SQL queries instead of setting the ``TIME_ZONE`` option."
+    },
+    "target": {
+      "other": "Överväg att uttryckligen konvertera till lokal tid med ``AT TIME ZONE`` i råa SQL-frågor i stället för att ange alternativet ``TIME_ZONE``."
+    },
+    "previous_target": {
+      "other": "Överväg att konvertera till lokal tid uttryckligen med ``AT TIME ZONE`` i råa SQL-frågor istället för att ange alternativet ``TIME_ZONE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ca3631c15debfb874673e852776eff0c",
+    "source": {
+      "other": "Set this to ``True`` if you want to disable the use of server-side cursors with :meth:`.QuerySet.iterator`. :ref:`transaction-pooling-server-side-cursors` describes the use case."
+    },
+    "target": {
+      "other": "Sätt detta till ``True`` om du vill inaktivera serverbaserade markörer med :meth:`.QuerySet.iterator`. Användningsfallet beskrivs i :ref:`transaction-pooling-server-side-cursors`."
+    },
+    "previous_target": {
+      "other": "Ställ in detta på ``True`` om du vill inaktivera användningen av server-side cursors med :meth:`.QuerySet.iterator`. :ref:`transaction-pooling-server-side-cursors` beskriver användningsfallet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e23ca5dfdc17ea6e1ceb3c00647721ea",
+    "source": {
+      "other": "A dictionary of settings for test databases; for more details about the creation and use of test databases, see :ref:`the-test-database`."
+    },
+    "target": {
+      "other": "En ordbok med inställningar för testdatabaser. Mer information om hur testdatabaser skapas och används finns i :ref:`the-test-database`."
+    },
+    "previous_target": {
+      "other": "En ordbok med inställningar för testdatabaser; för mer information om hur testdatabaser skapas och används, se :ref:`the-test-database`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:78d0b3aaf9a46eb8f894864c3c88c659",
+    "source": {
+      "other": "Here's an example with a test database configuration::"
+    },
+    "target": {
+      "other": "Här är ett exempel på en testdatabaskonfiguration::"
+    },
+    "previous_target": {
+      "other": "Här är ett exempel med en testdatabas-konfiguration::"
+    },
+    "readback_verified": true
   }
 ]
