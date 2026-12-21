@@ -62502,5 +62502,70 @@
       "other": "I vissa databaser (t.ex. Oracle, `SQLite <https://www.sqlite.org/limits.html#max_variable_number>`_) kan det maximala antalet termer i en SQL ``IN``-klausul vara begränsat. Därför bör värden under denna gräns användas. (I synnerhet vid prefetching över två eller flera relationer bör en ``chunk_size`` vara tillräckligt liten för att det förväntade antalet resultat för varje prefetched relation fortfarande faller under gränsen)"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d45a7af8f2813c31b0e3b178a4238978",
+    "source": {
+      "other": "Depending on the database backend, query results will either be loaded all at once or streamed from the database using server-side cursors."
+    },
+    "target": {
+      "other": "Beroende på databasbakänden läses frågeresultaten antingen in på en gång eller strömmas från databasen med hjälp av serverbaserade markörer."
+    },
+    "previous_target": {
+      "other": "Beroende på databasens backend kommer sökresultaten antingen att laddas på en gång eller strömmas från databasen med hjälp av cursorer på serversidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e69d87b4740c9fa7ab6c4ae8a7bf7d7a",
+    "source": {
+      "other": "With server-side cursors, the ``chunk_size`` parameter specifies the number of results to cache at the database driver level. Fetching bigger chunks diminishes the number of round trips between the database driver and the database, at the expense of memory."
+    },
+    "target": {
+      "other": "Med serverbaserade markörer anger parametern ``chunk_size`` hur många resultat som ska cachas i databasdrivrutinen. Större omgångar minskar antalet turer mellan drivrutinen och databasen men kräver mer minne."
+    },
+    "previous_target": {
+      "other": "Med markörer på serversidan anger parametern ``chunk_size`` antalet resultat som ska cachas på databasdrivrutinsnivå. Genom att hämta större bitar minskas antalet rundresor mellan databasdrivrutinen och databasen, men det kostar minne."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b19a1e220a819ef89885ab9f59cb37ee",
+    "source": {
+      "other": "On PostgreSQL, server-side cursors will only be used when the :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` setting is ``False``. Read :ref:`transaction-pooling-server-side-cursors` if you're using a connection pooler configured in transaction pooling mode. When server-side cursors are disabled, the behavior is the same as databases that don't support server-side cursors."
+    },
+    "target": {
+      "other": "I PostgreSQL används serverbaserade markörer bara när inställningen :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` är ``False``. Läs :ref:`transaction-pooling-server-side-cursors` om du använder en anslutningspooler i transaktionspoolningsläge. När serverbaserade markörer är avstängda är beteendet detsamma som i databaser utan stöd för dem."
+    },
+    "previous_target": {
+      "other": "På PostgreSQL kommer markörer på serversidan endast att användas när inställningen :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>`` är ``False``. Läs :ref:`transaction-pooling-server-side-cursors` om du använder en anslutningspooler som är konfigurerad i transaktionspoolningsläge. När markörer på serversidan är inaktiverade är beteendet detsamma som i databaser som inte stöder markörer på serversidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6064446e175bd7f591f7c6badddb9574",
+    "source": {
+      "other": "The ``chunk_size`` parameter controls the size of batches Django retrieves from the database driver. Larger batches decrease the overhead of communicating with the database driver at the expense of a slight increase in memory consumption."
+    },
+    "target": {
+      "other": "Parametern ``chunk_size`` styr storleken på de omgångar som Django hämtar från databasdrivrutinen. Större omgångar minskar kostnaden för kommunikationen med drivrutinen men ökar minnesförbrukningen något."
+    },
+    "previous_target": {
+      "other": "Parametern ``chunk_size`` styr storleken på de batcher som Django hämtar från databasdrivrutinen. Större satser minskar omkostnaderna för att kommunicera med databasdrivrutinen på bekostnad av en liten ökning av minnesförbrukningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:58a0a4689966c795a78a4dfd0cfad1e6",
+    "source": {
+      "other": "So long as the QuerySet does not prefetch any related objects, providing no value for ``chunk_size`` will result in Django using an implicit default of 2000, a value derived from `a calculation on the psycopg mailing list <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
+    },
+    "target": {
+      "other": "Om frågemängden inte läser in några relaterade objekt i förväg och du inte anger något värde för ``chunk_size``, använder Django standardvärdet 2000. Värdet kommer från `en beräkning på psycopg-sändlistan <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
+    },
+    "previous_target": {
+      "other": "Så länge som QuerySet inte hämtar några relaterade objekt, kommer inget värde för ``chunk_size`` att resultera i att Django använder en implicit standard på 2000, ett värde som härrör från `en beräkning på psycopg-postlistan <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
+    },
+    "readback_verified": true
   }
 ]
