@@ -902,3 +902,7 @@ Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Webl
 ## fluffychat
 
 68 strängar granskade lokalt. Weblate nekade både ändringar och förslag med 403. Release v2.12.0 (21 december 2026).
+
+## penpot
+
+40 strängar granskade lokalt. Weblate nekade ändringar och förslag med 403. Release 2.20.0 (9 december 2026).

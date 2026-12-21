@@ -1,3 +1,3 @@
-# 2026-12-20-penpot-frontend
+# Penpot
 
-38 strängar granskade lokalt. Weblate nekar både direktöversättning och förslag (403, saknar behörighet). Lint, stavning och TBX kontrollerade. Senaste release 2.20.0 (2026-12-09).
+40 strängar granskade lokalt. Weblate nekade ändringar och förslag med 403.
