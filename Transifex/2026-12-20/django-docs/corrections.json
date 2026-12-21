@@ -84030,5 +84030,122 @@
       "other": "Objekt med en ``close()``-metod, t.ex. filer och generatorer som skickas till :class:`~django.http.HttpResponse`, stängs nu omedelbart istället för när WSGI-servern anropar ``close()`` på svaret."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:62bef1a3614c31bbc4c37b44f2ba15b5",
+    "source": {
+      "other": "The default error views now raise ``TemplateDoesNotExist`` if a nonexistent ``template_name`` is specified."
+    },
+    "target": {
+      "other": "Standardfelvyerna utlöser nu ``TemplateDoesNotExist`` om ett ``template_name`` som inte finns anges."
+    },
+    "previous_target": {
+      "other": "Standardfelvyerna ger nu upphov till ``TemplateDoesNotExist`` om ett icke-existerande ``template_name`` anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9206a9744aa00f9ebc163b7c235a596b",
+    "source": {
+      "other": "The unused ``choices`` keyword argument of the ``Select`` and ``SelectMultiple`` widgets' ``render()`` method is removed. The ``choices`` argument of the ``render_options()`` method is also removed, making ``selected_choices`` the first argument."
+    },
+    "target": {
+      "other": "Det oanvända nyckelordsargumentet ``choices`` har tagits bort från metoden ``render()`` i widgetarna ``Select`` och ``SelectMultiple``. Argumentet ``choices`` i metoden ``render_options()`` har också tagits bort, så att ``selected_choices`` blir det första argumentet."
+    },
+    "previous_target": {
+      "other": "Det oanvända nyckelordsargumentet ``choices`` i ``Select`` och ``SelectMultiple`` widgets ``render()`` metod har tagits bort. Argumentet ``choices`` i metoden ``render_options()`` tas också bort, vilket gör ``selected_choices`` till det första argumentet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0d339633f5b4b99656c230d113d8e487",
+    "source": {
+      "other": "Tests that violate deferrable database constraints will now error when run on a database that supports deferrable constraints."
+    },
+    "target": {
+      "other": "Tester som bryter mot uppskjutbara databasvillkor ger nu fel när de körs på en databas som stöder sådana villkor."
+    },
+    "previous_target": {
+      "other": "Tester som bryter mot deferrable databasbegränsningar kommer nu att misslyckas när de körs på en databas som stöder deferrable begränsningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:394cb67d762108f3217fcaf912516a94",
+    "source": {
+      "other": "Built-in management commands now use indexing of keys in ``options``, e.g. ``options['verbosity']``, instead of ``options.get()`` and no longer perform any type coercion. This could be a problem if you're calling commands using ``Command.execute()`` (which bypasses the argument parser that sets a default value) instead of :func:`~django.core.management.call_command`. Instead of calling ``Command.execute()``, pass the command object as the first argument to ``call_command()``."
+    },
+    "target": {
+      "other": "Inbyggda hanteringskommandon använder nu indexering av nycklar i ``options``, till exempel ``options['verbosity']``, i stället för ``options.get()`` och utför inte längre någon typkonvertering. Det kan bli problem om du anropar kommandon med ``Command.execute()`` (som kringgår argumenttolken som anger ett standardvärde) i stället för :func:`~django.core.management.call_command`. Skicka kommandoobjektet som första argument till ``call_command()`` i stället för att anropa ``Command.execute()``."
+    },
+    "previous_target": {
+      "other": "Inbyggda hanteringskommandon använder nu indexering av nycklar i ``options``, t.ex. ``options['verbosity']``, istället för ``options.get()`` och utför inte längre någon typ tvång. Detta kan vara ett problem om du anropar kommandon med hjälp av ``Command.execute()`` (som kringgår argumentparsern som anger ett standardvärde) istället för :func:`~django.core.management.call_command`. Istället för att anropa ``Command.execute()``, skicka kommando-objektet som det första argumentet till ``call_command()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff4710a28bf407c020418e9fbeb27d17",
+    "source": {
+      "other": "Middleware classes are now initialized when the server starts rather than during the first request."
+    },
+    "target": {
+      "other": "Klasser för mellanprogramvara initieras nu när servern startar i stället för vid den första begäran."
+    },
+    "previous_target": {
+      "other": "Middleware-klasser initieras nu när servern startar i stället för vid den första förfrågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b040ed114305caa9c5d7c6ae4517ec9a",
+    "source": {
+      "other": "The ``Model._deferred`` attribute is removed as dynamic model classes when using ``QuerySet.defer()`` and ``only()`` is removed."
+    },
+    "target": {
+      "other": "Attributet ``Model._deferred`` tas bort eftersom dynamiska modellklasser inte längre skapas när ``QuerySet.defer()`` och ``only()`` används."
+    },
+    "previous_target": {
+      "other": "Attributet ``Model._deferred`` tas bort för dynamiska modellklasser när man använder ``QuerySet.defer()`` och ``only()`` tas bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8cae2df8261e1ee6911ef6d317d5ebc0",
+    "source": {
+      "other": "Private :class:`~django.db.models.FileField` methods ``get_directory_name()`` and ``get_filename()`` are no longer called (and are now deprecated) which is a backwards incompatible change for users overriding those methods on custom fields. To adapt such code, override ``FileField.generate_filename()`` or :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>` instead. It might be possible to use :attr:`~django.db.models.FileField.upload_to` also."
+    },
+    "target": {
+      "other": "De privata metoderna ``get_directory_name()`` och ``get_filename()`` i :class:`~django.db.models.FileField` anropas inte längre och har utfasats. Det innebär en bakåtinkompatibel ändring för användare som åsidosätter metoderna i egna fält. Anpassa sådan kod genom att i stället åsidosätta ``FileField.generate_filename()`` eller :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>`. Det kan också gå att använda :attr:`~django.db.models.FileField.upload_to`."
+    },
+    "previous_target": {
+      "other": "Privata :class:`~django.db.models.FileField`-metoderna ``get_directory_name()`` och ``get_filename()`` anropas inte längre (och är nu föråldrade) vilket är en bakåtkompatibel ändring för användare som åsidosätter dessa metoder på anpassade fält. För att anpassa sådan kod, åsidosätt ``FileField.generate_filename()`` eller :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>` istället. Det kan vara möjligt att använda :attr:`~django.db.models.FileField.upload_to` också."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a5e0b5e11fc19a1f667111fc23ad7ad1",
+    "source": {
+      "other": "The subject of mail sent by ``AdminEmailHandler`` is no longer truncated at 989 characters. If you were counting on a limited length, truncate the subject yourself."
+    },
+    "target": {
+      "other": "Ämnesraden i e-post som skickas av ``AdminEmailHandler`` trunkeras inte längre till 989 tecken. Om du räknade med den begränsningen behöver du själv trunkera ämnesraden."
+    },
+    "previous_target": {
+      "other": "Ämnet i mail som skickas av ``AdminEmailHandler`` trunkeras inte längre till 989 tecken. Om du räknade med en begränsad längd kan du trunkera ämnet själv."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:afc8aeddfdc4dfade74d92a967a85c95",
+    "source": {
+      "other": "Private expressions ``django.db.models.expressions.Date`` and ``DateTime`` are removed. The new :class:`~django.db.models.functions.Trunc` expressions provide the same functionality."
+    },
+    "target": {
+      "other": "De privata uttrycken ``django.db.models.expressions.Date`` och ``DateTime`` har tagits bort. De nya :class:`~django.db.models.functions.Trunc`-uttrycken ger samma funktionalitet."
+    },
+    "previous_target": {
+      "other": "Privata uttryck ``django.db.models.expressions.Date`` och ``DateTime`` tas bort. De nya :class:`~django.db.models.functions.Trunc` uttrycken ger samma funktionalitet."
+    },
+    "readback_verified": true
   }
 ]
