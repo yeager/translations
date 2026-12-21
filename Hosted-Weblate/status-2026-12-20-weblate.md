@@ -702,3 +702,7 @@ gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning o
 ## fagramdesktop
 
 192 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Senaste release kunde inte hämtas från angivet GitHub-repo (404).
+
+## cartero
+
+289 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Bevarade formatfält, radbrytningar och acceleratorer. Senaste release v26.0 (2026-01-25).
