@@ -2389,34 +2389,183 @@ Stanna #Guessing again
 Stanna #Guessing again
 Blockvis körning av program
 Hal _configuration
+Du måste ange en parallellport och/eller en Mesa-I/O-enhet innan du fortsätter.
+PCI-söksidan är inte tillgänglig.
+
+tum / min
+mm / min
+Du måste konfigurera mesa0-sidan.
+ Välj korttyp, fast programvara och antal komponenter och klicka på 'Godkänn komponentändringar'.
+Det valda Mesa0-kortet skiljer sig från det som visas.
+Klicka på 'Godkänn komponentändringar'.
+Du måste konfigurera mesa1-sidan.
+ Välj korttyp, fast programvara och antal komponenter och klicka på 'Godkänn komponentändringar'.
+Det valda Mesa1-kortet skiljer sig från det som visas.
+Klicka på 'Godkänn komponentändringar'.
+Du måste ange ett ingångsstift för nödstopp för det här stegschemat.
+Du måste ange ett ingångsstift för mätproben för det här stegschemat.
+Ersätta det befintliga anpassade stegschemat?
+Det befintliga Custom.clp döps om till custom_backup.clp.
+En eventuell befintlig fil med namnet -custom_backup.clp- går förlorad. Om du väljer 'existing ladder program' undviker du varningen
+# Skapad av PNCconf vid %s
+# Använder LinuxCNC-version:  %s
+# skrivs över nästa gång du kör PNCconf
+# anslut övriga signaler
+#  ---HALUI-signaler---
+#  ---laddpumpssignaler---
+#  ---kylmedelssignaler---
+#  ---mätsignal---
+# ---joggknappssignaler---
+# ---joggknappssignaler för USB-enheter---
+#  ---MPG-signaler---
 Matnings överjusterning (%): #guessing again
 Matnings överjusterning (%): #guessing again
+#  ---rörelsestyrsignaler---
+#  ---digitala in- / utsignaler---
+#  ---nödstopp-signaler---
+#  ---signaler för manuellt verktygsbyte---
 Spindel:
+#  ---verktygsbytessignaler för anpassad verktygsväxlare---
 # Läs in ClassicLadder med Modbus-master (gränssnittet måste köras för Modbus)
-Manuell kontroll
-Axel:
-Axel:
-Axel:
-Axel:
-Spindelbroms av
-Spindelbroms på
+#  --- ClassicLadder-signaler för automatisk nollpunktsinställning av Z-axeln---
+# Dessa filer läses in efter gladeVCP, i den ordning de visas
+# _INKLUDERA INTE_ dina HAL-kommandon här.
+# Lägg anpassade HAL-kommandon i custom_gvcp.hal
+# **** Ställ in visning av spindelvarvtal med gladeVCP ****
+# **** Ställ in GLADE MDI-knappar ****
+# **** Knapp för nollpunktsinställning av Z-axeln - kräver ClassicLadder-programmet för nollpunktsinställning ****
+# Lägg anpassade HAL-kommandon i custom_postgui.hal
+# Kommandona i den här filen körs efter att gränssnittet lästs in
+# **** Ställ in visning av spindelvarvtal med pyvcp -SLUT ****
+# Den här filen skrivs inte över när du kör PNCconf igen
+# Dessa kommandon krävs för Touchy-gränssnittet
+Skapad av PNCconf vid %s
+konfigurerar LinuxCNC som:
+
+typ CNC
+
+används som främre visning
+ anslutning
+invrt
+%(name)s parallellport
+-> inverterad
+stift nr %(pinnum)d är anslutet till ingångssignalen:'%(data)s' %(mesag)s
+stift nr %(pinnum)d är anslutet till utgångssignalen:'%(data)s' %(mesag)s
+#  Använd FAKTISKT spindelvarvtal från spindelgivaren
+#  spindelvarvtalet varierar så vi filtrerar det med ett lågpassfilter
+#  spindelvarvtalet har tecken så vi tar absolutbeloppet för att ta bort tecknet
+# FAKTISKT varvtal anges i varv/s, inte varv/min, så vi skalar om det.
+PNCconf
+Skärm
+VCP
+Externa reglage
+Mesa-kort 0
+Mesa-kort 1
+Mesa THCAD
+X-motor
+X-axel
+Y-motor
+Y-axel
+Z-motor
+Z-axel
+A-motor
+A-axel
+Spindelmotor
+Realtid
+Används inte
+Attrapp
+8i20-servodrivning
+POT-utgång
+POT-aktivering
+POT-riktning
+GPIO-ingång
+GPIO-utgång
+GPIO öppen dränering
+SSR-utgång
 Spindel:
-Spindel:
+Kvadraturgivare-A
+Kvadraturgivare-B
+Kvadraturgivare-I
+Kvadraturgivare-M
+Multiplexerad givare 0
+Multiplexerad givare 1
+Multiplexerad givare I
+Multiplexerad givare M
+Multiplexerväljare
+Resolver 0-givare
+Resolver 1-givare
+Resolver 2-givare
+Resolver 3-givare
+Resolver 4-givare
+Resolver 5-givare
+Steggenerator-A
+Riktningsgenerator-B
 Blockvis körning av program
 Blockvis körning av program
 Blockvis körning av program
 Blockvis körning av program
-Blockvis körning av program
-Manuell kontroll
-Hemmaläge
-Hemmaläge
-Hemmaläge
-Hemmaläge
-Hemmaläge
-Hemmaläge
-Hemmaläge
-Hemmaläge
-Hemmaläge
+PWM-generator-P
+PWM-generator-D
+PWM-generator-E
+PDM-generator-P
+PDM-generator-D
+PDM-generator-E
+UDM upp
+UDM ned
+UDM-E
+Motorfas A
+Motorfas B
+Motorfas C
+Motorfas A inverterad
+Motorfas B inverterad
+Motorfas C inverterad
+Motoraktivering
+Motorfel
+SSERIAL-P0-TX
+SSERIAL-P0-RX
+SSERIAL-P0-EN
+SSERIAL-P1-TX
+SSERIAL-P1-RX
+SSERIAL-P1-EN
+SSERIAL-P2-TX
+SSERIAL-P2-RX
+SSERIAL-P2-EN
+SSERIAL-P3-TX
+SSERIAL-P3-RX
+SSERIAL-P3-EN
+SSERIAL-P4-TX
+SSERIAL-P4-RX
+SSERIAL-P4-EN
+SSERIAL-P5-TX
+SSERIAL-P5-RX
+SSERIAL-P5-EN
+SSERIAL-P6-TX
+SSERIAL-P6-RX
+SSERIAL-P6-EN
+SSERIAL-P7-TX
+SSERIAL-P7-RX
+SSERIAL-P7-EN
+7i76 I/O (SS0)
+7i76 I/O (SS2)
+7i76 I/O (SS3)
+7i77 I/O-SS0
+7i77 Analog-SS1
+7i77 I/O-SS3
+7i77 Analog-SS4
+Analog ingång
+X referens
+Y referens
+Z referens
+A referens
+All referens
+X2 tandemreferens
+Y2 tandemreferens
+Z2 tandemreferens
+A2 tandemreferens
+X Minimum Limit + referens
+Y Minimum Limit + referens
+Z Minimum Limit + referens
+A Minimum Limit + referens
 Hemmaläge
 Flytta vald axel till hemmaläge
 Flytta vald axel till hemmaläge
@@ -2551,6 +2700,7 @@ Matnings överjusterning (%): #guessing again
 Blockvis körning av program
 MDI-Kommando:
 MDI-Kommando:
+Parallellport
 Maskin
 Hal _configuration
 Försjutning
