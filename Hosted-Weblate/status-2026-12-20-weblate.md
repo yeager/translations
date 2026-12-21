@@ -538,3 +538,7 @@ Ytterligare 239 strängar i screenmanager verifierade via Weblates globala API. 
 ## kinovea
 
 ScreenManager: 239 nya och 8 rättade svenska strängar verifierade på servern. Strukturkontroll, l10n-lint, hunspell-sv, svlang och TBX genomförda. En oförändrad etikett kontrollerades också. Senaste release och arbetsflöde dokumenterade i komponentunderlaget.
+
+## brickstore
+
+32 svenska strängar granskade lokalt. Uppladdning blockerad av komponentlås (403). XML, struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade. Stavningsundantag gäller produktnamn och XML/HTML-taggar. Avvakta upplåsning.
