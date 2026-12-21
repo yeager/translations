@@ -9995,5 +9995,421 @@
     "new": [
       "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.5\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 1\nend"
     ]
+  },
+  {
+    "id": 7055116,
+    "context": "7055116",
+    "source": [
+      "We're not quite finished yet though - you'll notice that the beats don't quite line up correctly. This is because the loops are *out of phase*. Let's fix that by syncing one to the other:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi är inte riktigt klara än. Du märker att taktslagen inte riktigt sammanfaller. Looparna är nämligen *ur fas*. Vi rättar till det genom att synkronisera den ena med den andra:"
+    ]
+  },
+  {
+    "id": 7055117,
+    "context": "7055117",
+    "source": [
+      "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.5\nend\nlive_loop :bar do\n  sync :foo\n  sample :bd_haus\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.5\nend\nlive_loop :bar do\n  sync :foo\n  sample :bd_haus\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055118,
+    "context": "7055118",
+    "source": [
+      "Wow, everything is now perfectly in time - all without stopping."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Se där, nu går allt precis i takt, och vi behövde inte stoppa något."
+    ]
+  },
+  {
+    "id": 7055119,
+    "context": "7055119",
+    "source": [
+      "Now, go forth and live code with live loops!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu kan du börja liveprogrammera med liveloopar!"
+    ]
+  },
+  {
+    "id": 7055120,
+    "context": "7055120",
+    "source": [
+      "9.4 Ticking"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "9.4 Tick"
+    ]
+  },
+  {
+    "id": 7055121,
+    "context": "7055121",
+    "source": [
+      "Ticking"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tick"
+    ]
+  },
+  {
+    "id": 7055122,
+    "context": "7055122",
+    "source": [
+      "Something you'll likely find yourself doing a lot when live coding is looping through rings. You'll be putting notes into rings for melodies, sleeps for rhythms, chord progressions, timbral variations, etc. etc."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du liveprogrammerar kommer du nog ofta att vilja gå runt i ringar. Du lägger toner i ringar för melodier, väntetider för rytmer, ackordföljder, klangvariationer och så vidare."
+    ]
+  },
+  {
+    "id": 7055123,
+    "context": "7055123",
+    "source": [
+      "Ticking Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Stega genom ringar"
+    ]
+  },
+  {
+    "id": 7055124,
+    "context": "7055124",
+    "source": [
+      "Sonic Pi provides a *very* handy tool for working with rings within `live_loop`s. It's called the tick system. In the section about the rings we were talking about the counter that is constantly increasing, like a current beat number. Tick just implements this idea. It provides you with the ability to *tick through rings*. Let's look at an example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sonic Pi har ett *mycket* praktiskt verktyg för att arbeta med ringar i `live_loop`-loopar. Det kallas tick-systemet. I avsnittet om ringar talade vi om en räknare som hela tiden ökar, till exempel numret på det aktuella taktslaget. Tick förverkligar just den idén och låter dig *stega genom ringar*. Vi tittar på ett exempel:"
+    ]
+  },
+  {
+    "id": 7055125,
+    "context": "7055125",
+    "source": [
+      "counter = 0\nlive_loop :arp do\n  play (scale :e3, :minor_pentatonic)[counter], release: 0.1\n  counter += 1\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "counter = 0\nlive_loop :arp do\n  play (scale :e3, :minor_pentatonic)[counter], release: 0.1\n  counter += 1\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7055126,
+    "context": "7055126",
+    "source": [
+      "This is equivalent to:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här är likvärdigt med:"
+    ]
+  },
+  {
+    "id": 7055127,
+    "context": "7055127",
+    "source": [
+      "live_loop :arp do\n  play (scale :e3, :minor_pentatonic).tick, release: 0.1\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :arp do\n  play (scale :e3, :minor_pentatonic).tick, release: 0.1\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7055128,
+    "context": "7055128",
+    "source": [
+      "Here, we're just grabbing the scale E3 minor pentatonic and ticking through each element. This is done by adding `.tick` to the end of the scale declaration. This tick is local to the live loop, so each live loop can have its own independent tick:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här hämtar vi bara e-mollpentatoniskan från E3 och stegar genom elementen. Det gör vi genom att lägga till `.tick` sist i skalans deklaration. Detta tick är lokalt för liveloopen, så varje liveloop kan ha sitt eget oberoende tick:"
+    ]
+  },
+  {
+    "id": 7055129,
+    "context": "7055129",
+    "source": [
+      "live_loop :arp do\n  play (scale :e3, :minor_pentatonic).tick, release: 0.1\n  sleep 0.125\nend\nlive_loop :arp2 do\n  use_synth :dsaw\n  play (scale :e2, :minor_pentatonic, num_octaves: 3).tick, release: 0.25\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :arp do\n  play (scale :e3, :minor_pentatonic).tick, release: 0.1\n  sleep 0.125\nend\nlive_loop :arp2 do\n  use_synth :dsaw\n  play (scale :e2, :minor_pentatonic, num_octaves: 3).tick, release: 0.25\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 7055130,
+    "context": "7055130",
+    "source": [
+      "Tick"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tick"
+    ]
+  },
+  {
+    "id": 7055131,
+    "context": "7055131",
+    "source": [
+      "You can also call `tick` as a standard fn and use the value as an index:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan också anropa `tick` som en vanlig funktion och använda värdet som index:"
+    ]
+  },
+  {
+    "id": 7055132,
+    "context": "7055132",
+    "source": [
+      "live_loop :arp do\n  idx = tick\n  play (scale :e3, :minor_pentatonic)[idx], release: 0.1\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :arp do\n  idx = tick\n  play (scale :e3, :minor_pentatonic)[idx], release: 0.1\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7055133,
+    "context": "7055133",
+    "source": [
+      "However, it is much nicer to call `.tick` at the end. The `tick` fn is for when you want to do fancy things with the tick value and for when you want to use ticks for other things than indexing into rings."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Men det är mycket smidigare att anropa `.tick` sist. Funktionen `tick` är till för när du vill göra något mer avancerat med tick-värdet eller använda tick till annat än att indexera ringar."
+    ]
+  },
+  {
+    "id": 7055134,
+    "context": "7055134",
+    "source": [
+      "Look"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Look"
+    ]
+  },
+  {
+    "id": 7055135,
+    "context": "7055135",
+    "source": [
+      "The magical thing about tick is that not only does it return a new index (or the value of the ring at that index) it also makes sure that next time you call tick, it's the next value. Take a look at the examples in the docs for `tick` for many ways of working with this. However, for now, it's important to point out that sometimes you'll want to just look at the current tick value and *not increase* it. This is available via the `look` fn. You can call `look` as a standard fn or by adding `.look` to the end of a ring."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det fiffiga med tick är att det inte bara returnerar ett nytt index, eller ringens värde på det indexet, utan också ser till att nästa anrop till tick ger nästa värde. I dokumentationen för `tick` finns många exempel på hur du kan arbeta med det. Ibland vill du dock bara se det aktuella tick-värdet *utan att öka det*. Det gör du med funktionen `look`. Du kan anropa `look` som en vanlig funktion eller lägga till `.look` sist i en ring."
+    ]
+  },
+  {
+    "id": 7055136,
+    "context": "7055136",
+    "source": [
+      "Naming Ticks"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Namnge tick"
+    ]
+  },
+  {
+    "id": 7055137,
+    "context": "7055137",
+    "source": [
+      "Finally, sometimes you'll need more than one tick per live loop. This is achieved by giving your tick a name:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland behöver du mer än ett tick per liveloop. Då ger du ditt tick ett namn:"
+    ]
+  },
+  {
+    "id": 7055138,
+    "context": "7055138",
+    "source": [
+      "live_loop :arp do\n  play (scale :e3, :minor_pentatonic).tick(:foo), release: 0.1\n  sleep (ring 0.125, 0.25).tick(:bar)\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :arp do\n  play (scale :e3, :minor_pentatonic).tick(:foo), release: 0.1\n  sleep (ring 0.125, 0.25).tick(:bar)\nend"
+    ]
+  },
+  {
+    "id": 7055139,
+    "context": "7055139",
+    "source": [
+      "Here we're using two ticks one for the note to play and another for the sleep time. As they're both in the same live loop, to keep them separate we need to give them unique names. This is exactly the same kind of thing as naming `live_loop`s - we just pass a symbol prefixed with a `:`. In the example above we called one tick `:foo` and the other `:bar`. If we want to `look` at these we also need to pass the name of the tick to `look`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här använder vi två tick, ett för tonen som ska spelas och ett för väntetiden. Eftersom båda finns i samma liveloop behöver de unika namn för att hållas isär. Det fungerar precis som när du namnger `live_loop`, du skickar bara med en symbol med `:` framför. I exemplet ovan kallade vi det ena tick-värdet `:foo` och det andra `:bar`. Vill vi använda `look` för dem måste vi också skicka namnet på det tick som `look` ska läsa."
+    ]
+  },
+  {
+    "id": 7055140,
+    "context": "7055140",
+    "source": [
+      "Don't make it too complicated"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Gör det inte för komplicerat"
+    ]
+  },
+  {
+    "id": 7055141,
+    "context": "7055141",
+    "source": [
+      "Most of the power in the tick system isn't useful when you get started. Don't try and learn everything in this section. Just focus on ticking through a single ring. That'll give you most of the joy and simplicity of ticking through rings in your `live_loop`s."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "De flesta av tick-systemets möjligheter behövs inte när du börjar. Försök inte lära dig allt i det här avsnittet. Koncentrera dig på att stega genom en enda ring. Då får du det mesta av nöjet och enkelheten med att stega genom ringar i dina `live_loop`-loopar."
+    ]
+  },
+  {
+    "id": 7055142,
+    "context": "7055142",
+    "source": [
+      "Take a look at the documentation for `tick` where there are many useful examples and happy ticking!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta i dokumentationen för `tick` för många användbara exempel. Lycka till med stegen!"
+    ]
+  },
+  {
+    "id": 7055143,
+    "context": "7055143",
+    "source": [
+      "10 Time State"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "10 Tidstillstånd"
+    ]
+  },
+  {
+    "id": 7055144,
+    "context": "7055144",
+    "source": [
+      "Time State"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tidstillstånd"
+    ]
+  },
+  {
+    "id": 7055145,
+    "context": "7055145",
+    "source": [
+      "Often it is useful to have information that is *shared across multiple threads or live loops*. For example, you might want to share a notion of the current key, BPM or even more abstract concepts such as the current 'complexity' (which you'd potentially interpret in different ways across different threads). We also don't want to lose any of our existing determinism guarantees when doing this. In other words, we'd still like to be able to share code with others and know exactly what they'll hear when they run it. At the end of Section 5.6 of this tutorial we briefly discussed why we *should not use variables to share information across threads* due to a loss of determinism (in turn due to race conditions)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ofta är det användbart att ha information som *delas mellan flera trådar eller liveloopar*. Du kanske vill dela den aktuella tonarten, BPM eller mer abstrakta begrepp som aktuell ”komplexitet”, som du kan tolka på olika sätt i olika trådar. Samtidigt vill vi behålla våra garantier om determinism. Vi vill fortfarande kunna dela kod med andra och veta exakt vad de hör när de kör den. I slutet av avsnitt 5.6 diskuterade vi kort varför vi *inte bör använda variabler för att dela information mellan trådar*. Det kan leda till att resultatet blir oförutsägbart på grund av kapplöpningar."
+    ]
+  },
+  {
+    "id": 7055147,
+    "context": "7055147",
+    "source": [
+      "Meet `get` and `set`..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Möt `get` och `set` …"
+    ]
+  },
+  {
+    "id": 7055148,
+    "context": "7055148",
+    "source": [
+      "10.1 Set and Get"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "10.1 Set och Get"
+    ]
   }
 ]

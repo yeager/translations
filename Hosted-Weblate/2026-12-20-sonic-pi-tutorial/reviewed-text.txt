@@ -1270,3 +1270,66 @@ live_loop :bar do
   sample :bd_haus
   sleep 1
 end
+Vi är inte riktigt klara än. Du märker att taktslagen inte riktigt sammanfaller. Looparna är nämligen *ur fas*. Vi rättar till det genom att synkronisera den ena med den andra:
+live_loop :foo do
+  play :e4, release: 0.5
+  sleep 0.5
+end
+live_loop :bar do
+  sync :foo
+  sample :bd_haus
+  sleep 1
+end
+Se där, nu går allt precis i takt, och vi behövde inte stoppa något.
+Nu kan du börja liveprogrammera med liveloopar!
+9.4 Tick
+Tick
+När du liveprogrammerar kommer du nog ofta att vilja gå runt i ringar. Du lägger toner i ringar för melodier, väntetider för rytmer, ackordföljder, klangvariationer och så vidare.
+Stega genom ringar
+Sonic Pi har ett *mycket* praktiskt verktyg för att arbeta med ringar i `live_loop`-loopar. Det kallas tick-systemet. I avsnittet om ringar talade vi om en räknare som hela tiden ökar, till exempel numret på det aktuella taktslaget. Tick förverkligar just den idén och låter dig *stega genom ringar*. Vi tittar på ett exempel:
+counter = 0
+live_loop :arp do
+  play (scale :e3, :minor_pentatonic)[counter], release: 0.1
+  counter += 1
+  sleep 0.125
+end
+Det här är likvärdigt med:
+live_loop :arp do
+  play (scale :e3, :minor_pentatonic).tick, release: 0.1
+  sleep 0.125
+end
+Här hämtar vi bara e-mollpentatoniskan från E3 och stegar genom elementen. Det gör vi genom att lägga till `.tick` sist i skalans deklaration. Detta tick är lokalt för liveloopen, så varje liveloop kan ha sitt eget oberoende tick:
+live_loop :arp do
+  play (scale :e3, :minor_pentatonic).tick, release: 0.1
+  sleep 0.125
+end
+live_loop :arp2 do
+  use_synth :dsaw
+  play (scale :e2, :minor_pentatonic, num_octaves: 3).tick, release: 0.25
+  sleep 0.25
+end
+Tick
+Du kan också anropa `tick` som en vanlig funktion och använda värdet som index:
+live_loop :arp do
+  idx = tick
+  play (scale :e3, :minor_pentatonic)[idx], release: 0.1
+  sleep 0.125
+end
+Men det är mycket smidigare att anropa `.tick` sist. Funktionen `tick` är till för när du vill göra något mer avancerat med tick-värdet eller använda tick till annat än att indexera ringar.
+Look
+Det fiffiga med tick är att det inte bara returnerar ett nytt index, eller ringens värde på det indexet, utan också ser till att nästa anrop till tick ger nästa värde. I dokumentationen för `tick` finns många exempel på hur du kan arbeta med det. Ibland vill du dock bara se det aktuella tick-värdet *utan att öka det*. Det gör du med funktionen `look`. Du kan anropa `look` som en vanlig funktion eller lägga till `.look` sist i en ring.
+Namnge tick
+Ibland behöver du mer än ett tick per liveloop. Då ger du ditt tick ett namn:
+live_loop :arp do
+  play (scale :e3, :minor_pentatonic).tick(:foo), release: 0.1
+  sleep (ring 0.125, 0.25).tick(:bar)
+end
+Här använder vi två tick, ett för tonen som ska spelas och ett för väntetiden. Eftersom båda finns i samma liveloop behöver de unika namn för att hållas isär. Det fungerar precis som när du namnger `live_loop`, du skickar bara med en symbol med `:` framför. I exemplet ovan kallade vi det ena tick-värdet `:foo` och det andra `:bar`. Vill vi använda `look` för dem måste vi också skicka namnet på det tick som `look` ska läsa.
+Gör det inte för komplicerat
+De flesta av tick-systemets möjligheter behövs inte när du börjar. Försök inte lära dig allt i det här avsnittet. Koncentrera dig på att stega genom en enda ring. Då får du det mesta av nöjet och enkelheten med att stega genom ringar i dina `live_loop`-loopar.
+Titta i dokumentationen för `tick` för många användbara exempel. Lycka till med stegen!
+10 Tidstillstånd
+Tidstillstånd
+Ofta är det användbart att ha information som *delas mellan flera trådar eller liveloopar*. Du kanske vill dela den aktuella tonarten, BPM eller mer abstrakta begrepp som aktuell ”komplexitet”, som du kan tolka på olika sätt i olika trådar. Samtidigt vill vi behålla våra garantier om determinism. Vi vill fortfarande kunna dela kod med andra och veta exakt vad de hör när de kör den. I slutet av avsnitt 5.6 diskuterade vi kort varför vi *inte bör använda variabler för att dela information mellan trådar*. Det kan leda till att resultatet blir oförutsägbart på grund av kapplöpningar.
+Möt `get` och `set` …
+10.1 Set och Get
