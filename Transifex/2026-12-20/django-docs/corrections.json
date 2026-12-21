@@ -94482,5 +94482,135 @@
       "other": "Kommentarsappen använder nu ett ``GenericIPAddressField`` för att lagra kommentatorernas IP-adresser, för att stödja kommentarer som skickas från IPv6-adresser. Hittills har de lagrats i en \"IPAddressField\", som endast är avsedd att stödja IPv4. När du sparar en kommentar från en IPv6-adress skulle adressen trunkeras i tysthet i MySQL-databaser och ge upphov till ett undantag i Oracle. Du måste ändra kolumntypen i din databas för att dra nytta av den här ändringen."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da130942a5371c95f7964e2bcb886bb1",
+    "source": {
+      "other": "Percent literals in ``cursor.execute`` queries"
+    },
+    "target": {
+      "other": "Bokstavliga procenttecken i ``cursor.execute``-frågor"
+    },
+    "previous_target": {
+      "other": "Procentenheter i ``cursor.execute``-frågor"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:973bc8fd345d0d84a8860c036d285012",
+    "source": {
+      "other": "When you are running raw SQL queries through the :ref:`cursor.execute <executing-custom-sql>` method, the rule about doubling percent literals (``%``) inside the query has been unified. Past behavior depended on the database backend. Now, across all backends, you only need to double literal percent characters if you are also providing replacement parameters. For example::"
+    },
+    "target": {
+      "other": "När du kör råa SQL-frågor genom metoden :ref:`cursor.execute <executing-custom-sql>` gäller samma regel för dubblering av bokstavliga procenttecken (``%``) i frågan. Tidigare berodde beteendet på databasens bakände. Nu behöver du i alla bakändar bara dubblera bokstavliga procenttecken om du också anger ersättningsparametrar. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du kör råa SQL-frågor genom metoden :ref:`cursor.execute <executing-custom-sql>` har regeln om att dubbla procentlitteraler (``%``) inuti frågan förenhetligats. Tidigare berodde beteendet på databasens backend. Nu, i alla backends, behöver du bara dubbla bokstavliga procenttecken om du också tillhandahåller ersättningsparametrar. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd037c901b75fceb632458415ad8b6fe",
+    "source": {
+      "other": "Help text of model form fields for ManyToManyField fields"
+    },
+    "target": {
+      "other": "Hjälptext för modellformulärfält för ManyToManyField-fält"
+    },
+    "previous_target": {
+      "other": "Hjälptext för modellformulärsfält för ManyToManyField-fält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ecfc43e310552c46ff5930b1b76888f",
+    "source": {
+      "other": "(or its translation to the active locale) imposed as the help legend shown along them if neither :attr:`model <django.db.models.Field.help_text>` nor :attr:`form <django.forms.Field.help_text>` ``help_text`` attributes were specified by the user (or this string was appended to any ``help_text`` that was provided)."
+    },
+    "target": {
+      "other": "(eller dess översättning till den aktiva lokalen) som hjälptext bredvid dem om användaren varken hade angett attributet ``help_text`` för :attr:`modellen <django.db.models.Field.help_text>` eller för :attr:`formuläret <django.forms.Field.help_text>` (eller så lades strängen till i den angivna ``help_text``)."
+    },
+    "previous_target": {
+      "other": "(eller dess översättning till den aktiva språkdräkten) införs som den hjälptext som visas längs dem om varken attributen :attr:`model <django.db.models.Field.help_text>` eller :attr:`form <django.forms.Field.help_text>` ``help_text`` specificerades av användaren (eller om denna sträng bifogades till någon ``help_text`` som tillhandahölls)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:714549998f3a38365902fe08a909a05b",
+    "source": {
+      "other": "Applications that use Django :doc:`model form </topics/forms/modelforms>` facilities together with Django built-in form :doc:`fields </ref/forms/fields>` and :doc:`widgets </ref/forms/widgets>` aren't affected but need to be aware of what's described in :ref:`m2m-help_text-deprecation` below."
+    },
+    "target": {
+      "other": "Program som använder Djangos funktioner för :doc:`modellformulär </topics/forms/modelforms>` tillsammans med Djangos inbyggda formulär:doc:`fält </ref/forms/fields>` och :doc:`komponenter </ref/forms/widgets>` påverkas inte, men bör känna till det som beskrivs i :ref:`m2m-help_text-deprecation` nedan."
+    },
+    "previous_target": {
+      "other": "Program som använder Django :doc:`model form </topics/forms/modelforms>` faciliteter tillsammans med Django inbyggda formulär :doc:`fields </ref/forms/fields>` och :doc:`widgets </ref/forms/widgets>` påverkas inte men måste vara medvetna om vad som beskrivs i :ref:`m2m-help_text-deprecation` nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:67e37d3c16e6e91263041f1ed8d7e8e2",
+    "source": {
+      "other": "QuerySet iteration"
+    },
+    "target": {
+      "other": "Iteration över QuerySet"
+    },
+    "previous_target": {
+      "other": "QuerySet iteration"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:93a481d8485ff561513d32c0738253ad",
+    "source": {
+      "other": "Existing code will work, but the amount of rows converted to objects might change in certain use cases. Such usages include partially looping over a queryset or any usage which ends up doing ``__bool__`` or ``__contains__``."
+    },
+    "target": {
+      "other": "Befintlig kod fungerar, men antalet rader som omvandlas till objekt kan ändras i vissa fall, exempelvis när man bara itererar över en del av en QuerySet eller använder ``__bool__`` eller ``__contains__``."
+    },
+    "previous_target": {
+      "other": "Befintlig kod kommer att fungera, men antalet rader som konverteras till objekt kan ändras i vissa användningsfall. Sådana användningar inkluderar delvis loopning över en frågeuppsättning eller all användning som slutar med att göra ``__bool__`` eller ``__contains__``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f96cdb52a992a34565daeb124b6b6c4b",
+    "source": {
+      "other": "It is still possible to convert the fetched rows to ``Model`` objects lazily by using the :meth:`~django.db.models.query.QuerySet.iterator` method."
+    },
+    "target": {
+      "other": "Det går fortfarande att omvandla de hämtade raderna till ``Model``-objekt vid behov med metoden :meth:`~django.db.models.query.QuerySet.iterator`."
+    },
+    "previous_target": {
+      "other": "Det går fortfarande att konvertera de hämtade raderna till ``Model``-objekt på ett lat sätt genom att använda metoden :meth:`~django.db.models.query.QuerySet.iterator`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ea9a212179adb6ab0858ac92d1cb616",
+    "source": {
+      "other": "you'll want to remove the colon (or whatever other separator you may be using) to avoid duplicating it when upgrading to Django 1.6. The following template in Django 1.6 will render identically to the above template in Django 1.5, except that the colon will appear inside the ``<label>`` element."
+    },
+    "target": {
+      "other": "bör du ta bort kolontecknet (eller den andra avgränsare du använder) för att undvika att det dubbleras när du uppgraderar till Django 1.6. Följande mall i Django 1.6 återges likadant som mallen ovan i Django 1.5, men kolontecknet visas inuti elementet ``<label>``."
+    },
+    "previous_target": {
+      "other": "vill du ta bort kolon (eller vilken annan separator du än använder) för att undvika att duplicera den när du uppgraderar till Django 1.6. Följande mall i Django 1.6 kommer att återges identiskt med ovanstående mall i Django 1.5, förutom att kolon kommer att visas inuti elementet ``<label>``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fdacb6e1b25ee40d3d2448854eae9244",
+    "source": {
+      "other": "If you want to keep the current behavior of rendering ``label_tag`` without the ``label_suffix``, instantiate the form ``label_suffix=''``. You can also customize the ``label_suffix`` on a per-field basis using the new ``label_suffix`` parameter on :meth:`~django.forms.BoundField.label_tag`."
+    },
+    "target": {
+      "other": "Om du vill behålla det nuvarande beteendet där ``label_tag`` återges utan ``label_suffix`` skapar du formuläret med ``label_suffix=''``. Du kan också anpassa ``label_suffix`` för varje fält med den nya parametern ``label_suffix`` i :meth:`~django.forms.BoundField.label_tag`."
+    },
+    "previous_target": {
+      "other": "Om du vill behålla det nuvarande beteendet att rendera ``label_tag`` utan ``label_suffix``, instansiera formuläret ``label_suffix=''``. Du kan också anpassa ``label_suffix`` per fält med hjälp av den nya parametern ``label_suffix`` på :meth:`~django.forms.BoundField.label_tag`."
+    },
+    "readback_verified": true
   }
 ]
