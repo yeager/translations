@@ -870,3 +870,7 @@ OpenRefine 3.10.1, 4 mars 2026. Funktionsbeskrivningarnas 112 svenska förslag v
 ## tauon-music-box
 
 Tauon Music Box 15.2.0, 18 december 2026. 919 svenska ändringar verifierade via API.
+
+## losslesscut
+
+LosslessCut 3.70.0, 28 oktober 2026. 772 ändringar verifierade via API, inklusive 54 individuella uppdateringar efter filimport.
