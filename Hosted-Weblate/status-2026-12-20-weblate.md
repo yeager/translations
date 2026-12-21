@@ -686,3 +686,7 @@ gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning o
 ## scsd-gui
 
 82 ändringar verifierade på servern. Lint, stavning, TBX och radbrytningar kontrollerade. Senaste release v0.0.18 (2026-10-06).
+
+## caffeine-health
+
+282 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Tekniska intent-fält och formatkoder bevarade. Senaste release v3.0.0 (2026-12-20).
