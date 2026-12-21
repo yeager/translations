@@ -90621,5 +90621,109 @@
       "other": "Fram till Django 1.3 markerades transaktioner endast som smutsiga när Django var medveten om en modifierande operation som utfördes i dem; det vill säga antingen sparades någon modell, någon bulkuppdatering eller radering utfördes, eller så kallade användaren uttryckligen ``transaction.set_dirty()``. I Django 1.3 markeras en transaktion som dirty när *någon* databasoperation utförs."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:20cdbfb5f1b2075726dda67e584fe62b",
+    "source": {
+      "other": "Django 1.3 marks the start of the process to correct this historical accident. Django 1.3 adds a new template library -- ``future`` -- that provides alternate implementations of the ``url`` and ``ssi`` template tags. This ``future`` library implement behavior that makes the handling of the first argument consistent with the handling of all other variables. So, an existing template that contains:"
+    },
+    "target": {
+      "other": "Django 1.3 inleder arbetet med att rätta till detta historiska misstag. Ett nytt mallbibliotek, ``future``, ger alternativa implementationer av malltaggarna ``url`` och ``ssi``. Biblioteket hanterar det första argumentet på samma sätt som alla andra variabler. En befintlig mall som innehåller följande:"
+    },
+    "previous_target": {
+      "other": "Django 1.3 markerar starten på processen att rätta till denna historiska olycka. Django 1.3 lägger till ett nytt mallbibliotek - ``future`` - som tillhandahåller alternativa implementationer av malltaggarna ``url`` och ``ssi``. Detta ``future``-bibliotek implementerar ett beteende som gör hanteringen av det första argumentet konsekvent med hanteringen av alla andra variabler. Så, en befintlig mall som innehåller:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:27d9e6a7ed8c767a6e614b5035b0c392",
+    "source": {
+      "other": "Changes to the login methods of the admin"
+    },
+    "target": {
+      "other": "Ändringar i administrationsgränssnittets inloggningsmetoder"
+    },
+    "previous_target": {
+      "other": "Ändringar av inloggningsmetoderna för administratören"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a92ec60733b8a2f41ee2885c00fa195e",
+    "source": {
+      "other": "This release refactors the admin's login mechanism to use a subclass of the :class:`~django.contrib.auth.forms.AuthenticationForm` instead of a manual form validation. The previously undocumented method ``'django.contrib.admin.sites.AdminSite.display_login_form'`` has been removed in favor of a new :attr:`~django.contrib.admin.AdminSite.login_form` attribute."
+    },
+    "target": {
+      "other": "Den här versionen ändrar administrationsgränssnittets inloggningsmekanism till att använda en underklass till :class:`~django.contrib.auth.forms.AuthenticationForm` i stället för manuell formulärvalidering. Den tidigare odokumenterade metoden ``'django.contrib.admin.sites.AdminSite.display_login_form'`` har tagits bort till förmån för det nya attributet :attr:`~django.contrib.admin.AdminSite.login_form`."
+    },
+    "previous_target": {
+      "other": "Denna utgåva refaktoriserar admins inloggningsmekanism för att använda en underklass av :class:`~django.contrib.auth.forms.AuthenticationForm` istället för en manuell formulärvalidering. Den tidigare odokumenterade metoden ``'django.contrib.admin.sites.AdminSite.display_login_form'`` har tagits bort till förmån för ett nytt :attr:`~django.contrib.admin.AdminSite.login_form`-attribut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1f9a2dfaff7e0d732234d147f316d2ce",
+    "source": {
+      "other": "The function-based :setting:`TEST_RUNNER` previously used to execute the GeoDjango test suite, ``django.contrib.gis.tests.run_gis_tests``, was deprecated for the class-based runner, ``django.contrib.gis.tests.GeoDjangoTestSuiteRunner``."
+    },
+    "target": {
+      "other": "Den funktionsbaserade :setting:`TEST_RUNNER` som tidigare användes för GeoDjangos testsvit, ``django.contrib.gis.tests.run_gis_tests``, har fasats ut till förmån för den klassbaserade testköraren ``django.contrib.gis.tests.GeoDjangoTestSuiteRunner``."
+    },
+    "previous_target": {
+      "other": "Den funktionsbaserade :setting:`TEST_RUNNER` som tidigare användes för att köra GeoDjango-testsviten, ``django.contrib.gis.tests.run_gis_tests``, utrangerades för den klassbaserade löparen, ``django.contrib.gis.tests.GeoDjangoTestSuiteRunner``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ca95cf608cb589501caa8f707a798cd5",
+    "source": {
+      "other": "Previously this field's ``clean()`` method accepted a second, gender, argument which allowed stronger validation checks to be made, however since this argument could never actually be passed from the Django form machinery it is now pending deprecation."
+    },
+    "target": {
+      "other": "Tidigare tog fältets ``clean()``-metod emot ett andra argument för kön, vilket möjliggjorde striktare validering. Eftersom argumentet aldrig kunde skickas från Djangos formulärhantering håller det nu på att fasas ut."
+    },
+    "previous_target": {
+      "other": "Tidigare accepterade detta fälts ``clean()``-metod ett andra argument, kön, som gjorde det möjligt att göra starkare valideringskontroller, men eftersom detta argument aldrig faktiskt kunde skickas från Django-formulärsmaskineriet är det nu i väntan på avskrivning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:80282420fd9ddbb2c4e8c8b3c952a2b6",
+    "source": {
+      "other": "Previously, ``django.http`` exposed an undocumented ``CompatCookie`` class, which was a bugfix wrapper around the standard library ``SimpleCookie``. As the fixes are moving upstream, this is now deprecated - you should use ``from django.http import SimpleCookie`` instead."
+    },
+    "target": {
+      "other": "Tidigare exponerade ``django.http`` den odokumenterade klassen ``CompatCookie``, ett omslag kring standardbibliotekets ``SimpleCookie`` med felrättningar. Eftersom rättningarna nu införs i standardbiblioteket fasas klassen ut. Använd ``from django.http import SimpleCookie`` i stället."
+    },
+    "previous_target": {
+      "other": "Tidigare exponerade ``django.http`` en odokumenterad ``CompatCookie``-klass, som var en buggfixad omslag runt standardbibliotekets ``SimpleCookie``. Eftersom korrigeringarna flyttas uppströms är detta nu föråldrat - du bör använda ``from django.http import SimpleCookie`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd85653f7a525aeded6f67cbd36f61ab",
+    "source": {
+      "other": "Loading of *project-level* translations"
+    },
+    "target": {
+      "other": "Inläsning av översättningar på *projektnivå*"
+    },
+    "previous_target": {
+      "other": "Inläsning av översättningar på *projektnivå"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4cd42c448bebe082925c31a2ed1e5b3f",
+    "source": {
+      "other": "The *project path* has always been a loosely defined concept (actually, the directory used for locating project-level translations is the directory containing the settings module) and there has been a shift in other parts of the framework to stop using it as a reference for location of assets at runtime."
+    },
+    "target": {
+      "other": "*Projektsökvägen* har alltid varit ett löst definierat begrepp. Katalogen för översättningar på projektnivå är i själva verket den som innehåller inställningsmodulen. Andra delar av ramverket har börjat frångå den som referens för var resurser finns vid körning."
+    },
+    "previous_target": {
+      "other": "Projektsökvägen* har alltid varit ett löst definierat begrepp (den katalog som används för att hitta översättningar på projektnivå är faktiskt den katalog som innehåller inställningsmodulen) och det har skett en förändring i andra delar av ramverket så att den inte längre används som referens för placering av tillgångar under körning."
+    },
+    "readback_verified": true
   }
 ]
