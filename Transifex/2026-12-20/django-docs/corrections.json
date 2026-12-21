@@ -87111,5 +87111,148 @@
       "other": "Fixad krasch när man anger en ogiltig uuid i ``ModelAdmin.raw_id_fields`` (:ticket:`29094`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce062acb474ecf67cd1ada1de211f606",
+    "source": {
+      "other": "CVE-2018-7536: Denial-of-service possibility in ``urlize`` and ``urlizetrunc`` template filters"
+    },
+    "target": {
+      "other": "CVE-2018-7536: Risk för överbelastningsattacker i mallfiltren ``urlize`` och ``urlizetrunc``"
+    },
+    "previous_target": {
+      "other": "CVE-2018-7536: Denial-of-service-möjlighet i mallfiltren ``urlize`` och ``urlizetrunc``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:748ab20f00ebf1027c09491ad2f5344b",
+    "source": {
+      "other": "The ``django.utils.html.urlize()`` function was extremely slow to evaluate certain inputs due to catastrophic backtracking vulnerabilities in two regular expressions. The ``urlize()`` function is used to implement the ``urlize`` and ``urlizetrunc`` template filters, which were thus vulnerable."
+    },
+    "target": {
+      "other": "Funktionen ``django.utils.html.urlize()`` var extremt långsam vid utvärdering av vissa indata på grund av sårbarheter som orsakade omfattande bakåtspårning i två reguljära uttryck. Funktionen används för att implementera mallfiltren ``urlize`` och ``urlizetrunc``, som därmed var sårbara."
+    },
+    "previous_target": {
+      "other": "Funktionen ``django.utils.html.urlize()`` var extremt långsam när den utvärderade vissa inmatningar på grund av katastrofala sårbarheter för backtracking i två reguljära uttryck. Funktionen ``urlize()`` används för att implementera mallfiltren ``urlize`` och ``urlizetrunc``, som därmed var sårbara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f08fa8e059178d80e04c98d0c254c6a5",
+    "source": {
+      "other": "The problematic regular expressions are replaced with parsing logic that behaves similarly."
+    },
+    "target": {
+      "other": "De problematiska reguljära uttrycken ersätts med tolkningslogik som fungerar på liknande sätt."
+    },
+    "previous_target": {
+      "other": "De problematiska reguljära uttrycken ersätts med parsinglogik som beter sig på liknande sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8eade48232f4e223c24b21f3d4eedc39",
+    "source": {
+      "other": "CVE-2018-7537: Denial-of-service possibility in ``truncatechars_html`` and ``truncatewords_html`` template filters"
+    },
+    "target": {
+      "other": "CVE-2018-7537: Risk för överbelastningsattacker i mallfiltren ``truncatechars_html`` och ``truncatewords_html``"
+    },
+    "previous_target": {
+      "other": "CVE-2018-7537: Denial-of-service-möjlighet i mallfiltren ``truncatechars_html`` och ``truncatewords_html``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d8042ceca780c598f46447f6e6abd33b",
+    "source": {
+      "other": "If ``django.utils.text.Truncator``'s ``chars()`` and ``words()`` methods were passed the ``html=True`` argument, they were extremely slow to evaluate certain inputs due to a catastrophic backtracking vulnerability in a regular expression. The ``chars()`` and ``words()`` methods are used to implement the ``truncatechars_html`` and ``truncatewords_html`` template filters, which were thus vulnerable."
+    },
+    "target": {
+      "other": "Om metoderna ``chars()`` och ``words()`` i ``django.utils.text.Truncator`` fick argumentet ``html=True`` var de extremt långsamma vid utvärdering av vissa indata på grund av en sårbarhet som orsakade omfattande bakåtspårning i ett reguljärt uttryck. Metoderna används för att implementera mallfiltren ``truncatechars_html`` och ``truncatewords_html``, som därmed var sårbara."
+    },
+    "previous_target": {
+      "other": "Om ``django.utils.text.Truncator``'s ``chars()`` och ``words()`` metoder fick argumentet ``html=True``, var de extremt långsamma att utvärdera vissa indata på grund av en katastrofal backtracking-sårbarhet i ett reguljärt uttryck. Metoderna ``chars()`` och ``words()`` används för att implementera mallfiltren ``truncatechars_html`` och ``truncatewords_html``, som därmed var sårbara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3360546b0d273bc4cc106d00378b1e6f",
+    "source": {
+      "other": "The backtracking problem in the regular expression is fixed."
+    },
+    "target": {
+      "other": "Problemet med bakåtspårning i det reguljära uttrycket har rättats."
+    },
+    "previous_target": {
+      "other": "Backtracking-problemet i det reguljära uttrycket är åtgärdat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b113afe963018a62e1e8c9587d932e01",
+    "source": {
+      "other": "Django 1.11.12 fixes two bugs in 1.11.11."
+    },
+    "target": {
+      "other": "Django 1.11.12 rättar två fel i 1.11.11."
+    },
+    "previous_target": {
+      "other": "Django 1.11.12 åtgärdar två buggar i 1.11.11."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1fa65f6abcc0cf1a4e73dde2bf9a164a",
+    "source": {
+      "other": "Fixed a regression in Django 1.11.8 where combining two annotated ``values_list()`` querysets with ``union()``, ``difference()``, or ``intersection()`` crashed due to mismatching columns (:ticket:`29229`)."
+    },
+    "target": {
+      "other": "Rättade en regression i Django 1.11.8 där kombinationen av två annoterade ``values_list()``-queryset med ``union()``, ``difference()`` eller ``intersection()`` kraschade på grund av att kolumnerna inte stämde överens (:ticket:`29229`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 1.11.8 där kombinationen av två annoterade ``values_list()`` querysets med ``union()``, ``difference()`` eller ``intersection()`` kraschade på grund av felmatchande kolumner (:ticket:`29229`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dfcdacaccc7e4fa12e1c524989bf5f51",
+    "source": {
+      "other": "Fixed a regression in Django 1.11 where an empty choice could be initially selected for the ``SelectMultiple`` and ``CheckboxSelectMultiple`` widgets (:ticket:`29273`)."
+    },
+    "target": {
+      "other": "Rättade en regression i Django 1.11 där ett tomt alternativ kunde vara valt från början i widgetarna ``SelectMultiple`` och ``CheckboxSelectMultiple`` (:ticket:`29273`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 1.11 där ett tomt val kunde väljas initialt för widgetarna ``SelectMultiple`` och ``CheckboxSelectMultiple`` (:ticket:`29273``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db74f44ab7f1e356cd45490e2301b121",
+    "source": {
+      "other": "Django 1.11.13 fixes several bugs in 1.11.12."
+    },
+    "target": {
+      "other": "Django 1.11.13 rättar flera fel i 1.11.12."
+    },
+    "previous_target": {
+      "other": "Django 1.11.13 åtgärdar flera buggar i 1.11.12."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b8313c51594734cbfccafcbfe6a2fae",
+    "source": {
+      "other": "Fixed a regression in Django 1.11.8 where altering a field with a unique constraint may drop and rebuild more foreign keys than necessary (:ticket:`29193`)."
+    },
+    "target": {
+      "other": "Rättade en regression i Django 1.11.8 där en ändring av ett fält med en unikhetsbegränsning kunde ta bort och återskapa fler främmande nycklar än nödvändigt (:ticket:`29193`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 1.11.8 där ändring av ett fält med en unik begränsning kan släppa och bygga om fler främmande nycklar än nödvändigt (:ticket:`29193`)."
+    },
+    "readback_verified": true
   }
 ]
