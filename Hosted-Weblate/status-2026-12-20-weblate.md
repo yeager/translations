@@ -866,3 +866,7 @@ Tiled 1.12.2, 27 maj 2026. 278 ändringar verifierade via API. Qt TS-filen är X
 ## openrefine
 
 OpenRefine 3.10.1, 4 mars 2026. Funktionsbeskrivningarnas 112 svenska förslag verifierade. Direktändring nekades med 403. Tidigare förslag i övriga komponenter lämnades orörda.
+
+## tauon-music-box
+
+Tauon Music Box 15.2.0, 18 december 2026. 919 svenska ändringar verifierade via API.
