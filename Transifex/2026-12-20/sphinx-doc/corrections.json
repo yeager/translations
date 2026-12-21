@@ -9735,5 +9735,122 @@
       "other": "Vi antar att du använder separata källkodsmappar (:file:`source`) och byggmappar (:file:`build`). Din förlängningsfil kan ligga i vilken mapp som helst i ditt projekt. I vårt fall, låt oss göra följande:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:6f87a32fe10a127601a732fb8693944b",
+    "source": {
+      "other": "Node classes usually don't have to do anything except inherit from the standard docutils classes defined in :mod:`docutils.nodes`.  ``todo`` inherits from ``Admonition`` because it should be handled like a note or warning, ``todolist`` is just a \"general\" node."
+    },
+    "target": {
+      "other": "Nodklasser behöver vanligtvis bara ärva från de vanliga Docutils-klasserna som definieras i :mod:`docutils.nodes`. ``todo`` ärver från ``Admonition`` eftersom den ska hanteras som en anmärkning eller varning. ``todolist`` är bara en ”allmän” nod."
+    },
+    "previous_target": {
+      "other": "Nodklasser behöver vanligtvis inte göra något annat än att ärva från de vanliga docutils klasserna som definieras i :mod:`docutils.nodes`.  ``todo`` ärver från ``Admonition`` eftersom det bör hanteras som en anmärkning eller varning, ``todolist`` är bara en \"allmän\" nod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:c4bf2d7c4321248961ca58512d84cccb",
+    "source": {
+      "other": "It is important to know that while you can extend Sphinx without leaving your ``conf.py``, if you declare an inherited node right there, you'll hit an unobvious :py:class:`~pickle.PickleError`. So if something goes wrong, please make sure that you put inherited nodes into a separate Python module."
+    },
+    "target": {
+      "other": "Du kan utöka Sphinx direkt i ``conf.py``. Om du deklarerar en ärvd nod där kan du dock få ett svårupptäckt :py:class:`~pickle.PickleError`. Lägg därför ärvda noder i en separat Python-modul om något går fel."
+    },
+    "previous_target": {
+      "other": "Det är viktigt att veta att även om du kan utöka Sphinx utan att lämna din ``conf.py``, om du deklarerar en ärvd nod just där, kommer du att stöta på ett oöverträffat :py:class:`~pickle.PickleError`. Så om något går fel, se till att du lägger in ärvda noder i en separat Python-modul."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:5aedb37bfea14b900e0d9a0c522d2112",
+    "source": {
+      "other": "A directive class is a class deriving usually from :class:`docutils.parsers.rst.Directive`. The directive interface is also covered in detail in the `docutils documentation`_; the important thing is that the class should have attributes that configure the allowed markup, and a ``run`` method that returns a list of nodes."
+    },
+    "target": {
+      "other": "En direktivklass ärver vanligtvis från :class:`docutils.parsers.rst.Directive`. Direktivgränssnittet beskrivs också i detalj i `docutils documentation`_. Klassen ska ha attribut som anger tillåten markering och en ``run``-metod som returnerar en lista med noder."
+    },
+    "previous_target": {
+      "other": "En directive-klass är en klass som vanligtvis härstammar från :class:`docutils.parsers.rst.Directive`. Direktivgränssnittet beskrivs också i detalj i `docutils documentation`_; det viktiga är att klassen ska ha attribut som konfigurerar den tillåtna markeringen och en ``run``-metod som returnerar en lista med noder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:0ba81bea9b32543548f0a8b66c3b0d26",
+    "source": {
+      "other": "It's very simple, creating and returning an instance of our ``todolist`` node class.  The ``TodolistDirective`` directive itself has neither content nor arguments that need to be handled. That brings us to the ``TodoDirective`` directive:"
+    },
+    "target": {
+      "other": "Det är enkelt att skapa och returnera en instans av vår nodklass ``todolist``. Själva direktivet ``TodolistDirective`` har varken innehåll eller argument som behöver hanteras. Då kommer vi till direktivet ``TodoDirective``:"
+    },
+    "previous_target": {
+      "other": "Det är mycket enkelt att skapa och returnera en instans av vår nodklass ``todolist``.  Själva direktivet ``TodolistDirective`` har varken innehåll eller argument som behöver hanteras. Det för oss till direktivet ``TodoDirective``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:3e86f63d9aae799bcc9c8d45253a2034",
+    "source": {
+      "other": "In the last line, the nodes that should be put into the doctree are returned: the target node and the admonition node."
+    },
+    "target": {
+      "other": "I den sista raden returneras de noder som ska läggas in i dokumentträdet, målnoden och anmärkningsnoden."
+    },
+    "previous_target": {
+      "other": "I den sista raden returneras de noder som ska läggas in i doktrinen: målnoden och förmaningsnoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:d1d29adb27f42799b7578fabe6e8efe9",
+    "source": {
+      "other": "Event handlers are one of Sphinx's most powerful features, providing a way to do hook into any part of the documentation process. There are many events provided by Sphinx itself, as detailed in :ref:`the API guide <events>`, and we're going to use a subset of them here."
+    },
+    "target": {
+      "other": "Händelsehanterare är en av Sphinx mest kraftfulla funktioner och gör det möjligt att koppla in sig i alla delar av dokumentationsprocessen. Sphinx tillhandahåller många händelser, vilket beskrivs i :ref:`the API guide <events>`. Här använder vi några av dem."
+    },
+    "previous_target": {
+      "other": "Händelsehanterare är en av Sphinx mest kraftfulla funktioner, som ger ett sätt att koppla in sig på någon del av dokumentationsprocessen. Det finns många händelser som tillhandahålls av Sphinx själv, vilket beskrivs i :ref:``the API guide <events>``, och vi kommer att använda en delmängd av dem här."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:113a9957baeba0572815586dc4515a82",
+    "source": {
+      "other": "The ``setup`` function"
+    },
+    "target": {
+      "other": "Funktionen ``setup``"
+    },
+    "previous_target": {
+      "other": "Funktionen \"setup"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:131663813472ec9a92b9ed0bb4bcd0f1",
+    "source": {
+      "other": ":meth:`~Sphinx.add_node` adds a new *node class* to the build system.  It also can specify visitor functions for each supported output format.  These visitor functions are needed when the new nodes stay until :ref:`phase 4 (writing) <build-phases>`. Since the ``todolist`` node is always replaced in :ref:`phase 3 (resolving) <build-phases>`, it doesn't need any."
+    },
+    "target": {
+      "other": ":meth:`~Sphinx.add_node` lägger till en ny *nodklass* i byggsystemet. Den kan också ange besöksfunktioner för varje utdataformat som stöds. Funktionerna behövs om de nya noderna finns kvar till :ref:`phase 4 (writing) <build-phases>`. Eftersom noden ``todolist`` alltid ersätts i :ref:`phase 3 (resolving) <build-phases>` behövs inga sådana funktioner för den."
+    },
+    "previous_target": {
+      "other": ":meth:`~Sphinx.add_node` lägger till en ny *node-klass* i byggsystemet.  Den kan också specificera besöksfunktioner för varje utdataformat som stöds.  Dessa besöksfunktioner behövs när de nya noderna stannar tills :ref:``fas 4 (skrivning) <build-phases>``. Eftersom noden ``todolist`` alltid ersätts i :ref:``phase 3 (resolving) <build-phases>`, behöver den inga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--extending_build:s:e0ef83a6469c04eb286f1b2d049e9a7f",
+    "source": {
+      "other": "With this, our extension is complete."
+    },
+    "target": {
+      "other": "Därmed är vårt tillägg färdigt."
+    },
+    "previous_target": {
+      "other": "I och med detta är vår utbyggnad komplett."
+    },
+    "readback_verified": true
   }
 ]
