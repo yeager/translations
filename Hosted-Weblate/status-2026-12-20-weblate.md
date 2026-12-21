@@ -818,3 +818,7 @@ Medlemmar, roller och kartor verifierade på servern. Bidragsavsnittet är grans
 ## galette
 
 Dokumentationsavsnitt och webbtexter för flera insticksmoduler granskade. Verifierade serverändringar och förslag framgår av respektive verifieringsfil. Återstående kärn- och dokumentationskomponenter pågår.
+
+## galette
+
+Insticksmodulernas webbtexter och flera tillhörande dokumentationer har granskats. Serververifiering och eventuella förslag redovisas per komponent. Kärnan återstår.

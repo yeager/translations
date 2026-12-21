@@ -1,0 +1,261 @@
+
+--- 229857522
++++ 229857522 (sv)
+@@ -1 +1 @@
+-Plugin to handle membership fees and donations payments with Stripe+Insticksmodul för betalning av medlemsavgifter och donationer med Stripe
+--- 229857523
++++ 229857523 (sv)
+@@ -1 +1 @@
+-This plugin provides:+Insticksmodulen ger
+--- 229857526
++++ 229857526 (sv)
+@@ -1 +1 @@
+-a payment form,+ett betalningsformulär,
+--- 229857529
++++ 229857529 (sv)
+@@ -1 +1 @@
+-a payment history,+en betalningshistorik,
+--- 229857532
++++ 229857532 (sv)
+@@ -1 +1 @@
+-automatic creation of contributions in Galette once payments are validated.+automatisk registrering av bidrag i Galette när betalningar har bekräftats.
+--- 229857533
++++ 229857533 (sv)
+@@ -1 +1 @@
+-![Payment form visible by users *not logged* into their account]{1}+![Betalningsformulär som visas för användare som *inte är inloggade*]{1}
+--- 229857534
++++ 229857534 (sv)
+@@ -1 +1 @@
+-**Note** — This plugin requires your Galette instance to be publicly reachable and served with a valid SSL certificate.+**Obs** — Din Galette-instans måste vara offentligt tillgänglig med ett giltigt SSL-certifikat.
+
+--- 229857538
++++ 229857538 (sv)
+@@ -1 +1 @@
+-First of all, download the plugin:+Hämta först insticksmodulen:
+--- 229857539
++++ 229857539 (sv)
+@@ -1 +1 @@
+-[Get latest Stripe plugin!]{1}+[Hämta senaste Stripe-insticksmodulen!]{1}
+--- 229857542
++++ 229857542 (sv)
+@@ -1 +1 @@
+-[Get Stripe plugin nightly build!]{1}+[Hämta nattbygget av Stripe-insticksmodulen!]{1}
+--- 229857543
++++ 229857543 (sv)
+@@ -1 +1 @@
+-Extract the downloaded archive into Galette `plugins` directory. For example, on Linux (replacing *{url}* and *{version}* with the corresponding values):+Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du till exempel ersätta *{url}* och *{version}* med motsvarande värden:
+--- 229857544
++++ 229857544 (sv)
+@@ -1 +1 @@
+-Database initialisation+Initiera databasen
+--- 229857546
++++ 229857546 (sv)
+@@ -1 +1 @@
+-In order to work, this plugin requires several tables in the database. See the [Galette plugins management interface]{1}.+Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes gränssnitt för insticksmoduler]{1}.
+--- 229857547
++++ 229857547 (sv)
+@@ -1 +1 @@
+-And that’s it; the *Stripe* plugin is installed. :)+Klart, *Stripe*-insticksmodulen är installerad. :)
+--- 229857549
++++ 229857549 (sv)
+@@ -1 +1 @@
+-Plugin usage+Använda insticksmodulen
+--- 229857550
++++ 229857550 (sv)
+@@ -1 +1 @@
+-Once the plugin is installed, a *Stripe* group is added to the Galette menu when a user is logged-in, allowing administrators and staff members to define the settings of the plugin and view the payments history.+När insticksmodulen installerats läggs gruppen *Stripe* till i Galettes meny när en användare är inloggad. Administratörer och personal kan då ange inställningarna och visa betalningshistoriken.
+--- 229857552
++++ 229857552 (sv)
+@@ -1 +1 @@
+-![Plugin's menu]{1}+![Insticksmodulens meny]{1}
+--- 229857553
++++ 229857553 (sv)
+@@ -1 +1 @@
+-The payment form is available from Galette's public pages.+Betalningsformuläret finns bland Galettes offentliga sidor.
+--- 229857555
++++ 229857555 (sv)
+@@ -1 +1 @@
+-Only *logged-in* users can pay contributions *with membership extension* (or membership fees).+Bara *inloggade* användare kan betala bidrag *som förlänger medlemskapet* (medlemsavgifter).
+--- 229857556
++++ 229857556 (sv)
+@@ -1 +1 @@
+-![Payment form visible by logged-in users]{1}+![Betalningsformulär som visas för inloggade användare]{1}
+--- 229857559
++++ 229857559 (sv)
+@@ -1 +1 @@
+-Visitors (users not *logged* into their account) can only pay contributions *without a membership extension* (or donations). In this case, no contribution is automatically created in Galette, the payment only appears in the plugin's payment history with the value "None" in the "Member" column.+Besökare som *inte är inloggade* kan bara betala bidrag *utan medlemsförlängning* (donationer). Då skapas inget bidrag automatiskt i Galette. Betalningen visas bara i insticksmodulens betalningshistorik med värdet ”Ingen” i kolumnen ”Medlem”.
+--- 229857562
++++ 229857562 (sv)
+@@ -1 +1 @@
+-![Payment history screen]{1}+![Vyn med betalningshistorik]{1}
+--- 229857564
++++ 229857564 (sv)
+@@ -1 +1 @@
+-Settings+Inställningar
+--- 229857567
++++ 229857567 (sv)
+@@ -1 +1 @@
+-![Settings screen]{1}+![Inställningsvyn]{1}
+--- 229857569
++++ 229857569 (sv)
+@@ -1 +1 @@
+-**Stripe webhook endpoint URL**: URL to use to create a “Webhook” in your association’s account on Stripe ([read more below]{1}).+**URL för Stripes webhook-slutpunkt**: URL som används för att skapa en ”Webhook” på föreningens Stripe-konto ([läs mer nedan]{1}).
+--- 229857572
++++ 229857572 (sv)
+@@ -1 +1 @@
+-**Stripe webhook event**: name of the event to use to create a “Webhook” in your association’s account on Stripe ([read more below]{1}).+**Stripe-webhookhändelse**: namnet på händelsen som används för att skapa en ”Webhook” på föreningens Stripe-konto ([läs mer nedan]{1}).
+--- 229857575
++++ 229857575 (sv)
+@@ -1 +1 @@
+-**Stripe public key**: you will find this information in your association’s account on Stripe ([read more below]{1}).+**Stripes publika nyckel**: uppgiften finns på föreningens Stripe-konto ([läs mer nedan]{1}).
+--- 229857577
++++ 229857577 (sv)
+@@ -1 +1 @@
+-**Stripe secret key**: you will find this information in your association’s account on Stripe ([read more below]{1}).+**Stripes hemliga nyckel**: uppgiften finns på föreningens Stripe-konto ([läs mer nedan]{1}).
+--- 229857580
++++ 229857580 (sv)
+@@ -1 +1 @@
+-**Stripe webhook secret key**: you will find this information in the details of the "Webhook" you need to create in your association’s account on Stripe ([read more below]{1}).+**Hemlig nyckel för Stripes webhook**: uppgiften finns i detaljerna för den ”Webhook” du behöver skapa på föreningens Stripe-konto ([läs mer nedan]{1}).
+--- 229857582
++++ 229857582 (sv)
+@@ -1 +1 @@
+-**Country of your Stripe account**: choose a country according to your Stripe account settings ([read more below]{1}).+**Land för ditt Stripe-konto**: välj land enligt inställningarna för Stripe-kontot ([läs mer nedan]{1}).
+--- 229857584
++++ 229857584 (sv)
+@@ -1 +1 @@
+-**Currency for payments**: choose a currency according to your Stripe account settings ([read more below]{1}).+**Valuta för betalningar**: välj valuta enligt inställningarna för Stripe-kontot ([läs mer nedan]{1}).
+--- 229857588
++++ 229857588 (sv)
+@@ -1 +1 @@
+-**Contribution types**: in this table, you can disable the [contribution types configured in Galette]{1} that you do not want to be proposed as a payment reason on the payment form.+**Bidragstyper**: i tabellen kan du inaktivera de [bidragstyper som konfigurerats i Galette]{1} och som du inte vill erbjuda som betalningsorsak i formuläret.
+--- 229857591
++++ 229857591 (sv)
+@@ -1 +1 @@
+-*Contribution types with a zero amount, or whose amount is not configured, will not be offered as payment reasons on the form, even if they are not marked as inactive in the table.*+*Bidragstyper med beloppet noll eller utan angivet belopp erbjuds inte som betalningsorsak i formuläret, även om de inte är markerade som inaktiva i tabellen.*
+--- 229857596
++++ 229857596 (sv)
+@@ -1 +1 @@
+-**Note** — A description, displayed below each payment reason proposed on the payment form, can be defined from the [configuration of the contributions types]{1} of Galette.+**Obs** — En beskrivning som visas under varje betalningsorsak kan anges i [Galettes konfiguration av bidragstyper]{1}.
+--- 229857599
++++ 229857599 (sv)
+@@ -1 +1 @@
+-**Note** — It is possible to decide who can access the payment form in Galette's settings. Choose the desired option in the [public pages visibility parameters]{1}.+**Obs** — Du kan bestämma vilka som får använda betalningsformuläret i Galettes inställningar. Välj önskat alternativ i [inställningarna för offentliga sidors synlighet]{1}.
+--- 229857602
++++ 229857602 (sv)
+@@ -1 +1 @@
+-Note about the sandbox mode+Om testläget
+--- 229857603
++++ 229857603 (sv)
+@@ -1 +1 @@
+-![Stripe sandbox mode]{1}+![Stripes testläge]{1}
+--- 229857605
++++ 229857605 (sv)
+@@ -1 +1 @@
+-It is recommended to test the plugin's functionality in sandbox mode. To learn how to set up such a testing environment, please refer to the [Stripe documentation]{1}.+Vi rekommenderar att du testar insticksmodulen i testläget. Se [Stripes dokumentation]{1} för hur du konfigurerar en sådan testmiljö.
+--- 229857608
++++ 229857608 (sv)
+@@ -1 +1 @@
+-**Warning** — In this mode, never use real credit card numbers, but only test cards (see the list of test cards from the [Stripe documentation]{1})+**Varning** — Använd aldrig riktiga kreditkortsnummer i detta läge, bara testkort. Se listan i [Stripes dokumentation]{1}.
+--- 229857611
++++ 229857611 (sv)
+@@ -1 +1 @@
+-Configure your Stripe account+Konfigurera ditt Stripe-konto
+--- 229857615
++++ 229857615 (sv)
+@@ -1 +1 @@
+-To learn how to create an account, please refer to the [Stripe documentation]{1}.+Se [Stripes dokumentation]{1} för hur du skapar ett konto.
+--- 229857619
++++ 229857619 (sv)
+@@ -1 +1 @@
+-Get the country and currency defined in your account settings+Hämta landet och valutan i kontoinställningarna
+--- 229857622
++++ 229857622 (sv)
+@@ -1 +1 @@
+-The choice of a country and a currency is usually requested when creating your account. You can find this information in your account settings:+Land och valuta efterfrågas vanligtvis när du skapar kontot. Uppgifterna finns i kontoinställningarna:
+--- 229857626
++++ 229857626 (sv)
+@@ -1 +1 @@
+-![Stripe settings menu]{1}+![Menyn med Stripe-inställningar]{1}
+
+--- 229857630
++++ 229857630 (sv)
+@@ -1 +1 @@
+-![Country defined in the account settings]{1}+![Land i kontoinställningarna]{1}
+
+--- 229857639
++++ 229857639 (sv)
+@@ -1 +1 @@
+-![Currency defined in the account settings]{1}+![Valuta i kontoinställningarna]{1}
+--- 229857644
++++ 229857644 (sv)
+@@ -1 +1 @@
+-Create a Webhook and get the corresponding secret key+Skapa en webhook och hämta dess hemliga nyckel
+--- 229857651
++++ 229857651 (sv)
+@@ -1 +1 @@
+-The *Webhook* required for the proper functioning of the plugin can be created from the *Developers* menu (located at the bottom left of your dashboard):+Den *Webhook* som behövs för att insticksmodulen ska fungera kan skapas via menyn *Developers* längst ned till vänster på kontrollpanelen:
+--- 229857660
++++ 229857660 (sv)
+@@ -1 +1 @@
+-![Webhooks in developers menu]{1}+![Webhooks i utvecklarmenyn]{1}
+--- 229857666
++++ 229857666 (sv)
+@@ -1 +1 @@
+-The *Endpoint URL* to define in your webhook is indicated in the plugin settings (example: `https://YOUR_DOMAIN_NAME/plugins/stripe/webhook`).+*Endpoint URL* för din webhook visas i insticksmodulens inställningar, till exempel `https://YOUR_DOMAIN_NAME/plugins/stripe/webhook`.
+--- 229857671
++++ 229857671 (sv)
+@@ -1 +1 @@
+-Only one *Event* needs to be defined in your webhook. It is also indicated in the plugin settings; it is `payment_intent.succeeded`.+Bara en *Event* behöver anges för din webhook. Den visas också i inställningarna och heter `payment_intent.succeeded`.
+--- 229857676
++++ 229857676 (sv)
+@@ -1 +1 @@
+-![Webhook created in Stripe account]{1}+![Webhook skapad på Stripe-kontot]{1}
+--- 229857680
++++ 229857680 (sv)
+@@ -1 +1 @@
+-Once created, you need to get the *webhook secret key* to define in the plugin settings. From the list of webhooks, click on the one your created:+När den skapats behöver du hämta dess *webhook secret key* till insticksmodulens inställningar. Klicka på den du skapade i listan över webhooks:
+--- 229857688
++++ 229857688 (sv)
+@@ -1 +1 @@
+-![Webhooks list in Stripe account]{1}+![Lista över webhooks på Stripe-kontot]{1}
+--- 229857689
++++ 229857689 (sv)
+@@ -1 +1 @@
+-The *webhook secret key* can be copied from it's details:+Den *hemliga webhook-nyckeln* kan kopieras från dess detaljer:
+--- 229857693
++++ 229857693 (sv)
+@@ -1 +1 @@
+-![Webhook secret]{1}+![Hemlig webhook-nyckel]{1}
+--- 229857696
++++ 229857696 (sv)
+@@ -1 +1 @@
+-Get the API keys+Hämta API-nycklarna
+--- 229857697
++++ 229857697 (sv)
+@@ -1 +1 @@
+-The *API keys* required for the proper functioning of the plugin can be obtained from the *Developers* menu (located at the bottom left of your dashboard):+De *API-nycklar* som krävs finns i menyn *Developers* längst ned till vänster på kontrollpanelen:
+--- 229857700
++++ 229857700 (sv)
+@@ -1 +1 @@
+-![API keys in developers menu]{1}+![API-nycklar i utvecklarmenyn]{1}
+--- 229857703
++++ 229857703 (sv)
+@@ -1 +1 @@
+-**Note** — To reduce the potential impact of a compromise, create a *Restricted key*. This key can be created without customizing the permissions. Please refer to the [Stripe documentation]{1} for more information about restricted keys.+**Obs** — Skapa en *Restricted key* för att minska följderna om nyckeln röjs. Den kan skapas utan att anpassa behörigheterna. Se [Stripes dokumentation]{1} för mer information.
+--- 229857705
++++ 229857705 (sv)
+@@ -1 +1 @@
+-![API keys created in Stripe account]{1}+![API-nycklar skapade på Stripe-kontot]{1}
+--- 229857708
++++ 229857708 (sv)
+@@ -1 +1 @@
+-Enable the necessary payment methods+Aktivera nödvändiga betalningssätt
+--- 229857710
++++ 229857710 (sv)
+@@ -1 +1 @@
+-Stripe offers many payment methods. In your account settings, you should enable only the methods you wish to use.+Stripe erbjuder många betalningssätt. Aktivera bara dem du vill använda i kontoinställningarna.
+
+--- 229857718
++++ 229857718 (sv)
+@@ -1 +1 @@
+-![Payment methods defined in the account settings]{1}+![Betalningssätt i kontoinställningarna]{1}

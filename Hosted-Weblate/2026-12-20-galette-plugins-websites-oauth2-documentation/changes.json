@@ -1,0 +1,886 @@
+[
+  {
+    "id": 229857594,
+    "context": "229857594",
+    "source": [
+      "Documentation"
+    ],
+    "old": [
+      "Documentation"
+    ],
+    "new": [
+      "Dokumentation"
+    ]
+  },
+  {
+    "id": 229857601,
+    "context": "229857601",
+    "source": [
+      "Setup"
+    ],
+    "old": [
+      "Setup"
+    ],
+    "new": [
+      "Komma igång"
+    ]
+  },
+  {
+    "id": 229857607,
+    "context": "229857607",
+    "source": [
+      "Configuration"
+    ],
+    "old": [
+      "Configuration"
+    ],
+    "new": [
+      "Konfiguration"
+    ]
+  },
+  {
+    "id": 229857635,
+    "context": "229857635",
+    "source": [
+      "![Flarum configuration example]{1}"
+    ],
+    "old": [
+      "![Flarum configuration example]{1}"
+    ],
+    "new": [
+      "![Exempel på Flarum-konfiguration]{1}"
+    ]
+  },
+  {
+    "id": 229857658,
+    "context": "229857658",
+    "source": [
+      "![Nextcloud configuration example]{1}"
+    ],
+    "old": [
+      "![Nextcloud configuration example]{1}"
+    ],
+    "new": [
+      "![Exempel på Nextcloud-konfiguration]{1}"
+    ]
+  },
+  {
+    "id": 235987516,
+    "context": "235987516",
+    "source": [
+      "Set up the plugin, then connect your sites"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Konfigurera insticksmodulen och anslut sedan dina webbplatser"
+    ]
+  },
+  {
+    "id": 235987517,
+    "context": "235987517",
+    "source": [
+      "This page is about version 3.1, for Galette 1.3."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den här sidan gäller version 3.1 för Galette 1.3."
+    ]
+  },
+  {
+    "id": 235987518,
+    "context": "235987518",
+    "source": [
+      "Download the plugin and put it in the `plugins` directory of Galette, as explained in the [Galette manual]{1}."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hämta insticksmodulen och lägg den i Galettes katalog `plugins` enligt [Galettes handbok]{1}."
+    ]
+  },
+  {
+    "id": 235987519,
+    "context": "235987519",
+    "source": [
+      "Only if you use the source code instead of the released archive, install its dependencies:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installera beroendena bara om du använder källkoden i stället för utgivningsarkivet:"
+    ]
+  },
+  {
+    "id": 235987520,
+    "context": "235987520",
+    "source": [
+      "All the files below are in the `config` directory of the plugin. Keep a copy of them: you will have to put them back when you update the plugin."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Alla filer nedan finns i insticksmodulens katalog `config`. Spara en kopia av dem. Du måste lägga tillbaka dem när du uppdaterar insticksmodulen."
+    ]
+  },
+  {
+    "id": 235987521,
+    "context": "235987521",
+    "source": [
+      "Create the keys"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skapa nycklarna"
+    ]
+  },
+  {
+    "id": 235987522,
+    "context": "235987522",
+    "source": [
+      "The web server must be able to read both `.key` files. The last command displays a long string: copy it in `encryption-key.php`, in place of `KEY`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Webbservern måste kunna läsa båda filerna med ändelsen `.key`. Det sista kommandot visar en lång sträng. Kopiera den till `encryption-key.php` i stället för `KEY`."
+    ]
+  },
+  {
+    "id": 235987523,
+    "context": "235987523",
+    "source": [
+      "Declare your sites"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Registrera webbplatserna"
+    ]
+  },
+  {
+    "id": 235987524,
+    "context": "235987524",
+    "source": [
+      "Rename `config.yml.dist` to `config.yml`, and write one entry for each site:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Byt namn på `config.yml.dist` till `config.yml` och skriv en post för varje webbplats:"
+    ]
+  },
+  {
+    "id": 235987525,
+    "context": "235987525",
+    "source": [
+      "The name of an entry must start with `galette_`. It is the identifier (client ID) to give to the site, and `password` is the secret. These settings are mandatory:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Namnet på en post måste börja med `galette_`. Det är identifieraren (klient-ID) som ska anges på webbplatsen, och `password` är hemligheten. Dessa inställningar är obligatoriska:"
+    ]
+  },
+  {
+    "id": 235987526,
+    "context": "235987526",
+    "source": [
+      "`password`: a different one for each site. The `abc123` one of older examples is refused."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`password`: ett eget lösenord för varje webbplats. Det äldre exemplets `abc123` godtas inte."
+    ]
+  },
+  {
+    "id": 235987527,
+    "context": "235987527",
+    "source": [
+      "`redirect_uri`: the address the site sends members back to, exactly as the site gives it. Use a list if there are several."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`redirect_uri`: adressen som webbplatsen skickar tillbaka medlemmarna till, exakt som webbplatsen anger den. Använd en lista om det finns flera."
+    ]
+  },
+  {
+    "id": 235987528,
+    "context": "235987528",
+    "source": [
+      "The others are optional:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Övriga är valfria:"
+    ]
+  },
+  {
+    "id": 235987529,
+    "context": "235987529",
+    "source": [
+      "`title`: the name of the site, displayed to members when they log in."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`title`: webbplatsens namn som visas för medlemmarna vid inloggning."
+    ]
+  },
+  {
+    "id": 235987530,
+    "context": "235987530",
+    "source": [
+      "`redirect_logout`: where to send members after they log out. Without it, they go to the home page of Galette."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`redirect_logout`: vart medlemmarna skickas efter utloggning. Utan den går de till Galettes startsida."
+    ]
+  },
+  {
+    "id": 235987531,
+    "context": "235987531",
+    "source": [
+      "`authorize`: who can log in, see below."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`authorize`: vilka som får logga in, se nedan."
+    ]
+  },
+  {
+    "id": 235987532,
+    "context": "235987532",
+    "source": [
+      "`scopes`: what Galette sends to the site, see below."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`scopes`: vad Galette skickar till webbplatsen, se nedan."
+    ]
+  },
+  {
+    "id": 235987533,
+    "context": "235987533",
+    "source": [
+      "`legacy_data`: set it to `true` to send data as before version 3.0.0."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`legacy_data`: sätt till `true` för att skicka data som före version 3.0.0."
+    ]
+  },
+  {
+    "id": 235987534,
+    "context": "235987534",
+    "source": [
+      "Who can log in"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vilka får logga in?"
+    ]
+  },
+  {
+    "id": 235987535,
+    "context": "235987535",
+    "source": [
+      "`active`: all active members."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`active`: alla aktiva medlemmar."
+    ]
+  },
+  {
+    "id": 235987536,
+    "context": "235987536",
+    "source": [
+      "`uptodate`: active members whose membership is up to date."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`uptodate`: aktiva medlemmar med giltigt medlemskap."
+    ]
+  },
+  {
+    "id": 235987537,
+    "context": "235987537",
+    "source": [
+      "`teamonly`: the team only, that is administrators, staff members and group managers. This is the default."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`teamonly`: bara teamet, det vill säga administratörer, personal och gruppansvariga. Detta är standardvärdet."
+    ]
+  },
+  {
+    "id": 235987538,
+    "context": "235987538",
+    "source": [
+      "In all cases, members need a valid email address in Galette."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I samtliga fall behöver medlemmarna en giltig e-postadress i Galette."
+    ]
+  },
+  {
+    "id": 235987539,
+    "context": "235987539",
+    "source": [
+      "What the site receives"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vad webbplatsen får"
+    ]
+  },
+  {
+    "id": 235987540,
+    "context": "235987540",
+    "source": [
+      "The `member` scope is always sent. Add the others your site needs:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Omfånget `member` skickas alltid. Lägg till de andra som webbplatsen behöver:"
+    ]
+  },
+  {
+    "id": 235987541,
+    "context": "235987541",
+    "source": [
+      "`member`: identifier, name, login, email address, language and status."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member`: identifierare, namn, inloggningsnamn, e-postadress, språk och status."
+    ]
+  },
+  {
+    "id": 235987542,
+    "context": "235987542",
+    "source": [
+      "`member:personal`: birth date and place, gender, job and GPG identifier."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:personal`: födelsedatum och födelseort, kön, yrke och GPG-identifierare."
+    ]
+  },
+  {
+    "id": 235987543,
+    "context": "235987543",
+    "source": [
+      "`member:localization`: country, region, town and zip code."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:localization`: land, region, ort och postnummer."
+    ]
+  },
+  {
+    "id": 235987544,
+    "context": "235987544",
+    "source": [
+      "`member:localization:precise`: full address."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:localization:precise`: fullständig adress."
+    ]
+  },
+  {
+    "id": 235987545,
+    "context": "235987545",
+    "source": [
+      "`member:phones`: phone and mobile phone numbers."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:phones`: telefon- och mobilnummer."
+    ]
+  },
+  {
+    "id": 235987546,
+    "context": "235987546",
+    "source": [
+      "`member:socials`: social networks."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:socials`: sociala nätverk."
+    ]
+  },
+  {
+    "id": 235987547,
+    "context": "235987547",
+    "source": [
+      "`member:groups`: groups of the member, with their status, and `admin`, `staff`, `groupmanager` or `uptodate` when they apply."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:groups`: medlemmens grupper med status samt `admin`, `staff`, `groupmanager` eller `uptodate` när de gäller."
+    ]
+  },
+  {
+    "id": 235987548,
+    "context": "235987548",
+    "source": [
+      "`member:due_date`: end date of the membership."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`member:due_date`: medlemskapets slutdatum."
+    ]
+  },
+  {
+    "id": 235987549,
+    "context": "235987549",
+    "source": [
+      "Set up your sites"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Konfigurera webbplatserna"
+    ]
+  },
+  {
+    "id": 235987550,
+    "context": "235987550",
+    "source": [
+      "Each site needs four addresses. Replace the beginning with the address of your Galette:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje webbplats behöver fyra adresser. Ersätt början med adressen till din Galette-instans:"
+    ]
+  },
+  {
+    "id": 235987551,
+    "context": "235987551",
+    "source": [
+      "`https://galette.example.org/plugins/oauth2/authorize`: authorization."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`https://galette.example.org/plugins/oauth2/authorize`: auktorisering."
+    ]
+  },
+  {
+    "id": 235987552,
+    "context": "235987552",
+    "source": [
+      "`https://galette.example.org/plugins/oauth2/access_token`: access token."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`https://galette.example.org/plugins/oauth2/access_token`: åtkomsttoken."
+    ]
+  },
+  {
+    "id": 235987553,
+    "context": "235987553",
+    "source": [
+      "`https://galette.example.org/plugins/oauth2/user`: information about the member."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`https://galette.example.org/plugins/oauth2/user`: medlemsuppgifter."
+    ]
+  },
+  {
+    "id": 235987554,
+    "context": "235987554",
+    "source": [
+      "`https://galette.example.org/plugins/oauth2/logout`: logout."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`https://galette.example.org/plugins/oauth2/logout`: utloggning."
+    ]
+  },
+  {
+    "id": 235987555,
+    "context": "235987555",
+    "source": [
+      "Here is where to set them on some sites. Do not copy the secret of these pictures: use the one you have written in `config.yml`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här visas var de anges på några webbplatser. Kopiera inte hemligheten från bilderna. Använd den du skrivit i `config.yml`."
+    ]
+  },
+  {
+    "id": 235987556,
+    "context": "235987556",
+    "source": [
+      "Flarum:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Flarum:"
+    ]
+  },
+  {
+    "id": 235987557,
+    "context": "235987557",
+    "source": [
+      "Nextcloud:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nextcloud:"
+    ]
+  },
+  {
+    "id": 235987558,
+    "context": "235987558",
+    "source": [
+      "WordPress, with the Authorizer plugin. Write `username` instead of `login` as the attribute containing the username:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "WordPress med insticksmodulen Authorizer. Skriv `username` i stället för `login` som attribut för användarnamnet:"
+    ]
+  },
+  {
+    "id": 235987559,
+    "context": "235987559",
+    "source": [
+      "![WordPress configuration example]{1}"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "![Exempel på WordPress-konfiguration]{1}"
+    ]
+  },
+  {
+    "id": 235987560,
+    "context": "235987560",
+    "source": [
+      "Drupal CMS:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Drupal CMS:"
+    ]
+  },
+  {
+    "id": 235987561,
+    "context": "235987561",
+    "source": [
+      "![Drupal CMS configuration example]{1}"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "![Exempel på Drupal CMS-konfiguration]{1}"
+    ]
+  },
+  {
+    "id": 235987562,
+    "context": "235987562",
+    "source": [
+      "DokuWiki:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "DokuWiki:"
+    ]
+  },
+  {
+    "id": 235987563,
+    "context": "235987563",
+    "source": [
+      "![DokuWiki configuration example]{1}"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "![Exempel på DokuWiki-konfiguration]{1}"
+    ]
+  },
+  {
+    "id": 235987564,
+    "context": "235987564",
+    "source": [
+      "Update from an older version"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdatera från en äldre version"
+    ]
+  },
+  {
+    "id": 235987565,
+    "context": "235987565",
+    "source": [
+      "From version 3.0"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Från version 3.0"
+    ]
+  },
+  {
+    "id": 235987566,
+    "context": "235987566",
+    "source": [
+      "Every site must have its own `password` and its `redirect_uri`, or it is refused. The reason is written in the logs of Galette."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje webbplats måste ha ett eget `password` och ett eget `redirect_uri`, annars avvisas den. Orsaken skrivs i Galettes loggar."
+    ]
+  },
+  {
+    "id": 235987567,
+    "context": "235987567",
+    "source": [
+      "The `password` of the `global` entry is no longer used."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`password` för posten `global` används inte längre."
+    ]
+  },
+  {
+    "id": 235987568,
+    "context": "235987568",
+    "source": [
+      "Members can uncheck what they do not want to send to the site."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Medlemmarna kan avmarkera det de inte vill skicka till webbplatsen."
+    ]
+  },
+  {
+    "id": 235987569,
+    "context": "235987569",
+    "source": [
+      "Members already logged in have to log in again."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Redan inloggade medlemmar måste logga in igen."
+    ]
+  },
+  {
+    "id": 235987570,
+    "context": "235987570",
+    "source": [
+      "From version 2"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Från version 2"
+    ]
+  },
+  {
+    "id": 235987571,
+    "context": "235987571",
+    "source": [
+      "Do the above as well, then:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Gör också det som beskrivs ovan och sedan följande:"
+    ]
+  },
+  {
+    "id": 235987572,
+    "context": "235987572",
+    "source": [
+      "In `config.yml`, rename `options` to `authorize`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Byt i `config.yml` namn på `options` till `authorize`."
+    ]
+  },
+  {
+    "id": 235987573,
+    "context": "235987573",
+    "source": [
+      "Add the `scopes` your sites need: some data they received may be missing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg till de `scopes` som webbplatserna behöver. Vissa uppgifter de tidigare fick kan saknas."
+    ]
+  },
+  {
+    "id": 235987574,
+    "context": "235987574",
+    "source": [
+      "Groups are now those of Galette. The `#GROUPS:…#` line in the information of a member is no longer read, unless `legacy_data` is set."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Grupperna är nu Galettes grupper. Raden `#GROUPS:…#` i medlemsuppgifterna läses inte längre, såvida inte `legacy_data` anges."
+    ]
+  },
+  {
+    "id": 235987575,
+    "context": "235987575",
+    "source": [
+      "The status of the member is no longer the first group, and group names are sent as they are in Galette."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Medlemmens status är inte längre den första gruppen och gruppnamnen skickas som de är i Galette."
+    ]
+  },
+  {
+    "id": 235987576,
+    "context": "235987576",
+    "source": [
+      "If a site relies on the former data, add `legacy_data: true` to its entry."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om en webbplats behöver tidigare data lägger du till `legacy_data: true` i dess post."
+    ]
+  },
+  {
+    "id": 235987577,
+    "context": "235987577",
+    "source": [
+      "More about OAuth2"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Mer om OAuth2"
+    ]
+  },
+  {
+    "id": 235987578,
+    "context": "235987578",
+    "source": [
+      "[OAuth 2.0 Server]{1}, the library the plugin uses"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "[OAuth 2.0 Server]{1}, biblioteket som insticksmodulen använder"
+    ]
+  }
+]

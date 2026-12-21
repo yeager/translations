@@ -1,0 +1,43 @@
+Galette HelloAsso
+Insticksmodul för betalning av medlemsavgifter och donationer med HelloAsso
+**Obs** — HelloAsso vänder sig främst till **franska** föreningar och ideella organisationer.
+Insticksmodulen ger
+ett betalningsformulär,
+en betalningshistorik,
+automatisk registrering av bidrag i Galette när betalningar har bekräftats.
+![Betalningsformulär som visas för användare som *inte är inloggade*]{1}
+**Obs** — Din Galette-instans måste vara offentligt tillgänglig med ett giltigt SSL-certifikat.
+Installation
+Hämta först insticksmodulen:
+[Hämta senaste HelloAsso-insticksmodulen!]{1}
+[Hämta nattbygget av HelloAsso-insticksmodulen!]{1}
+Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du till exempel ersätta *{url}* och *{version}* med motsvarande värden:
+Initiera databasen
+Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes gränssnitt för insticksmoduler]{1}.
+Klart, *HelloAsso*-insticksmodulen är installerad. :)
+Använda insticksmodulen
+När insticksmodulen installerats läggs gruppen *Helloasso* till i Galettes meny när en användare är inloggad. Administratörer och personal kan då ange inställningarna och visa betalningshistoriken.
+![Insticksmodulens meny]{1}
+Betalningsformuläret finns bland Galettes offentliga sidor.
+Bara *inloggade* användare kan betala bidrag *som förlänger medlemskapet* (medlemsavgifter).
+![Betalningsformulär som visas för inloggade användare]{1}
+Besökare som *inte är inloggade* kan bara betala bidrag *utan medlemsförlängning* (donationer). Då skapas inget bidrag automatiskt i Galette. Betalningen visas bara i insticksmodulens betalningshistorik med värdet ”Ingen” i kolumnen ”Medlem”.
+![Betalningshistorik]{1}
+Inställningar
+![Inställningar]{1}
+Konfiguration
+**Återanrops-URL som ska anges i HelloAsso**: ange denna URL i fältet *"Mon URL de callback"* i avsnittet ”Intégrations et API” på föreningens HelloAsso-konto.
+**Aktivera testläge**: skapa först ett testkonto på [helloasso-sandbox.com]{1}. Sedan kan du kontrollera hur insticksmodulen fungerar utan att göra riktiga nätbetalningar.
+**Varning** — Använd aldrig riktiga kreditkortsnummer i detta läge, bara testkort. Se listan i [Stripes dokumentation]{1} eller [Worldlines dokumentation]{2}.
+**Din organizationSlug**: du hittar den i webbläsarens adressfält när du är inloggad på föreningens HelloAsso-konto. Det är den första delen av kontots URL-sökväg. I URL:en `https://admin.helloasso.com/{organizationSlug}/accueil` är det till exempel *{organizationSlug}*.
+**Ditt clientId**: du hittar det i fältet *"Mon clientID"* i avsnittet ”Intégrations et API” på föreningens HelloAsso-konto.
+**Ditt clientSecret**: du hittar det i fältet *"Mon clientSecret"* i avsnittet ”Intégrations et API” på föreningens HelloAsso-konto.
+![Avsnittet ”Intégrations et API” på HelloAsso-kontot]{1}
+**Godta SEPA-överföringar**: som standard erbjuds bara kreditkortsbetalningar i HelloAssos formulär. Aktivera alternativet om du också vill erbjuda SEPA-överföringar.
+**Bidragstyper**: i tabellen kan du inaktivera de [bidragstyper som konfigurerats i Galette]{1} och som du inte vill erbjuda som betalningsorsak i formuläret.
+*Bidragstyper med beloppet noll eller utan angivet belopp erbjuds inte som betalningsorsak i formuläret, även om de inte är markerade som inaktiva i tabellen.*
+**Obs** — En beskrivning som visas under varje betalningsorsak kan anges i [Galettes konfiguration av bidragstyper]{1}.
+**Obs** — Du kan bestämma vilka som får använda betalningsformuläret i Galettes inställningar. Välj önskat alternativ i [inställningarna för offentliga sidors synlighet]{1}.
+Anslutningsstatus
+Skärmen visar om insticksmodulen är korrekt konfigurerad och ansluten till HelloAsso.
+![HelloAssos anslutningsstatus]{1}
