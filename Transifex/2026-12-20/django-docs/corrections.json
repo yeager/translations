@@ -89880,5 +89880,109 @@
       "other": "I enlighet med `RSS best practices`_ kommer RSS-flöden nu att innehålla ett ``atom:link``-element. Du kan behöva uppdatera dina tester för att ta hänsyn till detta."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5de7b7a6600de85533365dce41b7182f",
+    "source": {
+      "other": "The function-based :setting:`TEST_RUNNER` previously used to execute the GeoDjango test suite, ``django.contrib.gis.tests.run_gis_tests``, was finally deprecated in favor of a class-based test runner, ``django.contrib.gis.tests.GeoDjangoTestSuiteRunner``, added in this release."
+    },
+    "target": {
+      "other": "Den funktionsbaserade :setting:`TEST_RUNNER` som tidigare användes för GeoDjangos testsvit, ``django.contrib.gis.tests.run_gis_tests``, har slutligen fasats ut till förmån för den klassbaserade testköraren ``django.contrib.gis.tests.GeoDjangoTestSuiteRunner``, som lades till i denna version."
+    },
+    "previous_target": {
+      "other": "Den funktionsbaserade :setting:`TEST_RUNNER` som tidigare användes för att köra GeoDjango-testsviten, ``django.contrib.gis.tests.run_gis_tests``, har slutligen utgått till förmån för en klassbaserad testlöpare, ``django.contrib.gis.tests.GeoDjangoTestSuiteRunner``, som lades till i den här utgåvan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9c5f19239edff646f6a8c2b28c0f6cd9",
+    "source": {
+      "other": "This is the fifth \"bugfix\" release in the Django 1.2 series, improving the stability and performance of the Django 1.2 codebase."
+    },
+    "target": {
+      "other": "Detta är den femte felrättningsversionen i Django 1.2-serien och förbättrar stabiliteten och prestandan i kodbasen för Django 1.2."
+    },
+    "previous_target": {
+      "other": "Detta är den femte \"bugfix\"-releasen i Django 1.2-serien, som förbättrar stabiliteten och prestandan i Django 1.2-kodbasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da3700f6f6c5f3f926b35f9a0b1cb18e",
+    "source": {
+      "other": "In earlier Django versions, when a model instance containing a :class:`~django.db.models.FileField` was deleted, :class:`~django.db.models.FileField` took it upon itself to also delete the file from the backend storage. This opened the door to several potentially serious data-loss scenarios, including rolled-back transactions and fields on different models referencing the same file. In Django 1.2.5, :class:`~django.db.models.FileField` will never delete files from the backend storage. If you need cleanup of orphaned files, you'll need to handle it yourself (for instance, with a custom management command that can be run manually or scheduled to run periodically via e.g. cron)."
+    },
+    "target": {
+      "other": "I tidigare Django-versioner tog :class:`~django.db.models.FileField` på sig att även radera filen från lagringsmodulen när en modellinstans som innehöll ett sådant fält raderades. Det kunde leda till allvarlig dataförlust, bland annat vid återställda transaktioner och när fält i olika modeller refererade till samma fil. I Django 1.2.5 raderar :class:`~django.db.models.FileField` aldrig filer från lagringsmodulen. Om du behöver rensa bort övergivna filer måste du hantera det själv, till exempel med ett eget hanteringskommando som körs manuellt eller schemaläggs regelbundet med exempelvis cron."
+    },
+    "previous_target": {
+      "other": "I tidigare Django-versioner, när en modellinstans som innehåller en :class:`~django.db.models.FileField` raderades, tog :class:`~django.db.models.FileField` på sig att också radera filen från backend-lagringen. Detta öppnade dörren för flera potentiellt allvarliga dataförlustscenarier, inklusive rullade transaktioner och fält på olika modeller som refererar till samma fil. I Django 1.2.5 kommer :class:`~django.db.models.FileField` aldrig att radera filer från backend-lagret. Om du behöver rensa bort föräldralösa filer måste du hantera det själv (t.ex. med ett anpassat hanteringskommando som kan köras manuellt eller schemaläggas för att köras regelbundet via t.ex. cron)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd0ae24649fe1e31e2b335f548b414b1",
+    "source": {
+      "other": "Django provides a custom SQL hooks as a way to inject hand-crafted SQL into the database synchronization process. One of the possible uses for this custom SQL is to insert data into your database. If your custom SQL contains ``INSERT`` statements, those insertions will be performed every time your database is synchronized. This includes the synchronization of any test databases that are created when you run a test suite."
+    },
+    "target": {
+      "other": "Django erbjuder krokar för egen SQL som gör det möjligt att lägga in handskriven SQL i databassynkroniseringen. Ett användningsområde är att infoga data i databasen. Om din SQL innehåller ``INSERT``-satser körs dessa varje gång databasen synkroniseras. Det gäller även synkroniseringen av testdatabaser som skapas när du kör en testsvit."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller en anpassad SQL-hook som ett sätt att injicera egenhändigt utformad SQL i databassynkroniseringsprocessen. En av de möjliga användningarna för denna anpassade SQL är att infoga data i din databas. Om din anpassade SQL innehåller ``INSERT``-satser kommer dessa infogningar att utföras varje gång din databas synkroniseras. Detta inkluderar synkronisering av alla testdatabaser som skapas när du kör en testsvit."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f7cb8031e871c13982890d22011c4e03",
+    "source": {
+      "other": "Unfortunately, there was no way to rectify this problem without introducing a backwards incompatibility. Rather than leave SQL-inserted initial data in an uncertain state, Django now enforces the policy that data inserted by custom SQL will *not* be visible during testing."
+    },
+    "target": {
+      "other": "Tyvärr gick problemet inte att rätta utan att bryta bakåtkompatibiliteten. För att undvika ett osäkert tillstånd för initialdata som infogats med SQL ser Django nu till att data som infogats med egen SQL *inte* är synliga under testning."
+    },
+    "previous_target": {
+      "other": "Tyvärr fanns det inget sätt att åtgärda detta problem utan att införa en bakåtkompatibilitet. I stället för att lämna SQL-införda initialdata i ett osäkert tillstånd, tillämpar Django nu policyn att data som infogats av anpassad SQL *inte* kommer att vara synliga under testning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f12c14403ebb5b2c2eda7a351e0e97ec",
+    "source": {
+      "other": "ModelAdmin.lookup_allowed signature changed"
+    },
+    "target": {
+      "other": "Signaturen för ModelAdmin.lookup_allowed har ändrats"
+    },
+    "previous_target": {
+      "other": "ModelAdmin.lookup_allowed signatur ändrad"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:20f52cea5af275548bc909c2b1d0f0a0",
+    "source": {
+      "other": "This is the sixth bugfix/security release in the Django 1.2 series, fixing several security issues present in Django 1.2.5. Django 1.2.6 is a recommended upgrade for all users of any Django release in the 1.2.X series."
+    },
+    "target": {
+      "other": "Detta är den sjätte fel- och säkerhetsrättningsversionen i Django 1.2-serien. Den rättar flera säkerhetsproblem i Django 1.2.5. Django 1.2.6 är en rekommenderad uppgradering för alla som använder en version i serien 1.2.X."
+    },
+    "previous_target": {
+      "other": "Detta är den sjätte felrättnings-/säkerhetsversionen i Django 1.2-serien och åtgärdar flera säkerhetsproblem som finns i Django 1.2.5. Django 1.2.6 är en rekommenderad uppgradering för alla användare av valfri Django-version i 1.2.X-serien."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8f9f6559086a1caa977124025b05f53d",
+    "source": {
+      "other": "For a full list of issues addressed in this release, see the `security advisory`_."
+    },
+    "target": {
+      "other": "En fullständig lista över problemen som rättas i denna version finns i `security advisory`_."
+    },
+    "previous_target": {
+      "other": "För en fullständig lista över problem som hanteras i den här versionen, se \"säkerhetsrådgivningen\"."
+    },
+    "readback_verified": true
   }
 ]
