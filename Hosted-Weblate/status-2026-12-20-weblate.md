@@ -862,3 +862,7 @@ Planify 4.21.3, 8 december 2026. Huvudfilens 773 ändringar och ordlistans åter
 ## tiled
 
 Tiled 1.12.2, 27 maj 2026. 278 ändringar verifierade via API. Qt TS-filen är XML-validerad.
+
+## openrefine
+
+OpenRefine 3.10.1, 4 mars 2026. Funktionsbeskrivningarnas 112 svenska förslag verifierade. Direktändring nekades med 403. Tidigare förslag i övriga komponenter lämnades orörda.
