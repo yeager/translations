@@ -84342,5 +84342,213 @@
       "other": "``CommaSeparatedIntegerField`` är föråldrad till förmån för :class:`~django.db.models.CharField` med :func:`~django.core.validators.validate_comma_separated_integer_list` validator::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ec310d754acb600540405a220b5b3729",
+    "source": {
+      "other": "In older versions, :attr:`~django.db.models.Options.default_related_name` couldn't be used as a query lookup. This is fixed and support for the old lookup name is deprecated. For example, since ``default_related_name`` is set in model ``Bar``, instead of using the model name ``bar`` as the lookup:"
+    },
+    "target": {
+      "other": "I äldre versioner kunde :attr:`~django.db.models.Options.default_related_name` inte användas som uppslagning i frågor. Detta har rättats och stödet för det gamla uppslagsnamnet fasas ut. Eftersom ``default_related_name`` anges i modellen ``Bar`` ska du till exempel använda följande i stället för modellnamnet ``bar``:"
+    },
+    "previous_target": {
+      "other": "I äldre versioner kunde :attr:`~django.db.models.Options.default_related_name` inte användas som en frågeuppslagning. Detta är åtgärdat och stöd för det gamla uppslagsnamnet är avskrivet. Till exempel, eftersom ``default_related_name`` är inställt i modellen ``Bar``, istället för att använda modellnamnet ``bar`` som uppslagsord:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8ee6cce3f1afd5e6323bcc5b928c0024",
+    "source": {
+      "other": "use the default_related_name ``bars``:"
+    },
+    "target": {
+      "other": "använd standardnamnet ``bars``:"
+    },
+    "previous_target": {
+      "other": "använd det förvalda_relaterade_namnet ``bars``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d82212a886885cb5e06b8d770ca7a54e",
+    "source": {
+      "other": "``__search`` query lookup"
+    },
+    "target": {
+      "other": "Uppslagningen ``__search``"
+    },
+    "previous_target": {
+      "other": "``__search`` fråga uppslagning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fe5119b6d877f055b2c51972dab22b5d",
+    "source": {
+      "other": "The ``search`` lookup, which supports MySQL only and is extremely limited in features, is deprecated. Replace it with a custom lookup::"
+    },
+    "target": {
+      "other": "Uppslagningen ``search``, som bara stöder MySQL och har mycket begränsad funktionalitet, fasas ut. Ersätt den med en egen uppslagning::"
+    },
+    "previous_target": {
+      "other": "Lookupen ``search``, som endast stöder MySQL och har extremt begränsade funktioner, är utdaterad. Ersätt den med en anpassad uppslagning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2f54231d47de4cfc51fbffbeb617ef4d",
+    "source": {
+      "other": "Using ``User.is_authenticated()`` and ``User.is_anonymous()`` as methods"
+    },
+    "target": {
+      "other": "Användning av ``User.is_authenticated()`` och ``User.is_anonymous()`` som metoder"
+    },
+    "previous_target": {
+      "other": "Använda ``User.is_authenticated()`` och ``User.is_anonymous()`` som metoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:72af8bfb21baf3582d142192555657aa",
+    "source": {
+      "other": "The ``is_authenticated()`` and ``is_anonymous()`` methods of :class:`~django.contrib.auth.models.AbstractBaseUser` and :class:`~django.contrib.auth.models.AnonymousUser` classes are now properties. They will still work as methods until Django 2.0, but all usage in Django now uses attribute access."
+    },
+    "target": {
+      "other": "Metoderna ``is_authenticated()`` och ``is_anonymous()`` i klasserna :class:`~django.contrib.auth.models.AbstractBaseUser` och :class:`~django.contrib.auth.models.AnonymousUser` är nu egenskaper. De fungerar fortfarande som metoder fram till Django 2.0, men Django använder dem nu enbart som attribut."
+    },
+    "previous_target": {
+      "other": "Metoderna ``is_authenticated()`` och ``is_anonymous()`` i klasserna :class:`~django.contrib.auth.models.AbstractBaseUser` och :class:`~django.contrib.auth.models.AnonymousUser` är nu egenskaper. De kommer fortfarande att fungera som metoder fram till Django 2.0, men all användning i Django använder nu attributåtkomst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19e354c4f0a3e4f80b68248e1d614b98",
+    "source": {
+      "other": "Django uses a ``CallableBool`` object to allow these attributes to work as both a property and a method. Thus, until the deprecation period ends, you cannot compare these properties using the ``is`` operator. That is, the following won't work::"
+    },
+    "target": {
+      "other": "Django använder ett ``CallableBool``-objekt för att låta dessa attribut fungera som både egenskaper och metoder. Fram till slutet av utfasningsperioden kan du därför inte jämföra egenskaperna med operatorn ``is``. Följande fungerar alltså inte::"
+    },
+    "previous_target": {
+      "other": "Django använder ett ``CallableBool``-objekt för att låta dessa attribut fungera som både en egenskap och en metod. Således kan du inte jämföra dessa egenskaper med hjälp av operatören ``is`` förrän deprecation-perioden slutar. Det vill säga att följande inte fungerar::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1abc27c019644af1c84bae383d3b93bd",
+    "source": {
+      "other": "Custom manager classes available through ``prefetch_related`` must define a ``_apply_rel_filters()`` method"
+    },
+    "target": {
+      "other": "Egna hanterarklasser som är tillgängliga via ``prefetch_related`` måste definiera metoden ``_apply_rel_filters()``"
+    },
+    "previous_target": {
+      "other": "Anpassade managerklasser som är tillgängliga via ``prefetch_related`` måste definiera en ``_apply_rel_filters()``-metod"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bdb8fa9ff3a39b5f2f107afc69eb5800",
+    "source": {
+      "other": "If you defined a custom manager class available through :meth:`~django.db.models.query.QuerySet.prefetch_related` you must make sure it defines a ``_apply_rel_filters()`` method."
+    },
+    "target": {
+      "other": "Om du har definierat en egen hanterarklass som är tillgänglig via :meth:`~django.db.models.query.QuerySet.prefetch_related` måste du se till att den definierar metoden ``_apply_rel_filters()``."
+    },
+    "previous_target": {
+      "other": "Om du har definierat en anpassad managerklass som är tillgänglig via :meth:`~django.db.models.query.QuerySet.prefetch_related` måste du se till att den definierar en metod ``_apply_rel_filters()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5454eea98f0cfd1059b0fe49f6800548",
+    "source": {
+      "other": "This method must accept a :class:`~django.db.models.query.QuerySet` instance as its single argument and return a filtered version of the queryset for the model instance the manager is bound to."
+    },
+    "target": {
+      "other": "Metoden måste ta emot en :class:`~django.db.models.query.QuerySet`-instans som enda argument och returnera en filtrerad version av queryset-objektet för den modellinstans som hanteraren är knuten till."
+    },
+    "previous_target": {
+      "other": "Denna metod måste acceptera en :class:`~django.db.models.query.QuerySet`-instans som sitt enda argument och returnera en filtrerad version av queryset för den modellinstans som chefen är bunden till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b7ed631d602ec8847233b54a9d782a44",
+    "source": {
+      "other": "The ``mark_for_escaping()`` function and the classes it uses: ``EscapeData``, ``EscapeBytes``, ``EscapeText``, ``EscapeString``, and ``EscapeUnicode`` are deprecated."
+    },
+    "target": {
+      "other": "Funktionen ``mark_for_escaping()`` och klasserna den använder, ``EscapeData``, ``EscapeBytes``, ``EscapeText``, ``EscapeString`` och ``EscapeUnicode``, fasas ut."
+    },
+    "previous_target": {
+      "other": "Funktionen ``mark_for_escaping()`` och de klasser den använder: ``EscapeData``, ``EscapeBytes``, ``EscapeText``, ``EscapeString`` och ``EscapeUnicode`` är föråldrade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e561dc010a837718727896cf2d91ecc2",
+    "source": {
+      "other": "As a result, the \"lazy\" behavior of the ``escape`` filter (where it would always be applied as the last filter no matter where in the filter chain it appeared) is deprecated. The filter will change to immediately apply :func:`~django.utils.html.conditional_escape` in Django 2.0."
+    },
+    "target": {
+      "other": "Därmed fasas det ”lata” beteendet hos filtret ``escape`` ut. Filtret tillämpades alltid sist, oavsett var i filterkedjan det stod. I Django 2.0 kommer filtret i stället att omedelbart tillämpa :func:`~django.utils.html.conditional_escape`."
+    },
+    "previous_target": {
+      "other": "Som ett resultat är det \"lata\" beteendet hos ``escape``-filtret (där det alltid skulle tillämpas som det sista filtret oavsett var i filterkedjan det dök upp) föråldrat. Filtret kommer att ändras till att omedelbart tillämpa :func:`~django.utils.html.conditional_escape` i Django 2.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2bde8de96e670a29d5af67216b4b1a0a",
+    "source": {
+      "other": "``Manager.use_for_related_fields`` is deprecated in favor of setting :attr:`Meta.base_manager_name <django.db.models.Options.base_manager_name>` on the model."
+    },
+    "target": {
+      "other": "``Manager.use_for_related_fields`` fasas ut till förmån för att ange :attr:`Meta.base_manager_name <django.db.models.Options.base_manager_name>` i modellen."
+    },
+    "previous_target": {
+      "other": "``Manager.use_for_related_fields`` är föråldrad till förmån för att ställa in :attr:`Meta.base_manager_name <django.db.models.Options.base_manager_name>` på modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:99fdbc391036dd484c82d914e467c75c",
+    "source": {
+      "other": "Model ``Manager`` inheritance will follow MRO inheritance rules in Django 2.0, changing the current behavior where managers defined on non-abstract base classes aren't inherited by child classes. A deprecating warning with instructions on how to adapt your code is raised if you have any affected managers. You'll either redeclare a manager from an abstract model on the child class to override the manager from the concrete model, or you'll set the model's ``Meta.manager_inheritance_from_future=True`` option to opt-in to the new inheritance behavior."
+    },
+    "target": {
+      "other": "I Django 2.0 kommer arv av modellens ``Manager`` att följa MRO-reglerna. I dag ärvs inte hanterare som definieras i icke-abstrakta basklasser av underklasser. Om du har berörda hanterare visas en utfasningsvarning med anvisningar för hur du anpassar koden. Du kan antingen deklarera en hanterare från en abstrakt modell på underklassen för att åsidosätta hanteraren från den konkreta modellen eller ange ``Meta.manager_inheritance_from_future=True`` i modellen för att välja det nya arvsbeteendet."
+    },
+    "previous_target": {
+      "other": "Modellens ``Manager``-arv kommer att följa MRO-arvsreglerna i Django 2.0, vilket ändrar det nuvarande beteendet där managers som definieras på icke-abstrakta basklasser inte ärvs av underordnade klasser. En deprecating-varning med instruktioner om hur du anpassar din kod kommer att visas om du har några påverkade managers. Du kommer antingen att omdefiniera en chef från en abstrakt modell på barnklassen för att åsidosätta chefen från den konkreta modellen, eller så ställer du in modellens ``Meta.manager_inheritance_from_future=True``-alternativ för att välja in det nya arvbeteendet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7aff8d1187a3cf6c0354c73819ebe994",
+    "source": {
+      "other": "During the deprecation period, ``use_for_related_fields`` will be honored and raise a warning, even if a ``base_manager_name`` is set. This allows third-party code to preserve legacy behavior while transitioning to the new API. The warning can be silenced by setting ``silence_use_for_related_fields_deprecation=True`` on the manager."
+    },
+    "target": {
+      "other": "Under utfasningsperioden respekteras ``use_for_related_fields`` och en varning utfärdas, även om ``base_manager_name`` är angivet. Tredjepartskod kan då behålla det äldre beteendet under övergången till det nya API:et. Varningen kan tystas genom att ange ``silence_use_for_related_fields_deprecation=True`` på hanteraren."
+    },
+    "previous_target": {
+      "other": "Under utfasningsperioden kommer ``use_for_related_fields`` att respekteras och ge upphov till en varning, även om ett ``base_manager_name`` är angivet. Detta gör att tredjepartskod kan bevara äldre beteende samtidigt som den övergår till det nya API:et. Varningen kan tystas genom att ställa in ``silence_use_for_related_fields_deprecation=True`` på hanteraren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cffb2b9b2474ed0a08cdc679ff19a27d",
+    "source": {
+      "other": "The ``makemigrations --exit`` option is deprecated in favor of the :option:`makemigrations --check` option."
+    },
+    "target": {
+      "other": "Alternativet ``makemigrations --exit`` fasas ut till förmån för :option:`makemigrations --check`."
+    },
+    "previous_target": {
+      "other": "Alternativet ``makemigrations --exit`` är utdaterat till förmån för alternativet :option:`makemigrations --check`."
+    },
+    "readback_verified": true
   }
 ]
