@@ -12972,5 +12972,421 @@
     "new": [
       "Koden fungerar ungefär som `synth :sound_in` med några viktiga skillnader. Den körs för evigt tills du uttryckligen stoppar den, och du kan dynamiskt *flytta* den till nya effektkontexter."
     ]
+  },
+  {
+    "id": 7055363,
+    "context": "7055363",
+    "source": [
+      "Working with FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Arbeta med effekter"
+    ]
+  },
+  {
+    "id": 7055364,
+    "context": "7055364",
+    "source": [
+      "On initial triggering `live_audio` works exactly as you might expect it to work with FX. For example, to start a live audio stream with added reverb simply use a `:reverb` FX block:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du startar `live_audio` fungerar den med effekter precis som du kan vänta dig. För att starta en levande ljudström med efterklang använder du helt enkelt ett effektblock med `:reverb`:"
+    ]
+  },
+  {
+    "id": 7055365,
+    "context": "7055365",
+    "source": [
+      "with_fx :reverb do\n  live_audio :foo\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do\n  live_audio :foo\nend"
+    ]
+  },
+  {
+    "id": 7055366,
+    "context": "7055366",
+    "source": [
+      "However, given that `live_audio` runs forever (at least until you stop it) it would be pretty limiting if, like typical synths, the live audio was bound within the `:reverb` FX for its entire existence. Luckily this is not the case and it was designed to be easy to move between different FX. Let's try it. Run the code above to hear live audio coming directly from the first input of your sound card. Note, if you're using a laptop, this will typically be out of your built-in microphone, so it's recommended to use headphones to stop feedback."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Men eftersom `live_audio` körs för evigt, åtminstone tills du stoppar den, skulle det vara begränsande om ljudströmmen var bunden till effekten `:reverb` hela tiden, som vanliga syntar. Som tur är är det inte så. Det är enkelt att flytta strömmen mellan olika effekter. Kör koden ovan för att höra ljudet direkt från ljudkortets första ingång. På en bärbar dator är det vanligtvis den inbyggda mikrofonen, så använd gärna hörlurar för att undvika rundgång."
+    ]
+  },
+  {
+    "id": 7055367,
+    "context": "7055367",
+    "source": [
+      "Now, whilst you're still hearing the audio live from the sound card with reverb, change the code to the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Medan du fortfarande hör ljudet från ljudkortet med efterklang ändrar du koden till följande:"
+    ]
+  },
+  {
+    "id": 7055368,
+    "context": "7055368",
+    "source": [
+      "with_fx :echo do\n  live_audio :foo\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :echo do\n  live_audio :foo\nend"
+    ]
+  },
+  {
+    "id": 7055369,
+    "context": "7055369",
+    "source": [
+      "Now, hit Run, and you'll immediately hear the audio played through the echo FX and no longer through reverb. If you wanted them both, just edit the code again and hit Run:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck nu på Kör så hör du genast ljudet genom ekoeffekten och inte längre genom efterklangen. Vill du ha båda ändrar du bara koden igen och trycker på Kör:"
+    ]
+  },
+  {
+    "id": 7055370,
+    "context": "7055370",
+    "source": [
+      "with_fx :reverb do\n  with_fx :echo do\n    live_audio :foo\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do\n  with_fx :echo do\n    live_audio :foo\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055371,
+    "context": "7055371",
+    "source": [
+      "It's important to point out that you can call `live_audio :foo` from any thread or live loop and it will move the live audio synth to *that* thread's current FX context. You could therefore easily have multiple live loops calling `live_audio :foo` at different times resulting in the FX context being automatically swapped around for some interesting results."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är viktigt att veta att du kan anropa `live_audio :foo` från vilken tråd eller liveloop som helst. Då flyttas ljudsynten till *den* trådens aktuella effektkontext. Du kan alltså ha flera liveloopar som anropar `live_audio :foo` vid olika tidpunkter. Då byts effektkontexten automatiskt, med intressanta resultat."
+    ]
+  },
+  {
+    "id": 7055372,
+    "context": "7055372",
+    "source": [
+      "Stopping live audio"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Stoppa live-ljud"
+    ]
+  },
+  {
+    "id": 7055373,
+    "context": "7055373",
+    "source": [
+      "Unlike standard synths, as `live_audio` has no envelope, it will continue running forever (even if you delete the code, just like a function is still defined in memory if you delete the code in the editor). To stop it, you need to use the `:stop` arg:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till skillnad från vanliga syntar har `live_audio` ingen amplitudkurva och fortsätter därför för evigt. Det gäller även om du tar bort koden, precis som en funktion finns kvar i minnet om du tar bort den ur redigeraren. För att stoppa ljudet använder du argumentet `:stop`:"
+    ]
+  },
+  {
+    "id": 7055374,
+    "context": "7055374",
+    "source": [
+      "live_audio :foo, :stop"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_audio :foo, :stop"
+    ]
+  },
+  {
+    "id": 7055375,
+    "context": "7055375",
+    "source": [
+      "It can easily be restarted by calling it without the `:stop` arg again:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan enkelt starta om det genom att anropa funktionen igen utan argumentet `:stop`:"
+    ]
+  },
+  {
+    "id": 7055376,
+    "context": "7055376",
+    "source": [
+      "Additionally all running live audio synths are stopped when you hit the global Stop button (as with all other running synths and FX)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du trycker på den globala stoppknappen stoppas också alla syntar för live-ljud som körs, precis som alla andra syntar och effekter."
+    ]
+  },
+  {
+    "id": 7055377,
+    "context": "7055377",
+    "source": [
+      "Stereo input"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Stereoingång"
+    ]
+  },
+  {
+    "id": 7055378,
+    "context": "7055378",
+    "source": [
+      "With respect to audio channels, by default `live_audio` acts similarly to the `:sound_in` synth in that it takes a single mono input stream of audio and converts it to a stereo stream using the specified panning. However, just like `:sound_in_stereo` it's also possible to tell `live_audio` to read two consecutive audio inputs and treat them as the left and right channels directly. This is achieved via the `:stereo` opt. For example, to treat input 2 as the left signal and input 3 as the right signal, you need to configure the `input:` opt to 2 and enable stereo mode as follows:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När det gäller ljudkanaler fungerar `live_audio` som standard ungefär som synten `:sound_in`. Den tar emot en enda monoström och omvandlar den till en stereoström med den angivna panoreringen. Men precis som med `:sound_in_stereo` kan du låta `live_audio` läsa två ljudingångar i följd och använda dem direkt som vänster och höger kanal. Det gör du med tillvalet `:stereo`. För att använda ingång 2 som vänster signal och ingång 3 som höger signal anger du tillvalet `input:` till 2 och aktiverar stereoläget så här:"
+    ]
+  },
+  {
+    "id": 7055379,
+    "context": "7055379",
+    "source": [
+      "live_audio :foo, stereo: true, input: 2"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_audio :foo, stereo: true, input: 2"
+    ]
+  },
+  {
+    "id": 7055380,
+    "context": "7055380",
+    "source": [
+      "Note that once you have started a live audio stream in stereo mode, you cannot change it to mono without stopping and starting. Similarly, if you start it in the default mono mode, you can't switch to stereo without starting and stopping the stream."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Observera att du måste stoppa och starta om en ljudström som körs i stereoläge för att ändra den till mono. På samma sätt måste du starta om en ström som startats i standardläget mono för att byta till stereo."
+    ]
+  },
+  {
+    "id": 7055381,
+    "context": "7055381",
+    "source": [
+      "13.3 Sound Out"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "13.3 Ljudutgång"
+    ]
+  },
+  {
+    "id": 7055382,
+    "context": "7055382",
+    "source": [
+      "Sound Out"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ljudutgång"
+    ]
+  },
+  {
+    "id": 7055383,
+    "context": "7055383",
+    "source": [
+      "So far in this section we've looked at how to get multiple streams of audio into Sonic Pi - either through the use of the `:sound_in` synth or via the powerful `live_audio` system. In addition to working with multiple streams of input audio, Sonic Pi can also output multiple streams of audio. This is achieved via the `:sound_out` FX."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hittills har vi sett hur vi kan föra in flera ljudströmmar i Sonic Pi, antingen med synten `:sound_in` eller med det kraftfulla systemet `live_audio`. Sonic Pi kan också skicka ut flera ljudströmmar. Det görs med effekten `:sound_out`."
+    ]
+  },
+  {
+    "id": 7055384,
+    "context": "7055384",
+    "source": [
+      "Output contexts"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Utgångskontexter"
+    ]
+  },
+  {
+    "id": 7055385,
+    "context": "7055385",
+    "source": [
+      "Let's quickly recap on how Sonic Pi's synths and FX output their audio to their current FX context. For example, consider the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi sammanfattar snabbt hur Sonic Pis syntar och effekter skickar sitt ljud till den aktuella effektkontexten. Titta på följande:"
+    ]
+  },
+  {
+    "id": 7055386,
+    "context": "7055386",
+    "source": [
+      "with_fx :reverb do    # C\n  with_fx :echo do    # B\n    sample :bd_haus   # A\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do    # C\n  with_fx :echo do    # B\n    sample :bd_haus   # A\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055387,
+    "context": "7055387",
+    "source": [
+      "The simplest way to understand what's happening with the audio stream is to start at the innermost audio context and work our way out. In this case, the innermost context is labelled `A` and is the `:bd_haus` sample being triggered. The audio for this goes directly into its context which is `B` - the `:echo` FX. This then adds echo to the incoming audio and outputs it to its context which is `C` - the `:reverb` FX. This then adds reverb to the incoming audio and outputs to its context which is the top level - the left and right speakers (outputs 1 and 2 in your audio card). The audio flows outwards with a stereo signal all the way through."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Enklast förstår vi ljudströmmen genom att börja i den innersta ljudkontexten och arbeta oss utåt. Här heter den innersta kontexten `A` och är samplingen `:bd_haus` som startas. Ljudet går direkt till dess kontext `B`, effekten `:echo`. Den lägger till eko och skickar ljudet vidare till sin kontext `C`, effekten `:reverb`. Den lägger till efterklang och skickar ljudet till den yttersta nivån, vänster och höger högtalare (utgång 1 och 2 på ljudkortet). Ljudet går hela vägen ut som en stereosignal."
+    ]
+  },
+  {
+    "id": 7055388,
+    "context": "7055388",
+    "source": [
+      "Sound Out FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Effekten Sound Out"
+    ]
+  },
+  {
+    "id": 7055389,
+    "context": "7055389",
+    "source": [
+      "The above behaviour is true for all synths (including `live_audio`) and the majority of FX with the exception of `:sound_out`. The `:sound_out` FX does two things. Firstly it outputs its audio to its external context as described above. Secondly it *also* outputs its audio directly to an output on your sound card. Let's take a look:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här gäller alla syntar, inklusive `live_audio`, och de flesta effekter, med undantag för `:sound_out`. Effekten `:sound_out` gör två saker. Den skickar ljudet till sin yttre kontext som ovan. Den skickar *också* ljudet direkt till en utgång på ljudkortet. Vi tittar:"
+    ]
+  },
+  {
+    "id": 7055390,
+    "context": "7055390",
+    "source": [
+      "with_fx :reverb do      # C\n  with_fx :sound_out, output: 3 do # B\n    sample :bd_haus     # A\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do      # C\n  with_fx :sound_out, output: 3 do # B\n    sample :bd_haus     # A\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055391,
+    "context": "7055391",
+    "source": [
+      "In this example, our `:bd_haus` sample outputs its audio to its external context which is the `:sound_out` FX. This in turn outputs its audio to its external context the `:reverb` FX (as expected). However, it *also* outputs a mono mix to the 3rd output of the system's soundcard. The audio generated within `:sound_out` therefore has two destinations - the `:reverb` FX and audio card output 3."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I exemplet skickar samplingen `:bd_haus` sitt ljud till den yttre kontexten, effekten `:sound_out`. Den skickar i sin tur ljudet till sin yttre kontext, effekten `:reverb`, som väntat. Men den skickar *också* en monomix till den tredje utgången på datorns ljudkort. Ljudet som skapas inom `:sound_out` har alltså två mål, effekten `:reverb` och ljudkortets utgång 3."
+    ]
+  },
+  {
+    "id": 7055392,
+    "context": "7055392",
+    "source": [
+      "Mono and Stereo out"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Mono- och stereoutgång"
+    ]
+  },
+  {
+    "id": 7055393,
+    "context": "7055393",
+    "source": [
+      "As we've seen, by default, the `:sound_out` FX outputs a mono mix of the stereo input to a specific channel in addition to passing the stereo feed to the outer context (as expected). If outputting a mono mix isn't precisely what you want to do, there are a number of alternative options. Firstly, by using the `mode:` opt you can choose to output just the left or just the right input signal to the audio card. Or you can use the `:sound_out_stereo` FX to output to two consecutive sound card outputs. See the function documentation for more information and examples."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som vi såg skickar effekten `:sound_out` som standard en monomix av stereoingången till en viss kanal och för samtidigt stereoströmmen vidare till den yttre kontexten. Om du vill ha något annat än en monomix finns flera alternativ. Med tillvalet `mode:` kan du välja att bara skicka vänster eller höger ingångssignal till ljudkortet. Du kan också använda effekten `:sound_out_stereo` för att skicka ljudet till två på varandra följande utgångar på ljudkortet. Se funktionsdokumentationen för mer information och exempel."
+    ]
+  },
+  {
+    "id": 7055394,
+    "context": "7055394",
+    "source": [
+      "Direct Out"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Direktutgång"
+    ]
   }
 ]

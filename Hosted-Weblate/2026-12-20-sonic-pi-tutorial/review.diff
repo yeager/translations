@@ -4610,3 +4610,147 @@
 +++ 7055362 (sv)
 @@ -0,0 +1 @@
 +Koden fungerar ungefär som `synth :sound_in` med några viktiga skillnader. Den körs för evigt tills du uttryckligen stoppar den, och du kan dynamiskt *flytta* den till nya effektkontexter.
+--- 7055363
++++ 7055363 (sv)
+@@ -0,0 +1 @@
++Arbeta med effekter
+--- 7055364
++++ 7055364 (sv)
+@@ -0,0 +1 @@
++När du startar `live_audio` fungerar den med effekter precis som du kan vänta dig. För att starta en levande ljudström med efterklang använder du helt enkelt ett effektblock med `:reverb`:
+--- 7055365
++++ 7055365 (sv)
+@@ -0,0 +1,3 @@
++with_fx :reverb do
++  live_audio :foo
++end
+--- 7055366
++++ 7055366 (sv)
+@@ -0,0 +1 @@
++Men eftersom `live_audio` körs för evigt, åtminstone tills du stoppar den, skulle det vara begränsande om ljudströmmen var bunden till effekten `:reverb` hela tiden, som vanliga syntar. Som tur är är det inte så. Det är enkelt att flytta strömmen mellan olika effekter. Kör koden ovan för att höra ljudet direkt från ljudkortets första ingång. På en bärbar dator är det vanligtvis den inbyggda mikrofonen, så använd gärna hörlurar för att undvika rundgång.
+--- 7055367
++++ 7055367 (sv)
+@@ -0,0 +1 @@
++Medan du fortfarande hör ljudet från ljudkortet med efterklang ändrar du koden till följande:
+--- 7055368
++++ 7055368 (sv)
+@@ -0,0 +1,3 @@
++with_fx :echo do
++  live_audio :foo
++end
+--- 7055369
++++ 7055369 (sv)
+@@ -0,0 +1 @@
++Tryck nu på Kör så hör du genast ljudet genom ekoeffekten och inte längre genom efterklangen. Vill du ha båda ändrar du bara koden igen och trycker på Kör:
+--- 7055370
++++ 7055370 (sv)
+@@ -0,0 +1,5 @@
++with_fx :reverb do
++  with_fx :echo do
++    live_audio :foo
++  end
++end
+--- 7055371
++++ 7055371 (sv)
+@@ -0,0 +1 @@
++Det är viktigt att veta att du kan anropa `live_audio :foo` från vilken tråd eller liveloop som helst. Då flyttas ljudsynten till *den* trådens aktuella effektkontext. Du kan alltså ha flera liveloopar som anropar `live_audio :foo` vid olika tidpunkter. Då byts effektkontexten automatiskt, med intressanta resultat.
+--- 7055372
++++ 7055372 (sv)
+@@ -0,0 +1 @@
++Stoppa live-ljud
+--- 7055373
++++ 7055373 (sv)
+@@ -0,0 +1 @@
++Till skillnad från vanliga syntar har `live_audio` ingen amplitudkurva och fortsätter därför för evigt. Det gäller även om du tar bort koden, precis som en funktion finns kvar i minnet om du tar bort den ur redigeraren. För att stoppa ljudet använder du argumentet `:stop`:
+--- 7055374
++++ 7055374 (sv)
+@@ -0,0 +1 @@
++live_audio :foo, :stop
+--- 7055375
++++ 7055375 (sv)
+@@ -0,0 +1 @@
++Du kan enkelt starta om det genom att anropa funktionen igen utan argumentet `:stop`:
+--- 7055376
++++ 7055376 (sv)
+@@ -0,0 +1 @@
++När du trycker på den globala stoppknappen stoppas också alla syntar för live-ljud som körs, precis som alla andra syntar och effekter.
+--- 7055377
++++ 7055377 (sv)
+@@ -0,0 +1 @@
++Stereoingång
+--- 7055378
++++ 7055378 (sv)
+@@ -0,0 +1 @@
++När det gäller ljudkanaler fungerar `live_audio` som standard ungefär som synten `:sound_in`. Den tar emot en enda monoström och omvandlar den till en stereoström med den angivna panoreringen. Men precis som med `:sound_in_stereo` kan du låta `live_audio` läsa två ljudingångar i följd och använda dem direkt som vänster och höger kanal. Det gör du med tillvalet `:stereo`. För att använda ingång 2 som vänster signal och ingång 3 som höger signal anger du tillvalet `input:` till 2 och aktiverar stereoläget så här:
+--- 7055379
++++ 7055379 (sv)
+@@ -0,0 +1 @@
++live_audio :foo, stereo: true, input: 2
+--- 7055380
++++ 7055380 (sv)
+@@ -0,0 +1 @@
++Observera att du måste stoppa och starta om en ljudström som körs i stereoläge för att ändra den till mono. På samma sätt måste du starta om en ström som startats i standardläget mono för att byta till stereo.
+--- 7055381
++++ 7055381 (sv)
+@@ -0,0 +1 @@
++13.3 Ljudutgång
+--- 7055382
++++ 7055382 (sv)
+@@ -0,0 +1 @@
++Ljudutgång
+--- 7055383
++++ 7055383 (sv)
+@@ -0,0 +1 @@
++Hittills har vi sett hur vi kan föra in flera ljudströmmar i Sonic Pi, antingen med synten `:sound_in` eller med det kraftfulla systemet `live_audio`. Sonic Pi kan också skicka ut flera ljudströmmar. Det görs med effekten `:sound_out`.
+--- 7055384
++++ 7055384 (sv)
+@@ -0,0 +1 @@
++Utgångskontexter
+--- 7055385
++++ 7055385 (sv)
+@@ -0,0 +1 @@
++Vi sammanfattar snabbt hur Sonic Pis syntar och effekter skickar sitt ljud till den aktuella effektkontexten. Titta på följande:
+--- 7055386
++++ 7055386 (sv)
+@@ -0,0 +1,5 @@
++with_fx :reverb do    # C
++  with_fx :echo do    # B
++    sample :bd_haus   # A
++  end
++end
+--- 7055387
++++ 7055387 (sv)
+@@ -0,0 +1 @@
++Enklast förstår vi ljudströmmen genom att börja i den innersta ljudkontexten och arbeta oss utåt. Här heter den innersta kontexten `A` och är samplingen `:bd_haus` som startas. Ljudet går direkt till dess kontext `B`, effekten `:echo`. Den lägger till eko och skickar ljudet vidare till sin kontext `C`, effekten `:reverb`. Den lägger till efterklang och skickar ljudet till den yttersta nivån, vänster och höger högtalare (utgång 1 och 2 på ljudkortet). Ljudet går hela vägen ut som en stereosignal.
+--- 7055388
++++ 7055388 (sv)
+@@ -0,0 +1 @@
++Effekten Sound Out
+--- 7055389
++++ 7055389 (sv)
+@@ -0,0 +1 @@
++Det här gäller alla syntar, inklusive `live_audio`, och de flesta effekter, med undantag för `:sound_out`. Effekten `:sound_out` gör två saker. Den skickar ljudet till sin yttre kontext som ovan. Den skickar *också* ljudet direkt till en utgång på ljudkortet. Vi tittar:
+--- 7055390
++++ 7055390 (sv)
+@@ -0,0 +1,5 @@
++with_fx :reverb do      # C
++  with_fx :sound_out, output: 3 do # B
++    sample :bd_haus     # A
++  end
++end
+--- 7055391
++++ 7055391 (sv)
+@@ -0,0 +1 @@
++I exemplet skickar samplingen `:bd_haus` sitt ljud till den yttre kontexten, effekten `:sound_out`. Den skickar i sin tur ljudet till sin yttre kontext, effekten `:reverb`, som väntat. Men den skickar *också* en monomix till den tredje utgången på datorns ljudkort. Ljudet som skapas inom `:sound_out` har alltså två mål, effekten `:reverb` och ljudkortets utgång 3.
+--- 7055392
++++ 7055392 (sv)
+@@ -0,0 +1 @@
++Mono- och stereoutgång
+--- 7055393
++++ 7055393 (sv)
+@@ -0,0 +1 @@
++Som vi såg skickar effekten `:sound_out` som standard en monomix av stereoingången till en viss kanal och för samtidigt stereoströmmen vidare till den yttre kontexten. Om du vill ha något annat än en monomix finns flera alternativ. Med tillvalet `mode:` kan du välja att bara skicka vänster eller höger ingångssignal till ljudkortet. Du kan också använda effekten `:sound_out_stereo` för att skicka ljudet till två på varandra följande utgångar på ljudkortet. Se funktionsdokumentationen för mer information och exempel.
+--- 7055394
++++ 7055394 (sv)
+@@ -0,0 +1 @@
++Direktutgång
