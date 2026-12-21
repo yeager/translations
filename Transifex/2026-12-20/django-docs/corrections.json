@@ -11464,5 +11464,161 @@
       "other": "Django Packages ger en jämförelse av paket <https://djangopackages.org/grids/g/pdf/>`_ som hjälper till att generera PDF-filer från Django."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8d631bb866dc5bc3c031ae1276fc6522",
+    "source": {
+      "other": "If you have app and project templates directories that both contain overrides, the default Django template loader will try to load the template from the project-level directory first. In other words, :setting:`DIRS <TEMPLATES-DIRS>` is searched before :setting:`APP_DIRS <TEMPLATES-APP_DIRS>`."
+    },
+    "target": {
+      "other": "Om både appens och projektets mallkataloger innehåller ersättningsmallar försöker Djangos standardmalladdare först läsa in mallen från projektets katalog. :setting:`DIRS <TEMPLATES-DIRS>` genomsöks alltså före :setting:`APP_DIRS <TEMPLATES-APP_DIRS>`."
+    },
+    "previous_target": {
+      "other": "Om du har app- och projektmallskataloger som båda innehåller åsidosättningar, kommer Djangos standardmallsladdare att försöka ladda mallen från projektnivåkatalogen först. Med andra ord söks :setting:`DIRS <TEMPLATES-DIRS>` före :setting:`APP_DIRS <TEMPLATES-APP_DIRS>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2e4ca652dc4a6b41f189b7c103fbb4f3",
+    "source": {
+      "other": "Overriding from the project's templates directory"
+    },
+    "target": {
+      "other": "Åsidosätta från projektets mallkatalog"
+    },
+    "previous_target": {
+      "other": "Åsidosättande från projektets mallkatalog"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:64580082a9b1be858c8cdef75a9ef8c8",
+    "source": {
+      "other": "First, we'll explore overriding templates by creating replacement templates in your project's templates directory."
+    },
+    "target": {
+      "other": "Vi börjar med att åsidosätta mallar genom att skapa ersättningsmallar i projektets mallkatalog."
+    },
+    "previous_target": {
+      "other": "Först ska vi utforska hur du kan åsidosätta mallar genom att skapa ersättningsmallar i projektets mallkatalog."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6e3ec270c1e67807d666c80813644477",
+    "source": {
+      "other": "The :setting:`TEMPLATES` setting and ``BASE_DIR`` will already exist if you created your project using the default project template. The setting that needs to be modified is :setting:`DIRS<TEMPLATES-DIRS>`."
+    },
+    "target": {
+      "other": "Inställningen :setting:`TEMPLATES` och variabeln ``BASE_DIR`` finns redan om du skapade projektet med standardmallen. Inställningen som behöver ändras är :setting:`DIRS<TEMPLATES-DIRS>`."
+    },
+    "previous_target": {
+      "other": "Inställningen :setting:`TEMPLATES` och ``BASE_DIR`` finns redan om du skapade ditt projekt med hjälp av standardmallen för projektet. Den inställning som behöver ändras är :setting:`DIRS<TEMPLATES-DIRS>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fd27568896c33a139373ddcf739908c6",
+    "source": {
+      "other": "These settings assume you have a ``templates`` directory in the root of your project. To override the templates for the ``blog`` app, create a folder in the ``templates`` directory, and add the template files to that folder:"
+    },
+    "target": {
+      "other": "Inställningarna förutsätter att du har en katalog som heter ``templates`` i projektets rotkatalog. Skapa en mapp i ``templates`` och lägg mallfilerna för appen ``blog`` där:"
+    },
+    "previous_target": {
+      "other": "Dessa inställningar förutsätter att du har en ``templates``-katalog i roten av ditt projekt. Om du vill åsidosätta mallarna för appen ``blog`` skapar du en mapp i katalogen ``templates`` och lägger till mallfilerna i den mappen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fde0ffa95c720af5208f0dc65943810a",
+    "source": {
+      "other": "The template loader first looks for templates in the ``DIRS`` directory. When the views in the ``blog`` app ask for the ``blog/post.html`` and ``blog/list.html`` templates, the loader will return the files you just created."
+    },
+    "target": {
+      "other": "Malladdaren letar först efter mallar i katalogerna i ``DIRS``. När vyerna i appen ``blog`` begär mallarna ``blog/post.html`` och ``blog/list.html`` returnerar laddaren filerna som du just skapade."
+    },
+    "previous_target": {
+      "other": "Mallladdaren letar först efter mallar i katalogen ``DIRS``. När vyerna i appen ``blog`` frågar efter mallarna ``blog/post.html`` och ``blog/list.html`` kommer laddaren att returnera de filer som du just har skapat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d808359ca7cae7c26224765a98d4dccb",
+    "source": {
+      "other": "Since you're overriding templates located outside of one of your project's apps, it's more common to use the first method and put template overrides in a project's templates folder. If you prefer, however, it's also possible to put the overrides in an app's template directory."
+    },
+    "target": {
+      "other": "Eftersom du åsidosätter mallar utanför projektets appar är det vanligast att använda den första metoden och lägga ersättningsmallarna i projektets mallmapp. Du kan också lägga dem i en apps mallkatalog."
+    },
+    "previous_target": {
+      "other": "Eftersom du åsidosätter mallar som ligger utanför en av projektets appar är det vanligare att använda den första metoden och lägga mallöverskrivningarna i projektets mallmapp. Om du föredrar det är det dock också möjligt att lägga överskrivningarna i en apps mallkatalog."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:95cdfc10f1e7765b10176b1ab6cb44f2",
+    "source": {
+      "other": "First, make sure your template settings are checking inside app directories::"
+    },
+    "target": {
+      "other": "Kontrollera först att mallinställningarna gör att Django söker i apparna::"
+    },
+    "previous_target": {
+      "other": "Kontrollera först att dina mallinställningar kontrollerar inuti appkataloger::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0134fd24903623c3dbee8f0093dac166",
+    "source": {
+      "other": "If you want to put the template overrides in an app called ``myapp`` and the templates to override are named ``blog/list.html`` and ``blog/post.html``, then your directory structure will look like:"
+    },
+    "target": {
+      "other": "Om du vill lägga ersättningsmallarna i en app som heter ``myapp`` och mallarna som ska åsidosättas heter ``blog/list.html`` och ``blog/post.html``, ser katalogstrukturen ut så här:"
+    },
+    "previous_target": {
+      "other": "Om du vill lägga mallöverskrivningarna i en app som heter ``myapp`` och mallarna som ska överskrivas heter ``blog/list.html`` och ``blog/post.html``, kommer din katalogstruktur att se ut som följer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:738f3187c129b91a40deb104d28776ee",
+    "source": {
+      "other": "With your template loaders configured, you can extend a template using the :ttag:`{% extends %}<extends>` template tag whilst at the same time overriding it. This can allow you to make small customizations without needing to reimplement the entire template."
+    },
+    "target": {
+      "other": "När malladdarna har konfigurerats kan du utöka och samtidigt åsidosätta en mall med malltaggen :ttag:`{% extends %}<extends>`. Då kan du göra små anpassningar utan att implementera hela mallen på nytt."
+    },
+    "previous_target": {
+      "other": "Med dina mallladdare konfigurerade kan du utöka en mall med hjälp av :ttag:`{% extends %}<extends>` malltaggen samtidigt som du åsidosätter den. Detta kan göra att du kan göra små anpassningar utan att behöva implementera hela mallen på nytt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:15a589b59648b6344d5dd86a45eb09ff",
+    "source": {
+      "other": "Key points to note:"
+    },
+    "target": {
+      "other": "Viktigt att tänka på"
+    },
+    "previous_target": {
+      "other": "Viktiga punkter att notera:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3c32e8461cf28a91766adb9455fb95f5",
+    "source": {
+      "other": "The example creates a file at ``templates/admin/base_site.html`` that uses the configured project-level ``templates`` directory to override ``admin/base_site.html``."
+    },
+    "target": {
+      "other": "I exemplet skapas filen ``templates/admin/base_site.html`` i projektets konfigurerade mallkatalog för att åsidosätta ``admin/base_site.html``."
+    },
+    "previous_target": {
+      "other": "I exemplet skapas en fil i ``templates/admin/base_site.html`` som använder den konfigurerade katalogen ``templates`` på projektnivå för att åsidosätta ``admin/base_site.html``."
+    },
+    "readback_verified": true
   }
 ]
