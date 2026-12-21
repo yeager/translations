@@ -74046,5 +74046,109 @@
       "other": "Ett ``Context``-objekt är en stack. Det vill säga, du kan ``push()`` och ``pop()`` det. Om du ``pop()`` för mycket, kommer det att ge upphov till ``django.template.ContextPopException``:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3e5c5c89df55d0f9efd65cb69ed1b70d",
+    "source": {
+      "other": "Using a ``Context`` as a stack comes in handy in :ref:`some custom template tags <howto-writing-custom-template-tags>`."
+    },
+    "target": {
+      "other": "Att använda ett ``Context``-objekt som stack är praktiskt i :ref:`vissa anpassade malltaggar <howto-writing-custom-template-tags>`."
+    },
+    "previous_target": {
+      "other": "Att använda en ``Context`` som en stack är praktiskt i :ref:`några anpassade malltaggar <howto-writing-custom-template-tags>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a18f63bc4003ada20f6461ebafc6ed63",
+    "source": {
+      "other": "Using ``flatten()`` method you can get whole ``Context`` stack as one dictionary including builtin variables."
+    },
+    "target": {
+      "other": "Med metoden ``flatten()`` kan du få hela ``Context``-stacken som en ordbok, inklusive inbyggda variabler."
+    },
+    "previous_target": {
+      "other": "Med hjälp av metoden ``flatten()`` kan du få hela ``Context``-stacken som en ordbok inklusive inbyggda variabler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7f139aacc77bb25b2f904dbcb957cdd",
+    "source": {
+      "other": "A ``flatten()`` method is also internally used to make ``Context`` objects comparable."
+    },
+    "target": {
+      "other": "Metoden ``flatten()`` används också internt för att göra ``Context``-objekt jämförbara."
+    },
+    "previous_target": {
+      "other": "En ``flatten()``-metod används också internt för att göra ``Context``-objekt jämförbara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b672789596813236773c102655883e60",
+    "source": {
+      "other": "Django comes with a special :class:`~django.template.Context` class, ``django.template.RequestContext``, that acts slightly differently from the normal ``django.template.Context``. The first difference is that it takes an :class:`~django.http.HttpRequest` as its first argument. For example::"
+    },
+    "target": {
+      "other": "Django har en särskild :class:`~django.template.Context`-klass, ``django.template.RequestContext``, som fungerar något annorlunda än vanliga ``django.template.Context``. Den första skillnaden är att den tar en :class:`~django.http.HttpRequest` som första argument. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Django kommer med en speciell :class:`~django.template.Context`-klass, ``django.template.RequestContext``, som fungerar något annorlunda än den normala ``django.template.Context``. Den första skillnaden är att den tar en :class:`~django.http.HttpRequest` som sitt första argument. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:699d2bf3c8a64869762faa6b49620601",
+    "source": {
+      "other": "The second difference is that it automatically populates the context with a few variables, according to the engine's ``context_processors`` configuration option."
+    },
+    "target": {
+      "other": "Den andra skillnaden är att den automatiskt fyller kontexten med några variabler enligt motorns konfigurationsalternativ ``context_processors``."
+    },
+    "previous_target": {
+      "other": "Den andra skillnaden är att den automatiskt fyller i kontexten med några variabler, enligt motorns konfigurationsalternativ ``context_processors``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1906f058ccc1cd265dad6a99e9b8644b",
+    "source": {
+      "other": "The ``context_processors`` option is a list of callables -- called **context processors** -- that take a request object as their argument and return a dictionary of items to be merged into the context. In the default generated settings file, the default template engine contains the following context processors::"
+    },
+    "target": {
+      "other": "Alternativet ``context_processors`` är en lista med anropbara objekt, så kallade **kontextprocessorer**, som tar ett begäranobjekt som argument och returnerar en ordbok med värden som ska läggas till i kontexten. I den standardgenererade inställningsfilen innehåller standardmallmotorn följande kontextprocessorer::"
+    },
+    "previous_target": {
+      "other": "Alternativet ``context_processors`` är en lista över anropbara objekt - kallade **kontextprocessorer** - som tar ett request-objekt som argument och returnerar en ordbok med objekt som ska sammanfogas i kontexten. I den standardgenererade inställningsfilen innehåller standardmallmotorn följande kontextprocessorer::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:620bd2f27005079b7aa7de4196a429d8",
+    "source": {
+      "other": "Each processor is applied in order. That means, if one processor adds a variable to the context and a second processor adds a variable with the same name, the second will override the first. The default processors are explained below."
+    },
+    "target": {
+      "other": "Processorerna tillämpas i tur och ordning. Om en processor lägger till en variabel i kontexten och nästa lägger till en variabel med samma namn åsidosätter den andra processorn den första. Standardprocessorerna beskrivs nedan."
+    },
+    "previous_target": {
+      "other": "Varje processor tillämpas i tur och ordning. Det innebär att om en processor lägger till en variabel i sammanhanget och en andra processor lägger till en variabel med samma namn, kommer den andra processorn att åsidosätta den första. Standardprocessorerna förklaras nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1af460b4a29a8c20bb5f8a2af503b7c",
+    "source": {
+      "other": "Also, you can give :class:`RequestContext` a list of additional processors, using the optional, third positional argument, ``processors``. In this example, the :class:`RequestContext` instance gets an ``ip_address`` variable::"
+    },
+    "target": {
+      "other": "Du kan också ge :class:`RequestContext` en lista med ytterligare processorer via det valfria tredje positionsargumentet ``processors``. I det här exemplet får :class:`RequestContext`-instansen en variabel som heter ``ip_address``::"
+    },
+    "previous_target": {
+      "other": "Du kan också ge :class:`RequestContext` en lista över ytterligare processorer genom att använda det valfria, tredje positionsargumentet, ``processors``. I detta exempel får :class:`RequestContext`-instansen en ``ip_address``-variabel::"
+    },
+    "readback_verified": true
   }
 ]
