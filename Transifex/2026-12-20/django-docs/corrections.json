@@ -61969,5 +61969,83 @@
       "other": "Eftersom dessa metoder utvärderar QuerySet är de blockerande anrop, och därför kan deras huvudsakliga (synkrona) versioner inte anropas från asynkron kod. Av denna anledning har var och en en motsvarande asynkron version med prefixet ``a`` - till exempel, i stället för ``get(...)`` kan du ``await aget(...)``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7c3d18e3ab35f2a04869776d5c93e9cd",
+    "source": {
+      "other": "There is usually no difference in behavior apart from their asynchronous nature, but any differences are noted below next to each method."
+    },
+    "target": {
+      "other": "Vanligtvis skiljer sig beteendet bara genom att versionerna är asynkrona. Eventuella andra skillnader anges nedan vid respektive metod."
+    },
+    "previous_target": {
+      "other": "Det finns vanligtvis ingen skillnad i beteende bortsett från deras asynkrona natur, men eventuella skillnader noteras nedan bredvid varje metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b11ba236ae5c29c517b055dd2b1de8ac",
+    "source": {
+      "other": "Returns the object matching the given lookup parameters, which should be in the format described in `Field lookups`_. You should use lookups that are guaranteed unique, such as the primary key or fields in a unique constraint. For example::"
+    },
+    "target": {
+      "other": "Returnerar objektet som matchar de angivna uppslagsparametrarna, som ska ha det format som beskrivs i `Field lookups`_. Använd uppslag som garanterat är unika, till exempel primärnyckeln eller fält med en unikhetsbegränsning. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Returnerar objektet som matchar de angivna parametrarna för lookup, som bör vara i det format som beskrivs i `Field lookups`_. Du bör använda uppslagningar som garanterat är unika, t.ex. primärnyckeln eller fält i en unik begränsning. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0ebcab6fdef7816967f9d796d0d1c1cb",
+    "source": {
+      "other": "If ``get()`` doesn't find any object, it raises a :exc:`Model.DoesNotExist <django.db.models.Model.DoesNotExist>` exception::"
+    },
+    "target": {
+      "other": "Om ``get()`` inte hittar något objekt utlöses ett :exc:`Model.DoesNotExist <django.db.models.Model.DoesNotExist>`-undantag::"
+    },
+    "previous_target": {
+      "other": "Om ``get()`` inte hittar något objekt, uppstår ett :exc:`Model.DoesNotExist <django.db.models.Model.DoesNotExist>` undantag::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7c490e1312807a6ea6d589b018d7f8a9",
+    "source": {
+      "other": "If ``get()`` finds more than one object, it raises a :exc:`Model.MultipleObjectsReturned <django.db.models.Model.MultipleObjectsReturned>` exception::"
+    },
+    "target": {
+      "other": "Om ``get()`` hittar mer än ett objekt utlöses ett :exc:`Model.MultipleObjectsReturned <django.db.models.Model.MultipleObjectsReturned>`-undantag::"
+    },
+    "previous_target": {
+      "other": "Om ``get()`` hittar mer än ett objekt, ger det upphov till ett :exc:`Model.MultipleObjectsReturned <django.db.models.Model.MultipleObjectsReturned>` undantag::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:05bb9d1bb3b82efcc58f8acc4104da21",
+    "source": {
+      "other": "Both these exception classes are attributes of the model class, and specific to that model. If you want to handle such exceptions from several ``get()`` calls for different models, you can use their generic base classes. For example, you can use :exc:`django.core.exceptions.ObjectDoesNotExist`  to handle :exc:`~django.db.models.Model.DoesNotExist` exceptions from multiple models::"
+    },
+    "target": {
+      "other": "Båda dessa undantagsklasser är attribut till modellklassen och specifika för den modellen. Om du vill hantera sådana undantag från flera ``get()``-anrop för olika modeller kan du använda deras gemensamma basklasser. Du kan till exempel använda :exc:`django.core.exceptions.ObjectDoesNotExist` för att hantera :exc:`~django.db.models.Model.DoesNotExist`-undantag från flera modeller::"
+    },
+    "previous_target": {
+      "other": "Båda dessa undantagsklasser är attribut till modellklassen och är specifika för den modellen. Om du vill hantera sådana undantag från flera ``get()``-anrop för olika modeller kan du använda deras generiska basklasser. Du kan t.ex. använda :exc:`django.core.exceptions.ObjectDoesNotExist` för att hantera :exc:`~django.db.models.Model.DoesNotExist` undantag från flera modeller::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:97f13209b53fe847640b0146e3048e4d",
+    "source": {
+      "other": "The :ref:`force_insert <ref-models-force-insert>` parameter is documented elsewhere, but all it means is that a new object will always be created. Normally you won't need to worry about this. However, if your model contains a manual primary key value that you set and if that value already exists in the database, a call to ``create()`` will fail with an :exc:`~django.db.IntegrityError` since primary keys must be unique. Be prepared to handle the exception if you are using manual primary keys."
+    },
+    "target": {
+      "other": "Parametern :ref:`force_insert <ref-models-force-insert>` dokumenteras på annat håll. Den innebär att ett nytt objekt alltid skapas. Normalt behöver du inte bekymra dig om detta. Men om du själv anger ett primärnyckelvärde för modellen och värdet redan finns i databasen misslyckas ett anrop till ``create()`` med ett :exc:`~django.db.IntegrityError`, eftersom primärnycklar måste vara unika. Var beredd att hantera undantaget om du anger primärnycklar manuellt."
+    },
+    "previous_target": {
+      "other": "Parametern :ref:`force_insert <ref-models-force-insert>` finns dokumenterad på annat håll, men allt den innebär är att ett nytt objekt alltid kommer att skapas. Normalt behöver du inte oroa dig för detta. Men om din modell innehåller ett manuellt primärnyckelvärde som du ställer in och om det värdet redan finns i databasen, kommer ett anrop till ``create()`` att misslyckas med en :exc:`~django.db.IntegrityError` eftersom primärnycklar måste vara unika. Var beredd på att hantera undantaget om du använder manuella primärnycklar."
+    },
+    "readback_verified": true
   }
 ]
