@@ -694,3 +694,7 @@ gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning o
 ## chronograph
 
 285 förslag verifierade i Weblate. Direktöversättning nekades eftersom komponenten är låst. Lint, stavning och TBX kontrollerade. Senaste release v49 (2026-01-23).
+
+## kover
+
+265 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. ICU-plural och variabler bevarade. Senaste release 0.19.0 (2026-12-04).
