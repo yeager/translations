@@ -622,3 +622,7 @@ Klient 39, startprogram 120 och redigerare 31 verifierade. Klientens tomma käll
 ## usagi
 
 230 strängar verifierade på servern. Fyra strängar om nätverkstunnel och överföring av sessionskakor lämnades orörda för separat granskning. Pluralfilen hade inga väntande strängar. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## apkup
+
+103 allmänna UI-strängar verifierade. 30 strängar om privilegierad installation och automatiseringsbehörigheter lämnades orörda för separat granskning. Struktur och samtliga språkverktyg kontrollerade.
