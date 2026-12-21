@@ -6641,5 +6641,174 @@
       "other": "Postmortem visas när :exc:`~django.template.TemplateDoesNotExist` utlöses. Den listar de mallmotorer och laddare som användes när man försökte hitta en viss mall. Om till exempel två Django-motorer är konfigurerade kommer postmortem att se ut så här:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c919bc794302490504781317dd12bc01",
+    "source": {
+      "other": "Custom engines can populate the postmortem by passing the ``backend`` and ``tried`` arguments when raising :exc:`~django.template.TemplateDoesNotExist`. Backends that use the postmortem :ref:`should specify an origin <template-origin-api>` on the template object."
+    },
+    "target": {
+      "other": "Anpassade motorer kan fylla i informationen för efteranalysen genom att skicka argumenten ``backend`` och ``tried`` när de kastar :exc:`~django.template.TemplateDoesNotExist`. Bakänder som använder efteranalysen :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
+    },
+    "previous_target": {
+      "other": "Anpassade motorer kan fylla i postmortem genom att skicka argumenten ``backend`` och ``tried`` när :exc:`~django.template.TemplateDoesNotExist`. Backends som använder postmortem :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3be5d96a159d61771b4bd2f2537550e6",
+    "source": {
+      "other": "Contextual line information"
+    },
+    "target": {
+      "other": "Information om raden i sitt sammanhang"
+    },
+    "previous_target": {
+      "other": "Kontextuell information om linjen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ed38b72c70c3a5eb8c6590ec0b11add0",
+    "source": {
+      "other": "``'name'``: The name of the template in which the exception occurred."
+    },
+    "target": {
+      "other": "``'name'``: Namnet på mallen där undantaget inträffade."
+    },
+    "previous_target": {
+      "other": "``'namn'``: Namnet på den mall där undantaget inträffade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b2085045e76ee928a1524061c3f19287",
+    "source": {
+      "other": "``'message'``: The exception message."
+    },
+    "target": {
+      "other": "``'message'``: Undantagets meddelande."
+    },
+    "previous_target": {
+      "other": "``'meddelande'``: Meddelandet om undantaget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:01fb69642b79ff50e31999b2ffe31833",
+    "source": {
+      "other": "``'source_lines'``: The lines before, after, and including the line the exception occurred on. This is for context, so it shouldn't contain more than 20 lines or so."
+    },
+    "target": {
+      "other": "``'source_lines'``: Raderna före och efter den rad där undantaget inträffade, samt själva raden. De ger sammanhang och bör därför inte omfatta mer än omkring 20 rader."
+    },
+    "previous_target": {
+      "other": "``'source_lines'``: Raderna före, efter och inklusive den rad som undantaget inträffade på. Detta är för sammanhanget, så det bör inte innehålla mer än 20 rader eller så."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:994e5c133d8a3c5399576ebc4969eb73",
+    "source": {
+      "other": "``'line'``: The line number on which the exception occurred."
+    },
+    "target": {
+      "other": "``'line'``: Numret på den rad där undantaget inträffade."
+    },
+    "previous_target": {
+      "other": "``'rad'``: Radnumret på vilken undantaget inträffade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5c2e023cb30df8eeaacb7d9d871f65d5",
+    "source": {
+      "other": "``'before'``: The content on the error line before the token that raised the error."
+    },
+    "target": {
+      "other": "``'before'``: Innehållet på felraden före den token som orsakade felet."
+    },
+    "previous_target": {
+      "other": "``'före'``: Innehållet på felraden före den token som orsakade felet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7aa0bb4d9823377f3b7c8d51dd210391",
+    "source": {
+      "other": "``'bottom'``: The line number where ``source_lines`` ends."
+    },
+    "target": {
+      "other": "``'bottom'``: Numret på den rad där ``source_lines`` slutar."
+    },
+    "previous_target": {
+      "other": "``'botten'``: Radnumret där ``source_lines`` slutar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1e19febb648334b00ba3cc2277380e6e",
+    "source": {
+      "other": "Origin API and 3rd-party integration"
+    },
+    "target": {
+      "other": "Origin-API:t och integration med tredjepartslösningar"
+    },
+    "previous_target": {
+      "other": "Origin API och integration med tredje part"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fc87dc603b6608e0f9521ef954775c04",
+    "source": {
+      "other": "Django templates have an :class:`~django.template.base.Origin` object available through the ``template.origin`` attribute. This enables debug information to be displayed in the :ref:`template postmortem <template-postmortem>`, as well as in 3rd-party libraries, like the :pypi:`Django Debug Toolbar <django-debug-toolbar>`."
+    },
+    "target": {
+      "other": "Django-mallar har ett :class:`~django.template.base.Origin`-objekt som är tillgängligt via attributet ``template.origin``. Det gör att felsökningsinformation kan visas i :ref:`mallens efteranalys <template-postmortem>` och i tredjepartsbibliotek som :pypi:`Django Debug Toolbar <django-debug-toolbar>`."
+    },
+    "previous_target": {
+      "other": "Django-mallar har ett :class:`~django.template.base.Origin`-objekt som är tillgängligt via attributet ``template.origin``. Detta gör att felsökningsinformation kan visas i :ref:`template postmortem <template-postmortem>`, samt i tredjepartsbibliotek, som :pypi:`Django Debug Toolbar <django-debug-toolbar>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1335f1457ffb15ea0898c4e71ba73f5c",
+    "source": {
+      "other": "``'name'``: The full path to the template."
+    },
+    "target": {
+      "other": "``'name'``: Den fullständiga sökvägen till mallen."
+    },
+    "previous_target": {
+      "other": "``'namn'``: Den fullständiga sökvägen till mallen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:035a8dd8c10412d8886ff28e1f0f3a39",
+    "source": {
+      "other": "Code layout"
+    },
+    "target": {
+      "other": "Kodens struktur"
+    },
+    "previous_target": {
+      "other": "Layout för kod"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0e09c707202db696a34adbb1d4abb08f",
+    "source": {
+      "other": "The most common place to specify custom template tags and filters is inside a Django app. If they relate to an existing app, it makes sense to bundle them there; otherwise, they can be added to a new app. When a Django app is added to :setting:`INSTALLED_APPS`, any tags it defines in the conventional location described below are automatically made available to load within templates."
+    },
+    "target": {
+      "other": "Anpassade malltaggar och filter anges oftast i en Django-app. Om de hör till en befintlig app är det rimligt att samla dem där. Annars kan de läggas i en ny app. När en Django-app läggs till i :setting:`INSTALLED_APPS` blir alla taggar som den definierar på den vedertagna plats som beskrivs nedan automatiskt tillgängliga för inläsning i mallar."
+    },
+    "previous_target": {
+      "other": "Den vanligaste platsen för att ange anpassade malltaggar och filter är inuti en Django-app. Om de relaterar till en befintlig app är det vettigt att samla dem där; annars kan de läggas till i en ny app. När en Django-app läggs till i :setting:`INSTALLED_APPS`, görs alla taggar som den definierar på den konventionella plats som beskrivs nedan automatiskt tillgängliga för laddning i mallar."
+    },
+    "readback_verified": true
   }
 ]
