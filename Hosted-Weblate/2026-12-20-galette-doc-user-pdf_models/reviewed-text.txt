@@ -1,0 +1,29 @@
+PDF-mallar
+Hantera PDF-mallar
+Arv mellan mallar
+sidhuvud,
+sidfot,
+CSS-stilar.
+Utöver sidhuvud, sidfot och CSS-stilar anger en mall en titel, en undertitel och en brödtext.
+``{ASSO_LOGO}`` infogar föreningens logotyp och ``{ASSO_PRINT_LOGO}`` den logotyp för utskrift som anges på fliken **Kort** i inställningarna och som ofta passar bättre på papper.
+Länkar för att ladda ned :ref:`dokument <documents>` kan också infogas, se :ref:`länkar i e-post och PDF <documents_replacements>`.
+Mallarna bygger på HTML och CSS-stilar, men tänk på att vi skapar en PDF-fil och att det finns många begränsningar jämfört med en sida i en modern webbläsare.
+Fakturor och kvitton
+PDF-mall för fakturor
+Medlemsblankett
+Det är en mall som kan användas för att skriva ut en medlemsblankett. Den kan vara tom, exempelvis om du vill skriva ut flera inför ett evenemang, eller ifylld med uppgifter om en medlem.
+Vart och ett av dessa fält kan innehålla ersättningsvärden. Se hjälpen i användargränssnittet för detaljer. De kan också innehålla översättningsbara texter som `_T("My text")` som använder Galettes vanliga översättningsfunktioner.
+Mallar för fakturor och kvitton är likadana förutom titlarna.
+PDF-mallar finns för flera ändamål. För närvarande finns en fakturamall, en kvittomall och en medlemsblankett. Alla ärver från en mall som heter `Main`.
+Mallen `Main` definierar tre skilda delar:
+Varje mall som ärver från `Main` får automatiskt samma sidhuvud och sidfot, såvida den nya mallen inte definierar om dem. Då används bara de angivna värdena.
+För CSS-egenskaper fungerar det lite annorlunda. Egenskaperna från `Main` tillämpas alltid och mallens egna egenskaper läggs till, precis som i vanliga CSS-formatmallar.
+PDF-filer genereras med ett annat bibliotek. Standardmallarna använder vanlig HTML. Vid uppdatering behålls mallar från en tidigare version som de är. Kontrollera att de fortfarande visas som väntat eller börja om med standardmallarna via **Återställ PDF-mallar** i :ref:`administrationsverktygen <admintools>`. Då försvinner ändringarna i alla mallar.
+Några begränsningar att tänka på:
+text skrivs med ett enda typsnitt, DejaVu Sans,
+bilder på servern kan inte användas direkt från en mall. Infoga logotypen med ``{ASSO_LOGO}`` eller ``{ASSO_PRINT_LOGO}`` och andra bilder som en ``data:``-URI,
+ett ``hr``-element med en ``border``-stil döljer allt som följer efter det,
+bredder för ``th``-celler i en ``<thead>`` ignoreras. Ange dem med en ``<colgroup>`` i stället,
+``max-width`` och ``max-height`` ignoreras för bilder,
+tabeller spegelvänds inte för språk som skrivs från höger till vänster.
+Som framgår av skärmbilden ovan definierar fakturamallen inget sidhuvud, ingen sidfot och inga CSS-stilar. I stället används de från mallen `Main`.

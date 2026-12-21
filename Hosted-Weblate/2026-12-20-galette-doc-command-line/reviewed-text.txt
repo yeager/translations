@@ -1,0 +1,64 @@
+Kommandorad
+Galette har nu ett kommandoradsgränssnitt för att hantera vissa uppgifter. Det nås via skriptet ``bin/console`` från :ref:`installationskatalogen <installationdir>``:
+Du kan få hjälp för ett visst kommando med kommandot ``help``:
+Kontrollera kraven
+Detta kontrollerar bara Galettes förutsättningar och har inga särskilda argument.
+På vissa system kan PHP-konfigurationen skilja sig mellan kommandoraden och webben. Därför rekommenderas att kraven kontrolleras med webbskriptet ``compat_test.php``.
+Installera
+Det här kommandot installerar förstås Galette :)
+Som standard letar skriptet efter en befintlig konfigurationsfil. Du kan hoppa över kontrollen med alternativet ``--ignore-config``.
+Obligatoriska alternativ som inte angetts när skriptet anropas efterfrågas interaktivt.
+Superadministratörens lösenord
+Superadministratörens lösenord ändras normalt under **Mitt konto**, sedan **Mina uppgifter**, eller på sidan för :ref:`avancerad konfiguration <advanced_config>`. Båda kräver inloggning, vilket inte hjälper när lösenordet har tappats bort. Superadministratören är ingen medlem och kan därför inte heller använda formuläret *Glömt lösenordet*.
+Det här kommandot ger åtkomst igen. Det körs på datorn som är värd för Galette och åtkomsten till datorn fungerar som autentisering.
+Det finns inget alternativ för att ange lösenordet. Det läses alltid från en dold inmatning så att det inte hamnar i skalets historik eller i processlistan. Du får ange det två gånger och svaren måste vara lika.
+Inloggningsnamnet visas så att du vet vilket konto du just ändrade, men kommandot ändrar inte namnet. Ändra det som vanligt under **Mitt konto**, sedan **Mina uppgifter**.
+Det nya lösenordet måste uppfylla instansens :ref:`lösenordsregler <password_rules>`, precis som i webbgränssnittet.
+Återställ tvåfaktorsautentisering
+Superadministratören har inga återställningskoder och ingen överordnad som kan återställa dess :ref:`andra faktor <pref_2fa>` i gränssnittet. Kommandot ger åtkomst igen om enheten försvinner. Precis som ``galette:superadmin:password`` körs det på datorn som är värd för Galette och åtkomsten till datorn fungerar som autentisering.
+Utan alternativ tar kommandot bort superadministratörens andra faktor, så att inloggning sedan sker enbart med lösenordet:
+``--login`` gäller i stället en medlem, angiven med sitt inloggningsnamn (inte sin e-postadress). Även återställningskoderna tas bort. Administratörer och personal kan redan göra detta :ref:`från medlemssidan <member_2fa_reset>`. Kommandot finns för tillfällen då ingen kan logga in för att göra det.
+``--clock`` behåller den andra faktorn och glömmer bara den senast godkända koden för kontot. Det behövs när :ref:`serverklockan har gått bakåt <faq_2fa>`.
+I båda fallen hävs också en kontolåsning efter för många felaktiga koder och återställningen registreras i historiken.
+Kommandot ber om bekräftelse. Ange ``--force`` för att köra det utan terminal.
+E-postkö
+När :ref:`sändningsgränser <mail_throttling>`` har konfigurerats köas massutskick och påminnelser i stället för att skickas på en gång. Kommandot tömmer kön på väntande meddelanden:
+Inget skickas förrän frågan har besvarats. Ange ``--force`` för att hoppa över den vid obevakad körning. Utan alternativet kan ett icke-interaktivt anrop inte bekräfta och avbryts med ett fel i stället för att skicka.
+Mer information finns under :ref:`tömma e-postkön <mailing_queue_cron>`` och på :ref:`förloppssidan <mailing_queue>`` som visar hur kön töms.
+Cache
+Cachen kan tömmas på sidan för :ref:`avancerad konfiguration <advanced_config_cache>``. Kommandot gör samma sak på datorn som är värd för Galette och kan även tömma en cache i taget.
+Filer tas bort som användaren som kör kommandot. Kör det som webbserverns användare, ``apache`` eller ``www-data`` beroende på systemet, annars kanske webbservern inte kan ta bort eller skriva om dem:
+Utan argument tömmer kommandot det som sidan för avancerad konfiguration tömmer. ``--list`` visar varje cache, vad den innehåller och om den töms som standard:
+Ange namnet på en eller flera cacher för att bara tömma dem, även sådana som inte töms som standard:
+OPcache kan inte återställas här. Kommandoraden har en egen OPcache och webbserverns återställs bara från sidan för avancerad konfiguration.
+Kommandon för insticksmoduler
+Du kan lista befintliga insticksmoduler med kommandot ``galette:plugins:list``:
+Tillgängliga kommandon är:
+``galette:plugins:disable``: inaktivera en insticksmodul
+``galette:plugins:enable``: aktivera en insticksmodul
+För varje kommando som rör insticksmoduler kan du ange vilka insticksmoduler du vill hantera, använda flaggan ``--all`` eller använda det interaktiva läget:
+``--policy-off`` har tagits bort tillsammans med policyn det valde. :ref:`Tillfällig avstängning av den andra faktorn <cli_twofactor_suspend>`` ersätter det.
+Tillfällig avstängning av tvåfaktorsautentisering
+När ingen kan ange en kod som servern godtar, till exempel för att klockan har drivit eller en uppdatering gått fel, är det olämpligt att återställa varje konto för sig. Då måste varje medlem aktivera en andra faktor igen. Det här kommandot slutar i stället fråga efter koder för hela instansen under en tid och behåller alla andra faktorer.
+Medan avstängningen gäller loggar alla in enbart med lösenord, även superadministratören, och ingen uppmanas aktivera en andra faktor oavsett :ref:`policy <pref_2fa>``. Administratörer och personal påminns av en banderoll med **Tvåfaktor tillfälligt avstängd**.
+Avstängningen upphör automatiskt och koder efterfrågas igen utan att någon behöver göra något. Den kan alltså inte glömmas bort. ``--resume`` avslutar den tidigare när orsaken har åtgärdats. Instansens policy ändras aldrig och både avstängningen och dess slut registreras i historiken.
+Skickar de :ref:`webhook-aviseringar <webhooks>`` som ska skickas, både nya och sådana som väntar på ett nytt försök:
+Högst 50 aviseringar skickas per körning. ``--limit`` ändrar antalet. Mer information finns under :ref:`skicka webhooks i bakgrunden <webhooks_cron>``.
+Skriptet hittar Galette utifrån sin egen plats, inte den aktuella katalogen. Det kan köras varifrån som helst, exempelvis från en schemalagd uppgift med ``php /var/www/galette/bin/console``. Om katalogen ``galette`` har bytt namn och flera närliggande kataloger innehåller Galette anger du vilken som ska användas i miljövariabeln ``GALETTE_DIR``.
+Vissa kommandon är bara avsedda för utvecklare (``galette:check-routes``, ``galette:headers:check``, ``galette:seed-fixtures``, ``galette:twig-cache``, ``galette:twig-pot-references``) och beskrivs inte här.
+Konfigurationsfilen skrivs bara med alternativet ``--write-config``. Använd det vid en ny installation om du inte skriver ``config/config.inc.php`` själv. Det kan inte kombineras med ``--ignore-config``.
+Experimentella funktioner
+:ref:`Experimentella funktioner <experimental_features>`` kan aktiveras och inaktiveras både från kommandoraden och från sidan för avancerad konfiguration. ``galette:feature:status`` listar dem med status. ``galette:feature:enable`` aktiverar en funktion och de funktioner den kräver, medan ``galette:feature:disable`` inaktiverar en funktion och de som kräver den. ``--all`` stänger av alla:
+En funktion som deklarerats i konstanten ``GALETTE_FEATURE_FLAGS`` kan inte ändras härifrån.
+Översättningar
+Översättningar kompileras till filer som Galette läser. I utgivningsarkiven är de redan kompilerade. Från en Git-utcheckning, eller efter att en översättningsfil ändrats, kompilerar du dem med:
+Bara inaktuella filer kompileras på nytt, om inte ``--force`` anges. En katalog för en insticksmodul kan anges för att bara kompilera dess översättningar.
+``--enabled`` och ``--disabled`` listar bara aktiverade respektive inaktiverade insticksmoduler. ``--complete`` visar allt om varje insticksmodul, till exempel beskrivning, upphovsperson, om den har en databas och varför den är inaktiverad.
+``galette:plugins:install-db``: installera en insticksmoduls databas eller uppdatera den vid behov
+När en insticksmoduls databas installeras tas eventuella befintliga tabeller för den bort! En insticksmodul som behöver uppdateras behåller sina data. Då körs bara dess uppdateringsskript.
+:ref:`Hemligheter som SMTP-lösenordet <stored_secrets>`` lagras krypterade. ``galette:secrets:status`` visar om allt är i ordning utan att visa någon hemlighet. Kör det som webbserverns användare, den enda som kan läsa krypteringsnyckeln:
+**I klartext** räknar hemligheter som ännu inte krypterats,
+**Oläsliga** räknar dem som krypterats med en annan nyckel. Återställ den eller se :ref:`vad du gör när nyckeln har försvunnit <lost_encryption_key>``,
+**Tillhandahållna via miljön** listar :ref:`lösenord som tillhandahålls av servern <provided_secrets>``.
+Kommandot misslyckas om det saknas en giltig nyckel eller om en hemlighet finns i klartext eller är oläslig och kan därför användas för övervakning.
+``galette:secrets:encrypt`` krypterar hemligheter som fortfarande finns i klartext. Uppdateringen till Galette 1.4 gör redan detta. Kommandot behövs bara om nyckeln inte kunde skapas då.

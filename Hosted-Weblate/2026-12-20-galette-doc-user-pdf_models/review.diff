@@ -1,0 +1,116 @@
+--- 229856602
++++ 229856602 (sv)
+@@ -0,0 +1 @@
++PDF-mallar
+--- 229856604
++++ 229856604 (sv)
+@@ -0,0 +1 @@
++Hantera PDF-mallar
+--- 229856605
++++ 229856605 (sv)
+@@ -0,0 +1 @@
++Arv mellan mallar
+--- 229856607
++++ 229856607 (sv)
+@@ -0,0 +1 @@
++sidhuvud,
+--- 229856608
++++ 229856608 (sv)
+@@ -0,0 +1 @@
++sidfot,
+--- 229856609
++++ 229856609 (sv)
+@@ -0,0 +1 @@
++CSS-stilar.
+--- 229856613
++++ 229856613 (sv)
+@@ -0,0 +1 @@
++Utöver sidhuvud, sidfot och CSS-stilar anger en mall en titel, en undertitel och en brödtext.
+--- 229856615
++++ 229856615 (sv)
+@@ -0,0 +1 @@
++``{ASSO_LOGO}`` infogar föreningens logotyp och ``{ASSO_PRINT_LOGO}`` den logotyp för utskrift som anges på fliken **Kort** i inställningarna och som ofta passar bättre på papper.
+--- 229856616
++++ 229856616 (sv)
+@@ -0,0 +1 @@
++Länkar för att ladda ned :ref:`dokument <documents>` kan också infogas, se :ref:`länkar i e-post och PDF <documents_replacements>`.
+--- 229856617
++++ 229856617 (sv)
+@@ -0,0 +1 @@
++Mallarna bygger på HTML och CSS-stilar, men tänk på att vi skapar en PDF-fil och att det finns många begränsningar jämfört med en sida i en modern webbläsare.
+--- 229856618
++++ 229856618 (sv)
+@@ -0,0 +1 @@
++Fakturor och kvitton
+--- 229856620
++++ 229856620 (sv)
+@@ -0,0 +1 @@
++PDF-mall för fakturor
+--- 229856622
++++ 229856622 (sv)
+@@ -0,0 +1 @@
++Medlemsblankett
+--- 229856623
++++ 229856623 (sv)
+@@ -0,0 +1 @@
++Det är en mall som kan användas för att skriva ut en medlemsblankett. Den kan vara tom, exempelvis om du vill skriva ut flera inför ett evenemang, eller ifylld med uppgifter om en medlem.
+--- 233816762
++++ 233816762 (sv)
+@@ -0,0 +1 @@
++Vart och ett av dessa fält kan innehålla ersättningsvärden. Se hjälpen i användargränssnittet för detaljer. De kan också innehålla översättningsbara texter som `_T("My text")` som använder Galettes vanliga översättningsfunktioner.
+--- 233816763
++++ 233816763 (sv)
+@@ -0,0 +1 @@
++Mallar för fakturor och kvitton är likadana förutom titlarna.
+--- 233858018
++++ 233858018 (sv)
+@@ -0,0 +1 @@
++PDF-mallar finns för flera ändamål. För närvarande finns en fakturamall, en kvittomall och en medlemsblankett. Alla ärver från en mall som heter `Main`.
+--- 233858019
++++ 233858019 (sv)
+@@ -0,0 +1 @@
++Mallen `Main` definierar tre skilda delar:
+--- 233858020
++++ 233858020 (sv)
+@@ -0,0 +1 @@
++Varje mall som ärver från `Main` får automatiskt samma sidhuvud och sidfot, såvida den nya mallen inte definierar om dem. Då används bara de angivna värdena.
+--- 233858021
++++ 233858021 (sv)
+@@ -0,0 +1 @@
++För CSS-egenskaper fungerar det lite annorlunda. Egenskaperna från `Main` tillämpas alltid och mallens egna egenskaper läggs till, precis som i vanliga CSS-formatmallar.
+--- 233858022
++++ 233858022 (sv)
+@@ -0,0 +1 @@
++PDF-filer genereras med ett annat bibliotek. Standardmallarna använder vanlig HTML. Vid uppdatering behålls mallar från en tidigare version som de är. Kontrollera att de fortfarande visas som väntat eller börja om med standardmallarna via **Återställ PDF-mallar** i :ref:`administrationsverktygen <admintools>`. Då försvinner ändringarna i alla mallar.
+--- 233858023
++++ 233858023 (sv)
+@@ -0,0 +1 @@
++Några begränsningar att tänka på:
+--- 233858024
++++ 233858024 (sv)
+@@ -0,0 +1 @@
++text skrivs med ett enda typsnitt, DejaVu Sans,
+--- 233858025
++++ 233858025 (sv)
+@@ -0,0 +1 @@
++bilder på servern kan inte användas direkt från en mall. Infoga logotypen med ``{ASSO_LOGO}`` eller ``{ASSO_PRINT_LOGO}`` och andra bilder som en ``data:``-URI,
+--- 233858026
++++ 233858026 (sv)
+@@ -0,0 +1 @@
++ett ``hr``-element med en ``border``-stil döljer allt som följer efter det,
+--- 233858027
++++ 233858027 (sv)
+@@ -0,0 +1 @@
++bredder för ``th``-celler i en ``<thead>`` ignoreras. Ange dem med en ``<colgroup>`` i stället,
+--- 233858028
++++ 233858028 (sv)
+@@ -0,0 +1 @@
++``max-width`` och ``max-height`` ignoreras för bilder,
+--- 233858029
++++ 233858029 (sv)
+@@ -0,0 +1 @@
++tabeller spegelvänds inte för språk som skrivs från höger till vänster.
+--- 233858030
++++ 233858030 (sv)
+@@ -0,0 +1 @@
++Som framgår av skärmbilden ovan definierar fakturamallen inget sidhuvud, ingen sidfot och inga CSS-stilar. I stället används de från mallen `Main`.
