@@ -84147,5 +84147,200 @@
       "other": "Privata uttryck ``django.db.models.expressions.Date`` och ``DateTime`` tas bort. De nya :class:`~django.db.models.functions.Trunc` uttrycken ger samma funktionalitet."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:603faddd027a0f56ecd57d0299ed6002",
+    "source": {
+      "other": "Private API ``django.forms.models.model_to_dict()`` returns a queryset rather than a list of primary keys for ``ManyToManyField``\\s."
+    },
+    "target": {
+      "other": "Det privata API:et ``django.forms.models.model_to_dict()`` returnerar ett queryset-objekt i stället för en lista med primärnycklar för ``ManyToManyField``."
+    },
+    "previous_target": {
+      "other": "Privat API ``django.forms.models.model_to_dict()`` returnerar en queryset istället för en lista med primärnycklar för ``ManyToManyField``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce2d7485834aab883a7b95be8528f511",
+    "source": {
+      "other": "If ``django.contrib.staticfiles`` is installed, the :ttag:`static`  template tag uses the ``staticfiles`` storage to construct the URL rather than simply joining the value with ``STATIC_ROOT``. The new approach encodes the URL, which could be backwards-incompatible in cases such as including a fragment in a path, e.g. ``{% static 'img.svg#fragment' %}``, since the ``#`` is encoded as ``%23``. To adapt, move the fragment outside the template tag: ``{% static 'img.svg' %}#fragment``."
+    },
+    "target": {
+      "other": "Om ``django.contrib.staticfiles`` är installerat använder malltaggen :ttag:`static` lagringen för ``staticfiles`` för att skapa URL:en i stället för att bara sammanfoga värdet med ``STATIC_ROOT``. Det nya sättet kodar URL:en, vilket kan ge bakåtinkompatibilitet om exempelvis ett fragment ingår i sökvägen, som i ``{% static 'img.svg#fragment' %}``, eftersom ``#`` kodas som ``%23``. Flytta då fragmentet utanför malltaggen: ``{% static 'img.svg' %}#fragment``."
+    },
+    "previous_target": {
+      "other": "Om ``django.contrib.staticfiles`` är installerat, använder :ttag:`static` mall-taggen ``staticfiles``-lagringen för att konstruera URL:en istället för att bara sammanfoga värdet med ``STATIC_ROOT``. Det nya tillvägagångssättet kodar URL:en, vilket kan vara bakåtkompatibelt i fall som att inkludera ett fragment i en sökväg, t.ex. ``{% static 'img.svg#fragment' %}``, eftersom ``#`` kodas som ``%23``. För att anpassa dig, flytta fragmentet utanför malltaggen: ``{% static 'img.svg' %}#fragment``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:604a16bec540d74d8c2beb9e876b99f6",
+    "source": {
+      "other": "When ``USE_L10N`` is ``True``, localization is now applied for the :tfilter:`date` and :tfilter:`time` filters when no format string is specified. The ``DATE_FORMAT`` and ``TIME_FORMAT`` specifiers from the active locale are used instead of the settings of the same name."
+    },
+    "target": {
+      "other": "När ``USE_L10N`` är ``True`` tillämpas nu lokalisering för filtren :tfilter:`date` och :tfilter:`time` om ingen formatsträng anges. Då används ``DATE_FORMAT`` och ``TIME_FORMAT`` från den aktiva lokalen i stället för inställningarna med samma namn."
+    },
+    "previous_target": {
+      "other": "När ``USE_L10N`` är ``True`` tillämpas nu lokalisering för filtren :tfilter:`date` och :tfilter:`time` när ingen formatsträng anges. Angivelserna ``DATE_FORMAT`` och ``TIME_FORMAT`` från den aktiva språkdräkten används istället för inställningarna med samma namn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9efc239f9999234eb524b67459121de9",
+    "source": {
+      "other": "Features deprecated in 1.10"
+    },
+    "target": {
+      "other": "Funktioner som fasas ut i 1.10"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 1.10"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:83c54d2e65f6abff4d2e85ed1c3a8550",
+    "source": {
+      "other": "This prevents confusion about an assignment resulting in an implicit save."
+    },
+    "target": {
+      "other": "Detta förhindrar oklarhet om huruvida en tilldelning leder till att objektet sparas implicit."
+    },
+    "previous_target": {
+      "other": "Detta förhindrar förvirring om att en tilldelning resulterar i en implicit sparning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b7a70bf93f2e7596e6588b9e8397f8d0",
+    "source": {
+      "other": "Non-timezone-aware :class:`~django.core.files.storage.Storage` API"
+    },
+    "target": {
+      "other": "API för :class:`~django.core.files.storage.Storage` utan stöd för tidszoner"
+    },
+    "previous_target": {
+      "other": "Inte tidszonmedveten :class:`~django.core.files.storage.Storage` API"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cd633632222f4fd0e9a46551007b8c1c",
+    "source": {
+      "other": "The old, non-timezone-aware methods ``accessed_time()``, ``created_time()``, and ``modified_time()`` are deprecated in favor of the new ``get_*_time()`` methods."
+    },
+    "target": {
+      "other": "De gamla metoderna ``accessed_time()``, ``created_time()`` och ``modified_time()``, som saknar stöd för tidszoner, fasas ut till förmån för de nya metoderna ``get_*_time()``."
+    },
+    "previous_target": {
+      "other": "De gamla metoderna ``accessed_time()``, ``created_time()`` och ``modified_time()``, som inte är tidszonmedvetna, har utgått till förmån för de nya metoderna ``get_*_time()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5acc7f305eb088220726a8977d1ae87a",
+    "source": {
+      "other": "Third-party storage backends should implement the new methods and mark the old ones as deprecated. Until then, the new ``get_*_time()`` methods on the base :class:`~django.core.files.storage.Storage` class convert ``datetime``\\s from the old methods as required and emit a deprecation warning as they do so."
+    },
+    "target": {
+      "other": "Lagringsmoduler från tredje part bör implementera de nya metoderna och markera de gamla som utfasade. Fram till dess konverterar de nya metoderna ``get_*_time()`` i basklassen :class:`~django.core.files.storage.Storage` vid behov ``datetime``-värden från de gamla metoderna och utfärdar samtidigt en varning om utfasning."
+    },
+    "previous_target": {
+      "other": "Tredjeparts lagringsbackends bör implementera de nya metoderna och markera de gamla som föråldrade. Fram till dess konverterar de nya ``get_*_time()``-metoderna på basen :class:`~django.core.files.storage.Storage`-klassen ``datetime`` från de gamla metoderna efter behov och avger en varning för föråldring när de gör det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b138478205a67659c4813361b3752b3",
+    "source": {
+      "other": "Third-party storage backends may retain the old methods as long as they wish to support earlier versions of Django."
+    },
+    "target": {
+      "other": "Lagringsmoduler från tredje part kan behålla de gamla metoderna så länge de vill stödja tidigare versioner av Django."
+    },
+    "previous_target": {
+      "other": "Tredjeparts lagringsbackends kan behålla de gamla metoderna så länge de vill stödja tidigare versioner av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c8831f7e20933fdd9ce699ac008e7fd",
+    "source": {
+      "other": "The ``get_srid()`` and ``set_srid()`` methods of :class:`~django.contrib.gis.geos.GEOSGeometry` are deprecated in favor of the :attr:`~django.contrib.gis.geos.GEOSGeometry.srid` property."
+    },
+    "target": {
+      "other": "Metoderna ``get_srid()`` och ``set_srid()`` i :class:`~django.contrib.gis.geos.GEOSGeometry` fasas ut till förmån för egenskapen :attr:`~django.contrib.gis.geos.GEOSGeometry.srid`."
+    },
+    "previous_target": {
+      "other": "Metoderna ``get_srid()`` och ``set_srid()`` i :class:`~django.contrib.gis.geos.GEOSGeometry` är avförda till förmån för egenskapen :attr:`~django.contrib.gis.geos.GEOSGeometry.srid`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:921578ad40805a83b6c675b415dfaba5",
+    "source": {
+      "other": "The ``get_x()``, ``set_x()``, ``get_y()``, ``set_y()``, ``get_z()``, and ``set_z()`` methods of :class:`~django.contrib.gis.geos.Point` are deprecated in favor of the ``x``, ``y``, and ``z`` properties."
+    },
+    "target": {
+      "other": "Metoderna ``get_x()``, ``set_x()``, ``get_y()``, ``set_y()``, ``get_z()`` och ``set_z()`` i :class:`~django.contrib.gis.geos.Point` fasas ut till förmån för egenskaperna ``x``, ``y`` och ``z``."
+    },
+    "previous_target": {
+      "other": "Metoderna ``get_x()``, ``set_x()``, ``get_y()``, ``set_y()``, ``get_z()`` och ``set_z()`` i :class:`~django.contrib.gis.geos.Point` är avförda till förmån för egenskaperna ``x``, ``y`` och ``z``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d61c7d1ec2d1a7e7f976a382be040ae8",
+    "source": {
+      "other": "The ``get_coords()`` and ``set_coords()`` methods of :class:`~django.contrib.gis.geos.Point` are deprecated in favor of the ``tuple`` property."
+    },
+    "target": {
+      "other": "Metoderna ``get_coords()`` och ``set_coords()`` i :class:`~django.contrib.gis.geos.Point` fasas ut till förmån för egenskapen ``tuple``."
+    },
+    "previous_target": {
+      "other": "Metoderna ``get_coords()`` och ``set_coords()`` för :class:`~django.contrib.gis.geos.Point` är avförda till förmån för egenskapen ``tuple``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db9bcdcc51217496faeba33f72b71e17",
+    "source": {
+      "other": "The ``cascaded_union`` property of :class:`~django.contrib.gis.geos.MultiPolygon` is deprecated in favor of the :attr:`~django.contrib.gis.geos.GEOSGeometry.unary_union` property."
+    },
+    "target": {
+      "other": "Egenskapen ``cascaded_union`` i :class:`~django.contrib.gis.geos.MultiPolygon` fasas ut till förmån för egenskapen :attr:`~django.contrib.gis.geos.GEOSGeometry.unary_union`."
+    },
+    "previous_target": {
+      "other": "Egenskapen ``cascaded_union`` i :class:`~django.contrib.gis.geos.MultiPolygon` är avskriven till förmån för egenskapen :attr:`~django.contrib.gis.geos.GEOSGeometry.unary_union`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0a312caa5c845261cb54e316154093c2",
+    "source": {
+      "other": "``CommaSeparatedIntegerField`` model field"
+    },
+    "target": {
+      "other": "Modellfältet ``CommaSeparatedIntegerField``"
+    },
+    "previous_target": {
+      "other": "``KommaSepareradIntegerField`` modellfält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7cfc9d43530d4c139ebb2555d7d77bd7",
+    "source": {
+      "other": "``CommaSeparatedIntegerField`` is deprecated in favor of :class:`~django.db.models.CharField` with the :func:`~django.core.validators.validate_comma_separated_integer_list` validator::"
+    },
+    "target": {
+      "other": "``CommaSeparatedIntegerField`` fasas ut till förmån för :class:`~django.db.models.CharField` med validatorn :func:`~django.core.validators.validate_comma_separated_integer_list`::"
+    },
+    "previous_target": {
+      "other": "``CommaSeparatedIntegerField`` är föråldrad till förmån för :class:`~django.db.models.CharField` med :func:`~django.core.validators.validate_comma_separated_integer_list` validator::"
+    },
+    "readback_verified": true
   }
 ]
