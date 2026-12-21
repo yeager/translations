@@ -9527,5 +9527,122 @@
       "other": "Indexsidorna kan hänvisas till med rollen :rst:role:`ref` genom att kombinera domännamnet med indexets värde för ``name``. Exempelvis kan ``RecipeIndex`` anges med ``:ref:`recipe-recipe``` och ``IngredientIndex`` med ``:ref:`recipe-ingredient```."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--adding_domain:s:8b39fe77c953b0723d7156354e7fc889",
+    "source": {
+      "other": "Moving on, we can see that we've defined ``initial_data``. The values defined in ``initial_data`` will be copied to ``env.domaindata[domain_name]`` as the initial data of the domain, and domain instances can access it via ``self.data``. We see that we have defined two items in ``initial_data``: ``recipes`` and ``recipe_ingredients``. Each contains a list of all objects defined (i.e. all recipes) and a hash that maps a canonical ingredient name to the list of objects. The way we name objects is common across our extension and is defined in the ``get_full_qualified_name`` method. For each object created, the canonical name is ``recipe.<recipename>``, where ``<recipename>`` is the name the documentation writer gives the object (a recipe). This enables the extension to use different object types that share the same name. Having a canonical name and central place for our objects is a huge advantage. Both our indices and our cross-referencing code use this feature."
+    },
+    "target": {
+      "other": "Därefter ser vi att vi har definierat ``initial_data``. Värdena i ``initial_data`` kopieras till ``env.domaindata[domain_name]`` som domänens startdata, och domäninstanserna kommer åt dem via ``self.data``. Vi har definierat två poster i ``initial_data``, ``recipes`` och ``recipe_ingredients``. De innehåller en lista över alla definierade objekt (alltså recept) respektive en hashtabell som kopplar ett kanoniskt ingrediensnamn till en lista med objekt. Namnen följer en gemensam konvention i tillägget som definieras i metoden ``get_full_qualified_name``. Varje objekt får namnet ``recipe.<recipename>``, där ``<recipename>`` är namnet som dokumentationsförfattaren anger. Därmed kan tillägget använda olika objekttyper med samma namn. Kanoniska namn och en gemensam plats för objekten är en stor fördel. Både indexen och korsreferenskoden använder detta."
+    },
+    "previous_target": {
+      "other": "Därefter ser vi att ``initial_data`` har definierats. Värdena i ``initial_data`` kopieras till ``env.domaindata[domain_name]`` som domänens startdata, och domäninstanserna kommer åt dem via ``self.data``. ``initial_data`` innehåller två poster: ``recipes`` och ``recipe_ingredients``. Den första är en lista över alla definierade objekt (alltså recept), och den andra är en ordlista som kopplar ett kanoniskt ingrediensnamn till en lista med objekt. Objektens namn följer samma konvention i hela tillägget och skapas av metoden ``get_full_qualified_name``. Varje objekt får namnet ``recipe.<recipename>``, där ``<recipename>`` är namnet som dokumentationsförfattaren anger. På så sätt kan tillägget använda olika objekttyper med samma namn. Det är en stor fördel att ha kanoniska namn och en gemensam plats för objekten. Både indexen och korsreferenskoden använder detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:603eeead6721259ec47d9c88c5ff602a",
+    "source": {
+      "other": "The objective of this tutorial is to create an extension that adds support for new type for autodoc. This autodoc extension will format the ``IntEnum`` class from Python standard library. (module ``enum``)"
+    },
+    "target": {
+      "other": "Målet med handledningen är att skapa ett tillägg som ger autodoc stöd för en ny typ. Tillägget formaterar klassen ``IntEnum`` från Pythons standardbibliotek (modulen ``enum``)."
+    },
+    "previous_target": {
+      "other": "Målet med denna handledning är att skapa ett tillägg som lägger till stöd för ny typ för autodoc. Denna autodoc-förlängning kommer att formatera klassen ``IntEnum`` från Python standardbibliotek. (modul ``enum``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:d9bc6198f5df4233db2c04177b9fa109",
+    "source": {
+      "other": "We want the extension that will create auto-documentation for IntEnum. ``IntEnum`` is the integer enum class from standard library ``enum`` module."
+    },
+    "target": {
+      "other": "Vi vill ha ett tillägg som skapar automatisk dokumentation för IntEnum. ``IntEnum`` är klassen för heltalsuppräkningar i standardbibliotekets modul ``enum``."
+    },
+    "previous_target": {
+      "other": "Vi vill ha tillägget som skapar automatisk dokumentation för IntEnum. ``IntEnum`` är klassen för heltalsenum från standardbibliotekets ``enum`` modul."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:81b42ba2fcdb7463d652335a8b5da543",
+    "source": {
+      "other": "The generated documentation will have all the enum possible values with names."
+    },
+    "target": {
+      "other": "Den genererade dokumentationen ska innehålla alla uppräkningens möjliga värden och deras namn."
+    },
+    "previous_target": {
+      "other": "Den genererade dokumentationen kommer att ha alla möjliga värden i enum med namn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:8f241cad9efe11d14ce1b66236507277",
+    "source": {
+      "other": "We need the same setup as in :ref:`the previous extensions <tutorial-extend-build>`. This time, we will be putting out extension in a file called :file:`autodoc_intenum.py`. The :file:`my_enums.py` will contain the sample enums we will document."
+    },
+    "target": {
+      "other": "Vi behöver samma upplägg som i :ref:`de tidigare tilläggen <tutorial-extend-build>`. Den här gången placerar vi tillägget i filen :file:`autodoc_intenum.py`. Filen :file:`my_enums.py` innehåller de exempel på uppräkningar som vi ska dokumentera."
+    },
+    "previous_target": {
+      "other": "Vi behöver samma upplägg som i :ref:`de tidigare tilläggen <tutorial-extend-build>`. Den här gången kommer vi att lägga ut tillägget i en fil som heter :file:`autodoc_intenum.py`. Filen :file:`my_enums.py` kommer att innehålla de exempel på enumer som vi kommer att dokumentera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:76f9d2b68f5e31d6e754aa521cefcadb",
+    "source": {
+      "other": "The :meth:`~sphinx.application.Sphinx.setup_extension` method will pull the autodoc extension because our new extension depends on autodoc. :meth:`~sphinx.application.Sphinx.add_autodocumenter` is the method that registers our new auto documenter class."
+    },
+    "target": {
+      "other": "Metoden :meth:`~sphinx.application.Sphinx.setup_extension` läser in autodoc-tillägget eftersom vårt nya tillägg är beroende av autodoc. Metoden :meth:`~sphinx.application.Sphinx.add_autodocumenter` registrerar vår nya dokumenteringsklass."
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~sphinx.application.Sphinx.setup_extension` kommer att dra autodoc-tillägget eftersom vårt nya tillägg är beroende av autodoc. :meth:`~sphinx.application.Sphinx.add_autodocumenter` är den metod som registrerar vår nya autodocumenterklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:8975e3641ac596982f1ba04019e5b64d",
+    "source": {
+      "other": "There are several different documenter classes such as ``MethodDocumenter`` or ``AttributeDocumenter`` available in the autodoc extension but our new class is the subclass of ``ClassDocumenter`` which a documenter class used by autodoc to document classes."
+    },
+    "target": {
+      "other": "Det finns flera dokumenteringsklasser i autodoc-tillägget, till exempel ``MethodDocumenter`` och ``AttributeDocumenter``. Vår nya klass är dock en underklass till ``ClassDocumenter``, den dokumenteringsklass som autodoc använder för att dokumentera klasser."
+    },
+    "previous_target": {
+      "other": "Det finns flera olika dokumenteringsklasser som ``MethodDocumenter`` eller ``AttributeDocumenter`` tillgängliga i autodoc-tillägget men vår nya klass är en underklass till ``ClassDocumenter`` som är en dokumenteringsklass som används av autodoc för att dokumentera klasser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:1cbea7b8e1c89d9e0fdafff693abd1d8",
+    "source": {
+      "other": "This is the definition of our new the auto-documenter class:"
+    },
+    "target": {
+      "other": "Detta är definitionen av vår nya dokumenteringsklass:"
+    },
+    "previous_target": {
+      "other": "Detta är definitionen av vår nya klass auto-documenter:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:sphinx-doc:p:sphinx-doc:r:development--tutorials--autodoc_ext:s:d22b182ffa8d871d2f0d638ae184e1f5",
+    "source": {
+      "other": "the larger the number the higher is the priority. We want our documenter be higher priority than the parent."
+    },
+    "target": {
+      "other": "Ju större tal, desto högre prioritet. Vi vill att vår dokumenteringsklass ska ha högre prioritet än basklassen."
+    },
+    "previous_target": {
+      "other": "ju större siffra desto högre prioritet. Vi vill att vår dokumentatör ska ha högre prioritet än föräldern."
+    },
+    "readback_verified": true
   }
 ]
