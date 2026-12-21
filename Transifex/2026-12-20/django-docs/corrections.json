@@ -62359,5 +62359,109 @@
       "other": ":meth:`.QuerySet.update` används för att spara ändringarna, så det här är effektivare än att iterera genom listan med modeller och anropa ``save()`` på var och en av dem, men det har några förbehåll:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e78f4136cff9ab075a4c9b380a201a7b",
+    "source": {
+      "other": "When updating a large number of objects, be aware that ``bulk_update()`` prepares all of the ``WHEN`` clauses for every object across all batches before executing any queries. This can require more memory than expected. To reduce memory usage, you can use an approach like this::"
+    },
+    "target": {
+      "other": "När du uppdaterar ett stort antal objekt bör du tänka på att ``bulk_update()`` förbereder alla ``WHEN``-klausuler för varje objekt i samtliga omgångar innan några frågor körs. Det kan kräva mer minne än väntat. För att minska minnesanvändningen kan du göra så här::"
+    },
+    "previous_target": {
+      "other": "När du uppdaterar ett stort antal objekt bör du vara medveten om att ``bulk_update()`` förbereder alla ``WHEN``-klausuler för varje objekt i alla batchar innan några frågor körs. Detta kan kräva mer minne än förväntat. För att minska minnesanvändningen kan du använda en metod som denna:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d6b1b7e1fce648ebb7f6e586a66fa71e",
+    "source": {
+      "other": "Updating fields defined on multi-table inheritance ancestors will incur an extra query per ancestor."
+    },
+    "target": {
+      "other": "Om du uppdaterar fält som definierats i överordnade modeller vid arv över flera tabeller krävs en extra fråga per överordnad modell."
+    },
+    "previous_target": {
+      "other": "Uppdatering av fält som definieras på förfäder med flera tabeller kommer att medföra en extra fråga per förfader."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a99c46c001ae4db9f29864b5042e800b",
+    "source": {
+      "other": "When an individual batch contains duplicates, only the first instance in that batch will result in an update."
+    },
+    "target": {
+      "other": "Om en omgång innehåller dubbletter uppdateras bara den första förekomsten i omgången."
+    },
+    "previous_target": {
+      "other": "När en enskild batch innehåller dubbletter kommer endast den första förekomsten i den batchen att resultera i en uppdatering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da32a6d7a93cf369ea6fa9be968477cf",
+    "source": {
+      "other": "The number of objects updated returned by the function may be fewer than the number of objects passed in. This can be due to duplicate objects passed in which are updated in the same batch or race conditions such that objects are no longer present in the database."
+    },
+    "target": {
+      "other": "Antalet uppdaterade objekt som funktionen returnerar kan vara mindre än antalet objekt som skickades in. Det kan bero på att dubbletter uppdateras i samma omgång eller på kapplöpningstillstånd som gör att objekten inte längre finns i databasen."
+    },
+    "previous_target": {
+      "other": "Det antal uppdaterade objekt som returneras av funktionen kan vara färre än det antal objekt som skickades in. Detta kan bero på duplicerade objekt som skickas in och som uppdateras i samma batch eller tävlingsförhållanden som gör att objekten inte längre finns i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:37ada6c0509a23f9ed83ed12ea2af023",
+    "source": {
+      "other": "The ``batch_size`` parameter controls how many objects are saved in a single query. The default is to update all objects in one batch, except for SQLite and Oracle which have restrictions on the number of variables used in a query."
+    },
+    "target": {
+      "other": "Parametern ``batch_size`` styr hur många objekt som sparas i en enda fråga. Som standard uppdateras alla objekt i en omgång, utom i SQLite och Oracle som begränsar antalet variabler i en fråga."
+    },
+    "previous_target": {
+      "other": "Parametern ``batch_size`` styr hur många objekt som sparas i en enda fråga. Standardinställningen är att uppdatera alla objekt i en batch, med undantag för SQLite och Oracle som har begränsningar för antalet variabler som används i en fråga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2b713f510957a425e30421b0e96558f8",
+    "source": {
+      "other": "A ``count()`` call performs a ``SELECT COUNT(*)`` behind the scenes, so you should always use ``count()`` rather than loading all of the record into Python objects and calling ``len()`` on the result (unless you need to load the objects into memory anyway, in which case ``len()`` will be faster)."
+    },
+    "target": {
+      "other": "Ett anrop till ``count()`` utför en ``SELECT COUNT(*)`` i bakgrunden. Använd därför alltid ``count()`` i stället för att läsa in alla poster som Python-objekt och anropa ``len()`` på resultatet. Om du ändå behöver läsa in objekten i minnet går dock ``len()`` snabbare."
+    },
+    "previous_target": {
+      "other": "Ett ``count()``-anrop utför en ``SELECT COUNT(*)`` bakom kulisserna, så du bör alltid använda ``count()`` hellre än att ladda alla poster i Python-objekt och anropa ``len()`` på resultatet (såvida du inte behöver ladda objekten i minnet ändå, i vilket fall ``len()`` kommer att vara snabbare)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7c25db8f38901070dcfe06c62e87d6c4",
+    "source": {
+      "other": "Note that if you want the number of items in a ``QuerySet`` and are also retrieving model instances from it (for example, by iterating over it), it's probably more efficient to use ``len(queryset)`` which won't cause an extra database query like ``count()`` would."
+    },
+    "target": {
+      "other": "Om du vill veta antalet objekt i en ``QuerySet`` och även hämtar modellinstanser från den, till exempel genom att iterera över den, är det troligen effektivare att använda ``len(queryset)``. Det orsakar ingen extra databasfråga som ``count()`` gör."
+    },
+    "previous_target": {
+      "other": "Observera att om du vill ha antalet objekt i en ``QuerySet`` och även hämtar modellinstanser från den (t.ex. genom att iterera över den), är det förmodligen effektivare att använda ``len(queryset)`` som inte orsakar en extra databasfråga som ``count()`` skulle göra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d0ee9e6a4084e59b36620e71ec74879a",
+    "source": {
+      "other": "If the queryset has already been fully retrieved, ``count()`` will use that length rather than perform an extra database query."
+    },
+    "target": {
+      "other": "Om frågemängden redan har hämtats i sin helhet använder ``count()`` dess längd i stället för att göra en extra databasfråga."
+    },
+    "previous_target": {
+      "other": "Om frågeuppsättningen redan har hämtats i sin helhet kommer ``count()`` att använda den längden i stället för att göra en extra databasförfrågan."
+    },
+    "readback_verified": true
   }
 ]
