@@ -21955,5 +21955,83 @@
       "other": "För en funktionsutgåva, ta bort rubriken ``UNDER DEVELOPMENT`` högst upp i utgåvan, ta bort prefixet ``Expected`` och uppdatera utgivningsdatumet, om det behövs (:commit:`exempel commit <1994a2643881a9e3f9fa8d3e0794c1a9933a1831>`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:44cd99cd617889d2311c0640a1cdf792",
+    "source": {
+      "other": "Update the version number in ``django/__init__.py`` for the release. Please see `notes on setting the VERSION tuple`_ below for details on ``VERSION`` (:commit:`example commit <2719a7f8c161233f45d34b624a9df9392c86cc1b>`)."
+    },
+    "target": {
+      "other": "Uppdatera versionsnumret i ``django/__init__.py`` inför utgivningen. Se `notes on setting the VERSION tuple`_ nedan för information om ``VERSION`` (:commit:`exempel på incheckning <2719a7f8c161233f45d34b624a9df9392c86cc1b>`)."
+    },
+    "previous_target": {
+      "other": "Uppdatera versionsnumret i ``django/__init__.py`` för utgåvan. Vänligen se `notes on setting the VERSION tuple`_ nedan för detaljer om ``VERSION`` (:commit:`example commit <2719a7f8c161233f45d34b624a9df9392c86cc1b>`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:59dc139600d8f2afb69404a826062178",
+    "source": {
+      "other": "If this is a pre-release package also update the \"Development Status\" trove classifier in ``pyproject.toml`` to reflect this. An ``rc`` pre-release should not change the trove classifier (:commit:`example commit for alpha release <759921c8e9ad151932fc913ab429fef0a6112ef8>`, :commit:`example commit for beta release <25fec8940b24107e21314ab6616e18ce8dec1c1c>`)."
+    },
+    "target": {
+      "other": "Om det är ett förhandsutgivet paket uppdaterar du även Trove-klassificeringen ”Development Status” i ``pyproject.toml``. För en ``rc``-version ska klassificeringen vara oförändrad (:commit:`exempel för alfaversion <759921c8e9ad151932fc913ab429fef0a6112ef8>`, :commit:`exempel för betaversion <25fec8940b24107e21314ab6616e18ce8dec1c1c>`)."
+    },
+    "previous_target": {
+      "other": "Om det här är ett paket som släppts före utgivningen ska du även uppdatera trove-klassificeraren \"Development Status\" i ``pyproject.toml`` för att återspegla detta. En ``rc``-förutgåva bör inte ändra trove-klassificeringen (:commit:`example commit for alpha release <759921c8e9ad151932fc913ab429fef0a6112ef8>`, :commit:`example commit for beta release <25fec8940b24107e21314ab6616e18ce8dec1c1c>`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:450eb221f7ee97543090dda47945b0ac",
+    "source": {
+      "other": "Otherwise, make sure the classifier is set to ``Development Status :: 5 - Production/Stable``."
+    },
+    "target": {
+      "other": "Kontrollera annars att klassificeringen är ``Development Status :: 5 - Production/Stable``."
+    },
+    "previous_target": {
+      "other": "Annars, se till att klassificeraren är inställd på ``Development Status :: 5 - Produktion/Stabil``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:60050f8e1eb7d0333356421bf3c678e9",
+    "source": {
+      "other": "Run ``SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) python -m build`` to generate the release packages. This will create the release artifacts (tarball and wheel) in a ``dist/`` directory."
+    },
+    "target": {
+      "other": "Kör ``SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) python -m build`` för att skapa utgivningspaketen. Då skapas utgivningsfilerna (tar-arkiv och wheel-paket) i katalogen ``dist/``."
+    },
+    "previous_target": {
+      "other": "Kör ``SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) python -m build`` för att skapa utgåvepaketen. Då skapas utgåveartefakterna (tarball och wheel) i katalogen ``dist/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:b73753644328b92cc6b3c9255090db16",
+    "source": {
+      "other": "Generate the hashes of the release packages:"
+    },
+    "target": {
+      "other": "Beräkna hashvärdena för utgivningspaketen:"
+    },
+    "previous_target": {
+      "other": "Generera hasharna för releasepaketen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9d49f9c489b6a91d5d35678c8ca06ca0",
+    "source": {
+      "other": "Sign the checksum file (``gpg --clearsign --digest-algo SHA256 Django-<version>.checksum.txt``). This generates a signed document, ``Django-<version>.checksum.txt.asc`` which you can then verify using ``gpg --verify Django-<version>.checksum.txt.asc``."
+    },
+    "target": {
+      "other": "Signera kontrollsummefilen (``gpg --clearsign --digest-algo SHA256 Django-<version>.checksum.txt``). Då skapas det signerade dokumentet ``Django-<version>.checksum.txt.asc``, som du kan verifiera med ``gpg --verify Django-<version>.checksum.txt.asc``."
+    },
+    "previous_target": {
+      "other": "Signera checksummefilen (``gpg --clearsign --digest-algo SHA256 Django-<version>.checksum.txt``). Detta genererar ett signerat dokument, ``Django-<version>.checksum.txt.asc`` som du sedan kan verifiera med ``gpg --verify Django-<version>.checksum.txt.asc``."
+    },
+    "readback_verified": true
   }
 ]
