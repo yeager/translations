@@ -474,3 +474,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## e2openplugin-openwebif
 
 123 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Datumformat och tekniska identifierare bevarade. Senaste GitHub-release 2.4.1 (2026-11-02).
+
+## koma
+
+169 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v1.3.9 (2026-03-10).
