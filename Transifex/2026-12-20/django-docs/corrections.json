@@ -33473,5 +33473,148 @@
       "other": "Mer information om bulkdeletion finns i dokumentationen om :ref:`object deletion <topics-db-queries-delete>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cacc5942ae066e2a1e91be82bd30cd3",
+    "source": {
+      "other": "The easiest way to explain actions is by example, so let's dive in."
+    },
+    "target": {
+      "other": "Det enklaste sättet att förklara åtgärder är med ett exempel."
+    },
+    "previous_target": {
+      "other": "Det enklaste sättet att förklara åtgärder är genom exempel, så låt oss dyka ner i det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f98c95b69a4acaf8d46666aa4ab65ac",
+    "source": {
+      "other": "A common task we might perform with a model like this is to update an article's status from \"draft\" to \"published\". We could easily do this in the admin one article at a time, but if we wanted to bulk-publish a group of articles, it'd be tedious. So, let's write an action that lets us change an article's status to \"published.\""
+    },
+    "target": {
+      "other": "En vanlig uppgift är att ändra en artikels status från ”utkast” till ”publicerad”. I administrationsgränssnittet kan vi enkelt göra det för en artikel i taget, men det blir tidsödande om vi vill publicera en hel grupp. Vi skriver därför en åtgärd som ändrar artikelns status till ”publicerad”."
+    },
+    "previous_target": {
+      "other": "En vanlig uppgift som vi kan utföra med en sådan här modell är att uppdatera en artikels status från \"utkast\" till \"publicerad\". Vi kan enkelt göra detta i administratören för en artikel i taget, men om vi vill masspublicera en grupp artiklar skulle det vara tråkigt. Så låt oss skriva en åtgärd som låter oss ändra en artikels status till \"publicerad\""
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0e074704a9d9b723ae8d00388eb9f2b9",
+    "source": {
+      "other": "Writing action functions"
+    },
+    "target": {
+      "other": "Skriva åtgärdsfunktioner"
+    },
+    "previous_target": {
+      "other": "Skriva handlingsfunktioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f803c1d80597f00308d430be77d4057",
+    "source": {
+      "other": "First, we'll need to write a function that gets called when the action is triggered from the admin. Action functions are regular functions that take three arguments:"
+    },
+    "target": {
+      "other": "Först behöver vi skriva en funktion som anropas när åtgärden utlöses i administrationsgränssnittet. Åtgärdsfunktioner är vanliga funktioner som tar tre argument:"
+    },
+    "previous_target": {
+      "other": "Först måste vi skriva en funktion som anropas när åtgärden utlöses från administratören. Åtgärdsfunktioner är vanliga funktioner som tar tre argument:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0ec725aca4e839ad03ad4c0172151d89",
+    "source": {
+      "other": "For the best performance, we're using the queryset's :ref:`update method <topics-db-queries-update>`. Other types of actions might need to deal with each object individually; in these cases we'd iterate over the queryset::"
+    },
+    "target": {
+      "other": "För bästa prestanda använder vi queryset-objektets :ref:`uppdateringsmetod <topics-db-queries-update>`. Andra typer av åtgärder kan behöva hantera varje objekt för sig. Då kan vi iterera över queryset-objektet::"
+    },
+    "previous_target": {
+      "other": "För bästa prestanda använder vi querysets :ref:`uppdateringsmetod <topics-db-queries-update>`. Andra typer av åtgärder kan behöva hantera varje objekt individuellt; i dessa fall skulle vi iterera över queryset::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:321f4e9ad592ac495f0a040c43c21cea",
+    "source": {
+      "other": "That's actually all there is to writing an action! However, we'll take one more optional-but-useful step and give the action a \"nice\" title in the admin. By default, this action would appear in the action list as \"Make published\" -- the function name, with underscores replaced by spaces. That's fine, but we can provide a better, more human-friendly name by using the :func:`~django.contrib.admin.action` decorator on the ``make_published`` function::"
+    },
+    "target": {
+      "other": "Det är faktiskt allt som krävs för att skriva en åtgärd! Vi tar ändå ett valfritt men användbart steg till och ger åtgärden en tydlig titel i administrationsgränssnittet. Som standard visas åtgärden i listan som ”Make published” – funktionsnamnet med understrecken ersatta av mellanslag. Vi kan ge den ett mer lättläst namn genom att använda dekoratorn :func:`~django.contrib.admin.action` på funktionen ``make_published``::"
+    },
+    "previous_target": {
+      "other": "Det är faktiskt allt som krävs för att skriva en åtgärd! Vi ska dock ta ytterligare ett valfritt men användbart steg och ge åtgärden en \"fin\" titel i admin. Som standard visas den här åtgärden i åtgärdslistan som \"Gör publicerad\" - funktionsnamnet, med understreck ersatta av mellanslag. Det är bra, men vi kan ge ett bättre, mer människovänligt namn genom att använda :func:`~django.contrib.admin.action`-dekoratorn på ``make_published``-funktionen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0558ea7cce8813d1ba387560837c0d73",
+    "source": {
+      "other": "This might look familiar; the admin's :attr:`~django.contrib.admin.ModelAdmin.list_display` option uses a similar technique with the :func:`~django.contrib.admin.display` decorator to provide human-readable descriptions for callback functions registered there, too."
+    },
+    "target": {
+      "other": "Det här kanske känns bekant. Alternativet :attr:`~django.contrib.admin.ModelAdmin.list_display` i administrationsgränssnittet använder en liknande teknik med dekoratorn :func:`~django.contrib.admin.display` för att ge läsbara beskrivningar åt återanropsfunktioner som registreras där."
+    },
+    "previous_target": {
+      "other": "Detta kanske ser bekant ut; admins :attr:`~django.contrib.admin.ModelAdmin.list_display`-alternativ använder en liknande teknik med :func:`~django.contrib.admin.display`-dekoratorn för att tillhandahålla mänskligt läsbara beskrivningar för återuppringningsfunktioner som registreras där också."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ade6e6dc24567a7bd99bc29a698a4110",
+    "source": {
+      "other": "Adding actions to the :class:`ModelAdmin`"
+    },
+    "target": {
+      "other": "Lägga till åtgärder i :class:`ModelAdmin`"
+    },
+    "previous_target": {
+      "other": "Lägga till åtgärder till :class:`ModelAdmin`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:005f3dca7d2b64d3f513bf2a29304d02",
+    "source": {
+      "other": "Next, we'll need to inform our :class:`ModelAdmin` of the action. This works just like any other configuration option. So, the complete ``admin.py`` with the action and its registration would look like::"
+    },
+    "target": {
+      "other": "Därefter behöver vi lägga till åtgärden i vår :class:`ModelAdmin`. Det fungerar som för andra konfigurationsalternativ. Hela ``admin.py`` med åtgärden och dess registrering ser då ut så här::"
+    },
+    "previous_target": {
+      "other": "Därefter måste vi informera vår :class:`ModelAdmin` om åtgärden. Detta fungerar precis som alla andra konfigurationsalternativ. Så, den kompletta ``admin.py`` med åtgärden och dess registrering skulle se ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:73769ab3c5f5842324729ec9ad350cd7",
+    "source": {
+      "other": "If there are foreseeable error conditions that may occur while running your action, you should gracefully inform the user of the problem. This means handling exceptions and using :meth:`django.contrib.admin.ModelAdmin.message_user` to display a user friendly description of the problem in the response."
+    },
+    "target": {
+      "other": "Om du kan förutse fel som kan uppstå när åtgärden körs bör du informera användaren om problemet på ett tydligt sätt. Hantera undantagen och använd :meth:`django.contrib.admin.ModelAdmin.message_user` för att visa en användarvänlig beskrivning av problemet i svaret."
+    },
+    "previous_target": {
+      "other": "Om det finns förutsebara felförhållanden som kan uppstå när du kör din åtgärd, bör du på ett elegant sätt informera användaren om problemet. Detta innebär att hantera undantag och använda :meth:`django.contrib.admin.ModelAdmin.message_user` för att visa en användarvänlig beskrivning av problemet i svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:73edae8d560cfbed380e984962e5d470",
+    "source": {
+      "other": "Advanced action techniques"
+    },
+    "target": {
+      "other": "Avancerade tekniker för åtgärder"
+    },
+    "previous_target": {
+      "other": "Avancerade handlingstekniker"
+    },
+    "readback_verified": true
   }
 ]
