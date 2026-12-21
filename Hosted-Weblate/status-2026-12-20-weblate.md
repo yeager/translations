@@ -666,3 +666,7 @@ gnulinux-virus-faq: 19 verifierade ändringar. Lint, stavning och TBX kontroller
 ## getgnulinux
 
 how-to-misunderstand-free-software: 32 ändringar verifierade. Lint, stavning och TBX kontrollerade.
+
+## getgnulinux
+
+how-to-misunderstand-free-software: 32 ändringar nu verifierade, inklusive HTML-entiteten för et-tecken.
