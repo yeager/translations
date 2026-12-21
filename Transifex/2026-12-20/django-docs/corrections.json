@@ -96185,5 +96185,96 @@
       "other": "För appar med migreringar kommer ``allow_migrate`` nu att godkännas :ref:`historical models <historical-models>`, som är speciella versionerade modeller utan anpassade attribut, metoder eller chefer. Se till att dina ``allow_migrate``-metoder endast hänvisar till fält eller andra objekt i ``model._meta``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2a14f7d211530cc810b813fa5bb931ce",
+    "source": {
+      "other": "Instead, you are encouraged to load initial data in migrations if you need it (using the ``RunPython`` operation and your model classes); this has the added advantage that your initial data will not need updating every time you change the schema."
+    },
+    "target": {
+      "other": "Läs i stället in startdata i migreringar om du behöver dem, med hjälp av åtgärden ``RunPython`` och dina modellklasser. Då behöver startdata inte uppdateras varje gång du ändrar schemat."
+    },
+    "previous_target": {
+      "other": "Istället uppmuntras du att ladda initiala data i migreringar om du behöver det (med hjälp av ``RunPython``-operationen och dina modellklasser); detta har den extra fördelen att dina initiala data inte behöver uppdateras varje gång du ändrar schemat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19a9a4a2cf891ed34e693b9f315b55d1",
+    "source": {
+      "other": "Additionally, like the rest of Django's old ``syncdb`` code, ``initial_data`` has been started down the deprecation path and will be removed in Django 1.9."
+    },
+    "target": {
+      "other": "Dessutom har utfasningen av ``initial_data`` inletts, precis som för resten av Djangos gamla ``syncdb``-kod, och funktionen tas bort i Django 1.9."
+    },
+    "previous_target": {
+      "other": "Dessutom har ``initial_data``, precis som resten av Djangos gamla ``syncdb``-kod, börjat avskrivas och kommer att tas bort i Django 1.9."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5cbd6f0bb4e71c74a44738b36e69668b",
+    "source": {
+      "other": "Django now requires all Field classes and all of their constructor arguments to be serializable. If you modify the constructor signature in your custom Field in any way, you'll need to implement a ``deconstruct()`` method; we've expanded the custom field documentation with :ref:`instructions on implementing this method <custom-field-deconstruct-method>`."
+    },
+    "target": {
+      "other": "Django kräver nu att alla Field-klasser och deras konstruktörsargument är serialiserbara. Om du ändrar konstruktörens signatur i ett anpassat fält måste du implementera en metod ``deconstruct()``. Vi har utökat dokumentationen om anpassade fält med :ref:`instruktioner för att implementera metoden <custom-field-deconstruct-method>`."
+    },
+    "previous_target": {
+      "other": "Django kräver nu att alla Field-klasser och alla deras konstruktörsargument är serialiserbara. Om du ändrar konstruktörsignaturen i ditt anpassade fält på något sätt måste du implementera en ``deconstruct()``-metod; vi har utökat dokumentationen för anpassade fält med :ref:`instruktioner om hur du implementerar den här metoden <custom-field-deconstruct-method>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1b878ad7f4eedbcf42ad3ddfd3068dae",
+    "source": {
+      "other": "App-loading changes"
+    },
+    "target": {
+      "other": "Ändringar i appladdningen"
+    },
+    "previous_target": {
+      "other": "Ändringar i app-laddning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6cf017df4ee0933dcfce8b7fd73f0513",
+    "source": {
+      "other": "If you're using Django in a plain Python script — rather than a management command — and you rely on the :envvar:`DJANGO_SETTINGS_MODULE` environment variable, you must now explicitly initialize Django at the beginning of your script with:"
+    },
+    "target": {
+      "other": "Om du använder Django i ett vanligt Python-skript och förlitar dig på miljövariabeln :envvar:`DJANGO_SETTINGS_MODULE` måste du nu uttryckligen initiera Django i början av skriptet. Detta gäller när du inte använder ett hanteringskommando. Skriv följande:"
+    },
+    "previous_target": {
+      "other": "Om du använder Django i ett vanligt Python-skript - snarare än ett managementkommando - och du förlitar dig på miljövariabeln :envvar:`DJANGO_SETTINGS_MODULE`, måste du nu uttryckligen initiera Django i början av ditt skript med:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c402422239caab870c5d816049075848",
+    "source": {
+      "other": "Otherwise, you will hit an ``AppRegistryNotReady`` exception."
+    },
+    "target": {
+      "other": "Annars utlöses ett ``AppRegistryNotReady``-undantag."
+    },
+    "previous_target": {
+      "other": "Annars kommer du att få ett ``AppRegistryNotReady`` undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c9464ed2353e046cbe1a7af351858e56",
+    "source": {
+      "other": "If you're still using the former style in your WSGI script, you need to upgrade to the latter, or you will hit an ``AppRegistryNotReady`` exception."
+    },
+    "target": {
+      "other": "Om du fortfarande använder den första varianten i ditt WSGI-skript måste du byta till den andra, annars utlöses ett ``AppRegistryNotReady``-undantag."
+    },
+    "previous_target": {
+      "other": "Om du fortfarande använder den förra stilen i ditt WSGI-skript måste du uppgradera till den senare, annars kommer du att få ett ``AppRegistryNotReady``-undantag."
+    },
+    "readback_verified": true
   }
 ]
