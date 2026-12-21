@@ -6485,5 +6485,161 @@
       "other": "Källan till Djangos egen ``ImageField`` (i :source:`django/db/models/fields/files.py`) är ett bra exempel på hur man kan underklassa ``FileField`` för att stödja en viss typ av fil, eftersom den innehåller alla de tekniker som beskrivs ovan."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9a9e83ca49d4e79969a5fec4832a05b1",
+    "source": {
+      "other": "Cache file attributes wherever possible. Since files may be stored in remote storage systems, retrieving them may cost extra time, or even money, that isn't always necessary. Once a file is retrieved to obtain some data about its content, cache as much of that data as possible to reduce the number of times the file must be retrieved on subsequent calls for that information."
+    },
+    "target": {
+      "other": "Cacha filattribut när det går. Filer kan lagras i fjärrlagringssystem där hämtningen kan kosta både tid och pengar i onödan. När du har hämtat en fil för att få information om innehållet bör du cacha så mycket av informationen som möjligt för att minska antalet senare hämtningar."
+    },
+    "previous_target": {
+      "other": "Cacha filattribut när det är möjligt. Eftersom filer kan lagras i fjärrlagringssystem kan det kosta extra tid, eller till och med pengar, att hämta dem, vilket inte alltid är nödvändigt. När en fil har hämtats för att få information om dess innehåll bör så mycket som möjligt av informationen cachas för att minska antalet gånger som filen måste hämtas vid senare anrop för att få samma information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:88d0ba5c08b4d885cccd6d7ac4e27510",
+    "source": {
+      "other": "Customizing the :djadmin:`shell` command allows adding extra functionality or pre-loading specific modules. To do this, create a new management command that subclasses ``django.core.management.commands.shell.Command`` and overrides the existing ``shell`` management command. For more details, refer to the guide on :ref:`overriding commands <overriding-commands>`."
+    },
+    "target": {
+      "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till funktioner eller läsa in specifika moduler i förväg. Skapa ett nytt hanteringskommando som är en underklass till ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga hanteringskommandot ``shell``. Mer information finns i guiden :ref:`överlagring av kommandon <overriding-commands>`."
+    },
+    "previous_target": {
+      "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till extra funktionalitet eller förladda specifika moduler. För att göra detta skapar du ett nytt hanteringskommando som underklassar ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga hanteringskommandot ``shell``. För mer information, se guiden om :ref:`Överskriva kommandon <overriding-commands>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a4d535d3cb235e5d2f1b62ca11c01698",
+    "source": {
+      "other": "``polls/management/commands/shell.py``"
+    },
+    "target": {
+      "other": "``polls/management/commands/shell.py``"
+    },
+    "previous_target": {
+      "other": "``polls/hantering/kommandon/shell.py``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:12f968e464c4985b4f9b3db60e12bdd5",
+    "source": {
+      "other": "Running this customized ``shell`` command with ``verbosity=2`` would show:"
+    },
+    "target": {
+      "other": "Om du kör det anpassade kommandot ``shell`` med ``verbosity=2`` visas följande:"
+    },
+    "previous_target": {
+      "other": "Att köra detta anpassade ``shell``-kommando med ``verbosity=2`` skulle visa:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c8e8c495dad5269caa0667b3c475bd2c",
+    "source": {
+      "other": "Automatic imports of common utilities, such as ``django.conf.settings``, were added."
+    },
+    "target": {
+      "other": "Automatisk import av vanliga verktyg, till exempel ``django.conf.settings``, har lagts till."
+    },
+    "previous_target": {
+      "other": "Automatisk import av vanliga verktyg, såsom ``django.conf.settings``, har lagts till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:43d35857f1b68b081f4ec0f3149dfc91",
+    "source": {
+      "other": "If an overridden ``shell`` command includes paths that cannot be imported, these errors are shown when ``verbosity`` is set to ``1`` or higher. Duplicate imports are automatically handled."
+    },
+    "target": {
+      "other": "Om ett åsidosatt ``shell``-kommando innehåller sökvägar som inte kan importeras visas felen när ``verbosity`` är inställt på ``1`` eller högre. Dubbla importer hanteras automatiskt."
+    },
+    "previous_target": {
+      "other": "Om ett åsidosatt ``shell``-kommando innehåller sökvägar som inte kan importeras visas dessa fel när ``verbosity`` är inställt på ``1`` eller högre. Duplikatimport hanteras automatiskt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c0087f1b71f1d2b3ad4c900a1e62d4a7",
+    "source": {
+      "other": "Custom backends"
+    },
+    "target": {
+      "other": "Anpassade bakänder"
+    },
+    "previous_target": {
+      "other": "Anpassade backends"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f5f393be24a32e7d19b2916f4046d573",
+    "source": {
+      "other": "Here's how to implement a custom template backend in order to use another template system. A template backend is a class that inherits ``django.template.backends.base.BaseEngine``. It must implement ``get_template()`` and optionally ``from_string()``. Here's an example for a fictional ``foobar`` template library::"
+    },
+    "target": {
+      "other": "Så här implementerar du en anpassad mallbakände för att använda ett annat mallsystem. En mallbakände är en klass som ärver från ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och kan även implementera ``from_string()``. Här är ett exempel för det fiktiva mallbiblioteket ``foobar``::"
+    },
+    "previous_target": {
+      "other": "Så här implementerar du en anpassad mallbackend för att kunna använda ett annat mallsystem. En template backend är en klass som ärver ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och eventuellt ``from_string()``. Här är ett exempel på ett fiktivt mallbibliotek för ``foobar``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:96afa98059921f467c34c94341851630",
+    "source": {
+      "other": "Debug integration for custom engines"
+    },
+    "target": {
+      "other": "Integrering av felsökning för anpassade motorer"
+    },
+    "previous_target": {
+      "other": "Felsökningsintegration för anpassade motorer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4f374058d4e19484375ad76347cf41a7",
+    "source": {
+      "other": "The Django debug page has hooks to provide detailed information when a template error arises. Custom template engines can use these hooks to enhance the traceback information that appears to users. The following hooks are available:"
+    },
+    "target": {
+      "other": "Djangos felsökningssida har krokar som ger detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dem för att förbättra den stackspårning som visas för användarna. Följande krokar är tillgängliga:"
+    },
+    "previous_target": {
+      "other": "Djangos debugsida har hooks för att ge detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dessa hooks för att förbättra den spårningsinformation som visas för användarna. Följande hooks är tillgängliga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:79fa6c0c07c4edd5ebaa055e3d46acdf",
+    "source": {
+      "other": "Template postmortem"
+    },
+    "target": {
+      "other": "Efteranalys av mallfel"
+    },
+    "previous_target": {
+      "other": "Mall för postmortem"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dcfcea2e79721e37bff5cf1141156d15",
+    "source": {
+      "other": "The postmortem appears when :exc:`~django.template.TemplateDoesNotExist` is raised. It lists the template engines and loaders that were used when trying to find a given template. For example, if two Django engines are configured, the postmortem will appear like:"
+    },
+    "target": {
+      "other": "Efteranalysen visas när :exc:`~django.template.TemplateDoesNotExist` kastas. Den listar de mallmotorer och laddare som användes när en viss mall eftersöktes. Om två Django-motorer är konfigurerade kan efteranalysen till exempel se ut så här:"
+    },
+    "previous_target": {
+      "other": "Postmortem visas när :exc:`~django.template.TemplateDoesNotExist` utlöses. Den listar de mallmotorer och laddare som användes när man försökte hitta en viss mall. Om till exempel två Django-motorer är konfigurerade kommer postmortem att se ut så här:"
+    },
+    "readback_verified": true
   }
 ]
