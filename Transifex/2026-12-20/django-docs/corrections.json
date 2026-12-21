@@ -71706,5 +71706,122 @@
       "other": "Om flaggan ``HttpOnly`` ska användas för sessionskakan. Om denna är inställd på ``True`` kommer JavaScript på klientsidan inte att kunna komma åt sessionscookien."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c970558881ee8a8a6d2b8e88bd1ac81",
+    "source": {
+      "other": "HttpOnly_ is a flag included in a Set-Cookie HTTP response header. It's part of the :rfc:`6265#section-4.1.2.6` standard for cookies and can be a useful way to mitigate the risk of a client-side script accessing the protected cookie data."
+    },
+    "target": {
+      "other": "HttpOnly_ är en flagga i HTTP-svarshuvudet Set-Cookie. Den ingår i cookie-standarden :rfc:`6265#section-4.1.2.6` och kan minska risken för att skript på klientsidan får tillgång till skyddade cookie-data."
+    },
+    "previous_target": {
+      "other": "HttpOnly_ är en flagga som ingår i en Set-Cookie HTTP-svarshuvud. Den ingår i standarden :rfc:`6265#section-4.1.2.6` för cookies och kan vara ett användbart sätt att minska risken för att ett skript på klientsidan får tillgång till skyddade cookie-data."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:df45f76bace1f71fee648cae91dbf0f8",
+    "source": {
+      "other": "This makes it less trivial for an attacker to escalate a cross-site scripting vulnerability into full hijacking of a user's session. There aren't many good reasons for turning this off. Your code shouldn't read session cookies from JavaScript."
+    },
+    "target": {
+      "other": "Detta gör det svårare för en angripare att utnyttja en sårbarhet för skript över webbplatsgränser för att helt kapa en användares session. Det finns få goda skäl att stänga av detta. Din kod bör inte läsa sessionskakor från JavaScript."
+    },
+    "previous_target": {
+      "other": "Detta gör det mindre trivialt för en angripare att eskalera en cross-site scripting-sårbarhet till fullständig kapning av en användares session. Det finns inte många bra skäl till att stänga av detta. Din kod bör inte läsa sessionskakor från JavaScript."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d0f7291c801ecc4ad0c1d664e5014b9b",
+    "source": {
+      "other": "The path set on the session cookie. This should either match the URL path of your Django installation or be parent of that path."
+    },
+    "target": {
+      "other": "Sökvägen som anges för sessionskakan. Den bör antingen motsvara URL-sökvägen till din Django-installation eller vara överordnad den sökvägen."
+    },
+    "previous_target": {
+      "other": "Den sökväg som anges i sessionskakan. Denna bör antingen matcha URL-sökvägen i din Django-installation eller vara överordnad den sökvägen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:195908fb9f952e93e676c694b67c3ee4",
+    "source": {
+      "other": "This is useful if you have multiple Django instances running under the same hostname. They can use different cookie paths, and each instance will only see its own session cookie."
+    },
+    "target": {
+      "other": "Detta är användbart om du har flera Django-instanser som körs under samma värdnamn. De kan använda olika sökvägar för cookies, och varje instans ser då bara sin egen sessionskaka."
+    },
+    "previous_target": {
+      "other": "Detta är användbart om du har flera Django-instanser som körs under samma värdnamn. De kan använda olika cookie-sökvägar, och varje instans kommer bara att se sin egen session cookie."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5841b2c5b7a9924115217e34dedcb072",
+    "source": {
+      "other": "The value of the `SameSite`_ flag on the session cookie. This flag prevents the cookie from being sent in cross-site requests thus preventing CSRF attacks and making some methods of stealing session cookie impossible."
+    },
+    "target": {
+      "other": "Värdet på flaggan `SameSite`_ för sessionskakan. Flaggan förhindrar att cookien skickas vid förfrågningar mellan webbplatser och motverkar därmed CSRF-attacker och vissa sätt att stjäla sessionskakor."
+    },
+    "previous_target": {
+      "other": "Värdet på flaggan `SameSite`_ i sessionscookien. Denna flagga förhindrar att cookien skickas i cross-site requests, vilket förhindrar CSRF-attacker och omöjliggör vissa metoder för att stjäla sessionscookies."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9ce7ba2c5ecad709c671d29e52e21b7b",
+    "source": {
+      "other": "For example, for a GitHub-like website this would mean that if a logged-in user follows a link to a private GitHub project posted on a corporate discussion forum or email, GitHub will not receive the session cookie and the user won't be able to access the project. A bank website, however, most likely doesn't want to allow any transactional pages to be linked from external sites so the ``'Strict'`` flag would be appropriate."
+    },
+    "target": {
+      "other": "På en GitHub-liknande webbplats innebär detta exempelvis att GitHub inte får sessionskakan när en inloggad användare följer en länk till ett privat GitHub-projekt som publicerats på ett företags diskussionsforum eller skickats via e-post. En banks webbplats vill däremot sannolikt inte tillåta länkar till transaktionssidor från externa webbplatser. Då är flaggan ``'Strict'`` lämplig."
+    },
+    "previous_target": {
+      "other": "För en GitHub-liknande webbplats skulle detta till exempel innebära att om en inloggad användare följer en länk till ett privat GitHub-projekt som publiceras på ett företags diskussionsforum eller via e-post, kommer GitHub inte att ta emot sessionskakan och användaren kommer inte att kunna komma åt projektet. En banks webbplats vill dock sannolikt inte tillåta att några transaktionssidor länkas från externa webbplatser, så flaggan \"Strict\" skulle vara lämplig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:02b3dd59c0bade8ed295b4282ab5d518",
+    "source": {
+      "other": "In the GitHub scenario, the session cookie would be allowed when following a regular link from an external website and be blocked in CSRF-prone request methods (e.g. ``POST``)."
+    },
+    "target": {
+      "other": "I GitHub-scenariot skulle sessionskakan tillåtas när användaren följer en vanlig länk från en extern webbplats men blockeras vid förfrågningsmetoder som är känsliga för CSRF (t.ex. ``POST``)."
+    },
+    "previous_target": {
+      "other": "I GitHub-scenariot skulle sessionskakan tillåtas när man följer en vanlig länk från en extern webbplats och blockeras i CSRF-benägna förfrågningsmetoder (t.ex. ``POST``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:615bc2673a43d0edbdd26881563bd09c",
+    "source": {
+      "other": "Whether to use a secure cookie for the session cookie. If this is set to ``True``, the cookie will be marked as \"secure\", which means browsers may ensure that the cookie is only sent under an HTTPS connection."
+    },
+    "target": {
+      "other": "Om en säker cookie ska användas för sessionskakan. Om detta sätts till ``True`` markeras cookien som \"secure\", vilket innebär att webbläsare kan se till att den bara skickas över en HTTPS-anslutning."
+    },
+    "previous_target": {
+      "other": "Om en säker cookie ska användas för sessionscookien. Om detta är inställt på ``True`` kommer cookien att markeras som \"säker\", vilket innebär att webbläsare kan se till att cookien endast skickas via en HTTPS-anslutning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:340f23745926dba8cee510af4d7ce0a3",
+    "source": {
+      "other": "Controls where Django stores session data. Included engines are:"
+    },
+    "target": {
+      "other": "Styr var Django lagrar sessionsdata. Följande lagringsmotorer ingår:"
+    },
+    "previous_target": {
+      "other": "Styr var Django lagrar sessionsdata. Inkluderade motorer är:"
+    },
+    "readback_verified": true
   }
 ]
