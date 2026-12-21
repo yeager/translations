@@ -57458,5 +57458,83 @@
       "other": "Ett heltal. Värden är endast tillåtna mellan vissa (databasberoende) punkter. Värden från ``-2147483648`` till ``2147483647`` är kompatibla i alla databaser som stöds av Django."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a391bd256ec6a927ee78866632d8e3d8",
+    "source": {
+      "other": "A field for storing JSON encoded data. In Python the data is represented in its Python native format: dictionaries, lists, strings, numbers, booleans and ``None``."
+    },
+    "target": {
+      "other": "Ett fält för lagring av JSON-kodade data. I Python representeras data i Pythons egna format, alltså ordböcker, listor, strängar, tal, booleska värden och ``None``."
+    },
+    "previous_target": {
+      "other": "Ett fält för lagring av JSON-kodade data. I Python representeras data i Pythons ursprungliga format: ordböcker, listor, strängar, siffror, booleaner och ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:759a4112e1f546b3ce62a75eba6c69f6",
+    "source": {
+      "other": "An optional :class:`json.JSONDecoder` subclass to deserialize the value retrieved from the database. The value will be in the format chosen by the custom encoder (most often a string). Your deserialization may need to account for the fact that you can't be certain of the input type. For example, you run the risk of returning a ``datetime`` that was actually a string that just happened to be in the same format chosen for ``datetime``\\s."
+    },
+    "target": {
+      "other": "En valfri :class:`json.JSONDecoder`-underklass för att deserialisera värdet som hämtas från databasen. Värdet har det format som den anpassade kodaren valt, oftast en sträng. Vid deserialiseringen kan du behöva ta hänsyn till att indatatypen är osäker. Du riskerar exempelvis att returnera ett ``datetime`` som egentligen var en sträng med samma format som valts för ``datetime``-värden."
+    },
+    "previous_target": {
+      "other": "En valfri :class:`json.JSONDecoder`-underklass för att deserialisera värdet som hämtas från databasen. Värdet kommer att ha det format som väljs av den anpassade kodaren (oftast en sträng). Vid avserialiseringen kan du behöva ta hänsyn till att indatatypen inte är säker. Du riskerar till exempel att returnera ett ``datetime`` som egentligen var en sträng och råkade ha samma format som valts för ``datetime``\\s."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:74b9cc793b24f394d6aa805cdcf646cb",
+    "source": {
+      "other": "To query ``JSONField`` in the database, see :ref:`querying-jsonfield`."
+    },
+    "target": {
+      "other": "För att ställa frågor mot ``JSONField`` i databasen, se :ref:`querying-jsonfield`."
+    },
+    "previous_target": {
+      "other": "För att fråga ``JSONField`` i databasen, se :ref:`querying-jsonfield`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:918b524b79d6ba0a6db82e406acb9e14",
+    "source": {
+      "other": "If you give the field a :attr:`~django.db.models.Field.default`, ensure it's a callable such as the :class:`dict` class or a function that returns a fresh object each time. Incorrectly using a mutable object like ``default={}`` or ``default=[]`` creates a mutable default that is shared between all instances."
+    },
+    "target": {
+      "other": "Om du anger :attr:`~django.db.models.Field.default` för fältet ska det vara ett anropsbart objekt, exempelvis klassen :class:`dict` eller en funktion som returnerar ett nytt objekt varje gång. Ett föränderligt objekt som ``default={}`` eller ``default=[]`` skapar ett standardvärde som delas mellan alla instanser."
+    },
+    "previous_target": {
+      "other": "Om du ger fältet en :attr:`~django.db.models.Field.default` ska du se till att det är ett anropbart objekt, till exempel klassen :class:`dict` eller en funktion som returnerar ett nytt objekt varje gång. Att felaktigt använda ett föränderligt objekt som ``default={}`` eller ``default=[]`` skapar ett föränderligt standardvärde som delas mellan alla instanser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3c2275e84aa6db940f97bb4a017c99ca",
+    "source": {
+      "other": "JSON objects are unordered collections of key/value pairs (:rfc:`8259`). Although Python's :class:`dict` preserves insertion order, you should not rely on ``JSONField`` preserving that order when storing and retrieving data."
+    },
+    "target": {
+      "other": "JSON-objekt är oordnade samlingar av nyckel/värde-par (:rfc:`8259`). Även om Pythons :class:`dict` bevarar insättningsordningen bör du inte räkna med att ``JSONField`` bevarar den när data sparas och läses in."
+    },
+    "previous_target": {
+      "other": "JSON-objekt är oordnade samlingar av nyckel/värde-par (:rfc:`8259`). Även om Pythons :class:`dict` bevarar insättningsordningen bör du inte räkna med att ``JSONField`` bevarar den ordningen när data sparas och läses in."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:76beb25c64faf64c26ccd4e50ce68e1f",
+    "source": {
+      "other": ":class:`~django.db.models.Index` and :attr:`.Field.db_index` both create a B-tree index, which isn't particularly helpful when querying ``JSONField``. On PostgreSQL only, you can use :class:`~django.contrib.postgres.indexes.GinIndex` that is better suited."
+    },
+    "target": {
+      "other": ":class:`~django.db.models.Index` och :attr:`.Field.db_index` skapar båda ett B-trädindex, vilket är av begränsad nytta vid frågor mot ``JSONField``. I PostgreSQL kan du använda :class:`~django.contrib.postgres.indexes.GinIndex`, som passar bättre."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.Index` och :attr:`.Field.db_index` skapar båda ett B-trädindex, vilket inte är särskilt användbart när man frågar ``JSONField``. Endast på PostgreSQL kan du använda :class:`~django.contrib.postgres.indexes.GinIndex` som är bättre lämpad."
+    },
+    "readback_verified": true
   }
 ]
