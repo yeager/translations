@@ -53519,5 +53519,109 @@
       "other": "Före :class:`~django.contrib.auth.middleware.RemoteUserMiddleware`, eller någon annan autentiseringsmellanvara som kan utföra en inloggning, och därmed rotera CSRF-token, innan den anropar vidare i mellanvarukedjan."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dbf40bc711d02f9eb52c94c7c5d0ea43",
+    "source": {
+      "other": "Can be placed near the bottom, but since the :ref:`csp_nonce <csp-nonce>` is lazy, ensure any middleware that accesses it is positioned after, so the nonce is generated before this middleware builds the response header."
+    },
+    "target": {
+      "other": "Kan placeras nära slutet, men eftersom :ref:`csp_nonce <csp-nonce>` utvärderas först när den behövs måste alla mellanprogram som använder den placeras efter detta, så att engångsvärdet skapas innan svarshuvudet byggs."
+    },
+    "previous_target": {
+      "other": "Kan placeras nära slutet, men eftersom :ref:`csp_nonce <csp-nonce>` är lat måste middleware som använder den placeras efter denna, så att noncen skapas innan denna middleware bygger svarsrubriken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6392718d4bc09faf012ba94025af3a3e",
+    "source": {
+      "other": "Migration Operations"
+    },
+    "target": {
+      "other": "Migreringsoperationer"
+    },
+    "previous_target": {
+      "other": "Migrationsverksamhet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:721782e8a1809638980467697f8fbcf6",
+    "source": {
+      "other": "Migration files are composed of one or more ``Operation``\\s, objects that declaratively record what the migration should do to your database."
+    },
+    "target": {
+      "other": "Migreringsfiler består av ett eller flera ``Operation``-objekt som deklarativt anger vad migreringen ska göra med databasen."
+    },
+    "previous_target": {
+      "other": "Migreringsfiler består av en eller flera \"Operation\"-objekt, objekt som deklarativt registrerar vad migreringen ska göra med din databas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1eb780cfc611b8c5f50143ff845b5da",
+    "source": {
+      "other": "Django also uses these ``Operation`` objects to work out what your models looked like historically, and to calculate what changes you've made to your models since the last migration so it can automatically write your migrations; that's why they're declarative, as it means Django can easily load them all into memory and run through them without touching the database to work out what your project should look like."
+    },
+    "target": {
+      "other": "Django använder också dessa ``Operation``-objekt för att fastställa hur modellerna såg ut tidigare och beräkna vilka ändringar du har gjort sedan den senaste migreringen, så att migreringarna kan skrivas automatiskt. Därför är de deklarativa. Django kan enkelt läsa in dem i minnet och gå igenom dem utan att röra databasen för att avgöra hur projektet ska se ut."
+    },
+    "previous_target": {
+      "other": "Django använder också dessa ``Operation``-objekt för att räkna ut hur dina modeller såg ut historiskt och för att beräkna vilka ändringar du har gjort i dina modeller sedan den senaste migreringen så att den automatiskt kan skriva dina migreringar; det är därför de är deklarativa, eftersom det betyder att Django enkelt kan ladda dem alla i minnet och köra igenom dem utan att röra databasen för att räkna ut hur ditt projekt ska se ut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4ca9f205f69e1558b4d13ba7b808077b",
+    "source": {
+      "other": "Schema Operations"
+    },
+    "target": {
+      "other": "Schemaoperationer"
+    },
+    "previous_target": {
+      "other": "Schema-verksamhet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e915c4ca94caa84221be515bdfb2015b",
+    "source": {
+      "other": "``CreateModel``"
+    },
+    "target": {
+      "other": "``CreateModel``"
+    },
+    "previous_target": {
+      "other": "``SkapaModell``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0aafa1b3769d5ac1d8812e9fb0d9848d",
+    "source": {
+      "other": "``fields`` is a list of 2-tuples of ``(field_name, field_instance)``. The field instance should be an unbound field (so just ``models.CharField(...)``, rather than a field taken from another model)."
+    },
+    "target": {
+      "other": "``fields`` är en lista med 2-tupler av formen ``(field_name, field_instance)``. Fältinstansen ska vara obunden (alltså bara ``models.CharField(...)`` och inte ett fält från en annan modell)."
+    },
+    "previous_target": {
+      "other": "``fields`` är en lista med 2-tuples av ``(field_name, field_instance)``. Fältinstansen ska vara ett obundet fält (så bara ``models.CharField(...)``, snarare än ett fält som hämtats från en annan modell)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7eddceaed14b882a91cd00163632e4c",
+    "source": {
+      "other": "``bases`` is an optional list of other classes to have this model inherit from; it can contain both class objects as well as strings in the format ``\"appname.ModelName\"`` if you want to depend on another model (so you inherit from the historical version). If it's not supplied, it defaults to inheriting from the standard ``models.Model``."
+    },
+    "target": {
+      "other": "``bases`` är en valfri lista över andra klasser som modellen ska ärva från. Den kan innehålla både klassobjekt och strängar i formatet ``\"appname.ModelName\"`` om modellen ska bero på en annan modell (så att den ärver från den historiska versionen). Om listan inte anges ärver modellen som standard från ``models.Model``."
+    },
+    "previous_target": {
+      "other": "``bases`` är en valfri lista över andra klasser som den här modellen ska ärva från; den kan innehålla både klassobjekt och strängar i formatet ``\"appname.ModelName\"`` om du vill vara beroende av en annan modell (så att du ärver från den historiska versionen). Om den inte anges ärver den som standard från standardmodellen ``models.Model``."
+    },
+    "readback_verified": true
   }
 ]
