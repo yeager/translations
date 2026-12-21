@@ -610,3 +610,7 @@ zsh-komponenten innehåller konkreta exempel på kringgående av begränsningar 
 ## tomato
 
 Programmet: 160 strängar. Butiksbeskrivningar: 2 strängar. Samtliga verifierade på servern. Struktur, markup, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## meshmc
+
+249 strängar verifierade på servern. En tom källsträng lämnades oförändrad. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
