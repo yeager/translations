@@ -762,3 +762,7 @@ Samtliga nio komponenter med ofärdig svenska verifierade på servern. Lint, sta
 ## loot
 
 220 strängar i LOOT och 4 i förordet verifierade. Lint, stavning och TBX kontrollerade. Acceleratorer och pluralformer bevarade.
+
+## subnauticanitrox
+
+25 spelsträngar och 158 webbsträngar verifierade på servern. Lint, stavning och TBX kontrollerade. HTML och variabler bevarade.
