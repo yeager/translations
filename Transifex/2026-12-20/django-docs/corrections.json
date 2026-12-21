@@ -132479,5 +132479,291 @@
       "other": ":tfilter:`urlize` och :tfilter:`urlizetrunc` var föremål för en potentiell överbelastningsattack via vissa indata med ett mycket stort antal parenteser."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:43a61e72612d075538e53795b2f8b803:l:sv",
+    "source": {
+      "other": "CVE-2024-39330: Potential directory-traversal via ``Storage.save()``"
+    },
+    "target": {
+      "other": "CVE-2024-39330: Potentiell katalogtraverseringssårbarhet via ``Storage.save()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-39330: Potentiell katalogtraversering via ``Storage.save()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a5753293b5f13b68aff5d585469a944e:l:sv",
+    "source": {
+      "other": "Derived classes of the :class:`~django.core.files.storage.Storage` base class which override :meth:`generate_filename() <django.core.files.storage.Storage.generate_filename()>` without replicating the file path validations existing in the parent class, allowed for potential directory-traversal via certain inputs when calling :meth:`save() <django.core.files.storage.Storage.save()>`."
+    },
+    "target": {
+      "other": "Underklasser till basklassen :class:`~django.core.files.storage.Storage` som åsidosätter :meth:`generate_filename() <django.core.files.storage.Storage.generate_filename()>` utan att även utföra basklassens validering av filsökvägar kunde utsättas för katalogtraversering med vissa indata vid anrop av :meth:`save() <django.core.files.storage.Storage.save()>`."
+    },
+    "previous_target": {
+      "other": "Härledda klasser av basklassen :class:`~django.core.files.storage.Storage` som åsidosätter :meth:`generate_filename() <django.core.files.storage.Storage.generate_filename()>` utan att replikera valideringen av filvägar som finns i den överordnade klassen, möjliggjorde potentiell katalogtraversering via vissa ingångar vid anrop av :meth:`save() <django.core.files.storage.Storage.save()>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e8f1f7c2727184d342f02d1cc2b7e491:l:sv",
+    "source": {
+      "other": "Built-in ``Storage`` sub-classes were not affected by this vulnerability."
+    },
+    "target": {
+      "other": "Sårbarheten påverkade inte de inbyggda underklasserna till ``Storage``."
+    },
+    "previous_target": {
+      "other": "Inbyggda underklasser av ``Storage`` påverkades inte av denna sårbarhet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:afaf1a8d5852f29b71d4ef7eddc397ae:l:sv",
+    "source": {
+      "other": "CVE-2024-39614: Potential denial-of-service vulnerability in ``get_supported_language_variant()``"
+    },
+    "target": {
+      "other": "CVE-2024-39614: Potentiell överbelastningssårbarhet i ``get_supported_language_variant()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-39614: Potentiell sårbarhet för överbelastningsattack i ``get_supported_language_variant()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75d09802b4065208259e30d7f84d23d0:l:sv",
+    "source": {
+      "other": ":meth:`~django.utils.translation.get_supported_language_variant` was subject to a potential denial-of-service attack when used with very long strings containing specific characters."
+    },
+    "target": {
+      "other": ":meth:`~django.utils.translation.get_supported_language_variant` kunde utsättas för överbelastningsangrepp när funktionen användes med mycket långa strängar som innehöll vissa tecken."
+    },
+    "previous_target": {
+      "other": ":meth:`~django.utils.translation.get_supported_language_variant` var föremål för en potentiell överbelastningsattack när den användes med mycket långa strängar som innehöll specifika tecken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab854585427d35047e62312523fe5c74:l:sv",
+    "source": {
+      "other": "To mitigate this vulnerability, the language code provided to :meth:`~django.utils.translation.get_supported_language_variant` is now parsed up to a maximum length of 500 characters."
+    },
+    "target": {
+      "other": "För att begränsa sårbarheten analyseras språkkoden som skickas till :meth:`~django.utils.translation.get_supported_language_variant` nu upp till en längd på 500 tecken."
+    },
+    "previous_target": {
+      "other": "För att mildra denna sårbarhet analyseras nu språkkoden som tillhandahålls till :meth:`~django.utils.translation.get_supported_language_variant` upp till en maximal längd på 500 tecken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a97343534e9b94a20e4b2663658b39d:l:sv",
+    "source": {
+      "other": "When the language code is over 500 characters, a :exc:`ValueError` will now be raised if ``strict`` is ``True``, or if there is no generic variant and ``strict`` is ``False``."
+    },
+    "target": {
+      "other": "Om språkkoden är längre än 500 tecken utlöses nu :exc:`ValueError` när ``strict`` är ``True``, eller när det saknas en generell variant och ``strict`` är ``False``."
+    },
+    "previous_target": {
+      "other": "När språkkoden är över 500 tecken kommer nu ett :exc:`ValueError` att visas om ``strict`` är ``True``, eller om det inte finns någon generisk variant och ``strict`` är ``False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3da3fcc4b06dc20862ad24faa39288e0:l:sv",
+    "source": {
+      "other": "Django 4.2.15 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.15"
+    },
+    "previous_target": {
+      "other": "Django 4.2.15 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a1ce7188357fee68395c3712ecb770b9:l:sv",
+    "source": {
+      "other": "Django 4.2.15 fixes three security issues with severity \"moderate\", one security issue with severity \"high\", and a regression in 4.2.14."
+    },
+    "target": {
+      "other": "Django 4.2.15 åtgärdar tre säkerhetsproblem med måttlig allvarlighetsgrad, ett med hög allvarlighetsgrad och ett regressionsfel i version 4.2.14."
+    },
+    "previous_target": {
+      "other": "Django 4.2.15 åtgärdar tre säkerhetsproblem med allvarlighetsgrad \"måttlig\", ett säkerhetsproblem med allvarlighetsgrad \"hög\" och en regression i 4.2.14."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:61c8d5ea195359a52772cf403d52ee21:l:sv",
+    "source": {
+      "other": "CVE-2024-41989: Memory exhaustion in ``django.utils.numberformat.floatformat()``"
+    },
+    "target": {
+      "other": "CVE-2024-41989: Minnesbrist i ``django.utils.numberformat.floatformat()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-41989: Minnesutmattning i ``django.utils.numberformat.floatformat()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0f96233f7dbdbfd79581902f4780fd17:l:sv",
+    "source": {
+      "other": "If :tfilter:`floatformat` received a string representation of a number in scientific notation with a large exponent, it could lead to significant memory consumption."
+    },
+    "target": {
+      "other": "Om :tfilter:`floatformat` fick en strängrepresentation av ett tal i exponentform med en stor exponent kunde det leda till hög minnesförbrukning."
+    },
+    "previous_target": {
+      "other": "Om :tfilter:`floatformat` tog emot en strängrepresentation av ett tal i vetenskaplig notation med en stor exponent, kunde det leda till betydande minnesförbrukning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6cb2b42fa6fe0737f1409771c5aa6e59:l:sv",
+    "source": {
+      "other": "To avoid this, decimals with more than 200 digits are now returned as is."
+    },
+    "target": {
+      "other": "För att undvika detta returneras decimaler med fler än 200 siffror nu oförändrade."
+    },
+    "previous_target": {
+      "other": "För att undvika detta returneras nu decimaler med mer än 200 siffror som de är."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2c52650aad0b4c46d34842af7fe13783:l:sv",
+    "source": {
+      "other": "CVE-2024-41990: Potential denial-of-service vulnerability in ``django.utils.html.urlize()``"
+    },
+    "target": {
+      "other": "CVE-2024-41990: Potentiell överbelastningssårbarhet i ``django.utils.html.urlize()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-41990: Potentiell sårbarhet för övergrepp i tjänsten i ``django.utils.html.urlize()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a67c139cff00d9e53e72a15e6ca8ba1d:l:sv",
+    "source": {
+      "other": ":tfilter:`urlize` and :tfilter:`urlizetrunc` were subject to a potential denial-of-service attack via very large inputs with a specific sequence of characters."
+    },
+    "target": {
+      "other": ":tfilter:`urlize` och :tfilter:`urlizetrunc` kunde utsättas för överbelastningsangrepp via mycket stora indata med en viss teckensekvens."
+    },
+    "previous_target": {
+      "other": ":tfilter:`urlize` och :tfilter:`urlizetrunc` var föremål för en potentiell överbelastningsattack via mycket stora indata med en specifik sekvens av tecken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a27d0ff49c42eadad2b5f23f4311d0fb:l:sv",
+    "source": {
+      "other": "CVE-2024-41991: Potential denial-of-service vulnerability in ``django.utils.html.urlize()`` and ``AdminURLFieldWidget``"
+    },
+    "target": {
+      "other": "CVE-2024-41991: Potentiell överbelastningssårbarhet i ``django.utils.html.urlize()`` och ``AdminURLFieldWidget``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-41991: Potentiell sårbarhet för övergrepp i tjänsten i ``django.utils.html.urlize()`` och ``AdminURLFieldWidget``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3aa0f696f5a9356e728de7f82a9eecbe:l:sv",
+    "source": {
+      "other": ":tfilter:`urlize`, :tfilter:`urlizetrunc`, and ``AdminURLFieldWidget`` were subject to a potential denial-of-service attack via certain inputs with a very large number of Unicode characters."
+    },
+    "target": {
+      "other": ":tfilter:`urlize`, :tfilter:`urlizetrunc` och ``AdminURLFieldWidget`` kunde utsättas för överbelastningsangrepp via vissa indata med mycket många Unicode-tecken."
+    },
+    "previous_target": {
+      "other": ":tfilter:`urlize`, :tfilter:`urlizetrunc`, och ``AdminURLFieldWidget`` var föremål för en potentiell överbelastningsattack via vissa indata med ett mycket stort antal Unicode-tecken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:06e738b7efcd7e048215e69849b011ce:l:sv",
+    "source": {
+      "other": "CVE-2024-42005: Potential SQL injection in ``QuerySet.values()`` and ``values_list()``"
+    },
+    "target": {
+      "other": "CVE-2024-42005: Potentiell SQL-injektion i ``QuerySet.values()`` och ``values_list()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-42005: Potentiell SQL-injektion i ``QuerySet.values()`` och ``values_list()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2486213d68e5a20e13121ed174697cd6:l:sv",
+    "source": {
+      "other": ":meth:`.QuerySet.values` and :meth:`~.QuerySet.values_list` methods on models with a ``JSONField`` were subject to SQL injection in column aliases, via a crafted JSON object key as a passed ``*arg``."
+    },
+    "target": {
+      "other": "Metoderna :meth:`.QuerySet.values` och :meth:`~.QuerySet.values_list` för modeller med ett ``JSONField`` kunde utsättas för SQL-injektion i kolumnalias via en manipulerad JSON-objektnyckel som skickades som ett ``*arg``."
+    },
+    "previous_target": {
+      "other": "metoderna :meth:`.QuerySet.values` och :meth:`~.QuerySet.values_list` på modeller med en ``JSONField`` var föremål för SQL-injektion i kolumnaliaser, via en manipulerad JSON-objektnyckel som ett godkänt ``*arg``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a13e5bf61bdbd8e539811da2685bc39a:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2.14 that caused a crash in ``LocaleMiddleware`` when processing a language code over 500 characters (:ticket:`35627`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 4.2.14 som gjorde att ``LocaleMiddleware`` kraschade när den behandlade en språkkod längre än 500 tecken (:ticket:`35627`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 4.2.14 som orsakade en krasch i ``LocaleMiddleware`` vid bearbetning av en språkkod över 500 tecken (:ticket:`35627`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b75de6380b37bae7b689926f068b8cd4:l:sv",
+    "source": {
+      "other": "Django 4.2.16 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.16"
+    },
+    "previous_target": {
+      "other": "Django 4.2.16 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:674ccf5aafe03db98474c5173de7b9e5:l:sv",
+    "source": {
+      "other": "Django 4.2.16 fixes one security issue with severity \"moderate\" and one security issue with severity \"low\" in 4.2.15."
+    },
+    "target": {
+      "other": "Django 4.2.16 åtgärdar ett säkerhetsproblem med måttlig allvarlighetsgrad och ett med låg allvarlighetsgrad i version 4.2.15."
+    },
+    "previous_target": {
+      "other": "Django 4.2.16 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" och ett säkerhetsproblem med allvarlighetsgrad \"låg\" i 4.2.15."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:708e4077f1e2ed712570fdb7bb5b410a:l:sv",
+    "source": {
+      "other": "CVE-2024-45230: Potential denial-of-service vulnerability in ``django.utils.html.urlize()``"
+    },
+    "target": {
+      "other": "CVE-2024-45230: Potentiell överbelastningssårbarhet i ``django.utils.html.urlize()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-45230: Potentiell sårbarhet för övergrepp i tjänsten i ``django.utils.html.urlize()``"
+    },
+    "readback_verified": true
   }
 ]
