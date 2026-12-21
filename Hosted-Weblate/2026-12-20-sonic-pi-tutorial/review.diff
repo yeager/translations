@@ -3919,3 +3919,141 @@
 +++ 7055180 (sv)
 @@ -0,0 +1 @@
 +Vänta på händelser
+--- 7055181
++++ 7055181 (sv)
+@@ -0,0 +1 @@
++Vi tittar snabbt på hur `sync` kan vänta på att nya händelser läggs till i Time State:
+--- 7055182
++++ 7055182 (sv)
+@@ -0,0 +1,6 @@
++in_thread do
++  sync :foo
++  sample :ambi_lunar_land
++end
++sleep 2
++set :foo, 1
+--- 7055183
++++ 7055183 (sv)
+@@ -0,0 +1 @@
++I det här exemplet skapar vi först en tråd som väntar på att en `:foo`-händelse ska läggas till i Time State. Efter tråddeklarationen väntar vi i 2 taktslag och sätter sedan `:foo` till `1` med `set`. Då släpper `sync` fram tråden till nästa rad, som spelar samplingen `:ambi_lunar_land`.
+--- 7055184
++++ 7055184 (sv)
+@@ -0,0 +1 @@
++Observera att `sync` alltid väntar på *framtida händelser* och blockerar den aktuella tråden tills en ny händelse inträffar. Funktionen ärver också den logiska tiden från tråden som utlöste händelsen med `set` eller `cue` och kan därför användas för att synkronisera tiden.
+--- 7055185
++++ 7055185 (sv)
+@@ -0,0 +1 @@
++Skicka värden till framtiden
+--- 7055186
++++ 7055186 (sv)
+@@ -0,0 +1 @@
++I exemplet ovan satte vi `:foo` till `1` utan att använda värdet. Vi kan faktiskt hämta värdet i tråden som anropar `sync`:
+--- 7055187
++++ 7055187 (sv)
+@@ -0,0 +1,6 @@
++in_thread do
++  amp = sync :foo
++  sample :ambi_lunar_land, amp: amp
++end
++sleep 2
++set :foo, 0.5
+--- 7055188
++++ 7055188 (sv)
+@@ -0,0 +1 @@
++Värden som skickas med `set` och `cue` måste vara trådsäkra, alltså oföränderliga ringar, tal, symboler eller frysta strängar. Sonic Pi ger ett fel om värdet du försöker lagra i Time State är ogiltigt.
+--- 7055189
++++ 7055189 (sv)
+@@ -0,0 +1 @@
++10.3 Mönstermatchning
+--- 7055190
++++ 7055190 (sv)
+@@ -0,0 +1 @@
++Mönstermatchning
+--- 7055191
++++ 7055191 (sv)
+@@ -0,0 +1 @@
++När du hämtar och lagrar information i Time State kan du använda mer komplexa nycklar än enkla symboler som `:foo` och `:bar`. Du kan också använda strängar i URL-format som kallas sökvägar, till exempel `"/foo/bar/baz"`. Med sökvägar kan vi utnyttja Sonic Pis avancerade mönstermatchning för att använda `get` och `sync` med ”liknande” sökvägar i stället för ”identiska”. Vi tar en titt.
+--- 7055192
++++ 7055192 (sv)
+@@ -0,0 +1 @@
++Matcha valfritt sökvägssegment
+--- 7055193
++++ 7055193 (sv)
+@@ -0,0 +1 @@
++Anta att vi vill vänta på nästa händelse med tre sökvägssegment:
+--- 7055194
++++ 7055194 (sv)
+@@ -0,0 +1 @@
++sync "/*/*/*"
+--- 7055195
++++ 7055195 (sv)
+@@ -0,0 +1 @@
++Det här matchar alla Time State-händelser med exakt tre sökvägssegment, oavsett vad de heter. Till exempel:
+--- 7055196
++++ 7055196 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/bar/baz"`
+--- 7055197
++++ 7055197 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/baz/quux"`
+--- 7055198
++++ 7055198 (sv)
+@@ -0,0 +1 @@
++`cue "/eggs/beans/toast"`
+--- 7055199
++++ 7055199 (sv)
+@@ -0,0 +1 @@
++`cue "/moog/synths/rule"`
+--- 7055200
++++ 7055200 (sv)
+@@ -0,0 +1 @@
++Det matchar däremot *inte* sökvägar med färre eller fler segment. Följande matchar inte:
+--- 7055201
++++ 7055201 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/bar"`
+--- 7055202
++++ 7055202 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/baz/quux/quaax"`
+--- 7055203
++++ 7055203 (sv)
+@@ -0,0 +1 @@
++`cue "/eggs"`
+--- 7055204
++++ 7055204 (sv)
+@@ -0,0 +1 @@
++Varje `*` betyder *valfritt innehåll*. Vi kan alltså matcha sökvägar med bara ett segment med `/*` eller sökvägar med fem segment med `/*/*/*/*/*`
+--- 7055205
++++ 7055205 (sv)
+@@ -0,0 +1 @@
++Matcha delar av segment
+--- 7055206
++++ 7055206 (sv)
+@@ -0,0 +1 @@
++Om vi vet vad segmentet börjar eller slutar med kan vi använda `*` tillsammans med en del av namnet. Till exempel matchar `"/foo/b*/baz"` alla sökvägar med tre segment där det första är `foo`, det sista `baz` och det mittersta börjar med `b`. Det matchar alltså:
+--- 7055207
++++ 7055207 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/baz/baz"`
+--- 7055208
++++ 7055208 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/beans/baz"`
+--- 7055209
++++ 7055209 (sv)
+@@ -0,0 +1 @@
++Däremot matchar det inte följande:
+--- 7055210
++++ 7055210 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/flibble/baz"`
+--- 7055211
++++ 7055211 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/abaz/baz"`
+--- 7055212
++++ 7055212 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/beans/baz/eggs"`

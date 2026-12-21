@@ -12,346 +12,225 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 10.1-Set-and-Get.md:3
-msgid "Set and Get"
-msgstr "Sätta och hämta"
-
-#: 10.1-Set-and-Get.md:5
+#: 10.2-Sync.md:17
 msgid ""
-"Sonic Pi has a global memory store called Time State. The two main things "
-"you do with it are to `set` information and `get` information. Let's dive "
-"deeper..."
+"Let's take a quick look at how to use `sync` to wait for new events to be "
+"added to Time State:"
 msgstr ""
-"Sonic Pi har ett globalt minne som kallas Time State. De två viktigaste "
-"sakerna du gör med det är att `set` lagra information och `get` hämta "
-"information. Vi går djupare …"
+"Vi tittar snabbt på hur `sync` kan vänta på att nya händelser läggs till i "
+"Time State:"
 
-#: 10.1-Set-and-Get.md:9
-msgid "Set"
-msgstr "Sätta värden"
-
-#: 10.1-Set-and-Get.md:11
-msgid "To store information into the Time State we need two things:"
-msgstr "För att lagra information i Time State behöver vi två saker"
-
-#: 10.1-Set-and-Get.md:13
-msgid "the information we want to store,"
-msgstr "informationen vi vill lagra,"
-
-#: 10.1-Set-and-Get.md:14
-msgid "a unique name (key) for the information."
-msgstr "ett unikt namn (en nyckel) för informationen."
-
-#: 10.1-Set-and-Get.md:16
-msgid ""
-"For example, we might want to store the number `3000` with the key "
-"`:intensity`. This is possible using the `set` function:"
-msgstr ""
-"Vi kanske vill lagra talet `3000` med nyckeln `:intensity`. Det går med "
-"funktionen `set`:"
-
-#: 10.1-Set-and-Get.md:19
-#, no-wrap
-msgid "set :intensity, 3000"
-msgstr "set :intensity, 3000"
-
-#: 10.1-Set-and-Get.md:23
-msgid ""
-"We can use any name for our key. If information has already been stored with"
-" that key, our new `set` will override it:"
-msgstr ""
-"Vi kan använda vilket namn som helst som nyckel. Om information redan finns "
-"lagrad med den nyckeln skriver vårt nya anrop till `set` över den:"
-
-#: 10.1-Set-and-Get.md:26
+#: 10.2-Sync.md:20
 #, no-wrap
 msgid ""
-"set :intensity, 1000\n"
-"set :intensity, 3000"
-msgstr ""
-"set :intensity, 1000\n"
-"set :intensity, 3000"
-
-#: 10.1-Set-and-Get.md:31
-msgid ""
-"In the above example, as we stored both numbers under the same key, the last"
-" call to `set` 'wins', so the number associated with `:intensity` will be "
-"`3000` as the first call to `set` is effectively overridden."
-msgstr ""
-"I exemplet lagrade vi båda talen under samma nyckel. Det sista anropet till "
-"`set` ”vinner”, så talet som hör till `:intensity` blir `3000` eftersom det "
-"första anropet till `set` i praktiken skrivs över."
-
-#: 10.1-Set-and-Get.md:35
-msgid "Get"
-msgstr "Hämta värden"
-
-#: 10.1-Set-and-Get.md:37
-msgid ""
-"To fetch information from the Time State we just need the key we used to "
-"`set` it, which in our case is `:intensity`. We then just need to call "
-"`get[:intensity]` which we can see by printing out the result to the log:"
-msgstr ""
-"För att hämta information från Time State behöver vi bara nyckeln som vi "
-"använde för att `set` lagra den, i vårt fall `:intensity`. Sedan anropar vi "
-"bara `get[:intensity]`. Vi kan se resultatet genom att skriva det till "
-"loggen:"
-
-#: 10.1-Set-and-Get.md:42
-#, no-wrap
-msgid "print get[:intensity] #=> prints 3000"
-msgstr "print get[:intensity] #=> prints 3000"
-
-#: 10.1-Set-and-Get.md:46
-msgid ""
-"Notice that calls to `get` can return information that was `set` in a "
-"previous run. Once a piece of information has been `set` it is available "
-"until either the information is overridden (just like we clobbered the "
-"`:intensity` value of `1000` to `3000` above) or Sonic Pi is closed."
-msgstr ""
-"Observera att anrop till `get` kan returnera information som lagrades med "
-"`set` under en tidigare körning. När information väl har lagrats med `set` "
-"är den tillgänglig tills den skrivs över, precis som när vi ändrade värdet "
-"för `:intensity` från `1000` till `3000` ovan, eller tills Sonic Pi stängs."
-
-#: 10.1-Set-and-Get.md:52
-msgid "Multiple Threads"
-msgstr "Flera trådar"
-
-#: 10.1-Set-and-Get.md:54
-msgid ""
-"The main benefit of the Time State system is that it can be safely used "
-"across threads or live loops. For example, you could have one live loop "
-"setting information and another one getting it:"
-msgstr ""
-"Den stora fördelen med Time State är att det kan användas säkert mellan "
-"trådar och liveloopar. En liveloop kan till exempel lagra information medan "
-"en annan hämtar den:"
-
-#: 10.1-Set-and-Get.md:58
-#, no-wrap
-msgid ""
-"live_loop :setter do\n"
-"  set :foo, rrand(70, 130)\n"
-"  sleep 1\n"
+"in_thread do\n"
+"  sync :foo\n"
+"  sample :ambi_lunar_land\n"
 "end\n"
-"live_loop :getter do\n"
-"  puts get[:foo]\n"
-"  sleep 0.5\n"
-"end"
+"sleep 2\n"
+"set :foo, 1"
 msgstr ""
-"live_loop :setter do\n"
-"  set :foo, rrand(70, 130)\n"
-"  sleep 1\n"
+"in_thread do\n"
+"  sync :foo\n"
+"  sample :ambi_lunar_land\n"
 "end\n"
-"live_loop :getter do\n"
-"  puts get[:foo]\n"
-"  sleep 0.5\n"
-"end"
+"sleep 2\n"
+"set :foo, 1"
 
-#: 10.1-Set-and-Get.md:70
+#: 10.2-Sync.md:31
 msgid ""
-"The nice thing about using `get` and `set` across threads like this is that "
-"it will always produce the same result every time you hit run. Go on, try "
-"it. See if you get the following in your log:"
+"In this example first we create a thread which waits for a `:foo` event to "
+"be added to the Time State. After this thread declaration we sleep for 2 "
+"beats and then `set` `:foo` to be `1`. This then releases the `sync` which "
+"then moves to the next line which is to trigger the `:ambi_lunar_land` "
+"sample."
 msgstr ""
-"Det fina med att använda `get` och `set` mellan trådar så här är att "
-"resultatet alltid blir detsamma när du trycker på Kör. Prova själv och se om"
-" du får följande i loggen:"
+"I det här exemplet skapar vi först en tråd som väntar på att en "
+"`:foo`-händelse ska läggas till i Time State. Efter tråddeklarationen väntar"
+" vi i 2 taktslag och sätter sedan `:foo` till `1` med `set`. Då släpper "
+"`sync` fram tråden till nästa rad, som spelar samplingen `:ambi_lunar_land`."
 
-#: 10.1-Set-and-Get.md:74
+#: 10.2-Sync.md:37
+msgid ""
+"Note that `sync` always waits for *future events* and that it will block the"
+" current thread waiting for a new event. Also, it will inherit the logical "
+"time of the thread which triggered it via `set` or `cue` so it may also be "
+"used to sync time."
+msgstr ""
+"Observera att `sync` alltid väntar på *framtida händelser* och blockerar den"
+" aktuella tråden tills en ny händelse inträffar. Funktionen ärver också den "
+"logiska tiden från tråden som utlöste händelsen med `set` eller `cue` och "
+"kan därför användas för att synkronisera tiden."
+
+#: 10.2-Sync.md:42
+msgid "Passing values into the Future"
+msgstr "Skicka värden till framtiden"
+
+#: 10.2-Sync.md:44
+msgid ""
+"In the example above we set `:foo` to `1` which we did nothing with. We can "
+"actually get this value from the thread calling `sync`:"
+msgstr ""
+"I exemplet ovan satte vi `:foo` till `1` utan att använda värdet. Vi kan "
+"faktiskt hämta värdet i tråden som anropar `sync`:"
+
+#: 10.2-Sync.md:47
 #, no-wrap
 msgid ""
-"{run: 0, time: 0.0}\n"
-" └─ 125.72265625\n"
-"{run: 0, time: 0.5}\n"
-" └─ 125.72265625\n"
-"{run: 0, time: 1.0}\n"
-" └─ 76.26220703125\n"
-"{run: 0, time: 1.5}\n"
-" └─ 76.26220703125\n"
-"{run: 0, time: 2.0}\n"
-" └─ 114.93408203125\n"
-"{run: 0, time: 2.5}\n"
-" └─ 114.93408203125\n"
-"{run: 0, time: 3.0}\n"
-" └─ 75.6048583984375\n"
-"{run: 0, time: 3.5}\n"
-" └─ 75.6048583984375"
+"in_thread do\n"
+"  amp = sync :foo\n"
+"  sample :ambi_lunar_land, amp: amp\n"
+"end\n"
+"sleep 2\n"
+"set :foo, 0.5"
 msgstr ""
-"{run: 0, time: 0.0}\n"
-" └─ 125.72265625\n"
-"{run: 0, time: 0.5}\n"
-" └─ 125.72265625\n"
-"{run: 0, time: 1.0}\n"
-" └─ 76.26220703125\n"
-"{run: 0, time: 1.5}\n"
-" └─ 76.26220703125\n"
-"{run: 0, time: 2.0}\n"
-" └─ 114.93408203125\n"
-"{run: 0, time: 2.5}\n"
-" └─ 114.93408203125\n"
-"{run: 0, time: 3.0}\n"
-" └─ 75.6048583984375\n"
-"{run: 0, time: 3.5}\n"
-" └─ 75.6048583984375"
+"in_thread do\n"
+"  amp = sync :foo\n"
+"  sample :ambi_lunar_land, amp: amp\n"
+"end\n"
+"sleep 2\n"
+"set :foo, 0.5"
 
-#: 10.1-Set-and-Get.md:100
+#: 10.2-Sync.md:58
 msgid ""
-"Try running it a few times - see, it's the same every time. This is what we "
-"call deterministic behaviour and it's really very important when we want to "
-"share our music as code and know that the person playing the code is hearing"
-" exactly what we wanted them to hear (just like playing an MP3 or internet "
-"stream sounds the same for all listeners)."
+"Note that values that are passed through `set` and `cue` must be thread safe"
+" - i.e. immutable rings, numbers, symbols or frozen strings. Sonic Pi will "
+"throw an error if the value you are attempting to store in the Time State is"
+" not valid."
 msgstr ""
-"Prova att köra det några gånger. Visst blir det likadant varje gång? Det "
-"kallas deterministiskt beteende och är mycket viktigt när vi vill dela vår "
-"musik som kod och veta att den som kör koden hör precis det vi avsåg. Det är"
-" som när en MP3-fil eller en internetström låter likadant för alla lyssnare."
+"Värden som skickas med `set` och `cue` måste vara trådsäkra, alltså "
+"oföränderliga ringar, tal, symboler eller frysta strängar. Sonic Pi ger ett "
+"fel om värdet du försöker lagra i Time State är ogiltigt."
 
-#: 10.1-Set-and-Get.md:107
-msgid "A Simple Deterministic State System"
-msgstr "Ett enkelt deterministiskt tillståndssystem"
+#: 10.3-Pattern-Matching.md:1
+msgid "10.3 Pattern Matching"
+msgstr "10.3 Mönstermatchning"
 
-#: 10.1-Set-and-Get.md:109
+#: 10.3-Pattern-Matching.md:3
+msgid "Pattern Matching"
+msgstr "Mönstermatchning"
+
+#: 10.3-Pattern-Matching.md:5
 msgid ""
-"Back in Section 5.6 we discussed why using variables across threads can lead"
-" to random behaviour. This stops us from being able to reliably reproduce "
-"code such as this:"
+"When getting and setting information into the Time State, it's possible to "
+"use more complex keys than basic symbols such as `:foo` and `:bar`. You can "
+"also use URL style strings called paths such as `\"/foo/bar/baz\"`. Once we "
+"start working with paths, we can then start taking advantage of Sonic Pi's "
+"sophisticated pattern matching system to `get` and `sync` with 'similar' "
+"rather than 'identical' paths. Let's take a look."
 msgstr ""
-"I avsnitt 5.6 talade vi om hur variabler som används mellan trådar kan ge "
-"slumpmässigt beteende. Det gör att vi inte tillförlitligt kan återskapa kod "
-"som den här:"
+"När du hämtar och lagrar information i Time State kan du använda mer "
+"komplexa nycklar än enkla symboler som `:foo` och `:bar`. Du kan också "
+"använda strängar i URL-format som kallas sökvägar, till exempel "
+"`\"/foo/bar/baz\"`. Med sökvägar kan vi utnyttja Sonic Pis avancerade "
+"mönstermatchning för att använda `get` och `sync` med ”liknande” sökvägar i "
+"stället för ”identiska”. Vi tar en titt."
 
-#: 10.1-Set-and-Get.md:113
+#: 10.3-Pattern-Matching.md:13
+msgid "Match any path segment"
+msgstr "Matcha valfritt sökvägssegment"
+
+#: 10.3-Pattern-Matching.md:15
+msgid ""
+"Let's assume we want to wait for the next event that has three path "
+"segments:"
+msgstr "Anta att vi vill vänta på nästa händelse med tre sökvägssegment:"
+
+#: 10.3-Pattern-Matching.md:17
 #, no-wrap
+msgid "sync \"/*/*/*\""
+msgstr "sync \"/*/*/*\""
+
+#: 10.3-Pattern-Matching.md:21
 msgid ""
-"## An Example of Non-Deterministic Behaviour\n"
-"## (due to race conditions caused by multiple\n"
-"## live loops manipulating the same variable\n"
-"## at the same time).\n"
-"##  \n"
-"## If you run this code you'll notice\n"
-"## that the list that's printed is\n"
-"## not always sorted!\n"
-"a = (ring 6, 5, 4, 3, 2, 1)\n"
-"live_loop :shuffled do\n"
-"  a = a.shuffle\n"
-"  sleep 0.5\n"
-"end\n"
-"live_loop :sorted do\n"
-"  a = a.sort\n"
-"  sleep 0.5\n"
-"  puts \"sorted: \", a\n"
-"end"
+"This will match any Time State event with exactly three path segments, "
+"regardless of their names. For example:"
 msgstr ""
-"## Ett exempel på icke-deterministiskt beteende\n"
-"## (på grund av kapplöpningar när flera\n"
-"## liveloopar ändrar samma variabel\n"
-"## samtidigt).\n"
-"##  \n"
-"## Om du kör koden märker du\n"
-"## att listan som skrivs ut is\n"
-"## inte alltid är sorterad!\n"
-"a = (ring 6, 5, 4, 3, 2, 1)\n"
-"live_loop :shuffled do\n"
-"  a = a.shuffle\n"
-"  sleep 0.5\n"
-"end\n"
-"live_loop :sorted do\n"
-"  a = a.sort\n"
-"  sleep 0.5\n"
-"  puts \"sorted: \", a\n"
-"end"
+"Det här matchar alla Time State-händelser med exakt tre sökvägssegment, "
+"oavsett vad de heter. Till exempel:"
 
-#: 10.1-Set-and-Get.md:136
-msgid "Let's take a look at how this might look using `get` and `set`:"
-msgstr "Vi tittar på hur det kan se ut med `get` och `set`:"
+#: 10.3-Pattern-Matching.md:24 10.3-Pattern-Matching.md:46
+#: 10.3-Pattern-Matching.md:68 10.3-Pattern-Matching.md:78
+msgid "`cue \"/foo/bar/baz\"`"
+msgstr "`cue \"/foo/bar/baz\"`"
 
-#: 10.1-Set-and-Get.md:138
-#, no-wrap
+#: 10.3-Pattern-Matching.md:25
+msgid "`cue \"/foo/baz/quux\"`"
+msgstr "`cue \"/foo/baz/quux\"`"
+
+#: 10.3-Pattern-Matching.md:26
+msgid "`cue \"/eggs/beans/toast\"`"
+msgstr "`cue \"/eggs/beans/toast\"`"
+
+#: 10.3-Pattern-Matching.md:27
+msgid "`cue \"/moog/synths/rule\"`"
+msgstr "`cue \"/moog/synths/rule\"`"
+
+#: 10.3-Pattern-Matching.md:29
 msgid ""
-"## An Example of Deterministic Behaviour\n"
-"## (despite concurrent access of shared state)\n"
-"## using Sonic Pi's new Time State system.\n"
-"##\n"
-"## When this code is executed, the list that's\n"
-"## printed is always sorted!\n"
-"set :a, (ring 6, 5, 4, 3, 2, 1)\n"
-"live_loop :shuffled do\n"
-"  set :a, get[:a].shuffle\n"
-"  sleep 0.5\n"
-"end\n"
-"live_loop :sorted do\n"
-"  set :a, get[:a].sort\n"
-"  sleep 0.5\n"
-"  puts \"sorted: \", get[:a]\n"
-"end"
+"However, it will *not* match paths with fewer or more path segments. The "
+"following will not match:"
 msgstr ""
-"## Ett exempel på deterministiskt beteende\n"
-"## (trots samtidig åtkomst till delat tillstånd)\n"
-"## med Sonic Pis nya Time State-system.\n"
-"##\n"
-"## När koden körs är listan som\n"
-"## skrivs ut alltid sorterad!\n"
-"set :a, (ring 6, 5, 4, 3, 2, 1)\n"
-"live_loop :shuffled do\n"
-"  set :a, get[:a].shuffle\n"
-"  sleep 0.5\n"
-"end\n"
-"live_loop :sorted do\n"
-"  set :a, get[:a].sort\n"
-"  sleep 0.5\n"
-"  puts \"sorted: \", get[:a]\n"
-"end"
+"Det matchar däremot *inte* sökvägar med färre eller fler segment. Följande "
+"matchar inte:"
 
-#: 10.1-Set-and-Get.md:159
+#: 10.3-Pattern-Matching.md:32
+msgid "`cue \"/foo/bar\"`"
+msgstr "`cue \"/foo/bar\"`"
+
+#: 10.3-Pattern-Matching.md:33
+msgid "`cue \"/foo/baz/quux/quaax\"`"
+msgstr "`cue \"/foo/baz/quux/quaax\"`"
+
+#: 10.3-Pattern-Matching.md:34
+msgid "`cue \"/eggs\"`"
+msgstr "`cue \"/eggs\"`"
+
+#: 10.3-Pattern-Matching.md:36
 msgid ""
-"Notice how this code is pretty much identical to the version using a "
-"variable before it. However when you run the code, it behaves as you would "
-"expect with any typical Sonic Pi code - *it does the same thing every time* "
-"in this case thanks to the Time State system."
+"Each `*` means *any content*. So we could match paths with just one segment "
+"with `/*` or paths with five segments with `/*/*/*/*/*`"
 msgstr ""
-"Märker du att koden är nästan identisk med versionen som använde en "
-"variabel? När du kör den beter den sig som du skulle vänta dig av vanlig "
-"Sonic Pi-kod. *Den gör samma sak varje gång*, här tack vare Time State."
+"Varje `*` betyder *valfritt innehåll*. Vi kan alltså matcha sökvägar med "
+"bara ett segment med `/*` eller sökvägar med fem segment med `/*/*/*/*/*`"
 
-#: 10.1-Set-and-Get.md:164
+#: 10.3-Pattern-Matching.md:38
+msgid "Matching partial segments"
+msgstr "Matcha delar av segment"
+
+#: 10.3-Pattern-Matching.md:40
 msgid ""
-"Therefore, when sharing information across live loops and threads, use `get`"
-" and `set` instead of variables for deterministic, reproducible behaviour."
+"If we know what the segment is going to start or finish with, we can use a "
+"`*` in addition to a partial segment name. For example: `\"/foo/b*/baz\"` "
+"will match any path that has three segments, the first of which is `foo`, "
+"the last `baz` and the middle segment can be anything that starts with `b`. "
+"So, it would match:"
 msgstr ""
-"När du delar information mellan liveloopar och trådar ska du därför använda "
-"`get` och `set` för ett deterministiskt, reproducerbart beteende."
+"Om vi vet vad segmentet börjar eller slutar med kan vi använda `*` "
+"tillsammans med en del av namnet. Till exempel matchar `\"/foo/b*/baz\"` "
+"alla sökvägar med tre segment där det första är `foo`, det sista `baz` och "
+"det mittersta börjar med `b`. Det matchar alltså:"
 
-#: 10.2-Sync.md:1
-msgid "10.2 Sync"
-msgstr "10.2 Synkronisering"
+#: 10.3-Pattern-Matching.md:47
+msgid "`cue \"/foo/baz/baz\"`"
+msgstr "`cue \"/foo/baz/baz\"`"
 
-#: 10.2-Sync.md:3
-msgid "Sync"
-msgstr "Synkronisering"
+#: 10.3-Pattern-Matching.md:48
+msgid "`cue \"/foo/beans/baz\"`"
+msgstr "`cue \"/foo/beans/baz\"`"
 
-#: 10.2-Sync.md:5
-msgid ""
-"Section 5.7 introduced the functions `cue` and `sync` when dealing with the "
-"issue of synchronising threads. What it didn't explain was that it is the "
-"Time State system which provides this functionality. It just so happens that"
-" `set` is actually a variation of `cue` and is built on top of the same core"
-" functionality which is to insert information into the Time State system. "
-"Additionally, `sync` is also designed in such a way that it works seamlessly"
-" with Time State - any information that we plan to store in Time State we "
-"can sync on. In other words - *we `sync` on events yet to be inserted into "
-"Time State*."
-msgstr ""
-"I avsnitt 5.7 introducerades funktionerna `cue` och `sync` för att "
-"synkronisera trådar. Vad vi inte förklarade var att Time State står för den "
-"möjligheten. `set` är faktiskt en variant av `cue` och bygger på samma "
-"grundfunktion, som för in information i Time State. Även `sync` är utformat "
-"för att fungera smidigt med Time State. Vi kan synkronisera på all "
-"information vi tänker lagra där. Med andra ord, *vi använder `sync` på "
-"händelser som ännu inte har förts in i Time State*."
+#: 10.3-Pattern-Matching.md:50
+msgid "However, it wouldn't match the following:"
+msgstr "Däremot matchar det inte följande:"
 
-#: 10.2-Sync.md:15
-msgid "Waiting for Events"
-msgstr "Vänta på händelser"
+#: 10.3-Pattern-Matching.md:52
+msgid "`cue \"/foo/flibble/baz\"`"
+msgstr "`cue \"/foo/flibble/baz\"`"
+
+#: 10.3-Pattern-Matching.md:53
+msgid "`cue \"/foo/abaz/baz\"`"
+msgstr "`cue \"/foo/abaz/baz\"`"
+
+#: 10.3-Pattern-Matching.md:54
+msgid "`cue \"/foo/beans/baz/eggs\"`"
+msgstr "`cue \"/foo/beans/baz/eggs\"`"
