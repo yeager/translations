@@ -81703,5 +81703,122 @@
       "other": "I 0.96, om en URL inte slutade med ett snedstreck eller hade en punkt i den sista komponenten i sökvägen, och :setting:`APPEND_SLASH` var True, skulle Django omdirigera till samma URL, men med ett snedstreck i slutet. Nu kontrollerar Django för att se om mönstret utan det efterföljande snedstrecket skulle matchas av något i dina URL-mönster. Om så är fallet sker ingen omdirigering, eftersom det antas att du avsiktligt ville fånga det mönstret."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b95fe3bf244ea2a2ad83838628d7cdcc",
+    "source": {
+      "other": "Managers now return a :exc:`~django.core.exceptions.MultipleObjectsReturned` exception instead of :exc:`AssertionError`:"
+    },
+    "target": {
+      "other": "Hanterare utlöser nu :exc:`~django.core.exceptions.MultipleObjectsReturned` i stället för :exc:`AssertionError`:"
+    },
+    "previous_target": {
+      "other": "Hanterare returnerar nu ett :exc:`~django.core.exceptions.MultipleObjectsReturned` undantag istället för :exc:`AssertionError`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:feda3d13dd862bfd8e431e94644a881e",
+    "source": {
+      "other": "``LazyDate`` has been fired"
+    },
+    "target": {
+      "other": "``LazyDate`` har tagits bort"
+    },
+    "previous_target": {
+      "other": "``LazyDate`` har avfyrats"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:66367af2fbafcd2e7d523c70117a90fa",
+    "source": {
+      "other": "``DecimalField`` is new, and ``FloatField`` is now a proper float"
+    },
+    "target": {
+      "other": "``DecimalField`` är nytt och ``FloatField`` är nu ett riktigt flyttalsfält"
+    },
+    "previous_target": {
+      "other": "``DecimalField`` är ny, och ``FloatField`` är nu en riktig float"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:349220c62ec1de303e4032ee4f2d7051",
+    "source": {
+      "other": "If you're using SQLite, you need to force the database to view the appropriate columns as decimal types, rather than floats. To do this, you'll need to reload your data. Do this after you have made the change to using ``DecimalField`` in your code and updated the Django code."
+    },
+    "target": {
+      "other": "Om du använder SQLite behöver du få databasen att behandla de aktuella kolumnerna som decimaltyper i stället för flyttal. Läs därför in data på nytt efter att du har börjat använda ``DecimalField`` i koden och uppdaterat Django-koden."
+    },
+    "previous_target": {
+      "other": "Om du använder SQLite måste du tvinga databasen att visa de aktuella kolumnerna som decimaltyper i stället för flyttal. För att göra detta måste du ladda om dina data. Gör detta efter att du har gjort ändringen till att använda ``DecimalField`` i din kod och uppdaterat Django-koden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3cec4c7b73d6af1a7da5b19bd55b0f51",
+    "source": {
+      "other": "It's important that you remember to use XML format in the first step of this process. We are exploiting a feature of the XML data dumps that makes porting floats to decimals with SQLite possible."
+    },
+    "target": {
+      "other": "Det är viktigt att du använder XML-format i första steget. En egenskap hos XML-dataexporten gör det möjligt att porta flyttal till decimaler med SQLite."
+    },
+    "previous_target": {
+      "other": "Det är viktigt att du kommer ihåg att använda XML-format i det första steget av den här processen. Vi utnyttjar en funktion i XML-datadumparna som gör det möjligt att porta floats till decimaler med SQLite."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c05e11717a92b43f7f9b554fe62543d",
+    "source": {
+      "other": "Previously, a GET request was used. The old behavior meant that state (the locale used to display the site) could be changed by a GET request, which is against the HTTP specification's recommendations. Code calling this view must ensure that a POST request is now made, instead of a GET. This means you can no longer use a link to access the view, but must use a form submission of some kind (e.g. a button)."
+    },
+    "target": {
+      "other": "Tidigare användes en GET-begäran. Då kunde en GET-begäran ändra tillståndet, alltså det språkområde som används för webbplatsen, vilket strider mot HTTP-specifikationens rekommendationer. Kod som anropar vyn måste nu skicka en POST-begäran. Du kan därför inte längre använda en länk för att komma åt vyn, utan behöver skicka ett formulär, till exempel med en knapp."
+    },
+    "previous_target": {
+      "other": "Tidigare användes en GET-begäran. Det gamla beteendet innebar att state (den locale som används för att visa webbplatsen) kunde ändras genom en GET-begäran, vilket strider mot HTTP-specifikationens rekommendationer. Kod som anropar denna vy måste se till att en POST-begäran nu görs, istället för en GET. Det innebär att du inte längre kan använda en länk för att komma åt vyn, utan du måste använda någon form av formulär (t.ex. en knapp)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6e733901806ce42c2229994cdee15473",
+    "source": {
+      "other": "``_()`` is no longer in builtins"
+    },
+    "target": {
+      "other": "``_()`` finns inte längre i de inbyggda namnen"
+    },
+    "previous_target": {
+      "other": "``_()`` finns inte längre i inbyggda program"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d3c1a543c0080a1df6bea52b82390c1a",
+    "source": {
+      "other": "``_()`` (the callable object whose name is a single underscore) is no longer monkeypatched into builtins -- that is, it's no longer available magically in every module."
+    },
+    "target": {
+      "other": "``_()`` (det anropbara objektet med ett enda understreck som namn) läggs inte längre automatiskt till bland Pythons inbyggda namn. Det är alltså inte längre tillgängligt i varje modul."
+    },
+    "previous_target": {
+      "other": "``_()`` (det anropsbara objektet vars namn är ett enda understreck) är inte längre monkeypatchat i builtins - det vill säga, det finns inte längre magiskt tillgängligt i varje modul."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6f7589d3985e02e0d5e6ee586d14f324",
+    "source": {
+      "other": "If you were previously relying on ``_()`` always being present, you should now explicitly import ``ugettext`` or ``ugettext_lazy``, if appropriate, and alias it to ``_`` yourself::"
+    },
+    "target": {
+      "other": "Om du tidigare förlitade dig på att ``_()`` alltid fanns tillgängligt behöver du nu uttryckligen importera ``ugettext`` eller, om det passar bättre, ``ugettext_lazy`` och själv ge funktionen aliaset ``_``::"
+    },
+    "previous_target": {
+      "other": "Om du tidigare förlitade dig på att ``_()`` alltid skulle finnas, bör du nu uttryckligen importera ``ugettext`` eller ``ugettext_lazy``, om det är lämpligt, och alias det till ``_`` själv::"
+    },
+    "readback_verified": true
   }
 ]
