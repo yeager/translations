@@ -1166,3 +1166,7 @@ Application 136/1,142 → 1,142/1,142 translated, 79 → 0 fuzzy. 1,006 newly tr
 ## mosparo
 
 Release v1.5.17 (2026-12-14). Backend 23/1 437 → 1 437/1 437, 2 → 0 fuzzy, 1 414 new and 4 corrections. Backend develop 25/1 621 → 1 621/1 621, 1 596 changes. Validators 4/19 → 19/19, 15 new. Validators develop 19/27 → 27/27, 8 new. Server values verified against reviewed files. Frontend and validators were also checked. Integration Django has no Swedish component. YAML, lint, spell, terminology and placeholder checks run. Lint treats adjacent mosparo percent tokens as printf placeholders; preserved literal tokens were checked separately. Names and technical identifiers are spelling exceptions.
+
+## InvokeAI
+
+Release v7.0.1 (2026-12-19). Web UI 40/6 417 → 6 417/6 417, 0 fuzzy. 6 377 new strings. i18next plural forms and placeholders checked. Weblate import queued, then verified via units and full JSON. One unmatched unit patched via API. Server normalizes ellipses and whitespace; an untracked English plural key was omitted by the server. Lint zero errors, spelling, svlang and TBX run. Technical names and model identifiers account for many spelling flags. Translation drafts were generated locally and terminology corrections applied. The extensive UI may still benefit from further contextual review.
