@@ -6810,5 +6810,135 @@
       "other": "Den vanligaste platsen för att ange anpassade malltaggar och filter är inuti en Django-app. Om de relaterar till en befintlig app är det vettigt att samla dem där; annars kan de läggas till i en ny app. När en Django-app läggs till i :setting:`INSTALLED_APPS`, görs alla taggar som den definierar på den konventionella plats som beskrivs nedan automatiskt tillgängliga för laddning i mallar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5428c5e07b1837fd923513b7f92df55e",
+    "source": {
+      "other": "The app should contain a ``templatetags`` directory, at the same level as ``models.py``, ``views.py``, etc. If this doesn't already exist, create it - don't forget the ``__init__.py`` file to ensure the directory is treated as a Python package."
+    },
+    "target": {
+      "other": "Appen bör innehålla en katalog med namnet ``templatetags`` på samma nivå som ``models.py``, ``views.py`` osv. Skapa katalogen om den saknas och glöm inte filen ``__init__.py``, så att katalogen behandlas som ett Python-paket."
+    },
+    "previous_target": {
+      "other": "Appen bör innehålla en katalog med namnet ``templatetags``, på samma nivå som ``models.py``, ``views.py`` osv. Om den inte redan finns, skapa den - glöm inte filen ``__init__.py`` för att se till att katalogen behandlas som ett Python-paket."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4091fa62964a09d17f1c42838ff25d15",
+    "source": {
+      "other": "Your custom tags and filters will live in a module inside the ``templatetags`` directory. The name of the module file is the name you'll use to load the tags later, so be careful to pick a name that won't clash with custom tags and filters in another app."
+    },
+    "target": {
+      "other": "Dina anpassade taggar och filter finns i en modul i katalogen ``templatetags``. Modulens filnamn är det namn du senare använder för att ladda taggarna. Välj därför ett namn som inte krockar med anpassade taggar och filter i en annan app."
+    },
+    "previous_target": {
+      "other": "Dina anpassade taggar och filter kommer att finnas i en modul i katalogen ``templatetags``. Namnet på modulfilen är det namn som du använder för att ladda taggarna senare, så var noga med att välja ett namn som inte krockar med anpassade taggar och filter i en annan app."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:90f89075a7d6b075c8cf7bcf9b0d71ad",
+    "source": {
+      "other": "For example, if your custom tags/filters are in a file called ``poll_extras.py``, your app layout might look like this:"
+    },
+    "target": {
+      "other": "Om dina anpassade taggar och filter till exempel finns i en fil som heter ``poll_extras.py`` kan appens katalogstruktur se ut så här:"
+    },
+    "previous_target": {
+      "other": "Om dina anpassade taggar/filter till exempel finns i en fil som heter ``poll_extras.py``, kan din applayout se ut så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d9ea18c592a9192ba2a9d4827ed02a79",
+    "source": {
+      "other": "The app that contains the custom tags must be in :setting:`INSTALLED_APPS` in order for the :ttag:`{% load %}<load>` tag to work. This is a security feature: It allows you to host Python code for many template libraries on a single host machine without enabling access to all of them for every Django installation."
+    },
+    "target": {
+      "other": "Appen som innehåller de anpassade taggarna måste finnas i :setting:`INSTALLED_APPS` för att taggen :ttag:`{% load %}<load>` ska fungera. Det är en säkerhetsfunktion som gör att en enda värddator kan tillhandahålla Python-kod för många mallbibliotek utan att varje Django-installation får åtkomst till alla."
+    },
+    "previous_target": {
+      "other": "Appen som innehåller de anpassade taggarna måste finnas i :setting:`INSTALLED_APPS` för att taggen :ttag:`{% load %}<load>` ska fungera. Detta är en säkerhetsfunktion: Det gör att du kan vara värd för Python-kod för många mallbibliotek på en enda värdmaskin utan att aktivera åtkomst till dem alla för varje Django-installation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4459eca331ccb8383a120b4f6cc4d625",
+    "source": {
+      "other": "To be a valid tag library, the module must contain a module-level variable named ``register`` that is a ``template.Library`` instance, in which all the tags and filters are registered. So, near the top of your module, put the following::"
+    },
+    "target": {
+      "other": "För att vara ett giltigt taggbibliotek måste modulen innehålla en variabel på modulnivå som heter ``register`` och är en instans av ``template.Library``, där alla taggar och filter registreras. Lägg därför till följande nära början av modulen::"
+    },
+    "previous_target": {
+      "other": "För att vara ett giltigt taggbibliotek måste modulen innehålla en variabel på modulnivå som heter ``register`` som är en ``template.Library``-instans, där alla taggar och filter registreras. Så, nära toppen av din modul, lägg till följande::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3296e88d8d781c8b9a870b357c5c46c2",
+    "source": {
+      "other": "For a ton of examples, read the source code for Django's default filters and tags. They're in :source:`django/template/defaultfilters.py` and :source:`django/template/defaulttags.py`, respectively."
+    },
+    "target": {
+      "other": "För många fler exempel kan du läsa källkoden för Djangos standardfilter och standardtaggar. De finns i :source:`django/template/defaultfilters.py` respektive :source:`django/template/defaulttags.py`."
+    },
+    "previous_target": {
+      "other": "För massor av exempel, läs källkoden för Djangos standardfilter och taggar. De finns i :source:`django/template/defaultfilters.py` respektive :source:`django/template/defaulttags.py`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4c0e5ad49dd169889becec7821a79b45",
+    "source": {
+      "other": "For more information on the :ttag:`load` tag, read its documentation."
+    },
+    "target": {
+      "other": "Läs dokumentationen för taggen :ttag:`load` om du vill veta mer."
+    },
+    "previous_target": {
+      "other": "För mer information om taggen :ttag:`load`, läs dess dokumentation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2c5c1c77f4dd0a7a4e83e9d871edf642",
+    "source": {
+      "other": "The value of the variable (input) -- not necessarily a string."
+    },
+    "target": {
+      "other": "Variabelns värde (indata), som inte behöver vara en sträng."
+    },
+    "previous_target": {
+      "other": "Värdet på variabeln (input) - inte nödvändigtvis en sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f019dcbbebda24ae7afd771471c9085d",
+    "source": {
+      "other": "The value of the argument -- this can have a default value, or be left out altogether."
+    },
+    "target": {
+      "other": "Argumentets värde, som kan ha ett standardvärde eller utelämnas helt."
+    },
+    "previous_target": {
+      "other": "Argumentets värde - detta kan ha ett standardvärde eller utelämnas helt och hållet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:71aabc32098ebe84d1b21ae5f076158b",
+    "source": {
+      "other": "Since the template language doesn't provide exception handling, any exception raised from a template filter will be exposed as a server error. Thus, filter functions should avoid raising exceptions if there is a reasonable fallback value to return. In case of input that represents a clear bug in a template, raising an exception may still be better than silent failure which hides the bug."
+    },
+    "target": {
+      "other": "Eftersom mallspråket saknar undantagshantering visas alla undantag som ett mallfilter kastar som serverfel. Filterfunktioner bör därför undvika att kasta undantag om det finns ett rimligt reservvärde att returnera. Om indata tydligt tyder på ett fel i mallen kan det ändå vara bättre att kasta ett undantag än att tyst misslyckas och dölja felet."
+    },
+    "previous_target": {
+      "other": "Eftersom mallspråket inte tillhandahåller undantagshantering kommer alla undantag som skapas av ett mallfilter att exponeras som ett serverfel. Därför bör filterfunktioner undvika att skapa undantag om det finns ett rimligt fallback-värde att returnera. När det gäller indata som representerar en tydlig bugg i en mall kan det fortfarande vara bättre att skapa ett undantag än ett tyst misslyckande som döljer buggen."
+    },
+    "readback_verified": true
   }
 ]
