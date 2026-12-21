@@ -11347,5 +11347,122 @@
       "other": "Den enda skillnaden mellan det här exemplet och det föregående är att det här exemplet använder template loading i stället för CSV-modulen. Resten av koden - till exempel ``content_type='text/csv'`` - är densamma."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4409dda37bd13528828fcfedfc69dac4",
+    "source": {
+      "other": "Notice that there isn't very much specific to CSV here -- just the specific output format. You can use either of these techniques to output any text-based format you can dream of. You can also use a similar technique to generate arbitrary binary data; see :doc:`/howto/outputting-pdf` for an example."
+    },
+    "target": {
+      "other": "Lägg märke till att mycket av detta kan användas även för andra format än CSV. Båda teknikerna kan användas för valfritt textbaserat format. En liknande teknik kan också skapa binära data. Se :doc:`/howto/outputting-pdf` för ett exempel."
+    },
+    "previous_target": {
+      "other": "Observera att det inte finns så mycket specifikt för CSV här - bara det specifika utdataformatet. Du kan använda någon av dessa tekniker för att mata ut vilket textbaserat format som helst som du kan drömma om. Du kan också använda en liknande teknik för att generera godtyckliga binära data; se :doc:`/howto/outputting-pdf` för ett exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c449106d36080acf032ac3f9ad574075",
+    "source": {
+      "other": "This document explains how to output PDF files dynamically using Django views. This is made possible by the excellent, open-source ReportLab_ Python PDF library."
+    },
+    "target": {
+      "other": "Det här dokumentet förklarar hur du genererar PDF-filer dynamiskt med Django-vyer. Det är möjligt tack vare ReportLab_, ett utmärkt Python-bibliotek med öppen källkod för PDF-filer."
+    },
+    "previous_target": {
+      "other": "Detta dokument förklarar hur man dynamiskt kan skriva ut PDF-filer med hjälp av Django-vyer. Detta möjliggörs av det utmärkta PDF-biblioteket ReportLab_ Python med öppen källkod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9d83d6f49ca60449cf3d06fe3b5e79fa",
+    "source": {
+      "other": "For example, Django was used at kusports.com_ to generate customized, printer-friendly NCAA tournament brackets, as PDF files, for people participating in a March Madness contest."
+    },
+    "target": {
+      "other": "På kusports.com_ användes Django till exempel för att skapa anpassade, utskriftsvänliga NCAA-turneringsscheman som PDF-filer åt deltagare i en March Madness-tävling."
+    },
+    "previous_target": {
+      "other": "Till exempel användes Django på kusports.com_ för att generera anpassade, utskriftsvänliga NCAA-turneringsfästen som PDF-filer för personer som deltog i en March Madness-tävling."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:741e79766d16f8b31d284dadb5dcf622",
+    "source": {
+      "other": "Test your installation by importing it in the Python interactive interpreter:"
+    },
+    "target": {
+      "other": "Testa installationen genom att importera biblioteket i Pythons interaktiva tolk:"
+    },
+    "previous_target": {
+      "other": "Testa din installation genom att importera den i Pythons interaktiva tolk:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6e1a3803c5d77a455aa5a7b00b35402f",
+    "source": {
+      "other": "The key to generating PDFs dynamically with Django is that the ReportLab API acts on file-like objects, and Django's :class:`~django.http.FileResponse` objects accept file-like objects."
+    },
+    "target": {
+      "other": "ReportLab:s gränssnitt kan skriva till filliknande objekt, och Djangos :class:`~django.http.FileResponse` tar emot sådana objekt. Det gör att du kan generera PDF-filer dynamiskt med Django."
+    },
+    "previous_target": {
+      "other": "Nyckeln till att generera PDF-filer dynamiskt med Django är att ReportLab API agerar på filliknande objekt, och Djangos :class:`~django.http.FileResponse`-objekt accepterar filliknande objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8fd2bfa161a42890de03ec172407860d",
+    "source": {
+      "other": "When ``as_attachment=True`` is passed to ``FileResponse``, it sets the appropriate ``Content-Disposition`` header and that tells web browsers to pop-up a dialog box prompting/confirming how to handle the document even if a default is set on the machine. If the ``as_attachment`` parameter is omitted, browsers will handle the PDF using whatever program/plugin they've been configured to use for PDFs."
+    },
+    "target": {
+      "other": "När du skickar ``as_attachment=True`` till ``FileResponse`` anger den ett lämpligt ``Content-Disposition``-huvud. Då visar webbläsaren en dialogruta där användaren får välja eller bekräfta hur dokumentet ska hanteras, även om en standardåtgärd är inställd. Om du utelämnar ``as_attachment`` använder webbläsaren det program eller insticksmodul som den har konfigurerats att använda för PDF-filer."
+    },
+    "previous_target": {
+      "other": "När ``as_attachment=True`` skickas till ``FileResponse``, anges lämplig ``Content-Disposition`` header och det säger till webbläsare att popa upp en dialogruta som frågar/bekräftar hur dokumentet ska hanteras även om en standard är inställd på maskinen. Om parametern ``as_attachment`` utelämnas kommer webbläsarna att hantera PDF-filen med hjälp av det program/plugin som de har konfigurerats för att använda för PDF-filer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:35504845af6062596dfe6feb00b48f38",
+    "source": {
+      "other": "You can hook into the ReportLab API: The same buffer passed as the first argument to ``canvas.Canvas`` can be fed to the :class:`~django.http.FileResponse` class."
+    },
+    "target": {
+      "other": "Samma buffert som du skickar som första argument till ``canvas.Canvas`` kan du skicka till klassen :class:`~django.http.FileResponse`."
+    },
+    "previous_target": {
+      "other": "Du kan koppla in dig på ReportLab API: Samma buffert som skickas som det första argumentet till ``canvas.Canvas`` kan matas till :class:`~django.http.FileResponse`-klassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e34849e00d9e522abf7c93dc7f9f409c",
+    "source": {
+      "other": "ReportLab is not thread-safe. Some of our users have reported odd issues with building PDF-generating Django views that are accessed by many people at the same time."
+    },
+    "target": {
+      "other": "ReportLab är inte trådsäkert. Några av våra användare har rapporterat märkliga problem med Django-vyer som genererar PDF-filer och används av många personer samtidigt."
+    },
+    "previous_target": {
+      "other": "ReportLab är inte trådsäkert. Några av våra användare har rapporterat konstiga problem med att bygga PDF-genererande Django-vyer som nås av många personer samtidigt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:64953ed411278ba3bb7e816258092fad",
+    "source": {
+      "other": "Django Packages provides a `comparison of packages <https://djangopackages.org/grids/g/pdf/>`_ that help generate PDF files from Django."
+    },
+    "target": {
+      "other": "Django Packages erbjuder en `jämförelse av paket <https://djangopackages.org/grids/g/pdf/>`_ som hjälper dig att generera PDF-filer med Django."
+    },
+    "previous_target": {
+      "other": "Django Packages ger en jämförelse av paket <https://djangopackages.org/grids/g/pdf/>`_ som hjälper till att generera PDF-filer från Django."
+    },
+    "readback_verified": true
   }
 ]
