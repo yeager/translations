@@ -66818,5 +66818,96 @@
       "other": "Du kan inte använda de filliknande objekten ``tell()`` eller ``write()`` metoderna. Om du gör det kommer ett undantag att uppstå."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6aebefdbe8813bb9ddd035c182c0f248",
+    "source": {
+      "other": "An iterator of the response content, bytestring encoded according to :attr:`HttpResponse.charset`."
+    },
+    "target": {
+      "other": "En iterator över svarets innehåll som ger bytesträngar kodade enligt :attr:`HttpResponse.charset`."
+    },
+    "previous_target": {
+      "other": "En iterator av svarsinnehållet, bytestringskodat enligt :attr:`HttpResponse.charset`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0d270a5cf7106c4e621249ec8c1dd81",
+    "source": {
+      "other": "Boolean indicating whether :attr:`StreamingHttpResponse.streaming_content` is an asynchronous iterator or not."
+    },
+    "target": {
+      "other": "Ett booleskt värde som anger om :attr:`StreamingHttpResponse.streaming_content` är en asynkron iterator."
+    },
+    "previous_target": {
+      "other": "Boolean som anger om :attr:`StreamingHttpResponse.streaming_content` är en asynkron iterator eller inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:df0cd57fdc895398934e7d16adfa1979",
+    "source": {
+      "other": "If the client disconnects during a streaming response, Django will cancel the coroutine that is handling the response. If you want to clean up resources manually, you can do so by catching the ``asyncio.CancelledError``::"
+    },
+    "target": {
+      "other": "Om klienten kopplar från under ett strömmande svar avbryter Django korutinen som hanterar svaret. Om du vill städa upp resurser manuellt kan du fånga ``asyncio.CancelledError``::"
+    },
+    "previous_target": {
+      "other": "Om klienten kopplar bort sig under ett strömmande svar kommer Django att avbryta den coroutine som hanterar svaret. Om du vill städa upp resurser manuellt kan du göra det genom att fånga ``asyncio.CancelledError``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:56b420939b5a9a8fb203614552abd1f6",
+    "source": {
+      "other": "This example only shows how to handle client disconnection while the response is streaming. If you perform long-running operations in your view before returning the ``StreamingHttpResponse`` object, then you may also want to :ref:`handle disconnections in the view <async-handling-disconnect>` itself."
+    },
+    "target": {
+      "other": "Exemplet visar bara hur du hanterar en frånkopplad klient medan svaret strömmas. Om vyn utför långvariga åtgärder innan den returnerar ``StreamingHttpResponse`` kan du också vilja :ref:`hantera frånkopplingar i själva vyn <async-handling-disconnect>`."
+    },
+    "previous_target": {
+      "other": "Detta exempel visar bara hur man hanterar frånkoppling av klienten medan svaret strömmas. Om du utför långvariga operationer i din vy innan du returnerar objektet ``StreamingHttpResponse`` kanske du också vill :ref:`hantera frånkopplingar i vyn <async-handling-disconnect>` själv."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:50054665b94a5bb9c9454c1f92b18140",
+    "source": {
+      "other": ":class:`FileResponse` is a subclass of :class:`StreamingHttpResponse` optimized for binary files. It uses :pep:`wsgi.file_wrapper <3333#optional-platform-specific-file-handling>` if provided by the wsgi server, otherwise it streams the file out in small chunks."
+    },
+    "target": {
+      "other": ":class:`FileResponse` är en underklass till :class:`StreamingHttpResponse` som är optimerad för binära filer. Den använder :pep:`wsgi.file_wrapper <3333#optional-platform-specific-file-handling>` om WSGI-servern tillhandahåller den. Annars strömmar den filen i små delar."
+    },
+    "previous_target": {
+      "other": ":class:`FileResponse` är en underklass till :class:`StreamingHttpResponse` som är optimerad för binära filer. Den använder :pep:`wsgi.file_wrapper <3333#optional-platform-specific-file-handling>` om den tillhandahålls av wsgi-servern, annars strömmar den ut filen i små bitar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3007840a3ef3c9682831b7cc52ecdf7e",
+    "source": {
+      "other": "If ``as_attachment=True``, the ``Content-Disposition`` header is set to ``attachment``, which asks the browser to offer the file to the user as a download. Otherwise, a ``Content-Disposition`` header with a value of ``inline`` (the browser default) will be set only if a filename is available."
+    },
+    "target": {
+      "other": "Om ``as_attachment=True`` sätts huvudet ``Content-Disposition`` till ``attachment``, vilket ber webbläsaren erbjuda användaren att ladda ned filen. Annars sätts huvudet till ``inline`` (webbläsarens standardvärde) bara om ett filnamn finns tillgängligt."
+    },
+    "previous_target": {
+      "other": "Om ``as_attachment=True``, sätts ``Content-Disposition`` rubriken till ``attachment``, vilket ber webbläsaren att erbjuda filen till användaren som en nedladdning. I annat fall kommer ett ``Content-Disposition``-huvud med värdet ``inline`` (webbläsarens standard) att anges endast om ett filnamn finns tillgängligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:77adf11c3b2c93af6cb3d1d0caea283d",
+    "source": {
+      "other": "If ``open_file`` doesn't have a name or if the name of ``open_file`` isn't appropriate, provide a custom file name using the ``filename``  parameter. Note that if you pass a file-like object like ``io.BytesIO``, it's your task to ``seek()`` it before passing it to ``FileResponse``."
+    },
+    "target": {
+      "other": "Om ``open_file`` saknar namn eller har ett olämpligt namn anger du ett eget filnamn med parametern ``filename``. Om du skickar ett filliknande objekt som ``io.BytesIO`` måste du själv anropa dess ``seek()`` innan du skickar det till ``FileResponse``."
+    },
+    "previous_target": {
+      "other": "Om ``open_file`` inte har något namn eller om namnet på ``open_file`` inte är lämpligt, ange ett eget filnamn med hjälp av parametern ``filename``. Observera att om du skickar ett filliknande objekt som ``io.BytesIO``, är det din uppgift att ``seek()`` det innan du skickar det till ``FileResponse``."
+    },
+    "readback_verified": true
   }
 ]
