@@ -638,3 +638,15 @@ Mihon 113, pluraler 6 och TachiyomiJ2K 116 ändringar verifierade på servern. L
 ## ddnet
 
 92 ändringar verifierade på Weblate. Lint, stavning och TBX kontrollerade. Bevarade kodade radbrytningar och kommandoplatshållare. Senaste GitHub-release kunde inte fastställas via release-API (404).
+
+## openreads
+
+33 granskade förslag verifierade i Weblate. Förslagsröstning kräver godkännande. Lint, stavning och TBX kontrollerade. Senaste release v2.13.0 (2026-12-01). Fullständig filhämtning nekades (403).
+
+## penpot
+
+38 strängar granskade lokalt. Weblate nekar både direktöversättning och förslag (403, saknar behörighet). Lint, stavning och TBX kontrollerade. Senaste release 2.20.0 (2026-12-09).
+
+## fluffychat
+
+66 strängar granskade lokalt. Weblate kräver godkännande av bidragsavtal (403); även förslag nekas. Lint, stavning och TBX kontrollerade. Senaste release v2.11.6 (2026-11-19).
