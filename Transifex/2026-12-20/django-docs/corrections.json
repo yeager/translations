@@ -65336,5 +65336,109 @@
       "other": "Vissa av de mellanprogram som ingår i Djangos Contrib-appar ställer in attribut på begäran. Om du inte ser attributet på en begäran, se till att lämplig middleware-klass är listad i :setting:`MIDDLEWARE`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc4e7f80f13a778fd6895f9f2ae28de0",
+    "source": {
+      "other": "The :meth:`auser` can be used to access the user in async contexts."
+    },
+    "target": {
+      "other": "Med :meth:`auser` kan du komma åt användaren i asynkrona sammanhang."
+    },
+    "previous_target": {
+      "other": ":meth:`auser` kan användas för att komma åt användaren i asynkrona sammanhang."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cf81df6a780d9bb80f07152f6531cbc7",
+    "source": {
+      "other": "From the :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`: Coroutine. Returns an instance of :setting:`AUTH_USER_MODEL` representing the currently logged-in user. If the user isn't currently logged in, ``auser`` will return an instance of :class:`~django.contrib.auth.models.AnonymousUser`. This is similar to the :attr:`user` attribute but it works in async contexts."
+    },
+    "target": {
+      "other": "Från :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`: En korutin som returnerar en instans av :setting:`AUTH_USER_MODEL` för den inloggade användaren. Om ingen användare är inloggad returnerar ``auser`` en instans av :class:`~django.contrib.auth.models.AnonymousUser`. Det motsvarar attributet :attr:`user` men fungerar i asynkrona sammanhang."
+    },
+    "previous_target": {
+      "other": "Från :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`: Coroutine. Returnerar en instans av :setting:`AUTH_USER_MODEL` som representerar den användare som för närvarande är inloggad. Om användaren inte är inloggad för närvarande kommer ``auser`` att returnera en instans av :class:`~django.contrib.auth.models.AnonymousUser`. Detta liknar attributet :attr:`user` men det fungerar i asynkrona sammanhang."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:047ca376e49a757cea80493784c80d82",
+    "source": {
+      "other": "Returns the originating host of the request using information from the ``HTTP_X_FORWARDED_HOST`` (if :setting:`USE_X_FORWARDED_HOST` is enabled) and ``HTTP_HOST`` headers, in that order. If they don't provide a value, the method uses a combination of ``SERVER_NAME`` and ``SERVER_PORT`` as detailed in :pep:`3333`."
+    },
+    "target": {
+      "other": "Returnerar värden som begäran ursprungligen riktades till, med information från huvudena ``HTTP_X_FORWARDED_HOST`` (om :setting:`USE_X_FORWARDED_HOST` är aktiverat) och ``HTTP_HOST``, i den ordningen. Om de saknar värde använder metoden en kombination av ``SERVER_NAME`` och ``SERVER_PORT`` enligt :pep:`3333`."
+    },
+    "previous_target": {
+      "other": "Returnerar den ursprungliga värden för begäran med hjälp av information från rubrikerna ``HTTP_X_FORWARDED_HOST`` (om :setting:`USE_X_FORWARDED_HOST`` är aktiverat) och ``HTTP_HOST``, i den ordningen. Om de inte ger något värde använder metoden en kombination av ``SERVER_NAME`` och ``SERVER_PORT`` enligt :pep:`3333`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:96f8540f9cc47fe5b8880ebebfdb4e8f",
+    "source": {
+      "other": "The :meth:`~HttpRequest.get_host` method fails when the host is behind multiple proxies. One solution is to use middleware to rewrite the proxy headers, as in the following example::"
+    },
+    "target": {
+      "other": "Metoden :meth:`~HttpRequest.get_host` misslyckas när värden finns bakom flera proxyservrar. En lösning är att använda ett mellanprogram för att skriva om proxyhuvudena, som i följande exempel::"
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~HttpRequest.get_host` misslyckas när värden finns bakom flera proxyservrar. En lösning är att använda middleware för att skriva om proxyhuvudena, som i följande exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:41aabeffd03c86fe27b897332d711457",
+    "source": {
+      "other": "This middleware should be positioned before any other middleware that relies on the value of :meth:`~HttpRequest.get_host` -- for instance, :class:`~django.middleware.common.CommonMiddleware` or :class:`~django.middleware.csrf.CsrfViewMiddleware`."
+    },
+    "target": {
+      "other": "Det här mellanprogrammet bör placeras före alla andra mellanprogram som förlitar sig på värdet från :meth:`~HttpRequest.get_host`, till exempel :class:`~django.middleware.common.CommonMiddleware` eller :class:`~django.middleware.csrf.CsrfViewMiddleware`."
+    },
+    "previous_target": {
+      "other": "Den här middleware-komponenten bör placeras före all annan middleware som förlitar sig på värdet från :meth:`~HttpRequest.get_host` -- till exempel :class:`~django.middleware.common.CommonMiddleware` eller :class:`~django.middleware.csrf.CsrfViewMiddleware`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9514729a2d69c5379c876ffcdb847063",
+    "source": {
+      "other": "Returns the originating port of the request using information from the ``HTTP_X_FORWARDED_PORT`` (if :setting:`USE_X_FORWARDED_PORT` is enabled) and ``SERVER_PORT`` ``META`` variables, in that order."
+    },
+    "target": {
+      "other": "Returnerar porten som begäran ursprungligen riktades till, med information från ``HTTP_X_FORWARDED_PORT`` (om :setting:`USE_X_FORWARDED_PORT` är aktiverat) och ``SERVER_PORT`` i ``META``, i den ordningen."
+    },
+    "previous_target": {
+      "other": "Returnerar den ursprungliga porten för begäran med hjälp av information från variablerna ``HTTP_X_FORWARDED_PORT`` (om :setting:`USE_X_FORWARDED_PORT` är aktiverat) och ``SERVER_PORT`` ``META``, i den ordningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:52e3113681d12b07aa8085358e02fa2e",
+    "source": {
+      "other": "Returns the ``path``, plus an appended query string, if applicable."
+    },
+    "target": {
+      "other": "Returnerar ``path`` med en frågesträng tillagd om det finns en."
+    },
+    "previous_target": {
+      "other": "Returnerar \"sökvägen\", plus en bifogad frågesträng, om tillämpligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32e943e383263871a95ae7dd2f19b354",
+    "source": {
+      "other": "Like :meth:`get_full_path`, but uses :attr:`path_info` instead of :attr:`path`."
+    },
+    "target": {
+      "other": "Som :meth:`get_full_path`, men använder :attr:`path_info` i stället för :attr:`path`."
+    },
+    "previous_target": {
+      "other": "Som :meth:`get_full_path`, men använder :attr:`path_info` istället för :attr:`path`."
+    },
+    "readback_verified": true
   }
 ]
