@@ -846,3 +846,7 @@ Wafer 0.17.0, utgiven 10 augusti 2026. Huvudkomponentens 337 strängar översatt
 ## wallabag
 
 Wallabag: webbkomponenter, Wallabagger och ordlista granskade lokalt och verifierade via API. Android-komponenten undantagen enligt önskemål. l10n-lint, hunspell-sv, svlang och TBX körda.
+
+## font-manager
+
+Font Manager 0.9.6, 5 november 2026. Program och hjälp redan fullständigt översatta. Två ordlistetermer verifierade som förslag eftersom direktändring gav 403. Teknisk bildreferens lämnad orörd.
