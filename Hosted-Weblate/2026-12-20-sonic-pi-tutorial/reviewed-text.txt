@@ -391,3 +391,103 @@ do
   play 62
 end
 Det här är dock ännu inte komplett och fungerar inte. Prova så får du ett felmeddelande. Vi har nämligen inte talat om för Sonic Pi vad vi vill göra med det här *do/end-blocket*. Det gör vi genom att skriva särskild kod före `do`. Vi går igenom flera sådana kodavsnitt senare i handledningen. Just nu är det viktigt att veta att när du omsluter kod med `do` och `end` talar du om för Sonic Pi att du vill göra något särskilt med det kodavsnittet.
+Hittills har vi ägnat mycket tid åt att titta på de olika ljud du kan skapa med block av `play` och `sample`. Vi har också lärt oss att sprida ut ljuden i tiden med `sleep`.
+Som du säkert har märkt kan du ha *väldigt* roligt med de här grundläggande byggstenarna. Men en helt ny värld öppnar sig när du börjar använda kodens möjligheter för att strukturera din musik och dina kompositioner. I de följande avsnitten utforskar vi några av de här kraftfulla verktygen. Först ut är iterationer och loopar.
+Upprepning
+Har du skrivit kod som du vill upprepa några gånger? Du kanske har något i stil med det här:
+play 50
+sleep 0.5
+sample :elec_blup
+sleep 0.5
+play 62
+sleep 0.25
+Tänk om vi vill upprepa detta 3 gånger? Vi kan göra det enkelt för oss och kopiera och klistra in koden tre gånger:
+play 50
+sleep 0.5
+sample :elec_blup
+sleep 0.5
+play 62
+sleep 0.25
+play 50
+sleep 0.5
+sample :elec_blup
+sleep 0.5
+play 62
+sleep 0.25
+play 50
+sleep 0.5
+sample :elec_blup
+sleep 0.5
+play 62
+sleep 0.25
+Det blir mycket kod! Vad händer om du vill byta samplingen till `:elec_plip`? Då måste du hitta alla ställen med den ursprungliga `:elec_blup` och byta ut den. Och om du vill upprepa den ursprungliga koden 50 eller 1 000 gånger? Det skulle bli väldigt mycket kod och väldigt många rader att ändra om du ville göra en ändring.
+Iteration
+Att upprepa koden borde egentligen vara så enkelt som att säga *gör det här tre gånger*. Och det är det nästan också. Minns du kodblocket? Det kan markera början och slutet på koden vi vill upprepa tre gånger. Sedan använder vi specialkoden `3.times`. I stället för att skriva *gör det här tre gånger* skriver vi `3.times do` – det är inte så svårt. Kom bara ihåg att skriva `end` efter koden du vill upprepa:
+3.times do
+  play 50
+  sleep 0.5
+  sample :elec_blup
+  sleep 0.5
+  play 62
+  sleep 0.25
+end
+Visst är det mycket smidigare än att klippa ut och klistra in! Med detta kan vi skapa många fina upprepade strukturer:
+4.times do
+  play 50
+  sleep 0.5
+end
+8.times do
+  play 55, release: 0.2
+  sleep 0.25
+end
+4.times do
+  play 50
+  sleep 0.5
+end
+Nästlade iterationer
+Vi kan lägga iterationer inuti andra iterationer för att skapa intressanta mönster. Till exempel:
+4.times do
+  sample :drum_heavy_kick
+  2.times do
+    sample :elec_blip2, rate: 2
+    sleep 0.25
+  end
+  sample :elec_snare
+  4.times do
+    sample :drum_tom_mid_soft
+    sleep 0.125
+  end
+end
+Loopar
+Om du vill upprepa något väldigt många gånger kanske du använder riktigt stora tal som `1000.times do`. Då är det nog bättre att be Sonic Pi upprepa det för evigt, åtminstone tills du trycker på stoppknappen! Vi låter amen break loopa för evigt:
+loop do
+  sample :loop_amen
+  sleep sample_duration :loop_amen
+end
+Det viktiga att veta om loopar är att de fungerar som svarta hål för kod. När koden väl kommit in i en loop kan den aldrig lämna den förrän du trycker på stopp. Den fortsätter bara runt i loopen för evigt. Det betyder att du *aldrig* kommer att höra kod som står efter loopen. Cymbalen efter den här loopen spelas till exempel aldrig:
+loop do
+  play 50
+  sleep 1
+end
+sample :drum_cymbal_open
+Börja nu strukturera koden med iterationer och loopar!
+5.3 Villkor
+Villkor
+En sak du säkert ofta vill göra är att både spela en slumpmässig ton (se föregående avsnitt om slump) och fatta ett slumpmässigt beslut som avgör vilken av två kodbitar som ska köras. Du kanske till exempel vill spela antingen en trumma eller en cymbal på måfå. Det kan vi göra med en `if`-sats.
+Kasta slant
+Vi kastar slant. Blir det krona spelar vi en trumma, blir det klave spelar vi en cymbal. Enkelt! Vi kan efterlikna ett slantsinglande med funktionen `one_in` från avsnittet om slumpning och ange sannolikheten 1 av 2 med `one_in(2)`. Sedan använder vi resultatet för att välja mellan två kodbitar, en som spelar trumman och en som spelar cymbalen:
+loop do
+  if one_in(2)
+    sample :drum_heavy_kick
+  else
+    sample :drum_cymbal_closed
+  end
+  
+  sleep 0.5
+  
+end
+Lägg märke till att `if`-satser har tre delar:
+Frågan som ska ställas
+Den första kodbiten att köra (om svaret på frågan är ja)
+Den andra kodbiten att köra (om svaret på frågan är nej)
+I programspråk representeras ja vanligtvis av `true` och nej av `false`. Vi behöver alltså hitta en fråga som ger svaret `true` eller `false`, och det är precis vad `one_in` gör.
