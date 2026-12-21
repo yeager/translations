@@ -730,3 +730,7 @@ Senaste release v1.9.1 (2026-12-16). Serverstatistik efter uppladdning visar 100
 ## peertube-live
 
 App: 281 ändringar verifierade, 100 %. Lint, stavning och TBX kontrollerade. Store-komponentens API för strängar svarar inte; återförsök fick timeout.
+
+## osm-apps-catalog
+
+230 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Interpolation och markup bevarade.
