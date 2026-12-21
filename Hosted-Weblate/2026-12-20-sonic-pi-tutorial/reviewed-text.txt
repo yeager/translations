@@ -1015,3 +1015,37 @@ Nu hör vi hur tonerna glider mellan anropen till `control`. Det låter fint, el
 Varje parameter som går att styra har en motsvarande `_slide`-parameter att experimentera med.
 Glidningen ligger kvar
 När du har ställt in en `_slide`-parameter på en synt som spelar sparas värdet och används varje gång du ändrar motsvarande parameter med ett glid. För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop till `control`.
+Glidande tillval för effekter
+Du kan också låta effekternas tillval glida:
+with_fx :wobble, phase: 1, phase_slide: 5 do |e|
+  use_synth :dsaw
+  play 50, release: 5
+  control e, phase: 0.025
+end
+Lek nu med glidande värden för att få mjuka övergångar och följsam styrning …
+8 Datastrukturer
+Datastrukturer
+En datastruktur är ett mycket användbart verktyg för en programmerare.
+Ibland vill du kanske representera och använda flera saker. Du kan till exempel ha nytta av en följd av toner att spela efter varandra. Programmeringsspråk har datastrukturer som låter dig göra just det.
+Det finns många spännande och ovanliga datastrukturer för programmerare, och nya uppfinns hela tiden. Men just nu behöver vi bara titta på en mycket enkel datastruktur, listan.
+Vi tittar närmare på den. Vi går igenom dess grundform och hur listor kan representera skalor och ackord.
+8.1 Listor
+Listor
+I det här avsnittet tittar vi på en mycket användbar datastruktur, listan. Vi stötte kort på den i avsnittet om slumpning när vi slumpmässigt valde bland en lista med toner att spela:
+play choose([50, 55, 62])
+Här ska vi se hur listor också kan representera ackord och skalor. Först en påminnelse om hur vi kan spela ett ackord. Kom ihåg att alla ljud spelas samtidigt om vi inte använder `sleep`:
+play 52
+play 55
+play 59
+Vi tittar på andra sätt att skriva den här koden.
+Spela en lista
+Ett alternativ är att lägga alla tonerna i en lista, `[52, 55, 59]`. Funktionen `play` är tillräckligt smart för att spela en lista med toner. Prova:
+play [52, 55, 59]
+Det är ju redan trevligare att läsa. Du kan använda alla parametrar som vanligt även när du spelar en lista med toner:
+play [52, 55, 59], amp: 0.3
+Du kan förstås också använda de vanliga tonnamnen i stället för MIDI-numren:
+play [:E3, :G3, :B3]
+Den som har läst lite musikteori kanske känner igen ackordet som *e-moll* i tredje oktaven.
+Komma åt en lista
+En annan mycket användbar egenskap hos listor är att du kan hämta information ur dem. Det kanske låter märkligt, men det är inte mer komplicerat än att någon ber dig slå upp sidan 23 i en bok. För en lista frågar du vad som finns på index 23. Det enda märkliga är att index i programmering vanligen börjar på 0 i stället för 1.
+När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …

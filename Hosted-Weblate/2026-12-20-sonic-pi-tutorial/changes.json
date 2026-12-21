@@ -7499,5 +7499,369 @@
     "new": [
       "När du har ställt in en `_slide`-parameter på en synt som spelar sparas värdet och används varje gång du ändrar motsvarande parameter med ett glid. För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop till `control`."
     ]
+  },
+  {
+    "id": 7054913,
+    "context": "7054913",
+    "source": [
+      "Sliding FX Opts"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Glidande tillval för effekter"
+    ]
+  },
+  {
+    "id": 7054914,
+    "context": "7054914",
+    "source": [
+      "It is also possible to slide FX opts:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan också låta effekternas tillval glida:"
+    ]
+  },
+  {
+    "id": 7054915,
+    "context": "7054915",
+    "source": [
+      "with_fx :wobble, phase: 1, phase_slide: 5 do |e|\n  use_synth :dsaw\n  play 50, release: 5\n  control e, phase: 0.025\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :wobble, phase: 1, phase_slide: 5 do |e|\n  use_synth :dsaw\n  play 50, release: 5\n  control e, phase: 0.025\nend"
+    ]
+  },
+  {
+    "id": 7054916,
+    "context": "7054916",
+    "source": [
+      "Now have fun sliding things around for smooth transitions and flowing control..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lek nu med glidande värden för att få mjuka övergångar och följsam styrning …"
+    ]
+  },
+  {
+    "id": 7054917,
+    "context": "7054917",
+    "source": [
+      "8 Data Structures"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "8 Datastrukturer"
+    ]
+  },
+  {
+    "id": 7054918,
+    "context": "7054918",
+    "source": [
+      "Data Structures"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Datastrukturer"
+    ]
+  },
+  {
+    "id": 7054919,
+    "context": "7054919",
+    "source": [
+      "A very useful tool in a programmer's toolkit is a data structure."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En datastruktur är ett mycket användbart verktyg för en programmerare."
+    ]
+  },
+  {
+    "id": 7054920,
+    "context": "7054920",
+    "source": [
+      "Sometimes you may wish to represent and use more than one thing. For example, you may find it useful to have a series of notes to play one after another. Programming languages have data structures to allow you do exactly this."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland vill du kanske representera och använda flera saker. Du kan till exempel ha nytta av en följd av toner att spela efter varandra. Programmeringsspråk har datastrukturer som låter dig göra just det."
+    ]
+  },
+  {
+    "id": 7054921,
+    "context": "7054921",
+    "source": [
+      "There are many exciting and exotic data structures available to programmers - and people are always inventing new ones. However, for now we only really need to consider a very simple data structure - the list."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns många spännande och ovanliga datastrukturer för programmerare, och nya uppfinns hela tiden. Men just nu behöver vi bara titta på en mycket enkel datastruktur, listan."
+    ]
+  },
+  {
+    "id": 7054922,
+    "context": "7054922",
+    "source": [
+      "Let's look at it in more detail. We'll cover its basic form and then also how lists can be used to represent scales and chords."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar närmare på den. Vi går igenom dess grundform och hur listor kan representera skalor och ackord."
+    ]
+  },
+  {
+    "id": 7054923,
+    "context": "7054923",
+    "source": [
+      "8.1 Lists"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "8.1 Listor"
+    ]
+  },
+  {
+    "id": 7054924,
+    "context": "7054924",
+    "source": [
+      "Lists"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Listor"
+    ]
+  },
+  {
+    "id": 7054925,
+    "context": "7054925",
+    "source": [
+      "In this section we'll take a look at a data structure which is very useful - the list. We met it very briefly before in the section on randomisation when we randomly chose from a list of notes to play:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I det här avsnittet tittar vi på en mycket användbar datastruktur, listan. Vi stötte kort på den i avsnittet om slumpning när vi slumpmässigt valde bland en lista med toner att spela:"
+    ]
+  },
+  {
+    "id": 7054926,
+    "context": "7054926",
+    "source": [
+      "play choose([50, 55, 62])"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play choose([50, 55, 62])"
+    ]
+  },
+  {
+    "id": 7054927,
+    "context": "7054927",
+    "source": [
+      "In this section we'll explore using lists to also represent chords and scales. First let's recap how we might play a chord. Remember that if we don't use `sleep`, sounds all happen at the same time:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här ska vi se hur listor också kan representera ackord och skalor. Först en påminnelse om hur vi kan spela ett ackord. Kom ihåg att alla ljud spelas samtidigt om vi inte använder `sleep`:"
+    ]
+  },
+  {
+    "id": 7054928,
+    "context": "7054928",
+    "source": [
+      "play 52\nplay 55\nplay 59"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play 52\nplay 55\nplay 59"
+    ]
+  },
+  {
+    "id": 7054929,
+    "context": "7054929",
+    "source": [
+      "Let's look at other ways to represent this code."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar på andra sätt att skriva den här koden."
+    ]
+  },
+  {
+    "id": 7054930,
+    "context": "7054930",
+    "source": [
+      "Playing a List"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Spela en lista"
+    ]
+  },
+  {
+    "id": 7054931,
+    "context": "7054931",
+    "source": [
+      "One option is to place all the notes in a list: `[52, 55, 59]`. Our friendly `play` function is smart enough to know how to play a list of notes. Try it:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett alternativ är att lägga alla tonerna i en lista, `[52, 55, 59]`. Funktionen `play` är tillräckligt smart för att spela en lista med toner. Prova:"
+    ]
+  },
+  {
+    "id": 7054932,
+    "context": "7054932",
+    "source": [
+      "play [52, 55, 59]"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play [52, 55, 59]"
+    ]
+  },
+  {
+    "id": 7054933,
+    "context": "7054933",
+    "source": [
+      "Ooh, that's already nicer to read. Playing a list of notes doesn't stop you from using any of the parameters as normal:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är ju redan trevligare att läsa. Du kan använda alla parametrar som vanligt även när du spelar en lista med toner:"
+    ]
+  },
+  {
+    "id": 7054934,
+    "context": "7054934",
+    "source": [
+      "play [52, 55, 59], amp: 0.3"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play [52, 55, 59], amp: 0.3"
+    ]
+  },
+  {
+    "id": 7054935,
+    "context": "7054935",
+    "source": [
+      "Of course, you can also use the traditional note names instead of the MIDI numbers:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan förstås också använda de vanliga tonnamnen i stället för MIDI-numren:"
+    ]
+  },
+  {
+    "id": 7054936,
+    "context": "7054936",
+    "source": [
+      "play [:E3, :G3, :B3]"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play [:E3, :G3, :B3]"
+    ]
+  },
+  {
+    "id": 7054937,
+    "context": "7054937",
+    "source": [
+      "Now those of you lucky enough to have studied some music theory might recognise that chord as *E Minor* played in the 3rd octave."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den som har läst lite musikteori kanske känner igen ackordet som *e-moll* i tredje oktaven."
+    ]
+  },
+  {
+    "id": 7054938,
+    "context": "7054938",
+    "source": [
+      "Accessing a List"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Komma åt en lista"
+    ]
+  },
+  {
+    "id": 7054939,
+    "context": "7054939",
+    "source": [
+      "Another very useful feature of a list is the ability to get information out of it. This may sound a bit strange, but it's no more complicated than someone asking you to turn a book to page 23. With a list, you'd say, what's the element at index 23? The only strange thing is that in programming indexes usually start at 0 not 1."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En annan mycket användbar egenskap hos listor är att du kan hämta information ur dem. Det kanske låter märkligt, men det är inte mer komplicerat än att någon ber dig slå upp sidan 23 i en bok. För en lista frågar du vad som finns på index 23. Det enda märkliga är att index i programmering vanligen börjar på 0 i stället för 1."
+    ]
+  },
+  {
+    "id": 7054940,
+    "context": "7054940",
+    "source": [
+      "With list indexes we don't count 1, 2, 3... Instead we count 0, 1, 2..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …"
+    ]
   }
 ]

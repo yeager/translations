@@ -2746,3 +2746,121 @@
 +++ 7054912 (sv)
 @@ -0,0 +1 @@
 +När du har ställt in en `_slide`-parameter på en synt som spelar sparas värdet och används varje gång du ändrar motsvarande parameter med ett glid. För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop till `control`.
+--- 7054913
++++ 7054913 (sv)
+@@ -0,0 +1 @@
++Glidande tillval för effekter
+--- 7054914
++++ 7054914 (sv)
+@@ -0,0 +1 @@
++Du kan också låta effekternas tillval glida:
+--- 7054915
++++ 7054915 (sv)
+@@ -0,0 +1,5 @@
++with_fx :wobble, phase: 1, phase_slide: 5 do |e|
++  use_synth :dsaw
++  play 50, release: 5
++  control e, phase: 0.025
++end
+--- 7054916
++++ 7054916 (sv)
+@@ -0,0 +1 @@
++Lek nu med glidande värden för att få mjuka övergångar och följsam styrning …
+--- 7054917
++++ 7054917 (sv)
+@@ -0,0 +1 @@
++8 Datastrukturer
+--- 7054918
++++ 7054918 (sv)
+@@ -0,0 +1 @@
++Datastrukturer
+--- 7054919
++++ 7054919 (sv)
+@@ -0,0 +1 @@
++En datastruktur är ett mycket användbart verktyg för en programmerare.
+--- 7054920
++++ 7054920 (sv)
+@@ -0,0 +1 @@
++Ibland vill du kanske representera och använda flera saker. Du kan till exempel ha nytta av en följd av toner att spela efter varandra. Programmeringsspråk har datastrukturer som låter dig göra just det.
+--- 7054921
++++ 7054921 (sv)
+@@ -0,0 +1 @@
++Det finns många spännande och ovanliga datastrukturer för programmerare, och nya uppfinns hela tiden. Men just nu behöver vi bara titta på en mycket enkel datastruktur, listan.
+--- 7054922
++++ 7054922 (sv)
+@@ -0,0 +1 @@
++Vi tittar närmare på den. Vi går igenom dess grundform och hur listor kan representera skalor och ackord.
+--- 7054923
++++ 7054923 (sv)
+@@ -0,0 +1 @@
++8.1 Listor
+--- 7054924
++++ 7054924 (sv)
+@@ -0,0 +1 @@
++Listor
+--- 7054925
++++ 7054925 (sv)
+@@ -0,0 +1 @@
++I det här avsnittet tittar vi på en mycket användbar datastruktur, listan. Vi stötte kort på den i avsnittet om slumpning när vi slumpmässigt valde bland en lista med toner att spela:
+--- 7054926
++++ 7054926 (sv)
+@@ -0,0 +1 @@
++play choose([50, 55, 62])
+--- 7054927
++++ 7054927 (sv)
+@@ -0,0 +1 @@
++Här ska vi se hur listor också kan representera ackord och skalor. Först en påminnelse om hur vi kan spela ett ackord. Kom ihåg att alla ljud spelas samtidigt om vi inte använder `sleep`:
+--- 7054928
++++ 7054928 (sv)
+@@ -0,0 +1,3 @@
++play 52
++play 55
++play 59
+--- 7054929
++++ 7054929 (sv)
+@@ -0,0 +1 @@
++Vi tittar på andra sätt att skriva den här koden.
+--- 7054930
++++ 7054930 (sv)
+@@ -0,0 +1 @@
++Spela en lista
+--- 7054931
++++ 7054931 (sv)
+@@ -0,0 +1 @@
++Ett alternativ är att lägga alla tonerna i en lista, `[52, 55, 59]`. Funktionen `play` är tillräckligt smart för att spela en lista med toner. Prova:
+--- 7054932
++++ 7054932 (sv)
+@@ -0,0 +1 @@
++play [52, 55, 59]
+--- 7054933
++++ 7054933 (sv)
+@@ -0,0 +1 @@
++Det är ju redan trevligare att läsa. Du kan använda alla parametrar som vanligt även när du spelar en lista med toner:
+--- 7054934
++++ 7054934 (sv)
+@@ -0,0 +1 @@
++play [52, 55, 59], amp: 0.3
+--- 7054935
++++ 7054935 (sv)
+@@ -0,0 +1 @@
++Du kan förstås också använda de vanliga tonnamnen i stället för MIDI-numren:
+--- 7054936
++++ 7054936 (sv)
+@@ -0,0 +1 @@
++play [:E3, :G3, :B3]
+--- 7054937
++++ 7054937 (sv)
+@@ -0,0 +1 @@
++Den som har läst lite musikteori kanske känner igen ackordet som *e-moll* i tredje oktaven.
+--- 7054938
++++ 7054938 (sv)
+@@ -0,0 +1 @@
++Komma åt en lista
+--- 7054939
++++ 7054939 (sv)
+@@ -0,0 +1 @@
++En annan mycket användbar egenskap hos listor är att du kan hämta information ur dem. Det kanske låter märkligt, men det är inte mer komplicerat än att någon ber dig slå upp sidan 23 i en bok. För en lista frågar du vad som finns på index 23. Det enda märkliga är att index i programmering vanligen börjar på 0 i stället för 1.
+--- 7054940
++++ 7054940 (sv)
+@@ -0,0 +1 @@
++När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …

@@ -12,240 +12,199 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 07.1-Controlling-Running-Synths.md:1
-msgid "7.1 Controlling Running Synths"
-msgstr "7.1 Styra syntar som spelar"
+#: 07.3-Sliding-Parameters.md:53
+msgid "Sliding FX Opts"
+msgstr "Glidande tillval för effekter"
 
-#: 07.1-Controlling-Running-Synths.md:3
-msgid "Controlling Running Synths"
-msgstr "Styra syntar som spelar"
+#: 07.3-Sliding-Parameters.md:55
+msgid "It is also possible to slide FX opts:"
+msgstr "Du kan också låta effekternas tillval glida:"
 
-#: 07.1-Controlling-Running-Synths.md:5
-msgid ""
-"So far we've only concerned ourselves with triggering new sounds and FX. "
-"However, Sonic Pi gives us the ability to manipulate and control currently "
-"running sounds. We do this by using a variable to capture a reference to a "
-"synth:"
-msgstr ""
-"Hittills har vi bara startat nya ljud och effekter. Men i Sonic Pi kan du "
-"också bearbeta och styra ljud som redan spelas. Det gör vi genom att spara "
-"en referens till en synt i en variabel:"
-
-#: 07.1-Controlling-Running-Synths.md:10
-#, no-wrap
-msgid "s = play 60, release: 5"
-msgstr "s = play 60, release: 5"
-
-#: 07.1-Controlling-Running-Synths.md:14
-msgid ""
-"Here, we have a run-local variable `s` which represents the synth playing "
-"note 60. Note that this is *run-local* - you can't access it from other runs"
-" like functions."
-msgstr ""
-"Här har vi en körningslokal variabel `s` som representerar synten som spelar"
-" tonen 60. Observera att den är *lokal för körningen*. Du kan inte komma åt "
-"den från andra körningar, till exempel funktioner."
-
-#: 07.1-Controlling-Running-Synths.md:18
-msgid ""
-"Once we have `s`, we can start controlling it via the `control` function:"
-msgstr "När vi har `s` kan vi börja styra synten med funktionen `control`:"
-
-#: 07.1-Controlling-Running-Synths.md:21 07.3-Sliding-Parameters.md:13
+#: 07.3-Sliding-Parameters.md:57
 #, no-wrap
 msgid ""
-"s = play 60, release: 5\n"
-"sleep 0.5\n"
-"control s, note: 65\n"
-"sleep 0.5\n"
-"control s, note: 67\n"
-"sleep 3\n"
-"control s, note: 72"
-msgstr ""
-"s = play 60, release: 5\n"
-"sleep 0.5\n"
-"control s, note: 65\n"
-"sleep 0.5\n"
-"control s, note: 67\n"
-"sleep 3\n"
-"control s, note: 72"
-
-#: 07.1-Controlling-Running-Synths.md:31
-msgid ""
-"The thing to notice is that we're not triggering 4 different synths here - "
-"we're just triggering one synth and then change the pitch 3 times "
-"afterwards, while it's playing."
-msgstr ""
-"Lägg märke till att vi inte startar fyra olika syntar här. Vi startar bara "
-"en synt och ändrar sedan tonhöjden tre gånger medan den spelar."
-
-#: 07.1-Controlling-Running-Synths.md:35
-msgid ""
-"We can pass any of the standard opts to `control`, so you can control things"
-" like `amp:`, `cutoff:` or `pan:`."
-msgstr ""
-"Vi kan skicka med alla vanliga tillval till `control`, så du kan styra till "
-"exempel `amp:`, `cutoff:` eller `pan:`."
-
-#: 07.1-Controlling-Running-Synths.md:38
-msgid "Non-controllable Options"
-msgstr "Tillval som inte kan styras"
-
-#: 07.1-Controlling-Running-Synths.md:40
-msgid ""
-"Some of the opts can't be controlled once the synth has started. This is the"
-" case for all the ADSR envelope parameters. You can find out which opts are "
-"controllable by looking at their documentation in the help system. If the "
-"documentation says *Can not be changed once set*, you know it's not possible"
-" to control the opt after the synth has started."
-msgstr ""
-"Vissa tillval går inte att styra när synten väl har startat. Det gäller alla"
-" parametrar för ADSR-kurvan. I hjälpsystemets dokumentation kan du se vilka "
-"tillval som går att styra. Om det står *Can not be changed once set* kan du "
-"inte ändra tillvalet efter att synten har startat."
-
-#: 07.2-Controlling-FX.md:1
-msgid "7.2 Controlling FX"
-msgstr "7.2 Styra effekter"
-
-#: 07.2-Controlling-FX.md:3
-msgid "Controlling FX"
-msgstr "Styra effekter"
-
-#: 07.2-Controlling-FX.md:5
-msgid ""
-"It is also possible to control FX, although this is achieved in a slightly "
-"different way:"
-msgstr ""
-"Det går också att styra effekter, men det görs på ett lite annorlunda sätt:"
-
-#: 07.2-Controlling-FX.md:8
-#, no-wrap
-msgid ""
-"with_fx :reverb do |r|\n"
-"  play 50\n"
-"  sleep 0.5\n"
-"  control r, mix: 0.7\n"
-"  play 55\n"
-"  sleep 1\n"
-"  control r, mix: 0.9\n"
-"  sleep 1\n"
-"  play 62\n"
+"with_fx :wobble, phase: 1, phase_slide: 5 do |e|\n"
+"  use_synth :dsaw\n"
+"  play 50, release: 5\n"
+"  control e, phase: 0.025\n"
 "end"
 msgstr ""
-"with_fx :reverb do |r|\n"
-"  play 50\n"
-"  sleep 0.5\n"
-"  control r, mix: 0.7\n"
-"  play 55\n"
-"  sleep 1\n"
-"  control r, mix: 0.9\n"
-"  sleep 1\n"
-"  play 62\n"
+"with_fx :wobble, phase: 1, phase_slide: 5 do |e|\n"
+"  use_synth :dsaw\n"
+"  play 50, release: 5\n"
+"  control e, phase: 0.025\n"
 "end"
 
-#: 07.2-Controlling-FX.md:21
+#: 07.3-Sliding-Parameters.md:65
 msgid ""
-"Instead of using a variable, we use the goalpost parameters of the do/end "
-"block. Inside the `|` bars, we need to specify a unique name for our running"
-" FX which we then reference from the containing do/end block. This behaviour"
-" is identical to using parameterised functions."
+"Now have fun sliding things around for smooth transitions and flowing "
+"control..."
 msgstr ""
-"I stället för en variabel använder vi parametrarna mellan lodstrecken i "
-"do/end-blocket. Mellan `|`-strecken anger vi ett unikt namn för den pågående"
-" effekten och använder sedan namnet inuti do/end-blocket. Det fungerar "
-"precis som med funktioner som tar parametrar."
+"Lek nu med glidande värden för att få mjuka övergångar och följsam styrning "
+"…"
 
-#: 07.2-Controlling-FX.md:26
-msgid "Now go and control some synths and FX!"
-msgstr "Prova nu att styra några syntar och effekter!"
+#: 08-Data-Structures.md:1
+msgid "8 Data Structures"
+msgstr "8 Datastrukturer"
 
-#: 07.3-Sliding-Parameters.md:1
-msgid "7.3 Sliding Options"
-msgstr "7.3 Glidande tillval"
+#: 08-Data-Structures.md:3
+msgid "Data Structures"
+msgstr "Datastrukturer"
 
-#: 07.3-Sliding-Parameters.md:3
-msgid "Sliding Opts"
-msgstr "Glidande tillval"
+#: 08-Data-Structures.md:5
+msgid "A very useful tool in a programmer's toolkit is a data structure."
+msgstr ""
+"En datastruktur är ett mycket användbart verktyg för en programmerare."
 
-#: 07.3-Sliding-Parameters.md:5
+#: 08-Data-Structures.md:7
 msgid ""
-"Whilst exploring the synth and FX opts, you might have noticed that there "
-"are a number of opts ending with `_slide`. You might have even tried calling"
-" them and seeing no effect. This is because they're not normal parameters, "
-"they're special opts that only work when you control synths as introduced in"
-" the previous section."
+"Sometimes you may wish to represent and use more than one thing. For "
+"example, you may find it useful to have a series of notes to play one after "
+"another. Programming languages have data structures to allow you do exactly "
+"this."
 msgstr ""
-"När du utforskade syntarnas och effekternas tillval kanske du lade märke "
-"till flera som slutar på `_slide`. Du kanske till och med provade dem utan "
-"att märka någon effekt. Det beror på att de är särskilda tillval som bara "
-"fungerar när du styr syntar, som vi såg i föregående avsnitt."
+"Ibland vill du kanske representera och använda flera saker. Du kan till "
+"exempel ha nytta av en följd av toner att spela efter varandra. "
+"Programmeringsspråk har datastrukturer som låter dig göra just det."
 
-#: 07.3-Sliding-Parameters.md:11
-msgid "Consider the following example:"
-msgstr "Titta på följande exempel:"
-
-#: 07.3-Sliding-Parameters.md:23
+#: 08-Data-Structures.md:12
 msgid ""
-"Here, you can hear the synth pitch changing immediately on each `control` "
-"call. However, we might want the pitch to slide between changes. As we're "
-"controlling the `note:` parameter, to add slide, we need to set the "
-"`note_slide` parameter of the synth:"
+"There are many exciting and exotic data structures available to programmers "
+"- and people are always inventing new ones. However, for now we only really "
+"need to consider a very simple data structure - the list."
 msgstr ""
-"Här hör du hur syntens tonhöjd ändras omedelbart vid varje anrop till "
-"`control`. Men vi kanske vill att tonhöjden ska glida mellan ändringarna. "
-"Eftersom vi styr parametern `note:` behöver vi ställa in syntens parameter "
-"`note_slide` för att lägga till ett glid."
+"Det finns många spännande och ovanliga datastrukturer för programmerare, och"
+" nya uppfinns hela tiden. Men just nu behöver vi bara titta på en mycket "
+"enkel datastruktur, listan."
 
-#: 07.3-Sliding-Parameters.md:28
+#: 08-Data-Structures.md:16
+msgid ""
+"Let's look at it in more detail. We'll cover its basic form and then also "
+"how lists can be used to represent scales and chords."
+msgstr ""
+"Vi tittar närmare på den. Vi går igenom dess grundform och hur listor kan "
+"representera skalor och ackord."
+
+#: 08.1-Lists.md:1
+msgid "8.1 Lists"
+msgstr "8.1 Listor"
+
+#: 08.1-Lists.md:3
+msgid "Lists"
+msgstr "Listor"
+
+#: 08.1-Lists.md:5
+msgid ""
+"In this section we'll take a look at a data structure which is very useful -"
+" the list. We met it very briefly before in the section on randomisation "
+"when we randomly chose from a list of notes to play:"
+msgstr ""
+"I det här avsnittet tittar vi på en mycket användbar datastruktur, listan. "
+"Vi stötte kort på den i avsnittet om slumpning när vi slumpmässigt valde "
+"bland en lista med toner att spela:"
+
+#: 08.1-Lists.md:9
+#, no-wrap
+msgid "play choose([50, 55, 62])"
+msgstr "play choose([50, 55, 62])"
+
+#: 08.1-Lists.md:13
+msgid ""
+"In this section we'll explore using lists to also represent chords and "
+"scales. First let's recap how we might play a chord. Remember that if we "
+"don't use `sleep`, sounds all happen at the same time:"
+msgstr ""
+"Här ska vi se hur listor också kan representera ackord och skalor. Först en "
+"påminnelse om hur vi kan spela ett ackord. Kom ihåg att alla ljud spelas "
+"samtidigt om vi inte använder `sleep`:"
+
+#: 08.1-Lists.md:17
 #, no-wrap
 msgid ""
-"s = play 60, release: 5, note_slide: 1\n"
-"sleep 0.5\n"
-"control s, note: 65\n"
-"sleep 0.5\n"
-"control s, note: 67\n"
-"sleep 3\n"
-"control s, note: 72"
+"play 52\n"
+"play 55\n"
+"play 59"
 msgstr ""
-"s = play 60, release: 5, note_slide: 1\n"
-"sleep 0.5\n"
-"control s, note: 65\n"
-"sleep 0.5\n"
-"control s, note: 67\n"
-"sleep 3\n"
-"control s, note: 72"
+"play 52\n"
+"play 55\n"
+"play 59"
 
-#: 07.3-Sliding-Parameters.md:38
+#: 08.1-Lists.md:23
+msgid "Let's look at other ways to represent this code."
+msgstr "Vi tittar på andra sätt att skriva den här koden."
+
+#: 08.1-Lists.md:25
+msgid "Playing a List"
+msgstr "Spela en lista"
+
+#: 08.1-Lists.md:27
 msgid ""
-"Now we hear the notes being bent between the `control` calls. It sounds "
-"nice, doesn't it? You can speed up the slide by using a shorter time such as"
-" `note_slide: 0.2` or slow it down by using a longer slide time."
+"One option is to place all the notes in a list: `[52, 55, 59]`. Our friendly"
+" `play` function is smart enough to know how to play a list of notes. Try "
+"it:"
 msgstr ""
-"Nu hör vi hur tonerna glider mellan anropen till `control`. Det låter fint, "
-"eller hur? Du kan få glidet att gå snabbare med en kortare tid, till exempel"
-" `note_slide: 0.2`, eller långsammare med en längre tid."
+"Ett alternativ är att lägga alla tonerna i en lista, `[52, 55, 59]`. "
+"Funktionen `play` är tillräckligt smart för att spela en lista med toner. "
+"Prova:"
 
-#: 07.3-Sliding-Parameters.md:43
+#: 08.1-Lists.md:31
+#, no-wrap
+msgid "play [52, 55, 59]"
+msgstr "play [52, 55, 59]"
+
+#: 08.1-Lists.md:35
 msgid ""
-"Every parameter that can be controlled has a corresponding `_slide` "
-"parameter for you to play with."
+"Ooh, that's already nicer to read. Playing a list of notes doesn't stop you "
+"from using any of the parameters as normal:"
 msgstr ""
-"Varje parameter som går att styra har en motsvarande `_slide`-parameter att "
-"experimentera med."
+"Det är ju redan trevligare att läsa. Du kan använda alla parametrar som "
+"vanligt även när du spelar en lista med toner:"
 
-#: 07.3-Sliding-Parameters.md:46
-msgid "Sliding is sticky"
-msgstr "Glidningen ligger kvar"
+#: 08.1-Lists.md:38
+#, no-wrap
+msgid "play [52, 55, 59], amp: 0.3"
+msgstr "play [52, 55, 59], amp: 0.3"
 
-#: 07.3-Sliding-Parameters.md:48
+#: 08.1-Lists.md:42
 msgid ""
-"Once you've set a `_slide` parameter on a running synth, it will be "
-"remembered and used every time you slide the corresponding parameter. To "
-"stop sliding you must set the `_slide` value to 0 before the next `control` "
-"call."
+"Of course, you can also use the traditional note names instead of the MIDI "
+"numbers:"
 msgstr ""
-"När du har ställt in en `_slide`-parameter på en synt som spelar sparas "
-"värdet och används varje gång du ändrar motsvarande parameter med ett glid. "
-"För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop "
-"till `control`."
+"Du kan förstås också använda de vanliga tonnamnen i stället för MIDI-numren:"
+
+#: 08.1-Lists.md:45
+#, no-wrap
+msgid "play [:E3, :G3, :B3]"
+msgstr "play [:E3, :G3, :B3]"
+
+#: 08.1-Lists.md:49
+msgid ""
+"Now those of you lucky enough to have studied some music theory might "
+"recognise that chord as *E Minor* played in the 3rd octave."
+msgstr ""
+"Den som har läst lite musikteori kanske känner igen ackordet som *e-moll* i "
+"tredje oktaven."
+
+#: 08.1-Lists.md:52
+msgid "Accessing a List"
+msgstr "Komma åt en lista"
+
+#: 08.1-Lists.md:54
+msgid ""
+"Another very useful feature of a list is the ability to get information out "
+"of it. This may sound a bit strange, but it's no more complicated than "
+"someone asking you to turn a book to page 23. With a list, you'd say, what's"
+" the element at index 23? The only strange thing is that in programming "
+"indexes usually start at 0 not 1."
+msgstr ""
+"En annan mycket användbar egenskap hos listor är att du kan hämta "
+"information ur dem. Det kanske låter märkligt, men det är inte mer "
+"komplicerat än att någon ber dig slå upp sidan 23 i en bok. För en lista "
+"frågar du vad som finns på index 23. Det enda märkliga är att index i "
+"programmering vanligen börjar på 0 i stället för 1."
+
+#: 08.1-Lists.md:60
+msgid ""
+"With list indexes we don't count 1, 2, 3... Instead we count 0, 1, 2..."
+msgstr ""
+"När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …"
