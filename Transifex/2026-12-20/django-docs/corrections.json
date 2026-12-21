@@ -96276,5 +96276,122 @@
       "other": "Om du fortfarande använder den förra stilen i ditt WSGI-skript måste du uppgradera till den senare, annars kommer du att få ett ``AppRegistryNotReady``-undantag."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2318e9151b48fbfff56806cb60357371",
+    "source": {
+      "other": "Subclassing AppCommand"
+    },
+    "target": {
+      "other": "Skapa underklasser till AppCommand"
+    },
+    "previous_target": {
+      "other": "Underklassificering av AppCommand"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:33794f998d70077dfd6ced6edfed0a41",
+    "source": {
+      "other": "Subclasses of :class:`~django.core.management.AppCommand` must now implement a :meth:`~django.core.management.AppCommand.handle_app_config` method instead of ``handle_app()``. This method receives an :class:`~django.apps.AppConfig` instance instead of a models module."
+    },
+    "target": {
+      "other": "Underklasser till :class:`~django.core.management.AppCommand` måste nu implementera metoden :meth:`~django.core.management.AppCommand.handle_app_config` i stället för ``handle_app()``. Metoden tar emot en :class:`~django.apps.AppConfig`-instans i stället för en modellmodul."
+    },
+    "previous_target": {
+      "other": "Subklasser av :class:`~django.core.management.AppCommand` måste nu implementera en :meth:`~django.core.management.AppCommand.handle_app_config`-metod istället för ``handle_app()``. Denna metod tar emot en :class:`~django.apps.AppConfig`-instans istället för en models-modul."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6abc4c32f5af47b23aec7cd41153ef27",
+    "source": {
+      "other": "Since :setting:`INSTALLED_APPS` now supports application configuration classes in addition to application modules, you should review code that accesses this setting directly and use the app registry (:attr:`django.apps.apps`) instead."
+    },
+    "target": {
+      "other": "Eftersom :setting:`INSTALLED_APPS` nu stöder konfigurationsklasser för appar utöver appmoduler bör du se över kod som kommer åt inställningen direkt och använda appregistret (:attr:`django.apps.apps`) i stället."
+    },
+    "previous_target": {
+      "other": "Eftersom :setting:`INSTALLED_APPS` nu stöder programkonfigurationsklasser utöver programmoduler, bör du se över kod som har direkt åtkomst till denna inställning och använda appregistret (:attr:`django.apps.apps`) istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:98c27aaeff46888d21b6e8d750c60699",
+    "source": {
+      "other": "The app registry has preserved some features of the old app cache. Even though the app cache was a private API, obsolete methods and arguments will be removed through a standard deprecation path, with the exception of the following changes that take effect immediately:"
+    },
+    "target": {
+      "other": "Appregistret har behållit vissa funktioner från den gamla appcachen. Även om appcachen var ett privat API tas föråldrade metoder och argument bort enligt den vanliga utfasningsprocessen, med undantag för följande ändringar som träder i kraft omedelbart:"
+    },
+    "previous_target": {
+      "other": "Appregistret har bevarat vissa funktioner från den gamla appcachen. Även om appcachen var ett privat API kommer föråldrade metoder och argument att tas bort genom en standardväg för föråldring, med undantag för följande ändringar som träder i kraft omedelbart:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2487cd38952d498ea654f2137291c2c9",
+    "source": {
+      "other": "``ValidationError`` constructor and internal storage"
+    },
+    "target": {
+      "other": "Konstruktorn för ``ValidationError`` och intern lagring"
+    },
+    "previous_target": {
+      "other": "``ValidationError`` konstruktör och intern lagring"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f0758c6827a1522246880fa98db2b3f5",
+    "source": {
+      "other": "It doesn't store the given container but rather copies its content to its own internal storage; previously the container itself was added to the ``ValidationError`` instance and used as internal storage."
+    },
+    "target": {
+      "other": "Den lagrar inte den angivna behållaren utan kopierar innehållet till sin egen interna lagring. Tidigare lades själva behållaren till i ``ValidationError``-instansen och användes som intern lagring."
+    },
+    "previous_target": {
+      "other": "Den lagrar inte den givna behållaren utan kopierar dess innehåll till sin egen interna lagring; tidigare lades själva behållaren till i ``ValidationError``-instansen och användes som intern lagring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:918c8994263e0bdb3aa295851cc746db",
+    "source": {
+      "other": "This means that if you access the ``ValidationError`` internal storages, such as ``error_list``; ``error_dict``; or the return value of ``update_error_dict()`` you may find instances of ``ValidationError`` where you would have previously found strings."
+    },
+    "target": {
+      "other": "Det innebär att du vid åtkomst till den interna lagringen i ``ValidationError``, exempelvis ``error_list``, ``error_dict`` eller returvärdet från ``update_error_dict()``, kan hitta instanser av ``ValidationError`` där du tidigare skulle ha hittat strängar."
+    },
+    "previous_target": {
+      "other": "Detta innebär att om du kommer åt ``ValidationError`` interna lagringsplatser, såsom ``error_list``; ``error_dict``; eller returvärdet av ``update_error_dict()`` kan du hitta instanser av ``ValidationError`` där du tidigare skulle ha hittat strängar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:edb1890d5ce1372b0a72f3ae9bcd24d9",
+    "source": {
+      "other": "Also if you directly assigned the return value of ``update_error_dict()`` to ``Form._errors`` you may inadvertently add ``list`` instances where ``ErrorList`` instances are expected. This is a problem because unlike a simple ``list``, an ``ErrorList`` knows how to handle instances of ``ValidationError``."
+    },
+    "target": {
+      "other": "Om du direkt tilldelade returvärdet från ``update_error_dict()`` till ``Form._errors`` kan du också oavsiktligt lägga till ``list``-instanser där ``ErrorList``-instanser förväntas. Till skillnad från en vanlig ``list`` kan en ``ErrorList`` hantera instanser av ``ValidationError``."
+    },
+    "previous_target": {
+      "other": "Även om du direkt tilldelade returvärdet av ``update_error_dict()`` till ``Form._errors`` kan du oavsiktligt lägga till ``list`` instanser där ``ErrorList`` instanser förväntas. Detta är ett problem eftersom till skillnad från en enkel ``list`` vet en ``ErrorList`` hur den ska hantera instanser av ``ValidationError``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c6f0efceb4f756307fbf521e80c1387",
+    "source": {
+      "other": "If you need both Django <= 1.6 and 1.7 compatibility you can't use :meth:`Form.add_error() <django.forms.Form.add_error()>` since it wasn't available before Django 1.7, but you can use the following workaround to convert any ``list`` into ``ErrorList``::"
+    },
+    "target": {
+      "other": "Om du behöver stöd för både Django <= 1.6 och 1.7 kan du inte använda :meth:`Form.add_error() <django.forms.Form.add_error()>`, eftersom metoden saknades före Django 1.7. Du kan dock använda följande lösning för att konvertera valfri ``list`` till ``ErrorList``::"
+    },
+    "previous_target": {
+      "other": "Om du behöver både Django <= 1.6 och 1.7-kompatibilitet kan du inte använda :meth:`Form.add_error() <django.forms.Form.add_error()>` eftersom det inte var tillgängligt före Django 1.7, men du kan använda följande lösning för att konvertera valfri ``lista`` till ``ErrorList``::"
+    },
+    "readback_verified": true
   }
 ]
