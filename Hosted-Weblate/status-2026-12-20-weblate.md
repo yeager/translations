@@ -454,3 +454,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## ntfy
 
 203 svenska strängar i Android och webb verifierade på servern. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser gäller främst protokoll, tekniska förkortningar och produktnamn. Senaste GitHub-release v2.38.4 (2026-12-08).
+
+## tautulli-remote
+
+162 svenska strängar uppladdade och verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser för tekniska namn och sammansättningar. Senaste release kunde inte hämtas från GitHubs release-endpoint (404).
