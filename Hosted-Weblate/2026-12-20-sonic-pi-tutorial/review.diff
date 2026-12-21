@@ -8177,3 +8177,117 @@
 +++ 15388803 (sv)
 @@ -0,0 +1 @@
 +I exemplet inför vi en enkel loop som heter :jungle. Den väljer ett slumpmässigt trumslag ur ljudsamplingen, väntar en åttondels sekund och väljer sedan ett nytt slag. Resultatet blir en oändlig ström av slumpmässiga trumslag att dansa till medan du upplever vad en loop är.
+--- 15461814
++++ 15461814 (sv)
+@@ -0,0 +1 @@
++![Avklingningshölje](../../../etc/doc/images/tutorial/env-release.png)
+--- 15461816
++++ 15461816 (sv)
+@@ -0,0 +1 @@
++![Attack- och avklingningshölje](../../../etc/doc/images/tutorial/env-attack-release.png)
+--- 15461817
++++ 15461817 (sv)
+@@ -0,0 +1 @@
++![Lång attack och kort avklingning](../../../etc/doc/images/tutorial/env-long-attack-short-release.png)
+--- 15461818
++++ 15461818 (sv)
+@@ -0,0 +1 @@
++![Kort attack och kort avklingning](../../../etc/doc/images/tutorial/env-short-attack-short-release.png)
+--- 15461819
++++ 15461819 (sv)
+@@ -0,0 +1 @@
++![ASR-hölje](../../../etc/doc/images/tutorial/env-attack-sustain-release.png)
+--- 15461821
++++ 15461821 (sv)
+@@ -0,0 +1 @@
++![ASR-hölje](../../../etc/doc/images/tutorial/env-decay-level.png)
+--- 15461822
++++ 15461822 (sv)
+@@ -0,0 +1 @@
++![ASR-hölje](../../../etc/doc/images/tutorial/env-decay-level-2.png)
+--- 15461823
++++ 15461823 (sv)
+@@ -0,0 +1 @@
++![Samplingsdiagram](../../../etc/doc/images/tutorial/sample.png)
+--- 15461824
++++ 15461824 (sv)
+@@ -0,0 +1 @@
++`.pick` – returnerar en ring med resultaten av ett anrop till `.choose` per element
+--- 15461826
++++ 15461826 (sv)
+@@ -0,0 +1 @@
++![TB-303-design](../../../etc/doc/images/tutorial/articles/A.05-acid-bass/tb303-design.png)
+--- 15461827
++++ 15461827 (sv)
+@@ -0,0 +1 @@
++![Skärm 0](../../../etc/doc/images/tutorial/articles/A.06-minecraft/Musical-Minecraft-0-small.png)
+--- 15461828
++++ 15461828 (sv)
+@@ -0,0 +1 @@
++![Skärm 1](../../../etc/doc/images/tutorial/articles/A.06-minecraft/Musical-Minecraft-1-small.png)
+--- 15461829
++++ 15461829 (sv)
+@@ -0,0 +1 @@
++![Skärm 2](../../../etc/doc/images/tutorial/articles/A.06-minecraft/Musical-Minecraft-2-small.png)
+--- 15461830
++++ 15461830 (sv)
+@@ -0,0 +1 @@
++![Habanerariff](../../../etc/doc/images/tutorial/articles/A.07-bizet/habanera.png)
+--- 15461831
++++ 15461831 (sv)
+@@ -0,0 +1 @@
++![Noter](../../../etc/doc/images/tutorial/articles/A.07-bizet/notes.png)
+--- 15461832
++++ 15461832 (sv)
+@@ -0,0 +1 @@
++![Habanerariff 2](../../../etc/doc/images/tutorial/articles/A.07-bizet/habanera2.png)
+--- 15461833
++++ 15461833 (sv)
+@@ -0,0 +1 @@
++![Skärm 0](../../../etc/doc/images/tutorial/articles/A.08-minecraft-vj/minecraft-vj-0-small.png)
+--- 15461834
++++ 15461834 (sv)
+@@ -0,0 +1 @@
++![Skärm 1](../../../etc/doc/images/tutorial/articles/A.08-minecraft-vj/minecraft-vj-1-small.png)
+--- 15461835
++++ 15461835 (sv)
+@@ -0,0 +1 @@
++![Amen-skivor](../../../etc/doc/images/tutorial/articles/A.12-sample-slicing/amen_slice.png)
+--- 15461836
++++ 15461836 (sv)
+@@ -0,0 +1 @@
++![Faslängder](../../../etc/doc/images/tutorial/articles/A.14-amplitude-modulation/slicer_phase_durations.png)
+--- 15461837
++++ 15461837 (sv)
+@@ -0,0 +1 @@
++![Faslängder](../../../etc/doc/images/tutorial/articles/A.14-amplitude-modulation/slicer_control_waves.png)
+--- 15461839
++++ 15461839 (sv)
+@@ -0,0 +1 @@
++![Sonic Pi i Royal Albert Hall](../../../etc/doc/images/tutorial/articles/A.20-creative-coding-in-the-classroom/convo-small.png) Sonic Pi användes som ett av instrumenten i Convo i Royal Albert Hall. Foto: Pete Jones.
+--- 15479710
++++ 15479710 (sv)
+@@ -0,0 +1 @@
++Den lodräta linjen längst till vänster i diagrammet visar att ljudet börjar vid amplituden 0 men genast går upp till full amplitud. Det är attackfasen som vi ska titta på härnäst. Från full amplitud går ljudet sedan i en rak linje ner till noll under den tid som anges av `release:`. *Längre avklingningstider ger längre uttoning av synten.*
+--- 15499942
++++ 15499942 (sv)
+@@ -0,0 +1 @@
++När Sonic Pi startas lyssnar det som standard på port 4560 efter inkommande OSC-meddelanden från program på samma dator. Du kan alltså skicka ett OSC-meddelande till Sonic Pi utan någon konfiguration. Det visas i cue-loggen precis som inkommande MIDI-meddelanden. Inkommande OSC-meddelanden läggs också automatiskt till i Time State, så du kan använda `get` och `sync` för att arbeta med informationen, precis som med MIDI och vid synkronisering av `live_loops`. Se avsnitt 5.7 och 10.2 för en genomgång.
+--- 15499943
++++ 15499943 (sv)
+@@ -0,0 +1,4 @@
++from pythonosc import osc_message_builder
++from pythonosc import udp_client
++sender = udp_client.SimpleUDPClient('127.0.0.1', 4560)
++sender.send_message('/trigger/prophet', [70, 100, 8])
+--- 15499944
++++ 15499944 (sv)
+@@ -0,0 +1,3 @@
++(use 'overtone.core)
++(def c (osc-client "127.0.0.1" 4560))
++(osc-send c "/trigger/prophet" 70 100 8)
+--- 15499945
++++ 15499945 (sv)
+@@ -0,0 +1,2 @@
++use_osc "localhost", 4560
++osc "/hello/world"
