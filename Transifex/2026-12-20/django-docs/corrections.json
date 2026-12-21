@@ -113590,5 +113590,304 @@
       "other": "Modellen ``Meta.ordering`` påverkar inte längre ``GROUP BY``-frågor"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8072ddf2615bf41991dd83d663d1f03a:l:sv",
+    "source": {
+      "other": "A model's ``Meta.ordering`` affecting ``GROUP BY`` queries (such as ``.annotate().values()``) is a common source of confusion. Such queries now issue a deprecation warning with the advice to add an ``order_by()`` to retain the current query. ``Meta.ordering`` will be ignored in such queries starting in Django 3.1."
+    },
+    "target": {
+      "other": "En modells ``Meta.ordering`` som påverkar ``GROUP BY``-frågor (t.ex. ``.annotate().values()``) är en vanlig källa till förvirring. Sådana frågor ger nu en varning om att funktionen fasas ut, med rådet att lägga till ``order_by()`` för att behålla den nuvarande sorteringen. Från och med Django 3.1 ignoreras ``Meta.ordering`` i sådana frågor."
+    },
+    "previous_target": {
+      "other": "En modells ``Meta.ordering`` som påverkar ``GROUP BY``-frågor (t.ex. ``.annotate().values()``) är en vanlig källa till förvirring. Sådana frågor ger nu en deprecation-varning med rådet att lägga till en ``order_by()`` för att behålla den aktuella frågan. ``Meta.ordering`` kommer att ignoreras i sådana frågor med start i Django 3.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:63c91a993895c8f3e0eeb72067e62600:l:sv",
+    "source": {
+      "other": "``django.utils.timezone.FixedOffset`` is deprecated in favor of :class:`datetime.timezone`."
+    },
+    "target": {
+      "other": "``django.utils.timezone.FixedOffset`` fasas ut till förmån för :class:`datetime.timezone`."
+    },
+    "previous_target": {
+      "other": "``django.utils.timezone.FixedOffset`` är föråldrad till förmån för :class:`datetime.timezone`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4f6eb4c5b7e4854f4af2b35d74883a72:l:sv",
+    "source": {
+      "other": "The undocumented ``QuerySetPaginator`` alias of ``django.core.paginator.Paginator`` is deprecated."
+    },
+    "target": {
+      "other": "Det odokumenterade aliaset ``QuerySetPaginator`` för ``django.core.paginator.Paginator`` fasas ut."
+    },
+    "previous_target": {
+      "other": "Det odokumenterade aliaset ``QuerySetPaginator`` för ``django.core.paginator.Paginator`` är föråldrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b1689a76419809722d7a916ba34e6eb:l:sv",
+    "source": {
+      "other": "The ``FloatRangeField`` model and form fields in ``django.contrib.postgres`` are deprecated in favor of a new name, ``DecimalRangeField``, to match the underlying ``numrange`` data type used in the database."
+    },
+    "target": {
+      "other": "Modellfältet och formulärfältet ``FloatRangeField`` i ``django.contrib.postgres`` fasas ut till förmån för det nya namnet ``DecimalRangeField``, som bättre överensstämmer med databasens underliggande datatyp ``numrange``."
+    },
+    "previous_target": {
+      "other": "Modell- och formulärfälten ``FloatRangeField`` i ``django.contrib.postgres`` är utdaterade till förmån för ett nytt namn, ``DecimalRangeField``, för att matcha den underliggande datatypen ``numrange`` som används i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:42ffd008235cef5378cd16cee601e43b:l:sv",
+    "source": {
+      "other": "``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` is deprecated due to the intractable problems that it has. Use :class:`.ManifestStaticFilesStorage` or a third-party cloud storage instead."
+    },
+    "target": {
+      "other": "``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` fasas ut på grund av de svårhanterliga problem som är förknippade med det. Använd :class:`.ManifestStaticFilesStorage` eller en molnlagringstjänst från tredje part i stället."
+    },
+    "previous_target": {
+      "other": "``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` är föråldrad på grund av de olösliga problem som den har. Använd :class:`.ManifestStaticFilesStorage` eller en molnlagring från tredje part istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:70e8d8cc9b8cae727fb93b2c68047ddd:l:sv",
+    "source": {
+      "other": ":meth:`.RemoteUserBackend.configure_user` is now passed ``request`` as the first positional argument, if it accepts it. Support for overrides that don't accept it will be removed in Django 3.1."
+    },
+    "target": {
+      "other": ":meth:`.RemoteUserBackend.configure_user` får nu ``request`` som första positionsargument, om metoden tar emot det. Stöd för åsidosättningar som inte tar emot argumentet tas bort i Django 3.1."
+    },
+    "previous_target": {
+      "other": ":meth:`.RemoteUserBackend.configure_user` skickas nu ``request`` som det första positionella argumentet, om det accepterar det. Stöd för åsidosättningar som inte accepterar det kommer att tas bort i Django 3.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ef31d49e108cb31b747cdfd384a7b89:l:sv",
+    "source": {
+      "other": "The ``SimpleTestCase.allow_database_queries``, ``TransactionTestCase.multi_db``, and ``TestCase.multi_db`` attributes are deprecated in favor of :attr:`.SimpleTestCase.databases`, :attr:`.TransactionTestCase.databases`, and :attr:`.TestCase.databases`. These new attributes allow databases dependencies to be declared in order to prevent unexpected queries against non-default databases to leak state between tests. The previous behavior of ``allow_database_queries=True`` and ``multi_db=True`` can be achieved by setting ``databases='__all__'``."
+    },
+    "target": {
+      "other": "Attributen ``SimpleTestCase.allow_database_queries``, ``TransactionTestCase.multi_db`` och ``TestCase.multi_db`` fasas ut till förmån för :attr:`.SimpleTestCase.databases`, :attr:`.TransactionTestCase.databases` och :attr:`.TestCase.databases`. Med de nya attributen kan databasberoenden deklareras så att oväntade frågor mot andra databaser än standarddatabasen inte läcker tillstånd mellan tester. Det tidigare beteendet hos ``allow_database_queries=True`` och ``multi_db=True`` kan åstadkommas genom att ange ``databases='__all__'``."
+    },
+    "previous_target": {
+      "other": "Attributen ``SimpleTestCase.allow_database_queries``, ``TransactionTestCase.multi_db`` och ``TestCase.multi_db`` är föråldrade till förmån för :attr:`.SimpleTestCase.databases`, :attr:`.TransactionTestCase.databases` och :attr:`.TestCase.databases`. Dessa nya attribut gör det möjligt att deklarera databasberoenden för att förhindra att oväntade frågor mot databaser som inte är standarddatabaser läcker tillstånd mellan tester. Det tidigare beteendet med ``allow_database_queries=True`` och ``multi_db=True`` kan uppnås genom att ställa in ``databases='__all__'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b02d7808c47150ebf1376ec48b5b6400:l:sv",
+    "source": {
+      "other": "Django 2.2.1 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 2.2.1"
+    },
+    "previous_target": {
+      "other": "Django 2.2.1 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b334343f3d2057fd8f2452ac81cb1684:l:sv",
+    "source": {
+      "other": "Django 2.2.1 fixes several bugs in 2.2."
+    },
+    "target": {
+      "other": "Django 2.2.1 åtgärdar flera fel i 2.2."
+    },
+    "previous_target": {
+      "other": "Django 2.2.1 åtgärdar flera buggar i 2.2."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8185b5cb5751622d8e4d0aaddede969b:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.1 that caused the incorrect quoting of database user password when using :djadmin:`dbshell` on Oracle (:ticket:`30307`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.1 som ledde till felaktig citering av databasanvändarens lösenord när :djadmin:`dbshell` användes med Oracle (:ticket:`30307`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.1 som orsakade felaktig citering av databasanvändarens lösenord vid användning av :djadmin:`dbshell` på Oracle (:ticket:`30307`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ded66bb7bd7bd6bb89b82360965cfd65:l:sv",
+    "source": {
+      "other": "Added compatibility for ``psycopg2`` 2.8 (:ticket:`30331`)."
+    },
+    "target": {
+      "other": "Stöd för ``psycopg2`` 2.8 lades till (:ticket:`30331`)."
+    },
+    "previous_target": {
+      "other": "Kompatibilitet för ``psycopg2`` 2.8 (:ticket:`30331`) lades till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5aef62c2922a19694fd546b3fc8eb039:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 that caused a crash when loading the template for the technical 500 debug page (:ticket:`30324`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 som ledde till en krasch när mallen för den tekniska felsidan 500 lästes in (:ticket:`30324`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat en regression i Django 2.2 som orsakade en krasch vid laddning av mallen för den tekniska 500 debug-sidan (:ticket:`30324`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7759bce46a6249818b372cd12df9b5ff:l:sv",
+    "source": {
+      "other": "Fixed crash of ``ordering`` argument in :class:`~django.contrib.postgres.aggregates.ArrayAgg` and :class:`~django.contrib.postgres.aggregates.StringAgg` when it contains an expression with params (:ticket:`30332`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch i argumentet ``ordering`` för :class:`~django.contrib.postgres.aggregates.ArrayAgg` och :class:`~django.contrib.postgres.aggregates.StringAgg` när det innehåller ett uttryck med parametrar (:ticket:`30332`)."
+    },
+    "previous_target": {
+      "other": "Fixad krasch av ``ordering``-argumentet i :class:`~django.contrib.postgres.aggregates.ArrayAgg` och :class:`~django.contrib.postgres.aggregates.StringAgg` när det innehåller ett uttryck med params (:ticket:`30332`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a301e4f896a0c0cedaf531920d7123b5:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 that caused a single instance fast-delete to not set the primary key to ``None`` (:ticket:`30330`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 som ledde till att primärnyckeln inte sattes till ``None`` när en enskild instans snabb-raderades (:ticket:`30330`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 som orsakade att en snabb radering av en enda instans inte ställde in primärnyckeln till ``None`` (:ticket:`30330``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cd2c3f7c2c95132079ce10d32cf6ad93:l:sv",
+    "source": {
+      "other": "Prevented :djadmin:`makemigrations` from generating infinite migrations for check constraints and partial indexes when ``condition`` contains a :class:`~python:range` object (:ticket:`30350`)."
+    },
+    "target": {
+      "other": "Förhindrade :djadmin:`makemigrations` från att skapa oändliga migreringar för kontrollvillkor och partiella index när ``condition`` innehåller ett :class:`~python:range`-objekt (:ticket:`30350`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade :djadmin:`makemigrations` från att generera oändliga migreringar för kontrollbegränsningar och partiella index när ``condition`` innehåller ett :class:`~python:range`-objekt (:ticket:`30350`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f0fc47410cffbe4425a999e5f5d2d518:l:sv",
+    "source": {
+      "other": "Reverted an optimization in Django 2.2 (:ticket:`29725`) that caused the inconsistent behavior of ``count()`` and ``exists()`` on a reverse many-to-many relationship with a custom manager (:ticket:`30325`)."
+    },
+    "target": {
+      "other": "Återställde en optimering i Django 2.2 (:ticket:`29725`) som ledde till inkonsekvent beteende hos ``count()`` och ``exists()`` för en omvänd många-till-många-relation med en anpassad hanterare (:ticket:`30325`)."
+    },
+    "previous_target": {
+      "other": "Återställde en optimering i Django 2.2 (:ticket:`29725`) som orsakade det inkonsekventa beteendet hos ``count()`` och ``exists()`` på en omvänd många-till-många-relation med en anpassad manager (:ticket:`30325`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19f3f5b254c8ea05782546a20e79ba70:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 where :class:`~django.core.paginator.Paginator` crashes if ``object_list`` is a queryset ordered or aggregated over a nested ``JSONField`` key transform (:ticket:`30335`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 där :class:`~django.core.paginator.Paginator` kraschade om ``object_list`` var en QuerySet som sorterades eller aggregerades utifrån en nästlad nyckeltransformering i ``JSONField`` (:ticket:`30335`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 där :class:`~django.core.paginator.Paginator` kraschar om ``object_list`` är en queryset som är ordnad eller aggregerad över en nästlad ``JSONField`` nyckeltransformation (:ticket:`30335`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc3ff73f2faa5d023b2881d47cfb3158:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 where ``IntegerField`` validation of database limits crashes if ``limit_value`` attribute in a custom validator is callable (:ticket:`30328`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 där valideringen av databasgränser för ``IntegerField`` kraschade om attributet ``limit_value`` i en anpassad validator var anropbart (:ticket:`30328`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 där validering av databasgränser med ``IntegerField`` kraschar om attributet ``limit_value`` i en anpassad validerare är anropsbar (:ticket:`30328`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1e76873010c308efefbc7e78e7cb4725:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 where :class:`~django.contrib.postgres.search.SearchVector` generates SQL that is not indexable (:ticket:`30385`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 där :class:`~django.contrib.postgres.search.SearchVector` genererade SQL som inte kunde indexeras (:ticket:`30385`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 där :class:`~django.contrib.postgres.search.SearchVector` genererar SQL som inte är indexerbar (:ticket:`30385`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:46b0ce3b07ef06221e8d45e3a168a96d:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 that caused an exception to be raised when a custom error handler could not be imported (:ticket:`30318`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 som ledde till att ett undantag kastades när en anpassad felhanterare inte kunde importeras (:ticket:`30318`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 som orsakade att ett undantag togs upp när en anpassad felhanterare inte kunde importeras (:ticket:`30318`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2c80c49e89b46d34754851f52160575:l:sv",
+    "source": {
+      "other": "Relaxed the system check added in Django 2.2 for the admin app's dependencies to reallow use of :class:`~django.contrib.sessions.middleware.SessionMiddleware` subclasses, rather than requiring :mod:`django.contrib.sessions` to be in :setting:`INSTALLED_APPS` (:ticket:`30312`)."
+    },
+    "target": {
+      "other": "Lättade på systemkontrollen som lades till i Django 2.2 för administrationsappens beroenden, så att underklasser av :class:`~django.contrib.sessions.middleware.SessionMiddleware` åter kan användas. Tidigare krävdes att :mod:`django.contrib.sessions` fanns i :setting:`INSTALLED_APPS` (:ticket:`30312`)."
+    },
+    "previous_target": {
+      "other": "Avslappnad systemkontroll tillagd i Django 2.2 för admin-appens beroenden för att tillåta användning av :class:`~django.contrib.sessions.middleware.SessionMiddleware`-underklasser, snarare än att kräva att :mod:`django.contrib.sessions` finns i :setting:`INSTALLED_APPS` (:ticket:`30312`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5ac48f05ce67b2a1386ca069d5b01ccc:l:sv",
+    "source": {
+      "other": "Increased the default timeout when using ``Watchman`` to 5 seconds to prevent falling back to ``StatReloader`` on larger projects and made it customizable via the :envvar:`DJANGO_WATCHMAN_TIMEOUT` environment variable (:ticket:`30361`)."
+    },
+    "target": {
+      "other": "Den förvalda tidsgränsen för ``Watchman`` höjdes till 5 sekunder för att förhindra att större projekt i stället använder ``StatReloader``. Tidsgränsen kan nu anpassas med miljövariabeln :envvar:`DJANGO_WATCHMAN_TIMEOUT` (:ticket:`30361`)."
+    },
+    "previous_target": {
+      "other": "Ökade standardtimeouten vid användning av ``Watchman`` till 5 sekunder för att förhindra att man faller tillbaka till ``StatReloader`` på större projekt och gjorde den anpassningsbar via miljövariabeln :envvar:`DJANGO_WATCHMAN_TIMEOUT` (:ticket:`30361`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5a80f82d42cb9f028550eaa0e4578d65:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 that caused a crash when migrating permissions for proxy models if the target permissions already existed. For example, when a permission had been created manually or a model had been migrated from concrete to proxy (:ticket:`30351`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 som ledde till en krasch vid migrering av behörigheter för proxy-modeller om målbehörigheterna redan fanns. Det kunde till exempel inträffa om en behörighet hade skapats manuellt eller om en konkret modell hade migrerats till en proxy-modell (:ticket:`30351`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 som orsakade en krasch vid migrering av behörigheter för proxy-modeller om målbehörigheterna redan fanns. Till exempel när en behörighet hade skapats manuellt eller en modell hade migrerats från betong till proxy (:ticket:`30351`)."
+    },
+    "readback_verified": true
   }
 ]
