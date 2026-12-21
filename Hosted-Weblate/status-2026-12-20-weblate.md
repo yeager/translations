@@ -658,3 +658,7 @@ what-is-gnulinux och what-about-source-code verifierade på servern. Källtexten
 ## getgnulinux
 
 restrictions, more-details-on-restrictions och what-about-choice verifierade på servern. Lint, stavning och TBX kontrollerade.
+
+## getgnulinux
+
+gnulinux-virus-faq: 19 verifierade ändringar. Lint, stavning och TBX kontrollerade.

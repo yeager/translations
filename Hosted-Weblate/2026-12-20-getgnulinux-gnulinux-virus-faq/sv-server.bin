@@ -1,0 +1,197 @@
+--- 
+description: Bör jag installera antivirusprogram i Linux? 
+hide: 
+   - navigation 
+--
+
+# Borde jag installera antivirus-program i Linux?
+
+## Det korta svaret
+
+**Nej** För den vanliga skrivbordsanvändaren i GNU/Linux så är antivirusprogram
+onödiga.
+
+Om du kommer från Windows så kan det vara svårt att tro. i Windows så är virus,
+trojaner och skadlig programvara. Linux är hur som helst byggt annorlunda.
+Systemets arkitektur gör det extremt svårt för virus att sprida sig eller göra
+skada.
+
+## Varför är Linux annorlunda?
+
+### 1. Behörighetsmodellen
+
+I många versioner av Windows körs program ofta med ”administratörsbehörighet”,
+vilket innebär att de kan ändra viktiga systemfiler. Om ett virus körs kan det
+ta över hela datorn.
+
+I Linux kör du som vanlig ”användare”. Du kan inte ändra systemfiler utan att
+uttryckligen ange ett lösenord som ger ”superanvändar-” (eller ”root-”)
+behörighet.
+
+Om du av misstag hämtar en skadlig fil i Linux:
+
+* Det kan inte modifiera eller ta bort system-filer.
+* Det kan inte installera sig självt i operativsystemet.
+* Det kan inte infektera andra användare i datorn.
+
+Det kan bara förstöra dina personliga filer, men det kan inte äventyra
+operativsystemet i sig själv.
+
+### 2. Programvaruförråd
+
+I Windows söker användare ofta efter programvara på Google, hämtar en `.exe`-fil
+från någon webbplats och installerar den. Det är det vanligaste sättet som virus
+sprids på.
+
+I Linux så installerar du mjukvara genom **Filförråd** (essentiellt en officiell
+"App-butik" som hanteras av din GNU/Linux-distribution).
+
+* Programvaran granskas och kvalitetssäkras av gemenskapen.
+* Filerna är digitalt signerade för att säkerställa att de inte har
+  manipulerats.
+
+### 3. Virus "körs inte" per automatik
+
+Ett vanligt sätt för Windows-virus att spridas är via e-postbilagor (som ett
+Word-dokument med makron) eller obehöriga skript. Linux tillåter i allmänhet
+inte att program körs automatiskt bara för att du öppnar dem eller ansluter ett
+USB-minne. Du måste uttryckligen göra en fil körbar och sedan välja att köra
+den.
+
+## Myten: ’Linux är helt enkelt för litet för att vara värt att rikta in sig på"
+
+Du kanske hör folk säga:
+
+> Linux har inga virus eftersom att ingen använder det. Om det blir populärt så
+> kommer det att dyka upp virus.
+
+Det här är **falskt**.
+
+Linux är inget nischoperativsystem. Det är grunden för modern datorteknik. Det
+används så brett att det har blivit ett mycket värdefullt mål. Tänk på hur
+utbrett det är:
+
+<div class="grid cards masonry postit" markdown>
+
+-   **Högpresterande databehandling**
+
+    Linux körs på 100 % av världens TOP500-superdatorer[^1] och ligger till
+    grund för viktig vetenskaplig och industriell forskning.
+
+-   **Offentlig molninfrastruktur**
+
+    De allra flesta tjänster på AWS, Google Cloud och Microsoft Azure körs på
+    Linux, vilket gör det till ryggraden i molnet.
+
+-   **AI och maskininlärning**
+
+    Från träning av enorma modeller till driftsättning av AI-tjänster är Linux
+    den etablerade standarden. Hela AI-ekosystemet, inklusive ramverk som
+    TensorFlow och PyTorch och den NVIDIA-maskinvara som driver dem, byggs för
+    och fungerar bäst på Linux.
+
+-   **Webbservrar och internet**
+
+    Över 90% av världens webbservrar kör ett Linux- eller Unix-liknande
+    operativsystem[^2], däribland de för Google, Facebook och Wikipedia.
+
+-   **Grundläggande nätverksinfrastruktur**
+
+    De flesta av internets kärnroutrar, switchar och brandväggar körs på
+    anpassade, högpresterande Linux-baserade operativsystem.
+
+-   **Behållare och DevOps**
+
+    Hela det moderna ekosystemet för programvarudistribution, inklusive Docker
+    och Kubernetes, bygger på och är avsett för teknik i Linux-kärnan.
+
+-   **Börser och global handel**
+
+    Stora börser som NYSE förlitar sig på Linux för högfrekvenshandel där
+    hastighet och stabilitet är avgörande.
+
+-   **Mobil-enheter**
+
+    Android, som är byggt på Linux-kärnan drivs av över 70% av världens
+    smarttelefoner[^3].
+
+-   **Rymd och flyg- och rymdindustrin**
+
+    Från den internationella rymdstationen till SpaceX Falcon 9-raketer och
+    NASA:s Marsrovrar förlitar man sig på Linux för uppdragskritisk
+    tillförlitlighet.
+
+-   **Inbäddade system och IoT**
+
+    Linux finns i mängder av smarta enheter, från bilars infotainmentsystem till
+    industriella styrenheter och nav för hemautomation.
+
+-   **Konsumentelektronik och spel**
+
+    Populära enheter som Steam Deck, de flesta smart-tv-apparater och Raspberry
+    Pi använder alla Linux.
+
+</div>
+
+Trots att Linux är ett stort och värdefullt mål inom alla dessa områden är
+”virus” (självspridande skadlig programvara) praktiskt taget obefintliga i
+Linux. Det beror inte på att det är okänt, utan på en i grunden säkrare
+systemkonstruktion som hindrar dem från att spridas effektivt.
+
+## När *borde* jag använda antivirus?
+
+Det finns ett särskilt fall då du kan vilja installera en virusskanner (som
+ClamAV): **för att skydda dina vänner som använder Windows.**
+
+Linux kan vara en ”bärare”. Om du får ett e-postmeddelande med ett virus som
+bilaga skadar det inte din Linux-dator. Om du vidarebefordrar meddelandet till
+en vän som använder Windows kan *vännen* däremot bli smittad. Om du ofta delar
+filer med Windows-användare kan en skanner hjälpa dig att vara en god granne.
+
+## Hur man håller sig säker
+
+Även fastän du inte behöver antivirus-program så måste du ändå vara försiktig.
+Säkerheten i Linux beror på ditt beteende:
+
+1. **Håll dig till arkiven:** Installera endast programvara från din
+   distributions officiella programvarucentral eller från betrodda källor.
+2. **Kör inte kommandon i blindo:** Kopiera-klistra aldrig in kommandon från
+   internet i din terminal om du inte förstår vad det gör.
+3. **Uppdatera systemet:** Gör det när systemet ber dig att uppdatera. Då
+   åtgärdas säkerhetshål i webbläsaren och andra program.
+4. **Se upp för nätfiske och bedrägerier**: GNU/Linux skyddar datorn, men kan
+   inte skydda dig från dig själv. Om du lämnar ditt lösenord till en skadlig
+   webbplats eller kör ett skadligt skript som du hämtat kan angripare
+   fortfarande stjäla dina personuppgifter, även om de inte kan skada
+   operativsystemet.
+
+---
+
+*För en ingående djup analys om ämnet, läs [uppsatsen av Rick
+Moen]](http://linuxmafia.com/~rick/faq/)*
+
+
+*[AWS]: Webbtjänster för Amazon
+
+*[AI]: Artificiell Intelligens
+
+*[NYSE]: New York-börsen
+
+*[ISS]: Internationella Rymdstationen
+
+*[NASA]: Nationella Flyg och Rymd-myndigheten
+
+*[IoT]: Internet of Things
+
+
+[^1]: [TOP500-projektet](https://www.top500.org/statistics/list/). Linux har
+drivit 100% av superdatorerna på listan sedan rankningen i november 2017.
+
+[^2]: [W3Techs användningsstatistik för operativsystem på
+webbplatser](https://w3techs.com/technologies/overview/operating_system).
+Siffran 90% omfattar alla Unix-liknande system, där Linux är den dominerande
+plattformen.
+
+[^3]: [Global statistik för
+StatCounter]](https://gs.statcounter.com/os-market-share/mobile/worldwide).
+Android har genomgående haft en andel på över 70% av den globala marknaden.
