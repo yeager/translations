@@ -80221,5 +80221,70 @@
       "other": "En validator är en anropsbar som tar ett värde och skapar ett :exc:`~django.core.exceptions.ValidationError` om det inte uppfyller vissa kriterier. Validerare kan vara användbara för att återanvända valideringslogik mellan olika typer av fält."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9a6247fadf8d46a4bc933a2fd143f28b",
+    "source": {
+      "other": "The :mod:`django.core.validators` module contains a collection of callable validators for use with model and form fields. They're used internally but are available for use with your own fields, too. They can be used in addition to, or in lieu of custom ``field.clean()`` methods."
+    },
+    "target": {
+      "other": "Modulen :mod:`django.core.validators` innehåller anropbara validerare för modell- och formulärfält. De används internt och kan också användas för dina egna fält, utöver eller i stället för anpassade ``field.clean()``-metoder."
+    },
+    "previous_target": {
+      "other": "Modulen :mod:`django.core.validators` innehåller en samling anropsbara validatorer för användning med modell- och formulärfält. De används internt men är tillgängliga för användning med dina egna fält också. De kan användas utöver eller i stället för anpassade ``field.clean()``-metoder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c6526b7120b7c2661e6a4f0c053eb893",
+    "source": {
+      "other": "A :class:`RegexValidator` searches the provided ``value`` for a given regular expression with :func:`re.search`. By default, raises a :exc:`~django.core.exceptions.ValidationError` with :attr:`message` and :attr:`code` if a match **is not** found. Its behavior can be inverted by setting :attr:`inverse_match` to ``True``, in which case the :exc:`~django.core.exceptions.ValidationError` is raised when a match **is** found."
+    },
+    "target": {
+      "other": "En :class:`RegexValidator` söker efter ett angivet reguljärt uttryck i ``value`` med :func:`re.search`. Som standard utlöses :exc:`~django.core.exceptions.ValidationError` med :attr:`message` och :attr:`code` om ingen matchning hittas. Sätt :attr:`inverse_match` till ``True`` för att i stället utlösa undantaget när en matchning **hittas**."
+    },
+    "previous_target": {
+      "other": "En :class:`RegexValidator` söker i det angivna ``värdet`` efter ett givet reguljärt uttryck med :func:`re.search`. Som standard uppstår ett :exc:`~django.core.exceptions.ValidationError` med :attr:`message` och :attr:`code` om en matchning **inte** hittas. Dess beteende kan inverteras genom att sätta :attr:`inverse_match` till ``True``, i vilket fall :exc:`~django.core.exceptions.ValidationError` utlöses när en matchning **finns**."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a0ceb0d1e8bd1984dec7c157fa58d7ad",
+    "source": {
+      "other": "The regular expression pattern to search for within the provided ``value``, using :func:`re.search`. This may be a string or a pre-compiled regular expression created with :func:`re.compile`. Defaults to the empty string, which will be found in every possible ``value``."
+    },
+    "target": {
+      "other": "Mönstret för det reguljära uttryck som :func:`re.search` söker efter i ``value``. Det kan vara en sträng eller ett förkompilerat reguljärt uttryck från :func:`re.compile`. Standardvärdet är den tomma strängen, som matchar alla ``value``."
+    },
+    "previous_target": {
+      "other": "Det reguljära uttrycksmönstret som ska sökas efter i det angivna ``värdet``, med :func:`re.search`. Detta kan vara en sträng eller ett förkompilerat reguljärt uttryck skapat med :func:`re.compile`. Standardvärdet är den tomma strängen, som kommer att hittas i alla möjliga ``värden``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ba02df7ff470268b5df74b4aa42d20b",
+    "source": {
+      "other": "The :ref:`regex flags <python:contents-of-module-re>` used when compiling the regular expression string :attr:`regex`. If :attr:`regex` is a pre-compiled regular expression, and :attr:`flags` is overridden, :exc:`TypeError` is raised. Defaults to ``0``."
+    },
+    "target": {
+      "other": "De :ref:`flaggor för reguljära uttryck <python:contents-of-module-re>` som används när strängen :attr:`regex` kompileras. Om :attr:`regex` är ett förkompilerat uttryck och :attr:`flags` åsidosätts utlöses :exc:`TypeError`. Standardvärdet är ``0``."
+    },
+    "previous_target": {
+      "other": "Flaggorna för :ref:`regex <python:contents-of-module-re>` som används när strängen för reguljära uttryck :attr:`regex` kompileras. Om :attr:`regex` är ett förkompilerat reguljärt uttryck, och :attr:`flags` åsidosätts, uppstår :exc:`TypeError`. Standardvärde är ``0``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fabdcfbeb4eed5e057974b9cf7e873b7",
+    "source": {
+      "other": "Allowlist of email domains. By default, a regular expression (the ``domain_regex`` attribute) is used to validate whatever appears after the ``@`` sign. However, if that string appears in the ``allowlist``, this validation is bypassed. If not provided, the default ``allowlist`` is ``['localhost']``. Other domains that don't contain a dot won't pass validation, so you'd need to add them to the ``allowlist`` as necessary."
+    },
+    "target": {
+      "other": "Tillåtna e-postdomäner. Som standard valideras allt efter ``@`` med ett reguljärt uttryck i attributet ``domain_regex``. Om strängen finns i ``allowlist`` hoppas valideringen över. Standardvärdet är ``['localhost']``. Andra domäner utan punkt måste därför läggas till i ``allowlist`` vid behov."
+    },
+    "previous_target": {
+      "other": "Tillåtlista över e-postdomäner. Som standard används ett reguljärt uttryck (attributet ``domain_regex``) för att validera allt som visas efter tecknet ``@``. Men om den strängen finns med i ``allowlist``, kringgås denna validering. Om den inte anges är standardvärdet för ``allowlist`` ``['localhost']``. Andra domäner som inte innehåller en punkt kommer inte att klara valideringen, så du måste lägga till dem i ``allowlist`` vid behov."
+    },
+    "readback_verified": true
   }
 ]
