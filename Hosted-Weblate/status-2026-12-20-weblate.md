@@ -670,3 +670,7 @@ how-to-misunderstand-free-software: 32 ändringar verifierade. Lint, stavning oc
 ## getgnulinux
 
 how-to-misunderstand-free-software: 32 ändringar nu verifierade, inklusive HTML-entiteten för et-tecken.
+
+## getgnulinux
+
+stand-for-a-free-society: 26 verifierade ändringar. Lint, stavning och TBX kontrollerade.
