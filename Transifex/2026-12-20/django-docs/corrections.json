@@ -79181,5 +79181,122 @@
       "other": "Exempelvis skulle :doc:`internationization </topics/i18n/index>` middleware behöva skilja cacher åt genom ``Accept-language``-headern."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0a006a54707f90ab85ae2d26a69df731",
+    "source": {
+      "other": "``Expires``"
+    },
+    "target": {
+      "other": "``Expires``"
+    },
+    "previous_target": {
+      "other": "``Utgångsdatum``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d18c98ed8ef0165443cc442c858184e6",
+    "source": {
+      "other": "Each header is only added if it isn't already set."
+    },
+    "target": {
+      "other": "Varje huvud läggs bara till om det inte redan finns."
+    },
+    "previous_target": {
+      "other": "Varje rubrik läggs bara till om den inte redan är inställd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:570b70195d34d3b42d048bbdef001b97",
+    "source": {
+      "other": "Adds an ``Expires`` header to the current date/time."
+    },
+    "target": {
+      "other": "Lägger till ett ``Expires``-huvud med aktuellt datum och klockslag."
+    },
+    "previous_target": {
+      "other": "Lägger till en ``Expires``-rubrik till aktuellt datum/tid."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:65d553ad365265d800e208a77b5d11f4",
+    "source": {
+      "other": "Adds (or updates) the ``Vary`` header in the given ``HttpResponse`` object. ``newheaders`` is a list of header names that should be in ``Vary``. If headers contains an asterisk, then ``Vary`` header will consist of a single asterisk ``'*'``, according to :rfc:`9110#section-12.5.5`. Otherwise, existing headers in ``Vary`` aren't removed."
+    },
+    "target": {
+      "other": "Lägger till eller uppdaterar ``Vary``-huvudet i det angivna ``HttpResponse``-objektet. ``newheaders`` är en lista med huvudnamn som ska ingå i ``Vary``. Om listan innehåller en asterisk består ``Vary``-huvudet av en enda asterisk ``'*'``, enligt :rfc:`9110#section-12.5.5`. Annars tas inga befintliga namn i ``Vary`` bort."
+    },
+    "previous_target": {
+      "other": "Lägger till (eller uppdaterar) ``Vary``-headern i det givna ``HttpResponse``-objektet. ``newheaders`` är en lista med headernamn som bör finnas i ``Vary``. Om headers innehåller en asterisk, då kommer ``Vary`` header att bestå av en enda asterisk ``'*'``, enligt :rfc:`9110#section-12.5.5`. Annars tas inte befintliga rubriker i ``Vary`` bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:edef9fde3f760bfb54d52b319114fa4c",
+    "source": {
+      "other": "Returns a cache key based on the request path. It can be used in the request phase because it pulls the list of headers to take into account from the global path registry and uses those to build a cache key to check against."
+    },
+    "target": {
+      "other": "Returnerar en cachenyckel baserad på begärans sökväg. Funktionen kan användas under begäransfasen eftersom den hämtar listan över huvuden att ta hänsyn till från det globala sökvägsregistret och använder dem för att skapa en cachenyckel att kontrollera."
+    },
+    "previous_target": {
+      "other": "Returnerar en cache-nyckel baserad på sökvägen för begäran. Den kan användas i begärandefasen eftersom den hämtar listan över rubriker att ta hänsyn till från det globala sökvägsregistret och använder dem för att bygga en cachekod att kontrollera mot."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:959775fb2971d8676ce4d0a74b571a0e",
+    "source": {
+      "other": "Learns what headers to take into account for some request path from the response object. It stores those headers in a global path registry so that later access to that path will know what headers to take into account without building the response object itself. The headers are named in the ``Vary`` header of the response, but we want to prevent response generation."
+    },
+    "target": {
+      "other": "Hämtar från svarsobjektet vilka huvuden som ska beaktas för en viss sökväg. Funktionen lagrar dem i ett globalt sökvägsregister, så att senare åtkomst till sökvägen vet vilka huvuden som ska beaktas utan att svarsobjektet behöver skapas. Huvudena anges i svarets ``Vary``-huvud."
+    },
+    "previous_target": {
+      "other": "Lär sig vilka rubriker som ska tas hänsyn till för en viss sökväg från svarsobjektet. Det lagrar dessa rubriker i ett globalt sökvägsregister så att senare åtkomst till sökvägen vet vilka rubriker som ska beaktas utan att bygga själva svarsobjektet. Rubrikerna namnges i ``Vary``-rubriken i svaret, men vi vill förhindra att svaret genereras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1e69533811ec25cc38c937b80fc0ed15",
+    "source": {
+      "other": "The list of headers to use for cache key generation is stored in the same cache as the pages themselves. If the cache ages some data out of the cache, this means that we have to build the response once to get at the Vary header and so at the list of headers to use for the cache key."
+    },
+    "target": {
+      "other": "Listan över huvuden som används för att skapa cachenyckeln lagras i samma cache som sidorna. Om uppgifterna hinner förfalla i cachen måste svaret skapas en gång för att hämta ``Vary``-huvudet och därmed listan över huvuden för cachenyckeln."
+    },
+    "previous_target": {
+      "other": "Listan över rubriker som ska användas för att generera cache-nyckeln lagras i samma cache som själva sidorna. Om cachen åldrar vissa data ur cachen innebär det att vi måste bygga svaret en gång för att komma åt Vary-rubriken och därmed listan över rubriker som ska användas för cachekoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:608da3785c58a608d3919f01e6cc653e",
+    "source": {
+      "other": "Parses a string and returns a :class:`datetime.date`."
+    },
+    "target": {
+      "other": "Tolkar en sträng och returnerar en :class:`datetime.date`."
+    },
+    "previous_target": {
+      "other": "Parsar en sträng och returnerar en :class:`datetime.date`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cef0b2a0f6771813dd872f185d4d89b8",
+    "source": {
+      "other": "Parses a string and returns a :class:`datetime.time`."
+    },
+    "target": {
+      "other": "Tolkar en sträng och returnerar en :class:`datetime.time`."
+    },
+    "previous_target": {
+      "other": "Analyserar en sträng och returnerar en :class:`datetime.time`."
+    },
+    "readback_verified": true
   }
 ]
