@@ -95587,5 +95587,109 @@
       "other": "Före Python 2.7 kunde databasmarkörer användas som kontexthanterare. Den specifika backend-markören definierade beteendet hos kontexthanteraren. Beteendet för magiska metoduppslagningar ändrades med Python 2.7 och markörer var inte längre användbara som kontexthanterare."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b2ad842cd58716d62829f7c13f52e3f6",
+    "source": {
+      "other": "It is now possible to write custom lookups and transforms for the ORM. Custom lookups work just like Django's built-in lookups (e.g. ``lte``, ``icontains``) while transforms are a new concept."
+    },
+    "target": {
+      "other": "Det går nu att skriva egna uppslagningar och transformationer för ORM. Anpassade uppslagningar fungerar precis som Djangos inbyggda uppslagningar (t.ex. ``lte``, ``icontains``), medan transformationer är ett nytt begrepp."
+    },
+    "previous_target": {
+      "other": "Det är nu möjligt att skriva egna lookups och transforms för ORM. Anpassade lookups fungerar precis som Djangos inbyggda lookups (t.ex. ``lte``, ``icontains``) medan transforms är ett nytt koncept."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d4b21b6555f87cd13867162826140a2c",
+    "source": {
+      "other": "For more information about both custom lookups and transforms refer to the :doc:`custom lookups </howto/custom-lookups>` documentation."
+    },
+    "target": {
+      "other": "Mer information om både anpassade uppslagningar och transformationer finns i dokumentationen om :doc:`anpassade uppslagningar </howto/custom-lookups>`."
+    },
+    "previous_target": {
+      "other": "Mer information om både anpassade lookups och transformationer finns i dokumentationen :doc:`custom lookups </howto/custom-lookups>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:90f019480d3fc4cdaef11748479def88",
+    "source": {
+      "other": "Raising a :exc:`~django.core.exceptions.ValidationError` from within certain functions (e.g. ``Field.clean()``, ``Form.clean_<fieldname>()``, or ``Form.clean()`` for non-field errors.)"
+    },
+    "target": {
+      "other": "Utlösa en :exc:`~django.core.exceptions.ValidationError` inifrån vissa funktioner (t.ex. ``Field.clean()``, ``Form.clean_<fieldname>()`` eller ``Form.clean()`` för fel som inte gäller ett visst fält)."
+    },
+    "previous_target": {
+      "other": "Reser en :exc:`~django.core.exceptions.ValidationError` från inom vissa funktioner (t.ex. ``Field.clean()``, ``Form.clean_<fieldname>()``, eller ``Form.clean()`` för icke-fältfel.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a1f09e4f1dbf1bc698faa960aab6f1be",
+    "source": {
+      "other": "Fiddling with ``Form._errors`` when targeting a specific field in ``Form.clean()`` or adding errors from outside of a \"clean\" method (e.g. directly from a view)."
+    },
+    "target": {
+      "other": "Ändra ``Form._errors`` för att rikta ett fel mot ett visst fält i ``Form.clean()`` eller lägga till fel utanför en ”clean”-metod (t.ex. direkt från en vy)."
+    },
+    "previous_target": {
+      "other": "Fifflande med ``Form._errors`` när man riktar in sig på ett specifikt fält i ``Form.clean()`` eller lägger till fel från utanför en \"clean\"-metod (t.ex. direkt från en vy)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1bc15a8aca8ba383336eadf0fceddf64",
+    "source": {
+      "other": "Using the former pattern was straightforward since the form can guess from the context (i.e. which method raised the exception) where the errors belong and automatically process them. This remains the canonical way of adding errors when possible. However the latter was fiddly and error-prone, since the burden of handling edge cases fell on the user."
+    },
+    "target": {
+      "other": "Det första mönstret var enkelt eftersom formuläret utifrån sammanhanget kunde avgöra vilken metod som utlöste undantaget och var felen hörde hemma, och sedan hantera dem automatiskt. Det är fortfarande det vedertagna sättet att lägga till fel när det är möjligt. Det senare var krångligt och felbenäget eftersom användaren själv behövde hantera specialfallen."
+    },
+    "previous_target": {
+      "other": "Att använda det förra mönstret var enkelt eftersom formuläret kan gissa från sammanhanget (dvs. vilken metod som gav upphov till undantaget) var felen hör hemma och automatiskt bearbeta dem. Detta är fortfarande det kanoniska sättet att lägga till fel när det är möjligt. Det senare var dock krångligt och felbenäget, eftersom bördan av att hantera kantfall föll på användaren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:36fa1124ed8010308969c44a246051fb",
+    "source": {
+      "other": "The :exc:`~django.core.exceptions.ValidationError` constructor accepts metadata such as error ``code`` or ``params`` which are then available for interpolating into the error message (see :ref:`raising-validation-error` for more details); however, before Django 1.7 those metadata were discarded as soon as the errors were added to :attr:`Form.errors <django.forms.Form.errors>`."
+    },
+    "target": {
+      "other": "Konstruktören :exc:`~django.core.exceptions.ValidationError` accepterar metadata som felets ``code`` eller ``params``, vilka sedan kan interpoleras i felmeddelandet (se :ref:`raising-validation-error` för mer information). Före Django 1.7 kastades dock dessa metadata så snart felen lades till i :attr:`Form.errors <django.forms.Form.errors>`."
+    },
+    "previous_target": {
+      "other": "Konstruktören :exc:`~django.core.exceptions.ValidationError` accepterar metadata som felets ``code`` eller ``params`` som sedan är tillgängliga för interpolering i felmeddelandet (se :ref:`raising-validation-error` för mer information); före Django 1.7 kasserades dock dessa metadata så snart felen lades till i :attr:`Form.errors <django.forms.Form.errors>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2086503b1d67f014f98fb8304c60c70",
+    "source": {
+      "other": "The new :meth:`Form.errors.as_json() <django.forms.Form.errors.as_json()>` method is a convenience method which returns error messages along with error codes serialized as JSON. ``as_json()`` uses ``as_data()`` and gives an idea of how the new system could be extended."
+    },
+    "target": {
+      "other": "Den nya metoden :meth:`Form.errors.as_json() <django.forms.Form.errors.as_json()>` är en hjälpmetod som returnerar felmeddelanden och felkoder serialiserade som JSON. ``as_json()`` använder ``as_data()`` och visar hur det nya systemet kan utökas."
+    },
+    "previous_target": {
+      "other": "Den nya metoden :meth:`Form.errors.as_json() <django.forms.Form.errors.as_json()>` är en bekvämlighetsmetod som returnerar felmeddelanden tillsammans med felkoder serialiserade som JSON. ``as_json()`` använder ``as_data()`` och ger en idé om hur det nya systemet kan utökas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ee4be3f2748f7fed203d3ace33b134d7",
+    "source": {
+      "other": "You can now implement :attr:`~django.contrib.admin.AdminSite.site_header`, :attr:`~django.contrib.admin.AdminSite.site_title`, and :attr:`~django.contrib.admin.AdminSite.index_title` attributes on a custom :class:`~django.contrib.admin.AdminSite` in order to easily change the admin site's page title and header text. No more needing to override templates!"
+    },
+    "target": {
+      "other": "Du kan nu ange attributen :attr:`~django.contrib.admin.AdminSite.site_header`, :attr:`~django.contrib.admin.AdminSite.site_title` och :attr:`~django.contrib.admin.AdminSite.index_title` på en anpassad :class:`~django.contrib.admin.AdminSite` för att enkelt ändra administrationswebbplatsens sidtitel och rubriktext. Du behöver då inte åsidosätta mallarna."
+    },
+    "previous_target": {
+      "other": "Du kan nu implementera attributen :attr:`~django.contrib.admin.AdminSite.site_header`, :attr:`~django.contrib.admin.AdminSite.site_title` och :attr:`~django.contrib.admin.AdminSite.index_title` på en anpassad :class:`~django.contrib.admin.AdminSite` för att enkelt kunna ändra adminwebbplatsens sidtitel och rubriktext. Inget mer behov av att åsidosätta mallar!"
+    },
+    "readback_verified": true
   }
 ]
