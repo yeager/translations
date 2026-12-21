@@ -21890,5 +21890,369 @@
     "new": [
       "use_synth :saw\nplay 38\nsleep 0.25\nplay 50\nsleep 0.25\nuse_synth :prophet\nplay 57"
     ]
+  },
+  {
+    "id": 15388743,
+    "context": "15388743",
+    "source": [
+      "Now multiple sounds at the same time (by not sleeping between successive calls to `play`):"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu flera ljud samtidigt (utan att vänta mellan anropen till `play`):"
+    ]
+  },
+  {
+    "id": 15388744,
+    "context": "15388744",
+    "source": [
+      "use_synth :tb303\nplay 38\nuse_synth :dsaw\nplay 50\nuse_synth :prophet\nplay 57"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nplay 38\nuse_synth :dsaw\nplay 50\nuse_synth :prophet\nplay 57"
+    ]
+  },
+  {
+    "id": 15388746,
+    "context": "15388746",
+    "source": [
+      "Notice how Sonic Pi doesn't wait for a sound to finish before starting the next sound. The `sleep` command only describes the separation of the *triggering* of the sounds. This allows you to easily layer sounds together creating interesting overlap effects."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till att Sonic Pi inte väntar tills ett ljud har klingat ut innan nästa startas. Kommandot `sleep` anger bara tiden mellan ljudens *starter*. Därmed kan du enkelt lägga ljud ovanpå varandra och skapa intressanta överlappningar."
+    ]
+  },
+  {
+    "id": 15388747,
+    "context": "15388747",
+    "source": [
+      "There are two ways to discover the range of samples provided in Sonic Pi. First, you can use this help system. Click on Samples in the menu at the bottom of this help screen, choose your category and then you'll see a list of available sounds."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns två sätt att upptäcka vilka samplingar som finns i Sonic Pi. Först kan du använda det här hjälpsystemet. Klicka på Samples i menyn längst ner på hjälpsidan och välj en kategori så ser du en lista över tillgängliga ljud."
+    ]
+  },
+  {
+    "id": 15388749,
+    "context": "15388749",
+    "source": [
+      "We can even use multiple filters at the same time. For example, if we want a sample whose filename contains both the substrings `\"120\"` and `\"A#\"` we can find it easily with the following code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan till och med använda flera filter samtidigt. Vill vi till exempel hitta en sampling vars filnamn innehåller både delsträngarna `\"120\"` och `\"A#\"` går det enkelt med följande kod:"
+    ]
+  },
+  {
+    "id": 15388750,
+    "context": "15388750",
+    "source": [
+      "The sample filter pre-arg system understands two types of information: *sources* and *filters*. Sources are information used to create the list of potential candidates. A source can take two forms:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Systemet med förargument för samplingsfilter förstår två slags information, *källor* och *filter*. Källorna används för att skapa en lista med möjliga kandidater. En källa kan ha två former:"
+    ]
+  },
+  {
+    "id": 15388751,
+    "context": "15388751",
+    "source": [
+      "`\"/path/to/samples\"` - a string representing a valid path to a directory"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`\"/path/to/samples\"` – en sträng som anger en giltig sökväg till en katalog"
+    ]
+  },
+  {
+    "id": 15388752,
+    "context": "15388752",
+    "source": [
+      "`\"/path/to/samples/foo.wav\"` - a string representing a valid path to a sample"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`\"/path/to/samples/foo.wav\"` – en sträng som anger en giltig sökväg till en sampling"
+    ]
+  },
+  {
+    "id": 15388753,
+    "context": "15388753",
+    "source": [
+      "define :my_sound do\n  play 50\n  sleep 1\nend\nin_thread(name: :looper) do\n  loop do\n    my_sound\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_sound do\n  play 50\n  sleep 1\nend\nin_thread(name: :looper) do\n  loop do\n    my_sound\n  end\nend"
+    ]
+  },
+  {
+    "id": 15388754,
+    "context": "15388754",
+    "source": [
+      "What we have here is a function definition which just plays note 50 and sleeps for a beat. We then define a named thread called `:looper` which just loops around calling `my_sound` repeatedly."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här har vi en funktionsdefinition som bara spelar ton 50 och väntar ett slag. Sedan definierar vi en namngiven tråd som heter `:looper`, vilken anropar `my_sound` om och om igen."
+    ]
+  },
+  {
+    "id": 15388755,
+    "context": "15388755",
+    "source": [
+      "It didn't add a new layer because we're using named threads which only allow one thread for each name. Also, the sound changed because we *redefined* the function. We gave `:my_sound` a new definition. When the `:looper` thread looped around it simply called the new definition."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det tillkom inget nytt lager eftersom vi använder namngivna trådar, som bara tillåter en tråd per namn. Ljudet ändrades däremot eftersom vi *omdefinierade* funktionen. Vi gav `:my_sound` en ny definition. När tråden `:looper` tog ett nytt varv anropade den helt enkelt den nya definitionen."
+    ]
+  },
+  {
+    "id": 15388756,
+    "context": "15388756",
+    "source": [
+      "define :my_sound do\n  use_synth :tb303\n  play 50, release: 0.3\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_sound do\n  use_synth :tb303\n  play 50, release: 0.3\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 15388757,
+    "context": "15388757",
+    "source": [
+      "define :my_sound do\n  use_synth :tb303\n  play chord(:e3, :minor), release: 0.3\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_sound do\n  use_synth :tb303\n  play chord(:e3, :minor), release: 0.3\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 15388758,
+    "context": "15388758",
+    "source": [
+      "define :my_sound do\n  use_synth :tb303\n  play choose(chord(:e3, :minor)), release: 0.3\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_sound do\n  use_synth :tb303\n  play choose(chord(:e3, :minor)), release: 0.3\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 15388759,
+    "context": "15388759",
+    "source": [
+      "define :my_sound do\n  use_synth :tb303\n  play choose(chord(:e3, :minor)), release: 0.2, cutoff: rrand(60, 130)\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_sound do\n  use_synth :tb303\n  play choose(chord(:e3, :minor)), release: 0.2, cutoff: rrand(60, 130)\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 15388760,
+    "context": "15388760",
+    "source": [
+      "define :my_sound do\n  use_synth :tb303\n  sample :drum_bass_hard, rate: rrand(0.5, 2)\n  play choose(chord(:e3, :minor)), release: 0.2, cutoff: rrand(60, 130)\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_sound do\n  use_synth :tb303\n  sample :drum_bass_hard, rate: rrand(0.5, 2)\n  play choose(chord(:e3, :minor)), release: 0.2, cutoff: rrand(60, 130)\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 15388762,
+    "context": "15388762",
+    "source": [
+      "with_fx :reverb, room: 1 do\n  live_audio :moog\nend\nlive_loop :moog_trigger do\n  midi (octs :e1, 3).tick, sustain: 0.1\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb, room: 1 do\n  live_audio :moog\nend\nlive_loop :moog_trigger do\n  midi (octs :e1, 3).tick, sustain: 0.1\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 15388763,
+    "context": "15388763",
+    "source": [
+      "If you have any questions that haven't been covered in the tutorial, then please jump onto the [Sonic Pi community forums](https://in-thread.sonic-pi.net/) and ask your question there. You'll find someone friendly and willing to lend a hand."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Har du frågor som handledningen inte tar upp kan du gå till [Sonic Pis gemenskapsforum](https://in-thread.sonic-pi.net/) och ställa dem där. Där finns vänliga människor som gärna hjälper till."
+    ]
+  },
+  {
+    "id": 15388764,
+    "context": "15388764",
+    "source": [
+      "[Sam Aaron](https://twitter.com/samaaron)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "[Sam Aaron](https://twitter.com/samaaron)"
+    ]
+  },
+  {
+    "id": 15388766,
+    "context": "15388766",
+    "source": [
+      "Now press the Run button or hit `Meta-r`. You're now listening to some gorgeous choir sounds. Now, whilst it's still playing, change the rate from `0.4` to `0.38`. Hit run again. Woah! Did you hear the choir change note? Change it back up to `0.4` to return back to how it was. Now, drop it to `0.2`, down to `0.19` and then back up to `0.4`. See how changing just one parameter on the fly can give you real control of the music? Now play around with the rate yourself - choose your own values. Try negative numbers, really small numbers and large numbers. Have fun!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck nu på Kör eller på `Meta-r`. Du lyssnar på härliga körljud. Ändra hastigheten från `0.4` till `0.38` medan ljudet spelas. Kör igen. Oj! Hörde du att kören bytte ton? Ändra tillbaka till `0.4` för att återställa ljudet. Prova sedan `0.2`, `0.19` och till sist `0.4` igen. Märker du hur en enda parameter som ändras under körning ger dig kontroll över musiken? Lek nu med hastigheten och välj egna värden. Prova negativa, riktigt små och stora tal. Ha kul!"
+    ]
+  },
+  {
+    "id": 15388767,
+    "context": "15388767",
+    "source": [
+      "Many musicians can look at a musical score and hear the music in their head without having to play it. This is a very useful skill and it's well worth incorporating into your live coding practice sessions. The important point is to be able to have some understanding of what the code is going to sound like. You don't need to be able to hear it exactly in your head, but instead it's useful to know if the code is going to be fast, slow, loud, rhythmic, melodic, random, etc. The final goal is then to be able to reverse this process - to be able to hear music in your head and know what code to write to make it. It may take you a long time to master this, but once you do, you'll be able to improvise on stage and express your ideas fluently."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Många musiker kan se på ett notblad och höra musiken i huvudet utan att spela den. Det är en mycket användbar färdighet som passar bra i övningspassen för livekodning. Det viktiga är att få en uppfattning om hur koden kommer att låta. Du behöver inte höra den exakt i huvudet, men det hjälper att veta om den blir snabb, långsam, stark, rytmisk, melodisk, slumpmässig och så vidare. Slutmålet är att kunna vända på processen, höra musik i huvudet och veta vilken kod som behövs. Det kan ta lång tid att bemästra, men då kan du improvisera på scen och uttrycka dina idéer obehindrat."
+    ]
+  },
+  {
+    "id": 15388768,
+    "context": "15388768",
+    "source": [
+      "Sample, Rate and Pitch"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sampling, hastighet och tonhöjd"
+    ]
+  },
+  {
+    "id": 15388769,
+    "context": "15388769",
+    "source": [
+      "This is the first of a short series of articles on how to use Sonic Pi for sound design. We'll be taking a quick tour of a number of different techniques available for you to craft your own unique sound. The first technique we'll look at is called *additive synthesis*. This may sound complicated - but if we expand each word slightly the meaning pops right out. Firstly, additive means a combination of things and secondly synthesis means to create sound. Additive synthesis therefore means nothing more complicated than *combining existing sounds to create new ones*. This synthesis technique dates back a very long time - for example, pipe organs in the middle ages had lots of slightly different sounding pipes which you could enable or disable with stops. Pulling out the stop for a given pipe 'added it to the mix' making the sound richer and more complex. Now, let's see how we can pull out all the stops with Sonic Pi."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här är den första av en kort serie artiklar om ljuddesign med Sonic Pi. Vi ska snabbt gå igenom flera tekniker för att skapa ett eget unikt ljud. Först ut är *additiv syntes*. Det låter kanske komplicerat, men om vi förklarar orden blir innebörden tydlig. Additiv betyder att kombinera saker och syntes att skapa ljud. Additiv syntes innebär alltså helt enkelt att *kombinera befintliga ljud till nya*. Tekniken har mycket gamla anor. Medeltidens piporglar hade till exempel många pipor som lät lite olika och som kunde kopplas in eller ur med registerdragen. När man drog ut ett register lades dess pipor till i klangen och gjorde den rikare och mer komplex. Nu ska vi se hur vi kan dra ut alla register med Sonic Pi."
+    ]
+  },
+  {
+    "id": 15388770,
+    "context": "15388770",
+    "source": [
+      "Some of the built-in synths already include a detune option that does exactly this in one synth. Try playing with the `detune:` opt of `:dsaw`, `:dpulse` and `:dtri`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa inbyggda syntar har redan ett tillval för avstämning som gör precis detta i en enda synt. Prova tillvalet `detune:` för `:dsaw`, `:dpulse` och `:dtri`."
+    ]
+  },
+  {
+    "id": 15388771,
+    "context": "15388771",
+    "source": [
+      "define :bell do |n|\n  # Triangle waves for the 'hit'\n  synth :tri, note: n - 12, release: 0.1\n  synth :tri, note: n + 0.1, release: 0.1\n  synth :tri, note: n - 0.1, release: 0.1\n  synth :tri, note: n, release: 0.2\n  # Sine waves for the 'ringing'\n  synth :sine, note: n + 24, release: 2\n  synth :sine, note: n + 24.1, release: 2\n  synth :sine, note: n + 24.2, release: 0.5\n  synth :sine, note: n + 11.8, release: 2\n  synth :sine, note: n, release: 2\n  # Low sine waves for the bass\n  synth :sine, note: n - 11.8, release: 2\n  synth :sine, note: n - 12, release: 2\nend\n# Play a melody with our new bell!\nbell :e3\nsleep 1\nbell :c2\nsleep 1\nbell :d3\nsleep 1\nbell :g2"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :bell do |n|\n  # Triangle waves for the 'hit'\n  synth :tri, note: n - 12, release: 0.1\n  synth :tri, note: n + 0.1, release: 0.1\n  synth :tri, note: n - 0.1, release: 0.1\n  synth :tri, note: n, release: 0.2\n  # Sine waves for the 'ringing'\n  synth :sine, note: n + 24, release: 2\n  synth :sine, note: n + 24.1, release: 2\n  synth :sine, note: n + 24.2, release: 0.5\n  synth :sine, note: n + 11.8, release: 2\n  synth :sine, note: n, release: 2\n  # Low sine waves for the bass\n  synth :sine, note: n - 11.8, release: 2\n  synth :sine, note: n - 12, release: 2\nend\n# Play a melody with our new bell!\nbell :e3\nsleep 1\nbell :c2\nsleep 1\nbell :d3\nsleep 1\nbell :g2"
+    ]
+  },
+  {
+    "id": 15388772,
+    "context": "15388772",
+    "source": [
+      "Low Pass Filter"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lågpassfilter"
+    ]
+  },
+  {
+    "id": 15388773,
+    "context": "15388773",
+    "source": [
+      "A.20 Creative coding in the classroom with Sonic Pi"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.20 Kreativ kodning i klassrummet med Sonic Pi"
+    ]
+  },
+  {
+    "id": 15388774,
+    "context": "15388774",
+    "source": [
+      "Creative coding in the classroom with Sonic Pi"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kreativ kodning i klassrummet med Sonic Pi"
+    ]
   }
 ]

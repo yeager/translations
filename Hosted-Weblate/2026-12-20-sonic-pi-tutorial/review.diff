@@ -7895,3 +7895,178 @@
 +sleep 0.25
 +use_synth :prophet
 +play 57
+--- 15388743
++++ 15388743 (sv)
+@@ -0,0 +1 @@
++Nu flera ljud samtidigt (utan att vänta mellan anropen till `play`):
+--- 15388744
++++ 15388744 (sv)
+@@ -0,0 +1,6 @@
++use_synth :tb303
++play 38
++use_synth :dsaw
++play 50
++use_synth :prophet
++play 57
+--- 15388746
++++ 15388746 (sv)
+@@ -0,0 +1 @@
++Lägg märke till att Sonic Pi inte väntar tills ett ljud har klingat ut innan nästa startas. Kommandot `sleep` anger bara tiden mellan ljudens *starter*. Därmed kan du enkelt lägga ljud ovanpå varandra och skapa intressanta överlappningar.
+--- 15388747
++++ 15388747 (sv)
+@@ -0,0 +1 @@
++Det finns två sätt att upptäcka vilka samplingar som finns i Sonic Pi. Först kan du använda det här hjälpsystemet. Klicka på Samples i menyn längst ner på hjälpsidan och välj en kategori så ser du en lista över tillgängliga ljud.
+--- 15388749
++++ 15388749 (sv)
+@@ -0,0 +1 @@
++Vi kan till och med använda flera filter samtidigt. Vill vi till exempel hitta en sampling vars filnamn innehåller både delsträngarna `"120"` och `"A#"` går det enkelt med följande kod:
+--- 15388750
++++ 15388750 (sv)
+@@ -0,0 +1 @@
++Systemet med förargument för samplingsfilter förstår två slags information, *källor* och *filter*. Källorna används för att skapa en lista med möjliga kandidater. En källa kan ha två former:
+--- 15388751
++++ 15388751 (sv)
+@@ -0,0 +1 @@
++`"/path/to/samples"` – en sträng som anger en giltig sökväg till en katalog
+--- 15388752
++++ 15388752 (sv)
+@@ -0,0 +1 @@
++`"/path/to/samples/foo.wav"` – en sträng som anger en giltig sökväg till en sampling
+--- 15388753
++++ 15388753 (sv)
+@@ -0,0 +1,9 @@
++define :my_sound do
++  play 50
++  sleep 1
++end
++in_thread(name: :looper) do
++  loop do
++    my_sound
++  end
++end
+--- 15388754
++++ 15388754 (sv)
+@@ -0,0 +1 @@
++Här har vi en funktionsdefinition som bara spelar ton 50 och väntar ett slag. Sedan definierar vi en namngiven tråd som heter `:looper`, vilken anropar `my_sound` om och om igen.
+--- 15388755
++++ 15388755 (sv)
+@@ -0,0 +1 @@
++Det tillkom inget nytt lager eftersom vi använder namngivna trådar, som bara tillåter en tråd per namn. Ljudet ändrades däremot eftersom vi *omdefinierade* funktionen. Vi gav `:my_sound` en ny definition. När tråden `:looper` tog ett nytt varv anropade den helt enkelt den nya definitionen.
+--- 15388756
++++ 15388756 (sv)
+@@ -0,0 +1,5 @@
++define :my_sound do
++  use_synth :tb303
++  play 50, release: 0.3
++  sleep 0.25
++end
+--- 15388757
++++ 15388757 (sv)
+@@ -0,0 +1,5 @@
++define :my_sound do
++  use_synth :tb303
++  play chord(:e3, :minor), release: 0.3
++  sleep 0.5
++end
+--- 15388758
++++ 15388758 (sv)
+@@ -0,0 +1,5 @@
++define :my_sound do
++  use_synth :tb303
++  play choose(chord(:e3, :minor)), release: 0.3
++  sleep 0.25
++end
+--- 15388759
++++ 15388759 (sv)
+@@ -0,0 +1,5 @@
++define :my_sound do
++  use_synth :tb303
++  play choose(chord(:e3, :minor)), release: 0.2, cutoff: rrand(60, 130)
++  sleep 0.25
++end
+--- 15388760
++++ 15388760 (sv)
+@@ -0,0 +1,6 @@
++define :my_sound do
++  use_synth :tb303
++  sample :drum_bass_hard, rate: rrand(0.5, 2)
++  play choose(chord(:e3, :minor)), release: 0.2, cutoff: rrand(60, 130)
++  sleep 0.25
++end
+--- 15388762
++++ 15388762 (sv)
+@@ -0,0 +1,7 @@
++with_fx :reverb, room: 1 do
++  live_audio :moog
++end
++live_loop :moog_trigger do
++  midi (octs :e1, 3).tick, sustain: 0.1
++  sleep 0.125
++end
+--- 15388763
++++ 15388763 (sv)
+@@ -0,0 +1 @@
++Har du frågor som handledningen inte tar upp kan du gå till [Sonic Pis gemenskapsforum](https://in-thread.sonic-pi.net/) och ställa dem där. Där finns vänliga människor som gärna hjälper till.
+--- 15388764
++++ 15388764 (sv)
+@@ -0,0 +1 @@
++[Sam Aaron](https://twitter.com/samaaron)
+--- 15388766
++++ 15388766 (sv)
+@@ -0,0 +1 @@
++Tryck nu på Kör eller på `Meta-r`. Du lyssnar på härliga körljud. Ändra hastigheten från `0.4` till `0.38` medan ljudet spelas. Kör igen. Oj! Hörde du att kören bytte ton? Ändra tillbaka till `0.4` för att återställa ljudet. Prova sedan `0.2`, `0.19` och till sist `0.4` igen. Märker du hur en enda parameter som ändras under körning ger dig kontroll över musiken? Lek nu med hastigheten och välj egna värden. Prova negativa, riktigt små och stora tal. Ha kul!
+--- 15388767
++++ 15388767 (sv)
+@@ -0,0 +1 @@
++Många musiker kan se på ett notblad och höra musiken i huvudet utan att spela den. Det är en mycket användbar färdighet som passar bra i övningspassen för livekodning. Det viktiga är att få en uppfattning om hur koden kommer att låta. Du behöver inte höra den exakt i huvudet, men det hjälper att veta om den blir snabb, långsam, stark, rytmisk, melodisk, slumpmässig och så vidare. Slutmålet är att kunna vända på processen, höra musik i huvudet och veta vilken kod som behövs. Det kan ta lång tid att bemästra, men då kan du improvisera på scen och uttrycka dina idéer obehindrat.
+--- 15388768
++++ 15388768 (sv)
+@@ -0,0 +1 @@
++Sampling, hastighet och tonhöjd
+--- 15388769
++++ 15388769 (sv)
+@@ -0,0 +1 @@
++Det här är den första av en kort serie artiklar om ljuddesign med Sonic Pi. Vi ska snabbt gå igenom flera tekniker för att skapa ett eget unikt ljud. Först ut är *additiv syntes*. Det låter kanske komplicerat, men om vi förklarar orden blir innebörden tydlig. Additiv betyder att kombinera saker och syntes att skapa ljud. Additiv syntes innebär alltså helt enkelt att *kombinera befintliga ljud till nya*. Tekniken har mycket gamla anor. Medeltidens piporglar hade till exempel många pipor som lät lite olika och som kunde kopplas in eller ur med registerdragen. När man drog ut ett register lades dess pipor till i klangen och gjorde den rikare och mer komplex. Nu ska vi se hur vi kan dra ut alla register med Sonic Pi.
+--- 15388770
++++ 15388770 (sv)
+@@ -0,0 +1 @@
++Vissa inbyggda syntar har redan ett tillval för avstämning som gör precis detta i en enda synt. Prova tillvalet `detune:` för `:dsaw`, `:dpulse` och `:dtri`.
+--- 15388771
++++ 15388771 (sv)
+@@ -0,0 +1,24 @@
++define :bell do |n|
++  # Triangle waves for the 'hit'
++  synth :tri, note: n - 12, release: 0.1
++  synth :tri, note: n + 0.1, release: 0.1
++  synth :tri, note: n - 0.1, release: 0.1
++  synth :tri, note: n, release: 0.2
++  # Sine waves for the 'ringing'
++  synth :sine, note: n + 24, release: 2
++  synth :sine, note: n + 24.1, release: 2
++  synth :sine, note: n + 24.2, release: 0.5
++  synth :sine, note: n + 11.8, release: 2
++  synth :sine, note: n, release: 2
++  # Low sine waves for the bass
++  synth :sine, note: n - 11.8, release: 2
++  synth :sine, note: n - 12, release: 2
++end
++# Play a melody with our new bell!
++bell :e3
++sleep 1
++bell :c2
++sleep 1
++bell :d3
++sleep 1
++bell :g2
+--- 15388772
++++ 15388772 (sv)
+@@ -0,0 +1 @@
++Lågpassfilter
+--- 15388773
++++ 15388773 (sv)
+@@ -0,0 +1 @@
++A.20 Kreativ kodning i klassrummet med Sonic Pi
+--- 15388774
++++ 15388774 (sv)
+@@ -0,0 +1 @@
++Kreativ kodning i klassrummet med Sonic Pi
