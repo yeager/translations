@@ -1314,3 +1314,7 @@ Latest release v0.5.0 (2026-12-08), active and unlocked. Current Swedish UI 434/
 ## AntiMicroX (2026-12-21)
 
 Latest release 3.6.2 (2026-11-13), active and unlocked. GUI before 1,238/1,241, 0 fuzzy, 29 failing; after 1,238/1,241, 0 fuzzy, 28 failing. Five existing strings corrected and uploaded, each verified via API readback. Glossary 3/3, unchanged. `lrelease6` passed (1,238 finished); full l10n-lint 3 errors/22 warnings (3 blocked empty strings); svlang clean; hunspell flags manually reviewed; markup/format/newline/plural/accelerator checks documented. Blockers: two long HTML strings rejected as too long and have blank API sources; GPLv3 full license text has blank API source and was not newly translated. Whitespace-only source values are stripped by import. Details and artifacts are in `2026-12-21-antimicrox/`.
+
+## Argos (2026-12-22)
+
+Latest release v1.19.7 (2026-12-19), active. Compared release source through v1.19.7; no new application strings since the older source snapshot. Main component 173/173, 0 fuzzy, 2 valid pre-existing flags; corrected 4 existing strings, uploaded via API and verified exact per-unit readback. Full PO: msgfmt passed, l10n-lint 0/0, svlang clean, structural checks clean, hunspell exceptions documented. Glossary reports 5/5 but all targets are blank; author proper-name is not to be translated. Four reviewed TBX terms could not be uploaded: PUT/PATCH say read-only, file import skipped all four. Requires maintainer permission. Full evidence archived at `2026-12-22-argos/`.
