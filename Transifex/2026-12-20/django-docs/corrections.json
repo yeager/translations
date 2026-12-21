@@ -98889,5 +98889,187 @@
       "other": "``django.db.models.fields.subclassing.SubfieldBase`` har blivit föråldrad och kommer att tas bort i Django 1.10. Historiskt sett användes det för att hantera fält där typkonvertering behövdes vid laddning från databasen, men det användes inte i ``.values()``-anrop eller i aggregat. Det har ersatts med :meth:`~django.db.models.Field.from_db_value`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:49e442db16926bc63bf83a9ff72c5364",
+    "source": {
+      "other": "The new approach doesn't call the :meth:`~django.db.models.Field.to_python` method on assignment as was the case with ``SubfieldBase``. If you need that behavior, reimplement the ``Creator`` class `from Django's source code <https://github.com/django/django/blob/stable/1.8.x/django/db/models/fields/subclassing.py#L31-L44>`_ in your project."
+    },
+    "target": {
+      "other": "Det nya sättet anropar inte metoden :meth:`~django.db.models.Field.to_python` vid tilldelning, vilket ``SubfieldBase`` gjorde. Om du behöver det beteendet kan du återskapa klassen ``Creator`` i projektet med hjälp av `Djangos källkod <https://github.com/django/django/blob/stable/1.8.x/django/db/models/fields/subclassing.py#L31-L44>`_."
+    },
+    "previous_target": {
+      "other": "Det nya tillvägagångssättet anropar inte :meth:`~django.db.models.Field.to_python`-metoden vid tilldelning som var fallet med ``SubfieldBase``. Om du behöver det beteendet, återimplementera klassen ``Creator`` från Djangos källkod <https://github.com/django/django/blob/stable/1.8.x/django/db/models/fields/subclassing.py#L31-L44>` i ditt projekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2fbefe887fbc79bf9d50481a5f9469ef",
+    "source": {
+      "other": "The ``django.utils.checksums`` module has been deprecated and will be removed in Django 1.10. The functionality it provided (validating checksum using the Luhn algorithm) was undocumented and not used in Django. The module has been moved to the :pypi:`django-localflavor` package (version 1.1+)."
+    },
+    "target": {
+      "other": "Modulen ``django.utils.checksums`` har fasats ut och tas bort i Django 1.10. Funktionen som den tillhandahöll, validering av kontrollsummor med Luhns algoritm, var odokumenterad och användes inte i Django. Modulen har flyttats till paketet :pypi:`django-localflavor` (version 1.1 eller senare)."
+    },
+    "previous_target": {
+      "other": "Modulen ``django.utils.checksums`` har blivit föråldrad och kommer att tas bort i Django 1.10. Funktionaliteten som den tillhandahöll (validering av kontrollsumma med Luhn-algoritmen) var odokumenterad och användes inte i Django. Modulen har flyttats till paketet :pypi:`django-localflavor` (version 1.1+)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e44b3c5f718219f9916cca2b9ca0c38",
+    "source": {
+      "other": "The ``original_content_type_id`` attribute on ``InlineAdminForm`` has been deprecated and will be removed in Django 1.10. Historically, it was used to construct the \"view on site\" URL. This URL is now accessible using the ``absolute_url`` attribute of the form."
+    },
+    "target": {
+      "other": "Attributet ``original_content_type_id`` i ``InlineAdminForm`` har fasats ut och tas bort i Django 1.10. Tidigare användes det för att skapa URL:en ”Visa på webbplatsen”. URL:en finns nu via formulärets attribut ``absolute_url``."
+    },
+    "previous_target": {
+      "other": "Attributet ``original_content_type_id`` på ``InlineAdminForm`` har blivit föråldrat och kommer att tas bort i Django 1.10. Historiskt sett användes det för att konstruera URL:en \"view on site\". Denna URL är nu tillgänglig med hjälp av attributet ``absolute_url`` i formuläret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1930cce899ad03c9566c9b1df6e3ff0e",
+    "source": {
+      "other": "``FormMixin`` subclasses that override the ``get_form()`` method should make sure to provide a default value for the ``form_class`` argument since it's now optional."
+    },
+    "target": {
+      "other": "Underklasser till ``FormMixin`` som åsidosätter metoden ``get_form()`` bör ange ett standardvärde för argumentet ``form_class``, eftersom det nu är valfritt."
+    },
+    "previous_target": {
+      "other": "``FormMixin`` subklasser som åsidosätter ``get_form()`` metoden bör se till att tillhandahålla ett standardvärde för ``form_class`` argumentet eftersom det nu är valfritt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f831d118c518ec4818973a76d25c250",
+    "source": {
+      "other": "Both classes provide a ``render()`` method, however, the former takes a :class:`django.template.Context` as an argument while the latter expects a :class:`dict`. This change is enforced through a deprecation path for Django templates."
+    },
+    "target": {
+      "other": "Båda klasserna har metoden ``render()``, men den förstnämnda tar en :class:`django.template.Context` som argument, medan den senare förväntar sig en :class:`dict`. För Django-mallar införs ändringen enligt en utfasningsplan."
+    },
+    "previous_target": {
+      "other": "Båda klasserna tillhandahåller en ``render()``-metod, men den förra tar en :class:`django.template.Context` som argument medan den senare förväntar sig en :class:`dict`. Denna ändring verkställs genom en deprecation path för Django-mallar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4518acc3015facf63ac34bf006a62f6f",
+    "source": {
+      "other": ":class:`~django.template.Template` and :class:`~django.template.Context` classes in template responses"
+    },
+    "target": {
+      "other": ":class:`~django.template.Template` och :class:`~django.template.Context` i mallsvar"
+    },
+    "previous_target": {
+      "other": ":class:`~django.template.Template` och :class:`~django.template.Context` klasser i mallsvar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b74bd79943fe045d40f9156beeca2f6c",
+    "source": {
+      "other": "Some methods of :class:`~django.template.response.SimpleTemplateResponse` and :class:`~django.template.response.TemplateResponse` accepted :class:`django.template.Context` and :class:`django.template.Template` objects as arguments. They should now receive :class:`dict` and backend-dependent template objects respectively."
+    },
+    "target": {
+      "other": "Vissa metoder i :class:`~django.template.response.SimpleTemplateResponse` och :class:`~django.template.response.TemplateResponse` tog emot objekt av typen :class:`django.template.Context` och :class:`django.template.Template` som argument. De ska nu i stället ta emot :class:`dict` respektive mallobjekt som beror på bakänden."
+    },
+    "previous_target": {
+      "other": "Vissa metoder i :class:`~django.template.response.SimpleTemplateResponse` och :class:`~django.template.response.TemplateResponse` accepterade :class:`django.template.Context` och :class:`django.template.Template` objekt som argument. De bör nu ta emot :class:`dict` respektive backend-beroende mallobjekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:957442a8e80ac1748316c80b9e2efef6",
+    "source": {
+      "other": "Check the :doc:`template response API documentation </ref/template-response>` for details."
+    },
+    "target": {
+      "other": "Läs :doc:`dokumentationen för mallsvarets API </ref/template-response>` för mer information."
+    },
+    "previous_target": {
+      "other": "Kontrollera :doc:`template response API-dokumentation </ref/template-response>` för detaljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a458bd0f61b118b5edfde7838c8cfb7",
+    "source": {
+      "other": "The following functions and classes will no longer accept a ``current_app`` parameter to set an URL namespace in Django 1.10:"
+    },
+    "target": {
+      "other": "Följande funktioner och klasser tar inte längre emot parametern ``current_app`` för att ange ett URL-namnrymd i Django 1.10:"
+    },
+    "previous_target": {
+      "other": "Följande funktioner och klasser kommer inte längre att acceptera en ``current_app`` parameter för att ställa in ett URL-namnområde i Django 1.10:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c649caa0b2a4d231885802855ec6ad5e",
+    "source": {
+      "other": "Set ``request.current_app`` instead, where ``request`` is the first argument to these functions or classes. If you're using a plain ``Context``, use a ``RequestContext`` instead."
+    },
+    "target": {
+      "other": "Ange i stället ``request.current_app``, där ``request`` är det första argumentet till funktionen eller klassen. Om du använder en vanlig ``Context`` ska du i stället använda en ``RequestContext``."
+    },
+    "previous_target": {
+      "other": "Ställ in ``request.current_app`` istället, där ``request`` är det första argumentet till dessa funktioner eller klasser. Om du använder en vanlig ``Context``, använd en ``RequestContext`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:329220b7827558394c67daab36928442",
+    "source": {
+      "other": "If you're passing a :class:`~django.template.Context` in ``context_instance``, pass a :class:`dict` in the ``context`` parameter instead. If you're passing a :class:`~django.template.RequestContext`, pass the request separately in the ``request`` parameter."
+    },
+    "target": {
+      "other": "Om du skickar en :class:`~django.template.Context` i ``context_instance`` skickar du i stället en :class:`dict` i parametern ``context``. Om du skickar en :class:`~django.template.RequestContext` anger du begäran separat i parametern ``request``."
+    },
+    "previous_target": {
+      "other": "Om du skickar en :class:`~django.template.Context` i ``context_instance``, skicka en :class:`dict` i ``context`` parametern istället. Om du skickar en :class:`~django.template.RequestContext`, skicka begäran separat i parametern ``request``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7962ec84e8761ef406733fc1df09908f",
+    "source": {
+      "other": "``dirs`` argument of template-finding functions"
+    },
+    "target": {
+      "other": "Argumentet ``dirs`` för funktioner som söker efter mallar"
+    },
+    "previous_target": {
+      "other": "``dirs``-argument för funktioner för att hitta mallar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eaabaf8674aca64ef16fe775dfce977e",
+    "source": {
+      "other": "The following functions will no longer accept a ``dirs`` parameter to override ``TEMPLATE_DIRS`` in Django 1.10:"
+    },
+    "target": {
+      "other": "Följande funktioner tar inte längre emot parametern ``dirs`` för att åsidosätta ``TEMPLATE_DIRS`` i Django 1.10:"
+    },
+    "previous_target": {
+      "other": "Följande funktioner kommer inte längre att acceptera en ``dirs`` parameter för att åsidosätta ``TEMPLATE_DIRS`` i Django 1.10:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:58202a3a40fd1f338c1f8a67d7b3b128",
+    "source": {
+      "other": "The parameter didn't work consistently across different template loaders and didn't work for included templates."
+    },
+    "target": {
+      "other": "Parametern fungerade olika med olika mallinläsare och fungerade inte för inkluderade mallar."
+    },
+    "previous_target": {
+      "other": "Parametern fungerade inte konsekvent mellan olika mallinläsare och fungerade inte för inkluderade mallar."
+    },
+    "readback_verified": true
   }
 ]
