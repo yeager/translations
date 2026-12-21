@@ -834,3 +834,7 @@ Galettes 59 översättningskomponenter granskade och verifierade. Huvudkomponent
 ## galette
 
 Slutkontroll av huvudkomponenten efter import: samtliga 2 557 ändringar verifierade mot servern, inklusive rättat lösenordsmeddelande. Servern visar 53 kontrollmarkeringar, bland annat produktnamn och tekniska värden. Alla 2 650 strängar är översatta.
+
+## kimai
+
+Kimais 18 komponenter kontrollerade. Åtta komponenter uppdaterade och verifierade via API. Samtliga svenska komponenter visar nu fullständig översättning utan fuzzy. Senaste projektutgåvan 2.77.0, 20 december 2026.
