@@ -68014,5 +68014,70 @@
       "other": "Om det här värdet börjar med ett snedstreck (``'/'``) och du använder MySQL, kommer MySQL att ansluta via en Unix-socket till den angivna sockeln. Till exempel::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:23132e33bacbe3db477f94a61107bc49",
+    "source": {
+      "other": "If you're using PostgreSQL, by default (empty :setting:`HOST`), the connection to the database is done through UNIX domain sockets ('local' lines in ``pg_hba.conf``). If your UNIX domain socket is not in the standard location, use the same value of ``unix_socket_directory`` from ``postgresql.conf``. If you want to connect through TCP sockets, set :setting:`HOST` to 'localhost' or '127.0.0.1' ('host' lines in ``pg_hba.conf``). On Windows, you should always define :setting:`HOST`, as UNIX domain sockets are not available."
+    },
+    "target": {
+      "other": "För PostgreSQL sker anslutningen som standard via UNIX-domänsocklar när :setting:`HOST` är tomt (raderna med 'local' i ``pg_hba.conf``). Om sockeln inte finns på standardplatsen använder du värdet för ``unix_socket_directory`` i ``postgresql.conf``. För att ansluta via TCP-socklar anger du 'localhost' eller '127.0.0.1' för :setting:`HOST` (raderna med 'host' i ``pg_hba.conf``). I Windows bör du alltid ange :setting:`HOST`, eftersom UNIX-domänsocklar inte är tillgängliga."
+    },
+    "previous_target": {
+      "other": "Om du använder PostgreSQL, som standard (tom :setting:`HOST`), görs anslutningen till databasen via UNIX-domänuttag ('lokala' rader i ``pg_hba.conf``). Om ditt UNIX-domänuttag inte finns på standardplatsen använder du samma värde för ``unix_socket_directory`` från ``postgresql.conf``. Om du vill ansluta via TCP-sockets ska du ange :setting:`HOST` till 'localhost' eller '127.0.0.1' ('host'-raderna i ``pg_hba.conf``). På Windows bör du alltid definiera :setting:`HOST`, eftersom UNIX-domänuttag inte är tillgängliga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c9e1edcb9183c9c7f773b73e41d080eb",
+    "source": {
+      "other": "The lifetime of a database connection, as an integer of seconds. Use ``0`` to close database connections at the end of each request — Django's historical behavior — and ``None`` for unlimited :ref:`persistent database connections <persistent-database-connections>`."
+    },
+    "target": {
+      "other": "Livslängden för en databasanslutning som ett helt antal sekunder. Använd ``0`` för att stänga anslutningarna efter varje begäran, vilket är Djangos historiska beteende, och ``None`` för obegränsade :ref:`beständiga databasanslutningar <persistent-database-connections>`."
+    },
+    "previous_target": {
+      "other": "Livslängden för en databasanslutning, som ett heltal i sekunder. Använd ``0`` för att stänga databasanslutningar i slutet av varje begäran - Djangos historiska beteende - och ``None`` för obegränsad :ref:`persistent databasanslutningar <persistent-database-connections>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d7fd49c4d9e9cbc6b207f5d409d091f7",
+    "source": {
+      "other": "If set to ``True``, existing :ref:`persistent database connections <persistent-database-connections>` will be health checked before they are reused in each request performing database access. If the health check fails, the connection will be reestablished without failing the request when the connection is no longer usable but the database server is ready to accept and serve new connections (e.g. after database server restart closing existing connections)."
+    },
+    "target": {
+      "other": "Om värdet är ``True`` kontrolleras befintliga :ref:`beständiga databasanslutningar <persistent-database-connections>` innan de återanvänds i varje begäran som behöver databasåtkomst. Om kontrollen misslyckas återupprättas anslutningen utan att begäran misslyckas, förutsatt att databasservern är redo att ta emot nya anslutningar. Det kan till exempel inträffa när servern har startats om och stängt befintliga anslutningar."
+    },
+    "previous_target": {
+      "other": "Om inställningen är ``True`` kommer befintliga :ref:`persistent database connections <persistent-database-connections>` att hälsokontrolleras innan de återanvänds i varje begäran om databasåtkomst. Om hälsokontrollen misslyckas kommer anslutningen att återupprättas utan att begäran misslyckas när anslutningen inte längre är användbar men databasservern är redo att acceptera och betjäna nya anslutningar (t.ex. efter omstart av databasservern som stänger befintliga anslutningar)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ceb11ea1d26ce48f674447cf6191dccf",
+    "source": {
+      "other": "Extra parameters to use when connecting to the database. Available parameters vary depending on your database backend."
+    },
+    "target": {
+      "other": "Extra parametrar som används vid anslutning till databasen. Vilka parametrar som är tillgängliga beror på databasbakänden."
+    },
+    "previous_target": {
+      "other": "Extra parametrar som ska användas vid anslutning till databasen. Tillgängliga parametrar varierar beroende på databasens backend."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:843e7ab501bf4ddd34e9e9844002bcad",
+    "source": {
+      "other": "Some information on available parameters can be found in the :doc:`Database Backends </ref/databases>` documentation. For more information, consult your backend module's own documentation."
+    },
+    "target": {
+      "other": "Viss information om tillgängliga parametrar finns i dokumentationen om :doc:`databasbakändar </ref/databases>`. Mer information finns i dokumentationen för respektive bakändesmodul."
+    },
+    "previous_target": {
+      "other": "En del information om tillgängliga parametrar finns i dokumentationen :doc:`Database Backends </ref/databases>`. För mer information, se din backendmoduls egen dokumentation."
+    },
+    "readback_verified": true
   }
 ]
