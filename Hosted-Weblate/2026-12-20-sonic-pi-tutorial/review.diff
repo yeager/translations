@@ -5708,3 +5708,138 @@
 +++ 7055636 (sv)
 @@ -0,0 +1 @@
 +Bli Minecraft-VJ
+--- 7055638
++++ 7055638 (sv)
+@@ -0,0 +1 @@
++Alla har spelat Minecraft. Ni har säkert byggt fantastiska konstruktioner, konstruerat kluriga fällor och till och med gjort sinnrika rälsbanor med redstone-brytare. Men hur många av er har uppträtt med Minecraft? Vi slår vad om att ni inte visste att det går att använda Minecraft för att skapa fantastiska visuella effekter som en professionell VJ.
+--- 7055639
++++ 7055639 (sv)
+@@ -0,0 +1 @@
++Om musen var ditt enda sätt att ändra Minecraft skulle du få svårt att ändra saker tillräckligt snabbt. Som tur är levereras din Raspberry Pi med en version av Minecraft som går att styra med kod. Där finns också programmet Sonic Pi, som gör det både enkelt och otroligt roligt att koda Minecraft.
+--- 7055640
++++ 7055640 (sv)
+@@ -0,0 +1 @@
++I dagens artikel visar vi några av de knep vi har använt för att skapa framträdanden på nattklubbar och musikscener runt om i världen.
+--- 7055641
++++ 7055641 (sv)
+@@ -0,0 +1 @@
++Då sätter vi i gång …
+--- 7055642
++++ 7055642 (sv)
+@@ -0,0 +1 @@
++Komma i gång
+--- 7055643
++++ 7055643 (sv)
+@@ -0,0 +1 @@
++Vi börjar med en enkel uppvärmning för att friska upp grunderna. Ta först fram din Raspberry Pi och starta både Minecraft och Sonic Pi. Skapa en ny värld i Minecraft och välj en ny buffert i Sonic Pi. Skriv sedan in den här koden:
+--- 7055644
++++ 7055644 (sv)
+@@ -0,0 +1 @@
++mc_message "Nu sätter vi i gång …"
+--- 7055645
++++ 7055645 (sv)
+@@ -0,0 +1 @@
++Tryck på Kör så ser du meddelandet i Minecraft-fönstret. Nu är vi redo att börja. Nu ska vi ha lite kul …
+--- 7055646
++++ 7055646 (sv)
+@@ -0,0 +1 @@
++Sandstormar
+--- 7055647
++++ 7055647 (sv)
+@@ -0,0 +1 @@
++När vi använder Minecraft för visuella effekter försöker vi hitta sådant som både ser intressant ut och är lätt att skapa med kod. Ett roligt knep är att skapa en sandstorm genom att låta sandblock falla från himlen. För det behöver vi bara några grundläggande funktioner.
+--- 7055648
++++ 7055648 (sv)
+@@ -0,0 +1 @@
++`sleep` – för att lägga in en paus mellan åtgärder
+--- 7055649
++++ 7055649 (sv)
+@@ -0,0 +1 @@
++`mc_location` – för att hitta vår nuvarande position
+--- 7055650
++++ 7055650 (sv)
+@@ -0,0 +1 @@
++`mc_set_block` – för att placera sandblock på en viss position
+--- 7055651
++++ 7055651 (sv)
+@@ -0,0 +1 @@
++`rrand` – för att generera slumpvärden inom ett intervall
+--- 7055652
++++ 7055652 (sv)
+@@ -0,0 +1 @@
++`live_loop` – för att låta sanden fortsätta falla
+--- 7055653
++++ 7055653 (sv)
+@@ -0,0 +1 @@
++Om du inte känner till någon av de inbyggda funktionerna, som `rrand`, skriver du bara ordet i bufferten, klickar på det och trycker på `Control-i` för att visa den inbyggda dokumentationen. Du kan också gå till fliken *lang* i hjälpsystemet och slå upp funktionerna direkt, tillsammans med allt annat spännande du kan göra.
+--- 7055654
++++ 7055654 (sv)
+@@ -0,0 +1 @@
++Låt oss låta det regna lite innan vi släpper loss stormens fulla kraft. Hämta din nuvarande position och använd den för att skapa några sandblock uppe i luften i närheten:
+--- 7055655
++++ 7055655 (sv)
+@@ -0,0 +1,8 @@
++x, y, z = mc_location
++mc_set_block :sand, x, y + 20, z + 5
++sleep 2
++mc_set_block :sand, x, y + 20, z + 6
++sleep 2
++mc_set_block :sand, x, y + 20, z + 7
++sleep 2
++mc_set_block :sand, x, y + 20, z + 8
+--- 7055656
++++ 7055656 (sv)
+@@ -0,0 +1 @@
++När du trycker på Kör kanske du måste se dig omkring lite. Beroende på vilket håll du tittar åt kan blocken börja falla bakom dig. Om du missar dem trycker du bara på Kör igen för en ny sanddusch – se bara till att titta åt rätt håll!
+--- 7055657
++++ 7055657 (sv)
+@@ -0,0 +1 @@
++Vi går snabbt igenom vad som händer här. På första raden hämtar vi Steves position som koordinater med funktionen `mc_location` och lägger dem i variablerna `x`, `y` och `z`. På följande rader använder vi funktionen `mc_set_block` för att placera sand vid samma koordinater som Steve, med några ändringar. Vi väljer samma x-koordinat, en y-koordinat 20 block högre och sedan allt större z-koordinater, så att sanden faller i en rad bort från Steve.
+--- 7055658
++++ 7055658 (sv)
+@@ -0,0 +1 @@
++Ta gärna koden och börja experimentera själv. Lägg till fler rader, ändra paustiderna, blanda `:sand` med `:gravel` och välj andra koordinater. Prova dig fram och ha kul!
+--- 7055659
++++ 7055659 (sv)
+@@ -0,0 +1 @@
++Liveloopar släppta fria
+--- 7055660
++++ 7055660 (sv)
+@@ -0,0 +1 @@
++Nu är det dags att låta stormen rasa genom att släppa lös den fulla kraften i `live_loop` – Sonic Pis magiska möjlighet att livekoda och ändra koden medan den körs!
+--- 7055661
++++ 7055661 (sv)
+@@ -0,0 +1,9 @@
++live_loop :sand_storm do
++  x, y, z = mc_location
++  xd = rrand(-10, 10)
++  zd = rrand(-10, 10)
++  co = rrand(70, 130)
++  synth :cnoise, attack: 0, release: 0.125, cutoff: co
++  mc_set_block :sand, x + xd, y+20, z+zd
++  sleep 0.125
++end
+--- 7055662
++++ 7055662 (sv)
+@@ -0,0 +1 @@
++Vad roligt! Vi loopar ganska snabbt, åtta gånger i sekunden, och i varje varv hämtar vi som tidigare Steves position. Sedan skapar vi tre slumpvärden.
+--- 7055663
++++ 7055663 (sv)
+@@ -0,0 +1 @@
++`xd` – skillnaden i x-led, mellan -10 och 10
+--- 7055664
++++ 7055664 (sv)
+@@ -0,0 +1 @@
++`zd` – skillnaden i z-led, också mellan -10 och 10
+--- 7055665
++++ 7055665 (sv)
+@@ -0,0 +1 @@
++`co` – gränsfrekvensen för lågpassfiltret, mellan 70 och 130
+--- 7055666
++++ 7055666 (sv)
+@@ -0,0 +1 @@
++Sedan använder vi slumpvärdena i funktionerna `synth` och `mc_set_block`. Då faller sand på slumpmässiga platser runt Steve samtidigt som synten `:cnoise` ger ett slagverksliknande, regnigt ljud.
+--- 7055667
++++ 7055667 (sv)
+@@ -0,0 +1 @@
++För dig som är ny på liveloopar är det nu det verkligen blir roligt med Sonic Pi. Medan koden körs och sanden vräker ner kan du ändra något värde, kanske paustiden till `0.25` eller blocktypen från `:sand` till `:gravel`. Tryck sedan på Kör *igen*. Vips! Saker ändrades utan att koden stoppades. Så kan du uppträda som en riktig VJ. Fortsätt öva och ändra saker. Hur annorlunda kan du få effekterna att se ut utan att stoppa koden?
