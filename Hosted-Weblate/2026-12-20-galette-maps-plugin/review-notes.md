@@ -1,3 +1,3 @@
-# 2026-12-20-galette-maps-plugin
+# Galette
 
-Granskade och skickade Galettes dokumentation och insticksmoduler via API. Huvudkomponenten återstår. Samtidiga rimliga ändringar bevarades.
+Granskade svenska förslag finns verifierade på Weblate. Direktändring nekades med 403. Underhållarens godkännande krävs.

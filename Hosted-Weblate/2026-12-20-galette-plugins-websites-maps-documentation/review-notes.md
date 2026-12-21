@@ -1,3 +1,3 @@
-# 2026-12-20-galette-plugins-websites-maps-documentation
+# Galette
 
-Insticksmodulernas webbtexter och flera tillhörande dokumentationer har granskats. Serververifiering och eventuella förslag redovisas per komponent. Kärnan återstår.
+Granskade svenska förslag finns verifierade på Weblate. Direktändring nekades med 403. Underhållarens godkännande krävs.

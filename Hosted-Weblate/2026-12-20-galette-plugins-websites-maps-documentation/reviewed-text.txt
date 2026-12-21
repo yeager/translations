@@ -1,59 +1,59 @@
 Dokumentation
 Geolokalisering av medlemmar och offentlig karta
-Insticksmodulen ger
-möjlighet att lagra medlemmarnas geografiska koordinater (latitud och longitud),
-en offentlig karta med medlemmar vars medlemskap är giltigt och som valt att visas offentligt.
+Den här insticksmodulen erbjuder följande
+möjlighet att lagra geografiska koordinater för medlemmar (latitud och longitud),
+en offentlig karta som visar aktuella medlemmar som har valt att vara offentligt synliga.
 Installation
-Hämta först insticksmodulen:
-[Hämta senaste Maps-insticksmodulen!]{1}
-[Hämta nattbygget av Maps-insticksmodulen!]{1}
-Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du till exempel göra så här och ersätta `{url}` och `{version}` med rätt värden:
-Initiera databasen
-Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes gränssnitt för insticksmoduler]{1}.
-Klart, Maps-insticksmodulen är installerad :)
+Ladda först ner insticksmodulen.
+[Hämta senaste versionen av Maps!]{1}
+[Hämta nattbygget av Maps!]{1}
+Packa upp det hämtade arkivet i Galettes katalog `plugins`. På Linux kan du till exempel använda följande (ersätt `{url}` och `{version}` med rätt värden):
+Initiering av databasen
+För att fungera behöver insticksmodulen flera tabeller i databasen. Se [Galettes gränssnitt för hantering av insticksmoduler]{1}.
+Nu är installationen klar och Maps är installerad :)
 Bakgrundskarta
-**Obs** — inställningen för leverantör kom i version 2.3.0.
-Leverantören anges under `Kartinställningar` i menyn `Konfiguration`.
-![Inställningen för leverantör i kartinställningarna]{1}
-Flera leverantörer erbjuds:
-**OpenFreeMap, ljusgrå** — standard. Vektorrutor i diskret grått gör att medlemsmarkörerna framträder. Inget konto eller API-nyckel krävs och tjänsten kan [drivas i egen regi]{1}.
+**Obs!** — Inställningen för leverantör tillkom i version 2.3.0.
+Leverantören väljs under `Kartinställningar` i menyn `Konfiguration`.
+![Leverantörsinställningen i kartinställningarna]{1}
+Du kan välja mellan flera leverantörer.
+**OpenFreeMap, ljusgrå** — standardvalet. Vektorkartplattor i diskret grått som låter medlemsmarkörerna framträda. Inget konto eller API-nyckel krävs och tjänsten kan [drivas på egen server]{1}.
 **OpenFreeMap, färger** — samma tjänst i fullfärg.
-**OpenStreetMap** — standardutseendet från OpenStreetMap Foundations servrar.
-**OpenStreetMap France** och **Humanitarian OSM Team** — drivs av föreningen OSM-FR. Den senare framhäver vägar och anläggningar.
-**OpenStreetMap Germany** — tyskt kartutseende som föredrar lokala namn.
-**Esri, ljusgrå** — ett mycket ljust grått utseende, nära det insticksmodulen tidigare visade.
+**OpenStreetMap** — standardvisningen från OpenStreetMap Foundations servrar.
+**OpenStreetMap France** och **Humanitarian OSM Team** — driftas av föreningen OSM-FR. Den senare framhäver vägar och anläggningar.
+**OpenStreetMap Germany** — tysk kartvisning som prioriterar lokala namn.
+**Esri, ljusgrå** — en mycket ljusgrå kartvisning som liknar den insticksmodulen visade tidigare.
 Egna värden
-**Varning** — kontrollera användningsvillkoren för leverantören du väljer. De flesta drivs av föreningar eller volontärer och ställer villkor för trafiken de tar emot.
-Det sista alternativet i listan, `Egna värden`, ersätter de föreslagna leverantörerna med en egen adress, till en leverantör som inte listas eller till en egen karttileserver.
-![Fälten för Egna värden]{1}
-**Vektorrutor** anger vad insticksmodulen får: en MapLibre-stil när alternativet är markerat, annars vanliga rasterrutor.
-**Adress** är stilens adress för vektorrutor och rutornas adress för rasterrutor, till exempel `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
-**Källangivelse** är den uppgift om källa som leverantören kräver. HTML är tillåtet. Kravet följer av datalicenserna.
-**Maximal zoom** är den högsta zoomnivå leverantören tillhandahåller. Vid högre nivåer visas tomma rutor.
-**Underdomäner** listar bokstäverna som ersätter `{s}` i adressen, till exempel `abc`. Gäller bara rasterrutor.
-Positionernas precision
-En medlems lagrade position är ofta hemadressen. Kartan visar den inte exakt. Positionerna anpassas till ett rutnät så att markören hamnar nära medlemmen, inte vid dörren.
-Precisionen anges under `Kartinställningar` i menyn `Konfiguration`:
-**Cirka 100 km**, **Cirka 50 km**, **Cirka 5 km** — för en region, ett departement eller en ort,
-**Cirka 500 m** — standard, ett bostadsområde,
-**Cirka 50 m** — en gata,
-**Exakt position** — ingen anpassning till rutnätet, som insticksmodulen tidigare fungerade.
-Värdet anger hur långt från den lagrade positionen en markör högst får ligga.
-Anpassningen gäller för besökare och medlemmar, även gruppansvariga. Personal och administratörer ser exakta positioner och varje medlem ser sin egen lagrade position. Sidan för att ange en medlems position påverkas inte. Den visar exakt position för dem som får öppna sidan.
-När kartan visar anpassade positioner begränsas zoomningen till en nivå som motsvarar precisionen, så att en markör inte verkar peka ut en exakt adress.
+**Varning** — Kontrollera användningsvillkoren för den leverantör du väljer. De flesta drivs av föreningar eller volontärer och ställer villkor för vilken trafik de accepterar.
+Det sista alternativet i listan, `Egna värden`, låter dig ersätta de föreslagna leverantörerna med en egen adress, antingen till en leverantör som saknas i listan eller till din egen kartplatteserver.
+![Fälten för alternativet Egna värden]{1}
+**Vektorkartplattor** anger för insticksmodulen vilken typ av data som används. När rutan är markerad används en MapLibre-stil, annars vanliga rasterplattor.
+**Adress** är stiladressen för vektorkartplattor och kartplatteadressen för rasterplattor, till exempel `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
+**Källangivelse** är den angivelse leverantören kräver. HTML är tillåtet. Källangivelsen krävs enligt datalicenserna.
+**Maximal zoomnivå** är den högsta zoomnivå som leverantören tillhandahåller. Vid högre nivåer visas tomma kartplattor.
+**Underdomäner** anger de bokstäver som ersätter `{s}` i adressen, till exempel `abc`. Gäller endast rasterplattor.
+Positionernas noggrannhet
+En medlems lagrade position är ofta hemadressen. Kartan visar den inte direkt. Positionerna anpassas till ett rutnät så att markören hamnar nära medlemmen och inte vid dörren.
+Noggrannheten ställs in under `Kartinställningar` i menyn `Konfiguration`.
+**Cirka 100 km**, **Cirka 50 km**, **Cirka 5 km** — för en region, ett departement eller en stad.
+**Cirka 500 m** — standardvärdet, för ett bostadsområde.
+**Cirka 50 m** — för en gata.
+**Exakt position** — ingen anpassning till rutnätet, som insticksmodulen fungerade tidigare.
+Värdet anger hur långt från den lagrade positionen en markör får placeras som mest.
+Anpassningen till rutnätet gäller besökare och medlemmar, även gruppansvariga. Personal och administratörer ser exakta positioner, och varje medlem ser sin egen position som den lagrats. Sidan där en medlems position anges påverkas inte. Där visas den exakta positionen för dem som får öppna sidan.
+När kartan visar positioner anpassade till rutnätet begränsas zoomningen till en nivå som motsvarar noggrannheten, så att en markör inte verkar ange en exakt adress.
 Använda insticksmodulen
-När insticksmodulen installerats läggs gruppen `Kartor` till i Galettes meny för inloggade medlemmar. Den innehåller `Min position`, där medlemmen kan spara sin position.
-Knappen `Geolokalisera` läggs också till när en medlem visas och låter administratörer ange medlemmens koordinater.
-Posten `Karta` läggs till bland de offentliga sidorna och visar geolokaliserade medlemmar med giltigt medlemskap. Administratörer och personal ser alla medlemmar medan vanliga medlemmar och besökare bara ser offentliga medlemmar med giltigt medlemskap.
-Först anger medlemmarna sina koordinater. Det finns flera alternativ:
-om en ort angetts i medlemsuppgifterna föreslås möjliga platser via [onlinetjänsten Nominatim]{1},
-dessutom finns ett sökfält från [OpenStreetMap]{1},
-och en knapp för geolokalisering som använder webbläsarens funktioner.
-Sökfältet kan användas både när medlemmarnas positioner sparas och när kartorna visas.
-![Listan över föreslagna orter för en medlem]{1}
-En medlem kan ange sin plats på kartan med önskad precision genom att välja ett av förslagen:
-![Val av en plats på kartan]{1}
-Knappen för geolokalisering hämtar positionen från webbläsaren:
+När insticksmodulen är installerad läggs gruppen `Maps` till i Galettes meny när en medlem är inloggad. Gruppen innehåller `Min position`, en sida där medlemmen kan lagra sin position.
+Knappen `Geolokalisera` visas också när en medlem visas. Med den kan administratörer ange medlemmens koordinater.
+Dessutom läggs alternativet `Karta` till i listan över offentliga sidor. Det visar geolokaliserade medlemmar som är aktuella. Administratörer och personal ser alla medlemmar, medan vanliga medlemmar och besökare bara ser aktuella offentliga medlemmar.
+Först anger medlemmarna sina positionskoordinater. Det finns flera alternativ.
+Om orten har angetts i medlemsuppgifterna föreslås en lista med möjliga platser (via [nättjänsten Nominatim]{1}).
+Dessutom finns ett sökområde (från [OpenStreetMap]{1}).
+Det finns också en knapp för geolokalisering som använder webbläsarens funktioner.
+Sökområdet kan användas både när medlemmarnas positioner sparas och när kartorna visas.
+![Listan med orter som föreslås för en medlem]{1}
+En medlem kan ange sin position med önskad noggrannhet genom att välja ett av förslagen på kartan.
+![Välja en position på kartan]{1}
+Knappen för geolokalisering hämtar positionen från webbläsaren.
 ![Knappen för geolokalisering]{1}
-Därefter visas medlemmens position på kartan och kan tas bort:
-![Den valda platsen på kartan]{1}
+Därefter visas medlemmens position på kartan och kan tas bort.
+![Den valda positionen på kartan]{1}

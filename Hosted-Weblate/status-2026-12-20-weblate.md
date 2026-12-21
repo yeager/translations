@@ -882,3 +882,7 @@ LosslessCut 3.70.0, 28 oktober 2026. 772 ändringar verifierade via API, inklusi
 ## gammu
 
 Webbplats: 399 nya och 4 rättade fuzzy. 403 verifierade via API, 100 % översatt. Release 1.45.3 (8 december 2026). msgfmt, l10n-lint, hunspell-sv och TBX kontrollerade.
+
+## galette
+
+Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Weblate. Direktändring nekad med 403, inväntar godkännande. Release 1.3.5 (15 december 2026).
