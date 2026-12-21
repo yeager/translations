@@ -59031,5 +59031,44 @@
       "other": "Ibland behöver du utföra en enkel aritmetisk uppgift på ett fält, till exempel att öka eller minska det aktuella värdet. Ett sätt att uppnå detta är att göra aritmetiken i Python som:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e44dd5c907bb1c117b356e1bb9c2bc61",
+    "source": {
+      "other": "If ``save()`` is passed a list of field names in keyword argument ``update_fields``, only the fields named in that list will be updated. This may be desirable if you want to update just one or a few fields on an object. There will be a slight performance benefit from preventing all of the model fields from being updated in the database. For example::"
+    },
+    "target": {
+      "other": "Om ``save()`` får en lista med fältnamn i nyckelordsargumentet ``update_fields`` uppdateras bara de fält som anges i listan. Det kan vara önskvärt om du bara vill uppdatera ett eller ett fåtal fält i ett objekt. Att undvika att uppdatera alla modellfält i databasen ger en liten prestandavinst. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om ``save()`` får en lista med fältnamn i nyckelordsargumentet ``update_fields``, kommer endast de fält som anges i listan att uppdateras. Detta kan vara önskvärt om du bara vill uppdatera ett eller ett fåtal fält på ett objekt. Det finns en liten prestandafördel med att förhindra att alla modellfält uppdateras i databasen. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f50d551bbf62dc0d1e7f65332beacea3",
+    "source": {
+      "other": "The ``update_fields`` argument can be any iterable containing strings. An empty ``update_fields`` iterable will skip the save. A value of ``None`` will perform an update on all fields."
+    },
+    "target": {
+      "other": "Argumentet ``update_fields`` kan vara ett itererbart objekt som innehåller strängar. Ett tomt ``update_fields`` gör att sparandet hoppas över. Värdet ``None`` gör att alla fält uppdateras."
+    },
+    "previous_target": {
+      "other": "Argumentet ``update_fields`` kan vara en iterabel som innehåller strängar. En tom ``update_fields`` iterabel hoppar över sparandet. Ett värde av ``None`` kommer att utföra en uppdatering på alla fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:feaf901668affd8ef1e5a1c3748f6704",
+    "source": {
+      "other": "If ``update_fields`` is passed in, only the :meth:`~django.db.models.Field.pre_save` methods of the ``update_fields`` are called. For example, this means that date/time fields with ``auto_now=True`` will not be updated unless they are included in the ``update_fields``."
+    },
+    "target": {
+      "other": "Om ``update_fields`` anges anropas bara metoderna :meth:`~django.db.models.Field.pre_save` för fälten i ``update_fields``. Datum- och tidsfält med ``auto_now=True`` uppdateras exempelvis bara om de ingår i ``update_fields``."
+    },
+    "previous_target": {
+      "other": "Om ``update_fields`` skickas in anropas endast :meth:`~django.db.models.Field.pre_save`-metoderna i ``update_fields``. Detta innebär till exempel att datum-/tidsfält med ``auto_now=True`` inte kommer att uppdateras om de inte ingår i ``update_fields``."
+    },
+    "readback_verified": true
   }
 ]
