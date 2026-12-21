@@ -1,3 +1,3 @@
 # MudBlazor
 
-26 förslag verifierade. Direktändring nekades med 403.
+21 förslag verifierade. Direktändring nekades med 403.
