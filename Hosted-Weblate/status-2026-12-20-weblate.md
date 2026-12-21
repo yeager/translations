@@ -714,3 +714,7 @@ Frog default: 198 ändringar verifierade. Norka hade inga väntande strängar. L
 ## polycule
 
 Klient: 221 ändringar verifierade. Metadata: 15 ändringar verifierade, 6 långa ändringsloggar överskrider serverns max-length:500 och finns lokalt i blocked-length.json. Lint, stavning och TBX kontrollerade. GitLab release-API returnerade ingen release.
+
+## rokku
+
+303 strängar och 4 pluraler verifierade på servern. Lint, stavning och TBX kontrollerade. Återanvända översättningar granskade i sitt sammanhang.
