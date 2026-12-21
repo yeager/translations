@@ -1,0 +1,264 @@
+--- 229856297
++++ 229856297 (sv)
+@@ -0,0 +1 @@
++Förberedelser
+--- 229856298
++++ 229856298 (sv)
+@@ -0,0 +1 @@
++Du behöver göra vissa förberedelser för att installera Galette. Tillvägagångssättet beror på vad du vill göra.
+--- 229856299
++++ 229856299 (sv)
+@@ -0,0 +1 @@
++Arkivets innehåll
+--- 229856300
++++ 229856300 (sv)
+@@ -0,0 +1 @@
++Arkivet innehåller en enda katalog, ``galette-1.3.1``, med följande struktur:
+--- 229856301
++++ 229856301 (sv)
+@@ -0,0 +1 @@
++Det här behöver du kopiera till servern:
+--- 229856302
++++ 229856302 (sv)
+@@ -0,0 +1 @@
++katalogen |folder| ``galette``, **obligatorisk**. Den innehåller hela applikationen,
+--- 229856303
++++ 229856303 (sv)
+@@ -0,0 +1 @@
++katalogen |folder| ``bin``, **rekommenderad**. Den tillhandahåller :doc:`kommandoradsgränssnittet <../command-line>`,
+--- 229856304
++++ 229856304 (sv)
+@@ -0,0 +1 @@
++övriga filer i arkivets rotkatalog är endast information och behövs inte av Galette.
+--- 229856305
++++ 229856305 (sv)
+@@ -0,0 +1 @@
++Installationskatalog
+--- 229856306
++++ 229856306 (sv)
+@@ -0,0 +1 @@
++I :ref:`installationsexemplet <installation>` packas arkivet upp i ``/var/www/galette-1.3.1``. Den här katalogen, som innehåller ``bin`` och ``galette``, kallas **installationskatalogen** i dokumentationen. Om inget annat anges är sökvägar som ``config`` och ``data`` relativa till dess underkatalog |folder| ``galette``. ``data`` betyder alltså ``/var/www/galette-1.3.1/galette/data``.
+--- 229856307
++++ 229856307 (sv)
+@@ -0,0 +1 @@
++Det är inget krav att ha versionsnumret i katalognamnet, men det underlättar uppdateringar. Varje version får en egen katalog bredvid den föregående. Vid en uppdatering kopierar du konfigurationen och dina data till den nya katalogen och pekar sedan webbservern dit. Den tidigare versionen lämnas orörd tills du tar bort den. Se :doc:`uppdatering <update>`.
+--- 229856308
++++ 229856308 (sv)
+@@ -0,0 +1 @@
++Installationskatalogen skapas **utanför** webbserverns dokumentrot (ofta ``/var/www/html``) med avsikt. Bara katalogen |folder| ``galette/webroot`` ska vara åtkomlig från webben.
+--- 229856309
++++ 229856309 (sv)
+@@ -0,0 +1 @@
++Om webbhotellet låter dig välja vilken katalog en domän eller underdomän pekar på, ange ``galette/webroot`` enligt :ref:`exponering av webbserverns katalog <installationsubdir>`.
+--- 229856310
++++ 229856310 (sv)
+@@ -0,0 +1 @@
++Annars, på vissa delade webbhotell, kopierar du ``galette`` till den publicerade katalogen. Galette blir då tillgängligt på en adress som ``https://mydomain.tld/galette/``, som omdirigerar till ``https://mydomain.tld/galette/webroot/``. Filerna ``.htaccess`` i katalogerna ``data`` hindrar nedladdning av innehållet, men bara med Apache. Det här är mindre säkert än att enbart exponera ``webroot``.
+--- 229856311
++++ 229856311 (sv)
+@@ -0,0 +1 @@
++Filbehörigheter
+--- 229856312
++++ 229856312 (sv)
+@@ -0,0 +1 @@
++Ett vanligt knep är att ge alla alla rättigheter rekursivt i katalogen (``chmod 777``). Det är mycket olämpligt ur säkerhetssynpunkt. Gör inte så ;)
+--- 229856313
++++ 229856313 (sv)
+@@ -0,0 +1 @@
++Vissa Galette-kataloger behöver särskilda rättigheter. Applikationen måste kunna skriva i några av dem. Här är katalogerna som behöver skrivrättigheter:
+--- 229856324
++++ 229856324 (sv)
+@@ -0,0 +1 @@
++Skrivrättigheter till katalogen ``config`` behövs bara vid installationen. Vi rekommenderar att du tar bort dem när Galette har installerats :)
+--- 229856325
++++ 229856325 (sv)
+@@ -0,0 +1 @@
++Skapa databas
+--- 229856326
++++ 229856326 (sv)
+@@ -0,0 +1 @@
++**Använd aldrig databasens root-konto!**
+--- 229856327
++++ 229856327 (sv)
+@@ -0,0 +1 @@
++Av säkerhetsskäl rekommenderar vi en särskild användare för Galettes databas med enbart nödvändiga rättigheter i just den databasen.
+--- 229856328
++++ 229856328 (sv)
+@@ -0,0 +1 @@
++I exemplet använder vi databasen `mygalette`, användaren `mygaletteuser` och lösenordet `mypass`.
+--- 229856329
++++ 229856329 (sv)
+@@ -0,0 +1 @@
++MariaDB
+--- 229856330
++++ 229856330 (sv)
+@@ -0,0 +1 @@
++PostgreSQL
+--- 229856331
++++ 229856331 (sv)
+@@ -0,0 +1 @@
++Kommandona kan variera. Se dokumentationen för `MariaDB <https://mariadb.com/kb/en/library/documentation/>`_ eller `PostgreSQL <https://docs.postgresqlfr.org>`_, eller använd ett grafiskt verktyg:
+--- 229856332
++++ 229856332 (sv)
+@@ -0,0 +1 @@
++`phpMyAdmin <https://www.phpmyadmin.net>`_ för MariaDB,
+--- 229856334
++++ 229856334 (sv)
+@@ -0,0 +1 @@
++Exponera webbserverns katalog
+--- 229856336
++++ 229856336 (sv)
+@@ -0,0 +1 @@
++Du kan begränsa åtkomsten genom att bara exponera katalogen ``webroot``. Övriga kataloger är då bättre skyddade och kan inte nås från webben.
+--- 229856337
++++ 229856337 (sv)
+@@ -0,0 +1 @@
++I exemplen nedan används ``/var/www/galette-1.3.1`` som :ref:`installationskatalog <installationdir>`.
+--- 229856338
++++ 229856338 (sv)
+@@ -0,0 +1 @@
++Att bara exponera katalogen ``webroot`` är det rekommenderade och enda säkra sättet.
+--- 229856339
++++ 229856339 (sv)
+@@ -0,0 +1 @@
++Använda en underdomän
+--- 229856340
++++ 229856340 (sv)
+@@ -0,0 +1 @@
++Här är ett exempel på konfiguration av en virtuell värd, inklusive hur du döljer `index.php`:
+--- 229856341
++++ 229856341 (sv)
+@@ -0,0 +1 @@
++För Nginx blir det:
+--- 229856342
++++ 229856342 (sv)
+@@ -0,0 +1 @@
++Använda ett alias
+--- 229856343
++++ 229856343 (sv)
+@@ -0,0 +1 @@
++Ett annat säkert alternativ om du saknar en särskild underdomän för Galette är att använda ett ``alias`` i den befintliga virtuella värden:
+--- 229856344
++++ 229856344 (sv)
+@@ -0,0 +1 @@
++Glöm inte att konfigurera direktivet ``RewriteBase`` rätt med den här lösningen.
+--- 229856345
++++ 229856345 (sv)
+@@ -0,0 +1 @@
++Linux/Unix
+--- 229856346
++++ 229856346 (sv)
+@@ -0,0 +1 @@
++För att installera Galette på Linux behöver du åtkomst till serverns terminal och nödvändiga åtkomsträttigheter till katalogerna.
+--- 229856348
++++ 229856348 (sv)
+@@ -0,0 +1 @@
++På `Debian <https://debian.org/>`_ ersätter vi ``apache:apache`` med ``www-data:www-data``.
+--- 229856349
++++ 229856349 (sv)
+@@ -0,0 +1 @@
++På system med SELinux aktiverat lägger vi också till:
+--- 229856350
++++ 229856350 (sv)
+@@ -0,0 +1 @@
++Du behöver också tillåta webbservern att ansluta till nätverket med en boolesk SELinux-inställning:
+--- 229856351
++++ 229856351 (sv)
+@@ -0,0 +1 @@
++FTP
+--- 229856353
++++ 229856353 (sv)
+@@ -0,0 +1 @@
++När källkoden har hämtats lokalt använder du kommandot :samp:`tar xjvf {galette.tar.bz2}` under Linux/Unix/macOS eller ett grafiskt verktyg under Windows.
+--- 229856354
++++ 229856354 (sv)
+@@ -0,0 +1 @@
++Kopiera bara katalogen |folder| ``galette`` från det uppackade arkivet, med alla underkataloger och filer, via din FTP-klient.
+--- 229856355
++++ 229856355 (sv)
+@@ -0,0 +1 @@
++Katalogen |folder| ``bin`` är bara användbar om du har skalåtkomst till värden. Kopiera den då bredvid ``galette``. Övriga filer behövs inte. Se :ref:`arkivets innehåll <archivecontents>`.
+--- 229856356
++++ 229856356 (sv)
+@@ -0,0 +1 @@
++I avsnittet :ref:`installationskatalog <installationdir>` beskrivs var du ska kopiera den på värden.
+--- 229856357
++++ 229856357 (sv)
+@@ -0,0 +1 @@
++Särskilda fall
+--- 229856358
++++ 229856358 (sv)
+@@ -0,0 +1 @@
++Ionos
+--- 229856359
++++ 229856359 (sv)
+@@ -0,0 +1 @@
++Om du använder Ionos och vill ha en särskild underdomän för Galette måste du skapa den i Ionos gränssnitt och låta den peka på katalogen ``webroot``. Redigera också filen ``.htaccess`` där och avkommentera direktivet ``RewriteBase /``.
+--- 229856360
++++ 229856360 (sv)
+@@ -0,0 +1 @@
++OVH
+--- 229856363
++++ 229856363 (sv)
+@@ -0,0 +1 @@
++Många användare har problem med att visa bilder eller närvarolistor på OVH. Lösningen är att skapa filen ``.ovhconfig`` i webbhotellets rotkatalog med följande innehåll:
+--- 229856364
++++ 229856364 (sv)
+@@ -0,0 +1 @@
++Nginx
+--- 229856366
++++ 229856366 (sv)
+@@ -0,0 +1 @@
++Du behöver därför översätta åtkomstbegränsningarna i filerna till Nginx-konfiguration, till exempel:
+--- 229856367
++++ 229856367 (sv)
+@@ -0,0 +1 @@
++Windows
+--- 229856369
++++ 229856369 (sv)
+@@ -0,0 +1 @@
++Hämta först XAMPP till datorn. Vi installerar det i ``C:\\xampp``.
+--- 229856370
++++ 229856370 (sv)
+@@ -0,0 +1 @@
++Starta den körbara filen ``xampp-control`` (den finns i ``C:\\xampp``) så att du kan starta Apache och MySQL.
+--- 229856371
++++ 229856371 (sv)
+@@ -0,0 +1 @@
++När stegen är klara hämtar du Galette, packar upp det och flyttar katalogen |folder| ``galette`` till ``C:\\xampp\\htdocs\\galette``. Webbapplikationen finns då på http://127.0.0.1/galette/. Besök adressen för att starta installationen.
+--- 229856372
++++ 229856372 (sv)
+@@ -0,0 +1 @@
++PHP-moduler aktiveras i ``xampp/php/php.ini`` i XAMPP. De flesta nödvändiga tillägg finns redan men är kommenterade med ett ”;” i början av raden. Avkommentera dem och starta om XAMPP.
+--- 229856373
++++ 229856373 (sv)
+@@ -0,0 +1 @@
++Tillägget `openssl` saknas i filen. Aktivera det genom att lägga till ``extension=php_openssl.dll`` i din `php.ini`.
+--- 233816719
++++ 233816719 (sv)
+@@ -0,0 +1 @@
++Att installera Galette kan innebära att kopiera en hel katalog till en plats som webbservern kan läsa. Det kan fungera, men då blir filer och kataloger åtkomliga från webben trots att de borde vara skyddade.
+--- 233859881
++++ 233859881 (sv)
+@@ -0,0 +1 @@
++`pgAdmin <https://www.pgadmin.org/>`_ för PostgreSQL.
+--- 233859882
++++ 233859882 (sv)
+@@ -0,0 +1 @@
++På exempelvis `Fedora <https://fedoraproject.org>`_ kör du följande som root:
+--- 233859883
++++ 233859883 (sv)
+@@ -0,0 +1 @@
++Vissa arkiv- eller FTP-program kan skada filer. Om du använder Windows rekommenderar vi starkt `7zip <https://www.7-zip.org/>`_ för att packa upp och `FileZilla <https://filezilla-project.org/>`_ för FTP-överföringar.
+--- 233859884
++++ 233859884 (sv)
+@@ -0,0 +1 @@
++Hos det här webbhotellet kan du `ändra PHP-version från ditt kundkonto <https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/configure-your-web-hosting>`_.
+--- 233859885
++++ 233859885 (sv)
+@@ -0,0 +1 @@
++Konfigurationen av `webbservern Nginx <https://nginx.org>`_ skiljer sig från Apaches. Se `Nginx-dokumentationen för en utförligare förklaring <https://nginx.org/en/docs/http/converting_rewrite_rules.html>`_.
+--- 233859886
++++ 233859886 (sv)
+@@ -0,0 +1 @@
++Installationen som beskrivs här bygger på `XAMPP <https://www.apachefriends.org/>`_. Det finns andra installationsmetoder som inte tas upp här.

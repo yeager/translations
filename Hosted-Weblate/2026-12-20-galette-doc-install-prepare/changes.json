@@ -1,0 +1,860 @@
+[
+  {
+    "id": 229856297,
+    "context": "229856297",
+    "source": [
+      "Preparation"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Förberedelser"
+    ]
+  },
+  {
+    "id": 229856298,
+    "context": "229856298",
+    "source": [
+      "You have to follow some preparation steps for Galette installation. The way to go differs on what you want to achieve."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du behöver göra vissa förberedelser för att installera Galette. Tillvägagångssättet beror på vad du vill göra."
+    ]
+  },
+  {
+    "id": 229856299,
+    "context": "229856299",
+    "source": [
+      "Archive contents"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Arkivets innehåll"
+    ]
+  },
+  {
+    "id": 229856300,
+    "context": "229856300",
+    "source": [
+      "The archive contains a single ``galette-1.3.1`` directory, laid out as follows:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Arkivet innehåller en enda katalog, ``galette-1.3.1``, med följande struktur:"
+    ]
+  },
+  {
+    "id": 229856301,
+    "context": "229856301",
+    "source": [
+      "What you have to copy on your server:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här behöver du kopiera till servern:"
+    ]
+  },
+  {
+    "id": 229856302,
+    "context": "229856302",
+    "source": [
+      "the |folder| ``galette`` directory, **mandatory**: it holds the whole application;"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "katalogen |folder| ``galette``, **obligatorisk**. Den innehåller hela applikationen,"
+    ]
+  },
+  {
+    "id": 229856303,
+    "context": "229856303",
+    "source": [
+      "the |folder| ``bin`` directory, **recommended**: it provides the :doc:`command line interface <../command-line>`;"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "katalogen |folder| ``bin``, **rekommenderad**. Den tillhandahåller :doc:`kommandoradsgränssnittet <../command-line>`,"
+    ]
+  },
+  {
+    "id": 229856304,
+    "context": "229856304",
+    "source": [
+      "the remaining files at the root of the archive are informational only; Galette does not need them."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "övriga filer i arkivets rotkatalog är endast information och behövs inte av Galette."
+    ]
+  },
+  {
+    "id": 229856305,
+    "context": "229856305",
+    "source": [
+      "Installation directory"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installationskatalog"
+    ]
+  },
+  {
+    "id": 229856306,
+    "context": "229856306",
+    "source": [
+      "The :ref:`installation example <installation>` extracts the archive in ``/var/www/galette-1.3.1``. This directory, which holds ``bin`` and ``galette``, is called the **installation directory** in this documentation. Unless stated otherwise, paths such as ``config`` or ``data`` are relative to its |folder| ``galette`` subdirectory: ``data`` stands for ``/var/www/galette-1.3.1/galette/data``."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I :ref:`installationsexemplet <installation>` packas arkivet upp i ``/var/www/galette-1.3.1``. Den här katalogen, som innehåller ``bin`` och ``galette``, kallas **installationskatalogen** i dokumentationen. Om inget annat anges är sökvägar som ``config`` och ``data`` relativa till dess underkatalog |folder| ``galette``. ``data`` betyder alltså ``/var/www/galette-1.3.1/galette/data``."
+    ]
+  },
+  {
+    "id": 229856307,
+    "context": "229856307",
+    "source": [
+      "Keeping the version in the directory name is not mandatory, but it makes updates easier: each release gets its own directory, next to the previous one. Updating consists in copying your configuration and data into the new directory, then pointing the web server to it - the previous version stays untouched until you remove it. See :doc:`update <update>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är inget krav att ha versionsnumret i katalognamnet, men det underlättar uppdateringar. Varje version får en egen katalog bredvid den föregående. Vid en uppdatering kopierar du konfigurationen och dina data till den nya katalogen och pekar sedan webbservern dit. Den tidigare versionen lämnas orörd tills du tar bort den. Se :doc:`uppdatering <update>`."
+    ]
+  },
+  {
+    "id": 229856308,
+    "context": "229856308",
+    "source": [
+      "The installation directory is created **outside** of the web server document root (often ``/var/www/html``), on purpose: only the |folder| ``galette/webroot`` directory should be reachable from the web."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installationskatalogen skapas **utanför** webbserverns dokumentrot (ofta ``/var/www/html``) med avsikt. Bara katalogen |folder| ``galette/webroot`` ska vara åtkomlig från webben."
+    ]
+  },
+  {
+    "id": 229856309,
+    "context": "229856309",
+    "source": [
+      "If your host lets you choose the directory a domain or subdomain points to, point it to ``galette/webroot``, as explained in :ref:`web server directory exposition <installationsubdir>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om webbhotellet låter dig välja vilken katalog en domän eller underdomän pekar på, ange ``galette/webroot`` enligt :ref:`exponering av webbserverns katalog <installationsubdir>`."
+    ]
+  },
+  {
+    "id": 229856310,
+    "context": "229856310",
+    "source": [
+      "Otherwise (some shared hostings), copy ``galette`` in the published directory. Galette is then available at an URL like ``https://mydomain.tld/galette/``, which redirects to ``https://mydomain.tld/galette/webroot/``. The ``.htaccess`` files shipped in ``data`` directories prevent their contents from being downloaded, but only with Apache: this is less secure than exposing ``webroot`` alone."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Annars, på vissa delade webbhotell, kopierar du ``galette`` till den publicerade katalogen. Galette blir då tillgängligt på en adress som ``https://mydomain.tld/galette/``, som omdirigerar till ``https://mydomain.tld/galette/webroot/``. Filerna ``.htaccess`` i katalogerna ``data`` hindrar nedladdning av innehållet, men bara med Apache. Det här är mindre säkert än att enbart exponera ``webroot``."
+    ]
+  },
+  {
+    "id": 229856311,
+    "context": "229856311",
+    "source": [
+      "File permissions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Filbehörigheter"
+    ]
+  },
+  {
+    "id": 229856312,
+    "context": "229856312",
+    "source": [
+      "A commonly used hack is to give all rights to everyone recursively on the directory (``chmod 777``). This is a very very bad idea from a security point of view. Please do not use that hack, you've been warned ;)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett vanligt knep är att ge alla alla rättigheter rekursivt i katalogen (``chmod 777``). Det är mycket olämpligt ur säkerhetssynpunkt. Gör inte så ;)"
+    ]
+  },
+  {
+    "id": 229856313,
+    "context": "229856313",
+    "source": [
+      "Some Galette directories need specific rights. The application will need to write in some of them, you have to ensure it will be possible. Here are directories that need a write access:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa Galette-kataloger behöver särskilda rättigheter. Applikationen måste kunna skriva i några av dem. Här är katalogerna som behöver skrivrättigheter:"
+    ]
+  },
+  {
+    "id": 229856324,
+    "context": "229856324",
+    "source": [
+      "write access on ``config`` directory is only needed for Galette installation, we advice you to remove the write access once Galette has been installed :)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skrivrättigheter till katalogen ``config`` behövs bara vid installationen. Vi rekommenderar att du tar bort dem när Galette har installerats :)"
+    ]
+  },
+  {
+    "id": 229856325,
+    "context": "229856325",
+    "source": [
+      "Create database"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skapa databas"
+    ]
+  },
+  {
+    "id": 229856326,
+    "context": "229856326",
+    "source": [
+      "**Never use database root user!**"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Använd aldrig databasens root-konto!**"
+    ]
+  },
+  {
+    "id": 229856327,
+    "context": "229856327",
+    "source": [
+      "For security reasons, it is strongly advised to rely on a specific user for Galette database, and give him only requested access on the single Galette database."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Av säkerhetsskäl rekommenderar vi en särskild användare för Galettes databas med enbart nödvändiga rättigheter i just den databasen."
+    ]
+  },
+  {
+    "id": 229856328,
+    "context": "229856328",
+    "source": [
+      "For the example, we will use a database named `mygalette` with a user `mygaletteuser` with `mypass` as password."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I exemplet använder vi databasen `mygalette`, användaren `mygaletteuser` och lösenordet `mypass`."
+    ]
+  },
+  {
+    "id": 229856329,
+    "context": "229856329",
+    "source": [
+      "MariaDB"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "MariaDB"
+    ]
+  },
+  {
+    "id": 229856330,
+    "context": "229856330",
+    "source": [
+      "PostgreSQL"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": 229856331,
+    "context": "229856331",
+    "source": [
+      "Those commands may vary, please refer to `MariaDB <https://mariadb.com/kb/en/library/documentation/>`_ or `PostgreSQL <https://docs.postgresqlfr.org>`_ documentations, or use a graphical tool:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kommandona kan variera. Se dokumentationen för `MariaDB <https://mariadb.com/kb/en/library/documentation/>`_ eller `PostgreSQL <https://docs.postgresqlfr.org>`_, eller använd ett grafiskt verktyg:"
+    ]
+  },
+  {
+    "id": 229856332,
+    "context": "229856332",
+    "source": [
+      "`phpMyAdmin <https://www.phpmyadmin.net>`_ for MariaDB ;"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`phpMyAdmin <https://www.phpmyadmin.net>`_ för MariaDB,"
+    ]
+  },
+  {
+    "id": 229856334,
+    "context": "229856334",
+    "source": [
+      "Web server directory exposition"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Exponera webbserverns katalog"
+    ]
+  },
+  {
+    "id": 229856336,
+    "context": "229856336",
+    "source": [
+      "It is possible to limit that by exposing only the ``webroot`` directory. All other directories are more safe: it is not possible to reach them from the web server!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan begränsa åtkomsten genom att bara exponera katalogen ``webroot``. Övriga kataloger är då bättre skyddade och kan inte nås från webben."
+    ]
+  },
+  {
+    "id": 229856337,
+    "context": "229856337",
+    "source": [
+      "The examples below use ``/var/www/galette-1.3.1`` as :ref:`installation directory <installationdir>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I exemplen nedan används ``/var/www/galette-1.3.1`` som :ref:`installationskatalog <installationdir>`."
+    ]
+  },
+  {
+    "id": 229856338,
+    "context": "229856338",
+    "source": [
+      "Exposing only ``webroot`` directory is the recommended, and only secured way."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Att bara exponera katalogen ``webroot`` är det rekommenderade och enda säkra sättet."
+    ]
+  },
+  {
+    "id": 229856339,
+    "context": "229856339",
+    "source": [
+      "Using a subdomain"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Använda en underdomän"
+    ]
+  },
+  {
+    "id": 229856340,
+    "context": "229856340",
+    "source": [
+      "Here is a virtual host configuration example, including the hide of `index.php`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här är ett exempel på konfiguration av en virtuell värd, inklusive hur du döljer `index.php`:"
+    ]
+  },
+  {
+    "id": 229856341,
+    "context": "229856341",
+    "source": [
+      "Nginx would be:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För Nginx blir det:"
+    ]
+  },
+  {
+    "id": 229856342,
+    "context": "229856342",
+    "source": [
+      "Using an alias"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Använda ett alias"
+    ]
+  },
+  {
+    "id": 229856343,
+    "context": "229856343",
+    "source": [
+      "An alternative secured configuration, if you do not have a specific subdomain for Galette is to use an ``alias`` in your existing virtual host:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett annat säkert alternativ om du saknar en särskild underdomän för Galette är att använda ett ``alias`` i den befintliga virtuella värden:"
+    ]
+  },
+  {
+    "id": 229856344,
+    "context": "229856344",
+    "source": [
+      "Do not forget with that solution you have to setup correctly your ``RewriteBase`` directive."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Glöm inte att konfigurera direktivet ``RewriteBase`` rätt med den här lösningen."
+    ]
+  },
+  {
+    "id": 229856345,
+    "context": "229856345",
+    "source": [
+      "Linux/Unix"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Linux/Unix"
+    ]
+  },
+  {
+    "id": 229856346,
+    "context": "229856346",
+    "source": [
+      "Installing Galette on Linux implies you have an access to the terminal on the server and required ACLs on directories."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att installera Galette på Linux behöver du åtkomst till serverns terminal och nödvändiga åtkomsträttigheter till katalogerna."
+    ]
+  },
+  {
+    "id": 229856348,
+    "context": "229856348",
+    "source": [
+      "Under `Debian <https://debian.org/>`_, we'll replace ``apache:apache`` with ``www-data:www-data``."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På `Debian <https://debian.org/>`_ ersätter vi ``apache:apache`` med ``www-data:www-data``."
+    ]
+  },
+  {
+    "id": 229856349,
+    "context": "229856349",
+    "source": [
+      "On SELinux enabled systems, we'll also add:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På system med SELinux aktiverat lägger vi också till:"
+    ]
+  },
+  {
+    "id": 229856350,
+    "context": "229856350",
+    "source": [
+      "You will also have to authorize webserver to connect to the network, with a SELinux boolean:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du behöver också tillåta webbservern att ansluta till nätverket med en boolesk SELinux-inställning:"
+    ]
+  },
+  {
+    "id": 229856351,
+    "context": "229856351",
+    "source": [
+      "FTP"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "FTP"
+    ]
+  },
+  {
+    "id": 229856353,
+    "context": "229856353",
+    "source": [
+      "Once source code has been retrieved locally, use :samp:`tar xjvf {galette.tar.bz2}` command under Linux/Unix/MacOS or a graphical tool under Windows."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När källkoden har hämtats lokalt använder du kommandot :samp:`tar xjvf {galette.tar.bz2}` under Linux/Unix/macOS eller ett grafiskt verktyg under Windows."
+    ]
+  },
+  {
+    "id": 229856354,
+    "context": "229856354",
+    "source": [
+      "Just copy the |folder| ``galette`` directory of the uncompressed directory obtained, and all its sub directories and files, with your FTP client."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kopiera bara katalogen |folder| ``galette`` från det uppackade arkivet, med alla underkataloger och filer, via din FTP-klient."
+    ]
+  },
+  {
+    "id": 229856355,
+    "context": "229856355",
+    "source": [
+      "The |folder| ``bin`` directory is only useful if you have a shell access on your host; if so, copy it next to ``galette``. Other files are not needed, see :ref:`archive contents <archivecontents>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Katalogen |folder| ``bin`` är bara användbar om du har skalåtkomst till värden. Kopiera den då bredvid ``galette``. Övriga filer behövs inte. Se :ref:`arkivets innehåll <archivecontents>`."
+    ]
+  },
+  {
+    "id": 229856356,
+    "context": "229856356",
+    "source": [
+      "Where to copy it on your host is explained in the :ref:`installation directory <installationdir>` section."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I avsnittet :ref:`installationskatalog <installationdir>` beskrivs var du ska kopiera den på värden."
+    ]
+  },
+  {
+    "id": 229856357,
+    "context": "229856357",
+    "source": [
+      "Specific cases"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Särskilda fall"
+    ]
+  },
+  {
+    "id": 229856358,
+    "context": "229856358",
+    "source": [
+      "Ionos"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ionos"
+    ]
+  },
+  {
+    "id": 229856359,
+    "context": "229856359",
+    "source": [
+      "If you're hosted on Ionos; and want to use a specific subdomain for Galette, you must create your subdomain from their UI, and make it points to the ``webroot`` directory. You also have to edit the ``.htaccess`` file it contains, and uncomment the ``RewriteBase /`` directive."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du använder Ionos och vill ha en särskild underdomän för Galette måste du skapa den i Ionos gränssnitt och låta den peka på katalogen ``webroot``. Redigera också filen ``.htaccess`` där och avkommentera direktivet ``RewriteBase /``."
+    ]
+  },
+  {
+    "id": 229856360,
+    "context": "229856360",
+    "source": [
+      "OVH"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "OVH"
+    ]
+  },
+  {
+    "id": 229856363,
+    "context": "229856363",
+    "source": [
+      "Many users have display images or attendance sheet issues on OVH hosts. The solution to this issue is to create a ``.ovhconfig`` file at your hosting root with the following contents:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Många användare har problem med att visa bilder eller närvarolistor på OVH. Lösningen är att skapa filen ``.ovhconfig`` i webbhotellets rotkatalog med följande innehåll:"
+    ]
+  },
+  {
+    "id": 229856364,
+    "context": "229856364",
+    "source": [
+      "Nginx"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nginx"
+    ]
+  },
+  {
+    "id": 229856366,
+    "context": "229856366",
+    "source": [
+      "So you have to convert restriction access files in Nginx configuration, as for example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du behöver därför översätta åtkomstbegränsningarna i filerna till Nginx-konfiguration, till exempel:"
+    ]
+  },
+  {
+    "id": 229856367,
+    "context": "229856367",
+    "source": [
+      "Windows"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Windows"
+    ]
+  },
+  {
+    "id": 229856369,
+    "context": "229856369",
+    "source": [
+      "First of all, download XAMPP on your computer. Let's install it under ``C:\\xampp``."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hämta först XAMPP till datorn. Vi installerar det i ``C:\\\\xampp``."
+    ]
+  },
+  {
+    "id": 229856370,
+    "context": "229856370",
+    "source": [
+      "Launch the ``xampp-control`` executable (you can find it in ``C:\\xampp``), so you can start Apache and MySQL services."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Starta den körbara filen ``xampp-control`` (den finns i ``C:\\\\xampp``) så att du kan starta Apache och MySQL."
+    ]
+  },
+  {
+    "id": 229856371,
+    "context": "229856371",
+    "source": [
+      "Once those steps done, download Galette, uncompress it and move the |folder| ``galette`` directory it contains to ``C:\\xampp\\htdocs\\galette``; web application will be available from http://127.0.0.1/galette/. Just visit this URL so the installation process begin."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När stegen är klara hämtar du Galette, packar upp det och flyttar katalogen |folder| ``galette`` till ``C:\\\\xampp\\\\htdocs\\\\galette``. Webbapplikationen finns då på http://127.0.0.1/galette/. Besök adressen för att starta installationen."
+    ]
+  },
+  {
+    "id": 229856372,
+    "context": "229856372",
+    "source": [
+      "Enabling PHP modules under XAMPP is done in ``xampp/php/php.ini``. Most of the required extensions are already present, but commented (line begins with a \";\"), just uncomment them and restart XAMPP."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "PHP-moduler aktiveras i ``xampp/php/php.ini`` i XAMPP. De flesta nödvändiga tillägg finns redan men är kommenterade med ett ”;” i början av raden. Avkommentera dem och starta om XAMPP."
+    ]
+  },
+  {
+    "id": 229856373,
+    "context": "229856373",
+    "source": [
+      "`openssl` extension is missing in the file, to activate it just add the following to your `php.ini`: ``extension=php_openssl.dll``"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tillägget `openssl` saknas i filen. Aktivera det genom att lägga till ``extension=php_openssl.dll`` i din `php.ini`."
+    ]
+  },
+  {
+    "id": 233816719,
+    "context": "233816719",
+    "source": [
+      "Galette installation may consist in copying a complete directory to a location the web server can read. This method may work, but this exposes from the web files and directories that should not be available this way."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Att installera Galette kan innebära att kopiera en hel katalog till en plats som webbservern kan läsa. Det kan fungera, men då blir filer och kataloger åtkomliga från webben trots att de borde vara skyddade."
+    ]
+  },
+  {
+    "id": 233859881,
+    "context": "233859881",
+    "source": [
+      "`pgAdmin <https://www.pgadmin.org/>`_ for PostgreSQL."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`pgAdmin <https://www.pgadmin.org/>`_ för PostgreSQL."
+    ]
+  },
+  {
+    "id": 233859882,
+    "context": "233859882",
+    "source": [
+      "As an example, on `Fedora <https://fedoraproject.org>`_, you will run (as root):"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På exempelvis `Fedora <https://fedoraproject.org>`_ kör du följande som root:"
+    ]
+  },
+  {
+    "id": 233859883,
+    "context": "233859883",
+    "source": [
+      "Some archive or FTP software may corrupt files... It is strongly advised if you use windows that you use `7zip <https://www.7-zip.org/>`_ to uncompress and `FileZilla <https://filezilla-project.org/>`_ for FTP transfers."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa arkiv- eller FTP-program kan skada filer. Om du använder Windows rekommenderar vi starkt `7zip <https://www.7-zip.org/>`_ för att packa upp och `FileZilla <https://filezilla-project.org/>`_ för FTP-överföringar."
+    ]
+  },
+  {
+    "id": 233859884,
+    "context": "233859884",
+    "source": [
+      "This hosting company offers to `change PHP version you use from your customer account <https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/configure-your-web-hosting>`_."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hos det här webbhotellet kan du `ändra PHP-version från ditt kundkonto <https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/configure-your-web-hosting>`_."
+    ]
+  },
+  {
+    "id": 233859885,
+    "context": "233859885",
+    "source": [
+      "`Nginx webserver <https://nginx.org>`_ configuration is different from Apache one (see `Nginx documentation for a more complete explanation <https://nginx.org/en/docs/http/converting_rewrite_rules.html>`_)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Konfigurationen av `webbservern Nginx <https://nginx.org>`_ skiljer sig från Apaches. Se `Nginx-dokumentationen för en utförligare förklaring <https://nginx.org/en/docs/http/converting_rewrite_rules.html>`_."
+    ]
+  },
+  {
+    "id": 233859886,
+    "context": "233859886",
+    "source": [
+      "Installation described here rely on `XAMPP <https://www.apachefriends.org/>`_; other installation methods exist but are not listed here."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installationen som beskrivs här bygger på `XAMPP <https://www.apachefriends.org/>`_. Det finns andra installationsmetoder som inte tas upp här."
+    ]
+  }
+]
