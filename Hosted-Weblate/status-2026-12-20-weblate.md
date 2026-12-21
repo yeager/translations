@@ -1245,3 +1245,7 @@ Release V1.63.24 (2026-11-17). 96/568 → 568/568, 472 new. Joomla INI, placehol
 ## WebODM
 
 Release v4.1.1 (2026-12-02). WebODM 82/503 → 503/503, 406 new and 15 fuzzy corrected. React UI 33/901 → 901/901, 828 new and 40 fuzzy corrected. Glossary 8/9 → 9/9. PO compiled with msgfmt; lint, spelling, svlang, TBX and placeholder checks run. API values verified with ellipsis normalization. Upstream PO headers retain default version warnings.
+
+## GOnnect
+
+Release v2.5.1 (2026-12-03). 214/1 321 → 1 321/1 321, 1 107 strings completed. Qt TS compiled with lrelease6; 16 source entries excluded by compiler. Lint 0 errors, 38 warnings; spelling, svlang, TBX and placeholder checks run. API values verified.
