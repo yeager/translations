@@ -682,3 +682,7 @@ frequently-asked-questions: 56 ändringar verifierade. Lint, stavning och TBX ko
 ## getgnulinux
 
 gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade.
+
+## scsd-gui
+
+82 ändringar verifierade på servern. Lint, stavning, TBX och radbrytningar kontrollerade. Senaste release v0.0.18 (2026-10-06).
