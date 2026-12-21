@@ -102586,5 +102586,341 @@
       "other": "Direkt tilldelning förlitar sig nu på den nya :meth:`~django.db.models.fields.related.RelatedManager.set`-metoden på relaterade chefer som standard endast behandlar ändringar mellan den befintliga relaterade uppsättningen och den som nyligen tilldelats. Det tidigare beteendet kan återställas genom att ersätta direkt tilldelning med ett anrop till ``set()`` med nyckelordsargumentet ``clear=True``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9e76961dbc1a03a75076a4581a8e1044",
+    "translation_id": "o:django:p:django-docs:r:releases:s:9e76961dbc1a03a75076a4581a8e1044:l:sv",
+    "source": {
+      "other": "When using the :class:`filesystem.Loader <django.template.loaders.filesystem.Loader>` or :class:`app_directories.Loader <django.template.loaders.app_directories.Loader>` template loaders, earlier versions of Django raised a :exc:`~django.template.TemplateDoesNotExist` error if a template source existed but was unreadable. This could happen under many circumstances, such as if Django didn't have permissions to open the file, or if the template source was a directory. Now, Django only silences the exception if the template source does not exist. All other situations result in the original ``IOError`` being raised."
+    },
+    "target": {
+      "other": "När malladdarna :class:`filesystem.Loader <django.template.loaders.filesystem.Loader>` eller :class:`app_directories.Loader <django.template.loaders.app_directories.Loader>` användes kastade äldre Django-versioner undantaget :exc:`~django.template.TemplateDoesNotExist` om en mallkälla fanns men inte gick att läsa. Det kunde till exempel hända om Django saknade behörighet att öppna filen eller om mallkällan var en katalog. Numera döljer Django bara undantaget om mallkällan inte finns. I alla andra fall kastas det ursprungliga ``IOError``-undantaget."
+    },
+    "previous_target": {
+      "other": "Vid användning av :class:`filesystem.Loader <django.template.loaders.filesystem.Loader>` eller :class:`app_directories.Loader <django.template.loaders.app_directories.Loader>` gav tidigare versioner av Django felmeddelandet :exc:`~django.template.TemplateDoesNotExist` om en mallkälla fanns men var oläslig. Detta kunde hända under många omständigheter, till exempel om Django inte hade behörighet att öppna filen, eller om mallkällan var en katalog. Nu tystnar Django bara undantaget om mallkällan inte finns. Alla andra situationer resulterar i att det ursprungliga ``IOError`` tas upp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:599ab26500e67e0ff07e0ddff126e176",
+    "translation_id": "o:django:p:django-docs:r:releases:s:599ab26500e67e0ff07e0ddff126e176:l:sv",
+    "source": {
+      "other": "HTTP redirects no longer forced to absolute URIs"
+    },
+    "target": {
+      "other": "HTTP-omdirigeringar tvingas inte längre använda absoluta URI:er"
+    },
+    "previous_target": {
+      "other": "HTTP-omdirigeringar tvingas inte längre till absoluta URI:er"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1bea91aa1bf8a558df8cd9b0e11b8a3f",
+    "translation_id": "o:django:p:django-docs:r:releases:s:1bea91aa1bf8a558df8cd9b0e11b8a3f:l:sv",
+    "source": {
+      "other": "Relative redirects are no longer converted to absolute URIs. :rfc:`2616` required the ``Location`` header in redirect responses to be an absolute URI, but it has been superseded by :rfc:`7231` which allows relative URIs in ``Location``, recognizing the actual practice of user agents, almost all of which support them."
+    },
+    "target": {
+      "other": "Relativa omdirigeringar konverteras inte längre till absoluta URI:er. :rfc:`2616` krävde att ``Location``-rubriken i omdirigeringssvar innehöll en absolut URI. Den standarden har ersatts av :rfc:`7231`, som tillåter relativa URI:er i ``Location`` och därmed speglar hur användaragenter faktiskt fungerar. Nästan alla stöder relativa URI:er."
+    },
+    "previous_target": {
+      "other": "Relativa omdirigeringar konverteras inte längre till absoluta URI:er. :rfc:`2616` krävde att rubriken ``Location`` i omdirigeringssvar skulle vara en absolut URI, men den har ersatts av :rfc:`7231` som tillåter relativa URI:er i ``Location``, vilket är ett erkännande av den faktiska praxisen hos användaragenter, som nästan alla stöder dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4106d45ddcbd349e6776289fc3745fa9",
+    "translation_id": "o:django:p:django-docs:r:releases:s:4106d45ddcbd349e6776289fc3745fa9:l:sv",
+    "source": {
+      "other": "Consequently, the expected URLs passed to ``assertRedirects`` should generally no longer include the scheme and domain part of the URLs. For example, ``self.assertRedirects(response, 'http://testserver/some-url/')`` should be replaced by ``self.assertRedirects(response, '/some-url/')`` (unless the redirection specifically contained an absolute URL)."
+    },
+    "target": {
+      "other": "De förväntade webbadresserna som skickas till ``assertRedirects`` behöver därför i allmänhet inte längre innehålla URL-schemat och domändelen. Exempelvis bör ``self.assertRedirects(response, 'http://testserver/some-url/')`` ersättas med ``self.assertRedirects(response, '/some-url/')`` (såvida omdirigeringen inte uttryckligen innehöll en absolut URL)."
+    },
+    "previous_target": {
+      "other": "Följaktligen bör de förväntade webbadresserna som skickas till ``assertRedirects`` i allmänhet inte längre innehålla schema- och domändelen av webbadresserna. Till exempel bör ``self.assertRedirects(response, 'http://testserver/some-url/')`` ersättas med ``self.assertRedirects(response, '/some-url/')`` (såvida inte omdirigeringen specifikt innehöll en absolut URL)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8615feb3b8734fed6055f652d8a2c12",
+    "translation_id": "o:django:p:django-docs:r:releases:s:b8615feb3b8734fed6055f652d8a2c12:l:sv",
+    "source": {
+      "other": "In the rare case that you need the old behavior (discovered with an ancient version of Apache with ``mod_scgi`` that interprets a relative redirect as an \"internal redirect\"), you can restore it by writing a custom middleware::"
+    },
+    "target": {
+      "other": "Om du i det sällsynta fall som en gammal Apache-version med ``mod_scgi`` kräver det tidigare beteendet (den versionen tolkar en relativ omdirigering som en ”intern omdirigering”) kan du återställa det genom att skriva ett eget mellanlager::"
+    },
+    "previous_target": {
+      "other": "I det sällsynta fallet att du behöver det gamla beteendet (upptäckt med en gammal version av Apache med ``mod_scgi`` som tolkar en relativ omdirigering som en \"intern omdirigering\") kan du återställa det genom att skriva en anpassad middleware::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9fd639d9650bcebe22dfbcbbca67783c",
+    "translation_id": "o:django:p:django-docs:r:releases:s:9fd639d9650bcebe22dfbcbbca67783c:l:sv",
+    "source": {
+      "other": "Dropped support for PostgreSQL 9.0"
+    },
+    "target": {
+      "other": "Stöd för PostgreSQL 9.0 har tagits bort"
+    },
+    "previous_target": {
+      "other": "Slopat stöd för PostgreSQL 9.0"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ee3f9805dcd285050ebbf5e6da73ce73",
+    "translation_id": "o:django:p:django-docs:r:releases:s:ee3f9805dcd285050ebbf5e6da73ce73:l:sv",
+    "source": {
+      "other": "Upstream support for PostgreSQL 9.0 ended in September 2015. As a consequence, Django 1.9 sets 9.1 as the minimum PostgreSQL version it officially supports."
+    },
+    "target": {
+      "other": "Stödet för PostgreSQL 9.0 från PostgreSQL-projektet upphörde i september 2015. Därför anger Django 1.9 version 9.1 som lägsta version som officiellt stöds."
+    },
+    "previous_target": {
+      "other": "Uppströmsstöd för PostgreSQL 9.0 slutade i september 2015. Som en följd av detta ställer Django 1.9 9.1 som den minsta PostgreSQL-versionen som den officiellt stöder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d853331b28e4b27b76fefd875350b4a3",
+    "translation_id": "o:django:p:django-docs:r:releases:s:d853331b28e4b27b76fefd875350b4a3:l:sv",
+    "source": {
+      "other": "Dropped support for Oracle 11.1"
+    },
+    "target": {
+      "other": "Stöd för Oracle 11.1 har tagits bort"
+    },
+    "previous_target": {
+      "other": "Upphört stöd för Oracle 11.1"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2e4f1db69a4d67905d2ce97f0c1fa98",
+    "translation_id": "o:django:p:django-docs:r:releases:s:d2e4f1db69a4d67905d2ce97f0c1fa98:l:sv",
+    "source": {
+      "other": "Upstream support for Oracle 11.1 ended in August 2015. As a consequence, Django 1.9 sets 11.2 as the minimum Oracle version it officially supports."
+    },
+    "target": {
+      "other": "Stödet för Oracle 11.1 upphörde i augusti 2015. Därför anger Django 1.9 version 11.2 som lägsta version som officiellt stöds."
+    },
+    "previous_target": {
+      "other": "Uppströmsstödet för Oracle 11.1 upphörde i augusti 2015. Som en följd av detta anger Django 1.9 11.2 som den lägsta Oracle-versionen som den officiellt stöder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:de52028ffc08f8d9ea6154c9afff4f68",
+    "translation_id": "o:django:p:django-docs:r:releases:s:de52028ffc08f8d9ea6154c9afff4f68:l:sv",
+    "source": {
+      "other": "Bulk behavior of ``add()`` method of related managers"
+    },
+    "target": {
+      "other": "Masshantering i metoden ``add()`` för relaterade objekthanterare"
+    },
+    "previous_target": {
+      "other": "Bulkbeteende för ``add()``-metoden för relaterade chefer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:59a1ec6dd5b7661d6c2b873c43ae43c9",
+    "translation_id": "o:django:p:django-docs:r:releases:s:59a1ec6dd5b7661d6c2b873c43ae43c9:l:sv",
+    "source": {
+      "other": "To improve performance, the ``add()`` methods of the related managers created by ``ForeignKey`` and ``GenericForeignKey`` changed from a series of ``Model.save()`` calls to a single ``QuerySet.update()`` call. The change means that ``pre_save`` and ``post_save`` signals aren't sent anymore. You can use the ``bulk=False`` keyword argument to revert to the previous behavior."
+    },
+    "target": {
+      "other": "För att förbättra prestandan har metoderna ``add()`` i objekthanterarna som skapas av ``ForeignKey`` och ``GenericForeignKey`` ändrats. I stället för en serie anrop till ``Model.save()`` gör de nu ett enda anrop till ``QuerySet.update()``. Därför skickas signalerna ``pre_save`` och ``post_save`` inte längre. Du kan återgå till det tidigare beteendet genom att använda nyckelordsargumentet ``bulk=False``."
+    },
+    "previous_target": {
+      "other": "För att förbättra prestanda ändrades ``add()``-metoderna för de relaterade hanterarna som skapats av ``ForeignKey`` och ``GenericForeignKey`` från en serie ``Model.save()``-anrop till ett enda ``QuerySet.update()``-anrop. Ändringen innebär att signalerna ``pre_save`` och ``post_save`` inte längre skickas. Du kan använda nyckelordsargumentet ``bulk=False`` för att återgå till det tidigare beteendet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:70030c93afd72b7852db0a0942f545bd",
+    "translation_id": "o:django:p:django-docs:r:releases:s:70030c93afd72b7852db0a0942f545bd:l:sv",
+    "source": {
+      "other": "Template ``LoaderOrigin`` and ``StringOrigin`` are removed"
+    },
+    "target": {
+      "other": "Mallklasserna ``LoaderOrigin`` och ``StringOrigin`` har tagits bort"
+    },
+    "previous_target": {
+      "other": "Mallarna ``LoaderOrigin`` och ``StringOrigin`` har tagits bort"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8ecb4bf715143e604fb2cf6c113afb96",
+    "translation_id": "o:django:p:django-docs:r:releases:s:8ecb4bf715143e604fb2cf6c113afb96:l:sv",
+    "source": {
+      "other": "In previous versions of Django, when a template engine was initialized with debug as ``True``, an instance of ``django.template.loader.LoaderOrigin`` or ``django.template.base.StringOrigin`` was set as the origin attribute on the template object. These classes have been combined into :class:`~django.template.base.Origin` and is now always set regardless of the engine debug setting. For a minimal level of backwards compatibility, the old class names will be kept as aliases to the new ``Origin`` class until Django 2.0."
+    },
+    "target": {
+      "other": "I tidigare Django-versioner angavs en instans av ``django.template.loader.LoaderOrigin`` eller ``django.template.base.StringOrigin`` som attributet ``origin`` för mallobjektet när en mallmotor initierades med ``debug`` satt till ``True``. Klasserna har slagits ihop till :class:`~django.template.base.Origin`. Attributet anges nu alltid, oavsett mallmotorns felsökningsinställning. För att bevara en viss bakåtkompatibilitet finns de gamla klassnamnen kvar som alias till den nya ``Origin``-klassen fram till Django 2.0."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner av Django, när en mallmotor initialiserades med debug som ``True``, ställdes en instans av ``django.template.loader.LoaderOrigin`` eller ``django.template.base.StringOrigin`` in som ursprungsattribut på mallobjektet. Dessa klasser har kombinerats till :class:`~django.template.base.Origin` och är nu alltid inställda oavsett inställningen för felsökning av motorn. För en minimal nivå av bakåtkompatibilitet kommer de gamla klassnamnen att behållas som alias till den nya klassen ``Origin`` fram till Django 2.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b04a2473ea5a55231b271b7ae6a83fd8",
+    "translation_id": "o:django:p:django-docs:r:releases:s:b04a2473ea5a55231b271b7ae6a83fd8:l:sv",
+    "source": {
+      "other": "Changes to the default logging configuration"
+    },
+    "target": {
+      "other": "Ändringar i standardkonfigurationen för loggning"
+    },
+    "previous_target": {
+      "other": "Ändringar av standardkonfigurationen för loggning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8520089760a22803dc2448550a1f4a9a",
+    "translation_id": "o:django:p:django-docs:r:releases:s:8520089760a22803dc2448550a1f4a9a:l:sv",
+    "source": {
+      "other": "To make it easier to write custom logging configurations, Django's default logging configuration no longer defines ``django.request`` and ``django.security`` loggers. Instead, it defines a single ``django`` logger, filtered at the ``INFO`` level, with two handlers:"
+    },
+    "target": {
+      "other": "För att göra det enklare att skriva egna loggningskonfigurationer definierar Djangos standardkonfiguration inte längre loggarna ``django.request`` och ``django.security``. I stället definieras en enda ``django``-loggare med filtret ``INFO`` och två hanterare:"
+    },
+    "previous_target": {
+      "other": "För att göra det enklare att skriva anpassade loggningskonfigurationer definierar Djangos standardloggningskonfiguration inte längre ``django.request`` och ``django.security`` loggers. Istället definieras en enda ``django``-logger, filtrerad på ``INFO``-nivå, med två hanterare:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4ed23f895b04e2833e8402f4e2e5b4e9",
+    "translation_id": "o:django:p:django-docs:r:releases:s:4ed23f895b04e2833e8402f4e2e5b4e9:l:sv",
+    "source": {
+      "other": "``console``: filtered at the ``INFO`` level and only active if ``DEBUG=True``."
+    },
+    "target": {
+      "other": "``console``: filtreras på nivån ``INFO`` och är endast aktiv om ``DEBUG=True``."
+    },
+    "previous_target": {
+      "other": "``console``: filtreras på ``INFO``-nivå och är endast aktiv om ``DEBUG=True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6958eb21c70ac7d7daaae1fe5f9d1dfc",
+    "translation_id": "o:django:p:django-docs:r:releases:s:6958eb21c70ac7d7daaae1fe5f9d1dfc:l:sv",
+    "source": {
+      "other": "``mail_admins``: filtered at the ``ERROR`` level and only active if ``DEBUG=False``."
+    },
+    "target": {
+      "other": "``mail_admins``: filtreras på nivån ``ERROR`` och är endast aktiv om ``DEBUG=False``."
+    },
+    "previous_target": {
+      "other": "``mail_admins``: filtreras på ``ERROR``-nivå och är endast aktiv om ``DEBUG=False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bcb894bdc10a0afd45485cb29fdcf243",
+    "translation_id": "o:django:p:django-docs:r:releases:s:bcb894bdc10a0afd45485cb29fdcf243:l:sv",
+    "source": {
+      "other": "If you aren't overriding Django's default logging, you should see minimal changes in behavior, but you might see some new logging to the ``runserver`` console, for example."
+    },
+    "target": {
+      "other": "Om du inte har åsidosatt Djangos standardloggning bör beteendet bara ändras lite. Du kan dock få fler loggmeddelanden i konsolen för ``runserver``."
+    },
+    "previous_target": {
+      "other": "Om du inte åsidosätter Djangos standardloggning bör du se minimala förändringar i beteendet, men du kanske ser en del ny loggning till konsolen ``runserver``, till exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ead751907ddfe93720e23e9da3bc8479",
+    "translation_id": "o:django:p:django-docs:r:releases:s:ead751907ddfe93720e23e9da3bc8479:l:sv",
+    "source": {
+      "other": "If you are overriding Django's default logging, you should check to see how your configuration merges with the new defaults."
+    },
+    "target": {
+      "other": "Om du har åsidosatt Djangos standardloggning bör du kontrollera hur din konfiguration kombineras med de nya standardinställningarna."
+    },
+    "previous_target": {
+      "other": "Om du åsidosätter Djangos standardloggning bör du kontrollera hur din konfiguration smälter samman med de nya standardinställningarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:889a8507a950198ba90d6eeba7ca1c79",
+    "translation_id": "o:django:p:django-docs:r:releases:s:889a8507a950198ba90d6eeba7ca1c79:l:sv",
+    "source": {
+      "other": "``HttpRequest`` details in error reporting"
+    },
+    "target": {
+      "other": "Detaljer om ``HttpRequest`` i felrapporter"
+    },
+    "previous_target": {
+      "other": "``HttpRequest`` detaljer i felrapportering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0e491401fe081ad98b376ed9cccf99f4",
+    "translation_id": "o:django:p:django-docs:r:releases:s:0e491401fe081ad98b376ed9cccf99f4:l:sv",
+    "source": {
+      "other": "It was redundant to display the full details of the :class:`~django.http.HttpRequest` each time it appeared as a stack frame variable in the HTML version of the debug page and error email. Thus, the HTTP request will now display the same standard representation as other variables (``repr(request)``). As a result, the ``ExceptionReporterFilter.get_request_repr()`` method and the undocumented ``django.http.build_request_repr()`` function were removed."
+    },
+    "target": {
+      "other": "Det var överflödigt att visa alla detaljer om :class:`~django.http.HttpRequest` varje gång objektet förekom som en variabel i en stackram på felsökningssidan i HTML-format eller i ett felmeddelande via e-post. HTTP-begäran visas nu med samma standardrepresentation som andra variabler (``repr(request)``). Därför har metoden ``ExceptionReporterFilter.get_request_repr()`` och den odokumenterade funktionen ``django.http.build_request_repr()`` tagits bort."
+    },
+    "previous_target": {
+      "other": "Det var överflödigt att visa alla detaljer om :class:`~django.http.HttpRequest` varje gång den dök upp som en stack frame-variabel i HTML-versionen av felsökningssidan och felmeddelandet. Således kommer HTTP-begäran nu att visa samma standardrepresentation som andra variabler (``repr(request)``). Som ett resultat av detta togs metoden ``ExceptionReporterFilter.get_request_repr()`` och den odokumenterade funktionen ``django.http.build_request_repr()`` bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:783cd414305643463e0b59228e4cb867",
+    "translation_id": "o:django:p:django-docs:r:releases:s:783cd414305643463e0b59228e4cb867:l:sv",
+    "source": {
+      "other": "Removal of time zone aware global adapters and converters for datetimes"
+    },
+    "target": {
+      "other": "Borttagning av globala adaptrar och konverterare för datum- och tidsvärden med tidszon"
+    },
+    "previous_target": {
+      "other": "Borttagning av tidszonmedvetna globala adaptrar och omvandlare för datatider"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b318af908439ecf3ba4cb775f345b67b",
+    "translation_id": "o:django:p:django-docs:r:releases:s:b318af908439ecf3ba4cb775f345b67b:l:sv",
+    "source": {
+      "other": "Django no longer registers global adapters and converters for managing time zone information on :class:`~datetime.datetime` values sent to the database as query parameters or read from the database in query results. This change affects projects that meet all the following conditions:"
+    },
+    "target": {
+      "other": "Django registrerar inte längre globala adaptrar och konverterare för tidszonsinformation för :class:`~datetime.datetime`-värden som skickas till databasen som frågeparametrar eller hämtas från databasen i frågeresultat. Ändringen påverkar projekt som uppfyller samtliga följande villkor:"
+    },
+    "previous_target": {
+      "other": "Django registrerar inte längre globala adaptrar och omvandlare för att hantera tidszonsinformation på :class:`~datetime.datetime`-värden som skickas till databasen som frågeparametrar eller läses från databasen i frågeresultat. Denna ändring påverkar projekt som uppfyller alla följande villkor:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:22e5ffecfaf9cb610c3d713b11d1a156",
+    "translation_id": "o:django:p:django-docs:r:releases:s:22e5ffecfaf9cb610c3d713b11d1a156:l:sv",
+    "source": {
+      "other": "The :setting:`USE_TZ` setting is ``True``."
+    },
+    "target": {
+      "other": "Inställningen :setting:`USE_TZ` är ``True``."
+    },
+    "previous_target": {
+      "other": "Inställningen :setting:`USE_TZ` är ``True``."
+    },
+    "readback_verified": true
   }
 ]
