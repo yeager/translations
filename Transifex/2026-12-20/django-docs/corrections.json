@@ -90491,5 +90491,135 @@
       "other": "I Django 1.3 har ``FormSet`` skapande beteende ändrats något. Historiskt sett gjorde klassen ingen skillnad mellan att inte få data och att få en tom ordbok. Detta var inkonsekvent med beteendet i andra delar av ramverket. Från och med 1.3 om du skickar in en tom ordbok kommer ``FormSet`` att skapa ett ``ValidationError``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f9d213da8969eee1d9ed18720027987a",
+    "source": {
+      "other": "Callables in templates"
+    },
+    "target": {
+      "other": "Anropbara objekt i mallar"
+    },
+    "previous_target": {
+      "other": "Callables i mallar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c7167b456a75468a0cd03a72d713c5a9",
+    "source": {
+      "other": "Previously, a callable in a template would only be called automatically as part of the variable resolution process if it was retrieved via attribute lookup. This was an inconsistency that could result in confusing and unhelpful behavior:"
+    },
+    "target": {
+      "other": "Tidigare anropades ett anropbart objekt i en mall automatiskt vid variabelupplösningen endast om det hämtades genom attributuppslagning. Denna inkonsekvens kunde ge förvirrande och olämpligt beteende:"
+    },
+    "previous_target": {
+      "other": "Tidigare anropades en callable i en mall automatiskt som en del av variabelupplösningsprocessen endast om den hämtades via attributuppslagning. Detta var en inkonsekvens som kunde leda till ett förvirrande och ohjälpsamt beteende:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:47dce4508c4a9df077d56185715f0dc0",
+    "source": {
+      "other": "This has been resolved in Django 1.3 - the result in both cases will be ``u'Joe Bloggs'``. Although the previous behavior was not useful for a template language designed for web designers, and was never deliberately supported, it is possible that some templates may be broken by this change."
+    },
+    "target": {
+      "other": "Detta har rättats i Django 1.3. Resultatet blir ``u'Joe Bloggs'`` i båda fallen. Det tidigare beteendet var inte användbart för ett mallspråk avsett för webbdesigners och hade aldrig avsiktligt stöd. Ändringen kan dock göra att vissa mallar slutar fungera."
+    },
+    "previous_target": {
+      "other": "Detta har lösts i Django 1.3 - resultatet i båda fallen kommer att vara ``u'Joe Bloggs``. Även om det tidigare beteendet inte var användbart för ett mallspråk som är utformat för webbdesigners, och aldrig avsiktligt stöddes, är det möjligt att vissa mallar kan brytas av denna ändring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2616d2b4dbd7057b051607e72f756e86",
+    "source": {
+      "other": "Work has been done to simplify, rationalize and properly document the algorithm used by Django at runtime to build translations from the different translations found on disk, namely:"
+    },
+    "target": {
+      "other": "Arbetet har syftat till att förenkla och dokumentera algoritmen som Django använder vid körning för att bygga upp översättningar från dem som finns på disken, närmare bestämt följande:"
+    },
+    "previous_target": {
+      "other": "Arbete har gjorts för att förenkla, rationalisera och korrekt dokumentera den algoritm som används av Django vid körning för att bygga översättningar från de olika översättningar som finns på disken, nämligen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:48cc064f4772dfb4cfb8a26bd918a60a",
+    "source": {
+      "other": "For translatable literals found in Python code and templates (``'django'`` gettext domain):"
+    },
+    "target": {
+      "other": "För översättningsbara literaler i Python-kod och mallar (gettext-domänen ``'django'``):"
+    },
+    "previous_target": {
+      "other": "För översättningsbara bokstäver som finns i Python-kod och mallar (``'django`` gettext-domän):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4b51771f12c2afbe32d9f814ecc98338",
+    "source": {
+      "other": "Now it is possible to override the translations shipped with applications by using the :setting:`LOCALE_PATHS` setting whose translations have now higher precedence than the translations of :setting:`INSTALLED_APPS` applications. The relative priority among the values listed in this setting has also been modified so the paths listed first have higher precedence than the ones listed later."
+    },
+    "target": {
+      "other": "Du kan nu åsidosätta de översättningar som följer med appar med inställningen :setting:`LOCALE_PATHS`. Dess översättningar har nu högre prioritet än översättningarna i apparna i :setting:`INSTALLED_APPS`. Den inbördes prioriteten har också ändrats så att sökvägar som anges först har högre prioritet än de som anges senare."
+    },
+    "previous_target": {
+      "other": "Nu är det möjligt att åsidosätta de översättningar som levereras med program genom att använda inställningen :setting:`LOCALE_PATHS` vars översättningar nu har högre prioritet än översättningarna i :setting:`INSTALLED_APPS`-program. Den relativa prioriteten mellan de värden som anges i denna inställning har också ändrats så att de sökvägar som anges först har högre prioritet än de som anges senare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:85a625aa61c636575ed3daa16b333e38",
+    "source": {
+      "other": "The ``locale`` subdirectory of the directory containing the settings, that usually coincides with and is known as the *project directory* is being deprecated in this release as a source of translations. (the precedence of these translations is intermediate between applications and :setting:`LOCALE_PATHS` translations). See the `corresponding deprecated features section`_ of this document."
+    },
+    "target": {
+      "other": "Underkatalogen ``locale`` i katalogen med inställningarna, vanligtvis kallad *projektkatalogen*, fasas i denna version ut som översättningskälla. Prioriteten för dessa översättningar ligger mellan apparnas översättningar och dem i :setting:`LOCALE_PATHS`. Se avsnittet `corresponding deprecated features section`_ i detta dokument."
+    },
+    "previous_target": {
+      "other": "Underkatalogen ``locale`` i katalogen som innehåller inställningarna, som vanligtvis sammanfaller med och är känd som *projektkatalogen*, kommer i den här utgåvan inte längre att användas som källa för översättningar. (Prioriteten för dessa översättningar ligger mellan översättningar av program och :setting:`LOCALE_PATHS`). Se avsnittet `motsvarande borttagna funktioner`_ i detta dokument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:189bce6664a9917dcbd7b01b16b7f9db",
+    "source": {
+      "other": "For translatable literals found in JavaScript code (``'djangojs'`` gettext domain):"
+    },
+    "target": {
+      "other": "För översättningsbara literaler i JavaScript-kod (gettext-domänen ``'djangojs'``):"
+    },
+    "previous_target": {
+      "other": "För översättningsbara bokstäver som finns i JavaScript-kod (``'djangojs`` gettext-domän):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e57dc9509bece3a56bc2f93b294726ab",
+    "source": {
+      "other": "When using managed transactions -- that is, anything but the default autocommit mode -- it is important when a transaction is marked as \"dirty\". Dirty transactions are committed by the ``commit_on_success`` decorator or the ``django.middleware.transaction.TransactionMiddleware``, and ``commit_manually`` forces them to be closed explicitly; clean transactions \"get a pass\", which means they are usually rolled back at the end of a request when the connection is closed."
+    },
+    "target": {
+      "other": "När du använder hanterade transaktioner, alltså allt utom standardläget för automatisk bekräftelse, är det viktigt när en transaktion markeras som ”dirty”. Transaktioner som markerats så bekräftas av dekoratorn ``commit_on_success`` eller ``django.middleware.transaction.TransactionMiddleware``, och ``commit_manually`` kräver att de avslutas uttryckligen. Rena transaktioner lämnas vanligtvis att rullas tillbaka när begäran är klar och anslutningen stängs."
+    },
+    "previous_target": {
+      "other": "När du använder hanterade transaktioner - det vill säga allt annat än standardautocommit-läget - är det viktigt när en transaktion markeras som \"dirty\". Dirty-transaktioner bekräftas av dekoratorn ``commit_on_success`` eller ``django.middleware.transaction.TransactionMiddleware``, och ``commit_manually`` tvingar dem att stängas uttryckligen; rena transaktioner \"får ett pass\", vilket innebär att de vanligtvis rullas tillbaka i slutet av en begäran när anslutningen stängs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7399c84ef7c2cb7addc556fd36f8815b",
+    "source": {
+      "other": "Until Django 1.3, transactions were only marked dirty when Django was aware of a modifying operation performed in them; that is, either some model was saved, some bulk update or delete was performed, or the user explicitly called ``transaction.set_dirty()``. In Django 1.3, a transaction is marked dirty when *any* database operation is performed."
+    },
+    "target": {
+      "other": "Fram till Django 1.3 markerades transaktioner som ”dirty” endast när Django kände till en ändrande operation i dem. En modell hade då sparats, en massuppdatering eller radering hade utförts eller användaren hade uttryckligen anropat ``transaction.set_dirty()``. I Django 1.3 markeras en transaktion som ”dirty” när *någon* databasoperation utförs."
+    },
+    "previous_target": {
+      "other": "Fram till Django 1.3 markerades transaktioner endast som smutsiga när Django var medveten om en modifierande operation som utfördes i dem; det vill säga antingen sparades någon modell, någon bulkuppdatering eller radering utfördes, eller så kallade användaren uttryckligen ``transaction.set_dirty()``. I Django 1.3 markeras en transaktion som dirty när *någon* databasoperation utförs."
+    },
+    "readback_verified": true
   }
 ]
