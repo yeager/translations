@@ -1,0 +1,236 @@
+[
+  {
+    "id": 167356861,
+    "context": "167356861",
+    "source": [
+      "The Connection Setup window shows a list of available Servers together with their \"distance\" (in terms of ping time), the number of occupants and the maximum number supported, the Server's given location and the Server's Version.  Permanent Servers (those that have been listed for longer than 24 hours) are shown in bold."
+    ],
+    "old": [
+      "Fönstret Anslutningsinställningar visar en lista över tillgängliga servrar tillsammans med deras \"avstånd\" (i termer av pingtid), antalet passagerare och det maximala antalet som stöds, och serverns givna plats. Permanenta servrar (de som har varit listade i mer än 24 timmar) visas i fet stil."
+    ],
+    "new": [
+      "Fönstret för anslutningsinställningar visar en lista över tillgängliga servrar tillsammans med deras ”avstånd” (i svarstid), antal deltagare och högsta antal deltagare, angiven plats och serverversion. Permanenta servrar, som varit listade i mer än 24 timmar, visas med fetstil."
+    ]
+  },
+  {
+    "id": 182597338,
+    "context": "182597338",
+    "source": [
+      "* No user sorting<br/>\nThis does not take any user details into account when sorting.  It sorts by the order channels join the current server as described further up, with new channels being added to the right-hand end.\n* Sort by Name<br/>\nSorts by the name someone has chosen in their profile.\n* Sort by Instrument / City<br/>\nSorts by the instrument or city someone has in their profile, along with their name.\n* Sort by Group<br/>\nWhere the fader group feature is in use, this sorts in ascending group number from left to right (and within that, by name), with any ungrouped channels off to the right.\n* Sort by Channel<br/>\nWhere Jamulus channel controls (fader, mute, solo, etc) are being controlled by MIDI (see [MIDI control](#midi-control)), this sorts by the channel number to help ensure a stable sort order that aligns with MIDI hardware controls.\nNote that in Jamulus clients before version 3.12.0, channel numbers are assigned directly by the server. Clients from 3.12.0 onwards manage their own channel number assignments and always assign channel 0 to the local user (provided the server version is at least 3.5.5).\n"
+    ],
+    "old": [
+      "* Ingen användarsortering<br/>\nTar inte hänsyn till några användardetaljer vid sortering.  Sorterar efter den ordning kanaler ansluter till den aktuella servern som beskrivits ovan, där nya kanaler läggs till längst till höger.\n* Sortera efter namn<br/>\nSorterar efter det namn som någon har valt i sin profil.\n* Sortera efter instrument / stad<br/>\nSorterar efter instrument eller stad som någon har i sin profil, tillsammans med deras namn.\n* Sortera efter grupp<br/>\nNär fadergruppsfunktionen används sorteras i stigande gruppnummer från vänster till höger (och inom det efter namn), med eventuella ogrupperade kanaler längst till höger.\n* Sortera efter kanal<br/>\nNär Jamulus-kanalreglage (fader, mute, solo, etc.) styrs via MIDI (se Using –ctrlmidich for MIDI controllers), sorteras efter kanalnummer för att säkerställa en stabil sorteringsordning som överensstämmer med MIDI-hårdvaruregler.\nObservera att i Jamulus-klienter före version 3.12.0 tilldelas kanalnummer direkt av servern. Klienter från version 3.12.0 och senare hanterar sina egna kanalnummer och tilldelar alltid kanal 0 till den lokala användaren (förutsatt att serverversionen är minst.\n"
+    ],
+    "new": [
+      "* Ingen användarsortering<br/>\nSorteringen tar inte hänsyn till användaruppgifter. Kanalerna sorteras i den ordning de ansluter till den aktuella servern, som beskrivs längre upp. Nya kanaler läggs till längst till höger.\n* Sortera efter namn<br/>\nSorterar efter namnet som användaren valt i sin profil.\n* Sortera efter instrument/stad<br/>\nSorterar efter instrument eller stad i profilen, tillsammans med namnet.\n* Sortera efter grupp<br/>\nNär grupperade volymreglage används sorteras de i stigande gruppnummer från vänster till höger och därefter efter namn inom gruppen. Kanaler utan grupp placeras till höger.\n* Sortera efter kanal<br/>\nNär MIDI styr Jamulus kanalreglage (volym, tystning, solo med mera), se [MIDI-styrning](#midi-control), sorteras de efter kanalnummer för att ge en stabil ordning som motsvarar MIDI-reglagen.\nI klienter före version 3.12.0 tilldelas kanalnumren direkt av servern. Från version 3.12.0 hanterar klienterna själva kanalnumren och tilldelar alltid kanal 0 till den lokala användaren, förutsatt att servern har minst version 3.5.5.\n"
+    ]
+  },
+  {
+    "id": 182597339,
+    "context": "182597339",
+    "source": [
+      "MIDI Control"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "MIDI-styrning"
+    ]
+  },
+  {
+    "id": 182597340,
+    "context": "182597340",
+    "source": [
+      "<figure><img src=\"{% include img/en-screenshots/settings-midi.inc %}\" style=\"border: 5px solid grey;\" loading=\"lazy\" alt=\"Image of MIDI control window\"></figure>\n"
+    ],
+    "old": [
+      "<figure><img src=\"{% include img/sv-SE-screenshots/settings-profile.inc %}\" style=\"border: 5px solid grey;\" loading=\"lazy\" alt=\"Bild av ett profilfönster\"></figure>\n"
+    ],
+    "new": [
+      "<figure><img src=\"{% include img/en-screenshots/settings-midi.inc %}\" style=\"border: 5px solid grey;\" loading=\"lazy\" alt=\"Bild av fönstret för MIDI-styrning\"></figure>\n"
+    ]
+  },
+  {
+    "id": 182597341,
+    "context": "182597341",
+    "source": [
+      "The volume fader, pan control and mute and solo buttons in the Client's mixer window strips can be controlled using a connected MIDI controller. This feature is available from version 3.7.0 on macOS, Linux, and the JACK version of Jamulus for Windows. From Jamulus 3.12.0 onwards, it is also available for the non-JACK (ASIO) Windows version. To enable this feature and open a MIDI-in port, activate the \"MIDI-in\" checkbox."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Volymreglaget, panoreringsreglaget och knapparna för tystning och solo i klientens mixerkanaler kan styras med en ansluten MIDI-styrenhet. Funktionen finns från version 3.7.0 på macOS, Linux och i Windows-versionen med JACK. Från Jamulus 3.12.0 finns den även i Windows-versionen med ASIO utan JACK. Aktivera kryssrutan ”MIDI-in” för att slå på funktionen och öppna en MIDI-ingång."
+    ]
+  },
+  {
+    "id": 182597342,
+    "context": "182597342",
+    "source": [
+      "MIDI Device"
+    ],
+    "old": [
+      "Ljudenhet"
+    ],
+    "new": [
+      "MIDI-enhet"
+    ]
+  },
+  {
+    "id": 182597343,
+    "context": "182597343",
+    "source": [
+      "With MIDI-in enabled, Jamulus will detect the MIDI devices available for connection and list them in the 'MIDI Device' dropdown menu. Select the device you wish to connect to Jamulus. The non-JACK Windows version of Jamulus will automatically connect to all available MIDI devices if none have been selected previously or a saved device is not present. To connect to a single device, select it from the dropdown."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När MIDI-in är aktiverat hittar Jamulus tillgängliga MIDI-enheter och visar dem i listrutan ”MIDI Device”. Välj den enhet du vill ansluta till Jamulus. Windows-versionen utan JACK ansluter automatiskt till alla tillgängliga MIDI-enheter om ingen har valts tidigare eller om den sparade enheten saknas. Välj en enhet i listrutan för att ansluta enbart till den."
+    ]
+  },
+  {
+    "id": 182597344,
+    "context": "182597344",
+    "source": [
+      "MIDI parameters"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "MIDI-parametrar"
+    ]
+  },
+  {
+    "id": 182597345,
+    "context": "182597345",
+    "source": [
+      "There is one global MIDI channel parameter (0-16) and two parameters you can set for each item controlled: First MIDI CC and consecutive CC numbers (count). First set the channel you want Jamulus to listen on (0 for all channels). Then, for each item you want to control (volume fader, pan, solo, mute), set the first MIDI CC (CC number to start from) and number of consecutive CC numbers (count) you wish to assign to that particular item. You can either type in the MIDI CC values or use the \"Learn\" button: click on \"Learn\", actuate the fader/knob/button on your MIDI controller, and the MIDI CC number will be detected and saved."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns en global MIDI-kanalparameter (0–16) och två parametrar för varje sak som styrs: första MIDI CC och på varandra följande CC-nummer (antal). Ange först kanalen som Jamulus ska lyssna på (0 för alla kanaler). Ange sedan första MIDI CC-numret och antalet på varandra följande CC-nummer som ska tilldelas varje reglage (volym, panorering, solo, tystning). Du kan skriva in MIDI CC-värdena eller använda knappen ”Learn”. Klicka på ”Learn” och rör reglaget, ratten eller knappen på MIDI-styrenheten så identifieras och sparas MIDI CC-numret."
+    ]
+  },
+  {
+    "id": 182597346,
+    "context": "182597346",
+    "source": [
+      "As an example, a 'First MIDI CC' of 0 and a 'Count' of 8 for volume faders will mean that CC numbers 0 - 7 will control the volume faders for up to 8 mixer channels."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om ”First MIDI CC” är 0 och ”Count” är 8 för volymreglagen styr exempelvis CC-numren 0–7 volymreglagen för upp till 8 mixerkanaler."
+    ]
+  },
+  {
+    "id": 182597347,
+    "context": "182597347",
+    "source": [
+      "There is one exception that does not require establishing consecutive CC numbers which is the “Mute Myself” parameter - it only requires a single CC number as it is only applied to one’s own audio stream."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett undantag kräver inte på varandra följande CC-nummer. Parametern ”Mute Myself” behöver bara ett CC-nummer eftersom den enbart gäller ditt eget ljudflöde."
+    ]
+  },
+  {
+    "id": 182597348,
+    "context": "182597348",
+    "source": [
+      "Pick-up Mode"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Upphämtningsläge"
+    ]
+  },
+  {
+    "id": 182597349,
+    "context": "182597349",
+    "source": [
+      "When enabled, fader and pan controls will wait for your physical controller to match their value before moving. This prevents sudden jumps when they are out of sync."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När läget är aktiverat väntar volym- och panoreringsreglagen tills det fysiska reglaget motsvarar deras värde. Det förhindrar plötsliga hopp när de inte är i synk."
+    ]
+  },
+  {
+    "id": 182597350,
+    "context": "182597350",
+    "source": [
+      "*Note*: Jamulus does not provide feedback on the on/off state of buttons, meaning that your controller must keep track and toggle LEDs (if any) to 'on' or 'off' itself, that is, buttons on your MIDI controller need to be set to \"toggle\" mode. This means that when pressed to 'turn on' a control, it must send a MIDI CC number with a value >=64, and to 'turn off' the control it must send the same CC number with a value <64. You can read your controller's manual to find out how to set this.\n"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "*Obs*: Jamulus återkopplar inte om knapparnas av/på-läge. Styrenheten måste därför själv hålla reda på och växla eventuella lysdioder. Knapparna på MIDI-styrenheten måste alltså vara inställda på växlingsläge. När du trycker för att slå på en kontroll måste den skicka ett MIDI CC-nummer med värdet >=64 och för att slå av den samma CC-nummer med värdet <64. Läs styrenhetens handbok för att se hur du ställer in detta.\n"
+    ]
+  },
+  {
+    "id": 182597351,
+    "context": "182597351",
+    "source": [
+      "When MIDI is enabled, Jamulus will prepend a channel number to each Client name, which can be used to control the channel using MIDI CC numbers. In Jamulus version 3.12.0 onwards, when connected to a server of at least version 3.5.5, your own fader will always be given channel 0, and so will appear first when sorted by channel or when \"Own Fader First\" is enabled."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När MIDI är aktiverat lägger Jamulus ett kanalnummer framför varje klients namn. Det kan användas för att styra kanalen med MIDI CC-nummer. Från Jamulus 3.12.0 får ditt eget reglage alltid kanal 0 när du är ansluten till en server med minst version 3.5.5. Det visas då först vid kanalsortering eller när ”Own Fader First” är aktiverat."
+    ]
+  },
+  {
+    "id": 182597352,
+    "context": "182597352",
+    "source": [
+      "*Tip*: With default settings, when some users leave and others join, their left-right arrangement in the GUI may cease to follow a numerical order, making it more difficult to know who each physical fader/knob on your MIDI controller corresponds to. To keep the fader strips following a numerical order, go to \"View\" on the top menu bar and switch to \"Sort by Channel\" (or type `Ctrl+E`).\n"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "*Tips*: Med standardinställningarna kan ordningen från vänster till höger i gränssnittet sluta följa kanalnumren när användare lämnar och andra ansluter. Då blir det svårare att veta vem varje fysiskt reglage eller ratt på MIDI-styrenheten motsvarar. För att behålla nummerordningen väljer du ”View” i menyraden och växlar till ”Sort by Channel” (eller trycker på `Ctrl+E`).\n"
+    ]
+  },
+  {
+    "id": 229330942,
+    "context": "229330942",
+    "source": [
+      "Client command line options"
+    ],
+    "old": [
+      "Kommandoradsalternativ"
+    ],
+    "new": [
+      "Klientens kommandoradsalternativ"
+    ]
+  },
+  {
+    "id": 229330943,
+    "context": "229330943",
+    "source": [
+      "Server options are listed in [Running a Server](Running-a-Server#configuration-options)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Serveralternativen finns under [Köra en server](Running-a-Server#configuration-options)."
+    ]
+  }
+]

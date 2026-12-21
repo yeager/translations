@@ -1,0 +1,46 @@
+en
+wiki
+/wiki/DNS-SRV-Support
+Stöd för DNS SRV-poster
+{% include breadcrumb.html root="More" branch1="Server Administration" branch1-url="Running-a-Server" %}
+Bakgrund – ansluta till en server eller katalog
+Standardporten för UDP som en Jamulus-server eller katalog lyssnar på är **22124**. När en klient eller server får ett vanligt värdnamn eller en IP-adress att ansluta till, till exempel `198.51.100.46` eller `jamulus.example.com`, används normalt `22124` som målport.
+Eftersom en Jamulus-server bara tillhandahåller ett ”rum” och en Jamulus-katalog bara en ”lista” är det ofta användbart att köra flera server- eller kataloginstanser på samma värd med en gemensam IP-adress. För att göra det måste varje instans lyssna på en annan UDP-port. Ange portnumret på kommandoraden med `-p NNNNN` eller `--port NNNNN`.
+Om en sådan server är registrerad i en katalog, till exempel någon av Jamulus standardkataloger som **Any Genre 1**, upptäcker katalogen automatiskt vilken port som används vid registreringen och sparar den i listan som skickas till klienten. Användarens Jamulus-klient kan sedan ansluta till servern på vanligt sätt från listan i anslutningsdialogen.
+En Jamulus-instans som vill ansluta _direkt_ till en server eller katalog via IP-adress eller värdnamn måste däremot känna till portnumret. Det kan anges efter IP-adressen eller värdnamnet, till exempel `198.51.100.46:22123` eller `jamulus.example.com:22120`. Sådana portnummer är svåra att minnas, så man behöver ofta slå upp dem. Serveroperatören kan publicera portnumret med en SRV-post i DNS.
+Publicera portnummer med DNS SRV
+En [DNS SRV-post (”tjänstepost”)](https://en.wikipedia.org/wiki/SRV_record) är en särskild DNS-post som kan publicera portnumret och värdnamnet som ska användas för att ansluta till en viss tjänst.
+Nyare versioner av Jamulus-klienter och servrar kan använda sådana poster. Beroende på Jamulus-versionen (se nedan) försöker programmet, om det hittar en DNS SRV-post för det angivna domännamnet, ansluta till värden och porten i posten. Användaren behöver inte ange portnumret uttryckligen.
+Om DNS-servern saknar SRV-poster för det angivna värdnamnet försöker Jamulus ansluta till katalogens eller serverns adress på standardporten `22124`.
+Jamulus-versioner med stöd för SRV
+Klienter från version **3.10.0** stöder SRV-poster för värdnamn i följande sammanhang:
+I anslutningsdialogen som ”Serveradress”.
+På kommandoraden med `-c` för omedelbar direktanslutning till en server.
+Utöver detta stöder både klienter och servrar från version **3.12.0** SRV-poster för värdnamn som anger en katalog i följande sammanhang:
+Server: alternativet `-e` eller `--directoryaddress` på kommandoraden.
+Server: (grafiskt gränssnitt) i inställningen ”Anpassad katalogadress” under ”Alternativ”.
+Klient: (grafiskt gränssnitt) i listan över anpassade kataloger under ”Avancerad konfiguration” i ”Inställningar”.
+Skapa DNS SRV-poster
+SRV-poster skapas av administratören för DNS-domänen som används för Jamulus-servern. De läggs till via DNS-leverantörens administrationsportal eller API om det finns. Formatet kan variera mellan leverantörer men ser i allmänhet ut ungefär så här:
+  _service._proto.name. ttl IN SRV priority weight port target.
+
+Observera att värdnamnen `name` och `target` kan vara samma eller olika. `name` är värdnamnet som användaren anger utan portnummer vid SRV-uppslagning, och `target` är värdnamnet som Jamulus använder tillsammans med det hittade portnumret för att ansluta till servern eller katalogen.
+För Jamulus måste `service` vara `jamulus` och `proto` vara `udp`, så posten ser ut så här för portnummer `12345`:
+  _jamulus._udp.myserver.example.com. 60 IN SRV 0 5 12345 myhost.example.com.
+
+Med den här metoden kan du köra många Jamulus-servrar eller kataloger på olika portar på samma värd med olika värdnamn genom att ge var och en en egen SRV-post. Då slipper användarna få portnumret, som kan vara svårare att minnas än ett namn. I exemplet ovan anger användaren `myserver.example.com` och Jamulus ansluter sedan till `myhost.example.com:12345`.
+Se DNS-leverantörens dokumentation för anvisningar om hur du skapar en SRV-post.
+Exempel – SRV-poster för Jamulus huvudsakliga offentliga kataloger
+I domänen `jamulus.io` har SRV-poster skapats för att ange rätt port för var och en av standardkatalogerna:
+| KATALOG              | DNS SRV-POST                                                                  | JAMULUS-SERVER               |
+| ---------------------- | ------------------------------------------------------------------------------- | ---------------------------- |
+| `anygenre1.jamulus.io` | `_jamulus._udp.anygenre1.jamulus.io. 60 IN SRV 0 0 22124 anygenre1.jamulus.io.` | `anygenre1.jamulus.io:22124` |
+| `anygenre2.jamulus.io` | `_jamulus._udp.anygenre2.jamulus.io. 60 IN SRV 0 0 22224 anygenre2.jamulus.io.` | `anygenre2.jamulus.io:22224` |
+| `anygenre3.jamulus.io` | `_jamulus._udp.anygenre3.jamulus.io. 60 IN SRV 0 0 22624 anygenre3.jamulus.io.` | `anygenre3.jamulus.io:22624` |
+| `rock.jamulus.io`      | `_jamulus._udp.rock.jamulus.io. 60 IN SRV 0 0 22424 rock.jamulus.io.`           | `rock.jamulus.io:22424`      |
+| `jazz.jamulus.io`      | `_jamulus._udp.jazz.jamulus.io. 60 IN SRV 0 0 22324 jazz.jamulus.io.`           | `jazz.jamulus.io:22324`      |
+| `classical.jamulus.io` | `_jamulus._udp.classical.jamulus.io. 60 IN SRV 0 0 22524 classical.jamulus.io.` | `classical.jamulus.io:22524` |
+| `choral.jamulus.io`    | `_jamulus._udp.choral.jamulus.io. 60 IN SRV 0 0 22724 choral.jamulus.io.`       | `choral.jamulus.io:22724`   |
+
+Det innebär att en Jamulus-server från version **3.12.0** kan ange enbart katalogens värdnamn med alternativet `-e` eller `--directoryaddress` utan att behöva hitta och ange portnumret.
+En serveradministratör kan använda samma metod för att publicera en SRV-post för sin egen server eller katalog.

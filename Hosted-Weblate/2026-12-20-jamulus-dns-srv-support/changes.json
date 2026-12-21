@@ -1,0 +1,457 @@
+[
+  {
+    "id": 178132933,
+    "context": "178132933",
+    "source": [
+      "en"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "en"
+    ]
+  },
+  {
+    "id": 178132934,
+    "context": "178132934",
+    "source": [
+      "wiki"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "wiki"
+    ]
+  },
+  {
+    "id": 178132935,
+    "context": "178132935",
+    "source": [
+      "/wiki/DNS-SRV-Support"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "/wiki/DNS-SRV-Support"
+    ]
+  },
+  {
+    "id": 178132936,
+    "context": "178132936",
+    "source": [
+      "DNS SRV Record Support"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Stöd för DNS SRV-poster"
+    ]
+  },
+  {
+    "id": 178132937,
+    "context": "178132937",
+    "source": [
+      "{% include breadcrumb.html root=\"More\" branch1=\"Server Administration\" branch1-url=\"Running-a-Server\" %}"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "{% include breadcrumb.html root=\"More\" branch1=\"Server Administration\" branch1-url=\"Running-a-Server\" %}"
+    ]
+  },
+  {
+    "id": 178132938,
+    "context": "178132938",
+    "source": [
+      "Background - connecting to a Server or Directory"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Bakgrund – ansluta till en server eller katalog"
+    ]
+  },
+  {
+    "id": 178132939,
+    "context": "178132939",
+    "source": [
+      "The default UDP port on which a Jamulus Server or Directory listens is **22124**. Normally, when a Client or a Server is given a plain hostname or an IP address to connect to, such as `198.51.100.46` or `jamulus.example.com`, it will use `22124` as the destination port number."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Standardporten för UDP som en Jamulus-server eller katalog lyssnar på är **22124**. När en klient eller server får ett vanligt värdnamn eller en IP-adress att ansluta till, till exempel `198.51.100.46` eller `jamulus.example.com`, används normalt `22124` som målport."
+    ]
+  },
+  {
+    "id": 178132940,
+    "context": "178132940",
+    "source": [
+      "Since a single Jamulus Server only provides a single \"room\", and a single Jamulus Directory only provides a single \"list\", it is often useful to run multiple Jamulus Server or Directory instances on a single host, sharing one IP address. In order to do this, the instances must each be made to listen on a different UDP port. This is done by specifying the port number on the command line, using `-p NNNNN` or `--port NNNNN`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Eftersom en Jamulus-server bara tillhandahåller ett ”rum” och en Jamulus-katalog bara en ”lista” är det ofta användbart att köra flera server- eller kataloginstanser på samma värd med en gemensam IP-adress. För att göra det måste varje instans lyssna på en annan UDP-port. Ange portnumret på kommandoraden med `-p NNNNN` eller `--port NNNNN`."
+    ]
+  },
+  {
+    "id": 178132941,
+    "context": "178132941",
+    "source": [
+      "If such a Server is registered with a Directory, such as the standard Jamulus Directories, e.g. **Any Genre 1**, the port number in use is automatically detected by the Directory at registration time, and stored in the list which is sent to a Client. The user's Jamulus Client can then connect to the Server in the normal way from the list in the Connect Dialog."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om en sådan server är registrerad i en katalog, till exempel någon av Jamulus standardkataloger som **Any Genre 1**, upptäcker katalogen automatiskt vilken port som används vid registreringen och sparar den i listan som skickas till klienten. Användarens Jamulus-klient kan sedan ansluta till servern på vanligt sätt från listan i anslutningsdialogen."
+    ]
+  },
+  {
+    "id": 178132942,
+    "context": "178132942",
+    "source": [
+      "However, a Jamulus instance wanting to connect _directly_ to a Server or Directory by IP or hostname must know the port number to use. This can be specified after the IP address or hostname, such as `198.51.100.46:22123` or `jamulus.example.com:22120`. Such port numbers are not very memorable, so it's often necessary to look them up! The solution is for the server operator to publish the port number using an SRV record in DNS."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En Jamulus-instans som vill ansluta _direkt_ till en server eller katalog via IP-adress eller värdnamn måste däremot känna till portnumret. Det kan anges efter IP-adressen eller värdnamnet, till exempel `198.51.100.46:22123` eller `jamulus.example.com:22120`. Sådana portnummer är svåra att minnas, så man behöver ofta slå upp dem. Serveroperatören kan publicera portnumret med en SRV-post i DNS."
+    ]
+  },
+  {
+    "id": 178132943,
+    "context": "178132943",
+    "source": [
+      "Using DNS SRV to publish port numbers"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Publicera portnummer med DNS SRV"
+    ]
+  },
+  {
+    "id": 178132944,
+    "context": "178132944",
+    "source": [
+      "A [DNS SRV record (\"service\" record)](https://en.wikipedia.org/wiki/SRV_record) is a special DNS record that can be used to publish the port number and hostname that should be used to connect to a particular service."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En [DNS SRV-post (”tjänstepost”)](https://en.wikipedia.org/wiki/SRV_record) är en särskild DNS-post som kan publicera portnumret och värdnamnet som ska användas för att ansluta till en viss tjänst."
+    ]
+  },
+  {
+    "id": 178132945,
+    "context": "178132945",
+    "source": [
+      "Recent versions of Jamulus Clients and Servers are able to make use of such records. Depending on the version of Jamulus (see below), if it finds a DNS SRV record associated with the domain name given, it will try to connect to the endpoint host and port listed in the SRV record. The user does not have to specify the port number explicitly."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nyare versioner av Jamulus-klienter och servrar kan använda sådana poster. Beroende på Jamulus-versionen (se nedan) försöker programmet, om det hittar en DNS SRV-post för det angivna domännamnet, ansluta till värden och porten i posten. Användaren behöver inte ange portnumret uttryckligen."
+    ]
+  },
+  {
+    "id": 178132946,
+    "context": "178132946",
+    "source": [
+      "If no SRV records are found on the DNS server for the hostname given, Jamulus will attempt to connect to the Directory or Server address on the default port number `22124`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om DNS-servern saknar SRV-poster för det angivna värdnamnet försöker Jamulus ansluta till katalogens eller serverns adress på standardporten `22124`."
+    ]
+  },
+  {
+    "id": 178132947,
+    "context": "178132947",
+    "source": [
+      "Jamulus versions supporting SRV"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Jamulus-versioner med stöd för SRV"
+    ]
+  },
+  {
+    "id": 178132948,
+    "context": "178132948",
+    "source": [
+      "Clients with version **3.10.0** or later support SRV records for a hostname given in the following contexts:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Klienter från version **3.10.0** stöder SRV-poster för värdnamn i följande sammanhang:"
+    ]
+  },
+  {
+    "id": 178132949,
+    "context": "178132949",
+    "source": [
+      "In the Connect dialog as \"Server Address\"."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I anslutningsdialogen som ”Serveradress”."
+    ]
+  },
+  {
+    "id": 178132950,
+    "context": "178132950",
+    "source": [
+      "On the command line with `-c`, to specify immediate direct connection to a Server."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På kommandoraden med `-c` för omedelbar direktanslutning till en server."
+    ]
+  },
+  {
+    "id": 178132951,
+    "context": "178132951",
+    "source": [
+      "In addition to the above, both Clients and Servers with version **3.12.0** or later also support SRV records for a hostname given to specify a Directory, in the following contexts:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Utöver detta stöder både klienter och servrar från version **3.12.0** SRV-poster för värdnamn som anger en katalog i följande sammanhang:"
+    ]
+  },
+  {
+    "id": 178132952,
+    "context": "178132952",
+    "source": [
+      "Server: `-e` or `--directoryaddress` option on the command line."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Server: alternativet `-e` eller `--directoryaddress` på kommandoraden."
+    ]
+  },
+  {
+    "id": 178132953,
+    "context": "178132953",
+    "source": [
+      "Server: (GUI) in the \"Custom Directory address\" setting under \"Options\"."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Server: (grafiskt gränssnitt) i inställningen ”Anpassad katalogadress” under ”Alternativ”."
+    ]
+  },
+  {
+    "id": 178132954,
+    "context": "178132954",
+    "source": [
+      "Client: (GUI) in the list of custom Directories under \"Advanced Setup\" in \"Settings\"."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Klient: (grafiskt gränssnitt) i listan över anpassade kataloger under ”Avancerad konfiguration” i ”Inställningar”."
+    ]
+  },
+  {
+    "id": 178132955,
+    "context": "178132955",
+    "source": [
+      "Creating DNS SRV records"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skapa DNS SRV-poster"
+    ]
+  },
+  {
+    "id": 178132956,
+    "context": "178132956",
+    "source": [
+      "SRV records are created by the administrator of the DNS domain being used to host the Jamulus Server. The SRV records are added through the administration portal (or API if available) of the domain's DNS hosting service. The format of the SRV record entry can vary by DNS hosting service but will generally look something like this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "SRV-poster skapas av administratören för DNS-domänen som används för Jamulus-servern. De läggs till via DNS-leverantörens administrationsportal eller API om det finns. Formatet kan variera mellan leverantörer men ser i allmänhet ut ungefär så här:"
+    ]
+  },
+  {
+    "id": 178132957,
+    "context": "178132957",
+    "source": [
+      "  _service._proto.name. ttl IN SRV priority weight port target.\n"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "  _service._proto.name. ttl IN SRV priority weight port target.\n"
+    ]
+  },
+  {
+    "id": 178132959,
+    "context": "178132959",
+    "source": [
+      "Note that the `name` and `target` hostnames may either be the same or different. `name` is the hostname the user will use without a port number for SRV lookup, and `target` is the hostname the Jamulus will use together with the discovered port number in order to connect to the Jamulus Server or Directory."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Observera att värdnamnen `name` och `target` kan vara samma eller olika. `name` är värdnamnet som användaren anger utan portnummer vid SRV-uppslagning, och `target` är värdnamnet som Jamulus använder tillsammans med det hittade portnumret för att ansluta till servern eller katalogen."
+    ]
+  },
+  {
+    "id": 178132960,
+    "context": "178132960",
+    "source": [
+      "In the case of Jamulus, the `service` must be `jamulus` and the `proto` must be `udp`, so the record will look like this (for a port number of `12345`):"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För Jamulus måste `service` vara `jamulus` och `proto` vara `udp`, så posten ser ut så här för portnummer `12345`:"
+    ]
+  },
+  {
+    "id": 178132961,
+    "context": "178132961",
+    "source": [
+      "  _jamulus._udp.myserver.example.com. 60 IN SRV 0 5 12345 myhost.example.com.\n"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "  _jamulus._udp.myserver.example.com. 60 IN SRV 0 5 12345 myhost.example.com.\n"
+    ]
+  },
+  {
+    "id": 178132962,
+    "context": "178132962",
+    "source": [
+      "This technique allows you to host many Jamulus Servers or Directories at different ports on a single host with different hostnames by giving each its own SRV record. This avoids having to give your users the port number, which may be less memorable than a name. In the above example, the user will specify `myserver.example.com` and Jamulus will then connect to `myhost.example.com:12345`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Med den här metoden kan du köra många Jamulus-servrar eller kataloger på olika portar på samma värd med olika värdnamn genom att ge var och en en egen SRV-post. Då slipper användarna få portnumret, som kan vara svårare att minnas än ett namn. I exemplet ovan anger användaren `myserver.example.com` och Jamulus ansluter sedan till `myhost.example.com:12345`."
+    ]
+  },
+  {
+    "id": 178132963,
+    "context": "178132963",
+    "source": [
+      "See the documentation of your DNS provider for instructions on creating an SRV record."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Se DNS-leverantörens dokumentation för anvisningar om hur du skapar en SRV-post."
+    ]
+  },
+  {
+    "id": 178132964,
+    "context": "178132964",
+    "source": [
+      "Example - SRV records for the main Jamulus public Directories"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Exempel – SRV-poster för Jamulus huvudsakliga offentliga kataloger"
+    ]
+  },
+  {
+    "id": 178132965,
+    "context": "178132965",
+    "source": [
+      "In the `jamulus.io` domain, SRV records have been created to specify the correct port for each of the standard public Directories:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I domänen `jamulus.io` har SRV-poster skapats för att ange rätt port för var och en av standardkatalogerna:"
+    ]
+  },
+  {
+    "id": 178132966,
+    "context": "178132966",
+    "source": [
+      "| DIRECTORY              | DNS SRV RECORD                                                                  | JAMULUS SERVER               |\n| ---------------------- | ------------------------------------------------------------------------------- | ---------------------------- |\n| `anygenre1.jamulus.io` | `_jamulus._udp.anygenre1.jamulus.io. 60 IN SRV 0 0 22124 anygenre1.jamulus.io.` | `anygenre1.jamulus.io:22124` |\n| `anygenre2.jamulus.io` | `_jamulus._udp.anygenre2.jamulus.io. 60 IN SRV 0 0 22224 anygenre2.jamulus.io.` | `anygenre2.jamulus.io:22224` |\n| `anygenre3.jamulus.io` | `_jamulus._udp.anygenre3.jamulus.io. 60 IN SRV 0 0 22624 anygenre3.jamulus.io.` | `anygenre3.jamulus.io:22624` |\n| `rock.jamulus.io`      | `_jamulus._udp.rock.jamulus.io. 60 IN SRV 0 0 22424 rock.jamulus.io.`           | `rock.jamulus.io:22424`      |\n| `jazz.jamulus.io`      | `_jamulus._udp.jazz.jamulus.io. 60 IN SRV 0 0 22324 jazz.jamulus.io.`           | `jazz.jamulus.io:22324`      |\n| `classical.jamulus.io` | `_jamulus._udp.classical.jamulus.io. 60 IN SRV 0 0 22524 classical.jamulus.io.` | `classical.jamulus.io:22524` |\n| `choral.jamulus.io`    | `_jamulus._udp.choral.jamulus.io. 60 IN SRV 0 0 22724 choral.jamulus.io.`       | `choral.jamulus.io:22724`   |\n"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "| KATALOG              | DNS SRV-POST                                                                  | JAMULUS-SERVER               |\n| ---------------------- | ------------------------------------------------------------------------------- | ---------------------------- |\n| `anygenre1.jamulus.io` | `_jamulus._udp.anygenre1.jamulus.io. 60 IN SRV 0 0 22124 anygenre1.jamulus.io.` | `anygenre1.jamulus.io:22124` |\n| `anygenre2.jamulus.io` | `_jamulus._udp.anygenre2.jamulus.io. 60 IN SRV 0 0 22224 anygenre2.jamulus.io.` | `anygenre2.jamulus.io:22224` |\n| `anygenre3.jamulus.io` | `_jamulus._udp.anygenre3.jamulus.io. 60 IN SRV 0 0 22624 anygenre3.jamulus.io.` | `anygenre3.jamulus.io:22624` |\n| `rock.jamulus.io`      | `_jamulus._udp.rock.jamulus.io. 60 IN SRV 0 0 22424 rock.jamulus.io.`           | `rock.jamulus.io:22424`      |\n| `jazz.jamulus.io`      | `_jamulus._udp.jazz.jamulus.io. 60 IN SRV 0 0 22324 jazz.jamulus.io.`           | `jazz.jamulus.io:22324`      |\n| `classical.jamulus.io` | `_jamulus._udp.classical.jamulus.io. 60 IN SRV 0 0 22524 classical.jamulus.io.` | `classical.jamulus.io:22524` |\n| `choral.jamulus.io`    | `_jamulus._udp.choral.jamulus.io. 60 IN SRV 0 0 22724 choral.jamulus.io.`       | `choral.jamulus.io:22724`   |\n"
+    ]
+  },
+  {
+    "id": 178132968,
+    "context": "178132968",
+    "source": [
+      "This means that a Jamulus Server of version **3.12.0** or later can just give the hostname of the Directory to the `-e` or `--directoryaddress` option, without needing to find and specify the port number."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det innebär att en Jamulus-server från version **3.12.0** kan ange enbart katalogens värdnamn med alternativet `-e` eller `--directoryaddress` utan att behöva hitta och ange portnumret."
+    ]
+  },
+  {
+    "id": 178132969,
+    "context": "178132969",
+    "source": [
+      "A server administrator can use the same technique to publish an SRV record for his own Server or Directory."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En serveradministratör kan använda samma metod för att publicera en SRV-post för sin egen server eller katalog."
+    ]
+  }
+]

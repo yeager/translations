@@ -1,0 +1,32 @@
+Fönstret för anslutningsinställningar visar en lista över tillgängliga servrar tillsammans med deras ”avstånd” (i svarstid), antal deltagare och högsta antal deltagare, angiven plats och serverversion. Permanenta servrar, som varit listade i mer än 24 timmar, visas med fetstil.
+* Ingen användarsortering<br/>
+Sorteringen tar inte hänsyn till användaruppgifter. Kanalerna sorteras i den ordning de ansluter till den aktuella servern, som beskrivs längre upp. Nya kanaler läggs till längst till höger.
+* Sortera efter namn<br/>
+Sorterar efter namnet som användaren valt i sin profil.
+* Sortera efter instrument/stad<br/>
+Sorterar efter instrument eller stad i profilen, tillsammans med namnet.
+* Sortera efter grupp<br/>
+När grupperade volymreglage används sorteras de i stigande gruppnummer från vänster till höger och därefter efter namn inom gruppen. Kanaler utan grupp placeras till höger.
+* Sortera efter kanal<br/>
+När MIDI styr Jamulus kanalreglage (volym, tystning, solo med mera), se [MIDI-styrning](#midi-control), sorteras de efter kanalnummer för att ge en stabil ordning som motsvarar MIDI-reglagen.
+I klienter före version 3.12.0 tilldelas kanalnumren direkt av servern. Från version 3.12.0 hanterar klienterna själva kanalnumren och tilldelar alltid kanal 0 till den lokala användaren, förutsatt att servern har minst version 3.5.5.
+
+MIDI-styrning
+<figure><img src="{% include img/en-screenshots/settings-midi.inc %}" style="border: 5px solid grey;" loading="lazy" alt="Bild av fönstret för MIDI-styrning"></figure>
+
+Volymreglaget, panoreringsreglaget och knapparna för tystning och solo i klientens mixerkanaler kan styras med en ansluten MIDI-styrenhet. Funktionen finns från version 3.7.0 på macOS, Linux och i Windows-versionen med JACK. Från Jamulus 3.12.0 finns den även i Windows-versionen med ASIO utan JACK. Aktivera kryssrutan ”MIDI-in” för att slå på funktionen och öppna en MIDI-ingång.
+MIDI-enhet
+När MIDI-in är aktiverat hittar Jamulus tillgängliga MIDI-enheter och visar dem i listrutan ”MIDI Device”. Välj den enhet du vill ansluta till Jamulus. Windows-versionen utan JACK ansluter automatiskt till alla tillgängliga MIDI-enheter om ingen har valts tidigare eller om den sparade enheten saknas. Välj en enhet i listrutan för att ansluta enbart till den.
+MIDI-parametrar
+Det finns en global MIDI-kanalparameter (0–16) och två parametrar för varje sak som styrs: första MIDI CC och på varandra följande CC-nummer (antal). Ange först kanalen som Jamulus ska lyssna på (0 för alla kanaler). Ange sedan första MIDI CC-numret och antalet på varandra följande CC-nummer som ska tilldelas varje reglage (volym, panorering, solo, tystning). Du kan skriva in MIDI CC-värdena eller använda knappen ”Learn”. Klicka på ”Learn” och rör reglaget, ratten eller knappen på MIDI-styrenheten så identifieras och sparas MIDI CC-numret.
+Om ”First MIDI CC” är 0 och ”Count” är 8 för volymreglagen styr exempelvis CC-numren 0–7 volymreglagen för upp till 8 mixerkanaler.
+Ett undantag kräver inte på varandra följande CC-nummer. Parametern ”Mute Myself” behöver bara ett CC-nummer eftersom den enbart gäller ditt eget ljudflöde.
+Upphämtningsläge
+När läget är aktiverat väntar volym- och panoreringsreglagen tills det fysiska reglaget motsvarar deras värde. Det förhindrar plötsliga hopp när de inte är i synk.
+*Obs*: Jamulus återkopplar inte om knapparnas av/på-läge. Styrenheten måste därför själv hålla reda på och växla eventuella lysdioder. Knapparna på MIDI-styrenheten måste alltså vara inställda på växlingsläge. När du trycker för att slå på en kontroll måste den skicka ett MIDI CC-nummer med värdet >=64 och för att slå av den samma CC-nummer med värdet <64. Läs styrenhetens handbok för att se hur du ställer in detta.
+
+När MIDI är aktiverat lägger Jamulus ett kanalnummer framför varje klients namn. Det kan användas för att styra kanalen med MIDI CC-nummer. Från Jamulus 3.12.0 får ditt eget reglage alltid kanal 0 när du är ansluten till en server med minst version 3.5.5. Det visas då först vid kanalsortering eller när ”Own Fader First” är aktiverat.
+*Tips*: Med standardinställningarna kan ordningen från vänster till höger i gränssnittet sluta följa kanalnumren när användare lämnar och andra ansluter. Då blir det svårare att veta vem varje fysiskt reglage eller ratt på MIDI-styrenheten motsvarar. För att behålla nummerordningen väljer du ”View” i menyraden och växlar till ”Sort by Channel” (eller trycker på `Ctrl+E`).
+
+Klientens kommandoradsalternativ
+Serveralternativen finns under [Köra en server](Running-a-Server#configuration-options).

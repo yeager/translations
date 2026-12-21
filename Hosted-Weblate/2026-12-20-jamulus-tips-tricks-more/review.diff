@@ -1,0 +1,51 @@
+--- 182597140
++++ 182597140 (sv)
+@@ -0,0 +1 @@
++MIDI-styrenhetens parametrar kan anges med kommandoradsalternativet `--ctrlmidich`. De angivna kontrollparametrarna skriver då över värden som tidigare ställts in i gränssnittet. Kontroller som inte anges på kommandoraden inaktiveras, men deras värden bevaras.
+--- 182597141
++++ 182597141 (sv)
+@@ -1 +1 @@
+-`--ctrlmidich` tar ett enda argument.  Om du utelämnar det ignoreras parametern.  Det finns två format för argumentet:+`--ctrlmidich` tar ett enda argument. Om du utelämnar det ignoreras parametern. Argumentet finns i två format:
+--- 182597142
++++ 182597142 (sv)
+@@ -1 +1 @@
+-`MIDI-kanal` är obligatoriskt, annars ignoreras parameterargumentet och funktionen är inte aktiv.  `0` betyder “vilken kanal som helst”, `1`–`16` lyssnar endast på MIDI-meddelanden på den angivna MIDI-kanalen.+`MIDI channel` krävs, annars ignoreras argumentet och funktionen är inaktiv. `0` betyder ”valfri kanal”, medan `1`–`16` bara lyssnar på den angivna MIDI-kanalen.
+--- 182597143
++++ 182597143 (sv)
+@@ -1 +1 @@
+-`offset för första reglaget` är den första MIDI CC som används för att styra en Jamulus-kanal-fader (standard 70, vilket motsvarar Behringer X-Touch-standard), där alla efterföljande MIDI CC används; måste vara ett tal, annars används det långa formatet.+`offset for first fader` är det första MIDI CC-numret som styr ett Jamulus-kanalreglage. Även alla efterföljande MIDI CC-nummer används. Värdet måste vara ett tal för att det korta formatet ska användas.
+--- 182597144
++++ 182597144 (sv)
+@@ -1 +1 @@
+-     skulle lyssna på alla MIDI-kanaler och använda MIDI-kontroller 70 för att styra Jamulus kanal 0-reglaget och så vidare.  Här är ett annat exempel:
++     skulle lyssna på alla MIDI-kanaler och använda MIDI-styrenhet 0 för att styra volymreglaget för Jamulus-kanal 0 och så vidare. Här är ett annat exempel:
+
+--- 182597145
++++ 182597145 (sv)
+@@ -1 +1 @@
+-Två extra `kontrollbokstav-värden` är tillgängliga:+Tre ytterligare värden för `control letter` är tillgängliga:
+--- 182597146
++++ 182597146 (sv)
+@@ -0,0 +1 @@
++`u` aktiverar `MIDI Pick-up Mode` för volym- och panoreringsreglagen.
+--- 182597147
++++ 182597147 (sv)
+@@ -1 +1 @@
+-`d` är ett alternativ i Windows-versionen av Jamulus utan JACK för att ange en specifik MIDI-inmatningsenhet med namn – utan detta tilldelas alla enheter till Jamulus; med detta används endast den angivna enheten.  Till exempel:+`d` anger en viss MIDI-ingångsenhet med namn. Utan alternativet får användaren göra anslutningarna i en anslutningshanterare eller på annat sätt. I Jamulus för Windows utan JACK tilldelas alla enheter till Jamulus. Med alternativet används bara den angivna enheten. Exempel:
+--- 182597148
++++ 182597148 (sv)
+@@ -1 +1 @@
+-        skulle lyssna på CC0 till och med CC7 på MIDI-kanal 1 från en MIDI-enhet kallad "nanoKontrol".  Kom ihåg att omsluta hela `--ctrlmidich`-argumentet med dubbla citattecken så får du inga problem med enhetsnamn som innehåller mellanslag.
++        skulle lyssna efter CC0 till CC7 på MIDI-kanal 1 från MIDI-enheten ”nanoKontrol”. Sätt hela argumentet till `--ctrlmidich` inom dubbla citattecken så fungerar även enhetsnamn med blanksteg.
+
+--- 182597149
++++ 182597149 (sv)
+@@ -1 +1 @@
+-	\tObservera att alternativet `d` inte behövs i Jamulus för Windows utan JACK om bara en MIDI-enhet är ansluten. Jamulus använder då enheten automatiskt.
++	Observera att alternativet `d` inte behövs i Jamulus för Windows utan JACK om bara en MIDI-enhet är ansluten. Jamulus använder då enheten automatiskt.
+
+--- 182597150
++++ 182597150 (sv)
+@@ -0,0 +1 @@
++	Mer information om MIDI-enheter med Jamulus finns i avsnittet [MIDI-styrning](Software-Manual#midi-control) i programhandboken.
+

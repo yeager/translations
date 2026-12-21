@@ -754,3 +754,7 @@ Website 91 och Juxtaposition 129 strängar verifierade på servern. Lint, stavni
 ## vesta-webtrees-custom-modules
 
 Samtliga nio komponenter med ofärdig svenska verifierade på servern. Lint, stavning och TBX kontrollerade. Bevarat platshållare och GEDCOM-taggar.
+
+## jamulus
+
+14 komponenter med ändringar verifierade. Svensk statistik visar inga återstående strängar i tillgängliga komponenter. command-line-options gav 404 för sv. Senaste release r3_12_6. Lint, stavning och TBX kontrollerade. Kod och tekniska värden bevarade.
