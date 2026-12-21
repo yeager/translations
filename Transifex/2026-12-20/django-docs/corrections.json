@@ -47552,5 +47552,70 @@
       "other": "Om du behöver lägga till en PostgreSQL-förlängning (som ``hstore``, ``postgis``, etc.) med hjälp av en migrering, använd :class:`~django.contrib.postgres.operations.CreateExtension` operation."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dff436e1f6b581f97461a17bbe192d41",
+    "source": {
+      "other": "When using :meth:`QuerySet.iterator() <django.db.models.query.QuerySet.iterator>`, Django opens a :ref:`server-side cursor <psycopg:server-side-cursors>`. By default, PostgreSQL assumes that only the first 10% of the results of cursor queries will be fetched. The query planner spends less time planning the query and starts returning results faster, but this could diminish performance if more than 10% of the results are retrieved. PostgreSQL's assumptions on the number of rows retrieved for a cursor query is controlled with the `cursor_tuple_fraction`_ option."
+    },
+    "target": {
+      "other": "När du använder :meth:`QuerySet.iterator() <django.db.models.query.QuerySet.iterator>` öppnar Django en :ref:`markör på serversidan <psycopg:server-side-cursors>`. Som standard antar PostgreSQL att bara de första 10 % av resultaten från markörfrågor hämtas. Frågeplaneraren lägger mindre tid på att planera frågan och börjar returnera resultat snabbare, men prestandan kan försämras om mer än 10 % av resultaten hämtas. PostgreSQLs antagande om antalet rader som hämtas för en markörfråga styrs med alternativet `cursor_tuple_fraction`_."
+    },
+    "previous_target": {
+      "other": "När du använder :meth:`QuerySet.iterator() <django.db.models.query.QuerySet.iterator>` öppnar Django en :ref:`server-side cursor <psycopg:server-side-cursors>`. Som standard antar PostgreSQL att endast de första 10% of resultaten av markörfrågor kommer att hämtas. Frågeplaneraren spenderar mindre tid på att planera frågan och börjar returnera resultat snabbare, men detta kan minska prestandan om mer än 10% of resultaten hämtas. PostgreSQL: s antaganden om antalet rader som hämtas för en markörfråga styrs med alternativet `cursor_tuple_fraction`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cde44d5f483e3f38a0e9d9262fee8b5b",
+    "source": {
+      "other": "Transaction pooling and server-side cursors"
+    },
+    "target": {
+      "other": "Transaktionspoolning och markörer på serversidan"
+    },
+    "previous_target": {
+      "other": "Transaktionspoolning och cursorer på serversidan"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:266f6ba981c3be67df311f99a351106a",
+    "source": {
+      "other": "Another option is to wrap each ``QuerySet`` using server-side cursors in an :func:`~django.db.transaction.atomic` block, because it disables ``autocommit`` for the duration of the transaction. This way, the server-side cursor will only live for the duration of the transaction."
+    },
+    "target": {
+      "other": "Ett annat alternativ är att omsluta varje ``QuerySet`` som använder markörer på serversidan med ett :func:`~django.db.transaction.atomic`-block, eftersom det inaktiverar ``autocommit`` under transaktionen. Då finns markören på serversidan bara så länge transaktionen pågår."
+    },
+    "previous_target": {
+      "other": "Ett annat alternativ är att linda in varje ``QuerySet`` som använder markörer på serversidan i ett :func:`~django.db.transaction.atomic`-block, eftersom det inaktiverar ``autocommit`` under transaktionens varaktighet. På så sätt kommer markören på serversidan bara att leva under transaktionens varaktighet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9c812d2baa9030e1bec485454d896205",
+    "source": {
+      "other": "Django uses PostgreSQL's identity columns to store auto-incrementing primary keys. An identity column is populated with values from a `sequence`_ that keeps track of the next available value. Manually assigning a value to an auto-incrementing field doesn't update the field's sequence, which might later cause a conflict. For example:"
+    },
+    "target": {
+      "other": "Django använder PostgreSQLs identitetskolumner för att lagra automatiskt ökande primärnycklar. En identitetskolumn fylls med värden från en `sequence`_ som håller reda på nästa tillgängliga värde. Om du tilldelar ett värde till ett fält med automatisk ökning manuellt uppdateras inte fältets sekvens, vilket senare kan orsaka en konflikt. Ett exempel:"
+    },
+    "previous_target": {
+      "other": "Django använder PostgreSQLs identitetskolumner för att lagra automatiskt ökande primärnycklar. En identitetskolumn fylls med värden från en `sekvens`_ som håller reda på nästa tillgängliga värde. Att manuellt tilldela ett värde till ett fält med automatisk ökning uppdaterar inte fältets sekvens, vilket senare kan orsaka en konflikt. Ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6372aac0852ce919aa9f79c3d2627162",
+    "source": {
+      "other": "Test database templates"
+    },
+    "target": {
+      "other": "Testdatabasmallar"
+    },
+    "previous_target": {
+      "other": "Test av databasmallar"
+    },
+    "readback_verified": true
   }
 ]
