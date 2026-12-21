@@ -64387,5 +64387,83 @@
       "other": "Använd argumentet ``through_defaults`` för att ange värden för den nya :ref:`intermediate model <intermediary-manytomany>`-instansen (instanserna), om det behövs. Du kan använda callables som värden i ordlistan ``through_defaults`` och de kommer att utvärderas en gång innan någon eller några mellanliggande instanser skapas."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eaed929661325e21ffd426f4082151a7",
+    "source": {
+      "other": "Creates a new object, saves it and puts it in the related object set. Returns the newly created object:"
+    },
+    "target": {
+      "other": "Skapar ett nytt objekt, sparar det och lägger till det i mängden relaterade objekt. Returnerar det nyskapade objektet:"
+    },
+    "previous_target": {
+      "other": "Skapar ett nytt objekt, sparar det och lägger till det i den relaterade objektuppsättningen. Returnerar det nyskapade objektet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:099ddd06bd25f3ea33936f08fdce3a9d",
+    "source": {
+      "other": "Note that there's no need to specify the keyword argument of the model that defines the relationship. In the above example, we don't pass the parameter ``blog`` to ``create()``. Django figures out that the new ``Entry`` object's ``blog`` field should be set to ``b``."
+    },
+    "target": {
+      "other": "Observera att du inte behöver ange nyckelordsargumentet för modellen som definierar relationen. I exemplet ovan skickar vi inte parametern ``blog`` till ``create()``. Django ser till att fältet ``blog`` i det nya ``Entry``-objektet får värdet ``b``."
+    },
+    "previous_target": {
+      "other": "Observera att det inte finns något behov av att ange nyckelordsargumentet för den modell som definierar relationen. I exemplet ovan skickar vi inte parametern ``blog`` till ``create()``. Django räknar ut att det nya ``Entry``-objektets ``blog``-fält ska sättas till ``b``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:30e68b84d821c24bde92b82cea806b84",
+    "source": {
+      "other": "Use the ``through_defaults`` argument to specify values for the new :ref:`intermediate model <intermediary-manytomany>` instance, if needed. You can use callables as values in the ``through_defaults`` dictionary."
+    },
+    "target": {
+      "other": "Använd vid behov argumentet ``through_defaults`` för att ange värden för den nya instansen av :ref:`mellanmodellen <intermediary-manytomany>`. Du kan använda anropbara objekt som värden i ordboken ``through_defaults``."
+    },
+    "previous_target": {
+      "other": "Använd argumentet ``through_defaults`` för att ange värden för den nya instansen :ref:`intermediate model <intermediary-manytomany>`, om det behövs. Du kan använda callables som värden i ordlistan ``through_defaults``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:68aa94c193424331b1e11705bd00d5da",
+    "source": {
+      "other": "Similar to :meth:`add`, ``e.save()`` is called in the example above to perform the update. Using ``remove()`` with a many-to-many relationship, however, will delete the relationships using :meth:`QuerySet.delete()<django.db.models.query.QuerySet.delete>` which means no model ``save()`` methods are called; listen to the :data:`~django.db.models.signals.m2m_changed` signal if you wish to execute custom code when a relationship is deleted."
+    },
+    "target": {
+      "other": "Precis som med :meth:`add` anropas ``e.save()`` i exemplet ovan för att utföra uppdateringen. Med en många-till-många-relation tar ``remove()`` däremot bort relationerna med :meth:`QuerySet.delete()<django.db.models.query.QuerySet.delete>`, vilket innebär att inga av modellernas ``save()``-metoder anropas. Lyssna på signalen :data:`~django.db.models.signals.m2m_changed` om du vill köra egen kod när en relation tas bort."
+    },
+    "previous_target": {
+      "other": "Liksom :meth:`add` anropas ``e.save()`` i exemplet ovan för att utföra uppdateringen. Att använda ``remove()`` med en många-till-många-relation tar dock bort relationerna med :meth:`QuerySet.delete()<django.db.models.query.QuerySet.delete>`, vilket innebär att inga modellers ``save()``-metoder anropas; lyssna på signalen :data:`~django.db.models.signals.m2m_changed` om du vill köra anpassad kod när en relation tas bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:46a464e48af7fd9b92a3c69a4b75a81c",
+    "source": {
+      "other": "For :class:`~django.db.models.ForeignKey` objects, this method only exists if ``null=True``. If the related field can't be set to ``None`` (``NULL``), then an object can't be removed from a relation without being added to another. In the above example, removing ``e`` from ``b.entry_set()`` is equivalent to doing ``e.blog = None``, and because the ``blog`` :class:`~django.db.models.ForeignKey` doesn't have ``null=True``, this is invalid."
+    },
+    "target": {
+      "other": "För :class:`~django.db.models.ForeignKey`-objekt finns metoden bara om ``null=True``. Om det relaterade fältet inte kan sättas till ``None`` (``NULL``) går det inte att ta bort ett objekt från en relation utan att lägga till det i en annan. I exemplet ovan motsvarar det att ta bort ``e`` från ``b.entry_set()`` att ange ``e.blog = None``. Det är ogiltigt eftersom ``blog`` (:class:`~django.db.models.ForeignKey`) inte har ``null=True``."
+    },
+    "previous_target": {
+      "other": "För :class:`~django.db.models.ForeignKey`-objekt finns denna metod endast om ``null=True``. Om det relaterade fältet inte kan sättas till ``None`` (``NULL``), kan ett objekt inte tas bort från en relation utan att läggas till i en annan. I exemplet ovan är att ta bort ``e`` från ``b.entry_set()`` likvärdigt med att göra ``e.blog = None``, och eftersom ``blog`` :class:`~django.db.models.ForeignKey` inte har ``null=True`` är detta ogiltigt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aaed7c69efe39bf88a3fb070a7bdb8d9",
+    "source": {
+      "other": "For :class:`~django.db.models.ForeignKey` objects, this method accepts a ``bulk`` argument to control how to perform the operation. If ``True`` (the default), ``QuerySet.update()`` is used. If ``bulk=False``, the ``save()`` method of each individual model instance is called instead. This triggers the :data:`~django.db.models.signals.pre_save` and :data:`~django.db.models.signals.post_save` signals and comes at the expense of performance."
+    },
+    "target": {
+      "other": "För :class:`~django.db.models.ForeignKey`-objekt tar metoden emot argumentet ``bulk`` för att styra hur åtgärden utförs. Om ``True`` (standard) används ``QuerySet.update()``. Om ``bulk=False`` anropas i stället ``save()`` för varje enskild modellinstans. Det utlöser signalerna :data:`~django.db.models.signals.pre_save` och :data:`~django.db.models.signals.post_save` och försämrar prestandan."
+    },
+    "previous_target": {
+      "other": "För :class:`~django.db.models.ForeignKey`-objekt accepterar denna metod ett ``bulk``-argument för att styra hur operationen ska utföras. Om ``True`` (standard) används ``QuerySet.update()``. Om ``bulk=False`` anropas istället metoden ``save()`` för varje enskild modellinstans. Detta utlöser signalerna :data:`~django.db.models.signals.pre_save` och :data:`~django.db.models.signals.post_save` och sker på bekostnad av prestanda."
+    },
+    "readback_verified": true
   }
 ]
