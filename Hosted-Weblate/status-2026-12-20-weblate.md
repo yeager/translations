@@ -1210,3 +1210,7 @@ Release v0.10.4 (2026-11-24). Primary strings 34/382 → 382/382, 348 new, 0 fuz
 ## wger Workout Manager
 
 Release 2.7 (2026-09-03). Frontend 469/478 → 478/478, 9 new, 0 fuzzy. JSON, lint, spelling, svlang, TBX and placeholder checks run. API values verified. Web already 686/686. Mobile and Play Store components deferred with Android work.
+
+## Cellarion
+
+Release v1.348.0 (2026-12-21). Server 12/59 → 59/59, 47 new. Regions 19/20 → 20/20, 1 new. JSON, plural and placeholder comparisons, lint, spelling, svlang and TBX checks run. API values verified. Frontend still requires review (5 919/6 203, 12 fuzzy).
