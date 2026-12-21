@@ -478,3 +478,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## koma
 
 169 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v1.3.9 (2026-03-10).
+
+## easyeffects
+
+12 svenska strängar granskade och verifierade. Ljudterminologi korrigerad. L10n-lint, svlang, TBX och strukturkontroll genomförda.
