@@ -64959,5 +64959,109 @@
       "other": "I vissa webbserverkonfigurationer delas den del av URL:en som följer efter värdnamnet upp i en del med skriptprefix och en del med sökvägsinformation. Attributet ``path_info`` innehåller alltid sökvägsinformationsdelen av sökvägen, oavsett vilken webbserver som används. Om du använder detta istället för :attr:`~HttpRequest.path` kan din kod bli enklare att flytta mellan test- och distributionsservrar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:34f61b5a8158944984c6a8f16355aaf7",
+    "source": {
+      "other": "A string representing the HTTP method used in the request. This is guaranteed to be uppercase. For example::"
+    },
+    "target": {
+      "other": "En sträng som anger HTTP-metoden för begäran. Den är alltid skriven med versaler. Till exempel::"
+    },
+    "previous_target": {
+      "other": "En sträng som representerar den HTTP-metod som används i begäran. Detta är garanterat versaler. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:44f63c202ed0d41eafea9e23dea7d11f",
+    "source": {
+      "other": "A string representing the current encoding used to decode form submission data (or ``None``, which means the :setting:`DEFAULT_CHARSET` setting is used). You can write to this attribute to change the encoding used when accessing the form data. Any subsequent attribute accesses (such as reading from :attr:`GET` or :attr:`POST`) will use the new ``encoding`` value. Useful if you know the form data is not in the :setting:`DEFAULT_CHARSET` encoding."
+    },
+    "target": {
+      "other": "En sträng som anger den kodning som används för att avkoda inskickade formulärdata, eller ``None`` om inställningen :setting:`DEFAULT_CHARSET` används. Du kan ändra attributet för att byta kodning när du kommer åt formulärdata. Alla senare åtkomster till attributen, till exempel läsning från :attr:`GET` eller :attr:`POST`, använder det nya värdet för ``encoding``. Det är användbart om formulärdata inte använder kodningen i :setting:`DEFAULT_CHARSET`."
+    },
+    "previous_target": {
+      "other": "En sträng som representerar den aktuella kodning som används för att avkoda data från formuläret (eller ``None``, vilket innebär att inställningen :setting:`DEFAULT_CHARSET` används). Du kan skriva till detta attribut för att ändra den kodning som används vid åtkomst till formulärdata. Alla efterföljande attributåtkomster (t.ex. läsning från :attr:`GET` eller :attr:`POST`) kommer att använda det nya ``encoding``-värdet. Användbart om du vet att formulärdata inte är i :setting:`DEFAULT_CHARSET`-kodningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:29620abea3d2473426648af6a7db841d",
+    "source": {
+      "other": "A string representing the MIME type of the request, parsed from the ``CONTENT_TYPE`` header."
+    },
+    "target": {
+      "other": "En sträng som anger begärans MIME-typ, tolkad från rubriken ``CONTENT_TYPE``."
+    },
+    "previous_target": {
+      "other": "En sträng som representerar MIME-typen för begäran, hämtad från rubriken ``CONTENT_TYPE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee11e1bdf733f45c748d2b9708a2b653",
+    "source": {
+      "other": "A dictionary of key/value parameters included in the ``CONTENT_TYPE`` header."
+    },
+    "target": {
+      "other": "En ordbok med nycklar och värden från rubriken ``CONTENT_TYPE``."
+    },
+    "previous_target": {
+      "other": "En ordbok med nyckel-/värdeparametrar som ingår i rubriken ``CONTENT_TYPE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9cbc7dde1bc5d47f1dac02b77bc75f3c",
+    "source": {
+      "other": "A dictionary-like object containing all given HTTP GET parameters. See the :class:`QueryDict` documentation below."
+    },
+    "target": {
+      "other": "Ett ordboksliknande objekt med alla angivna HTTP GET-parametrar. Se dokumentationen för :class:`QueryDict` nedan."
+    },
+    "previous_target": {
+      "other": "Ett ordboksliknande objekt som innehåller alla givna HTTP GET-parametrar. Se :class:`QueryDict`-dokumentationen nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d9febe128e25a7df827fbf3535584051",
+    "source": {
+      "other": "A dictionary-like object containing all given HTTP POST parameters, providing that the request contains form data. See the :class:`QueryDict` documentation below. If you need to access raw or non-form data posted in the request, access this through the :attr:`HttpRequest.body` attribute instead."
+    },
+    "target": {
+      "other": "Ett ordboksliknande objekt med alla angivna HTTP POST-parametrar, förutsatt att begäran innehåller formulärdata. Se dokumentationen för :class:`QueryDict` nedan. Om du behöver komma åt rådata eller andra data än formulärdata i begäran använder du i stället attributet :attr:`HttpRequest.body`."
+    },
+    "previous_target": {
+      "other": "Ett ordboksliknande objekt som innehåller alla angivna HTTP POST-parametrar, förutsatt att begäran innehåller formulärdata. Se dokumentationen för :class:`QueryDict` nedan. Om du behöver komma åt rådata eller data som inte är formulärdata som skickas i begäran, kan du komma åt detta via attributet :attr:`HttpRequest.body` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ef0b7b644511efa72766ef706dcd8981",
+    "source": {
+      "other": "It's possible that a request can come in via POST with an empty ``POST`` dictionary -- if, say, a form is requested via the POST HTTP method but does not include form data. Therefore, you shouldn't use ``if request.POST`` to check for use of the POST method; instead, use ``if request.method == \"POST\"`` (see :attr:`HttpRequest.method`)."
+    },
+    "target": {
+      "other": "En begäran via POST kan ha en tom ``POST``-ordbok, till exempel om ett formulär skickas med HTTP-metoden POST utan formulärdata. Använd därför inte ``if request.POST`` för att kontrollera om POST-metoden används. Använd i stället ``if request.method == \"POST\"`` (se :attr:`HttpRequest.method`)."
+    },
+    "previous_target": {
+      "other": "Det är möjligt att en begäran kan komma in via POST med en tom ``POST``-ordbok - om, säg, ett formulär begärs via POST HTTP-metoden men inte innehåller formulärdata. Därför bör du inte använda ``if request.POST`` för att kontrollera om POST-metoden används; använd istället ``if request.method == \"POST\"`` (se :attr:`HttpRequest.method`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:13ee7dd6dc7f43902f204ba269697bb0",
+    "source": {
+      "other": "``FILES`` will only contain data if the request method was POST and the ``<form>`` that posted to the request had ``enctype=\"multipart/form-data\"``. Otherwise, ``FILES`` will be a blank dictionary-like object."
+    },
+    "target": {
+      "other": "``FILES`` innehåller bara data om metoden för begäran var POST och det ``<form>`` som skickade begäran hade ``enctype=\"multipart/form-data\"``. Annars är ``FILES`` ett tomt ordboksliknande objekt."
+    },
+    "previous_target": {
+      "other": "``FILES`` kommer endast att innehålla data om förfrågningsmetoden var POST och ``<form>`` som skickade till förfrågan hade ``enctype=\"multipart/form-data\"``. Annars kommer ``FILES`` att vara ett tomt ordboksliknande objekt."
+    },
+    "readback_verified": true
   }
 ]
