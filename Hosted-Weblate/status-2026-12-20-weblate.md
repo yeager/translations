@@ -878,3 +878,7 @@ LosslessCut 3.70.0, 28 oktober 2026. 772 ändringar verifierade via API, inklusi
 ## lk8000
 
 1 419 nya och 6 rättade fuzzy. API verifierade samtliga 1 425 ändringar, 100 % översatt. Release 7.5.6 (21 juli 2026). Formatkontroller och terminologikontroll körda. 241 Weblate-kontrollmarkeringar kvarstår för vidare bedömning.
+
+## gammu
+
+Webbplats: 399 nya och 4 rättade fuzzy. 403 verifierade via API, 100 % översatt. Release 1.45.3 (8 december 2026). msgfmt, l10n-lint, hunspell-sv och TBX kontrollerade.
