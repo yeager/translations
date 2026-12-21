@@ -94222,5 +94222,96 @@
       "other": "``SimpleLazyObject`` kommer nu att presentera mer användbara representationer i felsökningssituationer i skalet."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b2a1c94886bc7c1aef85829ed94f6741",
+    "source": {
+      "other": "The reason phrase can be customized in HTTP responses using :attr:`~django.http.HttpResponse.reason_phrase`."
+    },
+    "target": {
+      "other": "Statusfrasen kan anpassas i HTTP-svar med hjälp av :attr:`~django.http.HttpResponse.reason_phrase`."
+    },
+    "previous_target": {
+      "other": "Orsaksfrasen kan anpassas i HTTP-svar med hjälp av :attr:`~django.http.HttpResponse.reason_phrase`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb30eea1490a601a2f3d771163feedb4",
+    "source": {
+      "other": "Added ``QuerySet`` methods :meth:`~django.db.models.query.QuerySet.first` and :meth:`~django.db.models.query.QuerySet.last` which are convenience methods returning the first or last object matching the filters. Returns ``None`` if there are no objects matching."
+    },
+    "target": {
+      "other": "Metoderna :meth:`~django.db.models.query.QuerySet.first` och :meth:`~django.db.models.query.QuerySet.last` har lagts till i ``QuerySet``. De returnerar det första respektive sista objekt som matchar filtren, eller ``None`` om inget objekt matchar."
+    },
+    "previous_target": {
+      "other": "Lagt till ``QuerySet`` metoderna :meth:`~django.db.models.query.QuerySet.first` och :meth:`~django.db.models.query.QuerySet.last` som är bekvämlighetsmetoder som returnerar det första eller sista objektet som matchar filtren. Returnerar ``None`` om det inte finns några objekt som matchar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cf0ff43bb038319dbd0cb43591ec047f",
+    "source": {
+      "other": "The :class:`~django.middleware.locale.LocaleMiddleware` now stores the active language in session if it is not present there. This prevents loss of language settings after session flush, e.g. logout."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.locale.LocaleMiddleware` lagrar nu det aktiva språket i sessionen om det saknas där. Det förhindrar att språkinställningarna går förlorade när sessionen rensas, exempelvis vid utloggning."
+    },
+    "previous_target": {
+      "other": "Klassen:`~django.middleware.locale.LocaleMiddleware` lagrar nu det aktiva språket i sessionen om det inte redan finns där. Detta förhindrar förlust av språkinställningar efter sessionspolning, t.ex. utloggning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e5bbdea17795322e7253f03d8c1b867f",
+    "source": {
+      "other": ":exc:`~django.core.exceptions.SuspiciousOperation` has been differentiated into a number of subclasses, and each will log to a matching named logger under the ``django.security`` logging hierarchy. Along with this change, a ``handler400`` mechanism and default view are used whenever a ``SuspiciousOperation`` reaches the WSGI handler to return an ``HttpResponseBadRequest``."
+    },
+    "target": {
+      "other": ":exc:`~django.core.exceptions.SuspiciousOperation` har delats upp i flera underklasser som var och en loggar till en motsvarande namngiven loggare under logghierarkin ``django.security``. Dessutom används en ``handler400``-mekanism och en standardvy för att returnera ett ``HttpResponseBadRequest`` när en ``SuspiciousOperation`` når WSGI-hanteraren."
+    },
+    "previous_target": {
+      "other": ":exc:`~django.core.exceptions.SuspiciousOperation` har delats upp i ett antal underklasser, och var och en kommer att loggas till en matchande namngiven logger under ``django.security`` loggningshierarkin. Tillsammans med denna förändring används en ``handler400`` mekanism och standardvy när en ``SuspiciousOperation`` når WSGI-handlaren för att returnera en ``HttpResponseBadRequest``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c6e76b241bcfefe770ad193570205a10",
+    "source": {
+      "other": "The :class:`~django.test.SimpleTestCase` class includes a new assertion helper for testing formset errors: ``django.test.SimpleTestCase.assertFormsetError()``."
+    },
+    "target": {
+      "other": ":class:`~django.test.SimpleTestCase` har en ny kontrollmetod för att testa fel i formuläruppsättningar, ``django.test.SimpleTestCase.assertFormsetError()``."
+    },
+    "previous_target": {
+      "other": "Klassen :class:`~django.test.SimpleTestCase` innehåller en ny assertion-hjälpare för att testa formulärfel: ``django.test.SimpleTestCase.assertFormsetError()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:950a505ff0df130fff2109a8c98909fe",
+    "source": {
+      "other": "Raw queries (``Manager.raw()`` or ``cursor.execute()``) can now use the \"pyformat\" parameter style, where placeholders in the query are given as ``'%(name)s'`` and the parameters are passed as a dictionary rather than a list (except on SQLite). This has long been possible (but not officially supported) on MySQL and PostgreSQL, and is now also available on Oracle."
+    },
+    "target": {
+      "other": "Råa frågor (``Manager.raw()`` eller ``cursor.execute()``) kan nu använda parameterstilen \"pyformat\", där platshållare i frågan anges som ``\\'%(name)s\\'`` och parametrarna skickas som en ordbok i stället för en lista (utom på SQLite). Detta har länge varit möjligt, men inte officiellt stött, på MySQL och PostgreSQL och är nu även tillgängligt på Oracle."
+    },
+    "previous_target": {
+      "other": "Råa frågor (``Manager.raw()`` eller ``cursor.execute()``) kan nu använda parameterstilen \"pyformat\", där platshållare i frågan ges som ``'%(name)s'`` och parametrarna skickas som en ordbok snarare än en lista (utom på SQLite). Detta har länge varit möjligt (men inte officiellt stöds) på MySQL och PostgreSQL, och är nu också tillgängligt på Oracle."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6ee569a63a0e20254e845e5b05632671",
+    "source": {
+      "other": "In addition to the changes outlined in this section, be sure to review the :ref:`deprecation plan <deprecation-removed-in-1.6>` for any features that have been removed. If you haven't updated your code within the deprecation timeline for a given feature, its removal may appear as a backwards incompatible change."
+    },
+    "target": {
+      "other": "Utöver ändringarna i det här avsnittet bör du granska :ref:`utfasningsplanen <deprecation-removed-in-1.6>` för funktioner som har tagits bort. Om du inte har uppdaterat koden enligt tidsplanen för utfasning av en viss funktion kan borttagningen innebära en bakåtinkompatibel ändring."
+    },
+    "previous_target": {
+      "other": "Utöver de ändringar som beskrivs i det här avsnittet bör du granska :ref:`deprecation plan <deprecation-removed-in-1.6>` för alla funktioner som har tagits bort. Om du inte har uppdaterat din kod inom utfasningstiden för en viss funktion kan borttagningen av den framstå som en bakåtkompatibel ändring."
+    },
+    "readback_verified": true
   }
 ]
