@@ -117061,5 +117061,330 @@
       "other": "I äldre versioner är standardinställningen för :setting:`FILE_UPLOAD_PERMISSIONS` ``None``. Med standardinställningen :setting:`FILE_UPLOAD_HANDLERS` resulterar detta i att uppladdade filer har olika behörigheter beroende på storlek och vilken uppladdningshanterare som används."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2df0b21ca741fb1fa0429a8f72060243:l:sv",
+    "source": {
+      "other": "``FILE_UPLOAD_PERMISSIONS`` now defaults to ``0o644`` to avoid this inconsistency."
+    },
+    "target": {
+      "other": "Standardvärdet för ``FILE_UPLOAD_PERMISSIONS`` är nu ``0o644`` för att undvika den här inkonsekvensen."
+    },
+    "previous_target": {
+      "other": "``FILE_UPLOAD_PERMISSIONS`` har nu standardvärdet ``0o644`` för att undvika denna inkonsekvens."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21ecfe615ba0b4a57fba4a7031504e2f:l:sv",
+    "source": {
+      "other": "New default values for security settings"
+    },
+    "target": {
+      "other": "Nya standardvärden för säkerhetsinställningar"
+    },
+    "previous_target": {
+      "other": "Nya standardvärden för säkerhetsinställningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f10a0a6b9c0a37883c920e86257ee941:l:sv",
+    "source": {
+      "other": "To make Django projects more secure by default, some security settings now have more secure default values:"
+    },
+    "target": {
+      "other": "Vissa säkerhetsinställningar har fått säkrare standardvärden för att Django-projekt ska vara säkrare från början:"
+    },
+    "previous_target": {
+      "other": "För att göra Django-projekt säkrare som standard har vissa säkerhetsinställningar nu säkrare standardvärden:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:61c1346765b864c5de84dae739654e41:l:sv",
+    "source": {
+      "other": ":setting:`X_FRAME_OPTIONS` now defaults to ``'DENY'``."
+    },
+    "target": {
+      "other": ":setting:`X_FRAME_OPTIONS` har nu standardvärdet ``'DENY'``."
+    },
+    "previous_target": {
+      "other": ":setting:`X_FRAME_OPTIONS` är nu standardvärdet ``'DENY'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b67510469841327279ab8ce8809ab897:l:sv",
+    "source": {
+      "other": ":setting:`SECURE_CONTENT_TYPE_NOSNIFF` now defaults to ``True``."
+    },
+    "target": {
+      "other": ":setting:`SECURE_CONTENT_TYPE_NOSNIFF` har nu standardvärdet ``True``."
+    },
+    "previous_target": {
+      "other": ":setting:`SECURE_CONTENT_TYPE_NOSNIFF` är nu standardvärdet ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:17143a66863723d07504bac44c2e85d7:l:sv",
+    "source": {
+      "other": "See the *What's New* :ref:`Security section <whats-new-security-3.0>` above for more details on these changes."
+    },
+    "target": {
+      "other": "Mer information om ändringarna finns ovan i :ref:`säkerhetsavsnittet <whats-new-security-3.0>` under *Nyheter*."
+    },
+    "previous_target": {
+      "other": "Se *Vad är nytt* :ref:`Säkerhetsavsnittet <whats-new-security-3.0>` ovan för mer information om dessa ändringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:15c3a4fa39cb4881baf4864c0b27e40c:l:sv",
+    "source": {
+      "other": "``ContentType.__str__()`` now includes the model's ``app_label`` to disambiguate models with the same name in different apps."
+    },
+    "target": {
+      "other": "``ContentType.__str__()`` inkluderar nu modellens ``app_label`` för att skilja mellan modeller med samma namn i olika appar."
+    },
+    "previous_target": {
+      "other": "``ContentType.__str__()`` inkluderar nu modellens ``app_label`` för att särskilja modeller med samma namn i olika appar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:95db80ac22067b1003c47d9d004f0c10:l:sv",
+    "source": {
+      "other": "Because accessing the language in the session rather than in the cookie is deprecated, ``LocaleMiddleware`` no longer looks for the user's language in the session and :func:`django.contrib.auth.logout` no longer preserves the session's language after logout."
+    },
+    "target": {
+      "other": "Eftersom det fasas ut att läsa språket från sessionen i stället för cookien söker ``LocaleMiddleware`` inte längre efter användarens språk i sessionen. Funktionen :func:`django.contrib.auth.logout` bevarar inte heller längre språket i sessionen efter utloggning."
+    },
+    "previous_target": {
+      "other": "Eftersom åtkomst till språket i sessionen snarare än i cookien är föråldrad, letar ``LocaleMiddleware`` inte längre efter användarens språk i sessionen och :func:`django.contrib.auth.logout` bevarar inte längre sessionens språk efter utloggning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:85d5cff399ba49a8b63662fc0cd421e3:l:sv",
+    "source": {
+      "other": ":func:`django.utils.html.escape` now uses :func:`html.escape` to escape HTML. This converts ``'`` to ``&#x27;`` instead of the previous equivalent decimal code ``&#39;``."
+    },
+    "target": {
+      "other": ":func:`django.utils.html.escape` använder nu :func:`html.escape` för att HTML-escapa text. Det konverterar ``'`` till ``&#x27;`` i stället för den tidigare likvärdiga decimalentiteten ``&#39;``."
+    },
+    "previous_target": {
+      "other": ":func:`django.utils.html.escape` använder nu :func:`html.escape` för att escapa HTML. Detta konverterar ``'`` till ``&#x27;`` istället för den tidigare motsvarande decimalkoden ``'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c5e9c6eb5427878a33e874ad42000ab7:l:sv",
+    "source": {
+      "other": "The ``django-admin test -k`` option now works as the :option:`unittest -k<unittest.-k>` option rather than as a shortcut for ``--keepdb``."
+    },
+    "target": {
+      "other": "Alternativet ``django-admin test -k`` fungerar nu som :option:`unittest -k<unittest.-k>` i stället för som en genväg till ``--keepdb``."
+    },
+    "previous_target": {
+      "other": "Alternativet ``django-admin test -k`` fungerar nu som alternativet :option:`unittest -k<unittest.-k>` snarare än som en genväg för ``--keepdb``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a9aace62c87be309c7a7dad6da60162:l:sv",
+    "source": {
+      "other": "Support for ``pywatchman`` < 1.2.0 is removed."
+    },
+    "target": {
+      "other": "Stödet för ``pywatchman`` före version 1.2.0 har tagits bort."
+    },
+    "previous_target": {
+      "other": "Stöd för ``pywatchman`` < 1.2.0 har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b93a08ee79279017809366cc36dd4848:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.http.urlencode` now encodes iterable values as they are when ``doseq=False``, rather than iterating them, bringing it into line with the standard library :func:`urllib.parse.urlencode` function."
+    },
+    "target": {
+      "other": ":func:`~django.utils.http.urlencode` kodar nu itererbara värden som de är när ``doseq=False`` i stället för att iterera över dem. Därmed fungerar den som standardbibliotekets funktion :func:`urllib.parse.urlencode`."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.http.urlencode` kodar nu itererbara värden som de är när ``doseq=False``, snarare än att iterera dem, vilket gör att den är i linje med standardbibliotekets :func:`urllib.parse.urlencode`-funktion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6f4a55a2d9b20a0f526f99d6670efd5:l:sv",
+    "source": {
+      "other": "``intword`` template filter now translates ``1.0`` as a singular phrase and all other numeric values as plural. This may be incorrect for some languages."
+    },
+    "target": {
+      "other": "Mallfiltret ``intword`` översätter nu ``1.0`` till en formulering i singular och alla andra numeriska värden till plural. Det kan bli fel på vissa språk."
+    },
+    "previous_target": {
+      "other": "mallfiltret ``intword`` översätter nu ``1.0`` som en singularfras och alla andra numeriska värden som plural. Detta kan vara felaktigt för vissa språk."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:786fe99ceb2859fe1c3ef9506c7676f1:l:sv",
+    "source": {
+      "other": "Assigning a value to a model's :class:`~django.db.models.ForeignKey` or :class:`~django.db.models.OneToOneField` ``'_id'`` attribute now unsets the corresponding field. Accessing the field afterward will result in a query."
+    },
+    "target": {
+      "other": "Om ett värde tilldelas en modells attribut ``'_id'`` för :class:`~django.db.models.ForeignKey` eller :class:`~django.db.models.OneToOneField` avmarkeras nu motsvarande fält. Om fältet sedan läses görs en databasfråga."
+    },
+    "previous_target": {
+      "other": "Tilldelning av ett värde till en modells :class:`~django.db.models.ForeignKey` eller :class:`~django.db.models.OneToOneField` ``'_id'`` attribut avaktiverar nu motsvarande fält. Att komma åt fältet efteråt kommer att resultera i en fråga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:baa71090636104434d397a06f7d64f3b:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.cache.patch_vary_headers` now handles an asterisk ``'*'`` according to :rfc:`7231#section-7.1.4`, i.e. if a list of header field names contains an asterisk, then the ``Vary`` header will consist of a single asterisk ``'*'``."
+    },
+    "target": {
+      "other": ":func:`~django.utils.cache.patch_vary_headers` hanterar nu en asterisk ``'*'`` enligt :rfc:`7231#section-7.1.4`. Om en lista med rubrikfältsnamn innehåller en asterisk består HTTP-rubriken ``Vary`` alltså av en enda asterisk ``'*'``."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.cache.patch_vary_headers` hanterar nu en asterisk ``'*'`` enligt :rfc:`7231#section-7.1.4`, dvs. om en lista med namn på rubrikfält innehåller en asterisk, så kommer rubriken ``Vary`` att bestå av en enda asterisk ``'*'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a5c4dee5decd4bcdca81001bbb026ac6:l:sv",
+    "source": {
+      "other": "On MySQL 8.0.16+, ``PositiveIntegerField`` and ``PositiveSmallIntegerField`` now include a check constraint to prevent negative values in the database."
+    },
+    "target": {
+      "other": "I MySQL 8.0.16 och senare har ``PositiveIntegerField`` och ``PositiveSmallIntegerField`` nu ett kontrollvillkor som förhindrar negativa värden i databasen."
+    },
+    "previous_target": {
+      "other": "I MySQL 8.0.16+ inkluderar ``PositiveIntegerField`` och ``PositiveSmallIntegerField`` nu en kontrollbegränsning för att förhindra negativa värden i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f3ec7e9849611de63477c490d3496145:l:sv",
+    "source": {
+      "other": "``alias=None`` is added to the signature of :meth:`.Expression.get_group_by_cols`."
+    },
+    "target": {
+      "other": "``alias=None`` har lagts till i signaturen för :meth:`.Expression.get_group_by_cols`."
+    },
+    "previous_target": {
+      "other": "``alias=None`` läggs till i signaturen för :meth:`.Expression.get_group_by_cols`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:789e3f93112df0a78be6dd48b52195b3:l:sv",
+    "source": {
+      "other": "``RegexPattern``, used by :func:`~django.urls.re_path`, no longer returns keyword arguments with ``None`` values to be passed to the view for the optional named groups that are missing."
+    },
+    "target": {
+      "other": "``RegexPattern``, som används av :func:`~django.urls.re_path`, skickar inte längre nyckelordsargument med värdet ``None`` till vyn för valfria namngivna grupper som saknas."
+    },
+    "previous_target": {
+      "other": "``RegexPattern``, som används av :func:`~django.urls.re_path`, returnerar inte längre nyckelordsargument med ``None``-värden som ska skickas till vyn för de valfria namngivna grupper som saknas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:27ac3d6447bd961e1b4684803c6491b8:l:sv",
+    "source": {
+      "other": "Features deprecated in 3.0"
+    },
+    "target": {
+      "other": "Funktioner som fasas ut i version 3.0"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 3.0"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6593d94ddc7232bbbc3bae3467abaf84:l:sv",
+    "source": {
+      "other": "``django.utils.encoding.force_text()`` and ``smart_text()``"
+    },
+    "target": {
+      "other": "``django.utils.encoding.force_text()`` och ``smart_text()``"
+    },
+    "previous_target": {
+      "other": "``django.utils.encoding.force_text()`` och ``smart_text()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a0bf54b37ccfeaa33513f7ed5457e25:l:sv",
+    "source": {
+      "other": "The ``smart_text()`` and ``force_text()`` aliases (since Django 2.0) of ``smart_str()`` and ``force_str()`` are deprecated. Ignore this deprecation if your code supports Python 2 as the behavior of ``smart_str()`` and ``force_str()`` is different there."
+    },
+    "target": {
+      "other": "Aliasen ``smart_text()`` och ``force_text()`` (sedan Django 2.0) för ``smart_str()`` och ``force_str()`` fasas ut. Bortse från utfasningen om koden stöder Python 2, eftersom ``smart_str()`` och ``force_str()`` fungerar annorlunda där."
+    },
+    "previous_target": {
+      "other": "Aliasen ``smart_text()`` och ``force_text()`` (sedan Django 2.0) för ``smart_str()`` och ``force_str()`` är föråldrade. Ignorera denna föråldring om din kod stöder Python 2 eftersom beteendet för ``smart_str()`` och ``force_str()`` är annorlunda där."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3e99ae2f6d9d004a09fb60748d210c2b:l:sv",
+    "source": {
+      "other": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()``, and ``urlunquote_plus()`` are deprecated in favor of the functions that they're aliases for: :func:`urllib.parse.quote`, :func:`~urllib.parse.quote_plus`, :func:`~urllib.parse.unquote`, and :func:`~urllib.parse.unquote_plus`."
+    },
+    "target": {
+      "other": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()`` och ``urlunquote_plus()`` fasas ut till förmån för funktionerna de är alias för: :func:`urllib.parse.quote`, :func:`~urllib.parse.quote_plus`, :func:`~urllib.parse.unquote` och :func:`~urllib.parse.unquote_plus`."
+    },
+    "previous_target": {
+      "other": "``django.utils.http.urlquote()``, ``urlquote_plus()``, ``urlunquote()`` och ``urlunquote_plus()`` är avförda till förmån för de funktioner som de är alias för: :func:`urllib.parse.quote`, :func:`~urllib.parse.quote_plus`, :func:`~urllib.parse.unquote`, och :func:`~urllib.parse.unquote_plus`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75a4e407716527a8c9f6ec733d261248:l:sv",
+    "source": {
+      "other": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()``, and ``ungettext_lazy()`` are deprecated in favor of the functions that they're aliases for: :func:`django.utils.translation.gettext`, :func:`~django.utils.translation.gettext_lazy`, :func:`~django.utils.translation.gettext_noop`, :func:`~django.utils.translation.ngettext`, and :func:`~django.utils.translation.ngettext_lazy`."
+    },
+    "target": {
+      "other": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()`` och ``ungettext_lazy()`` fasas ut till förmån för funktionerna de är alias för: :func:`django.utils.translation.gettext`, :func:`~django.utils.translation.gettext_lazy`, :func:`~django.utils.translation.gettext_noop`, :func:`~django.utils.translation.ngettext` och :func:`~django.utils.translation.ngettext_lazy`."
+    },
+    "previous_target": {
+      "other": "``django.utils.translation.ugettext()``, ``ugettext_lazy()``, ``ugettext_noop()``, ``ungettext()`` och ``ungettext_lazy()`` är avförda till förmån för de funktioner som de är alias för: :func:`django.utils.translation.gettext`, :func:`~django.utils.translation.gettext_lazy`, :func:`~django.utils.translation.gettext_noop`, :func:`~django.utils.translation.ngettext` och :func:`~django.utils.translation.ngettext_lazy`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d299c93888ce1144c97e7231abe16132:l:sv",
+    "source": {
+      "other": "To limit creation of sessions and hence favor some caching strategies, :func:`django.views.i18n.set_language` will stop setting the user's language in the session in Django 4.0. Since Django 2.1, the language is always stored in the :setting:`LANGUAGE_COOKIE_NAME` cookie."
+    },
+    "target": {
+      "other": "För att begränsa antalet sessioner och därmed underlätta vissa cachningsstrategier slutar :func:`django.views.i18n.set_language` att spara användarens språk i sessionen i Django 4.0. Sedan Django 2.1 sparas språket alltid i cookien :setting:`LANGUAGE_COOKIE_NAME`."
+    },
+    "previous_target": {
+      "other": "För att begränsa skapandet av sessioner och därmed gynna vissa cachningsstrategier kommer :func:`django.views.i18n.set_language` att sluta ställa in användarens språk i sessionen i Django 4.0. Sedan Django 2.1 lagras språket alltid i :setting:`LANGUAGE_COOKIE_NAME`-cookien."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dabddb56db5434853fc234da69a0601c:l:sv",
+    "source": {
+      "other": "``django.utils.text.unescape_entities()`` is deprecated in favor of :func:`html.unescape`. Note that unlike ``unescape_entities()``, ``html.unescape()`` evaluates lazy strings immediately."
+    },
+    "target": {
+      "other": "``django.utils.text.unescape_entities()`` fasas ut till förmån för :func:`html.unescape`. Till skillnad från ``unescape_entities()`` utvärderar ``html.unescape()`` uppskjutet utvärderade strängar direkt."
+    },
+    "previous_target": {
+      "other": "``django.utils.text.unescape_entities()`` är utfasad till förmån för :func:`html.unescape`. Observera att till skillnad från ``unescape_entities()``, utvärderar ``html.unescape()`` lata strängar omedelbart."
+    },
+    "readback_verified": true
   }
 ]
