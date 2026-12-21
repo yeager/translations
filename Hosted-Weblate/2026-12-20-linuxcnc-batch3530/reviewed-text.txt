@@ -1,0 +1,242 @@
+Fullständig sökväg (reguljärt uttryck)
+Filtrera träd
+Visa i träd
+Lägg till alla underobjekt i bevakningen
+Exempel med separata referens- och gränslägesbrytare
+
+    Positiv och negativ riktning utgår från verktygets rörelse, som kan skilja sig från
+    maskinens faktiska rörelse. På en fräs rör sig till exempel ofta bordet i stället för verktyget.
+
+    Mjukvarugränserna ligger innanför gränslägesbrytarnas område.
+
+    (Vid referenskörning med brytare används gränslägesbrytarna även som referensbrytare (delad referens-/gränslägesbrytare)
+    eller så ligger referensbrytaren innanför gränslägesbrytarnas område när en separat referensbrytare används.
+
+    G53-maskinens origo ligger vanligtvis innanför mjukvarugränserna, men inte alltid.
+
+    Om en separat referensbrytare används kan referenskörningen starta på fel sida om brytaren,
+    vilket i kombination med HOME_IGNORE_LIMITS kan orsaka en kollision.
+    Det kan undvikas genom att referensbrytaren växlar läge när kammen passerar på ena sidan och behåller det läget tills kammen passerar tillbaka över utlösningspunkten.
+    Med andra ord ska referensbrytarens läge motsvara kampositionen i förhållande till brytaren (före eller efter brytaren),
+    och ligga kvar även om kammen glider förbi brytaren i samma riktning.
+
+    Avståndet mellan gränslägesbrytarna och mjukvarugränserna (-L<->A och D<-+L) visas förstorat i exemplet.
+    Observera att det finns ett avstånd mellan gränslägesbrytarna och det fysiska stoppet, så maskinen kan rulla vidare efter att förstärkaren har stängts av.
+
+Det verkar som att data i den här filen kommer från en för gammal version av PNCconf för att fortsätta.
+Ctrl+vänster musknapp
+Tidsgränsen för inläsning av G-kodsförhandsvisningen överskreds
+Öppna aktuell fil igen [Ctrl-R]
+Ställ in verktygsförskjutning för det inlästa verktyget [Ctrl-End]
+PIN-filen är tom:
+
+Om du vill använda identifieringsläget med PIN-fil måste innehållet i
+kortets PIN-fil klistras in på fliken Indata
+i hjälpfönstret innan du klickar på Identifiera kort
+Adress måste anges för Ethernet-kortet
+Kortet %s hittades inte
+Är adressen korrekt?
+%s är en enhet som inte stöds
+Ospecificerat fel med identifieringsalternativet
+Den inklistrade PIN-filen kan ha ett ogiltigt format
+Data som identifieringen returnerade är ogiltiga
+OUTM-utgång
+INM-ingång
+Använd kryssrutorna för att aktivera alternativen.
+Tryck på motsvarande informationsknapp för att
+visa eller justera parametrarna.
+%(size)s byte
+%(lines)s G-kodrader
+%s: Bild till G-kod
+Bild till G-kod
+_Spara G-kod som…
+Visa PyVCP-panel
+Fortsätta? (y/n)
+Flödeskylning 
+Uppnått varvtal 
+Joggning
+Sök
+text:
+Ersätt
+text:
+Ersätt
+alla
+Ignorera
+skiftläge
+Metrisk
+Visa
+extraskärm
+Diameter-
+läge
+Visa
+förskjutningar
+Gscreen
+helskärm
+Använd
+extrakylning vid M7
+Använd
+extrakylning vid M8
+Skrivbords-
+avisering
+Starta
+Halshow
+LinuxCNC-
+status
+Förskjutnings-
+sida
+Kör från
+rad
+Byt
+vy
+Referenskörning
+Ange
+justering
+Grafik
+Starta
+tangentbord
+Ta bort referenskörning för 
+alla
+Ta bort referenskörning för
+axeln
+Joggning
+släge
+Koordinat-
+system
+Indexera
+verktyg
+Hoppa över
+block
+Valfritt
+stopp
+Hela
+vyn
+Nästa
+flik
+Matnings-
+justering
+Snabbmatnings-
+justering
+Jogg-
+hastighet
+Jogg-
+steg
+Panorera
+vertikalt
+Panorera
+horisontellt
+Rotera
+horisontellt
+Rotera
+vertikalt
+Sök
+bakåt
+Sök
+framåt
+Läs in
+program igen
+Ersätt
+text
+Rensa
+status
+Rad
+upp
+Rad
+ner
+FRAMÅT
+BAKÅT
+säkerhetskopia av den gamla bevakningslistan sparad i
+Alternativet ”--noprefs” är aktiverat. Inställningarna sparas inte!
+Parallellportens _basadress:
+Flyttalsfel i tooledit-komponenten
+Kan inte öppna INI-filen ”%s”
+Namngiven INI-parameter #<%s> hittades inte i INI-filen ”%s”: fel=0x%x
+ERROR CLASSICLADDER – kunde inte skapa I/O-tråd för Modbus-master ...
+
+INFO CLASSICLADDER – I/O-Modbus-master: databitar %i, stoppbitar %i, paritet %i
+
+INFO CLASSICLADDER – I/O-Modbus-master (%s) har initierats!
+
+Det går inte att hämta IP-adressen från Modbus-tabellen, va?!!!
+
+INFO CLASSICLADDER – I/O-Modbus-master stängd!
+
+Problem
+Ogiltig inmatning
+(måste vara ett tal)
+Aktuell fil:
+Verktygsredigeraren körs redan
+%s
+skiljer sig från filen som anges i INI-filen:
+%s
+Axeln kör
+# Läs in Classicladder med Modbus-master (gränssnittet måste köras för Modbus)
+Det här programmet skapar konfigurationsfiler (INI och HAL) för fräsar och svarvar med steg- och riktningsstyrning, anslutna till datorns parallellport.
+
+Stepconf kräver minst 800 × 600 bildpunkters skärmupplösning.
+Inkludera stöd för Modbus-master
+Program för seriell Modbus
+Det här programmet skapar konfigurationsfiler (INI och HAL) för fräsar och svarvar som är anslutna till ett Mesa-kort.
+
+Vi rekommenderar att du börjar med mycket enkla axelalternativ och får dem att fungera. Lägg sedan till andra alternativ, till exempel spindelstyrning med frekvensomriktare eller avancerad styrning av gräns- och referensbrytare.
+Ordet $ (spindelval) saknar M3, M4, M5, M19, M51, G33, G33.1, G76, G95, G96 eller G97 som använder det
+Ordet E saknar G70, G76, M66, M67 eller M68 som använder det
+2 (W1 ned)
+2 (W1 upp)
+Vissa äldre kort kräver firmware.
+Ingen hostmot2-firmware har hämtats till mappen:
+%s
+PNCconf använder inbyggda exempel på firmwaredata så att du kan fortsätta.
+Du kan också prova identifieringsalternativet om kortet är anslutet och inte kräver att firmware läses in under körning.
+Identifieringsalternativet kräver att avancerade alternativ är aktiverade på den här sidan.
+StegGen-fas C
+StegGen-fas D
+StegGen-fas E
+StegGen-fas F
+Smart Serial 6
+Smart Serial 7
+Verktygsbyteslista:
+Programmet har stoppats – tryck på körknappen för att fortsätta.
+Programmet har startats – tryck på stoppknappen för att pausa.
+Logikdata återställda – körning pågår.
+Logikdata har återställts.
+Om ClassicLadder
+Spara SVG-fil
+Spara PNG-fil
+Visning av ClassicLadder-avsnitt
+Kommentar till den markerade stegschemaraden eller sekvenssidan
+Antal stegschemarader (%d%c används)
+Antal bitar
+Antal ord
+Antal räknare
+Antal IEC-timers
+Antal BIT-ingångsstift i HAL
+Antal BIT-utgångsstift i HAL
+Antal S32-ingångsstift i HAL
+Antal S32-utgångsstift i HAL
+Antal aritmetiska uttryck
+Antal avsnitt (%d%c används)
+Antal symboler
+Antal timers
+Antal monostabila kretsar
+Antal felbitar
+Antal flyttalsingångar i HAL
+Antal flyttalsutgångar i HAL
+Aktuell sökväg/filnamn:
+Första %I kopplad
+Första %Q kopplad
+Fel i I/O-Modbus-konfigurationen: överflöde i mappningen av I, Q, B, IQ eller WQ upptäckt ... BEGÄRT=%i, MAX=%i
+
+Överflöde upptäckt i mappningen av I, Q, B, IQ, WQ eller W ...
+Seriella databitar
+Seriell paritet
+Seriella stoppbitar
+NIVÅ
+UTFÖRLIG
+Mappa läsingångar till
+Mappa läsning av ingångsregister till
+Skrivning av hållregister mappas från
+Inställning av Modbus I/O-register
+Variabeltypen passar inte för index (måste vara ett heltal!)
+Parserfel för indexerad variabel!
+Du måste välja en läs-/skrivvariabel för en spole!
+Det finns inga fler lediga funktionsblock av den här typen ...

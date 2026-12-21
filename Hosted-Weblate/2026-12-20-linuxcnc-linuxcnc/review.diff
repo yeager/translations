@@ -1,526 +1,562 @@
-Rightside Embedded
+Full path (regex)
 - ['']
-+ ['Inbäddad till höger']
-Center Tab Embedded
++ ['Fullständig sökväg (reguljärt uttryck)']
+Filter tree
+- ['Program_filer %r misslyckades']
++ ['Filtrera träd']
+Show in Tree
+- ['Visa _program']
++ ['Visa i träd']
+Add all sub-items to watch
 - ['']
-+ ['Inbäddad flik i mitten']
-Invalid embedded tab configuration
-- ['Hal _configuration']
-+ ['Ogiltig inbäddad flikkonfiguration']
-Line with G10 does not have L0, L1, L10, L11, L2, or L20
-- ['']
-+ ['G10-raden innehåller inte L0, L1, L10, L11, L2 eller L20']
-G-code out of range
-- ['']
-+ ['G-kod utanför intervallet']
-M-code greater than 199: M%d
-- ['']
-+ ['M-kod större än 199: M%d']
-O_pen Log File
-- ['Hal _configuration']
-+ ['Öp_pna loggfil']
-S_ave Log File
-- ['_Fil']
-+ ['Spar_a loggfil']
-No channels selected
-- ['Flytta vald axel till hemmaläge']
-+ ['Inga kanaler har valts']
-You need to choose at least one channel.
-- ['']
-+ ['Du måste välja minst en kanal.']
-Attempt to configure non-existent spindle
-- ['']
-+ ['Försök att konfigurera en spindel som inte finns']
-Attempt to decrease non-existent spindle <%d>.
-- ['']
-+ ['Försök att minska en spindel som inte finns <%d>.']
-MOTION: Can't specify both names and number for digital pins
++ ['Lägg till alla underobjekt i bevakningen']
+Separate Home and Limit Switches Example
+
+    The negative and positive directions are based on Tool Movement which can be different
+    then the actual machine movement. ie on a mill typically the table moves rather then the tool.
+
+    Soft(ware) limits are inside the limit switch area.
+
+    (If using switch based homing) the homing switch(es) utilize the limit switches (shared home / limit switch)
+    or are inside the limit switch area when using a separate home switch.
+
+    The G53 machine zero origin is typically inside the soft limits area but not necessarily.
+
+    If using a separate homing switch, it's possible to start homing on the wrong side of the home switch,
+    which combined with HOME_IGNORE_LIMITS option will lead to a hard crash.
+    You can avoid this by making the home switch toggle it's state when the trip dog is on a particular side until it returns passed the trip point again.
+    Said another way, the home switch state must represent the position of the dog relative to the switch (ie before or after the switch),
+    and must stay that way even if the dog coasts past the switch in the same direction.
+
+    The distance between the limit switches and soft limits (-L<->A and D<-+L) is magnified in this example
+    Note that there is distance between the limit switches and actual physical hard contact for coasting after the amplifier is disabled.
 
 - ['']
-+ ['MOTION: Det går inte att ange både namn och nummer för digitala stift\n']
-MOTION: Can't specify both names and number for analog pins
++ ['Exempel med separata referens- och gränslägesbrytare\n\n    Positiv och negativ riktning utgår från verktygets rörelse, som kan skilja sig från\n    maskinens faktiska rörelse. På en fräs rör sig till exempel ofta bordet i stället för verktyget.\n\n    Mjukvarugränserna ligger innanför gränslägesbrytarnas område.\n\n    (Vid referenskörning med brytare används gränslägesbrytarna även som referensbrytare (delad referens-/gränslägesbrytare)\n    eller så ligger referensbrytaren innanför gränslägesbrytarnas område när en separat referensbrytare används.\n\n    G53-maskinens origo ligger vanligtvis innanför mjukvarugränserna, men inte alltid.\n\n    Om en separat referensbrytare används kan referenskörningen starta på fel sida om brytaren,\n    vilket i kombination med HOME_IGNORE_LIMITS kan orsaka en kollision.\n    Det kan undvikas genom att referensbrytaren växlar läge när kammen passerar på ena sidan och behåller det läget tills kammen passerar tillbaka över utlösningspunkten.\n    Med andra ord ska referensbrytarens läge motsvara kampositionen i förhållande till brytaren (före eller efter brytaren),\n    och ligga kvar även om kammen glider förbi brytaren i samma riktning.\n\n    Avståndet mellan gränslägesbrytarna och mjukvarugränserna (-L<->A och D<-+L) visas förstorat i exemplet.\n    Observera att det finns ett avstånd mellan gränslägesbrytarna och det fysiska stoppet, så maskinen kan rulla vidare efter att förstärkaren har stängts av.\n']
+It seems data in this file is from too old of a version of PNCConf to continue.
+- ['']
++ ['Det verkar som att data i den här filen kommer från en för gammal version av PNCconf för att fortsätta.']
+Ctrl+Left Button
+- ['']
++ ['Ctrl+vänster musknapp']
+G-code preview loading timed out
+- ['']
++ ['Tidsgränsen för inläsning av G-kodsförhandsvisningen överskreds']
+Reopen current file [Ctrl-R]
+- ['Öppna om nuvarande fil [Control-R]']
++ ['Öppna aktuell fil igen [Ctrl-R]']
+Set tool offset for loaded tool [Ctrl-End]
+- ['Använd nuvarande läge som G54 förskutning för vald axel']
++ ['Ställ in verktygsförskjutning för det inlästa verktyget [Ctrl-End]']
+PIN file is empty:
 
 - ['']
-+ ['MOTION: Det går inte att ange både namn och nummer för analoga stift\n']
-MOTION: Can't specify both names and number for misc error
-
++ ['PIN-filen är tom:\n']
+To use PIN file discovery mode, the contents of the
 - ['']
-+ ['MOTION: Det går inte att ange både namn och nummer för misc-fel\n']
-Expand All
++ ['Om du vill använda identifieringsläget med PIN-fil måste innehållet i']
+cards PIN file needs to be pasted into the Input tab
 - ['']
-+ ['Expandera alla']
-Collapse All
-- ['_Kopiera']
-+ ['Fäll ihop alla']
-HAL command :
-- ['MDI-Kommando:']
-+ ['HAL-kommando:']
-Update interval for this session (ms)
++ ['kortets PIN-fil klistras in på fliken Indata']
+of the Help window before clicking Board Discovery
 - ['']
-+ ['Uppdateringsintervall för den här sessionen (ms)']
-Value out of range
++ ['i hjälpfönstret innan du klickar på Identifiera kort']
+Address is required for ethernet card
 - ['']
-+ ['Värde utanför intervallet']
-Save G-code as
-- ['Aktiva G-Koder']
-+ ['Spara G-kod som']
-You are using a realtime version of LinuxCNC but didn't load a realtime kernel so testing / tuning of hardware is                 unavailable.
-This is possibly because you updated the OS and it doesn't automatically load the RTAI kernel anymore.
-You are using the {} kernel.
-You need to use kernel:
++ ['Adress måste anges för Ethernet-kortet']
+%s board was not found
 - ['']
-+ ['Du använder en realtidsversion av LinuxCNC men har inte startat en realtidskärna. Därför går det inte att testa eller trimma maskinvaran.\nDet kan bero på att du har uppdaterat operativsystemet och att RTAI-kärnan inte längre startas automatiskt.\nDu använder kärnan {}.\nDu måste använda kärnan:']
-
-
-
-########################################
++ ['Kortet %s hittades inte']
+Is the address correct?
 - ['']
-+ ['\n\n\n########################################']
-# The following variables are available for fine tuning some parameters.
++ ['Är adressen korrekt?']
+%s is an unsupported device
 - ['']
-+ ['# Följande variabler kan användas för att finjustera vissa parametrar.']
-# To use any of these, uncomment the required setp line and set an appropriate value.
-
++ ['%s är en enhet som inte stöds']
+Unspecified Error with Discovery option
 - ['']
-+ ['# Om du vill använda någon av dem tar du bort kommentartecknet framför motsvarande setp-rad och anger ett lämpligt värde.\n']
-# Dampen excessive noise on the arc voltage input
++ ['Ospecificerat fel med identifieringsalternativet']
+The pasted PIN file may be an invalid format
 - ['']
-+ ['# Dämpa kraftigt brus på ingången för ljusbågsspänning']
-# default = 0 (volts)
++ ['Den inklistrade PIN-filen kan ha ett ogiltigt format']
+The data returned from discovery is invalid
 - ['']
-+ ['# standardvärde = 0 (volt)']
-# The time delay from losing the arc ok signal until QtPlasmaC reacts to the arc loss.
-- ['']
-+ ['# Tidsfördröjningen från att Arc-OK-signalen försvinner tills QtPlasmaC reagerar på att ljusbågen slocknat.']
-# default = 0.0 (seconds)
-- ['']
-+ ['# standardvärde = 0.0 (sekunder)']
-# For mode 0 Arc-OK only, the number of consecutive readings within the threshold that are required to set the Arc-OK signal.
-- ['']
-+ ['# Endast för läge 0 med Arc-OK: antal mätvärden i följd inom gränsvärdet som krävs för att aktivera Arc-OK-signalen.']
-# default = 6
-- ['']
-+ ['# standardvärde = 6']
-# For mode 0 Arc-OK only, the maximum voltage deviation that is allowed for a valid voltage to set the Arc OK signal.
-- ['']
-+ ['# Endast för läge 0 med Arc-OK: största tillåtna spänningsavvikelse för att en spänning ska godkännas och aktivera Arc-OK-signalen.']
-# default = 10 (volts)
-- ['']
-+ ['# standardvärde = 10 (volt)']
-# The voltage above and below 0V that will display as 0V. Prevents small fluctuations from flickering the voltage display.
-- ['']
-+ ['# Spänningar över och under 0 V som visas som 0 V. Förhindrar att små variationer får spänningsvisningen att blinka.']
-# The distance (in millimeters) away from the Z MAX_LIMIT that QtPlasmaC will allow the Z axis to travel while under machine control.
-- ['']
-+ ['# Avståndet (i millimeter) från Z MAX_LIMIT som Z-axeln får röra sig inom när maskinstyrningen är aktiv.']
-# default = 5 (mm)
-- ['']
-+ ['# standardvärde = 5 (mm)']
-# The required number of consecutive times that the threshold has been exceeded before applying the void lock to the THC.
-- ['']
-+ ['# Antal gånger i följd som gränsvärdet måste överskridas innan THC spärras.']
-# default = 2
-- ['']
-+ ['# standardvärde = 2']
-Bottom
-- ['']
-+ ['Nederkant']
-Top
-- ['Av_bryt']
-+ ['Överkant']
-DRO Position:
-- ['Position:']
-+ ['DRO-position:']
-Flash Error Message:
-- ['']
-+ ['Felmeddelande för Flash:']
-Hide Start Button:
-- ['Scrollhjulsknapp']
-+ ['Dölj startknappen:']
-Hide Pause Button:
-- ['Spindelbroms på']
-+ ['Dölj pausknappen:']
-Hide Stop Button:
-- ['Scrollhjulsknapp']
-+ ['Dölj stoppknappen:']
-# **** This is for info only ****
-- ['']
-+ ['# **** Endast information ****']
-# These are to ease setting custom component's parameters in a custom HAL file
-- ['']
-+ ['# Dessa rader gör det enklare att ställa in parametrar för en anpassad komponent i en egen HAL-fil']
-# The values below should be 25% larger than MAX_VELOCITY and MAX_ACCELERATION
-- ['']
-+ ['# Värdena nedan bör vara 25 % högre än MAX_VELOCITY och MAX_ACCELERATION']
-# If using BACKLASH compensation STEPGEN_MAXACCEL should be 100% larger.
-- ['']
-+ ['# Vid BACKLASH-kompensation bör STEPGEN_MAXACCEL vara 100 % högre.']
-# these are in nanoseconds
-- ['']
-+ ['# dessa värden anges i nanosekunder']
-# MAX_VEL & MAX_ACC need to be twice the corresponding joint value
-- ['']
-+ ['# MAX_VEL och MAX_ACC måste vara dubbelt så stora som motsvarande ledvärden']
-# connect selectable mpg jog speeds 
-- ['']
-+ ['# anslut valbara MPG-joggningshastigheter ']
-# ---jogwheel signals to mesa encoder - shared MPG---
-- ['']
-+ ['# ---jogghjulssignaler till Mesa-pulsgivare – delad MPG---']
-#       for axis %s MPG
-- ['']
-+ ['#       för MPG på axel %s']
-# ---jogwheel signals to mesa encoder - %s axis MPG---
-- ['']
-+ ['# ---jogghjulssignaler till Mesa-pulsgivare – MPG för axel %s---']
-# connect selectable mpg jog increments 
-- ['']
-+ ['# anslut valbara MPG-joggningssteg ']
-# ---feed override signals to mesa encoder - mpg---
-- ['']
-+ ['# ---matningsjusteringssignaler till Mesa-pulsgivare – MPG---']
-# connect feed override increments - MPG
-- ['']
-+ ['# anslut matningsjusteringssteg – MPG']
-# connect feed override increments - switches
-- ['']
-+ ['# anslut matningsjusteringssteg – brytare']
-# ---max velocity override signals to mesa encoder - mpg---
-- ['']
-+ ['# ---maxhastighetsjusteringens signaler till Mesa-pulsgivare – MPG---']
-# connect max velocity override increments - MPG
-- ['']
-+ ['# anslut maxhastighetsjusteringens steg – MPG']
-# connect max velocity override increments - switches
-- ['']
-+ ['# anslut maxhastighetsjusteringens steg – brytare']
-# ---spindle override signals to mesa encoder - mpg---
-- ['']
-+ ['# ---spindeljusteringens signaler till Mesa-pulsgivare – MPG---']
-# connect spindle override increments - MPG
-- ['Matnings överjusterning (%): #guessing again']
-+ ['# anslut spindeljusteringens steg – MPG']
-# connect spindle override increments 
-- ['Matnings överjusterning (%): #guessing again']
-+ ['# anslut spindeljusteringens steg ']
-
-# ---QTPLASMAC TOOLCHANGE PASSTHROUGH---
-- ['']
-+ ['\n# ---GENOMKOPPLING FÖR VERKTYGSBYTE I QTPLASMAC---']
-#    Automation Direct GS2 VFD for spindle control
-- ['']
-+ ['#    Automation Direct GS2-frekvensomriktare för spindelstyrning']
-#    The communications switches must be set to RS-232C
-- ['']
-+ ['#    Kommunikationsbrytarna måste vara inställda på RS-232C']
-#    The motor parameters must be set to match the motor
-- ['']
-+ ['#    Motorparametrarna måste ställas in för den aktuella motorn']
-#    P3.00 (Source of Operation Command) must be set to Operation determined by RS-485 interface, 03 or 04
-- ['']
-+ ['#    P3.00 (källa för driftkommando) måste vara inställt på drift via RS-485-gränssnittet: 03 eller 04']
-#    P4.00 (Source of Frequency Command) must be set to Frequency determined by RS232C/RS485 communication interface, 05
-- ['']
-+ ['#    P4.00 (källa för frekvenskommando) måste vara inställt på frekvens via RS232C/RS485-gränssnittet: 05']
-#    P9.01 (Transmission Speed) must be set to the specified baud, 9600 = 01
-- ['']
-+ ['#    P9.01 (överföringshastighet) måste ställas in på angiven baudhastighet; 9600 = 01']
-#    P9.02 (Communication Protocol) must be set to "Modbus RTU mode, 8 data bits, no parity, 2 stop bits", 03
-- ['']
-+ ['#    P9.02 (kommunikationsprotokoll) måste vara inställt på ”Modbus RTU mode, 8 data bits, no parity, 2 stop bits”: 03']
-#    Misubishi FR VFD for spindle control
-- ['']
-+ ['#    Mitsubishi FR-frekvensomriktare för spindelstyrning']
-#  SPINDLE
-- ['']
-+ ['#  SPINDEL']
-# -- BLDC setup --
-- ['']
-+ ['# -- BLDC-inställning --']
-# ---TPPWM Generator signals/setup---
-- ['']
-+ ['# ---signaler/inställning för TPPWM-generator---']
-# six output 3pwg
-- ['']
-+ ['# sex utgångar 3pwg']
-# three output 3pwg
-- ['']
-+ ['# tre utgångar 3pwg']
-# TODO write some commands!
-- ['']
-+ ['# TODO: skriv några kommandon!']
-# ---8i20 amplifier card signals/setup---
-- ['']
-+ ['# ---signaler/inställning för 8i20-förstärkarkort---']
-# ---PWM Generator signals/setup---
-- ['']
-+ ['# ---signaler/inställning för PWM-generator---']
-# enable _all_ sserial pwmgens
-- ['']
-+ ['# aktivera _alla_ sserial-pwmgens']
-# Step Gen signals/setup for tandem axis
-- ['']
-+ ['# steggen-signaler/inställning för tandemaxel']
-# Step Gen signals/setup
-- ['']
-+ ['# steggen-signaler/inställning']
-# ---closedloop stepper signals---
-- ['']
-+ ['# ---signaler för stegmotor med sluten reglering---']
-# ---Encoder feedback signals/setup---
-- ['']
-+ ['# ---signaler/inställning för pulsgivaråterkoppling---']
-# ---Resolver feedback signals/setup---
-- ['']
-+ ['# ---signaler/inställning för resolveråterkoppling---']
-# ---setup spindle control signals---
-- ['']
-+ ['# ---inställning av spindelstyrningssignaler---']
-# ---Setup spindle at speed signals---
-- ['']
-+ ['# ---inställning av signaler för uppnått spindelvarvtal---']
-# ---setup home / limit switch signals---
-- ['']
-+ ['# ---inställning av referens- och gränslägesbrytare---']
-# external input signals
-- ['']
-+ ['# externa insignaler']
-# external output signals
-- ['']
-+ ['# externa utsignaler']
-
-# ---PLASMA INPUT DEBOUNCE---
-- ['']
-+ ['\n# ---AVSTUDSNING AV PLASMAINGÅNGAR---']
-#values for these are in custom.hal
-- ['']
-+ ['# värdena anges i custom.hal']
-
-# ---JOINT ASSOCIATED WITH THE Z AXIS---
-- ['']
-+ ['\n# ---LED KOPPLAD TILL Z-AXELN---']
-
-# ---PLASMA INPUTS---
-- ['']
-+ ['\n# ---PLASMAINGÅNGAR---']
-# ---all modes---
-- ['']
-+ ['# ---alla lägen---']
-# ---modes 0 & 1
-- ['']
-+ ['# ---läge 0 och 1']
-# ---modes 1 & 2
-- ['']
-+ ['# ---läge 1 och 2']
-# ---mode 2
-- ['']
-+ ['# ---läge 2']
-
-# ---PLASMA OUTPUTS---
-- ['']
-+ ['\n# ---PLASMAUTGÅNGAR---']
-
-# ---ARC VOLTAGE ENCODER---
-- ['']
-+ ['\n# ---LJUSBÅGSSPÄNNINGENS PULSGIVARE---']
-
-# ---OHMIC SENSE LINK---
-- ['']
-+ ['\n# ---LÄNK FÖR OHMSK AVKÄNNING---']
-
-# ---COMMON PLASMAC DEBOUNCE---
-- ['']
-+ ['\n# ---GEMENSAM AVSTUDSNING FÖR PLASMA---']
-# for the float and ohmic inputs each increment in delay is
-- ['']
-+ ['# för flyt- och ohmingångarna motsvarar varje fördröjningssteg']
-# is a 0.001mm (0.00004") increase in any probed height result
-- ['']
-+ ['# en ökning med 0.001mm (0.00004") av det uppmätta höjdresultatet']
-# set to zero if using internal ohmic sensing
-- ['']
-+ ['# sätt till noll vid intern ohmisk avkänning']
-
-# ---OHMIC SENSE CONTACT DEBOUNCE---
-- ['']
-+ ['\n# ---AVSTUDSNING AV OHMSK AVKÄNNINGSKONTAKT---']
-Mesa Board Discovery<
-- ['']
-+ ['Identifiering av Mesa-kort<']
-All the necessary info has now been gathered. 
-Click "Done" to write your configuration files to disk.
-
-If you experience lockups while running LinuxCNC:
--Decrease the maximum velocity which will have the effect of increasing BASE_PERIOD.
-
-If you experience lost steps while running LinuxCNC:
--First verify that you entered the proper timings for your stepper drivers. 
--Then run a more thorough latency test as described on the linuxcnc.org wiki.
-https://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
-
-If you experience the "Unexpected Realtime Delay" message:
--Run a more thorough latency test as described on the linuxcnc.org wiki: 
-https://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
-- ['']
-+ ['All nödvändig information har nu samlats in. \nKlicka på ”Klart” för att skriva konfigurationsfilerna till disken.\n\nOm LinuxCNC låser sig under körning:\n– sänk maxhastigheten, vilket ökar BASE_PERIOD.\n\nOm steg går förlorade under körning av LinuxCNC:\n– kontrollera först att du har angett rätt tidsvärden för stegmotordrivarna. \n– kör sedan ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin.\nhttps://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting\n\nOm meddelandet ”Unexpected Realtime Delay” visas:\n– kör ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin: \nhttps://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting']
-_Up     
-- ['']
-+ ['_Upp     ']
-_Down
-- ['']
-+ ['_Ned']
-_Jump to
-- ['']
-+ ['_Hoppa till']
-G-code
++ ['Data som identifieringen returnerade är ogiltiga']
+OUTM Output
 - ['Spindel:']
-+ ['G-kod']
-Command
-- ['MDI-Kommando:']
-+ ['Kommando']
-ERROR loading halshow
++ ['OUTM-utgång']
+INM Input
 - ['']
-+ ['FEL VID INLÄSNING AV HALSHOW']
-CLR
++ ['INM-ingång']
+Use the checkboxes to enable options.
+Press the corresponding info button to
+show / adjust parameters.
 - ['']
-+ ['Rensa']
-DEL
++ ['Använd kryssrutorna för att aktivera alternativen.\nTryck på motsvarande informationsknapp för att\nvisa eller justera parametrarna.']
+%(size)s bytes
+%(lines)s G-code lines
 - ['']
-+ ['Radera']
-mm → in
++ ['%(size)s byte\n%(lines)s G-kodrader']
+%s: Image to G-code
 - ['']
-+ ['mm → tum']
-in → mm
++ ['%s: Bild till G-kod']
+Image to G-code
+- ['Aktiva G-Koder']
++ ['Bild till G-kod']
+_Save G-code as...
+- ['Aktiva G-Koder']
++ ['_Spara G-kod som…']
+Show PyVCP pan_el
 - ['']
-+ ['tum → mm']
-Cannot jog while jog-inhibit is active.
++ ['Visa PyVCP-panel']
+Continue? (y/n)
 - ['']
-+ ['Det går inte att jogga när joggningsspärren är aktiv.']
-MOTION: module_intfc() failed
-
++ ['Fortsätta? (y/n)']
+Flood 
+- ['Kylvätska:']
++ ['Flödeskylning ']
+At Speed 
+- ['Matnings överjusterning (%): #guessing again']
++ ['Uppnått varvtal ']
+Jog mode
 - ['']
-+ ['MOTION: module_intfc() misslyckades\n']
-MOTION: tp_init() failed
-
++ ['Joggning']
+Search
+Text:
+- ['Position:']
++ ['Sök\ntext:']
+Replace
+Text:
+- ['Position:']
++ ['Ersätt\ntext:']
+Replace
+All
+- ['Position:']
++ ['Ersätt\nalla']
+Ignore
+Case
 - ['']
-+ ['MOTION: tp_init() misslyckades\n']
-MOTION: homing_init() failed
-
++ ['Ignorera\nskiftläge']
+Metric
 - ['']
-+ ['MOTION: homing_init() misslyckades\n']
-%d µs
++ ['Metrisk']
+Display
+Aux Screen
+- ['Använd _tum']
++ ['Visa\nextraskärm']
+Diameter
+Mode
 - ['']
-+ ['%d µs']
++ ['Diameter-\nläge']
+Show
+Offsets
+- ['Visa EM_C Status']
++ ['Visa\nförskjutningar']
+Gscreen
+Fullscreen
+- ['']
++ ['Gscreen\nhelskärm']
+On M7 Use
+Aux Coolant
+- ['']
++ ['Använd\nextrakylning vid M7']
+On M8 Use
+Aux Coolant
+- ['']
++ ['Använd\nextrakylning vid M8']
+Desktop
+Notification
+- ['']
++ ['Skrivbords-\navisering']
+Launch
 Halshow
 - ['']
-+ ['Halshow']
- SETTINGS 
++ ['Starta\nHalshow']
+LinuxCNC
+Status
+- ['Visa EM_C Status']
++ ['LinuxCNC-\nstatus']
+Offset
+Page
+- ['Försjutning']
++ ['Förskjutnings-\nsida']
+Run At
+Line
 - ['']
-+ [' INSTÄLLNINGAR ']
-Pin
++ ['Kör från\nrad']
+Change 
+View
 - ['']
-+ ['Stift']
-Signal
-- ['Hal _configuration']
-+ ['Signal']
-Watchlist cleared
++ ['Byt\nvy']
+Homing
 - ['']
-+ ['Bevakningslistan har tömts']
-added
++ ['Referenskörning']
+Set
+Override
+- ['Matnings överjusterning (%): #guessing again']
++ ['Ange\njustering']
+Graphics
 - ['']
-+ ['har lagts till']
-Update interval (in ms)
++ ['Grafik']
+Launch
+Keyboard
 - ['']
-+ ['Uppdateringsintervall (ms)']
-Column width for value in watch tab
++ ['Starta\ntangentbord']
+Unhome 
+All
+- ['Hemmaläge']
++ ['Ta bort referenskörning för \nalla']
+Unhome
+Axis
+- ['Hemmaläge']
++ ['Ta bort referenskörning för\naxeln']
+Jogging
+Mode
 - ['']
-+ ['Kolumnbredd för värdet på bevakningsfliken']
-Override format string (leave empty for default)
++ ['Joggning\nsläge']
+coordinate
+System
 - ['']
-+ ['Åsidosätt formatsträng (lämna tomt för standardformat)']
-Float
++ ['Koordinat-\nsystem']
+Index
+Tool
+- ['Inget verktyg']
++ ['Indexera\nverktyg']
+Block
+Delete
 - ['']
-+ ['Flyttal']
-Integer
-- ['']
-+ ['Heltal']
-Always on top
-(Note: May not working with all desktop environments)
-- ['']
-+ ['Alltid överst\n(Obs! Fungerar kanske inte i alla skrivbordsmiljöer)']
-Remember watchlist
-- ['']
-+ ['Kom ihåg bevakningslistan']
-Settings stored in: 
-- ['']
-+ ['Inställningarna sparas i: ']
-already in list
-- ['']
-+ ['finns redan i listan']
-Add as Pin(s)
-- ['Hal _configuration']
-+ ['Lägg till som stift']
-Add as Signal(s)
-- ['Hal _configuration']
-+ ['Lägg till som signaler']
-Add as Param(s)
-- ['']
-+ ['Lägg till som parametrar']
-removed from list
-- ['']
-+ ['har tagits bort från listan']
-loaded
-- ['_Ladda om']
-+ ['inläst']
-Integer (disabled by "--iformat" argument)
-- ['']
-+ ['Heltal (inaktiverat av argumentet ”--iformat”)']
-Float (disabled by "--fformat" argument)
-- ['']
-+ ['Flyttal (inaktiverat av argumentet ”--fformat”)']
-no 'sub' found in file
-- ['']
-+ ['hittade inget ”sub” i filen']
-no 'endsub' found in file
-- ['']
-+ ['hittade inget ”endsub” i filen']
-# ---digital potentiometer output signals/setup---
-- ['']
-+ ['# ---signaler/inställning för digital potentiometerutgång---']
-Zero
-Rotational
++ ['Hoppa över\nblock']
+Optional
+Stop
 - ['Position:']
-+ ['Nollställ\nrotation']
-j%d hit limit in home state %d
++ ['Valfritt\nstopp']
+Full
+View
+- ['V_y']
++ ['Hela\nvyn']
+Next
+Tab
 - ['']
-+ ['j%d nådde gränsläget i referensläge %d']
-j%d end of move in home state %d
++ ['Nästa\nflik']
+Feed
+Override
+- ['Matnings överjusterning (%): #guessing again']
++ ['Matnings-\njustering']
+Rapid
+Override
+- ['Matnings överjusterning (%): #guessing again']
++ ['Snabbmatnings-\njustering']
+Jog
+Speed
 - ['']
-+ ['j%d avslutade rörelsen i referensläge %d']
-homing.c Unexpected joint=%d jseq=%d current_seq=%d
++ ['Jogg-\nhastighet']
+Jog
+Increments
+- ['']
++ ['Jogg-\nsteg']
+Pan
+Vertical
+- ['']
++ ['Panorera\nvertikalt']
+Pan
+Horizontal
+- ['Position:']
++ ['Panorera\nhorisontellt']
+Rotate
+Horiontal
+- ['Position:']
++ ['Rotera\nhorisontellt']
+Rotate
+Vertical
+- ['Position:']
++ ['Rotera\nvertikalt']
+Search
+Bwd
+- ['']
++ ['Sök\nbakåt']
+Search
+Fwd
+- ['']
++ ['Sök\nframåt']
+Reload
+Program
+- ['Kör program']
++ ['Läs in\nprogram igen']
+Replace
+Text
+- ['Position:']
++ ['Ersätt\ntext']
+Clear
+status
+- ['']
++ ['Rensa\nstatus']
+Line
+Up
+- ['']
++ ['Rad\nupp']
+Line
+Down
+- ['']
++ ['Rad\nner']
+FWD
+- ['']
++ ['FRAMÅT']
+REV
+- ['']
++ ['BAKÅT']
+saved backup for old watchlist in
+- ['']
++ ['säkerhetskopia av den gamla bevakningslistan sparad i']
+"--noprefs" option set. Settings will not be saved!
+- ['']
++ ['Alternativet ”--noprefs” är aktiverat. Inställningarna sparas inte!']
+Parport _Base Address:
+- ['']
++ ['Parallellportens _basadress:']
+Tooledit widget float error
+- ['']
++ ['Flyttalsfel i tooledit-komponenten']
+can't open INI file '%s'
+- ['']
++ ['Kan inte öppna INI-filen ”%s”']
+Named INI parameter #<%s> not found in INI file '%s': error=0x%x
+- ['']
++ ['Namngiven INI-parameter #<%s> hittades inte i INI-filen ”%s”: fel=0x%x']
+ERROR CLASSICLADDER-   Failed to create thread I/O Modbus master...
 
 - ['']
-+ ['homing.c Oväntad led=%d jseq=%d current_seq=%d\n']
-Cannot unhome invalid joint %d (max %d)
++ ['ERROR CLASSICLADDER – kunde inte skapa I/O-tråd för Modbus-master ...\n']
+INFO CLASSICLADDER---I/O Modbus master Data bits %i Stop bits %i Parity %i
 
 - ['']
-+ ['Det går inte att ta bort referenskörningen för ogiltig led %d (max %d)\n']
-Cannot unhome extrajoint <%d> with motion enabled
++ ['INFO CLASSICLADDER – I/O-Modbus-master: databitar %i, stoppbitar %i, paritet %i\n']
+INFO CLASSICLADDER---I/O Modbus master (%s) init ok !
 
 - ['']
-+ ['Det går inte att ta bort referenskörningen för extraled <%d> när rörelsen är aktiverad\n']
-Cannot unhome while homing, joint %d
++ ['INFO CLASSICLADDER – I/O-Modbus-master (%s) har initierats!\n']
+Not able to retrieve IP address in Modbus table, huhh?!!!
 
 - ['']
-+ ['Det går inte att ta bort referenskörningen medan led %d referenskörs\n']
-Cannot unhome while moving, joint %d
++ ['Det går inte att hämta IP-adressen från Modbus-tabellen, va?!!!\n']
+INFO CLASSICLADDER---I/O Modbus master closed!
 
 - ['']
-+ ['Det går inte att ta bort referenskörningen medan led %d rör sig\n']
-Cannot unhome inactive joint %d
++ ['INFO CLASSICLADDER – I/O-Modbus-master stängd!\n']
+Problem
+- ['']
++ ['Problem']
+Bad Entry
+- ['Ignorera Ändlägen']
++ ['Ogiltig inmatning']
+(must be a number)
+- ['']
++ ['(måste vara ett tal)']
+Current file:
+- ['Öppna om nuvarande fil [Control-R]']
++ ['Aktuell fil:']
+Tooledit already running
+- ['']
++ ['Verktygsredigeraren körs redan']
+%s
+- ['']
++ ['%s']
+differs from the the ini specified file:
+%s
+- ['']
++ ['skiljer sig från filen som anges i INI-filen:\n%s']
+Axis is Running
+- ['']
++ ['Axeln kör']
+# Load Classicladder with Modbus master included (GUI must run for Modbus)
+- ['']
++ ['# Läs in Classicladder med Modbus-master (gränssnittet måste köras för Modbus)']
+This program creates configuration files (INI and HAL) for "step and direction" milling machines and lathes connected to the PC parallel port.
+
+Stepconf requires a minimum 800 X 600 display resolution.
+- ['']
++ ['Det här programmet skapar konfigurationsfiler (INI och HAL) för fräsar och svarvar med steg- och riktningsstyrning, anslutna till datorns parallellport.\n\nStepconf kräver minst 800 × 600 bildpunkters skärmupplösning.']
+Include Modbus master support
+- ['']
++ ['Inkludera stöd för Modbus-master']
+Serial Modbus program
+- ['Pausa program']
++ ['Program för seriell Modbus']
+This program creates configuration files (INI and HAL) for milling machines and lathes connected to a Mesa Card.
+
+It is a recommended strategy to start with very basic axes options, get them functional then go back and add other options such as VFD spindle control  or advanced limit/home control etc.
+- ['']
++ ['Det här programmet skapar konfigurationsfiler (INI och HAL) för fräsar och svarvar som är anslutna till ett Mesa-kort.\n\nVi rekommenderar att du börjar med mycket enkla axelalternativ och får dem att fungera. Lägg sedan till andra alternativ, till exempel spindelstyrning med frekvensomriktare eller avancerad styrning av gräns- och referensbrytare.']
+$ (spindle selection) word with no M3, M4, M5, M19, M51, G33, G33.1, G76, G95, G96 or G97 to use it
+- ['']
++ ['Ordet $ (spindelval) saknar M3, M4, M5, M19, M51, G33, G33.1, G76, G95, G96 eller G97 som använder det']
+E word with no G70, G76, M66, M67 or M68 to use it
+- ['']
++ ['Ordet E saknar G70, G76, M66, M67 eller M68 som använder det']
+2 (W1 down)
+- ['']
++ ['2 (W1 ned)']
+2 (W1 up)
+- ['']
++ ['2 (W1 upp)']
+Some older cards require firmware.
+You have no hostmot2 firmware downloaded in folder:
+%s
+PNCconf will use It's internal firmware data samples so you can continue.
+You could also try the discovery option if your card is connected and doesn't require firmware to be loaded at run time.
+Discovery option requires the advanced options checked on this page.
+- ['']
++ ['Vissa äldre kort kräver firmware.\nIngen hostmot2-firmware har hämtats till mappen:\n%s\nPNCconf använder inbyggda exempel på firmwaredata så att du kan fortsätta.\nDu kan också prova identifieringsalternativet om kortet är anslutet och inte kräver att firmware läses in under körning.\nIdentifieringsalternativet kräver att avancerade alternativ är aktiverade på den här sidan.']
+StepGen Phase-C
+- ['Blockvis körning av program']
++ ['StegGen-fas C']
+StepGen Phase-D
+- ['Blockvis körning av program']
++ ['StegGen-fas D']
+StepGen Phase-E
+- ['Blockvis körning av program']
++ ['StegGen-fas E']
+StepGen Phase-F
+- ['Blockvis körning av program']
++ ['StegGen-fas F']
+Smart Serial 6
+- ['']
++ ['Smart Serial 6']
+Smart Serial 7
+- ['']
++ ['Smart Serial 7']
+Tool Change List:
+- ['']
++ ['Verktygsbyteslista:']
+Stopped program - press run button to continue.
+- ['']
++ ['Programmet har stoppats – tryck på körknappen för att fortsätta.']
+Started program - press stop to pause.
+- ['']
++ ['Programmet har startats – tryck på stoppknappen för att pausa.']
+Reset logic data - Now running.
+- ['']
++ ['Logikdata återställda – körning pågår.']
+Reset logic data done.
+- ['']
++ ['Logikdata har återställts.']
+About ClassicLadder
+- ['']
++ ['Om ClassicLadder']
+Save SVG File
+- ['_Fil']
++ ['Spara SVG-fil']
+Save PNG File
+- ['_Fil']
++ ['Spara PNG-fil']
+ClassicLadder Section Display
+- ['']
++ ['Visning av ClassicLadder-avsnitt']
+Comment of the current selected ladder rung or sequential page
+- ['']
++ ['Kommentar till den markerade stegschemaraden eller sekvenssidan']
+Number of rungs (%d%c used)
+- ['']
++ ['Antal stegschemarader (%d%c används)']
+Number of Bits
+- ['']
++ ['Antal bitar']
+Number of Words
+- ['']
++ ['Antal ord']
+Number of Counters
+- ['']
++ ['Antal räknare']
+Number of Timers IEC
+- ['']
++ ['Antal IEC-timers']
+Number of BIT Inputs HAL pins
+- ['']
++ ['Antal BIT-ingångsstift i HAL']
+Number of BIT Outputs HAL pins
+- ['']
++ ['Antal BIT-utgångsstift i HAL']
+Number of S32in HAL pins
+- ['']
++ ['Antal S32-ingångsstift i HAL']
+Number of S32out HAL pins
+- ['']
++ ['Antal S32-utgångsstift i HAL']
+Number of Arithmetic Expressions
+- ['']
++ ['Antal aritmetiska uttryck']
+Number of Sections (%d%c used)
+- ['']
++ ['Antal avsnitt (%d%c används)']
+Number of Symbols
+- ['']
++ ['Antal symboler']
+Number of Timers
+- ['Blockvis körning av program']
++ ['Antal timers']
+Number of Monostables
+- ['']
++ ['Antal monostabila kretsar']
+Number of Error Bits
+- ['']
++ ['Antal felbitar']
+Number of floatin HAL pins
+- ['']
++ ['Antal flyttalsingångar i HAL']
+Number of floatout HAL pins
+- ['']
++ ['Antal flyttalsutgångar i HAL']
+Current path/filename:
+- ['Öppna om nuvarande fil [Control-R]']
++ ['Aktuell sökväg/filnamn:']
+1st %I mapped
+- ['']
++ ['Första %I kopplad']
+1st %Q mapped
+- ['']
++ ['Första %Q kopplad']
+Error in I/O modbus conf: overflow for I,Q,B,IQ, or WQ mapping detected...ASKED=%i,MAX=%i
 
 - ['']
-+ ['Det går inte att ta bort referenskörningen för inaktiv led %d\n']
-Reload tree view
-- ['Rotera vy']
-+ ['Läs in trädvyn igen']
++ ['Fel i I/O-Modbus-konfigurationen: överflöde i mappningen av I, Q, B, IQ eller WQ upptäckt ... BEGÄRT=%i, MAX=%i\n']
+Overflow error for I,Q,B,IQ,WQ or W mapping detected...
+- ['']
++ ['Överflöde upptäckt i mappningen av I, Q, B, IQ, WQ eller W ...']
+Serial data bits
+- ['Pausa program']
++ ['Seriella databitar']
+Serial parity
+- ['Pausa program']
++ ['Seriell paritet']
+Serial stop bits
+- ['']
++ ['Seriella stoppbitar']
+LEVEL
+- ['']
++ ['NIVÅ']
+VERBOSE
+- ['']
++ ['UTFÖRLIG']
+Read inputs map to
+- ['']
++ ['Mappa läsingångar till']
+Read input registers map to
+- ['']
++ ['Mappa läsning av ingångsregister till']
+Write hold registers map from
+- ['']
++ ['Skrivning av hållregister mappas från']
+Modbus I/O register setup
+- ['']
++ ['Inställning av Modbus I/O-register']
+Incompatible type of variable for index (must be an integer!)
+- ['']
++ ['Variabeltypen passar inte för index (måste vara ett heltal!)']
+Parser error for indexed variable !
+- ['']
++ ['Parserfel för indexerad variabel!']
+You must select a read/write variable for a coil!
+- ['']
++ ['Du måste välja en läs-/skrivvariabel för en spole!']
+No more free function block of this type available...
+- ['']
++ ['Det finns inga fler lediga funktionsblock av den här typen ...']
