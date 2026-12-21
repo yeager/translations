@@ -4057,3 +4057,148 @@
 +++ 7055212 (sv)
 @@ -0,0 +1 @@
 +`cue "/foo/beans/baz/eggs"`
+--- 7055213
++++ 7055213 (sv)
+@@ -0,0 +1 @@
++Du kan också placera `*` först i segmentet för att ange de sista tecknen. Mönstret `"/foo/*zz/baz"` matchar till exempel `cue` eller `set` med tre segment där det första är `foo`, det sista `baz` och det mittersta slutar på `zz`, som i `"cue "/foo/whizz/baz"`.
+--- 7055214
++++ 7055214 (sv)
+@@ -0,0 +1 @@
++Matcha nästlade sökvägssegment
+--- 7055215
++++ 7055215 (sv)
+@@ -0,0 +1 @@
++Ibland vet du inte hur många sökvägssegment du vill matcha. Då kan du använda den kraftfulla dubbla asterisken, `**`, till exempel i `"/foo/**/baz"`, som matchar
+--- 7055216
++++ 7055216 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/bar/beans/baz"`
+--- 7055217
++++ 7055217 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/baz"`
+--- 7055218
++++ 7055218 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/a/b/c/d/e/f/baz"`
+--- 7055219
++++ 7055219 (sv)
+@@ -0,0 +1 @@
++Matcha enstaka tecken
+--- 7055220
++++ 7055220 (sv)
+@@ -0,0 +1 @@
++Du kan använda tecknet `?` för att matcha ett enda tecken. Mönstret `"/?oo/bar/baz"` matchar till exempel
+--- 7055221
++++ 7055221 (sv)
+@@ -0,0 +1 @@
++`cue "/goo/bar/baz"`
+--- 7055222
++++ 7055222 (sv)
+@@ -0,0 +1 @@
++`cue "/too/bar/baz"`
+--- 7055223
++++ 7055223 (sv)
+@@ -0,0 +1 @@
++`cue "/woo/bar/baz"`
+--- 7055224
++++ 7055224 (sv)
+@@ -0,0 +1 @@
++Matcha flera ord
+--- 7055225
++++ 7055225 (sv)
+@@ -0,0 +1 @@
++Om du vet att ett segment kan vara något av ett visst antal ord kan du använda matcharna `{` och `}` för att ange en lista med alternativ. Mönstret `"/foo/{bar,beans,eggs}/quux"` matchar bara följande:
+--- 7055226
++++ 7055226 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/bar/quux"`
+--- 7055227
++++ 7055227 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/beans/quux"`
+--- 7055228
++++ 7055228 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/eggs/quux"`
+--- 7055229
++++ 7055229 (sv)
+@@ -0,0 +1 @@
++Matcha flera tecken
+--- 7055230
++++ 7055230 (sv)
+@@ -0,0 +1 @@
++Du kan också matcha ett tecken ur en uppsättning med `[` och `]`. Mönstret `"/foo/[abc]ux/baz"` matchar bara följande:
+--- 7055231
++++ 7055231 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/aux/baz"`
+--- 7055232
++++ 7055232 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/bux/baz"`
+--- 7055233
++++ 7055233 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/cux/baz"`
+--- 7055234
++++ 7055234 (sv)
+@@ -0,0 +1 @@
++Du kan också använda tecknet `-` för att ange teckenintervall. Mönstret `"/foo/[a-e]ux/baz"` matchar till exempel bara följande:
+--- 7055235
++++ 7055235 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/dux/baz"`
+--- 7055236
++++ 7055236 (sv)
+@@ -0,0 +1 @@
++`cue "/foo/eux/baz"`
+--- 7055237
++++ 7055237 (sv)
+@@ -0,0 +1 @@
++Kombinera matchare
+--- 7055239
++++ 7055239 (sv)
+@@ -0,0 +1,6 @@
++in_thread do
++  sync "/?oo/[a-z]*/**/ba*/{quux,quaax}/"
++  sample :loop_amen
++end
++sleep 1
++cue "/foo/beans/a/b/c/d/e/bark/quux/"
+--- 7055240
++++ 7055240 (sv)
+@@ -0,0 +1 @@
++Mönstermatchning med OSC
+--- 7055242
++++ 7055242 (sv)
+@@ -0,0 +1 @@
++11 MIDI
+--- 7055243
++++ 7055243 (sv)
+@@ -0,0 +1 @@
++MIDI
+--- 7055244
++++ 7055244 (sv)
+@@ -0,0 +1 @@
++När du har lärt dig att omvandla kod till musik kanske du undrar vad som kommer härnäst. Ibland kan begränsningarna i att bara arbeta med Sonic Pis syntax och ljudsystem vara spännande och ge nya kreativa möjligheter. Men ibland behöver vi komma ut ur koden och påverka den verkliga världen. Vi vill kunna göra två saker till
+--- 7055245
++++ 7055245 (sv)
+@@ -0,0 +1 @@
++omvandla handlingar i den verkliga världen till händelser att programmera med i Sonic Pi,
+--- 7055246
++++ 7055246 (sv)
+@@ -0,0 +1 @@
++använda Sonic Pis kraftfulla tidsmodell och semantik för att styra och påverka föremål i den verkliga världen.
+--- 7055247
++++ 7055247 (sv)
+@@ -0,0 +1 @@
++Som tur är finns ett protokoll som har funnits sedan 80-talet och möjliggör just detta slags samverkan, MIDI. Otroligt många externa enheter och program, däribland klaviaturer, kontrollenheter, sequencerprogram och professionell ljudprogramvara, stöder MIDI. Vi kan använda MIDI för att både ta emot och skicka data.
+--- 7055248
++++ 7055248 (sv)
+@@ -0,0 +1 @@
++Sonic Pi har fullt stöd för MIDI, så att du kan koppla din livekod till den verkliga världen. Vi tittar närmare på det …
+--- 7055249
++++ 7055249 (sv)
+@@ -0,0 +1 @@
++11.1 MIDI-inmatning

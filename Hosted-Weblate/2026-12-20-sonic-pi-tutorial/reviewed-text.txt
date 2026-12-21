@@ -1462,3 +1462,43 @@ Däremot matchar det inte följande:
 `cue "/foo/flibble/baz"`
 `cue "/foo/abaz/baz"`
 `cue "/foo/beans/baz/eggs"`
+Du kan också placera `*` först i segmentet för att ange de sista tecknen. Mönstret `"/foo/*zz/baz"` matchar till exempel `cue` eller `set` med tre segment där det första är `foo`, det sista `baz` och det mittersta slutar på `zz`, som i `"cue "/foo/whizz/baz"`.
+Matcha nästlade sökvägssegment
+Ibland vet du inte hur många sökvägssegment du vill matcha. Då kan du använda den kraftfulla dubbla asterisken, `**`, till exempel i `"/foo/**/baz"`, som matchar
+`cue "/foo/bar/beans/baz"`
+`cue "/foo/baz"`
+`cue "/foo/a/b/c/d/e/f/baz"`
+Matcha enstaka tecken
+Du kan använda tecknet `?` för att matcha ett enda tecken. Mönstret `"/?oo/bar/baz"` matchar till exempel
+`cue "/goo/bar/baz"`
+`cue "/too/bar/baz"`
+`cue "/woo/bar/baz"`
+Matcha flera ord
+Om du vet att ett segment kan vara något av ett visst antal ord kan du använda matcharna `{` och `}` för att ange en lista med alternativ. Mönstret `"/foo/{bar,beans,eggs}/quux"` matchar bara följande:
+`cue "/foo/bar/quux"`
+`cue "/foo/beans/quux"`
+`cue "/foo/eggs/quux"`
+Matcha flera tecken
+Du kan också matcha ett tecken ur en uppsättning med `[` och `]`. Mönstret `"/foo/[abc]ux/baz"` matchar bara följande:
+`cue "/foo/aux/baz"`
+`cue "/foo/bux/baz"`
+`cue "/foo/cux/baz"`
+Du kan också använda tecknet `-` för att ange teckenintervall. Mönstret `"/foo/[a-e]ux/baz"` matchar till exempel bara följande:
+`cue "/foo/dux/baz"`
+`cue "/foo/eux/baz"`
+Kombinera matchare
+in_thread do
+  sync "/?oo/[a-z]*/**/ba*/{quux,quaax}/"
+  sample :loop_amen
+end
+sleep 1
+cue "/foo/beans/a/b/c/d/e/bark/quux/"
+Mönstermatchning med OSC
+11 MIDI
+MIDI
+När du har lärt dig att omvandla kod till musik kanske du undrar vad som kommer härnäst. Ibland kan begränsningarna i att bara arbeta med Sonic Pis syntax och ljudsystem vara spännande och ge nya kreativa möjligheter. Men ibland behöver vi komma ut ur koden och påverka den verkliga världen. Vi vill kunna göra två saker till
+omvandla handlingar i den verkliga världen till händelser att programmera med i Sonic Pi,
+använda Sonic Pis kraftfulla tidsmodell och semantik för att styra och påverka föremål i den verkliga världen.
+Som tur är finns ett protokoll som har funnits sedan 80-talet och möjliggör just detta slags samverkan, MIDI. Otroligt många externa enheter och program, däribland klaviaturer, kontrollenheter, sequencerprogram och professionell ljudprogramvara, stöder MIDI. Vi kan använda MIDI för att både ta emot och skicka data.
+Sonic Pi har fullt stöd för MIDI, så att du kan koppla din livekod till den verkliga världen. Vi tittar närmare på det …
+11.1 MIDI-inmatning
