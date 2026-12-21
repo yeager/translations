@@ -92084,10 +92084,10 @@
       "other": "``COMMENTS_BANNED_USERS_GROUP`` setting"
     },
     "target": {
-      "other": "Inställningarna ``COMMENTS_BANNED_USERS_GROUP``"
+      "other": "Inställningen ``COMMENTS_BANNED_USERS_GROUP``"
     },
     "previous_target": {
-      "other": "``COMMENTS_BANNED_USERS_GROUP`` inställning"
+      "other": "Inställningarna ``COMMENTS_BANNED_USERS_GROUP``"
     },
     "readback_verified": true
   },
@@ -92153,6 +92153,123 @@
     },
     "previous_target": {
       "other": "Detta var ett alias till ``django.template.loader`` sedan 2005, och vi har tagit bort det utan att skicka ut en varning på grund av längden på utfasningen. Om din kod fortfarande refererar till detta, använd ``django.template.loader`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:009668bc52ccfa06b16b0eccd5f3ec5c",
+    "source": {
+      "other": "YAML deserializer now uses ``yaml.safe_load``"
+    },
+    "target": {
+      "other": "YAML-deserialiseraren använder nu ``yaml.safe_load``"
+    },
+    "previous_target": {
+      "other": "YAML-deserializer använder nu ``yaml.safe_load``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e886d0b880f782891e4cac6bdd49c8fb",
+    "source": {
+      "other": "Session cookies now include the ``httponly`` attribute by default to help reduce the impact of potential XSS attacks. As a consequence of this change, session cookie data, including ``sessionid``, is no longer accessible from JavaScript in many browsers. For strict backwards compatibility, use ``SESSION_COOKIE_HTTPONLY = False`` in your settings file."
+    },
+    "target": {
+      "other": "Sessionskakor innehåller nu attributet ``httponly`` som standard för att minska effekterna av potentiella XSS-attacker. Därmed är data i sessionskakor, inklusive ``sessionid``, inte längre åtkomliga från JavaScript i många webbläsare. För strikt bakåtkompatibilitet använder du ``SESSION_COOKIE_HTTPONLY = False`` i inställningsfilen."
+    },
+    "previous_target": {
+      "other": "Sessionscookies innehåller nu attributet ``httponly`` som standard för att minska effekterna av potentiella XSS-attacker. Som en följd av denna ändring är data från sessionscookies, inklusive ``sessionid``, inte längre tillgängliga från JavaScript i många webbläsare. För strikt bakåtkompatibilitet ska du använda ``SESSION_COOKIE_HTTPONLY = False`` i din inställningsfil."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dfa011098cbffd04d004d99a1ac531a9",
+    "source": {
+      "other": "The :tfilter:`urlize` filter no longer escapes every URL"
+    },
+    "target": {
+      "other": "Filtret :tfilter:`urlize` escaperar inte längre alla URL:er"
+    },
+    "previous_target": {
+      "other": "Filtret :tfilter:`urlize` undviker inte längre alla URL:er"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6295b5866f4748a3f9fa88446571aedc",
+    "source": {
+      "other": "When a URL contains a ``%xx`` sequence, where ``xx`` are two hexadecimal digits, :tfilter:`urlize` now assumes that the URL is already escaped and doesn't apply URL escaping again. This is wrong for URLs whose unquoted form contains a ``%xx`` sequence, but such URLs are very unlikely to happen in the wild, because they would confuse browsers too."
+    },
+    "target": {
+      "other": "När en URL innehåller en ``%xx``-sekvens där ``xx`` är två hexadecimala siffror antar :tfilter:`urlize` nu att URL:en redan har escapats och gör det inte igen. Det blir fel för URL:er vars ociterade form innehåller en ``%xx``-sekvens, men sådana URL:er är mycket osannolika eftersom de även skulle förvirra webbläsare."
+    },
+    "previous_target": {
+      "other": "När en URL innehåller en ``%xx``-sekvens, där ``xx`` är två hexadecimala siffror, antar :tfilter:`urlize` nu att URL:en redan är escapad och tillämpar inte URL-escaping igen. Detta är fel för webbadresser vars obekräftade form innehåller en ``%xx``-sekvens, men det är mycket osannolikt att sådana webbadresser förekommer i naturen, eftersom de också skulle förvirra webbläsare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:17b96fbe5d3224b2ec6684113ea36488",
+    "source": {
+      "other": "See the :ref:`assertion documentation<assertions>` for more."
+    },
+    "target": {
+      "other": "Se :ref:`dokumentationen om testkontroller<assertions>` för mer information."
+    },
+    "previous_target": {
+      "other": "Se :ref:` `assertion documentation<assertions>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c1064534f28fde8238f6624182d8ff1",
+    "source": {
+      "other": "``extends`` template tag"
+    },
+    "target": {
+      "other": "Malltaggen ``extends``"
+    },
+    "previous_target": {
+      "other": "``förlänger`` mall tagg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:927a9dee06b243efdf3fd91049ae80d2",
+    "source": {
+      "other": "Previously, the :ttag:`extends` tag used a buggy method of parsing arguments, which could lead to it erroneously considering an argument as a string literal when it wasn't. It now uses ``parser.compile_filter``, like other tags."
+    },
+    "target": {
+      "other": "Tidigare använde taggen :ttag:`extends` en felaktig metod för att tolka argument, vilket kunde få den att betrakta ett argument som en strängliteral trots att det inte var det. Nu använder den ``parser.compile_filter`` som andra taggar."
+    },
+    "previous_target": {
+      "other": "Tidigare använde taggen :ttag:`extends` en buggig metod för att parsa argument, vilket kunde leda till att den felaktigt betraktade ett argument som en stränglitual när det inte var det. Den använder nu ``parser.compile_filter``, precis som andra taggar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:889422a511678adab61227fedfde1893",
+    "source": {
+      "other": "The internals of the tag aren't part of the official stable API, but in the interests of full disclosure, the ``ExtendsNode.__init__`` definition has changed, which may break any custom tags that use this class."
+    },
+    "target": {
+      "other": "Taggens interna delar ingår inte i det officiellt stabila API:et, men för fullständighetens skull har definitionen av ``ExtendsNode.__init__`` ändrats. Det kan göra att egna taggar som använder klassen slutar fungera."
+    },
+    "previous_target": {
+      "other": "Taggens interna funktioner är inte en del av det officiella stabila API:et, men för att vara helt öppen har definitionen av ``ExtendsNode.__init__`` ändrats, vilket kan förstöra alla anpassade taggar som använder den här klassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dc33028114b0b5f887e9b1c984043c57",
+    "source": {
+      "other": "Development Server Multithreading"
+    },
+    "target": {
+      "other": "Utvecklingsserverns flertrådning"
+    },
+    "previous_target": {
+      "other": "Utvecklingsserver Multithreading"
     },
     "readback_verified": true
   }
