@@ -78622,5 +78622,109 @@
       "other": "Om du tänker tillåta användare att ladda upp filer måste du se till att miljön som används för att köra Django är konfigurerad för att fungera med icke-ASCII-filnamn. Om din miljö inte är korrekt konfigurerad kommer du att stöta på ``UnicodeEncodeError``-undantag när du sparar filer med filnamn eller innehåll som innehåller icke-ASCII-tecken."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:70250c7b1ffdd96700a4263f0ecc7fca",
+    "source": {
+      "other": "HTML form submission is a tricky area. There's no guarantee that the submission will include encoding information, which means the framework might have to guess at the encoding of submitted data."
+    },
+    "target": {
+      "other": "Att skicka HTML-formulär är komplicerat. Det är inte säkert att de inskickade uppgifterna innehåller information om kodningen, så ramverket kan behöva gissa vilken kodning som används."
+    },
+    "previous_target": {
+      "other": "Inlämning av HTML-formulär är ett knepigt område. Det finns ingen garanti för att inlämningen kommer att innehålla kodningsinformation, vilket innebär att ramverket kan behöva gissa sig till kodningen av inlämnade data."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:03ebc1fbea5b760b4dc07000bb794d40",
+    "source": {
+      "other": "Django adopts a \"lazy\" approach to decoding form data. The data in an ``HttpRequest`` object is only decoded when you access it. In fact, most of the data is not decoded at all. Only the ``HttpRequest.GET`` and ``HttpRequest.POST`` data structures have any decoding applied to them. Those two fields will return their members as Unicode data. All other attributes and methods of ``HttpRequest`` return data exactly as it was submitted by the client."
+    },
+    "target": {
+      "other": "Django avkodar formulärdata först när de behövs. Uppgifterna i ett ``HttpRequest``-objekt avkodas när du kommer åt dem. Bara datastrukturerna ``HttpRequest.GET`` och ``HttpRequest.POST`` avkodas och returnerar sina värden som Unicode-data. Alla andra attribut och metoder i ``HttpRequest`` returnerar data exakt som klienten skickade dem."
+    },
+    "previous_target": {
+      "other": "Django använder ett \"lata\" tillvägagångssätt för att avkoda formulärdata. Data i ett ``HttpRequest``-objekt avkodas endast när du kommer åt det. Faktum är att de flesta data inte avkodas alls. Endast datastrukturerna ``HttpRequest.GET`` och ``HttpRequest.POST`` har någon avkodning tillämpad på dem. Dessa två fält kommer att returnera sina medlemmar som Unicode-data. Alla andra attribut och metoder i ``HttpRequest`` returnerar data exakt som de skickades av klienten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:35021c19455f436fbc432a3fdc6f61f9",
+    "source": {
+      "other": "You can even change the encoding after having accessed ``request.GET`` or ``request.POST``, and all subsequent accesses will use the new encoding."
+    },
+    "target": {
+      "other": "Du kan ändra kodningen även efter att du har kommit åt ``request.GET`` eller ``request.POST``. Alla senare åtkomster använder då den nya kodningen."
+    },
+    "previous_target": {
+      "other": "Du kan till och med ändra kodningen efter att ha använt ``request.GET`` eller ``request.POST``, och alla efterföljande åtkomster kommer att använda den nya kodningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:577e896ddd854802c8013df7abdbf635",
+    "source": {
+      "other": "Django does not decode the data of file uploads, because that data is normally treated as collections of bytes, rather than strings. Any automatic decoding there would alter the meaning of the stream of bytes."
+    },
+    "target": {
+      "other": "Django avkodar inte data från filuppladdningar eftersom de normalt behandlas som samlingar av byte. Automatisk avkodning skulle ändra innebörden av byteströmmen."
+    },
+    "previous_target": {
+      "other": "Django avkodar inte data från filuppladdningar, eftersom dessa data normalt behandlas som samlingar av bytes, snarare än strängar. Varje automatisk avkodning där skulle ändra betydelsen av strömmen av bytes."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8b08efd0d1967911de588f590db902ec",
+    "source": {
+      "other": "``django.urls`` utility functions"
+    },
+    "target": {
+      "other": "Hjälpfunktioner i ``django.urls``"
+    },
+    "previous_target": {
+      "other": "``django.urls`` verktygsfunktioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aab1f4a23e0a19b367b94715ef99dedf",
+    "source": {
+      "other": "``viewname`` can be a :ref:`URL pattern name <naming-url-patterns>` or the callable view object used in the URLconf. For example, given the following ``url``::"
+    },
+    "target": {
+      "other": "``viewname`` kan vara ett :ref:`namn på ett URL-mönster <naming-url-patterns>` eller det anropbara vyobjekt som används i URLconf. Med följande ``url`` kan du till exempel::"
+    },
+    "previous_target": {
+      "other": "``viewname`` kan vara ett :ref:`URL-mönsternamn <naming-url-patterns>` eller det anropsbara vyobjekt som används i URLconf. Till exempel:, med följande ``url``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9089953e464a385b81b8ade9bc881651",
+    "source": {
+      "other": "you can use any of the following to reverse the URL::"
+    },
+    "target": {
+      "other": "kan du använda något av följande för att slå upp URL:en::"
+    },
+    "previous_target": {
+      "other": "kan du använda något av följande för att vända URL:en::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6062710657f659d4f83b9e0a22637074",
+    "source": {
+      "other": "The ``reverse()`` function can reverse a large variety of regular expression patterns for URLs, but not every possible one. The main restriction at the moment is that the pattern cannot contain alternative choices using the vertical bar (``\"|\"``) character. You can quite happily use such patterns for matching against incoming URLs and sending them off to views, but you cannot reverse such patterns."
+    },
+    "target": {
+      "other": "Funktionen ``reverse()`` kan slå upp URL:er för många slags mönster med reguljära uttryck. Den viktigaste begränsningen är att mönstret inte får innehålla alternativa val med lodstreck (``\"|\"``). Sådana mönster kan användas för att matcha inkommande URL:er och skicka dem till vyer, men de kan inte användas för omvänd URL-uppslagning."
+    },
+    "previous_target": {
+      "other": "Funktionen ``reverse()`` kan vända ett stort antal reguljära uttrycksmönster för webbadresser, men inte alla möjliga. Den största begränsningen för närvarande är att mönstret inte kan innehålla alternativa val med hjälp av det vertikala strecket (``\"|\"``). Du kan mycket väl använda sådana mönster för att matcha mot inkommande webbadresser och skicka dem till visningar, men du kan inte vända sådana mönster."
+    },
+    "readback_verified": true
   }
 ]
