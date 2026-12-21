@@ -36606,5 +36606,122 @@
       "other": "Åsidosätt denna metod för att programmatiskt bestämma det minsta antalet inline-formulär. Detta kan t.ex. baseras på modellinstansen (som skickas som nyckelordsargumentet ``obj``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fbb14e30de301a4be91b8b7fcbb72168",
+    "source": {
+      "other": "If you wanted to display an inline on the ``Person`` admin add/change pages you need to explicitly define the foreign key since it is unable to do so automatically::"
+    },
+    "target": {
+      "other": "Om du vill visa en inbäddad modell på administrationssidorna för tillägg och ändring av ``Person`` måste du uttryckligen ange den främmande nyckeln, eftersom Django inte kan avgöra den automatiskt::"
+    },
+    "previous_target": {
+      "other": "Om du vill visa en inline på sidorna för tillägg/ändring av administratörer för ``Person`` måste du uttryckligen definiera den främmande nyckeln eftersom den inte kan göra det automatiskt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2372ec6a39f6d2ad7223ca163a87f89",
+    "source": {
+      "other": "By default, admin widgets for many-to-many relations will be displayed on whichever model contains the actual reference to the :class:`~django.db.models.ManyToManyField`. Depending on your ``ModelAdmin`` definition, each many-to-many field in your model will be represented by a standard HTML ``<select multiple>``, a horizontal or vertical filter, or a ``raw_id_fields`` widget. However, it is also possible to replace these widgets with inlines."
+    },
+    "target": {
+      "other": "Som standard visas administrationswidgetar för många-till-många-relationer för den modell som innehåller den faktiska referensen till :class:`~django.db.models.ManyToManyField`. Beroende på hur du definierat ``ModelAdmin`` visas varje sådant fält som en vanlig HTML-``<select multiple>``, ett horisontellt eller vertikalt filter eller en ``raw_id_fields``-widget. Du kan också ersätta dessa med inbäddade formulär."
+    },
+    "previous_target": {
+      "other": "Som standard kommer admin-widgets för många-till-många-relationer att visas på den modell som innehåller den faktiska referensen till :class:`~django.db.models.ManyToManyField`. Beroende på din ``ModelAdmin``-definition kommer varje many-to-many-fält i din modell att representeras av en standard HTML ``<select multiple>``, ett horisontellt eller vertikalt filter eller en ``raw_id_fields``-widget. Det är dock också möjligt att ersätta dessa widgetar med inlines."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c2b79635153018eef293d5fe7d4e63c",
+    "source": {
+      "other": "Firstly - the ``MembershipInline`` class references ``Group.members.through``. The ``through`` attribute is a reference to the model that manages the many-to-many relation. This model is automatically created by Django when you define a many-to-many field."
+    },
+    "target": {
+      "other": "För det första refererar klassen ``MembershipInline`` till ``Group.members.through``. Attributet ``through`` är en referens till modellen som hanterar många-till-många-relationen. Django skapar modellen automatiskt när du definierar ett många-till-många-fält."
+    },
+    "previous_target": {
+      "other": "För det första - klassen ``MembershipInline`` refererar till ``Group.members.through``. Attributet ``through`` är en referens till den modell som hanterar relationen många-till-många. Denna modell skapas automatiskt av Django när du definierar ett många-till-många-fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:65fa567f056577d415ec5cc6ddcbe087",
+    "source": {
+      "other": "Secondly, the ``GroupAdmin`` must manually exclude the ``members`` field. Django displays an admin widget for a many-to-many field on the model that defines the relation (in this case, ``Group``). If you want to use an inline model to represent the many-to-many relationship, you must tell Django's admin to *not* display this widget - otherwise you will end up with two widgets on your admin page for managing the relation."
+    },
+    "target": {
+      "other": "För det andra måste ``GroupAdmin`` uttryckligen utesluta fältet ``members``. Django visar en administrationswidget för ett många-till-många-fält på modellen som definierar relationen, i det här fallet ``Group``. Om du vill använda en inbäddad modell för relationen måste du instruera Djangos administration att *inte* visa widgeten. Annars får du två widgetar för att hantera relationen på administrationssidan."
+    },
+    "previous_target": {
+      "other": "För det andra måste ``GroupAdmin`` manuellt utesluta fältet ``members``. Django visar en admin-widget för ett många-till-många-fält på den modell som definierar relationen (i det här fallet ``Group``). Om du vill använda en inline-modell för att representera many-to-many-relationen måste du tala om för Djangos admin att *inte* visa denna widget - annars kommer du att få två widgets på din admin-sida för att hantera relationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:96a5b27f07614d3cb736d4f8865ef0a5",
+    "source": {
+      "other": "Note that when using this technique the :data:`~django.db.models.signals.m2m_changed` signals aren't triggered. This is because as far as the admin is concerned, ``through`` is just a model with two foreign key fields rather than a many-to-many relation."
+    },
+    "target": {
+      "other": "Observera att signalerna :data:`~django.db.models.signals.m2m_changed` inte utlöses med den här tekniken. Administrationen behandlar nämligen ``through`` som en vanlig modell med två fält för främmande nycklar."
+    },
+    "previous_target": {
+      "other": "Observera att när du använder den här tekniken utlöses inte :data:`~django.db.models.signals.m2m_changed`-signalerna. Detta beror på att när det gäller administratören är ``through`` bara en modell med två främmande nyckelfält snarare än en många-till-många-relation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:408f816ddb8d7d73d82c4658fa1745bb",
+    "source": {
+      "other": "Working with many-to-many intermediary models"
+    },
+    "target": {
+      "other": "Arbeta med mellanliggande modeller för många-till-många-relationer"
+    },
+    "previous_target": {
+      "other": "Arbeta med många-till-manga förmedlingsmodeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a8bf126c628ed8f6266523d0f95ee10c",
+    "source": {
+      "other": "However, we still want to be able to edit that information inline. Fortunately, we can do this with inline admin models. Suppose we have the following models::"
+    },
+    "target": {
+      "other": "Vi vill ändå kunna redigera informationen direkt på sidan. Det går att göra med inbäddade administrationsmodeller. Anta att vi har följande modeller::"
+    },
+    "previous_target": {
+      "other": "Vi vill dock fortfarande kunna redigera den informationen inline. Lyckligtvis kan vi göra detta med inline admin-modeller. Anta att vi har följande modeller::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3f4de249e2a6b1575eee440a7d683ee5",
+    "source": {
+      "other": "The first step in displaying this intermediate model in the admin is to define an inline class for the ``Membership`` model::"
+    },
+    "target": {
+      "other": "Det första steget för att visa den mellanliggande modellen i administrationen är att definiera en inbäddad klass för modellen ``Membership``::"
+    },
+    "previous_target": {
+      "other": "Det första steget för att visa denna mellanliggande modell i admin är att definiera en inline-klass för modellen ``Membership``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5d5a011dba1bd9eb1083daf1680152b4",
+    "source": {
+      "other": "Now create admin views for the ``Person`` and ``Group`` models::"
+    },
+    "target": {
+      "other": "Skapa nu administrationsvyer för modellerna ``Person`` och ``Group``::"
+    },
+    "previous_target": {
+      "other": "Skapa nu adminvyer för modellerna ``Person`` och ``Group``::"
+    },
+    "readback_verified": true
   }
 ]
