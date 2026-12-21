@@ -525,6 +525,7 @@ förstärkarfel på spindel %d
 gränslägesfel på led %d
 förstärkarfel på led %d
 följsamhetsfel på led %d
+Rörelsen stoppades av ett övrigt fel %d
 kinematicsInverse gav en icke-ändlig ledposition för led %d
 kinematicsInverse misslyckades
 NEGATIV mjuk gräns (%.5f) överskreds för led %d
@@ -602,6 +603,8 @@ MOTION: num_dio är %d, måste vara mellan 1 och %d
 
 MOTION: num_aio är %d, måste vara mellan 1 och %d
 
+MOTION: num_misc_error är %d, måste vara mellan 0 och %d
+
 MOTION: init_hal_io() misslyckades
 
 MOTION: init_comm_buffers() misslyckades
@@ -659,6 +662,7 @@ LÄS IN %s %d
 Projekt i gamla kataloger
 ClassicLadder-projekt
 Nytt
+Vill du verkligen rensa alla data?
 Välj projektet som ska läsas in
 Säkert?
 Vill du verkligen läsa in ett annat projekt?
@@ -881,6 +885,7 @@ FEL CLASSICLADDER-    MODBUS -Funktionskoden från slaven skilde sig från den b
 
 INFO CLASSICLADDER-   MODBUS -Echosvaret från slav #%s är korrekt (data=257).
 
+INFO CLASSICLADDER – MODBUS-funktionskoden känns inte igen
 INFO CLASSICLADDER-   MODBUS Längd som ska tas emot=%d (+3)
 
 INFO CLASSICLADDER-   Modbus I/O som ska skickas (hex):
@@ -1085,18 +1090,23 @@ Spara bevakningslista (flera rader)
 Trädvy
 _Kopiera
 Rotera vy
+Lägg till stift
+Lägg till signal
 Hal _configuration
-Hal _configuration
-Hal _configuration
+Lägg till parameter
 Parameter
-_Ladda om
+Läs in bevakningen igen
+Lägg till i bevakningen
 Program_filer %r misslyckades
 MDI-Kommando:
+Ange värde…
+Koppla loss stift
 Visa _program
+Ta bort
 Hal _configuration
 Hal _configuration
-Visa EMC Status
-Scrollhjulsknapp
+Ställ in
+Användarinmatning
 Läs in en bevakningslista
 _Ladda om
 Spara aktuell bevakningslista
@@ -2237,7 +2247,9 @@ Digital ingång 2
 Digital ingång 3
 Plasma: bågspänning
 Plasma: båge OK
+Flytbrytare för plasma
 Plasma: utlösning
+Ohmisk kontakt för plasma
 Plasma: flytta upp
 Plasma: flytta ned
 Framåt
@@ -2306,6 +2318,7 @@ Infoga din PyVCP-panel här.
 # Den här filen simulerar gränslägesbrytare, referensbrytare och spindelgivare.
 # Det här är en genererad fil, redigera den inte.
 # Infoga dina anpassade HAL-kommandon här
+# Lägg till egna HAL-kommandon för postgui här
 Mach-konfigurationsfiler
 ±
 mm/s
@@ -2385,6 +2398,36 @@ MDI-Kommando:
 Position:
  
 Axel:
+All nödvändig information har nu samlats in.
+Klicka på ”Klart” för att skriva konfigurationsfilerna till disken.
+
+Om LinuxCNC låser sig under körning:
+– sänk maxhastigheten. Det leder till att värdet för
+ BASE_PERIOD ökar.
+
+Om steg går förlorade under körning av LinuxCNC:
+– kontrollera först att du har angett rätt tidsvärden för stegmotordrivarna.
+– kör sedan ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin.
+ http://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
+
+Om meddelandet ”Unexpected Realtime Delay” visas:
+– kör ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin:
+ http://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
+PNCconf påträffade ett fel. Följande information kan vara till hjälp vid felsökning:
+
+LinuxCNC-version:  %s
+
+
+PnCconf förbereder
+PnCconf-inställning
+Ett fel uppstod vid identifieringen.
+
+Är mesaflash installerat?
+
+%s
+Vill du ersätta den befintliga anpassade PyVCP-panelen?
+Den befintliga filen pyvcp-panel.xml döps om och flyttas till mappen ”backups”.
+Klicka på ”Befintligt anpassat program” om du vill slippa den här varningen. 
 Stanna #Guessing again
 Stanna #Guessing again
 Blockvis körning av program
@@ -2424,7 +2467,11 @@ Matnings överjusterning (%): #guessing again
 #  ---digitala in- / utsignaler---
 #  ---nödstopp-signaler---
 #  ---signaler för manuellt verktygsbyte---
+#  ---Använd dialogrutan för manuellt verktygsbyte---
+#  ---signaler för manuellt verktygsbyte till gmoccapys dialogruta---
 Spindel:
+#  ---signaler för manuellt verktygsbyte till qtdragons dialogruta---
+#  ---ignorera förberedelsebegäranden för verktyg---
 #  ---verktygsbytessignaler för anpassad verktygsväxlare---
 # Läs in ClassicLadder med Modbus-master (gränssnittet måste köras för Modbus)
 #  --- ClassicLadder-signaler för automatisk nollpunktsinställning av Z-axeln---
@@ -2461,6 +2508,7 @@ VCP
 Externa reglage
 Mesa-kort 0
 Mesa-kort 1
+Parallellport 0
 Mesa THCAD
 X-motor
 X-axel
@@ -2703,7 +2751,7 @@ Spindel:
 Spindel:
 Omvänd
 Båge OK
-Spindel:
+Ohmisk kontakt
 Flytbrytare
 Utlösning
 Flytta upp
@@ -2713,6 +2761,7 @@ Matnings överjusterning (%): #guessing again
 Manuell kontroll
 Oanvänd ingång
 Gränslägen
+Delad gränsläges-/referensbrytare
 Digitalt
 Axelval
 Justeringar
@@ -2884,6 +2933,8 @@ tum / sekund²
 Axeltrimning för %s
  En GIVAR-/RESOLVERSIGNAL och en ANALOG SPINDELSIGNAL måste anges för det här axeltestet
  En GIVAR-/RESOLVERSIGNAL och en PWM-SIGNAL måste anges för det här axeltestet
+Av tekniska skäl kan testpanelen bara läsas in en gång utan att pncconf läses in igen. Du kan inte heller utföra några fler tester förrän du läser in pncconf igen och eventuellt öppnar en terminal och skriver ”halrun -U”. Jag tvekar inför att tillåta användning av funktionen, men ibland är den mycket användbar.
+Vill du fortsätta testet?
 my_LinuxCNC_machine
 Konfigurationen sparades med en äldre version av pncconf som kanske är inkompatibel.
 Om den inte ger ett uppenbart fel kan du ändå vilja spara den med ett annat namn och kontrollera den. Det är säkrare att börja om.
@@ -2895,6 +2946,22 @@ PNCconf - konfigurationsguide för Mesa-kort
 Spara
 data
 sida 1
+				PNCconf - Point aNd Click CONFigurator
+PNCconf är ett konfigurationsprogram för LinuxCNC.
+Det konfigurerar maskiner med Mesa I/O-kort.
+Det konfigurerar servomaskiner, stegmotormaskiner och stegmotormaskiner med sluten reglering.
+Det stöder vissa sserial-kort från Mesa.
+Programmet kommer alltid att vara under utveckling i takt med att LinuxCNC förändras.
+
+Stort tack till:
+Jeff Eppler – PNCconf bygger på stepconf, som Jeff har skapat. Jeff har även hjälpt till med tekniska problem.
+Big John T – John ritade de ursprungliga maskinillustrationerna och bidrog med tester och förslag.
+Peter Wallace – Hjälp med tekniska frågor om Mesas I/O-kort och exempelutrustning för testning.
+Andy Pugh – förslag, svar på frågor och många ändringar av stiftnamn :) 
+Dave Armstrong – tester och förslag, särskilt om resolvrar.
+Tack till alla som skickat in felrapporter! Jag hinner inte testa allt tillräckligt noggrant, så rapporterna hjälper.
+
+Betaversion 1
   X-axel:
   Total rörelse = 10
   Referensförskjutning = Avstånd från origo till referensbrytaren = 0
@@ -2935,7 +3002,32 @@ Fräs
   Detta är bara ett exempel. Andra brytarkombinationer är
   möjliga.
 Svarv
+    A är den negativa programvarugränsen
+    B är G53-maskinkoordinaternas origo
+    C är referensbrytarens utlösningspunkt/ 
+                   gemensam utlösningspunkt för negativt gränsläge
+    D är den positiva programvarugränsen
+    H är den slutliga referenspositionen  = 3 enheter
+    -L och +L är gränsbrytarnas utlösningspunkter
+
+    A<->B är den negativa rörelsesträckan  = -0 enheter
+    B<->C är referensbrytarens position  = -0.7 enheter
+    B<->D är den positiva rörelsesträckan  = 10 enheter
+    A<->D är den totala rörelsesträckan = 10 enheter
+
 Delad referensbrytare
+    A är den negativa programvarugränsen
+    B är G53-maskinkoordinaternas origo
+    C är referensbrytarens utlösningspunkt
+    D är den positiva programvarugränsen
+    H är den slutliga referenspositionen  = 0 enheter
+    -L och +L är gränsbrytarnas utlösningspunkter
+
+    A<->B är den negativa rörelsesträckan  = -3 enheter
+    B<->C är referensbrytarens position  = -2.3 enheter
+    B<->D är den positiva rörelsesträckan  = 7 enheter
+    A<->D är den totala rörelsesträckan = 10 enheter
+
 Separata referensbrytare
 Diagram
 Utgång
@@ -3181,6 +3273,7 @@ Geometrialternativ
 PyVCP-inställningar
 Exempelvisning  
 Fristående panel
+Rightside Embedded
 Tvinga maximering
 Visningsalternativ
 Maximalt varvtal
@@ -3482,65 +3575,172 @@ Nödstopp aktiverat på maskinen!
 Kalkylator
 Axlarna %s har referenskörts
 Alla axlar har referenskörts
-Program_filer %r misslyckades
-Spindel:
-Försjutning
-Manuell kontroll
+Det finns axlar som inte har referenskörts: %s
+Programmet lästes in: %s
+Manuell spindelstyrning
+Tangentbord
+Nollställ
+ 
+Ställ in vid
+ 
+ Nollställ origo
+Origojustering
+Dialogrutefel – saknas dialogrutans hanterare i hanterarfilen?
+Manuellt verktygsbyte
+Operatörsmeddelande
+Startpunkt för omstart
+Redo att starta om programmet från rad %d
 Hal _configuration
-Kylvätska:
-Pro_gram
+Det går inte att jogga flera axlar samtidigt
+Ingen axel har valts för joggning
+Ingen axel har valts att flytta
+Det går inte att referensköra flera axlar samtidigt – välj HOME ALL i stället
+Ingen axel har valts för referenskörning
+Det går inte att ta bort referenskörningen för flera axlar samtidigt
+Ingen axel har valts för att ta bort referenskörningen
+Ingen axel har valts för att nollställa origo
+Ingen axel har valts för att ställa in origo
+Det går inte att ställa in verktyget mot flera axlar samtidigt
+Ingen axel har valts för verktygsinställning
+Felmeddelande
+Verktygsredigeringsfel – är redigeraren %s tillgänglig?
+Meddelande
+%d RPM
+Verktyg %(t)s     %(l)s
+%4.2f mm/min
+%3.2f IPM
+%4.2f DPM
+%(n)s   Vy -%(v)s               %(t)s
+ mm 
+S 1000
+Datainmatning
+<b>Inmatning i kalkylatorn</b>
+Test
+Test 2
+Programomstart
+Markera startraden med uppåt-/nedåtknapparna
+eller ange radnumret
+direkt.
+0000.0000
+REL
+ABS
+B
+C
+U
+V
 Spindel:
 Aktiva G-Koder
+MV:100 %
 Kylvätska:
 Matnings överjusterning (%): #guessing again
-Kylvätska:
+10 DPM
+10 Ipm
+<b>Status</b>
 Position:
 Position:
 Position:
-Spindel:
-Position:
+<b>Läge</b>
+Huvudnivå
+Teman
+Relativ textfärg
+DTG-textfärg
+Varningsljud
+Larmljud
+Rutnätsstorlek
+Startvarvtal
 Använd _tum
 Visa EM_C Status
-Historia
-Hal _configuration
+Visa
+DTG
+Dölj pekare
+Felsökning
+Larmhistorik
+Kalibrering
+Halmeter
 Visa EM_C Status
-_Redigera
+Halscope
+Verktygsredigerare
 Försjutning
 Hemmaläge
 Hemmaläge
+Växla
+avläsning
 Inget verktyg
-Hal _configuration
+Spindel
+reglage
 
 
-_Öppna
+Öppna
 Position:
 V_y
 Matnings överjusterning (%): #guessing again
+Spindel
+justering
 Matnings överjusterning (%): #guessing again
-Matnings överjusterning (%): #guessing again
+Justera
+rotationsaxel
+Byt
+  vy
 Position:
 Position:
 Position:
+Ångra
+Gör om
 Kör program
 Position:
+G54
+Kalkylator
+Nollställ origo
+Verktygsinställning
+Ignorera
+gränslägen
 Matnings överjusterning (%): #guessing again
-Hal _configuration
+Meny
+nivå
+<b>Välj knappar</b>
+Skärm 2
+Gå till din hemkatalog
+Gå till överordnad katalog
+Välj föregående fil
+Välj nästa fil
+Hoppa till användarvald katalog
+Välj den markerade filen och returnera sökvägen
+Stäng utan att returnera en filsökväg
 MDI-Kommando:
-Scrollhjulsknapp
-Flytta vald axel till hemmaläge
-Försjutning
+Fel i offsetpage-komponenten: ogiltigt decimaltal
+Fel i offsetpage-komponenten: MDI-anropet misslyckades
+MDI-fel i offsetpage-komponenten – nollställ G92
+MDI-fel i offsetpage-komponenten – nollställ rotationsförskjutningen
+Fel i offsetpage-komponenten: det går inte att välja koordinatsystem
+Fel i tooledit-komponenten: det går inte att välja verktygsnummer
+Verktygsfilen finns inte
+Heltalsfel i tooledit-komponenten
+Det gick inte att läsa in verktygstabellen i LinuxCNC igen
+Verktygsfilen har ändrats sedan den senast lästes in
+Alternativknapp
+Kryssruta
+Knapp
+Växlingsknapp
+Förskjutning
+Rotation
+Nollställ
+G92
 Position:
-Flytta vald axel till hemmaläge
-Kylvätska:
-Vy _framifrån
-Okänt fel %s
-MDI-Kommando:
-_Ladda om
-Försjutning
-Försjutning
-Kylvätska:
-Kylvätska:
-Visa EM_C Status
+Välj
+Verktygsnr
+Fack
+Diameter
+Framifrån
+Orientering
+Kommentarer
+Läs in igen
+Alla förskjutningar
+X-slitage
+Z-slitage
+Svarvens slitageförskjutningar
+X-verktyg
+Z-verktyg
+Svarvverktygsförskjutningar
 För många kanaler
 Kylvätska:
 Position:

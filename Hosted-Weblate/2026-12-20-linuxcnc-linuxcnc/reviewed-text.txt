@@ -1,238 +1,204 @@
-Det finns axlar som inte har referenskörts: %s
-Programmet lästes in: %s
-Manuell spindelstyrning
-Tangentbord
-Nollställ
- 
-Ställ in vid
- 
- Nollställ origo
-Origojustering
-Dialogrutefel – saknas dialogrutans hanterare i hanterarfilen?
-Manuellt verktygsbyte
-Operatörsmeddelande
-Startpunkt för omstart
-Redo att starta om programmet från rad %d
-Det går inte att jogga flera axlar samtidigt
-Ingen axel har valts för joggning
-Ingen axel har valts att flytta
-Det går inte att referensköra flera axlar samtidigt – välj HOME ALL i stället
-Ingen axel har valts för referenskörning
-Det går inte att ta bort referenskörningen för flera axlar samtidigt
-Ingen axel har valts för att ta bort referenskörningen
-Ingen axel har valts för att nollställa origo
-Ingen axel har valts för att ställa in origo
-Det går inte att ställa in verktyget mot flera axlar samtidigt
-Ingen axel har valts för verktygsinställning
-Felmeddelande
-Verktygsredigeringsfel – är redigeraren %s tillgänglig?
-Meddelande
-%d RPM
-Verktyg %(t)s     %(l)s
-%4.2f mm/min
-%3.2f IPM
-%4.2f DPM
-%(n)s   Vy -%(v)s               %(t)s
- mm 
-0000.0000
-REL
-ABS
-B
-C
-U
-V
-MV:100 %
-10 DPM
-10 Ipm
-<b>Status</b>
-<b>Läge</b>
-Huvudnivå
-Teman
-Relativ textfärg
-DTG-textfärg
-Varningsljud
-Larmljud
-Rutnätsstorlek
-Startvarvtal
-Visa
-DTG
-Dölj pekare
-Felsökning
-Larmhistorik
-Kalibrering
-Halmeter
-Halscope
-Verktygsredigerare
-Nollställ origo
+Inbäddad till höger
+Inbäddad flik i mitten
+Ogiltig inbäddad flikkonfiguration
+G10-raden innehåller inte L0, L1, L10, L11, L2 eller L20
+G-kod utanför intervallet
+M-kod större än 199: M%d
+Öp_pna loggfil
+Spar_a loggfil
+Inga kanaler har valts
+Du måste välja minst en kanal.
+Försök att konfigurera en spindel som inte finns
+Försök att minska en spindel som inte finns <%d>.
+MOTION: Det går inte att ange både namn och nummer för digitala stift
+
+MOTION: Det går inte att ange både namn och nummer för analoga stift
+
+MOTION: Det går inte att ange både namn och nummer för misc-fel
+
+Expandera alla
+Fäll ihop alla
+HAL-kommando:
+Uppdateringsintervall för den här sessionen (ms)
+Värde utanför intervallet
+Spara G-kod som
+Du använder en realtidsversion av LinuxCNC men har inte startat en realtidskärna. Därför går det inte att testa eller trimma maskinvaran.
+Det kan bero på att du har uppdaterat operativsystemet och att RTAI-kärnan inte längre startas automatiskt.
+Du använder kärnan {}.
+Du måste använda kärnan:
 
 
-Verktygsinställning
-Ignorera
-gränslägen
-Meny
-nivå
-<b>Välj knappar</b>
-Växla
-avläsning
-Spindel
-reglage
-Öppna
-Spindel
-justering
-Justera
-rotationsaxel
-Byt
-  vy
-Ångra
-Gör om
-G54
-Kalkylator
-Test
-Test 2
-Datainmatning
-<b>Inmatning i kalkylatorn</b>
-Programomstart
-Markera startraden med uppåt-/nedåtknapparna
-eller ange radnumret
-direkt.
-S 1000
-Skärm 2
-Gå till din hemkatalog
-Gå till överordnad katalog
-Välj föregående fil
-Välj nästa fil
-Hoppa till användarvald katalog
-Välj den markerade filen och returnera sökvägen
-Stäng utan att returnera en filsökväg
-Fel i offsetpage-komponenten: ogiltigt decimaltal
-Fel i offsetpage-komponenten: MDI-anropet misslyckades
-MDI-fel i offsetpage-komponenten – nollställ G92
-MDI-fel i offsetpage-komponenten – nollställ rotationsförskjutningen
-Fel i offsetpage-komponenten: det går inte att välja koordinatsystem
-Fel i tooledit-komponenten: det går inte att välja verktygsnummer
-Verktygsfilen finns inte
-Heltalsfel i tooledit-komponenten
-Det gick inte att läsa in verktygstabellen i LinuxCNC igen
-Verktygsfilen har ändrats sedan den senast lästes in
-Alternativknapp
-Kryssruta
-Knapp
-Växlingsknapp
-Rotation
-Förskjutning
-Nollställ
-G92
-Välj
-Verktygsnr
-Fack
-Diameter
-Framifrån
-Orientering
-Kommentarer
-Läs in igen
-Alla förskjutningar
-X-slitage
-Z-slitage
-Svarvens slitageförskjutningar
-X-verktyg
-Z-verktyg
-Svarvverktygsförskjutningar
-Rörelsen stoppades av ett övrigt fel %d
-MOTION: num_misc_error är %d, måste vara mellan 0 och %d
 
-Vill du verkligen rensa alla data?
-INFO CLASSICLADDER – MODBUS-funktionskoden känns inte igen
-Lägg till stift
-Lägg till i bevakningen
-Lägg till signal
-Lägg till parameter
-Läs in bevakningen igen
-Ange värde…
-Koppla loss stift
-Ta bort
-Ställ in
-Användarinmatning
-Flytbrytare för plasma
-Ohmisk kontakt för plasma
-# Lägg till egna HAL-kommandon för postgui här
-All nödvändig information har nu samlats in.
+########################################
+# Följande variabler kan användas för att finjustera vissa parametrar.
+# Om du vill använda någon av dem tar du bort kommentartecknet framför motsvarande setp-rad och anger ett lämpligt värde.
+
+# Dämpa kraftigt brus på ingången för ljusbågsspänning
+# standardvärde = 0 (volt)
+# Tidsfördröjningen från att Arc-OK-signalen försvinner tills QtPlasmaC reagerar på att ljusbågen slocknat.
+# standardvärde = 0.0 (sekunder)
+# Endast för läge 0 med Arc-OK: antal mätvärden i följd inom gränsvärdet som krävs för att aktivera Arc-OK-signalen.
+# standardvärde = 6
+# Endast för läge 0 med Arc-OK: största tillåtna spänningsavvikelse för att en spänning ska godkännas och aktivera Arc-OK-signalen.
+# standardvärde = 10 (volt)
+# Spänningar över och under 0 V som visas som 0 V. Förhindrar att små variationer får spänningsvisningen att blinka.
+# Avståndet (i millimeter) från Z MAX_LIMIT som Z-axeln får röra sig inom när maskinstyrningen är aktiv.
+# standardvärde = 5 (mm)
+# Antal gånger i följd som gränsvärdet måste överskridas innan THC spärras.
+# standardvärde = 2
+Nederkant
+Överkant
+DRO-position:
+Felmeddelande för Flash:
+Dölj startknappen:
+Dölj pausknappen:
+Dölj stoppknappen:
+# **** Endast information ****
+# Dessa rader gör det enklare att ställa in parametrar för en anpassad komponent i en egen HAL-fil
+# Värdena nedan bör vara 25 % högre än MAX_VELOCITY och MAX_ACCELERATION
+# Vid BACKLASH-kompensation bör STEPGEN_MAXACCEL vara 100 % högre.
+# dessa värden anges i nanosekunder
+# MAX_VEL och MAX_ACC måste vara dubbelt så stora som motsvarande ledvärden
+# anslut valbara MPG-joggningshastigheter 
+# ---jogghjulssignaler till Mesa-pulsgivare – delad MPG---
+#       för MPG på axel %s
+# ---jogghjulssignaler till Mesa-pulsgivare – MPG för axel %s---
+# anslut valbara MPG-joggningssteg 
+# ---matningsjusteringssignaler till Mesa-pulsgivare – MPG---
+# anslut matningsjusteringssteg – MPG
+# anslut matningsjusteringssteg – brytare
+# ---maxhastighetsjusteringens signaler till Mesa-pulsgivare – MPG---
+# anslut maxhastighetsjusteringens steg – MPG
+# anslut maxhastighetsjusteringens steg – brytare
+# ---spindeljusteringens signaler till Mesa-pulsgivare – MPG---
+# anslut spindeljusteringens steg – MPG
+# anslut spindeljusteringens steg 
+
+# ---GENOMKOPPLING FÖR VERKTYGSBYTE I QTPLASMAC---
+#    Automation Direct GS2-frekvensomriktare för spindelstyrning
+#    Kommunikationsbrytarna måste vara inställda på RS-232C
+#    Motorparametrarna måste ställas in för den aktuella motorn
+#    P3.00 (källa för driftkommando) måste vara inställt på drift via RS-485-gränssnittet: 03 eller 04
+#    P4.00 (källa för frekvenskommando) måste vara inställt på frekvens via RS232C/RS485-gränssnittet: 05
+#    P9.01 (överföringshastighet) måste ställas in på angiven baudhastighet; 9600 = 01
+#    P9.02 (kommunikationsprotokoll) måste vara inställt på ”Modbus RTU mode, 8 data bits, no parity, 2 stop bits”: 03
+#    Mitsubishi FR-frekvensomriktare för spindelstyrning
+#  SPINDEL
+# -- BLDC-inställning --
+# ---signaler/inställning för TPPWM-generator---
+# sex utgångar 3pwg
+# tre utgångar 3pwg
+# TODO: skriv några kommandon!
+# ---signaler/inställning för 8i20-förstärkarkort---
+# ---signaler/inställning för PWM-generator---
+# aktivera _alla_ sserial-pwmgens
+# steggen-signaler/inställning för tandemaxel
+# steggen-signaler/inställning
+# ---signaler för stegmotor med sluten reglering---
+# ---signaler/inställning för pulsgivaråterkoppling---
+# ---signaler/inställning för resolveråterkoppling---
+# ---inställning av spindelstyrningssignaler---
+# ---inställning av signaler för uppnått spindelvarvtal---
+# ---inställning av referens- och gränslägesbrytare---
+# externa insignaler
+# externa utsignaler
+
+# ---AVSTUDSNING AV PLASMAINGÅNGAR---
+# värdena anges i custom.hal
+
+# ---LED KOPPLAD TILL Z-AXELN---
+
+# ---PLASMAINGÅNGAR---
+# ---alla lägen---
+# ---läge 0 och 1
+# ---läge 1 och 2
+# ---läge 2
+
+# ---PLASMAUTGÅNGAR---
+
+# ---LJUSBÅGSSPÄNNINGENS PULSGIVARE---
+
+# ---LÄNK FÖR OHMSK AVKÄNNING---
+
+# ---GEMENSAM AVSTUDSNING FÖR PLASMA---
+# för flyt- och ohmingångarna motsvarar varje fördröjningssteg
+# en ökning med 0.001mm (0.00004") av det uppmätta höjdresultatet
+# sätt till noll vid intern ohmisk avkänning
+
+# ---AVSTUDSNING AV OHMSK AVKÄNNINGSKONTAKT---
+Identifiering av Mesa-kort<
+All nödvändig information har nu samlats in. 
 Klicka på ”Klart” för att skriva konfigurationsfilerna till disken.
 
 Om LinuxCNC låser sig under körning:
-– sänk maxhastigheten. Det leder till att värdet för
- BASE_PERIOD ökar.
+– sänk maxhastigheten, vilket ökar BASE_PERIOD.
 
 Om steg går förlorade under körning av LinuxCNC:
-– kontrollera först att du har angett rätt tidsvärden för stegmotordrivarna.
+– kontrollera först att du har angett rätt tidsvärden för stegmotordrivarna. 
 – kör sedan ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin.
- http://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
+https://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
 
 Om meddelandet ”Unexpected Realtime Delay” visas:
-– kör ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin:
- http://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
-PNCconf påträffade ett fel. Följande information kan vara till hjälp vid felsökning:
+– kör ett mer omfattande latensprov enligt instruktionerna på LinuxCNC-wikin: 
+https://wiki.linuxcnc.org/cgi-bin/wiki.pl?TroubleShooting
+_Upp     
+_Ned
+_Hoppa till
+G-kod
+Kommando
+FEL VID INLÄSNING AV HALSHOW
+Rensa
+Radera
+mm → tum
+tum → mm
+Det går inte att jogga när joggningsspärren är aktiv.
+MOTION: module_intfc() misslyckades
 
-LinuxCNC-version:  %s
+MOTION: tp_init() misslyckades
 
+MOTION: homing_init() misslyckades
 
-PnCconf förbereder
-PnCconf-inställning
-Ett fel uppstod vid identifieringen.
+%d µs
+Halshow
+ INSTÄLLNINGAR 
+Stift
+Signal
+Bevakningslistan har tömts
+har lagts till
+Uppdateringsintervall (ms)
+Kolumnbredd för värdet på bevakningsfliken
+Åsidosätt formatsträng (lämna tomt för standardformat)
+Flyttal
+Heltal
+Alltid överst
+(Obs! Fungerar kanske inte i alla skrivbordsmiljöer)
+Kom ihåg bevakningslistan
+Inställningarna sparas i: 
+finns redan i listan
+Lägg till som stift
+Lägg till som signaler
+Lägg till som parametrar
+har tagits bort från listan
+inläst
+Heltal (inaktiverat av argumentet ”--iformat”)
+Flyttal (inaktiverat av argumentet ”--fformat”)
+hittade inget ”sub” i filen
+hittade inget ”endsub” i filen
+# ---signaler/inställning för digital potentiometerutgång---
+Nollställ
+rotation
+j%d nådde gränsläget i referensläge %d
+j%d avslutade rörelsen i referensläge %d
+homing.c Oväntad led=%d jseq=%d current_seq=%d
 
-Är mesaflash installerat?
+Det går inte att ta bort referenskörningen för ogiltig led %d (max %d)
 
-%s
-Vill du ersätta den befintliga anpassade PyVCP-panelen?
-Den befintliga filen pyvcp-panel.xml döps om och flyttas till mappen ”backups”.
-Klicka på ”Befintligt anpassat program” om du vill slippa den här varningen. 
-#  ---Använd dialogrutan för manuellt verktygsbyte---
-#  ---signaler för manuellt verktygsbyte till gmoccapys dialogruta---
-#  ---signaler för manuellt verktygsbyte till qtdragons dialogruta---
-#  ---ignorera förberedelsebegäranden för verktyg---
-Parallellport 0
-Ohmisk kontakt
-Delad gränsläges-/referensbrytare
-Av tekniska skäl kan testpanelen bara läsas in en gång utan att pncconf läses in igen. Du kan inte heller utföra några fler tester förrän du läser in pncconf igen och eventuellt öppnar en terminal och skriver ”halrun -U”. Jag tvekar inför att tillåta användning av funktionen, men ibland är den mycket användbar.
-Vill du fortsätta testet?
-				PNCconf - Point aNd Click CONFigurator
-PNCconf är ett konfigurationsprogram för LinuxCNC.
-Det konfigurerar maskiner med Mesa I/O-kort.
-Det konfigurerar servomaskiner, stegmotormaskiner och stegmotormaskiner med sluten reglering.
-Det stöder vissa sserial-kort från Mesa.
-Programmet kommer alltid att vara under utveckling i takt med att LinuxCNC förändras.
+Det går inte att ta bort referenskörningen för extraled <%d> när rörelsen är aktiverad
 
-Stort tack till:
-Jeff Eppler – PNCconf bygger på stepconf, som Jeff har skapat. Jeff har även hjälpt till med tekniska problem.
-Big John T – John ritade de ursprungliga maskinillustrationerna och bidrog med tester och förslag.
-Peter Wallace – Hjälp med tekniska frågor om Mesas I/O-kort och exempelutrustning för testning.
-Andy Pugh – förslag, svar på frågor och många ändringar av stiftnamn :) 
-Dave Armstrong – tester och förslag, särskilt om resolvrar.
-Tack till alla som skickat in felrapporter! Jag hinner inte testa allt tillräckligt noggrant, så rapporterna hjälper.
+Det går inte att ta bort referenskörningen medan led %d referenskörs
 
-Betaversion 1
-    A är den negativa programvarugränsen
-    B är G53-maskinkoordinaternas origo
-    C är referensbrytarens utlösningspunkt/ 
-                   gemensam utlösningspunkt för negativt gränsläge
-    D är den positiva programvarugränsen
-    H är den slutliga referenspositionen  = 3 enheter
-    -L och +L är gränsbrytarnas utlösningspunkter
+Det går inte att ta bort referenskörningen medan led %d rör sig
 
-    A<->B är den negativa rörelsesträckan  = -0 enheter
-    B<->C är referensbrytarens position  = -0.7 enheter
-    B<->D är den positiva rörelsesträckan  = 10 enheter
-    A<->D är den totala rörelsesträckan = 10 enheter
+Det går inte att ta bort referenskörningen för inaktiv led %d
 
-    A är den negativa programvarugränsen
-    B är G53-maskinkoordinaternas origo
-    C är referensbrytarens utlösningspunkt
-    D är den positiva programvarugränsen
-    H är den slutliga referenspositionen  = 0 enheter
-    -L och +L är gränsbrytarnas utlösningspunkter
-
-    A<->B är den negativa rörelsesträckan  = -3 enheter
-    B<->C är referensbrytarens position  = -2.3 enheter
-    B<->D är den positiva rörelsesträckan  = 7 enheter
-    A<->D är den totala rörelsesträckan = 10 enheter
-
-Rightside Embedded
+Läs in trädvyn igen
