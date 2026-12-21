@@ -60071,5 +60071,96 @@
       "other": "Inläggning av \"QuuerySet"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7f2a0c29e12569fcc7458409d873533f",
+    "source": {
+      "other": "If you :mod:`pickle` a ``QuerySet``, this will force all the results to be loaded into memory prior to pickling. Pickling is usually used as a precursor to caching and when the cached queryset is reloaded, you want the results to already be present and ready for use (reading from the database can take some time, defeating the purpose of caching). This means that when you unpickle a ``QuerySet``, it contains the results at the moment it was pickled, rather than the results that are currently in the database."
+    },
+    "target": {
+      "other": "Om du serialiserar en ``QuerySet`` med :mod:`pickle` läses alla resultat in i minnet före serialiseringen. Pickle används ofta före cachelagring. När den cachelagrade frågeuppsättningen läses in igen vill du ha resultaten tillgängliga direkt, eftersom läsning från databasen kan ta tid och motverka syftet med cachelagringen. När du läser tillbaka en ``QuerySet`` innehåller den därför resultaten från serialiseringstillfället."
+    },
+    "previous_target": {
+      "other": "Om du :mod:`pickle` en ``QuerySet``, kommer detta att tvinga alla resultat att laddas in i minnet före pickling. Pickling används vanligtvis som en föregångare till cachelagring och när det cachade querysetet laddas om vill du att resultaten redan ska finnas och vara redo att användas (att läsa från databasen kan ta lite tid, vilket motverkar syftet med cachelagring). Detta innebär att när du plockar upp en ``QuerySet`` innehåller den resultaten vid den tidpunkt då den plockades upp, snarare än de resultat som för närvarande finns i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7af2750c8a12e6bb9d22592f81d22f7b",
+    "source": {
+      "other": "If you only want to pickle the necessary information to recreate the ``QuerySet`` from the database at a later time, pickle the ``query`` attribute of the ``QuerySet``. You can then recreate the original ``QuerySet`` (without any results loaded) using some code like this:"
+    },
+    "target": {
+      "other": "Om du bara vill serialisera den information som behövs för att återskapa ``QuerySet`` från databasen senare kan du serialisera dess ``query``-attribut med pickle. Då kan du återskapa den ursprungliga ``QuerySet`` utan inlästa resultat med exempelvis följande kod:"
+    },
+    "previous_target": {
+      "other": "Om du bara vill plocka ut den information som behövs för att återskapa ``QuerySet`` från databasen vid ett senare tillfälle, plockar du ut ``query``-attributet för ``QuerySet``. Du kan sedan återskapa den ursprungliga ``QuerySet`` (utan några resultat laddade) med hjälp av någon kod som denna:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8eaf5e2e7bbca44eb70d230e08046549",
+    "source": {
+      "other": "The ``query`` attribute is an opaque object. It represents the internals of the query construction and is not part of the public API. However, it is safe (and fully supported) to pickle and unpickle the attribute's contents as described here."
+    },
+    "target": {
+      "other": "Attributet ``query`` är ett opakt objekt. Det representerar den interna konstruktionen av frågan och ingår inte i det publika API:et. Det är dock säkert och fullt ut stött att serialisera och läsa tillbaka attributets innehåll enligt beskrivningen här."
+    },
+    "previous_target": {
+      "other": "Attributet ``query`` är ett opakt objekt. Det representerar det interna i query-konstruktionen och är inte en del av det publika API:et. Det är dock säkert (och stöds fullt ut) att plocka ut och plocka in attributets innehåll enligt beskrivningen här."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:17ebf09bfaf7370a59647e660addb846",
+    "source": {
+      "other": "If you recreate :meth:`QuerySet.values_list` using the pickled ``query`` attribute, it will be converted to :meth:`QuerySet.values`:"
+    },
+    "target": {
+      "other": "Om du återskapar :meth:`QuerySet.values_list` med det pickle-serialiserade ``query``-attributet konverteras det till :meth:`QuerySet.values`:"
+    },
+    "previous_target": {
+      "other": "Om du återskapar :meth:`QuerySet.values_list` med det inlagda ``query``-attributet kommer det att konverteras till :meth:`QuerySet.values`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f0e9d3dbbb8e4fba62a38cd0adc50ec9",
+    "source": {
+      "other": "Since pickle compatibility errors can be difficult to diagnose, such as silently corrupted objects, a ``RuntimeWarning`` is raised when you try to unpickle a queryset in a Django version that is different than the one in which it was pickled."
+    },
+    "target": {
+      "other": "Eftersom kompatibilitetsfel i pickle kan vara svåra att diagnostisera, exempelvis när objekt skadas utan att något fel rapporteras, utlöses en ``RuntimeWarning`` när du försöker läsa tillbaka en frågeuppsättning med en annan Django-version än den som användes för att serialisera den."
+    },
+    "previous_target": {
+      "other": "Eftersom kompatibilitetsfel i pickle kan vara svåra att diagnostisera, t.ex. tyst korrupta objekt, skapas en ``RuntimeWarning`` när du försöker plocka upp en queryset i en Django-version som är annorlunda än den där den plockades upp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:15d8029e0f69b31f8ae1c580038dba06",
+    "source": {
+      "other": "``QuerySet`` API"
+    },
+    "target": {
+      "other": "API för ``QuerySet``"
+    },
+    "previous_target": {
+      "other": "aPI för \"frågeuppsättning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b3d83af2dbd291bf0c4010b7e4c08651",
+    "source": {
+      "other": "Usually when you'll interact with a ``QuerySet`` you'll use it by :ref:`chaining filters <chaining-filters>`. To make this work, most ``QuerySet`` methods return new querysets. These methods are covered in detail later in this section."
+    },
+    "target": {
+      "other": "Vanligtvis använder du en ``QuerySet`` genom att :ref:`kedja filter <chaining-filters>`. För att detta ska fungera returnerar de flesta ``QuerySet``-metoder nya frågeuppsättningar. Metoderna beskrivs närmare senare i avsnittet."
+    },
+    "previous_target": {
+      "other": "Vanligtvis när du interagerar med en ``QuerySet`` använder du den genom att :ref:`kedja filter <chaining-filters>`. För att få detta att fungera returnerar de flesta ``QuerySet``-metoder nya querysets. Dessa metoder behandlas i detalj senare i detta avsnitt."
+    },
+    "readback_verified": true
   }
 ]
