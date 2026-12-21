@@ -766,3 +766,7 @@ Samtliga nio komponenter med ofärdig svenska verifierade på servern. Lint, sta
 ## subnauticanitrox
 
 25 spelsträngar och 158 webbsträngar verifierade på servern. Lint, stavning och TBX kontrollerade. HTML och variabler bevarade.
+
+## unit3d
+
+Sju komponenter med direktändringar verifierade. BON och RSS har granskade förslag verifierade i röstningsflödet efter 403. Lint, stavning och TBX kontrollerade.
