@@ -32888,5 +32888,135 @@
       "other": "Mer information om paginering finns i :doc:`Pagineringsdokumentation </topics/pagination>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45843fd754189a8a30ba83839f39f43c",
+    "source": {
+      "other": "A boolean specifying whether to display the page if no objects are available. If this is ``False`` and no objects are available, the view will raise a 404 instead of displaying an empty page. By default, this is ``True``."
+    },
+    "target": {
+      "other": "Ett booleskt värde som anger om sidan ska visas när inga objekt finns tillgängliga. Om värdet är ``False`` och inga objekt finns visar vyn ett 404-fel i stället för en tom sida. Standardvärdet är ``True``."
+    },
+    "previous_target": {
+      "other": "En boolean som anger om sidan ska visas om inga objekt finns tillgängliga. Om detta är ``False`` och inga objekt finns tillgängliga, kommer vyn att skicka en 404 istället för att visa en tom sida. Som standard är detta ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6dba547b95b128e4323fa8ddb1f82e38",
+    "source": {
+      "other": "The model that this view will display data for. Specifying ``model = Foo`` is effectively the same as specifying ``queryset = Foo.objects.all()``, where ``objects`` stands for ``Foo``’s :ref:`default manager <default-managers>`."
+    },
+    "target": {
+      "other": "Den modell som vyn ska visa data för. Att ange ``model = Foo`` är i praktiken detsamma som att ange ``queryset = Foo.objects.all()``, där ``objects`` står för ``Foo``-modellens :ref:`standardhanterare <default-managers>`."
+    },
+    "previous_target": {
+      "other": "Den modell som denna vy ska visa data för. Att ange ``model = Foo`` är i praktiken detsamma som att ange ``queryset = Foo.objects.all()``, där ``objects`` står för ``Foo`` :ref:`default manager <default-managers>``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c568e4f6fbc2b0cedc7351ae22d65a4",
+    "source": {
+      "other": "``queryset`` is a class attribute with a *mutable* value so care must be taken when using it directly. Before using it, either call its :meth:`~django.db.models.query.QuerySet.all` method or retrieve it with :meth:`get_queryset` which takes care of the cloning behind the scenes."
+    },
+    "target": {
+      "other": "``queryset`` är ett klassattribut med ett *föränderligt* värde, så var försiktig när du använder det direkt. Anropa dess :meth:`~django.db.models.query.QuerySet.all`-metod eller hämta det med :meth:`get_queryset` före användning. Den senare sköter kloningen i bakgrunden."
+    },
+    "previous_target": {
+      "other": "``queryset`` är ett klassattribut med ett *mutabelt* värde så försiktighet måste iakttas när det används direkt. Innan du använder det, anropa antingen dess :meth:`~django.db.models.query.QuerySet.all`-metod eller hämta det med :meth:`get_queryset` som tar hand om kloningen bakom kulisserna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:271cef2b1fb911455dd527729642d488",
+    "source": {
+      "other": "An integer specifying how many objects should be displayed per page. If this is given, the view will paginate objects with ``paginate_by`` objects per page. The view will expect either a ``page`` query string parameter (via ``request.GET``) or a ``page`` variable specified in the URLconf."
+    },
+    "target": {
+      "other": "Ett heltal som anger hur många objekt som ska visas per sida. Om det anges delar vyn upp objekten i sidor med ``paginate_by`` objekt per sida. Vyn förväntar sig antingen frågesträngsparametern ``page`` (via ``request.GET``) eller en variabel med namnet ``page`` i URLconf."
+    },
+    "previous_target": {
+      "other": "Ett heltal som anger hur många objekt som ska visas per sida. Om detta anges kommer vyn att paginera objekt med ``paginate_by``-objekt per sida. Vyn förväntar sig antingen en ``page`` parameter i frågesträngen (via ``request.GET``) eller en ``page`` variabel som anges i URLconf."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6bf52d7e122018d9508210bc25e30a06",
+    "source": {
+      "other": "An integer specifying the number of \"overflow\" objects the last page can contain. This extends the :attr:`paginate_by` limit on the last page by up to ``paginate_orphans``, in order to keep the last page from having a very small number of objects."
+    },
+    "target": {
+      "other": "Ett heltal som anger hur många extra objekt den sista sidan får innehålla. Det utökar gränsen :attr:`paginate_by` för den sista sidan med upp till ``paginate_orphans``, så att sidan inte får ett mycket litet antal objekt."
+    },
+    "previous_target": {
+      "other": "Ett heltal som anger antalet \"overflow\"-objekt som den sista sidan kan innehålla. Detta utökar :attr:`paginate_by`-gränsen på den sista sidan med upp till ``paginate_orphans``, för att förhindra att den sista sidan har ett mycket litet antal objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e2a4a5fa07ffb9ccaae19669265268e0",
+    "source": {
+      "other": "A string specifying the name to use for the page parameter. The view will expect this parameter to be available either as a query string parameter (via ``request.GET``) or as a kwarg variable specified in the URLconf. Defaults to ``page``."
+    },
+    "target": {
+      "other": "En sträng som anger namnet på sidparametern. Vyn förväntar sig parametern antingen som en frågesträngsparameter (via ``request.GET``) eller som en nyckelordsvariabel i URLconf. Standardvärdet är ``page``."
+    },
+    "previous_target": {
+      "other": "En sträng som anger det namn som ska användas för sidparametern. Vyn förväntar sig att denna parameter är tillgänglig antingen som en parameter i en frågesträng (via ``request.GET``) eller som en kwarg-variabel som anges i URLconf. Standardvärdet är ``page``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3deaf06e236bcf032e26781649971f9d",
+    "source": {
+      "other": "Get the list of items for this view. This must be an iterable and may be a queryset (in which queryset-specific behavior will be enabled)."
+    },
+    "target": {
+      "other": "Hämtar listan med objekt för vyn. Den måste vara itererbar och kan vara ett queryset, vilket aktiverar dess särskilda beteende."
+    },
+    "previous_target": {
+      "other": "Hämta listan med objekt för den här vyn. Detta måste vara en iterabel och kan vara en queryset (i vilken queryset-specifikt beteende kommer att aktiveras)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:049c0341e3f322327448a3806054dfc9",
+    "source": {
+      "other": "Constructed by paginating ``queryset`` into pages of size ``page_size``. If the request contains a ``page`` argument, either as a captured URL argument or as a GET argument, ``object_list`` will correspond to the objects from that page."
+    },
+    "target": {
+      "other": "Skapas genom att dela upp ``queryset`` i sidor med storleken ``page_size``. Om begäran innehåller argumentet ``page``, antingen från URL:en eller som ett GET-argument, motsvarar ``object_list`` objekten på den sidan."
+    },
+    "previous_target": {
+      "other": "Konstruerad genom att paginera ``queryset`` i sidor av storleken ``page_size``. Om begäran innehåller ett ``page``-argument, antingen som ett URL-argument eller som ett GET-argument, kommer ``object_list`` att motsvara objekten från den sidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:304168cf8e77f95e4d4879966a0a3711",
+    "source": {
+      "other": "Returns an instance of the paginator to use for this view. By default, instantiates an instance of :attr:`paginator_class`."
+    },
+    "target": {
+      "other": "Returnerar en instans av den sidindelare som ska användas för vyn. Som standard skapas en instans av :attr:`paginator_class`."
+    },
+    "previous_target": {
+      "other": "Returnerar en instans av den paginator som ska användas för den här vyn. Som standard instansieras en instans av :attr:`paginator_class`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:97dece8cc392fa4fba62b13627509dad",
+    "source": {
+      "other": "Return a boolean specifying whether to display the page if no objects are available. If this method returns ``False`` and no objects are available, the view will raise a 404 instead of displaying an empty page. By default, this is ``True``."
+    },
+    "target": {
+      "other": "Returnerar ett booleskt värde som anger om sidan ska visas när inga objekt finns tillgängliga. Om metoden returnerar ``False`` och inga objekt finns utlöser vyn ett 404-fel i stället för att visa en tom sida. Standardvärdet är ``True``."
+    },
+    "previous_target": {
+      "other": "Returnerar en boolean som anger om sidan ska visas om inga objekt finns tillgängliga. Om denna metod returnerar ``False`` och inga objekt finns tillgängliga, kommer vyn att skicka en 404 istället för att visa en tom sida. Som standard är detta ``True``."
+    },
+    "readback_verified": true
   }
 ]
