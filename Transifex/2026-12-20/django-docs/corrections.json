@@ -5432,5 +5432,135 @@
       "other": "En vy behöver CSRF-skydd endast under en uppsättning villkor, och får inte ha det under resten av tiden."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4381cb7b9e441671a74f7b073bc801ae",
+    "source": {
+      "other": "You'll also usually want to use hooks specifically designed for custom storage objects. These are:"
+    },
+    "target": {
+      "other": "Du vill också vanligtvis använda de särskilda anpassningspunkter som är avsedda för anpassade lagringsobjekt. De är följande:"
+    },
+    "previous_target": {
+      "other": "Du vill också vanligtvis använda hooks som är särskilt utformade för anpassade förvaringsobjekt. Dessa är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1a839f26610f7ed874022b544fa6d27a",
+    "source": {
+      "other": "Called by ``Storage.save()``. The ``name`` will already have gone through ``get_valid_name()`` and ``get_available_name()``, and the ``content`` will be a ``File`` object itself."
+    },
+    "target": {
+      "other": "Anropas av ``Storage.save()``. ``name`` har då redan behandlats av ``get_valid_name()`` och ``get_available_name()``, och ``content`` är självt ett ``File``-objekt."
+    },
+    "previous_target": {
+      "other": "Anropas av ``Storage.save()``. ``name`` kommer redan att ha gått igenom ``get_valid_name()`` och ``get_available_name()``, och ``content`` kommer att vara ett ``File``-objekt självt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ed9cd85333b157195964c2a613078902",
+    "source": {
+      "other": "Returns a filename suitable for use with the underlying storage system. The ``name`` argument passed to this method is either the original filename sent to the server or, if ``upload_to`` is a callable, the filename returned by that method after any path information is removed. Override this to customize how non-standard characters are converted to safe filenames."
+    },
+    "target": {
+      "other": "Returnerar ett filnamn som passar det underliggande lagringssystemet. Argumentet ``name`` är antingen det ursprungliga filnamnet som skickades till servern eller, om ``upload_to`` är anropsbart, filnamnet som metoden returnerar när all sökvägsinformation har tagits bort. Åsidosätt metoden för att anpassa hur icke-standardiserade tecken omvandlas till säkra filnamn."
+    },
+    "previous_target": {
+      "other": "Returnerar ett filnamn som är lämpligt för användning med det underliggande lagringssystemet. Argumentet ``name`` som skickas till den här metoden är antingen det ursprungliga filnamnet som skickas till servern eller, om ``upload_to`` är en anropsbar, det filnamn som returneras av den metoden efter att all sökvägsinformation har tagits bort. Åsidosätt detta för att anpassa hur icke-standardiserade tecken konverteras till säkra filnamn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f496e92b8a63e3466776014b6a51879e",
+    "source": {
+      "other": "Returns a filename that is available in the storage mechanism, possibly taking the provided filename into account. The ``name`` argument passed to this method will have already cleaned to a filename valid for the storage system, according to the ``get_valid_name()`` method described above."
+    },
+    "target": {
+      "other": "Returnerar ett filnamn som är tillgängligt i lagringssystemet, eventuellt med hänsyn till det angivna filnamnet. Argumentet ``name`` har redan gjorts giltigt för lagringssystemet av metoden ``get_valid_name()`` ovan."
+    },
+    "previous_target": {
+      "other": "Returnerar ett filnamn som är tillgängligt i lagringsmekanismen, eventuellt med hänsyn tagen till det angivna filnamnet. Argumentet ``name`` som skickas till den här metoden kommer redan att ha rensats till ett filnamn som är giltigt för lagringssystemet, enligt metoden ``get_valid_name()`` som beskrivs ovan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2c03c9ebc6bad7231acbbcb045fd5bfe",
+    "source": {
+      "other": "The length of the filename will not exceed ``max_length``, if provided. If a free unique filename cannot be found, a :exc:`SuspiciousFileOperation <django.core.exceptions.SuspiciousOperation>` exception is raised."
+    },
+    "target": {
+      "other": "Filnamnet överskrider inte ``max_length`` om det anges. Om inget ledigt, unikt filnamn hittas kastas undantaget :exc:`SuspiciousFileOperation <django.core.exceptions.SuspiciousOperation>`."
+    },
+    "previous_target": {
+      "other": "Längden på filnamnet kommer inte att överstiga ``max_length``, om det anges. Om ett fritt unikt filnamn inte kan hittas, uppstår ett :exc:`SuspiciousFileOperation <django.core.exceptions.SuspiciousOperation>` undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ce7f92585101734a83ad27e6b7486ed0",
+    "source": {
+      "other": "The first step to using your custom storage with Django is to tell Django about the file storage backend you'll be using. This is done using the :setting:`STORAGES` setting. This setting maps storage aliases, which are a way to refer to a specific storage throughout Django, to a dictionary of settings for that specific storage backend. The settings in the inner dictionaries are described fully in the :setting:`STORAGES` documentation."
+    },
+    "target": {
+      "other": "Första steget för att använda din anpassade lagring med Django är att ange vilken fillagringsbackend du vill använda. Det gör du med inställningen :setting:`STORAGES`. Inställningen kopplar lagringsalias, som används för att hänvisa till en viss lagring i Django, till en ordlista med inställningar för respektive lagringsbackend. Inställningarna i de inre ordlistorna beskrivs i dokumentationen för :setting:`STORAGES`."
+    },
+    "previous_target": {
+      "other": "Det första steget för att använda din anpassade lagring med Django är att berätta för Django om den fillagringsbackend du kommer att använda. Detta görs med hjälp av inställningen :setting:`STORAGES`. Denna inställning mappar lagringsalias, som är ett sätt att hänvisa till en specifik lagring i hela Django, till en ordbok med inställningar för den specifika lagringsbackend. Inställningarna i de inre ordböckerna beskrivs i sin helhet i :setting:`STORAGES` dokumentation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:44ba722fb07d8dc8d0e70d15ce44c490",
+    "source": {
+      "other": "How to write custom lookups"
+    },
+    "target": {
+      "other": "Så skriver du egna uppslagningar"
+    },
+    "previous_target": {
+      "other": "Hur man skriver anpassade uppslagsord"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:04017520c6d74ae40da3e0c961c9ec3a",
+    "source": {
+      "other": "Django offers a wide variety of :ref:`built-in lookups <field-lookups>` for filtering (for example, ``exact`` and ``icontains``). This documentation explains how to write custom lookups and how to alter the working of existing lookups. For the API references of lookups, see the :doc:`/ref/models/lookups`."
+    },
+    "target": {
+      "other": "Django erbjuder många :ref:`inbyggda uppslagningar <field-lookups>` för filtrering, till exempel ``exact`` och ``icontains``. Här beskrivs hur du skriver egna uppslagningar och ändrar hur befintliga fungerar. Se :doc:`/ref/models/lookups` för API-referensen."
+    },
+    "previous_target": {
+      "other": "Django erbjuder ett brett utbud av :ref:`inbyggda uppslagsord <field-lookups>` för filtrering (till exempel ``exakt`` och ``innehåller``). Denna dokumentation förklarar hur man skriver anpassade uppslagsord och hur man ändrar funktionen hos befintliga uppslagsord. För API-referenser för uppslagsord, se :doc:`/ref/models/lookups`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:954481596704ab799962a3247a9bc039",
+    "source": {
+      "other": "Let's start with a small custom lookup. We will write a custom lookup ``ne`` which works opposite to ``exact``. ``Author.objects.filter(name__ne='Jack')`` will translate to the SQL:"
+    },
+    "target": {
+      "other": "Vi börjar med en liten anpassad uppslagning. Vi skriver uppslagningen ``ne``, som fungerar tvärtom mot ``exact``. ``Author.objects.filter(name__ne='Jack')`` översätts till följande SQL:"
+    },
+    "previous_target": {
+      "other": "Låt oss börja med en liten anpassad uppslagning. Vi kommer att skriva en anpassad lookup ``ne`` som fungerar motsatt till ``exact``. ``Author.objects.filter(name__ne='Jack')`` kommer att översättas till SQL:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:421d3dc05afca98b098d6c96a7de045b",
+    "source": {
+      "other": "There are two steps to making this work. Firstly we need to implement the lookup, then we need to tell Django about it::"
+    },
+    "target": {
+      "other": "För att få detta att fungera måste vi först implementera uppslagningen och sedan registrera den hos Django::"
+    },
+    "previous_target": {
+      "other": "Det finns två steg för att få detta att fungera. Först måste vi implementera uppslagningen, sedan måste vi berätta för Django om den::"
+    },
+    "readback_verified": true
   }
 ]
