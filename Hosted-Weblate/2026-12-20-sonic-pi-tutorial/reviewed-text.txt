@@ -293,3 +293,55 @@ När du har en lista med kandidater kan du begränsa urvalet ytterligare med fö
 `"foo"` Strängar filtrerar efter förekomst av en delsträng i filnamnet, utan katalogsökväg och filändelse.
 `/fo[oO]/` Reguljära uttryck matchar filnamnet, utan katalogsökväg och filändelse.
 `:foo` – Nyckelord filtrerar kandidater efter om nyckelordet exakt matchar filnamnet, utan katalogsökväg och filändelse.
+`lambda{|a| ... }` – Proc-objekt med ett argument behandlas som filter- eller generatorfunktioner. De får listan med aktuella kandidater och måste returnera en ny lista med kandidater, alltså giltiga sökvägar till samplingsfiler.
+`1` – Tal väljer kandidaten med motsvarande index. Vid behov börjar index om från början, precis som i en ring.
+Vi kan till exempel filtrera bland alla samplingar i en katalog vars namn innehåller strängen `"foo"` och spela den första träffen med halv hastighet:
+sample "/path/to/samples", "foo", rate: 0.5
+Se hjälpen för `sample` för fler detaljerade användningsexempel. Observera att filtren tillämpas i den ordning de anges.
+Sammansättningar
+Slutligen kan du använda listor överallt där du kan ange en källa eller ett filter. Listan plattas automatiskt ut och innehållet behandlas som vanliga källor och filter. Följande anrop till `sample` betyder därför samma sak:
+sample "/path/to/dir", "100", "C#"
+sample ["/path/to/dir", "100", "C#"]
+sample "/path/to/dir", ["100", "C#"]
+sample ["/path/to/dir", ["100", ["C#"]]]
+Sammanfattning
+Det här var ett avancerat avsnitt för den som behöver mer avancerade möjligheter att bearbeta och använda samplingspaket. Oroa dig inte om mycket av avsnittet var svårt att förstå. Du behöver troligen inte de här funktionerna ännu. När du väl behöver dem märker du det och kan komma tillbaka och läsa avsnittet igen när du börjar arbeta med stora samplingskataloger.
+4 Slumpning
+Slumpning
+Ett bra sätt att göra musiken mer intressant är att använda slumptal. Sonic Pi har fina möjligheter att lägga till slump i musiken, men först måste vi lära oss en förbluffande sanning. I Sonic Pi är *slumpen inte helt slumpmässig*. Vad betyder det egentligen? Vi ska se.
+Upprepbarhet
+En användbar slumpfunktion är `rrand`, som ger ett slumpmässigt värde mellan två tal, ett *minimum* och ett *maximum*. (`rrand` är en förkortning av ”ranged random”.) Vi spelar en slumpmässig ton:
+play rrand(50, 95)
+Oj, den spelade en slumpmässig ton. Det blev tonen `83.7527`. En fin slumpmässig ton mellan 50 och 95. Vänta nu, förutsåg jag precis exakt vilken slumpmässig ton du fick? Här är något lurt. Kör koden igen. Va? Valde den `83.7527` igen? Det kan väl inte vara slump!
+Svaret är att det inte är riktig slump, utan pseudoslump. Sonic Pi ger dig slumpliknande tal på ett upprepbart sätt. Det är mycket användbart för att musiken du skapar på din dator ska låta likadant på alla andras datorer, även om du använder slump i kompositionen.
+Om ett musikstycke förstås ”slumpmässigt” valde `83.7527` varje gång skulle det inte vara särskilt intressant. Men så är det inte. Prova följande:
+loop do
+  play rrand(50, 95)
+  sleep 0.5
+end 
+Ja! Nu låter det äntligen slumpmässigt. Under en viss *körning* ger efterföljande anrop till slumpfunktionerna olika slumpvärden. Men nästa körning ger exakt samma följd av slumpvärden och låter precis likadant. Det är som om all Sonic Pi-kod reste tillbaka till exakt samma tidpunkt varje gång du trycker på Kör. Det är musiksyntesens Måndag hela veckan!
+Spökklockor
+Ett fint exempel på slumpning är spökklockorna. Exemplet upprepar samplingen `:perc_bell` med slumpmässig hastighet och väntetid mellan klockslagen:
+Slumpmässig gränsfrekvens
+Ett annat roligt exempel på slumpning är att ändra en synts gränsfrekvens slumpmässigt. En bra synt att prova med är `:tb303`-emulatorn:
+use_synth :tb303
+loop do
+  play 50, release: 0.1, cutoff: rrand(60, 120)
+  sleep 0.125
+end
+Slumpfrön
+Men tänk om du inte gillar just den följd av slumptal som Sonic Pi ger dig? Det går alldeles utmärkt att välja en annan startpunkt med `use_random_seed`. Standardfröet råkar vara 0, så välj ett annat frö för att få en annan slumupplevelse!
+Titta på följande:
+5.times do
+  play rrand(50, 100)
+  sleep 0.5
+end
+Varje gång du kör koden hör du samma följd av fem toner. För att få en annan följd ändrar du helt enkelt fröet:
+use_random_seed 40
+5.times do
+  play rrand(50, 100)
+  sleep 0.5
+end
+Det ger en annan följd av fem toner. Genom att ändra fröet och lyssna på resultaten kan du hitta något du gillar. När du delar det med andra hör de precis det du hörde.
+Vi tar en titt på några andra användbara slumpfunktioner.
+choose

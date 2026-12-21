@@ -3339,5 +3339,460 @@
     "new": [
       "`:foo` – Nyckelord filtrerar kandidater efter om nyckelordet exakt matchar filnamnet, utan katalogsökväg och filändelse."
     ]
+  },
+  {
+    "id": 7054584,
+    "context": "7054584",
+    "source": [
+      "`lambda{|a| ... }` - Procs with one argument will be treated as a candidate filter or generator function. It will be passed the list of current candidates and must return a new list of candidates (a list of valid paths to sample files)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`lambda{|a| ... }` – Proc-objekt med ett argument behandlas som filter- eller generatorfunktioner. De får listan med aktuella kandidater och måste returnera en ny lista med kandidater, alltså giltiga sökvägar till samplingsfiler."
+    ]
+  },
+  {
+    "id": 7054585,
+    "context": "7054585",
+    "source": [
+      "`1` - Numbers will select the candidate with that index (wrapping round like a ring if necessary)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`1` – Tal väljer kandidaten med motsvarande index. Vid behov börjar index om från början, precis som i en ring."
+    ]
+  },
+  {
+    "id": 7054586,
+    "context": "7054586",
+    "source": [
+      "For example, we can filter over all the samples in a directory containing the string `\"foo\"` and play the first matching sample at half speed:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan till exempel filtrera bland alla samplingar i en katalog vars namn innehåller strängen `\"foo\"` och spela den första träffen med halv hastighet:"
+    ]
+  },
+  {
+    "id": 7054587,
+    "context": "7054587",
+    "source": [
+      "sample \"/path/to/samples\", \"foo\", rate: 0.5"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample \"/path/to/samples\", \"foo\", rate: 0.5"
+    ]
+  },
+  {
+    "id": 7054588,
+    "context": "7054588",
+    "source": [
+      "See the help for `sample` for many detailed usage examples. Note that the ordering of the filters is honoured."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Se hjälpen för `sample` för fler detaljerade användningsexempel. Observera att filtren tillämpas i den ordning de anges."
+    ]
+  },
+  {
+    "id": 7054589,
+    "context": "7054589",
+    "source": [
+      "Composites"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sammansättningar"
+    ]
+  },
+  {
+    "id": 7054590,
+    "context": "7054590",
+    "source": [
+      "Finally, you may use lists wherever you may place a source or filter. The list will be automatically flattened and the contents will be treated as regular sources and filters. Therefore the following calls to `sample` are semantically equivalent:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slutligen kan du använda listor överallt där du kan ange en källa eller ett filter. Listan plattas automatiskt ut och innehållet behandlas som vanliga källor och filter. Följande anrop till `sample` betyder därför samma sak:"
+    ]
+  },
+  {
+    "id": 7054591,
+    "context": "7054591",
+    "source": [
+      "sample \"/path/to/dir\", \"100\", \"C#\"\nsample [\"/path/to/dir\", \"100\", \"C#\"]\nsample \"/path/to/dir\", [\"100\", \"C#\"]\nsample [\"/path/to/dir\", [\"100\", [\"C#\"]]]"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample \"/path/to/dir\", \"100\", \"C#\"\nsample [\"/path/to/dir\", \"100\", \"C#\"]\nsample \"/path/to/dir\", [\"100\", \"C#\"]\nsample [\"/path/to/dir\", [\"100\", [\"C#\"]]]"
+    ]
+  },
+  {
+    "id": 7054592,
+    "context": "7054592",
+    "source": [
+      "Wrapping Up"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sammanfattning"
+    ]
+  },
+  {
+    "id": 7054593,
+    "context": "7054593",
+    "source": [
+      "This was an advanced section for people that need real power to manipulate and use sample packs. If most of this section didn't make too much sense, don't worry. It's likely you don't need any of this functionality just yet. However, you'll know when you do need it and you can come back and re-read this when you start working with large directories of samples."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här var ett avancerat avsnitt för den som behöver mer avancerade möjligheter att bearbeta och använda samplingspaket. Oroa dig inte om mycket av avsnittet var svårt att förstå. Du behöver troligen inte de här funktionerna ännu. När du väl behöver dem märker du det och kan komma tillbaka och läsa avsnittet igen när du börjar arbeta med stora samplingskataloger."
+    ]
+  },
+  {
+    "id": 7054594,
+    "context": "7054594",
+    "source": [
+      "4 Randomisation"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "4 Slumpning"
+    ]
+  },
+  {
+    "id": 7054595,
+    "context": "7054595",
+    "source": [
+      "Randomisation"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slumpning"
+    ]
+  },
+  {
+    "id": 7054596,
+    "context": "7054596",
+    "source": [
+      "A great way to add some interest into your music is using some random numbers. Sonic Pi has some great functionality for adding randomness to your music, but before we start we need to learn a shocking truth: in Sonic Pi *random is not truly random*. What on earth does this mean? Well, let's see."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett bra sätt att göra musiken mer intressant är att använda slumptal. Sonic Pi har fina möjligheter att lägga till slump i musiken, men först måste vi lära oss en förbluffande sanning. I Sonic Pi är *slumpen inte helt slumpmässig*. Vad betyder det egentligen? Vi ska se."
+    ]
+  },
+  {
+    "id": 7054597,
+    "context": "7054597",
+    "source": [
+      "Repeatability"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Upprepbarhet"
+    ]
+  },
+  {
+    "id": 7054598,
+    "context": "7054598",
+    "source": [
+      "A really useful random function is `rrand` which will give you a random value between two numbers - a *min* and a *max*. (`rrand` is short for ranged random). Let's try playing a random note:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En användbar slumpfunktion är `rrand`, som ger ett slumpmässigt värde mellan två tal, ett *minimum* och ett *maximum*. (`rrand` är en förkortning av ”ranged random”.) Vi spelar en slumpmässig ton:"
+    ]
+  },
+  {
+    "id": 7054599,
+    "context": "7054599",
+    "source": [
+      "play rrand(50, 95)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play rrand(50, 95)"
+    ]
+  },
+  {
+    "id": 7054600,
+    "context": "7054600",
+    "source": [
+      "Ooh, it played a random note. It played note `83.7527`. A nice random note between 50 and 95. Woah, wait, did I just predict the exact random note you got too? Something fishy is going on here. Try running the code again. What? It chose `83.7527` again? That can't be random!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Oj, den spelade en slumpmässig ton. Det blev tonen `83.7527`. En fin slumpmässig ton mellan 50 och 95. Vänta nu, förutsåg jag precis exakt vilken slumpmässig ton du fick? Här är något lurt. Kör koden igen. Va? Valde den `83.7527` igen? Det kan väl inte vara slump!"
+    ]
+  },
+  {
+    "id": 7054601,
+    "context": "7054601",
+    "source": [
+      "The answer is that it is not truly random, it's pseudo-random. Sonic Pi will give you random-like numbers in a repeatable manner. This is very useful for ensuring that the music you create on your machine sounds identical on everybody else's machine - even if you use some randomness in your composition."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Svaret är att det inte är riktig slump, utan pseudoslump. Sonic Pi ger dig slumpliknande tal på ett upprepbart sätt. Det är mycket användbart för att musiken du skapar på din dator ska låta likadant på alla andras datorer, även om du använder slump i kompositionen."
+    ]
+  },
+  {
+    "id": 7054602,
+    "context": "7054602",
+    "source": [
+      "Of course, in a given piece of music, if it 'randomly' chose `83.7527` every time, then it wouldn't be very interesting. However, it doesn't. Try the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om ett musikstycke förstås ”slumpmässigt” valde `83.7527` varje gång skulle det inte vara särskilt intressant. Men så är det inte. Prova följande:"
+    ]
+  },
+  {
+    "id": 7054603,
+    "context": "7054603",
+    "source": [
+      "loop do\n  play rrand(50, 95)\n  sleep 0.5\nend "
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  play rrand(50, 95)\n  sleep 0.5\nend "
+    ]
+  },
+  {
+    "id": 7054604,
+    "context": "7054604",
+    "source": [
+      "Yes! It finally sounds random. Within a given *run* subsequent calls to random functions will return random values. However, the next run will produce exactly the same sequence of random values and sound exactly the same. It's as if all Sonic Pi code went back in time to exactly the same point every time the Run button was pressed. It's the Groundhog Day of music synthesis!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ja! Nu låter det äntligen slumpmässigt. Under en viss *körning* ger efterföljande anrop till slumpfunktionerna olika slumpvärden. Men nästa körning ger exakt samma följd av slumpvärden och låter precis likadant. Det är som om all Sonic Pi-kod reste tillbaka till exakt samma tidpunkt varje gång du trycker på Kör. Det är musiksyntesens Måndag hela veckan!"
+    ]
+  },
+  {
+    "id": 7054605,
+    "context": "7054605",
+    "source": [
+      "Haunted Bells"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Spökklockor"
+    ]
+  },
+  {
+    "id": 7054606,
+    "context": "7054606",
+    "source": [
+      "A lovely illustration of randomisation in action is the haunted bells example which loops the `:perc_bell` sample with a random rate and sleep time between bell sounds:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett fint exempel på slumpning är spökklockorna. Exemplet upprepar samplingen `:perc_bell` med slumpmässig hastighet och väntetid mellan klockslagen:"
+    ]
+  },
+  {
+    "id": 7054608,
+    "context": "7054608",
+    "source": [
+      "Random cutoff"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slumpmässig gränsfrekvens"
+    ]
+  },
+  {
+    "id": 7054609,
+    "context": "7054609",
+    "source": [
+      "Another fun example of randomisation is to modify the cutoff of a synth randomly. A great synth to try this out on is the `:tb303` emulator:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett annat roligt exempel på slumpning är att ändra en synts gränsfrekvens slumpmässigt. En bra synt att prova med är `:tb303`-emulatorn:"
+    ]
+  },
+  {
+    "id": 7054610,
+    "context": "7054610",
+    "source": [
+      "use_synth :tb303\nloop do\n  play 50, release: 0.1, cutoff: rrand(60, 120)\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nloop do\n  play 50, release: 0.1, cutoff: rrand(60, 120)\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7054611,
+    "context": "7054611",
+    "source": [
+      "Random seeds"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slumpfrön"
+    ]
+  },
+  {
+    "id": 7054612,
+    "context": "7054612",
+    "source": [
+      "So, what if you don't like this particular sequence of random numbers Sonic Pi provides? Well it's totally possible to choose a different starting point via `use_random_seed`. The default seed happens to be 0, so choose a different seed for a different random experience!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Men tänk om du inte gillar just den följd av slumptal som Sonic Pi ger dig? Det går alldeles utmärkt att välja en annan startpunkt med `use_random_seed`. Standardfröet råkar vara 0, så välj ett annat frö för att få en annan slumupplevelse!"
+    ]
+  },
+  {
+    "id": 7054613,
+    "context": "7054613",
+    "source": [
+      "Consider the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta på följande:"
+    ]
+  },
+  {
+    "id": 7054614,
+    "context": "7054614",
+    "source": [
+      "5.times do\n  play rrand(50, 100)\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5.times do\n  play rrand(50, 100)\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7054615,
+    "context": "7054615",
+    "source": [
+      "Every time you run this code, you'll hear the same sequence of 5 notes. To get a different sequence simply change the seed:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje gång du kör koden hör du samma följd av fem toner. För att få en annan följd ändrar du helt enkelt fröet:"
+    ]
+  },
+  {
+    "id": 7054616,
+    "context": "7054616",
+    "source": [
+      "use_random_seed 40\n5.times do\n  play rrand(50, 100)\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_random_seed 40\n5.times do\n  play rrand(50, 100)\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7054617,
+    "context": "7054617",
+    "source": [
+      "This will produce a different sequence of 5 notes. By changing the seed and listening to the results you can find something that you like - and when you share it with others, they will hear exactly what you heard too."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det ger en annan följd av fem toner. Genom att ändra fröet och lyssna på resultaten kan du hitta något du gillar. När du delar det med andra hör de precis det du hörde."
+    ]
+  },
+  {
+    "id": 7054618,
+    "context": "7054618",
+    "source": [
+      "Let's have a look at some other useful random functions."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tar en titt på några andra användbara slumpfunktioner."
+    ]
+  },
+  {
+    "id": 7054619,
+    "context": "7054619",
+    "source": [
+      "choose"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "choose"
+    ]
   }
 ]

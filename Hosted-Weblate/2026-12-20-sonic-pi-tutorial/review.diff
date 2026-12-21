@@ -1064,3 +1064,160 @@
 +++ 7054583 (sv)
 @@ -0,0 +1 @@
 +`:foo` – Nyckelord filtrerar kandidater efter om nyckelordet exakt matchar filnamnet, utan katalogsökväg och filändelse.
+--- 7054584
++++ 7054584 (sv)
+@@ -0,0 +1 @@
++`lambda{|a| ... }` – Proc-objekt med ett argument behandlas som filter- eller generatorfunktioner. De får listan med aktuella kandidater och måste returnera en ny lista med kandidater, alltså giltiga sökvägar till samplingsfiler.
+--- 7054585
++++ 7054585 (sv)
+@@ -0,0 +1 @@
++`1` – Tal väljer kandidaten med motsvarande index. Vid behov börjar index om från början, precis som i en ring.
+--- 7054586
++++ 7054586 (sv)
+@@ -0,0 +1 @@
++Vi kan till exempel filtrera bland alla samplingar i en katalog vars namn innehåller strängen `"foo"` och spela den första träffen med halv hastighet:
+--- 7054587
++++ 7054587 (sv)
+@@ -0,0 +1 @@
++sample "/path/to/samples", "foo", rate: 0.5
+--- 7054588
++++ 7054588 (sv)
+@@ -0,0 +1 @@
++Se hjälpen för `sample` för fler detaljerade användningsexempel. Observera att filtren tillämpas i den ordning de anges.
+--- 7054589
++++ 7054589 (sv)
+@@ -0,0 +1 @@
++Sammansättningar
+--- 7054590
++++ 7054590 (sv)
+@@ -0,0 +1 @@
++Slutligen kan du använda listor överallt där du kan ange en källa eller ett filter. Listan plattas automatiskt ut och innehållet behandlas som vanliga källor och filter. Följande anrop till `sample` betyder därför samma sak:
+--- 7054591
++++ 7054591 (sv)
+@@ -0,0 +1,4 @@
++sample "/path/to/dir", "100", "C#"
++sample ["/path/to/dir", "100", "C#"]
++sample "/path/to/dir", ["100", "C#"]
++sample ["/path/to/dir", ["100", ["C#"]]]
+--- 7054592
++++ 7054592 (sv)
+@@ -0,0 +1 @@
++Sammanfattning
+--- 7054593
++++ 7054593 (sv)
+@@ -0,0 +1 @@
++Det här var ett avancerat avsnitt för den som behöver mer avancerade möjligheter att bearbeta och använda samplingspaket. Oroa dig inte om mycket av avsnittet var svårt att förstå. Du behöver troligen inte de här funktionerna ännu. När du väl behöver dem märker du det och kan komma tillbaka och läsa avsnittet igen när du börjar arbeta med stora samplingskataloger.
+--- 7054594
++++ 7054594 (sv)
+@@ -0,0 +1 @@
++4 Slumpning
+--- 7054595
++++ 7054595 (sv)
+@@ -0,0 +1 @@
++Slumpning
+--- 7054596
++++ 7054596 (sv)
+@@ -0,0 +1 @@
++Ett bra sätt att göra musiken mer intressant är att använda slumptal. Sonic Pi har fina möjligheter att lägga till slump i musiken, men först måste vi lära oss en förbluffande sanning. I Sonic Pi är *slumpen inte helt slumpmässig*. Vad betyder det egentligen? Vi ska se.
+--- 7054597
++++ 7054597 (sv)
+@@ -0,0 +1 @@
++Upprepbarhet
+--- 7054598
++++ 7054598 (sv)
+@@ -0,0 +1 @@
++En användbar slumpfunktion är `rrand`, som ger ett slumpmässigt värde mellan två tal, ett *minimum* och ett *maximum*. (`rrand` är en förkortning av ”ranged random”.) Vi spelar en slumpmässig ton:
+--- 7054599
++++ 7054599 (sv)
+@@ -0,0 +1 @@
++play rrand(50, 95)
+--- 7054600
++++ 7054600 (sv)
+@@ -0,0 +1 @@
++Oj, den spelade en slumpmässig ton. Det blev tonen `83.7527`. En fin slumpmässig ton mellan 50 och 95. Vänta nu, förutsåg jag precis exakt vilken slumpmässig ton du fick? Här är något lurt. Kör koden igen. Va? Valde den `83.7527` igen? Det kan väl inte vara slump!
+--- 7054601
++++ 7054601 (sv)
+@@ -0,0 +1 @@
++Svaret är att det inte är riktig slump, utan pseudoslump. Sonic Pi ger dig slumpliknande tal på ett upprepbart sätt. Det är mycket användbart för att musiken du skapar på din dator ska låta likadant på alla andras datorer, även om du använder slump i kompositionen.
+--- 7054602
++++ 7054602 (sv)
+@@ -0,0 +1 @@
++Om ett musikstycke förstås ”slumpmässigt” valde `83.7527` varje gång skulle det inte vara särskilt intressant. Men så är det inte. Prova följande:
+--- 7054603
++++ 7054603 (sv)
+@@ -0,0 +1,4 @@
++loop do
++  play rrand(50, 95)
++  sleep 0.5
++end 
+--- 7054604
++++ 7054604 (sv)
+@@ -0,0 +1 @@
++Ja! Nu låter det äntligen slumpmässigt. Under en viss *körning* ger efterföljande anrop till slumpfunktionerna olika slumpvärden. Men nästa körning ger exakt samma följd av slumpvärden och låter precis likadant. Det är som om all Sonic Pi-kod reste tillbaka till exakt samma tidpunkt varje gång du trycker på Kör. Det är musiksyntesens Måndag hela veckan!
+--- 7054605
++++ 7054605 (sv)
+@@ -0,0 +1 @@
++Spökklockor
+--- 7054606
++++ 7054606 (sv)
+@@ -0,0 +1 @@
++Ett fint exempel på slumpning är spökklockorna. Exemplet upprepar samplingen `:perc_bell` med slumpmässig hastighet och väntetid mellan klockslagen:
+--- 7054608
++++ 7054608 (sv)
+@@ -0,0 +1 @@
++Slumpmässig gränsfrekvens
+--- 7054609
++++ 7054609 (sv)
+@@ -0,0 +1 @@
++Ett annat roligt exempel på slumpning är att ändra en synts gränsfrekvens slumpmässigt. En bra synt att prova med är `:tb303`-emulatorn:
+--- 7054610
++++ 7054610 (sv)
+@@ -0,0 +1,5 @@
++use_synth :tb303
++loop do
++  play 50, release: 0.1, cutoff: rrand(60, 120)
++  sleep 0.125
++end
+--- 7054611
++++ 7054611 (sv)
+@@ -0,0 +1 @@
++Slumpfrön
+--- 7054612
++++ 7054612 (sv)
+@@ -0,0 +1 @@
++Men tänk om du inte gillar just den följd av slumptal som Sonic Pi ger dig? Det går alldeles utmärkt att välja en annan startpunkt med `use_random_seed`. Standardfröet råkar vara 0, så välj ett annat frö för att få en annan slumupplevelse!
+--- 7054613
++++ 7054613 (sv)
+@@ -0,0 +1 @@
++Titta på följande:
+--- 7054614
++++ 7054614 (sv)
+@@ -0,0 +1,4 @@
++5.times do
++  play rrand(50, 100)
++  sleep 0.5
++end
+--- 7054615
++++ 7054615 (sv)
+@@ -0,0 +1 @@
++Varje gång du kör koden hör du samma följd av fem toner. För att få en annan följd ändrar du helt enkelt fröet:
+--- 7054616
++++ 7054616 (sv)
+@@ -0,0 +1,5 @@
++use_random_seed 40
++5.times do
++  play rrand(50, 100)
++  sleep 0.5
++end
+--- 7054617
++++ 7054617 (sv)
+@@ -0,0 +1 @@
++Det ger en annan följd av fem toner. Genom att ändra fröet och lyssna på resultaten kan du hitta något du gillar. När du delar det med andra hör de precis det du hörde.
+--- 7054618
++++ 7054618 (sv)
+@@ -0,0 +1 @@
++Vi tar en titt på några andra användbara slumpfunktioner.
+--- 7054619
++++ 7054619 (sv)
+@@ -0,0 +1 @@
++choose
