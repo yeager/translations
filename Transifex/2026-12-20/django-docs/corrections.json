@@ -94716,5 +94716,96 @@
       "other": ":class:`~django.views.generic.base.RedirectView` har nu ett ``pattern_name``-attribut som gör det möjligt att välja mål genom att vända på URL:en."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e747c2d477cb52f3e9e72a832a5e7b7d",
+    "source": {
+      "other": "The new :option:`makemessages --keep-pot` option prevents deleting the temporary ``.pot`` file generated before creating the ``.po`` file."
+    },
+    "target": {
+      "other": "Det nya alternativet :option:`makemessages --keep-pot` förhindrar att den tillfälliga filen ``.pot`` som genereras innan filen ``.po`` skapas tas bort."
+    },
+    "previous_target": {
+      "other": "Det nya alternativet :option:`makemessages --keep-pot` förhindrar att den temporära filen ``.pot`` som genereras innan filen ``.po`` skapas raderas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:caaee53046816da61a5093f8990ae8d1",
+    "source": {
+      "other": "The signature of :meth:`django.views.generic.base.RedirectView.get_redirect_url` has changed and now accepts positional arguments as well (``*args, **kwargs``). Any unnamed captured group will now be passed to ``get_redirect_url()`` which may result in a ``TypeError`` if you don't update the signature of your custom method."
+    },
+    "target": {
+      "other": "Signaturen för :meth:`django.views.generic.base.RedirectView.get_redirect_url` har ändrats och accepterar nu även positionella argument (``*args, **kwargs``). Alla namnlösa fångstgrupper skickas nu till ``get_redirect_url()``, vilket kan ge ett ``TypeError`` om du inte uppdaterar signaturen för din anpassade metod."
+    },
+    "previous_target": {
+      "other": "Signaturen för :meth:`django.views.generic.base.RedirectView.get_redirect_url` har ändrats och accepterar nu även positionella argument (``*args, **kwargs``). Alla icke namngivna fångade grupper kommer nu att skickas till ``get_redirect_url()`` vilket kan resultera i ett ``TypeError`` om du inte uppdaterar signaturen för din anpassade metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c685928c28f0efc9b9d3c6e370ddd67f",
+    "source": {
+      "other": "Features deprecated in 1.6"
+    },
+    "target": {
+      "other": "Funktioner som fasats ut i 1.6"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 1.6"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2f5caf9659ba8349cc45accad76ab3c6",
+    "source": {
+      "other": "The end of upstream support periods was reached in December 2011 for PostgreSQL 8.2 and in February 2013 for 8.3. As a consequence, Django 1.6 sets 8.4 as the minimum PostgreSQL version it officially supports."
+    },
+    "target": {
+      "other": "Det officiella stödet upphörde i december 2011 för PostgreSQL 8.2 och i februari 2013 för 8.3. Därför anger Django 1.6 version 8.4 som den lägsta PostgreSQL-version som officiellt stöds."
+    },
+    "previous_target": {
+      "other": "Slutet på uppströms stödperioder nåddes i december 2011 för PostgreSQL 8.2 och i februari 2013 för 8.3. Som en följd av detta ställer Django 1.6 8.4 som den minsta PostgreSQL-versionen som den officiellt stöder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8800a1b970f4e973c05228e08ee26d6",
+    "source": {
+      "other": "The template system generally escapes all variables to avoid XSS attacks. However, due to an accident of history, the :ttag:`cycle` and :ttag:`firstof` tags render their arguments as-is."
+    },
+    "target": {
+      "other": "Mallsystemet skyddar i allmänhet alla variabler genom att maskera specialtecken för att undvika XSS-attacker. Av historiska skäl återger dock taggarna :ttag:`cycle` och :ttag:`firstof` sina argument oförändrade."
+    },
+    "previous_target": {
+      "other": "Mallsystemet escapar i allmänhet alla variabler för att undvika XSS-attacker. På grund av en historisk olyckshändelse återger dock taggarna :ttag:`cycle` och :ttag:`firstof` sina argument som de är."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e3fd20cdcfc809dfce9a1996e3fcc02d",
+    "source": {
+      "other": "Django 1.6 starts a process to correct this inconsistency. The ``future`` template library provides alternate implementations of :ttag:`cycle` and :ttag:`firstof` that autoescape their inputs. If you're using these tags, you're encouraged to include the following line at the top of your templates to enable the new behavior:"
+    },
+    "target": {
+      "other": "Django 1.6 börjar åtgärda denna inkonsekvens. Mallbiblioteket ``future`` tillhandahåller alternativa implementationer av :ttag:`cycle` och :ttag:`firstof` som automatiskt maskerar specialtecken i indata. Om du använder dessa taggar bör du lägga till följande rad överst i mallarna för att aktivera det nya beteendet:"
+    },
+    "previous_target": {
+      "other": "Django 1.6 startar en process för att korrigera denna inkonsekvens. Mallbiblioteket ``future`` tillhandahåller alternativa implementationer av :ttag:`cycle` och :ttag:`firstof` som autoescape sina inmatningar. Om du använder dessa taggar, uppmuntras du att inkludera följande rad längst upp i dina mallar för att aktivera det nya beteendet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4eabc1f7b6cde6dc3a452a5d81dfbadf",
+    "source": {
+      "other": "If necessary, you can temporarily disable auto-escaping with :func:`~django.utils.safestring.mark_safe` or :ttag:`{% autoescape off %} <autoescape>`."
+    },
+    "target": {
+      "other": "Om det behövs kan du tillfälligt stänga av automatisk maskering av specialtecken med :func:`~django.utils.safestring.mark_safe` eller :ttag:`{% autoescape off %} <autoescape>`."
+    },
+    "previous_target": {
+      "other": "Om det behövs kan du tillfälligt inaktivera auto-escaping med :func:`~django.utils.safestring.mark_safe` eller :ttag:`{% autoescape off %} <autoescape>`."
+    },
+    "readback_verified": true
   }
 ]
