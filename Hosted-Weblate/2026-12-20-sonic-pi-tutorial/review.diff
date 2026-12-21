@@ -2176,7 +2176,7 @@
 --- 7054802
 +++ 7054802 (sv)
 @@ -0,0 +1 @@
-+Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldra­tråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt.
++Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldratråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt.
 --- 7054803
 +++ 7054803 (sv)
 @@ -0,0 +1 @@
@@ -3259,3 +3259,139 @@
 +++ 7055038 (sv)
 @@ -0,0 +1 @@
 +`.sort` - skapar en sorterad version av ringen
+--- 7055039
++++ 7055039 (sv)
+@@ -0,0 +1 @@
++`.shuffle` – skapar en omblandad version av ringen
+--- 7055040
++++ 7055040 (sv)
+@@ -0,0 +1 @@
++`.pick(3)` – returnerar en ring med resultaten av tre anrop till `.choose`
+--- 7055042
++++ 7055042 (sv)
+@@ -0,0 +1 @@
++`.take(5)` – returnerar en ny ring med bara de första 5 elementen
+--- 7055043
++++ 7055043 (sv)
+@@ -0,0 +1 @@
++`.drop(3)` – returnerar en ny ring utan de första 3 elementen
+--- 7055044
++++ 7055044 (sv)
+@@ -0,0 +1 @@
++`.butlast` – returnerar en ny ring utan det sista elementet
+--- 7055045
++++ 7055045 (sv)
+@@ -0,0 +1 @@
++`.drop_last(3)` – returnerar en ny ring utan de sista 3 elementen
+--- 7055046
++++ 7055046 (sv)
+@@ -0,0 +1 @@
++`.take_last(6)` – returnerar en ny ring med bara de sista 6 elementen
+--- 7055047
++++ 7055047 (sv)
+@@ -0,0 +1 @@
++`.stretch(2)` – upprepar varje element i ringen två gånger
+--- 7055048
++++ 7055048 (sv)
+@@ -0,0 +1 @@
++`.repeat(3)` – upprepar hela ringen 3 gånger
+--- 7055049
++++ 7055049 (sv)
+@@ -0,0 +1 @@
++`.mirror` – fogar ihop ringen med en omvänd version av sig själv
+--- 7055050
++++ 7055050 (sv)
+@@ -0,0 +1 @@
++`.reflect` – som mirror men utan att dubblera mittersta värdet
+--- 7055051
++++ 7055051 (sv)
+@@ -0,0 +1 @@
++`.scale(2)` – returnerar en ny ring där alla element multiplicerats med 2 (förutsätter att ringen bara innehåller tal)
+--- 7055052
++++ 7055052 (sv)
+@@ -0,0 +1 @@
++De kedjemetoder som tar tal kan förstås också ta andra tal! Anropa gärna `.drop(5)` i stället för `.drop(3)` om du vill släppa de första 5 elementen.
+--- 7055053
++++ 7055053 (sv)
+@@ -0,0 +1 @@
++9 Liveprogrammering
+--- 7055054
++++ 7055054 (sv)
+@@ -0,0 +1 @@
++En av de mest spännande möjligheterna med Sonic Pi är att du kan skriva och ändra kod live för att skapa musik, ungefär som när du spelar gitarr inför publik. En fördel är att du får mer återkoppling medan du komponerar. Starta en enkel loop och finjustera den tills den låter precis rätt. Den främsta fördelen är dock att du kan ta med Sonic Pi upp på scen och spela live med det.
+--- 7055055
++++ 7055055 (sv)
+@@ -0,0 +1 @@
++I det här avsnittet går vi igenom grunderna i att förvandla statiska kodkompositioner till dynamiska framträdanden.
+--- 7055056
++++ 7055056 (sv)
+@@ -0,0 +1 @@
++Håll i er …
+--- 7055057
++++ 7055057 (sv)
+@@ -0,0 +1 @@
++9.1 Grunderna i liveprogrammering
+--- 7055058
++++ 7055058 (sv)
+@@ -0,0 +1 @@
++Nu har vi lärt oss tillräckligt för att verkligen kunna ha kul. Vi bygger vidare på tidigare avsnitt och visar hur du kan komponera musik live och göra ett framträdande av det. För det behöver vi tre huvudingredienser
+--- 7055059
++++ 7055059 (sv)
+@@ -0,0 +1 @@
++Kunna skriva kod som skapar ljud – CHECK!
+--- 7055060
++++ 7055060 (sv)
+@@ -0,0 +1 @@
++Kunna skriva funktioner – CHECK!
+--- 7055061
++++ 7055061 (sv)
+@@ -0,0 +1 @@
++Kunna använda (namngivna) trådar – CHECK!
+--- 7055062
++++ 7055062 (sv)
+@@ -0,0 +1 @@
++Då kör vi. Vi liveprogrammerar våra första ljud. Först behöver vi en funktion med koden vi vill spela. Vi börjar enkelt. Vi vill också upprepa anropen till funktionen i en tråd:
+--- 7055064
++++ 7055064 (sv)
+@@ -0,0 +1 @@
++Om det ser lite för komplicerat ut kan du gå tillbaka och läsa avsnitten om funktioner och trådar igen. När du väl har fått grepp om dem är det inte så svårt.
+--- 7055066
++++ 7055066 (sv)
+@@ -0,0 +1 @@
++Om du kör koden hör du tonen 50 om och om igen …
+--- 7055067
++++ 7055067 (sv)
+@@ -0,0 +1 @@
++Ändra på det
+--- 7055068
++++ 7055068 (sv)
+@@ -0,0 +1 @@
++Nu börjar det roliga. Ändra 50 till ett annat tal, säg 55, medan koden *fortfarande körs*. Tryck sedan på Kör igen. Oj, det ändrades! I realtid!
+--- 7055070
++++ 7055070 (sv)
+@@ -0,0 +1 @@
++Prova att ändra igen, byt ton och ändra väntetiden. Vad sägs om att lägga till en `use_synth`-sats? Ändra till exempel till
+--- 7055072
++++ 7055072 (sv)
+@@ -0,0 +1 @@
++Nu låter det rätt intressant, men vi kan göra det ännu livligare. Prova att spela ett ackord i stället för samma ton om och om igen:
+--- 7055074
++++ 7055074 (sv)
+@@ -0,0 +1 @@
++Hur blir det om vi spelar slumpmässiga toner ur ackordet?
+--- 7055076
++++ 7055076 (sv)
+@@ -0,0 +1 @@
++Eller använder ett slumpmässigt värde för gränsfrekvensen?
+--- 7055078
++++ 7055078 (sv)
+@@ -0,0 +1 @@
++Lägg till trummor till sist:
+--- 7055080
++++ 7055080 (sv)
+@@ -0,0 +1 @@
++Nu börjar det hända saker!
+--- 7055081
++++ 7055081 (sv)
+@@ -0,0 +1 @@
++Men innan du sätter igång med liveprogrammering med funktioner och trådar ska du läsa nästa avsnitt om `live_loop`, som kommer att förändra hur du kodar i Sonic Pi för alltid …

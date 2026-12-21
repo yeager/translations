@@ -763,7 +763,7 @@ Ibland vill vi dock dela saker mellan trådar, till exempel aktuell tonart, BPM 
 Synkronisering av trådar
 När du har kommit så långt med liveprogrammering att du använder flera funktioner och trådar samtidigt har du nog märkt hur lätt det är att göra ett misstag som får en tråd att stanna. Det är ingen fara, du kan enkelt starta om den genom att trycka på Kör. Men när du startar om tråden hamnar den *ur takt* med de ursprungliga trådarna.
 Ärvd tid
-Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldra­tråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt.
+Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldratråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt.
 När du däremot startar en tråd för sig börjar den med sin egen tid, som knappast är synkroniserad med de andra trådar som körs.
 Cue och sync
 Sonic Pi löser problemet med funktionerna `cue` och `sync`.
@@ -1156,3 +1156,37 @@ Tillgängliga kedjemetoder
 Här är en lista över kedjemetoder som du kan prova:
 `.reverse` - returnerar en omvänd version av ringen
 `.sort` - skapar en sorterad version av ringen
+`.shuffle` – skapar en omblandad version av ringen
+`.pick(3)` – returnerar en ring med resultaten av tre anrop till `.choose`
+`.take(5)` – returnerar en ny ring med bara de första 5 elementen
+`.drop(3)` – returnerar en ny ring utan de första 3 elementen
+`.butlast` – returnerar en ny ring utan det sista elementet
+`.drop_last(3)` – returnerar en ny ring utan de sista 3 elementen
+`.take_last(6)` – returnerar en ny ring med bara de sista 6 elementen
+`.stretch(2)` – upprepar varje element i ringen två gånger
+`.repeat(3)` – upprepar hela ringen 3 gånger
+`.mirror` – fogar ihop ringen med en omvänd version av sig själv
+`.reflect` – som mirror men utan att dubblera mittersta värdet
+`.scale(2)` – returnerar en ny ring där alla element multiplicerats med 2 (förutsätter att ringen bara innehåller tal)
+De kedjemetoder som tar tal kan förstås också ta andra tal! Anropa gärna `.drop(5)` i stället för `.drop(3)` om du vill släppa de första 5 elementen.
+9 Liveprogrammering
+En av de mest spännande möjligheterna med Sonic Pi är att du kan skriva och ändra kod live för att skapa musik, ungefär som när du spelar gitarr inför publik. En fördel är att du får mer återkoppling medan du komponerar. Starta en enkel loop och finjustera den tills den låter precis rätt. Den främsta fördelen är dock att du kan ta med Sonic Pi upp på scen och spela live med det.
+I det här avsnittet går vi igenom grunderna i att förvandla statiska kodkompositioner till dynamiska framträdanden.
+Håll i er …
+9.1 Grunderna i liveprogrammering
+Nu har vi lärt oss tillräckligt för att verkligen kunna ha kul. Vi bygger vidare på tidigare avsnitt och visar hur du kan komponera musik live och göra ett framträdande av det. För det behöver vi tre huvudingredienser
+Kunna skriva kod som skapar ljud – CHECK!
+Kunna skriva funktioner – CHECK!
+Kunna använda (namngivna) trådar – CHECK!
+Då kör vi. Vi liveprogrammerar våra första ljud. Först behöver vi en funktion med koden vi vill spela. Vi börjar enkelt. Vi vill också upprepa anropen till funktionen i en tråd:
+Om det ser lite för komplicerat ut kan du gå tillbaka och läsa avsnitten om funktioner och trådar igen. När du väl har fått grepp om dem är det inte så svårt.
+Om du kör koden hör du tonen 50 om och om igen …
+Ändra på det
+Nu börjar det roliga. Ändra 50 till ett annat tal, säg 55, medan koden *fortfarande körs*. Tryck sedan på Kör igen. Oj, det ändrades! I realtid!
+Prova att ändra igen, byt ton och ändra väntetiden. Vad sägs om att lägga till en `use_synth`-sats? Ändra till exempel till
+Nu låter det rätt intressant, men vi kan göra det ännu livligare. Prova att spela ett ackord i stället för samma ton om och om igen:
+Hur blir det om vi spelar slumpmässiga toner ur ackordet?
+Eller använder ett slumpmässigt värde för gränsfrekvensen?
+Lägg till trummor till sist:
+Nu börjar det hända saker!
+Men innan du sätter igång med liveprogrammering med funktioner och trådar ska du läsa nästa avsnitt om `live_loop`, som kommer att förändra hur du kodar i Sonic Pi för alltid …

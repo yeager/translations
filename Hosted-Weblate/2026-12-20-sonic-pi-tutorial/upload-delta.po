@@ -12,188 +12,204 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 08.4-Rings.md:92
+#: 08.5-Ring-Chains.md:70
+msgid "`.shuffle` - creates a shuffled version of the ring"
+msgstr "`.shuffle` – skapar en omblandad version av ringen"
+
+#: 08.5-Ring-Chains.md:72
 msgid ""
-"In addition to `ring` there are a number of other functions which will "
-"construct a ring for us."
+"`.pick(3)` - returns a ring with the results of calling `.choose` 3 times"
 msgstr ""
-"Utöver `ring` finns det flera andra funktioner som skapar ringar åt oss."
+"`.pick(3)` – returnerar en ring med resultaten av tre anrop till `.choose`"
 
-#: 08.4-Rings.md:95
-msgid "`range` invites you specify a starting point, end point and step size."
-msgstr "Med `range` anger du en startpunkt, en slutpunkt och en steglängd."
+#: 08.5-Ring-Chains.md:73
+msgid "`.take(5)` - returns a new ring containing only the first 5 elements"
+msgstr "`.take(5)` – returnerar en ny ring med bara de första 5 elementen"
 
-#: 08.4-Rings.md:96
+#: 08.5-Ring-Chains.md:74
 msgid ""
-"`bools` allows you to use `1`s and `0`s to succinctly represent booleans."
-msgstr ""
-"Med `bools` kan du kortfattat uttrycka booleska värden med `1` och `0`."
+"`.drop(3)` - returns a new ring with everything but the first 3 elements"
+msgstr "`.drop(3)` – returnerar en ny ring utan de första 3 elementen"
 
-#: 08.4-Rings.md:97
-msgid "`knit` allows you to knit a sequence of repeated values."
-msgstr "Med `knit` kan du skapa en följd av upprepade värden."
+#: 08.5-Ring-Chains.md:75
+msgid "`.butlast` - returns a new ring with the last element missing"
+msgstr "`.butlast` – returnerar en ny ring utan det sista elementet"
 
-#: 08.4-Rings.md:98
-msgid "`spread` creates a ring of bools with a Euclidean distribution."
-msgstr ""
-"`spread` skapar en ring med booleska värden enligt en euklidisk fördelning."
+#: 08.5-Ring-Chains.md:76
+msgid "`.drop_last(3)` - returns a new ring with the last 3 elements missing"
+msgstr "`.drop_last(3)` – returnerar en ny ring utan de sista 3 elementen"
 
-#: 08.4-Rings.md:100
-msgid "Take a look at their respective documentation for more information."
-msgstr "Läs mer i respektive funktions dokumentation."
+#: 08.5-Ring-Chains.md:77
+msgid "`.take_last(6)`- returns a new ring with only the last 6 elements"
+msgstr "`.take_last(6)` – returnerar en ny ring med bara de sista 6 elementen"
 
-#: 08.5-Ring-Chains.md:1
-msgid "8.5 Ring Chains"
-msgstr "8.5 Kedja ringoperationer"
+#: 08.5-Ring-Chains.md:78
+msgid "`.stretch(2)` - repeats each element in the ring twice"
+msgstr "`.stretch(2)` – upprepar varje element i ringen två gånger"
 
-#: 08.5-Ring-Chains.md:3
-msgid "Ring Chains"
-msgstr "Kedja ringoperationer"
+#: 08.5-Ring-Chains.md:79
+msgid "`.repeat(3)` - repeats the entire ring 3 times"
+msgstr "`.repeat(3)` – upprepar hela ringen 3 gånger"
 
-#: 08.5-Ring-Chains.md:5
+#: 08.5-Ring-Chains.md:80
+msgid "`.mirror` - adds the ring to a reversed version of itself"
+msgstr "`.mirror` – fogar ihop ringen med en omvänd version av sig själv"
+
+#: 08.5-Ring-Chains.md:81
+msgid "`.reflect` - same as mirror but doesn't duplicate middle value"
+msgstr "`.reflect` – som mirror men utan att dubblera mittersta värdet"
+
+#: 08.5-Ring-Chains.md:82
 msgid ""
-"In addition to the constructors such as `range` and `spread` another way of "
-"creating new rings is to manipulate existing rings."
+"`.scale(2)` - returns a new ring with all elements multiplied by 2 (assumes "
+"ring contains numbers only)"
 msgstr ""
-"Utöver konstruktorer som `range` och `spread` kan vi skapa nya ringar genom "
-"att bearbeta befintliga ringar."
+"`.scale(2)` – returnerar en ny ring där alla element multiplicerats med 2 "
+"(förutsätter att ringen bara innehåller tal)"
 
-#: 08.5-Ring-Chains.md:9
-msgid "Chain Commands"
-msgstr "Kedjekommandon"
-
-#: 08.5-Ring-Chains.md:11
-msgid "To explore this, take a simple ring:"
-msgstr "Vi börjar med en enkel ring:"
-
-#: 08.5-Ring-Chains.md:13
-#, no-wrap
-msgid "(ring 10, 20, 30, 40, 50)"
-msgstr "(ring 10, 20, 30, 40, 50)"
-
-#: 08.5-Ring-Chains.md:17
+#: 08.5-Ring-Chains.md:84
 msgid ""
-"What if we wanted it backwards? Well we'd use the chain command `.reverse` "
-"to take the ring and turn it around:"
+"Of course, those chain methods that take numbers can take other numbers too!"
+" So feel free to call `.drop(5)` instead of `.drop(3)` if you want to drop "
+"the first 5 elements."
 msgstr ""
-"Tänk om vi vill ha den baklänges? Då använder vi kedjekommandot `.reverse` "
-"för att vända på ringen:"
+"De kedjemetoder som tar tal kan förstås också ta andra tal! Anropa gärna "
+"`.drop(5)` i stället för `.drop(3)` om du vill släppa de första 5 elementen."
 
-#: 08.5-Ring-Chains.md:20
-#, no-wrap
-msgid "(ring 10, 20, 30, 40, 50).reverse  #=> (ring 50, 40, 30, 20, 10)"
-msgstr "(ring 10, 20, 30, 40, 50).reverse  #=> (ring 50, 40, 30, 20, 10)"
+#: 09-Live-Coding.md:1
+msgid "9 Live Coding"
+msgstr "9 Liveprogrammering"
 
-#: 08.5-Ring-Chains.md:24
-msgid "Now, what if we wanted the first three values from the ring?"
-msgstr "Och om vi vill ha de tre första värdena i ringen?"
-
-#: 08.5-Ring-Chains.md:26
-#, no-wrap
-msgid "(ring 10, 20, 30, 40, 50).take(3)  #=> (ring 10, 20, 30)"
-msgstr "(ring 10, 20, 30, 40, 50).take(3)  #=> (ring 10, 20, 30)"
-
-#: 08.5-Ring-Chains.md:30
-msgid "Finally, what if we wanted to shuffle the ring?"
-msgstr "Till sist, tänk om vi vill blanda om ringen?"
-
-#: 08.5-Ring-Chains.md:32
-#, no-wrap
-msgid "(ring 10, 20, 30, 40, 50).shuffle  #=> (ring 40, 30, 10, 50, 20)"
-msgstr "(ring 10, 20, 30, 40, 50).shuffle  #=> (ring 40, 30, 10, 50, 20)"
-
-#: 08.5-Ring-Chains.md:36
-msgid "Multiple Chains"
-msgstr "Flera kedjade kommandon"
-
-#: 08.5-Ring-Chains.md:38
+#: 09-Live-Coding.md:5
 msgid ""
-"This is already a powerful way of creating new rings. However, the *real* "
-"power comes when you chain a few of these commands together."
+"One of the most exciting aspects of Sonic Pi is that it enables you to write"
+" and modify code live to make music, just like you might perform live with a"
+" guitar. One advantage of this approach is to give you more feedback whilst "
+"composing (get a simple loop running and keep tweaking it till it sounds "
+"just perfect). However, the main advantage is that you can take Sonic Pi on "
+"stage and gig with it."
 msgstr ""
-"Det här är redan ett kraftfullt sätt att skapa nya ringar. Men den "
-"*verkliga* styrkan visar sig när du kedjar ihop några av kommandona."
+"En av de mest spännande möjligheterna med Sonic Pi är att du kan skriva och "
+"ändra kod live för att skapa musik, ungefär som när du spelar gitarr inför "
+"publik. En fördel är att du får mer återkoppling medan du komponerar. Starta"
+" en enkel loop och finjustera den tills den låter precis rätt. Den främsta "
+"fördelen är dock att du kan ta med Sonic Pi upp på scen och spela live med "
+"det."
 
-#: 08.5-Ring-Chains.md:41
+#: 09-Live-Coding.md:12
 msgid ""
-"How about shuffling the ring, dropping 1 element and then taking the next 3?"
+"In this section we'll cover the fundamentals of turning your static code "
+"compositions into dynamic performances."
 msgstr ""
-"Hur vore det att blanda om ringen, släppa det första elementet och sedan ta "
-"de följande tre?"
+"I det här avsnittet går vi igenom grunderna i att förvandla statiska "
+"kodkompositioner till dynamiska framträdanden."
 
-#: 08.5-Ring-Chains.md:43
-msgid "Let's take this in stages:"
-msgstr "Vi tar det steg för steg:"
+#: 09-Live-Coding.md:15
+msgid "Hold on to your seats..."
+msgstr "Håll i er …"
 
-#: 08.5-Ring-Chains.md:45
-msgid "`(ring 10, 20, 30, 40, 50)` - our initial ring"
-msgstr "`(ring 10, 20, 30, 40, 50)` - vår ursprungliga ring"
+#: 09.1-Live-Coding-Fundamentals.md:1
+msgid "9.1 Live Coding Fundamentals"
+msgstr "9.1 Grunderna i liveprogrammering"
 
-#: 08.5-Ring-Chains.md:46
+#: 09.1-Live-Coding-Fundamentals.md:5
 msgid ""
-"`(ring 10, 20, 30, 40, 50).shuffle` - shuffles - `(ring 40, 30, 10, 50, 20)`"
+"Now we've learned enough to really start having some fun. In this section "
+"we'll draw from all the previous sections and show you how you can start "
+"making your music compositions live and turning them into a performance. For"
+" that we'll need 3 main ingredients:"
 msgstr ""
-"`(ring 10, 20, 30, 40, 50).shuffle` - blandar om - `(ring 40, 30, 10, 50, "
-"20)`"
+"Nu har vi lärt oss tillräckligt för att verkligen kunna ha kul. Vi bygger "
+"vidare på tidigare avsnitt och visar hur du kan komponera musik live och "
+"göra ett framträdande av det. För det behöver vi tre huvudingredienser"
 
-#: 08.5-Ring-Chains.md:47
+#: 09.1-Live-Coding-Fundamentals.md:10
+msgid "An ability to write code that makes sounds - CHECK!"
+msgstr "Kunna skriva kod som skapar ljud – CHECK!"
+
+#: 09.1-Live-Coding-Fundamentals.md:11
+msgid "An ability to write functions - CHECK!"
+msgstr "Kunna skriva funktioner – CHECK!"
+
+#: 09.1-Live-Coding-Fundamentals.md:12
+msgid "An ability to use (named) threads - CHECK!"
+msgstr "Kunna använda (namngivna) trådar – CHECK!"
+
+#: 09.1-Live-Coding-Fundamentals.md:14
 msgid ""
-"`(ring 10, 20, 30, 40, 50).shuffle.drop(1)` - drop 1 - `(ring 30, 10, 50, "
-"20)`"
+"Alrighty, let's get started. Let's live code our first sounds. We first need"
+" a function containing the code we want to play. Let's start simple. We also"
+" want to loop calls to that function in a thread:"
 msgstr ""
-"`(ring 10, 20, 30, 40, 50).shuffle.drop(1)` - släpper 1 - `(ring 30, 10, 50,"
-" 20)`"
+"Då kör vi. Vi liveprogrammerar våra första ljud. Först behöver vi en "
+"funktion med koden vi vill spela. Vi börjar enkelt. Vi vill också upprepa "
+"anropen till funktionen i en tråd:"
 
-#: 08.5-Ring-Chains.md:48
+#: 09.1-Live-Coding-Fundamentals.md:31
 msgid ""
-"`(ring 10, 20, 30, 40, 50).shuffle.drop(1).take(3)` - take 3 - `(ring 30, "
-"10, 50)`"
+"If that looks a little too complicated to you, go back and re-read the "
+"sections on functions and threads. It's not too complicated if you've "
+"already wrapped your head around these things."
 msgstr ""
-"`(ring 10, 20, 30, 40, 50).shuffle.drop(1).take(3)` - tar 3 - `(ring 30, 10,"
-" 50)`"
+"Om det ser lite för komplicerat ut kan du gå tillbaka och läsa avsnitten om "
+"funktioner och trådar igen. När du väl har fått grepp om dem är det inte så "
+"svårt."
 
-#: 08.5-Ring-Chains.md:50
+#: 09.1-Live-Coding-Fundamentals.md:39
+msgid "If you run this code, you'll hear note 50 repeating again and again..."
+msgstr "Om du kör koden hör du tonen 50 om och om igen …"
+
+#: 09.1-Live-Coding-Fundamentals.md:41
+msgid "Changing it up"
+msgstr "Ändra på det"
+
+#: 09.1-Live-Coding-Fundamentals.md:43
 msgid ""
-"Can you see how we can just create a long chain of these methods by just "
-"*sticking them together*. We can combine these in any order we want creating"
-" an extremely rich and powerful way of generating new rings from existing "
-"ones."
+"Now, this is where the fun starts. Whilst the code is *still running* change"
+" 50 to another number, say 55, then press the Run button again. Woah! It "
+"changed! Live!"
 msgstr ""
-"Ser du hur vi kan skapa en lång kedja av de här metoderna genom att bara "
-"*sätta dem efter varandra*? Vi kan kombinera dem i valfri ordning och får på"
-" så sätt ett mycket kraftfullt sätt att skapa nya ringar ur befintliga."
+"Nu börjar det roliga. Ändra 50 till ett annat tal, säg 55, medan koden "
+"*fortfarande körs*. Tryck sedan på Kör igen. Oj, det ändrades! I realtid!"
 
-#: 08.5-Ring-Chains.md:55
-msgid "Immutability"
-msgstr "Oföränderlighet"
-
-#: 08.5-Ring-Chains.md:57
+#: 09.1-Live-Coding-Fundamentals.md:52
 msgid ""
-"These rings have a powerful and important property. They are immutable which"
-" means that they can not change. This means that the chaining methods "
-"described in this section *do not change rings* rather they *create new "
-"rings*. This means you're free to share rings across threads and start "
-"chaining them within a thread knowing you won't be affecting any other "
-"thread using the same ring."
+"Try changing it again, change the note, change the sleep time. How about "
+"adding a `use_synth` statement? For example, change it to:"
 msgstr ""
-"Ringarna har en kraftfull och viktig egenskap. De är oföränderliga, vilket "
-"betyder att de inte kan ändras. Kedjemetoderna i det här avsnittet *ändrar "
-"alltså inte ringar* utan *skapar nya ringar*. Du kan därför dela ringar "
-"mellan trådar och börja kedja operationer på dem i en tråd utan att påverka "
-"andra trådar som använder samma ring."
+"Prova att ändra igen, byt ton och ändra väntetiden. Vad sägs om att lägga "
+"till en `use_synth`-sats? Ändra till exempel till"
 
-#: 08.5-Ring-Chains.md:64
-msgid "Available Chain Methods"
-msgstr "Tillgängliga kedjemetoder"
+#: 09.1-Live-Coding-Fundamentals.md:63
+msgid ""
+"Now it sounds pretty interesting, but we can spice it up further. Instead of"
+" playing the same note again and again, try playing a chord:"
+msgstr ""
+"Nu låter det rätt intressant, men vi kan göra det ännu livligare. Prova att "
+"spela ett ackord i stället för samma ton om och om igen:"
 
-#: 08.5-Ring-Chains.md:66
-msgid "Here's a list of the available chain methods for you to play with:"
-msgstr "Här är en lista över kedjemetoder som du kan prova:"
+#: 09.1-Live-Coding-Fundamentals.md:75
+msgid "How about playing random notes from the chord:"
+msgstr "Hur blir det om vi spelar slumpmässiga toner ur ackordet?"
 
-#: 08.5-Ring-Chains.md:68
-msgid "`.reverse` - returns a reversed version of the ring"
-msgstr "`.reverse` - returnerar en omvänd version av ringen"
+#: 09.1-Live-Coding-Fundamentals.md:85
+msgid "Or using a random cutoff value:"
+msgstr "Eller använder ett slumpmässigt värde för gränsfrekvensen?"
 
-#: 08.5-Ring-Chains.md:69
-msgid "`.sort` - creates a sorted version of the ring"
-msgstr "`.sort` - skapar en sorterad version av ringen"
+#: 09.1-Live-Coding-Fundamentals.md:95
+msgid "Finally, add some drums:"
+msgstr "Lägg till trummor till sist:"
+
+#: 09.1-Live-Coding-Fundamentals.md:106
+msgid "Now things are getting exciting!"
+msgstr "Nu börjar det hända saker!"
+
+#: 09.1-Live-Coding-Fundamentals.md:108
+msgid ""
+"However, before you jump up and start live coding with functions and "
+"threads, stop what you're doing and read the next section on `live_loop` "
+"which will change the way you code in Sonic Pi forever..."
+msgstr ""
+"Men innan du sätter igång med liveprogrammering med funktioner och trådar "
+"ska du läsa nästa avsnitt om `live_loop`, som kommer att förändra hur du "
+"kodar i Sonic Pi för alltid …"
