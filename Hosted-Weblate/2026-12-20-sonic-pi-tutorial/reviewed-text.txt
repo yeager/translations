@@ -2270,3 +2270,80 @@ puts look #=> 1
 puts look #=> 1
 I den här koden ökar vi slagnumret två gånger och anropar sedan `look` två gånger. I loggen ser vi `0`, `1`, `1`, `1`. De första två `tick`-anropen returnerade som väntat `0` och sedan `1`. De två `look`-anropen returnerade bara det senaste slagnumret, `1`, båda gångerna.
 Nu kan vi gå vidare med `tick` och kontrollera slaget med `look`. Vad gör vi sedan? Vi behöver något att gå igenom. Sonic Pi använder ringar för att representera riff, melodier och rytmer, och tick-systemet är särskilt utformat för att fungera med dem. Ringar har faktiskt en egen punktversion av `tick` som gör två saker. Först fungerar den som vanlig tick och ökar slagnumret. Sedan hämtar den ringens värde med slagnumret som index. Vi tittar på ett exempel:
+puts (ring :a, :b, :c).tick #=> :a
+`.tick` är en särskild punktversion av `tick` som returnerar ringens första värde, `:a`. Vi kan hämta alla värden i ringen genom att anropa `.tick` flera gånger:
+puts (ring :a, :b, :c).tick #=> :a
+puts (ring :a, :b, :c).tick #=> :b
+puts (ring :a, :b, :c).tick #=> :c
+puts (ring :a, :b, :c).tick #=> :a
+puts look                   #=> 3
+Titta i loggen så ser du `:a`, `:b`, `:c` och sedan `:a` igen. Lägg märke till att `look` returnerar `3`. Anrop till `.tick` fungerar precis som vanliga anrop till `tick` – de ökar det lokala slagnumret.
+En arpeggiator med liveloop
+De verkliga möjligheterna visar sig när vi kombinerar `tick` med ringar och `live_loop`. Tillsammans ger de oss alla verktyg vi behöver för att bygga och förstå en enkel arpeggiator. Vi behöver bara fyra saker.
+En ring med tonerna vi vill loopa igenom.
+Ett sätt att öka och hämta slagnumret.
+Möjligheten att spela en ton utifrån det aktuella slagnumret.
+En loop som får arpeggiatorn att upprepa sig.
+Alla dessa delar finns i följande kod:
+notes = (ring 57, 62, 55, 59, 64)
+live_loop :arp do
+  use_synth :dpulse
+  play notes.tick, release: 0.2
+  sleep 0.125
+end
+Vi går igenom raderna. Först definierar vi vår ring med toner som ska spelas om och om igen. Sedan skapar vi en `live_loop` som heter `:arp` och som upprepar sig åt oss. Varje varv i `live_loop` ställer vi in synten på `:dpulse` och spelar nästa ton i ringen med `.tick`. Kom ihåg att detta ökar räknaren och använder det senaste slagnumret som index i tonringen. Till sist väntar vi en åttondel av ett slag innan nästa varv.
+Flera samtidiga slagföljder
+En viktig sak att känna till är att `tick`-anrop är lokala för sin `live_loop`. Varje `live_loop` har alltså en egen oberoende slagräknare. Det ger mycket större möjligheter än en global metronom och slagföljd. Vi ser hur det fungerar:
+notes = (ring 57, 62, 55, 59, 64)
+with_fx :reverb do
+  live_loop :arp do
+    use_synth :dpulse
+    play notes.tick + 12, release: 0.1
+    sleep 0.125
+  end
+end
+live_loop :arp2 do
+  use_synth :dsaw
+  play notes.tick - 12, release: 0.2
+  sleep 0.75
+end
+Kolliderande slag
+En vanlig källa till förvirring med Sonic Pis tick-system är när man vill gå igenom flera ringar i samma `live_loop`:
+use_bpm 300
+use_synth :blade
+live_loop :foo do
+  play (ring :e1, :e2, :e3).tick
+  play (scale :e3, :minor_pentatonic).tick
+  sleep 1
+end
+Även om varje `live_loop` har en egen slagräknare anropar vi `.tick` två gånger i samma `live_loop`. Slagnumret ökar därför två gånger per varv. Det kan ge intressanta polyrytmer men är ofta inte vad du vill ha. Det finns två lösningar. Du kan anropa `tick` manuellt i början av `live_loop` och sedan använda `.look` för att hämta det aktuella slagnumret i varje `live_loop`. Du kan också ge varje anrop till `.tick` ett unikt namn, som `.tick(:foo)`. Sonic Pi skapar och följer då en separat slagräknare för varje namngiven tick. På så sätt kan du arbeta med så många slagföljder du behöver! Läs avsnittet om namngivna tick i 9.4 i den inbyggda handledningen.
+Vi samlar allt vi lärt oss om `tick`, `ring` och `live_loop` i ett sista roligt exempel. Som vanligt är det här inget färdigt stycke. Börja ändra och experimentera för att se vad du kan göra av det. Vi ses nästa gång …
+use_bpm 240
+notes = (scale :e3, :minor_pentatonic).shuffle
+live_loop :foo do
+  use_synth :blade
+  with_fx :reverb, reps: 8, room: 1 do
+    tick
+    co = (line 70, 130, steps: 32).tick(:cutoff)
+    play (octs :e3, 3).look, cutoff: co, amp: 2
+    play notes.look, amp: 4
+    sleep 1
+  end
+end
+live_loop :bar do
+  tick
+  sample :bd_ada if (spread 1, 4).look
+  use_synth :tb303
+  co = (line 70, 130, steps: 16).look
+  r = (line 0.1, 0.5, steps: 64).mirror.look
+  play notes.look, release: r, cutoff: co
+  sleep 0.5
+end
+A.12 Skiva samplingar
+Skiva samplingar
+Ljud som data
+Innan vi börjar tar vi en kort stund för att förstå hur man arbetar med samplingar. Förhoppningsvis har du redan lekt med Sonic Pis kraftfulla samplingsverktyg. Om inte är det dags nu! Starta din Raspberry Pi, öppna Sonic Pi från programmeringsmenyn, skriv följande i en ny buffert och tryck på Kör för att höra ett förinspelat trumkomp:
+En ljudinspelning representeras som data – massor av tal mellan -1 och 1 som motsvarar ljudvågens toppar och dalar. Spelar vi upp talen i ordning får vi originalljudet. Men vad hindrar oss från att spela upp dem i en annan ordning och skapa ett nytt ljud?
+Hur spelas samplingar in? Det är ganska enkelt när man förstår grunderna i ljudets fysik. När du skapar ett ljud, till exempel genom att slå på en trumma, färdas det genom luften ungefär som ringar på en sjö när du kastar i en sten. När vågorna når öronen börjar trumhinnan röra sig med dem och omvandlar rörelserna till ljudet du hör. För att spela in och återge ljudet behöver vi därför fånga, lagra och återskapa vågorna. En mikrofon fungerar som en trumhinna och rör sig fram och tillbaka när ljudvågorna träffar den. Mikrofonen omvandlar sedan sitt läge till en liten elektrisk signal som mäts många gånger i sekunden. Mätningarna representeras som en serie tal mellan -1 och 1.
+Om vi ritade upp ljudet skulle det bli ett enkelt diagram med tiden på x-axeln och mikrofonens eller högtalarens läge som ett värde mellan -1 och 1 på y-axeln. Du ser ett exempel på ett sådant diagram överst i figuren.
+Spela upp en del av en sampling

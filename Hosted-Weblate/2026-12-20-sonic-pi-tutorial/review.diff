@@ -6272,3 +6272,170 @@
 +++ 7055758 (sv)
 @@ -0,0 +1 @@
 +Nu kan vi gå vidare med `tick` och kontrollera slaget med `look`. Vad gör vi sedan? Vi behöver något att gå igenom. Sonic Pi använder ringar för att representera riff, melodier och rytmer, och tick-systemet är särskilt utformat för att fungera med dem. Ringar har faktiskt en egen punktversion av `tick` som gör två saker. Först fungerar den som vanlig tick och ökar slagnumret. Sedan hämtar den ringens värde med slagnumret som index. Vi tittar på ett exempel:
+--- 7055759
++++ 7055759 (sv)
+@@ -0,0 +1 @@
++puts (ring :a, :b, :c).tick #=> :a
+--- 7055760
++++ 7055760 (sv)
+@@ -0,0 +1 @@
++`.tick` är en särskild punktversion av `tick` som returnerar ringens första värde, `:a`. Vi kan hämta alla värden i ringen genom att anropa `.tick` flera gånger:
+--- 7055761
++++ 7055761 (sv)
+@@ -0,0 +1,5 @@
++puts (ring :a, :b, :c).tick #=> :a
++puts (ring :a, :b, :c).tick #=> :b
++puts (ring :a, :b, :c).tick #=> :c
++puts (ring :a, :b, :c).tick #=> :a
++puts look                   #=> 3
+--- 7055762
++++ 7055762 (sv)
+@@ -0,0 +1 @@
++Titta i loggen så ser du `:a`, `:b`, `:c` och sedan `:a` igen. Lägg märke till att `look` returnerar `3`. Anrop till `.tick` fungerar precis som vanliga anrop till `tick` – de ökar det lokala slagnumret.
+--- 7055763
++++ 7055763 (sv)
+@@ -0,0 +1 @@
++En arpeggiator med liveloop
+--- 7055764
++++ 7055764 (sv)
+@@ -0,0 +1 @@
++De verkliga möjligheterna visar sig när vi kombinerar `tick` med ringar och `live_loop`. Tillsammans ger de oss alla verktyg vi behöver för att bygga och förstå en enkel arpeggiator. Vi behöver bara fyra saker.
+--- 7055765
++++ 7055765 (sv)
+@@ -0,0 +1 @@
++En ring med tonerna vi vill loopa igenom.
+--- 7055766
++++ 7055766 (sv)
+@@ -0,0 +1 @@
++Ett sätt att öka och hämta slagnumret.
+--- 7055767
++++ 7055767 (sv)
+@@ -0,0 +1 @@
++Möjligheten att spela en ton utifrån det aktuella slagnumret.
+--- 7055768
++++ 7055768 (sv)
+@@ -0,0 +1 @@
++En loop som får arpeggiatorn att upprepa sig.
+--- 7055769
++++ 7055769 (sv)
+@@ -0,0 +1 @@
++Alla dessa delar finns i följande kod:
+--- 7055770
++++ 7055770 (sv)
+@@ -0,0 +1,6 @@
++notes = (ring 57, 62, 55, 59, 64)
++live_loop :arp do
++  use_synth :dpulse
++  play notes.tick, release: 0.2
++  sleep 0.125
++end
+--- 7055771
++++ 7055771 (sv)
+@@ -0,0 +1 @@
++Vi går igenom raderna. Först definierar vi vår ring med toner som ska spelas om och om igen. Sedan skapar vi en `live_loop` som heter `:arp` och som upprepar sig åt oss. Varje varv i `live_loop` ställer vi in synten på `:dpulse` och spelar nästa ton i ringen med `.tick`. Kom ihåg att detta ökar räknaren och använder det senaste slagnumret som index i tonringen. Till sist väntar vi en åttondel av ett slag innan nästa varv.
+--- 7055772
++++ 7055772 (sv)
+@@ -0,0 +1 @@
++Flera samtidiga slagföljder
+--- 7055773
++++ 7055773 (sv)
+@@ -0,0 +1 @@
++En viktig sak att känna till är att `tick`-anrop är lokala för sin `live_loop`. Varje `live_loop` har alltså en egen oberoende slagräknare. Det ger mycket större möjligheter än en global metronom och slagföljd. Vi ser hur det fungerar:
+--- 7055774
++++ 7055774 (sv)
+@@ -0,0 +1,13 @@
++notes = (ring 57, 62, 55, 59, 64)
++with_fx :reverb do
++  live_loop :arp do
++    use_synth :dpulse
++    play notes.tick + 12, release: 0.1
++    sleep 0.125
++  end
++end
++live_loop :arp2 do
++  use_synth :dsaw
++  play notes.tick - 12, release: 0.2
++  sleep 0.75
++end
+--- 7055775
++++ 7055775 (sv)
+@@ -0,0 +1 @@
++Kolliderande slag
+--- 7055776
++++ 7055776 (sv)
+@@ -0,0 +1 @@
++En vanlig källa till förvirring med Sonic Pis tick-system är när man vill gå igenom flera ringar i samma `live_loop`:
+--- 7055777
++++ 7055777 (sv)
+@@ -0,0 +1,7 @@
++use_bpm 300
++use_synth :blade
++live_loop :foo do
++  play (ring :e1, :e2, :e3).tick
++  play (scale :e3, :minor_pentatonic).tick
++  sleep 1
++end
+--- 7055778
++++ 7055778 (sv)
+@@ -0,0 +1 @@
++Även om varje `live_loop` har en egen slagräknare anropar vi `.tick` två gånger i samma `live_loop`. Slagnumret ökar därför två gånger per varv. Det kan ge intressanta polyrytmer men är ofta inte vad du vill ha. Det finns två lösningar. Du kan anropa `tick` manuellt i början av `live_loop` och sedan använda `.look` för att hämta det aktuella slagnumret i varje `live_loop`. Du kan också ge varje anrop till `.tick` ett unikt namn, som `.tick(:foo)`. Sonic Pi skapar och följer då en separat slagräknare för varje namngiven tick. På så sätt kan du arbeta med så många slagföljder du behöver! Läs avsnittet om namngivna tick i 9.4 i den inbyggda handledningen.
+--- 7055779
++++ 7055779 (sv)
+@@ -0,0 +1 @@
++Vi samlar allt vi lärt oss om `tick`, `ring` och `live_loop` i ett sista roligt exempel. Som vanligt är det här inget färdigt stycke. Börja ändra och experimentera för att se vad du kan göra av det. Vi ses nästa gång …
+--- 7055780
++++ 7055780 (sv)
+@@ -0,0 +1,21 @@
++use_bpm 240
++notes = (scale :e3, :minor_pentatonic).shuffle
++live_loop :foo do
++  use_synth :blade
++  with_fx :reverb, reps: 8, room: 1 do
++    tick
++    co = (line 70, 130, steps: 32).tick(:cutoff)
++    play (octs :e3, 3).look, cutoff: co, amp: 2
++    play notes.look, amp: 4
++    sleep 1
++  end
++end
++live_loop :bar do
++  tick
++  sample :bd_ada if (spread 1, 4).look
++  use_synth :tb303
++  co = (line 70, 130, steps: 16).look
++  r = (line 0.1, 0.5, steps: 64).mirror.look
++  play notes.look, release: r, cutoff: co
++  sleep 0.5
++end
+--- 7055781
++++ 7055781 (sv)
+@@ -0,0 +1 @@
++A.12 Skiva samplingar
+--- 7055782
++++ 7055782 (sv)
+@@ -0,0 +1 @@
++Skiva samplingar
+--- 7055784
++++ 7055784 (sv)
+@@ -0,0 +1 @@
++Ljud som data
+--- 7055785
++++ 7055785 (sv)
+@@ -0,0 +1 @@
++Innan vi börjar tar vi en kort stund för att förstå hur man arbetar med samplingar. Förhoppningsvis har du redan lekt med Sonic Pis kraftfulla samplingsverktyg. Om inte är det dags nu! Starta din Raspberry Pi, öppna Sonic Pi från programmeringsmenyn, skriv följande i en ny buffert och tryck på Kör för att höra ett förinspelat trumkomp:
+--- 7055786
++++ 7055786 (sv)
+@@ -0,0 +1 @@
++En ljudinspelning representeras som data – massor av tal mellan -1 och 1 som motsvarar ljudvågens toppar och dalar. Spelar vi upp talen i ordning får vi originalljudet. Men vad hindrar oss från att spela upp dem i en annan ordning och skapa ett nytt ljud?
+--- 7055787
++++ 7055787 (sv)
+@@ -0,0 +1 @@
++Hur spelas samplingar in? Det är ganska enkelt när man förstår grunderna i ljudets fysik. När du skapar ett ljud, till exempel genom att slå på en trumma, färdas det genom luften ungefär som ringar på en sjö när du kastar i en sten. När vågorna når öronen börjar trumhinnan röra sig med dem och omvandlar rörelserna till ljudet du hör. För att spela in och återge ljudet behöver vi därför fånga, lagra och återskapa vågorna. En mikrofon fungerar som en trumhinna och rör sig fram och tillbaka när ljudvågorna träffar den. Mikrofonen omvandlar sedan sitt läge till en liten elektrisk signal som mäts många gånger i sekunden. Mätningarna representeras som en serie tal mellan -1 och 1.
+--- 7055788
++++ 7055788 (sv)
+@@ -0,0 +1 @@
++Om vi ritade upp ljudet skulle det bli ett enkelt diagram med tiden på x-axeln och mikrofonens eller högtalarens läge som ett värde mellan -1 och 1 på y-axeln. Du ser ett exempel på ett sådant diagram överst i figuren.
+--- 7055789
++++ 7055789 (sv)
+@@ -0,0 +1 @@
++Spela upp en del av en sampling

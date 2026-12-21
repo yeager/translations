@@ -17340,5 +17340,395 @@
     "new": [
       "Nu kan vi gå vidare med `tick` och kontrollera slaget med `look`. Vad gör vi sedan? Vi behöver något att gå igenom. Sonic Pi använder ringar för att representera riff, melodier och rytmer, och tick-systemet är särskilt utformat för att fungera med dem. Ringar har faktiskt en egen punktversion av `tick` som gör två saker. Först fungerar den som vanlig tick och ökar slagnumret. Sedan hämtar den ringens värde med slagnumret som index. Vi tittar på ett exempel:"
     ]
+  },
+  {
+    "id": 7055759,
+    "context": "7055759",
+    "source": [
+      "puts (ring :a, :b, :c).tick #=> :a"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "puts (ring :a, :b, :c).tick #=> :a"
+    ]
+  },
+  {
+    "id": 7055760,
+    "context": "7055760",
+    "source": [
+      "`.tick` is a special dot version of `tick` which will return the first value of the ring `:a`. We can grab each of the values in the ring by calling `.tick` multiple times:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`.tick` är en särskild punktversion av `tick` som returnerar ringens första värde, `:a`. Vi kan hämta alla värden i ringen genom att anropa `.tick` flera gånger:"
+    ]
+  },
+  {
+    "id": 7055761,
+    "context": "7055761",
+    "source": [
+      "puts (ring :a, :b, :c).tick #=> :a\nputs (ring :a, :b, :c).tick #=> :b\nputs (ring :a, :b, :c).tick #=> :c\nputs (ring :a, :b, :c).tick #=> :a\nputs look                   #=> 3"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "puts (ring :a, :b, :c).tick #=> :a\nputs (ring :a, :b, :c).tick #=> :b\nputs (ring :a, :b, :c).tick #=> :c\nputs (ring :a, :b, :c).tick #=> :a\nputs look                   #=> 3"
+    ]
+  },
+  {
+    "id": 7055762,
+    "context": "7055762",
+    "source": [
+      "Take a look at the log and you'll see `:a`, `:b`, `:c` and then `:a` again. Notice that `look` returns `3`. Calls to `.tick` act just like they are regular calls to `tick` - they increment the local beat."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta i loggen så ser du `:a`, `:b`, `:c` och sedan `:a` igen. Lägg märke till att `look` returnerar `3`. Anrop till `.tick` fungerar precis som vanliga anrop till `tick` – de ökar det lokala slagnumret."
+    ]
+  },
+  {
+    "id": 7055763,
+    "context": "7055763",
+    "source": [
+      "A Live Loop Arpeggiator"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En arpeggiator med liveloop"
+    ]
+  },
+  {
+    "id": 7055764,
+    "context": "7055764",
+    "source": [
+      "The real power comes when you mix `tick` with rings and `live_loop`s. When combined we have all the tools we need to both build and understand a simple arpegiator. We need just four things:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "De verkliga möjligheterna visar sig när vi kombinerar `tick` med ringar och `live_loop`. Tillsammans ger de oss alla verktyg vi behöver för att bygga och förstå en enkel arpeggiator. Vi behöver bara fyra saker."
+    ]
+  },
+  {
+    "id": 7055765,
+    "context": "7055765",
+    "source": [
+      "A ring containing the notes we want to loop over."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En ring med tonerna vi vill loopa igenom."
+    ]
+  },
+  {
+    "id": 7055766,
+    "context": "7055766",
+    "source": [
+      "A means of incrementing and obtaining the beat."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett sätt att öka och hämta slagnumret."
+    ]
+  },
+  {
+    "id": 7055767,
+    "context": "7055767",
+    "source": [
+      "The ability to play a note based on the current beat."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Möjligheten att spela en ton utifrån det aktuella slagnumret."
+    ]
+  },
+  {
+    "id": 7055768,
+    "context": "7055768",
+    "source": [
+      "A loop structure to keep the arpegiator repeating."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En loop som får arpeggiatorn att upprepa sig."
+    ]
+  },
+  {
+    "id": 7055769,
+    "context": "7055769",
+    "source": [
+      "These concepts can all be found in the following code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Alla dessa delar finns i följande kod:"
+    ]
+  },
+  {
+    "id": 7055770,
+    "context": "7055770",
+    "source": [
+      "notes = (ring 57, 62, 55, 59, 64)\nlive_loop :arp do\n  use_synth :dpulse\n  play notes.tick, release: 0.2\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "notes = (ring 57, 62, 55, 59, 64)\nlive_loop :arp do\n  use_synth :dpulse\n  play notes.tick, release: 0.2\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7055771,
+    "context": "7055771",
+    "source": [
+      "Let's look at each of these lines. First we define our ring of notes which we'll continually play. We then create a `live_loop` called `:arp` which loops round for us. Each time round the `live_loop` we set our synth to `:dpulse` and then play the next note in our ring using `.tick`. Remember that this will increment our beat counter and use the latest beat value as an index into our notes ring. Finally, we wait for an eighth of a beat before looping round again."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi går igenom raderna. Först definierar vi vår ring med toner som ska spelas om och om igen. Sedan skapar vi en `live_loop` som heter `:arp` och som upprepar sig åt oss. Varje varv i `live_loop` ställer vi in synten på `:dpulse` och spelar nästa ton i ringen med `.tick`. Kom ihåg att detta ökar räknaren och använder det senaste slagnumret som index i tonringen. Till sist väntar vi en åttondel av ett slag innan nästa varv."
+    ]
+  },
+  {
+    "id": 7055772,
+    "context": "7055772",
+    "source": [
+      "Multiple Simultaneous Beats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Flera samtidiga slagföljder"
+    ]
+  },
+  {
+    "id": 7055773,
+    "context": "7055773",
+    "source": [
+      "A really important thing to know is that `tick`s are local to the `live_loop`. This means that each `live_loop` has its own independent beat counter. This is much more powerful than having a global metronome and beat. Let's take a look at this in action:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En viktig sak att känna till är att `tick`-anrop är lokala för sin `live_loop`. Varje `live_loop` har alltså en egen oberoende slagräknare. Det ger mycket större möjligheter än en global metronom och slagföljd. Vi ser hur det fungerar:"
+    ]
+  },
+  {
+    "id": 7055774,
+    "context": "7055774",
+    "source": [
+      "notes = (ring 57, 62, 55, 59, 64)\nwith_fx :reverb do\n  live_loop :arp do\n    use_synth :dpulse\n    play notes.tick + 12, release: 0.1\n    sleep 0.125\n  end\nend\nlive_loop :arp2 do\n  use_synth :dsaw\n  play notes.tick - 12, release: 0.2\n  sleep 0.75\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "notes = (ring 57, 62, 55, 59, 64)\nwith_fx :reverb do\n  live_loop :arp do\n    use_synth :dpulse\n    play notes.tick + 12, release: 0.1\n    sleep 0.125\n  end\nend\nlive_loop :arp2 do\n  use_synth :dsaw\n  play notes.tick - 12, release: 0.2\n  sleep 0.75\nend"
+    ]
+  },
+  {
+    "id": 7055775,
+    "context": "7055775",
+    "source": [
+      "Clashing Beats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kolliderande slag"
+    ]
+  },
+  {
+    "id": 7055776,
+    "context": "7055776",
+    "source": [
+      "A big cause of confusion with Sonic Pi's tick system is when people want to tick over multiple rings in the same `live_loop`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En vanlig källa till förvirring med Sonic Pis tick-system är när man vill gå igenom flera ringar i samma `live_loop`:"
+    ]
+  },
+  {
+    "id": 7055777,
+    "context": "7055777",
+    "source": [
+      "use_bpm 300\nuse_synth :blade\nlive_loop :foo do\n  play (ring :e1, :e2, :e3).tick\n  play (scale :e3, :minor_pentatonic).tick\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_bpm 300\nuse_synth :blade\nlive_loop :foo do\n  play (ring :e1, :e2, :e3).tick\n  play (scale :e3, :minor_pentatonic).tick\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055778,
+    "context": "7055778",
+    "source": [
+      "Even though each `live_loop` has its own independent beat counter, we're calling `.tick` twice within the same `live_loop`. This means that the beat will be incremented twice every time round. This can produce some interesting polyrhythms but is often not what you want. There are two solutions to this problem. One option is to manually call `tick` at the start of the `live_loop` and then use `.look` to look up the current beat in each `live_loop`. The second solution is to pass a unique name to each call to `.tick` such as `.tick(:foo)`. Sonic Pi will then create and track a separate beat counter for each named tick you use. That way you can work with as many beats as you need! See the section on named ticks in 9.4 of the built-in tutorial for more information."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Även om varje `live_loop` har en egen slagräknare anropar vi `.tick` två gånger i samma `live_loop`. Slagnumret ökar därför två gånger per varv. Det kan ge intressanta polyrytmer men är ofta inte vad du vill ha. Det finns två lösningar. Du kan anropa `tick` manuellt i början av `live_loop` och sedan använda `.look` för att hämta det aktuella slagnumret i varje `live_loop`. Du kan också ge varje anrop till `.tick` ett unikt namn, som `.tick(:foo)`. Sonic Pi skapar och följer då en separat slagräknare för varje namngiven tick. På så sätt kan du arbeta med så många slagföljder du behöver! Läs avsnittet om namngivna tick i 9.4 i den inbyggda handledningen."
+    ]
+  },
+  {
+    "id": 7055779,
+    "context": "7055779",
+    "source": [
+      "Let's bring all this knowledge of `tick`s, `ring`s and `live_loop`s together for a final fun example. As usual, don't treat this as a finished piece. Start changing things and play around with it and see what you can turn it into. See you next time..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi samlar allt vi lärt oss om `tick`, `ring` och `live_loop` i ett sista roligt exempel. Som vanligt är det här inget färdigt stycke. Börja ändra och experimentera för att se vad du kan göra av det. Vi ses nästa gång …"
+    ]
+  },
+  {
+    "id": 7055780,
+    "context": "7055780",
+    "source": [
+      "use_bpm 240\nnotes = (scale :e3, :minor_pentatonic).shuffle\nlive_loop :foo do\n  use_synth :blade\n  with_fx :reverb, reps: 8, room: 1 do\n    tick\n    co = (line 70, 130, steps: 32).tick(:cutoff)\n    play (octs :e3, 3).look, cutoff: co, amp: 2\n    play notes.look, amp: 4\n    sleep 1\n  end\nend\nlive_loop :bar do\n  tick\n  sample :bd_ada if (spread 1, 4).look\n  use_synth :tb303\n  co = (line 70, 130, steps: 16).look\n  r = (line 0.1, 0.5, steps: 64).mirror.look\n  play notes.look, release: r, cutoff: co\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_bpm 240\nnotes = (scale :e3, :minor_pentatonic).shuffle\nlive_loop :foo do\n  use_synth :blade\n  with_fx :reverb, reps: 8, room: 1 do\n    tick\n    co = (line 70, 130, steps: 32).tick(:cutoff)\n    play (octs :e3, 3).look, cutoff: co, amp: 2\n    play notes.look, amp: 4\n    sleep 1\n  end\nend\nlive_loop :bar do\n  tick\n  sample :bd_ada if (spread 1, 4).look\n  use_synth :tb303\n  co = (line 70, 130, steps: 16).look\n  r = (line 0.1, 0.5, steps: 64).mirror.look\n  play notes.look, release: r, cutoff: co\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7055781,
+    "context": "7055781",
+    "source": [
+      "A.12 Sample Slicing"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.12 Skiva samplingar"
+    ]
+  },
+  {
+    "id": 7055782,
+    "context": "7055782",
+    "source": [
+      "Sample Slicing"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skiva samplingar"
+    ]
+  },
+  {
+    "id": 7055784,
+    "context": "7055784",
+    "source": [
+      "Sound as Data"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ljud som data"
+    ]
+  },
+  {
+    "id": 7055785,
+    "context": "7055785",
+    "source": [
+      "Before we get started let's just take a brief moment to understand how to work with samples. By now, you've all hopefully played with Sonic Pi's powerful sampler. If not, there's no time like the present! Boot up your Raspberry Pi, launch Sonic Pi from the Programming menu, type the following into a fresh buffer and then hit the Run button to hear a pre-recorded drum beat:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Innan vi börjar tar vi en kort stund för att förstå hur man arbetar med samplingar. Förhoppningsvis har du redan lekt med Sonic Pis kraftfulla samplingsverktyg. Om inte är det dags nu! Starta din Raspberry Pi, öppna Sonic Pi från programmeringsmenyn, skriv följande i en ny buffert och tryck på Kör för att höra ett förinspelat trumkomp:"
+    ]
+  },
+  {
+    "id": 7055786,
+    "context": "7055786",
+    "source": [
+      "A recording of a sound is simply represented as data - lots of numbers between -1 and 1 which represent the peaks and troughs of the sound wave. If we play those numbers back in order, we get the original sound. However, what's to stop us from playing them back in a different order and creating a new sound?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En ljudinspelning representeras som data – massor av tal mellan -1 och 1 som motsvarar ljudvågens toppar och dalar. Spelar vi upp talen i ordning får vi originalljudet. Men vad hindrar oss från att spela upp dem i en annan ordning och skapa ett nytt ljud?"
+    ]
+  },
+  {
+    "id": 7055787,
+    "context": "7055787",
+    "source": [
+      "How are samples actually recorded? It's actually pretty simple once you understand the basic physics of sound. When you make a sound - for example by hitting a drum, the noise travels through the air in a similar fashion to how the surface of a lake ripples when you throw a pebble into it. When those ripples reach your ears, your eardrum moves sympathetically and converts those movements into the sound you hear. If we wish to record and play back the sound, we therefore need a way of capturing, storing and reproducing those ripples. One way is to use a microphone which acts like an eardrum and moves back and forth as the sound ripples hit it. The microphone then converts its position into a tiny electric signal which is then measured many times a second. These measurements are then represented as a series of numbers between -1 and 1."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur spelas samplingar in? Det är ganska enkelt när man förstår grunderna i ljudets fysik. När du skapar ett ljud, till exempel genom att slå på en trumma, färdas det genom luften ungefär som ringar på en sjö när du kastar i en sten. När vågorna når öronen börjar trumhinnan röra sig med dem och omvandlar rörelserna till ljudet du hör. För att spela in och återge ljudet behöver vi därför fånga, lagra och återskapa vågorna. En mikrofon fungerar som en trumhinna och rör sig fram och tillbaka när ljudvågorna träffar den. Mikrofonen omvandlar sedan sitt läge till en liten elektrisk signal som mäts många gånger i sekunden. Mätningarna representeras som en serie tal mellan -1 och 1."
+    ]
+  },
+  {
+    "id": 7055788,
+    "context": "7055788",
+    "source": [
+      "If we were to plot a visualisation of the sound it would be a simple graph of data with time on the x axis and microphone/speaker position as a value between -1 and 1 on the y axis. You can see an example of such a graph at the top of the diagram."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om vi ritade upp ljudet skulle det bli ett enkelt diagram med tiden på x-axeln och mikrofonens eller högtalarens läge som ett värde mellan -1 och 1 på y-axeln. Du ser ett exempel på ett sådant diagram överst i figuren."
+    ]
+  },
+  {
+    "id": 7055789,
+    "context": "7055789",
+    "source": [
+      "Playing Part of a Sample"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Spela upp en del av en sampling"
+    ]
   }
 ]
