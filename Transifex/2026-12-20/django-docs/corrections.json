@@ -66714,5 +66714,109 @@
       "other": "Ett exempel på användning av :class:`StreamingHttpResponse` under WSGI är att strömma innehåll när generering av svaret skulle ta för lång tid eller använda för mycket minne. Det är till exempel användbart för :ref:`generering av stora CSV-filer <streaming-csv-files>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b89e5635e5c78be490354be785fc1f95",
+    "source": {
+      "other": "There are performance considerations when doing this, though. Django, under WSGI, is designed for short-lived requests. Streaming responses will tie a worker process for the entire duration of the response. This may result in poor performance."
+    },
+    "target": {
+      "other": "Det finns dock skäl att tänka på prestandan. Under WSGI är Django utformat för kortvariga begäranden. Strömmande svar binder en arbetsprocess så länge svaret pågår. Det kan försämra prestandan."
+    },
+    "previous_target": {
+      "other": "Det finns dock prestandaöverväganden när du gör detta. Django, under WSGI, är utformad för kortlivade förfrågningar. Strömmande svar kommer att binda en arbetsprocess under hela svarets varaktighet. Detta kan resultera i dålig prestanda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c369c96d67c493cdbe6165cbef4472d",
+    "source": {
+      "other": "Generally speaking, you would perform expensive tasks outside of the request-response cycle, rather than resorting to a streamed response."
+    },
+    "target": {
+      "other": "I allmänhet bör du utföra kostsamma uppgifter utanför begäran/svarscykeln i stället för att använda ett strömmat svar."
+    },
+    "previous_target": {
+      "other": "Generellt sett skulle du utföra dyra uppgifter utanför begäran-svar-cykeln, snarare än att tillgripa ett strömmat svar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a1d02edf45d67c0414ec287c7381b8b0",
+    "source": {
+      "other": "When serving under ASGI, however, a :class:`StreamingHttpResponse` need not stop other requests from being served whilst waiting for I/O. This opens up the possibility of long-lived requests for streaming content and implementing patterns such as long-polling, and server-sent events."
+    },
+    "target": {
+      "other": "Under ASGI behöver en :class:`StreamingHttpResponse` däremot inte hindra andra begäranden från att hanteras i väntan på I/O. Det möjliggör långvariga begäranden för strömmande innehåll och mönster som långpollning och serverinitierade händelser."
+    },
+    "previous_target": {
+      "other": "Vid servering under ASGI behöver dock en :class:`StreamingHttpResponse` inte stoppa andra förfrågningar från att serveras medan de väntar på I/O. Detta öppnar upp för möjligheten till långlivade förfrågningar för strömmande innehåll och implementering av mönster som lång polling och server-sända händelser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:180ef385f82fd76cca8674eaa1c98e99",
+    "source": {
+      "other": "Even under ASGI note, :class:`StreamingHttpResponse` should only be used in situations where it is absolutely required that the whole content isn't iterated before transferring the data to the client. Because the content can't be accessed, many middleware can't function normally. For example the ``ETag`` and ``Content-Length`` headers can't be generated for streaming responses."
+    },
+    "target": {
+      "other": "Även under ASGI bör :class:`StreamingHttpResponse` bara användas när det är absolut nödvändigt att inte iterera över hela innehållet innan data överförs till klienten. Eftersom innehållet inte är åtkomligt kan många mellanprogram inte fungera normalt. Till exempel kan huvudena ``ETag`` och ``Content-Length`` inte skapas för strömmande svar."
+    },
+    "previous_target": {
+      "other": "Även enligt ASGI note bör :class:`StreamingHttpResponse` endast användas i situationer där det är absolut nödvändigt att hela innehållet inte itereras innan data överförs till klienten. Eftersom innehållet inte kan nås kan många mellanprogram inte fungera normalt. Till exempel: kan inte rubrikerna ``ETag`` och ``Content-Length`` genereras för strömmande svar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:332fcc202de5d1325fb0155808bf4011",
+    "source": {
+      "other": "It should be given an iterator that yields bytestrings, :class:`memoryview`, or strings as content. When serving under WSGI, this should be a sync iterator. When serving under ASGI, then it should be an async iterator."
+    },
+    "target": {
+      "other": "Den ska få en iterator som ger bytesträngar, :class:`memoryview` eller strängar som innehåll. Under WSGI ska det vara en synkron iterator och under ASGI en asynkron iterator."
+    },
+    "previous_target": {
+      "other": "Den bör ges en iterator som ger bytestrings, :class:`memoryview`, eller strängar som innehåll. Vid servering under WSGI bör detta vara en sync-iterator. När det används under ASGI bör det vara en async-iterator."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:17fa35f5977d28c2ebf94f6ce9d030f8",
+    "source": {
+      "other": "To avoid a crash, an incorrect iterator type will be mapped to the correct type during iteration, and a warning will be raised, but in order to do this the iterator must be fully-consumed, which defeats the purpose of using a :class:`StreamingHttpResponse` at all."
+    },
+    "target": {
+      "other": "För att undvika en krasch omvandlas en felaktig iteratortyp till rätt typ under iterationen och en varning utfärdas. Då måste dock hela iteratorn läsas, vilket motverkar syftet med :class:`StreamingHttpResponse`."
+    },
+    "previous_target": {
+      "other": "För att undvika en krasch kommer en felaktig iteratortyp att mappas till rätt typ under iterationen och en varning kommer att utfärdas, men för att göra detta måste iteratorn konsumeras helt och hållet, vilket motverkar syftet med att använda en :class:`StreamingHttpResponse` överhuvudtaget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:df3ab4317914f1ef21d070932d91b9b4",
+    "source": {
+      "other": "It has no ``content`` attribute. Instead, it has a :attr:`~StreamingHttpResponse.streaming_content` attribute. This can be used in middleware to wrap the response iterable, but should not be consumed."
+    },
+    "target": {
+      "other": "Den har inget ``content``-attribut. I stället har den attributet :attr:`~StreamingHttpResponse.streaming_content`. Det kan användas i mellanprogram för att omsluta svarets itererbara objekt, men bör inte läsas in i sin helhet."
+    },
+    "previous_target": {
+      "other": "Den har inget ``content``-attribut. Istället har den ett :attr:`~StreamingHttpResponse.streaming_content`-attribut. Detta kan användas i middleware för att omsluta svarets iterabel, men bör inte konsumeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22de4b503e1668228c6c78d4d09e7278",
+    "source": {
+      "other": "You cannot use the file-like object ``tell()`` or ``write()`` methods. Doing so will raise an exception."
+    },
+    "target": {
+      "other": "Du kan inte använda de filliknande metoderna ``tell()`` eller ``write()``. Då utlöses ett undantag."
+    },
+    "previous_target": {
+      "other": "Du kan inte använda de filliknande objekten ``tell()`` eller ``write()`` metoderna. Om du gör det kommer ett undantag att uppstå."
+    },
+    "readback_verified": true
   }
 ]
