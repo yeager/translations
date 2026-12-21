@@ -62567,5 +62567,83 @@
       "other": "Så länge som QuerySet inte hämtar några relaterade objekt, kommer inget värde för ``chunk_size`` att resultera i att Django använder en implicit standard på 2000, ett värde som härrör från `en beräkning på psycopg-postlistan <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3229a6ff829d9f1f04bbb2c2f34091f3",
+    "source": {
+      "other": "Assuming rows of 10-20 columns with a mix of textual and numeric data, 2000 is going to fetch less than 100KB of data, which seems a good compromise between the number of rows transferred and the data discarded if the loop is exited early."
+    },
+    "target": {
+      "other": "Om raderna har 10–20 kolumner med en blandning av text och siffror hämtar 2000 mindre än 100 kB data. Det verkar vara en bra avvägning mellan antalet rader som överförs och mängden data som kasseras om loopen avslutas tidigt."
+    },
+    "previous_target": {
+      "other": "Om vi antar att raderna består av 10-20 kolumner med en blandning av text och numeriska data kommer 2000 att hämta mindre än 100 kB data, vilket verkar vara en bra kompromiss mellan antalet rader som överförs och den data som kasseras om loopen avslutas tidigt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:996c43950a636d11feb37b6b241254c4",
+    "source": {
+      "other": "You can also choose the latest based on several fields. For example, to select the ``Entry`` with the earliest ``expire_date`` when two entries have the same ``pub_date``::"
+    },
+    "target": {
+      "other": "Du kan också välja den senaste utifrån flera fält. För att till exempel välja den ``Entry`` som har tidigast ``expire_date`` när två poster har samma ``pub_date`` använder du följande::"
+    },
+    "previous_target": {
+      "other": "Du kan också välja den senaste baserat på flera fält. Till exempel:, för att välja den ``Entry`` med det tidigaste ``expire_date`` när två poster har samma ``pub_date``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:670d087dfea0674eec92a638cd892f1a",
+    "source": {
+      "other": "The negative sign in ``'-expire_date'`` means to sort ``expire_date`` in *descending* order. Since ``latest()`` gets the last result, the ``Entry`` with the earliest ``expire_date`` is selected."
+    },
+    "target": {
+      "other": "Minustecknet i ``'-expire_date'`` betyder att ``expire_date`` ska sorteras i *fallande* ordning. Eftersom ``latest()`` hämtar det sista resultatet väljs den ``Entry`` som har tidigast ``expire_date``."
+    },
+    "previous_target": {
+      "other": "Det negativa tecknet i ``'-expire_date'`` betyder att ``expire_date`` ska sorteras i *fallande* ordning. Eftersom ``latest()`` får det sista resultatet, väljs det ``Entry`` som har det tidigaste ``expire_date``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:39bfbc74e342649078ef2db97c15d207",
+    "source": {
+      "other": "If your model's :ref:`Meta <meta-options>` specifies :attr:`~django.db.models.Options.get_latest_by`, you can omit any arguments to ``earliest()`` or ``latest()``. The fields specified in :attr:`~django.db.models.Options.get_latest_by` will be used by default."
+    },
+    "target": {
+      "other": "Om modellens :ref:`Meta <meta-options>` anger :attr:`~django.db.models.Options.get_latest_by` kan du utelämna argument till ``earliest()`` och ``latest()``. Då används som standard de fält som anges i :attr:`~django.db.models.Options.get_latest_by`."
+    },
+    "previous_target": {
+      "other": "Om din modells :ref:`Meta <meta-options>` specificerar :attr:`~django.db.models.Options.get_latest_by`, kan du utelämna alla argument till ``earliest()`` eller ``latest()``. De fält som anges i :attr:`~django.db.models.Options.get_latest_by` kommer att användas som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:93624488ded82bec2127fa95041e2861",
+    "source": {
+      "other": "Note that ``earliest()`` and ``latest()`` exist purely for convenience and readability."
+    },
+    "target": {
+      "other": "Observera att ``earliest()`` och ``latest()`` bara finns för att förenkla användningen och göra koden mer lättläst."
+    },
+    "previous_target": {
+      "other": "Observera att ``earliest()`` och ``latest()`` endast finns för bekvämlighetens och läsbarhetens skull."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c19e08b334073fa8ff5f24f3dbc9b9c0",
+    "source": {
+      "other": "``earliest()`` and ``latest()`` may return instances with null dates."
+    },
+    "target": {
+      "other": "``earliest()`` och ``latest()`` kan returnera instanser med null-värden i datumfälten."
+    },
+    "previous_target": {
+      "other": "``earliest()`` och ``latest()`` kan returnera instanser med null-datum."
+    },
+    "readback_verified": true
   }
 ]
