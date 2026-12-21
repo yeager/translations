@@ -59070,5 +59070,83 @@
       "other": "Om ``update_fields`` skickas in anropas endast :meth:`~django.db.models.Field.pre_save`-metoderna i ``update_fields``. Detta innebär till exempel att datum-/tidsfält med ``auto_now=True`` inte kommer att uppdateras om de inte ingår i ``update_fields``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8c6395faf9bdf6b3899835038584552",
+    "source": {
+      "other": "Pickling objects"
+    },
+    "target": {
+      "other": "Serialisering med pickle"
+    },
+    "previous_target": {
+      "other": "Betning av föremål"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3241ceb28dd2e7d4717828cef7016b8b",
+    "source": {
+      "other": "When you :mod:`pickle` a model, its current state is pickled. When you unpickle it, it'll contain the model instance at the moment it was pickled, rather than the data that's currently in the database."
+    },
+    "target": {
+      "other": "När du serialiserar en modell med :mod:`pickle` sparas dess aktuella tillstånd. När du läser tillbaka den innehåller den modellinstansen som den såg ut vid serialiseringen, inte de data som för närvarande finns i databasen."
+    },
+    "previous_target": {
+      "other": "När du :mod:`pickle` en modell, är dess nuvarande tillstånd pickled. När du plockar upp den kommer den att innehålla modellinstansen vid den tidpunkt då den plockades upp, snarare än de data som för närvarande finns i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dc6b54c76c353512f5a0283d7f1678e3",
+    "source": {
+      "other": "You can't share pickles between versions"
+    },
+    "target": {
+      "other": "Du kan inte dela pickle-data mellan versioner"
+    },
+    "previous_target": {
+      "other": "Du kan inte dela pickles mellan versioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:443860b72bcfa291bb4af62ddc27fdaf",
+    "source": {
+      "other": "Pickles of models are only valid for the version of Django that was used to generate them. If you generate a pickle using Django version N, there is no guarantee that pickle will be readable with Django version N+1. Pickles should not be used as part of a long-term archival strategy."
+    },
+    "target": {
+      "other": "Serialiserade modellobjekt är bara giltiga för den Django-version som användes för att skapa dem. Om du serialiserar med Django version N finns ingen garanti för att data kan läsas med version N+1. Pickle bör inte användas som en del av en långsiktig arkiveringsstrategi."
+    },
+    "previous_target": {
+      "other": "Pickles av modeller är endast giltiga för den version av Django som användes för att generera dem. Om du genererar en pickle med Django version N, finns det ingen garanti för att pickle kommer att vara läsbar med Django version N+1. Pickles bör inte användas som en del av en långsiktig arkiveringsstrategi."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b0bf0d703f3c855973ee815c221653cb",
+    "source": {
+      "other": "Since pickle compatibility errors can be difficult to diagnose, such as silently corrupted objects, a ``RuntimeWarning`` is raised when you try to unpickle a model in a Django version that is different than the one in which it was pickled."
+    },
+    "target": {
+      "other": "Eftersom kompatibilitetsfel i pickle kan vara svåra att diagnostisera, exempelvis när objekt skadas utan att något fel rapporteras, utlöses en ``RuntimeWarning`` när du försöker läsa tillbaka en modell med en annan Django-version än den som användes för att serialisera den."
+    },
+    "previous_target": {
+      "other": "Eftersom kompatibilitetsfel i pickle kan vara svåra att diagnostisera, t.ex. objekt som är korrupta i tysthet, skapas en ``RuntimeWarning`` när du försöker plocka upp en modell i en Django-version som är annorlunda än den där den plockades upp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc4a2191fe98c534101602b048365a7f",
+    "source": {
+      "other": "The equality method is defined such that instances with the same primary key value and the same concrete class are considered equal, except that instances with a primary key value of ``None`` aren't equal to anything except themselves. For proxy models, concrete class is defined as the model's first non-proxy parent; for all other models it's simply the model's class."
+    },
+    "target": {
+      "other": "Likhetsmetoden definieras så att instanser med samma primärnyckelvärde och samma konkreta klass anses lika. Instanser vars primärnyckelvärde är ``None`` är dock bara lika med sig själva. För proxymodeller är den konkreta klassen modellens första föräldraklass som inte är en proxy. För övriga modeller är det modellens klass."
+    },
+    "previous_target": {
+      "other": "Metoden equality är definierad så att instanser med samma primära nyckelvärde och samma konkreta klass anses vara lika, förutom att instanser med ett primärt nyckelvärde på ``None`` inte är lika med något annat än sig själva. För proxymodeller definieras den konkreta klassen som modellens första icke-proxyförälder; för alla andra modeller är det helt enkelt modellens klass."
+    },
+    "readback_verified": true
   }
 ]
