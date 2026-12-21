@@ -5114,3 +5114,167 @@
 +++ 7055471 (sv)
 @@ -0,0 +1 @@
 +A.3 Kodade beat
+--- 7055472
++++ 7055472 (sv)
+@@ -0,0 +1 @@
++Kodade rytmer
+--- 7055473
++++ 7055473 (sv)
+@@ -0,0 +1 @@
++En av de mest spännande och omvälvande tekniska utvecklingarna inom modern musik var uppfinningen av samplern. Det var en låda som du kunde spela in vilket ljud som helst med och sedan bearbeta och spela upp ljuden på många intressanta sätt. Du kunde till exempel hitta ett trumsolo (ett break) på en gammal skiva, spela in det i samplern och sedan spela upp det om och om igen med halv hastighet som grund för dina nya rytmer. Så föddes den tidiga hiphopmusiken. I dag är det nästan omöjligt att hitta elektronisk musik som inte innehåller någon form av samplingar. Med samplingar kan du enkelt lägga till nya och intressanta inslag i dina liveprogrammerade framträdanden.
+--- 7055474
++++ 7055474 (sv)
+@@ -0,0 +1 @@
++Var får du tag på en sampler då? Du har redan en, din Raspberry Pi! I den inbyggda liveprogrammeringsappen Sonic Pi finns en mycket kraftfull sampler. Vi leker lite med den!
+--- 7055475
++++ 7055475 (sv)
+@@ -0,0 +1 @@
++Amen break
+--- 7055476
++++ 7055476 (sv)
+@@ -0,0 +1 @@
++En av de klassiska och mest välkända samplingarna av ett trumbreak kallas Amen break. Det spelades först 1969 i låten ”Amen Brother” av The Winstons som en del av ett trumbreak. Men när de tidiga hiphopmusikerna upptäckte det på 80-talet och använde det i samplers började det också användas flitigt i många andra stilar, som drum and bass, breakbeat, hardcoretechno och breakcore.
+--- 7055477
++++ 7055477 (sv)
+@@ -0,0 +1 @@
++Du blir säkert glad av att höra att det också finns inbyggt i Sonic Pi. Töm en buffert och lägg in följande kod:
+--- 7055478
++++ 7055478 (sv)
+@@ -0,0 +1 @@
++Tryck på *Kör* och vips! Du lyssnar på ett av de mest inflytelserika trumbreaken i dansmusikens historia. Men samplingen blev inte känd för att spelas en enda gång. Den var gjord för att loopas.
+--- 7055479
++++ 7055479 (sv)
+@@ -0,0 +1 @@
++Sträcka ut taktslag
+--- 7055480
++++ 7055480 (sv)
+@@ -0,0 +1 @@
++Vi loopar Amen break med vår gamla bekant `live_loop`, som vi introducerade i handledningen förra månaden:
+--- 7055481
++++ 7055481 (sv)
+@@ -0,0 +1,4 @@
++live_loop :amen_break do
++  sample :loop_amen
++  sleep 2
++end
+--- 7055482
++++ 7055482 (sv)
+@@ -0,0 +1 @@
++Visst loopar det, men det blir en irriterande paus varje varv. Det beror på att vi bad loopen vänta i `2` taktslag. Med standardtempot 60 BPM varar samplingen `:loop_amen` bara `1.753` taktslag. Vi får därför en tystnad på `2 - 1.753 = 0.247` taktslag. Den är kort men hörs ändå.
+--- 7055483
++++ 7055483 (sv)
+@@ -0,0 +1 @@
++För att lösa det kan vi använda tillvalet `beat_stretch:` och be Sonic Pi sträcka ut eller förkorta samplingen till det angivna antalet taktslag.
+--- 7055484
++++ 7055484 (sv)
+@@ -0,0 +1 @@
++Med funktionerna `sample` och `synth` i Sonic Pi kan du styra mycket med valfria parametrar som `amp:`, `cutoff:` och `release:`. För att slippa säga ”valfri parameter” hela tiden kallar vi dem bara *tillval*.
+--- 7055485
++++ 7055485 (sv)
+@@ -0,0 +1,4 @@
++live_loop :amen_break do
++  sample :loop_amen, beat_stretch: 2
++  sleep 2
++end  
+--- 7055486
++++ 7055486 (sv)
+@@ -0,0 +1 @@
++Nu går det att dansa! Men vi kanske vill öka eller sänka tempot så att det passar stämningen.
+--- 7055487
++++ 7055487 (sv)
+@@ -0,0 +1 @@
++Leka med tiden
+--- 7055488
++++ 7055488 (sv)
+@@ -0,0 +1 @@
++Tänk om vi vill byta stil till gammaldags hiphop eller breakcore? Ett enkelt sätt är att leka med tiden, alltså ändra tempot. Det är väldigt enkelt i Sonic Pi. Lägg bara in `use_bpm` i din liveloop:
+--- 7055489
++++ 7055489 (sv)
+@@ -0,0 +1,5 @@
++live_loop :amen_break do
++  use_bpm 30
++  sample :loop_amen, beat_stretch: 2
++  sleep 2
++end 
+--- 7055490
++++ 7055490 (sv)
+@@ -0,0 +1 @@
++När du rappar över de långsamma rytmerna, lägg märke till att vi fortfarande väntar i 2 och att tempot är 30 BPM, men allt håller takten. Tillvalet `beat_stretch` anpassar sig till det aktuella tempot så att allt bara fungerar.
+--- 7055492
++++ 7055492 (sv)
+@@ -0,0 +1 @@
++Filtrera
+--- 7055493
++++ 7055493 (sv)
+@@ -0,0 +1 @@
++Nu när vi kan loopa samplingar live tittar vi på några av de roligaste tillvalen i synten `sample`. Först ut är `cutoff:`, som styr samplerns gränsfrekvensfilter. Det är avstängt som standard, men du kan enkelt slå på det:
+--- 7055494
++++ 7055494 (sv)
+@@ -0,0 +1,5 @@
++live_loop :amen_break do
++  use_bpm 50
++  sample :loop_amen, beat_stretch: 2, cutoff: 70
++  sleep 2
++end  
+--- 7055495
++++ 7055495 (sv)
+@@ -0,0 +1 @@
++Prova att ändra tillvalet `cutoff:`. Höj värdet på `cutoff:` till 100, tryck på *Kör* och vänta ett varv så att du hör skillnaden. Låga värden som 50 låter mjuka och basiga, medan höga värden som 100 och 120 ger ett fylligare och raspigare ljud. Det beror på att tillvalet `cutoff:` skär bort ljudets höga frekvenser, ungefär som en gräsklippare klipper av toppen på gräset. Tillvalet motsvarar gräsklipparens höjdinställning och avgör hur mycket gräs som blir kvar.
+--- 7055496
++++ 7055496 (sv)
+@@ -0,0 +1 @@
++Skiva upp ljudet
+--- 7055497
++++ 7055497 (sv)
+@@ -0,0 +1 @@
++Ett annat roligt verktyg är effekten slicer. Den skär upp ljudet i bitar. Omslut raden med `sample` med effektkoden så här:
+--- 7055498
++++ 7055498 (sv)
+@@ -0,0 +1,7 @@
++live_loop :amen_break do
++  use_bpm 50
++  with_fx :slicer, phase: 0.25, wave: 0, mix: 1 do
++    sample :loop_amen, beat_stretch: 2, cutoff: 100
++  end
++  sleep 2
++end
+--- 7055499
++++ 7055499 (sv)
+@@ -0,0 +1 @@
++Lägg märke till hur ljudet studsar lite mer upp och ner. (Du kan höra originalljudet utan effekten genom att sätta tillvalet `mix:` till `0`.) Prova nu att ändra tillvalet `phase:`. Det anger skivningstakten i taktslag. Ett mindre värde som `0.125` skär snabbare och ett större som `0.5` långsammare. Att halvera eller dubblera värdet på `phase:` stegvis brukar alltid låta bra. Ändra till sist `wave:` till 0, 1 eller 2 och lyssna på hur ljudet ändras. Det är olika vågformer. 0 är en sågvåg (direkt in, tona ut), 1 en fyrkantsvåg (direkt in och ut) och 2 en triangelvåg (tona in och ut).
+--- 7055500
++++ 7055500 (sv)
+@@ -0,0 +1 @@
++Låt oss till sist resa tillbaka i tiden till den tidiga drum and bass-scenen i Bristol med månadens exempel. Oroa dig inte för mycket för vad allt betyder. Skriv bara in det, tryck på Kör och börja sedan liveprogrammera genom att ändra tillvalens värden och se vart du kommer. Dela gärna med dig av det du skapar! Vi ses nästa gång …
+--- 7055501
++++ 7055501 (sv)
+@@ -0,0 +1,21 @@
++use_bpm 100
++live_loop :amen_break do
++  p = [0.125, 0.25, 0.5].choose
++  with_fx :slicer, phase: p, wave: 0, mix: rrand(0.7, 1) do
++    r = [1, 1, 1, -1].choose
++    sample :loop_amen, beat_stretch: 2, rate: r, amp: 2
++  end
++  sleep 2
++end
++live_loop :bass_drum do
++  sample :bd_haus, cutoff: 70, amp: 1.5
++  sleep 0.5
++end
++live_loop :landing do
++  bass_line = (knit :e1, 3, [:c1, :c2].choose, 1)
++  with_fx :slicer, phase: [0.25, 0.5].choose, invert_wave: 1, wave: 0 do
++    s = synth :square, note: bass_line.tick, sustain: 4, cutoff: 60
++    control s, cutoff_slide: 4, cutoff: 120
++  end
++  sleep 4
++end
+--- 7055502
++++ 7055502 (sv)
+@@ -0,0 +1 @@
++A.4 Syntiff
+--- 7055503
++++ 7055503 (sv)
+@@ -0,0 +1 @@
++Syntiff

@@ -14259,5 +14259,408 @@
     "new": [
       "A.3 Kodade beat"
     ]
+  },
+  {
+    "id": 7055472,
+    "context": "7055472",
+    "source": [
+      "Coded Beats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kodade rytmer"
+    ]
+  },
+  {
+    "id": 7055473,
+    "context": "7055473",
+    "source": [
+      "One of the most exciting and disrupting technical developments in modern music was the invention of samplers. These were boxes that allowed you to record any sound into them and then manipulate and play back those sounds in many interesting ways. For example, you could take an old record, find a drum solo (or break), record it into your sampler and then play it back on repeat at half-speed to provide the foundation for your latest beats. This is how early hip-hop music was born and today it's almost impossible to find electronic music that doesn't incorporate samples of some kind. Using samples is a really great way of easily introducing new and interesting elements into your live coded performances."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av de mest spännande och omvälvande tekniska utvecklingarna inom modern musik var uppfinningen av samplern. Det var en låda som du kunde spela in vilket ljud som helst med och sedan bearbeta och spela upp ljuden på många intressanta sätt. Du kunde till exempel hitta ett trumsolo (ett break) på en gammal skiva, spela in det i samplern och sedan spela upp det om och om igen med halv hastighet som grund för dina nya rytmer. Så föddes den tidiga hiphopmusiken. I dag är det nästan omöjligt att hitta elektronisk musik som inte innehåller någon form av samplingar. Med samplingar kan du enkelt lägga till nya och intressanta inslag i dina liveprogrammerade framträdanden."
+    ]
+  },
+  {
+    "id": 7055474,
+    "context": "7055474",
+    "source": [
+      "So where can you get a sampler? Well you already have one - it's your Raspberry Pi! The built-in live coding app Sonic Pi has an extremely powerful sampler built into its core. Let's play with it!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Var får du tag på en sampler då? Du har redan en, din Raspberry Pi! I den inbyggda liveprogrammeringsappen Sonic Pi finns en mycket kraftfull sampler. Vi leker lite med den!"
+    ]
+  },
+  {
+    "id": 7055475,
+    "context": "7055475",
+    "source": [
+      "The Amen Break"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Amen break"
+    ]
+  },
+  {
+    "id": 7055476,
+    "context": "7055476",
+    "source": [
+      "One of the most classic and recognisable drum break samples is called the Amen Break. It was first performed in 1969 in the song \"Amen Brother\" by the Winstons as part of a drum break. However, it was when it was discovered by early hip-hop musicians in the 80s and used in samplers that it started being heavily used in a wide variety of other styles such as drum and bass, breakbeat, hardcore techno and breakcore."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av de klassiska och mest välkända samplingarna av ett trumbreak kallas Amen break. Det spelades först 1969 i låten ”Amen Brother” av The Winstons som en del av ett trumbreak. Men när de tidiga hiphopmusikerna upptäckte det på 80-talet och använde det i samplers började det också användas flitigt i många andra stilar, som drum and bass, breakbeat, hardcoretechno och breakcore."
+    ]
+  },
+  {
+    "id": 7055477,
+    "context": "7055477",
+    "source": [
+      "I'm sure you're excited to hear that it's also built right into Sonic Pi. Clear up a buffer and throw in the following code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du blir säkert glad av att höra att det också finns inbyggt i Sonic Pi. Töm en buffert och lägg in följande kod:"
+    ]
+  },
+  {
+    "id": 7055478,
+    "context": "7055478",
+    "source": [
+      "Hit *Run* and boom! You're listening to one of the most influential drum breaks in the history of dance music. However, this sample wasn't famous for being played as a one-shot, it was built for being looped."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck på *Kör* och vips! Du lyssnar på ett av de mest inflytelserika trumbreaken i dansmusikens historia. Men samplingen blev inte känd för att spelas en enda gång. Den var gjord för att loopas."
+    ]
+  },
+  {
+    "id": 7055479,
+    "context": "7055479",
+    "source": [
+      "Beat Stretching"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sträcka ut taktslag"
+    ]
+  },
+  {
+    "id": 7055480,
+    "context": "7055480",
+    "source": [
+      "Let's loop the Amen Break by using our old friend the `live_loop` introduced in this tutorial last month:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi loopar Amen break med vår gamla bekant `live_loop`, som vi introducerade i handledningen förra månaden:"
+    ]
+  },
+  {
+    "id": 7055481,
+    "context": "7055481",
+    "source": [
+      "live_loop :amen_break do\n  sample :loop_amen\n  sleep 2\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :amen_break do\n  sample :loop_amen\n  sleep 2\nend"
+    ]
+  },
+  {
+    "id": 7055482,
+    "context": "7055482",
+    "source": [
+      "OK, so it is looping, but there's an annoying pause every time round. That is because we asked it to sleep for `2` beats and with the default BPM of 60 the `:loop_amen` sample only lasts for `1.753` beats. We therefore have a silence of `2 - 1.753 = 0.247` beats. Even though it's short, it's still noticeable."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Visst loopar det, men det blir en irriterande paus varje varv. Det beror på att vi bad loopen vänta i `2` taktslag. Med standardtempot 60 BPM varar samplingen `:loop_amen` bara `1.753` taktslag. Vi får därför en tystnad på `2 - 1.753 = 0.247` taktslag. Den är kort men hörs ändå."
+    ]
+  },
+  {
+    "id": 7055483,
+    "context": "7055483",
+    "source": [
+      "To fix this issue we can use the `beat_stretch:` opt to ask Sonic Pi to stretch (or shrink) the sample to match the specified number of beats."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att lösa det kan vi använda tillvalet `beat_stretch:` och be Sonic Pi sträcka ut eller förkorta samplingen till det angivna antalet taktslag."
+    ]
+  },
+  {
+    "id": 7055484,
+    "context": "7055484",
+    "source": [
+      "Sonic Pi's `sample` and `synth` fns give you a lot of control via optional parameters such as `amp:`, `cutoff:` and `release:`. However, the term optional parameter is a real mouthful so we just call them *opts* to keep things nice and simple."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Med funktionerna `sample` och `synth` i Sonic Pi kan du styra mycket med valfria parametrar som `amp:`, `cutoff:` och `release:`. För att slippa säga ”valfri parameter” hela tiden kallar vi dem bara *tillval*."
+    ]
+  },
+  {
+    "id": 7055485,
+    "context": "7055485",
+    "source": [
+      "live_loop :amen_break do\n  sample :loop_amen, beat_stretch: 2\n  sleep 2\nend  "
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :amen_break do\n  sample :loop_amen, beat_stretch: 2\n  sleep 2\nend  "
+    ]
+  },
+  {
+    "id": 7055486,
+    "context": "7055486",
+    "source": [
+      "Now we're dancing! Although, perhaps we want to speed it up or slow it down to suit the mood."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu går det att dansa! Men vi kanske vill öka eller sänka tempot så att det passar stämningen."
+    ]
+  },
+  {
+    "id": 7055487,
+    "context": "7055487",
+    "source": [
+      "Playing with Time"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Leka med tiden"
+    ]
+  },
+  {
+    "id": 7055488,
+    "context": "7055488",
+    "source": [
+      "OK, so what if we want to change styles to old school hip hop or breakcore? One simple way of doing this is to play with time - or in other words mess with the tempo. This is super easy in Sonic Pi - just throw in a `use_bpm` into your live loop:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk om vi vill byta stil till gammaldags hiphop eller breakcore? Ett enkelt sätt är att leka med tiden, alltså ändra tempot. Det är väldigt enkelt i Sonic Pi. Lägg bara in `use_bpm` i din liveloop:"
+    ]
+  },
+  {
+    "id": 7055489,
+    "context": "7055489",
+    "source": [
+      "live_loop :amen_break do\n  use_bpm 30\n  sample :loop_amen, beat_stretch: 2\n  sleep 2\nend "
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :amen_break do\n  use_bpm 30\n  sample :loop_amen, beat_stretch: 2\n  sleep 2\nend "
+    ]
+  },
+  {
+    "id": 7055490,
+    "context": "7055490",
+    "source": [
+      "Whilst you're rapping over those slow beats, notice that we're still sleeping for 2 and our BPM is 30, yet everything is in time. The `beat_stretch` opt works with the current BPM to make sure everything just works."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du rappar över de långsamma rytmerna, lägg märke till att vi fortfarande väntar i 2 och att tempot är 30 BPM, men allt håller takten. Tillvalet `beat_stretch` anpassar sig till det aktuella tempot så att allt bara fungerar."
+    ]
+  },
+  {
+    "id": 7055492,
+    "context": "7055492",
+    "source": [
+      "Filtering"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Filtrera"
+    ]
+  },
+  {
+    "id": 7055493,
+    "context": "7055493",
+    "source": [
+      "Now we can live loop samples, let's look at some of the most fun opts provided by the `sample` synth. First up is `cutoff:` which controls the cutoff filter of the sampler. By default this is disabled but you can easily turn it on:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu när vi kan loopa samplingar live tittar vi på några av de roligaste tillvalen i synten `sample`. Först ut är `cutoff:`, som styr samplerns gränsfrekvensfilter. Det är avstängt som standard, men du kan enkelt slå på det:"
+    ]
+  },
+  {
+    "id": 7055494,
+    "context": "7055494",
+    "source": [
+      "live_loop :amen_break do\n  use_bpm 50\n  sample :loop_amen, beat_stretch: 2, cutoff: 70\n  sleep 2\nend  "
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :amen_break do\n  use_bpm 50\n  sample :loop_amen, beat_stretch: 2, cutoff: 70\n  sleep 2\nend  "
+    ]
+  },
+  {
+    "id": 7055495,
+    "context": "7055495",
+    "source": [
+      "Go ahead and change the `cutoff:` opt. For example, increase it to 100, hit *Run* and wait for the loop to cycle round to hear the change in the sound. Notice that low values like 50 sound mellow and bassy and high values like 100 and 120 are more full-sounding and raspy. This is because the `cutoff:` opt will chop out the high frequency parts of the sound just like a lawn-mower chops off the top of the grass. The `cutoff:` opt is like the length setting - determining how much grass is left over."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova att ändra tillvalet `cutoff:`. Höj värdet på `cutoff:` till 100, tryck på *Kör* och vänta ett varv så att du hör skillnaden. Låga värden som 50 låter mjuka och basiga, medan höga värden som 100 och 120 ger ett fylligare och raspigare ljud. Det beror på att tillvalet `cutoff:` skär bort ljudets höga frekvenser, ungefär som en gräsklippare klipper av toppen på gräset. Tillvalet motsvarar gräsklipparens höjdinställning och avgör hur mycket gräs som blir kvar."
+    ]
+  },
+  {
+    "id": 7055496,
+    "context": "7055496",
+    "source": [
+      "Slicing"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skiva upp ljudet"
+    ]
+  },
+  {
+    "id": 7055497,
+    "context": "7055497",
+    "source": [
+      "Another great tool to play with is the slicer FX. This will chop (slice) the sound up. Wrap the `sample` line with the FX code like this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett annat roligt verktyg är effekten slicer. Den skär upp ljudet i bitar. Omslut raden med `sample` med effektkoden så här:"
+    ]
+  },
+  {
+    "id": 7055498,
+    "context": "7055498",
+    "source": [
+      "live_loop :amen_break do\n  use_bpm 50\n  with_fx :slicer, phase: 0.25, wave: 0, mix: 1 do\n    sample :loop_amen, beat_stretch: 2, cutoff: 100\n  end\n  sleep 2\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :amen_break do\n  use_bpm 50\n  with_fx :slicer, phase: 0.25, wave: 0, mix: 1 do\n    sample :loop_amen, beat_stretch: 2, cutoff: 100\n  end\n  sleep 2\nend"
+    ]
+  },
+  {
+    "id": 7055499,
+    "context": "7055499",
+    "source": [
+      "Notice how the sound bounces up and down a little more. (You can hear the original sound without the FX by changing the `mix:` opt to `0`.) Now, try playing around with the `phase:` opt. This is the rate (in beats) of the slicing effect. A smaller value like `0.125` will slice faster and larger values like `0.5` will slice more slowly. Notice that successively halving or doubling the `phase:` opts val tends to always sound good. Finally, change the `wave:` opt to one of 0, 1, or 2 and hear how it changes the sound. These are the various wave shapes. 0 is a saw wave, (hard in, fade out) 1 is a square wave (hard in, hard out) and 2 is a triangle wave (fade in, fade out)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till hur ljudet studsar lite mer upp och ner. (Du kan höra originalljudet utan effekten genom att sätta tillvalet `mix:` till `0`.) Prova nu att ändra tillvalet `phase:`. Det anger skivningstakten i taktslag. Ett mindre värde som `0.125` skär snabbare och ett större som `0.5` långsammare. Att halvera eller dubblera värdet på `phase:` stegvis brukar alltid låta bra. Ändra till sist `wave:` till 0, 1 eller 2 och lyssna på hur ljudet ändras. Det är olika vågformer. 0 är en sågvåg (direkt in, tona ut), 1 en fyrkantsvåg (direkt in och ut) och 2 en triangelvåg (tona in och ut)."
+    ]
+  },
+  {
+    "id": 7055500,
+    "context": "7055500",
+    "source": [
+      "Finally, let's go back in time and revisit the early Bristol drum and bass scene with this month's example. Don't worry too much about what all this means, just type it in, hit Run, then start live coding it by changing opt numbers and see where you can take it. Please do share what you create! See you next time..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Låt oss till sist resa tillbaka i tiden till den tidiga drum and bass-scenen i Bristol med månadens exempel. Oroa dig inte för mycket för vad allt betyder. Skriv bara in det, tryck på Kör och börja sedan liveprogrammera genom att ändra tillvalens värden och se vart du kommer. Dela gärna med dig av det du skapar! Vi ses nästa gång …"
+    ]
+  },
+  {
+    "id": 7055501,
+    "context": "7055501",
+    "source": [
+      "use_bpm 100\nlive_loop :amen_break do\n  p = [0.125, 0.25, 0.5].choose\n  with_fx :slicer, phase: p, wave: 0, mix: rrand(0.7, 1) do\n    r = [1, 1, 1, -1].choose\n    sample :loop_amen, beat_stretch: 2, rate: r, amp: 2\n  end\n  sleep 2\nend\nlive_loop :bass_drum do\n  sample :bd_haus, cutoff: 70, amp: 1.5\n  sleep 0.5\nend\nlive_loop :landing do\n  bass_line = (knit :e1, 3, [:c1, :c2].choose, 1)\n  with_fx :slicer, phase: [0.25, 0.5].choose, invert_wave: 1, wave: 0 do\n    s = synth :square, note: bass_line.tick, sustain: 4, cutoff: 60\n    control s, cutoff_slide: 4, cutoff: 120\n  end\n  sleep 4\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_bpm 100\nlive_loop :amen_break do\n  p = [0.125, 0.25, 0.5].choose\n  with_fx :slicer, phase: p, wave: 0, mix: rrand(0.7, 1) do\n    r = [1, 1, 1, -1].choose\n    sample :loop_amen, beat_stretch: 2, rate: r, amp: 2\n  end\n  sleep 2\nend\nlive_loop :bass_drum do\n  sample :bd_haus, cutoff: 70, amp: 1.5\n  sleep 0.5\nend\nlive_loop :landing do\n  bass_line = (knit :e1, 3, [:c1, :c2].choose, 1)\n  with_fx :slicer, phase: [0.25, 0.5].choose, invert_wave: 1, wave: 0 do\n    s = synth :square, note: bass_line.tick, sustain: 4, cutoff: 60\n    control s, cutoff_slide: 4, cutoff: 120\n  end\n  sleep 4\nend"
+    ]
+  },
+  {
+    "id": 7055502,
+    "context": "7055502",
+    "source": [
+      "A.4 Synth Riffs"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.4 Syntiff"
+    ]
+  },
+  {
+    "id": 7055503,
+    "context": "7055503",
+    "source": [
+      "Synth Riffs"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Syntiff"
+    ]
   }
 ]
