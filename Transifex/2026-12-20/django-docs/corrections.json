@@ -91154,5 +91154,96 @@
       "other": "Stöd för tidszoner är aktiverat som standard i nya projekt som skapas med :djadmin:`startproject`. Om du vill använda den här funktionen i ett befintligt projekt kan du läsa :ref:`migration guide <time-zones-migration-guide>`. Om du stöter på problem finns det en användbar :ref:`FAQ <time-zones-faq>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7266081d24ff9145aeef088e4b04c32b",
+    "source": {
+      "other": "Django 1.4 ships with an updated default project layout and ``manage.py`` file for the :djadmin:`startproject` management command. These fix some issues with the previous ``manage.py`` handling of Python import paths that caused double imports, trouble moving from development to deployment, and other difficult-to-debug path issues."
+    },
+    "target": {
+      "other": "Django 1.4 levereras med en uppdaterad standardstruktur för projekt och en ny ``manage.py``-fil för hanteringskommandot :djadmin:`startproject`. De rättar problem med den tidigare hanteringen av Pythons importsökvägar i ``manage.py``, som orsakade dubbla importer, svårigheter vid övergång från utveckling till driftsättning och andra svårfelsökta sökvägsproblem."
+    },
+    "previous_target": {
+      "other": "Django 1.4 levereras med en uppdaterad standardprojektlayout och ``manage.py``-fil för hanteringskommandot :djadmin:`startproject`. Dessa åtgärdar vissa problem med den tidigare ``manage.py``-hanteringen av Python-importvägar som orsakade dubbelimport, problem med att flytta från utveckling till distribution och andra problem med sökvägar som är svåra att debugga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f9d489bc199c9ef7401704e782f8d8f",
+    "source": {
+      "other": "The previous ``manage.py`` called functions that are now deprecated, and thus projects upgrading to Django 1.4 should update their ``manage.py``. (The old-style ``manage.py`` will continue to work as before until Django 1.6. In 1.5 it will raise ``DeprecationWarning``)."
+    },
+    "target": {
+      "other": "Den tidigare ``manage.py`` anropade funktioner som nu fasats ut. Projekt som uppgraderar till Django 1.4 bör därför uppdatera sin ``manage.py``. Den äldre varianten fortsätter fungera som tidigare fram till Django 1.6. I 1.5 ger den en ``DeprecationWarning``."
+    },
+    "previous_target": {
+      "other": "Den tidigare ``manage.py`` anropade funktioner som nu är föråldrade, och därför bör projekt som uppgraderar till Django 1.4 uppdatera sin ``manage.py``. (Den gamla stilen ``manage.py`` kommer att fortsätta att fungera som tidigare fram till Django 1.6. I 1.5 kommer den att ge upphov till ``DeprecationWarning``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1d8cf9c2ba87e03740f9f4334fd01633",
+    "source": {
+      "other": "Anything imported as a top-level module can be placed adjacent to the new ``manage.py``. For instance, to decouple ``myapp`` from the project module and import it as just ``myapp``, place it outside the ``mysite/`` directory:"
+    },
+    "target": {
+      "other": "Allt som importeras som en toppnivåmodul kan placeras bredvid den nya ``manage.py``. För att till exempel skilja ``myapp`` från projektmodulen och importera den som enbart ``myapp`` placerar du den utanför katalogen ``mysite/``:"
+    },
+    "previous_target": {
+      "other": "Allt som importeras som en modul på högsta nivån kan placeras bredvid den nya ``manage.py``. Till exempel, för att frikoppla ``myapp`` från projektmodulen och importera den som bara ``myapp``, placera den utanför katalogen ``mysite/``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c409935c54c60cccb287ca8389bd331a",
+    "source": {
+      "other": "The :djadmin:`built-in development server<runserver>` now supports using an externally-defined WSGI callable, which makes it possible to run ``runserver`` with the same WSGI configuration that is used for deployment. The new :setting:`WSGI_APPLICATION` setting lets you configure which WSGI callable :djadmin:`runserver` uses."
+    },
+    "target": {
+      "other": "Servern :djadmin:`built-in development server<runserver>` stöder nu en externt definierad anropbar WSGI-funktion. Det gör att du kan köra ``runserver`` med samma WSGI-konfiguration som vid driftsättning. Den nya inställningen :setting:`WSGI_APPLICATION` anger vilken funktion :djadmin:`runserver` använder."
+    },
+    "previous_target": {
+      "other": "Servern :djadmin:`built-in development server<runserver>` stöder nu användning av en externt definierad WSGI-kallelse, vilket gör det möjligt att köra ``runserver`` med samma WSGI-konfiguration som används för distributionen. Med den nya inställningen :setting:`WSGI_APPLICATION` kan du konfigurera vilken WSGI-kallelse som :djadmin:`runserver` använder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:efe614a105fe46420295ce5aa609ff53",
+    "source": {
+      "other": "(The ``runfcgi`` management command also internally wraps the WSGI callable configured via :setting:`WSGI_APPLICATION`.)"
+    },
+    "target": {
+      "other": "(Hanteringskommandot ``runfcgi`` omsluter också internt den anropbara WSGI-funktion som konfigureras via :setting:`WSGI_APPLICATION`.)"
+    },
+    "previous_target": {
+      "other": "(Hanteringskommandot ``runfcgi`` omsluter också internt den WSGI-kallelse som konfigureras via :setting:`WSGI_APPLICATION`)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:92f48c172b052aa5d37d63d2e924d76f",
+    "source": {
+      "other": "``SELECT FOR UPDATE`` support"
+    },
+    "target": {
+      "other": "Stöd för ``SELECT FOR UPDATE``"
+    },
+    "previous_target": {
+      "other": "``VAL FÖR UPPDATERING`` stöd"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aef982f4349dc5d7df9c5f4ecbd1f563",
+    "source": {
+      "other": "Django 1.4 includes a :meth:`QuerySet.select_for_update() <django.db.models.query.QuerySet.select_for_update>` method, which generates a ``SELECT ... FOR UPDATE`` SQL query. This will lock rows until the end of the transaction, meaning other transactions cannot modify or delete rows matched by a ``FOR UPDATE`` query."
+    },
+    "target": {
+      "other": "Django 1.4 innehåller metoden :meth:`QuerySet.select_for_update() <django.db.models.query.QuerySet.select_for_update>`, som skapar en SQL-fråga med ``SELECT ... FOR UPDATE``. Den låser raderna till transaktionens slut, så att andra transaktioner inte kan ändra eller ta bort rader som matchar en ``FOR UPDATE``-fråga."
+    },
+    "previous_target": {
+      "other": "Django 1.4 innehåller en :meth:`QuerySet.select_for_update() <django.db.models.query.QuerySet.select_for_update>`-metod, som genererar en SQL-fråga ``SELECT ... FOR UPDATE``. Detta låser raderna till slutet av transaktionen, vilket innebär att andra transaktioner inte kan ändra eller ta bort rader som matchas av en ``FOR UPDATE``-fråga."
+    },
+    "readback_verified": true
   }
 ]
