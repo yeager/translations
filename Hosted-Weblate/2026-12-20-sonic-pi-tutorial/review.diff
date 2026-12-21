@@ -2985,3 +2985,145 @@
 +++ 7054972 (sv)
 @@ -0,0 +1 @@
 +Hur blir det med alla toner i en pentatonisk skala?
+--- 7054973
++++ 7054973 (sv)
+@@ -0,0 +1 @@
++play_pattern_timed scale(:c3, :major_pentatonic, num_octaves: 3), 0.125, release: 0.1
+--- 7054974
++++ 7054974 (sv)
+@@ -0,0 +1 @@
++Slumpmässiga toner
+--- 7054975
++++ 7054975 (sv)
+@@ -0,0 +1 @@
++Med ackord och skalor kan du begränsa slumpmässiga val till något som låter bra tillsammans. Prova det här exemplet som väljer slumpmässiga toner ur ackordet e-moll:
+--- 7054976
++++ 7054976 (sv)
+@@ -0,0 +1,5 @@
++use_synth :tb303
++loop do
++  play choose(chord(:E3, :minor)), release: 0.3, cutoff: rrand(60, 120)
++  sleep 0.25
++end
+--- 7054977
++++ 7054977 (sv)
+@@ -0,0 +1 @@
++Prova att byta ackordnamn och intervall för gränsfrekvensen.
+--- 7054978
++++ 7054978 (sv)
+@@ -0,0 +1 @@
++Upptäck ackord och skalor
+--- 7054979
++++ 7054979 (sv)
+@@ -0,0 +1 @@
++Klicka på Lang längst till vänster i handledningen och välj sedan chord eller scale i API-listan för att se vilka ackord och skalor Sonic Pi stöder. Rulla ner i informationspanelen tills du ser den långa listan med ackord eller skalor, beroende på vad du valt.
+--- 7054980
++++ 7054980 (sv)
+@@ -0,0 +1 @@
++Ha så kul och kom ihåg att varje misstag är en möjlighet.
+--- 7054981
++++ 7054981 (sv)
+@@ -0,0 +1 @@
++8.4 Ringar
+--- 7054982
++++ 7054982 (sv)
+@@ -0,0 +1 @@
++Ringar
+--- 7054983
++++ 7054983 (sv)
+@@ -0,0 +1 @@
++Ringar är en intressant variant av vanliga listor. Om du kan en del programmering kanske du har stött på ringbuffertar eller ringarrayer. Här säger vi bara ring, enkelt och kort.
+--- 7054984
++++ 7054984 (sv)
+@@ -0,0 +1 @@
++I förra avsnittet om listor såg vi hur vi kunde hämta element ur dem med hjälp av indexering:
+--- 7054985
++++ 7054985 (sv)
+@@ -0,0 +1 @@
++Men vad händer om du vill ha index `100`? Det finns uppenbarligen inget element på index 100 eftersom listan bara har tre element. Sonic Pi returnerar då `nil`, som betyder ingenting.
+--- 7054986
++++ 7054986 (sv)
+@@ -0,0 +1 @@
++Tänk dig däremot en räknare, som det aktuella taktslaget, som hela tiden ökar. Vi skapar vår räknare och vår lista:
+--- 7054987
++++ 7054987 (sv)
+@@ -0,0 +1,2 @@
++counter = 0
++notes = [52, 55, 59]
+--- 7054988
++++ 7054988 (sv)
+@@ -0,0 +1 @@
++Nu kan vi använda räknaren för att hämta en ton ur listan:
+--- 7054989
++++ 7054989 (sv)
+@@ -0,0 +1 @@
++puts notes[counter]
+--- 7054990
++++ 7054990 (sv)
+@@ -0,0 +1 @@
++Bra, vi fick `52`. Nu ökar vi räknaren och hämtar en ton till:
+--- 7054991
++++ 7054991 (sv)
+@@ -0,0 +1,2 @@
++counter = (inc counter)
++puts notes[counter]
+--- 7054992
++++ 7054992 (sv)
+@@ -0,0 +1 @@
++Utmärkt, nu får vi `55` och nästa gång får vi `59`. Men om vi gör det en gång till tar talen i listan slut och vi får `nil`. Tänk om vi i stället vill gå runt till början av listan igen? Det är just vad ringar är till för.
+--- 7054993
++++ 7054993 (sv)
+@@ -0,0 +1 @@
++Skapa ringar
+--- 7054994
++++ 7054994 (sv)
+@@ -0,0 +1 @@
++Vi kan skapa ringar på två sätt. Antingen använder vi funktionen `ring` med ringens element som parametrar:
+--- 7054995
++++ 7054995 (sv)
+@@ -0,0 +1 @@
++(ring 52, 55, 59)
+--- 7054996
++++ 7054996 (sv)
+@@ -0,0 +1 @@
++Eller så tar vi en vanlig lista och omvandlar den till en ring genom att skicka meddelandet `.ring` till den:
+--- 7054997
++++ 7054997 (sv)
+@@ -0,0 +1 @@
++[52, 55, 59].ring
+--- 7054998
++++ 7054998 (sv)
+@@ -0,0 +1 @@
++Indexera ringar
+--- 7054999
++++ 7054999 (sv)
+@@ -0,0 +1 @@
++När vi har en ring kan vi använda den precis som en vanlig lista, med den skillnaden att vi kan använda negativa index eller index som är större än ringens längd. De går runt så att de alltid pekar på ett av ringens element:
+--- 7055000
++++ 7055000 (sv)
+@@ -0,0 +1,5 @@
++(ring 52, 55, 59)[0] #=> 52
++(ring 52, 55, 59)[1] #=> 55
++(ring 52, 55, 59)[2] #=> 59
++(ring 52, 55, 59)[3] #=> 52
++(ring 52, 55, 59)[-1] #=> 59
+--- 7055001
++++ 7055001 (sv)
+@@ -0,0 +1 @@
++Använda ringar
+--- 7055002
++++ 7055002 (sv)
+@@ -0,0 +1 @@
++Anta att vi använder en variabel för att representera det aktuella taktslagets nummer. Vi kan använda den som index i vår ring för att hämta toner att spela, utklingningstider eller annat användbart som vi har lagrat i ringen, oavsett vilket taktslag vi är på.
+--- 7055003
++++ 7055003 (sv)
+@@ -0,0 +1 @@
++Skalor och ackord är ringar
+--- 7055004
++++ 7055004 (sv)
+@@ -0,0 +1 @@
++Bra att veta är att listorna som `scale` och `chord` returnerar också är ringar och att du kan komma åt dem med valfria index.
+--- 7055005
++++ 7055005 (sv)
+@@ -0,0 +1 @@
++Ringkonstruktorer

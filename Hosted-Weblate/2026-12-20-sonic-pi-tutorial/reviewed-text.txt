@@ -1080,3 +1080,46 @@ play_pattern_timed scale(:c3, :major), 0.125, release: 0.1
 Vi kan till och med be om fler oktaver:
 play_pattern_timed scale(:c3, :major, num_octaves: 3), 0.125, release: 0.1
 Hur blir det med alla toner i en pentatonisk skala?
+play_pattern_timed scale(:c3, :major_pentatonic, num_octaves: 3), 0.125, release: 0.1
+Slumpmässiga toner
+Med ackord och skalor kan du begränsa slumpmässiga val till något som låter bra tillsammans. Prova det här exemplet som väljer slumpmässiga toner ur ackordet e-moll:
+use_synth :tb303
+loop do
+  play choose(chord(:E3, :minor)), release: 0.3, cutoff: rrand(60, 120)
+  sleep 0.25
+end
+Prova att byta ackordnamn och intervall för gränsfrekvensen.
+Upptäck ackord och skalor
+Klicka på Lang längst till vänster i handledningen och välj sedan chord eller scale i API-listan för att se vilka ackord och skalor Sonic Pi stöder. Rulla ner i informationspanelen tills du ser den långa listan med ackord eller skalor, beroende på vad du valt.
+Ha så kul och kom ihåg att varje misstag är en möjlighet.
+8.4 Ringar
+Ringar
+Ringar är en intressant variant av vanliga listor. Om du kan en del programmering kanske du har stött på ringbuffertar eller ringarrayer. Här säger vi bara ring, enkelt och kort.
+I förra avsnittet om listor såg vi hur vi kunde hämta element ur dem med hjälp av indexering:
+Men vad händer om du vill ha index `100`? Det finns uppenbarligen inget element på index 100 eftersom listan bara har tre element. Sonic Pi returnerar då `nil`, som betyder ingenting.
+Tänk dig däremot en räknare, som det aktuella taktslaget, som hela tiden ökar. Vi skapar vår räknare och vår lista:
+counter = 0
+notes = [52, 55, 59]
+Nu kan vi använda räknaren för att hämta en ton ur listan:
+puts notes[counter]
+Bra, vi fick `52`. Nu ökar vi räknaren och hämtar en ton till:
+counter = (inc counter)
+puts notes[counter]
+Utmärkt, nu får vi `55` och nästa gång får vi `59`. Men om vi gör det en gång till tar talen i listan slut och vi får `nil`. Tänk om vi i stället vill gå runt till början av listan igen? Det är just vad ringar är till för.
+Skapa ringar
+Vi kan skapa ringar på två sätt. Antingen använder vi funktionen `ring` med ringens element som parametrar:
+(ring 52, 55, 59)
+Eller så tar vi en vanlig lista och omvandlar den till en ring genom att skicka meddelandet `.ring` till den:
+[52, 55, 59].ring
+Indexera ringar
+När vi har en ring kan vi använda den precis som en vanlig lista, med den skillnaden att vi kan använda negativa index eller index som är större än ringens längd. De går runt så att de alltid pekar på ett av ringens element:
+(ring 52, 55, 59)[0] #=> 52
+(ring 52, 55, 59)[1] #=> 55
+(ring 52, 55, 59)[2] #=> 59
+(ring 52, 55, 59)[3] #=> 52
+(ring 52, 55, 59)[-1] #=> 59
+Använda ringar
+Anta att vi använder en variabel för att representera det aktuella taktslagets nummer. Vi kan använda den som index i vår ring för att hämta toner att spela, utklingningstider eller annat användbart som vi har lagrat i ringen, oavsett vilket taktslag vi är på.
+Skalor och ackord är ringar
+Bra att veta är att listorna som `scale` och `chord` returnerar också är ringar och att du kan komma åt dem med valfria index.
+Ringkonstruktorer

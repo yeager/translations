@@ -8253,5 +8253,434 @@
     "new": [
       "Hur blir det med alla toner i en pentatonisk skala?"
     ]
+  },
+  {
+    "id": 7054973,
+    "context": "7054973",
+    "source": [
+      "play_pattern_timed scale(:c3, :major_pentatonic, num_octaves: 3), 0.125, release: 0.1"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play_pattern_timed scale(:c3, :major_pentatonic, num_octaves: 3), 0.125, release: 0.1"
+    ]
+  },
+  {
+    "id": 7054974,
+    "context": "7054974",
+    "source": [
+      "Random notes"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slumpmässiga toner"
+    ]
+  },
+  {
+    "id": 7054975,
+    "context": "7054975",
+    "source": [
+      "Chords and scales are great ways of constraining a random choice to something meaningful. Have a play with this example which picks random notes from the chord E3 minor:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Med ackord och skalor kan du begränsa slumpmässiga val till något som låter bra tillsammans. Prova det här exemplet som väljer slumpmässiga toner ur ackordet e-moll:"
+    ]
+  },
+  {
+    "id": 7054976,
+    "context": "7054976",
+    "source": [
+      "use_synth :tb303\nloop do\n  play choose(chord(:E3, :minor)), release: 0.3, cutoff: rrand(60, 120)\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nloop do\n  play choose(chord(:E3, :minor)), release: 0.3, cutoff: rrand(60, 120)\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 7054977,
+    "context": "7054977",
+    "source": [
+      "Try switching in different chord names and cutoff ranges."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova att byta ackordnamn och intervall för gränsfrekvensen."
+    ]
+  },
+  {
+    "id": 7054978,
+    "context": "7054978",
+    "source": [
+      "Discovering Chords and Scales"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Upptäck ackord och skalor"
+    ]
+  },
+  {
+    "id": 7054979,
+    "context": "7054979",
+    "source": [
+      "To find out which scales and chords are supported by Sonic Pi simply click the Lang button on the far left of this tutorial and then choose either chord or scale in the API list. In the information in the main panel, scroll down until you see a long list of chords or scales (depending on which you're looking at)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Klicka på Lang längst till vänster i handledningen och välj sedan chord eller scale i API-listan för att se vilka ackord och skalor Sonic Pi stöder. Rulla ner i informationspanelen tills du ser den långa listan med ackord eller skalor, beroende på vad du valt."
+    ]
+  },
+  {
+    "id": 7054980,
+    "context": "7054980",
+    "source": [
+      "Have fun and remember: there are no mistakes, only opportunities."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ha så kul och kom ihåg att varje misstag är en möjlighet."
+    ]
+  },
+  {
+    "id": 7054981,
+    "context": "7054981",
+    "source": [
+      "8.4 Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "8.4 Ringar"
+    ]
+  },
+  {
+    "id": 7054982,
+    "context": "7054982",
+    "source": [
+      "Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ringar"
+    ]
+  },
+  {
+    "id": 7054983,
+    "context": "7054983",
+    "source": [
+      "An interesting spin on standard lists are rings. If you know some programming, you might have come across ring buffers or ring arrays. Here, we'll just go for ring - it's short and simple."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ringar är en intressant variant av vanliga listor. Om du kan en del programmering kanske du har stött på ringbuffertar eller ringarrayer. Här säger vi bara ring, enkelt och kort."
+    ]
+  },
+  {
+    "id": 7054984,
+    "context": "7054984",
+    "source": [
+      "In the previous section on lists we saw how we could fetch elements out of them by using the indexing mechanism:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I förra avsnittet om listor såg vi hur vi kunde hämta element ur dem med hjälp av indexering:"
+    ]
+  },
+  {
+    "id": 7054985,
+    "context": "7054985",
+    "source": [
+      "Now, what happens if you want index `100`? Well, there's clearly no element at index 100 as the list has only three elements in it. So Sonic Pi will return you `nil` which means nothing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Men vad händer om du vill ha index `100`? Det finns uppenbarligen inget element på index 100 eftersom listan bara har tre element. Sonic Pi returnerar då `nil`, som betyder ingenting."
+    ]
+  },
+  {
+    "id": 7054986,
+    "context": "7054986",
+    "source": [
+      "However, consider you have a counter such as the current beat which continually increases. Let's create our counter and our list:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk dig däremot en räknare, som det aktuella taktslaget, som hela tiden ökar. Vi skapar vår räknare och vår lista:"
+    ]
+  },
+  {
+    "id": 7054987,
+    "context": "7054987",
+    "source": [
+      "counter = 0\nnotes = [52, 55, 59]"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "counter = 0\nnotes = [52, 55, 59]"
+    ]
+  },
+  {
+    "id": 7054988,
+    "context": "7054988",
+    "source": [
+      "We can now use our counter to access a note in our list:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu kan vi använda räknaren för att hämta en ton ur listan:"
+    ]
+  },
+  {
+    "id": 7054989,
+    "context": "7054989",
+    "source": [
+      "puts notes[counter]"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "puts notes[counter]"
+    ]
+  },
+  {
+    "id": 7054990,
+    "context": "7054990",
+    "source": [
+      "Great, we got `52`. Now, let's increment our counter and get another note:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Bra, vi fick `52`. Nu ökar vi räknaren och hämtar en ton till:"
+    ]
+  },
+  {
+    "id": 7054991,
+    "context": "7054991",
+    "source": [
+      "counter = (inc counter)\nputs notes[counter]"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "counter = (inc counter)\nputs notes[counter]"
+    ]
+  },
+  {
+    "id": 7054992,
+    "context": "7054992",
+    "source": [
+      "Super, we now get `55` and if we do it again we get `59`. However, if we do it again, we'll run out of numbers in our list and get `nil`. What if we wanted to just loop back round and start at the beginning of the list again? This is what rings are for."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Utmärkt, nu får vi `55` och nästa gång får vi `59`. Men om vi gör det en gång till tar talen i listan slut och vi får `nil`. Tänk om vi i stället vill gå runt till början av listan igen? Det är just vad ringar är till för."
+    ]
+  },
+  {
+    "id": 7054993,
+    "context": "7054993",
+    "source": [
+      "Creating Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skapa ringar"
+    ]
+  },
+  {
+    "id": 7054994,
+    "context": "7054994",
+    "source": [
+      "We can create rings one of two ways. Either we use the `ring` function with the elements of the ring as parameters:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan skapa ringar på två sätt. Antingen använder vi funktionen `ring` med ringens element som parametrar:"
+    ]
+  },
+  {
+    "id": 7054995,
+    "context": "7054995",
+    "source": [
+      "(ring 52, 55, 59)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "(ring 52, 55, 59)"
+    ]
+  },
+  {
+    "id": 7054996,
+    "context": "7054996",
+    "source": [
+      "Or we can take a normal list and convert it to a ring by sending it the `.ring` message:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Eller så tar vi en vanlig lista och omvandlar den till en ring genom att skicka meddelandet `.ring` till den:"
+    ]
+  },
+  {
+    "id": 7054997,
+    "context": "7054997",
+    "source": [
+      "[52, 55, 59].ring"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "[52, 55, 59].ring"
+    ]
+  },
+  {
+    "id": 7054998,
+    "context": "7054998",
+    "source": [
+      "Indexing Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Indexera ringar"
+    ]
+  },
+  {
+    "id": 7054999,
+    "context": "7054999",
+    "source": [
+      "Once we have a ring, you can use it in exactly the same way you would use a normal list with the exception that you can use indexes that are negative or larger than the size of the ring and they'll wrap round to always point at one of the ring's elements:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När vi har en ring kan vi använda den precis som en vanlig lista, med den skillnaden att vi kan använda negativa index eller index som är större än ringens längd. De går runt så att de alltid pekar på ett av ringens element:"
+    ]
+  },
+  {
+    "id": 7055000,
+    "context": "7055000",
+    "source": [
+      "(ring 52, 55, 59)[0] #=> 52\n(ring 52, 55, 59)[1] #=> 55\n(ring 52, 55, 59)[2] #=> 59\n(ring 52, 55, 59)[3] #=> 52\n(ring 52, 55, 59)[-1] #=> 59"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "(ring 52, 55, 59)[0] #=> 52\n(ring 52, 55, 59)[1] #=> 55\n(ring 52, 55, 59)[2] #=> 59\n(ring 52, 55, 59)[3] #=> 52\n(ring 52, 55, 59)[-1] #=> 59"
+    ]
+  },
+  {
+    "id": 7055001,
+    "context": "7055001",
+    "source": [
+      "Using Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Använda ringar"
+    ]
+  },
+  {
+    "id": 7055002,
+    "context": "7055002",
+    "source": [
+      "Let's say we're using a variable to represent the current beat number. We can use this as an index into our ring to fetch notes to play, or release times or anything useful we've stored in our ring regardless of the beat number we're currently on."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Anta att vi använder en variabel för att representera det aktuella taktslagets nummer. Vi kan använda den som index i vår ring för att hämta toner att spela, utklingningstider eller annat användbart som vi har lagrat i ringen, oavsett vilket taktslag vi är på."
+    ]
+  },
+  {
+    "id": 7055003,
+    "context": "7055003",
+    "source": [
+      "Scales and Chords are Rings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skalor och ackord är ringar"
+    ]
+  },
+  {
+    "id": 7055004,
+    "context": "7055004",
+    "source": [
+      "A useful thing to know is that the lists returned by `scale` and `chord` are also rings and allow you to access them with arbitrary indexes."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Bra att veta är att listorna som `scale` och `chord` returnerar också är ringar och att du kan komma åt dem med valfria index."
+    ]
+  },
+  {
+    "id": 7055005,
+    "context": "7055005",
+    "source": [
+      "Ring Constructors"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ringkonstruktorer"
+    ]
   }
 ]
