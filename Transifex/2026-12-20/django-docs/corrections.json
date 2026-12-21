@@ -51816,5 +51816,70 @@
       "other": "För att åsidosätta formulärmallar måste du använda renderingen :class:`TemplatesSetting`. Då fungerar åsidosättande av formulärmallar :doc:`på samma sätt som </howto/overriding-templates>` åsidosättande av alla andra mallar i ditt projekt."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:108b8daad9af3f3cc96da1c608a68795",
+    "source": {
+      "other": "Form validation happens when the data is cleaned. If you want to customize this process, there are various places to make changes, each one serving a different purpose. Three types of cleaning methods are run during form processing. These are normally executed when you call the ``is_valid()`` method on a form. There are other things that can also trigger cleaning and validation (accessing the ``errors`` attribute or calling ``full_clean()`` directly), but normally they won't be needed."
+    },
+    "target": {
+      "other": "Formulärvalideringen sker när data rensas. Processen kan anpassas på flera ställen för olika ändamål. Tre typer av rensningsmetoder körs när formuläret behandlas. De körs normalt när du anropar ``is_valid()`` på ett formulär. Även åtkomst till attributet ``errors`` eller ett direkt anrop till ``full_clean()`` kan utlösa rensning och validering, men det behövs normalt inte."
+    },
+    "previous_target": {
+      "other": "Formulärvalidering sker när data rensas. Om du vill anpassa den här processen finns det olika platser där du kan göra ändringar, var och en med olika syften. Tre typer av rengöringsmetoder körs under formulärbehandlingen. Dessa körs normalt när du anropar metoden ``is_valid()`` på ett formulär. Det finns andra saker som också kan utlösa rengöring och validering (åtkomst till attributet ``errors`` eller direkt anrop av ``full_clean()``)), men normalt sett behövs de inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4215166b37815a261246d15c5ff4c764",
+    "source": {
+      "other": "In general, any cleaning method can raise ``ValidationError`` if there is a problem with the data it is processing, passing the relevant information to the ``ValidationError`` constructor. :ref:`See below <raising-validation-error>` for the best practice in raising ``ValidationError``. If no ``ValidationError`` is raised, the method should return the cleaned (normalized) data as a Python object."
+    },
+    "target": {
+      "other": "Varje rensningsmetod kan utlösa ``ValidationError`` om det är problem med de data den behandlar. Skicka då relevant information till konstruktorn för ``ValidationError``. Se :ref:`nedan <raising-validation-error>` för rekommenderat sätt att utlösa ``ValidationError``. Om inget ``ValidationError`` utlöses bör metoden returnera de rensade (normaliserade) uppgifterna som ett Python-objekt."
+    },
+    "previous_target": {
+      "other": "I allmänhet kan varje rengöringsmetod höja ``ValidationError`` om det finns ett problem med de data den bearbetar, och skicka relevant information till ``ValidationError``-konstruktören. :ref:`Se nedan <raising-validation-error>` för bästa praxis för att höja ``ValidationError``. Om inget ``ValidationError`` uppstår bör metoden returnera de rensade (normaliserade) data som ett Python-objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:352d61d4f5930115335d5d4106a68d52",
+    "source": {
+      "other": "The ``to_python()`` method on a ``Field`` is the first step in every validation. It coerces the value to a correct datatype and raises ``ValidationError`` if that is not possible. This method accepts the raw value from the widget and returns the converted value. For example, a ``FloatField`` will turn the data into a Python ``float`` or raise a ``ValidationError``."
+    },
+    "target": {
+      "other": "Metoden ``to_python()`` i en ``Field`` är det första steget i varje validering. Den konverterar värdet till rätt datatyp och utlöser ``ValidationError`` om det inte går. Metoden tar emot råvärdet från widgeten och returnerar det konverterade värdet. En ``FloatField`` konverterar till exempel data till ett Python-``float`` eller utlöser ``ValidationError``."
+    },
+    "previous_target": {
+      "other": "Metoden ``to_python()`` på en ``Field`` är det första steget i varje validering. Den tvingar värdet till en korrekt datatyp och ger upphov till ``ValidationError`` om det inte är möjligt. Den här metoden tar emot det råa värdet från widgeten och returnerar det konverterade värdet. Till exempel: kommer en ``FloatField`` att omvandla data till en Python ``float`` eller ge upphov till ett ``ValidationError``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:39a76ae2ecc2a2c7f64f5ace0c719026",
+    "source": {
+      "other": "The ``validate()`` method on a ``Field`` handles field-specific validation that is not suitable for a validator. It takes a value that has been coerced to a correct datatype and raises ``ValidationError`` on any error. This method does not return anything and shouldn't alter the value. You should override it to handle validation logic that you can't or don't want to put in a validator."
+    },
+    "target": {
+      "other": "Metoden ``validate()`` i en ``Field`` hanterar fältspecifik validering som inte lämpar sig för en validerare. Den tar emot ett värde som konverterats till rätt datatyp och utlöser ``ValidationError`` vid fel. Metoden returnerar inget och bör inte ändra värdet. Åsidosätt den för valideringslogik som du inte kan eller vill placera i en validerare."
+    },
+    "previous_target": {
+      "other": "Metoden ``validate()`` för en ``Field`` hanterar fältspecifik validering som inte lämpar sig för en validerare. Den tar ett värde som har tvingats till en korrekt datatyp och ger upphov till ``ValidationError`` vid eventuella fel. Den här metoden returnerar ingenting och bör inte ändra värdet. Du bör åsidosätta den för att hantera valideringslogik som du inte kan eller vill lägga in i en validator."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da376d6215a51d620b13a51fd16ef132",
+    "source": {
+      "other": "The ``clean_<fieldname>()`` method is called on a form subclass -- where ``<fieldname>`` is replaced with the name of the form field attribute. This method does any cleaning that is specific to that particular attribute, unrelated to the type of field that it is. This method is not passed any parameters. You will need to look up the value of the field in ``self.cleaned_data`` and remember that it will be a Python object at this point, not the original string submitted in the form (it will be in ``cleaned_data`` because the general field ``clean()`` method, above, has already cleaned the data once)."
+    },
+    "target": {
+      "other": "Metoden ``clean_<fieldname>()`` anropas på en underklass till formuläret, där ``<fieldname>`` ersätts med namnet på formulärfältets attribut. Metoden utför den rensning som är specifik för attributet, oavsett fälttyp. Den tar inga parametrar. Hämta fältets värde från ``self.cleaned_data``. Det är nu ett Python-objekt, eftersom den allmänna fältmetoden ``clean()`` redan har rensat data en gång."
+    },
+    "previous_target": {
+      "other": "Metoden ``clean_<fieldname>()`` anropas på en formulärunderklass -- där ``<fieldname>`` ersätts med namnet på formulärfältets attribut. Denna metod utför all rengöring som är specifik för det specifika attributet, oberoende av vilken typ av fält det är. Den här metoden får inga parametrar. Du måste leta upp värdet på fältet i ``self.cleaned_data`` och komma ihåg att det kommer att vara ett Python-objekt vid denna tidpunkt, inte den ursprungliga strängen som skickades in i formuläret (det kommer att vara i ``cleaned_data`` eftersom den allmänna fältmetoden ``clean()`` ovan redan har rensat data en gång)."
+    },
+    "readback_verified": true
   }
 ]
