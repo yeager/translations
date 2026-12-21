@@ -7122,5 +7122,122 @@
       "other": "Anledningen till att ``is_safe`` är nödvändig är att det finns gott om normala strängoperationer som kommer att göra ett ``SafeData``-objekt tillbaka till ett normalt ``str``-objekt och i stället för att försöka fånga dem alla, vilket skulle vara mycket svårt, reparerar Django skadan efter att filtret har slutförts."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f6a880f17341ec37f5d7690ac49b4063",
+    "source": {
+      "other": "When this filter is used in a template where auto-escaping is enabled, Django will escape the output whenever the input is not already marked as \"safe\"."
+    },
+    "target": {
+      "other": "När filtret används i en mall med automatisk escapning aktiverad escaper Django utdata om indata inte redan har markerats som ”säkra”."
+    },
+    "previous_target": {
+      "other": "När detta filter används i en mall där automatisk escaping är aktiverad, kommer Django att escapa utdata när indata inte redan är markerad som \"säker\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bd925104bad145c04e053850171785d7",
+    "source": {
+      "other": "Be careful when deciding if your filter really does leave safe strings as safe. If you're *removing* characters, you might inadvertently leave unbalanced HTML tags or entities in the result. For example, removing a ``>`` from the input might turn ``<a>`` into ``<a``, which would need to be escaped on output to avoid causing problems. Similarly, removing a semicolon (``;``) can turn ``&amp;`` into ``&amp``, which is no longer a valid entity and thus needs further escaping. Most cases won't be nearly this tricky, but keep an eye out for any problems like that when reviewing your code."
+    },
+    "target": {
+      "other": "Var försiktig när du avgör om filtret verkligen bevarar säkra strängars säkerhet. Om du *tar bort* tecken kan resultatet få obalanserade HTML-taggar eller entiteter. Om du till exempel tar bort ett ``>`` från indata kan ``<a>`` bli ``<a``, som måste escapas vid utmatning för att undvika problem. På samma sätt kan ett borttaget semikolon (``;``) göra att ``&amp;`` blir ``&amp``. Det är inte längre en giltig entitet och behöver därför escapas ytterligare. De flesta fall är enklare, men håll utkik efter sådana problem när du granskar koden."
+    },
+    "previous_target": {
+      "other": "Var försiktig när du avgör om ditt filter verkligen lämnar säkra strängar som säkra. Om du *tar bort* tecken kan du oavsiktligt lämna obalanserade HTML-taggar eller enheter i resultatet. Om du till exempel tar bort en ``>`` från indata kan ``<a>`` bli ``<a``, som måste escapas i utdata för att inte orsaka problem. På samma sätt kan borttagning av ett semikolon (``;``) förvandla ``&amp;`` till ``&amp;amp``, som inte längre är en giltig enhet och därför behöver ytterligare escaping. De flesta fall kommer inte att vara så här knepiga, men håll utkik efter sådana problem när du granskar din kod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a29b3bcca74ada724b2eb06852c0730c",
+    "source": {
+      "other": "Marking a filter ``is_safe`` will coerce the filter's return value to a string. If your filter should return a boolean or other non-string value, marking it ``is_safe`` will probably have unintended consequences (such as converting a boolean False to the string 'False')."
+    },
+    "target": {
+      "other": "Om du markerar ett filter med ``is_safe`` omvandlas filtrets returvärde till en sträng. Om filtret ska returnera ett booleskt värde eller något annat än en sträng kan markeringen få oavsiktliga följder, till exempel att det booleska värdet False blir strängen ”False”."
+    },
+    "previous_target": {
+      "other": "Om du markerar ett filter med ``is_safe`` kommer filtrets returvärde att omvandlas till en sträng. Om ditt filter ska returnera ett booleskt värde eller ett annat icke-strängvärde, kommer markeringen ``is_safe`` troligen att få oönskade konsekvenser (till exempel att det booleska värdet False omvandlas till strängen ’False’)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2501ca5446182e8a2c89139ee454441e",
+    "source": {
+      "other": "Alternatively, your filter code can manually take care of any necessary escaping. This is necessary when you're introducing new HTML markup into the result. You want to mark the output as safe from further escaping so that your HTML markup isn't escaped further, so you'll need to handle the input yourself."
+    },
+    "target": {
+      "other": "Alternativt kan filterkoden själv sköta den escapning som behövs. Det krävs när du lägger till ny HTML-kod i resultatet. För att HTML-koden inte ska escapas ytterligare behöver du markera utdata som säkra och själv hantera indata."
+    },
+    "previous_target": {
+      "other": "Alternativt kan din filterkod manuellt ta hand om all nödvändig escaping. Detta är nödvändigt när du introducerar ny HTML-markup i resultatet. Du vill markera utdata som säker från ytterligare escaping så att din HTML-markering inte escapas ytterligare, så du måste hantera inmatningen själv."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fda2edf7ae693e777bb5c61a01a086dc",
+    "source": {
+      "other": "Be careful, though. You need to do more than just mark the output as safe. You need to ensure it really *is* safe, and what you do depends on whether auto-escaping is in effect. The idea is to write filters that can operate in templates where auto-escaping is either on or off in order to make things easier for your template authors."
+    },
+    "target": {
+      "other": "Var ändå försiktig. Du måste säkerställa att utdata verkligen *är* säkra. Hur du gör det beror på om automatisk escapning är aktiverad. Skriv filter som fungerar i mallar både med och utan automatisk escapning, så blir det enklare för dem som skriver mallarna."
+    },
+    "previous_target": {
+      "other": "Var dock försiktig. Du behöver göra mer än att bara markera utdata som säker. Du måste se till att det verkligen *är* säkert, och vad du gör beror på om auto-escaping är i kraft. Tanken är att skriva filter som kan fungera i mallar där auto-escaping är antingen på eller av för att göra saker enklare för dina mallförfattare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0b3ed66e84b560652310ac514931f3b6",
+    "source": {
+      "other": "The ``needs_autoescape`` flag and the ``autoescape`` keyword argument mean that our function will know whether automatic escaping is in effect when the filter is called. We use ``autoescape`` to decide whether the input data needs to be passed through ``django.utils.html.conditional_escape`` or not. (In the latter case, we use the identity function as the \"escape\" function.) The ``conditional_escape()`` function is like ``escape()`` except it only escapes input that is **not** a ``SafeData`` instance. If a ``SafeData`` instance is passed to ``conditional_escape()``, the data is returned unchanged."
+    },
+    "target": {
+      "other": "Flaggan ``needs_autoescape`` och nyckelordsargumentet ``autoescape`` gör att funktionen vet om automatisk escapning är aktiverad när filtret anropas. Vi använder ``autoescape`` för att avgöra om indata ska skickas genom ``django.utils.html.conditional_escape``. Annars använder vi identitetsfunktionen som escapningsfunktion. Funktionen ``conditional_escape()`` fungerar som ``escape()``, men escaper bara indata som **inte** är en instans av ``SafeData``. En instans av ``SafeData`` som skickas till ``conditional_escape()`` returneras oförändrad."
+    },
+    "previous_target": {
+      "other": "Flaggan ``needs_autoescape`` och nyckelordsargumentet ``autoescape`` innebär att vår funktion kommer att veta om automatisk escaping är i kraft när filtret anropas. Vi använder ``autoescape`` för att avgöra om indata behöver skickas genom ``django.utils.html.conditional_escape`` eller inte. (I det senare fallet använder vi identitetsfunktionen som \"escape\"-funktion.) Funktionen ``conditional_escape()`` är som ``escape()`` förutom att den bara escaper indata som **inte** är en ``SafeData``-instans. Om en ``SafeData``-instans skickas till ``conditional_escape()`` returneras data oförändrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7bf88668e223aa520bbf249cf768abd0",
+    "source": {
+      "other": "Finally, in the above example, we remember to mark the result as safe so that our HTML is inserted directly into the template without further escaping."
+    },
+    "target": {
+      "other": "Slutligen markerar vi i exemplet ovan resultatet som säkert, så att HTML-koden infogas direkt i mallen utan ytterligare escapning."
+    },
+    "previous_target": {
+      "other": "Slutligen, i exemplet ovan, kommer vi ihåg att markera resultatet som säkert så att vår HTML infogas direkt i mallen utan ytterligare escaping."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:41cef6e23f7daa71ec5eda96a76cbfa4",
+    "source": {
+      "other": "There's no need to worry about the ``is_safe`` flag in this case (although including it wouldn't hurt anything). Whenever you manually handle the auto-escaping issues and return a safe string, the ``is_safe`` flag won't change anything either way."
+    },
+    "target": {
+      "other": "I det här fallet behöver du inte bekymra dig om flaggan ``is_safe``, även om den kan vara kvar. När du själv hanterar automatisk escapning och returnerar en säker sträng gör flaggan ingen skillnad."
+    },
+    "previous_target": {
+      "other": "Det finns ingen anledning att oroa sig för flaggan ``is_safe`` i det här fallet (även om det inte skulle skada något att inkludera den). När du manuellt hanterar auto-escaping-problemen och returnerar en säker sträng, kommer ``is_safe``-flaggan inte att ändra någonting på något sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5aee325dbe18f7968f33b3a34a86bdb5",
+    "source": {
+      "other": "For example, if you wanted to write a custom filter called ``urlize_and_linebreaks`` that combined the :tfilter:`urlize` and :tfilter:`linebreaksbr` filters, the filter would look like::"
+    },
+    "target": {
+      "other": "Om du till exempel vill skriva ett anpassat filter som heter ``urlize_and_linebreaks`` och kombinerar filtren :tfilter:`urlize` och :tfilter:`linebreaksbr`, skulle det se ut så här::"
+    },
+    "previous_target": {
+      "other": "Om du till exempel vill skriva ett anpassat filter som heter ``urlize_and_linebreaks`` och som kombinerar filtren :tfilter:`urlize`` och :tfilter:`linebreaksbr``, skulle filtret se ut på följande sätt::"
+    },
+    "readback_verified": true
   }
 ]
