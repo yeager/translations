@@ -850,3 +850,7 @@ Wallabag: webbkomponenter, Wallabagger och ordlista granskade lokalt och verifie
 ## font-manager
 
 Font Manager 0.9.6, 5 november 2026. Program och hjälp redan fullständigt översatta. Två ordlistetermer verifierade som förslag eftersom direktändring gav 403. Teknisk bildreferens lämnad orörd.
+
+## gaphor
+
+Gaphor 3.4.0, 26 november 2026. Huvudfilens 625 ändringar och ordlistans 28 termer är lokalt granskade. Weblate nekade uppladdning och förslag med HTTP 403 på grund av separat bidragsavtal. Svenska saknas på tre webbkomponenter.
