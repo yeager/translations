@@ -37165,5 +37165,135 @@
       "other": "Du kan åsidosätta standard ``django.contrib.admin.site`` genom att ställa in attributet :attr:`~.SimpleAdminConfig.default_site`` i en anpassad ``AppConfig`` till den prickade importsökvägen för antingen en ``AdminSite``-underklass eller en anropbar som returnerar en webbplatsinstans."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de069181d0a9172cd4e0ded64997704b",
+    "source": {
+      "other": "Multiple admin sites in the same URLconf"
+    },
+    "target": {
+      "other": "Flera administrationswebbplatser i samma URLconf"
+    },
+    "previous_target": {
+      "other": "Flera administratörswebbplatser i samma URLconf"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1612717cded8d7dbfd3b2e3fd65df11",
+    "source": {
+      "other": "You can create multiple instances of the admin site on the same Django-powered website. Create multiple instances of ``AdminSite`` and place each one at a different URL."
+    },
+    "target": {
+      "other": "Du kan skapa flera instanser av administrationswebbplatsen på samma Django-webbplats. Skapa flera instanser av ``AdminSite`` och placera var och en på en egen URL."
+    },
+    "previous_target": {
+      "other": "Du kan skapa flera instanser av adminwebbplatsen på samma Django-drivna webbplats. Skapa flera instanser av ``AdminSite`` och placera var och en på en annan URL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:37c507182da5baaeb2e5a564ab1b8d52",
+    "source": {
+      "other": "In this example, the URLs ``/basic-admin/`` and ``/advanced-admin/`` feature separate versions of the admin site -- using the ``AdminSite`` instances ``myproject.admin.basic_site`` and ``myproject.admin.advanced_site``, respectively::"
+    },
+    "target": {
+      "other": "I det här exemplet visar URL:erna ``/basic-admin/`` och ``/advanced-admin/`` olika versioner av administrationswebbplatsen med instanserna ``myproject.admin.basic_site`` respektive ``myproject.admin.advanced_site`` av ``AdminSite``::"
+    },
+    "previous_target": {
+      "other": "I det här exemplet innehåller webbadresserna ``/basic-admin/`` och ``/advanced-admin/`` separata versioner av administratörswebbplatsen - med ``AdminSite``-instanserna ``myproject.admin.basic_site`` respektive ``myproject.admin.advanced_site``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c17249d00cbcf9a0f4d4730befd1e8c",
+    "source": {
+      "other": "``AdminSite`` instances take a single argument to their constructor, their name, which can be anything you like. This argument becomes the prefix to the URL names for the purposes of :ref:`reversing them<admin-reverse-urls>`. This is only necessary if you are using more than one ``AdminSite``."
+    },
+    "target": {
+      "other": "Konstruktorn för ``AdminSite`` tar ett enda argument, instansens namn, som kan vara valfritt. Namnet blir prefix för URL-namnen när du :ref:`slår upp dem<admin-reverse-urls>`. Detta behövs bara om du använder fler än en ``AdminSite``."
+    },
+    "previous_target": {
+      "other": "``AdminSite`` instanser tar ett enda argument till sin konstruktör, deras namn, som kan vara vad du vill. Detta argument blir prefixet till URL-namnen i syfte att :ref:`reversera dem<admin-reverse-urls>`. Detta är endast nödvändigt om du använder mer än en ``AdminSite``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:588226a0f42c72e65dfee671ac1a9979",
+    "source": {
+      "other": "Adding views to admin sites"
+    },
+    "target": {
+      "other": "Lägga till vyer på administrationswebbplatser"
+    },
+    "previous_target": {
+      "other": "Lägga till vyer på administratörssidor"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb839bfa0a0dee5ff38e43e854c5282d",
+    "source": {
+      "other": "Just like :class:`ModelAdmin`, :class:`AdminSite` provides a :meth:`~django.contrib.admin.ModelAdmin.get_urls` method that can be overridden to define additional views for the site. To add a new view to your admin site, extend the base :meth:`~django.contrib.admin.ModelAdmin.get_urls` method to include a pattern for your new view."
+    },
+    "target": {
+      "other": "Precis som :class:`ModelAdmin` har :class:`AdminSite` en metod :meth:`~django.contrib.admin.ModelAdmin.get_urls` som kan åsidosättas för att definiera fler vyer. Lägg till den nya vyn genom att utöka basmetoden :meth:`~django.contrib.admin.ModelAdmin.get_urls` med ett URL-mönster för vyn."
+    },
+    "previous_target": {
+      "other": "Precis som :class:`ModelAdmin` tillhandahåller :class:`AdminSite` en metod :meth:`~django.contrib.admin.ModelAdmin.get_urls` som kan åsidosättas för att definiera ytterligare vyer för webbplatsen. För att lägga till en ny vy på din adminwebbplats utökar du basmetoden :meth:`~django.contrib.admin.ModelAdmin.get_urls` så att den innehåller ett mönster för den nya vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a27a3cff668810f1f507b22451fc3a30",
+    "source": {
+      "other": "Any view you render that uses the admin templates, or extends the base admin template, should set ``request.current_app`` before rendering the template. It should be set to either ``self.name`` if your view is on an ``AdminSite`` or ``self.admin_site.name`` if your view is on a ``ModelAdmin``."
+    },
+    "target": {
+      "other": "När du renderar en vy som använder administrationsmallarna eller ärver från administrationens basmall bör du sätta ``request.current_app`` före renderingen. Värdet ska vara ``self.name`` om vyn finns på en ``AdminSite`` eller ``self.admin_site.name`` om den finns på en ``ModelAdmin``."
+    },
+    "previous_target": {
+      "other": "Alla vyer du renderar som använder admin-mallarna, eller utökar bas-admin-mallen, bör ställa in ``request.current_app`` innan du renderar mallen. Den bör sättas till antingen ``self.name`` om din vy är på en ``AdminSite`` eller ``self.admin_site.name`` om din vy är på en ``ModelAdmin``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d130aa96bec09e376b915c199c4d885f",
+    "source": {
+      "other": "(This assumes you've added the admin at ``admin/`` and requires that you put the URLs starting with ``^admin/`` before the line that includes the admin app itself)."
+    },
+    "target": {
+      "other": "(Detta förutsätter att du har lagt till administrationen på ``admin/`` och att URL:erna som börjar med ``^admin/`` står före raden som inkluderar själva administrationsappen.)"
+    },
+    "previous_target": {
+      "other": "(Detta förutsätter att du har lagt till administratören på ``admin/`` och kräver att du lägger till de webbadresser som börjar med ``^admin/`` före raden som innehåller själva admin-appen)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c99c413ee21083b690f474be70690ea3",
+    "source": {
+      "other": "``LogEntry`` attributes"
+    },
+    "target": {
+      "other": "Attribut för ``LogEntry``"
+    },
+    "previous_target": {
+      "other": "``LogEntry`` attribut"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7f0a25646d0b02750de84028438b8bdd",
+    "source": {
+      "other": "The user (an :setting:`AUTH_USER_MODEL` instance) who performed the action."
+    },
+    "target": {
+      "other": "Användaren (en instans av :setting:`AUTH_USER_MODEL`) som utförde åtgärden."
+    },
+    "previous_target": {
+      "other": "Den användare (en instans av :setting:`AUTH_USER_MODEL`) som utförde åtgärden."
+    },
+    "readback_verified": true
   }
 ]
