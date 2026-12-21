@@ -12,417 +12,400 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 02.4-Durations-with-Envelopes.md:208
-msgid "Now go and have a play adding envelopes to your sounds..."
-msgstr "Prova nu att lägga till ljudkurvor i dina ljud …"
-
-#: 03-Samples.md:1
-msgid "3 Samples"
-msgstr "3 Samplingar"
-
-#: 03-Samples.md:3
-msgid "Samples"
-msgstr "Samplingar"
-
-#: 03-Samples.md:5
+#: 03.3-Stretching-Samples.md:98
 msgid ""
-"Another great way to develop your music is to use pre-recorded sounds. In "
-"great hip-hop tradition, we call these pre-recorded sounds *samples*. So, if"
-" you take a microphone outside, go and record the gentle sound of rain "
-"hitting canvas, you've just created a sample."
+"As we saw above, a sample is represented by a big long list of numbers "
+"representing where the speaker should be through time. We can take this list"
+" of numbers and use it to draw a graph which would look similar to this:"
 msgstr ""
-"Ett annat bra sätt att utveckla din musik är att använda förinspelade ljud. "
-"Inom hiphopen kallas sådana ljud traditionellt *samplingar*. Om du tar med "
-"dig en mikrofon ut och spelar in det mjuka ljudet av regn mot en duk har du "
-"just skapat en sampling."
+"Som vi såg nyss representeras en sampling av en lång lista med tal som anger"
+" var högtalarmembranet ska befinna sig vid olika tidpunkter. Med talen kan "
+"vi rita ett diagram som liknar det här:"
 
-#: 03-Samples.md:10
+#: 03.3-Stretching-Samples.md:105
 msgid ""
-"Sonic Pi lets you do lots of fun things with samples. Not only does it ship "
-"with 130 public domain samples ready for you to jam with, it lets you play "
-"and manipulate your own. Let's get to it..."
+"You might have seen pictures like this before. It's called the *waveform* of"
+" a sample. It's just a graph of numbers. Typically a waveform like this will"
+" have 44100 points of data per second (this is due to the Nyquist-Shannon "
+"sampling theorem). So, if the sample lasts for 2 seconds, the waveform will "
+"be represented by 88200 numbers which we would feed to the speaker at a rate"
+" of 44100 points per second. Of course, we could feed it at double rate "
+"which would be 88200 points per second. This would therefore take only 1 "
+"second to play back. We could also play it back at half rate which would be "
+"22050 points per second taking 4 seconds to play back."
 msgstr ""
-"Med Sonic Pi kan du göra mycket roligt med samplingar. Programmet levereras "
-"med 130 samplingar som är fria att använda, och du kan också spela upp och "
-"bearbeta egna inspelningar. Nu sätter vi igång …"
+"Du kanske har sett sådana bilder förut. Det kallas samplingens *vågform* och"
+" är helt enkelt ett diagram över talen. En sådan vågform har vanligtvis 44 "
+"100 datapunkter per sekund (det beror på Nyquist–Shannons samplingsteorem). "
+"Om samplingen varar i 2 sekunder representeras vågformen alltså av 88 200 "
+"tal som vi skickar till högtalaren med 44 100 punkter per sekund. Vi skulle "
+"förstås kunna skicka dem dubbelt så snabbt, med 88 200 punkter per sekund. "
+"Då tar uppspelningen bara 1 sekund. Vi kan också spela upp den med halv "
+"hastighet, 22 050 punkter per sekund, vilket tar 4 sekunder."
 
-#: 03.1-Triggering-Samples.md:1
-msgid "3.1 Triggering Samples"
-msgstr "3.1 Spela upp samplingar"
+#: 03.3-Stretching-Samples.md:116
+msgid "The duration of the sample is affected by the playback rate:"
+msgstr "Samplingens längd påverkas av uppspelningshastigheten"
 
-#: 03.1-Triggering-Samples.md:3
-msgid "Triggering Samples"
-msgstr "Spela upp samplingar"
+#: 03.3-Stretching-Samples.md:118
+msgid "Doubling the playback rate halves the playback time,"
+msgstr "Dubblerad uppspelningshastighet halverar uppspelningstiden,"
 
-#: 03.1-Triggering-Samples.md:5
-msgid ""
-"Playing beeps is only the beginning. Something that's a lot of fun is "
-"triggering pre-recorded samples. Try it:"
+#: 03.3-Stretching-Samples.md:119
+msgid "Halving the playback rate doubles the playback time,"
+msgstr "halverad uppspelningshastighet fördubblar uppspelningstiden,"
+
+#: 03.3-Stretching-Samples.md:120
+msgid "Using a playback rate of one fourth quadruples the playback time,"
+msgstr "en fjärdedels uppspelningshastighet fyrdubblar uppspelningstiden,"
+
+#: 03.3-Stretching-Samples.md:121
+msgid "Using a playback rate of 1/10 makes playback last 10 times longer."
 msgstr ""
-"Att spela pip är bara början. Det är också riktigt roligt att spela upp "
-"förinspelade ljud. Prova detta:"
+"och med en tiondels hastighet blir uppspelningstiden tio gånger så lång."
 
-#: 03.1-Triggering-Samples.md:8
+#: 03.3-Stretching-Samples.md:123
+msgid "We can represent this with the formula:"
+msgstr "Det kan vi uttrycka med formeln"
+
+#: 03.3-Stretching-Samples.md:125
 #, no-wrap
-msgid "sample :ambi_lunar_land"
-msgstr "sample :ambi_lunar_land"
+msgid "new_sample_duration = (1 / rate) * sample_duration "
+msgstr "new_sample_duration = (1 / rate) * sample_duration "
 
-#: 03.1-Triggering-Samples.md:12
+#: 03.3-Stretching-Samples.md:129
 msgid ""
-"Sonic Pi includes many samples for you to play with. You can use them just "
-"like you use the `play` command. To play multiple samples and notes just "
-"write them one after another:"
+"Changing the playback rate also affects the pitch of the sample. The "
+"frequency or pitch of a waveform is determined by how fast it moves up and "
+"down. Our brains somehow turn fast movement of speakers into high notes and "
+"slow movement of speakers into low notes. This is why you can sometimes even"
+" see a big bass speaker move as it pumps out super low bass - it's actually "
+"moving a lot slower in and out than a speaker producing higher notes."
 msgstr ""
-"Sonic Pi innehåller många samplingar som du kan leka med. Du kan använda dem"
-" precis som kommandot `play`. Om du vill spela flera samplingar och toner "
-"skriver du dem efter varandra:"
+"Ändrad uppspelningshastighet påverkar också samplingens tonhöjd. Vågformens "
+"frekvens, och därmed tonhöjden, beror på hur snabbt den rör sig upp och ner."
+" Hjärnan tolkar på något sätt snabba högtalarrörelser som höga toner och "
+"långsamma rörelser som låga toner. Därför kan du ibland se en stor "
+"bashögtalare röra sig när den spelar mycket djup bas. Den rör sig faktiskt "
+"mycket långsammare inåt och utåt än en högtalare som återger högre toner."
 
-#: 03.1-Triggering-Samples.md:16
+#: 03.3-Stretching-Samples.md:137
+msgid ""
+"If you take a waveform and squash it it will move up and down more times per"
+" second. This will make it sound higher pitched. It turns out that doubling "
+"the amount of up and down movements (oscillations) doubles the frequency. "
+"So, *playing your sample at double rate will double the frequency you hear "
+"it*. Also, *halving the rate will halve the frequency*. Other rates will "
+"affect the frequency accordingly."
+msgstr ""
+"Om du trycker ihop en vågform rör den sig upp och ner fler gånger per "
+"sekund. Då låter tonen högre. Dubblerar du antalet rörelser (svängningar) "
+"fördubblas frekvensen. *Om du spelar samplingen med dubbel hastighet "
+"fördubblas alltså frekvensen du hör*. Med *halv hastighet halveras "
+"frekvensen*. Andra hastigheter påverkar frekvensen på motsvarande sätt."
+
+#: 03.4-Enveloped-Samples.md:1
+msgid "3.4 Enveloped Samples"
+msgstr "3.4 Samplingar med ljudkurvor"
+
+#: 03.4-Enveloped-Samples.md:3
+msgid "Enveloped Samples"
+msgstr "Samplingar med ljudkurvor"
+
+#: 03.4-Enveloped-Samples.md:5
+msgid ""
+"It is also possible to modify the *duration* and *amplitude* of a sample "
+"using an ADSR envelope. However, this works slightly differently to the ADSR"
+" envelope available on synths. Sample envelopes only allow you to reduce the"
+" amplitude and duration of a sample - and never to increase it. The sample "
+"will stop when either the sample has finished playing or the envelope has "
+"completed - whichever is first. So, if you use a very long `release:`, it "
+"won't extend the duration of the sample."
+msgstr ""
+"Det går också att ändra en samplings *längd* och *amplitud* med en ADSR-"
+"kurva. Det fungerar dock lite annorlunda än ADSR-kurvan för syntar. Med "
+"samplingskurvor kan du bara minska amplituden och längden, aldrig öka dem. "
+"Uppspelningen stannar när antingen samplingen eller kurvan är slut, beroende"
+" på vilket som inträffar först. Ett mycket långt `release:` förlänger alltså"
+" inte samplingen."
+
+#: 03.4-Enveloped-Samples.md:13
+msgid "Amen Envelopes"
+msgstr "Kurvor för amen break"
+
+#: 03.4-Enveloped-Samples.md:15
+msgid "Let's return to our trusty friend the Amen Break:"
+msgstr "Låt oss återvända till vår trogna vän amen break:"
+
+#: 03.4-Enveloped-Samples.md:21
+msgid ""
+"With no opts, we hear the full sample at full amplitude. If we want to fade "
+"this in over 1 second we can use the `attack:` param:"
+msgstr ""
+"Utan tillval hör vi hela samplingen med full amplitud. Vill vi tona in den "
+"under 1 sekund använder vi parametern `attack:`:"
+
+#: 03.4-Enveloped-Samples.md:24
 #, no-wrap
-msgid ""
-"play 36\n"
-"play 48\n"
-"sample :ambi_lunar_land\n"
-"sample :ambi_drone"
-msgstr ""
-"play 36\n"
-"play 48\n"
-"sample :ambi_lunar_land\n"
-"sample :ambi_drone"
+msgid "sample :loop_amen, attack: 1"
+msgstr "sample :loop_amen, attack: 1"
 
-#: 03.1-Triggering-Samples.md:23
-msgid "If you want to space them out in time, use the `sleep` command:"
-msgstr "Om du vill sprida ut dem i tiden använder du kommandot `sleep`:"
+#: 03.4-Enveloped-Samples.md:28
+msgid "For a shorter fade in, choose a shorter attack value:"
+msgstr "För en kortare intoning väljer du ett lägre attackvärde:"
 
-#: 03.1-Triggering-Samples.md:25
+#: 03.4-Enveloped-Samples.md:30
 #, no-wrap
+msgid "sample :loop_amen, attack: 0.3"
+msgstr "sample :loop_amen, attack: 0.3"
+
+#: 03.4-Enveloped-Samples.md:34
+msgid "Auto Sustain"
+msgstr "Automatisk hålltid"
+
+#: 03.4-Enveloped-Samples.md:36
 msgid ""
-"sample :ambi_lunar_land\n"
-"sleep 1\n"
-"play 48\n"
-"sleep 0.5\n"
-"play 36\n"
-"sample :ambi_drone\n"
-"sleep 1\n"
-"play 36"
+"Where the ADSR envelope's behaviour differs from the standard synth envelope"
+" is in the *sustain* value. In the standard synth envelope, the sustain "
+"defaulted to 0 unless you set it manually. With samples, the sustain value "
+"defaults to an *automagical* value - the time left to play the rest of the "
+"sample. This is why we hear the full sample when we pass no defaults. If the"
+" attack, decay, sustain and release values were all 0 we'd never hear a "
+"peep. Sonic Pi therefore calculates how long the sample is, deducts any "
+"attack, decay and release times and uses the result as your sustain time. If"
+" the attack, decay and release values add up to more than the duration of "
+"the sample, the sustain is simply set to 0."
 msgstr ""
-"sample :ambi_lunar_land\n"
-"sleep 1\n"
-"play 48\n"
-"sleep 0.5\n"
-"play 36\n"
-"sample :ambi_drone\n"
-"sleep 1\n"
-"play 36"
+"ADSR-kurvan skiljer sig från den vanliga syntkurvan när det gäller värdet "
+"för *sustain*. För syntar är hålltiden som standard 0 om du inte anger den "
+"själv. För samplingar får hålltiden ett *automatiskt uträknat* värde, "
+"nämligen den tid som återstår av samplingen. Därför hör vi hela samplingen "
+"när vi inte anger några tillval. Om attack, avklingning, hålltid och "
+"utklingning alla var 0 skulle vi inte höra ett pip. Sonic Pi räknar därför "
+"ut samplingens längd, drar av tiderna för attack, avklingning och "
+"utklingning och använder resultatet som hålltid. Om dessa tider tillsammans "
+"överstiger samplingens längd sätts hålltiden helt enkelt till 0."
 
-#: 03.1-Triggering-Samples.md:42
-msgid "Discovering Samples"
-msgstr "Upptäck samplingar"
+#: 03.4-Enveloped-Samples.md:48
+msgid "Fade Outs"
+msgstr "Uttoning"
 
-#: 03.1-Triggering-Samples.md:49
+#: 03.4-Enveloped-Samples.md:50
 msgid ""
-"Alternatively you can use the *auto-completion system*. Simply type the "
-"start of a sample group such as: `sample :ambi_` and you'll see a drop-down "
-"of sample names appear for you to select. Try the following category "
-"prefixes:"
+"To explore this, let's consider our Amen break in more detail. If we ask "
+"Sonic Pi how long the sample is:"
 msgstr ""
-"Du kan också använda *automatisk komplettering*. Skriv början av ett "
-"samplingsnamn, till exempel `sample :ambi_`, så visas en rullgardinslista "
-"med namn som du kan välja bland. Prova följande kategoriprefix:"
+"Vi undersöker detta genom att titta närmare på amen break. Vi kan fråga "
+"Sonic Pi hur lång samplingen är:"
 
-#: 03.1-Triggering-Samples.md:54
-msgid "`:ambi_`"
-msgstr "`:ambi_`"
-
-#: 03.1-Triggering-Samples.md:55
-msgid "`:bass_`"
-msgstr "`:bass_`"
-
-#: 03.1-Triggering-Samples.md:56
-msgid "`:elec_`"
-msgstr "`:elec_`"
-
-#: 03.1-Triggering-Samples.md:57
-msgid "`:perc_`"
-msgstr "`:perc_`"
-
-#: 03.1-Triggering-Samples.md:58
-msgid "`:guit_`"
-msgstr "`:guit_`"
-
-#: 03.1-Triggering-Samples.md:59
-msgid "`:drum_`"
-msgstr "`:drum_`"
-
-#: 03.1-Triggering-Samples.md:60
-msgid "`:misc_`"
-msgstr "`:misc_`"
-
-#: 03.1-Triggering-Samples.md:61
-msgid "`:bd_`"
-msgstr "`:bd_`"
-
-#: 03.1-Triggering-Samples.md:63
-msgid "Now start mixing samples into your compositions!"
-msgstr "Börja nu blanda in samplingar i dina kompositioner!"
-
-#: 03.2-Sample-Params.md:1
-msgid "3.2 Sample Parameters"
-msgstr "3.2 Samplingsparametrar"
-
-#: 03.2-Sample-Params.md:3
-msgid "Sample Parameters: Amp and Pan"
-msgstr "Samplingsparametrar – amplitud och panorering"
-
-#: 03.2-Sample-Params.md:5
-msgid ""
-"As we saw with synths, we can easily control our sounds with parameters. "
-"Samples support exactly the same parameterisation mechanism. Let's revisit "
-"our friends `amp:` and `pan:`."
-msgstr ""
-"Som vi såg med syntarna kan vi enkelt styra ljuden med parametrar. "
-"Samplingar stöder precis samma mekanism för parametrar. Vi tar en titt på "
-"våra gamla bekanta `amp:` och `pan:`."
-
-#: 03.2-Sample-Params.md:9
-msgid "Amping samples"
-msgstr "Ändra samplingarnas amplitud"
-
-#: 03.2-Sample-Params.md:11
-msgid ""
-"You can change the amplitude of samples with exactly the same approach you "
-"used for synths:"
-msgstr ""
-"Du kan ändra samplingarnas amplitud på precis samma sätt som för syntarna:"
-
-#: 03.2-Sample-Params.md:14
+#: 03.4-Enveloped-Samples.md:53
 #, no-wrap
-msgid "sample :ambi_lunar_land, amp: 0.5"
-msgstr "sample :ambi_lunar_land, amp: 0.5"
+msgid "print sample_duration :loop_amen"
+msgstr "print sample_duration :loop_amen"
 
-#: 03.2-Sample-Params.md:18
-msgid "Panning samples"
-msgstr "Panorera samplingar"
-
-#: 03.2-Sample-Params.md:20
+#: 03.4-Enveloped-Samples.md:57
 msgid ""
-"We're also able to use the `pan:` parameter on samples. For example, here's "
-"how we'd play the amen break in the left ear and then half way through play "
-"it again through the right ear:"
+"It will print out `1.753310657596372` which is the length of the sample in "
+"seconds. Let's just round that to `1.75` for convenience here. Now, if we "
+"set the release to `0.75`, something surprising will happen:"
 msgstr ""
-"Vi kan också använda parametern `pan:` för samplingar. Så här spelar vi till"
-" exempel amen break i vänster öra och sedan en gång till i höger öra när "
-"halva ljudet har spelats:"
+"Det skriver ut `1.753310657596372`, samplingens längd i sekunder. Vi "
+"avrundar till `1.75` här. Om vi nu sätter utklingningstiden till `0.75` "
+"händer något överraskande:"
 
-#: 03.2-Sample-Params.md:24
+#: 03.4-Enveloped-Samples.md:61
 #, no-wrap
+msgid "sample :loop_amen, release: 0.75"
+msgstr "sample :loop_amen, release: 0.75"
+
+#: 03.4-Enveloped-Samples.md:65
 msgid ""
-"sample :loop_amen, pan: -1\n"
-"sleep 0.877\n"
-"sample :loop_amen, pan: 1"
+"It will play the first second of the sample at full amplitude before then "
+"fading out over a period of 0.75 seconds. This is the *auto sustain* in "
+"action. By default, the release always works from the end of the sample. If "
+"our sample was 10.75 seconds long, it would play the first 10 seconds at "
+"full amplitude before fading out over 0.75s."
 msgstr ""
-"sample :loop_amen, pan: -1\n"
-"sleep 0.877\n"
-"sample :loop_amen, pan: 1"
+"Den första sekunden spelas med full amplitud och sedan tonas ljudet ut under"
+" 0,75 sekunder. Det är den *automatiska hålltiden* som gör detta. "
+"Utklingningen räknas som standard från samplingens slut. Om samplingen var "
+"10,75 sekunder lång skulle de första 10 sekunderna spelas med full amplitud,"
+" följt av en uttoning på 0,75 sekunder."
 
-#: 03.2-Sample-Params.md:30
+#: 03.4-Enveloped-Samples.md:71
+msgid "Remember: by default, `release:` fades out at the end of a sample."
+msgstr ""
+"Kom ihåg att `release:` som standard tonar ut ljudet i slutet av samplingen."
+
+#: 03.4-Enveloped-Samples.md:73
+msgid "Fade In and Out"
+msgstr "In- och uttoning"
+
+#: 03.4-Enveloped-Samples.md:75
 msgid ""
-"Note that 0.877 is half the duration of the `:loop_amen` sample in seconds."
+"We can use both `attack:` and `release:` together with the auto sustain "
+"behaviour to fade both in and out over the duration of the sample:"
 msgstr ""
-"Observera att 0.877 är halva längden i sekunder för samplingen `:loop_amen`."
+"Vi kan använda både `attack:` och `release:` tillsammans med den automatiska"
+" hålltiden för att tona in och ut ljudet under samplingen:"
 
-#: 03.2-Sample-Params.md:33
-msgid ""
-"Finally, note that if you set some synth defaults with `use_synth_defaults` "
-"(which we will discuss later), these will be ignored by `sample`."
-msgstr ""
-"Observera också att om du anger standardvärden för syntar med "
-"`use_synth_defaults` (som vi går igenom senare) ignoreras de av `sample`."
-
-#: 03.3-Stretching-Samples.md:1
-msgid "3.3 Stretching Samples"
-msgstr "3.3 Sträck ut samplingar"
-
-#: 03.3-Stretching-Samples.md:3
-msgid "Stretching Samples"
-msgstr "Sträcka ut samplingar"
-
-#: 03.3-Stretching-Samples.md:5
-msgid ""
-"Now that we can play a variety of synths and samples to create some music, "
-"it's time to learn how to modify both the synths and samples to make the "
-"music even more unique and interesting. First, let's explore the ability to "
-"*stretch* and *squash* samples."
-msgstr ""
-"Nu när vi kan spela olika syntar och samplingar för att skapa musik är det "
-"dags att lära sig ändra dem för att göra musiken ännu mer särpräglad och "
-"intressant. Först utforskar vi hur man kan *sträcka ut* och *trycka ihop* "
-"samplingar."
-
-#: 03.3-Stretching-Samples.md:10
-msgid "Sample Representation"
-msgstr "Hur samplingar lagras"
-
-#: 03.3-Stretching-Samples.md:12
-msgid ""
-"Samples are pre-recorded sounds stored as numbers which represent how to "
-"move the speaker cone to reproduce the sound. The speaker cone can move in "
-"and out, and so the numbers just need to represent how far in and out the "
-"cone needs to be for each moment in time. To be able to faithfully reproduce"
-" a recorded sound the sample typically needs to store many thousands of "
-"numbers per second! Sonic Pi takes this list of numbers and feeds them at "
-"the right speed to move your computer's speaker in and out in just the right"
-" way to reproduce the sound. However, it's also fun to change the speed with"
-" which the numbers are fed to the speaker to change the sound."
-msgstr ""
-"Samplingar är förinspelade ljud som lagras som tal. Talen anger hur "
-"högtalarmembranet ska röra sig för att återskapa ljudet. Membranet kan röra "
-"sig inåt och utåt, så talen behöver bara ange hur långt inåt eller utåt det "
-"ska vara vid varje tidpunkt. För att troget återge ett inspelat ljud behöver"
-" en sampling vanligtvis lagra många tusen tal per sekund! Sonic Pi skickar "
-"talen i rätt takt för att få datorns högtalare att röra sig inåt och utåt så"
-" att ljudet återskapas. Men det är också roligt att ändra hastigheten som "
-"talen skickas med och på så sätt förändra ljudet."
-
-#: 03.3-Stretching-Samples.md:23
-msgid "Changing Rate"
-msgstr "Ändra uppspelningshastigheten"
-
-#: 03.3-Stretching-Samples.md:25
-msgid ""
-"Let's play with one of the ambient sounds: `:ambi_choir`. To play it with "
-"the default rate, you can pass a `rate:` opt to `sample`:"
-msgstr ""
-"Vi provar ett av de omgivande ljuden, `:ambi_choir`. För att spela upp det "
-"med standardhastigheten kan du skicka med tillvalet `rate:` till `sample`:"
-
-#: 03.3-Stretching-Samples.md:28
+#: 03.4-Enveloped-Samples.md:78
 #, no-wrap
-msgid "sample :ambi_choir, rate: 1"
-msgstr "sample :ambi_choir, rate: 1"
+msgid "sample :loop_amen, attack: 0.75, release: 0.75"
+msgstr "sample :loop_amen, attack: 0.75, release: 0.75"
 
-#: 03.3-Stretching-Samples.md:32
+#: 03.4-Enveloped-Samples.md:82
 msgid ""
-"This plays it at normal rate (1), so nothing special yet. However, we're "
-"free to change that number to something else. How about `0.5`:"
+"As the full duration of the sample is 1.75s and our attack and release "
+"phases add up to 1.5s, the sustain is automatically set to 0.25s. This "
+"allows us to easily fade the sample in and out."
 msgstr ""
-"Det spelas upp med normal hastighet (1), så än så länge händer inget "
-"särskilt. Men vi kan ändra talet till något annat. Vad sägs om `0.5`?"
+"Eftersom samplingen varar i 1,75 sekunder och attacken och utklingningen "
+"tillsammans tar 1,5 sekunder sätts hålltiden automatiskt till 0,25 sekunder."
+" På så sätt kan vi enkelt tona in och ut samplingen."
 
-#: 03.3-Stretching-Samples.md:35
+#: 03.4-Enveloped-Samples.md:86
+msgid "Explicit sustain"
+msgstr "Uttrycklig hålltid"
+
+#: 03.4-Enveloped-Samples.md:88
+msgid ""
+"We can easily get back to our normal synth ADSR behaviour by manually "
+"setting `sustain:` to a value such as 0:"
+msgstr ""
+"Vi kan enkelt återgå till syntarnas vanliga ADSR-beteende genom att själva "
+"sätta `sustain:` till exempelvis 0:"
+
+#: 03.4-Enveloped-Samples.md:91
 #, no-wrap
-msgid "sample :ambi_choir, rate: 0.5"
-msgstr "sample :ambi_choir, rate: 0.5"
+msgid "sample :loop_amen, sustain: 0, release: 0.75"
+msgstr "sample :loop_amen, sustain: 0, release: 0.75"
 
-#: 03.3-Stretching-Samples.md:39
+#: 03.4-Enveloped-Samples.md:95
 msgid ""
-"Woah! What's going on here? Well, two things. Firstly, the sample takes "
-"twice as long to play, secondly the sound is an octave lower. Let's explore "
-"these things in a little more detail."
+"Now, our sample only plays for 0.75 seconds in total. With the default for "
+"`attack:` and `decay:` at 0, the sample jumps straight to full amplitude, "
+"sustains there for 0s then releases back down to 0 amplitude over the "
+"release period - 0.75s."
 msgstr ""
-"Oj! Vad händer här? Två saker faktiskt. För det första tar samplingen "
-"dubbelt så lång tid att spela upp. För det andra är ljudet en oktav lägre. "
-"Vi tittar lite närmare på detta."
+"Nu spelas samplingen bara i 0,75 sekunder totalt. Eftersom `attack:` och "
+"`decay:` som standard är 0 går ljudet direkt till full amplitud, hålls där i"
+" 0 sekunder och klingar sedan av till amplituden 0 under utklingningstiden "
+"på 0,75 sekunder."
 
-#: 03.3-Stretching-Samples.md:43
-msgid "Let's stretch"
-msgstr "Vi sträcker ut"
+#: 03.4-Enveloped-Samples.md:100
+msgid "Percussive cymbals"
+msgstr "Slagverksliknande cymbaler"
 
-#: 03.3-Stretching-Samples.md:45
+#: 03.4-Enveloped-Samples.md:102
 msgid ""
-"A sample that's fun to stretch and compress is the Amen Break. At normal "
-"rate, we might imagine throwing it into a *drum 'n' bass* track:"
+"We can use this behaviour to good effect to turn longer sounding samples "
+"into shorter, more percussive versions. Consider the sample "
+"`:drum_cymbal_open`:"
 msgstr ""
-"En sampling som är rolig att sträcka ut och trycka ihop är amen break. Med "
-"normal hastighet skulle vi kunna tänka oss den i ett *drum ’n’ bass*-spår:"
+"Vi kan utnyttja detta för att göra kortare, mer slagverkslika versioner av "
+"samplingar med lång klang. Titta på samplingen `:drum_cymbal_open`:"
 
-#: 03.3-Stretching-Samples.md:48 03.4-Enveloped-Samples.md:17
-#: 03.5-Partial-Samples.md:9 A.03-coded-beats.md:33 A.12-sample-slicing.md:22
-#: A.20-creative-coding-in-the-classroom.md:185
+#: 03.4-Enveloped-Samples.md:106
 #, no-wrap
-msgid "sample :loop_amen"
-msgstr "sample :loop_amen"
+msgid "sample :drum_cymbal_open"
+msgstr "sample :drum_cymbal_open"
 
-#: 03.3-Stretching-Samples.md:52
+#: 03.4-Enveloped-Samples.md:110
 msgid ""
-"However by changing the rate we can switch up genres. Try half speed for "
-"*old school hip-hop*:"
+"You can hear the cymbal sound ringing out over a period of time. However, we"
+" can use our envelope to make it more percussive:"
 msgstr ""
-"Genom att ändra hastigheten kan vi byta genre. Prova halv hastighet för *old"
-" school-hiphop*:"
+"Du hör hur cymbalen klingar ut under en stund. Med vår ljudkurva kan vi ge "
+"den en mer slagverkslik klang:"
 
-#: 03.3-Stretching-Samples.md:55 03.5-Partial-Samples.md:16
-#: A.20-creative-coding-in-the-classroom.md:194
+#: 03.4-Enveloped-Samples.md:113
 #, no-wrap
-msgid "sample :loop_amen, rate: 0.5"
-msgstr "sample :loop_amen, rate: 0.5"
+msgid "sample :drum_cymbal_open, attack: 0.01, sustain: 0, release: 0.1"
+msgstr "sample :drum_cymbal_open, attack: 0.01, sustain: 0, release: 0.1"
 
-#: 03.3-Stretching-Samples.md:59
-msgid "If we speed it up, we enter *jungle* territory:"
-msgstr "Om vi ökar hastigheten hamnar vi i *jungle*-territorium:"
+#: 03.4-Enveloped-Samples.md:117
+msgid ""
+"You can then emulate hitting the cymbal and then dampening it by increasing "
+"the sustain period:"
+msgstr ""
+"Genom att öka hålltiden kan du sedan efterlikna hur man slår på cymbalen och"
+" sedan dämpar den:"
 
-#: 03.3-Stretching-Samples.md:61 A.17-sample-stretching.md:46
+#: 03.4-Enveloped-Samples.md:120
 #, no-wrap
-msgid "sample :loop_amen, rate: 1.5"
-msgstr "sample :loop_amen, rate: 1.5"
+msgid "sample :drum_cymbal_open, attack: 0.01, sustain: 0.3, release: 0.1"
+msgstr "sample :drum_cymbal_open, attack: 0.01, sustain: 0.3, release: 0.1"
 
-#: 03.3-Stretching-Samples.md:65
+#: 03.4-Enveloped-Samples.md:124
 msgid ""
-"Now for our final party trick - let's see what happens if we use a negative "
-"rate:"
+"Now go and have fun putting envelopes over the samples. Try changing the "
+"rate too for really interesting results."
 msgstr ""
-"Och nu till vårt sista partytrick – vi ser vad som händer om vi använder en "
-"negativ hastighet:"
+"Prova nu att lägga ljudkurvor på samplingarna. Ändra gärna hastigheten också"
+" för att få riktigt intressanta resultat."
 
-#: 03.3-Stretching-Samples.md:68
+#: 03.5-Partial-Samples.md:1
+msgid "3.5 Partial Samples"
+msgstr "3.5 Delar av samplingar"
+
+#: 03.5-Partial-Samples.md:3
+msgid "Partial Samples"
+msgstr "Delar av samplingar"
+
+#: 03.5-Partial-Samples.md:5
+msgid ""
+"This section will conclude our exploration of Sonic Pi's sample player. "
+"Let's do a quick recap. So far we've looked at how we can trigger samples:"
+msgstr ""
+"Här avslutar vi genomgången av Sonic Pis samplingsspelare. Vi tar en snabb "
+"sammanfattning. Hittills har vi sett hur vi spelar upp samplingar:"
+
+#: 03.5-Partial-Samples.md:13
+msgid ""
+"We then looked at how we can change the rate of samples such as playing them"
+" at half speed:"
+msgstr ""
+"Sedan såg vi hur vi kan ändra samplingarnas hastighet, till exempel spela "
+"dem med halv hastighet:"
+
+#: 03.5-Partial-Samples.md:20
+msgid ""
+"Next, we looked at how we could fade a sample in (let's do it at half "
+"speed):"
+msgstr ""
+"Därefter såg vi hur vi kan tona in en sampling. Vi gör det med halv "
+"hastighet:"
+
+#: 03.5-Partial-Samples.md:23
 #, no-wrap
-msgid "sample :loop_amen, rate: -1"
-msgstr "sample :loop_amen, rate: -1"
+msgid "sample :loop_amen, rate: 0.5, attack: 1"
+msgstr "sample :loop_amen, rate: 0.5, attack: 1"
 
-#: 03.3-Stretching-Samples.md:76
-msgid "A Simple Explanation of Sample Rate"
-msgstr "En enkel förklaring av uppspelningshastighet"
-
-#: 03.3-Stretching-Samples.md:78
+#: 03.5-Partial-Samples.md:27
 msgid ""
-"A useful way to think of samples is as springs. Playback rate is like "
-"squashing and stretching the spring. If you play the sample at rate 2, "
-"you're *squashing the spring* to half its normal length. The sample "
-"therefore takes half the amount of time to play as it's shorter. If you play"
-" the sample at half rate, you're *stretching the spring* to double its "
-"length. The sample therefore takes twice the amount of time to play as it's "
-"longer. The more you squash (higher rate), the shorter it gets, the more you"
-" stretch (lower rate), the longer it gets."
+"We also looked at how we could use the start of a sample percussively by "
+"giving `sustain:` an explicit value and setting both the attack and release "
+"to be short values:"
 msgstr ""
-"Ett användbart sätt att tänka på samplingar är att föreställa sig fjädrar. "
-"Att ändra uppspelningshastigheten är som att trycka ihop eller sträcka ut "
-"fjädern. Spelar du samplingen med hastigheten 2 *trycker du ihop fjädern* "
-"till halva dess normala längd. Då tar uppspelningen hälften så lång tid "
-"eftersom samplingen är kortare. Spelar du den med halv hastighet *sträcker "
-"du ut fjädern* till dubbla längden. Då tar uppspelningen dubbelt så lång tid"
-" eftersom samplingen är längre. Ju mer du trycker ihop den (högre "
-"hastighet), desto kortare blir den. Ju mer du sträcker ut den (lägre "
-"hastighet), desto längre blir den."
+"Vi såg också hur vi kan använda början av en sampling som ett slagverk genom"
+" att ange ett uttryckligt värde för `sustain:` och sätta både attack och "
+"utklingning till korta tider:"
 
-#: 03.3-Stretching-Samples.md:87
+#: 03.5-Partial-Samples.md:31
+#, no-wrap
+msgid "sample :loop_amen, rate: 2, attack: 0.01, sustain: 0, release: 0.35"
+msgstr "sample :loop_amen, rate: 2, attack: 0.01, sustain: 0, release: 0.35"
+
+#: 03.5-Partial-Samples.md:35
 msgid ""
-"Compressing a spring increases its density (the number of coils per cm) - "
-"this is similar to the sample sounding *higher pitched*. Stretching the "
-"spring decreases its density and is similar to the sound having a *lower "
-"pitch*."
+"However, wouldn't it be nice if we didn't have to always start at the "
+"beginning of the sample? Wouldn't it also be nice if we didn't have to "
+"always finish at the end of the sample?"
 msgstr ""
-"När du trycker ihop en fjäder ökar dess täthet (antalet varv per cm). På "
-"liknande sätt får samplingen *högre tonhöjd*. När du sträcker ut fjädern "
-"minskar tätheten, ungefär som när ljudet får *lägre tonhöjd*."
+"Men vore det inte trevligt om vi slapp börja precis i början av samplingen "
+"varje gång? Eller sluta precis i slutet?"
 
-#: 03.3-Stretching-Samples.md:93
-msgid "The Maths Behind Sample Rate"
-msgstr "Matematiken bakom uppspelningshastigheten"
-
-#: 03.3-Stretching-Samples.md:95
-msgid ""
-"(This section is provided for those that are interested in the details. "
-"Please feel free to skip it...)"
-msgstr ""
-"(Det här avsnittet är till för den som är intresserad av detaljerna. Hoppa "
-"gärna över det …)"
+#: 03.5-Partial-Samples.md:39
+msgid "Choosing a starting point"
+msgstr "Välj en startpunkt"

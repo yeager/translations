@@ -508,3 +508,223 @@
 +++ 7054441 (sv)
 @@ -0,0 +1 @@
 +(Det här avsnittet är till för den som är intresserad av detaljerna. Hoppa gärna över det …)
+--- 7054442
++++ 7054442 (sv)
+@@ -0,0 +1 @@
++Som vi såg nyss representeras en sampling av en lång lista med tal som anger var högtalarmembranet ska befinna sig vid olika tidpunkter. Med talen kan vi rita ett diagram som liknar det här:
+--- 7054444
++++ 7054444 (sv)
+@@ -0,0 +1 @@
++Du kanske har sett sådana bilder förut. Det kallas samplingens *vågform* och är helt enkelt ett diagram över talen. En sådan vågform har vanligtvis 44 100 datapunkter per sekund (det beror på Nyquist–Shannons samplingsteorem). Om samplingen varar i 2 sekunder representeras vågformen alltså av 88 200 tal som vi skickar till högtalaren med 44 100 punkter per sekund. Vi skulle förstås kunna skicka dem dubbelt så snabbt, med 88 200 punkter per sekund. Då tar uppspelningen bara 1 sekund. Vi kan också spela upp den med halv hastighet, 22 050 punkter per sekund, vilket tar 4 sekunder.
+--- 7054445
++++ 7054445 (sv)
+@@ -0,0 +1 @@
++Samplingens längd påverkas av uppspelningshastigheten
+--- 7054446
++++ 7054446 (sv)
+@@ -0,0 +1 @@
++Dubblerad uppspelningshastighet halverar uppspelningstiden,
+--- 7054447
++++ 7054447 (sv)
+@@ -0,0 +1 @@
++halverad uppspelningshastighet fördubblar uppspelningstiden,
+--- 7054448
++++ 7054448 (sv)
+@@ -0,0 +1 @@
++en fjärdedels uppspelningshastighet fyrdubblar uppspelningstiden,
+--- 7054449
++++ 7054449 (sv)
+@@ -0,0 +1 @@
++och med en tiondels hastighet blir uppspelningstiden tio gånger så lång.
+--- 7054450
++++ 7054450 (sv)
+@@ -0,0 +1 @@
++Det kan vi uttrycka med formeln
+--- 7054451
++++ 7054451 (sv)
+@@ -0,0 +1 @@
++new_sample_duration = (1 / rate) * sample_duration 
+--- 7054452
++++ 7054452 (sv)
+@@ -0,0 +1 @@
++Ändrad uppspelningshastighet påverkar också samplingens tonhöjd. Vågformens frekvens, och därmed tonhöjden, beror på hur snabbt den rör sig upp och ner. Hjärnan tolkar på något sätt snabba högtalarrörelser som höga toner och långsamma rörelser som låga toner. Därför kan du ibland se en stor bashögtalare röra sig när den spelar mycket djup bas. Den rör sig faktiskt mycket långsammare inåt och utåt än en högtalare som återger högre toner.
+--- 7054453
++++ 7054453 (sv)
+@@ -0,0 +1 @@
++Om du trycker ihop en vågform rör den sig upp och ner fler gånger per sekund. Då låter tonen högre. Dubblerar du antalet rörelser (svängningar) fördubblas frekvensen. *Om du spelar samplingen med dubbel hastighet fördubblas alltså frekvensen du hör*. Med *halv hastighet halveras frekvensen*. Andra hastigheter påverkar frekvensen på motsvarande sätt.
+--- 7054454
++++ 7054454 (sv)
+@@ -0,0 +1 @@
++3.4 Samplingar med ljudkurvor
+--- 7054455
++++ 7054455 (sv)
+@@ -0,0 +1 @@
++Samplingar med ljudkurvor
+--- 7054456
++++ 7054456 (sv)
+@@ -0,0 +1 @@
++Det går också att ändra en samplings *längd* och *amplitud* med en ADSR-kurva. Det fungerar dock lite annorlunda än ADSR-kurvan för syntar. Med samplingskurvor kan du bara minska amplituden och längden, aldrig öka dem. Uppspelningen stannar när antingen samplingen eller kurvan är slut, beroende på vilket som inträffar först. Ett mycket långt `release:` förlänger alltså inte samplingen.
+--- 7054457
++++ 7054457 (sv)
+@@ -0,0 +1 @@
++Kurvor för amen break
+--- 7054458
++++ 7054458 (sv)
+@@ -0,0 +1 @@
++Låt oss återvända till vår trogna vän amen break:
+--- 7054459
++++ 7054459 (sv)
+@@ -0,0 +1 @@
++Utan tillval hör vi hela samplingen med full amplitud. Vill vi tona in den under 1 sekund använder vi parametern `attack:`:
+--- 7054460
++++ 7054460 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, attack: 1
+--- 7054461
++++ 7054461 (sv)
+@@ -0,0 +1 @@
++För en kortare intoning väljer du ett lägre attackvärde:
+--- 7054462
++++ 7054462 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, attack: 0.3
+--- 7054463
++++ 7054463 (sv)
+@@ -0,0 +1 @@
++Automatisk hålltid
+--- 7054464
++++ 7054464 (sv)
+@@ -0,0 +1 @@
++ADSR-kurvan skiljer sig från den vanliga syntkurvan när det gäller värdet för *sustain*. För syntar är hålltiden som standard 0 om du inte anger den själv. För samplingar får hålltiden ett *automatiskt uträknat* värde, nämligen den tid som återstår av samplingen. Därför hör vi hela samplingen när vi inte anger några tillval. Om attack, avklingning, hålltid och utklingning alla var 0 skulle vi inte höra ett pip. Sonic Pi räknar därför ut samplingens längd, drar av tiderna för attack, avklingning och utklingning och använder resultatet som hålltid. Om dessa tider tillsammans överstiger samplingens längd sätts hålltiden helt enkelt till 0.
+--- 7054465
++++ 7054465 (sv)
+@@ -0,0 +1 @@
++Uttoning
+--- 7054466
++++ 7054466 (sv)
+@@ -0,0 +1 @@
++Vi undersöker detta genom att titta närmare på amen break. Vi kan fråga Sonic Pi hur lång samplingen är:
+--- 7054467
++++ 7054467 (sv)
+@@ -0,0 +1 @@
++print sample_duration :loop_amen
+--- 7054468
++++ 7054468 (sv)
+@@ -0,0 +1 @@
++Det skriver ut `1.753310657596372`, samplingens längd i sekunder. Vi avrundar till `1.75` här. Om vi nu sätter utklingningstiden till `0.75` händer något överraskande:
+--- 7054469
++++ 7054469 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, release: 0.75
+--- 7054470
++++ 7054470 (sv)
+@@ -0,0 +1 @@
++Den första sekunden spelas med full amplitud och sedan tonas ljudet ut under 0,75 sekunder. Det är den *automatiska hålltiden* som gör detta. Utklingningen räknas som standard från samplingens slut. Om samplingen var 10,75 sekunder lång skulle de första 10 sekunderna spelas med full amplitud, följt av en uttoning på 0,75 sekunder.
+--- 7054471
++++ 7054471 (sv)
+@@ -0,0 +1 @@
++Kom ihåg att `release:` som standard tonar ut ljudet i slutet av samplingen.
+--- 7054472
++++ 7054472 (sv)
+@@ -0,0 +1 @@
++In- och uttoning
+--- 7054473
++++ 7054473 (sv)
+@@ -0,0 +1 @@
++Vi kan använda både `attack:` och `release:` tillsammans med den automatiska hålltiden för att tona in och ut ljudet under samplingen:
+--- 7054474
++++ 7054474 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, attack: 0.75, release: 0.75
+--- 7054475
++++ 7054475 (sv)
+@@ -0,0 +1 @@
++Eftersom samplingen varar i 1,75 sekunder och attacken och utklingningen tillsammans tar 1,5 sekunder sätts hålltiden automatiskt till 0,25 sekunder. På så sätt kan vi enkelt tona in och ut samplingen.
+--- 7054476
++++ 7054476 (sv)
+@@ -0,0 +1 @@
++Uttrycklig hålltid
+--- 7054477
++++ 7054477 (sv)
+@@ -0,0 +1 @@
++Vi kan enkelt återgå till syntarnas vanliga ADSR-beteende genom att själva sätta `sustain:` till exempelvis 0:
+--- 7054478
++++ 7054478 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, sustain: 0, release: 0.75
+--- 7054479
++++ 7054479 (sv)
+@@ -0,0 +1 @@
++Nu spelas samplingen bara i 0,75 sekunder totalt. Eftersom `attack:` och `decay:` som standard är 0 går ljudet direkt till full amplitud, hålls där i 0 sekunder och klingar sedan av till amplituden 0 under utklingningstiden på 0,75 sekunder.
+--- 7054480
++++ 7054480 (sv)
+@@ -0,0 +1 @@
++Slagverksliknande cymbaler
+--- 7054481
++++ 7054481 (sv)
+@@ -0,0 +1 @@
++Vi kan utnyttja detta för att göra kortare, mer slagverkslika versioner av samplingar med lång klang. Titta på samplingen `:drum_cymbal_open`:
+--- 7054482
++++ 7054482 (sv)
+@@ -0,0 +1 @@
++sample :drum_cymbal_open
+--- 7054483
++++ 7054483 (sv)
+@@ -0,0 +1 @@
++Du hör hur cymbalen klingar ut under en stund. Med vår ljudkurva kan vi ge den en mer slagverkslik klang:
+--- 7054484
++++ 7054484 (sv)
+@@ -0,0 +1 @@
++sample :drum_cymbal_open, attack: 0.01, sustain: 0, release: 0.1
+--- 7054485
++++ 7054485 (sv)
+@@ -0,0 +1 @@
++Genom att öka hålltiden kan du sedan efterlikna hur man slår på cymbalen och sedan dämpar den:
+--- 7054486
++++ 7054486 (sv)
+@@ -0,0 +1 @@
++sample :drum_cymbal_open, attack: 0.01, sustain: 0.3, release: 0.1
+--- 7054487
++++ 7054487 (sv)
+@@ -0,0 +1 @@
++Prova nu att lägga ljudkurvor på samplingarna. Ändra gärna hastigheten också för att få riktigt intressanta resultat.
+--- 7054488
++++ 7054488 (sv)
+@@ -0,0 +1 @@
++3.5 Delar av samplingar
+--- 7054489
++++ 7054489 (sv)
+@@ -0,0 +1 @@
++Delar av samplingar
+--- 7054490
++++ 7054490 (sv)
+@@ -0,0 +1 @@
++Här avslutar vi genomgången av Sonic Pis samplingsspelare. Vi tar en snabb sammanfattning. Hittills har vi sett hur vi spelar upp samplingar:
+--- 7054491
++++ 7054491 (sv)
+@@ -0,0 +1 @@
++Sedan såg vi hur vi kan ändra samplingarnas hastighet, till exempel spela dem med halv hastighet:
+--- 7054492
++++ 7054492 (sv)
+@@ -0,0 +1 @@
++Därefter såg vi hur vi kan tona in en sampling. Vi gör det med halv hastighet:
+--- 7054493
++++ 7054493 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, rate: 0.5, attack: 1
+--- 7054494
++++ 7054494 (sv)
+@@ -0,0 +1 @@
++Vi såg också hur vi kan använda början av en sampling som ett slagverk genom att ange ett uttryckligt värde för `sustain:` och sätta både attack och utklingning till korta tider:
+--- 7054495
++++ 7054495 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, rate: 2, attack: 0.01, sustain: 0, release: 0.35
+--- 7054496
++++ 7054496 (sv)
+@@ -0,0 +1 @@
++Men vore det inte trevligt om vi slapp börja precis i början av samplingen varje gång? Eller sluta precis i slutet?
+--- 7054497
++++ 7054497 (sv)
+@@ -0,0 +1 @@
++Välj en startpunkt
