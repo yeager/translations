@@ -56197,5 +56197,96 @@
       "other": "Bland Djangos inbyggda databasbackends stöder MySQL, PostgreSQL och Oracle fönsteruttryck. Stödet för olika funktioner i fönsteruttryck varierar mellan de olika databaserna. Till exempel: kanske alternativen i :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc` inte stöds. Konsultera dokumentationen för din databas vid behov."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e21c5edd0f892654804ffc642f3c36d9",
+    "source": {
+      "other": "The ``exclusion`` argument allows excluding rows (:attr:`~WindowFrameExclusion.CURRENT_ROW`), groups (:attr:`~WindowFrameExclusion.GROUP`), and ties (:attr:`~WindowFrameExclusion.TIES`) from the window frames on supported databases:"
+    },
+    "target": {
+      "other": "Med argumentet ``exclusion`` kan du utesluta rader (:attr:`~WindowFrameExclusion.CURRENT_ROW`), grupper (:attr:`~WindowFrameExclusion.GROUP`) och jämbördiga rader (:attr:`~WindowFrameExclusion.TIES`) från fönsterramarna i databaser som stöder detta:"
+    },
+    "previous_target": {
+      "other": "Med argumentet ``exclusion`` kan du utesluta rader (:attr:`~WindowFrameExclusion.CURRENT_ROW`), grupper (:attr:`~WindowFrameExclusion.GROUP`) och band (:attr:`~WindowFrameExclusion.TIES`) från fönsterramarna i databaser som stöds:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e9d09f129bac8f4deb3b0fa0cdf3ab2",
+    "source": {
+      "other": "Frames narrow the rows that are used for computing the result. They shift from some start point to some specified end point. Frames can be used with and without partitions, but it's often a good idea to specify an ordering of the window to ensure a deterministic result. In a frame, a peer in a frame is a row with an equivalent value, or all rows if an ordering clause isn't present."
+    },
+    "target": {
+      "other": "Ramar begränsar de rader som används för att beräkna resultatet. De sträcker sig från en startpunkt till en angiven slutpunkt. Ramar kan användas med och utan partitioner, men det är ofta klokt att ange en ordning för fönstret för att säkerställa ett deterministiskt resultat. I en ram är en jämbördig rad en rad med ett likvärdigt värde, eller vilken rad som helst om en ordningsklausul saknas."
+    },
+    "previous_target": {
+      "other": "Ramar begränsar de rader som används för att beräkna resultatet. De flyttas från en viss startpunkt till en viss angiven slutpunkt. Ramar kan användas med eller utan partitioner, men det är ofta en bra idé att ange en ordning för fönstret för att säkerställa ett deterministiskt resultat. I en ram är en peer i en ram en rad med ett likvärdigt värde, eller alla rader om det inte finns någon ordningsbestämmelse."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a30e0ca1b354a69b759da5a42f0eb7ac",
+    "source": {
+      "other": "The accepted values for the ``start`` and ``end`` arguments are ``None``, an integer, or zero. A negative integer for ``start`` results in ``N PRECEDING``, while ``None`` yields ``UNBOUNDED PRECEDING``. In ``ROWS`` mode, a positive integer can be used for ``start`` resulting in ``N FOLLOWING``. Positive integers are accepted for ``end`` and results in ``N FOLLOWING``. In ``ROWS`` mode, a negative integer can be used for ``end`` resulting in ``N PRECEDING``. For both ``start`` and ``end``, zero will return ``CURRENT ROW``."
+    },
+    "target": {
+      "other": "Tillåtna värden för argumenten ``start`` och ``end`` är ``None``, ett heltal eller noll. Ett negativt heltal för ``start`` ger ``N PRECEDING``, medan ``None`` ger ``UNBOUNDED PRECEDING``. I läget ``ROWS`` kan ett positivt heltal för ``start`` ge ``N FOLLOWING``. Positiva heltal för ``end`` ger ``N FOLLOWING``. I läget ``ROWS`` kan ett negativt heltal för ``end`` ge ``N PRECEDING``. För både ``start`` och ``end`` ger noll ``CURRENT ROW``."
+    },
+    "previous_target": {
+      "other": "De accepterade värdena för argumenten ``start`` och ``end`` är ``None``, ett heltal eller noll. Ett negativt heltal för ``start`` resulterar i ``N PRECEDING``, medan ``None`` ger ``UNBOUNDED PRECEDING``. I läget ``ROWS`` kan ett positivt heltal användas för ``start``, vilket resulterar i ``N FOLLOWING``. Positiva heltal accepteras för ``slut`` och resulterar i ``N FOLLOWING``. I läget ``ROWS`` kan ett negativt heltal användas för ``end`` vilket resulterar i ``N PRECEDING``. För både ``start`` och ``end`` kommer noll att returnera ``CURRENT ROW``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:82aab4c0b5a29c48a2d6bd3a719482f8",
+    "source": {
+      "other": "There's a difference in what ``CURRENT ROW`` includes. When specified in ``ROWS`` mode, the frame starts or ends with the current row. When specified in ``RANGE`` mode, the frame starts or ends at the first or last peer according to the ordering clause. Thus, ``RANGE CURRENT ROW`` evaluates the expression for rows which have the same value specified by the ordering. Because the template includes both the ``start`` and ``end`` points, this may be expressed with::"
+    },
+    "target": {
+      "other": "Det finns en skillnad i vad ``CURRENT ROW`` omfattar. I läget ``ROWS`` börjar eller slutar ramen med den aktuella raden. I läget ``RANGE`` börjar eller slutar ramen med den första eller sista jämbördiga raden enligt ordningsklausulen. ``RANGE CURRENT ROW`` utvärderar alltså uttrycket för rader som har samma värde enligt ordningen. Eftersom mallen innehåller både ``start`` och ``end`` kan detta uttryckas så här::"
+    },
+    "previous_target": {
+      "other": "Det finns en skillnad i vad ``CURRENT ROW`` inkluderar. När det anges i läget ``ROWS`` börjar eller slutar ramen med den aktuella raden. När den anges i läget ``RANGE`` startar eller slutar ramen vid den första eller sista peer enligt orderklausulen. Således utvärderar ``RANGE CURRENT ROW`` uttrycket för rader som har samma värde som specificeras av ordningsföljden. Eftersom mallen innehåller både ``start``- och ``slut``-punkter kan detta uttryckas med::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e43d012879fcb746c19a4e698e8b98c7",
+    "source": {
+      "other": "If a movie's \"peers\" are described as movies released by the same studio in the same genre in the same year, this ``RowRange`` example annotates each movie with the average rating of a movie's two prior and two following peers:"
+    },
+    "target": {
+      "other": "Om en films ”jämbördiga” filmer är filmer som släppts av samma studio i samma genre under samma år, annoterar detta ``RowRange``-exempel varje film med genomsnittsbetyget för dess två föregående och två efterföljande jämbördiga filmer:"
+    },
+    "previous_target": {
+      "other": "Om en films \"jämlikar\" beskrivs som filmer som släppts av samma studio i samma genre under samma år, kommenterar detta ``RowRange``-exempel varje film med det genomsnittliga betyget för filmens två föregående och två efterföljande jämlikar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c12ff3a257248a42bc0efe218c6d38e9",
+    "source": {
+      "other": "Expression API"
+    },
+    "target": {
+      "other": "Uttrycks-API"
+    },
+    "previous_target": {
+      "other": "Uttryck API"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0b652c19cb368a7acb701f3f1f92695f",
+    "source": {
+      "other": "Query expressions implement the :ref:`query expression API <query-expression>`, but also expose a number of extra methods and attributes listed below. All query expressions must inherit from ``Expression()`` or a relevant subclass."
+    },
+    "target": {
+      "other": "Frågeuttryck implementerar :ref:`API:et för frågeuttryck <query-expression>`, men exponerar också ett antal extra metoder och attribut som listas nedan. Alla frågeuttryck måste ärva från ``Expression()`` eller en relevant underklass."
+    },
+    "previous_target": {
+      "other": "Frågeuttryck implementerar :ref:`query expression API <query-expression>`, men exponerar också ett antal extra metoder och attribut som listas nedan. Alla frågeuttryck måste ärva från ``Expression()`` eller en relevant underklass."
+    },
+    "readback_verified": true
   }
 ]
