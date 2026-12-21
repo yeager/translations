@@ -506,3 +506,7 @@ En svensk Android-metadatapost verifierad på Weblate. L10n-lint, svlang, TBX oc
 ## bluemoon-android
 
 9 svenska butikstexter verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. App-komponenten saknar svensk översättningsresurs (404); butikstexterna är klara. Senaste GitLab-release v1.3.0 (2026-10-31).
+
+## outertune
+
+258 svenska strängar inklusive pluraler verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v0.10.1 (2025-12-19).
