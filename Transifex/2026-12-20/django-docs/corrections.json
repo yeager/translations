@@ -35722,5 +35722,174 @@
       "other": "Alla hooks som returnerar en ``ModelAdmin``-egenskap returnerar själva egenskapen snarare än en kopia av dess värde. Dynamisk modifiering av värdet kan leda till överraskande resultat."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3d5dcd715ed9d2dc87f551f484da6813",
+    "source": {
+      "other": "The ``get_search_results`` method modifies the list of objects displayed into those that match the provided search term. It accepts the request, a queryset that applies the current filters, and the user-provided search term. It returns a tuple containing a queryset modified to implement the search, and a boolean indicating if the results may contain duplicates."
+    },
+    "target": {
+      "other": "Metoden ``get_search_results`` begränsar listan med objekt till dem som matchar söktermen. Den tar emot begäran, ett queryset med de aktuella filtren och användarens sökterm. Den returnerar en tupel med ett queryset som anpassats för sökningen och ett booleskt värde som anger om resultaten kan innehålla dubbletter."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_search_results`` ändrar listan över objekt som visas till de som matchar den angivna söktermen. Den accepterar begäran, en queryset som tillämpar de aktuella filtren och den sökterm som användaren angett. Den returnerar en tupel som innehåller en queryset som modifierats för att genomföra sökningen och en boolean som anger om resultaten kan innehålla dubbletter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3463487dcd4a573bc140e1781bf1b514",
+    "source": {
+      "other": "This method may be overridden with your own custom search method. For example, you might wish to search by an integer field, or use an external tool such as `Solr`_ or `Haystack`_. You must establish if the queryset changes implemented by your search method may introduce duplicates into the results, and return ``True`` in the second element of the return value."
+    },
+    "target": {
+      "other": "Du kan åsidosätta metoden med en egen sökmetod. Du kanske till exempel vill söka i ett heltalsfält eller använda ett externt verktyg som `Solr`_ eller `Haystack`_. Kontrollera om ändringarna i queryset-objektet kan ge dubbletter i resultaten och returnera i så fall ``True`` som det andra elementet."
+    },
+    "previous_target": {
+      "other": "Denna metod kan åsidosättas med din egen anpassade sökmetod. Du kanske t.ex. vill söka efter ett heltalsfält eller använda ett externt verktyg som `Solr`_ eller `Haystack`_. Du måste fastställa om de ändringar i queryset som genomförs av din sökmetod kan leda till dubbletter i resultaten och returnera ``True`` i det andra elementet i returvärdet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6ecad27da411395244298a9437b9d2a1",
+    "source": {
+      "other": "For example, to search by ``name`` and ``age``, you could use::"
+    },
+    "target": {
+      "other": "För att till exempel söka efter ``name`` och ``age`` kan du använda::"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill söka efter ``namn`` och ``ålder`` kan du använda::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6bbd80f0f76698bf6548421d32c3b5e9",
+    "source": {
+      "other": "This implementation is more efficient than ``search_fields = ('name', '=age')`` which results in a string comparison for the numeric field, for example ``... OR UPPER(\"polls_choice\".\"votes\"::text) = UPPER('4')`` on PostgreSQL."
+    },
+    "target": {
+      "other": "Denna implementering är effektivare än ``search_fields = ('name', '=age')``, som leder till en strängjämförelse för det numeriska fältet, till exempel ``... OR UPPER(\"polls_choice\".\"votes\"::text) = UPPER('4')`` i PostgreSQL."
+    },
+    "previous_target": {
+      "other": "Denna implementering är effektivare än ``search_fields = ('name', '= age')`` vilket resulterar i en strängjämförelse för det numeriska fältet, till exempel `` ... ELLER UPPER (\"polls_choice\".\"votes\"::text) = UPPER ('4')`` på PostgreSQL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eb43c8e97e047456bc16dc82f8b42324",
+    "source": {
+      "other": "The ``save_related`` method is given the ``HttpRequest``, the parent ``ModelForm`` instance, the list of inline formsets and a boolean value based on whether the parent is being added or changed. Here you can do any pre- or post-save operations for objects related to the parent. Note that at this point the parent object and its form have already been saved."
+    },
+    "target": {
+      "other": "Metoden ``save_related`` får ett ``HttpRequest``, den överordnade ``ModelForm``-instansen, listan med inbäddade formuläruppsättningar och ett booleskt värde som anger om det överordnade objektet läggs till eller ändras. Här kan du utföra åtgärder före eller efter sparandet för relaterade objekt. Det överordnade objektet och dess formulär har då redan sparats."
+    },
+    "previous_target": {
+      "other": "Metoden ``save_related`` får ``HttpRequest``, den överordnade ``ModelForm``-instansen, listan över inline-formulär och ett boolean-värde som baseras på om den överordnade instansen läggs till eller ändras. Här kan du göra alla för- eller eftersparingsåtgärder för objekt som är relaterade till föräldern. Observera att det överordnade objektet och dess formulär redan har sparats vid denna tidpunkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7700a8cb069287a95fe4299ef80fef4b",
+    "source": {
+      "other": "The ``get_list_display`` method is given the ``HttpRequest`` and is expected to return a ``list`` or ``tuple`` of field names that will be displayed on the changelist view as described above in the :attr:`ModelAdmin.list_display` section."
+    },
+    "target": {
+      "other": "Metoden ``get_list_display`` får ett ``HttpRequest`` och förväntas returnera en ``list`` eller ``tuple`` med fältnamn som ska visas i ändringslistan enligt beskrivningen i :attr:`ModelAdmin.list_display`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_list_display`` ges ``HttpRequest`` och förväntas returnera en ``lista`` eller ``tupel`` med fältnamn som kommer att visas i vyn med ändringslistan enligt beskrivningen ovan i avsnittet :attr:`ModelAdmin.list_display`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:778e8a87c8bc8a77da52f90dee3bd608",
+    "source": {
+      "other": "The ``get_list_display_links`` method is given the ``HttpRequest`` and the ``list`` or ``tuple`` returned by :meth:`ModelAdmin.get_list_display`. It is expected to return either ``None`` or a ``list`` or ``tuple`` of field names on the changelist that will be linked to the change view, as described in the :attr:`ModelAdmin.list_display_links` section."
+    },
+    "target": {
+      "other": "Metoden ``get_list_display_links`` får ett ``HttpRequest`` och den ``list`` eller ``tuple`` som :meth:`ModelAdmin.get_list_display` returnerar. Den förväntas returnera ``None`` eller en ``list`` eller ``tuple`` med fältnamn i ändringslistan som ska länkas till ändringsvyn, enligt :attr:`ModelAdmin.list_display_links`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_list_display_links`` får ``HttpRequest`` och den ``list`` eller ``tuple`` som returneras av :meth:`ModelAdmin.get_list_display`. Den förväntas returnera antingen ``None`` eller en ``list`` eller ``tuple`` med fältnamn på changelistan som kommer att länkas till ändringsvyn, enligt beskrivningen i avsnittet :attr:`ModelAdmin.list_display_links`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a354a8e360da4cced1019592ad8ee504",
+    "source": {
+      "other": "The ``get_exclude`` method is given the ``HttpRequest`` and the ``obj`` being edited (or ``None`` on an add form) and is expected to return a list of fields, as described in :attr:`ModelAdmin.exclude`."
+    },
+    "target": {
+      "other": "Metoden ``get_exclude`` får ett ``HttpRequest`` och objektet ``obj`` som redigeras (eller ``None`` i ett formulär för tillägg) och förväntas returnera en lista med fält enligt :attr:`ModelAdmin.exclude`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_exclude`` får ``HttpRequest`` och ``obj`` som redigeras (eller ``None`` i ett add-formulär) och förväntas returnera en lista med fält, enligt beskrivningen i :attr:`ModelAdmin.exclude`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32593e3e95a28b135d6b5d828a301733",
+    "source": {
+      "other": "The ``get_fields`` method is given the ``HttpRequest`` and the ``obj`` being edited (or ``None`` on an add form) and is expected to return a list of fields, as described above in the :attr:`ModelAdmin.fields` section."
+    },
+    "target": {
+      "other": "Metoden ``get_fields`` får ett ``HttpRequest`` och objektet ``obj`` som redigeras (eller ``None`` i ett formulär för tillägg) och förväntas returnera en lista med fält enligt :attr:`ModelAdmin.fields`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_fields`` får ``HttpRequest`` och ``obj`` som redigeras (eller ``None`` i ett add-formulär) och förväntas returnera en lista med fält, enligt beskrivningen ovan i avsnittet :attr:`ModelAdmin.fields`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:84bcc512a08dc0421ad4370c18d15d2f",
+    "source": {
+      "other": "The ``get_fieldsets`` method is given the ``HttpRequest`` and the ``obj`` being edited (or ``None`` on an add form) and is expected to return a list of 2-tuples, in which each 2-tuple represents a ``<fieldset>`` on the admin form page, as described above in the :attr:`ModelAdmin.fieldsets` section."
+    },
+    "target": {
+      "other": "Metoden ``get_fieldsets`` får ett ``HttpRequest`` och objektet ``obj`` som redigeras (eller ``None`` i ett formulär för tillägg). Den förväntas returnera en lista med 2-tupler där varje tupel motsvarar ett ``<fieldset>`` på administrationens formulärsida, enligt :attr:`ModelAdmin.fieldsets`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_fieldsets`` får ``HttpRequest`` och ``obj`` som redigeras (eller ``None`` på ett add-formulär) och förväntas returnera en lista med 2-tupler, där varje 2-tupel representerar en ``<fieldset>`` på admin-formulärsidan, enligt beskrivningen ovan i avsnittet :attr:`ModelAdmin.fieldsets`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7322484e8dcbabcce643ebbf1ba6316f",
+    "source": {
+      "other": "The ``get_list_filter`` method is given the ``HttpRequest`` and is expected to return the same kind of sequence type as for the :attr:`~ModelAdmin.list_filter` attribute."
+    },
+    "target": {
+      "other": "Metoden ``get_list_filter`` får ett ``HttpRequest`` och förväntas returnera samma typ av sekvens som attributet :attr:`~ModelAdmin.list_filter`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_list_filter`` ges ``HttpRequest`` och förväntas returnera samma typ av sekvenstyp som för attributet :attr:`~ModelAdmin.list_filter`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:930ae1009e5d669ff1836852c8c1c3cc",
+    "source": {
+      "other": "The ``get_list_select_related`` method is given the ``HttpRequest`` and should return a boolean or list as :attr:`ModelAdmin.list_select_related` does."
+    },
+    "target": {
+      "other": "Metoden ``get_list_select_related`` får ett ``HttpRequest`` och bör returnera ett booleskt värde eller en lista, som :attr:`ModelAdmin.list_select_related`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_list_select_related`` ges till ``HttpRequest`` och bör returnera en boolean eller lista som :attr:`ModelAdmin.list_select_related` gör."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4fd024941650f0aac8df8d0ab8cc4ec2",
+    "source": {
+      "other": "The ``get_search_fields`` method is given the ``HttpRequest`` and is expected to return the same kind of sequence type as for the :attr:`~ModelAdmin.search_fields` attribute."
+    },
+    "target": {
+      "other": "Metoden ``get_search_fields`` får ett ``HttpRequest`` och förväntas returnera samma typ av sekvens som attributet :attr:`~ModelAdmin.search_fields`."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_search_fields`` ges ``HttpRequest`` och förväntas returnera samma typ av sekvenstyp som för attributet :attr:`~ModelAdmin.search_fields`."
+    },
+    "readback_verified": true
   }
 ]
