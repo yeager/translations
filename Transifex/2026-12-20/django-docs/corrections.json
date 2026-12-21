@@ -61865,5 +61865,70 @@
       "other": "Att utvärdera en queryset med ``select_for_update()`` i autocommit-läge på backends som stöder ``SELECT ... FOR UPDATE`` är ett :exc:`~django.db.transaction.TransactionManagementError`-fel eftersom raderna inte är låsta i det fallet. Om det var tillåtet skulle detta underlätta datakorruption och kan lätt orsakas av anropande kod som förväntar sig att köras i en transaktion utanför en transaktion."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:06ed13829418b2124e588686beef6576",
+    "source": {
+      "other": "Using ``select_for_update()`` on backends which do not support ``SELECT ... FOR UPDATE`` (such as SQLite) will have no effect. ``SELECT ... FOR UPDATE`` will not be added to the query, and an error isn't raised if ``select_for_update()`` is used in autocommit mode."
+    },
+    "target": {
+      "other": "Att använda ``select_for_update()`` på bakändar som inte stöder ``SELECT ... FOR UPDATE`` (som SQLite) har ingen effekt. ``SELECT ... FOR UPDATE`` läggs inte till i frågan och inget fel utlöses om ``select_for_update()`` används i automatiskt bekräftelseläge."
+    },
+    "previous_target": {
+      "other": "Att använda ``select_for_update()`` på backends som inte stöder ``SELECT ... FOR UPDATE`` (t.ex. SQLite) har ingen effekt. ``SELECT ... FOR UPDATE`` läggs inte till i frågan och ett fel uppstår inte om ``select_for_update()`` används i autocommit-läge."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5671e086db479cfa5d4ce009692d62f6",
+    "source": {
+      "other": "PostgreSQL doesn't support ``select_for_update()`` with :class:`~django.db.models.expressions.Window` expressions."
+    },
+    "target": {
+      "other": "PostgreSQL stöder inte ``select_for_update()`` med :class:`~django.db.models.expressions.Window`-uttryck."
+    },
+    "previous_target": {
+      "other": "PostgreSQL stöder inte ``select_for_update() `` med :class:`~django.db.models.expressions.Window`-uttryck."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2a227130068d2c204e9eb0efa04ed45c",
+    "source": {
+      "other": "Takes a raw SQL query, executes it, and returns a ``django.db.models.query.RawQuerySet`` instance. This ``RawQuerySet`` instance can be iterated over just like a normal ``QuerySet`` to provide object instances."
+    },
+    "target": {
+      "other": "Tar en rå SQL-fråga, kör den och returnerar en ``django.db.models.query.RawQuerySet``-instans. Du kan iterera över denna ``RawQuerySet``-instans precis som över en vanlig ``QuerySet`` för att få objektinstanser."
+    },
+    "previous_target": {
+      "other": "Tar en rå SQL-fråga, kör den och returnerar en ``django.db.models.query.RawQuerySet``-instans. Denna ``RawQuerySet``-instans kan itereras över precis som en vanlig ``QuerySet`` för att tillhandahålla objektinstanser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f57b2f27ccbfaab43983593113883c4e",
+    "source": {
+      "other": "Operators that return new ``QuerySet``\\s"
+    },
+    "target": {
+      "other": "Operatorer som returnerar nya ``QuerySet``-objekt"
+    },
+    "previous_target": {
+      "other": "Operatorer som returnerar nya ``QuerySet``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:472f020ebfb49c4742d33aff2f21220d",
+    "source": {
+      "other": "Combined querysets must use the same model."
+    },
+    "target": {
+      "other": "Frågemängder som kombineras måste använda samma modell."
+    },
+    "previous_target": {
+      "other": "Kombinerade querysets måste använda samma modell."
+    },
+    "readback_verified": true
   }
 ]
