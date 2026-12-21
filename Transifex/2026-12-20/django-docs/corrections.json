@@ -98174,5 +98174,135 @@
       "other": "Dekoratörerna :func:`~django.test.override_settings` och :func:`~django.test.modify_settings` agerar nu på klassnivå när de används som klassdekoratörer. Som en konsekvens, när man åsidosätter ``setUpClass()`` eller ``tearDownClass()``, bör alltid ``super`` implementationen anropas."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:675a4066d0deff2d5c908f5fc0871a98",
+    "source": {
+      "other": "Database connection reloading between tests"
+    },
+    "target": {
+      "other": "Databasanslutningar återställs mellan tester"
+    },
+    "previous_target": {
+      "other": "Databasanslutning laddas om mellan tester"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d6d0633d1754103f287af4464d2c739b",
+    "source": {
+      "other": "Django previously closed database connections between each test within a ``TestCase``. This is no longer the case as Django now wraps the whole ``TestCase`` within a transaction. If some of your tests relied on the old behavior, you should have them inherit from ``TransactionTestCase`` instead."
+    },
+    "target": {
+      "other": "Django stängde tidigare databasanslutningarna mellan varje test i ett ``TestCase``. Det sker inte längre eftersom Django nu omsluter hela ``TestCase`` i en transaktion. Om några av dina tester förlitade sig på det gamla beteendet bör du låta dem ärva från ``TransactionTestCase`` i stället."
+    },
+    "previous_target": {
+      "other": "Django stängde tidigare databasanslutningar mellan varje test inom ett ``TestCase``. Detta är inte längre fallet eftersom Django nu omsluter hela ``TestCase`` inom en transaktion. Om några av dina tester förlitade sig på det gamla beteendet, bör du låta dem ärva från ``TransactionTestCase`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9129cc9a7ab2feac9651e4fe002cb2b8",
+    "source": {
+      "other": "Cleanup of the ``django.template`` namespace"
+    },
+    "target": {
+      "other": "Städning av namnrymden ``django.template``"
+    },
+    "previous_target": {
+      "other": "Uppstädning av namnrymden ``django.template``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12aafb8b7117d5b668364ac518734f8d",
+    "source": {
+      "other": "In earlier versions of Django, on a model with a reverse foreign key relationship (for example), ``model._meta.get_all_related_objects()`` returned the relationship as a ``django.db.models.related.RelatedObject`` with the ``model`` attribute set to the source of the relationship. Now, this method returns the relationship as ``django.db.models.fields.related.ManyToOneRel`` (private API ``RelatedObject`` has been removed), and the ``model`` attribute is set to the target of the relationship instead of the source. The source model is accessible on the ``related_model`` attribute instead."
+    },
+    "target": {
+      "other": "I tidigare versioner av Django returnerade exempelvis ``model._meta.get_all_related_objects()`` relationen som ``django.db.models.related.RelatedObject`` för en modell med en omvänd främmande nyckelrelation. Attributet ``model`` pekade då på relationens källmodell. Nu returnerar metoden relationen som ``django.db.models.fields.related.ManyToOneRel``. Det privata API:t ``RelatedObject`` har tagits bort och attributet ``model`` pekar nu på relationens målmodell i stället för källmodellen. Källmodellen finns i attributet ``related_model``."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner av Django, på en modell med en omvänd foreign key-relation (till exempel), returnerade ``model._meta.get_all_related_objects()`` relationen som en ``django.db.models.related.RelatedObject`` med attributet ``model`` inställt på källan till relationen. Nu returnerar denna metod relationen som ``django.db.models.fields.related.ManyToOneRel`` (privata API ``RelatedObject`` har tagits bort), och attributet ``model`` är inställt på målet för relationen istället för källan. Källmodellen är tillgänglig via attributet ``related_model`` i stället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fc7eeb0a3bc0672d57f232bc9590472f",
+    "source": {
+      "other": "To access the source model, you can use a pattern like this to write code that will work with both Django 1.8 and older versions::"
+    },
+    "target": {
+      "other": "Använd ett mönster som detta för att komma åt källmodellen och skriva kod som fungerar med både Django 1.8 och äldre versioner::"
+    },
+    "previous_target": {
+      "other": "För att komma åt källmodellen kan du använda ett mönster som detta för att skriva kod som fungerar med både Django 1.8 och äldre versioner::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6c52bce17865cdcce2989dc209465be",
+    "source": {
+      "other": "Also note that ``get_all_related_objects()`` is deprecated in 1.8."
+    },
+    "target": {
+      "other": "Observera också att ``get_all_related_objects()`` har fasats ut i 1.8."
+    },
+    "previous_target": {
+      "other": "Observera också att ``get_all_related_objects()`` är föråldrad i 1.8."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c2c19ec73b3cb19538a216666a94ecd9",
+    "source": {
+      "other": "The following changes to the database backend API are documented to assist those writing third-party backends in updating their code:"
+    },
+    "target": {
+      "other": "Följande ändringar i databasbakändens API dokumenteras som hjälp för utvecklare som uppdaterar sin kod för bakändar från tredje part:"
+    },
+    "previous_target": {
+      "other": "Följande ändringar av API:et för databasbackend dokumenteras för att hjälpa dem som skriver backend från tredje part att uppdatera sin kod:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f37b7f0aa5fc660f3e85701d42fe3ee6",
+    "source": {
+      "other": "The ``SQLCompiler.as_sql()`` method now takes a ``subquery`` parameter (:ticket:`24164`)."
+    },
+    "target": {
+      "other": "Metoden ``SQLCompiler.as_sql()`` tar nu parametern ``subquery`` (:ticket:`24164`)."
+    },
+    "previous_target": {
+      "other": "Metoden ``SQLCompiler.as_sql() `` tar nu en ``subquery`` parameter (:ticket:`24164`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12c37cadcf35d760e6ff11b2504b111b",
+    "source": {
+      "other": "The ``BaseDatabaseOperations.date_interval_sql()`` method now only takes a ``timedelta`` parameter."
+    },
+    "target": {
+      "other": "Metoden ``BaseDatabaseOperations.date_interval_sql()`` tar nu bara en parameter av typen ``timedelta``."
+    },
+    "previous_target": {
+      "other": "Metoden ``BaseDatabaseOperations.date_interval_sql()`` tar nu bara en ``timedelta`` parameter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5be0ccf434ff37173a80ca667e41eb6d",
+    "source": {
+      "other": "Default autoescaping of functions in ``django.template.defaultfilters``"
+    },
+    "target": {
+      "other": "Standardmässig maskering av specialtecken i funktioner i ``django.template.defaultfilters``"
+    },
+    "previous_target": {
+      "other": "Standard autoescaping av funktioner i ``django.template.defaultfilters``"
+    },
+    "readback_verified": true
   }
 ]
