@@ -654,3 +654,7 @@ Mihon 113, pluraler 6 och TachiyomiJ2K 116 ändringar verifierade på servern. L
 ## getgnulinux
 
 what-is-gnulinux och what-about-source-code verifierade på servern. Källtextens påståenden har återgivits som källtext. Lint, stavning och TBX kontrollerade. Övriga åtta dokumentkomponenter återstår.
+
+## getgnulinux
+
+restrictions, more-details-on-restrictions och what-about-choice verifierade på servern. Lint, stavning och TBX kontrollerade.
