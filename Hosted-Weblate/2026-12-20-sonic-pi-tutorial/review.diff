@@ -2617,3 +2617,132 @@
 +++ 7054885 (sv)
 @@ -0,0 +1 @@
 +Du har tur. I det här avsnittet visar vi precis hur du gör.
+--- 7054886
++++ 7054886 (sv)
+@@ -0,0 +1 @@
++7.1 Styra syntar som spelar
+--- 7054887
++++ 7054887 (sv)
+@@ -0,0 +1 @@
++Styra syntar som spelar
+--- 7054888
++++ 7054888 (sv)
+@@ -0,0 +1 @@
++Hittills har vi bara startat nya ljud och effekter. Men i Sonic Pi kan du också bearbeta och styra ljud som redan spelas. Det gör vi genom att spara en referens till en synt i en variabel:
+--- 7054889
++++ 7054889 (sv)
+@@ -0,0 +1 @@
++s = play 60, release: 5
+--- 7054890
++++ 7054890 (sv)
+@@ -0,0 +1 @@
++Här har vi en körningslokal variabel `s` som representerar synten som spelar tonen 60. Observera att den är *lokal för körningen*. Du kan inte komma åt den från andra körningar, till exempel funktioner.
+--- 7054891
++++ 7054891 (sv)
+@@ -0,0 +1 @@
++När vi har `s` kan vi börja styra synten med funktionen `control`:
+--- 7054892
++++ 7054892 (sv)
+@@ -0,0 +1,7 @@
++s = play 60, release: 5
++sleep 0.5
++control s, note: 65
++sleep 0.5
++control s, note: 67
++sleep 3
++control s, note: 72
+--- 7054893
++++ 7054893 (sv)
+@@ -0,0 +1 @@
++Lägg märke till att vi inte startar fyra olika syntar här. Vi startar bara en synt och ändrar sedan tonhöjden tre gånger medan den spelar.
+--- 7054894
++++ 7054894 (sv)
+@@ -0,0 +1 @@
++Vi kan skicka med alla vanliga tillval till `control`, så du kan styra till exempel `amp:`, `cutoff:` eller `pan:`.
+--- 7054895
++++ 7054895 (sv)
+@@ -0,0 +1 @@
++Tillval som inte kan styras
+--- 7054896
++++ 7054896 (sv)
+@@ -0,0 +1 @@
++Vissa tillval går inte att styra när synten väl har startat. Det gäller alla parametrar för ADSR-kurvan. I hjälpsystemets dokumentation kan du se vilka tillval som går att styra. Om det står *Can not be changed once set* kan du inte ändra tillvalet efter att synten har startat.
+--- 7054897
++++ 7054897 (sv)
+@@ -0,0 +1 @@
++7.2 Styra effekter
+--- 7054898
++++ 7054898 (sv)
+@@ -0,0 +1 @@
++Styra effekter
+--- 7054899
++++ 7054899 (sv)
+@@ -0,0 +1 @@
++Det går också att styra effekter, men det görs på ett lite annorlunda sätt:
+--- 7054900
++++ 7054900 (sv)
+@@ -0,0 +1,10 @@
++with_fx :reverb do |r|
++  play 50
++  sleep 0.5
++  control r, mix: 0.7
++  play 55
++  sleep 1
++  control r, mix: 0.9
++  sleep 1
++  play 62
++end
+--- 7054901
++++ 7054901 (sv)
+@@ -0,0 +1 @@
++I stället för en variabel använder vi parametrarna mellan lodstrecken i do/end-blocket. Mellan `|`-strecken anger vi ett unikt namn för den pågående effekten och använder sedan namnet inuti do/end-blocket. Det fungerar precis som med funktioner som tar parametrar.
+--- 7054902
++++ 7054902 (sv)
+@@ -0,0 +1 @@
++Prova nu att styra några syntar och effekter!
+--- 7054903
++++ 7054903 (sv)
+@@ -0,0 +1 @@
++7.3 Glidande tillval
+--- 7054904
++++ 7054904 (sv)
+@@ -0,0 +1 @@
++Glidande tillval
+--- 7054905
++++ 7054905 (sv)
+@@ -0,0 +1 @@
++När du utforskade syntarnas och effekternas tillval kanske du lade märke till flera som slutar på `_slide`. Du kanske till och med provade dem utan att märka någon effekt. Det beror på att de är särskilda tillval som bara fungerar när du styr syntar, som vi såg i föregående avsnitt.
+--- 7054906
++++ 7054906 (sv)
+@@ -0,0 +1 @@
++Titta på följande exempel:
+--- 7054907
++++ 7054907 (sv)
+@@ -0,0 +1 @@
++Här hör du hur syntens tonhöjd ändras omedelbart vid varje anrop till `control`. Men vi kanske vill att tonhöjden ska glida mellan ändringarna. Eftersom vi styr parametern `note:` behöver vi ställa in syntens parameter `note_slide` för att lägga till ett glid.
+--- 7054908
++++ 7054908 (sv)
+@@ -0,0 +1,7 @@
++s = play 60, release: 5, note_slide: 1
++sleep 0.5
++control s, note: 65
++sleep 0.5
++control s, note: 67
++sleep 3
++control s, note: 72
+--- 7054909
++++ 7054909 (sv)
+@@ -0,0 +1 @@
++Nu hör vi hur tonerna glider mellan anropen till `control`. Det låter fint, eller hur? Du kan få glidet att gå snabbare med en kortare tid, till exempel `note_slide: 0.2`, eller långsammare med en längre tid.
+--- 7054910
++++ 7054910 (sv)
+@@ -0,0 +1 @@
++Varje parameter som går att styra har en motsvarande `_slide`-parameter att experimentera med.
+--- 7054911
++++ 7054911 (sv)
+@@ -0,0 +1 @@
++Glidningen ligger kvar
+--- 7054912
++++ 7054912 (sv)
+@@ -0,0 +1 @@
++När du har ställt in en `_slide`-parameter på en synt som spelar sparas värdet och används varje gång du ändrar motsvarande parameter med ett glid. För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop till `control`.

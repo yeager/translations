@@ -967,3 +967,51 @@ Styra ljud som spelas
 Hittills har vi sett hur du kan starta syntar och samplingar och ändra deras standardtillval, som amplitud, panorering och kurvinställningar. Varje ljud som startas är ett eget ljud med en egen uppsättning tillval som gäller så länge ljudet varar.
 Visst vore det roligt att kunna ändra ett ljuds tillval medan det spelas, ungefär som när du böjer en gitarrsträng medan den fortfarande vibrerar?
 Du har tur. I det här avsnittet visar vi precis hur du gör.
+7.1 Styra syntar som spelar
+Styra syntar som spelar
+Hittills har vi bara startat nya ljud och effekter. Men i Sonic Pi kan du också bearbeta och styra ljud som redan spelas. Det gör vi genom att spara en referens till en synt i en variabel:
+s = play 60, release: 5
+Här har vi en körningslokal variabel `s` som representerar synten som spelar tonen 60. Observera att den är *lokal för körningen*. Du kan inte komma åt den från andra körningar, till exempel funktioner.
+När vi har `s` kan vi börja styra synten med funktionen `control`:
+s = play 60, release: 5
+sleep 0.5
+control s, note: 65
+sleep 0.5
+control s, note: 67
+sleep 3
+control s, note: 72
+Lägg märke till att vi inte startar fyra olika syntar här. Vi startar bara en synt och ändrar sedan tonhöjden tre gånger medan den spelar.
+Vi kan skicka med alla vanliga tillval till `control`, så du kan styra till exempel `amp:`, `cutoff:` eller `pan:`.
+Tillval som inte kan styras
+Vissa tillval går inte att styra när synten väl har startat. Det gäller alla parametrar för ADSR-kurvan. I hjälpsystemets dokumentation kan du se vilka tillval som går att styra. Om det står *Can not be changed once set* kan du inte ändra tillvalet efter att synten har startat.
+7.2 Styra effekter
+Styra effekter
+Det går också att styra effekter, men det görs på ett lite annorlunda sätt:
+with_fx :reverb do |r|
+  play 50
+  sleep 0.5
+  control r, mix: 0.7
+  play 55
+  sleep 1
+  control r, mix: 0.9
+  sleep 1
+  play 62
+end
+I stället för en variabel använder vi parametrarna mellan lodstrecken i do/end-blocket. Mellan `|`-strecken anger vi ett unikt namn för den pågående effekten och använder sedan namnet inuti do/end-blocket. Det fungerar precis som med funktioner som tar parametrar.
+Prova nu att styra några syntar och effekter!
+7.3 Glidande tillval
+Glidande tillval
+När du utforskade syntarnas och effekternas tillval kanske du lade märke till flera som slutar på `_slide`. Du kanske till och med provade dem utan att märka någon effekt. Det beror på att de är särskilda tillval som bara fungerar när du styr syntar, som vi såg i föregående avsnitt.
+Titta på följande exempel:
+Här hör du hur syntens tonhöjd ändras omedelbart vid varje anrop till `control`. Men vi kanske vill att tonhöjden ska glida mellan ändringarna. Eftersom vi styr parametern `note:` behöver vi ställa in syntens parameter `note_slide` för att lägga till ett glid.
+s = play 60, release: 5, note_slide: 1
+sleep 0.5
+control s, note: 65
+sleep 0.5
+control s, note: 67
+sleep 3
+control s, note: 72
+Nu hör vi hur tonerna glider mellan anropen till `control`. Det låter fint, eller hur? Du kan få glidet att gå snabbare med en kortare tid, till exempel `note_slide: 0.2`, eller långsammare med en längre tid.
+Varje parameter som går att styra har en motsvarande `_slide`-parameter att experimentera med.
+Glidningen ligger kvar
+När du har ställt in en `_slide`-parameter på en synt som spelar sparas värdet och används varje gång du ändrar motsvarande parameter med ett glid. För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop till `control`.

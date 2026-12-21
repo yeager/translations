@@ -12,272 +12,240 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 06.1-Adding-FX.md:141
+#: 07.1-Controlling-Running-Synths.md:1
+msgid "7.1 Controlling Running Synths"
+msgstr "7.1 Styra syntar som spelar"
+
+#: 07.1-Controlling-Running-Synths.md:3
+msgid "Controlling Running Synths"
+msgstr "Styra syntar som spelar"
+
+#: 07.1-Controlling-Running-Synths.md:5
 msgid ""
-"Think about the audio flowing from the inside out. The sound of all the code"
-" within the inner do/end block such as `play 50` is first sent to the echo "
-"FX and the sound of the echo FX is in turn sent out to the reverb FX."
+"So far we've only concerned ourselves with triggering new sounds and FX. "
+"However, Sonic Pi gives us the ability to manipulate and control currently "
+"running sounds. We do this by using a variable to capture a reference to a "
+"synth:"
 msgstr ""
-"Tänk på hur ljudet går inifrån och ut. Ljudet från all kod i det inre "
-"do/end-blocket, till exempel `play 50`, skickas först till ekoeffekten. "
-"Ljudet från den skickas sedan vidare till efterklangseffekten."
+"Hittills har vi bara startat nya ljud och effekter. Men i Sonic Pi kan du "
+"också bearbeta och styra ljud som redan spelas. Det gör vi genom att spara "
+"en referens till en synt i en variabel:"
 
-#: 06.1-Adding-FX.md:151
-msgid "Discovering FX"
-msgstr "Upptäck effekter"
+#: 07.1-Controlling-Running-Synths.md:10
+#, no-wrap
+msgid "s = play 60, release: 5"
+msgstr "s = play 60, release: 5"
 
-#: 06.1-Adding-FX.md:153
+#: 07.1-Controlling-Running-Synths.md:14
 msgid ""
-"Sonic Pi ships with a large number of FX for you to play with. To find out "
-"which ones are available, click on FX in the far left of this help system "
-"and you'll see a list of available options. Here's a list of some of my "
-"favourites:"
+"Here, we have a run-local variable `s` which represents the synth playing "
+"note 60. Note that this is *run-local* - you can't access it from other runs"
+" like functions."
 msgstr ""
-"Sonic Pi levereras med många effekter som du kan leka med. Klicka på FX "
-"längst till vänster i hjälpsystemet för att se vilka som finns. Här är några"
-" av mina favoriter"
+"Här har vi en körningslokal variabel `s` som representerar synten som spelar"
+" tonen 60. Observera att den är *lokal för körningen*. Du kan inte komma åt "
+"den från andra körningar, till exempel funktioner."
 
-#: 06.1-Adding-FX.md:158
-msgid "wobble,"
-msgstr "svajning (wobble),"
-
-#: 06.1-Adding-FX.md:159
-msgid "reverb,"
-msgstr "efterklang,"
-
-#: 06.1-Adding-FX.md:160
-msgid "echo,"
-msgstr "eko,"
-
-#: 06.1-Adding-FX.md:161
-msgid "distortion,"
-msgstr "distorsion,"
-
-#: 06.1-Adding-FX.md:162
-msgid "slicer"
-msgstr "slicer"
-
-#: 06.2-FX-in-Practice.md:1
-msgid "6.2 FX in Practice"
-msgstr "6.2 Effekter i praktiken"
-
-#: 06.2-FX-in-Practice.md:3
-msgid "FX in Practice"
-msgstr "Effekter i praktiken"
-
-#: 06.2-FX-in-Practice.md:5
+#: 07.1-Controlling-Running-Synths.md:18
 msgid ""
-"Although they look deceptively simple on the outside, FX are actually quite "
-"complex beasts internally. Their simplicity often entices people to overuse "
-"them in their pieces. This may be fine if you have a powerful machine, but "
-"if - like me - you use a Raspberry Pi to jam with, you need to be careful "
-"about how much work you ask it to do if you want to ensure the beats keep "
-"flowing."
-msgstr ""
-"Effekter ser bedrägligt enkla ut på ytan, men inuti är de faktiskt ganska "
-"komplicerade. Enkelheten får oss ofta att använda för många i våra stycken. "
-"Det kan fungera om du har en kraftfull dator. Men om du som jag använder en "
-"Raspberry Pi för att spela behöver du tänka på hur mycket arbete du ger den "
-"för att takten ska fortsätta flyta."
+"Once we have `s`, we can start controlling it via the `control` function:"
+msgstr "När vi har `s` kan vi börja styra synten med funktionen `control`:"
 
-#: 06.2-FX-in-Practice.md:12
-msgid "Consider this code:"
-msgstr "Titta på den här koden:"
-
-#: 06.2-FX-in-Practice.md:14
+#: 07.1-Controlling-Running-Synths.md:21 07.3-Sliding-Parameters.md:13
 #, no-wrap
 msgid ""
-"loop do\n"
-"  with_fx :reverb do\n"
-"    play 60, release: 0.1\n"
-"    sleep 0.125\n"
-"  end\n"
-"end"
+"s = play 60, release: 5\n"
+"sleep 0.5\n"
+"control s, note: 65\n"
+"sleep 0.5\n"
+"control s, note: 67\n"
+"sleep 3\n"
+"control s, note: 72"
 msgstr ""
-"loop do\n"
-"  with_fx :reverb do\n"
-"    play 60, release: 0.1\n"
-"    sleep 0.125\n"
-"  end\n"
-"end"
+"s = play 60, release: 5\n"
+"sleep 0.5\n"
+"control s, note: 65\n"
+"sleep 0.5\n"
+"control s, note: 67\n"
+"sleep 3\n"
+"control s, note: 72"
 
-#: 06.2-FX-in-Practice.md:23
+#: 07.1-Controlling-Running-Synths.md:31
 msgid ""
-"In this code we're playing note 60 with a very short release time, so it's a"
-" short note. We also want reverb so we've wrapped it in a reverb block. All "
-"good so far. Except..."
+"The thing to notice is that we're not triggering 4 different synths here - "
+"we're just triggering one synth and then change the pitch 3 times "
+"afterwards, while it's playing."
 msgstr ""
-"Här spelar vi tonen 60 med mycket kort utklingningstid, så tonen blir kort. "
-"Vi vill också ha efterklang och har därför lagt den i ett block för "
-"efterklang. Så långt är allt bra. Men …"
+"Lägg märke till att vi inte startar fyra olika syntar här. Vi startar bara "
+"en synt och ändrar sedan tonhöjden tre gånger medan den spelar."
 
-#: 06.2-FX-in-Practice.md:27
+#: 07.1-Controlling-Running-Synths.md:35
 msgid ""
-"Let's look at what the code does. First we have a `loop` which means "
-"everything inside of it is repeated forever. Next we have a `with_fx` block."
-" This means we will create a new reverb FX *every time we loop*. This is "
-"like having a separate FX reverb pedal for every time you pluck a string on "
-"a guitar. It's cool that you can do this, but it's not always what you want."
-" For example, this code will struggle to run nicely on a Raspberry Pi. All "
-"the work of creating the reverb and then waiting until it needs to be "
-"stopped and removed is all handled by `with_fx` for you, but this takes CPU "
-"power which may be precious."
+"We can pass any of the standard opts to `control`, so you can control things"
+" like `amp:`, `cutoff:` or `pan:`."
 msgstr ""
-"Vi tittar på vad koden gör. Först har vi en `loop` som upprepar allt inuti "
-"den för evigt. Sedan har vi ett `with_fx`-block. Det betyder att vi skapar "
-"en ny efterklangseffekt *varje gång loopen körs*. Det är som att ha en "
-"separat efterklangspedal för varje gång du knäpper på en gitarrsträng. Det "
-"är fint att möjligheten finns, men det är inte alltid vad du vill ha. Den "
-"här koden får till exempel svårt att flyta på en Raspberry Pi. `with_fx` "
-"sköter arbetet med att skapa efterklangen och vänta tills den ska stoppas "
-"och tas bort. Det kräver dock processorkraft som kan vara värdefull."
+"Vi kan skicka med alla vanliga tillval till `control`, så du kan styra till "
+"exempel `amp:`, `cutoff:` eller `pan:`."
 
-#: 06.2-FX-in-Practice.md:37
+#: 07.1-Controlling-Running-Synths.md:38
+msgid "Non-controllable Options"
+msgstr "Tillval som inte kan styras"
+
+#: 07.1-Controlling-Running-Synths.md:40
 msgid ""
-"How do we make it more similar to a traditional setup where our guitarist "
-"has just *one* reverb pedal which all sounds pass through? Simple:"
+"Some of the opts can't be controlled once the synth has started. This is the"
+" case for all the ADSR envelope parameters. You can find out which opts are "
+"controllable by looking at their documentation in the help system. If the "
+"documentation says *Can not be changed once set*, you know it's not possible"
+" to control the opt after the synth has started."
 msgstr ""
-"Hur gör vi det mer likt en vanlig uppsättning där gitarristen har *en enda* "
-"efterklangspedal som alla ljud går genom? Enkelt"
+"Vissa tillval går inte att styra när synten väl har startat. Det gäller alla"
+" parametrar för ADSR-kurvan. I hjälpsystemets dokumentation kan du se vilka "
+"tillval som går att styra. Om det står *Can not be changed once set* kan du "
+"inte ändra tillvalet efter att synten har startat."
 
-#: 06.2-FX-in-Practice.md:41
+#: 07.2-Controlling-FX.md:1
+msgid "7.2 Controlling FX"
+msgstr "7.2 Styra effekter"
+
+#: 07.2-Controlling-FX.md:3
+msgid "Controlling FX"
+msgstr "Styra effekter"
+
+#: 07.2-Controlling-FX.md:5
+msgid ""
+"It is also possible to control FX, although this is achieved in a slightly "
+"different way:"
+msgstr ""
+"Det går också att styra effekter, men det görs på ett lite annorlunda sätt:"
+
+#: 07.2-Controlling-FX.md:8
 #, no-wrap
 msgid ""
-"with_fx :reverb do\n"
-"  loop do\n"
-"    play 60, release: 0.1\n"
-"    sleep 0.125\n"
-"  end\n"
+"with_fx :reverb do |r|\n"
+"  play 50\n"
+"  sleep 0.5\n"
+"  control r, mix: 0.7\n"
+"  play 55\n"
+"  sleep 1\n"
+"  control r, mix: 0.9\n"
+"  sleep 1\n"
+"  play 62\n"
 "end"
 msgstr ""
-"with_fx :reverb do\n"
-"  loop do\n"
-"    play 60, release: 0.1\n"
-"    sleep 0.125\n"
-"  end\n"
+"with_fx :reverb do |r|\n"
+"  play 50\n"
+"  sleep 0.5\n"
+"  control r, mix: 0.7\n"
+"  play 55\n"
+"  sleep 1\n"
+"  control r, mix: 0.9\n"
+"  sleep 1\n"
+"  play 62\n"
 "end"
 
-#: 06.2-FX-in-Practice.md:50
+#: 07.2-Controlling-FX.md:21
 msgid ""
-"We put our loop *inside* the `with_fx` block. This way we only create a "
-"single reverb for all notes played in our loop. This code is a lot more "
-"efficient and would work fine on a Raspberry Pi."
+"Instead of using a variable, we use the goalpost parameters of the do/end "
+"block. Inside the `|` bars, we need to specify a unique name for our running"
+" FX which we then reference from the containing do/end block. This behaviour"
+" is identical to using parameterised functions."
 msgstr ""
-"Vi lägger loopen *inuti* `with_fx`-blocket. Då skapar vi bara en enda "
-"efterklang för alla toner i loopen. Koden är mycket effektivare och skulle "
-"fungera bra på en Raspberry Pi."
+"I stället för en variabel använder vi parametrarna mellan lodstrecken i "
+"do/end-blocket. Mellan `|`-strecken anger vi ett unikt namn för den pågående"
+" effekten och använder sedan namnet inuti do/end-blocket. Det fungerar "
+"precis som med funktioner som tar parametrar."
 
-#: 06.2-FX-in-Practice.md:54
-msgid "A compromise is to use `with_fx` over an iteration within a loop:"
+#: 07.2-Controlling-FX.md:26
+msgid "Now go and control some synths and FX!"
+msgstr "Prova nu att styra några syntar och effekter!"
+
+#: 07.3-Sliding-Parameters.md:1
+msgid "7.3 Sliding Options"
+msgstr "7.3 Glidande tillval"
+
+#: 07.3-Sliding-Parameters.md:3
+msgid "Sliding Opts"
+msgstr "Glidande tillval"
+
+#: 07.3-Sliding-Parameters.md:5
+msgid ""
+"Whilst exploring the synth and FX opts, you might have noticed that there "
+"are a number of opts ending with `_slide`. You might have even tried calling"
+" them and seeing no effect. This is because they're not normal parameters, "
+"they're special opts that only work when you control synths as introduced in"
+" the previous section."
 msgstr ""
-"En kompromiss är att använda `with_fx` runt en iteration inuti en loop:"
+"När du utforskade syntarnas och effekternas tillval kanske du lade märke "
+"till flera som slutar på `_slide`. Du kanske till och med provade dem utan "
+"att märka någon effekt. Det beror på att de är särskilda tillval som bara "
+"fungerar när du styr syntar, som vi såg i föregående avsnitt."
 
-#: 06.2-FX-in-Practice.md:56
+#: 07.3-Sliding-Parameters.md:11
+msgid "Consider the following example:"
+msgstr "Titta på följande exempel:"
+
+#: 07.3-Sliding-Parameters.md:23
+msgid ""
+"Here, you can hear the synth pitch changing immediately on each `control` "
+"call. However, we might want the pitch to slide between changes. As we're "
+"controlling the `note:` parameter, to add slide, we need to set the "
+"`note_slide` parameter of the synth:"
+msgstr ""
+"Här hör du hur syntens tonhöjd ändras omedelbart vid varje anrop till "
+"`control`. Men vi kanske vill att tonhöjden ska glida mellan ändringarna. "
+"Eftersom vi styr parametern `note:` behöver vi ställa in syntens parameter "
+"`note_slide` för att lägga till ett glid."
+
+#: 07.3-Sliding-Parameters.md:28
 #, no-wrap
 msgid ""
-"loop do\n"
-"  with_fx :reverb do\n"
-"    16.times do\n"
-"      play 60, release: 0.1\n"
-"      sleep 0.125\n"
-"    end\n"
-"  end\n"
-"end"
+"s = play 60, release: 5, note_slide: 1\n"
+"sleep 0.5\n"
+"control s, note: 65\n"
+"sleep 0.5\n"
+"control s, note: 67\n"
+"sleep 3\n"
+"control s, note: 72"
 msgstr ""
-"loop do\n"
-"  with_fx :reverb do\n"
-"    16.times do\n"
-"      play 60, release: 0.1\n"
-"      sleep 0.125\n"
-"    end\n"
-"  end\n"
-"end"
+"s = play 60, release: 5, note_slide: 1\n"
+"sleep 0.5\n"
+"control s, note: 65\n"
+"sleep 0.5\n"
+"control s, note: 67\n"
+"sleep 3\n"
+"control s, note: 72"
 
-#: 06.2-FX-in-Practice.md:67
+#: 07.3-Sliding-Parameters.md:38
 msgid ""
-"This way we've lifted the `with_fx` out of the inner part of the `loop` and "
-"we're now creating a new reverb every 16 notes."
+"Now we hear the notes being bent between the `control` calls. It sounds "
+"nice, doesn't it? You can speed up the slide by using a shorter time such as"
+" `note_slide: 0.2` or slow it down by using a longer slide time."
 msgstr ""
-"Nu har vi lyft ut `with_fx` ur den innersta delen av `loop` och skapar en ny"
-" efterklang var sextonde ton."
+"Nu hör vi hur tonerna glider mellan anropen till `control`. Det låter fint, "
+"eller hur? Du kan få glidet att gå snabbare med en kortare tid, till exempel"
+" `note_slide: 0.2`, eller långsammare med en längre tid."
 
-#: 06.2-FX-in-Practice.md:70
+#: 07.3-Sliding-Parameters.md:43
 msgid ""
-"This is such a common pattern that `with_fx` supports an opt to do exactly "
-"this but without having to write the `16.times` block:"
+"Every parameter that can be controlled has a corresponding `_slide` "
+"parameter for you to play with."
 msgstr ""
-"Det här är så vanligt att `with_fx` har ett tillval för just detta, så att "
-"du slipper skriva blocket med `16.times`:"
+"Varje parameter som går att styra har en motsvarande `_slide`-parameter att "
+"experimentera med."
 
-#: 06.2-FX-in-Practice.md:73
-#, no-wrap
+#: 07.3-Sliding-Parameters.md:46
+msgid "Sliding is sticky"
+msgstr "Glidningen ligger kvar"
+
+#: 07.3-Sliding-Parameters.md:48
 msgid ""
-"loop do\n"
-"  with_fx :reverb, reps: 16 do\n"
-"    play 60, release: 0.1\n"
-"    sleep 0.125\n"
-"  end\n"
-"end"
+"Once you've set a `_slide` parameter on a running synth, it will be "
+"remembered and used every time you slide the corresponding parameter. To "
+"stop sliding you must set the `_slide` value to 0 before the next `control` "
+"call."
 msgstr ""
-"loop do\n"
-"  with_fx :reverb, reps: 16 do\n"
-"    play 60, release: 0.1\n"
-"    sleep 0.125\n"
-"  end\n"
-"end"
-
-#: 06.2-FX-in-Practice.md:82
-msgid ""
-"Both the `reps: 16` and `16.times do` examples will behave identically. The "
-"`reps: 16` essentially repeats the code in the `do/end` block 16 times so "
-"you can use them both interchangeably and choose the one that feels best for"
-" you."
-msgstr ""
-"Exemplen med `reps: 16` och `16.times do` fungerar likadant. `reps: 16` "
-"upprepar koden i `do/end`-blocket 16 gånger. Du kan alltså använda dem "
-"omväxlande och välja det som passar dig bäst."
-
-#: 06.2-FX-in-Practice.md:87
-msgid ""
-"Remember, there are no mistakes, just possibilities. However, some of these "
-"approaches will have a different sound and also different performance "
-"characteristics. So play around and use the approach that sounds best to you"
-" whilst also working within the performance constraints of your platform."
-msgstr ""
-"Kom ihåg att det inte finns några misstag, bara möjligheter. De här sätten "
-"kan dock ge olika ljud och prestanda. Prova dig fram och använd det som "
-"låter bäst för dig och samtidigt fungerar med plattformens "
-"prestandabegränsningar."
-
-#: 07-Control.md:1
-msgid "7 Control"
-msgstr "7 Styrning"
-
-#: 07-Control.md:3
-msgid "Controlling running sounds"
-msgstr "Styra ljud som spelas"
-
-#: 07-Control.md:5
-msgid ""
-"So far we've looked at how you can trigger synths and samples, and also how "
-"to change their default opts such as amplitude, pan, envelope settings and "
-"more. Each sound triggered is essentially its own sound with its own list of"
-" options set for the duration of the sound."
-msgstr ""
-"Hittills har vi sett hur du kan starta syntar och samplingar och ändra deras"
-" standardtillval, som amplitud, panorering och kurvinställningar. Varje ljud"
-" som startas är ett eget ljud med en egen uppsättning tillval som gäller så "
-"länge ljudet varar."
-
-#: 07-Control.md:11
-msgid ""
-"Wouldn't it also be cool if you could change a sound's opts whilst it's "
-"still playing, just like you might bend a string of a guitar whilst it's "
-"still vibrating?"
-msgstr ""
-"Visst vore det roligt att kunna ändra ett ljuds tillval medan det spelas, "
-"ungefär som när du böjer en gitarrsträng medan den fortfarande vibrerar?"
-
-#: 07-Control.md:15
-msgid "You're in luck - this section will show you how to do exactly this."
-msgstr "Du har tur. I det här avsnittet visar vi precis hur du gör."
+"När du har ställt in en `_slide`-parameter på en synt som spelar sparas "
+"värdet och används varje gång du ändrar motsvarande parameter med ett glid. "
+"För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop "
+"till `control`."

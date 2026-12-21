@@ -7148,5 +7148,356 @@
     "new": [
       "Du har tur. I det här avsnittet visar vi precis hur du gör."
     ]
+  },
+  {
+    "id": 7054886,
+    "context": "7054886",
+    "source": [
+      "7.1 Controlling Running Synths"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "7.1 Styra syntar som spelar"
+    ]
+  },
+  {
+    "id": 7054887,
+    "context": "7054887",
+    "source": [
+      "Controlling Running Synths"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Styra syntar som spelar"
+    ]
+  },
+  {
+    "id": 7054888,
+    "context": "7054888",
+    "source": [
+      "So far we've only concerned ourselves with triggering new sounds and FX. However, Sonic Pi gives us the ability to manipulate and control currently running sounds. We do this by using a variable to capture a reference to a synth:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hittills har vi bara startat nya ljud och effekter. Men i Sonic Pi kan du också bearbeta och styra ljud som redan spelas. Det gör vi genom att spara en referens till en synt i en variabel:"
+    ]
+  },
+  {
+    "id": 7054889,
+    "context": "7054889",
+    "source": [
+      "s = play 60, release: 5"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "s = play 60, release: 5"
+    ]
+  },
+  {
+    "id": 7054890,
+    "context": "7054890",
+    "source": [
+      "Here, we have a run-local variable `s` which represents the synth playing note 60. Note that this is *run-local* - you can't access it from other runs like functions."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här har vi en körningslokal variabel `s` som representerar synten som spelar tonen 60. Observera att den är *lokal för körningen*. Du kan inte komma åt den från andra körningar, till exempel funktioner."
+    ]
+  },
+  {
+    "id": 7054891,
+    "context": "7054891",
+    "source": [
+      "Once we have `s`, we can start controlling it via the `control` function:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När vi har `s` kan vi börja styra synten med funktionen `control`:"
+    ]
+  },
+  {
+    "id": 7054892,
+    "context": "7054892",
+    "source": [
+      "s = play 60, release: 5\nsleep 0.5\ncontrol s, note: 65\nsleep 0.5\ncontrol s, note: 67\nsleep 3\ncontrol s, note: 72"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "s = play 60, release: 5\nsleep 0.5\ncontrol s, note: 65\nsleep 0.5\ncontrol s, note: 67\nsleep 3\ncontrol s, note: 72"
+    ]
+  },
+  {
+    "id": 7054893,
+    "context": "7054893",
+    "source": [
+      "The thing to notice is that we're not triggering 4 different synths here - we're just triggering one synth and then change the pitch 3 times afterwards, while it's playing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till att vi inte startar fyra olika syntar här. Vi startar bara en synt och ändrar sedan tonhöjden tre gånger medan den spelar."
+    ]
+  },
+  {
+    "id": 7054894,
+    "context": "7054894",
+    "source": [
+      "We can pass any of the standard opts to `control`, so you can control things like `amp:`, `cutoff:` or `pan:`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan skicka med alla vanliga tillval till `control`, så du kan styra till exempel `amp:`, `cutoff:` eller `pan:`."
+    ]
+  },
+  {
+    "id": 7054895,
+    "context": "7054895",
+    "source": [
+      "Non-controllable Options"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tillval som inte kan styras"
+    ]
+  },
+  {
+    "id": 7054896,
+    "context": "7054896",
+    "source": [
+      "Some of the opts can't be controlled once the synth has started. This is the case for all the ADSR envelope parameters. You can find out which opts are controllable by looking at their documentation in the help system. If the documentation says *Can not be changed once set*, you know it's not possible to control the opt after the synth has started."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa tillval går inte att styra när synten väl har startat. Det gäller alla parametrar för ADSR-kurvan. I hjälpsystemets dokumentation kan du se vilka tillval som går att styra. Om det står *Can not be changed once set* kan du inte ändra tillvalet efter att synten har startat."
+    ]
+  },
+  {
+    "id": 7054897,
+    "context": "7054897",
+    "source": [
+      "7.2 Controlling FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "7.2 Styra effekter"
+    ]
+  },
+  {
+    "id": 7054898,
+    "context": "7054898",
+    "source": [
+      "Controlling FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Styra effekter"
+    ]
+  },
+  {
+    "id": 7054899,
+    "context": "7054899",
+    "source": [
+      "It is also possible to control FX, although this is achieved in a slightly different way:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det går också att styra effekter, men det görs på ett lite annorlunda sätt:"
+    ]
+  },
+  {
+    "id": 7054900,
+    "context": "7054900",
+    "source": [
+      "with_fx :reverb do |r|\n  play 50\n  sleep 0.5\n  control r, mix: 0.7\n  play 55\n  sleep 1\n  control r, mix: 0.9\n  sleep 1\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do |r|\n  play 50\n  sleep 0.5\n  control r, mix: 0.7\n  play 55\n  sleep 1\n  control r, mix: 0.9\n  sleep 1\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054901,
+    "context": "7054901",
+    "source": [
+      "Instead of using a variable, we use the goalpost parameters of the do/end block. Inside the `|` bars, we need to specify a unique name for our running FX which we then reference from the containing do/end block. This behaviour is identical to using parameterised functions."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I stället för en variabel använder vi parametrarna mellan lodstrecken i do/end-blocket. Mellan `|`-strecken anger vi ett unikt namn för den pågående effekten och använder sedan namnet inuti do/end-blocket. Det fungerar precis som med funktioner som tar parametrar."
+    ]
+  },
+  {
+    "id": 7054902,
+    "context": "7054902",
+    "source": [
+      "Now go and control some synths and FX!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova nu att styra några syntar och effekter!"
+    ]
+  },
+  {
+    "id": 7054903,
+    "context": "7054903",
+    "source": [
+      "7.3 Sliding Options"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "7.3 Glidande tillval"
+    ]
+  },
+  {
+    "id": 7054904,
+    "context": "7054904",
+    "source": [
+      "Sliding Opts"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Glidande tillval"
+    ]
+  },
+  {
+    "id": 7054905,
+    "context": "7054905",
+    "source": [
+      "Whilst exploring the synth and FX opts, you might have noticed that there are a number of opts ending with `_slide`. You might have even tried calling them and seeing no effect. This is because they're not normal parameters, they're special opts that only work when you control synths as introduced in the previous section."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du utforskade syntarnas och effekternas tillval kanske du lade märke till flera som slutar på `_slide`. Du kanske till och med provade dem utan att märka någon effekt. Det beror på att de är särskilda tillval som bara fungerar när du styr syntar, som vi såg i föregående avsnitt."
+    ]
+  },
+  {
+    "id": 7054906,
+    "context": "7054906",
+    "source": [
+      "Consider the following example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta på följande exempel:"
+    ]
+  },
+  {
+    "id": 7054907,
+    "context": "7054907",
+    "source": [
+      "Here, you can hear the synth pitch changing immediately on each `control` call. However, we might want the pitch to slide between changes. As we're controlling the `note:` parameter, to add slide, we need to set the `note_slide` parameter of the synth:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här hör du hur syntens tonhöjd ändras omedelbart vid varje anrop till `control`. Men vi kanske vill att tonhöjden ska glida mellan ändringarna. Eftersom vi styr parametern `note:` behöver vi ställa in syntens parameter `note_slide` för att lägga till ett glid."
+    ]
+  },
+  {
+    "id": 7054908,
+    "context": "7054908",
+    "source": [
+      "s = play 60, release: 5, note_slide: 1\nsleep 0.5\ncontrol s, note: 65\nsleep 0.5\ncontrol s, note: 67\nsleep 3\ncontrol s, note: 72"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "s = play 60, release: 5, note_slide: 1\nsleep 0.5\ncontrol s, note: 65\nsleep 0.5\ncontrol s, note: 67\nsleep 3\ncontrol s, note: 72"
+    ]
+  },
+  {
+    "id": 7054909,
+    "context": "7054909",
+    "source": [
+      "Now we hear the notes being bent between the `control` calls. It sounds nice, doesn't it? You can speed up the slide by using a shorter time such as `note_slide: 0.2` or slow it down by using a longer slide time."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu hör vi hur tonerna glider mellan anropen till `control`. Det låter fint, eller hur? Du kan få glidet att gå snabbare med en kortare tid, till exempel `note_slide: 0.2`, eller långsammare med en längre tid."
+    ]
+  },
+  {
+    "id": 7054910,
+    "context": "7054910",
+    "source": [
+      "Every parameter that can be controlled has a corresponding `_slide` parameter for you to play with."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje parameter som går att styra har en motsvarande `_slide`-parameter att experimentera med."
+    ]
+  },
+  {
+    "id": 7054911,
+    "context": "7054911",
+    "source": [
+      "Sliding is sticky"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Glidningen ligger kvar"
+    ]
+  },
+  {
+    "id": 7054912,
+    "context": "7054912",
+    "source": [
+      "Once you've set a `_slide` parameter on a running synth, it will be remembered and used every time you slide the corresponding parameter. To stop sliding you must set the `_slide` value to 0 before the next `control` call."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du har ställt in en `_slide`-parameter på en synt som spelar sparas värdet och används varje gång du ändrar motsvarande parameter med ett glid. För att stoppa glidningen måste du sätta `_slide` till 0 före nästa anrop till `control`."
+    ]
   }
 ]
