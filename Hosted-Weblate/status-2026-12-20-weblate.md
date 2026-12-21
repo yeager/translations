@@ -1198,3 +1198,7 @@ Release v0.10.8 (2026-12-13). 107/341 → 341/341, 234 new, 0 fuzzy. Qt TS compi
 ## Rnote
 
 Release v0.14.2 (2026-05-01). 140/596 → 596/596, 456 new, 0 fuzzy. PO compiled with msgfmt, multiline and accelerator checks fixed. Lint, spelling, svlang and TBX run. API values verified.
+
+## Irori
+
+Release v1.6.8 (2026-12-20). UI 692/720 → 720/720; shell 383/391 → 391/391; bigpicture 627/643 → 643/643; game 1 204/1 261 → 1 261/1 261. 109 new, 0 fuzzy. JSON, lint, spelling, svlang, TBX and placeholder checks run. Server values verified via API. Library and manage became locked during review; upload returned HTTP 403. Local drafts retained (82 and 181 strings). Settings already 3 568/3 568. Retry locked components when unlocked.
