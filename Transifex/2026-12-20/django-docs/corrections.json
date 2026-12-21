@@ -28884,5 +28884,96 @@
       "other": "Även om du kan komma åt modellklasser enligt beskrivningen ovan bör du undvika att interagera med databasen i din :meth:`ready`-implementation. Detta omfattar modellmetoder som kör frågor (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, manager-metoder med mera) och råa SQL-frågor via ``django.db.connection``. Metoden :meth:`ready` körs när varje hanteringskommando startas. Även om testdatabasens konfiguration är separat från produktionsinställningarna skulle till exempel ``manage.py test`` ändå köra vissa frågor mot **produktionsdatabasen**!"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c957cbdb3c13382f76af45ef03e8493",
+    "source": {
+      "other": "The namespace package actually has only a single location (i.e. is not spread across more than one directory.)"
+    },
+    "target": {
+      "other": "Namnrymdspaketet finns faktiskt bara på en plats (det är alltså inte utspritt över flera kataloger)."
+    },
+    "previous_target": {
+      "other": "Namnrymdspaketet har faktiskt bara en enda plats (dvs. det är inte utspritt över mer än en katalog)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e97b22097330f1367f0185e20db1a01",
+    "source": {
+      "other": "If neither of these conditions is met, Django will raise :exc:`~django.core.exceptions.ImproperlyConfigured`."
+    },
+    "target": {
+      "other": "Om inget av dessa villkor uppfylls utlöser Django undantaget :exc:`~django.core.exceptions.ImproperlyConfigured`."
+    },
+    "previous_target": {
+      "other": "Om inget av dessa villkor uppfylls kommer Django att ge upphov till :exc:`~django.core.exceptions.ImproperlyConfigured`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ecb3436fccd00954310f9868663ac404",
+    "source": {
+      "other": "Boolean attribute that is set to ``True`` after the registry is fully populated and all :meth:`AppConfig.ready` methods are called."
+    },
+    "target": {
+      "other": "Booleskt attribut som sätts till ``True`` när registret har fyllts helt och alla :meth:`AppConfig.ready`-metoder har anropats."
+    },
+    "previous_target": {
+      "other": "Booleskt attribut som sätts till ``True`` när registret är helt fyllt och alla :meth:`AppConfig.ready`-metoder har anropats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8f3541d909c8c77fd106cb7571d91be",
+    "source": {
+      "other": "Returns an iterable of :class:`~django.apps.AppConfig` instances."
+    },
+    "target": {
+      "other": "Returnerar ett itererbart objekt med :class:`~django.apps.AppConfig`-instanser."
+    },
+    "previous_target": {
+      "other": "Returnerar en iterabel av :class:`~django.apps.AppConfig`-instanser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d32b1f169adfa8aa9ee9ce4a915dbc33",
+    "source": {
+      "other": "Returns the :class:`~django.db.models.Model` with the given ``app_label`` and ``model_name``. As a shortcut, this method also accepts a single argument in the form ``app_label.model_name``. ``model_name`` is case-insensitive."
+    },
+    "target": {
+      "other": "Returnerar :class:`~django.db.models.Model` med angivna ``app_label`` och ``model_name``. Som genväg accepterar metoden också ett enda argument i formen ``app_label.model_name``. ``model_name`` är skiftlägesokänsligt."
+    },
+    "previous_target": {
+      "other": "Returnerar :class:`~django.db.models.Model` med de givna ``app_label`` och ``model_name``. Som en genväg accepterar denna metod också ett enda argument i form av ``app_label.model_name``. ``model_name`` är skiftlägesokänsligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:59a73edd1c65f1b8bbaf24bb452df684",
+    "source": {
+      "other": "Setting ``require_ready`` to ``False`` allows looking up models :ref:`while the app registry is being populated <app-loading-process>`, specifically during the second phase where it imports models. Then ``get_model()`` has the same effect as importing the model. The main use case is to configure model classes with settings, such as :setting:`AUTH_USER_MODEL`."
+    },
+    "target": {
+      "other": "Om du sätter ``require_ready`` till ``False`` kan du slå upp modeller :ref:`medan appregistret fylls <app-loading-process>`, närmare bestämt under den andra fasen då modellerna importeras. Då har ``get_model()`` samma effekt som att importera modellen. Det främsta användningsområdet är att konfigurera modellklasser med inställningar, till exempel :setting:`AUTH_USER_MODEL`."
+    },
+    "previous_target": {
+      "other": "Om du ställer in ``require_ready`` till ``False`` kan du leta upp modeller :ref:`medan appregistret fylls på <app-loading-process>`, särskilt under den andra fasen där den importerar modeller. Då har ``get_model()`` samma effekt som att importera modellen. Det huvudsakliga användningsfallet är att konfigurera modellklasser med inställningar, till exempel :setting:`AUTH_USER_MODEL`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e1761835e00f58f5e25da2025202a26d",
+    "source": {
+      "other": "When ``require_ready`` is ``False``, ``get_model()`` returns a model class that may not be fully functional (reverse accessors may be missing, for example) until the app registry is fully populated. For this reason, it's best to leave ``require_ready`` to the default value of ``True`` whenever possible."
+    },
+    "target": {
+      "other": "När ``require_ready`` är ``False`` returnerar ``get_model()`` en modellklass som kanske inte fungerar fullt ut förrän appregistret har fyllts helt. Exempelvis kan omvända åtkomstfunktioner saknas. Därför är det bäst att om möjligt behålla standardvärdet ``True`` för ``require_ready``."
+    },
+    "previous_target": {
+      "other": "När ``require_ready`` är ``False`` returnerar ``get_model()`` en modellklass som kanske inte är helt funktionell (omvända accessorer kan till exempel saknas) förrän appregistret är helt fyllt. Av denna anledning är det bäst att lämna ``require_ready`` till standardvärdet ``True`` när det är möjligt."
+    },
+    "readback_verified": true
   }
 ]
