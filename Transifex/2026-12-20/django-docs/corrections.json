@@ -60851,5 +60851,96 @@
       "other": "Att kedja ``select_related``-anrop fungerar på samma sätt som andra metoder - det vill säga att ``select_related('foo', 'bar')`` är likvärdigt med ``select_related('foo').select_related('bar')``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a84089d7fb6423b2c498192eefb3ae92",
+    "source": {
+      "other": "There may be some situations where you wish to call ``select_related()`` with a lot of related objects, or where you don't know all of the relations. In these cases it is possible to call ``select_related()`` with no arguments. This will follow all non-null foreign keys it can find - nullable foreign keys must be specified. This is not recommended in most cases as it is likely to make the underlying query more complex, and return more data, than is actually needed."
+    },
+    "target": {
+      "other": "Det kan finnas situationer där du vill anropa ``select_related()`` med många relaterade objekt eller inte känner till alla relationer. Då kan du anropa ``select_related()`` utan argument. Det följer alla främmande nycklar som inte kan vara null och som det hittar. Främmande nycklar som kan vara null måste anges uttryckligen. Detta rekommenderas oftast inte eftersom det sannolikt gör den underliggande frågan mer komplex och returnerar mer data än nödvändigt."
+    },
+    "previous_target": {
+      "other": "Det kan finnas situationer där du vill anropa ``select_related()`` med många relaterade objekt, eller där du inte känner till alla relationer. I dessa fall är det möjligt att anropa ``select_related()`` utan argument. Detta kommer att följa alla utländska nycklar som inte är noll - utländska nycklar som kan nollställas måste anges. Detta rekommenderas inte i de flesta fall eftersom det sannolikt kommer att göra den underliggande frågan mer komplex och returnera mer data än vad som faktiskt behövs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d6ea35d14de8a292528c37d4a8eb94c1",
+    "source": {
+      "other": "Calling ``select_related()`` with no arguments is deprecated, and support for it will be removed in Django 2028. Specify the fields to fetch instead."
+    },
+    "target": {
+      "other": "Det är föråldrat att anropa ``select_related()`` utan argument. Stödet tas bort i Django 2028. Ange i stället vilka fält som ska hämtas."
+    },
+    "previous_target": {
+      "other": "Det är föråldrat att anropa ``select_related()`` utan argument; stödet tas bort i Django 2028. Ange i stället vilka fält som ska hämtas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:364d9ed6daf3b3c19b23e679614e1961",
+    "source": {
+      "other": "Returns a ``QuerySet`` that will automatically retrieve the given lookups, each in one extra batch query. Prefetching is a way to optimize database access when you know you'll be accessing related objects later, so you can avoid triggering the on-demand loading behavior of the model instances' :doc:`fetch mode </topics/db/fetch-modes>`."
+    },
+    "target": {
+      "other": "Returnerar en ``QuerySet`` som automatiskt hämtar de angivna uppslagen, vart och ett i en extra samlad fråga. Förhandsinläsning är ett sätt att optimera databasåtkomsten när du vet att du senare kommer att använda relaterade objekt. Då kan du undvika att modellinstansernas :doc:`hämtningsläge </topics/db/fetch-modes>` utlöser inläsning vid behov."
+    },
+    "previous_target": {
+      "other": "Returnerar en ``QuerySet`` som automatiskt hämtar de angivna uppslagen, vart och ett i en extra gruppfråga. Förinläsning är ett sätt att optimera databasåtkomst när du vet att du senare kommer att använda relaterade objekt, så att du kan undvika att utlösa modellinstansernas :doc:`hämtningsläge </topics/db/fetch-modes>` för inläsning vid behov."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3de210649d7ce87ac9ef241421522801",
+    "source": {
+      "other": "``select_related`` works by creating an SQL join and including the fields of the related object in the ``SELECT`` statement. For this reason, ``select_related`` gets the related objects in the same database query. However, to avoid the much larger result set that would result from joining across a 'many' relationship, ``select_related`` is limited to single-valued relationships - foreign key and one-to-one."
+    },
+    "target": {
+      "other": "``select_related`` skapar en SQL-sammanfogning och tar med det relaterade objektets fält i ``SELECT``-satsen. Därför hämtar ``select_related`` de relaterade objekten i samma databasfråga. För att undvika den mycket större resultatmängd som en sammanfogning över en relation med flera värden skulle ge är ``select_related`` begränsad till envärda relationer, främmande nycklar och en-till-en-relationer."
+    },
+    "previous_target": {
+      "other": "``select_related`` fungerar genom att skapa en SQL-joint och inkludera fälten för det relaterade objektet i ``SELECT``-satsen. Av denna anledning får ``select_related`` de relaterade objekten i samma databasfråga. Men för att undvika den mycket större resultatuppsättning som skulle bli resultatet av att länka över en \"många\"-relation, är ``select_related`` begränsad till relationer med en enda värde - främmande nyckel och en-till-en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:25505b967c73cca30ab63f6693bb3c6f",
+    "source": {
+      "other": "``prefetch_related``, on the other hand, does a separate lookup for each relationship, and does the 'joining' in Python. This allows it to prefetch many-to-many, many-to-one, and :class:`~django.contrib.contenttypes.fields.GenericRelation` objects which cannot be done using ``select_related``, in addition to the foreign key and one-to-one relationships that are supported by ``select_related``. It also supports prefetching of :class:`~django.contrib.contenttypes.fields.GenericForeignKey`, however, the queryset for each ``ContentType`` must be provided in the ``querysets`` parameter of :class:`~django.contrib.contenttypes.prefetch.GenericPrefetch`."
+    },
+    "target": {
+      "other": "``prefetch_related`` gör däremot en separat uppslagning för varje relation och utför ”sammanfogningen” i Python. Det gör att metoden kan förhandsläsa många-till-många- och många-till-en-relationer samt :class:`~django.contrib.contenttypes.fields.GenericRelation`-objekt, vilket inte går med ``select_related``. Den stöder även de främmande nycklar och en-till-en-relationer som ``select_related`` stöder. Den stöder också förhandsinläsning av :class:`~django.contrib.contenttypes.fields.GenericForeignKey`, men frågemängden för varje ``ContentType`` måste anges i parametern ``querysets`` i :class:`~django.contrib.contenttypes.prefetch.GenericPrefetch`."
+    },
+    "previous_target": {
+      "other": "``prefetch_related``, å andra sidan, gör en separat sökning för varje relation och gör \"sammanfogningen\" i Python. Detta gör det möjligt att hämta många-till-många, många-till-en och :class:`~django.contrib.contenttypes.fields.GenericRelation`-objekt som inte kan göras med ``select_related``, utöver de främmande nycklar och en-till-en-relationer som stöds av ``select_related``. Den stöder också prefetching av :class:`~django.contrib.contenttypes.fields.GenericForeignKey`, men queryset för varje ``ContentType`` måste tillhandahållas i parametern ``querysets`` i :class:`~django.contrib.contenttypes.prefetch.GenericPrefetch`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:72154998a5f7153b1bff64a00cb35bb2",
+    "source": {
+      "other": "This implies a ``self.toppings.all()`` for each ``Pizza``; now each time ``self.toppings.all()`` is called, instead of having to go to the database for the items, it will find them in a prefetched ``QuerySet`` cache that was populated in a single query."
+    },
+    "target": {
+      "other": "Detta innebär ett anrop till ``self.toppings.all()`` för varje ``Pizza``. När ``self.toppings.all()`` nu anropas behöver objekten inte hämtas från databasen, eftersom de finns i cachen för en i förväg inläst ``QuerySet`` som fylldes med en enda fråga."
+    },
+    "previous_target": {
+      "other": "Detta innebär en ``self.toppings.all()`` för varje ``Pizza``; nu varje gång ``self.toppings.all()`` anropas, i stället för att behöva gå till databasen för objekten, kommer det att hitta dem i en prefetched ``QuerySet`` cache som fylldes i en enda fråga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8a7d4662910f5d6a2c79b4db74f6b235",
+    "source": {
+      "other": "That is, all the relevant toppings will have been fetched in a single query, and used to make ``QuerySet`` instances that have a pre-filled cache of the relevant results; these are then used in the ``self.toppings.all()`` calls."
+    },
+    "target": {
+      "other": "Alla relevanta pålägg har alltså hämtats i en enda fråga och använts för att skapa ``QuerySet``-instanser med en redan fylld cache för de relevanta resultaten. Dessa används sedan i anropen till ``self.toppings.all()``."
+    },
+    "previous_target": {
+      "other": "Det vill säga att alla relevanta toppningar har hämtats i en enda fråga och använts för att skapa ``QuerySet``-instanser som har en förfylld cache av de relevanta resultaten; dessa används sedan i ``self.toppings.all()``-anropen."
+    },
+    "readback_verified": true
   }
 ]
