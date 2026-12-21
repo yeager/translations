@@ -630,3 +630,7 @@ Klient 39, startprogram 120 och redigerare 31 verifierade. Klientens tomma käll
 ## nix-software
 
 Frontend: 248 svenska strängar uppladdade och verifierade. Lint, stavning, TBX och struktur kontrollerade. Kodnycklar bevarade. Senaste release kunde inte verifieras via Codebergs release-API (404).
+
+## mihon
+
+Mihon 113, pluraler 6 och TachiyomiJ2K 116 ändringar verifierade på servern. Lint, stavning, TBX och struktur kontrollerade. Mihon v0.21.3 (2026-10-25), TachiyomiJ2K v1.8.1 (2026-08-15). TachiyomiSY saknar svensk översättningsresurs (404); kräver aktivering. Ordlistan har inga väntande strängar.
