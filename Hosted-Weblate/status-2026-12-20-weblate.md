@@ -1229,3 +1229,7 @@ Release v26.07 (2026-07-09). 239/1 083 → 1 083/1 083, 836 new and 8 fuzzy corr
 ## Wizarr
 
 Release v2026.12.2 (2026-12-21). 96/1 175 → 1 175/1 175, 941 new and 138 fuzzy corrected. PO compiled with msgfmt, lint (0 errors, 36 warnings), spelling, svlang, TBX and placeholder checks run. API values verified with ellipsis normalization.
+
+## Rufin
+
+Release v0.23.0 (2026-12-20). App 1 950/2 368 → 2 368/2 368, 171 new and 247 fuzzy corrected. PO compiled with msgfmt; lint 0 errors, 22 warnings. Spelling, svlang, TBX and placeholder checks run. API values verified.
