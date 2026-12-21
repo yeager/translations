@@ -65986,5 +65986,122 @@
       "other": "Om du vill att svaret ska strömmas från iteratorn till klienten måste du använda klassen :class:`StreamingHttpResponse` istället."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e00f479eea8f401b230985d90551ec6a",
+    "source": {
+      "other": "Setting header fields"
+    },
+    "target": {
+      "other": "Ställa in huvudfält"
+    },
+    "previous_target": {
+      "other": "Ställa in rubrikfält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d35760ac73e172080b559dd4018e9632",
+    "source": {
+      "other": "To set or remove a header field in your response, use :attr:`HttpResponse.headers`:"
+    },
+    "target": {
+      "other": "Använd :attr:`HttpResponse.headers` för att ange eller ta bort ett huvudfält i svaret:"
+    },
+    "previous_target": {
+      "other": "Om du vill ange eller ta bort ett rubrikfält i svaret använder du :attr:`HttpResponse.headers`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b4acd387f508bff174e729cb446d6056",
+    "source": {
+      "other": "You can also manipulate headers by treating your response like a dictionary:"
+    },
+    "target": {
+      "other": "Du kan också ändra huvuden genom att behandla svaret som en ordbok:"
+    },
+    "previous_target": {
+      "other": "Du kan också manipulera rubriker genom att behandla ditt svar som en ordbok:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9d26450ea1dc7af71e6b7468111e6725",
+    "source": {
+      "other": "This proxies to ``HttpResponse.headers``, and is the original interface offered by ``HttpResponse``."
+    },
+    "target": {
+      "other": "Detta gränssnitt vidarebefordrar anrop till ``HttpResponse.headers`` och är det ursprungliga gränssnittet för ``HttpResponse``."
+    },
+    "previous_target": {
+      "other": "Detta proxy till ``HttpResponse.headers``, och är det ursprungliga gränssnittet som erbjuds av ``HttpResponse``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1b01841f1e4981b4edf2c35111286da0",
+    "source": {
+      "other": "When using this interface, unlike a dictionary, ``del`` doesn't raise ``KeyError`` if the header field doesn't exist."
+    },
+    "target": {
+      "other": "Till skillnad från för en ordbok utlöser ``del`` inte ``KeyError`` om huvudfältet saknas när du använder detta gränssnitt."
+    },
+    "previous_target": {
+      "other": "När du använder detta gränssnitt, till skillnad från en ordbok, ger inte ``del`` upphov till ``KeyError`` om rubrikfältet inte finns."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:274c8287f94debdcd5329ea6145393b2",
+    "source": {
+      "other": "You can also set headers on instantiation:"
+    },
+    "target": {
+      "other": "Du kan också ange huvuden när du skapar instansen:"
+    },
+    "previous_target": {
+      "other": "Du kan också ställa in rubriker vid instansiering:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d842272aa72ac90abd7f30beb5be7318",
+    "source": {
+      "other": "For setting the ``Cache-Control`` and ``Vary`` header fields, it is recommended to use the :func:`~django.utils.cache.patch_cache_control` and :func:`~django.utils.cache.patch_vary_headers` methods from :mod:`django.utils.cache`, since these fields can have multiple, comma-separated values. The \"patch\" methods ensure that other values, e.g. added by a middleware, are not removed."
+    },
+    "target": {
+      "other": "För att ange huvudfälten ``Cache-Control`` och ``Vary`` rekommenderas metoderna :func:`~django.utils.cache.patch_cache_control` och :func:`~django.utils.cache.patch_vary_headers` från :mod:`django.utils.cache`, eftersom fälten kan ha flera kommaseparerade värden. Dessa metoder ser till att andra värden, till exempel sådana som ett mellanprogram har lagt till, inte tas bort."
+    },
+    "previous_target": {
+      "other": "För att ställa in rubrikfälten ``Cache-Control`` och ``Vary`` rekommenderas det att använda metoderna :func:`~django.utils.cache.patch_cache_control` och :func:`~django.utils.cache.patch_vary_headers` från :mod:`django.utils.cache`, eftersom dessa fält kan ha flera kommaseparerade värden. \"Patch\"-metoderna säkerställer att andra värden, t.ex. som lagts till av ett mellanprogram, inte tas bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0d7a186f3ff5341416c022720237379",
+    "source": {
+      "other": "HTTP header fields cannot contain newlines. An attempt to set a header field containing a newline character (CR or LF) will raise ``BadHeaderError``"
+    },
+    "target": {
+      "other": "HTTP-huvudfält får inte innehålla radbrytningar. Ett försök att ange ett huvudfält som innehåller ett radbrytningstecken (CR eller LF) utlöser ``BadHeaderError``"
+    },
+    "previous_target": {
+      "other": "HTTP-headerfält kan inte innehålla nya rader. Ett försök att ställa in ett rubrikfält som innehåller ett tecken för nya rader (CR eller LF) kommer att ge upphov till ``BadHeaderError``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:36cf7650bd58fa9f62b26b8141266f63",
+    "source": {
+      "other": "To tell the browser to treat the response as a file attachment, set the ``Content-Type`` and ``Content-Disposition`` headers. For example, this is how you might return a Microsoft Excel spreadsheet:"
+    },
+    "target": {
+      "other": "Om du vill att webbläsaren ska behandla svaret som en bifogad fil anger du huvudena ``Content-Type`` och ``Content-Disposition``. Så här kan du till exempel returnera ett Microsoft Excel-kalkylblad:"
+    },
+    "previous_target": {
+      "other": "Om du vill att webbläsaren ska behandla svaret som en bifogad fil anger du rubrikerna ``Content-Type`` och ``Content-Disposition``. Så här kan du t.ex. returnera ett Microsoft Excel-kalkylblad:"
+    },
+    "readback_verified": true
   }
 ]
