@@ -1190,3 +1190,7 @@ Release 2026.5.0 (2026-05-24). App 148/356 → 356/356, 208 new, 0 fuzzy. PO for
 ## Bugbane
 
 Release 0.3.0-beta (2026-12-02). Skipped because it is an Android app, per the user's instruction to wait with Android apps. No upload.
+
+## Sane Break
+
+Release v0.10.8 (2026-12-13). 107/341 → 341/341, 234 new, 0 fuzzy. Qt TS compiled with lrelease6. Lint, spelling, svlang, TBX and placeholder checks run. Server values verified via API, with Qt whitespace/ellipsis normalization.
