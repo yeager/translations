@@ -133285,5 +133285,252 @@
       "other": "Åtgärdade en regression i Django 4.2.20, introducerad vid åtgärdandet av :cve:`2025-26699`, där :tfilter:`wordwrap` mallfiltret inte bevarade tomma rader mellan stycken efter ombrytning av text (:ticket:`36341`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb73a4b6ee541169b2d6eb7b94e8e348:l:sv",
+    "source": {
+      "other": "Django 4.2.22 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.22"
+    },
+    "previous_target": {
+      "other": "Django 4.2.22 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4895698efe58157c63f05826a2f48df4:l:sv",
+    "source": {
+      "other": "Django 4.2.22 fixes a security issue with severity \"low\" in 4.2.21."
+    },
+    "target": {
+      "other": "Django 4.2.22 åtgärdar ett säkerhetsproblem med låg allvarlighetsgrad i version 4.2.21."
+    },
+    "previous_target": {
+      "other": "Django 4.2.22 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"låg\" i 4.2.21."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9c8a7c615c26efd3785096cc1abed425:l:sv",
+    "source": {
+      "other": "CVE-2025-48432: Potential log injection via unescaped request path"
+    },
+    "target": {
+      "other": "CVE-2025-48432: Potentiell logginjektion via en oescapad sökväg i begäran"
+    },
+    "previous_target": {
+      "other": "CVE-2025-48432: Potentiell logginjektion via obegränsad sökväg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:58af216fd7e6e301ce3df0edf10654e5:l:sv",
+    "source": {
+      "other": "Internal HTTP response logging used ``request.path`` directly, allowing control characters (e.g. newlines or ANSI escape sequences) to be written unescaped into logs. This could enable log injection or forgery, letting attackers manipulate log appearance or structure, especially in logs processed by external systems or viewed in terminals."
+    },
+    "target": {
+      "other": "Intern loggning av HTTP-svar använde ``request.path`` direkt. Därför kunde kontrolltecken, till exempel radbrytningar och ANSI-styrsekvenser, skrivas oescapade i loggarna. Det kunde möjliggöra logginjektion eller loggförfalskning och låta angripare manipulera loggarnas utseende eller struktur, särskilt när de bearbetades av externa system eller visades i terminaler."
+    },
+    "previous_target": {
+      "other": "Intern loggning av HTTP-svar använde ``request.path`` direkt, vilket gjorde att kontrolltecken (t.ex. nya rader eller ANSI-escape-sekvenser) kunde skrivas in i loggar utan avkodning. Detta kan möjliggöra injektion eller förfalskning av loggar, vilket gör det möjligt för angripare att manipulera loggens utseende eller struktur, särskilt i loggar som bearbetas av externa system eller visas i terminaler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a603b08a292c8b4e466235da4d4f0e4:l:sv",
+    "source": {
+      "other": "Although this does not directly impact Django's security model, it poses risks when logs are consumed or interpreted by other tools. To fix this, the internal ``django.utils.log.log_response()`` function now escapes all positional formatting arguments using a safe encoding."
+    },
+    "target": {
+      "other": "Detta påverkar inte Djangos säkerhetsmodell direkt, men innebär risker när loggar används eller tolkas av andra verktyg. För att åtgärda problemet escapear den interna funktionen ``django.utils.log.log_response()`` nu alla positionsargument för formatering med en säker kodning."
+    },
+    "previous_target": {
+      "other": "Även om detta inte direkt påverkar Djangos säkerhetsmodell, utgör det risker när loggar konsumeras eller tolkas av andra verktyg. För att åtgärda detta escapar den interna funktionen ``django.utils.log.log_response()`` nu alla positionella formateringsargument med hjälp av en säker kodning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:99032c4d353a749bca1aac82868a816a:l:sv",
+    "source": {
+      "other": "Django 4.2.23 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.23"
+    },
+    "previous_target": {
+      "other": "Django 4.2.23 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d65aa7b6a9cf59715dcf637c5dcdc7bd:l:sv",
+    "source": {
+      "other": "Django 4.2.23 fixes a potential log injection issue in 4.2.22."
+    },
+    "target": {
+      "other": "Django 4.2.23 åtgärdar ett möjligt problem med logginjektion i version 4.2.22."
+    },
+    "previous_target": {
+      "other": "Django 4.2.23 åtgärdar ett potentiellt problem med logginjektion i 4.2.22."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:65a37c4f24137c30584e8369a203182b:l:sv",
+    "source": {
+      "other": "Fixed a log injection possibility by migrating remaining response logging to ``django.utils.log.log_response()``, which safely escapes arguments such as the request path to prevent unsafe log output (:cve:`2025-48432`)."
+    },
+    "target": {
+      "other": "Ett möjligt problem med logginjektion har åtgärdats genom att återstående loggning av svar flyttats till ``django.utils.log.log_response()``, som säkert escapar argument som sökvägen i begäran för att förhindra osäkra loggutdata (:cve:`2025-48432`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en logginjektionsmöjlighet genom att migrera återstående svarsloggning till ``django.utils.log.log_response()``, som på ett säkert sätt undviker argument som sökvägen för begäran för att förhindra osäker loggutmatning (:cve:`2025-48432``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9dbe5084f47f3046cb5310b4001e172a:l:sv",
+    "source": {
+      "other": "Django 4.2.24 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.24"
+    },
+    "previous_target": {
+      "other": "Django 4.2.24 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:730a28681529508c71f7d924f8036cf1:l:sv",
+    "source": {
+      "other": "Django 4.2.24 fixes a security issue with severity \"high\" in 4.2.23."
+    },
+    "target": {
+      "other": "Django 4.2.24 åtgärdar ett säkerhetsproblem med hög allvarlighetsgrad i version 4.2.23."
+    },
+    "previous_target": {
+      "other": "Django 4.2.24 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”hög” i 4.2.23."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bda3e959cf0c23786085a3d908e4ef9:l:sv",
+    "source": {
+      "other": "CVE-2025-57833: Potential SQL injection in ``FilteredRelation`` column aliases"
+    },
+    "target": {
+      "other": "CVE-2025-57833: Potentiell SQL-injektion i kolumnalias för ``FilteredRelation``"
+    },
+    "previous_target": {
+      "other": "CVE-2025-57833: Potentiell SQL-injektion i kolumnalias för ``FilteredRelation``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d1376b613ab8de5115c76c6587b2553:l:sv",
+    "source": {
+      "other": ":class:`.FilteredRelation` was subject to SQL injection in column aliases, using a suitably crafted dictionary, with dictionary expansion, as the ``**kwargs`` passed to :meth:`.QuerySet.annotate` or :meth:`.QuerySet.alias`."
+    },
+    "target": {
+      "other": ":class:`.FilteredRelation` kunde utsättas för SQL-injektion i kolumnalias genom en specialutformad ordlista som packades upp som ``**kwargs`` och skickades till :meth:`.QuerySet.annotate` eller :meth:`.QuerySet.alias`."
+    },
+    "previous_target": {
+      "other": ":class:`.FilteredRelation` var utsatt för SQL-injektion i kolumnalias, med hjälp av en lämpligt utformad ordlista, med ordlistautvidgning, som ``**kwargs`` som skickades till :meth:`.QuerySet.annotate` eller :meth:`.QuerySet.alias`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:279ba618a0cde659b4899f564b742b3f:l:sv",
+    "source": {
+      "other": "Django 4.2.25 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.25"
+    },
+    "previous_target": {
+      "other": "Django 4.2.25 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2e78ad70997fff964db896681cffdbd7:l:sv",
+    "source": {
+      "other": "Django 4.2.25 fixes one security issue with severity \"high\" and one security issue with severity \"low\" in 4.2.24."
+    },
+    "target": {
+      "other": "Django 4.2.25 åtgärdar ett säkerhetsproblem med hög allvarlighetsgrad och ett med låg allvarlighetsgrad i version 4.2.24."
+    },
+    "previous_target": {
+      "other": "Django 4.2.25 åtgärdar ett säkerhetsproblem med svårighetsgraden ”hög” och ett säkerhetsproblem med svårighetsgraden ”låg” i 4.2.24."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1df5befa1b4fc82618c10d73329c6101:l:sv",
+    "source": {
+      "other": "CVE-2025-59681: Potential SQL injection in ``QuerySet.annotate()``, ``alias()``, ``aggregate()``, and ``extra()`` on MySQL and MariaDB"
+    },
+    "target": {
+      "other": "CVE-2025-59681: Potentiell SQL-injektion i ``QuerySet.annotate()``, ``alias()``, ``aggregate()`` och ``extra()`` i MySQL och MariaDB"
+    },
+    "previous_target": {
+      "other": "CVE-2025-59681: Potentiell SQL-injektion i ``QuerySet.annotate()``, ``alias()``, ``aggregate()`` och ``extra()`` på MySQL och MariaDB"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8e3154e0a7e3e95081190bc30cac0a62:l:sv",
+    "source": {
+      "other": "CVE-2025-59682: Potential partial directory-traversal via ``archive.extract()``"
+    },
+    "target": {
+      "other": "CVE-2025-59682: Potentiell katalogtraversering via ``archive.extract()``"
+    },
+    "previous_target": {
+      "other": "CVE-2025-59682: Potentiell partiell kataloggenomgång via ``archive.extract()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:56f320a34c153b0131c35894e0b347c2:l:sv",
+    "source": {
+      "other": "The ``django.utils.archive.extract()`` function, used by :option:`startapp --template` and :option:`startproject --template`, allowed partial directory-traversal via an archive with file paths sharing a common prefix with the target directory (follow up to :cve:`2021-3281`)."
+    },
+    "target": {
+      "other": "Funktionen ``django.utils.archive.extract()``, som används av :option:`startapp --template` och :option:`startproject --template`, tillät delvis katalogtraversering via arkiv med filsökvägar som hade samma prefix som målkatalogen (uppföljning av :cve:`2021-3281`)."
+    },
+    "previous_target": {
+      "other": "Funktionen ``django.utils.archive.extract()``, som används av :option:`startapp --template` och :option:`startproject --template`, tillät partiell kataloggenomgång via ett arkiv med filvägar som delade ett gemensamt prefix med målkatalogen (uppföljning till :cve:`2021-3281`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b952c3170d45d847962cd98bdcea8b75:l:sv",
+    "source": {
+      "other": "Django 4.2.26 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 4.2.26"
+    },
+    "previous_target": {
+      "other": "Django 4.2.26 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:142cc1bdd854819e2c61cb208acf9878:l:sv",
+    "source": {
+      "other": "Django 4.2.26 fixes one security issue with severity \"high\" and one security issue with severity \"moderate\" in 4.2.25."
+    },
+    "target": {
+      "other": "Django 4.2.26 åtgärdar ett säkerhetsproblem med hög allvarlighetsgrad och ett med måttlig allvarlighetsgrad i version 4.2.25."
+    },
+    "previous_target": {
+      "other": "Django 4.2.26 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”hög” och ett säkerhetsproblem med allvarlighetsgraden ”måttlig” i 4.2.25."
+    },
+    "readback_verified": true
   }
 ]
