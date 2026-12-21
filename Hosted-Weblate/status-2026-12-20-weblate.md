@@ -526,3 +526,7 @@ Samtliga 260 svenska strängar i app och butikstexter verifierade på Weblate. L
 ## subtracks
 
 286 svenska strängar inklusive pluralformer verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v3.2.1 (2026-11-23).
+
+## ytdlnis
+
+225 svenska strängar inklusive pluralformer verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release 81.0.0 (2025-06-15).
