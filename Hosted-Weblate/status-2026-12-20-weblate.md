@@ -898,3 +898,7 @@ Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Webl
 ## mudblazor
 
 26 granskade förslag verifierade i Weblate. Direktändringar nekades med 403. Release v9.16.0 (15 december 2026).
+
+## fluffychat
+
+68 strängar granskade lokalt. Weblate nekade både ändringar och förslag med 403. Release v2.12.0 (21 december 2026).
