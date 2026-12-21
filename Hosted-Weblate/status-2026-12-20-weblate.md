@@ -570,3 +570,7 @@ Huvudkomponenten och tolv minispelskomponenter granskade. 99 nya strängar verif
 ## feedreader
 
 100 strängar granskade lokalt. Komponenten är låst och API nekar ändringar med 403. l10n-lint: en varning för produktnamnet Tiny Tiny RSS. Övriga struktur-, TBX-, svlang- och stavningskontroller genomförda. Avvakta upplåsning.
+
+## yet-another-call-blocker
+
+146 huvudsträngar och 32 metadatasträngar verifierade på servern. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
