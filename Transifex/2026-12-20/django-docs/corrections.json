@@ -85668,5 +85668,161 @@
       "other": "Fixed model form ``default`` fallback for ``SelectMultiple`` (:ticket:`27993`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6960d13b0c7345d2e1c33893ad628753",
+    "source": {
+      "other": "CVE-2017-12794: Possible XSS in traceback section of technical 500 debug page"
+    },
+    "target": {
+      "other": "CVE-2017-12794: Möjlig XSS i stackspårningen på den tekniska felsökningssidan för fel 500"
+    },
+    "previous_target": {
+      "other": "CVE-2017-12794: Möjlig XSS i spårningsavsnittet på teknisk 500-felsökningssida"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:23e96ddadca16d924570bb5653574936",
+    "source": {
+      "other": "In older versions, HTML autoescaping was disabled in a portion of the template for the technical 500 debug page. Given the right circumstances, this allowed a cross-site scripting attack. This vulnerability shouldn't affect most production sites since you shouldn't run with ``DEBUG = True`` (which makes this page accessible) in your production settings."
+    },
+    "target": {
+      "other": "I äldre versioner var automatisk HTML-escapning inaktiverad i en del av mallen för den tekniska felsökningssidan för fel 500. Under vissa omständigheter möjliggjorde det en XSS-attack. Sårbarheten bör inte påverka de flesta produktionswebbplatser, eftersom ``DEBUG = True`` inte bör användas i produktionsinställningarna. Det värdet gör sidan tillgänglig."
+    },
+    "previous_target": {
+      "other": "I äldre versioner var HTML-autokaptering inaktiverad i en del av mallen för den tekniska 500-felsökningssidan. Under rätt omständigheter möjliggjorde detta en cross-site scripting-attack. Denna sårbarhet bör inte påverka de flesta produktionsanläggningar eftersom du inte bör köra med ``DEBUG = True`` (vilket gör den här sidan tillgänglig) i dina produktionsinställningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2569ffa3b8b23d406f8dfa90f83ecc05",
+    "source": {
+      "other": "Django 1.11 is designated as a :term:`long-term support release <Long-term support release>`. It will receive security updates for at least three years after its release. Support for the previous LTS, Django 1.8, will end in April 2018."
+    },
+    "target": {
+      "other": "Django 1.11 betecknas som en :term:`version med långsiktigt stöd <Long-term support release>`. Den får säkerhetsuppdateringar i minst tre år efter utgivningen. Stödet för den tidigare LTS-versionen, Django 1.8, upphör i april 2018."
+    },
+    "previous_target": {
+      "other": "Django 1.11 betecknas som en :term:`long-term support release <Long-term support release>`. Den kommer att få säkerhetsuppdateringar i minst tre år efter att den släppts. Stöd för den tidigare LTS, Django 1.8, kommer att upphöra i april 2018."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:603ba59e2f3b8928a13ad22fa3c7b627",
+    "source": {
+      "other": "Django 1.11 requires Python 2.7, 3.4, 3.5, 3.6, or 3.7 (as of 1.11.17). We **highly recommend** and only officially support the latest release of each series."
+    },
+    "target": {
+      "other": "Django 1.11 kräver Python 2.7, 3.4, 3.5, 3.6 eller 3.7 (från och med 1.11.17). Vi **rekommenderar starkt** den senaste versionen i varje serie och ger officiellt stöd endast för den."
+    },
+    "previous_target": {
+      "other": "Django 1.11 kräver Python 2.7, 3.4, 3.5, 3.6 eller 3.7 (från och med 1.11.17). Vi **rekommenderar** starkt och stöder endast officiellt den senaste utgåvan av varje serie."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c985147dfc7b02fd77769da247c5f09b",
+    "source": {
+      "other": "Deprecating warnings are no longer loud by default"
+    },
+    "target": {
+      "other": "Varningar om utfasning visas inte längre som standard"
+    },
+    "previous_target": {
+      "other": "Föråldrade varningar är inte längre högljudda som standard"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:51bc6faac379eae4e7125e52f0ad405d",
+    "source": {
+      "other": "Unlike older versions of Django, Django's own deprecation warnings are no longer displayed by default. This is consistent with Python's default behavior."
+    },
+    "target": {
+      "other": "Till skillnad från i äldre versioner av Django visas Djangos egna varningar om utfasning inte längre som standard. Detta stämmer överens med Pythons standardbeteende."
+    },
+    "previous_target": {
+      "other": "Till skillnad från äldre versioner av Django visas inte längre Djangos egna deprecation-varningar som standard. Detta överensstämmer med Pythons standardbeteende."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fdfaf7e7ea3585c5bc3fb2ebb62315c5",
+    "source": {
+      "other": "Following the release of Django 2.0, we suggest that third-party app authors drop support for all versions of Django prior to 1.11. At that time, you should be able run your package's tests using ``python -Wd`` so that deprecation warnings do appear. After making the deprecation warning fixes, your app should be compatible with Django 2.0."
+    },
+    "target": {
+      "other": "Efter utgivningen av Django 2.0 föreslår vi att utvecklare av tredjepartsappar slutar stödja Django-versioner före 1.11. Då bör du kunna köra paketets tester med ``python -Wd`` så att varningarna om utfasning visas. När du har åtgärdat det som varningarna gäller bör appen vara kompatibel med Django 2.0."
+    },
+    "previous_target": {
+      "other": "Efter lanseringen av Django 2.0 föreslår vi att tredjepartsappförfattare släpper stödet för alla versioner av Django före 1.11. Vid den tiden bör du kunna köra ditt pakets tester med ``python -Wd`` så att varningar om avskrivningar visas. Efter att du har åtgärdat varningarna för utfasning bör din app vara kompatibel med Django 2.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7bcc818f37c599094f3e8be69a6346b3",
+    "source": {
+      "other": "The new :mod:`django.db.models.indexes` module contains classes which ease creating database indexes. Indexes are added to models using the :attr:`Meta.indexes <django.db.models.Options.indexes>` option."
+    },
+    "target": {
+      "other": "Den nya modulen :mod:`django.db.models.indexes` innehåller klasser som underlättar skapandet av databasindex. Index läggs till i modeller med alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>`."
+    },
+    "previous_target": {
+      "other": "Den nya modulen :mod:`django.db.models.indexes` innehåller klasser som underlättar skapandet av databasindex. Index läggs till i modeller med hjälp av alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0099cff9106533ea81e54f8649dd8301",
+    "source": {
+      "other": "The :class:`~django.db.models.Index` class creates a b-tree index, as if you used :attr:`~django.db.models.Field.db_index` on the model field or ``index_together`` on the model ``Meta`` class. It can be subclassed to support different index types, such as :class:`~django.contrib.postgres.indexes.GinIndex`. It also allows defining the order (ASC/DESC) for the columns of the index."
+    },
+    "target": {
+      "other": "Klassen :class:`~django.db.models.Index` skapar ett B-trädsindex, som om du använde :attr:`~django.db.models.Field.db_index` på modellfältet eller ``index_together`` i modellens ``Meta``-klass. Den kan underklassas för att stödja olika indextyper, till exempel :class:`~django.contrib.postgres.indexes.GinIndex`. Du kan också ange ordningen (ASC/DESC) för indexets kolumner."
+    },
+    "previous_target": {
+      "other": "Klassen :class:`~django.db.models.Index` skapar ett b-tree index, som om du använt :attr:`~django.db.models.Field.db_index` på modellfältet eller ``index_together`` på modellens ``Meta`` klass. Den kan underklassificeras för att stödja olika indextyper, till exempel :class:`~django.contrib.postgres.indexes.GinIndex`. Det gör det också möjligt att definiera ordningen (ASC/DESC) för kolumnerna i indexet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ece6f88866a3e204428f68a517955ad4",
+    "source": {
+      "other": "Template-based widget rendering"
+    },
+    "target": {
+      "other": "Mallbaserad rendering av widgetar"
+    },
+    "previous_target": {
+      "other": "Template-baserad widget-rendering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:180c33204ff5330bf8104330a5893c9c",
+    "source": {
+      "other": "You may need to adjust any custom widgets that you've written for a few :ref:`backwards incompatible changes <template-widget-incompatibilities-1-11>`."
+    },
+    "target": {
+      "other": "Du kan behöva justera egna widgetar med anledning av några :ref:`bakåtinkompatibla ändringar <template-widget-incompatibilities-1-11>`."
+    },
+    "previous_target": {
+      "other": "Du kan behöva justera eventuella anpassade widgetar som du har skrivit för några :ref:`bakåtkompatibla ändringar <template-widget-incompatibilities-1-11>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f0c70c2c590faefb1f9ef9a5fad6aeb5",
+    "source": {
+      "other": "``Subquery`` expressions"
+    },
+    "target": {
+      "other": "Uttryck för ``Subquery``"
+    },
+    "previous_target": {
+      "other": "uttryck för ``Subquery``"
+    },
+    "readback_verified": true
   }
 ]
