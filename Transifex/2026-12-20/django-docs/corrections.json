@@ -60656,5 +60656,96 @@
       "other": "Denna funktion utför tidszonskonverteringar direkt i databasen. Som en konsekvens måste din databas kunna tolka värdet av ``tzinfo.tzname(None)``. Detta översätts till följande krav:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19bcf6f1d002dc6e13c8cdebfde554a1",
+    "source": {
+      "other": "Calling ``none()`` will create a queryset that never returns any objects and no query will be executed when accessing the results. A ``qs.none()`` queryset is an instance of ``EmptyQuerySet``."
+    },
+    "target": {
+      "other": "Ett anrop till ``none()`` skapar en frågemängd som aldrig returnerar några objekt. Ingen fråga körs när resultaten hämtas. En frågemängd som skapats med ``qs.none()`` är en instans av ``EmptyQuerySet``."
+    },
+    "previous_target": {
+      "other": "Om du anropar ``none()`` skapas en queryset som aldrig returnerar några objekt och ingen query kommer att köras vid åtkomst till resultaten. En ``qs.none()`` queryset är en instans av ``EmptyQuerySet``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:21504d5169083ac84c9f43fabc2a72f3",
+    "source": {
+      "other": "Returns a *copy* of the current ``QuerySet`` (or ``QuerySet`` subclass). This can be useful in situations where you might want to pass in either a model manager or a ``QuerySet`` and do further filtering on the result. After calling ``all()`` on either object, you'll definitely have a ``QuerySet`` to work with."
+    },
+    "target": {
+      "other": "Returnerar en *kopia* av den aktuella ``QuerySet`` (eller dess underklass). Det kan vara användbart när du vill skicka in antingen en modellhanterare eller en ``QuerySet`` och filtrera resultatet vidare. När du har anropat ``all()`` på något av objekten har du garanterat en ``QuerySet`` att arbeta med."
+    },
+    "previous_target": {
+      "other": "Returnerar en *kopia* av den aktuella ``QuerySet`` (eller ``QuerySet``-underklassen). Detta kan vara användbart när du kanske vill skicka in antingen en modellhanterare eller en ``QuerySet`` och göra ytterligare filtrering av resultatet. Efter att du har anropat ``all()`` för något av objekten har du garanterat en ``QuerySet`` att arbeta med."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ff1938ce58afb1a2d7287e8897ee2024",
+    "source": {
+      "other": "When a ``QuerySet`` is :ref:`evaluated <when-querysets-are-evaluated>`, it typically caches its results. If the data in the database might have changed since a ``QuerySet`` was evaluated, you can get updated results for the same query by calling ``all()`` on a previously evaluated ``QuerySet``."
+    },
+    "target": {
+      "other": "När en ``QuerySet`` :ref:`utvärderas <when-querysets-are-evaluated>` lagras resultaten vanligtvis i cachen. Om data i databasen kan ha ändrats sedan en ``QuerySet`` utvärderades kan du få uppdaterade resultat för samma fråga genom att anropa ``all()`` på en tidigare utvärderad ``QuerySet``."
+    },
+    "previous_target": {
+      "other": "När en ``QuerySet`` :ref:`evaluated <when-querysets-are-evaluated>` utvärderas, lagras resultaten i cachen. Om data i databasen kan ha ändrats sedan en ``QuerySet`` utvärderades kan du få uppdaterade resultat för samma fråga genom att anropa ``all()`` på en tidigare utvärderad ``QuerySet``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3f4ec3d77b8b81a88313436805df6e18",
+    "source": {
+      "other": "The ``UNION`` operator selects only distinct values by default. To allow duplicate values, use the ``all=True`` argument."
+    },
+    "target": {
+      "other": "Operatorn ``UNION`` väljer som standard endast unika värden. Använd argumentet ``all=True`` för att tillåta dubbletter."
+    },
+    "previous_target": {
+      "other": "Operatorn ``UNION`` väljer som standard endast distinkta värden. För att tillåta duplicerade värden, använd argumentet ``all=True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d716687e0652c519905d668c346c62f",
+    "source": {
+      "other": "``union()``, ``intersection()``, and ``difference()`` return model instances of the type of the first ``QuerySet`` even if the arguments are ``QuerySet``\\s of other models. Passing different models works as long as the ``SELECT`` list is the same in all ``QuerySet``\\s (at least the types, the names don't matter as long as the types are in the same order). In such cases, you must use the column names from the first ``QuerySet`` in ``QuerySet`` methods applied to the resulting ``QuerySet``. For example:"
+    },
+    "target": {
+      "other": "``union()``, ``intersection()`` och ``difference()`` returnerar modellinstanser av samma typ som den första ``QuerySet``, även om argumenten är ``QuerySet`` för andra modeller. Det fungerar att skicka olika modeller så länge listan i ``SELECT`` är densamma i alla ``QuerySet`` (åtminstone typerna måste stämma, namnen spelar ingen roll om typerna kommer i samma ordning). I sådana fall måste du använda kolumnnamnen från den första ``QuerySet`` i de ``QuerySet``-metoder som tillämpas på den resulterande ``QuerySet``. Till exempel:"
+    },
+    "previous_target": {
+      "other": "``union()``, ``intersection()`` och ``difference()`` returnerar modellinstanser av typen för den första ``QuerySet`` även om argumenten är ``QuerySet`` av andra modeller. Att skicka olika modeller fungerar så länge som ``SELECT``-listan är densamma i alla ``QuerySet`` (åtminstone typerna, namnen spelar ingen roll så länge som typerna är i samma ordning). I sådana fall måste du använda kolumnnamnen från det första ``QuerySet`` i ``QuerySet``-metoder som tillämpas på det resulterande ``QuerySet``. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:341aafeef54772a04bc06523a1ac8bd6",
+    "source": {
+      "other": "In addition, only ``LIMIT``, ``OFFSET``, ``COUNT(*)``, ``ORDER BY``, and specifying columns (i.e. slicing, :meth:`count`, :meth:`exists`, :meth:`order_by`, and :meth:`values`/:meth:`values_list`) are allowed on the resulting ``QuerySet``. Further, databases place restrictions on what operations are allowed in the combined queries. For example, most databases don't allow ``LIMIT`` or ``OFFSET`` in the combined queries."
+    },
+    "target": {
+      "other": "Dessutom är endast ``LIMIT``, ``OFFSET``, ``COUNT(*)``, ``ORDER BY`` och angivning av kolumner (dvs. skivning, :meth:`count`, :meth:`exists`, :meth:`order_by` och :meth:`values`/:meth:`values_list`) tillåtna på den resulterande ``QuerySet``. Databaser begränsar dessutom vilka operationer som tillåts i de kombinerade frågorna. De flesta databaser tillåter till exempel inte ``LIMIT`` eller ``OFFSET`` i kombinerade frågor."
+    },
+    "previous_target": {
+      "other": "Dessutom är endast ``LIMIT``, ``OFFSET``, ``COUNT(*)``, ``ORDER BY`` och angivande av kolumner (dvs. skivning, :meth:`count`, :meth:`exists`, :meth:`order_by` och :meth:`values`/:meth:`values_list`) tillåtna för den resulterande ``QuerySet``. Databaser begränsar dessutom vilka operationer som tillåts i de kombinerade frågorna. De flesta databaser tillåter till exempel inte ``LIMIT`` eller ``OFFSET`` i kombinerade frågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2e693bc60599cfc35fde787c85af382f",
+    "source": {
+      "other": "Uses SQL's ``INTERSECT`` operator to return the shared elements of two or more ``QuerySet``\\s. For example:"
+    },
+    "target": {
+      "other": "Använder SQL:s operator ``INTERSECT`` för att returnera de gemensamma elementen i två eller flera ``QuerySet``. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Använder SQL:s operator ``INTERSECT`` för att returnera de delade elementen i två eller flera ``QuerySet``. Till exempel:"
+    },
+    "readback_verified": true
   }
 ]
