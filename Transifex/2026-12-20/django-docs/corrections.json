@@ -92051,5 +92051,109 @@
       "other": "``DatabaseWrapper``-objekt (dvs. anslutningsobjekten som refereras till av ``django.db.connection`` och ``django.db.connections[\"some_alias\"]``) brukade vara trådlokala. De är nu globala objekt för att potentiellt kunna delas mellan flera trådar. Medan de enskilda anslutningsobjekten nu är globala är ``django.db.connections``-ordlistan som hänvisar till dessa objekt fortfarande trådlokal. Om du bara använder ORM eller ``DatabaseWrapper.cursor()`` är beteendet därför fortfarande detsamma som tidigare. Observera dock att ``django.db.connection`` inte längre refererar direkt till standardobjektet ``DatabaseWrapper`` utan nu är en proxy för att komma åt objektets attribut. Om du behöver komma åt det faktiska ``DatabaseWrapper``-objektet, använd ``django.db.connections[DEFAULT_DB_ALIAS]`` istället."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3a27174364f70df43c5c11f08311dc43",
+    "source": {
+      "other": "As part of this change, all underlying SQLite connections are now enabled for potential thread-sharing (by passing the ``check_same_thread=False`` attribute to ``pysqlite``). ``DatabaseWrapper`` however preserves the previous behavior by disabling thread-sharing by default, so this does not affect any existing code that purely relies on the ORM or on ``DatabaseWrapper.cursor()``."
+    },
+    "target": {
+      "other": "Som en del av ändringen har alla underliggande SQLite-anslutningar nu stöd för möjlig tråddelning genom att attributet ``check_same_thread=False`` skickas till ``pysqlite``. ``DatabaseWrapper`` behåller dock det tidigare beteendet genom att inaktivera tråddelning som standard. Befintlig kod som enbart förlitar sig på ORM eller ``DatabaseWrapper.cursor()`` påverkas därför inte."
+    },
+    "previous_target": {
+      "other": "Som en del av denna förändring är alla underliggande SQLite-anslutningar nu aktiverade för potentiell tråddelning (genom att skicka attributet ``check_same_thread=False`` till ``pysqlite``). ``DatabaseWrapper`` behåller dock det tidigare beteendet genom att inaktivera tråddelning som standard, så detta påverkar inte någon befintlig kod som enbart förlitar sig på ORM eller på ``DatabaseWrapper.cursor()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:021af3dbd19c41f2979ab339df3f8dbb",
+    "source": {
+      "other": "Finally, while it's now possible to pass connections between threads, Django doesn't make any effort to synchronize access to the underlying backend. Concurrency behavior is defined by the underlying backend implementation. Check their documentation for details."
+    },
+    "target": {
+      "other": "Det går nu att skicka anslutningar mellan trådar, men Django försöker inte synkronisera åtkomsten till den underliggande modulen. Modulens implementation avgör hur samtidig åtkomst fungerar. Se dess dokumentation för mer information."
+    },
+    "previous_target": {
+      "other": "Slutligen, även om det nu är möjligt att skicka anslutningar mellan trådar, gör Django inte något försök att synkronisera åtkomst till den underliggande backend. Samtidighetsbeteendet definieras av den underliggande backend-implementeringen. Kontrollera deras dokumentation för detaljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12537a83038ece4972b78e95b9f930f7",
+    "source": {
+      "other": "``COMMENTS_BANNED_USERS_GROUP`` setting"
+    },
+    "target": {
+      "other": "Inställningarna ``COMMENTS_BANNED_USERS_GROUP``"
+    },
+    "previous_target": {
+      "other": "``COMMENTS_BANNED_USERS_GROUP`` inställning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3e20193ed73d97b981b27c4637c988d6",
+    "source": {
+      "other": "Django's comments has historically supported excluding the comments of a special user group, but we've never documented the feature properly and didn't enforce the exclusion in other parts of the app such as the template tags. To fix this problem, we removed the code from the feed class."
+    },
+    "target": {
+      "other": "Djangos kommentarsfunktion har tidigare stött uteslutning av kommentarer från en viss användargrupp. Funktionen var dock bristfälligt dokumenterad och uteslutningen tillämpades inte i andra delar av appen, till exempel malltaggarna. För att rätta problemet tog vi bort koden från flödesklassen."
+    },
+    "previous_target": {
+      "other": "Djangos kommentarer har historiskt sett haft stöd för att utesluta kommentarer från en speciell användargrupp, men vi har aldrig dokumenterat funktionen ordentligt och inte genomdrivit uteslutningen i andra delar av appen, till exempel malltaggarna. För att åtgärda detta problem tog vi bort koden från feed-klassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f549c97bf862acd61627ca80a47c1b27",
+    "source": {
+      "other": "If you rely on the feature and want to restore the old behavior, use a custom comment model manager to exclude the user group, like this::"
+    },
+    "target": {
+      "other": "Om du använder funktionen och vill återställa det gamla beteendet kan du utesluta användargruppen med en egen hanterare för kommentarsmodellen, så här::"
+    },
+    "previous_target": {
+      "other": "Om du förlitar dig på funktionen och vill återställa det gamla beteendet använder du en anpassad kommentarmodellhanterare för att utesluta användargruppen, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c6843056e3e775be1521160f1ec115c7",
+    "source": {
+      "other": "Save this model manager in your custom comment app (e.g., in ``my_comments_app/managers.py``) and add it your custom comment app model::"
+    },
+    "target": {
+      "other": "Spara modellhanteraren i din egen kommentarsapp, till exempel i ``my_comments_app/managers.py``, och lägg till den i appens modell::"
+    },
+    "previous_target": {
+      "other": "Spara denna modellhanterare i din anpassade kommentarapp (t.ex. i ``my_comments_app/managers.py``) och lägg till den i din anpassade kommentarappsmodell::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:38882cd7dd850ad1d336cb38849446b9",
+    "source": {
+      "other": "Until Django 1.3, it was possible to exclude some URLs from Django's :doc:`404 error reporting</howto/error-reporting>` by adding prefixes to ``IGNORABLE_404_STARTS`` and suffixes to ``IGNORABLE_404_ENDS``."
+    },
+    "target": {
+      "other": "Fram till Django 1.3 gick det att undanta vissa URL:er från Djangos :doc:`rapportering av 404-fel</howto/error-reporting>` genom att lägga till prefix i ``IGNORABLE_404_STARTS`` och suffix i ``IGNORABLE_404_ENDS``."
+    },
+    "previous_target": {
+      "other": "Fram till Django 1.3 var det möjligt att utesluta vissa webbadresser från Djangos :doc:`404 error reporting</howto/error-reporting>` genom att lägga till prefix till ``IGNORABLE_404_STARTS`` och suffix till ``IGNORABLE_404_ENDS``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:53520d9237bf7bb92a4b62c636dad4ef",
+    "source": {
+      "other": "This was an alias to ``django.template.loader`` since 2005, and we've removed it without emitting a warning due to the length of the deprecation. If your code still referenced this, please use ``django.template.loader`` instead."
+    },
+    "target": {
+      "other": "Detta har varit ett alias för ``django.template.loader`` sedan 2005. Vi har tagit bort det utan varning eftersom det varit utfasat så länge. Om din kod fortfarande refererar till det ska du använda ``django.template.loader`` i stället."
+    },
+    "previous_target": {
+      "other": "Detta var ett alias till ``django.template.loader`` sedan 2005, och vi har tagit bort det utan att skicka ut en varning på grund av längden på utfasningen. Om din kod fortfarande refererar till detta, använd ``django.template.loader`` istället."
+    },
+    "readback_verified": true
   }
 ]
