@@ -58485,5 +58485,57 @@
       "other": "PostgreSQL kräver att funktioner och operatörer som refereras till i ett index markeras som `` IMMUTABLE``. Django validerar inte detta men PostgreSQL kommer att göra fel. Detta innebär att funktioner som :class:`Concat() <django.db.models.functions.Concat>` inte accepteras."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2fe16b6343076b4835ecf359bb499f05",
+    "source": {
+      "other": "You must always specify a unique name for an index. As such, you cannot normally specify a partial index on an abstract base class, since the :attr:`Meta.indexes <django.db.models.Options.indexes>` option is inherited by subclasses, with exactly the same values for the attributes (including ``name``) each time. To work around name collisions, part of the name may contain ``'%(app_label)s'`` and ``'%(class)s'``, which are replaced, respectively, by the lowercased app label and class name of the concrete model. For example ``Index(fields=['title'], name='%(app_label)s_%(class)s_title_index')``."
+    },
+    "target": {
+      "other": "Du måste alltid ange ett unikt namn för ett index. Du kan därför normalt inte ange ett partiellt index på en abstrakt basklass, eftersom alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>` ärvs av underklasser med exakt samma värden för attributen (inklusive ``name``) varje gång. För att undvika namnkollisioner kan en del av namnet innehålla ``'%(app_label)s'`` och ``'%(class)s'``, som ersätts med den konkreta modellens appetikett respektive klassnamn i gemener. Till exempel ``Index(fields=['title'], name='%(app_label)s_%(class)s_title_index')``."
+    },
+    "previous_target": {
+      "other": "Du måste alltid ange ett unikt namn för ett index. Därför kan du normalt inte ange ett partiellt index på en abstrakt basklass, eftersom alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>` ärvs av underklasser, med exakt samma värden för attributen (inklusive ``name``) varje gång. För att komma runt namnkollisioner kan en del av namnet innehålla ``'%(app_label)s'`` och ``'%(class)s'``, som ersätts av den gemena appetiketten respektive klassnamnet för den konkreta modellen. Till exempel: ``Index(fields=['title'], name='%(app_label)s_%(class)s_title_index')``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e8cf4abbcd625abdf110d40fc8ad2414",
+    "source": {
+      "other": "The name of the :doc:`database tablespace </topics/db/tablespaces>` to use for this index. For single field indexes, if ``db_tablespace`` isn't provided, the index is created in the ``db_tablespace`` of the field."
+    },
+    "target": {
+      "other": "Namnet på det :doc:`tabellutrymme i databasen </topics/db/tablespaces>` som ska användas för indexet. För index med ett enda fält skapas indexet i fältets ``db_tablespace`` om ``db_tablespace`` inte anges."
+    },
+    "previous_target": {
+      "other": "Namnet på det :doc:`databas-tabellutrymme </topics/db/tablespaces>` som ska användas för detta index. För index med ett enda fält skapas indexet i fältets ``db_tablespace`` om ``db_tablespace`` inte anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0257922876f592d780ff16f7c5d913de",
+    "source": {
+      "other": "If :attr:`.Field.db_tablespace` isn't specified (or if the index uses multiple fields), the index is created in tablespace specified in the :attr:`~django.db.models.Options.db_tablespace` option inside the model's ``class Meta``. If neither of those tablespaces are set, the index is created in the same tablespace as the table."
+    },
+    "target": {
+      "other": "Om :attr:`.Field.db_tablespace` inte anges (eller om indexet använder flera fält) skapas indexet i det tabellutrymme som anges i alternativet :attr:`~django.db.models.Options.db_tablespace` i modellens ``class Meta``. Om inget av dessa tabellutrymmen anges skapas indexet i samma tabellutrymme som tabellen."
+    },
+    "previous_target": {
+      "other": "Om :attr:`.Field.db_tablespace` inte anges (eller om indexet använder flera fält) skapas indexet i det tablespace som anges i :attr:`~django.db.models.Options.db_tablespace`-alternativet i modellens ``class Meta``. Om inget av dessa tablespaces är angivet skapas indexet i samma tablespace som tabellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a689d527f48edd48a9661ecc61c788a0",
+    "source": {
+      "other": "If the table is very large and your queries mostly target a subset of rows, it may be useful to restrict an index to that subset. Specify a condition as a :class:`~django.db.models.Q`. For example, ``condition=Q(pages__gt=400)`` indexes records with more than 400 pages."
+    },
+    "target": {
+      "other": "Om tabellen är mycket stor och frågorna oftast riktar sig till en delmängd av raderna kan det vara användbart att begränsa ett index till den delmängden. Ange ett villkor som en :class:`~django.db.models.Q`. Exempelvis indexerar ``condition=Q(pages__gt=400)`` poster med fler än 400 sidor."
+    },
+    "previous_target": {
+      "other": "Om tabellen är mycket stor och dina frågor oftast riktar sig till en delmängd av rader kan det vara användbart att begränsa ett index till den delmängden. Ange ett villkor som en :class:`~django.db.models.Q`. Till exempel:, ``condition=Q(pages__gt=400)`` indexerar poster med mer än 400 sidor."
+    },
+    "readback_verified": true
   }
 ]
