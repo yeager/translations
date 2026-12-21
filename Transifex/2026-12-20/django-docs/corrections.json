@@ -100423,5 +100423,135 @@
       "other": "Korrigerad krasch i ``set_FOO_order()`` när ``ForeignKey`` i en modell med ``order_with_respect_to`` refererar till en modell med en ``OneToOneField`` primärnyckel (:ticket:`25786`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8d7467780f714b454531339cb9f2e72",
+    "source": {
+      "other": "Fixed incorrect validation for ``PositiveIntegerField`` and ``PositiveSmallIntegerField`` on MySQL resulting in values greater than 4294967295 or 65535, respectively, passing validation and being silently truncated by the database (:ticket:`25767`)."
+    },
+    "target": {
+      "other": "Åtgärdade felaktig validering i MySQL av ``PositiveIntegerField`` och ``PositiveSmallIntegerField``. Där kunde värden över 4294967295 respektive 65535 passera valideringen och trunkeras utan fel av databasen (:ticket:`25767`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade felaktig validering för ``PositiveIntegerField`` och ``PositiveSmallIntegerField`` på MySQL vilket resulterade i att värden större än 4294967295 respektive 65535 passerade valideringen och avkortades av databasen (:ticket:`25767`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c0801e30103c47ada82c8761bb4d16e9",
+    "source": {
+      "other": "Python 3.2 users, please be advised that we've decided to drop support for Python 3.2 in Django 1.8.x at the end of 2016. We won't break things intentionally after that, but we won't test subsequent releases against Python 3.2 either. Upstream support for Python 3.2 ends February 2016 so we don't find much value in providing security updates for a version of Python that could be insecure. To read more about the decision and to let us know if this will be problematic for you, please read the `django-developers thread <https://groups.google.com/g/django-developers/c/eMu5UQpUdWs/discussion>`_."
+    },
+    "target": {
+      "other": "Användare av Python 3.2 bör känna till att stödet för Python 3.2 i Django 1.8.x upphör i slutet av 2016. Vi kommer inte avsiktligt att införa fel efter det, men testar inte heller senare utgåvor med Python 3.2. Det officiella stödet för Python 3.2 upphör i februari 2016, så vi ser litet värde i att tillhandahålla säkerhetsuppdateringar för en Python-version som kan vara osäker. Läs tråden `django-developers <https://groups.google.com/g/django-developers/c/eMu5UQpUdWs/discussion>`_ för mer information och för att meddela oss om beslutet skapar problem för dig."
+    },
+    "previous_target": {
+      "other": "Python 3.2-användare, notera att vi har beslutat att sluta stödja Python 3.2 i Django 1.8.x i slutet av 2016. Vi kommer inte att bryta saker avsiktligt efter det, men vi kommer inte heller att testa efterföljande utgåvor mot Python 3.2. Uppströmsstöd för Python 3.2 upphör i februari 2016, så vi ser inte mycket värde i att tillhandahålla säkerhetsuppdateringar för en version av Python som kan vara osäker. För att läsa mer om beslutet och låta oss veta om detta kommer att vara problematiskt för dig, läs `django-developers tråden <https://groups.google.com/g/django-developers/c/eMu5UQpUdWs/discussion>`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:be2301af9c9deb27364a927df462d599",
+    "source": {
+      "other": "Fixed incorrect ``unique_together`` field name generation by ``inspectdb`` (:ticket:`25274`)."
+    },
+    "target": {
+      "other": "Åtgärdade ``inspectdb`` så att det genererar korrekta fältnamn för ``unique_together`` (:ticket:`25274`)."
+    },
+    "previous_target": {
+      "other": "Felaktigt genererat fältnamn för ``unique_together`` av ``inspectdb`` (:ticket:`25274`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bde086437d9149037c3a4b9c4b56f3f",
+    "source": {
+      "other": "Restored the ability to use custom formats from ``formats.py`` with ``django.utils.formats.get_format()`` and the ``date`` template filter (:ticket:`25812`)."
+    },
+    "target": {
+      "other": "Återställde möjligheten att använda anpassade format från ``formats.py`` med ``django.utils.formats.get_format()`` och mallfiltret ``date`` (:ticket:`25812`)."
+    },
+    "previous_target": {
+      "other": "Återställde möjligheten att använda anpassade format från ``formats.py`` med ``django.utils.formats.get_format()`` och ``date`` mallfiltret (:ticket:`25812`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0b28f32592a749e7e38b3375b55266dc",
+    "source": {
+      "other": "Fixed a state bug when migrating a ``SeparateDatabaseAndState`` operation backwards (:ticket:`25896`)."
+    },
+    "target": {
+      "other": "Åtgärdade ett fel i tillståndshanteringen vid återgång av åtgärden ``SeparateDatabaseAndState`` (:ticket:`25896`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat en tillståndsbugg vid migrering av en ``SeparateDatabaseAndState`` operation bakåt (:ticket:`25896`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3fe070d82dc1306bc9db36319b9dc188",
+    "source": {
+      "other": "``django.views.decorators.cache.never_cache()`` now sends more persuasive headers (added ``no-cache, no-store, must-revalidate`` to ``Cache-Control``) to better prevent caching (:ticket:`13008`). This fixes a problem where a page refresh in Firefox cleared the selected entries in the admin's ``filter_horizontal`` and ``filter_vertical`` widgets, which could result in inadvertent data loss if a user didn't notice that and then submitted the form (:ticket:`22955`)."
+    },
+    "target": {
+      "other": "``django.views.decorators.cache.never_cache()`` skickar nu starkare huvuden (``no-cache, no-store, must-revalidate`` i ``Cache-Control``) för att förhindra cachelagring bättre (:ticket:`13008`). Det åtgärdar ett problem där en siduppdatering i Firefox rensade markerade poster i administrationsgränssnittets komponenter ``filter_horizontal`` och ``filter_vertical``. Om användaren inte märkte det och skickade formuläret kunde data gå förlorade (:ticket:`22955`)."
+    },
+    "previous_target": {
+      "other": "``django.views.decorators.cache.never_cache()`` skickar nu mer övertygande rubriker (lagt till ``no-cache, no-store, must-revalidate`` till ``Cache-Control``) för att bättre förhindra cachelagring (:ticket:`13008`). Detta åtgärdar ett problem där en siduppdatering i Firefox rensade de valda posterna i admins widgets ``filter_horizontal`` och ``filter_vertical``, vilket kunde leda till oavsiktlig dataförlust om en användare inte märkte det och sedan skickade in formuläret (:ticket:`22955`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c06bfbdd4a08035ed650e92191277e22",
+    "source": {
+      "other": "Fixed a regression in the admin which ignored line breaks in read-only fields instead of converting them to ``<br>`` (:ticket:`25465`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i administrationsgränssnittet där radbrytningar i skrivskyddade fält ignorerades i stället för att omvandlas till ``<br>`` (:ticket:`25465`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat en regression i admin som ignorerade radbrytningar i skrivskyddade fält istället för att konvertera dem till ``<br>`` (:ticket:`25465`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2d5cb4644b16f90ed641704fd0b2bb8b",
+    "source": {
+      "other": "Fixed a regression that caused the \"user-tools\" items to display on the admin's logout page (:ticket:`26035`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression som gjorde att objekten ”användarverktyg” visades på utloggningssidan i administrationsgränssnittet (:ticket:`26035`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression som gjorde att objekten \"user-tools\" visades på administratörens utloggningssida (:ticket:`26035`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8b2d0881739e818e6179757f5f1bc8d5",
+    "source": {
+      "other": "Fixed a regression that caused the incorrect day to be selected when opening the admin calendar widget for timezones from GMT+0100 to GMT+1200 (:ticket:`24980`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression där fel dag markerades när kalenderkomponenten i administrationsgränssnittet öppnades i tidszonerna GMT+0100–GMT+1200 (:ticket:`24980`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression som gjorde att fel dag valdes när admin-kalenderwidgeten öppnades för tidszoner från GMT+0100 till GMT+1200 (:ticket:`24980`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8ce9f6aa41a65f4e636c2ea1fa5f3b6",
+    "source": {
+      "other": "Fixed a regression in 1.8.8 causing incorrect index handling in migrations on PostgreSQL when adding ``db_index=True`` or ``unique=True`` to a ``CharField`` or ``TextField`` that already had the other specified, or when removing one of them from a field that had both, or when adding ``unique=True`` to a field already listed in ``unique_together`` (:ticket:`26034`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i 1.8.8 som gav felaktig indexhantering i PostgreSQL-migreringar i följande fall: när ``db_index=True`` eller ``unique=True`` läggs till i ett ``CharField`` eller ``TextField`` där det andra alternativet redan är angivet; när ett av alternativen tas bort från ett fält som har båda; eller när ``unique=True`` läggs till i ett fält som redan finns med i ``unique_together`` (:ticket:`26034`)."
+    },
+    "previous_target": {
+      "other": "Fixade en regression i 1.8.8 som orsakade felaktig indexhantering i migreringar på PostgreSQL när man lägger till ``db_index=True`` eller ``unique=True`` till ett ``CharField`` eller ``TextField`` som redan hade den andra specificerad, eller när man tar bort en av dem från ett fält som hade båda, eller när man lägger till ``unique=True`` till ett fält som redan listas i ``unique_together`` (:ticket:`26034``)."
+    },
+    "readback_verified": true
   }
 ]
