@@ -63347,5 +63347,57 @@
       "other": "Om du skickar in en ``QuerySet`` som är resultatet av ``values()`` eller ``values_list()`` som värde till en ``__in`` lookup, måste du se till att du bara extraherar ett fält i resultatet. Det här fungerar till exempel (filtrering på bloggnamn)::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22649504547d02b60b8f3bffd7a46468",
+    "source": {
+      "other": "When using a subquery (a ``QuerySet``) on the right-hand side of an ``__in`` lookup, if the subquery returns any ``NULL`` values, it can produce unexpected results due to SQL's three-valued logic."
+    },
+    "target": {
+      "other": "Om en underfråga (en ``QuerySet``) på högersidan av ett ``__in``-uppslag returnerar något ``NULL``-värde kan resultatet bli oväntat på grund av SQL:s trevärda logik."
+    },
+    "previous_target": {
+      "other": "Om en underfråga (en ``QuerySet``) på högersidan av en ``__in``-uppslagning returnerar något ``NULL``-värde kan resultatet bli oväntat på grund av SQL:s trevärda logik."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f4487681b1787ef06c262805a010d742",
+    "source": {
+      "other": "For example, when using ``exclude(field__in=subquery)``, if the subquery returns even a single ``NULL`` value, the SQL ``NOT IN`` comparison evaluates to ``UNKNOWN`` for all rows, resulting in an empty queryset."
+    },
+    "target": {
+      "other": "Om du till exempel använder ``exclude(field__in=subquery)`` och underfrågan returnerar ett enda ``NULL``-värde blir SQL-jämförelsen ``NOT IN`` lika med ``UNKNOWN`` för alla rader, vilket ger en tom frågemängd."
+    },
+    "previous_target": {
+      "other": "Om du till exempel använder ``exclude(field__in=subquery)`` och underfrågan returnerar ett enda ``NULL``-värde utvärderas SQL-jämförelsen ``NOT IN`` till ``UNKNOWN`` för alla rader, vilket ger en tom frågeuppsättning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3dca5e9209bba36b3e01d0b1df4d5ec0",
+    "source": {
+      "other": "Be cautious about using nested queries and understand your database server's performance characteristics (if in doubt, benchmark!). Some database backends, most notably MySQL, don't optimize nested queries very well. It is more efficient, in those cases, to extract a list of values and then pass that into the second query. That is, execute two queries instead of one::"
+    },
+    "target": {
+      "other": "Var försiktig med nästlade frågor och sätt dig in i databasserverns prestandaegenskaper. Mät prestandan om du är osäker! Vissa databasbakändar, framför allt MySQL, optimerar inte nästlade frågor särskilt väl. Då är det effektivare att hämta en lista med värden och skicka den till den andra frågan. Kör alltså två frågor i stället för en::"
+    },
+    "previous_target": {
+      "other": "Var försiktig med att använda nästlade frågor och förstå din databasservers prestandaegenskaper (om du är osäker, jämför!). Vissa databasbackends, framför allt MySQL, optimerar inte nästlade frågor särskilt bra. I dessa fall är det mer effektivt att extrahera en lista med värden och sedan skicka den till den andra frågan. Det vill säga, kör två frågor istället för en::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8a201241cb163133bea46145bad62c45",
+    "source": {
+      "other": "Note the ``list()`` call around the Blog ``QuerySet`` to force execution of the first query. Without it, a nested query would be executed, because :ref:`querysets-are-lazy`."
+    },
+    "target": {
+      "other": "Observera anropet till ``list()`` runt Blog-frågemängden för att tvinga fram körning av den första frågan. Utan det skulle en nästlad fråga köras, eftersom :ref:`querysets-are-lazy`."
+    },
+    "previous_target": {
+      "other": "Notera ``list()``-anropet runt bloggen ``QuerySet`` för att tvinga fram körning av den första frågan. Utan det skulle en nästlad fråga exekveras, eftersom :ref:`querysets-are-lazy`."
+    },
+    "readback_verified": true
   }
 ]
