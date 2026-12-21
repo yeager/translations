@@ -97329,5 +97329,109 @@
       "other": "Fixad krasch när ``ValidationError`` initieras med ett ``ValidationError`` som initieras med en ordbok (:ticket:`24008`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:05e2ce5a189b01a2899cc88e2388bcf4",
+    "source": {
+      "other": "Fixed a crash in the CSRF middleware when handling non-ASCII referer header (:ticket:`23815`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch i CSRF-mellanprogrammet vid hantering av ett referenshuvud med andra tecken än ASCII (:ticket:`23815`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch i CSRF-mellanvaran vid hantering av icke-ASCII referer header (:ticket:`23815`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8b3efd5bc6a7f3d4306209203ae6d3d",
+    "source": {
+      "other": "Fixed a migration crash when unapplying a migration where multiple operations interact with the same model (:ticket:`24110`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch när en migrering ångrades och flera åtgärder berörde samma modell (:ticket:`24110`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en krasch i migreringen när en migrering avaktiverades där flera operationer interagerar med samma modell (:ticket:`24110`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d6874d5cc23c1993c3f6ff18a992fc3a",
+    "source": {
+      "other": "Fixed a migration crash when unapplying ``contrib.contenttypes``’s or ``contrib.auth``’s first migration (:ticket:`24075`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch när den första migreringen i ``contrib.contenttypes`` eller ``contrib.auth`` ångrades (:ticket:`24075`)."
+    },
+    "previous_target": {
+      "other": "Fixat en krasch vid migrering när man tar bort tillämpningen av ``contrib.contenttypes`` eller ``contrib.auth`` första migrering (:ticket:`24075`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9a5b431c3e4f179b4343a1cb03a61722",
+    "source": {
+      "other": "Made the migration's ``RenameModel`` operation rename ``ManyToManyField`` tables (:ticket:`24135`)."
+    },
+    "target": {
+      "other": "Ändrade migreringsåtgärden ``RenameModel`` så att den döper om tabeller för ``ManyToManyField`` (:ticket:`24135`)."
+    },
+    "previous_target": {
+      "other": "Gjorde att migreringens ``RenameModel`` operation bytte namn på ``ManyToManyField`` tabeller (:ticket:`24135`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d1893325ea6610da8ffbfa20e3b5cf16",
+    "source": {
+      "other": "Reverted a fix that prevented a migration crash when unapplying ``contrib.contenttypes``’s or ``contrib.auth``’s first migration (:ticket:`24075`) due to severe impact on the test performance (:ticket:`24251`) and problems in multi-database setups (:ticket:`24298`)."
+    },
+    "target": {
+      "other": "Återkallade en rättning som förhindrade en krasch när den första migreringen i ``contrib.contenttypes`` eller ``contrib.auth`` ångrades (:ticket:`24075`). Rättningen försämrade testprestandan kraftigt (:ticket:`24251`) och orsakade problem med flera databaser (:ticket:`24298`)."
+    },
+    "previous_target": {
+      "other": "Återställde en korrigering som förhindrade en migreringskrasch vid avaktivering av ``contrib.contenttypes`` eller ``contrib.auth`` första migrering (:ticket:`24075`) på grund av allvarlig påverkan på testprestanda (:ticket:`24251`) och problem i inställningar med flera databaser (:ticket:`24298`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dce14a9024cd8081ec854d913008323a",
+    "source": {
+      "other": "Fixed crash in ``contrib.sites`` migrations when a default database isn't used (:ticket:`24332`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch i migreringarna för ``contrib.sites`` när ingen standarddatabas används (:ticket:`24332`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad krasch i ``contrib.sites``-migreringar när en standarddatabas inte används (:ticket:`24332`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d443c8f4eaf9a57458beeb3465f2102",
+    "source": {
+      "other": "Formats for the Azerbaijani locale (``az``) have been added."
+    },
+    "target": {
+      "other": "Format för den azerbajdzjanska lokalen (``az``) har lagts till."
+    },
+    "previous_target": {
+      "other": "Format för den azerbajdzjanska språkdräkten (``az``) har lagts till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd20d4cd35fe5072ecde795d937596b2",
+    "source": {
+      "other": "The :attr:`ModelAdmin.readonly_fields <django.contrib.admin.ModelAdmin.readonly_fields>` attribute in the Django admin allows displaying model fields and model attributes. While the former were correctly escaped, the latter were not. Thus untrusted content could be injected into the admin, presenting an exploitation vector for XSS attacks."
+    },
+    "target": {
+      "other": "Attributet :attr:`ModelAdmin.readonly_fields <django.contrib.admin.ModelAdmin.readonly_fields>` i Djangos administrationsgränssnitt låter dig visa modellfält och modellattribut. Specialtecken i fälten skyddades korrekt, men det gällde inte attributen. Därmed kunde innehåll från en källa som inte var betrodd injiceras i administrationsgränssnittet och användas för XSS-attacker."
+    },
+    "previous_target": {
+      "other": "Attributet :attr:`ModelAdmin.readonly_fields <django.contrib.admin.ModelAdmin.readonly_fields>` i Django-admin gör det möjligt att visa modellfält och modellattribut. Medan de förra var korrekt escapade, var de senare inte det. På så sätt kunde otillförlitligt innehåll injiceras i administratören och utgöra en exploateringsvektor för XSS-attacker."
+    },
+    "readback_verified": true
   }
 ]
