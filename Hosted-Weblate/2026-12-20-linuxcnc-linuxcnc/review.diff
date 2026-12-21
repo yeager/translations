@@ -1,507 +1,524 @@
-EOF in file:%s seeking o-word: o<%s> from line: %d
+all joints must be homed before going into coordinated mode
 - ['']
-+ ['EOF i fil:%s när o-ord söks: o<%s> från rad: %d']
-Multiple U words on one line
++ ['Alla leder måste referensköras innan samordnat läge aktiveras']
+Can't jog joint when not enabled.
 - ['']
-+ ['Flera U-ord på en rad']
-Multiple V words on one line
++ ['Kan inte köra leden manuellt när den inte är aktiverad.']
+Can't jog any joints while homing.
 - ['']
-+ ['Flera V-ord på en rad']
-Multiple W words on one line
++ ['Kan inte köra några leder manuellt under referenskörning.']
+Can't jog any joint while homing.
 - ['']
-+ ['Flera W-ord på en rad']
-File:%s line:%d sub: o|%s| found in illegal location
++ ['Kan inte köra någon led manuellt under referenskörning.']
+need to be enabled, in coord mode for linear move
 - ['']
-+ ['Fil:%s rad:%d delrutin: o|%s| på otillåten plats']
-File:%s line:%d redefining sub: o|%s| already defined in file:%s
++ ['Aktivering och samordnat läge krävs för linjär rörelse']
+invalid params in linear command
 - ['']
-+ ['Fil:%s rad:%d omdefinierar delrutinen o|%s| som redan definierats i fil:%s']
-%d: not in a subroutine definition: '%s'
++ ['Ogiltiga parametrar i linjärt kommando']
+can't do linear move with limits exceeded
 - ['']
-+ ["%d: inte i en delrutinsdefinition: '%s'"]
-%d: duplicate O-word label: '%s' - defined in line %d
++ ['Kan inte utföra linjär rörelse eftersom gränserna överskrids']
+can't add linear move at line %d, error code %d
 - ['']
-+ ["%d: duplicerad O-ordsetikett: '%s' - definierad på rad %d"]
-%d: duplicate O-word label - already defined in line %d: '%s'
++ ['Kan inte lägga till linjär rörelse på rad %d, felkod %d']
+need to be enabled, in coord mode for circular move
 - ['']
-+ ["%d: duplicerad O-ordsetikett - redan definierad på rad %d: '%s'"]
-%d: undefined O-word label: '%s'
++ ['Aktivering och samordnat läge krävs för cirkelrörelse']
+can't do circular move with limits exceeded
 - ['']
-+ ["%d: odefinierad O-ordsetikett: '%s'"]
-%d: no matching 'if' label: '%s' (found '%s' in line %d)
++ ['Kan inte utföra cirkelrörelse eftersom gränserna överskrids']
+can't add circular move at line %d, error code %d
 - ['']
-+ ["%d: ingen matchande 'if'-etikett: '%s' (hittade '%s' på rad %d)"]
-%d: no matching label: '%s' (found '%s' in line %d): '%s'
++ ['Kan inte lägga till cirkelrörelse på rad %d, felkod %d']
+MOTION: can't STEP while already executing
 - ['']
-+ ["%d: ingen matchande etikett: '%s' (hittade '%s' på rad %d): '%s'"]
-%d: no matching while/do label: '%s' (found '%s' in line %d)
++ ['MOTION: kan inte köra STEP när körning redan pågår']
+can't enable motion, enable input is false
 - ['']
-+ ["%d: ingen matchande while/do-etikett: '%s' (hittade '%s' på rad %d)"]
-%d: no matching label: '%s' (found '%s' in line %d)
++ ['Kan inte aktivera rörelse, aktiveringsingången är falsk']
+must be in joint mode to home
 - ['']
-+ ["%d: ingen matchande etikett: '%s' (hittade '%s' på rad %d)"]
-Named parameter #<%s> not defined
++ ['Ledläge krävs för referenskörning']
+Homing denied by motion.homing-inhibit joint=%d
+
 - ['']
-+ ['Namngiven parameter #<%s> är inte definierad']
-fetch_hal_param: hal_init(%s): %d
++ ['Referenskörning nekad av motion.homing-inhibit joint=%d\n']
+must be in joint mode or disabled to unhome
 - ['']
-+ ['fetch_hal_param: hal_init(%s): %d']
-fetch_hal_param: hal_ready(): %d
++ ['Ledläge eller inaktiverad maskin krävs för att upphäva referenskörning']
+Cannot unhome while homing, joint %d
 - ['']
-+ ['fetch_hal_param: hal_ready(): %d']
-Internal error: Could not assign #<%s>
++ ['Kan inte upphäva referenskörning medan led %d referenskörs']
+Cannot unhome while moving, joint %d
 - ['']
-+ ['Internt fel: kunde inte tilldela #<%s>']
-Cannot assign to read-only parameter #<%s>
++ ['Kan inte upphäva referenskörning medan led %d rör sig']
+Cannot unhome extrajoint <%d> with motion enabled
 - ['']
-+ ['Kan inte tilldela den skrivskyddade parametern #<%s>']
-BUG: lookup_named_param(%s): unhandled index=%fn
++ ['Kan inte upphäva referenskörning för extraled <%d> när rörelse är aktiverad']
+need to be enabled, in coord mode for probe move
 - ['']
-+ ['PROGRAMFEL: lookup_named_param(%s): ohanterat index=%fn']
-Queue is not empty after tool change
++ ['Aktivering och samordnat läge krävs för mätrörelse']
+can't do probe move with limits exceeded
 - ['']
-+ ['Kön är inte tom efter verktygsbytet']
-Unable to open parameter file: '%s'
++ ['Kan inte utföra mätrörelse eftersom gränserna överskrids']
+Probe is already clear when starting G38.4 or G38.5 move
 - ['']
-+ ["Kan inte öppna parameterfilen: '%s'"]
-Parameter file name is missing
++ ['Mätproben är redan fri när rörelsen G38.4 eller G38.5 startar']
+Probe is already tripped when starting G38.2 or G38.3 move
 - ['']
-+ ['Parameterfilens namn saknas']
-A file is already open
++ ['Mätproben är redan utlöst när rörelsen G38.2 eller G38.3 startar']
+can't add probe move
 - ['']
-+ ['En fil är redan öppen']
-All axes missing with g52 or g92
++ ['Kan inte lägga till mätrörelse']
+need to be enabled, in coord mode for rigid tap move
 - ['']
-+ ['Alla axlar saknas med g52 eller g92']
-All axes missing with motion code
++ ['Aktivering och samordnat läge krävs för styv gängning']
+can't do rigid tap move with limits exceeded
 - ['']
-+ ['Alla axlar saknas med rörelsekod']
-Arc radius too small to reach end point
++ ['Kan inte utföra styv gängning eftersom gränserna överskrids']
+can't add rigid tap move at line %d, error code %d
 - ['']
-+ ['Bågradien är för liten för att nå slutpunkten']
-Argument to acos out of range
++ ['Kan inte lägga till styv gängningsrörelse på rad %d, felkod %d']
+Attempt to start non-existent spindle
 - ['']
-+ ['Argumentet till acos ligger utanför intervallet']
-Argument to asin out of range
++ ['Försök att starta en spindel som inte finns']
+Attempt to stop non-existent spindle <%d>
 - ['']
-+ ['Argumentet till asin ligger utanför intervallet']
-Attempt to divide by zero
++ ['Försök att stoppa en spindel som inte finns <%d>']
+Attempt to orient non-existent spindle <%d>
 - ['']
-+ ['Försök att dividera med noll']
-Attempt to raise negative to non integer power
++ ['Försök att orientera en spindel som inte finns <%d>']
+Attempt to increase non-existent spindle <%d>
 - ['']
-+ ['Försök att upphöja ett negativt tal till en exponent som inte är ett heltal']
-Bad format unsigned integer
++ ['Försök att öka varvtalet för en spindel som inte finns <%d>']
+Attempt to engage brake of non-existent spindle <%d>
 - ['']
-+ ['Felaktigt format för teckenlöst heltal']
-Bad number format
++ ['Försök att aktivera bromsen för en spindel som inte finns <%d>']
+Attempt to release brake of non-existent spindle <%d>
 - ['']
-+ ['Felaktigt talformat']
-Bug bad g code modal group 0
++ ['Försök att släppa bromsen för en spindel som inte finns <%d>']
+joint %d: too many compensation entries
+- ['']
++ ['led %d: för många kompensationsposter']
+joint %d: compensation values must increase
 - ['']
-+ ['Programfel: felaktig g-kod i modal grupp 0']
-Bug code not g0 or g1
++ ['led %d: kompensationsvärdena måste öka']
+unrecognized command %d
 - ['']
-+ ['Programfel: koden är inte g0 eller g1']
-Bug code not g17 g18 or g19
++ ['okänt kommando %d']
+all joints must be homed before going into teleop mode
 - ['']
-+ ['Programfel: koden är inte g17, g18 eller g19']
-Bug code not g20 or g21
++ ['Alla leder måste referensköras innan teleop-läge aktiveras']
+MOTION: hal_init() failed
+
 - ['']
-+ ['Programfel: koden är inte g20 eller g21']
-Bug code not g28 or g30
++ ['MOTION: hal_init() misslyckades\n']
+MOTION: num_joints is %d, must be between 1 and %d
+
 - ['']
-+ ['Programfel: koden är inte g28 eller g30']
-Bug code not g2 or g3
++ ['MOTION: num_joints är %d, måste vara mellan 1 och %d\n']
+
+MOTION: num_extrajoints is %d, must be between 0 and %d
+
+
 - ['']
-+ ['Programfel: koden är inte g2 eller g3']
-Bug code not g4 g10 g28 g30 g52 g53 or g92 series
++ ['\nMOTION: num_extrajoints är %d, måste vara mellan 0 och %d\n\n']
+
+MOTION: nonzero num_extrajoints requires KINEMATICS_BOTH
+
+
 - ['']
-+ ['Programfel: koden är inte i serien g4, g10, g28, g30, g52, g53 eller g92']
-Bug code not g61 g61.1 or g64
++ ['\nMOTION: num_extrajoints skilt från noll kräver KINEMATICS_BOTH\n\n']
+
+MOTION: kinematicjoints=%2d
+            extrajoints=%2d
+           Total joints=%2d
+
+
 - ['']
-+ ['Programfel: koden är inte g61, g61.1 eller g64']
-Bug code not g90 or g91
++ ['\nMOTION: kinematicjoints=%2d\n            extrajoints=%2d\n           Total joints=%2d\n\n']
+MOTION: num_spindles is %d, must be between 0 and %d
+
 - ['']
-+ ['Programfel: koden är inte g90 eller g91']
-Bug code not g98 or g99
++ ['MOTION: num_spindles är %d, måste vara mellan 0 och %d\n']
+MOTION: num_dio is %d, must be between 1 and %d
+
 - ['']
-+ ['Programfel: koden är inte g98 eller g99']
-Bug code not in g52 or g92 series
++ ['MOTION: num_dio är %d, måste vara mellan 1 och %d\n']
+MOTION: num_aio is %d, must be between 1 and %d
+
 - ['']
-+ ['Programfel: koden tillhör inte serien g52 eller g92']
-Bug code not in range g54 to g593
++ ['MOTION: num_aio är %d, måste vara mellan 1 och %d\n']
+MOTION: init_hal_io() failed
+
 - ['']
-+ ['Programfel: koden ligger inte i intervallet g54 till g593']
-Bug code not m0 m1 m2 m30 m60 m99
++ ['MOTION: init_hal_io() misslyckades\n']
+MOTION: init_comm_buffers() failed
+
 - ['']
-+ ['Programfel: koden är inte m0, m1, m2, m30, m60 eller m99']
-Bug distance mode not g90 or g91
++ ['MOTION: init_comm_buffers() misslyckades\n']
+MOTION: init_threads() failed
+
 - ['']
-+ ['Programfel: avståndsläget är inte g90 eller g91']
-Bug function should not have been called
++ ['MOTION: init_threads() misslyckades\n']
+MOTION: hal_stop_threads() failed, returned %d
+
 - ['']
-+ ['Programfel: funktionen skulle inte ha anropats']
-Bug in tool radius comp
++ ['MOTION: hal_stop_threads() misslyckades, returnerade %d\n']
+MOTION: rtapi_shmem_delete() failed, returned %d
+
 - ['']
-+ ['Programfel vid verktygsradiekompensation']
-Bug plane not xy yz or xz
++ ['MOTION: rtapi_shmem_delete() misslyckades, returnerade %d\n']
+MOTION: hal_exit() failed, returned %d
+
 - ['']
-+ ['Programfel: planet är inte xy, yz eller xz']
-Bug side not right or left
++ ['MOTION: hal_exit() misslyckades, returnerade %d\n']
+MOTION: emcmot_hal_data malloc failed
+
 - ['']
-+ ['Programfel: sidan är inte höger eller vänster']
-Bug unknown motion code
++ ['MOTION: malloc för emcmot_hal_data misslyckades\n']
+MOTION: spindle %d pin export failed
 - ['']
-+ ['Programfel: okänd rörelsekod']
-Bug unknown operation
++ ['MOTION: export av stift för spindel %d misslyckades']
+MOTION: joint %d pin/param export failed
+
 - ['']
-+ ['Programfel: okänd operation']
-Cannot change axis offsets with cutter radius comp
++ ['MOTION: export av stift/parametrar för led %d misslyckades\n']
+MOTION: ejoint %d pin/param export failed
+
 - ['']
-+ ['Kan inte ändra axelförskjutningar med skärets radiekompensation']
-Cannot create backup file
++ ['MOTION: export av stift/parametrar för extraled %d misslyckades\n']
+HOMING: all_joints_home_data_t malloc failed
+
 - ['']
-+ ['Kan inte skapa säkerhetskopian']
-Cannot do g1 with zero feed rate
++ ['HOMING: malloc för all_joints_home_data_t misslyckades\n']
+unknown state '%d' during homing sequence
 - ['']
-+ ['Kan inte köra g1 med matningshastigheten noll']
-Cannot do zero repeats of cycle
++ ["okänt tillstånd '%d' under referenskörning"]
+Cannot home while shared home switch is closed j=%d
 - ['']
-+ ['Kan inte köra en cykel noll gånger']
-Cannot make arc with zero feed rate
++ ['Kan inte referensköra när den gemensamma referensbrytaren är sluten j=%d']
+invalid homing config: non-zero LATCH_VEL needs either SEARCH_VEL or USE_INDEX
 - ['']
-+ ['Kan inte skapa en båge med matningshastigheten noll']
-Cannot open backup file
++ ['Ogiltig referenskörningskonfiguration: LATCH_VEL skilt från noll kräver SEARCH_VEL eller USE_INDEX']
+invalid homing config: non-zero SEARCH_VEL needs LATCH_VEL
 - ['']
-+ ['Kan inte öppna säkerhetskopian']
-Cannot open variable file
++ ['Ogiltig referenskörningskonfiguration: SEARCH_VEL skilt från noll kräver LATCH_VEL']
+Home switch inactive before start of backoff move j=%d
 - ['']
-+ ['Kan inte öppna variabelfilen']
-Cannot probe with cutter radius comp on
++ ['Referensbrytaren är inaktiv före återgångsrörelsen j=%d']
+Home switch active before start of latch move j=%d
 - ['']
-+ ['Kan inte mäta när skärets radiekompensation är aktiverad']
-Cannot probe with zero feed rate
++ ['Referensbrytaren är aktiv före låsrörelsen j=%d']
+Home switch inactive before start of latch move j=%d
 - ['']
-+ ['Kan inte mäta med matningshastigheten noll']
-Cannot put a b in canned cycle
++ ['Referensbrytaren är inaktiv före låsrörelsen j=%d']
+hit limit in home state j=%d
 - ['']
-+ ['Kan inte ange ett b i en fast cykel']
-Cannot put a c in canned cycle
++ ['Gränsen nåddes i referensläget j=%d']
+unknown state '%d' during homing j=%d
 - ['']
-+ ['Kan inte ange ett c i en fast cykel']
-Cannot put an a in canned cycle
++ ["okänt tillstånd '%d' under referenskörning j=%d"]
+ERROR CLASSICLADDER-   Error initializing classicladder user module.
+
 - ['']
-+ ['Kan inte ange ett a i en fast cykel']
-Cannot turn cutter radius comp on when on
++ ['FEL CLASSICLADDER-   Initiering av ClassicLadder-användarmodulen misslyckades.\n']
+INFO CLASSICLADDER-   No ladder GUI requested-Realtime runs till HAL closes.
+
 - ['']
-+ ['Kan inte aktivera skärets radiekompensation när den redan är aktiverad']
-Cannot use axis values with g80
++ ['INFO CLASSICLADDER-   Inget stegschemagränssnitt begärt. Realtidskörning fortsätter tills HAL stängs.\n']
+Project loaded and running
 - ['']
-+ ['Kan inte använda axelvärden med g80']
-Cannot use axis values without a g code that uses them
++ ['Projektet är inläst och körs']
+Project failed to load...
 - ['']
-+ ['Kan inte använda axelvärden utan en g-kod som använder dem']
-Cannot use g28 or g30 with cutter radius comp
++ ['Projektet kunde inte läsas in…']
+GUI reloaded with existing ladder program
 - ['']
-+ ['Kan inte använda g28 eller g30 med skärets radiekompensation']
-Cannot use g53 incremental
++ ['Grafikgränssnittet lästes in på nytt med befintligt stegschemaprogram']
+INFO CLASSICLADDER-   Ladder GUI closed. Realtime runs till HAL closes
+
 - ['']
-+ ['Kan inte använda g53 inkrementellt']
-Cannot use g53 with cutter radius comp
++ ['INFO CLASSICLADDER-   Stegschemagränssnittet stängdes. Realtidskörning fortsätter tills HAL stängs\n']
+ERROR CLASSICLADDER-   Ladder memory allocation error
+
 - ['']
-+ ['Kan inte använda g53 med skärets radiekompensation']
-Cannot use two g codes that both use axis values
++ ['FEL CLASSICLADDER-   Minnesallokering för stegschemat misslyckades\n']
+Run
 - ['']
-+ ['Kan inte använda två g-koder som båda använder axelvärden']
-Command too long
++ ['Kör']
+Load Error
+- ['']
++ ['Inläsningsfel']
+Failed to load the project file...
+- ['']
++ ['Projektfilen kunde inte läsas in…']
+Ok
+- ['']
++ ['OK']
+Project loaded (stopped).
+- ['']
++ ['Projektet är inläst (stoppat).']
+Save Error
+- ['AXIS fel']
++ ['Sparfel']
+Failed to save the project file...
+- ['']
++ ['Projektfilen kunde inte sparas…']
+SAVE %s %d
+
+- ['']
++ ['SPARA %s %d\n']
+LOAD %s %d
+
+- ['']
++ ['LÄS IN %s %d\n']
+Old directories projects
+- ['']
++ ['Projekt i gamla kataloger']
+ClassicLadder projects
+- ['']
++ ['ClassicLadder-projekt']
+New
+- ['']
++ ['Nytt']
+Please select the project to load
+- ['']
++ ['Välj projektet som ska läsas in']
+Sure?
+- ['']
++ ['Säkert?']
+Do you really want to load another project ?
+If not saved, all modifications on the current project will be lost  
+
+- ['']
++ ['Vill du verkligen läsa in ett annat projekt?\nOm du inte sparar försvinner alla ändringar i det aktuella projektet  \n']
+Please select the project to save
+- ['']
++ ['Välj projektet som ska sparas']
+Warning!
+- ['']
++ ['Varning!']
+Resetting a running program
+can cause unexpected behavior
+ Do you really want to reset?
+- ['']
++ ['Om ett program som körs återställs\nkan det orsaka oväntat beteende\n Vill du verkligen återställa det?']
+Yes
+- ['']
++ ['Ja']
+No
+- ['']
++ ['Nej']
+If not saved, all modifications will be lost.
+Do you really want to quit ?
+
+- ['']
++ ['Om du inte sparar försvinner alla ändringar.\nVill du verkligen avsluta?\n']
+Confirm!
+- ['']
++ ['Bekräfta!']
+Do you really want to quit ?
+
+- ['']
++ ['Vill du verkligen avsluta?\n']
+MODBUS will stop if you quit.
+ Do you really want to quit ?
+
+- ['']
++ ['MODBUS stoppas om du avslutar.\n Vill du verkligen avsluta?\n']
+Label of the current selected rung
+- ['']
++ ['Etikett för den aktuella markerade stegen']
+Display symbols
+- ['Använd _tum']
++ ['Visa symboler']
+Statusbar
+- ['Visa EM_C Status']
++ ['Statusrad']
+Load
+- ['']
++ ['Läs in']
+Save
+- ['']
++ ['Spara']
+Save As
+- ['']
++ ['Spara som']
+Reset
+- ['_Förtsätt']
++ ['Återställ']
+Vars
+- ['']
++ ['Variabler']
+Editor
+- ['_Redigera']
++ ['Redigerare']
+Symbols
+- ['']
++ ['Symboler']
+Config
+- ['']
++ ['Konfiguration']
+Preview
+- ['Vy ifrån sidan']
++ ['Förhandsvisning']
+Print
+- ['']
++ ['Skriv ut']
+About
+- ['Om AXIS']
++ ['Om']
+Config hardware error occurred!
+- ['']
++ ['Maskinvarufel i konfigurationen!']
+Error
+- ['']
++ ['Fel']
+Failed MODBUS communications
+- ['']
++ ['MODBUS-kommunikationen misslyckades']
+Section Display of %s
+- ['']
++ ['Sektionsvisning av %s']
+Rung Refresh Rate (milliseconds)
+- ['']
++ ['Uppdateringshastighet för stegschema (millisekunder)']
+Inverted
+- ['']
++ ['Inverterad']
+Serial port (blank = IP mode)
+- ['']
++ ['Serieport (tom = IP-läge)']
+Serial baud rate
+- ['Pausa program']
++ ['Seriell överföringshastighet']
+After transmit pause - milliseconds
+- ['']
++ ['Paus efter sändning - millisekunder']
+After receive pause - milliseconds
+- ['']
++ ['Paus efter mottagning - millisekunder']
+Request Timeout length - milliseconds
+- ['']
++ ['Tidsgräns för begäran - millisekunder']
+Use RTS to send
+- ['']
++ ['Använd RTS för sändning']
+Modbus element offset
+- ['']
++ ['Modbus-elementförskjutning']
+Debug level
+- ['']
++ ['Felsökningsnivå']
+Read Coils/inputs map to
+- ['']
++ ['Mål för lästa spolar/ingångar']
+Write Coils map from
+- ['']
++ ['Källa för skrivna spolar']
+Read register/holding map to
+- ['']
++ ['Mål för lästa register/hållregister']
+QUIET
+- ['']
++ ['TYST']
+Period/object info
+- ['']
++ ['Period-/objektinformation']
+Modbus communication setup
+- ['']
++ ['Inställning av Modbus-kommunikation']
+Variable
+- ['']
++ ['Variabel']
+JumpToLabel
+- ['']
++ ['HoppaTillEtikett']
+Sub-Routine
+- ['']
++ ['Underrutin']
+TimerNbr
+- ['']
++ ['TimerNbr']
+Base
+- ['']
++ ['Bas']
+Preset
+- ['_Förtsätt']
++ ['Förinställt värde']
+MonostNbr
+- ['']
++ ['MonostNbr']
+CounterNbr
+- ['']
++ ['CounterNbr']
+TimerMode
+- ['']
++ ['TimerMode']
+Expression
+- ['']
++ ['Uttryck']
+Variable: %s    Hal sig: %s
+- ['']
++ ['Variabel: %s    Hal-signal: %s']
+Label: %s
+- ['']
++ ['Etikett: %s']
+Sub-Routine: %d
+- ['']
++ ['Underrutin: %d']
+%cT%d: Preset=%d Base=%s
+- ['']
++ ['%cT%d: Förinställt värde=%d Bas=%s']
+%cM%d: Preset=%d Base=%s
+- ['']
++ ['%cM%d: Förinställt värde=%d Bas=%s']
+%cC%d: Preset=%d
+- ['']
++ ['%cC%d: Förinställt värde=%d']
+%cTM%d: Preset=%d Base=%s Mode=%s
+- ['']
++ ['%cTM%d: Förinställt värde=%d Bas=%s Läge=%s']
+HAL sig: %s
+- ['']
++ ['HAL-signal: %s']
+Incompatible type of variable (must be an integer!)
+- ['']
++ ['Inkompatibel variabeltyp (måste vara ett heltal!)']
+New expr=%s
+
+- ['']
++ ['Nytt uttryck=%s\n']
+Expression too long
 - ['MDI-Kommando:']
-+ ['Kommandot är för långt']
-Current point same as end point of arc
++ ['Uttrycket är för långt']
+You must select a boolean variable !
 - ['']
-+ ['Aktuell punkt är samma som bågens slutpunkt']
-Dwell time missing with g4
++ ['Du måste välja en boolesk variabel!']
+Unknown variable...
 - ['']
-+ ['Väntetid saknas med g4']
-Dwell time p word missing with g82
++ ['Okänd variabel…']
+!!!Abnormal current type=%d in rung...(file %s,line %d)
+
 - ['']
-+ ['P-ord för väntetid saknas med g82']
-Dwell time p word missing with g86
++ ['!!!Onormal aktuell typ=%d i stegschemat...(fil %s, rad %d)\n']
+Current rung in edit mode...
 - ['']
-+ ['P-ord för väntetid saknas med g86']
-Dwell time p word missing with g88
++ ['Stegen redigeras…']
+Edit mode...
+- ['_Redigera']
++ ['Redigeringsläge…']
+Delete
 - ['']
-+ ['P-ord för väntetid saknas med g88']
-Dwell time p word missing with g89
++ ['Ta bort']
+Do you really want to delete the current rung ?
 - ['']
-+ ['P-ord för väntetid saknas med g89']
-Equal sign missing in parameter setting
++ ['Vill du verkligen ta bort den aktuella stegen?']
+Add
 - ['']
-+ ['Likhetstecken saknas vid tilldelning av parameter']
-F word missing with inverse time arc move
++ ['Lägg till']
+Insert
 - ['']
-+ ['F-ord saknas vid bågrörelse med invers tidsmatning']
-F word missing with inverse time g1 move
-- ['']
-+ ['F-ord saknas vid g1-rörelse med invers tidsmatning']
-File name too long
-- ['']
-+ ['Filnamnet är för långt']
-I word given for arc in yz plane
-- ['']
-+ ['I-ord angivet för en båge i yz-planet']
-I word missing with g87
-- ['']
-+ ['I-ord saknas med g87']
-J word given for arc in xz plane
-- ['']
-+ ['J-ord angivet för en båge i xz-planet']
-J word missing with g87
-- ['']
-+ ['J-ord saknas med g87']
-K word given for arc in xy plane
-- ['']
-+ ['K-ord angivet för en båge i xy-planet']
-K word missing with g87
-- ['']
-+ ['K-ord saknas med g87']
-Left bracket missing after slash with atan
-- ['']
-+ ['Vänsterhakparentes saknas efter snedstreck med atan']
-Left bracket missing after unary operation name
-- ['']
-+ ['Vänsterhakparentes saknas efter namnet på den unära operationen']
-Mixed radius ijk format for arc
-- ['']
-+ ['Blandat radie- och ijk-format för båge']
-Multiple spindle choice ($) words on one line
-- ['']
-+ ['Flera valord för spindeln ($) på en rad']
-Multiple a words on one line
-- ['']
-+ ['Flera a-ord på en rad']
-Multiple b words on one line
-- ['']
-+ ['Flera b-ord på en rad']
-Multiple c words on one line
-- ['']
-+ ['Flera c-ord på en rad']
-Multiple d words on one line
-- ['']
-+ ['Flera d-ord på en rad']
-Multiple f words on one line
-- ['']
-+ ['Flera f-ord på en rad']
-Multiple h words on one line
-- ['']
-+ ['Flera h-ord på en rad']
-Multiple i words on one line
-- ['']
-+ ['Flera i-ord på en rad']
-Multiple j words on one line
-- ['']
-+ ['Flera j-ord på en rad']
-Multiple k words on one line
-- ['']
-+ ['Flera k-ord på en rad']
-Multiple l words on one line
-- ['']
-+ ['Flera l-ord på en rad']
-Multiple p words on one line
-- ['']
-+ ['Flera p-ord på en rad']
-Multiple q words on one line
-- ['']
-+ ['Flera q-ord på en rad']
-Multiple r words on one line
-- ['']
-+ ['Flera r-ord på en rad']
-Multiple s words on one line
-- ['']
-+ ['Flera s-ord på en rad']
-Multiple t words on one line
-- ['']
-+ ['Flera t-ord på en rad']
-Multiple x words on one line
-- ['']
-+ ['Flera x-ord på en rad']
-Multiple y words on one line
-- ['']
-+ ['Flera y-ord på en rad']
-Multiple z words on one line
-- ['']
-+ ['Flera z-ord på en rad']
-Must use g0 or g1 with g53
-- ['']
-+ ['g0 eller g1 måste användas med g53']
-Negative argument to sqrt
-- ['']
-+ ['Negativt argument till sqrt']
-Negative d word tool radius index used
-- ['']
-+ ['Negativt d-ord för verktygsradieindex']
-Negative f word used
-- ['']
-+ ['Negativt f-ord används']
-Negative g code used
-- ['']
-+ ['Negativ g-kod används']
-Negative h word used
-- ['']
-+ ['Negativt h-ord används']
-Negative l word used
-- ['']
-+ ['Negativt l-ord används']
-Negative m code used
-- ['']
-+ ['Negativ m-kod används']
-Negative or zero q value used
-- ['']
-+ ['Negativt eller nollställt q-värde används']
-Negative p word used
-- ['']
-+ ['Negativt p-ord används']
-Negative spindle speed used
-- ['Matnings överjusterning (%): #guessing again']
-+ ['Negativt spindelvarvtal används']
-Negative tool id (tool not found)
-- ['']
-+ ['Negativt verktygs-ID (verktyget hittades inte)']
-Nested comment found
-- ['']
-+ ['Nästlad kommentar hittades']
-No characters found in reading real value
-- ['']
-+ ['Inga tecken hittades vid läsning av reellt värde']
-Non integer value for integer
-- ['']
-+ ['Värdet är inte ett heltal']
-Null missing after newline
-- ['']
-+ ['Null saknas efter radbrytning']
-Parameter file out of order
-- ['']
-+ ['Parameterfilen har fel ordning']
-Parameter number out of range
-- ['']
-+ ['Parameternumret ligger utanför intervallet']
-Parameter is readonly
-- ['']
-+ ['Parametern är skrivskyddad']
-Q word missing with g83
-- ['']
-+ ['Q-ord saknas med g83']
-Queue is not empty after probing
-- ['']
-+ ['Kön är inte tom efter mätningen']
-R clearance plane unspecified in cycle
-- ['']
-+ ['R-frigångsplanet är inte angivet i cykeln']
-R i j k words all missing for arc
-- ['']
-+ ['R-, i-, j- och k-orden saknas alla för bågen']
-R less than x in cycle in yz plane
-- ['']
-+ ['R är mindre än x i cykeln i yz-planet']
-R less than y in cycle in xz plane
-- ['']
-+ ['R är mindre än y i cykeln i xz-planet']
-R less than z in cycle in xy plane
-- ['']
-+ ['R är mindre än z i cykeln i xy-planet']
-R word with no g code that uses it
-- ['']
-+ ['R-ord utan en g-kod som använder det']
-Slash missing after first atan argument
-- ['']
-+ ['Snedstreck saknas efter det första argumentet till atan']
-Spindle not turning clockwise in g84
-- ['']
-+ ['Spindeln roterar inte medurs i g84']
-Spindle not turning in g86
-- ['']
-+ ['Spindeln roterar inte i g86']
-Spindle not turning in g87
-- ['']
-+ ['Spindeln roterar inte i g87']
-Spindle not turning in g88
-- ['']
-+ ['Spindeln roterar inte i g88']
-Sscanf failed
-- ['']
-+ ['Sscanf misslyckades']
-Start point too close to probe point
-- ['']
-+ ['Startpunkten är för nära mätpunkten']
-Too many m codes on line
-- ['']
-+ ['För många m-koder på en rad']
-Pocket max too large
-- ['']
-+ ['Pocket max är för stort']
-Tool radius not less than arc radius with comp
-- ['']
-+ ['Verktygsradien är inte mindre än bågradien vid kompensation']
-Two g codes used from same modal group
-- ['']
-+ ['Två g-koder från samma modala grupp används']
-Two m codes used from same modal group
-- ['']
-+ ['Två m-koder från samma modala grupp används']
-Unable to open file <%s>
-- ['']
-+ ['Kan inte öppna filen <%s>']
-Unclosed comment found
-- ['']
-+ ['Oavslutad kommentar hittades']
-Unclosed expression
-- ['']
-+ ['Oavslutat uttryck']
-Unknown g code used
-- ['Okänt verktyg %d']
-+ ['Okänd g-kod används']
-Unknown m code used: M%d
-- ['Okänt verktyg %d']
-+ ['Okänd m-kod används: M%d']
-Unknown operation
-- ['Okänt fel %s']
-+ ['Okänd operation']
-Unknown operation name starting with a
-- ['']
-+ ['Okänt operationsnamn som börjar med a']
-Unknown operation name starting with m
-- ['']
-+ ['Okänt operationsnamn som börjar med m']
-Unknown operation name starting with o
-- ['']
-+ ['Okänt operationsnamn som börjar med o']
-Unknown operation name starting with x
-- ['']
-+ ['Okänt operationsnamn som börjar med x']
-Unknown word starting with a
-- ['']
-+ ['Okänt ord som börjar med a']
-Unknown word starting with c
-- ['']
-+ ['Okänt ord som börjar med c']
-Unknown word starting with e
-- ['']
-+ ['Okänt ord som börjar med e']
-Unknown word starting with f
-- ['']
-+ ['Okänt ord som börjar med f']
-Unknown word starting with l
-- ['']
-+ ['Okänt ord som börjar med l']
-Unknown word starting with r
-- ['']
-+ ['Okänt ord som börjar med r']
-Unknown word starting with s
-- ['']
-+ ['Okänt ord som börjar med s']
-Unknown word starting with t
-- ['']
-+ ['Okänt ord som börjar med t']
-Unknown word where unary operation could be
-- ['']
-+ ['Okänt ord där en unär operation kan anges']
++ ['Infoga']

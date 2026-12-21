@@ -1279,3 +1279,4 @@ Zulip Flutter 0/388 → 388/388, 388 new. Versioned Django and frontend 13.x alr
 ## LinuxCNC (in progress)
 
 Latest release v2.10.0-pre2 (2026-09-28). Main 110/3,877 before, 551 fuzzy. First 329 reviewed and uploaded in two batches, verified by API. Remaining 3,438 require review. Full-file QA identified 61 format/newline issues in existing fuzzy entries. msgfmt, l10n-lint, hunspell-sv, svlang, TBX and structural checks run. Documentation component locked.
+LinuxCNC next batches 161 and 160 verified, 650 total reviewed. Main remains in progress. Full-file format, lint, spelling, svlang and structural checks repeated.
