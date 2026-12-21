@@ -1162,3 +1162,7 @@ Application 136/1,142 → 1,142/1,142 translated, 79 → 0 fuzzy. 1,006 newly tr
 ## Hedy slides
 
 792/794 translated, 0 fuzzy. Two empty source entries. 792 changes verified. YAML, lint, spelling, TBX and placeholder checks. Release 26.12.20. Workbooks locked.
+
+## mosparo
+
+Release v1.5.17 (2026-12-14). Backend 23/1 437 → 1 437/1 437, 2 → 0 fuzzy, 1 414 new and 4 corrections. Backend develop 25/1 621 → 1 621/1 621, 1 596 changes. Validators 4/19 → 19/19, 15 new. Validators develop 19/27 → 27/27, 8 new. Server values verified against reviewed files. Frontend and validators were also checked. Integration Django has no Swedish component. YAML, lint, spell, terminology and placeholder checks run. Lint treats adjacent mosparo percent tokens as printf placeholders; preserved literal tokens were checked separately. Names and technical identifiers are spelling exceptions.
