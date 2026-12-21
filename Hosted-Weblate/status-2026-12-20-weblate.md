@@ -446,3 +446,7 @@ Lokalt granskade 92 OSE- och 7 Google Play-strängar. L10n-lint och strukturkont
 ## fly-pie
 
 128 svenska strängar uppladdade och verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser omfattar främst produktnamn, kod och tekniska sammansättningar. Senaste GitHub-release v33 (2026-03-15).
+
+## orion-viewer
+
+Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser omfattar tekniska namn och sammansättningar. Senaste GitHub-release 0.97.8 (2026-12-10).
