@@ -57146,5 +57146,57 @@
       "other": "Alternativen ``auto_now`` och ``auto_now_add`` kommer alltid att använda datumet i :ref:`default timezone <default-current-time-zone>`` vid skapandet eller uppdateringen. Om du behöver något annat kan du överväga att använda din egen anropsbara standard eller åsidosätta ``save()`` istället för att använda ``auto_now`` eller ``auto_now_add``; eller använda en ``DateTimeField`` istället för en ``DateField`` och bestämma hur konverteringen från datetime till datum ska hanteras vid visningstillfället."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:97a8d6375874233612b4f09d938fc18a",
+    "source": {
+      "other": "If you have a ``datetime.datetime`` instance, it's recommended to convert it to a ``datetime.date`` first. If you don't, :class:`DateField` will localize the ``datetime.datetime`` to the :ref:`default timezone <default-current-time-zone>` and convert it to a ``datetime.date`` instance, removing its time component. This is true for both storage and comparison."
+    },
+    "target": {
+      "other": "Om du har en ``datetime.datetime``-instans rekommenderas att du först konverterar den till en ``datetime.date``. Annars lokaliserar :class:`DateField` värdet till :ref:`default timezone <default-current-time-zone>` och konverterar det till en ``datetime.date``-instans genom att ta bort tidskomponenten. Detta gäller både lagring och jämförelse."
+    },
+    "previous_target": {
+      "other": "Om du har en ``datetime.datetime``-instans rekommenderas det att du konverterar den till en ``datetime.date`` först. Om du inte gör det kommer :class:`DateField` att lokalisera ``datetime.datetime`` till :ref:`default timezone <default-current-time-zone>` och konvertera den till en ``datetime.date``-instans och ta bort dess tidskomponent. Detta gäller både för lagring och jämförelse."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7befde1fff9cf320d0319a150c32a5c",
+    "source": {
+      "other": "A date and time, represented in Python by a ``datetime.datetime`` instance. Takes the same extra arguments as :class:`DateField`."
+    },
+    "target": {
+      "other": "Ett datum och en tid som i Python representeras av en ``datetime.datetime``-instans. Tar samma extra argument som :class:`DateField`."
+    },
+    "previous_target": {
+      "other": "Ett datum och en tid, representerade i Python av en ``datetime.datetime``-instans. Tar samma extra argument som :class:`DateField`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:acdafe9a8ee4b5ad2153d2a29ec8a957",
+    "source": {
+      "other": "If you have a ``datetime.date`` instance, it's recommended to convert it to a ``datetime.datetime`` first. If you don't, :class:`DateTimeField` will use midnight in the :ref:`default timezone <default-current-time-zone>` for the time component. This is true for both storage and comparison. To compare the date portion of a :class:`DateTimeField` with a ``datetime.date`` instance, use the :lookup:`date` lookup."
+    },
+    "target": {
+      "other": "Om du har en ``datetime.date``-instans rekommenderas att du först konverterar den till en ``datetime.datetime``. Annars använder :class:`DateTimeField` midnatt i :ref:`default timezone <default-current-time-zone>` som tidskomponent. Detta gäller både lagring och jämförelse. För att jämföra datumdelen av ett :class:`DateTimeField` med en ``datetime.date``-instans använder du uppslagningen :lookup:`date`."
+    },
+    "previous_target": {
+      "other": "Om du har en ``datetime.date``-instans rekommenderas att du konverterar den till en ``datetime.datetime`` först. Om du inte gör det kommer :class:`DateTimeField` att använda midnatt i :ref:`default timezone <default-current-time-zone>` för tidskomponenten. Detta gäller både för lagring och jämförelse. För att jämföra datumdelen av en :class:`DateTimeField` med en ``datetime.date``-instans, använd :lookup:`date` lookup."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:978879031998d5c5e2133fdcf7aeedeb",
+    "source": {
+      "other": "For example, to store numbers up to ``999.99`` with a resolution of 2 decimal places, you'd use::"
+    },
+    "target": {
+      "other": "Om du exempelvis vill lagra tal upp till ``999.99`` med en upplösning på 2 decimaler använder du::"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill lagra siffror upp till 999,99 med en upplösning på 2 decimaler använder du::"
+    },
+    "readback_verified": true
   }
 ]
