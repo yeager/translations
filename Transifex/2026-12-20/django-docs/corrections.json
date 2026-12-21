@@ -86786,5 +86786,200 @@
       "other": "Att använda grupper av reguljära uttryck med ``iLmsu#`` i ``url()`` är föråldrat. Den enda gruppen som är användbar är ``(?i)`` för skiftlägesokänsliga webbadresser, men skiftlägesokänsliga webbadresser är inte en bra praxis eftersom de skapar flera poster för sökmotorer, till exempel. En alternativ lösning kan vara att skapa en :data:`~django.conf.urls.handler404` som letar efter versaler i URL:en och omdirigerar till en motsvarighet med gemener."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12d56011d198b8275467e03598bace94",
+    "source": {
+      "other": "Django 1.11.1 adds a minor feature and fixes several bugs in 1.11."
+    },
+    "target": {
+      "other": "Django 1.11.1 lägger till en mindre funktion och rättar flera fel i 1.11."
+    },
+    "previous_target": {
+      "other": "Django 1.11.1 lägger till en mindre funktion och åtgärdar flera buggar i 1.11."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c0ffe854b62c6ac6c75a0dbe9de6d7a2",
+    "source": {
+      "other": "Allowed disabling server-side cursors on PostgreSQL"
+    },
+    "target": {
+      "other": "Möjlighet att inaktivera markörer på serversidan i PostgreSQL"
+    },
+    "previous_target": {
+      "other": "Tillåtet att inaktivera markörer på serversidan på PostgreSQL"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b93fcf41e0c84e02a9451b32bda9d059",
+    "source": {
+      "other": "The change in Django 1.11 to make :meth:`.QuerySet.iterator` use server-side cursors on PostgreSQL prevents running Django with PgBouncer in transaction pooling mode. To reallow that, use the :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` setting in :setting:`DATABASES`."
+    },
+    "target": {
+      "other": "Ändringen i Django 1.11 som gör att :meth:`.QuerySet.iterator` använder markörer på serversidan i PostgreSQL hindrar Django från att köras med PgBouncer i transaktionspoolningsläge. För att tillåta detta igen använder du inställningen :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` i :setting:`DATABASES`."
+    },
+    "previous_target": {
+      "other": "Ändringen i Django 1.11 som gör att :meth:`.QuerySet.iterator` använder markörkurser på serversidan på PostgreSQL förhindrar att Django körs med PgBouncer i transaktionspoolningsläge. Använd inställningen :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` i :setting:`DATABASES` för att åter tillåta detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:49fb58acf064aca08534f81d094bbd37",
+    "source": {
+      "other": "Made migrations respect ``Index``’s ``name`` argument. If you created a named index with Django 1.11, ``makemigrations`` will create a migration to recreate the index with the correct name (:ticket:`28051`)."
+    },
+    "target": {
+      "other": "Lät migreringar respektera argumentet ``name`` för ``Index``. Om du skapade ett namngivet index med Django 1.11 skapar ``makemigrations`` en migrering som återskapar indexet med rätt namn (:ticket:`28051`)."
+    },
+    "previous_target": {
+      "other": "Gjorda migreringar respekterar ``Index`` ``name`` argument. Om du skapade ett namngivet index med Django 1.11 kommer ``makemigrations`` att skapa en migrering för att återskapa indexet med rätt namn (:ticket:`28051`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:880c150802b323f4d5fdd7bbebfe95a8",
+    "source": {
+      "other": "Fixed a crash when using a ``__icontains`` lookup on a ``ArrayField`` (:ticket:`28038`)."
+    },
+    "target": {
+      "other": "Rättade en krasch vid användning av uppslagningen ``__icontains`` på ett ``ArrayField`` (:ticket:`28038`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch när man använder en ``__icontains`` lookup på en ``ArrayField`` (:ticket:`28038`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:83c98cab98ba95262f23825c4106b0fb",
+    "source": {
+      "other": "Fixed a crash when using a 2-tuple in ``EmailMessage``’s ``attachments`` argument (:ticket:`28042`)."
+    },
+    "target": {
+      "other": "Rättade en krasch när en 2-tupel användes i argumentet ``attachments`` för ``EmailMessage`` (:ticket:`28042`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch när man använde en 2-tupel i ``EmailMessage`` ``attachments`` argument (:ticket:`28042`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6e1a24e56654fb95cc4a2130a2909e71",
+    "source": {
+      "other": "Fixed ``QuerySet.filter()`` crash when it references the name of a ``OneToOneField`` primary key (:ticket:`28047`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i ``QuerySet.filter()`` när det refererar till namnet på en ``OneToOneField``-primärnyckel (:ticket:`28047`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad krasch i ``QuerySet.filter()`` när den refererar till namnet på en ``OneToOneField`` primärnyckel (:ticket:`28047`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:47d8a02f40fa7497cf0bc2e122529de2",
+    "source": {
+      "other": "Fixed empty POST data table appearing instead of \"No POST data\" in HTML debug page (:ticket:`28079`)."
+    },
+    "target": {
+      "other": "Rättade att en tom tabell med POST-data visades i stället för ”No POST data” på HTML-felsökningssidan (:ticket:`28079`)."
+    },
+    "previous_target": {
+      "other": "Fixat tom POST-datatabell som visas istället för \"No POST data\" på HTML-felsökningssidan (:ticket:`28079`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:39503eef3eeedd61d0a3201ce13091f8",
+    "source": {
+      "other": "Allowed prefetch calls on managers with custom ``ModelIterable`` subclasses (:ticket:`28096`)."
+    },
+    "target": {
+      "other": "Tillät förhämtningsanrop på hanterare med egna ``ModelIterable``-underklasser (:ticket:`28096`)."
+    },
+    "previous_target": {
+      "other": "Tillät prefetch-anrop på förvaltare med anpassade ``ModelIterable``-underklasser (:ticket:`28096`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:714d582ec2372ab09a7c7edb14ceebe3",
+    "source": {
+      "other": "Restored the output of the ``class`` attribute in the ``<ul>`` of widgets that use the ``multiple_input.html`` template. This fixes ``ModelAdmin.radio_fields`` with ``admin.HORIZONTAL`` (:ticket:`28059`)."
+    },
+    "target": {
+      "other": "Återställde utmatningen av attributet ``class`` i ``<ul>`` för widgetar som använder mallen ``multiple_input.html``. Detta rättar ``ModelAdmin.radio_fields`` med ``admin.HORIZONTAL`` (:ticket:`28059`)."
+    },
+    "previous_target": {
+      "other": "Återställde utmatningen av ``class``-attributet i ``<ul>`` för widgets som använder ``multiple_input.html``-mallen. Detta åtgärdar ``ModelAdmin.radio_fields`` med ``admin.HORIZONTAL`` (:ticket:`28059``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:470b47b816b869d5644897579bbbf715",
+    "source": {
+      "other": "Fixed crash in ``BaseGeometryWidget.subwidgets()`` (:ticket:`28039`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i ``BaseGeometryWidget.subwidgets()`` (:ticket:`28039`)."
+    },
+    "previous_target": {
+      "other": "Fixad krasch i ``BaseGeometryWidget.subwidgets()`` (:ticket:`28039`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1255155a3c80ebcf8a2ad4db4ce74d97",
+    "source": {
+      "other": "Fixed exception reraising in ORM query execution when ``cursor.execute()`` fails and the subsequent ``cursor.close()`` also fails (:ticket:`28091`)."
+    },
+    "target": {
+      "other": "Rättade återutlösning av undantag vid ORM-frågor när ``cursor.execute()`` misslyckas och efterföljande ``cursor.close()`` också misslyckas (:ticket:`28091`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade återkommande undantag vid exekvering av ORM-frågor när ``cursor.execute()`` misslyckas och den efterföljande ``cursor.close()`` också misslyckas (:ticket:`28091`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2b96f6a9b9ebfef9e0736425de29b91a",
+    "source": {
+      "other": "Corrected the stack level of unordered queryset pagination warnings (:ticket:`28109`)."
+    },
+    "target": {
+      "other": "Rättade stacknivån för pagineringsvarningar om oordnade queryset-objekt (:ticket:`28109`)."
+    },
+    "previous_target": {
+      "other": "Korrigerade stapelnivån för oordnade queryset-pagineringsvarningar (:ticket:`28109`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6827f904a19b96525e6c353562d67b55",
+    "source": {
+      "other": "Fixed a regression causing incorrect queries for ``__in`` subquery lookups when models use ``ForeignKey.to_field`` (:ticket:`28101`)."
+    },
+    "target": {
+      "other": "Rättade en regression som gav felaktiga frågor för underfrågeuppslagningar med ``__in`` när modeller använder ``ForeignKey.to_field`` (:ticket:`28101`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression som orsakade felaktiga frågor för ``__in`` subquery lookups när modeller använder ``ForeignKey.to_field`` (:ticket:`28101`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:668705c52554a9fa8e2e90ad4e3f9c3e",
+    "source": {
+      "other": "Fixed crash when overriding the template of ``django.views.static.directory_index()`` (:ticket:`28122`)."
+    },
+    "target": {
+      "other": "Rättade en krasch när mallen för ``django.views.static.directory_index()`` åsidosattes (:ticket:`28122`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad krasch när man åsidosätter mallen för ``django.views.static.directory_index()`` (:ticket:`28122`)."
+    },
+    "readback_verified": true
   }
 ]
