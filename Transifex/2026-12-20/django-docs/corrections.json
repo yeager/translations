@@ -69828,10 +69828,10 @@
       "other": "This is useful if you have multiple Django instances running under the same hostname. They can use different cookie paths and each instance will only see its own language cookie."
     },
     "target": {
-      "other": "Det är användbart om flera Django-instanser körs under samma värdnamn. De kan använda olika cookiesökvägar så att varje instans bara ser sin egen språkcooki."
+      "other": "Det är användbart om flera Django-instanser körs under samma värdnamn. De kan använda olika cookiesökvägar så att varje instans bara ser sin egen språkcookie."
     },
     "previous_target": {
-      "other": "Det är användbart om flera Django-instanser körs under samma värdnamn. De kan använda olika cookiesökvägar så att varje instans bara ser sin egen språkcookien."
+      "other": "Det är användbart om flera Django-instanser körs under samma värdnamn. De kan använda olika cookiesökvägar så att varje instans bara ser sin egen språkcooki."
     },
     "readback_verified": true
   },
@@ -70430,6 +70430,71 @@
     },
     "previous_target": {
       "other": "Den här inställningen definierar direktiven som används av :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware`, som genererar och lägger till en :ref:`Content-Security-Policy <csp-overview>`-rubrik (CSP) i alla svar som inte redan innehåller en sådan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e838566e396ad376146d17aacf254c31",
+    "source": {
+      "other": "This setting is just like :setting:`SECURE_CSP`, but instead of enforcing the policy, it instructs the :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` to apply a ``Content-Security-Policy-Report-Only`` header to responses, which allows browsers to monitor and report policy violations without blocking content. This is useful for testing and refining a policy before enforcement."
+    },
+    "target": {
+      "other": "Inställningen fungerar som :setting:`SECURE_CSP`, men i stället för att tillämpa policyn instruerar den :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` att lägga till huvudet ``Content-Security-Policy-Report-Only`` i svaren. Då kan webbläsare övervaka och rapportera policyöverträdelser utan att blockera innehåll. Det är användbart för att testa och förfina en policy innan den tillämpas."
+    },
+    "previous_target": {
+      "other": "Den här inställningen fungerar precis som :setting:`SECURE_CSP`, men i stället för att tillämpa policyn instruerar den :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` att lägga till rubriken ``Content-Security-Policy-Report-Only`` i svaren. Det gör att webbläsare kan övervaka och rapportera policyöverträdelser utan att blockera innehåll. Detta är användbart för att testa och förfina en policy innan den tillämpas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3d20f9812bd600e2961acf070828567e",
+    "source": {
+      "other": "Most browsers log CSP violations to the developer console and can optionally send them to a reporting endpoint. To collect these reports, the ``report-uri`` directive must be defined (see :ref:`csp-reports` for more details)."
+    },
+    "target": {
+      "other": "De flesta webbläsare loggar CSP-överträdelser i utvecklarkonsolen och kan även skicka dem till en rapporteringsadress. För att samla in rapporterna måste direktivet ``report-uri`` anges. Se :ref:`csp-reports` för mer information."
+    },
+    "previous_target": {
+      "other": "De flesta webbläsare loggar CSP-överträdelser i utvecklarkonsolen och kan valfritt skicka dem till en rapporteringsslutpunkt. För att samla in rapporterna måste direktivet ``report-uri`` definieras (se :ref:`csp-reports` för mer information)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c0a4221b3de863f14110a28b090ae70",
+    "source": {
+      "other": "If ``True``, the :class:`~django.middleware.security.SecurityMiddleware` adds the ``includeSubDomains`` directive to the :ref:`http-strict-transport-security` header. It has no effect unless :setting:`SECURE_HSTS_SECONDS` is set to a non-zero value."
+    },
+    "target": {
+      "other": "Om värdet är ``True`` lägger :class:`~django.middleware.security.SecurityMiddleware` till direktivet ``includeSubDomains`` i huvudet :ref:`http-strict-transport-security`. Det har ingen effekt om inte :setting:`SECURE_HSTS_SECONDS` har ett värde som skiljer sig från noll."
+    },
+    "previous_target": {
+      "other": "Om ``True``, lägger :class:`~django.middleware.security.SecurityMiddleware` till direktivet ``includeSubDomains`` till :ref:`http-strict-transport-security`-huvudet. Det har ingen effekt om inte :setting:`SECURE_HSTS_SECONDS` är satt till ett värde som inte är noll."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fbe15b173abfdefa9a3da0b205edc0a3",
+    "source": {
+      "other": "Setting this incorrectly can irreversibly (for the value of :setting:`SECURE_HSTS_SECONDS`) break your site. Read the :ref:`http-strict-transport-security` documentation first."
+    },
+    "target": {
+      "other": "En felaktig inställning kan göra webbplatsen obrukbar under hela den tid som anges av :setting:`SECURE_HSTS_SECONDS`. Läs dokumentationen om :ref:`http-strict-transport-security` först."
+    },
+    "previous_target": {
+      "other": "Om du ställer in detta felaktigt kan det oåterkalleligen (för värdet på :setting:`SECURE_HSTS_SECONDS`) förstöra din webbplats. Läs :ref:`http-strict-transport-security`-dokumentationen först."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0657e390ffa0432368b9420eb9fec99a",
+    "source": {
+      "other": "If ``True``, the :class:`~django.middleware.security.SecurityMiddleware` adds the ``preload`` directive to the :ref:`http-strict-transport-security` header. It has no effect unless :setting:`SECURE_HSTS_SECONDS` is set to a non-zero value."
+    },
+    "target": {
+      "other": "Om värdet är ``True`` lägger :class:`~django.middleware.security.SecurityMiddleware` till direktivet ``preload`` i huvudet :ref:`http-strict-transport-security`. Det har ingen effekt om inte :setting:`SECURE_HSTS_SECONDS` har ett värde som skiljer sig från noll."
+    },
+    "previous_target": {
+      "other": "Om ``True``, lägger :class:`~django.middleware.security.SecurityMiddleware` till ``preload``-direktivet till :ref:`http-strict-transport-security`-huvudet. Det har ingen effekt om inte :setting:`SECURE_HSTS_SECONDS` är satt till ett värde som inte är noll."
     },
     "readback_verified": true
   }
