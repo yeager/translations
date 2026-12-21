@@ -5409,3 +5409,170 @@
 +++ 7055530 (sv)
 @@ -0,0 +1 @@
 +Då sätter vi ihop allt vi lärt oss i ett sista exempel. Vi ses nästa gång!
+--- 7055571
++++ 7055571 (sv)
+@@ -0,0 +1 @@
++Hej, Minecraft-världen
+--- 7055572
++++ 7055572 (sv)
+@@ -0,0 +1 @@
++Då sätter vi igång. Starta din Raspberry Pi, öppna Minecraft Pi och skapa en ny värld. Starta sedan Sonic Pi och ändra storlek på och flytta fönstren så att du ser både Sonic Pi och Minecraft Pi samtidigt.
+--- 7055573
++++ 7055573 (sv)
+@@ -0,0 +1 @@
++Skriv följande i en ny buffert:
+--- 7055574
++++ 7055574 (sv)
+@@ -0,0 +1 @@
++mc_message "Hej Minecraft från Sonic Pi!"
+--- 7055575
++++ 7055575 (sv)
+@@ -0,0 +1 @@
++Tryck nu på Kör. Vips! Ditt meddelande dök upp i Minecraft! Hur enkelt var inte det? Sluta läsa en stund och lek med egna meddelanden. Ha så kul!
+--- 7055577
++++ 7055577 (sv)
+@@ -0,0 +1 @@
++Sonic-teleportören
+--- 7055578
++++ 7055578 (sv)
+@@ -0,0 +1 @@
++Nu utforskar vi lite. Vanligtvis tar du musen och tangentbordet och börjar gå omkring. Det fungerar, men är ganska långsamt och tråkigt. Det vore bättre med någon sorts teleportör. Tack vare Sonic Pi har vi en. Prova detta:
+--- 7055579
++++ 7055579 (sv)
+@@ -0,0 +1 @@
++mc_teleport 80, 40, 100
+--- 7055580
++++ 7055580 (sv)
+@@ -0,0 +1 @@
++Oj! Det var högt upp. Om du inte flög skulle du ha fallit hela vägen ner till marken. Om du trycker två gånger på blanksteg för att flyga och sedan teleporterar dig igen stannar du svävande på platsen du kom till.
+--- 7055581
++++ 7055581 (sv)
+@@ -0,0 +1 @@
++Vad betyder då talen? Vi har tre tal som beskriver koordinaterna dit vi vill komma i världen. Vi kallar dem x, y och z:
+--- 7055582
++++ 7055582 (sv)
+@@ -0,0 +1 @@
++x – hur långt åt vänster eller höger (80 i vårt exempel)
+--- 7055583
++++ 7055583 (sv)
+@@ -0,0 +1 @@
++y – hur högt vi vill vara (40 i vårt exempel)
+--- 7055584
++++ 7055584 (sv)
+@@ -0,0 +1 @@
++z – hur långt framåt eller bakåt (100 i vårt exempel)
+--- 7055585
++++ 7055585 (sv)
+@@ -0,0 +1 @@
++Genom att välja olika värden för x, y och z kan vi teleportera oss *var som helst* i vår värld. Prova olika tal och se var du hamnar! Om skärmen blir svart har du hamnat under marken eller inne i ett berg. Välj ett högre y-värde för att komma upp ovan jord igen. Fortsätt utforska tills du hittar en plats du gillar …
+--- 7055586
++++ 7055586 (sv)
+@@ -0,0 +1 @@
++Med idéerna hittills bygger vi en Sonic-teleportör som gör ett roligt ljud medan den susar med oss genom Minecraft-världen:
+--- 7055587
++++ 7055587 (sv)
+@@ -0,0 +1,11 @@
++mc_message "Förbereder teleportering...."
++sample :ambi_lunar_land, rate: -1
++sleep 1
++mc_message "3"
++sleep 1
++mc_message "2"
++sleep 1
++mc_message "1"
++sleep 1
++mc_teleport 90, 20, 10
++mc_message "Swoooosch!"
+--- 7055589
++++ 7055589 (sv)
+@@ -0,0 +1 @@
++Magiska block
+--- 7055590
++++ 7055590 (sv)
+@@ -0,0 +1 @@
++Nu när du har hittat en fin plats börjar vi bygga. Du kan som vanligt klicka frenetiskt med musen för att placera block under pekaren. Eller så använder du Sonic Pis magi. Prova detta:
+--- 7055591
++++ 7055591 (sv)
+@@ -0,0 +1,2 @@
++x, y, z = mc_location
++mc_set_block :melon, x, y + 5, z
+--- 7055592
++++ 7055592 (sv)
+@@ -0,0 +1 @@
++Titta upp! Där är en melon i skyn! Titta en stund på koden. Vad gjorde vi? På första raden hämtade vi Steves aktuella position till variablerna x, y och z. De motsvarar koordinaterna vi beskrev ovan. Vi använder dem i funktionen `mc_set_block`, som placerar det valda blocket vid de angivna koordinaterna. För att placera något högre upp behöver vi bara öka y-värdet, och därför lägger vi till 5. Vi gör ett långt spår av dem:
+--- 7055593
++++ 7055593 (sv)
+@@ -0,0 +1,5 @@
++live_loop :melon_trail do
++  x, y, z = mc_location
++  mc_set_block :melon, x, y-1, z
++  sleep 0.125
++end
+--- 7055594
++++ 7055594 (sv)
+@@ -0,0 +1 @@
++Byt nu till Minecraft, se till att du flyger (tryck två gånger på blanksteg annars) och flyg runt i världen. Titta bakom dig så ser du ett fint spår av melonblock! Se vilka slingrande mönster du kan göra i skyn.
+--- 7055595
++++ 7055595 (sv)
+@@ -0,0 +1 @@
++Liveprogrammera Minecraft
+--- 7055596
++++ 7055596 (sv)
+@@ -0,0 +1 @@
++Du som följt handledningen de senaste månaderna är nog häpen vid det här laget. Melonspåret är rätt häftigt, men det mest spännande är att du kan använda `live_loop` med Minecraft! För dig som inte vet det är `live_loop` en särskild möjlighet i Sonic Pi som inget annat programmeringsspråk har. Du kan köra flera loopar samtidigt och ändra dem medan de körs. De är otroligt kraftfulla och roliga. Jag använder `live_loop` när jag spelar musik med Sonic Pi på nattklubbar. Diskjockeyerna använder skivor och jag använder `live_loop` :-) I dag ska vi dock liveprogrammera både musik och Minecraft.
+--- 7055597
++++ 7055597 (sv)
+@@ -0,0 +1 @@
++Nu kör vi. Kör koden ovan och börja skapa ditt melonspår igen. Ändra sedan bara `:melon` till `:brick` och tryck på Kör utan att stoppa koden. Vips, nu gör du ett tegelspår. Enkelt, eller hur! Vill du ha lite musik till? Prova detta:
+--- 7055598
++++ 7055598 (sv)
+@@ -0,0 +1,10 @@
++live_loop :bass_trail do
++  tick
++  x, y, z = mc_location
++  b = (ring :melon, :brick, :glass).look
++  mc_set_block b, x, y -1, z
++  note = (ring :e1, :e2, :e3).look
++  use_synth :tb303
++  play note, release: 0.1, cutoff: 70
++  sleep 0.125
++end
+--- 7055599
++++ 7055599 (sv)
+@@ -0,0 +1 @@
++Börja nu ändra koden medan den spelas. Byt blocktyp, prova `:water`, `:grass` eller din favorit. Prova också att ändra gränsfrekvensen från `70` till `80` och sedan till `100`. Visst är det kul?
+--- 7055601
++++ 7055601 (sv)
+@@ -0,0 +1 @@
++Vi kombinerar allt vi har sett hittills med lite extra magi. Vi kombinerar teleportering, blockplacering och musik till en musikvideo i Minecraft. Oroa dig inte om du inte förstår allt. Skriv bara in koden och lek med att ändra några värden medan den körs live. Ha så kul och vi ses nästa gång …
+--- 7055602
++++ 7055602 (sv)
+@@ -0,0 +1,24 @@
++live_loop :note_blocks do
++  mc_message "Det här är Sonic Minecraft"
++  with_fx :reverb do
++    with_fx :echo, phase: 0.125, reps: 32 do
++      tick
++      x = (range 30, 90, step: 0.1).look
++      y = 20
++      z = -10
++      mc_teleport x, y, z
++      ns = (scale :e3, :minor_pentatonic)
++      n = ns.shuffle.choose
++      bs = (knit :glass, 3, :sand, 1)
++      b = bs.look
++      synth :beep, note: n, release: 0.1
++      mc_set_block b, x+20, n-60+y, z+10
++      mc_set_block b, x+20, n-60+y, z-10
++      sleep 0.25
++    end
++  end
++end
++live_loop :beats do
++  sample :bd_haus, cutoff: 100
++  sleep 0.5
++end
+--- 7055603
++++ 7055603 (sv)
+@@ -0,0 +1 @@
++A.7 Bizet-rytmer
