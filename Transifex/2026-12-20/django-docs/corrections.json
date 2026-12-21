@@ -82054,5 +82054,109 @@
       "other": "Efter den här ändringen kommer alla plattformar, oavsett ordstorlek, att generera en 32-bitars digest med 8 tecken i begränsningsnamnet, t.ex:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4eb127f7559c8e2b23f57f3f4853653e",
+    "source": {
+      "other": "Removed ``SetRemoteAddrFromForwardedFor`` middleware"
+    },
+    "target": {
+      "other": "Mellanprogrammet ``SetRemoteAddrFromForwardedFor`` har tagits bort"
+    },
+    "previous_target": {
+      "other": "Borttagen ``SetRemoteAddrFromForwardedFor`` middleware"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da074c85aef88e3c1476ec16590052fb",
+    "source": {
+      "other": "While not directly a security issue, we've decided to remove this middleware with the Django 1.1 release. It has been replaced with a class that does nothing other than raise a ``DeprecationWarning``."
+    },
+    "target": {
+      "other": "Även om det inte direkt är en säkerhetsfråga har vi beslutat att ta bort mellanprogrammet i Django 1.1. Det har ersatts med en klass som enbart utlöser en ``DeprecationWarning``."
+    },
+    "previous_target": {
+      "other": "Även om det inte direkt är en säkerhetsfråga har vi beslutat att ta bort denna mellanvara med Django 1.1-versionen. Det har ersatts med en klass som inte gör något annat än att höja en ``DeprecationWarning``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1dd1425e6e370b316e527bbca5692bb7",
+    "source": {
+      "other": "In Django 1.1 the file is saved as part of saving the model in the database, so the actual file name used on disk cannot be relied on until *after* the model has been saved."
+    },
+    "target": {
+      "other": "I Django 1.1 sparas filen när modellen sparas i databasen. Det faktiska filnamnet på disken är därför tillförlitligt först *efter* att modellen har sparats."
+    },
+    "previous_target": {
+      "other": "I Django 1.1 sparas filen som en del av att spara modellen i databasen, så det faktiska filnamnet som används på disken kan inte åberopas förrän *efter* att modellen har sparats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a144c4707958fa3f9451bd143250bd5",
+    "source": {
+      "other": "Changes to how model formsets are saved"
+    },
+    "target": {
+      "other": "Ändringar i hur formuläruppsättningar för modeller sparas"
+    },
+    "previous_target": {
+      "other": "Ändringar av hur modellformulären sparas"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3394fc5da5884d0f8612fbf034536183",
+    "source": {
+      "other": "This is backwards-incompatible if you were modifying ``self.initial`` in a model formset's ``__init__``, or if you relied on the internal ``_total_form_count`` or ``_initial_form_count`` attributes of BaseFormSet. Those attributes are now public methods."
+    },
+    "target": {
+      "other": "Ändringen är inte bakåtkompatibel om du ändrade ``self.initial`` i en formuläruppsättnings ``__init__`` eller förlitade dig på de interna attributen ``_total_form_count`` och ``_initial_form_count`` i BaseFormSet. De är nu publika metoder."
+    },
+    "previous_target": {
+      "other": "Detta är bakåtkompatibelt om du modifierade ``self.initial`` i ett modellformularsets ``__init__``, eller om du förlitade dig på de interna attributen ``_total_form_count`` eller ``_initial_form_count`` i BaseFormSet. Dessa attribut är nu offentliga metoder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b54334459f402a8a0de76c034886333d",
+    "source": {
+      "other": "Fixed the ``join`` filter's escaping behavior"
+    },
+    "target": {
+      "other": "Escapningen i filtret ``join`` har rättats"
+    },
+    "previous_target": {
+      "other": "Fixat ``join``-filtrets escaping-beteende"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:565306162f63e95cb8adf12399f0ee81",
+    "source": {
+      "other": "The :tfilter:`join` filter no longer escapes the literal value that is passed in for the connector."
+    },
+    "target": {
+      "other": "Filtret :tfilter:`join` escaper inte längre det bokstavliga värde som anges som avskiljare."
+    },
+    "previous_target": {
+      "other": "Filtret :tfilter:`join` escapear inte längre det bokstavliga värde som skickas in för anslutningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5c89323599c4dc5c9f17735537959779",
+    "source": {
+      "other": "This is backwards incompatible for the special situation of the literal string containing one of the five special HTML characters. Thus, if you were writing ``{{ foo|join:\"&\" }}``, you now have to write ``{{ foo|join:\"&amp;\" }}``."
+    },
+    "target": {
+      "other": "Detta är inte bakåtkompatibelt när den bokstavliga strängen innehåller något av de fem särskilda HTML-tecknen. Om du tidigare skrev ``{{ foo|join:\"&\" }}`` behöver du nu skriva ``{{ foo|join:\"&amp;\" }}``."
+    },
+    "previous_target": {
+      "other": "Detta är bakåtkompatibelt för den speciella situation där den bokstavliga strängen innehåller ett av de fem HTML-specialtecknen. Om du skrev ``{{ foo|join:\"&\" }}`` måste du alltså nu skriva ``{{{ foo|join:\"&amp;\" }}``."
+    },
+    "readback_verified": true
   }
 ]
