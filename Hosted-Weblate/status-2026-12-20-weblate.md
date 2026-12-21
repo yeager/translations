@@ -566,3 +566,7 @@ GTK4 maintenance: 4.4-branchens 82 nya eller fuzzy-markerade strängar verifiera
 ## super-tux-party
 
 Huvudkomponenten och tolv minispelskomponenter granskade. 99 nya strängar verifierade på servern. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## feedreader
+
+100 strängar granskade lokalt. Komponenten är låst och API nekar ändringar med 403. l10n-lint: en varning för produktnamnet Tiny Tiny RSS. Övriga struktur-, TBX-, svlang- och stavningskontroller genomförda. Avvakta upplåsning.
