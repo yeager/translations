@@ -1170,3 +1170,7 @@ Release v1.5.17 (2026-12-14). Backend 23/1 437 → 1 437/1 437, 2 → 0 fuzzy, 1
 ## InvokeAI
 
 Release v7.0.1 (2026-12-19). Web UI 40/6 417 → 6 417/6 417, 0 fuzzy. 6 377 new strings. i18next plural forms and placeholders checked. Weblate import queued, then verified via units and full JSON. One unmatched unit patched via API. Server normalizes ellipses and whitespace; an untracked English plural key was omitted by the server. Lint zero errors, spelling, svlang and TBX run. Technical names and model identifiers account for many spelling flags. Translation drafts were generated locally and terminology corrections applied. The extensive UI may still benefit from further contextual review.
+
+## Fluidd
+
+Release v1.39.0 (2026-12-19). Fluidd 26/1 210 → 1 210/1 210, 0 fuzzy. 1 184 new strings, 75 subsequent terminology corrections. YAML, lint (0 errors), spelling, svlang, TBX and placeholder checks. Server units verified; corrections verified via API. Glossary empty.
