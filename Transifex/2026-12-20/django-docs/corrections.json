@@ -78414,5 +78414,135 @@
       "other": "Bortsett från strängar och bytestrings finns det en tredje typ av strängliknande objekt som du kan stöta på när du använder Django. Ramverkets internationaliseringsfunktioner introducerar konceptet \"lazy translation\" - en sträng som har markerats som översatt men vars faktiska översättningsresultat inte bestäms förrän objektet används i en sträng. Denna funktion är användbar i fall där översättningslokalen är okänd tills strängen används, även om strängen ursprungligen kan ha skapats när koden först importerades."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:72bd518c293a5927e67d21538f2922cb",
+    "source": {
+      "other": "Normally, you won't have to worry about lazy translations. Just be aware that if you examine an object and it claims to be a ``django.utils.functional.__proxy__`` object, it is a lazy translation. Calling ``str()`` with the lazy translation as the argument will generate a string in the current locale."
+    },
+    "target": {
+      "other": "Vanligtvis behöver du inte tänka på uppskjutna översättningar. Om ett objekt anger att det är ett ``django.utils.functional.__proxy__``-objekt är det dock en uppskjuten översättning. När du anropar ``str()`` med översättningen som argument skapas en sträng för det aktuella språkområdet."
+    },
+    "previous_target": {
+      "other": "Normalt sett behöver du inte oroa dig för lata översättningar. Var bara medveten om att om du undersöker ett objekt och det påstår sig vara ett ``django.utils.functional.__proxy__``-objekt, är det en lat översättning. Om du anropar ``str()`` med den lata översättningen som argument kommer en sträng att genereras i den aktuella språkdräkten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6abf142c19e9e7892ec222ea758377ef",
+    "source": {
+      "other": "For more details about lazy translation objects, refer to the :doc:`internationalization </topics/i18n/index>` documentation."
+    },
+    "target": {
+      "other": "Mer information om objekt för uppskjuten översättning finns i dokumentationen om :doc:`internationalisering </topics/i18n/index>`."
+    },
+    "previous_target": {
+      "other": "Mer information om lata översättningsobjekt finns i dokumentationen :doc:`internationalisering </topics/i18n/index>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6b84e03fb4e43c31e408d096b3c349f",
+    "source": {
+      "other": "Because some string operations come up again and again, Django ships with a few useful functions that should make working with string and bytestring objects a bit easier."
+    },
+    "target": {
+      "other": "Django har några funktioner som förenklar återkommande operationer på strängar och bytesträngar."
+    },
+    "previous_target": {
+      "other": "Eftersom vissa strängoperationer dyker upp om och om igen levereras Django med några användbara funktioner som bör göra det lite enklare att arbeta med sträng- och bytestringobjekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6e416e3c7172918c9bffb96720acd00e",
+    "source": {
+      "other": "The ``django.utils.encoding`` module contains a few functions that are handy for converting back and forth between strings and bytestrings."
+    },
+    "target": {
+      "other": "Modulen ``django.utils.encoding`` innehåller några funktioner för att konvertera mellan strängar och bytesträngar."
+    },
+    "previous_target": {
+      "other": "Modulen ``django.utils.encoding`` innehåller några funktioner som är praktiska för att konvertera fram och tillbaka mellan strängar och bytestrings."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ecb66538464e1190e1d93bfdc541b6c8",
+    "source": {
+      "other": "``smart_bytes(s, encoding='utf-8', strings_only=False, errors='strict')`` is essentially the opposite of ``smart_str()``. It forces the first argument to a bytestring. The ``strings_only`` parameter has the same behavior as for ``smart_str()`` and ``force_str()``. This is slightly different semantics from Python's builtin ``str()`` function, but the difference is needed in a few places within Django's internals."
+    },
+    "target": {
+      "other": "``smart_bytes(s, encoding='utf-8', strings_only=False, errors='strict')`` är i princip motsatsen till ``smart_str()``. Den tvingar det första argumentet till en bytesträng. Parametern ``strings_only`` fungerar som för ``smart_str()`` och ``force_str()``. Semantiken skiljer sig något från Pythons inbyggda ``str()``-funktion, men skillnaden behövs på några ställen internt i Django."
+    },
+    "previous_target": {
+      "other": "``smart_bytes(s, encoding='utf-8', strings_only=False, errors='strict')`` är i princip motsatsen till ``smart_str()``. Den tvingar det första argumentet till en bytestring. Parametern ``strings_only`` har samma beteende som för ``smart_str()`` och ``force_str()``. Detta är något annorlunda semantik från Pythons inbyggda ``str()``-funktion, men skillnaden behövs på några ställen inom Djangos internals."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3248d772469ce4080b57552982f454b2",
+    "source": {
+      "other": "Normally, you'll only need to use ``force_str()``. Call it as early as possible on any input data that might be either a string or a bytestring, and from then on, you can treat the result as always being a string."
+    },
+    "target": {
+      "other": "Vanligtvis behöver du bara använda ``force_str()``. Anropa den så tidigt som möjligt för alla indata som kan vara antingen en sträng eller en bytesträng. Därefter kan du alltid behandla resultatet som en sträng."
+    },
+    "previous_target": {
+      "other": "Normalt sett behöver du bara använda ``force_str()``. Anropa den så tidigt som möjligt på alla indata som kan vara antingen en sträng eller en bytestring, och från och med då kan du behandla resultatet som att det alltid är en sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ac67ef5818c2b58b3ba420b2abde980",
+    "source": {
+      "other": "Web frameworks have to deal with URLs (which are a type of IRI). One requirement of URLs is that they are encoded using only ASCII characters. However, in an international environment, you might need to construct a URL from an :rfc:`IRI <3987>` -- very loosely speaking, a :rfc:`URI <3986>` that can contain Unicode characters. Use these functions for quoting and converting an IRI to a URI:"
+    },
+    "target": {
+      "other": "Webbramverk måste hantera URL:er, som är en typ av IRI. URL:er måste kodas med enbart ASCII-tecken. I en internationell miljö kan du dock behöva skapa en URL från en :rfc:`IRI <3987>`, grovt förenklat en :rfc:`URI <3986>` som kan innehålla Unicode-tecken. Använd dessa funktioner för procentkodning och för att konvertera en IRI till en URI:"
+    },
+    "previous_target": {
+      "other": "Webbramverk måste hantera URL:er (som är en typ av IRI). Ett krav på URL:er är att de kodas med enbart ASCII-tecken. I en internationell miljö kan du dock behöva konstruera en URL från en :rfc:`IRI <3987>` -- mycket löst uttryckt, en :rfc:`URI <3986>` som kan innehålla Unicode-tecken. Använd dessa funktioner för att citera och konvertera en IRI till en URI:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ab4228da781d89f60e091c8f561d6b13",
+    "source": {
+      "other": "Technically, it isn't correct to say that ``iri_to_uri()`` implements the full algorithm in the IRI specification. It doesn't (yet) perform the international domain name encoding portion of the algorithm."
+    },
+    "target": {
+      "other": "Tekniskt sett implementerar ``iri_to_uri()`` inte hela algoritmen i IRI-specifikationen. Den kodar ännu inte internationella domännamn."
+    },
+    "previous_target": {
+      "other": "Tekniskt sett är det inte korrekt att säga att ``iri_to_uri()`` implementerar hela algoritmen i IRI-specifikationen. Den utför inte (ännu) den internationella domännamnskodningsdelen av algoritmen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f411471d3868c60635c634abb0b14482",
+    "source": {
+      "other": "If you look carefully, you can see that the portion that was generated by ``quote()`` in the second example was not double-quoted when passed to ``iri_to_uri()``. This is a very important and useful feature. It means that you can construct your IRI without worrying about whether it contains non-ASCII characters and then, right at the end, call ``iri_to_uri()`` on the result."
+    },
+    "target": {
+      "other": "I det andra exemplet dubbelkodas inte den del som ``quote()`` skapade när den skickas till ``iri_to_uri()``. Det innebär att du kan bygga din IRI utan att behöva ta hänsyn till om den innehåller icke-ASCII-tecken och sedan anropa ``iri_to_uri()`` på resultatet."
+    },
+    "previous_target": {
+      "other": "Om du tittar noga kan du se att den del som genererades av ``quote()`` i det andra exemplet inte var dubbelciterad när den skickades till ``iri_to_uri()``. Detta är en mycket viktig och användbar funktion. Det innebär att du kan konstruera din IRI utan att oroa dig för om den innehåller icke-ASCII-tecken och sedan, precis i slutet, anropa ``iri_to_uri()`` på resultatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:411117f08782c9bf6622e281c7d82ad1",
+    "source": {
+      "other": "In the first example, the UTF-8 characters are unquoted. In the second, the percent-encodings remain unchanged because they lie outside the valid UTF-8 range or represent a reserved character."
+    },
+    "target": {
+      "other": "I det första exemplet avkodas UTF-8-tecknen. I det andra förblir procentkodningarna oförändrade eftersom de ligger utanför det giltiga UTF-8-intervallet eller motsvarar ett reserverat tecken."
+    },
+    "previous_target": {
+      "other": "I det första exemplet är UTF-8-tecken inte citerade. I det andra förblir procentkodningarna oförändrade eftersom de ligger utanför det giltiga UTF-8-intervallet eller representerar ett reserverat tecken."
+    },
+    "readback_verified": true
   }
 ]
