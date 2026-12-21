@@ -90803,5 +90803,96 @@
       "other": "Förgiftning av värdhuvud"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:af0072ef8aa23045fdcbebfe0b05477d",
+    "source": {
+      "other": "Details of this issue were initially posted online as a `security advisory`_."
+    },
+    "target": {
+      "other": "Detaljer om problemet publicerades ursprungligen i ett :ref:`säkerhetsmeddelande <security advisory>`."
+    },
+    "previous_target": {
+      "other": "Detaljer om detta problem publicerades ursprungligen online som en \"säkerhetsrådgivning\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:afacd841a521a12c5e372261d4566748",
+    "source": {
+      "other": "Please be aware that this security release is slightly different from previous ones. Both issues addressed here have been dealt with in prior security updates to Django. In one case, we have received ongoing reports of problems, and in the other we've chosen to take further steps to tighten up Django's code in response to independent discovery of potential problems from multiple sources."
+    },
+    "target": {
+      "other": "Denna säkerhetsversion skiljer sig något från tidigare. Båda problemen har behandlats i tidigare säkerhetsuppdateringar av Django. I det ena fallet har vi fortsatt att få rapporter om problem. I det andra har vi valt att stärka Djangos kod ytterligare efter att flera oberoende källor upptäckt möjliga problem."
+    },
+    "previous_target": {
+      "other": "Observera att denna säkerhetsrelease skiljer sig något från tidigare. Båda problemen som tas upp här har hanterats i tidigare säkerhetsuppdateringar av Django. I det ena fallet har vi fått löpande rapporter om problem, och i det andra fallet har vi valt att vidta ytterligare åtgärder för att strama upp Djangos kod som svar på oberoende upptäckter av potentiella problem från flera källor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:533e0593876555d9472360c2969b9ac6",
+    "source": {
+      "other": "Several earlier Django security releases focused on the issue of poisoning the HTTP Host header, causing Django to generate URLs pointing to arbitrary, potentially-malicious domains."
+    },
+    "target": {
+      "other": "Flera tidigare säkerhetsversioner av Django tog upp manipulering av HTTP-huvudet Host, som fick Django att skapa URL:er till godtyckliga och potentiellt skadliga domäner."
+    },
+    "previous_target": {
+      "other": "Flera tidigare säkerhetsreleaser för Django fokuserade på frågan om förgiftning av HTTP Host-headern, vilket fick Django att generera webbadresser som pekade på godtyckliga, potentiellt skadliga domäner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2fb78efe1ed31fa0b9122fcb416d225",
+    "source": {
+      "other": "In response to further input received and reports of continuing issues following the previous release, we're taking additional steps to tighten Host header validation. Rather than attempt to accommodate all features HTTP supports here, Django's Host header validation attempts to support a smaller, but far more common, subset:"
+    },
+    "target": {
+      "other": "Efter ytterligare synpunkter och rapporter om kvarstående problem skärper vi valideringen av huvudet Host. I stället för att försöka stödja alla HTTP-funktioner här försöker Django stödja en mindre men betydligt vanligare delmängd:"
+    },
+    "previous_target": {
+      "other": "Som svar på ytterligare input och rapporter om fortsatta problem efter den tidigare utgåvan, tar vi ytterligare steg för att skärpa valideringen av värdhuvudet. I stället för att försöka tillgodose alla funktioner som HTTP stöder här, försöker Djangos validering av värdhuvudet att stödja en mindre, men mycket vanligare, delmängd:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:35e16bd66ce4157e4e750b3aa7392b11",
+    "source": {
+      "other": "Redirect poisoning"
+    },
+    "target": {
+      "other": "Manipulering av omdirigeringar"
+    },
+    "previous_target": {
+      "other": "Förgiftning av omdirigering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a73b704034c5a9c3fdc13ece006ecb20",
+    "source": {
+      "other": "1. A new utility function, ``django.utils.http.is_safe_url``, is added; this function takes a URL and a hostname, and checks that the URL is either relative, or if absolute matches the supplied hostname. This function is intended for use whenever user-supplied redirect targets are accepted, to ensure that such redirects cannot lead to arbitrary third-party sites."
+    },
+    "target": {
+      "other": "1. Den nya hjälpfunktionen ``django.utils.http.is_safe_url`` tar emot en URL och ett värdnamn och kontrollerar att URL:en är relativ eller, om den är absolut, att den matchar det angivna värdnamnet. Använd funktionen när omdirigeringsmål från användaren godtas för att hindra omdirigering till godtyckliga webbplatser hos tredje part."
+    },
+    "previous_target": {
+      "other": "1. En ny funktion, ``django.utils.http.is_safe_url``, har lagts till; denna funktion tar en URL och ett värdnamn och kontrollerar att URL:en antingen är relativ eller om den är absolut matchar det angivna värdnamnet. Denna funktion är avsedd att användas när användarlevererade omdirigeringsmål accepteras, för att säkerställa att sådana omdirigeringar inte kan leda till godtyckliga webbplatser från tredje part."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3b60a8e13b2273a4c4e8119da234d91e",
+    "source": {
+      "other": "2. All of Django's own built-in views -- primarily in the authentication system -- which allow user-supplied redirect targets now use ``is_safe_url`` to validate the supplied URL."
+    },
+    "target": {
+      "other": "2. Alla Djangos egna inbyggda vyer, främst i autentiseringssystemet, som tillåter omdirigeringsmål från användaren använder nu ``is_safe_url`` för att validera den angivna URL:en."
+    },
+    "previous_target": {
+      "other": "2. Alla Djangos egna inbyggda vyer - främst i autentiseringssystemet - som tillåter användartillhandahållna omdirigeringsmål använder nu ``is_safe_url`` för att validera den angivna webbadressen."
+    },
+    "readback_verified": true
   }
 ]
