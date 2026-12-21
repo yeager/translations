@@ -99773,5 +99773,161 @@
       "other": "Fixad kontroll för unika alias i mallmotorer (:ticket:`24685`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ceefcc4455e9e7f443824aa734576f46",
+    "source": {
+      "other": "Corrected join promotion for ``Case`` expressions. For example, annotating a query with a  ``Case`` expression could unexpectedly filter out results (:ticket:`24766`)."
+    },
+    "target": {
+      "other": "Åtgärdade främjandet av join-kopplingar i ``Case``-uttryck. En fråga med annotering av ett ``Case``-uttryck kunde exempelvis oväntat filtrera bort resultat (:ticket:`24766`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad join-marknadsföring för ``Case``-uttryck. Om man till exempel annoterar en fråga med ett ``Case``-uttryck kan man oväntat filtrera bort resultat (:ticket:`24766`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8b56a48af724f065eb4bed58fed590e4",
+    "source": {
+      "other": "Fixed negated ``Q`` objects in expressions. Cases like ``Case(When(~Q(friends__age__lte=30)))`` tried to generate a subquery which resulted in a crash (:ticket:`24705`)."
+    },
+    "target": {
+      "other": "Åtgärdade negerade ``Q``-objekt i uttryck. Fall som ``Case(When(~Q(friends__age__lte=30)))`` försökte skapa en underfråga och kraschade därför (:ticket:`24705`)."
+    },
+    "previous_target": {
+      "other": "Fixat negerade ``Q``-objekt i uttryck. Fall som ``Case(When(~Q(friends__age__lte=30)))`` försökte generera en subquery vilket resulterade i en krasch (:ticket:`24705`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bbff60e51f73cb47c4fd7495bab0ee55",
+    "source": {
+      "other": "Implemented ``ForeignKey.get_db_prep_value()`` so that ``ForeignKey``\\s pointing to :class:`~django.db.models.UUIDField` and inheritance on models with ``UUIDField`` primary keys work correctly (:ticket:`24698`, :ticket:`24712`)."
+    },
+    "target": {
+      "other": "Implementerade ``ForeignKey.get_db_prep_value()`` så att ``ForeignKey`` som pekar på :class:`~django.db.models.UUIDField` fungerar korrekt, liksom arv i modeller med primärnycklar av typen ``UUIDField`` (:ticket:`24698`, :ticket:`24712`)."
+    },
+    "previous_target": {
+      "other": "Implementerade ``ForeignKey.get_db_prep_value()`` så att ``ForeignKey`` som pekar på :class:`~django.db.models.UUIDField` och arv på modeller med ``UUIDField`` primärnycklar fungerar korrekt (:ticket:`24698`, :ticket:`24712`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e9a7ee7e69e4c30c4ec9c2003a4ac468",
+    "source": {
+      "other": "Fixed session cookie deletion when using :setting:`SESSION_COOKIE_DOMAIN` (:ticket:`24799`)."
+    },
+    "target": {
+      "other": "Åtgärdade borttagning av sessionskakor när :setting:`SESSION_COOKIE_DOMAIN` används (:ticket:`24799`)."
+    },
+    "previous_target": {
+      "other": "Felaktig radering av sessionscookies vid användning av :setting:`SESSION_COOKIE_DOMAIN` (:ticket:`24799`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:895fcb7cb26c77553ba5607ad644325f",
+    "source": {
+      "other": "On PostgreSQL, when no access is granted for the ``postgres`` database, Django now falls back to the default database when it normally requires a \"no database\" connection (:ticket:`24791`)."
+    },
+    "target": {
+      "other": "I PostgreSQL växlar Django nu till standarddatabasen om åtkomst till databasen ``postgres`` saknas och en anslutning utan databas annars skulle krävas (:ticket:`24791`)."
+    },
+    "previous_target": {
+      "other": "På PostgreSQL, när ingen åtkomst beviljas för databasen ``postgres``, faller Django nu tillbaka till standarddatabasen när den normalt kräver en \"ingen databas\" -anslutning (:ticket:`24791`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aeafa59b99122e81e7077d286b00be47",
+    "source": {
+      "other": "Fixed display of ``contrib.admin``’s ``ForeignKey`` widget when it's used in a row with other fields (:ticket:`24784`)."
+    },
+    "target": {
+      "other": "Åtgärdade visningen av ``ForeignKey``-komponenten i ``contrib.admin`` när den används på en rad med andra fält (:ticket:`24784`)."
+    },
+    "previous_target": {
+      "other": "Fixad visning av ``contrib.admin``'s ``ForeignKey`` widget när den används i en rad med andra fält (:ticket:`24784`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:20065eeee4e7dc57a77762e3ee8ccb21",
+    "source": {
+      "other": "Also, ``django.utils.deprecation.RemovedInDjango20Warning`` was renamed to ``RemovedInDjango110Warning`` as the version roadmap was revised to 1.9, 1.10, 1.11 (LTS), 2.0 (drops Python 2 support). For backwards compatibility, ``RemovedInDjango20Warning`` remains as an importable alias."
+    },
+    "target": {
+      "other": "Dessutom döptes ``django.utils.deprecation.RemovedInDjango20Warning`` om till ``RemovedInDjango110Warning`` när versionsplanen ändrades till 1.9, 1.10, 1.11 (LTS) och 2.0 (utan stöd för Python 2). Av bakåtkompatibilitetsskäl finns ``RemovedInDjango20Warning`` kvar som ett importerbart alias."
+    },
+    "previous_target": {
+      "other": "Dessutom döptes ``django.utils.deprecation.RemovedInDjango20Warning`` om till ``RemovedInDjango110Warning`` eftersom versionsplanen reviderades till 1.9, 1.10, 1.11 (LTS), 2.0 (släpper Python 2-stöd). För bakåtkompatibilitet kvarstår ``RemovedInDjango20Warning`` som ett importerbart alias."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9389b337a50934f922436d8c44eeab62",
+    "source": {
+      "other": "Denial-of-service possibility in URL validation"
+    },
+    "target": {
+      "other": "Risk för överbelastningsattack vid URL-validering"
+    },
+    "previous_target": {
+      "other": "Denial-of-service-möjlighet i URL-validering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3e9fb97778a499179f5cac291b9cd44b",
+    "source": {
+      "other": "Fixed ``BaseRangeField.prepare_value()`` to use each ``base_field``’s ``prepare_value()`` method (:ticket:`24841`)."
+    },
+    "target": {
+      "other": "Åtgärdade ``BaseRangeField.prepare_value()`` så att metoden använder ``prepare_value()`` från respektive ``base_field`` (:ticket:`24841`)."
+    },
+    "previous_target": {
+      "other": "Fixade ``BaseRangeField.prepare_value()`` till att använda varje ``base_field``'s ``prepare_value()`` metod (:ticket:`24841`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b87f010c84a70b51f980192d9a79bd00",
+    "source": {
+      "other": "Fixed crash during :djadmin:`makemigrations` if a migrations module either is missing ``__init__.py`` or is a file (:ticket:`24848`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch vid :djadmin:`makemigrations` om en migreringsmodul saknar ``__init__.py`` eller är en fil (:ticket:`24848`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad krasch under :djadmin:`makemigrations` om en migrationsmodul antingen saknar ``__init__.py`` eller är en fil (:ticket:`24848`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b49936ccdf551958c3df6049ce21cc45",
+    "source": {
+      "other": "Fixed quoting of SQL when renaming a field to ``AutoField`` in PostgreSQL (:ticket:`24892`)."
+    },
+    "target": {
+      "other": "Åtgärdade citeringen av SQL när ett fält döps om till ``AutoField`` i PostgreSQL (:ticket:`24892`)."
+    },
+    "previous_target": {
+      "other": "Fixat citat av SQL när du byter namn på ett fält till ``AutoField`` i PostgreSQL (:ticket:`24892``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f9d134ec88a819c9eb231b9cbed7c25d",
+    "source": {
+      "other": "Fixed queryset pickling when using ``prefetch_related()`` after deleting objects (:ticket:`24831`)."
+    },
+    "target": {
+      "other": "Åtgärdade serialisering med pickle av QuerySet när ``prefetch_related()`` används efter att objekt har tagits bort (:ticket:`24831`)."
+    },
+    "previous_target": {
+      "other": "Fixat queryset pickling när man använder ``prefetch_related()`` efter att ha tagit bort objekt (:ticket:`24831`)."
+    },
+    "readback_verified": true
   }
 ]
