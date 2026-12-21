@@ -61280,5 +61280,109 @@
       "other": "Detta övervägande är inte begränsat till användningen av ``Prefetch``-objekt. Vissa avancerade tekniker kan kräva att uppslagningarna utförs i en viss ordning för att undvika att skapa extra frågor; därför rekommenderas det att alltid noggrant ordna ``prefetch_related`` argument."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:067b14493f5964dccc4e8e857ffdb323",
+    "source": {
+      "other": "Use this method as a last resort"
+    },
+    "target": {
+      "other": "Använd den här metoden bara som en sista utväg"
+    },
+    "previous_target": {
+      "other": "Använd denna metod som en sista utväg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:72e4d79fd02d3f2956552602c3fa6097",
+    "source": {
+      "other": "This is an old API that we aim to deprecate at some point in the future. Use it only if you cannot express your query using other queryset methods. If you do need to use it, please `file a ticket <https://code.djangoproject.com/newticket>`_ using the `QuerySet.extra keyword <https://code.djangoproject.com/query?keywords=~QuerySet.extra>`_ with your use case (please check the list of existing tickets first) so that we can enhance the QuerySet API to allow removing ``extra()``. We are no longer improving or fixing bugs for this method."
+    },
+    "target": {
+      "other": "Det här är ett äldre API som vi planerar att fasa ut längre fram. Använd det bara om du inte kan uttrycka frågan med andra metoder för frågemängder. Om du ändå behöver använda det, `skapa ett ärende <https://code.djangoproject.com/newticket>`_ med nyckelordet `QuerySet.extra <https://code.djangoproject.com/query?keywords=~QuerySet.extra>`_ och beskriv ditt användningsfall. Kontrollera först befintliga ärenden. Då kan vi vidareutveckla QuerySet-API:t så att ``extra()`` kan tas bort. Vi förbättrar inte längre metoden eller rättar fel i den."
+    },
+    "previous_target": {
+      "other": "Detta är ett gammalt API som vi avser att avveckla någon gång i framtiden. Använd det bara om du inte kan uttrycka din fråga med andra frågeuppsättningsmetoder. Om du ändå måste använda det, `skapa ett ärende <https://code.djangoproject.com/newticket>`_ med nyckelordet `QuerySet.extra <https://code.djangoproject.com/query?keywords=~QuerySet.extra>`_ och ditt användningsfall (kontrollera först listan över befintliga ärenden), så att vi kan utveckla QuerySet-API:t så att ``extra()`` kan tas bort. Vi förbättrar inte längre eller åtgärdar fel i den här metoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c898cab949ffa19eeef6d004482850f",
+    "source": {
+      "other": "For example, this use of ``extra()``:"
+    },
+    "target": {
+      "other": "Till exempel är denna användning av ``extra()``:"
+    },
+    "previous_target": {
+      "other": "Till exempel: denna användning av ``extra()``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:06ac8e884d5067d741caf7efdd664177",
+    "source": {
+      "other": "The main benefit of using :class:`~django.db.models.expressions.RawSQL` is that you can set ``output_field`` if needed. The main downside is that if you refer to some table alias of the queryset in the raw SQL, then it is possible that Django might change that alias (for example, when the queryset is used as a subquery in yet another query)."
+    },
+    "target": {
+      "other": "Den främsta fördelen med :class:`~django.db.models.expressions.RawSQL` är att du kan ange ``output_field`` vid behov. Den främsta nackdelen är att Django kan ändra ett tabellalias som du hänvisar till i den råa SQL-koden, till exempel när frågemängden används som en underfråga i en annan fråga."
+    },
+    "previous_target": {
+      "other": "Den största fördelen med att använda :class:`~django.db.models.expressions.RawSQL` är att du kan ställa in ``output_field`` om det behövs. Den största nackdelen är att om du hänvisar till något tabellalias för queryset i den råa SQL, så är det möjligt att Django kan ändra det aliaset (till exempel när queryset används som en underfråga i ännu en fråga)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cc1621d15b541acc0ed070b40e4af16",
+    "source": {
+      "other": "You also must not quote placeholders in the SQL string. This example is vulnerable to SQL injection because of the quotes around ``%s``:"
+    },
+    "target": {
+      "other": "Du får inte heller sätta citattecken runt platshållare i SQL-strängen. Det här exemplet är sårbart för SQL-injektion på grund av citattecknen runt ``%s``:"
+    },
+    "previous_target": {
+      "other": "Du får inte heller använda citattecken för platshållare i SQL-strängen. Det här exemplet är sårbart för SQL-injektion på grund av citaten runt ``%s``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1824ca3a5dd583d709bf36112b14670",
+    "source": {
+      "other": "By definition, these extra lookups may not be portable to different database engines (because you're explicitly writing SQL code) and violate the DRY principle, so you should avoid them if possible."
+    },
+    "target": {
+      "other": "Dessa extra uppslag kan vara svåra att flytta mellan databasmotorer eftersom du skriver SQL-kod uttryckligen. De bryter också mot DRY-principen, så undvik dem om möjligt."
+    },
+    "previous_target": {
+      "other": "Per definition kan dessa extra uppslagningar inte vara portabla till olika databasmotorer (eftersom du uttryckligen skriver SQL-kod) och bryter mot DRY-principen, så du bör undvika dem om möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f732df99d8898d92e8b2a0e5f53db992",
+    "source": {
+      "other": "Specify one or more of ``params``, ``select``, ``where`` or ``tables``. None of the arguments is required, but you should use at least one of them."
+    },
+    "target": {
+      "other": "Ange ett eller flera av ``params``, ``select``, ``where`` eller ``tables``. Inget argument är obligatoriskt, men du bör använda minst ett av dem."
+    },
+    "previous_target": {
+      "other": "Ange ett eller flera av ``params``, ``select``, ``where`` eller ``tables``. Inget av argumenten är obligatoriskt, men du bör använda minst ett av dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:166cbca3626e20754316aff1d521594f",
+    "source": {
+      "other": "``select``"
+    },
+    "target": {
+      "other": "``select``"
+    },
+    "previous_target": {
+      "other": "``välja``"
+    },
+    "readback_verified": true
   }
 ]
