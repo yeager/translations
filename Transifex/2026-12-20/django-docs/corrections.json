@@ -91518,5 +91518,109 @@
       "other": "I Django 1.4 är undantag inte längre inplastade. Istället annoteras det ursprungliga undantaget med källinformationen. Detta innebär att det nu är konsekvent att fånga undantag från mallrendering oavsett värdet på ``TEMPLATE_DEBUG``, och det finns inget behov av att fånga och packa upp ``TemplateSyntaxError`` för att fånga andra fel."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21fb9309a0797c1cc41a08c65d0a1bee",
+    "source": {
+      "other": "``truncatechars`` template filter"
+    },
+    "target": {
+      "other": "Mallfiltret ``truncatechars``"
+    },
+    "previous_target": {
+      "other": "``trunkatechars`` mallfilter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a8212850b70be9d115248e437e144980",
+    "source": {
+      "other": "``static`` template tag"
+    },
+    "target": {
+      "other": "Malltaggen ``static``"
+    },
+    "previous_target": {
+      "other": "``statisk`` mall tagg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4c79723f988970e380b72dcf0b429f1a",
+    "source": {
+      "other": "The :mod:`staticfiles<django.contrib.staticfiles>` contrib app has a new ``static`` template tag to refer to files saved with the ``STATICFILES_STORAGE`` storage backend. It uses the storage backend's ``url`` method and therefore supports advanced features such as :ref:`serving files from a cloud service<staticfiles-from-cdn>`."
+    },
+    "target": {
+      "other": "Contrib-appen :mod:`staticfiles<django.contrib.staticfiles>` har en ny malltagg, ``static``, för att referera till filer som sparats med lagringsmodulen ``STATICFILES_STORAGE``. Den använder modulens ``url``-metod och stöder därför avancerade funktioner som :ref:`att leverera filer från en molntjänst<staticfiles-from-cdn>`."
+    },
+    "previous_target": {
+      "other": "Contrib-appen :mod:`staticfiles<django.contrib.staticfiles>` har en ny malltagg ``static`` för att referera till filer som sparats med lagringsbackend ``STATICFILES_STORAGE``. Den använder lagringsbackendets ``url``-metod och stöder därför avancerade funktioner som :ref:`serving files from a cloud service<staticfiles-from-cdn>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:114d5b61ca171d14b27d8201e0011a70",
+    "source": {
+      "other": "``CachedStaticFilesStorage`` storage backend"
+    },
+    "target": {
+      "other": "Lagringsmodulen ``CachedStaticFilesStorage``"
+    },
+    "previous_target": {
+      "other": "``CachedStaticFilesStorage`` lagringsbackend"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:71b671ab4ce287573c823185fe7ac061",
+    "source": {
+      "other": "Simple clickjacking protection"
+    },
+    "target": {
+      "other": "Enkelt skydd mot klickkapning"
+    },
+    "previous_target": {
+      "other": "Enkelt skydd mot clickjacking"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5525082bd54d368bf123896a2aacbe6c",
+    "source": {
+      "other": "We've added a middleware to provide easy protection against `clickjacking <https://en.wikipedia.org/wiki/Clickjacking>`_ using the ``X-Frame-Options`` header. It's not enabled by default for backwards compatibility reasons, but you'll almost certainly want to :doc:`enable it </ref/clickjacking/>` to help plug that security hole for browsers that support the header."
+    },
+    "target": {
+      "other": "Vi har lagt till mellanprogramvara som ger enkelt skydd mot `klickkapning <https://en.wikipedia.org/wiki/Clickjacking>`_ med hjälp av huvudet ``X-Frame-Options``. Skyddet är avstängt som standard av bakåtkompatibilitetsskäl, men du vill sannolikt :doc:`aktivera det </ref/clickjacking/>` för att täppa till säkerhetshålet i webbläsare som stöder huvudet."
+    },
+    "previous_target": {
+      "other": "Vi har lagt till en mellanvara för att ge enkelt skydd mot `clickjacking <https://en.wikipedia.org/wiki/Clickjacking>`_ med hjälp av ``X-Frame-Options``-headern. Det är inte aktiverat som standard av bakåtkompatibilitetsskäl, men du kommer nästan säkert att vilja :doc:`aktivera det </ref/clickjacking/>` för att hjälpa till att täppa till det säkerhetshålet för webbläsare som stöder rubriken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c0d4bc947698a205e38a05b63ef86c06",
+    "source": {
+      "other": "You can override or customize the default filtering by writing a :ref:`custom filter<custom-error-reports>`. For more information see the docs on :ref:`Filtering error reports<filtering-error-reports>`."
+    },
+    "target": {
+      "other": "Du kan åsidosätta eller anpassa standardfiltreringen genom att skriva ett :ref:`eget filter<custom-error-reports>`. Se :ref:`filtrering av felrapporter<filtering-error-reports>` för mer information."
+    },
+    "previous_target": {
+      "other": "Du kan åsidosätta eller anpassa standardfiltreringen genom att skriva ett :ref:`custom filter<custom-error-reports>`. Mer information finns i dokumentationen om :ref:`Filtrering av felrapporter<filtering-error-reports>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:529e33dd4b9593cf4c6e03d608c6f19c",
+    "source": {
+      "other": "The base classes in :mod:`django.test` now have some helpers to compare HTML without tripping over irrelevant differences in whitespace, argument quoting/ordering and closing of self-closing tags. You can either compare HTML directly with the new :meth:`~django.test.SimpleTestCase.assertHTMLEqual` and :meth:`~django.test.SimpleTestCase.assertHTMLNotEqual` assertions, or use the ``html=True`` flag with :meth:`~django.test.SimpleTestCase.assertContains` and :meth:`~django.test.SimpleTestCase.assertNotContains` to test whether the client's response contains a given HTML fragment. See the :ref:`assertions documentation <assertions>` for more."
+    },
+    "target": {
+      "other": "Basklasserna i :mod:`django.test` har nu hjälpmetoder för att jämföra HTML utan att fastna på oväsentliga skillnader i blanktecken, citering och ordning för attribut eller avslutning av självstängande taggar. Jämför HTML direkt med de nya testkontrollerna :meth:`~django.test.SimpleTestCase.assertHTMLEqual` och :meth:`~django.test.SimpleTestCase.assertHTMLNotEqual`, eller använd flaggan ``html=True`` med :meth:`~django.test.SimpleTestCase.assertContains` och :meth:`~django.test.SimpleTestCase.assertNotContains` för att testa om klientens svar innehåller ett visst HTML-fragment. Se :ref:`dokumentationen om testkontroller <assertions>` för mer information."
+    },
+    "previous_target": {
+      "other": "Basklasserna i :mod:`django.test` har nu några hjälpmedel för att jämföra HTML utan att snubbla över irrelevanta skillnader i blanksteg, argumentcitering/ordning och stängning av självstängande taggar. Du kan antingen jämföra HTML direkt med de nya :meth:`~django.test.SimpleTestCase.assertHTMLEqual` och :meth:`~django.test.SimpleTestCase.assertHTMLNotEqual` påståendena, eller använda ``html=True`` flaggan med :meth:`~django.test.SimpleTestCase.assertContains` och :meth:`~django.test.SimpleTestCase.assertNotContains` för att testa om klientens svar innehåller ett visst HTML-fragment. Se :ref:`assertions documentation <assertions>` för mer information."
+    },
+    "readback_verified": true
   }
 ]
