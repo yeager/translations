@@ -678,3 +678,7 @@ stand-for-a-free-society: 26 verifierade ändringar. Lint, stavning och TBX kont
 ## getgnulinux
 
 frequently-asked-questions: 56 ändringar verifierade. Lint, stavning och TBX kontrollerade.
+
+## getgnulinux
+
+gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade.
