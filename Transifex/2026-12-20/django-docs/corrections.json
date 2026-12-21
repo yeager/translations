@@ -94950,5 +94950,96 @@
       "other": "URLconf ``django.conf.urls.shortcut`` var också föråldrad. Om du inkluderar den i en URLconf, ersätt helt enkelt::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c54bee941285e18d5e086f6b2562fcb0",
+    "source": {
+      "other": "Previously, if you wanted a :class:`~django.forms.ModelForm` to use all fields on the model, you could simply omit the ``Meta.fields`` attribute, and all fields would be used."
+    },
+    "target": {
+      "other": "Tidigare kunde du utelämna attributet ``Meta.fields`` om du ville att en :class:`~django.forms.ModelForm` skulle använda alla fält i modellen."
+    },
+    "previous_target": {
+      "other": "Tidigare, om du ville att en :class:`~django.forms.ModelForm` skulle använda alla fält i modellen, kunde du helt enkelt utelämna attributet ``Meta.fields``, och alla fält skulle användas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b4215e893716795b3998b1fb2bb14d9e",
+    "source": {
+      "other": "This can lead to security problems where fields are added to the model and, unintentionally, automatically become editable by end users. In some cases, particular with boolean fields, it is possible for this problem to be completely invisible. This is a form of `Mass assignment vulnerability <https://en.wikipedia.org/wiki/Mass_assignment_vulnerability>`_."
+    },
+    "target": {
+      "other": "Det kan leda till säkerhetsproblem om nya fält läggs till i modellen och oavsiktligt blir redigerbara för slutanvändarna. I vissa fall, särskilt med booleska fält, kan problemet vara helt osynligt. Det är en form av `sårbarhet vid masstilldelning <https://en.wikipedia.org/wiki/Mass_assignment_vulnerability>`_."
+    },
+    "previous_target": {
+      "other": "Detta kan leda till säkerhetsproblem där fält läggs till i modellen och oavsiktligt automatiskt blir redigerbara för slutanvändare. I vissa fall, särskilt med booleska fält, är det möjligt att detta problem är helt osynligt. Detta är en form av `Mass assignment vulnerability <https://en.wikipedia.org/wiki/Mass_assignment_vulnerability>`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e28351850cffdf4f70c2fad3c808b1e1",
+    "source": {
+      "other": "For this reason, this behavior is deprecated, and using the ``Meta.exclude`` option is strongly discouraged. Instead, all fields that are intended for inclusion in the form should be listed explicitly in the ``fields`` attribute."
+    },
+    "target": {
+      "other": "Därför har beteendet fasats ut och användning av alternativet ``Meta.exclude`` avråds starkt. Ange i stället uttryckligen alla fält som ska ingå i formuläret i attributet ``fields``."
+    },
+    "previous_target": {
+      "other": "Av denna anledning är detta beteende föråldrat och det är starkt avrått från att använda alternativet ``Meta.exclude``. Istället bör alla fält som är avsedda att ingå i formuläret listas explicit i attributet ``fields``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:581b4d8fcefedaf899fe20c2fdf3dfa9",
+    "source": {
+      "other": "If you have custom ``ModelForms`` that only need to be used in the admin, there is another option. The admin has its own methods for defining fields (``fieldsets`` etc.), and so adding a list of fields to the ``ModelForm`` is redundant. Instead, simply omit the ``Meta`` inner class of the ``ModelForm``, or omit the ``Meta.model`` attribute. Since the ``ModelAdmin`` subclass knows which model it is for, it can add the necessary attributes to derive a functioning ``ModelForm``. This behavior also works for earlier Django versions."
+    },
+    "target": {
+      "other": "Om du har anpassade ``ModelForms`` som bara ska användas i administrationsgränssnittet finns ett annat alternativ. Administrationsgränssnittet har egna metoder för att definiera fält (``fieldsets`` med flera), så en fältlista i ``ModelForm`` är överflödig. Utelämna i stället den inre klassen ``Meta`` i ``ModelForm`` eller attributet ``Meta.model``. Eftersom underklassen till ``ModelAdmin`` känner till modellen kan den lägga till de attribut som behövs för att skapa en fungerande ``ModelForm``. Detta fungerar även i tidigare Django-versioner."
+    },
+    "previous_target": {
+      "other": "Om du har anpassade ``ModelForms`` som bara behöver användas i admin, finns det ett annat alternativ. Administratören har sina egna metoder för att definiera fält (``fieldsets`` etc.), och därför är det överflödigt att lägga till en lista över fält till ``ModelForm``. Istället kan man helt enkelt utelämna den inre klassen ``Meta`` i ``ModelForm``, eller utelämna attributet ``Meta.model``. Eftersom underklassen ``ModelAdmin`` vet vilken modell den är för, kan den lägga till de nödvändiga attributen för att härleda en fungerande ``ModelForm``. Detta beteende fungerar även för tidigare Django-versioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:57d4d4c9c294d2e2cc5b3c2a2d6a1260",
+    "source": {
+      "other": "For this reason, if you use these views for editing models, you must also supply the ``fields`` attribute (new in Django 1.6), which is a list of model fields and works in the same way as the :class:`~django.forms.ModelForm` ``Meta.fields`` attribute. Alternatively, you can set the ``form_class`` attribute to a ``ModelForm`` that explicitly defines the fields to be used. Defining an ``UpdateView`` or ``CreateView`` subclass to be used with a model but without an explicit list of fields is deprecated."
+    },
+    "target": {
+      "other": "Om du använder dessa vyer för att redigera modeller måste du därför också ange attributet ``fields`` (nytt i Django 1.6). Det är en lista över modellfält och fungerar på samma sätt som attributet ``Meta.fields`` i :class:`~django.forms.ModelForm`. Du kan i stället sätta attributet ``form_class`` till en ``ModelForm`` som uttryckligen anger vilka fält som ska användas. Det är utfasat att definiera en underklass till ``UpdateView`` eller ``CreateView`` för en modell utan en uttrycklig lista över fält."
+    },
+    "previous_target": {
+      "other": "Av denna anledning, om du använder dessa vyer för att redigera modeller, måste du också tillhandahålla attributet ``fields`` (nytt i Django 1.6), som är en lista över modellfält och fungerar på samma sätt som attributet :class:`~django.forms.ModelForm` ``Meta.fields``. Alternativt kan du ställa in attributet ``form_class`` till en ``ModelForm`` som uttryckligen definierar de fält som ska användas. Att definiera en subklass av ``UpdateView`` eller ``CreateView`` som ska användas med en modell men utan en explicit lista över fält är föråldrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c086aeefadc4f94698fca48bb1af8828",
+    "source": {
+      "other": "All special handling of the ``help_text`` attribute of ``ManyToManyField`` model fields performed by standard model or model form fields as described in :ref:`m2m-help_text` above is deprecated and will be removed in Django 1.8."
+    },
+    "target": {
+      "other": "All särskild hantering av attributet ``help_text`` för modellfält av typen ``ManyToManyField`` i standardmodellfält eller modellformulärfält, enligt beskrivningen i :ref:`m2m-help_text` ovan, har fasats ut och tas bort i Django 1.8."
+    },
+    "previous_target": {
+      "other": "All speciell hantering av attributet ``help_text`` för modellfälten ``ManyToManyField`` som utförs av standardmodell- eller modellformulärfält enligt beskrivningen i :ref:`m2m-help_text` ovan är föråldrad och kommer att tas bort i Django 1.8."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eca5ea2b76cf1be70973e2e1bb923516",
+    "source": {
+      "other": "Added missing ``to_python`` method for ``ModelMultipleChoiceField`` which is required in Django 1.6 to properly detect changes from initial values (#21568)."
+    },
+    "target": {
+      "other": "Den saknade metoden ``to_python`` har lagts till i ``ModelMultipleChoiceField``. Den behövs i Django 1.6 för att korrekt upptäcka ändringar från ursprungsvärdena (#21568)."
+    },
+    "previous_target": {
+      "other": "Lagt till saknad ``to_python`` metod för ``ModelMultipleChoiceField`` som krävs i Django 1.6 för att korrekt upptäcka ändringar från initiala värden (#21568)."
+    },
+    "readback_verified": true
   }
 ]
