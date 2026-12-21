@@ -70601,5 +70601,122 @@
       "other": "Detta säger till Django att lita på rubriken ``X-Forwarded-Proto`` som kommer från vår proxy och att begäran garanterat är säker (dvs. den kom ursprungligen in via HTTPS) när:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ddfd366def8f7fb3ba2901b0ad2d82ce",
+    "source": {
+      "other": "You should *only* set this setting if you control your proxy or have some other guarantee that it sets/strips this header appropriately."
+    },
+    "target": {
+      "other": "Ange den här inställningen *bara* om du kontrollerar proxyn eller på annat sätt kan garantera att den sätter och tar bort huvudet på rätt sätt."
+    },
+    "previous_target": {
+      "other": "Du bör *endast* ange denna inställning om du kontrollerar din proxy eller har någon annan garanti för att den anger/avlägsnar denna rubrik på lämpligt sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2aafe7aa8cda591de265db899fb8fae7",
+    "source": {
+      "other": "Note that the header needs to be in the format as used by ``request.META`` -- all caps and likely starting with ``HTTP_``. (Remember, Django automatically adds ``'HTTP_'`` to the start of x-header names before making the header available in ``request.META``.)"
+    },
+    "target": {
+      "other": "Huvudet måste ha det format som ``request.META`` använder, med enbart versaler och sannolikt prefixet ``HTTP_``. Django lägger automatiskt till ``'HTTP_'`` i början av namn på x-huvuden innan de blir tillgängliga i ``request.META``."
+    },
+    "previous_target": {
+      "other": "Observera att rubriken måste vara i det format som används av ``request.META`` - alla versaler och sannolikt börja med ``HTTP_``. (Kom ihåg att Django automatiskt lägger till ``'HTTP_'`` i början av x-header-namn innan rubriken görs tillgänglig i ``request.META``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2a0c67b7d85049d09b2e6171285da7b6",
+    "source": {
+      "other": "**Modifying this setting can compromise your site's security. Ensure you fully understand your setup before changing it.**"
+    },
+    "target": {
+      "other": "**Om du ändrar den här inställningen kan webbplatsens säkerhet äventyras. Se till att du förstår hela konfigurationen innan du ändrar den.**"
+    },
+    "previous_target": {
+      "other": "**Om du ändrar den här inställningen kan webbplatsens säkerhet äventyras. Se till att du förstår din inställning helt innan du ändrar den.**"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aea8924afecade2f380542447a54348e",
+    "source": {
+      "other": "Make sure ALL of the following are true before setting this (assuming the values from the example above):"
+    },
+    "target": {
+      "other": "Kontrollera att ALLA följande villkor är uppfyllda innan du anger detta, med värdena från exemplet ovan:"
+    },
+    "previous_target": {
+      "other": "Kontrollera att ALLA följande är sanna innan du ställer in detta (med värdena från exemplet ovan):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:25bb390909279ad7b1eefa6f7f434a52",
+    "source": {
+      "other": "Your Django app is behind a proxy."
+    },
+    "target": {
+      "other": "Din Django-app ligger bakom en proxy."
+    },
+    "previous_target": {
+      "other": "Din Django-app befinner sig bakom en proxy."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c3880b247cb065e24361c2b6f24f702f",
+    "source": {
+      "other": "Your proxy strips the ``X-Forwarded-Proto`` header from all incoming requests, even when it contains a comma-separated list of protocols. In other words, if end users include that header in their requests, the proxy will discard it."
+    },
+    "target": {
+      "other": "Proxyn tar bort huvudet ``X-Forwarded-Proto`` från alla inkommande begäranden, även när det innehåller en kommaseparerad lista med protokoll. Om slutanvändare skickar med huvudet kastar proxyn alltså bort det."
+    },
+    "previous_target": {
+      "other": "Din proxy tar bort rubriken ``X-Forwarded-Proto`` från alla inkommande förfrågningar, även om den innehåller en kommaseparerad lista över protokoll. Med andra ord, om slutanvändare inkluderar den här rubriken i sina förfrågningar kommer proxyn att kasta bort den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:219a4f65d58e80c43ef7e4247163e8e3",
+    "source": {
+      "other": "Your proxy sets the ``X-Forwarded-Proto`` header and sends it to Django, but only for requests that originally come in via HTTPS."
+    },
+    "target": {
+      "other": "Proxyn sätter huvudet ``X-Forwarded-Proto`` och skickar det till Django, men bara för begäranden som ursprungligen kommer via HTTPS."
+    },
+    "previous_target": {
+      "other": "Din proxy ställer in rubriken ``X-Forwarded-Proto`` och skickar den till Django, men endast för förfrågningar som ursprungligen kommer in via HTTPS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7862df9c52fc5957cd4cd97224bcd6f7",
+    "source": {
+      "other": "If any of those are not true, you should keep this setting set to ``None`` and find another way of determining HTTPS, perhaps via custom middleware."
+    },
+    "target": {
+      "other": "Om något av villkoren inte är uppfyllt bör du låta inställningen vara ``None`` och hitta ett annat sätt att avgöra om HTTPS används, till exempel med ett eget mellanprogram."
+    },
+    "previous_target": {
+      "other": "Om något av dessa inte stämmer bör du låta denna inställning vara inställd på \"Ingen\" och hitta ett annat sätt att fastställa HTTPS, kanske via anpassad middleware."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:74df1a7ead39b3e90c49f5f329557779",
+    "source": {
+      "other": "If configured, the :class:`~django.middleware.security.SecurityMiddleware` sets the :ref:`referrer-policy` header on all responses that do not already have it to the value provided."
+    },
+    "target": {
+      "other": "Om värdet anges sätter :class:`~django.middleware.security.SecurityMiddleware` huvudet :ref:`referrer-policy` till det värdet på alla svar som saknar huvudet."
+    },
+    "previous_target": {
+      "other": "Om den konfigureras ställer :class:`~django.middleware.security.SecurityMiddleware` in :ref:`referrer-policy`-huvudet på alla svar som inte redan har det till det angivna värdet."
+    },
+    "readback_verified": true
   }
 ]
