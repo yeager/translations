@@ -94404,5 +94404,83 @@
       "other": "``QuerySet.dates()`` returnerar ``datum``-objekt"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dd68fc52d051012b67702b9f8addd14e",
+    "source": {
+      "other": "New lookups may clash with model fields"
+    },
+    "target": {
+      "other": "Nya uppslagningar kan krocka med modellfält"
+    },
+    "previous_target": {
+      "other": "Nya uppslagsord kan krocka med modellfält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6eb310a331dadc95917388ae3d1bfb17",
+    "source": {
+      "other": "Django 1.6 introduces ``hour``, ``minute``, and ``second`` lookups on :class:`~django.db.models.DateTimeField`. If you had model fields called ``hour``, ``minute``, or ``second``, the new lookups will clash with you field names. Append an explicit :lookup:`exact` lookup if this is an issue."
+    },
+    "target": {
+      "other": "Django 1.6 inför uppslagningarna ``hour``, ``minute`` och ``second`` för :class:`~django.db.models.DateTimeField`. Om du har modellfält med dessa namn kommer de nya uppslagningarna att krocka med fältnamnen. Lägg till en uttrycklig :lookup:`exact`-uppslagning om det blir ett problem."
+    },
+    "previous_target": {
+      "other": "Django 1.6 introducerar ``hour``, ``minute`` och ``second`` lookups på :class:`~django.db.models.DateTimeField`. Om du hade modellfält som heter ``hour``, ``minute`` eller ``second`` kommer de nya uppslagningarna att krocka med dina fältnamn. Lägg till en explicit :lookup:`exact` lookup om detta är ett problem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:11f20014eda1213db4277e341d7e7885",
+    "source": {
+      "other": "Extraction of translatable literals from templates with the :djadmin:`makemessages` command now correctly detects i18n constructs when they are located after a ``{#`` / ``#}``-type comment on the same line. E.g.:"
+    },
+    "target": {
+      "other": "När kommandot :djadmin:`makemessages` extraherar översättningsbara literaler ur mallar identifierar det nu korrekt i18n-konstruktioner som står efter en kommentar av typen ``{#`` / ``#}`` på samma rad. Exempel:"
+    },
+    "previous_target": {
+      "other": "Extrahering av översättningsbara bokstäver från mallar med kommandot :djadmin:`makemessages` upptäcker nu korrekt i18n-konstruktioner när de finns efter en kommentar av typen ``{#`` / ``#}`` på samma rad. T.ex:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12e664c7b32b576833af29c0934d1645",
+    "source": {
+      "other": "Quoting in ``reverse()``"
+    },
+    "target": {
+      "other": "Citering i ``reverse()``"
+    },
+    "previous_target": {
+      "other": "Citat i ``reverse()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:10be66d14e60d92af5bb9bb0f1c7e928",
+    "source": {
+      "other": "When reversing URLs, Django didn't apply ``django.utils.http.urlquote`` to arguments before interpolating them in URL patterns. This bug is fixed in Django 1.6. If you worked around this bug by applying URL quoting before passing arguments to ``reverse()``, this may result in double-quoting. If this happens, simply remove the URL quoting from your code. You will also have to replace special characters in URLs used in :func:`~django.test.SimpleTestCase.assertRedirects` with their encoded versions."
+    },
+    "target": {
+      "other": "När Django byggde webbadresser med omvänd uppslagning tillämpade det inte ``django.utils.http.urlquote`` på argumenten innan de infogades i URL-mönstren. Felet är åtgärdat i Django 1.6. Om du kringgick felet genom att URL-koda argumenten innan du skickade dem till ``reverse()`` kan de nu kodas två gånger. Ta då bort URL-kodningen från koden. Du behöver också ersätta specialtecken i URL:er som används i :func:`~django.test.SimpleTestCase.assertRedirects` med deras kodade motsvarigheter."
+    },
+    "previous_target": {
+      "other": "Vid omvända webbadresser tillämpade Django inte ``django.utils.http.urlquote`` på argument innan de interpolerades i URL-mönster. Denna bugg är åtgärdad i Django 1.6. Om du arbetade runt denna bugg genom att tillämpa URL-citering innan du skickar argument till ``reverse()``, kan detta resultera i dubbelcitering. Om detta händer, ta helt enkelt bort URL-citeringen från din kod. Du kommer också att behöva ersätta specialtecken i URL:er som används i :func:`~django.test.SimpleTestCase.assertRedirects` med deras kodade versioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8feba416155a3e998cecf3b67ebb4386",
+    "source": {
+      "other": "The comments app now uses a ``GenericIPAddressField`` for storing commenters' IP addresses, to support comments submitted from IPv6 addresses. Until now, it stored them in an ``IPAddressField``, which is only meant to support IPv4. When saving a comment made from an IPv6 address, the address would be silently truncated on MySQL databases, and raise an exception on Oracle. You will need to change the column type in your database to benefit from this change."
+    },
+    "target": {
+      "other": "Kommentarsappen använder nu ett ``GenericIPAddressField`` för att lagra kommentatorernas IP-adresser och därmed stödja kommentarer från IPv6-adresser. Tidigare lagrades de i ett ``IPAddressField``, som bara stöder IPv4. När en kommentar från en IPv6-adress sparades trunkerades adressen utan varning i MySQL-databaser och ett undantag utlöstes i Oracle. Du behöver ändra kolumntypen i databasen för att dra nytta av ändringen."
+    },
+    "previous_target": {
+      "other": "Kommentarsappen använder nu ett ``GenericIPAddressField`` för att lagra kommentatorernas IP-adresser, för att stödja kommentarer som skickas från IPv6-adresser. Hittills har de lagrats i en \"IPAddressField\", som endast är avsedd att stödja IPv4. När du sparar en kommentar från en IPv6-adress skulle adressen trunkeras i tysthet i MySQL-databaser och ge upphov till ett undantag i Oracle. Du måste ändra kolumntypen i din databas för att dra nytta av den här ändringen."
+    },
+    "readback_verified": true
   }
 ]
