@@ -93208,5 +93208,96 @@
       "other": "I Django 1.4.4 har alla formulär ett strikt påtvingat maximalt antal formulär (1000 som standard, men det kan ställas in högre via fabriksargumentet ``max_num`` för formulär)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a2e167e3aaaed963c9db01a517e59f66",
+    "source": {
+      "other": "Django 1.4.5 corrects a packaging problem with yesterday's :doc:`1.4.4 release </releases/1.4.4>`."
+    },
+    "target": {
+      "other": "Django 1.4.5 rättar ett paketeringsproblem i gårdagens :doc:`1.4.4-utgåva </releases/1.4.4>`."
+    },
+    "previous_target": {
+      "other": "Django 1.4.5 korrigerar ett paketeringsproblem med gårdagens :doc:`1.4.4 release </releases/1.4.4>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:02871b9eaba8cf55ebc9a10bd6ac8e14",
+    "source": {
+      "other": "Django relies on user input in some cases (e.g. ``django.contrib.auth.views.login()``, ``django.contrib.comments``, and :doc:`i18n </topics/i18n/index>`) to redirect the user to an \"on success\" URL. The security checks for these redirects (namely ``django.utils.http.is_safe_url()``) didn't check if the scheme is ``http(s)`` and as such allowed ``javascript:...`` URLs to be entered. If a developer relied on ``is_safe_url()`` to provide safe redirect targets and put such a URL into a link, they could suffer from a XSS attack. This bug doesn't affect Django currently, since we only put this URL into the ``Location`` response header and browsers seem to ignore JavaScript there."
+    },
+    "target": {
+      "other": "Django förlitar sig i vissa fall (t.ex. ``django.contrib.auth.views.login()``, ``django.contrib.comments`` och :doc:`i18n </topics/i18n/index>`) på användarindata för att omdirigera användaren till en webbadress vid lyckat resultat. Säkerhetskontrollerna för dessa omdirigeringar (nämligen ``django.utils.http.is_safe_url()``) kontrollerade inte om schemat var ``http(s)`` och tillät därför webbadresser av typen ``javascript:...``. Om en utvecklare förlitade sig på ``is_safe_url()`` för säkra omdirigeringsmål och lade in en sådan webbadress i en länk kunde de drabbas av en XSS-attack. Felet påverkar för närvarande inte Django eftersom webbadressen endast placeras i svarshuvudet ``Location`` och webbläsare verkar ignorera JavaScript där."
+    },
+    "previous_target": {
+      "other": "Django förlitar sig på användarinmatning i vissa fall (t.ex. ``django.contrib.auth.views.login()``, ``django.contrib.comments``, och :doc:`i18n </topics/i18n/index>`) för att omdirigera användaren till en \"on success\" URL. Säkerhetskontrollerna för dessa omdirigeringar (nämligen ``django.utils.http.is_safe_url()``) kontrollerade inte om schemat är ``http(s)`` och som sådan tillät ``javascript:...`` URL:er att anges. Om en utvecklare förlitade sig på ``is_safe_url()`` för att tillhandahålla säkra omdirigeringsmål och lade in en sådan URL i en länk, kunde de drabbas av en XSS-attack. Denna bugg påverkar inte Django för närvarande, eftersom vi bara lägger in denna URL i svarshuvudet ``Location`` och webbläsare verkar ignorera JavaScript där."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:915dc8a0c02b0aa09d130b7afe034c04",
+    "source": {
+      "other": "Fixed an obscure bug with the :func:`~django.test.override_settings` decorator. If you hit an ``AttributeError: 'Settings' object has no attribute '_original_allowed_hosts'`` exception, it's probably fixed (#20636)."
+    },
+    "target": {
+      "other": "Rättade ett svårupptäckt fel i dekoratorn :func:`~django.test.override_settings`. Om du får undantaget ``AttributeError: 'Settings' object has no attribute '_original_allowed_hosts'`` är problemet förmodligen åtgärdat (#20636)."
+    },
+    "previous_target": {
+      "other": "Fixade en obskyr bugg med :func:`~django.test.override_settings` dekoratorn. Om du får ett ``AttributeError: 'Settings' object has no attribute '_original_allowed_hosts'`` undantag, är det förmodligen åtgärdat (#20636)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dd43a6ab44515893db198b32e2e3dfe5",
+    "source": {
+      "other": "Django 1.4.9 fixes a security-related bug in the 1.4 series and one other data corruption bug."
+    },
+    "target": {
+      "other": "Django 1.4.9 åtgärdar ett säkerhetsrelaterat fel i 1.4-serien och ett annat fel som orsakar datakorruption."
+    },
+    "previous_target": {
+      "other": "Django 1.4.9 åtgärdar en säkerhetsrelaterad bugg i 1.4-serien och en annan datakorruptionsbugg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:751d1e7bab11784afcbc12d0b2911ed6",
+    "source": {
+      "other": "Fixed a data corruption bug with ``datetime_safe.datetime.combine`` (#21256)."
+    },
+    "target": {
+      "other": "Åtgärdade ett fel som orsakade datakorruption i ``datetime_safe.datetime.combine`` (#21256)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat en datakorruptionsbugg med ``datetime_safe.datetime.combine`` (#21256)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a1a069d77ea17ba5e14437846dfdfee",
+    "source": {
+      "other": "Django 1.5 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 1.5"
+    },
+    "previous_target": {
+      "other": "Django 1.5 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f8f3d4e6f96c8a45117842bb24cdde5f",
+    "source": {
+      "other": "Django 1.5 is also the first release with `Python 3 support`_! We're labeling this support \"experimental\" because we don't yet consider it production-ready, but everything's in place for you to start porting your apps to Python 3. Our next release, Django 1.6, will support Python 3 without reservations."
+    },
+    "target": {
+      "other": "Django 1.5 är också den första utgåvan med `stöd för Python 3`_! Vi kallar stödet \"experimentellt\" eftersom vi ännu inte anser att det är redo för produktion, men allt finns på plats för att du ska kunna börja porta dina appar till Python 3. Nästa utgåva, Django 1.6, kommer att stödja Python 3 fullt ut."
+    },
+    "previous_target": {
+      "other": "Django 1.5 är också den första utgåvan med `Python 3-stöd`_! Vi kallar detta stöd \"experimentellt\" eftersom vi ännu inte anser att det är produktionsfärdigt, men allt är på plats för att du ska kunna börja porta dina appar till Python 3. Vår nästa release, Django 1.6, kommer att stödja Python 3 utan reservationer."
+    },
+    "readback_verified": true
   }
 ]
