@@ -679,3 +679,60 @@ my_player 80
 sleep 0.5
 my_player 90
 Det här är kanske inte så spännande, men det visar principen. Vi har skapat en egen version av `play` som heter `my_player` och tar en parameter.
+Parametrarna ska stå efter `do` i blocket `define` do/end, mellan lodräta streck `|` och åtskilda med kommatecken `,`. Du kan välja vilka ord du vill som parameternamn.
+Det magiska händer inuti blocket `define` do/end. Du kan använda parameternamnen som om de vore faktiska värden. I det här exemplet spelar jag tonen `n`. Tänk på parametrarna som ett slags löfte om att de ersätts med faktiska värden när koden körs. Det gör du genom att skicka ett värde till funktionen när du anropar den. Med `my_player 80` spelar jag tonen 80. Inuti funktionsdefinitionen ersätts nu `n` med 80, så att `play n` blir `play 80`. När jag anropar den igen med `my_player 90` ersätts `n` med 90 och `play n` blir `play 90`.
+Vi tittar på ett intressantare exempel:
+define :chord_player do |root, repeats| 
+  repeats.times do
+    play chord(root, :minor), release: 0.3
+    sleep 0.5
+  end
+end
+chord_player :e3, 2
+sleep 0.5
+chord_player :a3, 3
+chord_player :g3, 4
+sleep 0.5
+chord_player :e3, 3
+Här använde jag `repeats` som ett tal på raden `repeats.times do`. Jag använde också `root` som ett tonnamn i anropet till `play`.
+Ser du hur uttrycksfull och lättläst koden blir när vi flyttar en stor del av logiken till en funktion?
+5.6 Variabler
+Variabler
+Det är användbart att ge saker namn i koden. Sonic Pi gör det enkelt. Skriv namnet du vill använda, ett likhetstecken (`=`) och sedan det du vill komma ihåg:
+sample_name = :loop_amen
+Här har vi sparat symbolen `:loop_amen` i variabeln `sample_name`. Nu kan vi använda `sample_name` överallt där vi annars skulle ha använt `:loop_amen`. Till exempel:
+sample_name = :loop_amen
+sample sample_name
+Det finns tre huvudsakliga skäl att använda variabler i Sonic Pi. De hjälper oss att förmedla vad koden betyder, hantera upprepningar och spara resultat.
+Förmedla betydelse
+När du skriver kod är det lätt att tänka att du bara talar om för datorn vad den ska göra och att allt är bra så länge den förstår. Men kom ihåg att även andra kan läsa koden och försöka förstå vad som händer. Du kommer troligen också att läsa din egen kod i framtiden och försöka förstå den. Det som verkar självklart nu kanske är svårt att förstå för andra eller för dig själv längre fram!
+Ett sätt att hjälpa andra förstå koden är att skriva kommentarer, som vi såg i ett tidigare avsnitt. Ett annat är att använda beskrivande variabelnamn. Titta på den här koden:
+sleep 1.7533
+Varför används talet `1.7533`? Varifrån kommer det? Vad betyder det? Titta nu på den här koden:
+loop_amen_duration = 1.7533
+sleep loop_amen_duration
+Nu är det mycket tydligare vad `1.7533` betyder. Det är längden på samplingen `:loop_amen`! Du kanske förstås undrar varför vi inte bara skriver:
+sleep sample_duration(:loop_amen)
+Det är förstås ett mycket bra sätt att visa vad koden är tänkt att göra.
+Hantera upprepningar
+Ofta ser du många upprepningar i koden. När du vill ändra något måste du då ändra på många ställen. Titta på den här koden:
+sample :loop_amen
+sleep sample_duration(:loop_amen)
+sample :loop_amen, rate: 0.5
+sleep sample_duration(:loop_amen, rate: 0.5)
+sample :loop_amen
+sleep sample_duration(:loop_amen)
+Vi gör mycket med `:loop_amen`! Tänk om vi vill höra hur det låter med en annan loopsampling, till exempel `:loop_garzul`? Då måste vi hitta och ersätta alla `:loop_amen` med `:loop_garzul`. Det går bra om du har gott om tid, men tänk om du uppträder på scen? Ibland har du inte tid att vänta, särskilt om du vill hålla folk dansande.
+Tänk om du hade skrivit koden så här:
+sample_name = :loop_amen
+sample sample_name
+sleep sample_duration(sample_name)
+sample sample_name, rate: 0.5
+sleep sample_duration(sample_name, rate: 0.5)
+sample sample_name
+sleep sample_duration(sample_name)
+Det gör precis samma sak som tidigare. Prova själv. Nu kan vi också ändra en enda rad, från `sample_name = :loop_amen` till `sample_name = :loop_garzul`, och med variabelns hjälp ändras det på många ställen.
+Spara resultat
+Ett bra skäl att använda variabler är att spara resultat. Du kanske vill göra något med längden på en sampling:
+sd = sample_duration(:loop_amen)
+Nu kan vi använda `sd` överallt där vi behöver längden på samplingen `:loop_amen`.

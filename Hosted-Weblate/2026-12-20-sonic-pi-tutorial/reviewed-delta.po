@@ -12,372 +12,310 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 05.4-Threads.md:152
+#: 05.5-Functions.md:95
+msgid ""
+"The parameters need to go after the `do` of the `define` do/end block, "
+"surrounded by vertical goalposts `|` and separated by commas `,`. You may "
+"use any words you want for the parameter names."
+msgstr ""
+"Parametrarna ska stå efter `do` i blocket `define` do/end, mellan lodräta "
+"streck `|` och åtskilda med kommatecken `,`. Du kan välja vilka ord du vill "
+"som parameternamn."
+
+#: 05.5-Functions.md:99
+msgid ""
+"The magic happens inside the `define` do/end block. You may use the "
+"parameter names as if they were real values. In this example I'm playing "
+"note `n`. You can consider the parameters as a kind of promise that when the"
+" code runs, they will be replaced with actual values. You do this by passing"
+" a parameter to the function when you call it. I do this with `my_player 80`"
+" to play note 80. Inside the function definition, `n` is now replaced with "
+"80, so `play n` turns into `play 80`. When I call it again with `my_player "
+"90`, `n` is now replaced with 90, so `play n` turns into `play 90`."
+msgstr ""
+"Det magiska händer inuti blocket `define` do/end. Du kan använda "
+"parameternamnen som om de vore faktiska värden. I det här exemplet spelar "
+"jag tonen `n`. Tänk på parametrarna som ett slags löfte om att de ersätts "
+"med faktiska värden när koden körs. Det gör du genom att skicka ett värde "
+"till funktionen när du anropar den. Med `my_player 80` spelar jag tonen 80. "
+"Inuti funktionsdefinitionen ersätts nu `n` med 80, så att `play n` blir "
+"`play 80`. När jag anropar den igen med `my_player 90` ersätts `n` med 90 "
+"och `play n` blir `play 90`."
+
+#: 05.5-Functions.md:109
+msgid "Let's see a more interesting example:"
+msgstr "Vi tittar på ett intressantare exempel:"
+
+#: 05.5-Functions.md:111
 #, no-wrap
 msgid ""
-"use_synth :tb303\n"
-"play 50\n"
-"sleep 1\n"
-"in_thread do\n"
-"  play 55\n"
-"end"
-msgstr ""
-"use_synth :tb303\n"
-"play 50\n"
-"sleep 1\n"
-"in_thread do\n"
-"  play 55\n"
-"end"
-
-#: 05.4-Threads.md:162
-msgid ""
-"Notice how the second note is played with the `:tb303` synth even though it "
-"was played from a separate thread? Any of the settings modified with the "
-"various `use_*` functions will behave in the same way."
-msgstr ""
-"Märkte du att den andra tonen spelas med synten `:tb303` trots att den "
-"spelades i en separat tråd? Alla inställningar som ändras med de olika "
-"funktionerna `use_*` fungerar på samma sätt."
-
-#: 05.4-Threads.md:166
-msgid ""
-"When threads are created, they inherit all the settings from their parent "
-"but they don't share any changes back."
-msgstr ""
-"När trådar skapas ärver de alla inställningar från sin förälder, men de "
-"delar inte tillbaka sina ändringar."
-
-#: 05.4-Threads.md:169
-msgid "Naming Threads"
-msgstr "Namnge trådar"
-
-#: 05.4-Threads.md:171
-msgid "Finally, we can give our threads names:"
-msgstr "Till sist kan vi ge våra trådar namn:"
-
-#: 05.4-Threads.md:173
-#, no-wrap
-msgid ""
-"in_thread(name: :bass) do\n"
-"  loop do\n"
-"    use_synth :prophet\n"
-"    play chord(:e2, :m7).choose, release: 0.6\n"
+"define :chord_player do |root, repeats| \n"
+"  repeats.times do\n"
+"    play chord(root, :minor), release: 0.3\n"
 "    sleep 0.5\n"
 "  end\n"
 "end\n"
-"in_thread(name: :drums) do\n"
-"  loop do\n"
-"    sample :elec_snare\n"
-"    sleep 1\n"
-"  end\n"
-"end"
+"chord_player :e3, 2\n"
+"sleep 0.5\n"
+"chord_player :a3, 3\n"
+"chord_player :g3, 4\n"
+"sleep 0.5\n"
+"chord_player :e3, 3"
 msgstr ""
-"in_thread(name: :bass) do\n"
-"  loop do\n"
-"    use_synth :prophet\n"
-"    play chord(:e2, :m7).choose, release: 0.6\n"
+"define :chord_player do |root, repeats| \n"
+"  repeats.times do\n"
+"    play chord(root, :minor), release: 0.3\n"
 "    sleep 0.5\n"
 "  end\n"
 "end\n"
-"in_thread(name: :drums) do\n"
-"  loop do\n"
-"    sample :elec_snare\n"
-"    sleep 1\n"
-"  end\n"
-"end"
-
-#: 05.4-Threads.md:190
-msgid ""
-"Look at the log pane when you run this code. See how the log reports the "
-"name of the thread with the message?"
-msgstr ""
-"Titta i loggpanelen när du kör koden. Ser du hur loggen visar trådens namn "
-"tillsammans med meddelandet?"
-
-#: 05.4-Threads.md:193
-#, no-wrap
-msgid ""
-"[Run 36, Time 4.0, Thread :bass]\n"
-" |- synth :prophet, {release: 0.6, note: 47}"
-msgstr ""
-"[Run 36, Time 4.0, Thread :bass]\n"
-" |- synth :prophet, {release: 0.6, note: 47}"
-
-#: 05.4-Threads.md:198
-msgid "Only One Thread per Name Allowed"
-msgstr "Bara en tråd per namn"
-
-#: 05.4-Threads.md:200
-msgid ""
-"One last thing to know about named threads is that only one thread of a "
-"given name may be running at the same time. Let's explore this. Consider the"
-" following code:"
-msgstr ""
-"En sista sak att veta om namngivna trådar är att bara en tråd med ett visst "
-"namn får köras åt gången. Vi undersöker det med följande kod:"
-
-#: 05.4-Threads.md:204
-#, no-wrap
-msgid ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :loop_amen\n"
-"    sleep sample_duration :loop_amen\n"
-"  end\n"
-"end"
-msgstr ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :loop_amen\n"
-"    sleep sample_duration :loop_amen\n"
-"  end\n"
-"end"
-
-#: 05.4-Threads.md:213
-msgid ""
-"Go ahead and paste that into a buffer and press the Run button. Press it "
-"again a couple of times. Listen to the cacophony of multiple amen breaks "
-"looping out of time with each other. Ok, you can press Stop now."
-msgstr ""
-"Klistra in koden i en buffert och tryck på Kör. Tryck en gång till, och "
-"sedan ytterligare några gånger. Lyssna på kakofonin när flera amen break-"
-"loopar spelas ur takt med varandra. Så där, nu kan du trycka på Stopp."
-
-#: 05.4-Threads.md:217
-msgid ""
-"This is the behaviour we've seen again and again - if you press the Run "
-"button, sound layers on top of any existing sound. Therefore if you have a "
-"loop and press the Run button three times, you'll have three layers of loops"
-" playing simultaneously."
-msgstr ""
-"Det här beteendet har vi sett gång på gång. När du trycker på Kör läggs "
-"ljudet ovanpå det som redan spelas. Har du en loop och trycker på Kör tre "
-"gånger spelas tre lager av loopen samtidigt."
-
-#: 05.4-Threads.md:222
-msgid "However, with named threads it is different:"
-msgstr "Med namngivna trådar är det däremot annorlunda:"
-
-#: 05.4-Threads.md:224
-#, no-wrap
-msgid ""
-"in_thread(name: :amen) do\n"
-"  loop do\n"
-"    sample :loop_amen\n"
-"    sleep sample_duration :loop_amen\n"
-"  end\n"
-"end"
-msgstr ""
-"in_thread(name: :amen) do\n"
-"  loop do\n"
-"    sample :loop_amen\n"
-"    sleep sample_duration :loop_amen\n"
-"  end\n"
-"end"
-
-#: 05.4-Threads.md:233
-msgid ""
-"Try pressing the Run button multiple times with this code. You'll only ever "
-"hear one amen break loop. You'll also see this in the log:"
-msgstr ""
-"Prova att trycka på Kör flera gånger med den här koden. Du hör ändå bara en "
-"amen break-loop. Det här visas också i loggen:"
-
-#: 05.4-Threads.md:236
-#, no-wrap
-msgid "==> Skipping thread creation: thread with name :amen already exists."
-msgstr "==> Skipping thread creation: thread with name :amen already exists."
-
-#: 05.4-Threads.md:240
-msgid ""
-"Sonic Pi is telling you that a thread with the name `:amen` is already "
-"playing, so it's not creating another."
-msgstr ""
-"Sonic Pi talar om att en tråd med namnet `:amen` redan spelas och att ingen "
-"ny tråd skapas."
-
-#: 05.4-Threads.md:243
-msgid ""
-"This behaviour may not seem immediately useful to you now - but it will be "
-"very handy when we start to live code..."
-msgstr ""
-"Det här beteendet kanske inte verkar särskilt användbart just nu, men det "
-"blir till stor hjälp när vi börjar programmera live …"
-
-#: 05.5-Functions.md:1
-msgid "5.5 Functions"
-msgstr "5.5 Funktioner"
-
-#: 05.5-Functions.md:3
-msgid "Functions"
-msgstr "Funktioner"
-
-#: 05.5-Functions.md:5
-msgid ""
-"Once you start writing lots of code, you may wish to find a way to organise "
-"and structure things to make them tidier and easier to understand. Functions"
-" are a very powerful way to do this. They give us the ability to give a name"
-" to a bunch of code. Let's take a look."
-msgstr ""
-"När du börjar skriva mycket kod kanske du vill hitta sätt att ordna och "
-"strukturera den så att den blir prydligare och lättare att förstå. "
-"Funktioner är ett kraftfullt sätt att göra det. Med dem kan vi ge ett namn "
-"åt en samling kodrader. Vi tar en titt."
-
-#: 05.5-Functions.md:10
-msgid "Defining functions"
-msgstr "Definiera funktioner"
-
-#: 05.5-Functions.md:12
-#, no-wrap
-msgid ""
-"define :foo do\n"
-"  play 50\n"
-"  sleep 1\n"
-"  play 55\n"
-"  sleep 2\n"
-"end"
-msgstr ""
-"define :foo do\n"
-"  play 50\n"
-"  sleep 1\n"
-"  play 55\n"
-"  sleep 2\n"
-"end"
-
-#: 05.5-Functions.md:21
-msgid ""
-"Here, we've defined a new function called `foo`. We do this with our old "
-"friend the do/end block and the magic word `define` followed by the name we "
-"wish to give to our function. We didn't have to call it `foo`, we could have"
-" called it anything we want such as `bar`, `baz` or ideally something "
-"meaningful to you like `main_section` or `lead_riff`."
-msgstr ""
-"Här har vi definierat en ny funktion som heter `foo`. Vi gör det med vårt "
-"gamla bekanta do/end-block och det magiska ordet `define` följt av namnet vi"
-" vill ge funktionen. Vi behövde inte kalla den `foo`. Den kunde ha hetat vad"
-" som helst, till exempel `bar`, `baz` eller helst något som betyder något "
-"för dig, som `main_section` eller `lead_riff`."
-
-#: 05.5-Functions.md:31
-msgid "Calling functions"
-msgstr "Anropa funktioner"
-
-#: 05.5-Functions.md:33
-msgid ""
-"Once we have defined our function we can call it by just writing its name:"
-msgstr ""
-"När vi har definierat funktionen kan vi anropa den genom att bara skriva "
-"dess namn:"
-
-#: 05.5-Functions.md:36
-#, no-wrap
-msgid ""
-"define :foo do\n"
-"  play 50\n"
-"  sleep 1\n"
-"  play 55\n"
-"  sleep 0.5\n"
-"end\n"
-"foo\n"
-"sleep 1\n"
-"2.times do\n"
-"  foo\n"
-"end"
-msgstr ""
-"define :foo do\n"
-"  play 50\n"
-"  sleep 1\n"
-"  play 55\n"
-"  sleep 0.5\n"
-"end\n"
-"foo\n"
-"sleep 1\n"
-"2.times do\n"
-"  foo\n"
-"end"
-
-#: 05.5-Functions.md:53
-msgid ""
-"We can even use `foo` inside iteration blocks or anywhere we may have "
-"written `play` or `sample`. This gives us a great way to express ourselves "
-"and to create new meaningful words for use in our compositions."
-msgstr ""
-"Vi kan till och med använda `foo` inuti iterationsblock eller överallt där "
-"vi annars skulle ha skrivit `play` eller `sample`. Det ger oss ett fint sätt"
-" att uttrycka oss och skapa nya meningsfulla ord för våra kompositioner."
-
-#: 05.5-Functions.md:57
-msgid "Functions are remembered across runs"
-msgstr "Funktioner sparas mellan körningar"
-
-#: 05.5-Functions.md:59
-msgid ""
-"So far, every time you've pressed the Run button, Sonic Pi has started from "
-"a completely blank slate. It knows nothing except for what is in the buffer."
-" You can't reference code in another buffer or another thread. However, "
-"functions change that. When you define a function, Sonic Pi *remembers* it. "
-"Let's try it. Delete all the code in your buffer and replace it with:"
-msgstr ""
-"Hittills har Sonic Pi börjat från ett helt tomt blad varje gång du tryckt på"
-" Kör. Programmet känner bara till det som finns i bufferten. Du kan inte "
-"hänvisa till kod i en annan buffert eller tråd. Funktioner ändrar dock på "
-"detta. När du definierar en funktion *minns* Sonic Pi den. Vi provar. Ta "
-"bort all kod i bufferten och ersätt den med:"
-
-#: 05.5-Functions.md:66
-#, no-wrap
-msgid "foo"
-msgstr "foo"
-
-#: 05.5-Functions.md:70
-msgid ""
-"Press the Run button - and hear your function play. Where did the code go? "
-"How did Sonic Pi know what to play? Sonic Pi just remembered your function -"
-" so even after you deleted it from the buffer, it remembered what you had "
-"typed. This behaviour only works with functions created using `define` (and "
-"`defonce`)."
-msgstr ""
-"Tryck på Kör och lyssna på funktionen. Vart tog koden vägen? Hur visste "
-"Sonic Pi vad som skulle spelas? Sonic Pi mindes helt enkelt funktionen. Även"
-" när du tog bort den ur bufferten mindes programmet vad du hade skrivit. Det"
-" här fungerar bara med funktioner som skapats med `define` och `defonce`."
-
-#: 05.5-Functions.md:76
-msgid "Parameterised functions"
-msgstr "Funktioner med parametrar"
-
-#: 05.5-Functions.md:78
-msgid ""
-"You might be interested in knowing that just like you can pass min and max "
-"values to `rrand`, you can teach your functions to accept arguments. Let's "
-"take a look:"
-msgstr ""
-"Du kanske vill veta att du kan lära dina funktioner att ta emot argument, "
-"precis som du kan skicka lägsta och högsta värden till `rrand`. Vi tar en "
-"titt:"
-
-#: 05.5-Functions.md:82
-#, no-wrap
-msgid ""
-"define :my_player do |n|\n"
-"  play n\n"
-"end\n"
-"my_player 80\n"
+"chord_player :e3, 2\n"
 "sleep 0.5\n"
-"my_player 90"
-msgstr ""
-"define :my_player do |n|\n"
-"  play n\n"
-"end\n"
-"my_player 80\n"
+"chord_player :a3, 3\n"
+"chord_player :g3, 4\n"
 "sleep 0.5\n"
-"my_player 90"
+"chord_player :e3, 3"
 
-#: 05.5-Functions.md:92
+#: 05.5-Functions.md:127
 msgid ""
-"This isn't very exciting, but it illustrates the point. We've created our "
-"own version of `play` called `my_player` which is parameterised."
+"Here I used `repeats` as if it was a number in the line `repeats.times do`. "
+"I also used `root` as if it was a note name in my call to `play`."
 msgstr ""
-"Det här är kanske inte så spännande, men det visar principen. Vi har skapat "
-"en egen version av `play` som heter `my_player` och tar en parameter."
+"Här använde jag `repeats` som ett tal på raden `repeats.times do`. Jag "
+"använde också `root` som ett tonnamn i anropet till `play`."
+
+#: 05.5-Functions.md:130
+msgid ""
+"See how we're able to write something very expressive and easy to read by "
+"moving a lot of our logic into a function!"
+msgstr ""
+"Ser du hur uttrycksfull och lättläst koden blir när vi flyttar en stor del "
+"av logiken till en funktion?"
+
+#: 05.6-Variables.md:1
+msgid "5.6 Variables"
+msgstr "5.6 Variabler"
+
+#: 05.6-Variables.md:3
+msgid "Variables"
+msgstr "Variabler"
+
+#: 05.6-Variables.md:5
+msgid ""
+"A useful thing to do in your code is to create names for things. Sonic Pi "
+"makes this very easy: you write the name you wish to use, an equal sign "
+"(`=`), then the thing you want to remember:"
+msgstr ""
+"Det är användbart att ge saker namn i koden. Sonic Pi gör det enkelt. Skriv "
+"namnet du vill använda, ett likhetstecken (`=`) och sedan det du vill komma "
+"ihåg:"
+
+#: 05.6-Variables.md:9
+#, no-wrap
+msgid "sample_name = :loop_amen"
+msgstr "sample_name = :loop_amen"
+
+#: 05.6-Variables.md:13
+msgid ""
+"Here, we've 'remembered' the symbol `:loop_amen` in the variable "
+"`sample_name`. We can now use `sample_name` everywhere we might have used "
+"`:loop_amen`. For example:"
+msgstr ""
+"Här har vi sparat symbolen `:loop_amen` i variabeln `sample_name`. Nu kan vi"
+" använda `sample_name` överallt där vi annars skulle ha använt `:loop_amen`."
+" Till exempel:"
+
+#: 05.6-Variables.md:17
+#, no-wrap
+msgid ""
+"sample_name = :loop_amen\n"
+"sample sample_name"
+msgstr ""
+"sample_name = :loop_amen\n"
+"sample sample_name"
+
+#: 05.6-Variables.md:22
+msgid ""
+"There are three main reasons for using variables in Sonic Pi: communicating "
+"meaning, managing repetition and capturing the results of things."
+msgstr ""
+"Det finns tre huvudsakliga skäl att använda variabler i Sonic Pi. De hjälper"
+" oss att förmedla vad koden betyder, hantera upprepningar och spara "
+"resultat."
+
+#: 05.6-Variables.md:26
+msgid "Communicating Meaning"
+msgstr "Förmedla betydelse"
+
+#: 05.6-Variables.md:28
+msgid ""
+"When you write code it's easy to just think you're telling the computer how "
+"to do stuff - as long as the computer understands it's OK. However, it's "
+"important to remember that it's not just the computer that reads the code. "
+"Other people may read it too and try to understand what's going on. Also, "
+"you're likely to read your own code in the future and try to understand "
+"what's going on. Although it might seem obvious to you now - it might not be"
+" so obvious to others or even your future self!"
+msgstr ""
+"När du skriver kod är det lätt att tänka att du bara talar om för datorn vad"
+" den ska göra och att allt är bra så länge den förstår. Men kom ihåg att "
+"även andra kan läsa koden och försöka förstå vad som händer. Du kommer "
+"troligen också att läsa din egen kod i framtiden och försöka förstå den. Det"
+" som verkar självklart nu kanske är svårt att förstå för andra eller för dig"
+" själv längre fram!"
+
+#: 05.6-Variables.md:36
+msgid ""
+"One way to help others understand what your code is doing is to write "
+"comments (as we saw in a previous section). Another is to use meaningful "
+"variable names. Look at this code:"
+msgstr ""
+"Ett sätt att hjälpa andra förstå koden är att skriva kommentarer, som vi såg"
+" i ett tidigare avsnitt. Ett annat är att använda beskrivande variabelnamn. "
+"Titta på den här koden:"
+
+#: 05.6-Variables.md:40
+#, no-wrap
+msgid "sleep 1.7533"
+msgstr "sleep 1.7533"
+
+#: 05.6-Variables.md:44
+msgid ""
+"Why does it use the number `1.7533`? Where did this number come from? What "
+"does it mean? However, look at this code:"
+msgstr ""
+"Varför används talet `1.7533`? Varifrån kommer det? Vad betyder det? Titta "
+"nu på den här koden:"
+
+#: 05.6-Variables.md:47
+#, no-wrap
+msgid ""
+"loop_amen_duration = 1.7533\n"
+"sleep loop_amen_duration"
+msgstr ""
+"loop_amen_duration = 1.7533\n"
+"sleep loop_amen_duration"
+
+#: 05.6-Variables.md:52
+msgid ""
+"Now, it's much clearer what `1.7533` means: it's the duration of the sample "
+"`:loop_amen`! Of course, you might say why not simply write:"
+msgstr ""
+"Nu är det mycket tydligare vad `1.7533` betyder. Det är längden på "
+"samplingen `:loop_amen`! Du kanske förstås undrar varför vi inte bara "
+"skriver:"
+
+#: 05.6-Variables.md:55
+#, no-wrap
+msgid "sleep sample_duration(:loop_amen)"
+msgstr "sleep sample_duration(:loop_amen)"
+
+#: 05.6-Variables.md:59
+msgid ""
+"Which, of course, is a very nice way of communicating the intent of the "
+"code."
+msgstr ""
+"Det är förstås ett mycket bra sätt att visa vad koden är tänkt att göra."
+
+#: 05.6-Variables.md:62
+msgid "Managing Repetition"
+msgstr "Hantera upprepningar"
+
+#: 05.6-Variables.md:64
+msgid ""
+"Often you see a lot of repetition in your code and when you want to change "
+"things, you have to change it in a lot of places. Take a look at this code:"
+msgstr ""
+"Ofta ser du många upprepningar i koden. När du vill ändra något måste du då "
+"ändra på många ställen. Titta på den här koden:"
+
+#: 05.6-Variables.md:68
+#, no-wrap
+msgid ""
+"sample :loop_amen\n"
+"sleep sample_duration(:loop_amen)\n"
+"sample :loop_amen, rate: 0.5\n"
+"sleep sample_duration(:loop_amen, rate: 0.5)\n"
+"sample :loop_amen\n"
+"sleep sample_duration(:loop_amen)"
+msgstr ""
+"sample :loop_amen\n"
+"sleep sample_duration(:loop_amen)\n"
+"sample :loop_amen, rate: 0.5\n"
+"sleep sample_duration(:loop_amen, rate: 0.5)\n"
+"sample :loop_amen\n"
+"sleep sample_duration(:loop_amen)"
+
+#: 05.6-Variables.md:77
+msgid ""
+"We're doing a lot of things with `:loop_amen`! What if we wanted to hear "
+"what it sounded like with another loop sample such as `:loop_garzul`? We'd "
+"have to find and replace all `:loop_amen`s with `:loop_garzul`. That might "
+"be fine if you have lots of time - but what if you're performing on stage? "
+"Sometimes you don't have the luxury of time - especially if you want to keep"
+" people dancing."
+msgstr ""
+"Vi gör mycket med `:loop_amen`! Tänk om vi vill höra hur det låter med en "
+"annan loopsampling, till exempel `:loop_garzul`? Då måste vi hitta och "
+"ersätta alla `:loop_amen` med `:loop_garzul`. Det går bra om du har gott om "
+"tid, men tänk om du uppträder på scen? Ibland har du inte tid att vänta, "
+"särskilt om du vill hålla folk dansande."
+
+#: 05.6-Variables.md:84
+msgid "What if you'd written your code like this:"
+msgstr "Tänk om du hade skrivit koden så här:"
+
+#: 05.6-Variables.md:86
+#, no-wrap
+msgid ""
+"sample_name = :loop_amen\n"
+"sample sample_name\n"
+"sleep sample_duration(sample_name)\n"
+"sample sample_name, rate: 0.5\n"
+"sleep sample_duration(sample_name, rate: 0.5)\n"
+"sample sample_name\n"
+"sleep sample_duration(sample_name)"
+msgstr ""
+"sample_name = :loop_amen\n"
+"sample sample_name\n"
+"sleep sample_duration(sample_name)\n"
+"sample sample_name, rate: 0.5\n"
+"sleep sample_duration(sample_name, rate: 0.5)\n"
+"sample sample_name\n"
+"sleep sample_duration(sample_name)"
+
+#: 05.6-Variables.md:96
+msgid ""
+"Now, that does exactly the same as above (try it). It also gives us the "
+"ability to just change one line `sample_name = :loop_amen` to `sample_name ="
+" :loop_garzul` and we change it in many places through the magic of "
+"variables."
+msgstr ""
+"Det gör precis samma sak som tidigare. Prova själv. Nu kan vi också ändra en"
+" enda rad, från `sample_name = :loop_amen` till `sample_name = "
+":loop_garzul`, och med variabelns hjälp ändras det på många ställen."
+
+#: 05.6-Variables.md:101
+msgid "Capturing Results"
+msgstr "Spara resultat"
+
+#: 05.6-Variables.md:103
+msgid ""
+"Finally, a good motivation for using variables is to capture the results of "
+"things. For example, you may wish to do things with the duration of a "
+"sample:"
+msgstr ""
+"Ett bra skäl att använda variabler är att spara resultat. Du kanske vill "
+"göra något med längden på en sampling:"
+
+#: 05.6-Variables.md:107
+#, no-wrap
+msgid "sd = sample_duration(:loop_amen)"
+msgstr "sd = sample_duration(:loop_amen)"
+
+#: 05.6-Variables.md:111
+msgid ""
+"We can now use `sd` anywhere we need the duration of the `:loop_amen` "
+"sample."
+msgstr ""
+"Nu kan vi använda `sd` överallt där vi behöver längden på samplingen "
+"`:loop_amen`."

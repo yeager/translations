@@ -1945,3 +1945,159 @@
 +++ 7054752 (sv)
 @@ -0,0 +1 @@
 +Det här är kanske inte så spännande, men det visar principen. Vi har skapat en egen version av `play` som heter `my_player` och tar en parameter.
+--- 7054753
++++ 7054753 (sv)
+@@ -0,0 +1 @@
++Parametrarna ska stå efter `do` i blocket `define` do/end, mellan lodräta streck `|` och åtskilda med kommatecken `,`. Du kan välja vilka ord du vill som parameternamn.
+--- 7054754
++++ 7054754 (sv)
+@@ -0,0 +1 @@
++Det magiska händer inuti blocket `define` do/end. Du kan använda parameternamnen som om de vore faktiska värden. I det här exemplet spelar jag tonen `n`. Tänk på parametrarna som ett slags löfte om att de ersätts med faktiska värden när koden körs. Det gör du genom att skicka ett värde till funktionen när du anropar den. Med `my_player 80` spelar jag tonen 80. Inuti funktionsdefinitionen ersätts nu `n` med 80, så att `play n` blir `play 80`. När jag anropar den igen med `my_player 90` ersätts `n` med 90 och `play n` blir `play 90`.
+--- 7054755
++++ 7054755 (sv)
+@@ -0,0 +1 @@
++Vi tittar på ett intressantare exempel:
+--- 7054756
++++ 7054756 (sv)
+@@ -0,0 +1,12 @@
++define :chord_player do |root, repeats| 
++  repeats.times do
++    play chord(root, :minor), release: 0.3
++    sleep 0.5
++  end
++end
++chord_player :e3, 2
++sleep 0.5
++chord_player :a3, 3
++chord_player :g3, 4
++sleep 0.5
++chord_player :e3, 3
+--- 7054757
++++ 7054757 (sv)
+@@ -0,0 +1 @@
++Här använde jag `repeats` som ett tal på raden `repeats.times do`. Jag använde också `root` som ett tonnamn i anropet till `play`.
+--- 7054758
++++ 7054758 (sv)
+@@ -0,0 +1 @@
++Ser du hur uttrycksfull och lättläst koden blir när vi flyttar en stor del av logiken till en funktion?
+--- 7054759
++++ 7054759 (sv)
+@@ -0,0 +1 @@
++5.6 Variabler
+--- 7054760
++++ 7054760 (sv)
+@@ -0,0 +1 @@
++Variabler
+--- 7054761
++++ 7054761 (sv)
+@@ -0,0 +1 @@
++Det är användbart att ge saker namn i koden. Sonic Pi gör det enkelt. Skriv namnet du vill använda, ett likhetstecken (`=`) och sedan det du vill komma ihåg:
+--- 7054762
++++ 7054762 (sv)
+@@ -0,0 +1 @@
++sample_name = :loop_amen
+--- 7054763
++++ 7054763 (sv)
+@@ -0,0 +1 @@
++Här har vi sparat symbolen `:loop_amen` i variabeln `sample_name`. Nu kan vi använda `sample_name` överallt där vi annars skulle ha använt `:loop_amen`. Till exempel:
+--- 7054764
++++ 7054764 (sv)
+@@ -0,0 +1,2 @@
++sample_name = :loop_amen
++sample sample_name
+--- 7054765
++++ 7054765 (sv)
+@@ -0,0 +1 @@
++Det finns tre huvudsakliga skäl att använda variabler i Sonic Pi. De hjälper oss att förmedla vad koden betyder, hantera upprepningar och spara resultat.
+--- 7054766
++++ 7054766 (sv)
+@@ -0,0 +1 @@
++Förmedla betydelse
+--- 7054767
++++ 7054767 (sv)
+@@ -0,0 +1 @@
++När du skriver kod är det lätt att tänka att du bara talar om för datorn vad den ska göra och att allt är bra så länge den förstår. Men kom ihåg att även andra kan läsa koden och försöka förstå vad som händer. Du kommer troligen också att läsa din egen kod i framtiden och försöka förstå den. Det som verkar självklart nu kanske är svårt att förstå för andra eller för dig själv längre fram!
+--- 7054768
++++ 7054768 (sv)
+@@ -0,0 +1 @@
++Ett sätt att hjälpa andra förstå koden är att skriva kommentarer, som vi såg i ett tidigare avsnitt. Ett annat är att använda beskrivande variabelnamn. Titta på den här koden:
+--- 7054769
++++ 7054769 (sv)
+@@ -0,0 +1 @@
++sleep 1.7533
+--- 7054770
++++ 7054770 (sv)
+@@ -0,0 +1 @@
++Varför används talet `1.7533`? Varifrån kommer det? Vad betyder det? Titta nu på den här koden:
+--- 7054771
++++ 7054771 (sv)
+@@ -0,0 +1,2 @@
++loop_amen_duration = 1.7533
++sleep loop_amen_duration
+--- 7054772
++++ 7054772 (sv)
+@@ -0,0 +1 @@
++Nu är det mycket tydligare vad `1.7533` betyder. Det är längden på samplingen `:loop_amen`! Du kanske förstås undrar varför vi inte bara skriver:
+--- 7054773
++++ 7054773 (sv)
+@@ -0,0 +1 @@
++sleep sample_duration(:loop_amen)
+--- 7054774
++++ 7054774 (sv)
+@@ -0,0 +1 @@
++Det är förstås ett mycket bra sätt att visa vad koden är tänkt att göra.
+--- 7054775
++++ 7054775 (sv)
+@@ -0,0 +1 @@
++Hantera upprepningar
+--- 7054776
++++ 7054776 (sv)
+@@ -0,0 +1 @@
++Ofta ser du många upprepningar i koden. När du vill ändra något måste du då ändra på många ställen. Titta på den här koden:
+--- 7054777
++++ 7054777 (sv)
+@@ -0,0 +1,6 @@
++sample :loop_amen
++sleep sample_duration(:loop_amen)
++sample :loop_amen, rate: 0.5
++sleep sample_duration(:loop_amen, rate: 0.5)
++sample :loop_amen
++sleep sample_duration(:loop_amen)
+--- 7054778
++++ 7054778 (sv)
+@@ -0,0 +1 @@
++Vi gör mycket med `:loop_amen`! Tänk om vi vill höra hur det låter med en annan loopsampling, till exempel `:loop_garzul`? Då måste vi hitta och ersätta alla `:loop_amen` med `:loop_garzul`. Det går bra om du har gott om tid, men tänk om du uppträder på scen? Ibland har du inte tid att vänta, särskilt om du vill hålla folk dansande.
+--- 7054779
++++ 7054779 (sv)
+@@ -0,0 +1 @@
++Tänk om du hade skrivit koden så här:
+--- 7054780
++++ 7054780 (sv)
+@@ -0,0 +1,7 @@
++sample_name = :loop_amen
++sample sample_name
++sleep sample_duration(sample_name)
++sample sample_name, rate: 0.5
++sleep sample_duration(sample_name, rate: 0.5)
++sample sample_name
++sleep sample_duration(sample_name)
+--- 7054781
++++ 7054781 (sv)
+@@ -0,0 +1 @@
++Det gör precis samma sak som tidigare. Prova själv. Nu kan vi också ändra en enda rad, från `sample_name = :loop_amen` till `sample_name = :loop_garzul`, och med variabelns hjälp ändras det på många ställen.
+--- 7054782
++++ 7054782 (sv)
+@@ -0,0 +1 @@
++Spara resultat
+--- 7054783
++++ 7054783 (sv)
+@@ -0,0 +1 @@
++Ett bra skäl att använda variabler är att spara resultat. Du kanske vill göra något med längden på en sampling:
+--- 7054784
++++ 7054784 (sv)
+@@ -0,0 +1 @@
++sd = sample_duration(:loop_amen)
+--- 7054785
++++ 7054785 (sv)
+@@ -0,0 +1 @@
++Nu kan vi använda `sd` överallt där vi behöver längden på samplingen `:loop_amen`.

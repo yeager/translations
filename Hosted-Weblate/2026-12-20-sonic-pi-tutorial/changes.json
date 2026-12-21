@@ -5484,5 +5484,434 @@
     "new": [
       "Det här är kanske inte så spännande, men det visar principen. Vi har skapat en egen version av `play` som heter `my_player` och tar en parameter."
     ]
+  },
+  {
+    "id": 7054753,
+    "context": "7054753",
+    "source": [
+      "The parameters need to go after the `do` of the `define` do/end block, surrounded by vertical goalposts `|` and separated by commas `,`. You may use any words you want for the parameter names."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Parametrarna ska stå efter `do` i blocket `define` do/end, mellan lodräta streck `|` och åtskilda med kommatecken `,`. Du kan välja vilka ord du vill som parameternamn."
+    ]
+  },
+  {
+    "id": 7054754,
+    "context": "7054754",
+    "source": [
+      "The magic happens inside the `define` do/end block. You may use the parameter names as if they were real values. In this example I'm playing note `n`. You can consider the parameters as a kind of promise that when the code runs, they will be replaced with actual values. You do this by passing a parameter to the function when you call it. I do this with `my_player 80` to play note 80. Inside the function definition, `n` is now replaced with 80, so `play n` turns into `play 80`. When I call it again with `my_player 90`, `n` is now replaced with 90, so `play n` turns into `play 90`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det magiska händer inuti blocket `define` do/end. Du kan använda parameternamnen som om de vore faktiska värden. I det här exemplet spelar jag tonen `n`. Tänk på parametrarna som ett slags löfte om att de ersätts med faktiska värden när koden körs. Det gör du genom att skicka ett värde till funktionen när du anropar den. Med `my_player 80` spelar jag tonen 80. Inuti funktionsdefinitionen ersätts nu `n` med 80, så att `play n` blir `play 80`. När jag anropar den igen med `my_player 90` ersätts `n` med 90 och `play n` blir `play 90`."
+    ]
+  },
+  {
+    "id": 7054755,
+    "context": "7054755",
+    "source": [
+      "Let's see a more interesting example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar på ett intressantare exempel:"
+    ]
+  },
+  {
+    "id": 7054756,
+    "context": "7054756",
+    "source": [
+      "define :chord_player do |root, repeats| \n  repeats.times do\n    play chord(root, :minor), release: 0.3\n    sleep 0.5\n  end\nend\nchord_player :e3, 2\nsleep 0.5\nchord_player :a3, 3\nchord_player :g3, 4\nsleep 0.5\nchord_player :e3, 3"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :chord_player do |root, repeats| \n  repeats.times do\n    play chord(root, :minor), release: 0.3\n    sleep 0.5\n  end\nend\nchord_player :e3, 2\nsleep 0.5\nchord_player :a3, 3\nchord_player :g3, 4\nsleep 0.5\nchord_player :e3, 3"
+    ]
+  },
+  {
+    "id": 7054757,
+    "context": "7054757",
+    "source": [
+      "Here I used `repeats` as if it was a number in the line `repeats.times do`. I also used `root` as if it was a note name in my call to `play`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här använde jag `repeats` som ett tal på raden `repeats.times do`. Jag använde också `root` som ett tonnamn i anropet till `play`."
+    ]
+  },
+  {
+    "id": 7054758,
+    "context": "7054758",
+    "source": [
+      "See how we're able to write something very expressive and easy to read by moving a lot of our logic into a function!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ser du hur uttrycksfull och lättläst koden blir när vi flyttar en stor del av logiken till en funktion?"
+    ]
+  },
+  {
+    "id": 7054759,
+    "context": "7054759",
+    "source": [
+      "5.6 Variables"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5.6 Variabler"
+    ]
+  },
+  {
+    "id": 7054760,
+    "context": "7054760",
+    "source": [
+      "Variables"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Variabler"
+    ]
+  },
+  {
+    "id": 7054761,
+    "context": "7054761",
+    "source": [
+      "A useful thing to do in your code is to create names for things. Sonic Pi makes this very easy: you write the name you wish to use, an equal sign (`=`), then the thing you want to remember:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är användbart att ge saker namn i koden. Sonic Pi gör det enkelt. Skriv namnet du vill använda, ett likhetstecken (`=`) och sedan det du vill komma ihåg:"
+    ]
+  },
+  {
+    "id": 7054762,
+    "context": "7054762",
+    "source": [
+      "sample_name = :loop_amen"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample_name = :loop_amen"
+    ]
+  },
+  {
+    "id": 7054763,
+    "context": "7054763",
+    "source": [
+      "Here, we've 'remembered' the symbol `:loop_amen` in the variable `sample_name`. We can now use `sample_name` everywhere we might have used `:loop_amen`. For example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här har vi sparat symbolen `:loop_amen` i variabeln `sample_name`. Nu kan vi använda `sample_name` överallt där vi annars skulle ha använt `:loop_amen`. Till exempel:"
+    ]
+  },
+  {
+    "id": 7054764,
+    "context": "7054764",
+    "source": [
+      "sample_name = :loop_amen\nsample sample_name"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample_name = :loop_amen\nsample sample_name"
+    ]
+  },
+  {
+    "id": 7054765,
+    "context": "7054765",
+    "source": [
+      "There are three main reasons for using variables in Sonic Pi: communicating meaning, managing repetition and capturing the results of things."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns tre huvudsakliga skäl att använda variabler i Sonic Pi. De hjälper oss att förmedla vad koden betyder, hantera upprepningar och spara resultat."
+    ]
+  },
+  {
+    "id": 7054766,
+    "context": "7054766",
+    "source": [
+      "Communicating Meaning"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Förmedla betydelse"
+    ]
+  },
+  {
+    "id": 7054767,
+    "context": "7054767",
+    "source": [
+      "When you write code it's easy to just think you're telling the computer how to do stuff - as long as the computer understands it's OK. However, it's important to remember that it's not just the computer that reads the code. Other people may read it too and try to understand what's going on. Also, you're likely to read your own code in the future and try to understand what's going on. Although it might seem obvious to you now - it might not be so obvious to others or even your future self!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du skriver kod är det lätt att tänka att du bara talar om för datorn vad den ska göra och att allt är bra så länge den förstår. Men kom ihåg att även andra kan läsa koden och försöka förstå vad som händer. Du kommer troligen också att läsa din egen kod i framtiden och försöka förstå den. Det som verkar självklart nu kanske är svårt att förstå för andra eller för dig själv längre fram!"
+    ]
+  },
+  {
+    "id": 7054768,
+    "context": "7054768",
+    "source": [
+      "One way to help others understand what your code is doing is to write comments (as we saw in a previous section). Another is to use meaningful variable names. Look at this code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett sätt att hjälpa andra förstå koden är att skriva kommentarer, som vi såg i ett tidigare avsnitt. Ett annat är att använda beskrivande variabelnamn. Titta på den här koden:"
+    ]
+  },
+  {
+    "id": 7054769,
+    "context": "7054769",
+    "source": [
+      "sleep 1.7533"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sleep 1.7533"
+    ]
+  },
+  {
+    "id": 7054770,
+    "context": "7054770",
+    "source": [
+      "Why does it use the number `1.7533`? Where did this number come from? What does it mean? However, look at this code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varför används talet `1.7533`? Varifrån kommer det? Vad betyder det? Titta nu på den här koden:"
+    ]
+  },
+  {
+    "id": 7054771,
+    "context": "7054771",
+    "source": [
+      "loop_amen_duration = 1.7533\nsleep loop_amen_duration"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop_amen_duration = 1.7533\nsleep loop_amen_duration"
+    ]
+  },
+  {
+    "id": 7054772,
+    "context": "7054772",
+    "source": [
+      "Now, it's much clearer what `1.7533` means: it's the duration of the sample `:loop_amen`! Of course, you might say why not simply write:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu är det mycket tydligare vad `1.7533` betyder. Det är längden på samplingen `:loop_amen`! Du kanske förstås undrar varför vi inte bara skriver:"
+    ]
+  },
+  {
+    "id": 7054773,
+    "context": "7054773",
+    "source": [
+      "sleep sample_duration(:loop_amen)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sleep sample_duration(:loop_amen)"
+    ]
+  },
+  {
+    "id": 7054774,
+    "context": "7054774",
+    "source": [
+      "Which, of course, is a very nice way of communicating the intent of the code."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är förstås ett mycket bra sätt att visa vad koden är tänkt att göra."
+    ]
+  },
+  {
+    "id": 7054775,
+    "context": "7054775",
+    "source": [
+      "Managing Repetition"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hantera upprepningar"
+    ]
+  },
+  {
+    "id": 7054776,
+    "context": "7054776",
+    "source": [
+      "Often you see a lot of repetition in your code and when you want to change things, you have to change it in a lot of places. Take a look at this code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ofta ser du många upprepningar i koden. När du vill ändra något måste du då ändra på många ställen. Titta på den här koden:"
+    ]
+  },
+  {
+    "id": 7054777,
+    "context": "7054777",
+    "source": [
+      "sample :loop_amen\nsleep sample_duration(:loop_amen)\nsample :loop_amen, rate: 0.5\nsleep sample_duration(:loop_amen, rate: 0.5)\nsample :loop_amen\nsleep sample_duration(:loop_amen)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :loop_amen\nsleep sample_duration(:loop_amen)\nsample :loop_amen, rate: 0.5\nsleep sample_duration(:loop_amen, rate: 0.5)\nsample :loop_amen\nsleep sample_duration(:loop_amen)"
+    ]
+  },
+  {
+    "id": 7054778,
+    "context": "7054778",
+    "source": [
+      "We're doing a lot of things with `:loop_amen`! What if we wanted to hear what it sounded like with another loop sample such as `:loop_garzul`? We'd have to find and replace all `:loop_amen`s with `:loop_garzul`. That might be fine if you have lots of time - but what if you're performing on stage? Sometimes you don't have the luxury of time - especially if you want to keep people dancing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi gör mycket med `:loop_amen`! Tänk om vi vill höra hur det låter med en annan loopsampling, till exempel `:loop_garzul`? Då måste vi hitta och ersätta alla `:loop_amen` med `:loop_garzul`. Det går bra om du har gott om tid, men tänk om du uppträder på scen? Ibland har du inte tid att vänta, särskilt om du vill hålla folk dansande."
+    ]
+  },
+  {
+    "id": 7054779,
+    "context": "7054779",
+    "source": [
+      "What if you'd written your code like this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk om du hade skrivit koden så här:"
+    ]
+  },
+  {
+    "id": 7054780,
+    "context": "7054780",
+    "source": [
+      "sample_name = :loop_amen\nsample sample_name\nsleep sample_duration(sample_name)\nsample sample_name, rate: 0.5\nsleep sample_duration(sample_name, rate: 0.5)\nsample sample_name\nsleep sample_duration(sample_name)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample_name = :loop_amen\nsample sample_name\nsleep sample_duration(sample_name)\nsample sample_name, rate: 0.5\nsleep sample_duration(sample_name, rate: 0.5)\nsample sample_name\nsleep sample_duration(sample_name)"
+    ]
+  },
+  {
+    "id": 7054781,
+    "context": "7054781",
+    "source": [
+      "Now, that does exactly the same as above (try it). It also gives us the ability to just change one line `sample_name = :loop_amen` to `sample_name = :loop_garzul` and we change it in many places through the magic of variables."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det gör precis samma sak som tidigare. Prova själv. Nu kan vi också ändra en enda rad, från `sample_name = :loop_amen` till `sample_name = :loop_garzul`, och med variabelns hjälp ändras det på många ställen."
+    ]
+  },
+  {
+    "id": 7054782,
+    "context": "7054782",
+    "source": [
+      "Capturing Results"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Spara resultat"
+    ]
+  },
+  {
+    "id": 7054783,
+    "context": "7054783",
+    "source": [
+      "Finally, a good motivation for using variables is to capture the results of things. For example, you may wish to do things with the duration of a sample:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett bra skäl att använda variabler är att spara resultat. Du kanske vill göra något med längden på en sampling:"
+    ]
+  },
+  {
+    "id": 7054784,
+    "context": "7054784",
+    "source": [
+      "sd = sample_duration(:loop_amen)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sd = sample_duration(:loop_amen)"
+    ]
+  },
+  {
+    "id": 7054785,
+    "context": "7054785",
+    "source": [
+      "We can now use `sd` anywhere we need the duration of the `:loop_amen` sample."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu kan vi använda `sd` överallt där vi behöver längden på samplingen `:loop_amen`."
+    ]
   }
 ]
