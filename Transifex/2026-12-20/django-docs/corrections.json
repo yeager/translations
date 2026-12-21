@@ -125238,5 +125238,291 @@
       "other": "Övergången till ``zoneinfo`` bör vara i stort sett transparent. Val av aktuell tidszon, konvertering av datatidsinstanser till aktuell tidszon i formulär och mallar, samt operationer på medvetna datatider i UTC påverkas inte."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a66aaab0cbd37f1ae9c309e3f15a3110:l:sv",
+    "source": {
+      "other": "However, if you are working with non-UTC time zones, and using the ``pytz`` ``normalize()`` and ``localize()`` APIs, possibly with the :setting:`TIME_ZONE <DATABASE-TIME_ZONE>` setting, you will need to audit your code, since ``pytz`` and ``zoneinfo`` are not entirely equivalent."
+    },
+    "target": {
+      "other": "Om du arbetar med tidszoner som inte är UTC och använder ``pytz``-API:erna ``normalize()`` och ``localize()``, eventuellt tillsammans med inställningen :setting:`TIME_ZONE <DATABASE-TIME_ZONE>`, behöver du granska koden. ``pytz`` och ``zoneinfo`` fungerar inte helt likadant."
+    },
+    "previous_target": {
+      "other": "Men om du arbetar med tidszoner som inte är UTC och använder API:erna ``pytz`` ``normalize()`` och ``localize()``, eventuellt med inställningen :setting:`TIME_ZONE <DATABASE-TIME_ZONE>`, måste du granska din kod eftersom ``pytz`` och ``zoneinfo`` inte är helt likvärdiga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7400ccf89bffd1e6fddc96c60fdbf2f4:l:sv",
+    "source": {
+      "other": "To give time for such an audit, the transitional ``USE_DEPRECATED_PYTZ`` setting allows continued use of ``pytz`` during the 4.x release cycle. This setting will be removed in Django 5.0."
+    },
+    "target": {
+      "other": "Övergångsinställningen ``USE_DEPRECATED_PYTZ`` gör det möjligt att fortsätta använda ``pytz`` under 4.x-versionsserien, så att det finns tid för granskningen. Inställningen tas bort i Django 5.0."
+    },
+    "previous_target": {
+      "other": "För att ge tid för en sådan granskning tillåter övergångsinställningen ``USE_DEPRECATED_PYTZ`` fortsatt användning av ``pytz`` under 4.x releasecykeln. Denna inställning kommer att tas bort i Django 5.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:019e6182d3bab7ee57f535a3a1d015af:l:sv",
+    "source": {
+      "other": "In addition, a `pytz_deprecation_shim`_ package, created by the ``zoneinfo`` author, can be used to assist with the migration from ``pytz``. This package provides shims to help you safely remove ``pytz``, and has a detailed `migration guide`_ showing how to move to the new ``zoneinfo`` APIs."
+    },
+    "target": {
+      "other": "Paketet `pytz_deprecation_shim`_, som skapats av upphovspersonen till ``zoneinfo``, kan också underlätta övergången från ``pytz``. Paketet innehåller hjälpfunktioner för att ta bort ``pytz`` på ett säkert sätt och en detaljerad `migreringsguide`_ om hur du går över till de nya ``zoneinfo``-API:erna."
+    },
+    "previous_target": {
+      "other": "Dessutom kan ett `pytz_deprecation_shim`_-paket, skapat av ``zoneinfo``-författaren, användas för att hjälpa till med migreringen från ``pytz``. Detta paket innehåller shims som hjälper dig att ta bort ``pytz`` på ett säkert sätt och har en detaljerad `migreringsguide`` som visar hur man flyttar till de nya ``zoneinfo`` API:erna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6e566df95e687587daf23a34a9f2d40a:l:sv",
+    "source": {
+      "other": "Using `pytz_deprecation_shim`_ and the ``USE_DEPRECATED_PYTZ`` transitional setting is recommended if you need a gradual update path."
+    },
+    "target": {
+      "other": "Om du behöver gå över stegvis rekommenderas `pytz_deprecation_shim`_ och övergångsinställningen ``USE_DEPRECATED_PYTZ``."
+    },
+    "previous_target": {
+      "other": "Att använda `pytz_deprecation_shim`_ och övergångsinställningen ``USE_DEPRECATED_PYTZ`` rekommenderas om du behöver en gradvis uppdateringsväg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41867bea90226b1370fd81540c4782f4:l:sv",
+    "source": {
+      "other": "Functional unique constraints"
+    },
+    "target": {
+      "other": "Funktionsbaserade unikhetsvillkor"
+    },
+    "previous_target": {
+      "other": "Funktionella unika begränsningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff1657defd2e8dfd149bcf3163544999:l:sv",
+    "source": {
+      "other": "The new :attr:`*expressions <django.db.models.UniqueConstraint.expressions>` positional argument of :class:`UniqueConstraint() <django.db.models.UniqueConstraint>` enables creating functional unique constraints on expressions and database functions. For example::"
+    },
+    "target": {
+      "other": "Det nya positionsargumentet :attr:`*expressions <django.db.models.UniqueConstraint.expressions>` för :class:`UniqueConstraint() <django.db.models.UniqueConstraint>` gör det möjligt att skapa funktionsbaserade unikhetsvillkor på uttryck och databasfunktioner. Exempel::"
+    },
+    "previous_target": {
+      "other": "Det nya :attr:`*expressions <django.db.models.UniqueConstraint.expressions>` positionella argumentet för :class:`UniqueConstraint() <django.db.models.UniqueConstraint>` gör det möjligt att skapa funktionella unika begränsningar för uttryck och databasfunktioner. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:72b64d205d60b15579d6f813df85ad72:l:sv",
+    "source": {
+      "other": "Functional unique constraints are added to models using the :attr:`Meta.constraints <django.db.models.Options.constraints>` option."
+    },
+    "target": {
+      "other": "Funktionsbaserade unikhetsvillkor läggs till i modeller med alternativet :attr:`Meta.constraints <django.db.models.Options.constraints>`."
+    },
+    "previous_target": {
+      "other": "Funktionella unika begränsningar läggs till i modeller med hjälp av alternativet :attr:`Meta.constraints <django.db.models.Options.constraints>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9b7009d2cf5e443c554158b9394bcb19:l:sv",
+    "source": {
+      "other": "Redis cache backend"
+    },
+    "target": {
+      "other": "Redis-cachebakände"
+    },
+    "previous_target": {
+      "other": "Redis cache backend"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ffa17444b9ee8d2f24fb653e0c6b07a6:l:sv",
+    "source": {
+      "other": "The new ``django.core.cache.backends.redis.RedisCache`` cache backend provides built-in support for caching with Redis. :pypi:`redis-py <redis>` 3.0.0 or higher is required. For more details, see the :ref:`documentation on caching with Redis in Django <redis>`."
+    },
+    "target": {
+      "other": "Den nya cachebakänden ``django.core.cache.backends.redis.RedisCache`` ger inbyggt stöd för cachelagring med Redis. ``redis-py`` 3.0.0 eller senare krävs. Mer information finns i :ref:`Djangos dokumentation om cachelagring med Redis <redis>`."
+    },
+    "previous_target": {
+      "other": "Den nya ``django.core.cache.backends.redis.RedisCache`` cache backend ger inbyggt stöd för cachelagring med Redis. :pypi:`redis-py <redis>` 3.0.0 eller högre krävs. För mer information, se :ref:`dokumentation om cachelagring med Redis i Django <redis>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:325a6cb16775f5cd91a5e648a9cc30a7:l:sv",
+    "source": {
+      "other": "Template based form rendering"
+    },
+    "target": {
+      "other": "Mallbaserad renderering av formulär"
+    },
+    "previous_target": {
+      "other": "Mallbaserad rendering av formulär"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:77c5ae6b2a2f99d156e62972c876e76b:l:sv",
+    "source": {
+      "other": ":class:`Forms <django.forms.Form>`, :doc:`Formsets </topics/forms/formsets>`, and :class:`~django.forms.ErrorList` are now rendered using the template engine to enhance customization. See the new :meth:`~django.forms.Form.render`, :meth:`~django.forms.Form.get_context`, and :attr:`~django.forms.Form.template_name` for ``Form`` and :ref:`formset rendering <formset-rendering>` for ``Formset``."
+    },
+    "target": {
+      "other": ":class:`Formulär <django.forms.Form>`, :doc:`formuläruppsättningar </topics/forms/formsets>` och :class:`~django.forms.ErrorList` renderas nu med mallmotorn för att göra anpassning enklare. Se de nya metoderna :meth:`~django.forms.Form.render` och :meth:`~django.forms.Form.get_context` samt attributet :attr:`~django.forms.Form.template_name` för ``Form`` och :ref:`renderering av formuläruppsättningar <formset-rendering>` för ``Formset``."
+    },
+    "previous_target": {
+      "other": ":class:`Forms <django.forms.Form>`, :doc:`Formsets </topics/forms/formsets>`, och :class:`~django.forms.ErrorList` renderas nu med hjälp av mallmotorn för att förbättra anpassningen. Se nya :meth:`~django.forms.Form.render`, :meth:`~django.forms.Form.get_context`, och :attr:`~django.forms.Form.template_name` för ``Form`` och :ref:`formset rendering <formset-rendering>` för ``Formset``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e9dd600ceb6a741f4abb76c823b93e4c:l:sv",
+    "source": {
+      "other": "The ``admin/base.html`` template now has a new block ``header`` which contains the admin site header."
+    },
+    "target": {
+      "other": "Mallen ``admin/base.html`` har nu ett nytt block ``header`` som innehåller sidhuvudet för administrationsgränssnittet."
+    },
+    "previous_target": {
+      "other": "Mallen ``admin/base.html`` har nu ett nytt block ``header`` som innehåller administratörssidans rubrik."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d642a4d5bf62bc56feb9d27f2339dcd:l:sv",
+    "source": {
+      "other": "The new :meth:`.ModelAdmin.get_formset_kwargs` method allows customizing the keyword arguments passed to the constructor of a formset."
+    },
+    "target": {
+      "other": "Den nya metoden :meth:`.ModelAdmin.get_formset_kwargs` gör det möjligt att anpassa nyckelordsargumenten som skickas till initieraren för en formuläruppsättning."
+    },
+    "previous_target": {
+      "other": "Med den nya metoden :meth:`.ModelAdmin.get_formset_kwargs` kan du anpassa de nyckelordsargument som skickas till konstruktören för ett formulär."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bebc02d9d8aa73d56a12da9d594fb9a8:l:sv",
+    "source": {
+      "other": "The navigation sidebar now has a quick filter toolbar."
+    },
+    "target": {
+      "other": "Navigeringsfältet har nu ett verktygsfält för snabbfiltrering."
+    },
+    "previous_target": {
+      "other": "Sidofältet för navigering har nu ett verktygsfält för snabbfilter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0e4597c7ac3f3fd0dbbb6d9378fc46f4:l:sv",
+    "source": {
+      "other": "The new context variable ``model`` which contains the model class for each model is added to the :meth:`.AdminSite.each_context` method."
+    },
+    "target": {
+      "other": "Den nya kontextvariabeln ``model``, som innehåller modellklassen för varje modell, läggs till i metoden :meth:`.AdminSite.each_context`."
+    },
+    "previous_target": {
+      "other": "Den nya kontextvariabeln ``model`` som innehåller modellklassen för varje modell läggs till i metoden :meth:`.AdminSite.each_context`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff858c0d967f23e9e34d711576d13b21:l:sv",
+    "source": {
+      "other": "The new :attr:`.ModelAdmin.search_help_text` attribute allows specifying a descriptive text for the search box."
+    },
+    "target": {
+      "other": "Det nya attributet :attr:`.ModelAdmin.search_help_text` gör det möjligt att ange en beskrivande text för sökrutan."
+    },
+    "previous_target": {
+      "other": "Med det nya attributet :attr:`.ModelAdmin.search_help_text` kan du ange en beskrivande text för sökrutan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e4f5bddcbd40d82743c1f9fed06989fd:l:sv",
+    "source": {
+      "other": "The :attr:`.InlineModelAdmin.verbose_name_plural` attribute now fallbacks to the :attr:`.InlineModelAdmin.verbose_name` + ``'s'``."
+    },
+    "target": {
+      "other": "Om attributet :attr:`.InlineModelAdmin.verbose_name_plural` saknas hämtas pluralformen nu från :attr:`.InlineModelAdmin.verbose_name` med tillägget ``'s'``."
+    },
+    "previous_target": {
+      "other": "Attributet :attr:`.InlineModelAdmin.verbose_name_plural` har nu fallback till attributet :attr:`.InlineModelAdmin.verbose_name` + ``'s'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea6dd162eaf08cfb14c9ad7f5eda989b:l:sv",
+    "source": {
+      "other": "jQuery is upgraded from version 3.5.1 to 3.6.0."
+    },
+    "target": {
+      "other": "jQuery uppgraderades från version 3.5.1 till 3.6.0."
+    },
+    "previous_target": {
+      "other": "jQuery uppgraderas från version 3.5.1 till 3.6.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:34f3f9d981acd45bc1d47feaac453a92:l:sv",
+    "source": {
+      "other": "The admindocs now allows esoteric setups where :setting:`ROOT_URLCONF` is not a string."
+    },
+    "target": {
+      "other": "Admindocs stöder nu även ovanliga konfigurationer där :setting:`ROOT_URLCONF` inte är en sträng."
+    },
+    "previous_target": {
+      "other": "Admindocs tillåter nu esoteriska inställningar där :setting:`ROOT_URLCONF` inte är en sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:26864b937d8154d6421300b2ea8afe41:l:sv",
+    "source": {
+      "other": "The model section of the ``admindocs`` now shows cached properties."
+    },
+    "target": {
+      "other": "Modellavsnittet i ``admindocs`` visar nu cachelagrade egenskaper."
+    },
+    "previous_target": {
+      "other": "Modellavsnittet i ``admindocs`` visar nu cachelagrade egenskaper."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:771691d1683ccea9c31e90227f3657f5:l:sv",
+    "source": {
+      "other": "The new :attr:`LoginView.next_page <django.contrib.auth.views.LoginView.next_page>` attribute and :meth:`~django.contrib.auth.views.LoginView.get_default_redirect_url` method allow customizing the redirect after login."
+    },
+    "target": {
+      "other": "Det nya attributet :attr:`LoginView.next_page <django.contrib.auth.views.LoginView.next_page>` och metoden :meth:`~django.contrib.auth.views.LoginView.get_default_redirect_url` gör det möjligt att anpassa omdirigeringen efter inloggning."
+    },
+    "previous_target": {
+      "other": "Det nya attributet :attr:`LoginView.next_page <django.contrib.auth.views.LoginView.next_page>` och metoden :meth:`~django.contrib.auth.views.LoginView.get_default_redirect_url` gör det möjligt att anpassa omdirigeringen efter inloggning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab137753b5d64dff607a3abadb3ff007:l:sv",
+    "source": {
+      "other": "Added support for SpatiaLite 5."
+    },
+    "target": {
+      "other": "Stöd för SpatiaLite 5 lades till."
+    },
+    "previous_target": {
+      "other": "Stöd för SpatiaLite 5 har lagts till."
+    },
+    "readback_verified": true
   }
 ]
