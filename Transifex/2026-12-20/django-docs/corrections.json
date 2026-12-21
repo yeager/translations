@@ -89308,5 +89308,122 @@
       "other": "I Django 1.1 och tidigare hanterade den introspektion på ett icke-standardiserat sätt, beroende på att omslutna objekt implementerade en offentlig metod med namnet ``get_all_members()``. Eftersom detta lätt kan leda till namnkrockar har det ändrats till att använda Pythons standardmetod för introspektion, som involverar ``__members__`` och ``__dir__()``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f005852feedaa419f344e4bc9f5773f",
+    "source": {
+      "other": "If you have more complex requirements for introspection, first rename the ``get_all_members()`` method to ``__dir__()``. This is the standard introspection method for Python 2.6 and above. If you require support for Python versions earlier than 2.6, add the following code to the class::"
+    },
+    "target": {
+      "other": "Om du har mer komplexa krav på introspektion, byt först namn på metoden ``get_all_members()`` till ``__dir__()``. Detta är standardmetoden för introspektion i Python 2.6 och senare. Om du behöver stöd för tidigare Python-versioner lägger du till följande kod i klassen::"
+    },
+    "previous_target": {
+      "other": "Om du har mer komplexa krav på introspektion, byt först namn på metoden ``get_all_members()`` till ``__dir__()``. Detta är standardmetoden för introspektion för Python 2.6 och senare. Om du behöver stöd för Python-versioner tidigare än 2.6, lägg till följande kod i klassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fb87a9ce18eb275550a42fd76a88080d",
+    "source": {
+      "other": "The exit status code of the test runners (``tests/runtests.py`` and ``python manage.py test``) no longer represents the number of failed tests, because a failure of 256 or more tests resulted in a wrong exit status code. The exit status code for the test runner is now 0 for success (no failing tests) and 1 for any number of test failures. If needed, the number of test failures can be found at the end of the test runner's output."
+    },
+    "target": {
+      "other": "Slutstatuskoden för testkörarna (``tests/runtests.py`` och ``python manage.py test``) representerar inte längre antalet misslyckade tester, eftersom 256 eller fler misslyckade tester gav en felaktig slutstatuskod. Slutstatuskoden är nu 0 vid framgång (inga misslyckade tester) och 1 vid valfritt antal testfel. Vid behov finns antalet testfel i slutet av testkörarens utdata."
+    },
+    "previous_target": {
+      "other": "Utgångsstatuskoden för testlöparna (``tests/runtests.py`` och ``python manage.py test``) representerar inte längre antalet misslyckade tester, eftersom ett misslyckande med 256 eller fler tester resulterade i en felaktig utgångsstatuskod. Exit-statuskoden för testköraren är nu 0 för framgång (inga misslyckade tester) och 1 för valfritt antal misslyckade tester. Om det behövs kan antalet misslyckade tester hittas i slutet av testlöparens utdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f6617a980b7ddc5637989fc683eb5d0",
+    "source": {
+      "other": "Much of the validation work for ModelForms has been moved down to the model level. As a result, the first time you call ``ModelForm.is_valid()``, access ``ModelForm.errors`` or otherwise trigger form validation, your model will be cleaned in-place. This conversion used to happen when the model was saved. If you need an unmodified instance of your model, you should pass a copy to the ``ModelForm`` constructor."
+    },
+    "target": {
+      "other": "Mycket av valideringsarbetet för ModelForms har flyttats till modellnivån. Första gången du anropar ``ModelForm.is_valid()``, läser ``ModelForm.errors`` eller på annat sätt utlöser formulärvalidering rensas därför modellen direkt. Tidigare skedde detta när modellen sparades. Om du behöver en oförändrad modellinstans bör du skicka en kopia till ``ModelForm``-konstruktören."
+    },
+    "previous_target": {
+      "other": "Mycket av valideringsarbetet för ModelForms har flyttats ner till modellnivån. Som ett resultat kommer din modell att rengöras på plats första gången du anropar ``ModelForm.is_valid()``, får tillgång till ``ModelForm.errors`` eller på annat sätt utlöser formulärvalidering. Denna konvertering brukade ske när modellen sparades. Om du behöver en omodifierad instans av din modell, bör du skicka en kopia till ``ModelForm``-konstruktören."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d4144b3c5654b70113e8a24b215410c3",
+    "source": {
+      "other": "Changes to the interpretation of ``max_num`` in FormSets"
+    },
+    "target": {
+      "other": "Ändringar i tolkningen av ``max_num`` i FormSets"
+    },
+    "previous_target": {
+      "other": "Ändringar av tolkningen av ``max_num`` i FormSets"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f27b02eeb8cfde522fd65b98c42601e7",
+    "source": {
+      "other": "If you were manually specifying a value of ``0`` for ``max_num``, you will need to update your FormSet and/or admin definitions."
+    },
+    "target": {
+      "other": "Om du manuellt angav värdet ``0`` för ``max_num`` behöver du uppdatera dina definitioner för FormSet och/eller administrationsgränssnittet."
+    },
+    "previous_target": {
+      "other": "Om du manuellt angav ett värde på \"0\" för \"max_num\" måste du uppdatera dina FormSet- och/eller admin-definitioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:277fcd6f078d1d91288652dd9f8af960",
+    "source": {
+      "other": ":ref:`1.2-js-assisted-inlines`"
+    },
+    "target": {
+      "other": ":ref:`JavaScript-stödda inbäddade formulär <1.2-js-assisted-inlines>`"
+    },
+    "previous_target": {
+      "other": ":ref:`1.2-js-assisterade-linjer`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fbc54ebf0f81e327944cee5b67b41772",
+    "source": {
+      "other": "``email_re``"
+    },
+    "target": {
+      "other": "``email_re``"
+    },
+    "previous_target": {
+      "other": "e-post"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2f42aaa64bc50ab41f9a4d91ea1330aa",
+    "source": {
+      "other": "Features deprecated in 1.2"
+    },
+    "target": {
+      "other": "Funktioner som fasas ut i 1.2"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 1.2"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1aa64571cc9451e67d0e7a99fda4ec6d",
+    "source": {
+      "other": "Finally, Django 1.2 deprecates some features from earlier releases. These features are still supported, but will be gradually phased out over the next few release cycles."
+    },
+    "target": {
+      "other": "Slutligen fasar Django 1.2 ut vissa funktioner från tidigare versioner. De stöds fortfarande men kommer gradvis att tas bort under kommande utgivningscykler."
+    },
+    "previous_target": {
+      "other": "Slutligen, Django 1.2 tar bort vissa funktioner från tidigare utgåvor. Dessa funktioner stöds fortfarande, men kommer gradvis att fasas ut under de kommande utgivningscyklerna."
+    },
+    "readback_verified": true
   }
 ]
