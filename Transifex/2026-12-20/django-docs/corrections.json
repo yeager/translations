@@ -5978,5 +5978,122 @@
       "other": "Djangos inbyggda fälttyper täcker inte alla möjliga databaskolonntyper - bara de vanliga typerna, till exempel ``VARCHAR`` och ``INTEGER``. För mer obskyra kolumntyper, till exempel geografiska polygoner eller till och med användarskapade typer som `PostgreSQL anpassade typer`_, kan du definiera dina egna Django ``Field`` underklasser."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:db43b262aa91a0bf83bbe2563dae00d9",
+    "source": {
+      "other": "Creating custom fields requires a bit of attention to detail. To make things easier to follow, we'll use a consistent example throughout this document: wrapping a Python object representing the deal of cards in a hand of Bridge_. Don't worry, you don't have to know how to play Bridge to follow this example. You only need to know that 52 cards are dealt out equally to four players, who are traditionally called *north*, *east*, *south* and *west*. Our class looks something like this::"
+    },
+    "target": {
+      "other": "Egna fält kräver att man är noga med detaljerna. Som genomgående exempel använder vi ett Python-objekt som representerar kortfördelningen i en giv i bridge_. Du behöver inte kunna spela bridge för att följa exemplet. Det räcker att veta att 52 kort delas ut lika mellan fyra spelare, traditionellt kallade *nord*, *öst*, *syd* och *väst*. Vår klass ser ungefär ut så här::"
+    },
+    "previous_target": {
+      "other": "Att skapa anpassade fält kräver lite uppmärksamhet på detaljer. För att göra det lättare att följa kommer vi att använda ett konsekvent exempel genom hela detta dokument: att omsluta ett Python-objekt som representerar korten i en hand i Bridge_. Oroa dig inte, du behöver inte kunna spela Bridge för att följa detta exempel. Du behöver bara veta att 52 kort delas ut jämnt mellan fyra spelare, som traditionellt kallas *norr*, *öst*, *söder* och *väst*. Vår klass ser ungefär så här ut::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ec26fcd46698b2b64558a92aa828af48",
+    "source": {
+      "other": "We assign to and retrieve from the ``hand`` attribute in our model just like any other Python class. The trick is to tell Django how to handle saving and loading such an object."
+    },
+    "target": {
+      "other": "Vi tilldelar och hämtar värden för attributet ``hand`` i modellen precis som för andra Python-objekt. Utmaningen är att tala om för Django hur ett sådant objekt ska sparas och läsas in."
+    },
+    "previous_target": {
+      "other": "Vi tilldelar och hämtar från ``hand``-attributet i vår modell precis som alla andra Python-klasser. Tricket är att berätta för Django hur man hanterar att spara och ladda ett sådant objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:843045df8f7bcd46b3e70ac87cce14a9",
+    "source": {
+      "other": "You might only be wanting to take advantage of custom database column types and deal with the data as standard Python types in your models; strings, or floats, for example. This case is similar to our ``Hand`` example and we'll note any differences as we go along."
+    },
+    "target": {
+      "other": "Du kanske bara vill använda egna kolumntyper i databasen och hantera data som vanliga Python-typer i modellerna, till exempel strängar eller flyttal. Fallet liknar vårt ``Hand``-exempel och vi påpekar skillnaderna efter hand."
+    },
+    "previous_target": {
+      "other": "Du kanske bara vill dra nytta av anpassade kolumntyper i databasen och hantera data som standard Python-typer i dina modeller; strängar eller flottörer, till exempel. Det här fallet liknar vårt ``Hand``-exempel och vi kommer att notera eventuella skillnader när vi går vidare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5c9451fba48e4c62a5f2246b241be829",
+    "source": {
+      "other": "Normally, you're either writing a Django field to match a particular database column type, or you will need a way to convert your data to, say, a string."
+    },
+    "target": {
+      "other": "Normalt skriver du antingen ett Django-fält som motsvarar en viss databaskolumntyp eller behöver ett sätt att omvandla dina data till exempelvis en sträng."
+    },
+    "previous_target": {
+      "other": "Normalt skriver du antingen ett Django-fält för att matcha en viss kolumntyp i databasen, eller så behöver du ett sätt att konvertera dina data till exempelvis en sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e7065fd6ebe2bf10e2b800f3c849d03d",
+    "source": {
+      "other": "For our ``Hand`` example, we could convert the card data to a string of 104 characters by concatenating all the cards together in a predetermined order -- say, all the *north* cards first, then the *east*, *south* and *west* cards. So ``Hand`` objects can be saved to text or character columns in the database."
+    },
+    "target": {
+      "other": "I exemplet med ``Hand`` kan vi omvandla kortdata till en sträng med 104 tecken genom att sammanfoga korten i en förutbestämd ordning, till exempel först alla kort för *north*, sedan *east*, *south* och *west*. Då kan ``Hand``-objekt sparas i text- eller teckenkolumner i databasen."
+    },
+    "previous_target": {
+      "other": "I vårt exempel med ``Hand`` kan vi konvertera kortdata till en sträng med 104 tecken genom att sammanfoga alla kort i en förutbestämd ordning - t.ex. alla *north*-kort först, sedan *east*-, *south*- och *west*-kort. Så ``Hand``-objekt kan sparas i text- eller teckenkolumner i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:efb3729038b08a9b31bb692dfffa87f2",
+    "source": {
+      "other": "The first class is the Python object that your users will manipulate. They will assign it to the model attribute, they will read from it for displaying purposes, things like that. This is the ``Hand`` class in our example."
+    },
+    "target": {
+      "other": "Den första klassen är Python-objektet som användarna arbetar med. De tilldelar det till modellattributet och läser från det för att visa värden, och så vidare. I vårt exempel är det klassen ``Hand``."
+    },
+    "previous_target": {
+      "other": "Den första klassen är det Python-objekt som dina användare kommer att manipulera. De kommer att tilldela det till model-attributet, de kommer att läsa från det för visningsändamål, saker som det. Detta är klassen ``Hand`` i vårt exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c9cceeeffe409895a7c4d393e7061f37",
+    "source": {
+      "other": "The second class is the ``Field`` subclass. This is the class that knows how to convert your first class back and forth between its permanent storage form and the Python form."
+    },
+    "target": {
+      "other": "Den andra klassen är underklassen till ``Field``. Den vet hur objekt av den första klassen omvandlas mellan permanent lagringsform och Python-form."
+    },
+    "previous_target": {
+      "other": "Den andra klassen är underklassen ``Field``. Det här är klassen som vet hur man konverterar den första klassen fram och tillbaka mellan dess permanenta lagringsform och Python-form."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:69b76bda47fe7f5a5abb8ad22b81c000",
+    "source": {
+      "other": "Writing a field subclass"
+    },
+    "target": {
+      "other": "Skriva en underklass till Field"
+    },
+    "previous_target": {
+      "other": "Skriva en fältunderklass"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:776614777e3ba4057507e0430f1c22a5",
+    "source": {
+      "other": "When planning your :class:`~django.db.models.Field` subclass, first give some thought to which existing :class:`~django.db.models.Field` class your new field is most similar to. Can you subclass an existing Django field and save yourself some work? If not, you should subclass the :class:`~django.db.models.Field` class, from which everything is descended."
+    },
+    "target": {
+      "other": "När du planerar din underklass till :class:`~django.db.models.Field` bör du först fundera på vilken befintlig :class:`~django.db.models.Field`-klass ditt nya fält liknar mest. Kan du spara arbete genom att skapa en underklass till ett befintligt Django-fält? Annars bör du skapa en underklass till :class:`~django.db.models.Field`, som alla fält härleds från."
+    },
+    "previous_target": {
+      "other": "När du planerar din :class:`~django.db.models.Field`-underklass, tänk först på vilken befintlig :class:`~django.db.models.Field`-klass ditt nya fält är mest lik. Kan du subklassa ett befintligt Django-fält och spara dig lite arbete? Om inte, bör du subklassa :class:`~django.db.models.Field`-klassen, från vilken allt härstammar."
+    },
+    "readback_verified": true
   }
 ]
