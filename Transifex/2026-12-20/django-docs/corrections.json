@@ -83510,5 +83510,122 @@
       "other": "Omvända utländska nycklar från proxymodeller sprids nu till deras konkreta klass. Den omvända relationen som bifogas av en :class:`~django.db.models.ForeignKey` som pekar på en proxymodell är nu tillgänglig som en deskriptor på proxymodellklassen och kan refereras till i queryset-filtrering."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5b33a5c1003048eb35da3eeddd8da3f7",
+    "source": {
+      "other": "Added :class:`~django.db.models.BigAutoField` which acts much like an :class:`~django.db.models.AutoField` except that it is guaranteed to fit numbers from ``1`` to ``9223372036854775807``."
+    },
+    "target": {
+      "other": "Lade till :class:`~django.db.models.BigAutoField`, som fungerar ungefär som :class:`~django.db.models.AutoField` men garanterat rymmer heltal från ``1`` till ``9223372036854775807``."
+    },
+    "previous_target": {
+      "other": "Lade till :class:`~django.db.models.BigAutoField` som fungerar ungefär som en :class:`~django.db.models.AutoField` förutom att den garanterat passar siffror från ``1`` till ``9223372036854775807``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:734b291a18500e48b8848acb104071d6",
+    "source": {
+      "other": ":attr:`~django.db.models.ForeignKey.related_query_name` now supports app label and class interpolation using the ``'%(app_label)s'`` and ``'%(class)s'`` strings."
+    },
+    "target": {
+      "other": ":attr:`~django.db.models.ForeignKey.related_query_name` stöder nu interpolering av appens etikett och klassnamnet med strängarna ``'%(app_label)s'`` och ``'%(class)s'``."
+    },
+    "previous_target": {
+      "other": ":attr:`~django.db.models.ForeignKey.related_query_name` stöder nu appetikett och klassinterpolering med hjälp av strängarna ``'%(app_label)s'`` och ``'%(class)s'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:53648db025ccc6ce1938cb842379d04b",
+    "source": {
+      "other": "Allowed overriding model fields inherited from abstract base classes."
+    },
+    "target": {
+      "other": "Tillät att modellfält som ärvts från abstrakta basklasser åsidosätts."
+    },
+    "previous_target": {
+      "other": "Tillåter åsidosättande av modellfält som ärvts från abstrakta basklasser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:639f19ede00b30177124cf1eb539ca38",
+    "source": {
+      "other": ":meth:`QuerySet.bulk_create() <django.db.models.query.QuerySet.bulk_create>` sets the primary key on objects when using PostgreSQL."
+    },
+    "target": {
+      "other": ":meth:`QuerySet.bulk_create() <django.db.models.query.QuerySet.bulk_create>` anger primärnyckeln på objekten när PostgreSQL används."
+    },
+    "previous_target": {
+      "other": ":meth:`QuerySet.bulk_create() <django.db.models.query.QuerySet.bulk_create>`` ställer in primärnyckeln på objekt när PostgreSQL används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:79f40a3c14b7c33b871d349784df48c9",
+    "source": {
+      "other": "Added :class:`~django.db.models.functions.Extract` functions to extract datetime components as integers, such as year and hour."
+    },
+    "target": {
+      "other": "Lade till :class:`~django.db.models.functions.Extract`-funktioner som extraherar delar av ett datum och klockslag som heltal, till exempel år och timme."
+    },
+    "previous_target": {
+      "other": "Lagt till :class:`~django.db.models.functions.Extract`-funktioner för att extrahera datetime-komponenter som heltal, t.ex. år och timme."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:344fe998be66e913ab181318825d7cb7",
+    "source": {
+      "other": "Added :class:`~django.db.models.functions.Trunc` functions to truncate a date or datetime to a significant component. They enable queries like sales-per-day or sales-per-hour."
+    },
+    "target": {
+      "other": "Lade till :class:`~django.db.models.functions.Trunc`-funktioner som trunkerar ett datum eller ett datum med klockslag till en viss komponent. De möjliggör frågor om exempelvis försäljning per dag eller timme."
+    },
+    "previous_target": {
+      "other": "Lagt till :class:`~django.db.models.functions.Trunc`-funktioner för att trunkera ett datum eller en datatid till en betydande komponent. De möjliggör frågor som försäljning per dag eller försäljning per timme."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:29e745123daaff494e8ca71ce0de26db",
+    "source": {
+      "other": "Added the :attr:`HttpRequest.content_type <django.http.HttpRequest.content_type>` and :attr:`~django.http.HttpRequest.content_params` attributes which are parsed from the ``CONTENT_TYPE`` header."
+    },
+    "target": {
+      "other": "Lade till attributen :attr:`HttpRequest.content_type <django.http.HttpRequest.content_type>` och :attr:`~django.http.HttpRequest.content_params`, som tolkas från huvudet ``CONTENT_TYPE``."
+    },
+    "previous_target": {
+      "other": "Lagt till attributen :attr:`HttpRequest.content_type <django.http.HttpRequest.content_type>` och :attr:`~django.http.HttpRequest.content_params` som tolkas från rubriken ``CONTENT_TYPE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b6a894205addbec4b221509cbd56fb6",
+    "source": {
+      "other": "The parser for ``request.COOKIES`` is simplified to better match the behavior of browsers. ``request.COOKIES`` may now contain cookies that are invalid according to :rfc:`6265` but are possible to set via ``document.cookie``."
+    },
+    "target": {
+      "other": "Tolken för ``request.COOKIES`` har förenklats för att bättre motsvara webbläsarnas beteende. ``request.COOKIES`` kan nu innehålla kakor som är ogiltiga enligt :rfc:`6265` men som går att ange via ``document.cookie``."
+    },
+    "previous_target": {
+      "other": "Parsern för ``request.COOKIES`` har förenklats för att bättre matcha webbläsarnas beteende. ``request.COOKIES`` kan nu innehålla cookies som är ogiltiga enligt :rfc:`6265`` men som är möjliga att ställa in via ``document.cookie``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e5ec25133eba0cb06f9df13bae3bbf0",
+    "source": {
+      "other": "The ``django.core.serializers.json.DjangoJSONEncoder`` now knows how to serialize lazy strings, typically used for translatable content."
+    },
+    "target": {
+      "other": "``django.core.serializers.json.DjangoJSONEncoder`` kan nu serialisera lata strängar, som ofta används för översättningsbart innehåll."
+    },
+    "previous_target": {
+      "other": "``django.core.serializers.json.DjangoJSONEncoder`` vet nu hur man serialiserar lata strängar, som vanligtvis används för översättningsbart innehåll."
+    },
+    "readback_verified": true
   }
 ]
