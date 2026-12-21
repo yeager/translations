@@ -13830,5 +13830,434 @@
     "new": [
       "sample :guit_em9, rate: 0.5"
     ]
+  },
+  {
+    "id": 7055432,
+    "context": "7055432",
+    "source": [
+      "Hey, what's that `rate: 0.5` bit I just added at the end? That's called an opt. All of Sonic Pi's synths and FX support them and there's loads to play around with. They're also available for FX too. Try this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vad är då `rate: 0.5` som jag just lade till sist? Det är ett tillval. Alla syntar och effekter i Sonic Pi stöder tillval, och det finns gott om dem att prova. Här är ett exempel med en effekt:"
+    ]
+  },
+  {
+    "id": 7055433,
+    "context": "7055433",
+    "source": [
+      "with_fx :flanger, feedback: 0.6 do\n  sample :guit_em9\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :flanger, feedback: 0.6 do\n  sample :guit_em9\nend"
+    ]
+  },
+  {
+    "id": 7055436,
+    "context": "7055436",
+    "source": [
+      "The best way to quickly experiment and explore Sonic Pi is to live code. This allows you to start off some code and continually change and tweak it whilst it's still playing. For example, if you don't know what the cutoff parameter does to a sample, just play around. Let's have a try! Copy this code into one of your Sonic Pi workspaces:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det snabbaste sättet att experimentera och utforska Sonic Pi är att liveprogrammera. Då kan du starta koden och fortsätta ändra och finjustera den medan den spelas. Om du till exempel inte vet vad gränsfrekvensparametern gör med en sampling kan du bara prova dig fram. Kopiera den här koden till en av Sonic Pis arbetsytor:"
+    ]
+  },
+  {
+    "id": 7055437,
+    "context": "7055437",
+    "source": [
+      "live_loop :experiment do\n  sample :loop_amen, cutoff: 70\n  sleep 1.75\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :experiment do\n  sample :loop_amen, cutoff: 70\n  sleep 1.75\nend"
+    ]
+  },
+  {
+    "id": 7055438,
+    "context": "7055438",
+    "source": [
+      "Now, hit run and you'll hear a slightly muffled drum break. Now, change the `cutoff:` value to `80` and hit run again. Can you hear the difference? Try `90`, `100`, `110`..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck på Kör så hör du ett något dovt trumspel. Ändra nu värdet på `cutoff:` till `80` och tryck på Kör igen. Hör du skillnaden? Prova `90`, `100`, `110` …"
+    ]
+  },
+  {
+    "id": 7055439,
+    "context": "7055439",
+    "source": [
+      "Once you get the hang of using `live_loop`s you'll not turn back. Whenever I do a live coding gig I rely on `live_loop` as much as a drummer relies on their sticks. For more information about live coding check out Section 9 of the built-in tutorial."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du väl har fått grepp om `live_loop` vill du aldrig sluta använda den. När jag liveprogrammerar inför publik litar jag på `live_loop` lika mycket som en trummis litar på sina trumpinnar. Läs avsnitt 9 i den inbyggda handledningen om du vill veta mer om liveprogrammering."
+    ]
+  },
+  {
+    "id": 7055440,
+    "context": "7055440",
+    "source": [
+      "5. Surf the random streams"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5. Surfa på slumpens vågor"
+    ]
+  },
+  {
+    "id": 7055441,
+    "context": "7055441",
+    "source": [
+      "Finally, one thing I love doing is cheating by getting Sonic Pi to compose things for me. A really great way to do this is using randomisation. It might sound complicated but it really isn't. Let's take a look. Copy this into a spare workspace:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till sist en sak jag älskar att göra, att fuska genom att låta Sonic Pi komponera åt mig. Slumpning är ett riktigt bra sätt att göra det. Det kanske låter komplicerat, men det är det inte. Kopiera detta till en ledig arbetsyta:"
+    ]
+  },
+  {
+    "id": 7055442,
+    "context": "7055442",
+    "source": [
+      "live_loop :rand_surfer do\n  use_synth :dsaw\n  notes = (scale :e2, :minor_pentatonic, num_octaves: 2)\n  16.times do\n    play notes.choose, release: 0.1, cutoff: rrand(70, 120)\n    sleep 0.125\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :rand_surfer do\n  use_synth :dsaw\n  notes = (scale :e2, :minor_pentatonic, num_octaves: 2)\n  16.times do\n    play notes.choose, release: 0.1, cutoff: rrand(70, 120)\n    sleep 0.125\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055443,
+    "context": "7055443",
+    "source": [
+      "Now, when you play this, you'll hear a constant stream of random notes from the scale `:e2 :minor_pentatonic` played with the `:dsaw` synth. \"Wait, wait! That's not a melody\", I hear you shout! Well, here's the first part of the magic trick. Every time we go round the `live_loop` we can tell Sonic Pi to reset the random stream to a known point. This is a bit like going back in time in the TARDIS with the Doctor to a particular point in time and space. Let's try it - add the line `use_random_seed 1` to the `live_loop`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du spelar detta hör du en ständig ström av slumpmässiga toner från skalan `:e2 :minor_pentatonic`, spelade med synten `:dsaw`. ”Vänta nu! Det där är ju ingen melodi”, hör jag dig ropa. Här kommer första delen av tricket. Varje gång `live_loop` börjar om kan vi be Sonic Pi återställa slumpföljden till en känd punkt. Det är lite som att resa tillbaka i tiden med doktorn i Tardis till en viss punkt i tid och rum. Lägg till raden `use_random_seed 1` i `live_loop`:"
+    ]
+  },
+  {
+    "id": 7055444,
+    "context": "7055444",
+    "source": [
+      "live_loop :rand_surfer do\n  use_random_seed 1\n  use_synth :dsaw\n  notes = (scale :e2, :minor_pentatonic, num_octaves: 2)\n  16.times do\n    play notes.choose, release: 0.1, cutoff: rrand(70, 120)\n    sleep 0.125\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :rand_surfer do\n  use_random_seed 1\n  use_synth :dsaw\n  notes = (scale :e2, :minor_pentatonic, num_octaves: 2)\n  16.times do\n    play notes.choose, release: 0.1, cutoff: rrand(70, 120)\n    sleep 0.125\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055445,
+    "context": "7055445",
+    "source": [
+      "Now, every time the `live_loop` loops around, the random stream is reset. This means it chooses the same 16 notes every time. Hey presto! An instant melody. Now, here's the really exciting bit. Change the seed value from `1` to another number. Say `4923`. Wow! Another melody! So, just by changing one number (the random seed), you can explore as many melodic combinations as you can imagine! Now, that's the magic of code."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu återställs slumpföljden varje gång `live_loop` börjar om. Det betyder att samma 16 toner väljs varje gång. Vips, en melodi! Nu till det riktigt spännande. Ändra frövärdet från `1` till ett annat tal, säg `4923`. Oj, en annan melodi! Bara genom att ändra ett tal, slumpfröet, kan du utforska hur många melodikombinationer som helst. Det är kodens magi."
+    ]
+  },
+  {
+    "id": 7055446,
+    "context": "7055446",
+    "source": [
+      "A.2 Live Coding"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.2 Liveprogrammering"
+    ]
+  },
+  {
+    "id": 7055449,
+    "context": "7055449",
+    "source": [
+      "This may sound like a far fetched story from a futuristic night club but coding music like this is a growing trend and is often described as Live Coding (http://toplap.org). One of the recent directions this approach to music making has taken is the Algorave (http://algorave.com) - events where artists like myself code music for people to dance to. However, you don't need to be in a nightclub to Live Code - with Sonic Pi v2.6+ you can do it anywhere you can take your Raspberry Pi and a pair of headphones or some speakers. Once you reach the end of this article, you'll be programming your own beats and modifying them live. Where you go afterwards will only be constrained by your imagination."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här kanske låter som en osannolik historia från en futuristisk nattklubb, men att koda musik så här blir allt vanligare och kallas ofta liveprogrammering (http://toplap.org). En inriktning som vuxit fram är Algorave (http://algorave.com), evenemang där artister som jag kodar musik som folk kan dansa till. Du behöver dock ingen nattklubb för att liveprogrammera. Med Sonic Pi v2.6+ kan du göra det var som helst där du kan ta med en Raspberry Pi och ett par hörlurar eller högtalare. När du har läst klart artikeln kan du programmera egna beat och ändra dem live. Vart du tar det sedan begränsas bara av din fantasi."
+    ]
+  },
+  {
+    "id": 7055450,
+    "context": "7055450",
+    "source": [
+      "Live Loop"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Liveloop"
+    ]
+  },
+  {
+    "id": 7055451,
+    "context": "7055451",
+    "source": [
+      "The key to live coding with Sonic Pi is mastering the `live_loop`. Let's look at one:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nyckeln till liveprogrammering med Sonic Pi är att behärska `live_loop`. Vi tittar på en:"
+    ]
+  },
+  {
+    "id": 7055452,
+    "context": "7055452",
+    "source": [
+      "live_loop :beats do\n  sample :bd_haus\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :beats do\n  sample :bd_haus\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7055454,
+    "context": "7055454",
+    "source": [
+      "Redefining On-the-fly"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra under körning"
+    ]
+  },
+  {
+    "id": 7055455,
+    "context": "7055455",
+    "source": [
+      "Ok, so what's so special about the `live_loop`? So far it just seems like a glorified `loop`! Well, the beauty of `live_loop`s is that you can redefine them on-the-fly. This means that whilst they're still running, you can change what they do. This is the secret to live coding with Sonic Pi. Let's have a play:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vad är då så speciellt med `live_loop`? Hittills verkar den bara vara en finare `loop`! Det fina är att du kan definiera om `live_loop` under körning. Du kan alltså ändra vad den gör medan den fortfarande körs. Det är hemligheten bakom liveprogrammering med Sonic Pi. Vi provar:"
+    ]
+  },
+  {
+    "id": 7055456,
+    "context": "7055456",
+    "source": [
+      "live_loop :choral_drone do\n  sample :ambi_choir, rate: 0.4\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :choral_drone do\n  sample :ambi_choir, rate: 0.4\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055458,
+    "context": "7055458",
+    "source": [
+      "Sleeping is important"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vila är viktigt"
+    ]
+  },
+  {
+    "id": 7055459,
+    "context": "7055459",
+    "source": [
+      "One of the most important lessons about `live_loop`s is that they need rest. Consider the following `live_loop`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av de viktigaste sakerna att lära sig om `live_loop` är att de behöver vila. Titta på följande `live_loop`:"
+    ]
+  },
+  {
+    "id": 7055460,
+    "context": "7055460",
+    "source": [
+      "live_loop :infinite_impossibilities do\n  sample :ambi_choir\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :infinite_impossibilities do\n  sample :ambi_choir\nend"
+    ]
+  },
+  {
+    "id": 7055461,
+    "context": "7055461",
+    "source": [
+      "If you try running this code, you'll immediately see Sonic Pi complaining that the `live_loop` did not sleep. This is a safety system kicking in! Take a moment to think about what this code is asking the computer to do. That's right, it's asking the computer to play an infinite amount of choir samples in zero time. Without the safety system the poor computer will try and do this and crash and burn in the process. So remember, your `live_loop`s must contain a `sleep`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du kör koden ser du genast att Sonic Pi klagar på att `live_loop` inte väntade. Det är säkerhetssystemet som ingriper! Fundera på vad koden ber datorn att göra. Den ber datorn spela ett oändligt antal körsamplingar på noll tid. Utan säkerhetssystemet skulle stackars datorn försöka och krascha på kuppen. Kom därför ihåg att dina `live_loop` måste innehålla ett `sleep`."
+    ]
+  },
+  {
+    "id": 7055462,
+    "context": "7055462",
+    "source": [
+      "Combining Sounds"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kombinera ljud"
+    ]
+  },
+  {
+    "id": 7055463,
+    "context": "7055463",
+    "source": [
+      "Music is full of things happening at the same time. Drums at the same time as bass at the same time as vocals at the same time as guitars... In computing we call this concurrency and Sonic Pi provides us with an amazingly simple way of playing things at the same time. Simply use more than one `live_loop`!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I musik händer mycket samtidigt. Trummor, bas, sång och gitarrer på samma gång … Inom databehandling kallar vi det samtidighet. Sonic Pi ger oss ett förvånansvärt enkelt sätt att spela saker samtidigt. Använd bara mer än en `live_loop`!"
+    ]
+  },
+  {
+    "id": 7055464,
+    "context": "7055464",
+    "source": [
+      "live_loop :beats do\n  sample :bd_tek\n  with_fx :echo, phase: 0.125, mix: 0.4 do\n    sample  :drum_cymbal_soft, sustain: 0, release: 0.1\n    sleep 0.5\n  end\nend\nlive_loop :bass do\n  use_synth :tb303\n  synth :tb303, note: :e1, release: 4, cutoff: 120, cutoff_attack: 1\n  sleep 4\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :beats do\n  sample :bd_tek\n  with_fx :echo, phase: 0.125, mix: 0.4 do\n    sample  :drum_cymbal_soft, sustain: 0, release: 0.1\n    sleep 0.5\n  end\nend\nlive_loop :bass do\n  use_synth :tb303\n  synth :tb303, note: :e1, release: 4, cutoff: 120, cutoff_attack: 1\n  sleep 4\nend"
+    ]
+  },
+  {
+    "id": 7055466,
+    "context": "7055466",
+    "source": [
+      "One of the interesting things about using multiple `live_loop`s is that they each manage their own time. This means it's really easy to create interesting polyrhythmical structures and even play with phasing Steve Reich style. Check this out:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En intressant sak med flera `live_loop` är att de var för sig håller reda på sin egen tid. Det gör det lätt att skapa intressanta polyrhytmiska strukturer och till och med leka med fasförskjutningar i Steve Reichs stil. Titta här:"
+    ]
+  },
+  {
+    "id": 7055467,
+    "context": "7055467",
+    "source": [
+      "# Steve Reich's Piano Phase\nnotes = (ring :E4, :Fs4, :B4, :Cs5, :D5, :Fs4, :E4, :Cs5, :B4, :Fs4, :D5, :Cs5)\nlive_loop :slow do\n  play notes.tick, release: 0.1\n  sleep 0.3\nend\nlive_loop :faster do\n  play notes.tick, release: 0.1\n  sleep 0.295\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "# Steve Reichs Piano Phase\nnotes = (ring :E4, :Fs4, :B4, :Cs5, :D5, :Fs4, :E4, :Cs5, :B4, :Fs4, :D5, :Cs5)\nlive_loop :slow do\n  play notes.tick, release: 0.1\n  sleep 0.3\nend\nlive_loop :faster do\n  play notes.tick, release: 0.1\n  sleep 0.295\nend"
+    ]
+  },
+  {
+    "id": 7055468,
+    "context": "7055468",
+    "source": [
+      "Bringing it all together"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Allt tillsammans"
+    ]
+  },
+  {
+    "id": 7055469,
+    "context": "7055469",
+    "source": [
+      "In each of these tutorials, we'll end with a final example in the form of a new piece of music which draws from all of the ideas introduced. Read this code and see if you can imagine what it's doing. Then, copy it into a fresh Sonic Pi buffer and hit Run and actually hear what it sounds like. Finally, change one of the numbers or comment and uncomment things out. See if you can use this as a starting point for a new performance, and most of all have fun! See you next time..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje handledning avslutas med ett nytt musikstycke som bygger på alla idéer vi har gått igenom. Läs koden och försök föreställa dig vad den gör. Kopiera den sedan till en ny buffert i Sonic Pi, tryck på Kör och lyssna på hur det låter. Ändra till sist något tal eller kommentera bort och fram kodrader. Se om du kan använda detta som utgångspunkt för ett nytt framträdande och ha framför allt kul! Vi ses nästa gång …"
+    ]
+  },
+  {
+    "id": 7055470,
+    "context": "7055470",
+    "source": [
+      "with_fx :reverb, room: 1 do\n  live_loop :time do\n    synth :prophet, release: 8, note: :e1, cutoff: 90, amp: 3\n    sleep 8\n  end\nend\nlive_loop :machine do\n  sample :loop_garzul, rate: 0.5, finish: 0.25\n  sample :loop_industrial, beat_stretch: 4, amp: 1\n  sleep 4\nend\nlive_loop :kik do\n  sample :bd_haus, amp: 2\n  sleep 0.5\nend\nwith_fx :echo do\n  live_loop :vortex do\n    # use_random_seed 800\n    notes = (scale :e3, :minor_pentatonic, num_octaves: 3)\n    16.times do\n      play notes.choose, release: 0.1, amp: 1.5\n      sleep 0.125\n    end\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb, room: 1 do\n  live_loop :time do\n    synth :prophet, release: 8, note: :e1, cutoff: 90, amp: 3\n    sleep 8\n  end\nend\nlive_loop :machine do\n  sample :loop_garzul, rate: 0.5, finish: 0.25\n  sample :loop_industrial, beat_stretch: 4, amp: 1\n  sleep 4\nend\nlive_loop :kik do\n  sample :bd_haus, amp: 2\n  sleep 0.5\nend\nwith_fx :echo do\n  live_loop :vortex do\n    # use_random_seed 800\n    notes = (scale :e3, :minor_pentatonic, num_octaves: 3)\n    16.times do\n      play notes.choose, release: 0.1, amp: 1.5\n      sleep 0.125\n    end\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055471,
+    "context": "7055471",
+    "source": [
+      "A.3 Coded Beats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.3 Kodade beat"
+    ]
   }
 ]

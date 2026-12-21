@@ -4910,3 +4910,207 @@
 +++ 7055431 (sv)
 @@ -0,0 +1 @@
 +sample :guit_em9, rate: 0.5
+--- 7055432
++++ 7055432 (sv)
+@@ -0,0 +1 @@
++Vad är då `rate: 0.5` som jag just lade till sist? Det är ett tillval. Alla syntar och effekter i Sonic Pi stöder tillval, och det finns gott om dem att prova. Här är ett exempel med en effekt:
+--- 7055433
++++ 7055433 (sv)
+@@ -0,0 +1,3 @@
++with_fx :flanger, feedback: 0.6 do
++  sample :guit_em9
++end
+--- 7055436
++++ 7055436 (sv)
+@@ -0,0 +1 @@
++Det snabbaste sättet att experimentera och utforska Sonic Pi är att liveprogrammera. Då kan du starta koden och fortsätta ändra och finjustera den medan den spelas. Om du till exempel inte vet vad gränsfrekvensparametern gör med en sampling kan du bara prova dig fram. Kopiera den här koden till en av Sonic Pis arbetsytor:
+--- 7055437
++++ 7055437 (sv)
+@@ -0,0 +1,4 @@
++live_loop :experiment do
++  sample :loop_amen, cutoff: 70
++  sleep 1.75
++end
+--- 7055438
++++ 7055438 (sv)
+@@ -0,0 +1 @@
++Tryck på Kör så hör du ett något dovt trumspel. Ändra nu värdet på `cutoff:` till `80` och tryck på Kör igen. Hör du skillnaden? Prova `90`, `100`, `110` …
+--- 7055439
++++ 7055439 (sv)
+@@ -0,0 +1 @@
++När du väl har fått grepp om `live_loop` vill du aldrig sluta använda den. När jag liveprogrammerar inför publik litar jag på `live_loop` lika mycket som en trummis litar på sina trumpinnar. Läs avsnitt 9 i den inbyggda handledningen om du vill veta mer om liveprogrammering.
+--- 7055440
++++ 7055440 (sv)
+@@ -0,0 +1 @@
++5. Surfa på slumpens vågor
+--- 7055441
++++ 7055441 (sv)
+@@ -0,0 +1 @@
++Till sist en sak jag älskar att göra, att fuska genom att låta Sonic Pi komponera åt mig. Slumpning är ett riktigt bra sätt att göra det. Det kanske låter komplicerat, men det är det inte. Kopiera detta till en ledig arbetsyta:
+--- 7055442
++++ 7055442 (sv)
+@@ -0,0 +1,8 @@
++live_loop :rand_surfer do
++  use_synth :dsaw
++  notes = (scale :e2, :minor_pentatonic, num_octaves: 2)
++  16.times do
++    play notes.choose, release: 0.1, cutoff: rrand(70, 120)
++    sleep 0.125
++  end
++end
+--- 7055443
++++ 7055443 (sv)
+@@ -0,0 +1 @@
++När du spelar detta hör du en ständig ström av slumpmässiga toner från skalan `:e2 :minor_pentatonic`, spelade med synten `:dsaw`. ”Vänta nu! Det där är ju ingen melodi”, hör jag dig ropa. Här kommer första delen av tricket. Varje gång `live_loop` börjar om kan vi be Sonic Pi återställa slumpföljden till en känd punkt. Det är lite som att resa tillbaka i tiden med doktorn i Tardis till en viss punkt i tid och rum. Lägg till raden `use_random_seed 1` i `live_loop`:
+--- 7055444
++++ 7055444 (sv)
+@@ -0,0 +1,9 @@
++live_loop :rand_surfer do
++  use_random_seed 1
++  use_synth :dsaw
++  notes = (scale :e2, :minor_pentatonic, num_octaves: 2)
++  16.times do
++    play notes.choose, release: 0.1, cutoff: rrand(70, 120)
++    sleep 0.125
++  end
++end
+--- 7055445
++++ 7055445 (sv)
+@@ -0,0 +1 @@
++Nu återställs slumpföljden varje gång `live_loop` börjar om. Det betyder att samma 16 toner väljs varje gång. Vips, en melodi! Nu till det riktigt spännande. Ändra frövärdet från `1` till ett annat tal, säg `4923`. Oj, en annan melodi! Bara genom att ändra ett tal, slumpfröet, kan du utforska hur många melodikombinationer som helst. Det är kodens magi.
+--- 7055446
++++ 7055446 (sv)
+@@ -0,0 +1 @@
++A.2 Liveprogrammering
+--- 7055449
++++ 7055449 (sv)
+@@ -0,0 +1 @@
++Det här kanske låter som en osannolik historia från en futuristisk nattklubb, men att koda musik så här blir allt vanligare och kallas ofta liveprogrammering (http://toplap.org). En inriktning som vuxit fram är Algorave (http://algorave.com), evenemang där artister som jag kodar musik som folk kan dansa till. Du behöver dock ingen nattklubb för att liveprogrammera. Med Sonic Pi v2.6+ kan du göra det var som helst där du kan ta med en Raspberry Pi och ett par hörlurar eller högtalare. När du har läst klart artikeln kan du programmera egna beat och ändra dem live. Vart du tar det sedan begränsas bara av din fantasi.
+--- 7055450
++++ 7055450 (sv)
+@@ -0,0 +1 @@
++Liveloop
+--- 7055451
++++ 7055451 (sv)
+@@ -0,0 +1 @@
++Nyckeln till liveprogrammering med Sonic Pi är att behärska `live_loop`. Vi tittar på en:
+--- 7055452
++++ 7055452 (sv)
+@@ -0,0 +1,4 @@
++live_loop :beats do
++  sample :bd_haus
++  sleep 0.5
++end
+--- 7055454
++++ 7055454 (sv)
+@@ -0,0 +1 @@
++Ändra under körning
+--- 7055455
++++ 7055455 (sv)
+@@ -0,0 +1 @@
++Vad är då så speciellt med `live_loop`? Hittills verkar den bara vara en finare `loop`! Det fina är att du kan definiera om `live_loop` under körning. Du kan alltså ändra vad den gör medan den fortfarande körs. Det är hemligheten bakom liveprogrammering med Sonic Pi. Vi provar:
+--- 7055456
++++ 7055456 (sv)
+@@ -0,0 +1,4 @@
++live_loop :choral_drone do
++  sample :ambi_choir, rate: 0.4
++  sleep 1
++end
+--- 7055458
++++ 7055458 (sv)
+@@ -0,0 +1 @@
++Vila är viktigt
+--- 7055459
++++ 7055459 (sv)
+@@ -0,0 +1 @@
++En av de viktigaste sakerna att lära sig om `live_loop` är att de behöver vila. Titta på följande `live_loop`:
+--- 7055460
++++ 7055460 (sv)
+@@ -0,0 +1,3 @@
++live_loop :infinite_impossibilities do
++  sample :ambi_choir
++end
+--- 7055461
++++ 7055461 (sv)
+@@ -0,0 +1 @@
++Om du kör koden ser du genast att Sonic Pi klagar på att `live_loop` inte väntade. Det är säkerhetssystemet som ingriper! Fundera på vad koden ber datorn att göra. Den ber datorn spela ett oändligt antal körsamplingar på noll tid. Utan säkerhetssystemet skulle stackars datorn försöka och krascha på kuppen. Kom därför ihåg att dina `live_loop` måste innehålla ett `sleep`.
+--- 7055462
++++ 7055462 (sv)
+@@ -0,0 +1 @@
++Kombinera ljud
+--- 7055463
++++ 7055463 (sv)
+@@ -0,0 +1 @@
++I musik händer mycket samtidigt. Trummor, bas, sång och gitarrer på samma gång … Inom databehandling kallar vi det samtidighet. Sonic Pi ger oss ett förvånansvärt enkelt sätt att spela saker samtidigt. Använd bara mer än en `live_loop`!
+--- 7055464
++++ 7055464 (sv)
+@@ -0,0 +1,12 @@
++live_loop :beats do
++  sample :bd_tek
++  with_fx :echo, phase: 0.125, mix: 0.4 do
++    sample  :drum_cymbal_soft, sustain: 0, release: 0.1
++    sleep 0.5
++  end
++end
++live_loop :bass do
++  use_synth :tb303
++  synth :tb303, note: :e1, release: 4, cutoff: 120, cutoff_attack: 1
++  sleep 4
++end
+--- 7055466
++++ 7055466 (sv)
+@@ -0,0 +1 @@
++En intressant sak med flera `live_loop` är att de var för sig håller reda på sin egen tid. Det gör det lätt att skapa intressanta polyrhytmiska strukturer och till och med leka med fasförskjutningar i Steve Reichs stil. Titta här:
+--- 7055467
++++ 7055467 (sv)
+@@ -0,0 +1,10 @@
++# Steve Reichs Piano Phase
++notes = (ring :E4, :Fs4, :B4, :Cs5, :D5, :Fs4, :E4, :Cs5, :B4, :Fs4, :D5, :Cs5)
++live_loop :slow do
++  play notes.tick, release: 0.1
++  sleep 0.3
++end
++live_loop :faster do
++  play notes.tick, release: 0.1
++  sleep 0.295
++end
+--- 7055468
++++ 7055468 (sv)
+@@ -0,0 +1 @@
++Allt tillsammans
+--- 7055469
++++ 7055469 (sv)
+@@ -0,0 +1 @@
++Varje handledning avslutas med ett nytt musikstycke som bygger på alla idéer vi har gått igenom. Läs koden och försök föreställa dig vad den gör. Kopiera den sedan till en ny buffert i Sonic Pi, tryck på Kör och lyssna på hur det låter. Ändra till sist något tal eller kommentera bort och fram kodrader. Se om du kan använda detta som utgångspunkt för ett nytt framträdande och ha framför allt kul! Vi ses nästa gång …
+--- 7055470
++++ 7055470 (sv)
+@@ -0,0 +1,25 @@
++with_fx :reverb, room: 1 do
++  live_loop :time do
++    synth :prophet, release: 8, note: :e1, cutoff: 90, amp: 3
++    sleep 8
++  end
++end
++live_loop :machine do
++  sample :loop_garzul, rate: 0.5, finish: 0.25
++  sample :loop_industrial, beat_stretch: 4, amp: 1
++  sleep 4
++end
++live_loop :kik do
++  sample :bd_haus, amp: 2
++  sleep 0.5
++end
++with_fx :echo do
++  live_loop :vortex do
++    # use_random_seed 800
++    notes = (scale :e3, :minor_pentatonic, num_octaves: 3)
++    16.times do
++      play notes.choose, release: 0.1, amp: 1.5
++      sleep 0.125
++    end
++  end
++end
+--- 7055471
++++ 7055471 (sv)
+@@ -0,0 +1 @@
++A.3 Kodade beat
