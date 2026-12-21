@@ -5562,5 +5562,70 @@
       "other": "Det finns två steg för att få detta att fungera. Först måste vi implementera uppslagningen, sedan måste vi berätta för Django om den::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dec6d207d2c297cf9b286792322c8e7f",
+    "source": {
+      "other": "Taking a closer look at the implementation, the first required attribute is ``lookup_name``. This allows the ORM to understand how to interpret ``name__ne`` and use ``NotEqual`` to generate the SQL. By convention, these names are always lowercase strings containing only letters, but the only hard requirement is that it must not contain the string ``__``."
+    },
+    "target": {
+      "other": "Om vi tittar närmare på implementationen är det första obligatoriska attributet ``lookup_name``. Det gör att ORM:en kan tolka ``name__ne`` och använda ``NotEqual`` för att generera SQL. Enligt konvention består namnen alltid av gemena bokstäver, men det enda absoluta kravet är att namnet inte innehåller strängen ``__``."
+    },
+    "previous_target": {
+      "other": "Om man tittar närmare på implementationen är det första obligatoriska attributet ``lookup_name``. Detta gör det möjligt för ORM att förstå hur man tolkar ``name__ne`` och använda ``NotEqual`` för att generera SQL. Enligt konvention är dessa namn alltid gemena strängar som bara innehåller bokstäver, men det enda hårda kravet är att det inte får innehålla strängen ``__``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:db9abba8e708e62b157c94ae59f4e55f",
+    "source": {
+      "other": "We then need to define the ``as_sql`` method. This takes a ``SQLCompiler`` object, called ``compiler``, and the active database connection. ``SQLCompiler`` objects are not documented, but the only thing we need to know about them is that they have a ``compile()`` method which returns a tuple containing an SQL string, and the parameters to be interpolated into that string. In most cases, you don't need to use it directly and can pass it on to ``process_lhs()`` and ``process_rhs()``."
+    },
+    "target": {
+      "other": "Därefter behöver vi definiera metoden ``as_sql``. Den tar ett ``SQLCompiler``-objekt, kallat ``compiler``, och den aktiva databasanslutningen. ``SQLCompiler``-objekten är inte dokumenterade, men det enda vi behöver veta är att de har en metod, ``compile()``, som returnerar en tupel med en SQL-sträng och parametrarna som ska interpoleras i den. Oftast behöver du inte använda objektet direkt utan kan skicka det till ``process_lhs()`` och ``process_rhs()``."
+    },
+    "previous_target": {
+      "other": "Därefter behöver vi definiera metoden ``as_sql``. Den tar ett ``SQLCompiler``-objekt, kallat ``compiler``, och den aktiva databasanslutningen. ``SQLCompiler``-objekt är inte dokumenterade, men det enda vi behöver veta om dem är att de har metoden ``compile()``, som returnerar en tupel med en SQL-sträng och parametrarna som ska interpoleras i strängen. I de flesta fall behöver du inte använda den direkt utan kan skicka den vidare till ``process_lhs()`` och ``process_rhs()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e160d0ac639f9b8b67dc64b3f4b7b424",
+    "source": {
+      "other": "A transformer example"
+    },
+    "target": {
+      "other": "Ett exempel på en transformation"
+    },
+    "previous_target": {
+      "other": "Ett exempel på en transformator"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c0f627bcc4841cc8e108dc10e90b96ec",
+    "source": {
+      "other": "We will start by writing an ``AbsoluteValue`` transformer. This will use the SQL function ``ABS()`` to transform the value before comparison::"
+    },
+    "target": {
+      "other": "Vi börjar med att skriva en transformering för ``AbsoluteValue``. Den använder SQL-funktionen ``ABS()`` för att omvandla värdet före jämförelsen::"
+    },
+    "previous_target": {
+      "other": "Vi börjar med att skriva en transformator för ``AbsoluteValue``. Detta kommer att använda SQL-funktionen ``ABS()`` för att omvandla värdet före jämförelse::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fbf63cfff7c3dff1fca3981cd0cd9d70",
+    "source": {
+      "other": "When looking for which lookups are allowable after the ``Transform`` has been applied, Django uses the ``output_field`` attribute. We didn't need to specify this here as it didn't change, but supposing we were applying ``AbsoluteValue`` to some field which represents a more complex type (for example a point relative to an origin, or a complex number) then we may have wanted to specify that the transform returns a ``FloatField`` type for further lookups. This can be done by adding an ``output_field`` attribute to the transform::"
+    },
+    "target": {
+      "other": "När Django avgör vilka uppslagningar som är tillåtna efter att en ``Transform`` har tillämpats använder det attributet ``output_field``. Här behövde vi inte ange det eftersom typen inte ändrades. Om vi däremot tillämpar ``AbsoluteValue`` på ett fält som representerar en mer komplex typ, till exempel en punkt relativt en origo eller ett komplext tal, kan vi vilja ange att transformeringen returnerar typen ``FloatField`` för vidare uppslagningar. Det gör du genom att lägga till attributet ``output_field`` i transformeringen::"
+    },
+    "previous_target": {
+      "other": "När Django letar efter vilka uppslagningar som är tillåtna efter att ``Transform`` har tillämpats använder Django attributet ``output_field``. Vi behöver inte ange detta här eftersom det inte ändras, men om vi antar att vi tillämpar ``AbsoluteValue`` på ett fält som representerar en mer komplex typ (till exempel en punkt i förhållande till ett ursprung eller ett komplext tal), kanske vi vill ange att transformationen returnerar en ``FloatField``-typ för ytterligare uppslagningar. Detta kan göras genom att lägga till ett ``output_field``-attribut till transform::"
+    },
+    "readback_verified": true
   }
 ]
