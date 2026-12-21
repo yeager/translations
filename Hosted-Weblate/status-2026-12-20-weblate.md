@@ -726,3 +726,7 @@ Senaste release v1.9.1 (2026-12-16). Serverstatistik efter uppladdning visar 100
 ## dynamic-music-pill
 
 288 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. HTML, app-ID och formatfält bevarade. Senaste release V1.8 (2026-12-13).
+
+## peertube-live
+
+App: 281 ändringar verifierade, 100 %. Lint, stavning och TBX kontrollerade. Store-komponentens API för strängar svarar inte; återförsök fick timeout.
