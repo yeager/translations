@@ -82262,5 +82262,135 @@
       "other": "Frågor kan nu hänvisa till ett annat fält i frågan och kan korsa relationer för att hänvisa till fält i relaterade modeller. Detta är implementerat i det nya :class:`~django.db.models.F`-objektet; för fullständig information, inklusive exempel, se :class:`F expressions documentation <django.db.models.F>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ed3bd81a2cf0e2f062dae7b929732956",
+    "source": {
+      "other": "Proxy models"
+    },
+    "target": {
+      "other": "Proxymodeller"
+    },
+    "previous_target": {
+      "other": "Proxy-modeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:61217da62a8170e4eb5a4156ca936c0f",
+    "source": {
+      "other": "You can now create :ref:`proxy models <proxy-models>`: subclasses of existing models that only add Python-level (rather than database-level) behavior and aren't represented by a new table. That is, the new model is a *proxy* for some underlying model, which stores all the real data."
+    },
+    "target": {
+      "other": "Du kan nu skapa :ref:`proxymodeller <proxy-models>`: underklasser till befintliga modeller som bara lägger till beteende på Python-nivå och som inte representeras av en ny tabell. Den nya modellen är alltså en *proxy* för en underliggande modell som lagrar alla faktiska data."
+    },
+    "previous_target": {
+      "other": "Du kan nu skapa :ref:`proxymodeller <proxy-models>`: underklasser av befintliga modeller som bara lägger till beteende på Python-nivå (snarare än databasnivå) och som inte representeras av en ny tabell. Det vill säga, den nya modellen är en *proxy* för någon underliggande modell, som lagrar alla riktiga data."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7ba7faccb0a97914f661f8ffbec55834",
+    "source": {
+      "other": "In some complex situations, your models might contain fields which could contain a lot of data (for example, large text fields), or require expensive processing to convert them to Python objects. If you know you don't need those particular fields, you can now tell Django not to retrieve them from the database."
+    },
+    "target": {
+      "other": "I vissa komplexa situationer kan dina modeller innehålla fält med mycket data (t.ex. stora textfält) eller fält som kräver resurskrävande bearbetning för att konverteras till Python-objekt. Om du vet att du inte behöver just de här fälten kan du nu ange för Django att de inte ska hämtas från databasen."
+    },
+    "previous_target": {
+      "other": "I vissa komplexa situationer kan dina modeller innehålla fält som kan innehålla mycket data (t.ex. stora textfält) eller kräva dyr bearbetning för att konvertera dem till Python-objekt. Om du vet att du inte behöver just de här fälten kan du nu säga till Django att inte hämta dem från databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6e7c5dec1ee91aa6900c499ccb248ce",
+    "source": {
+      "other": "Tests written using Django's :doc:`testing framework </topics/testing/index>` now run dramatically faster (as much as 10 times faster in many cases)."
+    },
+    "target": {
+      "other": "Tester som skrivits med Djangos :doc:`testing framework </topics/testing/index>` körs nu betydligt snabbare (i många fall upp till 10 gånger snabbare)."
+    },
+    "previous_target": {
+      "other": "Tester som skrivits med Djangos :doc:`testing framework </topics/testing/index>` körs nu dramatiskt snabbare (så mycket som 10 gånger snabbare i många fall)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bf97dba5f9d4533ea6f4425dd6135391",
+    "source": {
+      "other": "Test client improvements"
+    },
+    "target": {
+      "other": "Förbättringar av testklienten"
+    },
+    "previous_target": {
+      "other": "Testa förbättringar av klienter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a9c83044553022962b181272e26326f1",
+    "source": {
+      "other": "A couple of small -- but highly useful -- improvements have been made to the test client:"
+    },
+    "target": {
+      "other": "Ett par små men mycket användbara förbättringar har gjorts i testklienten:"
+    },
+    "previous_target": {
+      "other": "Ett par små - men mycket användbara - förbättringar har gjorts i testklienten:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d0107a4f7b1df78ab00ff6c6a8a6528c",
+    "source": {
+      "other": "The test :class:`Client` now can automatically follow redirects with the ``follow`` argument to :meth:`Client.get` and :meth:`Client.post`. This makes testing views that issue redirects simpler."
+    },
+    "target": {
+      "other": "Testklassen :class:`Client` kan nu automatiskt följa omdirigeringar med argumentet ``follow`` till :meth:`Client.get` och :meth:`Client.post`. Det gör det enklare att testa vyer som gör omdirigeringar."
+    },
+    "previous_target": {
+      "other": "Testet :class:`Client` kan nu automatiskt följa omdirigeringar med argumentet ``follow`` till :meth:`Client.get` och :meth:`Client.post`. Detta gör det enklare att testa vyer som använder omdirigeringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:792859f26191cfd35d7fe1d253d4c57c",
+    "source": {
+      "other": "It's now easier to get at the template context in the response returned the test client: you'll simply access the context as ``request.context[key]``. The old way, which treats ``request.context`` as a list of contexts, one for each rendered template in the inheritance chain, is still available if you need it."
+    },
+    "target": {
+      "other": "Det är nu enklare att komma åt mallkontexten i testklientens svar. Du kommer åt kontexten som ``request.context[key]``. Det tidigare sättet, där ``request.context`` behandlas som en lista med kontexter, en för varje renderad mall i arvskedjan, finns fortfarande kvar."
+    },
+    "previous_target": {
+      "other": "Det är nu lättare att komma åt mallkontexten i svaret som returneras till testklienten: du kommer helt enkelt åt kontexten som ``request.context[key]``. Det gamla sättet, som behandlar ``request.context`` som en lista med kontexter, en för varje renderad mall i arvskedjan, är fortfarande tillgängligt om du behöver det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c78d615c326ec87336bb7b69f1e1db4f",
+    "source": {
+      "other": "Editable fields on the change list"
+    },
+    "target": {
+      "other": "Redigerbara fält i ändringslistan"
+    },
+    "previous_target": {
+      "other": "Redigerbara fält på ändringslistan"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a694a3c4c3027f4c4dcf73b6469f75b4",
+    "source": {
+      "other": "You can now make fields editable on the admin list views via the new :ref:`list_editable <admin-list-editable>` admin option. These fields will show up as form widgets on the list pages, and can be edited and saved in bulk."
+    },
+    "target": {
+      "other": "Du kan nu göra fält redigerbara i administrationsgränssnittets listvyer med det nya alternativet :ref:`list_editable <admin-list-editable>`. Fälten visas som formulärkomponenter på listsidorna och kan redigeras och sparas samtidigt."
+    },
+    "previous_target": {
+      "other": "Du kan nu göra fält redigerbara på administratörens listvyer via det nya administratörsalternativet :ref:`list_editable <admin-list-editable>`. Dessa fält kommer att visas som formulärwidgets på listsidorna och kan redigeras och sparas i bulk."
+    },
+    "readback_verified": true
   }
 ]
