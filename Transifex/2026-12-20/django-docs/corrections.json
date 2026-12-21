@@ -67767,5 +67767,96 @@
       "other": "Att lagra CSRF-token i en cookie (Djangos standard) är säkert, men att lagra den i sessionen är vanligt i andra webbramverk och därför ibland ett krav från säkerhetsrevisorer."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a17004dffdd24f342d634ae10b5d40a6",
+    "source": {
+      "other": "Since the :ref:`default error views <error-views>` require the CSRF token, :class:`~django.contrib.sessions.middleware.SessionMiddleware` must appear in :setting:`MIDDLEWARE` before any middleware that may raise an exception to trigger an error view (such as :exc:`~django.core.exceptions.PermissionDenied`) if you're using ``CSRF_USE_SESSIONS``. See :ref:`middleware-ordering`."
+    },
+    "target": {
+      "other": "Eftersom :ref:`standardfelvyerna <error-views>` kräver CSRF-token måste :class:`~django.contrib.sessions.middleware.SessionMiddleware` stå i :setting:`MIDDLEWARE` före alla mellanprogram som kan utlösa en felvy genom att höja ett undantag, till exempel :exc:`~django.core.exceptions.PermissionDenied`, om du använder ``CSRF_USE_SESSIONS``. Se :ref:`middleware-ordering`."
+    },
+    "previous_target": {
+      "other": "Eftersom :ref:`standardfelvyer <error-views>` kräver CSRF-token måste :class:`~django.contrib.sessions.middleware.SessionMiddleware`` visas i :setting:`MIDDLEWARE`` före alla middleware som kan ge upphov till ett undantag för att utlösa en felvy (t.ex. :exc:`~django.core.exceptions.PermissionDenied``) om du använder ``CSRF_USE_SESSIONS``. Se :ref:`middleware-ordering`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1a7893bccb10782c133075cc3f702954",
+    "source": {
+      "other": "Default: ``'django.views.csrf.csrf_failure'``"
+    },
+    "target": {
+      "other": "Standard: ``'django.views.csrf.csrf_failure'``"
+    },
+    "previous_target": {
+      "other": "Standard: ``'django.views.csrf.csrf_failure'`` ``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1e1daec94eaf9ab1099a894c19b54d6b",
+    "source": {
+      "other": "A dotted path to the view function to be used when an incoming request is rejected by the :doc:`CSRF protection </ref/csrf>`. The function should have this signature::"
+    },
+    "target": {
+      "other": "En punktseparerad sökväg till vyfunktionen som ska användas när en inkommande begäran avvisas av :doc:`CSRF-skyddet </ref/csrf>`. Funktionen bör ha den här signaturen::"
+    },
+    "previous_target": {
+      "other": "En prickad sökväg till den vyfunktion som ska användas när en inkommande begäran avvisas av :doc:`CSRF-skydd </ref/csrf>`. Funktionen bör ha denna signatur::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fae6a6b549227a2fc3469bb150f31d19",
+    "source": {
+      "other": "``django.views.csrf.csrf_failure()`` accepts an additional ``template_name`` parameter that defaults to ``'403_csrf.html'``. If a template with that name exists, it will be used to render the page."
+    },
+    "target": {
+      "other": "``django.views.csrf.csrf_failure()`` tar emot en ytterligare parameter, ``template_name``, som har standardvärdet ``'403_csrf.html'``. Om en mall med det namnet finns används den för att rendera sidan."
+    },
+    "previous_target": {
+      "other": "``django.views.csrf.csrf_failure()`` accepterar en ytterligare parameter ``template_name`` som standard är ``'403_csrf.html'``. Om det finns en mall med det namnet kommer den att användas för att rendera sidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e544e63c50e663566c857ae0f98288f4",
+    "source": {
+      "other": "The name of the request header used for CSRF authentication."
+    },
+    "target": {
+      "other": "Namnet på begärans huvud som används för CSRF-autentisering."
+    },
+    "previous_target": {
+      "other": "Namnet på det förfrågningshuvud som används för CSRF-autentisering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c6e099d5223033a1c61eef7b1fae51e0",
+    "source": {
+      "other": "As with other HTTP headers in ``request.META``, the header name received from the server is normalized by converting all characters to uppercase, replacing any hyphens with underscores, and adding an ``'HTTP_'`` prefix to the name. For example, if your client sends a ``'X-XSRF-TOKEN'`` header, the setting should be ``'HTTP_X_XSRF_TOKEN'``."
+    },
+    "target": {
+      "other": "Som för andra HTTP-huvuden i ``request.META`` normaliseras namnet som tas emot från servern genom att alla tecken görs till versaler, bindestreck ersätts med understreck och prefixet ``'HTTP_'`` läggs till. Om klienten till exempel skickar huvudet ``'X-XSRF-TOKEN'`` ska inställningen vara ``'HTTP_X_XSRF_TOKEN'``."
+    },
+    "previous_target": {
+      "other": "Som med andra HTTP-rubriker i ``request.META`` normaliseras rubriknamnet som tas emot från servern genom att konvertera alla tecken till versaler, ersätta eventuella bindestreck med understreck och lägga till ett ``'HTTP_'``-prefix till namnet. Om klienten t.ex. skickar ett ``'X-XSRF-TOKEN'``-huvud, bör inställningen vara ``'HTTP_X_XSRF_TOKEN'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fe55536aa803803b6de5b3aaf427fc42",
+    "source": {
+      "other": "A list of trusted origins for unsafe requests (e.g. ``POST``)."
+    },
+    "target": {
+      "other": "En lista över betrodda ursprung för osäkra begäranden, till exempel ``POST``."
+    },
+    "previous_target": {
+      "other": "En lista över betrodda ursprung för osäkra förfrågningar (t.ex. ``POST``)."
+    },
+    "readback_verified": true
   }
 ]
