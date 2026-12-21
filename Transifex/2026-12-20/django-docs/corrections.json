@@ -86604,5 +86604,187 @@
       "other": "För konsekvens med icke-multipart-förfrågningar, ``MultiPartParser.parse()`` lämnar nu ``request.POST`` oföränderlig. Om du ändrar den ``QueryDict``, måste du nu först kopiera den, t.ex. ``request.POST.copy()``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f6cec72bac619eac246c2e30745bc0a",
+    "source": {
+      "other": "File-like objects (e.g., :class:`~io.StringIO` and :class:`~io.BytesIO`) uploaded to an :class:`~django.db.models.ImageField` using the test client now require a ``name`` attribute with a value that passes the :data:`~django.core.validators.validate_image_file_extension` validator. See the note in :meth:`.Client.post`."
+    },
+    "target": {
+      "other": "Filliknande objekt (t.ex. :class:`~io.StringIO` och :class:`~io.BytesIO`) som laddas upp till ett :class:`~django.db.models.ImageField` med testklienten kräver nu ett attribut ``name`` vars värde godkänns av valideraren :data:`~django.core.validators.validate_image_file_extension`. Se anmärkningen i :meth:`.Client.post`."
+    },
+    "previous_target": {
+      "other": "Filliknande objekt (t.ex. :class:`~io.StringIO` och :class:`~io.BytesIO`) som laddas upp till en :class:`~django.db.models.ImageField` med hjälp av testklienten kräver nu ett ``name``-attribut med ett värde som passerar :data:`~django.core.validators.validate_image_file_extension`-validatorn. Se anmärkningen i :meth:`.Client.post`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7230e748f98773d771da3ad561d812d8",
+    "source": {
+      "other": ":class:`~django.db.models.FileField` now moves rather than copies the file it receives. With the default file upload settings, files larger than :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE` now have the same permissions as temporary files (often ``0o600``) rather than the system's standard umask (often ``0o6644``). Set the :setting:`FILE_UPLOAD_PERMISSIONS` if you need the same permission regardless of file size."
+    },
+    "target": {
+      "other": ":class:`~django.db.models.FileField` flyttar nu den fil det tar emot. Med standardinställningarna för filuppladdning får filer som är större än :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE` nu samma behörigheter som temporära filer (ofta ``0o600``), i enlighet med vilka behörigheter som systemets umask medger. Ange :setting:`FILE_UPLOAD_PERMISSIONS` om du behöver samma behörigheter oavsett filstorlek."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.FileField` flyttar nu snarare än kopierar den fil den tar emot. Med standardinställningarna för filuppladdning har filer som är större än :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE` nu samma behörigheter som temporära filer (ofta ``0o600``) i stället för systemets standard-umask (ofta ``0o6644``). Ange :setting:`FILE_UPLOAD_PERMISSIONS` om du vill ha samma behörighet oavsett filstorlek."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7307e245df9abb4fcf486decbcd5bebc",
+    "source": {
+      "other": "Features deprecated in 1.11"
+    },
+    "target": {
+      "other": "Funktioner som fasas ut i 1.11"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 1.11"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:050743a13d3416c96d49335fb51813a7",
+    "source": {
+      "other": "``models.permalink()`` decorator"
+    },
+    "target": {
+      "other": "Dekoratorn ``models.permalink()``"
+    },
+    "previous_target": {
+      "other": "``modeller.permalink()`` dekorator"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a682ebfcb10aec2a7d1d88a8deb23bd",
+    "source": {
+      "other": "Use :func:`django.urls.reverse` instead. For example::"
+    },
+    "target": {
+      "other": "Använd :func:`django.urls.reverse` i stället. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Använd :func:`django.urls.reverse` istället. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d820a96958b9ec04d2e4b20577e3b24",
+    "source": {
+      "other": "``contrib.auth``’s ``login()`` and ``logout()`` function-based views are deprecated in favor of new class-based views :class:`~django.contrib.auth.views.LoginView` and :class:`~django.contrib.auth.views.LogoutView`."
+    },
+    "target": {
+      "other": "De funktionsbaserade vyerna ``login()`` och ``logout()`` i ``contrib.auth`` fasas ut till förmån för de nya klassbaserade vyerna :class:`~django.contrib.auth.views.LoginView` och :class:`~django.contrib.auth.views.LogoutView`."
+    },
+    "previous_target": {
+      "other": "``contrib.auth``'s funktionsbaserade vyer ``login()`` och ``logout()`` är avförda till förmån för nya klassbaserade vyer :class:`~django.contrib.auth.views.LoginView` och :class:`~django.contrib.auth.views.LogoutView`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce8cb8d5bf75f897b14f14f8b76afd3a",
+    "source": {
+      "other": "The unused ``extra_context`` parameter of ``contrib.auth.views.logout_then_login()``  is deprecated."
+    },
+    "target": {
+      "other": "Den oanvända parametern ``extra_context`` i ``contrib.auth.views.logout_then_login()`` fasas ut."
+    },
+    "previous_target": {
+      "other": "Den oanvända parametern ``extra_context`` i ``contrib.auth.views.logout_then_login()`` är föråldrad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d27c4c5c27c8d6f86d986082244302c1",
+    "source": {
+      "other": "``django.utils.translation.string_concat()`` is deprecated in favor of :func:`django.utils.text.format_lazy`. ``string_concat(*strings)`` can be replaced by ``format_lazy('{}' * len(strings), *strings)``."
+    },
+    "target": {
+      "other": "``django.utils.translation.string_concat()`` fasas ut till förmån för :func:`django.utils.text.format_lazy`. ``string_concat(*strings)`` kan ersättas med ``format_lazy('{}' * len(strings), *strings)``."
+    },
+    "previous_target": {
+      "other": "``django.utils.translation.string_concat()`` är föråldrad till förmån för :func:`django.utils.text.format_lazy`. ``string_concat(*strings)`` kan ersättas av ``format_lazy('{}' * len(strings), *strings)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:151e4a43be82c43330d2514ab12db06f",
+    "source": {
+      "other": "For the ``PyLibMCCache`` cache backend, passing ``pylibmc`` behavior settings as top-level attributes of ``OPTIONS`` is deprecated. Set them under a ``behaviors`` key within ``OPTIONS`` instead."
+    },
+    "target": {
+      "other": "För cachemodulen ``PyLibMCCache`` fasas möjligheten att ange beteendeinställningar för ``pylibmc`` som attribut på översta nivån i ``OPTIONS`` ut. Ange dem i stället under nyckeln ``behaviors`` i ``OPTIONS``."
+    },
+    "previous_target": {
+      "other": "För cache-backend ``PyLibMCCache`` är det föråldrat att skicka ``pylibmc`` beteendeinställningar som toppnivåattribut för ``OPTIONS``. Ställ in dem under en ``behaviors`` nyckel inom ``OPTIONS`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f02afcce6bd0bbaa9481a32fd5dcf58e",
+    "source": {
+      "other": "The ``host`` parameter of ``django.utils.http.is_safe_url()`` is deprecated in favor of the new ``allowed_hosts`` parameter."
+    },
+    "target": {
+      "other": "Parametern ``host`` i ``django.utils.http.is_safe_url()`` fasas ut till förmån för den nya parametern ``allowed_hosts``."
+    },
+    "previous_target": {
+      "other": "Parametern ``host`` i ``django.utils.http.is_safe_url()`` är föråldrad till förmån för den nya parametern ``allowed_hosts``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e323e73fa5e2d271c4ddedc77b157e55",
+    "source": {
+      "other": "Silencing exceptions raised while rendering the :ttag:`{% include %} <include>` template tag is deprecated as the behavior is often more confusing than helpful. In Django 2.1, the exception will be raised."
+    },
+    "target": {
+      "other": "Möjligheten att tysta undantag som uppstår när malltaggen :ttag:`{% include %} <include>` renderas fasas ut eftersom beteendet ofta förvirrar mer än det hjälper. I Django 2.1 kommer undantaget att utlösas."
+    },
+    "previous_target": {
+      "other": "Att tysta undantag som uppstår vid rendering av :ttag:`{% include %} <include>` malltagg är avskriven eftersom beteendet ofta är mer förvirrande än hjälpsamt. I Django 2.1 kommer undantaget att tas upp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f49df76e7bfd6bac4f646d5c9469671",
+    "source": {
+      "other": "``DatabaseIntrospection.get_indexes()`` is deprecated in favor of ``DatabaseIntrospection.get_constraints()``."
+    },
+    "target": {
+      "other": "``DatabaseIntrospection.get_indexes()`` fasas ut till förmån för ``DatabaseIntrospection.get_constraints()``."
+    },
+    "previous_target": {
+      "other": "``DatabaseIntrospection.get_indexes()`` är föråldrad till förmån för ``DatabaseIntrospection.get_constraints()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:38f8c969df6a5489297e14ff2586e522",
+    "source": {
+      "other": "The ``USE_ETAGS`` setting is deprecated in favor of :class:`~django.middleware.http.ConditionalGetMiddleware` which now adds the ``ETag`` header to responses regardless of the setting. ``CommonMiddleware`` and ``django.utils.cache.patch_response_headers()`` will no longer set ETags when the deprecation ends."
+    },
+    "target": {
+      "other": "Inställningen ``USE_ETAGS`` fasas ut till förmån för :class:`~django.middleware.http.ConditionalGetMiddleware`, som nu lägger till huvudet ``ETag`` i svar oavsett inställningen. När utfasningsperioden är slut kommer ``CommonMiddleware`` och ``django.utils.cache.patch_response_headers()`` inte längre att ange ETag."
+    },
+    "previous_target": {
+      "other": "Inställningen ``USE_ETAGS`` är utfasad till förmån för :class:`~django.middleware.http.ConditionalGetMiddleware`` som nu lägger till ``ETag``-rubriken till svar oavsett inställning. ``CommonMiddleware`` och ``django.utils.cache.patch_response_headers()`` kommer inte längre att ställa in ETags när föråldringen upphör."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2f97df2def798f1d017b66284fb5d05b",
+    "source": {
+      "other": "Using regular expression groups with ``iLmsu#`` in ``url()`` is deprecated. The only group that's useful is ``(?i)`` for case-insensitive URLs, however, case-insensitive URLs aren't a good practice because they create multiple entries for search engines, for example. An alternative solution could be to create a :data:`~django.conf.urls.handler404` that looks for uppercase characters in the URL and redirects to a lowercase equivalent."
+    },
+    "target": {
+      "other": "Användning av grupper i reguljära uttryck med ``iLmsu#`` i ``url()`` fasas ut. Den enda användbara gruppen är ``(?i)`` för skiftlägesokänsliga URL:er. Sådana URL:er är dock olämpliga eftersom de exempelvis skapar flera poster för sökmotorer. En alternativ lösning är att skapa en :data:`~django.conf.urls.handler404` som letar efter versaler i URL:en och omdirigerar till en motsvarighet med gemener."
+    },
+    "previous_target": {
+      "other": "Att använda grupper av reguljära uttryck med ``iLmsu#`` i ``url()`` är föråldrat. Den enda gruppen som är användbar är ``(?i)`` för skiftlägesokänsliga webbadresser, men skiftlägesokänsliga webbadresser är inte en bra praxis eftersom de skapar flera poster för sökmotorer, till exempel. En alternativ lösning kan vara att skapa en :data:`~django.conf.urls.handler404` som letar efter versaler i URL:en och omdirigerar till en motsvarighet med gemener."
+    },
+    "readback_verified": true
   }
 ]
