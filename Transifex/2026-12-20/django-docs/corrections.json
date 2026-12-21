@@ -53259,5 +53259,96 @@
       "other": "Vissa webbläsare har möjlighet att isolera toppnivåfönster från andra dokument genom att placera dem i en separat webbläsarkontextgrupp baserat på värdet i rubriken COOP (Cross-Origin Opener Policy). Om ett dokument som är isolerat på detta sätt öppnar ett popup-fönster med flera ursprung, kommer popup-fönstrets egenskap ``window.opener`` att vara ``null``. Att isolera fönster med hjälp av COOP är ett djupförsvarsskydd mot cross-origin-attacker, särskilt sådana som Spectre som möjliggjorde exfiltrering av data som laddats in i en delad webbläsarkontext."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ad32eb0de5d13ece963344e5697e8e23",
+    "source": {
+      "other": "``same-origin-allow-popups``"
+    },
+    "target": {
+      "other": "``same-origin-allow-popups``"
+    },
+    "previous_target": {
+      "other": "samma-ursprung-tillåt-popups"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:03c49e40e7e45cb5ee14aac32b9700f8",
+    "source": {
+      "other": "Allows the document to be added to its opener's browsing context group unless the opener itself has a COOP of ``same-origin`` or ``same-origin-allow-popups``."
+    },
+    "target": {
+      "other": "Tillåter att dokumentet läggs till i öppnarens webbläsarkontextgrupp om inte öppnaren själv har en COOP med värdet ``same-origin`` eller ``same-origin-allow-popups``."
+    },
+    "previous_target": {
+      "other": "Tillåter att dokumentet läggs till i öppnarens bläddringskontextgrupp om inte öppnaren själv har en COOP av ``samme-origin`` eller ``samme-origin-allow-popups``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:133f46920e3384e417919b172f083af4",
+    "source": {
+      "other": "Note that in most deployment situations where Django isn't involved in serving user-uploaded files, this setting won't help you. For example, if your :setting:`MEDIA_URL` is served directly by your front-end web server (nginx, Apache, etc.) then you'd want to set this header there. On the other hand, if you are using Django to do something like require authorization in order to download files and you cannot set the header using your web server, this setting will be useful."
+    },
+    "target": {
+      "other": "Observera att inställningen inte hjälper i de flesta driftsmiljöer där Django inte tillhandahåller filer som användare har laddat upp. Om :setting:`MEDIA_URL` exempelvis tillhandahålls direkt av webbservern framför Django (nginx, Apache osv.) bör du ange huvudet där. Om du däremot använder Django för att exempelvis kräva behörighet för att ladda ned filer och inte kan ange huvudet i webbservern är inställningen användbar."
+    },
+    "previous_target": {
+      "other": "Observera att i de flesta distributionssituationer där Django inte är inblandad i att servera filer som laddats upp av användaren, kommer den här inställningen inte att hjälpa dig. Till exempel:, om din :setting:`MEDIA_URL` serveras direkt av din front-end webbserver (nginx, Apache, etc.) så skulle du vilja ställa in den här rubriken där. Å andra sidan, om du använder Django för att göra något som att kräva auktorisering för att ladda ner filer och du inte kan ställa in rubriken med din webbserver, kommer den här inställningen att vara användbar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:27c7b584b135013ccfd20f75e8d1e2ad",
+    "source": {
+      "other": "For performance reasons, it's preferable to do these redirects outside of Django, in a front-end load balancer or reverse-proxy server such as `nginx`_. :setting:`SECURE_SSL_REDIRECT` is intended for the deployment situations where this isn't an option."
+    },
+    "target": {
+      "other": "Av prestandaskäl är det bättre att göra dessa omdirigeringar utanför Django, i en främre lastbalanserare eller omvänd proxyserver som `nginx`_. :setting:`SECURE_SSL_REDIRECT` är avsedd för driftsmiljöer där detta inte är ett alternativ."
+    },
+    "previous_target": {
+      "other": "Av prestandaskäl är det att föredra att göra dessa omdirigeringar utanför Django, i en front-end lastbalanserare eller omvänd proxyserver som `nginx`_. :setting:`SECURE_SSL_REDIRECT` är avsedd för distributionssituationer där detta inte är ett alternativ."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4caf4aa082adfc7471fdeefd44759d9a",
+    "source": {
+      "other": "If you are deployed behind a load-balancer or reverse-proxy server and Django can't seem to tell when a request actually is already secure, you may need to set the :setting:`SECURE_PROXY_SSL_HEADER` setting."
+    },
+    "target": {
+      "other": "Om systemet körs bakom en lastbalanserare eller omvänd proxyserver och Django inte verkar kunna avgöra när en begäran redan är säker kan du behöva ställa in :setting:`SECURE_PROXY_SSL_HEADER`."
+    },
+    "previous_target": {
+      "other": "Om du är placerad bakom en lastbalanserare eller omvänd proxyserver och Django inte verkar kunna avgöra när en begäran faktiskt redan är säker, kan du behöva ställa in :setting:`SECURE_PROXY_SSL_HEADER`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f36c86d3f3f15ff3ee7e90848ff98f82",
+    "source": {
+      "other": "Authentication middleware"
+    },
+    "target": {
+      "other": "Mellanprogram för autentisering"
+    },
+    "previous_target": {
+      "other": "Middleware för autentisering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:be88fc8aa77939ab5b58db900636b306",
+    "source": {
+      "other": "Subclass the middleware and override the following attributes and methods to customize behavior for unauthenticated requests."
+    },
+    "target": {
+      "other": "Skapa en underklass till mellanprogrammet och åsidosätt följande attribut och metoder för att anpassa beteendet för begäranden som inte är autentiserade."
+    },
+    "previous_target": {
+      "other": "Subklassa mellanvaran och åsidosätt följande attribut och metoder för att anpassa beteendet för oautentiserade begäranden."
+    },
+    "readback_verified": true
   }
 ]
