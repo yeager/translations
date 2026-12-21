@@ -17730,5 +17730,395 @@
     "new": [
       "Spela upp en del av en sampling"
     ]
+  },
+  {
+    "id": 7055790,
+    "context": "7055790",
+    "source": [
+      "So, how do we code Sonic Pi to play a sample back in a different order? To answer this question we need to take a look at the `start:` and `finish:` opts for `sample`. These let us control the start and finish positions of our playback of the numbers which represent the sound. The values for both of these opts are represented as a number between `0` and `1` where `0` represents the start of the sample and `1` is the end. So, to play the first half of the Amen Break, we just need to specify a `finish:` of `0.5`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur kodar vi då Sonic Pi så att det spelar upp en sampling i en annan ordning? För att svara behöver vi titta på tillvalen `start:` och `finish:` för `sample`. De styr var uppspelningen av talen som representerar ljudet börjar och slutar. Båda tillvalen anges med ett tal mellan `0` och `1`, där `0` är samplingens början och `1` dess slut. För att spela första halvan av Amen Break behöver vi bara ange `finish:` till `0.5`:"
+    ]
+  },
+  {
+    "id": 7055791,
+    "context": "7055791",
+    "source": [
+      "We can add in a `start:` value to play an even smaller section of the sample:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan lägga till ett `start:`-värde för att spela upp en ännu mindre del av samplingen:"
+    ]
+  },
+  {
+    "id": 7055792,
+    "context": "7055792",
+    "source": [
+      "sample :loop_amen, start: 0.25, finish: 0.5"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :loop_amen, start: 0.25, finish: 0.5"
+    ]
+  },
+  {
+    "id": 7055793,
+    "context": "7055793",
+    "source": [
+      "For fun, you can even have the `finish:` opt's value be *before* `start:` and it will play the section backwards:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För skojs skull kan du till och med sätta `finish:` *före* `start:`. Då spelas avsnittet baklänges:"
+    ]
+  },
+  {
+    "id": 7055794,
+    "context": "7055794",
+    "source": [
+      "sample :loop_amen, start: 0.5, finish: 0.25"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :loop_amen, start: 0.5, finish: 0.25"
+    ]
+  },
+  {
+    "id": 7055795,
+    "context": "7055795",
+    "source": [
+      "Re-ordering Sample Playback"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra uppspelningsordningen"
+    ]
+  },
+  {
+    "id": 7055796,
+    "context": "7055796",
+    "source": [
+      "Now that we know that a sample is simply a list of numbers that can be played back in any order and also how to play a specific part of a sample we can now start having fun playing a sample back in the 'wrong' order."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu vet vi att en sampling bara är en lista med tal som kan spelas upp i valfri ordning och hur man spelar en viss del av den. Då kan vi börja ha kul med att spela upp den i ”fel” ordning."
+    ]
+  },
+  {
+    "id": 7055798,
+    "context": "7055798",
+    "source": [
+      "Let's take our Amen Break and chop it up into 8 equally-sized slices and then shuffle the pieces around. Take a look at the diagram: at the top A) represents the graph of our original sample data. Chopping it into 8 slices gives us B) - notice that we've given each slice a different colour to help distinguish them. You can see each slice's start and finish values at the top. Finally C) is one possible re-ordering of the slices. We can then play this back to create a new beat. Take a look at the code to do this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi delar upp vår Amen Break i 8 lika stora skivor och blandar dem sedan. Titta på figuren. Överst visar A) diagrammet för ursprungliga samplingsdata. När vi delar upp dem i 8 skivor får vi B). Lägg märke till att varje skiva har fått en egen färg så att de går att skilja åt. Överst ser du varje skivas start- och slutvärden. C) visar slutligen en möjlig omordning av skivorna. Vi kan spela upp dem så och skapa ett nytt komp. Titta på koden som gör detta:"
+    ]
+  },
+  {
+    "id": 7055799,
+    "context": "7055799",
+    "source": [
+      "live_loop :beat_slicer do\n  slice_idx = rand_i(8)\n  slice_size = 0.125\n  s = slice_idx * slice_size\n  f = s + slice_size\n  sample :loop_amen, start: s, finish: f\n  sleep sample_duration :loop_amen, start: s, finish: f\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :beat_slicer do\n  slice_idx = rand_i(8)\n  slice_size = 0.125\n  s = slice_idx * slice_size\n  f = s + slice_size\n  sample :loop_amen, start: s, finish: f\n  sleep sample_duration :loop_amen, start: s, finish: f\nend"
+    ]
+  },
+  {
+    "id": 7055800,
+    "context": "7055800",
+    "source": [
+      "we choose a random slice to play which should be a random number between 0 and 7 (remember that we start counting at 0). Sonic Pi has a handy function for exactly this: `rand_i(8)`. We then store this random slice index in the variable `slice_idx`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi väljer en slumpmässig skiva att spela, vilket ska vara ett tal mellan 0 och 7 (kom ihåg att vi börjar räkna vid 0). Sonic Pi har en praktisk funktion för just detta, `rand_i(8)`. Sedan lagrar vi skivans slumpmässiga index i variabeln `slice_idx`."
+    ]
+  },
+  {
+    "id": 7055801,
+    "context": "7055801",
+    "source": [
+      "We define our `slice_size` which is 1/8 or 0.125. The `slice_size` is necessary for us to convert our `slice_idx` into a value between 0 and 1 so we can use it as our `start:` opt."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi definierar `slice_size` till 1/8 eller 0.125. Värdet `slice_size` behövs för att omvandla `slice_idx` till ett värde mellan 0 och 1 som vi kan använda som `start:`."
+    ]
+  },
+  {
+    "id": 7055802,
+    "context": "7055802",
+    "source": [
+      "We calculate the start position `s` by multiplying the `slice_idx` by the `slice_size`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi beräknar startpositionen `s` genom att multiplicera `slice_idx` med `slice_size`."
+    ]
+  },
+  {
+    "id": 7055803,
+    "context": "7055803",
+    "source": [
+      "We calculate the finish position `f` by adding the `slice_size` to the start position `s`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi beräknar slutpositionen `f` genom att lägga `slice_size` till startpositionen `s`."
+    ]
+  },
+  {
+    "id": 7055804,
+    "context": "7055804",
+    "source": [
+      "We can now play the sample slice by plugging in the `s` and `f` values into the `start:` and `finish:` opts for `sample`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu kan vi spela skivan genom att sätta in värdena `s` och `f` i tillvalen `start:` och `finish:` för `sample`."
+    ]
+  },
+  {
+    "id": 7055805,
+    "context": "7055805",
+    "source": [
+      "Before we play the next slice we need to know how long to `sleep` which should be the duration of the sample slice. Luckily, Sonic Pi has us covered with `sample_duration` which accepts all the same opts as `sample` and simply returns the duration. Therefore, by passing `sample_duration` our `start:` and `finish:` opts, we can find out the duration of a single slice."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Innan vi spelar nästa skiva behöver vi veta hur länge vi ska vänta med `sleep`. Det ska vara lika länge som skivan spelas. Som tur är finns `sample_duration` i Sonic Pi. Den tar samma tillval som `sample` och returnerar längden. Genom att skicka med våra `start:`- och `finish:`-värden till `sample_duration` får vi alltså längden på en enda skiva."
+    ]
+  },
+  {
+    "id": 7055806,
+    "context": "7055806",
+    "source": [
+      "We wrap all of this code in a `live_loop` so that we continue to pick new random slices to play."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi lägger all kod i en `live_loop` så att vi fortsätter välja nya slumpmässiga skivor att spela."
+    ]
+  },
+  {
+    "id": 7055807,
+    "context": "7055807",
+    "source": [
+      "Let's combine everything we've seen so far into a final example which demonstrates how we can take a similar approach to combine randomly sliced beats with some bass to create the start of an interesting track. Now it's your turn - take the code below as a starting point and see if you can take it in your own direction and create something new..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kombinerar allt vi sett i ett sista exempel som visar hur vi på liknande sätt kan kombinera slumpmässigt skivade rytmer med lite bas och få början till en intressant låt. Nu är det din tur – använd koden nedan som utgångspunkt och se om du kan skapa något eget …"
+    ]
+  },
+  {
+    "id": 7055808,
+    "context": "7055808",
+    "source": [
+      "live_loop :sliced_amen do\n  n = 8\n  s =  line(0, 1, steps: n).choose\n  f = s + (1.0 / n)\n  sample :loop_amen, beat_stretch: 2, start: s, finish: f\n  sleep 2.0  / n\nend\nlive_loop :acid_bass do\n  with_fx :reverb, room: 1, reps: 32, amp: 0.6 do\n    tick\n    n = (octs :e0, 3).look - (knit 0, 3 * 8, -4, 3 * 8).look\n    co = rrand(70, 110)\n    synth :beep, note: n + 36, release: 0.1, wave: 0, cutoff: co\n    synth :tb303, note: n, release: 0.2, wave: 0, cutoff: co\n    sleep (ring 0.125, 0.25).look\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :sliced_amen do\n  n = 8\n  s =  line(0, 1, steps: n).choose\n  f = s + (1.0 / n)\n  sample :loop_amen, beat_stretch: 2, start: s, finish: f\n  sleep 2.0  / n\nend\nlive_loop :acid_bass do\n  with_fx :reverb, room: 1, reps: 32, amp: 0.6 do\n    tick\n    n = (octs :e0, 3).look - (knit 0, 3 * 8, -4, 3 * 8).look\n    co = rrand(70, 110)\n    synth :beep, note: n + 36, release: 0.1, wave: 0, cutoff: co\n    synth :tb303, note: n, release: 0.2, wave: 0, cutoff: co\n    sleep (ring 0.125, 0.25).look\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055809,
+    "context": "7055809",
+    "source": [
+      "A.13 Code a Probabilistic Sequencer"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.13 Koda en sannolikhetsstyrd sequencer"
+    ]
+  },
+  {
+    "id": 7055810,
+    "context": "7055810",
+    "source": [
+      "Code a Probabilistic Sequencer"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Koda en sannolikhetsstyrd sequencer"
+    ]
+  },
+  {
+    "id": 7055811,
+    "context": "7055811",
+    "source": [
+      "In a previous episode of this Sonic Pi series we explored the power of randomisation to introduce variety, surprise and change into our live coded tracks and performances. For example, we randomly picked notes from a scale to create never-ending melodies. Today we're going to learn a new technique which uses randomisation for rhythm - probabilistic beats!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I ett tidigare avsnitt i Sonic Pi-serien utforskade vi hur slumpgenerering kan ge variation, överraskningar och förändring i våra livekodade låtar och framträdanden. Vi valde till exempel toner slumpmässigt ur en skala för att skapa melodier som aldrig tar slut. I dag ska vi lära oss en ny teknik som använder slumpen för rytm – sannolikhetsstyrda taktslag!"
+    ]
+  },
+  {
+    "id": 7055812,
+    "context": "7055812",
+    "source": [
+      "Probability"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sannolikhet"
+    ]
+  },
+  {
+    "id": 7055813,
+    "context": "7055813",
+    "source": [
+      "Before we can start making new beats and synth rhythms we need to take a quick dive into the basics of probability. This might sound daunting and complicated, but really it's just as simple as rolling a dice - honestly! When you take a regular 6 sided board game dice and roll it what's actually happening? Well, firstly you'll roll either a 1, 2, 3, 4, 5 or 6 with exactly the same chance of getting any of the numbers. In fact, given that it's a 6 sided dice, on average (if you roll lots and lots of times) you'll throw a 1 every 6 throws. This means you have a 1 in 6 chance of throwing a 1. We can emulate dice rolls in Sonic Pi with the fn `dice`. Let's roll one 8 times:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Innan vi kan skapa nya komp och synthrytmer behöver vi dyka ner i grunderna i sannolikhetslära. Det kanske låter avskräckande och krångligt, men det är faktiskt lika enkelt som att kasta en tärning! Vad händer när du kastar en vanlig sexsidig spel­tärning? Du får antingen 1, 2, 3, 4, 5 eller 6 med precis samma chans för varje tal. Eftersom tärningen har sex sidor får du i genomsnitt en etta vart sjätte kast om du kastar väldigt många gånger. Chansen att få en etta är alltså en på sex. Vi kan efterlikna tärningskast med funktionen `dice` i Sonic Pi. Vi kastar 8 gånger:"
+    ]
+  },
+  {
+    "id": 7055814,
+    "context": "7055814",
+    "source": [
+      "8.times do\n  puts dice\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "8.times do\n  puts dice\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055815,
+    "context": "7055815",
+    "source": [
+      "Notice how the log prints values between 1 and 6 just as if we'd rolled a real dice ourselves."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till att loggen skriver ut värden mellan 1 och 6, precis som om vi hade kastat en riktig tärning."
+    ]
+  },
+  {
+    "id": 7055816,
+    "context": "7055816",
+    "source": [
+      "Random Beats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slumpmässiga taktslag"
+    ]
+  },
+  {
+    "id": 7055817,
+    "context": "7055817",
+    "source": [
+      "Now imagine you had a drum and every time you were about to hit it you rolled a dice. If you rolled a 1, you hit the drum and if you rolled any other number you didn't. You now have a probabilistic drum machine working with a probability of 1/6! Let's hear what that sounds like:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk dig att du har en trumma och kastar en tärning varje gång du ska slå på den. Får du en etta slår du på trumman, annars låter du bli. Nu har du en sannolikhetsstyrd trummaskin med sannolikheten 1/6! Vi lyssnar på hur det låter:"
+    ]
+  },
+  {
+    "id": 7055818,
+    "context": "7055818",
+    "source": [
+      "live_loop :random_beat do\n  sample :drum_snare_hard if dice == 1\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :random_beat do\n  sample :drum_snare_hard if dice == 1\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7055819,
+    "context": "7055819",
+    "source": [
+      "Let's quickly go over each line to make sure everything is very clear. First we create a new `live_loop` called `:random_beat` which will continually repeat the two lines between `do` and `end`. The first of these lines is a call to `sample` which will play a pre-recorded sound (the `:drum_snare_hard` sound in this case). However, this line has a special conditional `if` ending. This means that the line will only be executed if the statement on the right hand side of the `if` is `true`. The statement in this case is `dice == 1`. This calls our `dice` function which, as we have seen, returns a value between 1 and 6. We then use the equality operator `==` to check to see if this value is `1`. If it is `1`, then the statement resolves to `true` and our snare drum sounds, if it isn't `1` then the statement resolves to `false` and the snare is skipped. The second line simply waits for `0.125` seconds before rolling the dice again."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi går snabbt igenom raderna. Först skapar vi en ny `live_loop` som heter `:random_beat` och som upprepar de två raderna mellan `do` och `end`. Första raden anropar `sample` för att spela ett förinspelat ljud, här `:drum_snare_hard`. Raden slutar dock med villkoret `if`. Den körs bara om uttrycket till höger om `if` är `true`. Här är uttrycket `dice == 1`. Det anropar funktionen `dice` som, vilket vi sett, returnerar ett värde mellan `1` och 6. Sedan använder vi likhetsoperatorn `==` för att kontrollera om värdet är `1`. Om värdet är `1` blir uttrycket `true` och virveltrumman låter. Annars blir det `false` och trumslaget hoppas över. Den andra raden väntar helt enkelt `0.125` sekunder innan tärningen kastas igen."
+    ]
+  },
+  {
+    "id": 7055820,
+    "context": "7055820",
+    "source": [
+      "Changing Probabilities"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra sannolikheten"
+    ]
   }
 ]

@@ -6439,3 +6439,152 @@
 +++ 7055789 (sv)
 @@ -0,0 +1 @@
 +Spela upp en del av en sampling
+--- 7055790
++++ 7055790 (sv)
+@@ -0,0 +1 @@
++Hur kodar vi då Sonic Pi så att det spelar upp en sampling i en annan ordning? För att svara behöver vi titta på tillvalen `start:` och `finish:` för `sample`. De styr var uppspelningen av talen som representerar ljudet börjar och slutar. Båda tillvalen anges med ett tal mellan `0` och `1`, där `0` är samplingens början och `1` dess slut. För att spela första halvan av Amen Break behöver vi bara ange `finish:` till `0.5`:
+--- 7055791
++++ 7055791 (sv)
+@@ -0,0 +1 @@
++Vi kan lägga till ett `start:`-värde för att spela upp en ännu mindre del av samplingen:
+--- 7055792
++++ 7055792 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.25, finish: 0.5
+--- 7055793
++++ 7055793 (sv)
+@@ -0,0 +1 @@
++För skojs skull kan du till och med sätta `finish:` *före* `start:`. Då spelas avsnittet baklänges:
+--- 7055794
++++ 7055794 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.5, finish: 0.25
+--- 7055795
++++ 7055795 (sv)
+@@ -0,0 +1 @@
++Ändra uppspelningsordningen
+--- 7055796
++++ 7055796 (sv)
+@@ -0,0 +1 @@
++Nu vet vi att en sampling bara är en lista med tal som kan spelas upp i valfri ordning och hur man spelar en viss del av den. Då kan vi börja ha kul med att spela upp den i ”fel” ordning.
+--- 7055798
++++ 7055798 (sv)
+@@ -0,0 +1 @@
++Vi delar upp vår Amen Break i 8 lika stora skivor och blandar dem sedan. Titta på figuren. Överst visar A) diagrammet för ursprungliga samplingsdata. När vi delar upp dem i 8 skivor får vi B). Lägg märke till att varje skiva har fått en egen färg så att de går att skilja åt. Överst ser du varje skivas start- och slutvärden. C) visar slutligen en möjlig omordning av skivorna. Vi kan spela upp dem så och skapa ett nytt komp. Titta på koden som gör detta:
+--- 7055799
++++ 7055799 (sv)
+@@ -0,0 +1,8 @@
++live_loop :beat_slicer do
++  slice_idx = rand_i(8)
++  slice_size = 0.125
++  s = slice_idx * slice_size
++  f = s + slice_size
++  sample :loop_amen, start: s, finish: f
++  sleep sample_duration :loop_amen, start: s, finish: f
++end
+--- 7055800
++++ 7055800 (sv)
+@@ -0,0 +1 @@
++Vi väljer en slumpmässig skiva att spela, vilket ska vara ett tal mellan 0 och 7 (kom ihåg att vi börjar räkna vid 0). Sonic Pi har en praktisk funktion för just detta, `rand_i(8)`. Sedan lagrar vi skivans slumpmässiga index i variabeln `slice_idx`.
+--- 7055801
++++ 7055801 (sv)
+@@ -0,0 +1 @@
++Vi definierar `slice_size` till 1/8 eller 0.125. Värdet `slice_size` behövs för att omvandla `slice_idx` till ett värde mellan 0 och 1 som vi kan använda som `start:`.
+--- 7055802
++++ 7055802 (sv)
+@@ -0,0 +1 @@
++Vi beräknar startpositionen `s` genom att multiplicera `slice_idx` med `slice_size`.
+--- 7055803
++++ 7055803 (sv)
+@@ -0,0 +1 @@
++Vi beräknar slutpositionen `f` genom att lägga `slice_size` till startpositionen `s`.
+--- 7055804
++++ 7055804 (sv)
+@@ -0,0 +1 @@
++Nu kan vi spela skivan genom att sätta in värdena `s` och `f` i tillvalen `start:` och `finish:` för `sample`.
+--- 7055805
++++ 7055805 (sv)
+@@ -0,0 +1 @@
++Innan vi spelar nästa skiva behöver vi veta hur länge vi ska vänta med `sleep`. Det ska vara lika länge som skivan spelas. Som tur är finns `sample_duration` i Sonic Pi. Den tar samma tillval som `sample` och returnerar längden. Genom att skicka med våra `start:`- och `finish:`-värden till `sample_duration` får vi alltså längden på en enda skiva.
+--- 7055806
++++ 7055806 (sv)
+@@ -0,0 +1 @@
++Vi lägger all kod i en `live_loop` så att vi fortsätter välja nya slumpmässiga skivor att spela.
+--- 7055807
++++ 7055807 (sv)
+@@ -0,0 +1 @@
++Vi kombinerar allt vi sett i ett sista exempel som visar hur vi på liknande sätt kan kombinera slumpmässigt skivade rytmer med lite bas och få början till en intressant låt. Nu är det din tur – använd koden nedan som utgångspunkt och se om du kan skapa något eget …
+--- 7055808
++++ 7055808 (sv)
+@@ -0,0 +1,17 @@
++live_loop :sliced_amen do
++  n = 8
++  s =  line(0, 1, steps: n).choose
++  f = s + (1.0 / n)
++  sample :loop_amen, beat_stretch: 2, start: s, finish: f
++  sleep 2.0  / n
++end
++live_loop :acid_bass do
++  with_fx :reverb, room: 1, reps: 32, amp: 0.6 do
++    tick
++    n = (octs :e0, 3).look - (knit 0, 3 * 8, -4, 3 * 8).look
++    co = rrand(70, 110)
++    synth :beep, note: n + 36, release: 0.1, wave: 0, cutoff: co
++    synth :tb303, note: n, release: 0.2, wave: 0, cutoff: co
++    sleep (ring 0.125, 0.25).look
++  end
++end
+--- 7055809
++++ 7055809 (sv)
+@@ -0,0 +1 @@
++A.13 Koda en sannolikhetsstyrd sequencer
+--- 7055810
++++ 7055810 (sv)
+@@ -0,0 +1 @@
++Koda en sannolikhetsstyrd sequencer
+--- 7055811
++++ 7055811 (sv)
+@@ -0,0 +1 @@
++I ett tidigare avsnitt i Sonic Pi-serien utforskade vi hur slumpgenerering kan ge variation, överraskningar och förändring i våra livekodade låtar och framträdanden. Vi valde till exempel toner slumpmässigt ur en skala för att skapa melodier som aldrig tar slut. I dag ska vi lära oss en ny teknik som använder slumpen för rytm – sannolikhetsstyrda taktslag!
+--- 7055812
++++ 7055812 (sv)
+@@ -0,0 +1 @@
++Sannolikhet
+--- 7055813
++++ 7055813 (sv)
+@@ -0,0 +1 @@
++Innan vi kan skapa nya komp och synthrytmer behöver vi dyka ner i grunderna i sannolikhetslära. Det kanske låter avskräckande och krångligt, men det är faktiskt lika enkelt som att kasta en tärning! Vad händer när du kastar en vanlig sexsidig spel­tärning? Du får antingen 1, 2, 3, 4, 5 eller 6 med precis samma chans för varje tal. Eftersom tärningen har sex sidor får du i genomsnitt en etta vart sjätte kast om du kastar väldigt många gånger. Chansen att få en etta är alltså en på sex. Vi kan efterlikna tärningskast med funktionen `dice` i Sonic Pi. Vi kastar 8 gånger:
+--- 7055814
++++ 7055814 (sv)
+@@ -0,0 +1,4 @@
++8.times do
++  puts dice
++  sleep 1
++end
+--- 7055815
++++ 7055815 (sv)
+@@ -0,0 +1 @@
++Lägg märke till att loggen skriver ut värden mellan 1 och 6, precis som om vi hade kastat en riktig tärning.
+--- 7055816
++++ 7055816 (sv)
+@@ -0,0 +1 @@
++Slumpmässiga taktslag
+--- 7055817
++++ 7055817 (sv)
+@@ -0,0 +1 @@
++Tänk dig att du har en trumma och kastar en tärning varje gång du ska slå på den. Får du en etta slår du på trumman, annars låter du bli. Nu har du en sannolikhetsstyrd trummaskin med sannolikheten 1/6! Vi lyssnar på hur det låter:
+--- 7055818
++++ 7055818 (sv)
+@@ -0,0 +1,4 @@
++live_loop :random_beat do
++  sample :drum_snare_hard if dice == 1
++  sleep 0.125
++end
+--- 7055819
++++ 7055819 (sv)
+@@ -0,0 +1 @@
++Vi går snabbt igenom raderna. Först skapar vi en ny `live_loop` som heter `:random_beat` och som upprepar de två raderna mellan `do` och `end`. Första raden anropar `sample` för att spela ett förinspelat ljud, här `:drum_snare_hard`. Raden slutar dock med villkoret `if`. Den körs bara om uttrycket till höger om `if` är `true`. Här är uttrycket `dice == 1`. Det anropar funktionen `dice` som, vilket vi sett, returnerar ett värde mellan `1` och 6. Sedan använder vi likhetsoperatorn `==` för att kontrollera om värdet är `1`. Om värdet är `1` blir uttrycket `true` och virveltrumman låter. Annars blir det `false` och trumslaget hoppas över. Den andra raden väntar helt enkelt `0.125` sekunder innan tärningen kastas igen.
+--- 7055820
++++ 7055820 (sv)
+@@ -0,0 +1 @@
++Ändra sannolikheten
