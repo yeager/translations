@@ -96393,5 +96393,109 @@
       "other": "Om du behöver både Django <= 1.6 och 1.7-kompatibilitet kan du inte använda :meth:`Form.add_error() <django.forms.Form.add_error()>` eftersom det inte var tillgängligt före Django 1.7, men du kan använda följande lösning för att konvertera valfri ``lista`` till ``ErrorList``::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:99faf829c497a7a4e284ec3fcf99b843",
+    "source": {
+      "other": "In previous versions of Django, it was possible to use ``db_manager(using=None)`` on a model manager instance to obtain a manager instance using default routing behavior, overriding any manually specified database routing. In Django 1.7, a value of ``None`` passed to db_manager will produce a router that *retains* any manually assigned database routing -- the manager will *not* be reset. This was necessary to resolve an inconsistency in the way routing information cascaded over joins. See :ticket:`13724` for more details."
+    },
+    "target": {
+      "other": "I tidigare versioner av Django kunde du använda ``db_manager(using=None)`` på en modellhanterare för att få en hanterare med standardroutning och åsidosätta manuellt angiven databasroutning. I Django 1.7 ger ``None`` till db_manager en router som *behåller* all manuellt tilldelad databasroutning. Hanteraren *återställs inte*. Ändringen behövdes för att lösa en inkonsekvens i hur routningsinformation fördes vidare genom join-kopplingar. Se :ticket:`13724` för mer information."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner av Django var det möjligt att använda ``db_manager(using=None)`` på en modellhanterarinstans för att få en hanterarinstans som använder standardroutingbeteende och åsidosätter all manuellt specificerad databasrouting. I Django 1.7 kommer ett värde på ``None`` som skickas till db_manager att producera en router som *behåller* all manuellt tilldelad databasrouting - hanteraren kommer *inte* att återställas. Detta var nödvändigt för att lösa en inkonsekvens i hur routningsinformation kaskadkopplades över sammanfogningar. Se :ticket:`13724` för mer detaljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f274bf681d61832f5df2a51c000fe6d",
+    "source": {
+      "other": "``remove()`` and ``clear()`` methods of related managers"
+    },
+    "target": {
+      "other": "Metoderna ``remove()`` och ``clear()`` för relaterade hanterare"
+    },
+    "previous_target": {
+      "other": "metoderna ``remove()`` och ``clear()`` för relaterade förvaltare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dc2619d32e067c8f74b1ec10aababa58",
+    "source": {
+      "other": "Fixing the issues introduced some backward incompatible changes:"
+    },
+    "target": {
+      "other": "När problemen åtgärdades infördes vissa bakåtinkompatibla ändringar:"
+    },
+    "previous_target": {
+      "other": "Genom att åtgärda problemen infördes vissa ändringar som inte var kompatibla bakåt i tiden:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c217fb5a780431f77ec553a78eeca7c",
+    "source": {
+      "other": "The ``remove()`` and ``clear()`` methods for ``GenericForeignKey`` related managers now perform bulk delete. The ``Model.delete()`` method isn't called on each instance anymore. You can use the ``bulk=False`` keyword argument to revert to the previous behavior."
+    },
+    "target": {
+      "other": "Metoderna ``remove()`` och ``clear()`` för relaterade hanterare för ``GenericForeignKey`` utför nu massborttagning. Metoden ``Model.delete()`` anropas inte längre för varje instans. Du kan använda nyckelordsargumentet ``bulk=False`` för att återgå till det tidigare beteendet."
+    },
+    "previous_target": {
+      "other": "Metoderna ``remove()`` och ``clear()`` för ``GenericForeignKey`` relaterade managers utför nu bulk delete. Metoden ``Model.delete()`` anropas inte längre på varje instans. Du kan använda nyckelordsargumentet ``bulk=False`` för att återgå till det tidigare beteendet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:05d4668aa2ecc740f6a65ae3a55a1a71",
+    "source": {
+      "other": "Note also that the admin login form has been updated to not contain the ``this_is_the_login_form`` field (now unused) and the ``ValidationError`` code has been set to the more regular ``invalid_login`` key."
+    },
+    "target": {
+      "other": "Observera också att administrationsgränssnittets inloggningsformulär inte längre innehåller fältet ``this_is_the_login_form`` (som nu är oanvänt) och att koden för ``ValidationError`` har satts till den vanligare nyckeln ``invalid_login``."
+    },
+    "previous_target": {
+      "other": "Observera också att inloggningsformuläret för admin har uppdaterats så att det inte innehåller fältet ``this_is_the_login_form`` (nu oanvänt) och koden ``ValidationError`` har ställts in på den mer vanliga nyckeln ``invalid_login``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4cfd5058eb56f6c078d4725cc0738395",
+    "source": {
+      "other": "This change was made because such errors can be caused by including an app which expects global transactions (e.g. :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>` set to ``True``), or Django's old autocommit behavior, in a project which runs without them; and further, such errors may manifest as data-corruption bugs. It was also made in Django 1.6.3."
+    },
+    "target": {
+      "other": "Ändringen gjordes eftersom sådana fel kan uppstå om man använder en app som förutsätter globala transaktioner (exempelvis när :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>` är ``True``) eller Djangos gamla autocommit-beteende i ett projekt som körs utan dem. Felen kan dessutom leda till datakorruption. Ändringen gjordes även i Django 1.6.3."
+    },
+    "previous_target": {
+      "other": "Denna ändring gjordes eftersom sådana fel kan orsakas av att inkludera en app som förväntar sig globala transaktioner (t.ex. :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>`` inställd på ``True``), eller Djangos gamla autocommit-beteende, i ett projekt som körs utan dem; och vidare kan sådana fel manifestera sig som datakorruptionsbuggar. Det gjordes också i Django 1.6.3."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9d15e00c20b1edf39eb90268e612657f",
+    "source": {
+      "other": "Contrib middleware removed from default ``MIDDLEWARE_CLASSES``"
+    },
+    "target": {
+      "other": "Mellanprogram från contrib har tagits bort från standardvärdet för ``MIDDLEWARE_CLASSES``"
+    },
+    "previous_target": {
+      "other": "Bidragande mellanprogram borttagna från standard ``MIDDLEWARE_CLASSES``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:356e72d25aec75c67407fe3e38bf6b87",
+    "source": {
+      "other": "The :ref:`app-loading refactor <app-loading-refactor-17-release-note>` deprecated using models from apps which are not part of the :setting:`INSTALLED_APPS` setting. This exposed an incompatibility between the default :setting:`INSTALLED_APPS` and ``MIDDLEWARE_CLASSES`` in the global defaults (``django.conf.global_settings``). To bring these settings in sync and prevent deprecation warnings when doing things like testing reusable apps with minimal settings, :class:`~django.contrib.sessions.middleware.SessionMiddleware`, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`, and :class:`~django.contrib.messages.middleware.MessageMiddleware` were removed from the defaults. These classes will still be included in the default settings generated by :djadmin:`startproject`. Most projects will not be affected by this change but if you were not previously declaring the ``MIDDLEWARE_CLASSES`` in your project settings and relying on the global default you should ensure that the new defaults are in line with your project's needs. You should also check for any code that accesses ``django.conf.global_settings.MIDDLEWARE_CLASSES`` directly."
+    },
+    "target": {
+      "other": ":ref:`Omstruktureringen av appladdningen <app-loading-refactor-17-release-note>` innebar att användning av modeller från appar utanför :setting:`INSTALLED_APPS` fasades ut. Det blottlade en inkompatibilitet mellan standardvärdena för :setting:`INSTALLED_APPS` och ``MIDDLEWARE_CLASSES`` i de globala standardinställningarna (``django.conf.global_settings``). För att samordna inställningarna och undvika utfasningsvarningar, exempelvis när återanvändbara appar testas med minimala inställningar, togs :class:`~django.contrib.sessions.middleware.SessionMiddleware`, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware` och :class:`~django.contrib.messages.middleware.MessageMiddleware` bort från standardvärdena. Klasserna ingår fortfarande i standardinställningarna som :djadmin:`startproject` skapar. De flesta projekt påverkas inte, men om du inte tidigare angav ``MIDDLEWARE_CLASSES`` i projektets inställningar utan använde det globala standardvärdet bör du kontrollera att de nya standardvärdena passar projektet. Kontrollera också om någon kod kommer åt ``django.conf.global_settings.MIDDLEWARE_CLASSES`` direkt."
+    },
+    "previous_target": {
+      "other": "Refaktorn :ref:`app-loading refactor <app-loading-refactor-17-release-note>` avförde användning av modeller från appar som inte är en del av inställningen :setting:`INSTALLED_APPS`. Detta exponerade en inkompatibilitet mellan standardinställningen :setting:`INSTALLED_APPS` och ``MIDDLEWARE_CLASSES`` i de globala standardinställningarna (``django.conf.global_settings``). För att synkronisera dessa inställningar och förhindra deprecation-varningar när man gör saker som att testa återanvändbara appar med minimala inställningar, togs :class:`~django.contrib.sessions.middleware.SessionMiddleware`, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware` och :class:`~django.contrib.messages.middleware.MessageMiddleware` bort från standardinställningarna. Dessa klasser kommer fortfarande att ingå i de standardinställningar som genereras av :djadmin:`startproject`. De flesta projekt kommer inte att påverkas av denna ändring, men om du inte tidigare har deklarerat ``MIDDLEWARE_CLASSES`` i dina projektinställningar och förlitat dig på den globala standardinställningen bör du se till att de nya standardinställningarna överensstämmer med ditt projekts behov. Du bör också kontrollera om det finns någon kod som har direkt åtkomst till ``django.conf.global_settings.MIDDLEWARE_CLASSES``."
+    },
+    "readback_verified": true
   }
 ]
