@@ -910,3 +910,7 @@ Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Webl
 ## rockpool
 
 90 ändringar verifierade via API. Release 2.3.0-1 (2 december 2026). Granskningsverktygen körda.
+
+## heroic-games-launcher
+
+Inloggningssidan: 1 ny sträng verifierad via API. Release v2.22.4 (15 oktober 2026).
