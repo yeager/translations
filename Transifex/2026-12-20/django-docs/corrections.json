@@ -9670,5 +9670,148 @@
       "other": "När :setting:`DEBUG` är ``False`` kommer Django att skicka e-post till de användare som anges i :setting:`ADMINS`-inställningen när din kod ger upphov till ett ohanterat undantag och resulterar i ett internt serverfel (strängt taget för alla svar med en HTTP-statuskod på 500 eller högre). Detta ger administratörerna omedelbar information om eventuella fel. Inställningen :setting:`ADMINS` kommer att få en beskrivning av felet, en fullständig Python-spårning och detaljer om HTTP-begäran som orsakade felet."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5e75e1c62a06aa79f38df993c823ee17",
+    "source": {
+      "other": "Server error emails are sent using the logging framework, so you can customize this behavior by :doc:`customizing your logging configuration </topics/logging>`."
+    },
+    "target": {
+      "other": "E-post om serverfel skickas via loggningsramverket. Du kan därför anpassa beteendet genom att :doc:`ändra loggningskonfigurationen </topics/logging>`."
+    },
+    "previous_target": {
+      "other": "E-postmeddelanden om serverfel skickas med hjälp av loggningsramverket, så du kan anpassa det här beteendet genom att :doc:`anpassa din loggningskonfiguration </topics/logging>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b1ed287094c4870e15210867376311d5",
+    "source": {
+      "other": "404 errors"
+    },
+    "target": {
+      "other": "404-fel"
+    },
+    "previous_target": {
+      "other": "404 fel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4a160256ad543a96145dffd47b1bcccf",
+    "source": {
+      "other": "Django can also be configured to email errors about broken links (404 \"page not found\" errors). Django sends emails about 404 errors when:"
+    },
+    "target": {
+      "other": "Django kan också konfigureras att skicka e-post om brutna länkar (404-fel, ”sidan hittades inte”). Django skickar e-post om 404-fel när följande villkor är uppfyllda:"
+    },
+    "previous_target": {
+      "other": "Django kan också konfigureras att skicka e-postmeddelanden om fel på brutna länkar (404 \"sidan hittades inte\"-fel). Django skickar e-postmeddelanden om 404-fel när:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:66647117fc44ad79b858d97a7d519681",
+    "source": {
+      "other": "Your :setting:`MIDDLEWARE` setting includes :class:`django.middleware.common.BrokenLinkEmailsMiddleware`."
+    },
+    "target": {
+      "other": "Inställningen :setting:`MIDDLEWARE` innehåller :class:`django.middleware.common.BrokenLinkEmailsMiddleware`."
+    },
+    "previous_target": {
+      "other": "Din :setting:`MIDDLEWARE` inkluderar :class:`django.middleware.common.BrokenLinkEmailsMiddleware`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cfd505768bedcd85860065d2fc5547f6",
+    "source": {
+      "other": "If those conditions are met, Django will email the users listed in the :setting:`MANAGERS` setting whenever your code raises a 404 and the request has a referer. It doesn't bother to email for 404s that don't have a referer -- those are usually people typing in broken URLs or broken web bots. It also ignores 404s when the referer is equal to the requested URL, since this behavior is from broken web bots too."
+    },
+    "target": {
+      "other": "Om villkoren är uppfyllda skickar Django e-post till användarna i inställningen :setting:`MANAGERS` när koden ger ett 404-fel och begäran har en hänvisande webbadress. Django skickar ingen e-post om 404-fel utan hänvisning. De orsakas oftast av personer som skriver in felaktiga webbadresser eller av felaktigt fungerande webbrobotar. Django ignorerar också 404-fel när den hänvisande adressen är samma som den begärda, eftersom även det brukar bero på sådana robotar."
+    },
+    "previous_target": {
+      "other": "Om dessa villkor är uppfyllda kommer Django att skicka e-post till de användare som anges i inställningen :setting:`MANAGERS` när din kod ger upphov till en 404 och begäran har en referent. Det bryr sig inte om att skicka e-post för 404 som inte har någon referent - det är vanligtvis människor som skriver in trasiga webbadresser eller trasiga webbrobotar. Det ignorerar också 404:or när referensen är lika med den begärda webbadressen, eftersom detta beteende också kommer från trasiga webbrobotar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:de3bdfb0b86a79d9c6d60e837fe63494",
+    "source": {
+      "other": ":class:`~django.middleware.common.BrokenLinkEmailsMiddleware` must appear before other middleware that intercepts 404 errors, such as :class:`~django.middleware.locale.LocaleMiddleware` or :class:`~django.contrib.flatpages.middleware.FlatpageFallbackMiddleware`. Put it toward the top of your :setting:`MIDDLEWARE` setting."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.common.BrokenLinkEmailsMiddleware` måste ligga före andra mellanprogram som fångar upp 404-fel, till exempel :class:`~django.middleware.locale.LocaleMiddleware` och :class:`~django.contrib.flatpages.middleware.FlatpageFallbackMiddleware`. Placera det nära början av inställningen :setting:`MIDDLEWARE`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.common.BrokenLinkEmailsMiddleware` måste visas före annan middleware som fångar upp 404-fel, till exempel :class:`~django.middleware.locale.LocaleMiddleware` eller :class:`~django.contrib.flatpages.middleware.FlatpageFallbackMiddleware`. Placera den högst upp i din :setting:`MIDDLEWARE`-inställning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e6d4304b5322fdf0cd759501d5191fa0",
+    "source": {
+      "other": "You can tell Django to stop reporting particular 404s by tweaking the :setting:`IGNORABLE_404_URLS` setting. It should be a list of compiled regular expression objects. For example::"
+    },
+    "target": {
+      "other": "Du kan få Django att sluta rapportera vissa 404-fel genom att justera :setting:`IGNORABLE_404_URLS`. Värdet ska vara en lista med kompilerade reguljära uttryck. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Du kan tala om för Django att sluta rapportera vissa 404:or genom att justera inställningen :setting:`IGNORABLE_404_URLS`. Det bör vara en lista med kompilerade objekt för reguljära uttryck. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3d75046097b399570c42d8790fe155fe",
+    "source": {
+      "other": "In this example, a 404 to any URL ending with ``.php`` or ``.cgi`` will *not* be reported. Neither will any URL starting with ``/phpmyadmin/``."
+    },
+    "target": {
+      "other": "I det här exemplet rapporteras *inte* 404-fel för webbadresser som slutar med ``.php`` eller ``.cgi``. Inte heller rapporteras fel för adresser som börjar med ``/phpmyadmin/``."
+    },
+    "previous_target": {
+      "other": "I det här exemplet kommer en 404 till en URL som slutar med ``.php`` eller ``.cgi`` *inte* att rapporteras. Det gör inte heller någon URL som börjar med ``/phpmyadmin/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3faa3b771857edf6fd15c878a7e8f32b",
+    "source": {
+      "other": "If you'd like to customize the behavior of :class:`django.middleware.common.BrokenLinkEmailsMiddleware` further (for example to ignore requests coming from web crawlers), you should subclass it and override its methods."
+    },
+    "target": {
+      "other": "Om du vill anpassa beteendet hos :class:`django.middleware.common.BrokenLinkEmailsMiddleware` ytterligare, till exempel för att ignorera begäranden från sökrobotar, bör du skapa en underklass och åsidosätta dess metoder."
+    },
+    "previous_target": {
+      "other": "Om du vill anpassa beteendet hos :class:`django.middleware.common.BrokenLinkEmailsMiddleware` ytterligare (t.ex. för att ignorera förfrågningar som kommer från webbcrawlers), bör du underordna den och åsidosätta dess metoder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:296150a7a3cb9a1317056af400f2c4a6",
+    "source": {
+      "other": "Error reports are really helpful for debugging errors, so it is generally useful to record as much relevant information about those errors as possible. For example, by default Django records the `full traceback`_ for the exception raised, each `traceback frame`_’s local variables, and the :class:`~django.http.HttpRequest`’s :ref:`attributes<httprequest-attributes>`."
+    },
+    "target": {
+      "other": "Felrapporter är till stor hjälp vid felsökning, så det är i regel bra att registrera så mycket relevant information om felen som möjligt. Som standard registrerar Django till exempel en `fullständig stackspårning`_ för undantaget, de lokala variablerna i varje `stackram`_ och :ref:`attributen<httprequest-attributes>` för :class:`~django.http.HttpRequest`."
+    },
+    "previous_target": {
+      "other": "Felrapporter är till stor hjälp vid felsökning, så det är i allmänhet bra att registrera så mycket relevant information om dessa fel som möjligt. Som standard registrerar Django till exempel den fullständiga spårningen för det undantag som uppstod, varje spårningsram lokala variabler och :class:`~django.http.HttpRequest` :ref:`attributes<httprequest-attributes>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:66a8c676ff69307d3a5f075ee7aaf694",
+    "source": {
+      "other": "If a function (either a view or any regular callback) in your code uses local variables susceptible to contain sensitive information, you may prevent the values of those variables from being included in error reports using the ``sensitive_variables`` decorator::"
+    },
+    "target": {
+      "other": "Om en funktion i koden, en vy eller en vanlig återanropsfunktion, använder lokala variabler som kan innehålla känslig information kan du hindra att deras värden tas med i felrapporter genom dekoratorn ``sensitive_variables``::"
+    },
+    "previous_target": {
+      "other": "Om en funktion (antingen en vy eller en vanlig callback) i din kod använder lokala variabler som kan innehålla känslig information, kan du förhindra att värdena på dessa variabler inkluderas i felrapporter med hjälp av dekoratorn ``sensitive_variables``::"
+    },
+    "readback_verified": true
   }
 ]
