@@ -1194,3 +1194,7 @@ Release 0.3.0-beta (2026-12-02). Skipped because it is an Android app, per the u
 ## Sane Break
 
 Release v0.10.8 (2026-12-13). 107/341 → 341/341, 234 new, 0 fuzzy. Qt TS compiled with lrelease6. Lint, spelling, svlang, TBX and placeholder checks run. Server values verified via API, with Qt whitespace/ellipsis normalization.
+
+## Rnote
+
+Release v0.14.2 (2026-05-01). 140/596 → 596/596, 456 new, 0 fuzzy. PO compiled with msgfmt, multiline and accelerator checks fixed. Lint, spelling, svlang and TBX run. API values verified.
