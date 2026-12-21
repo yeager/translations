@@ -2021,3 +2021,48 @@ live_loop :beats do
   sleep 0.5
 end
 A.7 Bizet-rytmer
+Bizet-rytmer
+Efter förra månadens korta utflykt till den fantastiska världen där vi kodade Minecraft med Sonic Pi är det dags för musik igen. I dag ska vi med kodens mäktiga kraft föra ett klassiskt operadansstycke rakt in i 2000-talet.
+Uppseendeväckande och omvälvande
+Låt oss resa tillbaka i tiden till 1875. En tonsättare vid namn Bizet hade just färdigställt sin senaste opera Carmen. Tyvärr tyckte folk till en början inte alls om den, precis som många spännande och omvälvande nya musikverk, eftersom den var för uppseendeväckande och annorlunda. Tragiskt nog dog Bizet tio år innan operan blev en enorm internationell framgång och en av de mest berömda och ofta framförda operorna genom tiderna. I sympati med denna tragedi tar vi ett av huvudtemana ur Carmen och omvandlar det till en modern musikform som också är alltför uppseendeväckande och annorlunda för de flesta i vår tid – livskodad musik!
+Avkoda habaneran
+Att försöka livekoda hela operan vore en väl stor utmaning för den här handledningen. Låt oss därför fokusera på en av de mest kända delarna – basgången i habaneran.
+Om du ännu inte har studerat notskrift kan detta se helt oläsligt ut. Men som programmerare ser vi notskrift som ännu en form av kod – den förmedlar bara instruktioner till en musiker i stället för en dator. Vi behöver därför hitta ett sätt att avkoda den.
+Noter
+Noterna är ordnade från vänster till höger som orden i den här tidskriften, men de ligger också på olika höjd. *Höjden i notsystemet anger tonens tonhöjd.* Ju högre upp noten står, desto högre är tonhöjden.
+I Sonic Pi vet vi redan hur man ändrar en tons tonhöjd – vi använder antingen höga eller låga tal, som `play 75` och `play 80`, eller tonnamnen `play :E` och `play :F`. Som tur är motsvarar varje lodrätt position i notsystemet ett visst tonnamn. Titta i den här praktiska tabellen:
+Pauser
+Noter är en mycket rik och uttrycksfull sorts kod som kan förmedla många saker. Det är därför knappast förvånande att noter kan ange både vilka toner som ska spelas och när toner *inte* ska spelas. Inom programmering motsvarar det ungefär `nil` eller `null` – avsaknaden av ett värde. Att inte spela en ton motsvarar alltså avsaknaden av en ton.
+Tittar du närmare på notbilden ser du en kombination av svarta punkter med streck som anger toner och krumelurer som anger pauser. Som tur är har Sonic Pi ett praktiskt sätt att ange en paus, `:r`. Om vi kör `play :r` blir det faktiskt tyst! Vi kan också skriva `play :rest`, `play nil` eller `play false`, som alla anger pauser.
+Rytm
+Till sist återstår en sak att lära sig avkoda i notskriften – tonernas längd. I originalet ser du att noterna binds samman av tjocka streck som kallas balkar. Den andra noten har två sådana balkar, vilket betyder att den varar en sextondels slag. De övriga noterna har en balk och varar en åttondels slag. Pausen har två krumeluriga streck och motsvarar alltså också en sextondels slag.
+När vi försöker avkoda och utforska något nytt är ett praktiskt knep att göra allt så likformigt som möjligt för att upptäcka samband eller mönster. Om vi exempelvis skriver om noterna enbart i sextondelar ser du att notbilden blir en tydlig följd av toner och pauser.
+Koda om habaneran
+Nu kan vi börja översätta basgången till Sonic Pi. Låt oss koda tonerna och pauserna i en ring:
+(ring :d, :r, :r, :a, :f5, :r, :a, :r)
+Låt oss höra hur det låter. Lägg det i en live-loop och gå igenom den med tick:
+live_loop :habanera do
+  play (ring :d, :r, :r, :a, :f5, :r, :a, :r).tick
+  sleep 0.25
+end
+Fantastiskt, det omedelbart igenkännliga riffet får liv i högtalarna. Det krävdes en hel del arbete att komma hit, men det var värt det – ge dig själv en high five!
+Stämningsfulla syntar
+Nu när vi har basgången kan vi återskapa en del av stämningen i operascenen. En synt att prova är `:blade`, ett stämningsfullt syntleadsound i 80-talsstil. Vi testar med starttonen `:d` genom en slicer och efterklang:
+live_loop :habanera do
+  use_synth :fm
+  use_transpose -12
+  play (ring :d, :r, :r, :a, :f5, :r, :a, :r).tick
+  sleep 0.25
+end
+with_fx :reverb do
+  live_loop :space_light do
+    with_fx :slicer, phase: 0.25 do
+      synth :blade, note: :d, release: 8, cutoff: 100, amp: 2
+    end
+    sleep 8
+  end
+end
+Prova nu de andra tonerna i basgången, `:a` och `:f5`. Kom ihåg att du inte behöver stoppa uppspelningen. Ändra bara koden medan musiken spelas och kör igen. Prova också olika värden för slicerns `phase:`, som `0.5`, `0.75` och `1`.
+Till sist kombinerar vi alla idéer hittills till en ny remix av habaneran. Du kanske märker att jag har lagt in en annan del av basgången som kommentar. När du har skrivit in allt i en ny buffert trycker du på Kör för att höra stycket. Ta nu bort kommentartecknet `#` på andra raden *utan att stoppa* och kör igen – visst är det fantastiskt! Börja sedan ändra själv och ha kul.
+A.8 Bli Minecraft-VJ
+Bli Minecraft-VJ
