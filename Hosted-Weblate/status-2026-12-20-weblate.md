@@ -1257,3 +1257,7 @@ Release v315 (2026-09-14). Main 15/3 669 → 3 669/3 669, 3 654 new. Glossary 21
 ## Calibre-Web-Automated
 
 Release v4.0.8 (2026-09-28). 581/1 562 → 1 562/1 562, 648 new and 333 fuzzy corrected. PO compiled with msgfmt; lint 0 errors, 41 warnings, spelling, svlang, TBX and placeholder checks run. API values verified with ellipsis normalization. Glossary empty.
+
+## Spieli
+
+Release v0.16.0 (2026-12-02). UI 83/828 → 828/828, 743 new and 2 fuzzy corrected. JSON, ICU plurals and placeholders checked; lint 0 errors, 21 warnings, spelling, svlang and TBX run. API values verified.
