@@ -458,3 +458,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## tautulli-remote
 
 162 svenska strängar uppladdade och verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser för tekniska namn och sammansättningar. Senaste release kunde inte hämtas från GitHubs release-endpoint (404).
+
+## conty
+
+185 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Svlang markerade feedback, en etablerad svensk term i gränssnittet. Senaste GitHub-release android/github/1.11.3/41 (2026-08-11).
