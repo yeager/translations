@@ -1282,3 +1282,4 @@ Latest release v2.10.0-pre2 (2026-09-28). Main 110/3,877 before, 551 fuzzy. Firs
 LinuxCNC next batches 161 and 160 verified, 650 total reviewed. Main remains in progress. Full-file format, lint, spelling, svlang and structural checks repeated.
 LinuxCNC batch 650: 160 further entries reviewed and verified, including a direct API correction for a literal percent sign. Full-file checks repeated. Remaining entries still require review.
 LinuxCNC batch 810: 160 further entries reviewed and API-verified. Full-file checks repeated, including TBX, markup and accelerators.
+LinuxCNC batch 970: 160 further entries reviewed and API-verified. Full-file checks repeated.
