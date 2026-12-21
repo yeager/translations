@@ -894,3 +894,7 @@ Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Webl
 ## leafpad
 
 29 strängar granskade lokalt. Weblate nekade både översättningar och förslag med 403. Release leafpad_1.26 (9 december 2026).
+
+## mudblazor
+
+26 granskade förslag verifierade i Weblate. Direktändringar nekades med 403. Release v9.16.0 (15 december 2026).
