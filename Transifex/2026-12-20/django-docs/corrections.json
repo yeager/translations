@@ -60942,5 +60942,148 @@
       "other": "Det vill säga att alla relevanta toppningar har hämtats i en enda fråga och använts för att skapa ``QuerySet``-instanser som har en förfylld cache av de relevanta resultaten; dessa används sedan i ``self.toppings.all()``-anropen."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba1321f3accdfce2ec9c0d231fcef638",
+    "source": {
+      "other": "Note that the result cache of the primary ``QuerySet`` and all specified related objects will then be fully loaded into memory. This changes the typical behavior of a ``QuerySet``, which normally tries to avoid loading all objects into memory before they are needed, even after a query has been executed in the database."
+    },
+    "target": {
+      "other": "Observera att resultatcachen för den primära ``QuerySet`` och alla angivna relaterade objekt då läses in helt i minnet. Det ändrar det normala beteendet hos en ``QuerySet``, som brukar undvika att läsa in alla objekt i minnet innan de behövs, även efter att en fråga har körts i databasen."
+    },
+    "previous_target": {
+      "other": "Observera att resultatcachen för det primära ``QuerySet`` och alla angivna relaterade objekt då kommer att laddas fullt ut i minnet. Detta ändrar det typiska beteendet för ett ``QuerySet``, som normalt försöker undvika att ladda alla objekt i minnet innan de behövs, även efter att en fråga har körts i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:01fac3e7c978e9d350575d1ae85fc6c9",
+    "source": {
+      "other": "Remember that, as always with ``QuerySet`` objects, any subsequent chained methods which imply a different database query will ignore previously cached results, and retrieve data using a fresh database query. So, if you write the following:"
+    },
+    "target": {
+      "other": "Som alltid med ``QuerySet``-objekt ignorerar efterföljande kedjade metoder som innebär en annan databasfråga tidigare cachade resultat och hämtar data med en ny fråga. Om du skriver följande:"
+    },
+    "previous_target": {
+      "other": "Kom ihåg att, som alltid med ``QuerySet``-objekt, kommer alla efterföljande kedjade metoder som innebär en annan databasfråga att ignorera tidigare cachade resultat och hämta data med en ny databasfråga. Så om du skriver följande:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:363d043cfaa085aeff61a49d25284b1f",
+    "source": {
+      "other": "...then the fact that ``pizza.toppings.all()`` has been prefetched will not help you. The ``prefetch_related('toppings')`` implied ``pizza.toppings.all()``, but ``pizza.toppings.filter()`` is a new and different query. The prefetched cache can't help here; in fact it hurts performance, since you have done a database query that you haven't used. So use this feature with caution!"
+    },
+    "target": {
+      "other": "...så hjälper det inte att ``pizza.toppings.all()`` har lästs in i förväg. ``prefetch_related('toppings')`` innebar ett anrop till ``pizza.toppings.all()``, men ``pizza.toppings.filter()`` är en ny och annorlunda fråga. Den tidigare fyllda cachen hjälper inte här. Prestandan försämras faktiskt eftersom du har gjort en databasfråga vars resultat du inte använder. Använd därför funktionen med försiktighet!"
+    },
+    "previous_target": {
+      "other": "...då kommer det faktum att ``pizza.toppings.all()`` har prefetchats inte att hjälpa dig. ``prefetch_related('toppings')`` implicerade ``pizza.toppings.all()``, men ``pizza.toppings.filter()`` är en ny och annorlunda fråga. Här hjälper inte den prefetchade cachen, utan den försämrar faktiskt prestandan, eftersom du har gjort en databasfråga som du inte har använt. Så använd den här funktionen med försiktighet!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9ee2d82707e6414ac83c93c9569af11",
+    "source": {
+      "other": "Also, if you call the database-altering methods :meth:`~django.db.models.fields.related.RelatedManager.add`, :meth:`~django.db.models.fields.related.RelatedManager.create`, :meth:`~django.db.models.fields.related.RelatedManager.remove`, :meth:`~django.db.models.fields.related.RelatedManager.clear` or :meth:`~django.db.models.fields.related.RelatedManager.set`, on a :class:`~django.db.models.fields.related.RelatedManager`, any prefetched cache for the relation will be cleared."
+    },
+    "target": {
+      "other": "Om du anropar de databasändrande metoderna :meth:`~django.db.models.fields.related.RelatedManager.add`, :meth:`~django.db.models.fields.related.RelatedManager.create`, :meth:`~django.db.models.fields.related.RelatedManager.remove`, :meth:`~django.db.models.fields.related.RelatedManager.clear` eller :meth:`~django.db.models.fields.related.RelatedManager.set` på en :class:`~django.db.models.fields.related.RelatedManager` töms dessutom eventuell cache som fyllts i förväg för relationen."
+    },
+    "previous_target": {
+      "other": "Om du anropar databasändrande metoder :meth:`~django.db.models.fields.related.RelatedManager.add`, :meth:`~django.db.models.fields.related.RelatedManager.create`, :meth:`~django.db.models.fields.related.RelatedManager.remove`, :meth:`~django.db.models.fields.related.RelatedManager.clear` eller :meth:`~django.db.models.fields.related.RelatedManager.set` på en :class:`~django.db.models.fields.related.RelatedManager` rensas dessutom alla förhämtade cacheposter för relationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:571af1c14bdfaccc55dc30637df93951",
+    "source": {
+      "other": "The following are all legal:"
+    },
+    "target": {
+      "other": "Följande är alla giltiga:"
+    },
+    "previous_target": {
+      "other": "Följande är alla lagliga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07c304fc86191982309d4e75b89acc9f",
+    "source": {
+      "other": "This will prefetch all pizzas belonging to restaurants, and all toppings belonging to those pizzas. This will result in a total of 3 database queries - one for the restaurants, one for the pizzas, and one for the toppings."
+    },
+    "target": {
+      "other": "Detta läser in alla pizzor som hör till restaurangerna och alla pålägg som hör till dessa pizzor i förväg. Det ger totalt 3 databasfrågor, en för restaurangerna, en för pizzorna och en för påläggen."
+    },
+    "previous_target": {
+      "other": "Detta kommer att hämta alla pizzor som tillhör restauranger och alla pålägg som hör till dessa pizzor. Detta kommer att resultera i totalt 3 databasfrågor - en för restaurangerna, en för pizzorna och en för påläggen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c2534cf51815212727ca2837bfc33d7",
+    "source": {
+      "other": "This will fetch the best pizza and all the toppings for the best pizza for each restaurant. This will be done in 3 database queries - one for the restaurants, one for the 'best pizzas', and one for the toppings."
+    },
+    "target": {
+      "other": "Detta hämtar den bästa pizzan och alla dess pålägg för varje restaurang. Det sker med 3 databasfrågor, en för restaurangerna, en för de ”bästa pizzorna” och en för påläggen."
+    },
+    "previous_target": {
+      "other": "Detta kommer att hämta den bästa pizzan och alla toppings för den bästa pizzan för varje restaurang. Detta kommer att göras i 3 databasfrågor - en för restaurangerna, en för de \"bästa pizzorna\" och en för toppingen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8dd2c7d171d0f45777b79e5a63cb0b9f",
+    "source": {
+      "other": "Since the prefetch is executed after the main query (which includes the joins needed by ``select_related``), it is able to detect that the ``best_pizza`` objects have already been fetched, and it will skip fetching them again."
+    },
+    "target": {
+      "other": "Eftersom förhandsinläsningen körs efter huvudfrågan, som innehåller de sammanfogningar som ``select_related`` behöver, kan den upptäcka att ``best_pizza``-objekten redan har hämtats och avstår från att hämta dem igen."
+    },
+    "previous_target": {
+      "other": "Eftersom prefetch körs efter huvudfrågan (som innehåller de joins som behövs av ``select_related``) kan den upptäcka att ``best_pizza``-objekten redan har hämtats, och den hoppar över att hämta dem igen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ac0feea9597fea6d8385a8fdfe6e5533",
+    "source": {
+      "other": "Chaining ``prefetch_related`` calls will accumulate the lookups that are prefetched. To clear any ``prefetch_related`` behavior, pass ``None`` as a parameter:"
+    },
+    "target": {
+      "other": "När du kedjar ``prefetch_related``-anrop samlas uppslagen som läses in i förväg. För att nollställa beteendet hos ``prefetch_related`` anger du ``None`` som parameter:"
+    },
+    "previous_target": {
+      "other": "Om du kedjar ``prefetch_related``-anrop ackumuleras de uppslagningar som är prefetchade. För att rensa alla ``prefetch_related`` beteenden, skicka ``None`` som en parameter:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2b1e7eb1754ba0bb6ce5eddc698e5df7",
+    "source": {
+      "other": "One difference to note when using ``prefetch_related`` is that objects created by a query can be shared between the different objects that they are related to i.e. a single Python model instance can appear at more than one point in the tree of objects that are returned. This will normally happen with foreign key relationships. Typically this behavior will not be a problem, and will in fact save both memory and CPU time."
+    },
+    "target": {
+      "other": "En skillnad att lägga märke till med ``prefetch_related`` är att objekt som skapas av en fråga kan delas mellan de olika objekt de är relaterade till. En enda Python-modellinstans kan alltså förekomma på flera ställen i trädet av returnerade objekt. Detta händer vanligtvis vid relationer med främmande nycklar. Oftast är beteendet inget problem och sparar faktiskt både minne och CPU-tid."
+    },
+    "previous_target": {
+      "other": "En skillnad att notera när du använder ``prefetch_related`` är att objekt som skapas av en fråga kan delas mellan de olika objekt som de är relaterade till, dvs. en enda Python-modellinstans kan förekomma på mer än en punkt i trädet av objekt som returneras. Detta kommer normalt att hända med främmande nyckelrelationer. Vanligtvis är detta beteende inte ett problem och sparar faktiskt både minne och CPU-tid."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cc6c7e3518b3c42241966da73d686d5d",
+    "source": {
+      "other": "While ``prefetch_related`` supports prefetching ``GenericForeignKey`` relationships, the number of queries will depend on the data. Since a ``GenericForeignKey`` can reference data in multiple tables, one query per table referenced is needed, rather than one query for all the items. There could be additional queries on the ``ContentType`` table if the relevant rows have not already been fetched."
+    },
+    "target": {
+      "other": "Även om ``prefetch_related`` stöder förhandsinläsning av ``GenericForeignKey``-relationer beror antalet frågor på data. Eftersom en ``GenericForeignKey`` kan hänvisa till data i flera tabeller behövs en fråga per tabell som den hänvisar till, i stället för en fråga för alla objekt. Ytterligare frågor mot tabellen ``ContentType`` kan behövas om de relevanta raderna inte redan har hämtats."
+    },
+    "previous_target": {
+      "other": "Även om ``prefetch_related`` stöder förhandshämtning av ``GenericForeignKey``-relationer, beror antalet frågor på data. Eftersom en ``GenericForeignKey`` kan referera till data i flera tabeller behövs en fråga per tabell som refereras till, snarare än en fråga för alla objekt. Det kan bli ytterligare frågor på tabellen ``ContentType`` om de relevanta raderna inte redan har hämtats."
+    },
+    "readback_verified": true
   }
 ]
