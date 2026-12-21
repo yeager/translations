@@ -830,3 +830,7 @@ Granskade och skickade Galettes dokumentation och insticksmoduler via API. Huvud
 ## galette
 
 Galettes 59 översättningskomponenter granskade och verifierade. Huvudkomponenten: 2 557 granskade ändringar, 2 650 av 2 650 översatta. Ordlistan saknar egna översättningssträngar. Weblate normaliserar br-taggar vid import. Se modulrapporter för statistik och kontroller.
+
+## galette
+
+Slutkontroll av huvudkomponenten efter import: samtliga 2 557 ändringar verifierade mot servern, inklusive rättat lösenordsmeddelande. Servern visar 53 kontrollmarkeringar, bland annat produktnamn och tekniska värden. Alla 2 650 strängar är översatta.
