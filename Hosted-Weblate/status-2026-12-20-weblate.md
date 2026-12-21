@@ -906,3 +906,7 @@ Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Webl
 ## penpot
 
 40 strängar granskade lokalt. Weblate nekade ändringar och förslag med 403. Release 2.20.0 (9 december 2026).
+
+## rockpool
+
+90 ändringar verifierade via API. Release 2.3.0-1 (2 december 2026). Granskningsverktygen körda.
