@@ -9423,5 +9423,161 @@
       "other": "Om du vill servera ditt projekt i en underkatalog (``https://example.com/mysite`` i det här exemplet) kan du lägga till ``WSGIScriptAlias`` i konfigurationen ovan:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2b4362b0c73a014f083603696822b3c9",
+    "source": {
+      "other": "See the official mod_wsgi documentation for `details on setting up daemon mode`_."
+    },
+    "target": {
+      "other": "Se den officiella mod_wsgi-dokumentationen för :ref:`mer information om hur du ställer in demonläget <daemon-mode>`."
+    },
+    "previous_target": {
+      "other": "Se den officiella dokumentationen för mod_wsgi för mer information om hur du ställer in daemonläget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:825430581adffe6131d5fe591f360ddc",
+    "source": {
+      "other": "Serving files"
+    },
+    "target": {
+      "other": "Tillhandahålla filer"
+    },
+    "previous_target": {
+      "other": "Servering av filer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7ed6894c09be74b9f98b8382513e4dfe",
+    "source": {
+      "other": "Django doesn't serve files itself; it leaves that job to whichever web server you choose."
+    },
+    "target": {
+      "other": "Django tillhandahåller inte filer självt utan överlåter det till den webbserver du väljer."
+    },
+    "previous_target": {
+      "other": "Django serverar inte filer själv, utan överlåter det jobbet till den webbserver du väljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:299d330bac2b89dbb6b0fbfef58fb9a6",
+    "source": {
+      "other": "We recommend using a separate web server -- i.e., one that's not also running Django -- for serving media. Here are some good choices:"
+    },
+    "target": {
+      "other": "Vi rekommenderar en separat webbserver som inte också kör Django för att tillhandahålla mediefiler. Här är några bra alternativ:"
+    },
+    "previous_target": {
+      "other": "Vi rekommenderar att du använder en separat webbserver - dvs. en som inte också kör Django - för att servera media. Här är några bra val:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f53392d84f92824c13f44f0079feea50",
+    "source": {
+      "other": "If, however, you have no option but to serve media files on the same Apache ``VirtualHost`` as Django, you can set up Apache to serve some URLs as static media, and others using the mod_wsgi interface to Django."
+    },
+    "target": {
+      "other": "Om du måste tillhandahålla mediefiler i samma Apache-``VirtualHost`` som Django kan du konfigurera Apache så att vissa webbadresser hanteras som statiska mediefiler och andra via mod_wsgi-gränssnittet till Django."
+    },
+    "previous_target": {
+      "other": "Om du däremot inte har något annat val än att servera mediefiler på samma Apache ``VirtualHost`` som Django, kan du ställa in Apache så att vissa webbadresser serveras som statisk media och andra med hjälp av mod_wsgi-gränssnittet till Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c9112017dbc951337790a95a5767813a",
+    "source": {
+      "other": "Serving the admin files"
+    },
+    "target": {
+      "other": "Tillhandahålla administrationsfilerna"
+    },
+    "previous_target": {
+      "other": "Servering av adminfilerna"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1cf0dab366eb827cf6c6b913eeb75d5a",
+    "source": {
+      "other": "When :mod:`django.contrib.staticfiles` is in :setting:`INSTALLED_APPS`, the Django development server automatically serves the static files of the admin app (and any other installed apps). This is however not the case when you use any other server arrangement. You're responsible for setting up Apache, or whichever web server you're using, to serve the admin files."
+    },
+    "target": {
+      "other": "När :mod:`django.contrib.staticfiles` finns i :setting:`INSTALLED_APPS` tillhandahåller Djangos utvecklingsserver automatiskt de statiska filerna för administrationsappen och andra installerade appar. Med en annan serverlösning behöver du själv konfigurera Apache eller den webbserver du använder så att administrationsfilerna tillhandahålls."
+    },
+    "previous_target": {
+      "other": "När :mod:`django.contrib.staticfiles` är i :setting:`INSTALLED_APPS`, serverar Django-utvecklingsservern automatiskt de statiska filerna för admin-appen (och alla andra installerade appar). Detta är dock inte fallet när du använder något annat serverarrangemang. Du är ansvarig för att ställa in Apache, eller vilken webbserver du än använder, för att servera adminfilerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5631ae3ba5a7d5ffee092cb5ea145ad2",
+    "source": {
+      "other": "We **strongly** recommend using :mod:`django.contrib.staticfiles` to handle the admin files (along with a web server as outlined in the previous section; this means using the :djadmin:`collectstatic` management command to collect the static files in :setting:`STATIC_ROOT`, and then configuring your web server to serve :setting:`STATIC_ROOT` at :setting:`STATIC_URL`), but here are three other approaches:"
+    },
+    "target": {
+      "other": "Vi rekommenderar **starkt** att du använder :mod:`django.contrib.staticfiles` för administrationsfilerna. Använd då också en webbserver enligt föregående avsnitt. Kör hanteringskommandot :djadmin:`collectstatic` för att samla de statiska filerna i :setting:`STATIC_ROOT` och konfigurera sedan webbservern så att den tillhandahåller :setting:`STATIC_ROOT` på :setting:`STATIC_URL`. Här är tre andra sätt:"
+    },
+    "previous_target": {
+      "other": "Vi rekommenderar **starkt** att du använder :mod:`django.contrib.staticfiles` för att hantera adminfilerna (tillsammans med en webbserver enligt beskrivningen i föregående avsnitt; detta innebär att du använder hanteringskommandot :djadmin:`collectstatic` för att samla in de statiska filerna i :setting:`STATIC_ROOT` och sedan konfigurerar din webbserver för att servera :setting:`STATIC_ROOT` på :setting:`STATIC_URL`), men här är tre andra tillvägagångssätt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3eb411f09f2fa8fc7d6b45f44b1be57a",
+    "source": {
+      "other": "Use an ``Alias`` directive, as demonstrated above, to alias the appropriate URL (probably :setting:`STATIC_URL` + ``admin/``) to the actual location of the admin files."
+    },
+    "target": {
+      "other": "Använd ett ``Alias``-direktiv enligt exemplet ovan för att koppla den aktuella webbadressen (troligen :setting:`STATIC_URL` + ``admin/``) till administrationsfilernas faktiska plats."
+    },
+    "previous_target": {
+      "other": "Använd ett ``Alias``-direktiv, som visas ovan, för att aliasera den lämpliga URL:en (förmodligen :setting:`STATIC_URL` + ``admin/``) till den faktiska platsen för adminfilerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5b7aa2da1d4363198877addbc8bedcc6",
+    "source": {
+      "other": "Django provides a handler to allow Apache to authenticate users directly against Django's authentication backends. See the :doc:`mod_wsgi authentication documentation </howto/deployment/wsgi/apache-auth>`."
+    },
+    "target": {
+      "other": "Django tillhandahåller en hanterare som låter Apache autentisera användare direkt mot Djangos bakänder för autentisering. Se :doc:`dokumentationen om autentisering med mod_wsgi </howto/deployment/wsgi/apache-auth>`."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller en hanterare som gör det möjligt för Apache att autentisera användare direkt mot Djangos autentiseringsbackends. Se :doc:`mod_wsgi autentiseringsdokumentation </howto/deployment/wsgi/apache-auth>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b23467b6ebc614e50ed60fbf8426a5ab",
+    "source": {
+      "other": "The uWSGI docs offer a `tutorial`_ covering Django, nginx, and uWSGI (one possible deployment setup of many). The docs below are focused on how to integrate Django with uWSGI."
+    },
+    "target": {
+      "other": "I uWSGI-dokumentationen finns en `handledning`_ om Django, nginx och uWSGI, en av flera möjliga driftsättningslösningar. Dokumentationen nedan handlar om att integrera Django med uWSGI."
+    },
+    "previous_target": {
+      "other": "I uWSGI-dokumenten finns en \"tutorial\" som täcker Django, nginx och uWSGI (en möjlig distributionsuppsättning av många). Dokumentationen nedan fokuserar på hur man integrerar Django med uWSGI."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4536786c2a02655b78371db0d3560c56",
+    "source": {
+      "other": "The uWSGI wiki describes several `installation procedures`_. Using pip, the Python package manager, you can install any uWSGI version with a single command. For example:"
+    },
+    "target": {
+      "other": "På uWSGI:s wiki beskrivs flera `installationsmetoder`_. Med pip, Pythons pakethanterare, kan du installera valfri uWSGI-version med ett enda kommando. Till exempel:"
+    },
+    "previous_target": {
+      "other": "I uWSGI:s wiki beskrivs flera \"installationsförfaranden\". Med hjälp av pip, Pythons pakethanterare, kan du installera alla uWSGI-versioner med ett enda kommando. Till exempel:"
+    },
+    "readback_verified": true
   }
 ]
