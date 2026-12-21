@@ -502,3 +502,7 @@ En svensk Android-metadatapost verifierad på Weblate. L10n-lint, svlang, TBX oc
 ## f1-sensor
 
 267 svenska strängar i integration och livekort verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v6.3.2 (2026-12-02).
+
+## bluemoon-android
+
+9 svenska butikstexter verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. App-komponenten saknar svensk översättningsresurs (404); butikstexterna är klara. Senaste GitLab-release v1.3.0 (2026-10-31).
