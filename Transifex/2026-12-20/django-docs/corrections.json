@@ -57887,5 +57887,83 @@
       "other": "En relation mellan många och många. Kräver ett positionellt argument: den klass som modellen är relaterad till, vilket fungerar exakt som för :class:`ForeignKey`, inklusive :ref:`recursive <recursive-relationships>` och :ref:`lazy <lazy-relationships>` relationer."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:db4871fcc12903918f04cb1f7f339ce4",
+    "source": {
+      "other": "Behind the scenes, Django creates an intermediary join table to represent the many-to-many relationship. By default, this table name is generated using the name of the many-to-many field and the name of the table for the model that contains it. Since some databases don't support table names above a certain length, these table names will be automatically truncated and a uniqueness hash will be used, e.g. ``author_books_9cdf``. You can manually provide the name of the join table using the :attr:`~ManyToManyField.db_table` option."
+    },
+    "target": {
+      "other": "Django skapar en mellanliggande sammanfogningstabell för många-till-många-relationen. Som standard skapas tabellnamnet från namnet på många-till-många-fältet och namnet på tabellen för modellen som innehåller det. Eftersom vissa databaser inte stöder tabellnamn över en viss längd kortas namnen automatiskt och en unik hash används, exempelvis ``author_books_9cdf``. Du kan själv ange tabellens namn med alternativet :attr:`~ManyToManyField.db_table`."
+    },
+    "previous_target": {
+      "other": "Bakom kulisserna skapar Django en mellanliggande join-tabell för att representera förhållandet många-till-många. Som standard genereras detta tabellnamn med hjälp av namnet på many-to-many-fältet och namnet på tabellen för den modell som innehåller det. Eftersom vissa databaser inte stöder tabellnamn över en viss längd kommer dessa tabellnamn att trunkeras automatiskt och en unik hash kommer att användas, t.ex. ``author_books_9cdf``. Du kan manuellt ange namnet på join-tabellen med hjälp av alternativet :attr:`~ManyToManyField.db_table`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5602b0ba5b98f1b916f1acc91dedf765",
+    "source": {
+      "other": "Only used in the definition of ManyToManyFields on self. Consider the following model::"
+    },
+    "target": {
+      "other": "Används endast när ett ManyToManyField definieras på self. Tänk på följande modell::"
+    },
+    "previous_target": {
+      "other": "Används endast i definitionen av ManyToManyFields på self. Tänk på följande modell::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b221f418282a8723c9bf179b3efcde64",
+    "source": {
+      "other": "When Django processes this model, it identifies that it has a :class:`ManyToManyField` on itself, and as a result, it doesn't add a ``person_set`` attribute to the ``Person`` class. Instead, the :class:`ManyToManyField` is assumed to be symmetrical -- that is, if I am your friend, then you are my friend."
+    },
+    "target": {
+      "other": "När Django bearbetar modellen upptäcker det ett :class:`ManyToManyField` på modellen själv och lägger därför inte till något ``person_set``-attribut i klassen ``Person``. I stället antas :class:`ManyToManyField` vara symmetriskt. Om jag är din vän är du alltså min vän."
+    },
+    "previous_target": {
+      "other": "När Django bearbetar den här modellen identifierar den att den har en :class:`ManyToManyField` på sig själv, och som ett resultat lägger den inte till ett ``person_set``-attribut till ``Person``-klassen. Istället antas :class:`ManyToManyField` vara symmetrisk - det vill säga, om jag är din vän, då är du min vän."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e57938fdecc0bb65232fe8031b53ee89",
+    "source": {
+      "other": "If you do not want symmetry in many-to-many relationships with ``self``, set :attr:`~ManyToManyField.symmetrical` to ``False``. This will force Django to add the descriptor for the reverse relationship, allowing :class:`ManyToManyField` relationships to be non-symmetrical."
+    },
+    "target": {
+      "other": "Om du inte vill ha symmetri i många-till-många-relationer med ``self`` anger du ``False`` för :attr:`~ManyToManyField.symmetrical`. Då lägger Django till deskriptorn för den omvända relationen, vilket gör att :class:`ManyToManyField`-relationer kan vara asymmetriska."
+    },
+    "previous_target": {
+      "other": "Om du inte vill ha symmetri i många-till-många-relationer med ``själv``, sätt :attr:`~ManyToManyField.symmetrical` till ``False``. Detta kommer att tvinga Django att lägga till beskrivningen för den omvända relationen, vilket gör att :class:`ManyToManyField`-relationer kan vara icke-symmetriska."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c83c9f86ef734b505f88c28826203c7",
+    "source": {
+      "other": "The ``through`` model can be specified using either the model class directly or a :ref:`lazy reference <lazy-relationships>` to the model class."
+    },
+    "target": {
+      "other": "Modellen ``through`` kan anges direkt med modellklassen eller med en :ref:`lazy reference <lazy-relationships>` till den."
+    },
+    "previous_target": {
+      "other": "En ``genom``-modell kan specificeras antingen med hjälp av modellklassen direkt eller med en :ref:`lazy reference <lazy-relationships>` till modellklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3e0a6fc82ac3c99bbdacb824bb0e1d43",
+    "source": {
+      "other": "Recursive relationships using an intermediary model can't determine the reverse accessors names, as they would be the same. You need to set a :attr:`~ForeignKey.related_name` to at least one of them. If you'd prefer Django not to create a backwards relation, set ``related_name`` to ``'+'``."
+    },
+    "target": {
+      "other": "Rekursiva relationer som använder en mellanliggande modell kan inte avgöra namnen på de omvända åtkomstfunktionerna, eftersom namnen skulle bli desamma. Du måste ange :attr:`~ForeignKey.related_name` för minst en av dem. Om du vill att Django ska avstå från att skapa en bakåtriktad relation anger du ``'+'`` för ``related_name``."
+    },
+    "previous_target": {
+      "other": "Rekursiva relationer som använder en mellanliggande modell kan inte bestämma de omvända accessorernas namn, eftersom de skulle vara desamma. Du måste ställa in en :attr:`~ForeignKey.related_name` till minst en av dem. Om du föredrar att Django inte skapar en baklängesrelation, sätt ``related_name`` till ``'+'``."
+    },
+    "readback_verified": true
   }
 ]
