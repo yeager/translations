@@ -7239,5 +7239,174 @@
       "other": "Om du till exempel vill skriva ett anpassat filter som heter ``urlize_and_linebreaks`` och som kombinerar filtren :tfilter:`urlize`` och :tfilter:`linebreaksbr``, skulle filtret se ut på följande sätt::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dc18e7d58ea0fa0bf5cff2c190a00402",
+    "source": {
+      "other": "When this flag is set, if the first argument to your filter is a time zone aware datetime, Django will convert it to the current time zone before passing it to your filter when appropriate, according to :ref:`rules for time zones conversions in templates <time-zones-in-templates>`."
+    },
+    "target": {
+      "other": "När flaggan är inställd och filtrets första argument är ett datum- och tidsvärde med tidszon konverterar Django det vid behov till den aktuella tidszonen innan det skickas till filtret. Se :ref:`reglerna för tidszonskonvertering i mallar <time-zones-in-templates>`."
+    },
+    "previous_target": {
+      "other": "När denna flagga är inställd, om det första argumentet till ditt filter är en tidszonmedveten datatid, kommer Django att konvertera den till den aktuella tidszonen innan den skickas till ditt filter när det är lämpligt, enligt :ref:`regler för tidszonkonverteringar i mallar <time-zones-in-templates>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fed723c8199e8ab14370bbdea2b96909",
+    "source": {
+      "other": "Tags are more complex than filters, because tags can do anything. Django provides a number of shortcuts that make writing most types of tags easier. First we'll explore those shortcuts, then explain how to write a tag from scratch for those cases when the shortcuts aren't powerful enough."
+    },
+    "target": {
+      "other": "Taggar är mer komplexa än filter eftersom de kan göra vad som helst. Django har flera genvägar som gör det enklare att skriva de flesta slags taggar. Först går vi igenom genvägarna och visar sedan hur du skriver en tagg från grunden när genvägarna inte räcker till."
+    },
+    "previous_target": {
+      "other": "Taggar är mer komplexa än filter, eftersom taggar kan göra vad som helst. Django tillhandahåller ett antal genvägar som gör det enklare att skriva de flesta typer av taggar. Först ska vi utforska dessa genvägar och sedan förklara hur man skriver en tagg från grunden för de fall då genvägarna inte är tillräckligt kraftfulla."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b7c48a89129d6c70cb54d03199828929",
+    "source": {
+      "other": "Many template tags take a number of arguments -- strings or template variables -- and return a result after doing some processing based solely on the input arguments and some external information. For example, a ``current_time`` tag might accept a format string and return the time as a string formatted accordingly."
+    },
+    "target": {
+      "other": "Många malltaggar tar emot argument, i form av strängar eller mallvariabler, och returnerar ett resultat efter att ha bearbetat dem tillsammans med viss extern information. En tagg som ``current_time`` kan till exempel ta emot en formatsträng och returnera tiden som en sträng i det formatet."
+    },
+    "previous_target": {
+      "other": "Många malltaggar tar emot ett antal argument - strängar eller mallvariabler - och returnerar ett resultat efter att ha gjort en viss bearbetning baserad enbart på inmatningsargumenten och viss extern information. Till exempel kan en ``current_time``-tagg acceptera en formatsträng och returnera tiden som en sträng formaterad i enlighet med detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bb56e8c00133ab7831a9383473dca40a",
+    "source": {
+      "other": "To ease the creation of these types of tags, Django provides a helper function, ``simple_tag``. This function, which is a method of ``django.template.Library``, takes a function that accepts any number of arguments, wraps it in a ``render`` function and the other necessary bits mentioned above and registers it with the template system."
+    },
+    "target": {
+      "other": "För att förenkla arbetet med dessa slags taggar tillhandahåller Django hjälpfunktionen ``simple_tag``. Funktionen är en metod i ``django.template.Library`` och tar emot en funktion som kan ha valfritt antal argument. Den anropar funktionen från en ``render``-funktion, lägger till övriga nödvändiga delar som nämnts ovan och registrerar den i mallsystemet."
+    },
+    "previous_target": {
+      "other": "För att underlätta skapandet av dessa typer av taggar tillhandahåller Django en hjälpfunktion, ``simple_tag``. Denna funktion, som är en metod för ``django.template.Library``, tar en funktion som accepterar valfritt antal argument, sveper in den i en ``render``-funktion och de andra nödvändiga bitarna som nämns ovan och registrerar den med mallsystemet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ad1b5742a4119d556efa94c42a5ada78",
+    "source": {
+      "other": "Checking for the required number of arguments, etc., has already been done by the time our function is called, so we don't need to do that."
+    },
+    "target": {
+      "other": "När vår funktion anropas har antalet argument redan kontrollerats, så det behöver vi inte göra själva."
+    },
+    "previous_target": {
+      "other": "Kontrollen av det nödvändiga antalet argument etc. har redan gjorts när vår funktion anropas, så vi behöver inte göra det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:17b8b2b5327a41c53ed760f5daeafabf",
+    "source": {
+      "other": "The quotes around the argument (if any) have already been stripped away, so we receive a plain string."
+    },
+    "target": {
+      "other": "Eventuella citattecken runt argumentet har redan tagits bort, så vi får en vanlig sträng."
+    },
+    "previous_target": {
+      "other": "Citaten runt argumentet (om sådana finns) har redan tagits bort, så vi får en vanlig sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:30c29119b7f8ca894d965f3269db8f10",
+    "source": {
+      "other": "Unlike other tag utilities, ``simple_tag`` passes its output through :func:`~django.utils.html.conditional_escape` if the template context is in autoescape mode, to ensure correct HTML and protect you from XSS vulnerabilities."
+    },
+    "target": {
+      "other": "Till skillnad från andra tagghjälpfunktioner skickar ``simple_tag`` sina utdata genom :func:`~django.utils.html.conditional_escape` om automatisk escapning är aktiverad i mallens kontext. Det säkerställer korrekt HTML och skyddar mot XSS-sårbarheter."
+    },
+    "previous_target": {
+      "other": "Till skillnad från andra taggverktyg skickar ``simple_tag`` sin utdata genom :func:`~django.utils.html.conditional_escape` om mallkontexten är i autoescape-läge, för att säkerställa korrekt HTML och skydda dig från XSS-sårbarheter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:259342ab9851b674e60a9fca63871964",
+    "source": {
+      "other": "If additional escaping is not desired, you will need to use :func:`~django.utils.safestring.mark_safe` if you are absolutely sure that your code does not contain XSS vulnerabilities. For building small HTML snippets, use of :func:`~django.utils.html.format_html` instead of ``mark_safe()`` is strongly recommended."
+    },
+    "target": {
+      "other": "Om du inte vill ha ytterligare escapning behöver du använda :func:`~django.utils.safestring.mark_safe`, förutsatt att du är helt säker på att koden saknar XSS-sårbarheter. För att bygga små HTML-avsnitt rekommenderas starkt :func:`~django.utils.html.format_html` i stället för ``mark_safe()``."
+    },
+    "previous_target": {
+      "other": "Om ytterligare escaping inte är önskvärt måste du använda :func:`~django.utils.safestring.mark_safe` om du är helt säker på att din kod inte innehåller XSS-sårbarheter. För att bygga små HTML-snuttar rekommenderas starkt att använda :func:`~django.utils.html.format_html` istället för ``mark_safe()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:29c2550351c9242da7e2dcfe13c63de7",
+    "source": {
+      "other": "For more information on how the ``takes_context`` option works, see the section on :ref:`inclusion tags<howto-custom-template-tags-inclusion-tags>`."
+    },
+    "target": {
+      "other": "Mer information om hur alternativet ``takes_context`` fungerar finns i avsnittet om :ref:`inkluderingstaggar <howto-custom-template-tags-inclusion-tags>`."
+    },
+    "previous_target": {
+      "other": "För mer information om hur alternativet ``takes_context`` fungerar, se avsnittet om :ref:`inclusion tags<howto-custom-template-tags-inclusion-tags>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f81cdcdd36a95471c8b7a8acb2e64674",
+    "source": {
+      "other": "Then in the template any number of arguments, separated by spaces, may be passed to the template tag. Like in Python, the values for keyword arguments are set using the equal sign (\"``=``\") and must be provided after the positional arguments. For example:"
+    },
+    "target": {
+      "other": "I mallen kan sedan valfritt antal blankstegsavgränsade argument skickas till malltaggen. Precis som i Python anges värden för nyckelordsargument med likhetstecknet (``=``) och måste följa efter de positionella argumenten. Till exempel:"
+    },
+    "previous_target": {
+      "other": "I mallen kan sedan valfritt antal argument, åtskilda med mellanslag, skickas till malltaggen. Precis som i Python anges värdena för nyckelordsargument med hjälp av likhetstecknet (\"``=``\") och måste anges efter de positionella argumenten. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:14634ee891877f48a5b15055919f0575",
+    "source": {
+      "other": "It's possible to store the tag results in a template variable rather than directly outputting it. This is done by using the ``as`` argument followed by the variable name. Doing so enables you to output the content yourself where you see fit:"
+    },
+    "target": {
+      "other": "Du kan lagra taggens resultat i en mallvariabel i stället för att skriva ut det direkt. Använd argumentet ``as`` följt av variabelnamnet. Då kan du själv skriva ut innehållet där det passar:"
+    },
+    "previous_target": {
+      "other": "Det är möjligt att lagra taggresultaten i en mallvariabel i stället för att skriva ut dem direkt. Detta görs genom att använda argumentet ``as`` följt av variabelnamnet. På så sätt kan du själv mata ut innehållet där du tycker att det passar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:250623585ed549d2919c62e8df277a8e",
+    "source": {
+      "other": "Simple block tags"
+    },
+    "target": {
+      "other": "Enkla blocktaggar"
+    },
+    "previous_target": {
+      "other": "Enkla block-taggar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cc0cbac581982217a2ff2a25ae08886d",
+    "source": {
+      "other": "When a section of rendered template needs to be passed into a custom tag, Django provides the ``simple_block_tag`` helper function to accomplish this. Similar to :meth:`~django.template.Library.simple_tag`, this function accepts a custom tag function, but with the additional ``content`` argument, which contains the rendered content as defined inside the tag. This allows dynamic template sections to be easily incorporated into custom tags."
+    },
+    "target": {
+      "other": "När ett avsnitt av en renderad mall behöver skickas till en anpassad tagg kan du använda Djangos hjälpfunktion ``simple_block_tag``. Precis som :meth:`~django.template.Library.simple_tag` tar den emot en funktion för taggen, men har också argumentet ``content``, som innehåller det renderade innehållet i taggen. På så sätt kan dynamiska mallavsnitt enkelt infogas i anpassade taggar."
+    },
+    "previous_target": {
+      "other": "När en del av en återgiven mall behöver skickas till en anpassad tagg tillhandahåller Django hjälpfunktionen ``simple_block_tag`` för detta. I likhet med :meth:`~django.template.Library.simple_tag` accepterar funktionen en funktion för en anpassad tagg, men med det extra argumentet ``content``, som innehåller det återgivna innehållet som definierats inuti taggen. Det gör att dynamiska mallavsnitt enkelt kan infogas i anpassade taggar."
+    },
+    "readback_verified": true
   }
 ]
