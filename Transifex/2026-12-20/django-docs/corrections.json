@@ -56106,5 +56106,96 @@
       "other": "Ibland kan databasuttryck inte enkelt uttrycka en komplex ``WHERE`` klausul. I dessa kantfall använder du ``RawSQL`` -uttrycket. Till exempel:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8dc0375d0e58585e8d4f97d7d99acd5e",
+    "source": {
+      "other": "Defaults to ``%(expression)s OVER (%(window)s)``. If only the ``expression`` argument is provided, the window clause will be blank."
+    },
+    "target": {
+      "other": "Standardvärdet är ``%(expression)s OVER (%(window)s)``. Om bara argumentet ``expression`` anges blir fönsterklausulen tom."
+    },
+    "previous_target": {
+      "other": "Standardvärdet är ``%(expression)s OVER (%(window)s)``. Om endast argumentet ``expression`` anges, kommer window-satsen att vara tom."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32ddb0e195d250937da7d2f4b068ef73",
+    "source": {
+      "other": "The ``expression`` argument is either a :ref:`window function <window-functions>`, an :ref:`aggregate function <aggregation-functions>`, or an expression that's compatible in a window clause."
+    },
+    "target": {
+      "other": "Argumentet ``expression`` är antingen en :ref:`fönsterfunktion <window-functions>`, en :ref:`aggregeringsfunktion <aggregation-functions>` eller ett uttryck som är kompatibelt med en fönsterklausul."
+    },
+    "previous_target": {
+      "other": "Argumentet ``expression`` är antingen en :ref:`window function <window-functions>`, en :ref:`aggregate function <aggregation-functions>`, eller ett uttryck som är kompatibelt i en window clause."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ce10a22740e52eb8c7f44d0fe50fbb4c",
+    "source": {
+      "other": "For example, to annotate each movie with the average rating for the movies by the same studio in the same genre and release year:"
+    },
+    "target": {
+      "other": "För att exempelvis annotera varje film med genomsnittsbetyget för filmer från samma studio i samma genre och utgivningsår:"
+    },
+    "previous_target": {
+      "other": "Till exempel: för att kommentera varje film med det genomsnittliga betyget för filmer från samma studio i samma genre och utgivningsår:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f952d74f6d0f845915008fe645a7e44a",
+    "source": {
+      "other": "This allows you to check if a movie is rated better or worse than its peers."
+    },
+    "target": {
+      "other": "Det gör att du kan kontrollera om en film har fått bättre eller sämre betyg än jämförbara filmer."
+    },
+    "previous_target": {
+      "other": "Detta gör att du kan kontrollera om en film har fått bättre eller sämre betyg än sina konkurrenter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:81261e3f428b154359ee92d34c1eeb66",
+    "source": {
+      "other": "You may want to apply multiple expressions over the same window, i.e., the same partition and frame. For example, you could modify the previous example to also include the best and worst rating in each movie's group (same studio, genre, and release year) by using three window functions in the same query. The partition and ordering from the previous example is extracted into a dictionary to reduce repetition:"
+    },
+    "target": {
+      "other": "Du kanske vill använda flera uttryck över samma fönster, dvs. samma partition och ram. Du kan exempelvis ändra det föregående exemplet så att det även inkluderar det bästa och sämsta betyget i varje filmgrupp (samma studio, genre och utgivningsår) genom att använda tre fönsterfunktioner i samma fråga. Partitionen och ordningen från föregående exempel samlas i en ordbok för att minska upprepning:"
+    },
+    "previous_target": {
+      "other": "Du kanske vill använda flera uttryck över samma fönster, dvs. samma partition och ram. Du kan t.ex. ändra det föregående exemplet så att det även inkluderar det bästa och sämsta betyget i varje filmgrupp (samma studio, genre och utgivningsår) genom att använda tre fönsterfunktioner i samma fråga. Partitionen och ordningen från föregående exempel extraheras till en ordbok för att minska upprepning:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9d5209bb5dc8cde8638d652e7fdf3d01",
+    "source": {
+      "other": "Filtering against window functions is supported as long as lookups are not disjunctive (not using ``OR`` or ``XOR`` as a connector) and against a queryset performing aggregation."
+    },
+    "target": {
+      "other": "Filtrering mot fönsterfunktioner stöds så länge uppslagningarna inte är disjunktiva (inte använder ``OR`` eller ``XOR`` som konjunktion) och sker mot en frågeuppsättning som utför aggregering."
+    },
+    "previous_target": {
+      "other": "Filtrering mot fönsterfunktioner stöds så länge som uppslagningar inte är disjunktiva (inte använder ``OR`` eller ``XOR`` som en koppling) och mot en frågeuppsättning som utför aggregering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:af6129d91ad6695680da90d1bfa7d196",
+    "source": {
+      "other": "Among Django's built-in database backends, MySQL, PostgreSQL, and Oracle support window expressions. Support for different window expression features varies among the different databases. For example, the options in :meth:`~django.db.models.Expression.asc` and :meth:`~django.db.models.Expression.desc` may not be supported. Consult the documentation for your database as needed."
+    },
+    "target": {
+      "other": "Bland Djangos inbyggda databasbakändar stöder MySQL, PostgreSQL och Oracle fönsteruttryck. Stödet för olika funktioner i fönsteruttryck varierar mellan databaserna. Alternativen i :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc` kanske exempelvis inte stöds. Se vid behov databasens dokumentation."
+    },
+    "previous_target": {
+      "other": "Bland Djangos inbyggda databasbackends stöder MySQL, PostgreSQL och Oracle fönsteruttryck. Stödet för olika funktioner i fönsteruttryck varierar mellan de olika databaserna. Till exempel: kanske alternativen i :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc` inte stöds. Konsultera dokumentationen för din databas vid behov."
+    },
+    "readback_verified": true
   }
 ]
