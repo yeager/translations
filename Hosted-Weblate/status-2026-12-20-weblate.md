@@ -1220,3 +1220,4 @@ Cellarion frontend 5 919/6 203 → 6 203/6 203, 272 new and 12 fuzzy corrected. 
 ## TagStudio
 
 Release v9.6.4 (2026-10-02). Strings 85/509 → 509/509, 397 new and 27 fuzzy corrected. JSON, placeholders, markup, lint, spelling, svlang and TBX checked. API values verified. Glossary contains seven untranslated terms and requires a separate terminology review.
+TagStudio glossary 0/7 → 7/7. Terminology checked and API values verified.
