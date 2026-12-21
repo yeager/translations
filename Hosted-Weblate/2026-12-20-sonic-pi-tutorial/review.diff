@@ -4338,3 +4338,136 @@
 +++ 7055289 (sv)
 @@ -0,0 +1 @@
 +Det skickar en MIDI-händelse för ton på till den anslutna MIDI-enheten med anslagsstyrkan 50. (Sonic Pi omvandlar automatiskt toner i formen `:e3` till motsvarande MIDI-nummer, i det här fallet 52.)
+--- 7055290
++++ 7055290 (sv)
+@@ -0,0 +1 @@
++Om MIDI-enheten du har anslutit är en synt bör du höra den spela en ton. För att stänga av tonen använder du `midi_note_off`:
+--- 7055291
++++ 7055291 (sv)
+@@ -0,0 +1 @@
++midi_note_off :e3
+--- 7055292
++++ 7055292 (sv)
+@@ -0,0 +1 @@
++Välja MIDI-enhet
+--- 7055293
++++ 7055293 (sv)
+@@ -0,0 +1 @@
++Som standard skickar Sonic Pi varje MIDI-meddelande till alla anslutna enheter på alla MIDI-kanaler. Då blir det enkelt att arbeta med en enda ansluten enhet utan att ställa in något. Ibland hanterar en MIDI-enhet kanalerna på ett särskilt sätt, kanske med en separat kanal för varje ton. Du kanske också vill ansluta flera MIDI-enheter samtidigt. I mer komplicerade uppställningar kan du vilja välja vilken enhet som ska få vilket meddelande och på vilken kanal.
+--- 7055294
++++ 7055294 (sv)
+@@ -0,0 +1 @@
++Med tillvalet `port:` kan vi ange vilken enhet vi skickar till. Använd enhetsnamnet som visas i inställningarna:
+--- 7055295
++++ 7055295 (sv)
+@@ -0,0 +1 @@
++midi_note_on :e3, port: "moog_minitaur"
+--- 7055296
++++ 7055296 (sv)
+@@ -0,0 +1 @@
++Vi kan också ange vilken kanal vi skickar till med tillvalet `channel:`, med ett värde mellan 1 och 16:
+--- 7055297
++++ 7055297 (sv)
+@@ -0,0 +1 @@
++midi_note_on :e3, channel: 3
+--- 7055298
++++ 7055298 (sv)
+@@ -0,0 +1 @@
++Vi kan förstås ange båda samtidigt för att skicka till en viss enhet på en viss kanal:
+--- 7055299
++++ 7055299 (sv)
+@@ -0,0 +1 @@
++midi_note_on :e3, port: "moog_minitaur", channel: 5
+--- 7055300
++++ 7055300 (sv)
+@@ -0,0 +1 @@
++MIDI-studio
+--- 7055301
++++ 7055301 (sv)
+@@ -0,0 +1 @@
++En riktigt rolig sak är att ansluta ljudutgången på MIDI-synten till en av ljudingångarna på ljudkortet. Då kan du styra synten med kod via `midi_*`-funktionerna och bearbeta ljudet med `live_audio` och effekter:
+--- 7055303
++++ 7055303 (sv)
+@@ -0,0 +1 @@
++(Funktionen `midi` är en praktisk genväg för att skicka både note on- och note off-händelser med ett enda kommando. Läs dokumentationen för mer information.)
+--- 7055304
++++ 7055304 (sv)
+@@ -0,0 +1 @@
++12 OSC
+--- 7055305
++++ 7055305 (sv)
+@@ -0,0 +1 @@
++OSC
+--- 7055306
++++ 7055306 (sv)
+@@ -0,0 +1 @@
++Utöver MIDI kan du skicka information till och från Sonic Pi över nätverket med ett enkelt protokoll som heter OSC, Open Sound Control. Det låter dig skicka meddelanden till och från externa program, både på din egen dator och på andra datorer. Då får du möjligheter att styra långt utöver vad MIDI med sitt utförande från 1980-talet medger.
+--- 7055307
++++ 7055307 (sv)
+@@ -0,0 +1 @@
++Du kan till exempel skriva ett program i ett annat programmeringsspråk som skickar och tar emot OSC. Det finns OSC-bibliotek för nästan alla vanliga språk. Programmet kan då arbeta direkt med Sonic Pi. Möjligheterna begränsas bara av fantasin.
+--- 7055308
++++ 7055308 (sv)
+@@ -0,0 +1 @@
++12.1 Ta emot OSC
+--- 7055309
++++ 7055309 (sv)
+@@ -0,0 +1 @@
++Ta emot OSC
+--- 7055311
++++ 7055311 (sv)
+@@ -0,0 +1 @@
++En enkel OSC-lyssnare
+--- 7055312
++++ 7055312 (sv)
+@@ -0,0 +1 @@
++Vi bygger en enkel OSC-lyssnare:
+--- 7055315
++++ 7055315 (sv)
+@@ -0,0 +1 @@
++Skicka OSC till Sonic Pi
+--- 7055316
++++ 7055316 (sv)
+@@ -0,0 +1 @@
++Vi kan skicka OSC till Sonic Pi från alla programmeringsspråk med ett OSC-bibliotek. Från Python kan det till exempel se ut så här:
+--- 7055318
++++ 7055318 (sv)
+@@ -0,0 +1 @@
++Eller så här från Clojures interaktiva skal:
+--- 7055320
++++ 7055320 (sv)
+@@ -0,0 +1 @@
++Ta emot från externa datorer
+--- 7055322
++++ 7055322 (sv)
+@@ -0,0 +1 @@
++Observera att vissa program, som TouchOSC för iPhone och Android, har stöd för att skicka OSC som standard. När du har börjat lyssna efter externa datorer och känner till din IP-adress kan du genast skicka meddelanden från appar som TouchOSC. Där kan du bygga egna pekreglage med skjutreglage, knappar, rattar och annat. Det ger många möjligheter att mata in värden.
+--- 7055323
++++ 7055323 (sv)
+@@ -0,0 +1 @@
++12.2 Skicka OSC
+--- 7055324
++++ 7055324 (sv)
+@@ -0,0 +1 @@
++Skicka OSC
+--- 7055325
++++ 7055325 (sv)
+@@ -0,0 +1 @@
++Förutom att ta emot OSC och arbeta med det via Time State kan vi skicka OSC-meddelanden i takt med musiken, precis som vi kan med MIDI-meddelanden. Vi behöver bara veta vilken IP-adress och port vi skickar till. Vi provar:
+--- 7055328
++++ 7055328 (sv)
+@@ -0,0 +1 @@
++Skicka OSC till andra program
+--- 7055329
++++ 7055329 (sv)
+@@ -0,0 +1 @@
++Det kan förstås vara roligt att skicka OSC-meddelanden till sig själv, men det är inte särskilt användbart. Nyttan märks när vi skickar meddelanden till andra program:
+--- 7055330
++++ 7055330 (sv)
+@@ -0,0 +1,2 @@
++use_osc "localhost", 123456
++osc "/hello/world"
+--- 7055331
++++ 7055331 (sv)
+@@ -0,0 +1 @@
++Här antar vi att ett annat program på samma dator lyssnar på port 123456. I så fall får det ett OSC-meddelande med sökvägen `/hello/world` som det kan göra vad det vill med.
