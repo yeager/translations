@@ -95119,5 +95119,96 @@
       "other": "För att åtgärda detta problem kommer ``strip_tags()`` nu att returnera den ursprungliga inmatningen om den upptäcker att längden på strängen den bearbetar ökar. Kom ihåg att det absolut INTE finns någon garanti för att resultatet av ``strip_tags()`` är HTML-säkert. Så markera ALDRIG resultatet av ett ``strip_tags()``-anrop som säkert utan att först escapa det, t.ex. med :func:`~django.utils.html.escape`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c50383f3eadfa72204a93cdefed5828d",
+    "source": {
+      "other": "Fixed mail encoding on Python 3.3.3+ (:ticket:`21093`)."
+    },
+    "target": {
+      "other": "Korrigerad e-postkodning på Python 3.3.3+ (:ticket:`21093`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad mailkodning på Python 3.3.3+ (:ticket:`21093`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ebc53cd2aa9d90a188b9e1699f531e44",
+    "source": {
+      "other": "Fixed an issue where when ``settings.DATABASES['default']['AUTOCOMMIT'] = False``, the connection wasn't in autocommit mode but Django pretended it was."
+    },
+    "target": {
+      "other": "Åtgärdade ett problem där anslutningen inte var i autocommit-läge när ``settings.DATABASES['default']['AUTOCOMMIT'] = False``, trots att Django antog det."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett problem där när ``settings.DATABASES['default']['AUTOCOMMIT'] = False``, anslutningen inte var i autocommit-läge men Django låtsades att den var det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:81f03af5b778c98a230bf0350138aaed",
+    "source": {
+      "other": "Fixed a field misalignment issue with ``select_related()`` and model inheritance (:ticket:`21413`)."
+    },
+    "target": {
+      "other": "Åtgärdade ett problem med feljusterade fält vid användning av ``select_related()`` och modellarv (:ticket:`21413`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat ett problem med felinriktning av fält med ``select_related()`` och modellarv (:ticket:`21413`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ef198500af2d53ab29a612df4ef2ed4",
+    "source": {
+      "other": "Fixed join promotion for negated ``AND`` conditions (:ticket:`21748`)."
+    },
+    "target": {
+      "other": "Åtgärdade uppgradering av join-kopplingar för negerade ``AND``-villkor (:ticket:`21748`)."
+    },
+    "previous_target": {
+      "other": "Fixat join promotion för negerade ``AND`` villkor (:ticket:`21748`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e8694d7f3b9dd1fbf4aac31a0f7dfb0d",
+    "source": {
+      "other": "Django 1.6.3 fixes several bugs in 1.6.2, including three security issues, and makes one backwards-incompatible change:"
+    },
+    "target": {
+      "other": "Django 1.6.3 åtgärdar flera fel i 1.6.2, däribland tre säkerhetsproblem, och inför en bakåtinkompatibel ändring:"
+    },
+    "previous_target": {
+      "other": "Django 1.6.3 åtgärdar flera buggar i 1.6.2, inklusive tre säkerhetsproblem, och gör en bakåtkompatibel ändring:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6d984166f40c0d5b807aac7c95ef4b4e",
+    "source": {
+      "other": "This change was made because such errors can be caused by including an app which expects global transactions (e.g. :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>` set to ``True``), or Django's old autocommit behavior, in a project which runs without them; and further, such errors may manifest as data-corruption bugs."
+    },
+    "target": {
+      "other": "Ändringen gjordes eftersom sådana fel kan uppstå om man använder en app som förutsätter globala transaktioner (exempelvis när :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>` är ``True``) eller Djangos gamla autocommit-beteende i ett projekt som körs utan dem. Felen kan dessutom leda till datakorruption."
+    },
+    "previous_target": {
+      "other": "Denna ändring gjordes eftersom sådana fel kan orsakas av att inkludera en app som förväntar sig globala transaktioner (t.ex. :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>`` inställd på ``True``), eller Djangos gamla autocommit-beteende, i ett projekt som körs utan dem; och dessutom kan sådana fel manifestera sig som datakorruptionsbuggar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f9e567e19996a89bced8874792a844d",
+    "source": {
+      "other": "Fixed ``AttributeError`` when using :meth:`~django.db.models.query.QuerySet.bulk_create` with ``ForeignObject`` (:ticket:`21566`)."
+    },
+    "target": {
+      "other": "Åtgärdade ``AttributeError`` vid användning av :meth:`~django.db.models.query.QuerySet.bulk_create` med ``ForeignObject`` (:ticket:`21566`)."
+    },
+    "previous_target": {
+      "other": "Fixed ``AttributeError`` when using :meth:`~django.db.models.query.QuerySet.bulk_create` with ``ForeignObject`` (:ticket:`21566`)."
+    },
+    "readback_verified": true
   }
 ]
