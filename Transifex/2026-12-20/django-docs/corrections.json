@@ -95041,5 +95041,83 @@
       "other": "Lagt till saknad ``to_python`` metod för ``ModelMultipleChoiceField`` som krävs i Django 1.6 för att korrekt upptäcka ändringar från initiala värden (#21568)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f25c9415634e25518f45c2b2e026c414",
+    "source": {
+      "other": "Removed mention of a feature in the ``--locale``/``-l`` option of the ``makemessages`` and ``compilemessages`` commands that never worked as promised: Support of multiple locale names separated by commas. It's still possible to specify multiple locales in one run by using the option multiple times (#21488, #17181)."
+    },
+    "target": {
+      "other": "Tog bort omnämnandet av en funktion i alternativet ``--locale``/``-l`` för kommandona ``makemessages`` och ``compilemessages`` som aldrig fungerade som utlovat. Stödet gällde flera lokalnamn avgränsade med kommatecken. Det går fortfarande att ange flera lokaler vid en körning genom att använda alternativet flera gånger (#21488, #17181)."
+    },
+    "previous_target": {
+      "other": "Tog bort omnämnandet av en funktion i alternativet ``--locale``/``-l`` i kommandona ``makemessages`` och ``compilemessages`` som aldrig fungerade som utlovat: Stöd för flera lokalnamn separerade med kommatecken. Det är fortfarande möjligt att ange flera lokalnamn i en körning genom att använda alternativet flera gånger (#21488, #17181)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f7297e4dbc7cf549096b4bca62432276",
+    "source": {
+      "other": "Re-added missing search result count and reset link in changelist admin view (#21510)."
+    },
+    "target": {
+      "other": "Återställde antalet sökresultat och länken för återställning i administrationsvyn för ändringslistan (#21510)."
+    },
+    "previous_target": {
+      "other": "Lagt till saknad sökresultaträkning och återställningslänk i adminvyn för ändringslista (# 21510)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86b90f156f39dc92c87c2378477e3e42",
+    "source": {
+      "other": "Database denial-of-service with ``ModelMultipleChoiceField``"
+    },
+    "target": {
+      "other": "Överbelastningsrisk för databasen med ``ModelMultipleChoiceField``"
+    },
+    "previous_target": {
+      "other": "Denial-of-service för databas med ``ModelMultipleChoiceField``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:78026cb57b82016895c7ddb04720da53",
+    "source": {
+      "other": "Denial-of-service possibility with ``strip_tags()``"
+    },
+    "target": {
+      "other": "Möjlighet till överbelastningsattack mot ``strip_tags()``"
+    },
+    "previous_target": {
+      "other": "Möjligheten till överbelastningsskydd med ``strip_tags()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:332667f292643055fd7c130fb5e8c45a",
+    "source": {
+      "other": "Last year :func:`~django.utils.html.strip_tags`  was changed to work iteratively. The problem is that the size of the input it's processing can increase on each iteration which results in an infinite loop in ``strip_tags()``. This issue only affects versions of Python that haven't received :bpo:`a bugfix in HTMLParser <20288>`; namely Python < 2.7.7 and 3.3.5. Some operating system vendors have also backported the fix for the Python bug into their packages of earlier versions."
+    },
+    "target": {
+      "other": "Förra året ändrades :func:`~django.utils.html.strip_tags` så att den arbetar iterativt. Problemet är att storleken på de indata som bearbetas kan öka för varje iteration, vilket leder till en oändlig loop i ``strip_tags()``. Problemet berör bara Python-versioner som saknar :bpo:`en felrättning i HTMLParser <20288>`, nämligen Python < 2.7.7 och 3.3.5. Vissa operativsystemsleverantörer har också bakåtportat rättningen av Python-felet till sina paket med tidigare versioner."
+    },
+    "previous_target": {
+      "other": "Förra året ändrades :func:`~django.utils.html.strip_tags` till att arbeta iterativt. Problemet är att storleken på indata som bearbetas kan öka för varje iteration vilket resulterar i en oändlig loop i ``strip_tags()``. Detta problem påverkar endast versioner av Python som inte har fått :bpo:`a bugfix in HTMLParser <20288>`; nämligen Python < 2.7.7 och 3.3.5. Vissa operativsystemleverantörer har också bakåtporterat rättelsen för Python-buggen till sina paket med tidigare versioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4f76765b539d65c2ceadc914afefd8e7",
+    "source": {
+      "other": "To remedy this issue, ``strip_tags()`` will now return the original input if it detects the length of the string it's processing increases. Remember that absolutely NO guarantee is provided about the results of ``strip_tags()`` being HTML safe. So NEVER mark safe the result of a ``strip_tags()`` call without escaping it first, for example with :func:`~django.utils.html.escape`."
+    },
+    "target": {
+      "other": "För att åtgärda problemet returnerar ``strip_tags()`` nu ursprungliga indata om funktionen upptäcker att strängens längd ökar under bearbetningen. Resultatet från ``strip_tags()`` kan aldrig garanteras vara säkert att använda i HTML. Markera därför ALDRIG resultatet av ett ``strip_tags()``-anrop som säkert utan att först skydda det genom att exempelvis använda :func:`~django.utils.html.escape`."
+    },
+    "previous_target": {
+      "other": "För att åtgärda detta problem kommer ``strip_tags()`` nu att returnera den ursprungliga inmatningen om den upptäcker att längden på strängen den bearbetar ökar. Kom ihåg att det absolut INTE finns någon garanti för att resultatet av ``strip_tags()`` är HTML-säkert. Så markera ALDRIG resultatet av ett ``strip_tags()``-anrop som säkert utan att först escapa det, t.ex. med :func:`~django.utils.html.escape`."
+    },
+    "readback_verified": true
   }
 ]
