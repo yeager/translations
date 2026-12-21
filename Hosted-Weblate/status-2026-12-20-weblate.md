@@ -890,3 +890,7 @@ Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Webl
 ## wafer
 
 4 nya strängar verifierade via API. 100 % översatt. Release 0.17.0 (10 augusti 2026). Granskningsverktygen körda.
+
+## leafpad
+
+29 strängar granskade lokalt. Weblate nekade både översättningar och förslag med 403. Release leafpad_1.26 (9 december 2026).
