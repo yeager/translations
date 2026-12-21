@@ -722,3 +722,7 @@ Klient: 221 ändringar verifierade. Metadata: 15 ändringar verifierade, 6 lång
 ## rokku
 
 Senaste release v1.9.1 (2026-12-16). Serverstatistik efter uppladdning visar 100 % för både strings och plurals.
+
+## dynamic-music-pill
+
+288 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. HTML, app-ID och formatfält bevarade. Senaste release V1.8 (2026-12-13).
