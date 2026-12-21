@@ -626,3 +626,7 @@ Klient 39, startprogram 120 och redigerare 31 verifierade. Klientens tomma käll
 ## apkup
 
 103 allmänna UI-strängar verifierade. 30 strängar om privilegierad installation och automatiseringsbehörigheter lämnades orörda för separat granskning. Struktur och samtliga språkverktyg kontrollerade.
+
+## nix-software
+
+Frontend: 248 svenska strängar uppladdade och verifierade. Lint, stavning, TBX och struktur kontrollerade. Kodnycklar bevarade. Senaste release kunde inte verifieras via Codebergs release-API (404).
