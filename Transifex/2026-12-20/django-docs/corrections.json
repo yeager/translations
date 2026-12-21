@@ -55885,5 +55885,135 @@
       "other": "Till exempel: för att kommentera varje inlägg med e-postadressen till författaren till den nyaste kommentaren till det inlägget:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:132fa0792380f48ab1ea5c65a269db77",
+    "source": {
+      "other": "Referencing columns from the outer queryset"
+    },
+    "target": {
+      "other": "Hänvisa till kolumner i den yttre frågeuppsättningen"
+    },
+    "previous_target": {
+      "other": "Hänvisning till kolumner från den yttre queryset"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d72c4be7be6f30c462ac1167477a1136",
+    "source": {
+      "other": "Use ``OuterRef`` when a queryset in a ``Subquery`` needs to refer to a field from the outer query or its transform. It acts like an :class:`F` expression except that the check to see if it refers to a valid field isn't made until the outer queryset is resolved."
+    },
+    "target": {
+      "other": "Använd ``OuterRef`` när en frågeuppsättning i en ``Subquery`` behöver hänvisa till ett fält i den yttre frågan eller dess transform. Det fungerar som ett :class:`F`-uttryck, men kontrollen av att det hänvisar till ett giltigt fält görs först när den yttre frågeuppsättningen har lösts upp."
+    },
+    "previous_target": {
+      "other": "Använd ``OuterRef`` när en queryset i en ``Subquery`` behöver referera till ett fält från den yttre queryn eller dess transform. Det fungerar som ett :class:`F`-uttryck förutom att kontrollen för att se om det hänvisar till ett giltigt fält inte görs förrän den yttre frågeuppsättningen har lösts upp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:851cb27c0d86760ebbc195a536e64697",
+    "source": {
+      "other": "Instances of ``OuterRef`` may be used in conjunction with nested instances of ``Subquery`` to refer to a containing queryset that isn't the immediate parent. For example, this queryset would need to be within a nested pair of ``Subquery`` instances to resolve correctly:"
+    },
+    "target": {
+      "other": "Instanser av ``OuterRef`` kan användas tillsammans med nästlade instanser av ``Subquery`` för att hänvisa till en omslutande frågeuppsättning som inte är den närmaste föräldern. För att exempelvis lösa upp den här frågeuppsättningen korrekt måste den finnas i ett nästlat par av ``Subquery``-instanser:"
+    },
+    "previous_target": {
+      "other": "Instanser av ``OuterRef`` kan användas tillsammans med nästlade instanser av ``Subquery`` för att hänvisa till en innehållande frågeuppsättning som inte är den omedelbara föräldern. Till exempel: skulle denna frågeuppsättning behöva vara inom ett nästlat par av ``Subquery``-instanser för att lösas korrekt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1a21a8c06627bfe0cd2aaf12976faebe",
+    "source": {
+      "other": "Limiting a subquery to a single column"
+    },
+    "target": {
+      "other": "Begränsa en underfråga till en enda kolumn"
+    },
+    "previous_target": {
+      "other": "Begränsa en underfrågeställning till en enda kolumn"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6c80867dbeb1b6ecd538af28def7e38d",
+    "source": {
+      "other": "Limiting the subquery to a single row"
+    },
+    "target": {
+      "other": "Begränsa underfrågan till en enda rad"
+    },
+    "previous_target": {
+      "other": "Begränsa underfrågeställningen till en enda rad"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:afab9f6ad593efb8b65a1a7563a48fbf",
+    "source": {
+      "other": "In this case, the subquery must only return a single column *and* a single row: the email address of the most recently created comment."
+    },
+    "target": {
+      "other": "I det här fallet får underfrågan bara returnera en enda kolumn *och* en enda rad, e-postadressen i den senast skapade kommentaren."
+    },
+    "previous_target": {
+      "other": "I det här fallet får subquery bara returnera en enda kolumn *och* en enda rad: e-postadressen till den senast skapade kommentaren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7f0aa3277802e95924a85fd51e262692",
+    "source": {
+      "other": "(Using :meth:`~.QuerySet.get` instead of a slice would fail because the ``OuterRef`` cannot be resolved until the queryset is used within a ``Subquery``.)"
+    },
+    "target": {
+      "other": "(Att använda :meth:`~.QuerySet.get` i stället för en skivning skulle misslyckas eftersom ``OuterRef`` inte kan lösas upp förrän frågeuppsättningen används i en ``Subquery``.)"
+    },
+    "previous_target": {
+      "other": "(Att använda :meth:`~.QuerySet.get` istället för en slice skulle misslyckas eftersom ``OuterRef`` inte kan lösas förrän queryset används inom en ``Subquery``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3a9594d29e8faa78ef7755d539858ce3",
+    "source": {
+      "other": "``Exists()`` subqueries"
+    },
+    "target": {
+      "other": "Underfrågor med ``Exists()``"
+    },
+    "previous_target": {
+      "other": "``Existerar()`` underfrågor"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6d02d4005e5c5dfaea8fa84136449c2f",
+    "source": {
+      "other": "``Exists`` is a ``Subquery`` subclass that uses an SQL ``EXISTS`` statement. In many cases it will perform better than a subquery since the database is able to stop evaluation of the subquery when a first matching row is found."
+    },
+    "target": {
+      "other": "``Exists`` är en underklass till ``Subquery`` som använder en SQL-``EXISTS``-sats. I många fall presterar den bättre än en underfråga eftersom databasen kan sluta utvärdera underfrågan när den första matchande raden hittas."
+    },
+    "previous_target": {
+      "other": "``Exists`` är en ``Subquery``-underklass som använder en SQL ``EXISTS``-sats. I många fall kommer den att fungera bättre än en subquery eftersom databasen kan stoppa utvärderingen av subquery när en första matchande rad hittas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6f503ade0969f072a9746da4fabc7f80",
+    "source": {
+      "other": "For example, to annotate each post with whether or not it has a comment from within the last day:"
+    },
+    "target": {
+      "other": "För att exempelvis annotera varje inlägg med huruvida det har en kommentar från det senaste dygnet:"
+    },
+    "previous_target": {
+      "other": "Till exempel: för att markera varje inlägg med om det har en kommentar från den senaste dagen eller inte:"
+    },
+    "readback_verified": true
   }
 ]
