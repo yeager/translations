@@ -8136,5 +8136,148 @@
       "other": "Slutligen, registrera taggen med din moduls ``Library`` instans, som förklaras i :ref:`skriva egna malltaggar<howto-writing-custom-template-tags>` ovan. Exempel::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:294421f2d90592d9b436cd952c52a403",
+    "source": {
+      "other": "The name of the template tag -- a string. If this is left out, the name of the compilation function will be used."
+    },
+    "target": {
+      "other": "Namnet på malltaggen, en sträng. Om namnet utelämnas används namnet på kompileringsfunktionen."
+    },
+    "previous_target": {
+      "other": "Namnet på malltaggen - en sträng. Om detta utelämnas kommer namnet på kompileringsfunktionen att användas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5115f8dd8dd1770582d44629b5d5a0a0",
+    "source": {
+      "other": "Although you can pass any number of arguments to a template tag using ``token.split_contents()``, the arguments are all unpacked as string literals. A little more work is required in order to pass dynamic content (a template variable) to a template tag as an argument."
+    },
+    "target": {
+      "other": "Du kan skicka valfritt antal argument till en malltagg med ``token.split_contents()``, men då packas alla argument upp som stränglitteraler. Det krävs lite mer arbete för att skicka dynamiskt innehåll, som en mallvariabel, som argument."
+    },
+    "previous_target": {
+      "other": "Även om du kan skicka valfritt antal argument till en malltagg med hjälp av ``token.split_contents()``, packas alla argument upp som stränglitteraler. Det krävs lite mer arbete för att skicka dynamiskt innehåll (en mallvariabel) till en malltagg som ett argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ed3180f2709e6c5c101f65cb59b0ae4c",
+    "source": {
+      "other": "While the previous examples have formatted the current time into a string and returned the string, suppose you wanted to pass in a :class:`~django.db.models.DateTimeField` from an object and have the template tag format that date-time:"
+    },
+    "target": {
+      "other": "De tidigare exemplen formaterade den aktuella tiden som en sträng och returnerade den. Anta nu att du vill skicka ett :class:`~django.db.models.DateTimeField` från ett objekt och låta malltaggen formatera datumet och tiden:"
+    },
+    "previous_target": {
+      "other": "Medan de tidigare exemplen har formaterat den aktuella tiden till en sträng och returnerat strängen, anta att du vill skicka in en :class:`~django.db.models.DateTimeField` från ett objekt och låta malltaggen formatera datumtiden:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5ac63bb8593c4fb26f6ff67929716fc0",
+    "source": {
+      "other": "Initially, ``token.split_contents()`` will return three values:"
+    },
+    "target": {
+      "other": "Till att börja med returnerar ``token.split_contents()`` tre värden:"
+    },
+    "previous_target": {
+      "other": "Initialt kommer ``token.split_contents()`` att returnera tre värden:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:69db3203458f98ba643ab62d419b11e1",
+    "source": {
+      "other": "You also have to change the renderer to retrieve the actual contents of the ``date_updated`` property of the ``blog_entry`` object. This can be accomplished by using the ``Variable()`` class in ``django.template``."
+    },
+    "target": {
+      "other": "Du måste också ändra renderingsfunktionen så att den hämtar det faktiska innehållet i egenskapen ``date_updated`` för objektet ``blog_entry``. Det gör du med klassen ``Variable()`` i ``django.template``."
+    },
+    "previous_target": {
+      "other": "Du måste också ändra återgivaren så att den hämtar det faktiska innehållet i egenskapen ``date_updated`` för objektet ``blog_entry``. Detta kan göras med klassen ``Variable()`` i ``django.template``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:44a9af29b0b602fad7e9c8be8168f398",
+    "source": {
+      "other": "To use the ``Variable`` class, instantiate it with the name of the variable to be resolved, and then call ``variable.resolve(context)``. So, for example::"
+    },
+    "target": {
+      "other": "För att använda klassen ``Variable`` skapar du en instans med namnet på variabeln som ska hämtas och anropar sedan ``variable.resolve(context)``. Till exempel så här::"
+    },
+    "previous_target": {
+      "other": "För att använda klassen ``Variable``, instansiera den med namnet på den variabel som ska lösas och anropa sedan ``variable.resolve(context)``. Så här gör du till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ce978dddb3855628a0e56004096a2de2",
+    "source": {
+      "other": "Variable resolution will throw a ``VariableDoesNotExist`` exception if it cannot resolve the string passed to it in the current context of the page."
+    },
+    "target": {
+      "other": "Om variabeln inte kan hämtas i sidans aktuella kontext kastas undantaget ``VariableDoesNotExist``."
+    },
+    "previous_target": {
+      "other": "Variabelupplösning ger upphov till undantaget ``VariableDoesNotExist`` om den inte kan lösa upp den sträng som skickas till den i sidans aktuella kontext."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:382138b866b2a5afa86716ac3851cbc2",
+    "source": {
+      "other": "To set a variable in the context, use dictionary assignment on the context object in the ``render()`` method. Here's an updated version of ``CurrentTimeNode`` that sets a template variable ``current_time`` instead of outputting it::"
+    },
+    "target": {
+      "other": "För att ange en variabel i kontexten tilldelar du ett värde via kontextobjektets ordboksgränssnitt i metoden ``render()``. Här är en uppdaterad version av ``CurrentTimeNode`` som anger mallvariabeln ``current_time`` i stället för att skriva ut den::"
+    },
+    "previous_target": {
+      "other": "Om du vill ställa in en variabel i kontexten använder du dictionary assignment på kontextobjektet i metoden ``render()``. Här är en uppdaterad version av ``CurrentTimeNode`` som ställer in en mallvariabel ``current_time`` istället för att skriva ut den::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1b1dcf78682c6c4479622bba8d445be7",
+    "source": {
+      "other": "Variable scope in context"
+    },
+    "target": {
+      "other": "Variabelräckvidd i kontexten"
+    },
+    "previous_target": {
+      "other": "Variabelns omfattning i sitt sammanhang"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:40048a325377ab542ea5ae0f06ca0f28",
+    "source": {
+      "other": "Any variable set in the context will only be available in the same ``block`` of the template in which it was assigned. This behavior is intentional; it provides a scope for variables so that they don't conflict with context in other blocks."
+    },
+    "target": {
+      "other": "En variabel som anges i kontexten är bara tillgänglig i samma ``block`` i mallen där den tilldelades. Det är avsiktligt och ger variablerna en räckvidd som förhindrar konflikter med kontexten i andra block."
+    },
+    "previous_target": {
+      "other": "Alla variabler som anges i kontexten kommer endast att vara tillgängliga i samma ``block`` i mallen där de tilldelades. Det här beteendet är avsiktligt; det ger ett utrymme för variabler så att de inte står i konflikt med kontexten i andra block."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:66575607d379760ce0b5dbea2993a77b",
+    "source": {
+      "other": "But, there's a problem with ``CurrentTimeNode2``: The variable name ``current_time`` is hardcoded. This means you'll need to make sure your template doesn't use ``{{ current_time }}`` anywhere else, because the ``{% current_time %}`` will blindly overwrite that variable's value. A cleaner solution is to make the template tag specify the name of the output variable, like so:"
+    },
+    "target": {
+      "other": "Det finns dock ett problem med ``CurrentTimeNode2``. Variabelnamnet ``current_time`` är hårdkodat. Du måste därför se till att mallen inte använder ``{{ current_time }}`` någon annanstans, eftersom ``{% current_time %}`` skriver över variabelns värde utan kontroll. En bättre lösning är att låta malltaggen ange utdatavariabelns namn så här:"
+    },
+    "previous_target": {
+      "other": "Men det finns ett problem med ``CurrentTimeNode2``: variabelnamnet ``current_time`` är hårdkodat. Det innebär att du måste säkerställa att mallen inte använder ``{{ current_time }}`` någon annanstans, eftersom ``{% current_time %}`` blint skriver över variabelns värde. En renare lösning är att låta malltaggen ange namnet på utdatavariabeln, så här:"
+    },
+    "readback_verified": true
   }
 ]
