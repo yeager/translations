@@ -1,0 +1,72 @@
+Tillvalet `amp:` påverkar bara det `play`-anrop som det hör till. I det här exemplet spelas det första anropet därför med halv volym och det andra med standardvolymen (1):
+play 60, amp: 0.5
+sleep 0.5
+play 65
+play 50, amp: 0.1
+sleep 0.25
+play 55, amp: 0.2
+sleep 0.25
+play 57, amp: 0.4
+sleep 0.25
+play 62, amp: 1
+Panorering
+Spela ett pip ur vänster högtalare:
+play 60, pan: -1
+Spela det nu ur höger högtalare:
+play 60, pan: 1
+Spela det slutligen i mitten, ur båda högtalarna (standardläget):
+play 60, pan: 0
+Ha nu så kul med att ändra amplituden och panoreringen av dina ljud!
+2.3 Byta syntar
+Byta syntar
+Sågor och profeter
+Ett roligt ljud är *sågvågen*. Vi provar den:
+Prova ett annat ljud, *prophet*:
+Hur låter det om vi kombinerar två ljud, det ena efter det andra?
+Kommandot `use_synth` påverkar bara de `play`-anrop som följer. Tänk på det som en *stor omkopplare*. Nya anrop till `play` spelar med den synt som är vald för tillfället. Med `use_synth` kan du välja en annan synt.
+Upptäck syntar
+Prova att *byta syntar medan musiken spelas*. Kombinera syntar för att skapa nya ljud och använd olika syntar i musikens olika delar.
+2.4 Längd med ljudkurvor
+Längd med ljudkurvor
+Tidigare såg vi hur kommandot `sleep` styr när våra ljud spelas. Ännu har vi däremot inte kunnat styra hur länge de varar.
+För att ge oss ett enkelt men kraftfullt sätt att *styra ljudens längd* erbjuder Sonic Pi ett *ADSR-amplitudenvelop* (vi går igenom vad ADSR betyder senare i avsnittet). En amplitudkurva ger oss två användbara sätt att styra ljudet:
+kontroll över ljudets längd
+kontroll över ljudets amplitud
+Längd
+Längden anger hur länge ljudet varar. Med längre längd hör du ljudet längre. Alla ljud i Sonic Pi har en amplitudkurva som går att styra, och kurvans sammanlagda tid är ljudets längd. Genom att styra kurvan styr du alltså längden.
+ADSR-kurvan styr både längden och ger *fin kontroll över ljudets amplitud*. Alla hörbara ljud börjar och slutar i tystnad och har en hörbar del däremellan. Kurvorna låter dig gradvis ändra och hålla kvar amplituden i den hörbara delen. Det är som att instruera någon att höja och sänka volymen på en gitarrförstärkare. Du kan till exempel be någon att ”börja tyst, långsamt höja till full volym, hålla kvar den en stund och sedan snabbt sänka till tystnad”. Med kurvorna kan du programmera precis det beteendet i Sonic Pi.
+Som vi redan har sett betyder amplituden 0 tystnad och amplituden 1 normal volym.
+Låt oss nu gå igenom kurvans olika delar, en i taget.
+Attackfas
+Den enda del av kurvan som används som standard är utklingningstiden. Det är tiden det tar för syntens ljud att tona ut. Alla syntar har utklingningstiden 1, vilket betyder att de som standard varar ett taktslag (som vid standardtempot 60 BPM är en sekund):
+Tonen hörs i en sekund. Ta gärna tiden :-) Det här är en förkortning av den längre, uttryckliga versionen:
+Det låter precis likadant (ljudet varar en sekund). Nu är det däremot enkelt att ändra längden genom att ändra värdet på tillvalet `release:`:
+Vi kan få synten att låta en mycket kort stund genom att använda en mycket kort utklingningstid:
+Ljudets utklingning kallas *release-fasen* och är som standard en linjär övergång (alltså en rät linje). Diagrammet nedan visar övergången:
+Du kan alltså ändra ljudets längd genom att ändra utklingningstiden. Prova att lägga till olika utklingningstider i din musik.
+Som standard är *attackfasen* 0 för alla syntar, vilket betyder att de omedelbart går från amplituden 0 till 1. Det ger synten ett inledande slagverksliknande ljud. Men du kanske vill tona in ljudet. Det kan du göra med tillvalet `attack:`. Prova att tona in några ljud:
+play 60, attack: 2
+sleep 3
+play 65, attack: 0.5
+Du kan använda flera tillval samtidigt. Prova till exempel en kort attack och lång utklingning:
+play 60, attack: 0.7, release: 4
+Diagrammet nedan visar kurvan med kort attack och lång utklingning:
+Du kan förstås göra tvärtom. Prova lång attack och kort utklingning:
+play 60, attack: 4, release: 0.7
+Slutligen kan du ha både kort attack och kort utklingning för att få kortare ljud.
+play 60, attack: 0.5, release: 0.5
+Utöver attack- och utklingningstiderna kan du ange en hålltid för att styra *sustain-fasen*. Det är tiden då ljudet hålls kvar på full amplitud mellan attack- och utklingningsfaserna.
+play 60, attack: 0.3, sustain: 1, release: 1
+Hålltiden är användbar för viktiga ljud som du vill ge fullt utrymme i mixen före en eventuell utklingningsfas. Du kan förstås sätta både `attack:` och `release:` till 0 och bara använda hålltiden, så att ljudet varken tonas in eller ut. Tänk dock på att en utklingning på 0 kan ge klick i ljudet. Ofta är det bättre att använda ett mycket litet värde, till exempel 0.2.
+För ytterligare kontroll kan du också ange en avklingningstid. Den här fasen ligger mellan attack- och hållfaserna och anger hur lång tid det tar för amplituden att gå från `attack_level:` till `decay_level:` (som sätts till `sustain_level:` om du inte anger något annat). Tillvalet `decay:` är som standard 0 och både attack- och hållnivåerna är 1, så du behöver ange dem för att avklingningstiden ska få någon effekt:
+play 60, attack: 0.1, attack_level: 1, decay: 0.2, sustain_level: 0.4, sustain: 1, release: 0.5
+Avklingningsnivå
+Ett sista knep är att `decay_level:` som standard har samma värde som `sustain_level:`, men du kan uttryckligen ge dem olika värden för att styra kurvan helt. Då kan du skapa kurvor som den här:
+Du kan också sätta `decay_level:` högre än `sustain_level:`:
+play 60, attack: 0.1, attack_level: 0.1, decay: 0.2, decay_level: 1, sustain: 0.5, sustain_level: 0.8, release: 1.5
+Sammanfattningsvis har Sonic Pi:s ADSR-kurvor följande faser:
+*attack* – tid från amplituden 0 till `attack_level`,
+*decay* – tid för amplituden att gå från `attack_level` till `decay_level`,
+*sustain* – tid för amplituden att gå från `decay_level` till `sustain_level`,
+*release* – tid för amplituden att gå från `sustain_level` till 0
+Observera att ljudets längd är summan av tiderna för var och en av dessa faser. Följande ljud varar därför 0.5 + 1 + 2 + 0.5 = 4 taktslag:

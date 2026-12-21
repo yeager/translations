@@ -926,3 +926,7 @@ Globala inställningar: 437 ändringar verifierade via API. Alla tre komponenter
 ## openrefine
 
 Wikidata: 179 granskade förslag verifierade, inväntar godkännande. Release 3.10.1 (4 mars 2026).
+
+## sonic-pi
+
+Sonic Pi handledning: 62 delgranskade strängar verifierade på servern. Fortsatt arbete återstår.

@@ -1,0 +1,258 @@
+--- 7054284
++++ 7054284 (sv)
+@@ -0,0 +1 @@
++Tillvalet `amp:` påverkar bara det `play`-anrop som det hör till. I det här exemplet spelas det första anropet därför med halv volym och det andra med standardvolymen (1):
+--- 7054285
++++ 7054285 (sv)
+@@ -0,0 +1,3 @@
++play 60, amp: 0.5
++sleep 0.5
++play 65
+--- 7054287
++++ 7054287 (sv)
+@@ -0,0 +1,7 @@
++play 50, amp: 0.1
++sleep 0.25
++play 55, amp: 0.2
++sleep 0.25
++play 57, amp: 0.4
++sleep 0.25
++play 62, amp: 1
+--- 7054288
++++ 7054288 (sv)
+@@ -0,0 +1 @@
++Panorering
+--- 7054290
++++ 7054290 (sv)
+@@ -0,0 +1 @@
++Spela ett pip ur vänster högtalare:
+--- 7054291
++++ 7054291 (sv)
+@@ -0,0 +1 @@
++play 60, pan: -1
+--- 7054292
++++ 7054292 (sv)
+@@ -0,0 +1 @@
++Spela det nu ur höger högtalare:
+--- 7054293
++++ 7054293 (sv)
+@@ -0,0 +1 @@
++play 60, pan: 1
+--- 7054294
++++ 7054294 (sv)
+@@ -0,0 +1 @@
++Spela det slutligen i mitten, ur båda högtalarna (standardläget):
+--- 7054295
++++ 7054295 (sv)
+@@ -0,0 +1 @@
++play 60, pan: 0
+--- 7054296
++++ 7054296 (sv)
+@@ -0,0 +1 @@
++Ha nu så kul med att ändra amplituden och panoreringen av dina ljud!
+--- 7054297
++++ 7054297 (sv)
+@@ -0,0 +1 @@
++2.3 Byta syntar
+--- 7054298
++++ 7054298 (sv)
+@@ -0,0 +1 @@
++Byta syntar
+--- 7054301
++++ 7054301 (sv)
+@@ -0,0 +1 @@
++Sågor och profeter
+--- 7054302
++++ 7054302 (sv)
+@@ -0,0 +1 @@
++Ett roligt ljud är *sågvågen*. Vi provar den:
+--- 7054304
++++ 7054304 (sv)
+@@ -0,0 +1 @@
++Prova ett annat ljud, *prophet*:
+--- 7054306
++++ 7054306 (sv)
+@@ -0,0 +1 @@
++Hur låter det om vi kombinerar två ljud, det ena efter det andra?
+--- 7054310
++++ 7054310 (sv)
+@@ -0,0 +1 @@
++Kommandot `use_synth` påverkar bara de `play`-anrop som följer. Tänk på det som en *stor omkopplare*. Nya anrop till `play` spelar med den synt som är vald för tillfället. Med `use_synth` kan du välja en annan synt.
+--- 7054311
++++ 7054311 (sv)
+@@ -0,0 +1 @@
++Upptäck syntar
+--- 7054318
++++ 7054318 (sv)
+@@ -0,0 +1 @@
++Prova att *byta syntar medan musiken spelas*. Kombinera syntar för att skapa nya ljud och använd olika syntar i musikens olika delar.
+--- 7054319
++++ 7054319 (sv)
+@@ -0,0 +1 @@
++2.4 Längd med ljudkurvor
+--- 7054320
++++ 7054320 (sv)
+@@ -0,0 +1 @@
++Längd med ljudkurvor
+--- 7054321
++++ 7054321 (sv)
+@@ -0,0 +1 @@
++Tidigare såg vi hur kommandot `sleep` styr när våra ljud spelas. Ännu har vi däremot inte kunnat styra hur länge de varar.
+--- 7054322
++++ 7054322 (sv)
+@@ -0,0 +1 @@
++För att ge oss ett enkelt men kraftfullt sätt att *styra ljudens längd* erbjuder Sonic Pi ett *ADSR-amplitudenvelop* (vi går igenom vad ADSR betyder senare i avsnittet). En amplitudkurva ger oss två användbara sätt att styra ljudet:
+--- 7054323
++++ 7054323 (sv)
+@@ -0,0 +1 @@
++kontroll över ljudets längd
+--- 7054324
++++ 7054324 (sv)
+@@ -0,0 +1 @@
++kontroll över ljudets amplitud
+--- 7054325
++++ 7054325 (sv)
+@@ -0,0 +1 @@
++Längd
+--- 7054326
++++ 7054326 (sv)
+@@ -0,0 +1 @@
++Längden anger hur länge ljudet varar. Med längre längd hör du ljudet längre. Alla ljud i Sonic Pi har en amplitudkurva som går att styra, och kurvans sammanlagda tid är ljudets längd. Genom att styra kurvan styr du alltså längden.
+--- 7054327
++++ 7054327 (sv)
+@@ -0,0 +1 @@
++ADSR-kurvan styr både längden och ger *fin kontroll över ljudets amplitud*. Alla hörbara ljud börjar och slutar i tystnad och har en hörbar del däremellan. Kurvorna låter dig gradvis ändra och hålla kvar amplituden i den hörbara delen. Det är som att instruera någon att höja och sänka volymen på en gitarrförstärkare. Du kan till exempel be någon att ”börja tyst, långsamt höja till full volym, hålla kvar den en stund och sedan snabbt sänka till tystnad”. Med kurvorna kan du programmera precis det beteendet i Sonic Pi.
+--- 7054328
++++ 7054328 (sv)
+@@ -0,0 +1 @@
++Som vi redan har sett betyder amplituden 0 tystnad och amplituden 1 normal volym.
+--- 7054329
++++ 7054329 (sv)
+@@ -0,0 +1 @@
++Låt oss nu gå igenom kurvans olika delar, en i taget.
+--- 7054330
++++ 7054330 (sv)
+@@ -0,0 +1 @@
++Attackfas
+--- 7054331
++++ 7054331 (sv)
+@@ -0,0 +1 @@
++Den enda del av kurvan som används som standard är utklingningstiden. Det är tiden det tar för syntens ljud att tona ut. Alla syntar har utklingningstiden 1, vilket betyder att de som standard varar ett taktslag (som vid standardtempot 60 BPM är en sekund):
+--- 7054332
++++ 7054332 (sv)
+@@ -0,0 +1 @@
++Tonen hörs i en sekund. Ta gärna tiden :-) Det här är en förkortning av den längre, uttryckliga versionen:
+--- 7054334
++++ 7054334 (sv)
+@@ -0,0 +1 @@
++Det låter precis likadant (ljudet varar en sekund). Nu är det däremot enkelt att ändra längden genom att ändra värdet på tillvalet `release:`:
+--- 7054336
++++ 7054336 (sv)
+@@ -0,0 +1 @@
++Vi kan få synten att låta en mycket kort stund genom att använda en mycket kort utklingningstid:
+--- 7054338
++++ 7054338 (sv)
+@@ -0,0 +1 @@
++Ljudets utklingning kallas *release-fasen* och är som standard en linjär övergång (alltså en rät linje). Diagrammet nedan visar övergången:
+--- 7054341
++++ 7054341 (sv)
+@@ -0,0 +1 @@
++Du kan alltså ändra ljudets längd genom att ändra utklingningstiden. Prova att lägga till olika utklingningstider i din musik.
+--- 7054343
++++ 7054343 (sv)
+@@ -0,0 +1 @@
++Som standard är *attackfasen* 0 för alla syntar, vilket betyder att de omedelbart går från amplituden 0 till 1. Det ger synten ett inledande slagverksliknande ljud. Men du kanske vill tona in ljudet. Det kan du göra med tillvalet `attack:`. Prova att tona in några ljud:
+--- 7054344
++++ 7054344 (sv)
+@@ -0,0 +1,3 @@
++play 60, attack: 2
++sleep 3
++play 65, attack: 0.5
+--- 7054345
++++ 7054345 (sv)
+@@ -0,0 +1 @@
++Du kan använda flera tillval samtidigt. Prova till exempel en kort attack och lång utklingning:
+--- 7054346
++++ 7054346 (sv)
+@@ -0,0 +1 @@
++play 60, attack: 0.7, release: 4
+--- 7054347
++++ 7054347 (sv)
+@@ -0,0 +1 @@
++Diagrammet nedan visar kurvan med kort attack och lång utklingning:
+--- 7054349
++++ 7054349 (sv)
+@@ -0,0 +1 @@
++Du kan förstås göra tvärtom. Prova lång attack och kort utklingning:
+--- 7054350
++++ 7054350 (sv)
+@@ -0,0 +1 @@
++play 60, attack: 4, release: 0.7
+--- 7054352
++++ 7054352 (sv)
+@@ -0,0 +1 @@
++Slutligen kan du ha både kort attack och kort utklingning för att få kortare ljud.
+--- 7054353
++++ 7054353 (sv)
+@@ -0,0 +1 @@
++play 60, attack: 0.5, release: 0.5
+--- 7054356
++++ 7054356 (sv)
+@@ -0,0 +1 @@
++Utöver attack- och utklingningstiderna kan du ange en hålltid för att styra *sustain-fasen*. Det är tiden då ljudet hålls kvar på full amplitud mellan attack- och utklingningsfaserna.
+--- 7054357
++++ 7054357 (sv)
+@@ -0,0 +1 @@
++play 60, attack: 0.3, sustain: 1, release: 1
+--- 7054359
++++ 7054359 (sv)
+@@ -0,0 +1 @@
++Hålltiden är användbar för viktiga ljud som du vill ge fullt utrymme i mixen före en eventuell utklingningsfas. Du kan förstås sätta både `attack:` och `release:` till 0 och bara använda hålltiden, så att ljudet varken tonas in eller ut. Tänk dock på att en utklingning på 0 kan ge klick i ljudet. Ofta är det bättre att använda ett mycket litet värde, till exempel 0.2.
+--- 7054361
++++ 7054361 (sv)
+@@ -0,0 +1 @@
++För ytterligare kontroll kan du också ange en avklingningstid. Den här fasen ligger mellan attack- och hållfaserna och anger hur lång tid det tar för amplituden att gå från `attack_level:` till `decay_level:` (som sätts till `sustain_level:` om du inte anger något annat). Tillvalet `decay:` är som standard 0 och både attack- och hållnivåerna är 1, så du behöver ange dem för att avklingningstiden ska få någon effekt:
+--- 7054362
++++ 7054362 (sv)
+@@ -0,0 +1 @@
++play 60, attack: 0.1, attack_level: 1, decay: 0.2, sustain_level: 0.4, sustain: 1, release: 0.5
+--- 7054364
++++ 7054364 (sv)
+@@ -0,0 +1 @@
++Avklingningsnivå
+--- 7054365
++++ 7054365 (sv)
+@@ -0,0 +1 @@
++Ett sista knep är att `decay_level:` som standard har samma värde som `sustain_level:`, men du kan uttryckligen ge dem olika värden för att styra kurvan helt. Då kan du skapa kurvor som den här:
+--- 7054368
++++ 7054368 (sv)
+@@ -0,0 +1 @@
++Du kan också sätta `decay_level:` högre än `sustain_level:`:
+--- 7054369
++++ 7054369 (sv)
+@@ -0,0 +1 @@
++play 60, attack: 0.1, attack_level: 0.1, decay: 0.2, decay_level: 1, sustain: 0.5, sustain_level: 0.8, release: 1.5
+--- 7054372
++++ 7054372 (sv)
+@@ -0,0 +1 @@
++Sammanfattningsvis har Sonic Pi:s ADSR-kurvor följande faser:
+--- 7054373
++++ 7054373 (sv)
+@@ -0,0 +1 @@
++*attack* – tid från amplituden 0 till `attack_level`,
+--- 7054374
++++ 7054374 (sv)
+@@ -0,0 +1 @@
++*decay* – tid för amplituden att gå från `attack_level` till `decay_level`,
+--- 7054375
++++ 7054375 (sv)
+@@ -0,0 +1 @@
++*sustain* – tid för amplituden att gå från `decay_level` till `sustain_level`,
+--- 7054376
++++ 7054376 (sv)
+@@ -0,0 +1 @@
++*release* – tid för amplituden att gå från `sustain_level` till 0
+--- 7054377
++++ 7054377 (sv)
+@@ -0,0 +1 @@
++Observera att ljudets längd är summan av tiderna för var och en av dessa faser. Följande ljud varar därför 0.5 + 1 + 2 + 0.5 = 4 taktslag:
