@@ -83627,5 +83627,122 @@
       "other": "``django.core.serializers.json.DjangoJSONEncoder`` vet nu hur man serialiserar lata strängar, som vanligtvis används för översättningsbart innehåll."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0549827b6e5634dbe163963170bf20d6",
+    "source": {
+      "other": "The :func:`~django.template.context_processors.debug` context processor contains queries for all database aliases instead of only the default alias."
+    },
+    "target": {
+      "other": "Kontextprocessorn :func:`~django.template.context_processors.debug` innehåller nu frågor för alla databasalias i stället för enbart standardaliaset."
+    },
+    "previous_target": {
+      "other": "Kontextprocessorn :func:`~django.template.context_processors.debug` innehåller frågor för alla databasalias i stället för bara standardaliaset."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0665332be65d3c6b03e1f835783cb628",
+    "source": {
+      "other": "To better catch bugs, :class:`~django.test.TestCase` now checks deferrable database constraints at the end of each test."
+    },
+    "target": {
+      "other": "För att lättare upptäcka fel kontrollerar :class:`~django.test.TestCase` nu uppskjutbara databasvillkor i slutet av varje test."
+    },
+    "previous_target": {
+      "other": "För att bättre fånga upp buggar kontrollerar :class:`~django.test.TestCase` nu deferrable databasbegränsningar i slutet av varje test."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6ec7264767dbdc7412aa00bdf6ce4017",
+    "source": {
+      "other": "An addition in :func:`django.setup` allows URL resolving that happens outside of the request/response cycle (e.g. in management commands and standalone scripts) to take :setting:`FORCE_SCRIPT_NAME` into account when it is set."
+    },
+    "target": {
+      "other": "Ett tillägg i :func:`django.setup` gör att URL-upplösning utanför cykeln för begäranden och svar, till exempel i hanteringskommandon och fristående skript, kan ta hänsyn till :setting:`FORCE_SCRIPT_NAME` när värdet är angivet."
+    },
+    "previous_target": {
+      "other": "Ett tillägg i :func:`django.setup` gör att URL-upplösning utanför cykeln begäran/svar (till exempel i hanteringskommandon och fristående skript) kan ta hänsyn till :setting:`FORCE_SCRIPT_NAME` när den är angiven."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21e9a424c4a42c6539047bf9100cf014",
+    "source": {
+      "other": "In addition to the changes outlined in this section, be sure to review the :ref:`removed-features-1.10` for the features that have reached the end of their deprecation cycle and therefore been removed. If you haven't updated your code within the deprecation timeline for a given feature, its removal may appear as a backwards incompatible change."
+    },
+    "target": {
+      "other": "Utöver ändringarna i det här avsnittet bör du läsa :ref:`removed-features-1.10` om funktioner som har nått slutet av utfasningsperioden och därför tagits bort. Om du inte har uppdaterat koden under en funktions utfasningsperiod kan borttagningen innebära en bakåtinkompatibel ändring för dig."
+    },
+    "previous_target": {
+      "other": "Utöver de ändringar som beskrivs i det här avsnittet bör du granska :ref:`removed-features-1.10` för de funktioner som har nått slutet av sin föråldringscykel och därför har tagits bort. Om du inte har uppdaterat din kod inom utfasningscykeln för en viss funktion kan borttagningen av den framstå som en bakåtkompatibel ändring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e1ceca9a87f58a92e69c40e0abe5eb9",
+    "source": {
+      "other": "``select_related()`` prohibits non-relational fields for nested relations"
+    },
+    "target": {
+      "other": "``select_related()`` tillåter inte icke-relationella fält för nästlade relationer"
+    },
+    "previous_target": {
+      "other": "``select_related()`` förbjuder icke-relationella fält för nästlade relationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0469d6151c83d004f5374bde7d651ea7",
+    "source": {
+      "other": "Django 1.8 added validation for non-relational fields in ``select_related()``:"
+    },
+    "target": {
+      "other": "Django 1.8 lade till validering av icke-relationella fält i ``select_related()``:"
+    },
+    "previous_target": {
+      "other": "Django 1.8 har lagt till validering för icke-relationella fält i ``select_related()``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4b19482d3def7987e5923d5409112ac5",
+    "source": {
+      "other": "But it didn't prohibit nested non-relation fields as it does now:"
+    },
+    "target": {
+      "other": "Men det förbjöd inte nästlade icke-relationella fält som det gör nu:"
+    },
+    "previous_target": {
+      "other": "Men det förbjöd inte nästlade icke-relationsfält som det gör nu:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2d0df19d86e2c5ec5e0b248c07f32089",
+    "source": {
+      "other": "Before Django 1.10, the :meth:`~django.db.models.options.Options.get_fields` method returned different reverse fields when called on a proxy model compared to its proxied concrete class. This inconsistency was fixed by returning the full set of fields pointing to a concrete class or one of its proxies in both cases."
+    },
+    "target": {
+      "other": "Före Django 1.10 returnerade metoden :meth:`~django.db.models.options.Options.get_fields` olika omvända fält beroende på om den anropades på en proxymodell eller dess konkreta modellklass. Detta rättades genom att i båda fallen returnera alla fält som pekar på den konkreta klassen eller någon av dess proxymodeller."
+    },
+    "previous_target": {
+      "other": "Före Django 1.10 returnerade metoden :meth:`~django.db.models.options.Options.get_fields` olika omvända fält när den anropades på en proxymodell jämfört med dess proxybetonade klass. Denna inkonsekvens åtgärdades genom att returnera den fullständiga uppsättningen fält som pekar på en konkret klass eller en av dess proxyer i båda fallen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:36d0f55b99fb4bf5765ffe572acf0111",
+    "source": {
+      "other": ":attr:`AbstractUser.username <django.contrib.auth.models.User.username>` ``max_length`` increased to 150"
+    },
+    "target": {
+      "other": ":attr:`AbstractUser.username <django.contrib.auth.models.User.username>`: ``max_length`` har ökats till 150"
+    },
+    "previous_target": {
+      "other": ":attr:`AbstractUser.username <django.contrib.auth.models.User.username>` ``max_length`` ökad till 150"
+    },
+    "readback_verified": true
   }
 ]
