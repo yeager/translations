@@ -801,3 +801,117 @@ Det där busiga anropet till `sleep` skulle vanligtvis få den andra tråden ur 
 Namn på cue-signaler
 Du får välja vilket namn du vill på dina `cue`-meddelanden, inte bara `:tick`. Se bara till att de andra trådarna använder `sync` med rätt namn. Annars väntar de för evigt, eller åtminstone tills du trycker på Stopp.
 Vi provar några olika namn för `cue`:
+in_thread do
+  loop do 
+    cue [:foo, :bar, :baz].choose
+    sleep 0.5
+  end
+end
+in_thread do
+  loop do 
+    sync :foo 
+    sample :elec_beep
+  end
+end
+in_thread do
+  loop do
+    sync :bar
+    sample :elec_flip
+  end
+end
+in_thread do
+  loop do
+    sync :baz
+    sample :elec_blup
+  end
+end
+Här skickar en huvudsaklig `cue`-loop slumpmässigt en av pulssignalerna `:foo`, `:bar` eller `:baz`. Sedan har vi tre trådar med loopar som var för sig väntar på ett av namnen och spelar en annan sampling. Resultatet blir att vi hör ett ljud var 0,5:e taktslag när var och en av `sync`-trådarna slumpmässigt synkroniseras med `cue`-tråden och spelar sin sampling.
+Det fungerar förstås också om du placerar trådarna i omvänd ordning, eftersom `sync`-trådarna bara väntar på nästa `cue`.
+6 Effekter
+Studioeffekter
+En av de mest givande och roliga möjligheterna i Sonic Pi är att enkelt lägga studioeffekter på ljuden. Du kanske vill lägga till lite efterklang i delar av stycket, eller lite eko, eller rentav förvränga eller få basgångarna att svaja.
+Sonic Pi erbjuder ett enkelt men kraftfullt sätt att lägga till effekter. Du kan till och med kedja ihop dem så att ljuden först går genom distorsion, sedan eko och till sist efterklang. Du kan styra varje enskild effekt med tillval, ungefär som du anger parametrar för syntar och samplingar. Du kan också ändra tillvalen medan effekten körs. Du kan till exempel öka efterklangen på basen under låtens gång …
+Gitarrpedaler
+Gitarr -> Distorsion -> Efterklang -> Förstärkare
+Vi utforskar effekterna!
+6.1 Lägga till effekter
+Lägga till effekter
+I det här avsnittet tittar vi på ett par effekter, efterklang och eko. Vi ser hur man använder dem, styr deras tillval och kedjar ihop dem.
+Effektsystemet i Sonic Pi använder block. Om du inte har läst avsnitt 5.1 kan du ta en snabb titt där och sedan komma tillbaka.
+Efterklang
+Om vi vill använda efterklang skriver vi `with_fx :reverb` som särskild kod före blocket så här:
+with_fx :reverb do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+Kör nu koden så hör du den med efterklang. Det låter fint, eller hur! Nästan allt låter bra med efterklang.
+Vi ser nu vad som händer om vi har kod utanför do/end-blocket:
+with_fx :reverb do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+sleep 1
+play 55
+Lägg märke till att den sista `play 55` saknar efterklang. Den står *utanför* do/end-blocket och fångas därför inte upp av efterklangseffekten.
+På samma sätt fångas inte heller ljud som du skapar före do/end-blocket:
+play 55
+sleep 1
+with_fx :reverb do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+sleep 1
+play 55
+Eko
+Det finns många effekter att välja på. Vad sägs om lite eko?
+with_fx :echo do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+En av styrkorna med Sonic Pis effektblock är att du kan ge dem tillval som liknar dem vi redan sett med `play` och `sample`. Ett roligt tillval för eko är `phase:`, som anger ekots längd i taktslag. Vi gör ekot långsammare:
+with_fx :echo, phase: 0.5 do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+Vi gör också ekot snabbare:
+with_fx :echo, phase: 0.125 do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+Vi får ekot att klinga av långsammare genom att sätta tiden `decay:` till 8 taktslag:
+with_fx :echo, phase: 0.5, decay: 8 do
+  play 50
+  sleep 0.5
+  sample :elec_plip
+  sleep 0.5
+  play 62
+end
+Nästla effekter
+En av de kraftfullaste möjligheterna med effektblocken är att du kan nästla dem. Då är det enkelt att kedja ihop effekter. Tänk till exempel att du vill spela kod med först eko och sedan efterklang. Lägg bara det ena blocket inuti det andra:
+with_fx :reverb do
+  with_fx :echo, phase: 0.5, decay: 8 do
+    play 50
+    sleep 0.5
+    sample :elec_blup
+    sleep 0.5
+    play 62
+  end
+end

@@ -6303,5 +6303,460 @@
     "new": [
       "Vi provar några olika namn för `cue`:"
     ]
+  },
+  {
+    "id": 7054817,
+    "context": "7054817",
+    "source": [
+      "in_thread do\n  loop do \n    cue [:foo, :bar, :baz].choose\n    sleep 0.5\n  end\nend\nin_thread do\n  loop do \n    sync :foo \n    sample :elec_beep\n  end\nend\nin_thread do\n  loop do\n    sync :bar\n    sample :elec_flip\n  end\nend\nin_thread do\n  loop do\n    sync :baz\n    sample :elec_blup\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do \n    cue [:foo, :bar, :baz].choose\n    sleep 0.5\n  end\nend\nin_thread do\n  loop do \n    sync :foo \n    sample :elec_beep\n  end\nend\nin_thread do\n  loop do\n    sync :bar\n    sample :elec_flip\n  end\nend\nin_thread do\n  loop do\n    sync :baz\n    sample :elec_blup\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054818,
+    "context": "7054818",
+    "source": [
+      "Here we have a main `cue` loop which is randomly sending one of the heartbeat names `:foo`, `:bar` or `:baz`. We then also have three loop threads syncing on each of those names independently and then playing a different sample. The net effect is that we hear a sound every 0.5 beats as each of the `sync` threads is randomly synced with the `cue` thread and plays its sample."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här skickar en huvudsaklig `cue`-loop slumpmässigt en av pulssignalerna `:foo`, `:bar` eller `:baz`. Sedan har vi tre trådar med loopar som var för sig väntar på ett av namnen och spelar en annan sampling. Resultatet blir att vi hör ett ljud var 0,5:e taktslag när var och en av `sync`-trådarna slumpmässigt synkroniseras med `cue`-tråden och spelar sin sampling."
+    ]
+  },
+  {
+    "id": 7054819,
+    "context": "7054819",
+    "source": [
+      "This of course also works if you order the threads in reverse as the `sync` threads will simply sit and wait for the next `cue`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det fungerar förstås också om du placerar trådarna i omvänd ordning, eftersom `sync`-trådarna bara väntar på nästa `cue`."
+    ]
+  },
+  {
+    "id": 7054820,
+    "context": "7054820",
+    "source": [
+      "6 FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "6 Effekter"
+    ]
+  },
+  {
+    "id": 7054821,
+    "context": "7054821",
+    "source": [
+      "Studio FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Studioeffekter"
+    ]
+  },
+  {
+    "id": 7054822,
+    "context": "7054822",
+    "source": [
+      "One of the most rewarding and fun aspects of Sonic Pi is the ability to easily add studio effects to your sounds. For example, you may wish to add some reverb to parts of your piece, or some echo or perhaps even distort or wobble your basslines."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av de mest givande och roliga möjligheterna i Sonic Pi är att enkelt lägga studioeffekter på ljuden. Du kanske vill lägga till lite efterklang i delar av stycket, eller lite eko, eller rentav förvränga eller få basgångarna att svaja."
+    ]
+  },
+  {
+    "id": 7054823,
+    "context": "7054823",
+    "source": [
+      "Sonic Pi provides a very simple yet powerful way of adding FX. It even allows you to chain them (so you can pass your sounds through distortion, then echo and then reverb) and also control each individual FX unit with opts (in a similar way to giving params to synths and samples). You can even modify the opts of the FX whilst it's still running. So, for example, you could increase the reverb on your bass throughout the track..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sonic Pi erbjuder ett enkelt men kraftfullt sätt att lägga till effekter. Du kan till och med kedja ihop dem så att ljuden först går genom distorsion, sedan eko och till sist efterklang. Du kan styra varje enskild effekt med tillval, ungefär som du anger parametrar för syntar och samplingar. Du kan också ändra tillvalen medan effekten körs. Du kan till exempel öka efterklangen på basen under låtens gång …"
+    ]
+  },
+  {
+    "id": 7054824,
+    "context": "7054824",
+    "source": [
+      "Guitar Pedals"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Gitarrpedaler"
+    ]
+  },
+  {
+    "id": 7054826,
+    "context": "7054826",
+    "source": [
+      "Guitar -> Distortion -> Reverb -> Amplifier"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Gitarr -> Distorsion -> Efterklang -> Förstärkare"
+    ]
+  },
+  {
+    "id": 7054828,
+    "context": "7054828",
+    "source": [
+      "Let's explore FX!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi utforskar effekterna!"
+    ]
+  },
+  {
+    "id": 7054829,
+    "context": "7054829",
+    "source": [
+      "6.1 Adding FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "6.1 Lägga till effekter"
+    ]
+  },
+  {
+    "id": 7054830,
+    "context": "7054830",
+    "source": [
+      "Adding FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägga till effekter"
+    ]
+  },
+  {
+    "id": 7054831,
+    "context": "7054831",
+    "source": [
+      "In this section we'll look at a couple of FX: reverb and echo. We'll see how to use them, how to control their opts and how to chain them."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I det här avsnittet tittar vi på ett par effekter, efterklang och eko. Vi ser hur man använder dem, styr deras tillval och kedjar ihop dem."
+    ]
+  },
+  {
+    "id": 7054832,
+    "context": "7054832",
+    "source": [
+      "Sonic Pi's FX system uses blocks. So if you haven't read section 5.1 you might want to take a quick look and then head back."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Effektsystemet i Sonic Pi använder block. Om du inte har läst avsnitt 5.1 kan du ta en snabb titt där och sedan komma tillbaka."
+    ]
+  },
+  {
+    "id": 7054833,
+    "context": "7054833",
+    "source": [
+      "Reverb"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Efterklang"
+    ]
+  },
+  {
+    "id": 7054834,
+    "context": "7054834",
+    "source": [
+      "If we want to use reverb we write `with_fx :reverb` as the special code to our block like this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om vi vill använda efterklang skriver vi `with_fx :reverb` som särskild kod före blocket så här:"
+    ]
+  },
+  {
+    "id": 7054835,
+    "context": "7054835",
+    "source": [
+      "with_fx :reverb do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054836,
+    "context": "7054836",
+    "source": [
+      "Now play this code and you'll hear it played with reverb. It sounds good, doesn't it! Everything sounds pretty nice with reverb."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kör nu koden så hör du den med efterklang. Det låter fint, eller hur! Nästan allt låter bra med efterklang."
+    ]
+  },
+  {
+    "id": 7054837,
+    "context": "7054837",
+    "source": [
+      "Now let's look what happens if we have code outside the do/end block:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi ser nu vad som händer om vi har kod utanför do/end-blocket:"
+    ]
+  },
+  {
+    "id": 7054838,
+    "context": "7054838",
+    "source": [
+      "with_fx :reverb do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend\nsleep 1\nplay 55"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend\nsleep 1\nplay 55"
+    ]
+  },
+  {
+    "id": 7054839,
+    "context": "7054839",
+    "source": [
+      "Notice how the final `play 55` isn't played with reverb. This is because it is *outside* the do/end block, so it isn't captured by the reverb FX."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till att den sista `play 55` saknar efterklang. Den står *utanför* do/end-blocket och fångas därför inte upp av efterklangseffekten."
+    ]
+  },
+  {
+    "id": 7054840,
+    "context": "7054840",
+    "source": [
+      "Similarly, if you make sounds before the do/end block, they also won't be captured:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På samma sätt fångas inte heller ljud som du skapar före do/end-blocket:"
+    ]
+  },
+  {
+    "id": 7054841,
+    "context": "7054841",
+    "source": [
+      "play 55\nsleep 1\nwith_fx :reverb do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend\nsleep 1\nplay 55"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play 55\nsleep 1\nwith_fx :reverb do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend\nsleep 1\nplay 55"
+    ]
+  },
+  {
+    "id": 7054842,
+    "context": "7054842",
+    "source": [
+      "Echo"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Eko"
+    ]
+  },
+  {
+    "id": 7054843,
+    "context": "7054843",
+    "source": [
+      "There are many FX to choose from. How about some echo?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns många effekter att välja på. Vad sägs om lite eko?"
+    ]
+  },
+  {
+    "id": 7054844,
+    "context": "7054844",
+    "source": [
+      "with_fx :echo do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :echo do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054845,
+    "context": "7054845",
+    "source": [
+      "One of the powerful aspects of Sonic Pi's FX blocks is that they may be passed opts similar to opts we've already seen with `play` and `sample`. For example a fun echo opt to play with is `phase:` which represents the duration of a given echo in beats. Let's make the echo slower:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av styrkorna med Sonic Pis effektblock är att du kan ge dem tillval som liknar dem vi redan sett med `play` och `sample`. Ett roligt tillval för eko är `phase:`, som anger ekots längd i taktslag. Vi gör ekot långsammare:"
+    ]
+  },
+  {
+    "id": 7054846,
+    "context": "7054846",
+    "source": [
+      "with_fx :echo, phase: 0.5 do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :echo, phase: 0.5 do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054847,
+    "context": "7054847",
+    "source": [
+      "Let's also make the echo faster:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi gör också ekot snabbare:"
+    ]
+  },
+  {
+    "id": 7054848,
+    "context": "7054848",
+    "source": [
+      "with_fx :echo, phase: 0.125 do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :echo, phase: 0.125 do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054849,
+    "context": "7054849",
+    "source": [
+      "Let's make the echo take longer to fade away by setting the `decay:` time to 8 beats:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi får ekot att klinga av långsammare genom att sätta tiden `decay:` till 8 taktslag:"
+    ]
+  },
+  {
+    "id": 7054850,
+    "context": "7054850",
+    "source": [
+      "with_fx :echo, phase: 0.5, decay: 8 do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :echo, phase: 0.5, decay: 8 do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054851,
+    "context": "7054851",
+    "source": [
+      "Nesting FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nästla effekter"
+    ]
+  },
+  {
+    "id": 7054852,
+    "context": "7054852",
+    "source": [
+      "One of the most powerful aspects of the FX blocks is that you can nest them. This allows you to very easily chain FX together. For example, what if you wanted to play some code with echo and then with reverb? Easy, just put one inside the other:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av de kraftfullaste möjligheterna med effektblocken är att du kan nästla dem. Då är det enkelt att kedja ihop effekter. Tänk till exempel att du vill spela kod med först eko och sedan efterklang. Lägg bara det ena blocket inuti det andra:"
+    ]
+  },
+  {
+    "id": 7054853,
+    "context": "7054853",
+    "source": [
+      "with_fx :reverb do\n  with_fx :echo, phase: 0.5, decay: 8 do\n    play 50\n    sleep 0.5\n    sample :elec_blup\n    sleep 0.5\n    play 62\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do\n  with_fx :echo, phase: 0.5, decay: 8 do\n    play 50\n    sleep 0.5\n    sample :elec_blup\n    sleep 0.5\n    play 62\n  end\nend"
+    ]
   }
 ]
