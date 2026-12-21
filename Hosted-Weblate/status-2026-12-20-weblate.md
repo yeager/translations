@@ -854,3 +854,7 @@ Font Manager 0.9.6, 5 november 2026. Program och hjälp redan fullständigt öve
 ## gaphor
 
 Gaphor 3.4.0, 26 november 2026. Huvudfilens 625 ändringar och ordlistans 28 termer är lokalt granskade. Weblate nekade uppladdning och förslag med HTTP 403 på grund av separat bidragsavtal. Svenska saknas på tre webbkomponenter.
+
+## planner
+
+Planify 4.21.3, 8 december 2026. Huvudfilens 773 ändringar och ordlistans återstående term verifierade via API. Extra-komponenten var redan komplett. En lintvarning avser en avsiktlig emoji.
