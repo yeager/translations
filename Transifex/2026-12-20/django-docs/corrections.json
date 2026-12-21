@@ -56015,5 +56015,96 @@
       "other": "Till exempel: för att markera varje inlägg med om det har en kommentar från den senaste dagen eller inte:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cd3c95b9cbed2edecd80146e25751c53",
+    "source": {
+      "other": "It's unnecessary to force ``Exists`` to refer to a single column, since the columns are discarded and a boolean result is returned. Similarly, since ordering is unimportant within an SQL ``EXISTS`` subquery and would only degrade performance, it's automatically removed."
+    },
+    "target": {
+      "other": "Det är onödigt att tvinga ``Exists`` att hänvisa till en enda kolumn, eftersom kolumnerna kasseras och ett booleskt resultat returneras. Eftersom ordningen saknar betydelse i en SQL-``EXISTS``-underfråga och bara skulle försämra prestandan tas den också bort automatiskt."
+    },
+    "previous_target": {
+      "other": "Det är onödigt att tvinga ``Exists`` att hänvisa till en enda kolumn, eftersom kolumnerna kasseras och ett booleskt resultat returneras. På samma sätt, eftersom ordning är oviktigt inom en SQL ``EXISTS`` subquery och bara skulle försämra prestanda, tas det automatiskt bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c33cdefefa14590b15f6874d6aa02e9",
+    "source": {
+      "other": "``Subquery()`` that returns a boolean value and ``Exists()`` may be used as a ``condition`` in :class:`~django.db.models.expressions.When` expressions, or to directly filter a queryset:"
+    },
+    "target": {
+      "other": "En ``Subquery()`` som returnerar ett booleskt värde och ``Exists()`` kan användas som ett ``condition`` i :class:`~django.db.models.expressions.When`-uttryck eller för att direkt filtrera en frågeuppsättning:"
+    },
+    "previous_target": {
+      "other": "``Subquery()`` som returnerar ett booleskt värde och ``Exists()`` kan användas som ett ``villkor`` i :class:`~django.db.models.expressions.When`-uttryck, eller för att direkt filtrera en frågeuppsättning:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e97ed82359071f5c074c35c0e554a5d8",
+    "source": {
+      "other": "This will ensure that the subquery will not be added to the ``SELECT`` columns, which may result in a better performance."
+    },
+    "target": {
+      "other": "Det säkerställer att underfrågan inte läggs till i ``SELECT``-kolumnerna, vilket kan förbättra prestandan."
+    },
+    "previous_target": {
+      "other": "Detta säkerställer att subquery inte läggs till i ``SELECT``-kolumnerna, vilket kan leda till bättre prestanda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4ffe3693fe782f5c18b8a213d62961a0",
+    "source": {
+      "other": "Assuming both models have a ``length`` field, to find posts where the post length is greater than the total length of all combined comments:"
+    },
+    "target": {
+      "other": "Om båda modellerna har ett ``length``-fält kan du hitta inlägg där inläggets längd är större än den sammanlagda längden på alla kommentarer:"
+    },
+    "previous_target": {
+      "other": "Förutsatt att båda modellerna har ett ``längd``-fält, för att hitta inlägg där inläggslängden är större än den totala längden på alla kombinerade kommentarer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d2adb6fc4ebc6d7090e523198fcdb0bc",
+    "source": {
+      "other": "The initial ``filter(...)`` limits the subquery to the relevant parameters. ``order_by()`` removes the default :attr:`~django.db.models.Options.ordering` (if any) on the ``Comment`` model. ``values('post')`` aggregates comments by ``Post``. Finally, ``annotate(...)`` performs the aggregation. The order in which these queryset methods are applied is important. In this case, since the subquery must be limited to a single column, ``values('total')`` is required."
+    },
+    "target": {
+      "other": "Den inledande ``filter(...)`` begränsar underfrågan till de relevanta parametrarna. ``order_by()`` tar bort standardvärdet för :attr:`~django.db.models.Options.ordering` (om det finns något) på ``Comment``-modellen. ``values('post')`` aggregerar kommentarer efter ``Post``. Slutligen utför ``annotate(...)`` aggregeringen. Ordningen som metoderna för frågeuppsättningen tillämpas i är viktig. Eftersom underfrågan här måste begränsas till en enda kolumn krävs ``values('total')``."
+    },
+    "previous_target": {
+      "other": "Den inledande ``filter(...)`` begränsar underfrågan till de relevanta parametrarna. ``order_by()`` tar bort standard :attr:`~django.db.models.Options.ordering` (om någon) på ``Comment``-modellen. ``values('post')`` aggregerar kommentarer efter ``Post``. Slutligen utför ``annotate(...)`` aggregeringen. Den ordning i vilken dessa queryset-metoder tillämpas är viktig. I det här fallet, eftersom underfrågan måste begränsas till en enda kolumn, krävs ``values('total')``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:df234f48b85af6cb5fd2b65e52fee3fc",
+    "source": {
+      "other": "This is the only way to perform an aggregation within a ``Subquery``, as using :meth:`~.QuerySet.aggregate` attempts to evaluate the queryset (and if there is an ``OuterRef``, this will not be possible to resolve)."
+    },
+    "target": {
+      "other": "Det här är det enda sättet att utföra en aggregering i en ``Subquery``, eftersom :meth:`~.QuerySet.aggregate` försöker utvärdera frågeuppsättningen (och om det finns en ``OuterRef`` går den inte att lösa upp)."
+    },
+    "previous_target": {
+      "other": "Detta är det enda sättet att utföra en aggregering inom en ``Subquery``, eftersom användning av :meth:`~.QuerySet.aggregate` försöker utvärdera queryset (och om det finns en ``OuterRef`` kommer detta inte att vara möjligt att lösa)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4782d76af612804b31d468a2356e407a",
+    "source": {
+      "other": "Sometimes database expressions can't easily express a complex ``WHERE`` clause. In these edge cases, use the ``RawSQL`` expression. For example:"
+    },
+    "target": {
+      "other": "Ibland är det svårt att uttrycka en komplex ``WHERE``-klausul med databasuttryck. Använd då uttrycket ``RawSQL``. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Ibland kan databasuttryck inte enkelt uttrycka en komplex ``WHERE`` klausul. I dessa kantfall använder du ``RawSQL`` -uttrycket. Till exempel:"
+    },
+    "readback_verified": true
   }
 ]
