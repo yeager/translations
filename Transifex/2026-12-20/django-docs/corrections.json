@@ -79922,5 +79922,187 @@
       "other": "Den här funktionen fungerar inte på naiva datatider; använd :func:`make_aware` istället."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9017bdbe20f198529a8fa112fc6dbd25",
+    "source": {
+      "other": "Uses :func:`localtime` to convert an aware :class:`~datetime.datetime` to a :meth:`~datetime.datetime.date` in a different time zone, by default the :ref:`current time zone <default-current-time-zone>`."
+    },
+    "target": {
+      "other": "Använder :func:`localtime` för att omvandla ett :class:`~datetime.datetime`-värde med tidszonsinformation till ett :meth:`~datetime.datetime.date`-värde i en annan tidszon. Som standard används :ref:`den aktuella tidszonen <default-current-time-zone>`."
+    },
+    "previous_target": {
+      "other": "Använder :func:`localtime` för att konvertera en medveten :class:`~datetime.datetime` till en :meth:`~datetime.datetime.date` i en annan tidszon, som standard :ref:`aktuell tidszon <default-current-time-zone>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bf44b637df6d47fc26f1b9af2fdaba74",
+    "source": {
+      "other": "This function doesn't work on naive datetimes."
+    },
+    "target": {
+      "other": "Funktionen fungerar inte med datum- och tidsvärden utan tidszonsinformation."
+    },
+    "previous_target": {
+      "other": "Denna funktion fungerar inte på naiva datatider."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c7b12bfa26ceac5a92ec4a6d4a9881d",
+    "source": {
+      "other": "If :setting:`USE_TZ` is ``False``, this will be a :ref:`naive <naive_vs_aware_datetimes>` datetime (i.e. a datetime without an associated timezone) that represents the current time in the system's local timezone."
+    },
+    "target": {
+      "other": "Om :setting:`USE_TZ` är ``False`` returneras ett :ref:`värde utan tidszonsinformation <naive_vs_aware_datetimes>` som anger aktuell tid i systemets lokala tidszon."
+    },
+    "previous_target": {
+      "other": "Om :setting:`USE_TZ` är ``False``, kommer detta att vara en :ref:`naive <naive_vs_aware_datetimes>` datatid (dvs. en datatid utan en associerad tidszon) som representerar den aktuella tiden i systemets lokala tidszon."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cd0346a5751db0ef9da52da74fdbe0c",
+    "source": {
+      "other": "If :setting:`USE_TZ` is ``True``, this will be an :ref:`aware <naive_vs_aware_datetimes>` datetime representing the current time in UTC. Note that :func:`now` will always return times in UTC regardless of the value of :setting:`TIME_ZONE`; you can use :func:`localtime` to get the time in the current time zone."
+    },
+    "target": {
+      "other": "Om :setting:`USE_TZ` är ``True`` returneras ett :ref:`värde med tidszonsinformation <naive_vs_aware_datetimes>` som anger aktuell tid i UTC. :func:`now` returnerar alltid tider i UTC, oavsett värdet på :setting:`TIME_ZONE`. Använd :func:`localtime` för att få tiden i den aktuella tidszonen."
+    },
+    "previous_target": {
+      "other": "Om :setting:`USE_TZ` är ``True``, kommer detta att vara en :ref:`aware <naive_vs_aware_datetimes>` datatid som representerar den aktuella tiden i UTC. Observera att :func:`now` alltid kommer att returnera tider i UTC oavsett värdet på :setting:`TIME_ZONE`; du kan använda :func:`localtime` för att få tiden i den aktuella tidszonen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3868c5f18f5ef26fa6e7d487f92f3f97",
+    "source": {
+      "other": "Returns ``True`` if ``value`` is aware, ``False`` if it is naive. This function assumes that ``value`` is a :class:`~datetime.datetime`."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om ``value`` har tidszonsinformation och ``False`` om det saknar sådan. Funktionen förutsätter att ``value`` är en :class:`~datetime.datetime`."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om ``value`` är medveten, ``False`` om den är naiv. Denna funktion förutsätter att ``value`` är en :class:`~datetime.datetime`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:68b3ad2154bb006951379920f7eae073",
+    "source": {
+      "other": "Returns ``True`` if ``value`` is naive, ``False`` if it is aware. This function assumes that ``value`` is a :class:`~datetime.datetime`."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om ``value`` saknar tidszonsinformation och ``False`` om det har sådan. Funktionen förutsätter att ``value`` är en :class:`~datetime.datetime`."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om ``value`` är naivt, ``False`` om det är medvetet. Denna funktion förutsätter att ``value`` är en :class:`~datetime.datetime`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:318317fe5a81e54bcc006a7ef36157cc",
+    "source": {
+      "other": "Returns an aware :class:`~datetime.datetime` that represents the same point in time as ``value`` in ``timezone``, ``value`` being a naive :class:`~datetime.datetime`. If ``timezone`` is set to ``None``, it defaults to the :ref:`current time zone <default-current-time-zone>`."
+    },
+    "target": {
+      "other": "Returnerar ett :class:`~datetime.datetime`-värde med tidszonsinformation som anger samma tidpunkt som ``value`` i ``timezone``. ``value`` ska sakna tidszonsinformation. Om ``timezone`` är ``None`` används :ref:`den aktuella tidszonen <default-current-time-zone>`."
+    },
+    "previous_target": {
+      "other": "Returnerar en medveten :class:`~datetime.datetime` som representerar samma tidpunkt som ``value`` i ``timezone``, ``value`` är en naiv :class:`~datetime.datetime`. Om ``timezone`` är satt till ``None``, är standardvärdet :ref:`aktuell tidszon <default-current-time-zone>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1259c9625a8abf4a9cf60b844e73a31f",
+    "source": {
+      "other": "Returns a naive :class:`~datetime.datetime` that represents in ``timezone``  the same point in time as ``value``, ``value`` being an aware :class:`~datetime.datetime`. If ``timezone`` is set to ``None``, it defaults to the :ref:`current time zone <default-current-time-zone>`."
+    },
+    "target": {
+      "other": "Returnerar ett :class:`~datetime.datetime`-värde utan tidszonsinformation som anger samma tidpunkt i ``timezone`` som ``value``. ``value`` ska ha tidszonsinformation. Om ``timezone`` är ``None`` används :ref:`den aktuella tidszonen <default-current-time-zone>`."
+    },
+    "previous_target": {
+      "other": "Returnerar en naiv :class:`~datetime.datetime` som representerar i ``timezone`` samma tidpunkt som ``value``, ``value`` är en medveten :class:`~datetime.datetime`. Om ``timezone`` är satt till ``None``, är standardvärdet :ref:`aktuell tidszon <default-current-time-zone>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9331ce62fe6e0379cd340205107088a5",
+    "source": {
+      "other": "Same as the non-lazy versions above, but using lazy execution."
+    },
+    "target": {
+      "other": "Som versionerna ovan, med uppskjuten utvärdering."
+    },
+    "previous_target": {
+      "other": "Samma sak som de icke-lata versionerna ovan, men med lat utförande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f70332a630f449c82bac590b735776c7",
+    "source": {
+      "other": "See :ref:`lazy translations documentation <lazy-translations>`."
+    },
+    "target": {
+      "other": "Se :ref:`dokumentationen om uppskjutna översättningar <lazy-translations>`."
+    },
+    "previous_target": {
+      "other": "Se :ref:`dokumentation för lättsamma översättningar <lazy-translations>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bdb3a99641f2031b9b8dc9e0ea8b7e97",
+    "source": {
+      "other": "Translates ``singular`` and ``plural`` and returns the appropriate string based on ``number``."
+    },
+    "target": {
+      "other": "Översätter ``singular`` och ``plural`` och returnerar rätt sträng utifrån ``number``."
+    },
+    "previous_target": {
+      "other": "Översätter ``ingular`` och ``plural`` och returnerar lämplig sträng baserat på ``number``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fe03cc19d80bf3dc0c49d5b262ee09f4",
+    "source": {
+      "other": "Translates ``singular`` and ``plural`` and returns the appropriate string based on ``number`` and the ``context``."
+    },
+    "target": {
+      "other": "Översätter ``singular`` och ``plural`` och returnerar rätt sträng utifrån ``number`` och ``context``."
+    },
+    "previous_target": {
+      "other": "Översätter ``ingular`` och ``plural`` och returnerar lämplig sträng baserat på ``number`` och ``context``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e065b1065cd76b4caed236bf10a1d3b9",
+    "source": {
+      "other": "Deactivates the currently active translation object so that further _ calls will resolve against the default translation object, again."
+    },
+    "target": {
+      "other": "Avaktiverar det aktiva översättningsobjektet så att senare _-anrop åter använder standardobjektet för översättning."
+    },
+    "previous_target": {
+      "other": "Avaktiverar det aktiva översättningsobjektet så att ytterligare _-anrop kommer att lösas mot standardöversättningsobjektet igen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c56dfb9c47df4c0162a5fb2baba8e2fc",
+    "source": {
+      "other": "Makes the active translation object a ``NullTranslations()`` instance. This is useful when we want delayed translations to appear as the original string for some reason."
+    },
+    "target": {
+      "other": "Sätter det aktiva översättningsobjektet till en instans av ``NullTranslations()``. Det är användbart när uppskjutna översättningar ska visas som originalsträngen."
+    },
+    "previous_target": {
+      "other": "Gör det aktiva översättningsobjektet till en ``NullTranslations()``-instans. Detta är användbart när vi av någon anledning vill att försenade översättningar ska visas som originalsträngen."
+    },
+    "readback_verified": true
   }
 ]
