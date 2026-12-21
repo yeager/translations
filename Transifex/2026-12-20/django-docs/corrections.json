@@ -72525,5 +72525,148 @@
       "other": "Den migreringsplan som kommer att användas för migreringskörningen. Planen är inte ett publikt API, men detta möjliggör de sällsynta fall då det är nödvändigt att känna till planen. En plan är en lista med 2-tuples där det första objektet är en instans av en migreringsklass och det andra objektet visar om migreringen rullades tillbaka (``True``) eller tillämpades (``False``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a8a19f4e56e5984a63bd6f59146d40b5",
+    "source": {
+      "other": "An instance of :data:`Apps <django.apps>` containing the state of the project before the migration run. It should be used instead of the global :attr:`apps <django.apps.apps>` registry to retrieve the models you want to perform operations on."
+    },
+    "target": {
+      "other": "En instans av :data:`Apps <django.apps>` som innehåller projektets tillstånd före migreringen. Använd den i stället för det globala registret :attr:`apps <django.apps.apps>` för att hämta de modeller du vill arbeta med."
+    },
+    "previous_target": {
+      "other": "En instans av :data:`Apps <django.apps>` som innehåller projektets tillstånd före migreringskörningen. Den bör användas i stället för det globala registret :attr:`apps <django.apps.apps>` för att hämta de modeller som du vill utföra åtgärder på."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5b0a2a9005b716c095d3448488cdb3c4",
+    "source": {
+      "other": "Sent at the end of the :djadmin:`migrate` (even if no migrations are run) and :djadmin:`flush` commands. It's not emitted for applications that lack a ``models`` module."
+    },
+    "target": {
+      "other": "Skickas när kommandona :djadmin:`migrate` och :djadmin:`flush` avslutas, även om inga migreringar körs. Signalen skickas inte för appar som saknar en ``models``-modul."
+    },
+    "previous_target": {
+      "other": "Skickas i slutet av kommandona :djadmin:`migrate` (även om inga migreringar körs) och :djadmin:`flush`. Det sänds inte ut för program som saknar en ``models``-modul."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9a98f8d201b77131cb53492d1bf57cfc",
+    "source": {
+      "other": "The migration plan that was used for the migration run. While the plan is not public API, this allows for the rare cases when it is necessary to know the plan. A plan is a list of 2-tuples with the first item being the instance of a migration class and the second item showing if the migration was rolled back (``True``) or applied (``False``)."
+    },
+    "target": {
+      "other": "Migreringsplanen som användes vid körningen. Planen ingår inte i det publika API:et, men kan behövas i sällsynta fall. Den är en lista med tupler med två element. Det första är instansen av en migreringsklass och det andra anger om migreringen återställdes (``True``) eller tillämpades (``False``)."
+    },
+    "previous_target": {
+      "other": "Den migreringsplan som användes för migreringskörningen. Planen är inte ett offentligt API, men detta möjliggör de sällsynta fall då det är nödvändigt att känna till planen. En plan är en lista med 2-tuples där det första objektet är en instans av en migreringsklass och det andra objektet visar om migreringen rullades tillbaka (``True``) eller tillämpades (``False``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c2c7022433b2ab68fa4e413c711dad4b",
+    "source": {
+      "other": "If you provide an :class:`~django.apps.AppConfig` instance as the sender argument, please ensure that the signal is registered in :meth:`~django.apps.AppConfig.ready`. ``AppConfig``\\s are recreated for tests that run with a modified set of :setting:`INSTALLED_APPS` (such as when settings are overridden) and such signals should be connected for each new ``AppConfig`` instance."
+    },
+    "target": {
+      "other": "Om du anger en instans av :class:`~django.apps.AppConfig` som avsändare ska du se till att signalen registreras i :meth:`~django.apps.AppConfig.ready`. ``AppConfig``\\s återskapas för tester som körs med en ändrad uppsättning :setting:`INSTALLED_APPS` (till exempel när inställningar åsidosätts). Sådana signaler bör anslutas för varje ny ``AppConfig``-instans."
+    },
+    "previous_target": {
+      "other": "Om du anger en :class:`~django.apps.AppConfig`-instans som avsändarargument, se till att signalen är registrerad i :meth:`~django.apps.AppConfig.ready`. ``AppConfig`` återskapas för tester som körs med en modifierad uppsättning av :setting:`INSTALLED_APPS` (t.ex. när inställningar åsidosätts) och sådana signaler bör anslutas för varje ny ``AppConfig``-instans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a81bcc59e0f088adc8bae9ce76cdb13f",
+    "source": {
+      "other": "Request/response signals"
+    },
+    "target": {
+      "other": "Signaler för begäranden och svar"
+    },
+    "previous_target": {
+      "other": "Signaler för begäran/svar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0c241c40f1641e137b8fddfe4e14af22",
+    "source": {
+      "other": "Signals can make your code harder to maintain. Consider :doc:`using a middleware </topics/http/middleware>` before using request/response signals."
+    },
+    "target": {
+      "other": "Signaler kan göra koden svårare att underhålla. Överväg :doc:`att använda ett mellanprogram </topics/http/middleware>` innan du använder signaler för begäranden och svar."
+    },
+    "previous_target": {
+      "other": "Signaler kan göra din kod svårare att underhålla. Överväg :doc:`använda ett mellanprogram </topics/http/middleware>` innan du använder request/response-signaler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e8d182e1943078f77a47e81162b73fc9",
+    "source": {
+      "other": "The handler class -- e.g. ``django.core.handlers.wsgi.WsgiHandler`` -- that handled the request."
+    },
+    "target": {
+      "other": "Hanterarklassen som hanterade begäran, till exempel ``django.core.handlers.wsgi.WsgiHandler``."
+    },
+    "previous_target": {
+      "other": "Hanteringsklassen - t.ex. ``django.core.handlers.wsgi.WsgiHandler`` - som hanterade begäran."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ce50426bf05fa77a1a0c8462d246e5bf",
+    "source": {
+      "other": "``environ``"
+    },
+    "target": {
+      "other": "``environ``"
+    },
+    "previous_target": {
+      "other": "omgivning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d02458fccee8daca7f98051c468b90ca",
+    "source": {
+      "other": "The ``environ`` dictionary provided to the request."
+    },
+    "target": {
+      "other": "Ordboken ``environ`` som tillhandahålls för begäran."
+    },
+    "previous_target": {
+      "other": "Den ordbok för \"miljö\" som tillhandahålls för begäran."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6957e4122120e8c7f53f88c99d74f06f",
+    "source": {
+      "other": "``request_finished``"
+    },
+    "target": {
+      "other": "``request_finished``"
+    },
+    "previous_target": {
+      "other": "\"Begäran_avslutad"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c42d2315dd2b07868104faf66c3a0c13",
+    "source": {
+      "other": "``got_request_exception``"
+    },
+    "target": {
+      "other": "``got_request_exception``"
+    },
+    "previous_target": {
+      "other": "har fått undantag från begäran"
+    },
+    "readback_verified": true
   }
 ]
