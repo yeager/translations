@@ -874,3 +874,7 @@ Tauon Music Box 15.2.0, 18 december 2026. 919 svenska ändringar verifierade via
 ## losslesscut
 
 LosslessCut 3.70.0, 28 oktober 2026. 772 ändringar verifierade via API, inklusive 54 individuella uppdateringar efter filimport.
+
+## lk8000
+
+1 419 nya och 6 rättade fuzzy. API verifierade samtliga 1 425 ändringar, 100 % översatt. Release 7.5.6 (21 juli 2026). Formatkontroller och terminologikontroll körda. 241 Weblate-kontrollmarkeringar kvarstår för vidare bedömning.

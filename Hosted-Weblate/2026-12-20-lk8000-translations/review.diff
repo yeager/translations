@@ -1,0 +1,6147 @@
+--- 19601852
++++ 19601852 (sv)
+@@ -1,7 +1,9 @@
+-L/D Genomsnitt beräknas alltid i realtid. Här definieras hur lång tidsperiod beräkningen skall baseras på.
+-Avverkad distans sekund för sekund divideras med slutlig höjdskillnad.
+-Om du lämnar en punkt och sedan kommer tillbaka till samma punkt efter två minuter så kommer L/D Genomsnitt att göra beräkningen utifrån faktisk avverkad distans under de 2 minuterna,
+-och ej utgå från skillnaden i avstånd mellan nuvvarande position och positioneN 2 minuter tidigare. (Skulle resultera i L/D Genomsnitt = 0)
+-För segelfpl är ett lämpligt värde 90-120 sekunder, och för glidskärmar 15 sekunder.
+-Lägre värden ger ungefär samma resultat som Momentant L/D, högre värden ger resultat motsvarande L/D Cruise.
+-Andra instrument och mjukvaror använder 2 minuter som värde.+Genomsnittlig glidtal beräknas alltid i REALTID. Här väljer du hur många sekunders flygning beräkningen ska omfatta.
++Den verkliga sträckan som avverkats sekund för sekund under perioden divideras med den slutliga höjdskillnaden.
++Om du till exempel flyger tillbaka till samma punkt efter 2 minuter och har valt 2 minuter som period,
++beräknar averageLD den sammanlagda sträckan under dessa två minuter,
++INTE avståndet mellan positionen för 2 minuter sedan och den nuvarande positionen, som då kan vara nästan noll!
++För segelflygplan är 90–120 sekunder normalt ett bra värde, för PG/HG 15 sekunder.
++Lägre värden ger ungefär samma resultat som LD Instant,
++medan högre värden liknar LD Cruise. Andra kommersiella instrument och program använder 2 minuter.
++Parametern används också för att beräkna genomsnittlig markhastighet.
+--- 19601948
++++ 19601948 (sv)
+@@ -0,0 +1,3 @@
++Aktivera detta om du vill att LK ska spara flera körningsinställningar vid avslut.
++Till exempel vald nedre informationsrad och överlagringsstatus på varje multikarta.
++Som standard är detta INAKTIVERAT.
+--- 19601949
++++ 19601949 (sv)
+@@ -0,0 +1,2 @@
++Tillåt ljud till den här externa enheten om den interna enheten inte hanterar ljud
++Fråga återförsäljaren av enheten för mer information
+--- 19601964
++++ 19601964 (sv)
+@@ -1,2 +1,3 @@
+-Tidsacceleration för repris.
+-Ange 0 för paus, 1 för repris i realtid. Vid inställning över 10x blir beräkningar och statistik fel, använd bara för att spola fram till en viss tidpunkt.+Tidsacceleration vid IGC-uppspelning.
++Ange 0 för paus och 1 för uppspelning i realtid.
++De registrerade positionsfixarna spelas upp i ordning. Om den begärda hastigheten är högre än vad som är möjligt saktas uppspelningen ned i stället för att positioner hoppas över.
+--- 19602052
++++ 19602052 (sv)
+@@ -1,3 +1,2 @@
+-[Next L/D]
+-Använd INTE detta värde. Finns bara kvar för att säkerställa kompatibilitet med tidigare versioner.
+-Använd NEXT EFF istället.+[Multitarget BRG]
++Bäringen till det valda flermålet.
+--- 19602078
++++ 19602078 (sv)
+@@ -0,0 +1,5 @@
++[Logger]
++Visar loggarens status.
++auto: loggaren startar automatiskt vid start
++no!: loggaren är inaktiverad och måste aktiveras manuellt
++ON: loggaren är aktiv och loggar
+--- 19602081
++++ 19602081 (sv)
+@@ -0,0 +1,3 @@
++[Alternate 1 efficiency]
++Glidtalet till ankomsthöjden över den valda alternativa brytpunkten. Värdet är inte justerat för total energi.
++Över 200 visas inget, mellan 100 och 200 visas ett heltal och mellan 1 och 99 ett decimaltal.
+--- 19602095
++++ 19602095 (sv)
+@@ -1,2 +1,2 @@
+ [Ext.Batt1.Voltage]
+-Spänningsnivå för separat extern batteribank nr 1, om tillgänglig.+Spänning i extern enhets batteribank 1, om tillgänglig.
+--- 19602096
++++ 19602096 (sv)
+@@ -1,2 +1,2 @@
+-[Ext.Batt1.Voltage]
+-Spänningsnivå för separat extern batteribank nr 2, om tillgänglig.+[Ext.Batt2.Voltage]
++Spänning i extern enhets batteribank 2, om tillgänglig.
+--- 19602102
++++ 19602102 (sv)
+@@ -0,0 +1 @@
++Ingen hjälp finns för detta objekt!
+--- 19602110
++++ 19602110 (sv)
+@@ -0,0 +1,3 @@
++[FAI 3TPs] beräknad sträcka
++Aktuell sträcka runt 3 brytpunkter, under antagandet att den sista
++blir startpunkten.
+--- 19602127
++++ 19602127 (sv)
+@@ -0,0 +1,3 @@
++[FLAP SETTINGS]
++Visar aktuell optimal klaffinställning utifrån en utökad polärfil och aktuell vingbelastning.
++Se exempel på polärfil i mappen _Polars för hjälp med att skapa en utökad polär.
+--- 19602128
++++ 19602128 (sv)
+@@ -0,0 +1,6 @@
++[Airspace Vertical Distance]
++Vertikalt avstånd till det VALDA luftrummet. Välj ett luftrum på luftrumssidan 2.4 och öppna detaljerna,
++där finns en knapp för val. Det valda luftrummets avstånd övervakas sedan i den här informationsrutan.
++Negativa värden betyder att luftrummet ligger under dig, positiva att det ligger ovanför. (Som ankomsthöjder)
++Om inget luftrum är valt ELLER om du redan befinner dig INNE i luftrummet visas --- för avståndet.
++För flygzoner beräknas närmaste avstånd där du kan lämna zonen.
+--- 19602129
++++ 19602129 (sv)
+@@ -0,0 +1,2 @@
++[Home Altitude Arrival]
++Ankomsthöjd vid hemmaflygfältet. Beräknas med aktuellt MC och använder safetyAlt.
+--- 19602130
++++ 19602130 (sv)
+@@ -0,0 +1,2 @@
++[Alternate 1 bearing]
++Bäring till alternativ 1
+--- 19602131
++++ 19602131 (sv)
+@@ -0,0 +1,2 @@
++[Alternate 2 bearing]
++Bäring till alternativ 2
+--- 19602132
++++ 19602132 (sv)
+@@ -0,0 +1,2 @@
++[Best Alternate bearing]
++Bäring till valt alternativ
+--- 19602133
++++ 19602133 (sv)
+@@ -0,0 +1,2 @@
++[Alternate 1 distance]
++Avstånd till alternativ 1
+--- 19602134
++++ 19602134 (sv)
+@@ -0,0 +1,2 @@
++[Alternate 2 distance]
++Avstånd till alternativ 2
+--- 19602135
++++ 19602135 (sv)
+@@ -0,0 +1,2 @@
++[Alternate distance]
++Avstånd till valt alternativ
+--- 19602136
++++ 19602136 (sv)
+@@ -0,0 +1,3 @@
++[Max Altitude Reached]
++Högsta uppnådda höjd under den aktuella flygningen.
++Återställs vid start.
+--- 19602137
++++ 19602137 (sv)
+@@ -0,0 +1,3 @@
++[Max Height Gained]
++Den här höjden beräknas med den lägsta höjd som registrerats EFTER att friflygningen börjat.
++Värdet används normalt för märken.
+--- 19602138
++++ 19602138 (sv)
+@@ -0,0 +1,6 @@
++[Head Wind Speed]
++Detta är vindkomponenten längs din aktuella färdriktning.
++Det är skillnaden mellan TAS, sann fart genom luften, och GS, markhastigheten.
++Ett positivt värde anger MOTVIND och ett negativt MEDVIND.
++Om sann fart genom luften saknas används uppskattad TAS.
++I det fallet uppskattas värdet utifrån den inställda vinden.
+--- 19602139
++++ 19602139 (sv)
+@@ -0,0 +1,4 @@
++[Maximum efficiency speed to fly]
++Detta är den fart som maximerar sträckan med rådande vind och nettovariovärde.
++Det är inte MacCready-farten (inte heller vid MC=0), som i stället syftar till att minimera bantiden och inte beror på aktuell motvind annat än under slutglidningen.
++Använd denna fart för att maximera glidtalet och glidsträckan
+--- 19602140
++++ 19602140 (sv)
+@@ -0,0 +1,2 @@
++[Target Req. Efficiency]
++Nödvändigt glidtal till aktuellt mål
+--- 19602141
++++ 19602141 (sv)
+@@ -0,0 +1,2 @@
++[Altitude QNE]
++QNE avser visad höjd vid landningsbanans tröskel när 1013.25 mbar eller 29.92 inHg är inställt i höjdmätarens Kollsmanfönster
+--- 19602142
++++ 19602142 (sv)
+@@ -0,0 +1,3 @@
++[XC FREE Flight distance]
++Fri sträcka över 3 brytpunkter.
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602143
++++ 19602143 (sv)
+@@ -0,0 +1,3 @@
++[XC FREE Flight score]
++Poäng för fri flygning med 3 brytpunkter.
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602144
++++ 19602144 (sv)
+@@ -0,0 +1,3 @@
++[XC FREE Triangle distance]
++Triangelsträcka som inte uppfyller FAI:s triangelkrav.
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602145
++++ 19602145 (sv)
+@@ -0,0 +1,3 @@
++[XC FREE Triangle score]
++Poäng för fri triangel (INTE FAI).
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602146
++++ 19602146 (sv)
+@@ -0,0 +1,3 @@
++[XC FAI Triangle distance]
++Triangelsträcka enligt FAI:s definition (triangelns kortaste ben måste vara minst 28% av totalsträckan).
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602147
++++ 19602147 (sv)
+@@ -0,0 +1,3 @@
++[XC FAI Triangle score]
++Poäng för FAI-triangel.
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602148
++++ 19602148 (sv)
+@@ -0,0 +1,3 @@
++[XC best distance]
++Sträckan för den gren som ger högst poäng (FAI-triangel, fri triangel, fri flygning).
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602149
++++ 19602149 (sv)
+@@ -0,0 +1,3 @@
++[XC best score]
++Högsta poäng för alla grenar (FAI-triangel, fri triangel, fri flygning).
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602150
++++ 19602150 (sv)
+@@ -0,0 +1,3 @@
++[XC Triangle closure distance]
++Avstånd i km för att sluta tävlingstriangeln med högst poäng (FAI eller fri)
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602151
++++ 19602151 (sv)
+@@ -0,0 +1,3 @@
++[XC Triangle closure %]
++Avstånd i procent för att sluta tävlingstriangeln med högst poäng (FAI eller fri)
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602152
++++ 19602152 (sv)
+@@ -0,0 +1,3 @@
++[XC Triangle predicted distance]
++Avstånd i km för att sluta tävlingstriangeln med högst poäng (FAI eller fri)
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602153
++++ 19602153 (sv)
+@@ -0,0 +1,3 @@
++[XC mean speed]
++Genomsnittlig sträckflygningshastighet beräknad på tre brytpunkter
++Uppgiften är bara tillgänglig om en extra XC Contest Engine är aktiverad i systemmeny nr 22
+--- 19602154
++++ 19602154 (sv)
+@@ -0,0 +1,2 @@
++[Task Elapsed Time]
++Tid sedan banstarten
+--- 19602155
++++ 19602155 (sv)
+@@ -0,0 +1,2 @@
++[QNH Arrival]
++Visar ankomsthöjden enligt QNH (absolut höjd, inte höjd över marken) vid valt flermål med aktuellt MC. Säkerhetshöjden ingår därför inte och värdet kan vara negativt eller positivt men under marknivån.
+--- 19602157
++++ 19602157 (sv)
+@@ -0,0 +1,2 @@
++[Opacity of semi-transparent airspace]
++Anger hur transparent (->0%) eller ogenomskinlig (->100%) den enfärgade fyllningen av luftrummet ska vara.
+--- 19602158
++++ 19602158 (sv)
+@@ -0,0 +1,11 @@
++[Bottom Bar Opacity]
++Anger hur transparent (->0%) eller ogenomskinligt (->100%) det nedre fältet på kartan ska vara.
++Normalt är fältet svart med vit text, men det kan vändas till vitt med svart text.
++Vid <30% opacitet blir fältet mycket genomskinligt och textfärgen inverteras.
++Vissa kombinationer av opacitet och inverterade färger kan vara olämpliga för navigering, men det finns
++obegränsat många kombinationer att välja mellan.
++Med 0% eller 100% (helt genomskinligt eller helt ogenomskinligt) blir programmet något snabbare.
++Ett annat känt 8000-instrument använder 75% opacitet.
++Standardvärdet är 60%.
++OBS: Vissa enheter stöder inte opacitetsstyrning. Då har opaciteten ingen effekt
++och det nedre fältet är alltid helt svart eller helt vitt.
+--- 19602160
++++ 19602160 (sv)
+@@ -0,0 +1,10 @@
++[VarioBar mode]
++Välj variometervärde och motsvarande stapel till vänster, om den är aktiverad.
++I termikläge kan endast variometervärdet visas.
++I glidläge kan även nettovario eller rekommenderad fart (Sollfart) visas.
++Om STF väljs visas önskad IAS och stapeln anger
++om du ska föra spaken framåt eller dra den bakåt för att nå värdet.
++
++Värdet visas med ett suffix som anger:
++NT för netto
++SF för STF
+--- 19602161
++++ 19602161 (sv)
+@@ -0,0 +1,5 @@
++[Aircraft category]
++Välj flygplanstyp här och ändra vid behov även polärfilen.
++Varje flygläge har unika funktioner. Besök webbplatsen eller läs den senaste
++handboken för att upptäcka skillnaderna.
++När du bytt kategori måste du starta om LK för att se alla skillnader.
+--- 19602164
++++ 19602164 (sv)
+@@ -0,0 +1,2 @@
++[Aircraft type]
++Här finns ett urval av luftfartyg och vingar i olika prestandaklasser.
+--- 19602165
++++ 19602165 (sv)
+@@ -0,0 +1,3 @@
++[Airspace warning message repeat time]
++Tiden innan en obekräftad luftrumsvarning upprepas.
++Om du flyger i ett förbjudet luftrum utan att bekräfta varningen visas den igen när tiden har gått.
+--- 19602166
++++ 19602166 (sv)
+@@ -0,0 +1,5 @@
++[Airspace vertical distance margin]
++Om det vertikala avståndet till ett luftrums under- eller övergräns understiger gränsvärdet visas den gula varningsdialogen.
++Detta påverkar också hur luftrummets varningsikoner visas på kartan.
++Om det vertikala avståndet (höjdskillnaden) till under- eller övergränsen är mindre än gränsvärdet
++visas varningsikonen direkt ovanför segelflygplanssymbolen.
+--- 19602167
++++ 19602167 (sv)
+@@ -0,0 +1,3 @@
++[Airspace warning dialog timeout]
++När tiden har gått stängs varningsdialogen automatiskt utan att du trycker på stängningsknappen.
++På stängningsknappen i varningsdialogen visas en nedräkning av återstående tid.
+--- 19602168
++++ 19602168 (sv)
+@@ -0,0 +1,2 @@
++[Airspace warning map labels]
++Om detta är aktiverat visas luftrummets namn och vertikala avstånd på kartan.
+--- 19602170
++++ 19602170 (sv)
+@@ -0,0 +1,5 @@
++[Autozoom threshold]
++Automatisk zoom börjar fungera först när avståndet till nästa brytpunkt understiger gränsen.
++Om du till exempel väljer 5km börjar den automatiska zoomen när du är 5km från nästa brytpunkt.
++Vyn zoomas ut till 5km och sedan in allt eftersom du närmar dig brytpunkten.
++När du når brytpunkten återställs glidlägets zoom. När du är 5km från nästa brytpunkt börjar automatisk zoom igen.
+--- 19602171
++++ 19602171 (sv)
+@@ -0,0 +1,2 @@
++[Bottom Bar Configuration]
++Aktivera eller inaktivera varje rad i det nedre fältets rotation av navigeringsrutor. Minst en (utöver TRM0) måste vara aktiverad.
+--- 19602172
++++ 19602172 (sv)
+@@ -0,0 +1,7 @@
++[InfoPages rotation configuration]
++Aktivera eller inaktivera varje sida i rotationsföljden.
++Om alla objekt på en sida är inaktiverade hoppas sidan över.
++Sidan kan fortfarande nås med anpassade tangenter.
++Obs! För andra luftfartyg än segelflygplan, till exempel PG/HG och GA, inaktiveras även alla tävlingsberäkningar om sidan 1.5 Contest stängs av.
++Om du vill ha tävlingsberäkningar MÅSTE du aktivera 1.5.
++I segelflygplansläget kan du däremot inaktivera 1.5 eftersom beräkningarna ändå görs.
+--- 19602173
++++ 19602173 (sv)
+@@ -0,0 +1,5 @@
++Filtrerar luftrum för visning och varningar. Med luftrumsfiltret kan du också filtrera visning och varningar separat för varje luftrumsklass.
++[All on] Allt visas.
++[Clip] Endast luftrum under klipphöjden.
++[Auto] Allt inom höjdmarginalen kring segelflygplanet.
++[All below] Alla luftrum under segelflygplanet och inom höjdmarginalen ovanför.
+--- 19602174
++++ 19602174 (sv)
+@@ -0,0 +1,2 @@
++Höjdmarginalen som styr filtreringen av luftrum på kartan används bara i lägena AUTO och ALL BELOW. I AUTO anger den hur högt över och under segelflygplanet luftrum ska visas.
++I ALL BELOW visas luftrum upp till angiven höjd över segelflygplanet och alla luftrum under det.
+--- 19602175
++++ 19602175 (sv)
+@@ -0,0 +1,3 @@
++Även om du har bekräftat en luftrumsvarning blir luftrummet åter aktivt för varningar när tiden har gått.
++Du kan till exempel vilja varnas igen när du flyger hem och passerar ett luftrum som du passerade på morgonen!
++Som standard blir luftrummen åter aktiva för varningar efter 15 minuter.
+--- 19602176
++++ 19602176 (sv)
+@@ -0,0 +1,12 @@
++[Alarm Max Altitude] Ett larm utlöses varje gång den här höjden nås och passeras.
++Larmet upprepas inte under de följande 60 sekunderna.
++Efter 1 minut ljuder larmet igen om höjden först varit under maxhöjden och sedan stiger över den.
++Ange 0 för att inaktivera larmet.
++Höjden för larmet är den som valts i konfigurationsmeny 5, ”Use baro altitude”.
++Flera larm på samma höjd får ingen effekt.
++Segelflygpiloter bör under kritiska flygfaser undvika att ställa larm under säker höjd.
++Varje larm kan upprepas högst 30 gånger. Därefter inaktiveras det automatiskt för den aktuella flygningen.
++Det synliga larmmeddelandet försvinner automatiskt efter 12 sekunder.
++Varje larm har ett eget ljud som kan ändras i mappen _System _Sounds.
++De heter LK_ALARM_ALTx.WAV
++Standard är 0 (inget larm).
+--- 19602177
++++ 19602177 (sv)
+@@ -0,0 +1,2 @@
++Glidindikatorn kan avse målet för uppgiften eller nästa brytpunkt, eller vara inaktiverad. Den visas på skärmens vänstra sida.
++När nästa brytpunkt är vald, eller när bara målpunkten återstår i uppgiften, motsvarar värdet det som visas i överlagringen.
+--- 19602178
++++ 19602178 (sv)
+@@ -0,0 +1,2 @@
++Automatisk MacCready-inställning kan vara på eller av. Den kan också aktiveras och inaktiveras under flygning.
++Detta är standardvärdet.
+--- 19602179
++++ 19602179 (sv)
+@@ -0,0 +1,4 @@
++[Total Energy] När TotalEnergy används beräknar LK den höjd du skulle vinna genom att dra upp luftfartyget från aktuell fart till optimal fart för bästa glidtal.
++Om du till exempel flyger med en oballasterad Discus i 200kmh beräknas fartenergin som om du drog upp och saktade till 100kmh, vilket ger en höjdvinst.
++Denna fartenergis höjdtillskott läggs till alla ankomsthöjder. Av säkerhetsskäl är funktionen INAKTIVERAD som standard.
++Lämna inställningen AV om du är osäker.
+--- 19602180
++++ 19602180 (sv)
+@@ -0,0 +1,3 @@
++[Efficiency]
++Hur rent segelflygplanet är. Ange 100% för ett rent flygplan och lägre värden när vingarna får insekter på sig eller blir våta. 50% innebär att sjunkhastigheten fördubblas.
++Detta är standardvärdet för Efficiency i Basic Settings, som läses in vid start. Normalt bör värdet här vara 100%.
+--- 19602181
++++ 19602181 (sv)
+@@ -0,0 +1,4 @@
++[Live tracker log interval in seconds]
++Ange ett värde över 0 om du vill skicka positionsdata till Leonardos spårningstjänst via internet. (http://www.livetrack24.com)
++Det kräver ett GPRS/HSDPA-abonnemang och en aktiv TCP/IP-anslutning till spårningsservern. LK använder angiven server, användarnamn och
++lösenord för inloggningen. Luftfartygstypen skickas också. Ange standardvärdet 0 för att stänga av om du är osäker.
+--- 19602182
++++ 19602182 (sv)
+@@ -0,0 +1 @@
++[Custom Menu]
+--- 19602183
++++ 19602183 (sv)
+@@ -0,0 +1,5 @@
++[Quick gestures]
++Endast för skärm- och hängglidare. Aktivera eller inaktivera snabbgester.
++Snabbgester är aktiverade som standard. De låter piloten trycka
++på höger eller vänster sida av närhets- och informationssidorna för att gå till nästa eller föregående sida.
++Om du använder handskar under flygningen behöver alternativet inaktiveras.
+--- 19602184
++++ 19602184 (sv)
+@@ -0,0 +1,5 @@
++[Takeoff safety]
++Under starten ljuder detta larm när vald säkerhetshöjd över marken (QFE) nås en gång.
++För segelflygplan är det normalt höjden över vilken det går att svänga 180 grader och återvända till flygfältet om bogseringen avbryts.
++Ange 0 för att inaktivera larmet.
++Larmet aktiveras på nytt först efter landning.
+--- 19602185
++++ 19602185 (sv)
+@@ -0,0 +1 @@
++[Multimap options]
+--- 19602186
++++ 19602186 (sv)
+@@ -0,0 +1,4 @@
++Styr hur det nedre fältet växlar läge
++[MANUAL] Växling av nedre fältet sker helt manuellt
++[AUTO THERMALLING]. Om detta är aktiverat visas TRM0 automatiskt vid termikflygning och döljs när du lämnar termiken, även om TRM0 är inaktiverat i rotationen.
++[FULL AUTO]. I detta läge aktiveras CRU7, FIN8 och TMR0 automatiskt (även om de är inaktiverade) vid GLID, SLUTGLID respektive TERMIK
+--- 19602187
++++ 19602187 (sv)
+@@ -0,0 +1,2 @@
++[Group Ack]
++En bekräftelse av ett luftrum gäller alla luftrum med samma namn och klass.
+--- 19602188
++++ 19602188 (sv)
+@@ -0,0 +1,3 @@
++[Airspace changes]
++Med ”persistent” förblir inaktiverade luftrum avstängda vid nästa programstart
++Med ”for this time only” aktiveras alla luftrum igen vid nästa programstart
+--- 19602189
++++ 19602189 (sv)
+@@ -0,0 +1,3 @@
++[Time Gate]
++För tävlingar med minst en tidsgrind anger du lokal tid då den sista grinden stängs.
++Om antalet grindar är 0 ignoreras värdet.
+--- 19602190
++++ 19602190 (sv)
+@@ -0,0 +1,4 @@
++[FAI Triangle Threshold]
++Justera tröskeln för stora FAI-trianglar, 28%/45%
++500km enligt DMSt- och OLC-regler
++750km enligt FAI-regler
+--- 19602191
++++ 19602191 (sv)
+@@ -0,0 +1,11 @@
++[Gear Warning]
++Off:
++Ingen varning för landningsställ
++
++Landables:  (rekommenderas i bergsområden)
++Varning för landningsställ om höjden över det bästa alternativa fältet är lägre än angiven höjd. Varningen visas bara inom 2 nautiska mil (3,7km) från det bästa alternativet.
++
++Always:  (rekommenderas på slätter)
++Varna alltid för landningsställ om höjden över marken (AGL) är lägre än angiven höjd
++
++Varningen visas bara en gång när du är under den angivna höjden och aktiveras igen först när du stigit 100m (300ft) över den.
+--- 19602192
++++ 19602192 (sv)
+@@ -0,0 +1,2 @@
++[Gear Warning Altitude]
++Höjdgräns för varning om landningsställ
+--- 19602193
++++ 19602193 (sv)
+@@ -0,0 +1,2 @@
++[Output QNH]
++QNH (i Pa) som används för utmatad höjd i vissa utmatningslägen - (standard 101325)
+--- 19602194
++++ 19602194 (sv)
+@@ -0,0 +1,2 @@
++[Lift Threshold]
++Stigvärdet i m/s då ljudsignalerna börjar.
+--- 19602195
++++ 19602195 (sv)
+@@ -0,0 +1,2 @@
++[Lift Off Threshold]
++Stigvärdet i m/s då ljudsignalerna slutar.
+--- 19602196
++++ 19602196 (sv)
+@@ -0,0 +1,2 @@
++[Sink Threshold]
++Sjunkvärdet i -m/s då sjunktonen börjar.
+--- 19602197
++++ 19602197 (sv)
+@@ -0,0 +1,2 @@
++[Sink Off Threshold]
++Sjunkvärdet i -m/s då sjunktonen slutar.
+--- 19602198
++++ 19602198 (sv)
+@@ -0,0 +1,2 @@
++[Position Noise]
++Positionsbrus för Kalmanfiltret.
+--- 19602199
++++ 19602199 (sv)
+@@ -0,0 +1,2 @@
++[Lift Freq. Base]
++Ljudfrekvensen för stigsignaler i Hz vid 0 m/s.
+--- 19602200
++++ 19602200 (sv)
+@@ -0,0 +1,2 @@
++[Lift Freq. Increment]
++Ökningen av ljudfrekvensen i Hz för varje 1 m/s stigning.
+--- 19602201
++++ 19602201 (sv)
+@@ -0,0 +1,2 @@
++[Sink Freq. Base]
++Ljudfrekvensen för sjunktonen i Hz vid 0 m/s.
+--- 19602202
++++ 19602202 (sv)
+@@ -0,0 +1,2 @@
++[Sink Freq. Increment]
++Minskningen av ljudfrekvensen i Hz för varje -1 m/s sjunk.
+--- 19602203
++++ 19602203 (sv)
+@@ -0,0 +1,2 @@
++[Volume]
++Signalernas volym ->  0.1 är bara ungefär hälften så starkt som 1.0.
+--- 19602204
++++ 19602204 (sv)
+@@ -0,0 +1,2 @@
++[Rate Multiplier]
++Takten för stigningssignaler -> 0.5 = dubbelt så snabba signaler som normalt.
+--- 19602205
++++ 19602205 (sv)
+@@ -0,0 +1,2 @@
++[Audio Connected]
++Markera för att aktivera maskinvaruljud när enheten är ansluten.
+--- 19602206
++++ 19602206 (sv)
+@@ -0,0 +1,2 @@
++[Audio Disconnected]
++Markera för att aktivera maskinvaruljud när enheten är frånkopplad.
+--- 19602207
++++ 19602207 (sv)
+@@ -0,0 +1,2 @@
++[Bluetooth Wait]
++Väntetid för att upprätta en Bluetooth-anslutning när maskinvaran slås på.
+--- 19602208
++++ 19602208 (sv)
+@@ -0,0 +1,5 @@
++[Output Mode]
++0-BlueFlyVario (standard) "Not Supported"
++1-LK8EX1
++2-LX "Not Supported"
++3-FlyNet
+--- 19602209
++++ 19602209 (sv)
+@@ -0,0 +1,2 @@
++[Output Frequency]
++Utmatningsfrekvens -> 1-var 20ms … 50-var 20msx50=1000ms
+--- 19602212
++++ 19602212 (sv)
+@@ -0,0 +1,3 @@
++[Airspace Sonar]
++Sonarljud när du närmar dig ett luftrum, snabbast närmast luftrummet.
++Inställningen anger sonarläget vid start. Om du ändrar sonarläget med knappen påverkas inte denna inställning.
+--- 19602214
++++ 19602214 (sv)
+@@ -0,0 +1,2 @@
++[Use Two Lines]
++Endast i stående läge: informationssidorna 2.1, 2.2 osv. visar objekten på två rader i stället för en, så att större text kan användas.
+--- 19602215
++++ 19602215 (sv)
+@@ -0,0 +1,5 @@
++[Overlays]
++Du kan välja vilka värden som visas på skärmen när överlagringarna är aktiva.
++Du kan inaktivera en enskild överlagring (OFF), använda standarduppsättningen (Default, alltid samma som i LK v5) eller välja en egen parameter.
++Observera att endast överlagringarna till vänster kan visa enheter, inte de till höger.
++De tre översta överlagringarna kan bara inaktiveras, inte ändras.
+--- 19602216
++++ 19602216 (sv)
+@@ -0,0 +1,2 @@
++[Aircraft symbol]
++Välj symbolen som ska visas på huvudkartan
+--- 19602217
++++ 19602217 (sv)
+@@ -0,0 +1,2 @@
++[LiveTrack24 Radar]
++Om detta aktiveras matas FLARM-systemet med data från servern LiveTrack24.com
+--- 19602218
++++ 19602218 (sv)
+@@ -0,0 +1,4 @@
++[Auto-Contrast]
++ON: kontrast och ljusstyrka justeras automatiskt för bästa resultat.
++OFF: Terrängens kontrast och ljusstyrka kan justeras manuellt.
++Standard är ON.
+--- 19602219
++++ 19602219 (sv)
+@@ -0,0 +1,2 @@
++[Screen Orientation]
++Välj önskad skärmorientering. I autoläget roteras skärmen enligt enhetens sensor.
+--- 19602220
++++ 19602220 (sv)
+@@ -0,0 +1,8 @@
++[Tracking Mode]
++Här kan du välja hur du vill spåras.
++in flight only:
++spårningen börjar efter start och slutar när landning upptäcks.
++permanent:
++spårning så länge LK8000 körs och har en giltig GPS-signal.
++Vi rekommenderar in flight only eftersom start- och landningsinformationen då skickas för en korrekt logg. (standard)
++permanent kan användas för att testa spårningsinställningarna på marken. (Obs! Spårning kräver en giltig GPS-position.)
+--- 19602221
++++ 19602221 (sv)
+@@ -0,0 +1,2 @@
++[Additional Contest Rules]
++Välj poängregler för sträckflygningstävlingen (XC). Med OFF beräknas ingen tävling och inga resultat visas i XC- eller OLC-informationsrutorna.
+--- 19602222
++++ 19602222 (sv)
+@@ -0,0 +1,2 @@
++[Max Autozoom level]
++När automatisk zoom är aktiv överskrids inte denna zoomnivå
+--- 19602223
++++ 19602223 (sv)
+@@ -0,0 +1,2 @@
++[Draw FAI Assistant]
++Visa FAI-assistentens sektorer på kartan. Kontrollera att FAI Assistant (eller minst en tävlingsregel) är aktiv i tävlingsinställningarna på sida 22
+--- 19602224
++++ 19602224 (sv)
+@@ -0,0 +1,2 @@
++[Draw XC Triangle]
++Visa den bästa sträckflygningstriangeln på kartan enligt tävlingsregeln i systemmeny 22. Kontrollera att minst en tävlingsregel är aktiv i tävlingsinställningarna på sida 22
+--- 19602226
++++ 19602226 (sv)
+@@ -0,0 +1,2 @@
++[Contour Line]
++Rita terrängens höjdkurvor vid zoomnivåer mellan 2km och 100m
+--- 19602227
++++ 19602227 (sv)
+@@ -0,0 +1 @@
++Skillnad
+--- 19602229
++++ 19602229 (sv)
+@@ -0,0 +1 @@
++GS
+--- 19602230
++++ 19602230 (sv)
+@@ -0,0 +1 @@
++Reg
+--- 19602231
++++ 19602231 (sv)
+@@ -0,0 +1 @@
++Var
+--- 19602244
++++ 19602244 (sv)
+@@ -0,0 +1 @@
++16 Informationsruta glid
+--- 19602250
++++ 19602250 (sv)
+@@ -0,0 +1 @@
++20 Loggning
+--- 19602252
++++ 19602252 (sv)
+@@ -0,0 +1 @@
++22 System
+--- 19602257
++++ 19602257 (sv)
+@@ -0,0 +1 @@
++3D-position
+--- 19602269
++++ 19602269 (sv)
+@@ -0,0 +1 @@
++AAT
+--- 19602339
++++ 19602339 (sv)
+@@ -0,0 +1 @@
++Automatisk loggning
+--- 19602341
++++ 19602341 (sv)
+@@ -0,0 +1 @@
++Automatisk zoom
+--- 19602348
++++ 19602348 (sv)
+@@ -0,0 +1 @@
++BAROMETRISK HÖJD SAKNAS, ANVÄNDER GPS-HÖJD
+--- 19602358
++++ 19602358 (sv)
+@@ -0,0 +1 @@
++Batt.1 Volt
+--- 19602359
++++ 19602359 (sv)
+@@ -0,0 +1 @@
++Batt.2 Volt
+--- 19602361
++++ 19602361 (sv)
+@@ -0,0 +1 @@
++Baudhastighet
+--- 19602380
++++ 19602380 (sv)
+@@ -0,0 +1 @@
++Brg
+--- 19602392
++++ 19602392 (sv)
+@@ -0,0 +1 @@
++Mitten
+--- 19602393
++++ 19602393 (sv)
+@@ -0,0 +1 @@
++Mitten
+--- 19602399
++++ 19602399 (sv)
+@@ -0,0 +1 @@
++Cirklingzoom PÅ
+--- 19602428
++++ 19602428 (sv)
+@@ -0,0 +1 @@
++Glidzoom
+--- 19602435
++++ 19602435 (sv)
+@@ -0,0 +1 @@
++Cyan
+--- 19602436
++++ 19602436 (sv)
+@@ -0,0 +1 @@
++Cylinder
+--- 19602439
++++ 19602439 (sv)
+@@ -0,0 +1 @@
++Farligt område
+--- 19602446
++++ 19602446 (sv)
+@@ -0,0 +1 @@
++Studsfiltreringstid
+--- 19602454
++++ 19602454 (sv)
+@@ -0,0 +1 @@
++Radera
+--- 19602467
++++ 19602467 (sv)
+@@ -0,0 +1 @@
++Visning
+--- 19602473
++++ 19602473 (sv)
+@@ -0,0 +1 @@
++ETE
+--- 19602497
++++ 19602497 (sv)
+@@ -0,0 +1 @@
++Expert
+--- 19602512
++++ 19602512 (sv)
+@@ -0,0 +1 @@
++Filter
+--- 19602513
++++ 19602513 (sv)
+@@ -0,0 +1 @@
++Filter…
+--- 19602538
++++ 19602538 (sv)
+@@ -0,0 +1 @@
++Full
+--- 19602582
++++ 19602582 (sv)
+@@ -0,0 +1 @@
++Information
+--- 19602620
++++ 19602620 (sv)
+@@ -0,0 +1 @@
++Live
+--- 19602631
++++ 19602631 (sv)
+@@ -0,0 +1 @@
++Loggar-ID
+--- 19602632
++++ 19602632 (sv)
+@@ -0,0 +1 @@
++Loggar-ID:
+--- 19602635
++++ 19602635 (sv)
+@@ -0,0 +1 @@
++Loggare
+--- 19602643
++++ 19602643 (sv)
+@@ -0,0 +1 @@
++Magenta
+--- 19602654
++++ 19602654 (sv)
+@@ -0,0 +1 @@
++Max temp
+--- 19602659
++++ 19602659 (sv)
+@@ -0,0 +1 @@
++Medel
+--- 19602675
++++ 19602675 (sv)
+@@ -0,0 +1 @@
++NMEA-kontrollsumma
+--- 19602689
++++ 19602689 (sv)
+@@ -0,0 +1 @@
++Ingen alla
+--- 19602706
++++ 19602706 (sv)
+@@ -0,0 +1 @@
++Normal
+--- 19602731
++++ 19602731 (sv)
+@@ -0,0 +1 @@
++Orange
+--- 19602737
++++ 19602737 (sv)
+@@ -0,0 +1 @@
++PC/normal
+--- 19602738
++++ 19602738 (sv)
+@@ -0,0 +1 @@
++PDA/normal
+--- 19602739
++++ 19602739 (sv)
+@@ -1 +1 @@
+-PG/Delta Tidsgrindar+Tidsgrindar
+--- 19602745
++++ 19602745 (sv)
+@@ -0,0 +1 @@
++Panoreringströskel
+--- 19602749
++++ 19602749 (sv)
+@@ -0,0 +1 @@
++Väljare
+--- 19602752
++++ 19602752 (sv)
+@@ -0,0 +1 @@
++Pitch
+--- 19602755
++++ 19602755 (sv)
+@@ -0,0 +1 @@
++Avsökning
+--- 19602756
++++ 19602756 (sv)
+@@ -0,0 +1 @@
++Port
+--- 19602762
++++ 19602762 (sv)
+@@ -0,0 +1 @@
++Förbjudna områden
+--- 19602763
++++ 19602763 (sv)
+@@ -0,0 +1 @@
++Förbjudet
+--- 19602767
++++ 19602767 (sv)
+@@ -0,0 +1 @@
++Radial
+--- 19602795
++++ 19602795 (sv)
+@@ -0,0 +1 @@
++SIM
+--- 19602797
++++ 19602797 (sv)
+@@ -0,0 +1 @@
++START
+--- 19602834
++++ 19602834 (sv)
+@@ -0,0 +1 @@
++Inställningar…
+--- 19602852
++++ 19602852 (sv)
+@@ -0,0 +1 @@
++Fart
+--- 19602860
++++ 19602860 (sv)
+@@ -0,0 +1 @@
++Standard
+--- 19602861
++++ 19602861 (sv)
+@@ -0,0 +1 @@
++Start
+--- 19602874
++++ 19602874 (sv)
+@@ -0,0 +1 @@
++Startradial
+--- 19602883
++++ 19602883 (sv)
+@@ -0,0 +1 @@
++Start
+--- 19602886
++++ 19602886 (sv)
+@@ -0,0 +1 @@
++Status
+--- 19602890
++++ 19602890 (sv)
+@@ -0,0 +1 @@
++Status: System
+--- 19602893
++++ 19602893 (sv)
+@@ -0,0 +1 @@
++Engelsk mil
+--- 19602896
++++ 19602896 (sv)
+@@ -0,0 +1 @@
++Stopp
+--- 19602899
++++ 19602899 (sv)
+@@ -0,0 +1 @@
++Systemstatus
+--- 19602905
++++ 19602905 (sv)
+@@ -0,0 +1 @@
++Flik
+--- 19602915
++++ 19602915 (sv)
+@@ -0,0 +1 @@
++Brytpunkt
+--- 19602937
++++ 19602937 (sv)
+@@ -0,0 +1 @@
++Text:
+--- 19602947
++++ 19602947 (sv)
+@@ -0,0 +1 @@
++Tidtagning
+--- 19602954
++++ 19602954 (sv)
+@@ -0,0 +1 @@
++Överst på skärmen
+--- 19602955
++++ 19602955 (sv)
+@@ -0,0 +1 @@
++Överst
+--- 19602956
++++ 19602956 (sv)
+@@ -0,0 +1 @@
++Övre vänster
+--- 19602961
++++ 19602961 (sv)
+@@ -0,0 +1 @@
++Totalt:
+--- 19602969
++++ 19602969 (sv)
+@@ -0,0 +1 @@
++TrueType
+--- 19603010
++++ 19603010 (sv)
+@@ -0,0 +1 @@
++Vario
+--- 19603048
++++ 19603048 (sv)
+@@ -0,0 +1 @@
++Winpilot
+--- 19603055
++++ 19603055 (sv)
+@@ -0,0 +1 @@
++Zombie
+--- 19603113
++++ 19603113 (sv)
+@@ -0,0 +1 @@
++(auto)
+--- 19603117
++++ 19603117 (sv)
+@@ -0,0 +1 @@
++Auto
+--- 19603126
++++ 19603126 (sv)
+@@ -0,0 +1 @@
++Glid
+--- 19603128
++++ 19603128 (sv)
+@@ -0,0 +1 @@
++Anpassad
+--- 19603156
++++ 19603156 (sv)
+@@ -0,0 +1 @@
++Tävlingsklass
+--- 19603157
++++ 19603157 (sv)
+@@ -0,0 +1 @@
++Tävlingsklass:
+--- 19603158
++++ 19603158 (sv)
+@@ -0,0 +1 @@
++Tävlings-ID
+--- 19603159
++++ 19603159 (sv)
+@@ -0,0 +1 @@
++Tävlings-ID:
+--- 19603160
++++ 19603160 (sv)
+@@ -0,0 +1 @@
++Fyllning
+--- 19603161
++++ 19603161 (sv)
+@@ -0,0 +1 @@
++Endast konturer
+--- 19603162
++++ 19603162 (sv)
+@@ -0,0 +1 @@
++Mönster
+--- 19603163
++++ 19603163 (sv)
+@@ -0,0 +1 @@
++Halvtransparent
+--- 19603164
++++ 19603164 (sv)
+@@ -0,0 +1 @@
++Opacitet
+--- 19603165
++++ 19603165 (sv)
+@@ -0,0 +1 @@
++Mönster, endast kanter
+--- 19603166
++++ 19603166 (sv)
+@@ -0,0 +1 @@
++Halvtransparent, endast kanter
+--- 19603167
++++ 19603167 (sv)
+@@ -0,0 +1 @@
++FLARM-SIGNAL FÖRLORAD
+--- 19603168
++++ 19603168 (sv)
+@@ -0,0 +1 @@
++Hittad
+--- 19603169
++++ 19603169 (sv)
+@@ -0,0 +1 @@
++TP
+--- 19603170
++++ 19603170 (sv)
+@@ -0,0 +1 @@
++Nedre fältets opacitet
+--- 19603171
++++ 19603171 (sv)
+@@ -0,0 +1 @@
++Kan inte stoppa mottagartråden!
+--- 19603172
++++ 19603172 (sv)
+@@ -0,0 +1 @@
++Kan inte skriva data till porten!
+--- 19603173
++++ 19603173 (sv)
+@@ -0,0 +1 @@
++Genomskinlig
+--- 19603174
++++ 19603174 (sv)
+@@ -0,0 +1 @@
++Teckenutjämning
+--- 19603175
++++ 19603175 (sv)
+@@ -0,0 +1 @@
++ClearType
+--- 19603176
++++ 19603176 (sv)
+@@ -0,0 +1 @@
++Kantutjämning
+--- 19603177
++++ 19603177 (sv)
+@@ -0,0 +1 @@
++Tävling
+--- 19603178
++++ 19603178 (sv)
+@@ -0,0 +1 @@
++PÅ
+--- 19603179
++++ 19603179 (sv)
+@@ -0,0 +1 @@
++AV
+--- 19603180
++++ 19603180 (sv)
+@@ -0,0 +1 @@
++BEKRÄFTA UPPLÅSNING AV SKÄRMEN?
+--- 19603181
++++ 19603181 (sv)
+@@ -0,0 +1 @@
++BEKRÄFTA LÅSNING AV SKÄRMEN?
+--- 19603182
++++ 19603182 (sv)
+@@ -0,0 +1 @@
++SKÄRMEN ÄR LÅST TILL START
+--- 19603183
++++ 19603183 (sv)
+@@ -0,0 +1 @@
++DUBBELKLICKA PÅ SKÄRMEN FÖR ATT TVINGA UPPLÅSNING
+--- 19603184
++++ 19603184 (sv)
+@@ -0,0 +1 @@
++SKÄRMEN ÄR UPPLÅST
+--- 19603185
++++ 19603185 (sv)
+@@ -0,0 +1,2 @@
++LÅS UPP
++SKÄRM
+--- 19603186
++++ 19603186 (sv)
+@@ -0,0 +1,2 @@
++LÅS
++SKÄRM
+--- 19603187
++++ 19603187 (sv)
+@@ -0,0 +1 @@
++Luftrumsändringar
+--- 19603188
++++ 19603188 (sv)
+@@ -0,0 +1 @@
++endast denna gång
+--- 19603189
++++ 19603189 (sv)
+@@ -0,0 +1 @@
++bestående
+--- 19603190
++++ 19603190 (sv)
+@@ -0,0 +1 @@
++GPS: INGEN GILTIG POSITION
+--- 19603191
++++ 19603191 (sv)
+@@ -0,0 +1 @@
++GPS: Ingen COM-port
+--- 19603192
++++ 19603192 (sv)
+@@ -0,0 +1 @@
++GPS: Inga data tas emot
+--- 19603193
++++ 19603193 (sv)
+@@ -0,0 +1 @@
++GPS saknas
+--- 19603194
++++ 19603194 (sv)
+@@ -0,0 +1 @@
++GPS är inte ansluten
+--- 19603195
++++ 19603195 (sv)
+@@ -0,0 +1 @@
++Fel i GPS-data
+--- 19603196
++++ 19603196 (sv)
+@@ -0,0 +1 @@
++Automatisk kontrast 
+--- 19603197
++++ 19603197 (sv)
+@@ -0,0 +1 @@
++(reserverad)
+--- 19603198
++++ 19603198 (sv)
+@@ -0,0 +1 @@
++Trafik på kartan
+--- 19603199
++++ 19603199 (sv)
+@@ -0,0 +1 @@
++Höjd QNH
+--- 19603200
++++ 19603200 (sv)
+@@ -0,0 +1 @@
++Höjd
+--- 19603201
++++ 19603201 (sv)
+@@ -0,0 +1 @@
++Höjd AGL
+--- 19603202
++++ 19603202 (sv)
+@@ -0,0 +1 @@
++HAGL
+--- 19603203
++++ 19603203 (sv)
+@@ -0,0 +1 @@
++Termik senaste 30 sek
+--- 19603204
++++ 19603204 (sv)
+@@ -0,0 +1 @@
++Tk.30s
+--- 19603205
++++ 19603205 (sv)
+@@ -0,0 +1 @@
++Bäring
+--- 19603206
++++ 19603206 (sv)
+@@ -0,0 +1 @@
++Brg
+--- 19603207
++++ 19603207 (sv)
+@@ -0,0 +1 @@
++Glidtal senaste 20 sek
+--- 19603208
++++ 19603208 (sv)
+@@ -0,0 +1 @@
++G.20s
+--- 19603209
++++ 19603209 (sv)
+@@ -0,0 +1 @@
++Glidtal i glidläge, senaste termik
+--- 19603210
++++ 19603210 (sv)
+@@ -0,0 +1 @@
++G.Glid
+--- 19603211
++++ 19603211 (sv)
+@@ -0,0 +1 @@
++Markhastighet
+--- 19603212
++++ 19603212 (sv)
+@@ -0,0 +1 @@
++GS
+--- 19603213
++++ 19603213 (sv)
+@@ -0,0 +1 @@
++Senaste termikens medelvärde
+--- 19603214
++++ 19603214 (sv)
+@@ -0,0 +1 @@
++Tk.Med
+--- 19603215
++++ 19603215 (sv)
+@@ -0,0 +1 @@
++Senaste termikens höjdvinst
+--- 19603216
++++ 19603216 (sv)
+@@ -0,0 +1 @@
++Tk.Vinst
+--- 19603217
++++ 19603217 (sv)
+@@ -0,0 +1 @@
++Senaste termikens tid
+--- 19603218
++++ 19603218 (sv)
+@@ -0,0 +1 @@
++Tk.Tid
+--- 19603219
++++ 19603219 (sv)
+@@ -0,0 +1 @@
++MacCready-inställning
+--- 19603220
++++ 19603220 (sv)
+@@ -0,0 +1 @@
++MCready
+--- 19603221
++++ 19603221 (sv)
+@@ -0,0 +1 @@
++Avstånd till nästa
+--- 19603222
++++ 19603222 (sv)
+@@ -0,0 +1 @@
++Avst
+--- 19603223
++++ 19603223 (sv)
+@@ -0,0 +1 @@
++Ankomsthöjd nästa
+--- 19603224
++++ 19603224 (sv)
+@@ -0,0 +1 @@
++NästaAnk
+--- 19603225
++++ 19603225 (sv)
+@@ -0,0 +1 @@
++Krävd höjd nästa
+--- 19603226
++++ 19603226 (sv)
+@@ -0,0 +1 @@
++NstHöjdK
+--- 19603227
++++ 19603227 (sv)
+@@ -0,0 +1 @@
++_Reserverad 2
+--- 19603228
++++ 19603228 (sv)
+@@ -0,0 +1 @@
++Nästa
+--- 19603229
++++ 19603229 (sv)
+@@ -0,0 +1 @@
++Ankomsthöjd bana
+--- 19603230
++++ 19603230 (sv)
+@@ -0,0 +1 @@
++BanAnk
+--- 19603231
++++ 19603231 (sv)
+@@ -0,0 +1 @@
++Krävd höjd bana
+--- 19603232
++++ 19603232 (sv)
+@@ -0,0 +1 @@
++BanHöjdK
+--- 19603233
++++ 19603233 (sv)
+@@ -0,0 +1 @@
++Genomsnittlig banhastighet
+--- 19603234
++++ 19603234 (sv)
+@@ -0,0 +1 @@
++BanFMed
+--- 19603235
++++ 19603235 (sv)
+@@ -0,0 +1 @@
++Banlängd
+--- 19603236
++++ 19603236 (sv)
+@@ -0,0 +1 @@
++BanAvst
+--- 19603237
++++ 19603237 (sv)
+@@ -0,0 +1 @@
++_Reserverad 1
+--- 19603239
++++ 19603239 (sv)
+@@ -0,0 +1 @@
++Terränghöjd
+--- 19603240
++++ 19603240 (sv)
+@@ -0,0 +1 @@
++Mark
+--- 19603241
++++ 19603241 (sv)
+@@ -0,0 +1 @@
++Genomsnittlig termik
+--- 19603242
++++ 19603242 (sv)
+@@ -0,0 +1 @@
++Tk.Med
+--- 19603243
++++ 19603243 (sv)
+@@ -0,0 +1 @@
++Termikens höjdvinst
+--- 19603244
++++ 19603244 (sv)
+@@ -0,0 +1 @@
++Tk.Vinst
+--- 19603245
++++ 19603245 (sv)
+@@ -0,0 +1 @@
++Färdriktning
+--- 19603246
++++ 19603246 (sv)
+@@ -0,0 +1 @@
++Kurs
+--- 19603247
++++ 19603247 (sv)
+@@ -0,0 +1 @@
++Vario
+--- 19603248
++++ 19603248 (sv)
+@@ -0,0 +1 @@
++Vario
+--- 19603249
++++ 19603249 (sv)
+@@ -0,0 +1 @@
++Vindhastighet
+--- 19603250
++++ 19603250 (sv)
+@@ -0,0 +1 @@
++VindH
+--- 19603251
++++ 19603251 (sv)
+@@ -0,0 +1 @@
++Vindbäring
+--- 19603252
++++ 19603252 (sv)
+@@ -0,0 +1 @@
++VindB
+--- 19603253
++++ 19603253 (sv)
+@@ -0,0 +1 @@
++AA-tid
+--- 19603254
++++ 19603254 (sv)
+@@ -0,0 +1 @@
++AATid
+--- 19603255
++++ 19603255 (sv)
+@@ -0,0 +1 @@
++AA maxavstånd
+--- 19603256
++++ 19603256 (sv)
+@@ -0,0 +1 @@
++AADmax
+--- 19603257
++++ 19603257 (sv)
+@@ -0,0 +1 @@
++AA minavstånd
+--- 19603258
++++ 19603258 (sv)
+@@ -0,0 +1 @@
++AADmin
+--- 19603259
++++ 19603259 (sv)
+@@ -0,0 +1 @@
++AA maxhastighet
+--- 19603260
++++ 19603260 (sv)
+@@ -0,0 +1 @@
++AAFmax
+--- 19603261
++++ 19603261 (sv)
+@@ -0,0 +1 @@
++AA minhastighet
+--- 19603262
++++ 19603262 (sv)
+@@ -0,0 +1 @@
++AAFmin
+--- 19603263
++++ 19603263 (sv)
+@@ -0,0 +1 @@
++Indikerad flygfart IAS
+--- 19603264
++++ 19603264 (sv)
+@@ -0,0 +1 @@
++IAS
+--- 19603265
++++ 19603265 (sv)
+@@ -0,0 +1 @@
++Barometrisk höjd
+--- 19603266
++++ 19603266 (sv)
+@@ -0,0 +1 @@
++HBAR
+--- 19603267
++++ 19603267 (sv)
+@@ -0,0 +1 @@
++MacCready-fart
+--- 19603268
++++ 19603268 (sv)
+@@ -0,0 +1 @@
++FartMC
+--- 19603269
++++ 19603269 (sv)
+@@ -0,0 +1 @@
++Andel stigning
+--- 19603270
++++ 19603270 (sv)
+@@ -0,0 +1 @@
++%Stig
+--- 19603271
++++ 19603271 (sv)
+@@ -0,0 +1 @@
++Flygtid
+--- 19603272
++++ 19603272 (sv)
+@@ -0,0 +1 @@
++Flygtid
+--- 19603273
++++ 19603273 (sv)
+@@ -0,0 +1 @@
++G-belastning
+--- 19603274
++++ 19603274 (sv)
+@@ -0,0 +1 @@
++G
+--- 19603277
++++ 19603277 (sv)
+@@ -0,0 +1 @@
++Lokal tid
+--- 19603278
++++ 19603278 (sv)
+@@ -0,0 +1 @@
++Tid
+--- 19603279
++++ 19603279 (sv)
+@@ -0,0 +1 @@
++UTC-tid
+--- 19603280
++++ 19603280 (sv)
+@@ -0,0 +1 @@
++UTC
+--- 19603281
++++ 19603281 (sv)
+@@ -0,0 +1 @@
++Återstående bantid
+--- 19603282
++++ 19603282 (sv)
+@@ -0,0 +1 @@
++BanETE
+--- 19603283
++++ 19603283 (sv)
+@@ -0,0 +1 @@
++Tid kvar till nästa
+--- 19603284
++++ 19603284 (sv)
+@@ -0,0 +1 @@
++NästaETE
+--- 19603285
++++ 19603285 (sv)
+@@ -0,0 +1 @@
++Rekommenderad fart
+--- 19603286
++++ 19603286 (sv)
+@@ -0,0 +1 @@
++STF
+--- 19603287
++++ 19603287 (sv)
+@@ -0,0 +1 @@
++Nettovario
+--- 19603288
++++ 19603288 (sv)
+@@ -0,0 +1 @@
++Netto
+--- 19603289
++++ 19603289 (sv)
+@@ -0,0 +1 @@
++Ankomsttid bana
+--- 19603290
++++ 19603290 (sv)
+@@ -0,0 +1 @@
++BanETA
+--- 19603291
++++ 19603291 (sv)
+@@ -0,0 +1 @@
++Ankomsttid nästa
+--- 19603292
++++ 19603292 (sv)
+@@ -0,0 +1 @@
++NästaETA
+--- 19603293
++++ 19603293 (sv)
+@@ -0,0 +1 @@
++Bäringsskillnad
+--- 19603294
++++ 19603294 (sv)
+@@ -0,0 +1 @@
++Till
+--- 19603295
++++ 19603295 (sv)
+@@ -0,0 +1 @@
++Uteluftens temperatur
+--- 19603296
++++ 19603296 (sv)
+@@ -0,0 +1 @@
++OAT
+--- 19603297
++++ 19603297 (sv)
+@@ -0,0 +1 @@
++Relativ luftfuktighet
+--- 19603298
++++ 19603298 (sv)
+@@ -0,0 +1 @@
++RelFukt
+--- 19603299
++++ 19603299 (sv)
+@@ -0,0 +1 @@
++Prognostiserad temperatur
+--- 19603300
++++ 19603300 (sv)
+@@ -0,0 +1 @@
++MaxTemp
+--- 19603301
++++ 19603301 (sv)
+@@ -0,0 +1 @@
++AA målavstånd
+--- 19603302
++++ 19603302 (sv)
+@@ -0,0 +1 @@
++AAMAvst
+--- 19603303
++++ 19603303 (sv)
+@@ -0,0 +1 @@
++AA målhastighet
+--- 19603304
++++ 19603304 (sv)
+@@ -0,0 +1 @@
++AAMFart
+--- 19603305
++++ 19603305 (sv)
+@@ -0,0 +1 @@
++L/D vario
+--- 19603306
++++ 19603306 (sv)
+@@ -0,0 +1 @@
++L/D var
+--- 19603307
++++ 19603307 (sv)
+@@ -0,0 +1 @@
++Sann flygfart TAS
+--- 19603308
++++ 19603308 (sv)
+@@ -0,0 +1 @@
++TAS
+--- 19603309
++++ 19603309 (sv)
+@@ -0,0 +1 @@
++Lagkod
+--- 19603310
++++ 19603310 (sv)
+@@ -0,0 +1 @@
++LagKod
+--- 19603311
++++ 19603311 (sv)
+@@ -0,0 +1 @@
++Lagbäring
+--- 19603312
++++ 19603312 (sv)
+@@ -0,0 +1 @@
++LagBär
+--- 19603313
++++ 19603313 (sv)
+@@ -0,0 +1 @@
++Skillnad i lagbäring
+--- 19603314
++++ 19603314 (sv)
+@@ -0,0 +1 @@
++LagBärS
+--- 19603315
++++ 19603315 (sv)
+@@ -0,0 +1 @@
++Lagavstånd
+--- 19603316
++++ 19603316 (sv)
+@@ -0,0 +1 @@
++LagAvst
+--- 19603317
++++ 19603317 (sv)
+@@ -0,0 +1 @@
++Momentan banhastighet
+--- 19603318
++++ 19603318 (sv)
+@@ -0,0 +1 @@
++BanFI
+--- 19603319
++++ 19603319 (sv)
+@@ -0,0 +1 @@
++Avstånd hem
+--- 19603320
++++ 19603320 (sv)
+@@ -0,0 +1 @@
++HemAvst
+--- 19603321
++++ 19603321 (sv)
+@@ -0,0 +1 @@
++Banhastighet
+--- 19603322
++++ 19603322 (sv)
+@@ -0,0 +1 @@
++BanF
+--- 19603323
++++ 19603323 (sv)
+@@ -0,0 +1 @@
++AA tidsskillnad
+--- 19603324
++++ 19603324 (sv)
+@@ -0,0 +1 @@
++AATidS
+--- 19603325
++++ 19603325 (sv)
+@@ -0,0 +1 @@
++All termik
+--- 19603326
++++ 19603326 (sv)
+@@ -0,0 +1 @@
++Tk.All
+--- 19603329
++++ 19603329 (sv)
+@@ -0,0 +1 @@
++Batterinivå i procent
+--- 19603330
++++ 19603330 (sv)
+@@ -0,0 +1 @@
++Batteri
+--- 19603331
++++ 19603331 (sv)
+@@ -0,0 +1 @@
++Krävt glidtal bana
+--- 19603332
++++ 19603332 (sv)
+@@ -0,0 +1 @@
++BanKGL
+--- 19603333
++++ 19603333 (sv)
+@@ -0,0 +1 @@
++Krävt glidtal alternativ 1
+--- 19603334
++++ 19603334 (sv)
+@@ -0,0 +1 @@
++Alt1.GL
+--- 19603335
++++ 19603335 (sv)
+@@ -0,0 +1 @@
++Krävt glidtal alternativ 2
+--- 19603336
++++ 19603336 (sv)
+@@ -0,0 +1 @@
++Alt2.GL
+--- 19603337
++++ 19603337 (sv)
+@@ -0,0 +1 @@
++Krävt glidtal bästa alternativ
+--- 19603338
++++ 19603338 (sv)
+@@ -0,0 +1 @@
++BstAlt.GL
+--- 19603339
++++ 19603339 (sv)
+@@ -0,0 +1 @@
++Höjd QFE
+--- 19603340
++++ 19603340 (sv)
+@@ -0,0 +1 @@
++QFE
+--- 19603341
++++ 19603341 (sv)
+@@ -0,0 +1 @@
++Genomsnittligt glidtal
+--- 19603342
++++ 19603342 (sv)
+@@ -0,0 +1 @@
++G.Med
+--- 19603343
++++ 19603343 (sv)
+@@ -0,0 +1 @@
++Krävt glidtal nästa
+--- 19603344
++++ 19603344 (sv)
+@@ -0,0 +1 @@
++Krävt GL
+--- 19603345
++++ 19603345 (sv)
+@@ -0,0 +1 @@
++Flygnivå
+--- 19603346
++++ 19603346 (sv)
+@@ -0,0 +1 @@
++FL
+--- 19603347
++++ 19603347 (sv)
+@@ -0,0 +1 @@
++Avverkad bansträcka
+--- 19603348
++++ 19603348 (sv)
+@@ -0,0 +1 @@
++BanAvv
+--- 19603349
++++ 19603349 (sv)
+@@ -0,0 +1 @@
++Ankomst alternativ 1
+--- 19603350
++++ 19603350 (sv)
+@@ -0,0 +1 @@
++Alt1Ank
+--- 19603351
++++ 19603351 (sv)
+@@ -0,0 +1 @@
++Ankomst alternativ 2
+--- 19603352
++++ 19603352 (sv)
+@@ -0,0 +1 @@
++Alt2Ank
+--- 19603353
++++ 19603353 (sv)
+@@ -0,0 +1 @@
++Ankomst bästa alternativ
+--- 19603354
++++ 19603354 (sv)
+@@ -0,0 +1 @@
++BstAltAnk
+--- 19603355
++++ 19603355 (sv)
+@@ -0,0 +1 @@
++Hemradial
+--- 19603356
++++ 19603356 (sv)
+@@ -0,0 +1 @@
++HemRad
+--- 19603357
++++ 19603357 (sv)
+@@ -0,0 +1 @@
++Horisontellt avstånd till luftrum
+--- 19603358
++++ 19603358 (sv)
+@@ -0,0 +1 @@
++LuftrH
+--- 19603359
++++ 19603359 (sv)
+@@ -0,0 +1 @@
++Externt batteri
+--- 19603360
++++ 19603360 (sv)
+@@ -0,0 +1 @@
++xBnk#
+--- 19603361
++++ 19603361 (sv)
+@@ -0,0 +1 @@
++Externt batteri 1 spänning
+--- 19603362
++++ 19603362 (sv)
+@@ -0,0 +1 @@
++xBat1
+--- 19603363
++++ 19603363 (sv)
+@@ -0,0 +1 @@
++Externt batteri 2 spänning
+--- 19603364
++++ 19603364 (sv)
+@@ -0,0 +1 @@
++xBat2
+--- 19603365
++++ 19603365 (sv)
+@@ -0,0 +1 @@
++Vägmätare
+--- 19603366
++++ 19603366 (sv)
+@@ -0,0 +1 @@
++Väg
+--- 19603367
++++ 19603367 (sv)
+@@ -0,0 +1 @@
++Alternativ QNH
+--- 19603368
++++ 19603368 (sv)
+@@ -0,0 +1 @@
++aAlt
+--- 19603369
++++ 19603369 (sv)
+@@ -0,0 +1 @@
++Alternativ AGL
+--- 19603370
++++ 19603370 (sv)
+@@ -0,0 +1 @@
++aHAGL
+--- 19603371
++++ 19603371 (sv)
+@@ -0,0 +1 @@
++GPS-höjd
+--- 19603372
++++ 19603372 (sv)
+@@ -0,0 +1 @@
++HGPS
+--- 19603373
++++ 19603373 (sv)
+@@ -0,0 +1 @@
++MacCready-ekvivalent
+--- 19603374
++++ 19603374 (sv)
+@@ -0,0 +1 @@
++ekvMC
+--- 19603375
++++ 19603375 (sv)
+@@ -0,0 +1 @@
++_Experimentell1
+--- 19603376
++++ 19603376 (sv)
+@@ -0,0 +1 @@
++Exp1
+--- 19603377
++++ 19603377 (sv)
+@@ -0,0 +1 @@
++_Experimentell2
+--- 19603378
++++ 19603378 (sv)
+@@ -0,0 +1 @@
++Exp2
+--- 19603379
++++ 19603379 (sv)
+@@ -0,0 +1 @@
++Batterispänning
+--- 19603380
++++ 19603380 (sv)
+@@ -0,0 +1 @@
++Batt
+--- 19603381
++++ 19603381 (sv)
+@@ -0,0 +1 @@
++ManMC
+--- 19603382
++++ 19603382 (sv)
+@@ -0,0 +1 @@
++AutMC
+--- 19603383
++++ 19603383 (sv)
+@@ -0,0 +1 @@
++Vind
+--- 19603384
++++ 19603384 (sv)
+@@ -0,0 +1 @@
++bIAS
+--- 19603385
++++ 19603385 (sv)
+@@ -0,0 +1 @@
++Krävt GL
+--- 19603386
++++ 19603386 (sv)
+@@ -0,0 +1 @@
++Ank
+--- 19603387
++++ 19603387 (sv)
+@@ -0,0 +1 @@
++Var30
+--- 19603388
++++ 19603388 (sv)
+@@ -0,0 +1 @@
++AnkMc0
+--- 19603389
++++ 19603389 (sv)
+@@ -0,0 +1 @@
++BanAnk0
+--- 19603390
++++ 19603390 (sv)
+@@ -0,0 +1 @@
++StartAvst
+--- 19603391
++++ 19603391 (sv)
+@@ -0,0 +1 @@
++RelHöjd
+--- 19603392
++++ 19603392 (sv)
+@@ -0,0 +1 @@
++Var
+--- 19603393
++++ 19603393 (sv)
+@@ -0,0 +1 @@
++BLOCK
+--- 19603394
++++ 19603394 (sv)
+@@ -0,0 +1 @@
++DOLPHIN
+--- 19603395
++++ 19603395 (sv)
+@@ -0,0 +1 @@
++Bankning
+--- 19603397
++++ 19603397 (sv)
+@@ -0,0 +1 @@
++Sat
+--- 19603398
++++ 19603398 (sv)
+@@ -0,0 +1 @@
++Start
+--- 19603399
++++ 19603399 (sv)
+@@ -0,0 +1 @@
++Man
+--- 19603400
++++ 19603400 (sv)
+@@ -0,0 +1 @@
++Auto
+--- 19603401
++++ 19603401 (sv)
+@@ -0,0 +1 @@
++Brytp
+--- 19603402
++++ 19603402 (sv)
+@@ -0,0 +1 @@
++TOPO
+--- 19603403
++++ 19603403 (sv)
+@@ -0,0 +1 @@
++Rörlig
+--- 19603404
++++ 19603404 (sv)
+@@ -0,0 +1 @@
++Initierar…
+--- 19603405
++++ 19603405 (sv)
+@@ -0,0 +1 @@
++FEL: OKÄND UPPLÖSNING!
+--- 19603406
++++ 19603406 (sv)
+@@ -0,0 +1 @@
++FEL: KATALOG SAKNAS:
+--- 19603407
++++ 19603407 (sv)
+@@ -0,0 +1 @@
++KONTROLLERA INSTALLATIONEN!
+--- 19603408
++++ 19603408 (sv)
+@@ -0,0 +1 @@
++SKÄRMLÄGESLÄGE
+--- 19603409
++++ 19603409 (sv)
+@@ -0,0 +1 @@
++SIMULERING
+--- 19603410
++++ 19603410 (sv)
+@@ -0,0 +1 @@
++AUTOMATISK BAKGRUNDSBELYSNING
+--- 19603411
++++ 19603411 (sv)
+@@ -0,0 +1 @@
++INGEN STYRNING AV BAKGRUNDSBELYSNING
+--- 19603412
++++ 19603412 (sv)
+@@ -0,0 +1 @@
++AUTOMATISK LJUDNIVÅSTYRNING
+--- 19603413
++++ 19603413 (sv)
+@@ -0,0 +1 @@
++INGEN LJUDNIVÅSTYRNING
+--- 19603414
++++ 19603414 (sv)
+@@ -0,0 +1 @@
++Hämtar väderprognos
+--- 19603415
++++ 19603415 (sv)
+@@ -0,0 +1 @@
++Startar enheter
+--- 19603416
++++ 19603416 (sv)
+@@ -0,0 +1 @@
++Initierar skärmen
+--- 19603417
++++ 19603417 (sv)
+@@ -0,0 +1 @@
++Avslutar, vänta…
+--- 19603418
++++ 19603418 (sv)
+@@ -0,0 +1 @@
++Avslutar och sparar loggar…
+--- 19603419
++++ 19603419 (sv)
+@@ -0,0 +1 @@
++Avslutar och sparar profilen…
+--- 19603420
++++ 19603420 (sv)
+@@ -0,0 +1 @@
++Avslutar och sparar banan…
+--- 19603421
++++ 19603421 (sv)
+@@ -0,0 +1 @@
++Topografin har återställts till standardvärdena
+--- 19603422
++++ 19603422 (sv)
+@@ -0,0 +1 @@
++Flygplats
+--- 19603423
++++ 19603423 (sv)
+@@ -0,0 +1 @@
++Landningsbar
+--- 19603424
++++ 19603424 (sv)
+@@ -0,0 +1 @@
++Brytpunkt
+--- 19603425
++++ 19603425 (sv)
+@@ -0,0 +1 @@
++Fil 1
+--- 19603426
++++ 19603426 (sv)
+@@ -0,0 +1 @@
++Fil 2
+--- 19603427
++++ 19603427 (sv)
+@@ -0,0 +1 @@
++HDG
+--- 19603428
++++ 19603428 (sv)
+@@ -0,0 +1 @@
++Lagref.:
+--- 19603429
++++ 19603429 (sv)
+@@ -0,0 +1 @@
++Lagkod: ANGE REFERENS!
+--- 19603430
++++ 19603430 (sv)
+@@ -0,0 +1 @@
++Lat
+--- 19603431
++++ 19603431 (sv)
+@@ -0,0 +1 @@
++Latitud
+--- 19603432
++++ 19603432 (sv)
+@@ -0,0 +1 @@
++Lon
+--- 19603433
++++ 19603433 (sv)
+@@ -0,0 +1 @@
++Longitud
+--- 19603436
++++ 19603436 (sv)
+@@ -0,0 +1 @@
++L
+--- 19603438
++++ 19603438 (sv)
+@@ -0,0 +1 @@
++Flyger in
+--- 19603439
++++ 19603439 (sv)
+@@ -0,0 +1 @@
++Lämnar
+--- 19603440
++++ 19603440 (sv)
+@@ -0,0 +1 @@
++Flyger inom flygzonen
+--- 19603441
++++ 19603441 (sv)
+@@ -0,0 +1 @@
++Beräknas lämna flygzonen
+--- 19603442
++++ 19603442 (sv)
+@@ -0,0 +1 @@
++Nära att lämna flygzonen
+--- 19603443
++++ 19603443 (sv)
+@@ -0,0 +1 @@
++Lämnar flygzonen
+--- 19603444
++++ 19603444 (sv)
+@@ -0,0 +1 @@
++Beräknas gå in i flygzonen
+--- 19603445
++++ 19603445 (sv)
+@@ -0,0 +1 @@
++Går in i flygzonen
+--- 19603446
++++ 19603446 (sv)
+@@ -0,0 +1 @@
++Flyger utanför flygzonen
+--- 19603447
++++ 19603447 (sv)
+@@ -0,0 +1 @@
++Flyger utanför förbudszonen
+--- 19603448
++++ 19603448 (sv)
+@@ -0,0 +1 @@
++Beräknas gå in i förbudszonen
+--- 19603449
++++ 19603449 (sv)
+@@ -0,0 +1 @@
++Nära att gå in i förbudszonen
+--- 19603450
++++ 19603450 (sv)
+@@ -0,0 +1 @@
++Går in i förbudszonen
+--- 19603451
++++ 19603451 (sv)
+@@ -0,0 +1 @@
++Flyger inom förbudszonen
+--- 19603452
++++ 19603452 (sv)
+@@ -0,0 +1 @@
++Lämnar förbudszonen
+--- 19603453
++++ 19603453 (sv)
+@@ -0,0 +1 @@
++GUL VARNING
+--- 19603454
++++ 19603454 (sv)
+@@ -0,0 +1 @@
++RÖD VARNING
+--- 19603455
++++ 19603455 (sv)
+@@ -0,0 +1 @@
++att lämna
+--- 19603456
++++ 19603456 (sv)
+@@ -0,0 +1 @@
++att gå in i
+--- 19603457
++++ 19603457 (sv)
+@@ -0,0 +1 @@
++För långt bort, beräknas inte
+--- 19603458
++++ 19603458 (sv)
+@@ -0,0 +1 @@
++under
+--- 19603459
++++ 19603459 (sv)
+@@ -0,0 +1 @@
++över
+--- 19603460
++++ 19603460 (sv)
+@@ -0,0 +1 @@
++Meddelande
+--- 19603461
++++ 19603461 (sv)
+@@ -0,0 +1 @@
++Varningsnivå
+--- 19603462
++++ 19603462 (sv)
+@@ -0,0 +1 @@
++HorisAvst
+--- 19603463
++++ 19603463 (sv)
+@@ -0,0 +1 @@
++VertAvst
+--- 19603464
++++ 19603464 (sv)
+@@ -0,0 +1 @@
++BekrNivå
+--- 19603465
++++ 19603465 (sv)
+@@ -0,0 +1 @@
++Gul bekräftad
+--- 19603466
++++ 19603466 (sv)
+@@ -0,0 +1 @@
++Röd bekräftad
+--- 19603467
++++ 19603467 (sv)
+@@ -0,0 +1 @@
++Inaktiverad
+--- 19603468
++++ 19603468 (sv)
+@@ -0,0 +1 @@
++FLYG-IN
+--- 19603469
++++ 19603469 (sv)
+@@ -0,0 +1 @@
++FLYG-UT
+--- 19603470
++++ 19603470 (sv)
+@@ -0,0 +1 @@
++Ange som flygzon?
+--- 19603471
++++ 19603471 (sv)
+@@ -0,0 +1 @@
++Ange som förbudszon?
+--- 19603472
++++ 19603472 (sv)
+@@ -0,0 +1 @@
++Varningar
+--- 19603473
++++ 19603473 (sv)
+@@ -0,0 +1 @@
++Parametrar för luftrumsvarning
+--- 19603474
++++ 19603474 (sv)
+@@ -0,0 +1 @@
++Parametrarna för luftrumsvarning har sparats.
+--- 19603475
++++ 19603475 (sv)
+@@ -0,0 +1 @@
++Upprepningstid för luftrumsmeddelande
+--- 19603476
++++ 19603476 (sv)
+@@ -0,0 +1 @@
++Vertikal marginal
+--- 19603477
++++ 19603477 (sv)
+@@ -0,0 +1 @@
++Meddelandets visningstid
+--- 19603478
++++ 19603478 (sv)
+@@ -0,0 +1 @@
++Aktivera detta luftrum?
+--- 19603479
++++ 19603479 (sv)
+@@ -0,0 +1 @@
++Kartetiketter
+--- 19603480
++++ 19603480 (sv)
+@@ -0,0 +1 @@
++AKTIVERA
+--- 19603481
++++ 19603481 (sv)
+@@ -0,0 +1 @@
++INAKTIVERA
+--- 19603482
++++ 19603482 (sv)
+@@ -0,0 +1 @@
++Inaktivera detta luftrum?
+--- 19603483
++++ 19603483 (sv)
+@@ -0,0 +1 @@
++Vertikalt avstånd till luftrum
+--- 19603484
++++ 19603484 (sv)
+@@ -0,0 +1 @@
++LuftrV
+--- 19603485
++++ 19603485 (sv)
+@@ -0,0 +1 @@
++Kurs
+--- 19603486
++++ 19603486 (sv)
+@@ -0,0 +1 @@
++Visar mot nästa brytpunkt
+--- 19603487
++++ 19603487 (sv)
+@@ -0,0 +1 @@
++Nästa BP
+--- 19603488
++++ 19603488 (sv)
+@@ -0,0 +1 @@
++Visar i kursriktningen
+--- 19603489
++++ 19603489 (sv)
+@@ -0,0 +1 @@
++Närm. lu.
+--- 19603490
++++ 19603490 (sv)
+@@ -0,0 +1 @@
++Närmaste luftrum
+--- 19603491
++++ 19603491 (sv)
+@@ -0,0 +1 @@
++SONAR
+--- 19603492
++++ 19603492 (sv)
+@@ -0,0 +1 @@
++Sonar AV
+--- 19603493
++++ 19603493 (sv)
+@@ -0,0 +1 @@
++Sidovy
+--- 19603494
++++ 19603494 (sv)
+@@ -0,0 +1 @@
++Optimerare
+--- 19603495
++++ 19603495 (sv)
+@@ -0,0 +1 @@
++FAI-start vid brytpunkt
+--- 19603496
++++ 19603496 (sv)
+@@ -0,0 +1 @@
++FAI-start på ben
+--- 19603497
++++ 19603497 (sv)
+@@ -0,0 +1 @@
++FAI-Mercedesstjärna
+--- 19603498
++++ 19603498 (sv)
+@@ -0,0 +1 @@
++Avst
+--- 19603499
++++ 19603499 (sv)
+@@ -0,0 +1 @@
++Riktn
+--- 19603500
++++ 19603500 (sv)
+@@ -0,0 +1 @@
++kGL
+--- 19603501
++++ 19603501 (sv)
+@@ -0,0 +1 @@
++AnkH
+--- 19603502
++++ 19603502 (sv)
+@@ -0,0 +1 @@
++Avstånd
+--- 19603503
++++ 19603503 (sv)
+@@ -0,0 +1 @@
++Riktning
+--- 19603504
++++ 19603504 (sv)
+@@ -0,0 +1 @@
++Krävt GL
+--- 19603505
++++ 19603505 (sv)
+@@ -0,0 +1 @@
++AnkomstH
+--- 19603506
++++ 19603506 (sv)
+@@ -0,0 +1 @@
++Ank
+--- 19603507
++++ 19603507 (sv)
+@@ -0,0 +1 @@
++GEM
+--- 19603508
++++ 19603508 (sv)
+@@ -0,0 +1 @@
++HIST
+--- 19603509
++++ 19603509 (sv)
+@@ -0,0 +1 @@
++LND
+--- 19603510
++++ 19603510 (sv)
+@@ -0,0 +1 @@
++LNDB
+--- 19603511
++++ 19603511 (sv)
+@@ -0,0 +1 @@
++FLYGPL
+--- 19603512
++++ 19603512 (sv)
+@@ -0,0 +1 @@
++FLYGPL
+--- 19603513
++++ 19603513 (sv)
+@@ -0,0 +1 @@
++BP
+--- 19603514
++++ 19603514 (sv)
+@@ -0,0 +1 @@
++START
+--- 19603515
++++ 19603515 (sv)
+@@ -0,0 +1 @@
++TERMIK
+--- 19603516
++++ 19603516 (sv)
+@@ -0,0 +1 @@
++LAGKAMRAT
+--- 19603517
++++ 19603517 (sv)
+@@ -0,0 +1 @@
++MÅL
+--- 19603518
++++ 19603518 (sv)
+@@ -0,0 +1 @@
++SENASTE BRA TERMIK
+--- 19603519
++++ 19603519 (sv)
+@@ -0,0 +1 @@
++LAGKAMRAT
+--- 19603520
++++ 19603520 (sv)
+@@ -0,0 +1 @@
++FLARM-MÅL
+--- 19603521
++++ 19603521 (sv)
+@@ -0,0 +1 @@
++T>
+--- 19603522
++++ 19603522 (sv)
+@@ -0,0 +1 @@
++B>
+--- 19603523
++++ 19603523 (sv)
+@@ -0,0 +1 @@
++1>
+--- 19603524
++++ 19603524 (sv)
+@@ -0,0 +1 @@
++2>
+--- 19603525
++++ 19603525 (sv)
+@@ -0,0 +1 @@
++H>
+--- 19603526
++++ 19603526 (sv)
+@@ -0,0 +1 @@
++L>
+--- 19603527
++++ 19603527 (sv)
+@@ -0,0 +1 @@
++M
+--- 19603528
++++ 19603528 (sv)
+@@ -0,0 +1 @@
++F>
+--- 19603529
++++ 19603529 (sv)
+@@ -0,0 +1 @@
++TRF
+--- 19603530
++++ 19603530 (sv)
+@@ -0,0 +1 @@
++Var
+--- 19603531
++++ 19603531 (sv)
+@@ -0,0 +1 @@
++Vario
+--- 19603532
++++ 19603532 (sv)
+@@ -0,0 +1 @@
++Höjd
+--- 19603533
++++ 19603533 (sv)
+@@ -0,0 +1 @@
++ TERRÄNG?
+--- 19603534
++++ 19603534 (sv)
+@@ -0,0 +1 @@
++ T?
+--- 19603535
++++ 19603535 (sv)
+@@ -0,0 +1 @@
++ AZM
+--- 19603536
++++ 19603536 (sv)
+@@ -0,0 +1 @@
++ PAN
+--- 19603537
++++ 19603537 (sv)
+@@ -0,0 +1 @@
++ iAUX
+--- 19603538
++++ 19603538 (sv)
+@@ -0,0 +1 @@
++ TRM0
+--- 19603539
++++ 19603539 (sv)
+@@ -0,0 +1 @@
++ NAV1
+--- 19603540
++++ 19603540 (sv)
+@@ -0,0 +1 @@
++ ALT2
+--- 19603541
++++ 19603541 (sv)
+@@ -0,0 +1 @@
++ STA3
+--- 19603542
++++ 19603542 (sv)
+@@ -0,0 +1 @@
++ TSK4
+--- 19603543
++++ 19603543 (sv)
+@@ -0,0 +1 @@
++ ATN5
+--- 19603544
++++ 19603544 (sv)
+@@ -0,0 +1 @@
++ SYS6
+--- 19603545
++++ 19603545 (sv)
+@@ -0,0 +1 @@
++ CRU7
+--- 19603546
++++ 19603546 (sv)
+@@ -0,0 +1 @@
++ FIN8
+--- 19603547
++++ 19603547 (sv)
+@@ -0,0 +1 @@
++ AUX9
+--- 19603548
++++ 19603548 (sv)
+@@ -0,0 +1 @@
++ REPRIS
+--- 19603549
++++ 19603549 (sv)
+@@ -0,0 +1 @@
++ VATTENBALLAST
+--- 19603550
++++ 19603550 (sv)
+@@ -0,0 +1 @@
++BATTERINIVÅ
+--- 19603551
++++ 19603551 (sv)
+@@ -0,0 +1 @@
++BATTERIÖVERVAKNING INAKTIVERAD
+--- 19603552
++++ 19603552 (sv)
+@@ -0,0 +1 @@
++BATTERINIVÅ KRITISK!
+--- 19603553
++++ 19603553 (sv)
+@@ -0,0 +1 @@
++BATTERINIVÅ MYCKET LÅG!
+--- 19603554
++++ 19603554 (sv)
+@@ -0,0 +1 @@
++BATTERINIVÅ LÅG!
+--- 19603555
++++ 19603555 (sv)
+@@ -0,0 +1 @@
++BATTERIVARNINGAR INAKTIVERADE
+--- 19603556
++++ 19603556 (sv)
+@@ -0,0 +1 @@
++Bananmälan
+--- 19603557
++++ 19603557 (sv)
+@@ -0,0 +1 @@
++Aktiverar anmälningsläge
+--- 19603558
++++ 19603558 (sv)
+@@ -0,0 +1 @@
++Avaktiverar anmälningsläge
+--- 19603559
++++ 19603559 (sv)
+@@ -0,0 +1 @@
++Skickar bananmälan
+--- 19603560
++++ 19603560 (sv)
+@@ -0,0 +1 @@
++Öppnar anslutning
+--- 19603561
++++ 19603561 (sv)
+@@ -0,0 +1 @@
++Testar anslutning
+--- 19603562
++++ 19603562 (sv)
+@@ -0,0 +1 @@
++Stänger anslutning
+--- 19603563
++++ 19603563 (sv)
+@@ -0,0 +1 @@
++Okänt fel
+--- 19603564
++++ 19603564 (sv)
+@@ -0,0 +1 @@
++Enheten är inte ansluten!
+--- 19603565
++++ 19603565 (sv)
+@@ -0,0 +1 @@
++För få brytpunkter!
+--- 19603566
++++ 19603566 (sv)
+@@ -0,0 +1 @@
++För många brytpunkter!
+--- 19603567
++++ 19603567 (sv)
+@@ -0,0 +1 @@
++Enheten svarar inte!
+--- 19603568
++++ 19603568 (sv)
+@@ -0,0 +1 @@
++Bananmälan godtogs inte!
+--- 19603569
++++ 19603569 (sv)
+@@ -0,0 +1 @@
++Fel vid bananmälan
+--- 19603570
++++ 19603570 (sv)
+@@ -0,0 +1 @@
++Banbeskrivning
+--- 19603571
++++ 19603571 (sv)
+@@ -0,0 +1 @@
++Start och mål
+--- 19603572
++++ 19603572 (sv)
+@@ -0,0 +1 @@
++Förbjudet under flygning!
+--- 19603573
++++ 19603573 (sv)
+@@ -0,0 +1 @@
++Variostapelns läge
+--- 19603574
++++ 19603574 (sv)
+@@ -0,0 +1 @@
++Vario i termik och glid
+--- 19603575
++++ 19603575 (sv)
+@@ -0,0 +1 @@
++Vario i termik, netto i glid
+--- 19603576
++++ 19603576 (sv)
+@@ -0,0 +1 @@
++Vario i termik, STF i glid
+--- 19603577
++++ 19603577 (sv)
+@@ -0,0 +1 @@
++Tävling
+--- 19603578
++++ 19603578 (sv)
+@@ -0,0 +1 @@
++Ändra
+--- 19603579
++++ 19603579 (sv)
+@@ -0,0 +1 @@
++FRIFLYGNING STARTAD
+--- 19603580
++++ 19603580 (sv)
+@@ -0,0 +1 @@
++OLC klassisk sträcka
+--- 19603581
++++ 19603581 (sv)
+@@ -0,0 +1 @@
++OLC str
+--- 19603582
++++ 19603582 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel, sträcka
+--- 19603583
++++ 19603583 (sv)
+@@ -0,0 +1 @@
++FAI str
+--- 19603584
++++ 19603584 (sv)
+@@ -0,0 +1 @@
++OLC ligasträcka
+--- 19603585
++++ 19603585 (sv)
+@@ -0,0 +1 @@
++LIGA str
+--- 19603586
++++ 19603586 (sv)
+@@ -0,0 +1 @@
++OLC FAI 3 brytpunkter, sträcka
+--- 19603587
++++ 19603587 (sv)
+@@ -0,0 +1 @@
++3BP str
+--- 19603588
++++ 19603588 (sv)
+@@ -0,0 +1 @@
++OLC klassisk*beräknad sträcka
+--- 19603589
++++ 19603589 (sv)
+@@ -0,0 +1 @@
++OLC*str
+--- 19603590
++++ 19603590 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel*beräknad sträcka
+--- 19603591
++++ 19603591 (sv)
+@@ -0,0 +1 @@
++FAI*str
+--- 19603592
++++ 19603592 (sv)
+@@ -0,0 +1 @@
++OLC liga*beräknad sträcka
+--- 19603593
++++ 19603593 (sv)
+@@ -0,0 +1 @@
++LIGA*str
+--- 19603594
++++ 19603594 (sv)
+@@ -0,0 +1 @@
++OLC FAI 3 brytpunkter*beräknad sträcka
+--- 19603595
++++ 19603595 (sv)
+@@ -0,0 +1 @@
++3BP*str
+--- 19603596
++++ 19603596 (sv)
+@@ -0,0 +1 @@
++OLC klassisk hastighet
+--- 19603597
++++ 19603597 (sv)
+@@ -0,0 +1 @@
++OLC fart
+--- 19603598
++++ 19603598 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel, hastighet
+--- 19603599
++++ 19603599 (sv)
+@@ -0,0 +1 @@
++FAI fart
+--- 19603600
++++ 19603600 (sv)
+@@ -0,0 +1 @@
++OLC ligahastighet
+--- 19603601
++++ 19603601 (sv)
+@@ -0,0 +1 @@
++LIGA fart
+--- 19603602
++++ 19603602 (sv)
+@@ -0,0 +1 @@
++OLC FAI 3 brytpunkter, hastighet
+--- 19603603
++++ 19603603 (sv)
+@@ -0,0 +1 @@
++3BP fart
+--- 19603604
++++ 19603604 (sv)
+@@ -0,0 +1 @@
++OLC klassisk*beräknad hastighet
+--- 19603605
++++ 19603605 (sv)
+@@ -0,0 +1 @@
++OLC*fart
+--- 19603606
++++ 19603606 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel*beräknad hastighet
+--- 19603607
++++ 19603607 (sv)
+@@ -0,0 +1 @@
++FAI*fart
+--- 19603608
++++ 19603608 (sv)
+@@ -0,0 +1 @@
++OLC liga*beräknad hastighet
+--- 19603609
++++ 19603609 (sv)
+@@ -0,0 +1 @@
++LIGA*fart
+--- 19603610
++++ 19603610 (sv)
+@@ -0,0 +1 @@
++OLC FAI 3 brytpunkter*beräknad hastighet
+--- 19603611
++++ 19603611 (sv)
+@@ -0,0 +1 @@
++3BP*fart
+--- 19603612
++++ 19603612 (sv)
+@@ -0,0 +1 @@
++OLC klassisk poäng
+--- 19603613
++++ 19603613 (sv)
+@@ -0,0 +1 @@
++OLC poä
+--- 19603614
++++ 19603614 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel, poäng
+--- 19603615
++++ 19603615 (sv)
+@@ -0,0 +1 @@
++FAI poä
+--- 19603616
++++ 19603616 (sv)
+@@ -0,0 +1 @@
++OLC ligapoäng
+--- 19603617
++++ 19603617 (sv)
+@@ -0,0 +1 @@
++LIGA poä
+--- 19603618
++++ 19603618 (sv)
+@@ -0,0 +1 @@
++OLC FAI 3 brytpunkter, poäng
+--- 19603619
++++ 19603619 (sv)
+@@ -0,0 +1 @@
++3BP poä
+--- 19603620
++++ 19603620 (sv)
+@@ -0,0 +1 @@
++OLC klassisk*beräknad poäng
+--- 19603621
++++ 19603621 (sv)
+@@ -0,0 +1 @@
++OLC*poä
+--- 19603622
++++ 19603622 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel*beräknad poäng
+--- 19603623
++++ 19603623 (sv)
+@@ -0,0 +1 @@
++FAI*poä
+--- 19603624
++++ 19603624 (sv)
+@@ -0,0 +1 @@
++OLC liga*beräknad poäng
+--- 19603625
++++ 19603625 (sv)
+@@ -0,0 +1 @@
++LIGA*poä
+--- 19603626
++++ 19603626 (sv)
+@@ -0,0 +1 @@
++OLC FAI 3 brytpunkter*beräknad poäng
+--- 19603627
++++ 19603627 (sv)
+@@ -0,0 +1 @@
++3BP*poä
+--- 19603628
++++ 19603628 (sv)
+@@ -0,0 +1 @@
++OLC Plus-poäng
+--- 19603629
++++ 19603629 (sv)
+@@ -0,0 +1 @@
++PLS poä
+--- 19603630
++++ 19603630 (sv)
+@@ -0,0 +1 @@
++OLC Plus*beräknad poäng
+--- 19603631
++++ 19603631 (sv)
+@@ -0,0 +1 @@
++PLS*poä
+--- 19603632
++++ 19603632 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel, avstånd till slutning
+--- 19603633
++++ 19603633 (sv)
+@@ -0,0 +1 @@
++S:
+--- 19603634
++++ 19603634 (sv)
+@@ -0,0 +1 @@
++OLC FAI-triangel, avstånd till slutning %
+--- 19603635
++++ 19603635 (sv)
+@@ -0,0 +1 @@
++%S:
+--- 19603636
++++ 19603636 (sv)
+@@ -0,0 +1 @@
++B:
+--- 19603637
++++ 19603637 (sv)
+@@ -0,0 +1 @@
++Alt1Bär
+--- 19603638
++++ 19603638 (sv)
+@@ -0,0 +1 @@
++Alt2Bär
+--- 19603639
++++ 19603639 (sv)
+@@ -0,0 +1 @@
++BstBär
+--- 19603640
++++ 19603640 (sv)
+@@ -0,0 +1 @@
++Alt1Av
+--- 19603641
++++ 19603641 (sv)
+@@ -0,0 +1 @@
++Alt2Av
+--- 19603642
++++ 19603642 (sv)
+@@ -0,0 +1 @@
++BstAv
+--- 19603643
++++ 19603643 (sv)
+@@ -0,0 +1 @@
++Sajtningsvinkel
+--- 19603644
++++ 19603644 (sv)
+@@ -0,0 +1 @@
++Alt1Rad
+--- 19603645
++++ 19603645 (sv)
+@@ -0,0 +1 @@
++Alt2Rad
+--- 19603647
++++ 19603647 (sv)
+@@ -0,0 +1 @@
++Alt1 nm
+--- 19603648
++++ 19603648 (sv)
+@@ -0,0 +1 @@
++Alt2 nm
+--- 19603649
++++ 19603649 (sv)
+@@ -0,0 +1 @@
++Lyckades
+--- 19603650
++++ 19603650 (sv)
+@@ -0,0 +1 @@
++Aktuell slutpunkt för fri triangel
+--- 19603651
++++ 19603651 (sv)
+@@ -0,0 +1 @@
++Ingen slutpunkt för triangeln hittades!
+--- 19603652
++++ 19603652 (sv)
+@@ -0,0 +1 @@
++FÄRDDATORN ÅTERSTÄLLD
+--- 19603653
++++ 19603653 (sv)
+@@ -0,0 +1 @@
++SENASTE MARKPOSITION
+--- 19603654
++++ 19603654 (sv)
+@@ -0,0 +1 @@
++FLARM UPPTÄCKT PÅ FLERA COM-PORTAR! AUTOMATISK EXKLUDERING.
+--- 19603655
++++ 19603655 (sv)
+@@ -0,0 +1 @@
++OGILTIG BAROMETRISK HÖJD!
+--- 19603656
++++ 19603656 (sv)
+@@ -0,0 +1 @@
++Beräknad ankomst efter solnedgång
+--- 19603657
++++ 19603657 (sv)
+@@ -0,0 +1 @@
++SannVind
+--- 19603658
++++ 19603658 (sv)
+@@ -0,0 +1 @@
++Automatisk zoom på/av
+--- 19603659
++++ 19603659 (sv)
+@@ -0,0 +1 @@
++Stöds inte på den här enheten
+--- 19603660
++++ 19603660 (sv)
+@@ -0,0 +1 @@
++Termikförstärkning
+--- 19603661
++++ 19603661 (sv)
+@@ -0,0 +1 @@
++Simuleringsmeny
+--- 19603662
++++ 19603662 (sv)
+@@ -0,0 +1 @@
++Ingen enhet
+--- 19603663
++++ 19603663 (sv)
+@@ -0,0 +1 @@
++Okänd enhet
+--- 19603664
++++ 19603664 (sv)
+@@ -0,0 +1 @@
++Överföringen misslyckades
+--- 19603665
++++ 19603665 (sv)
+@@ -0,0 +1 @@
++Filen har skickats!
+--- 19603666
++++ 19603666 (sv)
+@@ -0,0 +1 @@
++Aktuell slutpunkt för FAI-triangel
+--- 19603667
++++ 19603667 (sv)
+@@ -0,0 +1 @@
++INAKTIVERAD
+--- 19603668
++++ 19603668 (sv)
+@@ -0,0 +1 @@
++Dubbelklicka i nedre högra hörnet för att LÅSA UPP
+--- 19603669
++++ 19603669 (sv)
+@@ -0,0 +1 @@
++Konfigurera nedre fältet
+--- 19603670
++++ 19603670 (sv)
+@@ -0,0 +1 @@
++Konfigurera informationssidor
+--- 19603671
++++ 19603671 (sv)
+@@ -0,0 +1 @@
++Konfigurera xxxx
+--- 19603672
++++ 19603672 (sv)
+@@ -0,0 +1 @@
++Nedre fält
+--- 19603673
++++ 19603673 (sv)
+@@ -0,0 +1 @@
++Informationssidor
+--- 19603674
++++ 19603674 (sv)
+@@ -0,0 +1 @@
++Det nedre fältets konfiguration sparad
+--- 19603675
++++ 19603675 (sv)
+@@ -0,0 +1 @@
++Informationssidornas konfiguration sparad
+--- 19603676
++++ 19603676 (sv)
+@@ -0,0 +1 @@
++1.1 Glid
+--- 19603677
++++ 19603677 (sv)
+@@ -0,0 +1 @@
++1.2 Termik
+--- 19603678
++++ 19603678 (sv)
+@@ -0,0 +1 @@
++1.3 Bana
+--- 19603679
++++ 19603679 (sv)
+@@ -0,0 +1 @@
++1.4 Anpassad
+--- 19603680
++++ 19603680 (sv)
+@@ -0,0 +1 @@
++1.5 Tävling
+--- 19603681
++++ 19603681 (sv)
+@@ -0,0 +1 @@
++1.6 Sväng
+--- 19603682
++++ 19603682 (sv)
+@@ -0,0 +1 @@
++2.1 FLYGPL
+--- 19603683
++++ 19603683 (sv)
+@@ -0,0 +1 @@
++2.2 LAND
+--- 19603684
++++ 19603684 (sv)
+@@ -0,0 +1 @@
++2.3 BP
+--- 19603685
++++ 19603685 (sv)
+@@ -0,0 +1 @@
++2.4 LUFT
+--- 19603686
++++ 19603686 (sv)
+@@ -0,0 +1 @@
++3.1 GEM
+--- 19603687
++++ 19603687 (sv)
+@@ -0,0 +1 @@
++3.2 HIST
+--- 19603688
++++ 19603688 (sv)
+@@ -0,0 +1 @@
++3.3 TERMIK
+--- 19603689
++++ 19603689 (sv)
+@@ -0,0 +1 @@
++1.7 HSI
+--- 19603690
++++ 19603690 (sv)
+@@ -0,0 +1 @@
++Höjdmarginal
+--- 19603691
++++ 19603691 (sv)
+@@ -0,0 +1 @@
++Aktuellt klaffläge
+--- 19603692
++++ 19603692 (sv)
+@@ -0,0 +1 @@
++Klaffar
+--- 19603693
++++ 19603693 (sv)
+@@ -0,0 +1 @@
++LUFT
+--- 19603694
++++ 19603694 (sv)
+@@ -0,0 +1 @@
++AKTIVERAD
+--- 19603695
++++ 19603695 (sv)
+@@ -0,0 +1 @@
++Ankomsthöjd hem
+--- 19603696
++++ 19603696 (sv)
+@@ -0,0 +1 @@
++HemAnk
+--- 19603697
++++ 19603697 (sv)
+@@ -0,0 +1 @@
++15 Larm
+--- 19603698
++++ 19603698 (sv)
+@@ -0,0 +1 @@
++Maxhöjd 1
+--- 19603699
++++ 19603699 (sv)
+@@ -0,0 +1 @@
++Maxhöjd 2
+--- 19603700
++++ 19603700 (sv)
+@@ -0,0 +1 @@
++Maxhöjd 3
+--- 19603701
++++ 19603701 (sv)
+@@ -0,0 +1 @@
++LARM
+--- 19603702
++++ 19603702 (sv)
+@@ -0,0 +1 @@
++HÖJD
+--- 19603703
++++ 19603703 (sv)
+@@ -0,0 +1 @@
++Luftrumsanalys
+--- 19603704
++++ 19603704 (sv)
+@@ -0,0 +1 @@
++Växla karta<>luftrummets informationssida
+--- 19603705
++++ 19603705 (sv)
+@@ -0,0 +1 @@
++VÄLJ
+--- 19603706
++++ 19603706 (sv)
+@@ -0,0 +1 @@
++ANALYS
+--- 19603707
++++ 19603707 (sv)
+@@ -0,0 +1 @@
++*AVMARKERA*
+--- 19603708
++++ 19603708 (sv)
+@@ -0,0 +1 @@
++Zooma in
+--- 19603709
++++ 19603709 (sv)
+@@ -0,0 +1 @@
++Zooma ut
+--- 19603710
++++ 19603710 (sv)
+@@ -0,0 +1 @@
++Zooma in mer
+--- 19603711
++++ 19603711 (sv)
+@@ -0,0 +1 @@
++Zooma ut mer
+--- 19603712
++++ 19603712 (sv)
+@@ -0,0 +1 @@
++AKT
+--- 19603713
++++ 19603713 (sv)
+@@ -0,0 +1 @@
++SYSTEMFEL
+--- 19603714
++++ 19603714 (sv)
+@@ -0,0 +1 @@
++OTILLRÄCKLIGT MINNE
+--- 19603715
++++ 19603715 (sv)
+@@ -0,0 +1 @@
++Växla total energi
+--- 19603716
++++ 19603716 (sv)
+@@ -0,0 +1 @@
++TOTAL ENERGI ANVÄNDS!
+--- 19603717
++++ 19603717 (sv)
+@@ -0,0 +1 @@
++TOTAL ENERGI AV
+--- 19603718
++++ 19603718 (sv)
+@@ -0,0 +1 @@
++Använd total energi
+--- 19603719
++++ 19603719 (sv)
+@@ -0,0 +1 @@
++TRM
+--- 19603720
++++ 19603720 (sv)
+@@ -0,0 +1 @@
++TrMed
+--- 19603721
++++ 19603721 (sv)
+@@ -0,0 +1 @@
++Termikdetaljer
+--- 19603722
++++ 19603722 (sv)
+@@ -0,0 +1 @@
++Medel
+--- 19603723
++++ 19603723 (sv)
+@@ -0,0 +1 @@
++Auto MC
+--- 19603724
++++ 19603724 (sv)
+@@ -0,0 +1 @@
++Slut
+--- 19603725
++++ 19603725 (sv)
+@@ -0,0 +1 @@
++S
+--- 19603726
++++ 19603726 (sv)
+@@ -0,0 +1 @@
++TrAll
+--- 19603727
++++ 19603727 (sv)
+@@ -0,0 +1 @@
++T
+--- 19603728
++++ 19603728 (sv)
+@@ -0,0 +1 @@
++Ekv
+--- 19603729
++++ 19603729 (sv)
+@@ -0,0 +1 @@
++E
+--- 19603730
++++ 19603730 (sv)
+@@ -0,0 +1 @@
++Slut
+--- 19603731
++++ 19603731 (sv)
+@@ -0,0 +1 @@
++Tr
+--- 19603732
++++ 19603732 (sv)
+@@ -0,0 +1 @@
++Ekv
+--- 19603733
++++ 19603733 (sv)
+@@ -0,0 +1 @@
++Genomsnittlig termik (Th.All)
+--- 19603734
++++ 19603734 (sv)
+@@ -0,0 +1 @@
++Både slutglid och medel
+--- 19603735
++++ 19603735 (sv)
+@@ -0,0 +1 @@
++Optimerad rutt
+--- 19603736
++++ 19603736 (sv)
+@@ -0,0 +1 @@
++Växla optimerad rutt
+--- 19603737
++++ 19603737 (sv)
+@@ -0,0 +1 @@
++Skärmlås
+--- 19603738
++++ 19603738 (sv)
+@@ -0,0 +1 @@
++Oraklet
+--- 19603739
++++ 19603739 (sv)
+@@ -0,0 +1 @@
++LK8000-ORAKLET
+--- 19603740
++++ 19603740 (sv)
+@@ -0,0 +1 @@
++ORAKLET TÄNKER
+--- 19603741
++++ 19603741 (sv)
+@@ -0,0 +1 @@
++VÄNTA…
+--- 19603742
++++ 19603742 (sv)
+@@ -0,0 +1 @@
++Ändra+ terrängfärger
+--- 19603743
++++ 19603743 (sv)
+@@ -0,0 +1 @@
+++ SÄKERHET
+--- 19603744
++++ 19603744 (sv)
+@@ -0,0 +1 @@
++Loggare
+--- 19603745
++++ 19603745 (sv)
+@@ -0,0 +1 @@
++auto
+--- 19603746
++++ 19603746 (sv)
+@@ -0,0 +1 @@
++Tröskel för automatisk zoom
+--- 19603747
++++ 19603747 (sv)
+@@ -0,0 +1 @@
++Bäring till flermålet
+--- 19603748
++++ 19603748 (sv)
+@@ -0,0 +1 @@
++BärFlM
+--- 19603749
++++ 19603749 (sv)
+@@ -0,0 +1 @@
++PÅ
+--- 19603750
++++ 19603750 (sv)
+@@ -0,0 +1 @@
++nej
+--- 19603751
++++ 19603751 (sv)
+@@ -0,0 +1 @@
++ORAKLET BEHÖVER GPS-POSITION
+--- 19603752
++++ 19603752 (sv)
+@@ -0,0 +1 @@
++Norr
+--- 19603753
++++ 19603753 (sv)
+@@ -0,0 +1 @@
++Nordost
+--- 19603754
++++ 19603754 (sv)
+@@ -0,0 +1 @@
++Öster
+--- 19603755
++++ 19603755 (sv)
+@@ -0,0 +1 @@
++Sydost
+--- 19603756
++++ 19603756 (sv)
+@@ -0,0 +1 @@
++Söder
+--- 19603757
++++ 19603757 (sv)
+@@ -0,0 +1 @@
++Sydväst
+--- 19603758
++++ 19603758 (sv)
+@@ -0,0 +1 @@
++Väster
+--- 19603759
++++ 19603759 (sv)
+@@ -0,0 +1 @@
++Nordväst
+--- 19603760
++++ 19603760 (sv)
+@@ -0,0 +1 @@
++om
+--- 19603761
++++ 19603761 (sv)
+@@ -0,0 +1 @@
++Nära
+--- 19603762
++++ 19603762 (sv)
+@@ -0,0 +1 @@
++Över
+--- 19603763
++++ 19603763 (sv)
+@@ -0,0 +1 @@
++staden
+--- 19603764
++++ 19603764 (sv)
+@@ -0,0 +1 @@
++om staden
+--- 19603765
++++ 19603765 (sv)
+@@ -0,0 +1 @@
++Över staden
+--- 19603766
++++ 19603766 (sv)
+@@ -0,0 +1 @@
++och
+--- 19603767
++++ 19603767 (sv)
+@@ -0,0 +1 @@
++över
+--- 19603768
++++ 19603768 (sv)
+@@ -0,0 +1 @@
++nära
+--- 19603769
++++ 19603769 (sv)
+@@ -0,0 +1 @@
++flygfältet
+--- 19603770
++++ 19603770 (sv)
+@@ -0,0 +1 @@
++fältet
+--- 19603771
++++ 19603771 (sv)
+@@ -0,0 +1 @@
++flygplatsen
+--- 19603772
++++ 19603772 (sv)
+@@ -0,0 +1 @@
++Nära
+--- 19603773
++++ 19603773 (sv)
+@@ -0,0 +1 @@
++DIN POSITION:
+--- 19603774
++++ 19603774 (sv)
+@@ -0,0 +1 @@
++TYVÄRR
+--- 19603775
++++ 19603775 (sv)
+@@ -0,0 +1 @@
++DIN POSITION ÄR OKÄND!
+--- 19603776
++++ 19603776 (sv)
+@@ -0,0 +1 @@
++OLC-analys
+--- 19603777
++++ 19603777 (sv)
+@@ -0,0 +1 @@
++FULLSTÄNDIG ÅTERSTÄLLNING AV LK8000-PROFILER!
+--- 19603778
++++ 19603778 (sv)
+@@ -0,0 +1 @@
++AGL:
+--- 19603779
++++ 19603779 (sv)
+@@ -0,0 +1 @@
++HÖJD:
+--- 19603780
++++ 19603780 (sv)
+@@ -0,0 +1 @@
++Maxfart
+--- 19603781
++++ 19603781 (sv)
+@@ -0,0 +1 @@
++LUFTFARTYG
+--- 19603782
++++ 19603782 (sv)
+@@ -0,0 +1 @@
++SYSTEM
+--- 19603783
++++ 19603783 (sv)
+@@ -0,0 +1 @@
++Tidsgrindar
+--- 19603784
++++ 19603784 (sv)
+@@ -0,0 +1 @@
++Flygloggbok
+--- 19603785
++++ 19603785 (sv)
+@@ -0,0 +1 @@
++Filen hittades inte
+--- 19603786
++++ 19603786 (sv)
+@@ -0,0 +1 @@
++Tom
+--- 19603787
++++ 19603787 (sv)
+@@ -0,0 +1 @@
++BEKRÄFTA ÅTERSTÄLLNING AV FLYGLOGBOK?
+--- 19603788
++++ 19603788 (sv)
+@@ -0,0 +1 @@
++FLYGLOGBOKEN ÅTERSTÄLLD
+--- 19603789
++++ 19603789 (sv)
+@@ -0,0 +1 @@
++Lista över flygningar
+--- 19603790
++++ 19603790 (sv)
+@@ -0,0 +1 @@
++Friflygning startar
+--- 19603791
++++ 19603791 (sv)
+@@ -0,0 +1 @@
++Bogsering
+--- 19603792
++++ 19603792 (sv)
+@@ -0,0 +1 @@
++PILOT
+--- 19603793
++++ 19603793 (sv)
+@@ -0,0 +1 @@
++LK8000-PROFILER ÅTERSTÄLLDA
+--- 19603794
++++ 19603794 (sv)
+@@ -0,0 +1 @@
++DETTA ÅTERSTÄLLER ALLA PROFILER TILL FABRIKSINSTÄLLNINGARNA
+--- 19603795
++++ 19603795 (sv)
+@@ -0,0 +1 @@
++VALD I SYSTEM
+--- 19603796
++++ 19603796 (sv)
+@@ -0,0 +1 @@
++Bäring alternativ 1
+--- 19603797
++++ 19603797 (sv)
+@@ -0,0 +1 @@
++Bäring alternativ 2
+--- 19603798
++++ 19603798 (sv)
+@@ -0,0 +1 @@
++Bäring bästa alternativ
+--- 19603799
++++ 19603799 (sv)
+@@ -0,0 +1 @@
++Avstånd alternativ 1
+--- 19603800
++++ 19603800 (sv)
+@@ -0,0 +1 @@
++Avstånd alternativ 2
+--- 19603801
++++ 19603801 (sv)
+@@ -0,0 +1 @@
++Avstånd bästa alternativ
+--- 19603802
++++ 19603802 (sv)
+@@ -0,0 +1 @@
++Högsta uppnådda höjd
+--- 19603803
++++ 19603803 (sv)
+@@ -0,0 +1 @@
++MaxHöjd
+--- 19603804
++++ 19603804 (sv)
+@@ -0,0 +1 @@
++Maximal höjdvinst
+--- 19603805
++++ 19603805 (sv)
+@@ -0,0 +1 @@
++Hvin
+--- 19603806
++++ 19603806 (sv)
+@@ -0,0 +1 @@
++Motvindshastighet
+--- 19603807
++++ 19603807 (sv)
+@@ -0,0 +1 @@
++MotVind
+--- 19603808
++++ 19603808 (sv)
+@@ -0,0 +1 @@
++Ändra- terrängfärger
+--- 19603809
++++ 19603809 (sv)
+@@ -0,0 +1 @@
++3 sekunder
+--- 19603810
++++ 19603810 (sv)
+@@ -0,0 +1 @@
++5 sekunder
+--- 19603811
++++ 19603811 (sv)
+@@ -0,0 +1 @@
++10 sekunder
+--- 19603812
++++ 19603812 (sv)
+@@ -0,0 +1 @@
++45 sekunder
+--- 19603813
++++ 19603813 (sv)
+@@ -0,0 +1 @@
++Loggningsintervall för livespårning
+--- 19603814
++++ 19603814 (sv)
+@@ -0,0 +1 @@
++Användare
+--- 19603815
++++ 19603815 (sv)
+@@ -0,0 +1 @@
++Lösenord
+--- 19603816
++++ 19603816 (sv)
+@@ -0,0 +1 @@
++LT-server
+--- 19603817
++++ 19603817 (sv)
+@@ -0,0 +1 @@
++Luftfartygsprofiler
+--- 19603818
++++ 19603818 (sv)
+@@ -0,0 +1 @@
++Pilotprofiler
+--- 19603819
++++ 19603819 (sv)
+@@ -0,0 +1 @@
++Pilotkonfiguration
+--- 19603820
++++ 19603820 (sv)
+@@ -0,0 +1 @@
++Luftfartygskonfiguration
+--- 19603821
++++ 19603821 (sv)
+@@ -0,0 +1 @@
++Anpassad meny
+--- 19603822
++++ 19603822 (sv)
+@@ -0,0 +1 @@
++Konfigurera anpassad meny
+--- 19603823
++++ 19603823 (sv)
+@@ -0,0 +1 @@
++Ta bort banfil
+--- 19603824
++++ 19603824 (sv)
+@@ -0,0 +1 @@
++Ingen banfil att ta bort
+--- 19603825
++++ 19603825 (sv)
+@@ -0,0 +1 @@
++Växla aktivering
+--- 19603826
++++ 19603826 (sv)
+@@ -0,0 +1 @@
++Snabbgester
+--- 19603827
++++ 19603827 (sv)
+@@ -0,0 +1 @@
++Extern
+--- 19603828
++++ 19603828 (sv)
+@@ -0,0 +1 @@
++Startsäkerhet
+--- 19603829
++++ 19603829 (sv)
+@@ -0,0 +1 @@
++BAROMETRISK HÖJD TILLGÄNGLIG
+--- 19603830
++++ 19603830 (sv)
+@@ -0,0 +1 @@
++ANVÄNDER BAROMETRISK HÖJD
+--- 19603831
++++ 19603831 (sv)
+@@ -0,0 +1 @@
++Vektor
+--- 19603832
++++ 19603832 (sv)
+@@ -0,0 +1 @@
++Aktivera brytpunkter
+--- 19603833
++++ 19603833 (sv)
+@@ -0,0 +1 @@
++Sluta röra dig!
+--- 19603834
++++ 19603834 (sv)
+@@ -0,0 +1 @@
++inget spår
+--- 19603835
++++ 19603835 (sv)
+@@ -0,0 +1 @@
++stigspår
+--- 19603836
++++ 19603836 (sv)
+@@ -0,0 +1 @@
++stig-/sjunkspår
+--- 19603837
++++ 19603837 (sv)
+@@ -0,0 +1 @@
++Kurs uppåt
+--- 19603838
++++ 19603838 (sv)
+@@ -0,0 +1 @@
++Kurs åt höger
+--- 19603839
++++ 19603839 (sv)
+@@ -0,0 +1 @@
++Linje+NästaBP
+--- 19603840
++++ 19603840 (sv)
+@@ -0,0 +1 @@
++Skugga+NästaBP
+--- 19603841
++++ 19603841 (sv)
+@@ -0,0 +1 @@
++_Reserverad 2
+--- 19603842
++++ 19603842 (sv)
+@@ -0,0 +1 @@
++Läser in FLARMNET-databasen
+--- 19603843
++++ 19603843 (sv)
+@@ -0,0 +1 @@
++Rörlig
+--- 19603844
++++ 19603844 (sv)
+@@ -0,0 +1 @@
++Stadig
+--- 19603845
++++ 19603845 (sv)
+@@ -0,0 +1 @@
++Total
+--- 19603846
++++ 19603846 (sv)
+@@ -0,0 +1 @@
++Kronometer
+--- 19603847
++++ 19603847 (sv)
+@@ -0,0 +1 @@
++FAI SLUT
+--- 19603848
++++ 19603848 (sv)
+@@ -0,0 +1 @@
++FRIFLYG
+--- 19603849
++++ 19603849 (sv)
+@@ -0,0 +1 @@
++OANVÄND
+--- 19603850
++++ 19603850 (sv)
+@@ -0,0 +1 @@
++FAI-slutpunkt
+--- 19603851
++++ 19603851 (sv)
+@@ -0,0 +1 @@
++Slutpunkt tur och retur
+--- 19603852
++++ 19603852 (sv)
+@@ -0,0 +1 @@
++ENHET
+--- 19603853
++++ 19603853 (sv)
+@@ -0,0 +1 @@
++Enhetsprofiler
+--- 19603854
++++ 19603854 (sv)
+@@ -0,0 +1 @@
++Enhetskonfiguration
+--- 19603855
++++ 19603855 (sv)
+@@ -0,0 +1 @@
++LÄGE
+--- 19603856
++++ 19603856 (sv)
+@@ -0,0 +1 @@
++Konfigurera multikartor
+--- 19603857
++++ 19603857 (sv)
+@@ -0,0 +1 @@
++Gruppbekräftelse
+--- 19603858
++++ 19603858 (sv)
+@@ -0,0 +1 @@
++Infoga som START
+--- 19603859
++++ 19603859 (sv)
+@@ -0,0 +1 @@
++Infoga före
+--- 19603860
++++ 19603860 (sv)
+@@ -0,0 +1 @@
++Ersätt
+--- 19603861
++++ 19603861 (sv)
+@@ -0,0 +1 @@
++Lägg till före mål
+--- 19603862
++++ 19603862 (sv)
+@@ -0,0 +1 @@
++Lägg till efter mål
+--- 19603863
++++ 19603863 (sv)
+@@ -0,0 +1 @@
++Ställvarning
+--- 19603864
++++ 19603864 (sv)
+@@ -0,0 +1 @@
++Höjd för ställvarning
+--- 19603865
++++ 19603865 (sv)
+@@ -0,0 +1 @@
++Av
+--- 19603866
++++ 19603866 (sv)
+@@ -0,0 +1 @@
++Nära landningsplatser
+--- 19603867
++++ 19603867 (sv)
+@@ -0,0 +1 @@
++Alltid
+--- 19603868
++++ 19603868 (sv)
+@@ -0,0 +1 @@
++Kontrollera stället!
+--- 19603869
++++ 19603869 (sv)
+@@ -0,0 +1 @@
++Det gick inte att parkoppla enheten
+--- 19603870
++++ 19603870 (sv)
+@@ -0,0 +1 @@
++Slå upp
+--- 19603871
++++ 19603871 (sv)
+@@ -0,0 +1 @@
++Parkoppla
+--- 19603872
++++ 19603872 (sv)
+@@ -0,0 +1 @@
++Ta bort parkoppling
+--- 19603873
++++ 19603873 (sv)
+@@ -0,0 +1 @@
++Bästa alternativ:
+--- 19603874
++++ 19603874 (sv)
+@@ -0,0 +1 @@
++Riktning till alternativ 1
+--- 19603875
++++ 19603875 (sv)
+@@ -0,0 +1 @@
++Riktning till alternativ 2
+--- 19603876
++++ 19603876 (sv)
+@@ -0,0 +1 @@
++Avstånd till alternativ 1 (NM)
+--- 19603877
++++ 19603877 (sv)
+@@ -0,0 +1 @@
++Avstånd till alternativ 2 (NM)
+--- 19603878
++++ 19603878 (sv)
+@@ -0,0 +1,2 @@
++Vänd
++banan
+--- 19603879
++++ 19603879 (sv)
+@@ -0,0 +1 @@
++Vänd banan
+--- 19603880
++++ 19603880 (sv)
+@@ -0,0 +1 @@
++Vända banan?
+--- 19603881
++++ 19603881 (sv)
+@@ -0,0 +1 @@
++BANAN VÄND
+--- 19603882
++++ 19603882 (sv)
+@@ -0,0 +1 @@
++HSI
+--- 19603883
++++ 19603883 (sv)
+@@ -0,0 +1 @@
++Luftrumssonar
+--- 19603884
++++ 19603884 (sv)
+@@ -0,0 +1 @@
++Terminal
+--- 19603885
++++ 19603885 (sv)
+@@ -0,0 +1 @@
++INGEN DATA MOTTAGEN
+--- 19603886
++++ 19603886 (sv)
+@@ -0,0 +1 @@
++Kartans brytpunkter
+--- 19603887
++++ 19603887 (sv)
+@@ -0,0 +1 @@
++Karttopologi
+--- 19603888
++++ 19603888 (sv)
+@@ -0,0 +1 @@
++Närmaste
+--- 19603889
++++ 19603889 (sv)
+@@ -0,0 +1 @@
++Nedre fält
+--- 19603890
++++ 19603890 (sv)
+@@ -0,0 +1 @@
++Typ av överlägg
+--- 19603891
++++ 19603891 (sv)
+@@ -0,0 +1 @@
++Information på 2 rader
+--- 19603892
++++ 19603892 (sv)
+@@ -0,0 +1 @@
++Mål för överlägg
+--- 19603893
++++ 19603893 (sv)
+@@ -0,0 +1 @@
++Värden för överlägg
+--- 19603894
++++ 19603894 (sv)
+@@ -0,0 +1 @@
++Visuellt glid
+--- 19603895
++++ 19603895 (sv)
+@@ -0,0 +1 @@
++Överst till vänster
+--- 19603896
++++ 19603896 (sv)
+@@ -0,0 +1 @@
++Överst i mitten
+--- 19603897
++++ 19603897 (sv)
+@@ -0,0 +1 @@
++Överst till höger
+--- 19603898
++++ 19603898 (sv)
+@@ -0,0 +1 @@
++Höger överst
+--- 19603899
++++ 19603899 (sv)
+@@ -0,0 +1 @@
++Höger mitten
+--- 19603900
++++ 19603900 (sv)
+@@ -0,0 +1 @@
++Höger nederst
+--- 19603901
++++ 19603901 (sv)
+@@ -0,0 +1 @@
++Vänster överst
+--- 19603902
++++ 19603902 (sv)
+@@ -0,0 +1 @@
++Vänster mitten
+--- 19603903
++++ 19603903 (sv)
+@@ -0,0 +1 @@
++Vänster nederst
+--- 19603904
++++ 19603904 (sv)
+@@ -0,0 +1 @@
++Vänster hörn
+--- 19603905
++++ 19603905 (sv)
+@@ -0,0 +1 @@
++STÄNG AV
+--- 19603906
++++ 19603906 (sv)
+@@ -0,0 +1,2 @@
++X>
++Stäng XC
+--- 19603907
++++ 19603907 (sv)
+@@ -0,0 +1,2 @@
++Zooma
++in
+--- 19603908
++++ 19603908 (sv)
+@@ -0,0 +1,2 @@
++Zooma
++ut
+--- 19603909
++++ 19603909 (sv)
+@@ -0,0 +1,2 @@
++Vad finns
++här?
+--- 19603910
++++ 19603910 (sv)
+@@ -0,0 +1 @@
++Panorera
+
+--- 19603911
++++ 19603911 (sv)
+@@ -0,0 +1,2 @@
++Hel
++skärm
+--- 19603912
++++ 19603912 (sv)
+@@ -0,0 +1,2 @@
++Visning
++1/3
+--- 19603913
++++ 19603913 (sv)
+@@ -0,0 +1,2 @@
++Visning
++2/3
+--- 19603914
++++ 19603914 (sv)
+@@ -0,0 +1,2 @@
++Visning
++3/3
+--- 19603915
++++ 19603915 (sv)
+@@ -0,0 +1 @@
++Zoom
+--- 19603916
++++ 19603916 (sv)
+@@ -0,0 +1,2 @@
++Navigering
++1/3
+--- 19603917
++++ 19603917 (sv)
+@@ -0,0 +1 @@
++Avbryt
+--- 19603918
++++ 19603918 (sv)
+@@ -0,0 +1 @@
++Tillbaka
+--- 19603919
++++ 19603919 (sv)
+@@ -0,0 +1,2 @@
++Ban-
++beräkning
+--- 19603920
++++ 19603920 (sv)
+@@ -0,0 +1 @@
++Nästa
+
+--- 19603921
++++ 19603921 (sv)
+@@ -0,0 +1,2 @@
++Slå upp
++brytpunkt
+--- 19603922
++++ 19603922 (sv)
+@@ -0,0 +1,2 @@
++Navigering
++2/3
+--- 19603923
++++ 19603923 (sv)
+@@ -0,0 +1,2 @@
++Redigera
++bana
+--- 19603924
++++ 19603924 (sv)
+@@ -0,0 +1,2 @@
++Rensa
++bana
+--- 19603925
++++ 19603925 (sv)
+@@ -0,0 +1,2 @@
++Starta om
++bana
+--- 19603926
++++ 19603926 (sv)
+@@ -0,0 +1 @@
++Mål
+--- 19603927
++++ 19603927 (sv)
+@@ -0,0 +1,2 @@
++Lag-
++kod
+--- 19603928
++++ 19603928 (sv)
+@@ -0,0 +1,2 @@
++Navigering
++3/3
+--- 19603929
++++ 19603929 (sv)
+@@ -0,0 +1 @@
++Reserv
+--- 19603930
++++ 19603930 (sv)
+@@ -0,0 +1,2 @@
++Tids-
++portar
+--- 19603931
++++ 19603931 (sv)
+@@ -0,0 +1,2 @@
++Flera
++mål
+--- 19603932
++++ 19603932 (sv)
+@@ -0,0 +1 @@
++Etiketter
+--- 19603933
++++ 19603933 (sv)
+@@ -0,0 +1 @@
++Topologi
+--- 19603934
++++ 19603934 (sv)
+@@ -0,0 +1 @@
++Terräng
+--- 19603935
++++ 19603935 (sv)
+@@ -0,0 +1 @@
++Luftrum
+--- 19603936
++++ 19603936 (sv)
+@@ -0,0 +1 @@
++Visuellt glid
+--- 19603937
++++ 19603937 (sv)
+@@ -0,0 +1 @@
++Termik
+--- 19603938
++++ 19603938 (sv)
+@@ -0,0 +1 @@
++Marsch
+--- 19603939
++++ 19603939 (sv)
+@@ -0,0 +1 @@
++Slutglid
+--- 19603940
++++ 19603940 (sv)
+@@ -0,0 +1 @@
++Auto
+--- 19603941
++++ 19603941 (sv)
+@@ -0,0 +1 @@
++Spår
+--- 19603942
++++ 19603942 (sv)
+@@ -0,0 +1,2 @@
++Invertera
++text
+--- 19603943
++++ 19603943 (sv)
+@@ -0,0 +1,2 @@
++Topo-
++bakgrund
+--- 19603944
++++ 19603944 (sv)
+@@ -0,0 +1,2 @@
++Kartans
++orientering
+--- 19603945
++++ 19603945 (sv)
+@@ -0,0 +1,2 @@
++Konfig.
++1/3
+--- 19603946
++++ 19603946 (sv)
+@@ -0,0 +1,2 @@
++Konfig.
++2/3
+--- 19603947
++++ 19603947 (sv)
+@@ -0,0 +1,2 @@
++Konfig.
++3/3
+--- 19603948
++++ 19603948 (sv)
+@@ -0,0 +1,2 @@
++Grund-
++inställning
+--- 19603949
++++ 19603949 (sv)
+@@ -0,0 +1,2 @@
++Vind-
++inställning
+--- 19603950
++++ 19603950 (sv)
+@@ -0,0 +1 @@
++Aktiv karta
+--- 19603951
++++ 19603951 (sv)
+@@ -0,0 +1 @@
++Navigera efter
+--- 19603953
++++ 19603953 (sv)
+@@ -0,0 +1,2 @@
++Rensa
++markeringar
+--- 19603954
++++ 19603954 (sv)
+@@ -0,0 +1 @@
++Loggare
+--- 19603955
++++ 19603955 (sv)
+@@ -0,0 +1,2 @@
++Spela upp
++logg
+--- 19603956
++++ 19603956 (sv)
+@@ -0,0 +1,2 @@
++NMEA-
++loggare
+--- 19603957
++++ 19603957 (sv)
+@@ -0,0 +1 @@
++Inställningar
+--- 19603958
++++ 19603958 (sv)
+@@ -0,0 +1,2 @@
++Nollställ
++QFE
+--- 19603959
++++ 19603959 (sv)
+@@ -0,0 +1,2 @@
++Återställ
++kommunikation
+--- 19603960
++++ 19603960 (sv)
+@@ -0,0 +1 @@
++Profiler
+--- 19603961
++++ 19603961 (sv)
+@@ -0,0 +1 @@
++Ljud
+--- 19603962
++++ 19603962 (sv)
+@@ -0,0 +1,2 @@
++Info
++1/2
+--- 19603963
++++ 19603963 (sv)
+@@ -0,0 +1,2 @@
++Info
++2/2
+--- 19603964
++++ 19603964 (sv)
+@@ -0,0 +1 @@
++Oracle
+--- 19603965
++++ 19603965 (sv)
+@@ -0,0 +1,2 @@
++Närmaste
++brytpunkt
+--- 19603966
++++ 19603966 (sv)
+@@ -0,0 +1,2 @@
++Närmaste
++luftrum
+--- 19603967
++++ 19603967 (sv)
+@@ -0,0 +1 @@
++Status
+--- 19603968
++++ 19603968 (sv)
+@@ -0,0 +1 @@
++Analys
+--- 19603969
++++ 19603969 (sv)
+@@ -0,0 +1 @@
++Anteckningar
+--- 19603970
++++ 19603970 (sv)
+@@ -0,0 +1,2 @@
++Upprepa
++meddelande
+--- 19603971
++++ 19603971 (sv)
+@@ -0,0 +1 @@
++Orbiter
+--- 19603972
++++ 19603972 (sv)
+@@ -0,0 +1 @@
++Navigering
+--- 19603973
++++ 19603973 (sv)
+@@ -0,0 +1 @@
++Information
+--- 19603974
++++ 19603974 (sv)
+@@ -0,0 +1 @@
++Konfiguration
+--- 19603975
++++ 19603975 (sv)
+@@ -0,0 +1 @@
++Visning
+--- 19603976
++++ 19603976 (sv)
+@@ -0,0 +1,2 @@
++Plats-
++markör
+--- 19603977
++++ 19603977 (sv)
+@@ -0,0 +1,2 @@
++Beräkna
++verklig vind
+--- 19603978
++++ 19603978 (sv)
+@@ -0,0 +1,2 @@
++Skärm-
++vyer
+--- 19603979
++++ 19603979 (sv)
+@@ -0,0 +1 @@
++Avsluta
+--- 19603980
++++ 19603980 (sv)
+@@ -0,0 +1,2 @@
++SIM
++MENY
+--- 19603981
++++ 19603981 (sv)
+@@ -0,0 +1 @@
++Termik
+--- 19603982
++++ 19603982 (sv)
+@@ -0,0 +1 @@
++Ekviv.
+--- 19603983
++++ 19603983 (sv)
+@@ -0,0 +1 @@
++Manuell
+--- 19603984
++++ 19603984 (sv)
+@@ -0,0 +1 @@
++OK
+--- 19603985
++++ 19603985 (sv)
+@@ -0,0 +1 @@
++Överlägg
+--- 19603986
++++ 19603986 (sv)
+@@ -0,0 +1 @@
++Skuggning
+--- 19603987
++++ 19603987 (sv)
+@@ -0,0 +1,2 @@
++Ställ in
++karta
+--- 19603988
++++ 19603988 (sv)
+@@ -0,0 +1 @@
++PANORERA
+--- 19603989
++++ 19603989 (sv)
+@@ -0,0 +1,2 @@
++Norr
++upp
+--- 19603990
++++ 19603990 (sv)
+@@ -0,0 +1,2 @@
++Färdriktning
++upp
+--- 19603991
++++ 19603991 (sv)
+@@ -0,0 +1,2 @@
++Norr
++vid cirkling
+--- 19603992
++++ 19603992 (sv)
+@@ -0,0 +1,2 @@
++Mål
++vid cirkling
+--- 19603993
++++ 19603993 (sv)
+@@ -0,0 +1,2 @@
++Smart
++norr
+--- 19603994
++++ 19603994 (sv)
+@@ -0,0 +1 @@
++STARTA OM
+--- 19603995
++++ 19603995 (sv)
+@@ -0,0 +1 @@
++Lägst
+--- 19603996
++++ 19603996 (sv)
+@@ -0,0 +1 @@
++Standard
+--- 19603997
++++ 19603997 (sv)
+@@ -0,0 +1 @@
++Genomsn.
+--- 19603998
++++ 19603998 (sv)
+@@ -0,0 +1 @@
++Högst
+--- 19603999
++++ 19603999 (sv)
+@@ -0,0 +1 @@
++PÅ
+--- 19604000
++++ 19604000 (sv)
+@@ -0,0 +1 @@
++AV
+--- 19604001
++++ 19604001 (sv)
+@@ -0,0 +1,2 @@
++Normalt
++ALLT PÅ
+--- 19604002
++++ 19604002 (sv)
+@@ -0,0 +1,2 @@
++Lysd+sum
++ALLT AV
+--- 19604003
++++ 19604003 (sv)
+@@ -0,0 +1,2 @@
++Lysd av
++Sum på
+--- 19604004
++++ 19604004 (sv)
+@@ -0,0 +1,2 @@
++Lysd på
++Sum av
+--- 19604005
++++ 19604005 (sv)
+@@ -0,0 +1 @@
++<< Vänster
+--- 19604006
++++ 19604006 (sv)
+@@ -0,0 +1 @@
++UPP
+--- 19604007
++++ 19604007 (sv)
+@@ -0,0 +1,2 @@
++Mitten
++Standard
+--- 19604008
++++ 19604008 (sv)
+@@ -0,0 +1 @@
++NED
+--- 19604009
++++ 19604009 (sv)
+@@ -0,0 +1 @@
++Höger >>
+--- 19604010
++++ 19604010 (sv)
+@@ -0,0 +1,2 @@
++F>
++Flarm
+--- 19604011
++++ 19604011 (sv)
+@@ -0,0 +1,2 @@
++M>
++Lag
+--- 19604012
++++ 19604012 (sv)
+@@ -0,0 +1,2 @@
++L>
++Termik
+--- 19604013
++++ 19604013 (sv)
+@@ -0,0 +1,2 @@
++T>
++Bana
+--- 19604014
++++ 19604014 (sv)
+@@ -0,0 +1,2 @@
++B>
++Bäst alt.
+--- 19604015
++++ 19604015 (sv)
+@@ -0,0 +1,2 @@
++1>
++Alt. 1
+--- 19604016
++++ 19604016 (sv)
+@@ -0,0 +1,2 @@
++2>
++Alt. 2
+--- 19604017
++++ 19604017 (sv)
+@@ -0,0 +1,2 @@
++H>
++Hem
+--- 19604018
++++ 19604018 (sv)
+@@ -0,0 +1 @@
++Fart
+--- 19604019
++++ 19604019 (sv)
+@@ -0,0 +1 @@
++Höjd
+--- 19604020
++++ 19604020 (sv)
+@@ -0,0 +1 @@
++Sväng
+--- 19604021
++++ 19604021 (sv)
+@@ -0,0 +1 @@
++Totalenergi
+--- 19604022
++++ 19604022 (sv)
+@@ -0,0 +1,2 @@
++Byt
++terräng
+--- 19604023
++++ 19604023 (sv)
+@@ -0,0 +1 @@
++Term+Slut
+--- 19604024
++++ 19604024 (sv)
+@@ -0,0 +1 @@
++Flyglogg
+--- 19604025
++++ 19604025 (sv)
+@@ -0,0 +1,2 @@
++Flyglogg
++Detaljer
+--- 19604026
++++ 19604026 (sv)
+@@ -0,0 +1,2 @@
++Nollställ
++logg
+--- 19604027
++++ 19604027 (sv)
+@@ -0,0 +1,2 @@
++Flyglogg
++Lista
+--- 19604028
++++ 19604028 (sv)
+@@ -0,0 +1,2 @@
++Spara
++system
+--- 19604029
++++ 19604029 (sv)
+@@ -0,0 +1,2 @@
++Vrid
++skärm
+--- 19604030
++++ 19604030 (sv)
+@@ -0,0 +1,2 @@
++Skärm-
++lägen
+--- 19604031
++++ 19604031 (sv)
+@@ -0,0 +1,2 @@
++Flygplan
++Inställning
+--- 19604032
++++ 19604032 (sv)
+@@ -0,0 +1,2 @@
++Flygplan
++Spara
+--- 19604033
++++ 19604033 (sv)
+@@ -0,0 +1,2 @@
++Pilot
++Inställning
+--- 19604034
++++ 19604034 (sv)
+@@ -0,0 +1,2 @@
++Pilot
++Spara
+--- 19604035
++++ 19604035 (sv)
+@@ -0,0 +1,2 @@
++LK8000
++Inställning
+--- 19604036
++++ 19604036 (sv)
+@@ -0,0 +1,2 @@
++System-
++inställning
+--- 19604037
++++ 19604037 (sv)
+@@ -0,0 +1,2 @@
++Anpassad
++meny
+--- 19604038
++++ 19604038 (sv)
+@@ -0,0 +1,2 @@
++Rensa
++alternativ
+--- 19604039
++++ 19604039 (sv)
+@@ -0,0 +1 @@
++Position
+--- 19604040
++++ 19604040 (sv)
+@@ -0,0 +1 @@
++Enh. A
+--- 19604041
++++ 19604041 (sv)
+@@ -0,0 +1 @@
++Enh. B
+--- 19604042
++++ 19604042 (sv)
+@@ -0,0 +1,2 @@
++Rotera C-Probe 360° runt dess tre axlar
++Ordningen och riktningen saknar betydelse
+--- 19604043
++++ 19604043 (sv)
+@@ -0,0 +1 @@
++Konfiguration av enhet A
+--- 19604044
++++ 19604044 (sv)
+@@ -0,0 +1 @@
++Konfiguration av enhet B
+--- 19604045
++++ 19604045 (sv)
+@@ -0,0 +1 @@
++Inträde
+--- 19604046
++++ 19604046 (sv)
+@@ -0,0 +1 @@
++Utträde
+--- 19604047
++++ 19604047 (sv)
+@@ -0,0 +1 @@
++Utträde/inträde
+--- 19604048
++++ 19604048 (sv)
+@@ -0,0 +1 @@
++Bil, cykel och vandring
+--- 19604049
++++ 19604049 (sv)
+@@ -0,0 +1 @@
++i termik
+--- 19604050
++++ 19604050 (sv)
+@@ -0,0 +1 @@
++i termik och marsch
+--- 19604051
++++ 19604051 (sv)
+@@ -0,0 +1,2 @@
++T>
++Brytpunktscentrum
+--- 19604052
++++ 19604052 (sv)
+@@ -0,0 +1 @@
++Stängningstid för start
+--- 19604053
++++ 19604053 (sv)
+@@ -0,0 +1,2 @@
++IGC
++Skicka fil
+--- 19604054
++++ 19604054 (sv)
+@@ -0,0 +1 @@
++Skicka
+--- 19604055
++++ 19604055 (sv)
+@@ -0,0 +1 @@
++Skicka IGC-fil
+--- 19604056
++++ 19604056 (sv)
+@@ -0,0 +1 @@
++Välj enhet
+--- 19604057
++++ 19604057 (sv)
+@@ -0,0 +1 @@
++Mata ut QNH
+--- 19604058
++++ 19604058 (sv)
+@@ -0,0 +1 @@
++Lyfttröskel
+--- 19604059
++++ 19604059 (sv)
+@@ -0,0 +1 @@
++Frånslagströskel för lyft
+--- 19604060
++++ 19604060 (sv)
+@@ -0,0 +1 @@
++Sänktröskel
+--- 19604061
++++ 19604061 (sv)
+@@ -0,0 +1 @@
++Frånslagströskel för sjunk
+--- 19604062
++++ 19604062 (sv)
+@@ -0,0 +1 @@
++Positionsbrus
+--- 19604063
++++ 19604063 (sv)
+@@ -0,0 +1 @@
++Grundfrekvens för lyft
+--- 19604064
++++ 19604064 (sv)
+@@ -0,0 +1 @@
++Frekvensökning för lyft
+--- 19604065
++++ 19604065 (sv)
+@@ -0,0 +1 @@
++Grundfrekvens för sjunk
+--- 19604066
++++ 19604066 (sv)
+@@ -0,0 +1 @@
++Frekvensökning för sjunk
+--- 19604067
++++ 19604067 (sv)
+@@ -0,0 +1 @@
++Volym
+--- 19604068
++++ 19604068 (sv)
+@@ -0,0 +1 @@
++Hastighetsfaktor
+--- 19604069
++++ 19604069 (sv)
+@@ -0,0 +1 @@
++Ljud anslutet
+--- 19604070
++++ 19604070 (sv)
+@@ -0,0 +1 @@
++Ljud frånkopplat
+--- 19604071
++++ 19604071 (sv)
+@@ -0,0 +1 @@
++Väntar på Bluetooth
+--- 19604072
++++ 19604072 (sv)
+@@ -0,0 +1 @@
++Utmatningsläge
+--- 19604073
++++ 19604073 (sv)
+@@ -0,0 +1 @@
++Utmatningsfrekvens
+--- 19604086
++++ 19604086 (sv)
+@@ -0,0 +1 @@
++Optimal fart
+--- 19604087
++++ 19604087 (sv)
+@@ -0,0 +1 @@
++Minsta termik
+--- 19604088
++++ 19604088 (sv)
+@@ -0,0 +1 @@
++Cirkel vid ESS
+--- 19604089
++++ 19604089 (sv)
+@@ -0,0 +1 @@
++Avstånd till nästa radie
+--- 19604090
++++ 19604090 (sv)
+@@ -0,0 +1 @@
++Radavst.
+--- 19604092
++++ 19604092 (sv)
+@@ -0,0 +1 @@
++Meny
+--- 19604093
++++ 19604093 (sv)
+@@ -0,0 +1,2 @@
++Sida
++Tillbaka
+--- 19604094
++++ 19604094 (sv)
+@@ -0,0 +1,2 @@
++Visa/dölj
++karta
+--- 19604095
++++ 19604095 (sv)
+@@ -0,0 +1,2 @@
++Växla
++landn.pl.
+--- 19604096
++++ 19604096 (sv)
+@@ -0,0 +1 @@
++Landningsplatser
+--- 19604097
++++ 19604097 (sv)
+@@ -0,0 +1,2 @@
++Växla
++gemensamma
+--- 19604098
++++ 19604098 (sv)
+@@ -0,0 +1 @@
++Gemensamma
+--- 19604099
++++ 19604099 (sv)
+@@ -0,0 +1,2 @@
++Visa/dölj
++trafik
+--- 19604100
++++ 19604100 (sv)
+@@ -0,0 +1 @@
++Trafik
+--- 19604101
++++ 19604101 (sv)
+@@ -0,0 +1,2 @@
++Auto-
++zoom
+--- 19604102
++++ 19604102 (sv)
+@@ -0,0 +1,2 @@
++Termik-
++ljud
+--- 19604103
++++ 19604103 (sv)
+@@ -0,0 +1,2 @@
++Flyg till
++hem
+--- 19604104
++++ 19604104 (sv)
+@@ -0,0 +1,2 @@
++Zooma
++ut20
+--- 19604105
++++ 19604105 (sv)
+@@ -0,0 +1,2 @@
++Flera
++mål+
+--- 19604106
++++ 19604106 (sv)
+@@ -0,0 +1,2 @@
++Använd
++HBAR
+--- 19604107
++++ 19604107 (sv)
+@@ -0,0 +1,2 @@
++SIM
++MENY
+--- 19604108
++++ 19604108 (sv)
+@@ -0,0 +1,2 @@
++Luftrums-
++analys
+--- 19604109
++++ 19604109 (sv)
+@@ -0,0 +1,2 @@
++Visa/dölj
++luftrum
+--- 19604110
++++ 19604110 (sv)
+@@ -0,0 +1,2 @@
++Zooma
++in++
+--- 19604111
++++ 19604111 (sv)
+@@ -0,0 +1,2 @@
++Zooma
++ut++
+--- 19604112
++++ 19604112 (sv)
+@@ -0,0 +1,2 @@
++Optimera
++rutt
+--- 19604113
++++ 19604113 (sv)
+@@ -0,0 +1,2 @@
++OLC-
++analys
+--- 19604114
++++ 19604114 (sv)
+@@ -0,0 +1,2 @@
++Färg+
++terräng
+--- 19604115
++++ 19604115 (sv)
+@@ -0,0 +1,2 @@
++Färg-
++terräng
+--- 19604116
++++ 19604116 (sv)
+@@ -0,0 +1,2 @@
++Fri
++flygning
+--- 19604117
++++ 19604117 (sv)
+@@ -0,0 +1,2 @@
++Växla
++aktivering
+--- 19604118
++++ 19604118 (sv)
+@@ -0,0 +1,2 @@
++Växla
++vindros
+--- 19604119
++++ 19604119 (sv)
+@@ -0,0 +1,2 @@
++FLARM-
++radar
+--- 19604120
++++ 19604120 (sv)
+@@ -0,0 +1,2 @@
++Nollställ
++distansmät.
+--- 19604121
++++ 19604121 (sv)
+@@ -0,0 +1,2 @@
++Tvinga
++landad
+--- 19604122
++++ 19604122 (sv)
+@@ -0,0 +1 @@
++AKTIV
+--- 19604123
++++ 19604123 (sv)
+@@ -0,0 +1 @@
++abcd
+--- 19604124
++++ 19604124 (sv)
+@@ -0,0 +1 @@
++Överlägg
+--- 19604125
++++ 19604125 (sv)
+@@ -0,0 +1 @@
++TEXT
+--- 19604126
++++ 19604126 (sv)
+@@ -0,0 +1 @@
++MÄTARE
+--- 19604127
++++ 19604127 (sv)
+@@ -0,0 +1,2 @@
++Nollställ
++tripp
+--- 19604128
++++ 19604128 (sv)
+@@ -0,0 +1,2 @@
++Växla
++sonar
+--- 19604129
++++ 19604129 (sv)
+@@ -0,0 +1,2 @@
++Rita
++bana
+--- 19604130
++++ 19604130 (sv)
+@@ -0,0 +1,2 @@
++Rita
++FAI
+--- 19604131
++++ 19604131 (sv)
+@@ -0,0 +1,2 @@
++Rita inte
++ban-FAI
+--- 19604132
++++ 19604132 (sv)
+@@ -0,0 +1,2 @@
++Rita
++ban-FAI
+--- 19604133
++++ 19604133 (sv)
+@@ -0,0 +1,2 @@
++Sonar
++på
+--- 19604134
++++ 19604134 (sv)
+@@ -0,0 +1,2 @@
++Sonar
++av
+--- 19604135
++++ 19604135 (sv)
+@@ -0,0 +1,2 @@
++Enhets-
++inställning
+--- 19604136
++++ 19604136 (sv)
+@@ -0,0 +1,2 @@
++Spara
++enhet
+--- 19604137
++++ 19604137 (sv)
+@@ -0,0 +1,2 @@
++Återställ
++vy
+--- 19604138
++++ 19604138 (sv)
+@@ -0,0 +1 @@
++28/45 FAI-tröskel
+--- 19604139
++++ 19604139 (sv)
+@@ -0,0 +1 @@
++Inget närliggande objekt hittades!
+--- 19604140
++++ 19604140 (sv)
+@@ -0,0 +1 @@
++Visningsläge
+--- 19604141
++++ 19604141 (sv)
+@@ -0,0 +1 @@
++Externt ljud
+--- 19604142
++++ 19604142 (sv)
+@@ -0,0 +1,2 @@
++Optimerings-
++läge
+--- 19604143
++++ 19604143 (sv)
+@@ -0,0 +1 @@
++MANUELL
+--- 19604144
++++ 19604144 (sv)
+@@ -0,0 +1 @@
++AUTO TERMIKFLYGNING
+--- 19604145
++++ 19604145 (sv)
+@@ -0,0 +1 @@
++HELAUTOMATISKT
+--- 19604146
++++ 19604146 (sv)
+@@ -0,0 +1 @@
++XC fri flygning, distans
+--- 19604147
++++ 19604147 (sv)
+@@ -0,0 +1 @@
++XC fri flygning, poäng
+--- 19604148
++++ 19604148 (sv)
+@@ -0,0 +1 @@
++XC fri triangel, distans
+--- 19604149
++++ 19604149 (sv)
+@@ -0,0 +1 @@
++XC fri triangel, poäng
+--- 19604150
++++ 19604150 (sv)
+@@ -0,0 +1 @@
++XC FAI-triangel, distans
+--- 19604151
++++ 19604151 (sv)
+@@ -0,0 +1 @@
++XC FAI-triangel, poäng
+--- 19604152
++++ 19604152 (sv)
+@@ -0,0 +1 @@
++XC bästa distans
+--- 19604153
++++ 19604153 (sv)
+@@ -0,0 +1 @@
++XC bästa poäng
+--- 19604154
++++ 19604154 (sv)
+@@ -0,0 +1 @@
++XC triangelns slutningsavstånd
+--- 19604155
++++ 19604155 (sv)
+@@ -0,0 +1 @@
++XC triangelns slutning %
+--- 19604156
++++ 19604156 (sv)
+@@ -0,0 +1 @@
++XC beräknad triangeldistans
+--- 19604157
++++ 19604157 (sv)
+@@ -0,0 +1 @@
++FRI Dist
+--- 19604158
++++ 19604158 (sv)
+@@ -0,0 +1 @@
++FRI Png
+--- 19604159
++++ 19604159 (sv)
+@@ -0,0 +1 @@
++TRI Dist
+--- 19604160
++++ 19604160 (sv)
+@@ -0,0 +1 @@
++TRI Png
+--- 19604161
++++ 19604161 (sv)
+@@ -0,0 +1 @@
++FAI Dist
+--- 19604162
++++ 19604162 (sv)
+@@ -0,0 +1 @@
++FAI Png
+--- 19604163
++++ 19604163 (sv)
+@@ -0,0 +1 @@
++XC Dist
+--- 19604164
++++ 19604164 (sv)
+@@ -0,0 +1 @@
++XC Png
+--- 19604165
++++ 19604165 (sv)
+@@ -0,0 +1 @@
++XC S
+--- 19604166
++++ 19604166 (sv)
+@@ -0,0 +1 @@
++XC S%
+--- 19604167
++++ 19604167 (sv)
+@@ -0,0 +1 @@
++XC Dist*
+--- 19604168
++++ 19604168 (sv)
+@@ -0,0 +1 @@
++XC medelfart
+--- 19604169
++++ 19604169 (sv)
+@@ -0,0 +1 @@
++XC Fart
+--- 19604170
++++ 19604170 (sv)
+@@ -0,0 +1 @@
++Tävling
+--- 19604171
++++ 19604171 (sv)
+@@ -0,0 +1 @@
++Höjdkurva
+--- 19604172
++++ 19604172 (sv)
+@@ -0,0 +1 @@
++T
+--- 19604173
++++ 19604173 (sv)
+@@ -0,0 +1 @@
++F
+--- 19604174
++++ 19604174 (sv)
+@@ -0,0 +1 @@
++STÄLLVARNINGEN ÄR NU AVSTÄNGD!
+--- 19604175
++++ 19604175 (sv)
+@@ -0,0 +1 @@
++Spara körinställningar
+--- 19604176
++++ 19604176 (sv)
+@@ -0,0 +1,2 @@
++Ställ in
++radio
+--- 19604177
++++ 19604177 (sv)
+@@ -0,0 +1 @@
++Radioinställningar
+--- 19604178
++++ 19604178 (sv)
+@@ -0,0 +1 @@
++Frekvens
+--- 19604179
++++ 19604179 (sv)
+@@ -0,0 +1 @@
++RADIO
+--- 19604180
++++ 19604180 (sv)
+@@ -0,0 +1 @@
++Vol
+--- 19604181
++++ 19604181 (sv)
+@@ -0,0 +1 @@
++Spärr
+--- 19604182
++++ 19604182 (sv)
+@@ -0,0 +1 @@
++Fart för maximal effektivitet
+--- 19604183
++++ 19604183 (sv)
+@@ -0,0 +1 @@
++FmaxEff
+--- 19604184
++++ 19604184 (sv)
+@@ -0,0 +1 @@
++Önskad erforderlig effektivitet
+--- 19604185
++++ 19604185 (sv)
+@@ -0,0 +1 @@
++E-mål
+--- 19604186
++++ 19604186 (sv)
+@@ -0,0 +1 @@
++Flygplanssymbol
+--- 19604187
++++ 19604187 (sv)
+@@ -0,0 +1 @@
++Triangel
+--- 19604188
++++ 19604188 (sv)
+@@ -0,0 +1 @@
++Skärmflygare
+--- 19604189
++++ 19604189 (sv)
+@@ -0,0 +1 @@
++Drakflygare
+--- 19604190
++++ 19604190 (sv)
+@@ -0,0 +1 @@
++Stor segelflygare
+--- 19604191
++++ 19604191 (sv)
+@@ -0,0 +1 @@
++Flygplan
+--- 19604192
++++ 19604192 (sv)
+@@ -0,0 +1 @@
++Aktivera radar
+--- 19604193
++++ 19604193 (sv)
+@@ -0,0 +1 @@
++QNE-höjd
+--- 19604194
++++ 19604194 (sv)
+@@ -0,0 +1 @@
++QNE
+--- 19604195
++++ 19604195 (sv)
+@@ -0,0 +1 @@
++Liten segelflygare
+--- 19604196
++++ 19604196 (sv)
+@@ -0,0 +1 @@
++Ädelsten
+--- 19604197
++++ 19604197 (sv)
+@@ -0,0 +1 @@
++Bitmapp
+--- 19604200
++++ 19604200 (sv)
+@@ -0,0 +1 @@
++Skärmorientering
+--- 19604201
++++ 19604201 (sv)
+@@ -0,0 +1 @@
++Svart segelflygare
+--- 19604202
++++ 19604202 (sv)
+@@ -0,0 +1 @@
++Stor svart segelflygare
+--- 19604203
++++ 19604203 (sv)
+@@ -0,0 +1 @@
++Spårningsläge
+--- 19604204
++++ 19604204 (sv)
+@@ -0,0 +1 @@
++Endast under flygning (standard)
+--- 19604205
++++ 19604205 (sv)
+@@ -0,0 +1 @@
++Permanent
+--- 19604206
++++ 19604206 (sv)
+@@ -0,0 +1 @@
++ICAO-kod
+--- 19604207
++++ 19604207 (sv)
+@@ -0,0 +1,2 @@
++Slå upp
++luftrum
+--- 19604208
++++ 19604208 (sv)
+@@ -0,0 +1 @@
++Luftrumsfiler
+--- 19604210
++++ 19604210 (sv)
+@@ -0,0 +1 @@
++Brytpunktsfiler
+--- 19604212
++++ 19604212 (sv)
+@@ -0,0 +1 @@
++Fil
+--- 19604213
++++ 19604213 (sv)
+@@ -0,0 +1 @@
++inkl. brytpunkter och luftrum
+--- 19604214
++++ 19604214 (sv)
+@@ -0,0 +1 @@
++exkl. brytpunkter och luftrum
+--- 19604215
++++ 19604215 (sv)
+@@ -0,0 +1 @@
++och
+--- 19604216
++++ 19604216 (sv)
+@@ -0,0 +1 @@
++är identiska
+--- 19604217
++++ 19604217 (sv)
+@@ -0,0 +1 @@
++luftrum uteslutna!
+--- 19604218
++++ 19604218 (sv)
+@@ -0,0 +1 @@
++Utanför terrängområdet
+--- 19604219
++++ 19604219 (sv)
+@@ -0,0 +1 @@
++Mål upp
+--- 19604220
++++ 19604220 (sv)
+@@ -0,0 +1 @@
++M
+--- 19604254
++++ 19604254 (sv)
+@@ -0,0 +1 @@
++Kartsymboler
+--- 19604255
++++ 19604255 (sv)
+@@ -0,0 +1 @@
++UTF8
+--- 19604256
++++ 19604256 (sv)
+@@ -0,0 +1 @@
++GND
+--- 19604257
++++ 19604257 (sv)
+@@ -0,0 +1,2 @@
++Rita XC
++AV
+--- 19604258
++++ 19604258 (sv)
+@@ -0,0 +1,2 @@
++Rita XC
++PÅ
+--- 19604259
++++ 19604259 (sv)
+@@ -0,0 +1 @@
++Växla XC-ritning
+--- 19604260
++++ 19604260 (sv)
+@@ -0,0 +1 @@
++Jordmodell
+--- 19604261
++++ 19604261 (sv)
+@@ -0,0 +1 @@
++Fel: Porten öppnades inte!
+--- 19604262
++++ 19604262 (sv)
+@@ -0,0 +1 @@
++Konfiguration av enhet C
+--- 19604263
++++ 19604263 (sv)
+@@ -0,0 +1 @@
++Konfiguration av enhet D
+--- 19604264
++++ 19604264 (sv)
+@@ -0,0 +1 @@
++Konfiguration av enhet E
+--- 19604265
++++ 19604265 (sv)
+@@ -0,0 +1 @@
++Konfiguration av enhet F
+--- 19604266
++++ 19604266 (sv)
+@@ -0,0 +1 @@
++FLARM-konfiguration
+--- 19604267
++++ 19604267 (sv)
+@@ -0,0 +1 @@
++IGC-hämtning
+--- 19604268
++++ 19604268 (sv)
+@@ -0,0 +1 @@
++Starta om
+--- 19604269
++++ 19604269 (sv)
+@@ -0,0 +1 @@
++Hämtar
+--- 19604270
++++ 19604270 (sv)
+@@ -0,0 +1,2 @@
++Ingen FLARM-enhet hittades!
++(eller omstart pågår)
+--- 19604271
++++ 19604271 (sv)
+@@ -0,0 +1 @@
++Avbryt hämtning
+--- 19604272
++++ 19604272 (sv)
+@@ -0,0 +1 @@
++Återställ FLARM
+--- 19604273
++++ 19604273 (sv)
+@@ -0,0 +1 @@
++Hämta
+--- 19604274
++++ 19604274 (sv)
+@@ -0,0 +1 @@
++Eget FLARM-ID:
+--- 19604275
++++ 19604275 (sv)
+@@ -0,0 +1 @@
++IGC-filen har hämtats!
+--- 19604276
++++ 19604276 (sv)
+@@ -0,0 +1 @@
++Fel: Mottagningen tog för lång tid!
+--- 19604277
++++ 19604277 (sv)
+@@ -0,0 +1 @@
++Fel: CRC-kontrollsumman stämmer inte!
+--- 19604278
++++ 19604278 (sv)
+@@ -0,0 +1 @@
++Fel: Ogiltigt filnamn!
+--- 19604279
++++ 19604279 (sv)
+@@ -0,0 +1 @@
++Fel: Kan inte öppna filen!
+--- 19604280
++++ 19604280 (sv)
+@@ -0,0 +1 @@
++Fel: Kommunikationens tidsgräns överskreds!
+--- 19604281
++++ 19604281 (sv)
+@@ -0,0 +1 @@
++Fel: Okänt
+--- 19604282
++++ 19604282 (sv)
+@@ -0,0 +1,2 @@
++FLARM behöver startas om för normal drift
++Starta om nu?
+--- 19604283
++++ 19604283 (sv)
+@@ -0,0 +1 @@
++Konf.
+--- 19604284
++++ 19604284 (sv)
+@@ -0,0 +1 @@
++IGC-hämtningen avbröts!
+--- 19604285
++++ 19604285 (sv)
+@@ -0,0 +1,2 @@
++Filen finns redan
++Hämta ändå?
+--- 19604286
++++ 19604286 (sv)
+@@ -0,0 +1 @@
++Avbryta hämtningen?
+--- 19604287
++++ 19604287 (sv)
+@@ -0,0 +1 @@
++Det här alternativet är låst under flygning!
+--- 19604288
++++ 19604288 (sv)
+@@ -0,0 +1 @@
++Sidoläge Spår MM1
+--- 19604289
++++ 19604289 (sv)
+@@ -0,0 +1 @@
++Sidoläge Mål MM2
+--- 19604290
++++ 19604290 (sv)
+@@ -0,0 +1 @@
++Sidoläge Luftrum MM3
+--- 19604291
++++ 19604291 (sv)
+@@ -0,0 +1 @@
++Visuellt glid MM4
+--- 19604292
++++ 19604292 (sv)
+@@ -0,0 +1 @@
++FLARM-radar MM5
+--- 19604293
++++ 19604293 (sv)
+@@ -0,0 +1 @@
++Maximal autozoomnivå
+--- 19604294
++++ 19604294 (sv)
+@@ -0,0 +1 @@
++Visa FAI-hjälp
+--- 19604295
++++ 19604295 (sv)
+@@ -0,0 +1 @@
++Rita XC-triangel
+--- 19604296
++++ 19604296 (sv)
+@@ -0,0 +1 @@
++Förfluten tid på banan
+--- 19604297
++++ 19604297 (sv)
+@@ -0,0 +1 @@
++Bantid
+--- 19604298
++++ 19604298 (sv)
+@@ -0,0 +1 @@
++Rutt
+--- 19604299
++++ 19604299 (sv)
+@@ -0,0 +1 @@
++Mål
+--- 19604301
++++ 19604301 (sv)
+@@ -0,0 +1 @@
++Triangel
+--- 19604302
++++ 19604302 (sv)
+@@ -0,0 +1 @@
++3 p
+--- 19604303
++++ 19604303 (sv)
+@@ -0,0 +1 @@
++4 p
+--- 19604304
++++ 19604304 (sv)
+@@ -0,0 +1 @@
++5 p
+--- 19604305
++++ 19604305 (sv)
+@@ -0,0 +1 @@
++6 p
+--- 19604306
++++ 19604306 (sv)
+@@ -0,0 +1 @@
++Flera p
+--- 19604307
++++ 19604307 (sv)
+@@ -0,0 +1 @@
++MC
+--- 19604308
++++ 19604308 (sv)
+@@ -0,0 +1 @@
++BAL
+--- 19604309
++++ 19604309 (sv)
+@@ -0,0 +1 @@
++BUGS
+--- 19604310
++++ 19604310 (sv)
+@@ -0,0 +1 @@
++STF-SW
+--- 19604311
++++ 19604311 (sv)
+@@ -0,0 +1 @@
++VIND
+--- 19604312
++++ 19604312 (sv)
+@@ -0,0 +1 @@
++IN
+--- 19604313
++++ 19604313 (sv)
+@@ -0,0 +1 @@
++UT
+--- 19604314
++++ 19604314 (sv)
+@@ -0,0 +1 @@
++IN & UT
+--- 19604315
++++ 19604315 (sv)
+@@ -0,0 +1 @@
++BARO
+--- 19604316
++++ 19604316 (sv)
+@@ -0,0 +1 @@
++FART
+--- 19604317
++++ 19604317 (sv)
+@@ -0,0 +1 @@
++VARIO
+--- 19604318
++++ 19604318 (sv)
+@@ -0,0 +1 @@
++R-MÅL
+--- 19604319
++++ 19604319 (sv)
+@@ -0,0 +1 @@
++RADIO
+--- 19604320
++++ 19604320 (sv)
+@@ -0,0 +1 @@
++TRAFIK
+--- 19604321
++++ 19604321 (sv)
+@@ -0,0 +1 @@
++GYRO
+--- 19604322
++++ 19604322 (sv)
+@@ -0,0 +1 @@
++G-KRAFT
+--- 19604323
++++ 19604323 (sv)
+@@ -0,0 +1 @@
++OAT
+--- 19604324
++++ 19604324 (sv)
+@@ -0,0 +1 @@
++BAT1
+--- 19604325
++++ 19604325 (sv)
+@@ -0,0 +1 @@
++BAT2
+--- 19604326
++++ 19604326 (sv)
+@@ -0,0 +1 @@
++POLÄR
+--- 19604327
++++ 19604327 (sv)
+@@ -0,0 +1 @@
++Värden
+--- 19604328
++++ 19604328 (sv)
+@@ -0,0 +1 @@
++Riktning
+--- 19604329
++++ 19604329 (sv)
+@@ -0,0 +1 @@
++EXT mål
+--- 19604331
++++ 19604331 (sv)
+@@ -0,0 +1 @@
++Erforderlig effektivitet och ankomsthöjd
+--- 19604332
++++ 19604332 (sv)
+@@ -0,0 +1 @@
++QNH-höjd vid ankomst till valt mål
+--- 19604333
++++ 19604333 (sv)
+@@ -0,0 +1 @@
++MålQNH
+--- 19604334
++++ 19604334 (sv)
+@@ -0,0 +1 @@
++heightSensitivityDm (dm)
+--- 19604335
++++ 19604335 (sv)
+@@ -0,0 +1 @@
++Hur långt du måste förflytta dig i dm för att återställa inaktivitetstimern
+--- 19604336
++++ 19604336 (sv)
+@@ -0,0 +1 @@
++heightSeconds (s)
+--- 19604337
++++ 19604337 (sv)
+@@ -0,0 +1 @@
++Tidsgräns för inaktivitet
+--- 19604338
++++ 19604338 (sv)
+@@ -0,0 +1 @@
++greenLED
+--- 19604339
++++ 19604339 (sv)
+@@ -0,0 +1 @@
++Markera för att få den gröna lysdioden att blinka vid pip
+--- 19604340
++++ 19604340 (sv)
+@@ -0,0 +1 @@
++useAudioBuzzer
+--- 19604341
++++ 19604341 (sv)
+@@ -0,0 +1 @@
++Markera för att använda den experimentella ljudsummerfunktionen
+--- 19604342
++++ 19604342 (sv)
+@@ -0,0 +1 @@
++buzzerThreshold (m/s)
+--- 19604343
++++ 19604343 (sv)
+@@ -0,0 +1 @@
++Värdet i m/s under liftThreshold där summern börjar ljuda.
+--- 19604344
++++ 19604344 (sv)
+@@ -0,0 +1 @@
++usePitot
+--- 19604345
++++ 19604345 (sv)
+@@ -0,0 +1 @@
++Markera för att använda det experimentella pitotröret MS4525DO som är anslutet via I2C
+--- 19604346
++++ 19604346 (sv)
+@@ -0,0 +1 @@
++uart1BRG
+--- 19604347
++++ 19604347 (sv)
+@@ -0,0 +1 @@
++BRG-inställning för UART1, baud = 2000000/(BRG-1) (standardvärdet 207 ger cirka 9600 baud)
+--- 19604348
++++ 19604348 (sv)
+@@ -0,0 +1 @@
++uart2BRG
+--- 19604349
++++ 19604349 (sv)
+@@ -0,0 +1 @@
++BRG-inställning för UART1, baud = 2000000/(BRG-1) (standardvärdet 34 ger cirka 57,6 kbaud)
+--- 19604350
++++ 19604350 (sv)
+@@ -0,0 +1 @@
++uartPassthrough
+--- 19604351
++++ 19604351 (sv)
+@@ -0,0 +1 @@
++Markera för att vidarebefordra data från U2 till U1
+--- 19604352
++++ 19604352 (sv)
+@@ -0,0 +1 @@
++uart1Raw
+--- 19604353
++++ 19604353 (sv)
+@@ -0,0 +1 @@
++T-TRGT
+--- 19604354
++++ 19604354 (sv)
+@@ -0,0 +1 @@
++Markera för att överföra U1-data rått i stället för radvis
+--- 19604355
++++ 19604355 (sv)
+@@ -0,0 +1,6 @@
++MC     
++Ta emot eller skicka MC-inställningen från eller till LX-enheter
++OFF: inget utbyte av McCready-data
++IN: ta emot MC från extern LX-enhet
++OUT: skicka MC-data till extern LX-enhet
++IO & OUT: dubbelriktat utbyte
+--- 19604356
++++ 19604356 (sv)
+@@ -0,0 +1,7 @@
++R-TRGT (ta emot mål)
++Ta emot målinformation från LX-enheter. LK8000 kan ta emot navigeringsmålet från en extern enhet.
++OFF: inget utbyte av måldata
++$PLXVTARG: ta emot $PLXVTARG-meningar från enheten
++$GPRMB: ta emot $GPRMB-meningar från enheten. Brytpunkten används som alternativdestination 2 och anges med ett inledande ^ (t.ex. ^TARGET)
++
++Använd om möjligt $PLXVTARG eftersom den innehåller målets höjd.
+--- 19604357
++++ 19604357 (sv)
+@@ -0,0 +1,5 @@
++BAL    
++Ta emot eller skicka ballastinställningen från eller till LX-enheter
++OFF: inget utbyte av ballastdata
++IN: ta emot ballast från enheten
++OUT: skicka till enheten IOOUT dubbelriktat utbyte
+--- 19604358
++++ 19604358 (sv)
+@@ -0,0 +1,4 @@
++GYRO   
++Aktivera eller inaktivera mottagning av gyroskopvärden från extern enhet
++OFF: ingen mottagning av gyrodata
++IN: ta emot gyrodata från enheten 
+--- 19604359
++++ 19604359 (sv)
+@@ -0,0 +1,5 @@
++BUGS   
++Ta emot eller skicka inställningen BUGS (försämring av glideffektiviteten i %) från eller till LX-enheter
++OFF: inget datautbyte
++IN: ta emot från enheten
++OUT: skicka till enheten IOOUT dubbelriktat utbyte
+--- 19604360
++++ 19604360 (sv)
+@@ -0,0 +1,2 @@
++OAT    
++Aktivera eller inaktivera mottagning av utelufttemperatur (OAT) från extern enhet
+--- 19604361
++++ 19604361 (sv)
+@@ -0,0 +1,5 @@
++WIND   
++Ta emot eller skicka status för navigeringens STF-omkopplare (Sollfahrt)
++OFF: LK8000 och LX-enheten har separata STF-reglage
++IN: LX-enheten styr LK8000:s STF-/cirklingsläge
++OUT: LK8000 ändrar STF-omkopplarens läge (om det är tillåtet och möjligt, kräver en tryckknapp eller öppen anslutning till STF-omkopplaren)
+--- 19604362
++++ 19604362 (sv)
+@@ -0,0 +1,4 @@
++BAT1   
++Aktivera eller inaktivera mottagning av batteri 1-värden från extern enhet
++OFF: ignorera värdet
++IN: hämta värdet från LX-enheten
+--- 19604363
++++ 19604363 (sv)
+@@ -0,0 +1,2 @@
++WIND   
++Ta emot eller skicka vindinformation OFF: hämta inte vindinformation från LX-enheten ON: ta emot vindinformation. LK8000 använder extern vind för beräkningar endast när det har angetts i vindinställningarna
+--- 19604364
++++ 19604364 (sv)
+@@ -0,0 +1,4 @@
++BAT2   
++Aktivera eller inaktivera mottagning av batteri 2-värden från extern enhet
++OFF: ignorera värdet
++IN:hämta värdet från LX-enheten
+--- 19604365
++++ 19604365 (sv)
+@@ -0,0 +1,4 @@
++BARO   
++Aktivera eller inaktivera mottagning av barometertryck från extern LX-enhet
++ OFF: hämta det inte
++ON: använd barometertrycket från den externa LX-enheten
+--- 19604366
++++ 19604366 (sv)
+@@ -0,0 +1,2 @@
++POLAR  
++Aktivera eller inaktivera mottagning av glidpolärens koefficienter från extern LX-enhet (stöds ännu inte)
+--- 19604367
++++ 19604367 (sv)
+@@ -0,0 +1,2 @@
++SPEED  
++Aktivera eller inaktivera mottagning av fart (IAS) från extern LX-enhet
+--- 19604368
++++ 19604368 (sv)
+@@ -0,0 +1,4 @@
++DIRECT 
++Aktivera eller inaktivera direktlänken för att vidarebefordra bandeklarationer till loggaren
++OFF: om loggaren ingår i LX-enheten (t.ex. LX S100)
++ON: för extern loggare ansluten till LX-enheten (t.ex. LX V7 
+--- 19604369
++++ 19604369 (sv)
+@@ -0,0 +1,2 @@
++VARIO  
++Aktivera eller inaktivera mottagning av variometervärden från extern LX-enhet
+--- 19604370
++++ 19604370 (sv)
+@@ -0,0 +1,5 @@
++T-TRGT (skicka mål)
++Skicka information om navigeringens målbrytpunkt till LX-kompatibla enheter. Navigeringsmålet kan skickas med protokollets $PLXVTARG- eller $GPRMB-meningar.
++OFF: inga måldata skickas
++$PLXVTARG: skicka till enheten med $PLXVTARG-protokollets meningar
++$GPRMB: skicka till enheten med $GPRMB-protokollets meningar. Använd om möjligt $PLXVTARG eftersom den innehåller målets höjd.
+--- 21548021
++++ 21548021 (sv)
+@@ -0,0 +1 @@
++Ingen enhet hittades
+--- 21548022
++++ 21548022 (sv)
+@@ -0,0 +1 @@
++Felaktigt svar på block
+--- 21548023
++++ 21548023 (sv)
+@@ -0,0 +1 @@
++Riktningsskillnad för flera mål 
+--- 21548024
++++ 21548024 (sv)
+@@ -0,0 +1 @@
++SkillMtg
+--- 23097536
++++ 23097536 (sv)
+@@ -0,0 +1,2 @@
++[Atn1 QNH Arrival]
++Visar ankomsthöjden enligt QNH (absolut höjd, inte höjd över marken) vid alternativ 1 med aktuellt MC. Säkerhetshöjden ingår inte och värdet kan vara negativt eller positivt men under marknivån.
+--- 23097537
++++ 23097537 (sv)
+@@ -0,0 +1 @@
++QNH vid ankomst till alternativ 1
+--- 23097538
++++ 23097538 (sv)
+@@ -0,0 +1 @@
++Atn1QNH
+--- 23629066
++++ 23629066 (sv)
+@@ -0,0 +1 @@
++RADIO UPPTÄCKT
+--- 24525115
++++ 24525115 (sv)
+@@ -0,0 +1,6 @@
++[Task Type]
++[Default]
++[AAT]
++Aktiverar AAT-banor. När funktionen är aktiverad kan observationsparametrarna för AAT ställas in för varje brytpunkt.
++[Grand Prix / Race To Goal]
++Vanlig bantyp för skärmflygare eller Grand Prix-bantyp för segelflygplan.
+--- 24525116
++++ 24525116 (sv)
+@@ -0,0 +1 @@
++Grand Prix
+--- 24525117
++++ 24525117 (sv)
+@@ -0,0 +1 @@
++Lopp till mål / minimitid
+--- 24525118
++++ 24525118 (sv)
+@@ -0,0 +1 @@
++Standard
+--- 24525119
++++ 24525119 (sv)
+@@ -0,0 +1 @@
++Bantyp
+--- 24525120
++++ 24525120 (sv)
+@@ -0,0 +1 @@
++AAT
+--- 26030644
++++ 26030644 (sv)
+@@ -0,0 +1 @@
++Ogiltig radiofrekvens/kanal!
+--- 26030645
++++ 26030645 (sv)
+@@ -0,0 +1 @@
++Inmatningsfel
+--- 26220564
++++ 26220564 (sv)
+@@ -0,0 +1,4 @@
++Rådata:
++[ON] spela upp byte för byte
++
++[OFF] spela upp 1 NMEA-mening per rad i filen
+--- 26220565
++++ 26220565 (sv)
+@@ -0,0 +1,4 @@
++Synkronisera med:
++[Timer] enkel fördröjning utan tidssynkronisering
++[$GPRMC] synkronisera uppspelningstiden med $GPRMC-meningen
++[$GPGGA] synkronisera uppspelningstiden med $GPGGA-meningen
+--- 26220566
++++ 26220566 (sv)
+@@ -0,0 +1 @@
++Rådata
+--- 26220567
++++ 26220567 (sv)
+@@ -0,0 +1 @@
++Synkronisera med
+--- 26220568
++++ 26220568 (sv)
+@@ -0,0 +1 @@
++Timer
+--- 26220569
++++ 26220569 (sv)
+@@ -0,0 +1 @@
++NMEA-uppspelning
+--- 26258865
++++ 26258865 (sv)
+@@ -0,0 +1 @@
++Erforderlig effektivitet till hem
+--- 26258866
++++ 26258866 (sv)
+@@ -0,0 +1 @@
++Hem.E
+--- 26258867
++++ 26258867 (sv)
+@@ -0,0 +1 @@
++Avstånd hem (NM)
+--- 26258868
++++ 26258868 (sv)
+@@ -0,0 +1 @@
++Hem NM
+--- 26258869
++++ 26258869 (sv)
+@@ -0,0 +1 @@
++Riktning hem
+--- 26258870
++++ 26258870 (sv)
+@@ -0,0 +1 @@
++Riktn. hem
+--- 27412223
++++ 27412223 (sv)
+@@ -0,0 +1,2 @@
++Ljudvariometer:
++ endast tillgänglig på Android-enheter med barometer
+--- 27412224
++++ 27412224 (sv)
+@@ -0,0 +1 @@
++Ljudvariometer
+--- 30569004
++++ 30569004 (sv)
+@@ -0,0 +1 @@
++Välj aktiv/standby
+--- 30569005
++++ 30569005 (sv)
+@@ -0,0 +1 @@
++Aktiv station
+--- 30569006
++++ 30569006 (sv)
+@@ -0,0 +1 @@
++Standbystation
+--- 76023728
++++ 76023728 (sv)
+@@ -0,0 +1 @@
++XC-TYP
+--- 76023729
++++ 76023729 (sv)
+@@ -0,0 +1,4 @@
++[XC TYPE]
++XC-typen för den tävling som gett högst poäng (FAI-triangel, fri triangel, fri flygning).
++visas som en ikon
++Dessa data är endast tillgängliga om en extra XC-tävlingsmotor är aktiverad i systemmeny 22
+--- 76023730
++++ 76023730 (sv)
+@@ -0,0 +1 @@
++FF
+--- 76023731
++++ 76023731 (sv)
+@@ -0,0 +1 @@
++FT
+--- 76023732
++++ 76023732 (sv)
+@@ -0,0 +1 @@
++FAI
+--- 76505114
++++ 76505114 (sv)
+@@ -0,0 +1 @@
++Hämtningshanterare …
+--- 81390575
++++ 81390575 (sv)
+@@ -0,0 +1 @@
++McCready-inställning
+--- 81390576
++++ 81390576 (sv)
+@@ -0,0 +1 @@
++XCREMOTE STARTAR OM 2 SEKUNDER
+--- 120467292
++++ 120467292 (sv)
+@@ -0,0 +1,6 @@
++[FFVL Tracker Id]
++Hur fungerar FFVL-spårningen ”VLSafe”?
++FFVL har publicerat ett spårningsverktyg (API) som gör att tillverkare och utvecklare av spårningsappar kan skicka den senaste GPS-positionen för medlemmar som flyger eller vandrar och flyger till FFVL. Syftet är att förkorta räddningsinsatsernas väntetid och rädda liv. Piloten kan läsa sin senaste position (och familjen om piloten delar sina inloggningsuppgifter), liksom klubbledare och skolinstruktörer. Inom kort ska funktionen göra det möjligt för grupper (klubbar, lag) att dela sina positioner.
++Varje FFVL-medlem har nu en ”tracking key” (se tracker på intranätets sida intranet.ffvl.fr) som ska anges i den enhet eller app som stöder FFVL:s spårningssystem.
++
++Vid en olycka där en pilot försvinner kan FFVL och dess tillsynsansvariga komma åt den senast kända GPS-position som pilotens spårare skickat, för räddningstjänstens bruk.
+--- 128683055
++++ 128683055 (sv)
+@@ -0,0 +1 @@
++Hjärtfrekvens
+--- 128683056
++++ 128683056 (sv)
+@@ -0,0 +1 @@
++❤
+--- 128683057
++++ 128683057 (sv)
+@@ -0,0 +1,2 @@
++[Heart Rate]
++Pilotens hjärtfrekvens i slag per minut
+--- 131391165
++++ 131391165 (sv)
+@@ -0,0 +1 @@
++Genomsnittlig markfart
+--- 131391166
++++ 131391166 (sv)
+@@ -0,0 +1 @@
++GenMarkFart
+--- 131391167
++++ 131391167 (sv)
+@@ -0,0 +1 @@
++⌛GenMarkFart
+--- 131391168
++++ 131391168 (sv)
+@@ -0,0 +1,3 @@
++[Average Ground Speed]
++Genomsnittlig markfart beräknas i realtid för de senaste sekunderna enligt perioden för genomsnittlig effektivitet.
++Beräkningen blir möjlig efter en viss flygtid. Fram till dess visas markfarten (inte genomsnittet) och ett timglas.
+--- 132131814
++++ 132131814 (sv)
+@@ -0,0 +1 @@
++Återstående tid till nästa med genomsnittlig markfart
+--- 132131815
++++ 132131815 (sv)
+@@ -0,0 +1 @@
++NästaGenTid
+--- 132131816
++++ 132131816 (sv)
+@@ -0,0 +1,2 @@
++[Next Time To Go for AVG GS]
++Återstående tid till nästa punkt beräknad med genomsnittlig markfart.
+--- 132131817
++++ 132131817 (sv)
+@@ -0,0 +1 @@
++Ankomsttid till nästa med genomsnittlig markfart
+--- 132131818
++++ 132131818 (sv)
+@@ -0,0 +1 @@
++NästaGenAnk
+--- 132131819
++++ 132131819 (sv)
+@@ -0,0 +1,2 @@
++[Next Arrival Time for AVG GS]
++Ankomsttid till nästa punkt beräknad med genomsnittlig markfart.
+--- 151473065
++++ 151473065 (sv)
+@@ -0,0 +1 @@
++S
+--- 156407504
++++ 156407504 (sv)
+@@ -0,0 +1 @@
++Starttyp
+--- 156407505
++++ 156407505 (sv)
+@@ -0,0 +1 @@
++Väntetid
+--- 156407506
++++ 156407506 (sv)
+@@ -0,0 +1 @@
++Startfönster
+--- 156407507
++++ 156407507 (sv)
+@@ -0,0 +1 @@
++NÄSTA STARTPORT ÖPPNAR OM 1 TIMME
+--- 156407508
++++ 156407508 (sv)
+@@ -0,0 +1 @@
++NÄSTA STARTPORT ÖPPNAR OM 30 MINUTER
+--- 156407509
++++ 156407509 (sv)
+@@ -0,0 +1 @@
++NÄSTA STARTPORT ÖPPNAR OM 10 MINUTER
+--- 156407510
++++ 156407510 (sv)
+@@ -0,0 +1 @@
++NÄSTA STARTPORT ÖPPNAR OM 5 MINUTER
+--- 156407511
++++ 156407511 (sv)
+@@ -0,0 +1,2 @@
++"PEV"
++Start
+--- 156407512
++++ 156407512 (sv)
+@@ -0,0 +1 @@
++Pilothändelse vid banstart
+--- 156407513
++++ 156407513 (sv)
+@@ -0,0 +1,4 @@
++[Gate type]
++När som helst: startporten är öppen under hela banan.
++Fast tid: startporten är öppen under en bestämd tid.
++Pilothändelse: startporten öppnas när piloten trycker på knappen.
+--- 156407514
++++ 156407514 (sv)
+@@ -0,0 +1,2 @@
++[Waiting Time]
++Tiden du behöver vänta på att din personliga startport ska öppnas efter att du tryckt på PEV-knappen
+--- 156407515
++++ 156407515 (sv)
+@@ -0,0 +1,2 @@
++[Start Window]
++Hur länge din personliga startport är öppen
+--- 180984683
++++ 180984683 (sv)
+@@ -0,0 +1 @@
++Ogiltig bild
+--- 184246656
++++ 184246656 (sv)
+@@ -0,0 +1 @@
++Intervall
+--- 184246657
++++ 184246657 (sv)
+@@ -0,0 +1 @@
++Server
+--- 184246658
++++ 184246658 (sv)
+@@ -0,0 +1 @@
++Port
+--- 184246659
++++ 184246659 (sv)
+@@ -0,0 +1 @@
++Radar
+--- 184246660
++++ 184246660 (sv)
+@@ -0,0 +1 @@
++ID
+--- 184246661
++++ 184246661 (sv)
+@@ -0,0 +1 @@
++Spårningsnyckel
+--- 184246662
++++ 184246662 (sv)
+@@ -0,0 +1 @@
++Server-URL
+--- 184246663
++++ 184246663 (sv)
+@@ -0,0 +1 @@
++Enhets-ID
+--- 184246664
++++ 184246664 (sv)
+@@ -0,0 +1 @@
++Spårningstyp
+--- 184246665
++++ 184246665 (sv)
+@@ -0,0 +1 @@
++Spårningsprofil
+--- 184246666
++++ 184246666 (sv)
+@@ -0,0 +1 @@
++Ta bort profil?
+--- 185615810
++++ 185615810 (sv)
+@@ -0,0 +1 @@
++Klassfärg
+--- 190229603
++++ 190229603 (sv)
+@@ -0,0 +1 @@
++Inflygning
+--- 190229604
++++ 190229604 (sv)
+@@ -0,0 +1 @@
++Godkänn
+--- 190229606
++++ 190229606 (sv)
+@@ -0,0 +1 @@
++IGNORERA!
+--- 190229608
++++ 190229608 (sv)
+@@ -0,0 +1 @@
++Inflygningsbana
+--- 190229609
++++ 190229609 (sv)
+@@ -0,0 +1 @@
++LK8000 skapar en inflygningsbana utan hänsyn till trafik och terräng. Piloten måste vara maximalt uppmärksam på omgivningen.
+--- 235254412
++++ 235254412 (sv)
+@@ -0,0 +1,4 @@
++Hastighet för NMEA-uppspelning.
++[Timer] skickar varje NMEA-mening i filen: vid 20x blir det 20 meningar per sekund. Vid 0x fortsätter uppspelningen med en långsam reservhastighet (en mening var tionde sekund).
++[$GPRMC/$GPGGA] använder meningens tid för att styra uppspelningen och spelar upp varje mening upp till 10x. Vid 0x fortsätter den också med en långsam reservhastighet (en sekund av filen var tionde sekund).
++Över 10x snabbspolar läget $GPRMC/$GPGGA endast. Meningar hoppas över, så data och beräkningar återger inte hela förloppet.
+--- 235254414
++++ 235254414 (sv)
+@@ -0,0 +1,2 @@
++Direkt
++till
