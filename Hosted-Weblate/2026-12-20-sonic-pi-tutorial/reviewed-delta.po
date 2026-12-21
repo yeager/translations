@@ -12,306 +12,276 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 03.7-Sample-Packs.md:192
+#: 04-Randomisation.md:115
 msgid ""
-"`lambda{|a| ... }` - Procs with one argument will be treated as a candidate "
-"filter or generator function. It will be passed the list of current "
-"candidates and must return a new list of candidates (a list of valid paths "
-"to sample files)."
+"A very common thing to do is to choose an item randomly from a list of known"
+" items. For example, I may want to play one note from the following: 60, 65 "
+"or 72. I can achieve this with `choose` which lets me choose an item from a "
+"list. First, I need to put my numbers in a list which is done by wrapping "
+"them in square brackets and separating them with commas: `[60, 65, 72]`. "
+"Next I just need to pass them to `choose`:"
 msgstr ""
-"`lambda{|a| ... }` – Proc-objekt med ett argument behandlas som filter- "
-"eller generatorfunktioner. De får listan med aktuella kandidater och måste "
-"returnera en ny lista med kandidater, alltså giltiga sökvägar till "
-"samplingsfiler."
+"En vanlig uppgift är att slumpmässigt välja ett värde ur en lista med kända "
+"värden. Jag kanske vill spela någon av tonerna 60, 65 eller 72. Med `choose`"
+" kan jag välja ett värde ur en lista. Först lägger jag talen i en lista "
+"genom att sätta dem inom hakparenteser och skilja dem åt med kommatecken, "
+"som i `[60, 65, 72]`. Sedan skickar jag listan till `choose`:"
 
-#: 03.7-Sample-Packs.md:193
-msgid ""
-"`1` - Numbers will select the candidate with that index (wrapping round like"
-" a ring if necessary)."
-msgstr ""
-"`1` – Tal väljer kandidaten med motsvarande index. Vid behov börjar index om"
-" från början, precis som i en ring."
-
-#: 03.7-Sample-Packs.md:195
-msgid ""
-"For example, we can filter over all the samples in a directory containing "
-"the string `\"foo\"` and play the first matching sample at half speed:"
-msgstr ""
-"Vi kan till exempel filtrera bland alla samplingar i en katalog vars namn "
-"innehåller strängen `\"foo\"` och spela den första träffen med halv "
-"hastighet:"
-
-#: 03.7-Sample-Packs.md:199
+#: 04-Randomisation.md:122
 #, no-wrap
-msgid "sample \"/path/to/samples\", \"foo\", rate: 0.5"
-msgstr "sample \"/path/to/samples\", \"foo\", rate: 0.5"
+msgid "choose([60, 65, 72])"
+msgstr "choose([60, 65, 72])"
 
-#: 03.7-Sample-Packs.md:203
-msgid ""
-"See the help for `sample` for many detailed usage examples. Note that the "
-"ordering of the filters is honoured."
-msgstr ""
-"Se hjälpen för `sample` för fler detaljerade användningsexempel. Observera "
-"att filtren tillämpas i den ordning de anges."
+#: 04-Randomisation.md:126
+msgid "Let's hear what that sounds like:"
+msgstr "Vi lyssnar på hur det låter:"
 
-#: 03.7-Sample-Packs.md:206
-msgid "Composites"
-msgstr "Sammansättningar"
-
-#: 03.7-Sample-Packs.md:208
-msgid ""
-"Finally, you may use lists wherever you may place a source or filter. The "
-"list will be automatically flattened and the contents will be treated as "
-"regular sources and filters. Therefore the following calls to `sample` are "
-"semantically equivalent:"
-msgstr ""
-"Slutligen kan du använda listor överallt där du kan ange en källa eller ett "
-"filter. Listan plattas automatiskt ut och innehållet behandlas som vanliga "
-"källor och filter. Följande anrop till `sample` betyder därför samma sak:"
-
-#: 03.7-Sample-Packs.md:213
-#, no-wrap
-msgid ""
-"sample \"/path/to/dir\", \"100\", \"C#\"\n"
-"sample [\"/path/to/dir\", \"100\", \"C#\"]\n"
-"sample \"/path/to/dir\", [\"100\", \"C#\"]\n"
-"sample [\"/path/to/dir\", [\"100\", [\"C#\"]]]"
-msgstr ""
-"sample \"/path/to/dir\", \"100\", \"C#\"\n"
-"sample [\"/path/to/dir\", \"100\", \"C#\"]\n"
-"sample \"/path/to/dir\", [\"100\", \"C#\"]\n"
-"sample [\"/path/to/dir\", [\"100\", [\"C#\"]]]"
-
-#: 03.7-Sample-Packs.md:220
-msgid "Wrapping Up"
-msgstr "Sammanfattning"
-
-#: 03.7-Sample-Packs.md:222
-msgid ""
-"This was an advanced section for people that need real power to manipulate "
-"and use sample packs. If most of this section didn't make too much sense, "
-"don't worry. It's likely you don't need any of this functionality just yet. "
-"However, you'll know when you do need it and you can come back and re-read "
-"this when you start working with large directories of samples."
-msgstr ""
-"Det här var ett avancerat avsnitt för den som behöver mer avancerade "
-"möjligheter att bearbeta och använda samplingspaket. Oroa dig inte om mycket"
-" av avsnittet var svårt att förstå. Du behöver troligen inte de här "
-"funktionerna ännu. När du väl behöver dem märker du det och kan komma "
-"tillbaka och läsa avsnittet igen när du börjar arbeta med stora "
-"samplingskataloger."
-
-#: 04-Randomisation.md:1
-msgid "4 Randomisation"
-msgstr "4 Slumpning"
-
-#: 04-Randomisation.md:3
-msgid "Randomisation"
-msgstr "Slumpning"
-
-#: 04-Randomisation.md:5
-msgid ""
-"A great way to add some interest into your music is using some random "
-"numbers. Sonic Pi has some great functionality for adding randomness to your"
-" music, but before we start we need to learn a shocking truth: in Sonic Pi "
-"*random is not truly random*. What on earth does this mean? Well, let's see."
-msgstr ""
-"Ett bra sätt att göra musiken mer intressant är att använda slumptal. Sonic "
-"Pi har fina möjligheter att lägga till slump i musiken, men först måste vi "
-"lära oss en förbluffande sanning. I Sonic Pi är *slumpen inte helt "
-"slumpmässig*. Vad betyder det egentligen? Vi ska se."
-
-#: 04-Randomisation.md:11
-msgid "Repeatability"
-msgstr "Upprepbarhet"
-
-#: 04-Randomisation.md:13
-msgid ""
-"A really useful random function is `rrand` which will give you a random "
-"value between two numbers - a *min* and a *max*. (`rrand` is short for "
-"ranged random). Let's try playing a random note:"
-msgstr ""
-"En användbar slumpfunktion är `rrand`, som ger ett slumpmässigt värde mellan"
-" två tal, ett *minimum* och ett *maximum*. (`rrand` är en förkortning av "
-"”ranged random”.) Vi spelar en slumpmässig ton:"
-
-#: 04-Randomisation.md:17
-#, no-wrap
-msgid "play rrand(50, 95)"
-msgstr "play rrand(50, 95)"
-
-#: 04-Randomisation.md:21
-msgid ""
-"Ooh, it played a random note. It played note `83.7527`. A nice random note "
-"between 50 and 95. Woah, wait, did I just predict the exact random note you "
-"got too? Something fishy is going on here. Try running the code again. What?"
-" It chose `83.7527` again? That can't be random!"
-msgstr ""
-"Oj, den spelade en slumpmässig ton. Det blev tonen `83.7527`. En fin "
-"slumpmässig ton mellan 50 och 95. Vänta nu, förutsåg jag precis exakt vilken"
-" slumpmässig ton du fick? Här är något lurt. Kör koden igen. Va? Valde den "
-"`83.7527` igen? Det kan väl inte vara slump!"
-
-#: 04-Randomisation.md:26
-msgid ""
-"The answer is that it is not truly random, it's pseudo-random. Sonic Pi will"
-" give you random-like numbers in a repeatable manner. This is very useful "
-"for ensuring that the music you create on your machine sounds identical on "
-"everybody else's machine - even if you use some randomness in your "
-"composition."
-msgstr ""
-"Svaret är att det inte är riktig slump, utan pseudoslump. Sonic Pi ger dig "
-"slumpliknande tal på ett upprepbart sätt. Det är mycket användbart för att "
-"musiken du skapar på din dator ska låta likadant på alla andras datorer, "
-"även om du använder slump i kompositionen."
-
-#: 04-Randomisation.md:32
-msgid ""
-"Of course, in a given piece of music, if it 'randomly' chose `83.7527` every"
-" time, then it wouldn't be very interesting. However, it doesn't. Try the "
-"following:"
-msgstr ""
-"Om ett musikstycke förstås ”slumpmässigt” valde `83.7527` varje gång skulle "
-"det inte vara särskilt intressant. Men så är det inte. Prova följande:"
-
-#: 04-Randomisation.md:36
+#: 04-Randomisation.md:128
 #, no-wrap
 msgid ""
 "loop do\n"
-"  play rrand(50, 95)\n"
-"  sleep 0.5\n"
-"end "
+"  play choose([60, 65, 72])\n"
+"  sleep 1\n"
+"end"
 msgstr ""
 "loop do\n"
-"  play rrand(50, 95)\n"
-"  sleep 0.5\n"
+"  play choose([60, 65, 72])\n"
+"  sleep 1\n"
 "end"
 
-#: 04-Randomisation.md:43
+#: 04-Randomisation.md:135
+msgid "rrand"
+msgstr "rrand"
+
+#: 04-Randomisation.md:137
 msgid ""
-"Yes! It finally sounds random. Within a given *run* subsequent calls to "
-"random functions will return random values. However, the next run will "
-"produce exactly the same sequence of random values and sound exactly the "
-"same. It's as if all Sonic Pi code went back in time to exactly the same "
-"point every time the Run button was pressed. It's the Groundhog Day of music"
-" synthesis!"
+"We've already seen `rrand`, but let's run over it again. It returns a random"
+" number between two values exclusively. That means it will never return "
+"either the top or bottom number - always something in between the two. The "
+"number will always be a float - meaning it's not a whole number but a "
+"fraction of a number. Examples of floats returned by `rrand(20, 110)`:"
 msgstr ""
-"Ja! Nu låter det äntligen slumpmässigt. Under en viss *körning* ger "
-"efterföljande anrop till slumpfunktionerna olika slumpvärden. Men nästa "
-"körning ger exakt samma följd av slumpvärden och låter precis likadant. Det "
-"är som om all Sonic Pi-kod reste tillbaka till exakt samma tidpunkt varje "
-"gång du trycker på Kör. Det är musiksyntesens Måndag hela veckan!"
+"Vi har redan sett `rrand`, men vi går igenom det igen. Funktionen returnerar"
+" ett slumptal mellan två värden, med gränserna uteslutna. Den ger alltså "
+"aldrig det lägre eller det högre värdet, bara något däremellan. Talet är "
+"alltid ett flyttal, alltså inte ett heltal utan ett tal med en bråkdel. "
+"Exempel på flyttal från `rrand(20, 110)` följer:"
 
-#: 04-Randomisation.md:50
-msgid "Haunted Bells"
-msgstr "Spökklockor"
+#: 04-Randomisation.md:148
+msgid "rrand_i"
+msgstr "rrand_i"
 
-#: 04-Randomisation.md:52
+#: 04-Randomisation.md:150
 msgid ""
-"A lovely illustration of randomisation in action is the haunted bells "
-"example which loops the `:perc_bell` sample with a random rate and sleep "
-"time between bell sounds:"
+"Occasionally you'll want a whole random number, not a float. This is where "
+"`rrand_i` comes to the rescue. It works similarly to `rrand` except it may "
+"return the min and max values as potential random values (which means it's "
+"inclusive rather than exclusive of the range). Examples of numbers returned "
+"by `rrand_i(20, 110)` are:"
 msgstr ""
-"Ett fint exempel på slumpning är spökklockorna. Exemplet upprepar samplingen"
-" `:perc_bell` med slumpmässig hastighet och väntetid mellan klockslagen:"
+"Ibland vill du ha ett slumpmässigt heltal i stället för ett flyttal. Då "
+"kommer `rrand_i` till undsättning. Den fungerar ungefär som `rrand`, men kan"
+" också returnera det lägsta och högsta värdet. Intervallets gränser ingår "
+"alltså. Här är exempel på tal från `rrand_i(20, 110)`:"
 
-#: 04-Randomisation.md:63
-msgid "Random cutoff"
-msgstr "Slumpmässig gränsfrekvens"
+#: 04-Randomisation.md:160
+msgid "rand"
+msgstr "rand"
 
-#: 04-Randomisation.md:65
+#: 04-Randomisation.md:162
 msgid ""
-"Another fun example of randomisation is to modify the cutoff of a synth "
-"randomly. A great synth to try this out on is the `:tb303` emulator:"
+"This will return a random float between 0 (inclusive) and the max value you "
+"specify (exclusive). By default it will return a value between 0 and one. "
+"It's therefore useful for choosing random `amp:` values:"
 msgstr ""
-"Ett annat roligt exempel på slumpning är att ändra en synts gränsfrekvens "
-"slumpmässigt. En bra synt att prova med är `:tb303`-emulatorn:"
+"Den här funktionen returnerar ett slumpmässigt flyttal mellan 0, som ingår, "
+"och det högsta värde du anger, som inte ingår. Som standard returnerar den "
+"ett värde mellan 0 och 1. Den passar därför bra för att välja slumpmässiga "
+"`amp:`-värden:"
 
-#: 04-Randomisation.md:69
+#: 04-Randomisation.md:167
 #, no-wrap
 msgid ""
-"use_synth :tb303\n"
 "loop do\n"
-"  play 50, release: 0.1, cutoff: rrand(60, 120)\n"
-"  sleep 0.125\n"
+"  play 60, amp: rand\n"
+"  sleep 0.25\n"
 "end"
 msgstr ""
-"use_synth :tb303\n"
 "loop do\n"
-"  play 50, release: 0.1, cutoff: rrand(60, 120)\n"
-"  sleep 0.125\n"
+"  play 60, amp: rand\n"
+"  sleep 0.25\n"
 "end"
 
-#: 04-Randomisation.md:78
-msgid "Random seeds"
-msgstr "Slumpfrön"
+#: 04-Randomisation.md:174
+msgid "rand_i"
+msgstr "rand_i"
 
-#: 04-Randomisation.md:80
+#: 04-Randomisation.md:176
 msgid ""
-"So, what if you don't like this particular sequence of random numbers Sonic "
-"Pi provides? Well it's totally possible to choose a different starting point"
-" via `use_random_seed`. The default seed happens to be 0, so choose a "
-"different seed for a different random experience!"
+"Similar to the relationship between `rrand_i` and `rrand`, `rand_i` will "
+"return a random whole number between 0 and the max value you specify."
 msgstr ""
-"Men tänk om du inte gillar just den följd av slumptal som Sonic Pi ger dig? "
-"Det går alldeles utmärkt att välja en annan startpunkt med "
-"`use_random_seed`. Standardfröet råkar vara 0, så välj ett annat frö för att"
-" få en annan slumupplevelse!"
+"Precis som för förhållandet mellan `rrand_i` och `rrand` returnerar `rand_i`"
+" ett slumpmässigt heltal mellan 0 och det högsta värde du anger."
 
-#: 04-Randomisation.md:85
-msgid "Consider the following:"
-msgstr "Titta på följande:"
+#: 04-Randomisation.md:179
+msgid "dice"
+msgstr "dice"
 
-#: 04-Randomisation.md:87
+#: 04-Randomisation.md:181
+msgid ""
+"Sometimes you want to emulate a dice throw - this is a special case of "
+"`rrand_i` where the lower value is always 1. A call to `dice` requires you "
+"to specify the number of sides on the dice. A standard dice has 6 sides, so "
+"`dice(6)` will act very similarly - returning values of either 1, 2, 3, 4, "
+"5, or 6. However, just like fantasy role-play games, you might find value in"
+" a 4 sided dice, or a 12 sided dice, or a 20 sided dice - perhaps even a 120"
+" sided dice!"
+msgstr ""
+"Ibland vill du efterlikna ett tärningskast. Det är ett specialfall av "
+"`rrand_i` där det lägsta värdet alltid är 1. När du anropar `dice` anger du "
+"antalet sidor på tärningen. En vanlig tärning har 6 sidor, så `dice(6)` ger "
+"på liknande sätt något av värdena 1, 2, 3, 4, 5 eller 6. Men precis som i "
+"fantasysällskapsspel kan du ha nytta av en fyrsidig, tolvsidig eller "
+"tjugosidig tärning, kanske till och med en med 120 sidor!"
+
+#: 04-Randomisation.md:189
+msgid "one_in"
+msgstr "one_in"
+
+#: 04-Randomisation.md:191
+msgid ""
+"Finally you may wish to emulate throwing the top score of a dice such as a 6"
+" in a standard dice. `one_in` therefore returns true with a probability of "
+"one in the number of sides on the dice. Therefore `one_in(6)` will return "
+"true with a probability of 1 in 6 or false otherwise. True and false values "
+"are very useful for `if` statements which we will cover in a subsequent "
+"section of this tutorial."
+msgstr ""
+"Slutligen kanske du vill efterlikna sannolikheten att slå högsta möjliga "
+"värde, till exempel en sexa på en vanlig tärning. `one_in` returnerar därför"
+" sant med sannolikheten ett på antalet sidor på tärningen. `one_in(6)` "
+"returnerar alltså sant med sannolikheten 1 av 6 och annars falskt. "
+"Sanningsvärden är mycket användbara i `if`-satser, som vi går igenom senare "
+"i handledningen."
+
+#: 04-Randomisation.md:198
+msgid "Now, go and jumble up your code with some randomness!"
+msgstr "Ge dig nu på koden och blanda om den med lite slump!"
+
+#: 05-Programming-Structures.md:1
+msgid "5 Programming Structures"
+msgstr "5 Programstrukturer"
+
+#: 05-Programming-Structures.md:3
+msgid "Programming Structures"
+msgstr "Programstrukturer"
+
+#: 05-Programming-Structures.md:5
+msgid ""
+"Now that you've learned the basics of creating sounds with `play` and "
+"`sample` and creating simple melodies and rhythms by `sleep`ing between "
+"sounds, you might be wondering what else the world of code can offer you..."
+msgstr ""
+"Nu har du lärt dig grunderna i att skapa ljud med `play` och `sample` och "
+"enkla melodier och rytmer genom att använda `sleep` mellan ljuden. Kanske "
+"undrar du vad kodens värld mer kan erbjuda …"
+
+#: 05-Programming-Structures.md:10
+msgid ""
+"Well, you're in for an exciting treat! It turns out that basic programming "
+"structures such as looping, conditionals, functions and threads give you "
+"amazingly powerful tools to express your musical ideas."
+msgstr ""
+"Nu väntar något riktigt spännande! Grundläggande programstrukturer som "
+"loopar, villkor, funktioner och trådar ger dig kraftfulla verktyg för att "
+"uttrycka dina musikaliska idéer."
+
+#: 05-Programming-Structures.md:14
+msgid "Let's get stuck in with the basics..."
+msgstr "Vi börjar med grunderna …"
+
+#: 05.1-Blocks.md:1
+msgid "5.1 Blocks"
+msgstr "5.1 Block"
+
+#: 05.1-Blocks.md:3
+msgid "Blocks"
+msgstr "Block"
+
+#: 05.1-Blocks.md:5
+msgid ""
+"A structure you'll see a lot in Sonic Pi is the block. Blocks allow us to do"
+" useful things with large chunks of code. For example, with synth and sample"
+" parameters we were able to change something that happened on a single line."
+" However, sometimes we want to do something meaningful to a number of lines "
+"of code. For example, we may wish to loop it, to add reverb to it, to only "
+"run it 1 time out of 5, etc. Consider the following code:"
+msgstr ""
+"En struktur du ofta ser i Sonic Pi är blocket. Med block kan vi göra "
+"användbara saker med större kodavsnitt. Med parametrar för syntar och "
+"samplingar kunde vi ändra något som hände på en enda rad. Ibland vill vi "
+"däremot göra något med flera kodrader. Vi kanske vill upprepa dem i en loop,"
+" lägga till efterklang eller bara köra dem en gång av fem. Titta på följande"
+" kod:"
+
+#: 05.1-Blocks.md:13
 #, no-wrap
 msgid ""
-"5.times do\n"
-"  play rrand(50, 100)\n"
-"  sleep 0.5\n"
-"end"
+"play 50\n"
+"sleep 0.5\n"
+"sample :elec_plip\n"
+"sleep 0.5\n"
+"play 62"
 msgstr ""
-"5.times do\n"
-"  play rrand(50, 100)\n"
-"  sleep 0.5\n"
-"end"
+"play 50\n"
+"sleep 0.5\n"
+"sample :elec_plip\n"
+"sleep 0.5\n"
+"play 62"
 
-#: 04-Randomisation.md:94
+#: 05.1-Blocks.md:21
 msgid ""
-"Every time you run this code, you'll hear the same sequence of 5 notes. To "
-"get a different sequence simply change the seed:"
+"To do something with a chunk of code, we need to tell Sonic Pi where the "
+"code block *starts* and where it *ends*. We use `do` for start and `end` for"
+" end. For example:"
 msgstr ""
-"Varje gång du kör koden hör du samma följd av fem toner. För att få en annan"
-" följd ändrar du helt enkelt fröet:"
+"För att göra något med ett kodavsnitt måste vi tala om för Sonic Pi var "
+"kodblocket *börjar* och var det *slutar*. Vi använder `do` för början och "
+"`end` för slutet. Till exempel:"
 
-#: 04-Randomisation.md:97
+#: 05.1-Blocks.md:25
 #, no-wrap
 msgid ""
-"use_random_seed 40\n"
-"5.times do\n"
-"  play rrand(50, 100)\n"
+"do\n"
+"  play 50\n"
 "  sleep 0.5\n"
+"  sample :elec_plip\n"
+"  sleep 0.5\n"
+"  play 62\n"
 "end"
 msgstr ""
-"use_random_seed 40\n"
-"5.times do\n"
-"  play rrand(50, 100)\n"
+"do\n"
+"  play 50\n"
 "  sleep 0.5\n"
+"  sample :elec_plip\n"
+"  sleep 0.5\n"
+"  play 62\n"
 "end"
 
-#: 04-Randomisation.md:105
+#: 05.1-Blocks.md:35
 msgid ""
-"This will produce a different sequence of 5 notes. By changing the seed and "
-"listening to the results you can find something that you like - and when you"
-" share it with others, they will hear exactly what you heard too."
+"However, this isn't yet complete and won't work (try it and you'll get an "
+"error) as we haven't told Sonic Pi what we want to do with this *do/end "
+"block*. We tell Sonic Pi this by writing some special code before the `do`. "
+"We'll see a number of these special pieces of code later on in this "
+"tutorial. For now, it's important to know that wrapping your code within "
+"`do` and `end` tells Sonic Pi you wish to do something special with that "
+"chunk of code."
 msgstr ""
-"Det ger en annan följd av fem toner. Genom att ändra fröet och lyssna på "
-"resultaten kan du hitta något du gillar. När du delar det med andra hör de "
-"precis det du hörde."
-
-#: 04-Randomisation.md:110
-msgid "Let's have a look at some other useful random functions."
-msgstr "Vi tar en titt på några andra användbara slumpfunktioner."
-
-#: 04-Randomisation.md:113
-msgid "choose"
-msgstr "choose"
+"Det här är dock ännu inte komplett och fungerar inte. Prova så får du ett "
+"felmeddelande. Vi har nämligen inte talat om för Sonic Pi vad vi vill göra "
+"med det här *do/end-blocket*. Det gör vi genom att skriva särskild kod före "
+"`do`. Vi går igenom flera sådana kodavsnitt senare i handledningen. Just nu "
+"är det viktigt att veta att när du omsluter kod med `do` och `end` talar du "
+"om för Sonic Pi att du vill göra något särskilt med det kodavsnittet."

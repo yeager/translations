@@ -3794,5 +3794,395 @@
     "new": [
       "choose"
     ]
+  },
+  {
+    "id": 7054620,
+    "context": "7054620",
+    "source": [
+      "A very common thing to do is to choose an item randomly from a list of known items. For example, I may want to play one note from the following: 60, 65 or 72. I can achieve this with `choose` which lets me choose an item from a list. First, I need to put my numbers in a list which is done by wrapping them in square brackets and separating them with commas: `[60, 65, 72]`. Next I just need to pass them to `choose`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En vanlig uppgift är att slumpmässigt välja ett värde ur en lista med kända värden. Jag kanske vill spela någon av tonerna 60, 65 eller 72. Med `choose` kan jag välja ett värde ur en lista. Först lägger jag talen i en lista genom att sätta dem inom hakparenteser och skilja dem åt med kommatecken, som i `[60, 65, 72]`. Sedan skickar jag listan till `choose`:"
+    ]
+  },
+  {
+    "id": 7054621,
+    "context": "7054621",
+    "source": [
+      "choose([60, 65, 72])"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "choose([60, 65, 72])"
+    ]
+  },
+  {
+    "id": 7054622,
+    "context": "7054622",
+    "source": [
+      "Let's hear what that sounds like:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi lyssnar på hur det låter:"
+    ]
+  },
+  {
+    "id": 7054623,
+    "context": "7054623",
+    "source": [
+      "loop do\n  play choose([60, 65, 72])\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  play choose([60, 65, 72])\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7054624,
+    "context": "7054624",
+    "source": [
+      "rrand"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "rrand"
+    ]
+  },
+  {
+    "id": 7054625,
+    "context": "7054625",
+    "source": [
+      "We've already seen `rrand`, but let's run over it again. It returns a random number between two values exclusively. That means it will never return either the top or bottom number - always something in between the two. The number will always be a float - meaning it's not a whole number but a fraction of a number. Examples of floats returned by `rrand(20, 110)`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi har redan sett `rrand`, men vi går igenom det igen. Funktionen returnerar ett slumptal mellan två värden, med gränserna uteslutna. Den ger alltså aldrig det lägre eller det högre värdet, bara något däremellan. Talet är alltid ett flyttal, alltså inte ett heltal utan ett tal med en bråkdel. Exempel på flyttal från `rrand(20, 110)` följer:"
+    ]
+  },
+  {
+    "id": 7054626,
+    "context": "7054626",
+    "source": [
+      "rrand_i"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "rrand_i"
+    ]
+  },
+  {
+    "id": 7054627,
+    "context": "7054627",
+    "source": [
+      "Occasionally you'll want a whole random number, not a float. This is where `rrand_i` comes to the rescue. It works similarly to `rrand` except it may return the min and max values as potential random values (which means it's inclusive rather than exclusive of the range). Examples of numbers returned by `rrand_i(20, 110)` are:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland vill du ha ett slumpmässigt heltal i stället för ett flyttal. Då kommer `rrand_i` till undsättning. Den fungerar ungefär som `rrand`, men kan också returnera det lägsta och högsta värdet. Intervallets gränser ingår alltså. Här är exempel på tal från `rrand_i(20, 110)`:"
+    ]
+  },
+  {
+    "id": 7054628,
+    "context": "7054628",
+    "source": [
+      "rand"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "rand"
+    ]
+  },
+  {
+    "id": 7054629,
+    "context": "7054629",
+    "source": [
+      "This will return a random float between 0 (inclusive) and the max value you specify (exclusive). By default it will return a value between 0 and one. It's therefore useful for choosing random `amp:` values:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den här funktionen returnerar ett slumpmässigt flyttal mellan 0, som ingår, och det högsta värde du anger, som inte ingår. Som standard returnerar den ett värde mellan 0 och 1. Den passar därför bra för att välja slumpmässiga `amp:`-värden:"
+    ]
+  },
+  {
+    "id": 7054630,
+    "context": "7054630",
+    "source": [
+      "loop do\n  play 60, amp: rand\n  sleep 0.25\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  play 60, amp: rand\n  sleep 0.25\nend"
+    ]
+  },
+  {
+    "id": 7054631,
+    "context": "7054631",
+    "source": [
+      "rand_i"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "rand_i"
+    ]
+  },
+  {
+    "id": 7054632,
+    "context": "7054632",
+    "source": [
+      "Similar to the relationship between `rrand_i` and `rrand`, `rand_i` will return a random whole number between 0 and the max value you specify."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Precis som för förhållandet mellan `rrand_i` och `rrand` returnerar `rand_i` ett slumpmässigt heltal mellan 0 och det högsta värde du anger."
+    ]
+  },
+  {
+    "id": 7054633,
+    "context": "7054633",
+    "source": [
+      "dice"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "dice"
+    ]
+  },
+  {
+    "id": 7054634,
+    "context": "7054634",
+    "source": [
+      "Sometimes you want to emulate a dice throw - this is a special case of `rrand_i` where the lower value is always 1. A call to `dice` requires you to specify the number of sides on the dice. A standard dice has 6 sides, so `dice(6)` will act very similarly - returning values of either 1, 2, 3, 4, 5, or 6. However, just like fantasy role-play games, you might find value in a 4 sided dice, or a 12 sided dice, or a 20 sided dice - perhaps even a 120 sided dice!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland vill du efterlikna ett tärningskast. Det är ett specialfall av `rrand_i` där det lägsta värdet alltid är 1. När du anropar `dice` anger du antalet sidor på tärningen. En vanlig tärning har 6 sidor, så `dice(6)` ger på liknande sätt något av värdena 1, 2, 3, 4, 5 eller 6. Men precis som i fantasysällskapsspel kan du ha nytta av en fyrsidig, tolvsidig eller tjugosidig tärning, kanske till och med en med 120 sidor!"
+    ]
+  },
+  {
+    "id": 7054635,
+    "context": "7054635",
+    "source": [
+      "one_in"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "one_in"
+    ]
+  },
+  {
+    "id": 7054636,
+    "context": "7054636",
+    "source": [
+      "Finally you may wish to emulate throwing the top score of a dice such as a 6 in a standard dice. `one_in` therefore returns true with a probability of one in the number of sides on the dice. Therefore `one_in(6)` will return true with a probability of 1 in 6 or false otherwise. True and false values are very useful for `if` statements which we will cover in a subsequent section of this tutorial."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Slutligen kanske du vill efterlikna sannolikheten att slå högsta möjliga värde, till exempel en sexa på en vanlig tärning. `one_in` returnerar därför sant med sannolikheten ett på antalet sidor på tärningen. `one_in(6)` returnerar alltså sant med sannolikheten 1 av 6 och annars falskt. Sanningsvärden är mycket användbara i `if`-satser, som vi går igenom senare i handledningen."
+    ]
+  },
+  {
+    "id": 7054637,
+    "context": "7054637",
+    "source": [
+      "Now, go and jumble up your code with some randomness!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ge dig nu på koden och blanda om den med lite slump!"
+    ]
+  },
+  {
+    "id": 7054638,
+    "context": "7054638",
+    "source": [
+      "5 Programming Structures"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5 Programstrukturer"
+    ]
+  },
+  {
+    "id": 7054639,
+    "context": "7054639",
+    "source": [
+      "Programming Structures"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Programstrukturer"
+    ]
+  },
+  {
+    "id": 7054640,
+    "context": "7054640",
+    "source": [
+      "Now that you've learned the basics of creating sounds with `play` and `sample` and creating simple melodies and rhythms by `sleep`ing between sounds, you might be wondering what else the world of code can offer you..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu har du lärt dig grunderna i att skapa ljud med `play` och `sample` och enkla melodier och rytmer genom att använda `sleep` mellan ljuden. Kanske undrar du vad kodens värld mer kan erbjuda …"
+    ]
+  },
+  {
+    "id": 7054641,
+    "context": "7054641",
+    "source": [
+      "Well, you're in for an exciting treat! It turns out that basic programming structures such as looping, conditionals, functions and threads give you amazingly powerful tools to express your musical ideas."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu väntar något riktigt spännande! Grundläggande programstrukturer som loopar, villkor, funktioner och trådar ger dig kraftfulla verktyg för att uttrycka dina musikaliska idéer."
+    ]
+  },
+  {
+    "id": 7054642,
+    "context": "7054642",
+    "source": [
+      "Let's get stuck in with the basics..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi börjar med grunderna …"
+    ]
+  },
+  {
+    "id": 7054643,
+    "context": "7054643",
+    "source": [
+      "5.1 Blocks"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5.1 Block"
+    ]
+  },
+  {
+    "id": 7054644,
+    "context": "7054644",
+    "source": [
+      "Blocks"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Block"
+    ]
+  },
+  {
+    "id": 7054645,
+    "context": "7054645",
+    "source": [
+      "A structure you'll see a lot in Sonic Pi is the block. Blocks allow us to do useful things with large chunks of code. For example, with synth and sample parameters we were able to change something that happened on a single line. However, sometimes we want to do something meaningful to a number of lines of code. For example, we may wish to loop it, to add reverb to it, to only run it 1 time out of 5, etc. Consider the following code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En struktur du ofta ser i Sonic Pi är blocket. Med block kan vi göra användbara saker med större kodavsnitt. Med parametrar för syntar och samplingar kunde vi ändra något som hände på en enda rad. Ibland vill vi däremot göra något med flera kodrader. Vi kanske vill upprepa dem i en loop, lägga till efterklang eller bara köra dem en gång av fem. Titta på följande kod:"
+    ]
+  },
+  {
+    "id": 7054646,
+    "context": "7054646",
+    "source": [
+      "play 50\nsleep 0.5\nsample :elec_plip\nsleep 0.5\nplay 62"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play 50\nsleep 0.5\nsample :elec_plip\nsleep 0.5\nplay 62"
+    ]
+  },
+  {
+    "id": 7054647,
+    "context": "7054647",
+    "source": [
+      "To do something with a chunk of code, we need to tell Sonic Pi where the code block *starts* and where it *ends*. We use `do` for start and `end` for end. For example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att göra något med ett kodavsnitt måste vi tala om för Sonic Pi var kodblocket *börjar* och var det *slutar*. Vi använder `do` för början och `end` för slutet. Till exempel:"
+    ]
+  },
+  {
+    "id": 7054648,
+    "context": "7054648",
+    "source": [
+      "do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "do\n  play 50\n  sleep 0.5\n  sample :elec_plip\n  sleep 0.5\n  play 62\nend"
+    ]
+  },
+  {
+    "id": 7054649,
+    "context": "7054649",
+    "source": [
+      "However, this isn't yet complete and won't work (try it and you'll get an error) as we haven't told Sonic Pi what we want to do with this *do/end block*. We tell Sonic Pi this by writing some special code before the `do`. We'll see a number of these special pieces of code later on in this tutorial. For now, it's important to know that wrapping your code within `do` and `end` tells Sonic Pi you wish to do something special with that chunk of code."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här är dock ännu inte komplett och fungerar inte. Prova så får du ett felmeddelande. Vi har nämligen inte talat om för Sonic Pi vad vi vill göra med det här *do/end-blocket*. Det gör vi genom att skriva särskild kod före `do`. Vi går igenom flera sådana kodavsnitt senare i handledningen. Just nu är det viktigt att veta att när du omsluter kod med `do` och `end` talar du om för Sonic Pi att du vill göra något särskilt med det kodavsnittet."
+    ]
   }
 ]
