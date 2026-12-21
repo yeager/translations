@@ -26375,5 +26375,83 @@
       "other": "Problemet med detta hårdkodade, tätt kopplade tillvägagångssätt är att det blir svårt att ändra webbadresser i projekt med många mallar. Men eftersom du definierade argumentet ``name`` i :func:`~django.urls.path`-funktionerna i modulen ``polls.urls``, kan du ta bort beroendet av specifika URL-sökvägar som definieras i dina url-konfigurationer genom att använda malltaggen ``{% url %}``:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:b555b4f85a2e12f4e395fd92244f0f93",
+    "source": {
+      "other": "Namespacing URL names"
+    },
+    "target": {
+      "other": "Namnområden för URL-namn"
+    },
+    "previous_target": {
+      "other": "Namngivning av URL-namn"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a6165b5245982993705bea859a1cff02",
+    "source": {
+      "other": "The tutorial project has just one app, ``polls``. In real Django projects, there might be five, ten, twenty apps or more. How does Django differentiate the URL names between them? For example, the ``polls`` app has a ``detail`` view, and so might an app on the same project that is for a blog. How does one make it so that Django knows which app view to create for a url when using the ``{% url %}`` template tag?"
+    },
+    "target": {
+      "other": "Handledningsprojektet har bara en app, ``polls``. I riktiga Django-projekt kan det finnas fem, tio, tjugo appar eller fler. Hur skiljer Django på deras URL-namn? Både ``polls`` och en bloggapp kan till exempel ha en ``detail``-vy. Hur vet Django vilken apps vy som ska användas när du använder malltaggen ``{% url %}``?"
+    },
+    "previous_target": {
+      "other": "Självstudieprojektet har bara en app, ``polls``. I riktiga Django-projekt kan det finnas fem, tio, tjugo appar eller fler. Hur skiljer Django URL-namnen mellan dem? Till exempel har appen ``polls`` en ``detail`` vy, och det kan också en app på samma projekt som är för en blogg. Hur gör man så att Django vet vilken appvy som ska skapas för en webbadress när man använder malltaggen ``{% url %}``?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:bc8abfc113461e3e430318b2df1f156b",
+    "source": {
+      "other": "to point at the namespaced detail view:"
+    },
+    "target": {
+      "other": "så att den pekar på detaljvyn i rätt namnområde:"
+    },
+    "previous_target": {
+      "other": "för att peka på den namngivna detaljvyn:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:eb94530e33343f8467ba2433f98c6915",
+    "source": {
+      "other": "The above template displays a radio button for each question choice. The ``value`` of each radio button is the associated question choice's ID. The ``name`` of each radio button is ``\"choice\"``. That means, when somebody selects one of the radio buttons and submits the form, it'll send the POST data ``choice=#`` where # is the ID of the selected choice. This is the basic concept of HTML forms."
+    },
+    "target": {
+      "other": "Mallen ovan visar en alternativknapp för varje svarsalternativ. Varje knapps ``value`` är svarsalternativets ID och dess ``name`` är ``\"choice\"``. När någon väljer en knapp och skickar formuläret skickas POST-data som ``choice=#``, där # är det valda alternativets ID. Så fungerar HTML-formulär i grunden."
+    },
+    "previous_target": {
+      "other": "Ovanstående mall visar en alternativknapp för varje frågealternativ. Varje alternativknapps ``värde`` är det associerade frågevalets ID. Namnet på varje alternativknapp är \"val\". Det betyder att när någon väljer en av alternativknapparna och skickar in formuläret, skickar den POST-data ``choice=#`` där # är ID för det valda valet. Detta är det grundläggande konceptet för HTML-formulär."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:f2d217745684537385dac7ab0f450cac",
+    "source": {
+      "other": "Since we're creating a POST form (which can have the effect of modifying data), we need to worry about Cross Site Request Forgeries. Thankfully, you don't have to worry too hard, because Django comes with a helpful system for protecting against it. In short, all POST forms that are targeted at internal URLs should use the :ttag:`{% csrf_token %}<csrf_token>` template tag."
+    },
+    "target": {
+      "other": "Eftersom vi skapar ett POST-formulär som kan ändra data behöver vi skydda oss mot förfalskade anrop mellan webbplatser (CSRF). Django har ett system för detta. Alla POST-formulär som riktas till interna webbadresser bör använda malltaggen :ttag:`{% csrf_token %}<csrf_token>`."
+    },
+    "previous_target": {
+      "other": "Eftersom vi skapar ett POST-formulär (som kan ha effekten av att ändra data) måste vi oroa oss för Cross Site Request Forgeries. Tack och lov behöver du inte oroa dig för hårt, eftersom Django kommer med ett användbart system för att skydda mot det. Kort sagt, alla POST-formulär som är inriktade på interna webbadresser bör använda :ttag:`{% csrf_token %}<csrf_token>` malltagg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:96694dfddfdc1839200465d4519ea37f",
+    "source": {
+      "other": "Now, let's create a Django view that handles the submitted data and does something with it. Remember, in :doc:`Tutorial 3 </intro/tutorial03>`, we created a URLconf for the polls application that includes this line:"
+    },
+    "target": {
+      "other": "Skapa nu en Django-vy som hanterar de inskickade uppgifterna. I :doc:`Handledningen 3 </intro/tutorial03>` skapade vi en URLconf för enkätappen som innehåller den här raden:"
+    },
+    "previous_target": {
+      "other": "Låt oss nu skapa en Django-vy som hanterar de inskickade uppgifterna och gör något med dem. Kom ihåg att vi i :doc:`Tutorial 3 </intro/tutorial03>` skapade en URLconf för polls-programmet som innehåller den här raden:"
+    },
+    "readback_verified": true
   }
 ]
