@@ -95691,5 +95691,96 @@
       "other": "Du kan nu implementera attributen :attr:`~django.contrib.admin.AdminSite.site_header`, :attr:`~django.contrib.admin.AdminSite.site_title` och :attr:`~django.contrib.admin.AdminSite.index_title` på en anpassad :class:`~django.contrib.admin.AdminSite` för att enkelt kunna ändra adminwebbplatsens sidtitel och rubriktext. Inget mer behov av att åsidosätta mallar!"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19b23c9f51f9de65760ca262a51d9dd3",
+    "source": {
+      "other": "The admin's search fields can now be customized per-request thanks to the new :meth:`django.contrib.admin.ModelAdmin.get_search_fields` method."
+    },
+    "target": {
+      "other": "Sökfälten i administrationsgränssnittet kan nu anpassas per begäran med den nya metoden :meth:`django.contrib.admin.ModelAdmin.get_search_fields`."
+    },
+    "previous_target": {
+      "other": "Administratörens sökfält kan nu anpassas per begäran tack vare den nya metoden :meth:`django.contrib.admin.ModelAdmin.get_search_fields`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6cd4811672c54bce44c797ead4259987",
+    "source": {
+      "other": "The :meth:`ModelAdmin.get_changeform_initial_data() <django.contrib.admin.ModelAdmin.get_changeform_initial_data>` method may be overridden to define custom behavior for setting initial change form data."
+    },
+    "target": {
+      "other": "Metoden :meth:`ModelAdmin.get_changeform_initial_data() <django.contrib.admin.ModelAdmin.get_changeform_initial_data>` kan åsidosättas för att anpassa hur startvärdena i ändringsformuläret anges."
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`ModelAdmin.get_changeform_initial_data() <django.contrib.admin.ModelAdmin.get_changeform_initial_data>` kan åsidosättas för att definiera anpassat beteende för att ställa in initiala ändringsformulärdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:158332e59e58ccaa55d03659672d27c3",
+    "source": {
+      "other": "Prepared geometries now also support the ``crosses``, ``disjoint``, ``overlaps``, ``touches`` and ``within`` predicates, if GEOS 3.3 or later is installed."
+    },
+    "target": {
+      "other": "Förberedda geometrier stöder nu även predikaten ``crosses``, ``disjoint``, ``overlaps``, ``touches`` och ``within`` om GEOS 3.3 eller senare är installerat."
+    },
+    "previous_target": {
+      "other": "Förberedda geometrier stöder nu även predikaten ``korsningar``, ``disjunkt``, ``överlappningar``, ``touches`` och ``inom``, om GEOS 3.3 eller senare är installerat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f65c131ec08b5598de8a6c667a03cd80",
+    "source": {
+      "other": "The backends for :mod:`django.contrib.messages` that use cookies, will now follow the :setting:`SESSION_COOKIE_SECURE` and :setting:`SESSION_COOKIE_HTTPONLY` settings."
+    },
+    "target": {
+      "other": "Motorerna för :mod:`django.contrib.messages` som använder kakor följer nu inställningarna :setting:`SESSION_COOKIE_SECURE` och :setting:`SESSION_COOKIE_HTTPONLY`."
+    },
+    "previous_target": {
+      "other": "Backends för :mod:`django.contrib.messages` som använder cookies, kommer nu att följa inställningarna :setting:`SESSION_COOKIE_SECURE` och :setting:`SESSION_COOKIE_HTTPONLY`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:99aaae4f92880d1bc07da3d4c1c11b37",
+    "source": {
+      "other": "The :ref:`messages context processor <message-displaying>` now adds a dictionary of default levels under the name ``DEFAULT_MESSAGE_LEVELS``."
+    },
+    "target": {
+      "other": "Kontextprocessorn :ref:`messages <message-displaying>` lägger nu till en ordbok med standardnivåer under namnet ``DEFAULT_MESSAGE_LEVELS``."
+    },
+    "previous_target": {
+      "other": "Kontextprocessorn :ref:`messages <message-displaying>` lägger nu till en ordlista med standardnivåer under namnet ``DEFAULT_MESSAGE_LEVELS``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:11d99b9c57ff8c905b0dd53832187f56",
+    "source": {
+      "other": ":class:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware` has two new attributes (:attr:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware.response_gone_class` and :attr:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware.response_redirect_class`) that specify the types of :class:`~django.http.HttpResponse` instances the middleware returns."
+    },
+    "target": {
+      "other": ":class:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware` har två nya attribut (:attr:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware.response_gone_class` och :attr:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware.response_redirect_class`) som anger vilka typer av :class:`~django.http.HttpResponse`-instanser mellanprogrammet returnerar."
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware` har två nya attribut (:attr:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware.response_gone_class` och :attr:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware.response_redirect_class`) som anger vilka typer av :class:`~django.http.HttpResponse`-instanser som middlewaren returnerar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:23c238a079b44029e1578b98c5994c7c",
+    "source": {
+      "other": "The :mod:`sitemap framework<django.contrib.sitemaps>` now makes use of :attr:`~django.contrib.sitemaps.Sitemap.lastmod` to set a ``Last-Modified`` header in the response. This makes it possible for the :class:`~django.middleware.http.ConditionalGetMiddleware` to handle conditional ``GET`` requests for sitemaps which set ``lastmod``."
+    },
+    "target": {
+      "other": ":mod:`Ramverket för webbplatskartor<django.contrib.sitemaps>` använder nu :attr:`~django.contrib.sitemaps.Sitemap.lastmod` för att ange huvudet ``Last-Modified`` i svaret. Då kan :class:`~django.middleware.http.ConditionalGetMiddleware` hantera villkorliga ``GET``-begäranden för webbplatskartor som anger ``lastmod``."
+    },
+    "previous_target": {
+      "other": "Ramverket :mod:`sitemap<django.contrib.sitemaps>`` använder nu :attr:`~django.contrib.sitemaps.Sitemap.lastmod`` för att ställa in en ``Last-Modified`` header i svaret. Detta gör det möjligt för :class:`~django.middleware.http.ConditionalGetMiddleware` att hantera villkorliga ``GET``-begäranden för sitemaps som anger ``lastmod``."
+    },
+    "readback_verified": true
   }
 ]
