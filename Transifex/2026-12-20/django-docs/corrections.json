@@ -92766,5 +92766,161 @@
       "other": "Dessutom varnas nu utvecklare av anpassade modellfält via dokumentation för att säkerställa att deras anpassade fältklasser kommer att utföra lämpliga typkonverteringar, och användare av frågemetoderna :meth:`raw() <django.db.models.query.QuerySet.raw>` och :meth:`extra() <django.db.models.query.QuerySet.extra>` - som gör det möjligt för utvecklaren att tillhandahålla rå SQL eller SQL-fragment - rekommenderas att säkerställa att de utför lämpliga manuella typkonverteringar innan de kör frågor."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c3363b7eea3237fcf9e920bde9af5d99",
+    "source": {
+      "other": "Restored the ability to ``reverse()`` views created using :func:`functools.partial` (:ticket:`22486`)."
+    },
+    "target": {
+      "other": "Möjligheten att använda ``reverse()`` för vyer skapade med :func:`functools.partial` återställdes (:ticket:`22486`)."
+    },
+    "previous_target": {
+      "other": "Möjligheten att ``reverse()`` vyer skapade med :func:`functools.partial` återställdes (:ticket:`22486`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fe8ca0dac845468aba1114019cc74e29",
+    "source": {
+      "other": "Django 1.4.13 fixes two security issues in 1.4.12."
+    },
+    "target": {
+      "other": "Django 1.4.13 rättar två säkerhetsproblem i 1.4.12."
+    },
+    "previous_target": {
+      "other": "Django 1.4.13 åtgärdar två säkerhetsproblem i 1.4.12."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e910888f90c3b09377690f7b55d11183",
+    "source": {
+      "other": "Caches may incorrectly be allowed to store and serve private data"
+    },
+    "target": {
+      "other": "Cachar kan felaktigt få lagra och tillhandahålla privata data"
+    },
+    "previous_target": {
+      "other": "Cacher kan felaktigt tillåtas lagra och tillhandahålla privata data"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:392ab9c1486eea75fd9a18f934944e20",
+    "source": {
+      "other": "In certain situations, Django may allow caches to store private data related to a particular session and then serve that data to requests with a different session, or no session at all. This can lead to information disclosure and can be a vector for cache poisoning."
+    },
+    "target": {
+      "other": "I vissa situationer kan Django låta cachar lagra privata data som hör till en viss session och sedan tillhandahålla dem för begäranden med en annan session eller helt utan session. Det kan leda till informationsläckage och användas för cacheförgiftning."
+    },
+    "previous_target": {
+      "other": "I vissa situationer kan Django tillåta att cacher lagrar privata data som är relaterade till en viss session och sedan serverar dessa data till förfrågningar med en annan session, eller ingen session alls. Detta kan leda till att information avslöjas och kan vara en vektor för cacheförgiftning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ceeed5f78c89af8a35dee28600094de3",
+    "source": {
+      "other": "When using Django sessions, Django will set a ``Vary: Cookie`` header to ensure caches do not serve cached data to requests from other sessions. However, older versions of Internet Explorer (most likely only Internet Explorer 6, and Internet Explorer 7 if run on Windows XP or Windows Server 2003) are unable to handle the ``Vary`` header in combination with many content types. Therefore, Django would remove the header if the request was made by Internet Explorer."
+    },
+    "target": {
+      "other": "När Django-sessioner används anger Django huvudet ``Vary: Cookie`` för att hindra cacher från att lämna ut cachade data till begäranden från andra sessioner. Äldre versioner av Internet Explorer, troligen bara version 6 och version 7 på Windows XP eller Windows Server 2003, kan dock inte hantera huvudet ``Vary`` tillsammans med många innehållstyper. Därför tog Django bort huvudet när begäran kom från Internet Explorer."
+    },
+    "previous_target": {
+      "other": "När du använder Django-sessioner kommer Django att ställa in en ``Vary: Cookie`` för att säkerställa att cacheminnet inte serverar cachad data till förfrågningar från andra sessioner. Äldre versioner av Internet Explorer (troligen endast Internet Explorer 6 och Internet Explorer 7 om de körs på Windows XP eller Windows Server 2003) kan dock inte hantera ``Vary``-headern i kombination med många innehållstyper. Därför skulle Django ta bort rubriken om begäran gjordes av Internet Explorer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c57d2049217507542df3605eaabb95f9",
+    "source": {
+      "other": "Malformed redirect URLs from user input not correctly validated"
+    },
+    "target": {
+      "other": "Felaktigt utformade omdirigerings-URL:er från användaren valideras inte korrekt"
+    },
+    "previous_target": {
+      "other": "Felaktiga URL:er för omdirigering från användarinmatning som inte validerats korrekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8c382f069211934897c34df708a3998e",
+    "source": {
+      "other": "The validation for redirects did not correctly validate some malformed URLs, which are accepted by some browsers. This allows a user to be redirected to an unsafe URL unexpectedly."
+    },
+    "target": {
+      "other": "Valideringen av omdirigeringar kontrollerade inte korrekt vissa felaktigt utformade URL:er som accepteras av en del webbläsare. Det kan oväntat omdirigera användaren till en osäker URL."
+    },
+    "previous_target": {
+      "other": "Valideringen för omdirigeringar validerade inte korrekt vissa missbildade URL:er, som accepteras av vissa webbläsare. Detta gör att en användare oväntat kan omdirigeras till en osäker webbadress."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3025230a0c4ec342c7d29ad0d9b0281f",
+    "source": {
+      "other": "``reverse()`` could generate URLs pointing to other hosts"
+    },
+    "target": {
+      "other": "``reverse()`` kan skapa URL:er som pekar på andra värdar"
+    },
+    "previous_target": {
+      "other": "``reverse()`` kan generera webbadresser som pekar till andra värdar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:554c488317237171b10c08b081762ccf",
+    "source": {
+      "other": "To remedy this, URL reversing now ensures that no URL starts with two slashes (//), replacing the second slash with its URL encoded counterpart (%2F). This approach ensures that semantics stay the same, while making the URL relative to the domain and not to the scheme."
+    },
+    "target": {
+      "other": "För att rätta detta ser URL-återskapandet nu till att ingen URL börjar med två snedstreck (//) genom att ersätta det andra med dess URL-kodade motsvarighet (%2F). Innebörden är densamma, samtidigt som URL:en blir relativ till domänen och inte till schemat."
+    },
+    "previous_target": {
+      "other": "För att åtgärda detta säkerställer URL-reversering nu att ingen URL börjar med två snedstreck (//), och ersätter det andra snedstrecket med dess URL-kodade motsvarighet (%2F). Detta tillvägagångssätt säkerställer att semantiken förblir densamma, samtidigt som URL:en blir relativ till domänen och inte till schemat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:451a3cf455b416b3a41e8a0651cb9e0f",
+    "source": {
+      "other": "File upload denial-of-service"
+    },
+    "target": {
+      "other": "Överbelastning vid filuppladdning"
+    },
+    "previous_target": {
+      "other": "Förnekande av tjänst vid filuppladdning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4e50af45d067c0b6ecf481ad8d3a6a0d",
+    "source": {
+      "other": "Before this release, Django's file upload handing in its default configuration may degrade to producing a huge number of ``os.stat()`` system calls when a duplicate filename is uploaded. Since ``stat()`` may invoke IO, this may produce a huge data-dependent slowdown that slowly worsens over time. The net result is that given enough time, a user with the ability to upload files can cause poor performance in the upload handler, eventually causing it to become very slow simply by uploading 0-byte files. At this point, even a slow network connection and few HTTP requests would be all that is necessary to make a site unavailable."
+    },
+    "target": {
+      "other": "Före denna version kunde Djangos filuppladdning med standardinställningarna börja göra ett mycket stort antal systemanrop till ``os.stat()`` när ett filnamn redan fanns. Eftersom ``stat()`` kan utföra in- och utmatning kan det ge en kraftig, databeroende försämring som gradvis förvärras. En användare som får ladda upp filer kan med tillräckligt mycket tid göra uppladdningshanteraren mycket långsam genom att ladda upp tomma filer. Då kan en långsam nätverksanslutning och ett fåtal HTTP-begäranden räcka för att göra webbplatsen otillgänglig."
+    },
+    "previous_target": {
+      "other": "Före den här utgåvan kan Djangos filuppladdningshantering i sin standardkonfiguration försämras till att producera ett stort antal ``os.stat()`` systemanrop när ett duplicerat filnamn laddas upp. Eftersom ``stat()`` kan anropa IO kan detta ge en enorm databeroende nedgång som långsamt förvärras över tiden. Nettoresultatet är att en användare som har möjlighet att ladda upp filer under tillräckligt lång tid kan orsaka dålig prestanda i uppladdningshanteraren och till slut göra den mycket långsam bara genom att ladda upp 0-byte-filer. Vid det här laget räcker det med en långsam nätverksanslutning och ett fåtal HTTP-förfrågningar för att göra en webbplats otillgänglig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5b30dc0185b28aee7c8a582e9bbd2ce0",
+    "source": {
+      "other": "We've remedied the issue by changing the algorithm for generating file names if a file with the uploaded name already exists. :meth:`Storage.get_available_name <django.core.files.storage.Storage.get_available_name>` now appends an underscore plus a random 7 character alphanumeric string (e.g. ``\"_x3a1gho\"``), rather than iterating through an underscore followed by a number (e.g. ``\"_1\"``, ``\"_2\"``, etc.)."
+    },
+    "target": {
+      "other": "Vi har rättat problemet genom att ändra algoritmen som skapar filnamn när ett namn redan finns. :meth:`Storage.get_available_name <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck och en slumpmässig alfanumerisk sträng på sju tecken, till exempel ``\"_x3a1gho\"``, i stället för att prova understreck följt av ett tal, som ``\"_1\"``, ``\"_2\"`` och så vidare."
+    },
+    "previous_target": {
+      "other": "Problemet har åtgärdats genom att ändra algoritmen för att skapa filnamn när en fil med det uppladdade namnet redan finns. :meth:`Storage.get_available_name <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck följt av en slumpmässig alfanumerisk sträng på sju tecken (t.ex. ``\"_x3a1gho\"``), i stället för att iterera över ett understreck följt av ett tal (t.ex. ``\"_1\"``, ``\"_2\"`` osv.)."
+    },
+    "readback_verified": true
   }
 ]
