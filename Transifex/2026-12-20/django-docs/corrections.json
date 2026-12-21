@@ -83237,5 +83237,148 @@
       "other": "Malltaggen :ttag:`static` använder nu ``django.contrib.staticfiles`` om den finns i ``INSTALLED_APPS``. Detta är särskilt användbart för tredjepartsappar som nu alltid kan använda ``{% load static %}`` (istället för ``{% load staticfiles %}`` eller ``{% load static from staticfiles %}``) och inte oroa sig för om appen ``staticfiles`` är installerad eller inte."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8851bc0a92ce4615e3402444e5a709fd",
+    "source": {
+      "other": "You can :ref:`more easily customize <customize-staticfiles-ignore-patterns>` the ``collectstatic --ignore`` option with a custom ``AppConfig``."
+    },
+    "target": {
+      "other": "Du kan :ref:`enklare anpassa <customize-staticfiles-ignore-patterns>` alternativet ``collectstatic --ignore`` med en egen ``AppConfig``."
+    },
+    "previous_target": {
+      "other": "Du kan :ref:`enklare anpassa <customize-staticfiles-ignore-patterns>` alternativet ``collectstatic --ignore`` med en anpassad ``AppConfig``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d3aa08b5c6db62212ca4d48b1c0251cd",
+    "source": {
+      "other": "The file-based cache backend now uses the highest pickling protocol."
+    },
+    "target": {
+      "other": "Den filbaserade cachemodulen använder nu det högsta serialiseringsprotokollet för pickle."
+    },
+    "previous_target": {
+      "other": "Den filbaserade cache-backend använder nu det högsta picklingprotokollet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:28afdd41a460bc93429581e12934e740",
+    "source": {
+      "other": "The default :setting:`CSRF_FAILURE_VIEW`, ``views.csrf.csrf_failure()`` now accepts an optional ``template_name`` parameter, defaulting to ``'403_csrf.html'``, to control the template used to render the page."
+    },
+    "target": {
+      "other": "Standardvyn för :setting:`CSRF_FAILURE_VIEW`, ``views.csrf.csrf_failure()``, tar nu emot en valfri parameter, ``template_name``, med standardvärdet ``'403_csrf.html'``. Den styr vilken mall som används för att rendera sidan."
+    },
+    "previous_target": {
+      "other": "Standardinställningen :`CSRF_FAILURE_VIEW`, ``views.csrf.csrf_failure()`` accepterar nu en valfri parameter ``template_name``, med standardvärdet ``'403_csrf.html'``, för att styra den mall som används för att rendera sidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:642e0c55a86723b7254d7cffd79263ab",
+    "source": {
+      "other": "Database backends"
+    },
+    "target": {
+      "other": "Databasmoduler"
+    },
+    "previous_target": {
+      "other": "Databas backends"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:33962e004bff040294420dc0cba5341d",
+    "source": {
+      "other": "Temporal data subtraction was unified on all backends."
+    },
+    "target": {
+      "other": "Subtraktion av tidsdata har gjorts enhetlig i alla databasmoduler."
+    },
+    "previous_target": {
+      "other": "Subtraktion av temporär data var enhetlig på alla backends."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e65a2cc625845b25e0402ab839f81947",
+    "source": {
+      "other": "Added keyword arguments to the ``as_sql()`` methods of various expressions (``Func``, ``When``, ``Case``, and ``OrderBy``) to allow database backends to customize them without mutating ``self``, which isn't safe when using different database backends. See the ``arg_joiner`` and ``**extra_context`` parameters of :meth:`Func.as_sql() <django.db.models.Func.as_sql>` for an example."
+    },
+    "target": {
+      "other": "Lade till nyckelordsargument till ``as_sql()``-metoderna för olika uttryck (``Func``, ``When``, ``Case`` och ``OrderBy``) så att databasmoduler kan anpassa dem utan att ändra ``self``. Det är osäkert att ändra ``self`` när olika databasmoduler används. Se parametrarna ``arg_joiner`` och ``**extra_context`` i :meth:`Func.as_sql() <django.db.models.Func.as_sql>` för ett exempel."
+    },
+    "previous_target": {
+      "other": "Lade till nyckelordsargument till ``as_sql()``-metoderna för olika uttryck (``Func``, ``When``, ``Case`` och ``OrderBy``) för att tillåta databasbackends att anpassa dem utan att mutera ``self``, vilket inte är säkert när man använder olika databasbackends. Se parametrarna ``arg_joiner`` och ``**extra_context`` i :meth:`Func.as_sql() <django.db.models.Func.as_sql>` för ett exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce1b56d261ddb93936b64c5cecf9f925",
+    "source": {
+      "other": "File Storage"
+    },
+    "target": {
+      "other": "Fillagring"
+    },
+    "previous_target": {
+      "other": "Fil delning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:60b5fcbd4f1429c44fd0aeebce1773ab",
+    "source": {
+      "other": "Storage backends now present a timezone-aware API with new methods :meth:`~django.core.files.storage.Storage.get_accessed_time`, :meth:`~django.core.files.storage.Storage.get_created_time`, and :meth:`~django.core.files.storage.Storage.get_modified_time`. They return a timezone-aware ``datetime`` if :setting:`USE_TZ` is ``True`` and a naive ``datetime`` in the local timezone otherwise."
+    },
+    "target": {
+      "other": "Lagringsmoduler har nu ett tidszonsmedvetet API med de nya metoderna :meth:`~django.core.files.storage.Storage.get_accessed_time`, :meth:`~django.core.files.storage.Storage.get_created_time` och :meth:`~django.core.files.storage.Storage.get_modified_time`. De returnerar ett tidszonsmedvetet ``datetime`` om :setting:`USE_TZ` är ``True``, annars ett naivt ``datetime`` i den lokala tidszonen."
+    },
+    "previous_target": {
+      "other": "Lagringsbackends presenterar nu ett tidszonsmedvetet API med nya metoder :meth:`~django.core.files.storage.Storage.get_accessed_time`, :meth:`~django.core.files.storage.Storage.get_created_time` och :meth:`~django.core.files.storage.Storage.get_modified_time`. De returnerar en tidszonsmedveten ``datatid`` om :setting:`USE_TZ` är ``True`` och en naiv ``datatid`` i den lokala tidszonen annars."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a8ac42733b61cb177d0bb04976ca50e2",
+    "source": {
+      "other": "The new :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>` method makes it easier to implement custom storages that don't use the ``os.path`` calls previously in :class:`~django.db.models.FileField`."
+    },
+    "target": {
+      "other": "Den nya metoden :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>` gör det enklare att implementera egna lagringsmoduler som inte använder de ``os.path``-anrop som tidigare fanns i :class:`~django.db.models.FileField`."
+    },
+    "previous_target": {
+      "other": "Den nya :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>`-metoden gör det enklare att implementera anpassade lagringsenheter som inte använder ``os.path``-anropen som tidigare fanns i :class:`~django.db.models.FileField`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ad7b252a63b13ebe1c263dcf42c0ee87",
+    "source": {
+      "other": "Form and widget ``Media`` is now served using :mod:`django.contrib.staticfiles` if installed."
+    },
+    "target": {
+      "other": "Mediefiler för formulär och widgetar i ``Media`` levereras nu via :mod:`django.contrib.staticfiles` om modulen är installerad."
+    },
+    "previous_target": {
+      "other": "Formuläret och widgeten ``Media`` används nu med :mod:`django.contrib.staticfiles` om det är installerat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1671f71a43754ee24b4b4e0e379aa8a8",
+    "source": {
+      "other": "Required form fields now have the ``required`` HTML attribute. Set the new :attr:`Form.use_required_attribute <django.forms.Form.use_required_attribute>` attribute to ``False`` to disable it. The ``required`` attribute isn't included on forms of formsets because the browser validation may not be correct when adding and deleting formsets."
+    },
+    "target": {
+      "other": "Obligatoriska formulärfält har nu HTML-attributet ``required``. Sätt det nya attributet :attr:`Form.use_required_attribute <django.forms.Form.use_required_attribute>` till ``False`` för att inaktivera det. Attributet ``required`` ingår inte i formulär i formuläruppsättningar eftersom webbläsarens validering kan bli fel när uppsättningar läggs till eller tas bort."
+    },
+    "previous_target": {
+      "other": "Obligatoriska formulärfält har nu HTML-attributet ``required``. Ställ in det nya attributet :attr:`Form.use_required_attribute <django.forms.Form.use_required_attribute>` till ``False`` för att inaktivera det. Attributet ``required`` ingår inte i formulär för formuläruppsättningar eftersom webbläsarens validering kanske inte är korrekt när du lägger till och tar bort formuläruppsättningar."
+    },
+    "readback_verified": true
   }
 ]
