@@ -778,3 +778,7 @@ Fyra mindre komponenter verifierade. Senaste release 1.45.3 (2026-12-08). Lint, 
 ## openrefine
 
 Sex mindre komponenter granskade. Direktändringar och förslag verifierade enligt respektive arbetsflöde. Senaste release 3.10.1 (2026-03-04). Övriga komponenter återstår.
+
+## openrefine
+
+Wikidata och övriga granskade komponenter arkiverade. Förslagsflöde användes där direktändringar nekades. Lint, stavning och TBX kontrollerade. Återstående komponenter kräver fortsatt granskning.
