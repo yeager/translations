@@ -4754,3 +4754,159 @@
 +++ 7055394 (sv)
 @@ -0,0 +1 @@
 +Direktutgång
+--- 7055395
++++ 7055395 (sv)
+@@ -0,0 +1 @@
++Som vi också såg skickar `:sound_out` och `:sound_out_stereo` som standard ljudet både till sin yttre kontext, som alla effekter brukar göra, *och* till den angivna utgången på ljudkortet. Ibland vill du kanske *bara* skicka till ljudkortets utgång och undvika att ljudet blandas in och skickas till standardutgångarna 1 och 2. Det går med det vanliga effekttillvalet `amp:`, som påverkar ljudet *efter* att effekten har bearbetat det:
+--- 7055396
++++ 7055396 (sv)
+@@ -0,0 +1,3 @@
++with_fx :sound_out, output: 3, amp: 0 do # B
++  sample :loop_amen                      # A
++end
+--- 7055397
++++ 7055397 (sv)
+@@ -0,0 +1 @@
++I exemplet ovan skickas samplingen `:loop_amen` till sin yttre kontext, effekten `:sound_out`. Den skickar en monomix till ljudkortets utgång 3 och multiplicerar sedan ljudet med 0, så att det tystnar. Det är den tystade signalen som skickas vidare till `:sound_out`-effektens yttre kontext, standardutgången. Med den här koden får standardutgångarna alltså inget ljud, medan kanal 3 får en monomix av amen break.
+--- 7055399
++++ 7055399 (sv)
+@@ -0,0 +1 @@
++Avslutning
+--- 7055400
++++ 7055400 (sv)
+@@ -0,0 +1 @@
++Här slutar introduktionshandledningen för Sonic Pi. Förhoppningsvis har du lärt dig något på vägen. Oroa dig inte om du inte förstod allt. Fortsätt spela och ha kul så lär du dig i din egen takt. Kom gärna tillbaka när du har en fråga som något av avsnitten kan besvara.
+--- 7055402
++++ 7055402 (sv)
+@@ -0,0 +1 @@
++Till sist vill jag också bjuda in dig att läsa vidare i resten av dokumentationen i hjälpsystemet. Där finns flera funktioner som vi inte har tagit upp i handledningen och som väntar på att upptäckas.
+--- 7055403
++++ 7055403 (sv)
+@@ -0,0 +1 @@
++Spela, ha kul, dela din kod, uppträd för dina vänner, visa vad som finns på skärmen och kom ihåg
+--- 7055404
++++ 7055404 (sv)
+@@ -0,0 +1 @@
++*Det finns inga misstag, bara möjligheter.*
+--- 7055406
++++ 7055406 (sv)
+@@ -0,0 +1 @@
++A Bilaga A – MagPi-artiklar
+--- 7055407
++++ 7055407 (sv)
+@@ -0,0 +1 @@
++MagPi-artiklar
+--- 7055408
++++ 7055408 (sv)
+@@ -0,0 +1 @@
++I bilaga A finns alla artiklar om Sonic Pi som skrivits för tidskriften MagPi.
+--- 7055409
++++ 7055409 (sv)
+@@ -0,0 +1 @@
++Välj ett ämne
+--- 7055410
++++ 7055410 (sv)
+@@ -0,0 +1 @@
++Artiklarna behöver inte läsas i någon bestämd ordning och överlappar till stor del handledningen. Var och en fokuserar på en särskild aspekt av Sonic Pi och går igenom den på ett roligt och lättillgängligt sätt.
+--- 7055411
++++ 7055411 (sv)
+@@ -0,0 +1 @@
++Läs MagPi
+--- 7055412
++++ 7055412 (sv)
+@@ -0,0 +1 @@
++Du kan läsa dem i sin fint professionellt satta form i de kostnadsfria PDF-numren av The MagPi här: https://www.raspberrypi.org/magpi/
+--- 7055413
++++ 7055413 (sv)
+@@ -0,0 +1 @@
++Föreslå ett ämne
+--- 7055414
++++ 7055414 (sv)
+@@ -0,0 +1 @@
++Saknar du ett ämne som intresserar dig i artiklarna? Föreslå det gärna! Enklast är att twittra ditt förslag till [@Sonic_Pi](http://twitter.com/sonic_pi). Vem vet, ditt förslag kanske blir ämnet för nästa artikel!
+--- 7055415
++++ 7055415 (sv)
+@@ -0,0 +1 @@
++A.1 Tips för Sonic Pi
+--- 7055416
++++ 7055416 (sv)
+@@ -0,0 +1 @@
++Fem topptips
+--- 7055417
++++ 7055417 (sv)
+@@ -0,0 +1 @@
++1. Det finns inga misstag
+--- 7055418
++++ 7055418 (sv)
+@@ -0,0 +1 @@
++Det viktigaste att lära sig med Sonic Pi är att det egentligen inte finns några misstag. Du lär dig bäst genom att prova, prova och prova igen. Testa massor av olika saker, sluta oroa dig för om koden låter bra och börja experimentera med så många syntar, toner, effekter och tillval som möjligt. Mycket kommer att låta så illa att du skrattar, men du hittar också riktiga guldkorn som låter fantastiskt. Släpp det du inte gillar och behåll det du tycker om. Ju fler ”misstag” du tillåter dig att göra, desto snabbare lär du dig och upptäcker ditt eget ljud när du kodar.
+--- 7055419
++++ 7055419 (sv)
+@@ -0,0 +1 @@
++2. Använd effekterna
+--- 7055420
++++ 7055420 (sv)
+@@ -0,0 +1 @@
++Säg att du redan behärskar grunderna i att skapa ljud med `sample` och `play` i Sonic Pi. Vad kommer härnäst? Visste du att Sonic Pi stöder över 27 studioeffekter som ändrar ljudet från koden? Effekterna liknar bildfilter i ritprogram, men i stället för att göra bilden suddig eller svartvit kan du lägga till efterklang, distorsion och eko i ljudet. Tänk dig att du kopplar gitarrkabeln till valfri effektpedal och sedan till förstärkaren. I Sonic Pi är effekterna enkla att använda och kräver inga kablar! Välj bara vilken del av koden som ska få effekten och omslut den med effektkoden. Vi tittar på ett exempel. Säg att du har följande kod:
+--- 7055421
++++ 7055421 (sv)
+@@ -0,0 +1,5 @@
++sample :loop_garzul
++16.times do
++  sample :bd_haus
++  sleep 0.5
++end
+--- 7055422
++++ 7055422 (sv)
+@@ -0,0 +1 @@
++Om du vill lägga en effekt på samplingen `:loop_garzul` lägger du bara in den i ett block med `with_fx` så här:
+--- 7055423
++++ 7055423 (sv)
+@@ -0,0 +1,7 @@
++with_fx :flanger do
++  sample :loop_garzul
++end
++16.times do
++  sample :bd_haus
++  sleep 0.5
++end
+--- 7055424
++++ 7055424 (sv)
+@@ -0,0 +1 @@
++Vill du också lägga en effekt på bastrumman omsluter du den med `with_fx`:
+--- 7055425
++++ 7055425 (sv)
+@@ -0,0 +1,9 @@
++with_fx :flanger do
++  sample :loop_garzul
++end
++with_fx :echo do
++  16.times do
++    sample :bd_haus
++    sleep 0.5
++  end
++end
+--- 7055426
++++ 7055426 (sv)
+@@ -0,0 +1 @@
++Kom ihåg att du kan omsluta *all* kod med `with_fx` så att alla ljud som skapas går genom effekten.
+--- 7055427
++++ 7055427 (sv)
+@@ -0,0 +1 @@
++3. Ställ in syntarna
+--- 7055428
++++ 7055428 (sv)
+@@ -0,0 +1 @@
++För att verkligen upptäcka ditt eget ljud när du kodar vill du snart veta hur du ändrar och styr syntar och effekter. Du kanske vill ändra längden på en ton, lägga till mer efterklang eller ändra tiden mellan ekona. Sonic Pi ger dig stor kontroll över just detta med särskilda tillval, även kallade valfria parametrar. Vi tar en snabb titt. Kopiera koden till en arbetsyta och tryck på Kör:
+--- 7055429
++++ 7055429 (sv)
+@@ -0,0 +1 @@
++sample :guit_em9
+--- 7055430
++++ 7055430 (sv)
+@@ -0,0 +1 @@
++Vilket fint gitarrljud! Nu börjar vi leka med det. Vad sägs om att ändra uppspelningshastigheten?
+--- 7055431
++++ 7055431 (sv)
+@@ -0,0 +1 @@
++sample :guit_em9, rate: 0.5
