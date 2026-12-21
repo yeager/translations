@@ -33850,5 +33850,83 @@
       "other": "Åtgärden ``make_published()`` är endast tillgänglig för användare som passerar kontrollen :meth:`.ModelAdmin.has_change_permission` när den anropas med ``obj=None``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba8da41d6fa45693421a28bbd8604a6e",
+    "source": {
+      "other": "Generally, something like the above isn't considered a great idea. Most of the time, the best practice will be to return an :class:`~django.http.HttpResponseRedirect` and redirect the user to a view you've written, passing the list of selected objects in the GET query string. This allows you to provide complex interaction logic on the intermediary pages. For example, if you wanted to provide a more complete export function, you'd want to let the user choose a format, and possibly a list of fields to include in the export. The best thing to do would be to write a small action that redirects to your custom export view::"
+    },
+    "target": {
+      "other": "I allmänhet är det ingen bra idé att göra som i exemplet ovan. Oftast är det bäst att returnera en :class:`~django.http.HttpResponseRedirect` och omdirigera användaren till en vy du har skrivit. Skicka listan över valda objekt i GET-frågesträngen. Då kan du erbjuda mer komplex interaktionslogik på de mellanliggande sidorna. För en mer komplett exportfunktion kan användaren till exempel få välja format och eventuellt vilka fält som ska ingå i exporten. Skriv en liten åtgärd som omdirigerar till din egen exportvy::"
+    },
+    "previous_target": {
+      "other": "Generellt sett anses något som ovanstående inte vara en bra idé. För det mesta är den bästa metoden att returnera en :class:`~django.http.HttpResponseRedirect` och omdirigera användaren till en vy som du har skrivit och skicka listan över valda objekt i GET-frågesträngen. Detta gör att du kan tillhandahålla komplex interaktionslogik på de mellanliggande sidorna. Om du till exempel vill tillhandahålla en mer komplett exportfunktion skulle du vilja låta användaren välja ett format och eventuellt en lista över fält som ska ingå i exporten. Det bästa du kan göra är att skriva en liten åtgärd som omdirigerar till din anpassade exportvy::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6c6b1771152add93e2e3c66b8ac39e0b",
+    "source": {
+      "other": "Notice that ``description`` and ``description_plural`` were provided. These are optional but the admin action will be labeled by ``description`` in the admin change form and ``description_plural`` in the admin change list."
+    },
+    "target": {
+      "other": "Observera att ``description`` och ``description_plural`` angavs. De är valfria, men åtgärden får etiketten ``description`` i administrationsgränssnittets ändringsformulär och ``description_plural`` i ändringslistan."
+    },
+    "previous_target": {
+      "other": "Observera att ``description`` och ``description_plural`` angavs. De är valfria, men adminåtgärden etiketteras med ``description`` i adminens ändringsformulär och ``description_plural`` i adminens ändringslista."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ae1a8c20cc71d4bba9b6f129b0101bb1",
+    "source": {
+      "other": "The ``action`` decorator"
+    },
+    "target": {
+      "other": "Dekoratorn ``action``"
+    },
+    "previous_target": {
+      "other": "Dekoratorn \"action"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f6535d2f9830bd938409c74d2956081a",
+    "source": {
+      "other": "Use of this decorator is not compulsory to make an action function, but it can be useful to use it without arguments as a marker in your source to identify the purpose of the function::"
+    },
+    "target": {
+      "other": "Du behöver inte använda dekoratorn för att skapa en åtgärdsfunktion. Det kan dock vara praktiskt att använda den utan argument som en markering i källkoden som visar funktionens syfte::"
+    },
+    "previous_target": {
+      "other": "Det är inte obligatoriskt att använda denna dekorator för att skapa en actionfunktion, men det kan vara användbart att använda den utan argument som en markör i källan för att identifiera syftet med funktionen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8d52bce7224414d4b0099dbbbd933f86",
+    "source": {
+      "other": "A human-readable description of the action to be rendered in the admin. If ``description`` is not provided, Django renders the function's name, converting underscores to spaces and capitalizing the first letter of the first word. This sets the ``short_description`` attribute on the function."
+    },
+    "target": {
+      "other": "En läsbar beskrivning av åtgärden som visas i administrationsgränssnittet. Om ``description`` inte anges visar Django funktionsnamnet med understrecken ersatta av mellanslag och första bokstaven i det första ordet som versal. Detta anger funktionens attribut ``short_description``."
+    },
+    "previous_target": {
+      "other": "En läsbar beskrivning av åtgärden som ska återges i admin. Om ``description`` inte anges återger Django funktionsnamnet genom att ersätta understreck med mellanslag och göra första bokstaven i det första ordet till versal. Detta sätter funktionens attribut ``short_description``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:60a0ab7bf85eac8c15055ca83898367e",
+    "source": {
+      "other": "A human-readable description of the action used in contexts where plural wording is required, such as on the admin change list. If ``description_plural`` is not provided, falls back to ``description``. This sets the ``plural_description`` attribute on the function."
+    },
+    "target": {
+      "other": "En läsbar beskrivning av åtgärden som används där pluralform behövs, till exempel i administrationsgränssnittets ändringslista. Om ``description_plural`` inte anges används ``description`` i stället. Detta anger funktionens attribut ``plural_description``."
+    },
+    "previous_target": {
+      "other": "En läsbar beskrivning av åtgärden som används i sammanhang där plural formulering krävs, såsom i adminens ändringslista. Om ``description_plural`` inte anges används ``description`` i stället. Detta sätter funktionens attribut ``plural_description``."
+    },
+    "readback_verified": true
   }
 ]
