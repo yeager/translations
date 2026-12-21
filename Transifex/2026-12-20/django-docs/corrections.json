@@ -67338,5 +67338,96 @@
       "other": "För att bygga en adress med ett visningsnamn från variabelt innehåll på ett säkert sätt, se :ref:`formatting-addresses`, som rekommenderar :class:`~email.headerregistry.Address` framför strängformatering. Eftersom den här inställningen kräver en lista med strängar ska du dock omsluta varje ``Address`` i ``str(...)``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a1c3dbf8ac43e4b1c7145d9563daf5f2",
+    "source": {
+      "other": "A list of strings representing the host/domain names that this Django site can serve. This is a security measure to prevent :ref:`HTTP Host header attacks <host-headers-virtual-hosting>`, which are possible even under many seemingly-safe web server configurations."
+    },
+    "target": {
+      "other": "En lista med strängar som anger vilka värd- och domännamn den här Django-webbplatsen kan betjäna. Det är en säkerhetsåtgärd för att förhindra :ref:`attacker mot HTTP-huvudet Host <host-headers-virtual-hosting>`, som är möjliga även med många till synes säkra webbserverkonfigurationer."
+    },
+    "previous_target": {
+      "other": "En lista med strängar som representerar de värd-/domännamn som denna Django-webbplats kan betjäna. Detta är en säkerhetsåtgärd för att förhindra :ref:`HTTP Host header attacks <host-headers-virtual-hosting>`, som är möjliga även under många till synes säkra webbserverkonfigurationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fce00a3f2e3de061e3ca1d98e912bd82",
+    "source": {
+      "other": "Values in this list can be fully qualified names (e.g. ``'www.example.com'``), in which case they will be matched against the request's ``Host`` header exactly (case-insensitive, not including port). A value beginning with a period can be used as a subdomain wildcard: ``'.example.com'`` will match ``example.com``, ``www.example.com``, and any other subdomain of ``example.com``. A value of ``'*'`` will match anything; in this case you are responsible to provide your own validation of the ``Host`` header (perhaps in a middleware; if so this middleware must be listed first in :setting:`MIDDLEWARE`)."
+    },
+    "target": {
+      "other": "Värdena i listan kan vara fullständigt kvalificerade namn (till exempel ``'www.example.com'``). Då matchas de exakt mot begärans ``Host``-huvud utan hänsyn till skiftläge och utan portnummer. Ett värde som börjar med en punkt kan användas som jokertecken för underdomäner. ``'.example.com'`` matchar ``example.com``, ``www.example.com`` och alla andra underdomäner till ``example.com``. Värdet ``'*'`` matchar allt. Då ansvarar du själv för att validera ``Host``-huvudet, kanske i ett mellanprogram som i så fall måste stå först i :setting:`MIDDLEWARE`."
+    },
+    "previous_target": {
+      "other": "Värdena i listan kan vara fullständigt kvalificerade namn (t.ex. ``'www.example.com'``), i vilket fall de kommer att matchas mot begärans ``Host``-huvud exakt (skiftlägesokänsligt, inkluderar inte port). Ett värde som börjar med en punkt kan användas som ett jokertecken för underdomäner: ``'.example.com'`` kommer att matcha ``example.com``, ``www.example.com`` och alla andra underdomäner till ``example.com``. Ett värde på ``'*'`` kommer att matcha vad som helst; i detta fall är du ansvarig för att tillhandahålla din egen validering av ``Host``-huvudet (kanske i en mellanvara; i så fall måste denna mellanvara listas först i :setting:`MIDDLEWARE`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9abc381309b98068042eed231b3d85c3",
+    "source": {
+      "other": "Django also allows the `fully qualified domain name (FQDN)`_ of any entries. Some browsers include a trailing dot in the ``Host`` header which Django strips when performing host validation."
+    },
+    "target": {
+      "other": "Django godtar också det `fullständigt kvalificerade domännamnet (FQDN)`_ för alla poster. Vissa webbläsare lägger till en punkt sist i ``Host``-huvudet. Django tar bort den vid värdvalideringen."
+    },
+    "previous_target": {
+      "other": "Django tillåter också `fullständigt kvalificerat domännamn (FQDN)`_ för alla poster. Vissa webbläsare inkluderar en efterföljande punkt i ``Host``-headern som Django tar bort när de utför värdvalidering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c98971aa9b245898fa694f07c8fe97b3",
+    "source": {
+      "other": "When :setting:`DEBUG` is ``True`` and ``ALLOWED_HOSTS`` is empty, the host is validated against ``['.localhost', '127.0.0.1', '[::1]']``."
+    },
+    "target": {
+      "other": "När :setting:`DEBUG` är ``True`` och ``ALLOWED_HOSTS`` är tomt valideras värden mot ``['.localhost', '127.0.0.1', '[::1]']``."
+    },
+    "previous_target": {
+      "other": "När :setting:`DEBUG` är ``True`` och ``ALLOWED_HOSTS`` är tomt valideras värdena mot ``['.localhost'', '127.0.0.1'', '[::1]']``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9042825b347308fb82b605da7dac5402",
+    "source": {
+      "other": "``ALLOWED_HOSTS`` is also :ref:`checked when running tests <topics-testing-advanced-multiple-hosts>`."
+    },
+    "target": {
+      "other": "``ALLOWED_HOSTS`` :ref:`kontrolleras också när tester körs <topics-testing-advanced-multiple-hosts>`."
+    },
+    "previous_target": {
+      "other": "``ALLOWED_HOSTS`` är också :ref:`kontrollerad när tester körs <topics-testing-advanced-multiple-hosts>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7d22cbf00289449a779a4ca44487249",
+    "source": {
+      "other": "This validation only applies via :meth:`~django.http.HttpRequest.get_host`; if your code accesses the ``Host`` header directly from ``request.META`` you are bypassing this security protection."
+    },
+    "target": {
+      "other": "Den här valideringen sker bara via :meth:`~django.http.HttpRequest.get_host`. Om koden hämtar ``Host``-huvudet direkt från ``request.META`` kringgår den säkerhetsskyddet."
+    },
+    "previous_target": {
+      "other": "Denna validering tillämpas endast via :meth:`~django.http.HttpRequest.get_host`; om din kod hämtar ``Host``-rubriken direkt från ``request.META`` kringgår du detta säkerhetsskydd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c745692d769b39eca24a06146c30576a",
+    "source": {
+      "other": "When set to ``True``, if the request URL does not match any of the patterns in the URLconf and it doesn't end in a slash, an HTTP redirect is issued to the same URL with a slash appended. Note that the redirect may cause any data submitted in a POST request to be lost."
+    },
+    "target": {
+      "other": "När värdet är ``True`` och URL:en för begäran inte matchar något mönster i URLconf och inte slutar med ett snedstreck skickas en HTTP-omdirigering till samma URL med ett snedstreck tillagt. Omdirigeringen kan göra att data som skickats i en POST-begäran går förlorade."
+    },
+    "previous_target": {
+      "other": "Om URL:en för begäran inte matchar något av mönstren i URLconf och inte slutar med ett snedstreck, utfärdas en HTTP-omdirigering till samma URL med ett snedstreck tillagt, när värdet är satt till \"True\". Observera att omdirigeringen kan leda till att data som skickats i en POST-begäran går förlorade."
+    },
+    "readback_verified": true
   }
 ]
