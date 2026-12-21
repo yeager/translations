@@ -2996,3 +2996,66 @@ sender.send_message('/trigger/prophet', [70, 100, 8])
 (osc-send c "/trigger/prophet" 70 100 8)
 use_osc "localhost", 4560
 osc "/hello/world"
+/midi:nanokey2_keyboard:0:1/note_off  [55, 64]
+/midi:nanokey2_keyboard:0:1/note_on   [53, 102]
+/midi:nanokey2_keyboard:0:1/note_off  [57, 64]
+/midi:nanokey2_keyboard:0:1/note_off  [53, 64]
+/midi:nanokey2_keyboard:0:1/note_on   [57, 87]
+/midi:nanokey2_keyboard:0:1/note_on   [55, 81]
+/midi:nanokey2_keyboard:0:1/note_on   [53, 96]
+/midi:nanokey2_keyboard:0:1/note_off  [55, 64]
+Händelserna består av två delar. Först kommer händelsens namn, som `/midi:nanokey2_keyboard:0:1/note_on`, och sedan dess värden, som `[18, 62]`. Det är just dessa två saker vi behöver för att lagra information i Time State. *Sonic Pi lägger automatiskt in inkommande MIDI-händelser i Time State*. Du kan därför använda `get` för det senaste MIDI-värdet och `sync` för att vänta på nästa, med det vi lärde oss i avsnitt 10.
+live_loop :midi_piano do
+  note, velocity = sync "/midi:nanokey2_keyboard:0:1/note_on"
+  synth :piano, note: note
+end
+live_loop :midi_piano do
+  note, velocity = sync "/midi:nanokey2_keyboard:0:1/note_on"
+  synth :piano, note: note, amp: velocity / 127.0
+end
+live_loop :midi_piano do
+  use_real_time
+  note, velocity = sync "/midi:nanokey2_keyboard:0:1/note_on"
+  synth :piano, note: note, amp: velocity / 127.0
+end
+live_loop :foo do
+  use_real_time
+  a, b, c = sync "/osc*/trigger/prophet"
+  synth :prophet, note: a, cutoff: b, sustain: c
+end
+I exemplet angav vi en OSC-sökväg, `"/osc*/trigger/prophet"`, som vi synkroniserar med. Det kan vara vilken giltig OSC-sökväg som helst. Alla bokstäver och siffror stöds och `/` används som i en URL för att dela upp sökvägen i flera ord. Sonic Pi lägger till prefixet `/osc` i alla inkommande OSC-meddelanden. Vi behöver därför skicka ett OSC-meddelande med sökvägen `/trigger/prophet` för att `sync` ska sluta vänta och synten prophet startas.
+*I* – Händelsevisaren
+I. Händelsevisaren
+Alla interna och externa händelser, som kallas cues i Sonic Pi, loggas automatiskt i händelsevisaren. Om du till exempel har en MIDI-kontroller ansluten och trycker på en av dess knappar ser du en ny händelse med kontrollerns namn och vilken knapp du tryckte på. När du har bemästrat grunderna i att skapa ljud vill du börja starta ljud eller hela ljudavsnitt utifrån sådana händelser. En cue-händelse anger bara att något har hänt. Varje varv i en liveloop skickar exempelvis en händelse som loggas i visaren. Även externa händelser, som MIDI-meddelanden från ansluten utrustning och OSC-meddelanden från andra program eller datorer, visas där. Du kan också skapa händelser direkt med funktionen `cue`. Allt som visas i händelsevisaren kan användas för att utlösa något. Det beskrivs närmare i avsnitt 10–12.
+loop do
+  sample :perc_bell, rate: rrand(0.125, 1.5)
+  sleep rrand(0.2, 2)
+end
+a = (ring 6, 5, 4, 3, 2, 1)
+live_loop :sorted do
+  a = a.sort
+  sleep 0.5
+  puts "sorted: ", a
+end
+live_loop :shuffled do
+  a = a.shuffle
+  sleep 0.5
+end
+4. Använd huvudmixern
+En av Sonic Pis bäst bevarade hemligheter är att allt ljud passerar genom en huvudmixer. Den har både ett lågpass- och ett högpassfilter, så du kan enkelt ändra allt ljud på en gång. Du når mixerns funktioner via `set_mixer_control!`. Medan annan kod spelar ljud kan du till exempel skriva följande i en ledig buffert och trycka på `Run`:
+Den här månaden avslutar vi med en utmaning. Försök ägna en vecka åt att öva på en av idéerna varje dag. Öva till exempel manuella starter en dag, grundläggande arbete med `live_loop` nästa dag och experimentera med huvudmixern dagen därpå. Upprepa sedan. Oroa dig inte om det känns långsamt och ovant i början. Fortsätt öva, så livekodar du snart inför en riktig publik.
+![Olika grad av lågpassfiltrering](../../../etc/doc/images/tutorial/articles/A.19-subtractive-synthesis/subtractive-synthesis-waveforms.png)
+Vi tittar snabbt på vad som händer här. Först startar vi ett vanligt effektblock med `:lpf` och ett lågt startvärde på `50` för `cutoff:`. Första raden slutar dock också med det märkliga `|fx|`. Det är en valfri del av syntaxen för `with_fx` som låter dig namnge och styra den körande effektsynten direkt. Rad 2 gör just detta genom att sätta `cutoff_slide:` till 3 och målvärdet för `cutoff:` till `130`. Effektens `cutoff:` börjar då glida från `50` till `130` under 3 slag. Till sist startar vi också en synt som källsignal så att vi hör effekten av det modulerade lågpassfiltret.
+För hela listan, se avsnitt B.2 med kortkommandon.
+`S-M-0` – Byt till buffert 0
+`S-M-1` – Byt till buffert 1
+...
+`S-M-9` – Byt till buffert 9
+Välkommen till Sonic Pi. Förhoppningsvis är du lika ivrig att börja skapa egna ljud som jag är att visa dig hur. Det blir *riktigt roligt* att lära sig om musik, syntes, programmering, komposition, framträdanden och mycket mer.
+Oj, vad kul! Du skulle nog kunna fortsätta hela dagen. Men innan du försvinner i en oändlig ström av pip kan du prova att ändra talet:
+Det finns också en praktisk genväg för en paus, alltså att inte spela någon ton, med `:r`, `:rest` eller `nil`.
+Släpp nu loss och ha kul med att skapa egna melodier.
+Tillval har två huvuddelar, ett namn (reglagets namn) och ett värde (det du vill ställa in reglaget på). Du kan till exempel ha ett tillval som heter `cheese:` och vilja ge det värdet `1`.
+Oj! Det spelas *baklänges*! Prova nu många olika samplingar med olika hastigheter. Testa riktigt höga och riktigt låga hastigheter. Se vilka intressanta ljud du kan skapa.
+Om allt det här låter lite krångligt behöver du inte oroa dig. När du har lekt med det en stund blir det tydligare. En enkel jämförelse är gitarrens effektpedaler. Det finns många sorters pedaler. Vissa ger efterklang, andra distorsion och så vidare. En gitarrist kopplar gitarren till en effektpedal, till exempel en distorsionspedal, och kopplar sedan med en annan kabel vidare till en efterklangspedal. Från den kan signalen gå vidare till förstärkaren:
+Det här kallas att kedja effekter, och Sonic Pi stöder precis det. Varje pedal har ofta vred och skjutreglage för att styra mängden distorsion, efterklang, eko och så vidare. Även det stöds i Sonic Pi. Tänk dig sedan att gitarristen spelar medan någon annan ändrar pedalernas inställningar. Sonic Pi stöder också detta. Datorn kan sköta reglagen åt dig.
