@@ -91700,5 +91700,161 @@
       "other": "Ändrade cache-backend ``locmem`` till att använda ``pickle.HIGHEST_PROTOCOL`` för bättre kompatibilitet med de andra cache-backend."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ca6a523122bbc61244ed54fc9a58443",
+    "source": {
+      "other": "The ``distinct()`` ``QuerySet`` method now accepts an optional list of model field names. If specified, then the ``DISTINCT`` statement is limited to these fields. This is only supported in PostgreSQL."
+    },
+    "target": {
+      "other": "Metoden ``distinct()`` i ``QuerySet`` tar nu emot en valfri lista med modellfältnamn. Om namn anges begränsas ``DISTINCT``-satsen till dessa fält. Detta stöds endast i PostgreSQL."
+    },
+    "previous_target": {
+      "other": "Metoden ``distinct()`` ``QuerySet`` accepterar nu en valfri lista med namn på modellfält. Om det anges är ``DISTINCT`` -uttalandet begränsat till dessa fält. Detta stöds endast i PostgreSQL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:16bef54e2311563c9da00274ca584feb",
+    "source": {
+      "other": "The MySQL database backend can now make use of the savepoint feature implemented by MySQL version 5.0.3 or newer with the InnoDB storage engine."
+    },
+    "target": {
+      "other": "MySQL-databasmodulen kan nu använda stödet för kontrollpunkter (savepoints) i MySQL 5.0.3 eller senare med lagringsmotorn InnoDB."
+    },
+    "previous_target": {
+      "other": "MySQL-databasens backend kan nu använda den savepoint-funktion som implementerats av MySQL version 5.0.3 eller nyare med InnoDB-lagringsmotorn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4ef3e3ed27849577dc5a4695cd176a85",
+    "source": {
+      "other": "It's now possible to pass initial values to the model forms that are part of both model formsets and inline model formsets as returned from factory functions ``modelformset_factory`` and ``inlineformset_factory`` respectively just like with regular formsets. However, initial values only apply to extra forms, i.e. those which are not bound to an existing model instance."
+    },
+    "target": {
+      "other": "Det går nu att skicka initialvärden till modellformulären i både modellformulärgrupper och inbäddade modellformulärgrupper från fabriksfunktionerna ``modelformset_factory`` respektive ``inlineformset_factory``, precis som med vanliga formulärgrupper. Initialvärdena gäller dock bara extra formulär, alltså de som inte är knutna till en befintlig modellinstans."
+    },
+    "previous_target": {
+      "other": "Det är nu möjligt att skicka initiala värden till modellformulär som ingår i både modellformulär och inline-modellformulär som returneras från fabriksfunktionerna ``modelformset_factory`` respektive ``inlineformset_factory`` precis som med vanliga formulär. Initiala värden gäller dock endast för extra formulär, dvs. de som inte är bundna till en befintlig modellinstans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1491b345dab698e865fcad2ca47ed081",
+    "source": {
+      "other": "A new :class:`django.test.SimpleTestCase` subclass of :class:`unittest.TestCase` that's lighter than :class:`django.test.TestCase` and company. It can be useful in tests that don't need to hit a database. See :ref:`testcase_hierarchy_diagram`."
+    },
+    "target": {
+      "other": "Den nya :class:`django.test.SimpleTestCase` är en underklass till :class:`unittest.TestCase` och lättare än bland annat :class:`django.test.TestCase`. Den kan vara användbar för tester som inte behöver komma åt en databas. Se :ref:`testcase_hierarchy_diagram`."
+    },
+    "previous_target": {
+      "other": "En ny :class:`django.test.SimpleTestCase` underklass av :class:`unittest.TestCase` som är lättare än :class:`django.test.TestCase` och company. Den kan vara användbar i tester som inte behöver träffa en databas. Se :ref:`testcase_hierarchy_diagram`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:788dfea603e7c7de03994f8e913fc383",
+    "source": {
+      "other": "SECRET_KEY setting is required"
+    },
+    "target": {
+      "other": "Inställningen SECRET_KEY krävs"
+    },
+    "previous_target": {
+      "other": "SECRET_KEY-inställning krävs"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da2d6a3166d15f2ba4df4ed526223cce",
+    "source": {
+      "other": "In Django 1.4, starting Django with an empty :setting:`SECRET_KEY` will raise a ``DeprecationWarning``. In Django 1.5, it will raise an exception and Django will refuse to start. This is slightly accelerated from the usual deprecation path due to the severity of the consequences of running Django with no :setting:`SECRET_KEY`."
+    },
+    "target": {
+      "other": "I Django 1.4 ger start med en tom :setting:`SECRET_KEY` en ``DeprecationWarning``. I Django 1.5 utlöses ett undantag och Django vägrar starta. Utfasningen går något snabbare än vanligt eftersom följderna av att köra Django utan :setting:`SECRET_KEY` är allvarliga."
+    },
+    "previous_target": {
+      "other": "I Django 1.4 kommer start av Django med en tom :setting:`SECRET_KEY` att ge upphov till en ``DeprecationWarning``. I Django 1.5 kommer det att ge upphov till ett undantag och Django kommer att vägra att starta. Detta är något snabbare än den vanliga utfasningsvägen på grund av allvaret i konsekvenserna av att köra Django utan :setting:`SECRET_KEY`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f2a4620d6d6809ff21a355bf51790a57",
+    "source": {
+      "other": "Starting in Django 1.4, the admin's static files also follow this convention, to make the files easier to deploy. In previous versions of Django, it was also common to define an ``ADMIN_MEDIA_PREFIX`` setting to point to the URL where the admin's static files live on a web server. This setting has now been deprecated and replaced by the more general setting :setting:`STATIC_URL`. Django will now expect to find the admin static files under the URL ``<STATIC_URL>/admin/``."
+    },
+    "target": {
+      "other": "Från och med Django 1.4 följer även administrationsgränssnittets statiska filer denna konvention, så att de blir enklare att distribuera. Tidigare var det vanligt att ange ``ADMIN_MEDIA_PREFIX`` för att peka på URL:en där filerna finns på webbservern. Inställningen har nu fasats ut och ersatts av den mer allmänna :setting:`STATIC_URL`. Django förväntar sig nu att hitta filerna under URL:en ``<STATIC_URL>/admin/``."
+    },
+    "previous_target": {
+      "other": "Från och med Django 1.4 följer även admins statiska filer denna konvention, för att göra filerna enklare att distribuera. I tidigare versioner av Django var det också vanligt att definiera en ``ADMIN_MEDIA_PREFIX``-inställning för att peka på URL:en där administratörens statiska filer finns på en webbserver. Denna inställning har nu utgått och ersatts av den mer allmänna inställningen :setting:`STATIC_URL`. Django kommer nu att förvänta sig att hitta administratörens statiska filer under webbadressen ``<STATIC_URL>/admin/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c37585c212d3b24fe1624cfc17dbd45a",
+    "source": {
+      "other": "If you've previously used a URL path for ``ADMIN_MEDIA_PREFIX`` (e.g. ``/media/``) simply make sure :setting:`STATIC_URL` and :setting:`STATIC_ROOT` are configured and your web server serves those files correctly. The development server continues to serve the admin files just like before. Read the :doc:`static files howto </howto/static-files/index>` for more details."
+    },
+    "target": {
+      "other": "Om du tidigare har använt en URL-sökväg för ``ADMIN_MEDIA_PREFIX`` (t.ex. ``/media/``) ska du se till att :setting:`STATIC_URL` och :setting:`STATIC_ROOT` är konfigurerade och att webbservern levererar filerna korrekt. Utvecklingsservern levererar administrationsfilerna som tidigare. Läs :doc:`handledningen om statiska filer </howto/static-files/index>` för mer information."
+    },
+    "previous_target": {
+      "other": "Om du tidigare har använt en URL-sökväg för ``ADMIN_MEDIA_PREFIX`` (t.ex. ``/media/``), se bara till att :setting:`STATIC_URL` och :setting:`STATIC_ROOT` är konfigurerade och att din webbserver serverar dessa filer korrekt. Utvecklingsservern fortsätter att servera adminfilerna precis som tidigare. Läs :doc:`static files howto </howto/static-files/index>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bead287b545885b6822cb4ded5d0f315",
+    "source": {
+      "other": "If you're implicitly relying on the path of the admin static files within Django's source code, you'll need to update that path. The files were moved from :file:`django/contrib/admin/media/` to :file:`django/contrib/admin/static/admin/`."
+    },
+    "target": {
+      "other": "Om du indirekt förlitar dig på sökvägen till administrationsgränssnittets statiska filer i Djangos källkod behöver du uppdatera den. Filerna flyttades från :file:`django/contrib/admin/media/` till :file:`django/contrib/admin/static/admin/`."
+    },
+    "previous_target": {
+      "other": "Om du implicit förlitar dig på sökvägen för de statiska admin-filerna i Djangos källkod måste du uppdatera den sökvägen. Filerna flyttades från :file:`django/contrib/admin/media/` till :file:`django/contrib/admin/static/admin/`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9e40cbf065f965eeecdcc6142b3891fd",
+    "source": {
+      "other": "Supported browsers for the admin"
+    },
+    "target": {
+      "other": "Webbläsare som stöds för administrationsgränssnittet"
+    },
+    "previous_target": {
+      "other": "Webbläsare som stöds för administratören"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6728a572d8fdbcb98746727a38951ce4",
+    "source": {
+      "other": "Released over 10 years ago, IE6 imposes many limitations on modern web development. The practical implications of this policy are that contributors are free to improve the admin without consideration for these limitations."
+    },
+    "target": {
+      "other": "IE6, som släpptes för över 10 år sedan, medför många begränsningar för modern webbutveckling. Policyn innebär i praktiken att bidragsgivare kan förbättra administrationsgränssnittet utan att ta hänsyn till dessa begränsningar."
+    },
+    "previous_target": {
+      "other": "IE6 släpptes för över 10 år sedan och innebär många begränsningar för modern webbutveckling. De praktiska konsekvenserna av denna policy är att bidragsgivare är fria att förbättra administratören utan hänsyn till dessa begränsningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3bf40e9e000758c8b69bebfea14e70d0",
+    "source": {
+      "other": "This new policy **has no impact** on sites you develop using Django. It only applies to the Django admin. Feel free to develop apps compatible with any range of browsers."
+    },
+    "target": {
+      "other": "Den nya policyn **påverkar inte** webbplatser som du utvecklar med Django. Den gäller bara Djangos administrationsgränssnitt. Du kan utveckla appar som är kompatibla med valfria webbläsare."
+    },
+    "previous_target": {
+      "other": "Denna nya policy **har ingen inverkan** på webbplatser som du utvecklar med Django. Den gäller endast för Django-administratören. Känn dig fri att utveckla appar som är kompatibla med alla typer av webbläsare."
+    },
+    "readback_verified": true
   }
 ]
