@@ -34227,5 +34227,135 @@
       "other": "En 2-tupel som innehåller ett fältnamn och en subklass av ``django.contrib.admin.FieldListFilter``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:12c3ec68a4678926c67f9629d5e4fe76",
+    "source": {
+      "other": "Field names in ``list_filter`` can also span relations using the ``__`` lookup, for example::"
+    },
+    "target": {
+      "other": "Fältnamn i ``list_filter`` kan också avse fält i relaterade modeller med hjälp av uppslagningen ``__``, till exempel::"
+    },
+    "previous_target": {
+      "other": "Fältnamn i ``list_filter`` kan också spänna över relationer med hjälp av ``__`` lookup, till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c19cd0855b6a9c695e8e4d41828a803a",
+    "source": {
+      "other": "As a convenience, the ``HttpRequest`` object is passed to the ``lookups`` and ``queryset`` methods, for example::"
+    },
+    "target": {
+      "other": "Som en hjälp skickas objektet ``HttpRequest`` till metoderna ``lookups`` och ``queryset``, till exempel::"
+    },
+    "previous_target": {
+      "other": "Som en bekvämlighet skickas objektet ``HttpRequest`` till metoderna ``lookups`` och ``queryset``, till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1fb8ba908c814f668e6e3f885f6beec5",
+    "source": {
+      "other": "Also as a convenience, the ``ModelAdmin`` object is passed to the ``lookups`` method, for example if you want to base the lookups on the available data::"
+    },
+    "target": {
+      "other": "Även objektet ``ModelAdmin`` skickas till metoden ``lookups``. Det kan vara användbart om du vill basera uppslagningarna på tillgängliga data::"
+    },
+    "previous_target": {
+      "other": "Som en bekvämlighet skickas också objektet ``ModelAdmin`` till metoden ``lookups``, till exempel om du vill basera uppslagningarna på tillgängliga data::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:99048455262df1889f7f30f59b16cda0",
+    "source": {
+      "other": "Using a field name and an explicit ``FieldListFilter``"
+    },
+    "target": {
+      "other": "Använda ett fältnamn och ett uttryckligt ``FieldListFilter``"
+    },
+    "previous_target": {
+      "other": "Använda ett fältnamn och ett explicit ``FieldListFilter``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:10d70813ab6bc9342a8bffa254cfd312",
+    "source": {
+      "other": "Here the ``is_staff`` field will use the ``BooleanFieldListFilter``. Specifying only the field name, fields will automatically use the appropriate filter for most cases, but this format allows you to control the filter used."
+    },
+    "target": {
+      "other": "Här använder fältet ``is_staff`` filtret ``BooleanFieldListFilter``. Om du bara anger fältnamnet används automatiskt lämpligt filter i de flesta fall. Med det här formatet kan du styra vilket filter som används."
+    },
+    "previous_target": {
+      "other": "Här kommer fältet ``is_staff`` att använda filtret ``BooleanFieldListFilter``. Om du bara anger fältnamnet kommer fälten automatiskt att använda lämpligt filter i de flesta fall, men med det här formatet kan du styra vilket filter som används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f9092f5d5d2d6e43f8acb362aba03c6",
+    "source": {
+      "other": "The following examples show available filter classes that you need to opt-in to use."
+    },
+    "target": {
+      "other": "Följande exempel visar tillgängliga filterklasser som du måste välja uttryckligen för att använda."
+    },
+    "previous_target": {
+      "other": "Följande exempel visar tillgängliga filterklasser som du måste anmäla dig för att använda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f0320471063d6167a852d34d93a1dc4d",
+    "source": {
+      "other": "Assuming ``author`` is a ``ForeignKey`` to a ``User`` model, this will limit the ``list_filter`` choices to the users who have written a book, instead of listing all users."
+    },
+    "target": {
+      "other": "Om ``author`` är en ``ForeignKey`` till en ``User``-modell begränsas ``list_filter``-valen till användare som har skrivit en bok, så att inte alla användare listas."
+    },
+    "previous_target": {
+      "other": "Om man antar att ``author`` är en ``ForeignKey`` till en ``User``-modell, kommer detta att begränsa ``list_filter``-valen till de användare som har skrivit en bok, istället för att lista alla användare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8720ed6ae9ef1a95d2f4dc6fa0118baf",
+    "source": {
+      "other": "You can filter empty values using ``EmptyFieldListFilter``, which can filter on both empty strings and nulls, depending on what the field allows to store::"
+    },
+    "target": {
+      "other": "Du kan filtrera på tomma värden med ``EmptyFieldListFilter``, som kan filtrera på både tomma strängar och nullvärden beroende på vad fältet kan lagra::"
+    },
+    "previous_target": {
+      "other": "Du kan filtrera tomma värden med hjälp av ``EmptyFieldListFilter``, som kan filtrera på både tomma strängar och nollor, beroende på vad fältet tillåter att lagra::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:abf10520af007c655dc58ffc4b216243",
+    "source": {
+      "other": "By defining a filter using the ``__in`` lookup, it is possible to filter for any of a group of values. You need to override the ``expected_parameters`` method, and then specify the ``lookup_kwargs`` attribute with the appropriate field name. By default, multiple values in the query string will be separated with commas, but this can be customized via the ``list_separator`` attribute. The following example shows such a filter using the vertical-pipe character as the separator::"
+    },
+    "target": {
+      "other": "Genom att definiera ett filter med uppslagningen ``__in`` kan du filtrera på något av flera värden. Åsidosätt metoden ``expected_parameters`` och ange sedan rätt fältnamn i attributet ``lookup_kwargs``. Som standard avgränsas flera värden i frågesträngen med kommatecken, men du kan ändra detta med attributet ``list_separator``. Följande exempel använder lodstreck som avgränsare::"
+    },
+    "previous_target": {
+      "other": "Genom att definiera ett filter med uppslaget ``__in`` går det att filtrera efter vilket som helst av en grupp värden. Du måste åsidosätta metoden ``expected_parameters`` och sedan ange attributet ``lookup_kwargs`` med lämpligt fältnamn. Som standard separeras flera värden i frågesträngen med kommatecken, men detta kan anpassas via attributet ``list_separator``. Följande exempel visar ett sådant filter som använder lodstreck som avgränsare::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f31063332ed00dfcfb1b4d9b20ebf204",
+    "source": {
+      "other": "It is possible to specify a custom template for rendering a list filter::"
+    },
+    "target": {
+      "other": "Du kan ange en egen mall för att rendera ett listfilter::"
+    },
+    "previous_target": {
+      "other": "Det är möjligt att ange en anpassad mall för rendering av ett listfilter::"
+    },
+    "readback_verified": true
   }
 ]
