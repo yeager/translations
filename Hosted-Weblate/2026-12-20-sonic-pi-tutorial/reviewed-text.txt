@@ -197,3 +197,44 @@ Vi såg också hur vi kan använda början av en sampling som ett slagverk genom
 sample :loop_amen, rate: 2, attack: 0.01, sustain: 0, release: 0.35
 Men vore det inte trevligt om vi slapp börja precis i början av samplingen varje gång? Eller sluta precis i slutet?
 Välj en startpunkt
+Du kan välja valfri startpunkt i samplingen med ett värde mellan 0 och 1. Noll är början, ett är slutet och 0.5 är mitt i. Vi provar att bara spela sista halvan av amen break:
+sample :loop_amen, start: 0.5
+Och sista fjärdedelen?
+sample :loop_amen, start: 0.75
+Välj en slutpunkt
+På samma sätt kan du välja valfri slutpunkt mellan 0 och 1. Vi avslutar amen break halvvägs:
+sample :loop_amen, finish: 0.5
+Ange start och slut
+Vi kan förstås kombinera dem för att spela valfria delar av ljudfilen. Hur blir det om vi bara spelar en liten del i mitten?
+sample :loop_amen, start: 0.4, finish: 0.6
+Vad händer om startpunkten ligger efter slutpunkten?
+sample :loop_amen, start: 0.6, finish: 0.4
+Snyggt! Den spelas baklänges!
+Kombinera med hastighet
+Vi kan kombinera möjligheten att spela valfria delar av ljudet med vår vän `rate:`. Vi kan till exempel spela en mycket liten del mitt i amen break, riktigt långsamt:
+sample :loop_amen, start: 0.5, finish: 0.7, rate: 0.2
+Kombinera med ljudkurvor
+Till sist kan vi kombinera allt detta med våra ADSR-kurvor och få intressanta resultat:
+sample :loop_amen, start: 0.5, finish: 0.8, rate: -0.2, attack: 0.3, release: 1
+Prova nu att blanda om samplingar med allt detta roliga …
+3.6 Externa samplingar
+Externa samplingar
+De inbyggda samplingarna hjälper dig snabbt att komma igång, men du kanske vill experimentera med andra inspelade ljud i din musik. Det går utmärkt i Sonic Pi. Först ska vi bara prata lite om hur lätt ditt musikstycke är att dela.
+Att dela musikstycket
+När du komponerar enbart med inbyggda syntar och samplingar räcker koden för att troget återskapa musiken. Tänk på det en stund – det är fantastiskt! En enkel text som du kan skicka med e-post eller lägga i en [Gist](https://gist.github.com) innehåller allt som behövs för att återskapa ljuden. Det gör det *riktigt enkelt att dela* med vänner, eftersom de bara behöver få tag i koden.
+Om du börjar använda egna förinspelade samplingar blir musikstycket däremot svårare att dela. För att andra ska kunna återskapa musiken behöver de både koden och dina samplingar. Det begränsar deras möjligheter att bearbeta, blanda om och experimentera med ditt verk. Låt det förstås inte hindra dig från att använda egna samplingar, men ha det i åtanke.
+Lokala samplingar
+# Raspberry Pi, Mac, Linux
+sample "/Users/sam/Desktop/my-sound.wav"
+# Windows
+sample "C:/Users/sam/Desktop/my-sound.wav"
+Sonic Pi läser automatiskt in och spelar upp samplingen. Du kan också skicka med alla vanliga parametrar som du brukar använda med `sample`:
+# Raspberry Pi, Mac, Linux
+sample "/Users/sam/Desktop/my-sound.wav", rate: 0.5, amp: 0.3
+# Windows
+sample "C:/Users/sam/Desktop/my-sound.wav", rate: 0.5, amp: 0.3
+3.7 Samplingspaket
+Samplingspaket
+**Obs! Det här avsnittet i handledningen handlar om det mer avancerade ämnet att arbeta med stora kataloger med egna samplingar. Det kan vara aktuellt om du har hämtat eller köpt egna samplingspaket och vill använda dem i Sonic Pi.**
+**Hoppa gärna över det här om du är nöjd med de inbyggda samplingarna.**
+När du arbetar med stora mappar med externa samplingar kan det bli besvärligt att behöva skriva hela sökvägen varje gång du vill spela upp en enskild sampling.

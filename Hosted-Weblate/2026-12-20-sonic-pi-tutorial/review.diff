@@ -728,3 +728,149 @@
 +++ 7054497 (sv)
 @@ -0,0 +1 @@
 +Välj en startpunkt
+--- 7054498
++++ 7054498 (sv)
+@@ -0,0 +1 @@
++Du kan välja valfri startpunkt i samplingen med ett värde mellan 0 och 1. Noll är början, ett är slutet och 0.5 är mitt i. Vi provar att bara spela sista halvan av amen break:
+--- 7054499
++++ 7054499 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.5
+--- 7054500
++++ 7054500 (sv)
+@@ -0,0 +1 @@
++Och sista fjärdedelen?
+--- 7054501
++++ 7054501 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.75
+--- 7054502
++++ 7054502 (sv)
+@@ -0,0 +1 @@
++Välj en slutpunkt
+--- 7054503
++++ 7054503 (sv)
+@@ -0,0 +1 @@
++På samma sätt kan du välja valfri slutpunkt mellan 0 och 1. Vi avslutar amen break halvvägs:
+--- 7054504
++++ 7054504 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, finish: 0.5
+--- 7054505
++++ 7054505 (sv)
+@@ -0,0 +1 @@
++Ange start och slut
+--- 7054506
++++ 7054506 (sv)
+@@ -0,0 +1 @@
++Vi kan förstås kombinera dem för att spela valfria delar av ljudfilen. Hur blir det om vi bara spelar en liten del i mitten?
+--- 7054507
++++ 7054507 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.4, finish: 0.6
+--- 7054508
++++ 7054508 (sv)
+@@ -0,0 +1 @@
++Vad händer om startpunkten ligger efter slutpunkten?
+--- 7054509
++++ 7054509 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.6, finish: 0.4
+--- 7054510
++++ 7054510 (sv)
+@@ -0,0 +1 @@
++Snyggt! Den spelas baklänges!
+--- 7054511
++++ 7054511 (sv)
+@@ -0,0 +1 @@
++Kombinera med hastighet
+--- 7054512
++++ 7054512 (sv)
+@@ -0,0 +1 @@
++Vi kan kombinera möjligheten att spela valfria delar av ljudet med vår vän `rate:`. Vi kan till exempel spela en mycket liten del mitt i amen break, riktigt långsamt:
+--- 7054513
++++ 7054513 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.5, finish: 0.7, rate: 0.2
+--- 7054514
++++ 7054514 (sv)
+@@ -0,0 +1 @@
++Kombinera med ljudkurvor
+--- 7054515
++++ 7054515 (sv)
+@@ -0,0 +1 @@
++Till sist kan vi kombinera allt detta med våra ADSR-kurvor och få intressanta resultat:
+--- 7054516
++++ 7054516 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, start: 0.5, finish: 0.8, rate: -0.2, attack: 0.3, release: 1
+--- 7054517
++++ 7054517 (sv)
+@@ -0,0 +1 @@
++Prova nu att blanda om samplingar med allt detta roliga …
+--- 7054518
++++ 7054518 (sv)
+@@ -0,0 +1 @@
++3.6 Externa samplingar
+--- 7054519
++++ 7054519 (sv)
+@@ -0,0 +1 @@
++Externa samplingar
+--- 7054520
++++ 7054520 (sv)
+@@ -0,0 +1 @@
++De inbyggda samplingarna hjälper dig snabbt att komma igång, men du kanske vill experimentera med andra inspelade ljud i din musik. Det går utmärkt i Sonic Pi. Först ska vi bara prata lite om hur lätt ditt musikstycke är att dela.
+--- 7054521
++++ 7054521 (sv)
+@@ -0,0 +1 @@
++Att dela musikstycket
+--- 7054522
++++ 7054522 (sv)
+@@ -0,0 +1 @@
++När du komponerar enbart med inbyggda syntar och samplingar räcker koden för att troget återskapa musiken. Tänk på det en stund – det är fantastiskt! En enkel text som du kan skicka med e-post eller lägga i en [Gist](https://gist.github.com) innehåller allt som behövs för att återskapa ljuden. Det gör det *riktigt enkelt att dela* med vänner, eftersom de bara behöver få tag i koden.
+--- 7054523
++++ 7054523 (sv)
+@@ -0,0 +1 @@
++Om du börjar använda egna förinspelade samplingar blir musikstycket däremot svårare att dela. För att andra ska kunna återskapa musiken behöver de både koden och dina samplingar. Det begränsar deras möjligheter att bearbeta, blanda om och experimentera med ditt verk. Låt det förstås inte hindra dig från att använda egna samplingar, men ha det i åtanke.
+--- 7054524
++++ 7054524 (sv)
+@@ -0,0 +1 @@
++Lokala samplingar
+--- 7054526
++++ 7054526 (sv)
+@@ -0,0 +1,4 @@
++# Raspberry Pi, Mac, Linux
++sample "/Users/sam/Desktop/my-sound.wav"
++# Windows
++sample "C:/Users/sam/Desktop/my-sound.wav"
+--- 7054527
++++ 7054527 (sv)
+@@ -0,0 +1 @@
++Sonic Pi läser automatiskt in och spelar upp samplingen. Du kan också skicka med alla vanliga parametrar som du brukar använda med `sample`:
+--- 7054528
++++ 7054528 (sv)
+@@ -0,0 +1,4 @@
++# Raspberry Pi, Mac, Linux
++sample "/Users/sam/Desktop/my-sound.wav", rate: 0.5, amp: 0.3
++# Windows
++sample "C:/Users/sam/Desktop/my-sound.wav", rate: 0.5, amp: 0.3
+--- 7054529
++++ 7054529 (sv)
+@@ -0,0 +1 @@
++3.7 Samplingspaket
+--- 7054530
++++ 7054530 (sv)
+@@ -0,0 +1 @@
++Samplingspaket
+--- 7054531
++++ 7054531 (sv)
+@@ -0,0 +1 @@
++**Obs! Det här avsnittet i handledningen handlar om det mer avancerade ämnet att arbeta med stora kataloger med egna samplingar. Det kan vara aktuellt om du har hämtat eller köpt egna samplingspaket och vill använda dem i Sonic Pi.**
+--- 7054532
++++ 7054532 (sv)
+@@ -0,0 +1 @@
++**Hoppa gärna över det här om du är nöjd med de inbyggda samplingarna.**
+--- 7054533
++++ 7054533 (sv)
+@@ -0,0 +1 @@
++När du arbetar med stora mappar med externa samplingar kan det bli besvärligt att behöva skriva hela sökvägen varje gång du vill spela upp en enskild sampling.
