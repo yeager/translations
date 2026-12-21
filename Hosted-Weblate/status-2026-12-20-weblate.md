@@ -886,3 +886,7 @@ Webbplats: 399 nya och 4 rättade fuzzy. 403 verifierade via API, 100 % översat
 ## galette
 
 Kartinsticksmodul och kartdokumentation: 126 svenska förslag verifierade i Weblate. Direktändring nekad med 403, inväntar godkännande. Release 1.3.5 (15 december 2026).
+
+## wafer
+
+4 nya strängar verifierade via API. 100 % översatt. Release 0.17.0 (10 augusti 2026). Granskningsverktygen körda.
