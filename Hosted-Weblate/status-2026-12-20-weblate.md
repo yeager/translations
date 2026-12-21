@@ -534,3 +534,7 @@ Samtliga 260 svenska strängar i app och butikstexter verifierade på Weblate. L
 ## kinovea
 
 Ytterligare 239 strängar i screenmanager verifierade via Weblates globala API. Samtliga 561 svenska strängar översatta enligt statistiken. Kompletta RESX-original hämtade från GitHub då Weblates filändpunkt svarade med timeout. L10n-lint, svlang, TBX och strukturkontroll genomförda. Weblate rapporterar 9 kvalitetsvarningar för hela komponenten, behöver separat granskning. GitHub latest release gav 404; senaste synliga tagg Legacy-Build.
+
+## kinovea
+
+ScreenManager: 239 nya och 8 rättade svenska strängar verifierade på servern. Strukturkontroll, l10n-lint, hunspell-sv, svlang och TBX genomförda. En oförändrad etikett kontrollerades också. Senaste release och arbetsflöde dokumenterade i komponentunderlaget.
