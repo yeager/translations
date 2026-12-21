@@ -25569,5 +25569,109 @@
       "other": "Kommandot :djadmin:`migrate` tittar på inställningen :setting:`INSTALLED_APPS` och skapar alla nödvändiga databastabeller enligt databasinställningarna i filen :file:`mysite/settings.py` och de databasmigreringar som levereras med appen (vi går igenom dem senare). Du kommer att se ett meddelande för varje migrering som den tillämpar. Om du är intresserad kan du köra kommandoradsklienten för din databas och skriva ``dt`` (PostgreSQL), ``SHOW TABLES;`` (MariaDB, MySQL), ``.tables`` (SQLite) eller ``SELECT TABLE_NAME FROM USER_TABLES;`` (Oracle) för att visa de tabeller som Django skapade."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4774321f4d3488db95a70f46110bb06e",
+    "source": {
+      "other": "Now we'll define your models -- essentially, your database layout, with additional metadata."
+    },
+    "target": {
+      "other": "Nu ska vi definiera dina modeller, som i princip beskriver databasens struktur med ytterligare metadata."
+    },
+    "previous_target": {
+      "other": "Nu ska vi definiera dina modeller - i princip din databaslayout, med ytterligare metadata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:8040ada4f73e5fb1cbc3d8f04617e683",
+    "source": {
+      "other": "A model is the single, definitive source of information about your data. It contains the essential fields and behaviors of the data you're storing. Django follows the :ref:`DRY Principle <dry>`. The goal is to define your data model in one place and automatically derive things from it."
+    },
+    "target": {
+      "other": "En modell är den enda och auktoritativa källan till information om dina data. Den innehåller de väsentliga fälten och beteendena för de data du lagrar. Django följer :ref:`DRY-principen <dry>`. Målet är att definiera datamodellen på ett ställe och automatiskt härleda resten från den."
+    },
+    "previous_target": {
+      "other": "En modell är den enda, definitiva källan till information om dina data. Den innehåller de viktigaste fälten och beteendena för de data du lagrar. Django följer :ref:`DRY-principen <dry>`. Målet är att definiera din datamodell på ett ställe och automatiskt härleda saker från den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:974469eaf9cf9175f95237d697c717c0",
+    "source": {
+      "other": "In our poll app, we'll create two models: ``Question`` and ``Choice``. A ``Question`` has a question and a publication date. A ``Choice`` has two fields: the text of the choice and a vote tally. Each ``Choice`` is associated with a ``Question``."
+    },
+    "target": {
+      "other": "I vår enkätapp skapar vi två modeller, ``Question`` och ``Choice``. En ``Question`` har en fråga och ett publiceringsdatum. En ``Choice`` har två fält, alternativets text och antalet röster. Varje ``Choice`` hör till en ``Question``."
+    },
+    "previous_target": {
+      "other": "I vår poll-app skapar vi två modeller: ``Question`` och ``Choice``. En ``Question`` har en fråga och ett publiceringsdatum. En ``Choice`` har två fält: texten i valet och en rösträkning. Varje ``Choice`` är associerat med en ``Question``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:580d2ef0e8dda8242473b546fae48a33",
+    "source": {
+      "other": "``polls/models.py``"
+    },
+    "target": {
+      "other": "``polls/models.py``"
+    },
+    "previous_target": {
+      "other": "``polls/modeller.py``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:9f88c52e6f24f7224fb2d957b114e327",
+    "source": {
+      "other": "Here, each model is represented by a class that subclasses :class:`django.db.models.Model`. Each model has a number of class variables, each of which represents a database field in the model."
+    },
+    "target": {
+      "other": "Här representeras varje modell av en klass som ärver från :class:`django.db.models.Model`. Varje modell har ett antal klassvariabler som var och en representerar ett databasfält i modellen."
+    },
+    "previous_target": {
+      "other": "Här representeras varje modell av en klass som subklassar :class:`django.db.models.Model`. Varje modell har ett antal klassvariabler, som var och en representerar ett databasfält i modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:32cb6718ff48466c03737120c9075452",
+    "source": {
+      "other": "Each field is represented by an instance of a :class:`~django.db.models.Field` class -- e.g., :class:`~django.db.models.CharField` for character fields and :class:`~django.db.models.DateTimeField` for datetimes. This tells Django what type of data each field holds."
+    },
+    "target": {
+      "other": "Varje fält representeras av en instans av klassen :class:`~django.db.models.Field`, till exempel :class:`~django.db.models.CharField` för teckenfält och :class:`~django.db.models.DateTimeField` för datum och tid. Det anger för Django vilken typ av data fältet innehåller."
+    },
+    "previous_target": {
+      "other": "Varje fält representeras av en instans av en :class:`~django.db.models.Field`-klass - t.ex. :class:`~django.db.models.CharField` för teckenfält och :class:`~django.db.models.DateTimeField` för datatider. Detta talar om för Django vilken typ av data varje fält innehåller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4a963aebfe39cffa991e96c4367decbc",
+    "source": {
+      "other": "Finally, note a relationship is defined, using :class:`~django.db.models.ForeignKey`. That tells Django each ``Choice`` is related to a single ``Question``. Django supports all the common database relationships: many-to-one, many-to-many, and one-to-one."
+    },
+    "target": {
+      "other": "Slutligen definieras en relation med :class:`~django.db.models.ForeignKey`. Det anger för Django att varje ``Choice`` hör till en enda ``Question``. Django stöder de vanliga databasrelationerna, många till en, många till många och en till en."
+    },
+    "previous_target": {
+      "other": "Slutligen, notera att ett förhållande definieras med :class:`~django.db.models.ForeignKey`. Det säger till Django att varje ``Choice`` är relaterad till en enda ``Question``. Django stöder alla vanliga databasrelationer: många-till-en, många-till-många och en-till-en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:599961de1c5eb2ef25565e84df1fe232",
+    "source": {
+      "other": "Create a database schema (``CREATE TABLE`` statements) for this app."
+    },
+    "target": {
+      "other": "Skapa ett databasschema (satser med ``CREATE TABLE``) för appen."
+    },
+    "previous_target": {
+      "other": "Skapa ett databasschema (``CREATE TABLE``-uttalanden) för den här appen."
+    },
+    "readback_verified": true
   }
 ]
