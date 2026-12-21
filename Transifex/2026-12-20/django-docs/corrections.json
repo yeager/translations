@@ -11009,5 +11009,96 @@
       "other": "Om du ser dessa fel, kontrollera om det finns en nyare version av beroendet. Om det inte finns det (och det inte finns något alternativ till paketet) behöver du ta bort :setting:`MAILERS` från inställningarna och ersätta den med motsvarande :ref:`utfasade e-postinställningar <deprecated-email-settings>` tills paketet har uppdaterats."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8615792f4e80355361275c102ae866bd",
+    "source": {
+      "other": "Define a custom :setting:`MAILERS` configuration with the desired backend and options. Then refer to it in the ``using`` argument when sending mail, or obtain an email backend instance from :data:`.mail.mailers` with the configuration name."
+    },
+    "target": {
+      "other": "Definiera en egen :setting:`MAILERS`-konfiguration med önskad bakände och önskade alternativ. Hänvisa sedan till den med argumentet ``using`` när du skickar e-post, eller hämta en instans av en e-postbakände från :data:`.mail.mailers` med konfigurationens namn."
+    },
+    "previous_target": {
+      "other": "Definiera en anpassad :setting:`MAILERS`-konfiguration med önskad backend och önskade alternativ. Hänvisa sedan till den med argumentet ``using`` när e-post skickas, eller hämta en instans av e-postbackend från :data:`.mail.mailers` med konfigurationsnamnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:eca73ffa91077165df4397aee81db659",
+    "source": {
+      "other": "The deprecated ``fail_silently`` arguments to :func:`.send_mail`, :func:`.send_mass_mail`, :func:`.mail_admins`, :func:`.mail_managers`, and :meth:`.EmailMessage.send` can be replaced in several ways. Existing usage seems to have several different expectations for the behavior, many of which don't match the actual (and email backend-dependent) implementation. Consider removing ``fail_silently`` entirely if there is not a specific need for it."
+    },
+    "target": {
+      "other": "De utfasade argumenten ``fail_silently`` till :func:`.send_mail`, :func:`.send_mass_mail`, :func:`.mail_admins`, :func:`.mail_managers` och :meth:`.EmailMessage.send` kan ersättas på flera sätt. Befintlig kod tycks ha flera olika förväntningar på beteendet, som ofta inte stämmer med den faktiska implementeringen. Den beror på e-postbakänden. Överväg att ta bort ``fail_silently`` helt om det inte finns något särskilt behov av det."
+    },
+    "previous_target": {
+      "other": "De utfasade argumenten ``fail_silently`` till :func:`.send_mail`, :func:`.send_mass_mail`, :func:`.mail_admins`, :func:`.mail_managers` och :meth:`.EmailMessage.send` kan ersättas på flera sätt. Befintlig användning verkar ha flera olika förväntningar på beteendet, varav många inte stämmer med den faktiska implementationen (som beror på e-postbackend). Överväg att ta bort ``fail_silently`` helt om det inte finns ett särskilt behov av det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:571f616f8cb37535ca1e6d23ae55238e",
+    "source": {
+      "other": "To send a message if email has been configured but avoid raising an error if it hasn't (e.g., in a reusable library), wrap the send call in ``try:`` / ``except mail.MailerDoesNotExist: pass``."
+    },
+    "target": {
+      "other": "Om du vill skicka ett meddelande när e-post har konfigurerats och undvika ett fel annars, till exempel i ett återanvändbart bibliotek, omger du sändningsanropet med ``try:`` / ``except mail.MailerDoesNotExist: pass``."
+    },
+    "previous_target": {
+      "other": "För att skicka ett meddelande om e-post har konfigurerats men undvika att utlösa ett fel om den inte har det (till exempel i ett återanvändbart bibliotek) omger du sändanropet med ``try:`` / ``except mail.MailerDoesNotExist: pass``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:92f829a35da4648f1c861dc648b43f24",
+    "source": {
+      "other": "To ignore end user typos in ``to`` addresses and other delivery problems, remove the ``fail_silently`` argument. Recipient errors are not generally detected at send time, so using ``fail_silently`` for this purpose doesn't accomplish anything and could mask other problems like configuration errors."
+    },
+    "target": {
+      "other": "Om du vill ignorera slutanvändares skrivfel i adresser i ``to`` och andra leveransproblem tar du bort argumentet ``fail_silently``. Mottagarfel upptäcks i regel inte när meddelandet skickas. Att använda ``fail_silently`` för detta ändamål hjälper därför inte och kan dölja andra problem, som konfigurationsfel."
+    },
+    "previous_target": {
+      "other": "För att ignorera slutanvändares skrivfel i ``to``-adresser och andra leveransproblem tar du bort argumentet ``fail_silently``. Mottagarfel upptäcks i allmänhet inte vid sändningstillfället, så att använda ``fail_silently`` för detta ändamål åstadkommer inget och kan maskera andra problem, som konfigurationsfel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b4b06fe38a875ed2553e6902a2e6d32e",
+    "source": {
+      "other": "To create an email configuration that ignores certain backend-dependent errors and reuse it for multiple sending operations, create a custom :setting:`MAILERS` configuration with ``\"fail_silently\": True`` in the :setting:`\"OPTIONS\" <MAILERS-OPTIONS>`, then refer to that configuration with ``using`` in the send call."
+    },
+    "target": {
+      "other": "För att skapa en e-postkonfiguration som ignorerar vissa fel beroende på bakänden och återanvända den vid flera sändningar skapar du en egen :setting:`MAILERS`-konfiguration med ``\"fail_silently\": True`` i :setting:`\"OPTIONS\" <MAILERS-OPTIONS>`. Hänvisa sedan till konfigurationen med ``using`` i sändningsanropet."
+    },
+    "previous_target": {
+      "other": "För att skapa en e-postkonfiguration som ignorerar vissa backendberoende fel och återanvända den för flera sändningar skapar du en anpassad :setting:`MAILERS`-konfiguration med ``\"fail_silently\": True`` i :setting:`\"OPTIONS\" <MAILERS-OPTIONS>` och hänvisar sedan till konfigurationen med ``using`` i sändanropet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:92dc876799b3a90142636ae3a2239632",
+    "source": {
+      "other": "Migrating custom email backends"
+    },
+    "target": {
+      "other": "Migrera egna e-postbakänder"
+    },
+    "previous_target": {
+      "other": "Migrera anpassade e-postbackendar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:53fc3dbb5b525c7089018e41e7d71f93",
+    "source": {
+      "other": "Custom ``EmailBackend`` implementations may need to be updated for compatibility with mailers."
+    },
+    "target": {
+      "other": "Egna implementationer av ``EmailBackend`` kan behöva uppdateras för att fungera med e-posthanterarna."
+    },
+    "previous_target": {
+      "other": "Anpassade implementationer av ``EmailBackend`` kan behöva uppdateras för kompatibilitet med mailers."
+    },
+    "readback_verified": true
   }
 ]
