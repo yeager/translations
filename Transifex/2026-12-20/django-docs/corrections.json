@@ -99071,5 +99071,109 @@
       "other": "Parametern fungerade inte konsekvent mellan olika mallinläsare och fungerade inte för inkluderade mallar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c1ae8559145e0bf1770b972142e735e7",
+    "source": {
+      "other": "``django.template.loader.BaseLoader`` was renamed to ``django.template.loaders.base.Loader``. If you've written a custom template loader that inherits ``BaseLoader``, you must inherit ``Loader`` instead."
+    },
+    "target": {
+      "other": "``django.template.loader.BaseLoader`` har döpts om till ``django.template.loaders.base.Loader``. Om du har skrivit en egen mallinläsare som ärver från ``BaseLoader`` måste den i stället ärva från ``Loader``."
+    },
+    "previous_target": {
+      "other": "``django.template.loader.BaseLoader`` döptes om till ``django.template.loaders.base.Loader``. Om du har skrivit en anpassad mallladdare som ärver ``BaseLoader`` måste du ärva ``Loader`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:84f26454265148bdbe49033644ce56bb",
+    "source": {
+      "other": "Private API ``django.test.utils.TestTemplateLoader`` is deprecated in favor of ``django.template.loaders.locmem.Loader`` and will be removed in Django 1.9."
+    },
+    "target": {
+      "other": "Det privata API:t ``django.test.utils.TestTemplateLoader`` har fasats ut till förmån för ``django.template.loaders.locmem.Loader`` och tas bort i Django 1.9."
+    },
+    "previous_target": {
+      "other": "Privata API ``django.test.utils.TestTemplateLoader`` är föråldrat till förmån för ``django.template.loaders.locmem.Loader`` och kommer att tas bort i Django 1.9."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c5ba878761060b92756e6f5003251675",
+    "source": {
+      "other": "``Storage`` subclasses should add ``max_length=None`` as a parameter to :meth:`~django.core.files.storage.Storage.get_available_name` and/or :meth:`~django.core.files.storage.Storage.save` if they override either method. Support for storages that do not accept this argument will be removed in Django 1.10."
+    },
+    "target": {
+      "other": "Underklasser till ``Storage`` bör lägga till parametern ``max_length=None`` i :meth:`~django.core.files.storage.Storage.get_available_name` och/eller :meth:`~django.core.files.storage.Storage.save` om de åsidosätter någon av metoderna. Stöd för lagringsklasser som inte tar emot parametern tas bort i Django 1.10."
+    },
+    "previous_target": {
+      "other": "``Storage`` subklasser bör lägga till ``max_length=None`` som en parameter till :meth:`~django.core.files.storage.Storage.get_available_name` och/eller :meth:`~django.core.files.storage.Storage.save` om de åsidosätter någon av metoderna. Stöd för lagringsenheter som inte accepterar detta argument kommer att tas bort i Django 1.10."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21a0fcce86ddbfc1137703f4b45d5e79",
+    "source": {
+      "other": "In previous Django versions, various internal ORM methods (mostly ``as_sql`` methods) accepted a ``qn`` (for \"quote name\") argument, which was a reference to a function that quoted identifiers for sending to the database. In Django 1.8, that argument has been renamed to ``compiler`` and is now a full ``SQLCompiler`` instance. For backwards-compatibility, calling a ``SQLCompiler`` instance performs the same name-quoting that the ``qn`` function used to. However, this backwards-compatibility shim is immediately deprecated: you should rename your ``qn`` arguments to ``compiler``, and call ``compiler.quote_name_unless_alias(...)`` where you previously called ``qn(...)``."
+    },
+    "target": {
+      "other": "I tidigare versioner av Django tog olika interna ORM-metoder, främst ``as_sql``, emot argumentet ``qn`` (”quote name”). Det var en referens till en funktion som citerade identifierare innan de skickades till databasen. I Django 1.8 har argumentet döpts om till ``compiler`` och är nu en fullständig instans av ``SQLCompiler``. Av bakåtkompatibilitetsskäl citerar anrop på en ``SQLCompiler``-instans namn på samma sätt som funktionen ``qn`` gjorde. Bakåtkompatibilitetsstödet har dock fasats ut direkt. Döp om argumenten ``qn`` till ``compiler`` och anropa ``compiler.quote_name_unless_alias(...)`` där du tidigare anropade ``qn(...)``."
+    },
+    "previous_target": {
+      "other": "I tidigare Django-versioner accepterade olika interna ORM-metoder (mestadels ``as_sql``-metoder) ett ``qn``-argument (för \"citatnamn\"), vilket var en referens till en funktion som citerade identifierare för att skicka till databasen. I Django 1.8 har det argumentet bytt namn till ``compiler`` och är nu en fullständig ``SQLCompiler``-instans. För bakåtkompatibilitet utför anrop av en ``SQLCompiler``-instans samma namnkvot som ``qn``-funktionen brukade göra. Denna bakåtkompatibilitets-shim är dock omedelbart föråldrad: du bör byta namn på dina ``qn``-argument till ``compiler`` och anropa ``compiler.quote_name_unless_alias(...) `` där du tidigare kallade ``qn(...) ``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:55c9ad91b61f757aef155918ffb132a1",
+    "source": {
+      "other": "Private attribute ``django.db.models.Field.related`` is deprecated in favor of ``Field.rel``. The latter is an instance of ``django.db.models.fields.related.ForeignObjectRel`` which replaces ``django.db.models.related.RelatedObject``. The ``django.db.models.related`` module has been removed and the ``Field.related`` attribute will be removed in Django 1.10."
+    },
+    "target": {
+      "other": "Det privata attributet ``django.db.models.Field.related`` har fasats ut till förmån för ``Field.rel``. Det senare är en instans av ``django.db.models.fields.related.ForeignObjectRel`` och ersätter ``django.db.models.related.RelatedObject``. Modulen ``django.db.models.related`` har tagits bort och attributet ``Field.related`` tas bort i Django 1.10."
+    },
+    "previous_target": {
+      "other": "Det privata attributet ``django.db.models.Field.related`` har ersatts av ``Field.rel``. Det senare är en instans av ``django.db.models.fields.related.ForeignObjectRel``, som ersätter ``django.db.models.related.RelatedObject``. Modulen ``django.db.models.related`` har tagits bort och attributet ``Field.related`` tas bort i Django 1.10."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4d24b6dea0e4a4588df21c9b10591251",
+    "source": {
+      "other": "The ``ssi`` template tag allows files to be included in a template by absolute path. This is of limited use in most deployment situations, and the :ttag:`include` tag often makes more sense. This tag is now deprecated and will be removed in Django 1.10."
+    },
+    "target": {
+      "other": "Malltaggen ``ssi`` gör det möjligt att inkludera filer i en mall med en absolut sökväg. Den har begränsad användning i de flesta driftsmiljöer, och taggen :ttag:`include` är ofta lämpligare. Taggen har fasats ut och tas bort i Django 1.10."
+    },
+    "previous_target": {
+      "other": "Malltaggen ``ssi`` gör att filer kan inkluderas i en mall med absolut sökväg. Detta är av begränsad användning i de flesta distributionssituationer, och :ttag:`include`-taggen är ofta mer meningsfull. Denna tagg är nu föråldrad och kommer att tas bort i Django 1.10."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5a70ba7daeb0904d65e82a907e37f182",
+    "source": {
+      "other": "``=`` as comparison operator in ``if`` template tag"
+    },
+    "target": {
+      "other": "``=`` som jämförelseoperator i malltaggen ``if``"
+    },
+    "previous_target": {
+      "other": "``=`` som jämförelseoperator i ``if`` malltagg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:052f271926d5f6a073656c6d33783dfb",
+    "source": {
+      "other": "Using a single equals sign with the ``{% if %}`` template tag for equality testing was undocumented and untested. It's now deprecated in favor of ``==``."
+    },
+    "target": {
+      "other": "Användningen av ett likhetstecken med malltaggen ``{% if %}`` för att testa likhet var odokumenterad och otestad. Den har fasats ut till förmån för ``==``."
+    },
+    "previous_target": {
+      "other": "Att använda ett enda likhetstecken med malltaggen ``{% if %}`` för jämlikhetstestning var odokumenterat och otestat. Det är nu föråldrat till förmån för ``==``."
+    },
+    "readback_verified": true
   }
 ]
