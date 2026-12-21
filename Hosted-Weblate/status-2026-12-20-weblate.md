@@ -1261,3 +1261,7 @@ Release v4.0.8 (2026-09-28). 581/1 562 → 1 562/1 562, 648 new and 333 fuzzy co
 ## Spieli
 
 Release v0.16.0 (2026-12-02). UI 83/828 → 828/828, 743 new and 2 fuzzy corrected. JSON, ICU plurals and placeholders checked; lint 0 errors, 21 warnings, spelling, svlang and TBX run. API values verified.
+
+## Pods
+
+Release v3.3.0 (2026-10-11). Main 198/706 → 706/706, 426 new and 82 fuzzy corrected. Glossary 2/3 → 3/3. PO compiled with msgfmt; lint 0 errors, 20 warnings, spelling, svlang, TBX and placeholder checks run. API values verified.
