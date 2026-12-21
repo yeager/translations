@@ -786,3 +786,7 @@ Wikidata och övriga granskade komponenter arkiverade. Förslagsflöde användes
 ## galette
 
 Sex dokumentationskomponenter verifierade via direktändringar eller förslag. Senaste release 1.3.5 (2026-12-15). Lint, stavning och TBX kontrollerade.
+
+## font-manager
+
+144 gränssnittssträngar och 152 dokumentationssträngar granskade och verifierade som ändringar eller förslag. Senaste release 0.9.6 (2026-11-05). Lint, stavning och TBX kontrollerade.
