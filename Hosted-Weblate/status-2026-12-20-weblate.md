@@ -922,3 +922,7 @@ Inloggningssidan och spelsidan: 125 nya strängar verifierade via API. Globala k
 ## heroic-games-launcher
 
 Globala inställningar: 437 ändringar verifierade via API. Alla tre komponenter klara. Release v2.22.4 (15 oktober 2026).
+
+## openrefine
+
+Wikidata: 179 granskade förslag verifierade, inväntar godkännande. Release 3.10.1 (4 mars 2026).
