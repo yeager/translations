@@ -618,3 +618,7 @@ Programmet: 160 strängar. Butiksbeskrivningar: 2 strängar. Samtliga verifierad
 ## vcmi
 
 Klient 39, startprogram 120 och redigerare 31 verifierade. Klientens tomma källsträng lämnades oförändrad. Struktur, HTML, platshållare, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## usagi
+
+230 strängar verifierade på servern. Fyra strängar om nätverkstunnel och överföring av sessionskakor lämnades orörda för separat granskning. Pluralfilen hade inga väntande strängar. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
