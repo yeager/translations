@@ -86487,5 +86487,122 @@
       "other": "valideringen av :setting:`ALLOWED_HOSTS` är inte längre inaktiverad när tester körs. Om ditt program innehåller tester med anpassade värdnamn måste du inkludera dessa värdnamn i :setting:`ALLOWED_HOSTS`. Se :ref:`topics-testing-advanced-multiple-hosts`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dcbb43c7a96680c12926e1fef3f3dfb0",
+    "source": {
+      "other": "Using a foreign key's id (e.g. ``'field_id'``) in ``ModelAdmin.list_display`` displays the related object's ID. Remove the ``_id`` suffix if you want the old behavior of the string representation of the object."
+    },
+    "target": {
+      "other": "Om du använder en främmande nyckels ID (t.ex. ``'field_id'``) i ``ModelAdmin.list_display`` visas det relaterade objektets ID. Ta bort suffixet ``_id`` om du vill återgå till att visa objektets strängrepresentation."
+    },
+    "previous_target": {
+      "other": "Om du använder en främmande nyckels ID (t.ex. ``'field_id'``) i ``ModelAdmin.list_display`` visas det relaterade objektets ID. Ta bort suffixet ``_id`` om du vill ha det gamla beteendet för strängrepresentationen av objektet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:71d1812d1eec5967b2dd3afb7de38df9",
+    "source": {
+      "other": "``EmailField`` and ``URLField`` no longer accept the ``strip`` keyword argument. Remove it because it doesn't have an effect in older versions of Django as these fields always strip whitespace."
+    },
+    "target": {
+      "other": "``EmailField`` och ``URLField`` accepterar inte längre nyckelordsargumentet ``strip``. Ta bort det, eftersom det inte har någon effekt i äldre versioner av Django heller. Fälten tar alltid bort inledande och avslutande blanktecken."
+    },
+    "previous_target": {
+      "other": "``EmailField`` och ``URLField`` accepterar inte längre nyckelordsargumentet ``strip``. Ta bort det eftersom det inte har någon effekt i äldre versioner av Django eftersom dessa fält alltid tar bort blanksteg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:82d269d3da238b4e120ee8a3716519b8",
+    "source": {
+      "other": "The :class:`cached template loader <django.template.loaders.cached.Loader>` is now enabled if :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` isn't specified and :setting:`OPTIONS['debug'] <TEMPLATES-OPTIONS>` is ``False`` (the latter option defaults to the value of :setting:`DEBUG`). This could be backwards-incompatible if you have some :ref:`template tags that aren't thread safe <template_tag_thread_safety>`."
+    },
+    "target": {
+      "other": ":class:`Den cachade malladdaren <django.template.loaders.cached.Loader>` är nu aktiverad om :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` inte har angetts och :setting:`OPTIONS['debug'] <TEMPLATES-OPTIONS>` är ``False`` (det senare alternativet har värdet för :setting:`DEBUG` som standard). Detta kan vara bakåtinkompatibelt om du har :ref:`malltaggar som inte är trådsäkra <template_tag_thread_safety>`."
+    },
+    "previous_target": {
+      "other": ":class:`cached template loader <django.template.loaders.cached.Loader>` är nu aktiverad om :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` inte är specificerad och :setting:`OPTIONS['debug'] <TEMPLATES-OPTIONS>` är ``False`` (det senare alternativet är standardvärdet för :setting:`DEBUG`). Detta kan vara bakåtkompatibelt om du har några :ref:`template-taggar som inte är trådsäkra <template_tag_thread_safety>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:93fb52fdbf33769f89d8735546469363",
+    "source": {
+      "other": "The prompt for stale content type deletion no longer occurs after running the ``migrate`` command. Use the new :djadmin:`remove_stale_contenttypes` command instead."
+    },
+    "target": {
+      "other": "Frågan om att ta bort inaktuella innehållstyper visas inte längre efter att kommandot ``migrate`` körts. Använd det nya kommandot :djadmin:`remove_stale_contenttypes` i stället."
+    },
+    "previous_target": {
+      "other": "Prompten för borttagning av inaktuella innehållstyper visas inte längre efter att kommandot ``migrate`` har körts. Använd det nya kommandot :djadmin:`remove_stale_contenttypes` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:27d07f8a37da7da334169be0537a94b6",
+    "source": {
+      "other": "Conditional HTTP headers are now parsed and compared according to the :rfc:`7232` Conditional Requests specification rather than the older :rfc:`2616`."
+    },
+    "target": {
+      "other": "Villkorliga HTTP-huvuden tolkas och jämförs nu enligt specifikationen Conditional Requests i :rfc:`7232` i stället för den äldre :rfc:`2616`."
+    },
+    "previous_target": {
+      "other": "Villkorliga HTTP-rubriker analyseras och jämförs nu i enlighet med :rfc:`7232` Conditional Requests-specifikationen i stället för den äldre :rfc:`2616`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1bdac1525de7aeff8af0af9715ac4dcd",
+    "source": {
+      "other": ":func:`~django.utils.cache.patch_response_headers` no longer adds a ``Last-Modified`` header. According to the :rfc:`7234#section-4.2.2`, this header is useless alongside other caching headers that provide an explicit expiration time, e.g. ``Expires`` or ``Cache-Control``. :class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.utils.cache.add_never_cache_headers` call ``patch_response_headers()`` and therefore are also affected by this change."
+    },
+    "target": {
+      "other": ":func:`~django.utils.cache.patch_response_headers` lägger inte längre till ett ``Last-Modified``-huvud. Enligt :rfc:`7234#section-4.2.2` är huvudet överflödigt tillsammans med andra cachehuvuden som anger en uttrycklig utgångstid, t.ex. ``Expires`` eller ``Cache-Control``. :class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.utils.cache.add_never_cache_headers` anropar ``patch_response_headers()`` och påverkas därför också av ändringen."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.cache.patch_response_headers` lägger inte längre till en ``Last-Modified`` header. Enligt :rfc:`7234#section-4.2.2` är denna rubrik värdelös tillsammans med andra cache-rubriker som ger en explicit utgångstid, t.ex. ``Expires`` eller ``Cache-Control``. :class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.utils.cache.add_never_cache_headers` anropar ``patch_response_headers()`` och påverkas därför också av denna ändring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:692440c75e9382f7cc0fa2dbb91bab9b",
+    "source": {
+      "other": "In the admin templates, ``<p class=\"help\">`` is replaced with a ``<div>`` tag to allow including lists inside help text."
+    },
+    "target": {
+      "other": "I administrationsmallarna ersätts ``<p class=\"help\">`` med en ``<div>``-tagg för att tillåta listor i hjälptexten."
+    },
+    "previous_target": {
+      "other": "I adminmallarna ersätts ``<p class=\"help\">`` med en ``<div>`` tagg för att möjliggöra inkludering av listor i hjälptexten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e6deefeecaef64ce551c541115714b7b",
+    "source": {
+      "other": "If you have a middleware that modifies a response's content and appears before ``CommonMiddleware`` in the ``MIDDLEWARE`` or ``MIDDLEWARE_CLASSES`` settings, you must reorder your middleware so that responses aren't modified after ``Content-Length`` is set, or have the response modifying middleware reset the ``Content-Length`` header."
+    },
+    "target": {
+      "other": "Om du har mellanprogramvara som ändrar innehållet i ett svar och står före ``CommonMiddleware`` i inställningarna ``MIDDLEWARE`` eller ``MIDDLEWARE_CLASSES`` måste du ändra ordningen så att svaren inte ändras efter att ``Content-Length`` har angetts. Du kan också låta den svarsändrande mellanprogramvaran återställa huvudet ``Content-Length``."
+    },
+    "previous_target": {
+      "other": "Om du har ett mellanprogram som ändrar innehållet i ett svar och som visas före ``CommonMiddleware`` i inställningarna ``MIDDLEWARE`` eller ``MIDDLEWARE_CLASSES`` måste du ändra ordningen på mellanprogrammet så att svaren inte ändras efter att ``Content-Length`` har angetts, eller låta det mellanprogram som ändrar svaret återställa rubriken ``Content-Length``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4cb9e468564376bffcb9e6ef60f024e0",
+    "source": {
+      "other": "For consistency with non-multipart requests, ``MultiPartParser.parse()`` now leaves ``request.POST`` immutable. If you're modifying that ``QueryDict``, you must now first copy it, e.g. ``request.POST.copy()``."
+    },
+    "target": {
+      "other": "För att stämma överens med andra begäranden än multipart lämnar ``MultiPartParser.parse()`` nu ``request.POST`` oföränderlig. Om du vill ändra detta ``QueryDict`` måste du först kopiera det, t.ex. med ``request.POST.copy()``."
+    },
+    "previous_target": {
+      "other": "För konsekvens med icke-multipart-förfrågningar, ``MultiPartParser.parse()`` lämnar nu ``request.POST`` oföränderlig. Om du ändrar den ``QueryDict``, måste du nu först kopiera den, t.ex. ``request.POST.copy()``."
+    },
+    "readback_verified": true
   }
 ]
