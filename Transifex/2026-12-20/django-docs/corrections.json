@@ -89724,5 +89724,122 @@
       "other": "Om du för närvarande använder vyn ``feed()``, behöver klassen ``LatestEntries`` ofta inte ändras förutom att underklassa den nya :class:`~django.contrib.syndication.views.Feed`-klassen. Undantaget är om Django automatiskt räknar ut namnet på den mall som ska användas för att återge flödets beskrivnings- och titelelement (om du inte anger attributen ``title_template`` och ``description_template``). Du bör se till att du alltid anger attributen ``title_template`` och ``description_template`` eller tillhandahåller metoderna ``item_title()`` och ``item_description()``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b46bbba9f37e455c017eb3f687e9dc59",
+    "source": {
+      "other": "For more information, see the full :doc:`syndication framework documentation </ref/contrib/syndication>`."
+    },
+    "target": {
+      "other": "Mer information finns i den fullständiga :doc:`dokumentationen om syndikeringsramverket </ref/contrib/syndication>`."
+    },
+    "previous_target": {
+      "other": "För mer information, se den fullständiga :doc:`syndication ramdokumentation </ref/contrib/syndication>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8485ad0f99e386454b5f2903453353de",
+    "source": {
+      "other": "Up to version 1.1 Django used technical message IDs to provide localizers the possibility to translate date and time formats. They were translatable :term:`translation strings <translation string>` that could be recognized because they were all upper case (for example :setting:`DATETIME_FORMAT`, :setting:`DATE_FORMAT`, :setting:`TIME_FORMAT`). They have been deprecated in favor of the new :doc:`/topics/i18n/formatting` infrastructure that allows localizers to specify that information in a ``formats.py`` file in the corresponding ``django/conf/locale/<locale name>/`` directory."
+    },
+    "target": {
+      "other": "Fram till version 1.1 använde Django tekniska meddelande-ID:n för att ge översättare möjlighet att översätta datum- och tidsformat. De var översättningsbara :term:`översättningssträngar <translation string>` som kändes igen på att de skrevs med enbart versaler, till exempel :setting:`DATETIME_FORMAT`, :setting:`DATE_FORMAT`, :setting:`TIME_FORMAT`. De har fasats ut till förmån för den nya infrastrukturen för :doc:`/topics/i18n/formatting`, där översättare kan ange informationen i en ``formats.py``-fil i motsvarande ``django/conf/locale/<locale name>/``-katalog."
+    },
+    "previous_target": {
+      "other": "Fram till version 1.1 använde Django tekniska meddelande-ID:n för att ge lokaliserare möjlighet att översätta datum- och tidsformat. De var översättningsbara :term:`översättningssträngar <translation string>` som kunde identifieras eftersom de alla var versaler (till exempel :setting:`DATETIME_FORMAT`, :setting:`DATE_FORMAT`, :setting:`TIME_FORMAT`). De har utgått till förmån för den nya :doc:`/topics/i18n/formatting`-infrastrukturen som gör det möjligt för lokaliserare att ange den informationen i en ``formats.py``-fil i motsvarande ``django/conf/locale/<locale name>/``-katalog."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:55f831bcee80e961e2f648250f244421",
+    "source": {
+      "other": "To allow support for multiple databases, the GeoDjango database internals were changed substantially. The largest backwards-incompatible change is that the module ``django.contrib.gis.db.backend`` was renamed to :mod:`django.contrib.gis.db.backends`, where the full-fledged :ref:`spatial database backends <spatial-backends>` now exist. The following sections provide information on the most-popular APIs that were affected by these changes."
+    },
+    "target": {
+      "other": "För att stödja flera databaser ändrades GeoDjangos interna databashantering väsentligt. Den största bakåtinkompatibla ändringen är att modulen ``django.contrib.gis.db.backend`` döptes om till :mod:`django.contrib.gis.db.backends`, där de fullständiga :ref:`modulerna för rumsliga databaser <spatial-backends>` nu finns. Följande avsnitt beskriver de vanligaste API:erna som påverkades."
+    },
+    "previous_target": {
+      "other": "För att stödja flera databaser ändrades GeoDjangos databasinterndelar väsentligt. Den största bakåtinkompatibla ändringen är att modulen ``django.contrib.gis.db.backend`` döptes om till :mod:`django.contrib.gis.db.backends`, där de fullständiga :ref:`spatiala databasbackendarna <spatial-backends>` nu finns. Följande avsnitt ger information om de mest populära API:er som påverkades av ändringarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c00593db2401ad4e2bed6b30818fc1a3",
+    "source": {
+      "other": "Prior to the creation of the separate spatial backends, the ``django.contrib.gis.db.backend.SpatialBackend`` object was provided as an abstraction to introspect on the capabilities of the spatial database. All of the attributes and routines provided by ``SpatialBackend`` are now a part of the ``ops`` attribute of the database backend."
+    },
+    "target": {
+      "other": "Innan de separata rumsliga databasmodulerna skapades fanns objektet ``django.contrib.gis.db.backend.SpatialBackend`` som en abstraktion för att undersöka den rumsliga databasens funktioner. Alla attribut och rutiner som ``SpatialBackend`` tillhandahöll ingår nu i databasmodulens attribut ``ops``."
+    },
+    "previous_target": {
+      "other": "Före skapandet av separata spatiala backendar tillhandahölls objektet ``django.contrib.gis.db.backend.SpatialBackend`` som en abstraktion för att undersöka den spatiala databasens möjligheter. Alla attribut och rutiner som ``SpatialBackend`` tillhandahöll ingår nu i attributet ``ops`` hos databasbackenden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5273131b4a327870b25b6fa8a17fcaa0",
+    "source": {
+      "other": "The old module ``django.contrib.gis.db.backend`` is still provided for backwards-compatibility access to a ``SpatialBackend`` object, which is just an alias to the ``ops`` module of the *default* spatial database connection."
+    },
+    "target": {
+      "other": "Den gamla modulen ``django.contrib.gis.db.backend`` finns kvar för bakåtkompatibel åtkomst till ett ``SpatialBackend``-objekt, som bara är ett alias för ``ops``-modulen i *standardanslutningen* till en rumslig databas."
+    },
+    "previous_target": {
+      "other": "Den gamla modulen ``django.contrib.gis.db.backend`` tillhandahålls fortfarande för bakåtkompatibilitet med tillgång till ett ``SpatialBackend``-objekt, som bara är ett alias till ``ops``-modulen för *standard* spatial databasanslutning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7af4e0a58a56f6fe6f9d5019ee3a0517",
+    "source": {
+      "other": "Users that were relying on undocumented modules and objects within ``django.contrib.gis.db.backend``, rather the abstractions provided by ``SpatialBackend``, are required to modify their code. For example, the following import which would work in 1.1 and below::"
+    },
+    "target": {
+      "other": "Användare som förlitade sig på odokumenterade moduler och objekt i ``django.contrib.gis.db.backend``, utöver de abstraktioner som ``SpatialBackend`` tillhandahåller, måste ändra sin kod. Följande import, som fungerade i 1.1 och tidigare, måste till exempel ändras::"
+    },
+    "previous_target": {
+      "other": "Användare som förlitade sig på odokumenterade moduler och objekt inom ``django.contrib.gis.db.backend``, snarare än de abstraktioner som tillhandahålls av ``SpatialBackend``, måste ändra sin kod. Till exempel, följande import som skulle fungera i 1.1 och nedan::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2c797141e307d44e1762d2b00b5b0e37",
+    "source": {
+      "other": "In previous versions of GeoDjango, :mod:`django.contrib.gis.db.models` had ``SpatialRefSys`` and ``GeometryColumns`` models for querying the OGC spatial metadata tables ``spatial_ref_sys`` and ``geometry_columns``, respectively."
+    },
+    "target": {
+      "other": "I tidigare versioner av GeoDjango hade :mod:`django.contrib.gis.db.models` modellerna ``SpatialRefSys`` och ``GeometryColumns`` för att fråga OGC:s rumsliga metadatatabeller ``spatial_ref_sys`` respektive ``geometry_columns``."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner av GeoDjango hade :mod:`django.contrib.gis.db.models` modellerna ``SpatialRefSys`` och ``GeometryColumns`` för att fråga OGC:s spatiala metadatatabeller ``spatial_ref_sys`` respektive ``geometry_columns``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:caa71070e07d52aa5e91c1b379d34267",
+    "source": {
+      "other": "To get the correct ``SpatialRefSys`` and ``GeometryColumns`` for your spatial database use the methods provided by the spatial backend:"
+    },
+    "target": {
+      "other": "För att hämta rätt ``SpatialRefSys`` och ``GeometryColumns`` för din rumsliga databas använder du metoderna som den rumsliga databasmodulen tillhandahåller:"
+    },
+    "previous_target": {
+      "other": "För att få rätt ``SpatialRefSys`` och ``GeometryColumns`` för din spatiala databas, använd de metoder som tillhandahålls av den spatiala backend:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e4210db63de2fb879f53fbcc9c3da924",
+    "source": {
+      "other": "The currently used language code for Norwegian Bokmål ``no`` is being replaced by the more common language code ``nb``."
+    },
+    "target": {
+      "other": "Språkkoden ``no`` som används för norskt bokmål ersätts av den vanligare språkkoden ``nb``."
+    },
+    "previous_target": {
+      "other": "Den för närvarande använda språkkoden för norskt bokmål ``no`` ersätts av den mer vanliga språkkoden ``nb``."
+    },
+    "readback_verified": true
   }
 ]
