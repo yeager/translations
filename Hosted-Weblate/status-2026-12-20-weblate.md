@@ -1269,3 +1269,7 @@ Release v3.3.0 (2026-10-11). Main 198/706 → 706/706, 426 new and 82 fuzzy corr
 ## Eventyay
 
 Repository active (last push 2026-12-21), no GitHub release or tags found. Check-in 140/359 → 359/359, 219 new. Webapps 78/1 377 → 1 377/1 377, 1 299 new. Main component already 7 442/7 442. JSON, placeholders, lint, spelling, svlang and TBX checked; API values verified.
+
+## Zulip
+
+Release 13.5 (2026-12-11). Desktop 109/193 → 193/193, 84 changes. Frontend 2 265/2 335 → 2 335/2 335, 70 changes. Django 1 465/1 497 → 1 497/1 497, 32 new and 18 fuzzy corrected. JSON/PO, lint, spelling, svlang, TBX and placeholder checks run. API values verified. Versioned components and Flutter require separate checks.
