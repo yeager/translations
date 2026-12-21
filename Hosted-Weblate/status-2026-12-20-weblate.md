@@ -718,3 +718,7 @@ Klient: 221 ändringar verifierade. Metadata: 15 ändringar verifierade, 6 lång
 ## rokku
 
 303 strängar och 4 pluraler verifierade på servern. Lint, stavning och TBX kontrollerade. Återanvända översättningar granskade i sitt sammanhang.
+
+## rokku
+
+Senaste release v1.9.1 (2026-12-16). Serverstatistik efter uppladdning visar 100 % för både strings och plurals.
