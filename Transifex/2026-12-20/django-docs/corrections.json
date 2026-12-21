@@ -87631,5 +87631,226 @@
       "other": "``HttpRequest.scheme`` respekterar nu :setting:`SECURE_PROXY_SSL_HEADER`, om den är konfigurerad och rätt header är inställd på begäran, för både HTTP- och HTTPS-begäranden."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b9bcedd37e1ee0761155bf3e6922207",
+    "source": {
+      "other": "Django 1.11.23 fixes security issues in 1.11.22."
+    },
+    "target": {
+      "other": "Django 1.11.23 rättar säkerhetsproblem i 1.11.22."
+    },
+    "previous_target": {
+      "other": "Django 1.11.23 åtgärdar säkerhetsproblem i 1.11.22."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:62959dcee7f41881afd3984beb7db5ef",
+    "source": {
+      "other": "CVE-2019-14232: Denial-of-service possibility in ``django.utils.text.Truncator``"
+    },
+    "target": {
+      "other": "CVE-2019-14232: Risk för överbelastningsattacker i ``django.utils.text.Truncator``"
+    },
+    "previous_target": {
+      "other": "CVE-2019-14232: Denial-of-service-möjlighet i ``django.utils.text.Truncator``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bcc8a16012ab0d845f1b187833dc039b",
+    "source": {
+      "other": "If ``django.utils.text.Truncator``'s ``chars()`` and ``words()`` methods were passed the ``html=True`` argument, they were extremely slow to evaluate certain inputs due to a catastrophic backtracking vulnerability in a regular expression. The ``chars()`` and ``words()`` methods are used to implement the :tfilter:`truncatechars_html` and :tfilter:`truncatewords_html` template filters, which were thus vulnerable."
+    },
+    "target": {
+      "other": "Om metoderna ``chars()`` och ``words()`` i ``django.utils.text.Truncator`` fick argumentet ``html=True`` var de extremt långsamma vid utvärdering av vissa indata på grund av en sårbarhet som orsakade omfattande bakåtspårning i ett reguljärt uttryck. Metoderna används för att implementera mallfiltren :tfilter:`truncatechars_html` och :tfilter:`truncatewords_html`, som därmed var sårbara."
+    },
+    "previous_target": {
+      "other": "Om ``django.utils.text.Truncator``'s ``chars()`` och ``words()`` metoder fick argumentet ``html=True``, var de extremt långsamma att utvärdera vissa indata på grund av en katastrofal backtracking-sårbarhet i ett reguljärt uttryck. Metoderna ``chars()`` och ``words()`` används för att implementera mallfiltren :tfilter:`truncatechars_html` och :tfilter:`truncatewords_html`, som därmed var sårbara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3412c891bf26bc7e123e0d62370b23e3",
+    "source": {
+      "other": "The regular expressions used by ``Truncator`` have been simplified in order to avoid potential backtracking issues. As a consequence, trailing punctuation may now at times be included in the truncated output."
+    },
+    "target": {
+      "other": "De reguljära uttryck som används av ``Truncator`` har förenklats för att undvika problem med bakåtspårning. Därför kan efterföljande skiljetecken nu ibland ingå i det trunkerade resultatet."
+    },
+    "previous_target": {
+      "other": "De reguljära uttryck som används av ``Truncator`` har förenklats för att undvika potentiella backtracking-problem. Som en följd av detta kan efterföljande skiljetecken nu ibland inkluderas i den trunkerade utmatningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:674b2df1fb8282f046a334638e3c47c0",
+    "source": {
+      "other": "CVE-2019-14233: Denial-of-service possibility in ``strip_tags()``"
+    },
+    "target": {
+      "other": "CVE-2019-14233: Risk för överbelastningsattacker i ``strip_tags()``"
+    },
+    "previous_target": {
+      "other": "CVE-2019-14233: Denial-of-service-möjlighet i ``strip_tags()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:be371d75851649bf2b4f7db2c6ae429a",
+    "source": {
+      "other": "Due to the behavior of the underlying ``HTMLParser``, :func:`django.utils.html.strip_tags` would be extremely slow to evaluate certain inputs containing large sequences of nested incomplete HTML entities. The ``strip_tags()`` method is used to implement the corresponding :tfilter:`striptags` template filter, which was thus also vulnerable."
+    },
+    "target": {
+      "other": "På grund av hur den underliggande ``HTMLParser`` fungerar var :func:`django.utils.html.strip_tags` extremt långsam vid utvärdering av vissa indata med långa sekvenser av nästlade, ofullständiga HTML-entiteter. Metoden ``strip_tags()`` används för att implementera motsvarande mallfilter :tfilter:`striptags`, som därmed också var sårbart."
+    },
+    "previous_target": {
+      "other": "På grund av beteendet hos den underliggande ``HTMLParser`` skulle :func:`django.utils.html.strip_tags`` vara extremt långsam när den utvärderade vissa indata som innehöll stora sekvenser av nästlade ofullständiga HTML-enheter. Metoden ``strip_tags()`` används för att implementera motsvarande :tfilter:`striptags` mallfilter, som därmed också var sårbart."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6cae68d9426f9cae51093e8a31968ab",
+    "source": {
+      "other": "``strip_tags()`` now avoids recursive calls to ``HTMLParser`` when progress removing tags, but necessarily incomplete HTML entities, stops being made."
+    },
+    "target": {
+      "other": "``strip_tags()`` undviker nu rekursiva anrop till ``HTMLParser`` när borttagningen av taggar har stannat av, även om ofullständiga HTML-entiteter återstår."
+    },
+    "previous_target": {
+      "other": "``strip_tags()`` undviker nu rekursiva anrop till ``HTMLParser`` när framsteg med att ta bort taggar, men nödvändigtvis ofullständiga HTML-enheter, slutar göras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8fc9055580cd8bef13b305c9eed08498",
+    "source": {
+      "other": "Remember that absolutely NO guarantee is provided about the results of ``strip_tags()`` being HTML safe. So NEVER mark safe the result of a ``strip_tags()`` call without escaping it first, for example with :func:`django.utils.html.escape`."
+    },
+    "target": {
+      "other": "Det finns inga garantier för att resultatet av ``strip_tags()`` är HTML-säkert. Markera därför aldrig resultatet som säkert utan att först escapa det, till exempel med :func:`django.utils.html.escape`."
+    },
+    "previous_target": {
+      "other": "Kom ihåg att det absolut INTE ges någon garanti för att resultatet av ``strip_tags()`` är HTML-säkert. Så markera ALDRIG resultatet av ett ``strip_tags()``-anrop som säkert utan att först escapa det, till exempel med :func:`django.utils.html.escape`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fde69aac31359e8f2c3a397975a45b0f",
+    "source": {
+      "other": "CVE-2019-14234: SQL injection possibility in key and index lookups for ``JSONField``/``HStoreField``"
+    },
+    "target": {
+      "other": "CVE-2019-14234: Risk för SQL-injektion i nyckel- och indexuppslagningar för ``JSONField``/``HStoreField``"
+    },
+    "previous_target": {
+      "other": "CVE-2019-14234: SQL-injektionsmöjlighet i nyckel- och indexuppslagningar för ``JSONField``/``HStoreField``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c3ef0e10ce87e915b64353c59c829b8b",
+    "source": {
+      "other": ":lookup:`Key and index lookups <jsonfield.key>` for ``django.contrib.postgres.fields.JSONField`` and :lookup:`key lookups <hstorefield.key>` for :class:`~django.contrib.postgres.fields.HStoreField` were subject to SQL injection, using a suitably crafted dictionary, with dictionary expansion, as the ``**kwargs`` passed to ``QuerySet.filter()``."
+    },
+    "target": {
+      "other": ":lookup:`Nyckel- och indexuppslagningar <jsonfield.key>` för ``django.contrib.postgres.fields.JSONField`` och :lookup:`nyckeluppslagningar <hstorefield.key>` för :class:`~django.contrib.postgres.fields.HStoreField` var sårbara för SQL-injektion genom en särskilt utformad ordbok som expanderades och skickades som ``**kwargs`` till ``QuerySet.filter()``."
+    },
+    "previous_target": {
+      "other": ":lookup:`Key and index lookups <jsonfield.key>` for ``django.contrib.postgres.fields.JSONField`` and :lookup:`key lookups <hstorefield.key>` for :class:`~django.contrib.postgres.fields.HStoreField` were subject to SQL injection, using a suitably crafted dictionary, with dictionary expansion, as the ``**kwargs`` passed to ``QuerySet.filter()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c2d9734eb5a49d32534e8a992d339336",
+    "source": {
+      "other": "CVE-2019-14235: Potential memory exhaustion in ``django.utils.encoding.uri_to_iri()``"
+    },
+    "target": {
+      "other": "CVE-2019-14235: Risk för minnesutmattning i ``django.utils.encoding.uri_to_iri()``"
+    },
+    "previous_target": {
+      "other": "CVE-2019-14235: Potentiell minnesutmattning i ``django.utils.encoding.uri_to_iri()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d1f9416eb09995faae4e12f9ad50b278",
+    "source": {
+      "other": "If passed certain inputs, :func:`django.utils.encoding.uri_to_iri` could lead to significant memory usage due to excessive recursion when re-percent-encoding invalid UTF-8 octet sequences."
+    },
+    "target": {
+      "other": "Med vissa indata kunde :func:`django.utils.encoding.uri_to_iri` orsaka hög minnesanvändning på grund av överdriven rekursion vid förnyad procentkodning av ogiltiga UTF-8-oktettsekvenser."
+    },
+    "previous_target": {
+      "other": "Om vissa indata godkänns kan :func:`django.utils.encoding.uri_to_iri` leda till betydande minnesanvändning på grund av överdriven rekursion vid ompercent-encoding av ogiltiga UTF-8 oktettsekvenser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4137001cb1ef100e3868b3dc516bac08",
+    "source": {
+      "other": "``uri_to_iri()`` now avoids recursion when re-percent-encoding invalid UTF-8 octet sequences."
+    },
+    "target": {
+      "other": "``uri_to_iri()`` undviker nu rekursion vid förnyad procentkodning av ogiltiga UTF-8-oktettsekvenser."
+    },
+    "previous_target": {
+      "other": "``uri_to_iri()`` undviker nu rekursion vid ompercent-kodning av ogiltiga UTF-8 oktettsekvenser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:659460ef0876649644308e7d4ee7f163",
+    "source": {
+      "other": "Django 1.11.24 fixes a regression in 1.11.23."
+    },
+    "target": {
+      "other": "Django 1.11.24 rättar en regression i 1.11.23."
+    },
+    "previous_target": {
+      "other": "Django 1.11.24 åtgärdar en regression i 1.11.23."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:98f19d1863fb3235e72d5d79dd33cd52",
+    "source": {
+      "other": "Fixed crash of ``KeyTransform()`` for ``django.contrib.postgres.fields.JSONField`` and :class:`~django.contrib.postgres.fields.HStoreField` when using on expressions with params (:ticket:`30672`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i ``KeyTransform()`` för ``django.contrib.postgres.fields.JSONField`` och :class:`~django.contrib.postgres.fields.HStoreField` vid användning på uttryck med parametrar (:ticket:`30672`)."
+    },
+    "previous_target": {
+      "other": "Fixad krasch av ``KeyTransform()`` för ``django.contrib.postgres.fields.JSONField`` och :class:`~django.contrib.postgres.fields.HStoreField` när man använder on uttryck med params (:ticket:`30672`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e12543f7f5c8d8f12e22567af7102335",
+    "source": {
+      "other": "Django 1.11.25 fixes a regression in 1.11.23."
+    },
+    "target": {
+      "other": "Django 1.11.25 rättar en regression i 1.11.23."
+    },
+    "previous_target": {
+      "other": "Django 1.11.25 åtgärdar en regression i 1.11.23."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ae7e4bd7e1c0b4efa570afc9ef457cea",
+    "source": {
+      "other": "Fixed a crash when filtering with a ``Subquery()`` annotation of a queryset containing ``django.contrib.postgres.fields.JSONField`` or :class:`~django.contrib.postgres.fields.HStoreField` (:ticket:`30769`)."
+    },
+    "target": {
+      "other": "Rättade en krasch vid filtrering med en ``Subquery()``-annotering av ett queryset-objekt som innehåller ``django.contrib.postgres.fields.JSONField`` eller :class:`~django.contrib.postgres.fields.HStoreField` (:ticket:`30769`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch vid filtrering med en ``Subquery()`` annotation av en queryset som innehåller ``django.contrib.postgres.fields.JSONField`` eller :class:`~django.contrib.postgres.fields.HStoreField` (:ticket:`30769`)."
+    },
+    "readback_verified": true
   }
 ]
