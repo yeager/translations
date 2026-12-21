@@ -462,3 +462,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## conty
 
 185 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Svlang markerade feedback, en etablerad svensk term i gränssnittet. Senaste GitHub-release android/github/1.11.3/41 (2026-08-11).
+
+## budslink
+
+162 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser omfattar tekniska namn och sammansättningar. Senaste GitHub-release v0.2.2 (2026-10-27).
