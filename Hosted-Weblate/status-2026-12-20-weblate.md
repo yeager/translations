@@ -1286,3 +1286,4 @@ LinuxCNC batch 970: 160 further entries reviewed and API-verified. Full-file che
 LinuxCNC batch 1130: 160 further entries reviewed and API-verified. Full-file checks repeated.
 LinuxCNC batch 1290: 160 further entries reviewed and API-verified. Full-file checks repeated.
 LinuxCNC batch 1610: 160 entries verified. Full-file checks repeated. One source has an erroneous c-format flag for a literal percent sign; preserved the literal and recorded the exception for gettext.
+LinuxCNC batch 1610: 160 further entries reviewed and API-verified. Full-file checks repeated.
