@@ -61488,5 +61488,96 @@
       "other": "``where`` och ``tables`` tar båda emot en lista med strängar. Alla ``where`` parametrar är \"AND\"ed till alla andra sökkriterier."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cbecc8f16d215b90c0d0dc29c7e24dd2",
+    "source": {
+      "other": "Be careful when using the ``tables`` parameter if you're specifying tables that are already used in the query. When you add extra tables via the ``tables`` parameter, Django assumes you want that table included an extra time, if it is already included. That creates a problem, since the table name will then be given an alias. If a table appears multiple times in an SQL statement, the second and subsequent occurrences must use aliases so the database can tell them apart. If you're referring to the extra table you added in the extra ``where`` parameter this is going to cause errors."
+    },
+    "target": {
+      "other": "Var försiktig när du använder parametern ``tables`` för att ange tabeller som redan används i frågan. När du lägger till tabeller via ``tables`` antar Django att du vill ta med en redan använd tabell ytterligare en gång. Då får tabellnamnet ett alias. Om en tabell förekommer flera gånger i en SQL-sats måste den andra och senare förekomster använda alias så att databasen kan skilja dem åt. Om du hänvisar till den extra tabellen i parametern ``where`` leder det till fel."
+    },
+    "previous_target": {
+      "other": "Var försiktig när du använder parametern ``tables`` om du anger tabeller som redan används i frågan. När du lägger till extra tabeller via parametern ``tables`` antar Django att du vill att den tabellen ska inkluderas en extra gång, om den redan är inkluderad. Det skapar ett problem, eftersom tabellnamnet då får ett alias. Om en tabell förekommer flera gånger i en SQL-sats måste den andra och efterföljande förekomsterna använda alias så att databasen kan skilja dem åt. Om du hänvisar till den extra tabellen som du lade till i den extra ``where``-parametern kommer detta att orsaka fel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0897514320e682b2f2a7236d27f615b3",
+    "source": {
+      "other": "Normally you'll only be adding extra tables that don't already appear in the query. However, if the case outlined above does occur, there are a few solutions. First, see if you can get by without including the extra table and use the one already in the query. If that isn't possible, put your ``extra()`` call at the front of the queryset construction so that your table is the first use of that table. Finally, if all else fails, look at the query produced and rewrite your ``where`` addition to use the alias given to your extra table. The alias will be the same each time you construct the queryset in the same way, so you can rely upon the alias name to not change."
+    },
+    "target": {
+      "other": "Normalt lägger du bara till tabeller som inte redan förekommer i frågan. Om situationen ovan ändå uppstår finns det några lösningar. Undersök först om du kan använda tabellen som redan finns i frågan. Om det inte går placerar du anropet till ``extra()`` först när du bygger frågemängden, så att tabellen används där först. Om inget annat fungerar granskar du den genererade frågan och skriver om tillägget i ``where`` så att det använder aliaset för din extra tabell. Aliaset blir detsamma varje gång du bygger frågemängden på samma sätt, så du kan lita på att det inte ändras."
+    },
+    "previous_target": {
+      "other": "Normalt lägger du bara till extra tabeller som inte redan finns i frågan. Men om det fall som beskrivs ovan inträffar finns det några lösningar. Först kan du se om du kan klara dig utan att inkludera den extra tabellen och använda den som redan finns i frågan. Om det inte är möjligt, placera ditt ``extra()``-anrop längst fram i queryset-konstruktionen så att din tabell är den första användningen av den tabellen. Slutligen, om allt annat misslyckas, titta på den query som producerats och skriv om ditt ``where``-tillägg för att använda det alias som ges till din extra tabell. Aliaset kommer att vara detsamma varje gång du konstruerar queryset på samma sätt, så du kan lita på att aliasnamnet inte ändras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:41cb9fb77f8b687ff2282fa9744b4797",
+    "source": {
+      "other": "If you need to order the resulting queryset using some of the new fields or tables you have included via ``extra()`` use the ``order_by`` parameter to ``extra()`` and pass in a sequence of strings. These strings should either be model fields (as in the normal :meth:`order_by` method on querysets), of the form ``table_name.column_name`` or an alias for a column that you specified in the ``select`` parameter to ``extra()``."
+    },
+    "target": {
+      "other": "Om du behöver sortera den resulterande frågemängden efter några av de nya fält eller tabeller som du har lagt till via ``extra()`` använder du parametern ``order_by`` till ``extra()`` och skickar in en följd av strängar. Strängarna ska vara modellfält (som i den vanliga :meth:`order_by`-metoden för frågemängder), ha formen ``table_name.column_name`` eller vara alias för en kolumn som du angav i parametern ``select`` till ``extra()``."
+    },
+    "previous_target": {
+      "other": "Om du behöver sortera den resulterande frågeuppsättningen med några av de nya fälten eller tabellerna som du har inkluderat via ``extra()``, använd parametern ``order_by`` för ``extra()`` och skicka in en följd av strängar. Strängarna ska antingen vara modellfält (som i den vanliga :meth:`order_by`-metoden för frågeuppsättningar), ha formen ``table_name.column_name`` eller vara ett alias för en kolumn som du angav i ``select``-parametern till ``extra()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4806704fc9f86b9269599ec49e48a765",
+    "source": {
+      "other": "This would sort all the items for which ``is_recent`` is true to the front of the result set (``True`` sorts before ``False`` in a descending ordering)."
+    },
+    "target": {
+      "other": "Detta skulle placera alla objekt där ``is_recent`` är sant först i resultatmängden (``True`` sorteras före ``False`` i fallande ordning)."
+    },
+    "previous_target": {
+      "other": "Detta skulle sortera alla objekt för vilka ``is_recent`` är sant längst fram i resultatuppsättningen (``True`` sorteras före ``False`` i en fallande ordning)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:787d628f92404e5a54f1432aa97cb449",
+    "source": {
+      "other": "This shows, by the way, that you can make multiple calls to ``extra()`` and it will behave as you expect (adding new constraints each time)."
+    },
+    "target": {
+      "other": "Det visar också att du kan anropa ``extra()`` flera gånger och få det förväntade beteendet, med nya villkor vid varje anrop."
+    },
+    "previous_target": {
+      "other": "Detta visar förresten att du kan göra flera anrop till ``extra()`` och att det kommer att bete sig som du förväntar dig (lägga till nya begränsningar varje gång)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1236239625ff535c05392e1e8b7a9566",
+    "source": {
+      "other": "The ``where`` parameter described above may use standard Python database string placeholders — ``'%s'`` to indicate parameters the database engine should automatically quote. The ``params`` argument is a list of any extra parameters to be substituted."
+    },
+    "target": {
+      "other": "Parametern ``where`` som beskrivs ovan kan använda Pythons vanliga platshållare för databassträngar. ``'%s'`` anger parametrar som databasmotorn automatiskt ska sätta inom citattecken. Argumentet ``params`` är en lista över eventuella extra parametrar som ska sättas in."
+    },
+    "previous_target": {
+      "other": "Parametern ``where`` som beskrivs ovan kan använda Pythons standardplatshållare för databassträngar - ``'%s'`` för att ange parametrar som databasmotorn automatiskt ska citera. Argumentet ``params`` är en lista över eventuella extra parametrar som ska ersättas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d12a2e71d09b2fcb7c5f832df5888eab",
+    "source": {
+      "other": "Always use ``params`` instead of embedding values directly into ``where`` because ``params`` will ensure values are quoted correctly according to your particular backend. For example, quotes will be escaped correctly."
+    },
+    "target": {
+      "other": "Använd alltid ``params`` i stället för att bädda in värden direkt i ``where``. Då ser ``params`` till att värdena sätts inom citattecken på rätt sätt för den aktuella bakänden. Citattecken maskeras till exempel korrekt."
+    },
+    "previous_target": {
+      "other": "Använd alltid ``params`` istället för att bädda in värden direkt i ``where`` eftersom ``params`` ser till att värdena citeras korrekt enligt din specifika backend. Till exempel: kommer citattecken att escapas korrekt."
+    },
+    "readback_verified": true
   }
 ]
