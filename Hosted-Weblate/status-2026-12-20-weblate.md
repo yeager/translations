@@ -1154,3 +1154,7 @@ Sonic Pi-handledningen: 1882 granskade strängar verifierade. 2034/2034 översat
 ## sonic-pi
 
 Sonic Pi: handledningen är 100 % översatt. Kodmarkering rättad och verifierad. Automatiska kontrollfel dokumenterade.
+
+## dnGrep
+
+Application 136/1,142 → 1,142/1,142 translated, 79 → 0 fuzzy. 1,006 newly translated, 37 corrections. XML, structural, lint, spell and TBX checks run. 14 Weblate failing checks remain for short labels/technical values; details unavailable via API. Server RESX matches all 1,142 reviewed values. Release v5.1.15.0 (2026-12-08).
