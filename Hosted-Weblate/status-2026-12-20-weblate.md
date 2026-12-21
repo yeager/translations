@@ -1214,3 +1214,5 @@ Release 2.7 (2026-09-03). Frontend 469/478 → 478/478, 9 new, 0 fuzzy. JSON, li
 ## Cellarion
 
 Release v1.348.0 (2026-12-21). Server 12/59 → 59/59, 47 new. Regions 19/20 → 20/20, 1 new. JSON, plural and placeholder comparisons, lint, spelling, svlang and TBX checks run. API values verified. Frontend still requires review (5 919/6 203, 12 fuzzy).
+
+Cellarion frontend 5 919/6 203 → 6 203/6 203, 272 new and 12 fuzzy corrected. JSON, plural and placeholder comparisons, lint (0 errors, 11 punctuation warnings), spelling, svlang and TBX run. API values verified with ellipsis normalization. Domain spelling exceptions documented.
