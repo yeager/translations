@@ -918,3 +918,7 @@ Inloggningssidan: 1 ny sträng verifierad via API. Release v2.22.4 (15 oktober 2
 ## heroic-games-launcher
 
 Inloggningssidan och spelsidan: 125 nya strängar verifierade via API. Globala komponenten återstår. Release v2.22.4 (15 oktober 2026).
+
+## heroic-games-launcher
+
+Globala inställningar: 437 ändringar verifierade via API. Alla tre komponenter klara. Release v2.22.4 (15 oktober 2026).

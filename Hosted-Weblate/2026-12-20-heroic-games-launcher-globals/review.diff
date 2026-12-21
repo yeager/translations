@@ -1,0 +1,1748 @@
+--- 43526564
++++ 43526564 (sv)
+@@ -1 +1 @@
+-Aktivera Esync+Aktivera Esync (äldre)
+--- 43526565
++++ 43526565 (sv)
+@@ -1 +1 @@
+-Aktivera Fsync+Fsync som reserv
+--- 79801141
++++ 79801141 (sv)
+@@ -1 +1 @@
+-Esync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel och därmed förbättra prestandan.+Esync är bara relevant för Proton 10 och äldre korrigerade Wine-byggen. Det togs bort i Proton 11 och ignoreras av upstream-versionen av Wine.
+--- 79801142
++++ 79801142 (sv)
+@@ -1 +1 @@
+-Fsync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel. Det kan förbättra prestandan om Linux-kärnan stöder Fsync.+Fsync används bara som reserv när NTSync saknas, till exempel med kärnor äldre än 6.14 eller när /dev/ntsync inte är tillgänglig.
+--- 79801147
++++ 79801147 (sv)
+@@ -1 +1 @@
+-Anpassade bibliotek från Steam som hjälper till att köra Linux- och Windows-spel (Proton). Aktivering kan förbättra kompatibiliteten.+Kör inbyggda Linux-spel i en Steam Linux Runtime-container. Standardvalet gäller spel utan eget val. Proton-spel startas automatiskt via umu.
+--- 80117308
++++ 80117308 (sv)
+@@ -1 +1 @@
+-EasyAntiCheat-körmiljö+EasyAntiCheat-körmiljö (äldre)
+--- 85624541
++++ 85624541 (sv)
+@@ -1 +1 @@
+-Alternativ inloggningsmetod+Alternativ inloggning
+--- 102658266
++++ 102658266 (sv)
+@@ -1 +1 @@
+-AMD:s FSR kan höja bildfrekvensen genom att skala upp en bild med lägre upplösning i helskärmsläge. När du går från nivå 5 till 1 ökar bildkvaliteten på bekostnad av lite prestanda.+AMD:s helskärmslösning för FSR 1.0 fungerar bara med GE-Proton/TKG under X11. Den finns inte i Valve Proton eller upstream-versionen av Wine och är oförenlig med Wine-Wayland.
+--- 102658272
++++ 102658272 (sv)
+@@ -1 +1 @@
+-Aktivera FSR-uppskalning (kräver stöd i Wine-versionen)+Wine FSR 1 (fshack, endast X11)
+--- 106455171
++++ 106455171 (sv)
+@@ -1 +1 @@
+-Stänger av synkroniseringen av speltid med spelbutikens servrar. För närvarande stöds bara GOG.+Stänger av synkronisering av speltid med den aktuella butikens servrar
+--- 147322587
++++ 147322587 (sv)
+@@ -1 +1 @@
+-Det var allt! Ha så kul med dina spel!+Så där! Ditt bibliotek är klart. Ha så kul med spelen!
+--- 147322590
++++ 147322590 (sv)
+@@ -1 +1 @@
+-Vänsterklicka på spelkortet för att öppna spelsidan, visa detaljer och justera inställningar. Högerklicka för att öppna snabbmenyn.+Klicka på ett kort för att öppna spelsidan där du kan installera, spela och ändra inställningar. Högerklicka för en snabbmeny med bland annat installation, redigering, favoritmarkering och döljning.
+--- 147322592
++++ 147322592 (sv)
+@@ -1 +1 @@
+-Använd sökfältet för att söka efter dina spel.+Sökningen filtrerar biblioteket medan du skriver och föreslår spel efter namn. Tryck på / var som helst i biblioteket för att fokusera sökfältet och på Esc för att lämna det.
+--- 147322596
++++ 147322596 (sv)
+@@ -1 +1 @@
+-Välkommen till Heroic-biblioteket! Här kan du se alla dina spel från olika butiker.+Ditt bibliotek samlar alla anslutna butiker. Här är de reglage du kommer att använda mest.
+--- 147322611
++++ 147322611 (sv)
+@@ -1 +1 @@
+-Här ser du vilken version av Heroic du använder. Klicka på versionsnumret för att läsa den senaste ändringsloggen. Du kan starta den här rundturen igen via hjälpikonen.+Klicka på versionsnumret för att läsa ändringsloggen. Frågetecknet bredvid startar den här rundvandringen igen.
+--- 147322612
++++ 147322612 (sv)
+@@ -1 +1 @@
+-Välkommen till Heroic! I sidofältet hittar du programmets olika delar.+Välkommen till Heroic! I sidofältet navigerar du på alla skärmar.
+--- 157586039
++++ 157586039 (sv)
+@@ -1 +1 @@
+-Med Wines experimentella Wayland-drivrutin kan spel köras direkt under Wayland. Vissa spel kan sluta fungera om du aktiverar drivrutinen.+Drivrutinen Wine-Wayland låter spel köras direkt under bildprotokollet Wayland. Den är fortfarande experimentell och kan orsaka problem i vissa spel. GE-Proton och Proton-CachyOS använder PROTON_ENABLE_WAYLAND för detta. Valve Proton kan ignorera det.
+--- 157586061
++++ 157586061 (sv)
+@@ -1 +1 @@
+-Aktivera Wine-Wayland (experimentellt, kräver stöd i Wine-versionen)+Tvinga Wine-Wayland (experimentellt)
+--- 167205719
++++ 167205719 (sv)
+@@ -1 +1 @@
+-Med WoW64 kan du köra 32-bitars Windows-spel med 64-bitars Wine. Det kan förbättra prestandan, men vissa äldre 32-bitarsspel kan sluta fungera.+Det nya WoW64-läget kör 32-bitars Windows-spel i ett 64-bitars Wine-prefix utan 32-bitars värdbibliotek. Det stöds fullt ut i Wine 11 men måste fortfarande aktiveras manuellt i Proton.
+--- 167205727
++++ 167205727 (sv)
+@@ -1 +1 @@
+-Aktivera WoW64 (experimentellt)+Tvinga nytt WoW64-läge
+--- 179477465
++++ 179477465 (sv)
+@@ -1 +1 @@
+-Varning: De flesta inställningarna på den här fliken är föråldrade och kanske inte fungerar alls.+Varning! Inställningarna är föråldrade eller gäller bara äldre Proton-/Wine-byggen. De finns kvar för felsökning.
+--- 189976162
++++ 189976162 (sv)
+@@ -1 +1 @@
+-Tvinga spelet att använda det separata grafikkortet med NVIDIA Optimus eller AMD:s växlingsbara grafik. Använd ENDAST detta för OpenGL- och Vulkan-spel.+PRIME-renderingsavlastning (NVIDIA Optimus / AMD:s växlingsbara grafik)
+--- 205296408
++++ 205296408 (sv)
+@@ -1 +1 @@
+-Använd Steam Runtime+Steams körmiljö (inbyggda Linux-spel)
+--- 205296409
++++ 205296409 (sv)
+@@ -1 +1 @@
+-Ingen+Ingen (kör på värdsystemet)
+--- 221463280
++++ 221463280 (sv)
+@@ -1 +1 @@
+-Installera körmiljön som krävs för spel med BattlEye+Äldre körmiljö för spel med BattlEye-skydd
+--- 221463281
++++ 221463281 (sv)
+@@ -1 +1 @@
+-Installera den körtidsmiljö som krävs av spel som skyddas av EasyAntiCheat+Äldre körmiljö för spel med EasyAntiCheat-skydd
+--- 223180671
++++ 223180671 (sv)
+@@ -1 +1 @@
+-Rendera spelet med lägre upplösning och skala upp bilden för att höja bildfrekvensen+Äldre helskärmsuppskalning för DirectX-spel (endast X11)
+--- 223180672
++++ 223180672 (sv)
+@@ -1 +1 @@
+-Snabba upp flertrådade spel med synkronisering via eventfd+Äldre eventfd-synkronisering, används bara av äldre Proton-/Wine-byggen
+--- 223180674
++++ 223180674 (sv)
+@@ -1 +1 @@
+-Snabba upp flertrådade spel med synkronisering via futex+Använd bara fsync när NTSync saknas
+--- 224779987
++++ 224779987 (sv)
+@@ -1 +1 @@
+-Installera körmiljön för Steam+Installera Steam för Windows
+--- 224779992
++++ 224779992 (sv)
+@@ -1 +1 @@
+-Steam i Wine+Steam för Windows
+--- 225647153
++++ 225647153 (sv)
+@@ -0,0 +1 @@
++Har du en Heroic-säkerhetskopia? <2>Återställ från den för att fortsätta där du slutade</2>.
+--- 225647154
++++ 225647154 (sv)
+@@ -0,0 +1 @@
++Bläddra
+--- 225647155
++++ 225647155 (sv)
+@@ -0,0 +1 @@
++Använd standardprefixet
+--- 225647158
++++ 225647158 (sv)
+@@ -0,0 +1 @@
++Hoppa över spel
+--- 225647159
++++ 225647159 (sv)
+@@ -0,0 +1 @@
++Tillämpa säkerhetskopia
+--- 225647160
++++ 225647160 (sv)
+@@ -0,0 +1 @@
++Tillämpar …
+--- 225647162
++++ 225647162 (sv)
+@@ -0,0 +1 @@
++Egna kategorier
+--- 225647164
++++ 225647164 (sv)
+@@ -0,0 +1 @@
++Skapad
+--- 225647165
++++ 225647165 (sv)
+@@ -0,0 +1 @@
++skiljer sig från nuvarande ({{current}})
+--- 225647166
++++ 225647166 (sv)
+@@ -0,0 +1 @@
++Sparad i
+--- 225647167
++++ 225647167 (sv)
+@@ -0,0 +1 @@
++Exporten misslyckades
+--- 225647168
++++ 225647168 (sv)
+@@ -0,0 +1 @@
++Filnamn
+--- 225647169
++++ 225647169 (sv)
+@@ -0,0 +1 @@
++Samla Heroics inställningar, inloggningar och bibliotek i en enda zip-fil som du kan återställa senare eller flytta till en annan dator.
+--- 225647170
++++ 225647170 (sv)
+@@ -0,0 +1 @@
++Utdatakatalog
+--- 225647171
++++ 225647171 (sv)
+@@ -0,0 +1 @@
++Välj en mapp …
+--- 225647172
++++ 225647172 (sv)
+@@ -0,0 +1 @@
++Välj var säkerhetskopian ska sparas
+--- 225647173
++++ 225647173 (sv)
+@@ -0,0 +1 @@
++Exportera
+--- 225647174
++++ 225647174 (sv)
+@@ -0,0 +1 @@
++Exporterar …
+--- 225647175
++++ 225647175 (sv)
+@@ -0,0 +1 @@
++{{count}} av {{total}} ingår
+--- 225647176
++++ 225647176 (sv)
+@@ -0,0 +1 @@
++{{count}} av {{total}} ingår
+--- 225647177
++++ 225647177 (sv)
+@@ -0,0 +1 @@
++Exportera Heroic
+--- 225647178
++++ 225647178 (sv)
+@@ -0,0 +1 @@
++Starta en guide för att förhandsgranska och tillämpa en tidigare exporterad Heroic-säkerhetskopia.
+--- 225647179
++++ 225647179 (sv)
+@@ -0,0 +1 @@
++Öppna importguiden
+--- 225647180
++++ 225647180 (sv)
+@@ -0,0 +1 @@
++Återställ från en säkerhetskopia
+--- 225647181
++++ 225647181 (sv)
+@@ -0,0 +1 @@
++Importera en Heroic-säkerhetskopia
+--- 225647183
++++ 225647183 (sv)
+@@ -0,0 +1 @@
++Filen är inte en giltig Heroic-säkerhetskopia.
+--- 225647186
++++ 225647186 (sv)
+@@ -0,0 +1 @@
++Välj ett Heroic-arkiv med en säkerhetskopia
+--- 225647188
++++ 225647188 (sv)
+@@ -0,0 +1 @@
++Installationssökvägar från ett annat operativsystem är oftast ogiltiga. Importerade spel kan behöva installeras om eller få sina sökvägar rättade i nästa steg.
+--- 225647189
++++ 225647189 (sv)
+@@ -0,0 +1 @@
++Globala inställningar kan hänvisa till verktyg och mappar som saknas här. Granska dem innan du skriver över dina nuvarande inställningar.
+--- 225647190
++++ 225647190 (sv)
+@@ -0,0 +1 @@
++Import mellan plattformar har begränsningar
+--- 225647191
++++ 225647191 (sv)
+@@ -0,0 +1 @@
++Wine-/Proton-versioner, prefix och tillhörande inställningar gäller bara Linux och macOS. De hoppas över på Windows.
+--- 225647192
++++ 225647192 (sv)
+@@ -0,0 +1 @@
++Butiksinloggningar, spelbibliotek, manuellt tillagda poster och egna kategorier fungerar på alla plattformar.
+--- 225647193
++++ 225647193 (sv)
+@@ -0,0 +1 @@
++Det här återställer inställningar, inloggningar och biblioteksändringar från den senaste importen. Det går inte att ångra.
+--- 225647194
++++ 225647194 (sv)
+@@ -0,0 +1 @@
++Återställa senaste importen?
+--- 225647195
++++ 225647195 (sv)
+@@ -0,0 +1 @@
++Återställningen är klar. Starta om Heroic för att tillämpa alla ändringar.
+--- 225647196
++++ 225647196 (sv)
+@@ -0,0 +1 @@
++Återställningen misslyckades
+--- 225647197
++++ 225647197 (sv)
+@@ -0,0 +1 @@
++Ett återställningsläge sparades vid den senaste importen. Använd knappen för att återgå till det.
+--- 225647198
++++ 225647198 (sv)
+@@ -0,0 +1 @@
++Återställ senaste importen
+--- 225647199
++++ 225647199 (sv)
+@@ -0,0 +1 @@
++Återställer …
+--- 225647201
++++ 225647201 (sv)
+@@ -0,0 +1 @@
++Manuellt tillagda
+--- 225647202
++++ 225647202 (sv)
+@@ -0,0 +1 @@
++Egna kategorier
+--- 225647212
++++ 225647212 (sv)
+@@ -0,0 +1 @@
++Installerade spel och bibliotek
+--- 225647217
++++ 225647217 (sv)
+@@ -0,0 +1 @@
++Speltid och spelhistorik
+--- 225647220
++++ 225647220 (sv)
+@@ -0,0 +1 @@
++Manuellt tillagda spel
+--- 225647222
++++ 225647222 (sv)
+@@ -0,0 +1 @@
++Wine-/Proton-versioner
+--- 225647225
++++ 225647225 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopior hittades i {{folder}}
+--- 225647227
++++ 225647227 (sv)
+@@ -0,0 +1 @@
++Välj ett Heroic-arkiv (.zip) som tidigare exporterats från Heroic. Säkerhetskopior i standardmappen visas nedan.
+--- 225647230
++++ 225647230 (sv)
+@@ -0,0 +1 @@
++Inga Heroic-säkerhetskopior hittades i mappen. Du kan fortfarande bläddra efter en.
+--- 225647235
++++ 225647235 (sv)
+@@ -0,0 +1 @@
++Ingen säkerhetskopia vald
+--- 225647238
++++ 225647238 (sv)
+@@ -0,0 +1 @@
++Välj en säkerhetskopia att importera
+--- 225647239
++++ 225647239 (sv)
+@@ -0,0 +1 @@
++Sammanfattning av säkerhetskopian
+--- 225647240
++++ 225647240 (sv)
+@@ -0,0 +1 @@
++Importera egna kategorier ({{count}})
+--- 225647241
++++ 225647241 (sv)
+@@ -0,0 +1 @@
++Importera egna kategorier ({{count}})
+--- 225647242
++++ 225647242 (sv)
+@@ -0,0 +1 @@
++Ersätter dina nuvarande egna kategorier med dem från säkerhetskopian.
+--- 225647243
++++ 225647243 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopian innehåller inga globala inställningar.
+--- 225647244
++++ 225647244 (sv)
+@@ -0,0 +1 @@
++Skriv över nuvarande globala inställningar
+--- 225647245
++++ 225647245 (sv)
+@@ -0,0 +1 @@
++Av som standard. Slå på för att ersätta dina nuvarande Heroic-inställningar med dem från säkerhetskopian.
+--- 225647246
++++ 225647246 (sv)
+@@ -0,0 +1 @@
++Importera speltid och spelhistorik ({{count}} spel)
+--- 225647247
++++ 225647247 (sv)
+@@ -0,0 +1 @@
++Importera speltid och spelhistorik ({{count}} spel)
+--- 225647248
++++ 225647248 (sv)
+@@ -0,0 +1 @@
++Uppdaterar den lokala spelhistoriken med data från säkerhetskopian. Övriga spel ändras inte.
+--- 225647250
++++ 225647250 (sv)
+@@ -0,0 +1 @@
++Importera globala inställningar
+--- 225647251
++++ 225647251 (sv)
+@@ -0,0 +1 @@
++Avmarkera alla
+--- 225647252
++++ 225647252 (sv)
+@@ -0,0 +1 @@
++Filtrera spel
+--- 225647255
++++ 225647255 (sv)
+@@ -0,0 +1 @@
++Markera alla spel
+--- 225647256
++++ 225647256 (sv)
+@@ -0,0 +1 @@
++{{selected}} av {{total}} markerade
+--- 225647257
++++ 225647257 (sv)
+@@ -0,0 +1 @@
++Spelspecifika inställningar att importera
+--- 225647258
++++ 225647258 (sv)
+@@ -0,0 +1 @@
++Hittades i säkerhetskopian
+--- 225647259
++++ 225647259 (sv)
+@@ -0,0 +1 @@
++Inloggningsuppgifterna importeras som de är. Om en token har gått ut ombeds du logga in igen nästa gång du öppnar butiken.
+--- 225647260
++++ 225647260 (sv)
+@@ -0,0 +1 @@
++Inkludera
+--- 225647261
++++ 225647261 (sv)
+@@ -0,0 +1 @@
++Finns inte i säkerhetskopian
+--- 225647263
++++ 225647263 (sv)
+@@ -0,0 +1 @@
++Alla installationssökvägar och Wine-versioner finns på det här systemet.
+--- 225647264
++++ 225647264 (sv)
+@@ -0,0 +1 @@
++Hämta valda saknade spel igen efter importen
+--- 225647265
++++ 225647265 (sv)
+@@ -0,0 +1 @@
++Spelen var installerade på ursprungssystemet och deras mappar finns kvar på den här datorn. De registreras igen som de är.
+--- 225647266
++++ 225647266 (sv)
+@@ -0,0 +1 @@
++Spel hittade och klara ({{count}})
+--- 225647267
++++ 225647267 (sv)
+@@ -0,0 +1 @@
++Spel hittade och klara ({{count}})
+--- 225647268
++++ 225647268 (sv)
+@@ -0,0 +1 @@
++Installationsmapparna för dessa spel finns inte på systemet. Hämta de spel du vill ha tillbaka. Avmarkerade spel står kvar med sina ursprungliga (ogiltiga) sökvägar.
+--- 225647269
++++ 225647269 (sv)
+@@ -0,0 +1 @@
++Spel med saknade installationssökvägar ({{count}})
+--- 225647270
++++ 225647270 (sv)
+@@ -0,0 +1 @@
++Spel med saknade installationssökvägar ({{count}})
+--- 225647272
++++ 225647272 (sv)
+@@ -0,0 +1 @@
++Välj vad som ska göras med varje prefix. Att byta till standardprefixet är oftast enklast.
+--- 225647273
++++ 225647273 (sv)
+@@ -0,0 +1 @@
++Spel med saknade Wine-prefix ({{count}})
+--- 225647274
++++ 225647274 (sv)
+@@ -0,0 +1 @@
++Spel med saknade Wine-prefix ({{count}})
+--- 225647275
++++ 225647275 (sv)
+@@ -0,0 +1 @@
++Bibliotek och system
+--- 225647278
++++ 225647278 (sv)
+@@ -0,0 +1 @@
++Versionerna var installerade på ursprungssystemet men saknas lokalt. De som går att hämta läggs automatiskt i kön.
+--- 225647279
++++ 225647279 (sv)
+@@ -0,0 +1 @@
++Saknade Wine-/Proton-versioner ({{count}})
+--- 225647280
++++ 225647280 (sv)
+@@ -0,0 +1 @@
++Saknade Wine-/Proton-versioner ({{count}})
+--- 225647281
++++ 225647281 (sv)
+@@ -0,0 +1 @@
++Tillämpar säkerhetskopia …
+--- 225647282
++++ 225647282 (sv)
+@@ -0,0 +1 @@
++Vissa steg kunde inte slutföras
+--- 225647283
++++ 225647283 (sv)
+@@ -0,0 +1 @@
++{{count}} spel lades till i hämtningskön.
+--- 225647284
++++ 225647284 (sv)
+@@ -0,0 +1 @@
++{{count}} spel lades till i hämtningskön.
+--- 225647285
++++ 225647285 (sv)
+@@ -0,0 +1 @@
++Vissa inställningar är cachade i minnet och börjar gälla först efter en omstart.
+--- 225647286
++++ 225647286 (sv)
+@@ -0,0 +1 @@
++Starta om nu
+--- 225647287
++++ 225647287 (sv)
+@@ -0,0 +1 @@
++Starta om Heroic för att tillämpa alla ändringar
+--- 225647288
++++ 225647288 (sv)
+@@ -0,0 +1 @@
++Ett återställningsläge sparades. Du kan ångra importen senare under Inställningar > Importera/exportera.
+--- 225647289
++++ 225647289 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopian har tillämpats
+--- 225647290
++++ 225647290 (sv)
+@@ -0,0 +1 @@
++Vänta tills Wine/Proton har installerats
+--- 225647291
++++ 225647291 (sv)
+@@ -0,0 +1 @@
++Vänta. Starta om och Stäng är inaktiverade tills alla valda versioner har installerats.
+--- 225647292
++++ 225647292 (sv)
+@@ -0,0 +1 @@
++Installerar Wine-/Proton-version ({{current}}/{{total}})
+--- 225647296
++++ 225647296 (sv)
+@@ -0,0 +1 @@
++Bibliotek och system
+--- 225647298
++++ 225647298 (sv)
+@@ -0,0 +1 @@
++Välj en säkerhetskopia
+--- 225647299
++++ 225647299 (sv)
+@@ -0,0 +1 @@
++Sammanfattning
+--- 225647300
++++ 225647300 (sv)
+@@ -0,0 +1 @@
++Egenskap
+--- 225647302
++++ 225647302 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopian använder ett nyare format än den här versionen av Heroic stöder.
+--- 225647303
++++ 225647303 (sv)
+@@ -0,0 +1 @@
++Validerar …
+--- 225647306
++++ 225647306 (sv)
+@@ -0,0 +1 @@
++Importera Heroic-säkerhetskopia
+--- 225647307
++++ 225647307 (sv)
+@@ -0,0 +1 @@
++Importera/exportera
+--- 225647308
++++ 225647308 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopiera eller återställ din Heroic-konfiguration
+--- 226639286
++++ 226639286 (sv)
+@@ -0,0 +1 @@
++Körprogram
+--- 226639287
++++ 226639287 (sv)
+@@ -0,0 +1 @@
++Butiksintegrationer och körprogramsspecifika alternativ
+--- 226639289
++++ 226639289 (sv)
+@@ -0,0 +1 @@
++Inga inställningar hittades
+--- 226639290
++++ 226639290 (sv)
+@@ -0,0 +1 @@
++Sök i inställningar
+--- 226639291
++++ 226639291 (sv)
+@@ -0,0 +1 @@
++Sökresultat för inställningar
+--- 226639293
++++ 226639293 (sv)
+@@ -0,0 +1 @@
++EOS-överlägg
+--- 226660771
++++ 226660771 (sv)
+@@ -0,0 +1 @@
++Kopiera
+--- 226660772
++++ 226660772 (sv)
+@@ -0,0 +1 @@
++Spara nuvarande Heroic-konfiguration som JSON i urklippet.
+--- 228206825
++++ 228206825 (sv)
+@@ -0,0 +1 @@
++NTSync aktiveras automatiskt med kärna 6.14 och senare. Att inaktivera det är bara användbart vid felsökning av regressioner i vissa spel.
+--- 228206826
++++ 228206826 (sv)
+@@ -0,0 +1 @@
++Använd detta när en Proton-korrigering gör att spelet slutar fungera. Det påverkar bara korrigeringar som umu tillämpar, inte Proton självt.
+--- 228206827
++++ 228206827 (sv)
+@@ -0,0 +1 @@
++Kräver GE-Proton eller Proton-CachyOS och en NVIDIA RTX-GPU. Valve Proton ignorerar dessa variabler.
+--- 228206828
++++ 228206828 (sv)
+@@ -0,0 +1 @@
++Kräver GE-Proton, Proton-CachyOS eller umu-protonfixes. Valve Proton kan redan innehålla den uppdaterade DLL-filen.
+--- 228206829
++++ 228206829 (sv)
+@@ -0,0 +1 @@
++Aktivera variabel uppdateringsfrekvens för spelfönstret om bildskärmen stöder det.
+--- 228206830
++++ 228206830 (sv)
+@@ -0,0 +1 @@
++Be gamescope aktivera HDR-utmatning. Bildskärmen, kompositorn och spelet måste stöda HDR.
+--- 228206831
++++ 228206831 (sv)
+@@ -0,0 +1 @@
++Hur gamescope visar spelfönstret.
+--- 228206832
++++ 228206832 (sv)
+@@ -0,0 +1 @@
++Auto låter spelet och kompositorn förhandla om HDR. Tvinga är användbart med kompositorer som inte rapporterar HDR-utrymme, till exempel KDE Plasma eller Hyprland. Av inaktiverar HDR för spel med urvattnad eller trasig bild.
+--- 228206833
++++ 228206833 (sv)
+@@ -0,0 +1 @@
++Proton aktiverar NVAPI som standard. Stäng av det om ett spel kraschar eller fryser på en annan GPU än NVIDIA, eller tvinga det för spel som inte aktiverar DLSS automatiskt.
+--- 228206834
++++ 228206834 (sv)
+@@ -0,0 +1 @@
++UMU använder GAMEID för att tillämpa Proton-korrigeringar och lagra metadata. Ange det bara om spelet saknas i UMU-databasen eller fel korrigeringar tillämpas.
+--- 228206835
++++ 228206835 (sv)
+@@ -0,0 +1 @@
++Kräver GE-Proton, Proton-CachyOS eller umu-protonfixes. Användbart på AMD-GPU:er för att köra FSR 4 i spel som bara erbjuder DLSS.
+--- 228206836
++++ 228206836 (sv)
+@@ -0,0 +1 @@
++Bildskärm
+--- 228206837
++++ 228206837 (sv)
+@@ -0,0 +1 @@
++Uppskalningsmetod
+--- 228206838
++++ 228206838 (sv)
+@@ -0,0 +1 @@
++Fönstertyp
+--- 228206839
++++ 228206839 (sv)
+@@ -0,0 +1 @@
++Lämna tomt för att använda värdet från UMU-databasen
+--- 228206840
++++ 228206840 (sv)
+@@ -0,0 +1 @@
++Inaktivera NTSync (felsökning)
+--- 228206841
++++ 228206841 (sv)
+@@ -0,0 +1 @@
++Använd fsync/wineserver som reserv när ett spel låser sig eller hackar med NTSync
+--- 228206842
++++ 228206842 (sv)
+@@ -0,0 +1 @@
++Inaktivera UMU-spelkorrigeringar
+--- 228206843
++++ 228206843 (sv)
+@@ -0,0 +1 @@
++Hoppa över umu-protonfixes för det här spelet
+--- 228206844
++++ 228206844 (sv)
+@@ -0,0 +1 @@
++Uppgradera DLSS/Streamline
+--- 228206845
++++ 228206845 (sv)
+@@ -0,0 +1 @@
++Använd nyare DLSS- och Streamline-DLL-filer, inklusive generering av flera bildrutor
+--- 228206846
++++ 228206846 (sv)
+@@ -0,0 +1 @@
++Uppgradera FSR 3.1 till FSR 4
+--- 228206847
++++ 228206847 (sv)
+@@ -0,0 +1 @@
++Ersätt spelets FSR 3.1-DLL med FSR 4 när det stöds
+--- 228206848
++++ 228206848 (sv)
+@@ -0,0 +1 @@
++Läs gamescopes dokumentation
+--- 228206849
++++ 228206849 (sv)
+@@ -0,0 +1 @@
++Alternativen skickas oförändrade till gamescope. Ogiltiga alternativ eller sådana som inte stöds kan hindra spelet från att starta.
+--- 228206850
++++ 228206850 (sv)
+@@ -0,0 +1 @@
++Aktivera adaptiv synkronisering (VRR)
+--- 228206852
++++ 228206852 (sv)
+@@ -0,0 +1 @@
++Begränsa bildfrekvensen via gamescope
+--- 228206853
++++ 228206853 (sv)
+@@ -0,0 +1 @@
++Sänk spelets upplösning under den inbyggda och skala sedan upp bilden
+--- 228206854
++++ 228206854 (sv)
+@@ -0,0 +1 @@
++Auto (rekommenderas)
+--- 228206855
++++ 228206855 (sv)
+@@ -0,0 +1 @@
++Tvinga
+--- 228206856
++++ 228206856 (sv)
+@@ -0,0 +1 @@
++HDR
+--- 228206857
++++ 228206857 (sv)
+@@ -0,0 +1 @@
++Av
+--- 228206858
++++ 228206858 (sv)
+@@ -0,0 +1 @@
++Auto (rekommenderas)
+--- 228206859
++++ 228206859 (sv)
+@@ -0,0 +1 @@
++Tvinga
+--- 228206860
++++ 228206860 (sv)
+@@ -0,0 +1 @@
++NVAPI / DLSS
+--- 228206861
++++ 228206861 (sv)
+@@ -0,0 +1 @@
++Av
+--- 228206862
++++ 228206862 (sv)
+@@ -0,0 +1 @@
++Standard för Steam-körmiljö (inbyggda Linux-spel)
+--- 228206863
++++ 228206863 (sv)
+@@ -0,0 +1 @@
++Åsidosätt UMU GAMEID
+--- 228206864
++++ 228206864 (sv)
+@@ -0,0 +1 @@
++Aktivera OptiScaler
+--- 228206865
++++ 228206865 (sv)
+@@ -0,0 +1 @@
++Injicera OptiScaler för att mappa om DLSS-, FSR- och XeSS-uppskalare
+--- 228206866
++++ 228206866 (sv)
+@@ -0,0 +1 @@
++Kör spelet med den experimentella Wine-Wayland-drivrutinen
+--- 228206867
++++ 228206867 (sv)
+@@ -0,0 +1 @@
++Körmiljöer för fuskskydd
+--- 228206870
++++ 228206870 (sv)
+@@ -0,0 +1 @@
++Bildfrekvensbegränsare
+--- 228206871
++++ 228206871 (sv)
+@@ -0,0 +1 @@
++Uppskalning
+--- 228206872
++++ 228206872 (sv)
+@@ -0,0 +1 @@
++Grafik
+--- 228206873
++++ 228206873 (sv)
+@@ -0,0 +1 @@
++Synkronisering
+--- 228206874
++++ 228206874 (sv)
+@@ -0,0 +1 @@
++UMU (Proton)
+--- 228207313
++++ 228207313 (sv)
+@@ -0,0 +1 @@
++{{game}} har redan lagts till i Steam.
+--- 228209590
++++ 228209590 (sv)
+@@ -0,0 +1 @@
++Om du använder den här datorns sparfiler ersätts molnkopian permanent. Molnsparfiler ingår inte i lokala säkerhetskopior.
+--- 228209592
++++ 228209592 (sv)
+@@ -0,0 +1 @@
++Använd den här datorns sparfiler
+--- 228209594
++++ 228209594 (sv)
+@@ -0,0 +1 @@
++Konflikt mellan sparfiler
+--- 228209595
++++ 228209595 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopiorna är inkrementella och lagras i mappen Saves_Backup i din standardinstallationssökväg
+--- 228209596
++++ 228209596 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopior av sparfiler
+--- 228209597
++++ 228209597 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopian matchar dina nuvarande sparfiler
+--- 228209598
++++ 228209598 (sv)
+@@ -0,0 +1 @@
++Sparfilerna är redan aktuella
+--- 228209599
++++ 228209599 (sv)
+@@ -0,0 +1 @@
++Matchar dina nuvarande sparfiler
+--- 228209600
++++ 228209600 (sv)
+@@ -0,0 +1 @@
++Inga säkerhetskopior av sparfiler ännu
+--- 228209601
++++ 228209601 (sv)
+@@ -0,0 +1 @@
++Det gick inte att skapa en säkerhetskopia före återställningen
+--- 228209602
++++ 228209602 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopian är ofullständig och kan inte återställas
+--- 228209603
++++ 228209603 (sv)
+@@ -0,0 +1 @@
++Sparplatsen har ändrats sedan säkerhetskopian skapades
+--- 228209604
++++ 228209604 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopian togs bort på grund av storleksgränsen
+--- 228209605
++++ 228209605 (sv)
+@@ -0,0 +1 @@
++Öppna mappen med säkerhetskopior
+--- 228209606
++++ 228209606 (sv)
+@@ -0,0 +1 @@
++Återställ säkerhetskopia av sparfiler
+--- 228209607
++++ 228209607 (sv)
+@@ -0,0 +1 @@
++Återställ
+--- 228209608
++++ 228209608 (sv)
+@@ -0,0 +1 @@
++Återställa sparfilerna från {{date}}?
+--- 228209609
++++ 228209609 (sv)
+@@ -0,0 +1 @@
++Det gick inte att återställa säkerhetskopian
+--- 228209610
++++ 228209610 (sv)
+@@ -0,0 +1 @@
++Sparfilerna återställdes från den valda säkerhetskopian
+--- 228209611
++++ 228209611 (sv)
+@@ -0,0 +1 @@
++Sparfilerna har återställts
+--- 228209612
++++ 228209612 (sv)
+@@ -0,0 +1 @@
++{{changed}} ändrade, {{deleted}} borttagna
+--- 228209613
++++ 228209613 (sv)
+@@ -0,0 +1 @@
++Säkerhetskopiera sparfiler vid varje synkronisering
+--- 228209614
++++ 228209614 (sv)
+@@ -0,0 +1 @@
++Spara en kopia av ändrade sparfiler vid varje synkronisering
+--- 228209616
++++ 228209616 (sv)
+@@ -0,0 +1 @@
++Storleksgräns för säkerhetskopior
+--- 228209617
++++ 228209617 (sv)
+@@ -0,0 +1 @@
++Det gick inte att hitta mappen med sparfiler automatiskt. Välj den manuellt nedan eller kontrollera Heroic-loggen för mer information.
+--- 228209618
++++ 228209618 (sv)
+@@ -0,0 +1 @@
++Om du ändrar Wine-prefixet eller Wine-/Proton-versionen kan Heroic tappa bort var spelet sparar sina data. Kontrollera fliken Molnsparfiler innan du startar spelet.
+--- 228219356
++++ 228219356 (sv)
+@@ -0,0 +1 @@
++Inaktivera genvägen till konsolläget
+--- 228219357
++++ 228219357 (sv)
+@@ -0,0 +1 @@
++Hindra Guide-/PS-knappen från att öppna konsolläget. Du kan fortfarande öppna det från biblioteket.
+--- 228219358
++++ 228219358 (sv)
+@@ -0,0 +1 @@
++Dödzon för styrspakar
+--- 228219359
++++ 228219359 (sv)
+@@ -0,0 +1 @@
++Spela/installera spel
+--- 228219361
++++ 228219361 (sv)
+@@ -0,0 +1 @@
++Alternativmeny
+--- 228219362
++++ 228219362 (sv)
+@@ -0,0 +1 @@
++Skicka/öppna tangentbord
+--- 228219364
++++ 228219364 (sv)
+@@ -0,0 +1 @@
++Bekräfta/välj
+--- 228219365
++++ 228219365 (sv)
+@@ -0,0 +1 @@
++Sida ned
+--- 228219366
++++ 228219366 (sv)
+@@ -0,0 +1 @@
++Sida upp
+--- 228219368
++++ 228219368 (sv)
+@@ -0,0 +1 @@
++Inte tilldelad
+--- 228219369
++++ 228219369 (sv)
+@@ -0,0 +1 @@
++Välj vilken fysisk knapp som utlöser varje åtgärd
+--- 228219370
++++ 228219370 (sv)
+@@ -0,0 +1 @@
++Knappmappning
+--- 228219371
++++ 228219371 (sv)
+@@ -0,0 +1 @@
++Navigering, upprepningshastighet och styrspakarnas känslighet
+--- 228219372
++++ 228219372 (sv)
+@@ -0,0 +1 @@
++Batteri
+--- 228219373
++++ 228219373 (sv)
+@@ -0,0 +1 @@
++Laddar
+--- 228219374
++++ 228219374 (sv)
+@@ -0,0 +1 @@
++Kopiera detaljer
+--- 228219375
++++ 228219375 (sv)
+@@ -0,0 +1 @@
++Anpassad
+--- 228219376
++++ 228219376 (sv)
+@@ -0,0 +1 @@
++Vad systemet rapporterar för varje ansluten handkontroll. Användbart för tredjepartskontroller med felaktig knappmappning.
+--- 228219377
++++ 228219377 (sv)
+@@ -0,0 +1 @@
++Enhet
+--- 228219378
++++ 228219378 (sv)
+@@ -0,0 +1 @@
++På batteri
+--- 228219379
++++ 228219379 (sv)
+@@ -0,0 +1 @@
++Ingen handkontroll upptäcktes. Tryck på en knapp på den så att systemet rapporterar den.
+--- 228219380
++++ 228219380 (sv)
+@@ -0,0 +1 @@
++Fullt
+--- 228219381
++++ 228219381 (sv)
+@@ -0,0 +1 @@
++System-ID
+--- 228219382
++++ 228219382 (sv)
+@@ -0,0 +1 @@
++Plats
+--- 228219383
++++ 228219383 (sv)
+@@ -0,0 +1 @@
++Heroics layout
+--- 228219384
++++ 228219384 (sv)
+@@ -0,0 +1 @@
++Webbläsarens mappning
+--- 228219385
++++ 228219385 (sv)
+@@ -0,0 +1 @@
++Systemet rapporterar ett batteri, men Heroic ser ännu inte handkontrollen. Tryck på en knapp på den.
+--- 228219386
++++ 228219386 (sv)
+@@ -0,0 +1 @@
++Upptäckt handkontroll
+--- 228219387
++++ 228219387 (sv)
+@@ -0,0 +1 @@
++Leverantör/produkt
+--- 228219388
++++ 228219388 (sv)
+@@ -0,0 +1 @@
++Handkontroll
+--- 228219389
++++ 228219389 (sv)
+@@ -0,0 +1 @@
++Navigering, dödzon och knappmappning för handkontroll
+--- 228224741
++++ 228224741 (sv)
+@@ -0,0 +1 @@
++{{count}} kategori markerad
+--- 228224742
++++ 228224742 (sv)
+@@ -0,0 +1 @@
++{{count}} kategorier markerade
+--- 228224743
++++ 228224743 (sv)
+@@ -0,0 +1 @@
++{{count}} filter tillämpat
+--- 228224744
++++ 228224744 (sv)
+@@ -0,0 +1 @@
++{{count}} filter tillämpade
+--- 228237662
++++ 228237662 (sv)
+@@ -0,0 +1 @@
++Den här knappen växlar mellan rutnäts- och listvy, sorterar från A till Ö, grupperar installerade spel först, visar eller döljer alfabetet, uppdaterar biblioteket och startar rundvandringen igen.
+--- 228237663
++++ 228237663 (sv)
+@@ -0,0 +1 @@
++Biblioteksåtgärder
+--- 228237664
++++ 228237664 (sv)
+@@ -0,0 +1 @@
++Ditt bibliotek är tomt just nu. Använd Butiker i sidofältet för att logga in, Lägg till spel för att lägga till eget innehåll eller återställ en Heroic-säkerhetskopia från Inställningar.
+--- 228237665
++++ 228237665 (sv)
+@@ -0,0 +1 @@
++Nu fyller vi på biblioteket
+--- 228237666
++++ 228237666 (sv)
+@@ -0,0 +1 @@
++Ha så kul!
+--- 228237667
++++ 228237667 (sv)
+@@ -0,0 +1 @@
++Här finns Kategorier och Filter. Kategorier har kryssrutor och visar hur många som är valda. Filter omfattar butiker, plattformar och visningsalternativ och visar hur många som är aktiva.
+--- 228237668
++++ 228237668 (sv)
+@@ -0,0 +1 @@
++Kategorier och filter
+--- 228237669
++++ 228237669 (sv)
+@@ -0,0 +1 @@
++Ditt spelkort
+--- 228237671
++++ 228237671 (sv)
+@@ -0,0 +1 @@
++Konsolläget öppnar handkontrollsgränssnittet i helskärm. Lägg till spel öppnar guiden för att lägga till en app, körbar fil, ett skript eller en webbadress.
+--- 228237672
++++ 228237672 (sv)
+@@ -0,0 +1 @@
++Konsolläge och Lägg till spel
+--- 228237673
++++ 228237673 (sv)
+@@ -0,0 +1 @@
++Ditt bibliotek
+--- 228237674
++++ 228237674 (sv)
+@@ -0,0 +1 @@
++Gemenskap öppnar Heroics dokumentation, Discord-servern och sidan Stöd oss.
+--- 228237676
++++ 228237676 (sv)
+@@ -0,0 +1 @@
++Under Allmänt når du Bibliotek, Spelbutiker (inklusive inloggning), Erbjudanden, Hämtningar, Tillgänglighet och Heroics inställningar. Längst ner finns Avsluta.
+--- 228237678
++++ 228237678 (sv)
+@@ -0,0 +1 @@
++Version och hjälp
+--- 228249924
++++ 228249924 (sv)
+@@ -0,0 +1 @@
++Visa NSFW
+--- 228251609
++++ 228251609 (sv)
+@@ -0,0 +1 @@
++i 3 s för att stänga spelet
+--- 228251610
++++ 228251610 (sv)
+@@ -0,0 +1 @@
++Håll ned för att avsluta
+--- 228251611
++++ 228251611 (sv)
+@@ -0,0 +1 @@
++i 3 s för att avsluta
+--- 228251612
++++ 228251612 (sv)
+@@ -0,0 +1 @@
++Avslutar konsolen
+--- 228251614
++++ 228251614 (sv)
+@@ -0,0 +1 @@
++Aktivera alltid handkontrollen i konsolläget
+--- 228419704
++++ 228419704 (sv)
+@@ -0,0 +1 @@
++Det gick inte att ändra språk för {{game}}
+--- 228419705
++++ 228419705 (sv)
+@@ -0,0 +1 @@
++Aurelia angav ingen orsak. Steam-loggen innehåller detaljer.
+--- 228419706
++++ 228419706 (sv)
+@@ -0,0 +1 @@
++Proton lagrar prefixet i en pfx-mapp i den här mappen. Lämna tomt för att använda mappen som Steam använder för spelet i det Steam-bibliotek där det är installerat.
+--- 229189436
++++ 229189436 (sv)
+@@ -0,0 +1 @@
++Filtrera efter första bokstaven
+--- 229189437
++++ 229189437 (sv)
+@@ -0,0 +1 @@
++Tillbaka till toppen
+--- 229363065
++++ 229363065 (sv)
+@@ -0,0 +1 @@
++Ansluten
+--- 229363066
++++ 229363066 (sv)
+@@ -0,0 +1 @@
++Ansluten som {{user}}
+--- 229363067
++++ 229363067 (sv)
+@@ -0,0 +1 @@
++Inte ansluten
+--- 230238172
++++ 230238172 (sv)
+@@ -0,0 +1 @@
++Diskskrivning
+--- 230238173
++++ 230238173 (sv)
+@@ -0,0 +1 @@
++Gräns {{value}}
+--- 230238174
++++ 230238174 (sv)
+@@ -0,0 +1 @@
++Hämtningsgräns: {{limit}} (≈ {{speed}})
+--- 230238175
++++ 230238175 (sv)
+@@ -0,0 +1 @@
++Storleks- och hastighetsenheter
+--- 230238176
++++ 230238176 (sv)
+@@ -0,0 +1 @@
++Hur storlekar och hastigheter visas.
+--- 230238177
++++ 230238177 (sv)
+@@ -0,0 +1 @@
++1 {{mib}} = 1 048 576 byte, 1 {{mb}} = 1 000 000 byte. Samma storlek eller hastighet visas därför som cirka 5 % högre i {{mb}}.
+--- 230238178
++++ 230238178 (sv)
+@@ -0,0 +1 @@
++{{unit}} (decimalt)
+--- 230238179
++++ 230238179 (sv)
+@@ -0,0 +1 @@
++{{unit}} (binärt)
+--- 230498025
++++ 230498025 (sv)
+@@ -0,0 +1 @@
++Tidsgräns för Epic API (sekunder)
+--- 230498026
++++ 230498026 (sv)
+@@ -0,0 +1 @@
++Hur länge Legendary väntar på Epics servrar innan det ger upp. Öka värdet om inläsningen av ditt Epic-bibliotek överskrider tidsgränsen, vilket kan hända med stora bibliotek.
+--- 230511831
++++ 230511831 (sv)
+@@ -0,0 +1 @@
++Växla installerade
+--- 230621628
++++ 230621628 (sv)
+@@ -0,0 +1 @@
++Heroic kunde inte läsa in hela den här skärmen. Att läsa in den igen brukar lösa problemet.
+--- 230621629
++++ 230621629 (sv)
+@@ -0,0 +1 @@
++Något gick fel
+--- 230621630
++++ 230621630 (sv)
+@@ -0,0 +1 @@
++Det gick inte att kopiera. Försök igen eller öppna loggmappen.
+--- 230621631
++++ 230621631 (sv)
+@@ -0,0 +1 @@
++Kopiera felrapport
+--- 230621632
++++ 230621632 (sv)
+@@ -0,0 +1 @@
++Hämta felrapport
+--- 230621633
++++ 230621633 (sv)
+@@ -0,0 +1 @@
++Fler åtgärder
+--- 230621634
++++ 230621634 (sv)
+@@ -0,0 +1 @@
++Öppna loggmappen
+--- 230621635
++++ 230621635 (sv)
+@@ -0,0 +1 @@
++Resten av Heroic fungerar fortfarande. Gå tillbaka till biblioteket eller försök med den här sidan igen.
+--- 230621636
++++ 230621636 (sv)
+@@ -0,0 +1 @@
++Sidan kunde inte läsas in
+--- 230621638
++++ 230621638 (sv)
+@@ -0,0 +1 @@
++Läs in Heroic igen
+--- 230621639
++++ 230621639 (sv)
+@@ -0,0 +1 @@
++Felrapporten har kopierats. Klistra in den i ditt ärende på GitHub.
+--- 230621640
++++ 230621640 (sv)
+@@ -0,0 +1 @@
++Felrapporten har kopierats utan Heroic-loggen (ingen hittades).
+--- 230621641
++++ 230621641 (sv)
+@@ -0,0 +1 @@
++Det gick inte att hämta rapporten. Försök igen.
+--- 230621642
++++ 230621642 (sv)
+@@ -0,0 +1 @@
++Felrapporten har hämtats. Bifoga den till ditt ärende på GitHub.
+--- 230621643
++++ 230621643 (sv)
+@@ -0,0 +1 @@
++Rapportera på GitHub
+--- 230621644
++++ 230621644 (sv)
+@@ -0,0 +1 @@
++Försök läsa in sidan igen
+--- 230621645
++++ 230621645 (sv)
+@@ -0,0 +1 @@
++Visa hela meddelandet
+--- 230621646
++++ 230621646 (sv)
+@@ -0,0 +1 @@
++Tekniska detaljer
+--- 230645222
++++ 230645222 (sv)
+@@ -0,0 +1 @@
++Pausa bildspelet
+--- 230645223
++++ 230645223 (sv)
+@@ -0,0 +1 @@
++Spela upp bildspelet
+--- 230645224
++++ 230645224 (sv)
+@@ -0,0 +1 @@
++{{index}} av {{total}}
+--- 230645225
++++ 230645225 (sv)
+@@ -0,0 +1 @@
++bildspel
+--- 230645226
++++ 230645226 (sv)
+@@ -0,0 +1 @@
++Visa bild {{index}}
+--- 230645227
++++ 230645227 (sv)
+@@ -0,0 +1 @@
++bild
+--- 231000863
++++ 231000863 (sv)
+@@ -0,0 +1 @@
++Byt plattform
+--- 231000864
++++ 231000864 (sv)
+@@ -0,0 +1 @@
++Produkten innehåller flera filer. Välj vad du vill installera.
+--- 231000869
++++ 231000869 (sv)
+@@ -0,0 +1 @@
++Inga spelfiler är tillgängliga för den här plattformen.
+--- 231000870
++++ 231000870 (sv)
+@@ -0,0 +1 @@
++Välj en annan plattform för att se dess filer.
+--- 231000871
++++ 231000871 (sv)
+@@ -0,0 +1 @@
++Produkten har inga filer att installera.
+--- 231000872
++++ 231000872 (sv)
+@@ -0,0 +1 @@
++Valt: {{size}}
+--- 231000873
++++ 231000873 (sv)
+@@ -0,0 +1 @@
++Välj minst en spelfil för att fortsätta.
+--- 231000874
++++ 231000874 (sv)
+@@ -0,0 +1 @@
++Välj filer att installera
+--- 231066491
++++ 231066491 (sv)
+@@ -0,0 +1 @@
++Körprogram
+--- 231066493
++++ 231066493 (sv)
+@@ -0,0 +1 @@
++Heroic kunde inte läsa in installationsinformationen för {{game}} från {{store}}.
+--- 231066494
++++ 231066494 (sv)
+@@ -0,0 +1 @@
++Fortfarande inte tillgängligt. Prova Uppdatera bibliotek eller Rensa cache under Mer.
+--- 231066495
++++ 231066495 (sv)
+@@ -0,0 +1 @@
++Installationsinformation saknas
+--- 231066496
++++ 231066496 (sv)
+@@ -0,0 +1 @@
++Försök igen
+--- 231066497
++++ 231066497 (sv)
+@@ -0,0 +1 @@
++Försöker igen …
+--- 231066498
++++ 231066498 (sv)
+@@ -0,0 +1 @@
++Återställning av Heroic tar bort Heroics inställningar och spelspecifika konfigurationer och startar sedan om appen. Installerade spel, spelprefix, hämtade filer och butiksinloggningar behålls.
+--- 231066500
++++ 231066500 (sv)
+@@ -0,0 +1 @@
++Okänt spel
+--- 231066501
++++ 231066501 (sv)
+@@ -0,0 +1 @@
++Okänt körprogram
+--- 231066502
++++ 231066502 (sv)
+@@ -0,0 +1 @@
++Okänd butik
+--- 231095195
++++ 231095195 (sv)
+@@ -0,0 +1 @@
++Dölj detaljer
+--- 231095196
++++ 231095196 (sv)
+@@ -0,0 +1 @@
++Välj alla tillgängliga DLC för spelet.
+--- 231095197
++++ 231095197 (sv)
+@@ -0,0 +1 @@
++Markera för installation
+--- 231095199
++++ 231095199 (sv)
+@@ -0,0 +1 @@
++Det gick inte att läsa in filerna.
+--- 231095200
++++ 231095200 (sv)
+@@ -0,0 +1 @@
++Läser in filer …
+--- 231095201
++++ 231095201 (sv)
+@@ -0,0 +1 @@
++Försök igen
+--- 231281293
++++ 231281293 (sv)
+@@ -0,0 +1 @@
++Steam kunde inte tillämpa DLC-ändringen för {{ids}} efter {{attempts}} försök. Växla DLC-inställningen igen för att försöka på nytt.
+--- 231281294
++++ 231281294 (sv)
+@@ -0,0 +1 @@
++Aurelia kör Steam-spel i den container som Steam skulle använda. Välj en annan körmiljö eller ingen för att köra spelet på värdsystemet. Gäller nästa gång spelet startas.
+--- 231281295
++++ 231281295 (sv)
+@@ -0,0 +1 @@
++Auto
+--- 231281296
++++ 231281296 (sv)
+@@ -0,0 +1 @@
++Auto ({{name}})
+--- 231281297
++++ 231281297 (sv)
+@@ -0,0 +1 @@
++ingen container
+--- 231281298
++++ 231281298 (sv)
+@@ -0,0 +1 @@
++Steam Linux Runtime
+--- 231281299
++++ 231281299 (sv)
+@@ -0,0 +1 @@
++Ingen (kör på värdsystemet)
+--- 231281300
++++ 231281300 (sv)
+@@ -0,0 +1 @@
++Hämta saknade Steam Linux-körmiljöer före start
+--- 231281301
++++ 231281301 (sv)
+@@ -0,0 +1 @@
++När detta är avstängt körs spel utan den körmiljö som saknas.
+--- 231281302
++++ 231281302 (sv)
+@@ -0,0 +1 @@
++Kör Steam-spel i Steam Linux Runtime
+--- 231281303
++++ 231281303 (sv)
+@@ -0,0 +1 @@
++Som i Steam använder inbyggda spel den körmiljö Steam väljer för dem och Proton körs i den körmiljö det kräver. Detta kan åsidosättas i respektive spels inställningar.
+--- 231298944
++++ 231298944 (sv)
+@@ -0,0 +1 @@
++Välj en Steam-biblioteksmapp att flytta spelet till.
+--- 231301394
++++ 231301394 (sv)
+@@ -0,0 +1 @@
++Det gick inte att byta spelversion
+--- 231301395
++++ 231301395 (sv)
+@@ -0,0 +1 @@
++Vid plattformsbyte hämtas versionen nästa gång spelet startas.
+--- 231301396
++++ 231301396 (sv)
+@@ -0,0 +1 @@
++Vid plattformsbyte hämtas versionen när du stänger inställningarna.
+--- 231301397
++++ 231301397 (sv)
+@@ -0,0 +1 @@
++Hämta Steam-spelversioner vid byte
+--- 231301398
++++ 231301398 (sv)
+@@ -0,0 +1 @@
++Starta hämtningen när du stänger spelinställningarna efter att ha valt Linux- eller Windows-versionen av ett Steam-spel, i stället för nästa gång det startas
+--- 231306575
++++ 231306575 (sv)
+@@ -0,0 +1 @@
++Spelets körbara fil hittades inte på {{path}}
+--- 231306576
++++ 231306576 (sv)
+@@ -0,0 +1 @@
++Steam-spelet har ingen startpost för Windows.
+--- 231306577
++++ 231306577 (sv)
+@@ -0,0 +1 @@
++Wine är inte rätt konfigurerat för spelet.
+--- 231306578
++++ 231306578 (sv)
+@@ -0,0 +1 @@
++Välj prefixmapp för Steam för Windows
+--- 231306579
++++ 231306579 (sv)
+@@ -0,0 +1 @@
++Denuvo
+--- 231306580
++++ 231306580 (sv)
+@@ -0,0 +1 @@
++Inget DRM hittades
+--- 231306581
++++ 231306581 (sv)
+@@ -0,0 +1 @@
++Ingen information om Steam-DRM eller DRM från tredje part hittades. Det garanterar inte att spelet fungerar utan Steam.
+--- 231306582
++++ 231306582 (sv)
+@@ -0,0 +1 @@
++Inget Steam-DRM
+--- 231306583
++++ 231306583 (sv)
+@@ -0,0 +1 @@
++Ingen Steam-DRM-wrapper hittades. DRM från tredje part kontrollerades inte.
+--- 231306584
++++ 231306584 (sv)
+@@ -0,0 +1 @@
++Steam-DRM
+--- 231306585
++++ 231306585 (sv)
+@@ -0,0 +1 @@
++Steam-DRM-wrapper upptäcktes. Spelet kräver Steam-klienten.
+--- 231306586
++++ 231306586 (sv)
+@@ -0,0 +1 @@
++Kräver Steam
+--- 231306587
++++ 231306587 (sv)
+@@ -0,0 +1 @@
++Steamworks API upptäcktes. Spelet kan kräva Steam-klienten.
+--- 231306588
++++ 231306588 (sv)
+@@ -0,0 +1 @@
++DRM från tredje part
+--- 231306589
++++ 231306589 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är installerat. Logga in innan du startar.
+--- 231306590
++++ 231306590 (sv)
+@@ -0,0 +1 @@
++Öppnar Steam för Windows …
+--- 231306591
++++ 231306591 (sv)
+@@ -0,0 +1 @@
++Steam för Windows öppnades inte. Kontrollera loggen och försök igen.
+--- 231306592
++++ 231306592 (sv)
+@@ -0,0 +1 @@
++Logga in i Steam för Windows
+--- 231306593
++++ 231306593 (sv)
+@@ -0,0 +1 @@
++Logga in i fönstret för Steam för Windows. Sidan uppdateras automatiskt.
+--- 231306594
++++ 231306594 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är öppet. Logga in i det fönstret.
+--- 231306595
++++ 231306595 (sv)
+@@ -0,0 +1 @@
++Prefix för Steam för Windows
+--- 231306596
++++ 231306596 (sv)
+@@ -0,0 +1 @@
++Kontrollerar …
+--- 231306597
++++ 231306597 (sv)
+@@ -0,0 +1 @@
++Installera Steam för Windows
+--- 231306598
++++ 231306598 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är installerat. Logga in innan du startar.
+--- 231306599
++++ 231306599 (sv)
+@@ -0,0 +1 @@
++Logga in i fönstret för Steam för Windows och uppdatera sedan sidan.
+--- 231306600
++++ 231306600 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är inte installerat. Installera det för att spela Windows-spel med Steam-DRM på macOS.
+--- 231306601
++++ 231306601 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är installerat men du är inte inloggad.
+--- 231306602
++++ 231306602 (sv)
+@@ -0,0 +1 @@
++Det gick inte att öppna Steam för Windows.
+--- 231306603
++++ 231306603 (sv)
+@@ -0,0 +1 @@
++Öppnar Steam för Windows …
+--- 231306604
++++ 231306604 (sv)
+@@ -0,0 +1 @@
++Steam för Windows öppnades inte. Kontrollera loggen och försök igen.
+--- 231306605
++++ 231306605 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är redo.
+--- 231306606
++++ 231306606 (sv)
+@@ -0,0 +1 @@
++Steam för Windows är öppet. Logga in i det fönstret.
+--- 231306607
++++ 231306607 (sv)
+@@ -0,0 +1 @@
++Logga in i Steam för Windows
+--- 231306608
++++ 231306608 (sv)
+@@ -0,0 +1 @@
++Den här versionen av Aurelia stöder inte Steam för Windows.
+--- 231307105
++++ 231307105 (sv)
+@@ -0,0 +1 @@
++Byt flik
+--- 231307106
++++ 231307106 (sv)
+@@ -0,0 +1 @@
++Växla
+--- 231307107
++++ 231307107 (sv)
+@@ -0,0 +1 @@
++Nästa flik
+--- 231307108
++++ 231307108 (sv)
+@@ -0,0 +1 @@
++Föregående flik
+--- 231307369
++++ 231307369 (sv)
+@@ -0,0 +1 @@
++Epic har aktiverat Easy Anti-Cheat för Linux i Fortnite. Fortnite körs i Heroic via Proton på system som uppfyller Epics krav: säker uppstart med distributionens nycklar, TPM 2.0 och aktiverad IOMMU.
+--- 231307370
++++ 231307370 (sv)
+@@ -0,0 +1 @@
++Steam Deck och SteamOS stöds ännu inte för Fortnite.
+--- 231307371
++++ 231307371 (sv)
+@@ -0,0 +1 @@
++Fortsätt installationen
+--- 231307372
++++ 231307372 (sv)
+@@ -0,0 +1 @@
++Läs Epics Linux-guide
+--- 231307373
++++ 231307373 (sv)
+@@ -0,0 +1 @@
++Fortnite på Linux (beta)
+--- 231307374
++++ 231307374 (sv)
+@@ -0,0 +1 @@
++AreWeAntiCheatYet kan fortfarande ange att Fortnite saknar stöd.
+--- 233311011
++++ 233311011 (sv)
+@@ -0,0 +1 @@
++Stäng helskärmsvisningen
+--- 233311012
++++ 233311012 (sv)
+@@ -0,0 +1 @@
++Visa bild i helskärm
+--- 233311013
++++ 233311013 (sv)
+@@ -0,0 +1 @@
++Läser in bild
+--- 233311016
++++ 233311016 (sv)
+@@ -0,0 +1 @@
++Flytta nedåt
+--- 233311017
++++ 233311017 (sv)
+@@ -0,0 +1 @@
++Flytta uppåt
+--- 233436288
++++ 233436288 (sv)
+@@ -0,0 +1 @@
++Stoppa Steams bakgrundstjänst efter
+--- 233436289
++++ 233436289 (sv)
+@@ -0,0 +1 @@
++Aurelias bakgrundstjänst håller din Steam-session redo och avslutas efter så här lång inaktivitet. Den stannar aldrig mitt i en hämtning eller flytt. En tjänst som körs följer en ändring inom en minut. Med ”När Heroic stängs” stoppas den när Heroic avslutas.
+--- 233436290
++++ 233436290 (sv)
+@@ -0,0 +1 @@
++När Heroic stängs
+--- 233436291
++++ 233436291 (sv)
+@@ -0,0 +1 @@
++{{count}} minut
+--- 233436292
++++ 233436292 (sv)
+@@ -0,0 +1 @@
++{{count}} minuter
+--- 233557813
++++ 233557813 (sv)
+@@ -0,0 +1 @@
++Heroic kan använda affiliatelänkar till Humble Bundle när du besöker Humble-butiken. Om du köper något efter att ha klickat dig vidare från Heroic delar Humble en liten provision med oss utan extra kostnad för dig. Vi ser eller spårar inte vilka spel du köper. Detta är avstängt som standard och du kan ändra det när som helst i Heroics avancerade inställningar.
+--- 233557814
++++ 233557814 (sv)
+@@ -0,0 +1 @@
++Stöd Heroic med dina Humble-köp
+--- 233557815
++++ 233557815 (sv)
+@@ -0,0 +1 @@
++Använd affiliatelänkar till Humble Bundle
+--- 233557816
++++ 233557816 (sv)
+@@ -0,0 +1 @@
++Heroic hittade inget startprogram för Humble-spelet. Ange den körbara filen i spelinställningarna.
+--- 233557817
++++ 233557817 (sv)
+@@ -0,0 +1 @@
++Spelet är byggt för 32-bitars Intel och kan inte köras på den här macOS-versionen. Du kan prova Windows-versionen med Wine från installationsdialogen.
+--- 233557818
++++ 233557818 (sv)
+@@ -0,0 +1 @@
++Spela spel från ditt Humble Bundle-bibliotek.
+--- 233557819
++++ 233557819 (sv)
+@@ -0,0 +1 @@
++Humble Bundle
+--- 233557820
++++ 233557820 (sv)
+@@ -0,0 +1 @@
++Inaktivera Humble-affiliatelänk
+--- 233557821
++++ 233557821 (sv)
+@@ -0,0 +1 @@
++Köp av Humble Bundle-spel via Heroic hjälper till att stödja projektet.
+--- 233557822
++++ 233557822 (sv)
+@@ -0,0 +1 @@
++Humble Bundle-logg
+--- 233559592
++++ 233559592 (sv)
+@@ -0,0 +1 @@
++Steam-integration (experimentell)
+--- 233559593
++++ 233559593 (sv)
+@@ -0,0 +1 @@
++Aktivera Steam-integrationen på macOS och Flatpak. Den är fortfarande instabil och kanske inte fungerar som den ska.
+--- 233559594
++++ 233559594 (sv)
+@@ -0,0 +1 @@
++Om Steam-fönstret förblir svart kan du stoppa Steam för Windows och försöka igen.
+--- 233559595
++++ 233559595 (sv)
+@@ -0,0 +1 @@
++Prefix: {{path}}
+--- 233559596
++++ 233559596 (sv)
+@@ -0,0 +1 @@
++Välj en Wine-version för Steam för Windows.
+--- 233559597
++++ 233559597 (sv)
+@@ -0,0 +1 @@
++Wine-versionen har sparats.
+--- 233559598
++++ 233559598 (sv)
+@@ -0,0 +1 @@
++Stoppa Steam för Windows
+--- 233559599
++++ 233559599 (sv)
+@@ -0,0 +1 @@
++Steam för Windows har stoppats.
+--- 233559600
++++ 233559600 (sv)
+@@ -0,0 +1 @@
++Wine-version för Steam för Windows
+--- 233559601
++++ 233559601 (sv)
+@@ -0,0 +1 @@
++Automatiskt (rekommenderas)
+--- 233559602
++++ 233559602 (sv)
+@@ -0,0 +1 @@
++Wine-bygget som används för att installera och köra Steam-klienten för Windows.
+--- 233559603
++++ 233559603 (sv)
+@@ -0,0 +1 @@
++Om du ändrar detta efter installationen av Steam för Windows kan du behöva installera om det.
+--- 233559873
++++ 233559873 (sv)
+@@ -0,0 +1 @@
++Från paket
+--- 233559874
++++ 233559874 (sv)
+@@ -0,0 +1 @@
++Itch.io Software & Assets
+--- 235983815
++++ 235983815 (sv)
+@@ -0,0 +1 @@
++Radbryt långa rader
