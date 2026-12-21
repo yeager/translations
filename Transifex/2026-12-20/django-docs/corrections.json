@@ -74592,5 +74592,96 @@
       "other": ":class:`django.template.loaders.cached.Loader` kräver att alla dess omslutna laddare ställer in detta attribut, vanligtvis genom att instansiera ``Origin`` med ``loader=self``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2f4ce53f9b7deae89a8643faaa829d08",
+    "source": {
+      "other": "Controls the current auto-escaping behavior. This tag takes either ``on`` or ``off`` as an argument and that determines whether auto-escaping is in effect inside the block. The block is closed with an ``endautoescape`` ending tag."
+    },
+    "target": {
+      "other": "Styr den automatiska escapningen. Taggen tar antingen ``on`` eller ``off`` som argument och avgör om automatisk escapning ska användas inuti blocket. Blocket avslutas med taggen ``endautoescape``."
+    },
+    "previous_target": {
+      "other": "Styr det aktuella auto-escaping-beteendet. Denna tagg tar antingen ``on`` eller ``off`` som argument och avgör om auto-escaping är i kraft inuti blocket. Blocket stängs med en ``endautoescape`` sluttagg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d81850f84c5b41b9fb1d6b45b1f90881",
+    "source": {
+      "other": "When auto-escaping is in effect, all content derived from variables has HTML escaping applied before placing the result into the output (but after any filters are applied). This is equivalent to manually applying the :tfilter:`escape` filter to each variable."
+    },
+    "target": {
+      "other": "När automatisk escapning är aktiverad HTML-escapas allt innehåll från variabler innan det läggs till i utdata, efter att eventuella filter har tillämpats. Det motsvarar att manuellt tillämpa filtret :tfilter:`escape` på varje variabel."
+    },
+    "previous_target": {
+      "other": "När automatisk eskapning används, tillämpas HTML-eskapning på allt innehåll som härrör från variabler innan resultatet placeras i utdata (men efter att eventuella filter har tillämpats). Detta motsvarar att manuellt tillämpa filtret :tfilter:`escape` på varje variabel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8a5d9a1ec26c62f6ec3578775225b631",
+    "source": {
+      "other": "The only exceptions are variables already marked as \"safe\" from escaping. Variables could be marked as \"safe\" by the code which populated the variable, by applying the :tfilter:`safe` or :tfilter:`escape` filters, or because it's the result of a previous filter that marked the string as \"safe\"."
+    },
+    "target": {
+      "other": "Undantagen är variabler som redan markerats som säkra från escapning. Koden som tilldelade variabeln dess värde kan ha markerat den som säker. Det kan också ha skett genom filtren :tfilter:`safe` eller :tfilter:`escape`, eller genom ett tidigare filter som markerade strängen som säker."
+    },
+    "previous_target": {
+      "other": "De enda undantagen är variabler som redan markerats som \"säkra\" från escaping. Variabler kan vara markerade som \"säkra\" av koden som fyllde i variabeln, genom att tillämpa filtren :tfilter:`safe` eller :tfilter:`escape`, eller för att det är resultatet av ett tidigare filter som markerade strängen som \"säker\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f0b47a5be67ee6253bc0de03ae0d1772",
+    "source": {
+      "other": "Within the scope of disabled auto-escaping, chaining filters, including :tfilter:`escape`, may cause unexpected (but documented) results such as the following:"
+    },
+    "target": {
+      "other": "När automatisk escapning är avstängd kan en kedja av filter, däribland :tfilter:`escape`, ge oväntade men dokumenterade resultat som följande:"
+    },
+    "previous_target": {
+      "other": "Inom ramen för inaktiverad automatisk eskapning kan kedjning av filter, inklusive :tfilter:`escape`, orsaka oväntade (men dokumenterade) resultat som följande:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ded13d8819a2b0116b166373b4badfb1",
+    "source": {
+      "other": "The above code will output the joined elements of ``my_list`` unescaped. This is because the filter chaining sequence executes first :tfilter:`join` on ``my_list`` (without applying escaping to each item since ``autoescape`` is ``off``), marking the result as safe. Subsequently, this safe result will be fed to :tfilter:`escape` filter, which does not apply a second round of escaping."
+    },
+    "target": {
+      "other": "Koden ovan skriver ut de sammanfogade elementen i ``my_list`` utan escapning. Filterkedjan kör först :tfilter:`join` på ``my_list`` utan att escapa varje element, eftersom ``autoescape`` är ``off``. Resultatet markeras som säkert och skickas sedan till filtret :tfilter:`escape`, som därför inte escaper en gång till."
+    },
+    "previous_target": {
+      "other": "Ovanstående kod kommer att mata ut de sammanfogade elementen i ``my_list`` utan escaping. Detta beror på att filterkedjans sekvens först kör :tfilter:`join` på ``my_list`` (utan att tillämpa escaping på varje element eftersom ``autoescape`` är ``off``), vilket markerar resultatet som säkert. Därefter kommer detta säkra resultat att matas till :tfilter:`escape`-filter, som inte tillämpar en andra omgång av escaping."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:002c940ad68e63abe63452ce936b5890",
+    "source": {
+      "other": "``comment``"
+    },
+    "target": {
+      "other": "``comment``"
+    },
+    "previous_target": {
+      "other": "``kommentar``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b726fb70badbc892664cdacc49e201cf",
+    "source": {
+      "other": "Ignores everything between ``{% comment %}`` and ``{% endcomment %}``. An optional note may be inserted in the first tag. For example, this is useful when commenting out code for documenting why the code was disabled."
+    },
+    "target": {
+      "other": "Ignorerar allt mellan ``{% comment %}`` och ``{% endcomment %}``. Den första taggen kan innehålla en valfri kommentar. Det är till exempel användbart när du kommenterar bort kod för att dokumentera varför den inaktiverades."
+    },
+    "previous_target": {
+      "other": "Ignorerar allt mellan ``{% comment %}`` och ``{% endcomment %}``. En valfri kommentar kan infogas i den första taggen. Detta är t.ex. användbart när du kommenterar kod för att dokumentera varför koden inaktiverades."
+    },
+    "readback_verified": true
   }
 ]
