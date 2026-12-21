@@ -12,199 +12,185 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 07.3-Sliding-Parameters.md:53
-msgid "Sliding FX Opts"
-msgstr "Glidande tillval för effekter"
+#: 08.1-Lists.md:62
+msgid "Let's look at this in a little more detail. Take a look at this list:"
+msgstr "Vi tittar lite närmare på detta. Ta en titt på den här listan:"
 
-#: 07.3-Sliding-Parameters.md:55
-msgid "It is also possible to slide FX opts:"
-msgstr "Du kan också låta effekternas tillval glida:"
+#: 08.1-Lists.md:64
+#, no-wrap
+msgid "[52, 55, 59]"
+msgstr "[52, 55, 59]"
 
-#: 07.3-Sliding-Parameters.md:57
+#: 08.1-Lists.md:68
+msgid ""
+"There's nothing especially scary about this. Now, what's the second element "
+"in that list? Yes, of course, it's `55`. That was easy. Let's see if we can "
+"get the computer to answer it for us too:"
+msgstr ""
+"Det här är inget särskilt skrämmande. Vad är då det andra elementet i "
+"listan? Jo, förstås `55`. Det var lätt. Vi ser om vi kan få datorn att svara"
+" också:"
+
+#: 08.1-Lists.md:72 08.4-Rings.md:12
+#, no-wrap
+msgid "puts [52, 55, 59][1]"
+msgstr "puts [52, 55, 59][1]"
+
+#: 08.1-Lists.md:76
+msgid ""
+"OK, that looks a bit weird if you've never seen anything like it before. "
+"Trust me though, it's not too hard. There are three parts to the line above:"
+" the word `puts` , our list `52, 55, 59` and our index `[1]`. Firstly we're "
+"saying `puts` because we want Sonic Pi to print the answer out for us in the"
+" log. Next, we're giving it our list, and finally our index is asking for "
+"the second element. We need to surround our index with square brackets and "
+"because counting starts at `0`, the index for the second element is `1`. "
+"Look:"
+msgstr ""
+"Det ser kanske lite konstigt ut om du aldrig har sett något liknande. Men "
+"det är inte så svårt. Raden ovan har tre delar, ordet `puts`, vår lista `52,"
+" 55, 59` och vårt index `[1]`. Först skriver vi `puts` eftersom vi vill att "
+"Sonic Pi ska skriva svaret i loggen. Sedan ger vi den vår lista och till "
+"sist ber vi med indexet om det andra elementet. Vi måste sätta indexet inom "
+"hakparenteser. Eftersom vi börjar räkna från `0` är indexet för det andra "
+"elementet `1`. Titta:"
+
+#: 08.1-Lists.md:85
 #, no-wrap
 msgid ""
-"with_fx :wobble, phase: 1, phase_slide: 5 do |e|\n"
-"  use_synth :dsaw\n"
-"  play 50, release: 5\n"
-"  control e, phase: 0.025\n"
-"end"
+"# indexes:  0   1   2\n"
+"           [52, 55, 59]"
 msgstr ""
-"with_fx :wobble, phase: 1, phase_slide: 5 do |e|\n"
-"  use_synth :dsaw\n"
-"  play 50, release: 5\n"
-"  control e, phase: 0.025\n"
-"end"
+"# index:    0   1   2\n"
+"           [52, 55, 59]"
 
-#: 07.3-Sliding-Parameters.md:65
+#: 08.1-Lists.md:90
 msgid ""
-"Now have fun sliding things around for smooth transitions and flowing "
-"control..."
+"Try running the code `puts [52, 55, 59][1]` and you'll see `55` pop up in "
+"the log. Change the index `1` to other indexes, try longer lists and think "
+"about how you might use a list in your next code jam. For example, what "
+"musical structures might be represented as a series of numbers..."
 msgstr ""
-"Lek nu med glidande värden för att få mjuka övergångar och följsam styrning "
-"…"
+"Prova att köra koden `puts [52, 55, 59][1]` så ser du `55` dyka upp i "
+"loggen. Byt ut indexet `1` mot andra index, prova längre listor och fundera "
+"på hur du kan använda en lista nästa gång du spelar med kod. Vilka "
+"musikaliska strukturer skulle till exempel kunna representeras av en följd "
+"av tal?"
 
-#: 08-Data-Structures.md:1
-msgid "8 Data Structures"
-msgstr "8 Datastrukturer"
+#: 08.2-Chords.md:1
+msgid "8.2 Chords"
+msgstr "8.2 Ackord"
 
-#: 08-Data-Structures.md:3
-msgid "Data Structures"
-msgstr "Datastrukturer"
-
-#: 08-Data-Structures.md:5
-msgid "A very useful tool in a programmer's toolkit is a data structure."
-msgstr ""
-"En datastruktur är ett mycket användbart verktyg för en programmerare."
-
-#: 08-Data-Structures.md:7
+#: 08.2-Chords.md:5
 msgid ""
-"Sometimes you may wish to represent and use more than one thing. For "
-"example, you may find it useful to have a series of notes to play one after "
-"another. Programming languages have data structures to allow you do exactly "
-"this."
+"Sonic Pi has built-in support for chord names which will return lists. Try "
+"it for yourself:"
 msgstr ""
-"Ibland vill du kanske representera och använda flera saker. Du kan till "
-"exempel ha nytta av en följd av toner att spela efter varandra. "
-"Programmeringsspråk har datastrukturer som låter dig göra just det."
+"Sonic Pi har inbyggt stöd för ackordnamn som ger listor med toner. Prova "
+"själv:"
 
-#: 08-Data-Structures.md:12
-msgid ""
-"There are many exciting and exotic data structures available to programmers "
-"- and people are always inventing new ones. However, for now we only really "
-"need to consider a very simple data structure - the list."
-msgstr ""
-"Det finns många spännande och ovanliga datastrukturer för programmerare, och"
-" nya uppfinns hela tiden. Men just nu behöver vi bara titta på en mycket "
-"enkel datastruktur, listan."
-
-#: 08-Data-Structures.md:16
-msgid ""
-"Let's look at it in more detail. We'll cover its basic form and then also "
-"how lists can be used to represent scales and chords."
-msgstr ""
-"Vi tittar närmare på den. Vi går igenom dess grundform och hur listor kan "
-"representera skalor och ackord."
-
-#: 08.1-Lists.md:1
-msgid "8.1 Lists"
-msgstr "8.1 Listor"
-
-#: 08.1-Lists.md:3
-msgid "Lists"
-msgstr "Listor"
-
-#: 08.1-Lists.md:5
-msgid ""
-"In this section we'll take a look at a data structure which is very useful -"
-" the list. We met it very briefly before in the section on randomisation "
-"when we randomly chose from a list of notes to play:"
-msgstr ""
-"I det här avsnittet tittar vi på en mycket användbar datastruktur, listan. "
-"Vi stötte kort på den i avsnittet om slumpning när vi slumpmässigt valde "
-"bland en lista med toner att spela:"
-
-#: 08.1-Lists.md:9
+#: 08.2-Chords.md:8
 #, no-wrap
-msgid "play choose([50, 55, 62])"
-msgstr "play choose([50, 55, 62])"
+msgid "play chord(:E3, :minor)"
+msgstr "play chord(:E3, :minor)"
 
-#: 08.1-Lists.md:13
+#: 08.2-Chords.md:12
 msgid ""
-"In this section we'll explore using lists to also represent chords and "
-"scales. First let's recap how we might play a chord. Remember that if we "
-"don't use `sleep`, sounds all happen at the same time:"
+"Now, we're really getting somewhere. That looks a lot more pretty than the "
+"raw lists (and is easier to read for other people). So what other chords "
+"does Sonic Pi support? Well, a *lot*. Try some of these:"
 msgstr ""
-"Här ska vi se hur listor också kan representera ackord och skalor. Först en "
-"påminnelse om hur vi kan spela ett ackord. Kom ihåg att alla ljud spelas "
-"samtidigt om vi inte använder `sleep`:"
+"Nu börjar det hända saker. Det där ser mycket trevligare ut än de rena "
+"listorna och är lättare för andra att läsa. Vilka andra ackord stöder Sonic "
+"Pi? Väldigt många. Prova några av dessa:"
 
-#: 08.1-Lists.md:17
+#: 08.2-Chords.md:16
+msgid "`chord(:E3, :m7)`"
+msgstr "`chord(:E3, :m7)`"
+
+#: 08.2-Chords.md:17
+msgid "`chord(:E3, :minor)`"
+msgstr "`chord(:E3, :minor)`"
+
+#: 08.2-Chords.md:18
+msgid "`chord(:E3, :dim7)`"
+msgstr "`chord(:E3, :dim7)`"
+
+#: 08.2-Chords.md:19
+msgid "`chord(:E3, :dom7)`"
+msgstr "`chord(:E3, :dom7)`"
+
+#: 08.2-Chords.md:21
+msgid "Arpeggios"
+msgstr "Arpeggion"
+
+#: 08.2-Chords.md:23
+msgid ""
+"We can easily turn chords into arpeggios with the function `play_pattern`:"
+msgstr "Med funktionen `play_pattern` kan vi enkelt göra arpeggion av ackord:"
+
+#: 08.2-Chords.md:26
+#, no-wrap
+msgid "play_pattern chord(:E3, :m7)"
+msgstr "play_pattern chord(:E3, :m7)"
+
+#: 08.2-Chords.md:35
+#, no-wrap
+msgid "play_pattern_timed chord(:E3, :m7), 0.25"
+msgstr "play_pattern_timed chord(:E3, :m7), 0.25"
+
+#: 08.2-Chords.md:39
+msgid ""
+"We can even pass a list of times which it will treat as a circle of times:"
+msgstr ""
+"Vi kan till och med skicka en lista med tidsvärden, som då används om och om"
+" igen:"
+
+#: 08.2-Chords.md:42
+#, no-wrap
+msgid "play_pattern_timed chord(:E3, :m13), [0.25, 0.5]"
+msgstr "play_pattern_timed chord(:E3, :m13), [0.25, 0.5]"
+
+#: 08.2-Chords.md:46
+msgid "This is the equivalent to:"
+msgstr "Det här motsvarar"
+
+#: 08.2-Chords.md:65
+msgid "Which would you prefer to write?"
+msgstr "Vilket skulle du helst skriva?"
+
+#: 08.3-Scales.md:1
+msgid "8.3 Scales"
+msgstr "8.3 Skalor"
+
+#: 08.3-Scales.md:3
+msgid "Scales"
+msgstr "Skalor"
+
+#: 08.3-Scales.md:5
+msgid ""
+"Sonic Pi has support for a wide range of scales. How about playing a C3 "
+"major scale?"
+msgstr ""
+"Sonic Pi stöder en lång rad skalor. Vad sägs om att spela en C-durskala från"
+" C3?"
+
+#: 08.3-Scales.md:8
+#, no-wrap
+msgid "play_pattern_timed scale(:c3, :major), 0.125, release: 0.1"
+msgstr "play_pattern_timed scale(:c3, :major), 0.125, release: 0.1"
+
+#: 08.3-Scales.md:12
+msgid "We can even ask for more octaves:"
+msgstr "Vi kan till och med be om fler oktaver:"
+
+#: 08.3-Scales.md:14
 #, no-wrap
 msgid ""
-"play 52\n"
-"play 55\n"
-"play 59"
+"play_pattern_timed scale(:c3, :major, num_octaves: 3), 0.125, release: 0.1"
 msgstr ""
-"play 52\n"
-"play 55\n"
-"play 59"
+"play_pattern_timed scale(:c3, :major, num_octaves: 3), 0.125, release: 0.1"
 
-#: 08.1-Lists.md:23
-msgid "Let's look at other ways to represent this code."
-msgstr "Vi tittar på andra sätt att skriva den här koden."
-
-#: 08.1-Lists.md:25
-msgid "Playing a List"
-msgstr "Spela en lista"
-
-#: 08.1-Lists.md:27
-msgid ""
-"One option is to place all the notes in a list: `[52, 55, 59]`. Our friendly"
-" `play` function is smart enough to know how to play a list of notes. Try "
-"it:"
-msgstr ""
-"Ett alternativ är att lägga alla tonerna i en lista, `[52, 55, 59]`. "
-"Funktionen `play` är tillräckligt smart för att spela en lista med toner. "
-"Prova:"
-
-#: 08.1-Lists.md:31
-#, no-wrap
-msgid "play [52, 55, 59]"
-msgstr "play [52, 55, 59]"
-
-#: 08.1-Lists.md:35
-msgid ""
-"Ooh, that's already nicer to read. Playing a list of notes doesn't stop you "
-"from using any of the parameters as normal:"
-msgstr ""
-"Det är ju redan trevligare att läsa. Du kan använda alla parametrar som "
-"vanligt även när du spelar en lista med toner:"
-
-#: 08.1-Lists.md:38
-#, no-wrap
-msgid "play [52, 55, 59], amp: 0.3"
-msgstr "play [52, 55, 59], amp: 0.3"
-
-#: 08.1-Lists.md:42
-msgid ""
-"Of course, you can also use the traditional note names instead of the MIDI "
-"numbers:"
-msgstr ""
-"Du kan förstås också använda de vanliga tonnamnen i stället för MIDI-numren:"
-
-#: 08.1-Lists.md:45
-#, no-wrap
-msgid "play [:E3, :G3, :B3]"
-msgstr "play [:E3, :G3, :B3]"
-
-#: 08.1-Lists.md:49
-msgid ""
-"Now those of you lucky enough to have studied some music theory might "
-"recognise that chord as *E Minor* played in the 3rd octave."
-msgstr ""
-"Den som har läst lite musikteori kanske känner igen ackordet som *e-moll* i "
-"tredje oktaven."
-
-#: 08.1-Lists.md:52
-msgid "Accessing a List"
-msgstr "Komma åt en lista"
-
-#: 08.1-Lists.md:54
-msgid ""
-"Another very useful feature of a list is the ability to get information out "
-"of it. This may sound a bit strange, but it's no more complicated than "
-"someone asking you to turn a book to page 23. With a list, you'd say, what's"
-" the element at index 23? The only strange thing is that in programming "
-"indexes usually start at 0 not 1."
-msgstr ""
-"En annan mycket användbar egenskap hos listor är att du kan hämta "
-"information ur dem. Det kanske låter märkligt, men det är inte mer "
-"komplicerat än att någon ber dig slå upp sidan 23 i en bok. För en lista "
-"frågar du vad som finns på index 23. Det enda märkliga är att index i "
-"programmering vanligen börjar på 0 i stället för 1."
-
-#: 08.1-Lists.md:60
-msgid ""
-"With list indexes we don't count 1, 2, 3... Instead we count 0, 1, 2..."
-msgstr ""
-"När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …"
+#: 08.3-Scales.md:18
+msgid "How about all the notes in a pentatonic scale?"
+msgstr "Hur blir det med alla toner i en pentatonisk skala?"

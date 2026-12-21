@@ -2864,3 +2864,124 @@
 +++ 7054940 (sv)
 @@ -0,0 +1 @@
 +När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …
+--- 7054941
++++ 7054941 (sv)
+@@ -0,0 +1 @@
++Vi tittar lite närmare på detta. Ta en titt på den här listan:
+--- 7054942
++++ 7054942 (sv)
+@@ -0,0 +1 @@
++[52, 55, 59]
+--- 7054943
++++ 7054943 (sv)
+@@ -0,0 +1 @@
++Det här är inget särskilt skrämmande. Vad är då det andra elementet i listan? Jo, förstås `55`. Det var lätt. Vi ser om vi kan få datorn att svara också:
+--- 7054944
++++ 7054944 (sv)
+@@ -0,0 +1 @@
++puts [52, 55, 59][1]
+--- 7054945
++++ 7054945 (sv)
+@@ -0,0 +1 @@
++Det ser kanske lite konstigt ut om du aldrig har sett något liknande. Men det är inte så svårt. Raden ovan har tre delar, ordet `puts`, vår lista `52, 55, 59` och vårt index `[1]`. Först skriver vi `puts` eftersom vi vill att Sonic Pi ska skriva svaret i loggen. Sedan ger vi den vår lista och till sist ber vi med indexet om det andra elementet. Vi måste sätta indexet inom hakparenteser. Eftersom vi börjar räkna från `0` är indexet för det andra elementet `1`. Titta:
+--- 7054946
++++ 7054946 (sv)
+@@ -0,0 +1,2 @@
++# index:    0   1   2
++           [52, 55, 59]
+--- 7054947
++++ 7054947 (sv)
+@@ -0,0 +1 @@
++Prova att köra koden `puts [52, 55, 59][1]` så ser du `55` dyka upp i loggen. Byt ut indexet `1` mot andra index, prova längre listor och fundera på hur du kan använda en lista nästa gång du spelar med kod. Vilka musikaliska strukturer skulle till exempel kunna representeras av en följd av tal?
+--- 7054948
++++ 7054948 (sv)
+@@ -0,0 +1 @@
++8.2 Ackord
+--- 7054949
++++ 7054949 (sv)
+@@ -0,0 +1 @@
++Sonic Pi har inbyggt stöd för ackordnamn som ger listor med toner. Prova själv:
+--- 7054950
++++ 7054950 (sv)
+@@ -0,0 +1 @@
++play chord(:E3, :minor)
+--- 7054951
++++ 7054951 (sv)
+@@ -0,0 +1 @@
++Nu börjar det hända saker. Det där ser mycket trevligare ut än de rena listorna och är lättare för andra att läsa. Vilka andra ackord stöder Sonic Pi? Väldigt många. Prova några av dessa:
+--- 7054952
++++ 7054952 (sv)
+@@ -0,0 +1 @@
++`chord(:E3, :m7)`
+--- 7054953
++++ 7054953 (sv)
+@@ -0,0 +1 @@
++`chord(:E3, :minor)`
+--- 7054954
++++ 7054954 (sv)
+@@ -0,0 +1 @@
++`chord(:E3, :dim7)`
+--- 7054955
++++ 7054955 (sv)
+@@ -0,0 +1 @@
++`chord(:E3, :dom7)`
+--- 7054956
++++ 7054956 (sv)
+@@ -0,0 +1 @@
++Arpeggion
+--- 7054957
++++ 7054957 (sv)
+@@ -0,0 +1 @@
++Med funktionen `play_pattern` kan vi enkelt göra arpeggion av ackord:
+--- 7054958
++++ 7054958 (sv)
+@@ -0,0 +1 @@
++play_pattern chord(:E3, :m7)
+--- 7054960
++++ 7054960 (sv)
+@@ -0,0 +1 @@
++play_pattern_timed chord(:E3, :m7), 0.25
+--- 7054961
++++ 7054961 (sv)
+@@ -0,0 +1 @@
++Vi kan till och med skicka en lista med tidsvärden, som då används om och om igen:
+--- 7054962
++++ 7054962 (sv)
+@@ -0,0 +1 @@
++play_pattern_timed chord(:E3, :m13), [0.25, 0.5]
+--- 7054963
++++ 7054963 (sv)
+@@ -0,0 +1 @@
++Det här motsvarar
+--- 7054965
++++ 7054965 (sv)
+@@ -0,0 +1 @@
++Vilket skulle du helst skriva?
+--- 7054966
++++ 7054966 (sv)
+@@ -0,0 +1 @@
++8.3 Skalor
+--- 7054967
++++ 7054967 (sv)
+@@ -0,0 +1 @@
++Skalor
+--- 7054968
++++ 7054968 (sv)
+@@ -0,0 +1 @@
++Sonic Pi stöder en lång rad skalor. Vad sägs om att spela en C-durskala från C3?
+--- 7054969
++++ 7054969 (sv)
+@@ -0,0 +1 @@
++play_pattern_timed scale(:c3, :major), 0.125, release: 0.1
+--- 7054970
++++ 7054970 (sv)
+@@ -0,0 +1 @@
++Vi kan till och med be om fler oktaver:
+--- 7054971
++++ 7054971 (sv)
+@@ -0,0 +1 @@
++play_pattern_timed scale(:c3, :major, num_octaves: 3), 0.125, release: 0.1
+--- 7054972
++++ 7054972 (sv)
+@@ -0,0 +1 @@
++Hur blir det med alla toner i en pentatonisk skala?

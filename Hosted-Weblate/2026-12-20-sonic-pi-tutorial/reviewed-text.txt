@@ -1049,3 +1049,34 @@ Den som har läst lite musikteori kanske känner igen ackordet som *e-moll* i tr
 Komma åt en lista
 En annan mycket användbar egenskap hos listor är att du kan hämta information ur dem. Det kanske låter märkligt, men det är inte mer komplicerat än att någon ber dig slå upp sidan 23 i en bok. För en lista frågar du vad som finns på index 23. Det enda märkliga är att index i programmering vanligen börjar på 0 i stället för 1.
 När vi indexerar listor räknar vi alltså inte 1, 2, 3 … utan 0, 1, 2 …
+Vi tittar lite närmare på detta. Ta en titt på den här listan:
+[52, 55, 59]
+Det här är inget särskilt skrämmande. Vad är då det andra elementet i listan? Jo, förstås `55`. Det var lätt. Vi ser om vi kan få datorn att svara också:
+puts [52, 55, 59][1]
+Det ser kanske lite konstigt ut om du aldrig har sett något liknande. Men det är inte så svårt. Raden ovan har tre delar, ordet `puts`, vår lista `52, 55, 59` och vårt index `[1]`. Först skriver vi `puts` eftersom vi vill att Sonic Pi ska skriva svaret i loggen. Sedan ger vi den vår lista och till sist ber vi med indexet om det andra elementet. Vi måste sätta indexet inom hakparenteser. Eftersom vi börjar räkna från `0` är indexet för det andra elementet `1`. Titta:
+# index:    0   1   2
+           [52, 55, 59]
+Prova att köra koden `puts [52, 55, 59][1]` så ser du `55` dyka upp i loggen. Byt ut indexet `1` mot andra index, prova längre listor och fundera på hur du kan använda en lista nästa gång du spelar med kod. Vilka musikaliska strukturer skulle till exempel kunna representeras av en följd av tal?
+8.2 Ackord
+Sonic Pi har inbyggt stöd för ackordnamn som ger listor med toner. Prova själv:
+play chord(:E3, :minor)
+Nu börjar det hända saker. Det där ser mycket trevligare ut än de rena listorna och är lättare för andra att läsa. Vilka andra ackord stöder Sonic Pi? Väldigt många. Prova några av dessa:
+`chord(:E3, :m7)`
+`chord(:E3, :minor)`
+`chord(:E3, :dim7)`
+`chord(:E3, :dom7)`
+Arpeggion
+Med funktionen `play_pattern` kan vi enkelt göra arpeggion av ackord:
+play_pattern chord(:E3, :m7)
+play_pattern_timed chord(:E3, :m7), 0.25
+Vi kan till och med skicka en lista med tidsvärden, som då används om och om igen:
+play_pattern_timed chord(:E3, :m13), [0.25, 0.5]
+Det här motsvarar
+Vilket skulle du helst skriva?
+8.3 Skalor
+Skalor
+Sonic Pi stöder en lång rad skalor. Vad sägs om att spela en C-durskala från C3?
+play_pattern_timed scale(:c3, :major), 0.125, release: 0.1
+Vi kan till och med be om fler oktaver:
+play_pattern_timed scale(:c3, :major, num_octaves: 3), 0.125, release: 0.1
+Hur blir det med alla toner i en pentatonisk skala?
