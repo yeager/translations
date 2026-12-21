@@ -36034,5 +36034,83 @@
       "other": "Returnerar en :class:`~django.forms.ModelForm`-klass för användning i admin-vyerna för tillägg och ändring, se :meth:`add_view` och :meth:`change_view`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8d79e1dbce65eaaba82c738be504b815",
+    "source": {
+      "other": "The ``formfield_for_foreignkey`` method on a ``ModelAdmin`` allows you to override the default formfield for a foreign keys field. For example, to return a subset of objects for this foreign key field based on the user::"
+    },
+    "target": {
+      "other": "Med metoden ``formfield_for_foreignkey`` på en ``ModelAdmin`` kan du åsidosätta standardformulärfältet för ett fält med en främmande nyckel. Du kan till exempel returnera en delmängd av objekten utifrån användaren::"
+    },
+    "previous_target": {
+      "other": "Med metoden ``formfield_for_foreignkey`` på en ``ModelAdmin`` kan du åsidosätta standardformfältet för ett främmande nyckelfält. Till exempel:, för att returnera en delmängd av objekt för detta främmande nyckelfält baserat på användaren::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f4f1f0a0395eeace1d13b8d16c8f126b",
+    "source": {
+      "other": "This uses the ``HttpRequest`` instance to filter the ``Car`` foreign key field to only display the cars owned by the ``User`` instance."
+    },
+    "target": {
+      "other": "Här används ``HttpRequest``-instansen för att filtrera fältet med främmande nyckel ``Car`` så att bara bilar som ägs av ``User``-instansen visas."
+    },
+    "previous_target": {
+      "other": "Detta använder ``HttpRequest``-instansen för att filtrera främmande nyckelfältet ``Car`` för att endast visa de bilar som ägs av ``User``-instansen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0a96e6785695eebf5848ff1f041bfc9",
+    "source": {
+      "other": "For more complex filters, you can use ``ModelForm.__init__()`` method to filter based on an ``instance`` of your model (see :ref:`fields-which-handle-relationships`). For example::"
+    },
+    "target": {
+      "other": "För mer komplexa filter kan du använda metoden ``ModelForm.__init__()`` för att filtrera utifrån en ``instance`` av modellen (se :ref:`fields-which-handle-relationships`). Till exempel::"
+    },
+    "previous_target": {
+      "other": "För mer komplexa filter kan du använda metoden ``ModelForm.__init__()`` för att filtrera baserat på en ``instans`` av din modell (se :ref:`fields-which-handle-relationships`). Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cb8101833608fdfffb8d19f97c1e8987",
+    "source": {
+      "other": "Like the ``formfield_for_foreignkey`` method, the ``formfield_for_manytomany`` method can be overridden to change the default formfield for a many to many field. For example, if an owner can own multiple cars and cars can belong to multiple owners -- a many to many relationship -- you could filter the ``Car`` foreign key field to only display the cars owned by the ``User``::"
+    },
+    "target": {
+      "other": "Precis som ``formfield_for_foreignkey`` kan metoden ``formfield_for_manytomany`` åsidosättas för att ändra standardformulärfältet för ett många-till-många-fält. Om en ägare kan äga flera bilar och bilar kan ha flera ägare kan du till exempel filtrera fältet ``Car`` så att bara de bilar som ägs av ``User`` visas::"
+    },
+    "previous_target": {
+      "other": "I likhet med metoden ``formfield_for_foreignkey`` kan metoden ``formfield_for_manytomany`` åsidosättas för att ändra standardformulärsfältet för ett många till många-fält. Om t.ex. en ägare kan äga flera bilar och bilar kan tillhöra flera ägare - en många till många-relation - kan du filtrera främmande nyckelfältet ``Car`` så att det bara visar de bilar som ägs av ``User``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3959706dbecbf3d436bf76535901ca94",
+    "source": {
+      "other": "Returns a :class:`~django.forms.ModelForm` class for use in the ``Formset`` on the changelist page. To use a custom form, for example::"
+    },
+    "target": {
+      "other": "Returnerar en :class:`~django.forms.ModelForm`-klass för användning i ``Formset`` på ändringslistsidan. Så här använder du till exempel ett anpassat formulär::"
+    },
+    "previous_target": {
+      "other": "Returnerar en :class:`~django.forms.ModelForm`-klass för användning i ``Formset`` på changelist-sidan. För att använda ett anpassat formulär, till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:82d7b3280158af88b8cbd00b654ad860",
+    "source": {
+      "other": "The ``lookup_allowed()`` method is given a lookup path from the query string (e.g. ``'user__email'``), the corresponding value (e.g. ``'user@example.com'``), and the request, and returns a boolean indicating whether filtering the changelist's ``QuerySet`` using the parameters is permitted. If ``lookup_allowed()`` returns ``False``, ``DisallowedModelAdminLookup`` (subclass of :exc:`~django.core.exceptions.SuspiciousOperation`) is raised."
+    },
+    "target": {
+      "other": "Metoden ``lookup_allowed()`` får en uppslagssökväg från frågesträngen (till exempel ``'user__email'``), motsvarande värde (till exempel ``'user@example.com'``) och begäran. Den returnerar ett booleskt värde som anger om ändringslistans ``QuerySet`` får filtreras med parametrarna. Om ``lookup_allowed()`` returnerar ``False`` utlöses ``DisallowedModelAdminLookup`` (en underklass till :exc:`~django.core.exceptions.SuspiciousOperation`)."
+    },
+    "previous_target": {
+      "other": "Metoden ``lookup_allowed()`` får en sökväg från frågesträngen (t.ex. ``'user__email'``), motsvarande värde (t.ex. ``'user@example.com'``) och begäran, och returnerar en boolean som anger om filtrering av changelistans ``QuerySet`` med parametrarna är tillåten. Om ``lookup_allowed()`` returnerar ``False``, aktiveras ``DisallowedModelAdminLookup`` (underklass till :exc:`~django.core.exceptions.SuspiciousOperation`)."
+    },
+    "readback_verified": true
   }
 ]
