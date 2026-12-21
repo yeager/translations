@@ -58537,5 +58537,44 @@
       "other": "Om tabellen är mycket stor och dina frågor oftast riktar sig till en delmängd av rader kan det vara användbart att begränsa ett index till den delmängden. Ange ett villkor som en :class:`~django.db.models.Q`. Till exempel:, ``condition=Q(pages__gt=400)`` indexerar poster med mer än 400 sidor."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9f0e494c4278510593a10518a4cd3fa9",
+    "source": {
+      "other": "PostgreSQL requires functions referenced in the condition to be marked as IMMUTABLE. Django doesn't validate this but PostgreSQL will error. This means that functions such as :ref:`date-functions` and :class:`~django.db.models.functions.Concat` aren't accepted. If you store dates in :class:`~django.db.models.DateTimeField`, comparison to :class:`~datetime.datetime` objects may require the ``tzinfo`` argument to be provided because otherwise the comparison could result in a mutable function due to the casting Django does for :ref:`lookups <field-lookups>`."
+    },
+    "target": {
+      "other": "PostgreSQL kräver att funktioner som refereras till i villkoret markeras som IMMUTABLE. Django validerar inte detta, men PostgreSQL ger ett fel. Det innebär att funktioner som :ref:`date-functions` och :class:`~django.db.models.functions.Concat` inte accepteras. Om du lagrar datum i :class:`~django.db.models.DateTimeField` kan du behöva ange argumentet ``tzinfo`` vid jämförelse med :class:`~datetime.datetime`-objekt. Annars kan Djangos typkonvertering för :ref:`uppslagningar <field-lookups>` leda till en föränderlig funktion."
+    },
+    "previous_target": {
+      "other": "PostgreSQL kräver funktioner som refereras till i villkoret för att markeras som IMMUTABLE. Django validerar inte detta men PostgreSQL kommer att fel. Detta innebär att funktioner som :ref:`date-functions` och :class:`~django.db.models.functions.Concat` inte accepteras. Om du lagrar datum i :class:`~django.db.models.DateTimeField`, kan jämförelse med :class:`~datetime.datetime`-objekt kräva att ``tzinfo``-argumentet tillhandahålls eftersom jämförelsen annars kan resultera i en mutabel funktion på grund av den casting Django gör för :ref:`lookups <field-lookups>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7cc3ff55c09c69540afa6d946c405360",
+    "source": {
+      "other": "SQLite `imposes restrictions <https://www.sqlite.org/partialindex.html>`_ on how a partial index can be constructed."
+    },
+    "target": {
+      "other": "SQLite har `begränsningar <https://www.sqlite.org/partialindex.html>`_ för hur ett partiellt index kan konstrueras."
+    },
+    "previous_target": {
+      "other": "SQLite \"inför restriktioner <https://www.sqlite.org/partialindex.html>`_ för hur ett partiellt index kan konstrueras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e34e92452a2f6e2172af36335e1760fb",
+    "source": {
+      "other": "Oracle does not support partial indexes. Instead, partial indexes can be emulated by using functional indexes together with :class:`~django.db.models.expressions.Case` expressions."
+    },
+    "target": {
+      "other": "Oracle stöder inte partiella index. De kan i stället emuleras med funktionella index tillsammans med :class:`~django.db.models.expressions.Case`-uttryck."
+    },
+    "previous_target": {
+      "other": "Oracle har inte stöd för partiella index. Istället kan partiella index emuleras genom att använda funktionella index tillsammans med :class:`~django.db.models.expressions.Case`-uttryck."
+    },
+    "readback_verified": true
   }
 ]
