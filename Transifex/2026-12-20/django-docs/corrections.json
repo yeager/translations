@@ -60513,5 +60513,70 @@
       "other": "På grund av hur SQL-funktionerna ``JSON_EXTRACT`` och ``JSON_TYPE`` implementeras i SQLite, och avsaknaden av datatypen ``BOOLEAN``, kommer ``values()`` att returnera ``True``, ``False`` och ``None`` istället för ``\"true\"``, ``\"false\"`` och ``\"null\"`` strängar för :class:`~django.db.models.JSONField` nyckelomvandlingar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6743e6b20b81e6ac78995e45c79be83d",
+    "source": {
+      "other": "This is similar to ``values()`` except that instead of returning dictionaries, it returns tuples when iterated over. Each tuple contains the value from the respective field or expression passed into the ``values_list()`` call — so the first item is the first field, etc. For example:"
+    },
+    "target": {
+      "other": "Detta liknar ``values()``, men i stället för att returnera ordböcker returnerar det tupler när du itererar över resultatet. Varje tupel innehåller värdet från respektive fält eller uttryck som skickas till ``values_list()``. Det första elementet kommer alltså från det första fältet osv. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Detta liknar ``values()`` förutom att den istället för att returnera ordböcker returnerar tuplar när den itereras över. Varje tupel innehåller värdet från respektive fält eller uttryck som skickas till anropet ``values_list()`` - så det första objektet är det första fältet, etc. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:33b63414eb85ec05bbea779eabc79830",
+    "source": {
+      "other": "Using a named tuple may make use of the results more readable, at the expense of a small performance penalty for transforming the results into a named tuple."
+    },
+    "target": {
+      "other": "En namngiven tupel kan göra resultaten mer lättlästa, men omvandlingen till en namngiven tupel medför en liten prestandaförlust."
+    },
+    "previous_target": {
+      "other": "Att använda en namngiven tupel kan göra det lättare att läsa resultaten, på bekostnad av en liten prestandaförlust för att omvandla resultaten till en namngiven tupel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a38f40ac2898315b599e61bbedc0287e",
+    "source": {
+      "other": "``values()`` and ``values_list()`` are both intended as optimizations for a specific use case: retrieving a subset of data without the overhead of creating a model instance. This metaphor falls apart when dealing with many-to-many and other multivalued relations (such as the one-to-many relation of a reverse foreign key) because the \"one row, one object\" assumption doesn't hold."
+    },
+    "target": {
+      "other": "Både ``values()`` och ``values_list()`` är avsedda att optimera ett visst användningsfall, att hämta en delmängd av data utan kostnaden för att skapa en modellinstans. Den förenklade bilden håller inte för många-till-många-relationer och andra flervärda relationer (som en-till-många-relationen hos en omvänd främmande nyckel), eftersom antagandet att varje rad motsvarar ett objekt då inte håller."
+    },
+    "previous_target": {
+      "other": "``values()`` och ``values_list()`` är båda avsedda som optimeringar för ett specifikt användningsfall: att hämta en delmängd av data utan att skapa en modellinstans. Denna metafor faller sönder när man hanterar många-till-många och andra flervärdesrelationer (t.ex. en-till-många-relationen för en omvänd främmande nyckel) eftersom antagandet \"en rad, ett objekt\" inte håller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:440ef617126d977b920c7b7b866dde70",
+    "source": {
+      "other": "For example, notice the behavior when querying across a :class:`~django.db.models.ManyToManyField`:"
+    },
+    "target": {
+      "other": "Lägg till exempel märke till beteendet när du gör en fråga över ett :class:`~django.db.models.ManyToManyField`:"
+    },
+    "previous_target": {
+      "other": "Lägg till exempel märke till beteendet vid en fråga över en :class:`~django.db.models.ManyToManyField`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d85d7470d502aaa57a5b1a87db96451d",
+    "source": {
+      "other": "Due to the way the ``JSON_EXTRACT`` and ``JSON_TYPE`` SQL functions are implemented on SQLite, and lack of the ``BOOLEAN`` data type, ``values_list()`` will return ``True``, ``False``, and ``None`` instead of ``\"true\"``, ``\"false\"``, and ``\"null\"`` strings for :class:`~django.db.models.JSONField` key transforms."
+    },
+    "target": {
+      "other": "På grund av hur SQL-funktionerna ``JSON_EXTRACT`` och ``JSON_TYPE`` är implementerade i SQLite, och eftersom datatypen ``BOOLEAN`` saknas, returnerar ``values_list()`` ``True``, ``False`` och ``None`` i stället för strängarna ``\"true\"``, ``\"false\"`` och ``\"null\"`` vid nyckeltransformationer av :class:`~django.db.models.JSONField`."
+    },
+    "previous_target": {
+      "other": "På grund av hur SQL-funktionerna ``JSON_EXTRACT`` och ``JSON_TYPE`` implementeras i SQLite, och avsaknaden av datatypen ``BOOLEAN``, kommer ``values_list()`` att returnera ``True``, ``False`` och ``None`` istället för ``\"true\"``, ``\"false\"`` och ``\"null\"`` strängar för :class:`~django.db.models.JSONField` key transforms."
+    },
+    "readback_verified": true
   }
 ]
