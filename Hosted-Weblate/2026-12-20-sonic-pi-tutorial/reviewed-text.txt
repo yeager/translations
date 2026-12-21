@@ -2598,3 +2598,61 @@ Nu ökar vi hastigheten lite:
 Ha! Nu gick vi från gammal techno till jungle. Lägg märke till hur tonhöjden på varje trumslag stiger samtidigt som hela rytmen går snabbare. Prova ännu högre värden och se hur ljus och kort du kan göra trumloopen. Med värdet `100` blir den till exempel ett klick!
 Backväxeln
 Nu tänker nog många av er samma sak … ”Vad händer om man använder ett negativt tal för hastigheten?” Bra fråga! Vi funderar en stund. Om tillvalet `rate:` anger uppspelningshastigheten, där `1` är normal hastighet, `2` dubbel hastighet och `0.5` halv hastighet, måste `-1` betyda baklänges! Vi provar med en virveltrumma. Spela först upp den i normal hastighet:
+sample :elec_filt_snare, rate: 1
+Spela nu upp den baklänges:
+sample :elec_filt_snare, rate: -1
+Du kan förstås spela den baklänges dubbelt så snabbt med värdet `-2` eller i halvfart med `-0.5`. Prova olika negativa värden och ha kul. Särskilt roligt är det med samplingen `:misc_burp`!
+När du ändrar hastigheten för samplingar påverkas tonhöjden. Högre hastighet ger högre tonhöjd och lägre hastighet ger lägre tonhöjd. Du kan ha hört effekten i vardagen när du cyklar eller kör förbi ett pipande övergångsställe. När du närmar dig ljudkällan är tonhöjden högre än när du avlägsnar dig. Det kallas dopplereffekten. Varför blir det så?
+Tänk dig ett enkelt pip som representeras av en sinusvåg. Om vi ritar upp ett pip med ett oscilloskop ser vi något som i figur A. Ett pip en oktav högre ser ut som i figur B och ett en oktav lägre som i figur C. Lägg märke till att vågorna för högre toner ligger tätare och de för lägre toner glesare.
+En sampling av ett pip är helt enkelt en mängd tal (x- och y-koordinater) som återskapar de ursprungliga kurvorna när de ritas i ett diagram. Se figur D där varje cirkel motsvarar en koordinat. För att omvandla koordinaterna till ljud igen går datorn igenom varje x-värde och skickar motsvarande y-värde till högtalarna. Datorn behöver dock inte gå igenom x-värdena lika snabbt som de spelades in. Avståndet mellan cirklarna, som motsvarar tid, kan alltså tänjas ut eller pressas ihop. Om datorn går igenom x-värdena snabbare än vid inspelningen hamnar cirklarna tätare och pipet får högre tonhöjd. Pipet blir också kortare eftersom alla cirklar passeras snabbare. Det visas i figur E.
+Till sist är det bra att veta att matematikern Fourier bevisade att alla ljud består av många samverkande sinusvågor. När vi komprimerar eller tänjer ut ett inspelat ljud gör vi alltså precis så här med många sinusvågor samtidigt.
+Böja tonhöjden
+Som vi sett ger högre hastighet högre tonhöjd och lägre hastighet lägre tonhöjd. Ett enkelt och användbart knep är att dubblerad hastighet höjer tonen en oktav och halverad hastighet sänker den en oktav. För melodiska samplingar låter det därför ganska fint att spela upp dem samtidigt i dubbel hastighet eller halvfart:
+sample :bass_trance_c, rate: 1
+sample :bass_trance_c, rate: 2
+sample :bass_trance_c, rate: 0.5
+Men tänk om vi bara vill ändra hastigheten så att tonhöjden stiger en halvton, ett steg på ett piano? I Sonic Pi är det enkelt med tillvalet `rpitch:`:
+sample :bass_trance_c
+sample :bass_trance_c, rpitch: 3
+sample :bass_trance_c, rpitch: 7
+Titta i loggen till höger så ser du att `rpitch:` med värdet `3` motsvarar hastigheten `1.1892` och `rpitch:` med värdet `7` motsvarar `1.4983`. Till sist kan vi också kombinera tillvalen `rate:` och `rpitch:`:
+sample :ambi_choir, rate: 0.25, rpitch: 3
+sleep 3
+sample :ambi_choir, rate: 0.25, rpitch: 5
+sleep 2
+sample :ambi_choir, rate: 0.25, rpitch: 6
+sleep 1
+sample :ambi_choir, rate: 0.25, rpitch: 1
+live_loop :beats do
+  sample :guit_em9, rate: [0.25, 0.5, -1].choose, amp: 2
+  sample :loop_garzul, rate: [0.5, 1].choose
+  sleep 8
+end
+ 
+live_loop :melody do
+  oct = [-1, 1, 2].choose * 12
+  with_fx :reverb, amp: 2 do
+    16.times do
+      n = (scale 0, :minor_pentatonic).choose
+      sample :bass_voxy_hit_c, rpitch: n + 4 + oct
+      sleep 0.125
+    end
+  end
+end
+A.18 Ljuddesign – additiv syntes
+Additiv syntes
+Enkla kombinationer
+Vi börjar med det enklaste ljudet, den anspråkslösa sinusvågen med sin rena ton:
+synth :sine, note: :d3
+Nu hör vi hur det låter tillsammans med en fyrkantsvåg:
+synth :sine, note: :d3
+synth :square, note: :d3
+Lägg märke till hur de två ljuden bildar ett nytt, rikare ljud tillsammans. Vi kan förstås fortsätta och lägga till så många ljud vi behöver. Men vi får vara försiktiga med antalet. När vi blandar färger för att skapa nya nyanser blir resultatet en rörig brun färg om vi tar för många. På samma sätt kan för många ljud tillsammans bli grötiga.
+Blanda ljuden
+Vi lägger till något som gör ljudet lite ljusare. Vi kan använda en triangelvåg en oktav högre för den ljusa klangen, men spela den med amp `0.4` så att den ger något extra utan att ta över:
+synth :sine, note: :d3
+synth :square, note: :d3
+synth :tri, note: :d4, amp: 0.4
+Prova nu att skapa egna ljud genom att kombinera 2 eller fler syntar i olika oktaver och med olika amplitud. Du kan också ändra tillvalen för varje synt och påverka varje ljud innan det blandas in. Då får du ännu fler kombinationer.
+Avstämning
+Hittills har vi kombinerat syntarna på samma tonhöjd eller bytt oktav. Hur skulle det låta om vi i stället valde en något högre eller lägre ton? Vi provar:

@@ -7140,3 +7140,151 @@
 +++ 7055947 (sv)
 @@ -0,0 +1 @@
 +Nu tänker nog många av er samma sak … ”Vad händer om man använder ett negativt tal för hastigheten?” Bra fråga! Vi funderar en stund. Om tillvalet `rate:` anger uppspelningshastigheten, där `1` är normal hastighet, `2` dubbel hastighet och `0.5` halv hastighet, måste `-1` betyda baklänges! Vi provar med en virveltrumma. Spela först upp den i normal hastighet:
+--- 7055948
++++ 7055948 (sv)
+@@ -0,0 +1 @@
++sample :elec_filt_snare, rate: 1
+--- 7055949
++++ 7055949 (sv)
+@@ -0,0 +1 @@
++Spela nu upp den baklänges:
+--- 7055950
++++ 7055950 (sv)
+@@ -0,0 +1 @@
++sample :elec_filt_snare, rate: -1
+--- 7055951
++++ 7055951 (sv)
+@@ -0,0 +1 @@
++Du kan förstås spela den baklänges dubbelt så snabbt med värdet `-2` eller i halvfart med `-0.5`. Prova olika negativa värden och ha kul. Särskilt roligt är det med samplingen `:misc_burp`!
+--- 7055953
++++ 7055953 (sv)
+@@ -0,0 +1 @@
++När du ändrar hastigheten för samplingar påverkas tonhöjden. Högre hastighet ger högre tonhöjd och lägre hastighet ger lägre tonhöjd. Du kan ha hört effekten i vardagen när du cyklar eller kör förbi ett pipande övergångsställe. När du närmar dig ljudkällan är tonhöjden högre än när du avlägsnar dig. Det kallas dopplereffekten. Varför blir det så?
+--- 7055954
++++ 7055954 (sv)
+@@ -0,0 +1 @@
++Tänk dig ett enkelt pip som representeras av en sinusvåg. Om vi ritar upp ett pip med ett oscilloskop ser vi något som i figur A. Ett pip en oktav högre ser ut som i figur B och ett en oktav lägre som i figur C. Lägg märke till att vågorna för högre toner ligger tätare och de för lägre toner glesare.
+--- 7055955
++++ 7055955 (sv)
+@@ -0,0 +1 @@
++En sampling av ett pip är helt enkelt en mängd tal (x- och y-koordinater) som återskapar de ursprungliga kurvorna när de ritas i ett diagram. Se figur D där varje cirkel motsvarar en koordinat. För att omvandla koordinaterna till ljud igen går datorn igenom varje x-värde och skickar motsvarande y-värde till högtalarna. Datorn behöver dock inte gå igenom x-värdena lika snabbt som de spelades in. Avståndet mellan cirklarna, som motsvarar tid, kan alltså tänjas ut eller pressas ihop. Om datorn går igenom x-värdena snabbare än vid inspelningen hamnar cirklarna tätare och pipet får högre tonhöjd. Pipet blir också kortare eftersom alla cirklar passeras snabbare. Det visas i figur E.
+--- 7055956
++++ 7055956 (sv)
+@@ -0,0 +1 @@
++Till sist är det bra att veta att matematikern Fourier bevisade att alla ljud består av många samverkande sinusvågor. När vi komprimerar eller tänjer ut ett inspelat ljud gör vi alltså precis så här med många sinusvågor samtidigt.
+--- 7055957
++++ 7055957 (sv)
+@@ -0,0 +1 @@
++Böja tonhöjden
+--- 7055958
++++ 7055958 (sv)
+@@ -0,0 +1 @@
++Som vi sett ger högre hastighet högre tonhöjd och lägre hastighet lägre tonhöjd. Ett enkelt och användbart knep är att dubblerad hastighet höjer tonen en oktav och halverad hastighet sänker den en oktav. För melodiska samplingar låter det därför ganska fint att spela upp dem samtidigt i dubbel hastighet eller halvfart:
+--- 7055959
++++ 7055959 (sv)
+@@ -0,0 +1,3 @@
++sample :bass_trance_c, rate: 1
++sample :bass_trance_c, rate: 2
++sample :bass_trance_c, rate: 0.5
+--- 7055960
++++ 7055960 (sv)
+@@ -0,0 +1 @@
++Men tänk om vi bara vill ändra hastigheten så att tonhöjden stiger en halvton, ett steg på ett piano? I Sonic Pi är det enkelt med tillvalet `rpitch:`:
+--- 7055961
++++ 7055961 (sv)
+@@ -0,0 +1,3 @@
++sample :bass_trance_c
++sample :bass_trance_c, rpitch: 3
++sample :bass_trance_c, rpitch: 7
+--- 7055962
++++ 7055962 (sv)
+@@ -0,0 +1 @@
++Titta i loggen till höger så ser du att `rpitch:` med värdet `3` motsvarar hastigheten `1.1892` och `rpitch:` med värdet `7` motsvarar `1.4983`. Till sist kan vi också kombinera tillvalen `rate:` och `rpitch:`:
+--- 7055963
++++ 7055963 (sv)
+@@ -0,0 +1,7 @@
++sample :ambi_choir, rate: 0.25, rpitch: 3
++sleep 3
++sample :ambi_choir, rate: 0.25, rpitch: 5
++sleep 2
++sample :ambi_choir, rate: 0.25, rpitch: 6
++sleep 1
++sample :ambi_choir, rate: 0.25, rpitch: 1
+--- 7055965
++++ 7055965 (sv)
+@@ -0,0 +1,16 @@
++live_loop :beats do
++  sample :guit_em9, rate: [0.25, 0.5, -1].choose, amp: 2
++  sample :loop_garzul, rate: [0.5, 1].choose
++  sleep 8
++end
++ 
++live_loop :melody do
++  oct = [-1, 1, 2].choose * 12
++  with_fx :reverb, amp: 2 do
++    16.times do
++      n = (scale 0, :minor_pentatonic).choose
++      sample :bass_voxy_hit_c, rpitch: n + 4 + oct
++      sleep 0.125
++    end
++  end
++end
+--- 7055966
++++ 7055966 (sv)
+@@ -0,0 +1 @@
++A.18 Ljuddesign – additiv syntes
+--- 7055967
++++ 7055967 (sv)
+@@ -0,0 +1 @@
++Additiv syntes
+--- 7055969
++++ 7055969 (sv)
+@@ -0,0 +1 @@
++Enkla kombinationer
+--- 7055970
++++ 7055970 (sv)
+@@ -0,0 +1 @@
++Vi börjar med det enklaste ljudet, den anspråkslösa sinusvågen med sin rena ton:
+--- 7055971
++++ 7055971 (sv)
+@@ -0,0 +1 @@
++synth :sine, note: :d3
+--- 7055972
++++ 7055972 (sv)
+@@ -0,0 +1 @@
++Nu hör vi hur det låter tillsammans med en fyrkantsvåg:
+--- 7055973
++++ 7055973 (sv)
+@@ -0,0 +1,2 @@
++synth :sine, note: :d3
++synth :square, note: :d3
+--- 7055974
++++ 7055974 (sv)
+@@ -0,0 +1 @@
++Lägg märke till hur de två ljuden bildar ett nytt, rikare ljud tillsammans. Vi kan förstås fortsätta och lägga till så många ljud vi behöver. Men vi får vara försiktiga med antalet. När vi blandar färger för att skapa nya nyanser blir resultatet en rörig brun färg om vi tar för många. På samma sätt kan för många ljud tillsammans bli grötiga.
+--- 7055975
++++ 7055975 (sv)
+@@ -0,0 +1 @@
++Blanda ljuden
+--- 7055976
++++ 7055976 (sv)
+@@ -0,0 +1 @@
++Vi lägger till något som gör ljudet lite ljusare. Vi kan använda en triangelvåg en oktav högre för den ljusa klangen, men spela den med amp `0.4` så att den ger något extra utan att ta över:
+--- 7055977
++++ 7055977 (sv)
+@@ -0,0 +1,3 @@
++synth :sine, note: :d3
++synth :square, note: :d3
++synth :tri, note: :d4, amp: 0.4
+--- 7055978
++++ 7055978 (sv)
+@@ -0,0 +1 @@
++Prova nu att skapa egna ljud genom att kombinera 2 eller fler syntar i olika oktaver och med olika amplitud. Du kan också ändra tillvalen för varje synt och påverka varje ljud innan det blandas in. Då får du ännu fler kombinationer.
+--- 7055979
++++ 7055979 (sv)
+@@ -0,0 +1 @@
++Avstämning
+--- 7055980
++++ 7055980 (sv)
+@@ -0,0 +1 @@
++Hittills har vi kombinerat syntarna på samma tonhöjd eller bytt oktav. Hur skulle det låta om vi i stället valde en något högre eller lägre ton? Vi provar:

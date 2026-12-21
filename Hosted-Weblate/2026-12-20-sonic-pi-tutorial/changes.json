@@ -19680,5 +19680,395 @@
     "new": [
       "Nu tänker nog många av er samma sak … ”Vad händer om man använder ett negativt tal för hastigheten?” Bra fråga! Vi funderar en stund. Om tillvalet `rate:` anger uppspelningshastigheten, där `1` är normal hastighet, `2` dubbel hastighet och `0.5` halv hastighet, måste `-1` betyda baklänges! Vi provar med en virveltrumma. Spela först upp den i normal hastighet:"
     ]
+  },
+  {
+    "id": 7055948,
+    "context": "7055948",
+    "source": [
+      "sample :elec_filt_snare, rate: 1"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :elec_filt_snare, rate: 1"
+    ]
+  },
+  {
+    "id": 7055949,
+    "context": "7055949",
+    "source": [
+      "Now, play it backwards:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Spela nu upp den baklänges:"
+    ]
+  },
+  {
+    "id": 7055950,
+    "context": "7055950",
+    "source": [
+      "sample :elec_filt_snare, rate: -1"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :elec_filt_snare, rate: -1"
+    ]
+  },
+  {
+    "id": 7055951,
+    "context": "7055951",
+    "source": [
+      "Of course, you can play it backwards twice as fast with a rate of `-2` or backwards at half speed with a rate of `-0.5`. Now, play around with different negative rates and have fun. It's particularly amusing with the `:misc_burp` sample!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan förstås spela den baklänges dubbelt så snabbt med värdet `-2` eller i halvfart med `-0.5`. Prova olika negativa värden och ha kul. Särskilt roligt är det med samplingen `:misc_burp`!"
+    ]
+  },
+  {
+    "id": 7055953,
+    "context": "7055953",
+    "source": [
+      "One of the effects of rate modification on samples is that faster rates result in the sample sounding higher in pitch and slower rates result in the sample sounding lower in pitch. Another place you may have heard this effect in every day life is when you're cycling or driving past a beeping pedestrian crossing - as you're heading towards the sound source the pitch is higher than when you're moving away from the sound - the so-called Doppler effect. Why is this?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du ändrar hastigheten för samplingar påverkas tonhöjden. Högre hastighet ger högre tonhöjd och lägre hastighet ger lägre tonhöjd. Du kan ha hört effekten i vardagen när du cyklar eller kör förbi ett pipande övergångsställe. När du närmar dig ljudkällan är tonhöjden högre än när du avlägsnar dig. Det kallas dopplereffekten. Varför blir det så?"
+    ]
+  },
+  {
+    "id": 7055954,
+    "context": "7055954",
+    "source": [
+      "Let's consider a simple beep which is represented by a sine wave. If we use an oscilloscope to plot a beep, we'll see something like Figure A. If we plot a beep an octave higher, we'll see Figure B and an octave lower will look like Figure C. Notice that the waves of higher notes are more compact and the waves of lower notes are more spread out."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk dig ett enkelt pip som representeras av en sinusvåg. Om vi ritar upp ett pip med ett oscilloskop ser vi något som i figur A. Ett pip en oktav högre ser ut som i figur B och ett en oktav lägre som i figur C. Lägg märke till att vågorna för högre toner ligger tätare och de för lägre toner glesare."
+    ]
+  },
+  {
+    "id": 7055955,
+    "context": "7055955",
+    "source": [
+      "A sample of a beep is nothing more than a lot of numbers (x, y, coordinates) which when plotted onto a graph will re-draw the original curves. See figure D where each circle represents a coordinate. To turn the coordinates back into audio, the computer works through each x value and sends the corresponding y value to the speakers. The trick here is that the rate at which the computer works through the x numbers does not have to be the same as the rate with which they were recorded. In other words, the space (representing an amount of time) between each circle can be stretched or compressed. So, if the computer walks through the x values faster than the original rate, it will have the effect of squashing the circles closer together which will result in a higher sounding beep. It will also make the beep shorter as we will work through all the circles faster. This is shown in Figure E."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En sampling av ett pip är helt enkelt en mängd tal (x- och y-koordinater) som återskapar de ursprungliga kurvorna när de ritas i ett diagram. Se figur D där varje cirkel motsvarar en koordinat. För att omvandla koordinaterna till ljud igen går datorn igenom varje x-värde och skickar motsvarande y-värde till högtalarna. Datorn behöver dock inte gå igenom x-värdena lika snabbt som de spelades in. Avståndet mellan cirklarna, som motsvarar tid, kan alltså tänjas ut eller pressas ihop. Om datorn går igenom x-värdena snabbare än vid inspelningen hamnar cirklarna tätare och pipet får högre tonhöjd. Pipet blir också kortare eftersom alla cirklar passeras snabbare. Det visas i figur E."
+    ]
+  },
+  {
+    "id": 7055956,
+    "context": "7055956",
+    "source": [
+      "Finally, one last thing to know is that a mathematician called Fourier proved that any sound is actually lots and lots of sine waves all combined together. Therefore, when we compress and stretch any recorded sound we're actually stretching and compressing many sine waves all at the same time in exactly this manner."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till sist är det bra att veta att matematikern Fourier bevisade att alla ljud består av många samverkande sinusvågor. När vi komprimerar eller tänjer ut ett inspelat ljud gör vi alltså precis så här med många sinusvågor samtidigt."
+    ]
+  },
+  {
+    "id": 7055957,
+    "context": "7055957",
+    "source": [
+      "Pitch Bending"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Böja tonhöjden"
+    ]
+  },
+  {
+    "id": 7055958,
+    "context": "7055958",
+    "source": [
+      "As we've seen, using a faster rate will make the sound higher in pitch and a slower rate will make the sound lower in pitch. A very simple and useful trick is to know that doubling the rate actually results in the pitch being an octave higher and inversely halving the rate results in the pitch being an octave lower. This means that for melodic samples, playing it alongside itself at double/half rates actually sounds rather nice:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som vi sett ger högre hastighet högre tonhöjd och lägre hastighet lägre tonhöjd. Ett enkelt och användbart knep är att dubblerad hastighet höjer tonen en oktav och halverad hastighet sänker den en oktav. För melodiska samplingar låter det därför ganska fint att spela upp dem samtidigt i dubbel hastighet eller halvfart:"
+    ]
+  },
+  {
+    "id": 7055959,
+    "context": "7055959",
+    "source": [
+      "sample :bass_trance_c, rate: 1\nsample :bass_trance_c, rate: 2\nsample :bass_trance_c, rate: 0.5"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :bass_trance_c, rate: 1\nsample :bass_trance_c, rate: 2\nsample :bass_trance_c, rate: 0.5"
+    ]
+  },
+  {
+    "id": 7055960,
+    "context": "7055960",
+    "source": [
+      "However, what if we just want to alter the rate such that the pitch goes up one semitone (one note up on a piano)? Sonic Pi makes this very easy via the `rpitch:` opt:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Men tänk om vi bara vill ändra hastigheten så att tonhöjden stiger en halvton, ett steg på ett piano? I Sonic Pi är det enkelt med tillvalet `rpitch:`:"
+    ]
+  },
+  {
+    "id": 7055961,
+    "context": "7055961",
+    "source": [
+      "sample :bass_trance_c\nsample :bass_trance_c, rpitch: 3\nsample :bass_trance_c, rpitch: 7"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :bass_trance_c\nsample :bass_trance_c, rpitch: 3\nsample :bass_trance_c, rpitch: 7"
+    ]
+  },
+  {
+    "id": 7055962,
+    "context": "7055962",
+    "source": [
+      "If you take a look at the log on the right, you'll notice that an `rpitch:` of `3` actually corresponds to a rate of `1.1892` and a `rpitch:` of `7` corresponds to a rate of `1.4983`. Finally, we can even combine `rate:` and `rpitch:` opts:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta i loggen till höger så ser du att `rpitch:` med värdet `3` motsvarar hastigheten `1.1892` och `rpitch:` med värdet `7` motsvarar `1.4983`. Till sist kan vi också kombinera tillvalen `rate:` och `rpitch:`:"
+    ]
+  },
+  {
+    "id": 7055963,
+    "context": "7055963",
+    "source": [
+      "sample :ambi_choir, rate: 0.25, rpitch: 3\nsleep 3\nsample :ambi_choir, rate: 0.25, rpitch: 5\nsleep 2\nsample :ambi_choir, rate: 0.25, rpitch: 6\nsleep 1\nsample :ambi_choir, rate: 0.25, rpitch: 1"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :ambi_choir, rate: 0.25, rpitch: 3\nsleep 3\nsample :ambi_choir, rate: 0.25, rpitch: 5\nsleep 2\nsample :ambi_choir, rate: 0.25, rpitch: 6\nsleep 1\nsample :ambi_choir, rate: 0.25, rpitch: 1"
+    ]
+  },
+  {
+    "id": 7055965,
+    "context": "7055965",
+    "source": [
+      "live_loop :beats do\n  sample :guit_em9, rate: [0.25, 0.5, -1].choose, amp: 2\n  sample :loop_garzul, rate: [0.5, 1].choose\n  sleep 8\nend\n \nlive_loop :melody do\n  oct = [-1, 1, 2].choose * 12\n  with_fx :reverb, amp: 2 do\n    16.times do\n      n = (scale 0, :minor_pentatonic).choose\n      sample :bass_voxy_hit_c, rpitch: n + 4 + oct\n      sleep 0.125\n    end\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :beats do\n  sample :guit_em9, rate: [0.25, 0.5, -1].choose, amp: 2\n  sample :loop_garzul, rate: [0.5, 1].choose\n  sleep 8\nend\n \nlive_loop :melody do\n  oct = [-1, 1, 2].choose * 12\n  with_fx :reverb, amp: 2 do\n    16.times do\n      n = (scale 0, :minor_pentatonic).choose\n      sample :bass_voxy_hit_c, rpitch: n + 4 + oct\n      sleep 0.125\n    end\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055966,
+    "context": "7055966",
+    "source": [
+      "A.18 Sound Design - Additive Synthesis"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.18 Ljuddesign – additiv syntes"
+    ]
+  },
+  {
+    "id": 7055967,
+    "context": "7055967",
+    "source": [
+      "Additive Synthesis"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Additiv syntes"
+    ]
+  },
+  {
+    "id": 7055969,
+    "context": "7055969",
+    "source": [
+      "Simple Combinations"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Enkla kombinationer"
+    ]
+  },
+  {
+    "id": 7055970,
+    "context": "7055970",
+    "source": [
+      "Let's start with the most basic sound there is - the humble pure-toned sine wave:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi börjar med det enklaste ljudet, den anspråkslösa sinusvågen med sin rena ton:"
+    ]
+  },
+  {
+    "id": 7055971,
+    "context": "7055971",
+    "source": [
+      "synth :sine, note: :d3"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "synth :sine, note: :d3"
+    ]
+  },
+  {
+    "id": 7055972,
+    "context": "7055972",
+    "source": [
+      "Now, let's see how this sounds combined with a square wave:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu hör vi hur det låter tillsammans med en fyrkantsvåg:"
+    ]
+  },
+  {
+    "id": 7055973,
+    "context": "7055973",
+    "source": [
+      "synth :sine, note: :d3\nsynth :square, note: :d3"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "synth :sine, note: :d3\nsynth :square, note: :d3"
+    ]
+  },
+  {
+    "id": 7055974,
+    "context": "7055974",
+    "source": [
+      "Notice how the two sounds combine to form a new, richer sound. Of course, we don't have to stop there, we can add as many sounds as we need. However, we need to be careful with how many sounds we add together. Just like when we mix paints to create new colours, adding too many colours will result in a messy brown, similarly - adding too many sounds together will result in a muddy sound."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till hur de två ljuden bildar ett nytt, rikare ljud tillsammans. Vi kan förstås fortsätta och lägga till så många ljud vi behöver. Men vi får vara försiktiga med antalet. När vi blandar färger för att skapa nya nyanser blir resultatet en rörig brun färg om vi tar för många. På samma sätt kan för många ljud tillsammans bli grötiga."
+    ]
+  },
+  {
+    "id": 7055975,
+    "context": "7055975",
+    "source": [
+      "Blending"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Blanda ljuden"
+    ]
+  },
+  {
+    "id": 7055976,
+    "context": "7055976",
+    "source": [
+      "Let's add something to make it sound a little brighter. We could use a triangle wave at an octave higher (for that high bright sound) yet only play it at amp `0.4` so it adds something extra to the sound rather than taking it over:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi lägger till något som gör ljudet lite ljusare. Vi kan använda en triangelvåg en oktav högre för den ljusa klangen, men spela den med amp `0.4` så att den ger något extra utan att ta över:"
+    ]
+  },
+  {
+    "id": 7055977,
+    "context": "7055977",
+    "source": [
+      "synth :sine, note: :d3\nsynth :square, note: :d3\nsynth :tri, note: :d4, amp: 0.4"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "synth :sine, note: :d3\nsynth :square, note: :d3\nsynth :tri, note: :d4, amp: 0.4"
+    ]
+  },
+  {
+    "id": 7055978,
+    "context": "7055978",
+    "source": [
+      "Now, try creating your own sounds by combining 2 or more synths at different octaves and amplitudes. Also, note that you can play around with each synth's opts to modify each source sound before it is mixed in for even more combinations of sounds."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova nu att skapa egna ljud genom att kombinera 2 eller fler syntar i olika oktaver och med olika amplitud. Du kan också ändra tillvalen för varje synt och påverka varje ljud innan det blandas in. Då får du ännu fler kombinationer."
+    ]
+  },
+  {
+    "id": 7055979,
+    "context": "7055979",
+    "source": [
+      "Detuning"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Avstämning"
+    ]
+  },
+  {
+    "id": 7055980,
+    "context": "7055980",
+    "source": [
+      "So far, when combining our different synths we've used either the same pitch or switched octave. How might it sound if we didn't stick to octaves but instead chose a slightly higher or lower note? Let's try it:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hittills har vi kombinerat syntarna på samma tonhöjd eller bytt oktav. Hur skulle det låta om vi i stället valde en något högre eller lägre ton? Vi provar:"
+    ]
   }
 ]
