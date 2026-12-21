@@ -53025,5 +53025,135 @@
       "other": "``django.middleware.security.SecurityMiddleware`` ger flera säkerhetsförbättringar till request/response-cykeln. Var och en kan aktiveras eller inaktiveras oberoende av varandra med en inställning."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c911ba1084b328a5a5d66bdb1f3a0400",
+    "source": {
+      "other": "``SecurityMiddleware`` will set this header for you on all HTTPS responses if you set the :setting:`SECURE_HSTS_SECONDS` setting to a non-zero integer value."
+    },
+    "target": {
+      "other": "``SecurityMiddleware`` anger det här huvudet i alla HTTPS-svar om du ställer in :setting:`SECURE_HSTS_SECONDS` på ett heltal som inte är noll."
+    },
+    "previous_target": {
+      "other": "``SecurityMiddleware`` kommer att ställa in detta huvud åt dig på alla HTTPS-svar om du ställer in :setting:`SECURE_HSTS_SECONDS` till ett heltal som inte är noll."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c463af43620a5a499f0549347efc787",
+    "source": {
+      "other": "When enabling HSTS, it's a good idea to first use a small value for testing, for example, :setting:`SECURE_HSTS_SECONDS = 3600<SECURE_HSTS_SECONDS>` for one hour. Each time a web browser sees the HSTS header from your site, it will refuse to communicate non-securely (using HTTP) with your domain for the given period of time. Once you confirm that all assets are served securely on your site (i.e. HSTS didn't break anything), it's a good idea to increase this value so that infrequent visitors will be protected (31536000 seconds, i.e. 1 year, is common)."
+    },
+    "target": {
+      "other": "När du aktiverar HSTS är det bra att först använda ett litet värde för testning, exempelvis :setting:`SECURE_HSTS_SECONDS = 3600<SECURE_HSTS_SECONDS>` för en timme. Varje gång en webbläsare ser HSTS-huvudet från din webbplats vägrar den att kommunicera osäkert (via HTTP) med din domän under den angivna tiden. När du har bekräftat att alla resurser på webbplatsen tillhandahålls säkert (dvs. att HSTS inte har orsakat några problem) är det bra att öka värdet så att även sällan återkommande besökare skyddas (31536000 sekunder, dvs. 1 år, är vanligt)."
+    },
+    "previous_target": {
+      "other": "När du aktiverar HSTS är det en bra idé att först använda ett litet värde för testning, t.ex. :setting:`SECURE_HSTS_SECONDS = 3600<SECURE_HSTS_SECONDS>` för en timme. Varje gång en webbläsare ser HSTS-rubriken från din webbplats kommer den att vägra att kommunicera på ett icke-säkert sätt (med HTTP) med din domän under den angivna tidsperioden. När du har bekräftat att alla tillgångar serveras säkert på din webbplats (dvs. att HSTS inte förstörde något) är det en bra idé att öka detta värde så att besökare som kommer sällan skyddas (31536000 sekunder, dvs. 1 år, är vanligt)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a401ad31b6dc8c47c09a8b2c9e1d4f82",
+    "source": {
+      "other": "Additionally, if you set the :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS` setting to ``True``, ``SecurityMiddleware`` will add the ``includeSubDomains`` directive to the ``Strict-Transport-Security`` header. This is recommended (assuming all subdomains are served exclusively using HTTPS), otherwise your site may still be vulnerable via an insecure connection to a subdomain."
+    },
+    "target": {
+      "other": "Om du dessutom ställer in :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS` på ``True`` lägger ``SecurityMiddleware`` till direktivet ``includeSubDomains`` i huvudet ``Strict-Transport-Security``. Detta rekommenderas om alla underdomäner tillhandahålls enbart via HTTPS. Annars kan webbplatsen fortfarande vara sårbar via en osäker anslutning till en underdomän."
+    },
+    "previous_target": {
+      "other": "Om du dessutom anger inställningen :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS` till ``True``, kommer ``SecurityMiddleware`` att lägga till direktivet ``includeSubDomains`` i ``Strict-Transport-Security``-headern. Detta rekommenderas (förutsatt att alla underdomäner serveras uteslutande med HTTPS), annars kan din webbplats fortfarande vara sårbar via en osäker anslutning till en underdomän."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:401545ca355892c97c4a732a66e4ed80",
+    "source": {
+      "other": "If you are deployed behind a load-balancer or reverse-proxy server, and the ``Strict-Transport-Security`` header is not being added to your responses, it may be because Django doesn't realize that it's on a secure connection; you may need to set the :setting:`SECURE_PROXY_SSL_HEADER` setting."
+    },
+    "target": {
+      "other": "Om systemet körs bakom en lastbalanserare eller omvänd proxyserver och huvudet ``Strict-Transport-Security`` inte läggs till i svaren kan det bero på att Django inte känner av att anslutningen är säker. Du kan behöva ställa in :setting:`SECURE_PROXY_SSL_HEADER`."
+    },
+    "previous_target": {
+      "other": "Om du är placerad bakom en lastbalanserare eller omvänd proxyserver och rubriken ``Strict-Transport-Security`` inte läggs till i dina svar, kan det bero på att Django inte inser att det är på en säker anslutning; du kan behöva ställa in :setting:`SECURE_PROXY_SSL_HEADER`-inställningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d891ef85a1031a91f876bdbf5009f079",
+    "source": {
+      "other": "Some browsers have the ability to accept hints about whether they should send the HTTP ``Referer`` header when a user clicks a link; this hint is provided via `the Referrer-Policy header`__. This header can suggest any of three behaviors to browsers:"
+    },
+    "target": {
+      "other": "Vissa webbläsare kan ta emot anvisningar om huruvida de ska skicka HTTP-huvudet ``Referer`` när en användare klickar på en länk. Anvisningen ges via `the Referrer-Policy header`__. Huvudet kan föreslå något av tre beteenden för webbläsaren."
+    },
+    "previous_target": {
+      "other": "Vissa webbläsare har möjlighet att acceptera tips om huruvida de ska skicka HTTP-rubriken \"Referer\" när en användare klickar på en länk; detta tips tillhandahålls via rubriken \"Referrer-Policy\". Detta huvud kan föreslå något av tre beteenden för webbläsare:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:466615553cbe32a78b691b31c7553604",
+    "source": {
+      "other": "Origin only: send only the \"origin\" in the referrer. The origin consists of the scheme, host and (optionally) port number. For example, if the user is visiting ``https://example.com/page.html``, the origin would be ``https://example.com/``."
+    },
+    "target": {
+      "other": "Endast ursprung: skicka endast ”ursprunget” i referenten. Ursprunget består av schema, värd och (valfritt) portnummer. Om användaren exempelvis besöker ``https://example.com/page.html`` är ursprunget ``https://example.com/``."
+    },
+    "previous_target": {
+      "other": "Endast ursprung: skicka endast \"ursprunget\" i referensen. Ursprunget består av schema, värd och (valfritt) portnummer. Om användaren t.ex. besöker ``https://example.com/page.html``, skulle ursprunget vara ``https://example.com/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:79a8c4bbba954abaf9270fb3b61452fe",
+    "source": {
+      "other": "No referrer: do not send a ``Referer`` header at all."
+    },
+    "target": {
+      "other": "Ingen referent: skicka inget ``Referer``-huvud alls."
+    },
+    "previous_target": {
+      "other": "Ingen referrer: skicka inte någon ``Referer`` header alls."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:00f05b7c188cf9aea90ba382e785e7a8",
+    "source": {
+      "other": "There are two types of conditions this header can tell a browser to watch out for:"
+    },
+    "target": {
+      "other": "Det finns två typer av villkor som huvudet kan be webbläsaren att vara uppmärksam på:"
+    },
+    "previous_target": {
+      "other": "Det finns två typer av tillstånd som denna rubrik kan tala om för en webbläsare att se upp med:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2a08afb457c09b77901f8bac17bb9c93",
+    "source": {
+      "other": "Same-origin versus cross-origin: a link from ``https://example.com/1.html`` to ``https://example.com/2.html`` is same-origin. A link from ``https://example.com/page.html`` to ``https://not.example.com/page.html`` is cross-origin."
+    },
+    "target": {
+      "other": "Samma ursprung eller olika ursprung: en länk från ``https://example.com/1.html`` till ``https://example.com/2.html`` har samma ursprung. En länk från ``https://example.com/page.html`` till ``https://not.example.com/page.html`` har olika ursprung."
+    },
+    "previous_target": {
+      "other": "Samma ursprung kontra korsande ursprung: en länk från ``https://example.com/1.html`` till ``https://example.com/2.html`` är samma ursprung. En länk från ``https://example.com/page.html`` till ``https://not.example.com/page.html`` är cross-origin."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e305a8c7569513b4342b6d95dbdb6c5b",
+    "source": {
+      "other": "When your site is served via HTTPS, :ref:`Django's CSRF protection system <how-csrf-works>` requires the ``Referer`` header to be present, so completely disabling the ``Referer`` header will interfere with CSRF protection. To gain most of the benefits of disabling ``Referer`` headers while also keeping CSRF protection, consider enabling only same-origin referrers."
+    },
+    "target": {
+      "other": "När webbplatsen tillhandahålls via HTTPS kräver :ref:`Djangos CSRF-skyddssystem <how-csrf-works>` att huvudet ``Referer`` finns. Om du helt inaktiverar det störs CSRF-skyddet. För att få de flesta fördelarna med att inaktivera ``Referer``-huvuden och samtidigt behålla skyddet kan du överväga att endast tillåta referenter med samma ursprung."
+    },
+    "previous_target": {
+      "other": "När din webbplats serveras via HTTPS kräver :ref:`Djangos CSRF-skyddssystem <how-csrf-works>` att rubriken ``Referer`` finns, så att helt inaktivera rubriken ``Referer`` kommer att störa CSRF-skyddet. För att få de flesta fördelarna med att inaktivera ``Referer``-rubriker och samtidigt behålla CSRF-skyddet, överväg att endast aktivera referenser med samma ursprung."
+    },
+    "readback_verified": true
   }
 ]
