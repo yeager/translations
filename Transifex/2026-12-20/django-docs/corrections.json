@@ -59317,5 +59317,83 @@
       "other": "Transformerar del (kan utelämnas) (t.ex. ``__lower__first3chars__reversed``);"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4bb15ec837e2740eda434cb964675064",
+    "source": {
+      "other": "Django uses :class:`~lookups.RegisterLookupMixin` to give a class the interface to register lookups on itself or its instances. The two prominent examples are :class:`~django.db.models.Field`, the base class of all model fields, and :class:`Transform`, the base class of all Django transforms."
+    },
+    "target": {
+      "other": "Django använder :class:`~lookups.RegisterLookupMixin` för att ge en klass ett gränssnitt för att registrera uppslagningar på sig själv eller sina instanser. Två viktiga exempel är :class:`~django.db.models.Field`, basklassen för alla modellfält, och :class:`Transform`, basklassen för alla Djangos transformationer."
+    },
+    "previous_target": {
+      "other": "Django använder :class:`~lookups.RegisterLookupMixin` för att ge en klass gränssnittet för att registrera lookups på sig själv eller dess instanser. De två mest framträdande exemplen är :class:`~django.db.models.Field`, basklassen för alla modellfält, och :class:`Transform`, basklassen för alla Django-transformationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f917e47e22c2342ff66cffc9c8de4d4",
+    "source": {
+      "other": "will register ``YearExact`` lookup on ``DateField`` and ``MonthExact`` lookup on the ``User.date_joined`` (you can use :ref:`Field Access API <model-meta-field-api>` to retrieve a single field instance). It overrides a lookup that already exists with the same name. Lookups registered on field instances take precedence over the lookups registered on classes. ``lookup_name`` will be used for this lookup if provided, otherwise ``lookup.lookup_name`` will be used."
+    },
+    "target": {
+      "other": "registrerar uppslagningen ``YearExact`` på ``DateField`` och ``MonthExact`` på ``User.date_joined`` (använd :ref:`Field Access API <model-meta-field-api>` för att hämta en enskild fältinstans). Det åsidosätter en befintlig uppslagning med samma namn. Uppslagningar som registrerats på fältinstanser har företräde framför dem som registrerats på klasser. Om ``lookup_name`` anges används det för uppslagningen, annars används ``lookup.lookup_name``."
+    },
+    "previous_target": {
+      "other": "kommer att registrera ``YearExact`` lookup på ``DateField`` och ``MonthExact`` lookup på ``User.date_joined`` (du kan använda :ref:`Field Access API <model-meta-field-api>` för att hämta en enda fältinstans). Den åsidosätter en lookup som redan finns med samma namn. Uppslagningar som registrerats på fältinstanser har företräde framför de uppslagningar som registrerats på klasser. ``lookup_name`` kommer att användas för denna lookup om det anges, annars kommer ``lookup.lookup_name`` att användas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1e060503e66b5bd814d1bef02f72155",
+    "source": {
+      "other": "Returns a dictionary of each lookup name registered in the class or class instance mapped to the :class:`Lookup` class."
+    },
+    "target": {
+      "other": "Returnerar en ordbok som mappar varje uppslagsnamn som registrerats i klassen eller klassinstansen till klassen :class:`Lookup`."
+    },
+    "previous_target": {
+      "other": "Returnerar en ordbok över varje uppslagsnamn som registrerats i den klass eller klassinstans som mappats till klassen :class:`Lookup`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0e4bf36c608c905f63f09f9f71b44fc7",
+    "source": {
+      "other": "For a class to be a lookup, it must follow the :ref:`Query Expression API <query-expression>`. :class:`~Lookup` and :class:`~Transform` naturally follow this API."
+    },
+    "target": {
+      "other": "För att en klass ska kunna användas som uppslagning måste den följa :ref:`API:et för frågeuttryck <query-expression>`. :class:`~Lookup` och :class:`~Transform` följer naturligtvis detta API."
+    },
+    "previous_target": {
+      "other": "För att en klass ska vara en lookup måste den följa :ref:`Query Expression API <query-expression>`. :class:`~Lookup` och :class:`~Transform` följer naturligtvis detta API."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6c5fa5d069c7270a9a990827a4ecd70e",
+    "source": {
+      "other": "Generates the SQL fragment for the expression. Returns a tuple ``(sql, params)``, where ``sql`` is the SQL string, and ``params`` is the list or tuple of query parameters. The ``compiler`` is an ``SQLCompiler`` object, which has a ``compile()`` method that can be used to compile other expressions. The ``connection`` is the connection used to execute the query."
+    },
+    "target": {
+      "other": "Genererar SQL-fragmentet för uttrycket. Returnerar en tupel ``(sql, params)``, där ``sql`` är SQL-strängen och ``params`` är listan eller tupeln med frågeparametrar. ``compiler`` är ett ``SQLCompiler``-objekt med en metod ``compile()`` som kan användas för att kompilera andra uttryck. ``connection`` är anslutningen som används för att köra frågan."
+    },
+    "previous_target": {
+      "other": "Genererar SQL-fragmentet för uttrycket. Returnerar en tupel ``(sql, params)``, där ``sql`` är SQL-strängen och ``params`` är listan eller tupeln av frågeparametrar. `` Compiler`` är ett ``SQLCompiler``-objekt, som har en ``compile()``-metod som kan användas för att sammanställa andra uttryck. `` Connection`` är anslutningen som används för att köra frågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:354bac3352f9f7e3d3bb177275c98cd2",
+    "source": {
+      "other": "Calling ``expression.as_sql()`` is usually incorrect - instead ``compiler.compile(expression)`` should be used. The ``compiler.compile()`` method will take care of calling vendor-specific methods of the expression."
+    },
+    "target": {
+      "other": "Det är vanligtvis fel att anropa ``expression.as_sql()``. Använd i stället ``compiler.compile(expression)``. Metoden ``compiler.compile()`` sköter anropen till uttryckets leverantörsspecifika metoder."
+    },
+    "previous_target": {
+      "other": "Att anropa ``expression.as_sql()`` är vanligtvis felaktigt - istället bör ``compiler.compile(expression)`` användas. Metoden ``compiler.compile()`` kommer att ta hand om anrop av leverantörsspecifika metoder för uttrycket."
+    },
+    "readback_verified": true
   }
 ]
