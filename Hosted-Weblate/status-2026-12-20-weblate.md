@@ -738,3 +738,7 @@ App: 281 ändringar verifierade, 100 %. Lint, stavning och TBX kontrollerade. St
 ## discord-tickets
 
 189 granskade förslag verifierade i röstningsflödet. Direktändring nekades (403). Lint, stavning och TBX kontrollerade. Senaste release v4.0.52 (2026-10-04). Engelskspråkig fil saknar separat språkvariant; källsträngarna hämtades via API.
+
+## klipperscreen
+
+145 fuzzy-markerade strängar granskade och verifierade på servern. Lint, stavning och TBX kontrollerade. Rättade bland annat munstycksdiameter och tryckkompensering. GitHub latest-release gav 404; releasekontroll behöver göras via taggar.
