@@ -23905,5 +23905,564 @@
     "new": [
       "För att få in information från en extern MIDI-enhet i Sonic Pi måste du först ansluta den till datorn. Vanligen sker det via USB, men äldre utrustning har en fempolig DIN-kontakt som datorn behöver stöd för, till exempel på vissa ljudkort. När enheten är ansluten startar du Sonic Pi och tittar under IO i inställningspanelen. Där ska enheten finnas med. Enheter upptäcks automatiskt även om du ansluter dem medan Sonic Pi körs. Om den inte visas kan du prova att koppla ur och ansluta den igen. Om den fortfarande saknas kan du kontrollera operativsystemets MIDI-inställningar och se om de hittar enheten. Du får också gärna ställa frågor på vårt vänliga forum: https://in-thread.sonic-pi.net"
     ]
+  },
+  {
+    "id": 7054313,
+    "context": "7054313",
+    "source": [
+      "`:prophet`"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`:prophet`"
+    ]
+  },
+  {
+    "id": 7054314,
+    "context": "7054314",
+    "source": [
+      "`:dsaw`"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`:dsaw`"
+    ]
+  },
+  {
+    "id": 7054315,
+    "context": "7054315",
+    "source": [
+      "`:fm`"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`:fm`"
+    ]
+  },
+  {
+    "id": 7054316,
+    "context": "7054316",
+    "source": [
+      "`:tb303`"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`:tb303`"
+    ]
+  },
+  {
+    "id": 7054317,
+    "context": "7054317",
+    "source": [
+      "`:pulse`"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`:pulse`"
+    ]
+  },
+  {
+    "id": 7054335,
+    "context": "7054335",
+    "source": [
+      "play 60, release: 2"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play 60, release: 2"
+    ]
+  },
+  {
+    "id": 7054337,
+    "context": "7054337",
+    "source": [
+      "play 60, release: 0.2"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play 60, release: 0.2"
+    ]
+  },
+  {
+    "id": 7055531,
+    "context": "7055531",
+    "source": [
+      "live_loop :random_riff do\n  #  uncomment to bring in:\n  #  synth :blade, note: :e4, release: 4, cutoff: 100, amp: 1.5\n  use_synth :dsaw\n  use_random_seed 43\n  notes = (scale :e3, :minor_pentatonic, num_octaves: 2).shuffle.take(8)\n  8.times do\n    play notes.tick, release: rand(0.5), cutoff: rrand(60, 130) if one_in(2)\n    sleep 0.125\n  end\nend\n \nlive_loop :drums do\n  use_random_seed 500\n  16.times do\n    sample :bd_haus, rate: 2, cutoff: 110 if rand < 0.35\n    sleep 0.125\n  end\nend\n \nlive_loop :bd do\n  sample :bd_haus, cutoff: 100, amp: 3\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :random_riff do\n  #  uncomment to bring in:\n  #  synth :blade, note: :e4, release: 4, cutoff: 100, amp: 1.5\n  use_synth :dsaw\n  use_random_seed 43\n  notes = (scale :e3, :minor_pentatonic, num_octaves: 2).shuffle.take(8)\n  8.times do\n    play notes.tick, release: rand(0.5), cutoff: rrand(60, 130) if one_in(2)\n    sleep 0.125\n  end\nend\n \nlive_loop :drums do\n  use_random_seed 500\n  16.times do\n    sample :bd_haus, rate: 2, cutoff: 110 if rand < 0.35\n    sleep 0.125\n  end\nend\n \nlive_loop :bd do\n  sample :bd_haus, cutoff: 100, amp: 3\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7055532,
+    "context": "7055532",
+    "source": [
+      "A.5 Acid Bass"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.5 Acidbas"
+    ]
+  },
+  {
+    "id": 7055533,
+    "context": "7055533",
+    "source": [
+      "Acid Bass"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Acidbas"
+    ]
+  },
+  {
+    "id": 7055534,
+    "context": "7055534",
+    "source": [
+      "It's impossible to look through the history of electronic dance music without seeing the enormous impact of the tiny Roland TB-303 synthesiser. It's the secret sauce behind the original acid bass sound. Those classic squealing and squelching TB-303 bass riffs can be heard from the early Chicago House scene through to more recent electronic artists such as Plastikman, Squarepusher and Aphex Twin."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det går inte att blicka tillbaka på den elektroniska dansmusikens historia utan att se vilket enormt genomslag den lilla syntetisatorn Roland TB-303 fick. Den ligger bakom det ursprungliga acidbasljudet. De klassiska tjutande och fräsande basriffen från TB-303 hörs från den tidiga Chicagohousescenen till senare elektroniska artister som Plastikman, Squarepusher och Aphex Twin."
+    ]
+  },
+  {
+    "id": 7055536,
+    "context": "7055536",
+    "source": [
+      "Although getting your hands on an original TB-303 is not so easy you will be pleased to know that you can turn your Raspberry Pi into one using the power of Sonic Pi. Behold, fire up Sonic Pi and throw this code into an empty buffer and hit Run:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är inte lätt att få tag på en original-TB-303, men som tur är kan du förvandla din Raspberry Pi till en sådan med Sonic Pi. Starta Sonic Pi, lägg in den här koden i en tom buffert och tryck på Kör:"
+    ]
+  },
+  {
+    "id": 7055537,
+    "context": "7055537",
+    "source": [
+      "use_synth :tb303\nplay :e1"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nplay :e1"
+    ]
+  },
+  {
+    "id": 7055538,
+    "context": "7055538",
+    "source": [
+      "Instant acid bass! Let's play around..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Acidbas på en gång! Nu experimenterar vi …"
+    ]
+  },
+  {
+    "id": 7055539,
+    "context": "7055539",
+    "source": [
+      "Squelch that Bass"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Få basen att fräsa"
+    ]
+  },
+  {
+    "id": 7055540,
+    "context": "7055540",
+    "source": [
+      "First, let's build a live arpeggiator to make things fun. In the last tutorial we looked at how riffs can just be a ring of notes that we tick through one after another, repeating when we get to the end. Let's create a live loop that does exactly that:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi börjar med att bygga en arpeggiator som körs live. I förra handledningen såg vi att riff kan vara ringar med toner som vi går igenom en efter en och som börjar om när de tar slut. Nu skapar vi en sådan:"
+    ]
+  },
+  {
+    "id": 7055541,
+    "context": "7055541",
+    "source": [
+      "use_synth :tb303\nlive_loop :squelch do\n  n = (ring :e1, :e2, :e3).tick\n  play n, release: 0.125, cutoff: 100, res: 0.8, wave: 0\n  sleep 0.125\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nlive_loop :squelch do\n  n = (ring :e1, :e2, :e3).tick\n  play n, release: 0.125, cutoff: 100, res: 0.8, wave: 0\n  sleep 0.125\nend"
+    ]
+  },
+  {
+    "id": 7055542,
+    "context": "7055542",
+    "source": [
+      "Take a look at each line."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar på varje rad."
+    ]
+  },
+  {
+    "id": 7055543,
+    "context": "7055543",
+    "source": [
+      "On the first line we set the default synth to be `tb303` with the `use_synth` fn."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På första raden ställer vi in standardsynten på `tb303` med funktionen `use_synth`."
+    ]
+  },
+  {
+    "id": 7055544,
+    "context": "7055544",
+    "source": [
+      "On line two we create a live loop called `:squelch` which will just loop round and round."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På andra raden skapar vi en liveloop som heter `:squelch` och som upprepar sig hela tiden."
+    ]
+  },
+  {
+    "id": 7055545,
+    "context": "7055545",
+    "source": [
+      "Line three is where we create our riff - a ring of notes (E in octaves 1, 2, and 3) which we simply tick through with `.tick`. We define `n` to represent the current note in the riff. The equals sign just means to assign the value on the right to the name on the left. This will be different every time round the loop. The first time round, `n` will be set to `:e1`. The second time round it will be `:e2`, followed by `:e3`, and then back to `:e1`, cycling round forever."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På tredje raden skapar vi vårt riff, en ring med toner (E i oktav 1, 2 och 3) som vi går igenom med `.tick`. Vi låter `n` stå för den aktuella tonen i riffet. Likhetstecknet tilldelar namnet till vänster värdet till höger. Värdet ändras för varje varv i loopen. Första varvet får `n` värdet `:e1`. Andra varvet blir det `:e2`, följt av `:e3` och sedan `:e1` igen, runt i all oändlighet."
+    ]
+  },
+  {
+    "id": 7055546,
+    "context": "7055546",
+    "source": [
+      "Line four is where we actually trigger our `:tb303` synth. We're passing a few interesting opts here: `release:`, `cutoff:`, `res:` and `wave:` which we'll discuss below."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På fjärde raden startar vi synten `:tb303`. Vi skickar med några intressanta tillval här, `release:`, `cutoff:`, `res:` och `wave:`, som vi går igenom nedan."
+    ]
+  },
+  {
+    "id": 7055547,
+    "context": "7055547",
+    "source": [
+      "Line five is our `sleep` - we're asking the live loop to loop round every `0.125`s or 8 times a second at the default BPM of 60."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Femte raden är vår `sleep`. Vi ber liveloopen att ta ett varv var `0.125` sekund, eller 8 gånger i sekunden vid standardtempot 60 BPM."
+    ]
+  },
+  {
+    "id": 7055548,
+    "context": "7055548",
+    "source": [
+      "Line six is the `end` to the live loop. This just tells Sonic Pi where the end of the live loop is."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sjätte raden är liveloopens `end`. Den talar om för Sonic Pi var loopen slutar."
+    ]
+  },
+  {
+    "id": 7055549,
+    "context": "7055549",
+    "source": [
+      "Whilst you're still figuring out what's going on, type in the code above and hit the Run button. You should hear the `:tb303` kick into action. Now, this is where the action is: let's start live coding."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Medan du funderar på vad som händer kan du skriva in koden ovan och trycka på Kör. Du bör höra `:tb303` komma i gång. Nu börjar det roliga – vi livekodar!"
+    ]
+  },
+  {
+    "id": 7055550,
+    "context": "7055550",
+    "source": [
+      "Whilst the loop is still live, change the `cutoff:` opt to `110`. Now hit the Run button again. You should hear the sound become a little harsher and more squelchy. Dial in `120` and hit run. Now `130`. Listen how higher cutoff values make it sound more piercing and intense. Finally, drop it down to `80` when you feel like a rest. Then repeat as many times as you want. Don't worry, I'll still be here..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra tillvalet `cutoff:` till `110` medan loopen körs. Tryck på Kör igen. Ljudet bör bli lite vassare och fräsigare. Prova `120` och kör, sedan `130`. Lyssna på hur högre gränsfrekvens ger ett mer genomträngande och intensivt ljud. Sänk till sist till `80` när du vill vila öronen. Upprepa så många gånger du vill. Jag finns kvar …"
+    ]
+  },
+  {
+    "id": 7055552,
+    "context": "7055552",
+    "source": [
+      "Finally, for a big impact on the timbre try changing the `wave:` opt to `1`. This is the choice of source oscillator. The default is `0` which is a sawtooth wave. `1` is a pulse wave and `2` is a triangle wave."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova till sist att ändra tillvalet `wave:` till `1` för en stor förändring av klangfärgen. Det väljer oscillatorns vågform. Standardvärdet `0` är en sågtandsvåg. `1` är en pulsvåg och `2` en triangelvåg."
+    ]
+  },
+  {
+    "id": 7055553,
+    "context": "7055553",
+    "source": [
+      "Of course, try different riffs by changing the notes in the ring or even picking notes from scales or chords. Have fun with your first acid bass synth."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova gärna andra riff genom att ändra tonerna i ringen eller välja toner ur skalor och ackord. Ha kul med din första acidbassynt!"
+    ]
+  },
+  {
+    "id": 7055554,
+    "context": "7055554",
+    "source": [
+      "Deconstructing the TB-303"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Så fungerar TB-303"
+    ]
+  },
+  {
+    "id": 7055555,
+    "context": "7055555",
+    "source": [
+      "The design of the original TB-303 is actually pretty simple. As you can see from the following diagram there's only 4 core parts."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den ursprungliga TB-303 har faktiskt en ganska enkel konstruktion. Som du ser i diagrammet nedan finns bara 4 huvuddelar."
+    ]
+  },
+  {
+    "id": 7055557,
+    "context": "7055557",
+    "source": [
+      "First is the oscillator wave - the raw ingredients of the sound. In this case we have a square wave. Next there's the oscillator's amplitude envelope which controls the amp of the square wave through time. These are accessed in Sonic Pi by the `attack:`, `decay:`, `sustain:` and `release:` opts along with their level counterparts. For more information read Section 2.4 'Duration with Envelopes' in the built-in tutorial. We then pass our enveloped square wave through a resonant low pass filter. This chops off the higher frequencies as well as having that nice resonance effect. Now this is where the fun starts. The cutoff value of this filter is also controlled by its own envelope! This means we have amazing control over the timbre of the sound by playing with both of these envelopes. Let's take a look:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Först har vi oscillatorns vågform, ljudets råmaterial. Här har vi en fyrkantsvåg. Sedan kommer oscillatorns amplitudhölje som styr fyrkantsvågens amplitud över tid. I Sonic Pi når du det med tillvalen `attack:`, `decay:`, `sustain:` och `release:` och deras nivåinställningar. Läs mer i avsnitt 2.4, ”Duration with Envelopes”, i den inbyggda handledningen. Sedan skickar vi fyrkantsvågen genom ett resonant lågpassfilter. Det skär bort högre frekvenser och ger den fina resonanceffekten. Nu börjar det roliga. Även filtrets gränsfrekvens styrs av ett eget hölje! Genom att leka med båda höljena får vi stor kontroll över klangfärgen. Vi tittar på det:"
+    ]
+  },
+  {
+    "id": 7055558,
+    "context": "7055558",
+    "source": [
+      "use_synth :tb303\nwith_fx :reverb, room: 1 do\n  live_loop :space_scanner do\n    play :e1, cutoff: 100, release: 7, attack: 1, cutoff_attack: 4, cutoff_release: 4\n    sleep 8\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nwith_fx :reverb, room: 1 do\n  live_loop :space_scanner do\n    play :e1, cutoff: 100, release: 7, attack: 1, cutoff_attack: 4, cutoff_release: 4\n    sleep 8\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055560,
+    "context": "7055560",
+    "source": [
+      "Notice that I've passed everything through a `:reverb` FX for extra atmosphere - try other FX to see what works!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till att jag har lagt allt genom effekten `:reverb` för extra rymd. Prova andra effekter och se vad som fungerar!"
+    ]
+  },
+  {
+    "id": 7055562,
+    "context": "7055562",
+    "source": [
+      "use_synth :tb303\nuse_debug false\n \nwith_fx :reverb, room: 0.8 do\n  live_loop :space_scanner do\n    with_fx :slicer, phase: 0.25, amp: 1.5 do\n      co = (line 70, 130, steps: 8).tick\n      play :e1, cutoff: co, release: 7, attack: 1, cutoff_attack: 4, cutoff_release: 4\n      sleep 8\n    end\n  end\n \n  live_loop :squelch do\n    use_random_seed 3000\n    16.times do\n      n = (ring :e1, :e2, :e3).tick\n      play n, release: 0.125, cutoff: rrand(70, 130), res: 0.9, wave: 1, amp: 0.8\n      sleep 0.125\n    end\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nuse_debug false\n \nwith_fx :reverb, room: 0.8 do\n  live_loop :space_scanner do\n    with_fx :slicer, phase: 0.25, amp: 1.5 do\n      co = (line 70, 130, steps: 8).tick\n      play :e1, cutoff: co, release: 7, attack: 1, cutoff_attack: 4, cutoff_release: 4\n      sleep 8\n    end\n  end\n \n  live_loop :squelch do\n    use_random_seed 3000\n    16.times do\n      n = (ring :e1, :e2, :e3).tick\n      play n, release: 0.125, cutoff: rrand(70, 130), res: 0.9, wave: 1, amp: 0.8\n      sleep 0.125\n    end\n  end\nend"
+    ]
+  },
+  {
+    "id": 7055563,
+    "context": "7055563",
+    "source": [
+      "A.6 Musical Minecraft"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.6 Musikaliska Minecraft"
+    ]
+  },
+  {
+    "id": 7055564,
+    "context": "7055564",
+    "source": [
+      "Musical Minecraft"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Musikaliska Minecraft"
+    ]
+  },
+  {
+    "id": 7055565,
+    "context": "7055565",
+    "source": [
+      "Hello and welcome back! In the previous tutorials we've focussed purely on the music possibilities of Sonic Pi - (turning your Raspberry Pi into a performance ready musical instrument). So far we've learned how to:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hej och välkommen tillbaka! I tidigare handledningar har vi fokuserat på Sonic Pis musikaliska möjligheter och gjort din Raspberry Pi till ett instrument redo för framträdanden. Hittills har vi lärt oss att:"
+    ]
+  },
+  {
+    "id": 7055566,
+    "context": "7055566",
+    "source": [
+      "Live Code - changing the sounds on-the-fly,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Livekoda och ändra ljuden under körning,"
+    ]
+  },
+  {
+    "id": 7055567,
+    "context": "7055567",
+    "source": [
+      "Code some huge beats,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "koda mäktiga rytmer,"
+    ]
+  },
+  {
+    "id": 7055568,
+    "context": "7055568",
+    "source": [
+      "Generate powerful synth leads,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "skapa kraftfulla sololjud med syntar,"
+    ]
+  },
+  {
+    "id": 7055569,
+    "context": "7055569",
+    "source": [
+      "Re-create the famous TB-303 acid-bass sound."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "återskapa det berömda acidbasljudet från TB-303."
+    ]
+  },
+  {
+    "id": 7055570,
+    "context": "7055570",
+    "source": [
+      "There's so much more to show you (which we will explore in future editions). However, this month, let's look at something Sonic Pi can do that you probably didn't realise: control Minecraft."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns mycket mer att visa (och det utforskar vi i kommande avsnitt). Den här månaden tittar vi på något du kanske inte visste att Sonic Pi kan göra, nämligen styra Minecraft."
+    ]
+  },
+  {
+    "id": 7055634,
+    "context": "7055634",
+    "source": [
+      "use_debug false\nbizet_bass = (ring :d, :r, :r, :a, :f5, :r, :a, :r)\n#bizet_bass = (ring :d, :r, :r, :Bb, :g5, :r, :Bb, :r)\n \nwith_fx :reverb, room: 1, mix: 0.3 do\n  live_loop :bizet do\n    with_fx :slicer, phase: 0.125 do\n      synth :blade, note: :d4, release: 8,\n        cutoff: 100, amp: 1.5\n    end\n    16.times do\n      tick\n      play bizet_bass.look, release: 0.1\n      play bizet_bass.look - 12, release: 0.3\n      sleep 0.125\n    end\n  end\nend\n \nlive_loop :ind do\n  sample :loop_industrial, beat_stretch: 1,\n    cutoff: 100, rate: 1\n  sleep 1\nend\n \nlive_loop :drums do\n  sample :bd_haus, cutoff: 110\n  synth :beep, note: 49, attack: 0,\n    release: 0.1\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_debug false\nbizet_bass = (ring :d, :r, :r, :a, :f5, :r, :a, :r)\n#bizet_bass = (ring :d, :r, :r, :Bb, :g5, :r, :Bb, :r)\n \nwith_fx :reverb, room: 1, mix: 0.3 do\n  live_loop :bizet do\n    with_fx :slicer, phase: 0.125 do\n      synth :blade, note: :d4, release: 8,\n        cutoff: 100, amp: 1.5\n    end\n    16.times do\n      tick\n      play bizet_bass.look, release: 0.1\n      play bizet_bass.look - 12, release: 0.3\n      sleep 0.125\n    end\n  end\nend\n \nlive_loop :ind do\n  sample :loop_industrial, beat_stretch: 1,\n    cutoff: 100, rate: 1\n  sleep 1\nend\n \nlive_loop :drums do\n  sample :bd_haus, cutoff: 110\n  synth :beep, note: 49, attack: 0,\n    release: 0.1\n  sleep 0.5\nend"
+    ]
   }
 ]

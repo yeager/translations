@@ -3116,3 +3116,131 @@ Här är en sammanfattning av de viktigaste kortkommandona i Emacs Live i Sonic 
 `S-C-End` – Markera till buffertens slut
 Lägg märke till att `play_pattern` och `play_pattern_timed` förlänger varje tons `sustain:` så att den fyller tiden fram till nästa ton. Det skiljer sig från ett vanligt `play`, som använder sitt normala hölje och låter tonen klinga ut. Genom att förlänga sustain flyter melodier och ackord mjukt från en ton till nästa utan att du behöver ange höljes­tillval varje gång. Vill du att tonerna ska använda sina normala höljen sätter du `sustain:` till `0`:
 För att få in information från en extern MIDI-enhet i Sonic Pi måste du först ansluta den till datorn. Vanligen sker det via USB, men äldre utrustning har en fempolig DIN-kontakt som datorn behöver stöd för, till exempel på vissa ljudkort. När enheten är ansluten startar du Sonic Pi och tittar under IO i inställningspanelen. Där ska enheten finnas med. Enheter upptäcks automatiskt även om du ansluter dem medan Sonic Pi körs. Om den inte visas kan du prova att koppla ur och ansluta den igen. Om den fortfarande saknas kan du kontrollera operativsystemets MIDI-inställningar och se om de hittar enheten. Du får också gärna ställa frågor på vårt vänliga forum: https://in-thread.sonic-pi.net
+`:prophet`
+`:dsaw`
+`:fm`
+`:tb303`
+`:pulse`
+play 60, release: 2
+play 60, release: 0.2
+live_loop :random_riff do
+  #  uncomment to bring in:
+  #  synth :blade, note: :e4, release: 4, cutoff: 100, amp: 1.5
+  use_synth :dsaw
+  use_random_seed 43
+  notes = (scale :e3, :minor_pentatonic, num_octaves: 2).shuffle.take(8)
+  8.times do
+    play notes.tick, release: rand(0.5), cutoff: rrand(60, 130) if one_in(2)
+    sleep 0.125
+  end
+end
+ 
+live_loop :drums do
+  use_random_seed 500
+  16.times do
+    sample :bd_haus, rate: 2, cutoff: 110 if rand < 0.35
+    sleep 0.125
+  end
+end
+ 
+live_loop :bd do
+  sample :bd_haus, cutoff: 100, amp: 3
+  sleep 0.5
+end
+A.5 Acidbas
+Acidbas
+Det går inte att blicka tillbaka på den elektroniska dansmusikens historia utan att se vilket enormt genomslag den lilla syntetisatorn Roland TB-303 fick. Den ligger bakom det ursprungliga acidbasljudet. De klassiska tjutande och fräsande basriffen från TB-303 hörs från den tidiga Chicagohousescenen till senare elektroniska artister som Plastikman, Squarepusher och Aphex Twin.
+Det är inte lätt att få tag på en original-TB-303, men som tur är kan du förvandla din Raspberry Pi till en sådan med Sonic Pi. Starta Sonic Pi, lägg in den här koden i en tom buffert och tryck på Kör:
+use_synth :tb303
+play :e1
+Acidbas på en gång! Nu experimenterar vi …
+Få basen att fräsa
+Vi börjar med att bygga en arpeggiator som körs live. I förra handledningen såg vi att riff kan vara ringar med toner som vi går igenom en efter en och som börjar om när de tar slut. Nu skapar vi en sådan:
+use_synth :tb303
+live_loop :squelch do
+  n = (ring :e1, :e2, :e3).tick
+  play n, release: 0.125, cutoff: 100, res: 0.8, wave: 0
+  sleep 0.125
+end
+Vi tittar på varje rad.
+På första raden ställer vi in standardsynten på `tb303` med funktionen `use_synth`.
+På andra raden skapar vi en liveloop som heter `:squelch` och som upprepar sig hela tiden.
+På tredje raden skapar vi vårt riff, en ring med toner (E i oktav 1, 2 och 3) som vi går igenom med `.tick`. Vi låter `n` stå för den aktuella tonen i riffet. Likhetstecknet tilldelar namnet till vänster värdet till höger. Värdet ändras för varje varv i loopen. Första varvet får `n` värdet `:e1`. Andra varvet blir det `:e2`, följt av `:e3` och sedan `:e1` igen, runt i all oändlighet.
+På fjärde raden startar vi synten `:tb303`. Vi skickar med några intressanta tillval här, `release:`, `cutoff:`, `res:` och `wave:`, som vi går igenom nedan.
+Femte raden är vår `sleep`. Vi ber liveloopen att ta ett varv var `0.125` sekund, eller 8 gånger i sekunden vid standardtempot 60 BPM.
+Sjätte raden är liveloopens `end`. Den talar om för Sonic Pi var loopen slutar.
+Medan du funderar på vad som händer kan du skriva in koden ovan och trycka på Kör. Du bör höra `:tb303` komma i gång. Nu börjar det roliga – vi livekodar!
+Ändra tillvalet `cutoff:` till `110` medan loopen körs. Tryck på Kör igen. Ljudet bör bli lite vassare och fräsigare. Prova `120` och kör, sedan `130`. Lyssna på hur högre gränsfrekvens ger ett mer genomträngande och intensivt ljud. Sänk till sist till `80` när du vill vila öronen. Upprepa så många gånger du vill. Jag finns kvar …
+Prova till sist att ändra tillvalet `wave:` till `1` för en stor förändring av klangfärgen. Det väljer oscillatorns vågform. Standardvärdet `0` är en sågtandsvåg. `1` är en pulsvåg och `2` en triangelvåg.
+Prova gärna andra riff genom att ändra tonerna i ringen eller välja toner ur skalor och ackord. Ha kul med din första acidbassynt!
+Så fungerar TB-303
+Den ursprungliga TB-303 har faktiskt en ganska enkel konstruktion. Som du ser i diagrammet nedan finns bara 4 huvuddelar.
+Först har vi oscillatorns vågform, ljudets råmaterial. Här har vi en fyrkantsvåg. Sedan kommer oscillatorns amplitudhölje som styr fyrkantsvågens amplitud över tid. I Sonic Pi når du det med tillvalen `attack:`, `decay:`, `sustain:` och `release:` och deras nivåinställningar. Läs mer i avsnitt 2.4, ”Duration with Envelopes”, i den inbyggda handledningen. Sedan skickar vi fyrkantsvågen genom ett resonant lågpassfilter. Det skär bort högre frekvenser och ger den fina resonanceffekten. Nu börjar det roliga. Även filtrets gränsfrekvens styrs av ett eget hölje! Genom att leka med båda höljena får vi stor kontroll över klangfärgen. Vi tittar på det:
+use_synth :tb303
+with_fx :reverb, room: 1 do
+  live_loop :space_scanner do
+    play :e1, cutoff: 100, release: 7, attack: 1, cutoff_attack: 4, cutoff_release: 4
+    sleep 8
+  end
+end
+Lägg märke till att jag har lagt allt genom effekten `:reverb` för extra rymd. Prova andra effekter och se vad som fungerar!
+use_synth :tb303
+use_debug false
+ 
+with_fx :reverb, room: 0.8 do
+  live_loop :space_scanner do
+    with_fx :slicer, phase: 0.25, amp: 1.5 do
+      co = (line 70, 130, steps: 8).tick
+      play :e1, cutoff: co, release: 7, attack: 1, cutoff_attack: 4, cutoff_release: 4
+      sleep 8
+    end
+  end
+ 
+  live_loop :squelch do
+    use_random_seed 3000
+    16.times do
+      n = (ring :e1, :e2, :e3).tick
+      play n, release: 0.125, cutoff: rrand(70, 130), res: 0.9, wave: 1, amp: 0.8
+      sleep 0.125
+    end
+  end
+end
+A.6 Musikaliska Minecraft
+Musikaliska Minecraft
+Hej och välkommen tillbaka! I tidigare handledningar har vi fokuserat på Sonic Pis musikaliska möjligheter och gjort din Raspberry Pi till ett instrument redo för framträdanden. Hittills har vi lärt oss att:
+Livekoda och ändra ljuden under körning,
+koda mäktiga rytmer,
+skapa kraftfulla sololjud med syntar,
+återskapa det berömda acidbasljudet från TB-303.
+Det finns mycket mer att visa (och det utforskar vi i kommande avsnitt). Den här månaden tittar vi på något du kanske inte visste att Sonic Pi kan göra, nämligen styra Minecraft.
+use_debug false
+bizet_bass = (ring :d, :r, :r, :a, :f5, :r, :a, :r)
+#bizet_bass = (ring :d, :r, :r, :Bb, :g5, :r, :Bb, :r)
+ 
+with_fx :reverb, room: 1, mix: 0.3 do
+  live_loop :bizet do
+    with_fx :slicer, phase: 0.125 do
+      synth :blade, note: :d4, release: 8,
+        cutoff: 100, amp: 1.5
+    end
+    16.times do
+      tick
+      play bizet_bass.look, release: 0.1
+      play bizet_bass.look - 12, release: 0.3
+      sleep 0.125
+    end
+  end
+end
+ 
+live_loop :ind do
+  sample :loop_industrial, beat_stretch: 1,
+    cutoff: 100, rate: 1
+  sleep 1
+end
+ 
+live_loop :drums do
+  sample :bd_haus, cutoff: 110
+  synth :beep, note: 49, attack: 0,
+    release: 0.1
+  sleep 0.5
+end
