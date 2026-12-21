@@ -1749,3 +1749,199 @@
 +++ 7054714 (sv)
 @@ -0,0 +1 @@
 +När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella inställningar från den befintliga tråden. Vi tittar på det:
+--- 7054715
++++ 7054715 (sv)
+@@ -0,0 +1,6 @@
++use_synth :tb303
++play 50
++sleep 1
++in_thread do
++  play 55
++end
+--- 7054716
++++ 7054716 (sv)
+@@ -0,0 +1 @@
++Märkte du att den andra tonen spelas med synten `:tb303` trots att den spelades i en separat tråd? Alla inställningar som ändras med de olika funktionerna `use_*` fungerar på samma sätt.
+--- 7054717
++++ 7054717 (sv)
+@@ -0,0 +1 @@
++När trådar skapas ärver de alla inställningar från sin förälder, men de delar inte tillbaka sina ändringar.
+--- 7054718
++++ 7054718 (sv)
+@@ -0,0 +1 @@
++Namnge trådar
+--- 7054719
++++ 7054719 (sv)
+@@ -0,0 +1 @@
++Till sist kan vi ge våra trådar namn:
+--- 7054720
++++ 7054720 (sv)
+@@ -0,0 +1,13 @@
++in_thread(name: :bass) do
++  loop do
++    use_synth :prophet
++    play chord(:e2, :m7).choose, release: 0.6
++    sleep 0.5
++  end
++end
++in_thread(name: :drums) do
++  loop do
++    sample :elec_snare
++    sleep 1
++  end
++end
+--- 7054721
++++ 7054721 (sv)
+@@ -0,0 +1 @@
++Titta i loggpanelen när du kör koden. Ser du hur loggen visar trådens namn tillsammans med meddelandet?
+--- 7054722
++++ 7054722 (sv)
+@@ -0,0 +1,2 @@
++[Run 36, Time 4.0, Thread :bass]
++ |- synth :prophet, {release: 0.6, note: 47}
+--- 7054723
++++ 7054723 (sv)
+@@ -0,0 +1 @@
++Bara en tråd per namn
+--- 7054724
++++ 7054724 (sv)
+@@ -0,0 +1 @@
++En sista sak att veta om namngivna trådar är att bara en tråd med ett visst namn får köras åt gången. Vi undersöker det med följande kod:
+--- 7054725
++++ 7054725 (sv)
+@@ -0,0 +1,6 @@
++in_thread do
++  loop do
++    sample :loop_amen
++    sleep sample_duration :loop_amen
++  end
++end
+--- 7054726
++++ 7054726 (sv)
+@@ -0,0 +1 @@
++Klistra in koden i en buffert och tryck på Kör. Tryck en gång till, och sedan ytterligare några gånger. Lyssna på kakofonin när flera amen break-loopar spelas ur takt med varandra. Så där, nu kan du trycka på Stopp.
+--- 7054727
++++ 7054727 (sv)
+@@ -0,0 +1 @@
++Det här beteendet har vi sett gång på gång. När du trycker på Kör läggs ljudet ovanpå det som redan spelas. Har du en loop och trycker på Kör tre gånger spelas tre lager av loopen samtidigt.
+--- 7054728
++++ 7054728 (sv)
+@@ -0,0 +1 @@
++Med namngivna trådar är det däremot annorlunda:
+--- 7054729
++++ 7054729 (sv)
+@@ -0,0 +1,6 @@
++in_thread(name: :amen) do
++  loop do
++    sample :loop_amen
++    sleep sample_duration :loop_amen
++  end
++end
+--- 7054730
++++ 7054730 (sv)
+@@ -0,0 +1 @@
++Prova att trycka på Kör flera gånger med den här koden. Du hör ändå bara en amen break-loop. Det här visas också i loggen:
+--- 7054731
++++ 7054731 (sv)
+@@ -0,0 +1 @@
++==> Skipping thread creation: thread with name :amen already exists.
+--- 7054732
++++ 7054732 (sv)
+@@ -0,0 +1 @@
++Sonic Pi talar om att en tråd med namnet `:amen` redan spelas och att ingen ny tråd skapas.
+--- 7054733
++++ 7054733 (sv)
+@@ -0,0 +1 @@
++Det här beteendet kanske inte verkar särskilt användbart just nu, men det blir till stor hjälp när vi börjar programmera live …
+--- 7054734
++++ 7054734 (sv)
+@@ -0,0 +1 @@
++5.5 Funktioner
+--- 7054735
++++ 7054735 (sv)
+@@ -0,0 +1 @@
++Funktioner
+--- 7054736
++++ 7054736 (sv)
+@@ -0,0 +1 @@
++När du börjar skriva mycket kod kanske du vill hitta sätt att ordna och strukturera den så att den blir prydligare och lättare att förstå. Funktioner är ett kraftfullt sätt att göra det. Med dem kan vi ge ett namn åt en samling kodrader. Vi tar en titt.
+--- 7054737
++++ 7054737 (sv)
+@@ -0,0 +1 @@
++Definiera funktioner
+--- 7054738
++++ 7054738 (sv)
+@@ -0,0 +1,6 @@
++define :foo do
++  play 50
++  sleep 1
++  play 55
++  sleep 2
++end
+--- 7054739
++++ 7054739 (sv)
+@@ -0,0 +1 @@
++Här har vi definierat en ny funktion som heter `foo`. Vi gör det med vårt gamla bekanta do/end-block och det magiska ordet `define` följt av namnet vi vill ge funktionen. Vi behövde inte kalla den `foo`. Den kunde ha hetat vad som helst, till exempel `bar`, `baz` eller helst något som betyder något för dig, som `main_section` eller `lead_riff`.
+--- 7054741
++++ 7054741 (sv)
+@@ -0,0 +1 @@
++Anropa funktioner
+--- 7054742
++++ 7054742 (sv)
+@@ -0,0 +1 @@
++När vi har definierat funktionen kan vi anropa den genom att bara skriva dess namn:
+--- 7054743
++++ 7054743 (sv)
+@@ -0,0 +1,11 @@
++define :foo do
++  play 50
++  sleep 1
++  play 55
++  sleep 0.5
++end
++foo
++sleep 1
++2.times do
++  foo
++end
+--- 7054744
++++ 7054744 (sv)
+@@ -0,0 +1 @@
++Vi kan till och med använda `foo` inuti iterationsblock eller överallt där vi annars skulle ha skrivit `play` eller `sample`. Det ger oss ett fint sätt att uttrycka oss och skapa nya meningsfulla ord för våra kompositioner.
+--- 7054745
++++ 7054745 (sv)
+@@ -0,0 +1 @@
++Funktioner sparas mellan körningar
+--- 7054746
++++ 7054746 (sv)
+@@ -0,0 +1 @@
++Hittills har Sonic Pi börjat från ett helt tomt blad varje gång du tryckt på Kör. Programmet känner bara till det som finns i bufferten. Du kan inte hänvisa till kod i en annan buffert eller tråd. Funktioner ändrar dock på detta. När du definierar en funktion *minns* Sonic Pi den. Vi provar. Ta bort all kod i bufferten och ersätt den med:
+--- 7054747
++++ 7054747 (sv)
+@@ -0,0 +1 @@
++foo
+--- 7054748
++++ 7054748 (sv)
+@@ -0,0 +1 @@
++Tryck på Kör och lyssna på funktionen. Vart tog koden vägen? Hur visste Sonic Pi vad som skulle spelas? Sonic Pi mindes helt enkelt funktionen. Även när du tog bort den ur bufferten mindes programmet vad du hade skrivit. Det här fungerar bara med funktioner som skapats med `define` och `defonce`.
+--- 7054749
++++ 7054749 (sv)
+@@ -0,0 +1 @@
++Funktioner med parametrar
+--- 7054750
++++ 7054750 (sv)
+@@ -0,0 +1 @@
++Du kanske vill veta att du kan lära dina funktioner att ta emot argument, precis som du kan skicka lägsta och högsta värden till `rrand`. Vi tar en titt:
+--- 7054751
++++ 7054751 (sv)
+@@ -0,0 +1,6 @@
++define :my_player do |n|
++  play n
++end
++my_player 80
++sleep 0.5
++my_player 90
+--- 7054752
++++ 7054752 (sv)
+@@ -0,0 +1 @@
++Det här är kanske inte så spännande, men det visar principen. Vi har skapat en egen version av `play` som heter `my_player` och tar en parameter.

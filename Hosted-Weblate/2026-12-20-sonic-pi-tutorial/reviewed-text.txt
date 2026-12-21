@@ -594,3 +594,88 @@ play 50
 Märkte du att det mittersta ljudet skilde sig från de andra? Satsen `use_synth` påverkade bara tråden den fanns i och inte den yttre huvudtråden.
 Arv
 När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella inställningar från den befintliga tråden. Vi tittar på det:
+use_synth :tb303
+play 50
+sleep 1
+in_thread do
+  play 55
+end
+Märkte du att den andra tonen spelas med synten `:tb303` trots att den spelades i en separat tråd? Alla inställningar som ändras med de olika funktionerna `use_*` fungerar på samma sätt.
+När trådar skapas ärver de alla inställningar från sin förälder, men de delar inte tillbaka sina ändringar.
+Namnge trådar
+Till sist kan vi ge våra trådar namn:
+in_thread(name: :bass) do
+  loop do
+    use_synth :prophet
+    play chord(:e2, :m7).choose, release: 0.6
+    sleep 0.5
+  end
+end
+in_thread(name: :drums) do
+  loop do
+    sample :elec_snare
+    sleep 1
+  end
+end
+Titta i loggpanelen när du kör koden. Ser du hur loggen visar trådens namn tillsammans med meddelandet?
+[Run 36, Time 4.0, Thread :bass]
+ |- synth :prophet, {release: 0.6, note: 47}
+Bara en tråd per namn
+En sista sak att veta om namngivna trådar är att bara en tråd med ett visst namn får köras åt gången. Vi undersöker det med följande kod:
+in_thread do
+  loop do
+    sample :loop_amen
+    sleep sample_duration :loop_amen
+  end
+end
+Klistra in koden i en buffert och tryck på Kör. Tryck en gång till, och sedan ytterligare några gånger. Lyssna på kakofonin när flera amen break-loopar spelas ur takt med varandra. Så där, nu kan du trycka på Stopp.
+Det här beteendet har vi sett gång på gång. När du trycker på Kör läggs ljudet ovanpå det som redan spelas. Har du en loop och trycker på Kör tre gånger spelas tre lager av loopen samtidigt.
+Med namngivna trådar är det däremot annorlunda:
+in_thread(name: :amen) do
+  loop do
+    sample :loop_amen
+    sleep sample_duration :loop_amen
+  end
+end
+Prova att trycka på Kör flera gånger med den här koden. Du hör ändå bara en amen break-loop. Det här visas också i loggen:
+==> Skipping thread creation: thread with name :amen already exists.
+Sonic Pi talar om att en tråd med namnet `:amen` redan spelas och att ingen ny tråd skapas.
+Det här beteendet kanske inte verkar särskilt användbart just nu, men det blir till stor hjälp när vi börjar programmera live …
+5.5 Funktioner
+Funktioner
+När du börjar skriva mycket kod kanske du vill hitta sätt att ordna och strukturera den så att den blir prydligare och lättare att förstå. Funktioner är ett kraftfullt sätt att göra det. Med dem kan vi ge ett namn åt en samling kodrader. Vi tar en titt.
+Definiera funktioner
+define :foo do
+  play 50
+  sleep 1
+  play 55
+  sleep 2
+end
+Här har vi definierat en ny funktion som heter `foo`. Vi gör det med vårt gamla bekanta do/end-block och det magiska ordet `define` följt av namnet vi vill ge funktionen. Vi behövde inte kalla den `foo`. Den kunde ha hetat vad som helst, till exempel `bar`, `baz` eller helst något som betyder något för dig, som `main_section` eller `lead_riff`.
+Anropa funktioner
+När vi har definierat funktionen kan vi anropa den genom att bara skriva dess namn:
+define :foo do
+  play 50
+  sleep 1
+  play 55
+  sleep 0.5
+end
+foo
+sleep 1
+2.times do
+  foo
+end
+Vi kan till och med använda `foo` inuti iterationsblock eller överallt där vi annars skulle ha skrivit `play` eller `sample`. Det ger oss ett fint sätt att uttrycka oss och skapa nya meningsfulla ord för våra kompositioner.
+Funktioner sparas mellan körningar
+Hittills har Sonic Pi börjat från ett helt tomt blad varje gång du tryckt på Kör. Programmet känner bara till det som finns i bufferten. Du kan inte hänvisa till kod i en annan buffert eller tråd. Funktioner ändrar dock på detta. När du definierar en funktion *minns* Sonic Pi den. Vi provar. Ta bort all kod i bufferten och ersätt den med:
+foo
+Tryck på Kör och lyssna på funktionen. Vart tog koden vägen? Hur visste Sonic Pi vad som skulle spelas? Sonic Pi mindes helt enkelt funktionen. Även när du tog bort den ur bufferten mindes programmet vad du hade skrivit. Det här fungerar bara med funktioner som skapats med `define` och `defonce`.
+Funktioner med parametrar
+Du kanske vill veta att du kan lära dina funktioner att ta emot argument, precis som du kan skicka lägsta och högsta värden till `rrand`. Vi tar en titt:
+define :my_player do |n|
+  play n
+end
+my_player 80
+sleep 0.5
+my_player 90
+Det här är kanske inte så spännande, men det visar principen. Vi har skapat en egen version av `play` som heter `my_player` och tar en parameter.

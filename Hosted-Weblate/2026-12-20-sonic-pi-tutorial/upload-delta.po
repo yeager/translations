@@ -12,377 +12,372 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.8-rc\n"
 
-#: 05.3-Conditionals.md:45
-msgid ""
-"Notice how the first choice is wrapped between the `if` and the `else` and "
-"the second choice is wrapped between the `else` and the `end`. Just like "
-"do/end blocks you can put multiple lines of code in either place. For "
-"example:"
-msgstr ""
-"Lägg märke till att det första alternativet står mellan `if` och `else` och "
-"det andra mellan `else` och `end`. Precis som i block med do/end kan du ha "
-"flera kodrader på båda ställena. Till exempel:"
-
-#: 05.3-Conditionals.md:50
+#: 05.4-Threads.md:152
 #, no-wrap
 msgid ""
-"loop do\n"
-"  if one_in(2)\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 0.5\n"
-"  else\n"
-"    sample :drum_cymbal_closed\n"
-"    sleep 0.25\n"
-"  end\n"
-"  \n"
-"end"
-msgstr ""
-"loop do\n"
-"  if one_in(2)\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 0.5\n"
-"  else\n"
-"    sample :drum_cymbal_closed\n"
-"    sleep 0.25\n"
-"  end\n"
-"  \n"
-"end"
-
-#: 05.3-Conditionals.md:64
-msgid ""
-"This time we're sleeping for a different amount of time depending on which "
-"choice we make."
-msgstr "Nu väntar vi olika länge beroende på vilket alternativ som väljs."
-
-#: 05.3-Conditionals.md:68
-msgid "Simple if"
-msgstr "Enkel if-sats"
-
-#: 05.3-Conditionals.md:70
-msgid ""
-"Sometimes you want to optionally execute just one line of code. This is "
-"possible by placing `if` and then the question at the end. For example:"
-msgstr ""
-"Ibland vill du bara köra en enda kodrad om ett visst villkor är uppfyllt. "
-"Det går genom att sätta `if` och sedan villkoret sist på raden. Till "
-"exempel:"
-
-#: 05.3-Conditionals.md:73
-#, no-wrap
-msgid ""
-"use_synth :dsaw\n"
-"loop do\n"
-"  play 50, amp: 0.3, release: 2\n"
-"  play 53, amp: 0.3, release: 2 if one_in(2)\n"
-"  play 57, amp: 0.3, release: 2 if one_in(3)\n"
-"  play 60, amp: 0.3, release: 2 if one_in(4)\n"
-"  sleep 1.5\n"
-"end"
-msgstr ""
-"use_synth :dsaw\n"
-"loop do\n"
-"  play 50, amp: 0.3, release: 2\n"
-"  play 53, amp: 0.3, release: 2 if one_in(2)\n"
-"  play 57, amp: 0.3, release: 2 if one_in(3)\n"
-"  play 60, amp: 0.3, release: 2 if one_in(4)\n"
-"  sleep 1.5\n"
-"end"
-
-#: 05.3-Conditionals.md:85
-msgid ""
-"This will play chords of different numbers with the chance of each note "
-"playing having a different probability."
-msgstr ""
-"Det här spelar ackord med olika antal toner. Varje ton har en egen "
-"sannolikhet att spelas."
-
-#: 05.4-Threads.md:1
-msgid "5.4 Threads"
-msgstr "5.4 Trådar"
-
-#: 05.4-Threads.md:3
-msgid "Threads"
-msgstr "Trådar"
-
-#: 05.4-Threads.md:5
-msgid ""
-"So you've made your killer bassline and a phat beat. How do you play them at"
-" the same time? One solution is to weave them together manually - play some "
-"bass, then a bit of drums, then more bass... However, the timing soon gets "
-"hard to think about, especially when you start weaving in more elements."
-msgstr ""
-"Du har gjort en grym basgång och ett fett beat. Hur spelar du dem samtidigt?"
-" En lösning är att väva ihop dem för hand. Spela lite bas, sedan lite "
-"trummor och sedan mer bas … Men snart blir tajmningen svår att hålla reda "
-"på, särskilt när du lägger till fler delar."
-
-#: 05.4-Threads.md:11
-msgid ""
-"What if Sonic Pi could weave things for you automatically? Well, it can, and"
-" you do it with a special thing called a *thread*."
-msgstr ""
-"Tänk om Sonic Pi kunde väva ihop dem åt dig automatiskt? Det kan det, med "
-"hjälp av något som kallas en *tråd*."
-
-#: 05.4-Threads.md:14
-msgid "Infinite Loops"
-msgstr "Oändliga loopar"
-
-#: 05.4-Threads.md:16
-msgid ""
-"To keep this example simple, you'll have to imagine that this is a phat beat"
-" and a killer bassline:"
-msgstr ""
-"För att hålla exemplet enkelt får du föreställa dig att det här är ett fett "
-"beat och en grym basgång:"
-
-#: 05.4-Threads.md:19
-#, no-wrap
-msgid ""
-"loop do\n"
-"  sample :drum_heavy_kick\n"
-"  sleep 1\n"
-"end\n"
-"loop do\n"
-"  use_synth :fm\n"
-"  play 40, release: 0.2\n"
-"  sleep 0.5\n"
-"end"
-msgstr ""
-"loop do\n"
-"  sample :drum_heavy_kick\n"
-"  sleep 1\n"
-"end\n"
-"loop do\n"
-"  use_synth :fm\n"
-"  play 40, release: 0.2\n"
-"  sleep 0.5\n"
-"end"
-
-#: 05.4-Threads.md:32
-msgid ""
-"As we've discussed previously, loops are like *black holes* for the program."
-" Once you enter a loop you can never exit from it until you hit stop. How do"
-" we play both loops at the same time? We have to tell Sonic Pi that we want "
-"to start something at the same time as the rest of the code. This is where "
-"threads come to the rescue."
-msgstr ""
-"Som vi redan har sett är loopar som *svarta hål* för programmet. När det väl"
-" går in i en loop kommer det aldrig ut förrän du trycker på stopp. Hur "
-"spelar vi båda looparna samtidigt? Vi måste tala om för Sonic Pi att vi vill"
-" starta något samtidigt som resten av koden körs. Det är här trådar kommer "
-"till undsättning."
-
-#: 05.4-Threads.md:38
-msgid "Threads to the Rescue"
-msgstr "Trådar till undsättning"
-
-#: 05.4-Threads.md:40
-#, no-wrap
-msgid ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 1\n"
-"  end\n"
-"end\n"
-"loop do\n"
-"  use_synth :fm\n"
-"  play 40, release: 0.2\n"
-"  sleep 0.5\n"
-"end"
-msgstr ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 1\n"
-"  end\n"
-"end\n"
-"loop do\n"
-"  use_synth :fm\n"
-"  play 40, release: 0.2\n"
-"  sleep 0.5\n"
-"end"
-
-#: 05.4-Threads.md:55
-msgid ""
-"By wrapping the first loop in an `in_thread` do/end block we tell Sonic Pi "
-"to run the contents of the do/end block at *exactly* the same time as the "
-"next statement after the do/end block (which happens to be the second loop)."
-" Try it and you'll hear both the drums and the bassline weaved together!"
-msgstr ""
-"Genom att lägga den första loopen i ett do/end-block med `in_thread` säger "
-"vi åt Sonic Pi att köra blockets innehåll *precis samtidigt* som nästa sats "
-"efter blocket, som här är den andra loopen. Prova så hör du hur trummorna "
-"och basgången vävs ihop!"
-
-#: 05.4-Threads.md:61
-msgid "Now, what if we wanted to add a synth on top. Something like:"
-msgstr "Men tänk om vi vill lägga till en synt ovanpå? Något i stil med:"
-
-#: 05.4-Threads.md:63
-#, no-wrap
-msgid ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 1\n"
-"  end\n"
-"end\n"
-"loop do\n"
-"  use_synth :fm\n"
-"  play 40, release: 0.2\n"
-"  sleep 0.5\n"
-"end\n"
-"loop do\n"
-"  use_synth :zawa\n"
-"  play 52, release: 2.5, phase: 2, amp: 0.5\n"
-"  sleep 2\n"
-"end"
-msgstr ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 1\n"
-"  end\n"
-"end\n"
-"loop do\n"
-"  use_synth :fm\n"
-"  play 40, release: 0.2\n"
-"  sleep 0.5\n"
-"end\n"
-"loop do\n"
-"  use_synth :zawa\n"
-"  play 52, release: 2.5, phase: 2, amp: 0.5\n"
-"  sleep 2\n"
-"end"
-
-#: 05.4-Threads.md:84
-msgid ""
-"Now we have the same problem as before. The first loop is played at the same"
-" time as the second loop due to the `in_thread`. However, *the third loop is"
-" never reached*. We therefore need another thread:"
-msgstr ""
-"Nu har vi samma problem som förut. Den första loopen spelas samtidigt som "
-"den andra tack vare `in_thread`. Men *den tredje loopen nås aldrig*. Vi "
-"behöver alltså en tråd till:"
-
-#: 05.4-Threads.md:88
-#, no-wrap
-msgid ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 1\n"
-"  end\n"
-"end\n"
-"in_thread do\n"
-"  loop do\n"
-"    use_synth :fm\n"
-"    play 40, release: 0.2\n"
-"    sleep 0.5\n"
-"  end\n"
-"end\n"
-"loop do\n"
-"  use_synth :zawa\n"
-"  play 52, release: 2.5, phase: 2, amp: 0.5\n"
-"  sleep 2\n"
-"end"
-msgstr ""
-"in_thread do\n"
-"  loop do\n"
-"    sample :drum_heavy_kick\n"
-"    sleep 1\n"
-"  end\n"
-"end\n"
-"in_thread do\n"
-"  loop do\n"
-"    use_synth :fm\n"
-"    play 40, release: 0.2\n"
-"    sleep 0.5\n"
-"  end\n"
-"end\n"
-"loop do\n"
-"  use_synth :zawa\n"
-"  play 52, release: 2.5, phase: 2, amp: 0.5\n"
-"  sleep 2\n"
-"end"
-
-#: 05.4-Threads.md:111
-msgid "Runs as threads"
-msgstr "Körningar som trådar"
-
-#: 05.4-Threads.md:113
-msgid ""
-"What may surprise you is that when you press the Run button, you're actually"
-" creating a new thread for the code to run. This is why pressing it multiple"
-" times will layer sounds over each other. As the runs themselves are "
-"threads, they will automatically weave the sounds together for you."
-msgstr ""
-"Det kanske överraskar dig att du faktiskt skapar en ny tråd för koden varje "
-"gång du trycker på knappen Kör. Därför läggs ljuden ovanpå varandra om du "
-"trycker flera gånger. Eftersom körningarna själva är trådar väver de "
-"automatiskt ihop ljuden åt dig."
-
-#: 05.4-Threads.md:119
-msgid "Scope"
-msgstr "Räckvidd"
-
-#: 05.4-Threads.md:121
-msgid ""
-"As you learn how to master Sonic Pi, you'll learn that threads are the most "
-"important building blocks for your music. One of the important jobs they "
-"have is to isolate the notion of *current settings* from other threads. What"
-" does this mean? Well, when you switch synths using `use_synth` you're "
-"actually just switching the synth in the *current thread* - no other thread "
-"will have their synth switched. Let's see this in action:"
-msgstr ""
-"När du lär dig behärska Sonic Pi märker du att trådar är de viktigaste "
-"byggstenarna för din musik. En viktig uppgift för dem är att hålla *aktuella"
-" inställningar* åtskilda mellan trådarna. Vad betyder det? När du byter synt"
-" med `use_synth` byter du bara synt i den *aktuella tråden*. Ingen annan "
-"tråd får sin synt utbytt. Vi ser hur det fungerar:"
-
-#: 05.4-Threads.md:129
-#, no-wrap
-msgid ""
+"use_synth :tb303\n"
 "play 50\n"
 "sleep 1\n"
 "in_thread do\n"
-"  use_synth :tb303\n"
-"  play 50\n"
-"end\n"
-"sleep 1\n"
-"play 50"
+"  play 55\n"
+"end"
 msgstr ""
+"use_synth :tb303\n"
 "play 50\n"
 "sleep 1\n"
 "in_thread do\n"
-"  use_synth :tb303\n"
-"  play 50\n"
+"  play 55\n"
+"end"
+
+#: 05.4-Threads.md:162
+msgid ""
+"Notice how the second note is played with the `:tb303` synth even though it "
+"was played from a separate thread? Any of the settings modified with the "
+"various `use_*` functions will behave in the same way."
+msgstr ""
+"Märkte du att den andra tonen spelas med synten `:tb303` trots att den "
+"spelades i en separat tråd? Alla inställningar som ändras med de olika "
+"funktionerna `use_*` fungerar på samma sätt."
+
+#: 05.4-Threads.md:166
+msgid ""
+"When threads are created, they inherit all the settings from their parent "
+"but they don't share any changes back."
+msgstr ""
+"När trådar skapas ärver de alla inställningar från sin förälder, men de "
+"delar inte tillbaka sina ändringar."
+
+#: 05.4-Threads.md:169
+msgid "Naming Threads"
+msgstr "Namnge trådar"
+
+#: 05.4-Threads.md:171
+msgid "Finally, we can give our threads names:"
+msgstr "Till sist kan vi ge våra trådar namn:"
+
+#: 05.4-Threads.md:173
+#, no-wrap
+msgid ""
+"in_thread(name: :bass) do\n"
+"  loop do\n"
+"    use_synth :prophet\n"
+"    play chord(:e2, :m7).choose, release: 0.6\n"
+"    sleep 0.5\n"
+"  end\n"
 "end\n"
+"in_thread(name: :drums) do\n"
+"  loop do\n"
+"    sample :elec_snare\n"
+"    sleep 1\n"
+"  end\n"
+"end"
+msgstr ""
+"in_thread(name: :bass) do\n"
+"  loop do\n"
+"    use_synth :prophet\n"
+"    play chord(:e2, :m7).choose, release: 0.6\n"
+"    sleep 0.5\n"
+"  end\n"
+"end\n"
+"in_thread(name: :drums) do\n"
+"  loop do\n"
+"    sample :elec_snare\n"
+"    sleep 1\n"
+"  end\n"
+"end"
+
+#: 05.4-Threads.md:190
+msgid ""
+"Look at the log pane when you run this code. See how the log reports the "
+"name of the thread with the message?"
+msgstr ""
+"Titta i loggpanelen när du kör koden. Ser du hur loggen visar trådens namn "
+"tillsammans med meddelandet?"
+
+#: 05.4-Threads.md:193
+#, no-wrap
+msgid ""
+"[Run 36, Time 4.0, Thread :bass]\n"
+" |- synth :prophet, {release: 0.6, note: 47}"
+msgstr ""
+"[Run 36, Time 4.0, Thread :bass]\n"
+" |- synth :prophet, {release: 0.6, note: 47}"
+
+#: 05.4-Threads.md:198
+msgid "Only One Thread per Name Allowed"
+msgstr "Bara en tråd per namn"
+
+#: 05.4-Threads.md:200
+msgid ""
+"One last thing to know about named threads is that only one thread of a "
+"given name may be running at the same time. Let's explore this. Consider the"
+" following code:"
+msgstr ""
+"En sista sak att veta om namngivna trådar är att bara en tråd med ett visst "
+"namn får köras åt gången. Vi undersöker det med följande kod:"
+
+#: 05.4-Threads.md:204
+#, no-wrap
+msgid ""
+"in_thread do\n"
+"  loop do\n"
+"    sample :loop_amen\n"
+"    sleep sample_duration :loop_amen\n"
+"  end\n"
+"end"
+msgstr ""
+"in_thread do\n"
+"  loop do\n"
+"    sample :loop_amen\n"
+"    sleep sample_duration :loop_amen\n"
+"  end\n"
+"end"
+
+#: 05.4-Threads.md:213
+msgid ""
+"Go ahead and paste that into a buffer and press the Run button. Press it "
+"again a couple of times. Listen to the cacophony of multiple amen breaks "
+"looping out of time with each other. Ok, you can press Stop now."
+msgstr ""
+"Klistra in koden i en buffert och tryck på Kör. Tryck en gång till, och "
+"sedan ytterligare några gånger. Lyssna på kakofonin när flera amen break-"
+"loopar spelas ur takt med varandra. Så där, nu kan du trycka på Stopp."
+
+#: 05.4-Threads.md:217
+msgid ""
+"This is the behaviour we've seen again and again - if you press the Run "
+"button, sound layers on top of any existing sound. Therefore if you have a "
+"loop and press the Run button three times, you'll have three layers of loops"
+" playing simultaneously."
+msgstr ""
+"Det här beteendet har vi sett gång på gång. När du trycker på Kör läggs "
+"ljudet ovanpå det som redan spelas. Har du en loop och trycker på Kör tre "
+"gånger spelas tre lager av loopen samtidigt."
+
+#: 05.4-Threads.md:222
+msgid "However, with named threads it is different:"
+msgstr "Med namngivna trådar är det däremot annorlunda:"
+
+#: 05.4-Threads.md:224
+#, no-wrap
+msgid ""
+"in_thread(name: :amen) do\n"
+"  loop do\n"
+"    sample :loop_amen\n"
+"    sleep sample_duration :loop_amen\n"
+"  end\n"
+"end"
+msgstr ""
+"in_thread(name: :amen) do\n"
+"  loop do\n"
+"    sample :loop_amen\n"
+"    sleep sample_duration :loop_amen\n"
+"  end\n"
+"end"
+
+#: 05.4-Threads.md:233
+msgid ""
+"Try pressing the Run button multiple times with this code. You'll only ever "
+"hear one amen break loop. You'll also see this in the log:"
+msgstr ""
+"Prova att trycka på Kör flera gånger med den här koden. Du hör ändå bara en "
+"amen break-loop. Det här visas också i loggen:"
+
+#: 05.4-Threads.md:236
+#, no-wrap
+msgid "==> Skipping thread creation: thread with name :amen already exists."
+msgstr "==> Skipping thread creation: thread with name :amen already exists."
+
+#: 05.4-Threads.md:240
+msgid ""
+"Sonic Pi is telling you that a thread with the name `:amen` is already "
+"playing, so it's not creating another."
+msgstr ""
+"Sonic Pi talar om att en tråd med namnet `:amen` redan spelas och att ingen "
+"ny tråd skapas."
+
+#: 05.4-Threads.md:243
+msgid ""
+"This behaviour may not seem immediately useful to you now - but it will be "
+"very handy when we start to live code..."
+msgstr ""
+"Det här beteendet kanske inte verkar särskilt användbart just nu, men det "
+"blir till stor hjälp när vi börjar programmera live …"
+
+#: 05.5-Functions.md:1
+msgid "5.5 Functions"
+msgstr "5.5 Funktioner"
+
+#: 05.5-Functions.md:3
+msgid "Functions"
+msgstr "Funktioner"
+
+#: 05.5-Functions.md:5
+msgid ""
+"Once you start writing lots of code, you may wish to find a way to organise "
+"and structure things to make them tidier and easier to understand. Functions"
+" are a very powerful way to do this. They give us the ability to give a name"
+" to a bunch of code. Let's take a look."
+msgstr ""
+"När du börjar skriva mycket kod kanske du vill hitta sätt att ordna och "
+"strukturera den så att den blir prydligare och lättare att förstå. "
+"Funktioner är ett kraftfullt sätt att göra det. Med dem kan vi ge ett namn "
+"åt en samling kodrader. Vi tar en titt."
+
+#: 05.5-Functions.md:10
+msgid "Defining functions"
+msgstr "Definiera funktioner"
+
+#: 05.5-Functions.md:12
+#, no-wrap
+msgid ""
+"define :foo do\n"
+"  play 50\n"
+"  sleep 1\n"
+"  play 55\n"
+"  sleep 2\n"
+"end"
+msgstr ""
+"define :foo do\n"
+"  play 50\n"
+"  sleep 1\n"
+"  play 55\n"
+"  sleep 2\n"
+"end"
+
+#: 05.5-Functions.md:21
+msgid ""
+"Here, we've defined a new function called `foo`. We do this with our old "
+"friend the do/end block and the magic word `define` followed by the name we "
+"wish to give to our function. We didn't have to call it `foo`, we could have"
+" called it anything we want such as `bar`, `baz` or ideally something "
+"meaningful to you like `main_section` or `lead_riff`."
+msgstr ""
+"Här har vi definierat en ny funktion som heter `foo`. Vi gör det med vårt "
+"gamla bekanta do/end-block och det magiska ordet `define` följt av namnet vi"
+" vill ge funktionen. Vi behövde inte kalla den `foo`. Den kunde ha hetat vad"
+" som helst, till exempel `bar`, `baz` eller helst något som betyder något "
+"för dig, som `main_section` eller `lead_riff`."
+
+#: 05.5-Functions.md:31
+msgid "Calling functions"
+msgstr "Anropa funktioner"
+
+#: 05.5-Functions.md:33
+msgid ""
+"Once we have defined our function we can call it by just writing its name:"
+msgstr ""
+"När vi har definierat funktionen kan vi anropa den genom att bara skriva "
+"dess namn:"
+
+#: 05.5-Functions.md:36
+#, no-wrap
+msgid ""
+"define :foo do\n"
+"  play 50\n"
+"  sleep 1\n"
+"  play 55\n"
+"  sleep 0.5\n"
+"end\n"
+"foo\n"
 "sleep 1\n"
-"play 50"
-
-#: 05.4-Threads.md:142
-msgid ""
-"Notice how the middle sound was different to the others? The `use_synth` "
-"statement only affected the thread it was in and not the outer main run "
-"thread."
+"2.times do\n"
+"  foo\n"
+"end"
 msgstr ""
-"Märkte du att det mittersta ljudet skilde sig från de andra? Satsen "
-"`use_synth` påverkade bara tråden den fanns i och inte den yttre "
-"huvudtråden."
+"define :foo do\n"
+"  play 50\n"
+"  sleep 1\n"
+"  play 55\n"
+"  sleep 0.5\n"
+"end\n"
+"foo\n"
+"sleep 1\n"
+"2.times do\n"
+"  foo\n"
+"end"
 
-#: 05.4-Threads.md:146
-msgid "Inheritance"
-msgstr "Arv"
-
-#: 05.4-Threads.md:148
+#: 05.5-Functions.md:53
 msgid ""
-"When you create a new thread with `in_thread`, the new thread will "
-"automatically inherit all of the current settings from the current thread. "
-"Let's see that:"
+"We can even use `foo` inside iteration blocks or anywhere we may have "
+"written `play` or `sample`. This gives us a great way to express ourselves "
+"and to create new meaningful words for use in our compositions."
 msgstr ""
-"När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella"
-" inställningar från den befintliga tråden. Vi tittar på det:"
+"Vi kan till och med använda `foo` inuti iterationsblock eller överallt där "
+"vi annars skulle ha skrivit `play` eller `sample`. Det ger oss ett fint sätt"
+" att uttrycka oss och skapa nya meningsfulla ord för våra kompositioner."
+
+#: 05.5-Functions.md:57
+msgid "Functions are remembered across runs"
+msgstr "Funktioner sparas mellan körningar"
+
+#: 05.5-Functions.md:59
+msgid ""
+"So far, every time you've pressed the Run button, Sonic Pi has started from "
+"a completely blank slate. It knows nothing except for what is in the buffer."
+" You can't reference code in another buffer or another thread. However, "
+"functions change that. When you define a function, Sonic Pi *remembers* it. "
+"Let's try it. Delete all the code in your buffer and replace it with:"
+msgstr ""
+"Hittills har Sonic Pi börjat från ett helt tomt blad varje gång du tryckt på"
+" Kör. Programmet känner bara till det som finns i bufferten. Du kan inte "
+"hänvisa till kod i en annan buffert eller tråd. Funktioner ändrar dock på "
+"detta. När du definierar en funktion *minns* Sonic Pi den. Vi provar. Ta "
+"bort all kod i bufferten och ersätt den med:"
+
+#: 05.5-Functions.md:66
+#, no-wrap
+msgid "foo"
+msgstr "foo"
+
+#: 05.5-Functions.md:70
+msgid ""
+"Press the Run button - and hear your function play. Where did the code go? "
+"How did Sonic Pi know what to play? Sonic Pi just remembered your function -"
+" so even after you deleted it from the buffer, it remembered what you had "
+"typed. This behaviour only works with functions created using `define` (and "
+"`defonce`)."
+msgstr ""
+"Tryck på Kör och lyssna på funktionen. Vart tog koden vägen? Hur visste "
+"Sonic Pi vad som skulle spelas? Sonic Pi mindes helt enkelt funktionen. Även"
+" när du tog bort den ur bufferten mindes programmet vad du hade skrivit. Det"
+" här fungerar bara med funktioner som skapats med `define` och `defonce`."
+
+#: 05.5-Functions.md:76
+msgid "Parameterised functions"
+msgstr "Funktioner med parametrar"
+
+#: 05.5-Functions.md:78
+msgid ""
+"You might be interested in knowing that just like you can pass min and max "
+"values to `rrand`, you can teach your functions to accept arguments. Let's "
+"take a look:"
+msgstr ""
+"Du kanske vill veta att du kan lära dina funktioner att ta emot argument, "
+"precis som du kan skicka lägsta och högsta värden till `rrand`. Vi tar en "
+"titt:"
+
+#: 05.5-Functions.md:82
+#, no-wrap
+msgid ""
+"define :my_player do |n|\n"
+"  play n\n"
+"end\n"
+"my_player 80\n"
+"sleep 0.5\n"
+"my_player 90"
+msgstr ""
+"define :my_player do |n|\n"
+"  play n\n"
+"end\n"
+"my_player 80\n"
+"sleep 0.5\n"
+"my_player 90"
+
+#: 05.5-Functions.md:92
+msgid ""
+"This isn't very exciting, but it illustrates the point. We've created our "
+"own version of `play` called `my_player` which is parameterised."
+msgstr ""
+"Det här är kanske inte så spännande, men det visar principen. Vi har skapat "
+"en egen version av `play` som heter `my_player` och tar en parameter."

@@ -5003,5 +5003,486 @@
     "new": [
       "När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella inställningar från den befintliga tråden. Vi tittar på det:"
     ]
+  },
+  {
+    "id": 7054715,
+    "context": "7054715",
+    "source": [
+      "use_synth :tb303\nplay 50\nsleep 1\nin_thread do\n  play 55\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :tb303\nplay 50\nsleep 1\nin_thread do\n  play 55\nend"
+    ]
+  },
+  {
+    "id": 7054716,
+    "context": "7054716",
+    "source": [
+      "Notice how the second note is played with the `:tb303` synth even though it was played from a separate thread? Any of the settings modified with the various `use_*` functions will behave in the same way."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Märkte du att den andra tonen spelas med synten `:tb303` trots att den spelades i en separat tråd? Alla inställningar som ändras med de olika funktionerna `use_*` fungerar på samma sätt."
+    ]
+  },
+  {
+    "id": 7054717,
+    "context": "7054717",
+    "source": [
+      "When threads are created, they inherit all the settings from their parent but they don't share any changes back."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När trådar skapas ärver de alla inställningar från sin förälder, men de delar inte tillbaka sina ändringar."
+    ]
+  },
+  {
+    "id": 7054718,
+    "context": "7054718",
+    "source": [
+      "Naming Threads"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Namnge trådar"
+    ]
+  },
+  {
+    "id": 7054719,
+    "context": "7054719",
+    "source": [
+      "Finally, we can give our threads names:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till sist kan vi ge våra trådar namn:"
+    ]
+  },
+  {
+    "id": 7054720,
+    "context": "7054720",
+    "source": [
+      "in_thread(name: :bass) do\n  loop do\n    use_synth :prophet\n    play chord(:e2, :m7).choose, release: 0.6\n    sleep 0.5\n  end\nend\nin_thread(name: :drums) do\n  loop do\n    sample :elec_snare\n    sleep 1\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread(name: :bass) do\n  loop do\n    use_synth :prophet\n    play chord(:e2, :m7).choose, release: 0.6\n    sleep 0.5\n  end\nend\nin_thread(name: :drums) do\n  loop do\n    sample :elec_snare\n    sleep 1\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054721,
+    "context": "7054721",
+    "source": [
+      "Look at the log pane when you run this code. See how the log reports the name of the thread with the message?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta i loggpanelen när du kör koden. Ser du hur loggen visar trådens namn tillsammans med meddelandet?"
+    ]
+  },
+  {
+    "id": 7054722,
+    "context": "7054722",
+    "source": [
+      "[Run 36, Time 4.0, Thread :bass]\n |- synth :prophet, {release: 0.6, note: 47}"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "[Run 36, Time 4.0, Thread :bass]\n |- synth :prophet, {release: 0.6, note: 47}"
+    ]
+  },
+  {
+    "id": 7054723,
+    "context": "7054723",
+    "source": [
+      "Only One Thread per Name Allowed"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Bara en tråd per namn"
+    ]
+  },
+  {
+    "id": 7054724,
+    "context": "7054724",
+    "source": [
+      "One last thing to know about named threads is that only one thread of a given name may be running at the same time. Let's explore this. Consider the following code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En sista sak att veta om namngivna trådar är att bara en tråd med ett visst namn får köras åt gången. Vi undersöker det med följande kod:"
+    ]
+  },
+  {
+    "id": 7054725,
+    "context": "7054725",
+    "source": [
+      "in_thread do\n  loop do\n    sample :loop_amen\n    sleep sample_duration :loop_amen\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do\n    sample :loop_amen\n    sleep sample_duration :loop_amen\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054726,
+    "context": "7054726",
+    "source": [
+      "Go ahead and paste that into a buffer and press the Run button. Press it again a couple of times. Listen to the cacophony of multiple amen breaks looping out of time with each other. Ok, you can press Stop now."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Klistra in koden i en buffert och tryck på Kör. Tryck en gång till, och sedan ytterligare några gånger. Lyssna på kakofonin när flera amen break-loopar spelas ur takt med varandra. Så där, nu kan du trycka på Stopp."
+    ]
+  },
+  {
+    "id": 7054727,
+    "context": "7054727",
+    "source": [
+      "This is the behaviour we've seen again and again - if you press the Run button, sound layers on top of any existing sound. Therefore if you have a loop and press the Run button three times, you'll have three layers of loops playing simultaneously."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här beteendet har vi sett gång på gång. När du trycker på Kör läggs ljudet ovanpå det som redan spelas. Har du en loop och trycker på Kör tre gånger spelas tre lager av loopen samtidigt."
+    ]
+  },
+  {
+    "id": 7054728,
+    "context": "7054728",
+    "source": [
+      "However, with named threads it is different:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Med namngivna trådar är det däremot annorlunda:"
+    ]
+  },
+  {
+    "id": 7054729,
+    "context": "7054729",
+    "source": [
+      "in_thread(name: :amen) do\n  loop do\n    sample :loop_amen\n    sleep sample_duration :loop_amen\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread(name: :amen) do\n  loop do\n    sample :loop_amen\n    sleep sample_duration :loop_amen\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054730,
+    "context": "7054730",
+    "source": [
+      "Try pressing the Run button multiple times with this code. You'll only ever hear one amen break loop. You'll also see this in the log:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova att trycka på Kör flera gånger med den här koden. Du hör ändå bara en amen break-loop. Det här visas också i loggen:"
+    ]
+  },
+  {
+    "id": 7054731,
+    "context": "7054731",
+    "source": [
+      "==> Skipping thread creation: thread with name :amen already exists."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "==> Skipping thread creation: thread with name :amen already exists."
+    ]
+  },
+  {
+    "id": 7054732,
+    "context": "7054732",
+    "source": [
+      "Sonic Pi is telling you that a thread with the name `:amen` is already playing, so it's not creating another."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sonic Pi talar om att en tråd med namnet `:amen` redan spelas och att ingen ny tråd skapas."
+    ]
+  },
+  {
+    "id": 7054733,
+    "context": "7054733",
+    "source": [
+      "This behaviour may not seem immediately useful to you now - but it will be very handy when we start to live code..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här beteendet kanske inte verkar särskilt användbart just nu, men det blir till stor hjälp när vi börjar programmera live …"
+    ]
+  },
+  {
+    "id": 7054734,
+    "context": "7054734",
+    "source": [
+      "5.5 Functions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5.5 Funktioner"
+    ]
+  },
+  {
+    "id": 7054735,
+    "context": "7054735",
+    "source": [
+      "Functions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Funktioner"
+    ]
+  },
+  {
+    "id": 7054736,
+    "context": "7054736",
+    "source": [
+      "Once you start writing lots of code, you may wish to find a way to organise and structure things to make them tidier and easier to understand. Functions are a very powerful way to do this. They give us the ability to give a name to a bunch of code. Let's take a look."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du börjar skriva mycket kod kanske du vill hitta sätt att ordna och strukturera den så att den blir prydligare och lättare att förstå. Funktioner är ett kraftfullt sätt att göra det. Med dem kan vi ge ett namn åt en samling kodrader. Vi tar en titt."
+    ]
+  },
+  {
+    "id": 7054737,
+    "context": "7054737",
+    "source": [
+      "Defining functions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Definiera funktioner"
+    ]
+  },
+  {
+    "id": 7054738,
+    "context": "7054738",
+    "source": [
+      "define :foo do\n  play 50\n  sleep 1\n  play 55\n  sleep 2\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :foo do\n  play 50\n  sleep 1\n  play 55\n  sleep 2\nend"
+    ]
+  },
+  {
+    "id": 7054739,
+    "context": "7054739",
+    "source": [
+      "Here, we've defined a new function called `foo`. We do this with our old friend the do/end block and the magic word `define` followed by the name we wish to give to our function. We didn't have to call it `foo`, we could have called it anything we want such as `bar`, `baz` or ideally something meaningful to you like `main_section` or `lead_riff`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här har vi definierat en ny funktion som heter `foo`. Vi gör det med vårt gamla bekanta do/end-block och det magiska ordet `define` följt av namnet vi vill ge funktionen. Vi behövde inte kalla den `foo`. Den kunde ha hetat vad som helst, till exempel `bar`, `baz` eller helst något som betyder något för dig, som `main_section` eller `lead_riff`."
+    ]
+  },
+  {
+    "id": 7054741,
+    "context": "7054741",
+    "source": [
+      "Calling functions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Anropa funktioner"
+    ]
+  },
+  {
+    "id": 7054742,
+    "context": "7054742",
+    "source": [
+      "Once we have defined our function we can call it by just writing its name:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När vi har definierat funktionen kan vi anropa den genom att bara skriva dess namn:"
+    ]
+  },
+  {
+    "id": 7054743,
+    "context": "7054743",
+    "source": [
+      "define :foo do\n  play 50\n  sleep 1\n  play 55\n  sleep 0.5\nend\nfoo\nsleep 1\n2.times do\n  foo\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :foo do\n  play 50\n  sleep 1\n  play 55\n  sleep 0.5\nend\nfoo\nsleep 1\n2.times do\n  foo\nend"
+    ]
+  },
+  {
+    "id": 7054744,
+    "context": "7054744",
+    "source": [
+      "We can even use `foo` inside iteration blocks or anywhere we may have written `play` or `sample`. This gives us a great way to express ourselves and to create new meaningful words for use in our compositions."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan till och med använda `foo` inuti iterationsblock eller överallt där vi annars skulle ha skrivit `play` eller `sample`. Det ger oss ett fint sätt att uttrycka oss och skapa nya meningsfulla ord för våra kompositioner."
+    ]
+  },
+  {
+    "id": 7054745,
+    "context": "7054745",
+    "source": [
+      "Functions are remembered across runs"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Funktioner sparas mellan körningar"
+    ]
+  },
+  {
+    "id": 7054746,
+    "context": "7054746",
+    "source": [
+      "So far, every time you've pressed the Run button, Sonic Pi has started from a completely blank slate. It knows nothing except for what is in the buffer. You can't reference code in another buffer or another thread. However, functions change that. When you define a function, Sonic Pi *remembers* it. Let's try it. Delete all the code in your buffer and replace it with:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hittills har Sonic Pi börjat från ett helt tomt blad varje gång du tryckt på Kör. Programmet känner bara till det som finns i bufferten. Du kan inte hänvisa till kod i en annan buffert eller tråd. Funktioner ändrar dock på detta. När du definierar en funktion *minns* Sonic Pi den. Vi provar. Ta bort all kod i bufferten och ersätt den med:"
+    ]
+  },
+  {
+    "id": 7054747,
+    "context": "7054747",
+    "source": [
+      "foo"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "foo"
+    ]
+  },
+  {
+    "id": 7054748,
+    "context": "7054748",
+    "source": [
+      "Press the Run button - and hear your function play. Where did the code go? How did Sonic Pi know what to play? Sonic Pi just remembered your function - so even after you deleted it from the buffer, it remembered what you had typed. This behaviour only works with functions created using `define` (and `defonce`)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck på Kör och lyssna på funktionen. Vart tog koden vägen? Hur visste Sonic Pi vad som skulle spelas? Sonic Pi mindes helt enkelt funktionen. Även när du tog bort den ur bufferten mindes programmet vad du hade skrivit. Det här fungerar bara med funktioner som skapats med `define` och `defonce`."
+    ]
+  },
+  {
+    "id": 7054749,
+    "context": "7054749",
+    "source": [
+      "Parameterised functions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Funktioner med parametrar"
+    ]
+  },
+  {
+    "id": 7054750,
+    "context": "7054750",
+    "source": [
+      "You might be interested in knowing that just like you can pass min and max values to `rrand`, you can teach your functions to accept arguments. Let's take a look:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kanske vill veta att du kan lära dina funktioner att ta emot argument, precis som du kan skicka lägsta och högsta värden till `rrand`. Vi tar en titt:"
+    ]
+  },
+  {
+    "id": 7054751,
+    "context": "7054751",
+    "source": [
+      "define :my_player do |n|\n  play n\nend\nmy_player 80\nsleep 0.5\nmy_player 90"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "define :my_player do |n|\n  play n\nend\nmy_player 80\nsleep 0.5\nmy_player 90"
+    ]
+  },
+  {
+    "id": 7054752,
+    "context": "7054752",
+    "source": [
+      "This isn't very exciting, but it illustrates the point. We've created our own version of `play` called `my_player` which is parameterised."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här är kanske inte så spännande, men det visar principen. Vi har skapat en egen version av `play` som heter `my_player` och tar en parameter."
+    ]
   }
 ]
