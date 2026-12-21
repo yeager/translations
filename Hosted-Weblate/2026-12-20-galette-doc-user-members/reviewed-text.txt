@@ -1,0 +1,145 @@
+Medlemshantering
+Vi börjar med att skapa en ny medlem. Precis som överallt i Galette har obligatoriska fält en röd ram. Övriga är valfria. Sidans olika delar (`Identitet`, `Kontaktuppgifter`, `Galette-relaterade uppgifter` och eventuellt `Dynamiska fält`) kan fällas ihop genom att klicka på respektive rubrik.
+Avsnittet `Identitet` när en medlem läggs till
+Avsnittet `Identitet` när en medlem redigeras
+För datumfält kan du öppna en kalender:
+Datumval
+När en medlem eller något annat objekt sparas i Galette läses sidan in på nytt med alla uppgifter du angett, utom lösenord.
+Bild
+En bild i JPEG-, PNG-, GIF- eller WebP-format kan läggas till på varje medlemskort. När **Tvinga bildförhållande för medlemmar** är markerat i :ref:`inställningarna <man_preferences>` ändras bildernas storlek och de beskärs till det valda förhållandet. Alternativet **Beskärningsfokus** i formuläret anger vilken del av bilden som ska behållas.
+Duplicera och ta bort
+Från ett medlemskort öppnar **Duplicera** formuläret för en ny medlem med den nuvarande medlemmens uppgifter. Det är användbart för medlemmar i samma familj eller företag.
+Medlemmar kan tas bort en i taget via listans åtgärder eller flera samtidigt via menyn **För markeringen:**.
+När en medlem tas bort försvinner även personens bild, bidrag, transaktioner, påminnelser och värden i dynamiska fält samt medlemskap i grupper. Detta kan inte ångras. För att bevara föreningens historik kan du i stället inaktivera kontot.
+Medlemslista
+I medlemslistan kan du
+filtrera och sortera medlemmar,
+visa medlemskort,
+ta bort medlemmar,
+skicka utskick,
+skapa adressetiketter i PDF-format,
+skapa närvarolistor i PDF-format,
+skapa medlemskort i PDF-format,
+exportera till CSV.
+Varje åtgärd för en enskild medlem finns samlad i slutet av raden. Åtgärder för flera valda medlemmar finns i menyn **För markeringen:** ovanför listan. Insticksmoduler kan lägga till poster på båda ställena.
+Filtrera och välj medlemmar
+Filtrering av medlemslistan beskrivs i :ref:`avsnittet om sökning <search_galette>`. Alla alternativen kan användas med åtgärder för markeringen.
+Massändringar
+Medlemmar som markerats i listan kan delvis redigeras på en gång.
+Ändra markerade medlemmar
+Bara fält med en markerad kryssruta i början av raden ändras. En sammanfattning visas.
+Sammanfattning av ändringar
+Sortering
+Medlemslistan kan sorteras efter följande fält:
+namn,
+smeknamn,
+status,
+bidragsstatus,
+ändringsdatum,
+dynamiska fält som visas i listan, utom upprepningsbara fält och fritextfält.
+I listan markerar en grön ikon **sponsorer**, medlemmar som donerat under den aktuella perioden. Länken **Visa teckenförklaring** förklarar alla ikoner i listan.
+Oftast är resultatet självklart. Observera att sortering efter `status` använder statusens prioritet och att `contribution status` använder skapandedatum, avgiftsbefrielse och förfallodatum.
+Medlemmar vars dynamiska fält är tomt hamnar alltid sist, oavsett sorteringsriktning. Ett valfält sorteras enligt ordningen på alternativen, inte alfabetiskt.
+Konfigurera CSV-fält
+Som standard innehåller CSV-exporten av valda medlemmar samma fält som visas på skärmen. Du kan ändra detta genom att själv ange vilka fält som ska exporteras i filen ``galette/config/local_export_fields.inc.php``. Om du exempelvis bara vill ha identifierare, förnamn och efternamn kan filen se ut så här:
+E-postutskick
+Från Galette kan du skicka utskick till ett urval av medlemmar. Varje skickat utskick lagras så att det kan återanvändas. Du kan välja ett lagrat utskick som mall och hämta listan över valda medlemmar, ämnesraden och innehållet.
+Medlemmar valda för utskick
+Med knappen **Hantera valda medlemmar** kan du ändra mottagarna från utskicksformuläret. Sök efter namn eller ID för att lägga till en medlem, eller ta bort någon från listan. Ändringarna tillämpas när de bekräftas.
+Hantera mottagare
+Utskick skickas alltid med avsändarnamnet och adressen som anges i :ref:`e-postinställningarna <pref_email>`. De kan inte längre ändras när du skickar ett utskick.
+När ämnet har fyllts i kan du arbeta med innehållet. Du kan skicka e-post som ren text eller HTML. HTML-meddelanden är ofta inte att föredra. En enkel visuell HTML-redigerare finns.
+När HTML-redigeraren aktiveras markeras kryssrutan för HTML-taggar automatiskt. Kom ihåg att markera den om du vill skicka HTML utan redigeraren.
+Även om Galette kan skicka HTML-e-post avråds det. Meddelandena blir mycket längre utan större nytta, och vissa läser sin e-post som ren text. Därför tillhandahåller Galette **alltid** en textversion av HTML-meddelanden.
+Varje bilaga har en egen maximal storlek som du kan :ref:`ändra på sidan för avancerad konfiguration <upload_sizes>`.
+Knappen `Förhandsgranska` låter dig förhandsgranska meddelandet innan det skickas.
+Förhandsgranska meddelande
+Du kan avbryta utskicket med knappen `Avbryt utskick`, så tas det bort från sessionen. Vill du behålla det längre kan du använda knappen `Spara`. Då lagras det i utskickslistan och kan hämtas senare.
+Skicka stora utskick
+Som standard är ett utskick ett enda meddelande som skickas direkt med alla mottagare som dold kopia. E-postservrar begränsar dock vad ett meddelande får innehålla och hur snabbt du får skicka.
+Din ”personliga” SMTP-leverantör är ofta ett dåligt val. Särskilda tjänster passar bättre för stora utskick.
+Även en särskild tjänst kan ha gränser.
+Galettes :ref:`sändningsgränser <mail_throttling>` ändrar vad som händer när du bekräftar utskicket:
+om en **batchstorlek** anges delar Galette upp mottagarna i flera meddelanden med högst det antalet och väntar den angivna tiden mellan dem. Sändningen förblir synkron och bekräftelsen kommer när allt har skickats,
+om en **tim- eller dygnsgräns** anges kan allt inte längre skickas på en gång. Galette lagrar utskicket, köar en post per mottagare och öppnar en sida som visar förloppet.
+Förloppssidan skickar utskicket i omgångar och visar hur långt det kommit, hur många mottagare som fått meddelandet, återstår eller misslyckats samt hur mycket av kvoten som använts. Låt sidan vara öppen tills den meddelar att utskicket är klart.
+Ett utskick halvvägs genom kön
+Inget går förlorat om du stänger sidan eller om kvoten tar slut före slutet. Kön lagras i databasen. Sidan meddelar då att sändningen återupptas senare. Återstående meddelanden skickas när du öppnar utskicket igen eller med hjälp av en :ref:`köhanterare som körs utanför webbläsaren <mailing_queue_cron>`.
+Ett köat utskick lagras genast i historiken och räknas som **skickat** först när den sista mottagaren lämnat kön.
+Utskickshistorik
+När du påbörjar ett utskick lagras det i sessionen. Sessionen avslutas när användaren loggar ut eller efter serverns tidsgräns. Utskickshistoriken lagrar utskicket i databasen så att det alltid finns tillgängligt senare.
+Varje skickat utskick lagras i databasen och kan användas som mall för ett nytt. Då skapas ett nytt utskick med uppgifter från historiken och originalet behålls oförändrat.
+Utskick kan sparas innan de skickas och då fortsätta senare. Om du använder historiken för ett utkast ersätts originalposten när det skickas.
+När du använder en befintlig historikpost används följande uppgifter:
+mottagare,
+ämne,
+meddelande,
+markering för HTML eller text.
+CSV-importer
+Mall
+Importmallen anger fälten och deras ordning i en CSV-fil. Vid import används den aktuella mallen för att kontrollera filens giltighet.
+Standardmall för import
+Konfigurera importmallen
+När du valt fälten klickar du på knappen `Spara ny mall`.
+Medlemmarnas dynamiska fält kan också importeras, utom filfält. Ett :ref:`upprepningsbart fält <dynamic_fields_repeat>` får en kolumn per värde. Ett fält utan gräns får 10 kolumner.
+Grupper
+När minst en grupp finns kan två ytterligare fält läggas till i mallen:
+**Grupper**: grupperna medlemmen tillhör,
+**Ansvarade grupper**: grupperna medlemmen ansvarar för.
+Flera grupper i samma cell skiljs åt med ett lodstreck (``|``), till exempel ``Section 33|Section 47``. En grupp kan anges
+**med sitt namn**, om ingen annan grupp har samma namn,
+**med sitt fullständiga namn** annars, med överordnade grupper följda av ett snedstreck med mellanslag på båda sidor, exempelvis ``Federation / Section 33``.
+En okänd grupp eller ett namn som flera grupper delar stoppar importen. Felmeddelandet anger raden och, om namnet delas, de fullständiga namnen att välja mellan. En tom cell kopplar inte medlemmen till någon grupp.
+Rubrikerna i en CSV-export är översatta medan importen bara utgår från kolumnordningen i mallen. En exporterad fil måste därför anpassas innan den kan importeras igen.
+Import
+Om du vill importera en mycket stor fil kan du lägga den i katalogen ``galette/data/imports`` med en FTP-klient eller dela upp den i flera mindre filer som du importerar en i taget.
+Uppladdade filer listas i avsnittet `Befintliga filer`. Du kan visa, ta bort eller importera dem:
+Välj och importera fil
+Kryssrutan `prova körning` (markerad som standard) testar att filens data är giltiga, till exempel att obligatoriska fält är ifyllda och formateringen är rätt, utan att lagra något i databasen.
+Om en rad är felaktig lagras inget från filen i databasen. Det rekommenderas ändå att först göra en provkörning för att rätta alla fel före importen.
+Galette visar felmeddelanden om något går fel, både vid provkörning och vanlig körning. En lyckad provkörning innebär att inget har lagrats.
+Du kan få se att obligatoriska fält saknas även om importen verkar korrekt. Det kan hända om alla fält du gjort obligatoriska i Galettes konfiguration inte finns i importmallen.
+Kopplingar mellan medlemmar
+Systemet gör det också möjligt att hämta vissa uppgifter från den överordnade medlemmen vid utskick eller utskrift av etiketter. För underordnade medlemmar blir e-postadress och postadress automatiskt valfria oavsett konfigurationen. Saknade uppgifter hämtas från den överordnade medlemmen.
+Återställ en andra faktor
+Kontrollera vem som ber om detta. En återställning av den andra faktorn tar bort ett skydd, och ett telefonsamtal från någon som påstår sig vara medlem kan användas för att få skyddet borttaget. Återställningen registreras i historiken med vem som gjorde den och för vem.
+Agera som en annan användare
+Som superadministratör ser du en extra ikon i medlemslistan som låter dig logga in som den valda användaren utan dennes inloggningsuppgifter. Då kan du återskapa problemet och rätta det eller samla uppgifter för en felrapport till utvecklarna.
+En av de första vyerna du möter efter installation, inloggning och kontrollpanel är medlemslistan, en central del av systemet. Just nu är listan förstås tom :)
+För att skicka ett nytt utskick väljer du medlemmar i listan och sedan **E-post** i menyn **För markeringen:** ovanför listan. Om några saknar e-postadress erbjuder Galette dig att skriva ut motsvarande etiketter.
+Du kan också lägga till bilagor genom att klicka på knappen `Bläddra` i avsnittet för bilagor. Om webbläsaren stöder det kan du lägga till flera filer samtidigt med tangenterna `Shift` och `Ctrl`. Alla bilagor lagras på disken i en katalog som får utskickets identifierare som namn automatiskt från databasen.
+Påbörjade utskick lagras i sessionen så att de kan hämtas senare. När ett utskick pågår visas en ikon i sidornas rubriker med en länk dit.
+Förloppssidan är det enda ett köat utskick *behöver*. Galette erbjuder alternativa sätt att :ref:`tömma e-postkön <mailing_queue_cron>`, vilket vi verkligen rekommenderar ;-)
+bilagor,
+Medlemsuppgifter kan importeras från en fördefinierad mall. Det finns en standardmall som du kan anpassa efter behov via menyposten `Importer`.
+Du kan koppla flera medlemmar till en ”överordnad” medlem. Det kan användas för exempelvis familjer eller medlemmar i samma företag. Du når underordnade medlemmar från den överordnade och tvärtom.
+Du kan lägga till hur många underordnade som helst för en medlem, men en underordnad kan inte bli överordnad.
+Medlemmar utan e-postadress kan inte använda funktionen för att hämta lösenordet. Kravet på unika e-postadresser i databasen påverkas inte.
+Vissa problem kan bero på ett visst konto, dess åtkomsträttigheter eller grupper. Då händer det tyvärr ofta att inloggningsuppgifter skickas i oskyddad e-post. Det bör undvikas.
+Medlemskort
+Utöver formulärets uppgifter listar medlemskortet grupper som medlemmen tillhör eller ansvarar för och, för dem som får hantera roller, tilldelade :ref:`roller <roles>`. När kartor är aktiverade visas medlemmens :ref:`position <maps_positions>` bredvid kortet.
+massändringar,
+lägg till bidrag för flera.
+Exporten avslutas med två kolumner som listar varje medlems grupper: `Grupper` och `Ansvarade grupper`. Grupper skrivs med fullständigt namn (``Överordnad / Underordnad``) och skiljs åt med lodstreck (``|``), det format som :ref:`importen <csv_imports_groups>` förväntar sig. Användare vars roller bara gäller vissa grupper ser bara dessa grupper. Använd nycklarna ``groups`` och ``groups_managed`` för att behålla kolumnerna i filen ``local_export_fields.inc.php``.
+Bara filer vars filändelse finns i listan över :ref:`tillåtna filändelser <upload_extensions>` kan bifogas.
+Bidrag kan importeras från samma sida. Se :ref:`CSV-import av bidrag <contributions_csv_import>`.
+Klicka på knappen `Konfigurera importmall` i gränssnittet för att konfigurera mallen.
+Om den föreslagna mallen inte passar öppnar du fliken `Ändra mall` och väljer fält:
+På fliken för aktuell mall kan du hämta en tom mall med knappen `Skapa tom CSV-fil`. Du kan ändra mallen eller ta bort den för att återgå till standardmallen.
+När du hämtat och fyllt i den tomma filen laddar du upp den med formuläret `Ladda upp ny fil`. Galette kontrollerar då att filändelsen är ``csv`` eller ``txt`` och att storleken inte överskrider :ref:`maxstorleken för importer <upload_sizes>` (2 Mo som standard).
+Att koppla en medlem till en överordnad eller koppla loss medlemmen kräver behörigheten *Hantera medlemmars administrativa uppgifter*, se :ref:`roller <roles>`.
+En medlem som förlorat enheten som beräknar koderna och inte heller har någon :ref:`återställningskod <man_2fa>` kvar kan inte längre logga in. Från medlemssidan kan användare med behörigheten *Skicka nya lösenordslänkar till medlemmar, återställ deras tvåfaktorsautentisering* återställa den andra faktorn. Som standard har administratörer och personal behörigheten, se :ref:`roller <roles>`. Hemligheten och återstående återställningskoder tas bort och medlemmen loggar in med enbart lösenord tills funktionen aktiveras igen.
+En återställning gäller alltid nedåt i behörighetshierarkin. Din egen andra faktor kan inte återställas här. Använd din egen sida, som först begär en kod, så att någon som hittar en öppen session inte kan ta bort skyddet. Bara en administratör kan återställa personalens och bara superadministratören kan återställa en administratörs.
+Medlemmar med samma namn
+Galette kontrollerar att ingen annan medlem har samma namn innan en medlem läggs till eller när för- eller efternamnet ändras. Namnen jämförs oavsett skiftläge, accenter, bindestreck, apostrofer och mellanslag, och för- och efternamn kan byta plats. ”Jean-Pierre Dupont” och ”DUPONT jean pierre” räknas som samma namn.
+Om sådana medlemmar finns sparas inget. Formuläret visas igen med uppgifterna du angav och medlemmarna listas ovanför:
+varje medlem länkar till sitt kort som öppnas i en ny flik och visar födelsedatum om det är känt. **Samma födelsedatum** markerar dem som föddes samma dag,
+medlemmar du inte får se, exempelvis utanför grupperna du ansvarar för, räknas bara utan namn,
+markera **Detta är en annan person, spara ändå** och spara igen för att lägga till medlemmen.
+En medlem som registrerar sig via de offentliga sidorna eller lägger till ett av sina barn varnas aldrig. Medlemmen sparas utan besked om att namnet redan finns. Medlemmar med samma namn registreras då i historiken och listas i e-postmeddelandet till administratörerna.
+Kontrollen kan stängas av i :ref:`inställningarna <pref_parameters>`.
+Rader med samma namn som en befintlig medlem eller en tidigare rad i filen listas också, med samma jämförelse som i :ref:`medlemsformuläret <member_homonyms>`. **Rader med samma namn som en medlem** anger vad som ska göras med dem:
+**Stoppa och lista dem**, standard: inget importeras. Varje rad listas med medlemmarna eller raderna som har samma namn,
+**Hoppa över dem**: övriga rader importeras. Överhoppade rader listas och räknas,
+**Importera dem ändå**: raderna importeras som alla andra och listas fortfarande.
+En provkörning fungerar som importen skulle göra. Galette minns valet till nästa import. Valet visas inte när kontrollen är avstängd i :ref:`inställningarna <pref_parameters>`.

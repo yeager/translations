@@ -1,0 +1,100 @@
+Roller
+Vad en användare får göra i Galette beskrivs med **behörigheter**, till exempel *Visa medlemmar*, *Skapa bidrag* eller *Skicka utskick*. Behörigheter tilldelas inte användare en och en. De samlas i **roller** som tilldelas medlemmar.
+Vissa roller tilldelas automatiskt utifrån medlemsuppgifter och motsvarar tidigare versioners åtkomstnivåer (medlemmar, gruppansvariga, personal och administratörer). Du kan ändra deras behörigheter och skapa egna roller, exempelvis för en kassör eller sekreterare, att tilldela valfria personer för alla grupper eller en enda grupp.
+Roller hanteras via **Konfiguration**, sedan **Roller**. Sidan kräver behörigheten *Hantera roller och deras behörigheter*, som bara administratörer har som standard.
+Systemroller
+Fem roller tilldelas utifrån medlemsuppgifter. De kan inte byta namn, tas bort eller tilldelas manuellt:
+Roll
+Tilldelas
+Ärver från
+**Medlem**
+alla inloggade medlemmar
+**Medlem med giltigt medlemskap**
+medlemmar vars konto är aktivt och vars medlemskap är giltigt
+Medlem
+**Gruppansvarig**
+gruppansvariga, endast för grupperna de ansvarar för
+**Personal**
+medlemmar med en personalstatus (ordförande, kassör, sekreterare ...)
+**Administratör**
+Personal
+En roll **ärver** sin överordnade rolls behörigheter. En administratör får alla personalens behörigheter och medlemmarnas. Sidan för en systemroll visar varifrån den kommer och listar administratörer, personal eller gruppansvariga som har den. Varje gruppansvarig visas en gång med alla grupper personen ansvarar för. **Medlem** och **Medlem med giltigt medlemskap** tilldelas nästan alla medlemmar. Deras sidor visar bara hur många som har dem.
+Vid en ny installation får systemrollerna vad de tidigare åtkomstnivåerna tillät:
+**Medlem** och **Medlem med giltigt medlemskap**: inga behörigheter. Medlemmar kan fortfarande visa och redigera sina egna uppgifter och se sina egna bidrag och transaktioner, se :ref:`nedan <roles_own>`,
+**Gruppansvarig**: visa medlemmarna och grupperna de ansvarar för, exportera medlemmarna som CSV, skriva ut deras kort, etiketter och närvarolistor samt exportera grupperna som PDF,
+**Personal**: allt som rör medlemmar utom *Skapa barnmedlemmar*, som ingen roll har som standard, samt bidrag, transaktioner, grupper, utskick och dokument, referenslistor (statusar, titlar, bidrags- och betalningstyper), e-postinnehåll och PDF-mallar, dataexporter, loggar och systeminformation,
+**Administratör**: dessutom tilldela medlemmar administratörsrättigheter och hantera inställningar, fältkonfiguration, autentiseringsbegränsningar, insticksmoduler och roller.
+Vid uppgradering får de vad dina tidigare inställningar tillät, se :ref:`roles_upgrade`.
+**Superadministratören** är ingen medlem och har ingen roll. Kontot har alltid alla behörigheter.
+Medlemmarnas egna uppgifter
+Vissa behörigheter gäller alltid medlemmens egna uppgifter, bidrag och transaktioner samt barnens. De märks **Alltid för egna uppgifter** i behörighetslistorna. Detta kan inte ändras. En medlem kan alltid se sitt eget kort även om rollen **Medlem** saknar behörigheter. Att skriva ut det egna medlemskortet beror fortfarande på inställningen **Tillåt medlemmar att skriva ut kort?**.
+Lista över roller och redigering
+Rollistan visar varje roll, rollen den ärver från, antalet behörigheter den ger (ärvda räknas inte) och hur många medlemmar som har den. Systemroller är markerade som sådana.
+Rollista
+Skriv ett namn längst ned i listan och använd **Lägg till** för att skapa en roll. Du kan välja vilken roll den ärver från. En roll kan ärva från en systemroll eller en annan roll du skapat. En överordnad roll som skulle få rollen att ärva från sig själv godtas inte.
+När du redigerar en roll visas dess namn, hur många behörigheter den ger inklusive ärvda, hur många den ärver och hur många medlemmar som har den. Pennikonerna byter namn på rollen och ändrar dess överordnade roll. Behörigheterna är samlade efter område, som medlemmar, bidrag, transaktioner, grupper, utskick och konfiguration. Varje avsnitt visar hur många behörigheter som beviljats och avsnitt med beviljade behörigheter är öppna. Aktivera de behörigheter rollen ska ge och välj **Spara**. Ärva behörigheter är aktiverade och kan inte stängas av här. Ändra den överordnade rollen i stället. För en systemroll kan bara behörigheterna ändras.
+Redigera roll, behörigheter efter område
+Insticksmoduler kan lägga till egna behörigheter inom ett eget område. Behörigheterna för en inaktiverad insticksmodul bevaras och återkommer när den aktiveras igen.
+När en ny behörighet tillkommer genom en senare aktiverad insticksmodul eller en ny Galette-version får systemrollerna den en gång enligt sina standardbehörigheter. Om du sedan tar bort den från en roll återställs den inte.
+Tilldela en roll
+Egna roller tilldelas från respektive redigeringssida i blocket **Medlemmar** bredvid behörigheterna. Välj en medlem, en grupp eller **Alla grupper** och använd **Tilldela roll**. Samma roll kan tilldelas en medlem för flera grupper. Papperskorgsikonen tar tillbaka en roll. Roller kan också tilldelas när du redigerar en medlem, se nedan.
+Medlemmar som tilldelats en roll
+Ändringarna gäller direkt. Medlemmen behöver inte logga in igen.
+Användare som får hantera roller ser dem på medlemskortet. Roller som beräknats från medlemsuppgifter har en kugghjulsikon och tilldelade roller visas i blått. Varje roll länkar till sin sida.
+Roller på ett medlemskort
+När du redigerar en befintlig medlem listar blocket **Roller** samma roller och varifrån de beräknade rollerna kommer. De kan inte ändras där. **Administratör** följer fältet *Galette Admin* i formuläret. Välj en egen roll, en grupp eller **Alla grupper** och använd **Lägg till**. Krysset tar tillbaka en tilldelad roll och **Avbryt** behåller den. Ändringarna sparas när medlemmen sparas. Blocket visas inte när du skapar en medlem. Tilldela roller när medlemmen har sparats.
+Roller när en medlem redigeras
+Roller för en grupp
+En roll för en grupp ger behörigheter bara för gruppens medlemmar, som för gruppansvariga, och gäller deras uppgifter, bidrag och transaktioner. Listorna över medlemmar, bidrag och transaktioner visar bara dessa medlemmar. Grupper ärvs inte. En roll för en grupp omfattar inte dess undergrupper.
+Vissa behörigheter gäller inte medlemmar: skapa grupper, bläddra bland skickade utskick, hantera dokument, inställningar, fältkonfiguration, referenslistor, e-postinnehåll och PDF-mallar, loggar, systeminformation, autentiseringsbegränsningar, insticksmoduler och roller. De saknar betydelse för en grupp och **tilldelas inte** genom en roll för en grupp. På rollsidan märks de **Inte för en grupp**. Tilldela sådana behörigheter i roller för alla grupper.
+Vissa andra behörigheter skulle omfatta mer än gruppen och tilldelas inte heller för en grupp: att ge administratörsrättigheter, skicka påminnelser till medlemmar med utgånget medlemskap, importera medlemmar och exportera data. Rollsidan märker dem på samma sätt.
+Listorna visar också användaren och dennes barn, eftersom de egna uppgifterna alltid är åtkomliga.
+Med *Hantera medlemmars administrativa uppgifter* för en grupp kan medlemsstatus ändras, men personalstatusar (ordförande, kassör, sekreterare ...) kan bara tilldelas eller tas tillbaka genom en roll för alla grupper. När du redigerar en medlem kan du bara ändra grupper som personen ansvarar för om rollen gäller dessa grupper.
+Ett bidrag från en gruppmedlem kan ingå i en transaktion för någon utanför gruppen. Transaktionen visas inte. Bidraget förblir kopplat till den när det sparas och beloppet kan inte ändras.
+Exempel
+En kassör
+Skapa en roll **Kassör** med alla behörigheter inom **Bidrag** och **Transaktioner** samt *Visa medlemmar* så att medlemmar kan väljas i formulär. Tilldela den till den ansvariga medlemmen för alla grupper. Personen kan inte redigera medlemmar.
+En sekreterare för en sektion
+Skapa rollen *Sektionssekreterare* med *Visa medlemmar*, *Redigera medlemmar*, *Visa grupper* och *Skicka utskick*. Tilldela den för sektionsgruppen. Medlemmen kan uppdatera uppgifterna för sektionens medlemmar och skriva till dem, men ingen annan.
+Medlemmar som registrerar sina barn
+Markera *Skapa barnmedlemmar* i rollen **Medlem**. Alla inloggade medlemmar får då menyposten **Lägg till ett barn som medlem**. Skapade medlemmar kopplas till dem som barn.
+Gruppansvariga som uppdaterar sina medlemmar
+Markera *Redigera medlemmar* i rollen **Gruppansvarig**. Varje gruppansvarig kan då redigera medlemmarna i grupperna de ansvarar för.
+Uppgradering från 1.3
+Före 1.4 gav några inställningar på :ref:`fliken för rättigheter <pref_rights>` gruppansvariga och medlemmar extra rättigheter. Vid uppgradering omvandlas varje aktiverad inställning till behörigheter för motsvarande systemroll och tas sedan bort:
+Tidigare inställning
+Behörigheter
+Får medlemmar skapa barnmedlemmar?
+Skapa barnmedlemmar
+Får gruppansvariga redigera sina grupper?
+Gruppansvarig
+Redigera grupper
+Får gruppansvariga skapa medlemmar?
+Skapa medlemmar
+Får gruppansvariga redigera medlemmar?
+Redigera medlemmar
+Får gruppansvariga skicka utskick?
+Skicka utskick
+Får gruppansvariga exportera?
+Exportera medlemmar som CSV, skriva ut medlemskort, etiketter och närvarolistor samt exportera grupper som PDF
+Får gruppansvariga se bidrag?
+Visa bidrag, koppla bidrag till transaktioner
+Får gruppansvariga skapa bidrag?
+Skapa bidrag, koppla bidrag till transaktioner
+Får gruppansvariga se transaktioner?
+Visa transaktioner
+Får gruppansvariga skapa transaktioner?
+Skapa transaktioner
+För användarna ändras inget. Alla behåller sina tidigare möjligheter. Öppna efter uppgraderingen **Konfiguration**, sedan **Roller**, och kontrollera att rollerna **Gruppansvarig** och **Medlem** motsvarar dina förväntningar.
+Några skillnader mot tidigare versioner:
+personalen ser nu menyn **Konfiguration**, med referenslistorna samt de e-posttexter och PDF-mallar de redan hade åtkomst till,
+*Skapa medlemmar* och *Skapa barnmedlemmar* är två behörigheter. En medlem som får registrera sina barn ser inte längre **Lägg till en medlem**.
+Vad roller inte omfattar
+vilka fält på medlemskort som varje nivå får visa eller ändra, vilket fortfarande anges i :ref:`fältkonfigurationen <fields_acls>`,
+dokumentens synlighet, som anges för varje dokument,
+offentliga sidor, som anges i inställningarna,
+sidor reserverade för superadministratören, till exempel avancerad konfiguration,
+insticksmoduler som ännu inte uppdaterats. De fortsätter använda åtkomstnivåer.
+*Hantera webhooks* tilldelas också bara administratörer. :ref:`Webhooks <webhooks>` skickar medlemsdata ut från Galette.
+Att hantera :ref:`webhooks <webhooks>` gäller heller inte medlemmar och tilldelas inte för en grupp.
+medlemmar där kryssrutan *administratör* har markerats

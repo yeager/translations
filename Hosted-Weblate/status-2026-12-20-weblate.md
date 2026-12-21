@@ -810,3 +810,7 @@ RST-länkarnas avslut korrigerade i installationsuppdatering och kommandorad. 25
 ## galette
 
 Ytterligare verifierade avsnitt: vanliga frågor, grupper, referenslistor, utskrifter, offentliga sidor, installationsmetoder och komma igång. RST-referenser kontrollerade. Återstående komponenter pågår.
+
+## galette
+
+Medlemmar, roller och kartor verifierade på servern. Bidragsavsnittet är granskat och uppladdning pågår. RST-referenser kontrollerade.

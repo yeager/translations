@@ -1,0 +1,99 @@
+Hantera bidrag
+I Galette kan du hantera bidrag från medlemmarna. Det finns flera bidragstyper och du kan också använda transaktioner.
+Om Pierre, Zac, Julie eller Marc är sena kan du skicka en :ref:`påminnelse <reminders>` :)
+Bidrag
+Ett bidrag kan vara ett medlemskap, en donation, en gåva ... Galette låter dig lagra allt detta för varje medlem.
+**Bidrag**, sedan **Lista över bidrag** visar alla bidrag. Filtren överst i listan hjälper dig att hitta bidrag efter startdatum, slutdatum, registreringsdatum, period, betalningstyp eller bidragstyp. Klicka på **Filtrera** för att använda dem och på **Rensa filter** för att återgå till hela listan. Det sammanlagda beloppet för de bidrag som hittats visas under listan.
+Bidragslista och filter
+Massändringar
+Flera bidrag kan ändras samtidigt, exempelvis för att rätta en betalningstyp som angetts fel för en hel omgång. Markera bidragen i listan och välj sedan **Massändring** i menyn **För markeringen:** ovanför listan.
+Ändra markerade bidrag
+Bara ett fåtal fält kan ändras på detta sätt:
+**Betalningstyp**,
+**Registreringsdatum**,
+**Kommentarer**,
+bidragens :ref:`dynamiska fält <dynamic_fields>`, utom filfält och upprepningsbara fält.
+Bara fält med en markerad kryssruta i början av raden ändras. Alla andra värden i bidragen behålls. En sammanfattning av ändringarna visas och inget sparas förrän du bekräftar.
+Medlem, belopp, bidragstyp, period och transaktion kan inte massändras. De påverkar medlemmens förfallodatum eller transaktionen och måste ändras för varje bidrag.
+Betalningstypen för ett bidrag med :ref:`planerade betalningar <scheduled_payments>` kan inte ändras. Sådana bidrag lämnas orörda och ett felmeddelande anger antalet. Övriga markerade bidrag ändras ändå.
+Medlemmar kan också ändras i grupp från medlemslistan. Se :ref:`massändringar av medlemmar <mass_changes>`.
+Bidragstyper
+Bidrag kan konfigureras helt och hållet. Det finns två huvudtyper av bidrag i Galette:
+I hanteringen av bidragstyper kan du ange en beteckning och om typen förlänger medlemskapet.
+Se :ref:`bidragstyper <contributions_types_list>` för att hantera dem.
+Påminnelser
+E-postmallar för påminnelser om förfallodatum finns bland e-postinnehållen (”Snart förfallodatum” och ”Passerat förfallodatum”).
+Påminnelseknappen på kontrollpanelen eller menyposten för påminnelser öppnar gränssnittet för att hantera dem.
+Gränssnitt för påminnelser
+Två kategorier kan väljas:
+medlemmar vars förfallodatum närmar sig,
+medlemmar vars förfallodatum har passerat.
+Som standard, vilket för närvarande inte kan ändras, skickas påminnelser en månad och sedan sju dagar före förfallodatumet samt en och två månader efter det. Påminnelser lagras i databasen. Om du aldrig har skickat någon påminnelse påminns alla medlemmar som uppfyller villkoren.
+Galette meddelar om vissa medlemmar saknar e-postadress. För dem kan du skriva ut etiketter.
+Påminnelser följer :ref:`sändningsgränserna <mail_throttling>` enligt samma regel som :ref:`massutskick <mailing_queue>`. Så länge ingen tim- eller dygnskvot anges skickas de medan sidan laddas, precis som tidigare.
+Varje påminnelse är i båda fallen ett individuellt meddelande på mottagarens språk. Kviewportäknarna delas med massutskick.
+Slutligen kan påminnelser automatiseras med en cron-uppgift som anropar filen ``galette/cron/reminder.php``. Om du vill skicka påminnelser varje dag kl. 8.30 kan du lägga till en fil ``/etc/cron.d/galette`` med följande innehåll. På Fedora och liknande system kan du läsa systemdokumentationen om hur en crontab läggs till:
+Skriptet köar de påminnelser som ska skickas och tömmer sedan själv kön med samma begränsningar. Det är tyst om inget går fel, så cron skriver bara till dig när det finns anledning.
+Du kan anpassa PDF-filen med :ref:`PDF-mallar <pdf_models>`.
+Planerade betalningar
+Ett bidrag kan fördelas på en eller flera planerade betalningar. Välj bara ”Planerad betalning” som betalningstyp för bidraget. Galette erbjuder då att skapa en kopplad planerad betalning.
+Lägg till en planerad betalning till ett bidrag
+Som standard läggs hela det återstående beloppet i den planerade betalningen, men du kan ange valfritt belopp. Du kan också välja valfri betalningstyp utom planerad betalning.
+När du redigerar ett bidrag med kopplade planerade betalningar visas både en sammanfattning och en lista över posterna.
+Sammanfattning av planerade betalningar
+Lista över kopplade planerade betalningar
+Transaktioner
+Som i exemplet i början av kapitlet är en transaktion en samlad betalning för en medlem.
+Bara några uppgifter behövs för att lägga till en ny transaktion:
+en beskrivning,
+avsändaren,
+datumet (som standard dagens datum),
+beloppet.
+Du kan också ange en betalningstyp för transaktionen, exempelvis kontant, check eller överföring.
+Transaktionslista
+Varje transaktion fördelas på bidrag upp till transaktionens belopp. Transaktionen i sig påverkar inte medlemmarnas förfallodatum.
+Lägg till en transaktion
+Lägg till ett bidrag kopplat till en delvis fördelad transaktion
+Det går förstås också att redigera en transaktion:
+Redigera transaktion
+Du kan också koppla ett befintligt bidrag i stället för att skapa ett nytt.
+Lägg till ett befintligt bidrag till en transaktion
+Välj medlemmar
+Av prestandaskäl visar rullistan för val av medlem bara ett fåtal medlemmar. Den finns för bidrag och transaktioner samt i flera insticksmoduler.
+Rullista med medlemmar
+Du kan visa fler medlemmar med pilknapparna eller genom att skriva text. Då söks förnamn, efternamn och identifierare igenom.
+Vad är en transaktion? Ett enkelt exempel säger mer än en lång text. Vi använder tre medlemmar i samma förening: Marc, Julie och Zac. Alla är medlemmar, oavsett vilken grupp eller annat de tillhör.
+Zac skickar en check som betalar hans egen, Marcs och Julies medlemsavgifter samt en donation till föreningen. Zacs check hanteras då i en transaktion kopplad till hans konto och fördelas på fyra bidrag, vart och ett kopplat till motsvarande medlem.
+Ett annat exempel är Pierre som betalar sitt eget bidrag. Hans transaktion innehåller bara medlemsavgiften och fördelas på ett enda bidrag.
+de som förlänger ett medlemskap, till exempel månads- eller årsmedlemskap,
+de som inte förlänger medlemskapet, till exempel donationer.
+I bidragslistan finns en PDF-ikon för att skapa en faktura eller ett kvitto för ett bidrag.
+När du lagt till en ny transaktion öppnas formuläret för ett nytt bidrag. Om bidraget inte fördelar hela transaktionens återstående belopp erbjuder Galette att skapa ett till. Som standard är beloppet för ett nytt bidrag från en transaktion transaktionens återstående belopp.
+CSV-import
+Bidrag kan importeras från en CSV-fil i stället för att registreras ett i taget, till exempel från en betalningslista från ett förbund, ett kontoutdrag eller en export från en betalningsplattform. Det görs via menyposten `Importer`, som också används för att :ref:`importera medlemmar <csv_imports>`, och kräver behörigheten **Importera bidrag**.
+Hämta mallen med knappen `Bidragsmall`. Det är en tom CSV-fil vars första rad namnger alla kolumner som importen känner igen. Ta bort kolumner som inte behövs. De återstående kan stå i valfri ordning. Kolumnerna avgränsas med semikolon och filen måste vara kodad i UTF-8.
+Varje rad måste ange vilken medlem bidraget gäller, med minst en av dessa kolumner:
+``id_adh``: medlemmens identifierare i Galette,
+``num_adh``: medlemsnumret,
+``email_adh``: e-postadressen,
+``nom_adh`` och ``prenom_adh``: efternamn och förnamn, som används tillsammans.
+Om flera av dem anges på en rad måste alla gälla samma medlem. En rad som inte matchar någon medlem, eller flera medlemmar med samma namn, är felaktig.
+Övriga kolumner är:
+``id_type_cotis`` (obligatorisk): bidragstypen, med identifierare eller beteckning,
+``montant_cotis``: beloppet, obligatoriskt för en medlemsavgift,
+``type_paiement_cotis``: betalningstypen, med identifierare eller beteckning. Om fältet är tomt används standardtypen i inställningarna,
+``date_enreg``: registreringsdatumet, dagens datum om fältet är tomt,
+``date_debut_cotis``: startdatumet. Om fältet är tomt används datumet som bidragsformuläret skulle föreslå,
+``date_fin_cotis``: medlemskapets slutdatum. Om fältet är tomt beräknas det från startdatumet,
+``duree_mois_cotis``: medlemskapets förlängning i månader, bara när medlemskap förlängs med ett antal månader och inget slutdatum anges,
+``info_cotis``: en kommentar.
+Datum anges som i Galettes formulär eller som ``YYYY-MM-DD``.
+Skicka filen och välj den i avsnittet `Befintliga filer`, och använd sedan knappen `Importera bidrag`. Precis som för medlemmar är kryssrutan `Provkörning` markerad som standard. Hela filen kontrolleras, antalet bidrag som skulle skapas visas och inget sparas.
+En fil importeras i sin helhet eller inte alls. Varje fel listas med radnummer. Ingenting sparas förrän alla fel är rättade.
+Befintliga bidrag räknas också som fel, så samma fil kan inte importeras två gånger:
+en medlemsavgift vars period överlappar ett annat medlemskap för medlemmen,
+en medlemsavgift utan startdatum när medlemmen redan har en avgift av samma typ och belopp registrerad samma dag,
+en donation av samma typ, belopp och datum för samma medlem.
+Att fylla i datumen i filen är det säkraste sättet att upptäcka dubbletter. En medlemsavgift utan datum börjar när medlemmens nuvarande medlemskap slutar.
+Importerade bidrag fungerar som de som anges i formuläret, inklusive :ref:`webhooks <webhooks>`, men inget e-postmeddelande om det nya bidraget skickas till medlemmarna. Transaktioner, planerade betalningar och dynamiska bidragsfält kan inte importeras.
+Filtret **Bidragstyp** börjar med **Alla medlemsavgifter** och **Alla donationer** och listar sedan typerna under **Medlemsavgifter** och **Donationer**.
