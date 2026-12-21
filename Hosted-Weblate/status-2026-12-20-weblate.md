@@ -1178,3 +1178,7 @@ Release v1.39.0 (2026-12-19). Fluidd 26/1 210 → 1 210/1 210, 0 fuzzy. 1 184 ne
 ## Spoolman
 
 Release v0.27.1 (2026-10-31). Web client 271/293 → 293/293, 22 new. Web UI v2 289/629 → 629/629, 340 new. 0 fuzzy. JSON, plural, placeholder, lint, spelling, svlang and TBX checks run. Server units verified, three wording corrections checked via API. Server exports omit keys absent from the source snapshot and normalize whitespace.
+
+## ThunderAI
+
+Release v5.3.0 (2026-11-28). Main 782/1 131 → 1 131/1 131, 349 new. Sparks 13/16 → 16/16, 3 new. API values verified. WebExtension placeholders, lint, spelling, svlang and TBX checked. Privacy component has no Swedish translation (API 404).

@@ -1,0 +1,349 @@
+Inget meddelande har granskats för skräppost ännu. Här hittar du listan över skräppostrapporter.
+Sök efter namn, ID eller text...
+Nucleus sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Ranges från 0,0 till 1. 0. Lämna tom för att använda modellens standard. Antropic rekommenderar att antingen Temperatur eller Topp P, men inte båda. Nyare Claude- modeller accepterar inte alls inställningen och använd istället inställningen Anffort: när en av dem är markerad är fältet inaktiverat och dess värde inte skickas.
+Bara ta prov från de översta K- alternativen för varje efterföljande token, ta bort svar med låg sannolikhet med lång svans. Lämna tomt för att använda standardmodellen. Nyare Claude- modeller accepterar inte alls inställningen och använd istället inställningen för ansträngning: när en av dem är markerad inaktiveras fältet och dess värde inte skickas.
+Stoppa sekvenser
+Anpassade textsekvenser som gör att modellen slutar generera. Skriv in en sekvens per rad; tomma rader ignoreras. Lämna tomma för att inaktivera. Inställningen accepteras av alla Claude- modeller.
+Den utökade resonemangsbudgeten måste vara minst $MIN$ tokens. Det aktuella värdet kommer inte att skickas och utökat tänkande kommer inte att begäras.
+Den utökade resonemangsbudgeten måste vara lägre än Max Tokens ($MAX$). Det aktuella värdet kommer inte att skickas och utökat tänkande kommer inte att begäras.
+Stäng av
+Inget
+På
+En övre gräns på antalet token modellen kan generera för ett svar, inklusive resonemanget token på resonemang modeller. Det lägsta accepterade värdet är 16. Lämna det tomt eller 0 för att låta API avgöra.
+Detaljnivå
+Hur länge och detaljerat svaret ska vara, utan att ändra prompten. Endast familjen gpt-5 stöder det: med någon annan modell är detta fält inaktiverat och dess värde skickas inte.
+Utdataformat
+Tvinga modellen att svara med giltig JSON. "JSON objekt" garanterar bara att svaret är giltigt JSON, så prompten måste fortfarande beskriva strukturen du vill, medan "JSON schema" också gör svaret följa schemat nedan. Observera att detta ändrar svaret som visas i chattfönstret till rå JSON.
+JSON-objekt
+JSON schema
+Namn enligt JSON-schema
+Ett namn för schemat nedan, som API:et kräver. Använd bara bokstäver, siffror, understreck och streck. Utdataformatet skickas inte alls när det är tomt.
+JSON schema
+Svaret på JSON Schema måste följa som ett JSON-objekt. Används endast när utdataformatet ovan är satt till "JSON schema". Ett ogiltigt värde ignoreras, och utdataformatet skickas inte.
+Nucleus sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Ranger från 0,0 till 1,0. Lämna tomt för att använda modellens standard. OpenAI rekommenderar att antingen Temperatur eller Topp P, men inte båda. Motiveringsmodeller accepterar inte inställningen: när en av dem är markerad är fältet inaktiverat och dess värde inte skickas.
+Trunkering
+Vad man ska göra när en konversation växer förbi modellens sammanhangsfönster. "Auto" släpper meddelanden från mitten av konversationen för att få det att passa, medan "Inaktiverad" gör att begäran misslyckas med ett fel istället.
+Automatiskt
+Inaktiverad
+Promptcachenyckel
+Begäran om att dela samma nyckel kan återanvända OpenAI:s promptcache, vilket sänker kostnaden och latensen för upprepade samtal. Varje sträng du väljer fungerar: använd samma sträng över alla förfrågningar som börjar med samma text.
+Tjänstenivå
+Vilken bearbetningsnivå som ska användas för begäran. "Flex" och "prioritet" är endast tillgängliga på vissa planer och modeller, och API:et faller tillbaka till standardnivån när den valda inte kan användas.
+Automatiskt
+Förval
+Flex
+Prioriterat område
+Säkerhetsbeteckning
+En stabil identifierare för slutanvändaren, som hjälper OpenAI att upptäcka missbruk som kommer från en enda användare. Använd inte en e- postadress eller någon annan personlig data: hash it, eller använd någon annan sträng som förblir densamma över alla dina önskemål. Det ersätter parametern deprecated "användare ".
+Inkludera krypterade resonemang
+Be API:et att returnera modellens resonemang i krypterad form, så att det kan återanvändas över förfrågningar utan att lagras av OpenAI. Endast meningsfullt när "Använd lagring" ovan är avstängd, och endast på resonemangsmodeller.
+Den valda modellen accepterar inte den här inställningen och ignorerar det här fältet. Använd istället inställningen Rimlig ansträngning. Värdet behålls om du byter tillbaka till en annan modell.
+Den valda modellen har inget resonemangsstöd, så inställningen skickas inte. Värdet behålls om du byter tillbaka till en resonemangsmodell.
+Den valda modellen stöder inte inställningen Verbosity, så den skickas inte. Värdet behålls om du byter tillbaka till en modell som stöder den.
+Modellens standardvärde
+Den valda modellen rapporterar inte stöd för tänkande, så den här inställningen ignoreras.
+Denna modell stöder upp till $MAX$ kontexttoken.
+Ollama API-nyckel
+Behövs endast för värdbaserade API:et på ollama.com, eller för en server som är självvärd bakom en proxy som kräver behörighetskontroll. Lämna tomt för en vanlig lokal Ollama-installation.
+Behåll modellen laddad
+Hur länge Ollama håller modellen i minnet efter en förfrågan: en varaktighet som 5m eller 30m, -1 för att hålla den laddad på obestämd tid, eller 0 för att omedelbart lossa den. Lämna tom för att använda serverns standard (5 minuter). Att höja den är användbart vid automatisk taggning, spamfiltret eller auto-summarisera kör på inkommande brev, eftersom modellen annars skulle laddas om för varje meddelande.
+Systemprompt
+Skickas som ett systemmeddelande i början av varje konversation, för att ge modellen en roll eller stående instruktioner.
+Extra alternativ
+Ytterligare parametrar att skicka i Ollamas 'options'-objekt som ett JSON-objekt. Användbart för alternativ som ThunderAI inte visar, till exempel {"top_p": 0.9, "seed": 42} eller {"num_predict": 512}. Parametrar som ThunderAI hanterar (antal kontexttoken, temperatur) kan inte åsidosättas här. Ogiltiga värden ignoreras.
+Max utmatningspolletter
+Topp P
+Topp K
+Det maximala antalet token som kan genereras i svaret. Lämna det tomt eller vid 0 för att låta modellen bestämma.
+Nucleus sampling: modellen tar endast hänsyn till de tokens vars kumulativa sannolikhet når detta värde. Det accepterade intervallet och standardvärdet varierar beroende på modellen. Lämna det tomt för att undvika att ställa in parametern i API-anropet.
+Bara ta prov från de översta K- alternativen för varje efterföljande token, ta bort svar på lång svans med låg sannolikhet. Alla modeller stöder inte denna parameter. Låt den vara tom för att undvika att ställa in parametern i API-anropet.
+Ytterligare parametrar att skicka med varje API-anrop, som ett JSON-objekt. Användbart för alternativ som Gemini API stöder, men ThunderAI avslöjar inte, som {"safetySettings": []} eller {"generationConfig": {"seed": 42}. Nycklarna inuti "generationConfig" slås samman till de ThunderAI bygger. Parametrarna som hanteras av ThunderAI (innehåll, systeminstruktion, tänkande, temperatur, max utmatningspolletter, topp P, topp K) kan inte överskridas här. Ett ogiltigt värde ignoreras.
+Tvinga sammanfattningsspråk
+Om markerad, skrivs sammanfattningen alltid på det valda språket, oberoende av e- postspråket. Sammanfattningarna som redan genererats uppdateras inte: använd "Uppdatera sammanfattning" för att generera dem igen.
+Språk i sammanfattningen. Låt det vara tomt att använda standardspråket som anges i ThunderAI- alternativen. Om båda är tomma, tvingas inget språk.
+Sammanfattningen ska skrivas i
+Detta uttalande kommer att läggas till i slutet av prompten:
+Lägg till manuellt
+Rensa lista
+Förutom de fält som beskrivs ovan, lägg till i JSON-objektet ett fält "reminderMinutes", som måste ha ett av dessa tre värden: ett heltal, antalet minuter innan händelsen börjar där påminnelsen måste ställas in, enligt påminnelsereglerna som anges i denna prompt; noll, om påminnelseregler ges men ingen av dem gäller; strängen "default", om inga påminnelseregler ges alls.
+Förutom de fält som beskrivs ovan, lägg till i JSON objektet ett fält "reminderMinutes", som måste ha ett av dessa tre värden: ett heltal, antalet minuter före aktiviteten förfallodatum (eller före dess ursprungliga datum, om det inte finns något förfallodatum) vid vilken påminnelsen måste ställas in, enligt påminnelsereglerna som anges i denna prompt; noll, om påminnelse regler ges men ingen av dem gäller; strängen "default", om inga påminnelse regler ges alls.
+Påminnelseregler:
+Låt AI ställa in en påminnelse
+Om markerad, uppmanas AI att ställa in en påminnelse, i förhållande till händelsens start, efter påminnelsereglerna. Reglerna kan skrivas i fältet nedan eller direkt i huvudprompten: i båda fallen måste alternativet markeras. Om ingen regel gäller, skapas händelsen utan påminnelse. Om inga regler skrivs, varken nedan eller i huvudprompten, gäller Thunderbirds förvalda påminnelseinställningar. Om inte markerad, gäller alltid Thunderbirds förvalda påminnelseinställningar.
+Om markerad, ombeds AI att ställa in en påminnelse, i förhållande till aktivitetens förfallodatum (eller till dess ursprungliga datum, om det inte finns något förfallodatum), efter påminnelsereglerna. Reglerna kan skrivas i fältet nedan eller direkt i huvudprompten: i båda fallen måste alternativet markeras. Om ingen regel gäller, skapas aktiviteten utan påminnelse. Om inga regler skrivs, varken nedan eller i huvudprompten, gäller Thunderbirds förvalda påminnelseinställningar. Om inte markerad, gäller Thunderbirds förvalda påminnelseinställningar alltid.
+Påminnelseregler
+Skriv reglerna i naturligt språk. Fältet är valfritt: om det är tomt, tas reglerna från huvudprompten ovan.
+Exempel: "Om händelsen är på morgonen i byggnad A eller B, ställa in påminnelsen 45 minuter innan. Om det är på eftermiddagen, 15 minuter innan. Annars, ingen påminnelse."
+Exempel: "Om uppgiften handlar om en betalning, ange påminnelsen en dag före förfallodagen. Om det handlar om en rapport, två timmar före. Annars, ingen påminnelse."
+Huvudprompten innehåller "reminderMinutes", men "Låt AI ställa in en påminnelse" kontrolleras inte: påminnelseinstruktionerna i huvudprompten ignoreras, och Thunderbirds standardpåminnelse gäller, tills alternativet är markerat.
+E-postmeddelanden som behandlas parallellt
+Maximalt antal e-postmeddelanden behandlas samtidigt när flera e-postmeddelanden hanteras tillsammans, till exempel när nya e-postmeddelanden anländer eller flera e-postmeddelanden väljs. Varje e-post går igenom sina funktioner (spamfilter, lägga till taggar, sammanfatta, översätta) en efter den andra, så detta är också det maximala antalet AI-förfrågningar skickas på en gång. Högre värden är snabbare, men kan träffa hastighetsgränserna för din AI leverantör eller överbelasta en lokal modell som Ollama.
+Det maximala antalet markerade brev som kan taggas på en gång från den sammanhangsberoende menyn. Användbart med AI- leverantörer som har en daglig begäran kvot. Automatisk taggning av inkommande meddelanden är inte begränsad. Ställ in till 0 för ingen gräns.
+Välj taggarna ENDAST från listan med befintliga taggar som separeras från kommatecknen, och använd dem exakt som de är skrivna, och uppfinna inte nya.
+Servern är inte tillgänglig ($REASON$), försöker igen i $SECONDS$ s (försök $ATTEMPT$ $MAX$)
+Prisgräns nått, försöker igen i $SECONDS$ s (försök $ATTEMPT$ av $MAX$)
+nätverksfel
+Tidsgräns
+Begäran inställd.
+E-postbehandling stoppas efter $COUNT$ meddelanden: AI leverantörens prisgräns eller kvot överskreds. Försök igen senare.
+E-postbehandling stoppas efter $COUNT$ meddelanden: AI-leverantören accepterar inte förfrågningar och ber att försöka igen i $WAIT$.
+AI-leverantören ber att försöka igen i $WAIT$.
+Du valde $SELECTED$ meddelanden, men som mest $MAX$ kan märkas på en gång. Välj färre meddelanden.
+Fältlista för e- postadress
+E-post från dessa adresser eller domäner kommer alltid att rapporteras som spam, utan att skicka dem till AI. När skräppostfiltret körs automatiskt, flyttas de till skräpmappen.
+Om en avsändare finns i båda listorna, vinner mer specifika poster (en full adress slår en domän); om båda posterna är lika specifika, vinner hoppa över listan. Båda listorna kontrolleras innan adressböckerna.
+Avsändaren är i e-postadressen antispam block lista.
+Varje förändring sparas omedelbart.
+De importerade samtalen sparas omedelbart.
+Anpassade samtal importerade och sparade!
+Fel när uppmaningarna skulle sparas:
+Närmare uppgifter
+Källa:
+Visa
++ Ny fråga
+Systemet
+Personligt
+Skrivskyddad
+Systemprompt, skrivskyddad
+Systemprompt: dess text kan inte ändras. Duplicera den för att skapa din egen version.
+Organisationsprompt: det hanteras av din organisations inställningspolicy och kan inte ändras. Duplicera det för att skapa din egen version.
+Dubbla
+Duplicera och redigera
+Spara
+Exportera
+Öppna
+Fler åtgärder
+Snabbt
+Texten
+Menyn
+Inställningar
+Åtgärder
+Snabbtext
+Inställningar
+Anslutning
+Urval
+Namnteckning
+Extra text
+Språk
+Jämför
+fast av prompten
+Ny uppmaning
+Välj en fråga från listan, eller skapa en ny.
+Prompten du redigerar har ändringar som inte har tillämpats. Vad vill du göra?
+Verkställ ändringar
+Kassera ändringar
+ID krävs, kan inte innehålla utrymmen och måste vara unik.
+Namn och snabbtext krävs.
+Kontona är valda av organisationens inställningspolicy och kan inte ändras här.
+Din organisations inställningspolicy begränsar denna funktion till konton som inte finns i den här profilen, så den körs inte automatiskt på något konto.
+Alternativet att inte fråga efter markerad text är aktiverat, så prompten måste innehålla platshållaren {%mail_text_body_or_selected%} eller {%mail_html_body_or_selected%}. Lägg till en av dem i prompten eller återställ den till standardvärdet.
+Alternativet att inte fråga efter markerad text är aktiverat, så prompten måste innehålla platshållaren {%mail_text_body_or_selected%} eller {%mail_html_body_or_selected%}. Lägg till en av dem i prompten eller återställ den till standardvärdet.
+Vissa inställningar hanteras av din organisation och kan inte ändras.
+Vissa inställningar hanteras av $ORG$ och kan inte ändras.
+Hanterad
+Hanteras av $ORG$
+Inställningen är inställd på din organisations inställningspolicy och kan inte ändras här.
+Den här snabbtexten ställs in av organisationens inställningspolicy och kan inte ändras här. Du kan fortfarande välja och kopiera den.
+Denna åtgärd är inaktiverad av organisationens inställningspolicy.
+Snabbhantering inaktiveras av organisationens inställningspolicy. Prompt kan inte skapas, kopieras, importeras eller exporteras, och dina egna befintliga prompter är läsbara och är inte tillgängliga i menyerna.
+Läs endast och inte tillgänglig i menyerna: organisationens inställningspolicy inaktiverar snabbhantering. Din fråga tas inte bort.
+De inbyggda samtalen är inaktiverade av organisationens inställningspolicy. De listas fortfarande här, men de är inte tillgängliga i menyerna.
+Inte tillgänglig i menyerna: din organisations inställningspolicy inaktiverar de inbyggda samtalen.
+Handikappad av politiken
+Inaktiverad: dubblett- id
+Inställningsguiden inaktiveras av organisationens inställningspolicy. Din AI-anslutning konfigureras centralt.
+Inställningsguide inte tillgänglig
+Organisationen
+En av dina prompter använder samma ID och är inaktiverad medan denna organisation prompt är aktiv.
+Inaktiverad: en organisationsprompt använder samma ID. Din prompt sparas och kommer att fungera igen om organisationen prompt tas bort.
+Organisationen
+API-nyckeln ställs in av din organisation och kan inte testas härifrån
+Försöker igen...
+Kunde inte hitta brevrutan ChattGPT. Klicka inne i den för att fortsätta.
+Namnet kan inte innehålla tecknet%.
+Okänd anslutningstyp "$TYPE$": det här chattfönstret kan inte skicka något. Öppna ThunderAI-inställningarna och välj en AI-leverantör.
+Fel när egna dataplatshållare skulle sparas:
+Fel när menyordningen skulle sparas:
+"$FEATURE$" kan inte fungera: Thunderbird har inte beviljat ThunderAI den behörighet den behöver. För att bevilja den, öppna ThunderAI-inställningarna och stäng av och på igen.
+"$FEATURE$" är aktiverat av din organisation, men Thunderbird har inte beviljat ThunderAI den behörighet den behöver, så det kan inte fungera. Kontakta din administratör.
+Thunderbird gav inte tillstånd "$FEATURE$" behov, så alternativet stannar av.
+Fel vid begäran om behörighet för "$FEATURE$" - behov. Försök igen.
+spamfiltret kontrollerade inte adressböckerna, eftersom Thunderbird inte har gett ThunderAI tillgång till dem; meddelandena analyserades ändå. För att bevilja det, slå av "$FEATURE$" och på igen i inställningarna spamfilter.
+Utökad modellkontroll
+Om markerad, öppnar ThunderAI kort menyn ChatGPT- modell för att läsa vilken modell som är vald innan du skickar prompten. Endast kända modeller verifieras (för närvarande gpt-6 och gpt-6- tänkande). Kontrollen kan sluta fungera när ChatGPT ändrar sin sida.
+Måste vara unikt, smått och utan mellanslag, och kan inte börja med prompt_
+Infoga vid markörens position
+Infoga vid markören
+ID:t kan inte starta med prompt_: det är reserverat för inbyggda prompts.
+Servern slutade svara: ingen data mottogs för $SECONDS$ sekunder
+Tidsgräns för API-flöde som är inaktivt (ms)
+Tid i millisekunder utan data, när svaret väl har börjat, innan begäran ges upp med ett fel. Motiveringsmodeller och långsamma lokala modeller kan förbli tysta under en lång tid medan de fortfarande fungerar: öka det om deras svar är avskurna. Detta gäller endast API- baserade anslutningar, inte ChatGPT webbgränssnitt.
+Ansluten — $API$ nåbar, men servern omdirigeras till $TO$: ange den adressen direkt. Vissa omdirigerar släppa innehållet i förfrågningar, och sedan chatten fungerar inte.
+Serveradressen är inte giltig. Skriv in hela adressen, till exempel http://localhost:11434 eller https://api.example.com.
+Serveradressen måste börja med http:// eller https://.
+Serveradressen innehåller ett användarnamn eller lösenord. För din säkerhet accepterar inte ThunderAI dem i adressen: ta bort dem, och använd API-nyckelfältet om servern behöver en.
+Ingenting skickades till $origin$: ThunderAI tillåter att använda en okrypterad anslutning (http://) endast för en server på den här datorn (lokalt värddator). Ändra adressen i ThunderAI-inställningarna till https://. Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost.
+Okrypterad anslutning (http://) till en annan dator: ThunderAI tillåter inte att något skickas till servern. Använd en adress som börjar med https://. Om servern saknar HTTPS kan du använda en omvänd proxy med TLS eller ansluta via localhost.
+Servern svarade med en omdirigering som inte kunde följas: skriv in serverns slutliga adress direkt i inställningarna.
+Denna server omdirigerar förfrågningar till $to$. ThunderAI följer omdirigeringen, men det är bättre att ange den adressen direkt.
+Denna server omdirigerar förfrågningar till $to$. Ange den adressen direkt: vissa omdirigerar släppa innehållet i förfrågningar, och sedan chatten fungerar inte.
+Servern svarar med en omdirigering som inte kan följas: förfrågningarna misslyckas tills du anger serverns slutliga adress.
+Denna server omdirigerar förfrågningar till $to$, och de misslyckas efter omdirigering (det kan släppa deras innehåll): ange den adressen istället.
+Prompten måste innehålla JSON svarsformatet, inneslutet i lockigt hängslen: denna funktion läser AI svaret som ett JSON objekt.
+Svarsformatet JSON i prompten är inte giltigt:
+Ett oklassificerat leverantör innehåll fält blockerad bearbetning. Uppdatera ThunderAI innan försök.
+En begäran behandlas redan. Vänta tills den är klar. Det ytterligare meddelandet skickades inte.
+Behandling av innehåll lokalt...
+Bearbetning innehåll... del $KURRENT$ $TOTAL$
+ThunderAI Sekretess är aktiverat men inte tillgängligt. Ingenting skickades av den här åtgärden. Aktivera eller installera om ThunderAI Sekretess, eller stäng av "Använd ThunderAI Sekretess" i ThunderAI: s avancerade alternativ om du inte längre vill använda det.
+Innehållsprocessorn använder ett inkompatibelt API. Uppdatera ThunderAI och dess följeslagare tillsammans. Ingenting skickades av den här operationen.
+Behandlingssessionen är inte tillgänglig. Stäng den här chatten och starta ThunderAI-prompten igen.
+Innehållsbehandling misslyckades. Operationen blockerades.
+Innehållsprocessorn har gått ut. Operationen var blockerad.
+Innehållsbehandling inställd.
+Processorn returnerade ett ogiltigt resultat. Operationen blockerades.
+Innehållsbehandling är begränsad till betrodda utökningskontexter.
+ThunderAI Sekretess fungerar inte med ChatGPT Web, så denna fråga skickades inte. Använd en API-anslutning, eller stäng av "Använd ThunderAI Sekretess" i ThunderAI avancerade alternativ.
+Den här inställningen sköts av din organisation.
+Använd ThunderAI Sekretess
+Personuppgifter maskeras lokalt av ThunderAI Privacy add-on innan det skickas till AI- leverantören, och återställs i svaret. Det kan aktiveras när den lokala modellen laddas ner. Medan detta är på, AI-förfrågningar blockeras om ThunderAI Sekretess inte är tillgänglig. Ändringar gäller för nya chattar och kommandon.
+För att dölja personuppgifter innan det skickas till AI-leverantören, installera ThunderAI Privacy add-on.
+Den installerade ThunderAI Sekretesstillägg är inte kompatibel med denna version av ThunderAI. Uppdatera ThunderAI Sekretess.
+Hämta ThunderAI Sekretess nu!
+Ladda ner den lokala modellen innan du slår på den.
+Laddar ner den lokala modellen... $PERCENT$%
+Ladda ner modellen
+Öppna ThunderAI Sekretessinställningar
+ThunderAI Privacy är på: personuppgifter maskeras innan de skickas till AI-leverantören.
+Ytterligare HTTP-huvuden att skicka med varje begäran till tjänsten som ett JSON-objekt med textvärden, till exempel {"x-opencode-session": "thunderai"} eller {"api-key": "your-key"}. Användbart för tjänster och gateways som kräver egna huvuden. Huvuden som ThunderAI anger (Content-Type och Authorization när en API-nyckel är inställd) kan inte åsidosättas här. Ogiltiga huvuden ignoreras.
+"$header_name$" är inte ett giltigt rubriknamn: använd endast bokstäver, siffror och tecken som - eller _.
+Rubriken "$header_name$" kan inte ställas in av ett tillägg: Thunderbird ignorerar det.
+Värdet på rubriken "$header_name$" måste vara text, bifogad i dubbla citationstecken.
+Värdet på rubriken "$header_name$" får inte innehålla radbrytningar.
+Extra rubriker
+Inställningar för enstaka konton
+Välj ett konto för att ge det sina egna inställningar. För meddelandena på det kontot används de istället för de globala inställningarna.
+Varje alternativ följer den globala inställningen, som visas till höger, tills du aktiverar växeln bredvid dess namn. Då kan du ange ett värde för kontot.
+Används endast av den automatiska taggningen, som alternativet ovan.
+Snabbt för det här kontot
+Ingen prompt för detta konto, den globala prompt kommer att användas.
+Kopiera den globala uppmaningen
+Återställ till de globala inställningarna
+(egna inställningar)
+Inställningarna för det markerade kontot har ändringar som inte sparats. Vill du kasta dem?
+Använd ett annat värde för kontot
+Globalt: $VALUE$
+inget
+Inställningarna för enskilda konton inaktiveras av organisationens inställningspolicy. Varje konto använder inställningarna ovan.
+1 förändring
+$COUNT$ ändringar
+I utveckling
+Lär dig att ändra genvägen
+ThunderAI flyttar de sparade skräppostrapporterna, sammanfattningarna och översättningarna till ett nytt lagringsutrymme. Öppna den här sidan på ett ögonblick för att se dem igen.
+De skräppostrapporter, sammanfattningar och översättningar som sparats av den tidigare versionen kunde inte flyttas till den nya lagringen. ThunderAI kommer att försöka igen vid nästa start.
+Hantera sparad data...
+Sparade uppgifter
+De spamrapporter, sammanfattningar och översättningar ThunderAI sparat för dina meddelanden, de regler som rensar upp dem automatiskt, och verktygen för att ta bort dem.
+Översikt
+Uppdatera
+Typ
+Inlägg
+Med ett fel
+Beräknad storlek
+Den äldsta posten
+Nyaste post
+Sparad på
+Status
+Språk
+Åtgärder
+Totalt
+Sammanfattning
+Översättningar
+Spamrapporter
+- Vad är det som händer?
+Det diskutrymme som faktiskt används är ungefär dubbelt så stort som den uppskattade storleken: varje post sparas också i en hållbar kopia, från vilken data byggs om om Thunderbird raderar databasen.
+Senaste automatiska rengöring: $DATE$, poster bort: $REMOVED$.
+Sista automatiska saneringen: aldrig.
+Bestämmelser om kvarhållande
+Städningen raderar, för varje typ, först posterna med ett fel som är äldre än deras maximala ålder, sedan posterna äldre än den maximala åldern, sedan de äldsta posterna utöver det maximala antalet.
+Högsta ålder (dagar)
+Maximalt antal poster
+Högsta ålder för poster med ett fel (dagar)
+0 = ingen gräns
+Automatisk rengöring
+Gäller automatiskt: vid uppstart om den sista upprensningen är mer än 24 timmar gammal, annars 2 timmar efter uppstart, sedan var 24:e timme.
+Varje gräns måste vara ett heltal, 0 eller mer.
+Regler sparade.
+Med dessa regler kommer nästa automatiska rengöring ta bort $COUNT$ sparade poster ($DETAIL$). Spara dem ändå?
+Återställa förvalda värden
+Förhandsgranskning
+Dessa regler skulle radera nu: $ DETALJ$.
+Tillämpa regler nu
+Tillämpa sparade regler nu? Posterna de täcker tas bort. Åtgärden kan inte ångras.
+Ta bort sparad data
+Ta bort alla sammanfattningar
+Ta bort alla översättningar
+Ta bort alla skräppostrapporter
+Ta bort alla sparade sammanfattningar? Åtgärden kan inte ångras.
+Ta bort alla sparade översättningar? Åtgärden kan inte ångras.
+Ta bort alla sparade skräppostrapporter? Åtgärden kan inte ångras.
+Ta bort posterna med ett fel
+Ta bort varje sparad post som innehåller ett fel? Åtgärden kan inte ångras.
+Uppgifter äldre än (dagar):
+Ta bort
+Ta bort varje sparad post som är äldre än $DAYS$ dagar? Denna åtgärd kan inte ångras.
+Ange ett antal dagar, 1 eller mer.
+Poster borttagna: $ DETALJ$.
+Åtgärden misslyckades: $ERROR$
+Åtgärden slutade med ett fel efter att ha tagit bort $DETAIL$: $ERROR$
+Anpassa med den hållbara kopian
+Återställer poster som saknas i databasen och tar bort de som tagits bort från den hållbara kopian. Användbar om översikten inte matchar vad du förväntar dig.
+Anpassa databasen med den hållbara kopian av sparad data?
+Omvandling: $DETAIL$.
+$TYPE$ $ RESTORED$ återställd, $ REMOVED$ bort
+inget svar från ThunderAI
+Sparade poster
+Inga sparade poster.
+Okej.
+Fel
+Öppna
+Ta bort
+Ta bort den sparade posten? Åtgärden kan inte ångras.
+Posten utgår.
+Originalmeddelandet hittades inte: det kan ha tagits bort, eller finnas i en katalog som inte är synkroniserad eller indexerad.
+Poster utan meddelande
+Visar meddelandet för varje sparad post, för att hitta poster vars brev inte längre finns och för att fylla i ämnet, avsändaren och datum för posterna som saknar dem. Med många poster kan det ta lång tid. Du kan stoppa det när som helst.
+Sökningen slår upp varje meddelande, ett i taget: med många sparade poster kan det ta lång tid. Starta det?
+Starta sökningen
+Sluta
+$DONE$ $ TOTAL$ meddelanden kontrolleras
+Sökningen slutade.
+$COUNT$ poster vars meddelande inte hittades.
+$COUNT$ poster avslutade med ämnet, avsändare och datum för deras meddelande.
+Denna lista är indikativ: brev från mappar som inte är synkroniserade eller inte indexerade kan felaktigt visas som saknas.
+Ta bort dessa poster
+Ta bort $COUNT$ poster vars meddelande inte hittades? Denna åtgärd kan inte ångras.
+Detta resultat kunde inte sparas: $ERROR$
+Föregående
+Nästa
+$FROM$-$-$$ för $TOTAL$
+De 20 senaste rapporterna.
+Se alla sparade rapporter
+Text på QNote-noten som bifogas e-postmeddelandet (tom om det inte finns någon, eller om QNote-åtkomst inte är aktiverad i ThunderAI-alternativ)
+Datum och tid för den QNote-not som bifogas posten (tom om det inte finns någon)
+QNote-anteckningar
+Läs meddelandets QNote-anteckning via platshållarna {%qnote_text%} och {%qnote_datetime%}. När en prompt använder dem skickas anteckningstexten till den konfigurerade AI-leverantören. Första gången ber QNote dig att tillåta ThunderAI.
+Kontrollera åtkomst
+QNote är inte installerat eller går inte att nå.
+Denna QNote-version kan inte dela sina anteckningar med andra tillägg. Uppdatera QNote.
+QNote gav ett oväntat svar.
+ThunderAI kan ännu inte läsa anteckningarna: tryck på "Check access" och svara i QNotes dialogruta.
+Åtkomst nekades. Tillåt ThunderAI i QNote alternativ, under "Tillgång från andra tillägg", tryck sedan på "Check access".
+Åtkomst beviljad: Prompter kan använda QNotes platshållare.
+Väntar på ditt svar i QNotes dialogruta...
+Befintliga kalenderkategorier för Thunderbird (JSON- array; [] när Sparks inte är tillgänglig)
+Hur mycket ansträngning en resonemangsmodell lägger ner på att tänka innan du svarar, skickas som parametern "reasoning_effort". Lämna det på API-standard för tjänster och modeller som inte stöder det, eller så kan de avvisa begäran. Andra värden, som "max", kan skickas via extra kroppsdata, som har företräde framför det här alternativet: {"reasoning_effort": "max"}.
+Visa endast chattmodeller
+När du uppdaterar modelllistan, utelämnar du modellerna som inte kan användas för chatt (som inbäddade modeller) eller som borttagna, och lista de "-senaste" aliasen först. Modeller utan denna information är alltid listade.
+Adressen ändrades till https://: ThunderAI gör det möjligt att skicka data till en annan dator endast via en krypterad anslutning. Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost.
+Om servern inte stöder HTTPS, lägg den bakom en omvänd proxy med TLS, eller nå den via localhost.
