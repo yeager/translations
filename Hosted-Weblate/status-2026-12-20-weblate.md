@@ -482,3 +482,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## easyeffects
 
 12 svenska strängar granskade och verifierade. Ljudterminologi korrigerad. L10n-lint, svlang, TBX och strukturkontroll genomförda.
+
+## pause
+
+137 svenska strängar inklusive pluralformer verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v0.6.0 (2026-09-16).
