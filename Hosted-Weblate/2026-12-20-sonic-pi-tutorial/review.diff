@@ -6588,3 +6588,164 @@
 +++ 7055820 (sv)
 @@ -0,0 +1 @@
 +Ändra sannolikheten
+--- 7055821
++++ 7055821 (sv)
+@@ -0,0 +1 @@
++Den som har spelat rollspel känner igen de många märkligt formade tärningarna med olika antal sidor. Det finns till exempel en tetraederformad fyrsidig tärning och en tjugosidig i form av en ikosaeder. Antalet sidor påverkar chansen, eller sannolikheten, att få en etta. Ju färre sidor, desto större chans att få en etta. Med en fyrsidig tärning är chansen en på fyra och med en tjugosidig en på tjugo. Sonic Pi har som tur är den praktiska funktionen `one_in` för just detta. Vi provar:
+--- 7055822
++++ 7055822 (sv)
+@@ -0,0 +1,4 @@
++live_loop :different_probabilities do
++  sample :drum_snare_hard if one_in(6)
++  sleep 0.125
++end
+--- 7055823
++++ 7055823 (sv)
+@@ -0,0 +1 @@
++Starta liveloopen ovan så hör du den välbekanta slumpmässiga rytmen. Stoppa dock inte koden. Ändra i stället `6` till ett annat värde, som `2` eller `20`, och tryck på `Run` igen. Lägre tal gör att virveltrumman hörs oftare och högre tal att den hörs mer sällan. Du skapar musik med sannolikheter!
+--- 7055824
++++ 7055824 (sv)
+@@ -0,0 +1 @@
++Kombinera sannolikheter
+--- 7055825
++++ 7055825 (sv)
+@@ -0,0 +1 @@
++Det blir riktigt spännande när du kombinerar flera samplingar som startas med olika sannolikhet. Till exempel:
+--- 7055826
++++ 7055826 (sv)
+@@ -0,0 +1,7 @@
++live_loop :multi_beat do
++  sample :elec_hi_snare if one_in(6)
++  sample :drum_cymbal_closed if one_in(2)
++  sample :drum_cymbal_pedal if one_in(3)
++  sample :bd_haus if one_in(4)
++  sleep 0.125
++end
+--- 7055827
++++ 7055827 (sv)
+@@ -0,0 +1 @@
++Kör koden ovan igen och börja sedan ändra sannolikheterna för att förändra rytmen. Prova också att byta samplingar för en helt ny känsla. Byt till exempel `:drum_cymbal_closed` mot `:bass_hit_c` för extra bas!
+--- 7055828
++++ 7055828 (sv)
+@@ -0,0 +1 @@
++Upprepningsbara rytmer
+--- 7055829
++++ 7055829 (sv)
+@@ -0,0 +1 @@
++Nu kan vi använda vår gamle vän `use_random_seed` för att återställa slumpströmmen efter 8 varv och skapa ett regelbundet komp. Skriv in följande kod för att höra en mycket jämnare och upprepande rytm. När du hör rytmen kan du ändra frövärdet från `1000` till ett annat tal. Lägg märke till hur olika tal ger olika rytmer.
+--- 7055830
++++ 7055830 (sv)
+@@ -0,0 +1,10 @@
++live_loop :multi_beat do
++  use_random_seed 1000
++  8.times do
++    sample :elec_hi_snare if one_in(6)
++    sample :drum_cymbal_closed if one_in(2)
++    sample :drum_cymbal_pedal if one_in(3)
++    sample :bd_haus if one_in(4)
++    sleep 0.125
++  end
++end
+--- 7055831
++++ 7055831 (sv)
+@@ -0,0 +1 @@
++Jag brukar komma ihåg vilka frön som låter bra och skriva upp dem. Då kan jag enkelt återskapa rytmerna vid kommande övningar eller framträdanden.
+--- 7055832
++++ 7055832 (sv)
+@@ -0,0 +1 @@
++Till sist kan vi lägga till lite slumpmässig bas för att ge det ett melodiskt innehåll. Lägg märke till att den sannolikhetsstyrda sekvenseringen fungerar lika bra för syntar som för samplingar. Stanna inte där – justera talen och skapa en egen låt med sannolikheternas hjälp!
+--- 7055833
++++ 7055833 (sv)
+@@ -0,0 +1,13 @@
++live_loop :multi_beat do
++  use_random_seed 2000
++  8.times do
++    c = rrand(70, 130)
++    n = (scale :e1, :minor_pentatonic).take(3).choose
++    synth :tb303, note: n, release: 0.1, cutoff: c if rand < 0.9
++    sample :elec_hi_snare if one_in(6)
++    sample :drum_cymbal_closed if one_in(2)
++    sample :drum_cymbal_pedal if one_in(3)
++    sample :bd_haus, amp: 1.5 if one_in(4)
++    sleep 0.125
++  end
++end
+--- 7055834
++++ 7055834 (sv)
+@@ -0,0 +1 @@
++A.14 Amplitudmodulering
+--- 7055835
++++ 7055835 (sv)
+@@ -0,0 +1 @@
++Amplitudmodulering
+--- 7055836
++++ 7055836 (sv)
+@@ -0,0 +1 @@
++Den här månaden fördjupar vi oss i en av Sonic Pis kraftfullaste och mest flexibla ljudeffekter, `:slicer`. När du läst artikeln har du lärt dig nya kraftfulla sätt att styra den övergripande ljudstyrkan i delar av vårt livekodade ljud. Det ger dig möjlighet att skapa nya rytmiska strukturer och klangfärger och vidga dina ljudmässiga möjligheter.
+--- 7055837
++++ 7055837 (sv)
+@@ -0,0 +1 @@
++Skiva ljudstyrkan
+--- 7055838
++++ 7055838 (sv)
+@@ -0,0 +1 @@
++Vad gör då effekten `:slicer` egentligen? Tänk dig någon som leker med volymreglaget på din TV eller stereo. Vi tittar närmare, men lyssna först på det djupa morrandet från följande kod som startar synten `:prophet`:
+--- 7055839
++++ 7055839 (sv)
+@@ -0,0 +1,2 @@
++synth :prophet, note: :e1, release: 8, cutoff: 70
++synth :prophet, note: :e1 + 4, release: 8, cutoff: 80
+--- 7055840
++++ 7055840 (sv)
+@@ -0,0 +1 @@
++Nu skickar vi ljudet genom effekten `:slicer`:
+--- 7055841
++++ 7055841 (sv)
+@@ -0,0 +1,5 @@
++
++with_fx :slicer do
++  synth :prophet, note: :e1, release: 8, cutoff: 70
++  synth :prophet, note: :e1 + 4, release: 8, cutoff: 80
++end
+--- 7055842
++++ 7055842 (sv)
+@@ -0,0 +1 @@
++Hör hur slicern tycks slå av och på ljudet i en jämn takt. Lägg också märke till att `:slicer` påverkar allt ljud som skapas mellan blocken `do` och `end`. Du styr hastigheten med tillvalet `phase:`, en förkortning av faslängd. Standardvärdet är `0.25`, vilket innebär 4 gånger i sekunden vid standardtempot 60 BPM. Vi ökar hastigheten:
+--- 7055843
++++ 7055843 (sv)
+@@ -0,0 +1,4 @@
++with_fx :slicer, phase: 0.125 do
++  synth :prophet, note: :e1, release: 8, cutoff: 70
++  synth :prophet, note: :e1 + 4, release: 8, cutoff: 80
++end
+--- 7055844
++++ 7055844 (sv)
+@@ -0,0 +1 @@
++Prova själv olika `phase:`-längder. Testa längre och kortare värden och se vad som händer med ett riktigt kort värde. Prova också andra syntar, som `:beep` eller `:dsaw`, och andra toner. I diagrammet nedan ser du hur olika `phase:`-värden ändrar antalet amplitudförändringar per slag.
+--- 7055846
++++ 7055846 (sv)
+@@ -0,0 +1 @@
++Faslängden är tiden för en hel av- och på-cykel. Mindre värden får därför effekten att slå av och på mycket snabbare än större värden. Bra värden att börja med är `0.125`, `0.25`, `0.5` och `1`.
+--- 7055847
++++ 7055847 (sv)
+@@ -0,0 +1 @@
++Styrvågor
+--- 7055848
++++ 7055848 (sv)
+@@ -0,0 +1 @@
++Som standard använder effekten `:slicer` en fyrkantsvåg för att ändra amplituden över tid. Därför hör vi ljudet en stund, sedan försvinner det omedelbart en stund och kommer sedan tillbaka. Fyrkantsvågen är bara en av fyra styrvågor som `:slicer` stöder. De andra är sågtandsvåg, triangelvåg och (ko)sinusvåg. Titta på diagrammet nedan för att se hur de ser ut. Vi kan också höra hur de låter. Följande kod använder exempelvis (ko)sinusvågen som styrvåg. Hör hur ljudet tonas mjukt in och ut i stället för att slås av och på abrupt:
+--- 7055849
++++ 7055849 (sv)
+@@ -0,0 +1,4 @@
++with_fx :slicer, phase: 0.5, wave: 3 do
++  synth :dsaw, note: :e3, release: 8, cutoff: 120
++  synth :dsaw, note: :e2, release: 8, cutoff: 100
++end
+--- 7055850
++++ 7055850 (sv)
+@@ -0,0 +1 @@
++Prova de olika vågformerna genom att ändra tillvalet `wave:` till `0` för sågtand, `1` för fyrkant, `2` för triangel och `3` för sinus. Lyssna också på hur vågorna låter med olika `phase:`-värden.
+--- 7055851
++++ 7055851 (sv)
+@@ -0,0 +1 @@
++Var och en av vågorna kan inverteras med tillvalet `invert_wave:`, som vänder den längs y-axeln. Under en fas börjar sågtandsvågen exempelvis högt och går långsamt ner innan den hoppar tillbaka till toppen. Med `invert_wave: 1` börjar den lågt och stiger långsamt innan den hoppar ner igen. Du kan också starta styrvågen vid olika punkter med tillvalet `phase_offset:`, som ska ha ett värde mellan `0` och `1`. Genom att leka med tillvalen `phase:`, `wave:`, `invert_wave:` och `phase_offset` kan du dramatiskt förändra hur amplituden varierar över tid.
