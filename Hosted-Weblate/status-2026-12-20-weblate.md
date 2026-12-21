@@ -582,3 +582,7 @@ Compose 267 och metadata 1 verifierade på servern. Huvudkomponenten hade inga v
 ## minetest
 
 Minetest/Luanti: 18 programsträngar och 89 webbsträngar verifierade på servern. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## kiss
+
+KISS: 135 programsträngar och 34 Fastlane-strängar överförda. Två Fastlane-rubriker har kvar Weblates behov av redigering trots verifierad måltext. Längdgränser på 500 tecken hanterades med kortare formuleringar. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
