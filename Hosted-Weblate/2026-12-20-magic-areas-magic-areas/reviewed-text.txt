@@ -1,0 +1,227 @@
+Magic Areas
+Skapa ett magiskt område
+Välj området du vill göra magiskt!
+Område
+Den här enheten är redan konfigurerad
+Det valda området finns inte
+Alla dina områden är redan magiska!
+Funktionsval
+Välj vilka funktioner du vill aktivera för området. Ett nytt menyalternativ visas för att konfigurera funktionen om det finns inställningar för den.
+Skapa fläktgrupper
+Skapa klimatstyrning
+Skapa grupper av mediespelare
+Skapa belysningsgrupper
+Skapa grupper av jalusier
+Områdesmedveten mediespelare
+Skapa aggregerade sensorer
+Skapa hälsosensorer
+Skapa en brytare för kvarhållen närvaro
+Övervaka Bluetooth-spårningssensorer
+Skapa en Wasp in a Box-sensor
+Alternativ för Magic Areas
+Magic Areas har grundläggande närvarodetektering som standard. Du kan konfigurera avancerad tillståndsspårning, justera närvarospårningen och aktivera fler funktioner. Alternativen sparas först när du väljer `Save & Exit`.
+Grundläggande områdesalternativ
+Avancerad spårning av områdestillstånd
+Alternativ för närvarospårning
+Funktionsval
+Save & Exit
+Konfigurera hälsosensor
+Konfigurera fläktgrupper
+Konfigurera klimatstyrning
+Konfigurera belysningsgrupper
+Konfigurera områdesmedveten mediespelare
+Konfigurera aggregerade sensorer
+Konfigurera brytare för kvarhållen närvaro
+Konfigurera övervakning av BLE Tracker
+Konfigurera Wasp in a Box
+Hälsosensor
+Du kan välja en uppsättning enhetsklasser för `binary sensor` som hälsosensorn ska övervaka och som kan användas i automatiseringar.
+Enhetsklasser att spåra
+Belysningsgrupper
+Magic Areas skapar dessa fyra (plus en global) [belysningsgrupper](https://github.com/jseidl/hass-magic_areas/wiki/Light-Groups) när du tilldelar lampor till dem. Som standard är de vanliga ljusgrupper, men de kan styras automatiskt om du kopplar dem till områdestillstånd och aktiverar brytaren för belysningsstyrning som skapas när funktionen aktiveras. Alla lampor släcks när området blir tomt. Fler tillstånd kan låsas upp genom att konfigurera `Advanced area state tracking`.
+Takbelysning
+Tillstånd då takbelysningen är tänd
+När ska takbelysningen styras?
+Sovbelysning
+Tillstånd då sovbelysningen är tänd
+När ska sovbelysningen styras?
+Accentbelysning
+Tillstånd då accentbelysningen är tänd
+När ska accentbelysningen styras?
+Arbetsbelysning
+Tillstånd då arbetsbelysningen är tänd
+När ska arbetsbelysningen styras?
+Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.
+Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.
+Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.
+Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.
+Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.
+Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.
+Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.
+Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.
+Kvarhållen närvaro
+Skapar en brytare som håller området upptaget medan den är på. Du kan ställa in en tidsgräns så att brytaren stängs av automatiskt efter en viss tid om du ofta glömmer den på.
+Tid innan brytaren automatiskt sätts till `off`. (0 = tidsgränsen är avstängd).
+Funktion: Områdesmedveten mediespelare
+Skapar en mediespelarenhet som vidarebefordrar uppspelningsanrop endast till andra mediespelare i upptagna områden. Det är användbart för TTS-aviseringar som bara ska höras där någon befinner sig. Funktionen har inställningar per område men skapas bara om du har ett metaområde av typen `Global`.
+Mediespelarenheter som används för utsändning
+Spela upp aviseringar endast vid dessa tillstånd
+Aviseringar spelas bara upp när området har detta tillstånd. Med `extended` undviker du aviseringar i rum som du bara passerar och utan `sleep` undviker du aviseringar under sömnläget.
+Funktion: Aggregering av sensorer
+Om du har flera `sensors` (eller `binary sensors`) av samma typ kan Magic Areas samla dem i en enda entitet. Då kan du få medelvärden (eller summor) för sensorer eller kombinerade tillstånd för binära sensorer. Även med bara en sensor av varje typ kan du använda aggregatet i automatiseringar och lägga till fler senare utan att skriva om dem.
+Minsta antal entiteter med samma enhetsklass som krävs för att skapa aggregat.
+Enhetsklasser för binära sensorer som ska aggregeras.
+Enhetsklasser för sensorer som ska aggregeras.
+Tröskel för belysningsstyrka i området
+Hysteres för sensorn för belysningsstyrka
+Magic Areas skapar en binär `light`-sensor som följer när områdets aggregerade belysningsstyrka passerar tröskeln. Enhetsklassen `illuminance` måste vara vald för aggregering. Ange 0 för att inaktivera.
+[Hysteres](https://www.home-assistant.io/integrations/threshold/#hysteresis) anger hur känslig sensorn är för värdeändringar. Värdet noll växlar sensorns tillstånd varje gång belysningsstyrkan passerar tröskeln ovan. Positiva värden gör att tillståndet bara ändras när tröskeln överskrids med en viss andel av den inställda tröskeln. Ett högre värde kan vara användbart om du använder sensorn som områdets egen ljussensor.
+Funktion: Fläktgrupper
+Gruppera och styr alla fläktentiteter i ett område. Fläktarna kan styras automatiskt utifrån områdets tillstånd och om det aggregerade sensorvärdet passerar ett gränsvärde. Fläktstyrning kräver att aggregeringsfunktionen är aktiverad och att motsvarande enhetsklasser är valda.
+Tillstånd som krävs.
+Enhetsklass som spåras.
+Gränsvärde.
+Tillstånd som området måste ha för att fläktgruppen ska kunna slås på.
+Välj vilken aggregerad enhetsklass som ska spåras för värdeändringar.
+Värde som den spårade aggregerade sensorn måste nå eller överskrida för att fläktgruppen ska slås på.
+Funktion: Klimatstyrning > Val av entitet
+Välj den klimatentitet du vill styra via områdestillstånden.
+Klimatentitet
+Klimatentitet som ska styras.
+Funktion: Klimatstyrning > Koppling av förinställningar
+Styr en klimatentitet genom att koppla förinställningar till områdets tillstånd. Tillståndet `extended` har företräde framför `occupied` och `sleep` har företräde framför både `extended` och `occupied`. Koppla ett tillstånd till en tom förinställning för att inte ändra förinställningen för det tillståndet.
+Tomt
+Upptaget
+Sömn
+Förlängt
+Förinställning vid tillståndet `clear`.
+Förinställning vid tillståndet `occupied`.
+Förinställning vid tillståndet `sleep`.
+Förinställning vid tillståndet `extended`.
+BLE Tracker-integrering
+Spårar sensorer från BLE Trackers och skapar en motsvarande binär `occupancy`-sensor för området. Den slås på när BLE-spårningssensorns tillstånd motsvarar områdets namn eller ID. **Den här funktionen utför _INTE_ BLE-spårning själv.**
+Entiteter från BLE Trackers som ska spåras.
+BLE Trackers som [room-assistant](https://github.com/mKeRix/room-assistant), [Bermuda](https://github.com/agittins/bermuda) och [ESPresence](https://github.com/ESPresense/ESPresense) skapar sensorer vars tillstånd ändras till det område som enheten är närmast.
+Wasp in a Box
+Om vi ser en geting finns det en geting i lådan. Om vi stänger lådan medan getingen är där stannar den i lådan. Om lådan förblir stängd och getingen slutar röra sig antar vi att den fortfarande är där. Om lådan öppnas och getingen inte rör sig antar vi att den har flytt (lådan är tom). Funktionen övervakar dina `door`-aggregat som lådan och dina `motion`-aggregat (standard) som getingen. En ny `binary_sensor` skapas och spåras automatiskt för närvaro.
+Fördröjning
+Enhetsklasser för getingsensorer
+Tid att vänta innan getingar kontrolleras efter att lådan ändrat tillstånd. Ange 0 för att inaktivera.
+Välj från listan om du vill att andra aggregat ska räknas som getingar.
+Avancerad spårning av områdestillstånd
+Du kan aktivera [sekundära tillstånd](https://github.com/jseidl/hass-magic_areas/wiki/Area-State) för ett magiskt område genom att tilldela det en entitet. Funktioner använder sekundära tillstånd för att exempelvis tända lampor bara när det är mörkt, slå på klimatenheter först efter en period i `extended` eller avstå från aviseringar när området är i `sleep`.
+Områdets ljussensor
+Entitet för sömntillstånd
+Tidsgräns för att markera området som tomt (sömn)
+Entitet för accentuerat tillstånd
+Tid som krävs för förlängt tillstånd
+Tidsgräns för att markera området som tomt (förlängt)
+Beräkningsläge för sekundära tillstånd
+Områdets ljussensor används för att spåra tillstånden `bright` och `dark`. Funktioner som belysningsgrupper använder dem för att tända och släcka lampor efter rummets ljusnivå.
+
+**Undvik att använda en `light`-sensor i samma område eftersom det kan skapa en återkopplingsloop.** Använd helst `sun.sun` eller en yttre `light`-sensor som inte påverkas av lamporna som styrs.
+Entitet som används för att spåra områdets sömntillstånd
+Hur länge området väntar innan tillståndet rensas i sömntillståndet
+Entitet som används för att spåra områdets accentuerade tillstånd
+Området markeras som ”extended” efter att ha varit upptaget så här länge
+Hur länge området väntar innan tillståndet rensas i det förlängda tillståndet
+Läge för att beräkna metaområdets sekundära tillstånd från dess underområden. ”Any” betyder att något område har tillståndet, ”All” att alla områden har det och ”Majority” att mer än 50 % av områdena har det.
+Grundläggande områdesalternativ
+Konfigurera grundläggande alternativ för området. Områdestypen används för [metaområdena](https://github.com/jseidl/hass-magic_areas/wiki/Meta-Areas) Interior/Exterior/Global. Du kan finjustera vilka entiteter Magic Areas analyserar med alternativen för att inkludera och utesluta entiteter.
+Inkludera entiteter i området
+Uteslut entiteter från analysen
+Områdestyp (inre/yttre)
+Läs automatiskt in det magiska området på nytt vid registerändringar
+Ignorera diagnostik- och konfigurationsentiteter
+Magic Areas kan ta hänsyn till entiteter från andra områden, även andra magiska entiteter. Du kan till exempel låta ett rums binära närvarosensor fungera som närvarosensor i ett annat rum.
+Entiteter som listas här ignoreras helt av Magic Areas. Använd detta om entiteter som enheternas temperatursensorer ger missvisande data.
+Om du anger en områdestyp kan metaområden för Interior/Exterior skapas.
+Läs automatiskt in det magiska området på nytt när en entitet eller enhet tilldelas eller flyttas till ett område.
+Magic Areas kan ignorera diagnostik- och konfigurationsentiteter som vanligtvis är irrelevanta.
+Närvarospårning
+Konfigurera vilka plattformar och enhetsklasser för binära sensorer som används för [närvarospårning](https://github.com/jseidl/hass-magic_areas/wiki/Presence-Sensing). Här kan du också ange hur länge Magic Area väntar innan området markeras som tomt efter den senaste närvarohändelsen.
+Enhetsklasser för närvarosensorer
+Plattformar för närvarodetektering
+Behåll endast entiteter
+Tidsgräns för att markera området som tomt
+Binära sensorer är vanligtvis standardkällan för närvaro, men medieenheter kan också användas.
+Ange vilka enhetsklasser för `binary sensors` som används för närvarospårning. Vanliga alternativ utanför standardvalet är dörr och luftfuktighet.
+Välj närvarospårande entiteter som bara ska beaktas när rummet redan är upptaget. Det kan hindra överkänsliga sensorer, som mmWave-sensorer och BLE-spårare, från att felaktigt aktivera områdets närvaro.
+Hur länge efter den senaste närvarohändelsen området ska vänta innan det markeras som tomt
+Ogiltigt alternativ
+Fältet är ogiltigt eller obligatoriskt
+Ingen entitet valdes
+Ogiltig entitet vald
+Klimatentiteten stöder inte förinställda lägen
+Områdestillstånd
+Tomt
+Upptaget
+Områden
+Tillstånd
+Tomt
+Upptaget
+Förlängt
+Sömn
+Mörkt
+Ljust
+Aktiva sensorer
+Senast aktiva sensorer
+Närvarosensorer
+Typ
+Inomhus
+Utomhus
+Tidsgräns för att markera området som tomt
+Närvaro via BLE Tracker
+Områdets hälsa
+Frisk
+Inte frisk
+Ljus (beräknat)
+Wasp in a Box
+Ingen geting i lådan
+Geting i lådan
+Geting
+Inte sedd
+Sedd
+Låda
+Stängd
+Öppen
+Fläktar
+Markiser
+Persienner
+Gardiner
+Spjäll
+Dörrar
+Garagedörrar
+Grindar
+Rullgardiner
+Jalusier
+Fönster
+Öppningsbara enheter
+Alla lampor
+Takbelysning
+Arbetsbelysning
+Accentbelysning
+Sovbelysning
+Mediespelare
+Områdesmedveten mediespelare
+Kvarhållen närvaro
+Belysningsstyrning
+Mediespelarstyrning
+Klimatstyrning
+Fläktstyrning
+Inomhus
+Utomhus
+Tomt
+Upptaget
+Förlängt
+Sömn
+När området går från tomt till upptaget
+När sekundärt tillstånd ändras
+Något
+Alla
+Majoritet
+Globalt
+Inomhus
+Utomhus
+Tidsgräns för geting
+Om värdet är större än 0 ”glöms” getingen efter att ha varit inaktiv så här länge.

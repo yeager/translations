@@ -490,3 +490,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## neo-store
 
 196 svenska strängar inklusive pluraler verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release saknas på release-endpointen (404).
+
+## magic-areas
+
+225 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Tekniska tillståndsnamn och länkar bevarade. Senaste GitHub-release 4.4.2 (2026-09-05).
