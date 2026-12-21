@@ -470,3 +470,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## indie-wiki-buddy
 
 187 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser omfattar främst produktnamn och tekniska sammansättningar. Senaste GitHub-release v4.0.1 (2026-09-25).
+
+## e2openplugin-openwebif
+
+123 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Datumformat och tekniska identifierare bevarade. Senaste GitHub-release 2.4.1 (2026-11-02).
