@@ -838,3 +838,7 @@ Slutkontroll av huvudkomponenten efter import: samtliga 2 557 ändringar verifie
 ## kimai
 
 Kimais 18 komponenter kontrollerade. Åtta komponenter uppdaterade och verifierade via API. Samtliga svenska komponenter visar nu fullständig översättning utan fuzzy. Senaste projektutgåvan 2.77.0, 20 december 2026.
+
+## wafer
+
+Wafer 0.17.0, utgiven 10 augusti 2026. Huvudkomponentens 337 strängar översatta och verifierade via API. Lint, stavning och TBX kontrollerade.
