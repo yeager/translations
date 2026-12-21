@@ -770,3 +770,7 @@ Samtliga nio komponenter med ofärdig svenska verifierade på servern. Lint, sta
 ## unit3d
 
 Sju komponenter med direktändringar verifierade. BON och RSS har granskade förslag verifierade i röstningsflödet efter 403. Lint, stavning och TBX kontrollerade.
+
+## gammu
+
+Fyra mindre komponenter verifierade. Senaste release 1.45.3 (2026-12-08). Lint, stavning och TBX kontrollerade.
