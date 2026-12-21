@@ -1,0 +1,756 @@
+[
+  {
+    "id": 229854332,
+    "context": "229854332",
+    "source": [
+      "Installation"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installation"
+    ]
+  },
+  {
+    "id": 229854341,
+    "context": "229854341",
+    "source": [
+      "You should rely on latest stable release, but it is also possible (if your know what you are doing, this is more complex for non developers!) grab it from :doc:`source code <../source_code>`"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Utgå från den senaste stabila utgåvan, men du kan också hämta den från :doc:`källkoden <../source_code>` om du vet vad du gör. Det är mer komplicerat för den som inte är utvecklare!"
+    ]
+  },
+  {
+    "id": 229854346,
+    "context": "229854346",
+    "source": [
+      "Enabling the installer"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Aktivera installationsprogrammet"
+    ]
+  },
+  {
+    "id": 229854351,
+    "context": "229854351",
+    "source": [
+      "For security reasons, the installer does nothing until you tell it to. It stays closed as long as a file named ``ENABLE_INSTALL`` is missing from Galette |folder| ``data`` directory:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Av säkerhetsskäl gör installationsprogrammet inget förrän du aktiverar det. Det förblir stängt så länge filen ``ENABLE_INSTALL`` saknas i Galettes |folder| ``data``-katalog:"
+    ]
+  },
+  {
+    "id": 229854356,
+    "context": "229854356",
+    "source": [
+      "Create that empty file on the server, then reload the page:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skapa den tomma filen på servern och läs sedan in sidan på nytt:"
+    ]
+  },
+  {
+    "id": 229854360,
+    "context": "229854360",
+    "source": [
+      "Creating it proves you have an access to the server, which a visitor passing by has not."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Genom att skapa den visar du att du har åtkomst till servern, vilket en tillfällig besökare saknar."
+    ]
+  },
+  {
+    "id": 229854364,
+    "context": "229854364",
+    "source": [
+      "Galette removes the file by itself once the installation - or the :doc:`update <update>` - has completed, so the installer closes again behind you. That requires a write access on the |folder| ``data`` directory itself, which is not among the :ref:`directories Galette needs to write into <droitsfichiers>`. If it is read only for the web server, the last step displays a warning instead: remove the file by hand, the installation is complete all the same."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette tar själv bort filen när installationen eller :doc:`uppdateringen <update>` är klar, så att installationsprogrammet stängs igen. Det kräver skrivrättighet till själva |folder| ``data``-katalogen, som inte ingår bland :ref:`katalogerna som Galette behöver skriva till <droitsfichiers>`. Om webbservern bara har läsrättighet visas i stället en varning i sista steget. Ta då bort filen för hand, installationen är ändå klar."
+    ]
+  },
+  {
+    "id": 229854368,
+    "context": "229854368",
+    "source": [
+      "It is the **absence** of the file that closes the installer, and that is on purpose: losing it can only close the installer, it can never open it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är filens **frånvaro** som stänger installationsprogrammet, avsiktligt. Om filen försvinner kan det bara stängas, aldrig öppnas."
+    ]
+  },
+  {
+    "id": 229854373,
+    "context": "229854373",
+    "source": [
+      "Installation or update?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installation eller uppdatering?"
+    ]
+  },
+  {
+    "id": 229854378,
+    "context": "229854378",
+    "source": [
+      "Galette does not ask anymore, and the corresponding step has been removed."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette frågar inte längre om detta och motsvarande steg har tagits bort."
+    ]
+  },
+  {
+    "id": 229854382,
+    "context": "229854382",
+    "source": [
+      "The mode is deduced from the |phpfile| ``config/config.inc.php`` file: no configuration file means a new installation, an existing one means an :doc:`update <update>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Läget avgörs av filen |phpfile| ``config/config.inc.php``: saknas konfigurationsfilen blir det en ny installation, annars en :doc:`uppdatering <update>`."
+    ]
+  },
+  {
+    "id": 229854387,
+    "context": "229854387",
+    "source": [
+      "To install a brand new instance over an existing one - erasing its data - remove the configuration file first. As long as it is there, Galette will only offer to update."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att installera en helt ny instans ovanpå en befintlig och radera dess data tar du först bort konfigurationsfilen. Så länge den finns erbjuder Galette bara uppdatering."
+    ]
+  },
+  {
+    "id": 229854391,
+    "context": "229854391",
+    "source": [
+      "Requirements check"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kontrollera kraven"
+    ]
+  },
+  {
+    "id": 229854402,
+    "context": "229854402",
+    "source": [
+      "Please check the following if you want Galette to install without problems:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kontrollera följande för att installera Galette utan problem:"
+    ]
+  },
+  {
+    "id": 229854407,
+    "context": "229854407",
+    "source": [
+      "your PHP version is high enough,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "PHP-versionen är tillräckligt ny,"
+    ]
+  },
+  {
+    "id": 229854412,
+    "context": "229854412",
+    "source": [
+      "PHP timezone is set,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "PHP:s tidszon är inställd,"
+    ]
+  },
+  {
+    "id": 229854416,
+    "context": "229854416",
+    "source": [
+      "all required PHP extensions are installed and loaded,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "alla nödvändiga PHP-tillägg är installerade och inlästa,"
+    ]
+  },
+  {
+    "id": 229854425,
+    "context": "229854425",
+    "source": [
+      "If one of the mandatory extensions is missing or if the timezone is not set, please ask you system administrator. Galette does not require any \"exotic\" extension."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om ett obligatoriskt tillägg saknas eller tidszonen inte är inställd, kontakta systemadministratören. Galette kräver inga ”exotiska” tillägg."
+    ]
+  },
+  {
+    "id": 229854430,
+    "context": "229854430",
+    "source": [
+      "The very first installation step will check those points, and will warn you if something gets wrong."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det första installationssteget kontrollerar detta och varnar om något är fel."
+    ]
+  },
+  {
+    "id": 229854440,
+    "context": "229854440",
+    "source": [
+      "Database"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Databas"
+    ]
+  },
+  {
+    "id": 229854444,
+    "context": "229854444",
+    "source": [
+      "First of all, make sure the database exists, and prepare all required information:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kontrollera först att databasen finns och förbered alla uppgifter som behövs:"
+    ]
+  },
+  {
+    "id": 229854449,
+    "context": "229854449",
+    "source": [
+      "host name"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "värdnamn"
+    ]
+  },
+  {
+    "id": 229854452,
+    "context": "229854452",
+    "source": [
+      "database user name"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "databasanvändarens namn"
+    ]
+  },
+  {
+    "id": 229854457,
+    "context": "229854457",
+    "source": [
+      "database user password"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "databasanvändarens lösenord"
+    ]
+  },
+  {
+    "id": 229854462,
+    "context": "229854462",
+    "source": [
+      "database name"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "databasnamn"
+    ]
+  },
+  {
+    "id": 229854467,
+    "context": "229854467",
+    "source": [
+      "database type (MariaDB/MySQL or PostgreSQL)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "databastyp (MariaDB/MySQL eller PostgreSQL)"
+    ]
+  },
+  {
+    "id": 229854471,
+    "context": "229854471",
+    "source": [
+      "Database parameters"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Databasparametrar"
+    ]
+  },
+  {
+    "id": 229854474,
+    "context": "229854474",
+    "source": [
+      "On that screen, select your database type, and enter hostname, database name, user name and password. Tables prefix is useful if you do not have a Galette dedicated database, default proposal should be ok but you can choose what you want :)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Välj databastyp på sidan och ange värdnamn, databasnamn, användarnamn och lösenord. Ett tabellprefix är användbart om du inte har en särskild databas för Galette. Standardförslaget bör fungera men du kan välja själv :)"
+    ]
+  },
+  {
+    "id": 229854477,
+    "context": "229854477",
+    "source": [
+      "This step is displayed for a new installation only. When updating, everything - password included - is read from the existing configuration file, and the step is skipped. It only comes back if that file cannot be read, or if it is incomplete."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Steget visas bara vid en ny installation. Vid uppdatering läses allt, även lösenordet, från den befintliga konfigurationsfilen och steget hoppas över. Det visas bara igen om filen inte kan läsas eller är ofullständig."
+    ]
+  },
+  {
+    "id": 229854481,
+    "context": "229854481",
+    "source": [
+      "Database checks"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Databaskontroller"
+    ]
+  },
+  {
+    "id": 229854491,
+    "context": "229854491",
+    "source": [
+      "Create tables"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skapa tabeller"
+    ]
+  },
+  {
+    "id": 229854495,
+    "context": "229854495",
+    "source": [
+      "Those instructions are only for installation. When updating, a database already exists."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Instruktionerna gäller bara installation. Vid uppdatering finns redan en databas."
+    ]
+  },
+  {
+    "id": 229854499,
+    "context": "229854499",
+    "source": [
+      "If a connection can be established to the database, and all is correct; installer will now create the tables, and insert default values. You can show created tables from any graphical tool or in command line:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om anslutningen till databasen fungerar och allt stämmer skapar installationsprogrammet tabellerna och lägger in standardvärden. Du kan visa tabellerna med ett grafiskt verktyg eller på kommandoraden:"
+    ]
+  },
+  {
+    "id": 229854502,
+    "context": "229854502",
+    "source": [
+      "MariaDB:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "MariaDB:"
+    ]
+  },
+  {
+    "id": 229854506,
+    "context": "229854506",
+    "source": [
+      "PostgreSQL:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "PostgreSQL:"
+    ]
+  },
+  {
+    "id": 229854509,
+    "context": "229854509",
+    "source": [
+      "Admin parameters"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Administratörsparametrar"
+    ]
+  },
+  {
+    "id": 229854512,
+    "context": "229854512",
+    "source": [
+      "This screen is displayed from installation only. When updating, super admin user is already existing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skärmen visas bara vid installation. Vid uppdatering finns redan superadministratören."
+    ]
+  },
+  {
+    "id": 229854515,
+    "context": "229854515",
+    "source": [
+      "Next screen will ask you for information to create the Galette super admin user. Using Galette, you can set some members as administrators, but the one created at installation time is not a member, cannot be removed, and has some extra rights."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På nästa skärm anger du uppgifter för Galettes superadministratör. I Galette kan du göra vissa medlemmar till administratörer, men kontot som skapas vid installationen tillhör ingen medlem, kan inte tas bort och har några extra rättigheter."
+    ]
+  },
+  {
+    "id": 229854523,
+    "context": "229854523",
+    "source": [
+      "To know more about Galette installed instances, we try to collect anonymous telemetry data. You can also register as a Galette user :)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att lära oss mer om installerade Galette-instanser försöker vi samla in anonyma telemetridata. Du kan också registrera dig som Galette-användare :)"
+    ]
+  },
+  {
+    "id": 229854527,
+    "context": "229854527",
+    "source": [
+      "Initialize"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Initiera"
+    ]
+  },
+  {
+    "id": 229854533,
+    "context": "229854533",
+    "source": [
+      "add Galette default preferences"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "lägg till Galettes standardinställningar"
+    ]
+  },
+  {
+    "id": 229854538,
+    "context": "229854538",
+    "source": [
+      "add default contributions and status types,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "lägg till standardtyper för bidrag och status,"
+    ]
+  },
+  {
+    "id": 229854541,
+    "context": "229854541",
+    "source": [
+      "fields configuration and permissions,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "konfiguration av fält och behörigheter,"
+    ]
+  },
+  {
+    "id": 229854545,
+    "context": "229854545",
+    "source": [
+      "texts for administrative emails,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "texter för administrativa e-postmeddelanden,"
+    ]
+  },
+  {
+    "id": 229854548,
+    "context": "229854548",
+    "source": [
+      "members default titles,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "standardtitlar för medlemmar,"
+    ]
+  },
+  {
+    "id": 229854552,
+    "context": "229854552",
+    "source": [
+      "default PDF models"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "standardmallar för PDF"
+    ]
+  },
+  {
+    "id": 229854559,
+    "context": "229854559",
+    "source": [
+      "When updating, only the missing preferences and the new default data if any will be handled."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vid uppdatering hanteras bara inställningar som saknas och eventuella nya standarddata."
+    ]
+  },
+  {
+    "id": 229854562,
+    "context": "229854562",
+    "source": [
+      "Installation end"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installationen är klar"
+    ]
+  },
+  {
+    "id": 229854566,
+    "context": "229854566",
+    "source": [
+      "Installation is now finished, congratulations!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installationen är klar, grattis!"
+    ]
+  },
+  {
+    "id": 229854570,
+    "context": "229854570",
+    "source": [
+      "You can now login to Galette, using super admin information you used at installation time. You can now go to the :doc:`Galette user manual <../usermanual/index>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan nu logga in i Galette med uppgifterna för superadministratören som du använde vid installationen. Gå sedan till :doc:`Galettes användarhandbok <../usermanual/index>`."
+    ]
+  },
+  {
+    "id": 229854574,
+    "context": "229854574",
+    "source": [
+      "Happy Galette!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lycka till med Galette!"
+    ]
+  },
+  {
+    "id": 233816505,
+    "context": "233816505",
+    "source": [
+      "some directories require write access."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "vissa kataloger kräver skrivrättighet."
+    ]
+  },
+  {
+    "id": 233816506,
+    "context": "233816506",
+    "source": [
+      "If all :ref:`the installation steps <preparation>` have been properly followed, directories ACLs should be correct, please refer to :ref:`files ACLs section <droitsfichiers>` and refresh page in your browser."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om alla :ref:`installationssteg <preparation>` har följts bör katalogernas behörigheter vara rätt. Se :ref:`avsnittet om filbehörigheter <droitsfichiers>` och läs in sidan på nytt i webbläsaren."
+    ]
+  },
+  {
+    "id": 233816507,
+    "context": "233816507",
+    "source": [
+      "Next screen will try to connect to the database using provided elements, then it will check database rights are correct (user can add/remove/alter tables, and can add/remove/edit rows, ...)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nästa skärm försöker ansluta till databasen med de angivna uppgifterna och kontrollerar sedan behörigheterna. Användaren ska kunna lägga till, ta bort och ändra tabeller samt lägga till, ta bort och redigera rader."
+    ]
+  },
+  {
+    "id": 233816508,
+    "context": "233816508",
+    "source": [
+      "If there is a connection error, go back to previous step, fix your setup and try again. If you see rights issues, get them fixed on your server and use the \"Refresh\" button."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vid anslutningsfel går du tillbaka, rättar inställningarna och försöker igen. Om behörigheterna är felaktiga rättar du dem på servern och använder knappen **Uppdatera**."
+    ]
+  },
+  {
+    "id": 233816509,
+    "context": "233816509",
+    "source": [
+      "The last step will write the configuration file if needed, remove the ``ENABLE_INSTALL`` file, and initialize some values in your fresh database, for example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det sista steget skriver vid behov konfigurationsfilen, tar bort filen ``ENABLE_INSTALL`` och initierar vissa värden i den nya databasen, till exempel:"
+    ]
+  },
+  {
+    "id": 233859967,
+    "context": "233859967",
+    "source": [
+      "Galette installation is a web based process (once :doc:`preparation steps <preparation>` are done). Go to the ``/installer.php`` URL of your instance (ex: https://your.domain.name/installer.php), once the :ref:`installer is enabled <enableinstaller>`. :doc:`Update process <update>` is documented separately."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette installeras via webben när :doc:`förberedelserna <preparation>` är klara. Gå till instansens URL för ``/installer.php`` (t.ex. https://your.domain.name/installer.php) när :ref:`installationsprogrammet har aktiverats <enableinstaller>`. :doc:`Uppdateringsprocessen <update>` beskrivs separat."
+    ]
+  },
+  {
+    "id": 233859968,
+    "context": "233859968",
+    "source": [
+      "You can also open the ``/compat_test.php`` URL of your instance (ex: https://your.domain.name/compat_test.php) in your browser, or use the ``bin/console galette:checks`` command."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan också öppna instansens URL för ``/compat_test.php`` (t.ex. https://your.domain.name/compat_test.php) i webbläsaren eller använda kommandot ``bin/console galette:checks``."
+    ]
+  }
+]

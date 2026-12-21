@@ -1,0 +1,116 @@
+Fältkonfiguration
+Listfält
+Det går inte att ange åtkomsträttigheter för id-kolumnen, och överordnad medlem är bara tillgänglig för personalen.
+Hantera listfält
+Medlemmarnas :ref:`dynamiska fält <dynamic_fields>` kan också läggas till i listan. De märks med `Dynamiskt fält` bland tillgängliga fält och i listan. Avgränsare och filfält kan inte visas.
+I medlemslistan:
+en kolumn för ett dynamiskt fält visas bara för användare som får se fältet enligt dess åtkomsträttigheter,
+värden som är längre än 20 tecken kortas av. Håll pekaren över värdet för att läsa det i sin helhet,
+värden i ett upprepningsbart fält skiljs åt med kommatecken,
+ett valfält visar sin beteckning och ett booleskt fält visar `Ja` eller `Nej`.
+När ett dynamiskt fält tas bort försvinner även dess kolumn från listan.
+Obligatoriska fält och åtkomsträttigheter
+När du skapar eller redigerar en medlem är vissa fält obligatoriska. Standardkonfigurationen kanske inte passar dina behov, men du kan enkelt ändra vissa delar ;)
+Via menyerna `Konfiguration` och `Kärnfält` får du tillgång till alla fält för medlemmar och kan välja om varje fält ska vara obligatoriskt samt ange dess åtkomsträttigheter:
+Hantera kärnfält
+Dynamiska fält
+Här är det enkelt. Lägg bara till ett nytt dynamiskt fält med en beteckning och ange om det är obligatoriskt. Galette sköter resten automatiskt ;)
+Det finns flera typer av dynamiska fält:
+`avgränsare`: bara en beteckning, som en avsnittsrubrik,
+`fritext`: textruta med flera rader,
+`enradig text`: text på en rad,
+`val`: en rullgardinslista,
+`datum`: ett datumfält med väljare,
+`boolesk`: en kryssruta,
+`fil`: för att lägga till filer.
+Dynamiska fält kan läggas till i formulären för medlemmar, bidrag och transaktioner samt i :ref:`inställningarna <pref_dynamic_fields>`. Gå till **Konfiguration**, sedan **Dynamiska fält**, välj formulär och klicka på **Lägg till**.
+Dynamiska datumfält lagrades tidigare i den inloggade användarens lokala format, vilket orsakade problem vid sökning. Nu lagras alla datum i formatet `Y-m-d`.
+Om du använde dynamiska datumfält måste du :ref:`uppdatera dina data med det berörda administrationsverktyget <admintools>` (⚠️ säkerhetskopiera databasen först! ⚠️).
+När du skapar ett nytt fält eller redigerar ett befintligt kan du också
+markera det som obligatoriskt,
+ange åtkomsträttigheter, precis som för kärnfält,
+lägga till extra information som hjälper användarna.
+Ett dynamiskt fält
+`fritext`:
+`bredd`: ange antal kolumner,
+`höjd`: ange antal rader.
+`enradig text`:
+`bredd`: fältets bredd,
+`storlek`: antal tecken,
+`upprepning`: antal möjliga förekomster.
+`val`:
+`värden`: möjliga värden i rullgardinslistan.
+`fil`:
+`storlek`: maximal filstorlek i KiB, begränsad av PHP-konfigurationen.
+Fält som innehåller ett värde har också följande alternativ:
+**Minsta storlek**: minsta antal tecken för enradiga fält,
+**Information**: hjälptext som visas tillsammans med fältet. Markera **Visa information ovanför inmatningen** för att visa den ovanför i stället för under fältet,
+**Bredd i formulär**: om fältet upptar hela eller halva formulärets bredd.
+**Behörigheter** för ett nytt fält är satta till **Otillgänglig**. Välj vilka som får se eller fylla i fältet: medlemmar, gruppansvariga, personal eller administratörer.
+Upprepningsbara fält
+Även val-, datum- och filfält kan upprepas, inte bara enradiga fält.
+Enradiga fält, val-, datum- och filfält kan innehålla flera värden, till exempel flera telefonnummer. Ange högsta antal värden med alternativet **Upprepa**, eller ``0`` för obegränsat antal. Lämna det tomt eller ange ``1`` för ett fält med ett enda värde.
+Ett upprepningsbart dynamiskt fält
+I formuläret visas fältet en gång med en knapp **Lägg till** och antalet värden som återstår att lägga till. Varje klick lägger till ytterligare ett värde.
+Ett upprepningsbart dynamiskt fält i medlemsformuläret
+Översätta beteckningar
+Galette hanterar flera språk, men vissa texter skriver du själv på ett enda språk. Det gäller namn på dynamiska fält, statusar, bidragstyper, betalningstyper, sociala nätverk och dokumenttyper samt vissa inställningar, till exempel sloganen och texterna på medlemskortet. Galette har ett gränssnitt för att översätta beteckningarna till varje tillgängligt språk.
+En ny beteckning anses vara skriven på Galettes aktuella språk. Översättningen till det språket fylls i och de övriga lämnas tomma. Om en översättning är tom visas originaltexten.
+Gå till **Konfiguration**, sedan **Översättning av beteckningar**, välj beteckningen och skriv dess översättning på varje språk. Ikonen **Översätt** i listorna över statusar, bidragstyper, betalningstyper och dynamiska fält samt länkarna **Översätt** i inställningarna öppnar samma formulär för en enda beteckning.
+Översätta en beteckning skriven på franska
+Beteckningar som tillhandahålls av Galette
+I stället för ett tomt formulär vars värden inte används visas översättningarna av beteckningarna från Galette.
+Standardstatusar, bidragstyper och betalningstyper tillhandahålls av Galette och översätts tillsammans med programmet. Deras översättningsformulär visar översättningarna skrivskyddat. För att förbättra dem kan du bidra till `Galettes översättning på Weblate <https://hosted.weblate.org/projects/galette/>`_.
+Skrivskyddade översättningar av en beteckning från Galette
+Redigeringsformuläret påminner om att en ändring av en sådan beteckning ersätter dess automatiska översättningar. Den nya beteckningen blir då en egen text som måste översättas som vanligt.
+Redigera en bidragstyp
+Ändra en beteckning
+Översättningarna kan behållas när en beteckning ändras. Tidigare nollställdes de.
+När du ändrar en egen beteckning erbjuder formuläret att **behålla översättningarna till andra språk**, vilket är markerat som standard:
+**Markerat**: översättningarna till andra språk kopieras till den nya beteckningen. Behåll markeringen för att rätta ett skrivfel eller göra en ändring som inte påverkar betydelsen,
+**Avmarkerat**: översättningarna nollställs som för en ny beteckning. Avmarkera om betydelsen ändras så att de tidigare översättningarna inte längre stämmer.
+I båda fallen blir översättningen på det aktuella språket den nya beteckningen.
+Behålla översättningar när ett dynamiskt fälts namn ändras
+Samma beteckning kan användas av flera objekt, till exempel en status och en bidragstyp. De delar då översättningar som behålls så länge något av objekten använder beteckningen.
+E-postinnehåll
+Beroende på konfigurationen (se :ref:`inställningarna <pref_email>`) kan administrativa e-postmeddelanden skickas till användare och/eller administratörer, till exempel när en medlem eller ett bidrag läggs till eller via funktionen för glömt lösenord.
+Standardtexter finns, men du kan ändra dem.
+Texterna innehåller variabler av formen ``{VARIABLE}`` som ersätts automatiskt när meddelandet skickas. Se till att ingen glöms bort, eftersom det kan orsaka problem vid utskick.
+Redigera meddelandet till en ny medlem på franska
+personen registrerar sig själv. Meddelandet innehåller autentiseringsuppgifter,
+någon annan lägger till eller redigerar personens kort, om motsvarande ruta är markerad,
+personen använder funktionen för glömt lösenord,
+ett nytt bidrag kopplas till personens konto, om motsvarande ruta är markerad.
+Ett e-postmeddelande skickas till administratörerna när
+en ny medlem läggs till eller registrerar sig själv,
+ett nytt bidrag kopplas till ett medlemskonto.
+Flera variabler som ersätts automatiskt vid utskick finns för både ämnesrad och innehåll. Vissa kan användas i alla meddelanden, andra bara under vissa förutsättningar. Läs hjälpen i Galettes gränssnitt för mer information.
+Du kan välja vilka fält som visas i Galettes medlemslista och ordna dem genom att dra och släppa. Tillhörande åtkomsträttigheter anges i konfigurationen för kärnfält, se nedan.
+Som standard har Galette många fält för medlemmar, bidrag och transaktioner. Vissa kanske inte behövs, men du kan behöva fält som saknas ...
+Vissa fälttyper, som avgränsare, datum och booleska värden, behöver inga extra uppgifter. För övriga:
+Ett e-postmeddelande skickas till medlemmen när
+E-post skickas förstås bara om Galettes konfiguration tillåter det och är korrekt. Meddelanden till administratörer konfigureras globalt i inställningarna, medan e-post till medlemmar styrs av en kryssruta i gränssnittet. Meddelanden om egen registrering skickas alltid.
+Listan måste behålla minst ett fält. Menyposten heter **Kärnlistor**.
+`Otillgänglig` gör fältet otillgängligt för alla,
+`Administratör` gör fältet läsbart och skrivbart bara för administratörer,
+`Personal` gör fältet läsbart och skrivbart för personal och administratörer,
+`Gruppansvarig` gör fältet läsbart och skrivbart för gruppansvariga för medlemmarna i deras grupper samt för personal och administratörer,
+`Användare, läs/skriv` gör fältet läsbart och skrivbart för medlemmen, gruppansvariga, personal och administratörer,
+`Användare, endast läsning` gör fältet skrivskyddat för medlemmarna men skrivbart för gruppansvariga, personal och administratörer.
+Lagrade filer måste ha en av de :ref:`tillåtna filändelserna <upload_extensions>`.
+Ett upprepningsbart valfält är en enda lista där flera värden kan väljas, i stället för en lista per värde. Alternativet heter **Värden som kan väljas**. Med ``0`` kan valfritt antal värden väljas.
+E-postmeddelanden listas med sin status. Bara de texter du anpassar lagras, övriga följer Galettes uppdateringar.
+Öppna **Konfiguration**, sedan **E-postinnehåll**. Välj språk, eftersom varje språk har egna texter. Listan visar alla meddelanden, även dem som insticksmoduler lagt till, med mottagare och status:
+**Standard**: texten från Galette används och följer uppdateringar, inklusive nya översättningar,
+**Anpassad**: din egen text används. Uppdateringar ändrar den aldrig,
+**Standardtexten har ändrats**: din text används fortfarande, men standardtexten har ändrats sedan du anpassade den.
+E-postlista med mottagare och status
+Klicka på ett meddelande för att ändra ämne och brödtext och spara sedan. Om texten är likadan som standardtexten räknas den inte som anpassad.
+För en anpassad text kan du också
+välja **Visa standardtexten**, som visas bredvid din egen,
+välja **Tillbaka till standardtexten**. Efter bekräftelse försvinner din text för just detta meddelande och språk.
+När standardtexten har ändrats erbjuder ett meddelande att **Jämföra** den med din. Välj **Behåll min** för att fortsätta använda din text, som då blir **Anpassad** igen, eller återgå till standardtexten.
+Jämföra en anpassad text med en ändrad standardtext
+För att återgå till standardtexterna för alla meddelanden och språk på en gång använder du :ref:`administrationsverktygen <admintools>`.
+Vid uppdatering från en tidigare version följer texter som är likadana som Galettes standardtexter fortsatta uppdateringar. Övriga behålls och visas som **Anpassade**. Om du inte själv har ändrat dem kan du återgå till standardtexten för att få uppdateringar.
+Radbrytningar skrivs numera direkt. Variablerna ``{BR}`` och ``{NEWLINE}`` föreslås inte längre men fungerar fortfarande i befintliga texter.

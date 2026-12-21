@@ -1,0 +1,207 @@
+Galettes inställningar
+Du kan konfigurera flera delar av Galette i inställningarna.
+Allmänt
+På den här fliken anges vissa uppgifter om föreningen:
+Galettes inställningar, fliken Allmänt
+**Namn**: föreningens namn,
+**Beskrivning**: en kort beskrivning,
+**Sidfotstext**: text som visas i varje sidas sidfot. HTML är tillåtet, till exempel för att länka till juridisk information,
+**Logotyp**: ange en egen logotyp,
+**Adress**,
+**Postnummer**,
+**Ort**,
+**Region**,
+**Land**,
+**Postadress**: välj vilken postadress som ska användas:
+**från inställningarna** för att använda den som anges i formuläret,
+**från en medlem** för att använda adressen till en person i personalen,
+**Telefon**: föreningens telefonnummer. Precis som för adressen kan det vara numret i formuläret eller en anställds telefon- eller mobilnummer,
+**E-post**: föreningens e-postadress för kontakt,
+**Webbplats**: webbplatsens URL,
+**Förhindra indexering av sökmotorer**: ber sökmotorer att inte lista sidorna i din Galette-instans,
+**Telemetridatum**: datum då `telemetriinformation <https://telemetry.galette.eu>`_ skickades,
+**Registreringsdatum**: datum för `registrering av din Galette-instans <https://telemetry.galette.eu/reference>`_
+Föreningens namn, adress, telefonnummer, e-postadress och webbplats kan användas som variabler i :ref:`e-postinnehåll <emails_contents>` och i :ref:`PDF-mallar <pdf_models>`.
+Sociala nätverk
+Hantera föreningens sociala nätverk. De kan användas som variabler i PDF-filer eller e-post. Se hjälpen i respektive avsnitt.
+Galettes inställningar, fliken Sociala nätverk
+Parametrar
+Parametrar för Galette:
+Galettes inställningar, fliken Parametrar
+**Standardspråk**: instansens standardspråk, som användaren kan ändra på flera sätt,
+**Rader per sida**: antal rader som visas per listsida,
+**Standardbetalningstyp**: den betalningstyp som väljs som standard när ett bidrag läggs till,
+**Antal kolumner i medlemsformuläret**: visa formuläret i en, två eller tre kolumner,
+**Efter att en medlem skapats**: anger vad som ska göras när en medlem har lagts till:
+skapa ett nytt bidrag,
+skapa en ny transaktion,
+skapa en medlem till,
+visa medlemmen,
+gå till medlemslistan,
+gå till huvudsidan,
+**Standardfilter för konton**: kontofiltret som används som standard i medlemslistan,
+**Standardförlängning av medlemskap**: förlängning i månader,
+**Medlemskapets början**: startdatum för räkenskapsperioden,
+**Antal månader som erbjuds**: när medlemskapets början anges gäller bidrag som registreras under periodens sista månader även hela nästa period. Med 2 månader och en period som slutar den 31 december har en medlem som betalar i november ett giltigt medlemskap till nästa års slut,
+**Tvinga bildförhållande för medlemmar**: ändra storlek på och beskär medlemsbilder till valt förhållande, kvadratiskt, stående eller liggande,
+**Visa länken för att hämta den tomma medlemsblanketten**: visa en länk på offentliga sidor och registreringsformuläret för dem som hellre fyller i den på papper,
+**Offentliga sidor aktiverade**: aktivera eller inaktivera offentliga sidor,
+**Offentliga sidors synlighet**: vilka som får se varje offentlig sida eller synligheten **Standard** för sidor som inte listas, även dem från insticksmoduler. Varje sida kan visas för **Alla**, **Medlemmar med giltigt medlemskap**, **Endast administratörer och personal**, vara **Dold** eller **Ärva** standardvärdet. Se :ref:`offentliga sidor <man_public_pages>`,
+**Inkludera gruppansvariga i personalen?**: lista gruppansvariga på de offentliga personalsidorna,
+**Självregistrering aktiverad**: aktivera eller inaktivera självregistrering,
+**Utseende**: inställningarna låter dig anpassa Galettes standardutseende.
+**Dölj standardbakgrundsbilden**: dölj bilden som används som bakgrund på privata sidor och i huvuden på dialogfönster och offentliga sidor.
+**Använd egna färger**: aktivera eller inaktivera följande färgparametrar:
+**Primär färg**: används för primära knappar, kryssrutor, etiketter, huvuden, kanter och menyer.
+**Text på primär färg**: används för text som visas över den *primära färgen*.
+**Sekundär färg**: används för aktiva poster i menyer, sidnavigering och expanderbara avsnitt.
+**Text på sekundär färg**: används för text som visas över den *sekundära färgen*.
+**RSS-flödets URL**: länk till RSS-flödet som visas på kontrollpanelen,
+**Galettes bas-URL**: Galette-instansens URL, om den föreslagna är felaktig,
+Ändra bara denna URL om det uppstår problem. Det kan orsaka instabilitet.
+Mer information finns i den sammanhangsberoende hjälpen.
+Rättigheter hanteras med :ref:`roller <roles>`. Fliken länkar bara till dem. Vid uppgraderingen omvandlas tidigare inställningar till behörigheter för systemrollerna, se :ref:`roles_upgrade`.
+E-post
+Parametrar för e-postutskick:
+Galettes inställningar, fliken E-post
+**Avsändarnamn**: avsändarens namn,
+**Metod för e-postutskick**: metoden som används för att skicka e-post:
+**E-postsignatur**: signatur som läggs till i alla skickade meddelanden. Tillgängliga variabler visas i hjälpen i programmet.
+Metoden **qmail** har tagits bort. Instanser som fortfarande använder den växlas till ``sendmail`` när databasen uppdateras.
+Metoden **GMail** har tagits bort. Instanser som fortfarande använder den växlas till ``SMTP`` när databasen uppdateras.
+När du använder SMTP måste du konfigurera användarnamn och lösenord.
+SMTP-konfigurationen är något mer omfattande:
+**SMTP-server**: serveradress, obligatorisk,
+**SMTP-port**: serverport, obligatorisk,
+**SMTP-användare** och **SMTP-lösenord**: uppgifterna från din e-postleverantör. Lämna lösenordet tomt för att behålla det nuvarande,
+Testa inställningarna
+Två knappar under metoden för e-postutskick kontrollerar inställningarna innan du förlitar dig på dem:
+Testa e-postinställningarna
+**Testa anslutning** ansluter till e-postservern och kontrollerar att den godtar inställningarna utan att skicka något,
+**Skicka ett testmeddelande** skickar ett meddelande så att du kan kontrollera att det verkligen kommer fram.
+Testerna använder inställningarna som visas i formuläret, även osparade. Du kan prova flera värden och spara när det fungerar. Inget kan testas när **E-postutskick inaktiverat** är valt.
+Sändningsgränser
+E-postservrar begränsar ofta antalet mottagare per meddelande, antalet meddelanden per anslutning eller antalet meddelanden per timme eller dygn. Galette kan följa dessa begränsningar via fem inställningar på sidan för :ref:`avancerad konfiguration <advanced_config>`:
+``pref_mail_batch_size``: högsta antal mottagare per meddelande. Standardvärdet ``0`` behåller det tidigare beteendet med ett enda meddelande där alla mottagare står som dold kopia,
+``pref_mail_batch_delay``: paus i sekunder mellan två meddelanden. Standardvärdet ``0`` innebär ingen paus,
+``pref_mail_hourly_limit``: högsta antal mottagare per timme. Standardvärdet ``0`` innebär ingen gräns,
+``pref_mail_daily_limit``: högsta antal mottagare per dygn. Standardvärdet ``0`` innebär ingen gräns,
+``pref_mail_smtp_keepalive``: håll SMTP-anslutningen öppen mellan meddelandena i ett utskick i stället för att ansluta på nytt för varje meddelande. Aktiverat som standard.
+Förutom funktionen som håller anslutningen öppen är alla inaktiverade från början. En uppdaterad instans fungerar därför som tidigare.
+Filtrera den avancerade konfigurationen på ``pref_mail_`` för att visa dem tillsammans med SMTP-inställningarna. De fyra som styr kön har markeringen **alfa**:
+Sändningsgränserna i den avancerade konfigurationen
+Se e-postleverantörens dokumentation för vilka värden och SMTP-inställningar du ska använda.
+Tim- och dygnsgränserna gör att sändningen hamnar i en :ref:`kö <mailing_queue>`. Så snart någon av dem anges kan ett utskick inte längre skickas vid en enda sidinläsning.
+Den faktiska gränsen beror förstås på all användning av den konfigurerade servern.
+Etiketter
+Galettes inställningar, fliken Etiketter
+Fliken beskriver arken med självhäftande etiketter som du skriver ut medlemmarnas adresser på. Alla mått anges i millimeter:
+**Vertikala marginaler** och **Horisontella marginaler**: det tomma utrymmet runt etiketterna vid arkets kanter,
+**Vertikalt avstånd** och **Horisontellt avstånd**: det tomma utrymmet mellan två etiketter,
+**Etikettbredd** och **Etiketthöjd**: storleken på en etikett,
+**Antal etikettkolumner** och **Antal etikettrader**: hur många etiketter ett ark rymmer,
+**Teckenstorlek**: storleken på texten som skrivs ut på etiketterna,
+**Skriv ut kantlinje**: skriv ut en grå kantlinje runt varje etikett, användbart vid ett första försök på vanligt papper.
+Värdena står vanligtvis på etikettförpackningen.
+Kort
+Galettes inställningar, fliken Kort
+Fliken anger medlemskortens innehåll och utseende:
+**Kort text (mitt på kortet)**: en kort text mitt på kortet, högst 10 tecken, till exempel föreningens förkortning,
+**Lång text (nedersta raden)**: en text längst ned på kortet, högst 65 tecken,
+**Textfärg på remsan**: färgen på texten på den nedre remsan,
+**Färg för aktiva medlemmar**, **Färg för styrelsemedlemmar** och **Färg för hedersmedlemmar**: färgen på huvudtexterna och den nedre remsan beroende på medlemsstatus. Hedersfärgen används för stöd- och stiftarmedlemmar,
+**Logotyp**: en logotyp för utskrift om föreningens inte passar,
+**Tillåt medlemmar att skriva ut kort?**: medlemmar kan hämta sitt eget kort så länge medlemskapet är giltigt,
+**Visa titel?**: skriv ut titeln (Mr., Mrs. ...) framför namnet,
+**Adresstyp**: det som skrivs under namnet, till exempel e-post, postnummer och ort, smeknamn, yrke eller medlemsnummer,
+**År**: året som skrivs på kortet. Det kan vara ett år, två år åtskilda med snedstreck (*2026/2027*) eller ``DEADLINE`` för att skriva ut varje medlems slutdatum,
+marginaler, avstånd, bredd och höjd för korten på sidan, i millimeter.
+Färger skrivs i hexadecimal notation, ``#RRGGBB``.
+Dynamiska fält
+Du kan lägga till egna fält i inställningarna för föreningsuppgifter som Galette inte känner till, till exempel registreringsnummer, bankkontonummer eller ordförandens namn ...
+Skapa dem via **Konfiguration**, sedan **Dynamiska fält**, och välj formuläret **Inställningar**. Se :ref:`dynamiska fält <dynamic_fields>`. De visas sedan på den här fliken och kan användas som variabler i :ref:`e-postinnehåll <emails_contents>` och :ref:`PDF-mallar <pdf_models>`.
+Säkerhet
+Komplexa lösenordsregler är inte särskilt användarvänliga, men säkerhet är sällan det :)
+Alla lösenord bör förstås vara så säkra som möjligt, särskilt för konton med särskilda rättigheter (personal, administratörer och superadministratören). Förklara gärna för användarna varför det är viktigt.
+Du kan framtvinga vissa regler för medlemmarnas och superadministratörens lösenord:
+minimilängd (6 tecken eller fler),
+minimal ”styrka”,
+spärrlista,
+inga personuppgifter.
+Galettes inställningar, fliken Säkerhet
+Fältet **Testa ett lösenord:** längst ned på fliken kontrollerar ett lösenord mot de aktuella värdena. Glöm inte att spara inställningarna när du är nöjd.
+Längd är fortfarande den enda regel som är aktiv som standard. Ange bara antalet tecken som krävs. I lösenordsfält visas fel direkt, liksom en styrkemätare som information.
+Om du aktiverar lösenordskontroller går det inte att veta om befintliga lösenord uppfyller dem. Galette visar en varning vid inloggning om reglerna inte följs, men inloggning är fortfarande möjlig!
+Lösenordsstyrka
+Lösenordsstyrkan beräknas ganska enkelt utifrån 4 regler:
+innehåller gemener,
+innehåller versaler,
+innehåller siffror,
+innehåller specialtecken.
+Du kan välja mellan 5 värden för styrkan:
+**ingen** (standard): stänger av kontroll av styrka och personuppgifter,
+**svagare**: aktiverar kontroll av personuppgifter, bara en regel är obligatorisk,
+**medel**: två regler är obligatoriska,
+**stark**: tre regler är obligatoriska,
+**mycket stark**: alla fyra regler är obligatoriska.
+Spärrade lösenord
+En standardlista med 500 vanliga lösenord finns som spärrlista och kan aktiveras. Även ”galette” är spärrat.
+Personuppgifter som lösenord
+namn,
+efternamn,
+smeknamn,
+inloggningsnamn,
+e-post,
+födelsedatum,
+ort
+Användaren får alltså inte använda någon av dessa uppgifter ordagrant som lösenord. Vissa kombinationer kontrolleras också, exempelvis för- och efternamn i endera ordningen eller efternamnets första bokstav tillsammans med förnamnet. Födelsedatum kontrolleras även i olika lokala och internationella format och några varianter.
+Ett lösenord är en enda faktor. Den som känner till det kommer in. Tvåfaktorsautentisering begär direkt efter lösenordet en sexsiffrig kod som ändras var trettionde sekund och kommer från ett program på användarens egen telefon eller dator. Då räcker ett stulet lösenord inte längre.
+Galette använder TOTP-standarden (:rfc:`6238`), som alla autentiseringsappar använder. Ingen tredjepartstjänst är inblandad och inget lämnar din server.
+Det gäller även superadministratören, precis som andra konton. Eftersom kontot inte tillhör en medlem saknar det återställningskoder. Se :ref:`vad du gör om du förlorar det <faq_2fa>`.
+Medlemmar aktiverar och hanterar sin egen andra faktor från sitt konto. Det beskrivs i :ref:`handbokens medlemsdel <man_2fa>`. Administratörer och personal kan :ref:`återställa en medlems andra faktor <member_2fa_reset>` om den har förlorats.
+Autentiseringsförsök
+För att skydda konton mot upprepade lösenordsförsök räknar Galette misslyckade inloggningar. Efter för många misslyckanden avvisas fler försök en tid, även med rätt lösenord. Detsamma gäller begäranden om lösenordsåterställning och självregistreringar.
+Som standard:
+5 misslyckade inloggningar på ett konto från en adress inom 15 minuter,
+30 misslyckade inloggningar från en adress på valfritt konto inom 15 minuter,
+100 misslyckade inloggningar på ett konto från valfri adress inom ett dygn,
+3 begäranden om lösenordsåterställning inom en timme,
+leder till att fler försök avvisas i 15 minuter. Trösklarna och tiderna kan ändras i :ref:`avancerad konfiguration <advanced_config>`.
+Autentiseringsförsök som för närvarande avvisas
+Om en medlem säger att inloggningen inte längre fungerar kan du titta här. **Häv** låter personen försöka igen direkt och **Häv alla** tömmer hela listan.
+Superadministratörens inloggningsuppgifter
+Superadministratörens inloggningsnamn och lösenord finns inte längre i inställningarna. Logga in som superadministratör och gå till **Mitt konto**, sedan **Mina uppgifter**. Galette frågar efter det nuvarande lösenordet innan ett nytt sparas.
+Om lösenordet förloras kan det ändras :ref:`från kommandoraden <cli_superadmin_password>`.
+Tvåfaktorsautentisering är alltid tillgänglig. Alla får aktivera den från sitt eget konto och ingen måste. Det är policyn **Valfri**, som är standard.
+Policyn **Inaktiverad** har tagits bort. Instanser där den valts växlar till **Valfri** vid uppdatering. Tidigare aktiverade andra faktorer efterfrågas igen.
+Om ingen kan ange en kod som servern godtar, till exempel för att klockan har drivit, kan den andra faktorn :ref:`pausas i några timmar <cli_twofactor_suspend>` från kommandoraden för hela instansen. Faktorerna behålls och efterfrågas igen när pausen är slut.
+Prova på en testinstans före produktionsinstansen, följ noga vad som händer och `rapportera vad du hittar <https://github.com/galette/galette/issues/new/choose>`_. Om standardinställningarna behålls fortsätter Galette att skicka som tidigare.
+**Standardstatus för medlemskap**: status för alla nyskapade användare, som kan ändras i formuläret om den aktuella användaren har rättigheter,
+Gränserna räknar **mottagare**, inte meddelanden, för alla meddelanden som Galette skickar.
+Lösenordssäkerhet är viktig, men Galette framtvingar inget som standard. För tester eller helt privata instanser kan säkerheten vara mindre viktig, och alltför strikta regler kan vara ett problem för användarna. Därför får du anpassa skyddet efter behov, precis som valet att använda SSL eller inte :)
+Filen ``galette/data/blacklist.txt`` listar spärrade termer, en per rad. Du kan tillhandahålla en egen fil. Vi rekommenderar att du kompletterar den befintliga.
+Kontrollen kräver att styrkekontrollen är aktiv, alltså alla nivåer utom **ingen**. För superadministratörskontot kontrolleras bara att inloggningsnamnet inte används som lösenord. För vanliga konton ingår flera uppgifter:
+Inställningarna nås via **Konfiguration**, sedan **Inställningar**, med behörigheten *Ändra inställningar*, som administratörer har som standard. Se :ref:`roller <roles>`. Fliken **Säkerhetsparametrar** visas bara för administratörer.
+**Inaktivera sociala nätverk i medlemsformuläret** döljer avsnittet för sociala nätverk.
+**Avsändarens e-postadress**: avsändarens adress,
+**Svara till**: svarsadress. Om den är tom används avsändarens adress,
+**Medlemsadministratörens e-postadress**: adressen som får registreringsmeddelanden. Du kan ange flera adresser åtskilda med kommatecken,
+**Skicka e-post till administratörer?**: om administratörer ska få e-post vid registrering,
+**Radbryt e-posttext?**: bryt automatiskt långa rader i e-post. Om du stänger av alternativet måste du själv lägga in radbrytningar,
+**Skicka e-post till medlemmar?**: om medlemmar ska få e-post när deras uppgifter uppdateras eller ett bidrag skapas åt dem,
+**Aktivera HTML-redigeraren?**: aktivera HTML-format vid e-postutskick, vilket avråds,
+**E-postutskick inaktiverat**: Galette skickar ingen e-post,
+**PHP-funktionen mail()**: använder PHP-funktionen ``mail()`` och tillhörande parametrar, rekommenderas när det är möjligt,
+**Använd en SMTP-server (långsammare)**: använder en extern SMTP-server som måste konfigureras. Det går långsammare än PHP-funktionen ``mail()``,
+**Använd Sendmail-server**: använder den lokala serverns sendmail,
+**Använd SMTP-autentisering?**: om servern kräver autentisering. Då måste du också ange användarnamn och lösenord,
+**Använd TLS för SMTP?**: aktivera SSL-stöd,
+**Tillåt osäker TLS?**: i vissa fall kan SSL-certifikatet vara ogiltigt, exempelvis om det är självsignerat.
+Att göra den andra faktorn **obligatorisk** för **administratörer och personal** eller **alla** är en :ref:`experimentell funktion <experimental_features>` som är avstängd som standard. Med en obligatorisk policy kan en serverklocka som driver eller en misslyckad registrering låsa ute hela föreningen. När funktionen ``two-factor-required`` aktiverats erbjuds båda policyerna i listan **Tvåfaktorsautentisering**. Den andra faktorn kan då :ref:`pausas <cli_twofactor_suspend>` eller :ref:`återställas <cli_twofactor_reset>` från kommandoraden.
+Eftersom ingen måste registrera en andra faktor uppmanas varje medlem utan en sådan att konfigurera den vid inloggning, med knapparna **Ja**, **Nej** och **Senare**. Ett avböjande sparas i en cookie i webbläsaren. Frågan kommer igen i en ny webbläsare, efter sex månader (**Senare**) eller efter ett år (**Nej**).
+5 självregistreringar från en adress inom en timme,
+5 felaktiga koder för den andra faktorn på ett konto inom 15 minuter,
+**Hantering**, sedan **Autentiseringsförsök** listar det som för närvarande avvisas, vad som räknas, konto, adress, antal misslyckanden och hur länge försöken avvisas.
+**Varna innan en medlem med samma namn som en annan sparas**: lista :ref:`medlemmar med samma namn <member_homonyms>` innan en medlem läggs till eller byter namn, samt vid CSV-import. Markerat som standard,
+**Kontinuitet i medlemskapet**: när medlemskap förlängs med ett antal månader fortsätter ett bidrag som betalas högst så många månader efter medlemskapets slut på det tidigare medlemskapet i stället för att börja på betalningsdagen. Med 2 månader och ett medlemskap som slutar den 31 mars börjar ett bidrag betalat den 15 maj den 1 april. Betalas det i juli börjar det på betalningsdagen. Inget som standard,
+Lösenordet lagras :ref:`krypterat <stored_secrets>`. Fältet är inaktiverat när lösenordet :ref:`tillhandahålls av servern <provided_secrets>`.

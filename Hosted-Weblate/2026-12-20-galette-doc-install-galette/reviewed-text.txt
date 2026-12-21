@@ -1,0 +1,58 @@
+Installation
+Utgå från den senaste stabila utgåvan, men du kan också hämta den från :doc:`källkoden <../source_code>` om du vet vad du gör. Det är mer komplicerat för den som inte är utvecklare!
+Aktivera installationsprogrammet
+Av säkerhetsskäl gör installationsprogrammet inget förrän du aktiverar det. Det förblir stängt så länge filen ``ENABLE_INSTALL`` saknas i Galettes |folder| ``data``-katalog:
+Skapa den tomma filen på servern och läs sedan in sidan på nytt:
+Genom att skapa den visar du att du har åtkomst till servern, vilket en tillfällig besökare saknar.
+Galette tar själv bort filen när installationen eller :doc:`uppdateringen <update>` är klar, så att installationsprogrammet stängs igen. Det kräver skrivrättighet till själva |folder| ``data``-katalogen, som inte ingår bland :ref:`katalogerna som Galette behöver skriva till <droitsfichiers>`. Om webbservern bara har läsrättighet visas i stället en varning i sista steget. Ta då bort filen för hand, installationen är ändå klar.
+Det är filens **frånvaro** som stänger installationsprogrammet, avsiktligt. Om filen försvinner kan det bara stängas, aldrig öppnas.
+Installation eller uppdatering?
+Galette frågar inte längre om detta och motsvarande steg har tagits bort.
+Läget avgörs av filen |phpfile| ``config/config.inc.php``: saknas konfigurationsfilen blir det en ny installation, annars en :doc:`uppdatering <update>`.
+För att installera en helt ny instans ovanpå en befintlig och radera dess data tar du först bort konfigurationsfilen. Så länge den finns erbjuder Galette bara uppdatering.
+Kontrollera kraven
+Kontrollera följande för att installera Galette utan problem:
+PHP-versionen är tillräckligt ny,
+PHP:s tidszon är inställd,
+alla nödvändiga PHP-tillägg är installerade och inlästa,
+Om ett obligatoriskt tillägg saknas eller tidszonen inte är inställd, kontakta systemadministratören. Galette kräver inga ”exotiska” tillägg.
+Det första installationssteget kontrollerar detta och varnar om något är fel.
+Databas
+Kontrollera först att databasen finns och förbered alla uppgifter som behövs:
+värdnamn
+databasanvändarens namn
+databasanvändarens lösenord
+databasnamn
+databastyp (MariaDB/MySQL eller PostgreSQL)
+Databasparametrar
+Välj databastyp på sidan och ange värdnamn, databasnamn, användarnamn och lösenord. Ett tabellprefix är användbart om du inte har en särskild databas för Galette. Standardförslaget bör fungera men du kan välja själv :)
+Steget visas bara vid en ny installation. Vid uppdatering läses allt, även lösenordet, från den befintliga konfigurationsfilen och steget hoppas över. Det visas bara igen om filen inte kan läsas eller är ofullständig.
+Databaskontroller
+Skapa tabeller
+Instruktionerna gäller bara installation. Vid uppdatering finns redan en databas.
+Om anslutningen till databasen fungerar och allt stämmer skapar installationsprogrammet tabellerna och lägger in standardvärden. Du kan visa tabellerna med ett grafiskt verktyg eller på kommandoraden:
+MariaDB:
+PostgreSQL:
+Administratörsparametrar
+Skärmen visas bara vid installation. Vid uppdatering finns redan superadministratören.
+På nästa skärm anger du uppgifter för Galettes superadministratör. I Galette kan du göra vissa medlemmar till administratörer, men kontot som skapas vid installationen tillhör ingen medlem, kan inte tas bort och har några extra rättigheter.
+För att lära oss mer om installerade Galette-instanser försöker vi samla in anonyma telemetridata. Du kan också registrera dig som Galette-användare :)
+Initiera
+lägg till Galettes standardinställningar
+lägg till standardtyper för bidrag och status,
+konfiguration av fält och behörigheter,
+texter för administrativa e-postmeddelanden,
+standardtitlar för medlemmar,
+standardmallar för PDF
+Vid uppdatering hanteras bara inställningar som saknas och eventuella nya standarddata.
+Installationen är klar
+Installationen är klar, grattis!
+Du kan nu logga in i Galette med uppgifterna för superadministratören som du använde vid installationen. Gå sedan till :doc:`Galettes användarhandbok <../usermanual/index>`.
+Lycka till med Galette!
+vissa kataloger kräver skrivrättighet.
+Om alla :ref:`installationssteg <preparation>` har följts bör katalogernas behörigheter vara rätt. Se :ref:`avsnittet om filbehörigheter <droitsfichiers>` och läs in sidan på nytt i webbläsaren.
+Nästa skärm försöker ansluta till databasen med de angivna uppgifterna och kontrollerar sedan behörigheterna. Användaren ska kunna lägga till, ta bort och ändra tabeller samt lägga till, ta bort och redigera rader.
+Vid anslutningsfel går du tillbaka, rättar inställningarna och försöker igen. Om behörigheterna är felaktiga rättar du dem på servern och använder knappen **Uppdatera**.
+Det sista steget skriver vid behov konfigurationsfilen, tar bort filen ``ENABLE_INSTALL`` och initierar vissa värden i den nya databasen, till exempel:
+Galette installeras via webben när :doc:`förberedelserna <preparation>` är klara. Gå till instansens URL för ``/installer.php`` (t.ex. https://your.domain.name/installer.php) när :ref:`installationsprogrammet har aktiverats <enableinstaller>`. :doc:`Uppdateringsprocessen <update>` beskrivs separat.
+Du kan också öppna instansens URL för ``/compat_test.php`` (t.ex. https://your.domain.name/compat_test.php) i webbläsaren eller använda kommandot ``bin/console galette:checks``.

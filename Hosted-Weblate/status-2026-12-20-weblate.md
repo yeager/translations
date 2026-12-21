@@ -814,3 +814,7 @@ Ytterligare verifierade avsnitt: vanliga frågor, grupper, referenslistor, utskr
 ## galette
 
 Medlemmar, roller och kartor verifierade på servern. Bidragsavsnittet är granskat och uppladdning pågår. RST-referenser kontrollerade.
+
+## galette
+
+Dokumentationsavsnitt och webbtexter för flera insticksmoduler granskade. Verifierade serverändringar och förslag framgår av respektive verifieringsfil. Återstående kärn- och dokumentationskomponenter pågår.
