@@ -915,3 +915,55 @@ with_fx :reverb do
     play 62
   end
 end
+Tänk på hur ljudet går inifrån och ut. Ljudet från all kod i det inre do/end-blocket, till exempel `play 50`, skickas först till ekoeffekten. Ljudet från den skickas sedan vidare till efterklangseffekten.
+Upptäck effekter
+Sonic Pi levereras med många effekter som du kan leka med. Klicka på FX längst till vänster i hjälpsystemet för att se vilka som finns. Här är några av mina favoriter
+svajning (wobble),
+efterklang,
+eko,
+distorsion,
+slicer
+6.2 Effekter i praktiken
+Effekter i praktiken
+Effekter ser bedrägligt enkla ut på ytan, men inuti är de faktiskt ganska komplicerade. Enkelheten får oss ofta att använda för många i våra stycken. Det kan fungera om du har en kraftfull dator. Men om du som jag använder en Raspberry Pi för att spela behöver du tänka på hur mycket arbete du ger den för att takten ska fortsätta flyta.
+Titta på den här koden:
+loop do
+  with_fx :reverb do
+    play 60, release: 0.1
+    sleep 0.125
+  end
+end
+Här spelar vi tonen 60 med mycket kort utklingningstid, så tonen blir kort. Vi vill också ha efterklang och har därför lagt den i ett block för efterklang. Så långt är allt bra. Men …
+Vi tittar på vad koden gör. Först har vi en `loop` som upprepar allt inuti den för evigt. Sedan har vi ett `with_fx`-block. Det betyder att vi skapar en ny efterklangseffekt *varje gång loopen körs*. Det är som att ha en separat efterklangspedal för varje gång du knäpper på en gitarrsträng. Det är fint att möjligheten finns, men det är inte alltid vad du vill ha. Den här koden får till exempel svårt att flyta på en Raspberry Pi. `with_fx` sköter arbetet med att skapa efterklangen och vänta tills den ska stoppas och tas bort. Det kräver dock processorkraft som kan vara värdefull.
+Hur gör vi det mer likt en vanlig uppsättning där gitarristen har *en enda* efterklangspedal som alla ljud går genom? Enkelt
+with_fx :reverb do
+  loop do
+    play 60, release: 0.1
+    sleep 0.125
+  end
+end
+Vi lägger loopen *inuti* `with_fx`-blocket. Då skapar vi bara en enda efterklang för alla toner i loopen. Koden är mycket effektivare och skulle fungera bra på en Raspberry Pi.
+En kompromiss är att använda `with_fx` runt en iteration inuti en loop:
+loop do
+  with_fx :reverb do
+    16.times do
+      play 60, release: 0.1
+      sleep 0.125
+    end
+  end
+end
+Nu har vi lyft ut `with_fx` ur den innersta delen av `loop` och skapar en ny efterklang var sextonde ton.
+Det här är så vanligt att `with_fx` har ett tillval för just detta, så att du slipper skriva blocket med `16.times`:
+loop do
+  with_fx :reverb, reps: 16 do
+    play 60, release: 0.1
+    sleep 0.125
+  end
+end
+Exemplen med `reps: 16` och `16.times do` fungerar likadant. `reps: 16` upprepar koden i `do/end`-blocket 16 gånger. Du kan alltså använda dem omväxlande och välja det som passar dig bäst.
+Kom ihåg att det inte finns några misstag, bara möjligheter. De här sätten kan dock ge olika ljud och prestanda. Prova dig fram och använd det som låter bäst för dig och samtidigt fungerar med plattformens prestandabegränsningar.
+7 Styrning
+Styra ljud som spelas
+Hittills har vi sett hur du kan starta syntar och samplingar och ändra deras standardtillval, som amplitud, panorering och kurvinställningar. Varje ljud som startas är ett eget ljud med en egen uppsättning tillval som gäller så länge ljudet varar.
+Visst vore det roligt att kunna ändra ett ljuds tillval medan det spelas, ungefär som när du böjer en gitarrsträng medan den fortfarande vibrerar?
+Du har tur. I det här avsnittet visar vi precis hur du gör.

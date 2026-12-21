@@ -6758,5 +6758,395 @@
     "new": [
       "with_fx :reverb do\n  with_fx :echo, phase: 0.5, decay: 8 do\n    play 50\n    sleep 0.5\n    sample :elec_blup\n    sleep 0.5\n    play 62\n  end\nend"
     ]
+  },
+  {
+    "id": 7054854,
+    "context": "7054854",
+    "source": [
+      "Think about the audio flowing from the inside out. The sound of all the code within the inner do/end block such as `play 50` is first sent to the echo FX and the sound of the echo FX is in turn sent out to the reverb FX."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk på hur ljudet går inifrån och ut. Ljudet från all kod i det inre do/end-blocket, till exempel `play 50`, skickas först till ekoeffekten. Ljudet från den skickas sedan vidare till efterklangseffekten."
+    ]
+  },
+  {
+    "id": 7054856,
+    "context": "7054856",
+    "source": [
+      "Discovering FX"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Upptäck effekter"
+    ]
+  },
+  {
+    "id": 7054857,
+    "context": "7054857",
+    "source": [
+      "Sonic Pi ships with a large number of FX for you to play with. To find out which ones are available, click on FX in the far left of this help system and you'll see a list of available options. Here's a list of some of my favourites:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sonic Pi levereras med många effekter som du kan leka med. Klicka på FX längst till vänster i hjälpsystemet för att se vilka som finns. Här är några av mina favoriter"
+    ]
+  },
+  {
+    "id": 7054858,
+    "context": "7054858",
+    "source": [
+      "wobble,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "svajning (wobble),"
+    ]
+  },
+  {
+    "id": 7054859,
+    "context": "7054859",
+    "source": [
+      "reverb,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "efterklang,"
+    ]
+  },
+  {
+    "id": 7054860,
+    "context": "7054860",
+    "source": [
+      "echo,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "eko,"
+    ]
+  },
+  {
+    "id": 7054861,
+    "context": "7054861",
+    "source": [
+      "distortion,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "distorsion,"
+    ]
+  },
+  {
+    "id": 7054862,
+    "context": "7054862",
+    "source": [
+      "slicer"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "slicer"
+    ]
+  },
+  {
+    "id": 7054864,
+    "context": "7054864",
+    "source": [
+      "6.2 FX in Practice"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "6.2 Effekter i praktiken"
+    ]
+  },
+  {
+    "id": 7054865,
+    "context": "7054865",
+    "source": [
+      "FX in Practice"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Effekter i praktiken"
+    ]
+  },
+  {
+    "id": 7054866,
+    "context": "7054866",
+    "source": [
+      "Although they look deceptively simple on the outside, FX are actually quite complex beasts internally. Their simplicity often entices people to overuse them in their pieces. This may be fine if you have a powerful machine, but if - like me - you use a Raspberry Pi to jam with, you need to be careful about how much work you ask it to do if you want to ensure the beats keep flowing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Effekter ser bedrägligt enkla ut på ytan, men inuti är de faktiskt ganska komplicerade. Enkelheten får oss ofta att använda för många i våra stycken. Det kan fungera om du har en kraftfull dator. Men om du som jag använder en Raspberry Pi för att spela behöver du tänka på hur mycket arbete du ger den för att takten ska fortsätta flyta."
+    ]
+  },
+  {
+    "id": 7054867,
+    "context": "7054867",
+    "source": [
+      "Consider this code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta på den här koden:"
+    ]
+  },
+  {
+    "id": 7054868,
+    "context": "7054868",
+    "source": [
+      "loop do\n  with_fx :reverb do\n    play 60, release: 0.1\n    sleep 0.125\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  with_fx :reverb do\n    play 60, release: 0.1\n    sleep 0.125\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054869,
+    "context": "7054869",
+    "source": [
+      "In this code we're playing note 60 with a very short release time, so it's a short note. We also want reverb so we've wrapped it in a reverb block. All good so far. Except..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här spelar vi tonen 60 med mycket kort utklingningstid, så tonen blir kort. Vi vill också ha efterklang och har därför lagt den i ett block för efterklang. Så långt är allt bra. Men …"
+    ]
+  },
+  {
+    "id": 7054870,
+    "context": "7054870",
+    "source": [
+      "Let's look at what the code does. First we have a `loop` which means everything inside of it is repeated forever. Next we have a `with_fx` block. This means we will create a new reverb FX *every time we loop*. This is like having a separate FX reverb pedal for every time you pluck a string on a guitar. It's cool that you can do this, but it's not always what you want. For example, this code will struggle to run nicely on a Raspberry Pi. All the work of creating the reverb and then waiting until it needs to be stopped and removed is all handled by `with_fx` for you, but this takes CPU power which may be precious."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar på vad koden gör. Först har vi en `loop` som upprepar allt inuti den för evigt. Sedan har vi ett `with_fx`-block. Det betyder att vi skapar en ny efterklangseffekt *varje gång loopen körs*. Det är som att ha en separat efterklangspedal för varje gång du knäpper på en gitarrsträng. Det är fint att möjligheten finns, men det är inte alltid vad du vill ha. Den här koden får till exempel svårt att flyta på en Raspberry Pi. `with_fx` sköter arbetet med att skapa efterklangen och vänta tills den ska stoppas och tas bort. Det kräver dock processorkraft som kan vara värdefull."
+    ]
+  },
+  {
+    "id": 7054871,
+    "context": "7054871",
+    "source": [
+      "How do we make it more similar to a traditional setup where our guitarist has just *one* reverb pedal which all sounds pass through? Simple:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur gör vi det mer likt en vanlig uppsättning där gitarristen har *en enda* efterklangspedal som alla ljud går genom? Enkelt"
+    ]
+  },
+  {
+    "id": 7054872,
+    "context": "7054872",
+    "source": [
+      "with_fx :reverb do\n  loop do\n    play 60, release: 0.1\n    sleep 0.125\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :reverb do\n  loop do\n    play 60, release: 0.1\n    sleep 0.125\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054873,
+    "context": "7054873",
+    "source": [
+      "We put our loop *inside* the `with_fx` block. This way we only create a single reverb for all notes played in our loop. This code is a lot more efficient and would work fine on a Raspberry Pi."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi lägger loopen *inuti* `with_fx`-blocket. Då skapar vi bara en enda efterklang för alla toner i loopen. Koden är mycket effektivare och skulle fungera bra på en Raspberry Pi."
+    ]
+  },
+  {
+    "id": 7054874,
+    "context": "7054874",
+    "source": [
+      "A compromise is to use `with_fx` over an iteration within a loop:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En kompromiss är att använda `with_fx` runt en iteration inuti en loop:"
+    ]
+  },
+  {
+    "id": 7054875,
+    "context": "7054875",
+    "source": [
+      "loop do\n  with_fx :reverb do\n    16.times do\n      play 60, release: 0.1\n      sleep 0.125\n    end\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  with_fx :reverb do\n    16.times do\n      play 60, release: 0.1\n      sleep 0.125\n    end\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054876,
+    "context": "7054876",
+    "source": [
+      "This way we've lifted the `with_fx` out of the inner part of the `loop` and we're now creating a new reverb every 16 notes."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu har vi lyft ut `with_fx` ur den innersta delen av `loop` och skapar en ny efterklang var sextonde ton."
+    ]
+  },
+  {
+    "id": 7054877,
+    "context": "7054877",
+    "source": [
+      "This is such a common pattern that `with_fx` supports an opt to do exactly this but without having to write the `16.times` block:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här är så vanligt att `with_fx` har ett tillval för just detta, så att du slipper skriva blocket med `16.times`:"
+    ]
+  },
+  {
+    "id": 7054878,
+    "context": "7054878",
+    "source": [
+      "loop do\n  with_fx :reverb, reps: 16 do\n    play 60, release: 0.1\n    sleep 0.125\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  with_fx :reverb, reps: 16 do\n    play 60, release: 0.1\n    sleep 0.125\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054879,
+    "context": "7054879",
+    "source": [
+      "Both the `reps: 16` and `16.times do` examples will behave identically. The `reps: 16` essentially repeats the code in the `do/end` block 16 times so you can use them both interchangeably and choose the one that feels best for you."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Exemplen med `reps: 16` och `16.times do` fungerar likadant. `reps: 16` upprepar koden i `do/end`-blocket 16 gånger. Du kan alltså använda dem omväxlande och välja det som passar dig bäst."
+    ]
+  },
+  {
+    "id": 7054880,
+    "context": "7054880",
+    "source": [
+      "Remember, there are no mistakes, just possibilities. However, some of these approaches will have a different sound and also different performance characteristics. So play around and use the approach that sounds best to you whilst also working within the performance constraints of your platform."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kom ihåg att det inte finns några misstag, bara möjligheter. De här sätten kan dock ge olika ljud och prestanda. Prova dig fram och använd det som låter bäst för dig och samtidigt fungerar med plattformens prestandabegränsningar."
+    ]
+  },
+  {
+    "id": 7054881,
+    "context": "7054881",
+    "source": [
+      "7 Control"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "7 Styrning"
+    ]
+  },
+  {
+    "id": 7054882,
+    "context": "7054882",
+    "source": [
+      "Controlling running sounds"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Styra ljud som spelas"
+    ]
+  },
+  {
+    "id": 7054883,
+    "context": "7054883",
+    "source": [
+      "So far we've looked at how you can trigger synths and samples, and also how to change their default opts such as amplitude, pan, envelope settings and more. Each sound triggered is essentially its own sound with its own list of options set for the duration of the sound."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hittills har vi sett hur du kan starta syntar och samplingar och ändra deras standardtillval, som amplitud, panorering och kurvinställningar. Varje ljud som startas är ett eget ljud med en egen uppsättning tillval som gäller så länge ljudet varar."
+    ]
+  },
+  {
+    "id": 7054884,
+    "context": "7054884",
+    "source": [
+      "Wouldn't it also be cool if you could change a sound's opts whilst it's still playing, just like you might bend a string of a guitar whilst it's still vibrating?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Visst vore det roligt att kunna ändra ett ljuds tillval medan det spelas, ungefär som när du böjer en gitarrsträng medan den fortfarande vibrerar?"
+    ]
+  },
+  {
+    "id": 7054885,
+    "context": "7054885",
+    "source": [
+      "You're in luck - this section will show you how to do exactly this."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du har tur. I det här avsnittet visar vi precis hur du gör."
+    ]
   }
 ]

@@ -2475,3 +2475,145 @@
 +    play 62
 +  end
 +end
+--- 7054854
++++ 7054854 (sv)
+@@ -0,0 +1 @@
++Tänk på hur ljudet går inifrån och ut. Ljudet från all kod i det inre do/end-blocket, till exempel `play 50`, skickas först till ekoeffekten. Ljudet från den skickas sedan vidare till efterklangseffekten.
+--- 7054856
++++ 7054856 (sv)
+@@ -0,0 +1 @@
++Upptäck effekter
+--- 7054857
++++ 7054857 (sv)
+@@ -0,0 +1 @@
++Sonic Pi levereras med många effekter som du kan leka med. Klicka på FX längst till vänster i hjälpsystemet för att se vilka som finns. Här är några av mina favoriter
+--- 7054858
++++ 7054858 (sv)
+@@ -0,0 +1 @@
++svajning (wobble),
+--- 7054859
++++ 7054859 (sv)
+@@ -0,0 +1 @@
++efterklang,
+--- 7054860
++++ 7054860 (sv)
+@@ -0,0 +1 @@
++eko,
+--- 7054861
++++ 7054861 (sv)
+@@ -0,0 +1 @@
++distorsion,
+--- 7054862
++++ 7054862 (sv)
+@@ -0,0 +1 @@
++slicer
+--- 7054864
++++ 7054864 (sv)
+@@ -0,0 +1 @@
++6.2 Effekter i praktiken
+--- 7054865
++++ 7054865 (sv)
+@@ -0,0 +1 @@
++Effekter i praktiken
+--- 7054866
++++ 7054866 (sv)
+@@ -0,0 +1 @@
++Effekter ser bedrägligt enkla ut på ytan, men inuti är de faktiskt ganska komplicerade. Enkelheten får oss ofta att använda för många i våra stycken. Det kan fungera om du har en kraftfull dator. Men om du som jag använder en Raspberry Pi för att spela behöver du tänka på hur mycket arbete du ger den för att takten ska fortsätta flyta.
+--- 7054867
++++ 7054867 (sv)
+@@ -0,0 +1 @@
++Titta på den här koden:
+--- 7054868
++++ 7054868 (sv)
+@@ -0,0 +1,6 @@
++loop do
++  with_fx :reverb do
++    play 60, release: 0.1
++    sleep 0.125
++  end
++end
+--- 7054869
++++ 7054869 (sv)
+@@ -0,0 +1 @@
++Här spelar vi tonen 60 med mycket kort utklingningstid, så tonen blir kort. Vi vill också ha efterklang och har därför lagt den i ett block för efterklang. Så långt är allt bra. Men …
+--- 7054870
++++ 7054870 (sv)
+@@ -0,0 +1 @@
++Vi tittar på vad koden gör. Först har vi en `loop` som upprepar allt inuti den för evigt. Sedan har vi ett `with_fx`-block. Det betyder att vi skapar en ny efterklangseffekt *varje gång loopen körs*. Det är som att ha en separat efterklangspedal för varje gång du knäpper på en gitarrsträng. Det är fint att möjligheten finns, men det är inte alltid vad du vill ha. Den här koden får till exempel svårt att flyta på en Raspberry Pi. `with_fx` sköter arbetet med att skapa efterklangen och vänta tills den ska stoppas och tas bort. Det kräver dock processorkraft som kan vara värdefull.
+--- 7054871
++++ 7054871 (sv)
+@@ -0,0 +1 @@
++Hur gör vi det mer likt en vanlig uppsättning där gitarristen har *en enda* efterklangspedal som alla ljud går genom? Enkelt
+--- 7054872
++++ 7054872 (sv)
+@@ -0,0 +1,6 @@
++with_fx :reverb do
++  loop do
++    play 60, release: 0.1
++    sleep 0.125
++  end
++end
+--- 7054873
++++ 7054873 (sv)
+@@ -0,0 +1 @@
++Vi lägger loopen *inuti* `with_fx`-blocket. Då skapar vi bara en enda efterklang för alla toner i loopen. Koden är mycket effektivare och skulle fungera bra på en Raspberry Pi.
+--- 7054874
++++ 7054874 (sv)
+@@ -0,0 +1 @@
++En kompromiss är att använda `with_fx` runt en iteration inuti en loop:
+--- 7054875
++++ 7054875 (sv)
+@@ -0,0 +1,8 @@
++loop do
++  with_fx :reverb do
++    16.times do
++      play 60, release: 0.1
++      sleep 0.125
++    end
++  end
++end
+--- 7054876
++++ 7054876 (sv)
+@@ -0,0 +1 @@
++Nu har vi lyft ut `with_fx` ur den innersta delen av `loop` och skapar en ny efterklang var sextonde ton.
+--- 7054877
++++ 7054877 (sv)
+@@ -0,0 +1 @@
++Det här är så vanligt att `with_fx` har ett tillval för just detta, så att du slipper skriva blocket med `16.times`:
+--- 7054878
++++ 7054878 (sv)
+@@ -0,0 +1,6 @@
++loop do
++  with_fx :reverb, reps: 16 do
++    play 60, release: 0.1
++    sleep 0.125
++  end
++end
+--- 7054879
++++ 7054879 (sv)
+@@ -0,0 +1 @@
++Exemplen med `reps: 16` och `16.times do` fungerar likadant. `reps: 16` upprepar koden i `do/end`-blocket 16 gånger. Du kan alltså använda dem omväxlande och välja det som passar dig bäst.
+--- 7054880
++++ 7054880 (sv)
+@@ -0,0 +1 @@
++Kom ihåg att det inte finns några misstag, bara möjligheter. De här sätten kan dock ge olika ljud och prestanda. Prova dig fram och använd det som låter bäst för dig och samtidigt fungerar med plattformens prestandabegränsningar.
+--- 7054881
++++ 7054881 (sv)
+@@ -0,0 +1 @@
++7 Styrning
+--- 7054882
++++ 7054882 (sv)
+@@ -0,0 +1 @@
++Styra ljud som spelas
+--- 7054883
++++ 7054883 (sv)
+@@ -0,0 +1 @@
++Hittills har vi sett hur du kan starta syntar och samplingar och ändra deras standardtillval, som amplitud, panorering och kurvinställningar. Varje ljud som startas är ett eget ljud med en egen uppsättning tillval som gäller så länge ljudet varar.
+--- 7054884
++++ 7054884 (sv)
+@@ -0,0 +1 @@
++Visst vore det roligt att kunna ändra ett ljuds tillval medan det spelas, ungefär som när du böjer en gitarrsträng medan den fortfarande vibrerar?
+--- 7054885
++++ 7054885 (sv)
+@@ -0,0 +1 @@
++Du har tur. I det här avsnittet visar vi precis hur du gör.
