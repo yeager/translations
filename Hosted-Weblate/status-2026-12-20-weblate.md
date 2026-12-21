@@ -486,3 +486,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## pause
 
 137 svenska strängar inklusive pluralformer verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v0.6.0 (2026-09-16).
+
+## neo-store
+
+196 svenska strängar inklusive pluraler verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release saknas på release-endpointen (404).
