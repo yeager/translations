@@ -22033,5 +22033,109 @@
       "other": "Signera checksummefilen (``gpg --clearsign --digest-algo SHA256 Django-<version>.checksum.txt``). Detta genererar ett signerat dokument, ``Django-<version>.checksum.txt.asc`` som du sedan kan verifiera med ``gpg --verify Django-<version>.checksum.txt.asc``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:c44ccbbe0e007c0ec0a6be73c76f399e",
+    "source": {
+      "other": "Set to False until the release is fully published (last step)."
+    },
+    "target": {
+      "other": "Ange False tills utgåvan har publicerats helt och hållet, vilket sker i sista steget."
+    },
+    "previous_target": {
+      "other": "Ställ in på False tills releasen är helt publicerad (sista steget)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9f253ab9c1124307c55405abaaf69b77",
+    "source": {
+      "other": "Upload the tarball (``django-<version>.tar.gz``), wheel (``django-<version>-py3-none-any.whl``), and checksum (``django-<version>.checksum.txt.asc``) files created earlier."
+    },
+    "target": {
+      "other": "Ladda upp de tidigare skapade filerna med tar-arkivet (``django-<version>.tar.gz``), wheel-paketet (``django-<version>-py3-none-any.whl``) och kontrollsumman (``django-<version>.checksum.txt.asc``)."
+    },
+    "previous_target": {
+      "other": "Ladda upp filerna tarball (``django-<version>.tar.gz``), wheel (``django-<version>-py3-none-any.whl``) och checksum (``django-<version>.checksum.txt.asc``) som skapades tidigare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:515e795fb21b8f77093300b9ec21d368",
+    "source": {
+      "other": "Run the `confirm-release`__ build on Jenkins to verify the checksum file(s) (e.g. use ``4.2rc1`` for https://media.djangoproject.com/pgp/Django-4.2rc1.checksum.txt)."
+    },
+    "target": {
+      "other": "Kör bygget `confirm-release`__ på Jenkins för att verifiera kontrollsummefilerna. Använd till exempel ``4.2rc1`` för https://media.djangoproject.com/pgp/Django-4.2rc1.checksum.txt."
+    },
+    "previous_target": {
+      "other": "Kör `confirm-release`__ build på Jenkins för att verifiera checksummefilerna (använd t.ex. ``4.2rc1`` för https://media.djangoproject.com/pgp/Django-4.2rc1.checksum.txt)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:4757b419b73e0bc9520f1d00e2527bef",
+    "source": {
+      "other": "Update the newly created ``Release`` in the admin in ``djangoproject.com`` and enable the ``is_active`` flag."
+    },
+    "target": {
+      "other": "Uppdatera den nyskapade ``Release`` i administrationen på ``djangoproject.com`` och aktivera flaggan ``is_active``."
+    },
+    "previous_target": {
+      "other": "Uppdatera den nyskapade ``Release`` i administratören i ``djangoproject.com`` och aktivera flaggan ``is_active``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:48c58bc469acf87cea996d529339c748",
+    "source": {
+      "other": "Push your work and the new tag:"
+    },
+    "target": {
+      "other": "Skicka upp ditt arbete och den nya taggen:"
+    },
+    "previous_target": {
+      "other": "Tryck på ditt arbete och den nya taggen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:7fa3166f58b3b59f16f4eac6a5b97c3a",
+    "source": {
+      "other": "Make the blog post announcing the release live."
+    },
+    "target": {
+      "other": "Publicera blogginlägget som tillkännager utgåvan."
+    },
+    "previous_target": {
+      "other": "Gör blogginlägget som tillkännager lanseringen live."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:386a33f80b9db072d83a25dccb92a315",
+    "source": {
+      "other": "For a new version release (e.g. 4.1, 4.2), update the default stable version of the docs by flipping the ``is_default`` flag to ``True`` on the appropriate ``DocumentRelease`` object in the ``docs.djangoproject.com`` database (this will automatically flip it to ``False`` for all others); you can do this using the site's admin."
+    },
+    "target": {
+      "other": "För en ny version (t.ex. 4.1 eller 4.2) uppdaterar du dokumentationens stabila standardversion genom att sätta flaggan ``is_default`` till ``True`` på rätt ``DocumentRelease``-objekt i databasen för ``docs.djangoproject.com``. Då sätts flaggan automatiskt till ``False`` för alla andra objekt. Du kan göra detta i webbplatsens administration."
+    },
+    "previous_target": {
+      "other": "För en ny versionsutgåva (t.ex. 4.1, 4.2), uppdatera den stabila standardversionen av dokumenten genom att vända flaggan ``is_default`` till ``True`` på lämpligt ``DocumentRelease``-objekt i databasen ``docs.djangoproject.com`` (detta kommer automatiskt att vända den till ``False`` för alla andra); du kan göra detta med webbplatsens administratör."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:75a7e015c8033946e676ed6a7114e15c",
+    "source": {
+      "other": "Create new ``DocumentRelease`` objects for each language that has an entry for the previous release. Update djangoproject.com's `robots.docs.txt`__ file by copying the result generated from running the command ``manage_translations.py robots_txt`` in the current stable branch from the `django-docs-translations repository`__. For example, when releasing Django 4.2:"
+    },
+    "target": {
+      "other": "Skapa nya ``DocumentRelease``-objekt för varje språk som har en post för föregående utgåva. Uppdatera djangoproject.com:s fil `robots.docs.txt`__ genom att kopiera resultatet från kommandot ``manage_translations.py robots_txt`` i den aktuella stabila grenen i `django-docs-translations repository`__. Exempelvis när du ger ut Django 4.2:"
+    },
+    "previous_target": {
+      "other": "Skapa nya ``DocumentRelease``-objekt för varje språk som har en post för den föregående utgåvan. Uppdatera djangoproject.com:s `robots.docs.txt`__-fil genom att kopiera resultatet som genereras genom att köra kommandot ``manage_translations.py robots_txt`` i den aktuella stabila grenen från `django-docs-translations repository`__. Till exempel, när du släpper Django 4.2:"
+    },
+    "readback_verified": true
   }
 ]
