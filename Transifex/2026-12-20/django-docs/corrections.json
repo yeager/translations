@@ -7772,5 +7772,174 @@
       "other": "``inclusion_tag``-funktioner kan acceptera valfritt antal positionella argument eller nyckelord. Till exempel::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7f80407b71de8922a790444834c9676c",
+    "source": {
+      "other": "Sometimes the basic features for custom template tag creation aren't enough. Don't worry, Django gives you complete access to the internals required to build a template tag from the ground up."
+    },
+    "target": {
+      "other": "Ibland räcker de grundläggande funktionerna för att skapa egna malltaggar inte till. Django ger dig då tillgång till de interna delar som behövs för att bygga en malltagg från grunden."
+    },
+    "previous_target": {
+      "other": "Ibland räcker det inte med de grundläggande funktionerna för att skapa egna malltaggar. Oroa dig inte, Django ger dig fullständig tillgång till de interna funktioner som krävs för att bygga en malltagg från grunden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:70032117325bbd726a7e12f014a81228",
+    "source": {
+      "other": "When Django compiles a template, it splits the raw template text into *nodes*. Each node is an instance of ``django.template.Node`` and has a ``render()`` method. A compiled template is a list of ``Node`` objects. When you call ``render()`` on a compiled template object, the template calls ``render()`` on each ``Node`` in its node list, with the given context. The results are all concatenated together to form the output of the template."
+    },
+    "target": {
+      "other": "När Django kompilerar en mall delar det upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i listan med den angivna kontexten. Resultaten sammanfogas till mallens utdata."
+    },
+    "previous_target": {
+      "other": "När Django kompilerar en mall delar det upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i sin nodlista med den angivna kontexten. Resultaten sammanfogas till utdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cdf688a68a578415c32999316253bc2b",
+    "source": {
+      "other": "Thus, to define a custom template tag, you specify how the raw template tag is converted into a ``Node`` (the compilation function), and what the node's ``render()`` method does."
+    },
+    "target": {
+      "other": "För att definiera en anpassad malltagg anger du alltså hur den råa malltaggen omvandlas till en ``Node`` (kompileringsfunktionen) och vad nodens metod ``render()`` gör."
+    },
+    "previous_target": {
+      "other": "För att definiera en anpassad malltagg anger du alltså hur den råa malltaggen konverteras till en ``Node`` (kompileringsfunktionen) och vad nodens ``render()``-metod gör."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6a243ad7303f10e0f9918841b7e6768d",
+    "source": {
+      "other": "Writing the compilation function"
+    },
+    "target": {
+      "other": "Skriva kompileringsfunktionen"
+    },
+    "previous_target": {
+      "other": "Skriva sammanställningsfunktionen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:307f37d13607751198b59b58dd40fca4",
+    "source": {
+      "other": "For each template tag the template parser encounters, it calls a Python function with the tag contents and the parser object itself. This function is responsible for returning a ``Node`` instance based on the contents of the tag."
+    },
+    "target": {
+      "other": "För varje malltagg som mallparsern stöter på anropar den en Python-funktion med taggens innehåll och själva parserobjektet. Funktionen ska returnera en ``Node``-instans utifrån taggens innehåll."
+    },
+    "previous_target": {
+      "other": "För varje malltagg som mallparsern stöter på anropar den en Python-funktion med taggens innehåll och själva parserobjektet. Denna funktion är ansvarig för att returnera en ``Node``-instans baserat på innehållet i taggen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ac024542c5202392efcfa53bfed56b32",
+    "source": {
+      "other": "The parser for this function should grab the parameter and create a ``Node`` object::"
+    },
+    "target": {
+      "other": "Parsern för den här funktionen ska hämta parametern och skapa ett ``Node``-objekt::"
+    },
+    "previous_target": {
+      "other": "Parsern för denna funktion ska ta parametern och skapa ett ``Node``-objekt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4f8fa4b3302fe9fa005600dc131a1f9c",
+    "source": {
+      "other": "Notes:"
+    },
+    "target": {
+      "other": "Kommentarer:"
+    },
+    "previous_target": {
+      "other": "Anteckningar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:79e7afe8da30c20c1433f4c3b0cec56e",
+    "source": {
+      "other": "The ``token.split_contents()`` method separates the arguments on spaces while keeping quoted strings together. The more straightforward ``token.contents.split()`` wouldn't be as robust, as it would naively split on *all* spaces, including those within quoted strings. It's a good idea to always use ``token.split_contents()``."
+    },
+    "target": {
+      "other": "Metoden ``token.split_contents()`` delar upp argumenten vid mellanslag men håller ihop citerade strängar. Den enklare metoden ``token.contents.split()`` är mindre tillförlitlig eftersom den delar vid *alla* mellanslag, även dem i citerade strängar. Använd därför helst alltid ``token.split_contents()``."
+    },
+    "previous_target": {
+      "other": "Metoden ``token.split_contents()`` separerar argumenten på mellanslag medan citerade strängar hålls ihop. Den mer okomplicerade ``token.contents.split()`` skulle inte vara lika robust, eftersom den naivt skulle dela på *alla* mellanslag, inklusive de inom citerade strängar. Det är en bra idé att alltid använda ``token.split_contents()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:78f78fa299a179b1fb19b9c18a92e3ea",
+    "source": {
+      "other": "The ``TemplateSyntaxError`` exceptions use the ``tag_name`` variable. Don't hardcode the tag's name in your error messages, because that couples the tag's name to your function. ``token.contents.split()[0]`` will *always* be the name of your tag -- even when the tag has no arguments."
+    },
+    "target": {
+      "other": "Undantagen ``TemplateSyntaxError`` använder variabeln ``tag_name``. Hårdkoda inte taggens namn i felmeddelandena, eftersom funktionen då blir beroende av namnet. ``token.contents.split()[0]`` är *alltid* namnet på taggen, även när den saknar argument."
+    },
+    "previous_target": {
+      "other": "Undantagen ``TemplateSyntaxError`` använder variabeln ``tag_name``. Hårdkoda inte taggens namn i felmeddelandena, eftersom det knyter taggens namn till din funktion. ``token.contents.split()[0]`` kommer *alltid* att vara taggens namn — även när taggen saknar argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:09392cffe1353f6be8bdf8db1c68d175",
+    "source": {
+      "other": "The parsing is very low-level. The Django developers have experimented with writing small frameworks on top of this parsing system, using techniques such as EBNF grammars, but those experiments made the template engine too slow. It's low-level because that's fastest."
+    },
+    "target": {
+      "other": "Parsningen sker på mycket låg nivå. Djangos utvecklare har experimenterat med små ramverk ovanpå det här parsningssystemet och använt tekniker som EBNF-grammatiker, men försöken gjorde mallmotorn för långsam. Den arbetar på låg nivå för att det går snabbast så."
+    },
+    "previous_target": {
+      "other": "Parsningen är på mycket låg nivå. Django-utvecklarna har experimenterat med att skriva små ramverk ovanpå detta parsningssystem, med hjälp av tekniker som EBNF-grammatiker, men dessa experiment gjorde mallmotorn för långsam. Den är på låg nivå för att det är snabbast."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:75b7bf11ad513a85a39d3ed3c756c82b",
+    "source": {
+      "other": "Writing the renderer"
+    },
+    "target": {
+      "other": "Skriva renderingsfunktionen"
+    },
+    "previous_target": {
+      "other": "Skriva renderingsprogrammet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6297cbaf6f6c95f30e0a35f191b5526a",
+    "source": {
+      "other": "The second step in writing custom tags is to define a ``Node`` subclass that has a ``render()`` method."
+    },
+    "target": {
+      "other": "Det andra steget när du skriver egna taggar är att definiera en underklass till ``Node`` med en metod ``render()``."
+    },
+    "previous_target": {
+      "other": "Det andra steget i att skriva egna taggar är att definiera en subklass av ``Node`` som har en ``render()``-metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3d33dda0ef9fa6a015d4da218df0bc61",
+    "source": {
+      "other": "``render()`` should generally fail silently, particularly in a production environment. In some cases however, particularly if ``context.template.engine.debug`` is ``True``, this method may raise an exception to make debugging easier. For example, several core tags raise ``django.template.TemplateSyntaxError`` if they receive the wrong number or type of arguments."
+    },
+    "target": {
+      "other": "``render()`` bör i regel misslyckas tyst, särskilt i en produktionsmiljö. I vissa fall, framför allt om ``context.template.engine.debug`` är ``True``, kan metoden kasta ett undantag för att underlätta felsökning. Flera av kärnans taggar kastar till exempel ``django.template.TemplateSyntaxError`` om de får fel antal argument eller fel typ av argument."
+    },
+    "previous_target": {
+      "other": "``render()`` bör i allmänhet misslyckas tyst, särskilt i en produktionsmiljö. I vissa fall dock, särskilt om ``context.template.engine.debug`` är ``True``, kan denna metod ge upphov till ett undantag för att göra felsökningen enklare. Till exempel ger flera kärntaggar upphov till ``django.template.TemplateSyntaxError`` om de får fel antal eller typ av argument."
+    },
+    "readback_verified": true
   }
 ]
