@@ -78310,5 +78310,109 @@
       "other": "Detta är en funktion för underhållbarhetens och sanitetens skull."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2746bc8b4124045fce1b2efedc8cd6e3",
+    "source": {
+      "other": "MySQL users, refer to the `MySQL manual`_ for details on how to set or alter the database character set encoding."
+    },
+    "target": {
+      "other": "För MySQL-användare finns information om hur du ställer in eller ändrar databasens teckenkodning i `MySQL manual`_."
+    },
+    "previous_target": {
+      "other": "MySQL-användare, se `MySQL manual`_ för detaljer om hur du ställer in eller ändrar databasens teckenuppsättningskodning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:794c1233554228358f31f303319bdca3",
+    "source": {
+      "other": "Oracle users, refer to the `Oracle manual`_ for details on how to set (`section 2`_) or alter (`section 11`_) the database character set encoding."
+    },
+    "target": {
+      "other": "För Oracle-användare finns information om hur du ställer in eller ändrar databasens teckenkodning i `Oracle manual`_ (`section 2`_ respektive `section 11`_)."
+    },
+    "previous_target": {
+      "other": "Oracle-användare, se `Oracle manual`_ för detaljer om hur man ställer in (`section 2`_) eller ändrar (`section 11`_) databasens teckenuppsättningskodning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c9a6a2182f892f2d23098aee89dba59a",
+    "source": {
+      "other": "All of Django's database backends automatically convert strings into the appropriate encoding for talking to the database. They also automatically convert strings retrieved from the database into strings. You don't even need to tell Django what encoding your database uses: that is handled transparently."
+    },
+    "target": {
+      "other": "Alla Djangos databasbakändar konverterar automatiskt strängar till rätt kodning för kommunikationen med databasen. Strängar som hämtas från databasen konverteras också automatiskt till strängar. Django hanterar detta utan att du behöver ange databasens kodning."
+    },
+    "previous_target": {
+      "other": "Alla Djangos databasbackends konverterar automatiskt strängar till lämplig kodning för att prata med databasen. De konverterar också automatiskt strängar som hämtas från databasen till strängar. Du behöver inte ens tala om för Django vilken kodning din databas använder: det hanteras transparent."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da0386974c1fac16954ace9252574ded",
+    "source": {
+      "other": "Whenever you use strings with Django -- e.g., in database lookups, template rendering or anywhere else -- you have two choices for encoding those strings. You can use normal strings or bytestrings (starting with a 'b')."
+    },
+    "target": {
+      "other": "När du använder strängar med Django, till exempel vid databasuppslagning eller mallrendering, kan du använda vanliga strängar eller bytesträngar (som börjar med 'b')."
+    },
+    "previous_target": {
+      "other": "När du använder strängar med Django - t.ex. i databasuppslagningar, mallrendering eller någon annanstans - har du två val för att koda dessa strängar. Du kan använda vanliga strängar eller bytestrings (som börjar med ett 'b')."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2983e1715fdc7d2d21faa1e66db9d7b5",
+    "source": {
+      "other": "A bytestring does not carry any information with it about its encoding. For that reason, we have to make an assumption, and Django assumes that all bytestrings are in UTF-8."
+    },
+    "target": {
+      "other": "En bytesträng innehåller ingen information om sin kodning. Django förutsätter därför att alla bytesträngar är kodade med UTF-8."
+    },
+    "previous_target": {
+      "other": "En bytestring bär inte med sig någon information om dess kodning. Av den anledningen måste vi göra ett antagande, och Django antar att alla bytestrings är i UTF-8."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3448228f9f641deca7688dc509e06fcc",
+    "source": {
+      "other": "If you pass a string to Django that has been encoded in some other format, things will go wrong in interesting ways. Usually, Django will raise a ``UnicodeDecodeError`` at some point."
+    },
+    "target": {
+      "other": "Om du skickar en sträng som kodats på annat sätt till Django kan olika fel uppstå. Vanligtvis utlöser Django till slut ett ``UnicodeDecodeError``."
+    },
+    "previous_target": {
+      "other": "Om du skickar en sträng till Django som har kodats i något annat format kommer saker och ting att gå fel på intressanta sätt. Vanligtvis kommer Django att höja ett ``UnicodeDecodeError`` vid någon tidpunkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d4f2cbc7d987b079399f8a7f14ab355c",
+    "source": {
+      "other": "In most cases when Django is dealing with strings, it will convert them to strings before doing anything else. So, as a general rule, if you pass in a bytestring, be prepared to receive a string back in the result."
+    },
+    "target": {
+      "other": "I de flesta fall konverterar Django strängar innan de används. Om du skickar in en bytesträng får du därför i regel en vanlig sträng tillbaka."
+    },
+    "previous_target": {
+      "other": "I de flesta fall när Django hanterar strängar kommer den att konvertera dem till strängar innan den gör något annat. Så, som en allmän regel, om du skickar in en bytestring, var beredd på att få en sträng tillbaka i resultatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:31ad82260ffc7c6ec80913d8475f99d1",
+    "source": {
+      "other": "Aside from strings and bytestrings, there's a third type of string-like object you may encounter when using Django. The framework's internationalization features introduce the concept of a \"lazy translation\" -- a string that has been marked as translated but whose actual translation result isn't determined until the object is used in a string. This feature is useful in cases where the translation locale is unknown until the string is used, even though the string might have originally been created when the code was first imported."
+    },
+    "target": {
+      "other": "Utöver strängar och bytesträngar kan du stöta på en tredje typ av strängliknande objekt i Django. Ramverkets internationaliseringsfunktioner använder så kallad uppskjuten översättning. Strängen är markerad för översättning, men det faktiska resultatet bestäms först när objektet används som sträng. Det är användbart när språkområdet är okänt tills strängen används, trots att strängen kan ha skapats när koden först importerades."
+    },
+    "previous_target": {
+      "other": "Bortsett från strängar och bytestrings finns det en tredje typ av strängliknande objekt som du kan stöta på när du använder Django. Ramverkets internationaliseringsfunktioner introducerar konceptet \"lazy translation\" - en sträng som har markerats som översatt men vars faktiska översättningsresultat inte bestäms förrän objektet används i en sträng. Denna funktion är användbar i fall där översättningslokalen är okänd tills strängen används, även om strängen ursprungligen kan ha skapats när koden först importerades."
+    },
+    "readback_verified": true
   }
 ]
