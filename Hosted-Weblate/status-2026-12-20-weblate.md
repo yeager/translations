@@ -1182,3 +1182,7 @@ Release v0.27.1 (2026-10-31). Web client 271/293 → 293/293, 22 new. Web UI v2 
 ## ThunderAI
 
 Release v5.3.0 (2026-11-28). Main 782/1 131 → 1 131/1 131, 349 new. Sparks 13/16 → 16/16, 3 new. API values verified. WebExtension placeholders, lint, spelling, svlang and TBX checked. Privacy component has no Swedish translation (API 404).
+
+## Parabolic (Nickvision Tube Converter)
+
+Release 2026.5.0 (2026-05-24). App 148/356 → 356/356, 208 new, 0 fuzzy. PO format checked with msgfmt, lint, spelling, svlang, TBX and placeholder checks. Server values verified via API. Default PO header warning retained from upstream.
