@@ -61085,5 +61085,109 @@
       "other": "Även om ``prefetch_related`` stöder förhandshämtning av ``GenericForeignKey``-relationer, beror antalet frågor på data. Eftersom en ``GenericForeignKey`` kan referera till data i flera tabeller behövs en fråga per tabell som refereras till, snarare än en fråga för alla objekt. Det kan bli ytterligare frågor på tabellen ``ContentType`` om de relevanta raderna inte redan har hämtats."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c79aed025809ff30b2c8e876d0d0b973",
+    "source": {
+      "other": "``prefetch_related`` in most cases will be implemented using an SQL query that uses the 'IN' operator. This means that for a large ``QuerySet`` a large 'IN' clause could be generated, which, depending on the database, might have performance problems of its own when it comes to parsing or executing the SQL query. Always profile for your use case!"
+    },
+    "target": {
+      "other": "``prefetch_related`` implementeras oftast med en SQL-fråga som använder operatorn ``IN``. För en stor ``QuerySet`` kan det innebära en stor ``IN``-klausul, som beroende på databasen kan orsaka prestandaproblem när SQL-frågan tolkas eller körs. Mät alltid prestandan för ditt användningsfall!"
+    },
+    "previous_target": {
+      "other": "``prefetch_related`` kommer i de flesta fall att implementeras med hjälp av en SQL-fråga som använder operatorn 'IN'. Detta innebär att för en stor ``QuerySet`` kan en stor 'IN'-klausul genereras, vilket, beroende på databasen, kan ha egna prestandaproblem när det gäller att tolka eller exekvera SQL-frågan. Profilera alltid för ditt användningsfall!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ae4414bd58a50f610083ce9ebd9a330a",
+    "source": {
+      "other": "If you use ``iterator()`` to run the query, ``prefetch_related()`` calls will only be observed if a value for ``chunk_size`` is provided."
+    },
+    "target": {
+      "other": "Om du använder ``iterator()`` för att köra frågan beaktas anrop till ``prefetch_related()`` bara om ett värde för ``chunk_size`` anges."
+    },
+    "previous_target": {
+      "other": "Om du använder ``iterator()`` för att köra frågan, kommer ``prefetch_related()``-anrop endast att observeras om ett värde för ``chunk_size`` anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1aa825b17085e37b7595ecc93c81a50e",
+    "source": {
+      "other": "You can use the :class:`~django.db.models.Prefetch` object to further control the prefetch operation."
+    },
+    "target": {
+      "other": "Du kan använda objektet :class:`~django.db.models.Prefetch` för att styra förhandsinläsningen ytterligare."
+    },
+    "previous_target": {
+      "other": "Du kan använda :class:`~django.db.models.Prefetch`-objektet för att ytterligare kontrollera prefetch-operationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0857e568add66e9871d36f61e6fabfed",
+    "source": {
+      "other": "You can provide a custom queryset with the optional ``queryset`` argument. This can be used to change the default ordering of the queryset:"
+    },
+    "target": {
+      "other": "Du kan ange en egen frågemängd med det valfria argumentet ``queryset``. Det kan användas för att ändra frågemängdens standardordning:"
+    },
+    "previous_target": {
+      "other": "Du kan ange en egen queryset med det valfria argumentet ``queryset``. Detta kan användas för att ändra standardordningen för queryset:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7729408b2569598994399f390acd9341",
+    "source": {
+      "other": "You can also assign the prefetched result to a custom attribute with the optional ``to_attr`` argument. The result will be stored directly in a list."
+    },
+    "target": {
+      "other": "Du kan också tilldela det förhandsinlästa resultatet till ett eget attribut med det valfria argumentet ``to_attr``. Resultatet lagras direkt i en lista."
+    },
+    "previous_target": {
+      "other": "Du kan också tilldela det förhämtade resultatet till ett anpassat attribut med det valfria argumentet ``to_attr``. Resultatet kommer att lagras direkt i en lista."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ae571dc8436d31b186c08a1419d893c1",
+    "source": {
+      "other": "This allows prefetching the same relation multiple times with a different ``QuerySet``; for instance:"
+    },
+    "target": {
+      "other": "Det gör det möjligt att läsa in samma relation flera gånger i förväg med olika ``QuerySet``. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Detta gör det möjligt att hämta samma relation flera gånger med en annan ``QuerySet``; till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:02cb82bfec73c67dbd9e1ac543fb3534",
+    "source": {
+      "other": "Lookups created with custom ``to_attr`` can still be traversed as usual by other lookups:"
+    },
+    "target": {
+      "other": "Uppslag som skapats med ett eget ``to_attr`` kan fortfarande följas som vanligt av andra uppslag."
+    },
+    "previous_target": {
+      "other": "Lookups som skapats med anpassad ``to_attr`` kan fortfarande genomkorsas som vanligt av andra lookups:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:01e171fbb29543b49855fca6f6ea06ef",
+    "source": {
+      "other": "Using ``to_attr`` is recommended when filtering down the prefetch result as it is less ambiguous than storing a filtered result in the related manager's cache:"
+    },
+    "target": {
+      "other": "Det rekommenderas att använda ``to_attr`` när du filtrerar resultatet av förhandsinläsningen, eftersom det är tydligare än att lagra ett filtrerat resultat i den relaterade hanterarens cache:"
+    },
+    "previous_target": {
+      "other": "Det rekommenderas att använda ``to_attr`` när man filtrerar ner prefetch-resultatet eftersom det är mindre tvetydigt än att lagra ett filtrerat resultat i den relaterade hanterarens cache:"
+    },
+    "readback_verified": true
   }
 ]
