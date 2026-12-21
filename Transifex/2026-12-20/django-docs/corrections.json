@@ -128930,5 +128930,317 @@
       "other": ":meth:`.QuerySet.iterator` har nu stöd för prefetching av relaterade objekt så länge argumentet ``chunk_size`` anges. I äldre versioner gjordes ingen prefetching."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:216b464c7455c7530895aa1fe70a93c3:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.Q` objects and querysets can now be combined using ``^`` as the exclusive or (``XOR``) operator. ``XOR`` is natively supported on MariaDB and MySQL. For databases that do not support ``XOR``, the query will be converted to an equivalent using ``AND``, ``OR``, and ``NOT``."
+    },
+    "target": {
+      "other": ":class:`~django.db.models.Q`-objekt och frågeuppsättningar kan nu kombineras med operatorn ``^`` (exklusivt eller, ``XOR``). MariaDB och MySQL har inbyggt stöd för ``XOR``. För databaser som saknar stöd för ``XOR`` konverteras frågan till ett likvärdigt uttryck med ``AND``, ``OR`` och ``NOT``."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.Q`-objekt och querysets kan nu kombineras med hjälp av ``^`` som operatorn exclusive or (``XOR``). ``XOR`` har inbyggt stöd i MariaDB och MySQL. För databaser som inte stöder ``XOR`` kommer frågan att konverteras till en motsvarighet med hjälp av ``AND``, ``OR`` och ``NOT``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fcd293b3551df570cf8a1a4c9fe2c756:l:sv",
+    "source": {
+      "other": "The new :ref:`Field.non_db_attrs <custom-field-non_db_attrs>` attribute allows customizing attributes of fields that don't affect a column definition."
+    },
+    "target": {
+      "other": "Med det nya attributet :ref:`Field.non_db_attrs <custom-field-non_db_attrs>` går det att anpassa fältattribut som inte påverkar kolumndefinitionen."
+    },
+    "previous_target": {
+      "other": "Det nya attributet :ref:`Field.non_db_attrs <custom-field-non_db_attrs>` gör det möjligt att anpassa attribut för fält som inte påverkar en kolumndefinition."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b3cf39ca3359f4a88f4fbe4dc23d9745:l:sv",
+    "source": {
+      "other": "On PostgreSQL, ``AutoField``, ``BigAutoField``, and ``SmallAutoField`` are now created as identity columns rather than serial columns with sequences."
+    },
+    "target": {
+      "other": "I PostgreSQL skapas ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` nu som identitetskolumner i stället för seriekolumner med sekvenser."
+    },
+    "previous_target": {
+      "other": "På PostgreSQL skapas nu ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` som identitetskolumner snarare än seriella kolumner med sekvenser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c0dc28985fb5cd55de090247dcc5b39:l:sv",
+    "source": {
+      "other": ":meth:`.HttpResponse.set_cookie` now supports :class:`~datetime.timedelta` objects for the ``max_age`` argument."
+    },
+    "target": {
+      "other": ":meth:`.HttpResponse.set_cookie` stöder nu objekt av typen :class:`~datetime.timedelta` för argumentet ``max_age``."
+    },
+    "previous_target": {
+      "other": ":meth:`.HttpResponse.set_cookie` stöder nu :class:`~datetime.timedelta`-objekt för argumentet ``max_age``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6646fdb505224023aa4fb4603b8c3fa9:l:sv",
+    "source": {
+      "other": "The new :setting:`SECRET_KEY_FALLBACKS` setting allows providing a list of values for secret key rotation."
+    },
+    "target": {
+      "other": "Med den nya inställningen :setting:`SECRET_KEY_FALLBACKS` går det att ange en lista med värden för rotation av hemliga nycklar."
+    },
+    "previous_target": {
+      "other": "Den nya inställningen :setting:`SECRET_KEY_FALLBACKS` gör det möjligt att ange en lista med värden för rotation av hemliga nycklar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a7a994c635696ceda716fa654ae2871:l:sv",
+    "source": {
+      "other": "The :setting:`SECURE_PROXY_SSL_HEADER` setting now supports a comma-separated list of protocols in the header value."
+    },
+    "target": {
+      "other": "Inställningen :setting:`SECURE_PROXY_SSL_HEADER` stöder nu en kommaseparerad lista med protokoll i rubrikvärdet."
+    },
+    "previous_target": {
+      "other": "Inställningen :setting:`SECURE_PROXY_SSL_HEADER` stöder nu en kommaseparerad lista med protokoll i rubrikvärdet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:916282e4695588a8435395df5735262f:l:sv",
+    "source": {
+      "other": "The :data:`~django.db.models.signals.pre_delete` and :data:`~django.db.models.signals.post_delete` signals now dispatch the ``origin`` of the deletion."
+    },
+    "target": {
+      "other": "Signalerna :data:`~django.db.models.signals.pre_delete` och :data:`~django.db.models.signals.post_delete` skickar nu med ``origin`` (ursprunget) för borttagningen."
+    },
+    "previous_target": {
+      "other": "Signalerna :data:`~django.db.models.signals.pre_delete` och :data:`~django.db.models.signals.post_delete` skickar nu ut raderingens ``ursprung``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8cbd9371c8f2c186996e93577d79946b:l:sv",
+    "source": {
+      "other": "The HTML ``<script>`` element ``id`` attribute is no longer required when wrapping the :tfilter:`json_script` template filter."
+    },
+    "target": {
+      "other": "Attributet ``id`` på HTML-elementet ``<script>`` behöver inte längre anges när mallfiltret :tfilter:`json_script` används."
+    },
+    "previous_target": {
+      "other": "HTML-elementets ``<script>``id``-attribut krävs inte längre när :tfilter:`json_script`-mallfiltret paketeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce8943d6c8ad8116ba9a17f167ac20fa:l:sv",
+    "source": {
+      "other": "The :class:`cached template loader <django.template.loaders.cached.Loader>` is now enabled in development, when :setting:`DEBUG` is ``True``, and :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` isn't specified. You may specify ``OPTIONS['loaders']`` to override this, if necessary."
+    },
+    "target": {
+      "other": "Den :class:`cachade mallinläsaren <django.template.loaders.cached.Loader>` är nu aktiverad i utvecklingsmiljö när :setting:`DEBUG` är ``True`` och :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` inte har angetts. Vid behov kan du ange ``OPTIONS['loaders']`` för att åsidosätta detta."
+    },
+    "previous_target": {
+      "other": ":class:`cached template loader <django.template.loaders.cached.Loader>` är nu aktiverad under utveckling, när :setting:`DEBUG` är ``True``, och :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` inte är specificerad. Du kan ange ``OPTIONS['loaders']`` för att åsidosätta detta, om det behövs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c5935b8061801cd8256655ea0e826ab6:l:sv",
+    "source": {
+      "other": "The :class:`.DiscoverRunner` now supports running tests in parallel on macOS, Windows, and any other systems where the default :mod:`multiprocessing` start method is ``spawn``."
+    },
+    "target": {
+      "other": ":class:`.DiscoverRunner` stöder nu parallell testkörning i macOS, Windows och andra system där standardmetoden för start av :mod:`multiprocessing` är ``spawn``."
+    },
+    "previous_target": {
+      "other": ":class:`.DiscoverRunner` stöder nu parallella tester på macOS, Windows och alla andra system där standardstartmetoden för :mod:`multiprocessing` är ``spawn``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d3e9a57cae4029613266c2f87bb4b946:l:sv",
+    "source": {
+      "other": "A nested atomic block marked as durable in :class:`django.test.TestCase` now raises a ``RuntimeError``, the same as outside of tests."
+    },
+    "target": {
+      "other": "Ett nästlat atomärt block som markerats som beständigt i :class:`django.test.TestCase` utlöser nu ett ``RuntimeError``, precis som utanför tester."
+    },
+    "previous_target": {
+      "other": "Ett nästlat atomic block som markerats som hållbart i :class:`django.test.TestCase` ger nu upphov till ett ``RuntimeError``, på samma sätt som utanför tester."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e13dee87f21022d5d0a58e2cf27049b:l:sv",
+    "source": {
+      "other": ":meth:`.SimpleTestCase.assertFormError` and :meth:`assertFormsetError() <django.test.SimpleTestCase.assertFormSetError>` now support passing a form/formset object directly."
+    },
+    "target": {
+      "other": ":meth:`.SimpleTestCase.assertFormError` och :meth:`assertFormsetError() <django.test.SimpleTestCase.assertFormSetError>` stöder nu att ett formulär- eller formuläruppsättningsobjekt skickas direkt."
+    },
+    "previous_target": {
+      "other": ":meth:`.SimpleTestCase.assertFormError` och :meth:`assertFormsetError() <django.test.SimpleTestCase.assertFormSetError>` har nu stöd för att skicka ett formulär/formset-objekt direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e011cb47b3eca8c4c01742d1c2beb9e9:l:sv",
+    "source": {
+      "other": "The new :attr:`.ResolverMatch.captured_kwargs` attribute stores the captured keyword arguments, as parsed from the URL."
+    },
+    "target": {
+      "other": "Det nya attributet :attr:`.ResolverMatch.captured_kwargs` lagrar de nyckelordsargument som fångats upp och tolkats från URL:en."
+    },
+    "previous_target": {
+      "other": "Det nya attributet :attr:`.ResolverMatch.captured_kwargs` lagrar de nyckelordsargument som fångats upp, såsom de tolkats från URL:en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5223978a5c33494c6bf1d979a0c938cb:l:sv",
+    "source": {
+      "other": "The new :attr:`.ResolverMatch.extra_kwargs` attribute stores the additional keyword arguments passed to the view function."
+    },
+    "target": {
+      "other": "Det nya attributet :attr:`.ResolverMatch.extra_kwargs` lagrar de ytterligare nyckelordsargument som skickas till visningsfunktionen."
+    },
+    "previous_target": {
+      "other": "Det nya attributet :attr:`.ResolverMatch.extra_kwargs` lagrar de ytterligare nyckelordsargument som skickas till vyfunktionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b85f77f754b92b5532e67754b72b419f:l:sv",
+    "source": {
+      "other": "``SimpleLazyObject`` now supports addition operations."
+    },
+    "target": {
+      "other": "``SimpleLazyObject`` stöder nu additionsoperationer."
+    },
+    "previous_target": {
+      "other": "``SimpleLazyObject`` stöder nu additionsoperationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a106ba950aec4f5d697ee4d32d82ef6e:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.safestring.mark_safe` now preserves lazy objects."
+    },
+    "target": {
+      "other": ":func:`~django.utils.safestring.mark_safe` bevarar nu lata objekt."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.safestring.mark_safe` bevarar nu lata objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e60718ca9ead6a4a01a8b79dc9450ffb:l:sv",
+    "source": {
+      "other": "The new :class:`~django.core.validators.StepValueValidator` checks if a value is an integral multiple of a given step size. This new validator is used for the new ``step_size`` argument added to form fields representing numeric values."
+    },
+    "target": {
+      "other": "Den nya :class:`~django.core.validators.StepValueValidator` kontrollerar om ett värde är en heltalsmultipel av en angiven steglängd. Denna validator används för det nya argumentet ``step_size`` som lagts till i formulärfält för numeriska värden."
+    },
+    "previous_target": {
+      "other": "Den nya :class:`~django.core.validators.StepValueValidator` kontrollerar om ett värde är en integrerad multipel av en given stegstorlek. Denna nya validator används för det nya ``step_size``-argumentet som läggs till i formulärfält som representerar numeriska värden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8b66fcaf47d798b535f39343e9b0d8aa:l:sv",
+    "source": {
+      "other": "``BaseDatabaseFeatures.has_case_insensitive_like`` is changed from ``True`` to ``False`` to reflect the behavior of most databases."
+    },
+    "target": {
+      "other": "Värdet för ``BaseDatabaseFeatures.has_case_insensitive_like`` ändras från ``True`` till ``False`` för att motsvara beteendet i de flesta databaser."
+    },
+    "previous_target": {
+      "other": "``BaseDatabaseFeatures.has_case_insensitive_like`` ändras från ``True`` till ``False`` för att återspegla beteendet hos de flesta databaser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:314bcaef204132c8dd0ef5c5aa5c6978:l:sv",
+    "source": {
+      "other": "``DatabaseIntrospection.get_key_columns()`` is removed. Use ``DatabaseIntrospection.get_relations()`` instead."
+    },
+    "target": {
+      "other": "``DatabaseIntrospection.get_key_columns()`` tas bort. Använd ``DatabaseIntrospection.get_relations()`` i stället."
+    },
+    "previous_target": {
+      "other": "``DatabaseIntrospection.get_key_columns()`` har tagits bort. Använd ``DatabaseIntrospection.get_relations()`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f56c56f17bc13af2038c548005308473:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.ignore_conflicts_suffix_sql()`` method is replaced by ``DatabaseOperations.on_conflict_suffix_sql()`` that accepts the ``fields``, ``on_conflict``, ``update_fields``, and ``unique_fields`` arguments."
+    },
+    "target": {
+      "other": "Metoden ``DatabaseOperations.ignore_conflicts_suffix_sql()`` ersätts av ``DatabaseOperations.on_conflict_suffix_sql()``, som tar emot argumenten ``fields``, ``on_conflict``, ``update_fields`` och ``unique_fields``."
+    },
+    "previous_target": {
+      "other": "metoden ``DatabaseOperations.ignore_conflicts_suffix_sql()`` ersätts av ``DatabaseOperations.on_conflict_suffix_sql()`` som accepterar argumenten ``fields``, ``on_conflict``, ``update_fields`` och ``unique_fields``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:36d7f166f2805fed1aff15b8c2b957b2:l:sv",
+    "source": {
+      "other": "The ``ignore_conflicts`` argument of the ``DatabaseOperations.insert_statement()`` method is replaced by ``on_conflict`` that accepts ``django.db.models.constants.OnConflict``."
+    },
+    "target": {
+      "other": "Argumentet ``ignore_conflicts`` till metoden ``DatabaseOperations.insert_statement()`` ersätts av ``on_conflict``, som tar emot ``django.db.models.constants.OnConflict``."
+    },
+    "previous_target": {
+      "other": "Argumentet ``ignore_conflicts`` i metoden ``DatabaseOperations.insert_statement()`` ersätts av ``on_conflict`` som accepterar ``django.db.models.constants.OnConflict``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1cdbc812c4be228edacce2c7ad45ddb4:l:sv",
+    "source": {
+      "other": "``DatabaseOperations._convert_field_to_tz()`` is replaced by ``DatabaseOperations._convert_sql_to_tz()`` that accepts the ``sql``, ``params``, and ``tzname`` arguments."
+    },
+    "target": {
+      "other": "``DatabaseOperations._convert_field_to_tz()`` ersätts av ``DatabaseOperations._convert_sql_to_tz()``, som tar emot argumenten ``sql``, ``params`` och ``tzname``."
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations._convert_field_to_tz()`` ersätts av ``DatabaseOperations._convert_sql_to_tz()`` som accepterar argumenten ``sql``, ``params`` och ``tzname``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e8e97620637b1b2abde0f3307e157dc3:l:sv",
+    "source": {
+      "other": "Several date and time methods on ``DatabaseOperations`` now take ``sql`` and ``params`` arguments instead of ``field_name`` and return 2-tuple containing some SQL and the parameters to be interpolated into that SQL. The changed methods have these new signatures:"
+    },
+    "target": {
+      "other": "Flera datum- och tidsmetoder i ``DatabaseOperations`` tar nu argumenten ``sql`` och ``params`` i stället för ``field_name``. De returnerar en tvådelad tupel med SQL-kod och parametrarna som ska infogas i koden. De ändrade metoderna har följande signaturer:"
+    },
+    "previous_target": {
+      "other": "Flera datum- och tidsmetoder i ``DatabaseOperations`` tar nu ``sql`` och ``params`` argument istället för ``field_name`` och returnerar 2-tupel som innehåller SQL och parametrarna som ska interpoleras i SQL. De ändrade metoderna har dessa nya signaturer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d8c2cce9491124e470c88e98356239d5:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.date_extract_sql(lookup_type, sql, params)``"
+    },
+    "target": {
+      "other": "``DatabaseOperations.date_extract_sql(lookup_type, sql, params)``"
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations.date_extract_sql(lookup_type, sql, params)``"
+    },
+    "readback_verified": true
   }
 ]
