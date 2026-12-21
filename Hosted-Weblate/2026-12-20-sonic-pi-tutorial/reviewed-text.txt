@@ -1894,10 +1894,10 @@ live_loop :landing do
 end
 A.4 Syntiff
 Syntiff
-Oavsett om det är det kusliga svävandet hos mullrande oscillatorer eller det feta anslaget från ostämda sågvågor som skär igenom mixen spelar solosynthen en viktig roll i alla elektroniska låtar. I förra månadens avsnitt lärde vi oss koda våra rytmer. Nu ska vi koda de tre grunddelarna i ett syntiff, klangfärgen, melodin och rytmen.
+Oavsett om det är det kusliga svävandet hos mullrande oscillatorer eller det feta anslaget från ostämda sågvågor som skär igenom mixen spelar solosynthen en viktig roll i alla elektroniska låtar. I förra månadens avsnitt lärde vi oss koda våra rytmer. Nu ska vi koda de tre grunddelarna i ett syntriff, klangfärgen, melodin och rytmen.
 Starta nu din Raspberry Pi, öppna Sonic Pi v2.6+ och låt oss göra lite oväsen!
 Klangfärgens möjligheter
-En viktig del av alla syntiff är att ändra och leka med ljudens klangfärg. I Sonic Pi kan vi styra klangfärgen på två sätt. Vi kan välja olika syntar för en stor förändring eller ställa in syntarnas olika tillval för finare ändringar. Vi kan också använda effekter, men det får bli en annan handledning …
+En viktig del av alla syntriff är att ändra och leka med ljudens klangfärg. I Sonic Pi kan vi styra klangfärgen på två sätt. Vi kan välja olika syntar för en stor förändring eller ställa in syntarnas olika tillval för finare ändringar. Vi kan också använda effekter, men det får bli en annan handledning …
 Vi skapar en enkel liveloop där vi hela tiden byter synt:
 live_loop :timbre do
   use_synth (ring :tb303, :blade, :prophet, :saw, :beep, :tri).tick
@@ -2111,3 +2111,107 @@ Vad roligt! Vi loopar ganska snabbt, åtta gånger i sekunden, och i varje varv 
 `co` – gränsfrekvensen för lågpassfiltret, mellan 70 och 130
 Sedan använder vi slumpvärdena i funktionerna `synth` och `mc_set_block`. Då faller sand på slumpmässiga platser runt Steve samtidigt som synten `:cnoise` ger ett slagverksliknande, regnigt ljud.
 För dig som är ny på liveloopar är det nu det verkligen blir roligt med Sonic Pi. Medan koden körs och sanden vräker ner kan du ändra något värde, kanske paustiden till `0.25` eller blocktypen från `:sand` till `:gravel`. Tryck sedan på Kör *igen*. Vips! Saker ändrades utan att koden stoppades. Så kan du uppträda som en riktig VJ. Fortsätt öva och ändra saker. Hur annorlunda kan du få effekterna att se ut utan att stoppa koden?
+Enastående blockmönster
+Ett annat bra sätt att skapa intressanta visuella effekter är att bygga enorma mönstrade väggar att flyga mot och förbi. Då behöver vi gå från att placera block slumpmässigt till att placera dem i ordning. Det kan vi göra genom att nästla två iterationer. Tryck på Hjälp och gå till avsnitt 5.2, ”Iteration och loopar”, i handledningen för mer bakgrund om iteration. Det lustiga `|xd|` efter do betyder att `xd` får ett värde för varje varv. Första gången blir det 0, sedan 1, sedan 2 och så vidare. Genom att nästla två iterationer så här kan vi skapa alla koordinater för en kvadrat. Sedan kan vi välja blocktyper slumpmässigt ur en ring för en intressant effekt:
+x, y, z = mc_location
+bs = (ring :gold, :diamond, :glass)
+10.times do |xd|
+  10.times do |yd|
+    mc_set_block bs.choose, x + xd, y + yd, z
+  end
+end
+Snyggt! Prova nu att ändra `bs.choose` till `bs.tick` för att gå från ett slumpmässigt till ett mer regelbundet mönster. Prova att ändra blocktyperna också. Den som vill kan lägga allt i en `live_loop` så att mönstren fortsätter att ändras automatiskt.
+Till VJ-finalen ändrar du båda förekomsterna av `10.times` till `100.times` och trycker på Kör. Pang! En jättelik vägg med slumpmässigt placerade block. Tänk hur lång tid det skulle ta att bygga den för hand med musen! Tryck två gånger på mellanslag för att flyga och svep förbi väggen för fina effekter. Använd sedan fantasin och Sonic Pis kodningsmöjligheter för att förverkliga fler idéer. När du har övat tillräckligt kan du dämpa belysningen och bjuda vännerna på en VJ-show!
+A.9 Slumpgenerering
+Surfa på slumpströmmar
+I avsnitt 4 av den här handledningsserien tittade vi kort på slumpgenerering när vi kodade glödheta syntriff. Eftersom slumpgenerering är så viktig i mina livekodade DJ-set tänkte jag att det vore bra att gå igenom grunderna mer ingående. Ta på dig turhatten så surfar vi på några slumpströmmar!
+Det finns ingen slump
+Det första du får lära dig om Sonic Pis slumputtalsfunktioner kan verkligen överraska. De är faktiskt inte slumpmässiga. Vad betyder det? Vi testar ett par saker. Tänk först på ett tal mellan 0 och 1. Behåll det för dig själv. Nu ska jag gissa … var det `0.321567`? Nej? Jag är visst usel på det här. Vi försöker igen, men den här gången får Sonic Pi välja ett tal. Starta Sonic Pi v2.7 eller senare och be om ett slumptal, men säg det inte till mig:
+print rand
+Dags att avslöja talet … var det `0.75006103515625`? Ja! Jag märker att du är lite skeptisk. Det kanske bara var en lyckträff. Vi försöker igen. Tryck på Kör och se vad vi får … Va? `0.75006103515625` igen? Det kan ju inte vara slumpmässigt! Helt rätt, det är det inte.
+Vad händer här? Inom datavetenskapen kallas det determinism. Det betyder att inget lämnas åt slumpen och att allt är förutbestämt. Din version av Sonic Pi kommer alltid att ge `0.75006103515625` i programmet ovan. Det kan låta ganska värdelöst, men jag försäkrar dig om att det är en av Sonic Pis kraftfullaste egenskaper. Med tiden lär du dig att använda den deterministiska slumpgenereringen som en grundläggande byggsten i dina kompositioner och livekodade DJ-set.
+En slumpmässig melodi
+När Sonic Pi startar läser det in en följd av 441 000 förgenererade slumptal i minnet. När du anropar en slumpfunktion som `rand` eller `rrand` används den här slumpströmmen för att skapa resultatet. Varje anrop förbrukar ett värde. Det tionde anropet använder alltså det tionde värdet i strömmen. Varje gång du trycker på Kör återställs strömmen för den körningen. Därför kunde jag förutsäga resultatet från `rand` och därför blev den ”slumpmässiga” melodin likadan varje gång. Allas versioner av Sonic Pi använder exakt samma slumpström, vilket är viktigt när vi börjar dela våra stycken med varandra.
+Nu använder vi den kunskapen för att skapa en upprepningsbar slumpmelodi:
+8.times do
+ play rrand_i(50, 95)
+ sleep 0.125
+end
+Skriv in detta i en ledig buffert och tryck på Kör. Du hör en melodi med ”slumpmässiga” toner mellan 50 och 95. När den är klar trycker du på Kör igen för att höra exakt samma melodi.
+Praktiska slumpfunktioner
+Sonic Pi har flera användbara funktioner för slumpströmmen. Här är några av de mest användbara.
+`rand` – returnerar helt enkelt nästa värde i slumpströmmen
+`rrand` – returnerar ett slumptal inom ett intervall
+`rrand_i` – returnerar ett slumpmässigt heltal inom ett intervall
+`one_in` – returnerar sant eller falskt med angiven sannolikhet
+`dice` – efterliknar ett tärningskast och returnerar ett värde mellan 1 och 6
+`choose` – väljer ett slumpmässigt värde från en lista
+Läs dokumentationen i hjälpsystemet för utförlig information och exempel.
+Återställa strömmen
+Möjligheten att upprepa en följd av valda toner är viktig när du vill spela om ett riff på dansgolvet, men kanske är det inte riktigt riffet du vill ha. Vore det inte bra att kunna prova flera riff och välja det du gillar bäst? Nu börjar den verkliga magin.
+Vi kan ställa in strömmen manuellt med funktionen `use_random_seed`. Inom datavetenskap är ett slumptalsfrö utgångspunkten för en ny ström av slumptal. Vi provar:
+use_random_seed 0
+3.times do
+  play rrand_i(50, 95)
+  sleep 0.125
+end
+Bra, vi får de tre första tonerna i vår slumpmelodi ovan, `84`, `83` och `71`. Nu kan vi ändra fröet till något annat. Vad sägs om det här?
+use_random_seed 1
+3.times do
+  play rrand_i(50, 95)
+  sleep 0.125
+end
+Intressant, vi får `83`, `71` och `61`. Du kanske märker att de två första talen är desamma som de två sista förut – det är ingen tillfällighet.
+Kom ihåg att slumpströmmen bara är en jättelik lista med ”förutslagna” värden. Med ett slumptalsfrö hoppar vi helt enkelt till en punkt i listan. Tänk dig en enorm kortlek som redan är blandad. Att använda ett frö är som att kupera kortleken på ett visst ställe. Det är just förmågan att hoppa runt i slumpströmmen som ger oss så stora möjligheter när vi skapar musik.
+Vi återvänder till vår slumpmelodi med 8 toner med den nya möjligheten att återställa strömmen. Vi lägger också till en liveloop så att vi kan experimentera medan den spelas:
+live_loop :random_riff do    
+  use_random_seed 0
+  8.times do
+    play rrand_i(50, 95), release: 0.1
+    sleep 0.125
+  end
+end
+Medan det fortfarande spelas ändrar du nu frövärdet från `0` till något annat. Prova `100` eller varför inte `999`? Testa egna värden och lek dig fram – se vilket frö som ger riffet du gillar bäst.
+Den här månadens handledning blev en ganska teknisk djupdykning i hur slumpfunktionerna i Sonic Pi fungerar. Förhoppningsvis har du fått en inblick i hur de fungerar och hur du kan använda slumpgenerering på ett tillförlitligt sätt för att skapa upprepningsbara mönster i musiken. Det är viktigt att understryka att du kan använda upprepningsbar slumpgenerering *var du vill*. Du kan till exempel variera tonernas amplitud, rytmens timing, mängden efterklang, den aktuella synten, mixningen av en effekt och mycket mer. Framöver ska vi titta närmare på några av dessa tillämpningar, men tills dess får du ett kort exempel.
+Skriv in följande i en ledig buffert, tryck på Kör och börja sedan ändra fröna. Tryck på Kör igen medan det fortfarande spelas och utforska de olika ljud, rytmer och melodier du kan skapa. När du hittar något bra kan du komma ihåg fröets nummer så att du kan återvända till det. När du till sist har hittat några frön du gillar kan du livekoda ett framträdande för dina vänner genom att växla mellan favoriterna och skapa ett helt stycke.
+live_loop :random_riff do
+  use_random_seed 10300
+  use_synth :prophet
+  s = [0.125, 0.25, 0.5].choose
+  8.times do
+    r = [0.125, 0.25, 1, 2].choose
+    n = (scale :e3, :minor).choose
+    co = rrand(30, 100)
+    play n, release: r, cutoff: co
+    sleep s
+  end
+end
+live_loop :drums do
+  use_random_seed 2001
+  16.times do
+    r = rrand(0.5, 10)
+    sample :drum_bass_hard, rate: r, amp: rand
+    sleep 0.125
+  end
+end
+A.10 Styrning
+Styr ditt ljud
+Hittills i serien har vi ägnat oss åt att starta ljud. Vi har upptäckt att vi kan starta de många syntarna i Sonic Pi med `play` eller `synth` och hur vi spelar upp förinspelade samplingar med `sample`. Vi har också sett hur vi kan lägga studioeffekter som efterklang och distorsion runt ljuden med kommandot `with_fx`. Kombinerar vi det med Sonic Pis otroligt exakta tidssystem kan vi skapa en mängd ljud, rytmer och riff. Men när du väl har valt ett ljuds inställningar och startat det kan du väl inte ändra det medan det spelas? Jo! I dag ska du lära dig något kraftfullt – att styra syntar som redan spelar.
+Ett grundläggande ljud
+Vi skapar ett enkelt, fint ljud. Starta Sonic Pi och skriv följande i en ny buffert:
+synth :prophet, note: :e1, release: 8, cutoff: 100
+Tryck nu på Kör längst upp till vänster för att höra ett härligt mullrande syntljud. Tryck gärna några gånger till för att känna efter hur det låter. Klart? Då börjar vi styra det!
+Syntnoder
+En mindre känd egenskap hos Sonic Pi är att funktionerna `play`, `synth` och `sample` returnerar något som kallas `SynthNode` och som motsvarar ett ljud som spelas. Du kan spara en sådan `SynthNode` i en vanlig variabel och sedan **styra** den vid ett senare tillfälle. Vi kan till exempel ändra värdet på tillvalet `cutoff:` efter ett slag:
+sn = synth :prophet, note: :e1, release: 8, cutoff: 100
+sleep 1
+control sn, cutoff: 130
+Vi tittar på raderna i tur och ordning:
+Först startar vi synten `:prophet` med funktionen `synth` som vanligt. Vi sparar också resultatet i en variabel som heter `sn`. Den kunde ha hetat något helt annat, som `synth_node` eller `jane`. Namnet spelar ingen roll. Det är ändå viktigt att välja ett namn som är meningsfullt för dig när du uppträder och för andra som läser koden. Jag valde `sn` eftersom det är en kort minnesregel för syntnod.
+På rad 2 har vi det vanliga kommandot `sleep`. Det gör inget särskilt utan ber bara datorn vänta ett slag innan den går vidare till nästa rad.
+På rad 3 börjar det roliga med styrningen. Här använder vi funktionen `control` för att be vår spelande `SynthNode` ändra gränsfrekvensen till `130`. Om du trycker på **Kör** hör du `:prophet` börja spela som förut, men efter ett slag blir ljudet mycket ljusare.
+Modulerbara tillval
+De flesta tillval för syntar och effekter i Sonic Pi kan ändras efter start. Det gäller dock inte alla. Höljesinställningarna `attack:`, `decay:`, `sustain:` och `release:` kan till exempel bara ställas in när synten startas. För att se vilka tillval som går att ändra bläddrar du ner till dokumentationen för varje tillval i den aktuella syntens eller effektens dokumentation. Leta efter formuleringarna ”May be changed whilst playing” eller ”Can not be changed once set”. Dokumentationen för tillvalet `attack:` i synten `:beep` visar till exempel tydligt att det inte går att ändra:
+Standardvärde: 0
+Måste vara noll eller större
+Kan inte ändras när det har ställts in
