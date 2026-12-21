@@ -116437,5 +116437,304 @@
       "other": ":attr:`.FileField.upload_to` stöder nu :class:`pathlib.Path`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a7e9c5096688e85bce8f54f11bb1790:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.CheckConstraint` is now supported on MySQL 8.0.16+."
+    },
+    "target": {
+      "other": ":class:`~django.db.models.CheckConstraint` stöds nu i MySQL 8.0.16 och senare."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.CheckConstraint` stöds nu av MySQL 8.0.16+."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9f084e26950a0649bfb20f1eb3545eff:l:sv",
+    "source": {
+      "other": "The new ``allows_group_by_selected_pks_on_model()`` method of ``django.db.backends.base.BaseDatabaseFeatures`` allows optimization of ``GROUP BY`` clauses to require only the selected models' primary keys. By default, it's supported only for managed models on PostgreSQL."
+    },
+    "target": {
+      "other": "Den nya metoden ``allows_group_by_selected_pks_on_model()`` i ``django.db.backends.base.BaseDatabaseFeatures`` gör det möjligt att optimera ``GROUP BY``-satser så att endast de valda modellernas primärnycklar behöver ingå. Som standard stöds detta endast för hanterade modeller i PostgreSQL."
+    },
+    "previous_target": {
+      "other": "Den nya ``allows_group_by_selected_pks_on_model()``-metoden för ``django.db.backends.base.BaseDatabaseFeatures`` möjliggör optimering av ``GROUP BY``-klausuler för att endast kräva de valda modellernas primära nycklar. Som standard stöds det endast för hanterade modeller på PostgreSQL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bae09fa6db04ceefe8df8276ab511b63:l:sv",
+    "source": {
+      "other": "To enable the ``GROUP BY`` primary key-only optimization for unmanaged models, you have to subclass the PostgreSQL database engine, overriding the features class ``allows_group_by_selected_pks_on_model()`` method as you require. See :ref:`Subclassing the built-in database backends <subclassing-database-backends>` for an example."
+    },
+    "target": {
+      "other": "Om optimeringen av ``GROUP BY`` till enbart primärnycklar ska aktiveras för ohanterade modeller måste du skapa en underklass till PostgreSQL-databasmotorn och åsidosätta metoden ``allows_group_by_selected_pks_on_model()`` i egenskapsklassen efter behov. Ett exempel finns i :ref:`skapa underklasser av de inbyggda databasmotorerna <subclassing-database-backends>`."
+    },
+    "previous_target": {
+      "other": "För att aktivera `` GROUP BY`` primär nyckeloptimering för ohanterade modeller måste du underklassa PostgreSQL-databasmotorn och åsidosätta funktionsklassens ``allows_group_by_selected_pks_on_model()`` metod som du behöver. Se :ref:`Subclassing the built-in database backends <subclassing-database-backends>` för ett exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ed1bd5feffc6147cad05a13c247a7c1f:l:sv",
+    "source": {
+      "other": "Allowed :class:`~django.http.HttpResponse` to be initialized with :class:`memoryview` content."
+    },
+    "target": {
+      "other": ":class:`~django.http.HttpResponse` kan nu initieras med innehåll av typen :class:`memoryview`."
+    },
+    "previous_target": {
+      "other": "Tillät :class:`~django.http.HttpResponse` att initieras med :class:`memoryview` innehåll."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8066587f14aa943d3446a5dbe9efe805:l:sv",
+    "source": {
+      "other": "For use in, for example, Django templates, :attr:`.HttpRequest.headers` now allows lookups using underscores (e.g. ``user_agent``) in place of hyphens."
+    },
+    "target": {
+      "other": "I Django-mallar och liknande kan :attr:`.HttpRequest.headers` nu söka med understreck (t.ex. ``user_agent``) i stället för bindestreck."
+    },
+    "previous_target": {
+      "other": "För användning i t.ex. Django-mallar tillåter :attr:`.HttpRequest.headers` nu uppslagningar med understreck (t.ex. ``user_agent``) i stället för bindestreck."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a5f35391298169823ac62d303d7c69fa:l:sv",
+    "source": {
+      "other": ":setting:`X_FRAME_OPTIONS` now defaults to ``'DENY'``. In older versions, the :setting:`X_FRAME_OPTIONS` setting defaults to ``'SAMEORIGIN'``. If your site uses frames of itself, you will need to explicitly set ``X_FRAME_OPTIONS = 'SAMEORIGIN'`` for them to continue working."
+    },
+    "target": {
+      "other": ":setting:`X_FRAME_OPTIONS` har nu standardvärdet ``'DENY'``. I äldre versioner var standardvärdet ``'SAMEORIGIN'``. Om webbplatsen använder ramar från samma webbplats måste du uttryckligen ange ``X_FRAME_OPTIONS = 'SAMEORIGIN'`` för att de ska fortsätta fungera."
+    },
+    "previous_target": {
+      "other": ":setting:`X_FRAME_OPTIONS` är nu standardinställningen ``'DENY'``. I äldre versioner är :setting:`X_FRAME_OPTIONS` standardinställningen ``'SAMEORIGIN'``. Om din webbplats använder ramar av sig själv måste du uttryckligen ställa in ``X_FRAME_OPTIONS = 'SAMEORIGIN'`` för att de ska fortsätta att fungera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0335dd6b2c446f9561f95f6cd5461e34:l:sv",
+    "source": {
+      "other": ":setting:`SECURE_CONTENT_TYPE_NOSNIFF` now defaults to ``True``. With this enabled, :class:`~django.middleware.security.SecurityMiddleware` sets the :ref:`x-content-type-options` header on all responses that do not already have it."
+    },
+    "target": {
+      "other": ":setting:`SECURE_CONTENT_TYPE_NOSNIFF` har nu standardvärdet ``True``. När inställningen är aktiverad anger :class:`~django.middleware.security.SecurityMiddleware` HTTP-rubriken :ref:`x-content-type-options` för alla svar som inte redan har den."
+    },
+    "previous_target": {
+      "other": ":setting:`SECURE_CONTENT_TYPE_NOSNIFF` har nu standardvärdet ``True``. Med detta aktiverat ställer :class:`~django.middleware.security.SecurityMiddleware` in :ref:`x-content-type-options`-huvudet på alla svar som inte redan har det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:06800ec44d007d1d080835deedadfe02:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.security.SecurityMiddleware` can now send the :ref:`Referrer-Policy <referrer-policy>` header."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.security.SecurityMiddleware` kan nu skicka HTTP-rubriken :ref:`Referrer-Policy <referrer-policy>`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.security.SecurityMiddleware` kan nu skicka rubriken :ref:`Referrer-Policy <referrer-policy>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cd7f119864e7d93aa5622decdc0472b4:l:sv",
+    "source": {
+      "other": "The new test :class:`~django.test.Client` argument ``raise_request_exception`` allows controlling whether or not exceptions raised during the request should also be raised in the test. The value defaults to ``True`` for backwards compatibility. If it is ``False`` and an exception occurs, the test client will return a 500 response with the attribute :attr:`~django.test.Response.exc_info`, a tuple providing information of the exception that occurred."
+    },
+    "target": {
+      "other": "Det nya argumentet ``raise_request_exception`` för testklassen :class:`~django.test.Client` styr om undantag som uppstår under en begäran även ska kastas i testet. Standardvärdet är ``True`` av bakåtkompatibilitetsskäl. Om värdet är ``False`` och ett undantag uppstår returnerar testklienten ett 500-svar med attributet :attr:`~django.test.Response.exc_info`, en tupel med information om undantaget."
+    },
+    "previous_target": {
+      "other": "Det nya test :class:`~django.test.Client`-argumentet ``raise_request_exception`` gör det möjligt att kontrollera om undantag som uppstår under begäran också ska uppstå i testet eller inte. Värdet är som standard ``True`` för bakåtkompatibilitet. Om det är ``False`` och ett undantag inträffar kommer testklienten att returnera ett 500-svar med attributet :attr:`~django.test.Response.exc_info`, en tupel som ger information om det undantag som inträffade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2cb2b25590da8e3a2be74ec3d659fd81:l:sv",
+    "source": {
+      "other": "Tests and test cases to run can be selected by test name pattern using the new :option:`test -k` option."
+    },
+    "target": {
+      "other": "Tester och testfall kan nu väljas utifrån ett mönster i testnamnet med det nya alternativet :option:`test -k`."
+    },
+    "previous_target": {
+      "other": "Tester och testfall som ska köras kan väljas utifrån ett testnamnsmönster med hjälp av det nya alternativet :option:`test -k`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:51b8d6871eabf9ca13fc83413de165dc:l:sv",
+    "source": {
+      "other": "HTML comparison, as used by :meth:`~django.test.SimpleTestCase.assertHTMLEqual`, now treats text, character references, and entity references that refer to the same character as equivalent."
+    },
+    "target": {
+      "other": "HTML-jämförelsen i :meth:`~django.test.SimpleTestCase.assertHTMLEqual` betraktar nu text, teckenreferenser och entitetsreferenser som likvärdiga när de motsvarar samma tecken."
+    },
+    "previous_target": {
+      "other": "HTML-jämförelse, som används av :meth:`~django.test.SimpleTestCase.assertHTMLEqual`, behandlar nu text, teckenreferenser och entitetsreferenser som hänvisar till samma tecken som likvärdiga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f77e16643688a289fabadfc8e3e99f69:l:sv",
+    "source": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` can now spawn a debugger at each error or failure using the :option:`test --pdb` option."
+    },
+    "target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` kan nu starta en debugger vid varje fel eller misslyckat test med alternativet :option:`test --pdb`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` kan nu skapa en debugger vid varje fel eller misslyckande med hjälp av :option:`test --pdb`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2a96d92468e7c52fd61de64cde4509df:l:sv",
+    "source": {
+      "other": "``Model.save()`` when providing a default for the primary key"
+    },
+    "target": {
+      "other": "``Model.save()`` när ett standardvärde för primärnyckeln anges"
+    },
+    "previous_target": {
+      "other": "``Model.save()`` när du tillhandahåller en standard för den primära nyckeln"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aa2e751a57c9a2f3bcba27badca15f01:l:sv",
+    "source": {
+      "other": ":meth:`.Model.save` no longer attempts to find a row when saving a new ``Model`` instance and a default value for the primary key is provided, and always performs a single ``INSERT`` query. In older Django versions, ``Model.save()`` performed either an ``INSERT`` or an ``UPDATE`` based on whether or not the row exists."
+    },
+    "target": {
+      "other": ":meth:`.Model.save` försöker inte längre söka efter en befintlig rad när en ny instans av ``Model`` sparas med ett standardvärde för primärnyckeln. Metoden utför alltid en enda ``INSERT``-fråga. I äldre Django-versioner utförde ``Model.save()`` antingen en ``INSERT`` eller en ``UPDATE`` beroende på om raden redan fanns."
+    },
+    "previous_target": {
+      "other": ":meth:`.Model.save` försöker inte längre hitta en rad när en ny ``Model``-instans sparas och ett standardvärde för primärnyckeln tillhandahålls, och utför alltid en enda ``INSERT``-fråga. I äldre Django-versioner utförde ``Model.save()`` antingen en ``INSERT`` eller en ``UPDATE`` baserat på om raden finns eller inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e17595a814ed89d6b0f0aeed261ea9c3:l:sv",
+    "source": {
+      "other": "This makes calling ``Model.save()`` while providing a default primary key value equivalent to passing :ref:`force_insert=True <ref-models-force-insert>` to model's ``save()``. Attempts to use a new ``Model`` instance to update an existing row will result in an ``IntegrityError``."
+    },
+    "target": {
+      "other": "När ``Model.save()`` anropas med ett standardvärde för primärnyckeln motsvarar det alltså att skicka :ref:`force_insert=True <ref-models-force-insert>` till modellens ``save()``. Försök att använda en ny ``Model``-instans för att uppdatera en befintlig rad leder till ``IntegrityError``."
+    },
+    "previous_target": {
+      "other": "Detta gör att anrop av ``Model.save()`` med ett standardvärde för primärnyckeln motsvarar att skicka :ref:`force_insert=True <ref-models-force-insert>` till modellens ``save()``. Försök att använda en ny ``Model``-instans för att uppdatera en befintlig rad kommer att resultera i ett ``IntegrityError``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:37a6c42cdf455e9fa84bf525af99fcf8:l:sv",
+    "source": {
+      "other": "In order to update an existing model for a specific primary key value, use the :meth:`~django.db.models.query.QuerySet.update_or_create` method or ``QuerySet.filter(pk=…).update(…)`` instead. For example:"
+    },
+    "target": {
+      "other": "Använd metoden :meth:`~django.db.models.query.QuerySet.update_or_create` eller ``QuerySet.filter(pk=…).update(…)`` för att uppdatera en befintlig modell med ett visst primärnyckelvärde. Exempel:"
+    },
+    "previous_target": {
+      "other": "För att uppdatera en befintlig modell för ett specifikt primärnyckelvärde, använd :meth:`~django.db.models.query.QuerySet.update_or_create`-metoden eller ``QuerySet.filter(pk=...).update(...)`` istället. Exempel på detta:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc3fed6a4c25c3da4149019831334cc7:l:sv",
+    "source": {
+      "other": "The second argument of ``DatabaseIntrospection.get_geometry_type()`` is now the row description instead of the column name."
+    },
+    "target": {
+      "other": "Det andra argumentet till ``DatabaseIntrospection.get_geometry_type()`` är nu radbeskrivningen i stället för kolumnnamnet."
+    },
+    "previous_target": {
+      "other": "Det andra argumentet i ``DatabaseIntrospection.get_geometry_type()`` är nu radbeskrivningen istället för kolumnnamnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0efd58b41dd0ba70f2a5194246201eea:l:sv",
+    "source": {
+      "other": "``DatabaseIntrospection.get_field_type()`` may no longer return tuples."
+    },
+    "target": {
+      "other": "``DatabaseIntrospection.get_field_type()`` får inte längre returnera tupler."
+    },
+    "previous_target": {
+      "other": "``DatabaseIntrospection.get_field_type()`` får inte längre returnera tupler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f71a62d6ef149f2f3d148bdd33aa5aa:l:sv",
+    "source": {
+      "other": "If the database can create foreign keys in the same SQL statement that adds a field, add ``SchemaEditor.sql_create_column_inline_fk`` with the appropriate SQL; otherwise, set ``DatabaseFeatures.can_create_inline_fk = False``."
+    },
+    "target": {
+      "other": "Om databasen kan skapa främmande nycklar i samma SQL-sats som lägger till ett fält ska du ange lämplig SQL i ``SchemaEditor.sql_create_column_inline_fk``. Annars anger du ``DatabaseFeatures.can_create_inline_fk = False``."
+    },
+    "previous_target": {
+      "other": "Om databasen kan skapa främmande nycklar i samma SQL-sats som lägger till ett fält, lägg till ``SchemaEditor.sql_create_column_inline_fk`` med lämplig SQL; i annat fall, sätt ``DatabaseFeatures.can_create_inline_fk = False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1326b649633e92bdc71e44d692633e97:l:sv",
+    "source": {
+      "other": "``DatabaseFeatures.can_return_id_from_insert`` and ``can_return_ids_from_bulk_insert`` are renamed to ``can_return_columns_from_insert`` and ``can_return_rows_from_bulk_insert``."
+    },
+    "target": {
+      "other": "``DatabaseFeatures.can_return_id_from_insert`` och ``can_return_ids_from_bulk_insert`` har bytt namn till ``can_return_columns_from_insert`` respektive ``can_return_rows_from_bulk_insert``."
+    },
+    "previous_target": {
+      "other": "``DatabaseFeatures.can_return_id_from_insert`` och ``can_return_ids_from_bulk_insert`` byter namn till ``can_return_columns_from_insert`` och ``can_return_rows_from_bulk_insert``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e55055b10a696cb1a92e3e81ee429b86:l:sv",
+    "source": {
+      "other": "Database functions now handle :class:`datetime.timezone` formats when created using :class:`datetime.timedelta` instances (e.g. ``timezone(timedelta(hours=5))``, which would output ``'UTC+05:00'``). Third-party backends should handle this format when preparing :class:`~django.db.models.DateTimeField` in ``datetime_cast_date_sql()``, ``datetime_extract_sql()``, etc."
+    },
+    "target": {
+      "other": "Databasfunktioner hanterar nu format för :class:`datetime.timezone` när de skapas med instanser av :class:`datetime.timedelta` (t.ex. ``timezone(timedelta(hours=5))``, som ger ``'UTC+05:00'``). Databasmotorer från tredje part bör hantera formatet när de förbereder :class:`~django.db.models.DateTimeField` i bland annat ``datetime_cast_date_sql()`` och ``datetime_extract_sql()``."
+    },
+    "previous_target": {
+      "other": "Databasfunktioner hanterar nu :class:`datetime.timezone`-format när de skapas med :class:`datetime.timedelta`-instanser (t.ex. ``timezone(timedelta(hours=5))``, som skulle ge ut ``'UTC+05:00'``). Tredjeparts backends bör hantera detta format när de förbereder :class:`~django.db.models.DateTimeField` i ``datetime_cast_date_sql()``, ``datetime_extract_sql()``, etc."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a3484562508a8b3015afe31324608363:l:sv",
+    "source": {
+      "other": "Entries for ``AutoField``, ``BigAutoField``, and ``SmallAutoField`` are added to  ``DatabaseOperations.integer_field_ranges`` to support the integer range validators on these field types. Third-party backends may need to customize the default entries."
+    },
+    "target": {
+      "other": "Poster för ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` läggs till i ``DatabaseOperations.integer_field_ranges`` för att stödja validatorer för heltalsintervall för dessa fälttyper. Databasmotorer från tredje part kan behöva anpassa standardposterna."
+    },
+    "previous_target": {
+      "other": "Poster för ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` läggs till i ``DatabaseOperations.integer_field_ranges`` för att stödja validerarna för heltalsintervall för dessa fälttyper. Backends från tredje part kan behöva anpassa standardposterna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1f065934bda16ff30ef584c8c118322b:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.fetch_returned_insert_id()`` is replaced by ``fetch_returned_insert_columns()`` which returns a list of values returned by the ``INSERT … RETURNING`` statement, instead of a single value."
+    },
+    "target": {
+      "other": "``DatabaseOperations.fetch_returned_insert_id()`` ersätts av ``fetch_returned_insert_columns()``, som returnerar en lista med värden från satsen ``INSERT … RETURNING`` i stället för ett enda värde."
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations.fetch_returned_insert_id()`` ersätts av ``fetch_returned_insert_columns()`` som returnerar en lista med värden som returneras av ``INSERT ... RETURNING``-satsen, istället för ett enda värde."
+    },
+    "readback_verified": true
   }
 ]
