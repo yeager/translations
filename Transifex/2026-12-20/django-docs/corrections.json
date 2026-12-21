@@ -70497,5 +70497,109 @@
       "other": "Om ``True``, lägger :class:`~django.middleware.security.SecurityMiddleware` till ``preload``-direktivet till :ref:`http-strict-transport-security`-huvudet. Det har ingen effekt om inte :setting:`SECURE_HSTS_SECONDS` är satt till ett värde som inte är noll."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e3b5e2fd59f8807be68e45a20e1a343e",
+    "source": {
+      "other": "If set to a non-zero integer value, the :class:`~django.middleware.security.SecurityMiddleware` sets the :ref:`http-strict-transport-security` header on all responses that do not already have it."
+    },
+    "target": {
+      "other": "Om värdet är ett heltal som skiljer sig från noll sätter :class:`~django.middleware.security.SecurityMiddleware` huvudet :ref:`http-strict-transport-security` på alla svar som saknar det."
+    },
+    "previous_target": {
+      "other": "Om det anges till ett heltal som inte är noll anger :class:`~django.middleware.security.SecurityMiddleware` :ref:`http-strict-transport-security`-huvudet på alla svar som inte redan har det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fb4b4bade46b89034e53914ac034f13e",
+    "source": {
+      "other": "Setting this incorrectly can irreversibly (for some time) break your site. Read the :ref:`http-strict-transport-security` documentation first."
+    },
+    "target": {
+      "other": "En felaktig inställning kan göra webbplatsen obrukbar under en tid utan möjlighet att återställa den dessförinnan. Läs dokumentationen om :ref:`http-strict-transport-security` först."
+    },
+    "previous_target": {
+      "other": "Om du ställer in detta felaktigt kan det oåterkalleligen (under en tid) förstöra din webbplats. Läs :ref:`http-strict-transport-security`-dokumentationen först."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:685fc5882ea093b7462702c1f619c814",
+    "source": {
+      "other": "A tuple representing an HTTP header/value combination that signifies a request is secure. This controls the behavior of the request object's ``is_secure()`` method."
+    },
+    "target": {
+      "other": "En tupel med ett HTTP-huvud och ett värde som anger att en begäran är säker. Den styr beteendet hos begärans metod ``is_secure()``."
+    },
+    "previous_target": {
+      "other": "En tupel som representerar en kombination av HTTP-rubrik/värde som visar att en begäran är säker. Detta styr beteendet hos request-objektets metod ``is_secure()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2ce2a71765e7b29f0a247a8865270b0c",
+    "source": {
+      "other": "By default, ``is_secure()`` determines if a request is secure by confirming that a requested URL uses ``https://``. This method is important for Django's CSRF protection, and it may be used by your own code or third-party apps."
+    },
+    "target": {
+      "other": "Som standard avgör ``is_secure()`` om en begäran är säker genom att kontrollera om URL:en använder ``https://``. Metoden är viktig för Djangos CSRF-skydd och kan användas av din egen kod eller tredjepartsappar."
+    },
+    "previous_target": {
+      "other": "Som standard avgör ``is_secure()`` om en förfrågan är säker genom att bekräfta att en begärd URL använder ``https://``. Denna metod är viktig för Djangos CSRF-skydd och den kan användas av din egen kod eller appar från tredje part."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ebafd466660f12639087479dc75234d1",
+    "source": {
+      "other": "If your Django app is behind a proxy, though, the proxy may be \"swallowing\" whether the original request uses HTTPS or not. If there is a non-HTTPS connection between the proxy and Django then ``is_secure()`` would always return ``False`` -- even for requests that were made via HTTPS by the end user. In contrast, if there is an HTTPS connection between the proxy and Django then ``is_secure()`` would always return ``True`` -- even for requests that were made originally via HTTP."
+    },
+    "target": {
+      "other": "Om Django-appen ligger bakom en proxy kan informationen om huruvida den ursprungliga begäran använder HTTPS gå förlorad. Om anslutningen mellan proxyn och Django saknar HTTPS returnerar ``is_secure()`` alltid ``False``, även för begäranden som slutanvändaren skickade via HTTPS. Om anslutningen använder HTTPS returnerar metoden i stället alltid ``True``, även för begäranden som ursprungligen skickades via HTTP."
+    },
+    "previous_target": {
+      "other": "Om din Django-app är bakom en proxy kan proxyn dock \"svälja\" oavsett om den ursprungliga begäran använder HTTPS eller inte. Om det finns en icke-HTTPS-anslutning mellan proxyn och Django skulle ``is_secure()`` alltid returnera ``False`` - även för förfrågningar som gjordes via HTTPS av slutanvändaren. Om det däremot finns en HTTPS-anslutning mellan proxyn och Django kommer ``is_secure()`` alltid att returnera ``True`` - även för förfrågningar som ursprungligen gjordes via HTTP."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4ed20f9d8dab03e8b6cba5e6be4b177b",
+    "source": {
+      "other": "In this situation, configure your proxy to set a custom HTTP header that tells Django whether the request came in via HTTPS, and set ``SECURE_PROXY_SSL_HEADER`` so that Django knows what header to look for."
+    },
+    "target": {
+      "other": "Konfigurera då proxyn så att den skickar ett eget HTTP-huvud som anger om begäran kom via HTTPS. Sätt ``SECURE_PROXY_SSL_HEADER`` så att Django vet vilket huvud det ska kontrollera."
+    },
+    "previous_target": {
+      "other": "I den här situationen ska du konfigurera din proxy så att den anger en anpassad HTTP-header som talar om för Django om begäran kom in via HTTPS, och ange ``SECURE_PROXY_SSL_HEADER`` så att Django vet vilken header de ska leta efter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:281bb53c09b1aebe43e73b380b646b7e",
+    "source": {
+      "other": "Set a tuple with two elements -- the name of the header to look for and the required value. For example::"
+    },
+    "target": {
+      "other": "Ange en tupel med två element, namnet på huvudet som ska kontrolleras och det värde som krävs. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Ställ in en tuple med två element - namnet på den header som ska sökas och det värde som krävs. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:927038a9bbe3fcfe9d114ffb5de5f7dd",
+    "source": {
+      "other": "This tells Django to trust the ``X-Forwarded-Proto`` header that comes from our proxy and that the request is guaranteed to be secure (i.e., it originally came in via HTTPS) when:"
+    },
+    "target": {
+      "other": "Detta får Django att lita på huvudet ``X-Forwarded-Proto`` från proxyn och betrakta begäran som garanterat säker, eftersom den ursprungligen kom via HTTPS, när:"
+    },
+    "previous_target": {
+      "other": "Detta säger till Django att lita på rubriken ``X-Forwarded-Proto`` som kommer från vår proxy och att begäran garanterat är säker (dvs. den kom ursprungligen in via HTTPS) när:"
+    },
+    "readback_verified": true
   }
 ]
