@@ -77985,5 +77985,83 @@
       "other": "Taggen :ttag:`extends` är nyckeln här. Den talar om för mallmotorn att den här mallen \"förlänger\" en annan mall. När mallsystemet utvärderar den här mallen letar det först upp den överordnade mallen - i det här fallet \"base.html\"."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6f862bb472b20c2e3f9ed6622b7d921e",
+    "source": {
+      "other": "Create a ``base.html`` template that holds the main look-and-feel of your site."
+    },
+    "target": {
+      "other": "Skapa en mall, ``base.html``, som anger webbplatsens grundläggande utseende och utformning."
+    },
+    "previous_target": {
+      "other": "Skapa en mall, \"base.html\", som innehåller webbplatsens huvudsakliga utseende och känsla."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:329a24dd1ecba07856d77ed4acec8256",
+    "source": {
+      "other": "Create a ``base_SECTIONNAME.html`` template for each \"section\" of your site. For example, ``base_news.html``, ``base_sports.html``. These templates all extend ``base.html`` and include section-specific styles/design."
+    },
+    "target": {
+      "other": "Skapa en mall ``base_SECTIONNAME.html`` för varje avsnitt på webbplatsen, till exempel ``base_news.html`` och ``base_sports.html``. Alla utgår från ``base.html`` och innehåller avsnittsspecifika stilar och utformning."
+    },
+    "previous_target": {
+      "other": "Skapa en mall ``base_SECTIONNAME.html`` för varje \"sektion\" på din webbplats. Till exempel:, ``base_news.html``, ``base_sports.html``. Dessa mallar utökar alla ``base.html`` och inkluderar sektionsspecifika stilar/design."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95ba72ea6881225a668cfa3ef5f8f4aa",
+    "source": {
+      "other": "This approach maximizes code reuse and helps to add items to shared content areas, such as section-wide navigation."
+    },
+    "target": {
+      "other": "På så sätt kan du återanvända så mycket kod som möjligt och lägga till innehåll i gemensamma områden, till exempel navigering för ett helt avsnitt."
+    },
+    "previous_target": {
+      "other": "Detta tillvägagångssätt maximerar återanvändningen av kod och hjälper till att lägga till objekt i delade innehållsområden, t.ex. sektionsomfattande navigering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c15ef614b65c0edbe053932779f10b7",
+    "source": {
+      "other": "More :ttag:`{% block %}<block>` tags in your base templates are better. Remember, child templates don't have to define all parent blocks, so you can fill in reasonable defaults in a number of blocks, then only define the ones you need later. It's better to have more hooks than fewer hooks."
+    },
+    "target": {
+      "other": "Använd gärna många :ttag:`{% block %}<block>`-taggar i grundmallarna. Underordnade mallar behöver bara definiera de block de behöver ändra. Ange därför rimliga standardvärden för övriga block. Det är bättre att ha fler möjligheter att anpassa mallen än för få."
+    },
+    "previous_target": {
+      "other": "Fler :ttag:`{% block %}<block>`-taggar i dina basmallar är bättre. Kom ihåg att barnmallar inte behöver definiera alla överordnade block, så du kan fylla i rimliga standardvärden i ett antal block och sedan bara definiera dem du behöver senare. Det är bättre att ha fler hooks än färre hooks."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:53f3013a8e799f1e662f50efde54002e",
+    "source": {
+      "other": "By using the same template name as you are inheriting from, :ttag:`{% extends %}<extends>` can be used to inherit a template at the same time as overriding it. Combined with ``{{ block.super }}``, this can be a powerful way to make small customizations. See :ref:`extending_an_overridden_template` in the *Overriding templates* How-to for a full example."
+    },
+    "target": {
+      "other": "Om du använder samma mallnamn som den mall du ärver från kan :ttag:`{% extends %}<extends>` ärva en mall och samtidigt åsidosätta den. Tillsammans med ``{{ block.super }}`` ger det ett smidigt sätt att göra små anpassningar. Se :ref:`extending_an_overridden_template` i guiden *Åsidosätta mallar* för ett fullständigt exempel."
+    },
+    "previous_target": {
+      "other": "Genom att använda samma mallnamn som du ärver från, kan :ttag:`{% extends %}<extends>` användas för att ärva en mall samtidigt som du åsidosätter den. Kombinerat med ``{{ block.super }}`` kan detta vara ett kraftfullt sätt att göra små anpassningar. Se :ref:`extending_an_overridden_template` i *Overriding templates* How-to för ett fullständigt exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1459858cb6be7c0b4f31365bb99c3cc5",
+    "source": {
+      "other": "Finally, note that you can't define multiple :ttag:`block` tags with the same name in the same template. This limitation exists because a block tag works in \"both\" directions. That is, a block tag doesn't just provide a hole to fill -- it also defines the content that fills the hole in the *parent*. If there were two similarly-named :ttag:`block` tags in a template, that template's parent wouldn't know which one of the blocks' content to use."
+    },
+    "target": {
+      "other": "Du kan inte heller definiera flera :ttag:`block`-taggar med samma namn i samma mall. En blocktagg anger både var innehåll kan infogas och vilket innehåll som fyller motsvarande block i den överordnade mallen. Om två taggar hade samma namn skulle den överordnade mallen inte veta vilket innehåll den skulle använda."
+    },
+    "previous_target": {
+      "other": "Slutligen bör du notera att du inte kan definiera flera :ttag:`block`-taggar med samma namn i samma mall. Denna begränsning finns eftersom en block-tagg fungerar i \"båda\" riktningarna. Det vill säga, en block-tagg ger inte bara ett hål att fylla - den definierar också det innehåll som fyller hålet i *föräldern*. Om det fanns två :ttag:`block`-taggar med liknande namn i en mall, skulle mallens förälder inte veta vilket av blockens innehåll som skulle användas."
+    },
+    "readback_verified": true
   }
 ]
