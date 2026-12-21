@@ -1,0 +1,40 @@
+Offentliga sidor och registrering
+Galette kan visa några sidor för personer som inte är inloggade eller för alla medlemmar: en medlemslista, ett galleri med deras bilder, en lista över personalen och föreningens offentliga dokument. Nya personer kan också få fylla i ett registreringsformulär själva.
+Allt detta är valfritt och ställs in under **Konfiguration**, sedan **Inställningar**.
+Offentliga sidor
+De offentliga sidorna listas i menyn **Offentliga sidor**, eller högst upp på inloggningssidan för besökare.
+Offentlig medlemslista
+**Medlemmar** och **Galleri**: föreningens medlemmar som lista eller med bilder,
+**Personal** och **Personalens galleri**: endast styrelsemedlemmarna,
+**Kartor**: var medlemmarna bor när :ref:`kartor <maps>` är aktiverade,
+**Dokument**: de :ref:`dokument <documents>` som föreningen valt att dela.
+Offentligt medlemsgalleri
+Vilka visas?
+En medlem visas bara i de offentliga medlemslistorna när **alla** följande villkor är uppfyllda:
+personen har markerat **Synlig på offentliga sidor:** på sitt medlemskort,
+kontot är aktivt,
+medlemskapet är giltigt eller personen är avgiftsbefriad.
+Personallistorna visar de medlemmar vars status gör dem till :ref:`personal <man_generalites>`, om de också har godkänt att visas. Inställningen **Inkludera gruppansvariga i personalen?** lägger till de gruppansvariga.
+Bara vissa uppgifter visas: namn, smeknamn, bild och texten i fältet **Övrig information** på medlemskortet.
+Vem kan se dem?
+På fliken **Parametrar** i inställningarna:
+**Offentliga sidor aktiverade?** slår på eller av alla offentliga sidor,
+varje sida har sedan sin egen synlighet:
+**Alla**, även besökare som inte är inloggade,
+**Medlemmar med giltigt medlemskap**,
+**Endast administratörer och personal**,
+**Dold**,
+**Ärv**: sidan följer synligheten **Standard**.
+Synligheten **Standard** gäller också för offentliga sidor som läggs till av :doc:`insticksmoduler </plugins/index>`.
+Om medlemslistan visas för **Alla** publiceras namnen på internet. Se till att medlemmarna samtycker och att det följer de regler om personuppgifter som gäller för föreningen.
+Självregistrering
+När **Självregistrering aktiverad?** är markerat på fliken **Parametrar** i inställningarna visas knappen **Registrera** på inloggningssidan och de offentliga sidorna. Vem som helst kan då fylla i ett formulär för att bli medlem.
+Registreringsformulär
+Formuläret frågar efter samma uppgifter som medlemsformuläret samt användarnamn och lösenord. En liten fråga med ett tal som svar, en *captcha*, måste besvaras för att hindra robotar från att registrera sig.
+När formuläret har skickats:
+får den nya medlemmen ett e-postmeddelande med inloggningsuppgifter, om e-postutskick har konfigurerats,
+underrättas administratörerna via e-post om **Skicka e-post till administratörer?** är markerat på fliken **E-post** i inställningarna,
+får den nya medlemmen den **Standardstatus för medlemskap** som anges i inställningarna och ännu inget bidrag. Personalen måste kontrollera ansökan och registrera medlemsavgiften.
+Meddelandena som skickas kan ändras via **Konfiguration**, sedan **E-postinnehåll**. Se :ref:`e-postinnehåll <emails_contents>`.
+För att begränsa missbruk kan samma adress bara skicka några registreringar i följd, som standard 5 per timme. Gränserna kan ändras i :ref:`avancerad konfiguration <advanced_config>`.
+I medlemslistan länkar namnet också till medlemmens webbplats om en sådan angetts, och personalen visas med sin status. Inloggade användare ser även medlemmarnas e-postadresser.

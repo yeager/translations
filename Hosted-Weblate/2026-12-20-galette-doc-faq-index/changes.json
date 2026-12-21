@@ -1,0 +1,964 @@
+[
+  {
+    "id": 229854786,
+    "context": "229854786",
+    "source": [
+      "Frequently Asked Question (FAQ)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vanliga frågor (FAQ)"
+    ]
+  },
+  {
+    "id": 229854788,
+    "context": "229854788",
+    "source": [
+      "What if Galette does not work?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vad gör jag om Galette inte fungerar?"
+    ]
+  },
+  {
+    "id": 229854790,
+    "context": "229854790",
+    "source": [
+      "Sometimes, after an update, a change on hosting, or a simple bug - even minor ones - may cause a fail in Galette. You may observe:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland kan en uppdatering, en ändring hos webbhotellet eller ett enkelt fel, även ett litet, få Galette att sluta fungera. Du kan till exempel se"
+    ]
+  },
+  {
+    "id": 229854792,
+    "context": "229854792",
+    "source": [
+      "an error message is displayed,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "ett felmeddelande,"
+    ]
+  },
+  {
+    "id": 229854794,
+    "context": "229854794",
+    "source": [
+      "a blank page,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "en tom sida,"
+    ]
+  },
+  {
+    "id": 229854798,
+    "context": "229854798",
+    "source": [
+      "In all cases, you **must check the logs**. Most of errors are stored in those files, it is a very good start point to understand the problem and potentially solve it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I alla dessa fall **måste du kontrollera loggarna**. De flesta fel registreras där. Det är en bra utgångspunkt för att förstå problemet och kanske lösa det."
+    ]
+  },
+  {
+    "id": 229854802,
+    "context": "229854802",
+    "source": [
+      ":ref:`Enabling development mode <galettemodes>` will give you more information, and deactivate cache, that may help resolving your issue."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      ":ref:`Aktivera utvecklingsläget <galettemodes>` för att få mer information och stänga av cachelagringen, vilket kan hjälpa dig att lösa problemet."
+    ]
+  },
+  {
+    "id": 229854804,
+    "context": "229854804",
+    "source": [
+      "My two-factor authentication codes are refused"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Mina tvåfaktorskoder avvisas"
+    ]
+  },
+  {
+    "id": 229854807,
+    "context": "229854807",
+    "source": [
+      "**Check the clocks first.** Codes are computed from the current time, and nothing else. If the clock of your server or the clock of your device is off by more than about a minute, every code is refused, and everything else looks perfectly normal. This is, by a wide margin, the first thing to look at."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Kontrollera klockorna först.** Koderna beräknas enbart utifrån aktuell tid. Om serverns eller enhetens klocka avviker med mer än ungefär en minut avvisas alla koder, medan allt annat ser helt normalt ut. Det här är överlägset det första du bör kontrollera."
+    ]
+  },
+  {
+    "id": 229854809,
+    "context": "229854809",
+    "source": [
+      "Galette accepts the code of the current thirty seconds period and of the one just before and just after, which leaves a bit less than a minute and a half of tolerance. Beyond that, set both clocks right -- on the server, by enabling NTP; on a phone, by turning automatic date and time on -- and try again. Most authenticator applications also offer to correct their own clock for you."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette godtar koden för den aktuella trettio sekunder långa perioden och för perioden precis före och efter, vilket ger en tolerans på knappt en och en halv minut. Om avvikelsen är större ställer du först båda klockorna rätt. Aktivera NTP på servern och automatiskt datum och tid på telefonen. Försök sedan igen. De flesta autentiseringsappar kan också korrigera sin egen klocka."
+    ]
+  },
+  {
+    "id": 229854947,
+    "context": "229854947",
+    "source": [
+      "Two other cases look like a refusal but are not one:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Två andra fall ser ut som avvisningar men är något annat:"
+    ]
+  },
+  {
+    "id": 229854952,
+    "context": "229854952",
+    "source": [
+      "**the same code twice**: a code is accepted once only, so submitting the code you just used to enrol, or reloading the page after a successful login, is refused. Wait for the next one -- it comes at most thirty seconds later."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**samma kod två gånger**: en kod godtas bara en gång. Om du anger koden du nyss använde vid registreringen eller laddar om sidan efter en lyckad inloggning avvisas den. Vänta på nästa kod, som kommer inom högst trettio sekunder."
+    ]
+  },
+  {
+    "id": 229854957,
+    "context": "229854957",
+    "source": [
+      "**too many attempts**: after a series of wrong codes, Galette stops answering for a while. Wait it out rather than trying harder."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**för många försök**: efter en serie felaktiga koder slutar Galette att svara en stund. Vänta i stället för att försöka gång på gång."
+    ]
+  },
+  {
+    "id": 229854963,
+    "context": "229854963",
+    "source": [
+      "The server clock went backwards"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Serverklockan har gått bakåt"
+    ]
+  },
+  {
+    "id": 229854968,
+    "context": "229854968",
+    "source": [
+      "Galette remembers the last period it accepted a code for, so that a code cannot be used twice. If the clock of the **server** moves backwards -- a virtual machine restored from a snapshot, a large NTP correction, a host without NTP at all -- every code then falls in a period that has already been used, and is refused as such until the clock catches up with what was recorded."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette minns den senaste period för vilken en kod godtogs så att en kod inte kan användas två gånger. Om **serverns** klocka går bakåt, exempelvis när en virtuell maskin återställs från en ögonblicksbild, efter en stor NTP-korrigering eller på en värd helt utan NTP, hamnar varje kod i en period som redan använts. Den avvisas tills klockan hunnit ikapp den registrerade tiden."
+    ]
+  },
+  {
+    "id": 229854973,
+    "context": "229854973",
+    "source": [
+      "Set the server clock right first. Then, for the account concerned, from the machine hosting Galette (:ref:`see the command line <cli_twofactor_reset>`):"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ställ först serverklockan rätt. Kör sedan följande för det berörda kontot från datorn som är värd för Galette (:ref:`se kommandoraden <cli_twofactor_reset>`):"
+    ]
+  },
+  {
+    "id": 229854979,
+    "context": "229854979",
+    "source": [
+      "and, for the super administrator:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "och för superadministratören:"
+    ]
+  },
+  {
+    "id": 229854985,
+    "context": "229854985",
+    "source": [
+      "Without access to the command line, the same can be done in database:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Utan åtkomst till kommandoraden kan du göra samma sak i databasen:"
+    ]
+  },
+  {
+    "id": 229854990,
+    "context": "229854990",
+    "source": [
+      "I lost the device computing my codes"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Jag har förlorat enheten som beräknar mina koder"
+    ]
+  },
+  {
+    "id": 229854994,
+    "context": "229854994",
+    "source": [
+      "Use one of the ten recovery codes you were given when you enabled it: the field that asks for a code takes them too. Each one works once. Once logged in, disable the second factor and enable it again on your new device -- and keep the new recovery codes."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Använd en av de tio återställningskoder du fick när du aktiverade funktionen. Fältet där du anger en kod godtar även dem. Varje kod fungerar en gång. När du har loggat in inaktiverar du den andra faktorn och aktiverar den igen på din nya enhet. Spara de nya återställningskoderna."
+    ]
+  },
+  {
+    "id": 229854999,
+    "context": "229854999",
+    "source": [
+      "If you have no recovery code left either, ask an administrator or a staff member of your association to :ref:`reset your second factor <member_2fa_reset>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du inte heller har några återställningskoder kvar kan du be en administratör eller någon i föreningens personal att :ref:`återställa din andra faktor <member_2fa_reset>`."
+    ]
+  },
+  {
+    "id": 229855003,
+    "context": "229855003",
+    "source": [
+      "The super administrator cannot log in anymore"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Superadministratören kan inte längre logga in"
+    ]
+  },
+  {
+    "id": 229855008,
+    "context": "229855008",
+    "source": [
+      "That account is not a member, so nobody can reset it from the interface, and it has no recovery codes. Clear its second factor from the machine hosting Galette:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kontot är inget medlemskonto, så ingen kan återställa det i gränssnittet och det har inga återställningskoder. Rensa dess andra faktor från datorn som är värd för Galette:"
+    ]
+  },
+  {
+    "id": 229855014,
+    "context": "229855014",
+    "source": [
+      "Its second factor lives in the preferences, so without access to the command line, it can be cleared in database:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Dess andra faktor finns i inställningarna. Utan åtkomst till kommandoraden kan den därför rensas i databasen:"
+    ]
+  },
+  {
+    "id": 229855019,
+    "context": "229855019",
+    "source": [
+      "Replace ``galette_`` with your own table prefix if you changed it (the ``PREFIX_DB`` setting of your configuration file). The next login asks for the password alone."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ersätt ``galette_`` med ditt eget tabellprefix om du har ändrat det (inställningen ``PREFIX_DB`` i konfigurationsfilen). Vid nästa inloggning efterfrågas bara lösenordet."
+    ]
+  },
+  {
+    "id": 229855040,
+    "context": "229855040",
+    "source": [
+      "Keep an access to the server hosting Galette -- its command line, or its database -- at hand before you enable a second factor on the super administrator account. It is the only way back in for it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Se till att ha åtkomst till datorn som är värd för Galette, via kommandoraden eller databasen, innan du aktiverar en andra faktor för superadministratörskontot. Det är det enda sättet att få åtkomst igen till det kontot."
+    ]
+  },
+  {
+    "id": 229855045,
+    "context": "229855045",
+    "source": [
+      "How to report a bug or ask for a feature?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur rapporterar jag ett fel eller önskar en funktion?"
+    ]
+  },
+  {
+    "id": 229855064,
+    "context": "229855064",
+    "source": [
+      "Report a bug"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Rapportera ett fel"
+    ]
+  },
+  {
+    "id": 229855067,
+    "context": "229855067",
+    "source": [
+      "Please, do not forget to:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kom ihåg att"
+    ]
+  },
+  {
+    "id": 229855070,
+    "context": "229855070",
+    "source": [
+      "tell us the Galette version you are using,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "ange vilken version av Galette du använder,"
+    ]
+  },
+  {
+    "id": 229855072,
+    "context": "229855072",
+    "source": [
+      "be clear and concise,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "vara tydlig och kortfattad,"
+    ]
+  },
+  {
+    "id": 229855074,
+    "context": "229855074",
+    "source": [
+      "to provide all required information in order to reproduce the issue"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "lämna alla uppgifter som behövs för att återskapa problemet,"
+    ]
+  },
+  {
+    "id": 229855077,
+    "context": "229855077",
+    "source": [
+      "to provide related logs entries."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "bifoga relevanta loggposter."
+    ]
+  },
+  {
+    "id": 229855079,
+    "context": "229855079",
+    "source": [
+      "Request For Enhancement"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Funktionsönskemål"
+    ]
+  },
+  {
+    "id": 229855085,
+    "context": "229855085",
+    "source": [
+      "How to search in lists archives?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur söker jag i listarkiven?"
+    ]
+  },
+  {
+    "id": 229855094,
+    "context": "229855094",
+    "source": [
+      "How to use same email address for several members?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur använder jag samma e-postadress för flera medlemmar?"
+    ]
+  },
+  {
+    "id": 229855096,
+    "context": "229855096",
+    "source": [
+      "This is a very frequent question; many would love to do that..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är en mycket vanlig fråga. Många skulle vilja göra det ..."
+    ]
+  },
+  {
+    "id": 229855099,
+    "context": "229855099",
+    "source": [
+      "**This is not possible.**"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Det är inte möjligt.**"
+    ]
+  },
+  {
+    "id": 229855101,
+    "context": "229855101",
+    "source": [
+      "Indeed, mail addresses must be unique in the database. It is a choice for the project on which several features are built:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "E-postadresser måste vara unika i databasen. Det är ett val i projektet som flera funktioner bygger på:"
+    ]
+  },
+  {
+    "id": 229855103,
+    "context": "229855103",
+    "source": [
+      "lost password,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "glömt lösenord,"
+    ]
+  },
+  {
+    "id": 229855105,
+    "context": "229855105",
+    "source": [
+      "login (since Galette 0.9)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "inloggning (sedan Galette 0.9)."
+    ]
+  },
+  {
+    "id": 229855108,
+    "context": "229855108",
+    "source": [
+      "Making them non unique is not a solution we want to rely on. This would be complicated, and should be source of many bugs."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Att tillåta dubbletter är ingen lösning vi vill förlita oss på. Det skulle bli komplicerat och kunna orsaka många fel."
+    ]
+  },
+  {
+    "id": 229855110,
+    "context": "229855110",
+    "source": [
+      "However, it is possible in Galette to :ref:`link several members <linkmembers>`. That way, some information such as email and postal addresses will be retrieved from the parent member if missing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Däremot går det att :ref:`länka flera medlemmar <linkmembers>` i Galette. Då hämtas vissa uppgifter, som e-postadress och postadress, från den överordnade medlemmen om de saknas."
+    ]
+  },
+  {
+    "id": 229855112,
+    "context": "229855112",
+    "source": [
+      "This allows finally to use a unique email address for several members in database; but they are not duplicates in database."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På så sätt kan flera medlemmar använda en enda e-postadress utan att adressen finns lagrad flera gånger i databasen."
+    ]
+  },
+  {
+    "id": 229855115,
+    "context": "229855115",
+    "source": [
+      "I forgot my password, what now?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Jag har glömt lösenordet, vad gör jag nu?"
+    ]
+  },
+  {
+    "id": 229855117,
+    "context": "229855117",
+    "source": [
+      "On the login page, click on **Lost your password?**, type your username or your email address, and follow the link of the email you receive. The link works once, and for 24 hours. See :ref:`forgotten or new password <my_account_password>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Klicka på **Glömt lösenordet?** på inloggningssidan, ange ditt användarnamn eller din e-postadress och följ länken i meddelandet du får. Länken fungerar en gång och i 24 timmar. Se :ref:`glömt eller nytt lösenord <my_account_password>`."
+    ]
+  },
+  {
+    "id": 229855119,
+    "context": "229855119",
+    "source": [
+      "No email? Check your spam folder. If your member card has no email address, ask a staff member of your association to fix it, or to change your password for you."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Inget meddelande? Kontrollera skräppostmappen. Om ditt medlemskort saknar e-postadress kan du be någon i föreningens personal att rätta den eller ändra ditt lösenord åt dig."
+    ]
+  },
+  {
+    "id": 229855122,
+    "context": "229855122",
+    "source": [
+      "The **super administrator** is not a member and cannot use this form. Its password can be changed :ref:`from the command line <cli_superadmin_password>`, by the person who manages the server."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Superadministratören** är ingen medlem och kan inte använda formuläret. Lösenordet kan ändras :ref:`från kommandoraden <cli_superadmin_password>` av den som hanterar servern."
+    ]
+  },
+  {
+    "id": 229855124,
+    "context": "229855124",
+    "source": [
+      "A member cannot log in anymore"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En medlem kan inte längre logga in"
+    ]
+  },
+  {
+    "id": 229855126,
+    "context": "229855126",
+    "source": [
+      "Check, in this order:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kontrollera följande i denna ordning:"
+    ]
+  },
+  {
+    "id": 229855128,
+    "context": "229855128",
+    "source": [
+      "**Is the account active?** An inactive account cannot log in. Open the member card, and check the **Account** field in the **Galette-related data** part."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Är kontot aktivt?** Ett inaktivt konto kan inte logga in. Öppna medlemskortet och kontrollera fältet **Konto** i avsnittet **Galette-relaterade uppgifter**."
+    ]
+  },
+  {
+    "id": 229855133,
+    "context": "229855133",
+    "source": [
+      "**Is the password right?** If in doubt, the member can ask for a new one with **Lost your password?** on the login page."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Är lösenordet rätt?** Vid tvivel kan medlemmen begära ett nytt via **Glömt lösenordet?** på inloggningssidan."
+    ]
+  },
+  {
+    "id": 229855135,
+    "context": "229855135",
+    "source": [
+      "**Does the member use two-factor authentication?** See :ref:`my two-factor authentication codes are refused <faq_2fa>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Använder medlemmen tvåfaktorsautentisering?** Se :ref:`mina tvåfaktorskoder avvisas <faq_2fa>`."
+    ]
+  },
+  {
+    "id": 229855137,
+    "context": "229855137",
+    "source": [
+      "Emails sent by Galette never arrive"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "E-post från Galette kommer aldrig fram"
+    ]
+  },
+  {
+    "id": 229855140,
+    "context": "229855140",
+    "source": [
+      "Go to **Configuration**, then **Settings**, **E-Mail** tab:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Gå till **Konfiguration**, sedan **Inställningar**, fliken **E-post**:"
+    ]
+  },
+  {
+    "id": 229855142,
+    "context": "229855142",
+    "source": [
+      "check that an **Emailing method** is selected, and that the **Sender Email** is an address of your association,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "kontrollera att en **Metod för e-postutskick** har valts och att **Avsändarens e-postadress** är en av föreningens adresser,"
+    ]
+  },
+  {
+    "id": 229855144,
+    "context": "229855144",
+    "source": [
+      "click on **Test connection**, then on **Send a test email**, to your own address; see :ref:`testing the settings <mail_tests>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "klicka på **Testa anslutning** och sedan på **Skicka ett testmeddelande** till din egen adress, se :ref:`testa inställningarna <mail_tests>`."
+    ]
+  },
+  {
+    "id": 229855146,
+    "context": "229855146",
+    "source": [
+      "If the test email does not arrive either, check your spam folder, then ask your web host or your mail provider which settings to use: many of them require sending through their SMTP server, with a username and a password."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om inte heller testmeddelandet kommer fram kontrollerar du skräpposten och frågar sedan webbhotellet eller e-postleverantören vilka inställningar som ska användas. Många kräver att du skickar via deras SMTP-server med användarnamn och lösenord."
+    ]
+  },
+  {
+    "id": 229855149,
+    "context": "229855149",
+    "source": [
+      "If the test email arrives but mailings do not, your mail provider may limit how many messages you can send per hour or per day; see :ref:`sending limits <mail_throttling>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om testmeddelandet kommer fram men inte utskicken kan e-postleverantören begränsa antalet meddelanden per timme eller dag. Se :ref:`sändningsgränser <mail_throttling>`."
+    ]
+  },
+  {
+    "id": 229855151,
+    "context": "229855151",
+    "source": [
+      "How do I renew a membership?"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hur förnyar jag ett medlemskap?"
+    ]
+  },
+  {
+    "id": 229855153,
+    "context": "229855153",
+    "source": [
+      "Simply record the new membership fee: go to **Contributions**, then **Add a membership fee**, select the member, the contribution type and the amount. Galette calculates the new end of membership on its own, from the end of the previous one; no day is lost if the member renews early. See :ref:`management rules <man_generalites>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Registrera bara den nya medlemsavgiften. Gå till **Bidrag**, sedan **Lägg till en medlemsavgift** och välj medlem, bidragstyp och belopp. Galette beräknar automatiskt det nya slutdatumet från det föregående medlemskapets slut. Inga dagar går förlorade om medlemmen förnyar i förväg. Se :ref:`hanteringsregler <man_generalites>`."
+    ]
+  },
+  {
+    "id": 229855155,
+    "context": "229855155",
+    "source": [
+      "To remind late members to renew, see :ref:`reminders <reminders>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att påminna medlemmar med utgånget medlemskap om att förnya det, se :ref:`påminnelser <reminders>`."
+    ]
+  },
+  {
+    "id": 231939828,
+    "context": "231939828",
+    "source": [
+      "When the server clock is wrong for everybody and cannot be set right at once, members can still log in with their recovery codes; the second factor can also be :ref:`suspended for the whole instance <cli_twofactor_suspend>` meanwhile."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När serverklockan är fel för alla och inte kan ställas rätt genast kan medlemmarna fortfarande logga in med sina återställningskoder. Under tiden kan den andra faktorn också :ref:`stängas av tillfälligt för hela instansen <cli_twofactor_suspend>`."
+    ]
+  },
+  {
+    "id": 231939829,
+    "context": "231939829",
+    "source": [
+      "To stop asking for codes on the whole instance -- the way out when something goes wrong for everybody at once -- :ref:`suspend the second factor <cli_twofactor_suspend>`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att sluta fråga efter koder för hela instansen, när något går fel för alla samtidigt, :ref:`stäng av den andra faktorn tillfälligt <cli_twofactor_suspend>`:"
+    ]
+  },
+  {
+    "id": 231939830,
+    "context": "231939830",
+    "source": [
+      "or, in database, for 24 hours (the first line for MariaDB and MySQL, the second for PostgreSQL):"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "eller i databasen, i 24 timmar (första raden för MariaDB och MySQL, andra för PostgreSQL):"
+    ]
+  },
+  {
+    "id": 231939831,
+    "context": "231939831",
+    "source": [
+      "Members who had enabled one keep it; they are simply no longer asked for a code until the suspension ends."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Medlemmar som hade aktiverat den behåller den. Koder efterfrågas bara inte förrän avstängningen upphör."
+    ]
+  },
+  {
+    "id": 233855914,
+    "context": "233855914",
+    "source": [
+      "Galette logs are stored in the ``galette/data/logs`` directory per default."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som standard lagras Galettes loggar i katalogen ``galette/data/logs``."
+    ]
+  },
+  {
+    "id": 233855915,
+    "context": "233855915",
+    "source": [
+      "Bugs are reported in the `Galette issues on GitHub <https://github.com/galette/galette/issues/new/choose>`_, ideas and feature requests on `ideas.galette.eu <https://ideas.galette.eu>`_. The `bug or idea page <https://galette.eu/site/feedback/>`_ of the website explains both, step by step."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Fel rapporteras i `Galettes ärenden på GitHub <https://github.com/galette/galette/issues/new/choose>`_, idéer och funktionsönskemål på `ideas.galette.eu <https://ideas.galette.eu>`_. På webbplatsen beskriver sidan `Fel eller idé <https://galette.eu/site/feedback/>`_ båda förfarandena steg för steg."
+    ]
+  },
+  {
+    "id": 233855916,
+    "context": "233855916",
+    "source": [
+      "If you have doubts, feel free to ask your questions in the `Q&A discussions <https://github.com/orgs/galette/discussions/categories/q-a>`_ ;)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du är osäker är du välkommen att ställa frågor i `fråge- och svarsforumet <https://github.com/orgs/galette/discussions/categories/q-a>`_ ;)"
+    ]
+  },
+  {
+    "id": 233855917,
+    "context": "233855917",
+    "source": [
+      "Describe the need of your association rather than a solution: developers may not guess what you have in mind. Other users can vote for your idea; the most wanted ones catch developers attention."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Beskriv föreningens behov hellre än en lösning. Utvecklarna kan inte gissa vad du tänker dig. Andra användare kan rösta på din idé och de mest efterfrågade idéerna fångar utvecklarnas uppmärksamhet."
+    ]
+  },
+  {
+    "id": 233855918,
+    "context": "233855918",
+    "source": [
+      "Mailing lists have been a communication channel for Galette since its beginnings. Questions are now mostly asked in the `Q&A discussions <https://github.com/orgs/galette/discussions/categories/q-a>`_, which can be searched as well."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "E-postlistor har varit en kommunikationskanal för Galette sedan starten. Numera ställs frågor oftast i `fråge- och svarsforumet <https://github.com/orgs/galette/discussions/categories/q-a>`_, där det också går att söka."
+    ]
+  },
+  {
+    "id": 233855919,
+    "context": "233855919",
+    "source": [
+      "See `contact page <https://galette.eu/site/contact/#mailing-lists>`_ for more information."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Se `kontaktsidan <https://galette.eu/site/contact/#mailing-lists>`_ för mer information."
+    ]
+  },
+  {
+    "id": 233855920,
+    "context": "233855920",
+    "source": [
+      "Since March 2024, lists are archived online: `galette-users <https://lists.mailman3.com/hyperkitty/list/galette-users@mailman3.com/>`_ and `galette-devel <https://lists.mailman3.com/hyperkitty/list/galette-devel@mailman3.com/>`_. Older discussions can be searched on `The Mail Archive <https://www.mail-archive.com/search?l=all&q=galette&a=1>`_."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sedan mars 2024 arkiveras listorna på nätet. Se `galette-users <https://lists.mailman3.com/hyperkitty/list/galette-users@mailman3.com/>`_ och `galette-devel <https://lists.mailman3.com/hyperkitty/list/galette-devel@mailman3.com/>`_. Äldre diskussioner kan sökas på `The Mail Archive <https://www.mail-archive.com/search?l=all&q=galette&a=1>`_."
+    ]
+  },
+  {
+    "id": 233855921,
+    "context": "233855921",
+    "source": [
+      "**Has the member been blocked after too many failures?** After several wrong passwords in a row, Galette refuses further attempts for a while (15 minutes by default), even with the right password. Go to **Management**, then **Authentication attempts**: the account is listed there if it is blocked, and **Lift** unblocks it at once. See :ref:`authentication attempts <auth_attempts>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Har medlemmen spärrats efter för många misslyckade försök?** Efter flera felaktiga lösenord i följd avvisar Galette nya försök en stund, som standard 15 minuter, även med rätt lösenord. Gå till **Hantering**, sedan **Inloggningsförsök**. Kontot listas där om det är spärrat och **Häv** låser upp det direkt. Se :ref:`inloggningsförsök <auth_attempts>`."
+    ]
+  }
+]

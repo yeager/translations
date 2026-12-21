@@ -806,3 +806,7 @@ Ytterligare verifierade dokumentationsavsnitt omfattar installation, sökning, k
 ## galette
 
 RST-länkarnas avslut korrigerade i installationsuppdatering och kommandorad. 25 rättade strängar verifierade på servern. Dokumentationsarbete återstår.
+
+## galette
+
+Ytterligare verifierade avsnitt: vanliga frågor, grupper, referenslistor, utskrifter, offentliga sidor, installationsmetoder och komma igång. RST-referenser kontrollerade. Återstående komponenter pågår.

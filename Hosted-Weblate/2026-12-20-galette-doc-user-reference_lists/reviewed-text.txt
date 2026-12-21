@@ -1,0 +1,37 @@
+Referenslistor
+Flera listor används i hela Galette, till exempel för medlemsstatus, bidragstyper, betalningstyper och tilltalstitlar. Galette har färdiga värden som du kan anpassa till föreningen via menyn **Konfiguration**.
+Alla dessa listor fungerar på samma sätt:
+den sista raden i listan eller knappen **Lägg till** lägger till en ny post,
+redigeringsikonen i kolumnen **Åtgärder** ändrar en post,
+för statusar, bidragstyper och betalningstyper öppnar översättningsikonen **Översätt etiketter**, så att du kan ge posten ett namn på varje språk som medlemmarna använder,
+borttagningsikonen tar bort en post. En post som fortfarande används, till exempel en status som vissa medlemmar har, kan inte tas bort.
+Medlemsstatusar
+**Konfiguration**, sedan **Medlemsstatusar**.
+Statusen anger en medlems roll i föreningen, till exempel ordförande, kassör, aktiv medlem eller stödmedlem. Varje medlem har en status.
+Varje status har ett **namn** och en **prioritet**. Prioriteten bestämmer ordningen i listorna och vilka som räknas till personalen:
+Statusen **Icke-medlem** ges till nya medlemmar om ingen annan **Standardstatus för medlemskap** anges i :ref:`inställningarna <man_preferences>`. Den kan inte tas bort.
+Bidragstyper
+**Konfiguration**, sedan **Bidragstyper**.
+Bidragstyper beskriver vad medlemmarna betalar, till exempel årsavgift, reducerad avgift eller donation.
+Varje typ har:
+ett **namn**,
+en **beskrivning** som exempelvis förklarar vem typen är avsedd för,
+ett **belopp** som föreslås när ett bidrag av typen läggs till och som kan ändras. Lämna det tomt om beloppet varierar,
+Redigera en bidragstyp
+Se :doc:`hantera bidrag <contributions>` för att registrera bidrag.
+Betalningstyper
+**Konfiguration**, sedan **Betalningstyper**.
+Betalningstyper är de sätt medlemmarna betalar på, till exempel kontant, med check, kreditkort eller överföring.
+Du kan lägga till egna, till exempel lokal valuta eller presentkort. Betalningstyperna som följer med Galette kan byta namn eller översättas men inte tas bort. Vissa används av Galette självt, som **Betalningsplan** för :ref:`planerade betalningar <scheduled_payments>`, eller av insticksmoduler.
+Tilltalstitlar
+**Konfiguration**, sedan **Tilltalstitlar**.
+Titlar visas före medlemmarnas namn, till exempel Mr. och Mrs.
+Varje titel har en **kortform** (*Mr.*), som visas före medlemmarnas namn, och en valfri **långform** (*Mister*). **Mr.** och **Mrs.** kan inte tas bort.
+Medlemmar med en statusprioritet under 30 är **personal**. De får rollen **Personal**, som som standard låter dem hantera medlemmar, bidrag och utskick. Bland standardstatusarna gäller detta ordföranden, vice ordföranden, kassören och sekreteraren.
+Se :ref:`roller <roles>` för vad personalen får göra.
+en **kategori**: **Medlemsavgift** eller **Donation**, som väljs först,
+en **förlängning av medlemskapet**, endast för medlemsavgifter: hur ett bidrag av typen förlänger medlemmens medlemskap.
+En bidragstyp är en medlemsavgift eller en donation. Donationer förlänger aldrig medlemskapet, så alternativet **Nej** för förlängning finns inte längre.
+Alternativen för **Förlängning av medlemskapet** beror på :ref:`inställningarna <man_preferences>`:
+när **Standardförlängning av medlemskap** anges förlänger **Enligt inställningarna** medlemskapet med den tid som visas inom parentes, exempelvis 12 månader. Ett antal månader från 1 till 11 förlänger det i stället med den tiden. Använd det för månads- eller kvartalsmedlemskap,
+när **Medlemskapets början** anges börjar alla medlemskap samma dag på året. Det enda alternativet är **Till medlemsperiodens slut**, med periodens slut inom parentes.
