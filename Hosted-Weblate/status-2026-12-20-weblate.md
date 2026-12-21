@@ -510,3 +510,7 @@ En svensk Android-metadatapost verifierad på Weblate. L10n-lint, svlang, TBX oc
 ## outertune
 
 258 svenska strängar inklusive pluraler verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Senaste GitHub-release v0.10.1 (2025-12-19).
+
+## kinovea
+
+6 svenska strängar i filebrowser och camera verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Screenmanager återstår.
