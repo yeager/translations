@@ -842,3 +842,7 @@ Kimais 18 komponenter kontrollerade. Åtta komponenter uppdaterade och verifiera
 ## wafer
 
 Wafer 0.17.0, utgiven 10 augusti 2026. Huvudkomponentens 337 strängar översatta och verifierade via API. Lint, stavning och TBX kontrollerade.
+
+## wallabag
+
+Wallabag: webbkomponenter, Wallabagger och ordlista granskade lokalt och verifierade via API. Android-komponenten undantagen enligt önskemål. l10n-lint, hunspell-sv, svlang och TBX körda.
