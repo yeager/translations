@@ -734,3 +734,7 @@ App: 281 ändringar verifierade, 100 %. Lint, stavning och TBX kontrollerade. St
 ## osm-apps-catalog
 
 230 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Interpolation och markup bevarade.
+
+## discord-tickets
+
+189 granskade förslag verifierade i röstningsflödet. Direktändring nekades (403). Lint, stavning och TBX kontrollerade. Senaste release v4.0.52 (2026-10-04). Engelskspråkig fil saknar separat språkvariant; källsträngarna hämtades via API.
