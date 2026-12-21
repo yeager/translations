@@ -1014,3 +1014,7 @@ Sonic Pi: 769 strängar verifierade på servern. Fortsatt granskning av handledn
 ## sonic-pi
 
 Sonic Pi: 801 strängar verifierade på servern. Fortsatt granskning av handledningen återstår.
+
+## sonic-pi
+
+Sonic Pi: 833 strängar verifierade på servern. Fortsatt granskning av handledningen återstår.

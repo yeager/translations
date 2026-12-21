@@ -10411,5 +10411,421 @@
     "new": [
       "10.1 Set och Get"
     ]
+  },
+  {
+    "id": 7055149,
+    "context": "7055149",
+    "source": [
+      "Set and Get"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sätta och hämta"
+    ]
+  },
+  {
+    "id": 7055150,
+    "context": "7055150",
+    "source": [
+      "Sonic Pi has a global memory store called Time State. The two main things you do with it are to `set` information and `get` information. Let's dive deeper..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sonic Pi har ett globalt minne som kallas Time State. De två viktigaste sakerna du gör med det är att `set` lagra information och `get` hämta information. Vi går djupare …"
+    ]
+  },
+  {
+    "id": 7055151,
+    "context": "7055151",
+    "source": [
+      "Set"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sätta värden"
+    ]
+  },
+  {
+    "id": 7055152,
+    "context": "7055152",
+    "source": [
+      "To store information into the Time State we need two things:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att lagra information i Time State behöver vi två saker"
+    ]
+  },
+  {
+    "id": 7055153,
+    "context": "7055153",
+    "source": [
+      "the information we want to store,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "informationen vi vill lagra,"
+    ]
+  },
+  {
+    "id": 7055154,
+    "context": "7055154",
+    "source": [
+      "a unique name (key) for the information."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "ett unikt namn (en nyckel) för informationen."
+    ]
+  },
+  {
+    "id": 7055155,
+    "context": "7055155",
+    "source": [
+      "For example, we might want to store the number `3000` with the key `:intensity`. This is possible using the `set` function:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kanske vill lagra talet `3000` med nyckeln `:intensity`. Det går med funktionen `set`:"
+    ]
+  },
+  {
+    "id": 7055156,
+    "context": "7055156",
+    "source": [
+      "set :intensity, 3000"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "set :intensity, 3000"
+    ]
+  },
+  {
+    "id": 7055157,
+    "context": "7055157",
+    "source": [
+      "We can use any name for our key. If information has already been stored with that key, our new `set` will override it:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi kan använda vilket namn som helst som nyckel. Om information redan finns lagrad med den nyckeln skriver vårt nya anrop till `set` över den:"
+    ]
+  },
+  {
+    "id": 7055158,
+    "context": "7055158",
+    "source": [
+      "set :intensity, 1000\nset :intensity, 3000"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "set :intensity, 1000\nset :intensity, 3000"
+    ]
+  },
+  {
+    "id": 7055159,
+    "context": "7055159",
+    "source": [
+      "In the above example, as we stored both numbers under the same key, the last call to `set` 'wins', so the number associated with `:intensity` will be `3000` as the first call to `set` is effectively overridden."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I exemplet lagrade vi båda talen under samma nyckel. Det sista anropet till `set` ”vinner”, så talet som hör till `:intensity` blir `3000` eftersom det första anropet till `set` i praktiken skrivs över."
+    ]
+  },
+  {
+    "id": 7055160,
+    "context": "7055160",
+    "source": [
+      "Get"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hämta värden"
+    ]
+  },
+  {
+    "id": 7055161,
+    "context": "7055161",
+    "source": [
+      "To fetch information from the Time State we just need the key we used to `set` it, which in our case is `:intensity`. We then just need to call `get[:intensity]` which we can see by printing out the result to the log:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att hämta information från Time State behöver vi bara nyckeln som vi använde för att `set` lagra den, i vårt fall `:intensity`. Sedan anropar vi bara `get[:intensity]`. Vi kan se resultatet genom att skriva det till loggen:"
+    ]
+  },
+  {
+    "id": 7055162,
+    "context": "7055162",
+    "source": [
+      "print get[:intensity] #=> prints 3000"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "print get[:intensity] #=> prints 3000"
+    ]
+  },
+  {
+    "id": 7055163,
+    "context": "7055163",
+    "source": [
+      "Notice that calls to `get` can return information that was `set` in a previous run. Once a piece of information has been `set` it is available until either the information is overridden (just like we clobbered the `:intensity` value of `1000` to `3000` above) or Sonic Pi is closed."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Observera att anrop till `get` kan returnera information som lagrades med `set` under en tidigare körning. När information väl har lagrats med `set` är den tillgänglig tills den skrivs över, precis som när vi ändrade värdet för `:intensity` från `1000` till `3000` ovan, eller tills Sonic Pi stängs."
+    ]
+  },
+  {
+    "id": 7055164,
+    "context": "7055164",
+    "source": [
+      "Multiple Threads"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Flera trådar"
+    ]
+  },
+  {
+    "id": 7055165,
+    "context": "7055165",
+    "source": [
+      "The main benefit of the Time State system is that it can be safely used across threads or live loops. For example, you could have one live loop setting information and another one getting it:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den stora fördelen med Time State är att det kan användas säkert mellan trådar och liveloopar. En liveloop kan till exempel lagra information medan en annan hämtar den:"
+    ]
+  },
+  {
+    "id": 7055166,
+    "context": "7055166",
+    "source": [
+      "live_loop :setter do\n  set :foo, rrand(70, 130)\n  sleep 1\nend\nlive_loop :getter do\n  puts get[:foo]\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :setter do\n  set :foo, rrand(70, 130)\n  sleep 1\nend\nlive_loop :getter do\n  puts get[:foo]\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7055167,
+    "context": "7055167",
+    "source": [
+      "The nice thing about using `get` and `set` across threads like this is that it will always produce the same result every time you hit run. Go on, try it. See if you get the following in your log:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det fina med att använda `get` och `set` mellan trådar så här är att resultatet alltid blir detsamma när du trycker på Kör. Prova själv och se om du får följande i loggen:"
+    ]
+  },
+  {
+    "id": 7055168,
+    "context": "7055168",
+    "source": [
+      "{run: 0, time: 0.0}\n └─ 125.72265625\n{run: 0, time: 0.5}\n └─ 125.72265625\n{run: 0, time: 1.0}\n └─ 76.26220703125\n{run: 0, time: 1.5}\n └─ 76.26220703125\n{run: 0, time: 2.0}\n └─ 114.93408203125\n{run: 0, time: 2.5}\n └─ 114.93408203125\n{run: 0, time: 3.0}\n └─ 75.6048583984375\n{run: 0, time: 3.5}\n └─ 75.6048583984375"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "{run: 0, time: 0.0}\n └─ 125.72265625\n{run: 0, time: 0.5}\n └─ 125.72265625\n{run: 0, time: 1.0}\n └─ 76.26220703125\n{run: 0, time: 1.5}\n └─ 76.26220703125\n{run: 0, time: 2.0}\n └─ 114.93408203125\n{run: 0, time: 2.5}\n └─ 114.93408203125\n{run: 0, time: 3.0}\n └─ 75.6048583984375\n{run: 0, time: 3.5}\n └─ 75.6048583984375"
+    ]
+  },
+  {
+    "id": 7055169,
+    "context": "7055169",
+    "source": [
+      "Try running it a few times - see, it's the same every time. This is what we call deterministic behaviour and it's really very important when we want to share our music as code and know that the person playing the code is hearing exactly what we wanted them to hear (just like playing an MP3 or internet stream sounds the same for all listeners)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Prova att köra det några gånger. Visst blir det likadant varje gång? Det kallas deterministiskt beteende och är mycket viktigt när vi vill dela vår musik som kod och veta att den som kör koden hör precis det vi avsåg. Det är som när en MP3-fil eller en internetström låter likadant för alla lyssnare."
+    ]
+  },
+  {
+    "id": 7055170,
+    "context": "7055170",
+    "source": [
+      "A Simple Deterministic State System"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett enkelt deterministiskt tillståndssystem"
+    ]
+  },
+  {
+    "id": 7055171,
+    "context": "7055171",
+    "source": [
+      "Back in Section 5.6 we discussed why using variables across threads can lead to random behaviour. This stops us from being able to reliably reproduce code such as this:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I avsnitt 5.6 talade vi om hur variabler som används mellan trådar kan ge slumpmässigt beteende. Det gör att vi inte tillförlitligt kan återskapa kod som den här:"
+    ]
+  },
+  {
+    "id": 7055172,
+    "context": "7055172",
+    "source": [
+      "## An Example of Non-Deterministic Behaviour\n## (due to race conditions caused by multiple\n## live loops manipulating the same variable\n## at the same time).\n##  \n## If you run this code you'll notice\n## that the list that's printed is\n## not always sorted!\na = (ring 6, 5, 4, 3, 2, 1)\nlive_loop :shuffled do\n  a = a.shuffle\n  sleep 0.5\nend\nlive_loop :sorted do\n  a = a.sort\n  sleep 0.5\n  puts \"sorted: \", a\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "## Ett exempel på icke-deterministiskt beteende\n## (på grund av kapplöpningar när flera\n## liveloopar ändrar samma variabel\n## samtidigt).\n##  \n## Om du kör koden märker du\n## att listan som skrivs ut is\n## inte alltid är sorterad!\na = (ring 6, 5, 4, 3, 2, 1)\nlive_loop :shuffled do\n  a = a.shuffle\n  sleep 0.5\nend\nlive_loop :sorted do\n  a = a.sort\n  sleep 0.5\n  puts \"sorted: \", a\nend"
+    ]
+  },
+  {
+    "id": 7055173,
+    "context": "7055173",
+    "source": [
+      "Let's take a look at how this might look using `get` and `set`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar på hur det kan se ut med `get` och `set`:"
+    ]
+  },
+  {
+    "id": 7055174,
+    "context": "7055174",
+    "source": [
+      "## An Example of Deterministic Behaviour\n## (despite concurrent access of shared state)\n## using Sonic Pi's new Time State system.\n##\n## When this code is executed, the list that's\n## printed is always sorted!\nset :a, (ring 6, 5, 4, 3, 2, 1)\nlive_loop :shuffled do\n  set :a, get[:a].shuffle\n  sleep 0.5\nend\nlive_loop :sorted do\n  set :a, get[:a].sort\n  sleep 0.5\n  puts \"sorted: \", get[:a]\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "## Ett exempel på deterministiskt beteende\n## (trots samtidig åtkomst till delat tillstånd)\n## med Sonic Pis nya Time State-system.\n##\n## När koden körs är listan som\n## skrivs ut alltid sorterad!\nset :a, (ring 6, 5, 4, 3, 2, 1)\nlive_loop :shuffled do\n  set :a, get[:a].shuffle\n  sleep 0.5\nend\nlive_loop :sorted do\n  set :a, get[:a].sort\n  sleep 0.5\n  puts \"sorted: \", get[:a]\nend"
+    ]
+  },
+  {
+    "id": 7055175,
+    "context": "7055175",
+    "source": [
+      "Notice how this code is pretty much identical to the version using a variable before it. However when you run the code, it behaves as you would expect with any typical Sonic Pi code - *it does the same thing every time* in this case thanks to the Time State system."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Märker du att koden är nästan identisk med versionen som använde en variabel? När du kör den beter den sig som du skulle vänta dig av vanlig Sonic Pi-kod. *Den gör samma sak varje gång*, här tack vare Time State."
+    ]
+  },
+  {
+    "id": 7055176,
+    "context": "7055176",
+    "source": [
+      "Therefore, when sharing information across live loops and threads, use `get` and `set` instead of variables for deterministic, reproducible behaviour."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du delar information mellan liveloopar och trådar ska du därför använda `get` och `set` för ett deterministiskt, reproducerbart beteende."
+    ]
+  },
+  {
+    "id": 7055177,
+    "context": "7055177",
+    "source": [
+      "10.2 Sync"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "10.2 Synkronisering"
+    ]
+  },
+  {
+    "id": 7055178,
+    "context": "7055178",
+    "source": [
+      "Sync"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Synkronisering"
+    ]
+  },
+  {
+    "id": 7055179,
+    "context": "7055179",
+    "source": [
+      "Section 5.7 introduced the functions `cue` and `sync` when dealing with the issue of synchronising threads. What it didn't explain was that it is the Time State system which provides this functionality. It just so happens that `set` is actually a variation of `cue` and is built on top of the same core functionality which is to insert information into the Time State system. Additionally, `sync` is also designed in such a way that it works seamlessly with Time State - any information that we plan to store in Time State we can sync on. In other words - *we `sync` on events yet to be inserted into Time State*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I avsnitt 5.7 introducerades funktionerna `cue` och `sync` för att synkronisera trådar. Vad vi inte förklarade var att Time State står för den möjligheten. `set` är faktiskt en variant av `cue` och bygger på samma grundfunktion, som för in information i Time State. Även `sync` är utformat för att fungera smidigt med Time State. Vi kan synkronisera på all information vi tänker lagra där. Med andra ord, *vi använder `sync` på händelser som ännu inte har förts in i Time State*."
+    ]
+  },
+  {
+    "id": 7055180,
+    "context": "7055180",
+    "source": [
+      "Waiting for Events"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vänta på händelser"
+    ]
   }
 ]
