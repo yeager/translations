@@ -542,3 +542,7 @@ ScreenManager: 239 nya och 8 rättade svenska strängar verifierade på servern.
 ## brickstore
 
 32 svenska strängar granskade lokalt. Uppladdning blockerad av komponentlås (403). XML, struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade. Stavningsundantag gäller produktnamn och XML/HTML-taggar. Avvakta upplåsning.
+
+## voiceassistant
+
+162 nya strängar verifierade på servern. Qt TS XML, struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade. Stavningsundantag för produktnamn, enheter och HTML. Källspråket är en utvecklarvariant av engelska; separat engelsk fil saknas.
