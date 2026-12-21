@@ -1275,3 +1275,7 @@ Repository active (last push 2026-12-21), no GitHub release or tags found. Check
 Release 13.5 (2026-12-11). Desktop 109/193 → 193/193, 84 changes. Frontend 2 265/2 335 → 2 335/2 335, 70 changes. Django 1 465/1 497 → 1 497/1 497, 32 new and 18 fuzzy corrected. JSON/PO, lint, spelling, svlang, TBX and placeholder checks run. API values verified. Versioned components and Flutter require separate checks.
 
 Zulip Flutter 0/388 → 388/388, 388 new. Versioned Django and frontend 13.x already complete. ARB JSON, ICU placeholders, markup and line breaks checked. Lint 0 errors, spelling, svlang and TBX run. API values verified.
+
+## LinuxCNC (in progress)
+
+Latest release v2.10.0-pre2 (2026-09-28). Main 110/3,877 before, 551 fuzzy. First 329 reviewed and uploaded in two batches, verified by API. Remaining 3,438 require review. Full-file QA identified 61 format/newline issues in existing fuzzy entries. msgfmt, l10n-lint, hunspell-sv, svlang, TBX and structural checks run. Documentation component locked.
