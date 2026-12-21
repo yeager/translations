@@ -95782,5 +95782,109 @@
       "other": "Ramverket :mod:`sitemap<django.contrib.sitemaps>`` använder nu :attr:`~django.contrib.sitemaps.Sitemap.lastmod`` för att ställa in en ``Last-Modified`` header i svaret. Detta gör det möjligt för :class:`~django.middleware.http.ConditionalGetMiddleware` att hantera villkorliga ``GET``-begäranden för sitemaps som anger ``lastmod``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d8f2723c8bc99fc550bee86a5d7d2f70",
+    "source": {
+      "other": "The :ref:`static files storage classes <staticfiles-storages>` may be subclassed to override the permissions that collected static files and directories receive by setting the :attr:`~django.core.files.storage.FileSystemStorage.file_permissions_mode` and :attr:`~django.core.files.storage.FileSystemStorage.directory_permissions_mode` parameters. See :djadmin:`collectstatic` for example usage."
+    },
+    "target": {
+      "other": "Klasserna :ref:`för lagring av statiska filer <staticfiles-storages>` kan underklassas för att åsidosätta de behörigheter som insamlade statiska filer och kataloger får. Ange parametrarna :attr:`~django.core.files.storage.FileSystemStorage.file_permissions_mode` och :attr:`~django.core.files.storage.FileSystemStorage.directory_permissions_mode`. Se :djadmin:`collectstatic` för ett exempel."
+    },
+    "previous_target": {
+      "other": "Klassen :ref:`static files storage classes <staticfiles-storages>` kan underklassas för att åsidosätta de behörigheter som insamlade statiska filer och kataloger får genom att ange parametrarna :attr:`~django.core.files.storage.FileSystemStorage.file_permissions_mode` och :attr:`~django.core.files.storage.FileSystemStorage.directory_permissions_mode`. Se :djadmin:`collectstatic` för exempel på användning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d73371ae28f2031e3fdd3b53941f90f",
+    "source": {
+      "other": "The ``CachedStaticFilesStorage`` backend gets a sibling class called :class:`~django.contrib.staticfiles.storage.ManifestStaticFilesStorage` that doesn't use the cache system at all but instead a JSON file called ``staticfiles.json`` for storing the mapping between the original file name (e.g. ``css/styles.css``) and the hashed file name (e.g. ``css/styles.55e7cbb9ba48.css``). The ``staticfiles.json`` file is created when running the :djadmin:`collectstatic` management command and should be a less expensive alternative for remote storages such as Amazon S3."
+    },
+    "target": {
+      "other": "Bakänden ``CachedStaticFilesStorage`` får en systerklass som heter :class:`~django.contrib.staticfiles.storage.ManifestStaticFilesStorage` som i stället för cachesystemet använder en JSON-fil, ``staticfiles.json``, för att lagra kopplingen mellan ursprungliga filnamn (t.ex. ``css/styles.css``) och hashade filnamn (t.ex. ``css/styles.55e7cbb9ba48.css``). Filen ``staticfiles.json`` skapas när hanteringskommandot :djadmin:`collectstatic` körs och bör vara ett billigare alternativ för fjärrlagring som Amazon S3."
+    },
+    "previous_target": {
+      "other": "Backend ``CachedStaticFilesStorage`` får en syskonklass som heter :class:`~django.contrib.staticfiles.storage.ManifestStaticFilesStorage`` som inte använder cachesystemet alls utan istället en JSON-fil som heter ``staticfiles.json`` för att lagra mappningen mellan det ursprungliga filnamnet (t.ex. ``css/styles.css``) och det hashade filnamnet (t.ex. ``css/styles.55e7cbb9ba48.css``). Filen ``staticfiles.json`` skapas när man kör hanteringskommandot :djadmin:`collectstatic` och bör vara ett billigare alternativ för fjärrlagring som Amazon S3."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:039a79e359521811777ef8bcbb7d1e09",
+    "source": {
+      "other": ":djadmin:`findstatic` now accepts verbosity flag level 2, meaning it will show the relative paths of the directories it searched. See :djadmin:`findstatic` for example output."
+    },
+    "target": {
+      "other": ":djadmin:`findstatic` accepterar nu detaljnivå 2 och visar då de relativa sökvägarna till katalogerna som genomsöktes. Se :djadmin:`findstatic` för exempel på utdata."
+    },
+    "previous_target": {
+      "other": ":djadmin:`findstatic` accepterar nu verbosity flaggnivå 2, vilket innebär att den kommer att visa de relativa sökvägarna till de kataloger den sökte i. Se :djadmin:`findstatic` för exempel på utdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:063970446363dd5e11ee44467d193317",
+    "source": {
+      "other": "Access to caches configured in :setting:`CACHES` is now available via :data:`django.core.cache.caches`. This dict-like object provides a different instance per thread. It supersedes ``django.core.cache.get_cache()`` which is now deprecated."
+    },
+    "target": {
+      "other": "De cacher som konfigurerats i :setting:`CACHES` är nu tillgängliga via :data:`django.core.cache.caches`. Detta ordboksliknande objekt ger en separat instans per tråd. Det ersätter ``django.core.cache.get_cache()``, som nu har fasats ut."
+    },
+    "previous_target": {
+      "other": "Åtkomst till cacher som konfigurerats i :setting:`CACHES` är nu tillgänglig via :data:`django.core.cache.caches`. Detta diktliknande objekt tillhandahåller en annan instans per tråd. Det ersätter ``django.core.cache.get_cache()`` som nu är föråldrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:533171e287ee8d5b7695c496dc2e2860",
+    "source": {
+      "other": "Cross Site Request Forgery"
+    },
+    "target": {
+      "other": "Förfalskning av begäranden mellan webbplatser"
+    },
+    "previous_target": {
+      "other": "Cross Site Request Forgery"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:408a86ed010985ad0bcded4b3ed499ba",
+    "source": {
+      "other": ":func:`~django.core.mail.send_mail` now accepts an ``html_message`` parameter for sending a multipart :mimetype:`text/plain` and :mimetype:`text/html` email."
+    },
+    "target": {
+      "other": ":func:`~django.core.mail.send_mail` accepterar nu parametern ``html_message`` för att skicka ett flerdelat e-postmeddelande med :mimetype:`text/plain` och :mimetype:`text/html`."
+    },
+    "previous_target": {
+      "other": ":func:`~django.core.mail.send_mail` accepterar nu en ``html_message`` parameter för att skicka ett flerdelat :mimetype:`text/plain` och :mimetype:`text/html` e-postmeddelande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:986abd4eeb9c230008038ef6e660d044",
+    "source": {
+      "other": "File locking on Windows previously depended on the PyWin32 package; if it wasn't installed, file locking failed silently. That dependency has been removed, and file locking is now implemented natively on both Windows and Unix."
+    },
+    "target": {
+      "other": "Fillåsning i Windows var tidigare beroende av paketet PyWin32. Om paketet saknades misslyckades fillåsningen utan felmeddelande. Beroendet har tagits bort och fillåsning är nu inbyggd i både Windows och Unix."
+    },
+    "previous_target": {
+      "other": "Fillåsning i Windows var tidigare beroende av paketet PyWin32; om det inte var installerat misslyckades fillåsningen i tysthet. Det beroendet har tagits bort och fillåsning implementeras nu inbyggt i både Windows och Unix."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4adc0a5c85e86c2ea8ef4b14d69e10c8",
+    "source": {
+      "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` now appends an underscore plus a random 7 character alphanumeric string (e.g. ``\"_x3a1gho\"``), rather than iterating through an underscore followed by a number (e.g. ``\"_1\"``, ``\"_2\"``, etc.) to prevent a denial-of-service attack. This change was also made in the 1.6.6, 1.5.9, and 1.4.14 security releases."
+    },
+    "target": {
+      "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck och en slumpmässig alfanumerisk sträng med 7 tecken (t.ex. ``\"_x3a1gho\"``) i stället för att prova understreck följt av ett nummer (t.ex. ``\"_1\"``, ``\"_2\"`` osv.) för att förhindra en överbelastningsattack. Ändringen gjordes även i säkerhetsutgåvorna 1.6.6, 1.5.9 och 1.4.14."
+    },
+    "previous_target": {
+      "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck plus en slumpmässig alfanumerisk sträng med 7 tecken (t.ex. ``\"_x3a1gho\"``), snarare än att iterera genom ett understreck följt av ett nummer (t.ex. ``\"_1\"``, ``\"_2\"``, etc.) för att förhindra en överbelastningsattack. Den här ändringen gjordes även i säkerhetsversionerna 1.6.6, 1.5.9 och 1.4.14."
+    },
+    "readback_verified": true
   }
 ]
