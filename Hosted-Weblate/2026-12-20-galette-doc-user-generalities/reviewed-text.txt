@@ -1,0 +1,92 @@
+Allmänt
+Rättigheter
+Vilka åtgärder varje nivå tillåter anges med :ref:`roller <roles>`. Din installation kan därför skilja sig från standardkonfigurationen som beskrivs här.
+I Galette finns flera behörighetsnivåer som ger tillgång till olika delar och funktioner. Nivåerna är
+**superadministratör** är en särskild användare, den enda som inte är medlem, som skapas vid installationen,
+**funktionärer** har en särskild status (ordförande, kassör, sekreterare …),
+**gruppansvariga** har bara rättigheter för grupperna de ansvarar för,
+vanliga **besökare**.
+Funktionärer, administratörer och superadministratören kan skapa, redigera och ta bort medlemmar, avgifter och transaktioner samt skicka e-postutskick …
+Funktionärer når också menyn **Konfiguration** för att hantera referenslistor (status, titlar, avgifter och betalningstyper), e-postinnehåll och PDF-mallar.
+Superadministratören har full åtkomst till applikationen men inte till alla funktioner. Det är inget medlemskonto och kan därför inte ha vissa uppgifter som krävs. Kontot kan ändra sitt eget användarnamn och lösenord under **Mitt konto**, sedan **Mina uppgifter**.
+Medlemmar kan ändra sina egna uppgifter och visa sina avgifter och transaktioner i skrivskyddat läge.
+Hanteringsregler
+Roger blev medlem 2004-01-01 för ett år,
+hans slutdatum blir 2006-01-01.
+hans slutdatum blir 2006-01-13.
+Han är inte en aktuell medlem från 2006-01-01 till 2006-01-13 … På papperet åtminstone :)
+Reglerna är flexibla eftersom du fritt kan ändra medlemsdatumen för avgifter om du har rätt att lägga till eller uppdatera dem. En förening kan till exempel registrera alla avgifter den första dagen i nästa månad och därmed ge medlemmarna en längre medlemsperiod.
+Tvåfaktorsautentisering
+Du behöver en app som beräknar koderna. Alla följer samma standard. Bland de fria alternativen finns
+`Aegis <https://getaegis.app>`_ eller `FreeOTP <https://freeotp.github.io>`_ för Android,
+`KeePassXC <https://keepassxc.org>`_ på datorn, i fältet *TOTP* för en post,
+Google Authenticator, Microsoft Authenticator … för Android och iOS.
+Aktivera funktionen
+Gå till **Mitt konto**, sedan **Tvåfaktorsautentisering**, och klicka på *Aktivera tvåfaktorsautentisering*. Galette visar en QR-kod som du skannar med appen. Om du inte kan skanna den kan du skriva in nyckeln som visas direkt under den.
+Appen börjar då visa koder. Ange den aktuella koden för att bekräfta, så aktiveras funktionen. Den första koden behövs för att kontrollera att appen verkligen är inställd innan Galette börjar kräva den.
+Galette visar sedan **tio återställningskoder**, en enda gång.
+Skriv ut återställningskoderna eller spara dem någon annanstans än på enheten som beräknar koderna. De ger dig åtkomst igen om du förlorar telefonen. Varje kod fungerar en gång och Galette visar dem aldrig igen eftersom de inte lagras i läsbar form.
+Logga in
+Lösenordet fungerar som vanligt. När det har godkänts ber Galette om en kod. Inget annat är tillgängligt förrän du angett den. Ett konto som väntar på sin kod är inte inloggat.
+Om du inte längre har enheten kan du använda en återställningskod i stället. Samma fält tar emot båda.
+Inaktivera funktionen
+Under **Mitt konto**, sedan **Tvåfaktorsautentisering**, krävs en aktuell kod för att stänga av funktionen. Det är avsiktligt. Den som hittar din inloggade session ska inte kunna ta bort din andra faktor med ett klick.
+Om en policy kräver funktionen ombeds du aktivera den igen vid nästa inloggning.
+Koderna beräknas utifrån aktuell tid, så din enhet och servern måste ha samma tid. Det är utan jämförelse den vanligaste orsaken till att koder avvisas. Se :ref:`vanliga frågor <faq_2fa>`.
+Instrumentpanel
+Bredvid rutorna:
+administratörer och funktionärer ser de senaste nyheterna om Galette-projektet,
+alla ser föreningens nyheter om en **URL till ett RSS-flöde** angetts under :ref:`inställningar <man_preferences>`,
+administratörer uppmanas att skicka :ref:`telemetridata <telemetry>` tills de skickats eller panelen dolts.
+Administratörer och funktionärer kan avmarkera **Visa instrumentpanelen vid inloggning** för att gå direkt till medlemslistan efter inloggning. Webbläsaren sparar valet. Instrumentpanelen nås fortfarande via menyalternativet **Instrumentpanel**.
+Språklistan högst upp på varje sida ändrar gränssnittets språk.
+Några informationsfält kan också visas överst på sidorna:
+**Underhåll**: installationen är i :ref:`underhållsläge <galettemodes>`. Bara superadministratören kan logga in och får en påminnelse,
+**Demonstration**: installationen körs i demoläge och vissa funktioner är inaktiverade,
+**Superadministratör**: du är inloggad som superadministratör, som inte är medlem.
+När en ny Galette-version finns visas en ikon bredvid versionsnumret längst ned på sidorna för administratörer och funktionärer.
+Gränssnitt
+Vi strävar efter att göra Galettes gränssnitt
+logiskt och enhetligt, med ikoner på välbekanta platser,
+förenligt med webbstandarder (giltig HTML och CSS),
+semantiskt korrekt enligt HTML,
+tillgängligt (utan att ha genomgått tester enligt WCAG, WAI eller motsvarande).
+Historik
+Galette sparar en historik över händelser som inloggningar, misslyckade inloggningar, tillagda eller ändrade medlemmar, avgifter och skickade utskick. Administratörer och funktionärer kan läsa den under **Hantering**, sedan **Loggar**.
+Loggar
+Varje rad visar datum, adressen som åtgärden kom från, användaren som utförde den, åtgärden och en kort beskrivning. Listan kan filtreras efter period, medlem och åtgärd.
+**Töm loggarna** rensar historiken efter en bekräftelse. Det går inte att ångra.
+Åtgärder lagras på språket som användaren hade när de utfördes. Historiken kan därför innehålla flera språk.
+Telemetri
+**helt anonym**: inga uppgifter om föreningen eller dess medlemmar skickas,
+**avsiktligt ungefärlig**: vi hämtar en uppskattning av antalet medlemmar, aldrig det exakta antalet,
+skickas på ett **säkert** sätt (`HTTPS`) till https://telemetry.galette.eu.
+Förhandsvisa telemetridata
+Påminnelse om uppdatering av telemetri
+Du kan också registrera föreningen på webbplatsen. Det är förstås inte anonymt, men det går inte att koppla telemetrin till registreringen. Nya registreringar modereras.
+Du kan uppdatera registreringsuppgifterna i Galettes inställningar. Formuläret är tomt eftersom tidigare skickade uppgifter inte kan hämtas, men alla uppgifter uppdateras eftersom installationen har en unik registreringsidentifierare för detta.
+Telemetri från inställningarna
+Telemetri på instrumentpanelen
+Varje konto kan skyddas med en andra faktor. Efter lösenordet ber Galette om en sexsiffrig kod som ändras var trettionde sekund. Under :ref:`inställningar <pref_2fa>` beskrivs vilka policyer föreningen kan välja.
+**administratörer** är medlemmar vars kryssruta för administratör har markerats,
+**aktuella medlemmar** har ett aktivt konto och ett giltigt medlemskap,
+Slutdatum beräknas per dag. Om en medlem betalar innan medlemskapet löper ut läggs den nya perioden till de återstående dagarna. Exempel:
+om medlemmen betalar för ett år 2004-12-13,
+Ingen dag går förlorad.
+Om medlemmen däremot förnyar medlemskapet för sent beräknas perioden på nytt:
+om medlemmen betalar för ett år 2006-01-13,
+Galette erbjuder sig att skicka vissa telemetriuppgifter:
+Uppgifterna är användbara för projektets utveckling och marknadsföring. När du skickar dem kan du granska vilka uppgifter som ska skickas.
+En ny panel på Galettes instrumentpanel låter dig skicka telemetriuppgifter och registrera installationen. När stegen är klara försvinner panelen. Du kan också välja att bara inaktivera den.
+**medlemmar** har ett medlemskap som inte är aktuellt,
+Administratörer har också åtkomst till applikationens konfiguration, utom de avancerade inställningarna och administrationsverktygen som är förbehållna superadministratören.
+Andra roller kan skapas och varje roll kan tilldelas för hela installationen eller bara vissa grupper. Se :ref:`roller <roles>`.
+Besökare kan, om det anges i inställningarna, nå offentliga sidor (porträttgalleri, offentlig medlemslista, dokument, kartor) och även registrera sig :)
+Alla medlemmar uppmanas att konfigurera en andra faktor, även de som inte är administratörer eller funktionärer.
+Om du inte har konfigurerat en uppmanar Galette dig vid inloggning. Det är frivilligt. **Senare** döljer uppmaningen i sex månader, **Nej** i ett år.
+Du kan när som helst få tio nya koder från samma sida genom att ange en aktuell kod. De tidigare blir då ogiltiga.
+Instrumentpanelen visas efter inloggning. Rutorna ger snabb åtkomst till huvudfunktionerna och varje användare ser bara dem som användaren har rätt att använda. Medlemmar ser sina egna uppgifter, avgifter och transaktioner. Gruppansvariga får också genvägar till de berörda medlemmarnas avgifter och transaktioner om deras :ref:`roller <roles>` tillåter det.
+**Tvåfaktorsautentisering pausad**: den andra faktorn har :ref:`pausats <cli_twofactor_suspend>` för hela installationen och ingen behöver ange en kod förrän datumet i verktygstipset. Visas för superadministratören, administratörer och funktionärer,
+Om du hittar något som inte stämmer får du gärna `öppna ett ärende <https://github.com/galette/galette/issues>` eller höra av dig via någon av kanalerna på `kontaktsidan <https://galette.eu/site/contact/>`_!
+Installationsprogrammet erbjuder sig att skicka telemetridata och alternativet är markerat som standard. Avmarkera det om du inte vill. När data har skickats skickar Galette dem automatiskt varje vecka. Uppgifterna hjälper oss förstå hur Galette används, till exempel antalet medlemmar och avgifter och vilka insticksmoduler som används.
+Om de senast skickade uppgifterna är mer än ett år gamla erbjuder sig Galette att skicka dem igen. Du kan också skicka dem från Galettes inställningar.

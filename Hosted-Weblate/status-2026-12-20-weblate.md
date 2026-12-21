@@ -794,3 +794,7 @@ Sex dokumentationskomponenter verifierade via direktändringar eller förslag. S
 ## galette
 
 Installationsavsnitten för förberedelser och efterinstallation verifierade. Lint, stavning och TBX kontrollerade.
+
+## galette
+
+Granskat och verifierat: dokumentationens index, globala termer, installationsavsnitt, insticksmoduler, allmänt och webhooks. Övriga komponenter återstår. Lint och TBX kontrollerade, tekniska ord och RST-markeringar undantagna från stavningskontrollen. Serversträngar verifierade efter uppladdning.
