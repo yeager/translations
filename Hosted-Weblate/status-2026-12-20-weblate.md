@@ -706,3 +706,7 @@ gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning o
 ## cartero
 
 289 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Bevarade formatfält, radbrytningar och acceleratorer. Senaste release v26.0 (2026-01-25).
+
+## frog
+
+Frog default: 198 ändringar verifierade. Norka hade inga väntande strängar. Lint, stavning och TBX kontrollerade.
