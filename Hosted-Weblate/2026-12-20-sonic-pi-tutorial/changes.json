@@ -18510,5 +18510,395 @@
     "new": [
       "Var och en av vågorna kan inverteras med tillvalet `invert_wave:`, som vänder den längs y-axeln. Under en fas börjar sågtandsvågen exempelvis högt och går långsamt ner innan den hoppar tillbaka till toppen. Med `invert_wave: 1` börjar den lågt och stiger långsamt innan den hoppar ner igen. Du kan också starta styrvågen vid olika punkter med tillvalet `phase_offset:`, som ska ha ett värde mellan `0` och `1`. Genom att leka med tillvalen `phase:`, `wave:`, `invert_wave:` och `phase_offset` kan du dramatiskt förändra hur amplituden varierar över tid."
     ]
+  },
+  {
+    "id": 7055853,
+    "context": "7055853",
+    "source": [
+      "Setting your levels"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ställa in nivåerna"
+    ]
+  },
+  {
+    "id": 7055854,
+    "context": "7055854",
+    "source": [
+      "By default, `:slicer` switches between amplitude values `1` (fully loud) and `0` (silent). This can be changed with the `amp_min:` and `amp_max:` opts. You can use this alongside the sine wave setting to create a simple tremolo effect:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som standard växlar `:slicer` mellan amplituderna `1` (full ljudstyrka) och `0` (tyst). Det kan du ändra med tillvalen `amp_min:` och `amp_max:`. Tillsammans med sinusvågen kan du använda dem för att skapa en enkel tremoloeffekt:"
+    ]
+  },
+  {
+    "id": 7055855,
+    "context": "7055855",
+    "source": [
+      "with_fx :slicer, amp_min: 0.25, amp_max: 0.75, wave: 3, phase: 0.25 do\n  synth :saw, release: 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :slicer, amp_min: 0.25, amp_max: 0.75, wave: 3, phase: 0.25 do\n  synth :saw, release: 8\nend"
+    ]
+  },
+  {
+    "id": 7055856,
+    "context": "7055856",
+    "source": [
+      "This is just like grabbing the volume knob on your hi-fi and moving it up and down just a little so the sound 'wobbles' in and out."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det är som att ta tag i volymvredet på stereon och röra det lite upp och ner så att ljudet ”svajar” in och ut."
+    ]
+  },
+  {
+    "id": 7055857,
+    "context": "7055857",
+    "source": [
+      "Probabilities"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sannolikheter"
+    ]
+  },
+  {
+    "id": 7055858,
+    "context": "7055858",
+    "source": [
+      "One of `:slicer`'s powerful features is its ability to use probability to choose whether or not to turn the slicer on or off. Before the `:slicer` FX starts a new phase it rolls a dice and based on the result either uses the selected control wave or keeps the amplitude off. Let's take a listen:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En av de kraftfulla egenskaperna hos `:slicer` är att den kan använda sannolikhet för att välja om den ska slås på eller av. Innan effekten `:slicer` börjar en ny fas kastar den en tärning och använder, beroende på resultatet, antingen den valda styrvågen eller håller amplituden avstängd. Vi lyssnar:"
+    ]
+  },
+  {
+    "id": 7055859,
+    "context": "7055859",
+    "source": [
+      "with_fx :slicer, phase: 0.125, probability: 0.6  do\n  synth :tb303, note: :e1, cutoff_attack: 8, release: 8\n  synth :tb303, note: :e2, cutoff_attack: 4, release: 8\n  synth :tb303, note: :e3, cutoff_attack: 2, release: 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :slicer, phase: 0.125, probability: 0.6  do\n  synth :tb303, note: :e1, cutoff_attack: 8, release: 8\n  synth :tb303, note: :e2, cutoff_attack: 4, release: 8\n  synth :tb303, note: :e3, cutoff_attack: 2, release: 8\nend"
+    ]
+  },
+  {
+    "id": 7055860,
+    "context": "7055860",
+    "source": [
+      "Hear how we now have an interesting rhythm of pulses. Try changing the `probability:` opt to a different value between `0` and `1`. Values closer to `0` will have more space between each sound due to the likelihood of the sound being triggered being much lower."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hör hur vi nu får en intressant rytm av pulser. Prova att ändra tillvalet `probability:` till ett annat värde mellan `0` och `1`. Med värden närmare `0` blir det längre mellan ljuden eftersom sannolikheten att de startas är mycket lägre."
+    ]
+  },
+  {
+    "id": 7055861,
+    "context": "7055861",
+    "source": [
+      "Another thing to notice is that the probability system in the FX is just like the randomisation system accessible via fns such as `rand` and `shuffle`. They are both completely deterministic. This means that each time you hit Run you'll hear exactly the same rhythm of pulses for a given probability. If you would like to change things around you can use the `seed:` opt to select a different starting seed. This works exactly the same as `use_random_seed` but only affects that particular FX."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg också märke till att sannolikhetssystemet i effekten fungerar precis som slumpsystemet som du når via funktioner som `rand` och `shuffle`. Båda är helt deterministiska. Det betyder att du hör exakt samma pulsmönster vid en viss sannolikhet varje gång du trycker på Kör. Vill du ändra det kan du välja ett annat startfrö med tillvalet `seed:`. Det fungerar precis som `use_random_seed` men påverkar bara den aktuella effekten."
+    ]
+  },
+  {
+    "id": 7055862,
+    "context": "7055862",
+    "source": [
+      "Finally, you can change the 'resting' position of the control wave when the probability test fails from `0` to any other position with the `prob_pos:` opt:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till sist kan du ändra styrvågens ”viloläge” när sannolikhetstestet misslyckas från `0` till ett annat läge med tillvalet `prob_pos:`:"
+    ]
+  },
+  {
+    "id": 7055863,
+    "context": "7055863",
+    "source": [
+      "with_fx :slicer, phase: 0.125, probability: 0.6, prob_pos: 1  do\n  synth :tb303, note: :e1, cutoff_attack: 8, release: 8\n  synth :tb303, note: :e2, cutoff_attack: 4, release: 8\n  synth :tb303, note: :e3, cutoff_attack: 2, release: 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :slicer, phase: 0.125, probability: 0.6, prob_pos: 1  do\n  synth :tb303, note: :e1, cutoff_attack: 8, release: 8\n  synth :tb303, note: :e2, cutoff_attack: 4, release: 8\n  synth :tb303, note: :e3, cutoff_attack: 2, release: 8\nend"
+    ]
+  },
+  {
+    "id": 7055864,
+    "context": "7055864",
+    "source": [
+      "Slicing Beats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skiva komp"
+    ]
+  },
+  {
+    "id": 7055865,
+    "context": "7055865",
+    "source": [
+      "One really fun thing to do is to use `:slicer` to chop a drum beat in and out:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En riktigt rolig sak är att använda `:slicer` för att hacka sönder ett trumkomp:"
+    ]
+  },
+  {
+    "id": 7055866,
+    "context": "7055866",
+    "source": [
+      "with_fx :slicer, phase: 0.125 do\n  sample :loop_mika\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "with_fx :slicer, phase: 0.125 do\n  sample :loop_mika\nend"
+    ]
+  },
+  {
+    "id": 7055868,
+    "context": "7055868",
+    "source": [
+      "Changing tempo"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra tempot"
+    ]
+  },
+  {
+    "id": 7055869,
+    "context": "7055869",
+    "source": [
+      "As we have already seen, changing the default BPM with `use_bpm` will make all the sleep times and synth envelope durations grow or shrink to match the beat. The `:slicer` FX honours this too, as the `phase:` opt is actually measured in beats not seconds. We can therefore fix the issue with `loop_amen` above by changing the BPM to match the sample:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som vi redan sett gör en ändring av standardtempot med `use_bpm` att alla väntetider och syntarnas höljeslängder ökar eller minskar för att följa takten. Det gäller också effekten `:slicer`, eftersom tillvalet `phase:` faktiskt mäts i slag och inte i sekunder. Vi kan därför lösa problemet med `loop_amen` ovan genom att ändra tempot så att det passar samplingen:"
+    ]
+  },
+  {
+    "id": 7055870,
+    "context": "7055870",
+    "source": [
+      "use_sample_bpm :loop_amen\nwith_fx :slicer, phase: 0.125 do\n  sample :loop_amen\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_sample_bpm :loop_amen\nwith_fx :slicer, phase: 0.125 do\n  sample :loop_amen\nend"
+    ]
+  },
+  {
+    "id": 7055871,
+    "context": "7055871",
+    "source": [
+      "Let's apply all these ideas into a final example that only uses the `:slicer` FX to create an interesting combination. Go ahead, start changing it and make it into your own piece!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi använder alla idéerna i ett sista exempel som enbart använder effekten `:slicer` för att skapa en intressant kombination. Börja gärna ändra den och gör ett eget stycke!"
+    ]
+  },
+  {
+    "id": 7055872,
+    "context": "7055872",
+    "source": [
+      "live_loop :dark_mist do\n  co = (line 70, 130, steps: 8).tick\n  with_fx :slicer, probability: 0.7, prob_pos: 1 do\n    synth :prophet, note: :e1, release: 8, cutoff: co\n  end\n  \n  with_fx :slicer, phase: [0.125, 0.25].choose do\n    sample :guit_em9, rate: 0.5\n  end\n  sleep 8\nend\nlive_loop :crashing_waves do\n  with_fx :slicer, wave: 0, phase: 0.25 do\n    sample :loop_mika, rate: 0.5\n  end\n  sleep 16\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :dark_mist do\n  co = (line 70, 130, steps: 8).tick\n  with_fx :slicer, probability: 0.7, prob_pos: 1 do\n    synth :prophet, note: :e1, release: 8, cutoff: co\n  end\n  \n  with_fx :slicer, phase: [0.125, 0.25].choose do\n    sample :guit_em9, rate: 0.5\n  end\n  sleep 8\nend\nlive_loop :crashing_waves do\n  with_fx :slicer, wave: 0, phase: 0.25 do\n    sample :loop_mika, rate: 0.5\n  end\n  sleep 16\nend"
+    ]
+  },
+  {
+    "id": 7055873,
+    "context": "7055873",
+    "source": [
+      "A.15 Five Live Coding Techniques"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.15 Fem tekniker för livekodning"
+    ]
+  },
+  {
+    "id": 7055874,
+    "context": "7055874",
+    "source": [
+      "Five Live Coding Techniques"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Fem tekniker för livekodning"
+    ]
+  },
+  {
+    "id": 7055875,
+    "context": "7055875",
+    "source": [
+      "In this month's Sonic Pi tutorial we're going to take a look at how you can start treating Sonic Pi like a real instrument. We therefore need to start thinking of code in a completely different way. Live coders think of code in a similar way to how violinists think of their bow. In fact, just like a violinist can apply various bowing techniques to create different sounds (long slow motions vs short fast hits) we will explore five of the basic live coding techniques that Sonic Pi enables. By the end of this article you'll be able to start practicing for your own live coded performances."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I månadens Sonic Pi-handledning ska vi se hur du kan börja behandla Sonic Pi som ett riktigt instrument. Vi behöver därför börja tänka på kod på ett helt nytt sätt. Livekodare ser på kod ungefär som violinister ser på sin stråke. Precis som en violinist kan använda olika stråktekniker för att skapa olika ljud, med långa långsamma rörelser eller korta snabba anslag, ska vi utforska fem grundläggande tekniker för livekodning i Sonic Pi. När du läst artikeln kan du börja öva inför egna livekodade framträdanden."
+    ]
+  },
+  {
+    "id": 7055876,
+    "context": "7055876",
+    "source": [
+      "1. Memorise the Shortcuts"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "1. Lär dig kortkommandona"
+    ]
+  },
+  {
+    "id": 7055877,
+    "context": "7055877",
+    "source": [
+      "The first tip to live coding with Sonic Pi is to start using the shortcuts. For example, instead of wasting valuable time reaching for the mouse, moving it over to the Run button and clicking, you can simply press `alt` and `r` at the same time which is much faster and keeps your fingers at the keyboard ready for the next edit. You can find out the shortcuts for the main buttons at the top by hovering the mouse over them. See section 10.2 of the built-in tutorial for the full list of shortcuts."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det första tipset för livekodning med Sonic Pi är att börja använda kortkommandona. I stället för att slösa värdefull tid på att sträcka dig efter musen, föra den till knappen Kör och klicka kan du till exempel trycka på `alt` och `r` samtidigt. Det går mycket snabbare och håller fingrarna på tangentbordet inför nästa ändring. Du ser kortkommandona för de viktigaste knapparna högst upp genom att hålla muspekaren över dem. Se avsnitt 10.2 i den inbyggda handledningen för hela listan."
+    ]
+  },
+  {
+    "id": 7055878,
+    "context": "7055878",
+    "source": [
+      "When performing, one fun thing to do is to add a bit of flair with your arm motion when hitting shortcuts. For example, it's often good to communicate to the audience when you're about to make a change - so embellish your movement when hitting `alt-r` just like a guitarist would do when hitting a big power chord."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du uppträder kan du sätta lite extra stil på armrörelserna när du använder kortkommandon. Det är ofta bra att signalera till publiken när du tänker göra en ändring. Gör därför en extra gest när du trycker på `alt-r`, precis som en gitarrist när ett stort powerackord slås an."
+    ]
+  },
+  {
+    "id": 7055879,
+    "context": "7055879",
+    "source": [
+      "2. Manually Layer your Sounds"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "2. Lägg ljuden ovanpå varandra för hand"
+    ]
+  },
+  {
+    "id": 7055880,
+    "context": "7055880",
+    "source": [
+      "Now you can trigger code instantly with the keyboard, you can instantly apply this skill for our second technique which is to layer your sounds manually. Instead of 'composing' using lots of calls to `play`, and `sample` separated by calls to `sleep` we will have one call to `play` which we will manually trigger using `alt-r`. Let's try it. Type the following code into a fresh buffer:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu kan du starta kod direkt med tangentbordet och använda den färdigheten i vår andra teknik, att lägga ljuden ovanpå varandra för hand. I stället för att ”komponera” med många anrop till `play` och `sample` åtskilda av anrop till `sleep` använder vi ett enda anrop till `play` som vi startar för hand med `alt-r`. Vi provar. Skriv följande kod i en ny buffert:"
+    ]
+  },
+  {
+    "id": 7055881,
+    "context": "7055881",
+    "source": [
+      "synth :tb303, note: :e2 - 0, release: 12, cutoff: 90"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "synth :tb303, note: :e2 - 0, release: 12, cutoff: 90"
+    ]
+  },
+  {
+    "id": 7055882,
+    "context": "7055882",
+    "source": [
+      "Now, hit `Run` and whilst the sound is playing, modify the code in order to drop down four notes by changing it to the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck nu på `Run` och ändra koden medan ljudet spelas så att tonen sänks fyra steg enligt följande:"
+    ]
+  },
+  {
+    "id": 7055883,
+    "context": "7055883",
+    "source": [
+      "synth :tb303, note: :e2 - 4, release: 12, cutoff: 90"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "synth :tb303, note: :e2 - 4, release: 12, cutoff: 90"
+    ]
   }
 ]

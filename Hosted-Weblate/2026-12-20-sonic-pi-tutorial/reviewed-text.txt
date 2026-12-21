@@ -2477,3 +2477,64 @@ with_fx :slicer, phase: 0.5, wave: 3 do
 end
 Prova de olika vågformerna genom att ändra tillvalet `wave:` till `0` för sågtand, `1` för fyrkant, `2` för triangel och `3` för sinus. Lyssna också på hur vågorna låter med olika `phase:`-värden.
 Var och en av vågorna kan inverteras med tillvalet `invert_wave:`, som vänder den längs y-axeln. Under en fas börjar sågtandsvågen exempelvis högt och går långsamt ner innan den hoppar tillbaka till toppen. Med `invert_wave: 1` börjar den lågt och stiger långsamt innan den hoppar ner igen. Du kan också starta styrvågen vid olika punkter med tillvalet `phase_offset:`, som ska ha ett värde mellan `0` och `1`. Genom att leka med tillvalen `phase:`, `wave:`, `invert_wave:` och `phase_offset` kan du dramatiskt förändra hur amplituden varierar över tid.
+Ställa in nivåerna
+Som standard växlar `:slicer` mellan amplituderna `1` (full ljudstyrka) och `0` (tyst). Det kan du ändra med tillvalen `amp_min:` och `amp_max:`. Tillsammans med sinusvågen kan du använda dem för att skapa en enkel tremoloeffekt:
+with_fx :slicer, amp_min: 0.25, amp_max: 0.75, wave: 3, phase: 0.25 do
+  synth :saw, release: 8
+end
+Det är som att ta tag i volymvredet på stereon och röra det lite upp och ner så att ljudet ”svajar” in och ut.
+Sannolikheter
+En av de kraftfulla egenskaperna hos `:slicer` är att den kan använda sannolikhet för att välja om den ska slås på eller av. Innan effekten `:slicer` börjar en ny fas kastar den en tärning och använder, beroende på resultatet, antingen den valda styrvågen eller håller amplituden avstängd. Vi lyssnar:
+with_fx :slicer, phase: 0.125, probability: 0.6  do
+  synth :tb303, note: :e1, cutoff_attack: 8, release: 8
+  synth :tb303, note: :e2, cutoff_attack: 4, release: 8
+  synth :tb303, note: :e3, cutoff_attack: 2, release: 8
+end
+Hör hur vi nu får en intressant rytm av pulser. Prova att ändra tillvalet `probability:` till ett annat värde mellan `0` och `1`. Med värden närmare `0` blir det längre mellan ljuden eftersom sannolikheten att de startas är mycket lägre.
+Lägg också märke till att sannolikhetssystemet i effekten fungerar precis som slumpsystemet som du når via funktioner som `rand` och `shuffle`. Båda är helt deterministiska. Det betyder att du hör exakt samma pulsmönster vid en viss sannolikhet varje gång du trycker på Kör. Vill du ändra det kan du välja ett annat startfrö med tillvalet `seed:`. Det fungerar precis som `use_random_seed` men påverkar bara den aktuella effekten.
+Till sist kan du ändra styrvågens ”viloläge” när sannolikhetstestet misslyckas från `0` till ett annat läge med tillvalet `prob_pos:`:
+with_fx :slicer, phase: 0.125, probability: 0.6, prob_pos: 1  do
+  synth :tb303, note: :e1, cutoff_attack: 8, release: 8
+  synth :tb303, note: :e2, cutoff_attack: 4, release: 8
+  synth :tb303, note: :e3, cutoff_attack: 2, release: 8
+end
+Skiva komp
+En riktigt rolig sak är att använda `:slicer` för att hacka sönder ett trumkomp:
+with_fx :slicer, phase: 0.125 do
+  sample :loop_mika
+end
+Ändra tempot
+Som vi redan sett gör en ändring av standardtempot med `use_bpm` att alla väntetider och syntarnas höljeslängder ökar eller minskar för att följa takten. Det gäller också effekten `:slicer`, eftersom tillvalet `phase:` faktiskt mäts i slag och inte i sekunder. Vi kan därför lösa problemet med `loop_amen` ovan genom att ändra tempot så att det passar samplingen:
+use_sample_bpm :loop_amen
+with_fx :slicer, phase: 0.125 do
+  sample :loop_amen
+end
+Vi använder alla idéerna i ett sista exempel som enbart använder effekten `:slicer` för att skapa en intressant kombination. Börja gärna ändra den och gör ett eget stycke!
+live_loop :dark_mist do
+  co = (line 70, 130, steps: 8).tick
+  with_fx :slicer, probability: 0.7, prob_pos: 1 do
+    synth :prophet, note: :e1, release: 8, cutoff: co
+  end
+  
+  with_fx :slicer, phase: [0.125, 0.25].choose do
+    sample :guit_em9, rate: 0.5
+  end
+  sleep 8
+end
+live_loop :crashing_waves do
+  with_fx :slicer, wave: 0, phase: 0.25 do
+    sample :loop_mika, rate: 0.5
+  end
+  sleep 16
+end
+A.15 Fem tekniker för livekodning
+Fem tekniker för livekodning
+I månadens Sonic Pi-handledning ska vi se hur du kan börja behandla Sonic Pi som ett riktigt instrument. Vi behöver därför börja tänka på kod på ett helt nytt sätt. Livekodare ser på kod ungefär som violinister ser på sin stråke. Precis som en violinist kan använda olika stråktekniker för att skapa olika ljud, med långa långsamma rörelser eller korta snabba anslag, ska vi utforska fem grundläggande tekniker för livekodning i Sonic Pi. När du läst artikeln kan du börja öva inför egna livekodade framträdanden.
+1. Lär dig kortkommandona
+Det första tipset för livekodning med Sonic Pi är att börja använda kortkommandona. I stället för att slösa värdefull tid på att sträcka dig efter musen, föra den till knappen Kör och klicka kan du till exempel trycka på `alt` och `r` samtidigt. Det går mycket snabbare och håller fingrarna på tangentbordet inför nästa ändring. Du ser kortkommandona för de viktigaste knapparna högst upp genom att hålla muspekaren över dem. Se avsnitt 10.2 i den inbyggda handledningen för hela listan.
+När du uppträder kan du sätta lite extra stil på armrörelserna när du använder kortkommandon. Det är ofta bra att signalera till publiken när du tänker göra en ändring. Gör därför en extra gest när du trycker på `alt-r`, precis som en gitarrist när ett stort powerackord slås an.
+2. Lägg ljuden ovanpå varandra för hand
+Nu kan du starta kod direkt med tangentbordet och använda den färdigheten i vår andra teknik, att lägga ljuden ovanpå varandra för hand. I stället för att ”komponera” med många anrop till `play` och `sample` åtskilda av anrop till `sleep` använder vi ett enda anrop till `play` som vi startar för hand med `alt-r`. Vi provar. Skriv följande kod i en ny buffert:
+synth :tb303, note: :e2 - 0, release: 12, cutoff: 90
+Tryck nu på `Run` och ändra koden medan ljudet spelas så att tonen sänks fyra steg enligt följande:
+synth :tb303, note: :e2 - 4, release: 12, cutoff: 90
