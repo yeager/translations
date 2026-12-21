@@ -62463,5 +62463,44 @@
       "other": "Om frågeuppsättningen redan har hämtats i sin helhet kommer ``count()`` att använda den längden i stället för att göra en extra databasförfrågan."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4f020f660dbe23ee2f4e433327054863",
+    "source": {
+      "other": "Takes a list of field values (``id_list``) and the ``field_name`` for those values, and returns a dictionary mapping each value to an instance of the object with the given field value. No :exc:`django.core.exceptions.ObjectDoesNotExist` exceptions will ever be raised by ``in_bulk``; that is, any ``id_list`` value not matching any instance will simply be ignored. If ``id_list`` isn't provided, all objects in the queryset are returned. ``field_name`` must be a unique field or a distinct field (if there's only one field specified in :meth:`distinct`). ``field_name`` defaults to the primary key."
+    },
+    "target": {
+      "other": "Tar en lista med fältvärden (``id_list``) och ``field_name`` för dessa värden och returnerar en ordbok som kopplar varje värde till objektinstansen med det angivna fältvärdet. ``in_bulk`` utlöser aldrig :exc:`django.core.exceptions.ObjectDoesNotExist`. Värden i ``id_list`` som inte matchar någon instans ignoreras helt enkelt. Om ``id_list`` inte anges returneras alla objekt i frågemängden. ``field_name`` måste vara ett unikt fält eller ett fält som används med ``distinct`` (om bara ett fält anges i :meth:`distinct`). Som standard är ``field_name`` primärnyckeln."
+    },
+    "previous_target": {
+      "other": "Tar en lista med fältvärden (``id_list``) och ``field_name`` för dessa värden och returnerar en ordbok som mappar varje värde till en instans av objektet med det angivna fältvärdet. Inga :exc:`django.core.exceptions.ObjectDoesNotExist`-undantag kommer någonsin att skapas av ``in_bulk``; det vill säga, alla ``id_list``-värden som inte matchar någon instans kommer helt enkelt att ignoreras. Om ``id_list`` inte anges returneras alla objekt i queryset. ``field_name`` måste vara ett unikt fält eller ett distinkt fält (om det bara finns ett fält som anges i :meth:`distinct`). ``field_name`` är som standard den primära nyckeln."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:df7c211ff2da2c20f63ac80fcc237b18",
+    "source": {
+      "other": "Evaluates the ``QuerySet`` (by performing the query) and returns an :term:`python:iterator` over the results, or an :term:`python:asynchronous iterator` if you call its asynchronous version ``aiterator``."
+    },
+    "target": {
+      "other": "Utvärderar ``QuerySet`` genom att köra frågan och returnerar en :term:`python:iterator` över resultaten, eller en :term:`python:asynchronous iterator` om du anropar den asynkrona versionen ``aiterator``."
+    },
+    "previous_target": {
+      "other": "Utvärderar ``QuerySet`` (genom att utföra frågan) och returnerar en :term:`python:iterator` över resultaten, eller en :term:`python:asynchronous iterator` om du anropar den asynkrona versionen ``aiterator``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:81b47b50db595f2fcb1b8f3f23c43aaf",
+    "source": {
+      "other": "On some databases (e.g. Oracle, `SQLite <https://www.sqlite.org/limits.html#max_variable_number>`_), the maximum number of terms in an SQL ``IN`` clause might be limited. Hence values below this limit should be used. (In particular, when prefetching across two or more relations, a ``chunk_size`` should be small enough that the anticipated number of results for each prefetched relation still falls below the limit.)"
+    },
+    "target": {
+      "other": "I vissa databaser, till exempel Oracle och `SQLite <https://www.sqlite.org/limits.html#max_variable_number>`_, kan antalet termer i en SQL-``IN``-klausul vara begränsat. Använd därför värden under gränsen. När du läser in data i förväg över två eller flera relationer bör ``chunk_size`` i synnerhet vara tillräckligt litet för att det förväntade antalet resultat för varje relation som läses in i förväg ska ligga under gränsen."
+    },
+    "previous_target": {
+      "other": "I vissa databaser (t.ex. Oracle, `SQLite <https://www.sqlite.org/limits.html#max_variable_number>`_) kan det maximala antalet termer i en SQL ``IN``-klausul vara begränsat. Därför bör värden under denna gräns användas. (I synnerhet vid prefetching över två eller flera relationer bör en ``chunk_size`` vara tillräckligt liten för att det förväntade antalet resultat för varje prefetched relation fortfarande faller under gränsen)"
+    },
+    "readback_verified": true
   }
 ]
