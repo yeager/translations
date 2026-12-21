@@ -69132,5 +69132,109 @@
       "other": "Om SMTP-rubriken ``Date`` för e-postmeddelanden ska skickas i den lokala tidszonen (``True``) eller i UTC (``False``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:92b2ea700bf23a37837cb9bb6d3cfeab",
+    "source": {
+      "other": "Whether to use a TLS (secure) connection when talking to the SMTP server. This is used for explicit TLS connections, generally on port 587. If you are experiencing hanging connections, see the implicit TLS setting :setting:`EMAIL_USE_SSL`."
+    },
+    "target": {
+      "other": "Anger om en TLS-anslutning ska användas till SMTP-servern. Detta gäller explicita TLS-anslutningar, vanligtvis på port 587. Om anslutningarna hänger sig, se inställningen för implicit TLS, :setting:`EMAIL_USE_SSL`."
+    },
+    "previous_target": {
+      "other": "Om du vill använda en TLS-anslutning (säker) när du pratar med SMTP-servern. Detta används för explicita TLS-anslutningar, i allmänhet på port 587. Om du upplever att anslutningarna hänger sig, se den implicita TLS-inställningen :setting:`EMAIL_USE_SSL`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19a17bf3827d8dc4bf1d132269e59c71",
+    "source": {
+      "other": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"use_tls\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`."
+    },
+    "target": {
+      "other": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"use_tls\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-bakänden för e-post. Se :ref:`migrating-to-mailers`."
+    },
+    "previous_target": {
+      "other": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"use_tls\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c03a1f012c94ab4db42b1de77c94341a",
+    "source": {
+      "other": "Whether to use an implicit TLS (secure) connection when talking to the SMTP server. In most email documentation this type of TLS connection is referred to as SSL. It is generally used on port 465. If you are experiencing problems, see the explicit TLS setting :setting:`EMAIL_USE_TLS`."
+    },
+    "target": {
+      "other": "Anger om en implicit TLS-anslutning ska användas till SMTP-servern. I de flesta e-postdokumentationer kallas den här typen av TLS-anslutning SSL. Den används vanligtvis på port 465. Om du får problem, se inställningen för explicit TLS, :setting:`EMAIL_USE_TLS`."
+    },
+    "previous_target": {
+      "other": "Om du vill använda en implicit TLS-anslutning (säker) när du pratar med SMTP-servern. I de flesta e-postdokumentationer kallas den här typen av TLS-anslutning för SSL. Den används i allmänhet på port 465. Om du upplever problem, se den explicita TLS-inställningen :setting:`EMAIL_USE_TLS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4956e24b1b73979e2ea6427f9d62bc7c",
+    "source": {
+      "other": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"use_ssl\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`."
+    },
+    "target": {
+      "other": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"use_ssl\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-bakänden för e-post. Se :ref:`migrating-to-mailers`."
+    },
+    "previous_target": {
+      "other": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"use_ssl\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7421947f86e73d1fa5bdec289c3f3508",
+    "source": {
+      "other": "If :setting:`EMAIL_USE_SSL` or :setting:`EMAIL_USE_TLS` is ``True`` and the secure connection to the SMTP server requires client authentication, use this setting to specify the path to a PEM-formatted certificate chain file, which must be used in conjunction with :setting:`EMAIL_SSL_KEYFILE`."
+    },
+    "target": {
+      "other": "Om :setting:`EMAIL_USE_SSL` eller :setting:`EMAIL_USE_TLS` är ``True`` och den säkra anslutningen till SMTP-servern kräver klientautentisering anger du här sökvägen till en PEM-formaterad fil med en certifikatkedja. Den måste användas tillsammans med :setting:`EMAIL_SSL_KEYFILE`."
+    },
+    "previous_target": {
+      "other": "Om :setting:`EMAIL_USE_SSL` eller :setting:`EMAIL_USE_TLS` är ``True`` och den säkra anslutningen till SMTP-servern kräver klientautentisering, ska du använda den här inställningen för att ange sökvägen till en PEM-formaterad certifikatkedjefil, som måste användas tillsammans med :setting:`EMAIL_SSL_KEYFILE`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6115c6aa20c07894f226b5f1dc6b396e",
+    "source": {
+      "other": "``EMAIL_SSL_CERTFILE`` should not be used with a self-signed server certificate or a certificate from a private certificate authority (CA). In such cases, the server's certificate (or the root certificate of the private CA) should be installed into the system's CA bundle. This can be done by following platform-specific instructions for installing a root CA certificate, or by using OpenSSL's ``SSL_CERT_FILE`` or ``SSL_CERT_DIR`` environment variables to specify a custom certificate bundle (if modifying the system bundle is not possible or desired)."
+    },
+    "target": {
+      "other": "Använd inte ``EMAIL_SSL_CERTFILE`` med ett självsignerat servercertifikat eller ett certifikat från en privat certifikatutfärdare (CA). Installera i stället servercertifikatet eller den privata utfärdarens rotcertifikat i systemets CA-paket. Följ plattformens anvisningar för att installera ett rotcertifikat eller använd OpenSSL:s miljövariabler ``SSL_CERT_FILE`` eller ``SSL_CERT_DIR`` för att ange ett eget certifikatpaket om du inte kan eller vill ändra systempaketet."
+    },
+    "previous_target": {
+      "other": "``EMAIL_SSL_CERTFILE`` bör inte användas med ett självsignerat servercertifikat eller ett certifikat från en privat certifikatutfärdare (CA). I sådana fall bör serverns certifikat (eller rotcertifikatet för den privata certifikatutfärdaren) installeras i systemets CA-paket. Detta kan göras genom att följa plattformsspecifika instruktioner för installation av ett rotcertifikat från en certifikatutfärdare, eller genom att använda OpenSSL:s miljövariabler ``SSL_CERT_FILE`` eller ``SSL_CERT_DIR`` för att ange en anpassad certifikatbunt (om det inte är möjligt eller önskvärt att ändra systembunten)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:534b7acc4d1b11b9a8e8195e6404d2f8",
+    "source": {
+      "other": "For more complex scenarios, the :ref:`SMTP EmailBackend <topic-email-smtp-backend>` can be subclassed to add root certificates to its ``ssl_context`` using :meth:`python:ssl.SSLContext.load_verify_locations`."
+    },
+    "target": {
+      "other": "I mer komplexa fall kan du skapa en underklass till :ref:`SMTP EmailBackend <topic-email-smtp-backend>` och lägga till rotcertifikat i dess ``ssl_context`` med :meth:`python:ssl.SSLContext.load_verify_locations`."
+    },
+    "previous_target": {
+      "other": "I mer komplexa scenarier kan :ref:`SMTP EmailBackend <topic-email-smtp-backend>` underklassas för att lägga till rotcertifikat i dess ``ssl_context`` med :meth:`python:ssl.SSLContext.load_verify_locations`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07eaff4c1a7fac8f0ea68722e0465a5f",
+    "source": {
+      "other": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"ssl_certfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`."
+    },
+    "target": {
+      "other": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"ssl_certfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-bakänden för e-post. Se :ref:`migrating-to-mailers`."
+    },
+    "previous_target": {
+      "other": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"ssl_certfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`."
+    },
+    "readback_verified": true
   }
 ]
