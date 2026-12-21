@@ -546,3 +546,7 @@ ScreenManager: 239 nya och 8 rättade svenska strängar verifierade på servern.
 ## voiceassistant
 
 162 nya strängar verifierade på servern. Qt TS XML, struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade. Stavningsundantag för produktnamn, enheter och HTML. Källspråket är en utvecklarvariant av engelska; separat engelsk fil saknas.
+
+## gauguin
+
+Gauguin: 195 spelsträngar och 19 metadatasträngar granskade och verifierade som förslag. Projektet kräver röstning, så de är ännu inte antagna som översättningar. l10n-lint, hunspell-sv, svlang, TBX och struktur kontrollerade. Senaste GitHub-release v0.53.4, 2026-11-08.
