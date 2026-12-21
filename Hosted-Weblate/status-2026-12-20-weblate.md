@@ -590,3 +590,7 @@ KISS: 135 programsträngar och 34 Fastlane-strängar överförda. Två Fastlane-
 ## fucks-given
 
 Program 72, metadata 14 och Wear OS 1 verifierade. En metadatasträng kortades för Weblates gräns på 500 tecken. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## pacstall
+
+222 svenska strängar verifierade på servern. Struktur och printf-parametrar kontrollerade tillsammans med l10n-lint, hunspell-sv, svlang och TBX.
