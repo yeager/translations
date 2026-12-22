@@ -18,7 +18,7 @@ Korrigerade den svenska översättningen av:
 - Ägarnyckelns engelska och svenska texter är `Unhealthy for sensitive groups` och `Ohälsosam för känsliga grupper`.
 - `l10n-lint`: 1 post, 0 fel och 0 varningar.
 - `svlang skrivregler`: inga fel. `svlang svengelska`: inga träffar.
-- Hunspell-sv: `Ohälsosam` markeras som en böjnings-/ordformsflagga men lexikonet föreslår `Ohälsosam` som korrekt ord; resten godkänns.
+- Hunspell-sv: den upplösta svenska texten godkänns.
 - Home Assistant TM: fyra exakta källtextposter använder `Ohälsosam för känsliga grupper`; ingen avviker.
 - Swedish FOSS Terminology: kontrollerad, ingen motstridig term hittades.
 
