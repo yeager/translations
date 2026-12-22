@@ -1,0 +1,51 @@
+# Balancia `messages` — Swedish continuation (2026-12-22)
+
+## Current project and workflow
+
+- Latest release: [v3.1.0](https://github.com/sebitr/balancia/releases/tag/v3.1.0), published 2026-12-15. The project is a PWA/web app, not an Android app.
+- Before the work, Weblate reported 1,828/3,656 translated, 0 fuzzy and 23 failing checks. The file export and source template were downloaded once today; the API reported 1,828 empty units. No already translated strings were edited.
+- Initial API preflight showed the component unlocked. On submission of the locally reviewed batch, Weblate returned HTTP 403, `This translation is currently locked`, accepted 0. A fresh API check then showed `locked: true`, `auto_lock_error: true`.
+- Weblate’s latest repository change records a failed rebase of 25 queued commits into `messages/sv.json` with an `add/add` conflict and an interactive rebase left in progress (2026-12-21). Repository access is permission denied for this account, so the conflict cannot be repaired through the available API credential.
+- After the failed attempt: 1,828/3,656 translated, 0 fuzzy, 23 failing checks. No target changed.
+
+## Prepared work
+
+- Batch 0024 contains 100 translations prepared locally on 2026-12-02. It was rechecked against the current Weblate English source and current empty-unit list: all 100 paths and source strings still match, and all 100 remain empty.
+- JSON parsing and `l10n-lint --language sv` without `--gtk` passed with 0 errors/0 warnings. `svlang` writing rules and anglicism checks are clean. Swedish Hunspell flags only preserved ICU selectors/variables, markup domain `domain`, and product name `Shortcut`; no ordinary Swedish spelling error remains.
+- Custom structural checks pass for ICU variable names, plural selectors and `#` placeholders, markup, accelerator counts and line breaks. The project glossary has no Swedish terms to check; no direct Balancia TBX termbase is available. The project-specific TM exact-candidate cache returned no matches and none was accepted.
+- Current source file from Weblate contains 3,656 leaves. The once-downloaded Swedish export contains 3,653 keys and omits three currently empty keys (`serverErrors.passwordAlreadySet`, `userSettings.passwordSaveFirst`, `userSettings.passwordWasSet`). A local working file was reconstructed with those three empty values, without modifying existing translations.
+- GitHub `main/messages/en.json` currently has 4,064 leaves and is ahead of Weblate’s source template. The 100-unit batch was checked against Weblate’s own source file, which is authoritative for this upload.
+
+## Next step
+
+A maintainer must resolve Weblate’s repository rebase conflict and clear the component lock. The prepared batch can then be uploaded and verified by API. No further upload retries were made after the lock was confirmed.
+
+## Batch 0025 local review
+
+- Prepared the next 100 empty units (positions 1931–2030) from Weblate’s current source. The UI text explains connecting Claude, ChatGPT and editor clients to the Balancia MCP server, consent and permissions, and importing backups. The component is a PWA/web app.
+- Refetched all 100 individual units before staging: every context and source still matched, every target remained empty and non-fuzzy. Component API still reports `locked: true`, `auto_lock_error: true`; no write was attempted.
+- This brings the local working copy to 2,028/3,656 non-empty strings (1,628 still empty). Server statistics remain 1,828/3,656; no target changed.
+- JSON parse and key/placeholder/markup/newline checks passed. `l10n-lint` without `--gtk`: 100 entries, 0 errors and 0 warnings for the delta; the full local catalog reports only the 1,628 expected empty strings. `svlang` writing rules and anglicism checks are clean. Comprehensive `svlang` naturalness is 9.5/10; its three long-sentence notices cross adjacent short UI labels in the plain-text input and do not identify a translation defect. Swedish Hunspell flags only documented product names, exact external UI labels and technical identifiers in `hunspell-exceptions-0025.md`.
+- Exact source lookup in the Weblate, Crowdin and GNOME TM exports found 8 candidates. Common labels were checked in context; `No file chosen` was translated as `Ingen fil har valts` rather than adopting the context-free `Ingen fil vald` suggestion. The remaining candidates were considered individually and none was accepted solely from TM.
+- The Weblate glossary has no Swedish terms and there is no project TBX termbase to validate. No conflicts were found with the project’s existing Swedish wording for `AI-assistenter`, read-only access or MCP.
+- The latest upload attempt was not repeated. The 100 reviewed targets remain local until a maintainer repairs the Weblate rebase conflict and clears the lock.
+
+## Batch 0026 local review
+
+- Rechecked 100 more current empty units, positions 2031–2130, against the saved Weblate source and individual unit API responses. All contexts and source strings still match, all targets are empty, and none is fuzzy.
+- Reviewed each string using the current React import and member-management source context. Clarified when import data is saved, improved the member balance wording, and kept the visible fingerprint description aligned with the implementation, which stores a normalized hash. The example name is localized as `Kalle`.
+- Delta JSON and terminology lint pass with 0 errors and 0 warnings. The full working catalog has 3,656 leaves and 2,128 non-empty values; 1,528 are still empty. Full structural lint with `missing-translation` excluded reports 0 errors and 0 warnings; the normal full lint reports only the 1,528 expected empty translations.
+- Custom checks pass for placeholders, ICU variables and selectors, plural `#`, markup, line breaks and boundary whitespace. `svlang` reports no writing-rule errors or anglicisms. Per-string naturalness averages 9.93/10; the two short status labels `Inget konto · länken har ännu inte använts` and `Skapades {date}` trigger passive-voice heuristics, but are grammatical and fit their compact status/date contexts. Hunspell flags only the product names `Balancia` and `Splitwise`.
+- Exact lookup in the local Weblate, GNOME and Crowdin Swedish TMX files returned 46 candidates for 16 source strings. Candidates were checked individually; no uncertain suggestion was accepted. Weblate has no Swedish glossary terms for this component and no Balancia TBX termbase is available.
+- Latest Weblate API recheck: `messages` remains locked (`locked: true`, `auto_lock_error: true`); stats remain 1,828/3,656 translated, 0 fuzzy, 23 failing. Repository workflow API is still forbidden (403). No upload was attempted. The component remains blocked until its maintainer resolves the queued rebase conflict.
+- Latest project release remains v3.1.0, published 2026-12-15.
+
+
+## Batch 0027 local review (2026-12-22)
+
+- Prepared and reviewed the next 100 empty units (current `state:empty` page 4), covering group members and member balance/statistics views. Upstream is active: v3.1.0 was released 2026-12-15; current source commit `f8d01713` is dated 2026-12-21.
+- The 100 current Weblate contexts and English sources matched the once-downloaded Weblate source export. All 100 targets remain empty and non-fuzzy, and were empty in the local working catalog. The completed local catalog now has 2,228/3,656 non-empty values (1,428 still empty). Also corrected one existing translation at `inviteLink.unclaimed`: the singular ICU branch had an invalid `#` marker despite the English source using literal `1 person`. This correction is local only while the component is locked.
+- Batch JSON parsing, delta and full-catalog `l10n-lint` without `--gtk` (Weblate English reference, missing-translation rule excluded): 0 errors/0 warnings. Custom ICU variable/selector/number-format, `#`, markup, URL, newline, whitespace and accelerator checks pass. `svlang` writing-rule and anglicism checks on the delta pass. Hunspell flags only preserved ICU identifiers, selectors, tag names and number skeleton fragments; exact flags are documented. Ten exact TM candidates were reviewed individually; none was auto-accepted. The glossary has 0/0 terms.
+- `svlang check` flags the nested ICU `shareFootnote` length and writes punctuation around the preserved ICU number skeleton; both are documented format false positives.
+- A fresh API check confirms `messages` remains locked (`locked: true`, `auto_lock_error: true`). The 100 contexts still match the live empty queue; stats are unchanged at 1,828/3,656, 0 fuzzy and 23 failing checks. No upload was attempted.
+- Changes: 100 new translations and 1 correction to an existing translation, prepared locally; none reached the server. Files: [`delta-0027.json`](delta-0027.json), [`reviewed-delta-0027.json`](reviewed-delta-0027.json), [`correction-existing-0027.json`](correction-existing-0027.json), [`reviewed-all-delta-0027.json`](reviewed-all-delta-0027.json), [`sv-working-after-0027.json`](sv-working-after-0027.json), [`review-0027.diff`](review-0027.diff), [`qa-summary-0027.json`](qa-summary-0027.json), and [`review-notes-0027.md`](review-notes-0027.md).
