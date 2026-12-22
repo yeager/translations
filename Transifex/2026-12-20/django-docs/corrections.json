@@ -163900,5 +163900,317 @@
       "other": "Om :setting:`USE_I18N` är satt till ``True`` inkluderar den genererade cachenyckeln namnet på den aktiva :term:`language<language code>` (se även :ref:`how-django-discovers-language-preference`). Detta gör att du enkelt kan cacha flerspråkiga webbplatser utan att behöva skapa cachenyckeln själv."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d9fcdef038d699423578457f3049cc2f:l:sv",
+    "source": {
+      "other": "Cache keys also include the :ref:`current time zone <default-current-time-zone>` when :setting:`USE_TZ` is set to ``True``."
+    },
+    "target": {
+      "other": "Cache-nycklar innehåller även :ref:`den aktuella tidszonen <default-current-time-zone>` när :setting:`USE_TZ` är ``True``."
+    },
+    "previous_target": {
+      "other": "Cache-nycklar inkluderar även :ref:`aktuell tidszon <default-current-time-zone>` när :setting:`USE_TZ` är satt till ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e8b4939ca53b8d5ce89161459fe8caf6:l:sv",
+    "source": {
+      "other": "The per-view cache"
+    },
+    "target": {
+      "other": "Cachelagring per vy"
+    },
+    "previous_target": {
+      "other": "Cache för varje visning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c37f626206fd4f8b9efc994c8a64f1cb:l:sv",
+    "source": {
+      "other": "A more granular way to use the caching framework is by caching the output of individual views. ``django.views.decorators.cache`` defines a ``cache_page`` decorator that will automatically cache the view's response for you::"
+    },
+    "target": {
+      "other": "Du kan styra cachelagringen mer detaljerat genom att cachelagra resultatet från enskilda vyer. Modulen ``django.views.decorators.cache`` innehåller dekoratorn ``cache_page``, som automatiskt cachelagrar svarets innehåll::"
+    },
+    "previous_target": {
+      "other": "Ett mer detaljerat sätt att använda cachelagringsramverket är genom att cachelagra utdata från enskilda vyer. ``django.views.decorators.cache`` definierar en ``cache_page`` dekorator som automatiskt kommer att cacha vyns svar åt dig::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b901c9ebad2643005401564a0bc99dd6:l:sv",
+    "source": {
+      "other": "``cache_page`` takes a single argument: the cache timeout, in seconds. In the above example, the result of the ``my_view()`` view will be cached for 15 minutes. (Note that we've written it as ``60 * 15`` for the purpose of readability. ``60 * 15`` will be evaluated to ``900`` -- that is, 15 minutes multiplied by 60 seconds per minute.)"
+    },
+    "target": {
+      "other": "``cache_page`` tar ett argument: cachelagringens giltighetstid i sekunder. I exemplet ovan cachelagras resultatet från vyn ``my_view()`` i 15 minuter. Uttrycket ``60 * 15`` används för tydlighetens skull och beräknas till ``900`` (15 minuter gånger 60 sekunder per minut)."
+    },
+    "previous_target": {
+      "other": "``cache_page`` tar ett enda argument: cachens timeout, i sekunder. I exemplet ovan kommer resultatet av vyn ``my_view()`` att cachas i 15 minuter. (Observera att vi har skrivit det som ``60 * 15`` för läsbarhetens skull. ``60 * 15`` kommer att utvärderas till ``900`` - det vill säga 15 minuter multiplicerat med 60 sekunder per minut)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2655e32735288dcd5836ff91f361a34:l:sv",
+    "source": {
+      "other": "The per-view cache, like the per-site cache, is keyed off of the URL. If multiple URLs point at the same view, each URL will be cached separately. Continuing the ``my_view`` example, if your URLconf looks like this::"
+    },
+    "target": {
+      "other": "Precis som cachelagring per webbplats knyts cachelagring per vy till URL:en. Om flera URL:er leder till samma vy cachelagras de var för sig. I fortsättningen av exemplet med ``my_view`` kan URL-konfigurationen se ut så här::"
+    },
+    "previous_target": {
+      "other": "Cachen per vy är, precis som cachen per webbplats, kopplad till webbadressen. Om flera webbadresser pekar på samma vy kommer varje webbadress att cachas separat. Om vi fortsätter med exemplet ``my_view``, om din URLconf ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2bdc163123e12717d895bfad1407e272:l:sv",
+    "source": {
+      "other": "then requests to ``/foo/1/`` and ``/foo/23/`` will be cached separately, as you may expect. But once a particular URL (e.g., ``/foo/23/``) has been requested, subsequent requests to that URL will use the cache."
+    },
+    "target": {
+      "other": "Då cachelagras begäranden till ``/foo/1/`` och ``/foo/23/`` separat. När någon sedan begär en viss URL, till exempel ``/foo/23/``, används cachen för efterföljande begäranden till den URL:en."
+    },
+    "previous_target": {
+      "other": "så kommer förfrågningar till ``/foo/1/`` och ``/foo/23/`` att cachelagras separat, som du kanske förväntar dig. Men när en viss URL (t.ex. ``/foo/23/``) har begärts, kommer efterföljande begäranden till den URL:en att använda cacheminnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e57d13d0c70bf8da4a420d32ad74b7e:l:sv",
+    "source": {
+      "other": "``cache_page`` can also take an optional keyword argument, ``cache``, which directs the decorator to use a specific cache (from your :setting:`CACHES` setting) when caching view results. By default, the ``default`` cache will be used, but you can specify any cache you want::"
+    },
+    "target": {
+      "other": "``cache_page`` kan även ta det valfria nyckelordsargumentet ``cache``. Det anger vilken cache i :setting:`CACHES` som ska användas för att cachelagra vyresultat. Som standard används ``default``, men du kan ange vilken cache som helst::"
+    },
+    "previous_target": {
+      "other": "``cache_page`` kan också ta ett valfritt nyckelordsargument, ``cache``, som instruerar dekoratorn att använda en specifik cache (från din :setting:`CACHES`-inställning) när du cachar vyresultat. Som standard kommer ``default``-cachen att användas, men du kan ange vilken cache du vill::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dab099c83cb555fdaf46cdaa9ffd176a:l:sv",
+    "source": {
+      "other": "You can also override the cache prefix on a per-view basis. ``cache_page`` takes an optional keyword argument, ``key_prefix``, which works in the same way as the :setting:`CACHE_MIDDLEWARE_KEY_PREFIX` setting for the middleware. It can be used like this::"
+    },
+    "target": {
+      "other": "Du kan även åsidosätta cacheprefixet för en enskild vy. Det valfria nyckelordsargumentet ``key_prefix`` till ``cache_page`` fungerar på samma sätt som inställningen :setting:`CACHE_MIDDLEWARE_KEY_PREFIX` för mellanprogramvara::"
+    },
+    "previous_target": {
+      "other": "Du kan också åsidosätta cacheprefixet per vy. ``cache_page`` tar ett valfritt nyckelordsargument, ``key_prefix``, som fungerar på samma sätt som inställningen :setting:`CACHE_MIDDLEWARE_KEY_PREFIX` för middleware. Det kan användas så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ca0a5b3e517f4c0687da5583e13d010:l:sv",
+    "source": {
+      "other": "The ``key_prefix`` and ``cache`` arguments may be specified together. The ``key_prefix`` argument and the :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` specified under :setting:`CACHES` will be concatenated."
+    },
+    "target": {
+      "other": "Du kan ange både ``key_prefix`` och ``cache``. Argumentet ``key_prefix`` sammanfogas med :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` som har angetts under :setting:`CACHES`."
+    },
+    "previous_target": {
+      "other": "Argumenten ``key_prefix`` och ``cache`` kan anges tillsammans. Argumentet ``key_prefix`` och :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` som anges under :setting:`CACHES` kommer att sammanfogas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c24a3a1a3beb3f70d96d0efe318eb679:l:sv",
+    "source": {
+      "other": "Additionally, ``cache_page`` automatically sets ``Cache-Control`` and ``Expires`` headers in the response which affect :ref:`downstream caches <downstream-caches>`."
+    },
+    "target": {
+      "other": "``cache_page`` anger även automatiskt rubrikerna ``Cache-Control`` och ``Expires`` i svaret. De påverkar :ref:`cachar nedströms <downstream-caches>`."
+    },
+    "previous_target": {
+      "other": "Dessutom ställer ``cache_page`` automatiskt in ``Cache-Control`` och ``Expires`` rubriker i svaret som påverkar :ref:`downstream caches <downstream-caches>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:11abf8a93f886e1f1dc4c155af954f20:l:sv",
+    "source": {
+      "other": "Responses are cached before response middleware runs"
+    },
+    "target": {
+      "other": "Svar cachelagras innan svarsmellanprogramvaran körs"
+    },
+    "previous_target": {
+      "other": "Svar cachas innan svarsmiddleware körs"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e78eb33359d707318d7cd63b09a43e2e:l:sv",
+    "source": {
+      "other": "``cache_page`` is intended for content that is safe to reuse for requests to the same URL. It does not automatically vary by authentication, sessions, cookies, or other request-specific state."
+    },
+    "target": {
+      "other": "``cache_page`` är avsedd för innehåll som kan återanvändas säkert för begäranden till samma URL. Cachelagringen varierar inte automatiskt beroende på autentisering, sessioner, kakor eller annat tillstånd som är specifikt för en begäran."
+    },
+    "previous_target": {
+      "other": "``cache_page`` är avsett för innehåll som är säkert att återanvända för begäranden till samma URL. Det varierar inte automatiskt efter autentisering, sessioner, kakor eller annat tillstånd som är specifikt för en begäran."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f28b7d60085b50cdbc59b541ec0ee8f4:l:sv",
+    "source": {
+      "other": "As a decorator wrapping the view directly, responses are cached before response middleware runs. If cache variation depends on response middleware, ensure it runs before the response is cached. For example, when caching views containing CSRF-protected forms, follow :ref:`csrf-cache-page` to ensure the ``Vary`` header is set first."
+    },
+    "target": {
+      "other": "Dekoratorn omsluter vyn direkt, så svaren cachelagras innan svarsmellanprogramvaran körs. Om cachevariationen beror på svarsmellanprogramvara måste den köras innan svaret cachelagras. Om du till exempel cachelagrar vyer med CSRF-skyddade formulär följer du :ref:`anvisningarna för csrf-cache-page <csrf-cache-page>` så att rubriken ``Vary`` anges först."
+    },
+    "previous_target": {
+      "other": "Som dekorator som omsluter vyn direkt cachas svaren innan svarsmiddleware körs. Om cachevariationen beror på svarsmiddleware ska du säkerställa att den körs innan svaret cachas. När vyer som innehåller CSRF-skyddade formulär cachas följer du till exempel :ref:`csrf-cache-page` för att säkerställa att rubriken ``Vary`` sätts först."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:86d605199cbdb44192766b779dd4c280:l:sv",
+    "source": {
+      "other": "Specifying per-view cache in the URLconf"
+    },
+    "target": {
+      "other": "Ange cachelagring per vy i URL-konfigurationen"
+    },
+    "previous_target": {
+      "other": "Ange cache per vy i URLconf"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:53ec94b5927c1bdca1e960197d249f02:l:sv",
+    "source": {
+      "other": "The examples in the previous section have hardcoded the fact that the view is cached, because ``cache_page`` alters the ``my_view`` function in place. This approach couples your view to the cache system, which is not ideal for several reasons. For instance, you might want to reuse the view functions on another, cache-less site, or you might want to distribute the views to people who might want to use them without being cached. The solution to these problems is to specify the per-view cache in the URLconf rather than next to the view functions themselves."
+    },
+    "target": {
+      "other": "Exemplen i föregående avsnitt anger uttryckligen att vyn ska cachelagras, eftersom ``cache_page`` ändrar funktionen ``my_view`` direkt. Då kopplas vyn till cachesystemet, vilket kan vara opraktiskt. Du kanske vill återanvända vyfunktionerna på en webbplats utan cache eller distribuera dem till andra som vill använda dem utan cachelagring. Lösningen är att ange cachelagring per vy i URL-konfigurationen i stället för vid själva vyfunktionerna."
+    },
+    "previous_target": {
+      "other": "Exemplen i föregående avsnitt har hårdkodat att vyn cachas, eftersom ``cache_page`` ändrar funktionen ``my_view`` på plats. Det här tillvägagångssättet kopplar vyn till cachesystemet, vilket inte är idealiskt av flera skäl. Du kanske vill återanvända vyfunktionerna på en annan webbplats utan cache, eller distribuera vyerna till personer som vill använda dem utan caching. Lösningen är att ange cache per vy i URLconf i stället för intill vyfunktionerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:91427063148d682bf89b736514cec496:l:sv",
+    "source": {
+      "other": "You can do so by wrapping the view function with ``cache_page`` when you refer to it in the URLconf. Here's the old URLconf from earlier::"
+    },
+    "target": {
+      "other": "Du kan göra detta genom att omsluta vyfunktionen med ``cache_page`` när du refererar till den i URL-konfigurationen. Här är den tidigare URL-konfigurationen::"
+    },
+    "previous_target": {
+      "other": "Du kan göra det genom att linda in vyfunktionen med ``cache_page`` när du hänvisar till den i URLconf. Här är den gamla URLconf från tidigare::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:44319ab4b92998f854ed8e2f4b4983c8:l:sv",
+    "source": {
+      "other": "Here's the same thing, with ``my_view`` wrapped in ``cache_page``::"
+    },
+    "target": {
+      "other": "Här är samma konfiguration, men nu omsluts ``my_view`` av ``cache_page``::"
+    },
+    "previous_target": {
+      "other": "Här är samma sak, med ``my_view`` inlindad i ``cache_page``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c6f700cae9cd4d4a643ca68793aa14f1:l:sv",
+    "source": {
+      "other": "Template fragment caching"
+    },
+    "target": {
+      "other": "Cachelagra mallfragment"
+    },
+    "previous_target": {
+      "other": "Cachelagring av mallfragment"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59ae4fb57f6b45a44c83969e9cc21d42:l:sv",
+    "source": {
+      "other": "If you're after even more control, you can also cache template fragments using the ``cache`` template tag. To give your template access to this tag, put ``{% load cache %}`` near the top of your template."
+    },
+    "target": {
+      "other": "Du kan styra cachelagringen ännu mer genom att cachelagra mallfragment med malltaggen ``cache``. Gör taggen tillgänglig i mallen genom att lägga ``{% load cache %}`` nära mallens början."
+    },
+    "previous_target": {
+      "other": "Om du vill ha ännu mer kontroll kan du också cacha mallfragment med hjälp av malltaggen ``cache``. För att ge din mall tillgång till denna tagg, lägg ``{% load cache %}`` nära toppen av din mall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cdf0f86e1ec5d6ff2072c26c15680409:l:sv",
+    "source": {
+      "other": "The ``{% cache %}`` template tag caches the contents of the block for a given amount of time. It takes at least two arguments: the cache timeout, in seconds, and the name to give the cache fragment. The fragment is cached forever if timeout is ``None``. The name will be taken as is, do not use a variable. For example:"
+    },
+    "target": {
+      "other": "Malltaggen ``{% cache %}`` cachelagrar innehållet i ett block under en viss tid. Den tar minst två argument: giltighetstiden i sekunder och ett namn på cachefragmentet. Om giltighetstiden är ``None`` cachelagras fragmentet utan tidsgräns. Namnet används exakt som det anges; använd inte en variabel. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Malltaggen ``{% cache %}`` cachar innehållet i blocket under en viss tid. Den tar minst två argument: cache timeout, i sekunder, och det namn som ska ges till cachefragmentet. Fragmentet cachelagras för evigt om timeout är ``None``. Namnet kommer att tas som det är, använd inte en variabel. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:212ffc04268aa094da393554b79734de:l:sv",
+    "source": {
+      "other": "Sometimes you might want to cache multiple copies of a fragment depending on some dynamic data that appears inside the fragment. For example, you might want a separate cached copy of the sidebar used in the previous example for every user of your site. Do this by passing one or more additional arguments, which may be variables with or without filters, to the ``{% cache %}`` template tag that will uniquely identify the cache fragment when those values are converted to strings:"
+    },
+    "target": {
+      "other": "Ibland behöver du cachelagra flera kopior av ett fragment utifrån dynamiska data i fragmentet. Du kanske till exempel vill cachelagra en separat kopia av sidofältet i föregående exempel för varje användare på webbplatsen. Skicka då ett eller flera extra argument till malltaggen ``{% cache %}``. Argumenten kan vara variabler med eller utan filter. När deras värden omvandlas till strängar identifierar de cachefragmentet unikt:"
+    },
+    "previous_target": {
+      "other": "Ibland vill du kanske cacha flera kopior av ett fragment beroende på dynamiska data som visas inuti fragmentet. Du kanske till exempel vill ha en separat cachad kopia av sidofältet i föregående exempel för varje användare på webbplatsen. Gör detta genom att skicka ett eller flera ytterligare argument – som kan vara variabler med eller utan filter – till malltaggen ``{% cache %}`` som unikt identifierar cachefragmentet när värdena omvandlas till strängar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3aa5be18dcc045d35a058d2623cf8aa5:l:sv",
+    "source": {
+      "other": "Argument values converted to strings"
+    },
+    "target": {
+      "other": "Argumentvärden omvandlas till strängar"
+    },
+    "previous_target": {
+      "other": "Argumentvärden omvandlas till strängar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba73b564a5434fc5da6f2c11f653aa8f:l:sv",
+    "source": {
+      "other": "Because argument values are converted to strings when creating the cache key, consider uniqueness carefully to avoid serving one fragment for two distinct values that share a string representation, such as ``None`` and ``\"None\"``. Avoid supplying a model instance, since its ``__str__()`` is not guaranteed to be unique. Conveniently, in the example above, ``request.user.username`` is unique for the default ``User`` model."
+    },
+    "target": {
+      "other": "Eftersom argumentvärden omvandlas till strängar när cache-nyckeln skapas bör du kontrollera att de är unika. Annars kan samma fragment visas för olika värden med samma strängrepresentation, till exempel ``None`` och ``\"None\"``. Ange inte en modellinstans, eftersom värdet från ``__str__()`` inte garanteras vara unikt. I exemplet ovan är ``request.user.username`` unikt i standardmodellen ``User``."
+    },
+    "previous_target": {
+      "other": "Eftersom argumentvärden omvandlas till strängar när cachenyckeln skapas måste du noga överväga unikhet för att undvika att samma fragment levereras för två olika värden som delar en strängrepresentation, som ``None`` och ``\"None\"``. Undvik att ange en modellinstans, eftersom dess ``__str__()`` inte garanteras vara unik. I exemplet ovan är ``request.user.username`` lämpligtvis unikt för standardmodellen ``User``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0371e3e9c02b292381175cb3eed307d7:l:sv",
+    "source": {
+      "other": "If :setting:`USE_I18N` is set to ``True`` the per-site middleware cache will :ref:`respect the active language<i18n-cache-key>`. For the ``cache`` template tag you could use one of the :ref:`translation-specific variables<template-translation-vars>` available in templates to achieve the same result:"
+    },
+    "target": {
+      "other": "När :setting:`USE_I18N` är ``True`` tar webbplatsens mellanprogramvara för cachelagring :ref:`hänsyn till det aktiva språket <i18n-cache-key>`. Om du vill uppnå samma sak med malltaggen ``cache`` kan du använda en av de :ref:`översättningsspecifika variablerna <template-translation-vars>` som finns i mallar."
+    },
+    "previous_target": {
+      "other": "Om :setting:`USE_I18N` är inställd på ``True`` kommer den webbplatsspecifika middleware-cachen att :ref:`respektera det aktiva språket<i18n-cache-key>`. För malltaggen ``cache`` kan du använda en av de :ref:`översättningsspecifika variabler<template-translation-vars>` som finns i mallar för att uppnå samma resultat:"
+    },
+    "readback_verified": true
   }
 ]
