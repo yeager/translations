@@ -177407,5 +177407,304 @@
       "other": "Tips"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fbe94800c7b037b17173525af9c8b857:l:sv",
+    "source": {
+      "other": "The hints received by the database router can be used to decide which database should receive a given request."
+    },
+    "target": {
+      "other": "Databasroutern kan använda tipsen den får för att avgöra vilken databas som ska hantera en viss begäran."
+    },
+    "previous_target": {
+      "other": "De tips som databasroutern tar emot kan användas för att avgöra vilken databas som ska ta emot en viss förfrågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:96343adac9123884c18c7bc446c4a3d0:l:sv",
+    "source": {
+      "other": "At present, the only hint that will be provided is ``instance``, an object instance that is related to the read or write operation that is underway. This might be the instance that is being saved, or it might be an instance that is being added in a many-to-many relation. In some cases, no instance hint will be provided at all. The router checks for the existence of an instance hint, and determines if that hint should be used to alter routing behavior."
+    },
+    "target": {
+      "other": "För närvarande är ``instance`` det enda tipset som skickas. Det är en objektinstans med koppling till den pågående läs- eller skrivåtgärden. Det kan vara instansen som sparas eller en instans som läggs till i en många-till-många-relation. Ibland skickas inget instanstips. Routern kontrollerar om tipset finns och avgör om det ska påverka routningen."
+    },
+    "previous_target": {
+      "other": "För närvarande är den enda ledtråd som tillhandahålls ``instance``, en objektinstans som är kopplad till läs- eller skrivåtgärden som pågår. Det kan vara instansen som sparas, eller en instans som läggs till i en många-till-många-relation. I vissa fall ges ingen instansledtråd alls. Routern kontrollerar om en instansledtråd finns och avgör om den ska användas för att ändra routningsbeteendet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3bdd4bc74f99ab37aba412072dbf7f10:l:sv",
+    "source": {
+      "other": "If an ``instance`` hint is present, the database from which it was fetched is recorded on its :attr:`instance._state.db <django.db.models.Model._state>`. Routers will need to first consult that attribute before falling back to any fixed alias to match Django's default behavior of fetching related instances from the same database."
+    },
+    "target": {
+      "other": "Om tipset ``instance`` finns sparas aliaset för databasen som instansen hämtades från i :attr:`instance._state.db <django.db.models.Model._state>`. För att följa Djangos standardbeteende och hämta relaterade instanser från samma databas bör routern kontrollera det attributet innan den använder ett fast alias."
+    },
+    "previous_target": {
+      "other": "Om en ``instance``-ledtråd finns registreras databasen som den hämtades från i dess :attr:`instance._state.db <django.db.models.Model._state>`. För att matcha Djangos standardbeteende, där relaterade instanser hämtas från samma databas, måste routrar först läsa detta attribut innan de faller tillbaka till ett fast alias."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5f8cbcc0ed13cfe11bbc4aad9b326459:l:sv",
+    "source": {
+      "other": "Using routers"
+    },
+    "target": {
+      "other": "Använda routrar"
+    },
+    "previous_target": {
+      "other": "Använda routrar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:57ed243fccc62f6233ec244340c3d8ee:l:sv",
+    "source": {
+      "other": "Database routers are installed using the :setting:`DATABASE_ROUTERS` setting. This setting defines a list of class names, each specifying a router that should be used by the base router (``django.db.router``)."
+    },
+    "target": {
+      "other": "Installera databasroutrar med inställningen :setting:`DATABASE_ROUTERS`. Den anger en lista med klassnamn för routrar som basroutern (``django.db.router``) ska använda."
+    },
+    "previous_target": {
+      "other": "Databasroutrar installeras med hjälp av inställningen :setting:`DATABASE_ROUTERS`. Den här inställningen definierar en lista med klassnamn som var och en anger en router som ska användas av basroutern (``django.db.router``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c296e0af906b83793f3c83293f4f6beb:l:sv",
+    "source": {
+      "other": "The base router is used by Django's database operations to allocate database usage. Whenever a query needs to know which database to use, it calls the base router, providing a model and a hint (if available). The base router tries each router class in turn until one returns a database suggestion. If no routers return a suggestion, the base router tries the current :attr:`instance._state.db <django.db.models.Model._state>` of the hint instance. If no hint instance was provided, or :attr:`instance._state.db <django.db.models.Model._state>` is ``None``, the base router will allocate the ``default`` database."
+    },
+    "target": {
+      "other": "Djangos databasåtgärder använder basroutern för att välja databas. När en fråga behöver en databas skickar den en modell och, om det finns, ett tips till basroutern. Basroutern frågar routrarna i tur och ordning tills en föreslår en databas. Om ingen gör det försöker basroutern använda databasen i tipsets :attr:`instance._state.db <django.db.models.Model._state>`. Om tipset saknas eller värdet är ``None`` används databasen ``default``."
+    },
+    "previous_target": {
+      "other": "Basroutern används av Djangos databasoperationer för att fördela databasanvändning. När en fråga behöver veta vilken databas som ska användas, anropar den basroutern och tillhandahåller en modell och en ledtråd (om tillgänglig). Basroutern provar varje routerklass i tur och ordning tills en av dem returnerar ett databasförslag. Om inga routrar returnerar ett förslag försöker basroutern med den aktuella :attr:`instance._state.db <django.db.models.Model._state>` i hint-instansen. Om ingen hint-instans tillhandahölls, eller om :attr:`instance._state.db <django.db.models.Model._state>` är ``None``, kommer basroutern att allokera ``default``-databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:82b2fe6c36b2f03752ae4d3bb36055d1:l:sv",
+    "source": {
+      "other": "Example purposes only!"
+    },
+    "target": {
+      "other": "Endast avsett som exempel!"
+    },
+    "previous_target": {
+      "other": "Endast i exempelsyfte!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9bb7f52ee8a48d99ee53f724db3dbbe4:l:sv",
+    "source": {
+      "other": "This example is intended as a demonstration of how the router infrastructure can be used to alter database usage. It intentionally ignores some complex issues in order to demonstrate how routers are used."
+    },
+    "target": {
+      "other": "Exemplet visar hur routerinfrastrukturen kan användas för att styra databasanvändning. Vissa komplicerade frågor har avsiktligt utelämnats för att visa hur routrar används."
+    },
+    "previous_target": {
+      "other": "Detta exempel är avsett som en demonstration av hur routerinfrastrukturen kan användas för att ändra databasanvändningen. Det bortser avsiktligt från vissa komplexa frågor för att visa hur routrar används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d0ff21e703ab00c7a9f362de16dba96a:l:sv",
+    "source": {
+      "other": "This example won't work if any of the models in ``myapp`` contain relationships to models outside of the ``other`` database. :ref:`Cross-database relationships <no_cross_database_relations>` introduce referential integrity problems that Django can't currently handle."
+    },
+    "target": {
+      "other": "Exemplet fungerar inte om någon modell i ``myapp`` har relationer till modeller utanför databasen ``other``. :ref:`Relationer mellan databaser <no_cross_database_relations>` orsakar problem med referensintegritet som Django inte kan hantera för närvarande."
+    },
+    "previous_target": {
+      "other": "Det här exemplet fungerar inte om någon av modellerna i ``myapp`` innehåller relationer till modeller utanför ``andra`` databasen. :ref:`Relationer mellan databaser <no_cross_database_relations>` introducerar problem med referensintegritet som Django för närvarande inte kan hantera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f190776f851b688e8aa273bcb91bc993:l:sv",
+    "source": {
+      "other": "The primary/replica (referred to as master/slave by some databases) configuration described is also flawed -- it doesn't provide any solution for handling replication lag (i.e., query inconsistencies introduced because of the time taken for a write to propagate to the replicas). It also doesn't consider the interaction of transactions with the database utilization strategy."
+    },
+    "target": {
+      "other": "Den beskrivna konfigurationen med primärdatabas och repliker (i vissa databaser kallade master och slave) är också bristfällig. Den hanterar inte replikeringsfördröjning, som kan göra att frågor ger inkonsekventa resultat medan skrivningar sprids till replikerna. Den tar inte heller hänsyn till samspelet mellan transaktioner och strategin för databasanvändning."
+    },
+    "previous_target": {
+      "other": "Den beskrivna konfigurationen med primär/replik (som i vissa databaser kallas master/slave) är också bristfällig - den ger ingen lösning för att hantera replikationsfördröjning (dvs. inkonsekvenser i frågor som uppstår på grund av den tid det tar för en skrivning att spridas till replikerna). Den tar inte heller hänsyn till transaktionernas samspel med strategin för databasutnyttjande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ff15cc7e032b46a08cd6334672a8c2da:l:sv",
+    "source": {
+      "other": "Now we'll need to handle routing. First we want a router that knows to send queries for the ``auth`` and ``contenttypes`` apps to ``auth_db`` (``auth`` models are linked to ``ContentType``, so they must be stored in the same database)::"
+    },
+    "target": {
+      "other": "Nu behöver vi konfigurera routningen. Först skapar vi en router som skickar frågor för apparna ``auth`` och ``contenttypes`` till ``auth_db``. Modellerna i ``auth`` är kopplade till ``ContentType`` och måste därför lagras i samma databas::"
+    },
+    "previous_target": {
+      "other": "Nu måste vi hantera routning. Först vill vi ha en router som vet att skicka frågor för apparna ``auth`` och ``contenttypes`` till ``auth_db`` (``auth`` modeller är länkade till ``ContentType``, så de måste lagras i samma databas)::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9934a72d8492521cba1c8fcf344fe94:l:sv",
+    "source": {
+      "other": "And we also want a router that sends all other apps to the primary/replica configuration, and randomly chooses a replica to read from::"
+    },
+    "target": {
+      "other": "Sedan skapar vi en router som skickar alla andra appar till konfigurationen med primärdatabas och repliker och väljer slumpmässigt en replik för läsning::"
+    },
+    "previous_target": {
+      "other": "Och vi vill också ha en router som skickar alla andra appar till konfigurationen primär/replika och slumpmässigt väljer en replika att läsa från::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b1d238fb7786109b07bacc9c8d08867:l:sv",
+    "source": {
+      "other": "Finally, in the settings file, we add the following (substituting ``path.to.`` with the actual Python path to the module(s) where the routers are defined)::"
+    },
+    "target": {
+      "other": "Lägg till följande i inställningsfilen. Ersätt ``path.to.`` med den faktiska Python-sökvägen till modulen eller modulerna där routrarna definieras::"
+    },
+    "previous_target": {
+      "other": "Slutligen lägger vi till följande i inställningsfilen (ersätter ``path.to.`` med den faktiska Python-sökvägen till den eller de moduler där routrarna definieras)::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:82ac3e125ad4f84ed295d50aa10fbfc7:l:sv",
+    "source": {
+      "other": "The order in which routers are processed is significant. Routers will be queried in the order they are listed in the :setting:`DATABASE_ROUTERS` setting. In this example, the ``AuthRouter`` is processed before the ``PrimaryReplicaRouter``, and as a result, decisions concerning the models in ``auth`` are processed before any other decision is made. If the :setting:`DATABASE_ROUTERS` setting listed the two routers in the other order, ``PrimaryReplicaRouter.allow_migrate()`` would be processed first. The catch-all nature of the PrimaryReplicaRouter implementation would mean that all models would be available on all databases."
+    },
+    "target": {
+      "other": "Ordningen på routrarna spelar roll. De anropas i den ordning de står i :setting:`DATABASE_ROUTERS`. I exemplet anropas ``AuthRouter`` före ``PrimaryReplicaRouter``. Därför hanteras modellerna i ``auth`` först. Om routrarna stod i omvänd ordning skulle ``PrimaryReplicaRouter.allow_migrate()`` anropas först. Eftersom den implementationen hanterar alla modeller skulle alla modeller då bli tillgängliga i alla databaser."
+    },
+    "previous_target": {
+      "other": "Den ordning i vilken routrarna behandlas är viktig. Routrar kommer att efterfrågas i den ordning de listas i :setting:`DATABASE_ROUTERS`. I det här exemplet bearbetas ``AuthRouter`` före ``PrimaryReplicaRouter``, vilket innebär att beslut som rör modellerna i ``auth`` bearbetas innan något annat beslut fattas. Om inställningen :setting:`DATABASE_ROUTERS` hade listat de två routrarna i en annan ordning skulle ``PrimaryReplicaRouter.allow_migrate()`` bearbetas först. PrimaryReplicaRouter-implementeringens catch-all-karaktär skulle innebära att alla modeller skulle vara tillgängliga i alla databaser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d651614ee191baeb379cba6aab3cb4cb:l:sv",
+    "source": {
+      "other": "With this setup installed, and all databases migrated as per :ref:`synchronizing_multiple_databases`, let's run some Django code:"
+    },
+    "target": {
+      "other": "När konfigurationen är installerad och alla databaser har migrerats enligt :ref:`synkronisera flera databaser <synchronizing_multiple_databases>` kan du köra Django-kod:"
+    },
+    "previous_target": {
+      "other": "Med denna konfiguration installerad, och alla databaser migrerade enligt :ref:`synkronisering av flera databaser <synchronizing_multiple_databases>`, kör vi lite Django-kod:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b03e0203526795652f4392ab505ec27d:l:sv",
+    "source": {
+      "other": "This example defined a router to handle interaction with models from the ``auth`` app, and other routers to handle interaction with all other apps. If you left your ``default`` database empty and don't want to define a catch-all database router to handle all apps not otherwise specified, your routers must handle the names of all apps in :setting:`INSTALLED_APPS` before you migrate. See :ref:`contrib_app_multiple_databases` for information about contrib apps that must be together in one database."
+    },
+    "target": {
+      "other": "Exemplet använder en router för modellerna i appen ``auth`` och andra routrar för övriga appar. Om databasen ``default`` är tom och du inte vill ha en router som hanterar alla appar som inte specificerats på annat sätt måste routrarna hantera namnen på samtliga appar i :setting:`INSTALLED_APPS` innan du migrerar. Information om Django-appar som måste ligga i samma databas finns i :ref:`contrib_app_multiple_databases`."
+    },
+    "previous_target": {
+      "other": "I det här exemplet definierades en router för att hantera interaktion med modeller från appen ``auth`` och andra routrar för att hantera interaktion med alla andra appar. Om du har lämnat din ``default``-databas tom och inte vill definiera en allomfattande databasrouter för att hantera alla appar som inte anges på annat sätt, måste dina routrar hantera namnen på alla appar i :setting:`INSTALLED_APPS` innan du migrerar. Se :ref:`contrib_app_multiple_databases` för information om contrib-appar som måste vara samlade i en databas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d6e353103e54dcdc02aa9da1a603463:l:sv",
+    "source": {
+      "other": "Manually selecting a database"
+    },
+    "target": {
+      "other": "Välja databas manuellt"
+    },
+    "previous_target": {
+      "other": "Manuellt val av databas"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d6597584562e1b925d198950e1602d53:l:sv",
+    "source": {
+      "other": "Django also provides an API that allows you to maintain complete control over database usage in your code. A manually specified database allocation will take priority over a database allocated by a router."
+    },
+    "target": {
+      "other": "Django har också ett API som ger dig full kontroll över vilken databas koden använder. En databas som anges manuellt prioriteras framför den som en router väljer."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller också ett API som gör att du kan behålla fullständig kontroll över databasanvändningen i din kod. En manuellt angiven databasallokering kommer att prioriteras framför en databas som allokerats av en router."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a0e050afd67aab0ebf5f5c7eff9a499d:l:sv",
+    "source": {
+      "other": "Manually selecting a database for a ``QuerySet``"
+    },
+    "target": {
+      "other": "Välja databas manuellt för en ``QuerySet``"
+    },
+    "previous_target": {
+      "other": "Manuellt val av databas för en ``QuerySet``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:336bd92e8f428745e54487df7d090068:l:sv",
+    "source": {
+      "other": "You can select the database for a ``QuerySet`` at any point in the ``QuerySet`` \"chain.\" Call ``using()`` on the ``QuerySet`` to get another ``QuerySet`` that uses the specified database."
+    },
+    "target": {
+      "other": "Du kan välja databas för en ``QuerySet`` när som helst i kedjan av ``QuerySet``-anrop. Anropa ``using()`` på frågeuppsättningen för att få en ny ``QuerySet`` som använder den angivna databasen."
+    },
+    "previous_target": {
+      "other": "Du kan välja databas för ett ``QuerySet`` när som helst i ``QuerySet`` \"kedjan\" Anropa ``using()`` på ``QuerySet`` för att få ett annat ``QuerySet`` som använder den angivna databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1889e0ef8c077ba51d899e0663497808:l:sv",
+    "source": {
+      "other": "``using()`` takes a single argument: the alias of the database on which you want to run the query. For example:"
+    },
+    "target": {
+      "other": "``using()`` tar ett argument: aliaset för databasen där frågan ska köras. Till exempel:"
+    },
+    "previous_target": {
+      "other": "``using()`` tar ett enda argument: aliaset för den databas som du vill köra frågan på. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:76a0f0818a0a141f9f42c6e3178eb6c2:l:sv",
+    "source": {
+      "other": "Selecting a database for ``save()``"
+    },
+    "target": {
+      "other": "Välja databas för ``save()``"
+    },
+    "previous_target": {
+      "other": "Välja en databas för ``save()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:754ff47b7dd4badf25dee7f10d7273b7:l:sv",
+    "source": {
+      "other": "Use the ``using`` keyword to ``Model.save()`` to specify to which database the data should be saved."
+    },
+    "target": {
+      "other": "Ange nyckelordet ``using`` i ``Model.save()`` för att välja vilken databas data ska sparas i."
+    },
+    "previous_target": {
+      "other": "Använd nyckelordet ``using`` till ``Model.save()`` för att ange till vilken databas data ska sparas."
+    },
+    "readback_verified": true
   }
 ]
