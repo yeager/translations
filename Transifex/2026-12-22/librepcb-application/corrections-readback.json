@@ -2749,5 +2749,159 @@
     "expected": "Lödöar bör ha minst %1 avstånd till ritade objekt på screentryckslagret, eftersom objekten annars beskärs vid Gerber-export när lagret används som screentryck.",
     "actual": "Lödöar bör ha minst %1 avstånd till ritade objekt på screentryckslagret, eftersom objekten annars beskärs vid Gerber-export när lagret används som screentryck.",
     "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:0934b1c4aa9dec918d7dd1ccac92ab77",
+    "source": "There's no stop mask opening enabled on the pad, so the copper pad will be covered by solder resist and is thus not functional. This is very unusual, you should double-check if this is really what you want.",
+    "expected": "Ingen öppning i lödmasken är aktiverad för lödön, så den täcks av lödmask och blir därmed obrukbar. Det är mycket ovanligt. Kontrollera att det verkligen är avsiktligt.",
+    "actual": "Ingen öppning i lödmasken är aktiverad för lödön, så den täcks av lödmask och blir därmed obrukbar. Det är mycket ovanligt. Kontrollera att det verkligen är avsiktligt.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:0d98be00b3c70b7bc0a4eff6b0e8e778",
+    "source": "There is a custom copper clearance enabled on the pad, which is unusual for pads which do not represent a fiducial. Note that the clearance value from the board design rules is applied to all pads anyway, thus manual clearance values are usually not needed. If this pad is a fiducial, make sure to set its function to the corresponding value.",
+    "expected": "Ett eget kopparavstånd har angetts för lödön. Det är ovanligt för lödöar som inte används som referenspunkter. Kortets designregler anger redan kopparavstånd för alla lödöar, så egna värden behövs vanligtvis inte. Om lödön är en referenspunkt ska du ange motsvarande funktion.",
+    "actual": "Ett eget kopparavstånd har angetts för lödön. Det är ovanligt för lödöar som inte används som referenspunkter. Kortets designregler anger redan kopparavstånd för alla lödöar, så egna värden behövs vanligtvis inte. Om lödön är en referenspunkt ska du ange motsvarande funktion.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:6dcf6732d8fb813d3ed6d4a8f3d71719",
+    "source": "The SMT pad has solder paste enabled, but its function indicates that there's no lead to be soldered on it (e.g. a fiducial). Usually solder paste is not desired on such special pads which won't be soldered.",
+    "expected": "Lödpasta är aktiverad för SMT-lödön, men dess funktion anger att ingen anslutning ska lödas fast där (t.ex. om den är en referenspunkt). Vanligtvis ska sådana speciallödöar, som inte löds fast, inte ha lödpasta.",
+    "actual": "Lödpasta är aktiverad för SMT-lödön, men dess funktion anger att ingen anslutning ska lödas fast där (t.ex. om den är en referenspunkt). Vanligtvis ska sådana speciallödöar, som inte löds fast, inte ha lödpasta.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:3bc3a9138e38ab8cdd263640d72072a4",
+    "source": "The SMT pad has no solder paste enabled, which is unusual since without solder paste the pad cannot be reflow soldered. Only use this if there's no lead to be soldered on that pad, or if you have drawn a manual solder paste area.",
+    "expected": "Ingen lödpasta är aktiverad för SMT-lödön, vilket är ovanligt. Utan lödpasta går det inte att löda fast lödön genom omsmältning. Använd bara detta om ingen anslutning ska lödas fast där eller om du har ritat ett eget lödpastaområde.",
+    "actual": "Ingen lödpasta är aktiverad för SMT-lödön, vilket är ovanligt. Utan lödpasta går det inte att löda fast lödön genom omsmältning. Använd bara detta om ingen anslutning ska lödas fast där eller om du har ritat ett eget lödpastaområde.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:da10d2990b96cab145b2b2a3937718fb",
+    "source": "At least one signal of this component has a forced net set, which is very unusual and can cause serious troubles if not used intentionally.\n\nPlease consult the user manual to ensure this is what you want. If you're unsure, clear the forced net on all component signals.",
+    "expected": "Minst en signal i komponenten har tilldelats ett tvingat nät. Det är mycket ovanligt och kan orsaka allvarliga problem om det inte är avsiktligt.\n\nLäs användarhandboken för att kontrollera att detta är avsiktligt. Om du är osäker tar du bort det tvingade nätet från alla komponentsignaler.",
+    "actual": "Minst en signal i komponenten har tilldelats ett tvingat nät. Det är mycket ovanligt och kan orsaka allvarliga problem om det inte är avsiktligt.\n\nLäs användarhandboken för att kontrollera att detta är avsiktligt. Om du är osäker tar du bort det tvingade nätet från alla komponentsignaler.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:147d5efe8060a04630c6ef355727a3d4",
+    "source": "Suspicious function of pad '%1' in '%2'",
+    "expected": "Misstänkt funktion för lödön '%1' i '%2'",
+    "actual": "Misstänkt funktion för lödön '%1' i '%2'",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:3403cae133af0e4514f6a3ec0942faad",
+    "source": "The configured pad function does not match other properties of the pad and thus looks suspicious. Possible reasons:\n\n - Function is intended for THT pads but pad is SMT\n - Function is intended for SMT pads but pad is THT\n - Function is electrical but pad is not connected\n - Function is fiducial but pad is connected",
+    "expected": "Lödöns angivna funktion stämmer inte med dess övriga egenskaper. Möjliga orsaker:\n\n - Funktionen är avsedd för genomgående lödöar (THT), men lödön är ytmonterad (SMT)\n - Funktionen är avsedd för ytmonterade lödöar (SMT), men lödön är genomgående (THT)\n - Funktionen är elektrisk, men lödön är inte ansluten\n - Lödön är en referenspunkt, men den är ansluten",
+    "actual": "Lödöns angivna funktion stämmer inte med dess övriga egenskaper. Möjliga orsaker:\n\n - Funktionen är avsedd för genomgående lödöar (THT), men lödön är ytmonterad (SMT)\n - Funktionen är avsedd för ytmonterade lödöar (SMT), men lödön är genomgående (THT)\n - Funktionen är elektrisk, men lödön är inte ansluten\n - Lödön är en referenspunkt, men den är ansluten",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:340a3ae5569e26a1f151a2478fb46cf4",
+    "source": "Origin not in center",
+    "expected": "Origo ligger inte i mitten",
+    "actual": "Origo ligger inte i mitten",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:4df58e625459cc423e2f14ee6e378377",
+    "source": "The THT pad has solder paste enabled, which is very unusual since through-hole components are usually not reflow soldered. Also the solder paste could flow into the pads hole, possibly causing troubles during THT assembly. Double-check if this is really what you want.",
+    "expected": "Lödpasta är aktiverad för THT-lödön, vilket är mycket ovanligt eftersom hålmonterade komponenter normalt inte löds genom omsmältning. Pastan kan dessutom rinna in i lödöns hål och orsaka problem vid THT-montering. Kontrollera att detta är avsiktligt.",
+    "actual": "Lödpasta är aktiverad för THT-lödön, vilket är mycket ovanligt eftersom hålmonterade komponenter normalt inte löds genom omsmältning. Pastan kan dessutom rinna in i lödöns hål och orsaka problem vid THT-montering. Kontrollera att detta är avsiktligt.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:d6e3cac6657e84e0f7a6ef35cb09848f",
+    "source": "The function of the pad is not specified, which could lead to inaccurate or wrong data in exports (e.g. pick&place files). Also the automatic checks can detect more potential issues if the function is specified. Thus it's recommended to explicitly specify the function of each pad.",
+    "expected": "Lödöns funktion har inte angetts. Det kan leda till felaktiga exportdata, till exempel i komponentplaceringsfiler. Automatiska kontroller kan också upptäcka fler möjliga problem om funktionen anges. Ange därför uttryckligen en funktion för varje lödö.",
+    "actual": "Lödöns funktion har inte angetts. Det kan leda till felaktiga exportdata, till exempel i komponentplaceringsfiler. Automatiska kontroller kan också upptäcka fler möjliga problem om funktionen anges. Ange därför uttryckligen en funktion för varje lödö.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:16cc2680b0b3d6ce438b39161ea611f2",
+    "source": "Failed to write STEP file.",
+    "expected": "Det gick inte att skriva STEP-filen.",
+    "actual": "Det gick inte att skriva STEP-filen.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:bf3218d0614f57fdd52725eedcb70413",
+    "source": "Not Specified",
+    "expected": "Inte angivet",
+    "actual": "Inte angivet",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:d6b076995619cafee0144de29ef468e0",
+    "source": "Clear",
+    "expected": "Genomskinlig",
+    "actual": "Genomskinlig",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:1749b9e3b78ac95a5358cf63cf938989",
+    "source": "Green",
+    "expected": "Grön",
+    "actual": "Grön",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:b38b060e6705d933d994f5de5ce65fc2",
+    "source": "Pick&Place CSV",
+    "expected": "Komponentplacering (CSV)",
+    "actual": "Komponentplacering (CSV)",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:2da76f1966c36d6703e45cbbb54841ca",
+    "source": "Pick&Place",
+    "expected": "Komponentplacering",
+    "actual": "Komponentplacering",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:00db61d09b9adbeecb033d398b25216d",
+    "source": "Return",
+    "expected": "Retur",
+    "actual": "Retur",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:6a2b478891a9b80f0332b96c2a9e2a62",
+    "source": "Value must be 0..1!",
+    "expected": "Värdet måste ligga mellan 0 och 1!",
+    "actual": "Värdet måste ligga mellan 0 och 1!",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:a97718844f4072109c32f171fd8efaf2",
+    "source": "No default %1 defined.",
+    "expected": "Standardvärde för %1 saknas.",
+    "actual": "Standardvärde för %1 saknas.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:e7b8fb72bf33da6c0b64fbd836d16625",
+    "source": "Power",
+    "expected": "Matning",
+    "actual": "Matning",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:0258d5a7e25848576fb6d2490ed2ebf4",
+    "source": "The font \"%1\" does not exist in the font pool.",
+    "expected": "Teckensnittet \"%1\" finns inte i teckensnittssamlingen.",
+    "actual": "Teckensnittet \"%1\" finns inte i teckensnittssamlingen.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:413376fe65aa1f3dd70ba96b4f422b55",
+    "source": "String is not a valid UUID: \"%1\"",
+    "expected": "Ogiltig UUID-sträng: \"%1\"",
+    "actual": "Ogiltig UUID-sträng: \"%1\"",
+    "match": true
   }
 ]

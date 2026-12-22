@@ -1,0 +1,119 @@
+row	id	context	source	swedish	decision
+1001	o:librepcb:p:librepcb-application:r:librepcb:s:d32c96ad863a851eabcdab528d77ed37	MsgPadStopMaskOff	Solder resist on pad '%1' in '%2'	Lödmask på lödön '%1' i '%2'	reviewed; translation retained
+1002	o:librepcb:p:librepcb-application:r:librepcb:s:0934b1c4aa9dec918d7dd1ccac92ab77	MsgPadStopMaskOff	There's no stop mask opening enabled on the pad, so the copper pad will be covered by solder resist and is thus not functional. This is very unusual, you should double-check if this is really what you want.	Ingen öppning i lödmasken är aktiverad för lödön, så den täcks av lödmask och blir därmed obrukbar. Det är mycket ovanligt. Kontrollera att det verkligen är avsiktligt.	corrected; submitted and API readback verified
+1003	o:librepcb:p:librepcb-application:r:librepcb:s:02714475a198c18b40fa6c069d96ffad	MsgPadWithCopperClearance	Copper clearance >0 on pad '%1' in '%2'	Kopparavstånd >0 på lödön '%1' i '%2'	reviewed; translation retained
+1004	o:librepcb:p:librepcb-application:r:librepcb:s:0d98be00b3c70b7bc0a4eff6b0e8e778	MsgPadWithCopperClearance	There is a custom copper clearance enabled on the pad, which is unusual for pads which do not represent a fiducial. Note that the clearance value from the board design rules is applied to all pads anyway, thus manual clearance values are usually not needed. If this pad is a fiducial, make sure to set its function to the corresponding value.	Ett eget kopparavstånd har angetts för lödön. Det är ovanligt för lödöar som inte används som referenspunkter. Kortets designregler anger redan kopparavstånd för alla lödöar, så egna värden behövs vanligtvis inte. Om lödön är en referenspunkt ska du ange motsvarande funktion.	corrected; submitted and API readback verified
+1005	o:librepcb:p:librepcb-application:r:librepcb:s:3b8e92f3fd077682ab0cfeb79aeef8b7	MsgSmtPadWithSolderPaste	Solder paste on SMT pad '%1' in '%2'	Lödpasta på SMT-lödön '%1' i '%2'	reviewed; translation retained
+1006	o:librepcb:p:librepcb-application:r:librepcb:s:6dcf6732d8fb813d3ed6d4a8f3d71719	MsgSmtPadWithSolderPaste	The SMT pad has solder paste enabled, but its function indicates that there's no lead to be soldered on it (e.g. a fiducial). Usually solder paste is not desired on such special pads which won't be soldered.	Lödpasta är aktiverad för SMT-lödön, men dess funktion anger att ingen anslutning ska lödas fast där (t.ex. om den är en referenspunkt). Vanligtvis ska sådana speciallödöar, som inte löds fast, inte ha lödpasta.	corrected; submitted and API readback verified
+1007	o:librepcb:p:librepcb-application:r:librepcb:s:ef2f321f825fed9c5b37a61aa39e9dee	MsgSmtPadWithoutSolderPaste	No solder paste on SMT pad '%1' in '%2'	Ingen lödpasta på SMT-lödön '%1' i '%2'	reviewed; translation retained
+1008	o:librepcb:p:librepcb-application:r:librepcb:s:3bc3a9138e38ab8cdd263640d72072a4	MsgSmtPadWithoutSolderPaste	The SMT pad has no solder paste enabled, which is unusual since without solder paste the pad cannot be reflow soldered. Only use this if there's no lead to be soldered on that pad, or if you have drawn a manual solder paste area.	Ingen lödpasta är aktiverad för SMT-lödön, vilket är ovanligt. Utan lödpasta går det inte att löda fast lödön genom omsmältning. Använd bara detta om ingen anslutning ska lödas fast där eller om du har ritat ett eget lödpastaområde.	corrected; submitted and API readback verified
+1009	o:librepcb:p:librepcb-application:r:librepcb:s:2611ffda006f9838026fdfc13f098779	MsgSuspiciousAssemblyType	Suspicious assembly type	Misstänkt monteringstyp	reviewed; translation retained
+1010	o:librepcb:p:librepcb-application:r:librepcb:s:684793cd9490c92508b4d2803b2cea4b	MsgSuspiciousAssemblyType	The specified assembly type differs from the assembly type which is auto-detected from the footprint contents. Double-check if the specified assembly type is really correct.	Den angivna monteringstypen skiljer sig från den som identifierats automatiskt utifrån komponentavtrycket. Kontrollera att den angivna typen är korrekt.	reviewed; translation retained
+1011	o:librepcb:p:librepcb-application:r:librepcb:s:30e2689fd929c0491878bd9af846c9fc	MsgSuspiciousForcedNets	Suspicious use of forced nets	Misstänkt användning av tvångsnät	reviewed; translation retained
+1012	o:librepcb:p:librepcb-application:r:librepcb:s:da10d2990b96cab145b2b2a3937718fb	MsgSuspiciousForcedNets	"At least one signal of this component has a forced net set, which is very unusual and can cause serious troubles if not used intentionally.
+
+Please consult the user manual to ensure this is what you want. If you're unsure, clear the forced net on all component signals."	"Minst en signal i komponenten har tilldelats ett tvingat nät. Det är mycket ovanligt och kan orsaka allvarliga problem om det inte är avsiktligt.
+
+Läs användarhandboken för att kontrollera att detta är avsiktligt. Om du är osäker tar du bort det tvingade nätet från alla komponentsignaler."	corrected; submitted and API readback verified
+1013	o:librepcb:p:librepcb-application:r:librepcb:s:147d5efe8060a04630c6ef355727a3d4	MsgSuspiciousPadFunction	Suspicious function of pad '%1' in '%2'	Misstänkt funktion för lödön '%1' i '%2'	corrected; submitted and API readback verified
+1014	o:librepcb:p:librepcb-application:r:librepcb:s:3403cae133af0e4514f6a3ec0942faad	MsgSuspiciousPadFunction	"The configured pad function does not match other properties of the pad and thus looks suspicious. Possible reasons:
+
+ - Function is intended for THT pads but pad is SMT
+ - Function is intended for SMT pads but pad is THT
+ - Function is electrical but pad is not connected
+ - Function is fiducial but pad is connected"	"Lödöns angivna funktion stämmer inte med dess övriga egenskaper. Möjliga orsaker:
+
+ - Funktionen är avsedd för genomgående lödöar (THT), men lödön är ytmonterad (SMT)
+ - Funktionen är avsedd för ytmonterade lödöar (SMT), men lödön är genomgående (THT)
+ - Funktionen är elektrisk, men lödön är inte ansluten
+ - Lödön är en referenspunkt, men den är ansluten"	corrected; submitted and API readback verified
+1015	o:librepcb:p:librepcb-application:r:librepcb:s:340a3ae5569e26a1f151a2478fb46cf4	MsgSymbolOriginNotInCenter	Origin not in center	Origo ligger inte i mitten	corrected; submitted and API readback verified
+1016	o:librepcb:p:librepcb-application:r:librepcb:s:5822a49d2804f181a3bf8d1b3b0937f0	MsgSymbolOriginNotInCenter	"Generally the origin (0, 0) should be in the center of the symbol body (roughly, mapped to grid). It's not recommended to have it at pin-1 coordinate, top-left or something like that.
+
+It looks like this rule is not followed in this symbol. However, for irregular symbol shapes this warning may not be justified. In such cases, just approve it."	"Origo (0, 0) bör i allmänhet ligga ungefär mitt i symbolkroppen och vara anpassat till rutnätet. Placera det helst inte vid stift 1, i övre vänstra hörnet eller liknande.
+
+Regeln verkar inte följas för denna symbol. För oregelbundna symbolformer kan varningen dock vara omotiverad. I så fall kan du godkänna den."	reviewed; translation retained
+1017	o:librepcb:p:librepcb-application:r:librepcb:s:62b8fafc15cecd83b738f16cb8056853	MsgSymbolPinNotOnGrid	Pin not on %1mm grid: '%2'	Stiftet ligger inte på rutnätet med %1 mm delning: '%2'	reviewed; translation retained
+1018	o:librepcb:p:librepcb-application:r:librepcb:s:bf6dc6e476fc7724705e5d62d0978fd9	MsgSymbolPinNotOnGrid	Every pin must be placed exactly on the %1mm grid, otherwise it cannot be connected in the schematic editor.	Varje stift måste placeras exakt på rutnätet med %1 mm delning för att kunna anslutas i schemaredigeraren.	reviewed; translation retained
+1019	o:librepcb:p:librepcb-application:r:librepcb:s:ba3d24d65271e2cdd6ccd2209c39a75a	MsgThtPadWithSolderPaste	Solder paste on THT pad '%1' in '%2'	Lödpasta på THT-lödön '%1' i '%2'	reviewed; translation retained
+1020	o:librepcb:p:librepcb-application:r:librepcb:s:4df58e625459cc423e2f14ee6e378377	MsgThtPadWithSolderPaste	The THT pad has solder paste enabled, which is very unusual since through-hole components are usually not reflow soldered. Also the solder paste could flow into the pads hole, possibly causing troubles during THT assembly. Double-check if this is really what you want.	Lödpasta är aktiverad för THT-lödön, vilket är mycket ovanligt eftersom hålmonterade komponenter normalt inte löds genom omsmältning. Pastan kan dessutom rinna in i lödöns hål och orsaka problem vid THT-montering. Kontrollera att detta är avsiktligt.	corrected; submitted and API readback verified
+1021	o:librepcb:p:librepcb-application:r:librepcb:s:a9bb3745d5eee59137da851bd44e5555	MsgUnspecifiedPadFunction	Unspecified function of pad '%1' in '%2'	Ospecificerad funktion för lödön '%1' i '%2'	reviewed; translation retained
+1022	o:librepcb:p:librepcb-application:r:librepcb:s:d6e3cac6657e84e0f7a6ef35cb09848f	MsgUnspecifiedPadFunction	The function of the pad is not specified, which could lead to inaccurate or wrong data in exports (e.g. pick&place files). Also the automatic checks can detect more potential issues if the function is specified. Thus it's recommended to explicitly specify the function of each pad.	Lödöns funktion har inte angetts. Det kan leda till felaktiga exportdata, till exempel i komponentplaceringsfiler. Automatiska kontroller kan också upptäcka fler möjliga problem om funktionen anges. Ange därför uttryckligen en funktion för varje lödö.	corrected; submitted and API readback verified
+1023	o:librepcb:p:librepcb-application:r:librepcb:s:51375669fc8cc9a73ead9fa7ce5d2e7e	MsgUnspecifiedPadFunction	However, the image data of a PCB is not affected by the pad function.	Kortets bilddata påverkas dock inte av lödöns funktion.	reviewed; translation retained
+1024	o:librepcb:p:librepcb-application:r:librepcb:s:007444838d02648e4f7e257dce57024d	MsgUnusedCustomPadOutline	Unused custom outline of pad '%1' in '%2'	Oanvänd anpassad kontur för lödön '%1' i '%2'	reviewed; translation retained
+1025	o:librepcb:p:librepcb-application:r:librepcb:s:aa28bef306c782fa3c39b5fad6a78871	MsgUnusedCustomPadOutline	The pad has set a custom outline but it isn't used as the shape. So it has no effect and should be removed to avoid confusion.	Lödön har en anpassad kontur som inte används som form. Konturen har därför ingen effekt och bör tas bort för att undvika förvirring.	reviewed; translation retained
+1026	o:librepcb:p:librepcb-application:r:librepcb:s:9f688e0907d36c2371cd1aa303d2acd8	MsgUselessZone	Useless keepout zone in '%2'	Spärrzonen i '%2' har ingen effekt	reviewed; translation retained
+1027	o:librepcb:p:librepcb-application:r:librepcb:s:ff0601124b3991048598ec32b4481e17	MsgUselessZone	The keepout zone has no layer or rule enabled so it has no effect. Either correct its properties or remove it from the footprint.	Ingen lager- eller regelinställning är aktiverad för spärrzonen, så den har ingen effekt. Rätta dess egenskaper eller ta bort den från komponentavtrycket.	reviewed; translation retained
+1028	o:librepcb:p:librepcb-application:r:librepcb:s:81ee968c115f8d375868d24c11debbd5	MsgWrongFootprintTextLayer	Layer of '%1' in '%2' is not '%3'	Lagret för '%1' i '%2' är inte '%3'	reviewed; translation retained
+1029	o:librepcb:p:librepcb-application:r:librepcb:s:95b126c8fa57f1abba959fccebf46370	MsgWrongFootprintTextLayer	The text element '%1' should normally be on layer '%2'.	Textelementet '%1' ska normalt vara på lagret '%2'.	reviewed; translation retained
+1030	o:librepcb:p:librepcb-application:r:librepcb:s:d930e4d8f581697f0a14f4e419ded096	MsgWrongSymbolTextLayer	Layer of '%1' is not '%2'	Lagret för '%1' är inte '%2'	reviewed; translation retained
+1031	o:librepcb:p:librepcb-application:r:librepcb:s:3ff0574f519a9958e9bb31eca2f75432	MsgWrongSymbolTextLayer	The text element '%1' should normally be on layer '%2'.	Textelementet '%1' ska normalt vara på lagret '%2'.	reviewed; translation retained
+1032	o:librepcb:p:librepcb-application:r:librepcb:s:7386b1d97cedb42c1bed484b3e9917eb	NetlistOutputJob	Netlist	Nätlista	reviewed; translation retained
+1033	o:librepcb:p:librepcb-application:r:librepcb:s:16cc2680b0b3d6ce438b39161ea611f2	OccModel	Failed to write STEP file.	Det gick inte att skriva STEP-filen.	corrected; submitted and API readback verified
+1034	o:librepcb:p:librepcb-application:r:librepcb:s:cc4ce96c0caeef26f6e87bcb07a23a6b	OccModel	Failed to read STEP file!	Det gick inte att läsa STEP-filen!	reviewed; translation retained
+1035	o:librepcb:p:librepcb-application:r:librepcb:s:bf3218d0614f57fdd52725eedcb70413	Pad	Not Specified	Inte angivet	corrected; submitted and API readback verified
+1036	o:librepcb:p:librepcb-application:r:librepcb:s:79e851435e4b5624c966f9c91277c48c	Pad	Standard Pad (soldered)	Standardlödö (lödd)	reviewed; translation retained
+1037	o:librepcb:p:librepcb-application:r:librepcb:s:c4c4df774173655c08052ea7ab3dced3	Pad	Press-Fit Pad (THT, soldered)	Pressfit-lödö (THT, lödd)	reviewed; translation retained
+1038	o:librepcb:p:librepcb-application:r:librepcb:s:32df944b4242bbd42d22074383f3dad4	Pad	Thermal Pad (SMT, soldered)	Termisk lödö (SMT, lödd)	reviewed; translation retained
+1039	o:librepcb:p:librepcb-application:r:librepcb:s:2824340cf9d574f3134aed70c4abe246	Pad	BGA Pad (SMT, soldered)	BGA-lödö (SMT, lödd)	reviewed; translation retained
+1040	o:librepcb:p:librepcb-application:r:librepcb:s:675bf20d3e9d749c8a0305885132de6a	Pad	Edge Connector Pad (SMT, no soldering)	Lödö för kantkontakt (SMT, utan lödning)	reviewed; translation retained
+1041	o:librepcb:p:librepcb-application:r:librepcb:s:2806ae62821495b751a00a0a123ab2a5	Pad	Test Pad (SMT, no soldering)	Testlödö (SMT, utan lödning)	reviewed; translation retained
+1042	o:librepcb:p:librepcb-application:r:librepcb:s:2179218251b18cedcbf479a5bb8928a8	Pad	Local Footprint Fiducial (SMT, no soldering)	Lokal referenspunkt på komponentavtrycket (SMT, utan lödning)	reviewed; translation retained
+1043	o:librepcb:p:librepcb-application:r:librepcb:s:34474712e8ee64cef830dddbf61ca7ce	Pad	Global Board Fiducial (SMT, no soldering)	Global referenspunkt på kortet (SMT, utan lödning)	reviewed; translation retained
+1044	o:librepcb:p:librepcb-application:r:librepcb:s:827916f4a4a98695bc27c955609f2019	Path	Path doesn't contain vertices!	Sökvägen innehåller inga hörnpunkter!	reviewed; translation retained
+1045	o:librepcb:p:librepcb-application:r:librepcb:s:33a43262d23425a272472271b8633654	Path	Path is not fillable or contains arcs!	Sökvägen är inte fyllbar eller innehåller bågar!	reviewed; translation retained
+1046	o:librepcb:p:librepcb-application:r:librepcb:s:0e83720d80b35f0332f2aac1dcd6191d	PcbColor	Black	Svart	reviewed; translation retained
+1047	o:librepcb:p:librepcb-application:r:librepcb:s:cc07a0750f1af4524fef4f0f5bcf307d	PcbColor	Black Matte	Svart matt	reviewed; translation retained
+1048	o:librepcb:p:librepcb-application:r:librepcb:s:64e7fb1996cb62d9d166fe15c1728481	PcbColor	Blue	Blå	reviewed; translation retained
+1049	o:librepcb:p:librepcb-application:r:librepcb:s:d6b076995619cafee0144de29ef468e0	PcbColor	Clear	Genomskinlig	corrected; submitted and API readback verified
+1050	o:librepcb:p:librepcb-application:r:librepcb:s:1749b9e3b78ac95a5358cf63cf938989	PcbColor	Green	Grön	corrected; submitted and API readback verified
+1051	o:librepcb:p:librepcb-application:r:librepcb:s:fb918c156e732ffe70aec1dc7b704269	PcbColor	Green Matte	Grön matt	reviewed; translation retained
+1052	o:librepcb:p:librepcb-application:r:librepcb:s:3bfec50c59aaa84c600fc1dc874181f3	PcbColor	Purple	Lila	reviewed; translation retained
+1053	o:librepcb:p:librepcb-application:r:librepcb:s:f6258b2227c48220a84374560dcbbd7c	PcbColor	Red	Röd	reviewed; translation retained
+1054	o:librepcb:p:librepcb-application:r:librepcb:s:1377733b8f3308a6c076b4ff44c45002	PcbColor	White	Vit	reviewed; translation retained
+1055	o:librepcb:p:librepcb-application:r:librepcb:s:a905d75b26a81371eac674384d04c59b	PcbColor	Yellow	Gul	reviewed; translation retained
+1056	o:librepcb:p:librepcb-application:r:librepcb:s:27fae153ccb1d39eafd974d57de2a859	PcbColor	Other	Annat	reviewed; translation retained
+1057	o:librepcb:p:librepcb-application:r:librepcb:s:b38b060e6705d933d994f5de5ce65fc2	PickPlaceOutputJob	Pick&Place CSV	Komponentplacering (CSV)	corrected; submitted and API readback verified
+1058	o:librepcb:p:librepcb-application:r:librepcb:s:2da76f1966c36d6703e45cbbb54841ca	PickPlaceOutputJob	Pick&Place	Komponentplacering	corrected; submitted and API readback verified
+1059	o:librepcb:p:librepcb-application:r:librepcb:s:11ee417c34a9ed13734036db8df16a87	ProjectJsonOutputJob	Project Data	Projektdata	reviewed; translation retained
+1060	o:librepcb:p:librepcb-application:r:librepcb:s:00db61d09b9adbeecb033d398b25216d	QShortcut	Return	Retur	corrected; submitted and API readback verified
+1061	o:librepcb:p:librepcb-application:r:librepcb:s:7bf5a5114c18db8acf14e02978dd003d	QShortcut	Ctrl	Ctrl	reviewed; translation retained
+1062	o:librepcb:p:librepcb-application:r:librepcb:s:b8f1e494f1a5c95795ad172e78b763f6	QShortcut	Shift	Skift	reviewed; translation retained
+1063	o:librepcb:p:librepcb-application:r:librepcb:s:1021ddd7f1fa764ad36c1e80b6207ce5	QShortcut	Alt	Alt	reviewed; translation retained
+1064	o:librepcb:p:librepcb-application:r:librepcb:s:876ce189b3ae3655f5b232cf8cf6c7f3	QShortcut	Meta	Meta	reviewed; translation retained
+1065	o:librepcb:p:librepcb-application:r:librepcb:s:c0f92c4cc53a6d06fdcabce539d49a06	Ratio	Value must be >= 0!	Värdet måste vara >= 0!	reviewed; translation retained
+1066	o:librepcb:p:librepcb-application:r:librepcb:s:6a2b478891a9b80f0332b96c2a9e2a62	Ratio	Value must be 0..1!	Värdet måste ligga mellan 0 och 1!	corrected; submitted and API readback verified
+1067	o:librepcb:p:librepcb-application:r:librepcb:s:8da90ee26d43eaef6bfb9ed262be4542	RuleCheckMessage	Hint	Tips	reviewed; translation retained
+1068	o:librepcb:p:librepcb-application:r:librepcb:s:0406b19e8b58cbfc04f2056428bc1a21	RuleCheckMessage	Warning	Varning	reviewed; translation retained
+1069	o:librepcb:p:librepcb-application:r:librepcb:s:c515084493142ccfeaf3551d2aa735f4	RuleCheckMessage	Error	Fel	reviewed; translation retained
+1070	o:librepcb:p:librepcb-application:r:librepcb:s:86a241d237681f167a9430842a69e6d4	SerializableKeyValueMap	"Key ""%1"" defined multiple times."	"Nyckel ""%1"" definierad flera gånger."	reviewed; translation retained
+1071	o:librepcb:p:librepcb-application:r:librepcb:s:a97718844f4072109c32f171fd8efaf2	SerializableKeyValueMap	No default %1 defined.	Standardvärde för %1 saknas.	corrected; submitted and API readback verified
+1072	o:librepcb:p:librepcb-application:r:librepcb:s:eb3fd363086e8750b52f9756eae3b245	SerializableObjectList	"There is no element of type ""%1"" with the UUID ""%2"" in the list."	"Det finns inget element av typen ""%1"" med UUID ""%2"" i listan."	reviewed; translation retained
+1073	o:librepcb:p:librepcb-application:r:librepcb:s:802b0a0deecf1bddce788303b1129baf	SerializableObjectList	"There is no element of type ""%1"" with the name ""%2"" in the list."	"Det finns inget element av typen ""%1"" med namnet ""%2"" i listan."	reviewed; translation retained
+1074	o:librepcb:p:librepcb-application:r:librepcb:s:308375206f48d3c301f1fe7d83cdec65	SignalRole	Passive	Passiv	reviewed; translation retained
+1075	o:librepcb:p:librepcb-application:r:librepcb:s:e7b8fb72bf33da6c0b64fbd836d16625	SignalRole	Power	Matning	corrected; submitted and API readback verified
+1076	o:librepcb:p:librepcb-application:r:librepcb:s:7ce7750d0eb94596cd12c964e886bd33	SignalRole	Input	Ingång	reviewed; translation retained
+1077	o:librepcb:p:librepcb-application:r:librepcb:s:aed85d74a0de422c7b1cf0daa0c20ac5	SignalRole	Output	Utgång	reviewed; translation retained
+1078	o:librepcb:p:librepcb-application:r:librepcb:s:d5e975c8f93a11a2f8b4fb6614214dd7	SignalRole	I/O	I/O	reviewed; translation retained
+1079	o:librepcb:p:librepcb-application:r:librepcb:s:4c82f65bf2c8571f58404b173e71931c	SignalRole	Open Drain	Öppen drain	reviewed; translation retained
+1080	o:librepcb:p:librepcb-application:r:librepcb:s:35c842935878b41afe5d5f3410d4ba28	SimpleString	Invalid name: '%1'	Ogiltigt namn: '%1'	reviewed; translation retained
+1081	o:librepcb:p:librepcb-application:r:librepcb:s:af7746060fc75a03b4a3e9561f3a98a4	SlintHelpers	Required	Obligatoriskt	reviewed; translation retained
+1082	o:librepcb:p:librepcb-application:r:librepcb:s:626610090f09d04b717ab655764553ce	SlintHelpers	Invalid	Ogiltig	reviewed; translation retained
+1083	o:librepcb:p:librepcb-application:r:librepcb:s:b4dd3dc57549d5e33ac8629a35824cb4	SlintHelpers	Duplicate	Dubblett	reviewed; translation retained
+1084	o:librepcb:p:librepcb-application:r:librepcb:s:aaf233eba12f314ae1c1bbbfd33fbc6e	SlintHelpers	Recommended	Rekommenderas	reviewed; translation retained
+1085	o:librepcb:p:librepcb-application:r:librepcb:s:27a63331fce2662769b18a9944118ebe	SlintHelpers	Suffix '%1' missing	Suffixet '%1' saknas	reviewed; translation retained
+1086	o:librepcb:p:librepcb-application:r:librepcb:s:0258d5a7e25848576fb6d2490ed2ebf4	StrokeFontPool	"The font ""%1"" does not exist in the font pool."	"Teckensnittet ""%1"" finns inte i teckensnittssamlingen."	corrected; submitted and API readback verified
+1087	o:librepcb:p:librepcb-application:r:librepcb:s:c9973f52170c5370e34905872c963d1d	Tag	Invalid tag: '%1'	Ogiltig tagg: '%1'	reviewed; translation retained
+1088	o:librepcb:p:librepcb-application:r:librepcb:s:1a368ba22c2502f6081d1a8b0959688e	Toolbox	"Invalid fixed point number string: ""%1"""	"Ogiltig sträng för tal med fast decimalpunkt: ""%1"""	reviewed; translation retained
+1089	o:librepcb:p:librepcb-application:r:librepcb:s:602fa6f0615d261b134db43e3615c3a2	Translated String	SlintHelpersTest	SlintHelpersTest	reviewed; translation retained
+1090	o:librepcb:p:librepcb-application:r:librepcb:s:ceb56ca3b27b6edb0b2b00b043fe63b9	Translated String %1 of %2	SlintHelpersTest	SlintHelpersTest	reviewed; translation retained
+1091	o:librepcb:p:librepcb-application:r:librepcb:s:2574a929223b022c74afd09009a37499	Translated String ‒ With Unicode ☺	SlintHelpersTest	SlintHelpersTest	reviewed; translation retained
+1092	o:librepcb:p:librepcb-application:r:librepcb:s:729e2c8d78f93c90073a0d2973bcfff6	UnknownOutputJob	Unknown	Okänd	reviewed; translation retained
+1093	o:librepcb:p:librepcb-application:r:librepcb:s:e408aa3b848b30268d83a89abe3a7ad1	Untranslated String	SlintHelpersTest	SlintHelpersTest	reviewed; translation retained
+1094	o:librepcb:p:librepcb-application:r:librepcb:s:413376fe65aa1f3dd70ba96b4f422b55	Uuid	"String is not a valid UUID: ""%1"""	"UUID-strängen ""%1"" är ogiltig."	corrected; submitted and API readback verified
+1095	o:librepcb:p:librepcb-application:r:librepcb:s:4391cb75ad60124038d0fd01cf9f07f1	Version	"Invalid version number: ""%1"""	"Ogiltigt versionsnummer: ""%1"""	reviewed; translation retained
+1096	o:librepcb:p:librepcb-application:r:librepcb:s:5cacc304fe9f241361e0c8f07a092790	Workspace	Error	Fel	reviewed; translation retained
+1097	o:librepcb:p:librepcb-application:r:librepcb:s:0b550d0cdf2c29fd9670f94187dce954	Workspace	"Could not open the workspace ""%1"":"	"Kunde inte öppna arbetsytan ""%1"":"	reviewed; translation retained
+1098	o:librepcb:p:librepcb-application:r:librepcb:s:7856e04ee5dc081afc1d4b0f6c86d843	librepcb\:\:ApiEndpoint	Received JSON object is not valid.	Mottaget JSON-objekt är inte giltigt.	reviewed; translation retained
+1099	o:librepcb:p:librepcb-application:r:librepcb:s:933401bae5fd299dc0e3537ca7a429e5	librepcb\:\:ApiEndpoint	Received JSON object does not contain any results.	Mottaget JSON-objekt innehåller inga resultat.	reviewed; translation retained
+1100	o:librepcb:p:librepcb-application:r:librepcb:s:3123efe6159a57f77413a70e321a435f	librepcb\:\:AsyncCopyOperation	"The file or directory ""%1"" exists already."	"Filen eller katalogen ""%1"" finns redan."	reviewed; translation retained
