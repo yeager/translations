@@ -1,0 +1,3 @@
+# Translation-memory review — batch 0029
+
+Exact source matches from the local Weblate, GNOME, and Crowdin Swedish TM exports were checked in application context. Only straightforward UI matches such as `Date` → `Datum`, `Notes` → `Anteckningar`, and `Edit` → `Redigera` were reused. Context-free `Share` candidates were rejected because this key names an expense allocation (`Andel`); generic `Due` matches were rejected because the source view means the server is due to add a recurring entry (`Ska läggas till`). `Income` candidates in plural were not used for a singular label. No uncertain TM candidate was accepted automatically.
