@@ -188535,5 +188535,317 @@
       "other": "``\"port\"``: portnumret att ansluta till på SMTP-värden. Om det utelämnas används standardporten för anslutningsprotokollet beroende på alternativen ``\"use_tls\"`` och ``\"use_ssl\"``: ``587`` för TLS, ``465`` för SSL eller ``25`` för en oskyddad anslutning."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf6816a8dd291328f9a78307c4652c1f:l:sv",
+    "source": {
+      "other": "Although the username is often an email address, it should not be confused with default \"From:\" addresses. Those are defined by the :setting:`DEFAULT_FROM_EMAIL` and :setting:`SERVER_EMAIL` settings."
+    },
+    "target": {
+      "other": "Användarnamnet är ofta en e-postadress, men det ska inte förväxlas med standardadresserna i rubriken ”Från:”. De anges med inställningarna :setting:`DEFAULT_FROM_EMAIL` och :setting:`SERVER_EMAIL`."
+    },
+    "previous_target": {
+      "other": "Även om användarnamnet ofta är en e-postadress får det inte förväxlas med standardadresserna för \"From:\". Dessa definieras av inställningarna :setting:`DEFAULT_FROM_EMAIL` och :setting:`SERVER_EMAIL`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:05ffd2ced3019d2c417c24d4f566d556:l:sv",
+    "source": {
+      "other": "``\"use_tls\"`` or ``\"use_ssl\"``: set one of these options to ``True`` to connect to the SMTP server using a secure protocol -- ``\"use_tls\"`` for explicit TLS or ``\"use_ssl\"`` for SSL (implicit TLS)."
+    },
+    "target": {
+      "other": "``\"use_tls\"`` eller ``\"use_ssl\"``: ange ``True`` för ett säkert protokoll till SMTP-servern. Använd ``\"use_tls\"`` för uttrycklig TLS eller ``\"use_ssl\"`` för SSL (implicit TLS)."
+    },
+    "previous_target": {
+      "other": "``\"use_tls\"`` eller ``\"use_ssl\"``: sätt ett av dessa alternativ till ``True`` för att ansluta till SMTP-servern med ett säkert protokoll -- ``\"use_tls\"`` för explicit TLS eller ``\"use_ssl\"`` för SSL (implicit TLS)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:86d56813531737cb1cf0a29aca308c01:l:sv",
+    "source": {
+      "other": "``\"ssl_certfile\"`` and ``\"ssl_keyfile\"``: if the SMTP server's SSL/TLS connection requires client certificate authentication, use these options to specify the paths to a PEM-formatted certificate chain file and private key file. (The key file can be omitted if the certificate file includes the private key.)"
+    },
+    "target": {
+      "other": "``\"ssl_certfile\"`` och ``\"ssl_keyfile\"``: om SMTP-serverns SSL/TLS-anslutning kräver klientcertifikatautentisering använder du dessa alternativ för att ange sökvägarna till en PEM-formaterad fil med certifikatkedjan och en fil med den privata nyckeln. (Du kan utelämna nyckelfilen om certifikatfilen innehåller den privata nyckeln.)"
+    },
+    "previous_target": {
+      "other": "``\"ssl_certfile\"`` och ``\"ssl_keyfile\"``: om SMTP-serverns SSL/TLS-anslutning kräver klientcertifikatautentisering använder du dessa alternativ för att ange sökvägarna till en PEM-formaterad certifikatkedjefil och en privat nyckelfil. (Nyckelfilen kan utelämnas om certifikatfilen innehåller den privata nyckeln.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0921d9aa2755c2448efcd598b3795eb5:l:sv",
+    "source": {
+      "other": "These options are not intended for use with a private certificate authority or self-signed SMTP server certificate. See :ref:`topic-email-smtp-private-ca` below."
+    },
+    "target": {
+      "other": "Använd inte de här alternativen med en privat certifikatutfärdare eller ett självsignerat SMTP-servercertifikat. Se :ref:`topic-email-smtp-private-ca` nedan."
+    },
+    "previous_target": {
+      "other": "Dessa alternativ är inte avsedda för användning med en privat certifikatutfärdare eller ett självsignerat SMTP-servercertifikat. Se :ref:`topic-email-smtp-private-ca` nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:509636de8e0b7fc497fed3b8d58ed6a2:l:sv",
+    "source": {
+      "other": "Note that these options don't result in checking certificate validity. They are passed to the underlying SSL connection. Refer to the documentation of Python's :meth:`ssl.SSLContext.wrap_socket` method for details on how the certificate chain file and private key file are handled."
+    },
+    "target": {
+      "other": "Observera att alternativen inte kontrollerar om certifikatet är giltigt. De skickas vidare till den underliggande SSL-anslutningen. I dokumentationen för Pythons metod :meth:`ssl.SSLContext.wrap_socket` finns information om hur filen med certifikatkedjan och filen med den privata nyckeln hanteras."
+    },
+    "previous_target": {
+      "other": "Observera att dessa alternativ inte medför någon kontroll av certifikatets giltighet. De skickas vidare till den underliggande SSL-anslutningen. Se dokumentationen för Pythons metod :meth:`ssl.SSLContext.wrap_socket` för information om hur filen med certifikatkedjan och filen med privat nyckel hanteras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ffc6c73a6d9923f3f21c77033dd38c42:l:sv",
+    "source": {
+      "other": "``\"timeout\"``: the timeout (in seconds) for connecting to the SMTP server and other blocking operations. If not specified, the value is obtained from :func:`socket.getdefaulttimeout`, which defaults to no timeout (``None``) meaning SMTP operations can block indefinitely."
+    },
+    "target": {
+      "other": "``\"timeout\"``: tidsgränsen i sekunder för anslutningen till SMTP-servern och andra blockerande åtgärder. Om du utelämnar värdet hämtas det från :func:`socket.getdefaulttimeout`. Standardvärdet är ingen tidsgräns (``None``), vilket innebär att SMTP-åtgärder kan blockera utan tidsbegränsning."
+    },
+    "previous_target": {
+      "other": "``\"timeout\"``: tidsgränsen (i sekunder) för anslutning till SMTP-servern och andra blockerande åtgärder. Om den inte anges hämtas värdet från :func:`socket.getdefaulttimeout`, vars standardvärde är ingen tidsgräns (``None``), vilket innebär att SMTP-åtgärder kan blockera obegränsat länge."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f8a61ecd9f5a729c972387905e1d428:l:sv",
+    "source": {
+      "other": "``\"fail_silently\"``: set to ``True`` to ignore certain errors while sending a message. All :exc:`OSError`\\s are ignored while opening the SMTP connection, and :exc:`smtplib.SMTPException` errors are ignored while communicating with the server. This will suppress both transient network glitches and also serious configuration problems. However, it does not ignore *all* errors, and problems with serializing the message will not fail silently. (This option is available for backward compatibility but is not recommended for typical use.)"
+    },
+    "target": {
+      "other": "``\"fail_silently\"``: ange ``True`` om vissa fel vid utskick ska ignoreras. Alla :exc:`OSError`\\s ignoreras när SMTP-anslutningen öppnas och fel av typen :exc:`smtplib.SMTPException` ignoreras under kommunikationen med servern. Det döljer både tillfälliga nätverksproblem och allvarliga konfigurationsfel. Alla fel ignoreras dock inte; problem med att serialisera meddelandet döljs inte. (Alternativet finns för bakåtkompatibilitet, men rekommenderas inte vid vanlig användning.)"
+    },
+    "previous_target": {
+      "other": "``\"fail_silently\"``: sätt till ``True`` för att ignorera vissa fel när ett meddelande skickas. Alla :exc:`OSError`\\s ignoreras när SMTP-anslutningen öppnas, och :exc:`smtplib.SMTPException`-fel ignoreras under kommunikationen med servern. Detta undertrycker både tillfälliga nätverksstörningar och allvarliga konfigurationsproblem. Det ignorerar dock inte *alla* fel, och problem med att serialisera meddelandet ignoreras inte tyst. (Alternativet finns för bakåtkompatibilitet men rekommenderas inte för normal användning.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:279831591b971494f2bb3169ab731030:l:sv",
+    "source": {
+      "other": "When the :setting:`MAILERS` setting is not defined, Django uses the SMTP backend as the default mailer (the default :setting:`EMAIL_BACKEND`), connecting to localhost on port 25. This behavior will be removed in Django 7.0, which will not have a default mailer configuration."
+    },
+    "target": {
+      "other": "Om inställningen :setting:`MAILERS` inte har definierats använder Django SMTP-bakdelen som standard och ansluter till localhost på port 25 (standardinställningen :setting:`EMAIL_BACKEND`). Beteendet tas bort i Django 7.0, som inte har någon standardkonfiguration för e-postbakdel."
+    },
+    "previous_target": {
+      "other": "När inställningen :setting:`MAILERS` inte är definierad använder Django SMTP-backenden som standardutskickare (standardinställningen :setting:`EMAIL_BACKEND`) och ansluter till localhost på port 25. Detta beteende tas bort i Django 7.0, som inte kommer att ha någon standardkonfiguration för e-postutskickare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ddb53c86752f6c7f22bb13269d456562:l:sv",
+    "source": {
+      "other": "Directly instantiating an ``EmailBackend`` class is not recommended. Use :data:`mailers` to obtain a backend instance."
+    },
+    "target": {
+      "other": "Vi rekommenderar inte att du skapar en instans av klassen ``EmailBackend`` direkt. Använd :data:`mailers` för att hämta en instans av en bakdel."
+    },
+    "previous_target": {
+      "other": "Det rekommenderas inte att instansiera en ``EmailBackend``-klass direkt. Använd :data:`mailers` för att hämta en backendinstans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:37157af7a5fd6a35c51a62476d3e1f73:l:sv",
+    "source": {
+      "other": "When constructed directly (without going through :data:`mailers`), the SMTP ``EmailBackend`` class accepts the options listed above as keyword arguments. Default values come from the corresponding, deprecated ``EMAIL_*`` settings. ``host`` is not required and defaults to ``\"localhost\"``, and ``port`` defaults to ``25`` even if ``use_tls`` or ``use_ssl`` is True."
+    },
+    "target": {
+      "other": "När du skapar SMTP-klassen ``EmailBackend`` direkt, utan att gå via :data:`mailers`, kan du ange alternativen ovan som namngivna argument. Standardvärdena hämtas från motsvarande, föråldrade inställningar ``EMAIL_*``. ``host`` är valfritt och har standardvärdet ``\"localhost\"``. ``port`` har standardvärdet ``25`` även om ``use_tls`` eller ``use_ssl`` är ``True``."
+    },
+    "previous_target": {
+      "other": "När SMTP-klassen ``EmailBackend`` konstrueras direkt (utan att gå via :data:`mailers`) accepterar den alternativen ovan som nyckelordsargument. Standardvärdena kommer från motsvarande, utfasade ``EMAIL_*``-inställningar. ``host`` är inte obligatorisk och har standardvärdet ``\"localhost\"``, och ``port`` har standardvärdet ``25`` även om ``use_tls`` eller ``use_ssl`` är True."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16c9cb0bab7730583e3f68709e548350:l:sv",
+    "source": {
+      "other": "When the :setting:`MAILERS` setting is defined, attempting to directly create an SMTP ``EmailBackend`` will raise an ``AttributeError``."
+    },
+    "target": {
+      "other": "Om inställningen :setting:`MAILERS` är definierad utlöses ``AttributeError`` om du försöker skapa en SMTP-instans av ``EmailBackend`` direkt."
+    },
+    "previous_target": {
+      "other": "När inställningen :setting:`MAILERS` är definierad orsakar ett försök att skapa en SMTP-``EmailBackend`` direkt ett ``AttributeError``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ea133c0e9ed8f905e9490442f99cc9c:l:sv",
+    "source": {
+      "other": "Directly constructing an instance of an ``EmailBackend`` class will be unsupported in Django 2028. Undocumented use will result in different default argument handling compared to earlier releases."
+    },
+    "target": {
+      "other": "I Django 2028 stöds det inte längre att skapa en instans av klassen ``EmailBackend`` direkt. Odokumenterad användning får en annan hantering av standardargument än i tidigare versioner."
+    },
+    "previous_target": {
+      "other": "Att direkt skapa en instans av en klass ``EmailBackend`` kommer inte att stödjas i Django 2028. Odokumenterad användning ger en annan hantering av standardargument än i tidigare utgåvor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:92a3fbe315ba4f3c3855ef15209f80be:l:sv",
+    "source": {
+      "other": "Private and self-signed SMTP server certificates"
+    },
+    "target": {
+      "other": "Privata och självsignerade SMTP-servercertifikat"
+    },
+    "previous_target": {
+      "other": "Privata och självsignerade SMTP-servercertifikat"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:601760a7e57e7655817ad9e6a8781ace:l:sv",
+    "source": {
+      "other": "If the SMTP server uses an SSL certificate from a private certificate authority (CA), the CA's root certificate should be added to the system CA bundle on the client (where Django is running). Likewise, if the server uses a self-signed certificate, it should be added to the client's system CA bundle so it can be trusted. (The SMTP backend's ``\"ssl_certfile\"`` option cannot be used for CA roots or self-signed certificates.)"
+    },
+    "target": {
+      "other": "Om SMTP-servern använder ett SSL-certifikat från en privat certifikatutfärdare (CA) ska du lägga till CA:ns rotcertifikat i klientens systempaket med CA-certifikat, alltså på datorn där Django körs. Lägg även till serverns självsignerade certifikat där så att klienten litar på det. (SMTP-bakdelens alternativ ``\"ssl_certfile\"`` kan inte användas för rotcertifikat från CA:er eller självsignerade certifikat.)"
+    },
+    "previous_target": {
+      "other": "Om SMTP-servern använder ett SSL-certifikat från en privat certifikatutfärdare (CA) ska CA:ns rotcertifikat läggas till i klientens systemomfattande CA-samling (där Django körs). På motsvarande sätt ska ett självsignerat certifikat läggas till i klientens systemomfattande CA-samling så att det kan betraktas som betrott. SMTP-backendens alternativ ``\"ssl_certfile\"`` kan inte användas för CA-rötter eller självsignerade certifikat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:99ea2e8cf230eb551f8979fd422d1b2e:l:sv",
+    "source": {
+      "other": "Follow platform-specific instructions for adding to the system CA bundle. If modifying the system bundle is not possible or desired, an alternative is using OpenSSL's ``SSL_CERT_FILE`` or ``SSL_CERT_DIR`` environment variables to specify a custom certificate bundle."
+    },
+    "target": {
+      "other": "Följ plattformens instruktioner för att lägga till certifikat i systemets CA-paket. Om du inte kan eller vill ändra systempaketet kan du ange ett eget certifikatpaket med OpenSSL:s miljövariabler ``SSL_CERT_FILE`` eller ``SSL_CERT_DIR``."
+    },
+    "previous_target": {
+      "other": "Följ plattformsspecifika instruktioner för att lägga till certifikatet i systemets CA-katalog. Om det inte är möjligt eller önskvärt att ändra systemkatalogen är ett alternativ att använda OpenSSL:s miljövariabler ``SSL_CERT_FILE`` eller ``SSL_CERT_DIR`` för att ange en egen certifikatkatalog."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16f6bce07399786672afdb5b86a442d8:l:sv",
+    "source": {
+      "other": "For more complex scenarios, the SMTP backend can be subclassed to add root certificates to its ``ssl_context`` using :meth:`ssl.SSLContext.load_verify_locations`."
+    },
+    "target": {
+      "other": "I mer avancerade fall kan du skapa en underklass av SMTP-bakdelen och lägga till rotcertifikat i dess ``ssl_context`` med :meth:`ssl.SSLContext.load_verify_locations`."
+    },
+    "previous_target": {
+      "other": "För mer komplexa scenarier kan SMTP-backenden underklassas för att lägga till rotcertifikat i dess ``ssl_context`` med :meth:`ssl.SSLContext.load_verify_locations`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:216b30ff1db42e3520eb8296004e19bb:l:sv",
+    "source": {
+      "other": "Console backend"
+    },
+    "target": {
+      "other": "Konsolbakdel"
+    },
+    "previous_target": {
+      "other": "Backend för konsol"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d1c344daf861de07b30e9258d7148614:l:sv",
+    "source": {
+      "other": "Instead of sending out real emails, the console backend writes the emails that would be sent to the standard output. To use it, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.console.EmailBackend\"``."
+    },
+    "target": {
+      "other": "Konsolbakdelen skickar inte riktiga e-postmeddelanden. I stället skriver den ut meddelandena som skulle ha skickats till standardutmatningen. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.console.EmailBackend\"``."
+    },
+    "previous_target": {
+      "other": "I stället för att skicka verkliga e-postmeddelanden skriver konsolbackenden de meddelanden som skulle ha skickats till standardutdata. Använd den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` till ``\"django.core.mail.backends.console.EmailBackend\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c137440ce85b48d099e90e3a31051a3e:l:sv",
+    "source": {
+      "other": "The console backend supports these :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "target": {
+      "other": "Konsolbakdelen stöder följande :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "previous_target": {
+      "other": "Konsolbackenden stöder följande :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:88c488cb02dee692ad6519feab3a9cf3:l:sv",
+    "source": {
+      "other": "``\"stream\"``: a stream-like object to write to. Defaults to ``stdout``."
+    },
+    "target": {
+      "other": "``\"stream\"``: ett strömliknande objekt att skriva till. Standardvärdet är ``stdout``."
+    },
+    "previous_target": {
+      "other": "``\"stream\"``: ett strömliknande objekt att skriva till. Standardvärdet är ``stdout``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:77a87e4d3f8b7fc346df041b61aa4544:l:sv",
+    "source": {
+      "other": "``\"fail_silently\"``: set to ``True`` to ignore *all* errors while writing the message to the stream, including errors serializing the message. (This option is available for backward compatibility but is not recommended.)"
+    },
+    "target": {
+      "other": "``\"fail_silently\"``: ange ``True`` om *alla* fel när meddelandet skrivs till strömmen ska ignoreras, även fel vid serialisering. (Alternativet finns för bakåtkompatibilitet, men rekommenderas inte.)"
+    },
+    "previous_target": {
+      "other": "``\"fail_silently\"``: ange ``True`` för att ignorera *alla* fel när meddelandet skrivs till strömmen, inklusive fel vid serialisering av meddelandet. (Alternativet finns för bakåtkompatibilitet men rekommenderas inte.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5bf66813fea57b606313d4d5f98fa04c:l:sv",
+    "source": {
+      "other": "This backend is not intended for use in production -- it is provided as a convenience that can be used during development."
+    },
+    "target": {
+      "other": "Den här bakdelen är avsedd för utveckling och ska inte användas i produktion."
+    },
+    "previous_target": {
+      "other": "Denna backend är inte avsedd att användas i produktion - den tillhandahålls som en bekvämlighet som kan användas under utveckling."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f0fdeb2c978e1f694a179a6f58506b9a:l:sv",
+    "source": {
+      "other": "The settings file created by :djadmin:`startproject` now defines :setting:`MAILERS` with the console backend as the default configuration."
+    },
+    "target": {
+      "other": "Inställningsfilen som skapas med :djadmin:`startproject` definierar nu :setting:`MAILERS` med konsolbakdelen som standardkonfiguration."
+    },
+    "previous_target": {
+      "other": "Inställningsfilen som skapas av :djadmin:`startproject` definierar nu :setting:`MAILERS` med konsolbackenden som standardkonfiguration."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:868a0394a868f72fa1efe426f9c46963:l:sv",
+    "source": {
+      "other": "File backend"
+    },
+    "target": {
+      "other": "Filbakdel"
+    },
+    "previous_target": {
+      "other": "Backend för filer"
+    },
+    "readback_verified": true
   }
 ]
