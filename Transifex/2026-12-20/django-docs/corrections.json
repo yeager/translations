@@ -167098,5 +167098,304 @@
       "other": "Här är ett exempel som visar hur du kan gå tillväga för att implementera ett formulär som fungerar med ett API-baserat arbetsflöde såväl som \"vanliga\" formulärposts::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b54937757b32e0c6ab412cf32e2a64fb:l:sv",
+    "source": {
+      "other": "The above example assumes that if the client supports ``text/html``, that they would prefer it. However, this may not always be true. When requesting a ``.css`` file, many browsers will send the header ``Accept: text/css,*/*;q=0.1``, indicating that they would prefer CSS, but anything else is fine. This means ``request.accepts(\"text/html\")`` will be ``True``."
+    },
+    "target": {
+      "other": "Exemplet ovan förutsätter att klienten föredrar ``text/html`` om den har stöd för formatet. Det stämmer inte alltid. När många webbläsare begär en ``.css``-fil skickar de rubriken ``Accept: text/css,*/*;q=0.1``. Det betyder att CSS föredras, men att andra format också godtas. Därför returnerar ``request.accepts(\"text/html\")`` ändå ``True``."
+    },
+    "previous_target": {
+      "other": "I exemplet ovan antas att om klienten har stöd för ``text/html``, så kommer de att föredra det. Detta kanske dock inte alltid är sant. Vid begäran om en ``.css``-fil kommer många webbläsare att skicka rubriken ``Accept: text/css,*/*;q=0.1``, vilket indikerar att de föredrar CSS, men allt annat går bra. Detta innebär att ``request.accepts(\"text/html\")`` kommer att vara ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:311d82ee8532f7b4323f34db658bbd11:l:sv",
+    "source": {
+      "other": "To determine the correct format, taking into consideration the client's preference, use :func:`django.http.HttpRequest.get_preferred_type`::"
+    },
+    "target": {
+      "other": "Om du vill ta hänsyn till klientens preferenser när du väljer format använder du :func:`django.http.HttpRequest.get_preferred_type`::"
+    },
+    "previous_target": {
+      "other": "För att bestämma rätt format, med hänsyn till klientens preferenser, använd :func:`django.http.HttpRequest.get_preferred_type`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:18738934c88edd9c82213e9c2bb0c234:l:sv",
+    "source": {
+      "other": "A view is a callable which takes a request and returns a response. This can be more than just a function, and Django provides an example of some classes which can be used as views. These allow you to structure your views and reuse code by harnessing inheritance and mixins. There are also some generic views for tasks which we'll get to later, but you may want to design your own structure of reusable views which suits your use case. For full details, see the :doc:`class-based views reference documentation</ref/class-based-views/index>`."
+    },
+    "target": {
+      "other": "En vy är ett anropbart objekt som tar emot en begäran och returnerar ett svar. Det behöver inte vara en funktion. Django visar hur klasser kan användas som vyer. Då kan du strukturera vyerna och återanvända kod med arv och mixin-klasser. Senare går vi igenom generiska vyer för vissa uppgifter, men du kan även utforma en egen struktur med återanvändbara vyer som passar dina behov. Fullständig information finns i :doc:`referensen för klassbaserade vyer </ref/class-based-views/index>`."
+    },
+    "previous_target": {
+      "other": "En view är en callable som tar emot en request och returnerar ett svar. Detta kan vara mer än bara en funktion, och Django ger ett exempel på några klasser som kan användas som vyer. Dessa gör att du kan strukturera dina vyer och återanvända kod genom att utnyttja arv och mixins. Det finns också några generiska vyer för uppgifter som vi kommer till senare, men du kanske vill utforma din egen struktur av återanvändbara vyer som passar ditt användningsfall. För fullständiga detaljer, se :doc:`class-based views reference documentation</ref/class-based-views/index>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:29be9ea936f4c74bf3dfaa1cb02a88ca:l:sv",
+    "source": {
+      "other": "Django has a vibrant ecosystem. There are generic view extensions highlighted on the `Community Ecosystem`_ page that build on Django's class-based views. The Django Packages `Class Based Views grid`_ has even more options for you!"
+    },
+    "target": {
+      "other": "Django har ett aktivt ekosystem. På sidan `Community Ecosystem`_ finns tillägg för generiska vyer som bygger på Djangos klassbaserade vyer. I Django Packages `Class Based Views grid`_ finns ännu fler alternativ."
+    },
+    "previous_target": {
+      "other": "Django har ett livfullt ekosystem. På sidan `Community Ecosystem`_ finns utökningar för generiska vyer som bygger på Djangos klassbaserade vyer. Django Packages `Class Based Views grid`_ erbjuder ännu fler alternativ!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ca430d533bc26980febcdb89d00656bf:l:sv",
+    "source": {
+      "other": "Basic examples"
+    },
+    "target": {
+      "other": "Grundläggande exempel"
+    },
+    "previous_target": {
+      "other": "Grundläggande exempel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:12e6857610663d4a8a4373bbbbf36770:l:sv",
+    "source": {
+      "other": "Usage in your URLconf"
+    },
+    "target": {
+      "other": "Använd i URL-konfigurationen"
+    },
+    "previous_target": {
+      "other": "Användning i din URLconf"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4fec90e5a37909a1bac8803468e621f3:l:sv",
+    "source": {
+      "other": "The most direct way to use generic views is to create them directly in your URLconf. If you're only changing a few attributes on a class-based view, you can pass them into the :meth:`~django.views.generic.base.View.as_view` method call itself::"
+    },
+    "target": {
+      "other": "Det enklaste sättet att använda generiska vyer är att skapa dem direkt i URL-konfigurationen. Om du bara vill ändra några attribut i en klassbaserad vy kan du skicka dem direkt till anropet av :meth:`~django.views.generic.base.View.as_view`::"
+    },
+    "previous_target": {
+      "other": "Det mest direkta sättet att använda generiska vyer är att skapa dem direkt i din URLconf. Om du bara ändrar några få attribut på en klassbaserad vy kan du skicka dem till :meth:`~django.views.generic.base.View.as_view` metodanropet själv::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e8bcc6e6a47a55845846e5abd95c2b0:l:sv",
+    "source": {
+      "other": "Any arguments passed to :meth:`~django.views.generic.base.View.as_view` will override attributes set on the class. In this example, we set ``template_name`` on the ``TemplateView``. A similar overriding pattern can be used for the ``url`` attribute on :class:`~django.views.generic.base.RedirectView`."
+    },
+    "target": {
+      "other": "Argument som skickas till :meth:`~django.views.generic.base.View.as_view` åsidosätter attribut som har angetts i klassen. I det här exemplet anger vi ``template_name`` i ``TemplateView``. Du kan på samma sätt åsidosätta attributet ``url`` i :class:`~django.views.generic.base.RedirectView`."
+    },
+    "previous_target": {
+      "other": "Eventuella argument som skickas till :meth:`~django.views.generic.base.View.as_view` kommer att åsidosätta attribut som ställts in på klassen. I det här exemplet ställer vi in ``template_name`` på ``TemplateView``. Ett liknande åsidosättningsmönster kan användas för attributet ``url`` på :class:`~django.views.generic.base.RedirectView`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e5d080f8790dd464515e3918fb3391f:l:sv",
+    "source": {
+      "other": "Subclassing generic views"
+    },
+    "target": {
+      "other": "Ärv från generiska vyer"
+    },
+    "previous_target": {
+      "other": "Underklassificering av generiska vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc3f6a1f3f60d30cb2967e983cc7e5ba:l:sv",
+    "source": {
+      "other": "The second, more powerful way to use generic views is to inherit from an existing view and override attributes (such as the ``template_name``) or methods (such as ``get_context_data``) in your subclass to provide new values or methods. Consider, for example, a view that just displays one template, ``about.html``. Django has a generic view to do this - :class:`~django.views.generic.base.TemplateView` - so we can subclass it, and override the template name::"
+    },
+    "target": {
+      "other": "Ett annat, mer flexibelt sätt att använda generiska vyer är att ärva från en befintlig vy och åsidosätta attribut, till exempel ``template_name``, eller metoder, till exempel ``get_context_data``, i underklassen. Om en vy bara ska visa mallen ``about.html`` kan vi använda Djangos generiska vy :class:`~django.views.generic.base.TemplateView`, ärva från den och åsidosätta mallnamnet::"
+    },
+    "previous_target": {
+      "other": "Det andra, mer kraftfulla sättet att använda generiska vyer är att ärva från en befintlig vy och åsidosätta attribut (t.ex. ``template_name``) eller metoder (t.ex. ``get_context_data``) i din underklass för att tillhandahålla nya värden eller metoder. Tänk till exempel på en vy som bara visar en mall, ``about.html``. Django har en generisk vy för att göra detta - :class:`~django.views.generic.base.TemplateView` - så vi kan subklassa den och åsidosätta mallnamnet::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:14857308d8be30273ff5c66394dc7c94:l:sv",
+    "source": {
+      "other": "Then we need to add this new view into our URLconf. :class:`~django.views.generic.base.TemplateView` is a class, not a function, so we point the URL to the :meth:`~django.views.generic.base.View.as_view` class method instead, which provides a function-like entry to class-based views::"
+    },
+    "target": {
+      "other": "Lägg sedan till den nya vyn i URL-konfigurationen. :class:`~django.views.generic.base.TemplateView` är en klass, inte en funktion. Därför kopplar vi URL:en till klassmetoden :meth:`~django.views.generic.base.View.as_view`, som fungerar som ingång till klassbaserade vyer::"
+    },
+    "previous_target": {
+      "other": "Sedan måste vi lägga till den här nya vyn i vår URLconf. :class:`~django.views.generic.base.TemplateView` är en klass, inte en funktion, så vi pekar URL:en till klassmetoden :meth:`~django.views.generic.base.View.as_view` istället, som ger en funktionsliknande ingång till klassbaserade vyer::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:70e5314c19ff37e76379e6a5233f5155:l:sv",
+    "source": {
+      "other": "For more information on how to use the built in generic views, consult the next topic on :doc:`generic class-based views</topics/class-based-views/generic-display>`."
+    },
+    "target": {
+      "other": "Mer information om de inbyggda generiska vyerna finns i nästa avsnitt, :doc:`Generiska klassbaserade vyer </topics/class-based-views/generic-display>`."
+    },
+    "previous_target": {
+      "other": "Mer information om hur du använder de inbyggda generiska vyerna finns i nästa ämne i :doc:`generiska klassbaserade vyer</topics/class-based-views/generic-display>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2d4cc90496263395d75ceda8d7e2364:l:sv",
+    "source": {
+      "other": "Supporting other HTTP methods"
+    },
+    "target": {
+      "other": "Stöd för andra HTTP-metoder"
+    },
+    "previous_target": {
+      "other": "Stöd för andra HTTP-metoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6710da8e99cca1b67c1f8a0d6753710:l:sv",
+    "source": {
+      "other": "Suppose somebody wants to access our book library over HTTP using the views as an API. The API client would connect every now and then and download book data for the books published since last visit. But if no new books appeared since then, it is a waste of CPU time and bandwidth to fetch the books from the database, render a full response and send it to the client. It might be preferable to ask the API when the most recent book was published."
+    },
+    "target": {
+      "other": "Anta att någon vill använda vyerna som ett API för att komma åt vårt bokbibliotek via HTTP. API-klienten ansluter då och då och hämtar data om böcker som har publicerats sedan det senaste besöket. Om inga nya böcker har tillkommit är det slöseri med processortid och bandbredd att hämta böckerna från databasen, skapa ett fullständigt svar och skicka det till klienten. Då kan API:et i stället ange när den senaste boken publicerades."
+    },
+    "previous_target": {
+      "other": "Anta att någon vill komma åt vårt bokbibliotek via HTTP med hjälp av vyerna som ett API. API-klienten skulle ansluta då och då och ladda ner bokdata för de böcker som publicerats sedan förra besöket. Men om inga nya böcker har dykt upp sedan dess är det slöseri med CPU-tid och bandbredd att hämta böckerna från databasen, rendera ett fullständigt svar och skicka det till klienten. Det kan vara att föredra att fråga API:et när den senaste boken publicerades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:149409d9253d25a56854e60b9eab8be7:l:sv",
+    "source": {
+      "other": "We map the URL to book list view in the URLconf::"
+    },
+    "target": {
+      "other": "I URL-konfigurationen kopplar vi URL:en till vyn med boklistan::"
+    },
+    "previous_target": {
+      "other": "Vi mappar URL:en till boklistans vy i URLconf::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8056aa41fc41014e9a6bf540de2d3c7d:l:sv",
+    "source": {
+      "other": "And the view::"
+    },
+    "target": {
+      "other": "Och så här ser vyn ut::"
+    },
+    "previous_target": {
+      "other": "Och utsikten::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d538ced3450a938a04b2b6a7ccf996b:l:sv",
+    "source": {
+      "other": "If the view is accessed from a ``GET`` request, an object list is returned in the response (using the ``book_list.html`` template). But if the client issues a ``HEAD`` request, the response has an empty body and the ``Last-Modified`` header indicates when the most recent book was published. Based on this information, the client may or may not download the full object list."
+    },
+    "target": {
+      "other": "Om vyn anropas med ``GET`` returneras en objektlista i svaret med mallen ``book_list.html``. Om klienten i stället skickar ``HEAD`` har svaret en tom meddelandekropp. Rubriken ``Last-Modified`` anger när den senaste boken publicerades. Utifrån den informationen kan klienten avgöra om hela objektlistan ska hämtas."
+    },
+    "previous_target": {
+      "other": "Om vyn nås med en ``GET``-begäran returneras en objektlista i svaret (med mallen ``book_list.html``). Men om klienten skickar en ``HEAD``-begäran har svaret en tom brödtext och headern ``Last-Modified`` anger när den senaste boken publicerades. Baserat på den informationen kan klienten välja att hämta hela objektlistan eller låta bli."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b7e8bfd5acd00edaa7e830a1ae50be7c:l:sv",
+    "source": {
+      "other": "Asynchronous class-based views"
+    },
+    "target": {
+      "other": "Asynkrona klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Asynkrona klassbaserade visningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62c516d6753183674f082c2481d3ad1b:l:sv",
+    "source": {
+      "other": "As well as the synchronous (``def``) method handlers already shown, ``View`` subclasses may define asynchronous (``async def``) method handlers to leverage asynchronous code using ``await``::"
+    },
+    "target": {
+      "other": "Underklasser till ``View`` kan, utöver de synkrona metodhanterarna (``def``) som visats ovan, definiera asynkrona metodhanterare (``async def``) och använda asynkron kod med ``await``::"
+    },
+    "previous_target": {
+      "other": "Förutom de synkrona (``def``) metodhanterare som redan visats, kan ``View`` subklasser definiera asynkrona (``async def``) metodhanterare för att utnyttja asynkron kod med hjälp av ``await``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7ce838f0e6eab43171d0316d20a805c1:l:sv",
+    "source": {
+      "other": "Within a single view-class, all user-defined method handlers must be either synchronous, using ``def``, or all asynchronous, using ``async def``. An ``ImproperlyConfigured`` exception will be raised in ``as_view()`` if ``def`` and ``async def`` declarations are mixed."
+    },
+    "target": {
+      "other": "I en och samma vyklass måste alla egna metodhanterare vara antingen synkrona och använda ``def`` eller asynkrona och använda ``async def``. Om deklarationer med ``def`` och ``async def`` blandas utlöses ett undantag av typen ``ImproperlyConfigured`` i ``as_view()``."
+    },
+    "previous_target": {
+      "other": "Inom en och samma view-klass måste alla användardefinierade metodhanterare vara antingen synkrona, med ``def``, eller asynkrona, med ``async def``. Ett ``ImproperlyConfigured`` undantag kommer att uppstå i ``as_view()`` om ``def`` och ``async def`` deklarationer blandas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59e9e5437da4d3367169580bfc131a7b:l:sv",
+    "source": {
+      "other": "Django will automatically detect asynchronous views and run them in an asynchronous context. You can read more about Django's asynchronous support, and how to best use async views, in :doc:`/topics/async`."
+    },
+    "target": {
+      "other": "Django identifierar automatiskt asynkrona vyer och kör dem i ett asynkront sammanhang. Mer information om Djangos asynkrona stöd och om hur du bäst använder asynkrona vyer finns i :doc:`/topics/async`."
+    },
+    "previous_target": {
+      "other": "Django kommer automatiskt att upptäcka asynkrona vyer och köra dem i ett asynkront sammanhang. Du kan läsa mer om Djangos asynkrona stöd, och hur du bäst använder asynkrona vyer, i :doc:`/topics/async`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b3c50962f5773c9444fe10f1e7c9229:l:sv",
+    "source": {
+      "other": "Introduction to class-based views"
+    },
+    "target": {
+      "other": "Introduktion till klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Introduktion till klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e0476193e50cdb27b02497903d634438:l:sv",
+    "source": {
+      "other": "Class-based views provide an alternative way to implement views as Python objects instead of functions. They do not replace function-based views, but have certain differences and advantages when compared to function-based views:"
+    },
+    "target": {
+      "other": "Med klassbaserade vyer kan du implementera vyer som Python-objekt i stället för funktioner. De ersätter inte funktionsbaserade vyer, men har vissa skillnader och fördelar jämfört med dem:"
+    },
+    "previous_target": {
+      "other": "Klassbaserade vyer är ett alternativt sätt att implementera vyer som Python-objekt i stället för funktioner. De ersätter inte funktionsbaserade vyer, men har vissa skillnader och fördelar jämfört med funktionsbaserade vyer:"
+    },
+    "readback_verified": true
   }
 ]
