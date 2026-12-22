@@ -300,49 +300,49 @@ Böjda spår är mycket ovanliga och kan orsaka problem hos många kretskortstil
 Spår med flera segment är ovanliga och kan orsaka problem hos vissa kretskortstillverkare.
 Spår kan orsaka problem hos vissa kretskortstillverkare.
 Blind via i nätet '%1'
-Begravd via i nätet '%1'
-Antingen undvik dem eller kontrollera om din PCB-tillverkare stöder dem och justera DRC-inställningarna därefter.
-Blinda vior är dyra att tillverka och inte alla PCB-tillverkare kan tillverka dem.
-Begravda vior är dyra att tillverka och inte alla PCB-tillverkare kan tillverka dem.
+Nedgrävd via i nätet '%1'
+Antingen undviker du sådana vior eller kontrollerar om din kretskortstillverkare stöder dem och anpassar DRC-inställningarna därefter.
+Blinda vior är dyra att tillverka, och alla kretskortstillverkare kan inte tillverka dem.
+Nedgrävda vior är dyra att tillverka, och alla kretskortstillverkare kan inte tillverka dem.
 Omöjlig anslutning i '%1': '%2:%3'
-Stiftet på den här enheten är anslutet till ett nät i schemat, men kapslingsavtrycket saknar en lödyta för det. Därför går det inte att göra den elektriska anslutningen på kretskortet. Kontrollera om ett annat kapslingsavtryck eller en annan enhet har en motsvarande lödyta.
-Skärande konturer av PCB
-Två PCB-konturpolygoner skär varandra, vilket kommer att leda till ogiltiga produktionsdata.
-Se till att det finns exakt en PCB-konturpolygon. Utskärningar vid PCB-kanten måste vara en del av PCB-konturpolygonen, inte separata polygoner. Utskärningar inuti kretskortet måste ritas på lagret '%1'.
-Ogiltig anslutning av pad '%1' på '%2'
-Lödytans origo måste ligga inom dess kopparområde eller, för THT-lödytor, inom ett hål. Annars kanske spåren inte ansluts helt. Problemet måste åtgärdas i biblioteket.
+Enhetens stift är anslutet till ett nät i schemat, men kapslingsavtrycket saknar en motsvarande lödyta. Därför går det inte att ansluta det elektriskt på kretskortet. Kontrollera om ett annat kapslingsavtryck eller en annan enhet har en motsvarande lödyta.
+Skärande kortkonturer
+Två polygoner som definierar kortkonturen skär varandra. Det leder till ogiltiga tillverkningsdata.
+Se till att det bara finns en polygon för kortkonturen. Urtag vid kortkanten måste ingå i kortkonturpolygonen, inte vara separata polygoner. Urtag inne i kortet ska ritas på lagret '%1'.
+Ogiltig anslutning för lödyta '%1' på '%2'
+Lödytans origo måste ligga inom dess kopparområde eller, för genomgående lödytor, inuti hålet. Annars kan spåren bli ofullständigt anslutna. Felet måste åtgärdas i biblioteket.
 Ogiltig via i nätet '%1'
-Vian är endast borrad genom ett lager och är därför ogiltig.
-Ringbredd för via '%1' < %2 %3
-Vians ringbredd (kopparn runt hålet) är mindre än den minsta ringbredd som angetts i DRC-inställningarna.
-Kontrollera DRC-inställningarna och öka storleken på via vid behov.
+Vian går bara genom ett lager och är därför ogiltig.
+Ringbredd för vian '%1' < %2 %3
+Ringbredden för vian (kopparn runt hålet) är mindre än den minsta ringbredden i DRC-inställningarna.
+Kontrollera DRC-inställningarna och öka vid behov vians storlek.
 Ringbredd för lödyta '%1' < %2 %3
-Ringbredden för den genomgående lödytan (kopparn runt hålet) är mindre än den minsta ringbredd som angetts i DRC-inställningarna.
-Kontrollera DRC-inställningarna och öka lödytans storlek vid behov.
-PCB-kontur inre radie < %1 %2
-PCB-konturpolygonen kan inte tillverkas med den minsta verktygsdiametern konfigurerad i DRC-inställningarna på grund av kanter med en mindre radie. Således kan den faktiskt producerade PCB-konturen innehålla större kantradier och för små utskärningar kan till och med saknas helt.
-Kontrollera DRC-inställningarna och lägg till/öka radien för de inre PCB-kanterna om det behövs.
-Borrdiameter för via '%1': %2 < %3 %4
-Borrdiameter för lödyta '%1': %2 < %3 %4
-Borrdiameter för opläterat hål: %1 < %2 %3
-Viaens borrdiameter är mindre än den minsta pläterade borrdiametern som konfigurerats i DRC-inställningarna.
-Borrdiametern för den genomgående lödytan är mindre än den minsta pläterade borrdiameter som angetts i DRC-inställningarna.
-Borrdiametern för det icke pläterade hålet är mindre än den minsta opläterade borrdiametern som konfigurerats i DRC-inställningarna.
+Ringbredden för den genomgående lödytan (kopparn runt hålet) är mindre än den minsta ringbredden i DRC-inställningarna.
+Kontrollera DRC-inställningarna och öka vid behov lödytans storlek.
+Inre radie för kortkontur < %1 %2
+Kortkonturpolygonen kan inte tillverkas med den minsta verktygsdiametern i DRC-inställningarna eftersom några kanter har en mindre radie. Den tillverkade kortkonturen kan därför få större hörnradier, och för små urtag kan saknas helt.
+Kontrollera DRC-inställningarna och lägg vid behov till radie eller öka radien på kortets inre kanter.
+Borrdiameter för vian '%1': %2 < %3 %4
+Borrdiameter för lödytan '%1': %2 < %3 %4
+Borrdiameter för ometalliserat hål: %1 < %2 %3
+Borrdiametern för vian är mindre än den minsta diametern för metalliserade borrhål i DRC-inställningarna.
+Borrdiametern för den genomgående lödytan är mindre än den minsta diametern för metalliserade borrhål i DRC-inställningarna.
+Borrdiametern för det ometalliserade hålet är mindre än den minsta diametern för ometalliserade borrhål i DRC-inställningarna.
 Kontrollera DRC-inställningarna och öka borrdiametern om det behövs.
-Bredd på pläterat spår: %1 < %2 %3
-Bredd på opläterat spår: %1 < %2 %3
-Bredden på det pläterade spåret är mindre än den minsta pläterade spårbredden som konfigurerats i DRC-inställningarna.
-Bredden på det icke-pläterade spåret är mindre än den minsta icke-pläterade spårbredden som konfigurerats i DRC-inställningarna.
-Kontrollera DRC-inställningarna och öka spårhålets bredd om det behövs.
+Bredd på metalliserat spårhål: %1 < %2 %3
+Bredd på ometalliserat spårhål: %1 < %2 %3
+Det metalliserade spårhålet är smalare än den minsta bredden för metalliserade spårhål i DRC-inställningarna.
+Det ometalliserade spårhålet är smalare än den minsta bredden för ometalliserade spårhål i DRC-inställningarna.
+Kontrollera DRC-inställningarna och öka vid behov spårhålets bredd.
 Texthöjd på '%1': %2 < %3 %4
-Texthöjden är mindre än den lägsta höjden som konfigurerats i DRC-inställningarna. Om texten är mindre än den minsta höjd som kretskortets tillverkare har angett, är den eventuellt inte läsbar efter produktion.
+Texthöjden är mindre än minimihöjden i DRC-inställningarna. Om texten är mindre än den minimihöjd som kretskortstillverkaren anger kan den bli oläslig efter tillverkningen.
 Kontrollera DRC-inställningarna och öka texthöjden om det behövs.
 Spårbredd på '%1': %2 < %3 %4
 Spåret är tunnare än den minsta kopparbredden som konfigurerats i DRC-inställningarna.
 Kontrollera DRC-inställningarna och öka spårbredden om det behövs.
-Minsta planbredd på '%1': %2 < %3 %4
-Planets konfigurerade minsta bredd är mindre än den minsta kopparbredden som konfigurerats i DRC-inställningarna.
-Kontrollera DRC-inställningarna och öka planets minsta bredd i dess egenskaper vid behov.
+Minsta bredd för kopparplan på '%1': %2 < %3 %4
+Kopparplanets inställda minimibredd är mindre än den minsta kopparbredden i DRC-inställningarna.
+Kontrollera DRC-inställningarna och öka vid behov kopparplanets minimibredd i dess egenskaper.
 Polygonbredd på '%1': %2 < %3 %4
 Polygonlinjens bredd är mindre än den minsta bredden som konfigurerats i DRC-inställningarna.
 Kontrollera DRC-inställningarna och öka polygonlinjens bredd om det behövs.
@@ -350,64 +350,64 @@ Streckbredd på '%1': %2 < %3 %4
 Textens streckbredd är mindre än den minsta bredden som konfigurerats i DRC-inställningarna.
 Kontrollera DRC-inställningarna och öka textens streckbredd om det behövs.
 Polygonbredd för '%1' på '%2': %3 < %4 %5
-Cirkelbredd på '%1' på '%2': %3 < %4 %5
+Cirkelbredd för '%1' på '%2': %3 < %4 %5
 Cirkellinjens bredd är mindre än den minsta bredden som konfigurerats i DRC-inställningarna.
 Kontrollera DRC-inställningarna och öka cirkellinjens bredd om det behövs.
-PCB-kontur saknas
-Det finns ingen kretskortskontur definierad alls, så kretskortet kan inte tillverkas.
-Lägg till en sluten polygon med noll bredd på lagret '%1' för att rita konturerna för PCB.
-Pad
+Kortkontur saknas
+Det saknas helt en kortkontur, så kortet kan inte tillverkas.
+Rita kortkonturen genom att lägga till en sluten polygon med bredden noll på lagret '%1'.
+Lödyta
 Via
 Spår
 Anslutning saknas i '%1': %2 ↔ %3
 Det saknas en anslutning i nätet, det vill säga alla nätobjekt är inte sammankopplade.
 
-Lägg till spår och/eller plan för att skapa de anslutningar som saknas.
+Lägg till spår och/eller kopparplan för att skapa de anslutningar som saknas.
 
-Observera att spår måste fästas vid kapslingslödytornas origo för att luftledningen och detta meddelande ska försvinna.
+Spår måste fästas vid origo för kapslingslödytorna för att luftledningen och det här meddelandet ska försvinna.
 Enhet saknas: '%1'
-Det finns en komponent i schemat utan en motsvarande enhet i kretskortet, så kretsen för kretskortet är inte komplett.
+Det finns en komponent i schemat utan motsvarande enhet på kretskortet, så kretskortets krets är inte komplett.
 
-Använd "Placera enheter"-dockan för att lägga till enheten.
-Flera PCB-konturer
-Det finns flera, oberoende PCB-konturer definierade.
-Lägg antingen bara till en enda PCB-kontur eller se till att PCB-tillverkaren kan hantera produktionsdata som innehåller flera PCB.
+Använd panelen ”Placera enheter” för att lägga till enheten.
+Flera kortkonturer
+Flera separata kortkonturer har definierats.
+Lägg bara till en kortkontur, eller kontrollera att kretskortstillverkaren kan hantera tillverkningsdata med flera kretskort.
 Pläterade utskärningar upptäcktes
-PCB innehåller pläterade utskärningar med godtycklig form (polygoner eller cirklar). Dessa anses för närvarande EXPERIMENTELLA på grund av de problem som beskrivs nedan. I framtida utgåvor kan de bete sig annorlunda.
+Kretskortet innehåller metalliserade urtag med godtycklig form (polygoner eller cirklar). De är för närvarande EXPERIMENTELLA på grund av problemen som beskrivs nedan. De kan fungera annorlunda i framtida versioner.
 
-1. Tyvärr finns det inget standardiserat sätt att låta PCB-tillverkare veta att dessa utskärningar måste pläteras. Gerber-exporten inkluderar bara de utskärningarna i det normala kretskortets konturer (tillsammans med de icke-pläterade utskärningarna), därför måste du se till att tillverkaren känner igen dem korrekt. Vissa tillverkare upptäcker automatiskt pläterade eller icke pläterade utskärningar genom förekomsten av koppar på de övre och nedre lagren längs utskärningsbanan. DRC kommer att skicka en separat varning om så inte är fallet, men du bör kontrollera om din tillverkare kommer att följa denna konvention.
+1. Det finns tyvärr inget standardiserat sätt att tala om för kretskortstillverkaren att urtagen ska metalliseras. Gerber-exporten lägger med dessa urtag i det vanliga lagret för kortkonturer, tillsammans med de ometalliserade urtagen. Du måste därför se till att tillverkaren känner igen dem. Vissa tillverkare skiljer automatiskt mellan metalliserade och ometalliserade urtag genom att kontrollera om det finns koppar på över- och undersidans lager längs urtagets kontur. DRC visar en separat varning om så inte är fallet, men kontrollera att tillverkaren följer den här metoden.
 
-2. DRC upptäcker ännu inte alla möjliga problem med sådana urtag, du måste vara försiktig så att du inte av misstag skapar kortslutningar med pläterade urtag eftersom DRC inte kommer att varna dig om detta.
-Opläterad utskärning skär med koppar
-Pläterade och icke pläterade utskärningar exporteras till samma Gerber-fil eftersom det inte finns något standardiserat sätt att skicka pläterade utskärningar till tillverkare. Vissa tillverkare upptäcker bara pläterade eller icke-pläterade utskärningar genom förekomsten av koppar längs deras kontur.
+2. DRC upptäcker ännu inte alla problem som sådana urtag kan orsaka. Var försiktig så att du inte skapar kortslutningar med metalliserade urtag, eftersom DRC inte varnar om det.
+Ometalliserat urtag skär koppar
+Metalliserade och ometalliserade urtag exporteras till samma Gerber-fil eftersom det saknas ett standardiserat sätt att ange metalliserade urtag för tillverkaren. Vissa tillverkare skiljer mellan dem genom att kontrollera om det finns koppar längs urtagets kontur.
 
-Denna utskärning finns på "%1"-lagret men skär kopparlager längs dess kontur, därför kan denna detektering misslyckas, vilket kan leda till felaktig tillverkning. Det rekommenderas att ta bort eventuell koppar längs utskärningarnas kontur.
-Icke-stängd PCB-kontur
-PCB-konturpolygonen är inte sluten, det vill säga att den sista hörnpunkten inte har samma koordinater som den första.
-Ersätt flera sammanfallande polygoner med en enda sammanhängande polygon och lägg till en uttrycklig sista hörnpunkt för att sluta polygonen.
+Det här urtaget ligger på lagret ”%1” och skär kopparlager längs konturen. Därför kan tillverkaren missa att urtaget ska metalliseras, vilket kan leda till fel i tillverkningen. Ta helst bort all koppar längs urtagets kontur.
+Öppen kortkontur
+Kortkonturpolygonen är inte sluten, det vill säga den sista hörnpunkten har inte samma koordinater som den första.
+Ersätt flera överlappande polygoner med en enda sammanhängande polygon och lägg till den sista hörnpunkten så att polygonen sluts.
 Enhetsöverlappning: '%1' ↔ '%2'
 Två enheter överlappar varandra och kan därför förmodligen inte monteras båda samtidigt.
-Antingen flyttar du enheterna för att öka deras utrymme eller godkänn det här meddelandet om du är säker på att de kan monteras utan problem (eller bara en av dem sätts ihop).
-Ignorerad termisk ekerbredd på planet i '%1'
-Den termiska ekerbredden på planet är inställd på ett värde som är mindre än planets minimibredd, vilket inte är tillåtet. Därför ignorerar planfyllningsalgoritmen den specificerade ekerbredden och använder i stället den specificerade minimibredden.
-Det rekommenderas att uttryckligen ställa in den termiska ekerbredden lika med eller högre än planets minsta bredd.
-Pläterad utskärning ej omgiven av koppar
-Pläterade och icke pläterade utskärningar exporteras till samma Gerber-fil eftersom det inte finns något standardiserat sätt att skicka pläterade utskärningar till tillverkare. Vissa tillverkare upptäcker bara pläterade eller icke-pläterade utskärningar genom förekomsten av koppar längs deras kontur.
+Flytta enheterna så att avståndet mellan dem ökar, eller godkänn meddelandet om du vet att de kan monteras utan problem (eller om bara den ena monteras).
+Ignorerad bredd på termiska kopparförbindelser i planet i '%1'
+Kopparplanets inställda bredd på de termiska kopparförbindelserna är mindre än planet minimibredd, vilket inte är tillåtet. Därför ignorerar fyllningsalgoritmen den inställda bredden och använder i stället planets minimibredd.
+Ange uttryckligen en bredd på de termiska kopparförbindelserna som är lika med eller större än kopparplanets minimibredd.
+Metalliserat urtag saknar koppar runtom
+Metalliserade och ometalliserade urtag exporteras till samma Gerber-fil eftersom det saknas ett standardiserat sätt att ange metalliserade urtag för tillverkaren. Vissa tillverkare skiljer mellan dem genom att kontrollera om det finns koppar längs urtagets kontur.
 
-Denna utskärning finns på "%1"-lagret men har inte koppar på både övre och nedre lagren längs dess fullständiga kontur, därför kan denna upptäckt misslyckas, vilket kan leda till felaktig tillverkning. Det rekommenderas att rita koppar längs hela utskärningskonturen.
-Avstånd silkscreentext ↔ lödstoppmask < %1 %2
-Avståndet mellan en silkscreen-text och en lödmotståndsöppning är mindre än det minsta avståndet som konfigurerats i DRC-inställningarna. Detta kan leda till klippt silkscreen under produktionen.
-Kontrollera DRC-inställningarna och flytta bort texten från lödmotståndsöppningen om det behövs.
+Det här urtaget ligger på lagret ”%1”, men det finns inte koppar på både över- och undersidans lager längs hela konturen. Därför kan tillverkaren missa att urtaget ska metalliseras, vilket kan leda till fel i tillverkningen. Rita koppar längs hela urtagets kontur.
+Avstånd mellan silkscreentext och lödmasköppning < %1 %2
+Avståndet mellan text i silkscreentrycket och en öppning i lödmasken är mindre än minsta avståndet i DRC-inställningarna. Det kan leda till att silkscreentrycket klipps vid tillverkningen.
+Kontrollera DRC-inställningarna och flytta vid behov texten bort från lödmasköppningen.
 Oansluten förgreningspunkt i nätet: '%1'
 Oanvänt lager: '%1'
-Lagret innehåller inga kopparobjekt (förutom eventuella automatiskt skapade kopparringar kring genomgående hål) och är därför oanvänt. Det är inte kritiskt, men om du vill fylla det med koppar måste du lägga till ett kopparplan manuellt. Om du inte behöver lagret kan du minska antalet lager i kortinställningarna för att undvika onödiga produktionskostnader. Vissa korttillverkare kan också bli förvirrade av tomma lager.
+Lagret innehåller inga kopparobjekt (förutom eventuella automatiskt skapade kopparringar runt genomgående hål) och är därför oanvänt. Det är inte kritiskt, men om du vill fylla lagret med koppar måste du lägga till ett kopparplan manuellt. Om du inte behöver lagret kan du minska antalet lager i kortinställningarna för att undvika onödiga tillverkningskostnader. Tomma lager kan också förvirra vissa kretskortstillverkare.
 Överflödig via i nätet '%1'
-Vian är ansluten till färre än två lager och verkar därför vara överflödig.
-Verkningslös zon
-Zonen har inget lager eller regel aktiverat så den är värdelös.
+Vian förbinder färre än två lager och verkar därför vara överflödig.
+Inaktiv zon
+Zonen saknar aktiverat lager eller regel och fyller därför ingen funktion.
 Filen finns inte eller är inte läsbar.
 Det gick inte att läsa DXF-filen "%1": %2
-Streckad/prickad linje stöds inte, konverteras till kontinuerlig.
+Streckade och prickade linjer stöds inte. Konverterar till en heldragen linje.
 Redigerare
 Nytt
 Lägg till ett nytt objekt
