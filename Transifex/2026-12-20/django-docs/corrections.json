@@ -207489,5 +207489,317 @@
       "other": "Pluralisering"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64e0fddf9f59326b430e5ca14731864e:l:sv",
+    "source": {
+      "other": "Use the function :func:`django.utils.translation.ngettext` to specify pluralized messages."
+    },
+    "target": {
+      "other": "Använd funktionen :func:`django.utils.translation.ngettext` för att ange meddelanden med pluralformer."
+    },
+    "previous_target": {
+      "other": "Använd funktionen :func:`django.utils.translation.ngettext` för att ange meddelanden i plural."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62386a4da13106c6a868d3b76f5c133a:l:sv",
+    "source": {
+      "other": "``ngettext()`` takes three arguments: the singular translation string, the plural translation string and the number of objects."
+    },
+    "target": {
+      "other": "``ngettext()`` tar tre argument: översättningssträngen för singular, översättningssträngen för plural och antalet objekt."
+    },
+    "previous_target": {
+      "other": "``ngettext()`` tar tre argument: översättningssträngen i singular, översättningssträngen i plural och antalet objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a23b1d88ab7f1c50d942a5de9161fbf8:l:sv",
+    "source": {
+      "other": "In this example the number of objects is passed to the translation languages as the ``count`` variable."
+    },
+    "target": {
+      "other": "I det här exemplet skickas antalet objekt till översättningsfunktionerna i variabeln ``count``."
+    },
+    "previous_target": {
+      "other": "I det här exemplet skickas antalet objekt till översättningsspråken som variabeln \"count\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d0d3e0ff09583b343f73e52877ec6db3:l:sv",
+    "source": {
+      "other": "Note that pluralization is complicated and works differently in each language. Comparing ``count`` to 1 isn't always the correct rule. This code looks sophisticated, but will produce incorrect results for some languages::"
+    },
+    "target": {
+      "other": "Pluralbildning är komplicerad och fungerar olika på olika språk. Det är inte alltid rätt att jämföra ``count`` med 1. Koden nedan kan verka avancerad, men ger fel resultat på vissa språk::"
+    },
+    "previous_target": {
+      "other": "Observera att pluralisering är komplicerat och fungerar olika på olika språk. Att jämföra ``count`` med 1 är inte alltid den korrekta regeln. Den här koden ser sofistikerad ut, men kommer att ge felaktiga resultat för vissa språk::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3febd40cf75b03621100a0a42a99ad31:l:sv",
+    "source": {
+      "other": "Don't try to implement your own singular-or-plural logic; it won't be correct. In a case like this, consider something like the following::"
+    },
+    "target": {
+      "other": "Försök inte skapa egen logik för singular och plural; den blir inte korrekt. I ett sådant fall kan du i stället göra så här::"
+    },
+    "previous_target": {
+      "other": "Försök inte att implementera din egen singular-eller-plural-logik; den kommer inte att vara korrekt. I ett fall som detta kan man tänka sig något i stil med följande::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ae8305ad10aaa70bc0a599b453cf699:l:sv",
+    "source": {
+      "other": "When using ``ngettext()``, make sure you use a single name for every extrapolated variable included in the literal. In the examples above, note how we used the ``name`` Python variable in both translation strings. This example, besides being incorrect in some languages as noted above, would fail::"
+    },
+    "target": {
+      "other": "När du använder ``ngettext()`` ska varje interpolerad variabel i strängarna ha samma namn. I exemplen ovan används Python-variabeln ``name`` i båda översättningssträngarna. Exemplet nedan skulle misslyckas och dessutom ge fel resultat på vissa språk, som nämnts ovan::"
+    },
+    "previous_target": {
+      "other": "När du använder ``ngettext()``, se till att du använder ett enda namn för varje extrapolerad variabel som ingår i den bokstavliga texten. I exemplen ovan, notera hur vi använde Python-variabeln ``name`` i båda översättningssträngarna. Detta exempel skulle, förutom att det är felaktigt på vissa språk enligt ovan, misslyckas::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb6a39fe6d277ec94aaaa99d1c461b76:l:sv",
+    "source": {
+      "other": "You would get an error when running :djadmin:`django-admin compilemessages <compilemessages>`:"
+    },
+    "target": {
+      "other": "Du får ett fel när du kör :djadmin:`django-admin compilemessages <compilemessages>`:"
+    },
+    "previous_target": {
+      "other": "Du skulle få ett fel när du kör :djadmin:`django-admin compilemessages <compilemessages>`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5496b8ccf3b934efc099d9d82a4af6d8:l:sv",
+    "source": {
+      "other": "Contextual markers"
+    },
+    "target": {
+      "other": "Kontextmarkörer"
+    },
+    "previous_target": {
+      "other": "Kontextuella markörer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f689dc9ad5617c127d756da0b106d04d:l:sv",
+    "source": {
+      "other": "Sometimes words have several meanings, such as ``\"May\"`` in English, which refers to a month name and to a verb. To enable translators to translate these words correctly in different contexts, you can use the :func:`django.utils.translation.pgettext` function, or the :func:`django.utils.translation.npgettext` function if the string needs pluralization. Both take a context string as the first variable."
+    },
+    "target": {
+      "other": "Ord kan ha flera betydelser. Engelska ``\"May\"`` kan till exempel vara både ett månadsnamn och ett verb. För att översättare ska kunna välja rätt översättning i olika sammanhang kan du använda :func:`django.utils.translation.pgettext`. Om strängen har pluralformer använder du :func:`django.utils.translation.npgettext`. Båda funktionerna tar en kontextsträng som första argument."
+    },
+    "previous_target": {
+      "other": "Ibland har ord flera betydelser, till exempel ``\"May\"`` på engelska, som kan syfta på både ett månadsnamn och ett verb. För att översättare ska kunna översätta sådana ord korrekt i olika sammanhang kan du använda funktionen :func:`django.utils.translation.pgettext`, eller funktionen :func:`django.utils.translation.npgettext` om strängen behöver pluralböjas. Båda tar en kontextsträng som första variabel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2bb99d3c4e4a888f6fcb0ca51670dc7a:l:sv",
+    "source": {
+      "other": "In the resulting ``.po`` file, the string will then appear as often as there are different contextual markers for the same string (the context will appear on the ``msgctxt`` line), allowing the translator to give a different translation for each of them."
+    },
+    "target": {
+      "other": "I den resulterande ``.po``-filen visas strängen en gång för varje kontextmarkör som används för den. Kontexten anges på raden ``msgctxt``, så att översättaren kan ge varje förekomst en egen översättning."
+    },
+    "previous_target": {
+      "other": "I den resulterande ``.po``-filen kommer strängen sedan att visas så ofta som det finns olika kontextuella markörer för samma sträng (kontexten visas på ``msgctxt``-raden), vilket gör det möjligt för översättaren att ge en annan översättning för var och en av dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e7363addf554f82d724111dcbe8bb9cf:l:sv",
+    "source": {
+      "other": "will appear in the ``.po`` file as:"
+    },
+    "target": {
+      "other": "visas i ``.po``-filen så här:"
+    },
+    "previous_target": {
+      "other": "kommer att visas i filen ``.po`` som:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6969643377c0df97eddab23312102c2f:l:sv",
+    "source": {
+      "other": "Contextual markers are also supported by the :ttag:`translate` and :ttag:`blocktranslate` template tags."
+    },
+    "target": {
+      "other": "Kontextmarkörer stöds även av malltaggarna :ttag:`translate` och :ttag:`blocktranslate`."
+    },
+    "previous_target": {
+      "other": "Kontextuella markörer stöds också av malltaggarna :ttag:`translate` och :ttag:`blocktranslate`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c78b478d1ee1f0378099ff6611c26b7:l:sv",
+    "source": {
+      "other": "Lazy translation"
+    },
+    "target": {
+      "other": "Lat översättning"
+    },
+    "previous_target": {
+      "other": "Lat översättning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c2196d7cd1b1a3050a612d24cf3e261:l:sv",
+    "source": {
+      "other": "Use the lazy versions of translation functions in :mod:`django.utils.translation` (easily recognizable by the ``lazy`` suffix in their names) to translate strings lazily -- when the value is accessed rather than when they're called."
+    },
+    "target": {
+      "other": "Använd de lata versionerna av översättningsfunktionerna i :mod:`django.utils.translation` (de känns lätt igen på suffixet ``lazy``) om strängen ska översättas först när värdet används, inte när funktionen anropas."
+    },
+    "previous_target": {
+      "other": "Använd de lata versionerna av översättningsfunktioner i :mod:`django.utils.translation` (lätt igenkännliga genom suffixet ``lazy`` i deras namn) för att översätta strängar lata -- när värdet nås snarare än när de anropas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:272f257b8cc47615f7160414c3401974:l:sv",
+    "source": {
+      "other": "These functions store a lazy reference to the string -- not the actual translation. The translation itself will be done when the string is used in a string context, such as in template rendering."
+    },
+    "target": {
+      "other": "Funktionerna lagrar en uppskjuten referens till strängen, inte själva översättningen. Översättningen görs när strängen används i ett strängsammanhang, till exempel vid rendering av en mall."
+    },
+    "previous_target": {
+      "other": "Dessa funktioner lagrar en latent referens till strängen - inte den faktiska översättningen. Själva översättningen görs när strängen används i en strängkontext, t.ex. i mallrendering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d5f5ab941fa70d33e205850d1e50163e:l:sv",
+    "source": {
+      "other": "This is essential when calls to these functions are located in code paths that are executed at module load time."
+    },
+    "target": {
+      "other": "Detta är nödvändigt när funktionerna anropas i kod som körs när modulen läses in."
+    },
+    "previous_target": {
+      "other": "Detta är viktigt när anrop till dessa funktioner finns i kodvägar som exekveras vid modulens laddningstid."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1c673c7629601d7510f3c47feb92526:l:sv",
+    "source": {
+      "other": "This is something that can easily happen when defining models, forms and model forms, because Django implements these such that their fields are actually class-level attributes. For that reason, make sure to use lazy translations in the following cases:"
+    },
+    "target": {
+      "other": "Detta kan lätt hända när du definierar modeller, formulär och modellformulär, eftersom Django implementerar deras fält som attribut på klassnivå. Använd därför lata översättningar i följande fall:"
+    },
+    "previous_target": {
+      "other": "Detta är något som lätt kan hända när man definierar modeller, formulär och modellformulär, eftersom Django implementerar dessa så att deras fält faktiskt är attribut på klassnivå. Se därför till att använda lazy translations i följande fall:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:00d1f0f5c0ef222cab6779dcbe11ea68:l:sv",
+    "source": {
+      "other": "Model fields and relationships ``verbose_name`` and ``help_text`` option values"
+    },
+    "target": {
+      "other": "Alternativvärdena ``verbose_name`` och ``help_text`` för modellfält och relationer"
+    },
+    "previous_target": {
+      "other": "Modellfält och relationer ``verbose_name`` och ``help_text`` alternativvärden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ef3e8b94998ae586df91addc2f766176:l:sv",
+    "source": {
+      "other": "For example, to translate the help text of the *name* field in the following model, do the following::"
+    },
+    "target": {
+      "other": "Så här översätter du hjälptexten för fältet *name* i följande modell::"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill översätta hjälptexten för fältet *name* i följande modell gör du så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e07aea60bd339585956e488f54fc6064:l:sv",
+    "source": {
+      "other": "You can mark names of :class:`~django.db.models.ForeignKey`, :class:`~django.db.models.ManyToManyField` or :class:`~django.db.models.OneToOneField` relationship as translatable by using their :attr:`~django.db.models.Options.verbose_name` options::"
+    },
+    "target": {
+      "other": "Du kan markera namnet på en relation av typen :class:`~django.db.models.ForeignKey`, :class:`~django.db.models.ManyToManyField` eller :class:`~django.db.models.OneToOneField` som översättningsbart med alternativet :attr:`~django.db.models.Options.verbose_name`::"
+    },
+    "previous_target": {
+      "other": "Du kan markera namn på :class:`~django.db.models.ForeignKey`, :class:`~django.db.models.ManyToManyField` eller :class:`~django.db.models.OneToOneField` relationer som översättningsbara genom att använda deras :attr:`~django.db.models.Options.verbose_name` alternativ::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8cdc7346bb82f44c2172c272e7bdca3d:l:sv",
+    "source": {
+      "other": "Just like you would do in :attr:`~django.db.models.Options.verbose_name` you should provide a lowercase verbose name text for the relation as Django will automatically titlecase it when required."
+    },
+    "target": {
+      "other": "Precis som för :attr:`~django.db.models.Options.verbose_name` bör du ange relationens utförliga namn med gemener. Django gör automatiskt om det till titelstil när det behövs."
+    },
+    "previous_target": {
+      "other": "Precis som du skulle göra i :attr:`~django.db.models.Options.verbose_name` bör du ange en text med små bokstäver för verbose-namnet för relationen eftersom Django automatiskt kommer att skriva det med små bokstäver när det krävs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:89483d6b423686b3b4867f30924b2d07:l:sv",
+    "source": {
+      "other": "Model verbose names values"
+    },
+    "target": {
+      "other": "Utförliga modellnamn"
+    },
+    "previous_target": {
+      "other": "Modell utförliga namn värden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e25fce125598cd17f2802c84c2d76f1:l:sv",
+    "source": {
+      "other": "It is recommended to always provide explicit :attr:`~django.db.models.Options.verbose_name` and :attr:`~django.db.models.Options.verbose_name_plural` options rather than relying on the fallback English-centric and somewhat naïve determination of verbose names Django performs by looking at the model's class name::"
+    },
+    "target": {
+      "other": "Ange alltid uttryckliga alternativ för :attr:`~django.db.models.Options.verbose_name` och :attr:`~django.db.models.Options.verbose_name_plural`. Förlita dig inte på Djangos förenklade, engelskorienterade härledning av utförliga namn från modellens klassnamn::"
+    },
+    "previous_target": {
+      "other": "Det rekommenderas att alltid tillhandahålla explicita :attr:`~django.db.models.Options.verbose_name` och :attr:`~django.db.models.Options.verbose_name_plural` alternativ snarare än att förlita sig på den engelska-centrerade och något naiva bestämningen av verbose-namn som Django utför genom att titta på modellens klassnamn::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:11d1137e622b921ba5f416d58785d0d6:l:sv",
+    "source": {
+      "other": "Model methods ``description`` argument to the ``@display`` decorator"
+    },
+    "target": {
+      "other": "Argumentet ``description`` till dekoratorn ``@display`` för modellmetoder"
+    },
+    "previous_target": {
+      "other": "Modellmetoder ``description`` argument till ``@display`` dekoratorn"
+    },
+    "readback_verified": true
   }
 ]
