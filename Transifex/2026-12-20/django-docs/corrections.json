@@ -177108,5 +177108,304 @@
       "other": "Ledningskommandot :djadmin:`migrate` arbetar med en databas i taget. Som standard används databasen ``default``, men genom att ange alternativet :option:`--database <migrate --database>` kan du be kommandot att synkronisera en annan databas. Så för att synkronisera alla modeller till alla databaser i det första exemplet ovan måste du anropa:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:198c0e0d72bb3ab989b02a2075eef20a:l:sv",
+    "source": {
+      "other": "If you don't want every application to be synchronized onto a particular database, you can define a :ref:`database router<topics-db-multi-db-routing>` that implements a policy constraining the availability of particular models."
+    },
+    "target": {
+      "other": "Om du inte vill synkronisera alla appar med en viss databas kan du definiera en :ref:`databasrouter <topics-db-multi-db-routing>` med en policy som begränsar vilka modeller som får användas där."
+    },
+    "previous_target": {
+      "other": "Om du inte vill att alla program ska synkroniseras med en viss databas kan du definiera en :ref:`databasrouter<topics-db-multi-db-routing>` som implementerar en policy som begränsar tillgängligheten för vissa modeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a733e634d7ea8fd44533404d5b77afc:l:sv",
+    "source": {
+      "other": "If, as in the second example above, you've left the ``default`` database empty, you must provide a database name each time you run :djadmin:`migrate`. Omitting the database name would raise an error. For the second example:"
+    },
+    "target": {
+      "other": "Om du har lämnat databasen ``default`` tom, som i det andra exemplet ovan, måste du ange en databas varje gång du kör :djadmin:`migrate`. Om du utelämnar databasnamnet uppstår ett fel. För det andra exemplet:"
+    },
+    "previous_target": {
+      "other": "Om du, som i det andra exemplet ovan, har lämnat databasen ``default`` tom, måste du ange ett databasnamn varje gång du kör :djadmin:`migrate`. Om du utelämnar databasnamnet kommer du att få ett felmeddelande. För det andra exemplet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3460f5b4ea963f3b4bf16910e465d715:l:sv",
+    "source": {
+      "other": "Using other management commands"
+    },
+    "target": {
+      "other": "Använda andra administrationskommandon"
+    },
+    "previous_target": {
+      "other": "Använda andra hanteringskommandon"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:990332ef96d2e5873d52ca9218a343fd:l:sv",
+    "source": {
+      "other": "Most other ``django-admin`` commands that interact with the database operate in the same way as :djadmin:`migrate` -- they only ever operate on one database at a time, using ``--database`` to control the database used."
+    },
+    "target": {
+      "other": "De flesta andra ``django-admin``-kommandon som använder databasen fungerar som :djadmin:`migrate`: de arbetar bara med en databas åt gången. Ange databasen med ``--database``."
+    },
+    "previous_target": {
+      "other": "De flesta andra kommandon i ``django-admin`` som interagerar med databasen fungerar på samma sätt som :djadmin:`migrate`` - de fungerar bara på en databas i taget och använder ``--database`` för att styra vilken databas som används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2eff0f5eeec01f087f64076fd2a9927d:l:sv",
+    "source": {
+      "other": "An exception to this rule is the :djadmin:`makemigrations` command. It validates the migration history in the databases to catch problems with the existing migration files (which could be caused by editing them) before creating new migrations. By default, it checks only the ``default`` database, but it consults the :meth:`allow_migrate` method of :ref:`routers <topics-db-multi-db-routing>` if any are installed."
+    },
+    "target": {
+      "other": "Undantaget är kommandot :djadmin:`makemigrations`. Innan det skapar nya migreringar kontrollerar det migreringshistoriken i databaserna för att upptäcka problem med befintliga migreringsfiler, till exempel efter redigering. Som standard kontrolleras bara databasen ``default``. Om du har installerat några :ref:`routrar <topics-db-multi-db-routing>` använder kommandot även deras metod :meth:`allow_migrate`."
+    },
+    "previous_target": {
+      "other": "Ett undantag från denna regel är kommandot :djadmin:`makemigrations`. Det validerar migreringshistoriken i databaserna för att upptäcka problem med de befintliga migreringsfilerna (som kan orsakas av att de redigerats) innan nya migreringar skapas. Som standard kontrolleras endast databasen ``default``, men metoden :meth:`allow_migrate`` i :ref:`routers <topics-db-multi-db-routing>` konsulteras om någon sådan finns installerad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6f7aab3486e5837118870c9ab38a89e:l:sv",
+    "source": {
+      "other": "Automatic database routing"
+    },
+    "target": {
+      "other": "Automatisk databasroutning"
+    },
+    "previous_target": {
+      "other": "Automatisk routning av databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:565cb64701bdda8f42c4e4ab879a893d:l:sv",
+    "source": {
+      "other": "You don't have to do anything to activate the default routing scheme -- it is provided 'out of the box' on every Django project. However, if you want to implement more interesting database allocation behaviors, you can define and install your own database routers."
+    },
+    "target": {
+      "other": "Du behöver inte göra något för att aktivera standardroutningen; den ingår i alla Django-projekt. Om du vill styra hur databaser tilldelas kan du definiera och installera egna databasroutrar."
+    },
+    "previous_target": {
+      "other": "Du behöver inte göra någonting för att aktivera standardroutningsschemat - det tillhandahålls \"direkt\" i alla Django-projekt. Men om du vill implementera mer intressanta beteenden för databasallokering kan du definiera och installera dina egna databasroutrar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5cd5aad3e5d2f6d19e876780972b4c5:l:sv",
+    "source": {
+      "other": "Database routers"
+    },
+    "target": {
+      "other": "Databasroutrar"
+    },
+    "previous_target": {
+      "other": "Databasroutrar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4c552364f23dcfb71cd64d43765e9c15:l:sv",
+    "source": {
+      "other": "A database Router is a class that provides up to four methods:"
+    },
+    "target": {
+      "other": "En databasrouter är en klass med upp till fyra metoder:"
+    },
+    "previous_target": {
+      "other": "En databasrouter är en klass som tillhandahåller upp till fyra metoder:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4076b875bd8a54fd55cb574a9e06367:l:sv",
+    "source": {
+      "other": "Suggest the database that should be used for read operations for objects of type ``model``."
+    },
+    "target": {
+      "other": "Föreslå vilken databas som ska användas vid läsning av objekt av typen ``model``."
+    },
+    "previous_target": {
+      "other": "Föreslå den databas som bör användas för läsoperationer för objekt av typen ``model``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:12dd8abe2de41ba1c993dc5a6cc856c4:l:sv",
+    "source": {
+      "other": "If a database operation is able to provide any additional information that might assist in selecting a database, it will be provided in the ``hints`` dictionary. Details on valid hints are provided :ref:`below <topics-db-multi-db-hints>`."
+    },
+    "target": {
+      "other": "Om en databasåtgärd kan bidra med information som hjälper till att välja databas skickas den i ordlistan ``hints``. Giltiga tips beskrivs :ref:`nedan <topics-db-multi-db-hints>`."
+    },
+    "previous_target": {
+      "other": "Om en databasoperation kan tillhandahålla ytterligare information som kan hjälpa till att välja en databas, kommer den att tillhandahållas i ordlistan ``hints``. Detaljer om giltiga hintar finns :ref:`under <topics-db-multi-db-hints>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:370a58b7154da9f6d56bbe22c36e5e5b:l:sv",
+    "source": {
+      "other": "Returns ``None`` if there is no suggestion."
+    },
+    "target": {
+      "other": "Returnerar ``None`` om inget förslag finns."
+    },
+    "previous_target": {
+      "other": "Returnerar ``None`` om det inte finns något förslag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:20df2a0d2cc15fe02e844a773c1c8158:l:sv",
+    "source": {
+      "other": "Suggest the database that should be used for writes of objects of type Model."
+    },
+    "target": {
+      "other": "Föreslå vilken databas som ska användas vid skrivning av objekt av typen ``Model``."
+    },
+    "previous_target": {
+      "other": "Föreslå vilken databas som bör användas för skrivningar av objekt av typen Model."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0cabf34c236daffd1b86bd621697cbe3:l:sv",
+    "source": {
+      "other": "Return ``True`` if a relation between ``obj1`` and ``obj2`` should be allowed, ``False`` if the relation should be prevented, or ``None`` if the router has no opinion. This is purely a validation operation, used by foreign key and many to many operations to determine if a relation should be allowed between two objects."
+    },
+    "target": {
+      "other": "Returnera ``True`` om en relation mellan ``obj1`` och ``obj2`` ska tillåtas, ``False`` om den ska hindras eller ``None`` om routern inte har någon åsikt. Detta är en valideringskontroll som används vid hantering av främmande nycklar och många-till-många-relationer för att avgöra om två objekt får relateras."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om en relation mellan ``obj1`` och ``obj2`` bör tillåtas, ``False`` om relationen bör förhindras, eller ``None`` om routern inte har någon åsikt. Detta är en ren valideringsoperation som används av foreign key och many to many-operationer för att avgöra om en relation ska tillåtas mellan två objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:904a018d7e88e34af8e943d8600d3fae:l:sv",
+    "source": {
+      "other": "If no router has an opinion (i.e. all routers return ``None``), only relations within the same database are allowed."
+    },
+    "target": {
+      "other": "Om ingen router har någon åsikt, det vill säga alla returnerar ``None``, tillåts bara relationer inom samma databas."
+    },
+    "previous_target": {
+      "other": "Om ingen router har en åsikt (d.v.s. alla routrar returnerar ``None``), är endast relationer inom samma databas tillåtna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4241f1b5355ed808ec01440d349f23a5:l:sv",
+    "source": {
+      "other": "Determine if the migration operation is allowed to run on the database with alias ``db``. Return ``True`` if the operation should run, ``False`` if it shouldn't run, or ``None`` if the router has no opinion."
+    },
+    "target": {
+      "other": "Avgör om en migreringsåtgärd får köras i databasen med aliaset ``db``. Returnera ``True`` om åtgärden ska köras, ``False`` om den inte ska köras eller ``None`` om routern inte har någon åsikt."
+    },
+    "previous_target": {
+      "other": "Avgör om migreringsoperationen får köras på databasen med aliaset ``db``. Returnerar ``True`` om åtgärden ska köras, ``False`` om den inte ska köras, eller ``None`` om routern inte har någon åsikt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9896ba048cf2967ac6d70cdb896a52c6:l:sv",
+    "source": {
+      "other": "``model_name`` is set by most migration operations to the value of ``model._meta.model_name`` (the lowercased version of the model ``__name__``) of the model being migrated. Its value is ``None`` for the :class:`~django.db.migrations.operations.RunPython` and :class:`~django.db.migrations.operations.RunSQL` operations unless they provide it using hints."
+    },
+    "target": {
+      "other": "De flesta migreringsåtgärder sätter ``model_name`` till värdet i ``model._meta.model_name`` för modellen som migreras. Det är modellens ``__name__`` skrivet med gemener. För åtgärderna :class:`~django.db.migrations.operations.RunPython` och :class:`~django.db.migrations.operations.RunSQL` är värdet ``None``, om det inte anges via tips."
+    },
+    "previous_target": {
+      "other": "``model_name`` sätts av de flesta migreringsoperationer till värdet av ``model._meta.model_name`` (den gemena versionen av modellens ``__name__``) för den modell som migreras. Dess värde är ``None`` för operationerna :class:`~django.db.migrations.operations.RunPython` och :class:`~django.db.migrations.operations.RunSQL` om de inte tillhandahåller det med hjälp av tips."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:177c07e1dee8a7f55e6f878e65e055f6:l:sv",
+    "source": {
+      "other": "``hints`` are used by certain operations to communicate additional information to the router."
+    },
+    "target": {
+      "other": "Vissa åtgärder använder ``hints`` för att skicka ytterligare information till routern."
+    },
+    "previous_target": {
+      "other": "``hints`` används av vissa operationer för att kommunicera ytterligare information till routern."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:48d1269fbfd77d7db418ec645d4ee740:l:sv",
+    "source": {
+      "other": "When ``model_name`` is set, ``hints`` normally contains the model class under the key ``'model'``. Note that it may be a :ref:`historical model <historical-models>`, and thus not have any custom attributes, methods, or managers. You should only rely on ``_meta``."
+    },
+    "target": {
+      "other": "När ``model_name`` har angetts innehåller ``hints`` vanligtvis modellklassen under nyckeln ``'model'``. Det kan vara en :ref:`historisk modell <historical-models>` utan egna attribut, metoder eller hanterare. Använd därför bara ``_meta``."
+    },
+    "previous_target": {
+      "other": "När ``model_name`` är inställt innehåller ``hints`` normalt modellklassen under nyckeln ``'model'``. Observera att det kan vara en :ref:`historisk modell <historical-models>`, och därmed inte ha några anpassade attribut, metoder eller hanterare. Du bör bara förlita dig på ``_meta``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a3539a2ef57a7e5407a22b8fc4dd3182:l:sv",
+    "source": {
+      "other": "This method can also be used to determine the availability of a model on a given database."
+    },
+    "target": {
+      "other": "Du kan också använda metoden för att avgöra om modellen är tillgänglig i en viss databas."
+    },
+    "previous_target": {
+      "other": "Denna metod kan också användas för att avgöra om en modell finns tillgänglig i en viss databas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:20904d3859bd1d3045c7f32743c082f3:l:sv",
+    "source": {
+      "other": ":djadmin:`makemigrations` always creates migrations for model changes, but if ``allow_migrate()`` returns ``False``, any migration operations for the ``model_name`` will be silently skipped when running :djadmin:`migrate` on the ``db``. Changing the behavior of ``allow_migrate()`` for models that already have migrations may result in broken foreign keys, extra tables, or missing tables. When :djadmin:`makemigrations` verifies the migration history, it skips databases where no app is allowed to migrate."
+    },
+    "target": {
+      "other": "Kommandot :djadmin:`makemigrations` skapar alltid migreringar för modelländringar. Om ``allow_migrate()`` returnerar ``False`` hoppas dock migreringsåtgärder för ``model_name`` över utan meddelande när du kör :djadmin:`migrate` mot ``db``. Om du ändrar hur ``allow_migrate()`` fungerar för modeller som redan har migreringar kan främmande nycklar sluta fungera, tabeller skapas i onödan eller tabeller saknas. När :djadmin:`makemigrations` kontrollerar migreringshistoriken hoppar det över databaser där ingen app får migreras."
+    },
+    "previous_target": {
+      "other": ":djadmin:`makemigrations` skapar alltid migreringar för modelländringar, men om ``allow_migrate()`` returnerar ``False``, kommer alla migreringsåtgärder för ``model_name`` att tyst hoppas över när du kör :djadmin:`migrate` på ``db``. Att ändra beteendet för ``allow_migrate()`` för modeller som redan har migreringar kan resultera i trasiga utländska nycklar, extra tabeller eller tabeller som saknas. När :djadmin:`makemigrations` verifierar migreringshistoriken hoppar den över databaser där ingen app tillåts migrera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f6800d6f21617cdb6593b1b0bd3fc707:l:sv",
+    "source": {
+      "other": "A router doesn't have to provide *all* these methods -- it may omit one or more of them. If one of the methods is omitted, Django will skip that router when performing the relevant check."
+    },
+    "target": {
+      "other": "En router behöver inte ha *alla* metoderna; en eller flera kan utelämnas. Om en metod saknas hoppar Django över routern vid den kontroll som metoden skulle ha hanterat."
+    },
+    "previous_target": {
+      "other": "En router behöver inte tillhandahålla *alla* dessa metoder - den kan utelämna en eller flera av dem. Om en av metoderna utelämnas kommer Django att hoppa över den routern när den utför den relevanta kontrollen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7024e9c01ba8beec71d75549e45e898a:l:sv",
+    "source": {
+      "other": "Hints"
+    },
+    "target": {
+      "other": "Tips"
+    },
+    "previous_target": {
+      "other": "Tips"
+    },
+    "readback_verified": true
   }
 ]
