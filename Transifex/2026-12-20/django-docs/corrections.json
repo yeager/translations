@@ -143542,5 +143542,317 @@
       "other": "Vid den tidpunkten förblev standardvärdet för :setting:`DEFAULT_AUTO_FIELD` :class:`django.db.models.AutoField` av bakåtkompatibilitetsskäl."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:801ba262c78d8e7f6edabeaf10113ea3:l:sv",
+    "source": {
+      "other": "In Django 6.0, :setting:`DEFAULT_AUTO_FIELD` now defaults to :class:`django.db.models.BigAutoField` and the aforementioned lines in the project and app templates are removed."
+    },
+    "target": {
+      "other": "I Django 6.0 är standardvärdet för :setting:`DEFAULT_AUTO_FIELD` :class:`django.db.models.BigAutoField`, och de ovan nämnda raderna har tagits bort från projekt- och appmallarna."
+    },
+    "previous_target": {
+      "other": "I Django 6.0 är standardvärdet för :setting:`DEFAULT_AUTO_FIELD` nu :class:`django.db.models.BigAutoField` och de ovannämnda raderna i projekt- och appmallarna har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ef4504135d83718ae5eeacb139ca183:l:sv",
+    "source": {
+      "other": "Most projects shouldn't be affected, since Django 3.2 has raised the system check warning **models.W042** for projects that don't set :setting:`DEFAULT_AUTO_FIELD`."
+    },
+    "target": {
+      "other": "De flesta projekt bör inte påverkas, eftersom Django 3.2 lade till systemkontrollvarningen **models.W042** för projekt som inte anger :setting:`DEFAULT_AUTO_FIELD`."
+    },
+    "previous_target": {
+      "other": "De flesta projekt bör inte påverkas, eftersom Django 3.2 har gett systemkontrollvarningen **models.W042** för projekt som inte anger :setting:`DEFAULT_AUTO_FIELD`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:17e297e3e9ca9a9a9deedcc4696b81a7:l:sv",
+    "source": {
+      "other": "If you haven't dealt with this warning by now, add ``DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'`` to your project's settings, or ``default_auto_field = 'django.db.models.AutoField'`` to an app's ``AppConfig``, as needed."
+    },
+    "target": {
+      "other": "Om du inte har åtgärdat varningen ännu lägger du till ``DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'`` i projektets inställningar eller, vid behov, ``default_auto_field = 'django.db.models.AutoField'`` i appens ``AppConfig``."
+    },
+    "previous_target": {
+      "other": "Om du ännu inte har hanterat denna varning lägger du till ``DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'`` i projektets inställningar eller ``default_auto_field = 'django.db.models.AutoField'`` i en apps ``AppConfig``, efter behov."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2fbbe74c544380b2617fa033e1a1fded:l:sv",
+    "source": {
+      "other": "Custom ORM expressions should return params as a tuple"
+    },
+    "target": {
+      "other": "Anpassade ORM-uttryck ska returnera parametrar som en tupel"
+    },
+    "previous_target": {
+      "other": "Egna ORM-uttryck ska returnera parametrar som en tupel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1643bc8c1d49c30df3c9b5604d85444:l:sv",
+    "source": {
+      "other": "Prior to Django 6.0, :doc:`custom lookups </howto/custom-lookups>` and :ref:`custom expressions <writing-your-own-query-expressions>` implementing the ``as_sql()`` method (and its supporting methods ``process_lhs()`` and ``process_rhs()``) were allowed to return a sequence of params in either a list or a tuple. To address the interoperability problems that resulted, the second return element of the ``as_sql()`` method should now be a tuple::"
+    },
+    "target": {
+      "other": "Före Django 6.0 kunde :doc:`anpassade uppslagningar </howto/custom-lookups>` och :ref:`anpassade uttryck <writing-your-own-query-expressions>` som implementerade metoden ``as_sql()`` (och stödmetoderna ``process_lhs()`` och ``process_rhs()``) returnera parametrarna som antingen en lista eller en tupel. För att undvika de interoperabilitetsproblem som uppstod ska den andra returkomponenten från ``as_sql()`` nu vara en tupel::"
+    },
+    "previous_target": {
+      "other": "Före Django 6.0 tilläts :doc:`egna uppslag </howto/custom-lookups>` och :ref:`egna uttryck <writing-your-own-query-expressions>` som implementerade metoden ``as_sql()`` (och dess stödmetoder ``process_lhs()`` och ``process_rhs()``) returnera en parametersekvens som antingen lista eller tupel. För att lösa de interoperabilitetsproblem som uppstod ska det andra returelementet från metoden ``as_sql()`` nu vara en tupel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:edbd691ffbe153696de8c0edf75ea72b:l:sv",
+    "source": {
+      "other": "If your custom expressions support multiple versions of Django, you should adjust any pre-processing of parameters to be resilient against either tuples or lists. For instance, prefer unpacking like this::"
+    },
+    "target": {
+      "other": "Om dina anpassade uttryck ska fungera med flera Django-versioner bör du ändra eventuell förbehandling av parametrar så att den fungerar med både tupler och listor. Packa till exempel hellre upp värdena så här::"
+    },
+    "previous_target": {
+      "other": "Om dina egna uttryck stöder flera Django-versioner bör du anpassa all förbehandling av parametrar så att den fungerar med både tupler och listor. Föredra till exempel uppackning på detta sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e17203387565a52eef60f20b1eb48889:l:sv",
+    "source": {
+      "other": "The :ref:`JSON <serialization-formats-json>` serializer now writes a newline at the end of the output, even without the ``indent`` option set."
+    },
+    "target": {
+      "other": ":ref:`JSON-serialiseraren <serialization-formats-json>` skriver nu en radbrytning i slutet av utdata även när alternativet ``indent`` inte har angetts."
+    },
+    "previous_target": {
+      "other": ":ref:`JSON <serialization-formats-json>`-serialiseraren skriver nu en radbrytning i slutet av utdata, även utan att alternativet ``indent`` är angivet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f40ed3fa7771505d35c941240b5a8dd7:l:sv",
+    "source": {
+      "other": "The minimum supported version of ``asgiref`` is increased from 3.8.1 to 3.9.1."
+    },
+    "target": {
+      "other": "Den lägsta versionen av ``asgiref`` som stöds höjs från 3.8.1 till 3.9.1."
+    },
+    "previous_target": {
+      "other": "Den lägsta version som stöds av ``asgiref`` höjs från 3.8.1 till 3.9.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cb9d8fe0c32d20abf3df40c705a126be:l:sv",
+    "source": {
+      "other": ":meth:`Field.pre_save` may now be called more than once when saving model instances, so custom implementations should be idempotent and free of side effects."
+    },
+    "target": {
+      "other": ":meth:`Field.pre_save` kan nu anropas flera gånger när modellinstanser sparas. Anpassade implementationer bör därför vara idempotenta och sakna sidoeffekter."
+    },
+    "previous_target": {
+      "other": ":meth:`Field.pre_save` kan nu anropas mer än en gång när modellinstanser sparas, så egna implementationer ska vara idempotenta och fria från sidoeffekter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3610baf8aeab327c133a6776fdb14c88:l:sv",
+    "source": {
+      "other": "Features deprecated in 6.0"
+    },
+    "target": {
+      "other": "Funktioner som fasas ut i version 6.0"
+    },
+    "previous_target": {
+      "other": "Funktioner som är föråldrade i 6.0"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:04fc87633bfe329f1bf4055896f6c1dc:l:sv",
+    "source": {
+      "other": "Positional arguments in ``django.core.mail`` APIs"
+    },
+    "target": {
+      "other": "Positionsargument i API:erna i ``django.core.mail``"
+    },
+    "previous_target": {
+      "other": "Positionsargument i API:er för ``django.core.mail``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:92c568f43ebeef622f02b8c601ebca0f:l:sv",
+    "source": {
+      "other": ":mod:`django.core.mail` APIs now require keyword arguments for less commonly used parameters. Using positional arguments for these now emits a deprecation warning and will raise a :exc:`TypeError` when the deprecation period ends:"
+    },
+    "target": {
+      "other": "API:erna i :mod:`django.core.mail` kräver nu nyckelordsargument för mindre vanliga parametrar. Om positionsargument används för dessa visas en varning om utfasning. När utfasningsperioden löper ut utlöses :exc:`TypeError`:"
+    },
+    "previous_target": {
+      "other": "API:erna i :mod:`django.core.mail` kräver nu nyckelordsargument för mer sällan använda parametrar. Att använda positionsargument för dessa ger nu en utfasningsvarning och utlöser :exc:`TypeError` när utfasningsperioden är slut:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:be081a154cdbec080cb7bd233d647bab:l:sv",
+    "source": {
+      "other": "All *optional* parameters (``fail_silently`` and later) must be passed as keyword arguments to :func:`.get_connection`, :func:`.mail_admins`, :func:`.mail_managers`, :func:`.send_mail`, and :func:`.send_mass_mail`."
+    },
+    "target": {
+      "other": "Alla *valfria* parametrar (``fail_silently`` och senare) måste skickas som nyckelordsargument till :func:`.get_connection`, :func:`.mail_admins`, :func:`.mail_managers`, :func:`.send_mail` och :func:`.send_mass_mail`."
+    },
+    "previous_target": {
+      "other": "Alla *valfria* parametrar (``fail_silently`` och senare) måste skickas som nyckelordsargument till :func:`.get_connection`, :func:`.mail_admins`, :func:`.mail_managers`, :func:`.send_mail` och :func:`.send_mass_mail`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ace313c0ab3af8de7911105ab9c670de:l:sv",
+    "source": {
+      "other": "All parameters must be passed as keyword arguments when creating an :class:`.EmailMessage` or :class:`.EmailMultiAlternatives` instance, except for the first four (``subject``, ``body``, ``from_email``, and ``to``), which may still be passed either as positional or keyword arguments."
+    },
+    "target": {
+      "other": "När en instans av :class:`.EmailMessage` eller :class:`.EmailMultiAlternatives` skapas måste alla parametrar skickas som nyckelordsargument, förutom de fyra första (``subject``, ``body``, ``from_email`` och ``to``), som fortfarande kan skickas som positions- eller nyckelordsargument."
+    },
+    "previous_target": {
+      "other": "Alla parametrar måste skickas som nyckelordsargument när en instans av :class:`.EmailMessage` eller :class:`.EmailMultiAlternatives` skapas, utom de första fyra (``subject``, ``body``, ``from_email`` och ``to``), som fortsatt får skickas antingen som positions- eller nyckelordsargument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:24c34aeb857071e9d8bc1f0c900f57ff:l:sv",
+    "source": {
+      "other": "``BaseDatabaseCreation.create_test_db(serialize)`` is deprecated. Use ``serialize_db_to_string()`` instead."
+    },
+    "target": {
+      "other": "``BaseDatabaseCreation.create_test_db(serialize)`` fasas ut. Använd ``serialize_db_to_string()`` i stället."
+    },
+    "previous_target": {
+      "other": "``BaseDatabaseCreation.create_test_db(serialize)`` är föråldrad. Använd ``serialize_db_to_string()`` i stället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e0e3be92a59cd4c50d7dd3172b833581:l:sv",
+    "source": {
+      "other": "Passing a string to the :attr:`~django.contrib.postgres.aggregates.StringAgg.delimiter` argument of the (deprecated) PostgreSQL ``StringAgg`` class is deprecated. Use a :class:`~django.db.models.Value` or expression instead to prepare for compatibility with the generally available :class:`~django.db.models.StringAgg` class."
+    },
+    "target": {
+      "other": "Det fasas ut att skicka en sträng som argumentet :attr:`~django.contrib.postgres.aggregates.StringAgg.delimiter` till den utfasade PostgreSQL-klassen ``StringAgg``. Använd en :class:`~django.db.models.Value` eller ett uttryck i stället, så att koden fungerar med den allmänt tillgängliga :class:`~django.db.models.StringAgg`."
+    },
+    "previous_target": {
+      "other": "Att skicka en sträng till argumentet :attr:`~django.contrib.postgres.aggregates.StringAgg.delimiter` för den (föråldrade) PostgreSQL-klassen ``StringAgg`` är föråldrat. Använd i stället en :class:`~django.db.models.Value` eller ett uttryck för att förbereda kompatibilitet med den allmänt tillgängliga klassen :class:`~django.db.models.StringAgg`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b58b91da9df9c9dbb54584827f114db1:l:sv",
+    "source": {
+      "other": "The PostgreSQL ``OrderableAggMixin`` is deprecated in favor of the ``order_by`` attribute now available on the :class:`~django.db.models.Aggregate` class."
+    },
+    "target": {
+      "other": "PostgreSQLs ``OrderableAggMixin`` fasas ut till förmån för attributet ``order_by``, som nu finns i klassen :class:`~django.db.models.Aggregate`."
+    },
+    "previous_target": {
+      "other": "PostgreSQL:s ``OrderableAggMixin`` är föråldrad till förmån för attributet ``order_by`` som nu är tillgängligt på klassen :class:`~django.db.models.Aggregate`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b30c56fe947c0d5255e56a950c12cb4:l:sv",
+    "source": {
+      "other": "The default protocol in :tfilter:`urlize` and :tfilter:`urlizetrunc` will change from HTTP to HTTPS in Django 2028. Set the transitional setting :setting:`URLIZE_ASSUME_HTTPS` to ``True`` to opt into assuming HTTPS during the Django 6.x release cycle."
+    },
+    "target": {
+      "other": "Standardprotokollet i :tfilter:`urlize` och :tfilter:`urlizetrunc` ändras från HTTP till HTTPS i Django 2028. Ange ``True`` för övergångsinställningen :setting:`URLIZE_ASSUME_HTTPS` om du vill använda HTTPS som standard under utvecklingscykeln för Django 6.x."
+    },
+    "previous_target": {
+      "other": "Standardprotokollet i :tfilter:`urlize` och :tfilter:`urlizetrunc` ändras från HTTP till HTTPS i Django 2028. Ange den tillfälliga inställningen :setting:`URLIZE_ASSUME_HTTPS` till ``True`` för att välja att HTTPS antas under Django 6.x-serien."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:acf952dfe1020ab32c16936c24ccc9a8:l:sv",
+    "source": {
+      "other": "The :setting:`URLIZE_ASSUME_HTTPS` transitional setting is deprecated."
+    },
+    "target": {
+      "other": "Övergångsinställningen :setting:`URLIZE_ASSUME_HTTPS` fasas ut."
+    },
+    "previous_target": {
+      "other": "Övergångsinställningen :setting:`URLIZE_ASSUME_HTTPS` är föråldrad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5008c5d8ac3d1c0b12080b4039d22552:l:sv",
+    "source": {
+      "other": "Setting :setting:`ADMINS` or :setting:`MANAGERS` to a list of (name, address) tuples is deprecated. Set to a list of email address strings instead. Django never used the name portion. To include a name, format the address string as ``'\"Name\" <address>'`` or use Python's :func:`email.utils.formataddr`."
+    },
+    "target": {
+      "other": "Det fasas ut att ange :setting:`ADMINS` eller :setting:`MANAGERS` som en lista med tupler av typen (namn, adress). Ange i stället en lista med e-postadresssträngar. Django har aldrig använt namndelen. Om du vill ta med ett namn formaterar du adressen som ``'\"Namn\" <adress>'`` eller använder Pythons :func:`email.utils.formataddr`."
+    },
+    "previous_target": {
+      "other": "Att ange :setting:`ADMINS` eller :setting:`MANAGERS` som en lista med tupler av typen (namn, adress) är föråldrat. Ange i stället en lista med e-postadresssträngar. Django använde aldrig namndelen. För att inkludera ett namn formaterar du adresssträngen som ``'\"Namn\" <adress>'`` eller använder Pythons :func:`email.utils.formataddr`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5ec5a3d3d4beb8c5b949f27248bb8d30:l:sv",
+    "source": {
+      "other": "Support for the ``orphans`` argument being larger than or equal to the ``per_page`` argument of :class:`django.core.paginator.Paginator` and :class:`django.core.paginator.AsyncPaginator` is deprecated."
+    },
+    "target": {
+      "other": "Stöd för att argumentet ``orphans`` är större än eller lika med argumentet ``per_page`` fasas ut i :class:`django.core.paginator.Paginator` och :class:`django.core.paginator.AsyncPaginator`."
+    },
+    "previous_target": {
+      "other": "Stöd för att argumentet ``orphans`` är större än eller lika med argumentet ``per_page`` för :class:`django.core.paginator.Paginator` och :class:`django.core.paginator.AsyncPaginator` är föråldrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:215b70611fd5998742fd3cbac879a565:l:sv",
+    "source": {
+      "other": "Using a percent sign in a column alias or annotation is deprecated."
+    },
+    "target": {
+      "other": "Det fasas ut att använda procenttecken i kolumnalias eller annoteringar."
+    },
+    "previous_target": {
+      "other": "Att använda ett procenttecken i ett kolumnalias eller en annotation är föråldrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4d60859c0574c003139e635f8e6e7592:l:sv",
+    "source": {
+      "other": "Support for passing Python's legacy email :class:`~email.mime.base.MIMEBase` object to :meth:`EmailMessage.attach() <django.core.mail.EmailMessage.attach>` (or including one in the message's ``attachments`` list) is deprecated. For complex attachments requiring additional headers or parameters, switch to the modern email API's :class:`~email.message.MIMEPart`."
+    },
+    "target": {
+      "other": "Stödet fasas ut för att skicka Pythons äldre e-postobjekt av typen :class:`~email.mime.base.MIMEBase` till :meth:`EmailMessage.attach() <django.core.mail.EmailMessage.attach>` eller ta med ett sådant objekt i meddelandets lista ``attachments``. För komplexa bilagor som kräver ytterligare huvuden eller parametrar använder du den moderna e-post-API:ts :class:`~email.message.MIMEPart`."
+    },
+    "previous_target": {
+      "other": "Stöd för att skicka Pythons äldre :class:`~email.mime.base.MIMEBase`-objekt till :meth:`EmailMessage.attach() <django.core.mail.EmailMessage.attach>` (eller inkludera ett sådant i meddelandets ``attachments``-lista) är föråldrat. För komplexa bilagor som kräver ytterligare huvuden eller parametrar bör du byta till det moderna e-post-API:ts :class:`~email.message.MIMEPart`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3c43ef166cc7a1b6ce9ea202f8bed5d6:l:sv",
+    "source": {
+      "other": "The ``django.core.mail.BadHeaderError`` exception is deprecated. Python's modern email raises a :exc:`!ValueError` for email headers containing prohibited characters."
+    },
+    "target": {
+      "other": "Undantaget ``django.core.mail.BadHeaderError`` fasas ut. Pythons moderna e-post-API utlöser :exc:`!ValueError` för e-posthuvuden med förbjudna tecken."
+    },
+    "previous_target": {
+      "other": "Undantaget ``django.core.mail.BadHeaderError`` är föråldrat. Pythons moderna e-post-API utlöser :exc:`!ValueError` för e-posthuvuden som innehåller förbjudna tecken."
+    },
+    "readback_verified": true
   }
 ]
