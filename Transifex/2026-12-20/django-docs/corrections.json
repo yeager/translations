@@ -185207,5 +185207,291 @@
       "other": "I det här exemplet kan du, även om ``generate_relationships()`` orsakar ett databasfel genom att bryta en integritetsbegränsning, köra frågor i ``add_children()``, och ändringarna från ``create_parent()`` finns fortfarande kvar och är bundna till samma transaktion. Observera att alla operationer som försökts i ``generate_relationships()`` redan kommer att ha rullats tillbaka på ett säkert sätt när ``handle_exception()`` anropas, så undantagshanteraren kan också operera på databasen om det behövs."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8dfec052ac324053549a8e8872c30c5f:l:sv",
+    "source": {
+      "other": "Avoid catching exceptions inside ``atomic``!"
+    },
+    "target": {
+      "other": "Fånga inte undantag inuti ``atomic``!"
+    },
+    "previous_target": {
+      "other": "Undvik att fånga undantag inuti ``atomic``!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:74f5870f2920cdc1769e8ce007f44fab:l:sv",
+    "source": {
+      "other": "When exiting an ``atomic`` block, Django looks at whether it's exited normally or with an exception to determine whether to commit or roll back. If you catch and handle exceptions inside an ``atomic`` block, you may hide from Django the fact that a problem has happened. This can result in unexpected behavior."
+    },
+    "target": {
+      "other": "När ett ``atomic``-block avslutas kontrollerar Django om det avslutades normalt eller med ett undantag för att avgöra om transaktionen ska genomföras eller återställas. Om du fångar och hanterar undantag inuti blocket kan Django missa att ett fel inträffat. Det kan leda till oväntat beteende."
+    },
+    "previous_target": {
+      "other": "När ett ``atomiskt`` block avslutas tittar Django på om det avslutades normalt eller med ett undantag för att avgöra om det ska bekräftas eller rullas tillbaka. Om du fångar och hanterar undantag inuti ett ``atomiskt`` block kan du dölja för Django att ett problem har uppstått. Detta kan resultera i oväntat beteende."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d6f7da985c0e71cd5c2bfab23f9019e2:l:sv",
+    "source": {
+      "other": "This is mostly a concern for :exc:`~django.db.DatabaseError` and its subclasses such as :exc:`~django.db.IntegrityError`. After such an error, the transaction is broken and Django will perform a rollback at the end of the ``atomic`` block. If you attempt to run database queries before the rollback happens, Django will raise a :class:`~django.db.transaction.TransactionManagementError`. You may also encounter this behavior when an ORM-related signal handler raises an exception."
+    },
+    "target": {
+      "other": "Det här är främst viktigt för :exc:`~django.db.DatabaseError` och dess underklasser, till exempel :exc:`~django.db.IntegrityError`. Efter ett sådant fel är transaktionen bruten och Django återställer den när ``atomic``-blocket avslutas. Om du försöker köra databasfrågor innan återställningen sker utlöser Django :class:`~django.db.transaction.TransactionManagementError`. Samma beteende kan uppstå om en ORM-relaterad signalhanterare utlöser ett undantag."
+    },
+    "previous_target": {
+      "other": "Detta är främst ett problem för :exc:`~django.db.DatabaseError` och dess underklasser som :exc:`~django.db.IntegrityError`. Efter ett sådant fel bryts transaktionen och Django kommer att utföra en rollback i slutet av det ``atomiska`` blocket. Om du försöker köra databasfrågor innan rollback sker, kommer Django att höja en :class:`~django.db.transaction.TransactionManagementError`. Du kan också stöta på detta beteende när en ORM-relaterad signalhanterare ger upphov till ett undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a92e8a0440a7a7cc64d9256fb089b969:l:sv",
+    "source": {
+      "other": "The correct way to catch database errors is around an ``atomic`` block as shown above. If necessary, add an extra ``atomic`` block for this purpose. This pattern has another advantage: it delimits explicitly which operations will be rolled back if an exception occurs."
+    },
+    "target": {
+      "other": "Fånga databasfel runt ett ``atomic``-block, som i exemplet ovan. Lägg vid behov till ytterligare ett ``atomic``-block. Då framgår också tydligt vilka åtgärder som återställs om ett undantag inträffar."
+    },
+    "previous_target": {
+      "other": "Det korrekta sättet att fånga upp databasfel är runt ett ``atomiskt`` block som visas ovan. Om det behövs, lägg till ett extra ``atomic`` block för detta ändamål. Det här mönstret har en annan fördel: det avgränsar uttryckligen vilka operationer som ska rullas tillbaka om ett undantag inträffar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:76813f72e4e083111f3afd1c1864afd5:l:sv",
+    "source": {
+      "other": "If you catch exceptions raised by raw SQL queries, Django's behavior is unspecified and database-dependent."
+    },
+    "target": {
+      "other": "Om du fångar undantag från SQL-frågor som körs direkt är Djangos beteende odefinierat och beror på databasen."
+    },
+    "previous_target": {
+      "other": "Om du fångar upp undantag som orsakas av råa SQL-frågor är Djangos beteende ospecificerat och databasberoende."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a5cb977634873a8523b21b381cdf785:l:sv",
+    "source": {
+      "other": "You may need to manually revert app state when rolling back a transaction."
+    },
+    "target": {
+      "other": "Du kan behöva återställa programmets tillstånd manuellt när en transaktion återställs."
+    },
+    "previous_target": {
+      "other": "Du kan behöva återställa appstatus manuellt när du rullar tillbaka en transaktion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d9a6bb20cc3a506f0a0125fc07ccf231:l:sv",
+    "source": {
+      "other": "The values of a model's fields won't be reverted when a transaction rollback happens. This could lead to an inconsistent model state unless you manually restore the original field values."
+    },
+    "target": {
+      "other": "Fältvärdena i en modell återställs inte när en transaktion återställs. Om du inte återställer de ursprungliga värdena manuellt kan modellen hamna i ett inkonsekvent tillstånd."
+    },
+    "previous_target": {
+      "other": "Värdena för en modells fält återställs inte när en transaktion rullas tillbaka. Detta kan leda till ett inkonsekvent modelltillstånd om du inte manuellt återställer de ursprungliga fältvärdena."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:14f3256d773556f18feffe2cb787d119:l:sv",
+    "source": {
+      "other": "For example, given ``MyModel`` with an ``active`` field, this snippet ensures that the ``if obj.active`` check at the end uses the correct value if updating ``active`` to ``True`` fails in the transaction::"
+    },
+    "target": {
+      "other": "Anta att ``MyModel`` har fältet ``active``. Kodexemplet ser till att kontrollen ``if obj.active`` i slutet använder rätt värde om det misslyckas att uppdatera ``active`` till ``True`` i transaktionen::"
+    },
+    "previous_target": {
+      "other": "Till exempel, om ``MyModel`` har ett ``active``-fält, säkerställer detta utdrag att ``if obj.active``-kontrollen i slutet använder rätt värde om uppdateringen av ``active`` till ``True`` misslyckas i transaktionen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c96eb50cf7f0daa7418acc17df1f757:l:sv",
+    "source": {
+      "other": "In order to guarantee atomicity, ``atomic`` disables some APIs. Attempting to commit, roll back, or change the autocommit state of the database connection within an ``atomic`` block will raise an exception."
+    },
+    "target": {
+      "other": "För att garantera atomicitet inaktiverar ``atomic`` vissa API:er. Om du försöker genomföra eller återställa transaktionen, eller ändra databasanslutningens autocommit-läge inuti ett ``atomic``-block, utlöses ett undantag."
+    },
+    "previous_target": {
+      "other": "För att garantera atomicitet inaktiverar ``atomic`` vissa API:er. Om du försöker göra en commit, roll back eller ändra autocommit-läget för databasanslutningen inom ett ``atomic``-block kommer ett undantag att uppstå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40a3c7783ccf450b2503dd84bc86a488:l:sv",
+    "source": {
+      "other": "``atomic`` takes a ``using`` argument which should be the name of a database. If this argument isn't provided, Django uses the ``\"default\"`` database."
+    },
+    "target": {
+      "other": "``atomic`` tar argumentet ``using``, som ska vara namnet på en databas. Om du utelämnar argumentet använder Django databasen ``\"default\"``."
+    },
+    "previous_target": {
+      "other": "``atomic`` tar ett ``using`` argument som bör vara namnet på en databas. Om detta argument inte tillhandahålls använder Django databasen ``\"default\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1a0467099cd2cc8f360c5927b5270575:l:sv",
+    "source": {
+      "other": "Under the hood, Django's transaction management code:"
+    },
+    "target": {
+      "other": "Bakom kulisserna gör Djangos transaktionshantering följande:"
+    },
+    "previous_target": {
+      "other": "Under huven, Djangos kod för transaktionshantering:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1883e913a22242f7c9589dcb0b65792:l:sv",
+    "source": {
+      "other": "opens a transaction when entering the outermost ``atomic`` block;"
+    },
+    "target": {
+      "other": "öppnar en transaktion när det yttersta ``atomic``-blocket påbörjas;"
+    },
+    "previous_target": {
+      "other": "öppnar en transaktion när den går in i det yttersta ``atomiska`` blocket;"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e18268d3b51ddebb950a5e72588d3ba7:l:sv",
+    "source": {
+      "other": "creates a savepoint when entering an inner ``atomic`` block;"
+    },
+    "target": {
+      "other": "skapar en återställningspunkt när ett inre ``atomic``-block påbörjas;"
+    },
+    "previous_target": {
+      "other": "skapar en sparpunkt när du går in i ett inre ``atomiskt`` block;"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:12ff74c0a0781da136a7b27a31ff4713:l:sv",
+    "source": {
+      "other": "releases or rolls back to the savepoint when exiting an inner block;"
+    },
+    "target": {
+      "other": "frigör eller återställer till återställningspunkten när ett inre block avslutas;"
+    },
+    "previous_target": {
+      "other": "frigör eller rullar tillbaka till sparpunkten när ett inre block avslutas;"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:881a844a0eee083aabef0b17cf4eebac:l:sv",
+    "source": {
+      "other": "commits or rolls back the transaction when exiting the outermost block."
+    },
+    "target": {
+      "other": "genomför eller återställer transaktionen när det yttersta blocket avslutas."
+    },
+    "previous_target": {
+      "other": "genomför eller rullar tillbaka transaktionen när det yttersta blocket avslutas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d11ef067faa0a99e0fc2c6f19763fb2a:l:sv",
+    "source": {
+      "other": "You can disable the creation of savepoints for inner blocks by setting the ``savepoint`` argument to ``False``. If an exception occurs, Django will perform the rollback when exiting the first parent block with a savepoint if there is one, and the outermost block otherwise. Atomicity is still guaranteed by the outer transaction. This option should only be used if the overhead of savepoints is noticeable. It has the drawback of breaking the error handling described above."
+    },
+    "target": {
+      "other": "Du kan inaktivera återställningspunkter i inre block genom att ange ``False`` för argumentet ``savepoint``. Om ett undantag inträffar återställer Django transaktionen när det första omgivande blocket med en återställningspunkt avslutas, om ett sådant finns. Annars sker det när det yttersta blocket avslutas. Den yttre transaktionen garanterar fortfarande atomicitet. Använd bara detta alternativ om återställningspunkterna märkbart påverkar prestandan. Nackdelen är att felhanteringen som beskrivs ovan inte fungerar."
+    },
+    "previous_target": {
+      "other": "Du kan inaktivera skapandet av sparpunkter för inre block genom att ställa in argumentet ``savepoint`` till ``False``. Om ett undantag inträffar kommer Django att utföra en rollback genom att avsluta det första överordnade blocket med en savepoint om det finns en, och det yttersta blocket annars. Atomicitet garanteras fortfarande av den yttre transaktionen. Detta alternativ bör endast användas om omkostnaderna för sparpunkter är märkbara. Det har nackdelen att det bryter mot felhanteringen som beskrivs ovan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5257eadf349d56c4e64dc87779bcb48b:l:sv",
+    "source": {
+      "other": "You may use ``atomic`` when autocommit is turned off. It will only use savepoints, even for the outermost block."
+    },
+    "target": {
+      "other": "Du kan använda ``atomic`` när autocommit är avstängt. Då används bara återställningspunkter, även i det yttersta blocket."
+    },
+    "previous_target": {
+      "other": "Du kan använda ``atomic`` när autocommit är avstängt. Det kommer bara att använda sparpunkter, även för det yttersta blocket."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:567cca984cd118ab7d967dc2d838ec60:l:sv",
+    "source": {
+      "other": "Open transactions have a performance cost for your database server. To minimize this overhead, keep your transactions as short as possible. This is especially important if you're using :func:`atomic` in long-running processes, outside of Django's request / response cycle."
+    },
+    "target": {
+      "other": "Öppna transaktioner kostar prestanda på databasservern. Håll dem så korta som möjligt för att minska kostnaden. Det är särskilt viktigt om du använder :func:`atomic` i långvariga processer utanför Djangos begäran-svar-cykel."
+    },
+    "previous_target": {
+      "other": "Öppna transaktioner innebär en prestandakostnad för din databasserver. För att minimera denna overhead bör du hålla dina transaktioner så korta som möjligt. Detta är särskilt viktigt om du använder :func:`atomic` i långvariga processer, utanför Djangos request / response-cykel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:30efc96aa7dbcbab921762d0b9f1f320:l:sv",
+    "source": {
+      "other": "Autocommit"
+    },
+    "target": {
+      "other": "Autocommit"
+    },
+    "previous_target": {
+      "other": "Autocommit"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62c7a3c14a251950d49c89055f9a520c:l:sv",
+    "source": {
+      "other": "Why Django uses autocommit"
+    },
+    "target": {
+      "other": "Varför Django använder autocommit"
+    },
+    "previous_target": {
+      "other": "Varför Django använder autocommit"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb70b7f60dcd63859d36caeee10d9fb9:l:sv",
+    "source": {
+      "other": "In the SQL standards, each SQL query starts a transaction, unless one is already active. Such transactions must then be explicitly committed or rolled back."
+    },
+    "target": {
+      "other": "Enligt SQL-standarderna inleder varje SQL-fråga en transaktion om ingen redan pågår. Därefter måste transaktionen genomföras eller återställas uttryckligen."
+    },
+    "previous_target": {
+      "other": "I SQL-standarderna startar varje SQL-fråga en transaktion, såvida inte en transaktion redan är aktiv. Sådana transaktioner måste då uttryckligen bekräftas eller rullas tillbaka."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:977649719fd200325c97a763c938021f:l:sv",
+    "source": {
+      "other": ":pep:`249`, the Python Database API Specification v2.0, requires autocommit to be initially turned off. Django overrides this default and turns autocommit on."
+    },
+    "target": {
+      "other": ":pep:`249`, Python Database API Specification v2.0, kräver att autocommit är avstängt från början. Django åsidosätter standarden och aktiverar autocommit."
+    },
+    "previous_target": {
+      "other": ":pep:`249`, Python Database API Specification v2.0, kräver att autocommit initialt ska vara avstängt. Django åsidosätter denna standard och slår på autocommit."
+    },
+    "readback_verified": true
   }
 ]
