@@ -227054,5 +227054,291 @@
       "other": "Djangos enhetstester använder en modul från Pythons standardbibliotek: :mod:`unittest`. Denna modul definierar tester med hjälp av ett klassbaserat tillvägagångssätt."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:325990b9a323e86294acd66ca72f3a3e:l:sv",
+    "source": {
+      "other": "Here is an example which subclasses from :class:`django.test.TestCase`, which is a subclass of :class:`unittest.TestCase` that runs each test inside a transaction to provide isolation::"
+    },
+    "target": {
+      "other": "Här är ett exempel på en underklass till :class:`django.test.TestCase`, som i sin tur är en underklass till :class:`unittest.TestCase`. Den kör varje test i en transaktion för att isolera det::"
+    },
+    "previous_target": {
+      "other": "Här är ett exempel som underklassar från :class:`django.test.TestCase`, som är en underklass av :class:`unittest.TestCase` som kör varje test inuti en transaktion för att ge isolering:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8fbc062f6ce48d12fbcd8cb38e6bd5c:l:sv",
+    "source": {
+      "other": "When you :ref:`run your tests <running-tests>`, the default behavior of the test utility is to find all the test case classes (that is, subclasses of :class:`unittest.TestCase`) in any file whose name begins with ``test``, automatically build a test suite out of those test case classes, and run that suite."
+    },
+    "target": {
+      "other": "När du :ref:`kör testerna <running-tests>` söker testverktyget som standard efter alla testfallsklasser, det vill säga underklasser till :class:`unittest.TestCase`, i filer vars namn börjar med ``test``. Verktyget skapar automatiskt en testsvit av klasserna och kör den."
+    },
+    "previous_target": {
+      "other": "När du :ref:`kör dina tester <running-tests>`, är standardbeteendet för testverktyget att hitta alla testfallsklasser (det vill säga underklasser till :class:`unittest.TestCase`) i alla filer vars namn börjar med ``test``, automatiskt bygga en testsvit av dessa testfallsklasser och köra sviten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7432b9f9d75e4b0bbfb94491a97cd17b:l:sv",
+    "source": {
+      "other": "For more details about :mod:`unittest`, see the Python documentation."
+    },
+    "target": {
+      "other": "Mer information om :mod:`unittest` finns i Python-dokumentationen."
+    },
+    "previous_target": {
+      "other": "För mer information om :mod:`unittest`, se Python-dokumentationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d76a72927b1d9f99cb07ca8fbf560297:l:sv",
+    "source": {
+      "other": "Where should the tests live?"
+    },
+    "target": {
+      "other": "Var ska testerna ligga?"
+    },
+    "previous_target": {
+      "other": "Var ska testerna genomföras?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e3c6e0a53cb6c437913c2cec15a122d4:l:sv",
+    "source": {
+      "other": "If your tests rely on database access such as creating or querying models, be sure to create your test classes as subclasses of :class:`django.test.TestCase` rather than :class:`unittest.TestCase`."
+    },
+    "target": {
+      "other": "Om testerna behöver komma åt databasen, till exempel för att skapa eller söka efter modeller, ska testklasserna ärva från :class:`django.test.TestCase` i stället för :class:`unittest.TestCase`."
+    },
+    "previous_target": {
+      "other": "Om dina tester förlitar sig på databasåtkomst, till exempel för att skapa eller fråga modeller, se till att skapa dina testklasser som underklasser till :class:`django.test.TestCase` snarare än :class:`unittest.TestCase`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0152d1aa1d8e2d4441e6eb903b2dfe60:l:sv",
+    "source": {
+      "other": "Using :class:`unittest.TestCase` avoids the cost of running each test in a transaction and flushing the database, but if your tests interact with the database their behavior will vary based on the order that the test runner executes them. This can lead to unit tests that pass when run in isolation but fail when run in a suite."
+    },
+    "target": {
+      "other": "Med :class:`unittest.TestCase` slipper du kostnaden för att köra varje test i en transaktion och tömma databasen. Men om testerna använder databasen varierar resultatet beroende på i vilken ordning testrunnern kör dem. Då kan enhetstester fungera när de körs var för sig men misslyckas i en testsvit."
+    },
+    "previous_target": {
+      "other": "Genom att använda :class:`unittest.TestCase` slipper du kostnaden för att köra varje test i en transaktion och rensa databasen, men om dina tester interagerar med databasen kommer deras beteende att variera beroende på i vilken ordning testlöparen kör dem. Detta kan leda till enhetstester som godkänns när de körs isolerat men som misslyckas när de körs i en svit."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb8299849d1ed7ea30ebd3e31b00eb0c:l:sv",
+    "source": {
+      "other": "Once you've written tests, run them using the :djadmin:`test` command of your project's ``manage.py`` utility:"
+    },
+    "target": {
+      "other": "Kör testerna med kommandot :djadmin:`test` i projektets verktyg ``manage.py``:"
+    },
+    "previous_target": {
+      "other": "När du har skrivit tester kan du köra dem med kommandot :djadmin:`test` i verktyget ``manage.py`` i ditt projekt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2ee10e6e2afe462924925f19af1f172f:l:sv",
+    "source": {
+      "other": "Test discovery is based on the unittest module's :ref:`built-in test discovery <unittest-test-discovery>`. By default, this will discover tests in any file named ``test*.py`` under the current working directory."
+    },
+    "target": {
+      "other": "Django hittar tester med hjälp av :ref:`modulen unittests inbyggda testsökning <unittest-test-discovery>`. Som standard söker den efter tester i filer med namnet ``test*.py`` under den aktuella arbetskatalogen."
+    },
+    "previous_target": {
+      "other": "Testupptäckt bygger på modulens unittest :ref:`inbyggda testupptäckt <unittest-test-discovery>`. Som standard upptäcks tester i alla filer med namnet ``test*.py`` under den aktuella arbetskatalogen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bbc7ab955e87d5f90771afec54bb28b5:l:sv",
+    "source": {
+      "other": "You can specify particular tests to run by supplying any number of \"test labels\" to ``./manage.py test``. Each test label can be a full Python dotted path to a package, module, ``TestCase`` subclass, or test method. For instance:"
+    },
+    "target": {
+      "other": "Ange valfritt antal testetiketter till ``./manage.py test`` för att välja vilka tester som ska köras. En testetikett kan vara en fullständig Python-sökväg med punkter till ett paket, en modul, en underklass till ``TestCase`` eller en testmetod. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Du kan ange särskilda tester som ska köras genom att ange ett valfritt antal \"testetiketter\" till ``./manage.py test``. Varje testetikett kan vara en fullständig Python-punktad sökväg till ett paket, en modul, en ``TestCase``-underklass eller en testmetod. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea15c272f64d3d6d8d658f1f241e7e5a:l:sv",
+    "source": {
+      "other": "You can also provide a path to a directory to discover tests below that directory:"
+    },
+    "target": {
+      "other": "Du kan också ange en katalogsökväg för att hitta och köra tester i katalogen och dess underkataloger:"
+    },
+    "previous_target": {
+      "other": "Du kan också ange en sökväg till en katalog för att hitta tester under den katalogen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:57efd0749e0bbfa707d23ee8a195be27:l:sv",
+    "source": {
+      "other": "You can specify a custom filename pattern match using the ``-p`` (or ``--pattern``) option, if your test files are named differently from the ``test*.py`` pattern:"
+    },
+    "target": {
+      "other": "Om testfilerna inte följer mönstret ``test*.py`` kan du ange ett eget filnamnsmönster med alternativet ``-p`` eller ``--pattern``:"
+    },
+    "previous_target": {
+      "other": "Du kan ange ett anpassat filnamnsmönster med hjälp av alternativet ``-p`` (eller ``--pattern``) om dina testfiler har andra namn än ``test*.py``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ac450795d223a1ea8110ff3a0fdf3f90:l:sv",
+    "source": {
+      "other": "If you press ``Ctrl-C`` while the tests are running, the test runner will wait for the currently running test to complete and then exit gracefully. During a graceful exit the test runner will output details of any test failures, report on how many tests were run and how many errors and failures were encountered, and destroy any test databases as usual. Thus pressing ``Ctrl-C`` can be very useful if you forget to pass the :option:`--failfast <test --failfast>` option, notice that some tests are unexpectedly failing and want to get details on the failures without waiting for the full test run to complete."
+    },
+    "target": {
+      "other": "Om du trycker på ``Ctrl-C`` medan testerna körs väntar testrunnern tills det pågående testet är klart och avslutar sedan körningen ordnat. Då visar den information om testfel, rapporterar antalet körda tester och eventuella fel och tar bort testdatabaserna som vanligt. Det är användbart om du glömde ange :option:`--failfast <test --failfast>`, märker att tester misslyckas oväntat och vill se mer information utan att vänta tills hela testsviten har körts."
+    },
+    "previous_target": {
+      "other": "Om du trycker på ``Ctrl-C`` medan testerna körs, väntar testköraren på att det aktuella testet ska slutföras och avslutas sedan på ett elegant sätt. Under en elegant avslutning kommer testköraren att ge ut information om eventuella testfel, rapportera hur många tester som kördes och hur många fel och misslyckanden som uppstod, samt förstöra alla testdatabaser som vanligt. Att trycka på ``Ctrl-C`` kan alltså vara mycket användbart om du glömmer att ange alternativet :option:`--failfast <test --failfast>`, märker att vissa tester oväntat misslyckas och vill få information om misslyckandena utan att vänta på att hela testkörningen ska slutföras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f634fe7818282273130cf19cb33bc7ea:l:sv",
+    "source": {
+      "other": "If you do not want to wait for the currently running test to finish, you can press ``Ctrl-C`` a second time and the test run will halt immediately, but not gracefully. No details of the tests run before the interruption will be reported, and any test databases created by the run will not be destroyed."
+    },
+    "target": {
+      "other": "Om du inte vill vänta på att det pågående testet ska bli klart trycker du på ``Ctrl-C`` en gång till. Då avbryts testkörningen direkt och utan ordnad avslutning. Ingen information om testerna som kördes före avbrottet rapporteras, och testdatabaserna tas inte bort."
+    },
+    "previous_target": {
+      "other": "Om du inte vill vänta på att det aktuella testet ska avslutas kan du trycka på ``Ctrl-C`` en gång till så avbryts testkörningen omedelbart, men inte på ett elegant sätt. Inga detaljer om de tester som kördes före avbrottet kommer att rapporteras, och inga testdatabaser som skapats av körningen kommer att förstöras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea48aeaf80c8db4116f56b333b9ea390:l:sv",
+    "source": {
+      "other": "Test with warnings enabled"
+    },
+    "target": {
+      "other": "Kör tester med varningar aktiverade"
+    },
+    "previous_target": {
+      "other": "Test med varningar aktiverade"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f7ecb17b23104e20fa1b4aef1312323:l:sv",
+    "source": {
+      "other": "It's a good idea to run your tests with Python warnings enabled: ``python -Wa manage.py test``. The ``-Wa`` flag tells Python to display deprecation warnings. Django, like many other Python libraries, uses these warnings to flag when features are going away. It also might flag areas in your code that aren't strictly wrong but could benefit from a better implementation."
+    },
+    "target": {
+      "other": "Det är bra att köra testerna med Pythons varningar aktiverade: ``python -Wa manage.py test``. Flaggan ``-Wa`` gör att Python visar varningar om föråldrade funktioner. Django och många andra Python-bibliotek använder varningarna för funktioner som kommer att tas bort. Varningarna kan också peka ut kod som inte är felaktig men kan förbättras."
+    },
+    "previous_target": {
+      "other": "Det är en bra idé att köra dina tester med Python-varningar aktiverade: ``python -Wa manage.py test``. Flaggan ``-Wa`` säger till Python att visa varningar för utfasning. Django, liksom många andra Python-bibliotek, använder dessa varningar för att flagga när funktioner försvinner. Det kan också flagga områden i din kod som inte är helt fel men som kan dra nytta av en bättre implementering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a34cfe32349a2608f65f178c0e7daa37:l:sv",
+    "source": {
+      "other": "The test database"
+    },
+    "target": {
+      "other": "Testdatabasen"
+    },
+    "previous_target": {
+      "other": "Testdatabasen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ebe80849647012d6a8876a6d38bc6dee:l:sv",
+    "source": {
+      "other": "Tests that require a database (namely, model tests) will not use your \"real\" (production) database. Separate, blank databases are created for the tests."
+    },
+    "target": {
+      "other": "Tester som behöver en databas, till exempel modelltester, använder inte den riktiga databasen för produktion. I stället skapas separata, tomma databaser för testerna."
+    },
+    "previous_target": {
+      "other": "Tester som kräver en databas (dvs. modelltester) använder inte din \"riktiga\" (produktions-) databas. Separata, tomma databaser skapas för testerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3b8ab7845afc0a1ce9bbbb2a3283fcfe:l:sv",
+    "source": {
+      "other": "Regardless of whether the tests pass or fail, the test databases are destroyed when all the tests have been executed."
+    },
+    "target": {
+      "other": "Testdatabaserna tas bort när alla tester har körts, oavsett om testerna lyckas eller misslyckas."
+    },
+    "previous_target": {
+      "other": "Oavsett om testerna godkänns eller inte, förstörs testdatabaserna när alla tester har utförts."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b695444170519a4e48b0082f2fff18a:l:sv",
+    "source": {
+      "other": "You can prevent the test databases from being destroyed by using the :option:`test --keepdb` option. This will preserve the test database between runs. If the database does not exist, it will first be created. Any migrations will also be applied in order to keep it up to date."
+    },
+    "target": {
+      "other": "Förhindra att testdatabaserna tas bort med alternativet :option:`test --keepdb`. Då bevaras testdatabasen mellan körningarna. Om den inte finns skapas den. Eventuella migreringar körs också så att databasen hålls uppdaterad."
+    },
+    "previous_target": {
+      "other": "Du kan förhindra att testdatabaserna förstörs genom att använda alternativet :option:`test --keepdb`. Detta kommer att bevara testdatabasen mellan körningarna. Om databasen inte finns kommer den först att skapas. Eventuella migreringar kommer också att tillämpas för att hålla den uppdaterad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed655ecf3faccf42dc1df07cb4d81cab:l:sv",
+    "source": {
+      "other": "As described in the previous section, if a test run is forcefully interrupted, the test database may not be destroyed. On the next run, you'll be asked whether you want to reuse or destroy the database. Use the :option:`test --noinput` option to suppress that prompt and automatically destroy the database. This can be useful when running tests on a continuous integration server where tests may be interrupted by a timeout, for example."
+    },
+    "target": {
+      "other": "Som beskrevs i föregående avsnitt kanske testdatabasen inte tas bort om testkörningen avbryts abrupt. Nästa gång får du frågan om databasen ska återanvändas eller tas bort. Använd alternativet :option:`test --noinput` för att slippa frågan och ta bort databasen automatiskt. Det kan vara användbart när tester körs på en server för kontinuerlig integrering och avbryts av en tidsgräns."
+    },
+    "previous_target": {
+      "other": "Som beskrivs i föregående avsnitt får testdatabasen inte förstöras om en testkörning avbryts med våld. Vid nästa körning kommer du att få frågan om du vill återanvända eller förstöra databasen. Använd alternativet :option:`test --noinput` för att undertrycka den frågan och automatiskt förstöra databasen. Detta kan vara användbart när du kör tester på en server för kontinuerlig integration där testerna kan avbrytas av en timeout, till exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c3b3e40a58500337278d1f6c884183c0:l:sv",
+    "source": {
+      "other": "The default test database names are created by prepending ``test_`` to the value of each :setting:`NAME` in :setting:`DATABASES`. When using SQLite, the tests will use an in-memory database by default (i.e., the database will be created in memory, bypassing the filesystem entirely!). The :setting:`TEST <DATABASE-TEST>` dictionary in :setting:`DATABASES` offers a number of settings to configure your test database. For example, if you want to use a different database name, specify :setting:`NAME <TEST_NAME>` in the :setting:`TEST <DATABASE-TEST>` dictionary for any given database in :setting:`DATABASES`."
+    },
+    "target": {
+      "other": "Standardnamnet på varje testdatabas skapas genom att ``test_`` läggs till före värdet för :setting:`NAME` i :setting:`DATABASES`. Med SQLite använder testerna som standard en databas i minnet, så att filsystemet inte används alls. Ordboken :setting:`TEST <DATABASE-TEST>` i :setting:`DATABASES` innehåller inställningar för testdatabasen. Om du till exempel vill använda ett annat databasnamn anger du :setting:`NAME <TEST_NAME>` i ordboken :setting:`TEST <DATABASE-TEST>` för databasen i :setting:`DATABASES`."
+    },
+    "previous_target": {
+      "other": "Standardnamnen på testdatabaserna skapas genom att lägga till ``test_`` till värdet för varje :setting:`NAME` i :setting:`DATABASES`. När SQLite används kommer testerna att använda en databas i minnet som standard (dvs. databasen skapas i minnet och kringgår filsystemet helt!) Ordlistan :setting:`TEST <DATABASE-TEST>` i :setting:`DATABASER` erbjuder ett antal inställningar för att konfigurera din testdatabas. Om du till exempel vill använda ett annat databasnamn anger du :setting:`NAME <TEST_NAME>` i ordlistan :setting:`TEST <DATABASE-TEST>` för en viss databas i :setting:`DATABASES`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:279f05e8b4ec6c60815f2c73860f8322:l:sv",
+    "source": {
+      "other": "On PostgreSQL, :setting:`USER` will also need read access to the built-in ``postgres`` database."
+    },
+    "target": {
+      "other": "På PostgreSQL behöver :setting:`USER` även läsbehörighet till den inbyggda databasen ``postgres``."
+    },
+    "previous_target": {
+      "other": "På PostgreSQL behöver :setting:`USER` också läsbehörighet till den inbyggda databasen ``postgres``."
+    },
+    "readback_verified": true
   }
 ]
