@@ -52,3 +52,5 @@ Batch 3501–3600: all 100 rows were reviewed against the current API snapshot a
 - Batch 5751–5850 (2026-12-22): all 100 rows inspected against current source/target; seven terminology/readability corrections saved and GET-readback verified. `l10n-lint`: 0 errors/0 warnings; `svlang` writing rules (including punctuation) and anglicism checks passed; `msgfmt --check` compiled the PO (only generated-header warnings). Hunspell flags are proper names and identifiers. Batch TMX archived. Total 5,850 of 7,486 rows reviewed; 1,636 remain.
 
 - Batch 5851–5950 (2026-12-22): all 100 rows inspected; seven terminology/name corrections saved and GET-readback verified. `l10n-lint`: 0 errors/0 warnings; `svlang` writing rules/punctuation and anglicism checks passed. PO/TMX batch archived. Total 5,950 of 7,486 rows reviewed; 1,536 remain.
+
+- Batch 5951–6050 (2026-12-22): all 100 rows inspected; four corrections saved and GET-readback verified. `l10n-lint`: 0 errors/0 warnings; `svlang` writing rules/punctuation and anglicism checks passed. PO/TMX archived. Total 6,050 of 7,486 rows reviewed; 1,436 remain.
