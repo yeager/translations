@@ -90,3 +90,11 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Reviewed 100 live empty/non-fuzzy strings (positions 2631–2730) with current source context, for notification settings/actions and receipt scanning. Live postflight confirms all source/context pairs still match and targets remain empty/non-fuzzy. Added 100 locally, corrected 0; local progress 2,728/3,656, 928 empty. Server remains 1,828/3,656, 0 fuzzy, 23 failing checks. No upload attempted.
 - JSON and structural validation pass. Delta/full `l10n-lint` without `--gtk`: 0 errors/0 warnings. Custom placeholder, markup, URL, percent, newline, whitespace and ICU checks pass. `svlang` writing, anglicism and consistency checks pass; naturalness average 9.97/10. Hunspell and TM/TBX review notes are documented.
 - See [`review-report-0032.md`](review-report-0032.md), [`reviewed-delta-0032.json`](reviewed-delta-0032.json), [`sv-working-after-0032.json`](sv-working-after-0032.json), [`diff-0032.patch`](diff-0032.patch), and [`postflight-0032.json`](postflight-0032.json).
+
+
+## Balancia batch 0033 local review (2026-12-22)
+
+- Fresh Weblate preflight: `messages` remains locked (`auto_lock_error=true`), workflow API 404, repository API 403. Stats: 1,828/3,656 (50%), 0 fuzzy, 23 failing checks. Latest release v3.1.0 (2026-12-15); upstream main commit `f8d01713` dated 2026-12-21.
+- Reviewed 100 current empty strings (positions 2732–2831) against receipt review, item assignment and reminder source code. Added 100, corrected 0. Local total is 2,828/3,656 (828 empty); server unchanged. Live postflight verified all IDs, source/context pairs and empty/non-fuzzy targets. No upload while locked.
+- `msgfmt --check`, delta/full `l10n-lint` without `--gtk`, custom structure checks, `svlang`, Hunspell, TBX and TM reviews are recorded. Delta/full lint have 0 errors/warnings; naturalness is 10/10 with no low scores.
+- Details: [`review-report-0033.md`](review-report-0033.md), [`reviewed-delta-0033.json`](reviewed-delta-0033.json), [`sv-working-after-0033.json`](sv-working-after-0033.json), [`diff-0033.patch`](diff-0033.patch), and [`postflight-0033.json`](postflight-0033.json).
