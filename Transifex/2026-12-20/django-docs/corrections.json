@@ -222166,5 +222166,317 @@
       "other": "Om du vill skydda en lista, tupel eller dictionary kan du göra det med hjälp av metoderna ``sign_object()`` och ``unsign_object()``:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:22f7bac2ad5571f7ab69b5eefd845588:l:sv",
+    "source": {
+      "other": "See :ref:`signing-complex-data` for more details."
+    },
+    "target": {
+      "other": "Mer information finns i :ref:`signera komplexa data <signing-complex-data>`."
+    },
+    "previous_target": {
+      "other": "Se :ref:`signing-complex-data` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cebfb743d0ca71aaa36550aaab650736:l:sv",
+    "source": {
+      "other": "If the signature or value have been altered in any way, a ``django.core.signing.BadSignature`` exception will be raised:"
+    },
+    "target": {
+      "other": "Om signaturen eller värdet har ändrats på något sätt uppstår undantaget ``django.core.signing.BadSignature``:"
+    },
+    "previous_target": {
+      "other": "Om signaturen eller värdet har ändrats på något sätt, kommer ett ``django.core.signing.BadSignature`` undantag att uppstå:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eef3e80cd246ba80b4d82b075b728e24:l:sv",
+    "source": {
+      "other": "By default, the ``Signer`` class uses the :setting:`SECRET_KEY` setting to generate signatures. You can use a different secret by passing it to the ``Signer`` constructor:"
+    },
+    "target": {
+      "other": "Som standard använder klassen ``Signer`` inställningen :setting:`SECRET_KEY` för att skapa signaturer. Du kan använda en annan hemlighet genom att skicka den till ``Signer``-konstruktorn:"
+    },
+    "previous_target": {
+      "other": "Som standard använder klassen ``Signer`` inställningen :setting:`SECRET_KEY` för att generera signaturer. Du kan använda en annan hemlighet genom att skicka den till konstruktören för ``Signer``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f3d5edc02738999236a924071691a57d:l:sv",
+    "source": {
+      "other": "Returns a signer which uses ``key`` to generate signatures and ``sep`` to separate values. ``sep`` cannot be in the :rfc:`URL safe base64 alphabet <4648#section-5>`. This alphabet contains alphanumeric characters, hyphens, and underscores. ``algorithm`` must be an algorithm supported by :mod:`hashlib`, it defaults to ``'sha256'``. ``fallback_keys`` is a list of additional values used to validate signed data, defaults to :setting:`SECRET_KEY_FALLBACKS`."
+    },
+    "target": {
+      "other": "Returnerar en signerare som använder ``key`` för att skapa signaturer och ``sep`` för att skilja värden åt. ``sep`` får inte ingå i :rfc:`det URL-säkra Base64-alfabetet <4648#section-5>`, som innehåller alfanumeriska tecken, bindestreck och understreck. ``algorithm`` måste vara en algoritm som stöds av :mod:`hashlib`. Standardvärdet är ``'sha256'``. ``fallback_keys`` är en lista med ytterligare värden som används för att verifiera signerade data. Standardvärdet är :setting:`SECRET_KEY_FALLBACKS`."
+    },
+    "previous_target": {
+      "other": "Returnerar en signerare som använder ``key`` för att skapa signaturer och ``sep`` för att skilja värden åt. ``sep`` får inte finnas i :rfc:`den URL-säkra base64-uppsättningen <4648#section-5>`. Den uppsättningen innehåller alfanumeriska tecken, bindestreck och understreck. ``algorithm`` måste vara en algoritm som stöds av :mod:`hashlib` och har standardvärdet ``'sha256'``. ``fallback_keys`` är en lista med ytterligare värden som används för att validera signerade data och har standardvärdet :setting:`SECRET_KEY_FALLBACKS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe2a814a635c843ee89f7989f18ad9d1:l:sv",
+    "source": {
+      "other": "Using the ``salt`` argument"
+    },
+    "target": {
+      "other": "Använda argumentet ``salt``"
+    },
+    "previous_target": {
+      "other": "Använda argumentet ``salt``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a943fbcecae580401aa7218397515ae:l:sv",
+    "source": {
+      "other": "If you do not wish for every occurrence of a particular string to have the same signature hash, you can use the optional ``salt`` argument to the ``Signer`` class. Using a salt will seed the signing hash function with both the salt and your :setting:`SECRET_KEY`:"
+    },
+    "target": {
+      "other": "Om du inte vill att varje förekomst av en viss sträng ska få samma signaturhash kan du använda det valfria argumentet ``salt`` till klassen ``Signer``. Saltet och :setting:`SECRET_KEY` används då som indata till hashfunktionen för signering:"
+    },
+    "previous_target": {
+      "other": "Om du inte vill att alla förekomster av en viss sträng ska ha samma signaturhash kan du använda det valfria argumentet ``salt`` till klassen ``Signer``. Om du använder ett salt kommer den signerande hashfunktionen att seedas med både saltet och din :setting:`SECRET_KEY`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e8b034af70af94db60a13e7717d42c8:l:sv",
+    "source": {
+      "other": "Using salt in this way puts the different signatures into different namespaces. A signature that comes from one namespace (a particular salt value) cannot be used to validate the same plaintext string in a different namespace that is using a different salt setting. The result is to prevent an attacker from using a signed string generated in one place in the code as input to another piece of code that is generating (and verifying) signatures using a different salt."
+    },
+    "target": {
+      "other": "På så sätt hamnar signaturerna i olika namnrymder. En signatur från en namnrymd (med ett visst saltvärde) kan inte verifiera samma klartextsträng i en annan namnrymd som använder ett annat salt. Det hindrar en angripare från att använda en signerad sträng som skapats på ett ställe i koden som indata på ett annat ställe där signaturer skapas och verifieras med ett annat salt."
+    },
+    "previous_target": {
+      "other": "Att använda salt på detta sätt placerar de olika signaturerna i olika namnområden. En signatur från ett namnområde (ett visst saltvärde) kan inte användas för att validera samma klartextsträng i ett annat namnområde som använder en annan saltinställning. Resultatet är att en angripare hindras från att använda en signerad sträng som genererats på en plats i koden som indata till en annan koddel som genererar (och verifierar) signaturer med ett annat salt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c7ea9431513f0629a61b188121b8559c:l:sv",
+    "source": {
+      "other": "Unlike your :setting:`SECRET_KEY`, your salt argument does not need to stay secret."
+    },
+    "target": {
+      "other": "Till skillnad från :setting:`SECRET_KEY` behöver saltargumentet inte hållas hemligt."
+    },
+    "previous_target": {
+      "other": "Till skillnad från din :setting:`SECRET_KEY` behöver ditt saltargument inte vara hemligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8bd0cd963c90d7ca25cd78886f8505a:l:sv",
+    "source": {
+      "other": "Verifying timestamped values"
+    },
+    "target": {
+      "other": "Verifiera tidsstämplade värden"
+    },
+    "previous_target": {
+      "other": "Verifiering av tidsstämplade värden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0426ebbb60d4478f18cbc82e96f791fa:l:sv",
+    "source": {
+      "other": "``TimestampSigner`` is a subclass of :class:`~Signer` that appends a signed timestamp to the value. This allows you to confirm that a signed value was created within a specified period of time:"
+    },
+    "target": {
+      "other": "``TimestampSigner`` är en underklass till :class:`~Signer` som lägger till en signerad tidsstämpel till värdet. Då kan du kontrollera att ett signerat värde skapades inom en angiven tidsperiod:"
+    },
+    "previous_target": {
+      "other": "``TimestampSigner`` är en subklass av :class:`~Signer` som lägger till en signerad tidsstämpel till värdet. Detta gör att du kan bekräfta att ett signerat värde skapades inom en viss tidsperiod:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:08782de690365a9134e047182fc7479f:l:sv",
+    "source": {
+      "other": "Sign ``value`` and append current timestamp to it."
+    },
+    "target": {
+      "other": "Signerar ``value`` och lägger till den aktuella tidsstämpeln."
+    },
+    "previous_target": {
+      "other": "Skriv ``värde`` och lägg till aktuell tidsstämpel till det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:828734dc87c5120ff1ab21e78be5b5a9:l:sv",
+    "source": {
+      "other": "Checks if ``value`` was signed less than ``max_age`` seconds ago, otherwise raises ``SignatureExpired``. The ``max_age`` parameter can accept an integer or a :class:`datetime.timedelta` object."
+    },
+    "target": {
+      "other": "Kontrollerar om ``value`` signerades för mindre än ``max_age`` sekunder sedan. Annars uppstår ``SignatureExpired``. Parametern ``max_age`` kan vara ett heltal eller ett :class:`datetime.timedelta`-objekt."
+    },
+    "previous_target": {
+      "other": "Kontrollerar om ``value`` signerades för mindre än ``max_age`` sekunder sedan, annars utlöses ``SignatureExpired``. Parametern ``max_age`` kan ta emot ett heltal eller ett :class:`datetime.timedelta`-objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e02dcd8b8f5b605a86b77948b88eea1d:l:sv",
+    "source": {
+      "other": "Encode, optionally compress, append current timestamp, and sign complex data structure (e.g. list, tuple, or dictionary)."
+    },
+    "target": {
+      "other": "Kodar, komprimerar vid behov, lägger till den aktuella tidsstämpeln och signerar en komplex datastruktur, till exempel en lista, tupel eller ordlista."
+    },
+    "previous_target": {
+      "other": "Koda, eventuellt komprimera, lägga till aktuell tidsstämpel och signera komplex datastruktur (t.ex. lista, tupel eller ordbok)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:09151b01ec40183a4cae45c1aa00a953:l:sv",
+    "source": {
+      "other": "Checks if ``signed_obj`` was signed less than ``max_age`` seconds ago, otherwise raises ``SignatureExpired``. The ``max_age`` parameter can accept an integer or a :class:`datetime.timedelta` object."
+    },
+    "target": {
+      "other": "Kontrollerar om ``signed_obj`` signerades för mindre än ``max_age`` sekunder sedan. Annars uppstår ``SignatureExpired``. Parametern ``max_age`` kan vara ett heltal eller ett :class:`datetime.timedelta`-objekt."
+    },
+    "previous_target": {
+      "other": "Kontrollerar om ``signed_obj`` signerades för mindre än ``max_age`` sekunder sedan, annars utlöses ``SignatureExpired``. Parametern ``max_age`` kan ta emot ett heltal eller ett :class:`datetime.timedelta`-objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e5262225ca9dbd62c32a0616009dd4b7:l:sv",
+    "source": {
+      "other": "Protecting complex data structures"
+    },
+    "target": {
+      "other": "Skydda komplexa datastrukturer"
+    },
+    "previous_target": {
+      "other": "Skydd av komplexa datastrukturer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32e10f5302dba393c9135a668f6d6c13:l:sv",
+    "source": {
+      "other": "If you wish to protect a list, tuple or dictionary you can do so using the ``Signer.sign_object()`` and ``unsign_object()`` methods, or signing module's ``dumps()`` or ``loads()`` functions (which are shortcuts for ``TimestampSigner(salt='django.core.signing').sign_object()/unsign_object()``). These use JSON serialization under the hood. JSON ensures that even if your :setting:`SECRET_KEY` is stolen an attacker will not be able to execute arbitrary commands by exploiting the pickle format:"
+    },
+    "target": {
+      "other": "Skydda en lista, tupel eller ordlista med metoderna ``Signer.sign_object()`` och ``unsign_object()`` eller med signeringsmodulens funktioner ``dumps()`` och ``loads()``. De senare är genvägar till ``TimestampSigner(salt='django.core.signing').sign_object()/unsign_object()``. Funktionerna använder JSON-serialisering. JSON ser till att en angripare inte kan köra godtyckliga kommandon genom att utnyttja pickle-formatet, även om :setting:`SECRET_KEY` blir stulen:"
+    },
+    "previous_target": {
+      "other": "Om du vill skydda en lista, tupel eller dictionary kan du göra det med hjälp av metoderna ``Signer.sign_object()`` och ``unsign_object()``, eller signeringsmodulens ``dumps()`` eller ``loads()`` funktioner (som är förkortningar för ``TimestampSigner(salt='django.core.signing').sign_object()/unsign_object()``). Dessa använder JSON-serialisering under huven. JSON säkerställer att även om din :setting:`SECRET_KEY` blir stulen kommer en angripare inte att kunna utföra godtyckliga kommandon genom att utnyttja pickle-formatet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:326ce6a89239e2f48ba49645d93deabd:l:sv",
+    "source": {
+      "other": "Because of the nature of JSON (there is no native distinction between lists and tuples) if you pass in a tuple, you will get a list from ``signing.loads(object)``:"
+    },
+    "target": {
+      "other": "JSON skiljer inte inbyggt mellan listor och tupler. Om du skickar in en tupel returnerar därför ``signing.loads(object)`` en lista:"
+    },
+    "previous_target": {
+      "other": "På grund av JSON:s natur (det finns ingen inbyggd skillnad mellan listor och tupler) kommer du att få en lista från ``signing.loads(object)`` om du skickar in en tupel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fecaf5050c3a7200cfbb90f552e29c45:l:sv",
+    "source": {
+      "other": "Returns URL-safe, signed base64 compressed JSON string. Serialized object is signed using :class:`~TimestampSigner`."
+    },
+    "target": {
+      "other": "Returnerar en URL-säker, signerad och Base64-kodad JSON-sträng som har komprimerats. Det serialiserade objektet signeras med :class:`~TimestampSigner`."
+    },
+    "previous_target": {
+      "other": "Returnerar URL-säker, signerad base64-komprimerad JSON-sträng. Det serialiserade objektet signeras med hjälp av :class:`~TimestampSigner`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b6e10fcd20d4a3d97247654109e21bac:l:sv",
+    "source": {
+      "other": "Reverse of ``dumps()``, raises ``BadSignature`` if signature fails. Checks ``max_age`` (in seconds) if given."
+    },
+    "target": {
+      "other": "Gör om resultatet från ``dumps()``. Ger ``BadSignature`` om signaturen inte kan verifieras. Kontrollerar även ``max_age`` i sekunder om det anges."
+    },
+    "previous_target": {
+      "other": "Motsatsen till ``dumps()``, ger ``BadSignature`` om signaturen misslyckas. Kontrollerar ``max_age`` (i sekunder) om den är angiven."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:afc141b9a397b5b95651b8e46cc5d5eb:l:sv",
+    "source": {
+      "other": "Django's Tasks framework"
+    },
+    "target": {
+      "other": "Djangos ramverk för bakgrundsjobb"
+    },
+    "previous_target": {
+      "other": "Djangos ramverk för uppgifter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:33040b951b2c163228e442724723e8b2:l:sv",
+    "source": {
+      "other": "For older Django versions, the :pypi:`django-tasks` backport is available."
+    },
+    "target": {
+      "other": "För äldre Django-versioner finns bakåtporteringen :pypi:`django-tasks`."
+    },
+    "previous_target": {
+      "other": "För äldre Django-versioner finns bakåtporteringen :pypi:`django-tasks` tillgänglig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:18ad9c89042c28ee89dbe971e8233946:l:sv",
+    "source": {
+      "other": "That's where background Tasks come in."
+    },
+    "target": {
+      "other": "Det är här bakgrundsjobb kommer in."
+    },
+    "previous_target": {
+      "other": "Där kommer bakgrundsuppgifter in."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b257ea66bf499efb276dca2e0ae98f3e:l:sv",
+    "source": {
+      "other": "Background Tasks can offload work to be run outside the request-response cycle, to be run elsewhere, potentially at a later date. This keeps requests fast, reduces latency, and improves the user experience. For example, a user shouldn't have to wait for an email to send before their page finishes loading."
+    },
+    "target": {
+      "other": "Bakgrundsjobb kan flytta arbete utanför flödet för begäran och svar, så att det körs någon annanstans och eventuellt senare. Då går begäranden snabbare, fördröjningen minskar och användarupplevelsen förbättras. Användaren ska till exempel inte behöva vänta på att ett e-postmeddelande skickas innan sidan har lästs in."
+    },
+    "previous_target": {
+      "other": "Bakgrundsuppgifter kan lägga ut arbete som ska köras utanför cykeln begäran–svar, någon annanstans och eventuellt vid en senare tidpunkt. Det håller begäranden snabba, minskar latensen och förbättrar användarupplevelsen. En användare ska till exempel inte behöva vänta på att ett e-postmeddelande skickas innan sidan har lästs in."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94da54524d1bfef4d97fcff19ca31d4f:l:sv",
+    "source": {
+      "other": "Django's Tasks framework makes it easy to define and enqueue such work. It does not provide a worker mechanism to run Tasks. The actual execution must be handled by infrastructure outside Django, such as a separate process or service. Given that, a :ref:`task backend <configuring-a-task-backend>` capable of executing tasks on that service should be evaluated and configured."
+    },
+    "target": {
+      "other": "Med Djangos ramverk för bakgrundsjobb kan du enkelt definiera och lägga sådant arbete i kö. Ramverket innehåller ingen mekanism som kör jobben. Själva körningen måste hanteras av infrastruktur utanför Django, till exempel en separat process eller tjänst. Utvärdera och konfigurera därför en :ref:`jobbbackend <configuring-a-task-backend>` som kan köra jobb i den tjänsten."
+    },
+    "previous_target": {
+      "other": "Djangos ramverk för uppgifter gör det enkelt att definiera och köa sådant arbete. Det tillhandahåller ingen arbetsmekanism för att köra uppgifter. Den faktiska körningen måste hanteras av infrastruktur utanför Django, till exempel en separat process eller tjänst. Därför bör en :ref:`uppgiftsbackend <configuring-a-task-backend>` som kan köra uppgifter i den tjänsten utvärderas och konfigureras."
+    },
+    "readback_verified": true
   }
 ]
