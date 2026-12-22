@@ -157972,5 +157972,226 @@
       "other": "Anpassade användare och :mod:`django.contrib.admin`"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ecea859e03e1040ac0c8e86d32b6ab8:l:sv",
+    "source": {
+      "other": "If you want your custom user model to also work with the admin, your user model must define some additional attributes and methods. These methods allow the admin to control access of the user to admin content:"
+    },
+    "target": {
+      "other": "Om den anpassade användarmodellen ska fungera med Djangos administrationsgränssnitt måste den definiera ytterligare attribut och metoder. De avgör om användaren får åtkomst till innehållet i gränssnittet:"
+    },
+    "previous_target": {
+      "other": "Om du vill att din anpassade användarmodell även ska fungera med administratören måste din användarmodell definiera ytterligare några attribut och metoder. Dessa metoder gör det möjligt för administratören att kontrollera användarens åtkomst till administratörsinnehåll:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:42a70a7015ed5a311869cce5d40b3358:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user is allowed to have access to the admin site."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användaren får åtkomst till administrationsgränssnittet."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användaren har rätt att få åtkomst till administratörssidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b5daf26f930a9b0b0ed960e10c05611:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user account is currently active."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användarkontot är aktivt."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användarkontot för närvarande är aktivt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:856f2a813c36d312bc42c4a60836ecfe:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user has the named permission. If ``obj`` is provided, the permission needs to be checked against a specific object instance."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användaren har den angivna behörigheten. Om ``obj`` anges kontrolleras behörigheten för den specifika objektinstansen."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användaren har den angivna behörigheten. Om ``obj`` anges måste behörigheten kontrolleras mot en specifik objektinstans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d66bd76cfa827c39d280a3269a1f50e5:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user has permission to access models in the given app."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användaren har behörighet att komma åt modeller i den angivna appen."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användaren har behörighet att komma åt modeller i den angivna appen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b42c540fa564d49b9588f85451656dd:l:sv",
+    "source": {
+      "other": "You will also need to register your custom user model with the admin. If your custom user model extends ``django.contrib.auth.models.AbstractUser``, you can use Django's existing ``django.contrib.auth.admin.UserAdmin`` class. However, if your user model extends :class:`~django.contrib.auth.models.AbstractBaseUser`, you'll need to define a custom ``ModelAdmin`` class. It may be possible to subclass the default ``django.contrib.auth.admin.UserAdmin``; however, you'll need to override any of the definitions that refer to fields on ``django.contrib.auth.models.AbstractUser`` that aren't on your custom user class."
+    },
+    "target": {
+      "other": "Du måste också registrera den anpassade användarmodellen i administrationsgränssnittet. Om modellen ärver från ``django.contrib.auth.models.AbstractUser`` kan du använda Djangos befintliga klass ``django.contrib.auth.admin.UserAdmin``. Om den i stället ärver från :class:`~django.contrib.auth.models.AbstractBaseUser` måste du definiera en egen klass ``ModelAdmin``. Det kan gå att ärva från standardklassen ``django.contrib.auth.admin.UserAdmin``, men du måste åsidosätta alla definitioner som hänvisar till fält i ``django.contrib.auth.models.AbstractUser`` som saknas i den anpassade användarklassen."
+    },
+    "previous_target": {
+      "other": "Du måste också registrera din anpassade användarmodell hos administratören. Om din anpassade användarmodell utökar ``django.contrib.auth.models.AbstractUser`` kan du använda Djangos befintliga ``django.contrib.auth.admin.UserAdmin``-klass. Men om din användarmodell utökar :class:`~django.contrib.auth.models.AbstractBaseUser``, måste du definiera en anpassad ``ModelAdmin`` klass. Det kan vara möjligt att underordna standardklassen ``django.contrib.auth.admin.UserAdmin``; du måste dock åsidosätta alla definitioner som hänvisar till fält på ``django.contrib.auth.models.AbstractUser`` som inte finns i din anpassade användarklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b6cd4a5be2c3c4aa6aed0c1cedddd09:l:sv",
+    "source": {
+      "other": "If you are using a custom ``ModelAdmin`` which is a subclass of ``django.contrib.auth.admin.UserAdmin``, then you need to add your custom fields to ``fieldsets`` (for fields to be used in editing users) and to ``add_fieldsets`` (for fields to be used when creating a user). For example::"
+    },
+    "target": {
+      "other": "Om du använder en anpassad ``ModelAdmin``-klass som ärver från ``django.contrib.auth.admin.UserAdmin`` måste du lägga till dina anpassade fält i ``fieldsets`` (fält som används när användare redigeras) och i ``add_fieldsets`` (fält som används när en användare skapas). Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om du använder en anpassad ``ModelAdmin`` som är en underklass av ``django.contrib.auth.admin.UserAdmin``, måste du lägga till dina anpassade fält till ``fieldsets`` (för fält som ska användas vid redigering av användare) och till ``add_fieldsets`` (för fält som ska användas när du skapar en användare). Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1e36b564e8dcc2b3f44db14bd7febc83:l:sv",
+    "source": {
+      "other": "See :ref:`a full example <custom-users-admin-full-example>` for more details."
+    },
+    "target": {
+      "other": "Se :ref:`ett fullständigt exempel <custom-users-admin-full-example>` för mer information."
+    },
+    "previous_target": {
+      "other": "Se :ref:`ett fullständigt exempel <custom-users-admin-full-example>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dbd518aafd4b870649699f1f19c76614:l:sv",
+    "source": {
+      "other": "Custom users and permissions"
+    },
+    "target": {
+      "other": "Anpassade användarmodeller och behörigheter"
+    },
+    "previous_target": {
+      "other": "Anpassade användare och behörigheter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8e6db5a166e5407d9700a3b0ab6afeb:l:sv",
+    "source": {
+      "other": "To make it easy to include Django's permission framework into your own user class, Django provides :class:`~django.contrib.auth.models.PermissionsMixin`. This is an abstract model you can include in the class hierarchy for your user model, giving you all the methods and database fields necessary to support Django's permission model."
+    },
+    "target": {
+      "other": "För att göra det enkelt att lägga till Djangos behörighetsramverk i en egen användarklass tillhandahåller Django :class:`~django.contrib.auth.models.PermissionsMixin`. Det är en abstrakt modell som du kan lägga till i användarmodellens klasshierarki. Den tillför de metoder och databasfält som behövs för att stödja Djangos behörighetsmodell."
+    },
+    "previous_target": {
+      "other": "För att göra det enkelt att inkludera Djangos behörighetsramverk i din egen användarklass tillhandahåller Django :class:`~django.contrib.auth.models.PermissionsMixin`. Detta är en abstrakt modell som du kan inkludera i klasshierarkin för din användarmodell, vilket ger dig alla metoder och databasfält som krävs för att stödja Djangos behörighetsmodell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed229ceaf3968b545bd21852f0f69d2b:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.models.PermissionsMixin` provides the following methods and attributes:"
+    },
+    "target": {
+      "other": ":class:`~django.contrib.auth.models.PermissionsMixin` innehåller följande metoder och attribut:"
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.models.PermissionsMixin` tillhandahåller följande metoder och attribut:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a7785c61088287187b5c5a986efd05a:l:sv",
+    "source": {
+      "other": "Boolean. Designates that this user has all permissions without explicitly assigning them."
+    },
+    "target": {
+      "other": "Booleskt värde. Anger att användaren har alla behörigheter utan att de behöver tilldelas uttryckligen."
+    },
+    "previous_target": {
+      "other": "Boolesk. Anger att den här användaren har alla behörigheter utan att uttryckligen ha tilldelats dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fc6eac3017c48c6636bb506b9cb308b1:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user has the specified permission, where ``perm`` is in the format ``\"<app label>.<permission codename>\"`` (see :ref:`permissions <topic-authorization>`). If :attr:`.User.is_active` and :attr:`~.User.is_superuser` are both ``True``, this method always returns ``True``."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användaren har den angivna behörigheten. ``perm`` ska ha formatet ``\"<app label>.<permission codename>\"`` (se :ref:`behörigheter <topic-authorization>`). Om både :attr:`.User.is_active` och :attr:`~.User.is_superuser` är ``True`` returnerar metoden alltid ``True``."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användaren har den angivna behörigheten, där ``perm`` är i formatet ``\"<app label>.<permission codename>\"`` (se :ref:`permissions <topic-authorization>``). Om :attr:`.User.is_active` och :attr:`~.User.is_superuser` båda är ``True`` returnerar denna metod alltid ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e53dd32137c2e74149a75be1e277d731:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user has each of the specified permissions, where each perm is in the format ``\"<app label>.<permission codename>\"``. If :attr:`.User.is_active` and :attr:`~.User.is_superuser` are both ``True``, this method always returns ``True``."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användaren har samtliga angivna behörigheter. Varje behörighet ska ha formatet ``\"<app label>.<permission codename>\"``. Om både :attr:`.User.is_active` och :attr:`~.User.is_superuser` är ``True`` returnerar metoden alltid ``True``."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användaren har alla de angivna behörigheterna, där varje behörighet är i formatet ``\"<app label>.<permission codename>\"``. Om :attr:`.User.is_active` och :attr:`~.User.is_superuser` båda är ``True`` returnerar denna metod alltid ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fcd4e7fc6e0aa22f4ea50155cfceeed8:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the user has any permissions in the given package (the Django app label). If :attr:`.User.is_active` and :attr:`~.User.is_superuser` are both ``True``, this method always returns ``True``."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om användaren har minst en behörighet i det angivna paketet (Django-appens etikett). Om både :attr:`.User.is_active` och :attr:`~.User.is_superuser` är ``True`` returnerar metoden alltid ``True``."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om användaren har några behörigheter i det angivna paketet (Django-appens etikett). Om :attr:`.User.is_active` och :attr:`~.User.is_superuser` båda är ``True``, returnerar denna metod alltid ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:329e25eab09d9969975869541bfef957:l:sv",
+    "source": {
+      "other": "``PermissionsMixin`` and ``ModelBackend``"
+    },
+    "target": {
+      "other": "``PermissionsMixin`` och ``ModelBackend``"
+    },
+    "previous_target": {
+      "other": "``PermissionsMixin`` och ``ModelBackend``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2154f789ca3e1e87a7090edd1fc3ca77:l:sv",
+    "source": {
+      "other": "If you don't include the :class:`~django.contrib.auth.models.PermissionsMixin`, you must ensure you don't invoke the permissions methods on ``ModelBackend``. ``ModelBackend`` assumes that certain fields are available on your user model. If your user model doesn't provide  those fields, you'll receive database errors when you check permissions."
+    },
+    "target": {
+      "other": "Om du inte tar med :class:`~django.contrib.auth.models.PermissionsMixin` får du inte anropa behörighetsmetoderna i ``ModelBackend``. ``ModelBackend`` förutsätter att vissa fält finns i användarmodellen. Om modellen saknar dessa fält uppstår databasfel när du kontrollerar behörigheter."
+    },
+    "previous_target": {
+      "other": "Om du inte inkluderar :class:`~django.contrib.auth.models.PermissionsMixin`, måste du se till att du inte anropar behörighetsmetoderna på ``ModelBackend``. ``ModelBackend`` förutsätter att vissa fält är tillgängliga i din användarmodell. Om din användarmodell inte tillhandahåller dessa fält kommer du att få databasfel när du kontrollerar behörigheter."
+    },
+    "readback_verified": true
   }
 ]
