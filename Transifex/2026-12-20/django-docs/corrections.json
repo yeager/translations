@@ -221295,5 +221295,317 @@
       "other": "Djangos :doc:`inbyggda signaler </ref/signals>` låter användarkoden få meddelande om vissa åtgärder."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f6da4fd71e4e02da28c1a98d036c84f:l:sv",
+    "source": {
+      "other": "Signals give the appearance of loose coupling, but they can quickly lead to code that is hard to understand, adjust and debug."
+    },
+    "target": {
+      "other": "Signaler kan verka ge lös koppling, men de kan snabbt leda till kod som är svår att förstå, ändra och felsöka."
+    },
+    "previous_target": {
+      "other": "Signaler ger sken av lös koppling, men de kan snabbt leda till kod som är svår att förstå, justera och felsöka."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dacc34ea36b174ac9bbac707c8d89a98:l:sv",
+    "source": {
+      "other": "Where possible you should opt for directly calling the handling code, rather than dispatching via a signal."
+    },
+    "target": {
+      "other": "Anropa hanteringskoden direkt när det går, i stället för att skicka den via en signal."
+    },
+    "previous_target": {
+      "other": "Om möjligt bör du välja att anropa hanteringskoden direkt i stället för att skicka den via en signal."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:07311494d358edfcac5ec3b366be5aad:l:sv",
+    "source": {
+      "other": "Listening to signals"
+    },
+    "target": {
+      "other": "Ta emot signaler"
+    },
+    "previous_target": {
+      "other": "Lyssna på signaler"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:45d07c8e3e462d46026c18e96b1ed94e:l:sv",
+    "source": {
+      "other": "To receive a signal, register a *receiver* function using the :meth:`Signal.connect` method. The receiver function is called when the signal is sent. All of the signal's receiver functions are called one at a time, in the order they were registered."
+    },
+    "target": {
+      "other": "Registrera en mottagarfunktion med metoden :meth:`Signal.connect` för att ta emot en signal. Funktionen anropas när signalen skickas. Mottagarfunktionerna anropas en i taget i den ordning de registrerades."
+    },
+    "previous_target": {
+      "other": "För att ta emot en signal registrerar du en *mottagarfunktion* med metoden :meth:`Signal.connect`. Mottagarfunktionen anropas när signalen skickas. Alla signalens mottagarfunktioner anropas en i taget, i den ordning de registrerades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:589e78eeadc1404e0fd28f0bbcd0f9eb:l:sv",
+    "source": {
+      "other": "The callback function which will be connected to this signal. See :ref:`receiver-functions` for more information."
+    },
+    "target": {
+      "other": "Den återanropsfunktion som ska anslutas till signalen. Mer information finns i :ref:`mottagarfunktioner <receiver-functions>`."
+    },
+    "previous_target": {
+      "other": "Den callback-funktion som kommer att anslutas till denna signal. Se :ref:`receiver-functions` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f91ec73f15958918c3d4f20ca664937:l:sv",
+    "source": {
+      "other": "Specifies a particular sender to receive signals from. See :ref:`connecting-to-specific-signals` for more information."
+    },
+    "target": {
+      "other": "Anger en viss avsändare vars signaler ska tas emot. Mer information finns i :ref:`ansluta till specifika signaler <connecting-to-specific-signals>`."
+    },
+    "previous_target": {
+      "other": "Anger en viss avsändare att ta emot signaler från. Se :ref:`connecting-to-specific-signals` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4e6be9eec6465855ebaeada75ee40b1:l:sv",
+    "source": {
+      "other": "Django stores signal receivers as weak references by default. Thus, if your receiver is a local function, it may be garbage collected. To prevent this, pass ``weak=False`` when you call the signal's ``connect()`` method."
+    },
+    "target": {
+      "other": "Som standard lagrar Django signalmottagare som svaga referenser. Om mottagaren är en lokal funktion kan den därför tas bort av skräpinsamlaren. Förhindra det genom att skicka ``weak=False`` när du anropar signalens metod ``connect()``."
+    },
+    "previous_target": {
+      "other": "Django lagrar signalmottagare som svaga referenser som standard. Om mottagaren är en lokal funktion kan den därför skräpsamlas. För att förhindra detta skickar du ``weak=False`` när du anropar signalens metod ``connect()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aec4364d0ea4d6894f8cb2f3b6d704c3:l:sv",
+    "source": {
+      "other": "A unique identifier for a signal receiver in cases where duplicate signals may be sent. See :ref:`preventing-duplicate-signals` for more information."
+    },
+    "target": {
+      "other": "En unik identifierare för en signalmottagare, om signalen riskerar att skickas flera gånger. Mer information finns i :ref:`förhindra dubbla signaler <preventing-duplicate-signals>`."
+    },
+    "previous_target": {
+      "other": "En unik identifierare för en signalmottagare i de fall där dubbla signaler kan skickas. Se :ref:`preventing-duplicate-signals` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a41fd9d7a2b050b45f41620a096f4006:l:sv",
+    "source": {
+      "other": "Let's see how this works by registering a signal that gets called after each HTTP request is finished. We'll be connecting to the :data:`~django.core.signals.request_finished` signal."
+    },
+    "target": {
+      "other": "Vi visar hur det fungerar genom att registrera en signal som anropas när varje HTTP-begäran har slutförts. Vi ansluter till signalen :data:`~django.core.signals.request_finished`."
+    },
+    "previous_target": {
+      "other": "Låt oss se hur detta fungerar genom att registrera en signal som anropas efter varje HTTP-begäran är klar. Vi kommer att ansluta till :data:`~django.core.signals.request_finished`-signalen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d091655c04809fd9957b285db5e9e642:l:sv",
+    "source": {
+      "other": "Receiver functions"
+    },
+    "target": {
+      "other": "Mottagarfunktioner"
+    },
+    "previous_target": {
+      "other": "Mottagarens funktioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2dac804bd7b70ae72112ebb87a9ba790:l:sv",
+    "source": {
+      "other": "First, we need to define a receiver function. A receiver can be any Python function or method::"
+    },
+    "target": {
+      "other": "Definiera först en mottagarfunktion. En mottagare kan vara vilken Python-funktion eller metod som helst::"
+    },
+    "previous_target": {
+      "other": "Först måste vi definiera en mottagarfunktion. En mottagare kan vara vilken Python-funktion eller metod som helst::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d92691ca0fed9d1116b3874b6b16ea0c:l:sv",
+    "source": {
+      "other": "Notice that the function takes a ``sender`` argument, along with wildcard keyword arguments (``**kwargs``); all signal receivers must take these arguments."
+    },
+    "target": {
+      "other": "Funktionen tar argumentet ``sender`` samt godtyckliga nyckelordsargument (``**kwargs``). Alla signalmottagare måste ta emot dessa argument."
+    },
+    "previous_target": {
+      "other": "Observera att funktionen tar ett argument ``sender`` tillsammans med jokerteckennyckelordsargument (``**kwargs``); alla signalmottagare måste ta dessa argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:268d57b245383fc7eae6647c46852f3d:l:sv",
+    "source": {
+      "other": "We'll look at senders :ref:`a bit later <connecting-to-specific-signals>`, but right now look at the ``**kwargs`` argument. All signals send keyword arguments, and may change those keyword arguments at any time. In the case of :data:`~django.core.signals.request_finished`, it's documented as sending no arguments, which means we might be tempted to write our signal handling as ``my_receiver(sender)``."
+    },
+    "target": {
+      "other": "Vi tittar på avsändare :ref:`lite senare <connecting-to-specific-signals>`. Titta nu på argumentet ``**kwargs``. Alla signaler skickar nyckelordsargument, och argumenten kan ändras när som helst. Dokumentationen anger att signalen :data:`~django.core.signals.request_finished` inte skickar några argument. Det kan verka lockande att därför skriva signalhanteringen som ``my_receiver(sender)``."
+    },
+    "previous_target": {
+      "other": "Vi tittar på avsändare :ref:`lite senare <connecting-to-specific-signals>`, men just nu ska du titta på argumentet ``**kwargs``. Alla signaler skickar nyckelordsargument och kan ändra dem när som helst. För :data:`~django.core.signals.request_finished` dokumenteras att inga argument skickas, vilket kan fresta oss att skriva vår signalhantering som ``my_receiver(sender)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:de41186e73e9456a804dbeb14818f201:l:sv",
+    "source": {
+      "other": "This would be wrong -- in fact, Django will throw an error if you do so. That's because at any point arguments could get added to the signal and your receiver must be able to handle those new arguments."
+    },
+    "target": {
+      "other": "Det vore fel, och Django skulle ge ett felmeddelande. Signalen kan när som helst få nya argument, så mottagaren måste kunna hantera dem."
+    },
+    "previous_target": {
+      "other": "Detta skulle vara fel - i själva verket kommer Django att kasta ett fel om du gör det. Det beror på att argument när som helst kan läggas till i signalen och din mottagare måste kunna hantera dessa nya argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ad1115df8b60197de34d9839e079ae8:l:sv",
+    "source": {
+      "other": "Receivers may also be asynchronous functions, with the same signature but declared using ``async def``::"
+    },
+    "target": {
+      "other": "Mottagare kan också vara asynkrona funktioner. De har samma signatur men definieras med ``async def``::"
+    },
+    "previous_target": {
+      "other": "Mottagare kan också vara asynkrona funktioner, med samma signatur men deklarerade med ``async def``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b132addea09bfcdf0879c1b8314a6ef8:l:sv",
+    "source": {
+      "other": "Signals can be sent either synchronously or asynchronously, and receivers will automatically be adapted to the correct call-style. See :ref:`sending signals <sending-signals>` for more information."
+    },
+    "target": {
+      "other": "Signaler kan skickas synkront eller asynkront. Mottagarna anpassas automatiskt till rätt anropssätt. Mer information finns i :ref:`skicka signaler <sending-signals>`."
+    },
+    "previous_target": {
+      "other": "Signaler kan skickas antingen synkront eller asynkront och mottagarna kommer automatiskt att anpassas till rätt anropsstil. Se :ref:`Skicka signaler <sending-signals>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:464645e6aab61af956702facc7d0bbc2:l:sv",
+    "source": {
+      "other": "Connecting receiver functions"
+    },
+    "target": {
+      "other": "Ansluta mottagarfunktioner"
+    },
+    "previous_target": {
+      "other": "Ansluta mottagarfunktioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f53cb375fb32170094c6aeab68f9f63:l:sv",
+    "source": {
+      "other": "There are two ways you can connect a receiver to a signal. You can take the manual connect route::"
+    },
+    "target": {
+      "other": "Du kan ansluta en mottagare till en signal på två sätt. Du kan ansluta den manuellt::"
+    },
+    "previous_target": {
+      "other": "Det finns två sätt att ansluta en mottagare till en signal. Du kan välja den manuella anslutningsvägen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8761b5ae00b75795145b6af20715a1fa:l:sv",
+    "source": {
+      "other": "Alternatively, you can use a :func:`receiver` decorator:"
+    },
+    "target": {
+      "other": "Du kan också använda dekoratorn :func:`receiver`:"
+    },
+    "previous_target": {
+      "other": "Alternativt kan du använda en :func:`receiver`-dekorator:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:58a4ee6cadbdfaff2bfb45fec99875ea:l:sv",
+    "source": {
+      "other": "A signal or a list of signals to connect a function to."
+    },
+    "target": {
+      "other": "En signal eller en lista med signaler som funktionen ska anslutas till."
+    },
+    "previous_target": {
+      "other": "En signal eller en lista med signaler att ansluta en funktion till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9786e6425c84ffa349c1b9945f12a78b:l:sv",
+    "source": {
+      "other": "Wildcard keyword arguments to pass to a :ref:`function <receiver-functions>`."
+    },
+    "target": {
+      "other": "Godtyckliga nyckelordsargument som skickas till en :ref:`funktion <receiver-functions>`."
+    },
+    "previous_target": {
+      "other": "Argument med nyckelord med jokertecken att skicka till en :ref:`funktion <receiver-functions>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5f75722b58955788e8c4b5bace6ec03d:l:sv",
+    "source": {
+      "other": "Here's how you connect with the decorator::"
+    },
+    "target": {
+      "other": "Så här ansluter du med dekoratorn::"
+    },
+    "previous_target": {
+      "other": "Så här kommer du i kontakt med inredaren::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2af49c9356b4392c7ec6993077ce46de:l:sv",
+    "source": {
+      "other": "Now, our ``my_receiver`` function will be called each time a request finishes."
+    },
+    "target": {
+      "other": "Nu anropas funktionen ``my_receiver`` varje gång en begäran har slutförts."
+    },
+    "previous_target": {
+      "other": "Nu anropas funktionen ``my_receiver`` varje gång en begäran avslutas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0aded6df8b1606d150cf53e237f7d639:l:sv",
+    "source": {
+      "other": "Where should this code live?"
+    },
+    "target": {
+      "other": "Var ska koden ligga?"
+    },
+    "previous_target": {
+      "other": "Var ska den här koden finnas?"
+    },
+    "readback_verified": true
   }
 ]
