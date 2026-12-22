@@ -333,8 +333,9 @@
   {
     "id": "o:librepcb:p:librepcb-application:r:librepcb:s:515e3f7937aa93d56533e91efa6b70df",
     "source": "<b>Attention:</b> The import cannot be undone (except by manually removing the imported elements)!",
-    "expected": "<b>OBS:</b> Importen går inte att ångra utan att de importerade elementen tas bort manuellt!",
-    "actual": "<b>OBS:</b> Importen går inte att ångra utan att de importerade elementen tas bort manuellt!",
+    "old": "<b>OBS:</b> Importen går inte att ångra utan att de importerade elementen tas bort manuellt!",
+    "expected": "<b>Varning:</b> Importen kan inte ångras (de importerade elementen måste i så fall tas bort manuellt)!",
+    "actual": "<b>Varning:</b> Importen kan inte ångras (de importerade elementen måste i så fall tas bort manuellt)!",
     "match": true
   },
   {
@@ -2959,9 +2960,15 @@
   {
     "id": "o:librepcb:p:librepcb-application:r:librepcb:s:a1825cc03f8429bfc99be8f5c7b70a0e",
     "source": "Finished with %1 message(s)!",
-    "expected": "Klart! Antal meddelanden: %1.",
-    "actual": "Klart! Antal meddelanden: %1.",
-    "match": true
+    "old": "Klart! Antal meddelanden: %1.",
+    "expected": "Klart med %1 meddelanden!",
+    "actual": "Klart med %1 meddelanden!",
+    "match": true,
+    "actual_forms": {
+      "one": "Klart med %1 meddelande!",
+      "other": "Klart med %1 meddelanden!"
+    },
+    "plural_forms": true
   },
   {
     "id": "o:librepcb:p:librepcb-application:r:librepcb:s:37a16804c0f3b7b49f91b3f68ccbebd5",
@@ -5176,5 +5183,170 @@
     "expected": "Samlar alla importerade element i en egen kategori så att de blir lättare att hitta.",
     "actual": "Samlar alla importerade element i en egen kategori så att de blir lättare att hitta.",
     "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:befe7038d50366290a51be56430f30e3",
+    "source": "Looking for library updates...",
+    "old": "Letar efter biblioteksuppdateringar...",
+    "expected": "Söker efter biblioteksuppdateringar...",
+    "actual": "Söker efter biblioteksuppdateringar...",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:51bbb90422b8d8d9867277ec925287a1",
+    "source": "User name not set",
+    "old": "Användarnamn inte angivet",
+    "expected": "Användarnamn saknas",
+    "actual": "Användarnamn saknas",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:45a7815ef06497e1511bb1f9f873926d",
+    "source": "Invalid Parent",
+    "old": "Ogiltig förälder",
+    "expected": "Ogiltig överordnad kategori",
+    "actual": "Ogiltig överordnad kategori",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:3f5f3494fd2f5373d8934f7276617c62",
+    "source": "Note: This operation cannot be easily undone, except by opening the destination library and moving the library elements back the same way.",
+    "old": "Obs: Denna operation kan inte enkelt ångras, förutom genom att öppna destinationsbiblioteket och flytta tillbaka bibliotekselementen på samma sätt.",
+    "expected": "Obs: Åtgärden är svår att ångra. Du måste öppna målbiblioteket och flytta tillbaka bibliotekselementen på samma sätt.",
+    "actual": "Obs: Åtgärden är svår att ångra. Du måste öppna målbiblioteket och flytta tillbaka bibliotekselementen på samma sätt.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:6a15b3fa1a800a240328479dad18146e",
+    "source": "Important: This operation copies the selected library elements while retaining their UUIDs, so they must not be modified to represent a different part afterwards. The main purpose of this operation is to override library elements from a read-only library with minor adjustments, which is only possible in local, writable libraries.",
+    "old": "Viktigt: Denna operation kopierar de valda bibliotekselementen samtidigt som deras UUID behålls, så de får inte modifieras för att representera en annan del efteråt. Huvudsyftet med denna operation är att åsidosätta bibliotekselement från ett skrivskyddat bibliotek med mindre justeringar, vilket endast är möjligt i lokala, skrivbara bibliotek.",
+    "expected": "Viktigt: De valda bibliotekselementen kopieras med sina UUID:er. Ändra dem därför inte så att de representerar en annan artikel. Den här funktionen är främst avsedd för att göra mindre ändringar i bibliotekselement från ett skrivskyddat bibliotek. Det går bara i lokala bibliotek som du kan ändra.",
+    "actual": "Viktigt: De valda bibliotekselementen kopieras med sina UUID:er. Ändra dem därför inte så att de representerar en annan artikel. Den här funktionen är främst avsedd för att göra mindre ändringar i bibliotekselement från ett skrivskyddat bibliotek. Det går bara i lokala bibliotek som du kan ändra.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:896adfb775994737e76f975088c92fb0",
+    "source": "Move %1 Elements",
+    "old": "Flytta %1-element",
+    "expected": "Flytta %1 element",
+    "actual": "Flytta %1 element",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:f6c849be2dc23dbdc37c38e393a9129f",
+    "source": "WARNING: Library elements must normally NOT be removed because this will break other elements which depend on this one! They should be just marked as deprecated instead.\n\nAre you still sure to delete the following library elements?",
+    "old": "VARNING: Bibliotekselement får normalt INTE tas bort eftersom detta kommer att bryta andra element som är beroende av detta! De bör bara markeras som utfasade i stället.\n\nÄr du fortfarande säker på att ta bort följande bibliotekselement?",
+    "expected": "VARNING: Bibliotekselement bör normalt INTE tas bort, eftersom det kan göra att andra element som är beroende av dem slutar fungera! Markera dem i stället som utfasade.\n\nVill du ändå ta bort följande bibliotekselement?",
+    "actual": "VARNING: Bibliotekselement bör normalt INTE tas bort, eftersom det kan göra att andra element som är beroende av dem slutar fungera! Markera dem i stället som utfasade.\n\nVill du ändå ta bort följande bibliotekselement?",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:66aa8159f0660e9bc37e25b665967033",
+    "source": "This cannot be undone!",
+    "old": "Detta kan inte ångras!",
+    "expected": "Det går inte att ångra!",
+    "actual": "Det går inte att ångra!",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:6f4a6956420c83a9c1eb0da0284cb800",
+    "source": "Form",
+    "old": "Form",
+    "expected": "Formulär",
+    "actual": "Formulär",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:01a16532bcbe71fcafeb4cbae3781ab9",
+    "source": "Store a snapshot of the whole project as a *.lppz archive.",
+    "old": "Lagra en ögonblicksbild av hela projektet som ett *.lppz-arkiv.",
+    "expected": "Spara en ögonblicksbild av hela projektet som ett *.lppz-arkiv.",
+    "actual": "Spara en ögonblicksbild av hela projektet som ett *.lppz-arkiv.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:5edaf02a3ac3b5abe6cd957bf5c5075f",
+    "source": "Restore autosave backup?",
+    "old": "Återställa automatisk säkerhetskopia?",
+    "expected": "Återställ autosäkerhetskopian?",
+    "actual": "Återställ autosäkerhetskopian?",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:096800d52f0da7ba5be5606263501f10",
+    "source": "It seems that the application crashed the last time you opened this library element. Do you want to restore the last autosave backup?",
+    "old": "Det verkar som att programmet kraschade när du senast öppnade bibliotekselementet. Vill du återställa den senaste automatiska säkerhetskopian?",
+    "expected": "Det verkar som att programmet kraschade när du senast öppnade bibliotekselementet. Vill du återställa den senaste autosäkerhetskopian?",
+    "actual": "Det verkar som att programmet kraschade när du senast öppnade bibliotekselementet. Vill du återställa den senaste autosäkerhetskopian?",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:65c8e87faf6a09bb63d587e647576135",
+    "source": "Copy",
+    "old": "Kopiera",
+    "expected": "Kopia",
+    "actual": "Kopia",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:bad86453851392193a782601eda698d7",
+    "source": "Reference Position (Top Left)",
+    "old": "Referensposition (överst till vänster)",
+    "expected": "Referensposition (övre vänstra hörnet)",
+    "actual": "Referensposition (övre vänstra hörnet)",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:97a7eb428ccff8d2c8aba42a6ef15538",
+    "source": "Pitch",
+    "old": "Avstånd",
+    "expected": "Delning",
+    "actual": "Delning",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:a98ee7550f6d39385ecbb92607a1b012",
+    "source": "Form",
+    "old": "Form",
+    "expected": "Formulär",
+    "actual": "Formulär",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:4d2ba067c7ee5f2f074ce7745a836375",
+    "source": "Boards:",
+    "old": "PCB:er:",
+    "expected": "Kort:",
+    "actual": "Kort:",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:76a2dd8aba8c0a946cc8664d6fdddcdc",
+    "source": "Note that due to conceptual differences between EDA tools, migrations won't be perfect and you should review the result carefully. Whenever possible, creating a new project from scratch is preferred.",
+    "old": "Observera att på grund av konceptuella skillnader mellan EDA-verktyg kommer migreringarna inte att vara perfekta och du bör granska resultatet noggrant. När det är möjligt är det att föredra att skapa ett nytt projekt från början.",
+    "expected": "Observera att migreringen inte blir helt perfekt på grund av skillnader i arbetssätt mellan EDA-verktyg. Granska därför resultatet noga. Skapa helst ett nytt projekt från grunden när det går.",
+    "actual": "Observera att migreringen inte blir helt perfekt på grund av skillnader i arbetssätt mellan EDA-verktyg. Granska därför resultatet noga. Skapa helst ett nytt projekt från grunden när det går.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:dac1141f2beb15d01e3ba4b47fd30d2b",
+    "source": "Invalid file path(s).",
+    "old": "Ogiltig sökväg eller ogiltiga sökvägar.",
+    "expected": "En eller flera sökvägar är ogiltiga.",
+    "actual": "En eller flera sökvägar är ogiltiga.",
+    "match": true
+  },
+  {
+    "id": "o:librepcb:p:librepcb-application:r:librepcb:s:391e367a40cf39ed1d1d6aaccc893ef1",
+    "source": "Total length of %n trace segment(s): %2 mm / %3 in",
+    "old": "Total längd för %n ledarsegment: %2 mm / %3 tum",
+    "expected": "Sammanlagd längd för %n ledningsbanesegment: %2 mm / %3 tum",
+    "actual": "Sammanlagd längd för %n ledningsbanesegment: %2 mm / %3 tum",
+    "match": true,
+    "actual_forms": {
+      "one": "Sammanlagd längd för %n ledningsbanesegment: %2 mm / %3 tum",
+      "other": "Sammanlagd längd för %n ledningsbanesegment: %2 mm / %3 tum"
+    },
+    "plural_forms": true
   }
 ]
