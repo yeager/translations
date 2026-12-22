@@ -170244,5 +170244,330 @@
       "other": "När du anger fältet som ska aggregeras i en aggregatfunktion tillåter Django dig att använda samma :ref:`double underscore notation <field-lookups-intro>` som används när du hänvisar till relaterade fält i filter. Django kommer då att hantera eventuella tabelljoins som krävs för att hämta och aggregera det relaterade värdet."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:582b0fc4b91eab18999f27faf2520948:l:sv",
+    "source": {
+      "other": "For example, to find the price range of books offered in each store, you could use the annotation:"
+    },
+    "target": {
+      "other": "Du kan till exempel använda följande annotering för att ta reda på prisintervallet för böckerna som säljs i varje butik:"
+    },
+    "previous_target": {
+      "other": "För att till exempel hitta prisintervallet för böcker som erbjuds i varje butik kan du använda annotationen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64c453b54e875d86f2ff2dfecf52823c:l:sv",
+    "source": {
+      "other": "This tells Django to retrieve the ``Store`` model, join (through the many-to-many relationship) with the ``Book`` model, and aggregate on the price field of the book model to produce a minimum and maximum value."
+    },
+    "target": {
+      "other": "Django hämtar modellen ``Store``, sammanfogar den med modellen ``Book`` via många-till-många-relationen och aggregerar bokmodellens prisfält för att ta fram ett lägsta och högsta värde."
+    },
+    "previous_target": {
+      "other": "Detta säger till Django att hämta ``Store``-modellen, ansluta (genom många-till-många-relationen) till ``Book``-modellen och aggregera på prisfältet i bokmodellen för att producera ett lägsta och högsta värde."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bba085967bfeebf97d8bc69c2989f75e:l:sv",
+    "source": {
+      "other": "The same rules apply to the ``aggregate()`` clause. If you wanted to know the lowest and highest price of any book that is available for sale in any of the stores, you could use the aggregate:"
+    },
+    "target": {
+      "other": "Samma regler gäller för ``aggregate()``. Om du vill ta reda på det lägsta och högsta priset bland böckerna som säljs i någon av butikerna kan du använda följande aggregat:"
+    },
+    "previous_target": {
+      "other": "Samma regler gäller för klausulen ``aggregate()``. Om du vill veta det lägsta och högsta priset för en bok som finns till försäljning i någon av butikerna kan du använda aggregatet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c108a9bc2e508206a18a580d50d1f4a:l:sv",
+    "source": {
+      "other": "Join chains can be as deep as you require. For example, to extract the age of the youngest author of any book available for sale, you could issue the query:"
+    },
+    "target": {
+      "other": "Du kan kedja sammanfogningar så långt det behövs. Om du till exempel vill ta reda på åldern hos den yngsta författaren till en bok som säljs kan du göra följande fråga:"
+    },
+    "previous_target": {
+      "other": "Join-kedjorna kan vara så djupa som du vill. Om du t.ex. vill få fram åldern på den yngsta författaren till en bok som finns till försäljning kan du ställa frågan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd29f6ba41e35fd0612b6f511509ca10:l:sv",
+    "source": {
+      "other": "Following relationships backwards"
+    },
+    "target": {
+      "other": "Följa relationer bakåt"
+    },
+    "previous_target": {
+      "other": "Följa relationer baklänges"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9266a9fc26f00c70859a08699ada8dda:l:sv",
+    "source": {
+      "other": "In a way similar to :ref:`lookups-that-span-relationships`, aggregations and annotations on fields of models or models that are related to the one you are querying can include traversing \"reverse\" relationships. The lowercase name of related models and double-underscores are used here too."
+    },
+    "target": {
+      "other": "Precis som i :ref:`lookups-that-span-relationships` kan aggregat och annoteringar av fält i den efterfrågade modellen eller relaterade modeller även följa relationer i omvänd riktning. Även här används de relaterade modellernas namn med gemener och dubbla understreck."
+    },
+    "previous_target": {
+      "other": "På ett sätt som liknar :ref:`lookups-that-span-relationships` kan aggregeringar och annoteringar av fält i modeller eller modeller som är relaterade till den modell du söker efter inkludera genomgång av \"omvända\" relationer. Namnet med små bokstäver på relaterade modeller och dubbla understreck används även här."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1899b7ec67c219e5b1498c73a920c75a:l:sv",
+    "source": {
+      "other": "For example, we can ask for all publishers, annotated with their respective total book stock counters (note how we use ``'book'`` to specify the ``Publisher`` -> ``Book`` reverse foreign key hop):"
+    },
+    "target": {
+      "other": "Vi kan till exempel hämta alla förlag och annotera dem med det totala antalet böcker i lagret. Observera att ``'book'`` anger den omvända främmande nyckelrelationen ``Publisher`` -> ``Book``:"
+    },
+    "previous_target": {
+      "other": "Vi kan till exempel be om alla förlag, annoterade med deras respektive totala boklagerräknare (notera hur vi använder ``'book`` för att ange ``Publisher`` -> ``Book`` omvänd främmande nyckelhopp):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d3a3ab13805958a9e98317e7208eeab4:l:sv",
+    "source": {
+      "other": "(Every ``Publisher`` in the resulting ``QuerySet`` will have an extra attribute called ``book__count``.)"
+    },
+    "target": {
+      "other": "(Varje ``Publisher`` i den resulterande ``QuerySet`` får ett extra attribut med namnet ``book__count``.)"
+    },
+    "previous_target": {
+      "other": "(Varje ``Publisher`` i den resulterande ``QuerySet`` kommer att ha ett extra attribut som heter ``book__count``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:218f8ab6ee4e5fe6be1b4b2dc6e6002e:l:sv",
+    "source": {
+      "other": "We can also ask for the oldest book of any of those managed by every publisher:"
+    },
+    "target": {
+      "other": "Vi kan också hämta den äldsta boken hos varje förlag:"
+    },
+    "previous_target": {
+      "other": "Vi kan också be om den äldsta boken av alla dessa som hanteras av varje förlag:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e16ffc458aac0c347c6b1a094007a011:l:sv",
+    "source": {
+      "other": "(The resulting dictionary will have a key called ``'oldest_pubdate'``. If no such alias were specified, it would be the rather long ``'book__pubdate__min'``.)"
+    },
+    "target": {
+      "other": "(Den resulterande ordboken får nyckeln ``'oldest_pubdate'``. Utan det aliaset skulle nyckeln vara det betydligt längre ``'book__pubdate__min'``.)"
+    },
+    "previous_target": {
+      "other": "(Den resulterande ordboken kommer att ha en nyckel som heter ``'oldest_pubdate'``. Om inget sådant alias anges kommer det att vara det ganska långa ``'book__pubdate__min'``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d0f0a394e18601fd81c5b014d4e9dd8e:l:sv",
+    "source": {
+      "other": "This doesn't apply just to foreign keys. It also works with many-to-many relations. For example, we can ask for every author, annotated with the total number of pages considering all the books the author has (co-)authored (note how we use ``'book'`` to specify the ``Author`` -> ``Book`` reverse many-to-many hop):"
+    },
+    "target": {
+      "other": "Det här fungerar även med många-till-många-relationer. Vi kan till exempel hämta varje författare och annotera med det sammanlagda antalet sidor i alla böcker som författaren har skrivit, ensam eller tillsammans med andra. Observera att ``'book'`` anger den omvända många-till-många-relationen ``Author`` -> ``Book``:"
+    },
+    "previous_target": {
+      "other": "Detta gäller inte bara för främmande nycklar. Det fungerar också med många-till-många-relationer. Vi kan till exempel be om varje författare, annoterad med det totala antalet sidor med tanke på alla böcker som författaren har (med)skrivit (notera hur vi använder ``'book'`` för att specificera ``Author`` -> ``Book`` omvänd många-till-många hopp):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6a3d3f91856511bd452f49893d7f8be1:l:sv",
+    "source": {
+      "other": "(Every ``Author`` in the resulting ``QuerySet`` will have an extra attribute called ``total_pages``. If no such alias were specified, it would be the rather long ``book__pages__sum``.)"
+    },
+    "target": {
+      "other": "(Varje ``Author`` i resultatets ``QuerySet`` får ett extra attribut med namnet ``total_pages``. Utan aliaset skulle attributet heta det betydligt längre ``book__pages__sum``.)"
+    },
+    "previous_target": {
+      "other": "(Varje ``Author`` i den resulterande ``QuerySet`` kommer att ha ett extra attribut som heter ``total_pages``. Om inget sådant alias anges kommer det att vara det ganska långa ``book__pages__sum``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32920f36d82aabde1b7050b29afe48b5:l:sv",
+    "source": {
+      "other": "Or ask for the average rating of all the books written by author(s) we have on file:"
+    },
+    "target": {
+      "other": "Du kan också hämta det genomsnittliga betyget för alla böcker av de författare som finns registrerade:"
+    },
+    "previous_target": {
+      "other": "Eller be om det genomsnittliga betyget för alla böcker skrivna av författare som vi har i arkivet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e2814ea6405f4a6c6b9e266c1babee4:l:sv",
+    "source": {
+      "other": "(The resulting dictionary will have a key called ``'average_rating'``. If no such alias were specified, it would be the rather long ``'book__rating__avg'``.)"
+    },
+    "target": {
+      "other": "(Den resulterande ordboken får nyckeln ``'average_rating'``. Utan det aliaset skulle nyckeln vara det betydligt längre ``'book__rating__avg'``.)"
+    },
+    "previous_target": {
+      "other": "(Den resulterande ordboken kommer att ha en nyckel som heter ``'average_rating'``. Om inget sådant alias anges kommer det att vara det ganska långa ``'book__rating__avg'``)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d32594d350ca6fbeacd4f18f834a881b:l:sv",
+    "source": {
+      "other": "Aggregations and other ``QuerySet`` clauses"
+    },
+    "target": {
+      "other": "Aggregat och andra ``QuerySet``-satser"
+    },
+    "previous_target": {
+      "other": "Aggregeringar och andra ``QuerySet``-klausuler"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dae224f8cfcac3f8234419749332901e:l:sv",
+    "source": {
+      "other": "``filter()`` and ``exclude()``"
+    },
+    "target": {
+      "other": "``filter()`` och ``exclude()``"
+    },
+    "previous_target": {
+      "other": "``filter()`` och ``exkludera()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f600bd9f3d222bc88bd52acb0d6a5580:l:sv",
+    "source": {
+      "other": "Aggregates can also participate in filters. Any ``filter()`` (or ``exclude()``) applied to normal model fields will have the effect of constraining the objects that are considered for aggregation."
+    },
+    "target": {
+      "other": "Du kan även använda aggregat tillsammans med filter. Ett ``filter()``- eller ``exclude()``-anrop på vanliga modellfält begränsar vilka objekt som tas med i aggregatet."
+    },
+    "previous_target": {
+      "other": "Aggregat kan också delta i filter. Alla ``filter()`` (eller ``exclude()``) som tillämpas på normala modellfält kommer att begränsa de objekt som beaktas för aggregering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d11db8a227ad22f22c84a498e8eac48:l:sv",
+    "source": {
+      "other": "When used with an ``annotate()`` clause, a filter has the effect of constraining the objects for which an annotation is calculated. For example, you can generate an annotated list of all books that have a title starting with \"Django\" using the query:"
+    },
+    "target": {
+      "other": "Tillsammans med ``annotate()`` begränsar ett filter vilka objekt som annoteringen beräknas för. Följande fråga skapar till exempel en annoterad lista över alla böcker vars titel börjar med ”Django”:"
+    },
+    "previous_target": {
+      "other": "När ett filter används med en ``annotate()``-sats begränsas de objekt för vilka en annotering beräknas. Du kan t.ex. generera en annoterad lista över alla böcker som har en titel som börjar med \"Django\" med hjälp av frågan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e93eec395a4babb5dfc51613c2806b1e:l:sv",
+    "source": {
+      "other": "When used with an ``aggregate()`` clause, a filter has the effect of constraining the objects over which the aggregate is calculated. For example, you can generate the average price of all books with a title that starts with \"Django\" using the query:"
+    },
+    "target": {
+      "other": "Tillsammans med ``aggregate()`` begränsar ett filter vilka objekt aggregatet beräknas för. Följande fråga beräknar till exempel medelpriset för alla böcker vars titel börjar med ”Django”:"
+    },
+    "previous_target": {
+      "other": "När ett filter används med en ``aggregate()``-sats begränsar det de objekt över vilka aggregatet beräknas. Du kan t.ex. generera genomsnittspriset för alla böcker med en titel som börjar med \"Django\" med hjälp av frågan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9046578c09710b223ae5dd7e693f8caf:l:sv",
+    "source": {
+      "other": "Filtering on annotations"
+    },
+    "target": {
+      "other": "Filtrera på annoteringar"
+    },
+    "previous_target": {
+      "other": "Filtrering av anteckningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0a01b4a15b5b024c1cdb84fac6138404:l:sv",
+    "source": {
+      "other": "Annotated values can also be filtered. The alias for the annotation can be used in ``filter()`` and ``exclude()`` clauses in the same way as any other model field."
+    },
+    "target": {
+      "other": "Du kan även filtrera annoterade värden. Aliaset för annoteringen kan användas i satserna ``filter()`` och ``exclude()`` på samma sätt som ett vanligt modellfält."
+    },
+    "previous_target": {
+      "other": "Annoterade värden kan också filtreras. Aliaset för annoteringen kan användas i ``filter()`` och ``exclude()``-klausuler på samma sätt som alla andra modellfält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:247770b98f999ff649e80f89422a468c:l:sv",
+    "source": {
+      "other": "For example, to generate a list of books that have more than one author, you can issue the query:"
+    },
+    "target": {
+      "other": "Om du till exempel vill skapa en lista över böcker med fler än en författare kan du göra följande fråga:"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill skapa en lista över böcker som har mer än en författare kan du ställa frågan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c9d76c3c8f0b8ccf20d6328df1ad0d29:l:sv",
+    "source": {
+      "other": "This query generates an annotated result set, and then generates a filter based upon that annotation."
+    },
+    "target": {
+      "other": "Frågan skapar ett annoterat resultat och filtrerar sedan på annoteringen."
+    },
+    "previous_target": {
+      "other": "Den här frågan genererar en annoterad resultatuppsättning och genererar sedan ett filter baserat på annoteringen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9502c3ff2c2358a54d7f2091ef5b5fee:l:sv",
+    "source": {
+      "other": "If you need two annotations with two separate filters you can use the ``filter`` argument with any aggregate. For example, to generate a list of authors with a count of highly rated books:"
+    },
+    "target": {
+      "other": "Om du behöver två annoteringar med olika filter kan du använda argumentet ``filter`` med valfritt aggregat. Följande fråga skapar till exempel en lista över författare med antal böcker som fått höga betyg:"
+    },
+    "previous_target": {
+      "other": "Om du behöver två anteckningar med två separata filter kan du använda argumentet ``filter`` med valfritt aggregat. Till exempel, för att generera en lista över författare med ett antal högt rankade böcker:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1f8f60c192907faa75ac755ca8825281:l:sv",
+    "source": {
+      "other": "Each ``Author`` in the result set will have the ``num_books`` and ``highly_rated_books`` attributes. See also :ref:`conditional-aggregation`."
+    },
+    "target": {
+      "other": "Varje ``Author`` i resultatet får attributen ``num_books`` och ``highly_rated_books``. Se även :ref:`conditional-aggregation`."
+    },
+    "previous_target": {
+      "other": "Varje ``Author`` i resultatmängden kommer att ha attributen ``num_books`` och ``highly_rated_books``. Se även :ref:`conditional-aggregation`."
+    },
+    "readback_verified": true
   }
 ]
