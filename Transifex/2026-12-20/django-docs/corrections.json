@@ -228562,5 +228562,291 @@
       "other": "Om du inte anger något värde för ``content_type`` kommer värdena i ``data`` att överföras med en innehållstyp av :mimetype:`multipart/form-data`. I det här fallet kommer nyckel-värdeparen i ``data`` att kodas som ett multipartmeddelande och användas för att skapa POST-datanyttolasten."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9c82bb3f814edcd2bf44d98b7f8e1e81:l:sv",
+    "source": {
+      "other": "To submit multiple values for a given key -- for example, to specify the selections for a ``<select multiple>`` -- provide the values as a list or tuple for the required key. For example, this value of ``data`` would submit three selected values for the field named ``choices``::"
+    },
+    "target": {
+      "other": "Om du vill skicka flera värden för en nyckel, till exempel valen i en ``<select multiple>``, anger du dem som en lista eller tupel för nyckeln. Det här värdet för ``data`` skickar till exempel in tre val för fältet ``choices``::"
+    },
+    "previous_target": {
+      "other": "Om du vill skicka in flera värden för en viss nyckel - t.ex. för att ange urvalen för en ``<select multiple>`` - ska du ange värdena som en lista eller tupel för den nyckel som krävs. Till exempel skulle detta värde av ``data`` skicka tre valda värden för fältet med namnet ``choices``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a52e55207318703226d9eb61d448e0f3:l:sv",
+    "source": {
+      "other": "Submitting files is a special case. To POST a file, you need only provide the file field name as a key, and a file handle to the file you wish to upload as a value. For example, if your form has fields ``name`` and ``attachment``, the latter a :class:`~django.forms.FileField`:"
+    },
+    "target": {
+      "other": "Filuppladdning fungerar lite annorlunda. Om du vill skicka en fil med POST anger du filfältets namn som nyckel och ett filobjekt som värde. Om formuläret till exempel har fälten ``name`` och ``attachment`` och det senare är ett :class:`~django.forms.FileField`:"
+    },
+    "previous_target": {
+      "other": "Att skicka filer är ett specialfall. För att POSTa en fil behöver du bara ange filfältets namn som en nyckel och ett filhandtag till filen du vill ladda upp som ett värde. Om ditt formulär till exempel har fälten ``name`` och ``attachment``, är det senare en :class:`~django.forms.FileField`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:293232e5126870504556e3649c1d75c6:l:sv",
+    "source": {
+      "other": "You may also provide any file-like object (e.g., :class:`~io.StringIO` or :class:`~io.BytesIO`) as a file handle. If you're uploading to an :class:`~django.db.models.ImageField`, the object needs a ``name`` attribute that passes the :data:`~django.core.validators.validate_image_file_extension` validator. For example:"
+    },
+    "target": {
+      "other": "Du kan också ange ett filliknande objekt, till exempel :class:`~io.StringIO` eller :class:`~io.BytesIO`. Om du laddar upp till ett :class:`~django.db.models.ImageField` måste objektet ha ett attribut ``name`` som godkänns av validatorn :data:`~django.core.validators.validate_image_file_extension`. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Du kan också tillhandahålla vilket filliknande objekt som helst (t.ex. :class:`~io.StringIO` eller :class:`~io.BytesIO`) som ett filhandtag. Om du laddar upp till en :class:`~django.db.models.ImageField` behöver objektet ett ``name``-attribut som skickar :data:`~django.core.validators.validate_image_file_extension`-validatorn. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a47090506ae2caddeca23bb1f685b062:l:sv",
+    "source": {
+      "other": "Note that if you wish to use the same file handle for multiple ``post()`` calls then you will need to manually reset the file pointer between posts. The easiest way to do this is to manually close the file after it has been provided to ``post()``, as demonstrated above."
+    },
+    "target": {
+      "other": "Om du vill använda samma filobjekt i flera anrop till ``post()`` måste du återställa filpekaren mellan anropen. Enklast gör du det genom att stänga filen när du har skickat den till ``post()``, som i exemplet ovan."
+    },
+    "previous_target": {
+      "other": "Observera att om du vill använda samma filhandtag för flera ``post()``-anrop måste du manuellt återställa filpekaren mellan inläggen. Det enklaste sättet att göra detta är att manuellt stänga filen efter att den har levererats till ``post()``, som demonstreras ovan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cd34c69cc69bfb139a37e0a43208f99d:l:sv",
+    "source": {
+      "other": "You should also ensure that the file is opened in a way that allows the data to be read. If your file contains binary data such as an image, this means you will need to open the file in ``rb`` (read binary) mode."
+    },
+    "target": {
+      "other": "Se också till att filen öppnas så att data går att läsa. Om filen innehåller binärdata, till exempel en bild, öppnar du den i läsläget ``rb`` (read binary)."
+    },
+    "previous_target": {
+      "other": "Du bör också se till att filen öppnas på ett sätt som gör det möjligt att läsa data. Om filen innehåller binära data, t.ex. en bild, innebär det att du måste öppna filen i läget ``rb`` (read binary)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a94cff146cc1ff3f3925b81c09b62374:l:sv",
+    "source": {
+      "other": "The ``headers``, ``query_params``, and ``extra`` parameters acts the same as for :meth:`Client.get`."
+    },
+    "target": {
+      "other": "Parametrarna ``headers``, ``query_params`` och ``extra`` fungerar på samma sätt som för :meth:`Client.get`."
+    },
+    "previous_target": {
+      "other": "Parametrarna ``headers``, ``query_params`` och ``extra`` fungerar på samma sätt som för :meth:`Client.get`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:14e02df82e78da1346a01c60998edb41:l:sv",
+    "source": {
+      "other": "If the URL you request with a POST contains encoded parameters, these parameters will be made available in the request.GET data. For example, if you were to make the request:"
+    },
+    "target": {
+      "other": "Om URL:en i en POST-begäran innehåller kodade parametrar blir de tillgängliga i ``request.GET``. Om du till exempel skickar följande begäran:"
+    },
+    "previous_target": {
+      "other": "Om URL:en som du begär med en POST innehåller kodade parametrar, kommer dessa parametrar att göras tillgängliga i request.GET-data. Om du t.ex. skulle göra begäran:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:80d77ce0ff17a9e1c4971eb63810d790:l:sv",
+    "source": {
+      "other": "Makes a HEAD request on the provided ``path`` and returns a ``Response`` object. This method works just like :meth:`Client.get`, including the ``follow``, ``secure``, ``headers``, ``query_params``, and ``extra`` parameters, except it does not return a message body."
+    },
+    "target": {
+      "other": "Skickar en HEAD-begäran till den angivna sökvägen ``path`` och returnerar ett ``Response``-objekt. Metoden fungerar som :meth:`Client.get` och stöder argumenten ``follow``, ``secure``, ``headers``, ``query_params`` och ``extra``. Den returnerar dock ingen meddelandekropp."
+    },
+    "previous_target": {
+      "other": "Gör en HEAD-förfrågan på den angivna ``path`` och returnerar ett ``Response``-objekt. Denna metod fungerar precis som :meth:`Client.get`, inklusive parametrarna ``follow``, ``secure``, ``headers``, ``query_params`` och ``extra``, förutom att den inte returnerar en meddelandekropp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:27829238800eb2b898aa307b797d8b0a:l:sv",
+    "source": {
+      "other": "Makes an OPTIONS request on the provided ``path`` and returns a ``Response`` object. Useful for testing RESTful interfaces."
+    },
+    "target": {
+      "other": "Skickar en OPTIONS-begäran till den angivna sökvägen ``path`` och returnerar ett ``Response``-objekt. Användbart för att testa REST-liknande gränssnitt."
+    },
+    "previous_target": {
+      "other": "Gör en OPTIONS-begäran på den angivna ``vägen`` och returnerar ett ``svar``-objekt. Användbart för att testa RESTful-gränssnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1a1befd14a923cd885eddd3e470d8d27:l:sv",
+    "source": {
+      "other": "When ``data`` is provided, it is used as the request body, and a ``Content-Type`` header is set to ``content_type``."
+    },
+    "target": {
+      "other": "Om ``data`` anges används det som begärandekropp och ``content_type`` anges i huvudet ``Content-Type``."
+    },
+    "previous_target": {
+      "other": "När ``data`` tillhandahålls används det som förfrågningsunderlag och ett ``Content-Type``-huvud sätts till ``content_type``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa5755ff16d25a7f17a50ce8856e5ab8:l:sv",
+    "source": {
+      "other": "The ``follow``, ``secure``, ``headers``, ``query_params``, and ``extra`` parameters act the same as for :meth:`Client.get`."
+    },
+    "target": {
+      "other": "Argumenten ``follow``, ``secure``, ``headers``, ``query_params`` och ``extra`` fungerar på samma sätt som för :meth:`Client.get`."
+    },
+    "previous_target": {
+      "other": "Parametrarna ``follow``, ``secure``, ``headers``, ``query_params`` och ``extra`` fungerar på samma sätt som för :meth:`Client.get`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:24742a5c484281b4c2e283fdc8c129fa:l:sv",
+    "source": {
+      "other": "Makes a PUT request on the provided ``path`` and returns a ``Response`` object. Useful for testing RESTful interfaces."
+    },
+    "target": {
+      "other": "Skickar en PUT-begäran till den angivna sökvägen ``path`` och returnerar ett ``Response``-objekt. Användbart för att testa REST-liknande gränssnitt."
+    },
+    "previous_target": {
+      "other": "Gör en PUT-förfrågan på den angivna ``path`` och returnerar ett ``Response``-objekt. Användbart för att testa RESTful-gränssnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b075cc5145689cafc2f5759d41908e33:l:sv",
+    "source": {
+      "other": "Makes a PATCH request on the provided ``path`` and returns a ``Response`` object. Useful for testing RESTful interfaces."
+    },
+    "target": {
+      "other": "Skickar en PATCH-begäran till den angivna sökvägen ``path`` och returnerar ett ``Response``-objekt. Användbart för att testa REST-liknande gränssnitt."
+    },
+    "previous_target": {
+      "other": "Gör en PATCH-förfrågan på den angivna ``banan`` och returnerar ett ``svar``-objekt. Användbart för att testa RESTful-gränssnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a61585beffe08235f84613339622157a:l:sv",
+    "source": {
+      "other": "Makes a DELETE request on the provided ``path`` and returns a ``Response`` object. Useful for testing RESTful interfaces."
+    },
+    "target": {
+      "other": "Skickar en DELETE-begäran till den angivna sökvägen ``path`` och returnerar ett ``Response``-objekt. Användbart för att testa REST-liknande gränssnitt."
+    },
+    "previous_target": {
+      "other": "Gör en DELETE-begäran på den angivna ``vägen`` och returnerar ett ``svar``-objekt. Användbart för att testa RESTful-gränssnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98baeafebbe504760c8296432bf171dd:l:sv",
+    "source": {
+      "other": "Makes a TRACE request on the provided ``path`` and returns a ``Response`` object. Useful for simulating diagnostic probes."
+    },
+    "target": {
+      "other": "Skickar en TRACE-begäran till den angivna sökvägen ``path`` och returnerar ett ``Response``-objekt. Användbart för att simulera diagnostiska sonderingar."
+    },
+    "previous_target": {
+      "other": "Gör en TRACE-begäran på den angivna ``vägen`` och returnerar ett ``svar``-objekt. Användbar för att simulera diagnostiska prober."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:27295a63eb5f4014e80f3cfd697267a7:l:sv",
+    "source": {
+      "other": "Unlike the other request methods, ``data`` is not provided as a keyword parameter in order to comply with :rfc:`9110#section-9.3.8`, which mandates that TRACE requests must not have a body."
+    },
+    "target": {
+      "other": "Till skillnad från andra begärandemetoder tar metoden inte emot ``data`` som nyckelordsargument. Det följer :rfc:`9110#section-9.3.8`, som anger att TRACE-begäranden inte får ha någon kropp."
+    },
+    "previous_target": {
+      "other": "Till skillnad från de andra förfrågningsmetoderna tillhandahålls inte ``data`` som en nyckelordsparameter för att följa :rfc:`9110#section-9.3.8`, som föreskriver att TRACE-förfrågningar inte får ha en kropp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e7c9712d1adae2c42eedd033fce3f6c:l:sv",
+    "source": {
+      "other": "If your site uses Django's :doc:`authentication system</topics/auth/index>` and you deal with logging in users, you can use the test client's ``login()`` method to simulate the effect of a user logging into the site."
+    },
+    "target": {
+      "other": "Om webbplatsen använder Djangos :doc:`autentiseringssystem </topics/auth/index>` och du hanterar användarinloggningar kan du simulera en inloggning med testklientens metod ``login()``."
+    },
+    "previous_target": {
+      "other": "Om din webbplats använder Djangos :doc:`authentication system</topics/auth/index>` och du hanterar inloggning av användare, kan du använda testklientens ``login()``-metod för att simulera effekten av att en användare loggar in på webbplatsen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2b5656692870769868364058db1f16f:l:sv",
+    "source": {
+      "other": "After you call this method, the test client will have all the cookies and session data required to pass any login-based tests that may form part of a view."
+    },
+    "target": {
+      "other": "När metoden har anropats har testklienten alla kakor och sessionsdata som behövs för att klara inloggningsbaserade tester i en vy."
+    },
+    "previous_target": {
+      "other": "När du anropar den här metoden kommer testklienten att ha alla cookies och sessionsdata som krävs för att klara inloggningsbaserade tester som kan ingå i en vy."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d434f5d3052b45b93a164a7c7da8ce22:l:sv",
+    "source": {
+      "other": "If you're using a different authentication backend, this method may require different credentials. It requires whichever credentials are required by your backend's ``authenticate()`` method."
+    },
+    "target": {
+      "other": "Om du använder en annan backendlösning för autentisering kan metoden kräva andra inloggningsuppgifter. Du måste ange de uppgifter som metodens ``authenticate()`` kräver."
+    },
+    "previous_target": {
+      "other": "Om du använder en annan autentiseringsbackend kan den här metoden kräva andra referenser. Den kräver de autentiseringsuppgifter som krävs av din backends ``authenticate()`` metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b068ea4b6f5483f1d20b8197a07e8640:l:sv",
+    "source": {
+      "other": "``login()`` returns ``True`` if the credentials were accepted and login was successful."
+    },
+    "target": {
+      "other": "``login()`` returnerar ``True`` om inloggningsuppgifterna godkänns och inloggningen lyckas."
+    },
+    "previous_target": {
+      "other": "``login()`` returnerar ``True`` om inloggningsuppgifterna godkändes och inloggningen lyckades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc2fdd8015686036f9753bc807e6a703:l:sv",
+    "source": {
+      "other": "*Asynchronous version*: ``aforce_login()``"
+    },
+    "target": {
+      "other": "*Asynkron variant*: ``aforce_login()``"
+    },
+    "previous_target": {
+      "other": "*Asynkron version*: ``aforce_login()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8877dbb95b97af992e77e79861e5f20b:l:sv",
+    "source": {
+      "other": "If your site uses Django's :doc:`authentication system</topics/auth/index>`, you can use the ``force_login()`` method to simulate the effect of a user logging into the site. Use this method instead of :meth:`login` when a test requires a user be logged in and the details of how a user logged in aren't important."
+    },
+    "target": {
+      "other": "Om webbplatsen använder Djangos :doc:`autentiseringssystem </topics/auth/index>` kan du simulera en användarinloggning med metoden ``force_login()``. Använd den i stället för :meth:`login` när testet kräver att användaren är inloggad, men inte behöver testa hur inloggningen går till."
+    },
+    "previous_target": {
+      "other": "Om din webbplats använder Djangos :doc:`authentication system</topics/auth/index>` kan du använda metoden ``force_login()`` för att simulera effekten av att en användare loggar in på webbplatsen. Använd den här metoden istället för :meth:`login` när ett test kräver att en användare är inloggad och detaljerna om hur en användare loggar in inte är viktiga."
+    },
+    "readback_verified": true
   }
 ]
