@@ -188249,5 +188249,291 @@
       "other": "För att till exempel inkludera en användares fullständiga namn när du skickar e-post till personen (där ``user`` är en instans av standardmodellen :class:`.User`)::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:21ced3689218dc6b9b70cf6f1c373a19:l:sv",
+    "source": {
+      "other": "Django's built-in email backends support using :class:`~email.headerregistry.Address` objects directly in any address field, as shown here. So do many custom and third-party email backends. But if this causes a ``TypeError`` or other problem with a particular backend, use ``str(address)`` to convert the object to a safe, properly formatted string."
+    },
+    "target": {
+      "other": "Djangos inbyggda e-postbakdelar, liksom många anpassade bakdelar och bakdelar från tredje part, stöder objekt av typen :class:`~email.headerregistry.Address` direkt i alla adressfält, som i exemplet här. Om det orsakar ett ``TypeError`` eller annat problem med en viss bakdel kan du använda ``str(address)`` för att omvandla objektet till en säker och korrekt formaterad sträng."
+    },
+    "previous_target": {
+      "other": "Djangos inbyggda e-postbackendar stöder att använda objekt av typen :class:`~email.headerregistry.Address` direkt i alla adressfält, som visas här. Det gör även många anpassade backendar och tredjepartsbackendar. Men om det orsakar ett ``TypeError`` eller annat problem med en viss backend ska du använda ``str(address)`` för att omvandla objektet till en säker, korrekt formaterad sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9459feb35cf465fb850270ba8522c5e4:l:sv",
+    "source": {
+      "other": "Preventing header injection"
+    },
+    "target": {
+      "other": "Förhindra injektion i rubriker"
+    },
+    "previous_target": {
+      "other": "Förhindra injektion av rubrik"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:705d69d829567424828b96f1f7ef42e5:l:sv",
+    "source": {
+      "other": "`Email header injection`_ is a security exploit in which an attacker manipulates email headers to change the intended sender or recipients, subject, or potentially even the entire visible message body."
+    },
+    "target": {
+      "other": "`Injektion i e-postrubriker`_ är ett säkerhetsangrepp där en angripare manipulerar e-postrubriker för att ändra avsändare, mottagare eller ämnesrad, eller till och med hela den synliga meddelandetexten."
+    },
+    "previous_target": {
+      "other": "`E-posthuvudinjektion`_ är ett säkerhetsangrepp där en angripare manipulerar e-postrubriker för att ändra avsedd avsändare eller mottagare, ämnesrad eller möjligen till och med hela den synliga meddelandetexten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c051285836dee760a19328f2616f33d4:l:sv",
+    "source": {
+      "other": "Another (perhaps better understood) attack, CRLF injection, uses carriage return and line feed characters to insert additional headers into the email. Django prevents this by raising a :exc:`ValueError` if those characters appear in any header field when trying to send the message."
+    },
+    "target": {
+      "other": "En annan typ av angrepp är CRLF-injektion, där vagnretur- och radmatningstecken används för att lägga till rubriker i e-postmeddelandet. Django förhindrar detta genom att utlösa :exc:`ValueError` om sådana tecken finns i något rubrikfält när meddelandet skickas."
+    },
+    "previous_target": {
+      "other": "En annan attack, som kanske är mer välkänd, är CRLF-injektion. Den använder tecknen radretur och radmatning för att infoga ytterligare rubriker i e-postmeddelandet. Django förhindrar detta genom att utlösa :exc:`ValueError` om dessa tecken förekommer i något rubrikfält när meddelandet ska skickas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9930d152675f8e72a225bf7f3e431033:l:sv",
+    "source": {
+      "other": "Older versions raised ``django.core.mail.BadHeaderError`` for some invalid headers. This has been replaced with :exc:`!ValueError`."
+    },
+    "target": {
+      "other": "Äldre versioner utlöste ``django.core.mail.BadHeaderError`` för vissa ogiltiga rubriker. Nu utlöses i stället :exc:`!ValueError`."
+    },
+    "previous_target": {
+      "other": "Äldre versioner utlöste ``django.core.mail.BadHeaderError`` för vissa ogiltiga rubriker. Det har ersatts med :exc:`!ValueError`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6058f393e5e410e49872d9ce5260eefb:l:sv",
+    "source": {
+      "other": "Django's CRLF protection relies on using Python's modern :class:`~email.policy.EmailPolicy` in Django's :meth:`EmailMessage.message`. Custom email backends that don't call that function, or that call it with the legacy :data:`~email.policy.compat32` policy, are responsible for implementing their own CRLF injection prevention."
+    },
+    "target": {
+      "other": "Djangos CRLF-skydd bygger på att Pythons moderna :class:`~email.policy.EmailPolicy` används i Djangos :meth:`EmailMessage.message`. Anpassade e-postbakdelar som inte anropar metoden, eller som anropar den med den äldre principen :data:`~email.policy.compat32`, ansvarar själva för att förhindra CRLF-injektion."
+    },
+    "previous_target": {
+      "other": "Djangos CRLF-skydd bygger på att Pythons moderna :class:`~email.policy.EmailPolicy` används i Djangos :meth:`EmailMessage.message`. Anpassade e-postbackendar som inte anropar den funktionen, eller som anropar den med den äldre policyn :data:`~email.policy.compat32`, ansvarar för att själva förhindra CRLF-injektion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:26e03b81081e9216c8a08b80f246023c:l:sv",
+    "source": {
+      "other": "Sending many messages efficiently"
+    },
+    "target": {
+      "other": "Skicka många meddelanden effektivt"
+    },
+    "previous_target": {
+      "other": "Skicka många meddelanden effektivt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e8f9d70fc9e7f88f0a2d7c12c5385888:l:sv",
+    "source": {
+      "other": "Establishing and closing an SMTP connection (or any other network connection, for that matter) is an expensive process. If you have a lot of emails to send, it makes sense to reuse an SMTP connection, rather than creating and destroying a connection every time you want to send an email."
+    },
+    "target": {
+      "other": "Det är resurskrävande att upprätta och stänga en SMTP-anslutning eller någon annan nätverksanslutning. Om du ska skicka många e-postmeddelanden är det effektivare att återanvända en SMTP-anslutning än att öppna och stänga en anslutning för varje meddelande."
+    },
+    "previous_target": {
+      "other": "Att upprätta och stänga en SMTP-anslutning (eller någon annan nätverksanslutning för den delen) är en dyr process. Om du har många e-postmeddelanden att skicka är det klokt att återanvända en SMTP-anslutning i stället för att skapa och förstöra en anslutning varje gång du vill skicka ett e-postmeddelande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1fd0e3466d64dedfa8d77c426dbe23a2:l:sv",
+    "source": {
+      "other": "There are two ways to tell an email backend to reuse a connection. Both involve obtaining an email backend instance from :data:`.mail.mailers` and using the :ref:`backend's API <topic-email-backend-api>`."
+    },
+    "target": {
+      "other": "Du kan instruera en e-postbakdel att återanvända anslutningen på två sätt. Båda innebär att du hämtar en instans av en e-postbakdel från :data:`.mail.mailers` och använder :ref:`bakdelens API <topic-email-backend-api>`."
+    },
+    "previous_target": {
+      "other": "Det finns två sätt att instruera en e-postbackend att återanvända en anslutning. Båda innebär att hämta en e-postbackendinstans från :data:`.mail.mailers` och använda :ref:`backendens API <topic-email-backend-api>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8065039eeecad2a61170fd36d8301657:l:sv",
+    "source": {
+      "other": "The first approach is to use the backend's ``send_messages()`` method. This takes a list of :class:`EmailMessage` (or subclass) instances, and sends them all using that single connection."
+    },
+    "target": {
+      "other": "Det första sättet är att använda bakdelens metod ``send_messages()``. Den tar en lista med instanser av :class:`EmailMessage` eller en underklass och skickar alla med samma anslutning."
+    },
+    "previous_target": {
+      "other": "Det första sättet är att använda backendens metod ``send_messages()``. Den tar en lista med instanser av :class:`EmailMessage` (eller en underklass) och skickar dem alla med samma anslutning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ffb852c5d1fa41a6c4ca742499313e4d:l:sv",
+    "source": {
+      "other": "For example, if you have a function called ``get_notification_emails()`` that returns a list of :class:`EmailMessage` objects representing some periodic email you wish to send out, you could send these emails using a single call to ``send_messages()``::"
+    },
+    "target": {
+      "other": "Anta till exempel att funktionen ``get_notification_emails()`` returnerar en lista med objekt av typen :class:`EmailMessage` för ett återkommande e-postutskick. Då kan du skicka dem med ett enda anrop till ``send_messages()``::"
+    },
+    "previous_target": {
+      "other": "Om du till exempel har en funktion som heter ``get_notification_emails()`` och returnerar en lista med :class:`EmailMessage`-objekt som representerar något periodiskt e-postutskick du vill skicka, kan du skicka dessa meddelanden med ett enda anrop till ``send_messages()``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15081b25daf8eac076a583aebabd41fe:l:sv",
+    "source": {
+      "other": "In this example, the call to ``send_messages()`` opens a connection on the backend, sends the list of messages, and then closes the connection again. (This is how :func:`send_mass_mail` is implemented.)"
+    },
+    "target": {
+      "other": "I exemplet öppnar ``send_messages()`` en anslutning via bakdelen, skickar meddelandena i listan och stänger sedan anslutningen. (Så här är :func:`send_mass_mail` implementerad.)"
+    },
+    "previous_target": {
+      "other": "I detta exempel öppnar anropet till ``send_messages()`` en anslutning i backenden, skickar listan med meddelanden och stänger sedan anslutningen igen. (Så implementeras :func:`send_mass_mail`.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85368d83da424b5d27f0f5d343351920:l:sv",
+    "source": {
+      "other": "The second approach is to use the ``open()`` and ``close()`` methods on the email backend to manually control the connection. ``send_messages()`` will not open or close the connection if it is already open, so if you manually open the connection, you can control when it is closed. For example::"
+    },
+    "target": {
+      "other": "Det andra sättet är att styra anslutningen manuellt med e-postbakdelens metoder ``open()`` och ``close()``. Om anslutningen redan är öppen öppnar eller stänger ``send_messages()`` den inte. Du kan alltså öppna anslutningen manuellt och bestämma när den ska stängas. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Det andra sättet är att använda metoderna ``open()`` och ``close()`` i e-postbackenden för att styra anslutningen manuellt. ``send_messages()`` öppnar eller stänger inte anslutningen om den redan är öppen, så om du öppnar anslutningen manuellt kan du styra när den stängs. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:04f6ac6ceab6b0ee9e13c14d63534639:l:sv",
+    "source": {
+      "other": "When you manually open a backend's connection, you are responsible for ensuring it gets closed. The example above actually has a bug: if an exception occurs while sending the messages, the connection will not be closed. This can be fixed with a ``try``-``finally`` statement, but using the backend instance as a context manager is preferable, as it automatically calls ``open()`` and ``close()`` as needed."
+    },
+    "target": {
+      "other": "När du öppnar en anslutning till en bakdel manuellt ansvarar du själv för att stänga den. Exemplet ovan innehåller faktiskt ett fel: om ett undantag inträffar medan meddelandena skickas stängs inte anslutningen. Du kan åtgärda det med en ``try``-``finally``-sats, men det är bättre att använda bakdelsinstansen som kontexthanterare. Då anropas ``open()`` och ``close()`` automatiskt vid behov."
+    },
+    "previous_target": {
+      "other": "När du öppnar en backends anslutning manuellt ansvarar du för att den stängs. Exemplet ovan har faktiskt ett fel: om ett undantag inträffar medan meddelandena skickas stängs inte anslutningen. Det kan åtgärdas med en ``try``-``finally``-sats, men det är bättre att använda backendinstansen som en kontexthanterare, eftersom den då automatiskt anropar ``open()`` och ``close()`` vid behov."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e450abec9344cafca88c97be6fca7243:l:sv",
+    "source": {
+      "other": "This is equivalent to the previous example, but uses the backend as a :ref:`context manager <context-managers>` to avoid leaving the connection open on errors::"
+    },
+    "target": {
+      "other": "Det här motsvarar föregående exempel, men använder bakdelen som :ref:`kontexthanterare <context-managers>`. Då lämnas inte anslutningen öppen om ett fel inträffar::"
+    },
+    "previous_target": {
+      "other": "Detta motsvarar föregående exempel, men använder backenden som en :ref:`kontexthanterare <context-managers>` för att undvika att lämna anslutningen öppen vid fel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d51ddeaea2ba44b9de9ed0d59d8e39c4:l:sv",
+    "source": {
+      "other": "The actual sending of an email is handled by the email backend."
+    },
+    "target": {
+      "other": "E-postbakdelen ansvarar för själva utskicket."
+    },
+    "previous_target": {
+      "other": "Själva sändningen av ett e-postmeddelande hanteras av e-postbackend."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ff0358925d6d83565c6107d4df87101:l:sv",
+    "source": {
+      "other": "Django comes with several email backends. With the exception of the SMTP backend, these are mainly useful during testing and development. If the built-in backends don't meet your needs there are :ref:`third-party packages <topic-third-party-email-backends>` available. You can also subclass one of the built-in backends to change its behavior, or even :ref:`write your own email backend <topic-custom-email-backend>`."
+    },
+    "target": {
+      "other": "Django innehåller flera e-postbakdelar. Förutom SMTP-bakdelen är de främst användbara vid testning och utveckling. Om de inbyggda bakdelarna inte passar dina behov finns :ref:`paket från tredje part <topic-third-party-email-backends>`. Du kan också skapa en underklass av en inbyggd bakdel för att ändra dess beteende eller :ref:`skriva en egen e-postbakdel <topic-custom-email-backend>`."
+    },
+    "previous_target": {
+      "other": "Django innehåller flera e-postbackendar. Med undantag för SMTP-backenden är de främst användbara under testning och utveckling. Om de inbyggda backendarna inte uppfyller dina behov finns :ref:`tredjepartspaket <topic-third-party-email-backends>` tillgängliga. Du kan även skapa en underklass av någon av de inbyggda backendarna för att ändra dess beteende, eller till och med :ref:`skriva en egen e-postbackend <topic-custom-email-backend>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc2158e62c7173709bb725f3ef278c61:l:sv",
+    "source": {
+      "other": "SMTP backend"
+    },
+    "target": {
+      "other": "SMTP-bakdel"
+    },
+    "previous_target": {
+      "other": "SMTP-backend"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ff840f5d73dd7a27f02c34c8e2959ccd:l:sv",
+    "source": {
+      "other": "The SMTP email backend connects to an SMTP server to send email. To use it, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.smtp.EmailBackend\"``."
+    },
+    "target": {
+      "other": "SMTP-e-postbakdelen ansluter till en SMTP-server för att skicka e-post. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.smtp.EmailBackend\"``."
+    },
+    "previous_target": {
+      "other": "SMTP-e-postbackenden ansluter till en SMTP-server för att skicka e-post. Använd den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` till ``\"django.core.mail.backends.smtp.EmailBackend\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3085c4e07f1afac7b16d79d28b8c7086:l:sv",
+    "source": {
+      "other": "The SMTP backend supports these :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "target": {
+      "other": "SMTP-bakdelen stöder följande :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "previous_target": {
+      "other": "SMTP-backenden stöder följande :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3685f73a177de5bb8ae5e07445d2fd0e:l:sv",
+    "source": {
+      "other": "``\"host\"`` (required): the SMTP server hostname or IP address."
+    },
+    "target": {
+      "other": "``\"host\"`` (obligatoriskt): SMTP-serverns värdnamn eller IP-adress."
+    },
+    "previous_target": {
+      "other": "``\"host\"`` (obligatorisk): SMTP-serverns värdnamn eller IP-adress."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a239f764d4c79d8edd88751c3c7ed6f1:l:sv",
+    "source": {
+      "other": "``\"port\"``: the port number to connect to on the SMTP host. If omitted, uses the standard port for the connection protocol depending on the ``\"use_tls\"`` and ``\"use_ssl\"`` options: ``587`` for TLS, ``465`` for SSL, or ``25`` for an unsecured connection."
+    },
+    "target": {
+      "other": "``\"port\"``: portnumret på SMTP-värden att ansluta till. Om du utelämnar portnumret används standardporten för anslutningsprotokollet, utifrån alternativen ``\"use_tls\"`` och ``\"use_ssl\"``: ``587`` för TLS, ``465`` för SSL eller ``25`` för en oskyddad anslutning."
+    },
+    "previous_target": {
+      "other": "``\"port\"``: portnumret att ansluta till på SMTP-värden. Om det utelämnas används standardporten för anslutningsprotokollet beroende på alternativen ``\"use_tls\"`` och ``\"use_ssl\"``: ``587`` för TLS, ``465`` för SSL eller ``25`` för en oskyddad anslutning."
+    },
+    "readback_verified": true
   }
 ]
