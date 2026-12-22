@@ -143945,5 +143945,135 @@
       "other": "Åtgärdade en regression i Django 6.0.10 där ett :exc:`RecursionError` från ett GeoJSON-värde inte omvandlades till :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8bc4c33bc681a62a91ae74192972272b:l:sv",
+    "source": {
+      "other": "Fixed a visual regression in Django 6.0 that caused the admin filter sidebar to wrap below the changelist when filter elements contained long text (:ticket:`36850`)."
+    },
+    "target": {
+      "other": "En visuell regression i Django 6.0 har rättats: när filterelement innehöll lång text hamnade adminvyns filterpanel under ändringslistan (:ticket:`36850`)."
+    },
+    "previous_target": {
+      "other": "En visuell regression i Django 6.0 har rättats som gjorde att adminens filterpanel radbröts under ändringslistan när filterelement innehöll lång text (:ticket:`36850`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:139549375649bea7efd9fec0d775b661:l:sv",
+    "source": {
+      "other": "Fixed a visual regression in Django 6.0 for admin form fields grouped under a ``<fieldset>`` aligned horizontally (:ticket:`36788`)."
+    },
+    "target": {
+      "other": "En visuell regression i Django 6.0 har rättats: formulärfält i adminvyn som grupperats under ``<fieldset>`` justerades horisontellt (:ticket:`36788`)."
+    },
+    "previous_target": {
+      "other": "En visuell regression i Django 6.0 för adminformulärfält som grupperats under ett horisontellt justerat ``<fieldset>`` har rättats (:ticket:`36788`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ae674155329c78c785c90c45d3b20296:l:sv",
+    "source": {
+      "other": "Fixed :exc:`AttributeError` when subclassing builtin lookups and neglecting to :ref:`override<tuple-for-params>` ``as_sql()`` to accept any sequence (:ticket:`36934`)."
+    },
+    "target": {
+      "other": "Ett :exc:`AttributeError` vid skapande av underklasser till inbyggda uppslag har rättats. Felet uppstod när ``as_sql()`` inte :ref:`åsidosattes<tuple-for-params>` för att acceptera sekvenser av alla slag (:ticket:`36934`)."
+    },
+    "previous_target": {
+      "other": "Rättade :exc:`AttributeError` vid skapande av underklasser till inbyggda uppslag utan att :ref:`åsidosätta<tuple-for-params>` ``as_sql()`` för att acceptera alla sekvenser (:ticket:`36934`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bb2cf3d98cfcdcb3c0c771144003155d:l:sv",
+    "source": {
+      "other": "Fixed :exc:`TypeError` when deprecation warnings are emitted in environments importing Django by namespace (:ticket:`36961`)."
+    },
+    "target": {
+      "other": "Ett :exc:`TypeError` har rättats. Det uppstod när utfasningsvarningar skickades i miljöer där Django importerades via namnrymder (:ticket:`36961`)."
+    },
+    "previous_target": {
+      "other": "Rättade :exc:`TypeError` när utfasningsvarningar skickas i miljöer som importerar Django via namnrymder (:ticket:`36961`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2909d9183b4425b8ec38ac1afe9beacd:l:sv",
+    "source": {
+      "other": "Fixed a visual regression where fieldset legends were misaligned in the admin (:ticket:`36920`)."
+    },
+    "target": {
+      "other": "En visuell regression har rättats där rubrikerna för fältgrupper i adminvyn var feljusterade (:ticket:`36920`)."
+    },
+    "previous_target": {
+      "other": "En visuell regression där fältuppsättningars förklaringar var feljusterade i admin har rättats (:ticket:`36920`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e7693217149e8b0f8536337b0259c5a2:l:sv",
+    "source": {
+      "other": "Prevented the :data:`django.tasks.signals.task_finished` signal from writing extraneous log messages when no exceptions are encountered (:ticket:`36951`)."
+    },
+    "target": {
+      "other": "Signalen :data:`django.tasks.signals.task_finished` skriver inte längre överflödiga loggmeddelanden när inga undantag uppstår (:ticket:`36951`)."
+    },
+    "previous_target": {
+      "other": "Signalen :data:`django.tasks.signals.task_finished` förhindras nu från att skriva överflödiga loggmeddelanden när inga undantag uppstår (:ticket:`36951`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6fe5b26886376d83792a5b9aa1bb720d:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.0 where :func:`~django.contrib.auth.alogin` and :func:`~django.contrib.auth.alogout` did not respectively set or clear ``request.user`` if it had already been materialized (e.g., by sync middleware) (:ticket:`37017`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.0 har rättats: :func:`~django.contrib.auth.alogin` och :func:`~django.contrib.auth.alogout` satte respektive rensade inte ``request.user`` om det redan hade initierats (till exempel av synkron middleware) (:ticket:`37017`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.0 har rättats där :func:`~django.contrib.auth.alogin` och :func:`~django.contrib.auth.alogout` inte respektive angav eller rensade ``request.user`` om den redan hade materialiserats (till exempel av synkron middleware) (:ticket:`37017`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2d8842d5f9435af7e2f996b41bcb78b:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.0 in admin forms where ``RelatedFieldWidgetWrapper`` incorrectly wrapped all widgets in a ``<fieldset>`` (:ticket:`36949`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.0 i adminformulär har rättats där ``RelatedFieldWidgetWrapper`` felaktigt omslöt alla formulärwidgetar med ``<fieldset>`` (:ticket:`36949`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.0 i adminformulär har rättats där ``RelatedFieldWidgetWrapper`` felaktigt omslöt alla komponenter med ``<fieldset>`` (:ticket:`36949`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dbf72b2a8b10c5032c43ed28308a9af9:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.0 where the ``fields.E348`` system check did not detect name clashes between model managers and :attr:`~django.db.models.ForeignKey.related_name`\\s for non-self-referential relationships (:ticket:`36973`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.0 har rättats där systemkontrollen ``fields.E348`` inte upptäckte namnkonflikter mellan modellhanterare och :attr:`~django.db.models.ForeignKey.related_name`\\s för relationer som inte är självrefererande (:ticket:`36973`)."
+    },
+    "previous_target": {
+      "other": "Ett fel i Django 6.0 har rättats där systemkontrollen ``fields.E348`` inte upptäckte namnkonflikter mellan modellhanterare och :attr:`~django.db.models.ForeignKey.related_name` för relationer som inte är självrefererande (:ticket:`36973`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6546e4350d42e7958d7bb1a9b88c0f40:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.0 where an alert message on an admin changelist with ``ModelAdmin.list_editable`` referred to the \"Run\" button by its previous name (:ticket:`37094`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.0 har rättats: ett varningsmeddelande på en ändringslista i adminvyn med ``ModelAdmin.list_editable`` hänvisade till knappen ”Kör” med dess tidigare namn (:ticket:`37094`)."
+    },
+    "previous_target": {
+      "other": "Ett fel i Django 6.0 har rättats där ett varningsmeddelande på en adminändringslista med ``ModelAdmin.list_editable`` hänvisade till knappen \"Kör\" med dess tidigare namn (:ticket:`37094`)."
+    },
+    "readback_verified": true
   }
 ]
