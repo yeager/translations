@@ -195048,5 +195048,330 @@
       "other": "Som en del av valideringsprocessen kommer ``ModelForm`` att anropa ``clean()``-metoden för varje fält i din modell som har ett motsvarande fält i ditt formulär. Om du har uteslutit några modellfält kommer valideringen inte att köras på dessa fält. Se :doc:`formulärsvalidering </ref/forms/validation>`-dokumentationen för mer information om hur fältrengöring och validering fungerar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d81fd7a7d4564c86637d6507d5b7b24:l:sv",
+    "source": {
+      "other": "The model's ``clean()`` method will be called before any uniqueness or constraint checks are made. See :ref:`Validating objects <validating-objects>` for more information on the model's ``clean()`` hook."
+    },
+    "target": {
+      "other": "Modellens metod ``clean()`` anropas innan några kontroller av unikhet eller begränsningar utförs. Mer information om modellens ``clean()``-metod finns i :ref:`Validera objekt <validating-objects>`."
+    },
+    "previous_target": {
+      "other": "Modellens metod ``clean()`` anropas innan kontroller av unikhet eller begränsningar görs. Mer information om modellens ``clean()``-hook finns i :ref:`Validera objekt <validating-objects>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:24b17ff34e1c8b28f423dd7e0c1f67aa:l:sv",
+    "source": {
+      "other": "Considerations regarding model's ``error_messages``"
+    },
+    "target": {
+      "other": "Att tänka på för modellens ``error_messages``"
+    },
+    "previous_target": {
+      "other": "Överväganden angående modellens ``error_messages``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:359075623d9e0301b207f39e4a7d429d:l:sv",
+    "source": {
+      "other": "Error messages defined at the form field level ( :attr:`django.forms.Field.error_messages`) or at the :ref:`form Meta <modelforms-overriding-default-fields>` level always take precedence over the error messages defined at the model field level (:attr:`django.db.models.Field.error_messages`)."
+    },
+    "target": {
+      "other": "Felmeddelanden som definieras på formulärfältsnivå (:attr:`django.forms.Field.error_messages`) eller på nivån :ref:`formulärets Meta-klass <modelforms-overriding-default-fields>` har alltid företräde framför felmeddelanden som definieras för modellfält (:attr:`django.db.models.Field.error_messages`)."
+    },
+    "previous_target": {
+      "other": "Felmeddelanden som definieras på formulärfältsnivå (:attr:`django.forms.Field.error_messages`) eller på nivån :ref:`formulär-Meta <modelforms-overriding-default-fields>` har alltid företräde framför felmeddelanden som definieras på modellfältsnivå (:attr:`django.db.models.Field.error_messages`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab13b63731d66636855c57b2a32f7216:l:sv",
+    "source": {
+      "other": "Error messages defined on model fields (:attr:`django.db.models.Field.error_messages`) are only used when the ``ValidationError`` is raised during the :ref:`model validation <validating-objects>` step and no corresponding error messages are defined at the form level."
+    },
+    "target": {
+      "other": "Felmeddelanden som definieras för modellfält (:attr:`django.db.models.Field.error_messages`) används bara om ett ``ValidationError`` utlöses under steget :ref:`modellvalidering <validating-objects>` och inget motsvarande felmeddelande har definierats för formuläret."
+    },
+    "previous_target": {
+      "other": "Felmeddelanden som definieras på modellfält (:attr:`django.db.models.Field.error_messages`) används bara när ``ValidationError`` utlöses under steget :ref:`modellvalidering <validating-objects>` och motsvarande felmeddelanden inte är definierade på formulärnivå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2e467108b763ba4186eec6f9ee973ad:l:sv",
+    "source": {
+      "other": "You can override the error messages from ``NON_FIELD_ERRORS`` raised by model validation by adding the :data:`~django.core.exceptions.NON_FIELD_ERRORS` key to the ``error_messages`` dictionary of the ``ModelForm``’s inner ``Meta`` class::"
+    },
+    "target": {
+      "other": "Du kan åsidosätta felmeddelandena i ``NON_FIELD_ERRORS`` från modellvalideringen genom att lägga till nyckeln :data:`~django.core.exceptions.NON_FIELD_ERRORS` i ordboken ``error_messages`` i den inre ``Meta``-klassen för ``ModelForm``::"
+    },
+    "previous_target": {
+      "other": "Du kan åsidosätta felmeddelandena från ``NON_FIELD_ERRORS`` som uppkommer vid modellvalidering genom att lägga till :data:`~django.core.exceptions.NON_FIELD_ERRORS`-nyckeln i ``error_messages``-ordlistan i ``ModelForm``:s inre ``Meta``-klass::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:583ea3d6a7310fbfead5b3af0764021e:l:sv",
+    "source": {
+      "other": "The ``save()`` method"
+    },
+    "target": {
+      "other": "Metoden ``save()``"
+    },
+    "previous_target": {
+      "other": "Metoden \"spara()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:060883703ea75cba49f548e4a13b3b2f:l:sv",
+    "source": {
+      "other": "Every ``ModelForm`` also has a ``save()`` method. This method creates and saves a database object from the data bound to the form. A subclass of ``ModelForm`` can accept an existing model instance as the keyword argument ``instance``; if this is supplied, ``save()`` will update that instance. If it's not supplied, ``save()`` will create a new instance of the specified model:"
+    },
+    "target": {
+      "other": "Alla ``ModelForm`` har en metod ``save()``. Den skapar och sparar ett databasobjekt utifrån de data som bundits till formuläret. En underklass till ``ModelForm`` kan ta emot en befintlig modellinstans med det namngivna argumentet ``instance``. Om du anger det uppdaterar ``save()`` instansen. Annars skapar metoden en ny instans av den angivna modellen:"
+    },
+    "previous_target": {
+      "other": "Varje ``ModelForm`` har också en ``save()``-metod. Denna metod skapar och sparar ett databasobjekt från de data som är bundna till formuläret. En subklass av ``ModelForm`` kan acceptera en befintlig modellinstans som nyckelordsargumentet ``instance``; om detta tillhandahålls kommer ``save()`` att uppdatera den instansen. Om det inte anges kommer ``save()`` att skapa en ny instans av den angivna modellen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dedf329ae705cd3a0c8769353b1e1127:l:sv",
+    "source": {
+      "other": "Note that if the form :ref:`hasn't been validated <validation-on-modelform>`, calling ``save()`` will do so by checking ``form.errors``. A ``ValueError`` will be raised if the data in the form doesn't validate -- i.e., if ``form.errors`` evaluates to ``True``."
+    },
+    "target": {
+      "other": "Om formuläret :ref:`inte har validerats <validation-on-modelform>` validerar ett anrop till ``save()`` det genom att kontrollera ``form.errors``. Ett ``ValueError`` utlöses om formulärdatan inte är giltig, alltså om ``form.errors`` utvärderas till ``True``."
+    },
+    "previous_target": {
+      "other": "Observera att om formuläret :ref:`inte har validerats <validation-on-modelform>`, kommer anrop av ``save()`` att göra det genom att kontrollera ``form.errors``. Ett ``ValueError`` kommer att uppstå om data i formuläret inte valideras -- dvs. om ``form.errors`` utvärderas till ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:42c44a1c510d7f18b314469d2b4a7e95:l:sv",
+    "source": {
+      "other": "If an optional field doesn't appear in the form's data, the resulting model instance uses the model field :attr:`~django.db.models.Field.default`, if there is one, for that field. This behavior doesn't apply to fields that use :class:`~django.forms.CheckboxInput`, :class:`~django.forms.CheckboxSelectMultiple`, or :class:`~django.forms.SelectMultiple` (or any custom widget whose :meth:`~django.forms.Widget.value_omitted_from_data` method always returns ``False``) since an unchecked checkbox and unselected ``<select multiple>`` don't appear in the data of an HTML form submission. Use a custom form field or widget if you're designing an API and want the default fallback behavior for a field that uses one of these widgets."
+    },
+    "target": {
+      "other": "Om formulärdatan saknar ett valfritt fält används modellfältets :attr:`~django.db.models.Field.default` i den resulterande modellinstansen, om ett standardvärde finns. Detta gäller inte fält med :class:`~django.forms.CheckboxInput`, :class:`~django.forms.CheckboxSelectMultiple` eller :class:`~django.forms.SelectMultiple` (eller egna gränssnittselement där metoden :meth:`~django.forms.Widget.value_omitted_from_data` alltid returnerar ``False``). En avmarkerad kryssruta och en ``<select multiple>`` utan val ingår nämligen inte i data från ett skickat HTML-formulär. Om du utformar ett API och vill använda standardvärdet för fält med sådana gränssnittselement använder du ett eget formulärfält eller gränssnittselement."
+    },
+    "previous_target": {
+      "other": "Om ett valfritt fält inte visas i formulärets data använder den resulterande modellinstansen modellfältet :attr:`~django.db.models.Field.default`, om det finns ett sådant, för det fältet. Detta beteende gäller inte för fält som använder :class:`~django.forms.CheckboxInput`, :class:`~django.forms.CheckboxSelectMultiple`, eller :class:`~django.forms.SelectMultiple` (eller någon anpassad widget vars :meth:`~django.forms.Widget.value_omitted_from_data` alltid returnerar ``False``) eftersom en avmarkerad kryssruta och omarkerad ``<select multiple>`` inte visas i data för en HTML-formulärinlämning. Använd ett anpassat formulärfält eller en widget om du utformar ett API och vill ha ett standardfallbackbeteende för ett fält som använder en av dessa widgetar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:193aefbff39039a65308d0a052452ad8:l:sv",
+    "source": {
+      "other": "This ``save()`` method accepts an optional ``commit`` keyword argument, which accepts either ``True`` or ``False``. If you call ``save()`` with ``commit=False``, then it will return an object that hasn't yet been saved to the database. In this case, it's up to you to call ``save()`` on the resulting model instance. This is useful if you want to do custom processing on the object before saving it, or if you want to use one of the specialized :ref:`model saving options <ref-models-force-insert>`. ``commit`` is ``True`` by default."
+    },
+    "target": {
+      "other": "Metoden ``save()`` tar det valfria namngivna argumentet ``commit``, som kan vara ``True`` eller ``False``. Om du anropar ``save()`` med ``commit=False`` returneras ett objekt som ännu inte har sparats i databasen. Då måste du själv anropa ``save()`` på modellinstansen. Det är användbart om du vill bearbeta objektet innan det sparas eller använda något av de särskilda :ref:`alternativen för att spara modeller <ref-models-force-insert>`. Standardvärdet för ``commit`` är ``True``."
+    },
+    "previous_target": {
+      "other": "Denna metod ``save()`` accepterar ett valfritt nyckelordsargument ``commit``, som accepterar antingen ``True`` eller ``False``. Om du anropar ``save()`` med ``commit=False`` kommer den att returnera ett objekt som ännu inte har sparats i databasen. I det här fallet är det upp till dig att anropa ``save()`` på den resulterande modellinstansen. Detta är användbart om du vill göra anpassad bearbetning på objektet innan du sparar det, eller om du vill använda ett av de specialiserade :ref:`modellsparingsalternativen <ref-models-force-insert>`. ``commit`` är ``True`` som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:67e36fb3397c4b8aa8c3fed731668a9e:l:sv",
+    "source": {
+      "other": "Another side effect of using ``commit=False`` is seen when your model has a many-to-many relation with another model. If your model has a many-to-many relation and you specify ``commit=False`` when you save a form, Django cannot immediately save the form data for the many-to-many relation. This is because it isn't possible to save many-to-many data for an instance until the instance exists in the database."
+    },
+    "target": {
+      "other": "En annan effekt av ``commit=False`` märks när modellen har en många-till-många-relation till en annan modell. Django kan inte spara formulärdata för relationen direkt när du sparar formuläret med ``commit=False``. Många-till-många-data kan inte sparas förrän instansen finns i databasen."
+    },
+    "previous_target": {
+      "other": "En annan bieffekt av att använda ``commit=False`` är när din modell har en många-till-många-relation med en annan modell. Om din modell har en many-to-many-relation och du anger ``commit=False`` när du sparar ett formulär, kan Django inte omedelbart spara formulärdata för many-to-many-relationen. Detta beror på att det inte är möjligt att spara many-to-many-data för en instans förrän instansen finns i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f97de90dd80aae51ff028036e060baf:l:sv",
+    "source": {
+      "other": "To work around this problem, every time you save a form using ``commit=False``, Django adds a ``save_m2m()`` method to your ``ModelForm`` subclass. After you've manually saved the instance produced by the form, you can invoke ``save_m2m()`` to save the many-to-many form data. For example:"
+    },
+    "target": {
+      "other": "För att hantera detta lägger Django till metoden ``save_m2m()`` i din underklass till ``ModelForm`` varje gång du sparar formuläret med ``commit=False``. När du har sparat modellinstansen manuellt kan du anropa ``save_m2m()`` för att spara formulärets många-till-många-data. Till exempel:"
+    },
+    "previous_target": {
+      "other": "För att komma runt detta problem lägger Django till en metod ``save_m2m()`` till din underklass ``ModelForm`` varje gång du sparar ett formulär med ``commit=False``. När du manuellt har sparat den instans som produceras av formuläret kan du anropa ``save_m2m()`` för att spara formulärdata från många till många. Ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:50f4d3324c19682963ed3044dcb74816:l:sv",
+    "source": {
+      "other": "Calling ``save_m2m()`` is only required if you use ``save(commit=False)``. When you use a ``save()`` on a form, all data -- including many-to-many data -- is saved without the need for any additional method calls. For example:"
+    },
+    "target": {
+      "other": "Du behöver bara anropa ``save_m2m()`` om du använder ``save(commit=False)``. Om du anropar ``save()`` på formuläret sparas all data, även många-till-många-data, utan ytterligare metodanrop. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Anrop till ``save_m2m()`` krävs bara om du använder ``save(commit=False)``. När du använder ``save()`` i ett formulär sparas alla data – även många-till-många-data – utan behov av ytterligare metodanrop. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e48b8e7b411f20ecefd21099f8fc36a9:l:sv",
+    "source": {
+      "other": "Other than the ``save()`` and ``save_m2m()`` methods, a ``ModelForm`` works exactly the same way as any other ``forms`` form. For example, the ``is_valid()`` method is used to check for validity, the ``is_multipart()`` method is used to determine whether a form requires multipart file upload (and hence whether ``request.FILES`` must be passed to the form), etc. See :ref:`binding-uploaded-files` for more information."
+    },
+    "target": {
+      "other": "Förutom metoderna ``save()`` och ``save_m2m()`` fungerar en ``ModelForm`` precis som andra formulär i ``forms``. Du använder till exempel ``is_valid()`` för att kontrollera giltigheten och ``is_multipart()`` för att avgöra om formuläret behöver överföra filer i flera delar, och därmed om ``request.FILES`` måste skickas till formuläret. Mer information finns i :ref:`binding-uploaded-files`."
+    },
+    "previous_target": {
+      "other": "Förutom metoderna ``save()`` och ``save_m2m()`` fungerar en ``ModelForm`` på exakt samma sätt som alla andra ``forms``-formulär. Till exempel används metoden ``is_valid()`` för att kontrollera giltigheten, metoden ``is_multipart()`` används för att avgöra om ett formulär kräver uppladdning av flera filer (och därmed om ``request.FILES`` måste skickas till formuläret), etc. Se :ref:`binding-uploaded-files` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:de7e461317b03c0377733dd297eaa6ad:l:sv",
+    "source": {
+      "other": "Selecting the fields to use"
+    },
+    "target": {
+      "other": "Välj vilka fält som ska användas"
+    },
+    "previous_target": {
+      "other": "Välja de fält som ska användas"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad8ab0212049f4aa7c9001ddfe168a6f:l:sv",
+    "source": {
+      "other": "It is strongly recommended that you explicitly set all fields that should be edited in the form using the ``fields`` attribute. Failure to do so can easily lead to security problems, such as unintentionally exposing newly added model fields or allowing users to change which object is updated when an editable :attr:`primary key field <django.db.models.Field.primary_key>` is included in the form. Depending on how the form is rendered, the problem may not even be visible on the web page."
+    },
+    "target": {
+      "other": "Vi rekommenderar starkt att du uttryckligen anger alla fält som ska kunna redigeras i formuläret med attributet ``fields``. Om du inte gör det kan det uppstå säkerhetsproblem, till exempel att nytillagda modellfält oavsiktligt exponeras eller att användare kan ändra vilket objekt som uppdateras om ett redigerbart :attr:`primärnyckelfält <django.db.models.Field.primary_key>` ingår i formuläret. Beroende på hur formuläret återges kanske problemet inte syns på webbsidan."
+    },
+    "previous_target": {
+      "other": "Det rekommenderas starkt att du uttryckligen anger alla fält som ska kunna redigeras i formuläret med attributet ``fields``. Om du inte gör det kan det lätt uppstå säkerhetsproblem, till exempel att nytillagda modellfält oavsiktligt exponeras eller att användare kan ändra vilket objekt som uppdateras när ett redigerbart :attr:`primärnyckelfält <django.db.models.Field.primary_key>` ingår i formuläret. Beroende på hur formuläret återges kanske problemet inte ens syns på webbsidan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8aa8bad62a461b96c3a67eec662335bb:l:sv",
+    "source": {
+      "other": "The alternative approach would be to include all fields automatically, or remove only some. This fundamental approach is known to be much less secure and has led to serious exploits on major websites (e.g. `GitHub <https://github.blog/2012-03-04-public-key-security-vulnerability-and-mitigation/>`__ )."
+    },
+    "target": {
+      "other": "Ett alternativ är att automatiskt ta med alla fält och sedan bara utesluta några. Det är mycket osäkrare och har lett till allvarliga säkerhetsproblem på stora webbplatser, till exempel `GitHub <https://github.blog/2012-03-04-public-key-security-vulnerability-and-mitigation/>`__."
+    },
+    "previous_target": {
+      "other": "Det alternativa angreppssättet vore att inkludera alla fält automatiskt, eller bara ta bort några. Detta grundläggande angreppssätt är känt för att vara mycket mindre säkert och har lett till allvarliga angrepp mot stora webbplatser (till exempel `GitHub <https://github.blog/2012-03-04-public-key-security-vulnerability-and-mitigation/>`__)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c418e03ecf976393da05ae4d88151611:l:sv",
+    "source": {
+      "other": "There are, however, two shortcuts available for cases where you can guarantee these security concerns do not apply to you:"
+    },
+    "target": {
+      "other": "Det finns dock två genvägar om du kan vara säker på att dessa säkerhetsproblem inte gäller:"
+    },
+    "previous_target": {
+      "other": "Det finns dock två genvägar för de fall där du kan garantera att dessa säkerhetsproblem inte gäller dig:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65afed95cd7254d91ca5934b65450373:l:sv",
+    "source": {
+      "other": "Set the ``fields`` attribute to the special value ``'__all__'`` to indicate that all fields in the model should be used. For example::"
+    },
+    "target": {
+      "other": "Ange specialvärdet ``'__all__'`` för attributet ``fields`` om alla modellfält ska användas. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Sätt attributet ``fields`` till specialvärdet ``'__all__'`` för att ange att alla fält i modellen ska användas. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:53704127304cd5d14334224a8fbbe841:l:sv",
+    "source": {
+      "other": "Set the ``exclude`` attribute of the ``ModelForm``’s inner ``Meta`` class to a list of fields to be excluded from the form."
+    },
+    "target": {
+      "other": "Ange en lista med fält som ska uteslutas från formuläret i attributet ``exclude`` i den inre ``Meta``-klassen för ``ModelForm``."
+    },
+    "previous_target": {
+      "other": "Ställ in attributet ``exclude`` i ``ModelForm``:s inre ``Meta``-klass till en lista över fält som ska uteslutas från formuläret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:303e46f8ccb5ba5ca93d55b2e48750ce:l:sv",
+    "source": {
+      "other": "Since the ``Author`` model has the 3 fields ``name``, ``title`` and ``birth_date``, this will result in the fields ``name`` and ``birth_date`` being present on the form."
+    },
+    "target": {
+      "other": "Modellen ``Author`` har fälten ``name``, ``title`` och ``birth_date``. Formuläret får därför fälten ``name`` och ``birth_date``."
+    },
+    "previous_target": {
+      "other": "Eftersom modellen ``Author`` har de 3 fälten ``name``, ``title`` och ``birth_date``, kommer detta att resultera i att fälten ``name`` och ``birth_date`` finns på formuläret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:567798cf43656f4165dd29c036dae651:l:sv",
+    "source": {
+      "other": "If either of these are used, the order the fields appear in the form will be the order the fields are defined in the model, with ``ManyToManyField`` instances appearing last."
+    },
+    "target": {
+      "other": "Om du använder något av alternativen visas fälten i samma ordning som de definieras i modellen, med instanser av ``ManyToManyField`` sist."
+    },
+    "previous_target": {
+      "other": "Om något av dessa alternativ används kommer fälten att visas i formuläret i den ordning som fälten definieras i modellen, med ``ManyToManyField``-instanser sist."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:79ba85d632da55a0f06dc71d07bc17e7:l:sv",
+    "source": {
+      "other": "In addition, Django applies the following rule: if you set ``editable=False`` on the model field, *any* form created from the model via ``ModelForm`` will not include that field."
+    },
+    "target": {
+      "other": "Django tillämpar också följande regel: om du anger ``editable=False`` för ett modellfält tar *alla* formulär som skapas från modellen med ``ModelForm`` bort det fältet."
+    },
+    "previous_target": {
+      "other": "Dessutom tillämpar Django följande regel: om du ställer in ``editable=False`` på modellfältet, kommer *alla* formulär som skapas från modellen via ``ModelForm`` inte att innehålla det fältet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a9d5dddb89e8ee6c5de5bda4d33b9fef:l:sv",
+    "source": {
+      "other": "Any fields not included in a form by the above logic will not be set by the form's ``save()`` method. Also, if you manually add the excluded fields back to the form, they will not be initialized from the model instance."
+    },
+    "target": {
+      "other": "Formulärets metod ``save()`` anger inte några fält som uteslöts enligt reglerna ovan. Om du lägger tillbaka de uteslutna fälten manuellt i formuläret fylls de inte heller i utifrån modellinstansen."
+    },
+    "previous_target": {
+      "other": "Alla fält som inte inkluderas i ett formulär med ovanstående logik kommer inte att ställas in med formulärets ``save()``-metod. Om du manuellt lägger till de uteslutna fälten i formuläret kommer de inte heller att initialiseras från modellinstansen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98608687a4a4a494d4c6f49db3db334b:l:sv",
+    "source": {
+      "other": "Django will prevent any attempt to save an incomplete model, so if the model does not allow the missing fields to be empty, and does not provide a default value for the missing fields, any attempt to ``save()`` a ``ModelForm`` with missing fields will fail. To avoid this failure, you must instantiate your model with initial values for the missing, but required fields::"
+    },
+    "target": {
+      "other": "Django hindrar dig från att spara en ofullständig modell. Om modellen kräver de saknade fälten och de saknar standardvärden misslyckas därför anropet ``save()`` på en ``ModelForm`` med saknade fält. Undvik felet genom att skapa en modellinstans med startvärden för de saknade obligatoriska fälten::"
+    },
+    "previous_target": {
+      "other": "Django förhindrar alla försök att spara en ofullständig modell. Om modellen därför inte tillåter att de saknade fälten är tomma och inte har något standardvärde för dem, misslyckas varje försök att ``save()`` ett ``ModelForm`` med saknade fält. För att undvika detta måste du skapa en instans av modellen med startvärden för de saknade men obligatoriska fälten::"
+    },
+    "readback_verified": true
   }
 ]
