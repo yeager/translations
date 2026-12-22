@@ -201002,5 +201002,265 @@
       "other": "Som standard är :setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE` inställd på ``False``, vilket innebär att sessionscookies lagras i användarnas webbläsare lika länge som :setting:`SESSION_COOKIE_AGE`. Använd detta om du inte vill att användarna ska behöva logga in varje gång de öppnar en webbläsare."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa2fb39f24044f80470b6e7c9dd964b8:l:sv",
+    "source": {
+      "other": "If :setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE` is set to ``True``, Django will use browser-length cookies -- cookies that expire as soon as the user closes their browser. Use this if you want people to have to log in every time they open a browser."
+    },
+    "target": {
+      "other": "Om :setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE` är ``True`` använder Django kakor som löper ut så snart användaren stänger webbläsaren. Använd detta om användarna ska behöva logga in varje gång de öppnar webbläsaren."
+    },
+    "previous_target": {
+      "other": "Om :setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE` är inställd på ``True``, kommer Django att använda cookies med webbläsarlängd - cookies som upphör att gälla så snart användaren stänger sin webbläsare. Använd detta om du vill att folk ska behöva logga in varje gång de öppnar en webbläsare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:af0a50e77a5c5aec4a87f91ebd9e00bb:l:sv",
+    "source": {
+      "other": "This setting is a global default and can be overwritten at a per-session level by explicitly calling the :meth:`~backends.base.SessionBase.set_expiry` method of ``request.session`` as described above in `using sessions in views`_."
+    },
+    "target": {
+      "other": "Inställningen är ett globalt standardvärde. Du kan åsidosätta det för en enskild session genom att uttryckligen anropa metoden :meth:`~backends.base.SessionBase.set_expiry` på ``request.session``, som beskrivs ovan i `använda sessioner i vyer`_."
+    },
+    "previous_target": {
+      "other": "Denna inställning är en global standardinställning och kan skrivas över per session genom att uttryckligen anropa :meth:`~backends.base.SessionBase.set_expiry`-metoden för ``request.session`` enligt beskrivningen ovan i `använda sessioner i vyer`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cfb81bd1f6bda7dc19d75c56d4fb7f3b:l:sv",
+    "source": {
+      "other": "Clearing the session store"
+    },
+    "target": {
+      "other": "Rensa sessionslagret"
+    },
+    "previous_target": {
+      "other": "Rensning av sessionslagret"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9efaf31de5361ed30ffa1a8ab01e297:l:sv",
+    "source": {
+      "other": "As users create new sessions on your website, session data can accumulate in your session store. If you're using the database backend, the ``django_session`` database table will grow. If you're using the file backend, your temporary directory will contain an increasing number of files."
+    },
+    "target": {
+      "other": "När användare skapar nya sessioner på webbplatsen kan sessionsdata samlas i sessionslagret. Med databasbackendlösningen växer databastabellen ``django_session``. Med filbackendlösningen samlas allt fler filer i den tillfälliga katalogen."
+    },
+    "previous_target": {
+      "other": "När användare skapar nya sessioner på din webbplats kan sessionsdata ackumuleras i din sessionsbutik. Om du använder databas-backend kommer databastabellen ``django_session`` att växa. Om du använder filbackend kommer din temporära katalog att innehålla ett ökande antal filer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e62dbbff3f4af8b8dd6f2d4456704026:l:sv",
+    "source": {
+      "other": "To understand this problem, consider what happens with the database backend. When a user logs in, Django adds a row to the ``django_session`` database table. Django updates this row each time the session data changes. If the user logs out manually, Django deletes the row. But if the user does *not* log out, the row never gets deleted. A similar process happens with the file backend."
+    },
+    "target": {
+      "other": "Titta på vad som händer med databasbackendlösningen. När en användare loggar in lägger Django till en rad i databastabellen ``django_session``. Django uppdaterar raden varje gång sessionsdata ändras. När användaren loggar ut manuellt tar Django bort raden. Om användaren *inte* loggar ut tas raden aldrig bort. Motsvarande gäller för filbackendlösningen."
+    },
+    "previous_target": {
+      "other": "För att förstå detta problem, överväg vad som händer med databasens backend. När en användare loggar in lägger Django till en rad i databastabellen ``django_session``. Django uppdaterar den här raden varje gång sessionsdata ändras. Om användaren loggar ut manuellt raderar Django raden. Men om användaren *inte* loggar ut raderas raden aldrig. En liknande process sker med filbackend."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a0a8a8297ad61209faf37b78a57fed31:l:sv",
+    "source": {
+      "other": "Django does *not* provide automatic purging of expired sessions. Therefore, it's your job to purge expired sessions on a regular basis. Django provides a clean-up management command for this purpose: :djadmin:`clearsessions`. It's recommended to call this command on a regular basis, for example as a daily cron job."
+    },
+    "target": {
+      "other": "Django rensar *inte* automatiskt bort utgångna sessioner. Du ansvarar därför för att rensa dem regelbundet. Django har kommandot :djadmin:`clearsessions` för detta. Vi rekommenderar att du kör kommandot regelbundet, till exempel som ett dagligt cron-jobb."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller *inte* automatisk rensning av utgångna sessioner. Därför är det ditt jobb att rensa bort utgångna sessioner regelbundet. Django tillhandahåller ett kommando för upprensning för detta ändamål: :djadmin:`clearsessions`. Det rekommenderas att anropa detta kommando regelbundet, till exempel som ett dagligt cron-jobb."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5fec4b138d6c34a054e0cb151836dda0:l:sv",
+    "source": {
+      "other": "Note that the cache backend isn't vulnerable to this problem, because caches automatically delete stale data. Neither is the cookie backend, because the session data is stored by the users' browsers."
+    },
+    "target": {
+      "other": "Cachebackendlösningen drabbas inte av det här problemet eftersom cacheminnen automatiskt tar bort inaktuella data. Problemet gäller inte heller kakbackendlösningen, eftersom användarnas webbläsare lagrar sessionsdata."
+    },
+    "previous_target": {
+      "other": "Observera att cache-backend inte är sårbart för detta problem, eftersom cacher automatiskt raderar inaktuella data. Det är inte heller cookie-backend, eftersom sessionsdata lagras av användarnas webbläsare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:57a2687dfe637cf057ff22532657b66e:l:sv",
+    "source": {
+      "other": "A few :ref:`Django settings <settings-sessions>` give you control over session behavior:"
+    },
+    "target": {
+      "other": "Några :ref:`Django-inställningar <settings-sessions>` låter dig styra hur sessioner fungerar:"
+    },
+    "previous_target": {
+      "other": "Några :ref:`Django-inställningar <settings-sessions>` ger dig kontroll över sessionens beteende:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5d041f81074c2ad7f79c1b971ea4fec6:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_CACHE_ALIAS`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_CACHE_ALIAS`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_CACHE_ALIAS`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:668f39f622c23903b5e63ef5174e69dd:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_COOKIE_AGE`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_COOKIE_AGE`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_COOKIE_AGE`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:69111636adbb1a37a7e09bd6938eee97:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_COOKIE_NAME`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_COOKIE_NAME`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_COOKIE_NAME`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2abbc90172b18c679d1f250931fa42c9:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_COOKIE_PATH`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_COOKIE_PATH`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_COOKIE_PATH`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:add268ca48c56c744e7c2810b1991597:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_COOKIE_SAMESITE`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_COOKIE_SAMESITE`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_COOKIE_SAMESITE`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d544d6f72f94d4ae33eb6bf5613a5469:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_ENGINE`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_ENGINE`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_ENGINE`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55310d93fdc17976c05c431c99bd7f9f:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_EXPIRE_AT_BROWSER_CLOSE`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:70b246e1fb2bbbb793e63e2836bbdb6c:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_FILE_PATH`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_FILE_PATH`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_FILE_PATH`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f923c612051d1d6b805281604d73cd68:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_SAVE_EVERY_REQUEST`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_SAVE_EVERY_REQUEST`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_SAVE_EVERY_REQUEST`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f9a13cbefbde55eff6375942a0a1aa3:l:sv",
+    "source": {
+      "other": ":setting:`SESSION_SERIALIZER`"
+    },
+    "target": {
+      "other": ":setting:`SESSION_SERIALIZER`"
+    },
+    "previous_target": {
+      "other": ":setting:`SESSION_SERIALIZER`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4c6e3a39b8a65e0be5c34afa751a76c:l:sv",
+    "source": {
+      "other": "Session security"
+    },
+    "target": {
+      "other": "Sessionssäkerhet"
+    },
+    "previous_target": {
+      "other": "Säkerhet för sessioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8e54317a2b5466c3af1eec2ed293bad:l:sv",
+    "source": {
+      "other": "Subdomains within a site are able to set cookies on the client for the whole domain. This makes session fixation possible if cookies are permitted from subdomains not controlled by trusted users."
+    },
+    "target": {
+      "other": "Underdomäner på en webbplats kan ställa in kakor på klienten för hela domänen. Då kan sessioner utsättas för sessionsfixering om kakor tillåts från underdomäner som inte kontrolleras av betrodda användare."
+    },
+    "previous_target": {
+      "other": "Underdomäner inom en webbplats kan ställa in cookies på klienten för hela domänen. Detta gör sessionsfixering möjlig om cookies tillåts från underdomäner som inte kontrolleras av betrodda användare."
+    },
+    "readback_verified": true
   }
 ]
