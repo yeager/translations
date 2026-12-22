@@ -168684,5 +168684,330 @@
       "other": "Antalet subtila interaktioner mellan :class:`~django.views.generic.edit.FormMixin` och :class:`DetailView` testar redan vår förmåga att hantera saker. Det är osannolikt att du skulle vilja skriva den här typen av klass själv."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8b383e98dedefecfa8a988bea1fcdaa8:l:sv",
+    "source": {
+      "other": "In this case, you could write the ``post()`` method yourself, keeping :class:`DetailView` as the only generic functionality, although writing :class:`~django.forms.Form` handling code involves a lot of duplication."
+    },
+    "target": {
+      "other": "Här kan du skriva metoden ``post()`` själv och bara använda :class:`DetailView` som generisk funktion. Nackdelen är att du då behöver skriva mycket upprepad kod för att hantera :class:`~django.forms.Form`."
+    },
+    "previous_target": {
+      "other": "I det här fallet kan du skriva ``post()``-metoden själv och behålla :class:`DetailView` som den enda generiska funktionaliteten, även om det innebär mycket dubbelarbete att skriva :class:`~django.forms.Form`-hanteringskod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f212668f91a63104b65b1fd852a771a0:l:sv",
+    "source": {
+      "other": "Alternatively, it would still be less work than the above approach to have a separate view for processing the form, which could use :class:`~django.views.generic.edit.FormView` distinct from :class:`DetailView` without concerns."
+    },
+    "target": {
+      "other": "Ett enklare alternativ än lösningen ovan är att skapa en separat vy för formulärhanteringen. Den kan använda :class:`~django.views.generic.edit.FormView` oberoende av :class:`DetailView`."
+    },
+    "previous_target": {
+      "other": "Alternativt skulle det fortfarande vara mindre arbete än ovanstående tillvägagångssätt att ha en separat vy för bearbetning av formuläret, som kan använda :class:`~django.views.generic.edit.FormView` skilt från :class:`DetailView` utan problem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2aab5462d2bd5d6c118e259a2c2d695e:l:sv",
+    "source": {
+      "other": "An alternative better solution"
+    },
+    "target": {
+      "other": "Ett bättre alternativ"
+    },
+    "previous_target": {
+      "other": "En alternativ bättre lösning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ca822993786611740ea258447b6ea041:l:sv",
+    "source": {
+      "other": "What we're really trying to do here is to use two different class based views from the same URL. So why not do just that? We have a very clear division here: ``GET`` requests should get the :class:`DetailView` (with the :class:`~django.forms.Form` added to the context data), and ``POST`` requests should get the :class:`FormView`. Let's set up those views first."
+    },
+    "target": {
+      "other": "Vi vill använda två olika klassbaserade vyer från samma URL. Varför inte göra just det? Uppdelningen är tydlig: ``GET``-begäranden hanteras av :class:`DetailView`, med :class:`~django.forms.Form` tillagt i kontexten, och ``POST``-begäranden hanteras av :class:`FormView`. Först skapar vi vyerna."
+    },
+    "previous_target": {
+      "other": "Vad vi egentligen försöker göra här är att använda två olika klassbaserade vyer från samma URL. Så varför inte göra just det? Vi har en mycket tydlig uppdelning här: ``GET`` förfrågningar bör få :class:`DetailView` (med :class:`~django.forms.Form` läggs till i kontextdata), och ``POST`` förfrågningar bör få :class:`FormView`. Låt oss ställa in dessa vyer först."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6334072e0dd4979e9b016977ce26e14b:l:sv",
+    "source": {
+      "other": "The ``AuthorDetailView`` view is almost the same as :ref:`when we first introduced AuthorDetailView<generic-views-extra-work>`; we have to write our own ``get_context_data()`` to make the ``AuthorInterestForm`` available to the template. We'll skip the ``get_object()`` override from before for clarity::"
+    },
+    "target": {
+      "other": "Vyn ``AuthorDetailView`` liknar den vi använde när vi :ref:`först introducerade AuthorDetailView <generic-views-extra-work>`. Vi måste skriva en egen ``get_context_data()`` så att mallen får tillgång till ``AuthorInterestForm``. För tydlighetens skull utelämnar vi den tidigare åsidosättningen av ``get_object()``::"
+    },
+    "previous_target": {
+      "other": "Vyn ``AuthorDetailView`` är nästan densamma som :ref:`när vi först introducerade AuthorDetailView<generic-views-extra-work>`; vi måste skriva vår egen ``get_context_data()`` för att göra ``AuthorInterestForm`` tillgänglig för mallen. Vi hoppar över ``get_object()`` överskrivningen från tidigare för tydlighetens skull::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40dcd8fd1bdafe38ef97d84f646f1c9b:l:sv",
+    "source": {
+      "other": "Then the ``AuthorInterestFormView`` is a :class:`FormView`, but we have to bring in :class:`~django.views.generic.detail.SingleObjectMixin` so we can find the author we're talking about, and we have to remember to set ``template_name`` to ensure that form errors will render the same template as ``AuthorDetailView`` is using on ``GET``::"
+    },
+    "target": {
+      "other": "``AuthorInterestFormView`` är en :class:`FormView`, men vi behöver även :class:`~django.views.generic.detail.SingleObjectMixin` för att hitta författaren. Vi anger också ``template_name`` så att formulärfel visas i samma mall som ``AuthorDetailView`` använder för ``GET``::"
+    },
+    "previous_target": {
+      "other": "Då är ``AuthorInterestFormView`` en :class:`FormView`, men vi måste ta in :class:`~django.views.generic.detail.SingleObjectMixin` så att vi kan hitta den författare vi pratar om, och vi måste komma ihåg att ställa in ``template_name`` för att säkerställa att formulärfel kommer att göra samma mall som ``AuthorDetailView`` använder på ``GET``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:00a776c11ddd6f7d79fb0f474c20841e:l:sv",
+    "source": {
+      "other": "Finally we bring this together in a new ``AuthorView`` view. We already know that calling :meth:`~django.views.generic.base.View.as_view` on a class-based view gives us something that behaves exactly like a function based view, so we can do that at the point we choose between the two subviews."
+    },
+    "target": {
+      "other": "Till sist samlar vi detta i en ny vy, ``AuthorView``. Vi vet att :meth:`~django.views.generic.base.View.as_view` gör en klassbaserad vy anropsbar som en funktionsbaserad vy. Därför kan vi anropa metoden där vi väljer mellan de två undervyerna."
+    },
+    "previous_target": {
+      "other": "Till sist sammanför vi detta i en ny vy, ``AuthorView``. Vi vet redan att ett anrop till :meth:`~django.views.generic.base.View.as_view` på en klassbaserad vy ger oss något som beter sig precis som en funktionsbaserad vy, så det kan vi göra där vi väljer mellan de två undervyerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:71a0cceafb6204aba6dc87559eeb04f7:l:sv",
+    "source": {
+      "other": "You can pass through keyword arguments to :meth:`~django.views.generic.base.View.as_view` in the same way you would in your URLconf, such as if you wanted the ``AuthorInterestFormView`` behavior to also appear at another URL but using a different template::"
+    },
+    "target": {
+      "other": "Du kan skicka nyckelordsargument till :meth:`~django.views.generic.base.View.as_view` på samma sätt som i URL-konfigurationen. Då kan du till exempel göra ``AuthorInterestFormView`` tillgänglig på en annan URL med en annan mall::"
+    },
+    "previous_target": {
+      "other": "Du kan skicka vidare nyckelordsargument till :meth:`~django.views.generic.base.View.as_view` på samma sätt som i URL-konfigurationen, till exempel om du vill att beteendet hos ``AuthorInterestFormView`` också ska visas på en annan URL men med en annan mall::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8a8b58f10f7084ec164323901387a5b9:l:sv",
+    "source": {
+      "other": "This approach can also be used with any other generic class-based views or your own class-based views inheriting directly from :class:`View` or :class:`TemplateView`, as it keeps the different views as separate as possible."
+    },
+    "target": {
+      "other": "Du kan även använda metoden med andra generiska klassbaserade vyer eller egna klassbaserade vyer som ärver direkt från :class:`View` eller :class:`TemplateView`. Då hålls vyerna så fristående som möjligt."
+    },
+    "previous_target": {
+      "other": "Detta tillvägagångssätt kan också användas med alla andra generiska klassbaserade vyer eller dina egna klassbaserade vyer som ärver direkt från :class:`View` eller :class:`TemplateView`, eftersom det håller de olika vyerna så separata som möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e1fee2c6643958a210e820455d56d3f:l:sv",
+    "source": {
+      "other": "More than just HTML"
+    },
+    "target": {
+      "other": "Mer än HTML"
+    },
+    "previous_target": {
+      "other": "Mer än bara HTML"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6915428633a869e573db5fa647fd1d91:l:sv",
+    "source": {
+      "other": "Where class-based views shine is when you want to do the same thing many times. Suppose you're writing an API, and every view should return JSON instead of rendered HTML."
+    },
+    "target": {
+      "other": "Klassbaserade vyer är särskilt användbara när du vill upprepa samma arbete. Anta att du skriver ett API där varje vy ska returnera JSON i stället för renderad HTML."
+    },
+    "previous_target": {
+      "other": "Klassbaserade vyer är perfekta när du vill göra samma sak många gånger. Anta att du skriver ett API och att varje vy ska returnera JSON istället för renderad HTML."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fbe91cd0f194f5e8e1300e7e8eec6ba4:l:sv",
+    "source": {
+      "other": "We can create a mixin class to use in all of our views, handling the conversion to JSON once."
+    },
+    "target": {
+      "other": "Vi kan skapa en mixin-klass som hanterar konverteringen till JSON en gång och använda den i alla vyer."
+    },
+    "previous_target": {
+      "other": "Vi kan skapa en mixin-klass som kan användas i alla våra vyer och hantera konverteringen till JSON en gång."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8a9fa3a854ae3341491cb6e00bdeaf8b:l:sv",
+    "source": {
+      "other": "For example, a JSON mixin might look something like this::"
+    },
+    "target": {
+      "other": "En mixin-klass för JSON kan till exempel se ut så här::"
+    },
+    "previous_target": {
+      "other": "Till exempel kan en JSON-mixin se ut ungefär så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4cbefac5aa76b2b79751c90b7c1b4729:l:sv",
+    "source": {
+      "other": "Check out the :doc:`/topics/serialization` documentation for more information on how to correctly transform Django models and querysets into JSON."
+    },
+    "target": {
+      "other": "Mer information om hur Django-modeller och frågeuppsättningar omvandlas korrekt till JSON finns i dokumentationen :doc:`/topics/serialization`."
+    },
+    "previous_target": {
+      "other": "Kolla in :doc:`/topics/serialization`-dokumentationen för mer information om hur man korrekt omvandlar Django-modeller och querysets till JSON."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f8228d5f751d3ed2e6993a04e2d84dd6:l:sv",
+    "source": {
+      "other": "This mixin provides a ``render_to_json_response()`` method with the same signature as :func:`~django.views.generic.base.TemplateResponseMixin.render_to_response`. To use it, we need to mix it into a ``TemplateView`` for example, and override ``render_to_response()`` to call ``render_to_json_response()`` instead::"
+    },
+    "target": {
+      "other": "Mixin-klassen tillhandahåller metoden ``render_to_json_response()`` med samma signatur som :func:`~django.views.generic.base.TemplateResponseMixin.render_to_response`. Använd den genom att till exempel lägga till mixin-klassen i ``TemplateView`` och åsidosätta ``render_to_response()`` så att metoden anropar ``render_to_json_response()``::"
+    },
+    "previous_target": {
+      "other": "Denna mixin tillhandahåller en metod ``render_to_json_response()`` med samma signatur som :func:`~django.views.generic.base.TemplateResponseMixin.render_to_response`. För att använda den behöver vi till exempel blanda in den i en ``TemplateView`` och åsidosätta ``render_to_response()`` så att den i stället anropar ``render_to_json_response()``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c4aad29d240d3763dab921c464aa30f:l:sv",
+    "source": {
+      "other": "Equally we could use our mixin with one of the generic views. We can make our own version of :class:`~django.views.generic.detail.DetailView` by mixing ``JSONResponseMixin`` with the :class:`~django.views.generic.detail.BaseDetailView` -- (the :class:`~django.views.generic.detail.DetailView` before template rendering behavior has been mixed in)::"
+    },
+    "target": {
+      "other": "Du kan även använda mixin-klassen med en generisk vy. Skapa en egen version av :class:`~django.views.generic.detail.DetailView` genom att kombinera ``JSONResponseMixin`` med :class:`~django.views.generic.detail.BaseDetailView`. Den senare är :class:`~django.views.generic.detail.DetailView` innan beteendet för mallrendering har lagts till::"
+    },
+    "previous_target": {
+      "other": "På samma sätt kan vi använda vår mixin med en av de generiska vyerna. Vi kan göra vår egen version av :class:`~django.views.generic.detail.DetailView` genom att blanda ``JSONResponseMixin`` med :class:`~django.views.generic.detail.BaseDetailView` -- (:class:`~django.views.generic.detail.DetailView` innan mallrenderingsbeteendet har blandats in)::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7039672c8dd7b6a591ed1c1a96fe573b:l:sv",
+    "source": {
+      "other": "This view can then be deployed in the same way as any other :class:`~django.views.generic.detail.DetailView`, with exactly the same behavior -- except for the format of the response."
+    },
+    "target": {
+      "other": "Vyn kan sedan användas precis som andra :class:`~django.views.generic.detail.DetailView` och har samma beteende, förutom svarens format."
+    },
+    "previous_target": {
+      "other": "Denna vy kan sedan distribueras på samma sätt som alla andra :class:`~django.views.generic.detail.DetailView`, med exakt samma beteende - förutom svarets format."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:764a2d55bdc98b927321b06863ff4d32:l:sv",
+    "source": {
+      "other": "If you want to be really adventurous, you could even mix a :class:`~django.views.generic.detail.DetailView` subclass that is able to return *both* HTML and JSON content, depending on some property of the HTTP request, such as a query argument or an HTTP header. Mix in both the ``JSONResponseMixin`` and a :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin`, and override the implementation of :func:`~django.views.generic.base.TemplateResponseMixin.render_to_response` to defer to the appropriate rendering method depending on the type of response that the user requested::"
+    },
+    "target": {
+      "other": "Om du vill kan du skapa en underklass till :class:`~django.views.generic.detail.DetailView` som returnerar *både* HTML och JSON beroende på egenskaper hos HTTP-begäran, till exempel en frågeparameter eller en HTTP-rubrik. Kombinera ``JSONResponseMixin`` med :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` och åsidosätt :func:`~django.views.generic.base.TemplateResponseMixin.render_to_response`. Metoden ska välja lämplig renderingsmetod utifrån vilken svarstyp användaren begär::"
+    },
+    "previous_target": {
+      "other": "Om du vill vara riktigt äventyrlig kan du till och med blanda in en underklass till :class:`~django.views.generic.detail.DetailView` som kan returnera *både* HTML- och JSON-innehåll, beroende på någon egenskap hos HTTP-begäran, till exempel ett frågeargument eller en HTTP-header. Blanda in både ``JSONResponseMixin`` och :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin`, och åsidosätt implementationen av :func:`~django.views.generic.base.TemplateResponseMixin.render_to_response` så att den delegerar till lämplig renderingsmetod beroende på vilken svarstyp användaren begärde::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e7f289803fbb6e608b2b5460fef2b33f:l:sv",
+    "source": {
+      "other": "Because of the way that Python resolves method overloading, the call to ``super().render_to_response(context)`` ends up calling the :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` implementation of :class:`~django.views.generic.base.TemplateResponseMixin`."
+    },
+    "target": {
+      "other": "På grund av hur Python löser metodordningen leder anropet ``super().render_to_response(context)`` till implementationen av :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` i klassen :class:`~django.views.generic.base.TemplateResponseMixin`."
+    },
+    "previous_target": {
+      "other": "På grund av hur Python löser metodöverladdning kommer anropet till ``super().render_to_response(context)`` till slut att anropa implementationen av :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` i :class:`~django.views.generic.base.TemplateResponseMixin`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98e6621ae37ab256a1a1c0bca1fa8d66:l:sv",
+    "source": {
+      "other": "Composite primary keys"
+    },
+    "target": {
+      "other": "Sammansatta primärnycklar"
+    },
+    "previous_target": {
+      "other": "Sammansatta primärnycklar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c335eea7cf3ad06514c922b0e707479:l:sv",
+    "source": {
+      "other": "In Django, each model has a primary key. By default, this primary key consists of a single field."
+    },
+    "target": {
+      "other": "I Django har varje modell en primärnyckel. Som standard består den av ett enda fält."
+    },
+    "previous_target": {
+      "other": "I Django har varje modell en primärnyckel. Som standard består denna primärnyckel av ett enda fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dadf75d0008d462ed71b792452aed425:l:sv",
+    "source": {
+      "other": "In most cases, a single primary key should suffice. In database design, however, defining a primary key consisting of multiple fields is sometimes necessary."
+    },
+    "target": {
+      "other": "Oftast räcker det med en primärnyckel. Ibland behöver databasen dock en primärnyckel som består av flera fält."
+    },
+    "previous_target": {
+      "other": "I de flesta fall bör det räcka med en enda primärnyckel. Vid databasdesign är det dock ibland nödvändigt att definiera en primärnyckel som består av flera fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d836d95e7f371a3c50d06ccdfb438dc:l:sv",
+    "source": {
+      "other": "To use a composite primary key, when defining a model set the ``pk`` attribute to be a :class:`.CompositePrimaryKey`::"
+    },
+    "target": {
+      "other": "Om du vill använda en sammansatt primärnyckel anger du attributet ``pk`` som :class:`.CompositePrimaryKey` när du definierar modellen::"
+    },
+    "previous_target": {
+      "other": "För att använda en sammansatt primärnyckel måste du när du definierar en modell ange att attributet ``pk`` ska vara en :class:`.CompositePrimaryKey`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0565b75b9d9ccfb6883bf22d22b2c82f:l:sv",
+    "source": {
+      "other": "This will instruct Django to create a composite primary key (``PRIMARY KEY (product_id, order_id)``) when creating the table."
+    },
+    "target": {
+      "other": "Django skapar då en sammansatt primärnyckel (``PRIMARY KEY (product_id, order_id)``) när tabellen skapas."
+    },
+    "previous_target": {
+      "other": "Detta kommer att instruera Django att skapa en sammansatt primärnyckel (``PRIMARY KEY (product_id, order_id)``) när tabellen skapas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:99bf100be0ff28c49c8ff1785d5fb1ea:l:sv",
+    "source": {
+      "other": "A composite primary key is represented by a ``tuple``:"
+    },
+    "target": {
+      "other": "En sammansatt primärnyckel representeras som en ``tuple``:"
+    },
+    "previous_target": {
+      "other": "En sammansatt primärnyckel representeras av en ``tupel``:"
+    },
+    "readback_verified": true
   }
 ]
