@@ -82,3 +82,11 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Rechecked 100 live empty/non-fuzzy targets (positions 2531–2630) before and after review; all source/context values match. Added 100 locally, corrected 0 existing strings. Local progress: 2,628/3,656, with 1,028 empty. Server unchanged.
 - Reviewed current upstream passkey, notification, recurring and profile source. Delta/full l10n-lint without `--gtk`, JSON and structural checks, `svlang` writing/consistency/naturalness/anglicism, Hunspell, TM and TBX checks are recorded; no QA errors. No upload while locked.
 - Details: [`review-report-0031.md`](review-report-0031.md); delta [`reviewed-delta-0031.json`](reviewed-delta-0031.json); local full file [`sv-working-after-0031.json`](sv-working-after-0031.json); diff [`diff-0031.patch`](diff-0031.patch).
+
+
+## Balancia batch 0032 local review (2026-12-22)
+
+- Checked current components, Swedish statistics and workflow, plus latest release/source activity. Latest release v3.1.0 (2026-12-15); upstream main commit `f8d01713` (2026-12-21). Weblate `messages` remains locked (`auto_lock_error=true`); workflow API returns 404 and repository API 403.
+- Reviewed 100 live empty/non-fuzzy strings (positions 2631–2730) with current source context, for notification settings/actions and receipt scanning. Live postflight confirms all source/context pairs still match and targets remain empty/non-fuzzy. Added 100 locally, corrected 0; local progress 2,728/3,656, 928 empty. Server remains 1,828/3,656, 0 fuzzy, 23 failing checks. No upload attempted.
+- JSON and structural validation pass. Delta/full `l10n-lint` without `--gtk`: 0 errors/0 warnings. Custom placeholder, markup, URL, percent, newline, whitespace and ICU checks pass. `svlang` writing, anglicism and consistency checks pass; naturalness average 9.97/10. Hunspell and TM/TBX review notes are documented.
+- See [`review-report-0032.md`](review-report-0032.md), [`reviewed-delta-0032.json`](reviewed-delta-0032.json), [`sv-working-after-0032.json`](sv-working-after-0032.json), [`diff-0032.patch`](diff-0032.patch), and [`postflight-0032.json`](postflight-0032.json).
