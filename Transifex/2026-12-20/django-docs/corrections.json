@@ -163003,5 +163003,304 @@
       "other": "Ställ in :setting:`LOCATION <CACHES-LOCATION>` på URL:en som pekar på Redis-instansen med lämpligt schema. I dokumentationen för ``redis-py`` finns `information om tillgängliga scheman <https://redis.readthedocs.io/en/stable/connections.html#redis.connection.ConnectionPool.from_url>`__."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eb7355412e350c54675e401b0a61baaf:l:sv",
+    "source": {
+      "other": "For example, if Redis is running on localhost (127.0.0.1) port 6379::"
+    },
+    "target": {
+      "other": "Om Redis till exempel körs lokalt på adressen 127.0.0.1 och port 6379::"
+    },
+    "previous_target": {
+      "other": "Till exempel, om Redis körs på localhost (127.0.0.1) port 6379::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:746e6bb14588f607ee2f279266efd492:l:sv",
+    "source": {
+      "other": "If you have multiple Redis servers set up in the replication mode, you can specify the servers either as a semicolon or comma delimited string, or as a list. While using multiple servers, write operations are performed on the first server (leader). Read operations are performed on the other servers (replicas) chosen at random::"
+    },
+    "target": {
+      "other": "Om flera Redis-servrar är konfigurerade för replikering kan du ange dem som en lista eller som en sträng med adresser åtskilda av semikolon eller kommatecken. Vid användning av flera servrar utförs skrivningar på den första servern (ledaren). Läsningar utförs på slumpmässigt valda servrar bland de övriga (replikerna)::"
+    },
+    "previous_target": {
+      "other": "Om du har konfigurerat flera Redis-servrar i replikationsläget kan du ange servrarna antingen som en semikolon- eller kommaseparerad sträng eller som en lista. När du använder flera servrar utförs skrivoperationer på den första servern (leader). Läsoperationer utförs på de andra servrarna (replikerna) som väljs slumpmässigt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a1dfb4bfb89340a736a9adef036b4ef:l:sv",
+    "source": {
+      "other": "Database caching"
+    },
+    "target": {
+      "other": "Cachelagring i databas"
+    },
+    "previous_target": {
+      "other": "Cachelagring av databas"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3813a0f88402db879259935afa9fd9b8:l:sv",
+    "source": {
+      "other": "Django can store its cached data in your database. This works best if you've got a fast, well-indexed database server."
+    },
+    "target": {
+      "other": "Django kan lagra cachedata i databasen. Det fungerar bäst med en snabb databasserver med väl utformade index."
+    },
+    "previous_target": {
+      "other": "Django kan lagra sina cachade data i din databas. Detta fungerar bäst om du har en snabb, välindexerad databasserver."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4fe1aef9f15f90d0c63981a73e41bf1a:l:sv",
+    "source": {
+      "other": "To use a database table as your cache backend:"
+    },
+    "target": {
+      "other": "Så här använder du en databastabell som cachebackend:"
+    },
+    "previous_target": {
+      "other": "För att använda en databastabell som cache-backend:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ba1cf14d4e2cf437804afbf7eb1026c:l:sv",
+    "source": {
+      "other": "Set :setting:`BACKEND <CACHES-BACKEND>` to ``django.core.cache.backends.db.DatabaseCache``"
+    },
+    "target": {
+      "other": "Ange ``django.core.cache.backends.db.DatabaseCache`` som :setting:`BACKEND <CACHES-BACKEND>`."
+    },
+    "previous_target": {
+      "other": "Ställ in :setting:`BACKEND <CACHES-BACKEND>` till ``django.core.cache.backends.db.DatabaseCache``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5a1cee1b3caa3e802e450d1d18e57a0d:l:sv",
+    "source": {
+      "other": "Set :setting:`LOCATION <CACHES-LOCATION>` to ``tablename``, the name of the database table. This name can be whatever you want, as long as it's a valid table name that's not already being used in your database."
+    },
+    "target": {
+      "other": "Ange databastabellens namn i :setting:`LOCATION <CACHES-LOCATION>`. Namnet, till exempel ``tablename``, kan väljas fritt så länge det är ett giltigt tabellnamn som inte redan används i databasen."
+    },
+    "previous_target": {
+      "other": "Ställ in :setting:`LOCATION <CACHES-LOCATION>` till ``tablename``, namnet på databastabellen. Detta namn kan vara vad du vill, så länge det är ett giltigt tabellnamn som inte redan används i din databas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32305eec553c5d63e483de407dc70771:l:sv",
+    "source": {
+      "other": "In this example, the cache table's name is ``my_cache_table``::"
+    },
+    "target": {
+      "other": "I det här exemplet heter cachetabellen ``my_cache_table``::"
+    },
+    "previous_target": {
+      "other": "I det här exemplet är cachetabellens namn ``my_cache_table``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4dbabd7f21915cf2fcd49a3b3a4c281:l:sv",
+    "source": {
+      "other": "Unlike other cache backends, the database cache does not support automatic culling of expired entries at the database level. Instead, an expired cache entry is deleted when evaluated by a ``get()`` request. Furthermore, expired cache entries are culled when ``add()``, ``set()``, or ``touch()`` is called and the number of entries exceeds ``MAX_ENTRIES``."
+    },
+    "target": {
+      "other": "Till skillnad från andra cachebackendar rensar databascachen inte automatiskt utgångna poster på databasnivå. En utgången cachepost tas i stället bort när en ``get()``-begäran hämtar den. Utgångna poster rensas även när ``add()``, ``set()`` eller ``touch()`` anropas och antalet poster överskrider ``MAX_ENTRIES``."
+    },
+    "previous_target": {
+      "other": "Till skillnad från andra cachebackendar stöder databas-cachen inte automatisk gallring av utgångna poster på databasnivå. I stället tas en utgången cachepost bort när den utvärderas av en ``get()``-begäran. Utgångna cacheposter gallras dessutom när ``add()``, ``set()`` eller ``touch()`` anropas och antalet poster överskrider ``MAX_ENTRIES``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa974ec035c9ad7c5806eeb79df811e8:l:sv",
+    "source": {
+      "other": "Creating the cache table"
+    },
+    "target": {
+      "other": "Skapa cachetabellen"
+    },
+    "previous_target": {
+      "other": "Skapa cache-tabellen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b200db55124c7bfd1cb62018f105fac:l:sv",
+    "source": {
+      "other": "Before using the database cache, you must create the cache table with this command:"
+    },
+    "target": {
+      "other": "Innan du använder databascachen måste du skapa cachetabellen med följande kommando:"
+    },
+    "previous_target": {
+      "other": "Innan du använder databascachen måste du skapa cachetabellen med det här kommandot:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eb8126f73e6d555b130976d38f15ec4f:l:sv",
+    "source": {
+      "other": "This creates a table in your database that is in the proper format that Django's database-cache system expects. The name of the table is taken from :setting:`LOCATION <CACHES-LOCATION>`."
+    },
+    "target": {
+      "other": "Kommandot skapar en databastabell i det format som Djangos databasbaserade cachesystem förväntar sig. Tabellnamnet hämtas från :setting:`LOCATION <CACHES-LOCATION>`."
+    },
+    "previous_target": {
+      "other": "Detta skapar en tabell i din databas som är i det korrekta format som Djangos databas-cache-system förväntar sig. Namnet på tabellen hämtas från :setting:`LOCATION <CACHES-LOCATION>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e6f96ca459ea033e942f20711839f7f6:l:sv",
+    "source": {
+      "other": "If you are using multiple database caches, :djadmin:`createcachetable` creates one table for each cache."
+    },
+    "target": {
+      "other": "Om du använder flera databascachar skapar :djadmin:`createcachetable` en tabell för varje cache."
+    },
+    "previous_target": {
+      "other": "Om du använder flera databascacher skapar :djadmin:`createcachetable` en tabell för varje cache."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:92d1dabaf75a710bf2c05284b711947b:l:sv",
+    "source": {
+      "other": "If you are using multiple databases, :djadmin:`createcachetable` observes the ``allow_migrate()`` method of your database routers (see below)."
+    },
+    "target": {
+      "other": "Om du använder flera databaser följer :djadmin:`createcachetable` metoden ``allow_migrate()`` i databasroutrarna. Se nedan."
+    },
+    "previous_target": {
+      "other": "Om du använder flera databaser följer :djadmin:`createcachetable` metoden ``allow_migrate()`` i dina databasroutrar (se nedan)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ba87a539e1ccb164f72e08acfac29ef:l:sv",
+    "source": {
+      "other": "Like :djadmin:`migrate`, :djadmin:`createcachetable` won't touch an existing table. It will only create missing tables."
+    },
+    "target": {
+      "other": "Precis som :djadmin:`migrate` ändrar :djadmin:`createcachetable` inte befintliga tabeller. Kommandot skapar bara tabeller som saknas."
+    },
+    "previous_target": {
+      "other": "Precis som :djadmin:`migrate` kommer :djadmin:`createcachetable` inte att röra en befintlig tabell. Den kommer bara att skapa tabeller som saknas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:260831bd973f7969322deca1e7ae4e1c:l:sv",
+    "source": {
+      "other": "To print the SQL that would be run, rather than run it, use the :option:`createcachetable --dry-run` option."
+    },
+    "target": {
+      "other": "Om du vill visa SQL-satserna utan att köra dem använder du alternativet :option:`createcachetable --dry-run`."
+    },
+    "previous_target": {
+      "other": "Om du vill skriva ut den SQL som ska köras, i stället för att köra den, använder du alternativet :option:`createcachetable --dry-run`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:45feb60d93b53b0e687d0d18cbbcef09:l:sv",
+    "source": {
+      "other": "Multiple databases"
+    },
+    "target": {
+      "other": "Flera databaser"
+    },
+    "previous_target": {
+      "other": "Flera databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6261a101afbaf5fa2c725d7d3992c5cc:l:sv",
+    "source": {
+      "other": "For example, the following router would direct all cache read operations to ``cache_replica``, and all write operations to ``cache_primary``. The cache table will only be synchronized onto ``cache_primary``::"
+    },
+    "target": {
+      "other": "Följande router skickar till exempel alla läsningar från cachen till ``cache_replica`` och alla skrivningar till ``cache_primary``. Cachetabellen synkroniseras bara med ``cache_primary``::"
+    },
+    "previous_target": {
+      "other": "Följande router skulle till exempel styra alla läsoperationer i cachen till ``cache_replica`` och alla skrivoperationer till ``cache_primary``. Cachetabellen kommer endast att synkroniseras till ``cache_primary``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fca741c5f412089e8509bcad5d63b41a:l:sv",
+    "source": {
+      "other": "If you don't specify routing directions for the database cache model, the cache backend will use the ``default`` database."
+    },
+    "target": {
+      "other": "Om du inte anger någon routning för datacachemodellen använder cachebackend standarddatabasen ``default``."
+    },
+    "previous_target": {
+      "other": "Om du inte anger några routningsanvisningar för databasens cachemodell kommer cache-backend att använda standarddatabasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8f8b2819167c8dcffe32a5575b9a2d2:l:sv",
+    "source": {
+      "other": "And if you don't use the database cache backend, you don't need to worry about providing routing instructions for the database cache model."
+    },
+    "target": {
+      "other": "Om du inte använder databasbackend för cachelagring behöver du inte ange någon routning för datacachemodellen."
+    },
+    "previous_target": {
+      "other": "Och om du inte använder databascache-backend behöver du inte oroa dig för att tillhandahålla routningsinstruktioner för databascachemodellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85b807bb299bce49ff22151622dc1d4d:l:sv",
+    "source": {
+      "other": "Filesystem caching"
+    },
+    "target": {
+      "other": "Cachelagring i filsystemet"
+    },
+    "previous_target": {
+      "other": "Cachelagring i filsystem"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0f97b1dad3b2bacd80d450201c2fe09f:l:sv",
+    "source": {
+      "other": "The file-based backend serializes and stores each cache value as a separate file. To use this backend set :setting:`BACKEND <CACHES-BACKEND>` to ``\"django.core.cache.backends.filebased.FileBasedCache\"`` and :setting:`LOCATION <CACHES-LOCATION>` to a suitable directory. For example, to store cached data in ``/var/tmp/django_cache``, use this setting::"
+    },
+    "target": {
+      "other": "Den filbaserade backend serialiserar varje cachevärde och lagrar det i en egen fil. Om du vill använda den anger du ``\"django.core.cache.backends.filebased.FileBasedCache\"`` som :setting:`BACKEND <CACHES-BACKEND>` och en lämplig katalog som :setting:`LOCATION <CACHES-LOCATION>`. Så här lagrar du till exempel cachedata i ``/var/tmp/django_cache``::"
+    },
+    "previous_target": {
+      "other": "Den filbaserade backend serialiserar och lagrar varje cache-värde som en separat fil. För att använda denna backend, sätt :setting:`BACKEND <CACHES-BACKEND>` till ``\"django.core.cache.backends.filebased.FileBasedCache\"`` och :setting:`LOCATION <CACHES-LOCATION>` till en lämplig katalog. Till exempel, för att lagra cachad data i ``/var/tmp/django_cache``, använd denna inställning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b12fbb97a27c86b0c1f5ca131eaad7d:l:sv",
+    "source": {
+      "other": "If you're on Windows, put the drive letter at the beginning of the path, like this::"
+    },
+    "target": {
+      "other": "I Windows anger du enhetsbeteckningen först i sökvägen, så här::"
+    },
+    "previous_target": {
+      "other": "Om du använder Windows sätter du enhetsbeteckningen i början av sökvägen, så här::"
+    },
+    "readback_verified": true
   }
 ]
