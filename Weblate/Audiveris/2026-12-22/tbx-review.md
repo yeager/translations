@@ -1,0 +1,3 @@
+# TBX terminology review
+
+Compared music terminology against the reviewed Swedish MuseScore TBX (`granskning-1216/swedish-foss-terminology/reviewed/glossaries/musescore.tbx`). Confirmed `Staff` → `notrad`, `Beams` → `balkar`, `Clef` → `klav`, and musical `Pitch` → `tonhöjd`. Used the glossary distinction between `Ties` → `bindebågar` and the separate legato slurs → `legatobågar`. `Time signature` is rendered as the natural UI label `taktart` (the TBX's `taktartsbeteckning` denotes the written sign). The glossary had no direct entries for `glyph`, `slot`, or Audiveris `Inter`; those were decided from project source and musical context.

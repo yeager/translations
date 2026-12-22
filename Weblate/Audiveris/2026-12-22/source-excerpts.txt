@@ -1,0 +1,104 @@
+## Inter definition
+
+import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+/**
+ * Interface <code>Inter</code> defines a possible interpretation.
+ * <p>
+ * Every Inter instance is assigned an <i>intrinsic</i> grade in range [0..1].
+ * There usually exist two thresholds on grade value:
+ * <ol>
+ * <li><b>Minimum</b> grade: this is the minimum value required to actually create (or keep) any
+ * interpretation instance.</li>
+ * <li><b>Good</b> grade: this is the value which designates a really reliable interpretation, which
+ * could save the need to explore other possible interpretations.</li>
+ * </ol>
+ * <p>
+ * Besides the intrinsic grade, we can generally compute a <i>contextual</i> grade, which augments
+ * the intrinsic value by some increment brought by supporting interpretation(s) nearby, depending
+ * on the intrinsic grade of the supporting interpretation as well as the quality of the geometric
+
+## Inter selection action
+            this.inter = inter;
+
+            putValue(NAME, ct.trans("select.inters", inter.getShape()));
+            putValue(SHORT_DESCRIPTION, ct.trans("select.inters.toolTipText"));
+        }
+
+        @Override
+        public void actionPerformed (ActionEvent e)
+        {
+            final Shape shape = inter.getShape();
+            final Page page = inter.getSig().getSystem().getPage();
+            final List<Inter> inters = new ArrayList<>();
+
+            for (SystemInfo system : page.getSystems()) {
+                inters.addAll(system.getSig().inters(shape));
+            }
+
+            page.getSheet().getInterIndex().getEntityService().publish(
+                    new EntityListEvent<>(
+                            this,
+                            SelectionHint.ENTITY_INIT,
+                            MouseMovement.PRESSING,
+                            inters));
+        }
+    }
+}
+
+## Duration and beam context
+                     * head is shared by a half-note and at the same time by a beam group.
+                     * In the case of the beam/flag side of the mirror, strictly speaking,
+                     * the note head should be considered as black.
+                     */
+                    if ((noteShape == Shape.NOTEHEAD_VOID) && (note.getMirror() != null)) {
+                        dur = Shape.NOTEHEAD_BLACK.getNoteDuration();
+                    }
+
+                    if (fbn > MAX_BEAMS_OR_FLAGS) {
+                        logger.warn(ct.trans("chord.carries.too", this, fbn, MAX_BEAMS_OR_FLAGS));
+                        logger.warn(ct.trans("duration.taken.as.if", MAX_BEAMS_OR_FLAGS));
+                    }
+
+                    for (int i = 0; i < Math.min(fbn, MAX_BEAMS_OR_FLAGS); i++) {
+                        dur = dur.divides(2);
+                    }
+                }
+            }
+        }
+
+## Debug string context
+                if (slot != null) {
+                    sb.append(' ').append(ct.trans("slot")).append('#').append(slot.getId());
+                }
+
+                if (timeOffset != null) {
+                    sb.append(' ').append(ct.trans("start")).append(':').append(timeOffset);
+                }
+
+                Rational dur = getDuration();
+
+                if (dur != null) {
+                    sb.append(' ').append(ct.trans("duration")).append(':').append(dur);
+                }
+            }
+        } else {
+            sb.append(" no SIG");
+        }
+
+
+## Dump action context
+        public void actionPerformed (ActionEvent e)
+        {
+            final Object source = e.getSource();
+            final SIGraph sig = inter.getSig();
+
+            if (source == dumpItem) {
+                logger.info("{}", relation.dumpOf(sig));
+            } else if (source == deleteItem) {
+                if (OMR.gui.displayConfirmation(ct.trans("remove.relation", relation.getName()))) {
+                    interController.unlink(sig, relation);
+                }
+            }
+        }
+    }
