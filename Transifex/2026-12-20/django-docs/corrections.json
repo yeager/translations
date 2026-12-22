@@ -140708,5 +140708,291 @@
       "other": ":meth:`~django.http.HttpRequest.get_signed_cookie` härledde signeringssaltet genom att sammanfoga argumenten för kakans namn (``key``) och ``salt``. När skilda par av namn och salt gav samma sammanfogning kunde kakor accepteras i ett annat sammanhang än det där de signerades."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:483815bbf2b4ee7609c11dabcf599f63:l:sv",
+    "source": {
+      "other": "Cookies are now signed with an unambiguous salt derivation. For backwards compatibility, cookies signed by older Django versions are accepted until Django 2028. Projects affected by the above ambiguity should set :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` to ``False`` to reject older cookies immediately."
+    },
+    "target": {
+      "other": "Kakor signeras nu med en entydig metod för att härleda saltvärdet. För bakåtkompatibilitet godtas kakor som signerats med äldre Django-versioner till och med Django 2028. Projekt som påverkas av den tidigare tvetydigheten bör ange ``False`` för :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` om de vill avvisa äldre kakor direkt."
+    },
+    "previous_target": {
+      "other": "Kakor signeras nu med en entydig härledning av saltvärdet. Av bakåtkompatibilitetsskäl godtas kakor som signerats med äldre Django-versioner fram till Django 2028. Projekt som påverkas av den tidigare tvetydigheten bör sätta :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` till ``False`` för att omedelbart avvisa äldre kakor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fbc82dcfdf0e29f3226cacdca9dde9d5:l:sv",
+    "source": {
+      "other": "CVE-2026-7666: Potential unencrypted email transmission via ``STARTTLS`` in the SMTP backend"
+    },
+    "target": {
+      "other": "CVE-2026-7666: Potentiell överföring av okrypterad e-post via ``STARTTLS`` i SMTP-motorn"
+    },
+    "previous_target": {
+      "other": "CVE-2026-7666: Möjlig okrypterad e-postöverföring via ``STARTTLS`` i SMTP-backenden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:830fa252d7aee7770274d4291b4c8bd4:l:sv",
+    "source": {
+      "other": "When using :setting:`EMAIL_USE_TLS`, a failed ``STARTTLS`` handshake could leave a partially-initialized connection that would subsequently be reused for sending email without encryption. This can occur with ``fail_silently=True``, as used by :func:`~django.core.mail.send_mail` and :class:`~django.middleware.common.BrokenLinkEmailsMiddleware`, among others. Connections configured with :setting:`EMAIL_USE_SSL` are not affected."
+    },
+    "target": {
+      "other": "När :setting:`EMAIL_USE_TLS` användes kunde ett misslyckat ``STARTTLS``-handslag lämna anslutningen delvis initierad. Anslutningen kunde sedan återanvändas för att skicka okrypterad e-post. Det kan inträffa med ``fail_silently=True``, som bland annat används av :func:`~django.core.mail.send_mail` och :class:`~django.middleware.common.BrokenLinkEmailsMiddleware`. Anslutningar som konfigurerats med :setting:`EMAIL_USE_SSL` påverkas inte."
+    },
+    "previous_target": {
+      "other": "När :setting:`EMAIL_USE_TLS` används kunde ett misslyckat ``STARTTLS``-handslag lämna en delvis initierad anslutning som därefter återanvändes för att skicka e-post utan kryptering. Detta kan inträffa med ``fail_silently=True``, som används bland annat av :func:`~django.core.mail.send_mail` och :class:`~django.middleware.common.BrokenLinkEmailsMiddleware`. Anslutningar som konfigurerats med :setting:`EMAIL_USE_SSL` påverkas inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fac7ca1173a9fe7748c8eda365a36daa:l:sv",
+    "source": {
+      "other": "CVE-2026-8404: Potential exposure of private data via case-sensitive ``Cache-Control`` directives"
+    },
+    "target": {
+      "other": "CVE-2026-8404: Potentiellt röjande av privata data via skiftlägeskänsliga ``Cache-Control``-direktiv"
+    },
+    "previous_target": {
+      "other": "CVE-2026-8404: Möjligt röjande av privata data via skiftlägeskänsliga ``Cache-Control``-direktiv"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bd30ec17b2b96e26c5efe7fa84f967c7:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` incorrectly cached responses marked with private ``Cache-Control`` directives when using mixed or uppercase values (e.g. ``Private``)."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` cachelagrade felaktigt svar som markerats med privata ``Cache-Control``-direktiv när värdena innehöll versaler eller blandat skiftläge, till exempel ``Private``."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` cachelagrade felaktigt svar märkta med privata ``Cache-Control``-direktiv när blandade eller versala värden användes (t.ex. ``Private``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:974416010e61434635c53db7fdf59e64:l:sv",
+    "source": {
+      "other": "The :func:`~django.views.decorators.cache.cache_control` decorator and :func:`~django.utils.cache.patch_cache_control` function were not affected, since they normalize directives to lowercase. This issue only affects responses where ``Cache-Control`` is set manually."
+    },
+    "target": {
+      "other": "Dekoratorn :func:`~django.views.decorators.cache.cache_control` och funktionen :func:`~django.utils.cache.patch_cache_control` påverkades inte eftersom de normaliserar direktiv till gemener. Problemet påverkar bara svar där ``Cache-Control`` anges manuellt."
+    },
+    "previous_target": {
+      "other": "Dekoratorn :func:`~django.views.decorators.cache.cache_control` och funktionen :func:`~django.utils.cache.patch_cache_control` påverkades inte eftersom de normaliserar direktiv till gemener. Problemet påverkar endast svar där ``Cache-Control`` anges manuellt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6777713c4f9af5facdbf9123de7e268:l:sv",
+    "source": {
+      "other": "CVE-2026-35193: Potential exposure of private data via missing ``Vary: Authorization``"
+    },
+    "target": {
+      "other": "CVE-2026-35193: Potentiellt röjande av privata data när ``Vary: Authorization`` saknas"
+    },
+    "previous_target": {
+      "other": "CVE-2026-35193: Möjligt röjande av privata data genom saknat ``Vary: Authorization``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ec11953d3dda75699c4928409136cf90:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` decorator allowed responses to requests bearing an ``Authorization`` header (and without ``Cache-Control: public``) to be cached. To conform with the existing mechanism for constructing cache keys, responses to these requests will now :ref:`vary on <using-vary-headers>` ``Authorization``."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och dekoratorn :func:`~django.views.decorators.cache.cache_page` tillät att svar cachelagrades för begäranden med ett ``Authorization``-huvud och utan ``Cache-Control: public``. För att följa den befintliga metoden för att skapa cacheminnesnycklar kommer svaren nu att :ref:`variera efter <using-vary-headers>` ``Authorization``."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och dekoratorn :func:`~django.views.decorators.cache.cache_page` gjorde det möjligt att cachelagra svar på begäranden med ett ``Authorization``-huvud (och utan ``Cache-Control: public``). För att följa den befintliga mekanismen för att skapa cachenycklar kommer svar på dessa begäranden nu att :ref:`variera med <using-vary-headers>` ``Authorization``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:669ab299b87dc0af2f02bb6812add0e9:l:sv",
+    "source": {
+      "other": "CVE-2026-48587: Potential exposure of private data via whitespace padding in ``Vary`` header"
+    },
+    "target": {
+      "other": "CVE-2026-48587: Potentiellt röjande av privata data via blanksteg i ``Vary``-huvudet"
+    },
+    "previous_target": {
+      "other": "CVE-2026-48587: Möjligt röjande av privata data via blankstegsutfyllnad i ``Vary``-huvudet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fbae8f26281703974ab7151e960feb34:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` incorrectly cached responses whose ``Vary`` header values contained leading or trailing whitespace. Because ``has_vary_header()`` failed to strip that, a ``Vary: *`` header value with surrounding whitespace was not recognized as containing the wildcard, causing it to be stored and potentially served from the cache when it should not have been."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` cachelagrade felaktigt svar där värdena i ``Vary``-huvudet hade inledande eller avslutande blanksteg. Eftersom ``has_vary_header()`` inte tog bort blankstegen identifierades inte ``Vary: *`` med omgivande blanksteg som innehållande jokertecknet. Svaret lagrades då i cacheminnet och kunde skickas därifrån trots att det inte borde ha gjort det."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` cachelagrade felaktigt svar vars ``Vary``-huvudvärden innehöll inledande eller avslutande blanksteg. Eftersom ``has_vary_header()`` inte tog bort dessa identifierades ett ``Vary: *``-huvudvärde med omgivande blanksteg inte som innehållande jokertecknet, vilket gjorde att det lagrades och potentiellt kunde levereras från cachen när det inte borde ha gjort det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dadb8b03659572982155d678af5a53cd:l:sv",
+    "source": {
+      "other": "Django 5.2.16 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.16"
+    },
+    "previous_target": {
+      "other": "Versionsinformation för Django 5.2.16"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd344b80465d2d2fc68f9172d81d1f20:l:sv",
+    "source": {
+      "other": "Django 5.2.16 fixes three security issues with severity \"low\" in 5.2.15."
+    },
+    "target": {
+      "other": "Django 5.2.16 åtgärdar tre säkerhetsproblem med låg allvarlighetsgrad i version 5.2.15."
+    },
+    "previous_target": {
+      "other": "Django 5.2.16 åtgärdar tre säkerhetsproblem med allvarlighetsgraden \"låg\" i 5.2.15."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c26c5d5836f223e81267867d10444336:l:sv",
+    "source": {
+      "other": "CVE-2026-48588: Potential exposure of private data via cached ``Set-Cookie`` response"
+    },
+    "target": {
+      "other": "CVE-2026-48588: Potentiellt röjande av privata data via cachelagrade svar med ``Set-Cookie``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-48588: Möjligt röjande av privata data via ett cachelagrat ``Set-Cookie``-svar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21f1a378650de49befd840cbe66750d0:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` avoided caching responses that set a cookie while varying on ``Cookie`` only when the incoming request contained no cookies at all. When the request already carried an unrelated cookie (such as a language or theme preference cookie), the protection did not apply, allowing a response that sets a session or other sensitive cookie to be stored in Django's shared cache."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` undvek att cachelagra svar som satte en kaka och varierade efter ``Cookie`` endast när den inkommande begäran inte innehöll några kakor. Om begäran redan innehöll en orelaterad kaka, till exempel för språk- eller temainställningar, gällde inte skyddet. Då kunde ett svar som satte en sessionskaka eller annan känslig kaka lagras i Djangos delade cacheminne."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` undvek att cachelagra svar som satte en kaka och samtidigt varierade med ``Cookie`` endast när den inkommande begäran inte innehöll några kakor alls. När begäran redan bar på en orelaterad kaka (till exempel en cookie för språk- eller temainställning) gällde inte skyddet, vilket gjorde att ett svar som sätter en sessionskaka eller annan känslig kaka kunde lagras i Djangos delade cache."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1e7b2bfa7872160494c998912a3460a:l:sv",
+    "source": {
+      "other": "CVE-2026-53877: Heap buffer over-read in ``GDALRaster``"
+    },
+    "target": {
+      "other": "CVE-2026-53877: Överläsning av heapbuffert i ``GDALRaster``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-53877: Överläsning av heapbuffert i ``GDALRaster``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:abe9fc169f858e18596dd3f1f8d1dc44:l:sv",
+    "source": {
+      "other": "When :class:`~django.contrib.gis.gdal.GDALRaster` was instantiated with a bytes object representing a raster file, the :attr:`~django.contrib.gis.gdal.GDALRaster.vsi_buffer` property could over-read the allocated buffer by approximately 32 bytes. This could result in information disclosure of adjacent heap memory or, in rare cases, a segmentation fault. Only rasters stored in GDAL's virtual filesystem were affected."
+    },
+    "target": {
+      "other": "När :class:`~django.contrib.gis.gdal.GDALRaster` skapades med ett bytesobjekt som representerade en rasterfil kunde egenskapen :attr:`~django.contrib.gis.gdal.GDALRaster.vsi_buffer` läsa ungefär 32 byte utanför den allokerade bufferten. Det kunde röja information från intilliggande heapminne eller, i sällsynta fall, orsaka ett segmenteringsfel. Endast raster i GDAL:s virtuella filsystem påverkades."
+    },
+    "previous_target": {
+      "other": "När :class:`~django.contrib.gis.gdal.GDALRaster` instansierades med ett bytes-objekt som representerade en rasterfil kunde egenskapen :attr:`~django.contrib.gis.gdal.GDALRaster.vsi_buffer` läsa ungefär 32 byte förbi den allokerade bufferten. Det kunde leda till informationsröjande från angränsande heapminne eller, i sällsynta fall, ett segmenteringsfel. Endast raster som lagrades i GDAL:s virtuella filsystem påverkades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b64f6fde7f46bdf8d67ab4223d2545c:l:sv",
+    "source": {
+      "other": "CVE-2026-53878: Header injection possibility since ``DomainNameValidator`` accepted newlines in input"
+    },
+    "target": {
+      "other": "CVE-2026-53878: Potentiell injektion i HTTP-huvuden eftersom ``DomainNameValidator`` godtog radbrytningar i indata"
+    },
+    "previous_target": {
+      "other": "CVE-2026-53878: Möjlighet till huvudinsprutning eftersom ``DomainNameValidator`` accepterade radbrytningar i indata"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7a071c95417bc0ad83aabff39c374d3a:l:sv",
+    "source": {
+      "other": ":class:`~django.core.validators.DomainNameValidator` accepted newlines in domain names. If such values were included in HTTP responses, header injection attacks were possible. Django itself wasn't vulnerable because :class:`~django.http.HttpResponse` prohibits newlines in HTTP headers."
+    },
+    "target": {
+      "other": ":class:`~django.core.validators.DomainNameValidator` godtog radbrytningar i domännamn. Om sådana värden togs med i HTTP-svar kunde de användas för injektion i HTTP-huvuden. Django självt var inte sårbart eftersom :class:`~django.http.HttpResponse` förbjuder radbrytningar i HTTP-huvuden."
+    },
+    "previous_target": {
+      "other": ":class:`~django.core.validators.DomainNameValidator` accepterade radbrytningar i domännamn. Om sådana värden inkluderades i HTTP-svar var huvudinsprutningsattacker möjliga. Django självt var inte sårbart eftersom :class:`~django.http.HttpResponse` förbjuder radbrytningar i HTTP-huvuden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bc0a8cf76befb5f416786f63d016e581:l:sv",
+    "source": {
+      "other": "The vulnerability only affected uses of ``DomainNameValidator`` outside Django form fields, as ``CharField`` strips newlines by default."
+    },
+    "target": {
+      "other": "Sårbarheten påverkade bara användning av ``DomainNameValidator`` utanför Djangos formulärfält, eftersom ``CharField`` som standard tar bort radbrytningar."
+    },
+    "previous_target": {
+      "other": "Sårbarheten påverkade endast användning av ``DomainNameValidator`` utanför Djangos formulärfält, eftersom ``CharField`` tar bort radbrytningar som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da80cbb325566ebf45017fca67ec5d2d:l:sv",
+    "source": {
+      "other": "Django 5.2.17 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.17"
+    },
+    "previous_target": {
+      "other": "Versionsinformation för Django 5.2.17"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:83c5223591f3b8849227517fbe8e1bf9:l:sv",
+    "source": {
+      "other": "Django 5.2.17 fixes one security issue with severity \"high\", two security issues with severity \"moderate\", and one security issue with severity \"low\" in 5.2.16."
+    },
+    "target": {
+      "other": "Django 5.2.17 åtgärdar ett säkerhetsproblem med hög allvarlighetsgrad, två med måttlig allvarlighetsgrad och ett med låg allvarlighetsgrad i version 5.2.16."
+    },
+    "previous_target": {
+      "other": "Django 5.2.17 åtgärdar ett säkerhetsproblem med allvarlighetsgraden \"hög\", två säkerhetsproblem med allvarlighetsgraden \"måttlig\" och ett säkerhetsproblem med allvarlighetsgraden \"låg\" i 5.2.16."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5117314fe5432e98de84b6b21c698db7:l:sv",
+    "source": {
+      "other": "CVE-2026-15307: Server-side file-write and request forgery via spatial lookups"
+    },
+    "target": {
+      "other": "CVE-2026-15307: Skrivning av filer på servern och förfalskning av begäranden via spatiala uppslagningar"
+    },
+    "previous_target": {
+      "other": "CVE-2026-15307: Skrivning av filer på serversidan och begärandeförfalskning via spatiala uppslag"
+    },
+    "readback_verified": true
   }
 ]
