@@ -32,4 +32,4 @@
 
 ## Blockers
 
-No upload blocker remains. Component workflow status is still unavailable through the API (403). The project currently has no Swedish component in the repository configuration, although Weblate permitted creation by project policy; repository-side commit/push behavior should be confirmed by maintainers.
+The `glossary` component has 0 source strings in every language and `effective_new_lang=none`; it has no Swedish translation and cannot accept a new language. It was checked and left untouched because there is no content to translate. For `globalmessages`, workflow status remains unavailable through the API (403). Weblate permitted Swedish creation by project policy, but repository-side commit/push behavior is still unverified.
