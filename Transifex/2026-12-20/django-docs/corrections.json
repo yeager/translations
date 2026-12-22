@@ -141605,5 +141605,317 @@
       "other": ":class:`~django.contrib.gis.gdal.SpatialReference` skickade strängindata till GDAL, vars standardbeteende är att slå upp URL:er och läsa filer. Detta beteende var inte dokumenterat i Django. Även metoderna :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>` och :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>` var berörda, liksom sättaren :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` i :class:`~django.contrib.gis.gdal.OGRGeometry` och sättarna :attr:`~django.contrib.gis.gdal.GDALRaster.srs` och :attr:`~django.contrib.gis.gdal.GDALRaster.srid` i :class:`~django.contrib.gis.gdal.GDALRaster`. En URL eller filsökväg som nådde någon av dessa kunde utlösa ett utgående nätverksanrop eller läsa en fil med Django-processens behörigheter. Angreppsvägarna kunde kombineras för att avslöja lokalt filinnehåll genom att observera utgående nätverksanrop."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12fc3b845d8604720c930d9d8172bb78:l:sv",
+    "source": {
+      "other": "``SpatialReference`` now disables network and file access when parsing string input on GDAL 3.9 and later. As a consequence, file paths and URLs are no longer accepted as ``SpatialReference`` inputs. Dictionary references using the ``DICT:`` prefix, including those prefixed with ``ESRI::``, are rejected on all GDAL versions."
+    },
+    "target": {
+      "other": "``SpatialReference`` inaktiverar nu nätverks- och filåtkomst vid tolkning av strängindata i GDAL 3.9 och senare. Därför godtas inte längre filsökvägar och URL:er som indata till ``SpatialReference``. Ordboksreferenser med prefixet ``DICT:``, även sådana med prefixet ``ESRI::``, avvisas i alla GDAL-versioner."
+    },
+    "previous_target": {
+      "other": "``SpatialReference`` inaktiverar nu nätverks- och filåtkomst när strängindata tolkas med GDAL 3.9 eller senare. Därför accepteras filsökvägar och URL:er inte längre som indata till ``SpatialReference``. Ordboksreferenser med prefixet ``DICT:``, även sådana som har prefixet ``ESRI::``, avvisas i alla GDAL-versioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:962009e3b3472d91fb9723e421999090:l:sv",
+    "source": {
+      "other": "Full protection requires GDAL 3.9 or later. Integer SRIDs are looked up directly in the EPSG database, so prefer them when the input is untrusted. Or, if strings must be used on lower GDAL versions, compare to an allow list. The new ``gis.W001`` system check warns when the installed version of GDAL is not at least 3.9."
+    },
+    "target": {
+      "other": "Fullständigt skydd kräver GDAL 3.9 eller senare. Heltalsbaserade SRID-värden slås upp direkt i EPSG-databasen, så använd dem helst för opålitliga indata. Om du måste använda strängar med äldre GDAL-versioner bör du jämföra dem med en tillåtelselista. Den nya systemkontrollen ``gis.W001`` varnar om den installerade GDAL-versionen är äldre än 3.9."
+    },
+    "previous_target": {
+      "other": "Fullständigt skydd kräver GDAL 3.9 eller senare. Heltalsbaserade SRID-värden slås upp direkt i EPSG-databasen, så använd helst dem när indata inte går att lita på. Om strängar måste användas med äldre GDAL-versioner bör de jämföras med en tillåtelselista. Den nya systemkontrollen ``gis.W001`` varnar om den installerade GDAL-versionen är äldre än 3.9."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:af151354456c096c57e267b47639739b:l:sv",
+    "source": {
+      "other": "Django 5.2.2 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.2"
+    },
+    "previous_target": {
+      "other": "Django 5.2.2 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:57b24f3cfa3487d5a32ee1119ced73cf:l:sv",
+    "source": {
+      "other": "Django 5.2.2 fixes a security issue with severity \"low\" and several bugs in 5.2.1."
+    },
+    "target": {
+      "other": "Django 5.2.2 åtgärdar ett säkerhetsproblem med låg allvarlighetsgrad och flera fel i version 5.2.1."
+    },
+    "previous_target": {
+      "other": "Django 5.2.2 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"låg\" och flera buggar i 5.2.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2fc34f35381c14331e8bcf43cc85b5df:l:sv",
+    "source": {
+      "other": "Fixed a crash when using ``select_related`` against a ``ForeignObject`` originating from a model with a ``CompositePrimaryKey`` (:ticket:`36373`)."
+    },
+    "target": {
+      "other": "En krasch har åtgärdats vid användning av ``select_related`` för ett ``ForeignObject`` som kommer från en modell med ``CompositePrimaryKey`` (:ticket:`36373`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch när ``select_related`` användes mot ett ``ForeignObject`` som härstammar från en modell med en ``CompositePrimaryKey`` (:ticket:`36373``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:84b4209dac3085cf530faf26e33834e4:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 5.2 where subqueries using ``\"pk\"`` to reference models with a ``CompositePrimaryKey`` failed to raise ``ValueError`` when too many or too few columns were selected (:ticket:`36392`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där underfrågor som använde ``\"pk\"`` för att hänvisa till modeller med ``CompositePrimaryKey`` inte utlöste ``ValueError`` när för många eller för få kolumner valdes (:ticket:`36392`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett fel i Django 5.2 där underförfrågningar som använder ``\"pk\"`` för att referera till modeller med en ``CompositePrimaryKey`` inte gav upphov till ``ValueError`` när för många eller för få kolumner valdes (:ticket:`36392``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c89f9f1feae4bed0cabc051db89ead28:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 that caused a crash when no arguments were passed into ``QuerySet.union()`` (:ticket:`36388`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 som gjorde att det kraschade när inga argument skickades till ``QuerySet.union()`` (:ticket:`36388`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2 som orsakade en krasch när inga argument skickades till ``QuerySet.union()`` (:ticket:`36388`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f59fd679799feca5da1425f4aa5b3056:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 where subclasses of ``RemoteUserMiddleware`` that had overridden ``process_request()`` were no longer supported (:ticket:`36390`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där underklasser till ``RemoteUserMiddleware`` som åsidosatte ``process_request()`` inte längre stöddes (:ticket:`36390`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2 där underklasser av ``RemoteUserMiddleware`` som hade åsidosatt ``process_request()`` inte längre stöddes (:ticket:`36390`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f35b81ed23c308ab6f8a3a1ca93792d8:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 that caused a crash when using ``OuterRef`` in the ``filter`` argument of an ``Aggregate`` expression (:ticket:`36404`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 som gjorde att det kraschade när ``OuterRef`` användes i argumentet ``filter`` till ett ``Aggregate``-uttryck (:ticket:`36404`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2 som orsakade en krasch när man använde ``OuterRef`` i ``filter``-argumentet i ett ``Aggregate``-uttryck (:ticket:`36404``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f0223b4b7aac1d0eda66b8c6c676ff6:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 that caused a crash when using ``OuterRef`` in PostgreSQL aggregate functions ``ArrayAgg``, ``StringAgg``, and ``JSONBAgg`` (:ticket:`36405`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 som gjorde att det kraschade när ``OuterRef`` användes i PostgreSQL-aggregeringarna ``ArrayAgg``, ``StringAgg`` och ``JSONBAgg`` (:ticket:`36405`)."
+    },
+    "previous_target": {
+      "other": "Fixade en regression i Django 5.2 som orsakade en krasch när du använder ``OuterRef`` i PostgreSQL-aggregatfunktioner ``ArrayAgg``, ``StringAgg`` och ``JSONBAgg`` (:ticket:`36405`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:115e7c1a89d3ec0862af072ad213de50:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 where admin's ``filter_horizontal`` buttons lacked ``type=\"button\"``, causing them to intercept form submission when pressing the Enter key (:ticket:`36423`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där knapparna ``filter_horizontal`` i administrationsgränssnittet saknade ``type=\"button\"``. Därför kunde de fånga upp formulärinskickning när Retur-tangenten trycktes ned (:ticket:`36423`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2 där admins ``filter_horizontal``-knappar saknade ``type=\"button\"``, vilket gjorde att de avbröt formulärinlämning när man tryckte på Enter-tangenten (:ticket:`36423``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1bb1ea923a3b60174c7642c529c07b8c:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 5.2 where calling ``QuerySet.in_bulk()`` with an ``id_list`` argument on models with a ``CompositePrimaryKey`` failed to observe database parameter limits (:ticket:`36416`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där ``QuerySet.in_bulk()`` med argumentet ``id_list`` inte tog hänsyn till databasens parametergränser för modeller med ``CompositePrimaryKey`` (:ticket:`36416`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat ett fel i Django 5.2 där anrop av ``QuerySet.in_bulk()`` med ett ``id_list``-argument på modeller med en ``CompositePrimaryKey`` inte följde databasens parametergränser (:ticket:`36416``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:60d799070f8f30a9dfab9331e8c5847c:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 5.2 where :meth:`HttpRequest.get_preferred_type() <django.http.HttpRequest.get_preferred_type>` did not account for media type parameters in ``Accept`` headers, reducing specificity in content negotiation (:ticket:`36411`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där :meth:`HttpRequest.get_preferred_type() <django.http.HttpRequest.get_preferred_type>` inte tog hänsyn till mediatypsparametrar i ``Accept``-huvuden. Det försämrade precisionen i innehållsförhandlingen (:ticket:`36411`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdat ett fel i Django 5.2 där :meth:`HttpRequest.get_preferred_type() <django.http.HttpRequest.get_preferred_type>` inte tog hänsyn till parametrar för medietyp i ``Accept``-rubriker, vilket minskade specificiteten i innehållsförhandlingarna (:ticket:`36411`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:901fa4188c2aaab2ba3f312def5f180f:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 that caused a crash when using ``QuerySet.prefetch_related()`` to prefetch a foreign key with a ``Prefetch`` queryset for a subclass of the foreign target (:ticket:`36432`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 som gjorde att det kraschade när ``QuerySet.prefetch_related()`` användes för att förhandsläsa en främmande nyckel med en ``Prefetch``-frågeuppsättning för en underklass till målet för den främmande nyckeln (:ticket:`36432`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2 som orsakade en krasch när man använde ``QuerySet.prefetch_related()`` för att hämta en främmande nyckel med en ``Prefetch`` queryset för en underklass av det främmande målet (:ticket:`36432`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4166e47dde4e60dd7db1ad6c568bfc27:l:sv",
+    "source": {
+      "other": "Django 5.2.20 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.20"
+    },
+    "previous_target": {
+      "other": "Versionsinformation för Django 5.2.20"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:34017ed74eec90eecc9d2de80168e94c:l:sv",
+    "source": {
+      "other": "Django 5.2.20 fixes two security issues with severity \"high\", one security issue with severity \"moderate\", four security issues with severity \"low\", and one bug in 5.2.19."
+    },
+    "target": {
+      "other": "Django 5.2.20 åtgärdar två säkerhetsproblem med hög allvarlighetsgrad, ett med måttlig allvarlighetsgrad och fyra med låg allvarlighetsgrad samt ett fel i version 5.2.19."
+    },
+    "previous_target": {
+      "other": "Django 5.2.20 åtgärdar två säkerhetsproblem med allvarlighetsgraden ”hög”, ett med allvarlighetsgraden ”måttlig” och fyra med allvarlighetsgraden ”låg”. Dessutom åtgärdas ett fel i 5.2.19."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75f7ef81eb5634e21fd58257383ec4a1:l:sv",
+    "source": {
+      "other": "CVE-2026-124827: Server-side file-write via ``RasterField`` assignment"
+    },
+    "target": {
+      "other": "CVE-2026-124827: Potentiell filskrivning på servern vid tilldelning till ``RasterField``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-124827: Skrivning av filer på serversidan vid tilldelning till ``RasterField``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b378458ec81ffec083c71ac720fcd13b:l:sv",
+    "source": {
+      "other": "Assigning a raster :ref:`data definition <gdal-raster-ds-input>` to :class:`~django.contrib.gis.db.models.RasterField` with a user-controlled ``name`` parameter and a non-default ``driver`` could cause GDAL to write a file to an attacker-controlled location. Depending on the raster driver, this could enable remote code execution. Because ``RasterField`` falls back to the :class:`~django.forms.CharField` form field, the flaw was reachable by default on models with ``RasterField`` registered in the admin or using :class:`~django.forms.ModelForm`\\s or writable model serializers."
+    },
+    "target": {
+      "other": "Om en raster-:ref:`datadefinition <gdal-raster-ds-input>` med en användarkontrollerad parameter ``name`` och en icke-standardiserad ``driver`` tilldelades :class:`~django.contrib.gis.db.models.RasterField` kunde GDAL skriva en fil till en plats som kontrollerades av angriparen. Beroende på rasterdrivrutinen kunde detta leda till fjärrkörning av kod. Eftersom ``RasterField`` använder formulärfältet :class:`~django.forms.CharField` som reserv kunde sårbarheten utnyttjas som standard i modeller där ``RasterField`` registrerats i administrationsgränssnittet eller använts i :class:`~django.forms.ModelForm` eller skrivbara modellserialiserare."
+    },
+    "previous_target": {
+      "other": "När en raster-:ref:`datadefinition <gdal-raster-ds-input>` tilldelades :class:`~django.contrib.gis.db.models.RasterField` med en användarstyrd ``name``-parameter och en icke-standardiserad ``driver`` kunde GDAL skriva en fil till en plats som angriparen kontrollerade. Beroende på rasterdrivrutinen kunde detta möjliggöra fjärrkodskörning. Eftersom ``RasterField`` använder formulärfältet :class:`~django.forms.CharField` som reserv kunde sårbarheten utnyttjas som standard i modeller där ``RasterField`` registrerats i admin eller användes i :class:`~django.forms.ModelForm`\\s eller skrivbara modellserialiserare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db16baaaca9655aa923901ae6aaafcbb:l:sv",
+    "source": {
+      "other": "``RasterField`` now defaults :attr:`~django.db.models.Field.editable` to ``False``, excluding it from a :class:`~django.forms.ModelForm` unless explicitly included. ``RasterField`` also now raises ``GDALException`` when assigning a ``dict`` or JSON string specifying a non-default driver. To use other drivers, wrap the definition in :class:`~django.contrib.gis.gdal.GDALRaster` to signify the value is trusted. This exception only limits server-side file writes. Server-side request forgery is still possible if untrusted input is assigned to ``RasterField``. See :ref:`raster security considerations <raster-security>` and implement validation before accepting untrusted input."
+    },
+    "target": {
+      "other": "``RasterField`` har nu ``False`` som standardvärde för :attr:`~django.db.models.Field.editable` och utesluts därför från :class:`~django.forms.ModelForm`, om det inte läggs till uttryckligen. ``RasterField`` utlöser nu även ``GDALException`` om ett ``dict``-objekt eller en JSON-sträng med en icke-standardiserad drivrutin tilldelas. Om andra drivrutiner behövs omsluter du definitionen med :class:`~django.contrib.gis.gdal.GDALRaster` för att visa att värdet är betrott. Detta undantag begränsar endast filskrivning på servern. Förfalskning av serverbegäranden är fortfarande möjlig om opålitliga indata tilldelas ``RasterField``. Läs :ref:`säkerhetsaspekter för raster <raster-security>` och validera opålitliga indata innan du godtar dem."
+    },
+    "previous_target": {
+      "other": "``RasterField`` har nu :attr:`~django.db.models.Field.editable` satt till ``False`` som standard och utesluts därför från :class:`~django.forms.ModelForm` om det inte läggs till uttryckligen. ``RasterField`` utlöser nu också ``GDALException`` när en ``dict`` eller JSON-sträng som anger en icke-standardiserad drivrutin tilldelas. Om andra drivrutiner ska användas omsluter du definitionen med :class:`~django.contrib.gis.gdal.GDALRaster` för att ange att värdet är betrott. Detta undantag begränsar bara filskrivning på serversidan. Förfalskning av begäranden från serversidan är fortfarande möjlig om otillförlitlig indata tilldelas ``RasterField``. Läs :ref:`säkerhetsaspekter för raster <raster-security>` och validera indata innan du tar emot otillförlitliga värden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab894eeae47c1d1d280f8d33f5a50a61:l:sv",
+    "source": {
+      "other": "Geometry fields were not affected. :class:`~django.contrib.gis.db.models.RasterField` is only implemented on PostGIS."
+    },
+    "target": {
+      "other": "Geometrifält påverkades inte. :class:`~django.contrib.gis.db.models.RasterField` är endast implementerat i PostGIS."
+    },
+    "previous_target": {
+      "other": "Geometrifält påverkades inte. :class:`~django.contrib.gis.db.models.RasterField` är bara implementerat i PostGIS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e7be8be7ea601a9fd79a6649279dc0b0:l:sv",
+    "source": {
+      "other": "CVE-2026-132092: Potential SQL injection in ``range`` and ``in`` lookups"
+    },
+    "target": {
+      "other": "CVE-2026-132092: Potentiell SQL-injektion i uppslagningarna ``range`` och ``in``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-132092: Möjlig SQL-injektion i uppslagen ``range`` och ``in``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:95888818518c24ccebb84912eef16a47:l:sv",
+    "source": {
+      "other": "The :lookup:`range` and :lookup:`in` lookups were subject to SQL injection in queries involving aliases or key transforms containing percent signs. The ``__range`` flaw required incorrectly using more than two right-hand side values. The ``__in`` flaw required a :attr:`bilateral transform <django.db.models.Transform.bilateral>`."
+    },
+    "target": {
+      "other": "Uppslagningarna :lookup:`range` och :lookup:`in` kunde utsättas för SQL-injektion i frågor med alias eller nyckeltransformationer som innehöll procenttecken. Felet i ``__range`` krävde att fler än två värden felaktigt angavs på höger sida. Felet i ``__in`` krävde en :attr:`bilateral transformation <django.db.models.Transform.bilateral>`."
+    },
+    "previous_target": {
+      "other": "Uppslagen :lookup:`range` och :lookup:`in` var sårbara för SQL-injektion i frågor med alias eller nyckeltransformeringar som innehöll procenttecken. Felet i ``__range`` krävde att fler än två värden felaktigt angavs på höger sida. Felet i ``__in`` krävde en :attr:`bilateral transformering <django.db.models.Transform.bilateral>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:abe1b79434d2f73b66ce392978f4f33e:l:sv",
+    "source": {
+      "other": "The :lookup:`range` lookup now requires exactly two right-hand side values."
+    },
+    "target": {
+      "other": "Uppslagningen :lookup:`range` kräver nu exakt två värden på höger sida."
+    },
+    "previous_target": {
+      "other": "Uppslaget :lookup:`range` kräver nu exakt två värden på höger sida."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:51f403cc8857d68b534526172b1269ee:l:sv",
+    "source": {
+      "other": "Note that using percent signs in column aliases and key transforms was deprecated in Django 6.0 and is scheduled for removal in Django 2028."
+    },
+    "target": {
+      "other": "Observera att användning av procenttecken i kolumnalias och nyckeltransformationer fasades ut i Django 6.0 och planeras tas bort i Django 2028."
+    },
+    "previous_target": {
+      "other": "Observera att användning av procenttecken i kolumnalias och nyckeltransformeringar fasades ut i Django 6.0 och planeras tas bort i Django 2028."
+    },
+    "readback_verified": true
   }
 ]
