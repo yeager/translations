@@ -230681,5 +230681,291 @@
       "other": "Stöd för flera databaser"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:252d339c60df07ff25d71e621d9d7a2b:l:sv",
+    "source": {
+      "other": "However, a big part of the time taken to run a Django ``TestCase`` is consumed by the call to ``flush`` that ensures that you have a clean database at the end of each test run. If you have multiple databases, multiple flushes are required (one for each database), which can be a time consuming activity -- especially if your tests don't need to test multi-database activity."
+    },
+    "target": {
+      "other": "En stor del av tiden det tar att köra ett Django-``TestCase`` går åt till anropet till ``flush``, som ser till att databasen är tom efter varje testkörning. Om du använder flera databaser måste var och en tömmas. Det kan ta lång tid, särskilt om testerna inte behöver testa funktioner med flera databaser."
+    },
+    "previous_target": {
+      "other": "En stor del av den tid det tar att köra ett Django ``TestCase`` förbrukas dock av anropet till ``flush`` som säkerställer att du har en ren databas i slutet av varje testkörning. Om du har flera databaser krävs flera spolningar (en för varje databas), vilket kan vara en tidskrävande aktivitet - särskilt om dina tester inte behöver testa aktivitet i flera databaser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:163bf6bbc0960e9e847ae01fdfdc0567:l:sv",
+    "source": {
+      "other": "As an optimization, Django only flushes the ``default`` database at the end of each test run. If your setup contains multiple databases, and you have a test that requires every database to be clean, you can use the ``databases`` attribute on the test suite to request extra databases to be flushed."
+    },
+    "target": {
+      "other": "För att spara tid tömmer Django endast databasen ``default`` efter varje testkörning. Om konfigurationen innehåller flera databaser och ett test kräver att alla är tomma kan du ange fler databaser som ska tömmas med attributet ``databases`` i testklassen."
+    },
+    "previous_target": {
+      "other": "Som en optimering spolar Django bara databasen ``default`` i slutet av varje testkörning. Om din installation innehåller flera databaser och du har ett test som kräver att alla databaser är rena, kan du använda attributet ``databaser`` på testsviten för att begära att extra databaser spolas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03f4113508e97f6a29ec255448e2410c:l:sv",
+    "source": {
+      "other": "This test case class will flush the ``default`` and ``other`` test databases after running ``test_index_page_view``. You can also use ``'__all__'`` to specify that all of the test databases must be flushed."
+    },
+    "target": {
+      "other": "Den här testfallsklassen tömmer testdatabaserna ``default`` och ``other`` efter att ``test_index_page_view`` har körts. Ange ``'__all__'`` för att tömma alla testdatabaser."
+    },
+    "previous_target": {
+      "other": "Denna testfallsklass kommer att rensa testdatabaserna ``default`` och ``other`` efter att ha kört ``test_index_page_view``. Du kan också använda ``'__all__'`` för att ange att alla testdatabaser måste rensas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03e4201a02a1018206258e1e4c70ff56:l:sv",
+    "source": {
+      "other": "The ``databases`` flag also controls which databases the :attr:`TransactionTestCase.fixtures` are loaded into. By default, fixtures are only loaded into the ``default`` database."
+    },
+    "target": {
+      "other": "Attributet ``databases`` styr även vilka databaser som får :attr:`TransactionTestCase.fixtures`. Som standard läses fixtures bara in i databasen ``default``."
+    },
+    "previous_target": {
+      "other": "Flaggan ``databases`` styr också vilka databaser som :attr:`TransactionTestCase.fixtures` laddas in i. Som standard laddas fixturerna endast in i databasen ``default``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bc8902e476767b809a69a3693a17aabe:l:sv",
+    "source": {
+      "other": "Queries against databases not in ``databases`` will give assertion errors to prevent state leaking between tests."
+    },
+    "target": {
+      "other": "Frågor mot databaser som inte anges i ``databases`` ger ett kontrollfel. På så sätt förhindras att tillstånd läcker mellan tester."
+    },
+    "previous_target": {
+      "other": "Frågor mot databaser som inte finns i ``databaser`` kommer att ge assertionfel för att förhindra att tillstånd läcker mellan tester."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f5c6bc0476bcb89f01726f8d259b37a:l:sv",
+    "source": {
+      "other": "This test will only allow queries against the ``other`` database. Just like for :attr:`SimpleTestCase.databases` and :attr:`TransactionTestCase.databases`, the ``'__all__'`` constant can be used to specify that the test should allow queries to all databases."
+    },
+    "target": {
+      "other": "Det här testet tillåter endast frågor mot databasen ``other``. Precis som med :attr:`SimpleTestCase.databases` och :attr:`TransactionTestCase.databases` kan du ange konstanten ``'__all__'`` för att tillåta frågor mot alla databaser."
+    },
+    "previous_target": {
+      "other": "Detta test tillåter endast frågor mot databasen ``other``. Precis som för :attr:`SimpleTestCase.databases` och :attr:`TransactionTestCase.databases` kan konstanten ``'__all__'`` användas för att ange att testet ska tillåta frågor till alla databaser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:42dc56afa3fa2cd8c3b75ff4885b4fe2:l:sv",
+    "source": {
+      "other": "Overriding settings"
+    },
+    "target": {
+      "other": "Åsidosätt inställningar"
+    },
+    "previous_target": {
+      "other": "Åsidosätta inställningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a7263e3ebb7755e8445b8246c9b6daa1:l:sv",
+    "source": {
+      "other": "Use the functions below to temporarily alter the value of settings in tests. Don't manipulate ``django.conf.settings`` directly as Django won't restore the original values after such manipulations."
+    },
+    "target": {
+      "other": "Använd funktionerna nedan för att tillfälligt ändra inställningar i tester. Ändra inte ``django.conf.settings`` direkt, eftersom Django då inte återställer de ursprungliga värdena."
+    },
+    "previous_target": {
+      "other": "Använd funktionerna nedan för att tillfälligt ändra värdet på inställningar i tester. Manipulera inte ``django.conf.settings`` direkt eftersom Django inte kommer att återställa de ursprungliga värdena efter sådana manipulationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:84002471f973fb4b7af74fb69752fa55:l:sv",
+    "source": {
+      "other": "For testing purposes it's often useful to change a setting temporarily and revert to the original value after running the testing code. For this use case Django provides a standard :ref:`context manager <context-managers>` called :meth:`~django.test.SimpleTestCase.settings`, which can be used like this::"
+    },
+    "target": {
+      "other": "När du testar kan det vara praktiskt att tillfälligt ändra en inställning och sedan återställa det ursprungliga värdet. Django tillhandahåller kontexthanteraren :meth:`~django.test.SimpleTestCase.settings` för detta::"
+    },
+    "previous_target": {
+      "other": "För teständamål är det ofta användbart att ändra en inställning tillfälligt och återställa det ursprungliga värdet efter att testkoden har körts. För detta användningsfall erbjuder Django en standardiserad :ref:`kontexthanterare <context-managers>` med namnet :meth:`~django.test.SimpleTestCase.settings`, som kan användas så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1be97a6d991d0c41bc4ee59b087f1666:l:sv",
+    "source": {
+      "other": "This example will override the :setting:`LOGIN_URL` setting for the code in the ``with`` block and reset its value to the previous state afterward."
+    },
+    "target": {
+      "other": "Exemplet åsidosätter inställningen :setting:`LOGIN_URL` i ``with``-blocket och återställer sedan det tidigare värdet."
+    },
+    "previous_target": {
+      "other": "Detta exempel åsidosätter inställningen :setting:`LOGIN_URL` för koden i ``with``-blocket och återställer dess värde till det tidigare tillståndet efteråt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2035d7369359325334dd3fe6655b0fc:l:sv",
+    "source": {
+      "other": "It can prove unwieldy to redefine settings that contain a list of values. In practice, adding or removing values is often sufficient. Django provides the :meth:`~django.test.SimpleTestCase.modify_settings` context manager for easier settings changes::"
+    },
+    "target": {
+      "other": "Det kan vara omständligt att skriva om inställningar som innehåller en lista med värden. Ofta räcker det att lägga till eller ta bort värden. Django tillhandahåller kontexthanteraren :meth:`~django.test.SimpleTestCase.modify_settings` för att göra sådana ändringar enklare::"
+    },
+    "previous_target": {
+      "other": "Det kan vara krångligt att omdefiniera inställningar som innehåller en lista med värden. I praktiken är det ofta tillräckligt att lägga till eller ta bort värden. Django tillhandahåller kontexthanteraren :meth:`~django.test.SimpleTestCase.modify_settings` för enklare ändringar av inställningar::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13387fc7ec4d5b19f60ee8051cbc31c7:l:sv",
+    "source": {
+      "other": "For each action, you can supply either a list of values or a string. When the value already exists in the list, ``append`` and ``prepend`` have no effect; neither does ``remove`` when the value doesn't exist."
+    },
+    "target": {
+      "other": "För varje åtgärd kan du ange en lista med värden eller en sträng. ``append`` och ``prepend`` påverkar inte värden som redan finns i listan. ``remove`` har ingen effekt om värdet inte finns."
+    },
+    "previous_target": {
+      "other": "För varje åtgärd kan du ange antingen en lista med värden eller en sträng. När värdet redan finns i listan har ``append`` och ``prepend`` ingen effekt; det har inte heller ``remove`` när värdet inte finns."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:01ec61ce42d0949d58c8ed65c0ed6201:l:sv",
+    "source": {
+      "other": "In case you want to override a setting for a test method, Django provides the :func:`~django.test.override_settings` :term:`python:decorator`::"
+    },
+    "target": {
+      "other": "Om du vill åsidosätta en inställning för en testmetod kan du använda dekoratorn :func:`~django.test.override_settings`::"
+    },
+    "previous_target": {
+      "other": "Om du vill åsidosätta en inställning för en testmetod erbjuder Django :term:`python:decorator` :func:`~django.test.override_settings`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1e1cd81fe2cedfd1342932c97a703453:l:sv",
+    "source": {
+      "other": "The decorator can also be applied to :class:`~django.test.TestCase` classes::"
+    },
+    "target": {
+      "other": "Du kan också använda dekoratorn på klasser av typen :class:`~django.test.TestCase`::"
+    },
+    "previous_target": {
+      "other": "Dekoratorn kan också tillämpas på :class:`~django.test.TestCase`-klasser::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e35c5d8847401bb66c3266a89af0bc2:l:sv",
+    "source": {
+      "other": "Likewise, Django provides the :func:`~django.test.modify_settings` decorator::"
+    },
+    "target": {
+      "other": "Django tillhandahåller även dekoratorn :func:`~django.test.modify_settings`::"
+    },
+    "previous_target": {
+      "other": "På samma sätt tillhandahåller Django dekoratorn :func:`~django.test.modify_settings`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6adac6a89ff572fb9fd27f8e15167ac8:l:sv",
+    "source": {
+      "other": "The decorator can also be applied to test case classes::"
+    },
+    "target": {
+      "other": "Du kan även använda dekoratorn på testfallsklasser::"
+    },
+    "previous_target": {
+      "other": "Dekoratorn kan också tillämpas på testfallsklasser::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1bd0cedcb2bd2c3511907631f72ec5a9:l:sv",
+    "source": {
+      "other": "When given a class, these decorators modify the class directly and return it; they don't create and return a modified copy of it. So if you try to tweak the above examples to assign the return value to a different name than ``LoginTestCase`` or ``MiddlewareTestCase``, you may be surprised to find that the original test case classes are still equally affected by the decorator. For a given class, :func:`~django.test.modify_settings` is always applied after :func:`~django.test.override_settings`."
+    },
+    "target": {
+      "other": "När dekoratorerna används på en klass ändrar de klassen direkt och returnerar den. De skapar alltså ingen ändrad kopia. Om du ändrar exemplen ovan så att returvärdet tilldelas ett annat namn än ``LoginTestCase`` eller ``MiddlewareTestCase`` kan det därför verka överraskande att dekoratorn fortfarande påverkar originalklassen. För en klass tillämpas alltid :func:`~django.test.modify_settings` efter :func:`~django.test.override_settings`."
+    },
+    "previous_target": {
+      "other": "När de får en klass modifierar dessa dekoratorer klassen direkt och returnerar den; de skapar inte och returnerar en modifierad kopia av den. Så om du försöker justera ovanstående exempel för att tilldela returvärdet ett annat namn än ``LoginTestCase`` eller ``MiddlewareTestCase``, kan du bli förvånad över att upptäcka att de ursprungliga testfallsklasserna fortfarande påverkas lika mycket av dekoratorn. För en given klass tillämpas :func:`~django.test.modify_settings` alltid efter :func:`~django.test.override_settings`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d75f3e79fa9d72f698ddcd665e6d1ac8:l:sv",
+    "source": {
+      "other": "The settings file contains some settings that are only consulted during initialization of Django internals. If you change them with ``override_settings``, the setting is changed if you access it via the ``django.conf.settings`` module, however, Django's internals access it differently. Effectively, using :func:`~django.test.override_settings` or :func:`~django.test.modify_settings` with these settings is probably not going to do what you expect it to do."
+    },
+    "target": {
+      "other": "Vissa inställningar i inställningsfilen används bara när Djangos interna delar initieras. Om du ändrar dem med ``override_settings`` ändras värdet när du läser det via ``django.conf.settings``, men Djangos interna kod kommer åt inställningen på ett annat sätt. Därför ger :func:`~django.test.override_settings` och :func:`~django.test.modify_settings` troligen inte det resultat du förväntar dig för sådana inställningar."
+    },
+    "previous_target": {
+      "other": "Inställningsfilen innehåller vissa inställningar som endast konsulteras under initialisering av Django internals. Om du ändrar dem med ``override_settings`` ändras inställningen om du kommer åt den via modulen ``django.conf.settings``, men Djangos internals kommer åt den på ett annat sätt. Att använda :func:`~django.test.override_settings` eller :func:`~django.test.modify_settings` med dessa inställningar kommer förmodligen inte att göra vad du förväntar dig att det ska göra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:963bcf7376d4137081ed1c6b88f6a01f:l:sv",
+    "source": {
+      "other": "Finally, avoid aliasing your settings as module-level constants as ``override_settings()`` won't work on such values since they are only evaluated the first time the module is imported."
+    },
+    "target": {
+      "other": "Undvik slutligen att lagra inställningar som konstanter på modulnivå. ``override_settings()`` fungerar inte på sådana värden, eftersom de bara läses in första gången modulen importeras."
+    },
+    "previous_target": {
+      "other": "Slutligen bör du undvika att använda dina inställningar som konstanter på modulnivå eftersom ``override_settings()`` inte fungerar på sådana värden eftersom de bara utvärderas första gången modulen importeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9ac5f31bb43d04f7587ade123c43740d:l:sv",
+    "source": {
+      "other": "You can also simulate the absence of a setting by deleting it after settings have been overridden, like this::"
+    },
+    "target": {
+      "other": "Du kan också simulera att en inställning saknas genom att ta bort den efter att inställningarna har åsidosatts::"
+    },
+    "previous_target": {
+      "other": "Du kan också simulera att en inställning inte finns genom att radera den efter att inställningarna har åsidosatts, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab0f5854f0aabb434edf532f6e81c3ae:l:sv",
+    "source": {
+      "other": "When overriding settings, make sure to handle the cases in which your app's code uses a cache or similar feature that retains state even if the setting is changed. Django provides the :data:`django.test.signals.setting_changed` signal that lets you register callbacks to clean up and otherwise reset state when settings are changed."
+    },
+    "target": {
+      "other": "När du åsidosätter inställningar ska du tänka på att appkoden kan använda en cache eller liknande som behåller sitt tillstånd även efter att inställningen ändrats. Django har signalen :data:`django.test.signals.setting_changed`. Registrera återanrop med den för att rensa eller återställa tillstånd när inställningar ändras."
+    },
+    "previous_target": {
+      "other": "När du åsidosätter inställningar måste du se till att hantera de fall där din appkod använder en cache eller liknande funktion som behåller tillståndet även om inställningen ändras. Django tillhandahåller :data:`django.test.signals.setting_changed`-signalen som låter dig registrera återuppringningar för att städa upp och på annat sätt återställa tillståndet när inställningarna ändras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13644d183a830e752386f784d6f31b69:l:sv",
+    "source": {
+      "other": "Django itself uses this signal to reset various data:"
+    },
+    "target": {
+      "other": "Django använder själv signalen för att återställa olika data:"
+    },
+    "previous_target": {
+      "other": "Django själv använder denna signal för att återställa olika data:"
+    },
+    "readback_verified": true
   }
 ]
