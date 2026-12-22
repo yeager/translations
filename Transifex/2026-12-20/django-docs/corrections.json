@@ -185493,5 +185493,317 @@
       "other": ":pep:`249`, Python Database API Specification v2.0, kräver att autocommit initialt ska vara avstängt. Django åsidosätter denna standard och slår på autocommit."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f3d2bec8e3581789c8168d0ae911515e:l:sv",
+    "source": {
+      "other": "To avoid this, you can :ref:`deactivate the transaction management <deactivate-transaction-management>`, but it isn't recommended."
+    },
+    "target": {
+      "other": "Du kan undvika detta genom att :ref:`inaktivera transaktionshanteringen <deactivate-transaction-management>`, men det rekommenderas inte."
+    },
+    "previous_target": {
+      "other": "För att undvika detta kan du :ref:`avaktivera transaktionshanteringen <deactivate-transaction-management>`, men det rekommenderas inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a10a07fcc5c61b91f9e3f1948bb1a926:l:sv",
+    "source": {
+      "other": "Deactivating transaction management"
+    },
+    "target": {
+      "other": "Inaktivera transaktionshanteringen"
+    },
+    "previous_target": {
+      "other": "Avaktivera transaktionshantering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2419f8cc6582a29ccfe18109535de534:l:sv",
+    "source": {
+      "other": "You can totally disable Django's transaction management for a given database by setting :setting:`AUTOCOMMIT <DATABASE-AUTOCOMMIT>` to ``False`` in its configuration. If you do this, Django won't enable autocommit, and won't perform any commits. You'll get the regular behavior of the underlying database library."
+    },
+    "target": {
+      "other": "Du kan inaktivera Djangos transaktionshantering helt för en viss databas genom att ange :setting:`AUTOCOMMIT <DATABASE-AUTOCOMMIT>` som ``False`` i databasens konfiguration. Django aktiverar då inte autocommit och genomför inga transaktioner. I stället används databibliotekets vanliga beteende."
+    },
+    "previous_target": {
+      "other": "Du kan helt inaktivera Djangos transaktionshantering för en viss databas genom att ställa in :setting:`AUTOCOMMIT <DATABASE-AUTOCOMMIT>` till ``False`` i dess konfiguration. Om du gör detta kommer Django inte att aktivera autocommit och kommer inte att utföra några commits. Du kommer att få det vanliga beteendet hos det underliggande databasbiblioteket."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ddb8b84b8ec042d94c2935d79efe4e5c:l:sv",
+    "source": {
+      "other": "This requires you to commit explicitly every transaction, even those started by Django or by third-party libraries. Thus, this is best used in situations where you want to run your own transaction-controlling middleware or do something really strange."
+    },
+    "target": {
+      "other": "Då måste du uttryckligen genomföra varje transaktion, även sådana som startas av Django eller bibliotek från tredje part. Det passar bäst om du vill använda egen mellanprogramvara för att styra transaktionerna eller har ett ovanligt användningsfall."
+    },
+    "previous_target": {
+      "other": "Detta kräver att du uttryckligen bekräftar varje transaktion, även de som startas av Django eller av tredjepartsbibliotek. Därför används detta bäst i situationer där du vill köra din egen transaktionskontrollerande middleware eller göra något riktigt konstigt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:532b080dc4bf90ed6e8e1749f972143b:l:sv",
+    "source": {
+      "other": "Performing actions after commit"
+    },
+    "target": {
+      "other": "Utföra åtgärder efter att en transaktion genomförts"
+    },
+    "previous_target": {
+      "other": "Utföra åtgärder efter commit"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b2bcbb2b01ad3230886c89309cf2d786:l:sv",
+    "source": {
+      "other": "Sometimes you need to perform an action related to the current database transaction, but only if the transaction successfully commits. Examples might include a background task, an email notification, or a cache invalidation."
+    },
+    "target": {
+      "other": "Ibland behöver du utföra en åtgärd som hör till den aktuella databastransaktionen, men bara om transaktionen genomförs. Det kan till exempel vara att starta en bakgrundsuppgift, skicka ett e-postmeddelande eller ogiltigförklara cachelagrade data."
+    },
+    "previous_target": {
+      "other": "Ibland behöver du utföra en åtgärd som är relaterad till den aktuella databastransaktionen, men bara om transaktionen har överförts. Exempel på detta kan vara en bakgrundsuppgift, ett e-postmeddelande eller en inaktivering av cacheminnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59d80ebd1a197f1e3b28de8182cb33ce:l:sv",
+    "source": {
+      "other": ":func:`on_commit` allows you to register callbacks that will be executed after the open transaction is successfully committed:"
+    },
+    "target": {
+      "other": ":func:`on_commit` låter dig registrera funktioner som körs när den öppna transaktionen har genomförts:"
+    },
+    "previous_target": {
+      "other": ":func:`on_commit` gör det möjligt att registrera callbacks som kommer att utföras efter att den öppna transaktionen har bekräftats:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:24fa37e15166445280142683ee965695:l:sv",
+    "source": {
+      "other": "Pass a function, or any callable, to :func:`on_commit`::"
+    },
+    "target": {
+      "other": "Skicka en funktion eller ett annat anropsbart objekt till :func:`on_commit`::"
+    },
+    "previous_target": {
+      "other": "Skicka en funktion, eller en valfri anropsbar funktion, till :func:`on_commit`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:afe58cc11f9a32001c17bb119f231b31:l:sv",
+    "source": {
+      "other": "Callbacks will not be passed any arguments, but you can bind them with :func:`functools.partial`::"
+    },
+    "target": {
+      "other": "Funktionerna får inga argument, men du kan binda dem med :func:`functools.partial`::"
+    },
+    "previous_target": {
+      "other": "Callbacks får inte några argument, men du kan binda dem med :func:`functools.partial`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b5a27237f8e9f14c12f786fcda55d56f:l:sv",
+    "source": {
+      "other": "Callbacks are called after the open transaction is successfully committed. If the transaction is instead rolled back (typically when an unhandled exception is raised in an :func:`atomic` block), the callback will be discarded, and never called."
+    },
+    "target": {
+      "other": "Funktionerna anropas när den öppna transaktionen har genomförts. Om transaktionen i stället återställs, vanligtvis på grund av ett ohanterat undantag i ett :func:`atomic`-block, tas funktionen bort och anropas aldrig."
+    },
+    "previous_target": {
+      "other": "Callbacks anropas efter att den öppna transaktionen har bekräftats. Om transaktionen i stället rullas tillbaka (vanligtvis när ett ohanterat undantag uppstår i ett :func:`atomic`-block), kommer återkallelsen att kasseras och aldrig anropas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa45ec15acf59a6a33f02ce5af73cff5:l:sv",
+    "source": {
+      "other": "If you call ``on_commit()`` while there isn't an open transaction, the callback will be executed immediately."
+    },
+    "target": {
+      "other": "Om du anropar ``on_commit()`` när ingen transaktion är öppen körs funktionen direkt."
+    },
+    "previous_target": {
+      "other": "Om du anropar ``on_commit()`` medan det inte finns någon öppen transaktion, kommer återuppringningen att utföras omedelbart."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc05a0f436b8595ddf7675501bba9ebe:l:sv",
+    "source": {
+      "other": "It's sometimes useful to register callbacks that can fail. Passing ``robust=True`` allows the next callbacks to be executed even if the current one throws an exception. All errors derived from Python's ``Exception`` class are caught and logged to the ``django.db.backends.base`` logger."
+    },
+    "target": {
+      "other": "Ibland vill du registrera funktioner som kan misslyckas. Med ``robust=True`` körs nästa funktion även om den aktuella utlöser ett undantag. Alla fel som ärver från Pythons klass ``Exception`` fångas och loggas med loggaren ``django.db.backends.base``."
+    },
+    "previous_target": {
+      "other": "Det är ibland användbart att registrera callbacks som kan misslyckas. Genom att ange ``robust=True`` kan nästa callback utföras även om den aktuella callbacken ger upphov till ett undantag. Alla fel som härrör från Pythons klass ``Exception`` fångas upp och loggas till loggern ``django.db.backends.base``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d60fc3af25181eaa1f5ab8e9bc8fa53:l:sv",
+    "source": {
+      "other": "You can use :meth:`.TestCase.captureOnCommitCallbacks` to test callbacks registered with :func:`on_commit`."
+    },
+    "target": {
+      "other": "Du kan testa funktioner som registrerats med :func:`on_commit` genom att använda :meth:`.TestCase.captureOnCommitCallbacks`."
+    },
+    "previous_target": {
+      "other": "Du kan använda :meth:`.TestCase.captureOnCommitCallbacks` för att testa callbacks som registrerats med :func:`on_commit`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1367fce9f4558622712a97d1a652a184:l:sv",
+    "source": {
+      "other": "Savepoints (i.e. nested :func:`atomic` blocks) are handled correctly. That is, an :func:`on_commit` callable registered after a savepoint (in a nested :func:`atomic` block) will be called after the outer transaction is committed, but not if a rollback to that savepoint or any previous savepoint occurred during the transaction::"
+    },
+    "target": {
+      "other": "Återställningspunkter (det vill säga nästlade :func:`atomic`-block) hanteras korrekt. En funktion som registreras med :func:`on_commit` efter en återställningspunkt, alltså i ett nästlat :func:`atomic`-block, anropas när den yttre transaktionen genomförs. Den anropas däremot inte om transaktionen återställs till den återställningspunkten eller en tidigare återställningspunkt::"
+    },
+    "previous_target": {
+      "other": "Sparpunkter (d.v.s. nästlade :func:`atomic`-block) hanteras korrekt. Det vill säga, en :func:`on_commit` callable som registreras efter en savepoint (i ett nästlat :func:`atomic` block) kommer att anropas efter att den yttre transaktionen har committats, men inte om en rollback till den savepointen eller någon tidigare savepoint inträffade under transaktionen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:37f6ba0bbeba283814fc5d97cd1aa95b:l:sv",
+    "source": {
+      "other": "On the other hand, when a savepoint is rolled back (due to an exception being raised), the inner callable will not be called::"
+    },
+    "target": {
+      "other": "Om en återställningspunkt tas bort genom återställning efter ett undantag anropas inte den inre funktionen::"
+    },
+    "previous_target": {
+      "other": "Å andra sidan, när en sparpunkt rullas tillbaka (på grund av att ett undantag har uppstått), kommer den inre anropsbarheten inte att anropas:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e016e5411d03ae117fefef2ecd4892e5:l:sv",
+    "source": {
+      "other": "Order of execution"
+    },
+    "target": {
+      "other": "Körordning"
+    },
+    "previous_target": {
+      "other": "Verkställighetsordning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:acb2bfb997ce3e48ec3292880224826d:l:sv",
+    "source": {
+      "other": "On-commit functions for a given transaction are executed in the order they were registered."
+    },
+    "target": {
+      "other": "Funktioner som registrerats för en transaktion med on_commit körs i den ordning de registrerades."
+    },
+    "previous_target": {
+      "other": "On-commit-funktioner för en viss transaktion utförs i den ordning de registrerades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d6acd88ae55452174bff1baf0b88e332:l:sv",
+    "source": {
+      "other": "Exception handling"
+    },
+    "target": {
+      "other": "Undantagshantering"
+    },
+    "previous_target": {
+      "other": "Hantering av undantag"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:416456ff5b8d3added3cb7592bb96b6e:l:sv",
+    "source": {
+      "other": "If one on-commit function registered with ``robust=False`` within a given transaction raises an uncaught exception, no later registered functions in that same transaction will run. This is the same behavior as if you'd executed the functions sequentially yourself without :func:`on_commit`."
+    },
+    "target": {
+      "other": "Om en on_commit-funktion som registrerats med ``robust=False`` utlöser ett ofångat undantag körs inga senare registrerade funktioner för samma transaktion. Det fungerar på samma sätt som om du själv hade kört funktionerna i följd utan :func:`on_commit`."
+    },
+    "previous_target": {
+      "other": "Om en on-commit-funktion som registrerats med ``robust=False`` inom en viss transaktion ger upphov till ett undantag som inte fångats upp, kommer inga senare registrerade funktioner i samma transaktion att köras. Detta är samma beteende som om du själv hade kört funktionerna sekventiellt utan :func:`on_commit`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a3a5d411d1c3013848b677ef6e247821:l:sv",
+    "source": {
+      "other": "Timing of execution"
+    },
+    "target": {
+      "other": "När funktionerna körs"
+    },
+    "previous_target": {
+      "other": "Tidpunkt för verkställande"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d08682cb2049a80139ec1d3db88584e:l:sv",
+    "source": {
+      "other": "Your callbacks are executed *after* a successful commit, so a failure in a callback will not cause the transaction to roll back. They are executed conditionally upon the success of the transaction, but they are not *part* of the transaction. For the intended use cases (mail notifications, background tasks, etc.), this should be fine. If it's not (if your follow-up action is so critical that its failure should mean the failure of the transaction itself), then you don't want to use the :func:`on_commit` hook. Instead, you may want `two-phase commit`_ such as the :ref:`psycopg Two-Phase Commit protocol support <psycopg:two-phase-commit>` and the :pep:`optional Two-Phase Commit Extensions in the Python DB-API specification <249#optional-two-phase-commit-extensions>`."
+    },
+    "target": {
+      "other": "Funktionerna körs *efter* att transaktionen har genomförts. Ett fel i en funktion återställer därför inte transaktionen. Funktionerna körs bara om transaktionen lyckas, men ingår inte *i* transaktionen. Det fungerar bra för de avsedda användningsfallen, till exempel e-postaviseringar och bakgrundsuppgifter. Om en efterföljande åtgärd är så viktig att ett fel måste göra att transaktionen misslyckas ska du inte använda :func:`on_commit`. Överväg i stället `tvåfasbekräftelse`_, till exempel :ref:`psycops stöd för tvåfasbekräftelse <psycopg:two-phase-commit>` eller :pep:`tillägget för valfri tvåfasbekräftelse i Python DB-API-specifikationen <249#optional-two-phase-commit-extensions>`."
+    },
+    "previous_target": {
+      "other": "Dina callbacks exekveras *efter* en lyckad commit, så ett fel i en callback kommer inte att leda till att transaktionen rullas tillbaka. De exekveras villkorligt när transaktionen lyckas, men de är inte *del* av transaktionen. För de avsedda användningsfallen (e-postmeddelanden, bakgrundsuppgifter etc.) bör detta vara bra. Om det inte är det (om din uppföljningsåtgärd är så kritisk att dess misslyckande bör innebära att själva transaktionen misslyckas), då vill du inte använda :func:`on_commit`-hook. Istället kanske du vill ha `two-phase commit`_ som :ref:`psycopg Two-Phase Commit protocol support <psycopg:two-phase-commit>` och :pep:`optional Two-Phase Commit Extensions in the Python DB-API specification <249#optional-two-phase-commit-extensions>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b7a2b394c793f4cad930c728f672a2e:l:sv",
+    "source": {
+      "other": "Callbacks are not run until autocommit is restored on the connection following the commit (because otherwise any queries done in a callback would open an implicit transaction, preventing the connection from going back into autocommit mode)."
+    },
+    "target": {
+      "other": "Funktionerna körs först när autocommit har återställts för anslutningen efter att transaktionen genomförts. Annars skulle frågor i en funktion öppna en implicit transaktion och hindra anslutningen från att återgå till autocommit-läge."
+    },
+    "previous_target": {
+      "other": "Callbacks körs inte förrän autocommit återställs på anslutningen efter commit (eftersom alla frågor som görs i en callback annars skulle öppna en implicit transaktion och förhindra att anslutningen går tillbaka till autocommit-läge)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e7aa8403ba2a19fdf880ab721361d5d:l:sv",
+    "source": {
+      "other": "When in autocommit mode and outside of an :func:`atomic` block, the function will run immediately, not on commit."
+    },
+    "target": {
+      "other": "I autocommit-läge och utanför ett :func:`atomic`-block körs funktionen direkt, inte efter att en transaktion genomförts."
+    },
+    "previous_target": {
+      "other": "När funktionen är i autocommit-läge och utanför ett :func:`atomic`-block kommer den att köras omedelbart, inte vid commit."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c272491bf81dfd78c77f8a485255cb31:l:sv",
+    "source": {
+      "other": "On-commit functions only work with :ref:`autocommit mode <managing-autocommit>` and the :func:`atomic` (or :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>`) transaction API. Calling :func:`on_commit` when autocommit is disabled and you are not within an atomic block will result in an error."
+    },
+    "target": {
+      "other": "Funktioner som registreras med on_commit fungerar bara i :ref:`autocommit-läge <managing-autocommit>` och med transaktions-API:et :func:`atomic` (eller :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>`). Om du anropar :func:`on_commit` när autocommit är inaktiverat och inget atomic-block pågår utlöses ett fel."
+    },
+    "previous_target": {
+      "other": "On-commit-funktioner fungerar endast med :ref:`autocommit mode <managing-autocommit>` och :func:`atomic` (eller :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>`) transaktions-API. Om du anropar :func:`on_commit` när autocommit är inaktiverat och du inte befinner dig inom ett atomic block kommer det att resultera i ett fel."
+    },
+    "readback_verified": true
   }
 ]
