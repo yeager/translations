@@ -230096,5 +230096,291 @@
       "other": "Ett ``TransactionTestCase`` återställer databasen efter testkörningen genom att trunkera alla tabeller. Ett ``TransactionTestCase`` kan anropa commit och rollback och observera effekterna av dessa anrop på databasen."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64ed7cd93dba200d40c32b0139cfc9be:l:sv",
+    "source": {
+      "other": "A ``TestCase``, on the other hand, does not truncate tables after a test. Instead, it encloses the test code in a database transaction that is rolled back at the end of the test. This guarantees that the rollback at the end of the test restores the database to its initial state."
+    },
+    "target": {
+      "other": "``TestCase`` tömmer inte tabellerna efter ett test. I stället körs testkoden i en databastransaktion som återställs när testet är klart. Därmed återgår databasen till sitt ursprungliga tillstånd."
+    },
+    "previous_target": {
+      "other": "Ett ``TestCase`` trunkerar däremot inte tabeller efter ett test. Istället innesluts testkoden i en databastransaktion som rullas tillbaka i slutet av testet. Detta garanterar att rollback i slutet av testet återställer databasen till dess ursprungliga tillstånd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c3512eeab7e66f845510b80fa428dfef:l:sv",
+    "source": {
+      "other": "``TestCase`` running on a database that does not support rollback (e.g. MySQL with the MyISAM storage engine), and all instances of ``TransactionTestCase``, will roll back at the end of the test by deleting all data from the test database."
+    },
+    "target": {
+      "other": "Om ``TestCase`` körs mot en databas som inte stöder återställning av transaktioner, till exempel MySQL med lagringsmotorn MyISAM, töms testdatabasen efter testet. Detsamma gäller alla instanser av ``TransactionTestCase``."
+    },
+    "previous_target": {
+      "other": "``TestCase`` som körs på en databas som inte stöder rollback (t.ex. MySQL med lagringsmotorn MyISAM), och alla instanser av ``TransactionTestCase``, kommer att rulla tillbaka i slutet av testet genom att ta bort alla data från testdatabasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8fe64918059cb5a2f72a9cc54de853b1:l:sv",
+    "source": {
+      "other": "Apps :ref:`will not see their data reloaded <test-case-serialized-rollback>`; if you need this functionality (for example, third-party apps should enable this) you can set ``serialized_rollback = True`` inside the ``TestCase`` body."
+    },
+    "target": {
+      "other": "Appar :ref:`får inte sina data inlästa på nytt <test-case-serialized-rollback>`. Om du behöver den funktionen, till exempel i en app från tredje part, anger du ``serialized_rollback = True`` i ``TestCase``-klassen."
+    },
+    "previous_target": {
+      "other": "Appar :ref:`kommer inte att se sina data laddas om <test-case-serialized-rollback>`; om du behöver den här funktionen (till exempel bör tredjepartsappar aktivera detta) kan du ställa in ``serialized_rollback = True`` i ``TestCase``-kroppen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:76387dc1c05bca24c1e7ccaaa8b5f436:l:sv",
+    "source": {
+      "other": "``TestCase``"
+    },
+    "target": {
+      "other": "``TestCase``"
+    },
+    "previous_target": {
+      "other": "``TestCase``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dfce284746d2c2287171e5210e39797e:l:sv",
+    "source": {
+      "other": "The class:"
+    },
+    "target": {
+      "other": "Klassen:"
+    },
+    "previous_target": {
+      "other": "Klassen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:487c98bbb7100d6a7ca682645a779490:l:sv",
+    "source": {
+      "other": "Wraps the tests within two nested :func:`~django.db.transaction.atomic` blocks: one for the whole class and one for each test. Therefore, if you want to test some specific database transaction behavior, use :class:`TransactionTestCase`."
+    },
+    "target": {
+      "other": "Kör testerna inuti två nästlade :func:`~django.db.transaction.atomic`-block: ett för hela klassen och ett för varje test. Använd därför :class:`TransactionTestCase` om du behöver testa ett visst beteende hos databastransaktioner."
+    },
+    "previous_target": {
+      "other": "Omsluter testerna i två nästlade :func:`~django.db.transaction.atomic`-block: ett för hela klassen och ett för varje test. Därför, om du vill testa något specifikt databas transaktionsbeteende, använd :class:`TransactionTestCase`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b64287d3ae16c3ee78bddb9bb0129ad7:l:sv",
+    "source": {
+      "other": "It also provides an additional method:"
+    },
+    "target": {
+      "other": "Klassen har även följande metod:"
+    },
+    "previous_target": {
+      "other": "Det ger också en ytterligare metod:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:58634e60f158bc23982b46492dbca2bc:l:sv",
+    "source": {
+      "other": "The class-level ``atomic`` block described above allows the creation of initial data at the class level, once for the whole ``TestCase``. This technique allows for faster tests as compared to using ``setUp()``."
+    },
+    "target": {
+      "other": "Det ``atomic``-block på klassnivå som beskrivs ovan gör att du kan skapa grunddata en gång för hela ``TestCase``-klassen. Det går snabbare än att använda ``setUp()``."
+    },
+    "previous_target": {
+      "other": "Det ``atomiska`` block på klassnivå som beskrivs ovan gör det möjligt att skapa initialdata på klassnivå, en gång för hela ``TestCase``. Denna teknik möjliggör snabbare tester jämfört med att använda ``setUp()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c39ed71a70a4a2df1a9639ea41557d8:l:sv",
+    "source": {
+      "other": "Note that if the tests are run on a database with no transaction support (for instance, MySQL with the MyISAM engine), ``setUpTestData()`` will be called before each test, negating the speed benefits."
+    },
+    "target": {
+      "other": "Om testerna körs mot en databas utan stöd för transaktioner, till exempel MySQL med MyISAM-motorn, anropas ``setUpTestData()`` före varje test. Då uteblir prestandavinsten."
+    },
+    "previous_target": {
+      "other": "Observera att om testerna körs på en databas utan transaktionsstöd (t.ex. MySQL med MyISAM-motorn) kommer ``setUpTestData()`` att anropas före varje test, vilket upphäver hastighetsfördelarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a11e03d6dec2abd8fd7cfbacabf54ee0:l:sv",
+    "source": {
+      "other": "Objects assigned to class attributes in ``setUpTestData()`` must support creating deep copies with :func:`copy.deepcopy` in order to isolate them from alterations performed by each test methods."
+    },
+    "target": {
+      "other": "Objekt som tilldelas klassattribut i ``setUpTestData()`` måste kunna djupkopieras med :func:`copy.deepcopy`. Då isoleras de från ändringar som görs i testmetoderna."
+    },
+    "previous_target": {
+      "other": "Objekt som tilldelas klassattribut i ``setUpTestData()`` måste stödja att skapa djupa kopior med :func:`copy.deepcopy` för att isoleras från ändringar som görs av varje testmetod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:660ee14abc765f790797a7883450790f:l:sv",
+    "source": {
+      "other": "Returns a context manager that captures :func:`transaction.on_commit() <django.db.transaction.on_commit>` callbacks for the given database connection. It returns a list that contains, on exit of the context, the captured callback functions. From this list you can make assertions on the callbacks or call them to invoke their side effects, emulating a commit."
+    },
+    "target": {
+      "other": "Returnerar en kontexthanterare som fångar upp återanrop från :func:`transaction.on_commit() <django.db.transaction.on_commit>` för den angivna databasanslutningen. När kontexthanteraren avslutas returneras en lista med de fångade funktionerna. Du kan kontrollera funktionerna eller anropa dem för att utlösa bieffekterna och simulera att transaktionen slutförs."
+    },
+    "previous_target": {
+      "other": "Returnerar en kontexthanterare som fångar upp :func:`transaction.on_commit() <django.db.transaction.on_commit>` callbacks för den angivna databasanslutningen. Den returnerar en lista som innehåller, vid avslutning av kontexten, de fångade återuppringningsfunktionerna. Från den här listan kan du göra påståenden om återuppringningarna eller anropa dem för att åberopa deras sidoeffekter, vilket emulerar en commit."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e157eb79be1f9690ce76899e5fb0064:l:sv",
+    "source": {
+      "other": "``using`` is the alias of the database connection to capture callbacks for."
+    },
+    "target": {
+      "other": "``using`` är aliaset för databasanslutningen vars återanrop ska fångas upp."
+    },
+    "previous_target": {
+      "other": "``using`` är aliaset för den databasanslutning för vilken återuppringningar ska registreras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e27d21931d400289f04be44afde85f8:l:sv",
+    "source": {
+      "other": "If ``execute`` is ``True``, all the callbacks will be called as the context manager exits, if no exception occurred. This emulates a commit after the wrapped block of code."
+    },
+    "target": {
+      "other": "Om ``execute`` är ``True`` anropas alla funktioner när kontexthanteraren avslutas, förutsatt att inget undantag har uppstått. Det simulerar att transaktionen slutförs efter det omslutna kodblocket."
+    },
+    "previous_target": {
+      "other": "Om ``execute`` är ``True`` kommer alla callbacks att anropas när kontexthanteraren avslutas, om inget undantag inträffade. Detta emulerar en commit efter det omslutna kodblocket."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:692e367bf08b31ad14f17a5569b28648:l:sv",
+    "source": {
+      "other": "``LiveServerTestCase``"
+    },
+    "target": {
+      "other": "``LiveServerTestCase``"
+    },
+    "previous_target": {
+      "other": "``LiveServerTestCase``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31ab41883dfcd95cb6d3f7010e2d8736:l:sv",
+    "source": {
+      "other": "``LiveServerTestCase`` does basically the same as :class:`~django.test.TransactionTestCase` with one extra feature: it launches a live Django server in the background on setup, and shuts it down on teardown. This allows the use of automated test clients other than the :ref:`Django dummy client <test-client>` such as, for example, the Selenium_ client, to execute a series of functional tests inside a browser and simulate a real user's actions."
+    },
+    "target": {
+      "other": "``LiveServerTestCase`` fungerar i stort sett som :class:`~django.test.TransactionTestCase`, men startar dessutom en Django-server i bakgrunden när testet förbereds och stänger av den när testet avslutas. Då kan du använda andra automatiserade testklienter än :ref:`Djangos testklient <test-client>`, till exempel Selenium_, för att köra funktionstester i en webbläsare och simulera en användares handlingar."
+    },
+    "previous_target": {
+      "other": "``LiveServerTestCase`` gör i princip samma sak som :class:`~django.test.TransactionTestCase` med en extra funktion: den startar en live Django-server i bakgrunden vid installationen och stänger av den vid nedmonteringen. Detta gör det möjligt att använda andra automatiserade testklienter än :ref:`Django dummy client <test-client>` som till exempel Selenium_-klienten, för att utföra en serie funktionella tester i en webbläsare och simulera en riktig användares handlingar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d70d2a5b4adeae374b654880647fb13e:l:sv",
+    "source": {
+      "other": "The live server listens on ``localhost`` and binds to port 0 which uses a free port assigned by the operating system. The server's URL can be accessed with ``self.live_server_url`` during the tests."
+    },
+    "target": {
+      "other": "Live-servern lyssnar på ``localhost`` och använder port 0. Då tilldelar operativsystemet den en ledig port. Under testerna kommer du åt serverns URL via ``self.live_server_url``."
+    },
+    "previous_target": {
+      "other": "Live-servern lyssnar på ``localhost`` och binder till port 0 som använder en fri port som tilldelas av operativsystemet. Serverns URL kan nås med ``self.live_server_url`` under testerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:838af945190669645f2af732df41c0ac:l:sv",
+    "source": {
+      "other": "To demonstrate how to use ``LiveServerTestCase``, let's write a Selenium test. First of all, you need to install the :pypi:`selenium` package:"
+    },
+    "target": {
+      "other": "Så här använder du ``LiveServerTestCase`` i ett Selenium-test. Installera först paketet :pypi:`selenium`:"
+    },
+    "previous_target": {
+      "other": "För att visa hur man använder ``LiveServerTestCase``, låt oss skriva ett Selenium-test. Först och främst måste du installera paketet :pypi:`selenium`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3583f295cc48f3dd9ebd90acd4501488:l:sv",
+    "source": {
+      "other": "Then, add a ``LiveServerTestCase``-based test to your app's tests module (for example: ``myapp/tests.py``). For this example, we'll assume you're using the :mod:`~django.contrib.staticfiles` app and want to have static files served during the execution of your tests similar to what we get at development time with ``DEBUG=True``, i.e. without having to collect them using :djadmin:`collectstatic`. We'll use the  :class:`~django.contrib.staticfiles.testing.StaticLiveServerTestCase` subclass which provides that functionality. Replace it with ``django.test.LiveServerTestCase`` if you don't need that."
+    },
+    "target": {
+      "other": "Lägg sedan till ett test som ärver från ``LiveServerTestCase`` i appens testmodul, till exempel ``myapp/tests.py``. I det här exemplet använder du appen :mod:`~django.contrib.staticfiles` och vill att statiska filer ska levereras under testkörningen, på samma sätt som under utveckling med ``DEBUG=True``. Då behöver du inte samla in dem med :djadmin:`collectstatic`. Använd underklassen :class:`~django.contrib.staticfiles.testing.StaticLiveServerTestCase`, som ger det stödet. Om du inte behöver funktionen använder du ``django.test.LiveServerTestCase`` i stället."
+    },
+    "previous_target": {
+      "other": "Lägg sedan till ett ``LiveServerTestCase``-baserat test i din apps testmodul (till exempel: ``myapp/tests.py``). I det här exemplet antar vi att du använder :mod:`~django.contrib.staticfiles`-appen och vill ha statiska filer serverade under körningen av dina tester liknande det vi får vid utvecklingstid med ``DEBUG=True``, dvs. utan att behöva samla in dem med :djadmin:`collectstatic`. Vi kommer att använda :class:`~django.contrib.staticfiles.testing.StaticLiveServerTestCase` subklassen som tillhandahåller den funktionaliteten. Ersätt den med ``django.test.LiveServerTestCase`` om du inte behöver det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c9f46037c0646bc5847a3c1560b7fb35:l:sv",
+    "source": {
+      "other": "The code for this test may look as follows::"
+    },
+    "target": {
+      "other": "Testkoden kan se ut så här::"
+    },
+    "previous_target": {
+      "other": "Koden för detta test kan se ut på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d04960c0a3ca368e9eef5577a4320f0:l:sv",
+    "source": {
+      "other": "Finally, you may run the test as follows:"
+    },
+    "target": {
+      "other": "Kör sedan testet så här:"
+    },
+    "previous_target": {
+      "other": "Slutligen kan du köra testet på följande sätt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:86f019e43c668a003f106248883d6efa:l:sv",
+    "source": {
+      "other": "This example will automatically open Firefox then go to the login page, enter the credentials and press the \"Log in\" button. Selenium offers other drivers in case you do not have Firefox installed or wish to use another browser. The example above is just a tiny fraction of what the Selenium client can do; check out the `full reference`_ for more details."
+    },
+    "target": {
+      "other": "Exemplet öppnar Firefox automatiskt, går till inloggningssidan, fyller i inloggningsuppgifterna och trycker på knappen ”Logga in”. Om Firefox inte är installerat eller om du vill använda en annan webbläsare kan du välja en annan Selenium-drivrutin. Exemplet visar bara en liten del av vad Selenium-klienten kan göra. Mer information finns i `den fullständiga referensen`_."
+    },
+    "previous_target": {
+      "other": "Detta exempel kommer automatiskt att öppna Firefox och sedan gå till inloggningssidan, ange inloggningsuppgifterna och trycka på knappen \"Logga in\". Selenium erbjuder andra drivrutiner om du inte har Firefox installerat eller vill använda en annan webbläsare. Exemplet ovan är bara en liten bråkdel av vad Selenium-klienten kan göra; kolla in `full reference`_ för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:17a6e278b0ddeb344cef8fd0d6ea3065:l:sv",
+    "source": {
+      "other": "The tricky thing here is that there's really no such thing as a \"page load,\" especially in modern web apps that generate HTML dynamically after the server generates the initial document. So, checking for the presence of ``<body>`` in the response might not necessarily be appropriate for all use cases. Please refer to the `Selenium FAQ`_ and `Selenium documentation`_ for more information."
+    },
+    "target": {
+      "other": "Det knepiga är att någon tydlig ”sidinläsning” egentligen inte finns, särskilt i moderna webbappar som skapar HTML dynamiskt efter att servern har skickat det första dokumentet. Därför passar det inte alltid att kontrollera om ``<body>`` finns i svaret. Mer information finns i `Seleniums vanliga frågor`_ och `Selenium-dokumentationen`_."
+    },
+    "previous_target": {
+      "other": "Det knepiga här är att det egentligen inte finns något sådant som en \"sidladdning\", särskilt i moderna webbappar som genererar HTML dynamiskt efter att servern har genererat det ursprungliga dokumentet. Så att kontrollera om ``<body>`` finns i svaret är inte nödvändigtvis lämpligt för alla användningsfall. Mer information finns i `Selenium FAQ`_ och `Selenium documentation`_."
+    },
+    "readback_verified": true
   }
 ]
