@@ -144244,5 +144244,174 @@
       "other": ":attr:`~django.contrib.admin.ModelAdmin.list_display` använder nu booleska ikoner för booleska fält i relaterade modeller."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a608a4873137d66c4e92d3d5fc8e70e:l:sv",
+    "source": {
+      "other": ":attr:`.Permission.name` and :attr:`.Permission.codename` values are now renamed when renaming models via a migration."
+    },
+    "target": {
+      "other": "Värdena för :attr:`.Permission.name` och :attr:`.Permission.codename` byts nu också när modeller döps om genom en migrering."
+    },
+    "previous_target": {
+      "other": "Värdena för :attr:`.Permission.name` och :attr:`.Permission.codename` byter nu namn när modeller byter namn genom en migrering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9e577d4fbd6ca052b490be3c1e1a8d40:l:sv",
+    "source": {
+      "other": "The new :attr:`.Permission.user_perm_str` property returns the string suitable to use with :meth:`.User.has_perm`."
+    },
+    "target": {
+      "other": "Den nya egenskapen :attr:`.Permission.user_perm_str` returnerar en sträng som lämpar sig för användning med :meth:`.User.has_perm`."
+    },
+    "previous_target": {
+      "other": "Den nya egenskapen :attr:`.Permission.user_perm_str` returnerar strängen som passar för användning med :meth:`.User.has_perm`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0478cf30f759e54d69472c02077e21d6:l:sv",
+    "source": {
+      "other": "The new :lookup:`num_dimensions` lookup and :class:`NumDimensions() <django.contrib.gis.db.models.functions.NumDimensions>` database function allow filtering geometries by the number of dimensions on PostGIS and SpatiaLite."
+    },
+    "target": {
+      "other": "Det nya uppslaget :lookup:`num_dimensions` och databasfunktionen :class:`NumDimensions() <django.contrib.gis.db.models.functions.NumDimensions>` gör det möjligt att filtrera geometrier efter antal dimensioner i PostGIS och SpatiaLite."
+    },
+    "previous_target": {
+      "other": "Det nya uppslaget :lookup:`num_dimensions` och databasfunktionen :class:`NumDimensions() <django.contrib.gis.db.models.functions.NumDimensions>` möjliggör filtrering av geometrier efter antalet dimensioner i PostGIS och SpatiaLite."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1238d115f83d936a410c1255686294c8:l:sv",
+    "source": {
+      "other": "The new :ttag:`csp_nonce_attr` template tag renders the CSP nonce attribute on ``<script>`` and ``<link>`` elements, or renders a :class:`~django.forms.Media` object's assets with the nonce applied, when the :func:`~django.template.context_processors.csp` context processor is configured. See :ref:`csp-nonce` for details."
+    },
+    "target": {
+      "other": "Den nya malltaggen :ttag:`csp_nonce_attr` återger CSP-nonceattributet på elementen ``<script>`` och ``<link>``. Om kontextprocessorn :func:`~django.template.context_processors.csp` är konfigurerad återger den också resurserna för ett :class:`~django.forms.Media`-objekt med nonceattributet tillagt. Se :ref:`csp-nonce` för mer information."
+    },
+    "previous_target": {
+      "other": "Den nya malltaggen :ttag:`csp_nonce_attr` återger CSP-nonceattributet på elementen ``<script>`` och ``<link>``, eller återger resurserna för ett :class:`~django.forms.Media`-objekt med noncen tillämpad, när kontextprocessorn :func:`~django.template.context_processors.csp` är konfigurerad. Se :ref:`csp-nonce` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f0ee78ce5bdafb5332f8c4c710e7d823:l:sv",
+    "source": {
+      "other": "A new ``security.W027`` system check warns when :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` is enabled with ``CSP.NONCE`` in a CSP policy but ``django.template.context_processors.csp`` is not configured."
+    },
+    "target": {
+      "other": "En ny systemkontroll, ``security.W027``, varnar om :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` är aktiverad och en CSP-policy innehåller ``CSP.NONCE``, men ``django.template.context_processors.csp`` inte är konfigurerad."
+    },
+    "previous_target": {
+      "other": "En ny systemkontroll, ``security.W027``, varnar när :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` är aktiverad med ``CSP.NONCE`` i en CSP-policy men ``django.template.context_processors.csp`` inte är konfigurerad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f53a1a7a8db7047a165746a0fffd9c49:l:sv",
+    "source": {
+      "other": "A new ``mail.E001`` deployment-only system check prevents using one of Django's email backends that is not intended for production use in the ``'default'`` :setting:`MAILERS` entry."
+    },
+    "target": {
+      "other": "En ny systemkontroll som endast körs vid driftsättning, ``mail.E001``, förhindrar att en e-postmotor från Django som inte är avsedd för produktionsbruk används i posten ``'default'`` i :setting:`MAILERS`."
+    },
+    "previous_target": {
+      "other": "En ny systemkontroll endast för driftsättning, ``mail.E001``, förhindrar användning av en av Djangos e-postbackendar som inte är avsedd för produktion i posten ``'default'`` i :setting:`MAILERS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c64ec9e30d87b3734ccb3dbadc4096f3:l:sv",
+    "source": {
+      "other": "A new ``mail.W001`` system check warns when :setting:`MAILERS` is defined but does not include a ``'default'`` entry."
+    },
+    "target": {
+      "other": "En ny systemkontroll, ``mail.W001``, varnar om :setting:`MAILERS` är definierat men saknar posten ``'default'``."
+    },
+    "previous_target": {
+      "other": "En ny systemkontroll, ``mail.W001``, varnar när :setting:`MAILERS` är definierat men inte innehåller en post ``'default'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6cca6361b598704218925ba1a8eef9d4:l:sv",
+    "source": {
+      "other": "The new constant ``django.db.models.fields.BLANK_CHOICE_LABEL`` defines a more accessible and translatable default label for the blank choice in forms, which is appended to most ``choices`` lists. The transitional setting :setting:`USE_BLANK_CHOICE_DASH` allows you to revert back to the old default label."
+    },
+    "target": {
+      "other": "Den nya konstanten ``django.db.models.fields.BLANK_CHOICE_LABEL`` definierar en mer tillgänglig och översättningsbar standardetikett för det tomma alternativet i formulär. Etiketten läggs till i de flesta ``choices``-listor. Med övergångsinställningen :setting:`USE_BLANK_CHOICE_DASH` kan du återgå till den tidigare standardetiketten."
+    },
+    "previous_target": {
+      "other": "Den nya konstanten ``django.db.models.fields.BLANK_CHOICE_LABEL`` definierar en mer tillgänglig och översättningsbar standardetikett för det tomma valet i formulär, som läggs till i de flesta ``choices``-listor. Övergångsinställningen :setting:`USE_BLANK_CHOICE_DASH` låter dig återgå till den tidigare standardetiketten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a46369631363653b98d9cd67ffa5c7cf:l:sv",
+    "source": {
+      "other": "The new :attr:`.RedirectView.preserve_request` attribute allows preserving the HTTP method and body during redirects, using 307/308 status codes instead of 302/301."
+    },
+    "target": {
+      "other": "Det nya attributet :attr:`.RedirectView.preserve_request` gör det möjligt att bevara HTTP-metoden och begärans innehåll vid omdirigeringar genom att använda statuskoderna 307/308 i stället för 302/301."
+    },
+    "previous_target": {
+      "other": "Det nya attributet :attr:`.RedirectView.preserve_request` möjliggör bevarande av HTTP-metoden och brödtexten vid omdirigeringar, med statuskoderna 307/308 i stället för 302/301."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b2fa7d3f97d9ab2128fa976d196518f5:l:sv",
+    "source": {
+      "other": "Management commands now set :class:`~argparse.ArgumentParser`\\'s ``suggest_on_error`` argument to ``True`` by default on Python 3.14, enabling suggestions for incorrectly typed subcommand names and argument choices."
+    },
+    "target": {
+      "other": "Administrationskommandon anger nu som standard argumentet ``suggest_on_error`` för :class:`~argparse.ArgumentParser` till ``True`` i Python 3.14. Därmed visas förslag på rätt stavning av underkommandon och argumentval."
+    },
+    "previous_target": {
+      "other": "Hantera kommandon anger nu som standard argumentet ``suggest_on_error`` för :class:`~argparse.ArgumentParser` till ``True`` i Python 3.14, vilket aktiverar förslag för felstavade namn på underkommandon och argumentval."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c948eab90d53aaca8e0b613c383ceac4:l:sv",
+    "source": {
+      "other": "The :djadmin:`loaddata` command now calls :data:`~django.db.models.signals.m2m_changed` signals with ``raw=True`` when loading fixtures."
+    },
+    "target": {
+      "other": "Kommandot :djadmin:`loaddata` skickar nu signalerna :data:`~django.db.models.signals.m2m_changed` med ``raw=True`` när det läser in fixturer."
+    },
+    "previous_target": {
+      "other": "Kommandot :djadmin:`loaddata` anropar nu signaler för :data:`~django.db.models.signals.m2m_changed` med ``raw=True`` vid inläsning av fixturer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:59d823c051cc7d2d5ee8a77fa2812cf0:l:sv",
+    "source": {
+      "other": "The :djadmin:`sendtestemail` command now supports a :option:`--using <sendtestemail --using>` option to specify the :setting:`MAILERS` alias."
+    },
+    "target": {
+      "other": "Kommandot :djadmin:`sendtestemail` stöder nu alternativet :option:`--using <sendtestemail --using>` för att ange ett alias i :setting:`MAILERS`."
+    },
+    "previous_target": {
+      "other": "Kommandot :djadmin:`sendtestemail` stöder nu alternativet :option:`--using <sendtestemail --using>` för att ange aliaset för :setting:`MAILERS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea82ce83c1c60b15df6502b62d70e1e6:l:sv",
+    "source": {
+      "other": "The new :class:`~django.db.models.JSONNull` expression provides an explicit way to represent the JSON scalar ``null``. It can be used when saving a top-level :class:`~django.db.models.JSONField` value, or querying for top-level or nested JSON ``null`` values. See :ref:`storing-and-querying-for-none` for usage examples and some caveats."
+    },
+    "target": {
+      "other": "Det nya uttrycket :class:`~django.db.models.JSONNull` ger ett uttryckligt sätt att representera JSON-skalären ``null``. Det kan användas när ett toppnivåvärde för :class:`~django.db.models.JSONField` sparas eller när man söker efter JSON-värdet ``null`` på toppnivå eller inuti kapslade strukturer. Se :ref:`storing-and-querying-for-none` för användningsexempel och vissa förbehåll."
+    },
+    "previous_target": {
+      "other": "Det nya uttrycket :class:`~django.db.models.JSONNull` ger ett uttryckligt sätt att representera JSON-skalären ``null``. Det kan användas när ett toppnivåvärde för :class:`~django.db.models.JSONField` sparas, eller vid frågor efter toppnivå- eller kapslade JSON-värden ``null``. Se :ref:`storing-and-querying-for-none` för användningsexempel och vissa förbehåll."
+    },
+    "readback_verified": true
   }
 ]
