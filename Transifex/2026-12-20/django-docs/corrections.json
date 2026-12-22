@@ -144556,5 +144556,122 @@
       "other": "Sätt det nya attributet ``DatabaseFeatures.supports_inspectdb`` till ``False`` om hanteringskommandot inte stöds."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e6458db4bf2ce85b3422dce61d792f7:l:sv",
+    "source": {
+      "other": "The ``wide`` class is removed, as it was made obsolete by the new layout."
+    },
+    "target": {
+      "other": "Klassen ``wide`` har tagits bort eftersom den blev överflödig med den nya layouten."
+    },
+    "previous_target": {
+      "other": "Klassen ``wide`` har tagits bort eftersom den blev föråldrad av den nya layouten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b5a790523493bce90036ae63cebf6dc:l:sv",
+    "source": {
+      "other": "The ``object-tools`` block is hoisted out of the ``content`` block in forms."
+    },
+    "target": {
+      "other": "Blocket ``object-tools`` har lyfts ut ur blocket ``content`` i formulären."
+    },
+    "previous_target": {
+      "other": "Blocket ``object-tools`` har flyttats ut ur blocket ``content`` i formulär."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:80b14b15132fb8fd1292f9f024c3f29d:l:sv",
+    "source": {
+      "other": "In order to improve accessibility, the admin's breadcrumbs are now rendered as ``<li>`` elements within an ``<ol>`` instead of ``<div>`` elements. The breadcrumb for the current page is now marked with ``aria-current=\"page\"``."
+    },
+    "target": {
+      "other": "För bättre tillgänglighet återges adminsidans brödsmulenavigering nu med ``<li>``-element inuti ett ``<ol>`` i stället för med ``<div>``-element. Brödsmulan för den aktuella sidan markeras nu med ``aria-current=\"page\"``."
+    },
+    "previous_target": {
+      "other": "För bättre tillgänglighet återges adminsidans brödsmulenavigering nu som ``<li>``-element i ett ``<ol>`` i stället för som ``<div>``-element. Den aktuella sidan markeras nu med ``aria-current=\"page\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3a0da0603a00633a16d879b6f5b38556:l:sv",
+    "source": {
+      "other": "Top-level elements set to ``None`` in an :class:`~django.contrib.postgres.fields.ArrayField` with a :class:`~django.db.models.JSONField` base field are now saved as SQL ``NULL`` instead of the JSON ``null`` primitive. This matches the behavior of a standalone :class:`~django.db.models.JSONField` when storing ``None`` values."
+    },
+    "target": {
+      "other": "Element på toppnivå i ett :class:`~django.contrib.postgres.fields.ArrayField` med ett :class:`~django.db.models.JSONField` som bastyp, och som har värdet ``None``, sparas nu som SQL ``NULL`` i stället för som JSON-primitiven ``null``. Detta motsvarar beteendet när ett fristående :class:`~django.db.models.JSONField` lagrar värdet ``None``."
+    },
+    "previous_target": {
+      "other": "Element på toppnivå som sätts till ``None`` i ett :class:`~django.contrib.postgres.fields.ArrayField` med ett :class:`~django.db.models.JSONField` som basfält sparas nu som SQL ``NULL`` i stället för JSON-primitiven ``null``. Detta motsvarar beteendet för ett fristående :class:`~django.db.models.JSONField` när ``None``-värden lagras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:67e2c4b44cf9a122ad16449b33990c32:l:sv",
+    "source": {
+      "other": ":meth:`.EmailMessage.send` no longer sets the ``connection`` property on the ``EmailMessage``. (This behavior was never documented. The ``send()`` method will still *use* a ``connection`` that is set on the message before sending.)"
+    },
+    "target": {
+      "other": ":meth:`.EmailMessage.send` sätter inte längre egenskapen ``connection`` på ``EmailMessage``. (Detta beteende har aldrig dokumenterats. Metoden ``send()`` använder fortfarande en ``connection`` som har angetts för meddelandet före sändningen.)"
+    },
+    "previous_target": {
+      "other": ":meth:`.EmailMessage.send` anger inte längre egenskapen ``connection`` på ``EmailMessage``. (Detta beteende har aldrig dokumenterats. Metoden ``send()`` kommer fortfarande att *använda* en ``connection`` som har angetts på meddelandet före sändning.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1e2d35491e009dc7ac0d245fa89d069a:l:sv",
+    "source": {
+      "other": ":meth:`~.QuerySet.first` and :meth:`~.QuerySet.last` no longer order by the primary key when a ``QuerySet``'s ordering has been forcibly cleared by calling :meth:`~.QuerySet.order_by` with no arguments."
+    },
+    "target": {
+      "other": ":meth:`~.QuerySet.first` och :meth:`~.QuerySet.last` sorterar inte längre efter primärnyckeln när sorteringen för en ``QuerySet`` har rensats uttryckligen genom att :meth:`~.QuerySet.order_by` anropas utan argument."
+    },
+    "previous_target": {
+      "other": ":meth:`~.QuerySet.first` och :meth:`~.QuerySet.last` sorterar inte längre efter primärnyckeln när en ``QuerySet``s ordning har rensats med tvång genom anrop av :meth:`~.QuerySet.order_by` utan argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:233236db869e16822f86ff8df136c4a6:l:sv",
+    "source": {
+      "other": "As default model ordering is now applied to combined querysets, :meth:`~.QuerySet.union`, :meth:`~.QuerySet.difference`, and :meth:`~.QuerySet.intersection` raise ``DatabaseError`` when a field in :attr:`.Options.ordering` isn't selected by :meth:`~.QuerySet.values` or :meth:`~.QuerySet.values_list`. Call :meth:`~.QuerySet.order_by` without arguments after combining to clear the default ordering."
+    },
+    "target": {
+      "other": "Eftersom modellernas standardsortering nu tillämpas på kombinerade ``QuerySet``-objekt utlöser :meth:`~.QuerySet.union`, :meth:`~.QuerySet.difference` och :meth:`~.QuerySet.intersection` ``DatabaseError`` när ett fält i :attr:`.Options.ordering` inte ingår i resultatet från :meth:`~.QuerySet.values` eller :meth:`~.QuerySet.values_list`. Anropa :meth:`~.QuerySet.order_by` utan argument efter kombinationen för att ta bort standardsorteringen."
+    },
+    "previous_target": {
+      "other": "Eftersom modellens standardordning nu tillämpas på kombinerade frågemängder ger :meth:`~.QuerySet.union`, :meth:`~.QuerySet.difference` och :meth:`~.QuerySet.intersection` upphov till ``DatabaseError`` när ett fält i :attr:`.Options.ordering` inte väljs av :meth:`~.QuerySet.values` eller :meth:`~.QuerySet.values_list`. Anropa :meth:`~.QuerySet.order_by` utan argument efter kombinationen för att rensa standardordningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2848f11923538ee804f8929b0090b51f:l:sv",
+    "source": {
+      "other": "SQL ``SELECT`` aliases originating from :meth:`.QuerySet.annotate` calls as well as table and ``JOIN`` aliases are now systematically quoted to prevent special character collisions. Because quoted aliases are case-sensitive, *raw* SQL references to aliases mixing case, such as when using :class:`.RawSQL`, might have to be adjusted to also make use of quoting."
+    },
+    "target": {
+      "other": "SQL-alias som kommer från anrop till :meth:`.QuerySet.annotate`, liksom tabellalias och ``JOIN``-alias, omges nu systematiskt av citattecken för att förhindra kollisioner med specialtecken. Eftersom citerade alias är skiftlägeskänsliga kan *råa* SQL-referenser till alias med blandade versaler och gemener, till exempel vid användning av :class:`.RawSQL`, behöva justeras så att de också omges av citattecken."
+    },
+    "previous_target": {
+      "other": "SQL-``SELECT``-alias som kommer från anrop till :meth:`.QuerySet.annotate`, liksom tabell- och ``JOIN``-alias, citeras nu systematiskt för att förhindra kollisioner mellan specialtecken. Eftersom citerade alias är skiftlägeskänsliga kan *råa* SQL-referenser till alias med blandade versaler och gemener, till exempel vid användning av :class:`.RawSQL`, behöva justeras för att också använda citering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e22eec02c70e477f9e0e165f38936a8:l:sv",
+    "source": {
+      "other": "The :djadmin:`check` management command now supplies all ``databases`` if not specified. Callers should be prepared for databases to be accessed."
+    },
+    "target": {
+      "other": "Hanteringskommandot :djadmin:`check` anger nu alla ``databases`` om inget värde har angetts. Anropande kod måste vara beredd på att databaser kan nås."
+    },
+    "previous_target": {
+      "other": "Hanteringskommandot :djadmin:`check` anger nu alla ``databases`` om de inte specificeras. Anropare bör vara beredda på att databaser kan nås."
+    },
+    "readback_verified": true
   }
 ]
