@@ -11,7 +11,7 @@ Reviewed `scummvm/scummvm` and `scummvm-website/news`. Existing recent work was 
 | Component | Swedish before | Reviewed changes | Candidate after | Upload |
 |---|---:|---:|---:|---|
 | `scummvm/scummvm` | 3,417/3,583 translated (95.3%); 81 fuzzy; 85 empty; 6 failing checks | 85 new translations, all 81 fuzzy entries reviewed, plus 3 PO rows reflecting fuzzy/status cleanup | 3,583/3,583 translated (100%); 0 fuzzy; 0 empty | Blocked: ScummVM instance rejects the available hosted.weblate.org token (401); browser session requires sign-in. |
-| `scummvm-website/news` | 922/928 translated (99.3%); 0 fuzzy; 6 empty; 0 failing checks | 6 new translations and 242 corrections to existing Swedish | 928/928 translated (100%); 0 fuzzy; 0 empty | Blocked by the same authentication issue. |
+| `scummvm-website/news` | 922/928 translated (99.3%); 0 fuzzy; 6 empty; 0 failing checks | 6 new translations and 242 corrections to existing Swedish | 928/928 translated (100%); 0 fuzzy; 0 empty | Uploaded by ScummVM Weblate API; 248 accepted, 0 skipped; all 248 delta entries verified against the server. |
 
 Preflight API snapshots, source catalogs, prior Swedish catalogs, full candidates, changed-only PO deltas, and machine-readable reviewed-unit data are stored beside this report.
 
@@ -24,9 +24,16 @@ Preflight API snapshots, source catalogs, prior Swedish catalogs, full candidate
 - `hunspell-sv`: reviewed changed text. Main unknowns are identifiers, acronyms, game/product names and technical tokens. News contains thousands of historical names, titles, handles, filenames and quoted English; suspected real spelling issues were reviewed in context. Exceptions are listed in `spelling-exceptions.md`.
 - `tools/hunspell-sv/tools/check_language_policy.py`: passed (37 sourced rules, 31 corrections, 314 cases).
 
-## Blocker / next step
+## Upload and server verification — 2026-12-22
 
-No upload was attempted with a token for the wrong Weblate host. The candidates are locally validated, but server upload and post-upload readback remain pending a ScummVM Weblate sign-in/API credential. Do not mark the work complete on the server until both components are uploaded and their exported server files compare byte-for-byte to the reviewed candidates.
+The ScummVM Weblate API token was stored in Secret Service under the ScummVM host entry. It was not written to any file. Both unlocked components were uploaded directly to `translations.scummvm.org` with `method=translate`, `conflicts=replace-translated`, and fuzzy processing enabled. The full translation files were not re-downloaded; every changed unit was read back through the unit API and compared to the reviewed delta.
+
+- `scummvm/scummvm`: API accepted 169/169 entries; 0 skipped; 169/169 readback matches; after statistics 3,583/3,583 translated (100%), 0 fuzzy.
+- `scummvm-website/news`: API accepted 248/248 entries; 0 skipped; 248/248 readback matches; after statistics 928/928 translated (100%), 0 fuzzy.
+- Component/API preflight snapshots are saved as `scummvm/current-pre-upload-api.json` and `scummvm-website/current-pre-upload-api.json`; upload responses and readbacks are stored beside them.
+- No changes were sent to the ScummVM GitHub repository. The archive copy is stored in `yeager/translations` only.
+
+No translation upload blocker remains for these two components.
 
 ## Review archive
 
