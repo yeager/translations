@@ -179279,5 +179279,304 @@
       "other": "Genom att lagra ``group.members.all()`` i variabeln ``members`` kan dess resultatcache återanvändas."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5797b391714a948cfd032ed8a995eee:l:sv",
+    "source": {
+      "other": "The line ``if members:`` causes ``QuerySet.__bool__()`` to be called, which causes the ``group.members.all()`` query to be run on the database. If there aren't any results, it will return ``False``, otherwise ``True``."
+    },
+    "target": {
+      "other": "Raden ``if members:`` anropar ``QuerySet.__bool__()`` och kör frågan ``group.members.all()`` i databasen. Om frågan inte ger några resultat returneras ``False``, annars ``True``."
+    },
+    "previous_target": {
+      "other": "Raden ``if members:`` gör att ``QuerySet.__bool__()`` anropas, vilket gör att ``group.members.all()``-frågan körs på databasen. Om det inte finns några resultat returneras ``False``, annars ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ceb2650b67840a7db24268fa43e8f530:l:sv",
+    "source": {
+      "other": "The line ``if current_user in members:`` checks if the user is in the result cache, so no additional database queries are issued."
+    },
+    "target": {
+      "other": "Raden ``if current_user in members:`` kontrollerar om användaren finns i resultatcachen. Därför körs ingen ytterligare databasfråga."
+    },
+    "previous_target": {
+      "other": "Raden ``if current_user in members:`` kontrollerar om användaren finns i resultatcachen, så att inga ytterligare databasfrågor ställs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41fc12698f34a1fdb3cb445cf96fbe11:l:sv",
+    "source": {
+      "other": "The use of ``len(members)`` calls ``QuerySet.__len__()``, reusing the result cache, so again, no database queries are issued."
+    },
+    "target": {
+      "other": "``len(members)`` anropar ``QuerySet.__len__()`` och återanvänder resultatcachen, så ingen databasfråga körs här heller."
+    },
+    "previous_target": {
+      "other": "Användningen av ``len(members)`` anropar ``QuerySet.__len__()`` och återanvänder resultatcachen, så inte heller här ställs några databasfrågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0eb86cd8e4732314d71ad5ac8cb1ff2:l:sv",
+    "source": {
+      "other": "The ``for member`` loop iterates over the result cache."
+    },
+    "target": {
+      "other": "Slingan ``for member`` itererar över resultatcachen."
+    },
+    "previous_target": {
+      "other": "Slingan ``for member`` itererar över resultatcachen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8abe3217a42cefc4e1a4af3c2ad7b725:l:sv",
+    "source": {
+      "other": "In total, this code does either one or zero database queries. The only deliberate optimization performed is using the ``members`` variable. Using ``QuerySet.exists()`` for the ``if``, ``QuerySet.contains()`` for the ``in``, or ``QuerySet.count()`` for the count would each cause additional queries."
+    },
+    "target": {
+      "other": "Koden kör alltså antingen en eller ingen databasfråga. Den enda avsiktliga optimeringen är att spara resultatet i variabeln ``members``. Om du i stället använder ``QuerySet.exists()`` i ``if``, ``QuerySet.contains()`` för medlemskapskontrollen eller ``QuerySet.count()`` för antalet körs ytterligare frågor."
+    },
+    "previous_target": {
+      "other": "Totalt gör denna kod antingen en eller noll databasförfrågningar. Den enda avsiktliga optimering som gjorts är att använda variabeln ``members``. Att använda ``QuerySet.exists()`` för ``if``, ``QuerySet.contains()`` för ``in`` eller ``QuerySet.count()`` för count skulle var och en orsaka ytterligare frågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c5e00b2013cf2f0b01672bc9c2f320ff:l:sv",
+    "source": {
+      "other": "Use ``QuerySet.update()`` and ``delete()``"
+    },
+    "target": {
+      "other": "Använd ``QuerySet.update()`` och ``delete()``"
+    },
+    "previous_target": {
+      "other": "Använd ``QuerySet.update()`` och ``delete()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b95fa89dbff617938dd74b05698df03:l:sv",
+    "source": {
+      "other": "Rather than retrieve a load of objects, set some values, and save them individual, use a bulk SQL UPDATE statement, via :ref:`QuerySet.update() <topics-db-queries-update>`. Similarly, do :ref:`bulk deletes <topics-db-queries-delete>` where possible."
+    },
+    "target": {
+      "other": "I stället för att hämta många objekt, ändra värden och spara varje objekt för sig kan du använda en SQL-sats för massuppdatering via :ref:`QuerySet.update() <topics-db-queries-update>`. Ta på samma sätt bort objekt i grupp med :ref:`massradering <topics-db-queries-delete>` när det går."
+    },
+    "previous_target": {
+      "other": "I stället för att hämta en mängd objekt, ställa in några värden och spara dem individuellt, använd en bulk SQL UPDATE-sats via :ref:`QuerySet.update() <topics-db-queries-update>`. Gör på samma sätt :ref:`bulk deletes <topics-db-queries-delete>` när det är möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9236484d737ea640a3e8e3f626d2e9cb:l:sv",
+    "source": {
+      "other": "Note, however, that these bulk update methods cannot call the ``save()`` or ``delete()`` methods of individual instances, which means that any custom behavior you have added for these methods will not be executed, including anything driven from the normal database object :doc:`signals </ref/signals>`."
+    },
+    "target": {
+      "other": "Metoderna för massuppdatering anropar inte ``save()`` eller ``delete()`` på enskilda instanser. Därför körs inte anpassat beteende som du har lagt till i metoderna, inte heller sådant som styrs av vanliga databasobjektssignaler (:doc:`signals </ref/signals>`)."
+    },
+    "previous_target": {
+      "other": "Observera dock att dessa metoder för massuppdatering inte kan anropa metoderna ``save()`` eller ``delete()`` för enskilda instanser, vilket innebär att eventuella anpassade beteenden som du har lagt till för dessa metoder inte kommer att utföras, inklusive allt som drivs från det normala databasobjektet :doc:`signals </ref/signals>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0fb49091ac9a738c4ca06fe244a4ec5f:l:sv",
+    "source": {
+      "other": "Use foreign key values directly"
+    },
+    "target": {
+      "other": "Använd främmande nyckelvärden direkt"
+    },
+    "previous_target": {
+      "other": "Använd värden för främmande nycklar direkt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9453cb73f4da57a964f061eb98865adf:l:sv",
+    "source": {
+      "other": "If you only need a foreign key value, use the foreign key value that is already on the object you've got, rather than getting the whole related object and taking its primary key. i.e. do::"
+    },
+    "target": {
+      "other": "Om du bara behöver värdet på en främmande nyckel använder du värdet som redan finns i objektet. Hämta inte hela det relaterade objektet bara för att läsa dess primärnyckel. Skriv alltså::"
+    },
+    "previous_target": {
+      "other": "Om du bara behöver ett främmande nyckelvärde, använd det främmande nyckelvärde som redan finns på det objekt du har, i stället för att hämta hela det relaterade objektet och ta dess primära nyckel. dvs. gör::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea209ac21c5f8fbb8320ae7c37235705:l:sv",
+    "source": {
+      "other": "Don't order results if you don't care"
+    },
+    "target": {
+      "other": "Sortera bara resultat om du behöver det"
+    },
+    "previous_target": {
+      "other": "Beställ inte resultat om du inte bryr dig"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5412a1e6f909e811f422c4715b1bb7b1:l:sv",
+    "source": {
+      "other": "Ordering is not free; each field to order by is an operation the database must perform. If a model has a default ordering (:attr:`Meta.ordering <django.db.models.Options.ordering>`) and you don't need it, remove it on a ``QuerySet`` by calling :meth:`~django.db.models.query.QuerySet.order_by` with no parameters."
+    },
+    "target": {
+      "other": "Sortering kostar: databasen måste utföra en åtgärd för varje fält som sorteras. Om modellen har en standardsortering (:attr:`Meta.ordering <django.db.models.Options.ordering>`) som du inte behöver kan du ta bort den från en ``QuerySet`` genom att anropa :meth:`~django.db.models.query.QuerySet.order_by` utan argument."
+    },
+    "previous_target": {
+      "other": "Sortering är inte gratis; varje fält att sortera efter är en åtgärd som databasen måste utföra. Om en modell har en standardsortering (:attr:`Meta.ordering <django.db.models.Options.ordering>`) och du inte behöver den, ta bort den från en ``QuerySet`` genom att anropa :meth:`~django.db.models.query.QuerySet.order_by` utan parametrar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8fce0bf89969380a9bdf66ba56dcd458:l:sv",
+    "source": {
+      "other": "Use bulk methods"
+    },
+    "target": {
+      "other": "Använd massåtgärder"
+    },
+    "previous_target": {
+      "other": "Använd bulkmetoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40216ac3ab68996d3c62592c4e6446bc:l:sv",
+    "source": {
+      "other": "Use bulk methods to reduce the number of SQL statements."
+    },
+    "target": {
+      "other": "Massåtgärder minskar antalet SQL-satser."
+    },
+    "previous_target": {
+      "other": "Använd bulkmetoder för att minska antalet SQL-satser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1ac64062903e4a4e081e6d438bbbe0be:l:sv",
+    "source": {
+      "other": "Create in bulk"
+    },
+    "target": {
+      "other": "Skapa objekt i grupp"
+    },
+    "previous_target": {
+      "other": "Skapa i bulk"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:679f999aa05abe9a904ff8e873dcf873:l:sv",
+    "source": {
+      "other": "When creating objects, where possible, use the :meth:`~django.db.models.query.QuerySet.bulk_create` method to reduce the number of SQL queries. For example::"
+    },
+    "target": {
+      "other": "Använd metoden :meth:`~django.db.models.query.QuerySet.bulk_create` när det går, så att färre SQL-frågor behövs för att skapa objekt. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Använd, när det är möjligt, metoden :meth:`~django.db.models.query.QuerySet.bulk_create` när du skapar objekt för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6f9ec9936c6465dace5550ea61c1737:l:sv",
+    "source": {
+      "other": "...is preferable to::"
+    },
+    "target": {
+      "other": "...är bättre än::"
+    },
+    "previous_target": {
+      "other": "...är att föredra framför::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f70c714ab9ee8b5f01b8d109e36daca5:l:sv",
+    "source": {
+      "other": "Note that :meth:`~django.db.models.query.QuerySet.bulk_create` has several caveats, so ensure it's appropriate for your use case."
+    },
+    "target": {
+      "other": "Tänk på att :meth:`~django.db.models.query.QuerySet.bulk_create` har flera begränsningar. Kontrollera att metoden passar för användningsfallet."
+    },
+    "previous_target": {
+      "other": "Observera att :meth:`~django.db.models.query.QuerySet.bulk_create` har flera begränsningar, så säkerställ att metoden passar ditt användningsfall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e5ad44c2c650a1557d3cd52d6c78159:l:sv",
+    "source": {
+      "other": "Update in bulk"
+    },
+    "target": {
+      "other": "Uppdatera objekt i grupp"
+    },
+    "previous_target": {
+      "other": "Uppdatering i bulk"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:517faedd9dc94b9d9542609a9afc1397:l:sv",
+    "source": {
+      "other": "When updating objects, where possible, use the :meth:`~django.db.models.query.QuerySet.bulk_update` method to reduce the number of SQL queries. Given a list or queryset of objects::"
+    },
+    "target": {
+      "other": "Använd metoden :meth:`~django.db.models.query.QuerySet.bulk_update` när det går, så att färre SQL-frågor behövs för att uppdatera objekt. Med en lista eller frågeuppsättning av objekt::"
+    },
+    "previous_target": {
+      "other": "Använd, när det är möjligt, metoden :meth:`~django.db.models.query.QuerySet.bulk_update` när du uppdaterar objekt för att minska antalet SQL-frågor. Givet en lista eller frågeuppsättning med objekt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d239507bccb3013072cfa6d4b9665064:l:sv",
+    "source": {
+      "other": "The following example::"
+    },
+    "target": {
+      "other": "Följande exempel::"
+    },
+    "previous_target": {
+      "other": "Följande exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4203990aa37d48be8d8816b90cb28744:l:sv",
+    "source": {
+      "other": "Note that :meth:`~django.db.models.query.QuerySet.bulk_update` has several caveats, so ensure it's appropriate for your use case."
+    },
+    "target": {
+      "other": "Tänk på att :meth:`~django.db.models.query.QuerySet.bulk_update` har flera begränsningar. Kontrollera att metoden passar för användningsfallet."
+    },
+    "previous_target": {
+      "other": "Observera att :meth:`~django.db.models.query.QuerySet.bulk_update` har flera begränsningar, så säkerställ att metoden passar ditt användningsfall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:30555707db9a58fa1cf421321d3a27e9:l:sv",
+    "source": {
+      "other": "Insert in bulk"
+    },
+    "target": {
+      "other": "Infoga objekt i grupp"
+    },
+    "previous_target": {
+      "other": "Insättning i bulk"
+    },
+    "readback_verified": true
   }
 ]
