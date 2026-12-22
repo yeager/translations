@@ -67,3 +67,11 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Added 100 strings locally, no existing-string corrections. Local total is 2,428/3,656 translated; 1,228 remain empty. Server unchanged because the lock blocks uploads.
 - Delta and full `l10n-lint` without `--gtk`, JSON parsing, full/delta structural checks, `svlang` writing rules, anglicism and naturalness checks all pass. Per-string naturalness is 10.0/10 with no low-scoring strings. Hunspell flags only runtime/ICU identifiers, documented in `hunspell-exceptions-0029.md`. TBX is valid and glossary has no terms. TM candidates were reviewed individually.
 - See [`review-report-0029.md`](review-report-0029.md), [`reviewed-delta-0029.json`](reviewed-delta-0029.json), [`delta-0029-nested.json`](delta-0029-nested.json), [`sv-working-after-0029.json`](sv-working-after-0029.json), and [`diff-0029.patch`](diff-0029.patch). No upload/readback was attempted after the lock was confirmed.
+
+## Batch 0030 local review (2026-12-22)
+
+- Current API preflight: Swedish `messages` 1,828/3,656 (50%), 0 fuzzy, 23 failing checks; component locked with `auto_lock_error=true`. Workflow endpoint returns 404. No upload attempted.
+- Latest release v3.1.0 was published 2026-12-15; current upstream main commit f8d01713 is dated 2026-12-21.
+- Rechecked 100 live empty/non-fuzzy targets (positions 2431–2530), covering account emails and server errors. Source/context matches for all 100 before and after review; all remained empty/non-fuzzy on the server. Added 100 locally, corrected 0 existing strings. Local progress: 2,528/3,656, with 1,128 empty.
+- Current email/error source code was reviewed at upstream commit f8d01713. JSON, delta/full l10n-lint without `--gtk`, structural checks, `svlang` writing/consistency/naturalness, anglicism and Hunspell checks pass with documented exceptions. TBX and exact TM candidates were reviewed individually.
+- Full report: [`review-report-0030.md`](review-report-0030.md); final live check [`postflight-0030.json`](postflight-0030.json); delta [`reviewed-delta-0030.json`](reviewed-delta-0030.json); full local working file [`sv-working-after-0030.json`](sv-working-after-0030.json); exact diff [`diff-0030.patch`](diff-0030.patch).
