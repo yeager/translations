@@ -169633,5 +169633,330 @@
       "other": "Primärnyckelfält är skrivskyddade"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c6ca3934da3b67fdcc713150792a5b6e:l:sv",
+    "source": {
+      "other": "As a general rule, if you can provide functions to compute *both* the ETag and the last modified time, you should do so. You don't know which headers any given HTTP client will send you, so be prepared to handle both. However, sometimes only one value is easy to compute and Django provides decorators that handle only ETag or only last-modified computations."
+    },
+    "target": {
+      "other": "Som regel bör du tillhandahålla funktioner för att beräkna både ETag och tidpunkt för senaste ändring, om det är möjligt. Du vet inte vilka rubriker en viss HTTP-klient skickar, så var beredd på båda. Ibland är det dock enkelt att beräkna bara det ena värdet. Django har dekoratorer som hanterar enbart ETag respektive tidpunkten för senaste ändring."
+    },
+    "previous_target": {
+      "other": "Som en allmän regel gäller att om du kan tillhandahålla funktioner för att beräkna *både* ETag och senast ändrade tid, bör du göra det. Du vet inte vilka headers en given HTTP-klient kommer att skicka till dig, så var beredd att hantera båda. Ibland är det dock bara ett värde som är lätt att beräkna och Django tillhandahåller dekoratorer som endast hanterar ETag eller endast senast modifierade beräkningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e47a6e534c594d7696bf3c3998a0715:l:sv",
+    "source": {
+      "other": "The ``django.views.decorators.http.etag`` and ``django.views.decorators.http.last_modified`` decorators are passed the same type of functions as the ``condition`` decorator. Their signatures are::"
+    },
+    "target": {
+      "other": "Dekoratorerna ``django.views.decorators.http.etag`` och ``django.views.decorators.http.last_modified`` tar emot samma slags funktioner som dekoratorn ``condition``. Signaturerna är::"
+    },
+    "previous_target": {
+      "other": "Dekoratorerna ``django.views.decorators.http.etag`` och ``django.views.decorators.http.last_modified`` passerar samma typ av funktioner som dekoratorn ``condition``. Deras signaturer är::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b971308830e6535c60abfe42ac71b2a:l:sv",
+    "source": {
+      "other": "We could write the earlier example, which only uses a last-modified function, using one of these decorators::"
+    },
+    "target": {
+      "other": "Det tidigare exemplet, som bara använder en funktion för senaste ändringstidpunkt, kan skrivas med någon av dessa dekoratorer::"
+    },
+    "previous_target": {
+      "other": "Vi kan skriva det tidigare exemplet, som bara använder en senast modifierad funktion, med hjälp av en av dessa dekoratorer::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:09fdd0079e49e6509a8beb79b1dc2c10:l:sv",
+    "source": {
+      "other": "...or::"
+    },
+    "target": {
+      "other": "...eller::"
+    },
+    "previous_target": {
+      "other": "...eller::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f030f7b3ab44eea34ba655305eede2d5:l:sv",
+    "source": {
+      "other": "Use ``condition`` when testing both conditions"
+    },
+    "target": {
+      "other": "Använd ``condition`` när du kontrollerar båda villkoren"
+    },
+    "previous_target": {
+      "other": "Använd ``condition`` när du testar båda villkoren"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62dfb3401960f1aacc9dc34e9c6794c0:l:sv",
+    "source": {
+      "other": "It might look nicer to some people to try and chain the ``etag`` and ``last_modified`` decorators if you want to test both preconditions. However, this would lead to incorrect behavior."
+    },
+    "target": {
+      "other": "Det kan verka smidigare att kedja dekoratorerna ``etag`` och ``last_modified`` när du vill kontrollera båda förvillkoren. Det leder dock till felaktigt beteende."
+    },
+    "previous_target": {
+      "other": "Det kan se trevligare ut för vissa människor att försöka kedja dekoratorerna ``etag`` och ``last_modified`` om du vill testa båda förutsättningarna. Detta skulle dock leda till felaktigt beteende."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0d0460aa6df7a8b877598fd770717e81:l:sv",
+    "source": {
+      "other": "The first decorator doesn't know anything about the second and might answer that the response is not modified even if the second decorators would determine otherwise. The ``condition`` decorator uses both callback functions simultaneously to work out the right action to take."
+    },
+    "target": {
+      "other": "Den första dekoratorn känner inte till den andra och kan svara att resursen inte har ändrats, även om den andra dekoratorn skulle komma fram till motsatsen. Dekoratorn ``condition`` använder båda återanropsfunktionerna samtidigt för att avgöra vilken åtgärd som ska vidtas."
+    },
+    "previous_target": {
+      "other": "Den första dekoratorn vet ingenting om den andra och kan svara att svaret inte ändras även om den andra dekoratorn skulle bestämma något annat. Dekoratorn ``condition`` använder båda callback-funktionerna samtidigt för att räkna ut vilken åtgärd som ska vidtas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a6c3971ad82dd98f2f3dd1b77296ac9:l:sv",
+    "source": {
+      "other": "Using the decorators with other HTTP methods"
+    },
+    "target": {
+      "other": "Använda dekoratorerna med andra HTTP-metoder"
+    },
+    "previous_target": {
+      "other": "Använda dekoratorerna med andra HTTP-metoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6cdf4fad18eaac120324742f6409085a:l:sv",
+    "source": {
+      "other": "The ``condition`` decorator is useful for more than only ``GET`` and ``HEAD`` requests (``HEAD`` requests are the same as ``GET`` in this situation). It can also be used to provide checking for ``POST``, ``PUT`` and ``DELETE`` requests. In these situations, the idea isn't to return a \"not modified\" response, but to tell the client that the resource they are trying to change has been altered in the meantime."
+    },
+    "target": {
+      "other": "Dekoratorn ``condition`` är användbar även för andra begäranden än ``GET`` och ``HEAD`` (i det här sammanhanget fungerar ``HEAD`` på samma sätt som ``GET``). Den kan också användas för att kontrollera ``POST``, ``PUT`` och ``DELETE``. Då är syftet inte att returnera ett svar om att resursen inte har ändrats, utan att tala om för klienten att resursen som den försöker ändra har ändrats under tiden."
+    },
+    "previous_target": {
+      "other": "Dekoratorn ``condition`` är användbar för mer än bara ``GET`` och ``HEAD`` förfrågningar (``HEAD`` förfrågningar är samma sak som ``GET`` i denna situation). Den kan också användas för att kontrollera ``POST``, ``PUT`` och ``DELETE`` förfrågningar. I dessa situationer är tanken inte att returnera ett \"not modified\"-svar, utan att tala om för klienten att den resurs som de försöker ändra har ändrats under tiden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:578d0d1e27d0d29a55708823abdf5e85:l:sv",
+    "source": {
+      "other": "For example, consider the following exchange between the client and server:"
+    },
+    "target": {
+      "other": "Föreställ dig till exempel följande kommunikation mellan klient och server:"
+    },
+    "previous_target": {
+      "other": "Tänk till exempel på följande utväxling mellan klienten och servern:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a555ad3a4bf48208510e8b9cc9ff4cd6:l:sv",
+    "source": {
+      "other": "Client requests ``/foo/``."
+    },
+    "target": {
+      "other": "Klienten begär ``/foo/``."
+    },
+    "previous_target": {
+      "other": "Klienten begär ``/foo/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:52b5824f1d9663c0c63e4bb006d89d0e:l:sv",
+    "source": {
+      "other": "Server responds with some content with an ETag of ``\"abcd1234\"``."
+    },
+    "target": {
+      "other": "Servern svarar med innehåll och ETag-värdet ``\"abcd1234\"``."
+    },
+    "previous_target": {
+      "other": "Servern svarar med en del innehåll med ETag ``\"abcd1234\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d36a09239baa622021abe12b8fb50d7:l:sv",
+    "source": {
+      "other": "Client sends an HTTP ``PUT`` request to ``/foo/`` to update the resource. It also sends an ``If-Match: \"abcd1234\"`` header to specify the version it is trying to update."
+    },
+    "target": {
+      "other": "Klienten skickar en HTTP-begäran av typen ``PUT`` till ``/foo/`` för att uppdatera resursen. Den skickar också rubriken ``If-Match: \"abcd1234\"`` för att ange vilken version den försöker uppdatera."
+    },
+    "previous_target": {
+      "other": "Klienten skickar en HTTP ``PUT``-förfrågan till ``/foo/`` för att uppdatera resursen. Den skickar också en ``If-Match: \"abcd1234\"`` header för att ange den version som den försöker uppdatera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ee0287f07d26fb10a554e8328eaf95a6:l:sv",
+    "source": {
+      "other": "Server checks to see if the resource has changed, by computing the ETag the same way it does for a ``GET`` request (using the same function). If the resource *has* changed, it will return a 412 status code, meaning \"precondition failed\"."
+    },
+    "target": {
+      "other": "Servern kontrollerar om resursen har ändrats genom att beräkna dess ETag på samma sätt som för en ``GET``-begäran, med samma funktion. Om resursen *har* ändrats returnerar servern statuskod 412 (”förvillkoret har inte uppfyllts”)."
+    },
+    "previous_target": {
+      "other": "Servern kontrollerar om resursen har ändrats genom att beräkna ETag på samma sätt som för en ``GET``-begäran (med samma funktion). Om resursen *har* ändrats returneras en statuskod på 412, vilket betyder att \"förvillkoret misslyckades\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15048e0644ecb4a2dd4a86bd18378422:l:sv",
+    "source": {
+      "other": "Client sends a ``GET`` request to ``/foo/``, after receiving a 412 response, to retrieve an updated version of the content before updating it."
+    },
+    "target": {
+      "other": "Efter att ha fått svaret 412 skickar klienten en ``GET``-begäran till ``/foo/`` för att hämta en uppdaterad version av innehållet innan den uppdaterar resursen."
+    },
+    "previous_target": {
+      "other": "Klienten skickar en ``GET``-förfrågan till ``/foo/``, efter att ha fått ett 412-svar, för att hämta en uppdaterad version av innehållet innan det uppdateras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41d5facdb8e93c7030e688790daf2308:l:sv",
+    "source": {
+      "other": "The important thing this example shows is that the same functions can be used to compute the ETag and last modification values in all situations. In fact, you **should** use the same functions, so that the same values are returned every time."
+    },
+    "target": {
+      "other": "Exemplet visar att samma funktioner kan användas för att beräkna ETag och värden för senaste ändring i alla situationer. Du **bör** faktiskt använda samma funktioner så att samma värden returneras varje gång."
+    },
+    "previous_target": {
+      "other": "Det viktiga som exemplet visar är att samma funktioner kan användas för att beräkna ETag-värdet och värdet för senaste ändring i alla situationer. Faktum är att du **bör** använda samma funktioner, så att samma värden returneras varje gång."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:77adf8fb8e2bf1c1a67afec57a3972f5:l:sv",
+    "source": {
+      "other": "Validator headers with non-safe request methods"
+    },
+    "target": {
+      "other": "Valideringsrubriker med osäkra begärandemetoder"
+    },
+    "previous_target": {
+      "other": "Valideringshuvuden med osäkra förfrågningsmetoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad6ac01da362ae490455bfcf9c17eeae:l:sv",
+    "source": {
+      "other": "The ``condition`` decorator only sets validator headers (``ETag`` and ``Last-Modified``) for safe HTTP methods, i.e. ``GET`` and ``HEAD``. If you wish to return them in other cases, set them in your view. See :rfc:`9110#section-9.3.4` to learn about the distinction between setting a validator header in response to requests made with ``PUT`` versus ``POST``."
+    },
+    "target": {
+      "other": "Dekoratorn ``condition`` anger bara valideringsrubrikerna ``ETag`` och ``Last-Modified`` för säkra HTTP-metoder, det vill säga ``GET`` och ``HEAD``. Om du vill returnera dem i andra fall anger du dem i vyn. Läs :rfc:`9110#section-9.3.4` om skillnaden mellan att ange en valideringsrubrik som svar på begäranden med ``PUT`` respektive ``POST``."
+    },
+    "previous_target": {
+      "other": "Dekoratorn ``condition`` ställer endast in valideringsrubriker (``ETag`` och ``Last-Modified``) för säkra HTTP-metoder, dvs ``GET`` och ``HEAD``. Om du vill returnera dem i andra fall, ställ in dem i din vy. Se :rfc:`9110#section-9.3.4` för att lära dig mer om skillnaden mellan att ställa in en validator header som svar på förfrågningar gjorda med ``PUT`` kontra ``POST``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:531c0750a45cf19e971d088b641a8386:l:sv",
+    "source": {
+      "other": "Comparison with middleware conditional processing"
+    },
+    "target": {
+      "other": "Jämförelse med villkorlig behandling i mellanprogramvara"
+    },
+    "previous_target": {
+      "other": "Jämförelse med middleware villkorlig bearbetning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e01c77f2058679e1c84e15d03ecdaeb:l:sv",
+    "source": {
+      "other": "Django provides conditional ``GET`` handling via :class:`django.middleware.http.ConditionalGetMiddleware`. While being suitable for many situations, the middleware has limitations for advanced usage:"
+    },
+    "target": {
+      "other": "Django stöder villkorlig hantering av ``GET`` via :class:`django.middleware.http.ConditionalGetMiddleware`. Mellanprogramvaran passar i många situationer, men har följande begränsningar vid mer avancerad användning:"
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller villkorlig ``GET``-hantering via :class:`django.middleware.http.ConditionalGetMiddleware`. Även om det är lämpligt för många situationer har mellanvaran begränsningar för avancerad användning:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b837a7d9cd1c99e1b981256d9c2affa4:l:sv",
+    "source": {
+      "other": "It's applied globally to all views in your project."
+    },
+    "target": {
+      "other": "Den används globalt för alla vyer i projektet."
+    },
+    "previous_target": {
+      "other": "Den tillämpas globalt på alla vyer i ditt projekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:776a50e579a89cb351c12e22f8255882:l:sv",
+    "source": {
+      "other": "It doesn't save you from generating the response, which may be expensive."
+    },
+    "target": {
+      "other": "Du slipper inte generera svaret, vilket kan vara kostsamt."
+    },
+    "previous_target": {
+      "other": "Det innebär inte att du slipper generera svaret, vilket kan bli dyrt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94ffc574affe6ef02ec234739953e7cb:l:sv",
+    "source": {
+      "other": "It's only appropriate for HTTP ``GET`` requests."
+    },
+    "target": {
+      "other": "Den passar bara för HTTP-begäranden av typen ``GET``."
+    },
+    "previous_target": {
+      "other": "Det är endast lämpligt för HTTP ``GET``-förfrågningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f09ef90c76f39439d8fe553e1c2dc12e:l:sv",
+    "source": {
+      "other": "You should choose the most appropriate tool for your particular problem here. If you have a way to compute ETags and modification times quickly and if some view takes a while to generate the content, you should consider using the ``condition`` decorator described in this document. If everything already runs fairly quickly, stick to using the middleware and the amount of network traffic sent back to the clients will still be reduced if the view hasn't changed."
+    },
+    "target": {
+      "other": "Välj det verktyg som passar bäst för det aktuella problemet. Om du snabbt kan beräkna ETag-värden och ändringstidpunkter, och det tar lång tid för en vy att generera innehållet, kan du använda dekoratorn ``condition`` som beskrivs här. Om allt redan går snabbt kan du fortsätta använda mellanprogramvaran. Den minskar ändå nätverkstrafiken till klienterna när vyn inte har ändrats."
+    },
+    "previous_target": {
+      "other": "Här bör du välja det lämpligaste verktyget för just ditt problem. Om du har ett sätt att snabbt beräkna ETags och ändringstider och om det tar en stund för en vy att generera innehållet bör du överväga att använda dekoratorn ``condition`` som beskrivs i det här dokumentet. Om allt redan går ganska snabbt kan du hålla dig till att använda mellanvaran och mängden nätverkstrafik som skickas tillbaka till klienterna kommer fortfarande att minskas om vyn inte har ändrats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:74292e64282e737bcbc7cab3bed3ec89:l:sv",
+    "source": {
+      "other": "Aggregation"
+    },
+    "target": {
+      "other": "Aggregering"
+    },
+    "previous_target": {
+      "other": "Aggregering"
+    },
+    "readback_verified": true
   }
 ]
