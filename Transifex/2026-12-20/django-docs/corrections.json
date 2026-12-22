@@ -170842,5 +170842,304 @@
       "other": "I det här exemplet kommer författarna att grupperas efter namn, så du får bara ett annoterat resultat för varje *unikt* författarnamn. Det innebär att om du har två författare med samma namn kommer deras resultat att slås samman till ett enda resultat i resultatet av frågan; genomsnittet beräknas som genomsnittet för de böcker som skrivits av båda författarna."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8c441b669cb17244b25cd9b15f4cef1:l:sv",
+    "source": {
+      "other": "Order of ``annotate()`` and ``values()`` clauses"
+    },
+    "target": {
+      "other": "Ordningen på satserna ``annotate()`` och ``values()``"
+    },
+    "previous_target": {
+      "other": "Ordningsföljd för klausulerna ``annotate()`` och ``values()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a35bbc712df76c1a975b861dba1746b:l:sv",
+    "source": {
+      "other": "As with the ``filter()`` clause, the order in which ``annotate()`` and ``values()`` clauses are applied to a query is significant. If the ``values()`` clause precedes the ``annotate()``, the annotation will be computed using the grouping described by the ``values()`` clause."
+    },
+    "target": {
+      "other": "Precis som med ``filter()`` påverkar ordningen på ``annotate()`` och ``values()`` resultatet. Om ``values()`` står före ``annotate()`` beräknas annoteringen utifrån grupperingen som anges i ``values()``."
+    },
+    "previous_target": {
+      "other": "Precis som med ``filter()``-klausulen har ordningen i vilken ``annotate()`` och ``values()``-klausulerna tillämpas på en fråga betydelse. Om ``values()``-satsen föregår ``annotate()``, kommer annoteringen att beräknas med hjälp av den gruppering som beskrivs i ``values()``-satsen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8760b7bbc45f9ad524cb25b2151f25c4:l:sv",
+    "source": {
+      "other": "However, if the ``annotate()`` clause precedes the ``values()`` clause, the annotations will be generated over the entire query set. In this case, the ``values()`` clause only constrains the fields that are generated on output."
+    },
+    "target": {
+      "other": "Om ``annotate()`` står före ``values()`` beräknas annoteringarna däremot för hela frågeuppsättningen. Då begränsar ``values()`` bara vilka fält som tas med i resultatet."
+    },
+    "previous_target": {
+      "other": "Men om klausulen ``annotate()`` föregår klausulen ``values()`` genereras annoteringarna över hela frågeuppsättningen. I detta fall begränsar klausulen ``values()`` endast de fält som genereras vid utmatningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bba76ae3c30e4f48079683d77bf6a64c:l:sv",
+    "source": {
+      "other": "For example, if we reverse the order of the ``values()`` and ``annotate()`` clause from our previous example:"
+    },
+    "target": {
+      "other": "Vi kan till exempel vända på ordningen mellan ``values()`` och ``annotate()`` i det föregående exemplet:"
+    },
+    "previous_target": {
+      "other": "Om vi till exempel vänder på ordningen i klausulerna ``values()`` och ``annotate()`` från vårt tidigare exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3939dc50aae2e625cf0e0f9b605a821d:l:sv",
+    "source": {
+      "other": "This will now yield one unique result for each author; however, only the author's name and the ``average_rating`` annotation will be returned in the output data."
+    },
+    "target": {
+      "other": "Nu får vi ett unikt resultat för varje författare. Resultatet innehåller dock bara författarens namn och annoteringen ``average_rating``."
+    },
+    "previous_target": {
+      "other": "Detta kommer nu att ge ett unikt resultat för varje författare; dock kommer endast författarens namn och ``average_rating``-annoteringen att returneras i utdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:86553152953567e04474c066af4d4e51:l:sv",
+    "source": {
+      "other": "You should also note that ``average_rating`` has been explicitly included in the list of values to be returned. This is required because of the ordering of the ``values()`` and ``annotate()`` clause."
+    },
+    "target": {
+      "other": "Observera också att ``average_rating`` uttryckligen har lagts till i listan över värden som ska returneras. Det behövs på grund av ordningen på ``values()`` och ``annotate()``."
+    },
+    "previous_target": {
+      "other": "Du bör också notera att ``average_rating`` uttryckligen har inkluderats i listan över värden som skall returneras. Detta är nödvändigt på grund av ordningsföljden i klausulerna ``values()`` och ``annotate()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:45b1a0ec03f253ddc01f37eb3b3295b9:l:sv",
+    "source": {
+      "other": "If the ``values()`` clause precedes the ``annotate()`` clause, any annotations will be automatically added to the result set. However, if the ``values()`` clause is applied after the ``annotate()`` clause, you need to explicitly include the aggregate column."
+    },
+    "target": {
+      "other": "Om ``values()`` står före ``annotate()`` läggs annoteringarna automatiskt till i resultatet. Om ``values()`` används efter ``annotate()`` måste du däremot uttryckligen ta med aggregatkolumnen."
+    },
+    "previous_target": {
+      "other": "Om klausulen ``values()`` föregår klausulen ``annotate()`` läggs eventuella anteckningar automatiskt till i resultatuppsättningen. Men om ``values()``-satsen tillämpas efter ``annotate()``-satsen måste du uttryckligen inkludera aggregatkolumnen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f01b90098991ac733eafe8d3592fa82:l:sv",
+    "source": {
+      "other": "Interaction with ``order_by()``"
+    },
+    "target": {
+      "other": "Samspel med ``order_by()``"
+    },
+    "previous_target": {
+      "other": "Interaktion med ``order_by()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:035d262144bcb1f60bcff5ce8f3aea9e:l:sv",
+    "source": {
+      "other": "Fields that are mentioned in the ``order_by()`` part of a queryset are used when selecting the output data, even if they are not otherwise specified in the ``values()`` call. These extra fields are used to group \"like\" results together and they can make otherwise identical result rows appear to be separate. This shows up, particularly, when counting things."
+    },
+    "target": {
+      "other": "Fält som anges i ``order_by()`` för en frågeuppsättning används när resultatet väljs, även om de inte anges i anropet till ``values()``. Dessa extra fält grupperar likartade resultat och kan få resultatrader som annars vore identiska att se olika ut. Det märks särskilt när du räknar förekomster."
+    },
+    "previous_target": {
+      "other": "Fält som nämns i ``order_by()``-delen av en queryset används när utdata väljs, även om de inte annars anges i ``values()``-anropet. Dessa extra fält används för att gruppera \"liknande\" resultat tillsammans och de kan göra att annars identiska resultatrader ser ut att vara separata. Detta visar sig särskilt när man räknar saker."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:30d4303df7952fd435afd323b01f295a:l:sv",
+    "source": {
+      "other": "By way of example, suppose you have a model like this::"
+    },
+    "target": {
+      "other": "Anta till exempel att du har en modell som ser ut så här::"
+    },
+    "previous_target": {
+      "other": "Som exempel kan vi anta att du har en modell som ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1c903481ba2f089dc40e97d3229265f3:l:sv",
+    "source": {
+      "other": "If you want to count how many times each distinct ``data`` value appears in an ordered queryset, you might try this::"
+    },
+    "target": {
+      "other": "Om du vill räkna hur många gånger varje unikt ``data``-värde förekommer i en sorterad frågeuppsättning kan du försöka så här::"
+    },
+    "previous_target": {
+      "other": "Om du vill räkna hur många gånger varje distinkt ``data``-värde förekommer i en ordnad frågeuppsättning kan du prova så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ced7c395ffde177e066bd3e59c23bb2a:l:sv",
+    "source": {
+      "other": "This behavior is the same as that noted in the queryset documentation for :meth:`~django.db.models.query.QuerySet.distinct` and the general rule is the same: normally you won't want extra columns playing a part in the result, so clear out the ordering, or at least make sure it's restricted only to those fields you also select in a ``values()`` call."
+    },
+    "target": {
+      "other": "Det här fungerar på samma sätt som beskrivs i dokumentationen för frågeuppsättningar under :meth:`~django.db.models.query.QuerySet.distinct`. Den allmänna regeln är också densamma: extra kolumner ska vanligtvis inte påverka resultatet. Rensa därför sorteringen eller begränsa den till fälten som du även väljer i anropet till ``values()``."
+    },
+    "previous_target": {
+      "other": "Detta beteende är detsamma som det som noteras i queryset-dokumentationen för :meth:`~django.db.models.query.QuerySet.distinct` och den allmänna regeln är densamma: normalt vill du inte att extra kolumner ska spela en roll i resultatet, så rensa bort ordningen, eller se åtminstone till att den är begränsad endast till de fält som du också väljer i ett ``values()``-anrop."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4890cf1e95fb789e0c2467a0cc993a8f:l:sv",
+    "source": {
+      "other": "You might reasonably ask why Django doesn't remove the extraneous columns for you. The main reason is consistency with ``distinct()`` and other places: Django **never** removes ordering constraints that you have specified *explicitly with* ``order_by()`` (and we can't change those other methods' behavior, as that would violate our :doc:`/misc/api-stability` policy)."
+    },
+    "target": {
+      "other": "Du kanske undrar varför Django inte tar bort de överflödiga kolumnerna automatiskt. Det främsta skälet är konsekvens med ``distinct()`` och andra funktioner: Django tar **aldrig** bort sorteringsvillkor som du uttryckligen har angett med ``order_by()``. Att ändra beteendet i de andra metoderna skulle strida mot vår policy för :doc:`/misc/api-stability`."
+    },
+    "previous_target": {
+      "other": "Du kanske undrar varför Django inte tar bort de överflödiga kolumnerna åt dig. Den främsta anledningen är konsistensen med ``distinct()`` och andra ställen: Django tar **aldrig** bort sorteringsbegränsningar som du har angett *uttryckligen med* ``order_by()`` (och vi kan inte ändra dessa andra metoders beteende, eftersom det skulle strida mot vår :doc:`/misc/api-stability`-policy)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:318412697234889dbd86898fa8c4afbc:l:sv",
+    "source": {
+      "other": "Default ordering not applied to GROUP BY"
+    },
+    "target": {
+      "other": "Standardordning används inte för GROUP BY"
+    },
+    "previous_target": {
+      "other": "Standardordning tillämpas inte till GROUP BY"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:88d828b936c2e32cbb576b57e57264fe:l:sv",
+    "source": {
+      "other": "``GROUP BY`` queries (for example, those using ``.values()`` and ``.annotate()``) don't use the model's default ordering. Use ``order_by()`` explicitly when a given order is needed."
+    },
+    "target": {
+      "other": "Frågor med ``GROUP BY``, till exempel sådana som använder ``.values()`` och ``.annotate()``, använder inte modellens standardsortering. Anropa ``order_by()`` uttryckligen när du behöver en viss sortering."
+    },
+    "previous_target": {
+      "other": "``GROUP BY``-frågor (till exempel sådana som använder ``.values()`` och ``.annotate()``) använder inte modellens standardordning. Använd ``order_by()`` explicit när en viss ordning behövs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93c0cd14e37c995a4e12e435379c44b2:l:sv",
+    "source": {
+      "other": "Aggregating annotations"
+    },
+    "target": {
+      "other": "Aggregera annoteringar"
+    },
+    "previous_target": {
+      "other": "Aggregering av anteckningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5c4822131e1b920ea77b29c17652282:l:sv",
+    "source": {
+      "other": "You can also generate an aggregate on the result of an annotation. When you define an ``aggregate()`` clause, the aggregates you provide can reference any alias defined as part of an ``annotate()`` clause in the query."
+    },
+    "target": {
+      "other": "Du kan även beräkna ett aggregat utifrån resultatet av en annotering. I ``aggregate()`` kan aggregaten hänvisa till alias som definierats i frågans ``annotate()``."
+    },
+    "previous_target": {
+      "other": "Du kan också generera ett aggregat på resultatet av en annotation. När du definierar en ``aggregate()``-sats kan de aggregat du tillhandahåller referera till alla alias som definierats som en del av en ``annotate()``-sats i frågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c35feec5728185f1174b76009d4e3384:l:sv",
+    "source": {
+      "other": "For example, if you wanted to calculate the average number of authors per book you first annotate the set of books with the author count, then aggregate that author count, referencing the annotation field:"
+    },
+    "target": {
+      "other": "Om du till exempel vill beräkna det genomsnittliga antalet författare per bok annoterar du först böckerna med antalet författare. Därefter aggregerar du antalet genom att hänvisa till annoteringsfältet:"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill beräkna det genomsnittliga antalet författare per bok måste du först anteckna författarantalet i bokuppsättningen och sedan aggregera författarantalet med hänvisning till anteckningsfältet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b509f75592db4f51868e896c95505420:l:sv",
+    "source": {
+      "other": "Aggregating on empty querysets or groups"
+    },
+    "target": {
+      "other": "Aggregera tomma frågeuppsättningar eller grupper"
+    },
+    "previous_target": {
+      "other": "Aggregering på tomma querysets eller grupper"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:51b942ed152befab2e81bcbb72f4e3af:l:sv",
+    "source": {
+      "other": "When an aggregation is applied to an empty queryset or grouping, the result defaults to its :ref:`default <aggregate-default>` parameter, typically ``None``. This behavior occurs because aggregate functions return ``NULL`` when the executed query returns no rows."
+    },
+    "target": {
+      "other": "När ett aggregat används på en tom frågeuppsättning eller grupp blir resultatet som standard värdet i parametern :ref:`default <aggregate-default>`, vanligtvis ``None``. Det beror på att aggregatfunktioner returnerar ``NULL`` när frågan inte ger några rader."
+    },
+    "previous_target": {
+      "other": "När en aggregering tillämpas på en tom frågeuppsättning eller gruppering, standardiseras resultatet till dess parameter :ref:`default <aggregate-default>`, vanligtvis ``None``. Detta beteende uppstår eftersom aggregeringsfunktioner returnerar ``NULL`` när den körda frågan inte returnerar några rader."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aec1a7d58aaf4c419922bd4f4f9cafa1:l:sv",
+    "source": {
+      "other": "You can specify a return value by providing the :ref:`default <aggregate-default>` argument for most aggregations. However, since :class:`~django.db.models.Count` does not support the :ref:`default <aggregate-default>` argument, it will always return ``0`` for empty querysets or groups."
+    },
+    "target": {
+      "other": "För de flesta aggregat kan du ange returvärdet med argumentet :ref:`default <aggregate-default>`. :class:`~django.db.models.Count` stöder inte argumentet och returnerar därför alltid ``0`` för tomma frågeuppsättningar eller grupper."
+    },
+    "previous_target": {
+      "other": "Du kan ange ett returvärde genom att ange argumentet :ref:`default <aggregate-default>` för de flesta aggregeringar. Men eftersom :class:`~django.db.models.Count` inte stöder argumentet :ref:`default <aggregate-default>`, kommer den alltid att returnera ``0`` för tomma frågeuppsättningar eller grupper."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a7fbc6a328840ea3fbaf652f1e2850a8:l:sv",
+    "source": {
+      "other": "For example, assuming that no book contains *web* in its name, calculating the total price for this book set would return ``None`` since there are no matching rows to compute the :class:`~django.db.models.Sum` aggregation on:"
+    },
+    "target": {
+      "other": "Om ingen bok till exempel innehåller *web* i namnet blir totalpriset för dessa böcker ``None``. Det finns då inga matchande rader att använda för aggregatet :class:`~django.db.models.Sum`:"
+    },
+    "previous_target": {
+      "other": "Om man till exempel antar att ingen bok innehåller *web* i sitt namn, skulle beräkningen av det totala priset för denna bokuppsättning returnera ``None`` eftersom det inte finns några matchande rader att beräkna :class:`~django.db.models.Sum`-aggregeringen på:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:29ae1b6484760a1711a1aef251639976:l:sv",
+    "source": {
+      "other": "However, the :ref:`default <aggregate-default>` argument can be set when calling :class:`~django.db.models.Sum` to return a different default value if no books can be found:"
+    },
+    "target": {
+      "other": "Du kan ange argumentet :ref:`default <aggregate-default>` när du anropar :class:`~django.db.models.Sum` för att få ett annat standardvärde om inga böcker hittas:"
+    },
+    "previous_target": {
+      "other": "Argumentet :ref:`default <aggregate-default>` kan dock ställas in när man anropar :class:`~django.db.models.Sum` för att returnera ett annat standardvärde om inga böcker kan hittas:"
+    },
+    "readback_verified": true
   }
 ]
