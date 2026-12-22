@@ -173949,5 +173949,291 @@
       "other": "Så här hanterar Django egna managers och :ref:`modellarv <model-inheritance>`:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bb4f618cedaaafe2a80b238757274390:l:sv",
+    "source": {
+      "other": "Managers from base classes are always inherited by the child class, using Python's normal name resolution order (names on the child class override all others; then come names on the first parent class, and so on)."
+    },
+    "target": {
+      "other": "Hanterare från basklasser ärvs alltid av underklassen enligt Pythons vanliga ordning för namnuppslagning. Namn i underklassen åsidosätter alla andra. Därefter används namn från den första basklassen, och så vidare."
+    },
+    "previous_target": {
+      "other": "Hanterare från basklasser ärvs alltid av underklassen, med Pythons normala namnupplösningsordning (namn på underklassen åsidosätter alla andra; sedan kommer namn på den första föräldraklassen, och så vidare)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d64f62dfbec9334c7349907be3c63d2c:l:sv",
+    "source": {
+      "other": "If no managers are declared on a model and/or its parents, Django automatically creates the ``objects`` manager."
+    },
+    "target": {
+      "other": "Om varken modellen eller dess basklasser deklarerar någon hanterare skapar Django automatiskt hanteraren ``objects``."
+    },
+    "previous_target": {
+      "other": "Om inga managers deklareras på en modell och/eller dess föräldrar skapar Django automatiskt manager ``objects``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:350d9d5637ce7e7f86203a465892bfa8:l:sv",
+    "source": {
+      "other": "The default manager on a class is either the one chosen with :attr:`Meta.default_manager_name <django.db.models.Options.default_manager_name>`, or the first manager declared on the model, or the default manager of the first parent model."
+    },
+    "target": {
+      "other": "Klassens standardhanterare är den som anges med :attr:`Meta.default_manager_name <django.db.models.Options.default_manager_name>`, den första hanteraren som deklareras i modellen eller standardhanteraren i den första basklassen."
+    },
+    "previous_target": {
+      "other": "Standardhanteraren för en klass är antingen den som valts med :attr:`Meta.default_manager_name <django.db.models.Options.default_manager_name>`, eller den första hanteraren som deklarerats på modellen, eller standardhanteraren för den första överordnade modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b13dbfc4f249d4cab65dd62f77f583a6:l:sv",
+    "source": {
+      "other": "These rules provide the necessary flexibility if you want to install a collection of custom managers on a group of models, via an abstract base class, but still customize the default manager. For example, suppose you have this base class::"
+    },
+    "target": {
+      "other": "Reglerna gör det flexibelt att lägga till en samling anpassade hanterare i flera modeller via en abstrakt basklass och samtidigt anpassa standardhanteraren. Anta till exempel att du har följande basklass::"
+    },
+    "previous_target": {
+      "other": "Dessa regler ger den flexibilitet som krävs om du vill installera en samling anpassade hanterare på en grupp modeller, via en abstrakt basklass, men ändå anpassa standardhanteraren. Anta till exempel att du har den här basklassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3897c5f01bf0a9b9ea9dcd7671797320:l:sv",
+    "source": {
+      "other": "If you use this directly in a child class, ``objects`` will be the default manager if you declare no managers in the child class::"
+    },
+    "target": {
+      "other": "Om du använder basklassen direkt i en underklass blir ``objects`` standardhanterare, såvida du inte deklarerar någon hanterare i underklassen::"
+    },
+    "previous_target": {
+      "other": "Om du använder detta direkt i en underordnad klass kommer ``objects`` att vara standardhanteraren om du inte deklarerar några hanterare i den underordnade klassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bcf3f8e2bf7640d4fb31acae6e5670f7:l:sv",
+    "source": {
+      "other": "If you want to inherit from ``AbstractBase``, but provide a different default manager, you can provide the default manager on the child class::"
+    },
+    "target": {
+      "other": "Om du vill ärva från ``AbstractBase`` men använda en annan standardhanterare kan du ange den i underklassen::"
+    },
+    "previous_target": {
+      "other": "Om du vill ärva från ``AbstractBase``, men tillhandahålla en annan standardhanterare, kan du ange standardhanteraren på barnklassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8b9bf48db3ee833e3c1092bc1de2d56e:l:sv",
+    "source": {
+      "other": "Here, ``default_manager`` is the default. The ``objects`` manager is still available, since it's inherited, but isn't used as the default."
+    },
+    "target": {
+      "other": "Här är ``default_manager`` standardhanterare. Den ärvda hanteraren ``objects`` är fortfarande tillgänglig, men används inte som standard."
+    },
+    "previous_target": {
+      "other": "Här är ``default_manager`` standard. Hanteraren ``objects`` är fortfarande tillgänglig, eftersom den ärvs, men används inte som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a0deff0e730c628fd2ce43c9d2d5f29f:l:sv",
+    "source": {
+      "other": "Finally for this example, suppose you want to add extra managers to the child class, but still use the default from ``AbstractBase``. You can't add the new manager directly in the child class, as that would override the default and you would have to also explicitly include all the managers from the abstract base class. The solution is to put the extra managers in another base class and introduce it into the inheritance hierarchy *after* the defaults::"
+    },
+    "target": {
+      "other": "Anta till sist att du vill lägga till fler hanterare i underklassen men ändå använda standardhanteraren från ``AbstractBase``. Du kan inte lägga till den nya hanteraren direkt i underklassen, eftersom den då åsidosätter standardhanteraren. Du skulle också behöva ta med alla hanterare från den abstrakta basklassen uttryckligen. Lägg i stället de extra hanterarna i en annan basklass och placera den i arvshierarkin *efter* standardhanterarna::"
+    },
+    "previous_target": {
+      "other": "Slutligen för det här exemplet, anta att du vill lägga till extra chefer i barnklassen, men fortfarande använda standard från ``AbstractBase``. Du kan inte lägga till den nya hanteraren direkt i barnklassen, eftersom det skulle åsidosätta standardvärdet och du måste också uttryckligen inkludera alla hanterare från den abstrakta basklassen. Lösningen är att lägga de extra förvaltarna i en annan basklass och införa den i arvshierarkin *efter* standardvärdena::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a974b5c6f6db72ddadbb717c4baaa1e:l:sv",
+    "source": {
+      "other": "Note that while you can *define* a custom manager on the abstract model, you can't *invoke* any methods using the abstract model. That is::"
+    },
+    "target": {
+      "other": "Du kan *definiera* en anpassad hanterare i den abstrakta modellen, men du kan inte *anropa* metoder via den abstrakta modellen. Följande är alltså::"
+    },
+    "previous_target": {
+      "other": "Observera att även om du kan *definiera* en anpassad manager på den abstrakta modellen, kan du inte *invoke* några metoder som använder den abstrakta modellen. Det vill säga::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb56bbc96d47830fb1c5ec0fe7f6df1e:l:sv",
+    "source": {
+      "other": "is legal, but::"
+    },
+    "target": {
+      "other": "giltigt, men::"
+    },
+    "previous_target": {
+      "other": "är lagligt, men::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1def41256eeb604600eedae18e021ae:l:sv",
+    "source": {
+      "other": "will raise an exception. This is because managers are intended to encapsulate logic for managing collections of objects. Since you can't have a collection of abstract objects, it doesn't make sense to be managing them. If you have functionality that applies to the abstract model, you should put that functionality in a ``staticmethod`` or ``classmethod`` on the abstract model."
+    },
+    "target": {
+      "other": "utlöser ett undantag. Hanterare är avsedda att kapsla in logik för att hantera samlingar av objekt. Eftersom abstrakta objekt inte kan samlas i en sådan samling är det inte meningsfullt att hantera dem. Om en funktion ska gälla för den abstrakta modellen lägger du den i en ``staticmethod`` eller ``classmethod`` i modellen."
+    },
+    "previous_target": {
+      "other": "kommer att ge upphov till ett undantag. Detta beror på att managers är avsedda att kapsla in logik för att hantera samlingar av objekt. Eftersom du inte kan ha en samling av abstrakta objekt är det inte meningsfullt att hantera dem. Om du har funktionalitet som gäller för den abstrakta modellen bör du lägga den funktionaliteten i en ``staticmethod`` eller ``classmethod`` på den abstrakta modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:608e09b255728be527135be7872efcbe:l:sv",
+    "source": {
+      "other": "Implementation concerns"
+    },
+    "target": {
+      "other": "Att tänka på vid implementationen"
+    },
+    "previous_target": {
+      "other": "Problem med genomförandet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0f3b7952095faedaf44111152361c36f:l:sv",
+    "source": {
+      "other": "Whatever features you add to your custom ``Manager``, it must be possible to make a shallow copy of a ``Manager`` instance; i.e., the following code must work:"
+    },
+    "target": {
+      "other": "Oavsett vilka funktioner du lägger till i din anpassade ``Manager`` måste en ytlig kopia av en ``Manager``-instans kunna skapas. Följande kod måste alltså fungera:"
+    },
+    "previous_target": {
+      "other": "Oavsett vilka funktioner du lägger till i din anpassade ``Manager`` måste det vara möjligt att göra en ytlig kopia av en ``Manager``-instans, dvs. följande kod måste fungera:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5cee910581fbfce99ec854d4afaa374e:l:sv",
+    "source": {
+      "other": "Django makes shallow copies of manager objects during certain queries; if your Manager cannot be copied, those queries will fail."
+    },
+    "target": {
+      "other": "Django skapar ytliga kopior av hanterarobjekt vid vissa frågor. Om din hanterare inte går att kopiera misslyckas dessa frågor."
+    },
+    "previous_target": {
+      "other": "Django gör ytliga kopior av managerobjekt under vissa frågor; om din manager inte kan kopieras kommer dessa frågor att misslyckas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:445dfc2501114f7824ff0a75536b487c:l:sv",
+    "source": {
+      "other": "This won't be an issue for most custom managers. If you are just adding simple methods to your ``Manager``, it is unlikely that you will inadvertently make instances of your ``Manager`` uncopyable. However, if you're overriding ``__getattr__`` or some other private method of your ``Manager`` object that controls object state, you should ensure that you don't affect the ability of your ``Manager`` to be copied."
+    },
+    "target": {
+      "other": "Det här är inget problem för de flesta anpassade hanterare. Om du bara lägger till enkla metoder i ``Manager`` är det osannolikt att du råkar göra instanserna omöjliga att kopiera. Om du däremot åsidosätter ``__getattr__`` eller någon annan privat metod som styr hanterarobjektets tillstånd bör du kontrollera att det fortfarande går att kopiera hanteraren."
+    },
+    "previous_target": {
+      "other": "Detta kommer inte att vara ett problem för de flesta anpassade förvaltare. Om du bara lägger till enkla metoder till din ``Manager`` är det osannolikt att du oavsiktligt kommer att göra instanser av din ``Manager`` okopierbara. Men om du åsidosätter ``__getattr__`` eller någon annan privat metod i ditt ``Manager``-objekt som kontrollerar objektets tillstånd, bör du se till att du inte påverkar möjligheten för din ``Manager`` att kopieras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:79be9e8be620259800342fd893e87b6f:l:sv",
+    "source": {
+      "other": "The basics:"
+    },
+    "target": {
+      "other": "Grunderna:"
+    },
+    "previous_target": {
+      "other": "Grunderna:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ef59b49e62f87f7014b754e74b3a137b:l:sv",
+    "source": {
+      "other": "Each model is a Python class that subclasses :class:`django.db.models.Model`."
+    },
+    "target": {
+      "other": "Varje modell är en Python-klass som ärver från :class:`django.db.models.Model`."
+    },
+    "previous_target": {
+      "other": "Varje modell är en Python-klass som är underklass till :class:`django.db.models.Model`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:144e50104cff2fb2f124de633b6ef32c:l:sv",
+    "source": {
+      "other": "Each attribute of the model represents a database field."
+    },
+    "target": {
+      "other": "Varje attribut i modellen motsvarar ett databassfält."
+    },
+    "previous_target": {
+      "other": "Varje attribut i modellen representerar ett fält i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b3b5251fd8c3fd357fa545fa78e84d6d:l:sv",
+    "source": {
+      "other": "With all of this, Django gives you an automatically-generated database-access API; see :doc:`/topics/db/queries`."
+    },
+    "target": {
+      "other": "Django skapar automatiskt ett API för databasåtkomst. Se :doc:`/topics/db/queries`."
+    },
+    "previous_target": {
+      "other": "Med allt detta ger Django dig ett automatiskt genererat API för databasåtkomst; se :doc:`/topics/db/queries`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41ee6cfb8faedc069004a37c10405f0f:l:sv",
+    "source": {
+      "other": "Quick example"
+    },
+    "target": {
+      "other": "Kort exempel"
+    },
+    "previous_target": {
+      "other": "Snabbt exempel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b294232308256022198ac2a1a996b017:l:sv",
+    "source": {
+      "other": "The above ``Person`` model would create a database table like this:"
+    },
+    "target": {
+      "other": "Modellen ``Person`` ovan skapar en databastabell av följande slag:"
+    },
+    "previous_target": {
+      "other": "Modellen ``Person`` ovan skulle skapa en databastabell så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e847879b4e0ac757f64aad2d6657dfe:l:sv",
+    "source": {
+      "other": "Some technical notes:"
+    },
+    "target": {
+      "other": "Några tekniska kommentarer:"
+    },
+    "previous_target": {
+      "other": "Några tekniska anmärkningar:"
+    },
+    "readback_verified": true
   }
 ]
