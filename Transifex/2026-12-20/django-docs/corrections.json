@@ -196322,5 +196322,330 @@
       "other": "Förhindrar att nya objekt skapas"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4ffc5a87bab9c5705f4a608a5ed0f781:l:sv",
+    "source": {
+      "other": "Using the ``edit_only`` parameter, you can prevent creation of any new objects:"
+    },
+    "target": {
+      "other": "Använd parametern ``edit_only`` för att förhindra att nya objekt skapas:"
+    },
+    "previous_target": {
+      "other": "Med hjälp av parametern ``edit_only`` kan du förhindra att nya objekt skapas:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9c5680072d88a8356afb7ca0f5171320:l:sv",
+    "source": {
+      "other": "Here, the formset will only edit existing ``Author`` instances. No other objects will be created or edited."
+    },
+    "target": {
+      "other": "Här redigerar formuläruppsättningen bara befintliga instanser av ``Author``. Inga andra objekt skapas eller redigeras."
+    },
+    "previous_target": {
+      "other": "Här kommer formuläret endast att redigera befintliga ``Author``-instanser. Inga andra objekt kommer att skapas eller redigeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d62f87481ecdc714b0fd3e6ef62ffb99:l:sv",
+    "source": {
+      "other": "Using a model formset in a view"
+    },
+    "target": {
+      "other": "Använda en modellformuläruppsättning i en vy"
+    },
+    "previous_target": {
+      "other": "Använda en formulärmodell i en vy"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d42bbf03c837b3eda97699638a0b062:l:sv",
+    "source": {
+      "other": "Model formsets are very similar to formsets. Let's say we want to present a formset to edit ``Author`` model instances::"
+    },
+    "target": {
+      "other": "Modellformuläruppsättningar liknar vanliga formuläruppsättningar. Anta att vi vill visa en formuläruppsättning för att redigera instanser av modellen ``Author``::"
+    },
+    "previous_target": {
+      "other": "Modellformulären är mycket lika formulären. Låt oss säga att vi vill presentera ett formulär för att redigera ``Author`` modellinstanser::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d328c1fdfb646393434786ba7ff6b4a8:l:sv",
+    "source": {
+      "other": "As you can see, the view logic of a model formset isn't drastically different than that of a \"normal\" formset. The only difference is that we call ``formset.save()`` to save the data into the database. (This was described above, in :ref:`saving-objects-in-the-formset`.)"
+    },
+    "target": {
+      "other": "Som du ser skiljer sig logiken i vyn för en modellformuläruppsättning inte mycket från logiken för en vanlig formuläruppsättning. Den enda skillnaden är att vi anropar ``formset.save()`` för att spara data i databasen. Det beskrevs ovan i :ref:`saving-objects-in-the-formset`."
+    },
+    "previous_target": {
+      "other": "Som du kan se är visningslogiken för ett modellformulär inte drastiskt annorlunda än för ett \"vanligt\" formulär. Den enda skillnaden är att vi anropar ``formset.save()`` för att spara data i databasen. (Detta beskrevs ovan, i :ref:`saving-objects-in-the-formset`.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f382221766bbb900cd523c7566a0a029:l:sv",
+    "source": {
+      "other": "Overriding ``clean()`` on a ``ModelFormSet``"
+    },
+    "target": {
+      "other": "Åsidosätta ``clean()`` i en ``ModelFormSet``"
+    },
+    "previous_target": {
+      "other": "Åsidosätta ``clean()`` på en ``ModelFormSet``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8574322bad6280e6e7ef1f1b20a19d2:l:sv",
+    "source": {
+      "other": "Just like with a ``ModelForm``, by default the ``clean()`` method of a ``ModelFormSet`` will validate that none of the items in the formset violate the unique constraints on your model (either ``unique``, ``unique_together`` or ``unique_for_date|month|year``). If you want to override the ``clean()`` method on a ``ModelFormSet`` and maintain this validation, you must call the parent class's ``clean`` method::"
+    },
+    "target": {
+      "other": "Precis som med ``ModelForm`` validerar metoden ``clean()`` i ``ModelFormSet`` som standard att inget objekt i formuläruppsättningen bryter mot modellens unikhetsbegränsningar (``unique``, ``unique_together`` eller ``unique_for_date|month|year``). Om du åsidosätter ``clean()`` i ``ModelFormSet`` och vill behålla den här valideringen måste du anropa basklassens metod ``clean``::"
+    },
+    "previous_target": {
+      "other": "Precis som för ett ``ModelForm`` validerar metoden ``clean()`` i ett ``ModelFormSet`` som standard att inga objekt i formsetet bryter mot modellens unikhetsbegränsningar (``unique``, ``unique_together`` eller ``unique_for_date|month|year``). Om du vill åsidosätta metoden ``clean()`` i ett ``ModelFormSet`` och behålla denna validering måste du anropa basklassens metod ``clean``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc6371bc3e447f25c52778a816808b90:l:sv",
+    "source": {
+      "other": "Also note that by the time you reach this step, individual model instances have already been created for each ``Form``. Modifying a value in ``form.cleaned_data`` is not sufficient to affect the saved value. If you wish to modify a value in ``ModelFormSet.clean()`` you must modify ``form.instance``::"
+    },
+    "target": {
+      "other": "Observera att en modellinstans för varje ``Form`` redan har skapats när du kommer till det här steget. Det räcker inte att ändra ett värde i ``form.cleaned_data`` för att påverka det sparade värdet. Om du vill ändra ett värde i ``ModelFormSet.clean()`` måste du ändra ``form.instance``::"
+    },
+    "previous_target": {
+      "other": "Observera också att när du kommer till det här steget har individuella modellinstanser redan skapats för varje ``Form``. Att ändra ett värde i ``form.cleaned_data`` är inte tillräckligt för att påverka det sparade värdet. Om du vill ändra ett värde i ``ModelFormSet.clean()`` måste du ändra ``form.instance``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1bfc36292a4794018c4449322fb110b2:l:sv",
+    "source": {
+      "other": "Using a custom queryset"
+    },
+    "target": {
+      "other": "Använda en egen frågeuppsättning"
+    },
+    "previous_target": {
+      "other": "Använda en anpassad queryset"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3847e2a80c00a337d3ccc0f1c13f6240:l:sv",
+    "source": {
+      "other": "As stated earlier, you can override the default queryset used by the model formset::"
+    },
+    "target": {
+      "other": "Som tidigare nämnts kan du åsidosätta den förvalda frågeuppsättningen som modellformuläruppsättningen använder::"
+    },
+    "previous_target": {
+      "other": "Som tidigare nämnts kan du åsidosätta den förvalda queryset som används av modellen formset::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6c3e652935fab17e7e317f0b3113a474:l:sv",
+    "source": {
+      "other": "Note that we pass the ``queryset`` argument in both the ``POST`` and ``GET`` cases in this example."
+    },
+    "target": {
+      "other": "Observera att argumentet ``queryset`` skickas med både för ``POST``- och ``GET``-begäranden i det här exemplet."
+    },
+    "previous_target": {
+      "other": "Observera att vi skickar argumentet ``queryset`` i både ``POST`` och ``GET``-fallen i detta exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c02f7c7a234ff16da11cbedeccf4c48e:l:sv",
+    "source": {
+      "other": "Using the formset in the template"
+    },
+    "target": {
+      "other": "Använda formuläruppsättningen i mallen"
+    },
+    "previous_target": {
+      "other": "Använda formuläret i mallen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31c6ba6548e8851ecbc6944eeeb327db:l:sv",
+    "source": {
+      "other": "There are three ways to render a formset in a Django template."
+    },
+    "target": {
+      "other": "Det finns tre sätt att återge en formuläruppsättning i en Django-mall."
+    },
+    "previous_target": {
+      "other": "Det finns tre sätt att rendera en formuläruppsättning i en Django-mall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:457f2e300526dafcb90169c9a39458ab:l:sv",
+    "source": {
+      "other": "First, you can let the formset do most of the work:"
+    },
+    "target": {
+      "other": "För det första kan du låta formuläruppsättningen göra det mesta av arbetet:"
+    },
+    "previous_target": {
+      "other": "För det första kan du låta formuläret göra det mesta av jobbet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad97db2c69dd1aecde5602c83d35735e:l:sv",
+    "source": {
+      "other": "Second, you can manually render the formset, but let the form deal with itself:"
+    },
+    "target": {
+      "other": "För det andra kan du återge formuläruppsättningen manuellt och låta varje formulär sköta sin egen återgivning:"
+    },
+    "previous_target": {
+      "other": "För det andra kan du manuellt rendera formuläruppsättningen, men låta formuläret sköta sig självt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9c43b5dd2ebe1589f8aa17ff52766314:l:sv",
+    "source": {
+      "other": "When you manually render the forms yourself, be sure to render the management form as shown above. See the :ref:`management form documentation <understanding-the-managementform>`."
+    },
+    "target": {
+      "other": "Om du återger formulären manuellt måste du även återge hanteringsformuläret som ovan. Se :ref:`dokumentationen om hanteringsformuläret <understanding-the-managementform>`."
+    },
+    "previous_target": {
+      "other": "När du manuellt renderar formulären själv, se till att rendera förvaltningsformuläret enligt ovan. Se :ref:`dokumentation för förvaltningsformulär <understanding-the-managementform>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9dc5eb317ff41ca07bd5c347ec5ace4:l:sv",
+    "source": {
+      "other": "Third, you can manually render each field:"
+    },
+    "target": {
+      "other": "För det tredje kan du återge varje fält manuellt:"
+    },
+    "previous_target": {
+      "other": "För det tredje kan du göra en manuell rendering av varje fält:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7ddeccfc57b454788c0b9684af06fafd:l:sv",
+    "source": {
+      "other": "If you opt to use this third method and you don't iterate over the fields with a ``{% for %}`` loop, you'll need to render the primary key field. For example, if you were rendering the ``name`` and ``age`` fields of a model:"
+    },
+    "target": {
+      "other": "Om du väljer den tredje metoden utan att iterera över fälten med en ``{% for %}``-loop måste du återge primärnyckelfältet. Om du till exempel återger fälten ``name`` och ``age`` i en modell:"
+    },
+    "previous_target": {
+      "other": "Om du väljer att använda den här tredje metoden och inte itererar över fälten med en ``{% feller %}``-loop, måste du rendera fältet för primärnyckeln. Om du till exempel skulle rendera fälten ``namn`` och ``ålder`` i en modell:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0281accab3d05a9942790b97b2844a1f:l:sv",
+    "source": {
+      "other": "Notice how we need to explicitly render ``{{ form.id }}``. This ensures that the model formset, in the ``POST`` case, will work correctly. (This example assumes a primary key named ``id``. If you've explicitly defined your own primary key that isn't called ``id``, make sure it gets rendered.)"
+    },
+    "target": {
+      "other": "Observera att vi måste återge ``{{ form.id }}`` uttryckligen. Då fungerar modellformuläruppsättningen korrekt vid ``POST``. Exemplet förutsätter att primärnyckeln heter ``id``. Om du har angett ett annat namn för din primärnyckel måste du återge det fältet i stället."
+    },
+    "previous_target": {
+      "other": "Lägg märke till hur vi uttryckligen måste rendera ``{{ form.id }}``. Detta säkerställer att modellformuläret, i fallet ``POST``, kommer att fungera korrekt. (I det här exemplet antas en primärnyckel med namnet ``id``. Om du uttryckligen har definierat din egen primärnyckel som inte heter ``id``, se till att den renderas)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a38663e34b98f9413217d2d087d1fa9:l:sv",
+    "source": {
+      "other": "Inline formsets"
+    },
+    "target": {
+      "other": "Inbäddade formuläruppsättningar"
+    },
+    "previous_target": {
+      "other": "Inline-formulär"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:50ec479b6e59c1f9a5e8a65b19b5cf58:l:sv",
+    "source": {
+      "other": "Inline formsets is a small abstraction layer on top of model formsets. These simplify the case of working with related objects via a foreign key. Suppose you have these two models::"
+    },
+    "target": {
+      "other": "Inbäddade formuläruppsättningar är ett enkelt abstraktionslager ovanpå modellformuläruppsättningar. De förenklar hanteringen av relaterade objekt via främmande nycklar. Anta att du har följande två modeller::"
+    },
+    "previous_target": {
+      "other": "Inline-formulär är ett litet abstraktionslager ovanpå modellformulären. Dessa förenklar fallet med att arbeta med relaterade objekt via en främmande nyckel. Anta att du har dessa två modeller::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:db6535e32718b0875e6949aac2656943:l:sv",
+    "source": {
+      "other": "If you want to create a formset that allows you to edit books belonging to a particular author, you could do this:"
+    },
+    "target": {
+      "other": "Så här skapar du en formuläruppsättning där du kan redigera böcker som hör till en viss författare:"
+    },
+    "previous_target": {
+      "other": "Om du vill skapa ett formulär som gör att du kan redigera böcker som tillhör en viss författare kan du göra så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dab935a2effd496e4c5a53094a4e3dcd:l:sv",
+    "source": {
+      "other": "``BookFormSet``'s :ref:`prefix <formset-prefix>` is ``'book_set'`` (``<model name>_set`` ). If ``Book``'s ``ForeignKey`` to ``Author`` has a :attr:`~django.db.models.ForeignKey.related_name`, that's used instead."
+    },
+    "target": {
+      "other": ":ref:`Prefixet <formset-prefix>` för ``BookFormSet`` är ``'book_set'`` (``<model name>_set``). Om ``Book``-modellens ``ForeignKey`` till ``Author`` har attributet :attr:`~django.db.models.ForeignKey.related_name` används det i stället."
+    },
+    "previous_target": {
+      "other": "``BookFormSet`` s :ref:`prefix <formset-prefix>` är ``'book_set'`` (``<model name>_set`` ). Om ``Book``'s ``ForeignKey`` till ``Author`` har en :attr:`~django.db.models.ForeignKey.related_name`, används den istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:06862443204a087ca409383564490390:l:sv",
+    "source": {
+      "other": ":func:`~django.forms.models.inlineformset_factory` uses :func:`~django.forms.models.modelformset_factory` and marks ``can_delete=True``."
+    },
+    "target": {
+      "other": ":func:`~django.forms.models.inlineformset_factory` använder :func:`~django.forms.models.modelformset_factory` och anger ``can_delete=True``."
+    },
+    "previous_target": {
+      "other": ":func:`~django.forms.models.inlineformset_factory` använder :func:`~django.forms.models.modelformset_factory` och markerar ``can_delete=True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3aaef8705e8fe5013c7c6e4a54c76441:l:sv",
+    "source": {
+      "other": ":ref:`Manually rendered can_delete and can_order <manually-rendered-can-delete-and-can-order>`."
+    },
+    "target": {
+      "other": ":ref:`Återge can_delete och can_order manuellt <manually-rendered-can-delete-and-can-order>`."
+    },
+    "previous_target": {
+      "other": ":ref:`Manuell rendering av can_delete och can_order <manually-rendered-can-delete-and-can-order>`."
+    },
+    "readback_verified": true
   }
 ]
