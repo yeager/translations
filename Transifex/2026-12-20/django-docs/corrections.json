@@ -141293,5 +141293,317 @@
       "other": "Den odokumenterade funktionen ``django.utils.http.parse_header_parameters()`` använder nu Pythons :class:`email.message.Message` för tolkningen. Därför kan vissa felaktiga eller ovanliga rubrikvärden tolkas annorlunda. Till exempel avkodas nu :rfc:`2231`-värden som saknar teckenkodning."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:95698ae324184b459572b972ddcb2f45:l:sv",
+    "source": {
+      "other": "CVE-2026-87890: Potential request forgery via spatial lookup byte values"
+    },
+    "target": {
+      "other": "CVE-2026-87890: Potentiell förfalskning av begäranden via bytevärden i spatiala uppslagningar"
+    },
+    "previous_target": {
+      "other": "CVE-2026-87890: Möjlig förfalskning av begäranden via bytevärden i geospatiala uppslag"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4b6dcb3de8627799c25de97944ac0510:l:sv",
+    "source": {
+      "other": "Spatial lookups accepted raster values provided as ``bytes`` without requiring them to be explicitly wrapped in :class:`~django.contrib.gis.gdal.GDALRaster`. Although these values were opened through GDAL's in-memory virtual filesystem, they could contain a VRT document referencing an external raster source. This could cause GDAL to issue network requests as the Django process user while preparing the lookup."
+    },
+    "target": {
+      "other": "Spatiala uppslagningar godtog rastervärden av typen ``bytes`` utan att kräva att de omslöts uttryckligen av :class:`~django.contrib.gis.gdal.GDALRaster`. Även om värdena öppnades via GDAL:s virtuella filsystem i minnet kunde de innehålla ett VRT-dokument som hänvisade till en extern rasterkälla. När uppslagningen förbereddes kunde GDAL då skicka nätverksbegäranden med Django-processens behörigheter."
+    },
+    "previous_target": {
+      "other": "Geospatiala uppslag accepterade rastervärden av typen ``bytes`` utan att kräva att de uttryckligen omslöts av :class:`~django.contrib.gis.gdal.GDALRaster`. Även om värdena öppnades via GDAL:s virtuella filsystem i minnet kunde de innehålla ett VRT-dokument som hänvisade till en extern rasterkälla. Då kunde GDAL göra nätverksanrop som Django-processens användare när uppslaget förbereddes."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f0cba558a820c5db9e6ab1cb14297e2b:l:sv",
+    "source": {
+      "other": "This issue could be exploited by applications that passed attacker-controlled bytes directly to a spatial lookup. It was overlooked in the fix for CVE-2026-15307."
+    },
+    "target": {
+      "other": "Problemet kunde utnyttjas i program som skickade bytevärden som kontrollerades av en angripare direkt till en spatial uppslagning. Det missades i korrigeringen för CVE-2026-15307."
+    },
+    "previous_target": {
+      "other": "Sårbarheten kunde utnyttjas i program som skickade bytevärden under angriparens kontroll direkt till ett geospatialt uppslag. Problemet missades i åtgärden för CVE-2026-15307."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a560d57c5b1680379f830146470ed674:l:sv",
+    "source": {
+      "other": "To mitigate this issue, raster values provided as ``bytes`` must now be wrapped in :class:`~django.contrib.gis.gdal.GDALRaster` before being used in spatial lookups. Byte values representing valid hexadecimal geometries remain accepted."
+    },
+    "target": {
+      "other": "För att begränsa problemet måste rastervärden av typen ``bytes`` nu omslutas av :class:`~django.contrib.gis.gdal.GDALRaster` innan de används i spatiala uppslagningar. Bytevärden som motsvarar giltiga hexadecimala geometrier godtas fortfarande."
+    },
+    "previous_target": {
+      "other": "För att åtgärda problemet måste rastervärden av typen ``bytes`` nu omslutas av :class:`~django.contrib.gis.gdal.GDALRaster` innan de används i geospatiala uppslag. Bytevärden som motsvarar giltiga hexadecimala geometrier accepteras fortfarande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:40fc503356209d9395541cf2bcbb4468:l:sv",
+    "source": {
+      "other": "This is a backward incompatible change. As a reminder, all untrusted user input should be validated before use."
+    },
+    "target": {
+      "other": "Detta är en bakåtinkompatibel ändring. Kom ihåg att validera alla opålitliga indata från användare innan de används."
+    },
+    "previous_target": {
+      "other": "Detta är en bakåtinkompatibel ändring. Kom ihåg att validera all användarindata som inte går att lita på innan den används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d29bd13e6015d401e05f36477508c90c:l:sv",
+    "source": {
+      "other": "CVE-2026-87975: Privilege abuse in model formsets with editable primary keys"
+    },
+    "target": {
+      "other": "CVE-2026-87975: Missbruk av behörigheter i modellformuläruppsättningar med redigerbara primärnycklar"
+    },
+    "previous_target": {
+      "other": "CVE-2026-87975: Behörighetsmissbruk i formulärsatser med redigerbara primärnycklar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:16baa0992516597735a9d07575881c96:l:sv",
+    "source": {
+      "other": "Model formsets incorrectly allowed forged ``POST`` data to either delete instances outside the limiting queryset or create instances via :ref:`edit-only <model-formsets-edit-only>` formsets when the model's primary key could be set through the form, such as with: a ``OneToOneField`` (or parent link used as the primary key of an inline formset's model), or a natural or UUID primary key included in the form's fields. Models using the default ``BigAutoField`` primary key were not affected."
+    },
+    "target": {
+      "other": "Modellformuläruppsättningar tillät felaktigt förfalskade ``POST``-data att ta bort instanser utanför den begränsande frågeuppsättningen eller skapa instanser i :ref:`formuläruppsättningar som endast tillåter redigering <model-formsets-edit-only>`. Det kunde ske när formuläret tillät att modellens primärnyckel angavs, till exempel med ett ``OneToOneField`` (eller en överordnad länk som används som primärnyckel i modellen för en inbäddad formuläruppsättning), en naturlig primärnyckel eller en UUID-primärnyckel bland formulärfälten. Modeller med standardprimärnyckeln ``BigAutoField`` påverkades inte."
+    },
+    "previous_target": {
+      "other": "Formulärsatser tillät felaktigt manipulerade ``POST``-data att antingen ta bort instanser utanför den queryset som begränsar resultaten eller skapa instanser genom :ref:`formulärsatser som endast tillåter redigering <model-formsets-edit-only>`. Detta kunde ske när formuläret lät användaren ange modellens primärnyckel, till exempel en ``OneToOneField`` (eller en överordnad länk som används som primärnyckel i modellen för en inbäddad formulärsats), en naturlig primärnyckel eller en UUID-primärnyckel bland formulärfälten. Modeller med standardprimärnyckeln ``BigAutoField`` påverkades inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc6da0b1bd36dbba608cb6cccb962e1c:l:sv",
+    "source": {
+      "other": "Fixed a class of bugs in Django 5.2.17 that allowed bypassing the depth limiter for deeply nested geometry collections (:cve:`2026-15830`). The new algorithm treats WKB and WKT inputs more consistently and also fixes a rare case where a valid geometry could have been rejected."
+    },
+    "target": {
+      "other": "En klass av fel i Django 5.2.17 har åtgärdats. Felen gjorde det möjligt att kringgå djupgränsen för djupt nästlade geometrisamlingar (:cve:`2026-15830`). Den nya algoritmen hanterar WKB- och WKT-indata mer enhetligt och åtgärdar även ett ovanligt fall där en giltig geometri kunde avvisas."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en typ av fel i Django 5.2.17 som gjorde det möjligt att kringgå djupbegränsaren för djupt nästlade geometrisamlingar (:cve:`2026-15830`). Den nya algoritmen hanterar WKB- och WKT-indata mer konsekvent och åtgärdar även ett ovanligt fall där en giltig geometri kunde avvisas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:044d6cfb5ec3d9549b03054b3747841c:l:sv",
+    "source": {
+      "other": "Fixed a data loss issue in Django 4.0 where :ref:`network rasters <gdal-raster-network>` were deleted by GeoDjango when closed."
+    },
+    "target": {
+      "other": "Ett fel som kunde leda till dataförlust har åtgärdats i Django 4.0. GeoDjango tog bort :ref:`nätverksraster <gdal-raster-network>` när de stängdes."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett problem med dataförlust i Django 4.0 där GeoDjango tog bort :ref:`nätverksrastrar <gdal-raster-network>` när de stängdes."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1e559fd56386e77010aa1ca5dff863f0:l:sv",
+    "source": {
+      "other": "Django 5.2.19 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.19"
+    },
+    "previous_target": {
+      "other": "Versionsinformation för Django 5.2.19"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1473f7787e107905a46bca35915d7bb3:l:sv",
+    "source": {
+      "other": "Django 5.2.19 fixes four security issues with severity \"low\" and one security issue with severity \"moderate\" in 5.2.18."
+    },
+    "target": {
+      "other": "Django 5.2.19 åtgärdar fyra säkerhetsproblem med låg allvarlighetsgrad och ett med måttlig allvarlighetsgrad i version 5.2.18."
+    },
+    "previous_target": {
+      "other": "Django 5.2.19 åtgärdar fyra säkerhetsproblem med allvarlighetsgraden ”låg” och ett säkerhetsproblem med allvarlighetsgraden ”måttlig” i 5.2.18."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ec602f68e19a74acaa1eca443a88c7fb:l:sv",
+    "source": {
+      "other": "CVE-2026-108147: Potential memory exhaustion in ``MultiPartParser`` via base64-encoded file upload"
+    },
+    "target": {
+      "other": "CVE-2026-108147: Potentiell minnesbrist i ``MultiPartParser`` via base64-kodade filuppladdningar"
+    },
+    "previous_target": {
+      "other": "CVE-2026-108147: Möjlig minnesöverbelastning i ``MultiPartParser`` via base64-kodad filuppladdning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bbba3b88d564ea0ed6ed4bd4b36fb2a7:l:sv",
+    "source": {
+      "other": "When using ``django.http.multipartparser.MultiPartParser``, multipart uploads with ``Content-Transfer-Encoding: base64`` could be buffered entirely in memory, regardless of :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`, before being passed to upload handlers, potentially consuming excessive memory."
+    },
+    "target": {
+      "other": "Vid användning av ``django.http.multipartparser.MultiPartParser`` kunde multipart-uppladdningar med ``Content-Transfer-Encoding: base64`` buffras helt i minnet innan de skickades till uppladdningshanterare, oavsett :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`. Det kunde leda till alltför hög minnesförbrukning."
+    },
+    "previous_target": {
+      "other": "Vid användning av ``django.http.multipartparser.MultiPartParser`` kunde multipart-uppladdningar med ``Content-Transfer-Encoding: base64`` buffras helt i minnet innan de skickades vidare till uppladdningshanterare, oberoende av inställningen :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`. Det kunde leda till orimligt hög minnesförbrukning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19816952dfca7f30aefe71d6f4a0fa15:l:sv",
+    "source": {
+      "other": "CVE-2026-111211: Potential log injection via unescaped geometry form values"
+    },
+    "target": {
+      "other": "CVE-2026-111211: Potentiell logginjektion via oescapade geometrivärden från formulär"
+    },
+    "previous_target": {
+      "other": "CVE-2026-111211: Möjlig logginjektion via geometrivärden från formulär utan teckenhantering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ce44f8dea7817edde8f455b0b952df0:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.gis.forms.GeometryField` and its widgets logged invalid submitted values directly, allowing control characters (e.g. newlines or ANSI escape sequences) to be written unescaped into logs. This could enable log injection or forgery, letting attackers manipulate log appearance or structure, especially in logs processed by external systems or viewed in terminals."
+    },
+    "target": {
+      "other": ":class:`~django.contrib.gis.forms.GeometryField` och dess widgetar loggade felaktiga inskickade värden direkt. Därför kunde kontrolltecken, till exempel radbrytningar och ANSI-styrsekvenser, skrivas oescapade i loggarna. Det kunde möjliggöra logginjektion eller loggförfalskning och låta angripare manipulera loggarnas utseende eller struktur, särskilt när loggarna bearbetades av externa system eller visades i terminaler."
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.gis.forms.GeometryField` och dess widgets loggade felaktiga inskickade värden direkt. Därmed kunde kontrolltecken, till exempel radbrytningar eller ANSI-styrsekvenser, skrivas in i loggarna utan att först neutraliseras. Det kunde göra det möjligt att injicera eller förfalska loggposter och manipulera loggarnas utseende eller struktur, särskilt när de bearbetades av externa system eller visades i terminaler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c7f7403ad163a49d323cf0e7f0d4cf6:l:sv",
+    "source": {
+      "other": "CVE-2026-111362: Server-side request forgery via ``crs`` member of GeoJSON geometries"
+    },
+    "target": {
+      "other": "CVE-2026-111362: Potentiell förfalskning av serverbegäranden via GeoJSON-geometriers ``crs``-medlem"
+    },
+    "previous_target": {
+      "other": "CVE-2026-111362: Möjlig förfalskning av begäranden från serversidan via medlemmen ``crs`` i GeoJSON-geometrier"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:06b3735be6e43cfb624347366838ef4a:l:sv",
+    "source": {
+      "other": "Earlier versions of the :rfc:`GeoJSON spec <7946#section-4>` allowed specifying a coordinate reference system (CRS) by URL. Since GDAL still resolves these URLs, any validation, save, or query path where a geometry is instantiated from user input allowed an attacker to submit a malicious CRS that would make a network request as the Django process user, or read a file, or both."
+    },
+    "target": {
+      "other": "Tidigare versioner av :rfc:`GeoJSON-specifikationen <7946#section-4>` tillät att ett koordinatreferenssystem (CRS) angavs med en URL. GDAL slår fortfarande upp dessa URL:er. Därför kunde en angripare, i validerings-, lagrings- eller sökflöden där en geometri skapas från användarindata, skicka in ett skadligt CRS som fick GDAL att skicka nätverksbegäranden med Django-processens behörigheter, läsa en fil eller göra båda delarna."
+    },
+    "previous_target": {
+      "other": "Tidigare versioner av :rfc:`GeoJSON-specifikationen <7946#section-4>` tillät att ett koordinatreferenssystem (CRS) angavs med en URL. Eftersom GDAL fortfarande slår upp dessa URL:er kunde en angripare skicka in ett skadligt CRS i flöden för validering, lagring eller sökning där en geometri skapades från användarindata. Det kunde få GDAL att göra nätverksanrop med Django-processens behörigheter, läsa en fil eller både och."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c6f55f28249da2097c404c4739a0cd96:l:sv",
+    "source": {
+      "other": ":ref:`Lookups against spatial fields <spatial-lookups-intro>`, the :class:`~django.contrib.gis.forms.GeometryField` form field, and :class:`~django.contrib.gis.geos.GEOSGeometry` now reject GeoJSON geometries with CRS references to external resources. The :class:`~django.contrib.gis.gdal.DataSource` and :class:`~django.contrib.gis.utils.LayerMapping` utilities for loading trusted data continue to accept these values."
+    },
+    "target": {
+      "other": ":ref:`Uppslagningar mot spatiala fält <spatial-lookups-intro>`, formulärfältet :class:`~django.contrib.gis.forms.GeometryField` och :class:`~django.contrib.gis.geos.GEOSGeometry` avvisar nu GeoJSON-geometrier med CRS-referenser till externa resurser. Verktygen :class:`~django.contrib.gis.gdal.DataSource` och :class:`~django.contrib.gis.utils.LayerMapping` för inläsning av betrodda data godtar fortfarande dessa värden."
+    },
+    "previous_target": {
+      "other": ":ref:`Uppslag mot spatiala fält <spatial-lookups-intro>`, formulärfältet :class:`~django.contrib.gis.forms.GeometryField` och :class:`~django.contrib.gis.geos.GEOSGeometry` avvisar nu GeoJSON-geometrier med CRS-referenser till externa resurser. Verktygen :class:`~django.contrib.gis.gdal.DataSource` och :class:`~django.contrib.gis.utils.LayerMapping`, som läser in betrodda data, accepterar fortfarande dessa värden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8b0182994c87fa1bc1114099a2179443:l:sv",
+    "source": {
+      "other": "CVE-2026-113593: Potential exposure of private data via empty and missing ``Vary`` headers"
+    },
+    "target": {
+      "other": "CVE-2026-113593: Potentiellt röjande av privata data via tomma eller saknade ``Vary``-huvuden"
+    },
+    "previous_target": {
+      "other": "CVE-2026-113593: Möjligt röjande av privat information via tomma eller saknade ``Vary``-rubriker"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:14b5e7587c174fa25fc7a6337f9d3322:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` generated the same cache key for a request that omitted a header listed in the response's ``Vary`` header and a request that sent that header with an empty value. As a result, a response cached for one of these requests could be served to the other, which could lead to the exposure of private data."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` skapade samma cacheminnesnyckel för en begäran som saknade ett huvud angivet i svarets ``Vary``-huvud och en begäran där huvudet fanns men hade ett tomt värde. Därför kunde ett svar som cachelagrats för den ena begäran skickas till den andra, vilket kunde röja privata data."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` skapade samma cache-nyckel för en begäran som saknade en rubrik angiven i svarets ``Vary``-rubrik och en begäran där rubriken fanns men hade ett tomt värde. Därför kunde ett svar som cachelagrats för den ena begäran skickas till den andra, vilket kunde röja privat information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ef9c10368addea667533eebbe1640678:l:sv",
+    "source": {
+      "other": "Cache keys now distinguish between absent and empty header values, as required by :rfc:`9111#section-4.1`."
+    },
+    "target": {
+      "other": "Cacheminnesnycklar skiljer nu mellan saknade och tomma huvudvärden, i enlighet med :rfc:`9111#section-4.1`."
+    },
+    "previous_target": {
+      "other": "Cache-nycklar skiljer nu mellan saknade och tomma rubrikvärden, i enlighet med :rfc:`9111#section-4.1`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:936d2f0645ba5ec292344bb0c3d7d3d2:l:sv",
+    "source": {
+      "other": "Responses previously cached for requests that omitted a header listed in ``Vary`` will no longer be matched, and will be cached again on the next request."
+    },
+    "target": {
+      "other": "Svar som tidigare cachelagrats för begäranden där ett huvud angivet i ``Vary`` saknades matchas inte längre. De cachelagras på nytt vid nästa begäran."
+    },
+    "previous_target": {
+      "other": "Svar som tidigare cachelagrats för begäranden utan en rubrik som anges i ``Vary`` matchas inte längre. De cachelagras på nytt när nästa begäran kommer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:39fa2f72b9203ddc76bf99c3877a7ea7:l:sv",
+    "source": {
+      "other": "CVE-2026-114582: Server-side request forgery via ``SpatialReference`` string input"
+    },
+    "target": {
+      "other": "CVE-2026-114582: Potentiell förfalskning av serverbegäranden via strängindata till ``SpatialReference``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-114582: Möjlig förfalskning av begäranden från serversidan via strängindata till ``SpatialReference``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb17bcb517c3cac79e603e0a3fe25fa6:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.gis.gdal.SpatialReference` passed string input to GDAL, which by default resolves URLs and reads files. This behavior was not documented by Django. Other affected methods included :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>`, :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>`, the :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` setter of :class:`~django.contrib.gis.gdal.OGRGeometry`, and the :attr:`~django.contrib.gis.gdal.GDALRaster.srs` and :attr:`~django.contrib.gis.gdal.GDALRaster.srid` setters of :class:`~django.contrib.gis.gdal.GDALRaster`. A URL or file path reaching any of these would issue an outbound request or read a file as the Django process user. The attack vectors could be combined to reveal local file contents by observing outbound requests."
+    },
+    "target": {
+      "other": ":class:`~django.contrib.gis.gdal.SpatialReference` skickade strängindata till GDAL, som som standard slår upp URL:er och läser filer. Beteendet var inte dokumenterat i Django. Även metoderna :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>` och :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>` påverkades, liksom sättaren :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` i :class:`~django.contrib.gis.gdal.OGRGeometry` och sättarna :attr:`~django.contrib.gis.gdal.GDALRaster.srs` och :attr:`~django.contrib.gis.gdal.GDALRaster.srid` i :class:`~django.contrib.gis.gdal.GDALRaster`. Om en URL eller filsökväg nådde någon av dessa kunde Django-processen skicka en utgående begäran eller läsa en fil med sina egna behörigheter. Angreppsvägarna kunde kombineras för att avslöja lokala filer genom att observera utgående begäranden."
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.gis.gdal.SpatialReference` skickade strängindata till GDAL, vars standardbeteende är att slå upp URL:er och läsa filer. Detta beteende var inte dokumenterat i Django. Även metoderna :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>` och :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>` var berörda, liksom sättaren :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` i :class:`~django.contrib.gis.gdal.OGRGeometry` och sättarna :attr:`~django.contrib.gis.gdal.GDALRaster.srs` och :attr:`~django.contrib.gis.gdal.GDALRaster.srid` i :class:`~django.contrib.gis.gdal.GDALRaster`. En URL eller filsökväg som nådde någon av dessa kunde utlösa ett utgående nätverksanrop eller läsa en fil med Django-processens behörigheter. Angreppsvägarna kunde kombineras för att avslöja lokalt filinnehåll genom att observera utgående nätverksanrop."
+    },
+    "readback_verified": true
   }
 ]
