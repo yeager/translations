@@ -1,0 +1,100 @@
+Det gick inte att koppla från assistenten.
+Balancias adress för assistenter
+Kopiera adress
+Kopierad
+Låt Claude, ChatGPT eller en annan assistent titta på dina grupper och, om du tillåter det, registrera utgifter åt dig. Assistenten agerar som du, ser bara det du ger den tillåtelse att se och kan kopplas från när som helst.
+Anslut en assistent
+Ge assistenten den här adressen. Den skickar dig tillbaka hit för att logga in och välja vad den får göra – du behöver inte kopiera något lösenord eller någon nyckel.
+Claude – webb, dator och telefon
+Öppna inställningarna i Claude och välj Connectors.
+Välj Add custom connector, kalla den Balancia och klistra in adressen.
+Välj Connect. Claude öppnar Balancia. Logga in om du blir ombedd, välj vad assistenten får göra och tryck på Allow.
+Starta en chatt och fråga till exempel: ”Vem är skyldig vem pengar i mina grupper?”
+ChatGPT
+Aktivera utvecklarläget i ChatGPTs inställningar. Vilka abonnemang som kan lägga till en egen koppling och om den får göra ändringar avgör OpenAI.
+Lägg till en koppling, klistra in adressen och välj OAuth som inloggningsmetod.
+Tryck på Connect. Logga in i Balancia om du blir ombedd, välj vad assistenten får göra och tryck på Allow.
+Claude Code
+Kör detta i en terminal:
+Skriv /mcp i Claude Code, välj balancia och sedan Authenticate. Balancia öppnas i webbläsaren. Tryck på Allow.
+Cursor, VS Code och andra redigerare
+Om redigeraren kan logga in på en fjärransluten MCP-server lägger du till adressen som en sådan server, anger HTTP som typ och loggar sedan in i Balancia enligt instruktionerna ovan.
+Om den bara kan skicka ett HTTP-huvud skapar du en API-nyckel under Sign-in & security (skrivskyddad eller med läs- och skrivrättigheter, eventuellt begränsad till en grupp) och skickar den så här:
+En nyckel gäller tills du återkallar den. Logga därför hellre in om redigeraren har stöd för det.
+Frågor och instruktioner
+Frågor – fungerar med en skrivskyddad anslutning
+Vem är skyldig vem pengar för Lissabonresan?
+Hur mycket har vi lagt på restauranger den här månaden?
+Vad betalade Marta för förra veckan?
+Visa alla utgifter över 100 euro i Lägenheten.
+Instruktioner – kräver behörigheten Läs och gör ändringar
+Jag betalade 63,90 för middag på Taberna under Lissabonresan. Dela kostnaden mellan mig och Marta.
+Ben betalade tillbaka 20 kontant till mig.
+Middagen kostade 68,90, inte 63,90. Rätta det.
+Ta bort taxiresan jag just lade till. Förresten, lägg tillbaka den.
+Använd namn som du skulle göra när du pratar med en person – ”Marta”, ”jag”. Assistenten försöker lista ut vem som är vem och frågar om ett namn kan syfta på två personer.
+Behåll kontrollen
+Börja med behörigheten Skrivskyddad. Om du vill att assistenten ska lägga till eller rätta utgifter kopplar du från den och ansluter igen med behörigheten Läs och gör ändringar.
+Begränsa assistenten till en grupp om den bara behöver åtkomst till den. Då kan den inte se eller ens upptäcka de andra grupperna.
+Låt inställningen att assistenten ska fråga innan den gör något vara aktiverad för allt som ändrar uppgifter. När den lägger till en utgift eller återbetalning får de andra medlemmarna ett meddelande, precis som om du hade gjort det.
+Assistenten kan aldrig ändra ditt konto, lägga till eller ta bort personer, skapa inbjudningslänkar, exportera eller ta bort en grupp eller se någons betalningsuppgifter.
+Andra gruppmedlemmar skriver anteckningar och namn i gruppen. Någon kan försöka ge assistenten instruktioner där. Läs igenom vad den tänker göra innan du tillåter det.
+Anslutningen avslutas automatiskt om du ändrar eller återställer lösenordet eller ändrar e-postadressen.
+Om det inte fungerar
+Assistenten kan inte lägga till utgifter: den anslöts med behörigheten Skrivskyddad. Koppla från den och anslut igen med behörigheten Läs och gör ändringar.
+Claude eller ChatGPT säger att den inte kan nå servern: adressen måste vara åtkomlig från internet via HTTPS. Den som driver den här Balancia-instansen kan tala om ifall den är det.
+Den slutade fungera: kontrollera listan ovan. Om anslutningen inte finns kvar kopplades den från. Om det står ”inte använd ännu” har den aldrig hunnit skicka någon begäran.
+Läs hela guiden
+Anslut ett program
+Vill du ge {client} åtkomst till ditt konto?
+Programmet vill arbeta med dina grupper och poster i den här Balancia-instansen, så att en AI-assistent som använder det kan svara på dina frågor och, om du tillåter det, registrera saker åt dig.
+Programmet presenterade sig med det här namnet. Balancia har inte kontrollerat vem det egentligen är, så fortsätt bara om du nyss själv startade den här anslutningen.
+Den här adressen tillhör inte {vendor}
+Programmet kallar sig {vendor}, men skickar ditt svar till {host}, en adress som inte tillhör {vendor}. Om du inte startade detta från själva {vendor} ska du välja Cancel.
+När du har valt skickas du tillbaka till {where}.
+{host}
+{host} (ett program som körs på den här datorn)
+ett program på den här enheten ({scheme})
+Konto: {name}
+Vad programmet får göra
+Läsa och göra ändringar
+Se dina grupper och poster samt lägga till, ändra eller ta bort utgifter och återbetalningar. De andra medlemmarna får veta det, precis som om du hade gjort det själv.
+Skrivskyddad
+Se dina grupper, saldon och poster. Inga ändringar kan göras.
+Det här programmet har bara begärt läsbehörighet.
+Vilka grupper
+Alla mina grupper
+Text som en annan medlem har skrivit i en grupp kan styra en assistent med ändringsbehörighet till att kopiera uppgifter från en grupp till en annan. Välj en enskild grupp här om åtkomsten bara behövs till den.
+Programmet kan aldrig
+Ändra ditt konto eller hur du loggar in
+Lägga till eller ta bort personer eller skapa inbjudningslänkar
+Exportera eller ta bort en grupp
+Se någons betalningsuppgifter
+Uppgifterna som programmet läser delas med programmet och AI-systemet bakom det.
+Du kan när som helst koppla från programmet under Inställningar → AI-assistenter.
+Tillåt
+Avbryt
+Skickar tillbaka dig till {where} …
+Tryck på Continue om inget händer.
+Fortsätt
+Det går inte att upprätta anslutningen
+Balancia känner inte igen programmet som skickade dig hit. Gå tillbaka till programmet och starta anslutningen igen.
+Programmet ville skicka dig tillbaka till en adress som det inte hade registrerat. Balancia stoppade därför anslutningen. Inga uppgifter delades.
+Du har redan så många anslutna program som ett konto kan ha. Koppla från ett under Inställningar → AI-assistenter och försök sedan igen.
+Den gruppen tillhör inte dig. Gå tillbaka och välj en annan.
+Den här sidan har upphört att gälla. Gå tillbaka till programmet och starta anslutningen igen.
+Programmet skickade en begäran som Balancia inte kan använda. Inga uppgifter delades.
+Fel: {detail}
+Gå tillbaka till {where}
+Gå till Balancia
+Säkerhetskopia eller exportfil
+Välj en fil
+Ingen fil har valts
+En JSON-export från Balancia, en CSV-fil med en grupp från Splitwise eller en JSON-säkerhetskopia från Splitwise på högst {limit} MB. Filen läses in på den här servern och skickas aldrig någon annanstans.
+Läs in filen
+Det gick inte att läsa filen.
+Filen är större än {limit} MB, vilket är den största storlek som kan läsas in.
+Det gick inte att slutföra importen.
+Importen är klar
+Importen är klar
+<b></b> importerades

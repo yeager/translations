@@ -19,3 +19,13 @@
 ## Next step
 
 A maintainer must resolve Weblate’s repository rebase conflict and clear the component lock. The prepared batch can then be uploaded and verified by API. No further upload retries were made after the lock was confirmed.
+
+## Batch 0025 local review
+
+- Prepared the next 100 empty units (positions 1931–2030) from Weblate’s current source. The UI text explains connecting Claude, ChatGPT and editor clients to the Balancia MCP server, consent and permissions, and importing backups. The component is a PWA/web app.
+- Refetched all 100 individual units before staging: every context and source still matched, every target remained empty and non-fuzzy. Component API still reports `locked: true`, `auto_lock_error: true`; no write was attempted.
+- This brings the local working copy to 2,028/3,656 non-empty strings (1,628 still empty). Server statistics remain 1,828/3,656; no target changed.
+- JSON parse and key/placeholder/markup/newline checks passed. `l10n-lint` without `--gtk`: 100 entries, 0 errors and 0 warnings for the delta; the full local catalog reports only the 1,628 expected empty strings. `svlang` writing rules and anglicism checks are clean. Comprehensive `svlang` naturalness is 9.5/10; its three long-sentence notices cross adjacent short UI labels in the plain-text input and do not identify a translation defect. Swedish Hunspell flags only documented product names, exact external UI labels and technical identifiers in `hunspell-exceptions-0025.md`.
+- Exact source lookup in the Weblate, Crowdin and GNOME TM exports found 8 candidates. Common labels were checked in context; `No file chosen` was translated as `Ingen fil har valts` rather than adopting the context-free `Ingen fil vald` suggestion. The remaining candidates were considered individually and none was accepted solely from TM.
+- The Weblate glossary has no Swedish terms and there is no project TBX termbase to validate. No conflicts were found with the project’s existing Swedish wording for `AI-assistenter`, read-only access or MCP.
+- The latest upload attempt was not repeated. The 100 reviewed targets remain local until a maintainer repairs the Weblate rebase conflict and clears the lock.
