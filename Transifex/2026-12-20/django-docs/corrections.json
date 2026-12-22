@@ -158908,5 +158908,304 @@
       "other": "Behörigheten kan sedan tilldelas en :class:`~django.contrib.auth.models.User` via dess attribut ``user_permissions`` eller till en :class:`~django.contrib.auth.models.Group` via dess attribut ``permissions``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:73a38aff052fca4e11959b057443ac4c:l:sv",
+    "source": {
+      "other": "Proxy models need their own content type"
+    },
+    "target": {
+      "other": "Proxymodeller behöver en egen innehållstyp"
+    },
+    "previous_target": {
+      "other": "Proxy-modeller behöver sin egen innehållstyp"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e1e154a206ecb6c263c36b172072407:l:sv",
+    "source": {
+      "other": "If you want to create :ref:`permissions for a proxy model <proxy-models-permissions-topic>`, pass ``for_concrete_model=False`` to :meth:`.ContentTypeManager.get_for_model` to get the appropriate ``ContentType``::"
+    },
+    "target": {
+      "other": "Om du vill skapa :ref:`behörigheter för en proxymodell <proxy-models-permissions-topic>` skickar du ``for_concrete_model=False`` till :meth:`.ContentTypeManager.get_for_model` för att hämta rätt ``ContentType``::"
+    },
+    "previous_target": {
+      "other": "Om du vill skapa :ref:`behörigheter för en proxymodell <proxy-models-permissions-topic>`, skicka ``for_concrete_model=False`` till :meth:`.ContentTypeManager.get_for_model` för att få rätt ``ContentType``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:57a4859503edddbe7661b378c5b3742a:l:sv",
+    "source": {
+      "other": "Permission caching"
+    },
+    "target": {
+      "other": "Cachelagring av behörigheter"
+    },
+    "previous_target": {
+      "other": "Cachelagring av behörigheter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2c6994fd11bd500e1d882fbdcad4b93a:l:sv",
+    "source": {
+      "other": "The :class:`~django.contrib.auth.backends.ModelBackend` caches permissions on the user object after the first time they need to be fetched for a permissions check. This is typically fine for the request-response cycle since permissions aren't typically checked immediately after they are added (in the admin, for example). If you are adding permissions and checking them immediately afterward, in a test or view for example, the easiest solution is to re-fetch the user from the database. For example::"
+    },
+    "target": {
+      "other": ":class:`~django.contrib.auth.backends.ModelBackend` cachelagrar behörigheter i användarobjektet efter att de har hämtats första gången för en behörighetskontroll. Det fungerar vanligtvis bra under en begärans hantering, eftersom behörigheter sällan kontrolleras direkt efter att de har lagts till, till exempel i administrationsgränssnittet. Om du lägger till behörigheter och kontrollerar dem direkt efteråt, exempelvis i ett test eller en vy, är det enklast att hämta användaren på nytt från databasen::"
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.backends.ModelBackend` cachelagrar behörigheter på användarobjektet efter första gången de behöver hämtas för en behörighetskontroll. Detta är vanligtvis bra för begäran-svar-cykeln eftersom behörigheter vanligtvis inte kontrolleras omedelbart efter att de har lagts till (i administratören, till exempel). Om du lägger till behörigheter och kontrollerar dem omedelbart efteråt, till exempel i ett test eller en vy, är den enklaste lösningen att hämta användaren på nytt från databasen. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e41c96cf15e28d81c98a88f820ba4852:l:sv",
+    "source": {
+      "other": "Proxy models work exactly the same way as concrete models. Permissions are created using the own content type of the proxy model. Proxy models don't inherit the permissions of the concrete model they subclass::"
+    },
+    "target": {
+      "other": "Proxymodeller fungerar på samma sätt som konkreta modeller. Behörigheter skapas med proxymodellens egen innehållstyp. Proxymodeller ärver inte behörigheterna från den konkreta modell de ärver från::"
+    },
+    "previous_target": {
+      "other": "Proxymodeller fungerar på exakt samma sätt som konkreta modeller. Behörigheter skapas med hjälp av proxymodellens egen innehållstyp. Proxymodeller ärver inte behörigheterna för den konkreta modell som de är subklass till:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2c587c8409ae49ee4d0181efadd2886:l:sv",
+    "source": {
+      "other": "Authentication in web requests"
+    },
+    "target": {
+      "other": "Autentisering vid webbförfrågningar"
+    },
+    "previous_target": {
+      "other": "Autentisering i webbförfrågningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4134f24f834fca212a36b91b74dfbe31:l:sv",
+    "source": {
+      "other": "Django uses :doc:`sessions </topics/http/sessions>` and middleware to hook the authentication system into :class:`~django.http.HttpRequest` objects."
+    },
+    "target": {
+      "other": "Django använder :doc:`sessioner </topics/http/sessions>` och mellanprogramvara för att koppla autentiseringssystemet till objekt av typen :class:`~django.http.HttpRequest`."
+    },
+    "previous_target": {
+      "other": "Django använder :doc:`sessioner </topics/http/sessions>` och middleware för att koppla autentiseringssystemet till :class:`~django.http.HttpRequest`-objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f4ae48fabd8e4ef9fac75ebc85d2f132:l:sv",
+    "source": {
+      "other": "These provide a :attr:`request.user <django.http.HttpRequest.user>`  attribute and a :meth:`request.auser <django.http.HttpRequest.auser>` async method on every request which represents the current user. If the current user has not logged in, this attribute will be set to an instance of :class:`~django.contrib.auth.models.AnonymousUser`, otherwise it will be an instance of :class:`~django.contrib.auth.models.User`."
+    },
+    "target": {
+      "other": "Vid varje begäran tillhandahåller detta attributet :attr:`request.user <django.http.HttpRequest.user>` och den asynkrona metoden :meth:`request.auser <django.http.HttpRequest.auser>`, som representerar den aktuella användaren. Om användaren inte är inloggad är objektet en instans av :class:`~django.contrib.auth.models.AnonymousUser`. Annars är det en instans av :class:`~django.contrib.auth.models.User`."
+    },
+    "previous_target": {
+      "other": "Dessa tillhandahåller ett :attr:`request.user <django.http.HttpRequest.user>`-attribut och en :meth:`request.auser <django.http.HttpRequest.auser>` async-metod på varje begäran som representerar den aktuella användaren. Om den aktuella användaren inte har loggat in kommer detta attribut att sättas till en instans av :class:`~django.contrib.auth.models.AnonymousUser`, annars kommer det att vara en instans av :class:`~django.contrib.auth.models.User`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f07e21ffc7b6ad25a2e241a35c0bff4:l:sv",
+    "source": {
+      "other": "You can tell them apart with :attr:`~django.contrib.auth.models.User.is_authenticated`, like so::"
+    },
+    "target": {
+      "other": "Du kan skilja dem åt med :attr:`~django.contrib.auth.models.User.is_authenticated`, så här::"
+    },
+    "previous_target": {
+      "other": "Du kan skilja dem åt med :attr:`~django.contrib.auth.models.User.is_authenticated`, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f52f1136a922afd3f0cb53308c6cc6a:l:sv",
+    "source": {
+      "other": "Or in an asynchronous view::"
+    },
+    "target": {
+      "other": "Eller i en asynkron vy::"
+    },
+    "previous_target": {
+      "other": "Eller i en asynkron vy::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:11da4cc9f51712397fcf9a2d1d8438a8:l:sv",
+    "source": {
+      "other": "How to log a user in"
+    },
+    "target": {
+      "other": "Så loggar du in en användare"
+    },
+    "previous_target": {
+      "other": "Så här loggar du in en användare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e65269b10be4950d18d4ec6f3b0260f:l:sv",
+    "source": {
+      "other": "If you have an authenticated user you want to attach to the current session - this is done with a :func:`~django.contrib.auth.login` function."
+    },
+    "target": {
+      "other": "Om du har en autentiserad användare som ska kopplas till den aktuella sessionen gör du det med funktionen :func:`~django.contrib.auth.login`."
+    },
+    "previous_target": {
+      "other": "Om du har en autentiserad användare som du vill koppla till den aktuella sessionen - detta görs med en :func:`~django.contrib.auth.login`-funktion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:693c8c98109bd56128266549babf7f2d:l:sv",
+    "source": {
+      "other": "*Asynchronous version*: ``alogin()``"
+    },
+    "target": {
+      "other": "*Asynkron version*: ``alogin()``"
+    },
+    "previous_target": {
+      "other": "*Asynkron version*: ``alogin()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:00ff05842bdd970a9e88fccbbad4bf70:l:sv",
+    "source": {
+      "other": "To log a user in, from a view, use :func:`~django.contrib.auth.login`. It takes an :class:`~django.http.HttpRequest` object and a :class:`~django.contrib.auth.models.User` object. :func:`~django.contrib.auth.login` saves the user's ID in the session, using Django's session framework."
+    },
+    "target": {
+      "other": "Logga in en användare från en vy med :func:`~django.contrib.auth.login`. Funktionen tar ett objekt av typen :class:`~django.http.HttpRequest` och ett objekt av typen :class:`~django.contrib.auth.models.User`. :func:`~django.contrib.auth.login` sparar användarens ID i sessionen med Djangos sessionsramverk."
+    },
+    "previous_target": {
+      "other": "För att logga in en användare från en vy använder du :func:`~django.contrib.auth.login`. Den tar ett :class:`~django.http.HttpRequest`-objekt och ett :class:`~django.contrib.auth.models.User`-objekt. :func:`~django.contrib.auth.login` sparar användarens ID i sessionen med Djangos sessionsramverk."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f10e11740c56f538c4815e213ed4aa3:l:sv",
+    "source": {
+      "other": "Note that any data set during the anonymous session is retained in the session after a user logs in."
+    },
+    "target": {
+      "other": "Data som har lagrats under den anonyma sessionen finns kvar i sessionen efter att användaren har loggat in."
+    },
+    "previous_target": {
+      "other": "Observera att alla uppgifter som anges under den anonyma sessionen sparas i sessionen efter att en användare loggat in."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a3a90eb6db1807b38040ef25343164e:l:sv",
+    "source": {
+      "other": "This example shows how you might use both :func:`~django.contrib.auth.authenticate` and :func:`~django.contrib.auth.login`::"
+    },
+    "target": {
+      "other": "Det här exemplet visar hur du kan använda både :func:`~django.contrib.auth.authenticate` och :func:`~django.contrib.auth.login`::"
+    },
+    "previous_target": {
+      "other": "Detta exempel visar hur du kan använda både :func:`~django.contrib.auth.authenticate` och :func:`~django.contrib.auth.login`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2111b496007086b061e610675f907c7:l:sv",
+    "source": {
+      "other": "Selecting the authentication backend"
+    },
+    "target": {
+      "other": "Välj backend för autentisering"
+    },
+    "previous_target": {
+      "other": "Välja backend för autentisering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a5c278ce78adc3c79b8517652222648:l:sv",
+    "source": {
+      "other": "When a user logs in, the user's ID and the backend that was used for authentication are saved in the user's session. This allows the same :ref:`authentication backend <authentication-backends>` to fetch the user's details on a future request. The authentication backend to save in the session is selected as follows:"
+    },
+    "target": {
+      "other": "När en användare loggar in sparas användarens ID och den backend som användes för autentisering i användarens session. Då kan samma :ref:`backend för autentisering <authentication-backends>` hämta användaruppgifterna vid senare begäranden. Backend som sparas i sessionen väljs på följande sätt:"
+    },
+    "previous_target": {
+      "other": "När en användare loggar in sparas användarens ID och den backend som användes för autentisering i användarens session. Detta gör att samma :ref:`autentiseringsbackend <authentication-backends>` kan hämta användarens uppgifter vid en framtida begäran. Den autentiseringsbackend som ska sparas i sessionen väljs enligt följande:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:652ad07debe79c96c29b5108bded31fa:l:sv",
+    "source": {
+      "other": "Use the value of the optional ``backend`` argument, if provided."
+    },
+    "target": {
+      "other": "Använd värdet i det valfria argumentet ``backend``, om det har angetts."
+    },
+    "previous_target": {
+      "other": "Använd värdet för det valfria argumentet ``backend``, om det anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:173772c55feab507ecd2487878ea7804:l:sv",
+    "source": {
+      "other": "Use the value of the ``user.backend`` attribute, if present. This allows pairing :func:`~django.contrib.auth.authenticate` and :func:`~django.contrib.auth.login`: :func:`~django.contrib.auth.authenticate` sets the ``user.backend`` attribute on the user object it returns."
+    },
+    "target": {
+      "other": "Använd värdet i attributet ``user.backend``, om attributet finns. Då kan du koppla ihop :func:`~django.contrib.auth.authenticate` och :func:`~django.contrib.auth.login`: :func:`~django.contrib.auth.authenticate` anger attributet ``user.backend`` i användarobjektet som funktionen returnerar."
+    },
+    "previous_target": {
+      "other": "Använd värdet för attributet ``user.backend`` om det finns. Detta gör att :func:`~django.contrib.auth.authenticate` och :func:`~django.contrib.auth.login` kan paras ihop: :func:`~django.contrib.auth.authenticate` sätter attributet ``user.backend`` på användarobjektet som funktionen returnerar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ae248853eed370075ec867aa630033b:l:sv",
+    "source": {
+      "other": "Use the ``backend`` in :setting:`AUTHENTICATION_BACKENDS`, if there is only one."
+    },
+    "target": {
+      "other": "Använd värdet för ``backend`` i :setting:`AUTHENTICATION_BACKENDS` om listan bara innehåller en backend."
+    },
+    "previous_target": {
+      "other": "Använd ``backend`` i :setting:`AUTHENTICATION_BACKENDS`, om det bara finns en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a94c420865d19c8f4f734ba935312e19:l:sv",
+    "source": {
+      "other": "In cases 1 and 2, the value of the ``backend`` argument or the ``user.backend`` attribute should be a dotted import path string (like that found in :setting:`AUTHENTICATION_BACKENDS`), not the actual backend class."
+    },
+    "target": {
+      "other": "I fall 1 och 2 ska värdet för argumentet ``backend`` eller attributet ``user.backend`` vara en sträng med en punktavgränsad importsökväg, av samma slag som i :setting:`AUTHENTICATION_BACKENDS`. Ange inte själva backendklassen."
+    },
+    "previous_target": {
+      "other": "I fall 1 och 2 ska värdet för argumentet ``backend`` eller attributet ``user.backend`` vara en sträng med prickad importsökväg (som den som finns i :setting:`AUTHENTICATION_BACKENDS`), inte den faktiska backendklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:33e6803bdce79f78931491ba96144544:l:sv",
+    "source": {
+      "other": "How to log a user out"
+    },
+    "target": {
+      "other": "Så loggar du ut en användare"
+    },
+    "previous_target": {
+      "other": "Så här loggar du ut en användare"
+    },
+    "readback_verified": true
   }
 ]
