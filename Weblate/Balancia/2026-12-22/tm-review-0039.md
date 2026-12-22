@@ -1,0 +1,5 @@
+# TM and terminology review — batch 0039
+
+Reviewed all 45 exact matches from GNOME, Crowdin and Weblate memories. Reused contextual fits such as **Avbryt**, **Mapp**, **Tillbaka**, **Serveradress**, **Kopiera**, **Användarnamn**, **Anslut**, **Fortsätt**, **Dagligen** and **Veckovis**. `Not set up` became **Inte konfigurerad** for the implied backup setup; `Needs attention` became **Åtgärd krävs** because it describes an actionable state; `Matches` became **Stämmer** because the user verifies characters, not search hits. The cryptographic `Public key` is consistently **publik nyckel**. No TM candidate was accepted without context review.
+
+Parsed the full Swedish FOSS TBX and inspected 18 exact-source entries. Relevant forms include **Åtkomstnyckel**, **Serveradress**, **Användarnamn**, **Publik nyckel**, **Tillbaka**, **Avbryt**, **Anslut**, **Fortsätt**, **Mapp** and **Veckovis**. The project Weblate glossary is empty. The source phrase `Swiss Backup` is kept as a provider product name; `Balancia Backups` is an exact folder name.
