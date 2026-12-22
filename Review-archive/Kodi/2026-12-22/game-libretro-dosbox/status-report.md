@@ -9,28 +9,33 @@ Project activity: active. Kodi 21.3 Omega was released in December 2025; Kodi 22
 - Language: `sv_se` (Swedish)
 - Source: `en_gb`, reconstructed from the complete Weblate source-unit API export because direct source-file download was denied.
 - Before review: 10/951 translated (1%), 0 fuzzy, 1 failing check.
-- After batch 03: 370/951 translated (38.9%), 0 fuzzy, 0 failing checks.
-- This review added 360 translated units across batches 01–03 and corrected 24 existing/newly reviewed targets (15 QA corrections in batch 01, 6 scaler-label corrections, 1 DOS path correction, and 2 line-reviewed long descriptions in batch 03). The component is still in progress; 581 unique units remain unfinished.
+- Current server status after batch 06: 730/951 translated (76.7%), 0 fuzzy, 0 failing checks; 221 unique units remain unfinished.
+- Batches 01–06 added 720 translated units. Every batch was uploaded through the API and read back exactly. QA and wording fixes were also uploaded and verified.
+- This component is still in progress; no blocker currently prevents further review.
 
-## Batch 03
+## Batch history
 
-- New unit range: `#30270`–`#30389` (120 entries).
-- Batch file: `batch-03-delta.po`.
-- Additional corrections: scaler labels in `batch-03-qa-corrections.po`; DOS path punctuation in `batch-03-path-correction.po`; two clearer long descriptions in `batch-03-existing-corrections.po`.
-- API upload accepted all 120 batch entries. Readback matched all targets; the nine correction targets were also checked against live units.
-- Server status after upload: 370/951 translated, 0 fuzzy, 0 failing checks.
-- Scaler option names were translated only where Weblate QA accepted the localized value; values with runtime-sensitive algorithm identifiers were retained as needed. The source add-on settings file was checked for the option definitions.
+| Batch | Context range | Added | Verified | Server translated after batch | QA failures after fixes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 01 | `#30030`–`#30149` | 120 | 120/120 | 130/951 | 0 |
+| 02 | `#30150`–`#30269` | 120 | 120/120 | 250/951 | 0 |
+| 03 | `#30270`–`#30389` | 120 | 120/120 | 370/951 | 0 |
+| 04 | `#30390`–`#30509` | 120 | 120/120 | 490/951 | 0 |
+| 05 | `#30510`–`#30629` | 120 | 120/120 | 610/951 | 0 |
+| 06 | `#30630`–`#30749` | 120 | 120/120 | 730/951 | 0 |
+
+Batch 03 also corrected six labels, a DOS path boundary, and two long descriptions. Batch 06 resolved all 17 server-flagged entries, then made five terminology/wording refinements. Runtime option values and model identifiers in the add-on settings file were preserved while their display labels were localized where appropriate.
 
 ## Validation
 
 - `msgfmt --check --check-format`: full reviewed PO and batch files passed.
-- `l10n-lint` without `--gtk`: batch 03 has 0 errors and 0 warnings. Full file reports 581 missing-translation errors because the component is not complete; 0 warnings.
-- `svlang check`: 10.0/10; the earlier long-sentence heuristics cleared after tightening two descriptions while preserving all source details.
+- `l10n-lint` without `--gtk`: each delta has 0 errors and 0 warnings. The full file reports 221 missing-translation errors because 221 unique units remain unfinished; it has 0 warnings.
+- `svlang check`: 10.0/10; the remaining flagged items are technical or uncommon terms listed in the Hunspell review artifact.
 - `svlang skrivregler`: no writing-rule errors.
-- Hunspell Swedish: unknown-token list retained for review; entries are technical names, DOS option values, keyboard shortcuts, or established terms. See `hunspell-exceptions-batch-03.txt` and `hunspell-full-unknown.txt`.
+- Hunspell Swedish: technical names, hardware models, option IDs, key names, file formats and established audio/emulation terms were retained or reviewed; unknown tokens are saved in `hunspell-full-unknown.txt`.
 - TBX: 105 bilingual terminology entries parsed from the Kodi glossary. Established terminology file used for l10n-lint.
-- Custom checks: placeholders, literal percentages, `[CR]` markup, newlines, URLs, and Windows paths matched; 0 issues.
+- Custom checks: placeholders, literal percentages, `[CR]` markup, newlines, URLs and Windows paths matched; 0 issues.
 
-## Blockers and next work
+## Next work
 
-No blocker for this component. Continue local review in batches of at most 120 entries, upload each validated delta through the Kodi Weblate API, and verify exact server readback and failing-check count after every upload.
+Continue with the next 120 unfinished units. Keep local source/working files and upload only validated deltas. Verify exact API readback and zero failing checks after each upload.
