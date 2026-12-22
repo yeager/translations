@@ -138095,5 +138095,291 @@
       "other": ":meth:`.SimpleTestCase.assertURLEqual` och :meth:`~django.test.SimpleTestCase.assertInHTML` lägger nu till ``\": \"`` till ``msg_prefix``. Detta överensstämmer med beteendet hos andra påståenden."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d88796afa4a4e70c033ff8f7806142de:l:sv",
+    "source": {
+      "other": "``django.utils.text.Truncator`` used by :tfilter:`truncatechars_html` and :tfilter:`truncatewords_html` template filters now uses :class:`html.parser.HTMLParser` subclasses. This results in a more robust and faster operation, but there may be small differences in the output."
+    },
+    "target": {
+      "other": "``django.utils.text.Truncator``, som används av mallfiltren :tfilter:`truncatechars_html` och :tfilter:`truncatewords_html`, använder nu underklasser till :class:`html.parser.HTMLParser`. Det ger robustare och snabbare bearbetning, men utdata kan skilja sig något."
+    },
+    "previous_target": {
+      "other": "``django.utils.text.Truncator``, som används av mallfiltren :tfilter:`truncatechars_html` och :tfilter:`truncatewords_html`, använder nu underklasser till :class:`html.parser.HTMLParser`. Det ger en mer robust och snabbare funktion, men utdata kan skilja sig något."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c916719352b2c13d10e4f34155d1071e:l:sv",
+    "source": {
+      "other": "The undocumented ``django.urls.converters.get_converter()`` function is removed."
+    },
+    "target": {
+      "other": "Den odokumenterade funktionen ``django.urls.converters.get_converter()`` tas bort."
+    },
+    "previous_target": {
+      "other": "Den odokumenterade funktionen ``django.urls.converters.get_converter()`` har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bb5ec5bdcd600c235e2d0fe1d9ea9ee:l:sv",
+    "source": {
+      "other": "The minimum supported version of SQLite is increased from 3.27.0 to 3.31.0."
+    },
+    "target": {
+      "other": "Den lägsta versionen av SQLite som stöds höjs från 3.27.0 till 3.31.0."
+    },
+    "previous_target": {
+      "other": "Den lägsta versionen av SQLite som stöds har ökats från 3.27.0 till 3.31.0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5e937576912cf35b0b897bd9adf7c8a9:l:sv",
+    "source": {
+      "other": "``ImageField.update_dimension_fields(force=True)`` is no longer called after saving the image to storage. If your storage backend resizes images, the ``width_field`` and ``height_field`` will not match the width and height of the image."
+    },
+    "target": {
+      "other": "``ImageField.update_dimension_fields(force=True)`` anropas inte längre när bilden har sparats i lagringen. Om lagringsmotorn ändrar storlek på bilder motsvarar därför inte ``width_field`` och ``height_field`` bildens bredd och höjd."
+    },
+    "previous_target": {
+      "other": "``ImageField.update_dimension_fields(force=True)`` anropas inte längre efter att bilden har sparats i lagringsutrymmet. Om din lagringsbackend ändrar storlek på bilder kommer ``width_field`` och ``height_field`` inte att matcha bildens bredd och höjd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:882d95c2f3fa82572c279153bab79a09:l:sv",
+    "source": {
+      "other": "The minimum supported version of ``asgiref`` is increased from 3.7.0 to 3.8.1."
+    },
+    "target": {
+      "other": "Den lägsta versionen av ``asgiref`` som stöds höjs från 3.7.0 till 3.8.1."
+    },
+    "previous_target": {
+      "other": "Den lägsta versionen av ``asgiref`` som stöds har ökats från 3.7.0 till 3.8.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5e7afcbcfe37f9ae5fc62f0a0aa881cc:l:sv",
+    "source": {
+      "other": "To improve performance, the ``delete_selected`` admin action now uses ``QuerySet.bulk_create()`` when creating multiple ``LogEntry`` objects. As a result, ``pre_save`` and ``post_save`` signals for ``LogEntry`` are not sent when multiple objects are deleted via this admin action."
+    },
+    "target": {
+      "other": "För bättre prestanda använder administrationsåtgärden ``delete_selected`` nu ``QuerySet.bulk_create()`` när flera ``LogEntry``-objekt skapas. Därför skickas inte signalerna ``pre_save`` och ``post_save`` för ``LogEntry`` när flera objekt tas bort med den här åtgärden."
+    },
+    "previous_target": {
+      "other": "För att förbättra prestandan använder admin-åtgärden ``delete_selected`` nu ``QuerySet.bulk_create()`` när flera ``LogEntry``-objekt skapas. Som ett resultat skickas inte signalerna ``pre_save`` och ``post_save`` för ``LogEntry`` när flera objekt tas bort via denna admin-åtgärd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:37d407c178faa56fe8e596c7c3a936f7:l:sv",
+    "source": {
+      "other": "Features deprecated in 5.1"
+    },
+    "target": {
+      "other": "Funktioner som fasas ut i version 5.1"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 5.1"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:92e0f6cc177375a45fdf5a5f0a6f1af7:l:sv",
+    "source": {
+      "other": "The ``ModelAdmin.log_deletion()`` and ``LogEntryManager.log_action()`` methods are deprecated. Subclasses should implement ``ModelAdmin.log_deletions()`` and  ``LogEntryManager.log_actions()`` instead."
+    },
+    "target": {
+      "other": "Metoderna ``ModelAdmin.log_deletion()`` och ``LogEntryManager.log_action()`` fasas ut. Underklasser bör i stället implementera ``ModelAdmin.log_deletions()`` och ``LogEntryManager.log_actions()``."
+    },
+    "previous_target": {
+      "other": "Metoderna ``ModelAdmin.log_deletion()`` och ``LogEntryManager.log_action()`` är föråldrade. Underklasser bör implementera ``ModelAdmin.log_deletions()`` och ``LogEntryManager.log_actions()`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:575b44db72f0666574a02f241a3f0590:l:sv",
+    "source": {
+      "other": "The undocumented ``django.utils.itercompat.is_iterable()`` function and the ``django.utils.itercompat`` module are deprecated. Use ``isinstance(..., collections.abc.Iterable)`` instead."
+    },
+    "target": {
+      "other": "Den odokumenterade funktionen ``django.utils.itercompat.is_iterable()`` och modulen ``django.utils.itercompat`` fasas ut. Använd ``isinstance(..., collections.abc.Iterable)`` i stället."
+    },
+    "previous_target": {
+      "other": "Den odokumenterade funktionen ``django.utils.itercompat.is_iterable()`` och modulen ``django.utils.itercompat`` är föråldrade. Använd ``isinstance(..., collections.abc.Iterable)`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a949eb465a36961ac5addb34cbbc7c1c:l:sv",
+    "source": {
+      "other": "The ``django.contrib.gis.geoip2.GeoIP2.coords()`` method is deprecated. Use ``django.contrib.gis.geoip2.GeoIP2.lon_lat()`` instead."
+    },
+    "target": {
+      "other": "Metoden ``django.contrib.gis.geoip2.GeoIP2.coords()`` fasas ut. Använd ``django.contrib.gis.geoip2.GeoIP2.lon_lat()`` i stället."
+    },
+    "previous_target": {
+      "other": "Metoden ``django.contrib.gis.geoip2.GeoIP2.coords()`` är föråldrad. Använd ``django.contrib.gis.geoip2.GeoIP2.lon_lat()`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a08359744d805f78609d25c47ad17c14:l:sv",
+    "source": {
+      "other": "The ``django.contrib.gis.geoip2.GeoIP2.open()`` method is deprecated. Use the :class:`~django.contrib.gis.geoip2.GeoIP2` constructor instead."
+    },
+    "target": {
+      "other": "Metoden ``django.contrib.gis.geoip2.GeoIP2.open()`` fasas ut. Använd konstruktorn för :class:`~django.contrib.gis.geoip2.GeoIP2` i stället."
+    },
+    "previous_target": {
+      "other": "Metoden ``django.contrib.gis.geoip2.GeoIP2.open()`` är föråldrad. Använd :class:`~django.contrib.gis.geoip2.GeoIP2`-konstruktören istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b971c35d604ed11af96630c0218a8759:l:sv",
+    "source": {
+      "other": "Passing positional arguments to :meth:`.Model.save` and :meth:`.Model.asave` is deprecated in favor of keyword-only arguments."
+    },
+    "target": {
+      "other": "Det fasas ut att skicka positionsargument till :meth:`.Model.save` och :meth:`.Model.asave`. Använd argument som anges med nyckelord i stället."
+    },
+    "previous_target": {
+      "other": "Att skicka positionella argument till :meth:`.Model.save` och :meth:`.Model.asave` är föråldrat till förmån för argument som endast innehåller nyckelord."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb421e8f42ad310d223f81d22a22cbc7:l:sv",
+    "source": {
+      "other": "Setting ``django.contrib.gis.gdal.OGRGeometry.coord_dim`` is deprecated. Use :meth:`~django.contrib.gis.gdal.OGRGeometry.set_3d` instead."
+    },
+    "target": {
+      "other": "Det fasas ut att ange ``django.contrib.gis.gdal.OGRGeometry.coord_dim``. Använd :meth:`~django.contrib.gis.gdal.OGRGeometry.set_3d` i stället."
+    },
+    "previous_target": {
+      "other": "Inställningen ``django.contrib.gis.gdal.OGRGeometry.coord_dim`` är föråldrad. Använd :meth:`~django.contrib.gis.gdal.OGRGeometry.set_3d` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a42979ff5175399349b23f9f3ab0390:l:sv",
+    "source": {
+      "other": "Overriding existing converters with ``django.urls.register_converter()`` is deprecated."
+    },
+    "target": {
+      "other": "Det fasas ut att åsidosätta befintliga konverterare med ``django.urls.register_converter()``."
+    },
+    "previous_target": {
+      "other": "Att åsidosätta befintliga omvandlare med ``django.urls.register_converter()`` är föråldrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ddb679e3d8d68fbf2d9c6460f6ace664:l:sv",
+    "source": {
+      "other": "The ``check`` keyword argument of ``CheckConstraint`` is deprecated in favor of ``condition``."
+    },
+    "target": {
+      "other": "Nyckelordsargumentet ``check`` till ``CheckConstraint`` fasas ut till förmån för ``condition``."
+    },
+    "previous_target": {
+      "other": "Nyckelordsargumentet ``check`` i ``CheckConstraint`` är avfört till förmån för ``condition``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0bc0427f08cf9efb942d941244134a0b:l:sv",
+    "source": {
+      "other": "The undocumented ``OS_OPEN_FLAGS`` property of :class:`~django.core.files.storage.FileSystemStorage` is deprecated. To allow overwriting files in storage, set the new :attr:`~django.core.files.storage.FileSystemStorage.allow_overwrite` option to ``True`` instead."
+    },
+    "target": {
+      "other": "Den odokumenterade egenskapen ``OS_OPEN_FLAGS`` för :class:`~django.core.files.storage.FileSystemStorage` fasas ut. Om du vill tillåta att lagrade filer skrivs över anger du i stället ``True`` för det nya alternativet :attr:`~django.core.files.storage.FileSystemStorage.allow_overwrite`."
+    },
+    "previous_target": {
+      "other": "Den odokumenterade egenskapen ``OS_OPEN_FLAGS`` i :class:`~django.core.files.storage.FileSystemStorage` är föråldrad. För att tillåta överskrivning av filer i lagring, ställ in det nya :attr:`~django.core.files.storage.FileSystemStorage.allow_overwrite`-alternativet till ``True`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bc7659d20ebbc2c7e750e6daf71ce35b:l:sv",
+    "source": {
+      "other": "The ``get_cache_name()`` method of ``FieldCacheMixin`` is deprecated in favor of the ``cache_name`` cached property."
+    },
+    "target": {
+      "other": "Metoden ``get_cache_name()`` i ``FieldCacheMixin`` fasas ut till förmån för den cachelagrade egenskapen ``cache_name``."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_cache_name()`` i ``FieldCacheMixin`` är utfasad till förmån för den cachade egenskapen ``cache_name``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9f0cf1a29e0555e7739976be1ea89638:l:sv",
+    "source": {
+      "other": "Features removed in 5.1"
+    },
+    "target": {
+      "other": "Funktioner som tas bort i version 5.1"
+    },
+    "previous_target": {
+      "other": "Funktioner borttagna i 5.1"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cf2ace91f9397ccb99006b9cbd80a7de:l:sv",
+    "source": {
+      "other": "These features have reached the end of their deprecation cycle and are removed in Django 5.1."
+    },
+    "target": {
+      "other": "Dessa funktioner har nått slutet av utfasningsperioden och tas bort i Django 5.1."
+    },
+    "previous_target": {
+      "other": "Dessa funktioner har nått slutet av sin utfasningscykel och tas bort i Django 5.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fa5f746e9deb0967d8df38ea3767355f:l:sv",
+    "source": {
+      "other": "See :ref:`deprecated-features-4.2` for details on these changes, including how to remove usage of these features."
+    },
+    "target": {
+      "other": "Läs mer om ändringarna, inklusive hur du slutar använda funktionerna, i :ref:`deprecated-features-4.2`."
+    },
+    "previous_target": {
+      "other": "Se :ref:`deprecated-features-4.2` för detaljer om dessa ändringar, inklusive hur man tar bort användningen av dessa funktioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b7a8512f1e406a3cc38432de40cd4719:l:sv",
+    "source": {
+      "other": "The model's ``Meta.index_together`` option is removed."
+    },
+    "target": {
+      "other": "Modellens alternativ ``Meta.index_together`` tas bort."
+    },
+    "previous_target": {
+      "other": "Modellens alternativ ``Meta.index_together`` tas bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0bba7c7c8c9d4bd9424b17333f3c27ef:l:sv",
+    "source": {
+      "other": "The ``length_is`` template filter is removed."
+    },
+    "target": {
+      "other": "Mallfiltret ``length_is`` tas bort."
+    },
+    "previous_target": {
+      "other": "Mallfiltret ``length_is`` har tagits bort."
+    },
+    "readback_verified": true
   }
 ]
