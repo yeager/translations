@@ -152,13 +152,13 @@ SCIM-servern returnerar inte längre felet ``invalidSyntax`` när en användare 
 [0.2.0] – 2026-02-25
 CORS-stöd för OIDC- och SCIM-ändpunkter. :issue:`332`
 Stöd för OIDC-anspråket ``amr``. :issue:`302`
-Serverbaserade sessioner.
+Sessioner på serversidan.
 CAPTCHA-skydd. :issue:`211` :pr:`310`
 Stöd för Python 3.14. :pr:`313`
 Integrationstester. :issue:`320`
 Begäranden omdirigeras till ``SERVER_NAME`` när HTTP-huvudet Host inte matchar.
 Implementering av WebAuthn som autentiseringsfaktor. :issue:`296`
-CSP-överträdelse orsakad av Fomantic-UI:s infogade formatmallar.
+CSP-fel som orsakas av Fomantic-UI:s infogade formatmallar.
 LDAP: OTP-funktionen inaktiveras nu när OTP-modulen inte har lästs in i OpenLDAP.
 LDAP: ``PostReadControl`` begär bara attribut som finns i LDAP-schemat.
 Lösenordsåterställning kan inte längre kringgå MFA.
@@ -198,6 +198,56 @@ Ta bort webbgränssnittet för att visa auktoriseringskoder.
 Start av Hypercorn med proxyinställningar aktiverade.
 [0.0.85] – 2025-09-25
 Hypercorn kan konfigureras med miljövariabler, en konfigurationsfil eller CLI-argument. :issue:`280` :pr:`297`
+Inställningarna ``PROXY_MODE`` och ``PROXY_TRUSTED_HOPS`` i Hypercorn hanterar driftsättning bakom proxyservrar.
+[0.0.84] – 2025-09-19
+Parametern ``max_age`` för sessionskakor är ett heltal.
+[0.0.83] – 2025-09-19
+Manuell migrering krävs för LDAP-serverdelen: ta bort eventuella befintliga attribut ``oauthTrusted`` från klientposter. Följ avsnittet :ref:`ldap_schema_update`.
+OIDC-initierade anslutningar visar information om klientprogrammet på alla autentiseringssidor. :issue:`271`
+På inloggningssidan visas en skärm för kontoval. Tidigare inloggade användare visas som klickbara kort med foton och namn så att de snabbt kan autentisera sig igen. :issue:`277`
+Kryssrutan ”Kom ihåg mig” på inloggningssidan. När den är markerad (standard) skapas en session som varar i 365 dagar och användaren läggs till i inloggningshistoriken. Om rutan inte är markerad upphör sessionen när webbläsaren stängs och användaren sparas inte i inloggningshistoriken.
+Ersätt klientattributet ``trusted`` med den dynamiska konfigurationen ``TRUSTED_DOMAINS``. Klienter betros nu automatiskt när domänen i deras ``client_uri`` matchar mönstren i inställningen ``TRUSTED_DOMAINS``. :issue:`290`
+SCIM-ändpunkten hanterar nu korrigering av användarlösenord korrekt.
+Gissning av språkområde prioriterar nu prefixmatchningar. :issue:`128`
+Flaggorna för kommandot ``get`` godtar nu negativa booleska värden. :issue:`266`
+SQL-serverdelen kan göra exakta sökningar i JSON-listattribut. :issue:`278`
+Åtgärda HTMX-växling vid infogad validering av e-postfält. :issue:`279`
+Åtgärda Docker-kommandon i dokumentationen. :issue:`283`
+Ta bort det föråldrade exemplet med HTTP-huvudet ``X-XSS-Protection`` från webbserverkonfigurationerna. :issue:`293`
+[0.0.82] – 2025-08-26
+Visa inte välkomstmeddelandet när användaren efter inloggning omdirigeras till ett klientprogram.
+Signera OIDC-``id_token`` enligt klientmetadatafältet ``id_token_signed_response_alg``.
+[0.0.81] – 2025-08-23
+Identifiering av JWK-algoritm med OKP-nycklar.
+OIDC-klientens ``acess_token`` och ``refresh_token`` är unika i SQL-serverdelen.
+OIDC-metadata anger att fler algoritmer stöds, däribland `EdDSA`.
+OIDC-anspråk av typen ``iat`` är nu flyttal med precision på milli- eller mikrosekundnivå. :issue:`292`
+LDAP-datum lagras med millisekundprecision och tidszoner.
+[0.0.80] – 2025-08-22
+Fel vid generering av JWK.
+[0.0.79] – 2025-08-22
+Standard-JWK använder nu OKP i stället för RSA.
+SCIM-servern anger att fält av typen ``externalId`` inte stöds.
+Åtgärda ett fel vid OIDC-utloggning när ``post_logout_redirect_uri`` är tom.
+Standard-JWK genereras deterministiskt utifrån ``SECRET_KEY``.
+CLI-verktyget för modellhantering har parametrarna ``--quiet`` och ``--ignore_errors``. :issue:`291`
+Stöd för SCIM PATCH-operationer på serversidan. :pr:`285`
+[0.0.78] – 2025-07-25
+Åtgärda anrop av ``fake_groups`` utan någon användare.
+[0.0.77] – 2025-06-20
+Den här versionen innehåller en inkompatibel konfigurationsändring.
+Delen för konfiguration av autentiseringsfaktorer har omarbetats:
+``CANAILLE.EMAIL_OTP`` och ``CANAILLE.SMS_OTP`` har tagits bort.
+``CANAILLE.AUTHENTICATION_FACTORS`` har införts som ersättning.
+Konfigurationsparametern :attr:`~canaille.core.configuration.CoreSettings.AUTHENTICATION_FACTORS` har lagts till. Konfigurationsparametrarna ``EMAIL_OTP`` och ``SMS_OTP`` har tagits bort. :pr:`279`
+[0.0.76] – 2025-06-06
+bs4 krävs inte i testläge.
+[0.0.75] – 2025-06-06
+OIDC-konfigurationen har omarbetats:
+``CANAILLE_OIDC.JWT.MAPPING`` blir ``CANAILLE_OIDC.USERINFO_MAPPING``.
+``CANAILLE.JWT`` tas bort. Du kan migrera dina nycklar med det här skriptet:
+Den här versionen innehåller en inkompatibel schemaändring. LDAP-schemat har ändrats. Om du använder LDAP-schemat ska du följa avsnittet :ref:`ldap_schema_update`.
+JWK-konfigurationen har omarbetats. :issue:`119`
 Dokumentation
 Redigera grupp
 Lås konto
