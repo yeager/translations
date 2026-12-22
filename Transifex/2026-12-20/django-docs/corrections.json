@@ -157699,5 +157699,278 @@
       "other": "Normaliserar e-postmeddelandet genom att anropa :meth:`.BaseUserManager.normalize_email`. Om du åsidosätter den här metoden, se till att anropa ``super()`` för att behålla normaliseringen."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1cb7986897bb4c2611a878c113036773:l:sv",
+    "source": {
+      "other": "Writing a manager for a custom user model"
+    },
+    "target": {
+      "other": "Skriv en hanterare för en anpassad användarmodell"
+    },
+    "previous_target": {
+      "other": "Skriva en manager för en anpassad användarmodell"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:22803905069799ea35ed6722dbd0b9c5:l:sv",
+    "source": {
+      "other": "You should also define a custom manager for your user model. If your user model defines ``username``, ``email``, ``is_staff``, ``is_active``, ``is_superuser``, ``last_login``, and ``date_joined`` fields the same as Django's default user, you can install Django's :class:`~django.contrib.auth.models.UserManager`; however, if your user model defines different fields, you'll need to define a custom manager that extends :class:`~django.contrib.auth.models.BaseUserManager` providing two additional methods:"
+    },
+    "target": {
+      "other": "Du bör också definiera en egen hanterare för användarmodellen. Om modellen har fälten ``username``, ``email``, ``is_staff``, ``is_active``, ``is_superuser``, ``last_login`` och ``date_joined`` med samma funktion som i Djangos standardmodell för användare kan du använda :class:`~django.contrib.auth.models.UserManager`. Om modellen har andra fält måste du i stället definiera en egen hanterare som ärver från :class:`~django.contrib.auth.models.BaseUserManager` och implementerar ytterligare två metoder:"
+    },
+    "previous_target": {
+      "other": "Du bör också definiera en anpassad manager för din användarmodell. Om din användarmodell definierar fälten ``username``, ``email``, ``is_staff``, ``is_active``, ``is_superuser``, ``last_login`` och ``date_joined`` på samma sätt som Djangos standardanvändare, kan du installera Djangos :class:`~django.contrib.auth.models.UserManager`; men om din användarmodell definierar olika fält måste du definiera en anpassad manager som utökar :class:`~django.contrib.auth.models.BaseUserManager` med ytterligare två metoder:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49506df8aab79a4daf1416b2cd5a0d5b:l:sv",
+    "source": {
+      "other": "The prototype of ``create_user()`` should accept the username field, plus all required fields as arguments. For example, if your user model uses ``email`` as the username field, and has ``date_of_birth`` as a required field, then ``create_user`` should be defined as::"
+    },
+    "target": {
+      "other": "Signaturen för ``create_user()`` ska ta emot fältet för användarnamn och alla obligatoriska fält som argument. Om användarmodellen till exempel använder ``email`` som fält för användarnamn och kräver fältet ``date_of_birth`` ska ``create_user`` definieras så här::"
+    },
+    "previous_target": {
+      "other": "Prototypen för ``create_user()`` bör acceptera användarnamnsfältet plus alla obligatoriska fält som argument. Om din användarmodell till exempel använder ``email`` som användarnamnsfält och har ``date_of_birth`` som ett obligatoriskt fält, bör ``create_user`` definieras som::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5befc2dec4452614f8346c5021aaaecc:l:sv",
+    "source": {
+      "other": "The prototype of ``create_superuser()`` should accept the username field, plus all required fields as arguments. For example, if your user model uses ``email`` as the username field, and has ``date_of_birth`` as a required field, then ``create_superuser`` should be defined as::"
+    },
+    "target": {
+      "other": "Signaturen för ``create_superuser()`` ska ta emot fältet för användarnamn och alla obligatoriska fält som argument. Om användarmodellen till exempel använder ``email`` som fält för användarnamn och kräver fältet ``date_of_birth`` ska ``create_superuser`` definieras så här::"
+    },
+    "previous_target": {
+      "other": "Prototypen för ``create_superuser()`` bör acceptera användarnamnsfältet plus alla obligatoriska fält som argument. Om din användarmodell till exempel använder ``email`` som användarnamnsfält och har ``date_of_birth`` som ett obligatoriskt fält, bör ``create_superuser`` definieras som::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d2f0bc11c83afd581ed963446c06cc8:l:sv",
+    "source": {
+      "other": "For a :class:`~.ForeignKey` in :attr:`.USERNAME_FIELD` or :attr:`.REQUIRED_FIELDS`, these methods receive the value of the :attr:`~.ForeignKey.to_field` (the :attr:`~django.db.models.Field.primary_key` by default) of an existing instance."
+    },
+    "target": {
+      "other": "Om :attr:`.USERNAME_FIELD` eller :attr:`.REQUIRED_FIELDS` är en :class:`~.ForeignKey` får metoderna värdet i :attr:`~.ForeignKey.to_field` för en befintlig instans. Som standard är det :attr:`~django.db.models.Field.primary_key`."
+    },
+    "previous_target": {
+      "other": "För en :class:`~.ForeignKey` i :attr:`.USERNAME_FIELD` eller :attr:`.REQUIRED_FIELDS` får dessa metoder värdet av :attr:`~.ForeignKey.to_field` (standard :attr:`~django.db.models.Field.primary_key`) i en befintlig instans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d4e6a7a8f7797d253aa24eef93790c3:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.models.BaseUserManager` provides the following utility methods:"
+    },
+    "target": {
+      "other": ":class:`~django.contrib.auth.models.BaseUserManager` innehåller följande hjälpfunktioner:"
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.models.BaseUserManager` tillhandahåller följande verktygsmetoder:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ead21a3ab3419356efd64304efcd23ec:l:sv",
+    "source": {
+      "other": "Normalizes email addresses by lowercasing the domain portion of the email address."
+    },
+    "target": {
+      "other": "Normaliserar e-postadresser genom att omvandla domändelen till gemener."
+    },
+    "previous_target": {
+      "other": "Normaliserar e-postadresser genom att skriva domändelen av e-postadressen med liten bokstav."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:76b6cbd70ee35ccfdd47ae40db7e4d01:l:sv",
+    "source": {
+      "other": "*Asynchronous version*: ``aget_by_natural_key()``"
+    },
+    "target": {
+      "other": "*Asynkron version*: ``aget_by_natural_key()``"
+    },
+    "previous_target": {
+      "other": "*Asynkron version*: ``aget_by_natural_key()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fea32af271ccd6c5652acd744ebf9086:l:sv",
+    "source": {
+      "other": "Retrieves a user instance using the contents of the field nominated by ``USERNAME_FIELD``."
+    },
+    "target": {
+      "other": "Hämtar en användarinstans med hjälp av värdet i fältet som anges av ``USERNAME_FIELD``."
+    },
+    "previous_target": {
+      "other": "Hämtar en användarinstans med hjälp av innehållet i det fält som anges av ``USERNAME_FIELD``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c4b7b56fc68765af125540f9ec6e4420:l:sv",
+    "source": {
+      "other": "Extending Django's default ``User``"
+    },
+    "target": {
+      "other": "Utöka Djangos standardmodell ``User``"
+    },
+    "previous_target": {
+      "other": "Utökning av Djangos förvalda ``User``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4adb8e7c57d68c0ba63544ecc1dccce:l:sv",
+    "source": {
+      "other": "If you're entirely happy with Django's :class:`~django.contrib.auth.models.User` model, but you want to add some additional profile information, you could subclass :class:`django.contrib.auth.models.AbstractUser` and add your custom profile fields, although we'd recommend a separate model as described in :ref:`specifying-custom-user-model`. ``AbstractUser`` provides the full implementation of the default :class:`~django.contrib.auth.models.User` as an :ref:`abstract model <abstract-base-classes>`."
+    },
+    "target": {
+      "other": "Om du är nöjd med Djangos modell :class:`~django.contrib.auth.models.User` men vill lägga till profilinformation kan du ärva från :class:`django.contrib.auth.models.AbstractUser` och lägga till egna profilfält. Vi rekommenderar dock en separat modell, enligt beskrivningen i :ref:`specifying-custom-user-model`. ``AbstractUser`` är en :ref:`abstrakt modell <abstract-base-classes>` med en fullständig implementation av Djangos standardmodell :class:`~django.contrib.auth.models.User`."
+    },
+    "previous_target": {
+      "other": "Om du är helt nöjd med Djangos :class:`~django.contrib.auth.models.User`-modell, men du vill lägga till ytterligare profilinformation, kan du underordna :class:`django.contrib.auth.models.AbstractUser` och lägga till dina egna profilfält, även om vi rekommenderar en separat modell som beskrivs i :ref:`specifying-custom-user-model`. ``AbstractUser`` ger den fullständiga implementeringen av standard :class:`~django.contrib.auth.models.User` som en :ref:`abstrakt modell <abstract-base-classes>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:74473158aded6e20737db801c8731d39:l:sv",
+    "source": {
+      "other": "Custom users and the built-in auth forms"
+    },
+    "target": {
+      "other": "Anpassade användarmodeller och de inbyggda autentiseringsformulären"
+    },
+    "previous_target": {
+      "other": "Anpassade användare och de inbyggda autentiseringsformulären"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:933a84372148ad5e7822ac203b97e42d:l:sv",
+    "source": {
+      "other": "Django's built-in :ref:`forms <built-in-auth-forms>` and :ref:`views <built-in-auth-views>` make certain assumptions about the user model that they are working with."
+    },
+    "target": {
+      "other": "Vissa av Djangos inbyggda :ref:`formulär <built-in-auth-forms>` och :ref:`vyer <built-in-auth-views>` utgår från vissa egenskaper hos användarmodellen som de arbetar med."
+    },
+    "previous_target": {
+      "other": "Djangos inbyggda :ref:`forms <built-in-auth-forms>` och :ref:`views <built-in-auth-views>` gör vissa antaganden om den användarmodell som de arbetar med."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0619eec777448db46fe44595be54bbb5:l:sv",
+    "source": {
+      "other": "The following forms are compatible with any subclass of :class:`~django.contrib.auth.models.AbstractBaseUser`:"
+    },
+    "target": {
+      "other": "Följande formulär är kompatibla med alla underklasser till :class:`~django.contrib.auth.models.AbstractBaseUser`:"
+    },
+    "previous_target": {
+      "other": "Följande formulär är kompatibla med alla underklasser av :class:`~django.contrib.auth.models.AbstractBaseUser`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c6c01cd7b60765a7cb5daa64a9017662:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.forms.AuthenticationForm`: Uses the username field specified by :attr:`~models.CustomUser.USERNAME_FIELD`."
+    },
+    "target": {
+      "other": ":class:`~django.contrib.auth.forms.AuthenticationForm`: Använder användarnamnsfältet som anges av :attr:`~models.CustomUser.USERNAME_FIELD`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.forms.AuthenticationForm`: Använder användarnamnsfältet som anges av :attr:`~models.CustomUser.USERNAME_FIELD`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:45a37a16c464bb9aaaf12e1571c823f1:l:sv",
+    "source": {
+      "other": "The following forms make assumptions about the user model and can be used as-is if those assumptions are met:"
+    },
+    "target": {
+      "other": "Följande formulär utgår från vissa egenskaper hos användarmodellen och kan användas direkt om dessa stämmer:"
+    },
+    "previous_target": {
+      "other": "Följande formulär innehåller antaganden om användarmodellen och kan användas som de är om dessa antaganden uppfylls:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7797021831f4276b4587a5192909d6fe:l:sv",
+    "source": {
+      "other": "Finally, the following forms are tied to :class:`~django.contrib.auth.models.User` and need to be rewritten or extended to work with a custom user model:"
+    },
+    "target": {
+      "other": "Slutligen är följande formulär knutna till :class:`~django.contrib.auth.models.User`. De måste skrivas om eller utökas för att fungera med en anpassad användarmodell:"
+    },
+    "previous_target": {
+      "other": "Slutligen är följande formulär knutna till :class:`~django.contrib.auth.models.User` och måste skrivas om eller utökas för att fungera med en anpassad användarmodell:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4162bc7500e3c5f5dccf2efe4b56d0d3:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.forms.UserCreationForm`"
+    },
+    "target": {
+      "other": ":class:`~django.contrib.auth.forms.UserCreationForm`"
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.forms.UserCreationForm`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:539b7cb7de1eaa47d40a6a7cf40c716d:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.forms.UserChangeForm`"
+    },
+    "target": {
+      "other": ":class:`~django.contrib.auth.forms.UserChangeForm`"
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.forms.UserChangeForm`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:996d91ce3013f445c06dd9ac576012ac:l:sv",
+    "source": {
+      "other": "If your custom user model is a subclass of ``AbstractUser``, then you can extend these forms in this manner::"
+    },
+    "target": {
+      "other": "Om den anpassade användarmodellen är en underklass till ``AbstractUser`` kan du utöka formulären så här::"
+    },
+    "previous_target": {
+      "other": "Om din anpassade användarmodell är en underklass till ``AbstractUser`` kan du utöka dessa formulär på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0f007af553c52961d76434514fd74c5b:l:sv",
+    "source": {
+      "other": "Custom users and :mod:`django.contrib.admin`"
+    },
+    "target": {
+      "other": "Anpassade användarmodeller och :mod:`django.contrib.admin`"
+    },
+    "previous_target": {
+      "other": "Anpassade användare och :mod:`django.contrib.admin`"
+    },
+    "readback_verified": true
   }
 ]
