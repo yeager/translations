@@ -172116,5 +172116,317 @@
       "other": "Ställ tillbaka platsen igen och använd uppdraget i omvänd riktning:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13973d61e7c5a1878a395eecad03637b:l:sv",
+    "source": {
+      "other": "Note that you must save an object before it can be assigned to a one-to-one relationship. For example, creating a ``Restaurant`` with unsaved ``Place`` raises ``ValueError``:"
+    },
+    "target": {
+      "other": "Observera att du måste spara ett objekt innan du kan koppla det via en en-till-en-relation. Om du till exempel skapar ett ``Restaurant`` med ett osparat ``Place`` uppstår ``ValueError``:"
+    },
+    "previous_target": {
+      "other": "Observera att du måste spara ett objekt innan det kan tilldelas en en-till-en-relation. Om du t.ex. skapar en ``Restaurant`` med en osparad ``Place`` uppstår ``ValueError``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c07fda20ef62b7af4828bc1864f37242:l:sv",
+    "source": {
+      "other": "Restaurant.objects.all() returns the Restaurants, not the Places. Note that there are two restaurants - Ace Hardware the Restaurant was created in the call to r.place = p2:"
+    },
+    "target": {
+      "other": "``Restaurant.objects.all()`` returnerar restaurangerna, inte platserna. Det finns två restauranger: restaurangen Ace Hardware skapades i anropet ``r.place = p2``."
+    },
+    "previous_target": {
+      "other": "Restaurant.objects.all() returnerar restaurangerna, inte platserna. Observera att det finns två restauranger - Ace Hardware the Restaurant skapades i anropet till r.place = p2:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7c282a4b4b41626902f3a21c6587280f:l:sv",
+    "source": {
+      "other": "Place.objects.all() returns all Places, regardless of whether they have Restaurants:"
+    },
+    "target": {
+      "other": "``Place.objects.all()`` returnerar alla platser, oavsett om de har någon restaurang:"
+    },
+    "previous_target": {
+      "other": "Place.objects.all() returnerar alla platser, oavsett om de har restauranger eller inte:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49d7e9d24e3c4adcc1563ffff7bba79b:l:sv",
+    "source": {
+      "other": "You can query the models using :ref:`lookups across relationships <lookups-that-span-relationships>`:"
+    },
+    "target": {
+      "other": "Du kan fråga efter modellerna med :ref:`uppslagningar över relationer <lookups-that-span-relationships>`:"
+    },
+    "previous_target": {
+      "other": "Du kan ställa frågor till modellerna med hjälp av :ref:`lookups across relationships <lookups-that-span-relationships>`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ac9be298769feeda3d88a4588f5d63ff:l:sv",
+    "source": {
+      "other": "This also works in reverse:"
+    },
+    "target": {
+      "other": "Det fungerar även i motsatt riktning:"
+    },
+    "previous_target": {
+      "other": "Detta fungerar även i omvänd ordning:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:084945595a320ea68920819af49a38fe:l:sv",
+    "source": {
+      "other": "If you delete a place, its restaurant will be deleted (assuming that the ``OneToOneField`` was defined with :attr:`~django.db.models.ForeignKey.on_delete` set to ``CASCADE``, which is the default):"
+    },
+    "target": {
+      "other": "Om du tar bort en plats tas dess restaurang också bort. Det förutsätter att ``OneToOneField`` definierades med :attr:`~django.db.models.ForeignKey.on_delete` satt till ``CASCADE``, vilket är standardvärdet."
+    },
+    "previous_target": {
+      "other": "Om du tar bort en plats kommer dess restaurang att tas bort (förutsatt att ``OneToOneField`` definierades med :attr:`~django.db.models.ForeignKey.on_delete` inställd på ``CASCADE``, vilket är standard):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ea87e38b4b102fcf1e589a6ebe9b961:l:sv",
+    "source": {
+      "other": "Add a Waiter to the Restaurant:"
+    },
+    "target": {
+      "other": "Lägg till en ``Waiter`` i restaurangen:"
+    },
+    "previous_target": {
+      "other": "Lägg till en servitör i restaurangen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d0edffd4a93b1ddd40d4e7bb2d2d4b1:l:sv",
+    "source": {
+      "other": "Query the waiters:"
+    },
+    "target": {
+      "other": "Fråga efter servitörerna:"
+    },
+    "previous_target": {
+      "other": "Fråga servitörerna:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65d769ab6a51e922d633cf1fc3ec2c21:l:sv",
+    "source": {
+      "other": "Fetch modes"
+    },
+    "target": {
+      "other": "Hämtningslägen"
+    },
+    "previous_target": {
+      "other": "Hämtningslägen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c13cecc29e56c11bae80daa936183139:l:sv",
+    "source": {
+      "other": "When accessing model fields that were not loaded as part of the original query, Django will fetch that field's data from the database. You can customize the behavior of this fetching with a **fetch mode**, making it more efficient or even blocking it."
+    },
+    "target": {
+      "other": "När du använder modellfält som inte lästes in i den ursprungliga frågan hämtar Django fältets data från databasen. Med ett **hämtningsläge** kan du anpassa hämtningen så att den blir effektivare eller helt blockeras."
+    },
+    "previous_target": {
+      "other": "När du använder modellfält som inte lästes in som en del av den ursprungliga frågan hämtar Django fältets data från databasen. Du kan anpassa hur denna hämtning fungerar med ett **hämtningsläge**, för att göra den mer effektiv eller till och med blockera den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d964b72b77e052c88ed5a655dca6b75d:l:sv",
+    "source": {
+      "other": "Use :meth:`.QuerySet.fetch_mode` to set the fetch mode for model instances fetched by a ``QuerySet``:"
+    },
+    "target": {
+      "other": "Använd :meth:`.QuerySet.fetch_mode` för att ange hämtningsläge för modellinstanser som hämtas med en ``QuerySet``:"
+    },
+    "previous_target": {
+      "other": "Använd :meth:`.QuerySet.fetch_mode` för att ange hämtningsläge för modellinstanser som hämtas av en ``QuerySet``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c5b45a6a582f4164004c5ba8fbc36035:l:sv",
+    "source": {
+      "other": "Fetch modes apply to:"
+    },
+    "target": {
+      "other": "Hämtningslägen gäller för:"
+    },
+    "previous_target": {
+      "other": "Hämtningslägen gäller för:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64b23ba8141e70c5eb4ca6c75983c2af:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.ForeignKey` fields"
+    },
+    "target": {
+      "other": "fält av typen :class:`~django.db.models.ForeignKey`"
+    },
+    "previous_target": {
+      "other": "Fält av typen :class:`~django.db.models.ForeignKey`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d9495bca31f93a03d300103bc61fcabf:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.OneToOneField` fields and their reverse accessors"
+    },
+    "target": {
+      "other": "fält av typen :class:`~django.db.models.OneToOneField` och deras omvända åtkomstfunktioner"
+    },
+    "previous_target": {
+      "other": "Fält av typen :class:`~django.db.models.OneToOneField` och deras omvända åtkomstfunktioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5019aef42e669cc52274087990843ea2:l:sv",
+    "source": {
+      "other": ":ref:`generic-relations`"
+    },
+    "target": {
+      "other": ":ref:`generiska relationer <generic-relations>`"
+    },
+    "previous_target": {
+      "other": ":ref:`generic-relations`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b11fc9f301a327104bf42abdbb27f8f4:l:sv",
+    "source": {
+      "other": "Django copies the fetch mode of an instance to any related objects it fetches, so the mode applies to a whole tree of relationships, not just the top-level model in the initial ``QuerySet``. This copying is also done in related managers, even though fetch modes don't affect such managers' queries."
+    },
+    "target": {
+      "other": "Django kopierar en instans hämtningsläge till alla relaterade objekt som hämtas. Läget gäller alltså för ett helt relationsträd, inte bara för modellen högst upp i den ursprungliga ``QuerySet``. Kopieringen görs även i relaterade hanterare, trots att hämtningslägen inte påverkar deras frågor."
+    },
+    "previous_target": {
+      "other": "Django kopierar hämtningsläget för en instans till alla relaterade objekt som det hämtar, så läget gäller för ett helt relationsträd, inte bara för toppnivåmodellen i den ursprungliga ``QuerySet``. Kopieringen görs också i relationshanterare, även om hämtningslägen inte påverkar dessa hanterares frågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:547ba1f4896904f9c3819cc203858b4d:l:sv",
+    "source": {
+      "other": "Available modes"
+    },
+    "target": {
+      "other": "Tillgängliga lägen"
+    },
+    "previous_target": {
+      "other": "Tillgängliga lägen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e16823700315c52da923b228e167ffc8:l:sv",
+    "source": {
+      "other": "Referencing fetch modes"
+    },
+    "target": {
+      "other": "Ange hämtningslägen"
+    },
+    "previous_target": {
+      "other": "Referera till hämtningslägen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9d60d7b7b7aaa7f4852ad474622360c:l:sv",
+    "source": {
+      "other": "Fetch modes are defined in ``django.db.models.fetch_modes``, but for convenience they're imported into :mod:`django.db.models`. The standard convention is to use ``from django.db import models`` and refer to the fetch modes as ``models.<mode>``."
+    },
+    "target": {
+      "other": "Hämtningslägena definieras i ``django.db.models.fetch_modes``, men importeras även till :mod:`django.db.models` för enkelhets skull. Enligt standardkonventionen använder du ``from django.db import models`` och hänvisar till lägena som ``models.<mode>``."
+    },
+    "previous_target": {
+      "other": "Hämtningslägen definieras i ``django.db.models.fetch_modes``, men av praktiska skäl importeras de till :mod:`django.db.models`. Standardkonventionen är att använda ``from django.db import models`` och referera till hämtningslägen som ``models.<mode>``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4b922e376f6d592fb882af426fb2888:l:sv",
+    "source": {
+      "other": "Django provides three fetch modes. We'll explain them below using these models:"
+    },
+    "target": {
+      "other": "Django tillhandahåller tre hämtningslägen. Nedan förklarar vi dem med följande modeller:"
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller tre hämtningslägen. Vi förklarar dem nedan med hjälp av dessa modeller:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd06fc3238423cfdaf64db79e9bb1a58:l:sv",
+    "source": {
+      "other": "…and this loop:"
+    },
+    "target": {
+      "other": "…och den här slingan:"
+    },
+    "previous_target": {
+      "other": "…och den här loopen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:713f0a4d5a9c9711067511cc804a75e9:l:sv",
+    "source": {
+      "other": "…where ``books`` is a ``QuerySet`` of ``Book`` instances using some fetch mode."
+    },
+    "target": {
+      "other": "…där ``books`` är en ``QuerySet`` med ``Book``-objekt som använder ett hämtningsläge."
+    },
+    "previous_target": {
+      "other": "…där ``books`` är en ``QuerySet`` med ``Book``-instanser som använder något hämtningsläge."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8ad3654dd4cbcf15a18a67c3d73568e1:l:sv",
+    "source": {
+      "other": "Fetches the missing field for the current instance only. This is the default mode."
+    },
+    "target": {
+      "other": "Hämtar det saknade fältet endast för den aktuella instansen. Det här är standardläget."
+    },
+    "previous_target": {
+      "other": "Hämtar det saknade fältet endast för den aktuella instansen. Detta är standardläget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:80be09e0b4509a3c056ed5600e0208c2:l:sv",
+    "source": {
+      "other": "Using ``FETCH_ONE`` for the above example would use:"
+    },
+    "target": {
+      "other": "Om du använder ``FETCH_ONE`` i exemplet ovan blir koden:"
+    },
+    "previous_target": {
+      "other": "Om du använder ``FETCH_ONE`` för exemplet ovan används:"
+    },
+    "readback_verified": true
   }
 ]
