@@ -173624,5 +173624,330 @@
       "other": "Om du skriver kod som måste hantera en okänd modell, t.ex. i en tredjepartsapp som implementerar en generisk vy, ska du använda den här hanteraren (eller :attr:`~Model._base_manager`) i stället för att anta att modellen har en ``objects``-hanterare."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6015d82ea29a21211d26b6eb9ec0d1c8:l:sv",
+    "source": {
+      "other": "Base managers"
+    },
+    "target": {
+      "other": "Basala hanterare"
+    },
+    "previous_target": {
+      "other": "Baschefer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb04ffff2a58bfbd12af9a22fa6b0795:l:sv",
+    "source": {
+      "other": "Using managers for related object access"
+    },
+    "target": {
+      "other": "Använda hanterare för åtkomst till relaterade objekt"
+    },
+    "previous_target": {
+      "other": "Använda chefer för åtkomst till relaterade objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:69c51f93b67e5f1a86e9c844c8be7b70:l:sv",
+    "source": {
+      "other": "By default, Django uses an instance of the ``Model._base_manager`` manager class when accessing related objects (e.g. ``choice.question``), not the ``_default_manager`` on the related object. This is because Django needs to be able to retrieve the related object, even if it would otherwise be filtered out (and hence be inaccessible) by the default manager."
+    },
+    "target": {
+      "other": "Som standard använder Django en instans av hanterarklassen ``Model._base_manager`` när du hämtar relaterade objekt, till exempel med ``choice.question``. Den använder alltså inte det relaterade objektets ``_default_manager``. På så sätt kan Django hämta det relaterade objektet även om standardhanteraren annars skulle filtrera bort det och göra det oåtkomligt."
+    },
+    "previous_target": {
+      "other": "Som standard använder Django en instans av managerklassen ``Model._base_manager`` vid åtkomst till relaterade objekt (t.ex. ``choice.question``), inte ``_default_manager`` på det relaterade objektet. Detta beror på att Django måste kunna hämta det relaterade objektet, även om det annars skulle filtreras bort (och därmed vara otillgängligt) av standardhanteraren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c1a85960ba8cea5461f6a97f6b1de4f:l:sv",
+    "source": {
+      "other": "If the normal base manager class (:class:`django.db.models.Manager`) isn't appropriate for your circumstances, you can tell Django which class to use by setting :attr:`Meta.base_manager_name <django.db.models.Options.base_manager_name>`."
+    },
+    "target": {
+      "other": "Om den vanliga bashanterarklassen (:class:`django.db.models.Manager`) inte passar kan du ange vilken klass Django ska använda med :attr:`Meta.base_manager_name <django.db.models.Options.base_manager_name>`."
+    },
+    "previous_target": {
+      "other": "Om den normala bashanterarklassen (:class:`django.db.models.Manager`) inte är lämplig för dina omständigheter kan du berätta för Django vilken klass som ska användas genom att ställa in :attr:`Meta.base_manager_name <django.db.models.Options.base_manager_name>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65b066098399ef979210e2f892dbb713:l:sv",
+    "source": {
+      "other": "Base managers aren't used when querying on related models, or when :ref:`accessing a one-to-many or many-to-many relationship <backwards-related-objects>`. For example, if the ``Question`` model :ref:`from the tutorial <creating-models>` had a ``deleted`` field and a base manager that filters out instances with ``deleted=True``, a queryset like ``Choice.objects.filter(question__name__startswith='What')`` would include choices related to deleted questions."
+    },
+    "target": {
+      "other": "Bashanterare används inte när du frågar efter relaterade modeller eller :ref:`hämtar objekt via en en-till-många- eller många-till-många-relation <backwards-related-objects>`. Om modellen ``Question`` :ref:`från handledningen <creating-models>` till exempel hade fältet ``deleted`` och en bashanterare som filtrerar bort instanser där ``deleted=True``, skulle frågeuppsättningen ``Choice.objects.filter(question__name__startswith='What')`` ändå innehålla val som hör till borttagna frågor."
+    },
+    "previous_target": {
+      "other": "Bashanterare används inte vid frågor om relaterade modeller, eller när :ref:`åtkomst till en en-till-man eller många-till-man relation <backwards-related-objects>`. Om till exempel modellen ``Question`` :ref:` från handledningen <creating-models>` hade ett fält ``deleted`` och en bashanterare som filtrerar bort instanser med ``deleted=True``, skulle en frågeuppsättning som ``Choice.objects.filter(question__name__startswith='What')`` inkludera val som är relaterade till borttagna frågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf790922c597dcd6de998a435014de2e:l:sv",
+    "source": {
+      "other": "Don't filter away any results in this type of manager subclass"
+    },
+    "target": {
+      "other": "Filtrera inte bort resultat i den här typen av underklass till hanteraren"
+    },
+    "previous_target": {
+      "other": "Filtrera inte bort några resultat i den här typen av manager-underklass"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e8e0cadd5f7bf44def54ae331470a044:l:sv",
+    "source": {
+      "other": "This manager is used to access objects that are related to from some other model. In those situations, Django has to be able to see all the objects for the model it is fetching, so that *anything* which is referred to can be retrieved."
+    },
+    "target": {
+      "other": "Den här hanteraren används för att komma åt objekt som är relaterade till en annan modell. Django måste då kunna se alla objekt i modellen som hämtas, så att det går att hämta *vilket som helst* refererat objekt."
+    },
+    "previous_target": {
+      "other": "Denna manager används för att komma åt objekt som är relaterade till från någon annan modell. I dessa situationer måste Django kunna se alla objekt för den modell som hämtas, så att *allt* som hänvisas till kan hämtas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0a039cbd8636b45f6f3c3e4663f2bb4:l:sv",
+    "source": {
+      "other": "Therefore, you should not override ``get_queryset()`` to filter out any rows. If you do so, Django will return incomplete results."
+    },
+    "target": {
+      "other": "Åsidosätt därför inte ``get_queryset()`` så att den filtrerar bort rader. Annars returnerar Django ofullständiga resultat."
+    },
+    "previous_target": {
+      "other": "Därför bör du inte åsidosätta ``get_queryset()`` för att filtrera bort några rader. Om du gör det kommer Django att returnera ofullständiga resultat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8d3abc8941494dc7ef65c313dd55800d:l:sv",
+    "source": {
+      "other": "Calling custom ``QuerySet`` methods from the manager"
+    },
+    "target": {
+      "other": "Anropa anpassade ``QuerySet``-metoder från hanteraren"
+    },
+    "previous_target": {
+      "other": "Anropa anpassade metoder för ``QuerySet`` från hanteraren"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:14b5ec371349e98808ba1c0ac72de2d6:l:sv",
+    "source": {
+      "other": "While most methods from the standard ``QuerySet`` are accessible directly from the ``Manager``, this is only the case for the extra methods defined on a custom ``QuerySet`` if you also implement them on the ``Manager``::"
+    },
+    "target": {
+      "other": "De flesta standardmetoderna i ``QuerySet`` är direkt tillgängliga från ``Manager``. Det gäller däremot inte extra metoder i en anpassad ``QuerySet`` om du inte också implementerar dem i ``Manager``::"
+    },
+    "previous_target": {
+      "other": "Medan de flesta metoder från standard ``QuerySet`` är tillgängliga direkt från ``Manager``, är detta endast fallet för de extra metoder som definieras på en anpassad ``QuerySet`` om du också implementerar dem på ``Manager``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bebf3b92ab89f590893a3c54a27ba3e9:l:sv",
+    "source": {
+      "other": "This example allows you to call both ``authors()`` and ``editors()`` directly from the manager ``Person.people``."
+    },
+    "target": {
+      "other": "Med det här exemplet kan du anropa både ``authors()`` och ``editors()`` direkt från hanteraren ``Person.people``."
+    },
+    "previous_target": {
+      "other": "I det här exemplet kan du anropa både ``authors()`` och ``editors()`` direkt från hanteraren ``Person.people``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59730bb1451da0c4f693637f2d34a960:l:sv",
+    "source": {
+      "other": "Creating a manager with ``QuerySet`` methods"
+    },
+    "target": {
+      "other": "Skapa en hanterare med ``QuerySet``-metoder"
+    },
+    "previous_target": {
+      "other": "Skapa en manager med ``QuerySet``-metoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f2d39006da09e3ccbebac0632ff5751:l:sv",
+    "source": {
+      "other": "In lieu of the above approach which requires duplicating methods on both the ``QuerySet`` and the ``Manager``, :meth:`QuerySet.as_manager() <django.db.models.query.QuerySet.as_manager>` can be used to create an instance of ``Manager`` with a copy of a custom ``QuerySet``’s methods::"
+    },
+    "target": {
+      "other": "I stället för att duplicera metoderna i både ``QuerySet`` och ``Manager`` kan du använda :meth:`QuerySet.as_manager() <django.db.models.query.QuerySet.as_manager>`. Den skapar en ``Manager``-instans med kopior av metoderna från en anpassad ``QuerySet``::"
+    },
+    "previous_target": {
+      "other": "I stället för ovanstående tillvägagångssätt som kräver duplicering av metoder på både ``QuerySet`` och ``Manager``, :meth:`QuerySet.as_manager() <django.db.models.query.QuerySet.as_manager>` kan användas för att skapa en instans av ``Manager`` med en kopia av en anpassad ``QuerySet``'s metoder::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2953dbf3b4a015c7cbdc71bc14ee4ee:l:sv",
+    "source": {
+      "other": "The ``Manager`` instance created by :meth:`QuerySet.as_manager() <django.db.models.query.QuerySet.as_manager>` will be virtually identical to the ``PersonManager`` from the previous example."
+    },
+    "target": {
+      "other": "Instansen av ``Manager`` som skapas med :meth:`QuerySet.as_manager() <django.db.models.query.QuerySet.as_manager>` är i stort sett identisk med ``PersonManager`` i föregående exempel."
+    },
+    "previous_target": {
+      "other": "Instansen ``Manager`` som skapas av :meth:`QuerySet.as_manager() <django.db.models.query.QuerySet.as_manager>` kommer att vara praktiskt taget identisk med ``PersonManager`` från föregående exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:452f626d7b99eaac56e5379ea998b0a5:l:sv",
+    "source": {
+      "other": "Not every ``QuerySet`` method makes sense at the ``Manager`` level; for instance we intentionally prevent the :meth:`QuerySet.delete() <django.db.models.query.QuerySet.delete>` method from being copied onto the ``Manager`` class."
+    },
+    "target": {
+      "other": "Alla ``QuerySet``-metoder passar inte på ``Manager``-nivå. Metoden :meth:`QuerySet.delete() <django.db.models.query.QuerySet.delete>` kopieras till exempel avsiktligt inte till klassen ``Manager``."
+    },
+    "previous_target": {
+      "other": "Inte alla ``QuerySet`` -metoder är meningsfulla på ``Manager`` -nivån; till exempel förhindrar vi avsiktligt :meth:`QuerySet.delete() <django.db.models.query.QuerySet.delete>` -metoden från att kopieras till ``Manager`` -klassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e6ab8a9e172691bc90c6e225a48a697d:l:sv",
+    "source": {
+      "other": "Methods are copied according to the following rules:"
+    },
+    "target": {
+      "other": "Metoder kopieras enligt följande regler:"
+    },
+    "previous_target": {
+      "other": "Metoderna kopieras enligt följande regler:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6ddfc39a011d56542ceb1791f1f43d3:l:sv",
+    "source": {
+      "other": "Public methods are copied by default."
+    },
+    "target": {
+      "other": "Publika metoder kopieras som standard."
+    },
+    "previous_target": {
+      "other": "Publika metoder kopieras som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32be0aa4777e775133cf425bd9d832d8:l:sv",
+    "source": {
+      "other": "Private methods (starting with an underscore) are not copied by default."
+    },
+    "target": {
+      "other": "Privata metoder, som börjar med ett understreck, kopieras inte som standard."
+    },
+    "previous_target": {
+      "other": "Privata metoder (som börjar med en understrykning) kopieras inte som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ffb76f4a717e53b650658eba636b3f8b:l:sv",
+    "source": {
+      "other": "Methods with a ``queryset_only`` attribute set to ``False`` are always copied."
+    },
+    "target": {
+      "other": "Metoder med attributet ``queryset_only`` satt till ``False`` kopieras alltid."
+    },
+    "previous_target": {
+      "other": "Metoder med attributet ``queryset_only`` inställt på ``False`` kopieras alltid."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:675021814c27c7dbce905dae13c2b6fa:l:sv",
+    "source": {
+      "other": "Methods with a ``queryset_only`` attribute set to ``True`` are never copied."
+    },
+    "target": {
+      "other": "Metoder med attributet ``queryset_only`` satt till ``True`` kopieras aldrig."
+    },
+    "previous_target": {
+      "other": "Metoder med attributet ``queryset_only`` inställt på ``True`` kopieras aldrig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9cd7029bc276795f84a04cb9c0b81ada:l:sv",
+    "source": {
+      "other": "``from_queryset()``"
+    },
+    "target": {
+      "other": "``from_queryset()``"
+    },
+    "previous_target": {
+      "other": "``from_queryset()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9cc1594d9fd491c99bc6a859a8f386e9:l:sv",
+    "source": {
+      "other": "For advanced usage you might want both a custom ``Manager`` and a custom ``QuerySet``. You can do that by calling ``Manager.from_queryset()`` which returns a *subclass* of your base ``Manager`` with a copy of the custom ``QuerySet`` methods::"
+    },
+    "target": {
+      "other": "Vid avancerad användning kan du behöva både en anpassad ``Manager`` och en anpassad ``QuerySet``. Anropa då ``Manager.from_queryset()``. Metoden returnerar en *underklass* av bashanteraren med kopior av metoderna från den anpassade ``QuerySet``::"
+    },
+    "previous_target": {
+      "other": "För avancerad användning kanske du vill ha både en anpassad ``Manager`` och en anpassad ``QuerySet``. Du kan göra det genom att anropa ``Manager.from_queryset()`` som returnerar en *subklass* av din bas ``Manager`` med en kopia av de anpassade ``QuerySet`` metoderna::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ec59e9b008f56b53aca2c8569e17278d:l:sv",
+    "source": {
+      "other": "You may also store the generated class into a variable::"
+    },
+    "target": {
+      "other": "Du kan också spara den genererade klassen i en variabel::"
+    },
+    "previous_target": {
+      "other": "Du kan också lagra den genererade klassen i en variabel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cde1eff01796da21551891433ab19c9a:l:sv",
+    "source": {
+      "other": "Custom managers and model inheritance"
+    },
+    "target": {
+      "other": "Anpassade hanterare och modellärvning"
+    },
+    "previous_target": {
+      "other": "Anpassade förvaltare och modellarv"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85ff4aac7c00511d16df19c58a6c8146:l:sv",
+    "source": {
+      "other": "Here's how Django handles custom managers and :ref:`model inheritance <model-inheritance>`:"
+    },
+    "target": {
+      "other": "Så här hanterar Django anpassade hanterare och :ref:`modellärvning <model-inheritance>`:"
+    },
+    "previous_target": {
+      "other": "Så här hanterar Django egna managers och :ref:`modellarv <model-inheritance>`:"
+    },
+    "readback_verified": true
   }
 ]
