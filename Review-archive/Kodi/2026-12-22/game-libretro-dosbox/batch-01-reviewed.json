@@ -1,0 +1,602 @@
+[
+  {
+    "context": "#30030",
+    "source": "Enable IPX networking",
+    "target": "Aktivera IPX-nätverk"
+  },
+  {
+    "context": "#30031",
+    "source": "Enable IPX over UDP tunneling.",
+    "target": "Aktivera IPX-tunnling via UDP."
+  },
+  {
+    "context": "#30032",
+    "source": "true",
+    "target": "true"
+  },
+  {
+    "context": "#30033",
+    "source": "false",
+    "target": "false"
+  },
+  {
+    "context": "#30034",
+    "source": "Core option behavior",
+    "target": "Beteende för kärnalternativ"
+  },
+  {
+    "context": "#30035",
+    "source": "Options relating to the behavior of the core options themselves.",
+    "target": "Alternativ som styr hur själva kärnalternativen fungerar."
+  },
+  {
+    "context": "#30036",
+    "source": "Core option handling",
+    "target": "Hantering av kärnalternativ"
+  },
+  {
+    "context": "#30037",
+    "source": "When configuring emulation settings using the loaded .conf file's INI properties or with DOSBox commands (like \"config -set\",) there will be conflicts with the core options. This setting specifies how those conflicts should be handled.\n\nLock changed options: Lock the core option to a single value. No changes will be allowed through the core options UI. The core option becomes purely informational, simply displaying the current value that was set in the .conf file or through DOSBox commands.\n\nDisable changed options: Disable and hide the core option. Its current value will not be changed. If the frontend doesn't support option hiding, changing the option will have no effect.",
+    "target": "När emuleringsinställningar konfigureras med INI-inställningar i den inlästa .conf-filen eller med DOSBox-kommandon (till exempel \"config -set\") kan de hamna i konflikt med kärnalternativen. Den här inställningen anger hur sådana konflikter ska hanteras.\n\nLås ändrade alternativ: Lås kärnalternativet till ett enda värde. Det går inte att ändra via kärnalternativens gränssnitt. Kärnalternativet blir endast informativt och visar det aktuella värdet som ställts in i .conf-filen eller med DOSBox-kommandon.\n\nInaktivera ändrade alternativ: Inaktivera och dölj kärnalternativet. Dess aktuella värde ändras inte. Om gränssnittet inte stöder att alternativ döljs har ändringar av alternativet ingen effekt."
+  },
+  {
+    "context": "#30038",
+    "source": "lock changed options",
+    "target": "lås ändrade alternativ"
+  },
+  {
+    "context": "#30039",
+    "source": "disable changed options",
+    "target": "inaktivera ändrade alternativ"
+  },
+  {
+    "context": "#30040",
+    "source": "Always load DOSBox.conf",
+    "target": "Läs alltid in DOSBox.conf"
+  },
+  {
+    "context": "#30041",
+    "source": "Always load the DOSBox.conf file if it exists in the libretro saves directory. Normally, this is not done when loading a custom conf file as content. This is the equivalent to using the \"-userconf\" option with stand-alone dosbox.\n\nA DOSBox.conf file based on the current dosbox settings can be generated with the \"config -wcd\" command.",
+    "target": "Läs alltid in DOSBox.conf-filen om den finns i libretros katalog för sparfiler. Normalt görs inte detta när en egen conf-fil läses in som innehåll. Det motsvarar alternativet \"-userconf\" i fristående DOSBox.\n\nEn DOSBox.conf-fil med de aktuella DOSBox-inställningarna kan skapas med kommandot \"config -wcd\"."
+  },
+  {
+    "context": "#30042",
+    "source": "Show all options",
+    "target": "Visa alla alternativ"
+  },
+  {
+    "context": "#30043",
+    "source": "Show all options, including those that usually do not require changing.",
+    "target": "Visa alla alternativ, även sådana som vanligtvis inte behöver ändras."
+  },
+  {
+    "context": "#30044",
+    "source": "Show keyboard mapping options",
+    "target": "Visa alternativ för tangentbordsmappning"
+  },
+  {
+    "context": "#30045",
+    "source": "Timing",
+    "target": "Tidsstyrning"
+  },
+  {
+    "context": "#30046",
+    "source": "Timing and synchronization.",
+    "target": "Tidsstyrning och synkronisering."
+  },
+  {
+    "context": "#30047",
+    "source": "Frame timing mode",
+    "target": "Tidsstyrningsläge för bildrutor"
+  },
+  {
+    "context": "#30048",
+    "source": "External mode is the recommended setting. It enables the frontend to drive frame pacing. It has no input lag and allows frontend features like DRC and Frame Delay to work correctly. Internal mode runs out of sync with the frontend. This allows for 60FPS output when running 70FPS games, but input lag and stutter/judder are increased. If you have a high refresh rate display (70Hz or better,) then use external mode. It also works great with VRR (g-sync/freesync.) Internal mode is mostly only useful for 60Hz displays in order to get rid of tearing in 70FPS games.",
+    "target": "Externt läge rekommenderas. Det låter gränssnittet styra bildrutornas takt. Det ger ingen inmatningsfördröjning och gör att gränssnittsfunktioner som DRC och Frame Delay fungerar korrekt. Internt läge är inte synkroniserat med gränssnittet. Då kan spel som körs i 70 bilder/s visas i 60 bilder/s, men inmatningsfördröjningen och ryckigheten ökar. Använd externt läge om skärmen har hög uppdateringsfrekvens (70 Hz eller mer). Det fungerar även bra med VRR (G-Sync/FreeSync). Internt läge är främst användbart med 60 Hz-skärmar för att slippa bildsläpning i spel som körs i 70 bilder/s."
+  },
+  {
+    "context": "#30049",
+    "source": "external",
+    "target": "external"
+  },
+  {
+    "context": "#30050",
+    "source": "internal (fixed 60FPS)",
+    "target": "internal (fixed 60FPS)"
+  },
+  {
+    "context": "#30051",
+    "source": "Override emulated video refresh rate",
+    "target": "Åsidosätt den emulerade bildskärmens uppdateringsfrekvens"
+  },
+  {
+    "context": "#30052",
+    "source": "Forces the emulated refresh rate to a specific value. This can be useful as a method of slowing down game speed without affecting audio speed. Only works in games that use vsync to limit their speed. Keep in mind that this is a hack and might break some games. Using external timing mode is recommended when enabling this.\n\nExample use cases for this option are forcing Turrican 2 to run at 50Hz in order to match the speed of the original Amiga version, or forcing a 70Hz game to run at a slower 60Hz if you don't have a high refresh rate display and you don't mind the slower game speed.",
+    "target": "Tvingar den emulerade uppdateringsfrekvensen till ett visst värde. Det kan användas för att sänka spelets hastighet utan att påverka ljudet. Fungerar bara i spel som använder vertikal synkronisering för att begränsa hastigheten. Tänk på att detta är en nödlösning som kan få vissa spel att sluta fungera. Externt tidsstyrningsläge rekommenderas när detta alternativ är aktiverat.\n\nExempel: Tvinga Turrican 2 att köras i 50 Hz för att få samma hastighet som originalversionen till Amiga, eller tvinga ett spel som körs i 70 Hz att köras långsammare i 60 Hz om skärmen saknar hög uppdateringsfrekvens och du accepterar den lägre spelhastigheten."
+  },
+  {
+    "context": "#30053",
+    "source": "OFF",
+    "target": "OFF"
+  },
+  {
+    "context": "#30054",
+    "source": "50Hz",
+    "target": "50 Hz"
+  },
+  {
+    "context": "#30055",
+    "source": "51Hz",
+    "target": "51 Hz"
+  },
+  {
+    "context": "#30056",
+    "source": "52Hz",
+    "target": "52 Hz"
+  },
+  {
+    "context": "#30057",
+    "source": "53Hz",
+    "target": "53 Hz"
+  },
+  {
+    "context": "#30058",
+    "source": "54Hz",
+    "target": "54 Hz"
+  },
+  {
+    "context": "#30059",
+    "source": "55Hz",
+    "target": "55 Hz"
+  },
+  {
+    "context": "#30060",
+    "source": "56Hz",
+    "target": "56 Hz"
+  },
+  {
+    "context": "#30061",
+    "source": "57Hz",
+    "target": "57 Hz"
+  },
+  {
+    "context": "#30062",
+    "source": "58Hz",
+    "target": "58 Hz"
+  },
+  {
+    "context": "#30063",
+    "source": "59Hz",
+    "target": "59 Hz"
+  },
+  {
+    "context": "#30064",
+    "source": "60Hz",
+    "target": "60 Hz"
+  },
+  {
+    "context": "#30065",
+    "source": "61Hz",
+    "target": "61 Hz"
+  },
+  {
+    "context": "#30066",
+    "source": "62Hz",
+    "target": "62 Hz"
+  },
+  {
+    "context": "#30067",
+    "source": "63Hz",
+    "target": "63 Hz"
+  },
+  {
+    "context": "#30068",
+    "source": "64Hz",
+    "target": "64 Hz"
+  },
+  {
+    "context": "#30069",
+    "source": "65Hz",
+    "target": "65 Hz"
+  },
+  {
+    "context": "#30070",
+    "source": "66Hz",
+    "target": "66 Hz"
+  },
+  {
+    "context": "#30071",
+    "source": "67Hz",
+    "target": "67 Hz"
+  },
+  {
+    "context": "#30072",
+    "source": "68Hz",
+    "target": "68 Hz"
+  },
+  {
+    "context": "#30073",
+    "source": "69Hz",
+    "target": "69 Hz"
+  },
+  {
+    "context": "#30074",
+    "source": "70Hz",
+    "target": "70 Hz"
+  },
+  {
+    "context": "#30075",
+    "source": "Frame duping (minor speedup)",
+    "target": "Duplicering av bildrutor (liten hastighetsökning)"
+  },
+  {
+    "context": "#30076",
+    "source": "Can provide a (very) minor performance benefit by instructing the frontend to present the previous frame again without re-uploading it if there is no new frame. Some drivers might not correctly support this however. If you run into issues where you get a black screen that lasts until your next input, you can disable frame duping as a workaround.",
+    "target": "Kan ge en (mycket) liten prestandavinst genom att instruera gränssnittet att visa föregående bildruta igen utan att ladda upp den på nytt när ingen ny bildruta finns. Vissa drivrutiner kanske inte stöder detta korrekt. Om skärmen blir svart fram till nästa inmatning kan du inaktivera duplicering av bildrutor som en tillfällig lösning."
+  },
+  {
+    "context": "#30077",
+    "source": "Thread synchronization method",
+    "target": "Metod för trådsynkronisering"
+  },
+  {
+    "context": "#30078",
+    "source": "\"Wait\" is the recommended method and should work well on most systems. If for some reason it doesn't and you're seeing stutter, setting this to \"spin\" might help (or it might make it worse.) However, \"spin\" will also result in 100% usage on one of your CPU cores. This is \"idle load\" and doesn't increase CPU temperatures by much, but it will prevent the CPU from clocking down which on laptops will affect battery life. ",
+    "target": "\"wait\" är den rekommenderade metoden och bör fungera bra på de flesta system. Om den av någon anledning inte fungerar och bilden rycker kan \"spin\" hjälpa (eller göra det värre). \"spin\" belastar också en av processorkärnorna till 100 %. Det är en vilobelastning som inte höjer processortemperaturen särskilt mycket, men förhindrar att processorn sänker klockfrekvensen. På bärbara datorer påverkar det batteritiden. "
+  },
+  {
+    "context": "#30079",
+    "source": "wait",
+    "target": "wait"
+  },
+  {
+    "context": "#30080",
+    "source": "spin",
+    "target": "spin"
+  },
+  {
+    "context": "#30081",
+    "source": "Storage",
+    "target": "Lagring"
+  },
+  {
+    "context": "#30082",
+    "source": "File and disk options.",
+    "target": "Alternativ för filer och diskar."
+  },
+  {
+    "context": "#30083",
+    "source": "Mount drive C as",
+    "target": "Montera enhet C som"
+  },
+  {
+    "context": "#30084",
+    "source": "When directly loading a DOS executable rather than a .conf file, the C drive can be mounted to be either the executable's directory, or its parent directory. For example, when loading DUKE3D.EXE that is located in a directory called DUKE3D, setting this option to \"content\" will result in DOS finding the file in C:\\DUKE3D.EXE. If this option is set to \"parent\", the file will be found in C:\\DUKE3D\\DUKE3D.EXE instead.",
+    "target": "När en DOS-körbar fil läses in direkt i stället för en .conf-fil kan enhet C monteras antingen som katalogen där filen finns eller som dess överordnade katalog. Om du till exempel läser in DUKE3D.EXE som finns i katalogen DUKE3D och väljer \"content\" hittar DOS filen på C:\\DUKE3D.EXE. Om du väljer \"parent\" hittas filen i stället på C:\\DUKE3D\\DUKE3D.EXE."
+  },
+  {
+    "context": "#30085",
+    "source": "content directory",
+    "target": "content directory"
+  },
+  {
+    "context": "#30086",
+    "source": "parent directory of content",
+    "target": "parent directory of content"
+  },
+  {
+    "context": "#30087",
+    "source": "Free space for default-mounted drive C",
+    "target": "Ledigt utrymme på den standardmonterade enheten C"
+  },
+  {
+    "context": "#30088",
+    "source": "This is the \"-freesize\" value to use for drive C when loading a DOS executable instead of a .conf file that contains its own MOUNT command.",
+    "target": "Värdet för \"-freesize\" som används för enhet C när en DOS-körbar fil läses in i stället för en .conf-fil med ett eget MOUNT-kommando."
+  },
+  {
+    "context": "#30089",
+    "source": "256MB",
+    "target": "256 MB"
+  },
+  {
+    "context": "#30090",
+    "source": "384MB",
+    "target": "384 MB"
+  },
+  {
+    "context": "#30091",
+    "source": "512MB",
+    "target": "512 MB"
+  },
+  {
+    "context": "#30092",
+    "source": "768MB",
+    "target": "768 MB"
+  },
+  {
+    "context": "#30093",
+    "source": "1GB",
+    "target": "1 GB"
+  },
+  {
+    "context": "#30094",
+    "source": "1.25GB",
+    "target": "1,25 GB"
+  },
+  {
+    "context": "#30095",
+    "source": "1.5GB",
+    "target": "1,5 GB"
+  },
+  {
+    "context": "#30096",
+    "source": "1.75GB",
+    "target": "1,75 GB"
+  },
+  {
+    "context": "#30097",
+    "source": "Start menu for ZIP content",
+    "target": "Startmeny för ZIP-innehåll"
+  },
+  {
+    "context": "#30098",
+    "source": "When a ZIP holds several programs, or its programs are on a disk image inside it, show a menu to pick the one to start. Disabled, the core stops at the C:\\> prompt instead. A game that is the only program in the ZIP starts either way.",
+    "target": "När en ZIP-fil innehåller flera program, eller programmen finns på en diskavbildning i ZIP-filen, visas en meny där du kan välja vilket program som ska startas. Om funktionen är inaktiverad stannar kärnan vid DOS-prompten C:\\>. Ett spel som är det enda programmet i ZIP-filen startas oavsett inställning."
+  },
+  {
+    "context": "#30099",
+    "source": "Enable overlay file system (restart)",
+    "target": "Aktivera filsystem med överlagring (starta om)"
+  },
+  {
+    "context": "#30100",
+    "source": "Enable overlay file system to redirect filesystem changes to the save directory. Disable if you have problems starting some games.",
+    "target": "Aktivera filsystem med överlagring för att omdirigera filsystemändringar till sparfilsmappen. Inaktivera om vissa spel inte startar."
+  },
+  {
+    "context": "#30101",
+    "source": "Video card",
+    "target": "Grafikkort"
+  },
+  {
+    "context": "#30102",
+    "source": "Configuration of the emulated video card.",
+    "target": "Konfiguration av det emulerade grafikkortet."
+  },
+  {
+    "context": "#30103",
+    "source": "Emulated machine (restart)",
+    "target": "Emulerad maskin (starta om)"
+  },
+  {
+    "context": "#30104",
+    "source": "The type of video hardware DOSBox will emulate.",
+    "target": "Typen av grafikhårdvara som DOSBox emulerar."
+  },
+  {
+    "context": "#30105",
+    "source": "Hercules",
+    "target": "Hercules"
+  },
+  {
+    "context": "#30106",
+    "source": "CGA",
+    "target": "CGA"
+  },
+  {
+    "context": "#30107",
+    "source": "Tandy",
+    "target": "Tandy"
+  },
+  {
+    "context": "#30108",
+    "source": "PCjr",
+    "target": "PCjr"
+  },
+  {
+    "context": "#30109",
+    "source": "EGA",
+    "target": "EGA"
+  },
+  {
+    "context": "#30110",
+    "source": "VGA",
+    "target": "VGA"
+  },
+  {
+    "context": "#30111",
+    "source": "SVGA (S3 Trio64)",
+    "target": "SVGA (S3 Trio64)"
+  },
+  {
+    "context": "#30112",
+    "source": "SVGA (S3 Trio64 no-line buffer hack)",
+    "target": "SVGA (S3 Trio64 med hack för radbuffert)"
+  },
+  {
+    "context": "#30113",
+    "source": "SVGA (S3 Trio64 VESA 1.3)",
+    "target": "SVGA (S3 Trio64 VESA 1.3)"
+  },
+  {
+    "context": "#30114",
+    "source": "SVGA (Tseng Labs ET3000)",
+    "target": "SVGA (Tseng Labs ET3000)"
+  },
+  {
+    "context": "#30115",
+    "source": "SVGA (Tseng Labs ET4000)",
+    "target": "SVGA (Tseng Labs ET4000)"
+  },
+  {
+    "context": "#30116",
+    "source": "SVGA (Paradise PVGA1A)",
+    "target": "SVGA (Paradise PVGA1A)"
+  },
+  {
+    "context": "#30117",
+    "source": "Hercules color mode",
+    "target": "Färgläge för Hercules"
+  },
+  {
+    "context": "#30118",
+    "source": "The color scheme for hercules emulation.",
+    "target": "Färgschemat för Hercules-emulering."
+  },
+  {
+    "context": "#30119",
+    "source": "black & white",
+    "target": "svartvitt"
+  },
+  {
+    "context": "#30120",
+    "source": "black & amber",
+    "target": "svart och bärnstensfärgat"
+  },
+  {
+    "context": "#30121",
+    "source": "black & green",
+    "target": "svart och grönt"
+  },
+  {
+    "context": "#30122",
+    "source": "CGA composite mode toggle",
+    "target": "Växla CGA-kompositläge"
+  },
+  {
+    "context": "#30123",
+    "source": "Enable or disable CGA composite mode.",
+    "target": "Aktivera eller inaktivera CGA-kompositläge."
+  },
+  {
+    "context": "#30124",
+    "source": "auto",
+    "target": "auto"
+  },
+  {
+    "context": "#30125",
+    "source": "CGA model",
+    "target": "CGA-modell"
+  },
+  {
+    "context": "#30126",
+    "source": "The type of CGA model in the emulated system.",
+    "target": "Typen av CGA-modell i det emulerade systemet."
+  },
+  {
+    "context": "#30127",
+    "source": "late",
+    "target": "senare"
+  },
+  {
+    "context": "#30128",
+    "source": "early",
+    "target": "tidigare"
+  },
+  {
+    "context": "#30129",
+    "source": "3dfx Voodoo emulation (restart)",
+    "target": "3dfx Voodoo-emulering (starta om)"
+  },
+  {
+    "context": "#30130",
+    "source": "This emulates the actual 3dfx hardware. This is not a glide emulator and as a result a glide wrapper is neither needed nor supported.\nOnly slow (VERY slow), software-based emulation is supported at the moment. It is probably not possible to get playable speeds in most games.",
+    "target": "Emulerar den faktiska 3dfx-hårdvaran. Detta är inte en Glide-emulator, så någon Glide-wrapper behövs eller stöds inte.\nFör närvarande stöds endast långsam (MYCKET långsam), programvarubaserad emulering. Det går förmodligen inte att få spelbar hastighet i de flesta spel."
+  },
+  {
+    "context": "#30131",
+    "source": "software",
+    "target": "programvara"
+  },
+  {
+    "context": "#30132",
+    "source": "none",
+    "target": "ingen"
+  },
+  {
+    "context": "#30133",
+    "source": "Voodoo memory size (restart)",
+    "target": "Minnesstorlek för Voodoo (starta om)"
+  },
+  {
+    "context": "#30134",
+    "source": "The amount of memory that the emulated Voodoo card has. 4MB is the standard memory configuration for the original Voodoo. 12MB is a non-standard configuration.",
+    "target": "Mängden minne i det emulerade Voodoo-kortet. 4 MB är standardminnet för den ursprungliga Voodoo-modellen. 12 MB är en konfiguration som inte följer standarden."
+  },
+  {
+    "context": "#30135",
+    "source": "4MB",
+    "target": "4 MB"
+  },
+  {
+    "context": "#30136",
+    "source": "12MB",
+    "target": "12 MB"
+  },
+  {
+    "context": "#30137",
+    "source": "Specs",
+    "target": "Specifikationer"
+  },
+  {
+    "context": "#30138",
+    "source": "CPU and RAM specifications of the emulated DOS PC.",
+    "target": "Specifikationer för processorn och minnet i den emulerade DOS-datorn."
+  },
+  {
+    "context": "#30139",
+    "source": "Memory size (restart)",
+    "target": "Minnesstorlek (starta om)"
+  },
+  {
+    "context": "#30140",
+    "source": "The amount of memory that the emulated machine has. This value is best left at its default to avoid problems with some games, though few games might require a higher value.",
+    "target": "Mängden minne i den emulerade maskinen. Behåll standardvärdet för att undvika problem med vissa spel, även om enstaka spel kan kräva ett högre värde."
+  },
+  {
+    "context": "#30141",
+    "source": "1MB",
+    "target": "1 MB"
+  },
+  {
+    "context": "#30142",
+    "source": "2MB",
+    "target": "2 MB"
+  },
+  {
+    "context": "#30143",
+    "source": "3MB",
+    "target": "3 MB"
+  },
+  {
+    "context": "#30144",
+    "source": "5MB",
+    "target": "5 MB"
+  },
+  {
+    "context": "#30145",
+    "source": "6MB",
+    "target": "6 MB"
+  },
+  {
+    "context": "#30146",
+    "source": "7MB",
+    "target": "7 MB"
+  },
+  {
+    "context": "#30147",
+    "source": "8MB",
+    "target": "8 MB"
+  },
+  {
+    "context": "#30148",
+    "source": "9MB",
+    "target": "9 MB"
+  },
+  {
+    "context": "#30149",
+    "source": "10MB",
+    "target": "10 MB"
+  }
+]
