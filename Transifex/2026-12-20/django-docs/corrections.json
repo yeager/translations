@@ -197232,5 +197232,330 @@
       "other": "En vy som hanterar detta formulär kommer att få filinformationen i :attr:`request.FILES <django.http.HttpRequest.FILES>`, som är en ordbok som innehåller en nyckel för varje :class:`~django.forms.FileField` (eller :class:`~django.forms.ImageField`, eller annan :class:`~django.forms.FileField` subklass) i formuläret. Så data från ovanstående formulär skulle vara tillgängliga som ``request.FILES['file']``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4af2a2ae4d17d9cffaa4899f024bde0:l:sv",
+    "source": {
+      "other": "Note that :attr:`request.FILES <django.http.HttpRequest.FILES>` will only contain data if the request method was ``POST``, at least one file field was actually posted, and the ``<form>`` that posted the request has the attribute ``enctype=\"multipart/form-data\"``. Otherwise, ``request.FILES`` will be empty."
+    },
+    "target": {
+      "other": "Observera att :attr:`request.FILES <django.http.HttpRequest.FILES>` bara innehåller data om begäran använder metoden ``POST``, minst ett filfält faktiskt har skickats och ``<form>``-elementet som skickar begäran har attributet ``enctype=\"multipart/form-data\"``. Annars är ``request.FILES`` tomt."
+    },
+    "previous_target": {
+      "other": "Observera att :attr:`request.FILES <django.http.HttpRequest.FILES>`` endast kommer att innehålla data om förfrågningsmetoden var ``POST``, minst ett filfält faktiskt postades och ``<form>`` som postade förfrågan har attributet ``enctype=\"multipart/form-data\"``. Annars kommer ``request.FILES`` att vara tomt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f3975c356eb22c6c92e54b639858d33:l:sv",
+    "source": {
+      "other": "Most of the time, you'll pass the file data from ``request`` into the form as described in :ref:`binding-uploaded-files`. This would look something like:"
+    },
+    "target": {
+      "other": "Vanligtvis skickar du fildatan från ``request`` till formuläret enligt beskrivningen i :ref:`binding-uploaded-files`. Det kan till exempel se ut så här:"
+    },
+    "previous_target": {
+      "other": "För det mesta kommer du att skicka filinformationen från ``request`` till formuläret enligt beskrivningen i :ref:`binding-uploaded-files`. Detta skulle se ut ungefär som:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fbb93eafaed9c0b592154885d3975635:l:sv",
+    "source": {
+      "other": "Notice that we have to pass :attr:`request.FILES <django.http.HttpRequest.FILES>` into the form's constructor; this is how file data gets bound into a form."
+    },
+    "target": {
+      "other": "Observera att :attr:`request.FILES <django.http.HttpRequest.FILES>` måste skickas till formulärets konstruktor. Det är så fildatan kopplas till formuläret."
+    },
+    "previous_target": {
+      "other": "Observera att vi måste skicka :attr:`request.FILES <django.http.HttpRequest.FILES>` till formulärets konstruktör; det är så här fildata binds till ett formulär."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:432347563bcf3e1fb75ab5a991b6e18b:l:sv",
+    "source": {
+      "other": "Here's a common way you might handle an uploaded file::"
+    },
+    "target": {
+      "other": "Här är ett vanligt sätt att hantera en uppladdad fil::"
+    },
+    "previous_target": {
+      "other": "Här är ett vanligt sätt att hantera en uppladdad fil::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f210ba9d90de355e01da2f739b27496:l:sv",
+    "source": {
+      "other": "Looping over ``UploadedFile.chunks()`` instead of using ``read()`` ensures that large files don't overwhelm your system's memory."
+    },
+    "target": {
+      "other": "Om du itererar över ``UploadedFile.chunks()`` i stället för att använda ``read()`` riskerar stora filer inte att överbelasta systemets minne."
+    },
+    "previous_target": {
+      "other": "Genom att loopa över ``UploadedFile.chunks()`` istället för att använda ``read()`` säkerställs att stora filer inte överbelastar systemets minne."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1c921fd54ac8e91e830267a530f5a3a5:l:sv",
+    "source": {
+      "other": "There are a few other methods and attributes available on ``UploadedFile`` objects; see :class:`UploadedFile` for a complete reference."
+    },
+    "target": {
+      "other": "Objekt av typen ``UploadedFile`` har även andra metoder och attribut. En fullständig referens finns i :class:`UploadedFile`."
+    },
+    "previous_target": {
+      "other": "Det finns några andra metoder och attribut som är tillgängliga för ``UploadedFile``-objekt; se :class:`UploadedFile` för en fullständig referens."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e649cae31aab94020460bf9475987fc0:l:sv",
+    "source": {
+      "other": "Handling uploaded files with a model"
+    },
+    "target": {
+      "other": "Hantera uppladdade filer med en modell"
+    },
+    "previous_target": {
+      "other": "Hantera uppladdade filer med en modell"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d3db76b285e80abe57c52ba82cb733df:l:sv",
+    "source": {
+      "other": "If you're saving a file on a :class:`~django.db.models.Model` with a :class:`~django.db.models.FileField`, using a :class:`~django.forms.ModelForm` makes this process much easier. The file object will be saved to the location specified by the :attr:`~django.db.models.FileField.upload_to` argument of the corresponding :class:`~django.db.models.FileField` when calling ``form.save()``::"
+    },
+    "target": {
+      "other": "Om du sparar en fil i en :class:`~django.db.models.Model` med :class:`~django.db.models.FileField` förenklar :class:`~django.forms.ModelForm` processen. När du anropar ``form.save()`` sparas filobjektet på den plats som anges av argumentet :attr:`~django.db.models.FileField.upload_to` för motsvarande :class:`~django.db.models.FileField`::"
+    },
+    "previous_target": {
+      "other": "Om du sparar en fil på en :class:`~django.db.models.Model` med en :class:`~django.db.models.FileField`, kan du använda en :class:`~django.forms.ModelForm` som gör processen mycket enklare. Filobjektet kommer att sparas på den plats som anges av :attr:`~django.db.models.FileField.upload_to`-argumentet för motsvarande :class:`~django.db.models.FileField` när du anropar ``form.save()``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4110c5f4d16b3210d18d5a6fc897eb7a:l:sv",
+    "source": {
+      "other": "If you are constructing an object manually, you can assign the file object from :attr:`request.FILES <django.http.HttpRequest.FILES>` to the file field in the model::"
+    },
+    "target": {
+      "other": "Om du skapar ett objekt manuellt kan du tilldela filobjektet från :attr:`request.FILES <django.http.HttpRequest.FILES>` till modellens filfält::"
+    },
+    "previous_target": {
+      "other": "Om du konstruerar ett objekt manuellt kan du tilldela filobjektet från :attr:`request.FILES <django.http.HttpRequest.FILES>` till filfältet i modellen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cddfcb69e501497627a56a30db32a57d:l:sv",
+    "source": {
+      "other": "If you are constructing an object manually outside of a request, you can assign a :class:`~django.core.files.File` like object to the :class:`~django.db.models.FileField`::"
+    },
+    "target": {
+      "other": "Om du skapar ett objekt manuellt utanför en begäran kan du tilldela ett objekt av typen :class:`~django.core.files.File` till :class:`~django.db.models.FileField`::"
+    },
+    "previous_target": {
+      "other": "Om du konstruerar ett objekt manuellt utanför en begäran kan du tilldela ett :class:`~django.core.files.File` liknande objekt till :class:`~django.db.models.FileField`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f7e98242c0761c5bf42db58476b6489:l:sv",
+    "source": {
+      "other": "Uploading multiple files"
+    },
+    "target": {
+      "other": "Ladda upp flera filer"
+    },
+    "previous_target": {
+      "other": "Ladda upp flera filer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e26a6fa8aaaf6e39c97c8493f7c12f78:l:sv",
+    "source": {
+      "other": "If you want to upload multiple files using one form field, create a subclass of the field's widget and set its ``allow_multiple_selected`` class attribute to ``True``."
+    },
+    "target": {
+      "other": "Om du vill ladda upp flera filer via ett formulärfält skapar du en underklass till fältets gränssnittskomponent och anger ``True`` för klassattributet ``allow_multiple_selected``."
+    },
+    "previous_target": {
+      "other": "Om du vill ladda upp flera filer med ett formulärfält skapar du en underklass av fältets widget och ställer in klassattributet ``allow_multiple_selected`` på ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65b39cbe1e7e2c72e5d679e50feca2c0:l:sv",
+    "source": {
+      "other": "In order for such files to be all validated by your form (and have the value of the field include them all), you will also have to subclass ``FileField``. See below for an example."
+    },
+    "target": {
+      "other": "För att formuläret ska validera alla filerna och ta med dem i fältets värde måste du även skapa en underklass till ``FileField``. Se exemplet nedan."
+    },
+    "previous_target": {
+      "other": "För att alla sådana filer ska kunna valideras av ditt formulär (och fältets värde ska inkludera dem alla) måste du också underklassa ``FileField``. Se nedan för ett exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:deedc818c29442310fcca4788c506b86:l:sv",
+    "source": {
+      "other": "Multiple file field"
+    },
+    "target": {
+      "other": "Formulärfält för flera filer"
+    },
+    "previous_target": {
+      "other": "Fält för flera filer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9c08e41a2a7d6947c24e3b1cf2414a56:l:sv",
+    "source": {
+      "other": "Django is likely to have a proper multiple file field support at some point in the future."
+    },
+    "target": {
+      "other": "Django kan komma att få inbyggt stöd för formulärfält med flera filer i framtiden."
+    },
+    "previous_target": {
+      "other": "Django kommer sannolikt att ha ett ordentligt stöd för flera filfält någon gång i framtiden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f729e494bc96e3b77687b5c59f4414c7:l:sv",
+    "source": {
+      "other": "Then override the ``form_valid()`` method of your :class:`~django.views.generic.edit.FormView` subclass to handle multiple file uploads:"
+    },
+    "target": {
+      "other": "Åsidosätt sedan metoden ``form_valid()`` i din underklass till :class:`~django.views.generic.edit.FormView` för att hantera flera filuppladdningar:"
+    },
+    "previous_target": {
+      "other": "Åsidosätt sedan metoden ``form_valid()`` i din :class:`~django.views.generic.edit.FormView`-underklass för att hantera flera filuppladdningar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ae9be7705a937b3198db22de2945d16a:l:sv",
+    "source": {
+      "other": "This will allow you to handle multiple files at the form level only. Be aware that you cannot use it to put multiple files on a single model instance (in a single field), for example, even if the custom widget is used with a form field related to a model ``FileField``."
+    },
+    "target": {
+      "other": "Det här gör att du kan hantera flera filer på formulärnivå. Du kan däremot inte använda metoden för att lägga flera filer i ett och samma fält i en modellinstans. Det gäller även om du använder den anpassade gränssnittskomponenten med ett formulärfält som hör till modellens ``FileField``."
+    },
+    "previous_target": {
+      "other": "Detta gör att du kan hantera flera filer endast på formulärnivå. Tänk på att du inte kan använda den för att lägga till flera filer på en enda modellinstans (i ett enda fält), till exempel även om den anpassade widgeten används med ett formulärfält som är relaterat till en modell ``FileField``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2b037f1e44e748e01a5721de34c6106:l:sv",
+    "source": {
+      "other": "Upload Handlers"
+    },
+    "target": {
+      "other": "Uppladdningshanterare"
+    },
+    "previous_target": {
+      "other": "Uppladdningshanterare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:250617896ef8b555b1c68fc13ffaab3c:l:sv",
+    "source": {
+      "other": "When a user uploads a file, Django passes off the file data to an *upload handler* -- a small class that handles file data as it gets uploaded. Upload handlers are initially defined in the :setting:`FILE_UPLOAD_HANDLERS` setting, which defaults to::"
+    },
+    "target": {
+      "other": "När en användare laddar upp en fil skickar Django fildatan till en *uppladdningshanterare*, en liten klass som bearbetar fildatan medan den laddas upp. Uppladdningshanterarna anges från början i inställningen :setting:`FILE_UPLOAD_HANDLERS`, vars standardvärde är::"
+    },
+    "previous_target": {
+      "other": "När en användare laddar upp en fil skickar Django filinformationen till en *uppladdningshanterare* - en liten klass som hanterar filinformationen när den laddas upp. Uppladdningshanterare definieras initialt i inställningen :setting:`FILE_UPLOAD_HANDLERS`, som har standardvärdet::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:424f477e3963a5dbe0d49c32d4ff306e:l:sv",
+    "source": {
+      "other": "Together :class:`MemoryFileUploadHandler` and :class:`TemporaryFileUploadHandler` provide Django's default file upload behavior of reading small files into memory and large ones onto disk."
+    },
+    "target": {
+      "other": ":class:`MemoryFileUploadHandler` och :class:`TemporaryFileUploadHandler` utgör tillsammans Djangos standardhantering av filuppladdningar. Små filer läses in i minnet och stora filer sparas på disk."
+    },
+    "previous_target": {
+      "other": "Tillsammans tillhandahåller :class:`MemoryFileUploadHandler` och :class:`TemporaryFileUploadHandler` Djangos standardbeteende för filuppladdning genom att läsa små filer i minnet och stora filer på disken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6118b52708adb38b999eff065f6ce79b:l:sv",
+    "source": {
+      "other": "You can write custom handlers that customize how Django handles files. You could, for example, use custom handlers to enforce user-level quotas, compress data on the fly, render progress bars, and even send data to another storage location directly without storing it locally. See :ref:`custom_upload_handlers` for details on how you can customize or completely replace upload behavior."
+    },
+    "target": {
+      "other": "Du kan skriva egna hanterare för att anpassa hur Django hanterar filer. De kan till exempel tillämpa användarspecifika kvoter, komprimera data under uppladdningen, visa förloppsindikatorer eller skicka data direkt till en annan lagringsplats utan att spara filen lokalt. Information om hur du anpassar eller helt ersätter uppladdningshanteringen finns i :ref:`custom_upload_handlers`."
+    },
+    "previous_target": {
+      "other": "Du kan skriva egna handlers som anpassar hur Django hanterar filer. Du kan till exempel använda anpassade hanterare för att genomdriva kvoter på användarnivå, komprimera data i farten, rendera förloppsbalkar och till och med skicka data till en annan lagringsplats direkt utan att lagra dem lokalt. Se :ref:`custom_upload_handlers` för detaljer om hur du kan anpassa eller helt ersätta uppladdningsbeteendet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2eb20613ec339688e3b112b385a5efa6:l:sv",
+    "source": {
+      "other": "Where uploaded data is stored"
+    },
+    "target": {
+      "other": "Var uppladdade data lagras"
+    },
+    "previous_target": {
+      "other": "Var uppladdade data lagras"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e7cd0a138f1c478c27025b2f60bce790:l:sv",
+    "source": {
+      "other": "Before you save uploaded files, the data needs to be stored somewhere."
+    },
+    "target": {
+      "other": "Innan uppladdade filer sparas måste datan lagras någonstans."
+    },
+    "previous_target": {
+      "other": "Innan du sparar uppladdade filer måste data lagras någonstans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:297fcae453562b25890510208f679d44:l:sv",
+    "source": {
+      "other": "By default, if an uploaded file is smaller than 2.5 megabytes, Django will hold the entire contents of the upload in memory. This means that saving the file involves only a read from memory and a write to disk and thus is very fast."
+    },
+    "target": {
+      "other": "Som standard lagrar Django hela innehållet i minnet om en uppladdad fil är mindre än 2,5 megabyte. När filen sparas behöver Django då bara läsa från minnet och skriva till disk, vilket går snabbt."
+    },
+    "previous_target": {
+      "other": "Som standard, om en uppladdad fil är mindre än 2,5 megabyte, kommer Django att hålla hela innehållet i uppladdningen i minnet. Det innebär att när filen sparas sker endast en läsning från minnet och en skrivning till disken och det går därför mycket snabbt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3aca0f87d3a701dc3597656c3325bbce:l:sv",
+    "source": {
+      "other": "However, if an uploaded file is too large, Django will write the uploaded file to a temporary file stored in your system's temporary directory. On a Unix-like platform this means you can expect Django to generate a file called something like ``/tmp/tmpzfp6I6.upload``. If an upload is large enough, you can watch this file grow in size as Django streams the data onto disk."
+    },
+    "target": {
+      "other": "Om en uppladdad fil är för stor skriver Django den till en tillfällig fil i systemets tillfälliga katalog. På Unix-liknande plattformar kan filen till exempel få namnet ``/tmp/tmpzfp6I6.upload``. Vid stora uppladdningar kan du se hur filen växer medan Django strömmar data till disk."
+    },
+    "previous_target": {
+      "other": "Men om en uppladdad fil är för stor kommer Django att skriva den uppladdade filen till en temporär fil som lagras i ditt systems temporära katalog. På en Unix-liknande plattform betyder det att du kan förvänta dig att Django genererar en fil som heter något i stil med ``/tmp/tmpzfp6I6.upload``. Om en uppladdning är tillräckligt stor kan du se den här filen växa i storlek när Django strömmar data till disken."
+    },
+    "readback_verified": true
   }
 ]
