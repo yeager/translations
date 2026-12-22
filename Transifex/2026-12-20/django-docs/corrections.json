@@ -156906,5 +156906,304 @@
       "other": "En anonym användare är en användare som inte är autentiserad, dvs. som inte har angett några giltiga autentiseringsuppgifter. Det behöver dock inte betyda att de inte har behörighet att göra någonting. På den mest grundläggande nivån tillåter de flesta webbplatser anonyma användare att surfa på större delen av webbplatsen, och många tillåter anonyma inlägg av kommentarer etc."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d21a24b79ba08c2b0f6e88a9bd7db5a7:l:sv",
+    "source": {
+      "other": "Django's permission framework does not have a place to store permissions for anonymous users. However, the user object passed to an authentication backend may be an :class:`django.contrib.auth.models.AnonymousUser` object, allowing the backend to specify custom authorization behavior for anonymous users. This is especially useful for the authors of reusable apps, who can delegate all questions of authorization to the auth backend, rather than needing settings, for example, to control anonymous access."
+    },
+    "target": {
+      "other": "Djangos behörighetsramverk kan inte lagra behörigheter för anonyma användare. Användarobjektet som skickas till en backend för autentisering kan dock vara ett objekt av typen :class:`django.contrib.auth.models.AnonymousUser`. Backend kan då ange anpassade behörigheter för anonyma användare. Det är särskilt användbart för utvecklare av återanvändbara appar: de kan låta backend hantera alla behörighetsfrågor i stället för att till exempel behöva lägga till inställningar för anonym åtkomst."
+    },
+    "previous_target": {
+      "other": "Djangos behörighetsramverk har ingen plats för att lagra behörigheter för anonyma användare. Användarobjektet som skickas till en autentiseringsbackend kan dock vara ett :class:`django.contrib.auth.models.AnonymousUser`-objekt, vilket gör att backend kan ange anpassat auktoriseringsbeteende för anonyma användare. Detta är särskilt användbart för författare av återanvändbara appar, som kan delegera alla frågor om auktorisering till auth-backend, i stället för att behöva inställningar, till exempel för att kontrollera anonym åtkomst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7797e2a68e6c9840d73417fddf583348:l:sv",
+    "source": {
+      "other": "Authorization for inactive users"
+    },
+    "target": {
+      "other": "Behörigheter för inaktiva användare"
+    },
+    "previous_target": {
+      "other": "Behörighet för inaktiva användare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:38ad815e4ddd8aade238bd0d286e9a4d:l:sv",
+    "source": {
+      "other": "An inactive user is one that has its :attr:`~django.contrib.auth.models.User.is_active` field set to ``False``. The :class:`~django.contrib.auth.backends.ModelBackend` and :class:`~django.contrib.auth.backends.RemoteUserBackend` authentication backends prohibits these users from authenticating. If a custom user model doesn't have an :attr:`~django.contrib.auth.models.CustomUser.is_active` field, all users will be allowed to authenticate."
+    },
+    "target": {
+      "other": "En inaktiv användare har fältet :attr:`~django.contrib.auth.models.User.is_active` inställt på ``False``. Backendarna :class:`~django.contrib.auth.backends.ModelBackend` och :class:`~django.contrib.auth.backends.RemoteUserBackend` hindrar sådana användare från att autentisera sig. Om en anpassad användarmodell saknar fältet :attr:`~django.contrib.auth.models.CustomUser.is_active` kan alla användare autentisera sig."
+    },
+    "previous_target": {
+      "other": "En inaktiv användare är en användare som har fältet :attr:`~django.contrib.auth.models.User.is_active` inställt på ``False``. Autentiseringsbackends :class:`~django.contrib.auth.backends.ModelBackend` och :class:`~django.contrib.auth.backends.RemoteUserBackend` förbjuder dessa användare från att autentisera. Om en anpassad användarmodell inte har ett fält :attr:`~django.contrib.auth.models.CustomUser.is_active` tillåts alla användare att autentisera sig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e3e2669f927472e68b233fa5de95b3d9:l:sv",
+    "source": {
+      "other": "You can use :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` or :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` if you want to allow inactive users to authenticate."
+    },
+    "target": {
+      "other": "Använd :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` eller :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` om du vill låta inaktiva användare autentisera sig."
+    },
+    "previous_target": {
+      "other": "Du kan använda :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` eller :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` om du vill tillåta inaktiva användare att autentisera sig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b17fb448e39b07d6132ccf62cefddf39:l:sv",
+    "source": {
+      "other": "The support for anonymous users in the permission system allows for a scenario where anonymous users have permissions to do something while inactive authenticated users do not."
+    },
+    "target": {
+      "other": "Stödet för anonyma användare i behörighetssystemet gör det möjligt att ge anonyma användare behörighet att utföra vissa åtgärder, samtidigt som inaktiva, autentiserade användare saknar den behörigheten."
+    },
+    "previous_target": {
+      "other": "Stödet för anonyma användare i behörighetssystemet gör det möjligt att skapa ett scenario där anonyma användare har behörighet att göra något medan inaktiva autentiserade användare inte har det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f0e4dbb8e822759c58569ef9a2d7d30:l:sv",
+    "source": {
+      "other": "Do not forget to test for the ``is_active`` attribute of the user in your own backend permission methods."
+    },
+    "target": {
+      "other": "Glöm inte att kontrollera användarens attribut ``is_active`` i dina egna metoder för behörighetskontroll i backend."
+    },
+    "previous_target": {
+      "other": "Glöm inte att testa för attributet ``is_active`` för användaren i dina egna behörighetsmetoder i backend."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a366f3274a5015476f2c76af1eb8811c:l:sv",
+    "source": {
+      "other": "Handling object permissions"
+    },
+    "target": {
+      "other": "Hantera objektsbehörigheter"
+    },
+    "previous_target": {
+      "other": "Hantering av objektbehörigheter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0a7a4e40e8147ff4902a151585afc444:l:sv",
+    "source": {
+      "other": "Django's permission framework has a foundation for object permissions, though there is no implementation for it in the core. That means that checking for object permissions will always return ``False`` or an empty list (depending on the check performed). An authentication backend will receive the keyword parameters ``obj`` and ``user_obj`` for each object related authorization method and can return the object level permission as appropriate."
+    },
+    "target": {
+      "other": "Djangos behörighetsramverk har grundläggande stöd för objektsbehörigheter, men kärnan innehåller ingen implementation. Därför returneras alltid ``False`` eller en tom lista när du kontrollerar objektsbehörigheter, beroende på vilken kontroll som utförs. En backend för autentisering får nyckelordsargumenten ``obj`` och ``user_obj`` i varje metod för objektrelaterad behörighetskontroll och kan returnera lämplig behörighet för objektet."
+    },
+    "previous_target": {
+      "other": "Djangos behörighetsramverk har en grund för objektbehörigheter, även om det inte finns någon implementering för det i kärnan. Det innebär att kontroll av objektbehörigheter alltid kommer att returnera ``False`` eller en tom lista (beroende på vilken kontroll som utförs). En autentiseringsbackend tar emot nyckelordsparametrarna ``obj`` och ``user_obj`` för varje objektrelaterad auktoriseringsmetod och kan returnera objektnivåbehörigheten på lämpligt sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2672df2d4ff2fd08bedb8c6a27c32675:l:sv",
+    "source": {
+      "other": "Custom permissions"
+    },
+    "target": {
+      "other": "Anpassade behörigheter"
+    },
+    "previous_target": {
+      "other": "Anpassade behörigheter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e7792218acf71688ec1d4cfbf450a769:l:sv",
+    "source": {
+      "other": "To create custom permissions for a given model object, use the ``permissions`` :ref:`model Meta attribute <meta-options>`."
+    },
+    "target": {
+      "other": "Om du vill skapa anpassade behörigheter för en viss modell använder du modellens ``permissions``-attribut i :ref:`Meta <meta-options>`."
+    },
+    "previous_target": {
+      "other": "För att skapa anpassade behörigheter för ett visst modellobjekt använder du ``permissions`` :ref:`model Meta attribute <meta-options>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d67d3bd20b04dad7750fbeb608e7b194:l:sv",
+    "source": {
+      "other": "Extending the existing ``User`` model"
+    },
+    "target": {
+      "other": "Utöka den befintliga modellen ``User``"
+    },
+    "previous_target": {
+      "other": "Utökning av den befintliga ``User``-modellen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a86b0e5901dcc2bb28a93bf830c9295f:l:sv",
+    "source": {
+      "other": "There are two ways to extend the default :class:`~django.contrib.auth.models.User` model without substituting your own model. If the changes you need are purely behavioral, and don't require any change to what is stored in the database, you can create a :ref:`proxy model <proxy-models>` based on :class:`~django.contrib.auth.models.User`. This allows for any of the features offered by proxy models including default ordering, custom managers, or custom model methods."
+    },
+    "target": {
+      "other": "Det finns två sätt att utöka standardmodellen :class:`~django.contrib.auth.models.User` utan att ersätta den med en egen modell. Om ändringarna bara gäller beteendet och inte kräver några ändringar i det som lagras i databasen kan du skapa en :ref:`proxymodell <proxy-models>` baserad på :class:`~django.contrib.auth.models.User`. Då får du tillgång till alla funktioner hos proxymodeller, till exempel standardsortering, anpassade hanterare och egna modellmetoder."
+    },
+    "previous_target": {
+      "other": "Det finns två sätt att utöka standardmodellen :class:`~django.contrib.auth.models.User` utan att ersätta den med en egen modell. Om de ändringar du behöver är rent beteendemässiga och inte kräver någon ändring av vad som lagras i databasen kan du skapa en :ref:`proxymodell <proxy-models>` baserad på :class:`~django.contrib.auth.models.User`. Detta möjliggör alla de funktioner som erbjuds av proxymodeller, inklusive standardbeställning, anpassade chefer eller anpassade modellmetoder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b9a4674c0afdd19b05ae2fc21ff56b65:l:sv",
+    "source": {
+      "other": "If you wish to store information related to ``User``, you can use a :class:`~django.db.models.OneToOneField` to a model containing the fields for additional information. This one-to-one model is often called a profile model, as it might store non-auth related information about a site user. For example you might create an Employee model::"
+    },
+    "target": {
+      "other": "Om du vill lagra information som hör till ``User`` kan du använda :class:`~django.db.models.OneToOneField` för att koppla användaren till en modell med fält för den extra informationen. En sådan en-till-en-modell kallas ofta profilmodell, eftersom den kan lagra information om en webbplatsanvändare som inte rör autentisering. Du kan till exempel skapa en modell för anställda::"
+    },
+    "previous_target": {
+      "other": "Om du vill lagra information som är relaterad till ``User`` kan du använda en :class:`~django.db.models.OneToOneField` till en modell som innehåller fälten för ytterligare information. Denna en-till-en-modell kallas ofta en profilmodell, eftersom den kan lagra icke-auth-relaterad information om en webbplatsanvändare. Du kan till exempel skapa en Employee-modell::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eefdc3de3d32d388f95d76b5af538405:l:sv",
+    "source": {
+      "other": "Assuming an existing Employee Fred Smith who has both a User and Employee model, you can access the related information using Django's standard related model conventions:"
+    },
+    "target": {
+      "other": "Anta att den anställda Fred Smith redan har både ett användarobjekt och ett objekt i modellen för anställda. Då kommer du åt den relaterade informationen med Djangos vanliga konventioner för relaterade modeller:"
+    },
+    "previous_target": {
+      "other": "Om vi utgår från en befintlig anställd Fred Smith som har både en användar- och en anställdmodell kan du komma åt den relaterade informationen med hjälp av Djangos standardkonventioner för relaterade modeller:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6af7cb8941fe3c370541a62ef699f558:l:sv",
+    "source": {
+      "other": "To add a profile model's fields to the user page in the admin, define an :class:`~django.contrib.admin.InlineModelAdmin` (for this example, we'll use a :class:`~django.contrib.admin.StackedInline`) in your app's ``admin.py`` and add it to a ``UserAdmin`` class which is registered with the :class:`~django.contrib.auth.models.User` class::"
+    },
+    "target": {
+      "other": "Om du vill visa profilmodellens fält på användarsidan i administrationsgränssnittet definierar du en :class:`~django.contrib.admin.InlineModelAdmin` i appens ``admin.py`` (i det här exemplet använder vi :class:`~django.contrib.admin.StackedInline`). Lägg sedan till den i en ``UserAdmin``-klass som registreras för klassen :class:`~django.contrib.auth.models.User`::"
+    },
+    "previous_target": {
+      "other": "För att lägga till en profilmodells fält på användarsidan i admin, definiera en :class:`~django.contrib.admin.InlineModelAdmin` (för detta exempel använder vi en :class:`~django.contrib.admin.StackedInline`) i din apps ``admin.py` och lägg till den i en ``UserAdmin``-klass som är registrerad med :class:`~django.contrib.auth.models.User`-klassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:844e5e0e5a9ffaa97d3510c241653aa3:l:sv",
+    "source": {
+      "other": "These profile models are not special in any way - they are just Django models that happen to have a one-to-one link with a user model. As such, they aren't auto created when a user is created, but a :attr:`django.db.models.signals.post_save` could be used to create or update related models as appropriate."
+    },
+    "target": {
+      "other": "Profilmodellerna är vanliga Django-modeller som har en en-till-en-koppling till en användarmodell. De skapas därför inte automatiskt när en användare skapas. Du kan däremot använda signalen :attr:`django.db.models.signals.post_save` för att skapa eller uppdatera relaterade modeller vid behov."
+    },
+    "previous_target": {
+      "other": "Dessa profilmodeller är inte speciella på något sätt - de är bara Django-modeller som råkar ha en en-till-en-länk med en användarmodell. Som sådana skapas de inte automatiskt när en användare skapas, men en :attr:`django.db.models.signals.post_save` kan användas för att skapa eller uppdatera relaterade modeller på lämpligt sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6239e76e4344864c4e41ba89a59ab2f7:l:sv",
+    "source": {
+      "other": "Using related models results in additional queries or joins to retrieve the related data. Depending on your needs, a custom user model that includes the related fields may be your better option, however, existing relations to the default user model within your project's apps may justify the extra database load."
+    },
+    "target": {
+      "other": "Relaterade modeller kräver fler frågor eller kopplingar för att hämta de relaterade uppgifterna. Beroende på dina behov kan en anpassad användarmodell med de relaterade fälten vara ett bättre alternativ. Befintliga kopplingar till standardmodellen för användare i projektets appar kan dock göra den extra belastningen på databasen motiverad."
+    },
+    "previous_target": {
+      "other": "Att använda relaterade modeller resulterar i ytterligare frågor eller joins för att hämta de relaterade uppgifterna. Beroende på dina behov kan en anpassad användarmodell som innehåller de relaterade fälten vara ett bättre alternativ, men befintliga relationer till standardanvändarmodellen i projektets appar kan motivera den extra databasbelastningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df508cd33180c36df72356efc882045f:l:sv",
+    "source": {
+      "other": "Substituting a custom ``User`` model"
+    },
+    "target": {
+      "other": "Ersätt standardmodellen ``User``"
+    },
+    "previous_target": {
+      "other": "Ersätta en anpassad ``User``-modell"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5cf9205c77e62ec8184796c99a1dc7fb:l:sv",
+    "source": {
+      "other": "Some kinds of projects may have authentication requirements for which Django's built-in :class:`~django.contrib.auth.models.User` model is not always appropriate. For instance, on some sites it makes more sense to use an email address as your identification token instead of a username."
+    },
+    "target": {
+      "other": "Vissa projekt har autentiseringskrav som gör att Djangos inbyggda modell :class:`~django.contrib.auth.models.User` inte alltid passar. På vissa webbplatser är det till exempel lämpligare att identifiera användare med e-postadress än med användarnamn."
+    },
+    "previous_target": {
+      "other": "Vissa typer av projekt kan ha autentiseringskrav för vilka Djangos inbyggda :class:`~django.contrib.auth.models.User`-modell inte alltid är lämplig. På vissa webbplatser är det till exempel mer meningsfullt att använda en e-postadress som din identifieringstoken istället för ett användarnamn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:97b896421fdffd6f2f8fece71f742228:l:sv",
+    "source": {
+      "other": "Django allows you to override the default user model by providing a value for the :setting:`AUTH_USER_MODEL` setting that references a custom model::"
+    },
+    "target": {
+      "other": "Du kan ersätta standardmodellen för användare genom att ange en anpassad modell i inställningen :setting:`AUTH_USER_MODEL`::"
+    },
+    "previous_target": {
+      "other": "Django låter dig åsidosätta standardanvändarmodellen genom att tillhandahålla ett värde för inställningen :setting:`AUTH_USER_MODEL` som refererar till en anpassad modell::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:95521eab97be16c2fe8527a804dedf8c:l:sv",
+    "source": {
+      "other": "This dotted pair describes the :attr:`~django.apps.AppConfig.label` of the Django app (which must be in your :setting:`INSTALLED_APPS`), and the name of the Django model that you wish to use as your user model."
+    },
+    "target": {
+      "other": "Den här punktskrivna beteckningen anger Djangos appetikett, :attr:`~django.apps.AppConfig.label` (appen måste finnas i :setting:`INSTALLED_APPS`), och namnet på Django-modellen som du vill använda för användare."
+    },
+    "previous_target": {
+      "other": "Detta prickade par beskriver :attr:`~django.apps.AppConfig.label` för Django-appen (som måste finnas i din :setting:`INSTALLED_APPS`) och namnet på den Django-modell som du vill använda som din användarmodell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad5972c34937a59ef83154b2e6199450:l:sv",
+    "source": {
+      "other": "Using a custom user model when starting a project"
+    },
+    "target": {
+      "other": "Använd en anpassad användarmodell när du startar ett projekt"
+    },
+    "previous_target": {
+      "other": "Använda en anpassad användarmodell när du startar ett projekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6f03393cf63b57637d435dd3cc5893bd:l:sv",
+    "source": {
+      "other": "If you're starting a new project, you can set up a custom user model that behaves identically to the default user model by subclassing :class:`~django.contrib.auth.models.AbstractUser`::"
+    },
+    "target": {
+      "other": "Om du startar ett nytt projekt kan du skapa en anpassad användarmodell som fungerar på samma sätt som standardmodellen genom att ärva från :class:`~django.contrib.auth.models.AbstractUser`::"
+    },
+    "previous_target": {
+      "other": "Om du startar ett nytt projekt kan du ställa in en anpassad användarmodell som beter sig identiskt med standardanvändarmodellen genom att underklassa :class:`~django.contrib.auth.models.AbstractUser`::"
+    },
+    "readback_verified": true
   }
 ]
