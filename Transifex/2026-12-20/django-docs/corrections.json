@@ -162678,5 +162678,330 @@
       "other": "Django levereras med ett robust cachesystem som låter dig spara dynamiska sidor så att de inte behöver beräknas för varje begäran. För enkelhetens skull erbjuder Django olika nivåer av cachegranularitet: Du kan cachelagra resultatet av specifika vyer, du kan cachelagra endast de delar som är svåra att producera, eller du kan cachelagra hela din webbplats."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55874ee35134b8633ba5f75acd54e995:l:sv",
+    "source": {
+      "other": "Django also works well with \"downstream\" caches, such as `Squid <http://www.squid-cache.org/>`_ and browser-based caches. These are the types of caches that you don't directly control but to which you can provide hints (via HTTP headers) about which parts of your site should be cached, and how."
+    },
+    "target": {
+      "other": "Django fungerar också med cacheproxytjänster som `Squid <http://www.squid-cache.org/>`_ och cacheminnen i webbläsare. Du styr inte dessa cacheminnen direkt, men kan med HTTP-rubriker ange vilka delar av webbplatsen som får cachelagras och hur länge."
+    },
+    "previous_target": {
+      "other": "Django fungerar också bra med \"nedströms\" cacher, till exempel `Squid <http://www.squid-cache.org/>`_ och webbläsarbaserade cacher. Det här är de typer av cacheminnen som du inte direkt kontrollerar men som du kan ge ledtrådar (via HTTP-rubriker) om vilka delar av din webbplats som ska cachas och hur."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c7e0dca89a957bc41ddf45ac13cd47f3:l:sv",
+    "source": {
+      "other": "The :ref:`Cache Framework design philosophy <cache-design-philosophy>` explains a few of the design decisions of the framework."
+    },
+    "target": {
+      "other": "I :ref:`Django-cache-ramverkets designfilosofi <cache-design-philosophy>` förklaras några av ramverkets designbeslut."
+    },
+    "previous_target": {
+      "other": "I :ref:`Cache Framework design philosophy <cache-design-philosophy>` förklaras några av ramverkets designbeslut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f836cdb042a269128e549742e0dd5288:l:sv",
+    "source": {
+      "other": "Setting up the cache"
+    },
+    "target": {
+      "other": "Konfigurera cachelagringen"
+    },
+    "previous_target": {
+      "other": "Uppsättning av cachen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1dfadf5aab32aeaf72da059018d00b17:l:sv",
+    "source": {
+      "other": "The cache system requires a small amount of setup. Namely, you have to tell it where your cached data should live -- whether in a database, on the filesystem or directly in memory. This is an important decision that affects your cache's performance; yes, some cache types are faster than others."
+    },
+    "target": {
+      "other": "Cachesystemet kräver en liten mängd konfiguration. Du måste ange var cachelagrade data ska sparas: i en databas, i filsystemet eller direkt i minnet. Valet påverkar cachelagringens prestanda, eftersom vissa typer av cache är snabbare än andra."
+    },
+    "previous_target": {
+      "other": "Cachesystemet kräver en liten del inställningar. Du måste nämligen tala om var dina cachade data ska finnas - om det är i en databas, på filsystemet eller direkt i minnet. Det här är ett viktigt beslut som påverkar cachens prestanda; ja, vissa cachetyper är snabbare än andra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c6543cc24e4db97a013e756e7a9154a:l:sv",
+    "source": {
+      "other": "Your cache preference goes in the :setting:`CACHES` setting in your settings file. Here's an explanation of all available values for :setting:`CACHES`."
+    },
+    "target": {
+      "other": "Ange cacheinställningarna i :setting:`CACHES` i inställningsfilen. Här följer en förklaring av alla tillgängliga värden för :setting:`CACHES`."
+    },
+    "previous_target": {
+      "other": "Dina cachepreferenser anges i inställningen :setting:`CACHES` i din inställningsfil. Här följer en förklaring av alla tillgängliga värden för :setting:`CACHES`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d1d55efac8dd4420395e2f03c13ceac:l:sv",
+    "source": {
+      "other": "Memcached"
+    },
+    "target": {
+      "other": "Memcached"
+    },
+    "previous_target": {
+      "other": "Memcached"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:798c5c194b242227da279ab889460745:l:sv",
+    "source": {
+      "other": "Memcached__ is an entirely memory-based cache server, originally developed to handle high loads at LiveJournal.com and subsequently open-sourced by Danga Interactive. It is used by sites such as Facebook and Wikipedia to reduce database access and dramatically increase site performance."
+    },
+    "target": {
+      "other": "Memcached__ är en cacheserver som helt använder minne. Den utvecklades ursprungligen för att hantera hög belastning på LiveJournal.com och publicerades senare som öppen källkod av Danga Interactive. Webbplatser som Facebook och Wikipedia använder Memcached för att minska antalet databasåtkomster och förbättra prestandan avsevärt."
+    },
+    "previous_target": {
+      "other": "Memcached__ är en helt minnesbaserad cache-server som ursprungligen utvecklades för att hantera höga belastningar på LiveJournal.com och därefter open-sourcades av Danga Interactive. Den används av webbplatser som Facebook och Wikipedia för att minska databasåtkomsten och dramatiskt öka webbplatsens prestanda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ac5d677cf5af9d9a8ae56b7a0f5de7ba:l:sv",
+    "source": {
+      "other": "Memcached runs as a daemon and is allotted a specified amount of RAM. All it does is provide a fast interface for adding, retrieving and deleting data in the cache. All data is stored directly in memory, so there's no overhead of database or filesystem usage."
+    },
+    "target": {
+      "other": "Memcached körs som en bakgrundstjänst och tilldelas en viss mängd RAM. Tjänsten har ett snabbt gränssnitt för att lägga till, hämta och ta bort data i cachen. All data lagras direkt i minnet, så ingen databas eller filsystem behöver användas."
+    },
+    "previous_target": {
+      "other": "Memcached körs som en daemon och tilldelas en viss mängd RAM-minne. Allt den gör är att tillhandahålla ett snabbt gränssnitt för att lägga till, hämta och ta bort data i cacheminnet. All data lagras direkt i minnet, så det finns ingen overhead för databas- eller filsystemanvändning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:96478325cf50301409cfe4992d01112c:l:sv",
+    "source": {
+      "other": "After installing Memcached itself, you'll need to install a Memcached binding. There are several Python Memcached bindings available; the two supported by Django are :pypi:`pylibmc` and :pypi:`pymemcache`."
+    },
+    "target": {
+      "other": "När Memcached har installerats behöver du installera en Python-bindning. Det finns flera sådana bindningar; Django stöder :pypi:`pylibmc` och :pypi:`pymemcache`."
+    },
+    "previous_target": {
+      "other": "Efter att ha installerat Memcached själv måste du installera en Memcached-bindning. Det finns flera Python Memcached-bindningar tillgängliga; de två som stöds av Django är :pypi:`pylibmc` och :pypi:`pymemcache`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d61506b3eccdc16b9e2de450762fd031:l:sv",
+    "source": {
+      "other": "To use Memcached with Django:"
+    },
+    "target": {
+      "other": "Så här använder du Memcached med Django:"
+    },
+    "previous_target": {
+      "other": "Att använda Memcached med Django:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d74fc1ac523690ed963036a05314c63c:l:sv",
+    "source": {
+      "other": "Set :setting:`BACKEND <CACHES-BACKEND>` to ``django.core.cache.backends.memcached.PyMemcacheCache`` or ``django.core.cache.backends.memcached.PyLibMCCache`` (depending on your chosen memcached binding)"
+    },
+    "target": {
+      "other": "Ange ``django.core.cache.backends.memcached.PyMemcacheCache`` eller ``django.core.cache.backends.memcached.PyLibMCCache`` som :setting:`BACKEND <CACHES-BACKEND>`, beroende på vilken Memcached-bindning du använder."
+    },
+    "previous_target": {
+      "other": "Ställ in :setting:`BACKEND <CACHES-BACKEND>` till ``django.core.cache.backends.memcached.PyMemcacheCache`` eller ``django.core.cache.backends.memcached.PyLibMCCache`` (beroende på vilken memcached-bindning du har valt)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:840388093aff214b5713b2431569142b:l:sv",
+    "source": {
+      "other": "Set :setting:`LOCATION <CACHES-LOCATION>` to ``ip:port`` values, where ``ip`` is the IP address of the Memcached daemon and ``port`` is the port on which Memcached is running, or to a ``unix:path`` value, where ``path`` is the path to a Memcached Unix socket file."
+    },
+    "target": {
+      "other": "Ange ``ip:port`` som :setting:`LOCATION <CACHES-LOCATION>`, där ``ip`` är IP-adressen till Memcached-tjänsten och ``port`` är porten som tjänsten använder. Du kan även ange ``unix:path``, där ``path`` är sökvägen till Memcached-tjänstens Unix-socket."
+    },
+    "previous_target": {
+      "other": "Ställ in :setting:`LOCATION <CACHES-LOCATION>` till ``ip:port``-värden, där ``ip`` är IP-adressen för Memcached-daemon och ``port`` är den port som Memcached körs på, eller till ett ``unix:path``-värde, där ``path`` är sökvägen till en Memcached Unix-socketfil."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:118883a1fe7e8bf1c204596a9f83579f:l:sv",
+    "source": {
+      "other": "In this example, Memcached is running on localhost (127.0.0.1) port 11211, using the ``pymemcache`` binding::"
+    },
+    "target": {
+      "other": "I det här exemplet körs Memcached lokalt på adressen 127.0.0.1 och port 11211, med Python-bindningen ``pymemcache``::"
+    },
+    "previous_target": {
+      "other": "I det här exemplet körs Memcached på localhost (127.0.0.1) port 11211, med bindningen ``pymemcache``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e879ca91d0dcf58e671bc60d2d6d574:l:sv",
+    "source": {
+      "other": "In this example, Memcached is available through a local Unix socket file :file:`/tmp/memcached.sock` using the ``pymemcache`` binding::"
+    },
+    "target": {
+      "other": "I det här exemplet nås Memcached via den lokala Unix-socketen :file:`/tmp/memcached.sock`, med Python-bindningen ``pymemcache``::"
+    },
+    "previous_target": {
+      "other": "I det här exemplet är Memcached tillgängligt via en lokal Unix-socketfil :file:`/tmp/memcached.sock` med bindningen ``pymemcache``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb63ca9bec753747115a9656dc48bdbc:l:sv",
+    "source": {
+      "other": "One excellent feature of Memcached is its ability to share a cache over multiple servers. This means you can run Memcached daemons on multiple machines, and the program will treat the group of machines as a *single* cache, without the need to duplicate cache values on each machine. To take advantage of this feature, include all server addresses in :setting:`LOCATION <CACHES-LOCATION>`, either as a semicolon or comma delimited string, or as a list."
+    },
+    "target": {
+      "other": "Memcached kan dela en cache mellan flera servrar. Du kan köra Memcached-tjänster på flera datorer och behandla dem som en *gemensam* cache utan att duplicera cachevärden på varje dator. Ange alla serveradresser i :setting:`LOCATION <CACHES-LOCATION>`, antingen som en sträng med adresser åtskilda av semikolon eller kommatecken, eller som en lista."
+    },
+    "previous_target": {
+      "other": "En utmärkt funktion hos Memcached är dess förmåga att dela en cache över flera servrar. Det innebär att du kan köra Memcached-daemoner på flera maskiner och programmet kommer att behandla gruppen av maskiner som en *enkel* cache, utan att behöva duplicera cache-värden på varje maskin. För att dra nytta av den här funktionen måste du inkludera alla serveradresser i :setting:`LOCATION <CACHES-LOCATION>`, antingen som en semikolon- eller kommaseparerad sträng eller som en lista."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16e9d175cbbf6e6f1408720950bbb263:l:sv",
+    "source": {
+      "other": "In this example, the cache is shared over Memcached instances running on IP address 172.19.26.240 and 172.19.26.242, both on port 11211::"
+    },
+    "target": {
+      "other": "I det här exemplet delas cachen mellan Memcached-instanserna på adresserna 172.19.26.240 och 172.19.26.242, båda på port 11211::"
+    },
+    "previous_target": {
+      "other": "I det här exemplet delas cachen mellan Memcached-instanser som körs på IP-adresserna 172.19.26.240 och 172.19.26.242, båda på port 11211::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc9f1f5c93167a76784b6318675dbbec:l:sv",
+    "source": {
+      "other": "In the following example, the cache is shared over Memcached instances running on the IP addresses 172.19.26.240 (port 11211), 172.19.26.242 (port 11212), and 172.19.26.244 (port 11213)::"
+    },
+    "target": {
+      "other": "I följande exempel delas cachen mellan Memcached-instanserna på adresserna 172.19.26.240 (port 11211), 172.19.26.242 (port 11212) och 172.19.26.244 (port 11213)::"
+    },
+    "previous_target": {
+      "other": "I följande exempel delas cacheminnet mellan Memcached-instanser som körs på IP-adresserna 172.19.26.240 (port 11211), 172.19.26.242 (port 11212) och 172.19.26.244 (port 11213)::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ac16eeb8917f405541bc5796a3fbfe70:l:sv",
+    "source": {
+      "other": "By default, the ``PyMemcacheCache`` backend sets the following options (you can override them in your :setting:`OPTIONS <CACHES-OPTIONS>`)::"
+    },
+    "target": {
+      "other": "Som standard anger backend ``PyMemcacheCache`` följande alternativ. Du kan åsidosätta dem med :setting:`OPTIONS <CACHES-OPTIONS>`::"
+    },
+    "previous_target": {
+      "other": "Som standard ställer backend ``PyMemcacheCache`` in följande alternativ (du kan åsidosätta dem i din :setting:`OPTIONS <CACHES-OPTIONS>`)::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:42320714b07a2f33656ae95157489894:l:sv",
+    "source": {
+      "other": "A final point about Memcached is that memory-based caching has a disadvantage: because the cached data is stored in memory, the data will be lost if your server crashes. Clearly, memory isn't intended for permanent data storage, so don't rely on memory-based caching as your only data storage. Without a doubt, *none* of the Django caching backends should be used for permanent storage -- they're all intended to be solutions for caching, not storage -- but we point this out here because memory-based caching is particularly temporary."
+    },
+    "target": {
+      "other": "En nackdel med minnesbaserad cachelagring är att data går förlorade om servern kraschar. Minnet är inte avsett för permanent datalagring, så använd inte en minnesbaserad cache som enda lagringsplats. Ingen av Djangos cachebackendar bör användas för permanent lagring; de är avsedda för cachelagring. Vi nämner detta särskilt eftersom minnesbaserad cachelagring är extra tillfällig."
+    },
+    "previous_target": {
+      "other": "En sista punkt om Memcached är att minnesbaserad cachelagring har en nackdel: eftersom den cachelagrade datan lagras i minnet kommer datan att gå förlorad om din server kraschar. Det är uppenbart att minnet inte är avsett för permanent datalagring, så lita inte på minnesbaserad cachning som din enda datalagring. Utan tvekan bör * ingen * av Djangos cachelagringsbackends användas för permanent lagring - de är alla avsedda att vara lösningar för cachelagring, inte lagring - men vi påpekar detta här eftersom minnesbaserad cachelagring är särskilt tillfällig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:db4eaabb445ae5ee63e4bbb5350be902:l:sv",
+    "source": {
+      "other": "Redis"
+    },
+    "target": {
+      "other": "Redis"
+    },
+    "previous_target": {
+      "other": "Redis"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:83bb8f0c83748697ed257d8749932fc2:l:sv",
+    "source": {
+      "other": "Redis__ is an in-memory database that can be used for caching. To begin you'll need a Redis server running either locally or on a remote machine."
+    },
+    "target": {
+      "other": "Redis__ är en databas i minnet som kan användas för cachelagring. Först behöver du en Redis-server som körs lokalt eller på en annan dator."
+    },
+    "previous_target": {
+      "other": "Redis__ är en databas i minnet som kan användas för cachelagring. För att börja behöver du en Redis-server som körs antingen lokalt eller på en fjärrmaskin."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c4fba6c07cf433a29069ea69e1961f7:l:sv",
+    "source": {
+      "other": "After setting up the Redis server, you'll need to install Python bindings for Redis. :pypi:`redis-py <redis>` is the binding supported natively by Django. Installing the :pypi:`hiredis-py <hiredis>` package is also recommended."
+    },
+    "target": {
+      "other": "När Redis-servern är konfigurerad installerar du Python-bindningar för Redis. Django har inbyggt stöd för :pypi:`redis-py <redis>`. Vi rekommenderar även paketet :pypi:`hiredis-py <hiredis>`."
+    },
+    "previous_target": {
+      "other": "När du har konfigurerat Redis-servern måste du installera Python-bindningar för Redis. :pypi:`redis-py <redis>` är den bindning som stöds naturligt av Django. Installation av paketet :pypi:`hiredis-py <hiredis>` rekommenderas också."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e611c37f4a9528df7d6253b25fc06289:l:sv",
+    "source": {
+      "other": "To use Redis as your cache backend with Django:"
+    },
+    "target": {
+      "other": "Så här använder du Redis som cachebackend i Django:"
+    },
+    "previous_target": {
+      "other": "För att använda Redis som cache-backend med Django:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc8be918996bb8fe335f486dacb05062:l:sv",
+    "source": {
+      "other": "Set :setting:`BACKEND <CACHES-BACKEND>` to ``django.core.cache.backends.redis.RedisCache``."
+    },
+    "target": {
+      "other": "Ange ``django.core.cache.backends.redis.RedisCache`` som :setting:`BACKEND <CACHES-BACKEND>`."
+    },
+    "previous_target": {
+      "other": "Ställ in :setting:`BACKEND <CACHES-BACKEND>` till ``django.core.cache.backends.redis.RedisCache``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf8e1c2a7f33e6092d9efc43e75743aa:l:sv",
+    "source": {
+      "other": "Set :setting:`LOCATION <CACHES-LOCATION>` to the URL pointing to your Redis instance, using the appropriate scheme. See the ``redis-py`` docs for `details on the available schemes <https://redis.readthedocs.io/en/stable/connections.html#redis.connection.ConnectionPool.from_url>`__."
+    },
+    "target": {
+      "other": "Ange URL:en till Redis-instansen med lämpligt schema i :setting:`LOCATION <CACHES-LOCATION>`. Dokumentationen för ``redis-py`` innehåller `information om tillgängliga scheman <https://redis.readthedocs.io/en/stable/connections.html#redis.connection.ConnectionPool.from_url>`__."
+    },
+    "previous_target": {
+      "other": "Ställ in :setting:`LOCATION <CACHES-LOCATION>` på URL:en som pekar på Redis-instansen med lämpligt schema. I dokumentationen för ``redis-py`` finns `information om tillgängliga scheman <https://redis.readthedocs.io/en/stable/connections.html#redis.connection.ConnectionPool.from_url>`__."
+    },
+    "readback_verified": true
   }
 ]
