@@ -197830,5 +197830,330 @@
       "other": "Den ``get_response`` callable som tillhandahålls av Django kan vara den faktiska vyn (om detta är den sista listade middleware) eller det kan vara nästa middleware i kedjan. Den aktuella mellanvaran behöver inte veta eller bry sig om exakt vad den är, bara att den representerar vad som kommer härnäst."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7183acbf79da8af2e59a7e34ed7fa976:l:sv",
+    "source": {
+      "other": "The above is a slight simplification -- the ``get_response`` callable for the last middleware in the chain won't be the actual view but rather a wrapper method from the handler which takes care of applying :ref:`view middleware <view-middleware>`, calling the view with appropriate URL arguments, and applying :ref:`template-response <template-response-middleware>` and :ref:`exception <exception-middleware>` middleware."
+    },
+    "target": {
+      "other": "Beskrivningen ovan är något förenklad. Det ``get_response``-anropsbara objektet för kedjans sista mellanprogram är inte själva vyn, utan en omslagsmetod i hanteraren. Den tillämpar :ref:`vymellanprogram <view-middleware>`, anropar vyn med lämpliga URL-argument och tillämpar mellanprogram för :ref:`mallsvar <template-response-middleware>` och :ref:`undantag <exception-middleware>`."
+    },
+    "previous_target": {
+      "other": "Ovanstående är en liten förenkling - den anropbara ``get_response`` för den sista middlewaren i kedjan kommer inte att vara den faktiska vyn utan snarare en omslagsmetod från hanteraren som tar hand om att tillämpa :ref:`view middleware <view-middleware>`, anropa vyn med lämpliga URL-argument och tillämpa :ref:`template-response <template-response-middleware>` och :ref:`exception <exception-middleware>` middleware."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d0a74cbbc9e982b197368379a8d3962:l:sv",
+    "source": {
+      "other": "Middleware can either support only synchronous Python (the default), only asynchronous Python, or both. See :ref:`async-middleware` for details of how to advertise what you support, and know what kind of request you are getting."
+    },
+    "target": {
+      "other": "Mellanprogram kan ha stöd för endast synkron Python (standardläget), endast asynkron Python eller båda. I :ref:`asynkrona mellanprogram <async-middleware>` kan du läsa hur du anger vad mellanprogrammet stöder och avgör vilken typ av begäran det tar emot."
+    },
+    "previous_target": {
+      "other": "Middleware kan antingen stödja endast synkrona Python (standard), endast asynkrona Python, eller båda. Se :ref:`async-middleware` för detaljer om hur man annonserar vad man stödjer, och vet vilken typ av förfrågan man får."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16fd095e2148720b35a342efc5c45280:l:sv",
+    "source": {
+      "other": "Middleware can live anywhere on your Python path."
+    },
+    "target": {
+      "other": "Mellanprogram kan placeras var som helst i din Python-sökväg."
+    },
+    "previous_target": {
+      "other": "Middleware kan finnas var som helst på din Python-väg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4c279b5ff29458df960750dbb58e7dff:l:sv",
+    "source": {
+      "other": "``__init__(get_response)``"
+    },
+    "target": {
+      "other": "``__init__(get_response)``"
+    },
+    "previous_target": {
+      "other": "``__init__(get_response)``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9803cbd865ae7cfb326e58b1f4e093b0:l:sv",
+    "source": {
+      "other": "Middleware factories must accept a ``get_response`` argument. You can also initialize some global state for the middleware. Keep in mind a couple of caveats:"
+    },
+    "target": {
+      "other": "Mellanprogramsfabriker måste ta emot argumentet ``get_response``. Du kan också initiera ett globalt tillstånd för mellanprogrammet. Tänk på följande:"
+    },
+    "previous_target": {
+      "other": "Middleware-fabriker måste acceptera ett ``get_response``-argument. Du kan också initiera ett globalt tillstånd för mellanvaran. Tänk på ett par försiktighetsåtgärder:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ebb2adb17606d1885f250b26eb40f8d:l:sv",
+    "source": {
+      "other": "Django initializes your middleware with only the ``get_response`` argument, so you can't define ``__init__()`` as requiring any other arguments."
+    },
+    "target": {
+      "other": "Django initierar mellanprogrammet med endast argumentet ``get_response``. Därför kan du inte definiera ``__init__()`` så att den kräver några andra argument."
+    },
+    "previous_target": {
+      "other": "Django initierar din middleware med endast ``get_response`` argumentet, så du kan inte definiera ``__init__()`` som kräver några andra argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d55f464cb0332fa8a12d279e317eeb6b:l:sv",
+    "source": {
+      "other": "Unlike the ``__call__()`` method which is called once per request, ``__init__()`` is called only *once*, when the web server starts."
+    },
+    "target": {
+      "other": "Till skillnad från metoden ``__call__()``, som anropas en gång per begäran, anropas ``__init__()`` bara *en gång* när webbservern startar."
+    },
+    "previous_target": {
+      "other": "Till skillnad från metoden ``__call__()`` som anropas en gång per förfrågan, anropas ``__init__()`` bara *en gång*, när webbservern startar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cbc60d042894f6e6a4764d318d611662:l:sv",
+    "source": {
+      "other": "Marking middleware as unused"
+    },
+    "target": {
+      "other": "Markera mellanprogram som oanvänt"
+    },
+    "previous_target": {
+      "other": "Markera middleware som oanvänd"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a331fa66dee0f876adb1ba27fe612bbf:l:sv",
+    "source": {
+      "other": "It's sometimes useful to determine at startup time whether a piece of middleware should be used. In these cases, your middleware's ``__init__()`` method may raise :exc:`~django.core.exceptions.MiddlewareNotUsed`. Django will then remove that middleware from the middleware process and log a debug message to the :ref:`django-request-logger` logger when :setting:`DEBUG` is ``True``."
+    },
+    "target": {
+      "other": "Ibland är det praktiskt att avgöra vid start om ett mellanprogram ska användas. I sådana fall kan mellanprogrammets metod ``__init__()`` utlösa :exc:`~django.core.exceptions.MiddlewareNotUsed`. Django tar då bort mellanprogrammet från bearbetningen och loggar ett felsökningsmeddelande till loggaren :ref:`django-request-logger` när :setting:`DEBUG` är ``True``."
+    },
+    "previous_target": {
+      "other": "Det är ibland användbart att vid uppstart avgöra om en del av middleware ska användas. I dessa fall kan din middlewares ``__init__()`` metod ge upphov till :exc:`~django.core.exceptions.MiddlewareNotUsed`. Django kommer då att ta bort den middleware från middleware-processen och logga ett debug-meddelande till loggern :ref:`django-request-logger` när :setting:`DEBUG` är ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e8514765c470802e43b6486bdda7962:l:sv",
+    "source": {
+      "other": "Activating middleware"
+    },
+    "target": {
+      "other": "Aktivera mellanprogram"
+    },
+    "previous_target": {
+      "other": "Aktivering av middleware"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:762893e142fcd7192667f32fa660b07d:l:sv",
+    "source": {
+      "other": "To activate a middleware component, add it to the :setting:`MIDDLEWARE` list in your Django settings."
+    },
+    "target": {
+      "other": "Aktivera en mellanprogramskomponent genom att lägga till den i listan :setting:`MIDDLEWARE` i Djangos inställningar."
+    },
+    "previous_target": {
+      "other": "För att aktivera en middleware-komponent lägger du till den i listan :setting:`MIDDLEWARE` i dina Django-inställningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:240cfa9e46ee19e9e50b25a1f11cdb67:l:sv",
+    "source": {
+      "other": "In :setting:`MIDDLEWARE`, each middleware component is represented by a string: the full Python path to the middleware factory's class or function name. For example, here's the default value created by :djadmin:`django-admin startproject <startproject>`::"
+    },
+    "target": {
+      "other": "I :setting:`MIDDLEWARE` representeras varje mellanprogramskomponent av en sträng: den fullständiga Python-sökvägen till mellanprogramsfabrikens klass eller funktion. Här är till exempel standardvärdet som skapas av :djadmin:`django-admin startproject <startproject>`::"
+    },
+    "previous_target": {
+      "other": "I :setting:`MIDDLEWARE` representeras varje middleware-komponent av en sträng: den fullständiga Python-sökvägen till middleware-fabrikens klass- eller funktionsnamn. Här är till exempel standardvärdet som skapades av :djadmin:`django-admin startproject <startproject>`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ebe9976af40727970c70545be8f447d:l:sv",
+    "source": {
+      "other": "A Django installation doesn't require any middleware — :setting:`MIDDLEWARE` can be empty, if you'd like — but it's strongly suggested that you at least use :class:`~django.middleware.common.CommonMiddleware`."
+    },
+    "target": {
+      "other": "En Django-installation kräver inget mellanprogram. Du kan alltså lämna :setting:`MIDDLEWARE` tom om du vill, men vi rekommenderar starkt att du åtminstone använder :class:`~django.middleware.common.CommonMiddleware`."
+    },
+    "previous_target": {
+      "other": "En Django-installation kräver inte någon middleware - :setting:`MIDDLEWARE` kan vara tom om du vill - men det rekommenderas starkt att du åtminstone använder :class:`~django.middleware.common.CommonMiddleware`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bca864a8d82a7e6c8b20ea61a976919e:l:sv",
+    "source": {
+      "other": "The order in :setting:`MIDDLEWARE` matters because a middleware can depend on other middleware. For instance, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware` stores the authenticated user in the session; therefore, it must run after :class:`~django.contrib.sessions.middleware.SessionMiddleware`. See :ref:`middleware-ordering` for some common hints about ordering of Django middleware classes."
+    },
+    "target": {
+      "other": "Ordningen i :setting:`MIDDLEWARE` spelar roll eftersom ett mellanprogram kan vara beroende av ett annat. :class:`~django.contrib.auth.middleware.AuthenticationMiddleware` lagrar till exempel den autentiserade användaren i sessionen och måste därför köras efter :class:`~django.contrib.sessions.middleware.SessionMiddleware`. I :ref:`ordning för mellanprogram <middleware-ordering>` finns allmänna råd om ordningen på Djangos mellanprogramsklasser."
+    },
+    "previous_target": {
+      "other": "Ordningen i :setting:`MIDDLEWARE` är viktig eftersom ett mellanprogram kan vara beroende av andra mellanprogram. Till exempel lagrar :class:`~django.contrib.auth.middleware.AuthenticationMiddleware` den autentiserade användaren i sessionen; därför måste den köras efter :class:`~django.contrib.sessions.middleware.SessionMiddleware`. Se :ref:`middleware-ordering` för några vanliga tips om ordning av Django middleware-klasser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1dada68a73a9456be577de80f1ca92b:l:sv",
+    "source": {
+      "other": "Middleware order and layering"
+    },
+    "target": {
+      "other": "Mellanprogrammens ordning och lager"
+    },
+    "previous_target": {
+      "other": "Ordning och skiktning av mellanprogram"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0e5b6be291926f0bfbfcc21a19c73378:l:sv",
+    "source": {
+      "other": "During the request phase, before calling the view, Django applies middleware in the order it's defined in :setting:`MIDDLEWARE`, top-down."
+    },
+    "target": {
+      "other": "Under begärandefasen, innan vyn anropas, tillämpar Django mellanprogrammen uppifrån och ned i den ordning de anges i :setting:`MIDDLEWARE`."
+    },
+    "previous_target": {
+      "other": "Under förfrågningsfasen, innan vyn anropas, tillämpar Django middleware i den ordning som definieras i :setting:`MIDDLEWARE`, uppifrån och ner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:173b79b87a25f7d20e32a37cbd4decfb:l:sv",
+    "source": {
+      "other": "You can think of it like an onion: each middleware class is a \"layer\" that wraps the view, which is in the core of the onion. If the request passes through all the layers of the onion (each one calls ``get_response`` to pass the request in to the next layer), all the way to the view at the core, the response will then pass through every layer (in reverse order) on the way back out."
+    },
+    "target": {
+      "other": "Tänk på mellanprogrammen som en lök: varje mellanprogramsklass är ett ”lager” som omsluter vyn i lökens mitt. Om begäran passerar genom alla lager (varje lager anropar ``get_response`` för att skicka begäran vidare till nästa lager) hela vägen till vyn i mitten, passerar svaret sedan tillbaka genom alla lagren i omvänd ordning."
+    },
+    "previous_target": {
+      "other": "Du kan tänka på det som en lök: varje middleware-klass är ett \"lager\" som omsluter vyn, som finns i lökens kärna. Om begäran passerar genom alla lager i löken (varje lager anropar ``get_response`` för att skicka begäran till nästa lager), hela vägen till vyn i kärnan, kommer svaret sedan att passera genom varje lager (i omvänd ordning) på väg tillbaka ut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:854a177e2ac2ab7e04dbcf74d5da22a5:l:sv",
+    "source": {
+      "other": "If one of the layers decides to short-circuit and return a response without ever calling its ``get_response``, none of the layers of the onion inside that layer (including the view) will see the request or the response. The response will only return through the same layers that the request passed in through."
+    },
+    "target": {
+      "other": "Om ett lager avbryter kedjan och returnerar ett svar utan att anropa ``get_response``, får inget av lagren innanför det (inte heller vyn) se begäran eller svaret. Svaret passerar då tillbaka genom samma lager som begäran passerade igenom."
+    },
+    "previous_target": {
+      "other": "Om ett av lagren bestämmer sig för att kortsluta och returnera ett svar utan att någonsin anropa sitt ``get_response``, kommer inget av lagren i löken inuti det lagret (inklusive vyn) att se begäran eller svaret. Svaret kommer bara att returneras genom samma lager som begäran passerade in genom."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ac0cf5b300dd681c050fbff7f482c38:l:sv",
+    "source": {
+      "other": "Other middleware hooks"
+    },
+    "target": {
+      "other": "Andra krokar i mellanprogram"
+    },
+    "previous_target": {
+      "other": "Andra middleware-hooks"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:494d2b5a97fad8482e60cf61cb9ad268:l:sv",
+    "source": {
+      "other": "Besides the basic request/response middleware pattern described earlier, you can add three other special methods to class-based middleware:"
+    },
+    "target": {
+      "other": "Utöver det grundläggande mönstret för begäran och svar som beskrivits tidigare kan du lägga till tre andra specialmetoder i klassbaserade mellanprogram:"
+    },
+    "previous_target": {
+      "other": "Förutom det grundläggande request/response-mönstret för middleware som beskrivits tidigare kan du lägga till tre andra specialmetoder till klassbaserade middleware:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:23b6588180742e842e70bdd3e47158e7:l:sv",
+    "source": {
+      "other": "``process_view()``"
+    },
+    "target": {
+      "other": "``process_view()``"
+    },
+    "previous_target": {
+      "other": "``process_view()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4dd6aaddf3a3e26d2ad3081963e377e9:l:sv",
+    "source": {
+      "other": "``request`` is an :class:`~django.http.HttpRequest` object. ``view_func`` is the Python function that Django is about to use. (It's the actual function object, not the name of the function as a string.) ``view_args`` is a list of positional arguments that will be passed to the view, and ``view_kwargs`` is a dictionary of keyword arguments that will be passed to the view. Neither ``view_args`` nor ``view_kwargs`` include the first view argument (``request``)."
+    },
+    "target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``view_func`` är den Python-funktion som Django ska använda. Det är själva funktionsobjektet, inte funktionens namn som en sträng. ``view_args`` är en lista med positionsargument som skickas till vyn och ``view_kwargs`` är en ordlista med nyckelordsargument som skickas till vyn. Varken ``view_args`` eller ``view_kwargs`` innehåller det första vyargumentet (``request``)."
+    },
+    "previous_target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest` objekt. ``view_func`` är den Python-funktion som Django ska använda. (Det är det faktiska funktionsobjektet, inte namnet på funktionen som en sträng.) ``view_args`` är en lista över positionella argument som kommer att skickas till vyn, och ``view_kwargs`` är en ordbok över nyckelordsargument som kommer att skickas till vyn. Varken ``view_args`` eller ``view_kwargs`` inkluderar det första vyargumentet (``request``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:077389e99ed3f579143bd1e54ec18a39:l:sv",
+    "source": {
+      "other": "``process_view()`` is called just before Django calls the view."
+    },
+    "target": {
+      "other": "``process_view()`` anropas precis innan Django anropar vyn."
+    },
+    "previous_target": {
+      "other": "``process_view()`` anropas precis innan Django anropar vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c3cbace1af1af8c5ec34f4f8cf37bcc:l:sv",
+    "source": {
+      "other": "It should return either ``None`` or an :class:`~django.http.HttpResponse` object. If it returns ``None``, Django will continue processing this request, executing any other ``process_view()`` middleware and, then, the appropriate view. If it returns an :class:`~django.http.HttpResponse` object, Django won't bother calling the appropriate view; it'll apply response middleware to that :class:`~django.http.HttpResponse` and return the result."
+    },
+    "target": {
+      "other": "Den ska returnera antingen ``None`` eller ett :class:`~django.http.HttpResponse`-objekt. Om den returnerar ``None`` fortsätter Django att behandla begäran, kör eventuella andra mellanprogram med ``process_view()`` och anropar sedan den aktuella vyn. Om den returnerar ett :class:`~django.http.HttpResponse`-objekt anropar Django inte vyn. I stället tillämpar Django svarsmellanprogram på objektet och returnerar resultatet."
+    },
+    "previous_target": {
+      "other": "Det bör returnera antingen ``None`` eller ett :class:`~django.http.HttpResponse`-objekt. Om det returnerar ``None`` kommer Django att fortsätta bearbeta denna begäran, köra alla andra ``process_view()`` middleware och sedan den lämpliga vyn. Om det returnerar ett :class:`~django.http.HttpResponse`-objekt kommer Django inte att bry sig om att anropa lämplig vy; det kommer att tillämpa svarsmellanprogram till det :class:`~django.http.HttpResponse` och returnera resultatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c47b4a8fde8833ed12bd41af26638fb4:l:sv",
+    "source": {
+      "other": "Accessing :attr:`request.POST <django.http.HttpRequest.POST>` inside middleware before the view runs or in ``process_view()`` will prevent any view running after the middleware from being able to :ref:`modify the upload handlers for the request <modifying_upload_handlers_on_the_fly>`, and should normally be avoided."
+    },
+    "target": {
+      "other": "Om du kommer åt :attr:`request.POST <django.http.HttpRequest.POST>` i ett mellanprogram innan vyn körs eller i ``process_view()``, kan ingen vy som körs efter mellanprogrammet :ref:`ändra begärans uppladdningshanterare <modifying_upload_handlers_on_the_fly>`. Undvik därför normalt detta."
+    },
+    "previous_target": {
+      "other": "Åtkomst till :attr:`request.POST <django.http.HttpRequest.POST>` inuti middleware innan vyn körs eller i ``process_view()`` kommer att förhindra att en vy som körs efter middleware kan :ref:`modifiera uppladdningshanterarna för begäran <modifying_upload_handlers_on_the_fly>`, och bör normalt undvikas."
+    },
+    "readback_verified": true
   }
 ]
