@@ -222478,5 +222478,291 @@
       "other": "Djangos ramverk för uppgifter gör det enkelt att definiera och köa sådant arbete. Det tillhandahåller ingen arbetsmekanism för att köra uppgifter. Den faktiska körningen måste hanteras av infrastruktur utanför Django, till exempel en separat process eller tjänst. Därför bör en :ref:`uppgiftsbackend <configuring-a-task-backend>` som kan köra uppgifter i den tjänsten utvärderas och konfigureras."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b3ff7ebce8e7532e8a284c33d6475c07:l:sv",
+    "source": {
+      "other": "Background Task fundamentals"
+    },
+    "target": {
+      "other": "Grunderna i bakgrundsjobb"
+    },
+    "previous_target": {
+      "other": "Grunderna för bakgrundsuppgifter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3466720096ed1de93460345909e0e937:l:sv",
+    "source": {
+      "other": "When work needs to be done in the background, Django creates a ``Task``, which is stored in the Queue Store. This ``Task`` contains all the metadata needed to execute it, as well as a unique identifier for Django to retrieve the result later."
+    },
+    "target": {
+      "other": "När arbete ska utföras i bakgrunden skapar Django en ``Task`` och lagrar den i ``Queue Store``. Den innehåller all metadata som krävs för körningen samt en unik identifierare som Django använder för att hämta resultatet senare."
+    },
+    "previous_target": {
+      "other": "När arbete behöver utföras i bakgrunden skapar Django en ``Task``, som lagras i Queue Store. Denna ``Task`` innehåller all metadata som behövs för att köra den samt en unik identifierare för att Django senare ska kunna hämta resultatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4885eea47bd5b74be6b0d8007f817bed:l:sv",
+    "source": {
+      "other": "A Worker will look at the Queue Store for new Tasks to run. When a new Task is added, a Worker claims the Task, executes it, and saves the status and result back to the Queue Store. These workers run outside the request-response lifecycle."
+    },
+    "target": {
+      "other": "En worker letar efter nya jobb att köra i ``Queue Store``. När ett jobb läggs till hämtar en worker det, kör det och sparar status och resultat i kön. Dessa workers körs utanför flödet för begäran och svar."
+    },
+    "previous_target": {
+      "other": "En Worker söker efter nya Tasks att köra i Queue Store. När en ny Task läggs till tar en Worker hand om den, kör den och sparar statusen och resultatet tillbaka i Queue Store. Dessa workers körs utanför livscykeln begäran–svar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eb7230f226addda8b33dc03ebd0be554:l:sv",
+    "source": {
+      "other": "Configuring a Task backend"
+    },
+    "target": {
+      "other": "Konfigurera en backend för bakgrundsjobb"
+    },
+    "previous_target": {
+      "other": "Konfigurera en uppgiftsbackend"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6a6858f40d789055b430f9726c995bb0:l:sv",
+    "source": {
+      "other": "Django handles task definition, validation, queuing, and result handling, not execution, so production setups need a backend or worker process that actually runs queued work. Relevant options are listed in the `Community Ecosystem <https://www.djangoproject.com/community/ecosystem/>`__ page."
+    },
+    "target": {
+      "other": "Django hanterar definition, validering och köläggning av jobb samt resultathantering, men inte själva körningen. Produktionsmiljöer behöver därför en backend eller worker-process som kör jobben i kön. Alternativen finns på sidan `Community Ecosystem <https://www.djangoproject.com/community/ecosystem/>`__."
+    },
+    "previous_target": {
+      "other": "Django hanterar definition, validering, köning och resultathantering av uppgifter, men inte körningen. Produktionsinstallationer behöver därför en backend eller worker-process som faktiskt kör köat arbete. Relevanta alternativ listas på sidan `Community Ecosystem <https://www.djangoproject.com/community/ecosystem/>`__."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7cca428bcb745b26392a65a3d35d42c3:l:sv",
+    "source": {
+      "other": "Immediate execution"
+    },
+    "target": {
+      "other": "Kör direkt"
+    },
+    "previous_target": {
+      "other": "Omedelbar körning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f1785a2c0542f0098e7f53599029e37:l:sv",
+    "source": {
+      "other": "To use it, set :setting:`BACKEND <TASKS-BACKEND>` to ``\"django.tasks.backends.immediate.ImmediateBackend\"``::"
+    },
+    "target": {
+      "other": "Använd den genom att ange :setting:`BACKEND <TASKS-BACKEND>` som ``\"django.tasks.backends.immediate.ImmediateBackend\"``::"
+    },
+    "previous_target": {
+      "other": "Använd den genom att ange :setting:`BACKEND <TASKS-BACKEND>` till ``\"django.tasks.backends.immediate.ImmediateBackend\"``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:563ba0e64daa352777bd5f6d9aafd967:l:sv",
+    "source": {
+      "other": "The :class:`.ImmediateBackend` may also be useful in tests, to bypass the need to run a real background worker in your tests."
+    },
+    "target": {
+      "other": ":class:`.ImmediateBackend` kan även användas i tester för att slippa köra en riktig worker för bakgrundsjobb."
+    },
+    "previous_target": {
+      "other": ":class:`.ImmediateBackend` kan även vara användbar i tester, för att slippa köra en verklig bakgrundsworker i testerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:63cc1466d1d4284c8f14c6b495ce0c2d:l:sv",
+    "source": {
+      "other": "The :class:`.DummyBackend` doesn't execute enqueued Tasks at all, instead storing results for later use. Task results will forever remain in the :attr:`~django.tasks.TaskResultStatus.READY` state."
+    },
+    "target": {
+      "other": ":class:`.DummyBackend` kör inte kölagda jobb, utan lagrar resultaten för senare bruk. Jobbresultaten ligger kvar i tillståndet :attr:`~django.tasks.TaskResultStatus.READY`."
+    },
+    "previous_target": {
+      "other": ":class:`.DummyBackend` kör inte alls köade Tasks utan lagrar i stället resultat för senare användning. Uppgiftsresultaten förblir för alltid i tillståndet :attr:`~django.tasks.TaskResultStatus.READY`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d6fb97f2ad9e25d8efe361a481c64af7:l:sv",
+    "source": {
+      "other": "This backend is not intended for use in production - it is provided as a convenience that can be used during development and testing."
+    },
+    "target": {
+      "other": "Den här backendlösningen är inte avsedd för produktionsmiljöer. Den är ett praktiskt alternativ för utveckling och testning."
+    },
+    "previous_target": {
+      "other": "Den här backenden är inte avsedd för användning i produktion – den tillhandahålls som en bekvämlighet som kan användas under utveckling och testning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:54c55fe6b7b70fa8d07daf7eb5017e82:l:sv",
+    "source": {
+      "other": "To use it, set :setting:`BACKEND <TASKS-BACKEND>` to ``\"django.tasks.backends.dummy.DummyBackend\"``::"
+    },
+    "target": {
+      "other": "Använd den genom att ange :setting:`BACKEND <TASKS-BACKEND>` som ``\"django.tasks.backends.dummy.DummyBackend\"``::"
+    },
+    "previous_target": {
+      "other": "Använd den genom att ange :setting:`BACKEND <TASKS-BACKEND>` till ``\"django.tasks.backends.dummy.DummyBackend\"``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d72b0dda753de56c9f2a86bdbdcb4d1f:l:sv",
+    "source": {
+      "other": "The results for enqueued Tasks can be retrieved from the backend's :attr:`~django.tasks.backends.dummy.DummyBackend.results` attribute:"
+    },
+    "target": {
+      "other": "Du kan hämta resultaten för kölagda jobb från attributet :attr:`~django.tasks.backends.dummy.DummyBackend.results`:"
+    },
+    "previous_target": {
+      "other": "Resultaten för köade Tasks kan hämtas från backendens attribut :attr:`~django.tasks.backends.dummy.DummyBackend.results`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9c1ac49064bd2c73f20f429b8fc697c7:l:sv",
+    "source": {
+      "other": "Stored results can be cleared using the :meth:`~django.tasks.backends.dummy.DummyBackend.clear` method:"
+    },
+    "target": {
+      "other": "Rensa lagrade resultat med metoden :meth:`~django.tasks.backends.dummy.DummyBackend.clear`:"
+    },
+    "previous_target": {
+      "other": "Lagrade resultat kan rensas med metoden :meth:`~django.tasks.backends.dummy.DummyBackend.clear`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b2ea61a22587a8e1f0b23b694bb492e1:l:sv",
+    "source": {
+      "other": "As mentioned at the beginning of this section, Django includes backends suitable for development and testing only. Production systems should rely on backends that supply a worker process and a durable queue implementation. Available third-party backends are listed on the `Community Ecosystem page <https://www.djangoproject.com/community/ecosystem/#tasks>`__ and the `Tasks framework grid from Django Packages <https://djangopackages.org/grids/g/task-framework/>`__."
+    },
+    "target": {
+      "other": "Som nämndes i början av avsnittet innehåller Django endast backendlösningar för utveckling och testning. Produktionssystem bör använda backendlösningar med en worker-process och en beständig kö. Tredjepartsalternativ finns på sidan `Community Ecosystem <https://www.djangoproject.com/community/ecosystem/#tasks>`__ och i `översikten över ramverk för bakgrundsjobb på Django Packages <https://djangopackages.org/grids/g/task-framework/>`__."
+    },
+    "previous_target": {
+      "other": "Som nämndes i början av detta avsnitt innehåller Django backendar som endast lämpar sig för utveckling och testning. Produktionssystem bör förlita sig på backendar som tillhandahåller en worker-process och en beständig köimplementering. Tillgängliga tredjepartsbackendar listas på `sidan Community Ecosystem <https://www.djangoproject.com/community/ecosystem/#tasks>`__ och i `Django Packages rutnät för ramverk för uppgifter <https://djangopackages.org/grids/g/task-framework/>`__."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6bbead00db96ee630e6b4eed77f5040a:l:sv",
+    "source": {
+      "other": "To use an external Task backend with Django, use the Python import path as the :setting:`BACKEND <TASKS-BACKEND>` of the :setting:`TASKS` setting, like so::"
+    },
+    "target": {
+      "other": "Använd en extern backend för bakgrundsjobb i Django genom att ange Pythons importsökväg som :setting:`BACKEND <TASKS-BACKEND>` i inställningen :setting:`TASKS`, så här::"
+    },
+    "previous_target": {
+      "other": "Använd en extern uppgiftsbackend med Django genom att ange Pythons importsökväg som :setting:`BACKEND <TASKS-BACKEND>` i inställningen :setting:`TASKS`, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:19ad55ac1e71b08cdf39a083980e5d3f:l:sv",
+    "source": {
+      "other": "A Task backend is a class that inherits :class:`~django.tasks.backends.base.BaseTaskBackend`. At a minimum, it must implement :meth:`.BaseTaskBackend.enqueue`. If you're building your own backend, you can use the built-in Task backends as reference implementations. You'll find the code in the :source:`django/tasks/backends/` directory of the Django source."
+    },
+    "target": {
+      "other": "En backend för bakgrundsjobb är en klass som ärver från :class:`~django.tasks.backends.base.BaseTaskBackend`. Den måste åtminstone implementera :meth:`.BaseTaskBackend.enqueue`. Om du skapar en egen backend kan du använda Djangos inbyggda backendlösningar som exempel. Koden finns i katalogen :source:`django/tasks/backends/` i Djangos källkod."
+    },
+    "previous_target": {
+      "other": "En uppgiftsbackend är en klass som ärver :class:`~django.tasks.backends.base.BaseTaskBackend`. Den måste minst implementera :meth:`.BaseTaskBackend.enqueue`. När du bygger en egen backend kan du använda de inbyggda uppgiftsbackendarna som referensimplementationer. Koden finns i katalogen :source:`django/tasks/backends/` i Djangos källkod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:57b8f3e54f99f8527afd75377531366d:l:sv",
+    "source": {
+      "other": "Django has developing support for asynchronous Task backends."
+    },
+    "target": {
+      "other": "Django utvecklar för närvarande stöd för asynkrona backendlösningar för bakgrundsjobb."
+    },
+    "previous_target": {
+      "other": "Django har stöd under utveckling för asynkrona uppgiftsbackendar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d3eac42d191b1a92eb335d708c0b36d8:l:sv",
+    "source": {
+      "other": ":class:`~django.tasks.backends.base.BaseTaskBackend` has async variants of all base methods. By convention, the asynchronous versions of all methods are prefixed with ``a``. The arguments for both variants are the same."
+    },
+    "target": {
+      "other": ":class:`~django.tasks.backends.base.BaseTaskBackend` har asynkrona varianter av alla basmetoder. Enligt konventionen börjar de asynkrona metodernas namn med ``a``. Varianterna har samma argument."
+    },
+    "previous_target": {
+      "other": ":class:`~django.tasks.backends.base.BaseTaskBackend` har asynkrona varianter av alla grundmetoder. Enligt konvention har de asynkrona versionerna av alla metoder prefixet ``a``. Argumenten är desamma för båda varianterna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:447cb32073c485eaee381cfbddcc1f70:l:sv",
+    "source": {
+      "other": "Retrieving backends"
+    },
+    "target": {
+      "other": "Hämta backendlösningar"
+    },
+    "previous_target": {
+      "other": "Hämta backendar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ac0e0e56d754677620101109eb3cdfb2:l:sv",
+    "source": {
+      "other": "Backends can be retrieved using the ``task_backends`` connection handler::"
+    },
+    "target": {
+      "other": "Hämta backendlösningar med anslutningshanteraren ``task_backends``::"
+    },
+    "previous_target": {
+      "other": "Backendar kan hämtas med anslutningshanteraren ``task_backends``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f42f012b06da96bfd867a217c6822e6:l:sv",
+    "source": {
+      "other": "The \"default\" backend is available as ``default_task_backend``::"
+    },
+    "target": {
+      "other": "Standardbackendlösningen finns som ``default_task_backend``::"
+    },
+    "previous_target": {
+      "other": "Standardbackenden finns tillgänglig som ``default_task_backend``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:948c1b27ed839737666be3bde16640ca:l:sv",
+    "source": {
+      "other": "Defining Tasks"
+    },
+    "target": {
+      "other": "Definiera bakgrundsjobb"
+    },
+    "previous_target": {
+      "other": "Definiera uppgifter"
+    },
+    "readback_verified": true
   }
 ]
