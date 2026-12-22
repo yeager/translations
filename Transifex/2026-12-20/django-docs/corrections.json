@@ -144933,5 +144933,213 @@
       "other": "Nyckelordsparametern ``ordering`` för de PostgreSQL-specifika aggregeringsfunktionerna ``django.contrib.postgres.aggregates.ArrayAgg``, ``django.contrib.postgres.aggregates.JSONBAgg`` och ``django.contrib.postgres.aggregates.StringAgg`` har tagits bort till förmån för parametern ``order_by``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:561c5c4e086f4e8473b94e8f69cca215:l:sv",
+    "source": {
+      "other": "Fixed a crash in Django 5.2 when combining :meth:`distinct(*fields) <.QuerySet.distinct>` with ``order_by()`` and ``values()`` and using two lookup paths resolving to the same column (:ticket:`37222`)."
+    },
+    "target": {
+      "other": "En krasch i Django 5.2 har rättats. Den uppstod när :meth:`distinct(*fields) <.QuerySet.distinct>` kombinerades med ``order_by()`` och ``values()`` och två uppslagsvägar ledde till samma kolumn (:ticket:`37222`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en krasch i Django 5.2 vid kombination av :meth:`distinct(*fields) <.QuerySet.distinct>` med ``order_by()`` och ``values()`` och användning av två uppslagsvägar som löses till samma kolumn (:ticket:`37222`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2efaee374e53b35bb898ed8ce06413d9:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.1 where the deprecation of double-dot variable lookups incorrectly applied to string and translated template literals containing two consecutive dots, such as ``{{ \"a..b\" }}`` (:ticket:`37257`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.1 har rättats där utfasningen av variabeluppslag med dubbla punkter felaktigt omfattade strängliteraler och översatta malliteraler med två punkter i följd, till exempel ``{{ \"a..b\" }}`` (:ticket:`37257`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.1 har rättats där utfasningen av uppslag av variabler med dubbla punkter felaktigt tillämpades på sträng- och översatta mall-litteraler med två punkter i följd, som ``{{ \"a..b\" }}`` (:ticket:`37257`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ecd9d742983fe9e7c2ae8c910a9d5284:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.1 where :attr:`.ModelAdmin.list_display` entries that traverse multiple relations using ``__`` could crash or display incorrect values (:ticket:`37270`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.1 har rättats där poster i :attr:`.ModelAdmin.list_display` som går genom flera relationer med ``__`` kunde orsaka en krasch eller visa felaktiga värden (:ticket:`37270`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.1 har rättats där poster i :attr:`.ModelAdmin.list_display` som traverserar flera relationer med ``__`` kunde krascha eller visa felaktiga värden (:ticket:`37270`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bc631d3eb8b6503df945a313ccffc136:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.1 where the ``fields.E323`` system check did not detect mixed ``on_delete`` variants for auto-created intermediate models for ``ManyToManyField``\\s (:ticket:`37254`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.1 har rättats där systemkontrollen ``fields.E323`` inte upptäckte blandade ``on_delete``-varianter för automatiskt skapade mellanmodeller till ``ManyToManyField``-fält (:ticket:`37254`)."
+    },
+    "previous_target": {
+      "other": "Ett fel i Django 6.1 har rättats där systemkontrollen ``fields.E323`` inte upptäckte blandade ``on_delete``-varianter för automatiskt skapade mellanmodeller för ``ManyToManyField`` (:ticket:`37254`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f1019112b86c4f9d8d913ce29fcabf39:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.1 where custom querysets used with :class:`~django.db.models.Prefetch` for forward foreign key or reverse one-to-one relationships were not routed using the parent queryset's database (:ticket:`37300`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.1 har rättats där anpassade QuerySets som användes med :class:`~django.db.models.Prefetch` för framåtriktade främmande nycklar eller omvända en-till-en-relationer inte använde databasen från den överordnade QuerySeten (:ticket:`37300`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 6.1 där anpassade frågeuppsättningar som användes med :class:`~django.db.models.Prefetch` för framåtriktade främmande nyckel- eller omvända en-till-en-relationer inte dirigerades med den överordnade frågeuppsättningens databas (:ticket:`37300`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a208c229b095737058da1b74e408e91:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.1 where an admin changelist search crashed when a ``search_fields`` entry used an ``__exact`` lookup on a field with ``choices``, and where any search term matched all rows with a ``True`` value when an ``__exact`` lookup was used on a ``BooleanField`` (:ticket:`37263`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.1 har rättats där en sökning i adminvyns ändringslista kraschade när en post i ``search_fields`` använde uppslaget ``__exact`` på ett fält med ``choices``. Dessutom matchade varje sökterm alla rader med värdet ``True`` när uppslaget ``__exact`` användes på ett ``BooleanField`` (:ticket:`37263`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 6.1 där en sökning i administrationsändringslistan kraschade när en post i ``search_fields`` använde en ``__exact``-uppslagning på ett fält med ``choices``, och där varje sökterm matchade alla rader med värdet ``True`` när en ``__exact``-uppslagning användes på ett ``BooleanField`` (:ticket:`37263`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:382e9177a29e08660868dd2a440f1ca7:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.1 that caused ``__in`` lookups on annotations to erroneously return empty querysets and ``__range`` lookups to crash when passed an iterator (:ticket:`37311`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.1 har rättats där uppslag med ``__in`` på annoteringar felaktigt gav tomma QuerySets och uppslag med ``__range`` kraschade när de fick en iterator (:ticket:`37311`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 6.1 som gjorde att ``__in``-uppslag på annoteringar felaktigt returnerade tomma frågeuppsättningar och att ``__range``-uppslag kraschade när de fick en iterator (:ticket:`37311`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:77f8fb27298b27b3a276380c4ad44761:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.1 where :meth:`.QuerySet.in_bulk` chained after :meth:`.QuerySet.values` or :meth:`.QuerySet.values_list` could drop selected annotations or produce incorrect mapping keys (:ticket:`37312`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.1 har rättats där :meth:`.QuerySet.in_bulk` efter :meth:`.QuerySet.values` eller :meth:`.QuerySet.values_list` kunde tappa bort valda annoteringar eller ge felaktiga nycklar i mappningen (:ticket:`37312`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett fel i Django 6.1 där :meth:`.QuerySet.in_bulk` efter :meth:`.QuerySet.values` eller :meth:`.QuerySet.values_list` kunde tappa valda annoteringar eller skapa felaktiga mappningsnycklar (:ticket:`37312`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7fa6159896cd4b5cffdbc93fd94b3db8:l:sv",
+    "source": {
+      "other": "Django 6.1.2 fixes one security issue with severity \"low\", three security issues with severity \"moderate\", and provides a fix for an insufficient security mitigation in 6.1. It also fixes one data loss issue in 4.0, one infinite loop in 5.2, and several bugs in 6.1.1."
+    },
+    "target": {
+      "other": "Django 6.1.2 åtgärdar ett säkerhetsproblem med låg allvarlighetsgrad och tre med måttlig allvarlighetsgrad samt korrigerar en otillräcklig säkerhetsåtgärd i 6.1. Versionen åtgärdar också ett problem som orsakade dataförlust i 4.0, en oändlig loop i 5.2 och flera fel i 6.1.1."
+    },
+    "previous_target": {
+      "other": "Django 6.1.2 åtgärdar ett säkerhetsproblem med låg allvarlighetsgrad och tre med måttlig allvarlighetsgrad samt förbättrar en otillräcklig säkerhetsåtgärd i 6.1. Versionen åtgärdar även dataförlust i 4.0, en oändlig loop i 5.2 och flera fel i 6.1.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:631b35514899d6108953cac10e594470:l:sv",
+    "source": {
+      "other": "Fixed a class of bugs in Django 6.1 that allowed bypassing the depth limiter for deeply nested geometry collections (:cve:`2026-15830`). The new algorithm treats WKB and WKT inputs more consistently and also fixes a rare case where a valid geometry could have been rejected."
+    },
+    "target": {
+      "other": "En typ av fel i Django 6.1 har rättats. Felen gjorde det möjligt att kringgå djupbegränsningen för djupt nästlade geometrisamlingar (:cve:`2026-15830`). Den nya algoritmen hanterar WKB- och WKT-indata mer enhetligt och åtgärdar även ett ovanligt fall där en giltig geometri kunde ha avvisats."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en grupp fel i Django 6.1 som gjorde det möjligt att kringgå djupbegränsningen för djupt nästlade geometrisamlingar (:cve:`2026-15830`). Den nya algoritmen hanterar WKB- och WKT-indata mer enhetligt och åtgärdar även ett ovanligt fall där en giltig geometri kunde avvisas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ab8c1581ee2a88b11fade7dfb628c00:l:sv",
+    "source": {
+      "other": "Fixed an infinite loop in Django 5.2 in tuple lookups (e.g. ``TupleIn``) when an ``F()`` expression was used as the left-hand side (:ticket:`37291`)."
+    },
+    "target": {
+      "other": "En oändlig loop i Django 5.2 har rättats i tupeluppslag (till exempel ``TupleIn``) när ett ``F()``-uttryck användes i vänsterledet (:ticket:`37291`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en oändlig loop i Django 5.2 vid tupeluppslagningar (till exempel ``TupleIn``) när ett ``F()``-uttryck användes på vänster sida (:ticket:`37291`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c362ed60b5e28066ce1b6b0eaf399e70:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.1 where saving spatial values to a field with an invalid configuration of ``srid=None`` could silently persist ``NULL`` on some databases instead of raising an error (:ticket:`37322`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.1 har rättats där lagring av rumsliga värden i ett fält med den ogiltiga konfigurationen ``srid=None`` kunde spara ``NULL`` i vissa databaser utan att utlösa ett fel (:ticket:`37322`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 6.1 där lagring av geografiska värden i ett fält med den ogiltiga konfigurationen ``srid=None`` kunde spara ``NULL`` i vissa databaser utan att utlösa ett fel (:ticket:`37322`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6032a51acc8961ceac819e05bc80a2c5:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.1 where the ``fields.W225`` system check incorrectly warned that ``null`` has no effect on ``GeneratedField`` (:ticket:`37348`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.1 har rättats där systemkontrollen ``fields.W225`` felaktigt varnade för att ``null`` saknar effekt på ``GeneratedField`` (:ticket:`37348`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett fel i Django 6.1 där systemkontrollen ``fields.W225`` felaktigt varnade för att ``null`` inte påverkar ``GeneratedField`` (:ticket:`37348`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5776e3245726a50a9a79f5030c45ebf8:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.1 where the :class:`~django.db.models.functions.UUID4` function persisted uppercase values on Oracle. Any data already created using this function on Oracle should be migrated to lowercase so that it can be queried correctly (:ticket:`37376`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.1 har rättats där funktionen :class:`~django.db.models.functions.UUID4` sparade värden med versaler i Oracle. Befintliga data som skapats med funktionen i Oracle bör migreras till gemener så att värdena kan hämtas korrekt (:ticket:`37376`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett fel i Django 6.1 där funktionen :class:`~django.db.models.functions.UUID4` sparade värden med versaler i Oracle. Befintliga data som skapats med funktionen i Oracle bör migreras till gemener för att kunna frågas ut korrekt (:ticket:`37376`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3fd87aaef734c16e212dc31d39c7c923:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.1 where the admin still displayed objects in inline error messages and on the delete confirmation pages when setting :attr:`~django.contrib.admin.ModelAdmin.delete_confirmation_max_display` to 0 (:ticket:`37386`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.1 har rättats där adminvyn fortfarande visade objekt i felmeddelanden för inline-formulär och på bekräftelsesidor för borttagning när :attr:`~django.contrib.admin.ModelAdmin.delete_confirmation_max_display` sattes till 0 (:ticket:`37386`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett fel i Django 6.1 där admin fortfarande visade objekt i felmeddelanden för inlines och på bekräftelsesidor för borttagning när :attr:`~django.contrib.admin.ModelAdmin.delete_confirmation_max_display` sattes till 0 (:ticket:`37386`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3eda04822b7d1d5d68e2d331b32c963b:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 6.1 where ``FETCH_PEERS`` did not batch instances loaded by ``select_related()``, causing unnecessary queries (:ticket:`37344`)."
+    },
+    "target": {
+      "other": "Ett fel i Django 6.1 har rättats där ``FETCH_PEERS`` inte samlade instanser som lästes in med ``select_related()`` i en batch, vilket orsakade onödiga frågor (:ticket:`37344`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade ett fel i Django 6.1 där ``FETCH_PEERS`` inte grupperade instanser som lästes in med ``select_related()``, vilket orsakade onödiga frågor (:ticket:`37344`)."
+    },
+    "readback_verified": true
   }
 ]
