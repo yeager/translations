@@ -180189,5 +180189,291 @@
       "other": "Detta tar den ursprungliga :class:`~django.db.models.query.QuerySet` av alla poster i databasen, lägger till ett filter, sedan en uteslutning, sedan ytterligare ett filter. Slutresultatet är en :class:`~django.db.models.query.QuerySet` som innehåller alla poster med en rubrik som börjar med \"What\", som publicerades mellan den 30 januari 2005 och den aktuella dagen."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf19e6fce38874dd9a757fe5cf5eb27e:l:sv",
+    "source": {
+      "other": "Filtered ``QuerySet``\\s are unique"
+    },
+    "target": {
+      "other": "Filtrerade ``QuerySet`` är unika"
+    },
+    "previous_target": {
+      "other": "Filtrerade ``QuerySet`` är unika"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f1f603e4ec11a5b01286cd46b61a125:l:sv",
+    "source": {
+      "other": "Each time you refine a :class:`~django.db.models.query.QuerySet`, you get a brand-new :class:`~django.db.models.query.QuerySet` that is in no way bound to the previous :class:`~django.db.models.query.QuerySet`. Each refinement creates a separate and distinct :class:`~django.db.models.query.QuerySet` that can be stored, used and reused."
+    },
+    "target": {
+      "other": "Varje gång du förfinar en :class:`~django.db.models.query.QuerySet` får du en ny, fristående :class:`~django.db.models.query.QuerySet`. Varje förfining skapar en egen frågeuppsättning som kan lagras, användas och återanvändas."
+    },
+    "previous_target": {
+      "other": "Varje gång du förfinar en :class:`~django.db.models.query.QuerySet` får du en helt ny :class:`~django.db.models.query.QuerySet` som inte på något sätt är bunden till den tidigare :class:`~django.db.models.query.QuerySet`. Varje förfining skapar en separat och distinkt :class:`~django.db.models.query.QuerySet` som kan lagras, användas och återanvändas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:05c397c9018537c2c17f992aa455b41f:l:sv",
+    "source": {
+      "other": "These three querysets are separate. The first is a base :class:`~django.db.models.query.QuerySet` containing all entries that contain a headline starting with \"What\". The second is a subset of the first, with an additional criteria that excludes records whose ``pub_date`` is today or in the future. The third is a subset of the first, with an additional criteria that selects only the records whose ``pub_date`` is today or in the future. The initial :class:`~django.db.models.query.QuerySet` (``q1``) is unaffected by the refinement process."
+    },
+    "target": {
+      "other": "De här tre frågeuppsättningarna är fristående. Den första är en grundläggande :class:`~django.db.models.query.QuerySet` med alla poster vars rubrik börjar med ”What”. Den andra är en delmängd som dessutom utesluter poster med ``pub_date`` i dag eller i framtiden. Den tredje är en delmängd som bara innehåller poster med ``pub_date`` i dag eller i framtiden. Förfiningen påverkar inte den ursprungliga :class:`~django.db.models.query.QuerySet` (``q1``)."
+    },
+    "previous_target": {
+      "other": "Dessa tre querysets är separata. Den första är en bas :class:`~django.db.models.query.QuerySet` som innehåller alla poster som innehåller en rubrik som börjar med \"What\". Den andra är en delmängd av den första, med ett ytterligare kriterium som utesluter poster vars ``pub_date`` är idag eller i framtiden. Den tredje är en delmängd av den första, med ett ytterligare kriterium som endast väljer poster vars ``pub_date`` är idag eller i framtiden. Den ursprungliga :class:`~django.db.models.query.QuerySet` (``q1``) påverkas inte av förfiningsprocessen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fd0020bee966a150c3e825efd25b6356:l:sv",
+    "source": {
+      "other": "``QuerySet``\\s are lazy"
+    },
+    "target": {
+      "other": "``QuerySet`` utvärderas först när det behövs"
+    },
+    "previous_target": {
+      "other": "\"QuerySet\": \"De är lata"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2f05a44b960dc5c64801ae65cc566dc:l:sv",
+    "source": {
+      "other": "``QuerySet`` objects are lazy -- the act of creating a :class:`~django.db.models.query.QuerySet` doesn't involve any database activity. You can stack filters together all day long, and Django won't actually run the query until the :class:`~django.db.models.query.QuerySet` is *evaluated*. Take a look at this example:"
+    },
+    "target": {
+      "other": "Objekt av typen ``QuerySet`` är lata: det skapas ingen databasaktivitet när du skapar en :class:`~django.db.models.query.QuerySet`. Du kan kedja hur många filter som helst utan att Django kör frågan. Frågan körs först när :class:`~django.db.models.query.QuerySet` *utvärderas*. Titta på följande exempel:"
+    },
+    "previous_target": {
+      "other": "``QuerySet``-objekt är lata - handlingen att skapa en :class:`~django.db.models.query.QuerySet` involverar inte någon databasaktivitet. Du kan stapla filter tillsammans hela dagen, och Django kommer faktiskt inte att köra frågan förrän :class:`~django.db.models.query.QuerySet` är *utvärderad*. Ta en titt på detta exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8121f5a1e14575ba4366789b78ca451d:l:sv",
+    "source": {
+      "other": "Though this looks like three database hits, in fact it hits the database only once, at the last line (``print(q)``). In general, the results of a :class:`~django.db.models.query.QuerySet` aren't fetched from the database until you \"ask\" for them. When you do, the :class:`~django.db.models.query.QuerySet` is *evaluated* by accessing the database. For more details on exactly when evaluation takes place, see :ref:`when-querysets-are-evaluated`."
+    },
+    "target": {
+      "other": "Det kan se ut som att databasen frågas tre gånger, men i själva verket sker det bara en gång, på den sista raden (``print(q)``). Vanligtvis hämtas resultaten från en :class:`~django.db.models.query.QuerySet` först när du efterfrågar dem. Då *utvärderas* frågeuppsättningen genom att databasen kontaktas. Mer information om när det sker finns i :ref:`when-querysets-are-evaluated`."
+    },
+    "previous_target": {
+      "other": "Även om det här ser ut som tre träffar i databasen, träffar den i själva verket databasen bara en gång, på den sista raden (``print(q)``). I allmänhet hämtas inte resultaten från en :class:`~django.db.models.query.QuerySet` från databasen förrän du \"ber\" om dem. När du gör det *utvärderas* :class:`~django.db.models.query.QuerySet` genom att komma åt databasen. För mer information om exakt när utvärderingen sker, se :ref:`when-querysets-are-evaluated`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8b51a52c714a5287dcc85e8fd6f907f:l:sv",
+    "source": {
+      "other": "Retrieving a single object with ``get()``"
+    },
+    "target": {
+      "other": "Hämta ett enskilt objekt med ``get()``"
+    },
+    "previous_target": {
+      "other": "Hämta ett enskilt objekt med ``get()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f06fc59804a7b9af1efc4cb102c0754:l:sv",
+    "source": {
+      "other": ":meth:`~django.db.models.query.QuerySet.filter` will always give you a :class:`~django.db.models.query.QuerySet`, even if only a single object matches the query - in this case, it will be a :class:`~django.db.models.query.QuerySet` containing a single element."
+    },
+    "target": {
+      "other": "Metoden :meth:`~django.db.models.query.QuerySet.filter` returnerar alltid en :class:`~django.db.models.query.QuerySet`, även om bara ett objekt matchar frågan. I så fall innehåller frågeuppsättningen ett enda objekt."
+    },
+    "previous_target": {
+      "other": ":meth:`~django.db.models.query.QuerySet.filter` ger dig alltid en :class:`~django.db.models.query.QuerySet`, även om bara ett enda objekt matchar frågan - i det här fallet kommer det att vara en :class:`~django.db.models.query.QuerySet` som innehåller ett enda element."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:889373bd0752fd9636176ff92e886504:l:sv",
+    "source": {
+      "other": "If you know there is only one object that matches your query, you can use the :meth:`~django.db.models.query.QuerySet.get` method on a :class:`~django.db.models.Manager` which returns the object directly:"
+    },
+    "target": {
+      "other": "Om du vet att endast ett objekt matchar frågan kan du använda :meth:`~django.db.models.query.QuerySet.get` på en :class:`~django.db.models.Manager`. Metoden returnerar objektet direkt:"
+    },
+    "previous_target": {
+      "other": "Om du vet att det bara finns ett objekt som matchar din fråga kan du använda metoden :meth:`~django.db.models.query.QuerySet.get` på en :class:`~django.db.models.Manager` som returnerar objektet direkt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d51fc6c53ffd3c3cfb2f4050ac7de27f:l:sv",
+    "source": {
+      "other": "You can use any query expression with :meth:`~django.db.models.query.QuerySet.get`, just like with :meth:`~django.db.models.query.QuerySet.filter` - again, see `Field lookups`_ below."
+    },
+    "target": {
+      "other": "Du kan använda valfria frågeuttryck med :meth:`~django.db.models.query.QuerySet.get`, precis som med :meth:`~django.db.models.query.QuerySet.filter`. Se även `Uppslagningar på fält`_ nedan."
+    },
+    "previous_target": {
+      "other": "Du kan använda vilket frågeuttryck som helst med :meth:`~django.db.models.query.QuerySet.get`, precis som med :meth:`~django.db.models.query.QuerySet.filter` - se `Fältuppslagningar` nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55c74d76baa38f4b16443cc4c6bfd9de:l:sv",
+    "source": {
+      "other": "Note that there is a difference between using :meth:`~django.db.models.query.QuerySet.get`, and using :meth:`~django.db.models.query.QuerySet.filter` with a slice of ``[0]``. If there are no results that match the query, :meth:`~django.db.models.query.QuerySet.get` will raise a ``DoesNotExist`` exception. This exception is an attribute of the model class that the query is being performed on - so in the code above, if there is no ``Entry`` object with a primary key of 1, Django will raise ``Entry.DoesNotExist``."
+    },
+    "target": {
+      "other": "Observera skillnaden mellan :meth:`~django.db.models.query.QuerySet.get` och :meth:`~django.db.models.query.QuerySet.filter` med indexet ``[0]``. Om inga objekt matchar frågan utlöser :meth:`~django.db.models.query.QuerySet.get` undantaget ``DoesNotExist``. Undantaget är ett attribut i modellklassen som frågan gäller. I koden ovan utlöser Django alltså ``Entry.DoesNotExist`` om det inte finns något ``Entry``-objekt med primärnyckeln 1."
+    },
+    "previous_target": {
+      "other": "Observera att det är skillnad mellan att använda :meth:`~django.db.models.query.QuerySet.get` och att använda :meth:`~django.db.models.query.QuerySet.filter` med en slice av ``[0]``. Om det inte finns några resultat som matchar frågan kommer :meth:`~django.db.models.query.QuerySet.get` att ge upphov till ett ``DoesNotExist`` undantag. Detta undantag är ett attribut för den modellklass som frågan utförs på - så i koden ovan, om det inte finns något ``Entry``-objekt med en primärnyckel på 1, kommer Django att höja ``Entry.DoesNotExist``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:326596a58964614374e0db8da5683a90:l:sv",
+    "source": {
+      "other": "Similarly, Django will complain if more than one item matches the :meth:`~django.db.models.query.QuerySet.get` query. In this case, it will raise :exc:`~django.core.exceptions.MultipleObjectsReturned`, which again is an attribute of the model class itself."
+    },
+    "target": {
+      "other": "Django rapporterar också ett fel om flera objekt matchar frågan till :meth:`~django.db.models.query.QuerySet.get`. Då utlöses :exc:`~django.core.exceptions.MultipleObjectsReturned`, som också är ett attribut i själva modellklassen."
+    },
+    "previous_target": {
+      "other": "På samma sätt kommer Django att klaga om mer än ett objekt matchar :meth:`~django.db.models.query.QuerySet.get`-frågan. I det här fallet kommer det att höja :exc:`~django.core.exceptions.MultipleObjectsReturned`, vilket återigen är ett attribut för själva modellklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2fb32a209bd3f6824f5594a35deadb2f:l:sv",
+    "source": {
+      "other": "Other ``QuerySet`` methods"
+    },
+    "target": {
+      "other": "Andra ``QuerySet``-metoder"
+    },
+    "previous_target": {
+      "other": "Andra metoder för ``QuerySet``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:815021e9be1471be34a6a859924fae1f:l:sv",
+    "source": {
+      "other": "Most of the time you'll use :meth:`~django.db.models.query.QuerySet.all`, :meth:`~django.db.models.query.QuerySet.get`, :meth:`~django.db.models.query.QuerySet.filter` and :meth:`~django.db.models.query.QuerySet.exclude` when you need to look up objects from the database. However, that's far from all there is; see the :ref:`QuerySet API Reference <queryset-api>` for a complete list of all the various :class:`~django.db.models.query.QuerySet` methods."
+    },
+    "target": {
+      "other": "Vanligast är att använda :meth:`~django.db.models.query.QuerySet.all`, :meth:`~django.db.models.query.QuerySet.get`, :meth:`~django.db.models.query.QuerySet.filter` och :meth:`~django.db.models.query.QuerySet.exclude` när du hämtar objekt från databasen. Det finns många fler metoder. En fullständig lista finns i :ref:`referensen för QuerySet-API:et <queryset-api>`."
+    },
+    "previous_target": {
+      "other": "För det mesta använder du :meth:`~django.db.models.query.QuerySet.all`, :meth:`~django.db.models.query.QuerySet.get`, :meth:`~django.db.models.query.QuerySet.filter` och :meth:`~django.db.models.query.QuerySet.exclude` när du behöver leta upp objekt från databasen. Men det är långt ifrån allt som finns; se :ref:`QuerySet API Reference <queryset-api>` för en fullständig lista över alla olika :class:`~django.db.models.query.QuerySet`-metoder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0193647886d3b76d05a5055511f557ee:l:sv",
+    "source": {
+      "other": "Limiting ``QuerySet``\\s"
+    },
+    "target": {
+      "other": "Begränsa ``QuerySet``"
+    },
+    "previous_target": {
+      "other": "Begränsning av ``QuerySet``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed6af0699fdcaeb7b6e67d8ec09239fd:l:sv",
+    "source": {
+      "other": "For example, this returns the first 5 objects (``LIMIT 5``):"
+    },
+    "target": {
+      "other": "Följande returnerar till exempel de fem första objekten (``LIMIT 5``):"
+    },
+    "previous_target": {
+      "other": "Till exempel returneras de 5 första objekten (``LIMIT 5``):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:14e8d906742f85ba8a8e1619cd3a4fa9:l:sv",
+    "source": {
+      "other": "This returns the sixth through tenth objects (``OFFSET 5 LIMIT 5``):"
+    },
+    "target": {
+      "other": "Det här returnerar objekt sex till tio (``OFFSET 5 LIMIT 5``):"
+    },
+    "previous_target": {
+      "other": "Detta returnerar det sjätte till det tionde objektet (``OFFSET 5 LIMIT 5``):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8583ccf35399f122d2a8210408ed8bbe:l:sv",
+    "source": {
+      "other": "Negative indexing (i.e. ``Entry.objects.all()[-1]``) is not supported."
+    },
+    "target": {
+      "other": "Negativ indexering, till exempel ``Entry.objects.all()[-1]``, stöds inte."
+    },
+    "previous_target": {
+      "other": "Negativ indexering (t.ex. ``Entry.objects.all()[-1]``) stöds inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40e89a493c8af6572179322534ff74a5:l:sv",
+    "source": {
+      "other": "Further filtering or ordering of a sliced queryset is prohibited due to the ambiguous nature of how that might work."
+    },
+    "target": {
+      "other": "Du får inte filtrera eller sortera en uppskuren frågeuppsättning vidare, eftersom resultatet skulle kunna bli tvetydigt."
+    },
+    "previous_target": {
+      "other": "Ytterligare filtrering eller ordning av en skivad frågeuppsättning är förbjuden på grund av den tvetydiga karaktären hos hur det kan fungera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41c62324b03c1465794e1bc4a1a7b0a0:l:sv",
+    "source": {
+      "other": "To retrieve a *single* object rather than a list (e.g. ``SELECT foo FROM bar LIMIT 1``), use an index instead of a slice. For example, this returns the first ``Entry`` in the database, after ordering entries alphabetically by headline:"
+    },
+    "target": {
+      "other": "Om du vill hämta ett *enda* objekt i stället för en lista, till exempel med ``SELECT foo FROM bar LIMIT 1``, använder du ett index i stället för ett intervall. Följande hämtar till exempel den första ``Entry``-posten efter att posterna sorterats alfabetiskt efter rubrik:"
+    },
+    "previous_target": {
+      "other": "Om du vill hämta ett *enkelt* objekt i stället för en lista (t.ex. ``SELECT foo FROM bar LIMIT 1``) använder du ett index i stället för en slice. Till exempel returnerar detta den första ``Entry`` i databasen, efter att ha ordnat posterna alfabetiskt efter rubrik:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6c02e68ebff7c23ad9069d756d39319b:l:sv",
+    "source": {
+      "other": "This is roughly equivalent to:"
+    },
+    "target": {
+      "other": "Detta motsvarar ungefär:"
+    },
+    "previous_target": {
+      "other": "Detta motsvarar ungefär:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b857570af9551b821130282578013b55:l:sv",
+    "source": {
+      "other": "Note, however, that the first of these will raise ``IndexError`` while the second will raise ``DoesNotExist`` if no objects match the given criteria. See :meth:`~django.db.models.query.QuerySet.get` for more details."
+    },
+    "target": {
+      "other": "Observera att den första koden utlöser ``IndexError`` och den andra ``DoesNotExist`` om inga objekt matchar villkoren. Mer information finns i :meth:`~django.db.models.query.QuerySet.get`."
+    },
+    "previous_target": {
+      "other": "Observera dock att den första av dessa kommer att ge upphov till ``IndexError`` medan den andra kommer att ge upphov till ``DoesNotExist`` om inga objekt matchar de angivna kriterierna. Se :meth:`~django.db.models.query.QuerySet.get` för mer information."
+    },
+    "readback_verified": true
   }
 ]
