@@ -144829,5 +144829,109 @@
       "other": "Stöd för ``fail_silently`` i ``BaseEmailBackend`` är föråldrat. En anpassad e-postbackend som vill stödja ``fail_silently`` bör hantera ett eget lokalt attribut och inte skicka det till basklassens backendkonstruktor. Se :ref:`migrating-to-mailers-email-backends`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ab639dfec08f3f7f03cbd80bfda3732:l:sv",
+    "source": {
+      "other": "Calling :meth:`~django.db.models.query.QuerySet.select_related` with no arguments to select all non-nullable related fields is deprecated. Specify the related fields to fetch instead, or use the :attr:`~django.db.models.FETCH_PEERS` fetch mode."
+    },
+    "target": {
+      "other": "Det fasas ut att anropa :meth:`~django.db.models.query.QuerySet.select_related` utan argument för att välja alla relaterade fält som inte kan vara null. Ange i stället vilka relaterade fält som ska hämtas, eller använd hämtningsläget :attr:`~django.db.models.FETCH_PEERS`."
+    },
+    "previous_target": {
+      "other": "Att anropa :meth:`~django.db.models.query.QuerySet.select_related` utan argument för att välja alla relaterade fält som inte kan vara null är föråldrat. Ange i stället vilka relaterade fält som ska hämtas, eller använd hämtningsläget :attr:`~django.db.models.FETCH_PEERS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2eabd7b3b95df1a418f8ede5853799e0:l:sv",
+    "source": {
+      "other": "Setting :attr:`.ModelAdmin.list_select_related` to ``True`` and returning ``True`` from :attr:`.ModelAdmin.get_list_select_related()` are deprecated. Specify the related fields to fetch instead."
+    },
+    "target": {
+      "other": "Det fasas ut att sätta :attr:`.ModelAdmin.list_select_related` till ``True`` och att returnera ``True`` från :attr:`.ModelAdmin.get_list_select_related()`. Ange i stället vilka relaterade fält som ska hämtas."
+    },
+    "previous_target": {
+      "other": "Att sätta :attr:`.ModelAdmin.list_select_related` till ``True`` och returnera ``True`` från :attr:`.ModelAdmin.get_list_select_related()` är föråldrat. Ange i stället vilka relaterade fält som ska hämtas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e985153361c6cf7a028b60517972faa8:l:sv",
+    "source": {
+      "other": "The undocumented ``get_placeholder`` method of :class:`~django.db.models.Field` is deprecated in favor of the newly introduced ``get_placeholder_sql`` method, which has the same input signature but is expected to return a two-elements tuple composed of an SQL format string and a tuple of associated parameters. This method should now expect to be provided expressions meant to be compiled via the provided ``compiler`` argument."
+    },
+    "target": {
+      "other": "Den odokumenterade metoden ``get_placeholder`` i :class:`~django.db.models.Field` fasas ut till förmån för den nya metoden ``get_placeholder_sql``. Den nya metoden har samma signatur men ska returnera en tupel med två element: en SQL-formatsträng och en tupel med tillhörande parametrar. Metoden ska nu ta emot uttryck som ska kompileras med argumentet ``compiler``."
+    },
+    "previous_target": {
+      "other": "Den odokumenterade metoden ``get_placeholder`` i :class:`~django.db.models.Field` är föråldrad till förmån för den nyligen införda metoden ``get_placeholder_sql``, som har samma indatasignatur men förväntas returnera en tupel med två element bestående av en SQL-formatsträng och en tupel med tillhörande parametrar. Metoden ska nu förvänta sig att få uttryck som ska kompileras via det angivna argumentet ``compiler``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:38fce15cd165fd430ed793224996d425:l:sv",
+    "source": {
+      "other": "The default value of the ``algorithm`` argument for ``django.utils.crypto.salted_hmac()`` and ``django.core.signing.base64_hmac()`` is deprecated and will change from ``\"sha1\"`` to ``\"sha256\"`` in Django 2028. Pass an explicit ``algorithm`` to silence the deprecation warning."
+    },
+    "target": {
+      "other": "Standardvärdet för argumentet ``algorithm`` i ``django.utils.crypto.salted_hmac()`` och ``django.core.signing.base64_hmac()`` fasas ut och ändras från ``\"sha1\"`` till ``\"sha256\"`` i Django 2028. Ange ``algorithm`` uttryckligen för att slippa utfasningsvarningen."
+    },
+    "previous_target": {
+      "other": "Standardvärdet för argumentet ``algorithm`` i ``django.utils.crypto.salted_hmac()`` och ``django.core.signing.base64_hmac()`` är föråldrat och ändras från ``\"sha1\"`` till ``\"sha256\"`` i Django 2028. Ange ``algorithm`` uttryckligen för att slippa utfasningsvarningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ec093f58937276c9c75f651fe852edd2:l:sv",
+    "source": {
+      "other": "These features have reached the end of their deprecation cycle and are removed in Django 6.1."
+    },
+    "target": {
+      "other": "Dessa funktioner har nått slutet av sin utfasningscykel och har tagits bort i Django 6.1."
+    },
+    "previous_target": {
+      "other": "Dessa funktioner har nått slutet av sin utfasningscykel och tas bort i Django 6.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5e750eede84615cdaa109d0d74189326:l:sv",
+    "source": {
+      "other": "See :ref:`deprecated-features-5.2` for details on these changes, including how to remove usage of these features."
+    },
+    "target": {
+      "other": "Se :ref:`deprecated-features-5.2` för mer information om ändringarna, bland annat hur man slutar använda funktionerna."
+    },
+    "previous_target": {
+      "other": "Se :ref:`deprecated-features-5.2` för mer information om dessa ändringar, inklusive hur användningen av funktionerna tas bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4d8bc0045510746c8776154e1b1b896f:l:sv",
+    "source": {
+      "other": "Fallbacks to ``request.user`` and ``request.auser()`` when ``user`` is ``None`` in ``django.contrib.auth.login()`` and ``django.contrib.auth.alogin()``, respectively, are removed."
+    },
+    "target": {
+      "other": "Reservlösningen där ``request.user`` respektive ``request.auser()`` används när ``user`` är ``None`` i ``django.contrib.auth.login()`` respektive ``django.contrib.auth.alogin()`` har tagits bort."
+    },
+    "previous_target": {
+      "other": "Reservbeteende till ``request.user`` och ``request.auser()`` när ``user`` är ``None`` i respektive ``django.contrib.auth.login()`` och ``django.contrib.auth.alogin()`` har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7fd94f342ad435e5ece58a92f6ed3027:l:sv",
+    "source": {
+      "other": "The ``ordering`` keyword parameter of the PostgreSQL specific aggregation functions ``django.contrib.postgres.aggregates.ArrayAgg``, ``django.contrib.postgres.aggregates.JSONBAgg``, and ``django.contrib.postgres.aggregates.StringAgg`` are removed in favor of the ``order_by`` parameter."
+    },
+    "target": {
+      "other": "Nyckelordsparametern ``ordering`` har tagits bort från de PostgreSQL-specifika aggregatfunktionerna ``django.contrib.postgres.aggregates.ArrayAgg``, ``django.contrib.postgres.aggregates.JSONBAgg`` och ``django.contrib.postgres.aggregates.StringAgg`` till förmån för parametern ``order_by``."
+    },
+    "previous_target": {
+      "other": "Nyckelordsparametern ``ordering`` för de PostgreSQL-specifika aggregeringsfunktionerna ``django.contrib.postgres.aggregates.ArrayAgg``, ``django.contrib.postgres.aggregates.JSONBAgg`` och ``django.contrib.postgres.aggregates.StringAgg`` har tagits bort till förmån för parametern ``order_by``."
+    },
+    "readback_verified": true
   }
 ]
