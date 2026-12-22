@@ -163302,5 +163302,330 @@
       "other": "Om du använder Windows sätter du enhetsbeteckningen i början av sökvägen, så här::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2dbbc67bfbb5cf0db998e488557252d2:l:sv",
+    "source": {
+      "other": "The directory path should be absolute -- that is, it should start at the root of your filesystem. It doesn't matter whether you put a slash at the end of the setting."
+    },
+    "target": {
+      "other": "Katalogsökvägen måste vara absolut, det vill säga börja från filsystemets rot. Det spelar ingen roll om den avslutas med ett snedstreck."
+    },
+    "previous_target": {
+      "other": "Katalogsökvägen ska vara absolut, dvs. den ska börja vid roten av filsystemet. Det spelar ingen roll om du lägger till ett snedstreck i slutet av inställningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:195846e83e988e069112197fc1c6620c:l:sv",
+    "source": {
+      "other": "Make sure the directory pointed-to by this setting either exists and is readable and writable, or that it can be created by the system user under which your web server runs. Continuing the above example, if your server runs as the user ``apache``, make sure the directory ``/var/tmp/django_cache`` exists and is readable and writable by the user ``apache``, or that it can be created by the user ``apache``."
+    },
+    "target": {
+      "other": "Se till att katalogen som inställningen pekar på antingen redan finns och att webbserverns systemanvändare kan läsa och skriva i den, eller kan skapa den. Om servern i exemplet ovan körs som ``apache`` måste användaren ``apache`` kunna läsa och skriva i ``/var/tmp/django_cache`` eller skapa katalogen."
+    },
+    "previous_target": {
+      "other": "Se till att katalogen som den här inställningen pekar på antingen finns och är läsbar och skrivbar, eller att den kan skapas av systemanvändaren som din webbserver körs under. Om du fortsätter med exemplet ovan och din server körs som användaren ``apache`` måste du se till att katalogen ``/var/tmp/django_cache`` finns och är läsbar och skrivbar av användaren ``apache``, eller att den kan skapas av användaren ``apache``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98a6470d8a29697cbe34b099994bd9db:l:sv",
+    "source": {
+      "other": "When the cache :setting:`LOCATION <CACHES-LOCATION>` is contained within :setting:`MEDIA_ROOT`, :setting:`STATIC_ROOT`, or :setting:`STATICFILES_FINDERS`, sensitive data may be exposed."
+    },
+    "target": {
+      "other": "Om cacheplatsen :setting:`LOCATION <CACHES-LOCATION>` ligger under :setting:`MEDIA_ROOT`, :setting:`STATIC_ROOT` eller :setting:`STATICFILES_FINDERS` kan känsliga data exponeras."
+    },
+    "previous_target": {
+      "other": "När cacheminnet :setting:`LOCATION <CACHES-LOCATION>` ingår i :setting:`MEDIA_ROOT`, :setting:`STATIC_ROOT` eller :setting:`STATICFILES_FINDERS` kan känsliga data exponeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eca34f8acb95ba3ae4da7bc74e9308f3:l:sv",
+    "source": {
+      "other": "An attacker who gains access to the cache file can not only falsify HTML content, which your site will trust, but also remotely execute arbitrary code, as the data is serialized using :mod:`pickle`."
+    },
+    "target": {
+      "other": "En angripare som får åtkomst till cachefilen kan förfalska HTML-innehåll som webbplatsen litar på och dessutom fjärrköra godtycklig kod, eftersom data serialiseras med :mod:`pickle`."
+    },
+    "previous_target": {
+      "other": "En angripare som får tillgång till cachefilen kan inte bara förfalska HTML-innehåll, som din webbplats kommer att lita på, utan också fjärrköra godtycklig kod, eftersom data serialiseras med :mod:`pickle`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cd03677d3485aaf0aaccb3445ad898d6:l:sv",
+    "source": {
+      "other": "Filesystem caching may become slow when storing a large number of files. If you run into this problem, consider using a different caching mechanism. You can also subclass :source:`FileBasedCache <django/core/cache/backends/filebased.py>` and improve the culling strategy."
+    },
+    "target": {
+      "other": "Filsystemscachen kan bli långsam om den innehåller många filer. Om det händer kan du använda en annan cachemekanism. Du kan också ärva från :source:`FileBasedCache <django/core/cache/backends/filebased.py>` och förbättra strategin för att rensa ut poster."
+    },
+    "previous_target": {
+      "other": "Filsystemets cachelagring kan bli långsam när ett stort antal filer lagras. Om du stöter på detta problem bör du överväga att använda en annan cachemekanism. Du kan också underklassa :source:`FileBasedCache <django/core/cache/backends/filebased.py>` och förbättra gallringsstrategin."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64ff9d1ce1c32846f232f40f1c05b74a:l:sv",
+    "source": {
+      "other": "Local-memory caching"
+    },
+    "target": {
+      "other": "Cachelagring i lokalt minne"
+    },
+    "previous_target": {
+      "other": "Cachelagring i lokalt minne"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c5fb63d6dfff2cd264e0ae493ed33e2:l:sv",
+    "source": {
+      "other": "This is the default cache if another is not specified in your settings file. If you want the speed advantages of in-memory caching but don't have the capability of running Memcached, consider the local-memory cache backend. This cache is per-process (see below) and thread-safe. To use it, set :setting:`BACKEND <CACHES-BACKEND>` to ``\"django.core.cache.backends.locmem.LocMemCache\"``. For example::"
+    },
+    "target": {
+      "other": "Det här är standardcachen om ingen annan anges i inställningsfilen. Om du vill ha fördelarna med snabb cachelagring i minnet men inte kan köra Memcached kan du använda backend för cachelagring i lokalt minne. Cachen är separat för varje process (se nedan) och trådsäker. Ange ``\"django.core.cache.backends.locmem.LocMemCache\"`` som :setting:`BACKEND <CACHES-BACKEND>`::"
+    },
+    "previous_target": {
+      "other": "Detta är standardcachen om ingen annan anges i din inställningsfil. Om du vill ha hastighetsfördelarna med cachning i minnet men inte har möjlighet att köra Memcached kan du överväga backend för cache i lokalt minne. Denna cache är per-process (se nedan) och trådsäker. För att använda den, ställ in :setting:`BACKEND <CACHES-BACKEND>` till ``\"django.core.cache.backends.locmem.LocMemCache\"``. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cd456e7f4d8230f1732f497ca1a30de9:l:sv",
+    "source": {
+      "other": "The cache :setting:`LOCATION <CACHES-LOCATION>` is used to identify individual memory stores. If you only have one ``locmem`` cache, you can omit the :setting:`LOCATION <CACHES-LOCATION>`; however, if you have more than one local memory cache, you will need to assign a name to at least one of them in order to keep them separate."
+    },
+    "target": {
+      "other": "Inställningen :setting:`LOCATION <CACHES-LOCATION>` identifierar enskilda minneslagringar. Om du bara har en ``locmem``-cache kan du utelämna inställningen. Om du har flera lokala minnescachar måste du däremot namnge minst en av dem så att de kan skiljas åt."
+    },
+    "previous_target": {
+      "other": "Cacheminnet :setting:`LOCATION <CACHES-LOCATION>` används för att identifiera enskilda minneslagringar. Om du bara har en ``locmem``-cache kan du utelämna :setting:`LOCATION <CACHES-LOCATION>`; men om du har mer än en lokal minnescache måste du tilldela ett namn till minst en av dem för att hålla dem åtskilda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:685c95a36e7bbd2d1887658295f3cbf3:l:sv",
+    "source": {
+      "other": "The cache uses a least-recently-used (LRU) culling strategy."
+    },
+    "target": {
+      "other": "Cachen använder LRU-strategin (minst nyligen använd) för att rensa ut poster."
+    },
+    "previous_target": {
+      "other": "Cachen använder en LRU-strategi (least-recently-used) för gallring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f6ba3f1de9b181e713f57e3ebfb0f38e:l:sv",
+    "source": {
+      "other": "Note that each process will have its own private cache instance, which means no cross-process caching is possible. This also means the local memory cache isn't particularly memory-efficient, so it's probably not a good choice for production environments. It's nice for development."
+    },
+    "target": {
+      "other": "Varje process har en egen privat cache, så cachedata delas inte mellan processer. Den lokala minnescachen använder inte minnet särskilt effektivt och lämpar sig därför troligen inte för produktionsmiljöer. Den passar däremot bra vid utveckling."
+    },
+    "previous_target": {
+      "other": "Observera att varje process kommer att ha sin egen privata cache-instans, vilket innebär att ingen cachelagring över processgränserna är möjlig. Detta innebär också att den lokala minnescachen inte är särskilt minneseffektiv, så det är förmodligen inte ett bra val för produktionsmiljöer. Det är trevligt för utveckling."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9cc6d7305d16095fe6a1be80885fae36:l:sv",
+    "source": {
+      "other": "Dummy caching (for development)"
+    },
+    "target": {
+      "other": "Skencache (för utveckling)"
+    },
+    "previous_target": {
+      "other": "Dummy-cachelagring (för utveckling)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c8e378df6905e32cfa77b34d049e593f:l:sv",
+    "source": {
+      "other": "Finally, Django comes with a \"dummy\" cache that doesn't actually cache -- it just implements the cache interface without doing anything."
+    },
+    "target": {
+      "other": "Django har även en skencache som inte lagrar några data. Den implementerar cachegränssnittet men gör ingenting."
+    },
+    "previous_target": {
+      "other": "Slutligen levereras Django med en \"dummy\"-cache som faktiskt inte cachelagrar - den implementerar bara cache-gränssnittet utan att göra någonting."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:248423e53ff758bbce184c452734c146:l:sv",
+    "source": {
+      "other": "This is useful if you have a production site that uses heavy-duty caching in various places but a development/test environment where you don't want to cache and don't want to have to change your code to special-case the latter. To activate dummy caching, set :setting:`BACKEND <CACHES-BACKEND>` like so::"
+    },
+    "target": {
+      "other": "Den är användbar om produktionswebbplatsen använder cachelagring på flera ställen, men du vill stänga av cachelagringen i utvecklings- eller testmiljön utan att ändra koden särskilt för den miljön. Aktivera skencachen genom att ange följande som :setting:`BACKEND <CACHES-BACKEND>`::"
+    },
+    "previous_target": {
+      "other": "Detta är användbart om du har en produktionswebbplats som använder kraftig cachelagring på olika ställen men en utvecklings-/testmiljö där du inte vill cachelagra och inte vill behöva ändra din kod för att specialanpassa det senare. För att aktivera dummy-caching, ställ in :setting:`BACKEND <CACHES-BACKEND>` så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b42db76cd0616740b251996df076ca0:l:sv",
+    "source": {
+      "other": "Using a custom cache backend"
+    },
+    "target": {
+      "other": "Använd en anpassad cachebackend"
+    },
+    "previous_target": {
+      "other": "Använda en anpassad cache-backend"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6d811a9b88b72aa490aacf5ae8330f95:l:sv",
+    "source": {
+      "other": "While Django includes support for a number of cache backends out-of-the-box, sometimes you might want to use a customized cache backend. To use an external cache backend with Django, use the Python import path as the :setting:`BACKEND <CACHES-BACKEND>` of the :setting:`CACHES` setting, like so::"
+    },
+    "target": {
+      "other": "Django har inbyggt stöd för flera cachebackendar, men ibland kan du behöva en egen. Om du vill använda en extern cachebackend anger du dess Python-importsökväg som :setting:`BACKEND <CACHES-BACKEND>` i inställningen :setting:`CACHES`::"
+    },
+    "previous_target": {
+      "other": "Även om Django inkluderar stöd för ett antal cache-backends direkt, kanske du ibland vill använda en anpassad cache-backend. För att använda en extern cache-backend med Django, använd Python-importsökvägen som :setting:`BACKEND <CACHES-BACKEND>` i :setting:`CACHES`-inställningen, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4b209381eca3515fcf28f45338064da:l:sv",
+    "source": {
+      "other": "If you're building your own backend, you can use the standard cache backends as reference implementations. You'll find the code in the :source:`django/core/cache/backends/` directory of the Django source."
+    },
+    "target": {
+      "other": "Om du utvecklar en egen backend kan du använda standardbackendarna som referensimplementationer. Koden finns i katalogen :source:`django/core/cache/backends/` i Djangos källkod."
+    },
+    "previous_target": {
+      "other": "Om du bygger din egen backend kan du använda standardcache-backends som referensimplementeringar. Du hittar koden i katalogen :source:`django/core/cache/backends/` i Django-källan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c6016ea836a980f71f785eb8383bb3c4:l:sv",
+    "source": {
+      "other": "Note: Without a really compelling reason, such as a host that doesn't support them, you should stick to the cache backends included with Django. They've been well-tested and are well-documented."
+    },
+    "target": {
+      "other": "Om det inte finns ett starkt skäl att välja något annat, till exempel att värdmiljön saknar stöd, bör du använda cachebackendarna som ingår i Django. De är väl testade och dokumenterade."
+    },
+    "previous_target": {
+      "other": "Obs: Utan en riktigt tvingande anledning, till exempel en värd som inte stöder dem, bör du hålla dig till de cache-backends som ingår i Django. De har testats väl och är väldokumenterade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:56fd19a5b76af6d2ba3dd823d5bb7635:l:sv",
+    "source": {
+      "other": "Cache arguments"
+    },
+    "target": {
+      "other": "Cacheargument"
+    },
+    "previous_target": {
+      "other": "Cache-argument"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b5d34cedf1c66b749ea181cf54dbd5a0:l:sv",
+    "source": {
+      "other": "Each cache backend can be given additional arguments to control caching behavior. These arguments are provided as additional keys in the :setting:`CACHES` setting. Valid arguments are as follows:"
+    },
+    "target": {
+      "other": "Du kan ange ytterligare argument för varje cachebackend för att styra cachelagringen. Ange argumenten som extra nycklar i inställningen :setting:`CACHES`. Följande argument är giltiga:"
+    },
+    "previous_target": {
+      "other": "Varje cache-backend kan ges ytterligare argument för att styra cachningens beteende. Dessa argument anges som ytterligare nycklar i inställningen :setting:`CACHES`. Giltiga argument är följande:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:23cfda132c6ada33d8d5ecadd17a884c:l:sv",
+    "source": {
+      "other": ":setting:`TIMEOUT <CACHES-TIMEOUT>`: The default timeout, in seconds, to use for the cache. This argument defaults to ``300`` seconds (5 minutes). You can set ``TIMEOUT`` to ``None`` so that, by default, cache keys never expire. A value of ``0`` causes keys to immediately expire (effectively \"don't cache\")."
+    },
+    "target": {
+      "other": ":setting:`TIMEOUT <CACHES-TIMEOUT>`: Cacheposternas standardgiltighetstid i sekunder. Standardvärdet är ``300`` sekunder (5 minuter). Om du anger ``None`` upphör cacheposterna inte att gälla som standard. Värdet ``0`` gör att de upphör att gälla direkt, vilket innebär att inget cachelagras."
+    },
+    "previous_target": {
+      "other": ":setting:`TIMEOUT <CACHES-TIMEOUT>`: Standardtimeout i sekunder som ska användas för cacheminnet. Standardvärdet för detta argument är ``300`` sekunder (5 minuter). Du kan ställa in ``TIMEOUT`` till ``None`` så att cache-nycklarna som standard aldrig går ut. Ett värde på ``0`` gör att nycklar omedelbart upphör att gälla (i praktiken \"cachas inte\")."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:34fd9113fa3ed2e34871c1d7564867b3:l:sv",
+    "source": {
+      "other": ":setting:`OPTIONS <CACHES-OPTIONS>`: Any options that should be passed to the cache backend. The list of valid options will vary with each backend, and cache backends backed by a third-party library will pass their options directly to the underlying cache library."
+    },
+    "target": {
+      "other": ":setting:`OPTIONS <CACHES-OPTIONS>`: Alternativ som skickas till cachebackend. Vilka alternativ som är giltiga beror på backend. Om den bygger på ett tredjepartsbibliotek skickas alternativen direkt vidare till det underliggande cachebiblioteket."
+    },
+    "previous_target": {
+      "other": ":setting:`OPTIONS <CACHES-OPTIONS>`: Alla alternativ som ska skickas till cache-backend. Listan över giltiga alternativ varierar med varje backend, och cache-backends som backas upp av ett tredjepartsbibliotek skickar sina alternativ direkt till det underliggande cachebiblioteket."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:54a9a29eea3458dd62126810a75e3d6b:l:sv",
+    "source": {
+      "other": "Cache backends that implement their own culling strategy (i.e., the ``locmem``, ``filesystem`` and ``database`` backends) will honor the following options:"
+    },
+    "target": {
+      "other": "Cachebackendar med en egen strategi för att rensa ut poster (``locmem``, ``filesystem`` och ``database``) stöder även följande alternativ:"
+    },
+    "previous_target": {
+      "other": "Cache-backends som implementerar sin egen gallringsstrategi (dvs. backends för ``locmem``, ``filsystem`` och ``databas``) kommer att respektera följande alternativ:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:023c3073d4f5fc1a3ae3f01e29bbd828:l:sv",
+    "source": {
+      "other": "``MAX_ENTRIES``: The maximum number of entries allowed in the cache before old values are deleted. This argument defaults to ``300``."
+    },
+    "target": {
+      "other": "``MAX_ENTRIES``: Högsta antalet poster i cachen innan äldre värden tas bort. Standardvärdet är ``300``."
+    },
+    "previous_target": {
+      "other": "``MAX_ENTRIES``: Det maximala antalet poster som tillåts i cacheminnet innan gamla värden raderas. Standardvärdet för detta argument är ``300``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:33fedb03f2ae78dc3425f9d4df5112ab:l:sv",
+    "source": {
+      "other": "``CULL_FREQUENCY``: The fraction of entries that are culled when ``MAX_ENTRIES`` is reached. The actual ratio is ``1 / CULL_FREQUENCY``, so set ``CULL_FREQUENCY`` to ``2`` to cull half the entries when ``MAX_ENTRIES`` is reached. This argument should be an integer and defaults to ``3``."
+    },
+    "target": {
+      "other": "``CULL_FREQUENCY``: Andelen poster som rensas bort när ``MAX_ENTRIES`` har uppnåtts. Andelen är ``1 / CULL_FREQUENCY``. Ange ``2`` för att rensa bort hälften av posterna när gränsen nås. Argumentet ska vara ett heltal och standardvärdet är ``3``."
+    },
+    "previous_target": {
+      "other": "``CULL_FREQUENCY``: Den andel av posterna som gallras när ``MAX_ENTRIES`` har uppnåtts. Det faktiska förhållandet är ``1 / CULL_FREQUENCY``, så sätt ``CULL_FREQUENCY`` till ``2`` för att gallra hälften av posterna när ``MAX_ENTRIES`` nås. Detta argument bör vara ett heltal och standardvärdet är ``3``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6e238eeb1067b483bbcc7fa1b04711ee:l:sv",
+    "source": {
+      "other": "A value of ``0`` for ``CULL_FREQUENCY`` means that the entire cache will be dumped when ``MAX_ENTRIES`` is reached. On some backends (``database`` in particular) this makes culling *much* faster at the expense of more cache misses."
+    },
+    "target": {
+      "other": "Om ``CULL_FREQUENCY`` är ``0`` töms hela cachen när ``MAX_ENTRIES`` har uppnåtts. I vissa backendar, särskilt ``database``, går rensningen då *mycket* snabbare, men fler cachemissar uppstår."
+    },
+    "previous_target": {
+      "other": "Ett värde på ``0`` för ``CULL_FREQUENCY`` innebär att hela cachen kommer att dumpas när ``MAX_ENTRIES`` nås. På vissa backends (i synnerhet ``databasen``) gör detta utrensningen *mycket* snabbare på bekostnad av fler cachemissar."
+    },
+    "readback_verified": true
   }
 ]
