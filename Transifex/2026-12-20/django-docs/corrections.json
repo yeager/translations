@@ -170569,5 +170569,278 @@
       "other": "Varje ``Author`` i resultatmängden kommer att ha attributen ``num_books`` och ``highly_rated_books``. Se även :ref:`conditional-aggregation`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7875a7452e9eb0856cfb9e4d675fbdd:l:sv",
+    "source": {
+      "other": "Choosing between ``filter`` and ``QuerySet.filter()``"
+    },
+    "target": {
+      "other": "Välja mellan ``filter`` och ``QuerySet.filter()``"
+    },
+    "previous_target": {
+      "other": "Att välja mellan ``filter`` och ``QuerySet.filter()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4eb52720a7769ba25cf9eb04f69f936d:l:sv",
+    "source": {
+      "other": "Avoid using the ``filter`` argument with a single annotation or aggregation. It's more efficient to use ``QuerySet.filter()`` to exclude rows. The aggregation ``filter`` argument is only useful when using two or more aggregations over the same relations with different conditionals."
+    },
+    "target": {
+      "other": "Undvik argumentet ``filter`` för en enskild annotering eller ett enskilt aggregat. Det är effektivare att använda ``QuerySet.filter()`` för att utesluta rader. Argumentet ``filter`` för aggregat är bara användbart när du använder flera aggregat över samma relationer med olika villkor."
+    },
+    "previous_target": {
+      "other": "Undvik att använda argumentet ``filter`` med en enda annotation eller aggregering. Det är mer effektivt att använda ``QuerySet.filter()`` för att utesluta rader. Argumentet ``filter`` för aggregering är endast användbart när du använder två eller flera aggregeringar över samma relationer med olika villkor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f1b0de809d34b184723dcd61748981a4:l:sv",
+    "source": {
+      "other": "Order of ``annotate()`` and ``filter()`` clauses"
+    },
+    "target": {
+      "other": "Ordningen på satserna ``annotate()`` och ``filter()``"
+    },
+    "previous_target": {
+      "other": "Ordningsföljd för ``annotate()`` och ``filter()`` klausuler"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03eb09fed6d4b4033b0a86bfab361168:l:sv",
+    "source": {
+      "other": "When developing a complex query that involves both ``annotate()`` and ``filter()`` clauses, pay particular attention to the order in which the clauses are applied to the ``QuerySet``."
+    },
+    "target": {
+      "other": "Var särskilt uppmärksam på ordningen när du skapar en komplex fråga med både ``annotate()`` och ``filter()``."
+    },
+    "previous_target": {
+      "other": "När du utvecklar en komplex fråga som innehåller både ``annotate()``- och ``filter()``-klausuler ska du vara särskilt uppmärksam på i vilken ordning klausulerna tillämpas på ``QuerySet``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c849dbea426a4c634d7bf24265c77983:l:sv",
+    "source": {
+      "other": "When an ``annotate()`` clause is applied to a query, the annotation is computed over the state of the query up to the point where the annotation is requested. The practical implication of this is that ``filter()`` and ``annotate()`` are not commutative operations."
+    },
+    "target": {
+      "other": "När ``annotate()`` läggs till i en fråga beräknas annoteringen utifrån frågans tillstånd just då. Därför är ``filter()`` och ``annotate()`` inte kommutativa operationer: ordningen påverkar resultatet."
+    },
+    "previous_target": {
+      "other": "När en ``annotate()``-klausul tillämpas på en fråga, beräknas annoteringen över frågans tillstånd fram till den punkt där annoteringen begärs. Den praktiska konsekvensen av detta är att ``filter()`` och ``annotate()`` inte är kommutativa operationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5364791c17a71dcc5d94b0ad1c841e15:l:sv",
+    "source": {
+      "other": "Given:"
+    },
+    "target": {
+      "other": "Anta följande:"
+    },
+    "previous_target": {
+      "other": "Givetvis:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:254ac9a9cca8c47ef9955f1fdcbee9de:l:sv",
+    "source": {
+      "other": "Publisher A has two books with ratings 4 and 5."
+    },
+    "target": {
+      "other": "Förlag A har två böcker med betygen 4 och 5."
+    },
+    "previous_target": {
+      "other": "Förlag A har två böcker med betyg 4 och 5."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55dc8255566f2da178c44a18fa34a9a5:l:sv",
+    "source": {
+      "other": "Publisher B has two books with ratings 1 and 4."
+    },
+    "target": {
+      "other": "Förlag B har två böcker med betygen 1 och 4."
+    },
+    "previous_target": {
+      "other": "Förlag B har två böcker med betyg 1 och 4."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4f2ad9d6c4a4c9270de777e323758b5:l:sv",
+    "source": {
+      "other": "Publisher C has one book with rating 1."
+    },
+    "target": {
+      "other": "Förlag C har en bok med betyget 1."
+    },
+    "previous_target": {
+      "other": "Förlag C har en bok med betyg 1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ee61855ea5c125d24187b6160574227:l:sv",
+    "source": {
+      "other": "Here's an example with the ``Count`` aggregate:"
+    },
+    "target": {
+      "other": "Här är ett exempel med aggregatet ``Count``:"
+    },
+    "previous_target": {
+      "other": "Här är ett exempel med aggregatet ``Count``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2d3353ac1093fe3015ffb4cac3ab1b5:l:sv",
+    "source": {
+      "other": "Both queries return a list of publishers that have at least one book with a rating exceeding 3.0, hence publisher C is excluded."
+    },
+    "target": {
+      "other": "Båda frågorna returnerar en lista över förlag som har minst en bok med betyg över 3,0. Förlag C utesluts därför."
+    },
+    "previous_target": {
+      "other": "Båda frågorna returnerar en lista med förlag som har minst en bok med ett betyg som överstiger 3,0, vilket innebär att förlag C utesluts."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a4cc0500140dbd1e7a476e6a06e846e:l:sv",
+    "source": {
+      "other": "In the first query, the annotation precedes the filter, so the filter has no effect on the annotation. ``distinct=True`` is required to avoid a :ref:`query bug <combining-multiple-aggregations>`."
+    },
+    "target": {
+      "other": "I den första frågan står annoteringen före filtret, så filtret påverkar inte annoteringen. ``distinct=True`` behövs för att undvika ett :ref:`frågefel <combining-multiple-aggregations>`."
+    },
+    "previous_target": {
+      "other": "I den första frågan föregår anteckningen filtret, så filtret har ingen effekt på anteckningen. ``distinct=True`` krävs för att undvika en :ref:`query bug <combining-multiple-aggregations>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:885c730cdd35377ba8a5fd894f1762aa:l:sv",
+    "source": {
+      "other": "The second query counts the number of books that have a rating exceeding 3.0 for each publisher. The filter precedes the annotation, so the filter constrains the objects considered when calculating the annotation."
+    },
+    "target": {
+      "other": "Den andra frågan räknar böcker med betyg över 3,0 för varje förlag. Filtret står före annoteringen och begränsar därför vilka objekt som tas med när annoteringen beräknas."
+    },
+    "previous_target": {
+      "other": "Den andra frågan räknar antalet böcker som har ett betyg som överstiger 3,0 för varje utgivare. Filtret föregår anteckningen, så filtret begränsar de objekt som beaktas vid beräkningen av anteckningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:421d7363a94a3236e073ebb0180c936d:l:sv",
+    "source": {
+      "other": "Here's another example with the ``Avg`` aggregate:"
+    },
+    "target": {
+      "other": "Här är ett annat exempel med aggregatet ``Avg``:"
+    },
+    "previous_target": {
+      "other": "Här är ett annat exempel med aggregatet ``Avg``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4fcfb478d5cafbaefa5899bbdaa5d986:l:sv",
+    "source": {
+      "other": "The first query asks for the average rating of all a publisher's books for publisher's that have at least one book with a rating exceeding 3.0. The second query asks for the average of a publisher's book's ratings for only those ratings exceeding 3.0."
+    },
+    "target": {
+      "other": "Den första frågan beräknar medelbetyget för alla böcker hos de förlag som har minst en bok med betyg över 3,0. Den andra beräknar i stället medelbetyget enbart för böcker med betyg över 3,0."
+    },
+    "previous_target": {
+      "other": "Den första frågan gäller det genomsnittliga betyget för alla förlagets böcker för de förlag som har minst en bok med ett betyg som överstiger 3,0. I den andra frågan efterfrågas medelbetyget för ett förlags böcker för endast de betyg som överstiger 3,0."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:461eca6bca18c97bd36e9a7723444e25:l:sv",
+    "source": {
+      "other": "It's difficult to intuit how the ORM will translate complex querysets into SQL queries so when in doubt, inspect the SQL with ``str(queryset.query)`` and write plenty of tests."
+    },
+    "target": {
+      "other": "Det kan vara svårt att förutse hur ORM översätter komplexa frågeuppsättningar till SQL. Inspektera SQL-koden med ``str(queryset.query)`` och skriv många tester om du är osäker."
+    },
+    "previous_target": {
+      "other": "Det är svårt att förstå hur ORM kommer att översätta komplexa querysets till SQL-frågor, så om du är osäker, inspektera SQL med ``str(queryset.query)`` och skriv många tester."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6f88f232e865ed1547e05127f65e3aa8:l:sv",
+    "source": {
+      "other": "Ordinarily, annotations are generated on a per-object basis - an annotated ``QuerySet`` will return one result for each object in the original ``QuerySet``. However, when a ``values()`` clause is used to constrain the columns that are returned in the result set, the method for evaluating annotations is slightly different. Instead of returning an annotated result for each result in the original ``QuerySet``, the original results are grouped according to the unique combinations of the fields specified in the ``values()`` clause. An annotation is then provided for each unique group; the annotation is computed over all members of the group."
+    },
+    "target": {
+      "other": "Vanligtvis skapas annoteringar per objekt: en annoterad ``QuerySet`` returnerar ett resultat för varje objekt i den ursprungliga ``QuerySet``. När en ``values()``-sats begränsar kolumnerna i resultatet utvärderas annoteringarna lite annorlunda. I stället för en annotering per ursprungligt objekt grupperas objekten efter de unika kombinationerna av fält som anges i ``values()``. Varje unik grupp får en annotering som beräknas utifrån gruppens alla objekt."
+    },
+    "previous_target": {
+      "other": "Vanligtvis genereras annoteringar per objekt - en annoterad ``QuerySet`` returnerar ett resultat för varje objekt i den ursprungliga ``QuerySet``. Men när en ``values()``-klausul används för att begränsa de kolumner som returneras i resultatuppsättningen, är metoden för utvärdering av annoteringar något annorlunda. Istället för att returnera ett annoterat resultat för varje resultat i den ursprungliga ``QuerySet``, grupperas de ursprungliga resultaten enligt de unika kombinationerna av de fält som anges i ``values()``-klausulen. En annotering tillhandahålls sedan för varje unik grupp; annoteringen beräknas över alla medlemmar i gruppen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64cfe9706170d04577025155cec0e48d:l:sv",
+    "source": {
+      "other": "For example, consider an author query that attempts to find out the average rating of books written by each author:"
+    },
+    "target": {
+      "other": "Tänk dig till exempel en fråga som ska ta reda på medelbetyget för böcker skrivna av varje författare:"
+    },
+    "previous_target": {
+      "other": "Ett exempel är en författarfråga som försöker ta reda på det genomsnittliga betyget för böcker skrivna av varje författare:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:18be312c16b3289c54c520945ab4b2e4:l:sv",
+    "source": {
+      "other": "This will return one result for each author in the database, annotated with their average book rating."
+    },
+    "target": {
+      "other": "Frågan returnerar ett resultat för varje författare i databasen, annoterat med författarens genomsnittliga bokbetyg."
+    },
+    "previous_target": {
+      "other": "Detta kommer att ge ett resultat för varje författare i databasen, kommenterat med deras genomsnittliga bokbetyg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2b09682be62bf03bdb3e965dbd7f837:l:sv",
+    "source": {
+      "other": "However, the result will be slightly different if you use a ``values()`` clause:"
+    },
+    "target": {
+      "other": "Resultatet blir dock annorlunda om du använder en ``values()``-sats:"
+    },
+    "previous_target": {
+      "other": "Resultatet blir dock något annorlunda om du använder en ``values()``-sats:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7ebfe1d6d385a0e9cbcbf2e69b8b0d8:l:sv",
+    "source": {
+      "other": "In this example, the authors will be grouped by name, so you will only get an annotated result for each *unique* author name. This means if you have two authors with the same name, their results will be merged into a single result in the output of the query; the average will be computed as the average over the books written by both authors."
+    },
+    "target": {
+      "other": "I det här exemplet grupperas författarna efter namn, så du får bara ett annoterat resultat per *unikt* författarnamn. Om två författare har samma namn slås deras resultat alltså ihop till ett. Medelbetyget beräknas då för böckerna som båda författarna har skrivit."
+    },
+    "previous_target": {
+      "other": "I det här exemplet kommer författarna att grupperas efter namn, så du får bara ett annoterat resultat för varje *unikt* författarnamn. Det innebär att om du har två författare med samma namn kommer deras resultat att slås samman till ett enda resultat i resultatet av frågan; genomsnittet beräknas som genomsnittet för de böcker som skrivits av båda författarna."
+    },
+    "readback_verified": true
   }
 ]
