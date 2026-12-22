@@ -179877,5 +179877,317 @@
       "other": "Uppdatering av ett :class:`~django.db.models.ForeignKey`-fält fungerar exakt på samma sätt som att spara ett vanligt fält - tilldela ett objekt av rätt typ till fältet i fråga. Detta exempel uppdaterar attributet ``blog`` för en ``Entry``-instans ``entry``, förutsatt att lämpliga instanser av ``Entry`` och ``Blog`` redan har sparats i databasen (så att vi kan hämta dem nedan):"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:20955f84dd8748b7b3a6a0520d030654:l:sv",
+    "source": {
+      "other": "Updating a :class:`~django.db.models.ManyToManyField` works a little differently -- use the :meth:`~django.db.models.fields.related.RelatedManager.add` method on the field to add a record to the relation. This example adds the ``Author`` instance ``joe`` to the ``entry`` object:"
+    },
+    "target": {
+      "other": "Uppdatera ett fält av typen :class:`~django.db.models.ManyToManyField` på ett annat sätt: använd fältets metod :meth:`~django.db.models.fields.related.RelatedManager.add` för att lägga till en post i relationen. Exemplet lägger till ``Author``-instansen ``joe`` i objektet ``entry``:"
+    },
+    "previous_target": {
+      "other": "Uppdatering av en :class:`~django.db.models.ManyToManyField` fungerar lite annorlunda - använd metoden :meth:`~django.db.models.fields.related.RelatedManager.add` på fältet för att lägga till en post i relationen. Detta exempel lägger till ``Author``-instansen ``joe`` till ``entry``-objektet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:91b4ac133f0f95a3844e50fd475c42ac:l:sv",
+    "source": {
+      "other": "To add multiple records to a :class:`~django.db.models.ManyToManyField` in one go, include multiple arguments in the call to :meth:`~django.db.models.fields.related.RelatedManager.add`, like this:"
+    },
+    "target": {
+      "other": "Om du vill lägga till flera poster i ett :class:`~django.db.models.ManyToManyField` på en gång skickar du flera argument till :meth:`~django.db.models.fields.related.RelatedManager.add`:"
+    },
+    "previous_target": {
+      "other": "För att lägga till flera poster till en :class:`~django.db.models.ManyToManyField` på en gång, inkludera flera argument i anropet till :meth:`~django.db.models.fields.related.RelatedManager.add`, så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8245b8e1f153af6d1965ec44aed374f:l:sv",
+    "source": {
+      "other": "Django will complain if you try to assign or add an object of the wrong type."
+    },
+    "target": {
+      "other": "Django rapporterar ett fel om du försöker tilldela eller lägga till ett objekt av fel typ."
+    },
+    "previous_target": {
+      "other": "Django kommer att klaga om du försöker tilldela eller lägga till ett objekt av fel typ."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c6e250dae0f84c2efbde7b8e4bd05646:l:sv",
+    "source": {
+      "other": "Retrieving objects"
+    },
+    "target": {
+      "other": "Hämta objekt"
+    },
+    "previous_target": {
+      "other": "Hämta objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:abdd65462e22e90452431f3d61fda88a:l:sv",
+    "source": {
+      "other": "To retrieve objects from your database, construct a :class:`~django.db.models.query.QuerySet` via a :class:`~django.db.models.Manager` on your model class."
+    },
+    "target": {
+      "other": "Hämta objekt från databasen genom att skapa en :class:`~django.db.models.query.QuerySet` via modellklassens :class:`~django.db.models.Manager`."
+    },
+    "previous_target": {
+      "other": "För att hämta objekt från din databas, konstruera en :class:`~django.db.models.query.QuerySet` via en :class:`~django.db.models.Manager` på din modellklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e1ee2440783edc0400e63b813c53103:l:sv",
+    "source": {
+      "other": "A :class:`~django.db.models.query.QuerySet` represents a collection of objects from your database. It can have zero, one or many *filters*. Filters narrow down the query results based on the given parameters. In SQL terms, a :class:`~django.db.models.query.QuerySet` equates to a ``SELECT`` statement, and a filter is a limiting clause such as ``WHERE`` or ``LIMIT``."
+    },
+    "target": {
+      "other": "En :class:`~django.db.models.query.QuerySet` representerar en samling objekt från databasen. Den kan innehålla noll, ett eller flera *filter*. Filtren begränsar resultatet utifrån angivna parametrar. I SQL motsvarar en :class:`~django.db.models.query.QuerySet` en ``SELECT``-sats och ett filter en begränsningssats, till exempel ``WHERE`` eller ``LIMIT``."
+    },
+    "previous_target": {
+      "other": "En :class:`~django.db.models.query.QuerySet` representerar en samling objekt från din databas. Den kan ha noll, ett eller många *filter*. Filter begränsar frågeresultaten baserat på de angivna parametrarna. I SQL-termer motsvarar en :class:`~django.db.models.query.QuerySet` en ``SELECT``-sats, och ett filter är en begränsningsklausul som ``WHERE`` eller ``LIMIT``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7a08aacc5dbda30d0ceec33bbc127dc1:l:sv",
+    "source": {
+      "other": "You get a :class:`~django.db.models.query.QuerySet` by using your model's :class:`~django.db.models.Manager`. Each model has at least one :class:`~django.db.models.Manager`, and it's called :attr:`~django.db.models.Model.objects` by default. Access it directly via the model class, like so:"
+    },
+    "target": {
+      "other": "Hämta en :class:`~django.db.models.query.QuerySet` via modellens :class:`~django.db.models.Manager`. Varje modell har minst en hanterare, som som standard heter :attr:`~django.db.models.Model.objects`. Du kommer åt den direkt via modellklassen:"
+    },
+    "previous_target": {
+      "other": "Du får en :class:`~django.db.models.query.QuerySet` genom att använda din modells :class:`~django.db.models.Manager`. Varje modell har minst en :class:`~django.db.models.Manager`, och den kallas :attr:`~django.db.models.Model.objects` som standard. Du kan komma åt den direkt via modellklassen, så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:43de7e7db238312bebfedbe13c94e987:l:sv",
+    "source": {
+      "other": "A ``Manager`` is accessible only via model classes, rather than from model instances, to enforce a separation between \"table-level\" operations and \"record-level\" operations."
+    },
+    "target": {
+      "other": "En ``Manager`` är bara tillgänglig via modellklasser, inte modellinstanser. På så sätt hålls åtgärder på ”tabellnivå” åtskilda från åtgärder på ”postnivå”."
+    },
+    "previous_target": {
+      "other": "En ``Manager`` är endast tillgänglig via modellklasser, snarare än från modellinstanser, för att upprätthålla en åtskillnad mellan operationer på \"tabellnivå\" och operationer på \"postnivå\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d84f51febb8b7de9b55f9baff5d8345:l:sv",
+    "source": {
+      "other": "The :class:`~django.db.models.Manager` is the main source of querysets for a model. For example, ``Blog.objects.all()`` returns a :class:`~django.db.models.query.QuerySet` that contains all ``Blog`` objects in the database."
+    },
+    "target": {
+      "other": "En :class:`~django.db.models.Manager` är den främsta källan till frågeuppsättningar för en modell. Till exempel returnerar ``Blog.objects.all()`` en :class:`~django.db.models.query.QuerySet` med alla ``Blog``-objekt i databasen."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.Manager` är den huvudsakliga källan till querysets för en modell. Till exempel returnerar ``Blog.objects.all()`` en :class:`~django.db.models.query.QuerySet` som innehåller alla ``Blog``-objekt i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:efa29236f10097327db69271b0f96cdb:l:sv",
+    "source": {
+      "other": "Retrieving all objects"
+    },
+    "target": {
+      "other": "Hämta alla objekt"
+    },
+    "previous_target": {
+      "other": "Hämta alla objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2722c63a3574e2cedbf9e2f4a3a69cf7:l:sv",
+    "source": {
+      "other": "The simplest way to retrieve objects from a table is to get all of them. To do this, use the :meth:`~django.db.models.query.QuerySet.all` method on a :class:`~django.db.models.Manager`:"
+    },
+    "target": {
+      "other": "Det enklaste sättet att hämta objekt ur en tabell är att hämta dem alla. Anropa metoden :meth:`~django.db.models.query.QuerySet.all` på en :class:`~django.db.models.Manager`:"
+    },
+    "previous_target": {
+      "other": "Det enklaste sättet att hämta objekt från en tabell är att hämta dem alla. För att göra detta använder du metoden :meth:`~django.db.models.query.QuerySet.all` på en :class:`~django.db.models.Manager`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bba13f4a03081d390f3f9009aeaca94a:l:sv",
+    "source": {
+      "other": "The :meth:`~django.db.models.query.QuerySet.all` method returns a :class:`~django.db.models.query.QuerySet` of all the objects in the database."
+    },
+    "target": {
+      "other": "Metoden :meth:`~django.db.models.query.QuerySet.all` returnerar en :class:`~django.db.models.query.QuerySet` med alla objekt i databasen."
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~django.db.models.query.QuerySet.all` returnerar en :class:`~django.db.models.query.QuerySet` av alla objekt i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb6cc6bc4f9cf3c5f8c305f5fde9dcc1:l:sv",
+    "source": {
+      "other": "Retrieving specific objects with filters"
+    },
+    "target": {
+      "other": "Hämta vissa objekt med filter"
+    },
+    "previous_target": {
+      "other": "Hämta specifika objekt med filter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6c3732f2d505ab28ba0431a52ace3e85:l:sv",
+    "source": {
+      "other": "The :class:`~django.db.models.query.QuerySet` returned by :meth:`~django.db.models.query.QuerySet.all` describes all objects in the database table. Usually, though, you'll need to select only a subset of the complete set of objects."
+    },
+    "target": {
+      "other": "Frågeuppsättningen :class:`~django.db.models.query.QuerySet` som :meth:`~django.db.models.query.QuerySet.all` returnerar omfattar alla objekt i databastabellen. Vanligtvis behöver du bara välja en delmängd av dem."
+    },
+    "previous_target": {
+      "other": "Den :class:`~django.db.models.query.QuerySet` som returneras av :meth:`~django.db.models.query.QuerySet.all` beskriver alla objekt i databastabellen. Vanligtvis behöver du dock bara välja en delmängd av den fullständiga uppsättningen objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4279fd70189b2194f5df594e12fce212:l:sv",
+    "source": {
+      "other": "To create such a subset, you refine the initial :class:`~django.db.models.query.QuerySet`, adding filter conditions. The two most common ways to refine a :class:`~django.db.models.query.QuerySet` are:"
+    },
+    "target": {
+      "other": "Skapa en sådan delmängd genom att förfina den ursprungliga :class:`~django.db.models.query.QuerySet` med filtervillkor. De två vanligaste metoderna är:"
+    },
+    "previous_target": {
+      "other": "För att skapa en sådan delmängd förfinar du den ursprungliga :class:`~django.db.models.query.QuerySet` genom att lägga till filtervillkor. De två vanligaste sätten att förfina en :class:`~django.db.models.query.QuerySet` är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd52d78fc885d61f77fc44c4522597fb:l:sv",
+    "source": {
+      "other": "``filter(**kwargs)``"
+    },
+    "target": {
+      "other": "``filter(**kwargs)``"
+    },
+    "previous_target": {
+      "other": "``filter(**kwargs)``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf510fd6121ee610fb1ff51d3bacd6ab:l:sv",
+    "source": {
+      "other": "Returns a new :class:`~django.db.models.query.QuerySet` containing objects that match the given lookup parameters."
+    },
+    "target": {
+      "other": "Returnerar en ny :class:`~django.db.models.query.QuerySet` med objekt som matchar de angivna uppslagsparametrarna."
+    },
+    "previous_target": {
+      "other": "Returnerar en ny :class:`~django.db.models.query.QuerySet` som innehåller objekt som matchar de angivna uppslagsparametrarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c913bd91626d958be8738e30e536ef65:l:sv",
+    "source": {
+      "other": "Returns a new :class:`~django.db.models.query.QuerySet` containing objects that do *not* match the given lookup parameters."
+    },
+    "target": {
+      "other": "Returnerar en ny :class:`~django.db.models.query.QuerySet` med objekt som *inte* matchar de angivna uppslagsparametrarna."
+    },
+    "previous_target": {
+      "other": "Returnerar en ny :class:`~django.db.models.query.QuerySet` som innehåller objekt som *inte* matchar de angivna uppslagsparametrarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:711cd112ccdd2859fc651b80e868b440:l:sv",
+    "source": {
+      "other": "The lookup parameters (``**kwargs`` in the above function definitions) should be in the format described in `Field lookups`_ below."
+    },
+    "target": {
+      "other": "Uppslagsparametrarna (``**kwargs`` i funktionsdefinitionerna ovan) ska följa formatet som beskrivs under `Uppslagningar på fält`_ nedan."
+    },
+    "previous_target": {
+      "other": "Uppslagsparametrarna (``**kwargs`` i ovanstående funktionsdefinitioner) ska vara i det format som beskrivs i `Field lookups`_ nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e46f217218126af0540801ae030c3bb4:l:sv",
+    "source": {
+      "other": "For example, to get a :class:`~django.db.models.query.QuerySet` of blog entries from the year 2006, use :meth:`~django.db.models.query.QuerySet.filter` like so::"
+    },
+    "target": {
+      "other": "Om du till exempel vill hämta en :class:`~django.db.models.query.QuerySet` med blogginlägg från 2006 använder du :meth:`~django.db.models.query.QuerySet.filter` så här::"
+    },
+    "previous_target": {
+      "other": "Om du till exempel vill få en :class:`~django.db.models.query.QuerySet` med bloggposter från år 2006 använder du :meth:`~django.db.models.query.QuerySet.filter` så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:96bdcdde0b117aac33041d7223fbece6:l:sv",
+    "source": {
+      "other": "With the default manager class, it is the same as::"
+    },
+    "target": {
+      "other": "Med standardhanterarklassen motsvarar det här::"
+    },
+    "previous_target": {
+      "other": "Med den förvalda managerklassen är det samma sak som::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:81cf9f3ee67e9ae1f20812743808f328:l:sv",
+    "source": {
+      "other": "Chaining filters"
+    },
+    "target": {
+      "other": "Kedja filter"
+    },
+    "previous_target": {
+      "other": "Kedja filter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b8d7951856f739897daeeb18b042aac0:l:sv",
+    "source": {
+      "other": "The result of refining a :class:`~django.db.models.query.QuerySet` is itself a :class:`~django.db.models.query.QuerySet`, so it's possible to chain refinements together. For example:"
+    },
+    "target": {
+      "other": "När du förfinar en :class:`~django.db.models.query.QuerySet` får du en ny :class:`~django.db.models.query.QuerySet`. Du kan därför kedja flera förfiningar. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Resultatet av att förfina en :class:`~django.db.models.query.QuerySet` är i sig en :class:`~django.db.models.query.QuerySet`, så det är möjligt att kedja förfiningar tillsammans. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a1d6531c64672e958b73814f99ad55bd:l:sv",
+    "source": {
+      "other": "This takes the initial :class:`~django.db.models.query.QuerySet` of all entries in the database, adds a filter, then an exclusion, then another filter. The final result is a :class:`~django.db.models.query.QuerySet` containing all entries with a headline that starts with \"What\", that were published between January 30, 2005, and the current day."
+    },
+    "target": {
+      "other": "Koden utgår från en :class:`~django.db.models.query.QuerySet` med alla poster i databasen, lägger till ett filter, utesluter sedan poster och lägger till ytterligare ett filter. Resultatet är en :class:`~django.db.models.query.QuerySet` med alla poster vars rubrik börjar med ”What” och som publicerades mellan den 30 januari 2005 och dagens datum."
+    },
+    "previous_target": {
+      "other": "Detta tar den ursprungliga :class:`~django.db.models.query.QuerySet` av alla poster i databasen, lägger till ett filter, sedan en uteslutning, sedan ytterligare ett filter. Slutresultatet är en :class:`~django.db.models.query.QuerySet` som innehåller alla poster med en rubrik som börjar med \"What\", som publicerades mellan den 30 januari 2005 och den aktuella dagen."
+    },
+    "readback_verified": true
   }
 ]
