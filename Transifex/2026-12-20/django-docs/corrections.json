@@ -226755,5 +226755,304 @@
       "other": "Returnerar namnet på den testdatabas som skapades."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3b26200223b3ec83fc3053d13a7688bb:l:sv",
+    "source": {
+      "other": "``create_test_db()`` has the side effect of modifying the value of :setting:`NAME` in :setting:`DATABASES` to match the name of the test database."
+    },
+    "target": {
+      "other": "``create_test_db()`` ändrar även värdet för :setting:`NAME` i :setting:`DATABASES` så att det motsvarar testdatabasens namn."
+    },
+    "previous_target": {
+      "other": "``create_test_db()`` har som bieffekt att värdet för :setting:`NAME` i :setting:`DATABASES` ändras så att det motsvarar namnet på testdatabasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0af02dd8999c46ab3eb1770d07b05299:l:sv",
+    "source": {
+      "other": "The ``serialize`` keyword argument is deprecated. Passing ``serialize=True`` would automatically call :func:`serialize_db_to_string` but it was deprecated as it could result in queries against non-test databases during serialization."
+    },
+    "target": {
+      "other": "Nyckelordsargumentet ``serialize`` är föråldrat. Om du skickade ``serialize=True`` anropades :func:`serialize_db_to_string` automatiskt. Argumentet fasades ut eftersom serialiseringen kunde leda till frågor mot databaser som inte var testdatabaser."
+    },
+    "previous_target": {
+      "other": "Nyckelordsargumentet ``serialize`` är utfasat. Att skicka ``serialize=True`` anropade automatiskt :func:`serialize_db_to_string`, men det fasades ut eftersom det kunde resultera i frågor mot databaser som inte är testdatabaser under serialiseringen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3bddb66897fecb070b200cb70128e2a5:l:sv",
+    "source": {
+      "other": "Destroys the database whose name is the value of :setting:`NAME` in :setting:`DATABASES`, and sets :setting:`NAME` to the value of ``old_database_name``."
+    },
+    "target": {
+      "other": "Tar bort databasen vars namn anges av :setting:`NAME` i :setting:`DATABASES` och återställer :setting:`NAME` till värdet i ``old_database_name``."
+    },
+    "previous_target": {
+      "other": "Förstör databasen vars namn är värdet för :setting:`NAME` i :setting:`DATABASES` och anger värdet för ``old_database_name`` i :setting:`NAME`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94e126298124b0d7c7beb8c69e962333:l:sv",
+    "source": {
+      "other": "The ``verbosity`` argument has the same behavior as for :class:`~django.test.runner.DiscoverRunner`."
+    },
+    "target": {
+      "other": "Argumentet ``verbosity`` fungerar på samma sätt som för :class:`~django.test.runner.DiscoverRunner`."
+    },
+    "previous_target": {
+      "other": "Argumentet ``verbosity`` har samma beteende som för :class:`~django.test.runner.DiscoverRunner`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4cad163fae8e4f11224a307bdef9699a:l:sv",
+    "source": {
+      "other": "If the ``keepdb`` argument is ``True``, then the connection to the database will be closed, but the database will not be destroyed."
+    },
+    "target": {
+      "other": "Om argumentet ``keepdb`` är ``True`` stängs anslutningen till databasen, men databasen tas inte bort."
+    },
+    "previous_target": {
+      "other": "Om argumentet ``keepdb`` är ``True`` kommer anslutningen till databasen att stängas, men databasen kommer inte att förstöras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b6c641a6c5b6596a1270a65a940ad99:l:sv",
+    "source": {
+      "other": "Serializes the database into an in-memory JSON string that can be used to restore the database state between tests if the backend doesn't support transactions or if your suite contains test classes with :ref:`serialized_rollback=True <test-case-serialized-rollback>` enabled."
+    },
+    "target": {
+      "other": "Serialiserar databasen till en JSON-sträng i minnet. Strängen kan användas för att återställa databasen mellan tester om backendlösningen inte stöder transaktioner eller om testsviten innehåller testklasser med :ref:`serialized_rollback=True <test-case-serialized-rollback>` aktiverat."
+    },
+    "previous_target": {
+      "other": "Serialiserar databasen till en JSON-sträng i minnet som kan användas för att återställa databastillståndet mellan tester om backend inte stöder transaktioner eller om din svit innehåller testklasser med :ref:`serialized_rollback=True <test-case-serialized-rollback>` aktiverat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e86c390338ff01135b7ecd8ee18755e:l:sv",
+    "source": {
+      "other": "This function should only be called once all test databases have been created as the serialization process could result in queries against non-test databases depending on your :ref:`routing configuration <topics-db-multi-db-routing>`."
+    },
+    "target": {
+      "other": "Anropa funktionen först när alla testdatabaser har skapats. Beroende på :ref:`databasens routningskonfiguration <topics-db-multi-db-routing>` kan serialiseringen annars leda till frågor mot databaser som inte är testdatabaser."
+    },
+    "previous_target": {
+      "other": "Denna funktion bör endast anropas när alla testdatabaser har skapats eftersom serialiseringsprocessen kan resultera i frågor mot databaser som inte är testdatabaser beroende på din :ref:`routingkonfiguration <topics-db-multi-db-routing>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6b5a385768ac097981870d3b4d88511:l:sv",
+    "source": {
+      "other": "Integration with ``coverage.py``"
+    },
+    "target": {
+      "other": "Integrera med ``coverage.py``"
+    },
+    "previous_target": {
+      "other": "Integration med ``coverage.py``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df32b98036eed465a0c97d6721b1af46:l:sv",
+    "source": {
+      "other": "Django can be easily integrated with `coverage.py`_, a tool for measuring code coverage of Python programs. First, install :pypi:`coverage`. Next, run the following from your project folder containing ``manage.py``:"
+    },
+    "target": {
+      "other": "Du kan enkelt integrera Django med `coverage.py`_, ett verktyg som mäter kodtäckning i Python-program. Installera först :pypi:`coverage`. Kör sedan följande kommando från projektkatalogen där ``manage.py`` finns:"
+    },
+    "previous_target": {
+      "other": "Django kan enkelt integreras med `coverage.py`_, ett verktyg för att mäta kodtäckning av Python-program. Först installerar du :pypi:`coverage`. Därefter kör du följande från din projektmapp som innehåller ``manage.py``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:713ede36913f20015aebcf8e2a2a32b5:l:sv",
+    "source": {
+      "other": "This runs your tests and collects coverage data of the executed files in your project. You can see a report of this data by typing following command:"
+    },
+    "target": {
+      "other": "Kommandot kör testerna och samlar in täckningsdata för projektets filer som körs. Visa en rapport över data med följande kommando:"
+    },
+    "previous_target": {
+      "other": "Detta kör dina tester och samlar in täckningsdata för de exekverade filerna i ditt projekt. Du kan se en rapport över dessa data genom att skriva följande kommando:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ee3f9202a2af5f840f2092b9cbcc285b:l:sv",
+    "source": {
+      "other": "Note that some Django code was executed while running tests, but it is not listed here because of the ``source`` flag passed to the previous command."
+    },
+    "target": {
+      "other": "En del Django-kod körs när testerna körs, men visas inte här eftersom flaggan ``source`` skickades med i föregående kommando."
+    },
+    "previous_target": {
+      "other": "Observera att en del Django-kod exekverades när testerna kördes, men den listas inte här på grund av flaggan ``source`` som skickades till föregående kommando."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f710bf3a1f87f141581e41998135eb4f:l:sv",
+    "source": {
+      "other": "For more options like annotated HTML listings detailing missed lines, see the `coverage.py`_ docs."
+    },
+    "target": {
+      "other": "Fler alternativ, till exempel kommenterade HTML-listor som visar vilka rader som inte täcktes, finns i dokumentationen för `coverage.py`_."
+    },
+    "previous_target": {
+      "other": "För fler alternativ, t.ex. kommenterade HTML-listor med information om missade rader, se dokumenten för `coverage.py`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9bb317ee0530b8d6fc9187a582c7d4b4:l:sv",
+    "source": {
+      "other": "Testing in Django"
+    },
+    "target": {
+      "other": "Testning i Django"
+    },
+    "previous_target": {
+      "other": "Testning i Django"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:177acfdc8a1028b0eea838999e3b4dfd:l:sv",
+    "source": {
+      "other": "Automated testing is an extremely useful bug-killing tool for the modern web developer. You can use a collection of tests -- a **test suite** -- to solve, or avoid, a number of problems:"
+    },
+    "target": {
+      "other": "Automatiserade tester är ett mycket användbart verktyg för att hitta fel i modern webbutveckling. Med en samling tester – en **testsvit** – kan du lösa eller förebygga många problem:"
+    },
+    "previous_target": {
+      "other": "Automatiserad testning är ett extremt användbart verktyg för att eliminera buggar för den moderna webbutvecklaren. Du kan använda en samling tester - en **testsvit** - för att lösa eller undvika ett antal problem:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:61c19248f6489c1714c91488a2139cd7:l:sv",
+    "source": {
+      "other": "When you're writing new code, you can use tests to validate your code works as expected."
+    },
+    "target": {
+      "other": "När du skriver ny kod kan du använda tester för att kontrollera att koden fungerar som förväntat."
+    },
+    "previous_target": {
+      "other": "När du skriver ny kod kan du använda tester för att validera att din kod fungerar som förväntat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e11eefb86c3da43e4b4efae8e77e6a1f:l:sv",
+    "source": {
+      "other": "When you're refactoring or modifying old code, you can use tests to ensure your changes haven't affected your application's behavior unexpectedly."
+    },
+    "target": {
+      "other": "När du omstrukturerar eller ändrar befintlig kod kan du använda tester för att försäkra dig om att ändringarna inte oväntat påverkar appens beteende."
+    },
+    "previous_target": {
+      "other": "När du gör en refaktorisering eller modifierar gammal kod kan du använda tester för att säkerställa att dina ändringar inte har påverkat programmets beteende på ett oväntat sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3906480b260ee78150a1cc4aa88fa238:l:sv",
+    "source": {
+      "other": "The preferred way to write tests in Django is using the :mod:`unittest` module built-in to the Python standard library. This is covered in detail in the :doc:`/topics/testing/overview` document."
+    },
+    "target": {
+      "other": "Det rekommenderade sättet att skriva tester i Django är att använda modulen :mod:`unittest` från Pythons standardbibliotek. Mer information finns i dokumentet :doc:`/topics/testing/overview`."
+    },
+    "previous_target": {
+      "other": "Det föredragna sättet att skriva tester i Django är att använda modulen :mod:`unittest` som ingår i Pythons standardbibliotek. Detta behandlas i detalj i dokumentet :doc:`/topics/testing/overview`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bad6d5291b4d2aa5264da66b27f977fc:l:sv",
+    "source": {
+      "other": "You can also use any *other* Python test framework; Django provides an API and tools for that kind of integration. They are described in the :ref:`other-testing-frameworks` section of :doc:`/topics/testing/advanced`."
+    },
+    "target": {
+      "other": "Du kan även använda valfritt *annat* Python-testramverk. Django tillhandahåller ett API och verktyg för sådan integrering. De beskrivs i avsnittet :ref:`other-testing-frameworks` i :doc:`/topics/testing/advanced`."
+    },
+    "previous_target": {
+      "other": "Du kan även använda vilket *annat* Python-testramverk som helst; Django tillhandahåller ett API och verktyg för den typen av integration. De beskrivs i avsnittet :ref:`other-testing-frameworks` i :doc:`/topics/testing/advanced`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe4f97b05f853006c6767dfae3512a45:l:sv",
+    "source": {
+      "other": "Django has a vibrant ecosystem. There are testing and fixtures solutions highlighted on the `Community Ecosystem`_ page. The Django Packages `Testing tools grid`_ has even more options for you!"
+    },
+    "target": {
+      "other": "Django har ett aktivt ekosystem. På sidan `Community Ecosystem`_ finns tips om testlösningar och fixtures. I Django Packages `översikt över testverktyg`_ finns ännu fler alternativ."
+    },
+    "previous_target": {
+      "other": "Django har ett livfullt ekosystem. På sidan `Community Ecosystem`_ finns lösningar för testning och fixtures. Django Packages `Testing tools grid`_ erbjuder ännu fler alternativ!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2069ca8d18806dede722a6e3932ffe4d:l:sv",
+    "source": {
+      "other": "Writing and running tests"
+    },
+    "target": {
+      "other": "Skriv och kör tester"
+    },
+    "previous_target": {
+      "other": "Skriva och köra tester"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7554a05b436a14b76247dd1d7b2e7168:l:sv",
+    "source": {
+      "other": "The :doc:`testing tutorial </intro/tutorial05>`, the :doc:`testing tools reference </topics/testing/tools>`, and the :doc:`advanced testing topics </topics/testing/advanced>`."
+    },
+    "target": {
+      "other": ":doc:`Testhandledningen </intro/tutorial05>`, :doc:`referensen för testverktyg </topics/testing/tools>` och :doc:`avancerad testning </topics/testing/advanced>`."
+    },
+    "previous_target": {
+      "other": ":doc:`testhandledning </intro/tutorial05>`, :doc:`referens för testverktyg </topics/testing/tools>` och :doc:`avancerade testämnen </topics/testing/advanced>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c217c05f762c85095984257c5711f7fb:l:sv",
+    "source": {
+      "other": "This document is split into two primary sections. First, we explain how to write tests with Django. Then, we explain how to run them."
+    },
+    "target": {
+      "other": "Dokumentet har två huvudavsnitt. Först beskriver vi hur du skriver tester med Django och sedan hur du kör dem."
+    },
+    "previous_target": {
+      "other": "Detta dokument är uppdelat i två huvudavsnitt. Först förklarar vi hur man skriver tester med Django. Sedan förklarar vi hur man kör dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1dd19eed2e8bd3aa3471835a578310fc:l:sv",
+    "source": {
+      "other": "Django's unit tests use a Python standard library module: :mod:`unittest`. This module defines tests using a class-based approach."
+    },
+    "target": {
+      "other": "Djangos enhetstester använder :mod:`unittest`, en modul från Pythons standardbibliotek. Modulen definierar tester med klasser."
+    },
+    "previous_target": {
+      "other": "Djangos enhetstester använder en modul från Pythons standardbibliotek: :mod:`unittest`. Denna modul definierar tester med hjälp av ett klassbaserat tillvägagångssätt."
+    },
+    "readback_verified": true
   }
 ]
