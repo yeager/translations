@@ -167722,5 +167722,317 @@
       "other": "Observera också att du bara kan ärva från en generisk vy - det vill säga, bara en föräldraklass kan ärva från :class:`~django.views.generic.base.View` och resten (om någon) bör vara mixins. Att försöka ärva från mer än en klass som ärver från ``View`` - till exempel att försöka använda ett formulär högst upp i en lista och kombinera :class:`~django.views.generic.edit.ProcessFormView` och :class:`~django.views.generic.list.ListView` - kommer inte att fungera som förväntat."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bee3b64c7dc22fe7e12719cc63edef6d:l:sv",
+    "source": {
+      "other": "Handling forms with class-based views"
+    },
+    "target": {
+      "other": "Hantera formulär med klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Hantera formulär med klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:331216e92b40a9140ee7c8ca078bbeb1:l:sv",
+    "source": {
+      "other": "A basic function-based view that handles forms may look something like this::"
+    },
+    "target": {
+      "other": "En enkel funktionsbaserad vy som hanterar formulär kan se ut så här::"
+    },
+    "previous_target": {
+      "other": "En grundläggande funktionsbaserad vy som hanterar formulär kan se ut ungefär så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4929003a6e75597702f3e1fadd4351d0:l:sv",
+    "source": {
+      "other": "A similar class-based view might look like::"
+    },
+    "target": {
+      "other": "En motsvarande klassbaserad vy kan se ut så här::"
+    },
+    "previous_target": {
+      "other": "En liknande klassbaserad vy kan se ut på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cbea35650a25877902e0606531dd8671:l:sv",
+    "source": {
+      "other": "This is a minimal case, but you can see that you would then have the option of customizing this view by overriding any of the class attributes, e.g. ``form_class``, via URLconf configuration, or subclassing and overriding one or more of the methods (or both!)."
+    },
+    "target": {
+      "other": "Det här är ett minimalt exempel, men det visar hur du kan anpassa vyn genom att åsidosätta klassattribut, till exempel ``form_class``, i URL-konfigurationen eller genom att ärva från klassen och åsidosätta en eller flera metoder. Du kan även göra båda."
+    },
+    "previous_target": {
+      "other": "Detta är ett minimifall, men du kan se att du då skulle ha möjlighet att anpassa den här vyn genom att åsidosätta något av klassattributen, t.ex. ``form_class``, via URLconf-konfiguration, eller subklassa och åsidosätta en eller flera av metoderna (eller båda!)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa76c519671da817bbcd98c879ca53b5:l:sv",
+    "source": {
+      "other": "Decorating class-based views"
+    },
+    "target": {
+      "other": "Dekorera klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Dekorera klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62b05a621d4eca08341c8b626cf0854b:l:sv",
+    "source": {
+      "other": "The extension of class-based views isn't limited to using mixins. You can also use decorators. Since class-based views aren't functions, decorating them works differently depending on if you're using ``as_view()`` or creating a subclass."
+    },
+    "target": {
+      "other": "Du kan utöka klassbaserade vyer med dekoratorer, inte bara med mixin-klasser. Eftersom klassbaserade vyer inte är funktioner skiljer sig tillvägagångssättet åt beroende på om du använder ``as_view()`` eller skapar en underklass."
+    },
+    "previous_target": {
+      "other": "Utökningen av klassbaserade vyer är inte begränsad till att använda mixins. Du kan också använda dekoratorer. Eftersom klassbaserade vyer inte är funktioner fungerar dekorering av dem olika beroende på om du använder ``as_view()`` eller skapar en subklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9be5d8055a5ad2284a3e1d48f1920685:l:sv",
+    "source": {
+      "other": "Decorating in URLconf"
+    },
+    "target": {
+      "other": "Dekorera i URL-konfigurationen"
+    },
+    "previous_target": {
+      "other": "Dekorera i URLconf"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7a5c63fc6881c5b4f44a7bc575f757ab:l:sv",
+    "source": {
+      "other": "You can adjust class-based views by decorating the result of the :meth:`~django.views.generic.base.View.as_view` method. The easiest place to do this is in the URLconf where you deploy your view::"
+    },
+    "target": {
+      "other": "Du kan anpassa klassbaserade vyer genom att dekorera resultatet från metoden :meth:`~django.views.generic.base.View.as_view`. Enklast gör du det i URL-konfigurationen där vyn kopplas in::"
+    },
+    "previous_target": {
+      "other": "Du kan justera klassbaserade vyer genom att dekorera resultatet av :meth:`~django.views.generic.base.View.as_view`-metoden. Det enklaste stället att göra detta är i URLconf där du distribuerar din vy::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5464ff16a8c60ba8f269477d1e800349:l:sv",
+    "source": {
+      "other": "This approach applies the decorator on a per-instance basis. If you want every instance of a view to be decorated, you need to take a different approach."
+    },
+    "target": {
+      "other": "Då tillämpas dekoratorn på varje enskild vyinstans. Om alla instanser ska dekoreras använder du en annan metod."
+    },
+    "previous_target": {
+      "other": "Denna metod tillämpar dekoratorn per instans. Om du vill att varje instans av en vy ska dekoreras måste du använda ett annat tillvägagångssätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41e57fe8c3f1be6b734807fa43d0f77f:l:sv",
+    "source": {
+      "other": "Decorating the class"
+    },
+    "target": {
+      "other": "Dekorera klassen"
+    },
+    "previous_target": {
+      "other": "Inredning av klassen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ef38df2b9c06874eb1f0db25f18490bc:l:sv",
+    "source": {
+      "other": "To decorate every instance of a class-based view, you need to decorate the class definition itself. To do this you apply the decorator to the :meth:`~django.views.generic.base.View.dispatch` method of the class."
+    },
+    "target": {
+      "other": "Om alla instanser av en klassbaserad vy ska dekoreras måste du dekorera själva klassdefinitionen. Gör detta genom att tillämpa dekoratorn på klassens metod :meth:`~django.views.generic.base.View.dispatch`."
+    },
+    "previous_target": {
+      "other": "För att dekorera varje instans av en klassbaserad vy måste du dekorera själva klassdefinitionen. För att göra detta tillämpar du dekoratorn på klassens :meth:`~django.views.generic.base.View.dispatch`-metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:855ec47cfce212f4d2bd6457314d5219:l:sv",
+    "source": {
+      "other": "A method on a class isn't quite the same as a standalone function, so you can't just apply a function decorator to the method -- you need to transform it into a method decorator first. The ``method_decorator`` decorator transforms a function decorator into a method decorator so that it can be used on an instance method. For example::"
+    },
+    "target": {
+      "other": "En metod i en klass är inte riktigt samma sak som en fristående funktion. Därför kan du inte tillämpa en funktionsdekorator direkt på metoden. Först måste du omvandla den till en metoddekorator. Dekoratorn ``method_decorator`` gör om en funktionsdekorator så att den kan användas på en instansmetod. Till exempel::"
+    },
+    "previous_target": {
+      "other": "En metod i en klass är inte riktigt samma sak som en fristående funktion, så du kan inte bara använda en funktionsdekorator på metoden - du måste först omvandla den till en metoddekorator. Dekoratorn ``method_decorator`` omvandlar en funktionsdekorator till en metoddekorator så att den kan användas på en instansmetod. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:215821eff42ae6f4d57323e556ef6787:l:sv",
+    "source": {
+      "other": "Or, more succinctly, you can decorate the class instead and pass the name of the method to be decorated as the keyword argument ``name``::"
+    },
+    "target": {
+      "other": "Du kan även dekorera klassen direkt och ange namnet på metoden som ska dekoreras med nyckelordsargumentet ``name``::"
+    },
+    "previous_target": {
+      "other": "Eller, mer kortfattat, du kan dekorera klassen istället och skicka namnet på den metod som ska dekoreras som nyckelordsargumentet ``name``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3489b0d9b45286a5be22020839722633:l:sv",
+    "source": {
+      "other": "If you have a set of common decorators used in several places, you can define a list or tuple of decorators and use this instead of invoking ``method_decorator()`` multiple times. These two classes are equivalent::"
+    },
+    "target": {
+      "other": "Om du använder samma dekoratorer på flera ställen kan du samla dem i en lista eller tupel och använda den i stället för att anropa ``method_decorator()`` flera gånger. Följande två klasser är likvärdiga::"
+    },
+    "previous_target": {
+      "other": "Om du har en uppsättning vanliga dekoratorer som används på flera ställen kan du definiera en lista eller tupel av dekoratorer och använda detta istället för att anropa ``method_decorator()`` flera gånger. Dessa två klasser är likvärdiga::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:23f5bfc3f2d77102a79ebb3cca3ce80f:l:sv",
+    "source": {
+      "other": "The decorators will process a request in the order they are passed to the decorator. In the example, ``never_cache()`` will process the request before ``login_required()``."
+    },
+    "target": {
+      "other": "Dekoratorerna hanterar begäran i den ordning de anges. I exemplet hanterar ``never_cache()`` begäran före ``login_required()``."
+    },
+    "previous_target": {
+      "other": "Dekoratörerna behandlar en begäran i den ordning som de skickas till dekoratören. I exemplet kommer ``never_cache()`` att bearbeta begäran före ``login_required()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1ed5ee7b231bcac907de2f3ce1d78945:l:sv",
+    "source": {
+      "other": "In this example, every instance of ``ProtectedView`` will have login protection. These examples use ``login_required``, however, the same behavior can be obtained by using :class:`~django.contrib.auth.mixins.LoginRequiredMixin`."
+    },
+    "target": {
+      "other": "I det här exemplet skyddas varje instans av ``ProtectedView`` med inloggningskrav. Exemplet använder ``login_required``, men du får samma resultat med :class:`~django.contrib.auth.mixins.LoginRequiredMixin`."
+    },
+    "previous_target": {
+      "other": "I det här exemplet kommer varje instans av ``ProtectedView`` att ha inloggningsskydd. Dessa exempel använder ``login_required``, men samma beteende kan erhållas genom att använda :class:`~django.contrib.auth.mixins.LoginRequiredMixin`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e1412775fa786dcb4409dadee19dc0c:l:sv",
+    "source": {
+      "other": "``method_decorator`` passes ``*args`` and ``**kwargs`` as parameters to the decorated method on the class. If your method does not accept a compatible set of parameters it will raise a ``TypeError`` exception."
+    },
+    "target": {
+      "other": "``method_decorator`` skickar ``*args`` och ``**kwargs`` som argument till den dekorerade metoden i klassen. Om metoden inte tar emot en kompatibel uppsättning argument utlöses ett undantag av typen ``TypeError``."
+    },
+    "previous_target": {
+      "other": "``method_decorator`` skickar ``*args`` och ``**kwargs`` som parametrar till den dekorerade metoden på klassen. Om din metod inte accepterar en kompatibel uppsättning parametrar kommer den att ge upphov till ett ``TypeError`` undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:689cd8cde4249356e53df66cb98d07cd:l:sv",
+    "source": {
+      "other": "Using mixins with class-based views"
+    },
+    "target": {
+      "other": "Använd mixin-klasser med klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Använda mixins med klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b22a8bf2877582826a19b191f1c28bfd:l:sv",
+    "source": {
+      "other": "This is an advanced topic. A working knowledge of :doc:`Django's class-based views </topics/class-based-views/index>` is advised before exploring these techniques."
+    },
+    "target": {
+      "other": "Det här är ett avancerat ämne. Innan du går vidare bör du ha praktiska kunskaper om :doc:`Djangos klassbaserade vyer </topics/class-based-views/index>`."
+    },
+    "previous_target": {
+      "other": "Detta är ett avancerat ämne. Du bör ha praktiska kunskaper om :doc:`Djangos klassbaserade vyer </topics/class-based-views/index>` innan du utforskar dessa tekniker."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a60d4eb8a2a51afd8230605d2f5ae5b2:l:sv",
+    "source": {
+      "other": "Django's built-in class-based views provide a lot of functionality, but some of it you may want to use separately. For instance, you may want to write a view that renders a template to make the HTTP response, but you can't use :class:`~django.views.generic.base.TemplateView`; perhaps you need to render a template only on ``POST``, with ``GET`` doing something else entirely. While you could use :class:`~django.template.response.TemplateResponse` directly, this will likely result in duplicate code."
+    },
+    "target": {
+      "other": "Djangos inbyggda klassbaserade vyer har många funktioner, men ibland vill du använda delar av dem separat. Du kanske till exempel vill skriva en vy som renderar en mall till ett HTTP-svar, men inte kan använda :class:`~django.views.generic.base.TemplateView`. Kanske ska mallen bara renderas vid ``POST``, medan ``GET`` gör något helt annat. Du kan använda :class:`~django.template.response.TemplateResponse` direkt, men då riskerar du att duplicera kod."
+    },
+    "previous_target": {
+      "other": "Djangos inbyggda klassbaserade vyer ger en hel del funktionalitet, men en del av den kanske du vill använda separat. Till exempel kanske du vill skriva en vy som renderar en mall för att skapa HTTP-svaret, men du kan inte använda :class:`~django.views.generic.base.TemplateView`; kanske behöver du bara rendera en mall på ``POST``, med ``GET`` som gör något helt annat. Även om du kan använda :class:`~django.template.response.TemplateResponse` direkt, kommer detta sannolikt att resultera i duplicerad kod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85afa4db0c66249cd4e2e4f51af37225:l:sv",
+    "source": {
+      "other": "For this reason, Django also provides a number of mixins that provide more discrete functionality. Template rendering, for instance, is encapsulated in the :class:`~django.views.generic.base.TemplateResponseMixin`. The Django reference documentation contains :doc:`full documentation of all the mixins</ref/class-based-views/mixins>`."
+    },
+    "target": {
+      "other": "Därför tillhandahåller Django även flera mixin-klasser med mer avgränsade funktioner. Mallrendering hanteras till exempel av :class:`~django.views.generic.base.TemplateResponseMixin`. Djangos referensdokumentation innehåller en :doc:`fullständig beskrivning av alla mixin-klasser </ref/class-based-views/mixins>`."
+    },
+    "previous_target": {
+      "other": "Av denna anledning tillhandahåller Django också ett antal mixins som ger mer diskret funktionalitet. Mallrendering, till exempel, är inkapslad i :class:`~django.views.generic.base.TemplateResponseMixin`. Djangos referensdokumentation innehåller :doc:`full dokumentation av alla mixins</ref/class-based-views/mixins>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:06f2904affaf038afbb738f1246f4b88:l:sv",
+    "source": {
+      "other": "Context and template responses"
+    },
+    "target": {
+      "other": "Kontext och mallsvar"
+    },
+    "previous_target": {
+      "other": "Sammanhang och svarsmallar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c876216cb7067362884e9e417bdc3e05:l:sv",
+    "source": {
+      "other": "Two central mixins are provided that help in providing a consistent interface to working with templates in class-based views."
+    },
+    "target": {
+      "other": "Två centrala mixin-klasser ger ett enhetligt gränssnitt för arbete med mallar i klassbaserade vyer."
+    },
+    "previous_target": {
+      "other": "Två centrala mixins tillhandahålls som hjälper till att tillhandahålla ett konsekvent gränssnitt för att arbeta med mallar i klassbaserade vyer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0e1bb3de121ae03129d67381469c97de:l:sv",
+    "source": {
+      "other": "Every built in view which returns a :class:`~django.template.response.TemplateResponse` will call the :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` method that ``TemplateResponseMixin`` provides. Most of the time this will be called for you (for instance, it is called by the ``get()`` method implemented by both :class:`~django.views.generic.base.TemplateView` and :class:`~django.views.generic.detail.DetailView`); similarly, it's unlikely that you'll need to override it, although if you want your response to return something not rendered via a Django template then you'll want to do it. For an example of this, see the :ref:`JSONResponseMixin example <jsonresponsemixin-example>`."
+    },
+    "target": {
+      "other": "Alla inbyggda vyer som returnerar en :class:`~django.template.response.TemplateResponse` anropar metoden :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` från ``TemplateResponseMixin``. Oftast anropas den automatiskt, till exempel av ``get()`` i :class:`~django.views.generic.base.TemplateView` och :class:`~django.views.generic.detail.DetailView`. Du behöver sällan åsidosätta metoden, men gör det om svaret ska innehålla något som inte renderas med en Django-mall. Se :ref:`exemplet med JSONResponseMixin <jsonresponsemixin-example>`."
+    },
+    "previous_target": {
+      "other": "Varje inbyggd vy som returnerar en :class:`~django.template.response.TemplateResponse` anropar metoden :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` som ``TemplateResponseMixin`` tillhandahåller. För det mesta anropas den åt dig (den anropas till exempel av metoden ``get()`` som implementeras av både :class:`~django.views.generic.base.TemplateView` och :class:`~django.views.generic.detail.DetailView`); på samma sätt är det osannolikt att du behöver åsidosätta den. Om du däremot vill att ditt svar ska returnera något som inte renderas via en Django-mall behöver du göra det. Se :ref:`exemplet med JSONResponseMixin <jsonresponsemixin-example>` för ett exempel."
+    },
+    "readback_verified": true
   }
 ]
