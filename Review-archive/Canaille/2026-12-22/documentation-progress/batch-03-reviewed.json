@@ -1,0 +1,202 @@
+[
+  {
+    "msgid": "Photo uploads were only checked on their file extension. A SVG file renamed with a ``.jpg`` extension was served inline. Photos that cannot be served as images are now downloaded instead of being rendered.",
+    "msgstr": "Fotoöverföringar kontrollerades bara utifrån filändelsen. En SVG-fil som bytt namn till ``.jpg`` visades direkt i webbläsaren. Foton som inte kan visas som bilder laddas nu ned i stället."
+  },
+  {
+    "msgid": "Canaille requires Authlib 1.9.1, which fixes several security issues.",
+    "msgstr": "Canaille kräver Authlib 1.9.1, som åtgärdar flera säkerhetsproblem."
+  },
+  {
+    "msgid": "[0.3.6] - 2026-08-04",
+    "msgstr": "[0.3.6] – 2026-08-04"
+  },
+  {
+    "msgid": "Client secret expiration dates are displayed and editable in the client administration page. Clients cannot authenticate with an expired secret anymore.",
+    "msgstr": "Klienthemligheters utgångsdatum visas och kan redigeras på sidan för klientadministration. Klienter kan inte längre autentisera sig med en utgången hemlighet."
+  },
+  {
+    "msgid": "Client secrets can be renewed from the client administration page.",
+    "msgstr": "Klienthemligheter kan förnyas från sidan för klientadministration."
+  },
+  {
+    "msgid": "``canaille jwt registration`` has a ``--client-id`` option to choose the identifier of the client to register, so it is known before the client registers itself.",
+    "msgstr": "Kommandot ``canaille jwt registration`` har fått alternativet ``--client-id`` för att välja identifieraren för klienten som ska registreras, så att den är känd innan klienten registrerar sig."
+  },
+  {
+    "msgid": "``canaille jwt registration`` and ``canaille jwt management`` have a ``--json`` option that displays the client identifier and the endpoint to use along with the token.",
+    "msgstr": "Kommandona ``canaille jwt registration`` och ``canaille jwt management`` har fått alternativet ``--json`` som visar klientidentifieraren och den ändpunkt som ska användas tillsammans med token."
+  },
+  {
+    "msgid": ":rfc:`RFC7592 <7592>` registration access tokens were not bound to the client they were issued for.",
+    "msgstr": ":rfc:`Registreringstoken för åtkomst enligt RFC7592 <7592>` var inte bundna till klienten de utfärdades för."
+  },
+  {
+    "msgid": "``canaille jwt management`` issued tokens for unregistered clients, and ``canaille jwt registration`` for already registered ones, although the endpoints reject both.",
+    "msgstr": "``canaille jwt management`` utfärdade token för oregistrerade klienter och ``canaille jwt registration`` för redan registrerade klienter, trots att ändpunkterna avvisar båda fallen."
+  },
+  {
+    "msgid": "Client registration and management tokens signed with the ``none`` algorithm were accepted, so anyone could forge one.",
+    "msgstr": "Registrerings- och hanteringstoken för klienter som signerats med algoritmen ``none`` godtogs, vilket gjorde att vem som helst kunde förfalska dem."
+  },
+  {
+    "msgid": "Client registration and management tokens signed with an inactive key are now accepted, so a key rotation does not invalidate the tokens issued before it.",
+    "msgstr": "Registrerings- och hanteringstoken för klienter som signerats med en inaktiv nyckel godtas nu, så en nyckelrotation ogiltigförklarar inte token som utfärdats tidigare."
+  },
+  {
+    "msgid": "``DYNAMIC_CLIENT_REGISTRATION_OPEN`` also disabled the authentication of the :rfc:`RFC7592 <7592>` client management endpoint, which could then be used without any token. It now only covers the registration of new clients.",
+    "msgstr": "``DYNAMIC_CLIENT_REGISTRATION_OPEN`` inaktiverade även autentiseringen av ändpunkten för klienthantering enligt :rfc:`RFC7592 <7592>`, som då kunde användas utan token. Inställningen gäller nu endast registrering av nya klienter."
+  },
+  {
+    "msgid": "Dynamically registered clients had their ``client_secret_expires_at`` set to 1970-01-01 instead of being left empty.",
+    "msgstr": "Utgångsdatumet för dynamiskt registrerade klienters ``client_secret_expires_at`` sattes till 1970-01-01 i stället för att lämnas tomt."
+  },
+  {
+    "msgid": "[0.3.5] - 2026-07-30",
+    "msgstr": "[0.3.5] – 2026-07-30"
+  },
+  {
+    "msgid": "Server signing keys are imported once instead of at every use, which made pages and endpoints reading them slow with large RSA keys.",
+    "msgstr": "Serverns signeringsnycklar importeras nu en gång i stället för vid varje användning. Tidigare blev sidor och ändpunkter som läste nycklarna långsamma när RSA-nycklarna var stora."
+  },
+  {
+    "msgid": "[0.3.4] - 2026-07-22",
+    "msgstr": "[0.3.4] – 2026-07-22"
+  },
+  {
+    "msgid": "``canaille jwk export`` command to export the public part of the server signing keys, as JSON metadata or as PEM, for external JWT validators that verify tokens locally.",
+    "msgstr": "Kommandot ``canaille jwk export`` exporterar den offentliga delen av serverns signeringsnycklar som JSON-metadata eller PEM, för externa JWT-validerare som verifierar token lokalt."
+  },
+  {
+    "msgid": "move tomlkit dependency from the front to the oidc extra",
+    "msgstr": "Flytta beroendet tomlkit från tillägget front till tillägget oidc"
+  },
+  {
+    "msgid": "[0.3.3] - 2026-07-01",
+    "msgstr": "[0.3.3] – 2026-07-01"
+  },
+  {
+    "msgid": "Duplicate scope values in a request are now deduplicated instead of making token/authorization code storage fail (e.g. on the LDAP backend).",
+    "msgstr": "Dubbla omfångsvärden i en begäran dedupliceras nu i stället för att orsaka fel när token eller auktoriseringskoder lagras, till exempel med LDAP-serverdelen."
+  },
+  {
+    "msgid": "[0.3.2] - 2026-07-01",
+    "msgstr": "[0.3.2] – 2026-07-01"
+  },
+  {
+    "msgid": "Unexpected errors on the OIDC endpoints are now logged instead of being silently swallowed, so they are reported to error monitoring such as Sentry.",
+    "msgstr": "Oväntade fel på OIDC-ändpunkterna loggas nu i stället för att tyst ignoreras, så att de rapporteras till felövervakning som Sentry."
+  },
+  {
+    "msgid": "[0.3.1] - 2026-06-22",
+    "msgstr": "[0.3.1] – 2026-06-22"
+  },
+  {
+    "msgid": "CLI commands now report unknown model names with a clean error instead of crashing.",
+    "msgstr": "CLI-kommandon rapporterar nu okända modellnamn med ett tydligt fel i stället för att krascha."
+  },
+  {
+    "msgid": "``dump``/``restore`` round-trip now preserves binary attributes such as user photos.",
+    "msgstr": "En testrunda med ``dump`` och ``restore`` bevarar nu binära attribut, till exempel användarfoton."
+  },
+  {
+    "msgid": "[0.3.0] - 2026-06-19",
+    "msgstr": "[0.3.0] – 2026-06-19"
+  },
+  {
+    "msgid": "OIDC RP-Initiated Logout support. :issue:`157`",
+    "msgstr": "Stöd för OIDC RP-initierad utloggning. :issue:`157`"
+  },
+  {
+    "msgid": "HTMX page loading indicator displayed during in-flight requests.",
+    "msgstr": "En laddningsindikator från HTMX visas medan en begäran behandlas."
+  },
+  {
+    "msgid": "[0.2.7] - 2026-04-14",
+    "msgstr": "[0.2.7] – 2026-04-14"
+  },
+  {
+    "msgid": "LDAP default timeout. A default timeout of 0 would fail if server don't instantly respond.",
+    "msgstr": "Standardtidsgräns för LDAP. En standardtidsgräns på 0 orsakade fel om servern inte svarade omedelbart."
+  },
+  {
+    "msgid": "[0.2.6] - 2026-04-14",
+    "msgstr": "[0.2.6] – 2026-04-14"
+  },
+  {
+    "msgid": "OIDC ``picture`` and SCIM ``photos`` claims now return absolute URLs.",
+    "msgstr": "Anspråken OIDC ``picture`` och SCIM ``photos`` returnerar nu absoluta URL:er."
+  },
+  {
+    "msgid": "[0.2.5] - 2026-04-13",
+    "msgstr": "[0.2.5] – 2026-04-13"
+  },
+  {
+    "msgid": "SQL database configuration parameters.",
+    "msgstr": "Konfigurationsparametrar för SQL-databaser."
+  },
+  {
+    "msgid": "Pooled LDAP connection support.",
+    "msgstr": "Stöd för poolade LDAP-anslutningar."
+  },
+  {
+    "msgid": "``Backend.count()`` method for efficient entry counting.",
+    "msgstr": "Metoden ``Backend.count()`` för effektiv räkning av poster."
+  },
+  {
+    "msgid": "SCIM ``totalResults`` now returns the total number of matching entries instead of the page size.",
+    "msgstr": "SCIM ``totalResults`` returnerar nu det totala antalet matchande resultat i stället för sidstorleken."
+  },
+  {
+    "msgid": "Logo embedded in emails is now read from disk for application-local URLs instead of being fetched through an HTTP loopback. Fixes a hang when sending mail with the default ``EagerBroker`` on a single-threaded server :issue:`340`",
+    "msgstr": "Logotypen som bäddas in i e-postmeddelanden läses nu från disk för programlokala URL:er i stället för att hämtas via en HTTP-loopbackanslutning. Åtgärdar ett låsningstillstånd när e-post skickas med standardinställningen ``EagerBroker`` på en server med en enda tråd :issue:`340`"
+  },
+  {
+    "msgid": "[0.2.4] - 2026-04-08",
+    "msgstr": "[0.2.4] – 2026-04-08"
+  },
+  {
+    "msgid": "SCIM ``attributes`` and ``excludedAttributes`` query parameter support.",
+    "msgstr": "Stöd för SCIM-frågeparametrarna ``attributes`` och ``excludedAttributes``."
+  },
+  {
+    "msgid": "SCIM ``POST /.search`` endpoint.",
+    "msgstr": "SCIM-ändpunkten ``POST /.search``."
+  },
+  {
+    "msgid": "SCIM ETags support. :pr:`335`",
+    "msgstr": "Stöd för SCIM ETag. :pr:`335`"
+  },
+  {
+    "msgid": "Allow access to SCIM endpoints with admin access tokens. :pr:`336`",
+    "msgstr": "Tillåt åtkomst till SCIM-ändpunkter med administratörsåtkomsttoken. :pr:`336`"
+  },
+  {
+    "msgid": "SCIM ``/Me`` endpoint. :pr:`336`",
+    "msgstr": "SCIM-ändpunkten ``/Me``. :pr:`336`"
+  },
+  {
+    "msgid": "[0.2.3] - 2026-03-24",
+    "msgstr": "[0.2.3] – 2026-03-24"
+  },
+  {
+    "msgid": "SCIM server no longer crashes with a 500 error when querying or patching users that have a profile photo.",
+    "msgstr": "SCIM-servern kraschar inte längre med ett 500-fel när användare med profilfoto efterfrågas eller ändras."
+  },
+  {
+    "msgid": "SCIM server no longer returns an ``invalidSyntax`` error when a user has an empty ``profile_url``.",
+    "msgstr": "SCIM-servern returnerar inte längre felet ``invalidSyntax`` när en användare har en tom ``profile_url``."
+  },
+  {
+    "msgid": "[0.2.2] - 2026-03-20",
+    "msgstr": "[0.2.2] – 2026-03-20"
+  },
+  {
+    "msgid": "``ui_locales_supported`` in OIDC well-known now uses BCP 47 language tags (hyphens) instead of POSIX locale codes (underscores).",
+    "msgstr": "``ui_locales_supported`` i OIDC:s välkända metadata använder nu BCP 47-språktaggar (bindestreck) i stället för POSIX-lokalkoder (understreck)."
+  },
+  {
+    "msgid": "[0.2.1] - 2026-02-25",
+    "msgstr": "[0.2.1] – 2026-02-25"
+  }
+]

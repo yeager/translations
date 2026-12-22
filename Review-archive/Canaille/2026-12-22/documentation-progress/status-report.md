@@ -1,27 +1,39 @@
 # Canaille Documentation – svensk översättning (pågående)
 
-Kontrollerad 2026-12-22. Projektets aktuella release är 0.4.5 från 2026-11-19. `documentation` är en olåst PO-komponent på `main`. Projektinstruktionen säger att endast kompletta översättningar ska sammanfogas.
+Kontrollerad 2026-12-22. Senaste release före arbetet: Canaille 0.4.5, 2026-11-19. `documentation` är en olåst PO-komponent på `main`. Projektinstruktionen säger att endast kompletta översättningar ska sammanfogas.
 
 ## Status
 
 - Weblate före arbetet: 46/2 849 översatta, 0 fuzzy, 0 felande kontroller.
-- Lokalt efter batch 01: 96/2 849 översatta, 0 fuzzy; 50 nya strängar har granskats och 1 av de 46 befintliga översättningarna har rättats (`Policy URI` → `URI till integritetspolicy`).
-- Serverfilen är inte uppdaterad: ofullständiga översättningar skickas inte in.
-- 2 753 strängar återstår lokalt. Alla källrader behålls i `remaining-entries.json`.
+- Lokalt: 196/2 849 översatta, 0 fuzzy; 150 nya strängar kompletterade och 1 befintlig sträng rättad (`Policy URI` → `URI till integritetspolicy`).
+- 2 653 strängar återstår. Inga ändringar har skickats till Weblate eftersom projektet vill sammanfoga kompletta översättningar.
+- Hela ursprungliga källfilen och svenska filen hämtades en gång före arbetet i dagens mapp. `sv-working.po` är den granskade filen hittills.
 
-## Batch 01
+## Batchar
 
-Batchen täcker de första 50 tomma posterna i versionshistoriken. Den bevarar RST-länkar, roller, kodvärden, RFC-/issue-referenser, URL:er och tekniska versioner.
+### Batch 01
 
-- `msgfmt --check --check-format`: godkänd.
-- `l10n-lint` utan `--gtk`, med referens-POT och Canaille-ordlista: 0 fel och 0 varningar bland översatta rader (2 informativa gränstecken-notiser när svensk text börjar före en RST-roll/kodmarkering).
-- Jämförelse av platshållare, RST-markup, URL:er, radbrytningar och understreck: 0 avvikelser i 96 fyllda strängar.
-- Stavningskontroll körd med `hunspell -d sv_SE`; okända tekniska termer och sammansättningar listas i `hunspell-progress-unknown.txt` för fortsatt manuell genomgång.
+50 nya strängar. `msgfmt --check --check-format` godkänd. `l10n-lint` utan `--gtk`: 0 fel och 0 varningar, 2 informationsnotiser om naturliga gränser mellan svensk text och RST-markup. Jämförelse av platshållare, RST-struktur, URL:er och radbrytningar: 0 avvikelser.
+
+### Batch 02
+
+50 nya strängar om SCIM/OIDC-fel och säkerhetsrättningar. `msgfmt --check --check-format` godkänd. `l10n-lint`: 0 fel och 0 varningar; 2 informationsnotiser. Källans kolon och semikolon i listfragment behölls.
+
+### Batch 03
+
+50 nya strängar om säkerhetsrättningar och äldre versionshistorik. Två formuleringar ändrades efter QA: en punkt togs bort där källan är ett fragment och `scope` ändrades till `omfång` enligt ordlistan. `msgfmt --check --check-format` och `l10n-lint` godkända (0 fel, 0 varningar, 7 informationsnotiser). Strukturell jämförelse av RST-roller och mål, kodliteraler, URL:er, platshållare och radbrytningar: 0 avvikelser.
+
+## Granskningsverktyg
+
+- `hunspell` med `tools/hunspell-sv/sv_SE`: körd på alla 196 översatta poster. Okända ord finns i `hunspell-progress-unknown.txt`; de innehåller många produktnamn, API-identifierare och tekniska sammansättningar och granskas manuellt innan någon stavningsändring.
+- `svlang check`: naturlighetspoäng 5,7/10 och 3 signaler. Två långa meningar ligger i källans tekniska ändringslogg; fem träffar på `issue` kommer från RST-rollen `:issue:` och ska bevaras som markup. `svlang skrivregler --enable-interpunktion`: inga skrivregelfel.
+- TBX-filen parsades som XML. Terminologikontroll körs via Canaille-ordlistan i `l10n-lint`; inga terminologifel efter rättningen av `scope` till `omfång`.
+- Avsiktliga RST-länktitlar får lokaliseras, medan rollnamn och tekniska mål bevaras. Egen strukturanalys verifierar dem separat.
 
 ## Filer
 
-`doc.pot` och `sv-before.po` är dagens fullständiga originalnedladdningar. `sv-working.po` innehåller arbetet hittills. `batch-01-reviewed.json`, `structural-progress.json`, `l10n-batch-01.json`, `preflight.json` och `release-status.json` dokumenterar urval och kontroller.
+`doc.pot` och `sv-before.po` är dagens fullständiga original. `sv-working.po` innehåller lokalt arbete. `batch-01-reviewed.json`, `batch-02-reviewed.json`, `batch-03-reviewed.json`, `preflight.json`, lintresultat, Hunspell-lista, svlang-resultat, glossary och TBX finns i samma mapp.
 
 ## Blockerare
 
-Inga externa blockerare. Komponenten är ofärdig lokalt; uppladdning väntar tills samtliga 2 803 tomma strängar är översatta och hela filen har validerats.
+Komponenten är ännu ofullständig lokalt. Projektets krav på kompletta översättningar blockerar uppladdning tills alla 2 803 tomma poster har översatts och hela filen har validerats.

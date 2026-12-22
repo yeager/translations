@@ -87,7 +87,8 @@ msgid ""
 "SCIM group names can be changed, and group members can be sent without "
 "``$ref``."
 msgstr ""
-"SCIM-gruppers namn kan ändras, och gruppmedlemmar kan skickas utan ``$ref``."
+"Namnen på SCIM-grupper kan ändras, och gruppmedlemmar kan skickas utan "
+"``$ref``."
 
 #: ../../CHANGES.rst:13 ../../CHANGES.rst:28 ../../CHANGES.rst:42
 #: ../../CHANGES.rst:135 ../../CHANGES.rst:238 ../../CHANGES.rst:250
@@ -169,8 +170,8 @@ msgid ""
 "requests. They now answer with an ``insecure_transport`` error, and a "
 "warning is logged."
 msgstr ""
-"OAuth-ändpunkter svarade med ett internt serverfel på vanliga HTTP-anrop. Nu"
-" svarar de med felet ``insecure_transport`` och en varning loggas."
+"OAuth-ändpunkter svarade med ett internt serverfel på okrypterade HTTP-"
+"anrop. Nu svarar de med felet ``insecure_transport`` och en varning loggas."
 
 #: ../../CHANGES.rst:16 c504bf7e140744c9a9bb3dfe5c5d9940
 msgid ""
@@ -384,9 +385,9 @@ msgid ""
 ":rfc:`OAuth 2.0 Device Authorization Grant <8628>` support, for devices with"
 " limited input capabilities (smart TVs, consoles, CLI tools…)."
 msgstr ""
-"Stöd för :rfc:`OAuth 2.0-enhetsauktorisering <8628>` för enheter med "
-"begränsade inmatningsmöjligheter (smart-tv-apparater, spelkonsoler och CLI-"
-"verktyg …)."
+"Stöd för :rfc:`OAuth 2.0:s auktoriseringsflöde för enheter <8628>` för "
+"enheter med begränsade inmatningsmöjligheter (smart-tv-apparater, "
+"spelkonsoler och CLI-verktyg …)."
 
 #: ../../CHANGES.rst:75 810601a9070e4d36b65e3f2dc7c63c2c
 msgid ""
@@ -549,19 +550,23 @@ msgstr ""
 #: ../../CHANGES.rst:120 b0480b05418941b2a7caf80f9b1bbd70
 msgid ""
 "the ``User`` resource type declares the enterprise extension as optional;"
-msgstr ""
+msgstr "resursentypen ``User`` deklarerar företagstillägget som valfritt;"
 
 #: ../../CHANGES.rst:121 6892902368d74dad8b6f826afea766b9
 msgid ""
 "the ``/ServiceProviderConfig``, ``/ResourceTypes`` and ``/Schemas`` "
 "endpoints need no token;"
 msgstr ""
+"ändpunkterna ``/ServiceProviderConfig``, ``/ResourceTypes`` och ``/Schemas``"
+" kräver ingen token;"
 
 #: ../../CHANGES.rst:123 a4032cd4f5fc4f6a89d74f373b3b994e
 msgid ""
 "a PUT that changes nothing keeps the ``meta.version`` and "
 "``meta.lastModified`` of the resource."
 msgstr ""
+"en PUT-begäran som inte ändrar något behåller resursens ``meta.version`` och"
+" ``meta.lastModified``."
 
 #: ../../CHANGES.rst:126 5ab7a00bd30f4b83beb0a8fb29349ae2
 msgid ""
@@ -569,6 +574,9 @@ msgid ""
 "requests, when the client supports PATCH. Only the changed attributes are "
 "sent. The attributes Canaille does not manage are left untouched."
 msgstr ""
+"SCIM-klienten uppdaterar provisionerade användare och grupper med PATCH-"
+"begäranden när klienten har stöd för PATCH. Endast ändrade attribut skickas."
+" Attribut som Canaille inte hanterar lämnas orörda."
 
 #: ../../CHANGES.rst:131 ../../CHANGES.rst:446 ../../CHANGES.rst:908
 #: ../../CHANGES.rst:1258 ../../CHANGES.rst:1666
@@ -576,39 +584,44 @@ msgstr ""
 #: 72061e3852f441ceaefd7a41023483ab 72061e3852f441ceaefd7a41023483ab
 #: 72061e3852f441ceaefd7a41023483ab
 msgid "Removed"
-msgstr ""
+msgstr "Borttaget"
 
 #: ../../CHANGES.rst:132 dd2608c7630e4bbaa23223c727a84044
 msgid "End support for Python 3.10."
-msgstr ""
+msgstr "Avsluta stödet för Python 3.10."
 
 #: ../../CHANGES.rst:136 226bf8cde1a84c1581b1e8e5ec329b67
 msgid "Some OIDC requests returned a server error instead of an OAuth error:"
 msgstr ""
+"Vissa OIDC-begäranden returnerade ett serverfel i stället för ett OAuth-fel:"
 
 #: ../../CHANGES.rst:138 9a227794524e4b3fba30715c3f48baaa
 msgid "client keys that could not be read at their ``jwks_uri``;"
-msgstr ""
+msgstr "klientnycklar som inte kunde läsas från deras ``jwks_uri``;"
 
 #: ../../CHANGES.rst:139 7ee7ed5b9eca4f5ba55eec2776f2f7d6
 msgid "a token request without ``grant_type``;"
-msgstr ""
+msgstr "en tokenbegäran utan ``grant_type``;"
 
 #: ../../CHANGES.rst:140 44f6be7c8b7d493dafe94cce4e6edd7d
 msgid ""
 "without ``SERVER_NAME``, a token request from a public client or with a "
 "wrong client secret;"
 msgstr ""
+"utan ``SERVER_NAME``: en tokenbegäran från en publik klient eller med fel "
+"klienthemlighet;"
 
 #: ../../CHANGES.rst:142 769b0022ed374f27b6d4a2f554ca9a92
 msgid ""
 "an authorization request with an unreachable or unparsable ``request_uri``, "
 "or with a ``max_age`` that is not an integer;"
 msgstr ""
+"en auktoriseringsbegäran med en oåtkomlig eller feltolkad ``request_uri``, "
+"eller med ett ``max_age`` som inte är ett heltal;"
 
 #: ../../CHANGES.rst:144 60570d153d0f48bca84264511d0f9891
 msgid "an unknown answer to the consent page."
-msgstr ""
+msgstr "ett okänt svar på samtyckessidan."
 
 #: ../../CHANGES.rst:146 075f492db8454392904e5fb407a5e387
 msgid ""
@@ -616,17 +629,25 @@ msgid ""
 "the consent asked to log in again. A ``max_age`` of zero asked to log in "
 "again and again. A negative ``max_age`` is refused."
 msgstr ""
+"Med ``prompt=login``, ``prompt=select_account`` eller ``max_age`` ledde ett "
+"godkännande av samtycket till att användaren ombads logga in igen. Ett "
+"``max_age`` på noll ledde till upprepade inloggningsförfrågningar. Ett "
+"negativt ``max_age`` avvisas."
 
 #: ../../CHANGES.rst:149 b85d8ff3eb1546b8980dc32aab1a39fe
 msgid ""
 "The ``prompt`` and ``max_age`` parameters of request objects were ignored."
 msgstr ""
+"Parametrarna ``prompt`` och ``max_age`` i begärandeobjekt ignorerades."
 
 #: ../../CHANGES.rst:150 f998dbba205b41aaa7468320fe451ee1
 msgid ""
 "Users with several email addresses only received a valid password reset or "
 "initialization code on one of them."
 msgstr ""
+"Användare med flera e-postadresser fick en giltig kod för "
+"lösenordsåterställning eller lösenordsinitiering endast till en av "
+"adresserna."
 
 #: ../../CHANGES.rst:152 2db6717849394778bd3325dd67372eda
 msgid ""
@@ -634,6 +655,8 @@ msgid ""
 "password fields displayed the whole password initialization page inside the "
 "field."
 msgstr ""
+"För användare utan lösenord visade den infogade valideringen av inloggnings-"
+" och lösenordsfälten hela sidan för lösenordsinitiering inuti fältet."
 
 #: ../../CHANGES.rst:154 faa800244f534b05bb8f305c0c6e2f04
 msgid ""
@@ -641,98 +664,126 @@ msgid ""
 " of the user of another request. After an inline validation, a field of a "
 "list, such as an email address, could show another access indicator."
 msgstr ""
+"Profilfält kunde visa åtkomsträttigheterna eller språket för felmeddelanden "
+"från användaren i en annan begäran. Efter infogad validering kunde ett fält "
+"i en lista, till exempel en e-postadress, visa en annan åtkomstindikator."
 
 #: ../../CHANGES.rst:157 2c7ead90b22746caac7340e445acfc1b
 msgid ""
 "An invalid email address also showed the errors that only make sense for "
 "valid addresses, such as \"No user found with this email address\"."
 msgstr ""
+"En ogiltig e-postadress visade även fel som bara är relevanta för giltiga "
+"adresser, till exempel ”Det finns ingen användare med den här "
+"e-postadressen”."
 
 #: ../../CHANGES.rst:159 bb153ee282fb4f848f0818fba401ebdf
 msgid "Read-only lists showed the add and remove buttons."
-msgstr ""
+msgstr "Skrivskyddade listor visade knapparna för att lägga till och ta bort."
 
 #: ../../CHANGES.rst:160 51d2260047ac49f4bfbcb072c2df04e1
 msgid "Without JavaScript, the copy buttons submitted the form they are in."
-msgstr ""
+msgstr "Utan JavaScript skickade kopieringsknapparna formuläret de ingick i."
 
 #: ../../CHANGES.rst:161 64cceb8927564eadacddcb2d7df29b5f
 msgid "Spaces around a table search query prevented any match."
 msgstr ""
+"Mellanslag runt en sökfråga i en tabell gjorde att inga resultat hittades."
 
 #: ../../CHANGES.rst:162 ed45ed4dd1a043d4928f80add68fb2b0
 msgid ""
 "The browser console showed Content Security Policy errors on every page."
-msgstr ""
+msgstr "Webbläsarens konsol visade Content Security Policy-fel på varje sida."
 
 #: ../../CHANGES.rst:163 677cd66ed8ef4609b2a7c51229eea378
 msgid ""
 "The user menu of the navigation bar flickered when it opened. In dark mode, "
 "it had a light background, like the tooltips."
 msgstr ""
+"Användarmenyn i navigeringsfältet flimrade när den öppnades. I mörkt läge "
+"hade den en ljus bakgrund, precis som verktygstipsen."
 
 #: ../../CHANGES.rst:165 7e55918a2975404cbe73bc376dbdc9d6
 msgid ""
 "With the LDAP backend, changing the user name of a user, or the name of a "
 "group, failed, for instance through SCIM."
 msgstr ""
+"Med LDAP-serverdelen misslyckades det att ändra användarnamnet för en "
+"användare eller namnet på en grupp, till exempel via SCIM."
 
 #: ../../CHANGES.rst:167 101036c4598442c8b03f165b2ccd8ac9
 msgid ""
 "With OpenLDAP 2.7, an LDAP server address that cannot be resolved raised a "
 "raw ``BackendError`` instead of a connection error."
 msgstr ""
+"Med OpenLDAP 2.7 gav en LDAP-serveradress som inte kunde slås upp ett rått "
+"``BackendError`` i stället för ett anslutningsfel."
 
 #: ../../CHANGES.rst:169 05662a816a0444b1b9f2ead9e0389449
 msgid ""
 "Canaille did not start with the ``postgresql`` and ``mysql`` extras, as they"
 " installed SQLAlchemy 2.1, which sqlalchemy-utils does not support yet."
 msgstr ""
+"Canaille startade inte med tilläggen ``postgresql`` och ``mysql``, eftersom "
+"de installerade SQLAlchemy 2.1, som sqlalchemy-utils ännu inte har stöd för."
 
 #: ../../CHANGES.rst:171 f2bd389ee664497c93c2268a67440af0
 msgid ""
 "The SQL database could not be created on MariaDB. On MariaDB, dates keep "
 "their microseconds, and tokens and authorization codes are case-sensitive."
 msgstr ""
+"SQL-databasen kunde inte skapas i MariaDB. MariaDB behåller mikrosekunder i "
+"datum, och token och auktoriseringskoder är skiftlägeskänsliga."
 
 #: ../../CHANGES.rst:173 98dbc2dea7bf4a44ae6d336d2b4f7845
 msgid ""
 "With SQL databases, searching the members of a group also listed users who "
 "were not members."
 msgstr ""
+"Med SQL-databaser visades även användare som inte ingick i en grupp när "
+"gruppens medlemmar söktes."
 
 #: ../../CHANGES.rst:175 08801c6a8ba14a7186f80780e1675c67
 msgid ""
 "With SQL databases, the members added to a group at the same time could be "
 "listed in any order."
 msgstr ""
+"Med SQL-databaser kunde medlemmar som lades till i en grupp samtidigt visas "
+"i valfri ordning."
 
 #: ../../CHANGES.rst:177 6f327308d42b4209bbf438c442782456
 msgid ""
 "Two edits of a resource in the same second got the same SCIM ETag, so an "
 "outdated ``If-Match`` could be accepted."
 msgstr ""
+"Två ändringar av en resurs under samma sekund fick samma SCIM-ETag, vilket "
+"kunde göra att ett inaktuellt ``If-Match`` godtogs."
 
 #: ../../CHANGES.rst:179 055b1aa323764502a612e591a7a3e086
 msgid ""
 "A SCIM PUT on a user whose account expires later locked the account at once."
 msgstr ""
+"En SCIM PUT-begäran för en användare vars konto skulle upphöra senare låste "
+"kontot direkt."
 
 #: ../../CHANGES.rst:180 92bd1ebfe2e84041b8be8b7e53087caa
 msgid ""
 "SCIM PATCH requests that cannot be applied answer a SCIM error instead of an"
 " HTTP 500 error."
 msgstr ""
+"SCIM PATCH-begäranden som inte kan tillämpas returnerar ett SCIM-fel i "
+"stället för ett HTTP 500-fel."
 
 #: ../../CHANGES.rst:182 7556e1eb24b142e1bbd01c427f44b63e
 msgid ""
 "The SCIM client escapes the identifiers it puts in ``externalId`` filters."
 msgstr ""
+"SCIM-klienten kodar identifierarna som den lägger i ``externalId``-filter."
 
 #: ../references/security.rst:2 ../../CHANGES.rst:185
 #: b50bace5b17c4ef681544bb6797f7fb0 0b3ca10cd66a41f1adda4e62130f70d6
 msgid "Security"
-msgstr ""
+msgstr "Säkerhet"
 
 #: ../../CHANGES.rst:186 dfc03052c5cb4ef9bdb26a8833c8bf51
 msgid ""
@@ -740,16 +791,22 @@ msgid ""
 "now need a SCIM scope. User tokens only give access to their own user, with "
 "the ``scim:me`` scope."
 msgstr ""
+"SCIM-API:et godtog alla åtkomsttoken som Canaille utfärdade. Klienttoken "
+"behöver nu ett SCIM-omfång. Användartoken ger endast åtkomst till den egna "
+"användaren med omfånget ``scim:me``."
 
 #: ../../CHANGES.rst:189 dcea75e71a2742338c985feb2cb5fa94
 msgid ""
 "With SCIM, users can only modify the attributes of their ``WRITE`` ACL on "
 "their own account."
 msgstr ""
+"Med SCIM kan användare endast ändra attribut som omfattas av deras egen "
+"``WRITE``-ACL."
 
 #: ../../CHANGES.rst:191 2f28199b1e01481ba3800d1e79e4d281
 msgid "The SCIM client sent the password hashes to the provisioned clients."
 msgstr ""
+"SCIM-klienten skickade lösenordshashar till de provisionerade klienterna."
 
 #: ../../CHANGES.rst:192 41d1914eddd548f48080a7f49d7f47d5
 msgid ""
@@ -758,12 +815,18 @@ msgid ""
 "``request_uri``, the request object could change between the consent page "
 "and the user answer."
 msgstr ""
+"En klient kunde få omfång som användaren inte hade samtyckt till. Med ett "
+"begärandeobjekt visade samtyckessidan omfången från URL:en. Med en "
+"``request_uri`` kunde begärandeobjektet ändras mellan samtyckessidan och "
+"användarens svar."
 
 #: ../../CHANGES.rst:195 3e23f70764ad4828ae0376e992a0a04c
 msgid ""
 "OIDC request objects are only downloaded from the ``request_uris`` the "
 "client registered."
 msgstr ""
+"OIDC-begärandeobjekt hämtas endast från de ``request_uris`` som klienten har"
+" registrerat."
 
 #: ../../CHANGES.rst:197 322cadce8a3f455d8e7a7fe007a4ad81
 msgid ""
@@ -771,12 +834,17 @@ msgid ""
 "``jwks_uri`` addresses clients indicate, had no size limit. They are now "
 "limited to 64kB."
 msgstr ""
+"Begärandeobjekt och klientnyckeluppsättningar som hämtades från adresserna "
+"``request_uri`` och ``jwks_uri`` som klienterna anger hade ingen "
+"storleksgräns. Nu är de begränsade till 64 kB."
 
 #: ../../CHANGES.rst:200 7b0afd0a33384e698d0198bf1bed3b6e
 msgid ""
 "The consent page accepted answers without CSRF token. Another website could "
 "make a user consent to an application."
 msgstr ""
+"Samtyckessidan godtog svar utan CSRF-token. En annan webbplats kunde få en "
+"användare att samtycka till ett program."
 
 #: ../../CHANGES.rst:202 4b2ec4172ed445a9b52e3de50a395d66
 msgid ""
@@ -784,6 +852,10 @@ msgid ""
 "with ``prompt=none`` and a request object, and the error for an unsupported "
 "``prompt`` value. They only redirect to the URIs registered for the client."
 msgstr ""
+"Vissa auktoriseringsfel kunde omdirigeras till valfri URI: "
+"``consent_required`` med ``prompt=none`` och ett begärandeobjekt, samt felet"
+" för ett värde på ``prompt`` som inte stöds. De omdirigeras nu endast till "
+"URI:er som registrerats för klienten."
 
 #: ../../CHANGES.rst:205 db4a0d9bcc7a4dbfa985f3817b3e5278
 msgid ""
@@ -791,6 +863,9 @@ msgid ""
 "``client_uri`` and their ``redirect_uris`` to match "
 ":attr:`~canaille.oidc.configuration.OIDCSettings.TRUSTED_DOMAINS`."
 msgstr ""
+"Tillförlitliga klienter, som hoppar över samtyckessidan, måste ha både "
+"``client_uri`` och ``redirect_uris`` som matchar "
+":attr:`~canaille.oidc.configuration.OIDCSettings.TRUSTED_DOMAINS`."
 
 #: ../../CHANGES.rst:208 25a824c0cc6440069f6bf6ddd42ca91f
 msgid ""
@@ -798,6 +873,9 @@ msgid ""
 "password, refresh token and authorization code grants, and use their "
 "existing tokens."
 msgstr ""
+"Användare utan behörigheten ``USE_OIDC`` kunde fortfarande få token med "
+"lösenords-, uppdateringstoken- och auktoriseringskodflödena och använda sina"
+" befintliga token."
 
 #: ../../CHANGES.rst:210 f75ead526f2542dabd43bd76a9fb0105
 msgid ""
@@ -805,12 +883,18 @@ msgid ""
 "on PostgreSQL and MariaDB. Their access tokens stayed active until they "
 "expired."
 msgstr ""
+"När en användare togs bort behölls användarens token, samtycken och "
+"auktoriseringskoder, utom i PostgreSQL och MariaDB. Åtkomsttoken fortsatte "
+"att vara aktiva tills de löpte ut."
 
 #: ../../CHANGES.rst:212 f57f9ffa2b964ac3a31680e1477f813f
 msgid ""
 "The logout asks for a confirmation when the ID token hint was issued for "
 "another user. A link could log a user out without their consent."
 msgstr ""
+"Utloggningen ber om en bekräftelse när ID-tokenets hint utfärdades för en "
+"annan användare. En länk kunde annars logga ut en användare utan dennes "
+"samtycke."
 
 #: ../../CHANGES.rst:214 a22cb0847a034de1a2d687d5c7c25b41
 msgid ""
@@ -818,6 +902,9 @@ msgid ""
 "protection. It is now confirmed with a form, and the ``/impersonate/<user>``"
 " endpoint is removed."
 msgstr ""
+"Användaridentitetsväxling var en ``GET``-begäran och omfattades inte av "
+"CSRF-skyddet. Den bekräftas nu med ett formulär, och ändpunkten "
+"``/impersonate/<user>`` har tagits bort."
 
 #: ../../CHANGES.rst:216 390cc214a02f4fbfb225500673d1a29c
 msgid ""
@@ -825,18 +912,25 @@ msgid ""
 "password initialization mails carried a link exposed to Host header "
 "spoofing. They now carry a code, like password reset mails."
 msgstr ""
+"Utan :attr:`~canaille.app.configuration.RootSettings.TRUSTED_HOSTS` innehöll"
+" e-postmeddelanden för lösenordsinitiering en länk som kunde exponeras genom"
+" förfalskning av Host-huvudet. De innehåller nu en kod, precis som "
+"e-postmeddelanden för lösenordsåterställning."
 
 #: ../../CHANGES.rst:219 a6d7ed36dd284659bd5736ad1225ed70
 msgid ""
 "After the inline validation of a password field, the typed passwords could "
 "be found in the page HTML of other users."
 msgstr ""
+"Efter infogad validering av ett lösenordsfält kunde de inskrivna lösenorden "
+"hittas i andra användares HTML-sidor."
 
 #: ../../CHANGES.rst:221 27720fab395d4c2ebd0b32a6384d7f66
 msgid ""
 "In debug mode, the pages did not escape the HTML in the values users "
 "entered."
 msgstr ""
+"I felsökningsläge kodade sidorna inte HTML i värden som användare angav."
 
 #: ../../CHANGES.rst:222 b249294127994b358f3d8b1ddb81b66d
 msgid ""
@@ -844,14 +938,17 @@ msgid ""
 "with a ``.jpg`` extension was served inline. Photos that cannot be served as"
 " images are now downloaded instead of being rendered."
 msgstr ""
+"Fotoöverföringar kontrollerades bara utifrån filändelsen. En SVG-fil som "
+"bytt namn till ``.jpg`` visades direkt i webbläsaren. Foton som inte kan "
+"visas som bilder laddas nu ned i stället."
 
 #: ../../CHANGES.rst:225 5100f1cd8fc445eb8a89819190d1ae5c
 msgid "Canaille requires Authlib 1.9.1, which fixes several security issues."
-msgstr ""
+msgstr "Canaille kräver Authlib 1.9.1, som åtgärdar flera säkerhetsproblem."
 
 #: ../../CHANGES.rst:228 6be24bcb6a7443b8b35e5b54525a7fbf
 msgid "[0.3.6] - 2026-08-04"
-msgstr ""
+msgstr "[0.3.6] – 2026-08-04"
 
 #: ../../CHANGES.rst:232 3d9dade7818f40eabe5db3493c20500b
 msgid ""
@@ -859,10 +956,13 @@ msgid ""
 "administration page. Clients cannot authenticate with an expired secret "
 "anymore."
 msgstr ""
+"Klienthemligheters utgångsdatum visas och kan redigeras på sidan för "
+"klientadministration. Klienter kan inte längre autentisera sig med en "
+"utgången hemlighet."
 
 #: ../../CHANGES.rst:233 62433b78eedf46c984b12b636211e0c0
 msgid "Client secrets can be renewed from the client administration page."
-msgstr ""
+msgstr "Klienthemligheter kan förnyas från sidan för klientadministration."
 
 #: ../../CHANGES.rst:234 04574b5041e247b6b594aeddb9339f3c
 msgid ""
@@ -870,6 +970,9 @@ msgid ""
 "identifier of the client to register, so it is known before the client "
 "registers itself."
 msgstr ""
+"Kommandot ``canaille jwt registration`` har fått alternativet ``--client-"
+"id`` för att välja identifieraren för klienten som ska registreras, så att "
+"den är känd innan klienten registrerar sig."
 
 #: ../../CHANGES.rst:235 0d55db098ad248e8acf993e1fdb43649
 msgid ""
@@ -877,12 +980,17 @@ msgid ""
 "``--json`` option that displays the client identifier and the endpoint to "
 "use along with the token."
 msgstr ""
+"Kommandona ``canaille jwt registration`` och ``canaille jwt management`` har"
+" fått alternativet ``--json`` som visar klientidentifieraren och den "
+"ändpunkt som ska användas tillsammans med token."
 
 #: ../../CHANGES.rst:239 5e53ed86f4e445f5b9563ad11614e67c
 msgid ""
 ":rfc:`RFC7592 <7592>` registration access tokens were not bound to the "
 "client they were issued for."
 msgstr ""
+":rfc:`Registreringstoken för åtkomst enligt RFC7592 <7592>` var inte bundna "
+"till klienten de utfärdades för."
 
 #: ../../CHANGES.rst:240 1e50390c741e4ef9a6f1e035d4782073
 msgid ""
@@ -890,12 +998,17 @@ msgid ""
 "``canaille jwt registration`` for already registered ones, although the "
 "endpoints reject both."
 msgstr ""
+"``canaille jwt management`` utfärdade token för oregistrerade klienter och "
+"``canaille jwt registration`` för redan registrerade klienter, trots att "
+"ändpunkterna avvisar båda fallen."
 
 #: ../../CHANGES.rst:241 e6af5b7158fe4d10b9b707006b2c613d
 msgid ""
 "Client registration and management tokens signed with the ``none`` algorithm"
 " were accepted, so anyone could forge one."
 msgstr ""
+"Registrerings- och hanteringstoken för klienter som signerats med algoritmen"
+" ``none`` godtogs, vilket gjorde att vem som helst kunde förfalska dem."
 
 #: ../../CHANGES.rst:242 053e7719c4974704a749f78f387af3cc
 msgid ""
@@ -903,6 +1016,9 @@ msgid ""
 "now accepted, so a key rotation does not invalidate the tokens issued before"
 " it."
 msgstr ""
+"Registrerings- och hanteringstoken för klienter som signerats med en inaktiv"
+" nyckel godtas nu, så en nyckelrotation ogiltigförklarar inte token som "
+"utfärdats tidigare."
 
 #: ../../CHANGES.rst:243 5f73f3272d9f476995e5807c8cba3cc6
 msgid ""
@@ -910,26 +1026,36 @@ msgid ""
 " :rfc:`RFC7592 <7592>` client management endpoint, which could then be used "
 "without any token. It now only covers the registration of new clients."
 msgstr ""
+"``DYNAMIC_CLIENT_REGISTRATION_OPEN`` inaktiverade även autentiseringen av "
+"ändpunkten för klienthantering enligt :rfc:`RFC7592 <7592>`, som då kunde "
+"användas utan token. Inställningen gäller nu endast registrering av nya "
+"klienter."
 
 #: ../../CHANGES.rst:244 17857aa27340462cad7f9be8bd955d44
 msgid ""
 "Dynamically registered clients had their ``client_secret_expires_at`` set to"
 " 1970-01-01 instead of being left empty."
 msgstr ""
+"Utgångsdatumet för dynamiskt registrerade klienters "
+"``client_secret_expires_at`` sattes till 1970-01-01 i stället för att lämnas"
+" tomt."
 
 #: ../../CHANGES.rst:247 1ea6b6987955421c8aa9d7548dd50c9a
 msgid "[0.3.5] - 2026-07-30"
-msgstr ""
+msgstr "[0.3.5] – 2026-07-30"
 
 #: ../../CHANGES.rst:251 36accd041ce5461d87a4b9012e95c74e
 msgid ""
 "Server signing keys are imported once instead of at every use, which made "
 "pages and endpoints reading them slow with large RSA keys."
 msgstr ""
+"Serverns signeringsnycklar importeras nu en gång i stället för vid varje "
+"användning. Tidigare blev sidor och ändpunkter som läste nycklarna långsamma"
+" när RSA-nycklarna var stora."
 
 #: ../../CHANGES.rst:254 795168b31fff4aa99d65ea6db99ee03c
 msgid "[0.3.4] - 2026-07-22"
-msgstr ""
+msgstr "[0.3.4] – 2026-07-22"
 
 #: ../../CHANGES.rst:258 6ff8c1c35fc149f1ae9802f5ba2153ad
 msgid ""
@@ -937,98 +1063,116 @@ msgid ""
 "signing keys, as JSON metadata or as PEM, for external JWT validators that "
 "verify tokens locally."
 msgstr ""
+"Kommandot ``canaille jwk export`` exporterar den offentliga delen av "
+"serverns signeringsnycklar som JSON-metadata eller PEM, för externa JWT-"
+"validerare som verifierar token lokalt."
 
 #: ../../CHANGES.rst:262 67539a89e7eb4367b4d950a627f8a586
 msgid "move tomlkit dependency from the front to the oidc extra"
-msgstr ""
+msgstr "Flytta beroendet tomlkit från tillägget front till tillägget oidc"
 
 #: ../../CHANGES.rst:265 9642c7582da64fd58f7de6adb0d7dbf8
 msgid "[0.3.3] - 2026-07-01"
-msgstr ""
+msgstr "[0.3.3] – 2026-07-01"
 
 #: ../../CHANGES.rst:269 944a79e0c0174162985094d103c85177
 msgid ""
 "Duplicate scope values in a request are now deduplicated instead of making "
 "token/authorization code storage fail (e.g. on the LDAP backend)."
 msgstr ""
+"Dubbla omfångsvärden i en begäran dedupliceras nu i stället för att orsaka "
+"fel när token eller auktoriseringskoder lagras, till exempel med LDAP-"
+"serverdelen."
 
 #: ../../CHANGES.rst:272 74cc2c6d33a2447dbba8bcace15c42e0
 msgid "[0.3.2] - 2026-07-01"
-msgstr ""
+msgstr "[0.3.2] – 2026-07-01"
 
 #: ../../CHANGES.rst:276 7acb13b7fa6b4f37b7b43cb031f83868
 msgid ""
 "Unexpected errors on the OIDC endpoints are now logged instead of being "
 "silently swallowed, so they are reported to error monitoring such as Sentry."
 msgstr ""
+"Oväntade fel på OIDC-ändpunkterna loggas nu i stället för att tyst "
+"ignoreras, så att de rapporteras till felövervakning som Sentry."
 
 #: ../../CHANGES.rst:279 09218e508d134961940835c6dcc85c19
 msgid "[0.3.1] - 2026-06-22"
-msgstr ""
+msgstr "[0.3.1] – 2026-06-22"
 
 #: ../../CHANGES.rst:283 a40494dae2b944828b0952fa97e729f7
 msgid ""
 "CLI commands now report unknown model names with a clean error instead of "
 "crashing."
 msgstr ""
+"CLI-kommandon rapporterar nu okända modellnamn med ett tydligt fel i stället"
+" för att krascha."
 
 #: ../../CHANGES.rst:284 226b1de79e2d46b8a2500177bbddc96b
 msgid ""
 "``dump``/``restore`` round-trip now preserves binary attributes such as user"
 " photos."
 msgstr ""
+"En testrunda med ``dump`` och ``restore`` bevarar nu binära attribut, till "
+"exempel användarfoton."
 
 #: ../../CHANGES.rst:287 10f9c82f4573456aa50e305a0ab13f26
 msgid "[0.3.0] - 2026-06-19"
-msgstr ""
+msgstr "[0.3.0] – 2026-06-19"
 
 #: ../../CHANGES.rst:291 e9eff6f5afff48a49aa8c5cb2f7c4b42
 msgid "OIDC RP-Initiated Logout support. :issue:`157`"
-msgstr ""
+msgstr "Stöd för OIDC RP-initierad utloggning. :issue:`157`"
 
 #: ../../CHANGES.rst:292 b41516d284ef4f6e8508553691147070
 msgid "HTMX page loading indicator displayed during in-flight requests."
-msgstr ""
+msgstr "En laddningsindikator från HTMX visas medan en begäran behandlas."
 
 #: ../../CHANGES.rst:295 c299595e169e40a9bdadf79bec9432da
 msgid "[0.2.7] - 2026-04-14"
-msgstr ""
+msgstr "[0.2.7] – 2026-04-14"
 
 #: ../../CHANGES.rst:299 e77640dae5264af886527623fe32811d
 msgid ""
 "LDAP default timeout. A default timeout of 0 would fail if server don't "
 "instantly respond."
 msgstr ""
+"Standardtidsgräns för LDAP. En standardtidsgräns på 0 orsakade fel om "
+"servern inte svarade omedelbart."
 
 #: ../../CHANGES.rst:302 c299595e169e40a9bdadf79bec9432da
 msgid "[0.2.6] - 2026-04-14"
-msgstr ""
+msgstr "[0.2.6] – 2026-04-14"
 
 #: ../../CHANGES.rst:306 34380337807f4bafacd3676048b55b33
 msgid "OIDC ``picture`` and SCIM ``photos`` claims now return absolute URLs."
 msgstr ""
+"Anspråken OIDC ``picture`` och SCIM ``photos`` returnerar nu absoluta "
+"URL:er."
 
 #: ../../CHANGES.rst:309 d22f8e6b7b3a4f16b58b4dfbdc0738e3
 msgid "[0.2.5] - 2026-04-13"
-msgstr ""
+msgstr "[0.2.5] – 2026-04-13"
 
 #: ../../CHANGES.rst:313 9e116c3a9b444a21a6f415f7d23a7784
 msgid "SQL database configuration parameters."
-msgstr ""
+msgstr "Konfigurationsparametrar för SQL-databaser."
 
 #: ../../CHANGES.rst:314 d32eab3ac4ef4919bc28ef47980f9adf
 msgid "Pooled LDAP connection support."
-msgstr ""
+msgstr "Stöd för poolade LDAP-anslutningar."
 
 #: ../../CHANGES.rst:315 4bc6bb71629f4ac39796767a245a6cf0
 msgid "``Backend.count()`` method for efficient entry counting."
-msgstr ""
+msgstr "Metoden ``Backend.count()`` för effektiv räkning av poster."
 
 #: ../../CHANGES.rst:319 2e542b62579e41caa70cd5c6672e6970
 msgid ""
 "SCIM ``totalResults`` now returns the total number of matching entries "
 "instead of the page size."
 msgstr ""
+"SCIM ``totalResults`` returnerar nu det totala antalet matchande resultat i "
+"stället för sidstorleken."
 
 #: ../../CHANGES.rst:320 53166be95f3c4cccb53ca6e36efeee9c
 msgid ""
@@ -1037,61 +1181,75 @@ msgid ""
 " mail with the default ``EagerBroker`` on a single-threaded server "
 ":issue:`340`"
 msgstr ""
+"Logotypen som bäddas in i e-postmeddelanden läses nu från disk för "
+"programlokala URL:er i stället för att hämtas via en HTTP-"
+"loopbackanslutning. Åtgärdar ett låsningstillstånd när e-post skickas med "
+"standardinställningen ``EagerBroker`` på en server med en enda tråd "
+":issue:`340`"
 
 #: ../../CHANGES.rst:326 0ccdd1679b774cc7885b966a1031c7a2
 msgid "[0.2.4] - 2026-04-08"
-msgstr ""
+msgstr "[0.2.4] – 2026-04-08"
 
 #: ../../CHANGES.rst:330 e8cba52762bf4fc59788084ec59dd29f
 msgid ""
 "SCIM ``attributes`` and ``excludedAttributes`` query parameter support."
 msgstr ""
+"Stöd för SCIM-frågeparametrarna ``attributes`` och ``excludedAttributes``."
 
 #: ../../CHANGES.rst:331 54f368b938804e4b8db364b4312622be
 msgid "SCIM ``POST /.search`` endpoint."
-msgstr ""
+msgstr "SCIM-ändpunkten ``POST /.search``."
 
 #: ../../CHANGES.rst:332 9f2d06c08eac4e1aa6064671053f7680
 msgid "SCIM ETags support. :pr:`335`"
-msgstr ""
+msgstr "Stöd för SCIM ETag. :pr:`335`"
 
 #: ../../CHANGES.rst:333 0410711b75a64cc2b8fe76b5f9fdd97c
 msgid "Allow access to SCIM endpoints with admin access tokens. :pr:`336`"
 msgstr ""
+"Tillåt åtkomst till SCIM-ändpunkter med administratörsåtkomsttoken. "
+":pr:`336`"
 
 #: ../../CHANGES.rst:334 9145e03afe184573abbddd807a053014
 msgid "SCIM ``/Me`` endpoint. :pr:`336`"
-msgstr ""
+msgstr "SCIM-ändpunkten ``/Me``. :pr:`336`"
 
 #: ../../CHANGES.rst:337 2a889408a1294b1b89f29c2ab753f0e2
 msgid "[0.2.3] - 2026-03-24"
-msgstr ""
+msgstr "[0.2.3] – 2026-03-24"
 
 #: ../../CHANGES.rst:341 d27dfe31c12f4094a00003a19a4495ca
 msgid ""
 "SCIM server no longer crashes with a 500 error when querying or patching "
 "users that have a profile photo."
 msgstr ""
+"SCIM-servern kraschar inte längre med ett 500-fel när användare med "
+"profilfoto efterfrågas eller ändras."
 
 #: ../../CHANGES.rst:342 a2dd191c9df7464db0bcb7084847f56f
 msgid ""
 "SCIM server no longer returns an ``invalidSyntax`` error when a user has an "
 "empty ``profile_url``."
 msgstr ""
+"SCIM-servern returnerar inte längre felet ``invalidSyntax`` när en användare"
+" har en tom ``profile_url``."
 
 #: ../../CHANGES.rst:345 37d60a0210594e2a956bf5f007277cc8
 msgid "[0.2.2] - 2026-03-20"
-msgstr ""
+msgstr "[0.2.2] – 2026-03-20"
 
 #: ../../CHANGES.rst:349 037027fcbfc2416782aa95941e02f3b2
 msgid ""
 "``ui_locales_supported`` in OIDC well-known now uses BCP 47 language tags "
 "(hyphens) instead of POSIX locale codes (underscores)."
 msgstr ""
+"``ui_locales_supported`` i OIDC:s välkända metadata använder nu BCP "
+"47-språktaggar (bindestreck) i stället för POSIX-lokalkoder (understreck)."
 
 #: ../../CHANGES.rst:352 a93e0631bf5a4e01898d01172c6f216a
 msgid "[0.2.1] - 2026-02-25"
-msgstr ""
+msgstr "[0.2.1] – 2026-02-25"
 
 #: ../../CHANGES.rst:356 f4248b98d45342e890d6cc2da77ed90e
 msgid "Fix alg selection on JWT emission."

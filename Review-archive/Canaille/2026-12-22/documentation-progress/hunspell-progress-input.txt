@@ -1,0 +1,96 @@
+Versionshistorik
+Alla större ändringar i projektet dokumenteras här.
+Formatet bygger på  , och projektet följer  .
+Ej utgiven
+Ändrat
+Grupper måste ha minst en medlem, oavsett backend. Om den sista medlemmen i en grupp tar bort sitt konto tas gruppen och de klienter som bara ägs av den gruppen bort. Befintliga grupper utan medlemmar måste få en medlem innan de kan redigeras.
+SCIM-gruppers namn kan ändras, och gruppmedlemmar kan skickas utan  .
+Åtgärdat
+OAuth-ändpunkter svarade med ett internt serverfel på vanliga HTTP-anrop. Nu svarar de med felet   och en varning loggas.
+Tokenintrospektionen ignorerade det konfigurerade anspråket   och returnerade användarnamnet.
+[0.4.2] – 2026-10-29
+Fel vid SCIM-provisionering, även när autentiseringsuppgifter avvisas, loggas som fel. En varning loggas om en borttagen användare eller grupp inte hittas hos en klient.
+Klienter vars SCIM-server saknar stöd för filter provisioneras inte.
+Hjälpen för   beskrev argument och flaggor felaktigt.
+Med en asynkron aktivitetskö kunde SCIM-provisioneringen av borttagna användare misslyckas.
+Grupper utan medlemmar skickades inte till betrodda klienter via SCIM.
+[0.4.1] – 2026-10-28
+De ändpunkter som anropas av andra servrar, till exempel tokenintrospektion och SCIM, accepterar vilket värdnamn som helst, exempelvis containerns interna namn.
+Kommandoradsverktyget visar ett fel för okända referenser i stället för att spara tomma värden.
+Kommandot   tar bort samtycken och auktoriseringskoder för borttagna användare.
+Ett samtycke kan godkännas utan att samtyckessidan först visas, vilket pytest-iam gör.
+Klienter utan angiven mottagare utfärdade ID-token med ett tomt  -anspråk.  246`
+[0.4.0] – 2026-10-28
+Manuell migrering krävs för LDAP-backenden: attributet   har lagts till för klienter och objektklassen   för enhetskoder. Följ avsnittet  ldap_schema_update`.
+Befintliga SCIM-klienter måste tilldelas något av omfången  ,  ,   eller  .
+SCIM-klienter kan behöva anpassas:
+användare och grupper identifieras med sitt   i URL:er, i   och i  , i stället för med   och  ;
+ett PATCH-anrop svarar med   när inga   begärs;
+i en massbegäran svarar en åtgärd som hänvisar till ett okänt   med 409.
+OIDC-klienter som skickar   måste registrera URI:n i  .
+Profilbilder kräver pakettillägget  .
+Tillagt
+Stöd för  OAuth 2.0-enhetsauktorisering <8628>` för enheter med begränsade inmatningsmöjligheter (smart-tv-apparater, spelkonsoler och CLI-verktyg …).
+OIDC-klienter kan ägas av användare eller grupper. Användare med behörigheten   kan skapa klienter och hantera de klienter de äger. Behörigheten beviljas inte som standard.  308`
+Användare som får hantera alla grupper kan välja gruppmedlemmar när de skapar en grupp och lägga till flera användare samtidigt i en befintlig grupp.  192`
+Grupper kan ha flera ägare. Ägarna kan välja fler ägare bland medlemmarna, bjuda in användare som ägare, ta bort medlemmar som inte är ägare och avsäga sig ägarskapet. Bara användare som får hantera alla grupper kan ta bort andra ägare. En grupp kan endast tas bort av sin enda ägare.  309`
+Profilbilder kan laddas upp i formaten PNG och WEBP, utöver JPEG. Metadata, till exempel GPS-koordinater från mobilbilder, tas bort. Bilderna skalas ned till 1024x1024 och får inte vara större än 5 MB. På LDAP-backenden konverteras de till JPEG.
+Stöd för SCIM-massåtgärder, filtrering och sortering.
+Ändpunkterna för tokenintrospektion och tokenåterkallning accepterar klientautentiseringsmetoderna   och  .
+Gruppinbjudningslänkar kräver en bekräftelse innan användaren går med i gruppen.
+Grupper väljs med ett sökfält i formulären för användarinbjudningar och kontoinställningar, även utan JavaScript. Sidorna förblir snabba även när det finns många grupper.
+Formulärfält valideras när användaren lämnar fältet i stället för medan hen skriver, med undantag för lösenordsstyrkan. Tecken som skrivs medan en kontroll pågår går inte längre förlorade.
+Om  ~canaille.core.configuration.CoreSettings.ENABLE_PASSWORD_RECOVERY` inaktiveras stängs även lösenordsinitiering av, vilket gjorde en sida oåtkomlig. Administratörer kan fortfarande ange lösenord från användarprofilen.
+Sessionskakan skickas som standard bara med förfrågningar från samma webbplats (  är  ), även utan tillvalet  .
+När   är en ordlista inaktiveras inte längre loggare som finns innan Canaille startar. Ange   till   om de ska inaktiveras igen.
+HTTPS-certifikaten för utgående förfrågningar, till exempel kontrollen av läckta lösenord och hämtningen av dokument från   och  , verifieras mot systemets certifikatlager i stället för certifi-paketet.
+En begäran om klienthantering med en token som utfärdats till en annan klient svarar med   i stället för  .
+SCIM-servern följer RFC 7643 och RFC 7644 bättre:
+en PATCH-begäran som ändrar en gruppmedlems   avvisas med felet  ;
+ändpunkterna   är relativa till SCIM-bas-URL:en, till exempel  ;
+Dokumentation
+Redigera grupp
+Lås konto
+Ta bort konto
+Återställ lösenord
+Ställa in lösenord
+Återkallande av token
+Autentisering
+Ägare
+Namn
+Namnet som visas i webbgränssnittet, bland annat på samtyckessidan.
+Kontaktpersoner
+E-postadresser till personer som ansvarar för klienten.
+URI
+URL till en webbsida med information om klienten.
+Omdirigerings-URI:er
+URI:er som används i omdirigeringsbaserade flöden, till exempel auktoriseringskodflödet och det implicita flödet.
+Omdirigerings-URI:er efter utloggning
+URI:er som klienten får omdirigera användare till efter utloggning.
+Beviljandetyper
+Beviljandetyper som klienten kan använda vid tokenändpunkten.
+Omfattning
+Svarstyper
+Svarstyper som klienten kan använda vid auktoriseringsändpunkten.
+Autentiseringsmetod för tokenändpunkten
+Autentiseringsmetod som klienten använder vid tokenändpunkten.
+Mottagare
+De andra klienterna som ska använda token som utfärdas av den här klienten.
+Logotypens URI
+URL till klientens logotyp.
+URI för användarvillkor
+URL till klientens användarvillkor.
+URI till integritetspolicy
+URL till integritetspolicyn.
+Programvaru-ID
+Unik identifierare för klienten, som bör vara beständig och gemensam för alla identitetsleverantörer.
+Programvaruversion
+Klientens version.
+JSON Web-nycklar
+Klientens offentliga JSON Web-nycklar.
+URI för JSON Web-nycklar
+URI till klientens offentliga JSON Web-nycklar.
+Betrodd
+Lösenord
+E-postadress
+ID

@@ -1,0 +1,196 @@
+Versionshistorik
+Alla större ändringar i projektet dokumenteras här.
+Formatet bygger på `Keep a Changelog <https://keepachangelog.com/en/1.0.0/>`_, och projektet följer `Semantic Versioning <https://semver.org/spec/v2.0.0.html>`_.
+Ej utgiven
+Ändrat
+Grupper måste ha minst en medlem, oavsett backend. Om den sista medlemmen i en grupp tar bort sitt konto tas gruppen och de klienter som bara ägs av den gruppen bort. Befintliga grupper utan medlemmar måste få en medlem innan de kan redigeras.
+Namnen på SCIM-grupper kan ändras, och gruppmedlemmar kan skickas utan ``$ref``.
+Åtgärdat
+OAuth-ändpunkter svarade med ett internt serverfel på okrypterade HTTP-anrop. Nu svarar de med felet ``insecure_transport`` och en varning loggas.
+Tokenintrospektionen ignorerade det konfigurerade anspråket ``sub`` och returnerade användarnamnet.
+[0.4.2] – 2026-10-29
+Fel vid SCIM-provisionering, även när autentiseringsuppgifter avvisas, loggas som fel. En varning loggas om en borttagen användare eller grupp inte hittas hos en klient.
+Klienter vars SCIM-server saknar stöd för filter provisioneras inte.
+Hjälpen för ``canaille delete`` beskrev argument och flaggor felaktigt.
+Med en asynkron aktivitetskö kunde SCIM-provisioneringen av borttagna användare misslyckas.
+Grupper utan medlemmar skickades inte till betrodda klienter via SCIM.
+[0.4.1] – 2026-10-28
+De ändpunkter som anropas av andra servrar, till exempel tokenintrospektion och SCIM, accepterar vilket värdnamn som helst, exempelvis containerns interna namn.
+Kommandoradsverktyget visar ett fel för okända referenser i stället för att spara tomma värden.
+Kommandot ``canaille clean`` tar bort samtycken och auktoriseringskoder för borttagna användare.
+Ett samtycke kan godkännas utan att samtyckessidan först visas, vilket pytest-iam gör.
+Klienter utan angiven mottagare utfärdade ID-token med ett tomt ``aud``-anspråk. :issue:`246`
+[0.4.0] – 2026-10-28
+Manuell migrering krävs för LDAP-backenden: attributet ``owner`` har lagts till för klienter och objektklassen ``oauthDeviceCode`` för enhetskoder. Följ avsnittet :ref:`ldap_schema_update`.
+Befintliga SCIM-klienter måste tilldelas något av omfången ``scim:users:*``, ``scim:groups:*``, ``scim:read`` eller ``scim:write``.
+SCIM-klienter kan behöva anpassas:
+användare och grupper identifieras med sitt ``id`` i URL:er, i ``members.value`` och i ``$ref``, i stället för med ``userName`` och ``displayName``;
+ett PATCH-anrop svarar med ``204 No Content`` när inga ``attributes`` begärs;
+i en massbegäran svarar en åtgärd som hänvisar till ett okänt ``bulkId`` med 409.
+OIDC-klienter som skickar ``request_uri`` måste registrera URI:n i ``request_uris``.
+Profilbilder kräver pakettillägget ``front``.
+Tillagt
+Stöd för :rfc:`OAuth 2.0:s auktoriseringsflöde för enheter <8628>` för enheter med begränsade inmatningsmöjligheter (smart-tv-apparater, spelkonsoler och CLI-verktyg …).
+OIDC-klienter kan ägas av användare eller grupper. Användare med behörigheten ``MANAGE_OWN_CLIENTS`` kan skapa klienter och hantera de klienter de äger. Behörigheten beviljas inte som standard. :issue:`308`
+Användare som får hantera alla grupper kan välja gruppmedlemmar när de skapar en grupp och lägga till flera användare samtidigt i en befintlig grupp. :issue:`192`
+Grupper kan ha flera ägare. Ägarna kan välja fler ägare bland medlemmarna, bjuda in användare som ägare, ta bort medlemmar som inte är ägare och avsäga sig ägarskapet. Bara användare som får hantera alla grupper kan ta bort andra ägare. En grupp kan endast tas bort av sin enda ägare. :issue:`309`
+Profilbilder kan laddas upp i formaten PNG och WEBP, utöver JPEG. Metadata, till exempel GPS-koordinater från mobilbilder, tas bort. Bilderna skalas ned till 1024x1024 och får inte vara större än 5 MB. På LDAP-backenden konverteras de till JPEG.
+Stöd för SCIM-massåtgärder, filtrering och sortering.
+Ändpunkterna för tokenintrospektion och tokenåterkallning accepterar klientautentiseringsmetoderna ``client_secret_post`` och ``private_key_jwt``.
+Gruppinbjudningslänkar kräver en bekräftelse innan användaren går med i gruppen.
+Grupper väljs med ett sökfält i formulären för användarinbjudningar och kontoinställningar, även utan JavaScript. Sidorna förblir snabba även när det finns många grupper.
+Formulärfält valideras när användaren lämnar fältet i stället för medan hen skriver, med undantag för lösenordsstyrkan. Tecken som skrivs medan en kontroll pågår går inte längre förlorade.
+Om :attr:`~canaille.core.configuration.CoreSettings.ENABLE_PASSWORD_RECOVERY` inaktiveras stängs även lösenordsinitiering av, vilket gjorde en sida oåtkomlig. Administratörer kan fortfarande ange lösenord från användarprofilen.
+Sessionskakan skickas som standard bara med förfrågningar från samma webbplats (``SESSION_COOKIE_SAMESITE`` är ``Lax``), även utan tillvalet ``front``.
+När ``LOGGING`` är en ordlista inaktiveras inte längre loggare som finns innan Canaille startar. Ange ``disable_existing_loggers`` till ``true`` om de ska inaktiveras igen.
+HTTPS-certifikaten för utgående förfrågningar, till exempel kontrollen av läckta lösenord och hämtningen av dokument från ``request_uri`` och ``jwks_uri``, verifieras mot systemets certifikatlager i stället för certifi-paketet.
+En begäran om klienthantering med en token som utfärdats till en annan klient svarar med ``400 access_denied`` i stället för ``403 unauthorized_client``.
+SCIM-servern följer RFC 7643 och RFC 7644 bättre:
+en PATCH-begäran som ändrar en gruppmedlems ``display`` avvisas med felet ``mutability``;
+ändpunkterna ``ResourceType`` är relativa till SCIM-bas-URL:en, till exempel ``/Users``;
+resursentypen ``User`` deklarerar företagstillägget som valfritt;
+ändpunkterna ``/ServiceProviderConfig``, ``/ResourceTypes`` och ``/Schemas`` kräver ingen token;
+en PUT-begäran som inte ändrar något behåller resursens ``meta.version`` och ``meta.lastModified``.
+SCIM-klienten uppdaterar provisionerade användare och grupper med PATCH-begäranden när klienten har stöd för PATCH. Endast ändrade attribut skickas. Attribut som Canaille inte hanterar lämnas orörda.
+Borttaget
+Avsluta stödet för Python 3.10.
+Vissa OIDC-begäranden returnerade ett serverfel i stället för ett OAuth-fel:
+klientnycklar som inte kunde läsas från deras ``jwks_uri``;
+en tokenbegäran utan ``grant_type``;
+utan ``SERVER_NAME``: en tokenbegäran från en publik klient eller med fel klienthemlighet;
+en auktoriseringsbegäran med en oåtkomlig eller feltolkad ``request_uri``, eller med ett ``max_age`` som inte är ett heltal;
+ett okänt svar på samtyckessidan.
+Med ``prompt=login``, ``prompt=select_account`` eller ``max_age`` ledde ett godkännande av samtycket till att användaren ombads logga in igen. Ett ``max_age`` på noll ledde till upprepade inloggningsförfrågningar. Ett negativt ``max_age`` avvisas.
+Parametrarna ``prompt`` och ``max_age`` i begärandeobjekt ignorerades.
+Användare med flera e-postadresser fick en giltig kod för lösenordsåterställning eller lösenordsinitiering endast till en av adresserna.
+För användare utan lösenord visade den infogade valideringen av inloggnings- och lösenordsfälten hela sidan för lösenordsinitiering inuti fältet.
+Profilfält kunde visa åtkomsträttigheterna eller språket för felmeddelanden från användaren i en annan begäran. Efter infogad validering kunde ett fält i en lista, till exempel en e-postadress, visa en annan åtkomstindikator.
+En ogiltig e-postadress visade även fel som bara är relevanta för giltiga adresser, till exempel ”Det finns ingen användare med den här e-postadressen”.
+Skrivskyddade listor visade knapparna för att lägga till och ta bort.
+Utan JavaScript skickade kopieringsknapparna formuläret de ingick i.
+Mellanslag runt en sökfråga i en tabell gjorde att inga resultat hittades.
+Webbläsarens konsol visade Content Security Policy-fel på varje sida.
+Användarmenyn i navigeringsfältet flimrade när den öppnades. I mörkt läge hade den en ljus bakgrund, precis som verktygstipsen.
+Med LDAP-serverdelen misslyckades det att ändra användarnamnet för en användare eller namnet på en grupp, till exempel via SCIM.
+Med OpenLDAP 2.7 gav en LDAP-serveradress som inte kunde slås upp ett rått ``BackendError`` i stället för ett anslutningsfel.
+Canaille startade inte med tilläggen ``postgresql`` och ``mysql``, eftersom de installerade SQLAlchemy 2.1, som sqlalchemy-utils ännu inte har stöd för.
+SQL-databasen kunde inte skapas i MariaDB. MariaDB behåller mikrosekunder i datum, och token och auktoriseringskoder är skiftlägeskänsliga.
+Med SQL-databaser visades även användare som inte ingick i en grupp när gruppens medlemmar söktes.
+Med SQL-databaser kunde medlemmar som lades till i en grupp samtidigt visas i valfri ordning.
+Två ändringar av en resurs under samma sekund fick samma SCIM-ETag, vilket kunde göra att ett inaktuellt ``If-Match`` godtogs.
+En SCIM PUT-begäran för en användare vars konto skulle upphöra senare låste kontot direkt.
+SCIM PATCH-begäranden som inte kan tillämpas returnerar ett SCIM-fel i stället för ett HTTP 500-fel.
+SCIM-klienten kodar identifierarna som den lägger i ``externalId``-filter.
+Säkerhet
+SCIM-API:et godtog alla åtkomsttoken som Canaille utfärdade. Klienttoken behöver nu ett SCIM-omfång. Användartoken ger endast åtkomst till den egna användaren med omfånget ``scim:me``.
+Med SCIM kan användare endast ändra attribut som omfattas av deras egen ``WRITE``-ACL.
+SCIM-klienten skickade lösenordshashar till de provisionerade klienterna.
+En klient kunde få omfång som användaren inte hade samtyckt till. Med ett begärandeobjekt visade samtyckessidan omfången från URL:en. Med en ``request_uri`` kunde begärandeobjektet ändras mellan samtyckessidan och användarens svar.
+OIDC-begärandeobjekt hämtas endast från de ``request_uris`` som klienten har registrerat.
+Begärandeobjekt och klientnyckeluppsättningar som hämtades från adresserna ``request_uri`` och ``jwks_uri`` som klienterna anger hade ingen storleksgräns. Nu är de begränsade till 64 kB.
+Samtyckessidan godtog svar utan CSRF-token. En annan webbplats kunde få en användare att samtycka till ett program.
+Vissa auktoriseringsfel kunde omdirigeras till valfri URI: ``consent_required`` med ``prompt=none`` och ett begärandeobjekt, samt felet för ett värde på ``prompt`` som inte stöds. De omdirigeras nu endast till URI:er som registrerats för klienten.
+Tillförlitliga klienter, som hoppar över samtyckessidan, måste ha både ``client_uri`` och ``redirect_uris`` som matchar :attr:`~canaille.oidc.configuration.OIDCSettings.TRUSTED_DOMAINS`.
+Användare utan behörigheten ``USE_OIDC`` kunde fortfarande få token med lösenords-, uppdateringstoken- och auktoriseringskodflödena och använda sina befintliga token.
+När en användare togs bort behölls användarens token, samtycken och auktoriseringskoder, utom i PostgreSQL och MariaDB. Åtkomsttoken fortsatte att vara aktiva tills de löpte ut.
+Utloggningen ber om en bekräftelse när ID-tokenets hint utfärdades för en annan användare. En länk kunde annars logga ut en användare utan dennes samtycke.
+Användaridentitetsväxling var en ``GET``-begäran och omfattades inte av CSRF-skyddet. Den bekräftas nu med ett formulär, och ändpunkten ``/impersonate/<user>`` har tagits bort.
+Utan :attr:`~canaille.app.configuration.RootSettings.TRUSTED_HOSTS` innehöll e-postmeddelanden för lösenordsinitiering en länk som kunde exponeras genom förfalskning av Host-huvudet. De innehåller nu en kod, precis som e-postmeddelanden för lösenordsåterställning.
+Efter infogad validering av ett lösenordsfält kunde de inskrivna lösenorden hittas i andra användares HTML-sidor.
+I felsökningsläge kodade sidorna inte HTML i värden som användare angav.
+Fotoöverföringar kontrollerades bara utifrån filändelsen. En SVG-fil som bytt namn till ``.jpg`` visades direkt i webbläsaren. Foton som inte kan visas som bilder laddas nu ned i stället.
+Canaille kräver Authlib 1.9.1, som åtgärdar flera säkerhetsproblem.
+[0.3.6] – 2026-08-04
+Klienthemligheters utgångsdatum visas och kan redigeras på sidan för klientadministration. Klienter kan inte längre autentisera sig med en utgången hemlighet.
+Klienthemligheter kan förnyas från sidan för klientadministration.
+Kommandot ``canaille jwt registration`` har fått alternativet ``--client-id`` för att välja identifieraren för klienten som ska registreras, så att den är känd innan klienten registrerar sig.
+Kommandona ``canaille jwt registration`` och ``canaille jwt management`` har fått alternativet ``--json`` som visar klientidentifieraren och den ändpunkt som ska användas tillsammans med token.
+:rfc:`Registreringstoken för åtkomst enligt RFC7592 <7592>` var inte bundna till klienten de utfärdades för.
+``canaille jwt management`` utfärdade token för oregistrerade klienter och ``canaille jwt registration`` för redan registrerade klienter, trots att ändpunkterna avvisar båda fallen.
+Registrerings- och hanteringstoken för klienter som signerats med algoritmen ``none`` godtogs, vilket gjorde att vem som helst kunde förfalska dem.
+Registrerings- och hanteringstoken för klienter som signerats med en inaktiv nyckel godtas nu, så en nyckelrotation ogiltigförklarar inte token som utfärdats tidigare.
+``DYNAMIC_CLIENT_REGISTRATION_OPEN`` inaktiverade även autentiseringen av ändpunkten för klienthantering enligt :rfc:`RFC7592 <7592>`, som då kunde användas utan token. Inställningen gäller nu endast registrering av nya klienter.
+Utgångsdatumet för dynamiskt registrerade klienters ``client_secret_expires_at`` sattes till 1970-01-01 i stället för att lämnas tomt.
+[0.3.5] – 2026-07-30
+Serverns signeringsnycklar importeras nu en gång i stället för vid varje användning. Tidigare blev sidor och ändpunkter som läste nycklarna långsamma när RSA-nycklarna var stora.
+[0.3.4] – 2026-07-22
+Kommandot ``canaille jwk export`` exporterar den offentliga delen av serverns signeringsnycklar som JSON-metadata eller PEM, för externa JWT-validerare som verifierar token lokalt.
+Flytta beroendet tomlkit från tillägget front till tillägget oidc
+[0.3.3] – 2026-07-01
+Dubbla omfångsvärden i en begäran dedupliceras nu i stället för att orsaka fel när token eller auktoriseringskoder lagras, till exempel med LDAP-serverdelen.
+[0.3.2] – 2026-07-01
+Oväntade fel på OIDC-ändpunkterna loggas nu i stället för att tyst ignoreras, så att de rapporteras till felövervakning som Sentry.
+[0.3.1] – 2026-06-22
+CLI-kommandon rapporterar nu okända modellnamn med ett tydligt fel i stället för att krascha.
+En testrunda med ``dump`` och ``restore`` bevarar nu binära attribut, till exempel användarfoton.
+[0.3.0] – 2026-06-19
+Stöd för OIDC RP-initierad utloggning. :issue:`157`
+En laddningsindikator från HTMX visas medan en begäran behandlas.
+[0.2.7] – 2026-04-14
+Standardtidsgräns för LDAP. En standardtidsgräns på 0 orsakade fel om servern inte svarade omedelbart.
+[0.2.6] – 2026-04-14
+Anspråken OIDC ``picture`` och SCIM ``photos`` returnerar nu absoluta URL:er.
+[0.2.5] – 2026-04-13
+Konfigurationsparametrar för SQL-databaser.
+Stöd för poolade LDAP-anslutningar.
+Metoden ``Backend.count()`` för effektiv räkning av poster.
+SCIM ``totalResults`` returnerar nu det totala antalet matchande resultat i stället för sidstorleken.
+Logotypen som bäddas in i e-postmeddelanden läses nu från disk för programlokala URL:er i stället för att hämtas via en HTTP-loopbackanslutning. Åtgärdar ett låsningstillstånd när e-post skickas med standardinställningen ``EagerBroker`` på en server med en enda tråd :issue:`340`
+[0.2.4] – 2026-04-08
+Stöd för SCIM-frågeparametrarna ``attributes`` och ``excludedAttributes``.
+SCIM-ändpunkten ``POST /.search``.
+Stöd för SCIM ETag. :pr:`335`
+Tillåt åtkomst till SCIM-ändpunkter med administratörsåtkomsttoken. :pr:`336`
+SCIM-ändpunkten ``/Me``. :pr:`336`
+[0.2.3] – 2026-03-24
+SCIM-servern kraschar inte längre med ett 500-fel när användare med profilfoto efterfrågas eller ändras.
+SCIM-servern returnerar inte längre felet ``invalidSyntax`` när en användare har en tom ``profile_url``.
+[0.2.2] – 2026-03-20
+``ui_locales_supported`` i OIDC:s välkända metadata använder nu BCP 47-språktaggar (bindestreck) i stället för POSIX-lokalkoder (understreck).
+[0.2.1] – 2026-02-25
+Dokumentation
+Redigera grupp
+Lås konto
+Ta bort konto
+Återställ lösenord
+Ställa in lösenord
+Återkallande av token
+Autentisering
+Ägare
+Namn
+Namnet som visas i webbgränssnittet, bland annat på samtyckessidan.
+Kontaktpersoner
+E-postadresser till personer som ansvarar för klienten.
+URI
+URL till en webbsida med information om klienten.
+Omdirigerings-URI:er
+URI:er som används i omdirigeringsbaserade flöden, till exempel auktoriseringskodflödet och det implicita flödet.
+Omdirigerings-URI:er efter utloggning
+URI:er som klienten får omdirigera användare till efter utloggning.
+Beviljandetyper
+Beviljandetyper som klienten kan använda vid tokenändpunkten.
+Omfattning
+Svarstyper
+Svarstyper som klienten kan använda vid auktoriseringsändpunkten.
+Autentiseringsmetod för tokenändpunkten
+Autentiseringsmetod som klienten använder vid tokenändpunkten.
+Mottagare
+De andra klienterna som ska använda token som utfärdas av den här klienten.
+Logotypens URI
+URL till klientens logotyp.
+URI för användarvillkor
+URL till klientens användarvillkor.
+URI till integritetspolicy
+URL till integritetspolicyn.
+Programvaru-ID
+Unik identifierare för klienten, som bör vara beständig och gemensam för alla identitetsleverantörer.
+Programvaruversion
+Klientens version.
+JSON Web-nycklar
+Klientens offentliga JSON Web-nycklar.
+URI för JSON Web-nycklar
+URI till klientens offentliga JSON Web-nycklar.
+Betrodd
+Lösenord
+E-postadress
+ID
