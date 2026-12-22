@@ -158193,5 +158193,252 @@
       "other": "Om du inte inkluderar :class:`~django.contrib.auth.models.PermissionsMixin`, måste du se till att du inte anropar behörighetsmetoderna på ``ModelBackend``. ``ModelBackend`` förutsätter att vissa fält är tillgängliga i din användarmodell. Om din användarmodell inte tillhandahåller dessa fält kommer du att få databasfel när du kontrollerar behörigheter."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d63c9b3507fb79b6527b27cc3b1811a3:l:sv",
+    "source": {
+      "other": "Custom users and proxy models"
+    },
+    "target": {
+      "other": "Anpassade användarmodeller och proxymodeller"
+    },
+    "previous_target": {
+      "other": "Anpassade användare och proxymodeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b7207e2533a42785c0670cb97a2f70f3:l:sv",
+    "source": {
+      "other": "One limitation of custom user models is that installing a custom user model will break any proxy model extending :class:`~django.contrib.auth.models.User`. Proxy models must be based on a concrete base class; by defining a custom user model, you remove the ability of Django to reliably identify the base class."
+    },
+    "target": {
+      "other": "En begränsning med anpassade användarmodeller är att en sådan modell gör att proxymodeller som ärver från :class:`~django.contrib.auth.models.User` slutar fungera. Proxymodeller måste ha en konkret basklass. När du definierar en anpassad användarmodell kan Django inte längre identifiera basklassen på ett tillförlitligt sätt."
+    },
+    "previous_target": {
+      "other": "En begränsning med anpassade användarmodeller är att installation av en anpassad användarmodell kommer att bryta alla proxymodeller som utökar :class:`~django.contrib.auth.models.User`. Proxymodeller måste baseras på en konkret basklass; genom att definiera en anpassad användarmodell tar du bort Djangos förmåga att på ett tillförlitligt sätt identifiera basklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3de9b78e51c830a99c8b75864343a4d3:l:sv",
+    "source": {
+      "other": "If your project uses proxy models, you must either modify the proxy to extend the user model that's in use in your project, or merge your proxy's behavior into your :class:`~django.contrib.auth.models.User` subclass."
+    },
+    "target": {
+      "other": "Om projektet använder proxymodeller måste du antingen ändra dem så att de ärver från den användarmodell som projektet använder, eller flytta proxymodellernas beteende till din underklass av :class:`~django.contrib.auth.models.User`."
+    },
+    "previous_target": {
+      "other": "Om ditt projekt använder proxymodeller måste du antingen ändra proxyn för att utöka den användarmodell som används i ditt projekt, eller slå samman din proxys beteende i din :class:`~django.contrib.auth.models.User`-underklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:454e6327963da48e5ca4d9d12c878f85:l:sv",
+    "source": {
+      "other": "A full example"
+    },
+    "target": {
+      "other": "Ett fullständigt exempel"
+    },
+    "previous_target": {
+      "other": "Ett fullständigt exempel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d9d2b429d295be76b1ce41f05e9eb96b:l:sv",
+    "source": {
+      "other": "Here is an example of an admin-compliant custom user app. This user model uses an email address as the username, and has a required date of birth; it provides no permission checking beyond an ``admin`` flag on the user account. This model would be compatible with all the built-in auth forms and views, except for the user creation forms. This example illustrates how most of the components work together, but is not intended to be copied directly into projects for production use."
+    },
+    "target": {
+      "other": "Här är ett exempel på en anpassad användarapp som fungerar med administrationsgränssnittet. Användarmodellen använder e-postadress som användarnamn och kräver födelsedatum. Den kontrollerar inga behörigheter utöver en ``admin``-flagga på användarkontot. Modellen är kompatibel med alla inbyggda formulär och vyer för autentisering, utom formulären för att skapa användare. Exemplet visar hur de flesta komponenterna samverkar, men är inte avsett att kopieras direkt till produktionsprojekt."
+    },
+    "previous_target": {
+      "other": "Här är ett exempel på en anpassad användarapp som är kompatibel med administratörer. Denna användarmodell använder en e-postadress som användarnamn och har ett obligatoriskt födelsedatum; den ger ingen behörighetskontroll utöver en ``admin``-flagga på användarkontot. Den här modellen skulle vara kompatibel med alla inbyggda auth-formulär och -vyer, förutom formulären för att skapa användare. Detta exempel illustrerar hur de flesta komponenterna fungerar tillsammans, men är inte avsett att kopieras direkt till projekt för produktionsanvändning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3fece6fe4af4aa8940a27d1bfc95588b:l:sv",
+    "source": {
+      "other": "This code would all live in a ``models.py`` file for a custom authentication app::"
+    },
+    "target": {
+      "other": "All den här koden skulle finnas i filen ``models.py`` i en anpassad app för autentisering::"
+    },
+    "previous_target": {
+      "other": "Denna kod skulle alla leva i en ``models.py``-fil för en anpassad autentiseringsapp::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:633de4acceae6d1767c67c585afa6fad:l:sv",
+    "source": {
+      "other": "Then, to register this custom user model with Django's admin, the following code would be required in the app's ``admin.py`` file::"
+    },
+    "target": {
+      "other": "Registrera sedan den anpassade användarmodellen i Djangos administrationsgränssnitt genom att lägga följande kod i appens ``admin.py``::"
+    },
+    "previous_target": {
+      "other": "För att sedan registrera denna anpassade användarmodell med Djangos admin krävs följande kod i appens fil ``admin.py``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c251622a0d0b4e2f83d279f08415f9b6:l:sv",
+    "source": {
+      "other": "Finally, specify the custom model as the default user model for your project using the :setting:`AUTH_USER_MODEL` setting in your ``settings.py``::"
+    },
+    "target": {
+      "other": "Ange slutligen modellen som projektets standardmodell för användare med inställningen :setting:`AUTH_USER_MODEL` i ``settings.py``::"
+    },
+    "previous_target": {
+      "other": "Slutligen anger du den anpassade modellen som standardanvändarmodell för ditt projekt med hjälp av inställningen :setting:`AUTH_USER_MODEL` i din ``settings.py``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6cbcfe276dc7e523f698e38ff619e224:l:sv",
+    "source": {
+      "other": "Adding an async interface"
+    },
+    "target": {
+      "other": "Lägg till ett asynkront gränssnitt"
+    },
+    "previous_target": {
+      "other": "Lägga till ett async-gränssnitt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2281e6c4dca9a403cb2f6efeb97d762f:l:sv",
+    "source": {
+      "other": "To optimize performance when called from an async context authentication, backends can implement async versions of each function - ``aget_user(user_id)`` and ``aauthenticate(request, **credentials)``. When an authentication backend extends ``BaseBackend`` and async versions of these functions are not provided, they will be automatically synthesized with ``sync_to_async``. This has :ref:`performance penalties <async_performance>`."
+    },
+    "target": {
+      "other": "För bättre prestanda när autentisering anropas från ett asynkront sammanhang kan backendar implementera asynkrona versioner av funktionerna ``aget_user(user_id)`` och ``aauthenticate(request, **credentials)``. Om en backend för autentisering ärver från ``BaseBackend`` och dessa asynkrona versioner saknas skapas de automatiskt med ``sync_to_async``. Det medför :ref:`prestandakostnader <async_performance>`."
+    },
+    "previous_target": {
+      "other": "För att optimera prestanda när den anropas från en asynkron kontextautentisering kan backends implementera asynkrona versioner av varje funktion - ``aget_user(user_id)`` och ``aauthenticate(request, **credentials)``. När en autentiseringsbackend utökar ``BaseBackend`` och async-versioner av dessa funktioner inte tillhandahålls, kommer de automatiskt att syntetiseras med ``sync_to_async``. Detta har :ref:`performance penalties <async_performance>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:36c112d74df6a2461a95d71c6ce27dfd:l:sv",
+    "source": {
+      "other": "While an async interface is optional, a synchronous interface is always required. There is no automatic synthesis for a synchronous interface if an async interface is implemented."
+    },
+    "target": {
+      "other": "Ett asynkront gränssnitt är valfritt, men ett synkront gränssnitt krävs alltid. Om du implementerar ett asynkront gränssnitt skapas inget synkront gränssnitt automatiskt."
+    },
+    "previous_target": {
+      "other": "Medan ett asynkront gränssnitt är valfritt, krävs alltid ett synkront gränssnitt. Det finns ingen automatisk syntes för ett synkront gränssnitt om ett asynkront gränssnitt är implementerat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a13c02909de8fb2dbfea75308abb60d9:l:sv",
+    "source": {
+      "other": "Django's out-of-the-box authentication backends have native async support. If these native backends are extended take special care to make sure the async versions of modified functions are modified as well."
+    },
+    "target": {
+      "other": "Djangos inbyggda backendar för autentisering har inbyggt stöd för asynkron kod. Om du ärver från dessa backendar måste du även ändra de asynkrona versionerna när du ändrar motsvarande funktioner."
+    },
+    "previous_target": {
+      "other": "Djangos out-of-the-box autentiseringsbackends har inbyggt async-stöd. Om dessa inbyggda backends utökas, var särskilt noga med att se till att async-versionerna av modifierade funktioner också modifieras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:52288bd26d3e5ce72476acca7f5f2e1b:l:sv",
+    "source": {
+      "other": "Using the Django authentication system"
+    },
+    "target": {
+      "other": "Använd Djangos autentiseringssystem"
+    },
+    "previous_target": {
+      "other": "Använda Djangos autentiseringssystem"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e2763204fb62d4e1a98e10e082fbf59:l:sv",
+    "source": {
+      "other": "Django authentication provides both authentication and authorization together and is generally referred to as the authentication system, as these features are somewhat coupled."
+    },
+    "target": {
+      "other": "Djangos autentisering omfattar både autentisering och behörighetskontroll. Funktionerna är delvis kopplade till varandra, och därför kallas de tillsammans vanligtvis för autentiseringssystemet."
+    },
+    "previous_target": {
+      "other": "Django Authentication tillhandahåller både autentisering och auktorisering tillsammans och kallas i allmänhet autentiseringssystemet, eftersom dessa funktioner är något kopplade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b4bd1e1b5936ce7f5f84a89ebc7e4b8:l:sv",
+    "source": {
+      "other": "``User`` objects"
+    },
+    "target": {
+      "other": "Objekt av typen ``User``"
+    },
+    "previous_target": {
+      "other": "``User``-objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:70daa22f84641d4b5e1b2ce69b167d3d:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.models.User` objects are the core of the authentication system. They typically represent the people interacting with your site and are used to enable things like restricting access, registering user profiles, associating content with creators etc. Only one class of user exists in Django's authentication framework, i.e., :attr:`'superusers' <django.contrib.auth.models.User.is_superuser>` or admin :attr:`'staff' <django.contrib.auth.models.User.is_staff>` users are just user objects with special attributes set, not different classes of user objects."
+    },
+    "target": {
+      "other": "Objekt av typen :class:`~django.contrib.auth.models.User` är centrala i autentiseringssystemet. De representerar vanligtvis personerna som använder webbplatsen och används bland annat för att begränsa åtkomst, registrera användarprofiler och koppla innehåll till skapare. I Djangos autentiseringsramverk finns bara en användarklass. :attr:`superanvändare <django.contrib.auth.models.User.is_superuser>` och administratörsanvändare med :attr:`personalbehörighet <django.contrib.auth.models.User.is_staff>` är alltså vanliga användarobjekt med särskilda attribut, inte objekt av andra användarklasser."
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.auth.models.User`-objekt är kärnan i autentiseringssystemet. De representerar vanligtvis de personer som interagerar med din webbplats och används för att möjliggöra saker som att begränsa åtkomst, registrera användarprofiler, associera innehåll med skapare etc. Endast en klass av användare finns i Djangos autentiseringsramverk, dvs. :attr:`'superusers' <django.contrib.auth.models.User.is_superuser>` eller admin :attr:`'staff' <django.contrib.auth.models.User.is_staff>` användare är bara användarobjekt med speciella attribut inställda, inte olika klasser av användarobjekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7591c2172a608ae14940b370474ea878:l:sv",
+    "source": {
+      "other": "The primary attributes of the default user are:"
+    },
+    "target": {
+      "other": "De viktigaste attributen i standardmodellen för användare är:"
+    },
+    "previous_target": {
+      "other": "De primära attributen för standardanvändaren är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2002d32db0d88943f26663ae9314a5e3:l:sv",
+    "source": {
+      "other": "See the :class:`~django.contrib.auth.models.User` API documentation for a complete reference. The documentation that follows is more task-oriented."
+    },
+    "target": {
+      "other": "En fullständig referens finns i API-dokumentationen för :class:`~django.contrib.auth.models.User`. Avsnitten nedan är mer inriktade på praktiska uppgifter."
+    },
+    "previous_target": {
+      "other": "En fullständig referens finns i API-dokumentationen för :class:`~django.contrib.auth.models.User`. Följande dokumentation är mer uppgiftsinriktad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:79f22ebaf7189b25d41852289d5df696:l:sv",
+    "source": {
+      "other": "Creating users"
+    },
+    "target": {
+      "other": "Skapa användare"
+    },
+    "previous_target": {
+      "other": "Skapa användare"
+    },
+    "readback_verified": true
   }
 ]
