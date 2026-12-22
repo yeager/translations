@@ -168034,5 +168034,330 @@
       "other": "Varje inbyggd vy som returnerar en :class:`~django.template.response.TemplateResponse` anropar metoden :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response` som ``TemplateResponseMixin`` tillhandahåller. För det mesta anropas den åt dig (den anropas till exempel av metoden ``get()`` som implementeras av både :class:`~django.views.generic.base.TemplateView` och :class:`~django.views.generic.detail.DetailView`); på samma sätt är det osannolikt att du behöver åsidosätta den. Om du däremot vill att ditt svar ska returnera något som inte renderas via en Django-mall behöver du göra det. Se :ref:`exemplet med JSONResponseMixin <jsonresponsemixin-example>` för ett exempel."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:920dae02dbae66479bb7acdfca6dcb88:l:sv",
+    "source": {
+      "other": "``render_to_response()`` itself calls :meth:`~django.views.generic.base.TemplateResponseMixin.get_template_names`, which by default will look up :attr:`~django.views.generic.base.TemplateResponseMixin.template_name` on the class-based view; two other mixins (:class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` and :class:`~django.views.generic.list.MultipleObjectTemplateResponseMixin`) override this to provide more flexible defaults when dealing with actual objects."
+    },
+    "target": {
+      "other": "``render_to_response()`` anropar själv :meth:`~django.views.generic.base.TemplateResponseMixin.get_template_names`. Som standard hämtar metoden :attr:`~django.views.generic.base.TemplateResponseMixin.template_name` från den klassbaserade vyn. Två andra mixin-klasser, :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` och :class:`~django.views.generic.list.MultipleObjectTemplateResponseMixin`, åsidosätter metoden och ger flexiblare standardvärden för objekt."
+    },
+    "previous_target": {
+      "other": "``render_to_response()`` själv anropar :meth:`~django.views.generic.base.TemplateResponseMixin.get_template_names`, som standard kommer att leta upp :attr:`~django.views.generic.base.TemplateResponseMixin.template_name` på den klassbaserade vyn; två andra mixins (:class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` och :class:`~django.views.generic.list.MultipleObjectTemplateResponseMixin`) åsidosätter detta för att ge mer flexibla standardvärden när man hanterar faktiska objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c8c5a9a451ac1205d31dc40663269291:l:sv",
+    "source": {
+      "other": ":class:`~django.views.generic.base.ContextMixin`"
+    },
+    "target": {
+      "other": ":class:`~django.views.generic.base.ContextMixin`"
+    },
+    "previous_target": {
+      "other": ":class:`~django.views.generic.base.ContextMixin`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:438ed82f24765d6c4c915f1b004353f5:l:sv",
+    "source": {
+      "other": "Every built in view which needs context data, such as for rendering a template (including ``TemplateResponseMixin`` above), should call :meth:`~django.views.generic.base.ContextMixin.get_context_data` passing any data they want to ensure is in there as keyword arguments. ``get_context_data()`` returns a dictionary; in ``ContextMixin`` it returns its keyword arguments, but it is common to override this to add more members to the dictionary. You can also use the :attr:`~django.views.generic.base.ContextMixin.extra_context` attribute."
+    },
+    "target": {
+      "other": "Alla inbyggda vyer som behöver kontextdata, till exempel för att rendera en mall (även ``TemplateResponseMixin`` ovan), ska anropa :meth:`~django.views.generic.base.ContextMixin.get_context_data` och skicka med önskade data som nyckelordsargument. ``get_context_data()`` returnerar en ordbok. I ``ContextMixin`` innehåller den nyckelordsargumenten, men det är vanligt att åsidosätta metoden för att lägga till fler värden. Du kan även använda attributet :attr:`~django.views.generic.base.ContextMixin.extra_context`."
+    },
+    "previous_target": {
+      "other": "Varje inbyggd vy som behöver kontextdata, till exempel för att rendera en mall (inklusive ``TemplateResponseMixin`` ovan), bör anropa :meth:`~django.views.generic.base.ContextMixin.get_context_data` och skicka med de data den vill säkerställa finns där som nyckelordsargument. ``get_context_data()`` returnerar en ordbok; i ``ContextMixin`` returnerar den sina nyckelordsargument, men det är vanligt att åsidosätta detta för att lägga till fler poster i ordboken. Du kan också använda attributet :attr:`~django.views.generic.base.ContextMixin.extra_context`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f434f27658efbd80ea276b15a821e3f8:l:sv",
+    "source": {
+      "other": "Building up Django's generic class-based views"
+    },
+    "target": {
+      "other": "Så är Djangos generiska klassbaserade vyer uppbyggda"
+    },
+    "previous_target": {
+      "other": "Uppbyggnad av Djangos generiska klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e3d7c8fa6684c05a3e8486ce5beceb6:l:sv",
+    "source": {
+      "other": "Let's look at how two of Django's generic class-based views are built out of mixins providing discrete functionality. We'll consider :class:`~django.views.generic.detail.DetailView`, which renders a \"detail\" view of an object, and :class:`~django.views.generic.list.ListView`, which will render a list of objects, typically from a queryset, and optionally paginate them. This will introduce us to four mixins which between them provide useful functionality when working with either a single Django object, or multiple objects."
+    },
+    "target": {
+      "other": "Vi tittar på hur två generiska klassbaserade vyer i Django byggs upp av mixin-klasser med avgränsade funktioner. :class:`~django.views.generic.detail.DetailView` visar en detaljvy för ett objekt. :class:`~django.views.generic.list.ListView` visar en lista med objekt, vanligtvis från en frågeuppsättning, och kan även dela upp listan på flera sidor. Fyra mixin-klasser ger tillsammans användbara funktioner för arbete med ett eller flera Django-objekt."
+    },
+    "previous_target": {
+      "other": "Låt oss titta på hur två av Djangos generiska klassbaserade vyer är uppbyggda av mixins som ger diskret funktionalitet. Vi kommer att överväga :class:`~django.views.generic.detail.DetailView`, som renderar en \"detaljerad\" vy av ett objekt, och :class:`~django.views.generic.list.ListView`, som kommer att rendera en lista över objekt, vanligtvis från en queryset, och eventuellt paginera dem. Detta kommer att introducera oss till fyra mixins som tillsammans ger användbar funktionalitet när man arbetar med antingen ett enda Django-objekt eller flera objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9dfc035a9ed014cdfd88d19bbb0cb033:l:sv",
+    "source": {
+      "other": "There are also mixins involved in the generic edit views (:class:`~django.views.generic.edit.FormView`, and the model-specific views :class:`~django.views.generic.edit.CreateView`, :class:`~django.views.generic.edit.UpdateView` and :class:`~django.views.generic.edit.DeleteView`), and in the date-based generic views. These are covered in the :doc:`mixin reference documentation</ref/class-based-views/mixins>`."
+    },
+    "target": {
+      "other": "Mixin-klasser används även i de generiska redigeringsvyerna (:class:`~django.views.generic.edit.FormView` samt de modellspecifika vyerna :class:`~django.views.generic.edit.CreateView`, :class:`~django.views.generic.edit.UpdateView` och :class:`~django.views.generic.edit.DeleteView`) och i de datumgeneriska vyerna. De beskrivs i :doc:`referensen för mixin-klasser </ref/class-based-views/mixins>`."
+    },
+    "previous_target": {
+      "other": "Det finns också mixins involverade i de generiska redigeringsvyerna (:class:`~django.views.generic.edit.FormView`, och de modellspecifika vyerna :class:`~django.views.generic.edit.CreateView`, :class:`~django.views.generic.edit.UpdateView` och :class:`~django.views.generic.edit.DeleteView`), och i de datumbaserade generiska vyerna. Dessa behandlas i :doc:`mixin referensdokumentation</ref/class-based-views/mixins>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3758120f172b2c87c2fad225c9f39807:l:sv",
+    "source": {
+      "other": "``DetailView``: working with a single Django object"
+    },
+    "target": {
+      "other": "``DetailView``: arbeta med ett Django-objekt"
+    },
+    "previous_target": {
+      "other": "``DetailView``: att arbeta med ett enda Django-objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab57ed32543ffb180fb6053161f70f16:l:sv",
+    "source": {
+      "other": "To show the detail of an object, we basically need to do two things: we need to look up the object and then we need to make a :class:`~django.template.response.TemplateResponse` with a suitable template, and that object as context."
+    },
+    "target": {
+      "other": "För att visa detaljer om ett objekt behöver vi i princip göra två saker: hämta objektet och skapa en :class:`~django.template.response.TemplateResponse` med en lämplig mall och objektet i kontexten."
+    },
+    "previous_target": {
+      "other": "För att visa detaljerna i ett objekt måste vi i princip göra två saker: vi måste leta upp objektet och sedan måste vi skapa en :class:`~django.template.response.TemplateResponse` med en lämplig mall och det objektet som kontext."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:84ed167ca3fbf6dff472e84c5470dc84:l:sv",
+    "source": {
+      "other": "To get the object, :class:`~django.views.generic.detail.DetailView` relies on :class:`~django.views.generic.detail.SingleObjectMixin`, which provides a :meth:`~django.views.generic.detail.SingleObjectMixin.get_object` method that figures out the object based on the URL of the request (it looks for ``pk`` and ``slug`` keyword arguments as declared in the URLConf, and looks the object up either from the :attr:`~django.views.generic.detail.SingleObjectMixin.model` attribute on the view, or the :attr:`~django.views.generic.detail.SingleObjectMixin.queryset` attribute if that's provided). ``SingleObjectMixin`` also overrides :meth:`~django.views.generic.base.ContextMixin.get_context_data`, which is used across all Django's built in class-based views to supply context data for template renders."
+    },
+    "target": {
+      "other": ":class:`~django.views.generic.detail.DetailView` använder :class:`~django.views.generic.detail.SingleObjectMixin` för att hämta objektet. Mixin-klassen har metoden :meth:`~django.views.generic.detail.SingleObjectMixin.get_object`, som avgör vilket objekt som ska hämtas utifrån begärans URL. Den letar efter nyckelordsargumenten ``pk`` och ``slug`` som anges i URL-konfigurationen. Sedan hämtar den objektet via vyklassens attribut :attr:`~django.views.generic.detail.SingleObjectMixin.model` eller, om det har angetts, :attr:`~django.views.generic.detail.SingleObjectMixin.queryset`. ``SingleObjectMixin`` åsidosätter även :meth:`~django.views.generic.base.ContextMixin.get_context_data`, som alla Djangos inbyggda klassbaserade vyer använder för att tillhandahålla kontextdata vid rendering av mallar."
+    },
+    "previous_target": {
+      "other": "För att hämta objektet förlitar sig :class:`~django.views.generic.detail.DetailView` på :class:`~django.views.generic.detail.SingleObjectMixin`, som tillhandahåller metoden :meth:`~django.views.generic.detail.SingleObjectMixin.get_object` som avgör objektet utifrån begärans URL (den letar efter nyckelordsargumenten ``pk`` och ``slug`` enligt deklarationen i URL-konfigurationen och slår upp objektet antingen från attributet :attr:`~django.views.generic.detail.SingleObjectMixin.model` på vyn eller från attributet :attr:`~django.views.generic.detail.SingleObjectMixin.queryset` om det anges). ``SingleObjectMixin`` åsidosätter också :meth:`~django.views.generic.base.ContextMixin.get_context_data`, som används i alla Djangos inbyggda klassbaserade vyer för att tillhandahålla kontextdata vid mallrendering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c003745a9369fe0c64b388536a1344e0:l:sv",
+    "source": {
+      "other": "To then make a :class:`~django.template.response.TemplateResponse`, :class:`DetailView` uses :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin`, which extends :class:`~django.views.generic.base.TemplateResponseMixin`, overriding :meth:`~django.views.generic.base.TemplateResponseMixin.get_template_names` as discussed above. It actually provides a fairly sophisticated set of options, but the main one that most people are going to use is ``<app_label>/<model_name>_detail.html``. The ``_detail`` part can be changed by setting :attr:`~django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix` on a subclass to something else. (For instance, the :doc:`generic edit views </topics/class-based-views/generic-editing>` use ``_form`` for create and update views, and ``_confirm_delete`` for delete views.)"
+    },
+    "target": {
+      "other": "För att skapa en :class:`~django.template.response.TemplateResponse` använder :class:`DetailView` :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin`. Den ärver från :class:`~django.views.generic.base.TemplateResponseMixin` och åsidosätter :meth:`~django.views.generic.base.TemplateResponseMixin.get_template_names`, som beskrivits ovan. Mixin-klassen har flera alternativ, men det vanligaste är ``<app_label>/<model_name>_detail.html``. Du kan ändra delen ``_detail`` genom att ange ett annat värde för :attr:`~django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix` i en underklass. (De :doc:`generiska redigeringsvyerna </topics/class-based-views/generic-editing>` använder till exempel ``_form`` för vyer som skapar och uppdaterar objekt samt ``_confirm_delete`` för vyer som tar bort objekt.)"
+    },
+    "previous_target": {
+      "other": "För att sedan skapa en :class:`~django.template.response.TemplateResponse` använder :class:`DetailView` :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin`, som utökar :class:`~django.views.generic.base.TemplateResponseMixin` och åsidosätter :meth:`~django.views.generic.base.TemplateResponseMixin.get_template_names` enligt beskrivningen ovan. Den tillhandahåller faktiskt en ganska sofistikerad uppsättning alternativ, men det huvudsakliga alternativet som de flesta använder är ``<app_label>/<model_name>_detail.html``. Delen ``_detail`` kan ändras genom att sätta :attr:`~django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix` till något annat i en underklass. (Till exempel använder de :doc:`generiska redigeringsvyerna </topics/class-based-views/generic-editing>` ``_form`` för skapa- och uppdateringsvyer och ``_confirm_delete`` för borttagningsvyer.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8d4a340572cf44b21d3ae3eab3c4917:l:sv",
+    "source": {
+      "other": "``ListView``: working with many Django objects"
+    },
+    "target": {
+      "other": "``ListView``: arbeta med flera Django-objekt"
+    },
+    "previous_target": {
+      "other": "``ListView``: arbeta med många Django-objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:960f73e36ac2e9f61acfd9ee855bb5ef:l:sv",
+    "source": {
+      "other": "Lists of objects follow roughly the same pattern: we need a (possibly paginated) list of objects, typically a :class:`~django.db.models.query.QuerySet`, and then we need to make a :class:`~django.template.response.TemplateResponse` with a suitable template using that list of objects."
+    },
+    "target": {
+      "other": "Listor med objekt följer ungefär samma mönster: vi behöver en lista med objekt, eventuellt uppdelad på flera sidor och oftast i form av en :class:`~django.db.models.query.QuerySet`. Sedan skapar vi en :class:`~django.template.response.TemplateResponse` med en lämplig mall som använder listan."
+    },
+    "previous_target": {
+      "other": "Listor med objekt följer ungefär samma mönster: vi behöver en (eventuellt paginerad) lista med objekt, vanligtvis en :class:`~django.db.models.query.QuerySet`, och sedan måste vi skapa en :class:`~django.template.response.TemplateResponse` med en lämplig mall som använder den listan med objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb98d29b421a3d9c80ccabbfb246a22c:l:sv",
+    "source": {
+      "other": "To get the objects, :class:`~django.views.generic.list.ListView` uses :class:`~django.views.generic.list.MultipleObjectMixin`, which provides both :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` and :meth:`~django.views.generic.list.MultipleObjectMixin.paginate_queryset`. Unlike with :class:`~django.views.generic.detail.SingleObjectMixin`, there's no need to key off parts of the URL to figure out the queryset to work with, so the default uses the :attr:`~django.views.generic.list.MultipleObjectMixin.queryset` or :attr:`~django.views.generic.list.MultipleObjectMixin.model` attribute on the view class. A common reason to override :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` here would be to dynamically vary the objects, such as depending on the current user or to exclude posts in the future for a blog."
+    },
+    "target": {
+      "other": ":class:`~django.views.generic.list.ListView` använder :class:`~django.views.generic.list.MultipleObjectMixin` för att hämta objekten. Mixin-klassen tillhandahåller metoderna :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` och :meth:`~django.views.generic.list.MultipleObjectMixin.paginate_queryset`. Till skillnad från :class:`~django.views.generic.detail.SingleObjectMixin` behöver den inte hitta en frågeuppsättning utifrån delar av URL:en. Som standard använder den i stället vyklassens attribut :attr:`~django.views.generic.list.MultipleObjectMixin.queryset` eller :attr:`~django.views.generic.list.MultipleObjectMixin.model`. Ett vanligt skäl att åsidosätta :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` är att anpassa objekten dynamiskt, till exempel utifrån den aktuella användaren eller för att utesluta framtida blogginlägg."
+    },
+    "previous_target": {
+      "other": "För att få objekten använder :class:`~django.views.generic.list.ListView` :class:`~django.views.generic.list.MultipleObjectMixin`, som tillhandahåller både :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` och :meth:`~django.views.generic.list.MultipleObjectMixin.paginate_queryset`. Till skillnad från :class:`~django.views.generic.detail.SingleObjectMixin` finns det inget behov av att ange delar av URL:en för att räkna ut vilken queryset som ska användas, så standardvärdet använder attributet :attr:`~django.views.generic.list.MultipleObjectMixin.queryset` eller :attr:`~django.views.generic.list.MultipleObjectMixin.model` på vyklassen. En vanlig anledning att åsidosätta :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` här skulle vara att dynamiskt variera objekten, till exempel beroende på den aktuella användaren eller att utesluta inlägg i framtiden för en blogg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:640f525cc5cb75897bb95316fa7c0a3c:l:sv",
+    "source": {
+      "other": ":class:`~django.views.generic.list.MultipleObjectMixin` also overrides :meth:`~django.views.generic.base.ContextMixin.get_context_data` to include appropriate context variables for pagination (providing dummies if pagination is disabled). It relies on ``object_list`` being passed in as a keyword argument, which :class:`ListView` arranges for it."
+    },
+    "target": {
+      "other": ":class:`~django.views.generic.list.MultipleObjectMixin` åsidosätter även :meth:`~django.views.generic.base.ContextMixin.get_context_data` för att lägga till kontextvariabler för sidindelning. Om sidindelning är avstängd tillhandahålls platshållarvärden. Metoden förutsätter att ``object_list`` skickas med som nyckelordsargument, vilket :class:`ListView` ser till att göra."
+    },
+    "previous_target": {
+      "other": ":class:`~django.views.generic.list.MultipleObjectMixin` åsidosätter också :meth:`~django.views.generic.base.ContextMixin.get_context_data` för att inkludera lämpliga kontextvariabler för paginering (och tillhandahåller platshållare om paginering är inaktiverad). Den förlitar sig på att ``object_list`` skickas med som ett nyckelordsargument, vilket :class:`ListView` ordnar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1450b10143591b049c7e00071b1ab6e9:l:sv",
+    "source": {
+      "other": "To make a :class:`~django.template.response.TemplateResponse`, :class:`ListView` then uses :class:`~django.views.generic.list.MultipleObjectTemplateResponseMixin`. As with :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` above, this overrides :meth:`~django.views.generic.list.MultipleObjectTemplateResponseMixin.get_template_names` to provide a range of options, with the most commonly-used being ``<app_label>/<model_name>_list.html``, with the ``_list`` part again being taken from the :attr:`~django.views.generic.list.MultipleObjectTemplateResponseMixin.template_name_suffix` attribute. (The date based generic views use suffixes such as ``_archive``, ``_archive_year`` and so on to use different templates for the various specialized date-based list views.)"
+    },
+    "target": {
+      "other": "För att skapa en :class:`~django.template.response.TemplateResponse` använder :class:`ListView` :class:`~django.views.generic.list.MultipleObjectTemplateResponseMixin`. Precis som :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` ovan åsidosätter den :meth:`~django.views.generic.list.MultipleObjectTemplateResponseMixin.get_template_names` och ger flera alternativ. Det vanligaste är ``<app_label>/<model_name>_list.html``. Delen ``_list`` hämtas från attributet :attr:`~django.views.generic.list.MultipleObjectTemplateResponseMixin.template_name_suffix`. De datumgeneriska vyerna använder suffix som ``_archive`` och ``_archive_year`` för olika specialiserade listvyer efter datum."
+    },
+    "previous_target": {
+      "other": "För att skapa en :class:`~django.template.response.TemplateResponse` använder :class:`ListView` sedan :class:`~django.views.generic.list.MultipleObjectTemplateResponseMixin`. Precis som :class:`~django.views.generic.detail.SingleObjectTemplateResponseMixin` ovan åsidosätter denna :meth:`~django.views.generic.list.MultipleObjectTemplateResponseMixin.get_template_names` för att tillhandahålla en rad alternativ. Det vanligaste är ``<app_label>/<model_name>_list.html``, där delen ``_list`` återigen hämtas från attributet :attr:`~django.views.generic.list.MultipleObjectTemplateResponseMixin.template_name_suffix`. (De datumbaserade generiska vyerna använder suffix som ``_archive``, ``_archive_year`` och så vidare för att använda olika mallar för de olika specialiserade datumbaserade listvyerna.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df8a0a0de0bb293881f7119fe170c334:l:sv",
+    "source": {
+      "other": "Using Django's class-based view mixins"
+    },
+    "target": {
+      "other": "Använd Djangos mixin-klasser för klassbaserade vyer"
+    },
+    "previous_target": {
+      "other": "Använda Djangos klassbaserade vy-mixins"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9eea566ee2f0ebb9a36e7c60cc7b1374:l:sv",
+    "source": {
+      "other": "Now we've seen how Django's generic class-based views use the provided mixins, let's look at other ways we can combine them. We're still going to be combining them with either built-in class-based views, or other generic class-based views, but there are a range of rarer problems you can solve than are provided for by Django out of the box."
+    },
+    "target": {
+      "other": "Nu har vi sett hur Djangos generiska klassbaserade vyer använder de tillgängliga mixin-klasserna. Vi tittar på fler sätt att kombinera dem. Du kan kombinera dem med inbyggda klassbaserade vyer eller andra generiska klassbaserade vyer för att lösa problem som Django inte hanterar direkt."
+    },
+    "previous_target": {
+      "other": "Nu har vi sett hur Djangos generiska klassbaserade vyer använder de medföljande mixinerna, låt oss titta på andra sätt vi kan kombinera dem. Vi kommer fortfarande att kombinera dem med antingen inbyggda klassbaserade vyer eller andra generiska klassbaserade vyer, men det finns en rad sällsynta problem du kan lösa än vad som tillhandahålls av Django från början."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a0cc1d189b5d6cc54ee7274500df0e3:l:sv",
+    "source": {
+      "other": "Not all mixins can be used together, and not all generic class based views can be used with all other mixins. Here we present a few examples that do work; if you want to bring together other functionality then you'll have to consider interactions between attributes and methods that overlap between the different classes you're using, and how `method resolution order`_ will affect which versions of the methods will be called in what order."
+    },
+    "target": {
+      "other": "Alla mixin-klasser kan inte kombineras med varandra, och alla generiska klassbaserade vyer fungerar inte med alla mixin-klasser. Här visar vi några fungerande exempel. Om du vill kombinera annan funktionalitet behöver du ta hänsyn till överlappande attribut och metoder i klasserna du använder. Du måste även förstå hur `metodernas upplösningsordning`_ avgör vilka metodversioner som anropas och i vilken ordning."
+    },
+    "previous_target": {
+      "other": "Alla mixins kan inte användas tillsammans, och alla generiska klassbaserade vyer kan inte användas med alla andra mixins. Här presenterar vi några exempel som fungerar; om du vill sammanföra annan funktionalitet måste du ta hänsyn till interaktioner mellan attribut och metoder som överlappar mellan de olika klasserna du använder, och hur `method resolution order`_ påverkar vilka versioner av metoderna som ska anropas i vilken ordning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e40280d0b736624979c273c674cbffee:l:sv",
+    "source": {
+      "other": "The reference documentation for Django's :doc:`class-based views</ref/class-based-views/index>` and :doc:`class-based view mixins</ref/class-based-views/mixins>` will help you in understanding which attributes and methods are likely to cause conflict between different classes and mixins."
+    },
+    "target": {
+      "other": "Referensen för Djangos :doc:`klassbaserade vyer </ref/class-based-views/index>` och :doc:`mixin-klasser för klassbaserade vyer </ref/class-based-views/mixins>` hjälper dig att förstå vilka attribut och metoder som kan krocka mellan olika klasser och mixin-klasser."
+    },
+    "previous_target": {
+      "other": "Referensdokumentationen för Djangos :doc:`class-based views</ref/class-based-views/index>` och :doc:`class-based view mixins</ref/class-based-views/mixins>` hjälper dig att förstå vilka attribut och metoder som sannolikt kommer att orsaka konflikt mellan olika klasser och mixins."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b72d566888e6318d39411c26666620a:l:sv",
+    "source": {
+      "other": "If in doubt, it's often better to back off and base your work on :class:`View` or :class:`TemplateView`, perhaps with :class:`~django.views.generic.detail.SingleObjectMixin` and :class:`~django.views.generic.list.MultipleObjectMixin`. Although you will probably end up writing more code, it is more likely to be clearly understandable to someone else coming to it later, and with fewer interactions to worry about you will save yourself some thinking. (Of course, you can always dip into Django's implementation of the generic class-based views for inspiration on how to tackle problems.)"
+    },
+    "target": {
+      "other": "Om du är osäker är det ofta bättre att utgå från :class:`View` eller :class:`TemplateView`, eventuellt tillsammans med :class:`~django.views.generic.detail.SingleObjectMixin` eller :class:`~django.views.generic.list.MultipleObjectMixin`. Då behöver du kanske skriva mer kod, men den blir troligen lättare för andra att förstå och det blir färre samspel att ta hänsyn till. (Du kan även läsa Djangos implementation av generiska klassbaserade vyer för idéer om hur problem kan lösas.)"
+    },
+    "previous_target": {
+      "other": "Om du är osäker är det ofta bättre att backa och basera ditt arbete på :class:`View` eller :class:`TemplateView`, kanske med :class:`~django.views.generic.detail.SingleObjectMixin` och :class:`~django.views.generic.list.MultipleObjectMixin`. Även om du förmodligen kommer att skriva mer kod, är det mer sannolikt att den är tydligt förståelig för någon annan som kommer till den senare, och med färre interaktioner att oroa sig för sparar du dig själv en del tänkande. (Naturligtvis kan du alltid dyka in i Djangos implementering av de generiska klassbaserade vyerna för inspiration om hur du ska ta itu med problem)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fd528c117e05496a9b101f479633efcf:l:sv",
+    "source": {
+      "other": "Using ``SingleObjectMixin`` with View"
+    },
+    "target": {
+      "other": "Använd ``SingleObjectMixin`` med ``View``"
+    },
+    "previous_target": {
+      "other": "Använda ``SingleObjectMixin`` med View"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49fc2d4e99ec502a7d2170c694f155bb:l:sv",
+    "source": {
+      "other": "If we want to write a class-based view that responds only to ``POST``, we'll subclass :class:`~django.views.generic.base.View` and write a ``post()`` method in the subclass. However if we want our processing to work on a particular object, identified from the URL, we'll want the functionality provided by :class:`~django.views.generic.detail.SingleObjectMixin`."
+    },
+    "target": {
+      "other": "Om vi vill skriva en klassbaserad vy som bara hanterar ``POST`` ärver vi från :class:`~django.views.generic.base.View` och skriver metoden ``post()`` i underklassen. Om vyn ska arbeta med ett visst objekt som identifieras i URL:en behöver vi även funktionerna från :class:`~django.views.generic.detail.SingleObjectMixin`."
+    },
+    "previous_target": {
+      "other": "Om vi vill skriva en klassbaserad vy som bara svarar på ``POST``, subklassar vi :class:`~django.views.generic.base.View` och skriver en ``post()``-metod i subklassen. Men om vi vill att vår bearbetning ska fungera på ett visst objekt, identifierat från URL, vill vi ha den funktionalitet som tillhandahålls av :class:`~django.views.generic.detail.SingleObjectMixin`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4dd063137b78a5783d243251810a2a28:l:sv",
+    "source": {
+      "other": "We'll demonstrate this with the ``Author`` model we used in the :doc:`generic class-based views introduction </topics/class-based-views/generic-display>`."
+    },
+    "target": {
+      "other": "Vi visar detta med modellen ``Author`` från :doc:`introduktionen till generiska klassbaserade vyer </topics/class-based-views/generic-display>`."
+    },
+    "previous_target": {
+      "other": "Vi visar detta med modellen ``Author`` som vi använde i :doc:`introduktionen till generiska klassbaserade vyer </topics/class-based-views/generic-display>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fbe533a62c8de2ae5eca4867c740303e:l:sv",
+    "source": {
+      "other": "In practice you'd probably want to record the interest in a key-value store rather than in a relational database, so we've left that bit out. The only bit of the view that needs to worry about using :class:`~django.views.generic.detail.SingleObjectMixin` is where we want to look up the author we're interested in, which it does with a call to ``self.get_object()``. Everything else is taken care of for us by the mixin."
+    },
+    "target": {
+      "other": "I praktiken skulle du troligen registrera intresset i en nyckel/värde-databas i stället för i en relationsdatabas, så den delen har utelämnats här. Den enda del av vyn som använder :class:`~django.views.generic.detail.SingleObjectMixin` är anropet ``self.get_object()``, som hämtar författaren vi är intresserade av. Mixin-klassen sköter resten."
+    },
+    "previous_target": {
+      "other": "I praktiken skulle du förmodligen vilja registrera intresset i en nyckelvärdesbutik snarare än i en relationsdatabas, så vi har utelämnat den biten. Den enda delen av vyn som behöver oroa sig för att använda :class:`~django.views.generic.detail.SingleObjectMixin` är där vi vill leta upp den författare vi är intresserade av, vilket den gör med ett anrop till ``self.get_object()``. Allt annat tas om hand för oss av mixin."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da1dddb2c0400c2dc00d9c92d7bdceba:l:sv",
+    "source": {
+      "other": "We can hook this into our URLs easily enough:"
+    },
+    "target": {
+      "other": "Det är enkelt att koppla in detta i URL:erna:"
+    },
+    "previous_target": {
+      "other": "Vi kan enkelt koppla in detta i våra webbadresser:"
+    },
+    "readback_verified": true
   }
 ]
