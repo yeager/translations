@@ -156347,5 +156347,278 @@
       "other": ":func:`async_to_sync` är i huvudsak en kraftfullare version av funktionen :func:`asyncio.run` i Pythons standardbibliotek. Förutom att säkerställa att trådlokala data fungerar aktiverar den också läget ``thread_sensitive`` i :func:`sync_to_async` när den omslutningen används under den. I den kalla sökvägen (ingen körande händelseslinga) betalar den kostnaden för att starta en ny händelseslinga, precis som :func:`asyncio.run`; när en händelseslinga redan körs (ASGI-fallet inom begäran) återanvänds den och kostnaden minskar därefter."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d6b20874876240b23a0b4bf9f6c3e1f:l:sv",
+    "source": {
+      "other": "Takes a sync function and returns an async function that wraps it. Can be used as either a direct wrapper or a decorator::"
+    },
+    "target": {
+      "other": "Tar en synkron funktion och returnerar en asynkron funktion som omsluter den. Funktionen kan användas direkt som omslutning eller som dekorator::"
+    },
+    "previous_target": {
+      "other": "Tar en sync-funktion och returnerar en async-funktion som omsluter den. Kan användas som antingen en direkt omslutning eller en dekorator::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8b2ca69302c437c5ee380600145be02e:l:sv",
+    "source": {
+      "other": "Sync functions tend to be written assuming they all run in the main thread, so :func:`sync_to_async` has two threading modes:"
+    },
+    "target": {
+      "other": "Synkrona funktioner brukar skrivas med antagandet att de körs i huvudtråden. Därför har :func:`sync_to_async` två trådlägen:"
+    },
+    "previous_target": {
+      "other": "Synkroniseringsfunktioner brukar skrivas med antagandet att de alla körs i huvudtråden, så :func:`sync_to_async` har två trådningslägen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:baab2087ff3dc74bc061dd016cb9b281:l:sv",
+    "source": {
+      "other": "``thread_sensitive=True`` (the default): the sync function will run in the same thread as all other ``thread_sensitive`` functions. This will be the main thread, if the main thread is synchronous and you are using the :func:`async_to_sync` wrapper."
+    },
+    "target": {
+      "other": "``thread_sensitive=True`` (standard): Den synkrona funktionen körs i samma tråd som alla andra funktioner med ``thread_sensitive`` aktiverat. Det är huvudtråden om den är synkron och du använder omslutningen :func:`async_to_sync`."
+    },
+    "previous_target": {
+      "other": "``thread_sensitive=True`` (standard): Synkroniseringsfunktionen körs i samma tråd som alla andra ``thread_sensitive`` funktioner. Detta kommer att vara huvudtråden, om huvudtråden är synkron och du använder :func:`async_to_sync`-omslaget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c0afb0cb7a6138cd0001e827cfbfc9f9:l:sv",
+    "source": {
+      "other": "``thread_sensitive=False``: the sync function will run in a brand new thread which is then closed once the invocation completes."
+    },
+    "target": {
+      "other": "``thread_sensitive=False``: Den synkrona funktionen körs i en ny tråd som stängs när anropet är klart."
+    },
+    "previous_target": {
+      "other": "``thread_sensitive=False``: Synkroniseringsfunktionen körs i en helt ny tråd som sedan stängs när anropet har slutförts."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:67ecdb6947da9d6857e8dd88f2dfecfb:l:sv",
+    "source": {
+      "other": "Thread-sensitive mode is quite special, and does a lot of work to run all functions in the same thread. Note, though, that it *relies on usage of* :func:`async_to_sync` *above it in the stack* to correctly run things on the main thread. If you use ``asyncio.run()`` or similar, it will fall back to running thread-sensitive functions in a single, shared thread, but this will not be the main thread."
+    },
+    "target": {
+      "other": "Det trådkänsliga läget är speciellt och gör en hel del för att köra alla funktioner i samma tråd. Observera att det *förutsätter att* :func:`async_to_sync` *används längre upp i anropskedjan* för att funktionerna ska köras i huvudtråden. Om du använder ``asyncio.run()`` eller motsvarande körs trådkänsliga funktioner i stället i en gemensam tråd, som inte är huvudtråden."
+    },
+    "previous_target": {
+      "other": "Trådkänsligt läge är ganska speciellt och gör en hel del arbete för att köra alla funktioner i samma tråd. Observera dock att det *förlitar sig på användning av* :func:`async_to_sync` *över det i stacken* för att korrekt köra saker på huvudtråden. Om du använder ``asyncio.run()`` eller liknande kommer den att falla tillbaka till att köra trådkänsliga funktioner i en enda, delad tråd, men detta kommer inte att vara huvudtråden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d24f3e529957e45188b35b0d9a875198:l:sv",
+    "source": {
+      "other": "The reason this is needed in Django is that many libraries, specifically database adapters, require that they are accessed in the same thread that they were created in. Also a lot of existing Django code assumes it all runs in the same thread, e.g. middleware adding things to a request for later use in views."
+    },
+    "target": {
+      "other": "Det här behövs i Django eftersom många bibliotek, särskilt databasdrivrutiner, kräver att de används från samma tråd som de skapades i. Även mycket befintlig Django-kod förutsätter att allt körs i samma tråd, till exempel mellanprogramvara som lägger till uppgifter i en begäran för att vyer ska använda dem senare."
+    },
+    "previous_target": {
+      "other": "Anledningen till att detta behövs i Django är att många bibliotek, särskilt databasadaptrar, kräver att de nås i samma tråd som de skapades i. Även en hel del befintlig Django-kod förutsätter att allt körs i samma tråd, t.ex. middleware som lägger till saker i en begäran för senare användning i vyer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:77dab3da8da85ab56107bae99f47c0b9:l:sv",
+    "source": {
+      "other": "Rather than introduce potential compatibility issues with this code, we instead opted to add this mode so that all existing Django sync code runs in the same thread and thus is fully compatible with async mode. Note that sync code will always be in a *different* thread to any async code that is calling it, so you should avoid passing raw database handles or other thread-sensitive references around."
+    },
+    "target": {
+      "other": "För att undvika möjliga kompatibilitetsproblem valde vi att lägga till det här läget. Då körs all befintlig synkron Django-kod i samma tråd och är därmed helt kompatibel med asynkront läge. Synkron kod körs alltid i en *annan* tråd än den asynkrona kod som anropar den. Undvik därför att skicka runt direkta databasreferenser eller andra trådkänsliga referenser."
+    },
+    "previous_target": {
+      "other": "I stället för att införa potentiella kompatibilitetsproblem med den här koden valde vi istället att lägga till det här läget så att all befintlig Django sync-kod körs i samma tråd och därmed är helt kompatibel med async-läget. Observera att synkroniseringskoden alltid kommer att vara i en *annan* tråd än någon asynkron kod som anropar den, så du bör undvika att skicka råa databashandtag eller andra trådkänsliga referenser runt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e297d98d20c1f7ff744eadc8437ae798:l:sv",
+    "source": {
+      "other": "Within a single request, multiple ``thread_sensitive`` calls serialize on that request's worker thread, but each request gets its own per-context worker, so concurrent requests do *not* serialize against each other. This mirrors Django's connection-per-thread model, and the same constraint applies in other async database libraries, where concurrent queries on a single connection serialize on a lock. To support more concurrent requests, increase the connection pool size accordingly rather than disabling ``thread_sensitive``."
+    },
+    "target": {
+      "other": "Inom en begäran körs flera anrop med ``thread_sensitive`` efter varandra i begärans arbetstråd. Varje begäran får dock en egen arbetstråd för sin kontext, så samtidiga begäranden blockeras *inte* av varandra. Det motsvarar Djangos modell med en databasanslutning per tråd. Samma begränsning finns i andra asynkrona databibliotek, där samtidiga frågor på en och samma anslutning köas bakom ett lås. Om fler samtidiga begäranden ska kunna hanteras bör du öka anslutningspoolens storlek i stället för att inaktivera ``thread_sensitive``."
+    },
+    "previous_target": {
+      "other": "Inom en enskild begäran serialiseras flera ``thread_sensitive``-anrop på begärans arbetstråd, men varje begäran får en egen arbetare per kontext, så samtidiga begäranden serialiseras *inte* mot varandra. Detta återspeglar Djangos modell med en anslutning per tråd, och samma begränsning gäller i andra asynkrona databasbibliotek där samtidiga frågor på en enda anslutning serialiseras med ett lås. Om du vill stödja fler samtidiga begäranden ökar du anslutningspoolens storlek i stället för att inaktivera ``thread_sensitive``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a842a147f79a951fabcdfd1d6f8cc6df:l:sv",
+    "source": {
+      "other": "In practice this restriction means that you should not pass features of the database ``connection`` object when calling ``sync_to_async()``. Doing so will trigger the thread safety checks:"
+    },
+    "target": {
+      "other": "I praktiken innebär begränsningen att du inte bör skicka delar av databasobjektet ``connection`` som argument till ``sync_to_async()``. Då utlöses trådsäkerhetskontrollerna:"
+    },
+    "previous_target": {
+      "other": "I praktiken innebär denna begränsning att du inte bör skicka egenskaper hos databasens ``connection``-objekt när du anropar ``sync_to_async()``. Om du gör det kommer det att utlösa trådsäkerhetskontrollerna:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:890a4a1fa3619aa05b244f0ae51920ae:l:sv",
+    "source": {
+      "other": "Rather, you should encapsulate all database access within a helper function that can be called with ``sync_to_async()`` without relying on the connection object in the calling code."
+    },
+    "target": {
+      "other": "Kapsla i stället in all databasåtkomst i en hjälpfunktion som kan anropas med ``sync_to_async()`` utan att den anropande koden använder anslutningsobjektet."
+    },
+    "previous_target": {
+      "other": "Istället bör du kapsla in all databasåtkomst i en hjälpfunktion som kan anropas med ``sync_to_async()`` utan att förlita sig på anslutningsobjektet i den anropande koden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5f874303e8f6d7dcd0d40ca81478c311:l:sv",
+    "source": {
+      "other": "Customizing authentication in Django"
+    },
+    "target": {
+      "other": "Anpassa autentisering i Django"
+    },
+    "previous_target": {
+      "other": "Anpassa autentiseringen i Django"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:345bde70a8df69c4986d24c9431e7b62:l:sv",
+    "source": {
+      "other": "The authentication that comes with Django is good enough for most common cases, but you may have needs not met by the out-of-the-box defaults. Customizing authentication in your projects requires understanding what points of the provided system are extensible or replaceable. This document provides details about how the auth system can be customized."
+    },
+    "target": {
+      "other": "Autentiseringen som ingår i Django räcker för de flesta vanliga användningsfall, men standardinställningarna kanske inte täcker alla dina behov. Om du vill anpassa autentiseringen i ett projekt behöver du förstå vilka delar av systemet som går att utöka eller ersätta. Det här dokumentet beskriver hur autentiseringssystemet kan anpassas."
+    },
+    "previous_target": {
+      "other": "Den autentisering som följer med Django är tillräckligt bra för de flesta vanliga fall, men du kan ha behov som inte uppfylls av standardinställningarna. Att anpassa autentiseringen i dina projekt kräver förståelse för vilka punkter i det tillhandahållna systemet som är utbyggbara eller utbytbara. Detta dokument ger detaljer om hur autentiseringssystemet kan anpassas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df8427bca27641b58df10903250b18cf:l:sv",
+    "source": {
+      "other": "You can give your models :ref:`custom permissions <custom-permissions>` that can be checked through Django's authorization system."
+    },
+    "target": {
+      "other": "Du kan ge modellerna :ref:`anpassade behörigheter <custom-permissions>` som kan kontrolleras med Djangos behörighetssystem."
+    },
+    "previous_target": {
+      "other": "Du kan ge dina modeller :ref:`custom permissions <custom-permissions>` som kan kontrolleras genom Djangos auktoriseringssystem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ddf978214f025a0ed0b5e2333d85a51e:l:sv",
+    "source": {
+      "other": "You can :ref:`extend <extending-user>` the default ``User`` model, or :ref:`substitute <auth-custom-user>` a completely customized model."
+    },
+    "target": {
+      "other": "Du kan :ref:`utöka <extending-user>` standardmodellen ``User`` eller :ref:`ersätta <auth-custom-user>` den med en helt anpassad modell."
+    },
+    "previous_target": {
+      "other": "Du kan :ref:`utöka <extending-user>` standardmodellen ``User``, eller :ref:`ersätta <auth-custom-user>` en helt anpassad modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc4f740ce65efa403b1448448527fd86:l:sv",
+    "source": {
+      "other": "Django has a vibrant ecosystem. There are authentication and authorization solutions highlighted on the `Community Ecosystem`_ page. The Django Packages `Authentication grid`_ has even more options for you!"
+    },
+    "target": {
+      "other": "Django har ett aktivt ekosystem. På sidan `Community Ecosystem`_ lyfts lösningar för autentisering och behörighetskontroll fram. I Django Packages `Authentication grid`_ finns ännu fler alternativ."
+    },
+    "previous_target": {
+      "other": "Django har ett livfullt ekosystem. På sidan `Community Ecosystem`_ finns lösningar för autentisering och behörighetsstyrning. Django Packages `Authentication grid`_ erbjuder ännu fler alternativ!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ce5e7a15f58a146697959228c4b55900:l:sv",
+    "source": {
+      "other": "Other authentication sources"
+    },
+    "target": {
+      "other": "Andra autentiseringskällor"
+    },
+    "previous_target": {
+      "other": "Andra autentiseringskällor"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8bd201bcef44bb5951fa0880809918be:l:sv",
+    "source": {
+      "other": "So, to handle situations like this, the Django authentication system lets you plug in other authentication sources. You can override Django's default database-based scheme, or you can use the default system in tandem with other systems."
+    },
+    "target": {
+      "other": "För att hantera sådana situationer kan du ansluta andra autentiseringskällor till Djangos autentiseringssystem. Du kan åsidosätta Djangos standardlösning med databaslagring eller använda den tillsammans med andra system."
+    },
+    "previous_target": {
+      "other": "För att hantera situationer som denna låter Djangos autentiseringssystem dig koppla in andra autentiseringskällor. Du kan åsidosätta Djangos standarddatabasbaserade system, eller så kan du använda standardsystemet i kombination med andra system."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a499a8be1990163c83e18966bbc9d6a:l:sv",
+    "source": {
+      "other": "See the :ref:`authentication backend reference <authentication-backends-reference>` for information on the authentication backends included with Django."
+    },
+    "target": {
+      "other": "Se :ref:`referensen för autentiseringsbackendar <authentication-backends-reference>` för information om de backendar för autentisering som ingår i Django."
+    },
+    "previous_target": {
+      "other": "Se :ref:`authentication backend reference <authentication-backends-reference>` för information om de autentiseringsbackends som ingår i Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e88e604e19b5ad663ce479350a3d2241:l:sv",
+    "source": {
+      "other": "Specifying authentication backends"
+    },
+    "target": {
+      "other": "Ange backendar för autentisering"
+    },
+    "previous_target": {
+      "other": "Ange backend för autentisering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:12cc8278d4501807bccde6d3cf946ed5:l:sv",
+    "source": {
+      "other": "Behind the scenes, Django maintains a list of \"authentication backends\" that it checks for authentication. When somebody calls :func:`django.contrib.auth.authenticate` -- as described in :ref:`How to log a user in <how-to-log-a-user-in>` -- Django tries authenticating across all of its authentication backends. If the first authentication method fails, Django tries the second one, and so on, until all backends have been attempted."
+    },
+    "target": {
+      "other": "Django håller internt en lista över \"backendar för autentisering\" som kontrolleras vid inloggning. När någon anropar :func:`django.contrib.auth.authenticate` – enligt beskrivningen i :ref:`Så loggar du in en användare <how-to-log-a-user-in>` – försöker Django autentisera användaren med alla backendar i listan. Om den första metoden misslyckas provar Django nästa, och så vidare tills alla backendar har prövats."
+    },
+    "previous_target": {
+      "other": "I bakgrunden håller Django en lista över \"autentiseringsbackendar\" som kontrolleras vid autentisering. När någon anropar :func:`django.contrib.auth.authenticate` – enligt :ref:`Så loggar du in en användare <how-to-log-a-user-in>` – försöker Django autentisera mot alla sina autentiseringsbackendar. Om den första autentiseringsmetoden misslyckas provar Django den andra och så vidare tills alla backendar har prövats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:46461161042291381043ea5957f2b88d:l:sv",
+    "source": {
+      "other": "The list of authentication backends to use is specified in the :setting:`AUTHENTICATION_BACKENDS` setting. This should be a list of Python path names that point to Python classes that know how to authenticate. These classes can be anywhere on your Python path."
+    },
+    "target": {
+      "other": "Listan över backendar för autentisering anges med inställningen :setting:`AUTHENTICATION_BACKENDS`. Den ska innehålla Python-sökvägar till klasser som kan autentisera användare. Klasserna kan finnas var som helst i Python-sökvägen."
+    },
+    "previous_target": {
+      "other": "Listan över autentiseringsbackends som ska användas anges i inställningen :setting:`AUTHENTICATION_BACKENDS`. Detta bör vara en lista med Python-sökvägsnamn som pekar på Python-klasser som vet hur man autentiserar. Dessa klasser kan finnas var som helst på din Python-sökväg."
+    },
+    "readback_verified": true
   }
 ]
