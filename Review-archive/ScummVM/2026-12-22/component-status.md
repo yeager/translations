@@ -10,8 +10,8 @@ Reviewed `scummvm/scummvm` and `scummvm-website/news`. Existing recent work was 
 
 | Component | Swedish before | Reviewed changes | Candidate after | Upload |
 |---|---:|---:|---:|---|
-| `scummvm/scummvm` | 3,417/3,583 translated (95.3%); 81 fuzzy; 85 empty; 6 failing checks | 85 new translations, all 81 fuzzy entries reviewed, plus 3 PO rows reflecting fuzzy/status cleanup | 3,583/3,583 translated (100%); 0 fuzzy; 0 empty | Blocked: ScummVM instance rejects the available hosted.weblate.org token (401); browser session requires sign-in. |
-| `scummvm-website/news` | 922/928 translated (99.3%); 0 fuzzy; 6 empty; 0 failing checks | 6 new translations and 242 corrections to existing Swedish | 928/928 translated (100%); 0 fuzzy; 0 empty | Uploaded by ScummVM Weblate API; 248 accepted, 0 skipped; all 248 delta entries verified against the server. |
+| `scummvm/scummvm` | 3,417/3,583 translated (95.3%); 81 fuzzy; 85 empty; 6 failing checks | 85 new translations, all 81 fuzzy entries reviewed, plus quality corrections | 3,583/3,583 translated (100%); 0 fuzzy; 0 empty | Earlier 169/169 API entries were accepted and verified; latest live audit cleared the remaining 3 failing checks (1 net wording correction).
+| `scummvm-website/news` | 922/928 translated (99.3%); 0 fuzzy; 6 empty; 0 failing checks | 6 new translations and 242 prior corrections; 1 final headline correction | 928/928 translated (100%); 0 fuzzy; 0 empty; 0 failing checks | Earlier 248/248 entries were accepted; final headline correction verified through API.
 
 Preflight API snapshots, source catalogs, prior Swedish catalogs, full candidates, changed-only PO deltas, and machine-readable reviewed-unit data are stored beside this report.
 
@@ -33,8 +33,20 @@ The ScummVM Weblate API token was stored in Secret Service under the ScummVM hos
 - Component/API preflight snapshots are saved as `scummvm/current-pre-upload-api.json` and `scummvm-website/current-pre-upload-api.json`; upload responses and readbacks are stored beside them.
 - No changes were sent to the ScummVM GitHub repository. The archive copy is stored in `yeager/translations` only.
 
-No translation upload blocker remains for these two components.
+No upload blocker remains for these components.
 
 ## Review archive
 
 The 32 review artifacts are stored in `yeager/translations` at `Review-archive/ScummVM/2026-12-22/`. Archive commit: `41a93f580aa85705856358e602651d888d86eb1e`.
+
+
+## Live API follow-up — 2026-12-22
+
+- `scummvm/scummvm`: before the follow-up, 3,583/3,583 strings were translated, with 0 fuzzy and 3 failing checks. Three marked units were reviewed; 1 net wording correction was retained. The API read back all 3 units and now reports 0 failing checks.
+- `scummvm-website/news`: before the follow-up, 928/928 strings were translated, with 0 fuzzy and 1 failing check. The Swedish headline for the 2024-10-24 Unrest article now retains Swedish quotation marks. API readback matches and the component reports 0 failing checks.
+- `scummvm-website/strings`: 173/173 translated, 0 fuzzy, 0 failing checks; no changes needed.
+- Both changed-only delta files pass `msgfmt --check --check-format` and `l10n-lint` without `--gtk` (0 errors, 0 warnings). Custom placeholder, markup, URL, newline, plural and accelerator checks found 0 differences. Three TBX terms were checked. Hunspell exceptions are documented.
+- Full-file `msgfmt` still reports five format diagnostics on literal GUI scale percentages marked `c-format`; full-file `l10n-lint` reports three related placeholder diagnostics. Source code uses static `_s(...)` labels for these values. The changed deltas are clean, and Weblate now reports 0 failing checks.
+- Gitleaks scan: no leaks. No translation changes were sent to the ScummVM GitHub repository.
+
+Updated follow-up files and exact API readbacks are stored in the same archive directory.
