@@ -195373,5 +195373,304 @@
       "other": "Django förhindrar alla försök att spara en ofullständig modell. Om modellen därför inte tillåter att de saknade fälten är tomma och inte har något standardvärde för dem, misslyckas varje försök att ``save()`` ett ``ModelForm`` med saknade fält. För att undvika detta måste du skapa en instans av modellen med startvärden för de saknade men obligatoriska fälten::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64d54577c0fb196774aaf88da1fd0f34:l:sv",
+    "source": {
+      "other": "Alternatively, you can use ``save(commit=False)`` and manually set any extra required fields::"
+    },
+    "target": {
+      "other": "Du kan också använda ``save(commit=False)`` och själv ange eventuella ytterligare obligatoriska fält::"
+    },
+    "previous_target": {
+      "other": "Alternativt kan du använda ``save(commit=False)`` och manuellt ange eventuella extra obligatoriska fält::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:baf34275df33d639be8d20a2f4408cc6:l:sv",
+    "source": {
+      "other": "See the `section on saving forms`_ for more details on using ``save(commit=False)``."
+    },
+    "target": {
+      "other": "Mer information om ``save(commit=False)`` finns i `avsnittet om att spara formulär`_."
+    },
+    "previous_target": {
+      "other": "Se avsnittet om att spara formulär för mer information om hur du använder ``save(commit=False)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0a168190f4a557df59d2eb67f36c34de:l:sv",
+    "source": {
+      "other": "Overriding the default fields"
+    },
+    "target": {
+      "other": "Åsidosätta standardfälten"
+    },
+    "previous_target": {
+      "other": "Åsidosätta standardfälten"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf86ae7df063d765a7ed3e87bef8a861:l:sv",
+    "source": {
+      "other": "The default field types, as described in the `Field types`_ table above, are sensible defaults. If you have a ``DateField`` in your model, chances are you'd want that to be represented as a ``DateField`` in your form. But ``ModelForm`` gives you the flexibility of changing the form field for a given model."
+    },
+    "target": {
+      "other": "Standardfälttyperna i tabellen `Fälttyper`_ ovan är lämpliga i de flesta fall. Om modellen till exempel har ett ``DateField`` vill du troligen även representera det som ``DateField`` i formuläret. Med ``ModelForm`` kan du dock byta formulärfält för en viss modell."
+    },
+    "previous_target": {
+      "other": "Standardfälttyperna, som beskrivs i tabellen `Field types`_ ovan, är förnuftiga standardvärden. Om du har ett ``DateField`` i din modell är chansen stor att du vill att det ska representeras som ett ``DateField`` i ditt formulär. Men ``ModelForm`` ger dig flexibiliteten att ändra formulärfältet för en given modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d8088e6a46efbbf62e427bbd74b604e:l:sv",
+    "source": {
+      "other": "To specify a custom widget for a field, use the ``widgets`` attribute of the inner ``Meta`` class. This should be a dictionary mapping field names to widget classes or instances."
+    },
+    "target": {
+      "other": "Ange en egen gränssnittskomponent för ett fält med attributet ``widgets`` i den inre klassen ``Meta``. Det ska vara en ordbok som mappar fältnamn till klasser eller instanser av gränssnittskomponenter."
+    },
+    "previous_target": {
+      "other": "Om du vill ange en anpassad widget för ett fält använder du attributet ``widgets`` i den inre klassen ``Meta``. Detta bör vara en ordbok som mappar fältnamn till widgetklasser eller -instanser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bdb00c38df4c13f515bc5404b3cbf7ea:l:sv",
+    "source": {
+      "other": "For example, if you want the ``CharField`` for the ``name`` attribute of ``Author`` to be represented by a ``<textarea>`` instead of its default ``<input type=\"text\">``, you can override the field's widget::"
+    },
+    "target": {
+      "other": "Om du till exempel vill återge ``CharField`` för attributet ``name`` i ``Author`` som ``<textarea>`` i stället för standardelementet ``<input type=\"text\">`` kan du åsidosätta fältets gränssnittskomponent::"
+    },
+    "previous_target": {
+      "other": "Om du till exempel vill att ``CharField`` för attributet ``name`` i ``Author`` ska representeras av en ``<textarea>`` i stället för standardvärdet ``<input type=\"text\">``, kan du åsidosätta fältets widget::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0a5bb803c509ae197fac997396992b77:l:sv",
+    "source": {
+      "other": "The ``widgets`` dictionary accepts either widget instances (e.g., ``Textarea(...)``) or classes (e.g., ``Textarea``). Note that the ``widgets`` dictionary is ignored for a model field with a non-empty ``choices`` attribute. In this case, you must override the form field to use a different widget."
+    },
+    "target": {
+      "other": "Ordboken ``widgets`` kan innehålla antingen instanser (till exempel ``Textarea(...)``) eller klasser (till exempel ``Textarea``). Observera att ordboken ignoreras för modellfält med ett ``choices``-attribut som inte är tomt. I sådana fall måste du åsidosätta formulärfältet för att använda en annan gränssnittskomponent."
+    },
+    "previous_target": {
+      "other": "Ordboken ``widgets`` accepterar antingen widgetinstanser (t.ex. ``Textarea(...)``) eller klasser (t.ex. ``Textarea``). Observera att ``widgets``-dictionary ignoreras för ett modellfält med ett icke-tomt ``choices``-attribut. I det här fallet måste du åsidosätta formulärfältet för att använda en annan widget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f15ab79b33e16d006afaa79ee638a32b:l:sv",
+    "source": {
+      "other": "Similarly, you can specify the ``labels``, ``help_texts`` and ``error_messages`` attributes of the inner ``Meta`` class if you want to further customize a field."
+    },
+    "target": {
+      "other": "Du kan även ange attributen ``labels``, ``help_texts`` och ``error_messages`` i den inre klassen ``Meta`` för att anpassa ett fält ytterligare."
+    },
+    "previous_target": {
+      "other": "På samma sätt kan du ange attributen ``labels``, ``help_texts`` och ``error_messages`` i den inre klassen ``Meta`` om du vill anpassa ett fält ytterligare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:999ff2dc05ef6ab85f91c2812ef29424:l:sv",
+    "source": {
+      "other": "You can also specify ``field_classes`` or ``formfield_callback`` to customize the type of fields instantiated by the form."
+    },
+    "target": {
+      "other": "Du kan också ange ``field_classes`` eller ``formfield_callback`` för att anpassa typen på de fält som formuläret skapar."
+    },
+    "previous_target": {
+      "other": "Du kan också ange ``field_classes`` eller ``formfield_callback`` för att anpassa typen av fält som instansieras av formuläret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c8fbd7b05cf5d69c4ed19bc522ce50f:l:sv",
+    "source": {
+      "other": "For example, if you wanted to use ``MySlugFormField`` for the ``slug`` field, you could do the following::"
+    },
+    "target": {
+      "other": "Så här kan du till exempel använda ``MySlugFormField`` för fältet ``slug``::"
+    },
+    "previous_target": {
+      "other": "Om du till exempel vill använda ``MySlugFormField`` för fältet ``slug`` kan du göra följande::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94a68db86deea246733f3ffc816e7792:l:sv",
+    "source": {
+      "other": "Finally, if you want complete control over of a field -- including its type, validators, required, etc. -- you can do this by declaratively specifying fields like you would in a regular ``Form``."
+    },
+    "target": {
+      "other": "Om du vill styra ett fält helt, inklusive typ, validerare och om det är obligatoriskt, kan du deklarera fältet på samma sätt som i ett vanligt ``Form``."
+    },
+    "previous_target": {
+      "other": "Slutligen, om du vill ha fullständig kontroll över ett fält - inklusive dess typ, validerare, obligatoriska osv. -- kan du göra detta genom att deklarativt specificera fält som du skulle göra i en vanlig ``Form``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f7679d2db3fd26d30bbefba001ea627:l:sv",
+    "source": {
+      "other": "If you want to specify a field's validators, you can do so by defining the field declaratively and setting its ``validators`` parameter::"
+    },
+    "target": {
+      "other": "Om du vill ange validerare för ett fält kan du deklarera fältet och ställa in parametern ``validators``::"
+    },
+    "previous_target": {
+      "other": "Om du vill ange ett fälts validatorer kan du göra det genom att definiera fältet deklarativt och ange parametern ``validators``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:99e58d7c1f3391db3eec3a5637badd5e:l:sv",
+    "source": {
+      "other": "When you explicitly instantiate a form field like this, it is important to understand how ``ModelForm`` and regular ``Form`` are related."
+    },
+    "target": {
+      "other": "När du skapar ett formulärfält uttryckligen på det här sättet är det viktigt att förstå hur ``ModelForm`` och vanliga ``Form`` hänger samman."
+    },
+    "previous_target": {
+      "other": "När du uttryckligen instansierar ett formulärfält på det här sättet är det viktigt att förstå hur ``ModelForm`` och vanliga ``Form`` hänger ihop."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dbfd668227ae70492e5ad9e34aba802e:l:sv",
+    "source": {
+      "other": "``ModelForm`` is a regular ``Form`` which can automatically generate certain fields. The fields that are automatically generated depend on the content of the ``Meta`` class and on which fields have already been defined declaratively. Basically, ``ModelForm`` will **only** generate fields that are **missing** from the form, or in other words, fields that weren't defined declaratively."
+    },
+    "target": {
+      "other": "``ModelForm`` är en vanlig ``Form`` som automatiskt kan skapa vissa fält. Vilka fält som skapas beror på innehållet i klassen ``Meta`` och vilka fält som redan har deklarerats. ``ModelForm`` skapar **bara** fält som **saknas** i formuläret, det vill säga fält som inte deklarerats uttryckligen."
+    },
+    "previous_target": {
+      "other": "``ModelForm`` är en vanlig ``Form`` som automatiskt kan generera vissa fält. De fält som genereras automatiskt beror på innehållet i klassen ``Meta`` och på vilka fält som redan har definierats deklarativt. I grund och botten kommer ``ModelForm`` **endast** att generera fält som **saknas** i formuläret, eller med andra ord, fält som inte definierats deklarativt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85bc32e5c773211b0c2787adbb6e1862:l:sv",
+    "source": {
+      "other": "Fields defined declaratively are left as-is, therefore any customizations made to ``Meta`` attributes such as ``widgets``, ``labels``, ``help_texts``, or ``error_messages`` are ignored; these only apply to fields that are generated automatically."
+    },
+    "target": {
+      "other": "Fält som deklareras uttryckligen lämnas oförändrade. Därför ignoreras anpassningar i ``Meta``-attribut som ``widgets``, ``labels``, ``help_texts`` och ``error_messages`` för dessa fält. Anpassningarna gäller bara fält som skapas automatiskt."
+    },
+    "previous_target": {
+      "other": "Fält som definieras deklarativt lämnas som de är, och därför ignoreras alla anpassningar som gjorts av ``Meta``-attribut som ``widgets``, ``labels``, ``help_texts`` eller ``error_messages``; dessa gäller endast för fält som genereras automatiskt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8d81aaeaf1ce5d36b08170d76b66748c:l:sv",
+    "source": {
+      "other": "Similarly, fields defined declaratively do not draw their attributes like ``max_length`` or ``required`` from the corresponding model. If you want to maintain the behavior specified in the model, you must set the relevant arguments explicitly when declaring the form field."
+    },
+    "target": {
+      "other": "Fält som deklareras uttryckligen hämtar inte heller attribut som ``max_length`` eller ``required`` från motsvarande modellfält. Om du vill behålla modellens beteende måste du ange relevanta argument när du deklarerar formulärfältet."
+    },
+    "previous_target": {
+      "other": "På samma sätt hämtar fält som definieras deklarativt inte sina attribut som ``max_length`` eller ``required`` från motsvarande modell. Om du vill behålla det beteende som anges i modellen måste du ange de relevanta argumenten explicit när du deklarerar formulärfältet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d01234c1cf89f1d9d947df22c6341464:l:sv",
+    "source": {
+      "other": "For example, if the ``Article`` model looks like this::"
+    },
+    "target": {
+      "other": "Anta till exempel att modellen ``Article`` ser ut så här::"
+    },
+    "previous_target": {
+      "other": "Till exempel, om modellen ``Artikel`` ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ff673b12b9b544c99802d4f39962cecb:l:sv",
+    "source": {
+      "other": "and you want to do some custom validation for ``headline``, while keeping the ``blank`` and ``help_text`` values as specified, you might define ``ArticleForm`` like this::"
+    },
+    "target": {
+      "other": "Om du vill validera ``headline`` på ett eget sätt men behålla de angivna värdena för ``blank`` och ``help_text`` kan du definiera ``ArticleForm`` så här::"
+    },
+    "previous_target": {
+      "other": "och du vill göra en anpassad validering för ``headline``, samtidigt som du behåller värdena ``blank`` och ``help_text`` som specificerade, kan du definiera ``ArticleForm`` så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a9497e98772d4f3a3e4c94ec444fba68:l:sv",
+    "source": {
+      "other": "You must ensure that the type of the form field can be used to set the contents of the corresponding model field. When they are not compatible, you will get a ``ValueError`` as no implicit conversion takes place."
+    },
+    "target": {
+      "other": "Se till att formulärfältets typ kan användas för att ange innehållet i motsvarande modellfält. Om typerna inte är kompatibla utlöses ``ValueError`` eftersom ingen implicit konvertering görs."
+    },
+    "previous_target": {
+      "other": "Du måste se till att formulärfältets typ kan användas för att ange innehållet i motsvarande modellfält. Om de inte är kompatibla kommer du att få ett ``ValueError`` eftersom ingen implicit konvertering sker."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b3f26031afde2add67eeaf337847d048:l:sv",
+    "source": {
+      "other": "See the :doc:`form field documentation </ref/forms/fields>` for more information on fields and their arguments."
+    },
+    "target": {
+      "other": "Mer information om fält och deras argument finns i :doc:`dokumentationen om formulärfält </ref/forms/fields>`."
+    },
+    "previous_target": {
+      "other": "Se :doc:`Formulärfältsdokumentation </ref/forms/fields>` för mer information om fält och deras argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e5ed9495abeff84165ac365b70fe3e66:l:sv",
+    "source": {
+      "other": "Enabling localization of fields"
+    },
+    "target": {
+      "other": "Aktivera lokalisering av fält"
+    },
+    "previous_target": {
+      "other": "Möjliggör lokalisering av fält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:244b9dbba7845b5a3ef4483792de3264:l:sv",
+    "source": {
+      "other": "By default, the fields in a ``ModelForm`` will not localize their data. To enable localization for fields, you can use the ``localized_fields`` attribute on the ``Meta`` class."
+    },
+    "target": {
+      "other": "Som standard lokaliseras inte data i fälten i en ``ModelForm``. Aktivera lokalisering av fält med attributet ``localized_fields`` i klassen ``Meta``."
+    },
+    "previous_target": {
+      "other": "Som standard kommer fälten i ett ``ModelForm`` inte att lokalisera sina data. För att aktivera lokalisering för fält kan du använda attributet ``localized_fields`` på klassen ``Meta``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7869d46b1954f4ce7ba8ca77c1f85a57:l:sv",
+    "source": {
+      "other": "If ``localized_fields`` is set to the special value ``'__all__'``, all fields will be localized."
+    },
+    "target": {
+      "other": "Om du anger specialvärdet ``'__all__'`` för ``localized_fields`` lokaliseras alla fält."
+    },
+    "previous_target": {
+      "other": "Om ``localized_fields`` är satt till specialvärdet ``'__all__'``, kommer alla fält att lokaliseras."
+    },
+    "readback_verified": true
   }
 ]
