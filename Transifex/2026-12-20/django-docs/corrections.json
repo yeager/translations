@@ -218071,5 +218071,330 @@
       "other": "Djangos inbyggda undantagning är avsedd att skydda HTML-utdata. Om mallsystemet används för att skapa något annat än HTML kan de tecken och strängar som kräver undantagning vara helt annorlunda."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:51e31ed920d99b05ae3cf96ad9e69765:l:sv",
+    "source": {
+      "other": "Additionally, be very careful when storing HTML in the database, especially when that HTML is retrieved and displayed. Unless the HTML is guaranteed to come from a trusted source - user input is *not* a trusted source - stored HTML should be checked and sanitized, preferably on input as well as output."
+    },
+    "target": {
+      "other": "Var också försiktig när du lagrar HTML i databasen, särskilt om den senare hämtas och visas. Om HTML-koden inte säkert kommer från en betrodd källa – indata från användare är *inte* betrodd – bör den kontrolleras och saneras, helst både när den tas emot och när den visas."
+    },
+    "previous_target": {
+      "other": "Var dessutom mycket försiktig när HTML lagras i databasen, särskilt när HTML:en hämtas och visas. Om HTML:en inte garanterat kommer från en betrodd källa – användarindata är *inte* en betrodd källa – bör lagrad HTML kontrolleras och saneras, helst både vid indata och utdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:995752326e74cf60949432a218f7d53c:l:sv",
+    "source": {
+      "other": "Cross-site request forgery (CSRF) protection"
+    },
+    "target": {
+      "other": "Skydd mot förfalskade förfrågningar mellan webbplatser (CSRF)"
+    },
+    "previous_target": {
+      "other": "Skydd mot förfalskade begäranden mellan webbplatser (CSRF)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:897c0f9c7a42c249dbca896f07141f4c:l:sv",
+    "source": {
+      "other": "CSRF attacks allow a malicious user to execute actions using the credentials of another user without that user's knowledge or consent."
+    },
+    "target": {
+      "other": "Med CSRF-attacker kan en angripare utföra åtgärder med en annan användares behörighet utan användarens vetskap eller samtycke."
+    },
+    "previous_target": {
+      "other": "CSRF-attacker gör det möjligt för en illasinnad användare att utföra åtgärder med hjälp av en annan användares inloggningsuppgifter utan den användarens vetskap eller samtycke."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:42b796032d9966c36b95fda8034b3ea0:l:sv",
+    "source": {
+      "other": "Django has built-in protection against most types of CSRF attacks, providing you have :ref:`enabled and used it <using-csrf>` where appropriate. However, as with any mitigation technique, there are limitations. For example, it is possible to disable the CSRF module globally or for particular views. You should only do this if you know what you are doing. There are other :ref:`limitations <csrf-limitations>` if your site has subdomains that are outside of your control."
+    },
+    "target": {
+      "other": "Django har ett inbyggt skydd mot de flesta typer av CSRF-attacker, förutsatt att du har :ref:`aktiverat och använder det <using-csrf>` där det behövs. Skyddet har dock begränsningar, precis som andra motåtgärder. Du kan till exempel inaktivera CSRF-modulen globalt eller för vissa vyer. Gör det bara om du vet vad du gör. Det finns även andra :ref:`begränsningar <csrf-limitations>` om webbplatsen har underdomäner som du inte kontrollerar."
+    },
+    "previous_target": {
+      "other": "Django har ett inbyggt skydd mot de flesta typer av CSRF-attacker, förutsatt att du har :ref:`aktiverat och använt det <using-csrf>` där det är lämpligt. Men som med alla begränsningstekniker finns det begränsningar. Det är till exempel möjligt att inaktivera CSRF-modulen globalt eller för vissa vyer. Du bör bara göra detta om du vet vad du gör. Det finns andra :ref:`begränsningar <csrf-limitations>` om din webbplats har underdomäner som ligger utanför din kontroll."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2c22822cd3a327bdbfbc9338c5c366a:l:sv",
+    "source": {
+      "other": ":ref:`CSRF protection works <how-csrf-works>` by checking for a secret in each POST request. This ensures that a malicious user cannot \"replay\" a form POST to your website and have another logged-in user unwittingly submit that form. The malicious user would have to know the secret, which is user specific (using a cookie)."
+    },
+    "target": {
+      "other": ":ref:`CSRF-skyddet fungerar <how-csrf-works>` genom att kontrollera att varje POST-begäran innehåller en hemlighet. På så sätt kan en angripare inte ”spela upp” en POST-begäran till webbplatsen och lura en annan inloggad användare att skicka formuläret. Angriparen måste känna till hemligheten, som är unik för varje användare och hanteras med en kaka."
+    },
+    "previous_target": {
+      "other": ":ref:`CSRF-skyddet fungerar <how-csrf-works>` genom att kontrollera om det finns en hemlig kod i varje POST-begäran. Detta säkerställer att en illvillig användare inte kan ”spela upp” en POST-begäran till din webbplats och få en annan inloggad användare att omedvetet skicka in formuläret. Den illvilliga användaren måste känna till den hemliga koden, som är användarspecifik (med hjälp av en cookie)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf7c195c313f7bb39c6084c9c25c00b1:l:sv",
+    "source": {
+      "other": "When deployed with :ref:`HTTPS <security-recommendation-ssl>`, ``CsrfViewMiddleware`` will check that the HTTP referer header is set to a URL on the same origin (including subdomain and port). Because HTTPS provides additional security, it is imperative to ensure connections use HTTPS where it is available by forwarding insecure connection requests and using HSTS for supported browsers."
+    },
+    "target": {
+      "other": "När webbplatsen körs med :ref:`HTTPS <security-recommendation-ssl>` kontrollerar ``CsrfViewMiddleware`` att HTTP-huvudet Referer innehåller en URL med samma ursprung, inklusive underdomän och port. HTTPS ger ett extra skydd. Se därför till att anslutningar använder HTTPS när det är tillgängligt: omdirigera osäkra anslutningar och använd HSTS i webbläsare som stöder det."
+    },
+    "previous_target": {
+      "other": "Vid distribution med :ref:`HTTPS <security-recommendation-ssl>` kommer ``CsrfViewMiddleware`` att kontrollera att HTTP-referer-headern är inställd på en URL med samma ursprung (inklusive underdomän och port). Eftersom HTTPS ger ytterligare säkerhet är det absolut nödvändigt att se till att anslutningar använder HTTPS där det är tillgängligt genom att vidarebefordra osäkra anslutningsförfrågningar och använda HSTS för webbläsare som stöds."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c5c2e8d4c33ef11d7c416c6e80532acc:l:sv",
+    "source": {
+      "other": "Be very careful with marking views with the ``csrf_exempt`` decorator unless it is absolutely necessary."
+    },
+    "target": {
+      "other": "Var mycket försiktig med att markera vyer med dekoratorn ``csrf_exempt``. Gör det bara om det är absolut nödvändigt."
+    },
+    "previous_target": {
+      "other": "Var mycket försiktig med att markera vyer med dekoratorn ``csrf_exempt`` om det inte är absolut nödvändigt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ca3f5a8ac7ef2ee80816b996fe1ef0a0:l:sv",
+    "source": {
+      "other": "SQL injection protection"
+    },
+    "target": {
+      "other": "Skydd mot SQL-injektion"
+    },
+    "previous_target": {
+      "other": "Skydd mot SQL-injektion"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7c5c6bf3bc91e9fe8cab0a0e5a306e32:l:sv",
+    "source": {
+      "other": "SQL injection is a type of attack where a malicious user is able to execute arbitrary SQL code on a database. This can result in records being deleted or data leakage."
+    },
+    "target": {
+      "other": "SQL-injektion är en typ av attack där en angripare kan köra godtycklig SQL-kod mot en databas. Det kan leda till att poster raderas eller att data läcker ut."
+    },
+    "previous_target": {
+      "other": "SQL-injektion är en typ av attack där en illasinnad användare kan köra godtycklig SQL-kod i en databas. Detta kan resultera i att poster raderas eller att data läcker ut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c42a0f13424927b8a428eb9dcf374733:l:sv",
+    "source": {
+      "other": "Django's querysets are protected from SQL injection since their queries are constructed using query parameterization. A query's SQL code is defined separately from the query's parameters. Since parameters may be user-provided and therefore unsafe, they are escaped by the underlying database driver."
+    },
+    "target": {
+      "other": "Djangos frågeuppsättningar skyddas mot SQL-injektion eftersom frågorna byggs med parametrar. SQL-koden i en fråga hålls åtskild från dess parametrar. Eftersom parametrarna kan komma från användare och därför vara osäkra escapas de av den underliggande databasdrivrutinen."
+    },
+    "previous_target": {
+      "other": "Djangos querysets är skyddade från SQL-injektion eftersom deras frågor är konstruerade med hjälp av query parameterization. En frågas SQL-kod definieras separat från frågans parametrar. Eftersom parametrar kan vara användartillhandahållna och därför osäkra, escapas de av den underliggande databasdrivrutinen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:510699660775875609a23268f405c548:l:sv",
+    "source": {
+      "other": "Django also gives developers power to write :ref:`raw queries <executing-raw-queries>` or execute :ref:`custom sql <executing-custom-sql>`. These capabilities should be used sparingly and you should always be careful to properly escape any parameters that the user can control. In addition, you should exercise caution when using :meth:`~django.db.models.query.QuerySet.extra` and :class:`~django.db.models.expressions.RawSQL`."
+    },
+    "target": {
+      "other": "Django låter även utvecklare skriva :ref:`råa frågor <executing-raw-queries>` och köra :ref:`egen SQL <executing-custom-sql>`. Använd dessa funktioner sparsamt och var alltid noga med att escapa parametrar som användaren kan påverka. Var också försiktig med :meth:`~django.db.models.query.QuerySet.extra` och :class:`~django.db.models.expressions.RawSQL`."
+    },
+    "previous_target": {
+      "other": "Django ger också utvecklare möjlighet att skriva :ref:`raw queries <executing-raw-queries>` eller exekvera :ref:`custom sql <executing-custom-sql>`. Dessa funktioner bör användas sparsamt och du bör alltid vara noga med att korrekt escape alla parametrar som användaren kan kontrollera. Dessutom bör du vara försiktig när du använder :meth:`~django.db.models.query.QuerySet.extra` och :class:`~django.db.models.expressions.RawSQL`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d09876ac973cc41752d01f230f8948a4:l:sv",
+    "source": {
+      "other": "Clickjacking protection"
+    },
+    "target": {
+      "other": "Skydd mot klickkapning"
+    },
+    "previous_target": {
+      "other": "Skydd mot klickjacking"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:155e79b2299a18260b82ee3409dbf4e8:l:sv",
+    "source": {
+      "other": "Clickjacking is a type of attack where a malicious site wraps another site in a frame. This attack can result in an unsuspecting user being tricked into performing unintended actions on the target site."
+    },
+    "target": {
+      "other": "Klickkapning är en typ av attack där en skadlig webbplats bäddar in en annan webbplats i en ram. Angriparen kan då lura en ovetande användare att utföra oönskade åtgärder på den inbäddade webbplatsen."
+    },
+    "previous_target": {
+      "other": "Clickjacking är en typ av attack där en skadlig webbplats kapslar in en annan webbplats i en ram. Denna attack kan leda till att en intet ont anande användare luras att utföra oavsiktliga åtgärder på målwebbplatsen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1cdff65e46fff85570a36415991a3a82:l:sv",
+    "source": {
+      "other": "Django contains :ref:`clickjacking protection <clickjacking-prevention>` in the form of the :mod:`X-Frame-Options middleware <django.middleware.clickjacking.XFrameOptionsMiddleware>` which in a supporting browser can prevent a site from being rendered inside a frame. It is possible to disable the protection on a per view basis or to configure the exact header value sent."
+    },
+    "target": {
+      "other": "Django skyddar mot :ref:`klickkapning <clickjacking-prevention>` med :mod:`mellanprogrammet X-Frame-Options <django.middleware.clickjacking.XFrameOptionsMiddleware>`. I webbläsare som stöder det kan mellanprogrammet hindra en webbplats från att visas inuti en ram. Du kan inaktivera skyddet för enskilda vyer eller ange exakt vilket rubrikvärde som ska skickas."
+    },
+    "previous_target": {
+      "other": "Django innehåller :ref:`clickjacking protection <clickjacking-prevention>` i form av :mod:`X-Frame-Options middleware <django.middleware.clickjacking.XFrameOptionsMiddleware>` som i en webbläsare med stöd kan förhindra att en webbplats återges inuti en ram. Det är möjligt att inaktivera skyddet per vy eller att konfigurera det exakta rubrikvärdet som skickas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:817b620ed15e71d65d3f522041e5f931:l:sv",
+    "source": {
+      "other": "The middleware is strongly recommended for any site that does not need to have its pages wrapped in a frame by third party sites, or only needs to allow that for a small section of the site."
+    },
+    "target": {
+      "other": "Mellanprogrammet rekommenderas starkt för webbplatser vars sidor inte behöver bäddas in i ramar på andra webbplatser, eller där detta bara behövs för en mindre del av webbplatsen."
+    },
+    "previous_target": {
+      "other": "Middleware rekommenderas starkt för alla webbplatser som inte behöver ha sina sidor inbakade i en ram av webbplatser från tredje part, eller som bara behöver tillåta det för en liten del av webbplatsen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3703ba0ab74ff22b3d9b690cb89e3a7d:l:sv",
+    "source": {
+      "other": "SSL/HTTPS"
+    },
+    "target": {
+      "other": "SSL/HTTPS"
+    },
+    "previous_target": {
+      "other": "SSL/HTTPS"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df113b4d01976e0f10e5fbe6b6e25d6d:l:sv",
+    "source": {
+      "other": "It is always better for security to deploy your site behind HTTPS. Without this, it is possible for malicious network users to sniff authentication credentials or any other information transferred between client and server, and in some cases -- **active** network attackers -- to alter data that is sent in either direction."
+    },
+    "target": {
+      "other": "Av säkerhetsskäl bör webbplatsen alltid köras bakom HTTPS. Utan HTTPS kan angripare på nätverket avlyssna autentiseringsuppgifter och annan information som överförs mellan klienten och servern. I vissa fall kan en **aktiv** angripare även ändra data som skickas i endera riktningen."
+    },
+    "previous_target": {
+      "other": "Det är alltid bättre ur säkerhetssynpunkt att distribuera din webbplats bakom HTTPS. Utan detta är det möjligt för illvilliga nätverksanvändare att sniffa autentiseringsuppgifter eller annan information som överförs mellan klient och server, och i vissa fall - **aktiva** nätverksangripare - att ändra data som skickas i båda riktningarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bca115ca7494bdb91a945097bd8200f1:l:sv",
+    "source": {
+      "other": "If you want the protection that HTTPS provides, and have enabled it on your server, there are some additional steps you may need:"
+    },
+    "target": {
+      "other": "Om du vill använda HTTPS-skyddet och har aktiverat HTTPS på servern kan du behöva göra följande:"
+    },
+    "previous_target": {
+      "other": "Om du vill ha det skydd som HTTPS ger och har aktiverat det på din server, finns det några ytterligare steg som du kan behöva:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b22919247e6fc0f3f6f620c6835e069b:l:sv",
+    "source": {
+      "other": "If necessary, set :setting:`SECURE_PROXY_SSL_HEADER`, ensuring that you have understood the warnings there thoroughly. Failure to do this can result in CSRF vulnerabilities, and failure to do it correctly can also be dangerous!"
+    },
+    "target": {
+      "other": "Ange vid behov :setting:`SECURE_PROXY_SSL_HEADER` och läs varningarna där noggrant. Om du inte gör detta kan webbplatsen bli sårbar för CSRF-attacker. En felaktig inställning kan också vara farlig."
+    },
+    "previous_target": {
+      "other": "Om det behövs, ställ in :setting:`SECURE_PROXY_SSL_HEADER`, och se till att du har förstått varningarna där noggrant. Om du inte gör detta kan det leda till CSRF-sårbarheter, och om du inte gör det på rätt sätt kan det också vara farligt!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:28f3ecfdc9f74125fca8b7a61ff1dc08:l:sv",
+    "source": {
+      "other": "Set :setting:`SECURE_SSL_REDIRECT` to ``True``, so that requests over HTTP are redirected to HTTPS."
+    },
+    "target": {
+      "other": "Ange :setting:`SECURE_SSL_REDIRECT` som ``True`` så att HTTP-begäranden omdirigeras till HTTPS."
+    },
+    "previous_target": {
+      "other": "Sätt :setting:`SECURE_SSL_REDIRECT` till ``True``, så att förfrågningar via HTTP omdirigeras till HTTPS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1f4d3b169d42b43cc9310633cc181f34:l:sv",
+    "source": {
+      "other": "Please note the caveats under :setting:`SECURE_PROXY_SSL_HEADER`. For the case of a reverse proxy, it may be easier or more secure to configure the main web server to do the redirect to HTTPS."
+    },
+    "target": {
+      "other": "Läs förbehållen under :setting:`SECURE_PROXY_SSL_HEADER`. Om du använder en omvänd proxy kan det vara enklare eller säkrare att konfigurera den främsta webbservern så att den omdirigerar till HTTPS."
+    },
+    "previous_target": {
+      "other": "Observera förbehållen under :setting:`SECURE_PROXY_SSL_HEADER`. När det gäller en omvänd proxy kan det vara enklare eller säkrare att konfigurera huvudwebbservern för att göra omdirigeringen till HTTPS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ea436b3294f92c0a5072c04d277188a:l:sv",
+    "source": {
+      "other": "Use 'secure' cookies."
+    },
+    "target": {
+      "other": "Använd säkra kakor."
+    },
+    "previous_target": {
+      "other": "Använd \"säkra\" cookies."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d825cbef99009513802bb71823890104:l:sv",
+    "source": {
+      "other": "If a browser connects initially via HTTP, which is the default for most browsers, it is possible for existing cookies to be leaked. For this reason, you should set your :setting:`SESSION_COOKIE_SECURE` and :setting:`CSRF_COOKIE_SECURE` settings to ``True``. This instructs the browser to only send these cookies over HTTPS connections. Note that this will mean that sessions will not work over HTTP, and the CSRF protection will prevent any POST data being accepted over HTTP (which will be fine if you are redirecting all HTTP traffic to HTTPS)."
+    },
+    "target": {
+      "other": "Om en webbläsare först ansluter via HTTP, vilket är standard i de flesta webbläsare, kan befintliga kakor läcka ut. Ange därför inställningarna :setting:`SESSION_COOKIE_SECURE` och :setting:`CSRF_COOKIE_SECURE` som ``True``. Då skickar webbläsaren kakorna endast via HTTPS. Sessioner fungerar då inte över HTTP, och CSRF-skyddet avvisar POST-data via HTTP. Det är i sin ordning om all HTTP-trafik omdirigeras till HTTPS."
+    },
+    "previous_target": {
+      "other": "Om en webbläsare initialt ansluter via HTTP, vilket är standard för de flesta webbläsare, är det möjligt att befintliga cookies läcker ut. Av denna anledning bör du ställa in inställningarna :setting:`SESSION_COOKIE_SECURE` och :setting:`CSRF_COOKIE_SECURE` till ``True``. Detta instruerar webbläsaren att endast skicka dessa cookies via HTTPS-anslutningar. Observera att detta innebär att sessioner inte fungerar via HTTP och att CSRF-skyddet förhindrar att POST-data accepteras via HTTP (vilket är bra om du omdirigerar all HTTP-trafik till HTTPS)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a4dbc592c5641e831211d540b93b848:l:sv",
+    "source": {
+      "other": "Use :ref:`http-strict-transport-security` (HSTS)"
+    },
+    "target": {
+      "other": "Använd :ref:`HTTP Strict Transport Security <http-strict-transport-security>` (HSTS)"
+    },
+    "previous_target": {
+      "other": "Använd :ref:`http-strict-transport-security` (HSTS)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:389f0152910615734f1e5cc7f4452aed:l:sv",
+    "source": {
+      "other": "HSTS is an HTTP header that informs a browser that all future connections to a particular site should always use HTTPS. Combined with redirecting requests over HTTP to HTTPS, this will ensure that connections always enjoy the added security of SSL provided one successful connection has occurred. HSTS may either be configured with :setting:`SECURE_HSTS_SECONDS`, :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS`, and :setting:`SECURE_HSTS_PRELOAD`, or on the web server."
+    },
+    "target": {
+      "other": "HSTS är ett HTTP-huvud som talar om för webbläsaren att alla framtida anslutningar till en viss webbplats alltid ska använda HTTPS. Tillsammans med omdirigering från HTTP till HTTPS gör det att anslutningarna får SSL-skydd, förutsatt att en anslutning har lyckats minst en gång. Du kan konfigurera HSTS med :setting:`SECURE_HSTS_SECONDS`, :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS` och :setting:`SECURE_HSTS_PRELOAD`, eller på webbservern."
+    },
+    "previous_target": {
+      "other": "HSTS är en HTTP-header som informerar en webbläsare om att alla framtida anslutningar till en viss webbplats alltid ska använda HTTPS. I kombination med omdirigering av förfrågningar via HTTP till HTTPS säkerställer detta att anslutningar alltid har den extra säkerheten hos SSL förutsatt att en lyckad anslutning har skett. HSTS kan antingen konfigureras med :setting:`SECURE_HSTS_SECONDS`, :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS`, och :setting:`SECURE_HSTS_PRELOAD`, eller på webbservern."
+    },
+    "readback_verified": true
   }
 ]
