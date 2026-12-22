@@ -185805,5 +185805,317 @@
       "other": "On-commit-funktioner fungerar endast med :ref:`autocommit mode <managing-autocommit>` och :func:`atomic` (eller :setting:`ATOMIC_REQUESTS <DATABASE-ATOMIC_REQUESTS>`) transaktions-API. Om du anropar :func:`on_commit` när autocommit är inaktiverat och du inte befinner dig inom ett atomic block kommer det att resultera i ett fel."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab95f39cbdfb21ffbfe851a2f4b7565d:l:sv",
+    "source": {
+      "other": "Use in tests"
+    },
+    "target": {
+      "other": "Användning i tester"
+    },
+    "previous_target": {
+      "other": "Användning i tester"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55065b6c2aa4874c443d41c2123c5102:l:sv",
+    "source": {
+      "other": "Django's :class:`~django.test.TestCase` class wraps each test in a transaction and rolls back that transaction after each test, in order to provide test isolation. This means that no transaction is ever actually committed, thus your :func:`on_commit` callbacks will never be run."
+    },
+    "target": {
+      "other": "Djangos klass :class:`~django.test.TestCase` kör varje test i en transaktion och återställer transaktionen efter testet för att isolera testerna. Eftersom transaktionen aldrig genomförs körs funktioner som registrerats med :func:`on_commit` inte."
+    },
+    "previous_target": {
+      "other": "Djangos :class:`~django.test.TestCase`-klass omsluter varje test i en transaktion och rullar tillbaka transaktionen efter varje test för att tillhandahålla testisolering. Detta innebär att ingen transaktion någonsin faktiskt genomförs, vilket innebär att dina :func:`on_commit` callbacks aldrig kommer att köras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:192dec0d7ac9900533888599a698d3d7:l:sv",
+    "source": {
+      "other": "You can overcome this limitation by using :meth:`.TestCase.captureOnCommitCallbacks`. This captures your :func:`on_commit` callbacks in a list, allowing you to make assertions on them, or emulate the transaction committing by calling them."
+    },
+    "target": {
+      "other": "Du kan kringgå begränsningen med :meth:`.TestCase.captureOnCommitCallbacks`. Metoden samlar funktionerna från :func:`on_commit` i en lista, så att du kan kontrollera dem eller simulera att transaktionen genomförs genom att anropa dem."
+    },
+    "previous_target": {
+      "other": "Du kan övervinna denna begränsning genom att använda :meth:`.TestCase.captureOnCommitCallbacks`. Detta fångar dina :func:`on_commit` callbacks i en lista, så att du kan göra påståenden om dem, eller emulera transaktionen genom att anropa dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15325cee11cb413f742cb7022582b8f9:l:sv",
+    "source": {
+      "other": "Another way to overcome the limitation is to use :class:`~django.test.TransactionTestCase` instead of :class:`~django.test.TestCase`. This will mean your transactions are committed, and the callbacks will run. However :class:`~django.test.TransactionTestCase` flushes the database between tests, which is significantly slower than :class:`~django.test.TestCase`\\'s isolation."
+    },
+    "target": {
+      "other": "Du kan också använda :class:`~django.test.TransactionTestCase` i stället för :class:`~django.test.TestCase`. Då genomförs transaktionerna och funktionerna körs. :class:`~django.test.TransactionTestCase` tömmer dock databasen mellan testerna, vilket går betydligt långsammare än isoleringen i :class:`~django.test.TestCase`."
+    },
+    "previous_target": {
+      "other": "Ett annat sätt att övervinna begränsningen är att använda :class:`~django.test.TransactionTestCase` istället för :class:`~django.test.TestCase`. Detta kommer att innebära att dina transaktioner är bekräftade och att callbacks kommer att köras. Men :class:`~django.test.TransactionTestCase` rensar databasen mellan testerna, vilket är betydligt långsammare än :class:`~django.test.TestCase`:s isolering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c97c0e3b0779eb9a43cd3f9f77c47d9f:l:sv",
+    "source": {
+      "other": "Why no rollback hook?"
+    },
+    "target": {
+      "other": "Varför finns det ingen återställningsfunktion?"
+    },
+    "previous_target": {
+      "other": "Varför ingen rollback-hook?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2332946e0d2caf41689428ad92cb12a2:l:sv",
+    "source": {
+      "other": "A rollback hook is harder to implement robustly than a commit hook, since a variety of things can cause an implicit rollback."
+    },
+    "target": {
+      "other": "Det är svårare att implementera en tillförlitlig återställningsfunktion än en funktion som körs efter genomförd transaktion, eftersom många olika saker kan orsaka en automatisk återställning."
+    },
+    "previous_target": {
+      "other": "En rollback-hook är svårare att implementera på ett robust sätt än en commit-hook, eftersom en mängd olika saker kan orsaka en implicit rollback."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ee1e16077330e0a7cbdc0ea854e66e18:l:sv",
+    "source": {
+      "other": "For instance, if your database connection is dropped because your process was killed without a chance to shut down gracefully, your rollback hook will never run."
+    },
+    "target": {
+      "other": "Om databasanslutningen till exempel bryts för att processen avslutas abrupt får återställningsfunktionen ingen möjlighet att köras."
+    },
+    "previous_target": {
+      "other": "Om t.ex. din databasanslutning bryts på grund av att din process dödades utan möjlighet att stängas av på ett elegant sätt, kommer din rollback-hook aldrig att köras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:684b7b92f8e41eb1af2309289c958e45:l:sv",
+    "source": {
+      "other": "Low-level APIs"
+    },
+    "target": {
+      "other": "API:er på låg nivå"
+    },
+    "previous_target": {
+      "other": "API:er på låg nivå"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf6ed1388004cbcd16ebec595e3c443d:l:sv",
+    "source": {
+      "other": "Always prefer :func:`atomic` if possible at all. It accounts for the idiosyncrasies of each database and prevents invalid operations."
+    },
+    "target": {
+      "other": "Använd :func:`atomic` när det är möjligt. Funktionen hanterar varje databas särdrag och förhindrar ogiltiga åtgärder."
+    },
+    "previous_target": {
+      "other": "Föredra alltid :func:`atomic` om det alls är möjligt. Det tar hänsyn till varje databas egenheter och förhindrar ogiltiga operationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e34cd62911d2e7bcc35eb15a2f8c705:l:sv",
+    "source": {
+      "other": "The low level APIs are only useful if you're implementing your own transaction management."
+    },
+    "target": {
+      "other": "API:erna på låg nivå är bara användbara om du implementerar en egen transaktionshantering."
+    },
+    "previous_target": {
+      "other": "API:erna på låg nivå är bara användbara om du implementerar din egen transaktionshantering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d520db643b4987a4714503e5291b8c9:l:sv",
+    "source": {
+      "other": "Django provides an API in the :mod:`django.db.transaction` module to manage the autocommit state of each database connection."
+    },
+    "target": {
+      "other": "Modulen :mod:`django.db.transaction` innehåller ett API för att hantera autocommit-läget för varje databasanslutning."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller ett API i modulen :mod:`django.db.transaction` för att hantera autocommit-läget för varje databasanslutning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:74e359c53b5aed0dc8022d75fd436fd8:l:sv",
+    "source": {
+      "other": "These functions take a ``using`` argument which should be the name of a database. If it isn't provided, Django uses the ``\"default\"`` database."
+    },
+    "target": {
+      "other": "Funktionerna tar argumentet ``using``, som ska vara namnet på en databas. Om du utelämnar argumentet använder Django databasen ``\"default\"``."
+    },
+    "previous_target": {
+      "other": "Dessa funktioner tar ett ``using`` argument som bör vara namnet på en databas. Om det inte tillhandahålls använder Django databasen ``\"default\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:53bef991c6b843cf725c66a4f2e34f89:l:sv",
+    "source": {
+      "other": "Autocommit is initially turned on. If you turn it off, it's your responsibility to restore it."
+    },
+    "target": {
+      "other": "Autocommit är aktiverat från början. Om du inaktiverar det ansvarar du själv för att återställa det."
+    },
+    "previous_target": {
+      "other": "Autocommit är initialt aktiverat. Om du stänger av den är det ditt ansvar att återställa den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6c6ab968a867fb353b333d215e6bac6d:l:sv",
+    "source": {
+      "other": "Once you turn autocommit off, you get the default behavior of your database adapter, and Django won't help you. Although that behavior is specified in :pep:`249`, implementations of adapters aren't always consistent with one another. Review the documentation of the adapter you're using carefully."
+    },
+    "target": {
+      "other": "När du inaktiverar autocommit används databasadapterns standardbeteende, utan hjälp från Django. Beteendet anges i :pep:`249`, men olika adaptrar kan implementera det på olika sätt. Läs dokumentationen för adaptern du använder noggrant."
+    },
+    "previous_target": {
+      "other": "När du stänger av autocommit får du standardbeteendet för din databasadapter, och Django hjälper dig inte. Även om det beteendet specificeras i :pep:`249`, är implementeringar av adaptrar inte alltid konsekventa med varandra. Granska dokumentationen för den adapter du använder noggrant."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:47cd859aefe299d144180d8b2d0f23e6:l:sv",
+    "source": {
+      "other": "You must ensure that no transaction is active, usually by issuing a :func:`commit` or a :func:`rollback`, before turning autocommit back on."
+    },
+    "target": {
+      "other": "Innan du aktiverar autocommit igen måste du se till att ingen transaktion pågår. Vanligtvis gör du det genom att anropa :func:`commit` eller :func:`rollback`."
+    },
+    "previous_target": {
+      "other": "Du måste se till att ingen transaktion är aktiv, vanligtvis genom att utfärda en :func:`commit` eller en :func:`rollback`, innan du slår på autocommit igen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7fe02faabc5b815647602c4f6cedd37:l:sv",
+    "source": {
+      "other": "Django will refuse to turn autocommit off when an :func:`atomic` block is active, because that would break atomicity."
+    },
+    "target": {
+      "other": "Django vägrar att inaktivera autocommit medan ett :func:`atomic`-block pågår, eftersom det skulle bryta atomiciteten."
+    },
+    "previous_target": {
+      "other": "Django kommer att vägra att stänga av autocommit när ett :func:`atomic`-block är aktivt, eftersom det skulle bryta atomiciteten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2fb8b46b2ef335a1a602e252e14989ef:l:sv",
+    "source": {
+      "other": "A transaction is an atomic set of database queries. Even if your program crashes, the database guarantees that either all the changes will be applied, or none of them."
+    },
+    "target": {
+      "other": "En transaktion är en atomär grupp databasfrågor. Även om programmet kraschar garanterar databasen att antingen alla ändringar genomförs eller inga alls."
+    },
+    "previous_target": {
+      "other": "En transaktion är en atomuppsättning av databasfrågor. Även om ditt program kraschar garanterar databasen att antingen alla ändringar kommer att tillämpas eller ingen av dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c5c8bf440df525a6c4463bbaf79607c:l:sv",
+    "source": {
+      "other": "Django doesn't provide an API to start a transaction. The expected way to start a transaction is to disable autocommit with :func:`set_autocommit`."
+    },
+    "target": {
+      "other": "Django har inget API för att starta en transaktion. Det förväntade sättet är att inaktivera autocommit med :func:`set_autocommit`."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller inte ett API för att starta en transaktion. Det förväntade sättet att starta en transaktion är att inaktivera autocommit med :func:`set_autocommit`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ffbecc6c9d6434bffd5c0b699d39fc8f:l:sv",
+    "source": {
+      "other": "Once you're in a transaction, you can choose either to apply the changes you've performed until this point with :func:`commit`, or to cancel them with :func:`rollback`. These functions are defined in :mod:`django.db.transaction`."
+    },
+    "target": {
+      "other": "När en transaktion pågår kan du genomföra ändringarna du gjort hittills med :func:`commit` eller avbryta dem med :func:`rollback`. Funktionerna finns i :mod:`django.db.transaction`."
+    },
+    "previous_target": {
+      "other": "När du är i en transaktion kan du välja att antingen tillämpa de ändringar du har utfört fram till denna punkt med :func:`commit`, eller att avbryta dem med :func:`rollback`. Dessa funktioner är definierade i :mod:`django.db.transaction`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:05ba8c59c273b957ab545a473c4426fa:l:sv",
+    "source": {
+      "other": "Django will refuse to commit or to rollback when an :func:`atomic` block is active, because that would break atomicity."
+    },
+    "target": {
+      "other": "Django vägrar att genomföra eller återställa transaktionen medan ett :func:`atomic`-block pågår, eftersom det skulle bryta atomiciteten."
+    },
+    "previous_target": {
+      "other": "Django kommer att vägra att göra en commit eller rollback när ett :func:`atomic` block är aktivt, eftersom det skulle bryta atomiciteten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ebe920d6d89f2fe22836d61a61007e57:l:sv",
+    "source": {
+      "other": "A savepoint is a marker within a transaction that enables you to roll back part of a transaction, rather than the full transaction. Savepoints are available with the SQLite, PostgreSQL, Oracle, and MySQL (when using the InnoDB storage engine) backends. Other backends provide the savepoint functions, but they're empty operations -- they don't actually do anything."
+    },
+    "target": {
+      "other": "En återställningspunkt är en markör i en transaktion. Med den kan du återställa en del av transaktionen i stället för hela. Återställningspunkter stöds av databasmotorerna SQLite, PostgreSQL, Oracle och MySQL (med lagringsmotorn InnoDB). Andra databasmotorer tillhandahåller funktionerna för återställningspunkter, men de gör ingenting."
+    },
+    "previous_target": {
+      "other": "En savepoint är en markör inom en transaktion som gör att du kan rulla tillbaka en del av en transaktion, snarare än hela transaktionen. Savepoints är tillgängliga med backends SQLite, PostgreSQL, Oracle och MySQL (när du använder InnoDB-lagringsmotorn). Andra backends tillhandahåller savepoint-funktionerna, men de är tomma operationer - de gör faktiskt ingenting."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:300091382c01a042de6ea58511f95dac:l:sv",
+    "source": {
+      "other": "Savepoints aren't especially useful if you are using autocommit, the default behavior of Django. However, once you open a transaction with :func:`atomic`, you build up a series of database operations awaiting a commit or rollback. If you issue a rollback, the entire transaction is rolled back. Savepoints provide the ability to perform a fine-grained rollback, rather than the full rollback that would be performed by ``transaction.rollback()``."
+    },
+    "target": {
+      "other": "Återställningspunkter är inte särskilt användbara med autocommit, som är Djangos standardläge. När du däremot öppnar en transaktion med :func:`atomic` samlas databasåtgärder i väntan på att transaktionen genomförs eller återställs. En återställning avbryter hela transaktionen. Med återställningspunkter kan du i stället återställa en avgränsad del av den, i stället för hela transaktionen som ``transaction.rollback()`` skulle återställa."
+    },
+    "previous_target": {
+      "other": "Savepoints är inte särskilt användbara om du använder autocommit, standardbeteendet i Django. Men när du öppnar en transaktion med :func:`atomic` bygger du upp en serie databasoperationer i väntan på en commit eller rollback. Om du utfärdar en rollback, rullas hela transaktionen tillbaka. Savepoints ger möjlighet att utföra en finkornig rollback, snarare än den fullständiga rollback som skulle utföras av ``transaction.rollback()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:68eaea0f03e57f4eb246095ba55c8d92:l:sv",
+    "source": {
+      "other": "When the :func:`atomic` decorator is nested, it creates a savepoint to allow partial commit or rollback. You're strongly encouraged to use :func:`atomic` rather than the functions described below, but they're still part of the public API, and there's no plan to deprecate them."
+    },
+    "target": {
+      "other": "När dekoratorn :func:`atomic` kapslas skapas en återställningspunkt för att tillåta partiell återställning. Vi rekommenderar starkt :func:`atomic` i stället för funktionerna nedan. De ingår dock fortfarande i det offentliga API:et och planeras inte bli föråldrade."
+    },
+    "previous_target": {
+      "other": "När dekoratorn :func:`atomic` är nästlad skapar den en sparpunkt för att möjliggöra partiell commit eller rollback. Du uppmuntras starkt att använda :func:`atomic` i stället för de funktioner som beskrivs nedan, men de är fortfarande en del av det offentliga API:et och det finns ingen plan för att avskaffa dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cfbc25813ca210e553e811f3ccda0ce9:l:sv",
+    "source": {
+      "other": "Each of these functions takes a ``using`` argument which should be the name of a database for which the behavior applies. If no ``using`` argument is provided then the ``\"default\"`` database is used."
+    },
+    "target": {
+      "other": "Varje funktion tar argumentet ``using``, som ska ange vilken databas inställningen gäller. Om du utelämnar argumentet används databasen ``\"default\"``."
+    },
+    "previous_target": {
+      "other": "Var och en av dessa funktioner tar argumentet ``using``, som ska vara namnet på den databas som beteendet gäller. Om inget argument ``using`` anges används databasen ``\"default\"``."
+    },
+    "readback_verified": true
   }
 ]
