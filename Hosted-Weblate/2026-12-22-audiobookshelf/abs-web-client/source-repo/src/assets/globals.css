@@ -1,0 +1,283 @@
+@import 'tailwindcss' source(none);
+@source "../"; /* used for launching nextjs from another directory */
+@source "../../cypress/tests/**/*.cy.tsx";
+
+@import './app.css';
+@import './buttons.css';
+@import './themes.css';
+
+/*
+ * Phones in landscape are wide enough for sm/md but too short for desktop chrome.
+ * Keep the built-in variant order; only the media query changes. lg and up stay width-only.
+ * Must stay in sync with MEDIA_QUERIES in src/hooks/useMediaQuery.ts.
+ * Media queries cannot read var(), so use theme() to inline the token at build time.
+ */
+/* static: always emitted on :root, because src/hooks/useMediaQuery.ts reads it at runtime. */
+@theme static {
+  --compact-landscape-max-height: 600px;
+}
+
+@custom-variant sm (@media (min-width: 40rem) and (orientation: portrait), @media (min-width: 40rem) and (min-height: calc(theme(--compact-landscape-max-height) + 1px)));
+@custom-variant md (@media (min-width: 48rem) and (orientation: portrait), @media (min-width: 48rem) and (min-height: calc(theme(--compact-landscape-max-height) + 1px)));
+@custom-variant max-sm (@media (max-width: 39.99rem), @media (orientation: landscape) and (max-height: theme(--compact-landscape-max-height)));
+@custom-variant max-md (@media (max-width: 47.99rem), @media (orientation: landscape) and (max-height: theme(--compact-landscape-max-height)));
+/* Touch devices: no hover, or an imprecise pointer. Must match 'coarse-pointer' in src/hooks/useMediaQuery.ts. */
+@custom-variant coarse-pointer (@media (hover: none), @media (pointer: coarse));
+
+:root {
+  --header-height: 64px;
+}
+
+@theme inline {
+  --spacing-0\.5e: 0.125em;
+  --spacing-1e: 0.25em;
+  --spacing-1\.5e: 0.375em;
+  --spacing-2e: 0.5em;
+  --spacing-2\.5e: 0.625em;
+  --spacing-3e: 0.75em;
+  --spacing-3\.5e: 0.875em;
+  --spacing-4e: 1em;
+  --spacing-5e: 1.25em;
+  --spacing-6e: 1.5em;
+  --spacing-7e: 1.75em;
+  --spacing-8e: 2em;
+  --spacing-9e: 2.25em;
+  --spacing-10e: 2.5em;
+  --spacing-11e: 2.75em;
+  --spacing-12e: 3em;
+  --spacing-14e: 3.5em;
+  --spacing-16e: 4em;
+  --spacing-20e: 5em;
+  --spacing-24e: 6em;
+  --spacing-28e: 7em;
+  --spacing-32e: 8em;
+  --spacing-36e: 9em;
+  --spacing-40e: 10em;
+  --spacing-44e: 11em;
+  --spacing-48e: 12em;
+  --spacing-52e: 13em;
+  --spacing-56e: 14em;
+  --spacing-60e: 15em;
+  --spacing-64e: 16em;
+  --spacing-72e: 18em;
+  --spacing-80e: 20em;
+  --spacing-96e: 24em;
+
+  --color-bg: var(--tc-background);
+  --color-accent: #1ad691;
+  --color-error: #ff5252;
+  --color-error-foreground: var(--tc-error-foreground);
+  --color-info: #2196f3;
+  --color-success: #4caf50;
+  --color-success-foreground: var(--tc-success-foreground);
+  --color-warning: #fb8c00;
+  --color-darkgreen: rgb(34, 127, 35);
+  --color-black-50: #bbbbbb;
+  --color-black-100: #666666;
+  --color-black-200: #555555;
+  --color-black-300: #444444;
+  --color-black-400: #333333;
+  --color-black-500: #222222;
+  --color-black-600: #111111;
+  --color-black-700: #101010;
+  --color-bg-hover: var(--tc-background-hover);
+  --color-disabled: var(--tc-disabled);
+  --color-bg-disabled: var(--tc-background-disabled);
+  --color-read-only: var(--tc-read-only);
+  --color-bg-read-only: var(--tc-background-read-only);
+  --color-border: var(--tc-border);
+  --color-checkbox-disabled: var(--tc-checkbox-disabled);
+  --color-checkbox-bg-disabled: var(--tc-checkbox-bg-disabled);
+  --color-button-selected-bg: var(--tc-button-selected-bg);
+  --color-button-foreground: var(--tc-button-foreground);
+  --color-button-foreground-muted: var(--tc-button-foreground-muted);
+  --color-dropdown-item-hover: var(--tc-dropdown-item-hover);
+  --color-dropdown-item-focused: var(--tc-dropdown-item-focused);
+  --color-dropdown-item-selected: var(--tc-dropdown-item-selected);
+  --color-dropdown-menu-border: var(--tc-dropdown-menu-border);
+  --color-nav-item-hover: var(--tc-nav-item-hover);
+  --color-nav-item-selected: var(--tc-nav-item-selected);
+
+  --color-table-header-bg: var(--tc-table-header-bg);
+  --color-table-row-bg-even: var(--tc-table-row-bg-even);
+  --color-table-row-bg-hover: var(--tc-table-row-bg-hover);
+
+  --font-sans: 'Source Sans Pro';
+  --font-mono: 'Ubuntu Mono';
+
+  --text-xxs: 0.625rem;
+  --text-1\.5xl: 1.375rem;
+  --text-2\.5xl: 1.6875rem;
+  --text-4\.5xl: 2.625rem;
+
+  --color-primary: var(--tc-primary);
+  --color-primary-hover: var(--tc-primary-hover);
+  --color-background: var(--tc-background);
+  --color-foreground: var(--tc-foreground);
+  --color-foreground-muted: var(--tc-foreground-muted);
+  --color-foreground-subdued: var(--tc-foreground-subdued);
+
+  --shadow-modal-content: var(--tc-modal-content-box-shadow);
+  --shadow-media-player: var(--tc-shadow-media-player);
+
+  --color-track-bg: var(--tc-track-bg);
+  --color-track-progress: var(--tc-track-progress);
+  --color-heatmap-bg: var(--heatmap-bg-color);
+}
+
+/*
+ * Safe-area insets (notch / rounded corners). All utilities are logical: --safe-start / --safe-end
+ * swap under [dir='rtl'] (see app.css), so they pair with ps/pe/start/end rather than left/right.
+ */
+body {
+  background: var(--tc-background);
+  color: var(--tc-foreground);
+  padding-inline: var(--safe-start) var(--safe-end);
+}
+
+/* Extends a background region back out under the parent's safe-area padding. Do not combine with w-full. */
+@utility bleed-mx {
+  margin-inline: calc(-1 * var(--safe-start)) calc(-1 * var(--safe-end));
+}
+
+/* bleed-mx for absolutely positioned regions: stretches under the containing block's safe-area padding. */
+@utility bleed-inset-x {
+  inset-inline: calc(-1 * var(--safe-start)) calc(-1 * var(--safe-end));
+}
+
+/* Re-insets content inside a bleeding region. */
+@utility safe-px {
+  padding-inline: var(--safe-start) var(--safe-end);
+}
+
+/*
+ * For elements that start at the screen edge (no inset parent): the spacing step or the inset,
+ * whichever is larger (never both added). Accepts number steps and em keys, e.g. `safe-px-2 md:safe-px-6`, `safe-ps-4e`.
+ */
+@utility safe-px-* {
+  padding-inline-start: max(--spacing(--value(integer)), var(--safe-start));
+  padding-inline-start: max(--value(--spacing-*), var(--safe-start));
+  padding-inline-end: max(--spacing(--value(integer)), var(--safe-end));
+  padding-inline-end: max(--value(--spacing-*), var(--safe-end));
+}
+
+@utility safe-ps-* {
+  padding-inline-start: max(--spacing(--value(integer)), var(--safe-start));
+  padding-inline-start: max(--value(--spacing-*), var(--safe-start));
+}
+
+@utility safe-pe-* {
+  padding-inline-end: max(--spacing(--value(integer)), var(--safe-end));
+  padding-inline-end: max(--value(--spacing-*), var(--safe-end));
+}
+
+@utility safe-start-* {
+  inset-inline-start: max(--spacing(--value(integer)), var(--safe-start));
+  inset-inline-start: max(--value(--spacing-*), var(--safe-start));
+}
+
+@utility safe-end-* {
+  inset-inline-end: max(--spacing(--value(integer)), var(--safe-end));
+  inset-inline-end: max(--value(--spacing-*), var(--safe-end));
+}
+
+/* Only the part of the start inset that the content's own spacing step does not already cover. */
+@utility safe-ps-minus-* {
+  padding-inline-start: max(0px, var(--safe-start) - --spacing(--value(integer)));
+  padding-inline-start: max(0px, var(--safe-start) - --value(--spacing-*));
+}
+
+/*
+ * Flex column that never grows past its max height (e.g. a modal on a phone in landscape): children shrink so
+ * their own scroll areas take the overflow; content that cannot shrink scrolls here instead.
+ * Children keep a declared height as their size (a flex-1 basis of 0 would collapse it to the content),
+ * and default to min-height 0 at zero specificity so a child's own min-h-* still wins.
+ */
+@utility fit-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+
+  & > * {
+    flex-basis: auto !important;
+  }
+
+  :where(& > *) {
+    min-height: 0;
+  }
+}
+
+/* Listening stats heatmap */
+.listening-heatmap-cell,
+.listening-heatmap-swatch {
+  outline-style: solid;
+  outline-width: 1px;
+  outline-offset: -1px;
+}
+
+.listening-heatmap-cell {
+  @apply absolute top-0 left-0 h-2.5 w-2.5 cursor-default rounded-xs border-0 p-0;
+}
+
+.listening-heatmap-cell[data-intensity='0'],
+.listening-heatmap-swatch[data-intensity='0'] {
+  background-color: var(--heatmap-intensity-0);
+  outline-color: var(--heatmap-outline-empty);
+}
+
+.listening-heatmap-cell[data-intensity='1'],
+.listening-heatmap-swatch[data-intensity='1'] {
+  background-color: var(--heatmap-intensity-1);
+  outline-color: var(--heatmap-outline-fill);
+}
+
+.listening-heatmap-cell[data-intensity='2'],
+.listening-heatmap-swatch[data-intensity='2'] {
+  background-color: var(--heatmap-intensity-2);
+  outline-color: var(--heatmap-outline-fill);
+}
+
+.listening-heatmap-cell[data-intensity='3'],
+.listening-heatmap-swatch[data-intensity='3'] {
+  background-color: var(--heatmap-intensity-3);
+  outline-color: var(--heatmap-outline-fill);
+}
+
+.listening-heatmap-cell[data-intensity='4'],
+.listening-heatmap-swatch[data-intensity='4'] {
+  background-color: var(--heatmap-intensity-4);
+  outline-color: var(--heatmap-outline-fill);
+}
+
+/* Underline when hover is unavailable; underline on hover when it is (issue #219). */
+@utility link-underline {
+  text-decoration-line: underline;
+
+  @media (hover: hover) {
+    &:not(:hover) {
+      text-decoration-line: none;
+    }
+  }
+}
+
+/* SortableList: vertical-axis modifier can leave the pointer off the handle while dragging; keep grabbing cursor (see DND_POINTER_DRAG_HTML_CLASS). */
+@layer utilities {
+  html.abs-dnd-pointer-dragging,
+  html.abs-dnd-pointer-dragging * {
+    @apply cursor-grabbing!;
+  }
+}
+
+/* Screen reader only utility class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
