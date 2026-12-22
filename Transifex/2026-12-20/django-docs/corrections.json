@@ -164836,5 +164836,304 @@
       "other": "Som standard kommer alla nyckelbegäran automatiskt att inkludera webbplatsens standardversion av cache-nyckeln. De primitiva cachefunktionerna innehåller dock alla ett ``version``-argument, så att du kan ange en viss cache-nyckelversion för att ställa in eller hämta. Till exempel:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f17c60367ef39dc569777ff88fa60f67:l:sv",
+    "source": {
+      "other": "The version of a specific key can be incremented and decremented using the ``incr_version()`` and ``decr_version()`` methods. This enables specific keys to be bumped to a new version, leaving other keys unaffected. Continuing our previous example:"
+    },
+    "target": {
+      "other": "Du kan öka eller minska versionen för en viss nyckel med metoderna ``incr_version()`` och ``decr_version()``. Då kan du flytta enskilda nycklar till en ny version utan att påverka andra. Vi fortsätter med exemplet ovan:"
+    },
+    "previous_target": {
+      "other": "Versionen av en specifik nyckel kan ökas och minskas med hjälp av metoderna ``incr_version()`` och ``decr_version()``. Detta gör att specifika nycklar kan flyttas till en ny version, medan andra nycklar inte påverkas. Fortsättning på vårt tidigare exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b81c11e84790fa9fe4b1bdfd2395a71c:l:sv",
+    "source": {
+      "other": "Cache key transformation"
+    },
+    "target": {
+      "other": "Omvandla cache-nycklar"
+    },
+    "previous_target": {
+      "other": "Transformation av cache-nyckel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:99116167ec39efea010c8688d87d0215:l:sv",
+    "source": {
+      "other": "As described in the previous two sections, the cache key provided by a user is not used verbatim -- it is combined with the cache prefix and key version to provide a final cache key. By default, the three parts are joined using colons to produce a final string::"
+    },
+    "target": {
+      "other": "Som beskrivs i de två föregående avsnitten används inte användarens cache-nyckel oförändrad. Den kombineras med cacheprefixet och nyckelversionen för att skapa en slutlig nyckel. Som standard fogas de tre delarna samman med kolon till en sträng::"
+    },
+    "previous_target": {
+      "other": "Som beskrivs i de två föregående avsnitten används inte den cachekod som en användare anger ordagrant, utan den kombineras med cacheprefixet och nyckelversionen för att ge en slutlig cachekod. Som standard sammanfogas de tre delarna med hjälp av kolon för att skapa en slutlig sträng::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:555cb584d508e7549ceaa7e00de12cb0:l:sv",
+    "source": {
+      "other": "If you want to combine the parts in different ways, or apply other processing to the final key (e.g., taking a hash digest of the key parts), you can provide a custom key function."
+    },
+    "target": {
+      "other": "Om du vill kombinera delarna på ett annat sätt eller bearbeta den slutliga nyckeln, till exempel genom att beräkna en hash av delarna, kan du ange en egen nyckelfunktion."
+    },
+    "previous_target": {
+      "other": "Om du vill kombinera delarna på olika sätt eller tillämpa annan bearbetning på den slutliga nyckeln (t.ex. ta en hashdigest av nyckeldelarna) kan du tillhandahålla en anpassad nyckelfunktion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a195ba5fcb6cbb99557041e341aef9fc:l:sv",
+    "source": {
+      "other": "The :setting:`KEY_FUNCTION <CACHES-KEY_FUNCTION>` cache setting specifies a dotted-path to a function matching the prototype of ``make_key()`` above. If provided, this custom key function will be used instead of the default key combining function."
+    },
+    "target": {
+      "other": "Cacheinställningen :setting:`KEY_FUNCTION <CACHES-KEY_FUNCTION>` anger en punktavgränsad sökväg till en funktion med samma signatur som ``make_key()`` ovan. Om du anger en sådan funktion används den i stället för standardfunktionen som kombinerar nyckeldelarna."
+    },
+    "previous_target": {
+      "other": "Cacheinställningen :setting:`KEY_FUNCTION <CACHES-KEY_FUNCTION>` anger en prickad sökväg till en funktion som motsvarar prototypen för ``make_key()`` ovan. Om den anges kommer denna anpassade nyckelfunktion att användas i stället för standardfunktionen för nyckelkombination."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49ab08085a1695460753323a420ab102:l:sv",
+    "source": {
+      "other": "Cache key warnings"
+    },
+    "target": {
+      "other": "Varningar om cache-nycklar"
+    },
+    "previous_target": {
+      "other": "Varningar för cache-nycklar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0dae8aa5887349ba994b6ad52d21aaa5:l:sv",
+    "source": {
+      "other": "Memcached, the most commonly-used production cache backend, does not allow cache keys longer than 250 characters or containing whitespace or control characters, and using such keys will cause an exception. To encourage cache-portable code and minimize unpleasant surprises, the other built-in cache backends issue a warning (``django.core.cache.backends.base.CacheKeyWarning``) if a key is used that would cause an error on memcached."
+    },
+    "target": {
+      "other": "Memcached är den vanligaste cachebackend som används i produktion. Den tillåter inte cache-nycklar som är längre än 250 tecken eller innehåller blanksteg eller kontrolltecken. Sådana nycklar utlöser ett undantag. För att göra kod mer portabel mellan cachebackendar varnar de andra inbyggda backendarna med ``django.core.cache.backends.base.CacheKeyWarning`` när en nyckel skulle orsaka fel i Memcached."
+    },
+    "previous_target": {
+      "other": "Memcached, den mest använda produktionscache-backend, tillåter inte cache-nycklar som är längre än 250 tecken eller innehåller blanksteg eller kontrolltecken, och användning av sådana nycklar kommer att orsaka ett undantag. För att uppmuntra cache-portabel kod och minimera obehagliga överraskningar utfärdar de andra inbyggda cache-backends en varning (``django.core.cache.backends.base.CacheKeyWarning``) om en nyckel används som skulle orsaka ett fel på memcached."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a965d65b1c8e5bb1980ecbe3cdd9fd18:l:sv",
+    "source": {
+      "other": "If you are using a production backend that can accept a wider range of keys (a custom backend, or one of the non-memcached built-in backends), and want to use this wider range without warnings, you can silence ``CacheKeyWarning`` with this code in the ``management`` module of one of your :setting:`INSTALLED_APPS`::"
+    },
+    "target": {
+      "other": "Om du använder en backend i produktion som godtar fler typer av nycklar (en egen backend eller en annan inbyggd backend än Memcached) och vill använda dem utan varningar kan du undertrycka ``CacheKeyWarning`` med följande kod i modulen ``management`` i en av apparna i :setting:`INSTALLED_APPS`::"
+    },
+    "previous_target": {
+      "other": "Om du använder en produktionsbackend som kan acceptera ett bredare utbud av nycklar (en anpassad backend eller en av de inbyggda backend som inte är memcached) och vill använda detta bredare utbud utan varningar, kan du tysta ``CacheKeyWarning`` med den här koden i modulen ``management`` i en av dina :setting:`INSTALLED_APPS`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:999f5ad20524dc852054e2b1a3b3a351:l:sv",
+    "source": {
+      "other": "If you want to instead provide custom key validation logic for one of the built-in backends, you can subclass it, override just the ``validate_key`` method, and follow the instructions for `using a custom cache backend`_. For instance, to do this for the ``locmem`` backend, put this code in a module::"
+    },
+    "target": {
+      "other": "Om du vill använda egen nyckelvalidering med en inbyggd backend kan du skapa en underklass, bara åsidosätta metoden ``validate_key`` och följa anvisningarna för `att använda en anpassad cachebackend`_. Så här gör du till exempel med backend ``locmem``::"
+    },
+    "previous_target": {
+      "other": "Om du istället vill tillhandahålla anpassad logik för nyckelvalidering för en av de inbyggda backends kan du underklassa den, åsidosätta bara metoden ``validate_key`` och följa instruktionerna för `använda en anpassad cache-backend`_. Till exempel, för att göra detta för ``locmem`` backend, lägg den här koden i en modul::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4348662e46c141f9bf8ccddf11ca728:l:sv",
+    "source": {
+      "other": "Django has developing support for asynchronous cache backends, but does not yet support asynchronous caching. It will be coming in a future release."
+    },
+    "target": {
+      "other": "Django har börjat få stöd för asynkrona cachebackendar, men stöder ännu inte asynkron cachelagring. Stödet kommer i en senare version."
+    },
+    "previous_target": {
+      "other": "Django har utvecklat stöd för asynkrona cache-backends, men har ännu inte stöd för asynkron cachelagring. Det kommer att komma i en framtida version."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e8b8c46c1f548bced051a2afb951ef4:l:sv",
+    "source": {
+      "other": "``django.core.cache.backends.base.BaseCache`` has async variants of :ref:`all base methods <cache-basic-interface>`. By convention, the asynchronous versions of all methods are prefixed with ``a``. By default, the arguments for both variants are the same:"
+    },
+    "target": {
+      "other": "``django.core.cache.backends.base.BaseCache`` har asynkrona varianter av :ref:`alla grundmetoder <cache-basic-interface>`. Enligt konvention börjar namnet på varje asynkron metod med ``a``. Som standard tar de båda varianterna samma argument:"
+    },
+    "previous_target": {
+      "other": "``django.core.cache.backends.base.BaseCache`` har asynkrona varianter av :ref:`alla basmetoder <cache-basic-interface>`. Av konvention är de asynkrona versionerna av alla metoder prefixerade med ``a``. Som standard är argumenten för båda varianterna desamma:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f1e7730e978e24bfedb5fa620044c332:l:sv",
+    "source": {
+      "other": "Downstream caches"
+    },
+    "target": {
+      "other": "Cachelagring i mellanliggande cacheminnen"
+    },
+    "previous_target": {
+      "other": "Cacher nedströms"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e419e2be34af06062ea56cf115f3903a:l:sv",
+    "source": {
+      "other": "So far, this document has focused on caching your *own* data. But another type of caching is relevant to web development, too: caching performed by \"downstream\" caches. These are systems that cache pages for users even before the request reaches your website."
+    },
+    "target": {
+      "other": "Hittills har dokumentet handlat om att cachelagra *egna* data. Även cachelagring i mellanliggande system är viktig vid webbutveckling. Dessa system cachelagrar sidor för användare innan begäran når webbplatsen."
+    },
+    "previous_target": {
+      "other": "Hittills har detta dokument fokuserat på cachelagring av dina *egna* data. Men en annan typ av cachelagring är också relevant för webbutveckling: cachelagring som utförs av \"downstream\"-cacher. Det är system som cachar sidor för användare redan innan förfrågan når din webbplats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ae490077adab4e8cf416220d22466d80:l:sv",
+    "source": {
+      "other": "Here are a few examples of downstream caches:"
+    },
+    "target": {
+      "other": "Här är några exempel på mellanliggande cacheminnen:"
+    },
+    "previous_target": {
+      "other": "Här är några exempel på downstream-cacher:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ae119a62eceb3e3a146cfc6ea056a397:l:sv",
+    "source": {
+      "other": "When using HTTP, your :abbr:`ISP (Internet Service Provider)` may cache certain pages, so if you requested a page from ``http://example.com/``, your ISP would send you the page without having to access example.com directly. The maintainers of example.com have no knowledge of this caching; the ISP sits between example.com and your web browser, handling all of the caching transparently. Such caching is not possible under HTTPS as it would constitute a man-in-the-middle attack."
+    },
+    "target": {
+      "other": "Vid HTTP kan din :abbr:`ISP (Internet Service Provider)` cachelagra vissa sidor. Om du begär en sida från ``http://example.com/`` kan internetleverantören skicka den cachelagrade sidan utan att kontakta example.com. De som underhåller example.com känner inte till detta; internetleverantören står mellan webbplatsen och webbläsaren och hanterar cachelagringen utan att det märks. Sådan cachelagring är inte möjlig med HTTPS, eftersom den skulle innebära en man-i-mitten-attack."
+    },
+    "previous_target": {
+      "other": "När du använder HTTP kan din :abbr:`ISP (Internet Service Provider)` cachelagra vissa sidor, så om du begärde en sida från ``http://example.com/`` skulle din ISP skicka sidan till dig utan att behöva gå direkt till example.com. Underhållarna av example.com har ingen kännedom om denna cachelagring; ISP:n sitter mellan example.com och din webbläsare och hanterar all cachelagring på ett transparent sätt. Sådan cachelagring är inte möjlig under HTTPS eftersom det skulle utgöra en man-in-the-middle-attack."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e760b65655e53e2e9d35b9698080407:l:sv",
+    "source": {
+      "other": "Your web browser caches pages, too. If a web page sends out the appropriate headers, your browser will use the local cached copy for subsequent requests to that page, without even contacting the web page again to see whether it has changed."
+    },
+    "target": {
+      "other": "Webbläsaren cachelagrar också sidor. Om en webbsida skickar lämpliga rubriker använder webbläsaren den lokala cachekopian vid senare begäranden till sidan, utan att kontakta webbplatsen för att kontrollera om innehållet har ändrats."
+    },
+    "previous_target": {
+      "other": "Även din webbläsare cachar sidor. Om en webbsida skickar ut lämpliga rubriker kommer din webbläsare att använda den lokala cachade kopian för efterföljande förfrågningar till den sidan, utan att ens kontakta webbsidan igen för att se om den har ändrats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9005ff3f8c61c626605fc6c685e3bd51:l:sv",
+    "source": {
+      "other": "Downstream caching is a nice efficiency boost, but there's a danger to it: Many web pages' contents differ based on authentication and a host of other variables, and cache systems that blindly save pages based purely on URLs could expose incorrect or sensitive data to subsequent visitors to those pages."
+    },
+    "target": {
+      "other": "Cachelagring i mellanliggande system förbättrar effektiviteten, men medför en risk. Innehållet på många webbsidor beror på autentisering och andra variabler. Cachesystem som sparar sidor enbart utifrån URL kan därför visa felaktiga eller känsliga data för senare besökare."
+    },
+    "previous_target": {
+      "other": "Cachelagring nedströms är en trevlig effektivitetshöjare, men det finns en fara med det: Innehållet på många webbsidor skiljer sig åt beroende på autentisering och en mängd andra variabler, och cachesystem som blint sparar sidor baserat enbart på webbadresser kan exponera felaktiga eller känsliga data för efterföljande besökare på dessa sidor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f35029a41f345a2117aacc6bea06b3e5:l:sv",
+    "source": {
+      "other": "For example, if you operate a web email system, then the contents of the \"inbox\" page depend on which user is logged in. If an ISP blindly cached your site, then the first user who logged in through that ISP would have their user-specific inbox page cached for subsequent visitors to the site. That's not cool."
+    },
+    "target": {
+      "other": "Om du till exempel driver ett webbaserat e-postsystem beror innehållet på sidan \"inkorg\" på vem som är inloggad. Om en internetleverantör cachelagrar webbplatsen utan hänsyn till användaren sparas den första inloggade användarens inkorgssida och kan visas för senare besökare. Det vore inte bra."
+    },
+    "previous_target": {
+      "other": "Om du till exempel driver ett webbaserat e-postsystem beror innehållet på sidan \"inkorg\" på vilken användare som är inloggad. Om en internetleverantör blint cachade din webbplats skulle den första användaren som loggade in via leverantören få sin användarspecifika inkorgssida cachad för efterföljande besökare på webbplatsen. Det är inte bra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ff5fea394a1b2616a237b6d156774baf:l:sv",
+    "source": {
+      "other": "Fortunately, HTTP provides a solution to this problem. A number of HTTP headers exist to instruct downstream caches to differ their cache contents depending on designated variables, and to tell caching mechanisms not to cache particular pages. We'll look at some of these headers in the sections that follow."
+    },
+    "target": {
+      "other": "HTTP har en lösning på problemet. Det finns flera HTTP-rubriker som instruerar mellanliggande cacheminnen att variera innehållet utifrån angivna variabler och att inte cachelagra vissa sidor. Följande avsnitt beskriver några av dessa rubriker."
+    },
+    "previous_target": {
+      "other": "Lyckligtvis erbjuder HTTP en lösning på detta problem. Det finns ett antal HTTP-rubriker som instruerar nedströmscacher att variera innehållet i cacheminnet beroende på angivna variabler och som talar om för cachemekanismer att de inte ska cacha vissa sidor. Vi kommer att titta på några av dessa rubriker i de avsnitt som följer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6232c42684d3bb73b825d109e8ee44ab:l:sv",
+    "source": {
+      "other": "Using ``Vary`` headers"
+    },
+    "target": {
+      "other": "Använd ``Vary``-rubriker"
+    },
+    "previous_target": {
+      "other": "Använda ``Vary``-rubriker"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:17310a6a3a756c4b8e6c3405d606c057:l:sv",
+    "source": {
+      "other": "The ``Vary`` header defines which request headers a cache mechanism should take into account when building its cache key. For example, if the contents of a web page depend on a user's language preference, the page is said to \"vary on language.\""
+    },
+    "target": {
+      "other": "Rubriken ``Vary`` anger vilka begäranderubriker ett cachesystem ska ta hänsyn till när det skapar cache-nyckeln. Om innehållet på en webbsida till exempel beror på användarens språkpreferens sägs sidan \"variera efter språk\"."
+    },
+    "previous_target": {
+      "other": "Headern ``Vary`` definierar vilka förfrågningsheaders som en cachemekanism ska ta hänsyn till när den bygger upp sin cache-nyckel. Om t.ex. innehållet på en webbsida beror på användarens språkpreferens, sägs sidan \"variera på språk\""
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:52fa299f181895aea71f59d8e870c6c0:l:sv",
+    "source": {
+      "other": "By default, Django's cache system creates its cache keys using the requested fully-qualified URL -- e.g., ``\"https://www.example.com/stories/2005/?order_by=author\"``. This means every request to that URL will use the same cached version, regardless of user-agent differences such as cookies or language preferences. However, if this page produces different content based on some difference in request headers -- such as a cookie, or a language, or a user-agent -- you'll need to use the ``Vary`` header to tell caching mechanisms that the page output depends on those things."
+    },
+    "target": {
+      "other": "Som standard skapar Djangos cachesystem cache-nycklar från den begärda fullständiga URL:en, till exempel ``\"https://www.example.com/stories/2005/?order_by=author\"``. Alla begäranden till samma URL använder då samma cachelagrade version, oavsett skillnader i kakor eller språkpreferenser. Om sidans innehåll varierar beroende på begäranderubriker, till exempel kakor, språk eller webbläsartyp, måste du använda rubriken ``Vary`` för att tala om det för cachesystemen."
+    },
+    "previous_target": {
+      "other": "Som standard skapar Djangos cachesystem sina cache-nycklar med hjälp av den begärda fullständigt kvalificerade URL:en - t.ex. ``\"https://www.example.com/stories/2005/?order_by=author\"``. Detta innebär att varje begäran till den webbadressen kommer att använda samma cachade version, oavsett skillnader i användaragenter som cookies eller språkpreferenser. Men om den här sidan producerar olika innehåll baserat på någon skillnad i förfrågningsrubrikerna - till exempel en cookie, ett språk eller en användaragent - måste du använda ``Vary``-rubriken för att berätta för cachemekanismerna att sidans utdata beror på dessa saker."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:737e8774c1dd84e307e945858c09d381:l:sv",
+    "source": {
+      "other": "To do this in Django, use the convenient :func:`django.views.decorators.vary.vary_on_headers` view decorator, like so::"
+    },
+    "target": {
+      "other": "Gör detta i Django med vydekoratorn :func:`django.views.decorators.vary.vary_on_headers`::"
+    },
+    "previous_target": {
+      "other": "För att göra detta i Django, använd den praktiska :func:`django.views.decorators.vary.vary_on_headers` vydekorator, så här::"
+    },
+    "readback_verified": true
   }
 ]
