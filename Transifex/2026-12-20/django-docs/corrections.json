@@ -166201,5 +166201,330 @@
       "other": "Skapa \"vänliga\" mallkontexter"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ab919c42bf3de0246312c985b478283:l:sv",
+    "source": {
+      "other": "You might have noticed that our sample publisher list template stores all the publishers in a variable named ``object_list``. While this works just fine, it isn't all that \"friendly\" to template authors: they have to \"just know\" that they're dealing with publishers here."
+    },
+    "target": {
+      "other": "Du kanske har lagt märke till att mallen för utgivarlistan sparar alla utgivare i variabeln ``object_list``. Det fungerar, men är inte särskilt \"vänligt\" för den som skriver mallen: hen måste själv veta att listan innehåller utgivare."
+    },
+    "previous_target": {
+      "other": "Du kanske har lagt märke till att vår mall för förlagslistan lagrar alla förlag i en variabel med namnet \"object_list\". Även om detta fungerar bra är det inte så \"vänligt\" mot mallförfattare: de måste \"bara veta\" att de har att göra med utgivare här."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a96106d769530141b2b45ad630d768e6:l:sv",
+    "source": {
+      "other": "Well, if you're dealing with a model object, this is already done for you. When you are dealing with an object or queryset, Django is able to populate the context using the lowercased version of the model class' name. This is provided in addition to the default ``object_list`` entry, but contains exactly the same data, i.e. ``publisher_list``."
+    },
+    "target": {
+      "other": "Om du arbetar med ett modellobjekt sköter Django detta åt dig. När du arbetar med ett objekt eller en frågeuppsättning kan Django lägga till modellklassens namn med gemener i kontexten. Det läggs till utöver standardposten ``object_list`` och innehåller samma data, till exempel ``publisher_list``."
+    },
+    "previous_target": {
+      "other": "Tja, om du har att göra med ett modellobjekt är detta redan gjort åt dig. När du har att göra med ett objekt eller en queryset kan Django fylla i kontexten med den gemena versionen av modellklassens namn. Detta tillhandahålls utöver standardposten ``object_list``, men innehåller exakt samma data, dvs. ``publisher_list``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7034e93bb35e82945047755c2189b982:l:sv",
+    "source": {
+      "other": "If this still isn't a good match, you can manually set the name of the context variable. The ``context_object_name`` attribute on a generic view specifies the context variable to use::"
+    },
+    "target": {
+      "other": "Om det namnet inte passar kan du själv ange namnet på kontextvariabeln. Attributet ``context_object_name`` i en generisk vy anger vilken kontextvariabel som ska användas::"
+    },
+    "previous_target": {
+      "other": "Om detta fortfarande inte är en bra matchning kan du manuellt ställa in namnet på kontextvariabeln. Attributet ``context_object_name`` på en generisk vy anger vilken kontextvariabel som ska användas::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e1288e913495c562056652c299b6eaee:l:sv",
+    "source": {
+      "other": "Providing a useful ``context_object_name`` is always a good idea. Your coworkers who design templates will thank you."
+    },
+    "target": {
+      "other": "Det är alltid en bra idé att välja ett tydligt värde för ``context_object_name``. Kollegorna som utformar mallarna kommer att uppskatta det."
+    },
+    "previous_target": {
+      "other": "Att tillhandahålla ett användbart ``context_object_name`` är alltid en bra idé. Dina kollegor som designar mallar kommer att tacka dig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7b3674aeeab59f70caad627b51594ece:l:sv",
+    "source": {
+      "other": "Adding extra context"
+    },
+    "target": {
+      "other": "Lägg till fler kontextdata"
+    },
+    "previous_target": {
+      "other": "Lägga till extra sammanhang"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4aa31a2342b5cfb15720864fa2f9c31b:l:sv",
+    "source": {
+      "other": "Often you need to present some extra information beyond that provided by the generic view. For example, think of showing a list of all the books on each publisher detail page. The :class:`~django.views.generic.detail.DetailView` generic view provides the publisher to the context, but how do we get additional information in that template?"
+    },
+    "target": {
+      "other": "Ofta behöver du visa mer information än den generiska vyn tillhandahåller. Du kanske till exempel vill visa en lista över alla böcker på varje utgivares detaljsida. Den generiska vyn :class:`~django.views.generic.detail.DetailView` lägger till utgivaren i kontexten, men hur lägger vi till mer information i mallen?"
+    },
+    "previous_target": {
+      "other": "Ofta behöver du presentera lite extra information utöver den som tillhandahålls av den generiska vyn. Tänk till exempel på att visa en lista över alla böcker på varje förlags detaljsida. Den generiska vyn :class:`~django.views.generic.detail.DetailView` ger utgivaren till sammanhanget, men hur får vi ytterligare information i den mallen?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b8d3f3cd51c6b4e6a9e96436780bdda:l:sv",
+    "source": {
+      "other": "The answer is to subclass :class:`~django.views.generic.detail.DetailView` and provide your own implementation of the ``get_context_data`` method. The default implementation adds the object being displayed to the template, but you can override it to send more::"
+    },
+    "target": {
+      "other": "Lösningen är att ärva från :class:`~django.views.generic.detail.DetailView` och implementera metoden ``get_context_data`` själv. Standardimplementationen lägger till objektet som visas i mallen, men du kan åsidosätta den för att skicka med mer::"
+    },
+    "previous_target": {
+      "other": "Svaret är att underordna :class:`~django.views.generic.detail.DetailView` och tillhandahålla din egen implementering av metoden ``get_context_data``. Standardimplementeringen lägger till objektet som visas i mallen, men du kan åsidosätta den för att skicka mer::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa55a664f2e215fe1b5fb981317d0616:l:sv",
+    "source": {
+      "other": "Generally, ``get_context_data`` will merge the context data of all parent classes with those of the current class. To preserve this behavior in your own classes where you want to alter the context, you should be sure to call ``get_context_data`` on the super class. When no two classes try to define the same key, this will give the expected results. However if any class attempts to override a key after parent classes have set it (after the call to super), any children of that class will also need to explicitly set it after super if they want to be sure to override all parents. If you're having trouble, review the method resolution order of your view."
+    },
+    "target": {
+      "other": "I allmänhet sammanfogar ``get_context_data`` kontextdata från alla basklasser med data från den aktuella klassen. Om du ändrar kontexten i en egen klass måste du anropa basklassens ``get_context_data`` för att bevara detta beteende. Om klasserna inte definierar samma nyckel får du det förväntade resultatet. Om en klass åsidosätter en nyckel som en basklass har angett efter anropet till ``super()``, måste även underklasser som ska åsidosätta nyckeln ange den efter ``super()``. Om du får problem kan du granska vyklassens metodupplösningsordning."
+    },
+    "previous_target": {
+      "other": "I allmänhet kommer ``get_context_data`` att sammanfoga kontextdata för alla överordnade klasser med den aktuella klassens data. För att bevara detta beteende i dina egna klasser där du vill ändra kontexten, bör du se till att anropa ``get_context_data`` på superklassen. När inga två klasser försöker definiera samma nyckel kommer detta att ge de förväntade resultaten. Men om någon klass försöker åsidosätta en nyckel efter att föräldraklasserna har ställt in den (efter anropet till super), måste alla barn till den klassen också uttryckligen ställa in den efter super om de vill vara säkra på att åsidosätta alla föräldrar. Om du har problem kan du se över metodupplösningsordningen för din vy."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2fb8f89886ec0cff3e42cd67cf1af13:l:sv",
+    "source": {
+      "other": "Another consideration is that the context data from class-based generic views will override data provided by context processors; see :meth:`~django.views.generic.detail.SingleObjectMixin.get_context_data` for an example."
+    },
+    "target": {
+      "other": "Tänk också på att kontextdata från klassbaserade generiska vyer åsidosätter data från kontextprocessorer. Ett exempel finns i :meth:`~django.views.generic.detail.SingleObjectMixin.get_context_data`."
+    },
+    "previous_target": {
+      "other": "Ett annat övervägande är att kontextdata från klassbaserade generiska vyer kommer att åsidosätta data som tillhandahålls av kontextprocessorer; se :meth:`~django.views.generic.detail.SingleObjectMixin.get_context_data` för ett exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1afe2f23c78c0d72c5443a5eafc8b170:l:sv",
+    "source": {
+      "other": "Viewing subsets of objects"
+    },
+    "target": {
+      "other": "Visa delmängder av objekt"
+    },
+    "previous_target": {
+      "other": "Visning av delmängder av objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1c3063551ed664cb35fb9390e3c6430:l:sv",
+    "source": {
+      "other": "Now let's take a closer look at the ``model`` argument we've been using all along. The ``model`` argument, which specifies the database model that the view will operate upon, is available on all the generic views that operate on a single object or a collection of objects. However, the ``model`` argument is not the only way to specify the objects that the view will operate upon -- you can also specify the list of objects using the ``queryset`` argument::"
+    },
+    "target": {
+      "other": "Nu tittar vi närmare på argumentet ``model`` som vi har använt hittills. Det anger databasmodellen som vyn arbetar med och finns i alla generiska vyer som arbetar med ett objekt eller en samling objekt. Det är dock inte det enda sättet att ange vilka objekt vyn ska hantera. Du kan även ange objekten med argumentet ``queryset``::"
+    },
+    "previous_target": {
+      "other": "Låt oss nu ta en närmare titt på argumentet ``model`` som vi har använt hela tiden. Argumentet ``model``, som anger den databasmodell som vyn ska arbeta med, är tillgängligt för alla generiska vyer som arbetar med ett enda objekt eller en samling objekt. Argumentet ``model`` är dock inte det enda sättet att ange de objekt som vyn ska arbeta med - du kan också ange listan över objekt med argumentet ``queryset``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4c5e29b5ae9d854a2c9239a9009f7ce9:l:sv",
+    "source": {
+      "other": "Specifying ``model = Publisher`` is shorthand for saying ``queryset = Publisher.objects.all()``. However, by using ``queryset`` to define a filtered list of objects you can be more specific about the objects that will be visible in the view (see :doc:`/topics/db/queries` for more information about :class:`~django.db.models.query.QuerySet` objects, and see the :doc:`class-based views reference </ref/class-based-views/index>` for the complete details)."
+    },
+    "target": {
+      "other": "``model = Publisher`` är en kortare skrivning för ``queryset = Publisher.objects.all()``. Om du i stället använder ``queryset`` för att ange en filtrerad lista kan du styra mer exakt vilka objekt som visas i vyn. Mer information om :class:`~django.db.models.query.QuerySet` finns i :doc:`/topics/db/queries`, och fullständig information om vyerna finns i :doc:`referensen för klassbaserade vyer </ref/class-based-views/index>`."
+    },
+    "previous_target": {
+      "other": "Att ange ``model = Publisher`` är en förkortning för att säga ``queryset = Publisher.objects.all()``. Men genom att använda ``queryset`` för att definiera en filtrerad lista över objekt kan du vara mer specifik om de objekt som kommer att synas i vyn (se :doc:`/topics/db/queries` för mer information om :class:`~django.db.models.query.QuerySet`-objekt, och se :doc:`class-based views reference </ref/class-based-views/index>` för fullständiga detaljer)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a9d43ba07c5a5a44ca142d47dd778d94:l:sv",
+    "source": {
+      "other": "To pick an example, we might want to order a list of books by publication date, with the most recent first::"
+    },
+    "target": {
+      "other": "Vi kan till exempel sortera en lista med böcker efter utgivningsdatum, med den senaste först::"
+    },
+    "previous_target": {
+      "other": "För att ta ett exempel kanske vi vill sortera en lista med böcker efter utgivningsdatum, med den senaste först::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6bcb7038dcbbb81dabb7220cab13defa:l:sv",
+    "source": {
+      "other": "That's a pretty minimal example, but it illustrates the idea nicely. You'll usually want to do more than just reorder objects. If you want to present a list of books by a particular publisher, you can use the same technique::"
+    },
+    "target": {
+      "other": "Det är ett enkelt exempel, men det visar principen. Vanligtvis vill du göra mer än att bara ändra ordningen på objekten. Om du till exempel vill visa böcker från en viss utgivare kan du använda samma metod::"
+    },
+    "previous_target": {
+      "other": "Det är ett ganska minimalt exempel, men det illustrerar idén på ett bra sätt. Du vill vanligtvis göra mer än att bara ordna om objekt. Om du vill presentera en lista över böcker från ett visst förlag kan du använda samma teknik::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2356838e1085dee811c49bd279d6c81:l:sv",
+    "source": {
+      "other": "Notice that along with a filtered ``queryset``, we're also using a custom template name. If we didn't, the generic view would use the same template as the \"vanilla\" object list, which might not be what we want."
+    },
+    "target": {
+      "other": "Observera att vi använder ett anpassat mallnamn tillsammans med en filtrerad ``queryset``. Annars skulle den generiska vyn använda samma mall som den vanliga objektlistan, vilket kanske inte är önskvärt."
+    },
+    "previous_target": {
+      "other": "Lägg märke till att vi tillsammans med ett filtrerat ``queryset`` också använder ett anpassat mallnamn. Om vi inte gjorde det skulle den generiska vyn använda samma mall som \"vanilj\"-objektlistan, vilket kanske inte är vad vi vill."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ef34b9205a5c9c3eb6f35634834c75d2:l:sv",
+    "source": {
+      "other": "Also notice that this isn't a very elegant way of doing publisher-specific books. If we want to add another publisher page, we'd need another handful of lines in the URLconf, and more than a few publishers would get unreasonable. We'll deal with this problem in the next section."
+    },
+    "target": {
+      "other": "Det här är inte ett särskilt elegant sätt att visa böcker från olika utgivare. Om du vill lägga till ytterligare en utgivarsida måste du lägga till fler rader i URL-konfigurationen. Det blir ohållbart om du har många utgivare. Vi löser detta problem i nästa avsnitt."
+    },
+    "previous_target": {
+      "other": "Observera också att det här inte är ett särskilt elegant sätt att göra förlagsspecifika böcker. Om vi vill lägga till ytterligare en förlagssida skulle vi behöva ytterligare en handfull rader i URLconf, och mer än ett fåtal förlag skulle bli orimliga. Vi tar itu med det här problemet i nästa avsnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:faf1b9e7b1bae15df1432cbe51130ad4:l:sv",
+    "source": {
+      "other": "If you get a 404 when requesting ``/books/acme/``, check to ensure you actually have a Publisher with the name 'ACME Publishing'. Generic views have an ``allow_empty`` parameter for this case. See the :doc:`class-based-views reference</ref/class-based-views/index>` for more details."
+    },
+    "target": {
+      "other": "Om du får felet 404 när du begär ``/books/acme/`` kontrollerar du att det finns en ``Publisher`` med namnet \"ACME Publishing\". Generiska vyer har parametern ``allow_empty`` för detta. Mer information finns i :doc:`referensen för klassbaserade vyer </ref/class-based-views/index>`."
+    },
+    "previous_target": {
+      "other": "Om du får ett 404-fel när du begär ``/books/acme/``, kontrollera att du verkligen har en Publisher med namnet ”ACME Publishing”. Generiska vyer har en parameter ``allow_empty`` för detta fall. Se :doc:`referensen för klassbaserade vyer</ref/class-based-views/index>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f8649529bae28405a59563d23dfa572:l:sv",
+    "source": {
+      "other": "Dynamic filtering"
+    },
+    "target": {
+      "other": "Dynamisk filtrering"
+    },
+    "previous_target": {
+      "other": "Dynamisk filtrering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c94709f486f31e4011a40c1edd8c7d56:l:sv",
+    "source": {
+      "other": "Another common need is to filter down the objects given in a list page by some key in the URL. Earlier we hardcoded the publisher's name in the URLconf, but what if we wanted to write a view that displayed all the books by some arbitrary publisher?"
+    },
+    "target": {
+      "other": "Ett annat vanligt behov är att filtrera objekten på en listsida utifrån en nyckel i URL:en. Tidigare angav vi utgivarens namn direkt i URL-konfigurationen. Men hur skriver vi en vy som visar böcker från vilken utgivare som helst?"
+    },
+    "previous_target": {
+      "other": "Ett annat vanligt behov är att filtrera objekten på en listsida utifrån någon nyckel i URL:en. Tidigare hårdkodade vi förlagets namn i URL-konfigurationen, men tänk om vi ville skriva en vy som visade alla böcker från ett godtyckligt förlag?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed52657e6e0360c4c94d7b9b6a6290b7:l:sv",
+    "source": {
+      "other": "Handily, the ``ListView`` has a :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` method we can override. By default, it returns the value of the ``queryset`` attribute, but we can use it to add more logic."
+    },
+    "target": {
+      "other": "``ListView`` har metoden :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset`, som du kan åsidosätta. Som standard returnerar den värdet i attributet ``queryset``, men du kan lägga till egen logik i metoden."
+    },
+    "previous_target": {
+      "other": "Praktiskt nog har ``ListView`` en :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset`-metod som vi kan åsidosätta. Som standard returnerar den värdet på attributet ``queryset``, men vi kan använda det för att lägga till mer logik."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:33262a6044189120ac74b71007f61788:l:sv",
+    "source": {
+      "other": "The key part to making this work is that when class-based views are called, various useful things are stored on ``self``; as well as the request (``self.request``) this includes the positional (``self.args``) and name-based (``self.kwargs``) arguments captured according to the URLconf."
+    },
+    "target": {
+      "other": "När klassbaserade vyer anropas sparas användbara värden i ``self``. Förutom begäran (``self.request``) omfattar de positionsargumenten (``self.args``) och argumenten med namn (``self.kwargs``) som hämtas från URL-konfigurationen."
+    },
+    "previous_target": {
+      "other": "Den viktigaste delen för att få detta att fungera är att när klassbaserade vyer anropas lagras olika användbara saker på ``self``; förutom begäran (``self.request``) inkluderar detta de positionella (``self.args``) och namnbaserade (``self.kwargs``) argumenten som fångas enligt URLconf."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e94fc0d482d235386a9e1947727085b3:l:sv",
+    "source": {
+      "other": "Here, we have a URLconf with a single captured group::"
+    },
+    "target": {
+      "other": "Här har URL-konfigurationen en enda fångad grupp::"
+    },
+    "previous_target": {
+      "other": "Här har vi en URLconf med en enda fångad grupp::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4ceabcef7c3715bf81724411bbe4f83:l:sv",
+    "source": {
+      "other": "Next, we'll write the ``PublisherBookListView`` view itself::"
+    },
+    "target": {
+      "other": "Nu skriver vi själva vyn ``PublisherBookListView``::"
+    },
+    "previous_target": {
+      "other": "Nu ska vi skriva själva vyn ``PublisherBookListView``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b80c6c240849141f526f6a5c57dbde10:l:sv",
+    "source": {
+      "other": "Using ``get_queryset`` to add logic to the queryset selection is as convenient as it is powerful. For instance, if we wanted, we could use ``self.request.user`` to filter using the current user, or other more complex logic."
+    },
+    "target": {
+      "other": "Med ``get_queryset`` kan du enkelt lägga till logik när frågeuppsättningen väljs. Du kan till exempel filtrera med ``self.request.user`` utifrån den aktuella användaren eller använda mer avancerad logik."
+    },
+    "previous_target": {
+      "other": "Att använda ``get_queryset`` för att lägga till logik i queryset-urvalet är lika bekvämt som det är kraftfullt. Om vi till exempel vill kan vi använda ``self.request.user`` för att filtrera med hjälp av den aktuella användaren eller annan mer komplex logik."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ede4fd5f8b907033fe60469325cfe0b1:l:sv",
+    "source": {
+      "other": "We can also add the publisher into the context at the same time, so we can use it in the template::"
+    },
+    "target": {
+      "other": "Vi kan även lägga till utgivaren i kontexten så att mallen kan använda den::"
+    },
+    "previous_target": {
+      "other": "Vi kan också lägga till utgivaren i sammanhanget samtidigt, så att vi kan använda den i mallen::"
+    },
+    "readback_verified": true
   }
 ]
