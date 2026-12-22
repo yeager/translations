@@ -181359,5 +181359,291 @@
       "other": "Det innebär att samma databasförfrågan kommer att köras två gånger, vilket effektivt fördubblar din databasbelastning. Det finns också en möjlighet att de två listorna kanske inte innehåller samma databasposter, eftersom en ``Entry`` kan ha lagts till eller tagits bort i den delade sekunden mellan de två förfrågningarna."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d2319c260178239db0dd5533d3cea13:l:sv",
+    "source": {
+      "other": "To avoid this problem, save the :class:`~django.db.models.query.QuerySet` and reuse it:"
+    },
+    "target": {
+      "other": "Spara :class:`~django.db.models.query.QuerySet` och återanvänd den för att undvika problemet:"
+    },
+    "previous_target": {
+      "other": "För att undvika detta problem, spara :class:`~django.db.models.query.QuerySet` och återanvänd den:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ce0905703f4cceaab68e80e0099f156a:l:sv",
+    "source": {
+      "other": "When ``QuerySet``\\s are not cached"
+    },
+    "target": {
+      "other": "När ``QuerySet`` inte cachelagras"
+    },
+    "previous_target": {
+      "other": "När ``QuerySet`` inte cachelagras"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f236e69372473fdda8cf6ff19c50100:l:sv",
+    "source": {
+      "other": "Querysets do not always cache their results. When evaluating only *part* of the queryset, the cache is checked, but if it is not populated then the items returned by the subsequent query are not cached. Specifically, this means that :ref:`limiting the queryset <limiting-querysets>` using an array slice or an index will not populate the cache."
+    },
+    "target": {
+      "other": "Frågeuppsättningar cachelagrar inte alltid resultaten. När bara *en del* av frågeuppsättningen utvärderas kontrolleras cachen. Om den är tom cachelagras inte objekten som den efterföljande frågan returnerar. Det betyder bland annat att :ref:`begränsning av frågeuppsättningen <limiting-querysets>` med en skiva eller ett index inte fyller cachen."
+    },
+    "previous_target": {
+      "other": "Frågeuppsättningar cachar inte alltid sina resultat. När endast *en del* av frågeuppsättningen utvärderas kontrolleras cachen, men om den inte är fylld cachas inte objekten som returneras av den efterföljande frågan. Detta innebär särskilt att :ref:`begränsning av frågeuppsättningen <limiting-querysets>` med en arraydel eller ett index inte fyller cachen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da598ff18c6fe616005b9cb6425921a6:l:sv",
+    "source": {
+      "other": "For example, repeatedly getting a certain index in a queryset object will query the database each time:"
+    },
+    "target": {
+      "other": "Om du till exempel hämtar samma index i ett ``QuerySet`` flera gånger görs en ny databasfråga varje gång:"
+    },
+    "previous_target": {
+      "other": "Om man t.ex. upprepade gånger hämtar ett visst index i ett queryset-objekt kommer databasen att genomsökas varje gång:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1810788ca619a055f91ed74ddb438946:l:sv",
+    "source": {
+      "other": "However, if the entire queryset has already been evaluated, the cache will be checked instead:"
+    },
+    "target": {
+      "other": "Om hela frågeuppsättningen redan har utvärderats används i stället cachen:"
+    },
+    "previous_target": {
+      "other": "Om hela frågeuppsättningen redan har utvärderats kommer dock cacheminnet att kontrolleras i stället:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:207c53ada366b14bbd145de2ebbb7f1d:l:sv",
+    "source": {
+      "other": "Here are some examples of other actions that will result in the entire queryset being evaluated and therefore populate the cache:"
+    },
+    "target": {
+      "other": "Följande åtgärder utvärderar hela frågeuppsättningen och fyller därför cachen:"
+    },
+    "previous_target": {
+      "other": "Här följer några exempel på andra åtgärder som leder till att hela frågeuppsättningen utvärderas och därmed fyller på cacheminnet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b8c2da7c335bc9463a97da834722896:l:sv",
+    "source": {
+      "other": "Simply printing the queryset will not populate the cache. This is because the call to ``__repr__()`` only returns a slice of the entire queryset."
+    },
+    "target": {
+      "other": "Att bara skriva ut frågeuppsättningen fyller inte cachen. Anropet till ``__repr__()`` returnerar nämligen bara en del av den."
+    },
+    "previous_target": {
+      "other": "Att bara skriva ut querysetet kommer inte att fylla på cachen. Detta beror på att anropet till ``__repr__()`` endast returnerar en del av hela frågeuppsättningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6bf820e770fdd0351324279e236fb1af:l:sv",
+    "source": {
+      "other": "Asynchronous queries"
+    },
+    "target": {
+      "other": "Asynkrona frågor"
+    },
+    "previous_target": {
+      "other": "Asynkrona förfrågningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f8e674195bb53d1273c8ab43105aaaf:l:sv",
+    "source": {
+      "other": "If you are writing asynchronous views or code, you cannot use the ORM for queries in quite the way we have described above, as you cannot call *blocking* synchronous code from asynchronous code - it will block up the event loop (or, more likely, Django will notice and raise a ``SynchronousOnlyOperation`` to stop that from happening)."
+    },
+    "target": {
+      "other": "I asynkrona vyer och kod kan du inte använda ORM för frågor på precis samma sätt som beskrivits ovan. Asynkron kod kan inte anropa *blockerande* synkron kod, eftersom det blockerar händelseslingan. Django upptäcker troligen detta och utlöser ``SynchronousOnlyOperation`` för att förhindra det."
+    },
+    "previous_target": {
+      "other": "Om du skriver asynkrona vyer eller kod kan du inte använda ORM för frågor på det sätt som vi har beskrivit ovan, eftersom du inte kan anropa *blockerande* synkron kod från asynkron kod - det kommer att blockera händelseslingan (eller, mer troligt, Django kommer att märka och höja en ``SynchronousOnlyOperation`` för att förhindra att det händer)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:abff67cbc5d85e769807fdf81bf97d28:l:sv",
+    "source": {
+      "other": "Fortunately, you can do many queries using Django's asynchronous query APIs. Every method that might block - such as ``get()`` or ``delete()`` - has an asynchronous variant (``aget()`` or ``adelete()``), and when you iterate over results, you can use asynchronous iteration (``async for``) instead."
+    },
+    "target": {
+      "other": "Du kan som tur är göra många frågor med Djangos asynkrona fråge-API:er. Metoder som kan blockera, till exempel ``get()`` och ``delete()``, har asynkrona varianter (``aget()`` och ``adelete()``). När du itererar över resultat kan du i stället använda asynkron iteration med ``async for``."
+    },
+    "previous_target": {
+      "other": "Lyckligtvis kan du göra många frågor med hjälp av Djangos asynkrona fråge-API. Varje metod som kan blockera - till exempel ``get()`` eller ``delete()`` - har en asynkron variant (``aget()`` eller ``adelete()``), och när du itererar över resultat kan du använda asynkron iteration (``async for``) istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16d786eac2b8e7b16e1324efb5524a09:l:sv",
+    "source": {
+      "other": "Query iteration"
+    },
+    "target": {
+      "other": "Iterera över frågor"
+    },
+    "previous_target": {
+      "other": "Fråga iteration"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c6a90f06129cae8a5c8231fc3074d0c:l:sv",
+    "source": {
+      "other": "The default way of iterating over a query - with ``for`` - will result in a blocking database query behind the scenes as Django loads the results at iteration time. To fix this, you can swap to ``async for``::"
+    },
+    "target": {
+      "other": "Vanlig iteration över en fråga med ``for`` leder i bakgrunden till en blockerande databasfråga när Django hämtar resultaten. Byt till ``async for``::"
+    },
+    "previous_target": {
+      "other": "Standardmetoden för att iterera över en fråga - med ``for`` - kommer att resultera i en blockerande databasfråga bakom kulisserna eftersom Django laddar resultaten vid iterationstiden. För att åtgärda detta kan du byta till ``async for``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1703c8e1aa1a80be087b438eaed155e8:l:sv",
+    "source": {
+      "other": "Be aware that you also can't do other things that might iterate over the queryset, such as wrapping ``list()`` around it to force its evaluation (you can use ``async for`` in a comprehension, if you want it)."
+    },
+    "target": {
+      "other": "Du kan inte heller använda annat som itererar över frågeuppsättningen, till exempel ``list()`` för att tvinga fram utvärdering. Om du behöver en lista kan du använda ``async for`` i en listkomprehension."
+    },
+    "previous_target": {
+      "other": "Tänk på att du inte heller kan göra andra saker som kan iterera över queryset, till exempel att linda ``list()`` runt den för att tvinga fram dess utvärdering (du kan använda ``async for`` i en comprehension, om du vill det)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dfb5acc466c8869973ee8b8b5220535b:l:sv",
+    "source": {
+      "other": "Because ``QuerySet`` methods like ``filter()`` and ``exclude()`` do not actually run the query - they set up the queryset to run when it's iterated over - you can use those freely in asynchronous code. For a guide to which methods can keep being used like this, and which have asynchronous versions, read the next section."
+    },
+    "target": {
+      "other": "Metoder som ``filter()`` och ``exclude()`` i ``QuerySet`` kör inte själva frågan. De förbereder den för körning när du itererar över resultatet, så du kan använda dem i asynkron kod. I nästa avsnitt beskrivs vilka metoder som fungerar så och vilka som har asynkrona varianter."
+    },
+    "previous_target": {
+      "other": "Eftersom ``QuerySet``-metoder som ``filter()`` och ``exclude()`` faktiskt inte kör frågan - de ställer in queryset för att köras när det itereras över - kan du använda dem fritt i asynkron kod. För en guide till vilka metoder som kan fortsätta att användas på det här sättet och vilka som har asynkrona versioner, läs nästa avsnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c4cc763ccfd2940193d8f57a86f0195:l:sv",
+    "source": {
+      "other": "``QuerySet`` and manager methods"
+    },
+    "target": {
+      "other": "Metoder i ``QuerySet`` och hanterare"
+    },
+    "previous_target": {
+      "other": "``QuerySet`` och manager-metoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da8670ceebd2576f140efd4244a649c9:l:sv",
+    "source": {
+      "other": "Some methods on managers and querysets - like ``get()`` and ``first()`` - force execution of the queryset and are blocking. Some, like ``filter()`` and ``exclude()``, don't force execution and so are safe to run from asynchronous code. But how are you supposed to tell the difference?"
+    },
+    "target": {
+      "other": "Vissa metoder i hanterare och frågeuppsättningar, till exempel ``get()`` och ``first()``, tvingar fram körning av frågan och blockerar. Andra, till exempel ``filter()`` och ``exclude()``, kör inte frågan och kan därför användas säkert i asynkron kod. Hur ser du skillnaden?"
+    },
+    "previous_target": {
+      "other": "Vissa metoder för hanterare och frågeuppsättningar - som ``get()`` och ``first()`` - tvingar fram exekvering av frågeuppsättningen och är blockerande. Vissa, som ``filter()`` och ``exclude()``, tvingar inte fram exekvering och är därför säkra att köra från asynkron kod. Men hur ska du kunna se skillnaden?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40a1c71157eb623aaa19af45bfbf4a3b:l:sv",
+    "source": {
+      "other": "While you could poke around and see if there is an ``a``-prefixed version of the method (for example, we have ``aget()`` but not ``afilter()``), there is a more logical way - look up what kind of method it is in the :doc:`QuerySet reference </ref/models/querysets>`."
+    },
+    "target": {
+      "other": "Du kan leta efter en variant med ``a`` som prefix, till exempel ``aget()`` men ingen ``afilter()``. Ett mer systematiskt sätt är att kontrollera metodtypen i :doc:`referensen för QuerySet </ref/models/querysets>`."
+    },
+    "previous_target": {
+      "other": "Även om du kan rota runt och se om det finns en ``a``-prefixerad version av metoden (till exempel har vi ``aget()`` men inte ``afilter()``), finns det ett mer logiskt sätt - leta upp vilken typ av metod det är i :doc:`QuerySet-referensen </ref/models/querysets>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a9058f9d9ab5a09310b85508dc9a5399:l:sv",
+    "source": {
+      "other": "In there, you'll find the methods on QuerySets grouped into two sections:"
+    },
+    "target": {
+      "other": "Där är metoderna i ``QuerySet`` uppdelade i två avsnitt:"
+    },
+    "previous_target": {
+      "other": "Där hittar du metoderna för QuerySets grupperade i två avsnitt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c25a433049af963f335e6928529507bf:l:sv",
+    "source": {
+      "other": "*Methods that do not return querysets*: These are the blocking ones, and have asynchronous versions - the asynchronous name for each is noted in its documentation, though our standard pattern is to add an ``a`` prefix."
+    },
+    "target": {
+      "other": "*Metoder som inte returnerar frågeuppsättningar*: De här metoderna blockerar och har asynkrona varianter. Namnet på den asynkrona varianten anges i dokumentationen. Vanligtvis läggs prefixet ``a`` till."
+    },
+    "previous_target": {
+      "other": "*Metoder som inte returnerar querysets*: Dessa är de blockerande och har asynkrona versioner - det asynkrona namnet för varje metod anges i dokumentationen, men vårt standardmönster är att lägga till prefixet ``a``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dfcfaf2bc58dd5f785034c94f13883b6:l:sv",
+    "source": {
+      "other": "Using this distinction, you can work out when you need to use asynchronous versions, and when you don't. For example, here's a valid asynchronous query::"
+    },
+    "target": {
+      "other": "Med den här skillnaden kan du avgöra när du behöver använda en asynkron variant. Följande asynkrona fråga är till exempel giltig::"
+    },
+    "previous_target": {
+      "other": "Med hjälp av denna distinktion kan du räkna ut när du behöver använda asynkrona versioner och när du inte behöver göra det. Här är till exempel en giltig asynkron fråga::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c862f6f8ce12d1357c82bdbb1468c0a0:l:sv",
+    "source": {
+      "other": "``filter()`` returns a queryset, and so it's fine to keep chaining it inside an asynchronous environment, whereas ``first()`` evaluates and returns a model instance - thus, we change to ``afirst()``, and use ``await`` at the front of the whole expression in order to call it in an asynchronous-friendly way."
+    },
+    "target": {
+      "other": "``filter()`` returnerar en frågeuppsättning och kan därför kedjas vidare i asynkron kod. ``first()`` utvärderar frågan och returnerar en modellinstans. Därför använder vi ``afirst()`` och inleder uttrycket med ``await`` för att anropa metoden asynkront."
+    },
+    "previous_target": {
+      "other": "``filter()`` returnerar en queryset, och därför går det bra att fortsätta kedja den i en asynkron miljö, medan ``first()`` utvärderar och returnerar en modellinstans - därför ändrar vi till ``afirst()`` och använder ``await`` i början av hela uttrycket för att anropa det på ett asynkronvänligt sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8875947e7e192f78ce9e98a069209aa:l:sv",
+    "source": {
+      "other": "If you forget to put the ``await`` part in, you may see errors like *\"coroutine object has no attribute x\"* or *\"<coroutine …>\"* strings in place of your model instances. If you ever see these, you are missing an ``await`` somewhere to turn that coroutine into a real value."
+    },
+    "target": {
+      "other": "Om du glömmer ``await`` kan fel som *”coroutine-objektet saknar attributet x”* uppstå, eller så visas strängar som *”<coroutine …>”* i stället för modellinstanserna. Då saknas ett ``await`` som omvandlar koroutinen till ett faktiskt värde."
+    },
+    "previous_target": {
+      "other": "Om du glömmer att lägga in ``await``-delen kan du se fel som *\"coroutine-objektet har inget attribut x\"* eller *\"<coroutine ...>\"* strängar i stället för dina modellinstanser. Om du någonsin ser dessa, saknar du en ``await`` någonstans för att göra den coroutine till ett verkligt värde."
+    },
+    "readback_verified": true
   }
 ]
