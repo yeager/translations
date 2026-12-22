@@ -156620,5 +156620,291 @@
       "other": "Listan över autentiseringsbackends som ska användas anges i inställningen :setting:`AUTHENTICATION_BACKENDS`. Detta bör vara en lista med Python-sökvägsnamn som pekar på Python-klasser som vet hur man autentiserar. Dessa klasser kan finnas var som helst på din Python-sökväg."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7daae9e3b31d26464fc9bd3e4637caf3:l:sv",
+    "source": {
+      "other": "By default, :setting:`AUTHENTICATION_BACKENDS` is set to::"
+    },
+    "target": {
+      "other": "Som standard har :setting:`AUTHENTICATION_BACKENDS` följande värde::"
+    },
+    "previous_target": {
+      "other": "Som standard är :setting:`AUTHENTICATION_BACKENDS` inställd på::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a22032464f166879855489883b578bab:l:sv",
+    "source": {
+      "other": "That's the basic authentication backend that checks the Django users database and queries the built-in permissions. It does not provide protection against brute force attacks via any rate limiting mechanism. You may either implement your own rate limiting mechanism in a custom auth backend, or use the mechanisms provided by most web servers."
+    },
+    "target": {
+      "other": "Detta är den grundläggande backend för autentisering. Den kontrollerar Djangos användardatabas och hämtar inbyggda behörigheter. Den skyddar inte mot lösenordsgissningsattacker genom att begränsa antalet försök. Du kan själv införa en sådan begränsning i en anpassad backend för autentisering eller använda funktioner som de flesta webbservrar erbjuder."
+    },
+    "previous_target": {
+      "other": "Det är den grundläggande autentiseringsbackend som kontrollerar Djangos användardatabas och frågar efter de inbyggda behörigheterna. Det ger inte skydd mot brute force-attacker via någon hastighetsbegränsningsmekanism. Du kan antingen implementera din egen hastighetsbegränsningsmekanism i en anpassad autentiseringsbackend eller använda de mekanismer som tillhandahålls av de flesta webbservrar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ee7f5ee534608550c7d7ad1c6117c1ab:l:sv",
+    "source": {
+      "other": "If a backend raises a :class:`~django.core.exceptions.PermissionDenied` exception, authentication will immediately fail. Django won't check the backends that follow."
+    },
+    "target": {
+      "other": "Om en backend utlöser ett undantag av typen :class:`~django.core.exceptions.PermissionDenied` avbryts autentiseringen omedelbart. Django kontrollerar då inte de efterföljande backendarna."
+    },
+    "previous_target": {
+      "other": "Om en backend ger upphov till ett :class:`~django.core.exceptions.PermissionDenied` undantag, kommer autentiseringen omedelbart att misslyckas. Django kommer inte att kontrollera de backends som följer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c9043000bdd0cfe03588a4ccc133c91:l:sv",
+    "source": {
+      "other": "Once a user has authenticated, Django stores which backend was used to authenticate the user in the user's session, and reuses the same backend for the duration of that session whenever access to the currently authenticated user is needed. This effectively means that authentication sources are cached on a per-session basis, so if you change :setting:`AUTHENTICATION_BACKENDS`, you'll need to clear out session data if you need to force users to re-authenticate using different methods. A simple way to do that is to execute ``Session.objects.all().delete()``."
+    },
+    "target": {
+      "other": "När en användare har autentiserats sparar Django i användarens session vilken backend som användes. Samma backend återanvänds sedan under resten av sessionen när Django behöver komma åt den inloggade användaren. Autentiseringskällorna cachelagras alltså per session. Om du ändrar :setting:`AUTHENTICATION_BACKENDS` och vill tvinga användare att autentisera sig på nytt med andra metoder måste du rensa sessionsdata. Ett enkelt sätt är att köra ``Session.objects.all().delete()``."
+    },
+    "previous_target": {
+      "other": "När en användare har autentiserat lagrar Django vilken backend som användes för att autentisera användaren i användarens session, och återanvänder samma backend under hela sessionen när åtkomst till den aktuella autentiserade användaren behövs. Detta innebär i praktiken att autentiseringskällor cachelagras per session, så om du ändrar :setting:`AUTHENTICATION_BACKENDS` måste du rensa bort sessionsdata om du vill tvinga användare att autentisera sig på nytt med olika metoder. Ett enkelt sätt att göra det är att köra ``Session.objects.all().delete()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:67e942af46552ebd033ca7ee839838be:l:sv",
+    "source": {
+      "other": "Writing an authentication backend"
+    },
+    "target": {
+      "other": "Skriva en backend för autentisering"
+    },
+    "previous_target": {
+      "other": "Skriva en backend för autentisering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c82559412a8c176f94b355efa11ea1f2:l:sv",
+    "source": {
+      "other": "An authentication backend is a class that implements two required methods: ``get_user(user_id)`` and ``authenticate(request, **credentials)``, as well as a set of optional permission related :ref:`authorization methods <authorization_methods>`."
+    },
+    "target": {
+      "other": "En backend för autentisering är en klass som implementerar två obligatoriska metoder: ``get_user(user_id)`` och ``authenticate(request, **credentials)``. Den kan även implementera valfria metoder för behörigheter, se :ref:`metoder för behörighetskontroll <authorization_methods>`."
+    },
+    "previous_target": {
+      "other": "En autentiseringsbackend är en klass som implementerar två obligatoriska metoder: ``get_user(user_id)`` och ``authenticate(request, **credentials)``, samt en uppsättning valfria behörighetsrelaterade :ref:`auktoriseringsmetoder <authorization_methods>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bba99183e64abc59a860a19f25be8bd2:l:sv",
+    "source": {
+      "other": "The ``get_user`` method takes a ``user_id`` -- which could be a username, database ID or whatever, but has to be the primary key of your user object -- and returns a user object or ``None``."
+    },
+    "target": {
+      "other": "Metoden ``get_user`` tar ``user_id`` som argument. Det kan till exempel vara ett användarnamn eller ett databas-ID, men måste vara primärnyckeln för användarobjektet. Metoden returnerar ett användarobjekt eller ``None``."
+    },
+    "previous_target": {
+      "other": "Metoden ``get_user`` tar ett ``user_id`` - som kan vara ett användarnamn, databas-ID eller vad som helst, men som måste vara primärnyckeln i ditt användarobjekt - och returnerar ett användarobjekt eller ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:351e53e6ecf967170aa7fe6e2f3adb92:l:sv",
+    "source": {
+      "other": "The ``authenticate`` method takes a ``request`` argument and credentials as keyword arguments. Most of the time, it'll look like this::"
+    },
+    "target": {
+      "other": "Metoden ``authenticate`` tar argumentet ``request`` och autentiseringsuppgifter som nyckelordsargument. Oftast ser den ut så här::"
+    },
+    "previous_target": {
+      "other": "Metoden ``authenticate`` tar ett ``request``-argument och referenser som nyckelordsargument. För det mesta kommer det att se ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eeccf57fe09cc991e8fe2d600f24ba83:l:sv",
+    "source": {
+      "other": "But it could also authenticate a token, like so::"
+    },
+    "target": {
+      "other": "Den kan också autentisera en token, så här::"
+    },
+    "previous_target": {
+      "other": "Men det kan också autentisera en token, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:323948f0c501008f80267f8fc5b4def4:l:sv",
+    "source": {
+      "other": "Either way, ``authenticate()`` should check the credentials it gets and return a user object that matches those credentials if the credentials are valid. If they're not valid, it should return ``None``."
+    },
+    "target": {
+      "other": "Oavsett variant ska ``authenticate()`` kontrollera de autentiseringsuppgifter som metoden får. Om uppgifterna är giltiga returnerar metoden motsvarande användarobjekt. Annars returnerar den ``None``."
+    },
+    "previous_target": {
+      "other": "I vilket fall som helst bör ``authenticate()`` kontrollera de autentiseringsuppgifter den får och returnera ett användarobjekt som matchar dessa autentiseringsuppgifter om autentiseringsuppgifterna är giltiga. Om de inte är giltiga bör den returnera ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b1ec044ad73028283274def92c85836:l:sv",
+    "source": {
+      "other": "The Django admin is tightly coupled to the Django :ref:`User object <user-objects>`. For example, for a user to access the admin, :attr:`.User.is_staff` and :attr:`.User.is_active` must be ``True`` (see :meth:`.AdminSite.has_permission` for details)."
+    },
+    "target": {
+      "other": "Djangos administrationsgränssnitt är nära kopplat till Djangos :ref:`User-objekt <user-objects>`. För att en användare ska få åtkomst till gränssnittet måste till exempel :attr:`.User.is_staff` och :attr:`.User.is_active` vara ``True``. Mer information finns i :meth:`.AdminSite.has_permission`."
+    },
+    "previous_target": {
+      "other": "Djangos admin är tätt kopplad till Djangos :ref:`User-objekt <user-objects>`. För att en användare ska få åtkomst till admin måste till exempel :attr:`.User.is_staff` och :attr:`.User.is_active` vara ``True`` (se :meth:`.AdminSite.has_permission` för detaljer)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a16fd64a67d8e3cdd2a506c6f7622096:l:sv",
+    "source": {
+      "other": "The best way to deal with this is to create a Django ``User`` object for each user that exists for your backend (e.g., in your LDAP directory, your external SQL database, etc.). You can either write a script to do this in advance, or your ``authenticate`` method can do it the first time a user logs in."
+    },
+    "target": {
+      "other": "Det bästa sättet att hantera detta är att skapa ett Django-objekt av typen ``User`` för varje användare som finns i backendens användarkälla, till exempel en LDAP-katalog eller en extern SQL-databas. Du kan skriva ett skript som skapar objekten i förväg eller låta metoden ``authenticate`` skapa ett objekt första gången användaren loggar in."
+    },
+    "previous_target": {
+      "other": "Det bästa sättet att hantera detta är att skapa ett Django ``User``-objekt för varje användare som finns för din backend (t.ex. i din LDAP-katalog, din externa SQL-databas etc.) Du kan antingen skriva ett skript för att göra detta i förväg, eller så kan din ``authenticate``-metod göra det första gången en användare loggar in."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b99256f014a08f19175065e0a54010fd:l:sv",
+    "source": {
+      "other": "Handling authorization in custom backends"
+    },
+    "target": {
+      "other": "Hantera behörigheter i anpassade backendar"
+    },
+    "previous_target": {
+      "other": "Hantering av auktorisering i anpassade backends"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c4faebec5320d7c0a381911ba248dd3:l:sv",
+    "source": {
+      "other": "Custom auth backends can provide their own permissions."
+    },
+    "target": {
+      "other": "Anpassade backendar för autentisering kan tillhandahålla egna behörigheter."
+    },
+    "previous_target": {
+      "other": "Anpassade auth-backends kan ge sina egna behörigheter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:51870c7dc8ff8af3911e2e71a683e3fd:l:sv",
+    "source": {
+      "other": "The user model and its manager will delegate permission lookup functions (:meth:`~django.contrib.auth.models.User.get_user_permissions`, :meth:`~django.contrib.auth.models.User.get_group_permissions`, :meth:`~django.contrib.auth.models.User.get_all_permissions`, :meth:`~django.contrib.auth.models.User.has_perm`, :meth:`~django.contrib.auth.models.User.has_module_perms`, and :meth:`~django.contrib.auth.models.UserManager.with_perm`) to any authentication backend that implements these functions."
+    },
+    "target": {
+      "other": "Användarmodellen och dess hanterare delegerar funktioner för att slå upp behörigheter (:meth:`~django.contrib.auth.models.User.get_user_permissions`, :meth:`~django.contrib.auth.models.User.get_group_permissions`, :meth:`~django.contrib.auth.models.User.get_all_permissions`, :meth:`~django.contrib.auth.models.User.has_perm`, :meth:`~django.contrib.auth.models.User.has_module_perms` och :meth:`~django.contrib.auth.models.UserManager.with_perm`) till alla backendar för autentisering som implementerar funktionerna."
+    },
+    "previous_target": {
+      "other": "Användarmodellen och dess manager delegerar funktioner för behörighetsuppslag (:meth:`~django.contrib.auth.models.User.get_user_permissions`, :meth:`~django.contrib.auth.models.User.get_group_permissions`, :meth:`~django.contrib.auth.models.User.get_all_permissions`, :meth:`~django.contrib.auth.models.User.has_perm`, :meth:`~django.contrib.auth.models.User.has_module_perms` och :meth:`~django.contrib.auth.models.UserManager.with_perm`) till varje autentiseringsbackend som implementerar funktionerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:46f3afe3dd4d3de991fc07fe53c93409:l:sv",
+    "source": {
+      "other": "The permissions given to the user will be the superset of all permissions returned by all backends. That is, Django grants a permission to a user that any one backend grants."
+    },
+    "target": {
+      "other": "Användaren får den sammanslagna mängden behörigheter som alla backendar returnerar. Django beviljar alltså användaren varje behörighet som minst en backend beviljar."
+    },
+    "previous_target": {
+      "other": "De behörigheter som ges till användaren kommer att vara superset av alla behörigheter som returneras av alla backends. Det vill säga, Django ger en behörighet till en användare som vilken backend som helst ger."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eb820e9474dd0655052388c7f1d7f6a7:l:sv",
+    "source": {
+      "other": "If a backend raises a :class:`~django.core.exceptions.PermissionDenied` exception in :meth:`~django.contrib.auth.models.User.has_perm` or :meth:`~django.contrib.auth.models.User.has_module_perms`, the authorization will immediately fail and Django won't check the backends that follow."
+    },
+    "target": {
+      "other": "Om en backend utlöser ett undantag av typen :class:`~django.core.exceptions.PermissionDenied` i :meth:`~django.contrib.auth.models.User.has_perm` eller :meth:`~django.contrib.auth.models.User.has_module_perms` avbryts behörighetskontrollen omedelbart. Django kontrollerar då inte de efterföljande backendarna."
+    },
+    "previous_target": {
+      "other": "Om en backend utlöser undantaget :class:`~django.core.exceptions.PermissionDenied` i :meth:`~django.contrib.auth.models.User.has_perm` eller :meth:`~django.contrib.auth.models.User.has_module_perms` misslyckas auktoriseringen omedelbart och Django kontrollerar inte efterföljande backendar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5a03f43ab713a1974906c9834322d764:l:sv",
+    "source": {
+      "other": "A backend could implement permissions for the magic admin like this::"
+    },
+    "target": {
+      "other": "En backend kan implementera behörigheter för Djangos administrationsgränssnitt så här::"
+    },
+    "previous_target": {
+      "other": "En backend kan implementera behörigheter för den magiska administratören på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:34c1d8adaa787c2d67004613cf96487e:l:sv",
+    "source": {
+      "other": "This gives full permissions to the user granted access in the above example. Notice that in addition to the same arguments given to the associated :class:`django.contrib.auth.models.User` functions, the backend auth functions all take the user object, which may be an anonymous user, as an argument."
+    },
+    "target": {
+      "other": "Detta ger användaren i exemplet ovan alla behörigheter. Observera att backendens autentiseringsfunktioner, utöver samma argument som motsvarande funktioner i :class:`django.contrib.auth.models.User`, även tar användarobjektet som argument. Det kan vara ett anonymt användarobjekt."
+    },
+    "previous_target": {
+      "other": "Detta ger full behörighet till den användare som beviljats åtkomst i exemplet ovan. Observera att förutom samma argument som ges till de associerade :class:`django.contrib.auth.models.User`-funktionerna, tar alla auth-funktioner i backend användarobjektet, som kan vara en anonym användare, som ett argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a859845fe3c538b8dddbeb84cddc8ce:l:sv",
+    "source": {
+      "other": "A full authorization implementation can be found in the ``ModelBackend`` class in :source:`django/contrib/auth/backends.py`, which is the default backend and queries the ``auth_permission`` table most of the time."
+    },
+    "target": {
+      "other": "En fullständig implementation av behörighetskontrollen finns i klassen ``ModelBackend`` i :source:`django/contrib/auth/backends.py`. Det är standardbackend och den hämtar oftast uppgifter från tabellen ``auth_permission``."
+    },
+    "previous_target": {
+      "other": "En fullständig auktoriseringsimplementering finns i klassen ``ModelBackend`` i :source:`django/contrib/auth/backends.py`, som är standardbackend och frågar tabellen ``auth_permission`` för det mesta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:738a8849504194f17d635221dd886ea7:l:sv",
+    "source": {
+      "other": "Authorization for anonymous users"
+    },
+    "target": {
+      "other": "Behörigheter för anonyma användare"
+    },
+    "previous_target": {
+      "other": "Behörighet för anonyma användare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8f9fe0219683babb493feeb67344832:l:sv",
+    "source": {
+      "other": "An anonymous user is one that is not authenticated i.e. they have provided no valid authentication details. However, that does not necessarily mean they are not authorized to do anything. At the most basic level, most websites authorize anonymous users to browse most of the site, and many allow anonymous posting of comments etc."
+    },
+    "target": {
+      "other": "En anonym användare är inte autentiserad, det vill säga användaren har inte angett giltiga autentiseringsuppgifter. Det betyder inte nödvändigtvis att användaren saknar behörighet att göra allt. De flesta webbplatser låter till exempel anonyma användare besöka större delen av webbplatsen, och många tillåter även anonyma användare att kommentera."
+    },
+    "previous_target": {
+      "other": "En anonym användare är en användare som inte är autentiserad, dvs. som inte har angett några giltiga autentiseringsuppgifter. Det behöver dock inte betyda att de inte har behörighet att göra någonting. På den mest grundläggande nivån tillåter de flesta webbplatser anonyma användare att surfa på större delen av webbplatsen, och många tillåter anonyma inlägg av kommentarer etc."
+    },
+    "readback_verified": true
   }
 ]
