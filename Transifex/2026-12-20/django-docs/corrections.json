@@ -203225,5 +203225,304 @@
       "other": "När du byter från att använda :func:`~django.urls.path` till :func:`~django.urls.re_path` eller vice versa är det särskilt viktigt att vara medveten om att typen av vyargument kan ändras och att du därför kan behöva anpassa dina vyer."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dcffbf343e5e50f51b1993dae55ce4d0:l:sv",
+    "source": {
+      "other": "Using unnamed regular expression groups"
+    },
+    "target": {
+      "other": "Använda namnlösa grupper i reguljära uttryck"
+    },
+    "previous_target": {
+      "other": "Använda icke namngivna grupper av reguljära uttryck"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:30efab76d86ee4f2b7b24b41d40f78d0:l:sv",
+    "source": {
+      "other": "This usage isn't particularly recommended as it makes it easier to accidentally introduce errors between the intended meaning of a match and the arguments of the view."
+    },
+    "target": {
+      "other": "Vi rekommenderar inte detta, eftersom det blir lättare att råka skapa en skillnad mellan vad en träff är tänkt att betyda och vyns argument."
+    },
+    "previous_target": {
+      "other": "Denna användning är inte särskilt rekommenderad eftersom det gör det lättare att av misstag införa fel mellan den avsedda betydelsen av en match och argumenten i vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc34d6e2ad269f36d63abde4ef98194d:l:sv",
+    "source": {
+      "other": "In either case, using only one style within a given regex is recommended. When both styles are mixed, any unnamed groups are ignored and only named groups are passed to the view function."
+    },
+    "target": {
+      "other": "Vi rekommenderar att du bara använder en av stilarna i varje reguljärt uttryck. Om du blandar dem ignoreras namnlösa grupper och bara namngivna grupper skickas till vyn."
+    },
+    "previous_target": {
+      "other": "I båda fallen rekommenderas att endast en stil används inom en given regex. När båda stilarna blandas ignoreras alla icke namngivna grupper och endast namngivna grupper skickas till view-funktionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a674023a84f17339bebd5bc6f708ab0e:l:sv",
+    "source": {
+      "other": "Nested arguments"
+    },
+    "target": {
+      "other": "Nästlade argument"
+    },
+    "previous_target": {
+      "other": "Nästlade argument"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a88efaa31f88afa7b1acba24a7b431b:l:sv",
+    "source": {
+      "other": "Regular expressions allow nested arguments, and Django will resolve them and pass them to the view. When reversing, Django will try to fill in all outer captured arguments, ignoring any nested captured arguments. Consider the following URL patterns which optionally take a page argument::"
+    },
+    "target": {
+      "other": "Reguljära uttryck kan innehålla nästlade argument, som Django löser upp och skickar till vyn. När Django slår upp URL:en baklänges försöker det fylla i alla yttre fångstgrupper och ignorerar nästlade fångstgrupper. Titta på följande URL-mönster, som kan ta emot ett valfritt sidargument::"
+    },
+    "previous_target": {
+      "other": "Reguljära uttryck tillåter nästlade argument, och Django kommer att lösa dem och skicka dem till vyn. Vid reversering kommer Django att försöka fylla i alla yttre infångade argument och ignorera alla nästlade infångade argument. Tänk på följande URL-mönster som valfritt tar ett sidargument::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3cb3b82ba502d521b62c867da922aa91:l:sv",
+    "source": {
+      "other": "Both patterns use nested arguments and will resolve: for example, ``blog/page-2/`` will result in a match to ``blog_articles`` with two positional arguments: ``page-2/`` and ``2``. The second pattern for ``comments`` will match ``comments/page-2/`` with keyword argument ``page_number`` set to 2. The outer argument in this case is a non-capturing argument ``(?:...)``."
+    },
+    "target": {
+      "other": "Båda mönstren använder nästlade argument och matchas. Exempelvis matchar ``blog/page-2/`` vyn ``blog_articles`` med två positionsargument: ``page-2/`` och ``2``. Det andra mönstret matchar ``comments/page-2/`` med nyckelordsargumentet ``page_number`` satt till 2. Det yttre argumentet är i det här fallet en icke-fångande grupp, ``(?:...)``."
+    },
+    "previous_target": {
+      "other": "Båda mönstren använder nästlade argument och kommer att lösas: till exempel kommer ``blog/page-2/`` att resultera i en matchning till ``blog_articles`` med två positionella argument: ``page-2/`` och ``2``. Det andra mönstret för ``comments`` kommer att matcha ``comments/page-2/`` med nyckelordsargumentet ``page_number`` satt till 2. Det yttre argumentet i detta fall är ett icke-fångande argument ``(?:...)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:11bc1fbd58f921cdfc0bae62b736add7:l:sv",
+    "source": {
+      "other": "The ``blog_articles`` view needs the outermost captured argument to be reversed, ``page-2/`` or no arguments in this case, while ``comments`` can be reversed with either no arguments or a value for ``page_number``."
+    },
+    "target": {
+      "other": "För att slå upp URL:en för vyn ``blog_articles`` baklänges måste du ange det yttersta fångade argumentet, i det här fallet ``page-2/``, eller inga argument. URL:en för ``comments`` kan slås upp utan argument eller med ett värde för ``page_number``."
+    },
+    "previous_target": {
+      "other": "Vyn ``blog_articles`` behöver det yttersta infångade argumentet för att kunna vändas, ``page-2/`` eller inga argument i det här fallet, medan ``comments`` kan vändas med antingen inga argument eller ett värde för ``page_number``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ce6ac5f065d321971dee1099fd3930bc:l:sv",
+    "source": {
+      "other": "Nested captured arguments create a strong coupling between the view arguments and the URL as illustrated by ``blog_articles``: the view receives part of the URL (``page-2/``) instead of only the value the view is interested in. This coupling is even more pronounced when reversing, since to reverse the view we need to pass the piece of URL instead of the page number."
+    },
+    "target": {
+      "other": "Nästlade fångstgrupper skapar en stark koppling mellan vyargumenten och URL:en, som i ``blog_articles``. Vyn får då en del av URL:en (``page-2/``) i stället för bara det värde som den behöver. Kopplingen märks ännu tydligare när URL:en slås upp baklänges: då måste du ange URL-delen i stället för sidnumret."
+    },
+    "previous_target": {
+      "other": "Kapslade argument skapar en stark koppling mellan vyargumenten och URL:en, vilket illustreras av ``blog_articles``: vyn tar emot en del av URL:en (``page-2/``) i stället för bara det värde som vyn är intresserad av. Denna koppling är ännu mer uttalad vid reversering, eftersom vi för att reversera vyn måste skicka URL-biten istället för sidnumret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f027855e088b3f32ec6d414d673ddf9:l:sv",
+    "source": {
+      "other": "As a rule of thumb, only capture the values the view needs to work with and use non-capturing arguments when the regular expression needs an argument but the view ignores it."
+    },
+    "target": {
+      "other": "Som tumregel bör du bara fånga de värden som vyn behöver. Använd icke-fångande grupper när det reguljära uttrycket behöver en grupp som vyn inte använder."
+    },
+    "previous_target": {
+      "other": "En tumregel är att bara fånga de värden som vyn behöver arbeta med och att använda argument som inte fångas när det reguljära uttrycket behöver ett argument men vyn ignorerar det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:78fd9b56804510b69e6b803accf27a43:l:sv",
+    "source": {
+      "other": "What the URLconf searches against"
+    },
+    "target": {
+      "other": "Vad URLconf matchar mot"
+    },
+    "previous_target": {
+      "other": "Vad URLconf söker efter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6bdce05fefe61b80dd2c1731bbf4b3c:l:sv",
+    "source": {
+      "other": "The URLconf searches against the requested URL, as a normal Python string. This does not include GET or POST parameters, or the domain name."
+    },
+    "target": {
+      "other": "URLconf matchar mot den begärda URL:en som en vanlig Python-sträng. Fråge- och POST-parametrar samt domännamnet ingår inte."
+    },
+    "previous_target": {
+      "other": "URLconf söker mot den begärda URL:en som en vanlig Python-sträng. Detta inkluderar inte GET- eller POST-parametrar eller domännamnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0197787e5f5187665cef2ced1e17d7ac:l:sv",
+    "source": {
+      "other": "For example, in a request to ``https://www.example.com/myapp/``, the URLconf will look for ``myapp/``."
+    },
+    "target": {
+      "other": "Vid en begäran till ``https://www.example.com/myapp/`` letar URLconf till exempel efter ``myapp/``."
+    },
+    "previous_target": {
+      "other": "Till exempel, i en begäran till ``https://www.example.com/myapp/`` kommer URLconf att leta efter ``myapp/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f51d276f4cbcc086b8c93b3fb7fa2052:l:sv",
+    "source": {
+      "other": "In a request to ``https://www.example.com/myapp/?page=3``, the URLconf will look for ``myapp/``."
+    },
+    "target": {
+      "other": "Vid en begäran till ``https://www.example.com/myapp/?page=3`` letar URLconf efter ``myapp/``."
+    },
+    "previous_target": {
+      "other": "I en begäran till ``https://www.example.com/myapp/?page=3`` kommer URLconf att leta efter ``myapp/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f58ea013366581f8770e5ecd9eed8ec4:l:sv",
+    "source": {
+      "other": "The URLconf doesn't look at the request method. In other words, all request methods -- ``POST``, ``GET``, ``HEAD``, etc. -- will be routed to the same function for the same URL."
+    },
+    "target": {
+      "other": "URLconf tar inte hänsyn till begärandemetoden. Med andra ord dirigeras alla metoder – ``POST``, ``GET``, ``HEAD`` och så vidare – till samma funktion för samma URL."
+    },
+    "previous_target": {
+      "other": "URLconf tittar inte på förfrågningsmetoden. Med andra ord kommer alla förfrågningsmetoder - ``POST``, ``GET``, ``HEAD`` osv. -- kommer att dirigeras till samma funktion för samma URL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8bfe2cc89685afc58f63926c0e7ec293:l:sv",
+    "source": {
+      "other": "Specifying defaults for view arguments"
+    },
+    "target": {
+      "other": "Ange standardvärden för vyargument"
+    },
+    "previous_target": {
+      "other": "Ange standardvärden för vyargument"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:19d84e3f068658336a09761573556a2c:l:sv",
+    "source": {
+      "other": "A convenient trick is to specify default parameters for your views' arguments. Here's an example URLconf and view::"
+    },
+    "target": {
+      "other": "Ett praktiskt knep är att ange standardvärden för vyernas argument. Här är ett exempel på en URLconf och en vy::"
+    },
+    "previous_target": {
+      "other": "Ett praktiskt trick är att ange standardparametrar för dina vyers argument. Här är ett exempel på URLconf och view::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:127a42cdf6104c772419e0b17dc205e8:l:sv",
+    "source": {
+      "other": "In the above example, both URL patterns point to the same view -- ``views.page`` -- but the first pattern doesn't capture anything from the URL. If the first pattern matches, the ``page()`` function will use its default argument for ``num``, ``1``. If the second pattern matches, ``page()`` will use whatever ``num`` value was captured."
+    },
+    "target": {
+      "other": "I exemplet ovan pekar båda URL-mönstren på samma vy, ``views.page``, men det första mönstret fångar inget från URL:en. Om det första mönstret matchar använder funktionen ``page()`` standardvärdet ``1`` för argumentet ``num``. Om det andra mönstret matchar använder ``page()`` det värde för ``num`` som fångades."
+    },
+    "previous_target": {
+      "other": "I exemplet ovan pekar båda URL-mönstren på samma vy - ``views.page`` - men det första mönstret fångar inte upp något från URL:en. Om det första mönstret matchar kommer funktionen ``page()`` att använda sitt standardargument för ``num``, ``1``. Om det andra mönstret matchar, kommer ``page()`` att använda det värde för ``num`` som fångades upp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:853d417a62ce5ef49586491da75d2c88:l:sv",
+    "source": {
+      "other": "Django processes regular expressions in the ``urlpatterns`` list which is compiled the first time it's accessed. Subsequent requests use the cached configuration via the URL resolver."
+    },
+    "target": {
+      "other": "Django kompilerar de reguljära uttrycken i listan ``urlpatterns`` första gången listan används. Efterföljande begäranden använder den cachade konfigurationen via URL-uppslagaren."
+    },
+    "previous_target": {
+      "other": "Django bearbetar reguljära uttryck i listan ``urlpatterns`` som sammanställs första gången den öppnas. Efterföljande förfrågningar använder den cachade konfigurationen via URL-resolvern."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0d3daf701cd15d5dfd73a53a81f6adec:l:sv",
+    "source": {
+      "other": "``urlpatterns`` should be a :term:`sequence` of :func:`~django.urls.path` and/or :func:`~django.urls.re_path` instances."
+    },
+    "target": {
+      "other": "``urlpatterns`` ska vara en :term:`följd <sequence>` av instanser av :func:`~django.urls.path` och/eller :func:`~django.urls.re_path`."
+    },
+    "previous_target": {
+      "other": "``urlpatterns`` bör vara en :term:`sequence` av :func:`~django.urls.path` och/eller :func:`~django.urls.re_path` instanser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:abceebf66f9eb8d978277529aae3f21c:l:sv",
+    "source": {
+      "other": "Error handling"
+    },
+    "target": {
+      "other": "Felhantering"
+    },
+    "previous_target": {
+      "other": "Felhantering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1134e25a0f1d0619f6347d350b5c17a3:l:sv",
+    "source": {
+      "other": "When Django can't find a match for the requested URL, or when an exception is raised, Django invokes an error-handling view."
+    },
+    "target": {
+      "other": "Om Django inte hittar en matchning för den begärda URL:en, eller om ett undantag utlöses, anropar Django en felhanteringsvy."
+    },
+    "previous_target": {
+      "other": "När Django inte kan hitta en matchning för den begärda URL:en, eller när ett undantag uppstår, anropar Django en vy för felhantering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b6c3e1ce98bbfe0229390bdb91d64a10:l:sv",
+    "source": {
+      "other": "The views to use for these cases are specified by four variables. Their default values should suffice for most projects, but further customization is possible by overriding their default values."
+    },
+    "target": {
+      "other": "Fyra variabler anger vilka vyer som ska användas i dessa fall. Standardvärdena räcker för de flesta projekt, men du kan anpassa dem genom att åsidosätta värdena."
+    },
+    "previous_target": {
+      "other": "De vyer som ska användas i dessa fall specificeras av fyra variabler. Deras standardvärden bör räcka för de flesta projekt, men ytterligare anpassning är möjlig genom att åsidosätta deras standardvärden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2eeafd53c9c225ace63f14953a543f1d:l:sv",
+    "source": {
+      "other": "See the documentation on :ref:`customizing error views <customizing-error-views>` for the full details."
+    },
+    "target": {
+      "other": "Fullständig information finns i dokumentationen om :ref:`att anpassa felvyer <customizing-error-views>`."
+    },
+    "previous_target": {
+      "other": "Se dokumentationen om :ref:`Anpassa felvyer <customizing-error-views>` för fullständig information."
+    },
+    "readback_verified": true
   }
 ]
