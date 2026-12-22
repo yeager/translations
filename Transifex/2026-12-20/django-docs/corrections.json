@@ -180748,5 +180748,317 @@
       "other": "Börjar med respektive slutar med sökning. Det finns också versioner utan skiftlägeskänslighet som heter :lookup:`istartswith` och :lookup:`iendswith`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9fe1f455e6e38307c7cd934618010eab:l:sv",
+    "source": {
+      "other": "Again, this only scratches the surface. A complete reference can be found in the :ref:`field lookup reference <field-lookups>`."
+    },
+    "target": {
+      "other": "Det här är bara en introduktion. En fullständig referens finns i :ref:`referensen för fältuppslagningar <field-lookups>`."
+    },
+    "previous_target": {
+      "other": "Återigen, detta skrapar bara på ytan. En fullständig referens finns i :ref:`field lookup reference <field-lookups>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da838ab414e370843b4dadda19e16fd9:l:sv",
+    "source": {
+      "other": "Lookups that span relationships"
+    },
+    "target": {
+      "other": "Uppslagningar som följer relationer"
+    },
+    "previous_target": {
+      "other": "Uppslagningar som sträcker sig över relationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2a45e7f567e772258797534c1ba9620:l:sv",
+    "source": {
+      "other": "Django offers a powerful and intuitive way to \"follow\" relationships in lookups, taking care of the SQL ``JOIN``\\s for you automatically, behind the scenes. To span a relationship, use the field name of related fields across models, separated by double underscores, until you get to the field you want."
+    },
+    "target": {
+      "other": "Django gör det enkelt att följa relationer i uppslagningar och sköter automatiskt SQL-sammanfogningarna (``JOIN``). Följ fälten mellan modellerna genom att skriva deras namn, åtskilda med dubbla understreck, fram till fältet du vill nå."
+    },
+    "previous_target": {
+      "other": "Django erbjuder ett kraftfullt och intuitivt sätt att \"följa\" relationer i uppslagningar, och tar hand om SQL ``JOIN`` åt dig automatiskt, bakom kulisserna. För att spänna över en relation använder du fältnamnet på relaterade fält i olika modeller, separerade med dubbla understreck, tills du kommer till det fält du vill ha."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3711a92cdf00fa2b55d2dfc918864e79:l:sv",
+    "source": {
+      "other": "This spanning can be as deep as you'd like."
+    },
+    "target": {
+      "other": "Du kan följa hur många relationer som helst."
+    },
+    "previous_target": {
+      "other": "Denna spänning kan vara så djup som du vill."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6e0d75f2e15322adeb3ad04b6199afe6:l:sv",
+    "source": {
+      "other": "It works backwards, too. While it can be customized by setting :class:`~django.db.models.ForeignKey.related_query_name`, by default you refer to a \"reverse\" relationship in a lookup using the lowercase name of the model."
+    },
+    "target": {
+      "other": "Det fungerar även i motsatt riktning. Du kan ändra beteendet med :class:`~django.db.models.ForeignKey.related_query_name`. Som standard hänvisar du i en uppslagning till den omvända relationen med modellnamnet skrivet med gemener."
+    },
+    "previous_target": {
+      "other": "Det fungerar också åt andra hållet. Det kan anpassas genom att ange :class:`~django.db.models.ForeignKey.related_query_name`, men som standard refererar du till en ”omvänd” relation i ett uppslag med modellens namn i gemener."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:616793269b95308a5c08cc3d616c517c:l:sv",
+    "source": {
+      "other": "This example retrieves all ``Blog`` objects which have at least one ``Entry`` whose ``headline`` contains ``'Lennon'``:"
+    },
+    "target": {
+      "other": "Exemplet hämtar alla ``Blog``-objekt som har minst ett ``Entry``-objekt vars ``headline`` innehåller ``'Lennon'``:"
+    },
+    "previous_target": {
+      "other": "Detta exempel hämtar alla ``Blog`` objekt som har minst en ``Entry`` vars ``headline`` innehåller ``'Lennon'``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:af1cf5f9738de48842f0c99df5dc960d:l:sv",
+    "source": {
+      "other": "If you are filtering across multiple relationships and one of the intermediate models doesn't have a value that meets the filter condition, Django will treat it as if there is an empty (all values are ``NULL``), but valid, object there. All this means is that no error will be raised. For example, in this filter::"
+    },
+    "target": {
+      "other": "Om du filtrerar över flera relationer och en mellanliggande modell saknar värde som uppfyller villkoret behandlar Django modellen som ett giltigt objekt där alla värden är ``NULL``. Inget fel utlöses. Till exempel i följande filter::"
+    },
+    "previous_target": {
+      "other": "Om du filtrerar över flera relationer och en av de mellanliggande modellerna inte har ett värde som uppfyller filtervillkoret, kommer Django att behandla det som om det finns ett tomt (alla värden är ``NULL``), men giltigt, objekt där. Allt detta innebär är att inget fel kommer att uppstå. Till exempel i detta filter::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c1d91de1375e5709804302f842a326a:l:sv",
+    "source": {
+      "other": "(if there was a related ``Author`` model), if there was no ``author`` associated with an entry, it would be treated as if there was also no ``name`` attached, rather than raising an error because of the missing ``author``. Usually this is exactly what you want to have happen. The only case where it might be confusing is if you are using :lookup:`isnull`. Thus::"
+    },
+    "target": {
+      "other": "om det inte finns någon ``Author`` kopplad till en post behandlas det som om posten inte heller hade något ``name``, i stället för att ett fel utlöses på grund av att ``author`` saknas. Vanligtvis är det precis vad du vill. Det kan bli förvirrande om du använder :lookup:`isnull`. Därför::"
+    },
+    "previous_target": {
+      "other": "(om det fanns en relaterad ``Author``-modell), om det inte fanns någon ``author`` associerad med en post, skulle det behandlas som om det inte heller fanns något ``name`` bifogat, snarare än att ge ett fel på grund av den saknade ``author``. Vanligtvis är detta precis vad du vill ska hända. Det enda fallet där det kan vara förvirrande är om du använder :lookup:`isnull`. Alltså::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d026ea5b8dd39b11fd1ca12f2f0b6951:l:sv",
+    "source": {
+      "other": "will return ``Blog`` objects that have an empty ``name`` on the ``author`` and also those which have an empty ``author`` on the ``entry``. If you don't want those latter objects, you could write::"
+    },
+    "target": {
+      "other": "returnerar ``Blog``-objekt som antingen har ett tomt ``name`` hos författaren eller saknar ``author`` för posten. Om du inte vill ha med objekt utan författare kan du skriva::"
+    },
+    "previous_target": {
+      "other": "kommer att returnera ``Blog``-objekt som har ett tomt ``namn`` på ``författaren`` och även de som har en tom ``författare`` på ``inlägget``. Om du inte vill ha de senare objekten kan du skriva::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b7ab67828e459ea388c0adad4247ac1a:l:sv",
+    "source": {
+      "other": "Spanning multi-valued relationships"
+    },
+    "target": {
+      "other": "Följa relationer med flera värden"
+    },
+    "previous_target": {
+      "other": "Spänner över flervärdiga relationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b5a8ef2e8e4b9519d46103659dacd68b:l:sv",
+    "source": {
+      "other": "When spanning a :class:`~django.db.models.ManyToManyField` or a reverse :class:`~django.db.models.ForeignKey` (such as from ``Blog`` to ``Entry``), filtering on multiple attributes raises the question of whether to require each attribute to coincide in the same related object. We might seek blogs that have an entry from 2008 with *“Lennon”* in its headline, or we might seek blogs that merely have any entry from 2008 as well as some newer or older entry with *“Lennon”* in its headline."
+    },
+    "target": {
+      "other": "När du följer ett :class:`~django.db.models.ManyToManyField` eller ett omvänt :class:`~django.db.models.ForeignKey` (till exempel från ``Blog`` till ``Entry``) och filtrerar på flera attribut måste du avgöra om alla attribut måste finnas i samma relaterade objekt. Du kanske vill hitta bloggar med ett inlägg från 2008 vars rubrik innehåller *”Lennon”*. Eller så vill du hitta bloggar som har något inlägg från 2008 och dessutom ett annat, nyare eller äldre, vars rubrik innehåller *”Lennon”*."
+    },
+    "previous_target": {
+      "other": "När man spänner över en :class:`~django.db.models.ManyToManyField` eller en omvänd :class:`~django.db.models.ForeignKey` (t.ex. från ``Blog`` till ``Entry``), väcker filtrering på flera attribut frågan om man ska kräva att varje attribut sammanfaller i samma relaterade objekt. Vi kan söka efter bloggar som har ett inlägg från 2008 med *\"Lennon\"* i rubriken, eller så kan vi söka efter bloggar som bara har något inlägg från 2008 samt något nyare eller äldre inlägg med *\"Lennon\"* i rubriken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:56932aa5b3c86481e079a702443bed3b:l:sv",
+    "source": {
+      "other": "To select all blogs containing at least one entry from 2008 having *\"Lennon\"* in its headline (the same entry satisfying both conditions), we would write::"
+    },
+    "target": {
+      "other": "Skriv så här om du vill välja bloggar med minst ett inlägg från 2008 vars rubrik innehåller *”Lennon”*. Samma inlägg måste uppfylla båda villkoren::"
+    },
+    "previous_target": {
+      "other": "För att välja ut alla bloggar som innehåller minst ett inlägg från 2008 som har *\"Lennon\"* i rubriken (samma inlägg uppfyller båda villkoren), skulle vi skriva::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8fc745da073126933ee8ffe616891251:l:sv",
+    "source": {
+      "other": "Otherwise, to perform a more permissive query selecting any blogs with merely *some* entry with *\"Lennon\"* in its headline and *some* entry from 2008, we would write::"
+    },
+    "target": {
+      "other": "Om du i stället vill välja bloggar som har *något* inlägg med *”Lennon”* i rubriken och *något* inlägg från 2008, skriver du::"
+    },
+    "previous_target": {
+      "other": "Annars, för att utföra en mer tillåtande fråga som väljer alla bloggar med bara *något* inlägg med *\"Lennon\"* i rubriken och *något* inlägg från 2008, skulle vi skriva::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:08f2c3f8aabf2a8f7d52e7609ff81d9a:l:sv",
+    "source": {
+      "other": "Suppose there is only one blog that has both entries containing *\"Lennon\"* and entries from 2008, but that none of the entries from 2008 contained *\"Lennon\"*. The first query would not return any blogs, but the second query would return that one blog. (This is because the entries selected by the second filter may or may not be the same as the entries in the first filter. We are filtering the ``Blog`` items with each filter statement, not the ``Entry`` items.) In short, if each condition needs to match the same related object, then each should be contained in a single :meth:`~django.db.models.query.QuerySet.filter` call."
+    },
+    "target": {
+      "other": "Anta att det finns en enda blogg med både inlägg som innehåller *”Lennon”* och inlägg från 2008, men att inget av inläggen från 2008 innehåller *”Lennon”*. Den första frågan returnerar ingen blogg, men den andra gör det. Det beror på att filtren i den andra frågan kan matcha olika inlägg. Varje filter filtrerar ``Blog``-objekten, inte ``Entry``-objekten. Om alla villkor måste matcha samma relaterade objekt ska de alltså ingå i samma anrop till :meth:`~django.db.models.query.QuerySet.filter`."
+    },
+    "previous_target": {
+      "other": "Anta att det bara finns en blogg som har både poster som innehåller *\"Lennon\"* och poster från 2008, men att ingen av posterna från 2008 innehöll *\"Lennon\"*. Den första frågan skulle inte returnera några bloggar, men den andra frågan skulle returnera den enda bloggen. (Detta beror på att de poster som väljs av det andra filtret kanske eller kanske inte är desamma som posterna i det första filtret. Vi filtrerar ``Blog``-objekten med varje filteruttalande, inte ``Entry``-objekten.) Kort sagt, om varje villkor behöver matcha samma relaterade objekt, bör varje innehålla ett enda :meth:`~django.db.models.query.QuerySet.filter`-anrop."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fc63f2550eaae06df66d1e5a3e48bfe1:l:sv",
+    "source": {
+      "other": "As the second (more permissive) query chains multiple filters, it performs multiple joins to the primary model, potentially yielding duplicates."
+    },
+    "target": {
+      "other": "Den andra, mer tillåtande frågan kedjar flera filter. Därför görs flera sammanfogningar med huvudmodellen, vilket kan ge dubbletter."
+    },
+    "previous_target": {
+      "other": "Eftersom den andra (mer tillåtande) frågan kedjar flera filter utförs flera kopplingar till den primära modellen, vilket kan ge upphov till dubbletter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab51edf3e446d620a250b0ea820e6d11:l:sv",
+    "source": {
+      "other": "The behavior of :meth:`~django.db.models.query.QuerySet.filter` for queries that span multi-value relationships, as described above, is not implemented equivalently for :meth:`~django.db.models.query.QuerySet.exclude`. Instead, the conditions in a single :meth:`~django.db.models.query.QuerySet.exclude` call will not necessarily refer to the same item."
+    },
+    "target": {
+      "other": "Beteendet hos :meth:`~django.db.models.query.QuerySet.filter` för frågor över relationer med flera värden fungerar inte på samma sätt för :meth:`~django.db.models.query.QuerySet.exclude`. Villkor i ett och samma anrop till :meth:`~django.db.models.query.QuerySet.exclude` behöver inte gälla samma objekt."
+    },
+    "previous_target": {
+      "other": "Beteendet hos :meth:`~django.db.models.query.QuerySet.filter` för frågor som spänner över flervärdesrelationer, som beskrivs ovan, implementeras inte på motsvarande sätt för :meth:`~django.db.models.query.QuerySet.exclude`. Istället kommer villkoren i ett enda :meth:`~django.db.models.query.QuerySet.exclude`-anrop inte nödvändigtvis att hänvisa till samma objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a25af1cd3a516d60a78514371cbc1000:l:sv",
+    "source": {
+      "other": "For example, the following query would exclude blogs that contain *both* entries with *\"Lennon\"* in the headline *and* entries published in 2008::"
+    },
+    "target": {
+      "other": "Följande fråga utesluter till exempel bloggar som har både inlägg med *”Lennon”* i rubriken och inlägg publicerade 2008::"
+    },
+    "previous_target": {
+      "other": "Till exempel skulle följande fråga utesluta bloggar som innehåller *både* poster med *\"Lennon\"* i rubriken *och* poster som publicerades 2008::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d46bf7e7baf037439197fa0099c803f:l:sv",
+    "source": {
+      "other": "However, unlike the behavior when using :meth:`~django.db.models.query.QuerySet.filter`, this will not limit blogs based on entries that satisfy both conditions. In order to do that, i.e. to select all blogs that do not contain entries published with *\"Lennon\"* that were published in 2008, you need to make two queries::"
+    },
+    "target": {
+      "other": "Till skillnad från :meth:`~django.db.models.query.QuerySet.filter` begränsas inte resultatet till bloggar där samma inlägg uppfyller båda villkoren. Om du vill hämta bloggar utan inlägg med *”Lennon”* i rubriken som publicerades 2008 behöver du göra två frågor::"
+    },
+    "previous_target": {
+      "other": "Till skillnad från beteendet när du använder :meth:`~django.db.models.query.QuerySet.filter` kommer detta dock inte att begränsa bloggar baserat på poster som uppfyller båda villkoren. För att göra det, dvs. för att välja alla bloggar som inte innehåller poster som publicerats med *\"Lennon\"* och som publicerades 2008, måste du göra två frågor::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:614d6c3ad1a5a28691297f85023231bd:l:sv",
+    "source": {
+      "other": "Filters can reference fields on the model"
+    },
+    "target": {
+      "other": "Filter kan hänvisa till modellfält"
+    },
+    "previous_target": {
+      "other": "Filter kan referera till fält i modellen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b3511de14192ad957e956a49336726e8:l:sv",
+    "source": {
+      "other": "In the examples given so far, we have constructed filters that compare the value of a model field with a constant. But what if you want to compare the value of a model field with another field on the same model?"
+    },
+    "target": {
+      "other": "Hittills har exemplen jämfört värdet i ett modellfält med en konstant. Men hur jämför du värdet i ett modellfält med ett annat fält i samma modell?"
+    },
+    "previous_target": {
+      "other": "I de exempel som vi har gett hittills har vi konstruerat filter som jämför värdet på ett modellfält med en konstant. Men hur gör man om man vill jämföra värdet på ett modellfält med ett annat fält i samma modell?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31aeb63dddf434f028be4d79e922dcea:l:sv",
+    "source": {
+      "other": "Django provides :ref:`f-expressions` to allow such comparisons. Instances of ``F()`` act as a reference to a model field within a query. These references can then be used in query filters to compare the values of two different fields on the same model instance."
+    },
+    "target": {
+      "other": "Django har :ref:`F-uttryck <f-expressions>` för sådana jämförelser. En instans av ``F()`` hänvisar till ett modellfält i frågan. Du kan använda referensen i ett filter för att jämföra värdena i två fält i samma modellinstans."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller :ref:`f-expressions` för att möjliggöra sådana jämförelser. Instanser av ``F()`` fungerar som en referens till ett modellfält i en fråga. Dessa referenser kan sedan användas i frågefilter för att jämföra värdena i två olika fält på samma modellinstans."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cfa4b1def0fb8fd30ee38b21f7f97803:l:sv",
+    "source": {
+      "other": "For example, to find a list of all blog entries that have had more comments than pingbacks, we construct an ``F()`` object to reference the pingback count, and use that ``F()`` object in the query:"
+    },
+    "target": {
+      "other": "Om du till exempel vill hitta bloggposter med fler kommentarer än pingbackar skapar du ett ``F()``-objekt som hänvisar till antalet pingbackar och använder det i frågan:"
+    },
+    "previous_target": {
+      "other": "Om du till exempel vill hitta en lista över alla bloggposter som har fått fler kommentarer än pingbacks, konstruerar vi ett ``F()``-objekt för att referera till pingback-antalet och använder det ``F()``-objektet i frågan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4eabcdc54ace9cf3a850d7dfda3d3f57:l:sv",
+    "source": {
+      "other": "Django supports the use of addition, subtraction, multiplication, division, modulo, and power arithmetic with ``F()`` objects, both with constants and with other ``F()`` objects. To find all the blog entries with more than *twice* as many comments as pingbacks, we modify the query:"
+    },
+    "target": {
+      "other": "Med ``F()``-objekt kan du använda addition, subtraktion, multiplikation, division, modulo och exponentiering, både med konstanter och andra ``F()``-objekt. Ändra frågan så här för att hitta bloggposter med mer än *dubbelt* så många kommentarer som pingbackar:"
+    },
+    "previous_target": {
+      "other": "Django stöder användningen av addition, subtraktion, multiplikation, division, modulo och potensaritmetik med ``F()``-objekt, både med konstanter och med andra ``F()``-objekt. För att hitta alla bloggposter med mer än *två gånger* så många kommentarer som pingbacks ändrar vi frågan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df8ace8ed226940b9df8dc21b3683c03:l:sv",
+    "source": {
+      "other": "To find all the entries where the rating of the entry is less than the sum of the pingback count and comment count, we would issue the query:"
+    },
+    "target": {
+      "other": "Om du vill hitta poster där betyget är lägre än summan av antalet pingbackar och kommentarer gör du följande fråga:"
+    },
+    "previous_target": {
+      "other": "För att hitta alla poster där betyget för posten är mindre än summan av antalet pingbackar och antalet kommentarer, skulle vi ställa frågan:"
+    },
+    "readback_verified": true
   }
 ]
