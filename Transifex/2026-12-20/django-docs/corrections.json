@@ -206306,5 +206306,304 @@
       "other": "Så här gör du för att migrera ett projekt som startades innan Django stödde tidszoner."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:35ec0936a01b57294b48fd6c7ea75886:l:sv",
+    "source": {
+      "other": "The PostgreSQL backend stores datetimes as ``timestamp with time zone``. In practice, this means it converts datetimes from the connection's time zone to UTC on storage, and from UTC to the connection's time zone on retrieval."
+    },
+    "target": {
+      "other": "PostgreSQL-backenden lagrar datum och klockslag som ``timestamp with time zone``. I praktiken innebär det att värden konverteras från anslutningens tidszon till UTC när de sparas och från UTC till anslutningens tidszon när de hämtas."
+    },
+    "previous_target": {
+      "other": "PostgreSQL-backend lagrar datatider som `` tidsstämpel med tidszon``. I praktiken betyder det att den konverterar datatider från anslutningens tidszon till UTC vid lagring och från UTC till anslutningens tidszon vid hämtning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f1c452fc7c7aefc496a9e7cb480ebb7:l:sv",
+    "source": {
+      "other": "As a consequence, if you're using PostgreSQL, you can switch between ``USE_TZ = False`` and ``USE_TZ = True`` freely. The database connection's time zone will be set to :setting:`DATABASE-TIME_ZONE` or ``UTC`` respectively, so that Django obtains correct datetimes in all cases. You don't need to perform any data conversions."
+    },
+    "target": {
+      "other": "Om du använder PostgreSQL kan du därför växla fritt mellan ``USE_TZ = False`` och ``USE_TZ = True``. Databasanslutningens tidszon ställs till :setting:`DATABASE-TIME_ZONE` respektive ``UTC``, så Django får korrekta datum- och tidsvärden i båda fallen. Du behöver inte konvertera data."
+    },
+    "previous_target": {
+      "other": "Som en följd av detta, om du använder PostgreSQL, kan du växla mellan ``USE_TZ = False`` och ``USE_TZ = True`` fritt. Databasanslutningens tidszon kommer att ställas in till :setting:`DATABASE-TIME_ZONE` respektive ``UTC``, så att Django får korrekta datatider i alla fall. Du behöver inte utföra några datakonverteringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dca782c17c47b8e17f32fd07d8d0880a:l:sv",
+    "source": {
+      "other": "Time zone settings"
+    },
+    "target": {
+      "other": "Tidszonsinställningar"
+    },
+    "previous_target": {
+      "other": "Inställningar för tidszon"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2e0f56f753f84be47c7a690d7b575450:l:sv",
+    "source": {
+      "other": "The :setting:`time zone <DATABASE-TIME_ZONE>` configured for the connection in the :setting:`DATABASES` setting is distinct from the general :setting:`TIME_ZONE` setting."
+    },
+    "target": {
+      "other": "Tidszonen :setting:`DATABASE-TIME_ZONE` som anges för anslutningen i inställningen :setting:`DATABASES` är en annan än den allmänna inställningen :setting:`TIME_ZONE`."
+    },
+    "previous_target": {
+      "other": "Den :setting:`tidszon <DATABASE-TIME_ZONE>` som har konfigurerats för anslutningen i :setting:`DATABASES` skiljer sig från den allmänna :setting:`TIME_ZONE`-inställningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5da9b9ab9c9ba496300965a8d3766748:l:sv",
+    "source": {
+      "other": "Other databases"
+    },
+    "target": {
+      "other": "Andra databaser"
+    },
+    "previous_target": {
+      "other": "Övriga databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:082978d2e5a3e681b3ac08d52136dce3:l:sv",
+    "source": {
+      "other": "Other backends store datetimes without time zone information. If you switch from ``USE_TZ = False`` to ``USE_TZ = True``, you must convert your data from local time to UTC -- which isn't deterministic if your local time has DST."
+    },
+    "target": {
+      "other": "Andra backender lagrar datum och klockslag utan tidszonsinformation. Om du växlar från ``USE_TZ = False`` till ``USE_TZ = True`` måste du konvertera data från lokal tid till UTC. Det går inte att göra entydigt om den lokala tiden använder sommartid."
+    },
+    "previous_target": {
+      "other": "Andra backends lagrar datatider utan tidszoninformation. Om du byter från ``USE_TZ = False`` till ``USE_TZ = True``, måste du konvertera dina data från lokal tid till UTC - vilket inte är deterministiskt om din lokala tid har DST."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bcc7582c9a66be8187578997794a9c1f:l:sv",
+    "source": {
+      "other": "Code"
+    },
+    "target": {
+      "other": "Kod"
+    },
+    "previous_target": {
+      "other": "Kod"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4ee5533b0a9ed0085112a4e5f5dc106a:l:sv",
+    "source": {
+      "other": "The first step is to add :setting:`USE_TZ = True <USE_TZ>` to your settings file. At this point, things should mostly work. If you create naive datetime objects in your code, Django makes them aware when necessary."
+    },
+    "target": {
+      "other": "Börja med att lägga till :setting:`USE_TZ = True <USE_TZ>` i inställningsfilen. Det mesta bör nu fungera. Om koden skapar tidszonsnaiva datum- och tidsobjekt gör Django dem tidszonsmedvetna när det behövs."
+    },
+    "previous_target": {
+      "other": "Det första steget är att lägga till :setting:`USE_TZ = True <USE_TZ>` i din inställningsfil. Vid denna punkt bör saker och ting mestadels fungera. Om du skapar naiva datetime-objekt i din kod, gör Django dem medvetna när det behövs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:289fadda25c0e38a529fba8f5df54488:l:sv",
+    "source": {
+      "other": "However, these conversions may fail around DST transitions, which means you aren't getting the full benefits of time zone support yet. Also, you're likely to run into a few problems because it's impossible to compare a naive datetime with an aware datetime. Since Django now gives you aware datetimes, you'll get exceptions wherever you compare a datetime that comes from a model or a form with a naive datetime that you've created in your code."
+    },
+    "target": {
+      "other": "Konverteringen kan dock misslyckas vid övergångar till och från sommartid. Därför får du ännu inte alla fördelarna med tidszonstöd. Du kan också stöta på problem eftersom tidszonsnaiva och tidszonsmedvetna datum- och tidsobjekt inte går att jämföra. Eftersom Django nu ger dig tidszonsmedvetna värden utlöses undantag när du jämför ett datum- och tidsvärde från en modell eller ett formulär med ett tidszonsnaivt värde som koden skapat."
+    },
+    "previous_target": {
+      "other": "Dessa konverteringar kan dock misslyckas vid DST-övergångar, vilket innebär att du inte får alla fördelar med tidszonsstöd ännu. Dessutom kommer du sannolikt att stöta på några problem eftersom det är omöjligt att jämföra en naiv datatid med en medveten datatid. Eftersom Django nu ger dig medvetna datatider kommer du att få undantag när du jämför en datatid som kommer från en modell eller ett formulär med en naiv datatid som du har skapat i din kod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:95757bf7e695cd113e08254004e7157b:l:sv",
+    "source": {
+      "other": "So the second step is to refactor your code wherever you instantiate datetime objects to make them aware. This can be done incrementally. :mod:`django.utils.timezone` defines some handy helpers for compatibility code: :func:`~django.utils.timezone.now`, :func:`~django.utils.timezone.is_aware`, :func:`~django.utils.timezone.is_naive`, :func:`~django.utils.timezone.make_aware`, and :func:`~django.utils.timezone.make_naive`."
+    },
+    "target": {
+      "other": "Gör sedan om koden så att datum- och tidsobjekt som skapas är tidszonsmedvetna. Du kan göra detta stegvis. I :mod:`django.utils.timezone` finns användbara hjälpfunktioner för kompatibilitetskod: :func:`~django.utils.timezone.now`, :func:`~django.utils.timezone.is_aware`, :func:`~django.utils.timezone.is_naive`, :func:`~django.utils.timezone.make_aware` och :func:`~django.utils.timezone.make_naive`."
+    },
+    "previous_target": {
+      "other": "Så det andra steget är att omarbeta din kod varhelst du instansierar datetime-objekt för att göra dem medvetna. Detta kan göras stegvis. :mod:`django.utils.timezone` definierar några praktiska hjälpmedel för kompatibilitetskod: :func:`~django.utils.timezone.now`, :func:`~django.utils.timezone.is_aware`, :func:`~django.utils.timezone.is_naive`, :func:`~django.utils.timezone.make_aware`, och :func:`~django.utils.timezone.make_naive`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:707f089ff61c2dcedd2eaa04a0f6cbd8:l:sv",
+    "source": {
+      "other": "Finally, in order to help you locate code that needs upgrading, Django raises a warning when you attempt to save a naive datetime to the database:"
+    },
+    "target": {
+      "other": "Django utfärdar en varning när du försöker spara ett tidszonsnaivt datum- och tidsobjekt i databasen. Det hjälper dig att hitta kod som behöver uppdateras:"
+    },
+    "previous_target": {
+      "other": "Slutligen, för att hjälpa dig att hitta kod som behöver uppgraderas, ger Django en varning när du försöker spara en naiv datatid i databasen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:63d8bd1c64e7f4f4759892f0056049f1:l:sv",
+    "source": {
+      "other": "During development, you can turn such warnings into exceptions and get a traceback by adding the following to your settings file::"
+    },
+    "target": {
+      "other": "Under utvecklingen kan du göra sådana varningar till undantag och få en stackspårning genom att lägga till följande i inställningsfilen::"
+    },
+    "previous_target": {
+      "other": "Under utvecklingsarbetet kan du omvandla sådana varningar till undantag och få en spårning genom att lägga till följande i din inställningsfil::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bed4f5543fdcc8010c205e561fedb6af:l:sv",
+    "source": {
+      "other": "When serializing an aware datetime, the UTC offset is included, like this::"
+    },
+    "target": {
+      "other": "När ett tidszonsmedvetet datum- och tidsobjekt serialiseras tas UTC-förskjutningen med, så här::"
+    },
+    "previous_target": {
+      "other": "Vid serialisering av en medveten datatid inkluderas UTC-offset, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d518c0c69cbb88314cc52fe2a08f6595:l:sv",
+    "source": {
+      "other": "While for a naive datetime, it isn't::"
+    },
+    "target": {
+      "other": "För ett tidszonsnaivt datum- och tidsobjekt tas den inte med::"
+    },
+    "previous_target": {
+      "other": "Medan det för en naiv datatid inte är::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40d6deba4e4d45341ab9c8e89680c0f2:l:sv",
+    "source": {
+      "other": "For models with :class:`~django.db.models.DateTimeField`\\ s, this difference makes it impossible to write a fixture that works both with and without time zone support."
+    },
+    "target": {
+      "other": "För modeller med :class:`~django.db.models.DateTimeField`\\ går det på grund av den här skillnaden inte att skriva en datafil som fungerar både med och utan tidszonstöd."
+    },
+    "previous_target": {
+      "other": "För modeller med :class:`~django.db.models.DateTimeField` gör denna skillnad det omöjligt att skriva en fixtur som fungerar både med och utan stöd för tidszoner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ac7b9a3453c32349fc3e0137081b342:l:sv",
+    "source": {
+      "other": "Fixtures generated with ``USE_TZ = False``, or before Django 1.4, use the \"naive\" format. If your project contains such fixtures, after you enable time zone support, you'll see :exc:`RuntimeWarning`\\ s when you load them. To get rid of the warnings, you must convert your fixtures to the \"aware\" format."
+    },
+    "target": {
+      "other": "Datafiler som skapats med ``USE_TZ = False`` eller före Django 1.4 använder det tidszonsnaiva formatet. Om projektet innehåller sådana filer får du :exc:`RuntimeWarning` när du läser in dem efter att tidszonstödet aktiverats. Konvertera datafilerna till det tidszonsmedvetna formatet för att slippa varningarna."
+    },
+    "previous_target": {
+      "other": "Fixturer som genererats med ``USE_TZ = False``, eller före Django 1.4, använder det \"naiva\" formatet. Om ditt projekt innehåller sådana fixturer kommer du att se :exc:`RuntimeWarning` när du laddar dem efter att du har aktiverat stöd för tidszoner. För att bli av med varningarna måste du konvertera dina fixturer till \"aware\"-formatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:19930e1049966b1af3ce50aa8e702d32:l:sv",
+    "source": {
+      "other": "You can regenerate fixtures with :djadmin:`loaddata` then :djadmin:`dumpdata`. Or, if they're small enough, you can edit them to add the UTC offset that matches your :setting:`TIME_ZONE` to each serialized datetime."
+    },
+    "target": {
+      "other": "Du kan skapa datafilerna på nytt genom att köra :djadmin:`loaddata` och sedan :djadmin:`dumpdata`. Om filerna är små kan du i stället redigera dem och lägga till den UTC-förskjutning som motsvarar :setting:`TIME_ZONE` för varje serialiserat datum- och tidsvärde."
+    },
+    "previous_target": {
+      "other": "Du kan regenerera fixturer med :djadmin:`loaddata` och sedan :djadmin:`dumpdata`. Eller, om de är tillräckligt små, kan du redigera dem för att lägga till UTC-offset som matchar din :setting:`TIME_ZONE` till varje serialiserad datatid."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4abd58a8361ad9eaef84b0454124255a:l:sv",
+    "source": {
+      "other": "FAQ"
+    },
+    "target": {
+      "other": "Vanliga frågor"
+    },
+    "previous_target": {
+      "other": "FAQ"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ee74bfce1d23a7e7b43dc4b328ba87f:l:sv",
+    "source": {
+      "other": "Setup"
+    },
+    "target": {
+      "other": "Konfiguration"
+    },
+    "previous_target": {
+      "other": "Setup"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:396ae7173c7f94d254eecf1a87b5c819:l:sv",
+    "source": {
+      "other": "**I don't need multiple time zones. Should I enable time zone support?**"
+    },
+    "target": {
+      "other": "**Jag behöver inte hantera flera tidszoner. Bör jag aktivera tidszonstöd?**"
+    },
+    "previous_target": {
+      "other": "**Jag behöver inte flera tidszoner. Ska jag aktivera stöd för tidszoner?**"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6027665b60832fd960b131b2ea0643e7:l:sv",
+    "source": {
+      "other": "Yes. When time zone support is enabled, Django uses a more accurate model of local time. This shields you from subtle and unreproducible bugs around daylight saving time (DST) transitions."
+    },
+    "target": {
+      "other": "Ja. Med tidszonstöd aktiverat använder Django en mer exakt modell för lokal tid. Det skyddar dig mot svårupptäckta och svåråterskapade fel vid övergångar till och från sommartid."
+    },
+    "previous_target": {
+      "other": "Ja, det stämmer. När stöd för tidszoner är aktiverat använder Django en mer exakt modell av lokal tid. Detta skyddar dig från subtila och icke reproducerbara buggar kring övergångar till sommartid (DST)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d58a8cf7fd97cdaea2315c8ba1688295:l:sv",
+    "source": {
+      "other": "When you enable time zone support, you'll encounter some errors because you're using naive datetimes where Django expects aware datetimes. Such errors show up when running tests. You'll quickly learn how to avoid invalid operations."
+    },
+    "target": {
+      "other": "När du aktiverar tidszonstöd kan vissa fel uppstå om koden använder tidszonsnaiva datum- och tidsobjekt där Django förväntar sig tidszonsmedvetna. Felen visar sig när du kör tester. Du lär dig snart att undvika de ogiltiga operationerna."
+    },
+    "previous_target": {
+      "other": "När du aktiverar stöd för tidszoner kommer du att stöta på vissa fel eftersom du använder naiva datatider där Django förväntar sig medvetna datatider. Sådana fel dyker upp när man kör tester. Du kommer snabbt att lära dig hur du undviker ogiltiga operationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2ac08139f98810b215fd81b239225bbc:l:sv",
+    "source": {
+      "other": "On the other hand, bugs caused by the lack of time zone support are much harder to prevent, diagnose and fix. Anything that involves scheduled tasks or datetime arithmetic is a candidate for subtle bugs that will bite you only once or twice a year."
+    },
+    "target": {
+      "other": "Fel som beror på att tidszonstöd saknas är däremot mycket svårare att förebygga, hitta och rätta. Schemalagda uppgifter och beräkningar med datum och klockslag kan orsaka svårupptäckta fel som bara märks en eller två gånger om året."
+    },
+    "previous_target": {
+      "other": "Å andra sidan är buggar som orsakas av avsaknad av stöd för tidszoner mycket svårare att förebygga, diagnostisera och åtgärda. Allt som involverar schemalagda uppgifter eller datatidsaritmetik är en kandidat för subtila buggar som bara kommer att bita dig en eller två gånger om året."
+    },
+    "readback_verified": true
   }
 ]
