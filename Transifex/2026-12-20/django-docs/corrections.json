@@ -165421,5 +165421,252 @@
       "other": "``no_cache=True``"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:222cb65dbc8dce9cbb2f02fa194e2fbb:l:sv",
+    "source": {
+      "other": "The full list of known directives can be found in the `IANA registry`_ (note that not all of them apply to responses)."
+    },
+    "target": {
+      "other": "Den fullständiga listan över kända direktiv finns i `IANA-registret`_ (observera att alla direktiv inte gäller svar)."
+    },
+    "previous_target": {
+      "other": "Den fullständiga listan över kända direktiv finns i \"IANA registry\" (observera att inte alla direktiv gäller för svar)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2bae26507df3b7c451c4e6058ad22547:l:sv",
+    "source": {
+      "other": "If you want to use headers to disable caching altogether, :func:`~django.views.decorators.cache.never_cache` is a view decorator that adds headers to ensure the response won't be cached by browsers or other caches. Example::"
+    },
+    "target": {
+      "other": "Om du vill förhindra all cachelagring kan du använda vydekoratorn :func:`~django.views.decorators.cache.never_cache`. Den lägger till rubriker som hindrar webbläsare och andra cacheminnen från att cachelagra svaret::"
+    },
+    "previous_target": {
+      "other": "Om du vill använda rubriker för att inaktivera cachning helt och hållet är :func:`~django.views.decorators.cache.never_cache` en vydekorator som lägger till rubriker för att säkerställa att svaret inte kommer att cachas av webbläsare eller andra cachar. Exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aba67bf2da52a3edda2b2ca582a9cc65:l:sv",
+    "source": {
+      "other": "If you use caching middleware, it's important to put each half in the right place within the :setting:`MIDDLEWARE` setting. That's because the cache middleware needs to know which headers by which to vary the cache storage. Middleware always adds something to the ``Vary`` response header when it can."
+    },
+    "target": {
+      "other": "Om du använder cachemellanprogramvara måste varje del placeras rätt i inställningen :setting:`MIDDLEWARE`. Cachemellanprogramvaran behöver veta vilka rubriker som påverkar cachelagringen. När det går lägger mellanprogramvara alltid till värden i svarsrubriken ``Vary``."
+    },
+    "previous_target": {
+      "other": "Om du använder mellanprogram för cache är det viktigt att du placerar varje halva på rätt plats i :setting:`MIDDLEWARE`-inställningen. Det beror på att cachemellanvaran måste veta vilka rubriker som ska användas för att variera cachelagringen. Middleware lägger alltid till något i svarshuvudet ``Vary`` när det kan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b13f7886a2d55f8731816f33e5711d05:l:sv",
+    "source": {
+      "other": "``UpdateCacheMiddleware`` runs during the response phase, where middleware is run in reverse order, so an item at the top of the list runs *last* during the response phase. Thus, you need to make sure that ``UpdateCacheMiddleware`` appears *before* any other middleware that might add something to the ``Vary`` header. The following middleware modules do so:"
+    },
+    "target": {
+      "other": "``UpdateCacheMiddleware`` körs under svarshanteringen, då mellanprogramvaran körs i omvänd ordning. Ett objekt högst upp i listan körs alltså *sist* när svaret hanteras. Därför måste ``UpdateCacheMiddleware`` stå *före* annan mellanprogramvara som kan lägga till värden i rubriken ``Vary``. Följande moduler gör detta:"
+    },
+    "previous_target": {
+      "other": "``UpdateCacheMiddleware`` körs under svarsfasen, där middleware körs i omvänd ordning, så ett objekt högst upp i listan körs *sist* under svarsfasen. Därför måste du se till att ``UpdateCacheMiddleware`` visas *före* alla andra mellanprogram som kan lägga till något i ``Vary``-headern. Följande middleware-moduler gör detta:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4fe64146035d10f37198a96d8e1dfd21:l:sv",
+    "source": {
+      "other": "``SessionMiddleware`` adds ``Cookie``"
+    },
+    "target": {
+      "other": "``SessionMiddleware`` lägger till ``Cookie``."
+    },
+    "previous_target": {
+      "other": "``SessionMiddleware`` lägger till ``Cookie``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:789f1f2f536c4ff273c7abef3364bb86:l:sv",
+    "source": {
+      "other": "``GZipMiddleware`` adds ``Accept-Encoding``"
+    },
+    "target": {
+      "other": "``GZipMiddleware`` lägger till ``Accept-Encoding``."
+    },
+    "previous_target": {
+      "other": "``GZipMiddleware`` lägger till ``Accept-Encoding``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a40be1bee39885899f6a58c76ffa6d6:l:sv",
+    "source": {
+      "other": "``LocaleMiddleware`` adds ``Accept-Language``"
+    },
+    "target": {
+      "other": "``LocaleMiddleware`` lägger till ``Accept-Language``."
+    },
+    "previous_target": {
+      "other": "``LocaleMiddleware`` lägger till ``Accept-Language``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:651c2843a6362dd7bfa7e621f8e788be:l:sv",
+    "source": {
+      "other": "``FetchFromCacheMiddleware``, on the other hand, runs during the request phase, where middleware is applied first-to-last, so an item at the top of the list runs *first* during the request phase. The ``FetchFromCacheMiddleware`` also needs to run after other middleware updates the ``Vary`` header, so ``FetchFromCacheMiddleware`` must be *after* any item that does so."
+    },
+    "target": {
+      "other": "``FetchFromCacheMiddleware`` körs däremot när begäran hanteras, då mellanprogramvaran tillämpas uppifrån och ned. Ett objekt högst upp i listan körs alltså *först*. ``FetchFromCacheMiddleware`` måste köras efter annan mellanprogramvara som uppdaterar rubriken ``Vary``. Den ska därför stå *efter* alla sådana objekt."
+    },
+    "previous_target": {
+      "other": "``FetchFromCacheMiddleware`` körs å andra sidan under request-fasen, där middleware tillämpas först till sist, så ett objekt högst upp i listan körs *först* under request-fasen. ``FetchFromCacheMiddleware`` måste också köras efter att annan middleware uppdaterar ``Vary``-huvudet, så ``FetchFromCacheMiddleware`` måste vara *efter* alla objekt som gör det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4b5bef55323789c36adebc36c1e0336:l:sv",
+    "source": {
+      "other": "Checks can be triggered explicitly via the :djadmin:`check` command. Checks are triggered implicitly before most commands, including :djadmin:`runserver` and :djadmin:`migrate`. For performance reasons, checks are not run as part of the WSGI stack that is used in deployment. If you need to run system checks on your deployment server, trigger them explicitly using :djadmin:`check`."
+    },
+    "target": {
+      "other": "Du kan starta kontroller uttryckligen med kommandot :djadmin:`check`. De startas automatiskt före de flesta kommandon, bland annat :djadmin:`runserver` och :djadmin:`migrate`. Av prestandaskäl ingår kontrollerna inte i den WSGI-kedja som används vid driftsättning. Om du behöver köra systemkontroller på driftsättningsservern startar du dem uttryckligen med :djadmin:`check`."
+    },
+    "previous_target": {
+      "other": "Kontroller kan utlösas explicit via kommandot :djadmin:`check`. Kontroller utlöses implicit före de flesta kommandon, inklusive :djadmin:`runserver` och :djadmin:`migrate`. Av prestandaskäl körs inte kontrollerna som en del av WSGI-stacken som används vid distributionen. Om du behöver köra systemkontroller på din distributionsserver ska du utlösa dem explicit med :djadmin:`check`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4df0822ca552d4b41cd56ccfc2c37bcf:l:sv",
+    "source": {
+      "other": "Serious errors will prevent Django commands (such as :djadmin:`runserver`) from running at all. Minor problems are reported to the console. If you have inspected the cause of a warning and are happy to ignore it, you can hide specific warnings using the :setting:`SILENCED_SYSTEM_CHECKS` setting in your project settings file."
+    },
+    "target": {
+      "other": "Allvarliga fel hindrar Django-kommandon, till exempel :djadmin:`runserver`, från att köras. Mindre problem visas i konsolen. Om du har undersökt orsaken till en varning och vill ignorera den kan du dölja den med inställningen :setting:`SILENCED_SYSTEM_CHECKS` i projektets inställningsfil."
+    },
+    "previous_target": {
+      "other": "Allvarliga fel förhindrar Django-kommandon (t.ex. :djadmin:`runserver`) från att köras överhuvudtaget. Mindre problem rapporteras till konsolen. Om du har undersökt orsaken till en varning och gärna ignorerar den, kan du dölja specifika varningar med hjälp av inställningen :setting:`SILENCED_SYSTEM_CHECKS` i projektets inställningsfil."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2606edfa0130b4f53d019c05769248a:l:sv",
+    "source": {
+      "other": "A full list of all checks that can be raised by Django can be found in the :doc:`System check reference </ref/checks>`."
+    },
+    "target": {
+      "other": "En fullständig lista över kontroller som Django kan utföra finns i :doc:`referensen för systemkontroller </ref/checks>`."
+    },
+    "previous_target": {
+      "other": "En fullständig lista över alla kontroller som kan ställas in av Django finns i :doc:`Systemkontrollreferens </ref/checks>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e061b86a6dcf08fc7e5845050aa00aa8:l:sv",
+    "source": {
+      "other": "Writing your own checks"
+    },
+    "target": {
+      "other": "Skriv egna kontroller"
+    },
+    "previous_target": {
+      "other": "Skriva ut dina egna checkar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e2f8041941ed80e0328db9632fd9db1:l:sv",
+    "source": {
+      "other": "The framework is flexible and allows you to write functions that perform any other kind of check you may require. The following is an example stub check function::"
+    },
+    "target": {
+      "other": "Ramverket är flexibelt och du kan skriva funktioner som utför andra kontroller efter behov. Här är ett exempel på en tom kontrollfunktion::"
+    },
+    "previous_target": {
+      "other": "Ramverket är flexibelt och låter dig skriva funktioner som utför alla andra typer av kontroller som du kan tänkas behöva. Följande är ett exempel på en stubkontrollfunktion::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ec2db29414be55624e16786b8f2951c:l:sv",
+    "source": {
+      "other": "The check will receive a ``databases`` keyword argument. This is a list of database aliases whose connections may be used to inspect database level configuration. If ``databases`` is ``None``, the check must not use any database connections."
+    },
+    "target": {
+      "other": "Kontrollen får nyckelordsargumentet ``databases``. Det är en lista med databasalias vars anslutningar kan användas för att undersöka databaskonfigurationen. Om ``databases`` är ``None`` får kontrollen inte använda några databasanslutningar."
+    },
+    "previous_target": {
+      "other": "Kontrollen får ett argument i form av nyckelordet ``databases``. Detta är en lista över databasalias vars anslutningar kan användas för att inspektera konfigurationen på databasnivå. Om ``databases`` är ``None`` får kontrollen inte använda några databasanslutningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3db01b3c9104faa1c4c7f28d033a66c3:l:sv",
+    "source": {
+      "other": "The ``**kwargs`` argument is required for future expansion."
+    },
+    "target": {
+      "other": "Argumentet ``**kwargs`` krävs för framtida utökningar."
+    },
+    "previous_target": {
+      "other": "Argumentet ``**kwargs`` är nödvändigt för framtida expansion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b51496d5ace6addf93dd93b85c2ab5d:l:sv",
+    "source": {
+      "other": "The function must return a list of messages. If no problems are found as a result of the check, the check function must return an empty list."
+    },
+    "target": {
+      "other": "Funktionen måste returnera en lista med meddelanden. Om kontrollen inte hittar några problem måste funktionen returnera en tom lista."
+    },
+    "previous_target": {
+      "other": "Funktionen måste returnera en lista med meddelanden. Om inga problem hittas som ett resultat av kontrollen, måste check-funktionen returnera en tom lista."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2a115a48dfbbfb0cef43c2f939d9dae2:l:sv",
+    "source": {
+      "other": "The warnings and errors raised by the check method must be instances of :class:`~django.core.checks.CheckMessage`. An instance of :class:`~django.core.checks.CheckMessage` encapsulates a single reportable error or warning. It also provides context and hints applicable to the message, and a unique identifier that is used for filtering purposes."
+    },
+    "target": {
+      "other": "Varningar och fel som kontrollmetoden ger upphov till måste vara instanser av :class:`~django.core.checks.CheckMessage`. Varje instans kapslar in ett fel eller en varning som ska rapporteras. Den innehåller även sammanhang och tips som gäller meddelandet samt en unik identifierare för filtrering."
+    },
+    "previous_target": {
+      "other": "De varningar och fel som checkmetoden ger upphov till måste vara instanser av :class:`~django.core.checks.CheckMessage`. En instans av :class:`~django.core.checks.CheckMessage` kapslar in ett enda rapporterbart fel eller varning. Det ger också sammanhang och tips som är tillämpliga på meddelandet och en unik identifierare som används för filtreringsändamål."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:776c2686420d48b2e2a61d1da4bc8e71:l:sv",
+    "source": {
+      "other": "There are also shortcuts to make creating messages with common levels easier. When using these classes you can omit the ``level`` argument because it is implied by the class name."
+    },
+    "target": {
+      "other": "Det finns även genvägar som gör det enklare att skapa meddelanden med vanliga allvarlighetsgrader. När du använder dessa klasser kan du utelämna argumentet ``level``, eftersom klassnamnet anger nivån."
+    },
+    "previous_target": {
+      "other": "Det finns också genvägar som gör det enklare att skapa meddelanden med gemensamma nivåer. När du använder dessa klasser kan du utelämna argumentet ``level`` eftersom det är underförstått av klassnamnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e098e3b62451ea070ebad5997b7748e:l:sv",
+    "source": {
+      "other": ":class:`Debug`"
+    },
+    "target": {
+      "other": ":class:`Debug`"
+    },
+    "previous_target": {
+      "other": ":class:`Debug`"
+    },
+    "readback_verified": true
   }
 ]
