@@ -195672,5 +195672,330 @@
       "other": "Om ``localized_fields`` är satt till specialvärdet ``'__all__'``, kommer alla fält att lokaliseras."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:60b9709edca03f035a2d77eabc31edb1:l:sv",
+    "source": {
+      "other": "Form inheritance"
+    },
+    "target": {
+      "other": "Ärva formulär"
+    },
+    "previous_target": {
+      "other": "Form av arv"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49e0fd676844d320857f21e845abccc8:l:sv",
+    "source": {
+      "other": "As with basic forms, you can extend and reuse ``ModelForm`` classes by inheriting them. This is useful if you need to declare extra fields or extra methods on a parent class for use in a number of forms derived from models. For example, using the previous ``ArticleForm`` class:"
+    },
+    "target": {
+      "other": "Precis som med vanliga formulär kan du utöka och återanvända klasser av typen ``ModelForm`` genom arv. Det är användbart om du vill deklarera fält eller metoder i en basklass och återanvända dem i flera formulär från olika modeller. Vi utgår till exempel från klassen ``ArticleForm`` ovan:"
+    },
+    "previous_target": {
+      "other": "Precis som med grundläggande formulär kan du utöka och återanvända ``ModelForm``-klasser genom att ärva dem. Detta är användbart om du behöver deklarera extra fält eller extra metoder i en överordnad klass som ska användas i ett antal formulär som härrör från modeller. Till exempel genom att använda den tidigare klassen ``ArticleForm``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7daddd4e2d3b4894aaea0820fb2bd4d0:l:sv",
+    "source": {
+      "other": "This creates a form that behaves identically to ``ArticleForm``, except there's some extra validation and cleaning for the ``pub_date`` field."
+    },
+    "target": {
+      "other": "Det här skapar ett formulär som fungerar som ``ArticleForm``, men med ytterligare validering och rensning av fältet ``pub_date``."
+    },
+    "previous_target": {
+      "other": "Detta skapar ett formulär som beter sig identiskt med ``ArticleForm``, förutom att det finns lite extra validering och rengöring för fältet ``pub_date``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a83e5e7fd7c55a5207e7b56c80150850:l:sv",
+    "source": {
+      "other": "You can also subclass the parent's ``Meta`` inner class if you want to change the ``Meta.fields`` or ``Meta.exclude`` lists:"
+    },
+    "target": {
+      "other": "Du kan också ärva den inre klassen ``Meta`` från basklassen om du vill ändra listorna ``Meta.fields`` eller ``Meta.exclude``:"
+    },
+    "previous_target": {
+      "other": "Du kan också subklassa förälderns inre klass ``Meta`` om du vill ändra listorna ``Meta.fields`` eller ``Meta.exclude``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d13a2ec44f3b6962907d25608d531c2c:l:sv",
+    "source": {
+      "other": "This adds the extra method from the ``EnhancedArticleForm`` and modifies the original ``ArticleForm.Meta`` to remove one field."
+    },
+    "target": {
+      "other": "Detta lägger till metoden från ``EnhancedArticleForm`` och ändrar den ursprungliga ``ArticleForm.Meta``-klassen så att ett fält tas bort."
+    },
+    "previous_target": {
+      "other": "Detta lägger till den extra metoden från ``EnhancedArticleForm`` och ändrar den ursprungliga ``ArticleForm.Meta`` för att ta bort ett fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c66976bfe0bbf7000eda8ee93525e16d:l:sv",
+    "source": {
+      "other": "There are a couple of things to note, however."
+    },
+    "target": {
+      "other": "Det finns dock några saker att tänka på."
+    },
+    "previous_target": {
+      "other": "Det finns dock ett par saker att notera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e260306a052e6296aa792df835529ea7:l:sv",
+    "source": {
+      "other": "Normal Python name resolution rules apply. If you have multiple base classes that declare a ``Meta`` inner class, only the first one will be used. This means the child's ``Meta``, if it exists, otherwise the ``Meta`` of the first parent, etc."
+    },
+    "target": {
+      "other": "Vanliga regler för namnuppslagning i Python gäller. Om flera basklasser deklarerar en inre klass ``Meta`` används bara den första: i första hand underklassens ``Meta``, om den finns, annars den första basklassens och så vidare."
+    },
+    "previous_target": {
+      "other": "Normala Python-regler för namnupplösning gäller. Om du har flera basklasser som deklarerar en ``Meta`` innerklass, kommer endast den första att användas. Detta innebär barnets ``Meta``, om det finns, annars den första förälderns ``Meta``, etc."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59914ffe725354fb7917ea1aef88c822:l:sv",
+    "source": {
+      "other": "It's possible to inherit from both ``Form`` and ``ModelForm`` simultaneously, however, you must ensure that ``ModelForm`` appears first in the MRO. This is because these classes rely on different metaclasses and a class can only have one metaclass."
+    },
+    "target": {
+      "other": "Du kan ärva från både ``Form`` och ``ModelForm`` samtidigt, men ``ModelForm`` måste stå först i metodupplösningsordningen (MRO). Klasserna använder olika metaklasser, och en klass kan bara ha en metaklass."
+    },
+    "previous_target": {
+      "other": "Det är möjligt att ärva från både ``Form`` och ``ModelForm`` samtidigt, men du måste se till att ``ModelForm`` visas först i MRO. Detta beror på att dessa klasser förlitar sig på olika metaklasser och en klass kan bara ha en metaklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b9e2ae01cb0670cb54953d30b432c0fb:l:sv",
+    "source": {
+      "other": "It's possible to declaratively remove a ``Field`` inherited from a parent class by setting the name to be ``None`` on the subclass."
+    },
+    "target": {
+      "other": "Du kan uttryckligen ta bort ett ``Field`` som ärvts från en basklass genom att ange fältets namn som ``None`` i underklassen."
+    },
+    "previous_target": {
+      "other": "Det är möjligt att deklarativt ta bort ett ``Field`` som ärvts från en överordnad klass genom att ställa in namnet till ``None`` i underklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab6731c7f399f81a6b79a31fa3f012e8:l:sv",
+    "source": {
+      "other": "You can only use this technique to opt out from a field defined declaratively by a parent class; it won't prevent the ``ModelForm`` metaclass from generating a default field. To opt-out from default fields, see :ref:`modelforms-selecting-fields`."
+    },
+    "target": {
+      "other": "Den här metoden kan bara användas för att ta bort fält som har deklarerats uttryckligen i en basklass. Den hindrar inte ``ModelForm``-metaklassen från att skapa ett standardfält. Information om hur du utesluter standardfält finns i :ref:`modelforms-selecting-fields`."
+    },
+    "previous_target": {
+      "other": "Du kan bara använda den här tekniken för att välja bort ett fält som definieras deklarativt av en överordnad klass; det hindrar inte metaklassen ``ModelForm`` från att generera ett standardfält. För att välja bort standardfält, se :ref:`modelforms-selecting-fields`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ae9994d66df064ce8cb33d5b3064870c:l:sv",
+    "source": {
+      "other": "Providing initial values"
+    },
+    "target": {
+      "other": "Ange initialvärden"
+    },
+    "previous_target": {
+      "other": "Tillhandahållande av initiala värden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:afc7f307fe158f9e4990e6c997bbe5ef:l:sv",
+    "source": {
+      "other": "As with regular forms, it's possible to specify initial data for forms by specifying an ``initial`` parameter when instantiating the form. Initial values provided this way will override both initial values from the form field and values from an attached model instance. For example:"
+    },
+    "target": {
+      "other": "Precis som för vanliga formulär kan du ange startdata med parametern ``initial`` när du skapar en formulärinstans. Värdena åsidosätter både formulärfältens initialvärden och värden från en kopplad modellinstans. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Precis som med vanliga formulär går det att ange initiala data för formulär genom att ange en ``initial``-parameter när formuläret instansieras. Initiala värden som anges på detta sätt åsidosätter både initiala värden från formulärfältet och värden från en ansluten modellinstans. Ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fdc1ced754dcbb9878815ce93206491c:l:sv",
+    "source": {
+      "other": "ModelForm factory function"
+    },
+    "target": {
+      "other": "Fabriksfunktion för ``ModelForm``"
+    },
+    "previous_target": {
+      "other": "ModelForm fabriksfunktion"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62915703aa48812e8552e805bedf4959:l:sv",
+    "source": {
+      "other": "You can create forms from a given model using the standalone function :func:`~django.forms.models.modelform_factory`, instead of using a class definition. This may be more convenient if you do not have many customizations to make:"
+    },
+    "target": {
+      "other": "I stället för en klassdefinition kan du skapa ett formulär från en viss modell med den fristående funktionen :func:`~django.forms.models.modelform_factory`. Det kan vara enklare om du inte behöver göra många anpassningar:"
+    },
+    "previous_target": {
+      "other": "Du kan skapa formulär från en given modell med hjälp av den fristående funktionen :func:`~django.forms.models.modelform_factory`, istället för att använda en klassdefinition. Detta kan vara mer praktiskt om du inte har många anpassningar att göra:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e3b234bbe960f48d7a27f565b884297:l:sv",
+    "source": {
+      "other": "This can also be used to make modifications to existing forms, for example by specifying the widgets to be used for a given field:"
+    },
+    "target": {
+      "other": "Du kan även ändra befintliga formulär med funktionen, till exempel ange vilka gränssnittselement som ska användas för ett fält:"
+    },
+    "previous_target": {
+      "other": "Detta kan också användas för att göra ändringar i befintliga formulär, t.ex. genom att ange vilka widgets som ska användas för ett visst fält:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a0f85e8339bfaa9060fbdb56efc59fb0:l:sv",
+    "source": {
+      "other": "The fields to include can be specified using the ``fields`` and ``exclude`` keyword arguments, or the corresponding attributes on the ``ModelForm`` inner ``Meta`` class. Please see the ``ModelForm`` :ref:`modelforms-selecting-fields` documentation."
+    },
+    "target": {
+      "other": "Ange vilka fält som ska ingå med de namngivna argumenten ``fields`` och ``exclude``, eller med motsvarande attribut i den inre klassen ``Meta`` för ``ModelForm``. Se dokumentationen för ``ModelForm`` i :ref:`modelforms-selecting-fields`."
+    },
+    "previous_target": {
+      "other": "De fält som ska inkluderas kan anges med hjälp av nyckelordsargumenten ``fields`` och ``exclude``, eller motsvarande attribut på den inre ``Meta``-klassen ``ModelForm``. Se dokumentationen för ``ModelForm`` :ref:`modelforms-selecting-fields`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1de91df502d71831628a3330582e0431:l:sv",
+    "source": {
+      "other": "... or enable localization for specific fields:"
+    },
+    "target": {
+      "other": "… eller aktivera lokalisering för vissa fält:"
+    },
+    "previous_target": {
+      "other": "... eller aktivera lokalisering för specifika fält:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e2a381a108e84fe4717e97704d17881:l:sv",
+    "source": {
+      "other": "Model formsets"
+    },
+    "target": {
+      "other": "Modellformuläruppsättningar"
+    },
+    "previous_target": {
+      "other": "Modellformsatser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4bec34372d4a9827418aee8cff504372:l:sv",
+    "source": {
+      "other": "Like :doc:`regular formsets </topics/forms/formsets>`, Django provides a couple of enhanced formset classes to make working with Django models more convenient. Let's reuse the ``Author`` model from above:"
+    },
+    "target": {
+      "other": "Precis som med :doc:`vanliga formuläruppsättningar </topics/forms/formsets>` tillhandahåller Django förbättrade klasser som förenklar arbetet med Django-modeller. Vi använder modellen ``Author`` från exemplet ovan igen:"
+    },
+    "previous_target": {
+      "other": "Liksom :doc:`regelbundna formulär </topics/forms/formsets>` tillhandahåller Django ett par förbättrade formulärklasser för att göra arbetet med Django-modeller mer bekvämt. Låt oss återanvända modellen ``Author`` från ovan:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4fa54f37505c60d852e57b45597699c:l:sv",
+    "source": {
+      "other": "Using ``fields`` restricts the formset to use only the given fields. Alternatively, you can take an \"opt-out\" approach, specifying which fields to exclude:"
+    },
+    "target": {
+      "other": "Med ``fields`` begränsar du formuläruppsättningen till de angivna fälten. Du kan också ange vilka fält som ska uteslutas med ``exclude``:"
+    },
+    "previous_target": {
+      "other": "Om du använder ``fields`` begränsas formuläret till att endast använda de angivna fälten. Alternativt kan du välja en \"opt-out\"-strategi och ange vilka fält som ska uteslutas:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a3a7a33e11ebdac999355ad3d8a1629f:l:sv",
+    "source": {
+      "other": "This will create a formset that is capable of working with the data associated with the ``Author`` model. It works just like a regular formset:"
+    },
+    "target": {
+      "other": "Detta skapar en formuläruppsättning som hanterar data som hör till modellen ``Author``. Den fungerar som en vanlig formuläruppsättning:"
+    },
+    "previous_target": {
+      "other": "Detta kommer att skapa ett formulär som kan arbeta med data som är associerade med modellen ``Author``. Det fungerar precis som ett vanligt formulär:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:46dcdbd29057a29b8b2252da7d2d9b25:l:sv",
+    "source": {
+      "other": ":func:`~django.forms.models.modelformset_factory` uses :func:`~django.forms.formsets.formset_factory` to generate formsets. This means that a model formset is an extension of a basic formset that knows how to interact with a particular model."
+    },
+    "target": {
+      "other": ":func:`~django.forms.models.modelformset_factory` använder :func:`~django.forms.formsets.formset_factory` för att skapa formuläruppsättningar. En modellformuläruppsättning är alltså en utökning av en grundläggande formuläruppsättning som kan hantera en viss modell."
+    },
+    "previous_target": {
+      "other": ":func:`~django.forms.models.modelformset_factory` använder :func:`~django.forms.formsets.formset_factory` för att generera formulär. Detta innebär att ett modellformulär är en förlängning av ett grundläggande formulär som vet hur man interagerar med en viss modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b05790b3bac63ec1c1f1bef357e6bc00:l:sv",
+    "source": {
+      "other": "When using :ref:`multi-table inheritance <multi-table-inheritance>`, forms generated by a formset factory will contain a parent link field (by default ``<parent_model_name>_ptr``) instead of an ``id`` field."
+    },
+    "target": {
+      "other": "När du använder :ref:`arv med flera tabeller <multi-table-inheritance>` innehåller formulären som skapas av en formuläruppsättningsfabrik ett fält för länken till basklassen, som standard ``<parent_model_name>_ptr``, i stället för ett ``id``-fält."
+    },
+    "previous_target": {
+      "other": "När du använder :ref:`multi-table inheritance <multi-table-inheritance>` kommer formulär som genereras av en formulärfabrik att innehålla ett fält för föräldralänk (som standard ``<parent_model_name>_ptr``) i stället för ett ``id``-fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ab0ce0fce2637c62d27cba09e0ab3a0:l:sv",
+    "source": {
+      "other": "Changing the queryset"
+    },
+    "target": {
+      "other": "Ändra frågeuppsättningen"
+    },
+    "previous_target": {
+      "other": "Ändra queryset"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d71847b27cdc9bb05671d3bf1569aad:l:sv",
+    "source": {
+      "other": "By default, when you create a formset from a model, the formset will use a queryset that includes all objects in the model (e.g., ``Author.objects.all()``). You can override this behavior by using the ``queryset`` argument:"
+    },
+    "target": {
+      "other": "När du skapar en formuläruppsättning från en modell innehåller den som standard alla objekt i modellen, till exempel ``Author.objects.all()``. Du kan ändra detta med argumentet ``queryset``:"
+    },
+    "previous_target": {
+      "other": "När du skapar ett formulär från en modell kommer formuläret som standard att använda en queryset som innehåller alla objekt i modellen (t.ex. ``Author.objects.all()``). Du kan åsidosätta detta beteende genom att använda argumentet ``queryset``:"
+    },
+    "readback_verified": true
   }
 ]
