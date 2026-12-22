@@ -198155,5 +198155,629 @@
       "other": "Åtkomst till :attr:`request.POST <django.http.HttpRequest.POST>` inuti middleware innan vyn körs eller i ``process_view()`` kommer att förhindra att en vy som körs efter middleware kan :ref:`modifiera uppladdningshanterarna för begäran <modifying_upload_handlers_on_the_fly>`, och bör normalt undvikas."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:666c80b3c1d551fa6698867ed2a6267c:l:sv",
+    "source": {
+      "other": "The :class:`~django.middleware.csrf.CsrfViewMiddleware` class can be considered an exception, as it provides the :func:`~django.views.decorators.csrf.csrf_exempt` and :func:`~django.views.decorators.csrf.csrf_protect` decorators which allow views to explicitly control at what point the CSRF validation should occur."
+    },
+    "target": {
+      "other": "Klassen :class:`~django.middleware.csrf.CsrfViewMiddleware` är ett undantag. Den tillhandahåller dekoratorerna :func:`~django.views.decorators.csrf.csrf_exempt` och :func:`~django.views.decorators.csrf.csrf_protect`, som låter vyer uttryckligen styra när CSRF-valideringen ska utföras."
+    },
+    "previous_target": {
+      "other": "Klassen :class:`~django.middleware.csrf.CsrfViewMiddleware` kan betraktas som ett undantag, eftersom den tillhandahåller dekoratorerna :func:`~django.views.decorators.csrf.csrf_exempt` och :func:`~django.views.decorators.csrf.csrf_protect` som gör det möjligt för vyer att uttryckligen styra vid vilken tidpunkt CSRF-valideringen ska ske."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e3d6e4290784b01e69f46a5a05c9009b:l:sv",
+    "source": {
+      "other": "``process_exception()``"
+    },
+    "target": {
+      "other": "``process_exception()``"
+    },
+    "previous_target": {
+      "other": "``process_exception()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:349d5318017891628c87bfb80bd08840:l:sv",
+    "source": {
+      "other": "``request`` is an :class:`~django.http.HttpRequest` object. ``exception`` is an ``Exception`` object raised by the view function."
+    },
+    "target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``exception`` är ett ``Exception``-objekt som vyn har utlöst."
+    },
+    "previous_target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest` objekt. ``exception`` är ett ``Exception`` objekt som tas upp av view funktionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:add1ff0c06f2d5dfcd224a2bd222f88a:l:sv",
+    "source": {
+      "other": "Django calls ``process_exception()`` when a view raises an exception. ``process_exception()`` should return either ``None`` or an :class:`~django.http.HttpResponse` object. If it returns an :class:`~django.http.HttpResponse` object, the template response and response middleware will be applied and the resulting response returned to the browser. Otherwise, :ref:`default exception handling <error-views>` kicks in."
+    },
+    "target": {
+      "other": "Django anropar ``process_exception()`` när en vy utlöser ett undantag. Metoden ska returnera antingen ``None`` eller ett :class:`~django.http.HttpResponse`-objekt. Om den returnerar ett sådant objekt tillämpas mallsvaret och svarsmellanprogrammen, och det resulterande svaret skickas till webbläsaren. I annat fall används :ref:`standardhantering av undantag <error-views>`."
+    },
+    "previous_target": {
+      "other": "Django anropar ``process_exception()`` när en vy ger upphov till ett undantag. ``process_exception()`` bör returnera antingen ``None`` eller ett :class:`~django.http.HttpResponse`-objekt. Om den returnerar ett :class:`~django.http.HttpResponse`-objekt kommer mallsvaret och svarsmellanvaran att tillämpas och det resulterande svaret returneras till webbläsaren. Annars börjar :ref:`standardhantering av undantag <error-views>` gälla."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9712806d2ac4f1e8dd945da04ef325c5:l:sv",
+    "source": {
+      "other": "Again, middleware are run in reverse order during the response phase, which includes ``process_exception``. If an exception middleware returns a response, the ``process_exception`` methods of the middleware classes above that middleware won't be called at all."
+    },
+    "target": {
+      "other": "Även under svarsfasen körs mellanprogrammen i omvänd ordning, vilket också gäller ``process_exception``. Om ett undantagsmellanprogram returnerar ett svar anropas inte ``process_exception`` i de mellanprogramsklasser som ligger före det."
+    },
+    "previous_target": {
+      "other": "Återigen körs middleware i omvänd ordning under svarsfasen, som inkluderar ``process_exception``. Om en undantagsmellanvara returnerar ett svar, kommer ``process_exception``-metoderna i mellanvaruklasserna ovanför den mellanvaran inte att anropas alls."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f6fd0f9d58dda0019b2481d883bf49b7:l:sv",
+    "source": {
+      "other": "``process_template_response()``"
+    },
+    "target": {
+      "other": "``process_template_response()``"
+    },
+    "previous_target": {
+      "other": "``process_template_response()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:09e71b59f06d37b5b4fbd6a84aca00fc:l:sv",
+    "source": {
+      "other": "``request`` is an :class:`~django.http.HttpRequest` object. ``response`` is the :class:`~django.template.response.TemplateResponse` object (or equivalent) returned by a Django view or by a middleware."
+    },
+    "target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``response`` är ett :class:`~django.template.response.TemplateResponse`-objekt (eller motsvarande) som returnerats av en Django-vy eller ett mellanprogram."
+    },
+    "previous_target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``response`` är :class:`~django.template.response.TemplateResponse`-objektet (eller motsvarande) som returneras av en Django-vy eller av en middleware."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a23155116c6cf8dcc9b4554f10ac6c19:l:sv",
+    "source": {
+      "other": "It must return a response object that implements a ``render`` method. It could alter the given ``response`` by changing ``response.template_name`` and ``response.context_data``, or it could create and return a brand-new :class:`~django.template.response.TemplateResponse` or equivalent."
+    },
+    "target": {
+      "other": "Metoden måste returnera ett svarsobjekt som implementerar metoden ``render``. Den kan ändra det angivna ``response``-objektet genom att ändra ``response.template_name`` och ``response.context_data``, eller skapa och returnera ett nytt :class:`~django.template.response.TemplateResponse`-objekt eller motsvarande."
+    },
+    "previous_target": {
+      "other": "Den måste returnera ett svarsobjekt som implementerar en ``render``-metod. Det kan ändra det givna ``respons`` genom att ändra ``response.template_name`` och ``response.context_data``, eller så kan det skapa och returnera en helt ny :class:`~django.template.response.TemplateResponse` eller motsvarande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2d2b54c4d945b24f35856a05a717e65d:l:sv",
+    "source": {
+      "other": "You don't need to explicitly render responses -- responses will be automatically rendered once all template response middleware has been called."
+    },
+    "target": {
+      "other": "Du behöver inte rendera svaren uttryckligen. De renderas automatiskt när alla mellanprogram för mallsvar har anropats."
+    },
+    "previous_target": {
+      "other": "Du behöver inte uttryckligen rendera svaren - svaren renderas automatiskt när alla middleware för mallsvar har anropats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f8b48ca33811d62e7b12d7b62728769:l:sv",
+    "source": {
+      "other": "Middleware are run in reverse order during the response phase, which includes ``process_template_response()``."
+    },
+    "target": {
+      "other": "Under svarsfasen körs mellanprogrammen i omvänd ordning. Det gäller även ``process_template_response()``."
+    },
+    "previous_target": {
+      "other": "Middleware körs i omvänd ordning under svarsfasen, som inkluderar ``process_template_response()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1b871c98d0b15a81a571d0d9ed79202:l:sv",
+    "source": {
+      "other": "Dealing with streaming responses"
+    },
+    "target": {
+      "other": "Hantera strömmande svar"
+    },
+    "previous_target": {
+      "other": "Hantering av strömmande svar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15307c78995ac9f42057559ebbb2a3e8:l:sv",
+    "source": {
+      "other": "Unlike :class:`~django.http.HttpResponse`, :class:`~django.http.StreamingHttpResponse` does not have a ``content`` attribute. As a result, middleware can no longer assume that all responses will have a ``content`` attribute. If they need access to the content, they must test for streaming responses and adjust their behavior accordingly::"
+    },
+    "target": {
+      "other": "Till skillnad från :class:`~django.http.HttpResponse` har :class:`~django.http.StreamingHttpResponse` inget attribut ``content``. Mellanprogram kan därför inte längre förutsätta att alla svar har attributet ``content``. Om de behöver komma åt innehållet måste de kontrollera om svaret är strömmande och anpassa sitt beteende därefter::"
+    },
+    "previous_target": {
+      "other": "Till skillnad från :class:`~django.http.HttpResponse` har :class:`~django.http.StreamingHttpResponse` inte attributet ``content``. Som ett resultat kan middleware inte längre anta att alla svar kommer att ha ett ``content``-attribut. Om de behöver tillgång till innehållet måste de testa för strömmande svar och justera sitt beteende i enlighet därmed:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62efb3c578a1507082c77ce128e75ea5:l:sv",
+    "source": {
+      "other": "``streaming_content`` should be assumed to be too large to hold in memory. Response middleware may wrap it in a new generator, but must not consume it. Wrapping is typically implemented as follows::"
+    },
+    "target": {
+      "other": "Utgå från att ``streaming_content`` är för stort för att lagras i minnet. Ett svarsmellanprogram får omsluta innehållet i en ny generator, men inte förbruka det. Omslutningen görs vanligtvis så här::"
+    },
+    "previous_target": {
+      "other": "``streaming_content`` bör antas vara för stort för att kunna hållas i minnet. Response middleware kan omsluta det i en ny generator, men får inte konsumera det. Omslag implementeras typiskt på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f14ea017b953323af6d5ca6bfb67ea2c:l:sv",
+    "source": {
+      "other": ":class:`~django.http.StreamingHttpResponse` allows both synchronous and asynchronous iterators. The wrapping function must match. Check :attr:`StreamingHttpResponse.is_async <django.http.StreamingHttpResponse.is_async>` if your middleware needs to support both types of iterator."
+    },
+    "target": {
+      "other": ":class:`~django.http.StreamingHttpResponse` stöder både synkrona och asynkrona iteratorer. Omslutningsfunktionen måste ha motsvarande typ. Kontrollera :attr:`StreamingHttpResponse.is_async <django.http.StreamingHttpResponse.is_async>` om mellanprogrammet ska stödja båda iteratorstyperna."
+    },
+    "previous_target": {
+      "other": ":class:`~django.http.StreamingHttpResponse` tillåter både synkrona och asynkrona iteratorer. Inkapslingsfunktionen måste matcha. Kontrollera :attr:`StreamingHttpResponse.is_async <django.http.StreamingHttpResponse.is_async>` om din mellanvara behöver stödja båda typerna av iteratorer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c788d6cf40db86de9babf9710be79c9a:l:sv",
+    "source": {
+      "other": "Django automatically converts exceptions raised by the view or by middleware into an appropriate HTTP response with an error status code. :ref:`Certain exceptions <error-views>` are converted to 4xx status codes, while an unknown exception is converted to a 500 status code."
+    },
+    "target": {
+      "other": "Django konverterar automatiskt undantag som vyn eller ett mellanprogram utlöser till ett lämpligt HTTP-svar med en felstatuskod. :ref:`Vissa undantag <error-views>` konverteras till statuskoder i 4xx-serien, medan okända undantag konverteras till statuskod 500."
+    },
+    "previous_target": {
+      "other": "Django konverterar automatiskt undantag som tas upp av vyn eller av middleware till ett lämpligt HTTP-svar med en felstatuskod. :ref:`Vissa undantag <error-views>` konverteras till 4xx-statuskoder, medan ett okänt undantag konverteras till en 500-statuskod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3768d8081892c750908a45231ac980ca:l:sv",
+    "source": {
+      "other": "This conversion takes place before and after each middleware (you can think of it as the thin film in between each layer of the onion), so that every middleware can always rely on getting some kind of HTTP response back from calling its ``get_response`` callable. Middleware don't need to worry about wrapping their call to ``get_response`` in a ``try/except`` and handling an exception that might have been raised by a later middleware or the view. Even if the very next middleware in the chain raises an :class:`~django.http.Http404` exception, for example, your middleware won't see that exception; instead it will get an :class:`~django.http.HttpResponse` object with a :attr:`~django.http.HttpResponse.status_code` of 404."
+    },
+    "target": {
+      "other": "Konverteringen sker både före och efter varje mellanprogram (tänk på den som en tunn hinna mellan lökens lager). Därför kan varje mellanprogram räkna med att anropet till dess ``get_response``-anropsbara objekt alltid returnerar någon form av HTTP-svar. Mellanprogram behöver inte omge anropet till ``get_response`` med ``try/except`` för att hantera undantag som ett senare mellanprogram eller vyn kan ha utlöst. Även om nästa mellanprogram i kedjan till exempel utlöser ett :class:`~django.http.Http404`-undantag ser ditt mellanprogram inte undantaget. I stället får det ett :class:`~django.http.HttpResponse`-objekt där :attr:`~django.http.HttpResponse.status_code` är 404."
+    },
+    "previous_target": {
+      "other": "Denna konvertering sker före och efter varje middleware (du kan tänka på det som den tunna filmen mellan varje lager av löken), så att varje middleware alltid kan lita på att få någon form av HTTP-svar tillbaka från anropet till dess ``get_response`` callable. Middleware behöver inte oroa sig för att linda in sitt anrop till ``get_response`` i en ``try/except`` och hantera ett undantag som kan ha uppstått av en senare middleware eller vyn. Även om nästa middleware i kedjan till exempel ger upphov till ett :class:`~django.http.Http404`-undantag, kommer din middleware inte att se det undantaget; istället får den ett :class:`~django.http.HttpResponse`-objekt med en :attr:`~django.http.HttpResponse.status_code` på 404."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ed8f39dea8d676ea7869e0e5140cb04:l:sv",
+    "source": {
+      "other": "You can set :setting:`DEBUG_PROPAGATE_EXCEPTIONS` to ``True`` to skip this conversion and propagate exceptions upward."
+    },
+    "target": {
+      "other": "Ange :setting:`DEBUG_PROPAGATE_EXCEPTIONS` som ``True`` om du vill hoppa över konverteringen och låta undantagen fortplantas uppåt."
+    },
+    "previous_target": {
+      "other": "Du kan sätta :setting:`DEBUG_PROPAGATE_EXCEPTIONS` till ``True`` för att hoppa över denna konvertering och sprida undantag uppåt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:855ea36cc0a32cf27fbdc7b599f39127:l:sv",
+    "source": {
+      "other": "Middleware can support any combination of synchronous and asynchronous requests. Django will adapt requests to fit the middleware's requirements if it cannot support both, but at a performance penalty."
+    },
+    "target": {
+      "other": "Mellanprogram kan stödja valfri kombination av synkrona och asynkrona begäranden. Om ett mellanprogram inte stöder båda anpassar Django begärandena efter dess krav, men det försämrar prestandan."
+    },
+    "previous_target": {
+      "other": "Middleware kan stödja alla kombinationer av synkrona och asynkrona förfrågningar. Django kommer att anpassa förfrågningar för att passa mellanvarans krav om det inte kan stödja båda, men med en prestandaförlust."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:381f95d5e07cada6188dfa20ae4d562c:l:sv",
+    "source": {
+      "other": "By default, Django assumes that your middleware is capable of handling only synchronous requests. To change these assumptions, set the following attributes on your middleware factory function or class:"
+    },
+    "target": {
+      "other": "Som standard antar Django att mellanprogrammet bara kan hantera synkrona begäranden. Ändra detta genom att ange följande attribut i mellanprogramsfabrikens funktion eller klass:"
+    },
+    "previous_target": {
+      "other": "Som standard antar Django att din middleware endast kan hantera synkrona förfrågningar. För att ändra dessa antaganden, ställ in följande attribut på din middleware fabriksfunktion eller klass:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4811211da537dc120793d0b9fc544804:l:sv",
+    "source": {
+      "other": "``sync_capable`` is a boolean indicating if the middleware can handle synchronous requests. Defaults to ``True``."
+    },
+    "target": {
+      "other": "``sync_capable`` är ett booleskt värde som anger om mellanprogrammet kan hantera synkrona begäranden. Standardvärdet är ``True``."
+    },
+    "previous_target": {
+      "other": "``sync_capable`` är en boolean som anger om mellanvaran kan hantera synkrona förfrågningar. Standardvärdet är ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03e038903ddcf2e65edad9ae5858cddf:l:sv",
+    "source": {
+      "other": "``async_capable`` is a boolean indicating if the middleware can handle asynchronous requests. Defaults to ``False``."
+    },
+    "target": {
+      "other": "``async_capable`` är ett booleskt värde som anger om mellanprogrammet kan hantera asynkrona begäranden. Standardvärdet är ``False``."
+    },
+    "previous_target": {
+      "other": "``async_capable`` är en boolean som anger om mellanvaran kan hantera asynkrona förfrågningar. Standardvärdet är ``False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6eef830e72ffa5514cf839167ee613fe:l:sv",
+    "source": {
+      "other": "If your middleware has both ``sync_capable = True`` and ``async_capable = True``, then Django will pass it the request without converting it. In this case, you can work out if your middleware will receive async requests by checking if the ``get_response`` object you are passed is a coroutine function, using ``inspect.iscoroutinefunction``."
+    },
+    "target": {
+      "other": "Om mellanprogrammet har både ``sync_capable = True`` och ``async_capable = True`` skickar Django begäran till det utan att konvertera den. Du kan avgöra om mellanprogrammet tar emot asynkrona begäranden genom att kontrollera om objektet ``get_response`` som skickats till det är en koroutinfunktion med ``inspect.iscoroutinefunction``."
+    },
+    "previous_target": {
+      "other": "Om din middleware både har ``sync_capable = True`` och ``async_capable = True`` skickar Django begäran till den utan konvertering. I det fallet kan du avgöra om middlewaren tar emot asynkrona begäranden genom att kontrollera om objektet ``get_response`` som du får är en korutinfunktion, med ``inspect.iscoroutinefunction``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:07dd72614c13951a8bacde1ae401279b:l:sv",
+    "source": {
+      "other": "The ``django.utils.decorators`` module contains :func:`~django.utils.decorators.sync_only_middleware`, :func:`~django.utils.decorators.async_only_middleware`, and :func:`~django.utils.decorators.sync_and_async_middleware` decorators that allow you to apply these flags to middleware factory functions."
+    },
+    "target": {
+      "other": "Modulen ``django.utils.decorators`` innehåller dekoratorerna :func:`~django.utils.decorators.sync_only_middleware`, :func:`~django.utils.decorators.async_only_middleware` och :func:`~django.utils.decorators.sync_and_async_middleware`. De låter dig tillämpa dessa flaggor på mellanprogramsfunktioner."
+    },
+    "previous_target": {
+      "other": "Modulen ``django.utils.decorators`` innehåller :func:`~django.utils.decorators.sync_only_middleware`, :func:`~django.utils.decorators.async_only_middleware`, och :func:`~django.utils.decorators.sync_and_async_middleware` decorators som låter dig tillämpa dessa flaggor på middleware-fabriksfunktioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:73a3b24b94725355faea0996d750a3ca:l:sv",
+    "source": {
+      "other": "The returned callable must match the sync or async nature of the ``get_response`` method. If you have an asynchronous ``get_response``, you must return a coroutine function (``async def``)."
+    },
+    "target": {
+      "other": "Det returnerade anropsbara objektet måste motsvara om metoden ``get_response`` är synkron eller asynkron. Om ``get_response`` är asynkron måste du returnera en koroutinfunktion (``async def``)."
+    },
+    "previous_target": {
+      "other": "Den returnerade callable måste matcha sync- eller async-karaktären hos ``get_response``-metoden. Om du har en asynkron ``get_response`` måste du returnera en coroutine-funktion (``async def``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:666c80b3c1d551fa6698867ed2a6267c:l:sv",
+    "source": {
+      "other": "The :class:`~django.middleware.csrf.CsrfViewMiddleware` class can be considered an exception, as it provides the :func:`~django.views.decorators.csrf.csrf_exempt` and :func:`~django.views.decorators.csrf.csrf_protect` decorators which allow views to explicitly control at what point the CSRF validation should occur."
+    },
+    "target": {
+      "other": "Klassen :class:`~django.middleware.csrf.CsrfViewMiddleware` är ett undantag. Den tillhandahåller dekoratorerna :func:`~django.views.decorators.csrf.csrf_exempt` och :func:`~django.views.decorators.csrf.csrf_protect`, som låter vyer uttryckligen styra när CSRF-valideringen ska utföras."
+    },
+    "previous_target": {
+      "other": "Klassen :class:`~django.middleware.csrf.CsrfViewMiddleware` kan betraktas som ett undantag, eftersom den tillhandahåller dekoratorerna :func:`~django.views.decorators.csrf.csrf_exempt` och :func:`~django.views.decorators.csrf.csrf_protect` som gör det möjligt för vyer att uttryckligen styra vid vilken tidpunkt CSRF-valideringen ska ske."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e3d6e4290784b01e69f46a5a05c9009b:l:sv",
+    "source": {
+      "other": "``process_exception()``"
+    },
+    "target": {
+      "other": "``process_exception()``"
+    },
+    "previous_target": {
+      "other": "``process_exception()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:349d5318017891628c87bfb80bd08840:l:sv",
+    "source": {
+      "other": "``request`` is an :class:`~django.http.HttpRequest` object. ``exception`` is an ``Exception`` object raised by the view function."
+    },
+    "target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``exception`` är ett ``Exception``-objekt som vyn har utlöst."
+    },
+    "previous_target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest` objekt. ``exception`` är ett ``Exception`` objekt som tas upp av view funktionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:add1ff0c06f2d5dfcd224a2bd222f88a:l:sv",
+    "source": {
+      "other": "Django calls ``process_exception()`` when a view raises an exception. ``process_exception()`` should return either ``None`` or an :class:`~django.http.HttpResponse` object. If it returns an :class:`~django.http.HttpResponse` object, the template response and response middleware will be applied and the resulting response returned to the browser. Otherwise, :ref:`default exception handling <error-views>` kicks in."
+    },
+    "target": {
+      "other": "Django anropar ``process_exception()`` när en vy utlöser ett undantag. Metoden ska returnera antingen ``None`` eller ett :class:`~django.http.HttpResponse`-objekt. Om den returnerar ett sådant objekt tillämpas mallsvaret och svarsmellanprogrammen, och det resulterande svaret skickas till webbläsaren. I annat fall används :ref:`standardhantering av undantag <error-views>`."
+    },
+    "previous_target": {
+      "other": "Django anropar ``process_exception()`` när en vy ger upphov till ett undantag. ``process_exception()`` bör returnera antingen ``None`` eller ett :class:`~django.http.HttpResponse`-objekt. Om den returnerar ett :class:`~django.http.HttpResponse`-objekt kommer mallsvaret och svarsmellanvaran att tillämpas och det resulterande svaret returneras till webbläsaren. Annars börjar :ref:`standardhantering av undantag <error-views>` gälla."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9712806d2ac4f1e8dd945da04ef325c5:l:sv",
+    "source": {
+      "other": "Again, middleware are run in reverse order during the response phase, which includes ``process_exception``. If an exception middleware returns a response, the ``process_exception`` methods of the middleware classes above that middleware won't be called at all."
+    },
+    "target": {
+      "other": "Även under svarsfasen körs mellanprogrammen i omvänd ordning, vilket också gäller ``process_exception``. Om ett undantagsmellanprogram returnerar ett svar anropas inte ``process_exception`` i de mellanprogramsklasser som ligger före det."
+    },
+    "previous_target": {
+      "other": "Återigen körs middleware i omvänd ordning under svarsfasen, som inkluderar ``process_exception``. Om en undantagsmellanvara returnerar ett svar, kommer ``process_exception``-metoderna i mellanvaruklasserna ovanför den mellanvaran inte att anropas alls."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f6fd0f9d58dda0019b2481d883bf49b7:l:sv",
+    "source": {
+      "other": "``process_template_response()``"
+    },
+    "target": {
+      "other": "``process_template_response()``"
+    },
+    "previous_target": {
+      "other": "``process_template_response()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:09e71b59f06d37b5b4fbd6a84aca00fc:l:sv",
+    "source": {
+      "other": "``request`` is an :class:`~django.http.HttpRequest` object. ``response`` is the :class:`~django.template.response.TemplateResponse` object (or equivalent) returned by a Django view or by a middleware."
+    },
+    "target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``response`` är ett :class:`~django.template.response.TemplateResponse`-objekt (eller motsvarande) som returnerats av en Django-vy eller ett mellanprogram."
+    },
+    "previous_target": {
+      "other": "``request`` är ett :class:`~django.http.HttpRequest`-objekt. ``response`` är :class:`~django.template.response.TemplateResponse`-objektet (eller motsvarande) som returneras av en Django-vy eller av en middleware."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a23155116c6cf8dcc9b4554f10ac6c19:l:sv",
+    "source": {
+      "other": "It must return a response object that implements a ``render`` method. It could alter the given ``response`` by changing ``response.template_name`` and ``response.context_data``, or it could create and return a brand-new :class:`~django.template.response.TemplateResponse` or equivalent."
+    },
+    "target": {
+      "other": "Metoden måste returnera ett svarsobjekt som implementerar metoden ``render``. Den kan ändra det angivna ``response``-objektet genom att ändra ``response.template_name`` och ``response.context_data``, eller skapa och returnera ett nytt :class:`~django.template.response.TemplateResponse`-objekt eller motsvarande."
+    },
+    "previous_target": {
+      "other": "Den måste returnera ett svarsobjekt som implementerar en ``render``-metod. Det kan ändra det givna ``respons`` genom att ändra ``response.template_name`` och ``response.context_data``, eller så kan det skapa och returnera en helt ny :class:`~django.template.response.TemplateResponse` eller motsvarande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2d2b54c4d945b24f35856a05a717e65d:l:sv",
+    "source": {
+      "other": "You don't need to explicitly render responses -- responses will be automatically rendered once all template response middleware has been called."
+    },
+    "target": {
+      "other": "Du behöver inte rendera svaren uttryckligen. De renderas automatiskt när alla mellanprogram för mallsvar har anropats."
+    },
+    "previous_target": {
+      "other": "Du behöver inte uttryckligen rendera svaren - svaren renderas automatiskt när alla middleware för mallsvar har anropats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f8b48ca33811d62e7b12d7b62728769:l:sv",
+    "source": {
+      "other": "Middleware are run in reverse order during the response phase, which includes ``process_template_response()``."
+    },
+    "target": {
+      "other": "Under svarsfasen körs mellanprogrammen i omvänd ordning. Det gäller även ``process_template_response()``."
+    },
+    "previous_target": {
+      "other": "Middleware körs i omvänd ordning under svarsfasen, som inkluderar ``process_template_response()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1b871c98d0b15a81a571d0d9ed79202:l:sv",
+    "source": {
+      "other": "Dealing with streaming responses"
+    },
+    "target": {
+      "other": "Hantera strömmande svar"
+    },
+    "previous_target": {
+      "other": "Hantering av strömmande svar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15307c78995ac9f42057559ebbb2a3e8:l:sv",
+    "source": {
+      "other": "Unlike :class:`~django.http.HttpResponse`, :class:`~django.http.StreamingHttpResponse` does not have a ``content`` attribute. As a result, middleware can no longer assume that all responses will have a ``content`` attribute. If they need access to the content, they must test for streaming responses and adjust their behavior accordingly::"
+    },
+    "target": {
+      "other": "Till skillnad från :class:`~django.http.HttpResponse` har :class:`~django.http.StreamingHttpResponse` inget attribut ``content``. Mellanprogram kan därför inte längre förutsätta att alla svar har attributet ``content``. Om de behöver komma åt innehållet måste de kontrollera om svaret är strömmande och anpassa sitt beteende därefter::"
+    },
+    "previous_target": {
+      "other": "Till skillnad från :class:`~django.http.HttpResponse` har :class:`~django.http.StreamingHttpResponse` inte attributet ``content``. Som ett resultat kan middleware inte längre anta att alla svar kommer att ha ett ``content``-attribut. Om de behöver tillgång till innehållet måste de testa för strömmande svar och justera sitt beteende i enlighet därmed:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62efb3c578a1507082c77ce128e75ea5:l:sv",
+    "source": {
+      "other": "``streaming_content`` should be assumed to be too large to hold in memory. Response middleware may wrap it in a new generator, but must not consume it. Wrapping is typically implemented as follows::"
+    },
+    "target": {
+      "other": "Utgå från att ``streaming_content`` är för stort för att lagras i minnet. Ett svarsmellanprogram får omsluta innehållet i en ny generator, men inte förbruka det. Omslutningen görs vanligtvis så här::"
+    },
+    "previous_target": {
+      "other": "``streaming_content`` bör antas vara för stort för att kunna hållas i minnet. Response middleware kan omsluta det i en ny generator, men får inte konsumera det. Omslag implementeras typiskt på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f14ea017b953323af6d5ca6bfb67ea2c:l:sv",
+    "source": {
+      "other": ":class:`~django.http.StreamingHttpResponse` allows both synchronous and asynchronous iterators. The wrapping function must match. Check :attr:`StreamingHttpResponse.is_async <django.http.StreamingHttpResponse.is_async>` if your middleware needs to support both types of iterator."
+    },
+    "target": {
+      "other": ":class:`~django.http.StreamingHttpResponse` stöder både synkrona och asynkrona iteratorer. Omslutningsfunktionen måste ha motsvarande typ. Kontrollera :attr:`StreamingHttpResponse.is_async <django.http.StreamingHttpResponse.is_async>` om mellanprogrammet ska stödja båda iteratorstyperna."
+    },
+    "previous_target": {
+      "other": ":class:`~django.http.StreamingHttpResponse` tillåter både synkrona och asynkrona iteratorer. Inkapslingsfunktionen måste matcha. Kontrollera :attr:`StreamingHttpResponse.is_async <django.http.StreamingHttpResponse.is_async>` om din mellanvara behöver stödja båda typerna av iteratorer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c788d6cf40db86de9babf9710be79c9a:l:sv",
+    "source": {
+      "other": "Django automatically converts exceptions raised by the view or by middleware into an appropriate HTTP response with an error status code. :ref:`Certain exceptions <error-views>` are converted to 4xx status codes, while an unknown exception is converted to a 500 status code."
+    },
+    "target": {
+      "other": "Django konverterar automatiskt undantag som vyn eller ett mellanprogram utlöser till ett lämpligt HTTP-svar med en felstatuskod. :ref:`Vissa undantag <error-views>` konverteras till statuskoder i 4xx-serien, medan okända undantag konverteras till statuskod 500."
+    },
+    "previous_target": {
+      "other": "Django konverterar automatiskt undantag som tas upp av vyn eller av middleware till ett lämpligt HTTP-svar med en felstatuskod. :ref:`Vissa undantag <error-views>` konverteras till 4xx-statuskoder, medan ett okänt undantag konverteras till en 500-statuskod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3768d8081892c750908a45231ac980ca:l:sv",
+    "source": {
+      "other": "This conversion takes place before and after each middleware (you can think of it as the thin film in between each layer of the onion), so that every middleware can always rely on getting some kind of HTTP response back from calling its ``get_response`` callable. Middleware don't need to worry about wrapping their call to ``get_response`` in a ``try/except`` and handling an exception that might have been raised by a later middleware or the view. Even if the very next middleware in the chain raises an :class:`~django.http.Http404` exception, for example, your middleware won't see that exception; instead it will get an :class:`~django.http.HttpResponse` object with a :attr:`~django.http.HttpResponse.status_code` of 404."
+    },
+    "target": {
+      "other": "Konverteringen sker både före och efter varje mellanprogram (tänk på den som en tunn hinna mellan lökens lager). Därför kan varje mellanprogram räkna med att anropet till dess ``get_response``-anropsbara objekt alltid returnerar någon form av HTTP-svar. Mellanprogram behöver inte omge anropet till ``get_response`` med ``try/except`` för att hantera undantag som ett senare mellanprogram eller vyn kan ha utlöst. Även om nästa mellanprogram i kedjan till exempel utlöser ett :class:`~django.http.Http404`-undantag ser ditt mellanprogram inte undantaget. I stället får det ett :class:`~django.http.HttpResponse`-objekt där :attr:`~django.http.HttpResponse.status_code` är 404."
+    },
+    "previous_target": {
+      "other": "Denna konvertering sker före och efter varje middleware (du kan tänka på det som den tunna filmen mellan varje lager av löken), så att varje middleware alltid kan lita på att få någon form av HTTP-svar tillbaka från anropet till dess ``get_response`` callable. Middleware behöver inte oroa sig för att linda in sitt anrop till ``get_response`` i en ``try/except`` och hantera ett undantag som kan ha uppstått av en senare middleware eller vyn. Även om nästa middleware i kedjan till exempel ger upphov till ett :class:`~django.http.Http404`-undantag, kommer din middleware inte att se det undantaget; istället får den ett :class:`~django.http.HttpResponse`-objekt med en :attr:`~django.http.HttpResponse.status_code` på 404."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ed8f39dea8d676ea7869e0e5140cb04:l:sv",
+    "source": {
+      "other": "You can set :setting:`DEBUG_PROPAGATE_EXCEPTIONS` to ``True`` to skip this conversion and propagate exceptions upward."
+    },
+    "target": {
+      "other": "Ange :setting:`DEBUG_PROPAGATE_EXCEPTIONS` som ``True`` om du vill hoppa över konverteringen och låta undantagen fortplantas uppåt."
+    },
+    "previous_target": {
+      "other": "Du kan sätta :setting:`DEBUG_PROPAGATE_EXCEPTIONS` till ``True`` för att hoppa över denna konvertering och sprida undantag uppåt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:855ea36cc0a32cf27fbdc7b599f39127:l:sv",
+    "source": {
+      "other": "Middleware can support any combination of synchronous and asynchronous requests. Django will adapt requests to fit the middleware's requirements if it cannot support both, but at a performance penalty."
+    },
+    "target": {
+      "other": "Mellanprogram kan stödja valfri kombination av synkrona och asynkrona begäranden. Om ett mellanprogram inte stöder båda anpassar Django begärandena efter dess krav, men det försämrar prestandan."
+    },
+    "previous_target": {
+      "other": "Middleware kan stödja alla kombinationer av synkrona och asynkrona förfrågningar. Django kommer att anpassa förfrågningar för att passa mellanvarans krav om det inte kan stödja båda, men med en prestandaförlust."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:381f95d5e07cada6188dfa20ae4d562c:l:sv",
+    "source": {
+      "other": "By default, Django assumes that your middleware is capable of handling only synchronous requests. To change these assumptions, set the following attributes on your middleware factory function or class:"
+    },
+    "target": {
+      "other": "Som standard antar Django att mellanprogrammet bara kan hantera synkrona begäranden. Ändra detta genom att ange följande attribut i mellanprogramsfabrikens funktion eller klass:"
+    },
+    "previous_target": {
+      "other": "Som standard antar Django att din middleware endast kan hantera synkrona förfrågningar. För att ändra dessa antaganden, ställ in följande attribut på din middleware fabriksfunktion eller klass:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4811211da537dc120793d0b9fc544804:l:sv",
+    "source": {
+      "other": "``sync_capable`` is a boolean indicating if the middleware can handle synchronous requests. Defaults to ``True``."
+    },
+    "target": {
+      "other": "``sync_capable`` är ett booleskt värde som anger om mellanprogrammet kan hantera synkrona begäranden. Standardvärdet är ``True``."
+    },
+    "previous_target": {
+      "other": "``sync_capable`` är en boolean som anger om mellanvaran kan hantera synkrona förfrågningar. Standardvärdet är ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03e038903ddcf2e65edad9ae5858cddf:l:sv",
+    "source": {
+      "other": "``async_capable`` is a boolean indicating if the middleware can handle asynchronous requests. Defaults to ``False``."
+    },
+    "target": {
+      "other": "``async_capable`` är ett booleskt värde som anger om mellanprogrammet kan hantera asynkrona begäranden. Standardvärdet är ``False``."
+    },
+    "previous_target": {
+      "other": "``async_capable`` är en boolean som anger om mellanvaran kan hantera asynkrona förfrågningar. Standardvärdet är ``False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6eef830e72ffa5514cf839167ee613fe:l:sv",
+    "source": {
+      "other": "If your middleware has both ``sync_capable = True`` and ``async_capable = True``, then Django will pass it the request without converting it. In this case, you can work out if your middleware will receive async requests by checking if the ``get_response`` object you are passed is a coroutine function, using ``inspect.iscoroutinefunction``."
+    },
+    "target": {
+      "other": "Om mellanprogrammet har både ``sync_capable = True`` och ``async_capable = True`` skickar Django begäran till det utan att konvertera den. Du kan avgöra om mellanprogrammet tar emot asynkrona begäranden genom att kontrollera om objektet ``get_response`` som skickats till det är en koroutinfunktion med ``inspect.iscoroutinefunction``."
+    },
+    "previous_target": {
+      "other": "Om din middleware både har ``sync_capable = True`` och ``async_capable = True`` skickar Django begäran till den utan konvertering. I det fallet kan du avgöra om middlewaren tar emot asynkrona begäranden genom att kontrollera om objektet ``get_response`` som du får är en korutinfunktion, med ``inspect.iscoroutinefunction``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:07dd72614c13951a8bacde1ae401279b:l:sv",
+    "source": {
+      "other": "The ``django.utils.decorators`` module contains :func:`~django.utils.decorators.sync_only_middleware`, :func:`~django.utils.decorators.async_only_middleware`, and :func:`~django.utils.decorators.sync_and_async_middleware` decorators that allow you to apply these flags to middleware factory functions."
+    },
+    "target": {
+      "other": "Modulen ``django.utils.decorators`` innehåller dekoratorerna :func:`~django.utils.decorators.sync_only_middleware`, :func:`~django.utils.decorators.async_only_middleware` och :func:`~django.utils.decorators.sync_and_async_middleware`. De låter dig tillämpa dessa flaggor på mellanprogramsfunktioner."
+    },
+    "previous_target": {
+      "other": "Modulen ``django.utils.decorators`` innehåller :func:`~django.utils.decorators.sync_only_middleware`, :func:`~django.utils.decorators.async_only_middleware`, och :func:`~django.utils.decorators.sync_and_async_middleware` decorators som låter dig tillämpa dessa flaggor på middleware-fabriksfunktioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:73a3b24b94725355faea0996d750a3ca:l:sv",
+    "source": {
+      "other": "The returned callable must match the sync or async nature of the ``get_response`` method. If you have an asynchronous ``get_response``, you must return a coroutine function (``async def``)."
+    },
+    "target": {
+      "other": "Det returnerade anropsbara objektet måste motsvara om metoden ``get_response`` är synkron eller asynkron. Om ``get_response`` är asynkron måste du returnera en koroutinfunktion (``async def``)."
+    },
+    "previous_target": {
+      "other": "Den returnerade callable måste matcha sync- eller async-karaktären hos ``get_response``-metoden. Om du har en asynkron ``get_response`` måste du returnera en coroutine-funktion (``async def``)."
+    },
+    "readback_verified": true
   }
 ]
