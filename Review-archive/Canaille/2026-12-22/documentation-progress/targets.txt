@@ -148,6 +148,56 @@ SCIM-servern returnerar inte längre felet ``invalidSyntax`` när en användare 
 [0.2.2] – 2026-03-20
 ``ui_locales_supported`` i OIDC:s välkända metadata använder nu BCP 47-språktaggar (bindestreck) i stället för POSIX-lokalkoder (understreck).
 [0.2.1] – 2026-02-25
+Åtgärda valet av algoritm när JWT utfärdas.
+[0.2.0] – 2026-02-25
+CORS-stöd för OIDC- och SCIM-ändpunkter. :issue:`332`
+Stöd för OIDC-anspråket ``amr``. :issue:`302`
+Serverbaserade sessioner.
+CAPTCHA-skydd. :issue:`211` :pr:`310`
+Stöd för Python 3.14. :pr:`313`
+Integrationstester. :issue:`320`
+Begäranden omdirigeras till ``SERVER_NAME`` när HTTP-huvudet Host inte matchar.
+Implementering av WebAuthn som autentiseringsfaktor. :issue:`296`
+CSP-överträdelse orsakad av Fomantic-UI:s infogade formatmallar.
+LDAP: OTP-funktionen inaktiveras nu när OTP-modulen inte har lästs in i OpenLDAP.
+LDAP: ``PostReadControl`` begär bara attribut som finns i LDAP-schemat.
+Lösenordsåterställning kan inte längre kringgå MFA.
+Användarnamn visas inte i foto-URL:er.
+Saknade Babel-data inkluderas nu i den binära PyInstaller-filen. :issue:`318`
+Signering av ID-token väljer nu en nyckel som är kompatibel med klientens ``id_token_signed_response_alg``.
+Anspråk på signeringsalgoritmer i OIDC-discovery beräknas nu dynamiskt utifrån servernycklarna. :issue:`323`
+Gör RSA-nycklar obligatoriska.
+När parametern scope utelämnas från auktoriseringsbegäranden används klientens konfigurerade omfång som standard.
+Automatisk fokusering på lösenordsfältet. :issue:`325`
+Fel vid fotoöverföring. :issue:`327`
+Inaktivera HTMX-boostning för omdirigeringar efter omdirigeringar. :issue:`334`
+Åtgärda att HTMX återställer inmatningsfält. :issue:`335`
+[0.1.0] – 2025-11-13
+Flera kontosessioner. :issue:`100`
+[0.0.89] – 2025-11-12
+Knapp för att visa och dölja lösenord. :issue:`160`
+Korrigerad hantering av proxyhuvuden så att HTTPS-URL:er genereras korrekt bakom omvända proxyservrar.
+[0.0.88] – 2025-11-06
+Stödet för strängvärdet ``JWKS`` i konfigurationen återställdes.
+Stöd för OIDC-parametern ``ui_locales``. :issue:`108`
+[0.0.87] – 2025-11-02
+``DYNAMIC_CLIENT_REGISTRATION_TOKENS`` har tagits bort och ersatts med JWT-token.
+Behörigheten ``MANAGE_GROUPS`` har bytt namn till ``MANAGE_ALL_GROUPS``.
+Miljövariabeln ``CONFIG`` har bytt namn till ``CANAILLE_CONFIG``.
+Miljövariabeln ``ENV_FILE`` har bytt namn till ``CANAILLE_ENV``.
+Hantering av grupper per användare. :issue:`95` :pr:`299`
+Konfigurationsparametern ``OTP_LIFETIME``.
+Konfigurationsparametern ``TOTP_LIFETIME``.
+Arbetsprocess för långvariga åtgärder. :issue:`251` :pr:`300`
+Automatisk ifyllning av lösenord.
+Läs in CLI villkorligt för att undvika krascher när valfria beroenden saknas.
+Ta bort ``DYNAMIC_CLIENT_REGISTRATION_TOKENS`` och ersätt det med JWT-token. :issue:`272`
+Byt namn på ``CONFIG`` till ``CANAILLE_CONFIG`` och på ``ENV_FILE`` till ``CANAILLE_ENV`` för enhetlighet.
+Ta bort webbgränssnittet för att visa auktoriseringskoder.
+[0.0.86] – 2025-09-30
+Start av Hypercorn med proxyinställningar aktiverade.
+[0.0.85] – 2025-09-25
+Hypercorn kan konfigureras med miljövariabler, en konfigurationsfil eller CLI-argument. :issue:`280` :pr:`297`
 Dokumentation
 Redigera grupp
 Lås konto
