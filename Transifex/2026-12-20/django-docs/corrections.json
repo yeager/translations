@@ -220203,5 +220203,304 @@
       "other": "Deserialisering av objekt utan primärnyckel kontrollerar alltid om modellens manager har en ``get_by_natural_key()``-metod och om så är fallet används den för att fylla i det deserialiserade objektets primärnyckel."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c242e26a5ee91ca1d6a8f98839cb16d8:l:sv",
+    "source": {
+      "other": "Serialization of natural keys"
+    },
+    "target": {
+      "other": "Serialisera naturliga nycklar"
+    },
+    "previous_target": {
+      "other": "Serialisering av naturliga nycklar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a942ac7a67c10bb238ca16ac29fe7779:l:sv",
+    "source": {
+      "other": "So how do you get Django to emit a natural key when serializing an object? Firstly, you need to add another method -- this time to the model itself::"
+    },
+    "target": {
+      "other": "Hur får du Django att använda en naturlig nyckel när ett objekt serialiseras? Lägg först till ytterligare en metod, den här gången i själva modellen::"
+    },
+    "previous_target": {
+      "other": "Så hur får man Django att ge ut en naturlig nyckel när man serialiserar ett objekt? För det första måste du lägga till en annan metod - den här gången till själva modellen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ec95f4f96148a258b47126c0aef09a5:l:sv",
+    "source": {
+      "other": "That method should always return a natural key tuple -- in this example, ``(first name, last name)``. Then, when you call ``serializers.serialize()``, you provide ``use_natural_foreign_keys=True`` or ``use_natural_primary_keys=True`` arguments:"
+    },
+    "target": {
+      "other": "Metoden ska alltid returnera en tupel med naturliga nycklar – i det här exemplet ``(förnamn, efternamn)``. Ange sedan argumentet ``use_natural_foreign_keys=True`` eller ``use_natural_primary_keys=True`` när du anropar ``serializers.serialize()``:"
+    },
+    "previous_target": {
+      "other": "Den metoden ska alltid returnera en tupel med naturliga nycklar - i det här exemplet ``(förnamn, efternamn)``. När du sedan anropar ``serializers.serialize()`` ger du argumenten ``use_natural_foreign_keys=True`` eller ``use_natural_primary_keys=True``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2246e2de8205e10f01cbf40f421ee34d:l:sv",
+    "source": {
+      "other": "When ``use_natural_foreign_keys=True`` is specified, Django will use the ``natural_key()`` method to serialize any foreign key reference to objects of the type that defines the method."
+    },
+    "target": {
+      "other": "När du anger ``use_natural_foreign_keys=True`` använder Django metoden ``natural_key()`` för att serialisera alla främmande nyckelreferenser till objekt av en typ som definierar metoden."
+    },
+    "previous_target": {
+      "other": "När ``use_natural_foreign_keys=True`` anges kommer Django att använda metoden ``natural_key()`` för att serialisera alla främmande nyckelreferenser till objekt av den typ som definierar metoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6adc3d4a3fe50c2bff8a089997280c13:l:sv",
+    "source": {
+      "other": "When ``use_natural_primary_keys=True`` is specified, Django will not provide the primary key in the serialized data of this object since it can be calculated during deserialization::"
+    },
+    "target": {
+      "other": "När du anger ``use_natural_primary_keys=True`` tar Django inte med objektets primärnyckel i de serialiserade data, eftersom den kan beräknas vid deserialiseringen::"
+    },
+    "previous_target": {
+      "other": "När ``use_natural_primary_keys=True`` anges kommer Django inte att tillhandahålla den primära nyckeln i de serialiserade data för detta objekt eftersom den kan beräknas under deserialisering::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f8dc000656b3acdff373c795daab5c34:l:sv",
+    "source": {
+      "other": "This can be useful when you need to load serialized data into an existing database and you cannot guarantee that the serialized primary key value is not already in use, and do not need to ensure that deserialized objects retain the same primary keys."
+    },
+    "target": {
+      "other": "Det kan vara användbart när du läser in serialiserade data i en befintlig databas och inte kan garantera att primärnyckelvärdet inte redan används. Det passar också när deserialiserade objekt inte behöver behålla samma primärnycklar."
+    },
+    "previous_target": {
+      "other": "Detta kan vara användbart när du behöver ladda serialiserade data i en befintlig databas och du inte kan garantera att det serialiserade primärnyckelvärdet inte redan används, och inte behöver säkerställa att deserialiserade objekt behåller samma primärnycklar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2150509b97015a69a424147dbaca3cf4:l:sv",
+    "source": {
+      "other": "If you are using :djadmin:`dumpdata` to generate serialized data, use the :option:`dumpdata --natural-foreign` and :option:`dumpdata --natural-primary` command line flags to generate natural keys."
+    },
+    "target": {
+      "other": "Om du använder :djadmin:`dumpdata` för att skapa serialiserade data anger du kommandoradsflaggorna :option:`dumpdata --natural-foreign` och :option:`dumpdata --natural-primary` för att skapa naturliga nycklar."
+    },
+    "previous_target": {
+      "other": "Om du använder :djadmin:`dumpdata` för att generera serialiserade data kan du använda kommandoradsflaggorna :option:`dumpdata --natural-foreign` och :option:`dumpdata --natural-primary` för att generera naturliga nycklar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:208d9371b4fe511c0ecc29d73288bb9a:l:sv",
+    "source": {
+      "other": "You don't need to define both ``natural_key()`` and ``get_by_natural_key()``. If you don't want Django to output natural keys during serialization, but you want to retain the ability to load natural keys, then you can opt to not implement the ``natural_key()`` method."
+    },
+    "target": {
+      "other": "Du behöver inte definiera både ``natural_key()`` och ``get_by_natural_key()``. Om du vill kunna läsa in naturliga nycklar men inte vill att Django ska skriva ut dem vid serialisering kan du utelämna metoden ``natural_key()``."
+    },
+    "previous_target": {
+      "other": "Du behöver inte definiera både ``natural_key()`` och ``get_by_natural_key()``. Om du inte vill att Django ska mata ut naturliga nycklar under serialisering, men du vill behålla möjligheten att ladda naturliga nycklar, kan du välja att inte implementera metoden ``natural_key()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9aa7b52552ca2efe1ad6a6ae62a06879:l:sv",
+    "source": {
+      "other": "Conversely, if (for some strange reason) you want Django to output natural keys during serialization, but *not* be able to load those key values, just don't define the ``get_by_natural_key()`` method."
+    },
+    "target": {
+      "other": "Om du av någon anledning vill att Django ska skriva ut naturliga nycklar vid serialisering, men *inte* kunna läsa in dem, utelämnar du metoden ``get_by_natural_key()``."
+    },
+    "previous_target": {
+      "other": "Omvänt, om du (av någon konstig anledning) vill att Django ska mata ut naturliga nycklar under serialisering, men *inte* kunna ladda dessa nyckelvärden, definierar du bara inte metoden ``get_by_natural_key()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e1f0f4b1f1ef80964b7e905b88e68f5:l:sv",
+    "source": {
+      "other": "Natural keys and forward references"
+    },
+    "target": {
+      "other": "Naturliga nycklar och framåtreferenser"
+    },
+    "previous_target": {
+      "other": "Naturliga nycklar och framåtriktade referenser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1e3f7a4e993581dc464c73935f3ff538:l:sv",
+    "source": {
+      "other": "Sometimes when you use :ref:`natural foreign keys <topics-serialization-natural-keys>` you'll need to deserialize data where an object has a foreign key referencing another object that hasn't yet been deserialized. This is called a \"forward reference\"."
+    },
+    "target": {
+      "other": "När du använder :ref:`naturliga främmande nycklar <topics-serialization-natural-keys>` kan du behöva deserialisera data där ett objekt har en främmande nyckel till ett annat objekt som ännu inte har deserialiserats. Det kallas en ”framåtreferens”."
+    },
+    "previous_target": {
+      "other": "Ibland när du använder :ref:`natural foreign keys <topics-serialization-natural-keys>` behöver du deserialisera data där ett objekt har en främmande nyckel som refererar till ett annat objekt som ännu inte har deserialiserats. Detta kallas för en \"framåtriktad referens\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65ada2f7c4134eedec88fc12dd24fe02:l:sv",
+    "source": {
+      "other": "For instance, suppose you have the following objects in your fixture::"
+    },
+    "target": {
+      "other": "Anta till exempel att fixturen innehåller följande objekt::"
+    },
+    "previous_target": {
+      "other": "Anta t.ex. att du har följande objekt i din fixtur::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8708c929a38b84b35f110df2d9625d56:l:sv",
+    "source": {
+      "other": "In order to handle this situation, you need to pass ``handle_forward_references=True`` to ``serializers.deserialize()``. This will set the ``deferred_fields`` attribute on the ``DeserializedObject`` instances. You'll need to keep track of ``DeserializedObject`` instances where this attribute isn't ``None`` and later call ``save_deferred_fields()`` on them."
+    },
+    "target": {
+      "other": "Hantera situationen genom att skicka ``handle_forward_references=True`` till ``serializers.deserialize()``. Då anges attributet ``deferred_fields`` på ``DeserializedObject``-instanserna. Håll reda på de instanser där attributet inte är ``None`` och anropa senare ``save_deferred_fields()`` på dem."
+    },
+    "previous_target": {
+      "other": "För att hantera denna situation måste du skicka ``handle_forward_references=True`` till ``serializers.deserialize()``. Detta kommer att ställa in attributet ``deferred_fields`` på ``DeserializedObject``-instanser. Du kommer att behöva hålla reda på ``DeserializedObject`` instanser där detta attribut inte är ``None`` och senare anropa ``save_deferred_fields()`` på dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9883f77a1491634fb8f0025cc2d14aec:l:sv",
+    "source": {
+      "other": "Typical usage looks like this::"
+    },
+    "target": {
+      "other": "Användningen ser vanligtvis ut så här::"
+    },
+    "previous_target": {
+      "other": "Typisk användning ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e797bc416e063f77aa4d314285c16848:l:sv",
+    "source": {
+      "other": "For this to work, the ``ForeignKey`` on the referencing model must have ``null=True``."
+    },
+    "target": {
+      "other": "För att detta ska fungera måste ``ForeignKey`` i modellen som innehåller referensen ha ``null=True``."
+    },
+    "previous_target": {
+      "other": "För att detta ska fungera måste ``ForeignKey`` på referensmodellen ha ``null=True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2662b4d4ac2cbd1e0cec7b0546b190a:l:sv",
+    "source": {
+      "other": "Dependencies during serialization"
+    },
+    "target": {
+      "other": "Beroenden vid serialisering"
+    },
+    "previous_target": {
+      "other": "Beroenden under serialisering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:130ffa42f06af4ae019c26fe465d5785:l:sv",
+    "source": {
+      "other": "It's often possible to avoid explicitly having to handle forward references by taking care with the ordering of objects within a fixture."
+    },
+    "target": {
+      "other": "Du kan ofta slippa hantera framåtreferenser uttryckligen genom att ordna objekten i fixturen i rätt ordning."
+    },
+    "previous_target": {
+      "other": "Det är ofta möjligt att undvika att uttryckligen behöva hantera framåtriktade referenser genom att vara försiktig med ordningsföljden för objekt inom en fixtur."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:abe23c53cd8a857c48e79d420ed83352:l:sv",
+    "source": {
+      "other": "To help with this, calls to :djadmin:`dumpdata` that use the :option:`dumpdata --natural-foreign` option will serialize any model with a ``natural_key()`` method before serializing standard primary key objects."
+    },
+    "target": {
+      "other": "För att underlätta detta serialiserar anrop till :djadmin:`dumpdata` med alternativet :option:`dumpdata --natural-foreign` alla modeller som har metoden ``natural_key()`` före objekt som använder vanliga primärnycklar."
+    },
+    "previous_target": {
+      "other": "För att hjälpa till med detta kommer anrop till :djadmin:`dumpdata` som använder alternativet :option:`dumpdata --natural-foreign` att serialisera alla modeller med en ``natural_key()``-metod före serialisering av vanliga primärnyckelobjekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f35d1d7e6a2b2926d85d2f75af7bead9:l:sv",
+    "source": {
+      "other": "However, this may not always be enough. If your natural key refers to another object (by using a foreign key or natural key to another object as part of a natural key), then you need to be able to ensure that the objects on which a natural key depends occur in the serialized data before the natural key requires them."
+    },
+    "target": {
+      "other": "Det räcker dock inte alltid. Om den naturliga nyckeln hänvisar till ett annat objekt, genom en främmande nyckel eller genom en annan naturlig nyckel som ingår i den, måste objekten som nyckeln beror på finnas i de serialiserade data innan den naturliga nyckeln används."
+    },
+    "previous_target": {
+      "other": "Detta kanske dock inte alltid är tillräckligt. Om din naturliga nyckel hänvisar till ett annat objekt (genom att använda en främmande nyckel eller en naturlig nyckel till ett annat objekt som en del av en naturlig nyckel), måste du kunna säkerställa att de objekt som en naturlig nyckel är beroende av förekommer i de serialiserade data innan den naturliga nyckeln kräver dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:191d770450a5fada403b0c6615df51de:l:sv",
+    "source": {
+      "other": "To control this ordering, you can define dependencies on your ``natural_key()`` methods. You do this by setting a ``dependencies`` attribute on the ``natural_key()`` method itself."
+    },
+    "target": {
+      "other": "Du kan styra ordningen genom att ange beroenden för metoden ``natural_key()``. Gör det genom att ange attributet ``dependencies`` på själva metoden."
+    },
+    "previous_target": {
+      "other": "För att kontrollera denna ordning kan du definiera beroenden på dina ``natural_key()``-metoder. Detta gör du genom att ställa in ett ``dependencies`` attribut på själva ``natural_key()`` metoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aaf402d80777daa1cd12781ddec843d9:l:sv",
+    "source": {
+      "other": "For example, let's add a natural key to the ``Book`` model from the example above::"
+    },
+    "target": {
+      "other": "Vi kan till exempel lägga till en naturlig nyckel i modellen ``Book`` från exemplet ovan::"
+    },
+    "previous_target": {
+      "other": "Låt oss till exempel lägga till en naturlig nyckel i modellen ``Book`` från exemplet ovan::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:629588b3ca666d82cc8ed26163202246:l:sv",
+    "source": {
+      "other": "The natural key for a ``Book`` is a combination of its name and its author. This means that ``Person`` must be serialized before ``Book``. To define this dependency, we add one extra line::"
+    },
+    "target": {
+      "other": "En naturlig nyckel för ``Book`` består av bokens namn och författare. Därför måste ``Person`` serialiseras före ``Book``. Lägg till en rad för att ange beroendet::"
+    },
+    "previous_target": {
+      "other": "Den naturliga nyckeln för en ``Book`` är en kombination av dess namn och dess författare. Detta innebär att ``Person`` måste serialiseras före ``Book``. För att definiera detta beroende lägger vi till en extra rad::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f2d6d95975fe4259f20583007f932e0:l:sv",
+    "source": {
+      "other": "This definition ensures that all ``Person`` objects are serialized before any ``Book`` objects. In turn, any object referencing ``Book`` will be serialized after both ``Person`` and ``Book`` have been serialized."
+    },
+    "target": {
+      "other": "Den här definitionen ser till att alla ``Person``-objekt serialiseras före alla ``Book``-objekt. Objekt som hänvisar till ``Book`` serialiseras i sin tur efter att både ``Person`` och ``Book`` har serialiserats."
+    },
+    "previous_target": {
+      "other": "Denna definition säkerställer att alla ``Person``-objekt serialiseras före alla ``Book``-objekt. I sin tur kommer alla objekt som refererar till ``Book`` att serialiseras efter att både ``Person`` och ``Book`` har serialiserats."
+    },
+    "readback_verified": true
   }
 ]
