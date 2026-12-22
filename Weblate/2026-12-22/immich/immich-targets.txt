@@ -1,0 +1,2464 @@
+Om
+Konto
+Kontoinställningar
+Bekräfta
+Åtgärd
+Åtgärder
+Aktiv
+Aktivitet
+Lägg till
+Lägg till en beskrivning
+Lägg till en plats
+Lägg till ett namn
+Lägg till en titel
+Lägg till uteslutningsmönster
+Lägg till plats
+Lägg till partner
+Lägg till foton
+Lägg till i…
+Lägg till i album
+Tillagt i arkivet
+Tillagt i favoriter
+{count, number} tillagda till favoriter
+Lägg till uteslutningsmönster. Jokertecknen *, ** och ? stöds. Använd "**/Raw/**" för att ignorera alla filer i alla kataloger med namnet "Raw". Använd "**/*.tif" för att ignorera alla filer som slutar med ".tif". Använd "/path/to/ignore/**" för att ignorera en absolut sökväg.
+Detta externa biblioteksobjekt finns inte längre på disken och har flyttats till papperskorgen. Om filen flyttades inom biblioteket, kontrollera din tidslinje för det nya motsvarande objektet. För att återställa detta objekt, se till att filsökvägen nedan kan nås av Immich och skanna biblioteket.
+Autentiseringsinställningar
+Hantera lösenord, OAuth och andra autentiseringsinställningar
+Är du säker på att du vill inaktivera alla inloggningsmetoder? Inloggningen inaktiveras helt.
+Använd ett <link>serverkommando</link> för att aktivera dem igen.
+Bakgrundsuppgifter
+Rensade jobb för: {job}
+Är du säker på att du vill ta bort biblioteket {library}?
+Är du säker på att du vill ta bort det här biblioteket? Då tas {count, plural, one {# objekt i biblioteket} other {alla # objekt i biblioteket}} bort från Immich. Åtgärden kan inte ångras. Filerna ligger kvar på disken.
+För att bekräfta, skriv ”{email}” nedan
+Är du säker på att du vill bearbeta alla ansikten igen? Namnen på personer rensas också.
+Är du säker på att du vill återställa lösenordet för {user}?
+Skapa jobb
+Inaktivera inloggning
+Kör maskininlärning på objekt för att hitta liknande bilder. Bygger på smart sökning
+Med uteslutningsmönster kan du ignorera filer och mappar när biblioteket skannas. Det är användbart för mappar som innehåller filer som inte ska importeras, exempelvis RAW-filer.
+Ansiktsdetektering
+Detektera ansikten i objekt med hjälp av maskininlärning. För videor används endast miniatyrbilden. ”Uppdatera” bearbetar alla objekt igen. ”Återställ” rensar dessutom alla befintliga ansiktsdata. ”Saknade” lägger objekt som ännu inte har bearbetats i kö. När ansiktsdetekteringen är klar läggs de detekterade ansiktena i kö för ansiktsigenkänning och grupperas som befintliga eller nya personer.
+Gruppera detekterade ansikten efter person. Steget körs efter att ansiktsdetekteringen är klar. ”Återställ” grupperar om alla ansikten. ”Saknade” lägger ansikten som ännu inte har tilldelats en person i kö.
+Kommandot {command} misslyckades för jobbet: {job}
+VARNING: Användaren och alla objekt tas bort omedelbart. Åtgärden kan inte ångras och filerna kan inte återställas.
+Format
+WebP ger mindre filer än JPEG, men kodningen tar längre tid. JPEG XL är bäst för komprimering med hög kvalitet, men alla webbläsare och appar kan inte visa formatet.
+Föredra inbäddad förhandsvisning
+Använd inbäddade förhandsvisningar i RAW-foton som underlag för bildbehandling när de finns. Det kan ge mer korrekta färger i vissa bilder, men förhandsvisningens kvalitet beror på kameran och bilden kan innehålla fler komprimeringsartefakter.
+Föredra brett färgomfång
+Använd Display P3 för miniatyrer. Detta bevarar livfullheten bättre hos bilder med bred färgrymd, men bilder kan se annorlunda ut på gamla enheter med en gammal webbläsarversion. sRGB-bilder behålls som sRGB för att undvika färgskiftningar.
+Mellanstor bild med borttagen metadata, används vid visning av ett enskilt objekt och för maskininlärning
+Kvalitet för förhandsvisningar, från 1 till 100. Högre värden ger bättre kvalitet men större filer och kan göra appen mindre responsiv. Ett lågt värde kan påverka maskininlärningens kvalitet.
+Inställningar för förhandsvisningar
+Kvalitet
+Upplösning
+Högre upplösningar kan bevara fler detaljer men tar längre tid att koda, ger större filer och kan göra appen mindre responsiv.
+Bildinställningar
+Hantera kvalitet och upplösning på genererade bilder
+Liten miniatyrbild utan metadata, används vid visning av flera foton, till exempel i huvudtidslinjen
+Miniatyrkvalitet från 1 till 100. Högre värden ger bättre kvalitet men större filer och kan göra appen mindre responsiv.
+Inställningar för miniatyrbilder
+Samtidighet för {job}
+Jobb skapat
+Det här jobbet är inte samtidighetssäkert.
+Jobbinställningar
+Hantera samtidiga jobb
+{jobCount, plural, one{# försenat} other{# försenade}}
+{jobCount, plural, one{# misslyckat} other{# misslyckade}}
+Bibliotek skapat: {library}
+Biblioteket har tagits bort
+Periodisk skanning
+Konfigurera periodisk skanning av bibliotek
+Aktivera periodisk skanning av bibliotek
+Externt bibliotek
+Hantera inställningar för externa bibliotek
+Skanna externa bibliotek efter nya och ändrade objekt
+Bevaka filändringar i externa bibliotek
+Biblioteksbevakning [EXPERIMENTELL]
+Bevaka ändrade filer automatiskt
+Aktivera loggning
+Ange vilken loggnivå som ska användas när loggning är aktiverad.
+Loggning
+CLIP-modell
+Namnet på en CLIP-modell som anges <link>här</link>. När modellen ändras måste jobbet ”Smart sökning” köras igen för alla bilder.
+Dubblettdetektering
+Aktivera dubblettdetektering
+Även om funktionen är inaktiverad dedupliceras exakt identiska objekt.
+Använd CLIP-inbäddningar för att hitta troliga dubbletter
+Aktivera maskininlärning
+Om det är inaktiverat kommer alla ML-funktioner att inaktiveras oavsett inställningarna nedan.
+Ansiktsigenkänning
+Upptäck, känn igen och gruppera ansikten i bilder
+Ansiktsigenkänningsmodell
+Modellerna anges i fallande storleksordning. Större modeller är långsammare och använder mer minne men ger bättre resultat. När modellen ändras måste ansiktsdetekteringsjobbet köras igen för alla bilder.
+Aktivera ansiktsigenkänning
+När funktionen är inaktiverad kodas bilder inte för ansiktsigenkänning och visas därför inte under Personer på sidan Utforska.
+Högsta detekteringsavstånd
+Högsta avstånd mellan två bilder för att de ska betraktas som dubbletter, från 0,001 till 0,1. Högre värden hittar fler dubbletter men kan också ge felaktiga träffar.
+Maximalt igenkänningsavstånd
+Högsta avstånd mellan två ansikten för att de ska betraktas som samma person, från 0 till 2. Ett lägre värde minskar risken att två personer behandlas som samma person, medan ett högre värde minskar risken att samma person behandlas som två personer. Det är enklare att slå samman två personer än att dela en person i två, så välj helst ett lägre tröskelvärde.
+Lägsta detekteringspoäng
+Lägsta konfidenspoäng, från 0 till 1, för att ett ansikte ska detekteras. Lägre värden hittar fler ansikten men kan ge felaktiga träffar.
+Minsta antal igenkända ansikten
+Minsta antal igenkända ansikten som krävs för att skapa en person. Ett högre värde gör ansiktsigenkänningen mer exakt men ökar risken att ett ansikte inte tilldelas en person.
+Inställningar för maskininlärning
+Hantera funktioner och inställningar för maskininlärning
+Smart sökning
+Sök semantiskt efter bilder med hjälp av CLIP-inbäddningar
+Aktivera smart sökning
+Om inaktiverat kommer bilder inte att kodas för smart sökning.
+Maskininlärningsserverns URL. Om flera URL:er anges provas servrarna en i taget i angiven ordning tills en svarar. Servrar som inte svarar ignoreras tillfälligt tills de är tillgängliga igen.
+Hantera samtidighet
+Hantera logginställningar
+Mörkt karttema
+Aktivera kartfunktioner
+Inställningar för karta och GPS
+Hantera inställningar för karta, GPS och omvänd geokodning
+Kartfunktionen är beroende av den externa karttjänsten tiles.immich.cloud
+Ljust karttema
+Hantera inställningar för <link>omvänd geokodning</link>
+Omvänd geokodning
+Aktivera omvänd geokodning
+Inställningar för omvänd geokodning
+Karta
+Hantera kartinställningar
+URL till ett karttema i formatet style.json
+Extrahera metadata
+Extrahera metadata, till exempel GPS-position, ansikten och upplösning, för varje objekt
+Aktivera import av ansikten
+Importera ansikten från bildens EXIF-data och sidofiler
+Metadatainställningar
+Hantera metadatainställningar
+Migrering
+Migrera miniatyrbilder för objekt och ansikten till den senaste mappstrukturen
+Inga sökvägar har lagts till
+Inget mönster har lagts till
+Obs: Om du vill använda lagringsetiketten på tidigare uppladdade objekt, kör du
+OBS: Detta kan inte ändras i efterhand!
+Avsändaradress
+Avsändarens e-postadress, till exempel: "Immich Photo Server <noreply@exempel.se>". Använd en adress som du har rätt att skicka e-post från.
+E-postserverns värdnamn (t.ex. smtp.immich.app)
+Ignorera certifikatfel
+Ignorera valideringsfel för TLS-certifikat (rekommenderas inte)
+Lösenord som används vid autentisering mot e-postservern
+E-postserverns port (t.ex. 25, 465 eller 587)
+Skicka testmeddelande och spara
+Inställningar för att skicka e-postaviseringar
+Det gick inte att skicka testmeddelandet. Kontrollera värdena
+Ett testmeddelande har skickats till {email}. Kontrollera inkorgen.
+Användarnamn som används vid autentisering mot e-postservern
+Aktivera e-postaviseringar
+Aviseringsinställningar
+Hantera aviseringsinställningar, inklusive e-post
+Starta automatiskt
+Starta OAuth-inloggningen automatiskt när inloggningssidan öppnas
+Registrera automatiskt
+Registrera nya användare automatiskt efter inloggning med OAuth
+Knapptext
+Logga in med OAuth
+Omdirigerings-URI för mobil
+Åsidosättning av omdirigerings-URI för mobil
+Aktivera detta när OAuth-leverantören inte tillåter en mobil URI, exempelvis ”{callback}”
+OAuth
+Hantera inställningar för OAuth-inloggning
+För ytterligare detaljer om denna funktion, se <link>dokumentationen</link>.
+Anspråk för lagringsetikett
+Ange automatiskt användarens lagringsetikett till värdet i detta anspråk.
+Anspråk för lagringskvot
+Ange automatiskt användarens lagringskvot till värdet i detta anspråk.
+Standardlagringskvot (GiB)
+Kvot i GiB som används när inget anspråk anges.
+Logga in med e-postadress och lösenord
+Lösenordsinloggning
+Hantera inställningar för lösenordsinloggning
+Alla sökvägar har validerats
+Rensning av personer
+Lagringskvot (GiB)
+Samtliga bibliotek uppdateras
+Registrering av administratör
+Du utses till administratör eftersom du är systemets första användare. Du ansvarar för administration och kan skapa ytterligare användare.
+Kräv att användaren byter lösenord vid första inloggningen
+Återställ inställningarna till standardvärdena
+Återställ inställningarna till de senast sparade värdena
+Skannar biblioteket
+Sökjobb…
+Skicka välkomstmeddelande
+Serverinställningar
+Hantera serverinställningar
+Välkomstmeddelande
+Ett meddelande som visas på inloggningssidan.
+Metadata från sidofiler
+Hitta eller synkronisera metadata från sidofiler på filsystemet
+Antal sekunder att visa varje bild
+Kör maskininlärning på objekt för att stödja smart sökning
+Tidsstämpel för objektets skapande används för datum och tidsinformation
+Exempeltid {date}
+Aktivera motorn för lagringsmallar
+Hashverifiering är aktiverad
+Aktiverar hashverifiering. Inaktivera inte funktionen om du inte är säker på konsekvenserna
+Migrering av lagringsmall
+Tillämpa den aktuella <link>{template}</link> på tidigare uppladdade objekt
+Lagringsmallen konverterar alla filändelser till gemener. Malländringar gäller endast nya objekt. Kör <link>{job}</link> för att tillämpa mallen retroaktivt på tidigare uppladdade objekt.
+Migreringsjobb för lagringsmall
+Mer information om den här funktionen finns under <template-link>Lagringsmall</template-link> och <implications-link>konsekvenser</implications-link>
+Ungefärlig gräns för sökvägens längd: <b>{length, number}</b>/{limit, number}
+Lagringsmall
+Hantera mappstruktur och filnamn för uppladdade objekt
+<code>{label}</code> är användarens lagringsetikett
+Systeminställningar
+Taggrensning
+Anpassad CSS
+Med CSS-formatmallar kan Immichs utseende anpassas.
+Temainställningar
+Hantera anpassningar av webbgränssnittet för Immich
+Generera miniatyrer
+Generera stora, små och suddiga miniatyrer för varje objekt, samt för varje person
+Accelerations-API
+API:t kommunicerar med enheten för att accelerera omkodningen. Inställningen används när det är möjligt och faller tillbaka på programvarubaserad omkodning vid fel. Stödet för VP9 beror på maskinvaran.
+NVENC (kräver NVIDIA GPU)
+Quick Sync (kräver en Intel-processor av sjunde generationen eller senare)
+RKMPP (endast för Rockchip-SoC:er)
+VAAPI
+Godkända ljudkodekar
+Välj vilka ljudkodekar som inte behöver kodas om. Används endast för vissa omkodningsprinciper.
+Tillåtna containerformat
+Välj vilka containerformat som inte behöver packas om till MP4. Används endast för vissa omkodningsprinciper.
+Godkända videokodekar
+Välj vilka videokodekar som inte behöver kodas om. Används endast för vissa omkodningsprinciper.
+Val som de flesta användare inte bör behöva ändra
+Ljudkodek
+Opus ger bäst kvalitet men är inte lika kompatibelt med äldre enheter eller programvara.
+Videor med högre bithastighet än den högsta tillåtna eller som inte har ett godkänt format
+Mer information om terminologin finns i FFmpeg-dokumentationen för <h264-link>kodeken H.264</h264-link>, <hevc-link>kodeken HEVC</hevc-link> och <vp9-link>kodeken VP9</vp9-link>.
+Konstant kvalitetsläge
+ICQ är bättre än CQP, men vissa enheter med hårdvaruacceleration stöder inte det här läget. Det här alternativet gör att det valda läget prioriteras vid kvalitetsbaserad kodning. NVENC använder inte alternativet eftersom det saknar stöd för ICQ.
+Konstant kvalitetsfaktor (-crf)
+Videokvalitetsnivå. Typiska värden är 23 för H.264, 28 för HEVC, 31 för VP9 och 35 för AV1. Lägre värde ger bättre kvalitet men större filer.
+Omkoda inte videofiler, detta kan störa uppspelning på vissa klienter
+Hårdvaruacceleration
+Experimentellt: snabbare omkodning, men kan ge lägre kvalitet vid samma bithastighet
+Hårdvaruavkodning
+Aktiverar acceleration i hela bearbetningskedjan i stället för att endast accelerera kodningen. Fungerar kanske inte med alla videor.
+Högsta antal B-bildrutor
+Högre värden förbättrar komprimeringseffektiviteten men gör kodningen långsammare. Funktionen kan vara inkompatibel med maskinvaruacceleration på äldre enheter. Värdet 0 inaktiverar B-bildrutor och −1 anger värdet automatiskt.
+Högsta bithastighet
+En högsta bithastighet gör filstorlekarna mer förutsägbara till priset av en liten kvalitetsförlust. Vid 720p är typiska värden 2600 kbit/s för VP9 eller HEVC och 4500 kbit/s för H.264. Funktionen inaktiveras med värdet 0. Om ingen enhet anges antas kbit/s, så 5000, 5000k och 5M är likvärdiga.
+Maximalt intervall mellan nyckelbildrutor
+Anger det maximala avståndet i bildrutor mellan nyckelbildrutor. Lägre värden försämrar komprimeringseffektiviteten men förbättrar söktiderna och kan ge bättre kvalitet i scener med snabba rörelser. 0 ställer in värdet automatiskt.
+Videor med högre upplösning än målupplösningen eller som inte har ett godkänt format
+Föredragen hårdvaruenhet
+Gäller endast VAAPI och QSV. Anger den DRI-nod som används för maskinvaruaccelererad omkodning.
+Förval (-preset)
+Komprimeringshastighet. Långsammare förval ger mindre filer och högre kvalitet vid en viss bithastighet. VP9 ignorerar hastigheter över 'faster'.
+Referensbildrutor
+Antalet bildrutor som används som referens när en viss bildruta komprimeras. Högre värden ger effektivare komprimering men gör kodningen långsammare. 0 ställer in värdet automatiskt.
+Endast videor som inte har ett godkänt format
+Inställningar för omkodning av video
+Hantera vilka videor som ska omkodas och hur de ska behandlas
+Målupplösning
+Högre upplösning kan bevara fler detaljer, men tar längre tid att koda, ger större filer och kan göra appen långsammare.
+Temporal AQ
+Gäller endast NVENC. Tidsadaptiv kvantisering förbättrar kvaliteten i detaljrika scener med lite rörelse. Kan vara inkompatibel med äldre enheter.
+Trådar
+Högre värden leder till snabbare kodning, men lämnar mindre utrymme för servern att bearbeta andra uppgifter medan den är aktiv. Detta värde bör inte vara mer än antalet CPU-kärnor. Maximerar användningen om den är inställd på 0.
+Tonmappning
+Försöker att bevara utseendet på HDR-videor när de konverteras till SDR. Varje algoritm gör olika avvägningar för färg, detaljer och ljusstyrka. Hable bevarar detaljer, Mobius bevarar färg och Reinhard bevarar ljusstyrkan.
+Omkodningsprincip
+Princip för när en video ska kodas om. HDR-videor och videor med ett annat pixelformat än YUV 4:2:0 kodas alltid om, utom när omkodning är inaktiverad.
+Tvåpasskodning
+Koda om i två pass för bättre videokvalitet. När högsta bithastighet är aktiverad (vilket krävs för H.264 och HEVC) använder det här läget ett bithastighetsintervall som baseras på den högsta bithastigheten och ignorerar CRF. För VP9 kan CRF användas om högsta bithastighet är inaktiverad.
+Videokodek
+VP9 är effektivt och har god webbkompatibilitet men tar längre tid att koda om. HEVC fungerar på liknande sätt men har sämre webbkompatibilitet. H.264 har bred kompatibilitet och kodas om snabbt men ger betydligt större filer. AV1 är den effektivaste kodeken men stöds inte av alla äldre enheter.
+Aktivera papperskorgen
+Antal dagar
+Antal dagar att förvara objekten i papperskorgen innan de tas bort permanent
+Inställningar för papperskorgen
+Hantera inställningarna för papperskorgen
+Rensning av användare
+<b>{user}</b>s konto och objekt schemaläggs för permanent borttagning om {delay, plural, one {# dag} other {# dagar}}.
+Fördröjning före borttagning
+Antal dagar från borttagning tills en användares konto och objekt raderas permanent. Jobbet för användarborttagning körs vid midnatt och kontrollerar om några användare kan tas bort. Ändringar av inställningen tillämpas nästa gång jobbet körs.
+<b>{user}</b>s konto och objekt läggs i kö för <b>omedelbar</b> permanent borttagning.
+Lägg användaren och objekten i kö för omedelbar borttagning
+Användarhantering
+Användarens lösenord har återställts:
+Ge användaren det tillfälliga lösenordet och informera om att det måste ändras vid nästa inloggning.
+<b>{user}</b>s konto kommer att återställas.
+Återställ användare – borttagning schemalagd {date, date, long}
+Användarinställningar
+Hantera användarinställningar
+Aktivera versionskontroll
+Funktionen för versionskontroll är beroende av periodisk kommunikation med {server}
+Versionskontroll
+Aktivera eller inaktivera aviseringar om nya versioner
+Omkoda videor
+Koda om videor för bredare kompatibilitet med webbläsare och enheter
+Administratörens e-postadress
+Administratörslösenord
+Administration
+Avancerat
+Ålder {months, plural, one {# månad} other {# månader}}
+Ålder 1 år, {months, plural, one {# månad} other {# månader}}
+{years, plural, other {Ålder #}}
+Albumet har lagts till
+Få ett e-postmeddelande när du läggs till i ett delat album
+Albumomslaget uppdaterat
+Är du säker på att du vill ta bort albumet {album}?
+Om det här albumet delas kommer andra användare inte att kunna komma åt det längre.
+Albuminformationen har uppdaterats
+Albumnamn
+Albumalternativ
+Ta bort användare?
+Är du säker på att du vill ta bort {user}?
+Det verkar som att du redan har delat albumet med alla användare, eller att det inte finns några användare att dela det med.
+Albumet har uppdaterats
+Få ett e-postmeddelande när ett delat album har nya objekt
+Låt alla med länken se foton och personer i det här albumet.
+Album
+{count, plural, one {{count, number} Album} other {{count, number} Album}}
+Allt
+Alla album
+Alla personer
+Alla videor
+Tillåt mörkt läge
+Tillåt besökare att ladda ned
+Tillåt besökare att ladda upp
+API-nyckel
+Detta värde kommer bara att visas en gång. Se till att kopiera det innan du stänger fönstret.
+Namnet på API-nyckeln får inte vara tomt
+API-nycklar
+Appinställningar
+Visas i
+Arkiv
+Arkivera eller ta bort fotot ur arkivet
+Arkivstorlek
+Konfigurera arkivstorleken för nedladdningar (i GiB)
+{count, plural, other {Arkiverade #}}
+Är det samma person?
+Är du säker på att du vill göra det här?
+Lades till i album
+Lägger till i album…
+Objektbeskrivningen har uppdaterats
+Beräknar kontrollsumma…
+Objektet saknas
+Detta externa objekt finns inte längre på disken. Kontakta din Immich-administratör för hjälp.
+Hoppades över
+I papperskorgen
+Uppladdat
+Laddar upp…
+Objekt
+Lade till {count, plural, one {# objekt} other {# objekt}} i albumet
+{count, plural, one {# objekt} other {# objekt}}
+Flyttade {count, plural, one {# objekt} other {# objekt}} till papperskorgen
+Tog bort {count, plural, one {# objekt} other {# objekt}} permanent
+Tog bort {count, plural, one {# objekt} other {# objekt}}
+Är du säker på att du vill återställa alla objekt i papperskorgen? Åtgärden kan inte ångras. Observera att offlineobjekt inte kan återställas på detta sätt.
+Återställde {count, plural, one {# objekt} other {# objekt}}
+{count, plural, one {# objekt flyttades} other {# objekt flyttades}} till papperskorgen
+{count, plural, one {# objekt ingick} other {# objekt ingick}} redan i albumet
+Auktoriserade enheter
+Bakåt
+Tillbaka, stäng eller avmarkera
+Bakåt
+Födelsedatumet används för att beräkna personens ålder när fotot togs.
+Suddig bakgrund
+Buggar och funktionsförfrågningar
+Bygge
+Byggfil
+Är du säker på att du vill ta bort {count, plural, one {# dubblettobjekt} other {# dubblettobjekt}}? Det största objektet i varje grupp behålls och övriga dubbletter tas bort permanent. Åtgärden går inte att ångra!
+Är du säker på att du vill behålla {count, plural, one {# dubblettobjekt} other {# dubblettobjekt}}? Då löses alla dubblettgrupper utan att något tas bort.
+Är du säker på att du vill flytta {count, plural, one {# dubblettobjekt} other {# dubblettobjekt}} till papperskorgen? Det största objektet i varje grupp behålls och övriga dubbletter flyttas till papperskorgen.
+Köp Immich
+Kamera
+Kameramärke
+Kameramodell
+Avbryt
+Avbryt sökning
+Kan inte slå samman personer
+Du kan inte ångra den här åtgärden!
+Det går inte att uppdatera beskrivningen
+Ändra datum
+Ändra plats
+Byt namn
+Namnet har ändrats
+Ändra lösenord
+Det här är första gången du loggar in, eller så har du begärt att byta lösenord. Ange det nya lösenordet nedan.
+Ändra ditt lösenord
+Synligheten har ändrats
+Kontrollera loggar
+Välj matchande personer att slå samman
+Stad
+Rensa
+Rensa allt
+Rensa listan med de senaste sökningarna
+Rensa meddelande
+Rensa värde
+Stäng
+Fäll ihop
+Fäll ihop alla
+Färg
+Kommentar raderad
+Kommentarsalternativ
+Kommentarer och gillamarkeringar
+Kommentarer är avstängda
+Bekräfta
+Bekräfta administratörslösenord
+Är du säker på att du vill ta bort den här delade länken?
+Bekräfta lösenord
+Anpassa
+Sammanhang
+Fortsätt
+Kopierade bilden till urklipp.
+Kopierat till urklipp!
+Kopieringsfel
+Kopiera bild
+Kopiera länk
+Kopiera länken till urklipp
+Kopiera lösenord
+Kopiera till urklipp
+Land
+Fyll
+Omslag
+Skapa
+Skapa album
+Skapa bibliotek
+Skapa länk
+Skapa länk att dela
+Låt alla med länken se de valda fotona
+Skapa ny person
+Tilldela valda objekt till en ny person
+Skapa en ny användare
+Skapa tagg
+Skapa en ny tagg. För kapslade taggar skrivs hela sökvägen dit den nya taggen ska placeras ut nedan.
+Skapa användare
+Skapad
+Aktuell enhet
+Anpassad språkinställning
+Formatera datum, tider och siffror baserat på valt språk och region
+Mörk
+Datum efter
+Datum och tid
+Datum före
+Födelsedatumet har sparats
+Datumintervall
+Dag
+Deduplicera alla
+Radera
+Ta bort album
+Vill du ta bort den här API-nyckeln?
+Är du säker på att du vill ta bort dessa dubbletter permanent?
+Ta bort nyckel
+Ta bort bibliotek
+Ta bort länk
+Ta bort delad länk
+Ta bort tagg
+Är du säker på att du vill ta bort {tagName}-taggen?
+Ta bort användare
+Delad länk har tagits bort
+Beskrivning
+Detaljer
+Riktning
+Inaktiverad
+Discord
+Upptäck
+Rensa alla fel
+Visningsalternativ
+Visningsordning
+Visa originalfoton
+Visa helst originalfotot i stället för miniatyrbilden när objektet visas, om originalfilen kan visas i webbläsaren. Då kan bilderna visas långsammare.
+Visa inte det här meddelandet igen
+Dokumentation
+Klart
+Ladda ner
+Inbäddade videor
+Inkludera videor inbäddade i rörliga bilder som en separat fil
+Ladda ner
+Hantera inställningar relaterade till nedladdning av objekt
+Laddar ner
+Laddar ned objektet {filename}
+Släpp filer var som helst för att ladda upp
+Dubbletter
+Lös varje grupp genom att ange vilka, om några, är dubbletter.
+Varaktighet
+Redigera
+Redigera album
+Redigera avatar
+Redigera datum
+Redigera datum och tid
+Redigera uteslutningsmönster
+Redigera ansikten
+Redigera nyckel
+Redigera länk
+Redigera plats
+Redigera namn
+Redigera personer
+Redigera tagg
+Redigera titel
+Redigera användare
+Redigerare
+E-post
+Töm papperskorgen
+Är du säker på att du vill tömma papperskorgen? Detta tar bort alla objekt i papperskorgen permanent från Immich.
+Du kan inte ångra den här åtgärden!
+Aktivera
+Aktiverad
+Slutdatum
+Fel
+Fel vid bildladdning
+Fel – något gick fel
+Det går inte att navigera till nästa objekt
+Det går inte att navigera till föregående objekt
+Det går inte att tillämpa ändringar
+Kan inte {enabled, select, true {avaktivera} other {aktivera}} aktivitet
+Det går inte att byta favorit för objekt
+Det går inte att ändra metadata för {count, plural, one {# objekt} other {# objekt}}
+Kan inte få antal kommentarer
+Kan inte söka efter personer
+Kan inte söka platser
+Det gick inte att lägga till objekt i albumet
+Det gick inte att lägga till användare i albumet
+Det gick inte att ta bort en delad användare
+Det gick inte att ladda ned {filename}
+Det gick inte att dölja köpknappen
+Det gick inte att ta bort objekt från albumet, kontrollera konsolen för mer information
+Fel vid val av alla objekt
+Detta uteslutningsmönster finns redan.
+Det gick inte att skapa album
+Det gick inte att skapa delad länk
+Det gick inte att redigera delad länk
+Det gick inte att hämta personer
+Det gick inte att läsa in objektet
+Det gick inte att läsa in objekten
+Det gick inte att ladda personer
+Det gick inte att ta bort produktnyckeln
+Det gick inte att stapla objekt
+Det gick inte att dela upp stapeln
+Felaktig e-postadress eller lösenord
+{paths, plural, one {# sökväg kunde} other {# sökvägar kunde}} inte valideras
+Profilbilder kan inte ha genomskinliga pixlar. Zooma in och/eller flytta bilden.
+Du har angett en kvot som är högre än diskstorleken
+Det gick inte att lägga till användare i albumet
+Det gick inte att lägga till objekt i den delade länken
+Det gick inte att lägga till kommentaren
+Det gick inte att lägga till uteslutningsmönstret
+Det gick inte att lägga till samarbetspartner
+Det går inte att {archived, select, true {ta bort objektet ur arkivet} other {lägga till objektet i arkivet}}
+Det går inte att {favorite, select, true {lägga till objektet i} other {ta bort objektet från}} favoriter
+Det går inte att {archived, select, true {arkivera} other {ta bort från arkivet}}
+Det gick inte att ändra albumanvändarens roll
+Det gick inte att ändra datum
+Det gick inte att ändra om objektet är en favorit
+Det gick inte att ändra plats
+Det går inte att ändra lösenord
+Det gick inte att ändra synligheten för {count, plural, one {# person} other {# personer}}
+Det gick inte att slutföra OAuth-inloggning
+Det går inte att ansluta
+Kan inte kopiera till urklipp, se till att du kommer åt sidan via https
+Det gick inte att skapa ett administratörskonto
+Det gick inte att skapa en ny API-nyckel
+Det gick inte att skapa bibliotek
+Det gick inte att skapa användare
+Det gick inte att ta bort album
+Det gick inte att ta bort objekt
+Det gick inte att ta bort objekt
+Det gick inte att ta bort uteslutningsmönster
+Det gick inte att ta bort delad länk
+Det gick inte att ta bort användare
+Det går inte att ladda ned filerna
+Det gick inte att redigera uteslutningsmönster
+Det gick inte att tömma papperskorgen
+Det gick inte att växla till fullskärm
+Det gick inte att avsluta fullskärm
+Det gick inte att hämta delad länk
+Det går inte att dölja personen
+Det går inte att länka rörlig video
+Det gick inte att länka OAuth-kontot
+Det gick inte att logga ut alla enheter
+Det gick inte att logga ut enheten
+Det gick inte att logga in med OAuth
+Det gick inte att spela upp video
+Det går inte att tilldela objekten till {name, select, null {en befintlig person} other {{name}}}
+Det gick inte att tilldela objekt till en annan person
+Det gick inte att ladda om användaren
+Det gick inte att ta bort personen från albumet
+Det gick inte att ta bort API-nyckeln
+Det gick inte att ta bort objekt från delade länkar
+Det gick inte att ta bort bibliotek
+Det gick inte att ta bort partner
+Det gick inte att ta bort reaktion
+Det gick inte att återställa lösenord
+Det går inte att lösa dubbletter
+Det går inte att återställa objekt
+Det gick inte att återställa papperskorgen
+Det gick inte att återställa användare
+Det gick inte att spara album
+Det gick inte att spara API-nyckeln
+Det går inte att spara födelsedatum
+Det gick inte att spara namn
+Det gick inte att spara profil
+Det gick inte att spara inställningar
+Det går inte att söka igenom bibliotek
+Det går inte att skanna biblioteket
+Det gick inte att ange presentationsbilden
+Det gick inte att ange profilbilden
+Det går inte att skicka jobbet
+Det går inte att slänga objektet
+Det går inte att ta bort länken till kontot
+Det går inte att ta bort länken till rörelsevideo
+Det går inte att uppdatera albumomslaget
+Det går inte att uppdatera albuminformationen
+Det gick inte att uppdatera biblioteket
+Det gick inte att uppdatera platsen
+Det gick inte att uppdatera inställningarna
+Det går inte att uppdatera visningsstatus för tidslinjen
+Det gick inte att uppdatera användaren
+Det går inte att ladda upp filen
+Exif
+Avsluta bildspel
+Fäll ut alla
+Går ut efter
+Gått ut
+Går ut {date}
+Utforska
+Utforskare
+Exportera
+Exportera som JSON
+Filtillägg
+Externt
+Externa Bibliotek
+Otilldelade
+Favorit
+Markera eller avmarkera fotot som favorit
+Favoriter
+Presentationsbilden har uppdaterats
+Funktioner
+Hantera appens funktioner
+Filnamn eller -tillägg
+Filnamn
+Filtyp
+Filtrera personer
+Fixa inkorrekt matchning
+Mappar
+Bläddra i mappvyn för foton och videoklipp i filsystemet
+Framåt
+Allmänt
+Få hjälp
+Kom igång
+Gå tillbaka
+Gå till sök
+Gruppera album efter...
+Ingen gruppering
+Grupper efter ägare
+Gruppera efter årtal
+Har kvot
+Hej {name} ({email})
+Göm alla personer
+Dölj galleri
+Göm personen {name}
+Dölj lösenord
+Dölj person
+Göm personer utan namn
+Värd
+Timme
+Bild
+{isVideo, select, true {Video} other {Bild}} tagen den {date}
+{isVideo, select, true {Video} other {Bild}} tagen med {person1} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen med {person1} och {person2} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen med {person1}, {person2} och {person3} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen med {person1}, {person2} och {additionalCount, number} andra den {date}
+{isVideo, select, true {Video} other {Bild}} tagen i {city}, {country} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen i {city}, {country} med {person1} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen i {city}, {country} med {person1} och {person2} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen i {city}, {country} med {person1}, {person2} och {person3} den {date}
+{isVideo, select, true {Video} other {Bild}} tagen i {city}, {country} med {person1}, {person2} och {additionalCount, number} andra den {date}
+Immich-logga
+Importera från JSON
+Importsökväg
+I {count, plural, one {# album} other {# album}}
+I arkivet
+Inkludera arkiverade
+Inkludera delade album
+Inkludera partnerdelade objekt
+Enskild delning
+Information
+Alla dagar vid kl 13.00
+Var {hours, plural, one {timme} other {{hours, number} timmar}}
+Varje natt vid midnatt
+Varje natt vid kl 02.00
+Bjud in personer
+Bjud in till album
+{count, plural, one {# objekt} other {# objekt}}
+Jobb
+Behåll
+Behåll alla
+Kortkommandon
+Språk
+Välj önskat språk
+Senast sedd
+Senaste versionen
+Latitud
+Lämna
+Låt andra svara
+Nivå
+Bibliotek
+Ljus
+Gilla borttagen
+Länka rörlig video
+Länk till OAuth
+Länkat OAuth konto
+Lista
+Inläsning
+Det gick inte att läsa in sökresultat
+Logga ut
+Logga ut alla enheter
+Loggat ut från alla enheter
+Loggat ut enheten
+Logga in
+Inloggning har blivit inaktiverat
+Är du säker på att du vill logga ut från alla enheter?
+Vill du logga ut från den här enheten?
+Longitud
+Titta
+Upprepa videor
+Spela automatiskt upp videon om och om igen i detaljvisaren.
+Du använder en utvecklingsversion. Vi rekommenderar starkt att du använder en utgiven version!
+Tillverkare
+Hantera delning med partner
+Hantera appinställningarna
+Hantera ditt konto
+Hantera dina API-nycklar
+Hantera dina inloggade enheter
+Hantera din OAuth-anslutning
+Karta
+Kartmarkör med bild
+Kartinställningar
+Matchar
+Medietyp
+Minnen
+Hantera det du ser i dina minnen
+Minne
+Återupplev {title}
+Meny
+Sammanfoga
+Sammanfoga personer
+Du kan maximalt sammanfoga 5 ansikten på samma gång
+Vill du sammanfoga de här personerna? Åtgärden kan inte ångras.
+Personerna har sammanfogats
+Sammanfogade {count, plural, one {# person} other {# personer}}
+Minimera
+Minut
+Saknade
+Modell
+Månad
+Mer
+Flyttad till papperskorgen
+Mina album
+Namn
+Namn eller smeknamn
+Aldrig
+Nytt album
+Ny API-nyckel
+Nytt lösenord
+Ny person
+Ny användare skapad
+NY VERSION TILLGÄNGLIG
+Nyast först
+Nästa
+Nästa minne
+Nej
+Skapa ett album för att organisera dina foton och videor
+Du verkar inte ha några album med det här namnet ännu.
+Det ser ut som att du inte har några album ännu.
+Arkivera bilder och videor för att dölja dem i bildvyn
+Klicka för att ladda upp din första bild
+Inga dubbletter hittades.
+Ingen Exif-information tillgänglig
+Ladda upp fler bilder för att utforska din samling.
+Lägg till favoriter för att snabbt hitta dina bästa bilder och videor
+Skapa ett externt bibliotek för att se dina bilder och videor
+Inget namn
+Inga platser
+Inga resultat
+Pröva en synonym eller ett annat mer allmänt sökord
+Skapa ett album för att dela bilder och videor med andra personer
+Inte i något album
+Anteckningar
+Aktivera e-postaviseringar
+Aviseringar
+Hantera aviseringar
+OAuth
+Officiella Immich-resurser
+Frånkopplad
+Ok
+Äldst först
+Introduktion
+Följande (valfria) funktioner är beroende av externa tjänster och kan när som helst avaktiveras i inställningarna.
+Välj ett färgtema för din Immich-server. Du kan ändra det senare i inställningarna.
+Välkommen, {user}
+Ansluten
+Endast favoriter
+Öppna kartvy
+Öppna i OpenStreetMap
+Öppna sökfilter
+Val
+eller
+Organisera ditt bibliotek
+original
+Övrigt
+Andra enheter
+Andra variabler
+Ägd
+Ägare
+Partner
+{partner} har åtkomst
+Alla dina foton och videoklipp förutom de i Arkiverade och Raderade
+Platsen där dina foton togs
+Partnerdelning
+Partners
+Lösenord
+Lösenorden stämmer inte överens
+Lösenord krävs
+Lösenord återställt
+De senaste {days, plural, one {dagen} other {# dagarna}}
+Senaste {hours, plural, one {timmen} other {# timmarna}}
+De senaste {years, plural, one {året} other {# åren}}
+Sökväg
+Mönster
+Pausa
+Pausa minnen
+Pausad
+Väntande
+Personer
+Redigerade {count, plural, one {# person} other {# personer}}
+Visar foton och videor grupperade efter personer
+Varning om permanent radering
+Visa en varning när objekt raderas permanent
+Radera permanent
+Ta bort {count, plural, one {objektet} other {objekten}} permanent
+Vill du radera {count, plural, one {det här objektet permanent?} other {de här <b>#</b> objekten permanent?}} Då tas {count, plural, one {det även bort från sitt} other {de även bort från sina}} album.
+Permanent raderat objekt
+Tog bort {count, plural, one {# objekt} other {# objekt}} permanent
+Person
+{name}{hidden, select, true { (dold)} other {}}
+Du har antingen delat dina foton med alla användare eller så har du inga användare att dela dem med.
+Foton
+Foton & videor
+Foton från tidigare år
+Välj en plats
+Plats
+Platser
+Spela upp
+Spela upp minnen
+Spela upp rörligt foto
+Spela upp eller pausa video
+Port
+Förinställt värde
+Förhandsvisning
+Föregående
+Föregående minne
+Föregående eller nästa foto
+Primär
+Sekretess
+{user}s profilbild
+Profilbild vald.
+Offentligt album
+Offentlig delning
+Supporter
+Tack för att du stöder Immich och programvara med öppen källkod
+Aktiverad {date}
+Din nyckel har aktiverats
+Aktivera
+Köp
+Köp Immich
+Visa aldrig igen
+Påminn mig om 30 dagar
+Ta bort nyckel
+Välj
+Aktiveringen misslyckades! Kontrollera att du använder rätt produktnyckel från e-postmeddelandet!
+För en individ
+Supporterstatus
+Individuell
+Har du en produktnyckel? Ange nyckeln nedan
+Livstidsköp
+KÖPALTERNATIV
+Att utveckla Immich kräver mycket tid och arbete, och våra heltidsanställda utvecklare arbetar för att göra programmet så bra som möjligt. Vårt mål är att programvara med öppen källkod och etiska affärsmetoder ska kunna ge utvecklare en hållbar inkomst och skapa ett ekosystem som respekterar den personliga integriteten, med verkliga alternativ till exploaterande molntjänster.
+Då vi åtagit oss att inte ha betalväggar kommer detta köp inte att ge dig några utökade funktioner i Immich. Vi sätter vår tillit till användare som du som stödjer Immichs fortsatta utveckling.
+Stöd projektet
+Per server
+Per användare
+Ta bort produktnyckel
+Vill du verkligen ta bort produktnyckeln?
+Ta bort serverns produktnyckel
+Är du säker på att du vill ta bort serverns produktnyckel?
+För hela servern
+Supporterstatus
+Server
+Produktnyckeln för servern hanteras av administratören
+Antal stjärnor
+Ta bort betyg
+{count, plural, =0 {Inte betygsatt} one {# stjärna} other {# stjärnor}}
+Visa Exif-betyget i informationspanelen
+Alternativ för reaktion
+Läs ändringslogg
+Omfördela
+Tilldelade om {count, plural, one {# objekt} other {# objekt}} till {name, select, null {en befintlig person} other {{name}}}
+Tilldelade om {count, plural, one {# objekt} other {# objekt}} till en ny person
+Tilldela valda objekt till en befintlig person
+Nyligen
+Senaste sökningar
+Ladda om
+Ladda om kodade videor
+Ladda om ansikten
+Ladda om metadata
+Uppdatera miniatyrer
+Omladdad
+Uppdaterar den kodade videon
+Uppdaterar ansikten
+Uppdaterar metadata
+Uppdaterar miniatyrer
+Ta bort
+Är du säker på att du vill ta bort {count, plural, one {# objekt} other {# objekt}} från albumet?
+Är du säker på att du vill ta bort {count, plural, one {# objekt} other {# objekt}} från den här delade länken?
+Ta bort filer?
+Ta bort anpassat datumintervall
+Ta bort från album
+Ta bort från favoriter
+Ta bort från delad länk
+Ta bort användare
+Tog bort API-nyckeln: {name}
+Borttagen från arkivet
+Borttagen från favoriter
+{count, plural, other {Tog bort #}} från favoriter
+Tog bort tagg från {count, plural, one {# objekt} other {# objekt}}
+Döp om
+Förvar
+Kräver lösenord
+Återställ
+Nollställ lösenord
+Återställ personers synlighet
+Återställ till standard
+Lös dubletter
+Lös alla dubletter
+Återställ
+Återställ alla
+Återställ användare
+Återställ objekt
+Återuppta
+Granska dubbletter
+Roll
+Redigerare
+Visare
+Spara
+Sparad API-nyckel
+Sparade profil
+Sparade inställningar
+Säg något
+Skanna alla bibliotek
+Skanna
+Söker efter album...
+Sök
+Sök album
+Sök efter sammanhang
+Sök efter filnamn eller filändelse
+t.ex. IMG_1234.JPG eller PNG
+Sök efter kameratillverkare...
+Sök efter kameramodell...
+Sök efter stad...
+Sök efter land...
+Sök efter befintlig person
+Inga personer
+Inga personer med namnet "{name}"
+Sökinställningar
+Sök personer
+Sök platser
+Sök inställningar
+Sök stat...
+Sök taggar...
+Sök tidszon...
+Söktyp
+Sök bland dina foton
+Söker efter språk...
+Sekund
+Se alla personer
+Välj albumomslag
+Välj alla
+Välj alla dubletter
+Välj färg för avatar
+Välj ansikte
+Välj utvald bild
+Välj från datorn
+Spara alla
+Välj nytt ansikte
+Välj foton
+Släng alla
+Valda
+{count, plural, other {# valda}}
+Skicka meddelande
+Skicka välkomstmejl
+Servern offline
+Servern är online
+Serverstatistik
+Serverversion
+Välj
+Ange som albumomslag
+Ange som profilbild
+Ange som profilbild
+Visa bildspelet i helskärmsläge
+Inställningar
+Inställningar sparade
+Dela
+Delad
+Delad av
+Delad av {user}
+Delad av dig
+Foton från {partner}
+Alternativ för delad länk
+Delade länkar
+Delad med {partner}
+Delning
+Ange lösenordet för att visa den här sidan.
+Tryck på ⇧ för att radera objektet permanent
+Visa albumalternativ
+Visa album
+Visa alla personer
+Visa och dölj personer
+Visa filens plats
+Visa galleri
+Visa dolda personer
+Visa på tidslinje
+Visa foton och videor från den här användaren på din tidslinje
+Visa kortkommandon
+Visa metadata
+Visa eller göm information
+Visa lösenord
+Visa alternativ för person
+Visa förloppsindikator
+Visa sökalternativ
+Visa bildspelsövergång
+Supporteremblem
+Visa supporteremblem
+Blanda
+Sidopanel
+Visa en länk till vyn i sidopanelen
+Logga ut
+Registrera dig
+Storlek
+Hoppa till innehåll
+Hoppa till mapp
+Hoppa till taggar
+Bildspel
+Bildspelsinställningar
+Sortera album efter...
+Skapandedatum
+Antal objekt
+Ändringsdatum
+Äldsta foto
+Senaste fotot
+Rubrik
+Källa
+Stapel
+Stapla dubletter
+Stapla valda foton
+Staplade {count, plural, one {# objekt} other {# objekt}}
+Stapelspårning
+Starta
+Startdatum
+Delstat
+Status
+Stoppa uppspelningen av det rörliga fotot
+Sluta dela dina foton?
+{partner} kommer inte längre att ha tillgång till dina foton.
+Sluta dela dina bilder med den här användaren
+Lagring
+Lagringsetikett
+{used} av {available} används
+Skicka
+Förslag
+Exempel: Soluppgång på stranden
+Support
+Support och återkoppling
+Din Immich-installation har paketerats av en tredje part. Problem kan bero på det paketet. Kontakta i första hand paketets utvecklare via länkarna nedan.
+Byt sammanfogningsriktning
+Synkronisera
+Tagg
+Tagga objekt
+Taggen skapades: {tag}
+Bläddra bland foton och videor grupperade efter logiska taggar
+Taggen uppdaterades: {tag}
+Taggade {count, plural, one {# objekt} other {# objekt}}
+Taggar
+Mall
+Tema
+Val av tema
+Ställ in temat automatiskt till ljust eller mörkt baserat på din webbläsares inställningar
+De kommer att slås samman
+Tredjepartsresurser
+Tidsbaserade minnen
+Tidszon
+Arkivera
+Ändra lösenord
+Favorit
+Logga in
+Gå till överordnad mapp
+Papperskorg
+Växla inställningar
+Total användning
+Papperskorg
+Flytta alla till papperskorgen
+Flyttade {count, number} till papperskorgen
+Flytta till papperskorgen / ta bort objekt
+Borttagna foton och videor kommer att visas här.
+Objekt i papperskorgen raderas permanent efter {days, plural, one {# dag} other {# dagar}}.
+Typ
+Ångra arkivering
+{count, plural, other {Tog bort # från arkivet}}
+Ta bort favoritmarkering
+Visa person
+Okänd
+Okänt år
+Obegränsat
+Ta bort länken till rörlig video
+Ta bort länken till OAuth
+OAuth-kontot har kopplats från
+Namnlöst album
+Vill du ta bort det här albumet?
+Namnlös delning
+Osparade ändringar
+Avmarkera alla
+Avmarkera alla dubletter
+Dela upp stapel
+Tog bort {count, plural, one {# objekt} other {# objekt}} från stapeln
+Kommande
+Lösenordet har uppdaterats
+Ladda upp
+Samtidighet för uppladdningar
+Uppladdning klar med {count, plural, one {# fel} other {# fel}}.
+Återstående {remaining, number} - Bearbetade {processed, number}/{total, number}
+Hoppade över {count, plural, one {# dublett} other {# dubletter}}
+Dubbletter
+Fel
+Uppladdad
+Uppladdningen lyckades. Ladda om sidan för att visa de nya objekten.
+URL
+Användning
+Använd anpassat datumintervall i stället
+Användare
+Användar-ID
+{user} gillade {type, select, image {det här fotot} video {den här videon} other {det}}
+Köp
+Hantera dina köp
+Användningsinformation för användaren
+Användarnamn
+Användare
+Verktyg
+Validera
+Variabler
+Version
+Din vän, Alex
+Hej! En ny version av Immich är tillgänglig. Läs <link>versionsinformationen</link> så att installationen är uppdaterad och felkonfigurationer undviks, särskilt om du använder WatchTower eller någon annan mekanism som uppdaterar Immich-instansen automatiskt.
+Versionshistorik
+Version {version} installerad {date}
+Video
+Spela upp videotumnagel när muspekaren är över den
+Spela upp videominiatyren när muspekaren hålls över den. Även när funktionen är inaktiverad kan uppspelningen startas genom att hålla muspekaren över uppspelningsikonen.
+Videor
+{count, plural, one {# video} other {# videor}}
+Visa
+Visa album
+Visa alla
+Visa alla användare
+Visa i tidslinjen
+Visa nästa objekt
+Visa föregående objekt
+Visa stapel
+Ändrade synligheten för {count, plural, one {# person} other {# personer}}
+Väntar
+Varning
+Vecka
+Välkommen
+Välkommen till Immich
+År
+{years, plural, one {# år} other {# år}} sedan
+Ja
+Du har inga delade länkar
+Zooma in på bilden
+Skapa databasdump
+Aktivera databasdumpar
+Antal databasdumpar att behålla
+Inställningar för databasdump
+Hantera inställningar för databasdumpning.
+Cron-uttryck
+Ange skanningsintervallet i cron-format. Mer information finns exempelvis på <link>Crontab Guru</link>
+Förval för cron-uttryck
+Alla andra objekt i högen tas bort, och det här objektet behålls. Vill du fortsätta?
+Ta bort övriga
+Det gick inte att behålla det här objektet och ta bort de andra objekten
+Behåll det här och radera de andra
+Det här objektet behölls och {count, plural, one {# objekt} other {# objekt}} togs bort
+Kontoinformation - statistik
+Visa statistik över kontoanvändningen
+Tidslinje
+Totalt
+Visa användare offentligt
+Alla användare, med namn och e-postadress, visas när en användare läggs till i ett delat album. När funktionen är inaktiverad är användarlistan endast tillgänglig för administratörer.
+Vy
+Lägg till URL
+Förhandsgranskning
+E-postmallar
+Mall för välkomstmeddelande
+Mall för albuminbjudan
+Mall för albumuppdatering
+Aviseringsmallar
+Hantera anpassade aviseringsmallar
+Om mallen är tom används standardmallen för e-post.
+Du kan använda följande variabler i mallen: {tags}
+Det gick inte att läsa in objekten
+Sortera personer efter likhet
+Ange som presentationsbild
+Kodningsval
+Ange kodek, upplösning, kvalitet och andra alternativ för kodade videor
+Princip för omkodning
+Välj när en video ska omkodas
+Gå till mapp
+Objektivmodell
+Sök efter
+Vandringsdag i Sapa
+Sök via beskrivning
+Gruppera efter land
+Gruppera platser efter…
+{count, plural, one {{count, number} plats} other {{count, number} platser}}
+Okänt land
+Visa delade länkar
+Individuella delningar
+Dela foton och videor med en länk
+Är du säker på att du vill ta bort ansiktet på {name} från objektet?
+Ta bort ansikte
+Det gick inte att ta bort ansiktet från objektet
+Sök efter betyg...
+Tagga personer
+Rensning av minnen
+Skapande av minnen
+Tog bort minne
+Skanna igen
+Tysta minnen
+Visa minnen igen
+Bild med QR-kod
+Visa länk
+Född den {date}
+Välj
+Ta bort minne
+Ta bort fotot från det här minnet
+Aktivera generering av fullstora bilder
+Generera fullstora bilder för format som inte är webbvänliga. När ”Föredra inbäddad förhandsvisning” är aktiverat används inbäddade förhandsvisningar direkt utan konvertering. Webbvänliga format som JPEG påverkas inte.
+Kvalitet för fullstora bilder, från 1 till 100. Ju högre värde, desto bättre kvalitet men också större filer.
+Inställningar för fullstora bilder
+Fullstor bild utan metadata, används vid inzoomning
+Huvudmeny
+Visa QR-kod
+Uppdatera
+Lägg till ändpunkt
+Tillagd till {album}
+Redan i {album}
+Loggnivå: {level}
+Vissa enheter är mycket långsamma på att läsa in miniatyrer från lokala objekt. Aktivera den här inställningen för att läsa in bilder från servern i stället.
+Föredra bilder från servern
+Ange vilka proxyhuvuden Immich ska skicka med varje nätverksbegäran
+Anpassade proxyhuvuden [EXPERIMENTELLT]
+Radera eller återställ automatiskt ett objekt på den här enheten när den åtgärden utförs på webben
+Synkronisera fjärrborttagningar [EXPERIMENTELLT]
+Avancerade användarinställningar
+Aktivera funktioner för felsökning
+Felsökning
+Det gick inte att radera album
+Lägg till användare
+Är du säker på att du vill logga ut?
+Logga ut
+Arkiverade
+Gruppera på
+Gruppera objekt efter
+Månad + dag
+Layout
+Layoutinställningar för bildrutnät
+Bildrutnät
+Hantera inställningar för gallerivisning
+Objektvisare
+{count} objekt flyttades till papperskorgen
+Anslut lokalt via det angivna Wi-Fi-nätverket när det är tillgängligt och använd alternativa anslutningar på andra platser
+Automatisk URL-växling
+Tillåtelse för bakgrundsplats
+För att kunna byta nätverk när appen körs i bakgrunden måste Immich *alltid* ha åtkomst till exakt plats så att appen kan läsa av Wi-Fi-nätverkets namn
+Tryck en gång för att inkludera, tryck två gånger för att exkludera
+Objekten kan vara utspridda över flera album. Därför kan album inkluderas eller exkluderas under säkerhetskopieringsprocessen.
+Välj album
+Information om urvalet
+Söker efter nya objekt…
+Säkerhetskopierar dina foton och videor…
+Säkerhetskopiera album
+Visa mig hur
+Stäng av batterioptimeringar som begränsar Immichs bakgrundsaktivitet för att säkerhetskopiering i bakgrunden ska fungera så bra som möjligt.
+
+Eftersom inställningen beror på enhetstillverkaren behöver du söka efter anvisningar för din enhetsmodell.
+OK
+Batterioptimering
+Skjut upp säkerhetskopiering av nya foton och videor: {duration}
+Säkerhetskopiering
+Valt: 
+Säkerhetskopierade foton och videor
+Exkluderat: 
+Ingenting valt
+Resterande
+Foton och videor i urvalet som återstår att säkerhetskopiera
+Serverlagring
+{used} av {total} används
+Album att säkerhetskopiera
+Alla unika foton och videor i de valda albumen
+objekt
+Avbruten
+Ändra visningsordning
+Bekräfta lösenord
+Hej {name},
+
+Antingen är det första gången du loggar in i systemet eller så har någon begärt att få återställa lösenordet. Ange det nya lösenordet nedan.
+Nytt lösenord
+Lösenorden matchar inte
+Ange det nya lösenordet igen
+Importera
+Klientcertifikatet har importerats
+Felaktig certifikatfil eller fel lösenord
+Klientcertifikatet är borttaget
+Endast PKCS12-formatet (.p12, .pfx) stöds. Certifikat kan bara importeras eller tas bort innan du loggar in
+SSL-klientcertifikat [EXPERIMENTELLT]
+Skapa ett nytt album
+Klar
+Ta bort från enhet
+Redigera plats
+Redigera datum och tid
+Flytta till papperskorgen
+Namnlös
+SKAPA NY
+LÄGG TILL OBJEKT
+Välj bilder
+Beskär
+Aktuell serveradress
+Dessa objekt kommer att raderas permanent från Immich och din enhet
+Dessa objekt kommer att tas bort från din enhet men fortsatt vara tillgängliga på Immich-servern
+Några objekt har inte säkerhetskopierats till Immich och kommer att tas bort permanent från din enhet
+Radera permanent
+Ta bara bort säkerhetskopierade objekt
+Ta bort ändå
+Ta bort delad länk
+Nedladdning avbruten
+Nedladdning slutförd
+Nedladdning köad
+Nedladdning misslyckades
+Nedladdning klar
+Nedladdning kan inte hittas
+Nedladdning pausad
+Väntar på omförsök
+Laddar ned media
+Plats
+Mappen är tom
+Köad
+Ange Wi-Fi-namn
+Fel: {error}
+Lägg till beskrivning...
+Externt nätverk
+När appen inte är ansluten till det föredragna Wi-Fi-nätverket ansluter den till servern via den första av webbadresserna nedan som går att nå, uppifrån och ned
+Misslyckades
+Det gick inte att läsa in mappen
+Filter
+Mapp
+Det gick inte att hitta mappen
+Det gick inte att hämta Wi-Fi-nätverkets namn. Kontrollera att du har gett appen nödvändiga behörigheter och att du är ansluten till ett Wi-Fi-nätverk
+Ge behörighet
+Haptisk återkoppling
+Lägg till rubrik
+Värdet kan inte vara tomt
+Namn på HTTP-huvud
+Värde för HTTP-huvud
+Anpassade proxyhuvuden
+Bygger tidslinjen
+Felaktigt datum
+Felaktigt datumformat
+Lokalt nätverk
+Appen ansluter till servern via den här webbadressen när det angivna Wi-Fi-nätverket används
+Platsbehörighet
+För att använda funktionen för automatisk växling behöver Immich exakt platsbehörighet så att appen kan läsa namnet på det aktuella Wi-Fi-nätverket
+Välj på karta
+Ange en giltig latitud
+Ange din latitud här
+Ange en giltig longitud
+Ange din longitud här
+Inloggning har inaktiverats
+API-fel. Kontrollera serverns webbadress och försök igen.
+din.email@email.com
+http://din-server-ip:port
+Serverns slutpunktsadress
+Ogiltig e-postadress
+Ogiltig webbadress
+Mellanrum före
+Mellanrum efter
+Det gick inte att logga in med OAuth. Kontrollera serverns webbadress
+OAuth är inte tillgänglig på den här servern
+Det gick inte att logga in. Kontrollera serverns webbadress, e-postadress och lösenord
+Det gick inte att handskaka med servern. Aktivera stöd för självsignerade certifikat i inställningarna om du använder ett sådant certifikat.
+lösenord
+Ange serverns webbadress
+Det gick inte att ansluta till servern
+Ett fel uppstod vid uppdatering av ditt lösenord
+Lösenordet har uppdaterats
+Kan inte hämta användarens plats
+Använd den här platsen
+Platstjänsten måste vara aktiverad för att visa objekt från din nuvarande plats. Vill du aktivera den nu?
+Platstjänsten är inaktiverad
+Platsbehörighet krävs för att visa objekt från din nuvarande plats. Vill du ge appen behörighet nu?
+Platsbehörighet saknas
+Mörkt tema
+Senaste 24 timmarna
+De senaste {days} dagarna
+Senaste året
+De senaste {years} åren
+Inkludera arkiverade objekt
+Visa partnernas foton
+Visa endast favoriter
+Karttema
+Du har sett alla minnen
+Kom tillbaka imorgon för fler minnen
+Börja Om
+Svep upp för att stänga
+Nätverk
+Hantera serveradressinställningarna
+Inga objekt att visa
+Inte vald
+Gå till Inställningar och tillåt aviseringar för att aktivera dem.
+Ge behörighet för att aktivera aviseringar.
+Aktivera aviseringar
+Aviseringsbehörighet
+På enheten
+Öppen
+{user}s foton
+Dina foton delas inte med någon partner ännu.
+Inga fler användare att lägga till
+Välj partner
+{partner} kommer inte längre att komma åt dina foton.
+Hantera appens inställningar
+Inställningar
+Loggar
+GitHub
+Nyligen tillagda
+Nyligen tillagda
+Fel uppstod
+Tillämpa filter
+Välj kameratyp
+Datum
+{start} till {end}
+Välj datumintervall
+Inte i något album
+Visningsalternativ
+Sök på filnamn
+Plats
+Välj plats
+Medietyp
+Välj medietyp
+Välj personer
+Inga fler resultat
+Inga resultat hittades. Prova en annan sökterm eller kombination av söktermer
+Sök efter dina foton och videor
+Visa alla
+Serveradress
+App-version
+Serverns webbadress
+Detaljvisaren läser först in den lilla miniatyrbilden, sedan förhandsvisningen i mellanstorlek och till sist originalet (om det är aktiverat).
+Aktivera detta för att läsa in den fullstora originalbilden. Inaktivera det för att minska dataanvändningen i både nätverket och enhetens cacheminne.
+Ladda originalbilden
+Verkställ
+Ändra appens språk
+{count} minuter
+{count} sekunder
+Anpassa aviseringsinställningarna
+Upprepning
+Spela originalvideon när den strömmas från servern, även om en omkodad version finns. Det kan leda till buffring. Lokalt tillgängliga videor spelas alltid upp i originalkvalitet.
+Tvinga användning av originalvideo
+Förbereder...
+Kommentar är inaktiverad
+Vill du ta bort den här aktiviteten?
+Ta bort aktivitet
+Det gick inte att lämna albumet eller ta bort någon från det
+PERSONER
+{current} av {total} uppladdade
+Delade länkar
+Kopierad till urklipp
+Fel vid skapande av delad länk
+Ange beskrivning av delningen
+1 dag
+{count} dagar
+1 timme
+{count} timmar
+1 minut
+{count} minuter
+{count} månader
+{count} år
+Ange delningslösenordet
+Uppdatera länk
+Det gick inte att hämta serverns webbadress
+Går ut om {count} dag
+Går ut om {count} dagar
+Går ut om {count} timme
+Går ut om {count} timmar
+Går ut om {count} minut
+Går ut om {count} minuter
+Går ut ∞
+Går ut om {count} sekund
+Går ut om {count} sekunder
+Individuellt delad
+EXIF
+Hantera delade länkar
+Delade med mig
+Synkronisera album
+Skapa och ladda upp dina foton och videor till de valda albumen på Immich
+Visa lagringsindikator på objektrutor
+Antal objekt per rad ({count})
+Tillämpa primärfärgen på bakgrundsytor.
+Färgglatt gränssnitt
+Välj en färg för primära åtgärder och accenter.
+Primärfärg
+Använd systemfärg
+Automatiskt (följ systeminställningen)
+Ta bort alla
+Objekt i papperskorgen tas bort permanent efter {days} dagar
+Ladda upp till Immich ({count})
+Laddar upp
+Använd aktuell anslutning
+Ange en giltig webbadress
+Ta bort från stapeln
+Wi-Fi-namn
+Ditt Wi-Fi-namn
+Filtrera platser
+Nyligen tagna
+Det gick inte att uppdatera aviseringens status
+Markera alla som lästa
+Markerade alla som lästa
+Inga aviseringar
+Det gick inte att läsa in aviseringar
+Krävs för en konfidentiell klient eller om PKCE (bevisnyckel för kodutbyte) inte stöds för en publik klient.
+Tidsgräns för begäran
+Tidsgräns för begäranden i millisekunder
+Inga matchande personer hittades
+Välj en person att tagga
+PIN-kod
+Hantera din PIN-kod
+Nuvarande PIN-kod
+Ny PIN-kod
+Skapa en PIN-kod
+Bekräfta ny PIN-kod
+Det gick inte att ändra PIN-koden
+Det gick inte att konfigurera PIN-koden
+PIN-koden har ändrats
+PIN-koden har skapats
+PIN-koden har återställts
+Återställ PIN-kod
+Är du säker på att du vill återställa PIN-koden för {user}?
+Det gick inte att återställa PIN-koden
+Ändra PIN-kod
+Användaruppgifter
+E-postaviseringar
+Profil
+Lagringskvot
+ID
+Skapad
+Uppdaterad
+Den här användaren har raderats.
+Ändra beskrivning
+Redigera beskrivning
+Skriv in din PIN-kod
+Ange din PIN-kod för att komma åt den låsta mappen
+Det gick inte att ändra beskrivningen
+Lås
+Låst mapp
+Flytta
+Flytta från låst mapp
+Flytta till låst mapp
+De här fotona och videorna tas bort från alla album och blir bara synliga i den låsta mappen
+Du öppnar den låsta mappen för första gången. Skapa en PIN-kod för att skydda åtkomsten
+Foton och videor i den låsta mappen är dolda och visas inte när du bläddrar eller söker i ditt bibliotek.
+Inget här ännu
+Verifiering av PIN-kod
+Ta bort från låst mapp
+Är du säker på att du vill flytta dessa foton och videor från den låsta mappen? De kommer att vara synliga i ditt bibliotek.
+Fel PIN-kod
+Biometrisk autentisering aktiverad
+Du är utelåst från biometrisk autentisering
+Inga biometriska alternativ tillgängliga
+Biometrisk autentisering är inte tillgänglig på den här enheten
+Skriv in din PIN-kod för att aktivera biometrisk autentisering
+Misslyckades med autentisering
+Autentisera dig för att få åtkomst
+Dela länk
+Använd biometri
+Casta
+Ansluten till
+Vill du tagga det här ansiktet som {name}?
+Vill du tagga detta ansikte?
+Det gick inte att tagga ansiktet eftersom koordinaterna för avgränsningsrutan inte kunde hämtas
+Föregående eller nästa dag
+Föregående eller nästa månad
+Föregående eller nästa år
+Behörighet
+Behörigheten får inte vara tom
+Konfigurera tillgängliga Cast-enheter
+Google Cast
+Funktionen hämtar externa resurser från Google för att fungera.
+Spela upp bildspel automatiskt
+Välj önskat språk. Du kan ändra det senare i inställningarna.
+Låt oss konfigurera din instans med några vanliga inställningar.
+Nu sätter vi igång!
+Serversekretess
+Användarsekretess
+Försök att justera ditt sökord
+Inga språk hittades
+Sök språk…
+Ångra
+Standardsortering för album
+Sorteringsordning för objekt när nya album skapas.
+Samlingar av objekt som kan delas med andra användare.
+{count, plural, one {Objektet} other {Objekten}} kan inte läggas till i albumet
+Lägg till tagg
+Ange som primärt objekt
+Ansluten enhet
+Upptäckta enheter
+Det går inte att visa ett objekt på en annan skärm innan det har laddats upp till servern
+Inga Cast-enheter hittades
+Sluta casta
+Ta bort taggen
+Administratör
+Inloggad som {user}
+{count} lades till bland favoriterna
+Växla till mörkt tema
+{count} lades till i arkivet
+{count} flyttades till den låsta mappen
+{count} flyttades ut ur den låsta mappen
+Platsen har ändrats för {count} objekt
+{count} togs bort
+{count} flyttades till papperskorgen
+Rollanspråk
+Bevilja automatiskt administratörsåtkomst utifrån detta anspråk. Anspråket kan ha värdet 'user' eller 'admin'.
+{count} togs bort ur arkivet
+{count} togs bort bland favoriterna
+Otaggad
+{count} togs bort från albumet
+Kör ansiktsigenkänning på nyligen upptäckta ansikten
+Gruppera nya ansikten
+Databasrensningsjobb
+Rensa gamla och utgångna data från databasen
+Generera minnen
+Skapa nya minnen från objekt
+Generera saknade miniatyrbilder
+Lägg objekt som saknar miniatyrbilder i kön för generering av miniatyrbilder
+Inställningar för schemalagda nattjobb
+Hantera schemalagda nattjobb
+Starttid
+Tidpunkten då servern börjar köra de nattliga uppgifterna
+Synkronisera lagringskvoter
+Uppdatera användarnas lagringskvoter utifrån aktuell användning
+{count, plural, one {# användare lades} other {# användare lades}} till i albumet
+Licenser
+{count} raderade lokalt
+{count} staplade
+Delade upp {count} staplade objekt
+Inga album hittades som matchade din sökning
+Album på enheten ({count})
+Avbryter
+Avmarkera alla
+Aktivera säkerhetskopiering
+Lägger {count}/{total} i kö
+Information om uppladdningen
+Visa detaljer
+Beräkna objektets kontrollsumma
+Objekt med beräknad kontrollsumma
+Beräknar kontrollsummor
+Inaktiv
+Lokalt
+Lokala objekt
+På fjärrservern
+Objekt på fjärrservern
+Återställ SQLite-databasen
+Är du säker på att du vill rensa appens data? Då tas alla inställningar bort och du loggas ut.
+Återställde SQLite-databasen
+Körs
+Lyckades
+Synkronisera lokalt
+Synkronisera med fjärrservern
+Tryck för att köra jobbet
+Uppladdningen är klar
+Laddar upp media
+Exportera databas
+Exportera SQLite-databasen
+Albumet har raderats
+Säkerhetskopiering
+Vill du ta bort objektet? Det flyttas till serverns papperskorg. Därefter får du välja om du även vill ta bort det från den lokala enheten
+Ta bort permanent
+{count} raderade permanent
+Öppna den delade länken med en anpassad webbadress
+Kräv ett lösenord för att komma åt den här delade länken
+Stora filer
+Granska stora filer
+Fel vid uppdatering av beskrivningen
+Lägg till födelsedag
+en kopia på en annan plats, till exempel i molnet eller på en annan fysisk plats.
+lokala kopior på olika enheter. Det omfattar både originalfilerna och en lokal säkerhetskopia av dem.
+kopior av dina data totalt, inklusive originalfilerna. Det omfattar en kopia på annan plats och två lokala kopior.
+En <backblaze-link>3-2-1-strategi för säkerhetskopiering</backblaze-link> rekommenderas för att skydda dina data. För en heltäckande säkerhetskopiering bör du behålla kopior av uppladdade foton och videor samt av Immich-databasen.
+För mer information om säkerhetskopiering av Immich, se <link>dokumentationen</link>.
+En 3-2-1-säkerhetskopiering omfattar:
+Säkerhetskopior
+Redigera födelsedag
+Säkerhetskopieringsalternativ
+Hantera uppladdningsinställningar
+Använd mobildata för att säkerhetskopiera foton
+Använd mobildata för att säkerhetskopiera videor
+Nätverkskraven har ändrats. Säkerhetskopieringskön återställs
+Rensa filcachen
+Datum och tid har ändrats för {count} objekt
+Skapa delad länk
+Lämna albumet
+{months, plural, one {# månad} other {# månader}} gammal
+1 år och {months, plural, one {# månad} other {# månader}} gammal
+{years, plural, one {# år gammal} other {# år gammal}}
+Dagar
+Ändra datum med förskjutning
+Timmar
+Minuter
+Förskjutning
+Misslyckades med att återställa PIN-koden
+Glömt din PIN-kod?
+Om du har glömt din PIN-kod kan du kontakta serveradministratören för att återställa den
+Du kan alltid återställa din PIN-kod med ditt lösenord
+Ta bort länken till alla OAuth-konton
+Kom ihåg att ta bort länken till alla OAuth-konton innan du migrerar till en ny leverantör.
+Är du säker på att du vill ta bort länken till alla OAuth-konton? Detta återställer OAuth-ID:t för varje användare och kan inte ångras.
+Något gick fel
+Gilla
+Först
+Sista
+Lägg till i album
+Lägg till i album ({count})
+{assetTotal, plural, one {# objekt lades} other {# objekt lades}} till i {albumTotal, plural, one {# album} other {# album}}
+{count, plural, one {Objektet} other {Objekten}} kan inte läggas till i något av albumen
+{count, plural, one {Objektet ingick} other {Objekten ingick}} redan i albumen
+för att välja flera
+för att välja
+Tillämpa ({count, number})
+Klicka på ett objekt med GPS-koordinater för att använda dess plats, eller välj en plats direkt från kartan
+GPS
+Ingen GPS
+Hantera plats
+Uppdatera platsen för {count} valda objekt med:
+Aktiverar skrivskyddat läge, där foton bara kan visas. Det går inte att markera flera bilder, dela eller visa dem på en annan skärm eller ta bort dem. Du kan aktivera eller inaktivera läget via profilikonen på appens startsida
+Skrivskyddat läge
+Skrivskyddat läge är aktiverat. Håll ned profilikonen för att avsluta läget.
+Skrivskyddat läge inaktiverat
+Skrivskyddat läge aktiverat
+Sök efter objekt-ID
+Visa liknande foton
+Organisera i album
+Lägg befintliga foton i album med aktuella synkroniseringsinställningar
+Återuppta {count, plural, one {# pausat jobb} other {# pausade jobb}}
+Felsök
+Synkroniseringsstatus
+Visa och hantera synkroniseringssystemet
+Albumsammanfattning
+Felsök objekt
+Skapar länkade album...
+Det gick inte att läsa in partner: {error}
+Sammanfattning av lokala medier
+Loggdetalj
+Loggar
+Matchande objekt
+Kontrollsumma saknas. Det går inte att hämta lokala objekt
+Kontrollsumma saknas. Det går inte att hämta objekt från fjärrservern
+Inga lokala objekt hittades med den här kontrollsumman
+Inga objekt hittades på fjärrservern med den här kontrollsumman
+Inte tillgängligt
+Sammanfattning av media på fjärrservern
+Visa textsökningsmeny
+Bakgrundsalternativ
+Synkronisering av säkerhetskopierade album
+Laddar
+Bakgrundssäkerhetskopiering kräver att enheten laddas
+Nätverkskrav
+Tillgänglighetskontroller
+Identifiera automatiskt tillgängliga maskininlärningsservrar och använd dem i första hand
+Aktivera tillgänglighetskontroller
+Kontrollintervall
+Intervall i millisekunder mellan tillgänglighetskontroller
+Tidsgräns för begäran
+Tidsgräns i millisekunder för tillgänglighetskontroller
+Startdatumet måste vara före slutdatumet
+Förbereder
+Redo för uppladdning
+Vissa lokala objekt kunde inte läggas till i albumet
+Synkroniseringen misslyckades. Det går inte att bearbeta säkerhetskopian.
+Ladda upp och {isStack, select, true {lägg till i stapeln} other {skapa en stapel}}
+Ingen beskrivning
+Spela automatiskt upp videor när de öppnas
+Automatisk uppspelning av video
+Navigera
+Gå till en tidpunkt
+SMTPS
+Använd SMTPS (SMTP över TLS)
+Variant (Arkitektur)
+Länkar för appnedladdning
+Mobilapp
+Ladda ned den tillhörande mobilappen med något av alternativen nedan
+Obtainium-konfigurator
+Använd Obtainium för att installera och uppdatera Android-appen direkt från Immichs GitHub-utgåvor. Skapa en API-nyckel och välj en variant för att skapa en Obtainium-konfigurationslänk
+Säkerhetskopieringen av objekten är klar
+Appuppdatering är tillgänglig
+Serveruppdatering är tillgänglig
+Det går inte att kontrollera app- eller serverversionen
+Appbutiker
+Skapa API-nyckel
+Sök efter objektivmodell…
+Spela upp originalvideo
+Föredra originalvideor framför omkodade videor. Om originalfilen inte stöds kanske den inte spelas upp korrekt.
+Spela upp omkodad video
+Logga ut från alla andra enheter
+Det rekommenderas att logga ut från alla andra enheter
+OCR
+Använd maskininlärning för att känna igen text i bilder
+Aktivera OCR
+Om den är inaktiverad kommer bilder inte att genomgå textigenkänning.
+Maximal upplösning
+Förhandsvisningar över denna upplösning storleksändras med bibehållet bildförhållande. Högre värden ger bättre precision men tar längre tid att bearbeta och använder mer minne.
+Lägsta detekteringspoäng
+Lägsta konfidensvärde, från 0 till 1, för att text ska identifieras. Lägre värden hittar mer text men kan också ge felaktiga träffar.
+Lägsta igenkänningspoäng
+Lägsta konfidensvärde, från 0 till 1, för att identifierad text ska kännas igen. Lägre värden känner igen mer text men kan också ge felaktiga träffar.
+OCR-modell
+Servermodeller är mer exakta än mobilmodeller men tar längre tid att bearbeta och använder mer minne.
+Använd maskininlärning för att känna igen text i bilder
+OCR
+Sök text i bild
+Latte
+Datum
+Filstorlek
+Plats
+Upplösning
+Tid
+Sparad
+Antal sekunder att visa varje bild.
+Inga behöriga enheter
+Tillåten
+Den här behörigheten krävs för att hantera objekt som flyttas till och återställs från papperskorgen.
+Öppna inställningar
+Tillåt Immich-appen att hantera och flytta mediefiler.
+Åtkomst till mediehantering
+Inte tillåten
+I {year}
+In
+{count, plural, one {Senaste månaden} other {Senaste # månaderna}}
+Anpassat intervall
+Välj ett datumintervall
+Ny uppdatering
+Lägg till i
+Album
+Flytta till
+Underhåll
+Försätt Immich i underhållsläge.
+Växla till underhållsläge
+Det gick inte att starta underhållsläget.
+Immich har försatts i <link>underhållsläge</link>.
+Avsluta underhållsläge
+För närvarande inloggad som {user}
+Tillfälligt otillgänglig
+Denna sida kommer läsas in på nytt inom kort.
+Servern startas om
+Biblioteksinformation
+Ange en mapp som ska importeras. Mappen och dess undermappar skannas efter bilder och videor.
+Är du säker på att du vill ta bort det här uteslutningsmönstret?
+Är du säker på att du vill ta bort denna importmapp?
+Bibliotek uppdaterat
+Den här importsökvägen finns redan.
+Uteslutningsmönster
+Lägg till mapp
+Redigera mapp
+Fullständig sökväg: {path}
+Dölj textigenkänning
+Visa textigenkänning
+Textigenkänning
+Kopiera den aktuella systemkonfigurationen som ett JSON-objekt till urklippet
+Ladda ned den aktuella systemkonfigurationen som en JSON-fil
+Administrationssida för externa bibliotek
+Importera systemkonfigurationen genom att ladda upp en JSON-fil med konfigurationen
+Öppna jobbsidan för att hantera hur många jobb som kan köras samtidigt
+Sida med serverstatistik för administratörer
+Administrationssida för inställningar
+Användaren {email} har tagits bort.
+Administrationssida för användare
+Kommando
+Sida
+Växla tema
+Visa ägare av objekt
+Aktiva: {count}
+Jobb över tid
+Köinformation
+Jobbköer
+Administrationssida för jobbköer
+Ta bort misslyckade jobb
+Misslyckade: {count}
+Väntande: {count}
+Checksumma
+Höjd
+Lokalt ID
+Bredd
+Lägg till åtgärd
+Objektet har skapats
+Skapa första arbetsflödet
+Skapa arbetsflöde
+Inaktivera
+Redigera arbetsflöde
+Det gick inte att skapa arbetsflödet
+Det gick inte att ta bort arbetsflödet
+Det gick inte att uppdatera arbetsflödet
+Filter
+Göm schema
+Namn krävs
+Person igenkänd
+Välj album
+Välj album
+{count, plural, one {Välj #} other {Välj #}}
+Välj personer
+Välj person
+Visa schema
+Utlösare
+Objekt uppladdat
+Utlöses när ett nytt objekt laddas upp
+Person igenkänd
+Utlöses när en person känns igen
+Fälttyp som inte stöds
+Visuellt
+Är du säker på att du vill ta bort det här arbetsflödet?
+Arbetsflödet har tagits bort
+Beskrivning av arbetsflödet
+Arbetsflödesinformation
+Arbetsflödes-JSON
+Redigera arbetsflödeskonfigurationen i JSON-format. Ändringarna synkroniseras med den visuella redigeraren.
+Arbetsflödesnamn
+Är du säker på att du vill avsluta utan att spara dina ändringar?
+Sammanfattning av arbetsflödet
+Arbetsflödet har uppdaterats
+Arbetsflöden
+Arbetsflöden automatiserar åtgärder på dina objekt baserat på utlösare och filter
+Det gick inte att ange betyget
+Betygsätt objekt
+Immich hittade {count} objekt (skapade före {date}) som har säkerhetskopierats till servern. Vill du ta bort de lokala kopiorna från enheten?
+Ta bort från den här enheten?
+Flyttade {count} objekt till enhetens papperskorg
+Flyttar till papperskorgen…
+Hittade {count} säkerhetskopierade objekt
+Delade iCloud-album undantas från genomsökningen
+Inga objekt hittades som matchar kriterierna ovan. Frigör utrymme kan bara ta bort objekt som har säkerhetskopierats till servern
+Objekt att ta bort ({count})
+Sök efter säkerhetskopierade objekt enligt datum- och urvalsinställningarna.
+{count} objekt (skapade före {date}) tas bort från enheten. Fotona finns fortfarande kvar i Immich-appen.
+Töm papperskorgen i enhetens galleriapp för att frigöra allt lagringsutrymme
+Anpassat datum
+Behåll bilder från de senaste…
+{count, plural, one {dag} other {dagar}}
+{count, plural, one {år} other {år}}
+Frigör utrymme
+Flytta säkerhetskopierade foton och videor till papperskorgen på enheten för att frigöra utrymme. Kopiorna på servern finns kvar.
+Frigör lagringsutrymme på enheten
+Behåll favoriter
+Flytta till papperskorgen på enheten
+Skanna
+Skannar
+Välj slutdatum
+Lägg till objekt
+Ladda upp objekt från datorn och lägg till dem i albumet
+Fritt
+Original
+Vänd horisontellt
+Vänd vertikalt
+Orientering
+Återställ ändringar
+Rotera 90° moturs
+Rotera 90° medurs
+Laddar ned från iCloud
+Fel
+Ladda ned originalfilen
+Ta bort säkerhetskopia
+Filen tas bort oåterkalleligt.
+Det gick inte att ta bort säkerhetskopian.
+Återställ säkerhetskopia
+Immich rensas och återställs från den valda säkerhetskopian. En ny säkerhetskopia skapas innan återställningen fortsätter.
+Den här säkerhetskopian skapades med en annan version av Immich!
+Det gick inte att fastställa vilken version säkerhetskopian skapades med.
+Återställ databasens säkerhetskopia
+Återställ databasen till ett tidigare läge med hjälp av en säkerhetskopia
+Ladda upp en säkerhetskopia av databasen
+Det gick inte att ladda upp säkerhetskopian. Är filen i formatet .sql eller .sql.gz?
+Återställer databasen
+Återställ från säkerhetskopia
+Återställ ditt bibliotek
+Om det här ser rätt ut kan du fortsätta med att återställa en säkerhetskopia!
+Återställer databasen
+{folder} innehåller {count} mappar
+{folder} saknar filer!
+läsbar och skrivbar
+inte läsbar
+inte skrivbar
+Du kanske saknar viktiga filer
+Du kan skapa om de här filerna senare i inställningarna
+Använder du en lagringsmall? Du kanske saknar filer
+Läser in integritetskontroller och heuristiska analyser…
+Skapar en säkerhetskopia av den befintliga databasen…
+Kör databasmigreringar…
+Återställer den valda säkerhetskopian…
+Återställningen misslyckades. Återgår till återställningspunkten…
+Okänt datum
+Sedan
+Det gick inte att hämta objektinformationen
+Det gick inte att öppna objektet
+Stjärnbetyg
+Progressiv
+Koda JPEG-bilder progressivt så att de läses in stegvis. Det påverkar inte andra format.
+Upprepa bildspel
+Börja om från början när bildspelet är slut
+Alla foton
+Behåll alltid
+Frigör utrymme behåller alla foton på den här enheten.
+Frigör utrymme behåller alla videor på den här enheten.
+Hittade {count} säkerhetskopierade objekt ({size})
+Fel vid laddning av album
+Behåll album
+Behåller {count} {count, plural, one {album} other {album}}
+Välj vad som ska finnas kvar på enheten när du frigör utrymme.
+Behåll på enheten
+Välj objekt som ska behållas på enheten
+Behåller: {items}
+Inga album hittades
+Inga
+Rensa bildcache
+Det gick inte att rensa bildcachen
+Bildcachen ({size}) har rensats
+Objektet hittades inte på enheten
+Objektet hittades inte på enheten. Om du använder iCloud kan filen vara otillgänglig på grund av ett fel i den lagrade filen
+Objektet hittades inte i iCloud. Filen kan vara otillgänglig på grund av ett fel i den lagrade filen
+Uppladdningsfel för {count, plural, one {# objekt} other {# objekt}}
+Filnamn
+Ange lösenordet för det här certifikatet
+Certifikatlösenord
+Kasta redigeringar
+Du har osparade ändringar. Vill du kasta dem?
+Kasta ändringar?
+Det gick inte att verkställa redigeringar
+Ändringarna har tillämpats
+Hitta snabbt sidor, åtgärder eller kommandon
+för att stänga
+för att öppna
+för att välja
+för att visa alla kommandon
+Fäll ut
+Öppna kalender
+Supporter
+Filtrera taggar
+Välj taggar
+Om det här är aktiverat kan du gå till föregående eller nästa bild genom att trycka på skärmens vänstra eller högra fjärdedel.
+Tryck för att navigera
+Bildnavigering
+Filen {file} kan inte laddas upp eftersom filtypen {type} inte stöds.
+Sidan hittades inte
+Rensa data
+Obs: Du måste starta om appen efter rensning.
+Appens data har raderats. Starta om Immich och logga in igen.
+Ett fel som inte går att återställa har inträffat. Dela felmeddelandet och stackspårningen på Discord eller GitHub så att vi kan hjälpa dig. Om du får rådet att göra det kan du rensa appens data nedan.
+Använd webbläsarens språkinställning
+Formatera datum, tider och siffror baserat på din webbläsares språkinställning
+Handtag för {corner, select, top_left {övre vänstra hörnet} top_right {övre högra hörnet} bottom_left {nedre vänstra hörnet} bottom_right {nedre högra hörnet} other {ett hörn}}
+Handtag vid {edge, select, top {överkanten} bottom {underkanten} left {vänsterkanten} right {högerkanten} other {en kant}}
+Öppna i webbläsaren
+Kvadrat
+Ändra till ljust tema
+För mer information, se <link>dokumentationen</link>.
+Synlighet
+Skapa person
+Ge det valda ansiktet ett namn för att skapa och tagga personen
+Tagga ansikte
+Länk
+Kopiera den aktuella sidan som en länk till Min Immich
+Min Immich-länk
+Visa indikatorer för tangenttryckningar och mushändelser på skärmen
+Växla skärminspelningsläge
+Systemtema
+Använd systemtemat ({value})
+Tillåt osäkra förfrågningar
+VARNING: Detta inaktiverar validering av TLS-certifikat för OAuth-anrop och kan utsätta dig för man-in-the-middle-attacker.
+Parametern prompt (t.ex. select_account, login eller consent)
+Omdirigera användaren till den här URI:n när hen loggar ut.
+{x}/{total}
+Fullständig sökväg eller mapp
+Sök efter fullständig sökväg eller mapp
+/John/Projects/3D_Printing/2026-07-01 – du kan söka efter Projects, 3D, Printing, 2026 och så vidare.
+Automatisk
+Undertexter
+Av
+undertexter för hörselskadade
+Avkodningsfel
+Inaktivera undertexter
+Aktivera undertexter
+Gå till helskärmsläge
+Avsluta helskärmsläge
+Upprepa
+Ett mediefel orsakade att uppspelningen avbröts. Mediet kan vara skadat eller så stöder inte din webbläsare det här formatet.
+Läser in media
+Tysta
+Nätverksfel
+Ett nätverksfel gjorde att mediet inte kunde laddas ned.
+Källan stöds inte
+Uppspelningshastighet
+nuvarande uppspelningshastighet
+Uppspelningshastighet {playbackRate}
+uppspelningstid
+Kvalitet
+sekund
+sekunder
+{currentTime} av {totalTime}
+{time} återstående
+Slå på ljudet
+Ett fel uppstod på grund av att servern eller nätverket inte fungerade, eller att webbläsaren inte stöder formatet.
+Videon har inte lästs in. Tiden är okänd.
+videospelare
+volym
+Visa bildinformation ovanpå bilden
+Information som visas ovanpå bilden
+Endast beskrivning
+All information
+Ta bort filter
+Live
+Rörelse
+Födelsedatum
+Lägg till taggar
+Det gick inte att tagga objekten
+Rensa misslyckade ({count})
+Lägg till steg
+Ändra
+Välj
+Konfiguration
+Inga steg har lagts till ännu
+Filter
+Den här metoden kan filtrera händelser och hindra senare steg från att köras när villkoren inte uppfylls
+Ta bort steg
+Är du säker på att du vill ta bort det här steget?
+Information om steget
+Steg
+Arbetsflöde
+Ursprungligt datum och tid
+Exponeringstid
+F-nummer
+Brännvidd
+ISO
+Modifieringsdatum
+Orientering
+Projektionstyp
+Visa mindre
+{count, plural, one {Visa ytterligare # fält} other {Visa ytterligare # fält}}
+Dra för att ändra ordning
+När
+Bläddra bland mallar
+Använd mall
+Arbetsflödesmallar
+Kopiera JSON
+Duplicera
+Duplicera arbetsflöde
+Smartalbum
+Utgåvskandidat
+Stabil
+Utgivningskanal
+Välj den utgivningskanal som du vill få versionsmeddelanden för
+Realtidskodning [EXPERIMENTELL]
+Gör det möjligt att koda om videon i realtid medan den strömmas. Då går det att växla kvalitet, men uppspelningen kan fördröjas eller hacka beroende på serverns kapacitet.
+Aktivera realtidsomkodning
+När funktionen är inaktiverad vägrar servern att starta nya sessioner för realtidsomkodning.
+Videokvalitet
+Minsta antal ansikten
+Minimiantal erkända ansikten för att en person ska visas
+Om du stänger av batterioptimeringar kan säkerhetskopieringen i bakgrunden bli mer tillförlitlig
+Aktivera aviseringar för att göra säkerhetskopieringen i bakgrunden mer tillförlitlig
+{date}: {count, plural, one {# objekt} other {# objekt}}
+Mindre
+{date}: {count, plural, one {# uppladdning} other {# uppladdningar}}
+Uppladdningar
+{count, plural, one {# uppladdning} other {# uppladdningar}}
+Vissa av de valda objekten har redan platsdata
+Kvaliteten som används när du trycker på Dela. Håll ned Dela för att välja kvalitet varje gång.
+Standarddelningskvalitet
+Välj kvalitet
+Använd original (stor)
+Använd förhandsgranskning (liten)
+Ladda ned CSV
+Kontrollera alla
+Kontrollsummor stämmer inte
+Kontrollera avvikande kontrollsummor
+Uppdatera rapporter om avvikande kontrollsummor
+Filer saknas
+Kontrollera om filer saknas
+Uppdatera rapporter om saknade filer
+Integritetsrapport
+Filer som inte registrerats
+Sök efter filer som inte registrerats
+Uppdatera rapporter om filer som inte registrerats
+Det gick inte att radera fil
+Integritetskontroller
+Ladda mer
+Extrahering av objektmetadata
+Utlöses när metadata extraheras från ett objekt
+Hantering av säkerhetskopior
+Kontrollera
+Filer vars kontrollsumma på disken inte stämmer överens med den kontrollsumma som Immich har lagrat i sin databas.
+Filer som har registrerats i Immichs databas men som saknas i filsystemet.
+Filer i Immichs kataloger som saknar en post i Immichs databas.
+Kartmarkör för bild tagen i {city}, {country}
+Immich använder aviseringar för säkerhetskopiering i bakgrunden. Hantera dem i enhetens inställningar.
+Öppna inställningar
+Aviseringar aktiverade
+Kontrollsummor för filer
+Konfigurera kontrollen av filers kontrollsummor
+Aktivera kontroll av filers kontrollsummor
+Procentuell gräns
+Ange den högsta andelen, mellan 0,01 och 1, som kontrollsummekontrollen får bearbeta vid varje intervall.
+Tidsgräns
+Ange hur länge kontrollsummekontrollen högst får köras vid varje intervall. (ms)
+Saknade filer
+Konfigurera frekvensen och aktivera eller inaktivera kontrollen av saknade filer
+Aktivera kontroll av saknade filer
+Integritetskontroller
+Hantera intervall för integritetskontroller
+Filer som inte registrerats
+Ange hur ofta kontrollen av filer som inte registrerats ska köras och om den ska vara aktiverad
+Aktivera kontroll av filer som inte registrerats
+Ny funktion
+Immich läser nu texten i dina foton, så att du kan söka efter dem utifrån vad det står i dem.
+Sök text i dina foton
+Ställ in Immich som ditt galleri på Android för att öppna foton direkt från andra appar.
+Öppna foton i Immich
+Gå direkt till en egen sida med allt du nyligen har lagt till.
+Nyligen tillagda
+Tryck och håll ned delningsknappen för att välja bildkvalitet innan du delar.
+Välj din delningskvalitet
+Hoppa över
+Luta dig tillbaka och titta på fotona i ett bildspel i helskärmsläge.
+Bildspel
+Om du inte använder funktionen för manuell uppladdning kan du nu lägga till lokala foton direkt i ett album medan du laddar upp dem. Då behöver du inte först ladda upp fotona och sedan lägga till dem i ett album.
+Ladda upp direkt till ett album
+Vad är nytt
+Se vad som är nytt i Immich
+Version {version}
+Bläddra bland dina objekt sorterade efter när de laddades upp till Immich
+Okänt schema
+Lade till {successCount} av {totalCount} {totalCount, plural, one {objekt} other {objekt}} i albumet
+Upplösningar
+De upplösningar som erbjuds för realtidsomkodning. Högre upplösningar kan orsaka uppspelningsproblem om servern inte kan koda om dem tillräckligt snabbt.
+Videokodekar
+De videokodekar som erbjuds för realtidsomkodning. Klienten väljer det bästa formatet den stöder vid uppspelning. AV1 är effektivare än HEVC, som är effektivare än H.264. Vid maskinvaruacceleration ska du bara välja kodekar som maskinvaran kan koda. Vid programvarubaserad omkodning bör du tänka på att H.264 är snabbare än AV1, som är snabbare än HEVC.
+Anpassad URL
+Varning: ett anpassat webbadressnamn med snedstreck kanske inte fungerar som förväntat.
+Inte angiven
+Lägg till {count, plural, one {# objekt} other {# objekt}} i albumet
+Objektet har taggats
+Utlöses när en tagg läggs till på ett objekt
+Resultat
+Slutfört
+Inaktivera loggning
+Loggning är inaktiverad för det här arbetsflödet.
+Aktivera loggning
+Fel i steg #{step}
+Avbrutet
+Stoppad vid steg #{step}
+Är du säker på att du vill byta ut den här API-nyckeln? Den nuvarande nyckeln slutar fungera direkt.
+Byt ut nyckeln
+Det gick inte att läsa in kartan
+Kartan kräver WebGL för att fungera korrekt.
+Avancerade filter
+Filtrera efter
+Media
+Visa endast bilder eller videor från ditt bibliotek.
+{name} + {count, plural, one {# person} other {# personer}}
+{count, plural, one {# person} other {# personer}}
+Välj en eller flera personer för att hitta bilder där de förekommer.
+Anpassat
+Filtrera efter när bilderna togs med ett förvalt intervall eller ett anpassat datumintervall.
+Senaste 30 dagarna
+Förra året
+I år
+Sök efter bilder tagna i en viss stad, ett visst land eller på en viss plats.
+Filtrera efter taggar som du har lagt till för att organisera biblioteket.
+Välj hur Immich ska tolka sökningen: efter bildinnehåll, fildetaljer eller inbäddad text.
+{tag} + {count, plural, one {# tagg} other {# taggar}}
+Acceptera
+Lägg till användare
+Personer identifieras i bilderna från alla gruppmedlemmar
+Du har blivit inbjuden att gå med i den här ansiktsgruppen.
+Neka
+Det gick inte att lämna ansiktsgruppen
+Det gick inte att läsa in ansiktsgruppen
+Lämna grupp
+Personer kommer inte längre att kännas igen på gruppmedlemmarnas bilder. Vill du fortsätta?
+Hantera delning med andra användare
+Du har blivit inbjuden till en annan grupp
+Visa grupp
+Du
+URL för kontohantering
+Plats hos den externa identitetsleverantören där användaren kan hantera sina inställningar eller sin profil.
+Hantera OAuth-konto
+Laddar ned arkivet {filename} (ungefär {size})
+Laddar ned {filename}
+Förberedda arkiv
+Försök igen
+Full sökväg: {tag}
+Hittar du inte en tagg? <link>Skapa en ny tagg.</link>
+Beskriv bilden du vill hitta, t.ex. "Barn som hoppar på en studsmatta"
+Objekten tas bort från Bilder men finns fortfarande kvar på Immich-servern. De ligger kvar under Senast raderade i 30 dagar.
+{count} lades till i den låsta mappen, vissa lokala kopior behölls
+Aktuellt
+Visa kommande minnen
+Kommande
+{count, plural, =0 {Inga foton i det här området} one {# foto} other {# foton}}
+Återställ ansiktsigenkänning
+Om du återställer ansiktsigenkänningen tas alla identifierade personer bort för alla användare i gruppen. Namn och födelsedatum som redan har angetts går förlorade. Vill du fortsätta?
+Visa objektpanelen som standard
+Visa foton i området
+Dölj objektägare
+Något gick fel. Återställ den lokala databasen med knappen nedan
+Kunde inte rensa filcachen
+Filcachen har rensats
+{name}'s födelsedag
+Med lagringsmallar kan du definiera en egen mappstruktur på disken för uppladdade objekt. Du kan ändra den senare.
+Anpassad
+Skapa din egen mappstruktur med mallvariabler
+Sortera filer i mappar för år, månad och dag
+Ingen mall
+Behåll den mappstruktur som Immich använder som standard
+Mallvariabler
+Objektet har tagits bort från stapeln
+Stapeln har skapats
+{age, selectordinal, one {#-årsdagen} two {#-årsdagen} few {#-årsdagen} other {#-årsdagen}}
+Använd tangenterna 1–5 för att snabbt betygsätta objektet och 0 för att ta bort betyget
+Redigera person
+Dold
+Hantera åtkomst
+Inget filter
+Alla användare i din ansiktsgrupp har redan åtkomst till den här personen.
+Delad med
+Tillämpa ändringar på
+Vilka personer som behöver uppdateras vid ändring av namn eller födelsedatum
+Alla med delad åtkomst
+Bara jag
+även känd som
+Hantera personer
+Dela dina foton och videor med andra användare
+Ansiktsgrupp
+Ändra endast för mig
+Markera om du bara vill tillämpa ändringarna för din användare
+Dela tillbaka
+Dela med alla
+Ge {user} tillgång till alla dina personer.
+Dela åtkomst med
+Delade av mig
+Delade ({count})
+Sluta dela den här personen med den här användaren
+{name}s födelsedag · {age, plural, one {# år} other {# år}}
+Ge andra användare åtkomst till {count, plural, one {den här personen} other {dina personer}} så att de kan visa eller hantera personerna åt dig. Detta delar inga objekt.
+Visa mer
+Dela loggar
+Rulla jämnt när du drar rullningslisten i stället för att hoppa mellan månader
+Jämn rullning i tidslinjen
+Ytterligare domäner
+Ytterligare betrodda domäner (förfrågningar med relaterat ursprung). De fungerar bara om domänen för lösenordsnyckeln också är tillgänglig.
+Domän för lösenordsnycklar
+Domän som används för lösenordsnycklar (förlitande part). Lämna tomt för att hämta domänen från Origin-huvudet. Om du ändrar värdet slutar befintliga lösenordsnycklar att fungera.
+Logga in med en lösenordsnyckel
+Inloggning med lösenordsnyckel
+Hantera inställningar för inloggning med lösenordsnyckel
+Ta bort passkey
+Är du säker på att du vill ta bort den här lösenordsnyckeln?
+Redigera passkey
+Senast använd
+Logga in med lösenordsnyckel
+Hantera dina lösenordsnycklar
+Ny lösenordsnyckel
+{count, plural, one {Lösenordsnyckel} other {Lösenordsnycklar}}
+Lösenordsnycklar stöds inte i den här webbläsaren
+Lösenordsnyckeln togs bort: {name}
+OCR-extrahering av objekttext
+Utlöses när OCR-text extraheras från ett objekt
+Säkerhetskopior
+Säkerhetskopieringsförsök
+Dölj påminnelse om säkerhetskopiering
+Om du redan hanterar säkerhetskopior utanför Immich kan du dölja påminnelsen om inställning av säkerhetskopiering.
+Inställningar för säkerhetskopiering
+Ögonblicksbilder
+Det gick inte att läsa in säkerhetskopior av databasen
+Återställer från säkerhetskopia
+Vi återställer din databas från den senaste säkerhetskopian. Du kan även välja en annan.
+Laddar säkerhetskopior…
+Det finns inga säkerhetskopior av databasen.
+Välj en annan säkerhetskopia
+Databassäkerhetskopia
+FUTO-säkerhetskopior
+Varifrån vill du återställa?
+Ladda upp en säkerhetskopia
+Produktnycklar stöder utvecklingen av Immich och ger dig ett supportermärke.
+Produktnycklar omfattar inte FUTO-säkerhetskopior.
+Innan du tar kontakt via Immichs officiella supportkanaler, se till att du använder den <link>senaste versionen</link> av Immich.
+Lösenordsnycklar registrerade på Immich-servern
+Observera: Om du tar bort en lösenordsnyckel från Immich-servern tas den inte bort från enheten
+Kodningsinsats
+Högre kodningsinsats ger mindre filer med samma kvalitet, men kodningen tar längre tid. Detta påverkar inte JPEG.
+Hög
+Låg
+Maximal
+Medel
+Taggnamn
+Adressen du angav, ”{from}”, omdirigerades till ”{to}”. Vill du ansluta till denna nya webbadress?
+latitud, longitud
+Ingen GPS
+Vald plats
+Ställ in din lösenordsnyckel i webbläsaren
+Väntar på lösenordsnyckel…
+Den här inställningen anges i en konfigurationsfil
+Den här inställningen anges med en miljövariabel
+Vill du ändra taggarna för de {count} markerade objekten?
+Spara taggar
+Lägg till eller redigera taggar
+Taggar har lagts till på alla {total} markerade objekt
+Taggar har lagts till på {count} av {total} markerade objekt
+{used} används
+Fäst albumet
+Albumet är fäst
+Lossa albumet
+Konfigurations-ID
+Valfritt. Apprise-konfigurationen som användarnamnet och lösenordet tillhör. Krävs inte vid inloggning som administratör.
+Valfritt. Lösenord för Apprise API-servern. Det kan användas utan användarnamn.
+Testa anslutning och spara
+Inställningar för Apprise API-servern, som skickar aviseringar till de webbadresser användarna anger i sina inställningar
+Det gick inte att ansluta till Apprise-servern. Kontrollera inställningarna
+Ansluten till Apprise-servern
+Tidsgräns
+Antal sekunder att vänta på Apprise API-servern innan försöket avbryts
+Apprise API-serverns adress, till exempel http://apprise:8000 eller https://exempel.se/apprise
+Valfritt. Användarnamn för Apprise API-servern
+Aktivera Apprise-aviseringar
+Apprise
+Ta emot en Apprise-avisering när du läggs till i ett delat album
+Ta emot en Apprise-avisering när ett delat album har fått nya objekt
+Apprise-aviseringar
+Skicka till
+Dina egna Apprise-URL:er eller en tagg som administratören har konfigurerat. Välj en tagg i listan eller skriv in en.
+Aktivera Apprise-aviseringar
+Apprise-URL:er
+Adress dit aviseringarna ska skickas, till exempel discord://webhook_id/webhook_token.
+Det gick inte att läsa in Apprise-taggar
+Extern domänadress
+Webbadress som används för externa länkar, till exempel https://photos.exempel.se
