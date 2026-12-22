@@ -21,7 +21,7 @@ Lokal HA Core-källa: `45570187c1096169efe67aad1dcf0890aef6f935` (2026-11-30). D
 
 | Lokalise key | English source | Svenska | Readback |
 |---|---|---|---|
-| `component::template::config::step::update::sections::release_options::data_description::release_summary` | Defines a template to get the release summary. | Definierar en mall som hämtar versionsinformationen. | verified |
+| `component::template::config::step::update::sections::release_options::data_description::release_summary` | Defines a template to get the release summary. | Definierar en mall som hämtar versionssammanfattningen. | verified |
 | `component::template::config::step::update::sections::release_options::data_description::release_url` | Defines a template to get the release URL. | Definierar en mall som hämtar webbadressen till versionen. | verified |
 | `component::template::config::step::update::sections::release_options::data_description::title` | Defines a template to get the update title. | Definierar en mall som hämtar uppdateringens titel. | verified |
 | `component::template::config::error::away_mode_actions_required` | Actions on turn away mode on and off are required when an away mode is set, and must be set together. | Åtgärder för att aktivera och inaktivera bortaläge krävs när ett bortaläge har ställts in. Båda åtgärderna måste anges tillsammans. | verified |
