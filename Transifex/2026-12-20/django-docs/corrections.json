@@ -221880,5 +221880,291 @@
       "other": "Så här kan det till exempel se ut när vi skickar vår signal ``pizza_done``::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ffb68bd524d496c2d4cf595647a3de79:l:sv",
+    "source": {
+      "other": "``send()`` differs from ``send_robust()`` in how exceptions raised by receiver functions are handled. ``send()`` does *not* catch any exceptions raised by receivers; it simply allows errors to propagate. Thus not all receivers may be notified of a signal in the face of an error."
+    },
+    "target": {
+      "other": "Skillnaden mellan ``send()`` och ``send_robust()`` är hur undantag från mottagarfunktioner hanteras. ``send()`` fångar *inte* undantag från mottagarna, utan låter dem fortplantas. Om ett fel uppstår kanske därför inte alla mottagare får signalen."
+    },
+    "previous_target": {
+      "other": "``send()`` skiljer sig från ``send_robust()`` i hur undantag som skapas av mottagarfunktioner hanteras. ``send()`` fångar *inte* upp några undantag som tas upp av mottagare; den tillåter helt enkelt att fel sprids. Därför kan det hända att inte alla mottagare får meddelande om en signal när det uppstår ett fel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5d2051c884b01df6a57f776cd227bd74:l:sv",
+    "source": {
+      "other": "``send_robust()`` catches all errors derived from Python's ``Exception`` class, and ensures all receivers are notified of the signal. If an error occurs, the error instance is returned in the tuple pair for the receiver that raised the error."
+    },
+    "target": {
+      "other": "``send_robust()`` fångar alla undantag som ärver från Pythons klass ``Exception`` och ser till att alla mottagare får signalen. Om ett fel uppstår returneras undantagsobjektet i tuppeln för den mottagare som orsakade det."
+    },
+    "previous_target": {
+      "other": "``send_robust()`` fångar upp alla fel som härrör från Pythons klass ``Exception`` och ser till att alla mottagare meddelas om signalen. Om ett fel inträffar returneras felinstansen i tuple-paret för den mottagare som orsakade felet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa198fd7fa14cd26f4b74c2a4fa0bf3f:l:sv",
+    "source": {
+      "other": "The tracebacks are present on the ``__traceback__`` attribute of the errors returned when calling ``send_robust()``."
+    },
+    "target": {
+      "other": "Spårningsinformationen finns i attributet ``__traceback__`` för undantagen som returneras vid anrop till ``send_robust()``."
+    },
+    "previous_target": {
+      "other": "Spårningarna finns i attributet ``__traceback__`` i de fel som returneras när man anropar ``end_robust()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe19dd997f77d0a1d03a91af9ed4f3d2:l:sv",
+    "source": {
+      "other": "``asend()`` is similar to ``send()``, but it is a coroutine that must be awaited::"
+    },
+    "target": {
+      "other": "``asend()`` liknar ``send()``, men är en korutin som måste inväntas med ``await``::"
+    },
+    "previous_target": {
+      "other": "``asend()`` liknar ``send()``, men det är en coroutine som måste inväntas::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bfd9e0c9098e4049a98ca1fb51a90ccc:l:sv",
+    "source": {
+      "other": "Whether synchronous or asynchronous, receivers will be correctly adapted to whether ``send()`` or ``asend()`` is used. Synchronous receivers will be called using :func:`~.sync_to_async` when invoked via ``asend()``. Asynchronous receivers will be called using :func:`~.async_to_sync` when invoked via ``send()``. Similar to the :ref:`case for middleware <async_performance>`, there is a small performance cost to adapting receivers in this way. Note that in order to reduce the number of sync/async calling-style switches within a ``send()`` or ``asend()`` call, the receivers are grouped by whether or not they are async before being called. This means that an asynchronous receiver registered before a synchronous receiver may be executed after the synchronous receiver. In addition, async receivers are executed concurrently using :class:`asyncio.TaskGroup`."
+    },
+    "target": {
+      "other": "Mottagarna anpassas efter om du anropar ``send()`` eller ``asend()``, oavsett om de är synkrona eller asynkrona. Vid anrop via ``asend()`` körs synkrona mottagare med :func:`~.sync_to_async`. Vid anrop via ``send()`` körs asynkrona mottagare med :func:`~.async_to_sync`. Precis som för :ref:`mellanprogram <async_performance>` medför anpassningen en liten prestandakostnad. För att minska antalet växlingar mellan synkrona och asynkrona anrop grupperas mottagarna efter anropstyp innan de körs. Därför kan en asynkron mottagare som registrerades före en synkron mottagare köras efter den synkrona mottagaren. Asynkrona mottagare körs dessutom samtidigt med :class:`asyncio.TaskGroup`."
+    },
+    "previous_target": {
+      "other": "Oavsett om de är synkrona eller asynkrona anpassas mottagare korrekt efter om ``send()`` eller ``asend()`` används. Synkrona mottagare anropas med :func:`~.sync_to_async` när de anropas via ``asend()``. Asynkrona mottagare anropas med :func:`~.async_to_sync` när de anropas via ``send()``. Precis som i :ref:`fallet med middleware <async_performance>` finns en liten prestandakostnad för att anpassa mottagare på detta sätt. För att minska antalet växlingar mellan synkrona och asynkrona anropsstilar i ett anrop till ``send()`` eller ``asend()`` grupperas mottagarna efter om de är asynkrona innan de anropas. Det innebär att en asynkron mottagare som registrerats före en synkron mottagare kan köras efter den synkrona mottagaren. Dessutom körs asynkrona mottagare parallellt med :class:`asyncio.TaskGroup`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:26b15cc7f8267e10622282cfec8bfc52:l:sv",
+    "source": {
+      "other": "All built-in signals, except those in the async request-response cycle, are dispatched using :meth:`Signal.send`."
+    },
+    "target": {
+      "other": "Alla inbyggda signaler, utom signalerna i det asynkrona flödet för begäran och svar, skickas med :meth:`Signal.send`."
+    },
+    "previous_target": {
+      "other": "Alla inbyggda signaler, utom de som ingår i den asynkrona request-response-cykeln, skickas med :meth:`Signal.send`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65c8ad62fcc2469f1ef5ee4a6b8b3d9e:l:sv",
+    "source": {
+      "other": "In older versions, async receivers were executed via ``asyncio.gather()``."
+    },
+    "target": {
+      "other": "I äldre versioner kördes asynkrona mottagare med ``asyncio.gather()``."
+    },
+    "previous_target": {
+      "other": "I äldre versioner kördes asynkrona mottagare via ``asyncio.gather()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bbb3f3a6a19a0778ce0386c545c91a47:l:sv",
+    "source": {
+      "other": "Disconnecting signals"
+    },
+    "target": {
+      "other": "Koppla från signaler"
+    },
+    "previous_target": {
+      "other": "Bortkoppling av signaler"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba5ce747b86737dec45f9deb1ef22050:l:sv",
+    "source": {
+      "other": "To disconnect a receiver from a signal, call :meth:`Signal.disconnect`. The arguments are as described in :meth:`.Signal.connect`. The method returns ``True`` if a receiver was disconnected and ``False`` if not. When ``sender`` is passed as a lazy reference to ``<app label>.<model>``, this method always returns ``None``."
+    },
+    "target": {
+      "other": "Koppla bort en mottagare från en signal genom att anropa :meth:`Signal.disconnect`. Argumenten beskrivs i :meth:`.Signal.connect`. Metoden returnerar ``True`` om en mottagare kopplades bort och annars ``False``. Om ``sender`` skickas som en lat referens i formatet ``<app label>.<model>`` returnerar metoden alltid ``None``."
+    },
+    "previous_target": {
+      "other": "För att koppla bort en mottagare från en signal, anropa :meth:`Signal.disconnect`. Argumenten är de som beskrivs i :meth:`.Signal.connect`. Metoden returnerar ``True`` om en mottagare har kopplats bort och ``False`` om så inte är fallet. När ``sender`` skickas som en latent referens till ``<app label>.<model>``, returnerar denna metod alltid ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:08a1b6541ab304fefe448800039171d3:l:sv",
+    "source": {
+      "other": "The ``receiver`` argument indicates the registered receiver to disconnect. It may be ``None`` if ``dispatch_uid`` is used to identify the receiver."
+    },
+    "target": {
+      "other": "Argumentet ``receiver`` anger vilken registrerad mottagare som ska kopplas bort. Det kan vara ``None`` om mottagaren identifieras med ``dispatch_uid``."
+    },
+    "previous_target": {
+      "other": "Argumentet ``receiver`` anger den registrerade mottagare som ska kopplas bort. Det kan vara ``None`` om ``dispatch_uid`` används för att identifiera mottagaren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f68cf1bce286a79b4b8fd049378a6afc:l:sv",
+    "source": {
+      "other": "Cryptographic signing"
+    },
+    "target": {
+      "other": "Kryptografisk signering"
+    },
+    "previous_target": {
+      "other": "Kryptografisk signering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:44a9bf5da7776f1dfdf44d690ed6521b:l:sv",
+    "source": {
+      "other": "You may also find signing useful for the following:"
+    },
+    "target": {
+      "other": "Signering kan även vara användbart för följande:"
+    },
+    "previous_target": {
+      "other": "Du kanske också tycker att det är bra att skriva under för följande:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b80a93590ab7e08a9584ce8c80ca090:l:sv",
+    "source": {
+      "other": "Ensuring data stored in hidden form fields has not been tampered with."
+    },
+    "target": {
+      "other": "Kontrollera att data i dolda formulärfält inte har manipulerats."
+    },
+    "previous_target": {
+      "other": "Säkerställa att data som lagras i dolda formulärfält inte har manipulerats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85475b7b1a740a6f43ed2dbb7a7fb5db:l:sv",
+    "source": {
+      "other": "Generating one-time secret URLs for allowing temporary access to a protected resource, for example a downloadable file that a user has paid for."
+    },
+    "target": {
+      "other": "Skapa hemliga engångs-URL:er som ger tillfällig åtkomst till en skyddad resurs, till exempel en nedladdningsbar fil som användaren har betalat för."
+    },
+    "previous_target": {
+      "other": "Generera hemliga URL:er för engångsbruk för att ge tillfällig tillgång till en skyddad resurs, t.ex. en nedladdningsbar fil som en användare har betalat för."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:803647c800006c85ae8ff2fd333cb581:l:sv",
+    "source": {
+      "other": "Protecting ``SECRET_KEY`` and ``SECRET_KEY_FALLBACKS``"
+    },
+    "target": {
+      "other": "Skydda ``SECRET_KEY`` och ``SECRET_KEY_FALLBACKS``"
+    },
+    "previous_target": {
+      "other": "Skydda ``SECRET_KEY`` och ``SECRET_KEY_FALLBACKS``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9743afb599139504033520f6a5bdbd0b:l:sv",
+    "source": {
+      "other": "When you create a new Django project using :djadmin:`startproject`, the ``settings.py`` file is generated automatically and gets a random :setting:`SECRET_KEY` value. This value is the key to securing signed data -- it is vital you keep this secure, or attackers could use it to generate their own signed values."
+    },
+    "target": {
+      "other": "När du skapar ett nytt Django-projekt med :djadmin:`startproject` genereras filen ``settings.py`` automatiskt och får ett slumpmässigt värde för :setting:`SECRET_KEY`. Nyckeln används för att skydda signerade data. Håll den hemlig, annars kan angripare använda den för att skapa egna signerade värden."
+    },
+    "previous_target": {
+      "other": "När du skapar ett nytt Django-projekt med :djadmin:`startproject`, genereras filen ``settings.py`` automatiskt och får ett slumpmässigt :setting:`SECRET_KEY`-värde. Detta värde är nyckeln till att säkra signerade data - det är viktigt att du håller det säkert, annars kan angripare använda det för att generera sina egna signerade värden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c5f925207f245a2f8da32863bc654f73:l:sv",
+    "source": {
+      "other": ":setting:`SECRET_KEY_FALLBACKS` can be used to rotate secret keys. The values will not be used to sign data, but if specified, they will be used to validate signed data and must be kept secure."
+    },
+    "target": {
+      "other": "Du kan använda :setting:`SECRET_KEY_FALLBACKS` för att byta ut hemliga nycklar. Värdena används inte för att signera data, men om de anges används de för att verifiera signerade data. Håll dem därför hemliga."
+    },
+    "previous_target": {
+      "other": ":setting:`SECRET_KEY_FALLBACKS` kan användas för att rotera hemliga nycklar. Värdena kommer inte att användas för att signera data, men om de anges kommer de att användas för att validera signerade data och måste hållas säkra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6790a64f66bb94f115d4b55e40bb37ad:l:sv",
+    "source": {
+      "other": "Using the low-level API"
+    },
+    "target": {
+      "other": "Använda API:et på låg nivå"
+    },
+    "previous_target": {
+      "other": "Använda API:et på låg nivå"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7007a0932d93293e2d56188f8b91f02d:l:sv",
+    "source": {
+      "other": "Django's signing methods live in the ``django.core.signing`` module. To sign a value, first instantiate a ``Signer`` instance:"
+    },
+    "target": {
+      "other": "Djangos signeringsmetoder finns i modulen ``django.core.signing``. Skapa först en instans av ``Signer`` för att signera ett värde:"
+    },
+    "previous_target": {
+      "other": "Djangos signeringsmetoder finns i modulen ``django.core.signing``. För att signera ett värde, instansiera först en ``Signer`` instans:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3b0bb9533eeaa0cbd38634c73d09ac3a:l:sv",
+    "source": {
+      "other": "The signature is appended to the end of the string, following the colon. You can retrieve the original value using the ``unsign`` method:"
+    },
+    "target": {
+      "other": "Signaturen läggs till sist i strängen, efter kolon. Hämta originalvärdet med metoden ``unsign``:"
+    },
+    "previous_target": {
+      "other": "Signaturen läggs till i slutet av strängen, efter kolon. Du kan hämta originalvärdet med hjälp av metoden ``unsign``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:837f6d1664f22eb29adbb25578b31db9:l:sv",
+    "source": {
+      "other": "If you pass a non-string value to ``sign``, the value will be forced to string before being signed, and the ``unsign`` result will give you that string value:"
+    },
+    "target": {
+      "other": "Om du skickar ett värde som inte är en sträng till ``sign`` omvandlas det till en sträng innan det signeras. Resultatet från ``unsign`` blir då strängvärdet:"
+    },
+    "previous_target": {
+      "other": "Om du skickar ett värde som inte är en sträng till ``sign``, kommer värdet att tvingas till sträng innan det signeras, och ``unsign``-resultatet kommer att ge dig strängvärdet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba770a39bc554790615638ccb351a80d:l:sv",
+    "source": {
+      "other": "If you wish to protect a list, tuple, or dictionary you can do so using the ``sign_object()`` and ``unsign_object()`` methods:"
+    },
+    "target": {
+      "other": "Skydda en lista, tupel eller ordlista med metoderna ``sign_object()`` och ``unsign_object()``:"
+    },
+    "previous_target": {
+      "other": "Om du vill skydda en lista, tupel eller dictionary kan du göra det med hjälp av metoderna ``sign_object()`` och ``unsign_object()``:"
+    },
+    "readback_verified": true
   }
 ]
