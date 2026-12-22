@@ -176796,5 +176796,317 @@
       "other": "Denna begränsning gäller inte för modellfält som ärvs från en abstrakt modell. Sådana fält kan åsidosättas med ett annat fält eller värde, eller tas bort genom att ange ``field_name = None``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1b9b2b1516779e062bd71da4c85ea6d3:l:sv",
+    "source": {
+      "other": "Model managers are inherited from abstract base classes. Overriding an inherited field which is referenced by an inherited :class:`~django.db.models.Manager` may cause subtle bugs. See :ref:`custom managers and model inheritance <custom-managers-and-inheritance>`."
+    },
+    "target": {
+      "other": "Modellhanterare ärvs från abstrakta basklasser. Om du åsidosätter ett ärvt fält som används av en ärvd :class:`~django.db.models.Manager` kan svårupptäckta fel uppstå. Se :ref:`anpassade hanterare och modellarv <custom-managers-and-inheritance>`."
+    },
+    "previous_target": {
+      "other": "Modellhanterare ärvs från abstrakta basklasser. Att åsidosätta ett nedärvt fält som refereras av en nedärvd :class:`~django.db.models.Manager` kan orsaka subtila buggar. Se :ref:`Custom managers and model inheritance <custom-managers-and-inheritance>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f928d30c3f1784038929b5769c7bd1da:l:sv",
+    "source": {
+      "other": "Some fields define extra attributes on the model, e.g. a :class:`~django.db.models.ForeignKey` defines an extra attribute with ``_id`` appended to the field name, as well as ``related_name`` and ``related_query_name`` on the foreign model."
+    },
+    "target": {
+      "other": "Vissa fält skapar ytterligare attribut i modellen. Ett :class:`~django.db.models.ForeignKey` skapar till exempel ett attribut med ``_id`` tillagt efter fältnamnet. Det skapar även ``related_name`` och ``related_query_name`` i den relaterade modellen."
+    },
+    "previous_target": {
+      "other": "Vissa fält definierar extra attribut på modellen, t.ex. en :class:`~django.db.models.ForeignKey` definierar ett extra attribut med ``_id`` som läggs till fältnamnet, liksom ``related_name`` och ``related_query_name`` på den utländska modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e953bb9997e2aa13a9d3a943584f57e:l:sv",
+    "source": {
+      "other": "These extra attributes cannot be overridden unless the field that defines it is changed or removed so that it no longer defines the extra attribute."
+    },
+    "target": {
+      "other": "Du kan inte åsidosätta de här extra attributen utan att ändra eller ta bort fältet som skapar dem."
+    },
+    "previous_target": {
+      "other": "Dessa extra attribut kan inte åsidosättas om inte det fält som definierar det ändras eller tas bort så att det inte längre definierar det extra attributet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:81ac634997791573e4e1b3dbb671eed9:l:sv",
+    "source": {
+      "other": "Overriding fields in a parent model leads to difficulties in areas such as initializing new instances (specifying which field is being initialized in ``Model.__init__``) and serialization. These are features which normal Python class inheritance doesn't have to deal with in quite the same way, so the difference between Django model inheritance and Python class inheritance isn't arbitrary."
+    },
+    "target": {
+      "other": "Om du åsidosätter fält i en basklass kan det bli svårt att initiera nya instanser (till exempel att avgöra vilket fält som initieras i ``Model.__init__``) och att serialisera data. Vanligt Python-klassarv behöver inte hantera detta på samma sätt. Skillnaden mellan modellarv i Django och klassarv i Python finns alltså av en anledning."
+    },
+    "previous_target": {
+      "other": "Åsidosättande av fält i en överordnad modell leder till svårigheter inom områden som initialisering av nya instanser (specificera vilket fält som initialiseras i ``Model.__init__``) och serialisering. Det här är funktioner som normalt Python-klassarv inte behöver hantera på samma sätt, så skillnaden mellan Django-modellarv och Python-klassarv är inte godtycklig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:735374150bc871e96d110fbf1803e828:l:sv",
+    "source": {
+      "other": "This restriction only applies to attributes which are :class:`~django.db.models.Field` instances. Normal Python attributes can be overridden if you wish. It also only applies to the name of the attribute as Python sees it: if you are manually specifying the database column name, you can have the same column name appearing in both a child and an ancestor model for multi-table inheritance (they are columns in two different database tables)."
+    },
+    "target": {
+      "other": "Begränsningen gäller bara attribut som är instanser av :class:`~django.db.models.Field`. Du kan åsidosätta vanliga Python-attribut. Den gäller också bara attributets namn i Python. Vid arv med flera tabeller kan samma kolumnnamn anges manuellt i både en underklass och en basklass, eftersom kolumnerna då ligger i olika databastabeller."
+    },
+    "previous_target": {
+      "other": "Denna begränsning gäller endast för attribut som är :class:`~django.db.models.Field`-instanser. Normala Python-attribut kan åsidosättas om du vill. Det gäller också bara namnet på attributet som Python ser det: om du manuellt anger databasens kolumnnamn kan du ha samma kolumnnamn som visas i både ett barn och en förfadersmodell för arv i flera tabeller (de är kolumner i två olika databastabeller)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59ff048afc66fd00add5777b7a24cb96:l:sv",
+    "source": {
+      "other": "Django will raise a :exc:`~django.core.exceptions.FieldError` if you override any model field in any ancestor model."
+    },
+    "target": {
+      "other": "Django utlöser :exc:`~django.core.exceptions.FieldError` om du åsidosätter ett modellfält från någon basklass."
+    },
+    "previous_target": {
+      "other": "Django kommer att ge upphov till ett :exc:`~django.core.exceptions.FieldError` om du åsidosätter något modellfält i någon förfadersmodell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b7cc64df6f8f8f605b2cf5651ee540bc:l:sv",
+    "source": {
+      "other": "Note that because of the way fields are resolved during class definition, model fields inherited from multiple abstract parent models are resolved in a strict depth-first order. This contrasts with standard Python MRO, which is resolved breadth-first in cases of diamond shaped inheritance. This difference only affects complex model hierarchies, which (as per the advice above) you should try to avoid."
+    },
+    "target": {
+      "other": "Fält som ärvs från flera abstrakta basklasser löses strikt i djup-först-ordning när klassen definieras. Det skiljer sig från Pythons vanliga MRO, som vid diamantformat arv använder bredd-först-ordning. Skillnaden berör bara komplexa modellhierarkier, som du enligt rådet ovan bör undvika."
+    },
+    "previous_target": {
+      "other": "Observera att på grund av det sätt som fält löses under klassdefinitionen, löses modellfält som ärvs från flera abstrakta föräldramodeller i en strikt djupförsta ordning. Detta står i kontrast till standard Python MRO, som löses i bredd-först ordning i fall av diamantformat arv. Denna skillnad påverkar endast komplexa modellhierarkier, som du (enligt rådet ovan) bör försöka undvika."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:738250adc5c1ada152672d1aff239431:l:sv",
+    "source": {
+      "other": "Organizing models in a package"
+    },
+    "target": {
+      "other": "Ordna modeller i ett paket"
+    },
+    "previous_target": {
+      "other": "Organisera modeller i ett paket"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bd321ebf0574b80f9cc86abe24571689:l:sv",
+    "source": {
+      "other": "The :djadmin:`manage.py startapp <startapp>` command creates an application structure that includes a ``models.py`` file. If you have many models, organizing them in separate files may be useful."
+    },
+    "target": {
+      "other": "Kommandot :djadmin:`manage.py startapp <startapp>` skapar en programstruktur med filen ``models.py``. Om du har många modeller kan det vara praktiskt att dela upp dem i separata filer."
+    },
+    "previous_target": {
+      "other": "Med kommandot :djadmin:`manage.py startapp <startapp>` skapas en programstruktur som innehåller filen ``models.py``. Om du har många modeller kan det vara bra att organisera dem i separata filer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f573ce2ac74d7f2741e6e7963cfa9ce:l:sv",
+    "source": {
+      "other": "To do so, create a ``models`` package. Remove ``models.py`` and create a ``myapp/models/`` directory with an ``__init__.py`` file and the files to store your models. You must import the models in the ``__init__.py`` file."
+    },
+    "target": {
+      "other": "Skapa då ett paket med namnet ``models``. Ta bort ``models.py`` och skapa katalogen ``myapp/models/`` med en fil ``__init__.py`` och filer där modellerna lagras. Importera modellerna i ``__init__.py``."
+    },
+    "previous_target": {
+      "other": "För att göra det skapar du ett ``models``-paket. Ta bort ``models.py`` och skapa en katalog ``myapp/models/`` med en fil ``__init__.py`` och filerna för att lagra dina modeller. Du måste importera modellerna i filen ``__init__.py``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c4701673a331f64c61ee5f552619cf67:l:sv",
+    "source": {
+      "other": "For example, if you had ``organic.py`` and ``synthetic.py`` in the ``models`` directory:"
+    },
+    "target": {
+      "other": "Om katalogen ``models`` till exempel innehåller ``organic.py`` och ``synthetic.py``:"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. har ``organic.py`` och ``synthetic.py`` i katalogen ``models``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1bfa540935214eabbea648682a405999:l:sv",
+    "source": {
+      "other": "Explicitly importing each model rather than using ``from .models import *`` has the advantages of not cluttering the namespace, making code more readable, and keeping code analysis tools useful."
+    },
+    "target": {
+      "other": "Genom att importera varje modell uttryckligen i stället för att använda ``from .models import *`` undviker du en rörig namnrymd, gör koden mer lättläst och låter kodanalysverktygen fungera bättre."
+    },
+    "previous_target": {
+      "other": "Att explicit importera varje modell i stället för att använda ``from .models import *`` har fördelarna att namnrymden inte blir rörig, att koden blir mer läsbar och att kodanalysverktygen förblir användbara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2733f04a291866fecc8fefaf37da490:l:sv",
+    "source": {
+      "other": ":doc:`The Models Reference </ref/models/index>`"
+    },
+    "target": {
+      "other": ":doc:`Modellreferensen </ref/models/index>`"
+    },
+    "previous_target": {
+      "other": ":doc:`Modellernas referens </ref/models/index>`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:482509a12f2da4d8c1fd4008df2761bf:l:sv",
+    "source": {
+      "other": "Covers all the model related APIs including model fields, related objects, and ``QuerySet``."
+    },
+    "target": {
+      "other": "Beskriver alla modellrelaterade API:er, bland annat modellfält, relaterade objekt och ``QuerySet``."
+    },
+    "previous_target": {
+      "other": "Täcker alla modellrelaterade API:er, inklusive modellfält, relaterade objekt och ``QuerySet``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ebe1b721ca9fcaf9a285dda83bdcaf5:l:sv",
+    "source": {
+      "other": "This topic guide describes Django's support for interacting with multiple databases. Most of the rest of Django's documentation assumes you are interacting with a single database. If you want to interact with multiple databases, you'll need to take some additional steps."
+    },
+    "target": {
+      "other": "Den här ämnesguiden beskriver hur Django stöder arbete med flera databaser. I större delen av den övriga dokumentationen förutsätts att du använder en enda databas. Om du vill arbeta med flera databaser behöver du vidta några ytterligare åtgärder."
+    },
+    "previous_target": {
+      "other": "Denna ämnesguide beskriver Djangos stöd för att interagera med flera databaser. Det mesta av resten av Djangos dokumentation förutsätter att du interagerar med en enda databas. Om du vill interagera med flera databaser måste du vidta några ytterligare åtgärder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2880798d39fa1cfb7d3560a1518b238d:l:sv",
+    "source": {
+      "other": "See :ref:`testing-multi-db` for information about testing with multiple databases."
+    },
+    "target": {
+      "other": "Information om testning med flera databaser finns i :ref:`testing-multi-db`."
+    },
+    "previous_target": {
+      "other": "Se :ref:`testing-multi-db` för information om testning med flera databaser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:beda5f4ea4a39cc3da773ccd729cbaae:l:sv",
+    "source": {
+      "other": "Defining your databases"
+    },
+    "target": {
+      "other": "Definiera databaserna"
+    },
+    "previous_target": {
+      "other": "Definiera dina databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6d47452d92fcf81ac83d3943c3cafff7:l:sv",
+    "source": {
+      "other": "The first step to using more than one database with Django is to tell Django about the database servers you'll be using. This is done using the :setting:`DATABASES` setting. This setting maps database aliases, which are a way to refer to a specific database throughout Django, to a dictionary of settings for that specific connection. The settings in the inner dictionaries are described fully in the :setting:`DATABASES` documentation."
+    },
+    "target": {
+      "other": "Börja med att tala om för Django vilka databasservrar du ska använda. Gör det i inställningen :setting:`DATABASES`. Där kopplas databasalias, som används för att hänvisa till databaser i Django, till inställningsordlistor för respektive anslutning. De inre ordlistornas inställningar beskrivs i dokumentationen för :setting:`DATABASES`."
+    },
+    "previous_target": {
+      "other": "Det första steget för att använda mer än en databas med Django är att berätta för Django om de databasservrar du kommer att använda. Detta görs med hjälp av inställningen :setting:`DATABASES`. Denna inställning mappar databasalias, som är ett sätt att hänvisa till en specifik databas i hela Django, till en ordbok med inställningar för den specifika anslutningen. Inställningarna i de inre ordböckerna beskrivs i sin helhet i :setting:`DATABASES`-dokumentationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0722f60f74b4ab7cf14636b26326865c:l:sv",
+    "source": {
+      "other": "Databases can have any alias you choose. However, the alias ``default`` has special significance. Django uses the database with the alias of ``default`` when no other database has been selected."
+    },
+    "target": {
+      "other": "Du kan välja valfria alias för databaserna. Aliaset ``default`` har dock en särskild betydelse: Django använder den databasen när ingen annan har valts."
+    },
+    "previous_target": {
+      "other": "Databaser kan ha vilket alias du vill. Aliaset ``default`` har dock en speciell betydelse. Django använder databasen med aliaset ``default`` när ingen annan databas har valts."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:76826082cb2ee82175a144dd8b5398e9:l:sv",
+    "source": {
+      "other": "The following is an example ``settings.py`` snippet defining two databases -- a default PostgreSQL database and a MySQL database called ``users``::"
+    },
+    "target": {
+      "other": "Följande exempel från ``settings.py`` definierar två databaser: en PostgreSQL-databas med aliaset ``default`` och en MySQL-databas med aliaset ``users``::"
+    },
+    "previous_target": {
+      "other": "Följande är ett exempel på ``settings.py`` snutt som definierar två databaser - en standard PostgreSQL-databas och en MySQL-databas som heter ``users``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf8b07607e487cdc56f00d8edf4467fb:l:sv",
+    "source": {
+      "other": "If the concept of a ``default`` database doesn't make sense in the context of your project, you need to be careful to always specify the database that you want to use. Django requires that a ``default`` database entry be defined, but the parameters dictionary can be left blank if it will not be used. To do this, you must set up :setting:`DATABASE_ROUTERS` for all of your apps' models, including those in any contrib and third-party apps you're using, so that no queries are routed to the default database. The following is an example ``settings.py`` snippet defining two non-default databases, with the ``default`` entry intentionally left empty::"
+    },
+    "target": {
+      "other": "Om en standarddatabas inte passar projektet måste du alltid ange vilken databas du vill använda. Django kräver att posten ``default`` finns, men du kan lämna dess parameterordlista tom om den inte ska användas. Konfigurera då :setting:`DATABASE_ROUTERS` för modellerna i alla appar, även appar från Django och tredje part, så att inga frågor skickas till standarddatabasen. Följande ``settings.py``-exempel definierar två databaser utan standardinställningar och lämnar posten ``default`` tom::"
+    },
+    "previous_target": {
+      "other": "Om konceptet med en ``default`` databas inte är meningsfullt i samband med ditt projekt, måste du vara noga med att alltid ange den databas som du vill använda. Django kräver att en ``default`` databaspost definieras, men parameterordlistan kan lämnas tom om den inte kommer att användas. För att göra detta måste du ställa in :setting:`DATABASE_ROUTERS` för alla dina appars modeller, inklusive de i alla contrib- och tredjepartsappar som du använder, så att inga frågor dirigeras till standarddatabasen. Följande är ett exempel på en ``settings.py`` snutt som definierar två icke-standarddatabaser, med ``default`` posten avsiktligt lämnad tom::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cdbcf96e68ccb7700b03eb67e8208b92:l:sv",
+    "source": {
+      "other": "If you attempt to access a database that you haven't defined in your :setting:`DATABASES` setting, Django will raise a ``django.utils.connection.ConnectionDoesNotExist`` exception."
+    },
+    "target": {
+      "other": "Om du försöker ansluta till en databas som inte finns i inställningen :setting:`DATABASES` utlöser Django undantaget ``django.utils.connection.ConnectionDoesNotExist``."
+    },
+    "previous_target": {
+      "other": "Om du försöker komma åt en databas som du inte har definierat i din :setting:`DATABASES`-inställning, kommer Django att göra ett ``django.utils.connection.ConnectionDoesNotExist`` undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:331b77f40746d52740236160bfd477b4:l:sv",
+    "source": {
+      "other": "Synchronizing your databases"
+    },
+    "target": {
+      "other": "Synkronisera databaserna"
+    },
+    "previous_target": {
+      "other": "Synkronisering av dina databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:53cfe57e362d06442d1f7a4cba1ec3ab:l:sv",
+    "source": {
+      "other": "The :djadmin:`migrate` management command operates on one database at a time. By default, it operates on the ``default`` database, but by providing the :option:`--database <migrate --database>` option, you can tell it to synchronize a different database. So, to synchronize all models onto all databases in the first example above, you would need to call:"
+    },
+    "target": {
+      "other": "Administrationskommandot :djadmin:`migrate` arbetar med en databas åt gången. Som standard använder det ``default``. Ange alternativet :option:`--database <migrate --database>` om du vill synkronisera en annan databas. Om du vill synkronisera alla modeller till alla databaser i det första exemplet ovan behöver du alltså köra:"
+    },
+    "previous_target": {
+      "other": "Ledningskommandot :djadmin:`migrate` arbetar med en databas i taget. Som standard används databasen ``default``, men genom att ange alternativet :option:`--database <migrate --database>` kan du be kommandot att synkronisera en annan databas. Så för att synkronisera alla modeller till alla databaser i det första exemplet ovan måste du anropa:"
+    },
+    "readback_verified": true
   }
 ]
