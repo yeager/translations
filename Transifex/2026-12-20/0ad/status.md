@@ -1,7 +1,8 @@
 # 0 A.D. Swedish review progress
 
 - Official Release 28 “Boiorix” was released on 2026-02-18.
-- Project snapshot contains 7,486 rows. Previous line-review coverage: 300 rows. This batch: rows 301–400, fresh API reconciliation matched all 100. Total line-reviewed: 400/7,486; 7,086 remain.
-- Two names corrected and submitted: “Ptolemy Epigone” → “Ptolemaios Epigonos”; “Cleopatra Selene” → “Kleopatra Selene”. Both were GET-readback verified. All 13 0 A.D. corrections recorded so far were checked against live API and match.
-- l10n-lint: 0 errors, 0 warnings (proper names unchanged are informational). svlang writing rules: 0 findings. Hunspell flags in this batch are historical proper names; they were retained as names, not added to the dictionary.
-- TMX was updated with the two corrected pairs. Project review remains active; this is not a full-project completion claim.
+- Project API snapshot: 7,486 rows. Row-by-row review now covers 500/7,486; 6,986 remain. The 301–400 and 401–500 batches were freshly API-reconciled, with 0 mismatches before writes.
+- 7 corrections in these two batches were submitted and individually GET-readback verified. All 18 corrections in the project archive were rechecked against current API and match.
+- QA: l10n-lint 0 errors/0 warnings; svlang writing rules 0 findings in both batches. Hunspell flags are historical proper names and were reviewed in context, not added to the dictionary.
+- TMX was updated with all seven corrected pairs and checked against the English sources.
+- Project review remains active; 6,986 rows still need row-by-row review.
