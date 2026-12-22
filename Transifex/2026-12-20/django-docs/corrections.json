@@ -177706,5 +177706,330 @@
       "other": "Använd nyckelordet ``using`` till ``Model.save()`` för att ange till vilken databas data ska sparas."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:89beacc101df073601c3811a9814bcfa:l:sv",
+    "source": {
+      "other": "For example, to save an object to the ``legacy_users`` database, you'd use this:"
+    },
+    "target": {
+      "other": "Om du till exempel vill spara ett objekt i databasen ``legacy_users`` gör du så här:"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill spara ett objekt i databasen ``legacy_users`` använder du följande:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6df0ea0fc97d08b799f26351b4584e77:l:sv",
+    "source": {
+      "other": "If you don't specify ``using``, the ``save()`` method will save into the default database allocated by the routers."
+    },
+    "target": {
+      "other": "Om du inte anger ``using`` sparar ``save()`` i standarddatabasen som routrarna har valt."
+    },
+    "previous_target": {
+      "other": "Om du inte anger ``using`` kommer metoden ``save()`` att spara i den standarddatabas som routrarna har tilldelat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4241684422b790f64d1df2ad243f5665:l:sv",
+    "source": {
+      "other": "Moving an object from one database to another"
+    },
+    "target": {
+      "other": "Flytta ett objekt mellan databaser"
+    },
+    "previous_target": {
+      "other": "Flytta ett objekt från en databas till en annan"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:89c83b655dd2dc13559989f44498b5bd:l:sv",
+    "source": {
+      "other": "If you've saved an instance to one database, it might be tempting to use ``save(using=...)`` as a way to migrate the instance to a new database. However, if you don't take appropriate steps, this could have some unexpected consequences."
+    },
+    "target": {
+      "other": "Om du har sparat en instans i en databas kan det verka lockande att använda ``save(using=...)`` för att flytta den till en annan databas. Om du inte gör det på rätt sätt kan resultatet bli oväntat."
+    },
+    "previous_target": {
+      "other": "Om du har sparat en instans i en databas kan det vara frestande att använda ``save(using=...)`` som ett sätt att migrera instansen till en ny databas. Men om du inte vidtar lämpliga åtgärder kan detta få oväntade konsekvenser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ba6efd88cf4cbe6eb752c653ba1084a:l:sv",
+    "source": {
+      "other": "Consider the following example:"
+    },
+    "target": {
+      "other": "Titta på följande exempel:"
+    },
+    "previous_target": {
+      "other": "Tänk på följande exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:51ebbbe2fa71d793c609d2ad50edcce2:l:sv",
+    "source": {
+      "other": "In statement 1, a new ``Person`` object is saved to the ``first`` database. At this time, ``p`` doesn't have a primary key, so Django issues an SQL ``INSERT`` statement. This creates a primary key, and Django assigns that primary key to ``p``."
+    },
+    "target": {
+      "other": "I sats 1 sparas ett nytt ``Person``-objekt i databasen ``first``. ``p`` har ännu ingen primärnyckel, så Django kör en SQL-sats av typen ``INSERT``. Då skapas en primärnyckel som Django tilldelar ``p``."
+    },
+    "previous_target": {
+      "other": "I uttalande 1 sparas ett nytt ``Person``-objekt i databasen ``first``. Vid denna tidpunkt har ``p`` ingen primärnyckel, så Django utfärdar en SQL ``INSERT``-sats. Detta skapar en primärnyckel och Django tilldelar den primära nyckeln till ``p``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e6db07c809b039163e3fb6467c0a5611:l:sv",
+    "source": {
+      "other": "When the save occurs in statement 2, ``p`` already has a primary key value, and Django will attempt to use that primary key on the new database. If the primary key value isn't in use in the ``second`` database, then you won't have any problems -- the object will be copied to the new database."
+    },
+    "target": {
+      "other": "När sats 2 sparar ``p`` har objektet redan en primärnyckel. Django försöker använda samma nyckel i den nya databasen. Om nyckeln inte används i databasen ``second`` kopieras objektet dit utan problem."
+    },
+    "previous_target": {
+      "other": "När sparandet sker i uttalande 2 har ``p`` redan ett primärnyckelvärde, och Django kommer att försöka använda den primärnyckeln i den nya databasen. Om det primära nyckelvärdet inte används i den ``andra`` databasen, kommer du inte att ha några problem - objektet kommer att kopieras till den nya databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1b38133575a94b0ff362b74abdf04c0d:l:sv",
+    "source": {
+      "other": "However, if the primary key of ``p`` is already in use on the ``second`` database, the existing object in the ``second`` database will be overridden when ``p`` is saved."
+    },
+    "target": {
+      "other": "Om primärnyckeln för ``p`` redan används i databasen ``second`` skrivs det befintliga objektet där över när ``p`` sparas."
+    },
+    "previous_target": {
+      "other": "Men om primärnyckeln i ``p`` redan används i databasen ``second``, kommer det befintliga objektet i databasen ``second`` att åsidosättas när ``p`` sparas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b60ef43ed86c78cf1344f4750e3547c5:l:sv",
+    "source": {
+      "other": "You can avoid this in two ways. First, you can clear the primary key of the instance. If an object has no primary key, Django will treat it as a new object, avoiding any loss of data on the ``second`` database:"
+    },
+    "target": {
+      "other": "Du kan undvika detta på två sätt. För det första kan du rensa instansens primärnyckel. När ett objekt saknar primärnyckel behandlar Django det som nytt, så inga data i databasen ``second`` skrivs över:"
+    },
+    "previous_target": {
+      "other": "Du kan undvika detta på två sätt. För det första kan du rensa instansens primära nyckel. Om ett objekt inte har någon primärnyckel kommer Django att behandla det som ett nytt objekt, vilket undviker förlust av data i ``andra`` databasen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:552812fef3426e8757094947371bf6ae:l:sv",
+    "source": {
+      "other": "The second option is to use the ``force_insert`` option to ``save()`` to ensure that Django does an SQL ``INSERT``:"
+    },
+    "target": {
+      "other": "Ett annat alternativ är att ange ``force_insert`` i ``save()`` så att Django kör en SQL-sats av typen ``INSERT``:"
+    },
+    "previous_target": {
+      "other": "Det andra alternativet är att använda alternativet ``force_insert`` till ``save()`` för att säkerställa att Django gör en SQL ``INSERT``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3fb23f0e5da05176d31935baf587c94d:l:sv",
+    "source": {
+      "other": "This will ensure that the person named ``Fred`` will have the same primary key on both databases. If that primary key is already in use when you try to save onto the ``second`` database, an error will be raised."
+    },
+    "target": {
+      "other": "Då får personen ``Fred`` samma primärnyckel i båda databaserna. Om nyckeln redan används när du sparar i ``second`` uppstår ett fel."
+    },
+    "previous_target": {
+      "other": "Detta kommer att säkerställa att personen som heter ``Fred`` kommer att ha samma primärnyckel i båda databaserna. Om den primära nyckeln redan används när du försöker spara i den \"andra\" databasen, kommer ett fel att uppstå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c4f72d7c2e0ebf55daab60b808f1300:l:sv",
+    "source": {
+      "other": "Selecting a database to delete from"
+    },
+    "target": {
+      "other": "Välja vilken databas ett objekt ska tas bort från"
+    },
+    "previous_target": {
+      "other": "Välja en databas att ta bort från"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:78b6129141c0c901e318083c5d16f0cb:l:sv",
+    "source": {
+      "other": "By default, a call to delete an existing object will be executed on the same database that was used to retrieve the object in the first place:"
+    },
+    "target": {
+      "other": "Som standard tas ett befintligt objekt bort från samma databas som det hämtades från:"
+    },
+    "previous_target": {
+      "other": "Som standard kommer ett anrop för att ta bort ett befintligt objekt att utföras i samma databas som användes för att hämta objektet från första början:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:001a732770216ad216946d246e8ad3f8:l:sv",
+    "source": {
+      "other": "To specify the database from which a model will be deleted, pass a ``using`` keyword argument to the ``Model.delete()`` method. This argument works just like the ``using`` keyword argument to ``save()``."
+    },
+    "target": {
+      "other": "Ange databas med nyckelordsargumentet ``using`` till metoden ``Model.delete()``. Det fungerar på samma sätt som ``using`` till ``save()``."
+    },
+    "previous_target": {
+      "other": "För att ange databasen från vilken en modell ska raderas, skicka ett ``using`` nyckelordsargument till metoden ``Model.delete()``. Detta argument fungerar precis som nyckelordsargumentet ``using`` till ``save()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e205093418752c7cef366d9c5769f16:l:sv",
+    "source": {
+      "other": "For example, if you're migrating a user from the ``legacy_users`` database to the ``new_users`` database, you might use these commands:"
+    },
+    "target": {
+      "other": "Om du till exempel flyttar en användare från databasen ``legacy_users`` till ``new_users`` kan du använda följande kommandon:"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. ska flytta en användare från databasen ``legacy_users`` till databasen ``new_users`` kan du använda följande kommandon:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f3b19caf3fb36faedf7df49f70379593:l:sv",
+    "source": {
+      "other": "Using managers with multiple databases"
+    },
+    "target": {
+      "other": "Använda hanterare med flera databaser"
+    },
+    "previous_target": {
+      "other": "Använda chefer med flera databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:62f963ad5d714db93da1ff314b866b46:l:sv",
+    "source": {
+      "other": "Use the ``db_manager()`` method on managers to give managers access to a non-default database."
+    },
+    "target": {
+      "other": "Använd metoden ``db_manager()`` på en hanterare för att ge den åtkomst till en databas som inte är standarddatabasen."
+    },
+    "previous_target": {
+      "other": "Använd metoden ``db_manager()`` på managers för att ge managers tillgång till en databas som inte är standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:92a54b78135c96ef7f2a46fc82e634bf:l:sv",
+    "source": {
+      "other": "For example, say you have a custom manager method that touches the database -- ``User.objects.create_user()``. Because ``create_user()`` is a manager method, not a ``QuerySet`` method, you can't do ``User.objects.using('new_users').create_user()``. (The ``create_user()`` method is only available on ``User.objects``, the manager, not on ``QuerySet`` objects derived from the manager.) The solution is to use ``db_manager()``, like this::"
+    },
+    "target": {
+      "other": "Anta att du har en anpassad hanterarmetod som använder databasen, till exempel ``User.objects.create_user()``. Eftersom ``create_user()`` är en metod i hanteraren och inte i ``QuerySet`` kan du inte anropa ``User.objects.using('new_users').create_user()``. Metoden ``create_user()`` finns bara i hanteraren ``User.objects``, inte i ``QuerySet``-objekt som skapas från den. Använd i stället ``db_manager()``::"
+    },
+    "previous_target": {
+      "other": "Anta till exempel att du har en anpassad managermetod som berör databasen - ``User.objects.create_user()``. Eftersom ``create_user()`` är en managermetod, inte en ``QuerySet``-metod, kan du inte göra ``User.objects.using('new_users').create_user()``. (Metoden ``create_user()`` är endast tillgänglig på ``User.objects``, hanteraren, inte på ``QuerySet``-objekt som härrör från hanteraren) Lösningen är att använda ``db_manager()``, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:898d742155540403f73ca892d5e5a975:l:sv",
+    "source": {
+      "other": "``db_manager()`` returns a copy of the manager bound to the database you specify."
+    },
+    "target": {
+      "other": "``db_manager()`` returnerar en kopia av hanteraren som är kopplad till den angivna databasen."
+    },
+    "previous_target": {
+      "other": "``db_manager()`` returnerar en kopia av den manager som är knuten till den databas du anger."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f6950132ceb89e4df70680074a5d02f6:l:sv",
+    "source": {
+      "other": "Using ``get_queryset()`` with multiple databases"
+    },
+    "target": {
+      "other": "Använda ``get_queryset()`` med flera databaser"
+    },
+    "previous_target": {
+      "other": "Använda ``get_queryset()`` med flera databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6d6f36a0b754995d93cd85c7c52596c8:l:sv",
+    "source": {
+      "other": "If you're overriding ``get_queryset()`` on your manager, be sure to either call the method on the parent (using ``super()``) or do the appropriate handling of the ``_db`` attribute on the manager (a string containing the name of the database to use)."
+    },
+    "target": {
+      "other": "Om du åsidosätter ``get_queryset()`` i hanteraren ska du antingen anropa metoden i basklassen med ``super()`` eller hantera hanterarens attribut ``_db`` på rätt sätt. Det är en sträng som innehåller namnet på databasen som ska användas."
+    },
+    "previous_target": {
+      "other": "Om du åsidosätter ``get_queryset()`` på din manager, se till att antingen anropa metoden på den överordnade (med ``super()``) eller gör lämplig hantering av ``_db``-attributet på managern (en sträng som innehåller namnet på den databas som ska användas)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32007dde57518966908b01ece3a4f949:l:sv",
+    "source": {
+      "other": "For example, if you want to return a custom ``QuerySet`` class from the ``get_queryset`` method, you could do this::"
+    },
+    "target": {
+      "other": "Om du till exempel vill returnera en anpassad ``QuerySet``-klass från metoden ``get_queryset`` kan du göra så här::"
+    },
+    "previous_target": {
+      "other": "Om du till exempel vill returnera en anpassad ``QuerySet``-klass från ``get_queryset``-metoden kan du göra så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b7e425d06fccf68d27cafcd27af3c0a6:l:sv",
+    "source": {
+      "other": "Exposing multiple databases in Django's admin interface"
+    },
+    "target": {
+      "other": "Visa flera databaser i Djangos administrationsgränssnitt"
+    },
+    "previous_target": {
+      "other": "Exponering av flera databaser i Djangos admin-gränssnitt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59def04eea6c529f890745b0a46eeef5:l:sv",
+    "source": {
+      "other": "Django's admin doesn't have any explicit support for multiple databases. If you want to provide an admin interface for a model on a database other than that specified by your router chain, you'll need to write custom :class:`~django.contrib.admin.ModelAdmin` classes that will direct the admin to use a specific database for content."
+    },
+    "target": {
+      "other": "Djangos administrationsgränssnitt har inget uttryckligt stöd för flera databaser. Om du vill administrera en modell i en annan databas än den som routerkedjan väljer måste du skriva anpassade klasser av typen :class:`~django.contrib.admin.ModelAdmin` som styr innehållshanteringen till en viss databas."
+    },
+    "previous_target": {
+      "other": "Djangos admin har inte något uttryckligt stöd för flera databaser. Om du vill tillhandahålla ett administratörsgränssnitt för en modell på en annan databas än den som anges av din routerkedja måste du skriva anpassade :class:`~django.contrib.admin.ModelAdmin`-klasser som kommer att styra administratören att använda en specifik databas för innehåll."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:daae89e4b8e373c931edd9a85a726986:l:sv",
+    "source": {
+      "other": "``ModelAdmin`` objects have the following methods that require customization for multiple-database support::"
+    },
+    "target": {
+      "other": "Objekt av typen ``ModelAdmin`` har följande metoder som behöver anpassas för stöd för flera databaser::"
+    },
+    "previous_target": {
+      "other": "objekten ``ModelAdmin`` har följande metoder som kräver anpassning för stöd för flera databaser::"
+    },
+    "readback_verified": true
   }
 ]
