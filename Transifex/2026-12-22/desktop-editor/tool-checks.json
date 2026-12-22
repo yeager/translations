@@ -1,0 +1,64 @@
+{
+  "l10n-lint": {
+    "command": [
+      "l10n-lint",
+      "--language",
+      "sv",
+      "--format",
+      "json",
+      "translations/Transifex/2026-12-22/desktop-editor/reviewed-rows.sv.po"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"files_checked\": 1,\n  \"entries_checked\": 68,\n  \"errors\": 0,\n  \"warnings\": 0,\n  \"issues\": [\n    {\n      \"file\": \"translations/Transifex/2026-12-22/desktop-editor/reviewed-rows.sv.po\",\n      \"line\": 199,\n      \"severity\": \"info\",\n      \"rule\": \"boundary-character-mismatch\",\n      \"message\": \"Source and translation differ at start boundary ('D' / '.')\",\n      \"context\": \"Desktop Files\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "svlang-check": {
+    "command": [
+      "svlang",
+      "--json",
+      "check",
+      "--file",
+      "translations/Transifex/2026-12-22/desktop-editor/targets.txt"
+    ],
+    "exit_code": 1,
+    "stdout": "{\n  \"file\": \"translations/Transifex/2026-12-22/desktop-editor/targets.txt\",\n  \"naturalness_score\": 7.1,\n  \"rare_words\": [\n    {\n      \"word\": \"application\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"comment\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"danielnylander\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"desktop\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"exec\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"freedesktop\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"icon\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"link\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"mime\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"name\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"startupwmclass\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"transifex\",\n      \"score\": 1.0,\n      \"rank\": null\n    },\n    {\n      \"word\": \"www\",\n      \"score\": 1.0,\n      \"rank\": null\n    }\n  ],\n  \"naturalness_issues\": [\n    {\n      \"category\": \"length\",\n      \"description\": \"Mycket lång mening (49 ord) kan tyda på maskinöversättning\",\n      \"severity\": 0.45\n    },\n    {\n      \"category\": \"length\",\n      \"description\": \"Mycket lång mening (67 ord) kan tyda på maskinöversättning\",\n      \"severity\": 1.0\n    }\n  ],\n  \"anglicisms\": [],\n  \"writing_issues\": [],\n  \"statistics\": {\n    \"sentence_count\": 13,\n    \"avg_sentence_length\": 14.76923076923077,\n    \"passive_ratio\": 0.0,\n    \"rare_word_count\": 13,\n    \"anglicism_count\": 0,\n    \"writing_issue_count\": 0\n  }\n}\n",
+    "stderr": ""
+  },
+  "svlang-writing-rules": {
+    "command": [
+      "svlang",
+      "skrivregler",
+      "--enable-interpunktion",
+      "--file",
+      "translations/Transifex/2026-12-22/desktop-editor/targets.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "✅ targets.txt: Inga skrivregelfel hittades.\n",
+    "stderr": ""
+  },
+  "svlang-anglicisms": {
+    "command": [
+      "svlang",
+      "svengelska",
+      "--file",
+      "translations/Transifex/2026-12-22/desktop-editor/targets.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "✅ targets.txt: No anglicisms found.\n",
+    "stderr": ""
+  },
+  "hunspell": {
+    "command": [
+      "hunspell",
+      "-d",
+      "/home/yeager/Dokument/ChatGPT/l10n/tools/hunspell-sv/sv_SE_expanded",
+      "-l",
+      "-i",
+      "UTF-8",
+      "translations/Transifex/2026-12-22/desktop-editor/targets.txt"
+    ],
+    "exit_code": 0,
+    "stdout": ".desktop-filer\n.desktop-filer\nApplication\nExec\n.desktop-filer\n.desktop-filer\nName\nComment\nExec\nIcon\nfreedesktop-specifikationen\nExec\nStartupWMClass\nsv\nfr\n.desktop-fil\n.desktop-filer\n.desktop-fil\n",
+    "stderr": ""
+  }
+}
