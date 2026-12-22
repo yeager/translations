@@ -198779,5 +198779,655 @@
       "other": "Den returnerade callable måste matcha sync- eller async-karaktären hos ``get_response``-metoden. Om du har en asynkron ``get_response`` måste du returnera en coroutine-funktion (``async def``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f565f56289c5a15d2e290403f0e917bc:l:sv",
+    "source": {
+      "other": "``process_view``, ``process_template_response`` and ``process_exception`` methods, if they are provided, should also be adapted to match the sync/async mode. However, Django will individually adapt them as required if you do not, at an additional performance penalty."
+    },
+    "target": {
+      "other": "Metoderna ``process_view``, ``process_template_response`` och ``process_exception`` ska också anpassas till synkront eller asynkront läge, om de finns. Om du inte gör det anpassar Django dem var för sig vid behov, vilket medför en extra prestandakostnad."
+    },
+    "previous_target": {
+      "other": "metoderna ``process_view``, ``process_template_response`` och ``process_exception``, om de tillhandahålls, bör också anpassas för att matcha sync/async-läget. Django kommer dock att anpassa dem individuellt efter behov om du inte gör det, med en extra prestandaförlust."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9fff191e2a33ffb6c59a6df6352bcc0:l:sv",
+    "source": {
+      "other": "Here's an example of how to create a middleware function that supports both::"
+    },
+    "target": {
+      "other": "Så här kan du skapa en mellanprogramsfunktion med stöd för båda lägena::"
+    },
+    "previous_target": {
+      "other": "Här är ett exempel på hur man skapar en middleware-funktion som stöder båda::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d27ed7627ef54fa2ac1393f321ecbd53:l:sv",
+    "source": {
+      "other": "If you declare a hybrid middleware that supports both synchronous and asynchronous calls, the kind of call you get may not match the underlying view. Django will optimize the middleware call stack to have as few sync/async transitions as possible."
+    },
+    "target": {
+      "other": "Om du deklarerar ett hybridmellanprogram med stöd för både synkrona och asynkrona anrop behöver anropstypen inte motsvara den underliggande vyn. Django optimerar anropskedjan så att antalet övergångar mellan synkront och asynkront läge blir så litet som möjligt."
+    },
+    "previous_target": {
+      "other": "Om du deklarerar en hybrid middleware som stöder både synkrona och asynkrona anrop, kanske den typ av anrop du får inte matchar den underliggande vyn. Django kommer att optimera anropsstacken för mellanvaran för att ha så få sync/async-övergångar som möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b4240b06f8e66d6f6280bd1bd6067476:l:sv",
+    "source": {
+      "other": "Thus, even if you are wrapping an async view, you may be called in sync mode if there is other, synchronous middleware between you and the view."
+    },
+    "target": {
+      "other": "Även om du omsluter en asynkron vy kan mellanprogrammet alltså anropas i synkront läge, om det finns ett annat synkront mellanprogram mellan dig och vyn."
+    },
+    "previous_target": {
+      "other": "Även om du wrappar en asynkron vy kan du alltså bli anropad i synkront läge om det finns annan, synkron middleware mellan dig och vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31e392b1f0242aea68c435ae2e829786:l:sv",
+    "source": {
+      "other": "When using an asynchronous class-based middleware, you must ensure that instances are correctly marked as coroutine functions::"
+    },
+    "target": {
+      "other": "När du använder ett asynkront klassbaserat mellanprogram måste du se till att instanserna markeras korrekt som koroutinfunktioner::"
+    },
+    "previous_target": {
+      "other": "När du använder en asynkron klassbaserad middleware måste du se till att instanser är korrekt markerade som coroutine-funktioner::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:570bcb6de722ae4aefb5b870d19050b2:l:sv",
+    "source": {
+      "other": "Upgrading pre-Django 1.10-style middleware"
+    },
+    "target": {
+      "other": "Uppgradera mellanprogram från versioner före Django 1.10"
+    },
+    "previous_target": {
+      "other": "Uppgradering av middleware i stil med före Django 1.10"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9dd75f8a7c7dcda2ccaaee89517703f6:l:sv",
+    "source": {
+      "other": "Django provides ``django.utils.deprecation.MiddlewareMixin`` to ease creating middleware classes that are compatible with both :setting:`MIDDLEWARE` and the old ``MIDDLEWARE_CLASSES``, and support synchronous and asynchronous requests. All middleware classes included with Django are compatible with both settings."
+    },
+    "target": {
+      "other": "Django tillhandahåller ``django.utils.deprecation.MiddlewareMixin`` för att göra det enklare att skapa mellanprogramsklasser som är kompatibla med både :setting:`MIDDLEWARE` och det äldre ``MIDDLEWARE_CLASSES`` och som stöder synkrona och asynkrona begäranden. Alla mellanprogramsklasser som ingår i Django är kompatibla med båda inställningarna."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller ``django.utils.deprecation.MiddlewareMixin`` för att underlätta skapandet av middleware-klasser som är kompatibla med både :setting:`MIDDLEWARE` och den gamla ``MIDDLEWARE_CLASSES``, och som stöder synkrona och asynkrona förfrågningar. Alla middleware-klasser som ingår i Django är kompatibla med båda inställningarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f3b4c0c266c0a40a703a9504f0e6b30:l:sv",
+    "source": {
+      "other": "The mixin provides an ``__init__()`` method that requires a ``get_response`` argument and stores it in ``self.get_response``."
+    },
+    "target": {
+      "other": "Mixin-klassen tillhandahåller metoden ``__init__()``, som kräver argumentet ``get_response`` och lagrar det i ``self.get_response``."
+    },
+    "previous_target": {
+      "other": "Mixinen tillhandahåller en ``__init__()``-metod som kräver ett ``get_response``-argument och lagrar det i ``self.get_response``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98f426f46320225027bff2d017b0045c:l:sv",
+    "source": {
+      "other": "The ``__call__()`` method:"
+    },
+    "target": {
+      "other": "Metoden ``__call__()``:"
+    },
+    "previous_target": {
+      "other": "Metoden ``__call__()``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a4b7dffa3db5bcab67334a67dbee875:l:sv",
+    "source": {
+      "other": "Calls ``self.process_request(request)`` (if defined)."
+    },
+    "target": {
+      "other": "Anropar ``self.process_request(request)`` (om metoden finns)."
+    },
+    "previous_target": {
+      "other": "Anropar ``self.process_request(request)`` (om definierat)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:de1c775bfbe3e4c32080a8b1feedc718:l:sv",
+    "source": {
+      "other": "Calls ``self.get_response(request)`` to get the response from later middleware and the view."
+    },
+    "target": {
+      "other": "Anropar ``self.get_response(request)`` för att hämta svaret från efterföljande mellanprogram och vyn."
+    },
+    "previous_target": {
+      "other": "Anropar ``self.get_response(request)`` för att hämta svaret från senare middleware och vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0cc891f6269359d6d73517c581722536:l:sv",
+    "source": {
+      "other": "Calls ``self.process_response(request, response)`` (if defined)."
+    },
+    "target": {
+      "other": "Anropar ``self.process_response(request, response)`` (om metoden finns)."
+    },
+    "previous_target": {
+      "other": "Anropar ``self.process_response(request, response)`` (om definierat)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c1874f7fba88920b6d8a183608fa325:l:sv",
+    "source": {
+      "other": "Returns the response."
+    },
+    "target": {
+      "other": "Returnerar svaret."
+    },
+    "previous_target": {
+      "other": "Returnerar svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:20458f590df3f665911c7fa16d3e5814:l:sv",
+    "source": {
+      "other": "If used with ``MIDDLEWARE_CLASSES``, the ``__call__()`` method will never be used; Django calls ``process_request()`` and ``process_response()`` directly."
+    },
+    "target": {
+      "other": "Om ``MIDDLEWARE_CLASSES`` används anropas metoden ``__call__()`` aldrig. Django anropar i stället ``process_request()`` och ``process_response()`` direkt."
+    },
+    "previous_target": {
+      "other": "Om den används med ``MIDDLEWARE_CLASSES`` kommer metoden ``__call__()`` aldrig att användas; Django anropar ``process_request()`` och ``process_response()`` direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b54a288aac973f56fbfcd12f1eaa4b3d:l:sv",
+    "source": {
+      "other": "In most cases, inheriting from this mixin will be sufficient to make an old-style middleware compatible with the new system with sufficient backwards-compatibility. The new short-circuiting semantics will be harmless or even beneficial to the existing middleware. In a few cases, a middleware class may need some changes to adjust to the new semantics."
+    },
+    "target": {
+      "other": "I de flesta fall räcker det att ärva från den här mixin-klassen för att göra ett äldre mellanprogram kompatibelt med det nya systemet och samtidigt behålla bakåtkompatibiliteten. Den nya funktionen för att avbryta kedjan påverkar vanligtvis befintliga mellanprogram utan problem och kan till och med vara till nytta. I några fall kan en mellanprogramsklass behöva ändras för att fungera med den nya semantiken."
+    },
+    "previous_target": {
+      "other": "I de flesta fall räcker det med att ärva från denna mixin för att göra en gammal middleware kompatibel med det nya systemet med tillräcklig bakåtkompatibilitet. Den nya semantiken för kortslutning kommer att vara harmlös eller till och med fördelaktig för den befintliga mellanprogramvaran. I några få fall kan en middleware-klass behöva ändras för att anpassas till den nya semantiken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1cc4e02ef8b7ea742ac662859bb3d23:l:sv",
+    "source": {
+      "other": "These are the behavioral differences between using :setting:`MIDDLEWARE` and ``MIDDLEWARE_CLASSES``:"
+    },
+    "target": {
+      "other": "Här är skillnaderna i beteende mellan :setting:`MIDDLEWARE` och ``MIDDLEWARE_CLASSES``:"
+    },
+    "previous_target": {
+      "other": "Detta är de beteendemässiga skillnaderna mellan att använda :setting:`MIDDLEWARE` och ``MIDDLEWARE_CLASSES``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0eff860b4363c955f64397e287060fba:l:sv",
+    "source": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, every middleware will always have its ``process_response`` method called, even if an earlier middleware short-circuited by returning a response from its ``process_request`` method. Under :setting:`MIDDLEWARE`, middleware behaves more like an onion: the layers that a response goes through on the way out are the same layers that saw the request on the way in. If a middleware short-circuits, only that middleware and the ones before it in :setting:`MIDDLEWARE` will see the response."
+    },
+    "target": {
+      "other": "Med ``MIDDLEWARE_CLASSES`` anropas alltid varje mellanprograms metod ``process_response()``, även om ett tidigare mellanprogram avbröt kedjan genom att returnera ett svar från ``process_request()``. Med :setting:`MIDDLEWARE` fungerar mellanprogrammen mer som en lök: svaret passerar ut genom samma lager som begäran passerade in genom. Om ett mellanprogram avbryter kedjan får bara det mellanprogrammet och de som ligger före det i :setting:`MIDDLEWARE` se svaret."
+    },
+    "previous_target": {
+      "other": "Under ``MIDDLEWARE_CLASSES`` kommer varje middleware alltid att få sin metod ``process_response`` anropad, även om en tidigare middleware kortslöt genom att returnera ett svar från sin metod ``process_request``. Under :setting:`MIDDLEWARE` beter sig middleware mer som en lök: de lager som ett svar går igenom på vägen ut är samma lager som såg begäran på vägen in. Om en mellanvara kortsluts är det bara den mellanvaran och de före den i :setting:`MIDDLEWARE` som kommer att se svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8da31d78de8dc565856e58b5f45e5452:l:sv",
+    "source": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, ``process_exception`` is applied to exceptions raised from a middleware ``process_request`` method. Under :setting:`MIDDLEWARE`, ``process_exception`` applies only to exceptions raised from the view (or from the ``render`` method of a :class:`~django.template.response.TemplateResponse`). Exceptions raised from a middleware are converted to the appropriate HTTP response and then passed to the next middleware."
+    },
+    "target": {
+      "other": "Med ``MIDDLEWARE_CLASSES`` tillämpas ``process_exception`` på undantag som ett mellanprograms ``process_request()`` utlöser. Med :setting:`MIDDLEWARE` gäller ``process_exception`` endast undantag som vyn utlöser (eller som metoden ``render`` i ett :class:`~django.template.response.TemplateResponse` utlöser). Undantag från ett mellanprogram konverteras till motsvarande HTTP-svar och skickas vidare till nästa mellanprogram."
+    },
+    "previous_target": {
+      "other": "Under ``MIDDLEWARE_CLASSES`` tillämpas ``process_exception`` på undantag som uppstår från en ``process_request``-metod för mellanprogramvara. Under :setting:`MIDDLEWARE` gäller ``process_exception`` endast för undantag som uppstår från vyn (eller från ``render``-metoden i en :class:`~django.template.response.TemplateResponse`). Undantag som tas upp från en mellanvara konverteras till lämpligt HTTP-svar och skickas sedan vidare till nästa mellanvara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3abd25e8fd850c3b92dab822b62bda2e:l:sv",
+    "source": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, if a ``process_response`` method raises an exception, the ``process_response`` methods of all earlier middleware are skipped and a ``500 Internal Server Error`` HTTP response is always returned (even if the exception raised was e.g. an :class:`~django.http.Http404`). Under :setting:`MIDDLEWARE`, an exception raised from a middleware will immediately be converted to the appropriate HTTP response, and then the next middleware in line will see that response. Middleware are never skipped due to a middleware raising an exception."
+    },
+    "target": {
+      "other": "Med ``MIDDLEWARE_CLASSES`` hoppas alla tidigare mellanprograms ``process_response()`` över om en sådan metod utlöser ett undantag. Då returneras alltid HTTP-svaret ``500 Internal Server Error``, även om undantaget exempelvis var ett :class:`~django.http.Http404`. Med :setting:`MIDDLEWARE` konverteras ett undantag från ett mellanprogram omedelbart till motsvarande HTTP-svar, som nästa mellanprogram sedan får. Inga mellanprogram hoppas över på grund av ett undantag i ett mellanprogram."
+    },
+    "previous_target": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, om en ``process_response``-metod ger upphov till ett undantag, hoppas ``process_response``-metoderna för alla tidigare mellanprogram över och ett ``500 Internal Server Error`` HTTP-svar returneras alltid (även om undantaget som gav upphov till t.ex. var en :class:`~django.http.Http404`). Under :setting:`MIDDLEWARE`, kommer ett undantag som uppstår från en middleware omedelbart att konverteras till lämpligt HTTP-svar, och sedan kommer nästa middleware i raden att se det svaret. Mellanprogram hoppas aldrig över på grund av att ett mellanprogram ger upphov till ett undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1b6f809eb580d7e256fb897c3eb8123:l:sv",
+    "source": {
+      "other": "How to use sessions"
+    },
+    "target": {
+      "other": "Använda sessioner"
+    },
+    "previous_target": {
+      "other": "Hur man använder sessioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3573e4eefc1a194428aa57c735e70d00:l:sv",
+    "source": {
+      "other": "Django provides full support for anonymous sessions. The session framework lets you store and retrieve arbitrary data on a per-site-visitor basis. It stores data on the server side and abstracts the sending and receiving of cookies. Cookies contain a session ID -- not the data itself (unless you're using the :ref:`cookie based backend<cookie-session-backend>`)."
+    },
+    "target": {
+      "other": "Django har fullt stöd för anonyma sessioner. Med sessionsramverket kan du lagra och hämta valfria data för varje webbplatsbesökare. Data lagras på servern, medan ramverket hanterar sändning och mottagning av kakor. Kakorna innehåller ett sessions-ID, inte själva uppgifterna (såvida du inte använder :ref:`den kakbaserade backendlösningen <cookie-session-backend>`)."
+    },
+    "previous_target": {
+      "other": "Django ger fullt stöd för anonyma sessioner. Med sessionsramverket kan du lagra och hämta godtyckliga data per webbplatsbesökare. Det lagrar data på serversidan och abstraherar sändning och mottagning av cookies. Cookies innehåller ett sessions-ID - inte själva datan (såvida du inte använder :ref:`cookie based backend<cookie-session-backend>`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f476831d01a0d4ec2d82b60ff71a49f7:l:sv",
+    "source": {
+      "other": "Enabling sessions"
+    },
+    "target": {
+      "other": "Aktivera sessioner"
+    },
+    "previous_target": {
+      "other": "Möjliggörande av sessioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93651d0aeb049eb59a2cee243e6f4221:l:sv",
+    "source": {
+      "other": "Sessions are implemented via a piece of :doc:`middleware </ref/middleware>`."
+    },
+    "target": {
+      "other": "Sessioner implementeras med hjälp av ett :doc:`mellanprogram </ref/middleware>`."
+    },
+    "previous_target": {
+      "other": "Sessioner implementeras via en del av :doc:`middleware </ref/middleware>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:564cf4a2592f48100225e346f24ce745:l:sv",
+    "source": {
+      "other": "To enable session functionality, do the following:"
+    },
+    "target": {
+      "other": "Gör så här för att aktivera sessionsfunktionerna:"
+    },
+    "previous_target": {
+      "other": "Gör följande för att aktivera sessionsfunktionen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d21dc056cb94ba13ed0f8c562c05189:l:sv",
+    "source": {
+      "other": "Edit the :setting:`MIDDLEWARE` setting and make sure it contains ``'django.contrib.sessions.middleware.SessionMiddleware'``. The default ``settings.py`` created by ``django-admin startproject`` has ``SessionMiddleware`` activated."
+    },
+    "target": {
+      "other": "Redigera inställningen :setting:`MIDDLEWARE` och kontrollera att den innehåller ``'django.contrib.sessions.middleware.SessionMiddleware'``. Standardfilen ``settings.py`` som skapas av ``django-admin startproject`` har redan aktiverat ``SessionMiddleware``."
+    },
+    "previous_target": {
+      "other": "Redigera inställningen :setting:`MIDDLEWARE` och se till att den innehåller ``'django.contrib.sessions.middleware.SessionMiddleware'``. Standardinställningen ``settings.py`` som skapades av ``django-admin startproject`` har ``SessionMiddleware`` aktiverad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f565f56289c5a15d2e290403f0e917bc:l:sv",
+    "source": {
+      "other": "``process_view``, ``process_template_response`` and ``process_exception`` methods, if they are provided, should also be adapted to match the sync/async mode. However, Django will individually adapt them as required if you do not, at an additional performance penalty."
+    },
+    "target": {
+      "other": "Metoderna ``process_view``, ``process_template_response`` och ``process_exception`` ska också anpassas till synkront eller asynkront läge, om de finns. Om du inte gör det anpassar Django dem var för sig vid behov, vilket medför en extra prestandakostnad."
+    },
+    "previous_target": {
+      "other": "metoderna ``process_view``, ``process_template_response`` och ``process_exception``, om de tillhandahålls, bör också anpassas för att matcha sync/async-läget. Django kommer dock att anpassa dem individuellt efter behov om du inte gör det, med en extra prestandaförlust."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9fff191e2a33ffb6c59a6df6352bcc0:l:sv",
+    "source": {
+      "other": "Here's an example of how to create a middleware function that supports both::"
+    },
+    "target": {
+      "other": "Så här kan du skapa en mellanprogramsfunktion med stöd för båda lägena::"
+    },
+    "previous_target": {
+      "other": "Här är ett exempel på hur man skapar en middleware-funktion som stöder båda::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d27ed7627ef54fa2ac1393f321ecbd53:l:sv",
+    "source": {
+      "other": "If you declare a hybrid middleware that supports both synchronous and asynchronous calls, the kind of call you get may not match the underlying view. Django will optimize the middleware call stack to have as few sync/async transitions as possible."
+    },
+    "target": {
+      "other": "Om du deklarerar ett hybridmellanprogram med stöd för både synkrona och asynkrona anrop behöver anropstypen inte motsvara den underliggande vyn. Django optimerar anropskedjan så att antalet övergångar mellan synkront och asynkront läge blir så litet som möjligt."
+    },
+    "previous_target": {
+      "other": "Om du deklarerar en hybrid middleware som stöder både synkrona och asynkrona anrop, kanske den typ av anrop du får inte matchar den underliggande vyn. Django kommer att optimera anropsstacken för mellanvaran för att ha så få sync/async-övergångar som möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b4240b06f8e66d6f6280bd1bd6067476:l:sv",
+    "source": {
+      "other": "Thus, even if you are wrapping an async view, you may be called in sync mode if there is other, synchronous middleware between you and the view."
+    },
+    "target": {
+      "other": "Även om du omsluter en asynkron vy kan mellanprogrammet alltså anropas i synkront läge, om det finns ett annat synkront mellanprogram mellan dig och vyn."
+    },
+    "previous_target": {
+      "other": "Även om du wrappar en asynkron vy kan du alltså bli anropad i synkront läge om det finns annan, synkron middleware mellan dig och vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31e392b1f0242aea68c435ae2e829786:l:sv",
+    "source": {
+      "other": "When using an asynchronous class-based middleware, you must ensure that instances are correctly marked as coroutine functions::"
+    },
+    "target": {
+      "other": "När du använder ett asynkront klassbaserat mellanprogram måste du se till att instanserna markeras korrekt som koroutinfunktioner::"
+    },
+    "previous_target": {
+      "other": "När du använder en asynkron klassbaserad middleware måste du se till att instanser är korrekt markerade som coroutine-funktioner::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:570bcb6de722ae4aefb5b870d19050b2:l:sv",
+    "source": {
+      "other": "Upgrading pre-Django 1.10-style middleware"
+    },
+    "target": {
+      "other": "Uppgradera mellanprogram från versioner före Django 1.10"
+    },
+    "previous_target": {
+      "other": "Uppgradering av middleware i stil med före Django 1.10"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9dd75f8a7c7dcda2ccaaee89517703f6:l:sv",
+    "source": {
+      "other": "Django provides ``django.utils.deprecation.MiddlewareMixin`` to ease creating middleware classes that are compatible with both :setting:`MIDDLEWARE` and the old ``MIDDLEWARE_CLASSES``, and support synchronous and asynchronous requests. All middleware classes included with Django are compatible with both settings."
+    },
+    "target": {
+      "other": "Django tillhandahåller ``django.utils.deprecation.MiddlewareMixin`` för att göra det enklare att skapa mellanprogramsklasser som är kompatibla med både :setting:`MIDDLEWARE` och det äldre ``MIDDLEWARE_CLASSES`` och som stöder synkrona och asynkrona begäranden. Alla mellanprogramsklasser som ingår i Django är kompatibla med båda inställningarna."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller ``django.utils.deprecation.MiddlewareMixin`` för att underlätta skapandet av middleware-klasser som är kompatibla med både :setting:`MIDDLEWARE` och den gamla ``MIDDLEWARE_CLASSES``, och som stöder synkrona och asynkrona förfrågningar. Alla middleware-klasser som ingår i Django är kompatibla med båda inställningarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f3b4c0c266c0a40a703a9504f0e6b30:l:sv",
+    "source": {
+      "other": "The mixin provides an ``__init__()`` method that requires a ``get_response`` argument and stores it in ``self.get_response``."
+    },
+    "target": {
+      "other": "Mixin-klassen tillhandahåller metoden ``__init__()``, som kräver argumentet ``get_response`` och lagrar det i ``self.get_response``."
+    },
+    "previous_target": {
+      "other": "Mixinen tillhandahåller en ``__init__()``-metod som kräver ett ``get_response``-argument och lagrar det i ``self.get_response``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98f426f46320225027bff2d017b0045c:l:sv",
+    "source": {
+      "other": "The ``__call__()`` method:"
+    },
+    "target": {
+      "other": "Metoden ``__call__()``:"
+    },
+    "previous_target": {
+      "other": "Metoden ``__call__()``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a4b7dffa3db5bcab67334a67dbee875:l:sv",
+    "source": {
+      "other": "Calls ``self.process_request(request)`` (if defined)."
+    },
+    "target": {
+      "other": "Anropar ``self.process_request(request)`` (om metoden finns)."
+    },
+    "previous_target": {
+      "other": "Anropar ``self.process_request(request)`` (om definierat)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:de1c775bfbe3e4c32080a8b1feedc718:l:sv",
+    "source": {
+      "other": "Calls ``self.get_response(request)`` to get the response from later middleware and the view."
+    },
+    "target": {
+      "other": "Anropar ``self.get_response(request)`` för att hämta svaret från efterföljande mellanprogram och vyn."
+    },
+    "previous_target": {
+      "other": "Anropar ``self.get_response(request)`` för att hämta svaret från senare middleware och vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0cc891f6269359d6d73517c581722536:l:sv",
+    "source": {
+      "other": "Calls ``self.process_response(request, response)`` (if defined)."
+    },
+    "target": {
+      "other": "Anropar ``self.process_response(request, response)`` (om metoden finns)."
+    },
+    "previous_target": {
+      "other": "Anropar ``self.process_response(request, response)`` (om definierat)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c1874f7fba88920b6d8a183608fa325:l:sv",
+    "source": {
+      "other": "Returns the response."
+    },
+    "target": {
+      "other": "Returnerar svaret."
+    },
+    "previous_target": {
+      "other": "Returnerar svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:20458f590df3f665911c7fa16d3e5814:l:sv",
+    "source": {
+      "other": "If used with ``MIDDLEWARE_CLASSES``, the ``__call__()`` method will never be used; Django calls ``process_request()`` and ``process_response()`` directly."
+    },
+    "target": {
+      "other": "Om ``MIDDLEWARE_CLASSES`` används anropas metoden ``__call__()`` aldrig. Django anropar i stället ``process_request()`` och ``process_response()`` direkt."
+    },
+    "previous_target": {
+      "other": "Om den används med ``MIDDLEWARE_CLASSES`` kommer metoden ``__call__()`` aldrig att användas; Django anropar ``process_request()`` och ``process_response()`` direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b54a288aac973f56fbfcd12f1eaa4b3d:l:sv",
+    "source": {
+      "other": "In most cases, inheriting from this mixin will be sufficient to make an old-style middleware compatible with the new system with sufficient backwards-compatibility. The new short-circuiting semantics will be harmless or even beneficial to the existing middleware. In a few cases, a middleware class may need some changes to adjust to the new semantics."
+    },
+    "target": {
+      "other": "I de flesta fall räcker det att ärva från den här mixin-klassen för att göra ett äldre mellanprogram kompatibelt med det nya systemet och samtidigt behålla bakåtkompatibiliteten. Den nya funktionen för att avbryta kedjan påverkar vanligtvis befintliga mellanprogram utan problem och kan till och med vara till nytta. I några fall kan en mellanprogramsklass behöva ändras för att fungera med den nya semantiken."
+    },
+    "previous_target": {
+      "other": "I de flesta fall räcker det med att ärva från denna mixin för att göra en gammal middleware kompatibel med det nya systemet med tillräcklig bakåtkompatibilitet. Den nya semantiken för kortslutning kommer att vara harmlös eller till och med fördelaktig för den befintliga mellanprogramvaran. I några få fall kan en middleware-klass behöva ändras för att anpassas till den nya semantiken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1cc4e02ef8b7ea742ac662859bb3d23:l:sv",
+    "source": {
+      "other": "These are the behavioral differences between using :setting:`MIDDLEWARE` and ``MIDDLEWARE_CLASSES``:"
+    },
+    "target": {
+      "other": "Här är skillnaderna i beteende mellan :setting:`MIDDLEWARE` och ``MIDDLEWARE_CLASSES``:"
+    },
+    "previous_target": {
+      "other": "Detta är de beteendemässiga skillnaderna mellan att använda :setting:`MIDDLEWARE` och ``MIDDLEWARE_CLASSES``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0eff860b4363c955f64397e287060fba:l:sv",
+    "source": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, every middleware will always have its ``process_response`` method called, even if an earlier middleware short-circuited by returning a response from its ``process_request`` method. Under :setting:`MIDDLEWARE`, middleware behaves more like an onion: the layers that a response goes through on the way out are the same layers that saw the request on the way in. If a middleware short-circuits, only that middleware and the ones before it in :setting:`MIDDLEWARE` will see the response."
+    },
+    "target": {
+      "other": "Med ``MIDDLEWARE_CLASSES`` anropas alltid varje mellanprograms metod ``process_response()``, även om ett tidigare mellanprogram avbröt kedjan genom att returnera ett svar från ``process_request()``. Med :setting:`MIDDLEWARE` fungerar mellanprogrammen mer som en lök: svaret passerar ut genom samma lager som begäran passerade in genom. Om ett mellanprogram avbryter kedjan får bara det mellanprogrammet och de som ligger före det i :setting:`MIDDLEWARE` se svaret."
+    },
+    "previous_target": {
+      "other": "Under ``MIDDLEWARE_CLASSES`` kommer varje middleware alltid att få sin metod ``process_response`` anropad, även om en tidigare middleware kortslöt genom att returnera ett svar från sin metod ``process_request``. Under :setting:`MIDDLEWARE` beter sig middleware mer som en lök: de lager som ett svar går igenom på vägen ut är samma lager som såg begäran på vägen in. Om en mellanvara kortsluts är det bara den mellanvaran och de före den i :setting:`MIDDLEWARE` som kommer att se svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8da31d78de8dc565856e58b5f45e5452:l:sv",
+    "source": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, ``process_exception`` is applied to exceptions raised from a middleware ``process_request`` method. Under :setting:`MIDDLEWARE`, ``process_exception`` applies only to exceptions raised from the view (or from the ``render`` method of a :class:`~django.template.response.TemplateResponse`). Exceptions raised from a middleware are converted to the appropriate HTTP response and then passed to the next middleware."
+    },
+    "target": {
+      "other": "Med ``MIDDLEWARE_CLASSES`` tillämpas ``process_exception`` på undantag som ett mellanprograms ``process_request()`` utlöser. Med :setting:`MIDDLEWARE` gäller ``process_exception`` endast undantag som vyn utlöser (eller som metoden ``render`` i ett :class:`~django.template.response.TemplateResponse` utlöser). Undantag från ett mellanprogram konverteras till motsvarande HTTP-svar och skickas vidare till nästa mellanprogram."
+    },
+    "previous_target": {
+      "other": "Under ``MIDDLEWARE_CLASSES`` tillämpas ``process_exception`` på undantag som uppstår från en ``process_request``-metod för mellanprogramvara. Under :setting:`MIDDLEWARE` gäller ``process_exception`` endast för undantag som uppstår från vyn (eller från ``render``-metoden i en :class:`~django.template.response.TemplateResponse`). Undantag som tas upp från en mellanvara konverteras till lämpligt HTTP-svar och skickas sedan vidare till nästa mellanvara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3abd25e8fd850c3b92dab822b62bda2e:l:sv",
+    "source": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, if a ``process_response`` method raises an exception, the ``process_response`` methods of all earlier middleware are skipped and a ``500 Internal Server Error`` HTTP response is always returned (even if the exception raised was e.g. an :class:`~django.http.Http404`). Under :setting:`MIDDLEWARE`, an exception raised from a middleware will immediately be converted to the appropriate HTTP response, and then the next middleware in line will see that response. Middleware are never skipped due to a middleware raising an exception."
+    },
+    "target": {
+      "other": "Med ``MIDDLEWARE_CLASSES`` hoppas alla tidigare mellanprograms ``process_response()`` över om en sådan metod utlöser ett undantag. Då returneras alltid HTTP-svaret ``500 Internal Server Error``, även om undantaget exempelvis var ett :class:`~django.http.Http404`. Med :setting:`MIDDLEWARE` konverteras ett undantag från ett mellanprogram omedelbart till motsvarande HTTP-svar, som nästa mellanprogram sedan får. Inga mellanprogram hoppas över på grund av ett undantag i ett mellanprogram."
+    },
+    "previous_target": {
+      "other": "Under ``MIDDLEWARE_CLASSES``, om en ``process_response``-metod ger upphov till ett undantag, hoppas ``process_response``-metoderna för alla tidigare mellanprogram över och ett ``500 Internal Server Error`` HTTP-svar returneras alltid (även om undantaget som gav upphov till t.ex. var en :class:`~django.http.Http404`). Under :setting:`MIDDLEWARE`, kommer ett undantag som uppstår från en middleware omedelbart att konverteras till lämpligt HTTP-svar, och sedan kommer nästa middleware i raden att se det svaret. Mellanprogram hoppas aldrig över på grund av att ett mellanprogram ger upphov till ett undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1b6f809eb580d7e256fb897c3eb8123:l:sv",
+    "source": {
+      "other": "How to use sessions"
+    },
+    "target": {
+      "other": "Använda sessioner"
+    },
+    "previous_target": {
+      "other": "Hur man använder sessioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3573e4eefc1a194428aa57c735e70d00:l:sv",
+    "source": {
+      "other": "Django provides full support for anonymous sessions. The session framework lets you store and retrieve arbitrary data on a per-site-visitor basis. It stores data on the server side and abstracts the sending and receiving of cookies. Cookies contain a session ID -- not the data itself (unless you're using the :ref:`cookie based backend<cookie-session-backend>`)."
+    },
+    "target": {
+      "other": "Django har fullt stöd för anonyma sessioner. Med sessionsramverket kan du lagra och hämta valfria data för varje webbplatsbesökare. Data lagras på servern, medan ramverket hanterar sändning och mottagning av kakor. Kakorna innehåller ett sessions-ID, inte själva uppgifterna (såvida du inte använder :ref:`den kakbaserade backendlösningen <cookie-session-backend>`)."
+    },
+    "previous_target": {
+      "other": "Django ger fullt stöd för anonyma sessioner. Med sessionsramverket kan du lagra och hämta godtyckliga data per webbplatsbesökare. Det lagrar data på serversidan och abstraherar sändning och mottagning av cookies. Cookies innehåller ett sessions-ID - inte själva datan (såvida du inte använder :ref:`cookie based backend<cookie-session-backend>`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f476831d01a0d4ec2d82b60ff71a49f7:l:sv",
+    "source": {
+      "other": "Enabling sessions"
+    },
+    "target": {
+      "other": "Aktivera sessioner"
+    },
+    "previous_target": {
+      "other": "Möjliggörande av sessioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93651d0aeb049eb59a2cee243e6f4221:l:sv",
+    "source": {
+      "other": "Sessions are implemented via a piece of :doc:`middleware </ref/middleware>`."
+    },
+    "target": {
+      "other": "Sessioner implementeras med hjälp av ett :doc:`mellanprogram </ref/middleware>`."
+    },
+    "previous_target": {
+      "other": "Sessioner implementeras via en del av :doc:`middleware </ref/middleware>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:564cf4a2592f48100225e346f24ce745:l:sv",
+    "source": {
+      "other": "To enable session functionality, do the following:"
+    },
+    "target": {
+      "other": "Gör så här för att aktivera sessionsfunktionerna:"
+    },
+    "previous_target": {
+      "other": "Gör följande för att aktivera sessionsfunktionen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d21dc056cb94ba13ed0f8c562c05189:l:sv",
+    "source": {
+      "other": "Edit the :setting:`MIDDLEWARE` setting and make sure it contains ``'django.contrib.sessions.middleware.SessionMiddleware'``. The default ``settings.py`` created by ``django-admin startproject`` has ``SessionMiddleware`` activated."
+    },
+    "target": {
+      "other": "Redigera inställningen :setting:`MIDDLEWARE` och kontrollera att den innehåller ``'django.contrib.sessions.middleware.SessionMiddleware'``. Standardfilen ``settings.py`` som skapas av ``django-admin startproject`` har redan aktiverat ``SessionMiddleware``."
+    },
+    "previous_target": {
+      "other": "Redigera inställningen :setting:`MIDDLEWARE` och se till att den innehåller ``'django.contrib.sessions.middleware.SessionMiddleware'``. Standardinställningen ``settings.py`` som skapades av ``django-admin startproject`` har ``SessionMiddleware`` aktiverad."
+    },
+    "readback_verified": true
   }
 ]
