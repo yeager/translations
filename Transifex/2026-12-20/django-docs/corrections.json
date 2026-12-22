@@ -156061,5 +156061,291 @@
       "other": "Om du upptäcker att du omsluter enskilda rader eller åtgärder i en snäv loop bör du strukturera om koden så att loopen körs inom en enda övergång med :func:`sync_to_async` (eller :func:`async_to_sync`). Kostnaden per anrop för kontextväxlingen fördelas då över hela loopen och försvinner i praktiken."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b46924717162c6f912c72fc0d03b7541:l:sv",
+    "source": {
+      "other": "The same per-call adaptation cost applies to middleware. Django will attempt to minimize the number of context-switches between sync and async. If you have an ASGI server, but all your middleware and views are synchronous, it will switch just once, before it enters the middleware stack."
+    },
+    "target": {
+      "other": "Samma anpassningskostnad per anrop gäller för mellanprogramvara. Django försöker minimera antalet kontextväxlingar mellan synkron och asynkron kod. Om du använder en ASGI-server men all mellanprogramvara och alla vyer är synkrona sker bara en växling, innan körningen går in i kedjan av mellanprogramvara."
+    },
+    "previous_target": {
+      "other": "Samma anpassningskostnad per anrop gäller för middleware. Django försöker minimera antalet kontextväxlingar mellan synkront och asynkront. Om du har en ASGI-server men all middleware och alla vyer är synkrona växlar den bara en gång, innan den går in i middlewarestacken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2c32089c668f42b50acb173dc10b3d00:l:sv",
+    "source": {
+      "other": "However, if you put synchronous middleware between an ASGI server and an asynchronous view, it will have to switch into sync mode for the middleware and then back to async mode for the view. Django will also hold the sync thread open for middleware exception propagation. For request/response views that hit the ORM and return, this is not usually a meaningful penalty. It matters most when you are using ASGI for high in-process concurrency over non-ORM I/O (for example upstream HTTP fan-out, server-sent events, or other long-lived requests), where the extra thread per request caps that concurrency."
+    },
+    "target": {
+      "other": "Om du däremot placerar synkron mellanprogramvara mellan en ASGI-server och en asynkron vy måste körningen växla till synkront läge för mellanprogramvaran och sedan tillbaka till asynkront läge för vyn. Django håller också den synkrona tråden aktiv så att undantag från mellanprogramvaran kan föras vidare. För vyer som hanterar en begäran, använder ORM:en och returnerar ett svar är detta vanligtvis ingen betydande kostnad. Det spelar störst roll när du använder ASGI för hög samtidighet i processen vid I/O som inte går via ORM:en, till exempel samtidiga anrop till uppströmsservrar, serverhändelser eller andra långvariga begäranden. Då begränsar den extra tråden per begäran hur många begäranden som kan hanteras samtidigt."
+    },
+    "previous_target": {
+      "other": "Om du däremot lägger synkron middleware mellan en ASGI-server och en asynkron vy måste den växla till synkront läge för middleware och sedan tillbaka till asynkront läge för vyn. Django håller också den synkrona tråden öppen för spridning av middlewareundantag. För begärande-/svars-vyer som använder ORM och returnerar är detta vanligen ingen betydande kostnad. Det spelar störst roll när du använder ASGI för hög samtidig körning i processen över I/O som inte är ORM (t.ex. vidarebefordran till flera HTTP-källor, server-sända händelser eller andra långlivade begäranden), där den extra tråden per begäran begränsar samtidigheten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9f5ef6922dfc0b1e64e6d661e8c85bd:l:sv",
+    "source": {
+      "other": "You should do your own performance testing to see what effect ASGI versus WSGI has on your code. In some cases, there may be a performance increase even for a purely synchronous codebase under ASGI because the request-handling code is still all running asynchronously. In general you will only want to enable ASGI mode if you have asynchronous code in your project."
+    },
+    "target": {
+      "other": "Du bör göra egna prestandatester för att se hur ASGI respektive WSGI påverkar din kod. I vissa fall kan ASGI ge bättre prestanda även för en kodbas som enbart är synkron, eftersom koden för begärandehantering ändå körs asynkront. I allmänhet bör du bara aktivera ASGI-läget om projektet innehåller asynkron kod."
+    },
+    "previous_target": {
+      "other": "Du bör göra dina egna prestandatester för att se vilken effekt ASGI kontra WSGI har på din kod. I vissa fall kan det finnas en prestandaförbättring även för en rent synkron kodbas under ASGI eftersom all kod som hanterar förfrågningar fortfarande körs asynkront. I allmänhet vill du bara aktivera ASGI-läget om du har asynkron kod i ditt projekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d270c716f4cef786858c9393159a9d6:l:sv",
+    "source": {
+      "other": "For long-lived requests, a client may disconnect before the view returns a response. In this case, an ``asyncio.CancelledError`` will be raised in the view. You can catch this error and handle it if you need to perform any cleanup::"
+    },
+    "target": {
+      "other": "Vid långvariga begäranden kan klienten koppla från innan vyn returnerar ett svar. Då utlöses ``asyncio.CancelledError`` i vyn. Du kan fånga undantaget och hantera det om du behöver utföra någon städning::"
+    },
+    "previous_target": {
+      "other": "För långlivade förfrågningar kan en klient koppla från innan vyn returnerar ett svar. I detta fall kommer ett ``asyncio.CancelledError`` att uppstå i vyn. Du kan fånga detta fel och hantera det om du behöver utföra någon upprensning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d0fefb6e332db3ec9ffde7a65e5e1a9:l:sv",
+    "source": {
+      "other": "You can also :ref:`handle client disconnects in streaming responses <request-response-streaming-disconnect>`."
+    },
+    "target": {
+      "other": "Du kan också :ref:`hantera frånkopplade klienter i strömmande svar <request-response-streaming-disconnect>`."
+    },
+    "previous_target": {
+      "other": "Du kan också :ref:`hantera klientavbrott i strömmande svar <request-response-streaming-disconnect>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eabb54eae44d58be181b50537c283bf5:l:sv",
+    "source": {
+      "other": "Async safety"
+    },
+    "target": {
+      "other": "Asynkron säkerhet"
+    },
+    "previous_target": {
+      "other": "Asynkron säkerhet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8cb7ec3ebab54f5d2d72ecdfab22facf:l:sv",
+    "source": {
+      "other": "Certain key parts of Django are not able to operate safely in an async environment, as they have global state that is not coroutine-aware. These parts of Django are classified as \"async-unsafe\", and are protected from execution in an async environment. The synchronous API of the ORM is the main example, but there are other parts that are also protected in this way."
+    },
+    "target": {
+      "other": "Vissa centrala delar av Django kan inte användas säkert i en asynkron miljö eftersom de har globalt tillstånd som inte tar hänsyn till korutiner. Dessa delar klassificeras som \"async-unsafe\" och skyddas från att köras i en asynkron miljö. ORM:ens synkrona API är det främsta exemplet, men även andra delar skyddas på samma sätt."
+    },
+    "previous_target": {
+      "other": "Vissa centrala delar av Django kan inte användas säkert i en asynkron miljö eftersom de har globalt tillstånd som inte är coroutine-medvetet. Dessa delar av Django klassificeras som \"async-unsafe\" och skyddas från körning i en asynkron miljö. ORM:ens synkrona API är huvudexemplet, men andra delar skyddas också på detta sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a013eae2641c2496f4699becc346b34c:l:sv",
+    "source": {
+      "other": "If you try to run any of these parts from a thread where there is a *running event loop*, you will get a :exc:`~django.core.exceptions.SynchronousOnlyOperation` error. Note that you don't have to be inside an async function directly to have this error occur. If you have called a sync function directly from an async function, without using :func:`sync_to_async` or similar, then it can also occur. This is because your code is still running in a thread with an active event loop, even though it may not be declared as async code."
+    },
+    "target": {
+      "other": "Om du försöker köra någon av dessa delar från en tråd med en *aktiv händelseslinga* får du ett fel av typen :exc:`~django.core.exceptions.SynchronousOnlyOperation`. Du behöver inte själv befinna dig direkt i en asynkron funktion för att felet ska uppstå. Det kan också hända om du anropar en synkron funktion direkt från en asynkron funktion utan att använda :func:`sync_to_async` eller motsvarande. Koden körs då fortfarande i en tråd med en aktiv händelseslinga, även om funktionen inte har deklarerats som asynkron."
+    },
+    "previous_target": {
+      "other": "Om du försöker köra någon av dessa delar från en tråd där det finns en *löpande händelseslinga*, kommer du att få ett :exc:`~django.core.exceptions.SynchronousOnlyOperation`-fel. Observera att du inte behöver vara inne i en async-funktion direkt för att detta fel ska uppstå. Om du har anropat en sync-funktion direkt från en async-funktion, utan att använda :func:`sync_to_async` eller liknande, så kan det också inträffa. Detta beror på att din kod fortfarande körs i en tråd med en aktiv händelseslinga, även om den kanske inte är deklarerad som asynkron kod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:51830cab298071a82a27aec25504d056:l:sv",
+    "source": {
+      "other": "If you encounter this error, you should fix your code to not call the offending code from an async context. Instead, write your code that talks to async-unsafe functions in its own, sync function, and call that using :func:`asgiref.sync.sync_to_async` (or any other way of running sync code in its own thread)."
+    },
+    "target": {
+      "other": "Om du får det här felet bör du ändra koden så att den felande koden inte anropas från ett asynkront sammanhang. Lägg i stället koden som anropar asynkront osäkra funktioner i en egen synkron funktion och anropa den med :func:`asgiref.sync.sync_to_async` (eller på något annat sätt som kör synkron kod i en egen tråd)."
+    },
+    "previous_target": {
+      "other": "Om du stöter på detta fel bör du korrigera din kod så att du inte anropar den felaktiga koden från ett async-sammanhang. Skriv istället din kod som pratar med async-osäkra funktioner i sin egen sync-funktion och anropa den med :func:`asgiref.sync.sync_to_async` (eller något annat sätt att köra sync-kod i sin egen tråd)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f87f22d4707e5ac4434e52248af7a4fe:l:sv",
+    "source": {
+      "other": "The async context can be imposed upon you by the environment in which you are running your Django code. For example, Jupyter_ notebooks and IPython_ interactive shells both transparently provide an active event loop so that it is easier to interact with asynchronous APIs."
+    },
+    "target": {
+      "other": "Den miljö där du kör Django-koden kan skapa ett asynkront sammanhang åt dig. Till exempel tillhandahåller Jupyter_-anteckningsböcker och interaktiva IPython_-skal automatiskt en aktiv händelseslinga, vilket gör det enklare att använda asynkrona API:er."
+    },
+    "previous_target": {
+      "other": "Async-kontexten kan påtvingas dig av den miljö där du kör din Django-kod. Till exempel tillhandahåller Jupyter_-anteckningsböcker och IPython_ interaktiva skal båda transparent en aktiv händelseslinga så att det är lättare att interagera med asynkrona API: er."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2ca2ae91c582a2d9e78d735e252efe1:l:sv",
+    "source": {
+      "other": "If you're using an IPython shell, you can disable this event loop by running:"
+    },
+    "target": {
+      "other": "Om du använder ett IPython-skal kan du inaktivera händelseslingan genom att köra följande kommando:"
+    },
+    "previous_target": {
+      "other": "Om du använder ett IPython-skal kan du inaktivera den här händelseslingan genom att köra:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1f8aa62b311a837d8c6238301e5b52ce:l:sv",
+    "source": {
+      "other": "as a command at the IPython prompt. This will allow you to run synchronous code without generating :exc:`~django.core.exceptions.SynchronousOnlyOperation` errors; however, you also won't be able to ``await`` asynchronous APIs. To turn the event loop back on, run:"
+    },
+    "target": {
+      "other": "i IPython-prompten. Då kan du köra synkron kod utan att få fel av typen :exc:`~django.core.exceptions.SynchronousOnlyOperation`, men du kan inte heller använda ``await`` med asynkrona API:er. Aktivera händelseslingan igen genom att köra:"
+    },
+    "previous_target": {
+      "other": "som ett kommando i IPython-prompten. Detta gör att du kan köra synkron kod utan att generera :exc:`~django.core.exceptions.SynchronousOnlyOperation`-fel; men du kommer inte heller att kunna ``await`` asynkrona API:er. För att slå på händelseslingan igen, kör:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98b79f2a1ea453b20ed7b68eb03c783d:l:sv",
+    "source": {
+      "other": "If you're in an environment other than IPython (or you can't turn off ``autoawait`` in IPython for some reason), you are *certain* there is no chance of your code being run concurrently, and you *absolutely* need to run your sync code from an async context, then you can disable the warning by setting the :envvar:`DJANGO_ALLOW_ASYNC_UNSAFE` environment variable to any value."
+    },
+    "target": {
+      "other": "Om du använder en annan miljö än IPython (eller av någon anledning inte kan inaktivera ``autoawait`` i IPython), är helt säker på att koden inte kan köras samtidigt och absolut måste köra synkron kod från ett asynkront sammanhang, kan du inaktivera varningen genom att ge miljövariabeln :envvar:`DJANGO_ALLOW_ASYNC_UNSAFE` ett valfritt värde."
+    },
+    "previous_target": {
+      "other": "Om du befinner dig i en annan miljö än IPython (eller om du av någon anledning inte kan stänga av ``autoawait`` i IPython), du är *säker* på att det inte finns någon chans att din kod körs samtidigt och du *absolut* behöver köra din synkroniseringskod från en asynkron kontext, kan du inaktivera varningen genom att ställa in miljövariabeln :envvar:`DJANGO_ALLOW_ASYNC_UNSAFE` till valfritt värde."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a48576b7610aff4f19cf49d481533b6:l:sv",
+    "source": {
+      "other": "If you enable this option and there is concurrent access to the async-unsafe parts of Django, you may suffer data loss or corruption. Be very careful and do not use this in production environments."
+    },
+    "target": {
+      "other": "Om du aktiverar det här alternativet samtidigt som någon annan kod använder de asynkront osäkra delarna av Django kan data gå förlorade eller skadas. Var mycket försiktig och använd inte alternativet i produktionsmiljöer."
+    },
+    "previous_target": {
+      "other": "Om du aktiverar det här alternativet och det finns samtidig åtkomst till de asynkrona osäkra delarna av Django kan du drabbas av dataförlust eller korruption. Var mycket försiktig och använd inte detta i produktionsmiljöer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea8a575b8a44b34614011ced3cf1f656:l:sv",
+    "source": {
+      "other": "If you need to do this from within Python, do that with ``os.environ``::"
+    },
+    "target": {
+      "other": "Om du behöver göra detta från Python-kod använder du ``os.environ``::"
+    },
+    "previous_target": {
+      "other": "Om du behöver göra detta från Python, gör det med ``os.environ``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c383eed327840741b34cc8232d3efe3b:l:sv",
+    "source": {
+      "other": "Async adapter functions"
+    },
+    "target": {
+      "other": "Asynkrona adapterfunktioner"
+    },
+    "previous_target": {
+      "other": "Asynkrona adapterfunktioner"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:212d0704929347fb0e3e10d3a5e6147b:l:sv",
+    "source": {
+      "other": "It is necessary to adapt the calling style when calling sync code from an async context, or vice-versa. For this there are two adapter functions, from the ``asgiref.sync`` module: :func:`async_to_sync` and :func:`sync_to_async`. They are used to transition between the calling styles while preserving compatibility."
+    },
+    "target": {
+      "other": "När synkron kod anropas från ett asynkront sammanhang, eller tvärtom, måste anropssättet anpassas. Modulen ``asgiref.sync`` innehåller två adapterfunktioner för detta: :func:`async_to_sync` och :func:`sync_to_async`. De används för att växla mellan anropssätten utan att förlora kompatibiliteten."
+    },
+    "previous_target": {
+      "other": "Det är nödvändigt att anpassa anropsstilen när man anropar sync-kod från en async-kontext, eller vice versa. För detta finns det två adapterfunktioner från modulen ``asgiref.sync``: :func:`async_to_sync`` och :func:`sync_to_async``. De används för att övergå mellan anropsstilarna samtidigt som kompatibiliteten bevaras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c6de4f9f45b2a43fb8a5fa8a233e5cc:l:sv",
+    "source": {
+      "other": "These adapter functions are widely used in Django. The :pypi:`asgiref` package itself is part of the Django project, and it is automatically installed as a dependency when you install Django with ``pip``."
+    },
+    "target": {
+      "other": "Dessa adapterfunktioner används ofta i Django. Paketet :pypi:`asgiref` ingår i Django-projektet och installeras automatiskt som ett beroende när du installerar Django med ``pip``."
+    },
+    "previous_target": {
+      "other": "Dessa adapterfunktioner används i stor utsträckning i Django. Själva paketet :pypi:`asgiref` är en del av Django-projektet och det installeras automatiskt som ett beroende när du installerar Django med ``pip``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59d04814ffb70602674ea1a3b624d73a:l:sv",
+    "source": {
+      "other": "Takes an async function and returns a sync function that wraps it. Can be used as either a direct wrapper or a decorator::"
+    },
+    "target": {
+      "other": "Tar en asynkron funktion och returnerar en synkron funktion som omsluter den. Funktionen kan användas direkt som omslutning eller som dekorator::"
+    },
+    "previous_target": {
+      "other": "Tar en async-funktion och returnerar en sync-funktion som omsluter den. Kan användas som antingen en direkt omslutning eller en dekorator::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:80a1c1729d9aa14871cecbcdc296b38d:l:sv",
+    "source": {
+      "other": "The async function is run in the event loop for the current thread, if one is present. If there is no current event loop, a new event loop is spun up specifically for the single async invocation and shut down again once it completes. In either situation, the async function will execute on a different thread to the calling code."
+    },
+    "target": {
+      "other": "Den asynkrona funktionen körs i den aktuella trådens händelseslinga, om det finns en sådan. Om ingen aktuell händelseslinga finns startas en ny, enbart för det här anropet, och stängs när anropet är klart. I båda fallen körs den asynkrona funktionen i en annan tråd än den anropande koden."
+    },
+    "previous_target": {
+      "other": "Async-funktionen körs i händelseslingan för den aktuella tråden, om en sådan finns. Om det inte finns någon aktuell händelseslinga startas en ny händelseslinga specifikt för den enskilda async-inkallningen och stängs av igen när den är klar. I båda situationerna kommer async-funktionen att köras i en annan tråd än den anropande koden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:882445dcb9d9790fe3db9f10645a0bea:l:sv",
+    "source": {
+      "other": "Threadlocals and contextvars values are preserved across the boundary in both directions."
+    },
+    "target": {
+      "other": "Värden för trådlokala variabler och ``contextvars`` bevaras över gränsen i båda riktningarna."
+    },
+    "previous_target": {
+      "other": "Värdena för Threadlocals och contextvars bevaras över gränsen i båda riktningarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a7168357b229d5e10c584f538f9cbbd1:l:sv",
+    "source": {
+      "other": ":func:`async_to_sync` is essentially a more powerful version of the :func:`asyncio.run` function in Python's standard library. As well as ensuring threadlocals work, it also enables the ``thread_sensitive`` mode of :func:`sync_to_async` when that wrapper is used below it. In the cold path (no running event loop) it pays the cost of starting a fresh event loop, like :func:`asyncio.run`; when an event loop is already running (the in-request ASGI case), the running loop is reused and the cost drops accordingly."
+    },
+    "target": {
+      "other": ":func:`async_to_sync` är i princip en mer kraftfull variant av :func:`asyncio.run` i Pythons standardbibliotek. Den ser till att trådlokala variabler fungerar och aktiverar även läget ``thread_sensitive`` i :func:`sync_to_async` när den omslutningen används längre ned i anropskedjan. Om ingen händelseslinga körs startar funktionen en ny, vilket kostar tid på samma sätt som :func:`asyncio.run`. Om en händelseslinga redan körs, som vid en ASGI-begäran, återanvänds den och kostnaden blir motsvarande lägre."
+    },
+    "previous_target": {
+      "other": ":func:`async_to_sync` är i huvudsak en kraftfullare version av funktionen :func:`asyncio.run` i Pythons standardbibliotek. Förutom att säkerställa att trådlokala data fungerar aktiverar den också läget ``thread_sensitive`` i :func:`sync_to_async` när den omslutningen används under den. I den kalla sökvägen (ingen körande händelseslinga) betalar den kostnaden för att starta en ny händelseslinga, precis som :func:`asyncio.run`; när en händelseslinga redan körs (ASGI-fallet inom begäran) återanvänds den och kostnaden minskar därefter."
+    },
+    "readback_verified": true
   }
 ]
