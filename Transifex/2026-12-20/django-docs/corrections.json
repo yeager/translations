@@ -187300,5 +187300,330 @@
       "other": "``mail_managers()``"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:146b6c68e88fa10355395ebb7ffeb4c3:l:sv",
+    "source": {
+      "other": "``django.core.mail.mail_managers()`` is just like ``mail_admins()``, except it sends an email to the site managers, as defined in the :setting:`MANAGERS` setting."
+    },
+    "target": {
+      "other": "``django.core.mail.mail_managers()`` fungerar som ``mail_admins()``, men skickar e-post till webbplatsens ansvariga enligt inställningen :setting:`MANAGERS`."
+    },
+    "previous_target": {
+      "other": "``django.core.mail.mail_managers()`` är precis som ``mail_admins()``, förutom att den skickar ett e-postmeddelande till webbplatsansvariga, enligt definitionen i inställningen :setting:`MANAGERS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b8b08a9c8d55b3d2362297712aed3ec:l:sv",
+    "source": {
+      "other": "The ``EmailMessage`` class"
+    },
+    "target": {
+      "other": "Klassen ``EmailMessage``"
+    },
+    "previous_target": {
+      "other": "Klassen \"E-postmeddelande"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f751902db6cda129aad368f1f53a3ddd:l:sv",
+    "source": {
+      "other": "Django's :func:`send_mail` and :meth:`send_mass_mail` functions are actually thin wrappers that make use of the :class:`EmailMessage` class."
+    },
+    "target": {
+      "other": "Djangos funktioner :func:`send_mail` och :meth:`send_mass_mail` är tunna omslag runt klassen :class:`EmailMessage`."
+    },
+    "previous_target": {
+      "other": "Djangos funktioner :func:`send_mail` och :meth:`send_mass_mail` är egentligen tunna omslag som använder klassen :class:`EmailMessage`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:77ca63fd48a91f7ee2b1ebc70a11e0f4:l:sv",
+    "source": {
+      "other": "Not all features of the :class:`EmailMessage` class are available through the :func:`send_mail` and related wrapper functions. If you wish to use advanced features, such as BCC'ed recipients, file attachments, or multi-part email, you'll need to create :class:`EmailMessage` instances directly."
+    },
+    "target": {
+      "other": "Funktionerna :func:`send_mail` och liknande omslag ger inte tillgång till alla funktioner i :class:`EmailMessage`. Om du behöver avancerade funktioner, till exempel hemliga kopior, filbilagor eller e-postmeddelanden med flera innehållsdelar, måste du skapa instanser av :class:`EmailMessage` direkt."
+    },
+    "previous_target": {
+      "other": "Alla funktioner i klassen :class:`EmailMessage` är inte tillgängliga via :func:`send_mail` och relaterade omslagsfunktioner. Om du vill använda avancerade funktioner, såsom BCC-mottagare, filbilagor eller e-post i flera delar, behöver du skapa :class:`EmailMessage`-instanser direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bb70187df3749b00f062b186c2f0e11b:l:sv",
+    "source": {
+      "other": "This is a design feature. :func:`send_mail` and related functions were originally the only interface Django provided. However, the list of parameters they accepted was slowly growing over time. It made sense to move to a more object-oriented design for email messages and retain the original functions only for backwards compatibility."
+    },
+    "target": {
+      "other": "Det här är ett medvetet designval. Ursprungligen var :func:`send_mail` och relaterade funktioner Djangos enda gränssnitt för e-post. Med tiden växte listan över parametrar de tog emot. Därför var det rimligt att gå över till en mer objektorienterad utformning av e-postmeddelanden och behålla de ursprungliga funktionerna enbart för bakåtkompatibilitet."
+    },
+    "previous_target": {
+      "other": "Detta är en designfunktion. :func:`send_mail` och relaterade funktioner var ursprungligen det enda gränssnitt som Django tillhandahöll. Listan med parametrar som de accepterade växte dock långsamt över tid. Det var rimligt att gå över till en mer objektorienterad design för e-postmeddelanden och bara behålla de ursprungliga funktionerna för bakåtkompatibilitet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b99e0489cbdfa2a70326fb3f4a7a76f:l:sv",
+    "source": {
+      "other": ":class:`EmailMessage` is responsible for creating the email message itself. The :ref:`email backend <topic-email-backends>` is then responsible for sending the email."
+    },
+    "target": {
+      "other": ":class:`EmailMessage` skapar själva e-postmeddelandet. Därefter ansvarar :ref:`e-postbakdelen <topic-email-backends>` för att skicka det."
+    },
+    "previous_target": {
+      "other": ":class:`EmailMessage` ansvarar för att skapa själva e-postmeddelandet. :ref:`e-postbackend <topic-email-backends>` ansvarar sedan för att skicka e-postmeddelandet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1210eda15dab7141da38c96758c075e4:l:sv",
+    "source": {
+      "other": "For convenience, :class:`EmailMessage` provides a :meth:`~EmailMessage.send` method for sending a single email. If you need to send multiple messages, the email backend API :ref:`provides an alternative <topics-sending-multiple-emails>`."
+    },
+    "target": {
+      "other": "För enkelhets skull har :class:`EmailMessage` metoden :meth:`~EmailMessage.send` för att skicka ett enskilt e-postmeddelande. Om du behöver skicka flera meddelanden :ref:`finns det ett alternativ i e-postbakdelens API <topics-sending-multiple-emails>`."
+    },
+    "previous_target": {
+      "other": "För enkelhetens skull tillhandahåller :class:`EmailMessage` metoden :meth:`~EmailMessage.send` för att skicka ett enskilt e-postmeddelande. Om du behöver skicka flera meddelanden :ref:`erbjuder e-postbackendens API ett alternativ <topics-sending-multiple-emails>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b2c7f322892adf63266879685d5099b:l:sv",
+    "source": {
+      "other": "The :class:`!EmailMessage` class is initialized with the following parameters. All parameters are optional and can be set at any time prior to calling the :meth:`send` method."
+    },
+    "target": {
+      "other": "Klassen :class:`!EmailMessage` initieras med följande parametrar. Alla är valfria och kan anges när som helst innan metoden :meth:`send` anropas."
+    },
+    "previous_target": {
+      "other": "Klassen :class:`!EmailMessage` initieras med följande parametrar. Alla parametrar är valfria och kan anges när som helst före anropet av metoden :meth:`send`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8ce43a3a6e4e138065d26ab1d2b7e2c3:l:sv",
+    "source": {
+      "other": "The first four parameters can be passed as positional or keyword arguments, but must be in the given order if positional arguments are used:"
+    },
+    "target": {
+      "other": "De fyra första parametrarna kan anges som positionsargument eller namngivna argument. Om du använder positionsargument måste de anges i följande ordning:"
+    },
+    "previous_target": {
+      "other": "De fyra första parametrarna kan skickas som positions- eller nyckelordsargument, men måste ha den angivna ordningen om positionsargument används:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:58fc8cf0bbf17c31eb7bd552f93e92a7:l:sv",
+    "source": {
+      "other": "``subject``: The subject line of the email."
+    },
+    "target": {
+      "other": "``subject``: E-postmeddelandets ämnesrad."
+    },
+    "previous_target": {
+      "other": "``subject``: Ämnesraden för e-postmeddelandet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bd61aeeb61cff96d0cd62bd4df312470:l:sv",
+    "source": {
+      "other": "``body``: The body text. This should be a plain text message."
+    },
+    "target": {
+      "other": "``body``: Meddelandets innehåll. Det ska vara oformaterad text."
+    },
+    "previous_target": {
+      "other": "``kropp``: Texten i brödtexten. Detta bör vara ett vanligt textmeddelande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4618cdfc6c440614ca78e742fd7b197a:l:sv",
+    "source": {
+      "other": "``from_email``: The sender's address. Both ``fred@example.com`` and ``\"Fred\" <fred@example.com>`` forms are supported (see :ref:`formatting-addresses`). If omitted, the :setting:`DEFAULT_FROM_EMAIL` setting is used."
+    },
+    "target": {
+      "other": "``from_email``: Avsändarens adress. Både ``fred@example.com`` och ``\"Fred\" <fred@example.com>`` fungerar; se :ref:`formatting-addresses`. Om du utelämnar adressen används inställningen :setting:`DEFAULT_FROM_EMAIL`."
+    },
+    "previous_target": {
+      "other": "``from_email``: Avsändarens adress. Både formerna ``fred@example.com`` och ``\"Fred\" <fred@example.com>`` stöds (se :ref:`formatting-addresses`). Om den utelämnas används inställningen :setting:`DEFAULT_FROM_EMAIL`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ae7ae4c228e5ed99b5d9195fce7430ed:l:sv",
+    "source": {
+      "other": "``to``: A list or tuple of recipient addresses."
+    },
+    "target": {
+      "other": "``to``: En lista eller tupel med mottagaradresser."
+    },
+    "previous_target": {
+      "other": "``till``: En lista eller tupel av mottagaradresser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6fd1b295dbc454d60869f600826595c5:l:sv",
+    "source": {
+      "other": "The following parameters must be given as keyword arguments if used:"
+    },
+    "target": {
+      "other": "Om du använder följande parametrar måste du ange dem som namngivna argument:"
+    },
+    "previous_target": {
+      "other": "Följande parametrar måste anges som nyckelordsargument om de används:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:408b8216592dbc2601f6b732c50f148e:l:sv",
+    "source": {
+      "other": "``cc``: A list or tuple of recipient addresses used in the \"Cc\" header when sending the email."
+    },
+    "target": {
+      "other": "``cc``: En lista eller tupel med mottagaradresser som läggs till i rubriken ”Kopia” när e-postmeddelandet skickas."
+    },
+    "previous_target": {
+      "other": "``cc``: En lista eller tupel av mottagaradresser som används i \"Cc\"-rubriken när e-postmeddelandet skickas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7462c438499b14d4bf3cbbe35a9af40c:l:sv",
+    "source": {
+      "other": "``bcc``: A list or tuple of addresses used for blind carbon copies when sending the email."
+    },
+    "target": {
+      "other": "``bcc``: En lista eller tupel med adresser som får en hemlig kopia av e-postmeddelandet."
+    },
+    "previous_target": {
+      "other": "``bcc``: En lista eller tupel med adresser som används för hemlig kopia när e-postmeddelandet skickas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf1fc93a6d9d3c2e8768a428e3927065:l:sv",
+    "source": {
+      "other": "``reply_to``: A list or tuple of recipient addresses used in the \"Reply-To\" header when sending the email."
+    },
+    "target": {
+      "other": "``reply_to``: En lista eller tupel med mottagaradresser som läggs till i rubriken ”Svara till” när e-postmeddelandet skickas."
+    },
+    "previous_target": {
+      "other": "``reply_to``: En lista eller tupel av mottagaradresser som används i \"Reply-To\"-rubriken när e-postmeddelandet skickas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:47ad183f24c26086f74e7c8bc7508327:l:sv",
+    "source": {
+      "other": "``attachments``: A list of attachments to put on the message. Each can be an instance of :class:`~email.message.MIMEPart` or :class:`EmailAttachment`, or a tuple with attributes ``(filename, content, mimetype)``."
+    },
+    "target": {
+      "other": "``attachments``: En lista med bilagor till meddelandet. Varje bilaga kan vara en instans av :class:`~email.message.MIMEPart` eller :class:`EmailAttachment`, eller en tupel med värdena ``(filename, content, mimetype)``."
+    },
+    "previous_target": {
+      "other": "``attachments``: En lista med bilagor som ska läggas till i meddelandet. Varje bilaga kan vara en instans av :class:`~email.message.MIMEPart` eller :class:`EmailAttachment`, eller en tupel med attributen ``(filename, content, mimetype)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab35c6026dacb44583c965ffcd728121:l:sv",
+    "source": {
+      "other": "Support for :class:`~email.message.MIMEPart` objects in the ``attachments`` list was added."
+    },
+    "target": {
+      "other": "Stöd för objekt av typen :class:`~email.message.MIMEPart` i listan ``attachments`` har lagts till."
+    },
+    "previous_target": {
+      "other": "Stöd för :class:`~email.message.MIMEPart`-objekt i listan ``attachments`` lades till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d2e0adeb3951038063c8760b9ba876b:l:sv",
+    "source": {
+      "other": "Support for Python's legacy :class:`~email.mime.base.MIMEBase` objects in ``attachments`` is deprecated. Use :class:`~email.message.MIMEPart` instead."
+    },
+    "target": {
+      "other": "Stödet för Pythons äldre objekt av typen :class:`~email.mime.base.MIMEBase` i ``attachments`` är föråldrat. Använd :class:`~email.message.MIMEPart` i stället."
+    },
+    "previous_target": {
+      "other": "Stöd för Pythons äldre :class:`~email.mime.base.MIMEBase`-objekt i ``attachments`` är utfasat. Använd i stället :class:`~email.message.MIMEPart`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b4dde6864b94b4e88376a42a7fabe83b:l:sv",
+    "source": {
+      "other": "``headers``: A dictionary of extra headers to put on the message. The keys are the header name, values are the header values. It's up to the caller to ensure header names and values are in the correct format for an email message. The corresponding attribute is ``extra_headers``."
+    },
+    "target": {
+      "other": "``headers``: En ordbok med extra rubriker för meddelandet. Nycklarna är rubriknamn och värdena är rubrikernas värden. Den som anropar funktionen ansvarar för att rubriknamn och värden har rätt format för ett e-postmeddelande. Motsvarande attribut heter ``extra_headers``."
+    },
+    "previous_target": {
+      "other": "``headers``: En ordbok med extra rubriker som ska läggas till meddelandet. Nycklarna är rubriknamnet, värdena är rubrikvärdena. Det är upp till den som anropar att se till att rubriknamn och värden är i rätt format för ett e-postmeddelande. Motsvarande attribut är ``extra_headers``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d41449ca0a877b2e5deeac5c4a31be27:l:sv",
+    "source": {
+      "other": "``connection``: An :ref:`email backend <topic-email-backends>` instance. This parameter is ignored when using :ref:`send_messages() <topics-sending-multiple-emails>`."
+    },
+    "target": {
+      "other": "``connection``: En instans av en :ref:`e-postbakdel <topic-email-backends>`. Parametern ignoreras när :ref:`send_messages() <topics-sending-multiple-emails>` används."
+    },
+    "previous_target": {
+      "other": "``connection``: En instans av en :ref:`e-postbackend <topic-email-backends>`. Denna parameter ignoreras när :ref:`send_messages() <topics-sending-multiple-emails>` används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:550c7755f7cf185590768df6d9ed2a79:l:sv",
+    "source": {
+      "other": "The ``connection`` argument is deprecated. Instead, define a :setting:`MAILERS` configuration with the desired connection options, and then call :meth:`EmailMessage.send(using=\"...\") <send>` with that configuration's alias. See :ref:`migrating-to-mailers`."
+    },
+    "target": {
+      "other": "Argumentet ``connection`` är föråldrat. Definiera i stället en konfiguration i :setting:`MAILERS` med önskade anslutningsalternativ. Anropa sedan :meth:`EmailMessage.send(using=\"...\") <send>` med konfigurationens alias. Se :ref:`migrating-to-mailers`."
+    },
+    "previous_target": {
+      "other": "Argumentet ``connection`` är utfasat. Definiera i stället en :setting:`MAILERS`-konfiguration med önskade anslutningsalternativ och anropa sedan :meth:`EmailMessage.send(using=\"...\") <send>` med den konfigurationens alias. Se :ref:`migrating-to-mailers`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:33f1d2c7cf97061648a50cf5cd6da240:l:sv",
+    "source": {
+      "other": "Passing all except the first four parameters as positional arguments is deprecated."
+    },
+    "target": {
+      "other": "Det är föråldrat att ange parametrar efter de fyra första som positionsargument."
+    },
+    "previous_target": {
+      "other": "Att skicka alla parametrar utom de fyra första som positionsargument är utfasat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5cac441759936cd1bf43135bf793cd15:l:sv",
+    "source": {
+      "other": "The class has the following methods:"
+    },
+    "target": {
+      "other": "Klassen har följande metoder:"
+    },
+    "previous_target": {
+      "other": "Klassen har följande metoder:"
+    },
+    "readback_verified": true
   }
 ]
