@@ -225247,5 +225247,278 @@
       "other": "och inställningsfilen innehåller en lista över de domäner som stöds av projektet::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4c7bbf4cb493503083d0484f81f68d5:l:sv",
+    "source": {
+      "other": "Another option is to add the required hosts to :setting:`ALLOWED_HOSTS` using :meth:`~django.test.override_settings` or :attr:`~django.test.SimpleTestCase.modify_settings`. This option may be preferable in standalone apps that can't package their own settings file or for projects where the list of domains is not static (e.g., subdomains for multitenancy). For example, you could write a test for the domain ``http://otherserver/`` as follows::"
+    },
+    "target": {
+      "other": "Du kan också lägga till de värdnamn som behövs i :setting:`ALLOWED_HOSTS` med :meth:`~django.test.override_settings` eller :attr:`~django.test.SimpleTestCase.modify_settings`. Det kan passa bättre för fristående appar som inte kan innehålla en egen inställningsfil och för projekt där domänlistan ändras, till exempel underdomäner i projekt med flera klienter. Du kan till exempel skriva ett test för domänen ``http://otherserver/`` så här::"
+    },
+    "previous_target": {
+      "other": "Ett annat alternativ är att lägga till de nödvändiga värdarna i :setting:`ALLOWED_HOSTS` med :meth:`~django.test.override_settings` eller :attr:`~django.test.SimpleTestCase.modify_settings`. Detta alternativ kan vara att föredra i fristående appar som inte kan paketera en egen inställningsfil, eller i projekt där domänlistan inte är statisk, till exempel underdomäner i en miljö med flera hyresgäster. Du kan till exempel skriva ett test för domänen ``http://otherserver/`` så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f5060db6b09aa8bed808aafac18b6f0:l:sv",
+    "source": {
+      "other": "Disabling :setting:`ALLOWED_HOSTS` checking (``ALLOWED_HOSTS = ['*']``) when running tests prevents the test client from raising a helpful error message if you follow a redirect to an external URL."
+    },
+    "target": {
+      "other": "Om du inaktiverar kontrollen av :setting:`ALLOWED_HOSTS` (``ALLOWED_HOSTS = ['*']``) när du kör tester får testklienten inte möjlighet att visa ett användbart felmeddelande om du följer en omdirigering till en extern URL."
+    },
+    "previous_target": {
+      "other": "Om du avaktiverar :setting:`ALLOWED_HOSTS`-kontrollen (``ALLOWED_HOSTS = ['*']``) när du kör tester förhindrar du att testklienten ger ett användbart felmeddelande om du följer en omdirigering till en extern URL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fd43f0e8c0ff7bad33e418d013fbe331:l:sv",
+    "source": {
+      "other": "Tests and multiple databases"
+    },
+    "target": {
+      "other": "Tester med flera databaser"
+    },
+    "previous_target": {
+      "other": "Tester och flera databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:249cd9791e160da233f7b4f50523eee8:l:sv",
+    "source": {
+      "other": "Testing primary/replica configurations"
+    },
+    "target": {
+      "other": "Testa konfigurationer med primärdatabas och repliker"
+    },
+    "previous_target": {
+      "other": "Test av primär/replikakonfigurationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cef7683f5537e537b23ea996b8badcc0:l:sv",
+    "source": {
+      "other": "If you're testing a multiple database configuration with primary/replica (referred to as master/slave by some databases) replication, this strategy of creating test databases poses a problem. When the test databases are created, there won't be any replication, and as a result, data created on the primary won't be seen on the replica."
+    },
+    "target": {
+      "other": "Om du testar en konfiguration med flera databaser och replikering från en primärdatabas till repliker (vissa databaser kallar dem master och slave) uppstår ett problem när testdatabaserna skapas. De replikerar inte data, så data som skapas i primärdatabasen blir inte synliga i repliken."
+    },
+    "previous_target": {
+      "other": "Om du testar en konfiguration med flera databaser med replikering av primär/replika (kallas master/slave av vissa databaser), utgör denna strategi för att skapa testdatabaser ett problem. När testdatabaserna skapas kommer det inte att finnas någon replikering, och som ett resultat kommer data som skapats på den primära inte att ses på repliken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b393a8c62d9c011cf2be3f29900e21a1:l:sv",
+    "source": {
+      "other": "To compensate for this, Django allows you to define that a database is a *test mirror*. Consider the following (simplified) example database configuration::"
+    },
+    "target": {
+      "other": "Django löser det genom att låta dig ange att en databas är en *testspegel*. Tänk dig följande förenklade databaskonfiguration::"
+    },
+    "previous_target": {
+      "other": "För att kompensera för detta tillåter Django dig att definiera att en databas är en *testspegel*. Tänk på följande (förenklade) exempel på databaskonfiguration::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49979804acc4f428171347c886f88a87:l:sv",
+    "source": {
+      "other": "In this setup, we have two database servers: ``dbprimary``, described by the database alias ``default``, and ``dbreplica`` described by the alias ``replica``. As you might expect, ``dbreplica`` has been configured by the database administrator as a read replica of ``dbprimary``, so in normal activity, any write to ``default`` will appear on ``replica``."
+    },
+    "target": {
+      "other": "I den här konfigurationen finns två databasservrar: ``dbprimary`` med databasaliaset ``default`` och ``dbreplica`` med aliaset ``replica``. Databasadministratören har konfigurerat ``dbreplica`` som en läsreplik av ``dbprimary``. I normal drift visas därför alla skrivningar till ``default`` även i ``replica``."
+    },
+    "previous_target": {
+      "other": "I den här installationen har vi två databasservrar: ``dbprimary``, som beskrivs av databasaliaset ``default``, och ``dbreplica`` som beskrivs av aliaset ``replica``. Som du kanske förväntar dig har ``dbreplica`` konfigurerats av databasadministratören som en läskopia av ``dbprimary``, så under normal aktivitet kommer alla skrivningar till ``default`` att visas på ``replica``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e5279ef5df95ad6ee139fde25e1f6046:l:sv",
+    "source": {
+      "other": "If Django created two independent test databases, this would break any tests that expected replication to occur. However, the ``replica`` database has been configured as a test mirror (using the :setting:`MIRROR <TEST_MIRROR>` test setting), indicating that under testing, ``replica`` should be treated as a mirror of ``default``."
+    },
+    "target": {
+      "other": "Om Django skapade två fristående testdatabaser skulle tester som förutsätter replikering misslyckas. Databasen ``replica`` har dock konfigurerats som testspegel med testinställningen :setting:`MIRROR <TEST_MIRROR>`. Det anger att ``replica`` ska behandlas som en spegel av ``default`` under testning."
+    },
+    "previous_target": {
+      "other": "Om Django skapade två oberoende testdatabaser skulle detta bryta alla tester som förväntade sig att replikering skulle ske. Databasen ``replica`` har dock konfigurerats som en testspegel (med hjälp av testinställningen :setting:`MIRROR <TEST_MIRROR>`), vilket indikerar att ``replica`` under testning bör behandlas som en spegel av ``default``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:085091d82f99f1745487919586ca83f2:l:sv",
+    "source": {
+      "other": "When the test environment is configured, a test version of ``replica`` will *not* be created. Instead the connection to ``replica`` will be redirected to point at ``default``. As a result, writes to ``default`` will appear on ``replica`` -- but because they are actually the same database, not because there is data replication between the two databases. As this depends on transactions, the tests must use :class:`~django.test.TransactionTestCase` instead of :class:`~django.test.TestCase`."
+    },
+    "target": {
+      "other": "När testmiljön konfigureras skapas ingen separat testversion av ``replica``. I stället omdirigeras anslutningen till ``replica`` så att den pekar på ``default``. Skrivningar till ``default`` blir då synliga via ``replica`` eftersom båda namnen avser samma databas, inte på grund av replikering. Eftersom detta bygger på transaktioner måste testerna använda :class:`~django.test.TransactionTestCase` i stället för :class:`~django.test.TestCase`."
+    },
+    "previous_target": {
+      "other": "När testmiljön är konfigurerad kommer en testversion av ``replica`` *inte* att skapas. Istället kommer anslutningen till ``replica`` att omdirigeras så att den pekar på ``default``. Som ett resultat kommer skrivningar till ``default`` att visas på ``replica`` - men eftersom de faktiskt är samma databas, inte för att det finns datareplikering mellan de två databaserna. Eftersom detta är beroende av transaktioner måste testerna använda :class:`~django.test.TransactionTestCase` istället för :class:`~django.test.TestCase`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4fda9984de048a7bfa9671aca48f472d:l:sv",
+    "source": {
+      "other": "Controlling creation order for test databases"
+    },
+    "target": {
+      "other": "Styr i vilken ordning testdatabaser skapas"
+    },
+    "previous_target": {
+      "other": "Kontroll av skapandeordning för testdatabaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f1833f48a9b5fa610597137b2da4c52b:l:sv",
+    "source": {
+      "other": "By default, Django will assume all databases depend on the ``default`` database and therefore always create the ``default`` database first. However, no guarantees are made on the creation order of any other databases in your test setup."
+    },
+    "target": {
+      "other": "Som standard utgår Django från att alla databaser är beroende av databasen ``default`` och skapar därför alltid ``default`` först. Däremot garanteras inte ordningen för övriga databaser i testkonfigurationen."
+    },
+    "previous_target": {
+      "other": "Som standard kommer Django att anta att alla databaser är beroende av ``default``-databasen och därför alltid skapa ``default``-databasen först. Det finns dock inga garantier för i vilken ordning andra databaser i din testkonfiguration skapas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:615bc7441d316c974b7df01b44c0515a:l:sv",
+    "source": {
+      "other": "If your database configuration requires a specific creation order, you can specify the dependencies that exist using the :setting:`DEPENDENCIES <TEST_DEPENDENCIES>` test setting. Consider the following (simplified) example database configuration::"
+    },
+    "target": {
+      "other": "Om databaserna måste skapas i en viss ordning anger du beroendena med testinställningen :setting:`DEPENDENCIES <TEST_DEPENDENCIES>`. Tänk dig följande förenklade databaskonfiguration::"
+    },
+    "previous_target": {
+      "other": "Om din databaskonfiguration kräver en viss skapandeordning kan du ange vilka beroenden som finns med hjälp av testinställningen :setting:`DEPENDENCIES <TEST_DEPENDENCIES>`. Tänk på följande (förenklade) exempel på databaskonfiguration::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8213f9b18fc73c3d82d3b360bdf9ed5:l:sv",
+    "source": {
+      "other": "Under this configuration, the ``diamonds`` database will be created first, as it is the only database alias without dependencies. The ``default`` and ``clubs`` alias will be created next (although the order of creation of this pair is not guaranteed), then ``hearts``, and finally ``spades``."
+    },
+    "target": {
+      "other": "Med den här konfigurationen skapas databasen ``diamonds`` först, eftersom det är det enda databasaliaset utan beroenden. Därefter skapas aliasen ``default`` och ``clubs``; ordningen mellan dem är inte garanterad. Sedan skapas ``hearts`` och sist ``spades``."
+    },
+    "previous_target": {
+      "other": "I den här konfigurationen kommer databasen ``diamonds`` att skapas först, eftersom det är det enda databasaliaset utan beroenden. Aliasen ``default`` och ``clubs`` skapas därefter (även om ordningen för skapandet av detta par inte är garanterad), sedan ``hearts`` och slutligen ``spades``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3978b6ff06cdf1efb17a9e02c870ad39:l:sv",
+    "source": {
+      "other": "If there are any circular dependencies in the :setting:`DEPENDENCIES <TEST_DEPENDENCIES>` definition, an :exc:`~django.core.exceptions.ImproperlyConfigured` exception will be raised."
+    },
+    "target": {
+      "other": "Om definitionen av :setting:`DEPENDENCIES <TEST_DEPENDENCIES>` innehåller cirkelberoenden uppstår undantaget :exc:`~django.core.exceptions.ImproperlyConfigured`."
+    },
+    "previous_target": {
+      "other": "Om det finns några cirkulära beroenden i :setting:`DEPENDENCIES <TEST_DEPENDENCIES>`-definitionen, kommer ett :exc:`~django.core.exceptions.ImproperlyConfigured`-undantag att uppstå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d1db687a6817e760170902f38e40dd04:l:sv",
+    "source": {
+      "other": "Advanced features of ``TransactionTestCase``"
+    },
+    "target": {
+      "other": "Avancerade funktioner i ``TransactionTestCase``"
+    },
+    "previous_target": {
+      "other": "Avancerade funktioner i ``TransactionTestCase``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:124e5c3511dab66431684db1752b6139:l:sv",
+    "source": {
+      "other": "By default, ``available_apps`` is set to ``None``. After each test, Django calls :djadmin:`flush` to reset the database state. This empties all tables and emits the :data:`~django.db.models.signals.post_migrate` signal, which recreates one content type and four permissions for each model. This operation gets expensive proportionally to the number of models."
+    },
+    "target": {
+      "other": "Som standard är ``available_apps`` inställt på ``None``. Efter varje test anropar Django :djadmin:`flush` för att återställa databasen. Det tömmer alla tabeller och skickar signalen :data:`~django.db.models.signals.post_migrate`, som återskapar en innehållstyp och fyra behörigheter för varje modell. Åtgärden blir mer resurskrävande ju fler modeller det finns."
+    },
+    "previous_target": {
+      "other": "Som standard är ``available_apps`` inställd på ``None``. Efter varje test anropar Django :djadmin:`flush` för att återställa databastillståndet. Detta tömmer alla tabeller och sänder ut :data:`~django.db.models.signals.post_migrate`-signalen, som återskapar en innehållstyp och fyra behörigheter för varje modell. Denna operation blir dyr proportionellt mot antalet modeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:21a42dde6a7892ab181c9cffe3ece1f4:l:sv",
+    "source": {
+      "other": ":data:`~django.db.models.signals.post_migrate` is fired before each test to create the content types and permissions for each model in available apps, in case they're missing."
+    },
+    "target": {
+      "other": "Före varje test skickas :data:`~django.db.models.signals.post_migrate` för att skapa innehållstyper och behörigheter för varje modell i de tillgängliga apparna, om de saknas."
+    },
+    "previous_target": {
+      "other": ":data:`~django.db.models.signals.post_migrate` avfyras före varje test för att skapa innehållstyper och behörigheter för varje modell i tillgängliga appar, ifall de saknas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93f256080e45a2c086ca28f6dd465218:l:sv",
+    "source": {
+      "other": "Since the database isn't fully flushed, if a test creates instances of models not included in ``available_apps``, they will leak and they may cause unrelated tests to fail. Be careful with tests that use sessions; the default session engine stores them in the database."
+    },
+    "target": {
+      "other": "Eftersom databasen inte töms helt kan instanser som ett test skapar av modeller utanför ``available_apps`` bli kvar och få orelaterade tester att misslyckas. Var försiktig med tester som använder sessioner, eftersom standardsessionsmotorn lagrar dem i databasen."
+    },
+    "previous_target": {
+      "other": "Eftersom databasen inte är helt tömd, om ett test skapar instanser av modeller som inte ingår i ``available_apps``, kommer de att läcka och de kan orsaka att orelaterade tester misslyckas. Var försiktig med tester som använder sessioner; standardsessionsmotorn lagrar dem i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dfef0eded6a81447dc5550aecac24ec8:l:sv",
+    "source": {
+      "other": "Since :data:`~django.db.models.signals.post_migrate` isn't emitted after flushing the database, its state after a ``TransactionTestCase`` isn't the same as after a ``TestCase``: it's missing the rows created by listeners to :data:`~django.db.models.signals.post_migrate`. Considering the :ref:`order in which tests are executed <order-of-tests>`, this isn't an issue, provided either all ``TransactionTestCase`` in a given test suite declare ``available_apps``, or none of them."
+    },
+    "target": {
+      "other": "Efter att databasen har tömts skickas inte :data:`~django.db.models.signals.post_migrate`. Därför skiljer sig databastillståndet efter ``TransactionTestCase`` från tillståndet efter ``TestCase``: rader som lyssnare till :data:`~django.db.models.signals.post_migrate` har skapat saknas. Med tanke på :ref:`ordningen som tester körs i <order-of-tests>` är detta inget problem om antingen alla ``TransactionTestCase`` i en testsvit anger ``available_apps`` eller ingen av dem gör det."
+    },
+    "previous_target": {
+      "other": "Eftersom :data:`~django.db.models.signals.post_migrate` inte skickas ut efter rensning av databasen, är dess tillstånd efter ett ``TransactionTestCase`` inte detsamma som efter ett ``TestCase``: det saknar de rader som skapats av lyssnare till :data:`~django.db.models.signals.post_migrate`. Med tanke på :ref:`ordningen i vilken tester utförs <order-of-tests>` är detta inte ett problem, förutsatt att antingen alla ``TransactionTestCase`` i en given testsvit deklarerar ``available_apps``, eller ingen av dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c3c528faf63f072dde0b02d9108dd3f5:l:sv",
+    "source": {
+      "other": "``available_apps`` is mandatory in Django's own test suite."
+    },
+    "target": {
+      "other": "Djangos egen testsvit kräver ``available_apps``."
+    },
+    "previous_target": {
+      "other": "``available_apps`` är obligatoriskt i Djangos egen testsvit."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:67cfca8878eeae1e2a4a2649f972bae1:l:sv",
+    "source": {
+      "other": "Setting ``reset_sequences = True`` on a ``TransactionTestCase`` will make sure sequences are always reset before the test run::"
+    },
+    "target": {
+      "other": "Om du anger ``reset_sequences = True`` för ett ``TransactionTestCase`` återställs sekvenserna alltid före testkörningen::"
+    },
+    "previous_target": {
+      "other": "Om du ställer in ``reset_sequences = True`` på ett ``TransactionTestCase`` ser du till att sekvenserna alltid återställs innan testet körs:"
+    },
+    "readback_verified": true
   }
 ]
