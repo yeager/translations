@@ -223050,5 +223050,252 @@
       "other": "Varje ``TaskResult`` har ett unikt :attr:`~django.tasks.TaskResult.id`, som kan användas för att identifiera och hämta resultatet när koden som köade Tasken har avslutats."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:73d4fe78ec4499286eb5154a2ae81256:l:sv",
+    "source": {
+      "other": "The :meth:`~django.tasks.Task.get_result` method can retrieve a result based on its ``id``::"
+    },
+    "target": {
+      "other": "Hämta ett resultat utifrån dess ``id`` med metoden :meth:`~django.tasks.Task.get_result`::"
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~django.tasks.Task.get_result` kan hämta ett resultat baserat på dess ``id``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4c1c9b03fb2bcb1cd6f77b157520f4c6:l:sv",
+    "source": {
+      "other": "To retrieve a ``TaskResult``, regardless of which kind of ``Task`` it was from, use the :meth:`~django.tasks.Task.get_result` method on the backend::"
+    },
+    "target": {
+      "other": "Hämta ett ``TaskResult`` oavsett vilken typ av ``Task`` det kommer från genom att anropa metoden :meth:`~django.tasks.Task.get_result` på backendlösningen::"
+    },
+    "previous_target": {
+      "other": "För att hämta ett ``TaskResult`` oavsett vilken sorts ``Task`` det kom från använder du metoden :meth:`~django.tasks.Task.get_result` på backenden::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b16c2b8d17c6ef6931f2109dc6d8e7c:l:sv",
+    "source": {
+      "other": "To retrieve results in an ``async`` context, :meth:`~django.tasks.Task.aget_result` is available as an ``async`` variant of :meth:`~django.tasks.Task.get_result` on both the backend and ``Task``."
+    },
+    "target": {
+      "other": "Om du vill hämta resultat i ett ``async``-sammanhang finns den asynkrona metoden :meth:`~django.tasks.Task.aget_result` på både backendlösningen och ``Task``. Den motsvarar :meth:`~django.tasks.Task.get_result`."
+    },
+    "previous_target": {
+      "other": "För att hämta resultat i ett ``async``-sammanhang finns :meth:`~django.tasks.Task.aget_result` som en ``async``-variant av :meth:`~django.tasks.Task.get_result` på både backenden och ``Task``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5188516f937660b530bd092f88ddd2ea:l:sv",
+    "source": {
+      "other": "Some backends, such as the built-in ``ImmediateBackend`` do not support ``get_result()``. Calling ``get_result()`` on these backends will raise :exc:`NotImplementedError`."
+    },
+    "target": {
+      "other": "Vissa backendlösningar, till exempel den inbyggda ``ImmediateBackend``, stöder inte ``get_result()``. Ett anrop till ``get_result()`` på dessa backendlösningar ger undantaget :exc:`NotImplementedError`."
+    },
+    "previous_target": {
+      "other": "Vissa backendar, såsom den inbyggda ``ImmediateBackend``, stöder inte ``get_result()``. Att anropa ``get_result()`` på dessa backendar utlöser :exc:`NotImplementedError`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f16e92c65a86fc8c54b6948894abe072:l:sv",
+    "source": {
+      "other": "Updating results"
+    },
+    "target": {
+      "other": "Uppdatera resultat"
+    },
+    "previous_target": {
+      "other": "Uppdatera resultat"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:343d38b2253f1c4377e7873adf7a8893:l:sv",
+    "source": {
+      "other": "A ``TaskResult`` contains the status of a Task's execution at the point it was retrieved. If the Task finishes after :meth:`~django.tasks.Task.get_result` is called, it will not update."
+    },
+    "target": {
+      "other": "Ett ``TaskResult`` innehåller jobbets körstatus vid den tidpunkt då resultatet hämtades. Om jobbet slutförs efter anropet till :meth:`~django.tasks.Task.get_result` uppdateras resultatet inte automatiskt."
+    },
+    "previous_target": {
+      "other": "En ``TaskResult`` innehåller statusen för en Tasks körning vid den tidpunkt då den hämtades. Om Tasken avslutas efter att :meth:`~django.tasks.Task.get_result` har anropats uppdateras den inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4ec4f719b2e65f1948bbddd01f4a269d:l:sv",
+    "source": {
+      "other": "To refresh the values, call the :meth:`django.tasks.TaskResult.refresh` method:"
+    },
+    "target": {
+      "other": "Uppdatera värdena genom att anropa metoden :meth:`django.tasks.TaskResult.refresh`:"
+    },
+    "previous_target": {
+      "other": "Anropa metoden :meth:`django.tasks.TaskResult.refresh` för att uppdatera värdena:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b70d821d629fd855e91e6283e96adac4:l:sv",
+    "source": {
+      "other": "Return values"
+    },
+    "target": {
+      "other": "Returvärden"
+    },
+    "previous_target": {
+      "other": "Returvärden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d122fc5652adec2c6b7565579b2ca9fa:l:sv",
+    "source": {
+      "other": "If your Task function returns something, it can be retrieved from the :attr:`django.tasks.TaskResult.return_value` attribute:"
+    },
+    "target": {
+      "other": "Om jobbets funktion returnerar ett värde kan du hämta det från attributet :attr:`django.tasks.TaskResult.return_value`:"
+    },
+    "previous_target": {
+      "other": "Om uppgiftsfunktionen returnerar något kan det hämtas från attributet :attr:`django.tasks.TaskResult.return_value`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7fb6f22650723b0bb20f56b46ee967f4:l:sv",
+    "source": {
+      "other": "If the Task has not finished executing, or has failed, :exc:`ValueError` is raised."
+    },
+    "target": {
+      "other": "Om jobbet inte har slutförts eller har misslyckats uppstår :exc:`ValueError`."
+    },
+    "previous_target": {
+      "other": "Om Tasken inte har körts klart eller har misslyckats utlöses :exc:`ValueError`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c48c42c966b3a35ad3b893e798bdec7c:l:sv",
+    "source": {
+      "other": "Errors"
+    },
+    "target": {
+      "other": "Fel"
+    },
+    "previous_target": {
+      "other": "Fel"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4ffb644b714a6a489aed54e975a580f:l:sv",
+    "source": {
+      "other": "If the Task doesn't succeed, and instead raises an exception, either as part of the Task or as part of running it, the exception and traceback are saved to the :attr:`django.tasks.TaskResult.errors` list."
+    },
+    "target": {
+      "other": "Om jobbet misslyckas och ett undantag uppstår, antingen i jobbet eller när det körs, sparas undantaget och spårningsinformationen i listan :attr:`django.tasks.TaskResult.errors`."
+    },
+    "previous_target": {
+      "other": "Om Tasken inte lyckas utan i stället utlöser ett undantag, antingen som en del av Tasken eller under körningen av den, sparas undantaget och stackspårningen i listan :attr:`django.tasks.TaskResult.errors`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:746a02c592e9cb819465cda7f3017952:l:sv",
+    "source": {
+      "other": "Each entry in ``errors`` is a :class:`~django.tasks.TaskError` containing information about error raised during the execution:"
+    },
+    "target": {
+      "other": "Varje post i ``errors`` är en :class:`~django.tasks.TaskError` med information om ett fel som uppstod under körningen:"
+    },
+    "previous_target": {
+      "other": "Varje post i ``errors`` är en :class:`~django.tasks.TaskError` som innehåller information om ett fel som utlöstes under körningen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da3bcb023ec26b9a79237c55d9b082f9:l:sv",
+    "source": {
+      "other": "Note that this is just the type of exception, and contains no other values. The traceback information is reduced to a string which you can use to help debugging:"
+    },
+    "target": {
+      "other": "Posten innehåller endast undantagstypen, inga andra värden. Spårningsinformationen omvandlas till en sträng som kan hjälpa dig att felsöka:"
+    },
+    "previous_target": {
+      "other": "Observera att detta bara är undantagstypen och inte innehåller några andra värden. Stackspårningsinformationen reduceras till en sträng som du kan använda som hjälp vid felsökning:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94034a51464945f155173948e3befc33:l:sv",
+    "source": {
+      "other": "A Django project can be configured with one or several template engines (or even zero if you don't use templates). Django ships built-in backends for its own template system, creatively called the Django template language (DTL), and for the popular alternative Jinja2_. Backends for other template languages may be available from third-parties. You can also write your own custom backend, see :doc:`Custom template backend </howto/custom-template-backend>`"
+    },
+    "target": {
+      "other": "Du kan konfigurera ett Django-projekt med en eller flera mallmotorer, eller ingen alls om projektet inte använder mallar. Django har inbyggda backendlösningar för det egna mallsystemet, Django Template Language (DTL), och det populära alternativet Jinja2_. Tredje part kan erbjuda backendlösningar för andra mallspråk. Du kan även skriva en egen backendlösning. Se :doc:`Anpassad mallbackend </howto/custom-template-backend>`."
+    },
+    "previous_target": {
+      "other": "Ett Django-projekt kan konfigureras med en eller flera mallmotorer (eller till och med noll om du inte använder mallar). Django levererar inbyggda backends för sitt eget mallsystem, kreativt kallat Django template language (DTL), och för det populära alternativet Jinja2_. Backends för andra mallspråk kan vara tillgängliga från tredje part. Du kan också skriva din egen anpassade backend, se :doc:`Custom template backend </howto/custom-template-backend>`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:730dcd450edac4b8093be12582445ab1:l:sv",
+    "source": {
+      "other": "Django defines a standard API for loading and rendering templates regardless of the backend. Loading consists of finding the template for a given identifier and preprocessing it, usually compiling it to an in-memory representation. Rendering means interpolating the template with context data and returning the resulting string."
+    },
+    "target": {
+      "other": "Django definierar ett standard-API för att läsa in och återge mallar oavsett backendlösning. Vid inläsningen hittas mallen utifrån en identifierare och förbehandlas. Vanligtvis kompileras den till en representation i minnet. Vid återgivningen sammanfogas mallen med kontextdata och den resulterande strängen returneras."
+    },
+    "previous_target": {
+      "other": "Django definierar ett standard-API för laddning och rendering av mallar oavsett backend. Laddning består av att hitta mallen för en given identifierare och förbehandla den, vanligtvis kompilera den till en representation i minnet. Rendering innebär att mallen interpoleras med kontextdata och att den resulterande strängen returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b216cf4087edcec66161119e0eb1cef3:l:sv",
+    "source": {
+      "other": "For historical reasons, both the generic support for template engines and the implementation of the Django template language live in the ``django.template`` namespace."
+    },
+    "target": {
+      "other": "Av historiska skäl finns både det generella stödet för mallmotorer och implementationen av Djangos mallspråk i namnrymden ``django.template``."
+    },
+    "previous_target": {
+      "other": "Av historiska skäl finns både det generiska stödet för mallmotorer och implementeringen av Djangos mallspråk i namnrymden ``django.template``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c69985bb62ccb2ff7320bfc0b5011b4:l:sv",
+    "source": {
+      "other": "The template system isn't safe against untrusted template authors. For example, a site shouldn't allow its users to provide their own templates, since template authors can do things like perform XSS attacks and access properties of template variables that may contain sensitive information."
+    },
+    "target": {
+      "other": "Mallsystemet skyddar inte mot mallförfattare som du inte litar på. En webbplats bör till exempel inte låta användare skapa egna mallar. Mallförfattare kan utföra XSS-attacker och komma åt egenskaper hos mallvariabler som kan innehålla känslig information."
+    },
+    "previous_target": {
+      "other": "Mallsystemet är inte säkert mot otillförlitliga mallförfattare. En webbplats bör till exempel inte tillåta sina användare att skapa egna mallar, eftersom mallförfattare kan utföra saker som XSS-attacker och komma åt egenskaper hos mallvariabler som kan innehålla känslig information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c61908c670723c097d468fe5a79d817d:l:sv",
+    "source": {
+      "other": "About this section"
+    },
+    "target": {
+      "other": "Om det här avsnittet"
+    },
+    "previous_target": {
+      "other": "Om detta avsnitt"
+    },
+    "readback_verified": true
   }
 ]
