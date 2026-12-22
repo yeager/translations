@@ -75,3 +75,10 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Rechecked 100 live empty/non-fuzzy targets (positions 2431–2530), covering account emails and server errors. Source/context matches for all 100 before and after review; all remained empty/non-fuzzy on the server. Added 100 locally, corrected 0 existing strings. Local progress: 2,528/3,656, with 1,128 empty.
 - Current email/error source code was reviewed at upstream commit f8d01713. JSON, delta/full l10n-lint without `--gtk`, structural checks, `svlang` writing/consistency/naturalness, anglicism and Hunspell checks pass with documented exceptions. TBX and exact TM candidates were reviewed individually.
 - Full report: [`review-report-0030.md`](review-report-0030.md); final live check [`postflight-0030.json`](postflight-0030.json); delta [`reviewed-delta-0030.json`](reviewed-delta-0030.json); full local working file [`sv-working-after-0030.json`](sv-working-after-0030.json); exact diff [`diff-0030.patch`](diff-0030.patch).
+
+## Batch 0031 local review (2026-12-22)
+
+- Current API preflight: `messages` 1,828/3,656 (50%), 0 fuzzy, 23 failing checks; lock remains active (`auto_lock_error=true`). Workflow API returns 404. Latest release v3.1.0 was published 2026-12-15.
+- Rechecked 100 live empty/non-fuzzy targets (positions 2531–2630) before and after review; all source/context values match. Added 100 locally, corrected 0 existing strings. Local progress: 2,628/3,656, with 1,028 empty. Server unchanged.
+- Reviewed current upstream passkey, notification, recurring and profile source. Delta/full l10n-lint without `--gtk`, JSON and structural checks, `svlang` writing/consistency/naturalness/anglicism, Hunspell, TM and TBX checks are recorded; no QA errors. No upload while locked.
+- Details: [`review-report-0031.md`](review-report-0031.md); delta [`reviewed-delta-0031.json`](reviewed-delta-0031.json); local full file [`sv-working-after-0031.json`](sv-working-after-0031.json); diff [`diff-0031.patch`](diff-0031.patch).
