@@ -6,9 +6,9 @@ Live Transifex resource: LibrePCB Application / `librepcb` (`o:librepcb:p:librep
 
 - Latest release checked: LibrePCB 2.1.1, published 2026-06-12; eligible under the 24-month activity limit.
 - Live resource snapshot: 3,605 source strings, 3,605 Swedish translations, 0 empty.
-- Contiguous row-by-row review completed: rows 1–800.
+- Contiguous row-by-row review completed: rows 1–900.
 - Additional non-contiguous rows reviewed: 57.
-- Unique rows reviewed: 857 of 3,605; 2,748 remain.
+- Unique rows reviewed: 957 of 3,605; 2,648 remain.
 - 224 corrections submitted to Transifex and verified against a fresh API readback.
 - Transifex team role is `translator`; API data reports 0 strings marked reviewed. No reviewer flag was available to this account.
 
