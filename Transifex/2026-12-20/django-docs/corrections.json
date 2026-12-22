@@ -171141,5 +171141,330 @@
       "other": "Argumentet :ref:`default <aggregate-default>` kan dock ställas in när man anropar :class:`~django.db.models.Sum` för att returnera ett annat standardvärde om inga böcker kan hittas:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:986ac98f0e95784f7d31b2cb940f5fd9:l:sv",
+    "source": {
+      "other": "Under the hood, the :ref:`default <aggregate-default>` argument is implemented by wrapping the aggregate function with :class:`~django.db.models.functions.Coalesce`."
+    },
+    "target": {
+      "other": "Under huven implementeras argumentet :ref:`default <aggregate-default>` genom att aggregatfunktionen omsluts med :class:`~django.db.models.functions.Coalesce`."
+    },
+    "previous_target": {
+      "other": "Under huven implementeras argumentet :ref:`default <aggregate-default>` genom att aggregeringsfunktionen förpackas med :class:`~django.db.models.functions.Coalesce`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:649e167a22fd155d353b371d135d82fb:l:sv",
+    "source": {
+      "other": "Aggregating with MySQL ``ONLY_FULL_GROUP_BY`` enabled"
+    },
+    "target": {
+      "other": "Aggregering med MySQL-läget ``ONLY_FULL_GROUP_BY`` aktiverat"
+    },
+    "previous_target": {
+      "other": "Aggregering med MySQL och ``ONLY_FULL_GROUP_BY`` aktiverat"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:99fbf0ab26d33e7561d9dbf75492f3ba:l:sv",
+    "source": {
+      "other": "When using the ``values()`` clause to group query results for annotations in MySQL with the ``ONLY_FULL_GROUP_BY`` SQL mode enabled, you may need to apply :class:`~django.db.models.AnyValue` if the annotation includes a mix of aggregate and non-aggregate expressions."
+    },
+    "target": {
+      "other": "När du använder satsen ``values()`` för att gruppera frågeresultat inför annoteringar i MySQL med SQL-läget ``ONLY_FULL_GROUP_BY`` aktiverat kan du behöva använda :class:`~django.db.models.AnyValue` om annoteringen blandar aggregerade och icke-aggregerade uttryck."
+    },
+    "previous_target": {
+      "other": "När du använder satsen ``values()`` för att gruppera frågeresultat för annoteringar i MySQL med SQL-läget ``ONLY_FULL_GROUP_BY`` aktiverat kan du behöva använda :class:`~django.db.models.AnyValue` om annoteringen innehåller en blandning av aggregerade och icke-aggregerade uttryck."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6c85bbceba0a8e837ca21a685ac9a975:l:sv",
+    "source": {
+      "other": "Take the following example:"
+    },
+    "target": {
+      "other": "Titta på följande exempel:"
+    },
+    "previous_target": {
+      "other": "Ta följande exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e46547ff61d5cc1438f8d6929cc403e:l:sv",
+    "source": {
+      "other": "This creates groups of books based on the SQL column ``GREATEST(pages, 600)``. One unique group consists of books with 600 pages or less, and other unique groups will consist of books with the same pages. The ``pages_per_author`` annotation is composed of aggregate and non-aggregate expressions, ``num_authors`` is an aggregate expression while ``greatest_page`` isn't."
+    },
+    "target": {
+      "other": "Det här grupperar böcker utifrån SQL-uttrycket ``GREATEST(pages, 600)``. En unik grupp består av böcker med högst 600 sidor. Övriga grupper består av böcker med samma sidantal. Annoteringen ``pages_per_author`` innehåller både aggregerade och icke-aggregerade uttryck: ``num_authors`` är aggregerat, medan ``greatest_page`` inte är det."
+    },
+    "previous_target": {
+      "other": "Detta skapar grupper av böcker baserat på SQL-kolumnen ``GREATEST(pages, 600)``. En unik grupp består av böcker med 600 sidor eller färre, och andra unika grupper består av böcker med samma antal sidor. Annoteringen ``pages_per_author`` består av aggregerade och icke-aggregerade uttryck; ``num_authors`` är ett aggregerat uttryck medan ``greatest_page`` inte är det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1e68b334149cecc586ff9256cfecf54:l:sv",
+    "source": {
+      "other": "Since the grouping is based on the ``greatest_pages`` expression, MySQL may be unable to determine that ``greatest_pages`` (used in the ``pages_per_author`` expression) is functionally dependent on the grouped column. As a result, it may raise an error like:"
+    },
+    "target": {
+      "other": "Eftersom grupperingen utgår från uttrycket ``greatest_pages`` kan MySQL ha svårt att avgöra att ``greatest_pages`` (som används i uttrycket ``pages_per_author``) är funktionellt beroende av den grupperade kolumnen. Då kan ett fel av följande slag uppstå:"
+    },
+    "previous_target": {
+      "other": "Eftersom grupperingen baseras på uttrycket ``greatest_pages`` kanske MySQL inte kan avgöra att ``greatest_pages`` (som används i uttrycket ``pages_per_author``) är funktionellt beroende av den grupperade kolumnen. Därför kan det utlösa ett fel som detta:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:87bc3d5f2a02d9b8a7719f9906c5bd84:l:sv",
+    "source": {
+      "other": "To avoid this, you can wrap the non-aggregate expression with :class:`~django.db.models.AnyValue`."
+    },
+    "target": {
+      "other": "Du kan undvika det genom att omsluta det icke-aggregerade uttrycket med :class:`~django.db.models.AnyValue`."
+    },
+    "previous_target": {
+      "other": "För att undvika detta kan du omsluta det icke-aggregerade uttrycket med :class:`~django.db.models.AnyValue`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2bf0e74feedcbc65781a085df0ba89a:l:sv",
+    "source": {
+      "other": "Other supported databases do not encounter the ``OperationalError`` in the example above because they can detect the functional dependency. In general, ``AnyValue`` is useful when dealing with select list columns that involve non-aggregate functions or complex expressions not recognized by the database as functionally dependent on the columns in the grouping clause."
+    },
+    "target": {
+      "other": "Andra databaser som stöds får inte ``OperationalError`` i exemplet ovan, eftersom de kan identifiera det funktionella beroendet. ``AnyValue`` är användbart när urvalslistans kolumner innehåller icke-aggregerade funktioner eller komplexa uttryck som databasen inte kan känna igen som funktionellt beroende av kolumnerna i grupperingssatsen."
+    },
+    "previous_target": {
+      "other": "Andra databaser som stöds stöter inte på ``OperationalError`` i exemplet ovan eftersom de kan identifiera det funktionella beroendet. I allmänhet är ``AnyValue`` användbart när du hanterar kolumner i select-listan som omfattar icke-aggregerade funktioner eller komplexa uttryck som databasen inte känner igen som funktionellt beroende av kolumnerna i grupperingssatsen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:86b2f819da711c3da7377ed93653211b:l:sv",
+    "source": {
+      "other": "The :class:`~django.db.models.AnyValue` aggregate was added."
+    },
+    "target": {
+      "other": "Aggregatet :class:`~django.db.models.AnyValue` lades till."
+    },
+    "previous_target": {
+      "other": "Aggregatet :class:`~django.db.models.AnyValue` lades till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d82e6bb25fcf69b37ad096b43a7fb541:l:sv",
+    "source": {
+      "other": "Examples of model relationship API usage"
+    },
+    "target": {
+      "other": "Exempel på hur API:et för modellrelationer används"
+    },
+    "previous_target": {
+      "other": "Exempel på användning av API för modellrelationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13e055783d9cbb5329226ed4d7e8f233:l:sv",
+    "source": {
+      "other": "Many-to-many relationships"
+    },
+    "target": {
+      "other": "Många-till-många-relationer"
+    },
+    "previous_target": {
+      "other": "Många-till-många-relationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a875a7f9ca12aa0685f97127f9f11daa:l:sv",
+    "source": {
+      "other": "To define a many-to-many relationship, use :class:`~django.db.models.ManyToManyField`."
+    },
+    "target": {
+      "other": "Använd :class:`~django.db.models.ManyToManyField` för att definiera en många-till-många-relation."
+    },
+    "previous_target": {
+      "other": "Om du vill definiera en relation mellan många och många använder du :class:`~django.db.models.ManyToManyField`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:74b2645af030a5a5bffa969621eb4b91:l:sv",
+    "source": {
+      "other": "In this example, an ``Article`` can be published in multiple ``Publication`` objects, and a ``Publication`` has multiple ``Article`` objects:"
+    },
+    "target": {
+      "other": "I det här exemplet kan ett ``Article`` publiceras i flera ``Publication``-objekt, och ett ``Publication`` kan innehålla flera ``Article``-objekt:"
+    },
+    "previous_target": {
+      "other": "I det här exemplet kan en \"artikel\" publiceras i flera \"publikationsobjekt\" och en \"publikation\" har flera \"artikelobjekt\":"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:609f5d02316f769a46342a4820295c40:l:sv",
+    "source": {
+      "other": "What follows are examples of operations that can be performed using the Python API facilities."
+    },
+    "target": {
+      "other": "Nedan följer exempel på åtgärder som kan utföras med Python-API:et."
+    },
+    "previous_target": {
+      "other": "Nedan följer exempel på operationer som kan utföras med hjälp av Python API-faciliteterna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3debf0ed0f5f8e27b3098ee04b148c6f:l:sv",
+    "source": {
+      "other": "Create a few ``Publication`` instances:"
+    },
+    "target": {
+      "other": "Skapa några ``Publication``-objekt:"
+    },
+    "previous_target": {
+      "other": "Skapa några instanser av typen ``Publication``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba096d142798d242e9ed4361c8def229:l:sv",
+    "source": {
+      "other": "Create an ``Article``:"
+    },
+    "target": {
+      "other": "Skapa ett ``Article``-objekt:"
+    },
+    "previous_target": {
+      "other": "Skapa en ``Artikel``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b651587fdf3f9c426a396564ec11ac2c:l:sv",
+    "source": {
+      "other": "You can't associate it with a ``Publication`` until it's been saved:"
+    },
+    "target": {
+      "other": "Du kan inte koppla det till ett ``Publication`` förrän det har sparats:"
+    },
+    "previous_target": {
+      "other": "Du kan inte associera den med en ``Publikation`` förrän den har sparats:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:66d744918272acdd620cfe982bd834bf:l:sv",
+    "source": {
+      "other": "Save it!"
+    },
+    "target": {
+      "other": "Spara det!"
+    },
+    "previous_target": {
+      "other": "Spara det!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:373ad7df4d8b80a8e27a49dab6d5973e:l:sv",
+    "source": {
+      "other": "Associate the ``Article`` with a ``Publication``:"
+    },
+    "target": {
+      "other": "Koppla ``Article``-objektet till ett ``Publication``-objekt:"
+    },
+    "previous_target": {
+      "other": "Koppla ``Artikeln`` till en ``Publikation``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe94d50e3eb7ece494ec872689fd8a2a:l:sv",
+    "source": {
+      "other": "Create another ``Article``, and set it to appear in its publications:"
+    },
+    "target": {
+      "other": "Skapa ytterligare ett ``Article``-objekt och ange vilka publikationer det ska ingå i:"
+    },
+    "previous_target": {
+      "other": "Skapa en ny \"artikel\" och ställ in den så att den visas i dess publikationer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:50bd5b865d361598c39f720259159f34:l:sv",
+    "source": {
+      "other": "Adding a second time is OK, it will not duplicate the relation:"
+    },
+    "target": {
+      "other": "Det går bra att lägga till samma objekt igen. Relationen dupliceras inte:"
+    },
+    "previous_target": {
+      "other": "Att lägga till en andra gång är OK, det kommer inte att duplicera relationen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:095455be8e591c7420af5ec8a554b83a:l:sv",
+    "source": {
+      "other": "Adding an object of the wrong type raises :exc:`TypeError`:"
+    },
+    "target": {
+      "other": "Om du lägger till ett objekt av fel typ uppstår :exc:`TypeError`:"
+    },
+    "previous_target": {
+      "other": "Att lägga till ett objekt av fel typ ger upphov till :exc:`TypeError`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd89df824cb8cab462b77c4b16f4f800:l:sv",
+    "source": {
+      "other": "Create and add a ``Publication`` to an ``Article`` in one step using :meth:`~django.db.models.fields.related.RelatedManager.create`:"
+    },
+    "target": {
+      "other": "Skapa ett ``Publication``-objekt och lägg till det i ett ``Article``-objekt i ett enda steg med :meth:`~django.db.models.fields.related.RelatedManager.create`:"
+    },
+    "previous_target": {
+      "other": "Skapa och lägg till en ``Publikation`` till en ``Artikel`` i ett steg med :meth:`~django.db.models.fields.related.RelatedManager.create`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa25bf8c7b10fc890cce2610fefad7a5:l:sv",
+    "source": {
+      "other": "``Article`` objects have access to their related ``Publication`` objects:"
+    },
+    "target": {
+      "other": "Objekt av typen ``Article`` kommer åt sina relaterade ``Publication``-objekt:"
+    },
+    "previous_target": {
+      "other": "objekten ``Article`` har tillgång till sina relaterade objekt ``Publication``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:084c4ba84686f459b6c111821f287f7c:l:sv",
+    "source": {
+      "other": "``Publication`` objects have access to their related ``Article`` objects:"
+    },
+    "target": {
+      "other": "Objekt av typen ``Publication`` kommer åt sina relaterade ``Article``-objekt:"
+    },
+    "previous_target": {
+      "other": "objekt av typen ``Publication`` har tillgång till sina relaterade objekt av typen ``Article``:"
+    },
+    "readback_verified": true
   }
 ]
