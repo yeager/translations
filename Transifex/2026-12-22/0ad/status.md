@@ -64,3 +64,5 @@ Batch 3501–3600: all 100 rows were reviewed against the current API snapshot a
 - Batch 6351–6450 (2026-12-22): all 100 rows inspected; five corrections saved and GET-readback verified. `l10n-lint`: 0 errors/0 warnings; `svlang` writing rules/punctuation and anglicism checks passed. PO/TMX archived. Total 6,450 of 7,486 rows reviewed; 1,036 remain.
 
 - Batch 6451–6550 (2026-12-22): all 100 rows inspected; ten corrections saved and GET-readback verified. `l10n-lint`: 0 errors/0 warnings; `svlang` writing rules/punctuation and anglicism checks passed. PO/TMX archived. Total 6,550 of 7,486 rows reviewed; 936 remain.
+
+- Batch 6551–6650 (2026-12-22): all 100 rows inspected; two corrections saved and GET-readback verified. `l10n-lint`: 0 errors/0 warnings; `svlang` writing rules/punctuation and anglicism checks passed. PO/TMX archived. Total 6,650 of 7,486 rows reviewed; 836 remain.
