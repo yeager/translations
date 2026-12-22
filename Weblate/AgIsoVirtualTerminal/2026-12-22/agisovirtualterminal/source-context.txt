@@ -1,0 +1,86 @@
+AgIsoVirtualTerminal source context
+Git commit b5fd39efb7a9df852f7ec7e4b4e66d8b0cc24717
+
+src/ServerMainComponent.cpp:621
+619: 		case CommandIDs::CollapseWindow:
+620: 		{
+621: 			result.setInfo(TRANS("Collapse"), TRANS("Hides the VT behind a small button, which brings it back when tapped"), "Control", 0);
+622: 		}
+623: 		break;
+
+src/ServerMainComponent.cpp:639
+637: 		case CommandIDs::ScalePoolsToDataMask:
+638: 		{
+639: 			result.setInfo(TRANS("Scale pools to data mask size"), TRANS("Scales object pools drawn for another data mask size to the configured one, which can also enlarge a pool that leaves space on purpose"), "Control", vtSettings.scalePoolsToDataMask ? ApplicationCommandInfo::CommandFlags::isTicked : 0);
+640: 		}
+641: 		break;
+
+src/ServerMainComponent.cpp:645
+643: 		case CommandIDs::FrameFirstInput:
+644: 		{
+645: 			result.setInfo(TRANS("Frame the first input field"), TRANS("Frames the first input field of a shown mask until something has focus, for pools that draw their input fields like plain text"), "Control", vtSettings.frameFirstInput ? ApplicationCommandInfo::CommandFlags::isTicked : 0);
+646: 		}
+647: 		break;
+
+src/ServerMainComponent.cpp:1862
+1860: 				return true;
+1861: 			}
+1862: 			reason = TRANS("No CANsub was found").toStdString();
+1863: 			return false;
+1864: 		}
+
+src/ServerMainComponent.cpp:1963
+1961: 		case CANAdapterMatchResult::Ambiguous:
+1962: 		{
+1963: 			reason = TRANS("Several connected CAN adapters could be the selected one, {adapter}. Select it again in the Configure menu.").replace("{adapter}", adapterName).toStdString();
+1964: 			return false;
+1965: 		}
+
+src/ServerMainComponent.cpp:1970
+1968: 		default:
+1969: 		{
+1970: 			reason = TRANS("The selected CAN adapter, {adapter}, is not listed as connected. Connect it, or select another one in the Configure menu.").replace("{adapter}", adapterName).toStdString();
+1971: 			return false;
+1972: 		}
+
+src/ConfigureHardwareComponent.cpp:341
+339: 	if (ServerMainComponent::KVASER_DRIVER_INDEX == driverIndex)
+340: 	{
+341: 		adapterSelector.addItem(TRANS("First connected Kvaser device"), FIRST_DEVICE_ITEM_ID);
+342: 	}
+343: 	else if (ServerMainComponent::CANSUB_DRIVER_INDEX == driverIndex)
+
+src/ConfigureHardwareComponent.cpp:345
+343: 	else if (ServerMainComponent::CANSUB_DRIVER_INDEX == driverIndex)
+344: 	{
+345: 		adapterSelector.addItem(TRANS("First CANsub found"), FIRST_DEVICE_ITEM_ID);
+346: 	}
+347:
+
+src/ConfigureHardwareComponent.cpp:439
+437: 		{
+438: #if JUCE_ANDROID
+439: 			adapterNote.setText(TRANS("No paired Bluetooth devices found. Pair the AX141150 in the Android Bluetooth settings and allow this app to use nearby devices, then press Refresh."), dontSendNotification);
+440: #else
+441: 			adapterNote.setText(TRANS("No Bluetooth serial port found. Pair the AX141150 with this computer, then press Refresh."), dontSendNotification);
+
+src/ConfigureHardwareComponent.cpp:441
+439: 			adapterNote.setText(TRANS("No paired Bluetooth devices found. Pair the AX141150 in the Android Bluetooth settings and allow this app to use nearby devices, then press Refresh."), dontSendNotification);
+440: #else
+441: 			adapterNote.setText(TRANS("No Bluetooth serial port found. Pair the AX141150 with this computer, then press Refresh."), dontSendNotification);
+442: #endif
+443: 		}
+
+src/ConfigureHardwareComponent.cpp:446
+444: 		else
+445: 		{
+446: 			adapterNote.setText(TRANS("No adapters listed for this driver. Check the cable and that the vendor's driver is installed, then press Refresh. This build supports: {drivers}.")
+447: 			                      .replace("{drivers}", supported_drivers()),
+448: 			                    dontSendNotification);
+
+src/AX141150Driver.cpp:121
+119: 	if (connectFailed)
+120: 	{
+121: 		return TRANS("Could not connect to the Bluetooth device. Check that it is on and in range.").toStdString();
+122: 	}
+123: 	return AX141150Plugin::get_last_error();
