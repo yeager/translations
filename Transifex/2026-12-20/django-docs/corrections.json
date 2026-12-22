@@ -206878,5 +206878,304 @@
       "other": "En datatid representerar en **punkt i tiden**. Den är absolut: den är inte beroende av någonting. Tvärtom är ett datum ett **kalendrerande begrepp**. Det är en tidsperiod vars gränser beror på den tidszon i vilken datumet betraktas. Som du kan se är dessa två begrepp fundamentalt olika, och att konvertera en datetime till ett datum är inte en deterministisk operation."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9c5636738c76e6253e8f2be6a57d25e1:l:sv",
+    "source": {
+      "other": "What does this mean in practice?"
+    },
+    "target": {
+      "other": "Vad innebär detta i praktiken?"
+    },
+    "previous_target": {
+      "other": "Vad innebär detta i praktiken?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f4d16ef0187bc0d9d167019732ae1b6:l:sv",
+    "source": {
+      "other": "Generally, you should avoid converting a :class:`~datetime.datetime` to :class:`~datetime.date`. For instance, you can use the :tfilter:`date` template filter to only show the date part of a datetime. This filter will convert the datetime into the current time zone before formatting it, ensuring the results appear correctly."
+    },
+    "target": {
+      "other": "Undvik i allmänhet att konvertera en :class:`~datetime.datetime` till en :class:`~datetime.date`. Du kan till exempel använda mallfiltret :tfilter:`date` för att bara visa datumdelen. Filtret konverterar datum- och tidsvärdet till den aktuella tidszonen innan det formateras, så att resultatet visas korrekt."
+    },
+    "previous_target": {
+      "other": "Generellt sett bör du undvika att konvertera en :class:`~datetime.datetime` till :class:`~datetime.date`. Du kan t.ex. använda mallfiltret :tfilter:`date` för att bara visa datumdelen av en datatid. Det här filtret konverterar datatiden till aktuell tidszon innan den formateras, vilket säkerställer att resultaten visas korrekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:022e9e69c520f1ddefed5a61436f15ed:l:sv",
+    "source": {
+      "other": "If you really need to do the conversion yourself, you must ensure the datetime is converted to the appropriate time zone first. Usually, this will be the current timezone:"
+    },
+    "target": {
+      "other": "Om du verkligen behöver göra konverteringen själv måste du först konvertera datum- och tidsvärdet till rätt tidszon. Vanligtvis är det den aktuella tidszonen:"
+    },
+    "previous_target": {
+      "other": "Om du verkligen behöver göra konverteringen själv måste du först se till att datatiden konverteras till rätt tidszon. Vanligtvis kommer detta att vara den aktuella tidszonen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f65c5400f670d2352016d0c39b38f3f:l:sv",
+    "source": {
+      "other": "**I get an error** \"``Are time zone definitions for your database installed?``\""
+    },
+    "target": {
+      "other": "**Jag får felet** ”``Are time zone definitions for your database installed?``”"
+    },
+    "previous_target": {
+      "other": "** Jag får ett fel** \"``Är tidszondefinitioner för din databas installerade? ``\""
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:73ed6fd86af76adebface05a5557d825:l:sv",
+    "source": {
+      "other": "If you are using MySQL, see the :ref:`mysql-time-zone-definitions` section of the MySQL notes for instructions on loading time zone definitions."
+    },
+    "target": {
+      "other": "Om du använder MySQL kan du läsa anvisningarna för att läsa in tidszonsdefinitioner i avsnittet :ref:`mysql-time-zone-definitions` i MySQL-anmärkningarna."
+    },
+    "previous_target": {
+      "other": "Om du använder MySQL, se avsnittet :ref:`mysql-time-zone-definitions` i MySQL Notes för instruktioner om hur du läser in tidszonsdefinitioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:51c2126c251d0bf8dba28f6a7ef8eedb:l:sv",
+    "source": {
+      "other": "**I have a string** ``\"2012-02-21 10:28:45\"`` **and I know it's in the** ``\"Europe/Helsinki\"`` **time zone. How do I turn that into an aware datetime?**"
+    },
+    "target": {
+      "other": "**Jag har strängen** ``\"2012-02-21 10:28:45\"`` **och vet att den avser tidszonen** ``\"Europe/Helsinki\"``. **Hur gör jag om den till ett tidszonsmedvetet datum- och tidsobjekt?**"
+    },
+    "previous_target": {
+      "other": "**Jag har en sträng** ``\"2012-02-21 10:28:45\"`` **och jag vet att den är i** ``\"Europa/Helsingfors\"`` **tidszonen. Hur förvandlar jag det till en medveten datatid?**"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9909c13e1f06abb83ed46fe987777da3:l:sv",
+    "source": {
+      "other": "Here you need to create the required ``ZoneInfo`` instance and attach it to the naïve datetime:"
+    },
+    "target": {
+      "other": "Skapa en instans av ``ZoneInfo`` och koppla den till det tidszonsnaiva datum- och tidsobjektet:"
+    },
+    "previous_target": {
+      "other": "Här måste du skapa den nödvändiga ``ZoneInfo``-instansen och koppla den till den naiva datatiden:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d23114da414c609530e0ad4d249ec487:l:sv",
+    "source": {
+      "other": "**How can I obtain the local time in the current time zone?**"
+    },
+    "target": {
+      "other": "**Hur får jag lokal tid i den aktuella tidszonen?**"
+    },
+    "previous_target": {
+      "other": "**Hur får jag fram den lokala tiden i den aktuella tidszonen?**"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b84fe435c865c9a892ac1ddf4642eabb:l:sv",
+    "source": {
+      "other": "Well, the first question is, do you really need to?"
+    },
+    "target": {
+      "other": "Börja med att fråga dig om du verkligen behöver det."
+    },
+    "previous_target": {
+      "other": "Den första frågan är om du verkligen behöver göra det?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe1774de556f22914ac781285d21af47:l:sv",
+    "source": {
+      "other": "You should only use local time when you're interacting with humans, and the template layer provides :ref:`filters and tags <time-zones-in-templates>` to convert datetimes to the time zone of your choice."
+    },
+    "target": {
+      "other": "Använd bara lokal tid när du kommunicerar med människor. Mallskiktet har :ref:`filter och taggar <time-zones-in-templates>` som konverterar datum och klockslag till valfri tidszon."
+    },
+    "previous_target": {
+      "other": "Du bör bara använda lokal tid när du interagerar med människor, och mallskiktet tillhandahåller :ref:`filter och taggar <time-zones-in-templates>` för att konvertera datatider till den tidszon du väljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1fb5532a2595129f4ddbb2a9943163b1:l:sv",
+    "source": {
+      "other": "Furthermore, Python knows how to compare aware datetimes, taking into account UTC offsets when necessary. It's much easier (and possibly faster) to write all your model and view code in UTC. So, in most circumstances, the datetime in UTC returned by :func:`django.utils.timezone.now` will be sufficient."
+    },
+    "target": {
+      "other": "Python kan dessutom jämföra tidszonsmedvetna datum- och tidsobjekt och vid behov ta hänsyn till UTC-förskjutningar. Det är mycket enklare, och kan även gå snabbare, att skriva modell- och vykod helt i UTC. Därför räcker det i de flesta fall med UTC-värdet som :func:`django.utils.timezone.now` returnerar."
+    },
+    "previous_target": {
+      "other": "Dessutom vet Python hur man jämför medvetna datatider och tar hänsyn till UTC-offset när det behövs. Det är mycket enklare (och möjligen snabbare) att skriva all din modell- och vykod i UTC. Så under de flesta omständigheter kommer datatiden i UTC som returneras av :func:`django.utils.timezone.now` att vara tillräcklig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:10abf82dac6b797acb42fe70460a8743:l:sv",
+    "source": {
+      "other": "For the sake of completeness, though, if you really want the local time in the current time zone, here's how you can obtain it:"
+    },
+    "target": {
+      "other": "För fullständighetens skull: om du ändå vill ha lokal tid i den aktuella tidszonen hämtar du den så här:"
+    },
+    "previous_target": {
+      "other": "Men om du verkligen vill ha den lokala tiden i den aktuella tidszonen kan du få den så här, för fullständighetens skull:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f983d6e0cc29358e0ed68358dcb0bafd:l:sv",
+    "source": {
+      "other": "In this example, the current time zone is ``\"Europe/Paris\"``."
+    },
+    "target": {
+      "other": "I det här exemplet är den aktuella tidszonen ``\"Europe/Paris\"``."
+    },
+    "previous_target": {
+      "other": "I detta exempel är den aktuella tidszonen ``\"Europa/Paris\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:136e53b695e223436c49cb6f561e3d02:l:sv",
+    "source": {
+      "other": "**How can I see all available time zones?**"
+    },
+    "target": {
+      "other": "**Hur ser jag vilka tidszoner som är tillgängliga?**"
+    },
+    "previous_target": {
+      "other": "**Hur kan jag se alla tillgängliga tidszoner?**"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fefb098c230285f20ae588782490057d:l:sv",
+    "source": {
+      "other": ":func:`zoneinfo.available_timezones` provides the set of all valid keys for IANA time zones available to your system. See the docs for usage considerations."
+    },
+    "target": {
+      "other": ":func:`zoneinfo.available_timezones` returnerar alla giltiga IANA-tidszonsnycklar som är tillgängliga i systemet. Läs dokumentationen om vad du bör tänka på när du använder dem."
+    },
+    "previous_target": {
+      "other": ":func:`zoneinfo.available_timezones` ger en uppsättning av alla giltiga nycklar för IANA-tidszoner som är tillgängliga för ditt system. Se dokumentationen för användningsöverväganden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3fcd302799b06e9b9a4751f2dc342e79:l:sv",
+    "source": {
+      "other": "In order to make a Django project translatable, you have to add a minimal number of hooks to your Python code and templates. These hooks are called :term:`translation strings <translation string>`. They tell Django: \"This text should be translated into the end user's language, if a translation for this text is available in that language.\" It's your responsibility to mark translatable strings; the system can only translate strings it knows about."
+    },
+    "target": {
+      "other": "Om du vill göra ett Django-projekt översättningsbart måste du lägga till ett fåtal krokar i Python-koden och mallarna. Dessa kallas :term:`översättningssträngar <translation string>`. De talar om för Django: ”Översätt den här texten till slutanvändarens språk om det finns en översättning.” Du ansvarar för att markera strängar som ska översättas. Systemet kan bara översätta strängar som det känner till."
+    },
+    "previous_target": {
+      "other": "För att göra ett Django-projekt översättningsbart måste du lägga till ett minimalt antal hooks i din Python-kod och mallar. Dessa hooks kallas :term:`översättningssträngar <translation string>`. De berättar för Django: \"Den här texten ska översättas till slutanvändarens språk, om en översättning för den här texten finns tillgänglig på det språket.\" Det är ditt ansvar att markera översättningsbara strängar; systemet kan bara översätta strängar som det känner till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9170540b00261c097bdf645747f88080:l:sv",
+    "source": {
+      "other": "Django then provides utilities to extract the translation strings into a :term:`message file`. This file is a convenient way for translators to provide the equivalent of the translation strings in the target language. Once the translators have filled in the message file, it must be compiled. This process relies on the GNU gettext toolset."
+    },
+    "target": {
+      "other": "Django har sedan verktyg som hämtar översättningssträngarna till en :term:`meddelandefil <message file>`. I filen kan översättare ange motsvarande text på målspråket. När filen har fyllts i måste den kompileras med GNU gettext-verktygen."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller sedan verktyg för att extrahera översättningssträngarna till en :term:`message file`. Denna fil är ett bekvämt sätt för översättare att tillhandahålla motsvarigheten till översättningssträngarna på målspråket. När översättarna har fyllt i meddelandefilen måste den kompileras. Denna process är beroende av GNU gettext-verktygsuppsättningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:957afd7a817c64892f0abcea809fa658:l:sv",
+    "source": {
+      "other": "Once this is done, Django takes care of translating web apps on the fly in each available language, according to users' language preferences."
+    },
+    "target": {
+      "other": "Därefter översätter Django webbappar direkt till de tillgängliga språken enligt användarnas språkpreferenser."
+    },
+    "previous_target": {
+      "other": "När detta är gjort tar Django hand om att översätta webbappar i farten på varje tillgängligt språk, enligt användarnas språkpreferenser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b714050a35089bb34784621e8edac7f:l:sv",
+    "source": {
+      "other": "Django's internationalization hooks are on by default, and that means there's a bit of i18n-related overhead in certain places of the framework. If you don't use internationalization, you should take the two seconds to set :setting:`USE_I18N = False <USE_I18N>` in your settings file. Then Django will make some optimizations so as not to load the internationalization machinery."
+    },
+    "target": {
+      "other": "Djangos krokar för internationalisering är aktiverade som standard. Det medför en viss belastning på några ställen i ramverket. Om du inte använder internationalisering kan du snabbt ange :setting:`USE_I18N = False <USE_I18N>` i inställningsfilen. Då optimerar Django bort inläsningen av internationaliseringsfunktionerna."
+    },
+    "previous_target": {
+      "other": "Djangos internationaliserings-hooks är på som standard, och det betyder att det finns lite i18n-relaterad overhead på vissa ställen i ramverket. Om du inte använder internationalisering bör du ta två sekunder på dig att ställa in :setting:`USE_I18N = False <USE_I18N>` i din inställningsfil. Då kommer Django att göra vissa optimeringar så att internationaliseringsmaskineriet inte behöver laddas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b24170b1809c408dc5af39421167be7b:l:sv",
+    "source": {
+      "other": "Internationalization: in Python code"
+    },
+    "target": {
+      "other": "Internationalisering: Python-kod"
+    },
+    "previous_target": {
+      "other": "Internationalisering: i Python-kod"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8cf00146cf0626f8111c64ba5123b7f3:l:sv",
+    "source": {
+      "other": "Standard translation"
+    },
+    "target": {
+      "other": "Vanlig översättning"
+    },
+    "previous_target": {
+      "other": "Standardöversättning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e79e0cd30dd836ad42a6fccc9a94d1e1:l:sv",
+    "source": {
+      "other": "Specify a translation string by using the function :func:`~django.utils.translation.gettext`. It's convention to import this as a shorter alias, ``_``, to save typing."
+    },
+    "target": {
+      "other": "Ange en översättningssträng med funktionen :func:`~django.utils.translation.gettext`. Det är vanligt att importera funktionen med det kortare aliaset ``_`` för att minska mängden kod."
+    },
+    "previous_target": {
+      "other": "Ange en översättningssträng genom att använda funktionen :func:`~django.utils.translation.gettext`. Det är konvention att importera detta som ett kortare alias, ``_``, för att spara skrivning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3db3bce46abc80629d69872e45c045c3:l:sv",
+    "source": {
+      "other": "Python's standard library ``gettext`` module installs ``_()`` into the global namespace, as an alias for ``gettext()``. In Django, we have chosen not to follow this practice, for a couple of reasons:"
+    },
+    "target": {
+      "other": "Modulen ``gettext`` i Pythons standardbibliotek lägger till ``_()`` i det globala namnutrymmet som alias för ``gettext()``. Django har valt att inte följa den vanan av ett par skäl:"
+    },
+    "previous_target": {
+      "other": "Pythons standardbiblioteksmodul ``gettext`` installerar ``_()`` i det globala namnrymden, som ett alias för ``gettext()``. I Django har vi valt att inte följa denna praxis, av ett par skäl:"
+    },
+    "readback_verified": true
   }
 ]
