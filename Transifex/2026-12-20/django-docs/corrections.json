@@ -228848,5 +228848,317 @@
       "other": "Om din webbplats använder Djangos :doc:`authentication system</topics/auth/index>` kan du använda metoden ``force_login()`` för att simulera effekten av att en användare loggar in på webbplatsen. Använd den här metoden istället för :meth:`login` när ett test kräver att en användare är inloggad och detaljerna om hur en användare loggar in inte är viktiga."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e542a431a263a10b4b6b213134ffa63f:l:sv",
+    "source": {
+      "other": "Unlike ``login()``, this method skips the authentication and verification steps: inactive users (:attr:`is_active=False <django.contrib.auth.models.User.is_active>`) are permitted to login and the user's credentials don't need to be provided."
+    },
+    "target": {
+      "other": "Till skillnad från ``login()`` hoppar metoden över stegen för autentisering och verifiering. Inaktiva användare (:attr:`is_active=False <django.contrib.auth.models.User.is_active>`) får logga in och du behöver inte ange användarens inloggningsuppgifter."
+    },
+    "previous_target": {
+      "other": "Till skillnad från ``login()`` hoppar den här metoden över autentiserings- och verifieringsstegen: inaktiva användare (:attr:`is_active=False <django.contrib.auth.models.User.is_active>`) tillåts logga in och användarens autentiseringsuppgifter behöver inte anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16f8f4e2e6ad53b06994775673e4faa6:l:sv",
+    "source": {
+      "other": "The user will have its ``backend`` attribute set to the value of the ``backend`` argument (which should be a dotted Python path string), or to ``settings.AUTHENTICATION_BACKENDS[0]`` if a value isn't provided. The :func:`~django.contrib.auth.authenticate` function called by :meth:`login` normally annotates the user like this."
+    },
+    "target": {
+      "other": "Användarens attribut ``backend`` anges som värdet för argumentet ``backend``, som ska vara en Python-sökväg med punkter. Om inget värde anges används ``settings.AUTHENTICATION_BACKENDS[0]``. Funktionen :func:`~django.contrib.auth.authenticate`, som ``login`` anropar, anger normalt attributet på det här sättet."
+    },
+    "previous_target": {
+      "other": "Användaren kommer att ha sitt ``backend``-attribut inställt till värdet av ``backend``-argumentet (som bör vara en prickad Python-sökvägssträng), eller till ``settings.AUTHENTICATION_BACKENDS[0]`` om ett värde inte tillhandahålls. Funktionen :func:`~django.contrib.auth.authenticate` som anropas av :meth:`login` annoterar normalt användaren så här."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5d35d7fe7476af4ae5e76978bd582dee:l:sv",
+    "source": {
+      "other": "If your site uses Django's :doc:`authentication system</topics/auth/index>`, the ``logout()`` method can be used to simulate the effect of a user logging out of your site."
+    },
+    "target": {
+      "other": "Om webbplatsen använder Djangos :doc:`autentiseringssystem </topics/auth/index>` kan du simulera att en användare loggar ut genom att anropa metoden ``logout()``."
+    },
+    "previous_target": {
+      "other": "Om din webbplats använder Djangos :doc:`autentiseringssystem</topics/auth/index>`, kan metoden ``logout()`` användas för att simulera effekten av att en användare loggar ut från din webbplats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5209536bdbb7fb1df46e96de546eb0f1:l:sv",
+    "source": {
+      "other": "After you call this method, the test client will have all the cookies and session data cleared to defaults. Subsequent requests will appear to come from an :class:`~django.contrib.auth.models.AnonymousUser`."
+    },
+    "target": {
+      "other": "När metoden har anropats återställs testklientens kakor och sessionsdata till standardvärdena. Efterföljande begäranden verkar komma från en :class:`~django.contrib.auth.models.AnonymousUser`."
+    },
+    "previous_target": {
+      "other": "När du har anropat den här metoden kommer testklienten att ha alla cookies och sessionsdata rensade till standardvärden. Efterföljande förfrågningar kommer att se ut att komma från en :class:`~django.contrib.auth.models.AnonymousUser`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e8d2cfd7e00f95786f208e119fd6408c:l:sv",
+    "source": {
+      "other": "Testing responses"
+    },
+    "target": {
+      "other": "Testa svar"
+    },
+    "previous_target": {
+      "other": "Testning av svar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13a831e7f4e48ade30dfd56a36095519:l:sv",
+    "source": {
+      "other": "The ``get()`` and ``post()`` methods both return a ``Response`` object. This ``Response`` object is *not* the same as the ``HttpResponse`` object returned by Django views; the test response object has some additional data useful for test code to verify."
+    },
+    "target": {
+      "other": "Metoderna ``get()`` och ``post()`` returnerar båda ett ``Response``-objekt. Det är *inte* samma sak som ``HttpResponse``-objektet som Django-vyer returnerar. Testsvaret innehåller ytterligare data som testkoden kan kontrollera."
+    },
+    "previous_target": {
+      "other": "Metoderna ``get()`` och ``post()`` returnerar båda ett ``Response``-objekt. Detta ``Response``-objekt är *inte* samma som ``HttpResponse``-objektet som returneras av Django-vyer; testsvarsobjektet har några ytterligare data som är användbara för testkod för att verifiera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:818edc188d311533af938e59dc998225:l:sv",
+    "source": {
+      "other": "Specifically, a ``Response`` object has the following attributes:"
+    },
+    "target": {
+      "other": "Ett ``Response``-objekt har följande attribut:"
+    },
+    "previous_target": {
+      "other": "Specifikt har ett ``Response``-objekt följande attribut:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4579cb25f631f3bf2e84c4ad7a9a91e0:l:sv",
+    "source": {
+      "other": "The test client that was used to make the request that resulted in the response."
+    },
+    "target": {
+      "other": "Testklienten som skickade begäran som ledde till svaret."
+    },
+    "previous_target": {
+      "other": "Den testklient som användes för att göra den begäran som resulterade i svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:81897f993470260a949ba1548d14fd2e:l:sv",
+    "source": {
+      "other": "The body of the response, as a bytestring. This is the final page content as rendered by the view, or any error message."
+    },
+    "target": {
+      "other": "Svarskroppen som en byte-sträng. Den innehåller den slutliga sidkoden som vyn återgav eller ett eventuellt felmeddelande."
+    },
+    "previous_target": {
+      "other": "Svarets innehåll, som en bytestring. Detta är det slutliga sidinnehållet som återges av vyn, eller ett eventuellt felmeddelande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5bd4892ccd43b632cd37c259787c0b59:l:sv",
+    "source": {
+      "other": "The template ``Context`` instance that was used to render the template that produced the response content."
+    },
+    "target": {
+      "other": "Den instans av ``Context`` som användes när mallen som skapade svarsinnehållet återgavs."
+    },
+    "previous_target": {
+      "other": "Mallen ``Context``-instans som användes för att rendera den mall som producerade svarsinnehållet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:454d5d9de1487aa08a0a777b9b7f89f6:l:sv",
+    "source": {
+      "other": "If the rendered page used multiple templates, then ``context`` will be a list of ``Context`` objects, in the order in which they were rendered."
+    },
+    "target": {
+      "other": "Om sidan återgavs med flera mallar är ``context`` en lista med ``Context``-objekt i den ordning mallarna återgavs."
+    },
+    "previous_target": {
+      "other": "Om den renderade sidan använde flera mallar kommer ``context`` att vara en lista med ``Context``-objekt, i den ordning de renderades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:474ecc20da9b951c63534f45d2756864:l:sv",
+    "source": {
+      "other": "Regardless of the number of templates used during rendering, you can retrieve context values using the ``[]`` operator. For example, the context variable ``name`` could be retrieved using:"
+    },
+    "target": {
+      "other": "Du kan hämta kontextvärden med operatorn ``[]`` oavsett hur många mallar som användes. Du hämtar till exempel kontextvariabeln ``name`` så här:"
+    },
+    "previous_target": {
+      "other": "Oavsett hur många mallar som används vid rendering kan du hämta kontextvärden med operatorn ``[]``. Exempelvis kan kontextvariabeln ``name`` hämtas med hjälp av:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e09bddb531a5fdb854cfc18617064b3:l:sv",
+    "source": {
+      "other": "Not using Django templates?"
+    },
+    "target": {
+      "other": "Använder du inte Django-mallar?"
+    },
+    "previous_target": {
+      "other": "Använder du inte Django-mallar?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6def4e0a4cb32af2c5270770e58dab92:l:sv",
+    "source": {
+      "other": "This attribute is only populated when using the :class:`~django.template.backends.django.DjangoTemplates` backend. If you're using another template engine, :attr:`~django.template.response.SimpleTemplateResponse.context_data` may be a suitable alternative on responses with that attribute."
+    },
+    "target": {
+      "other": "Attributet fylls bara i när backendlösningen :class:`~django.template.backends.django.DjangoTemplates` används. Om du använder en annan mallmotor kan :attr:`~django.template.response.SimpleTemplateResponse.context_data` vara ett alternativ i svar som har det attributet."
+    },
+    "previous_target": {
+      "other": "Detta attribut fylls endast i när du använder :class:`~django.template.backends.django.DjangoTemplates` backend. Om du använder en annan mallmotor kan :attr:`~django.template.response.SimpleTemplateResponse.context_data` vara ett lämpligt alternativ för svar med det attributet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:175cee77a77e1d72bf4a525c154c1c38:l:sv",
+    "source": {
+      "other": "A tuple of three values that provides information about the unhandled exception, if any, that occurred during the view."
+    },
+    "target": {
+      "other": "En tupel med tre värden som beskriver ett eventuellt ohanterat undantag som uppstod i vyn."
+    },
+    "previous_target": {
+      "other": "En tupel med tre värden som ger information om det eventuella ohanterade undantag som inträffade under vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c925212724a47b5b9974ad1ba4387db2:l:sv",
+    "source": {
+      "other": "The values are (type, value, traceback), the same as returned by Python's :func:`sys.exc_info`. Their meanings are:"
+    },
+    "target": {
+      "other": "Värdena är (type, value, traceback), precis som i returvärdet från Pythons :func:`sys.exc_info`. De betyder följande:"
+    },
+    "previous_target": {
+      "other": "Värdena är (type, value, traceback), samma som returneras av Pythons :func:`sys.exc_info`. Deras betydelser är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f829df6b9c5f8d2a73114bbcc957623:l:sv",
+    "source": {
+      "other": "*type*: The type of the exception."
+    },
+    "target": {
+      "other": "*type*: Undantagets typ."
+    },
+    "previous_target": {
+      "other": "*typ*: Typ av undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0103009daa0d02c5c678ef5cbff775a6:l:sv",
+    "source": {
+      "other": "*value*: The exception instance."
+    },
+    "target": {
+      "other": "*value*: Undantagsinstansen."
+    },
+    "previous_target": {
+      "other": "*värde*: Instansen för undantaget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f69264474ec781241d6b204eb9eab5c:l:sv",
+    "source": {
+      "other": "*traceback*: A traceback object which encapsulates the call stack at the point where the exception originally occurred."
+    },
+    "target": {
+      "other": "*traceback*: Ett spårningsobjekt med anropsstacken från den plats där undantaget först uppstod."
+    },
+    "previous_target": {
+      "other": "*traceback*: Ett traceback-objekt som kapslar in anropsstacken vid den punkt där undantaget ursprungligen inträffade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4539f5bb4625808d579b76c78b01df86:l:sv",
+    "source": {
+      "other": "If no exception occurred, then ``exc_info`` will be ``None``."
+    },
+    "target": {
+      "other": "Om inget undantag uppstod är ``exc_info`` ``None``."
+    },
+    "previous_target": {
+      "other": "Om inget undantag inträffade kommer ``exc_info`` att vara ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6acfb668491d924b915077ef56cd3e61:l:sv",
+    "source": {
+      "other": "The body of the response, parsed as JSON. Extra keyword arguments are passed to :func:`json.loads`. For example:"
+    },
+    "target": {
+      "other": "Svarskroppen tolkad som JSON. Extra nyckelordsargument skickas till :func:`json.loads`. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Svarets text, tolkad som JSON. Extra nyckelordsargument skickas till :func:`json.loads`. Till exempel: `json.loads`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1869a48e9204e8d8c68d91e5928f8d9e:l:sv",
+    "source": {
+      "other": "If the ``Content-Type`` header is not ``\"application/json\"``, then a :exc:`ValueError` will be raised when trying to parse the response."
+    },
+    "target": {
+      "other": "Om huvudet ``Content-Type`` inte är ``\"application/json\"`` uppstår :exc:`ValueError` när svaret tolkas."
+    },
+    "previous_target": {
+      "other": "Om rubriken ``Content-Type`` inte är ``\"application/json\"``, kommer ett :exc:`ValueError`` att uppstå när du försöker analysera svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a3ae63215e1605eb82b3e68be725e196:l:sv",
+    "source": {
+      "other": "The request data that stimulated the response."
+    },
+    "target": {
+      "other": "Begärandedata som utlöste svaret."
+    },
+    "previous_target": {
+      "other": "Förfrågningsdata som stimulerade svaret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8111456f237ab0832129e783b161d401:l:sv",
+    "source": {
+      "other": "The ``WSGIRequest`` instance generated by the test handler that generated the response."
+    },
+    "target": {
+      "other": "Den ``WSGIRequest``-instans som testhanteraren skapade för svaret."
+    },
+    "previous_target": {
+      "other": "Instansen ``WSGIRequest`` som genererades av testhanteraren som genererade svaret."
+    },
+    "readback_verified": true
   }
 ]
