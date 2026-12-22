@@ -10,7 +10,7 @@
 - Platshållare: {slot} bevarad exakt; inga andra platshållare.
 - swedish-tm: inga exakta källmatchningar i kanonisk HA Core-TM.
 - swedish-foss-terminology: ”Bed” → ”bädd”, ”Calibration” → ”kalibrering” och ”Extrusion” → ”extrudering” kontrollerades; övriga produkt-/3D-skrivartermer hanteras kontextuellt.
-- Hunspell-sv flaggade produkt- och tekniktermer (bland annat BirdsEye, Lidar, AMS, hotend, heatbreak, G-code) samt sammansättningar; inga stavfel i allmän svensk text hittades.
+- Hunspell-sv flaggade produkt- och tekniktermer (bland annat BirdsEye, Lidar, AMS, hotend, G-code) och det tekniska verbet ”extruderar”; inga stavfel i allmän svensk text hittades.
 - Inga nyckelreferenser finns i källtexterna.
 
 Lokaliseringskälla och livevärden hämtades från Lokalise 2026-12-22. Den lokala HA Core-källkodssnapshoten i arbetsytan är äldre än dessa Bambu Lab-statusnycklar och innehåller inte deras aktuella källvägar. Därför baseras denna batch på nyckelkontexten och den engelska texten i Lokalise, och ingen äldre commit anges som verifierad källa.
@@ -43,7 +43,7 @@ Lokaliseringskälla och livevärden hämtades från Lokalise 2026-12-22. Den lok
 | `component::bambu_lab::entity::sensor::current_stage::state::calibrating_detection_nozzle_clumping` | Calibrating nozzle clumping detection | Kalibrerar detektering av klumpbildning vid munstycket | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::calibrating_extrusion` | Calibrating extrusion | Kalibrerar extrudering | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::calibrating_extrusion_flow` | Calibrating extrusion flow | Kalibrerar extruderingsflöde | verified |
-| `component::bambu_lab::entity::sensor::current_stage::state::calibrating_live_view_camera` | Calibrating live view camera | Kalibrerar livekameran | verified |
+| `component::bambu_lab::entity::sensor::current_stage::state::calibrating_live_view_camera` | Calibrating live view camera | Kalibrerar kameran för direktvisning | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::calibrating_micro_lidar` | Calibrating Micro Lidar | Kalibrerar Micro Lidar | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::calibrating_motor_noise` | Calibrating motor noise | Kalibrerar motorljud | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::changing_filament` | Changing filament | Byter filament | verified |
@@ -89,14 +89,14 @@ Lokaliseringskälla och livevärden hämtades från Lokalise 2026-12-22. Den lok
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_first_layer_error` | Paused: first layer error | Pausad: fel på första lagret | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_front_cover_falling` | Paused: front cover fell off | Pausad: frontkåpan lossnade | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_heat_bed_temperature_malfunction` | Paused: bed temperature malfunction | Pausad: fel på bäddens temperatur | verified |
-| `component::bambu_lab::entity::sensor::current_stage::state::paused_low_fan_speed_heat_break` | Paused: heat break fan too slow | Pausad: heatbreak-fläkten går för långsamt | verified |
+| `component::bambu_lab::entity::sensor::current_stage::state::paused_low_fan_speed_heat_break` | Paused: heat break fan too slow | Pausad: fläkten för värmebrytaren går för långsamt | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_nozzle_clog` | Paused: nozzle clog | Pausad: munstycket är igensatt | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_nozzle_filament_covered_detected` | Paused: nozzle covered with filament | Pausad: munstycket är täckt av filament | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_nozzle_temperature_malfunction` | Paused: nozzle temperature malfunction | Pausad: fel på munstyckets temperatur | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_skipped_step` | Paused: skipped step | Pausad: ett steg hoppades över | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_user` | Paused by user | Pausad av användaren | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::paused_user_gcode` | Paused by G-code | Pausad av G-kod | verified |
-| `component::bambu_lab::entity::sensor::current_stage::state::pre_extrusion_before_printing` | Pre-extruding before printing | Försträngsprutar före utskrift | verified |
+| `component::bambu_lab::entity::sensor::current_stage::state::pre_extrusion_before_printing` | Pre-extruding before printing | Extruderar före utskrift | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::preparing_ams` | Preparing AMS | Förbereder AMS | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::preparing_hotend` | Preparing hotend | Förbereder hotend | verified |
 | `component::bambu_lab::entity::sensor::current_stage::state::print_calibration_lines` | Printing calibration lines | Skriver ut kalibreringslinjer | verified |
