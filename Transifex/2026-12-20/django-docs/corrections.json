@@ -141917,5 +141917,304 @@
       "other": "Observera att användning av procenttecken i kolumnalias och nyckeltransformeringar fasades ut i Django 6.0 och planeras tas bort i Django 2028."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:22b8d3cb622fc72e674fbb95e7235cb6:l:sv",
+    "source": {
+      "other": "CVE-2026-115868: Potential cross-site scripting vulnerability in ``truncatechars_html``"
+    },
+    "target": {
+      "other": "CVE-2026-115868: Potentiell XSS-sårbarhet i ``truncatechars_html``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-115868: Möjlig skriptövergripande sårbarhet i ``truncatechars_html``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:79859033f8755f4782c6881776597b24:l:sv",
+    "source": {
+      "other": "The :tfilter:`truncatechars_html` template filter and the ``django.utils.text.Truncator.chars()`` method (with ``html=True``) were subject to a potential cross-site scripting (XSS) attack when certain inputs whose text length matched the truncation length were processed and rendered in an HTML attribute."
+    },
+    "target": {
+      "other": "Mallfiltret :tfilter:`truncatechars_html` och metoden ``django.utils.text.Truncator.chars()`` (med ``html=True``) kunde utsättas för cross-site scripting-angrepp (XSS) när vissa indata med en textlängd som motsvarade trunkeringslängden behandlades och återgavs i ett HTML-attribut."
+    },
+    "previous_target": {
+      "other": "Mallfiltret :tfilter:`truncatechars_html` och metoden ``django.utils.text.Truncator.chars()`` (med ``html=True``) kunde utsättas för ett skriptangrepp mellan webbplatser (XSS) när vissa indata vars textlängd motsvarade trunkeringslängden bearbetades och återgavs i ett HTML-attribut."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a6941610fd72a1ef1ce0cfc89fa6c96:l:sv",
+    "source": {
+      "other": "CVE-2026-125673: Potential cache poisoning via dot segments in request paths"
+    },
+    "target": {
+      "other": "CVE-2026-125673: Potentiell cacheförgiftning via punktsegment i begärandesökvägar"
+    },
+    "previous_target": {
+      "other": "CVE-2026-125673: Möjlig cacheförgiftning via punktsegment i sökvägar för begäranden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:94438dd17b750aee39c6dcff27447250:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` were affected by a bug in :meth:`~django.http.HttpRequest.build_absolute_uri`, which incorrectly normalized request paths containing ``.`` or ``..`` segments. Under certain deployment and URL configurations, this could allow an unauthenticated attacker to cause cached responses to be served for unintended URLs."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` påverkades av ett fel i :meth:`~django.http.HttpRequest.build_absolute_uri`, som normaliserade begärandesökvägar med segmenten ``.`` eller ``..`` felaktigt. Vissa drifts- och URL-konfigurationer kunde då låta en obehörig angripare få cachelagrade svar skickade för oavsedda URL:er."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` påverkades av ett fel i :meth:`~django.http.HttpRequest.build_absolute_uri`, som normaliserade sökvägar med segmenten ``.`` eller ``..`` felaktigt. Vissa drifts- och URL-konfigurationer kunde då låta en angripare utan autentisering få cachelagrade svar levererade för oavsedda URL:er."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:928150db2ef32030e40e1259e6c3c0b4:l:sv",
+    "source": {
+      "other": ":meth:`~django.http.HttpRequest.build_absolute_uri` now preserves dot segments in the request path when called without a location. Existing cached responses are not invalidated, so users should clear any potentially affected caches after upgrading."
+    },
+    "target": {
+      "other": ":meth:`~django.http.HttpRequest.build_absolute_uri` bevarar nu punktsegment i begärandesökvägen när den anropas utan en platsangivelse. Befintliga cachelagrade svar ogiltigförklaras inte. Därför bör användare rensa eventuella berörda cacheminnen efter uppgraderingen."
+    },
+    "previous_target": {
+      "other": ":meth:`~django.http.HttpRequest.build_absolute_uri` bevarar nu punktsegment i begärans sökväg när metoden anropas utan ett angivet mål. Befintliga cachelagrade svar ogiltigförklaras inte, så användare bör rensa eventuella berörda cacher efter uppgradering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6ba45851c72c26172bf3f0d8092a5433:l:sv",
+    "source": {
+      "other": "CVE-2026-119642: Information leakage in admin changelist via \"pk\" alias for ``OneToOneField``"
+    },
+    "target": {
+      "other": "CVE-2026-119642: Informationsläcka i administrationsgränssnittets ändringslista via aliaset ``pk`` för ``OneToOneField``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-119642: Informationsläcka i admins ändringslista via aliaset ”pk” för ``OneToOneField``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a89338fff4a3f2cd00411a5613e7e0a:l:sv",
+    "source": {
+      "other": "The admin changelist allowed staff users with view permissions on a registered model with a custom :class:`~django.db.models.OneToOneField` primary key to enumerate data from those models by including the ``pk`` alias in the querystring and performing repeated lookup searches. This requires sufficient knowledge of the fields on the related model. It is a special case of :cve:`2010-4534`."
+    },
+    "target": {
+      "other": "Ändringslistan i administrationsgränssnittet tillät personal med visningsbehörighet för en registrerad modell med en anpassad primärnyckel av typen :class:`~django.db.models.OneToOneField` att lista modellens data. Det kunde göras genom att ta med aliaset ``pk`` i frågesträngen och upprepa sökningar. Angriparen behövde känna till tillräckligt mycket om fälten i den relaterade modellen. Detta är ett specialfall av :cve:`2010-4534`."
+    },
+    "previous_target": {
+      "other": "Admins ändringslista lät personal med visningsbehörighet till en registrerad modell med en anpassad primärnyckel av typen :class:`~django.db.models.OneToOneField` räkna upp modellens data genom att lägga till aliaset ``pk`` i frågesträngen och upprepa uppslagningar. Detta krävde tillräcklig kännedom om fälten i den relaterade modellen. Det är ett specialfall av :cve:`2010-4534`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:af4b1a97d788216ecb188f250dfccc08:l:sv",
+    "source": {
+      "other": "Models using multi-table inheritance were affected by default, as the implicit primary key field created by Django is a ``OneToOneField``."
+    },
+    "target": {
+      "other": "Modeller med arv över flera tabeller påverkades som standard, eftersom Django skapar ett implicit primärnyckelfält av typen ``OneToOneField``."
+    },
+    "previous_target": {
+      "other": "Modeller med arv över flera tabeller påverkades som standard, eftersom Django skapar ett implicit primärnyckelfält av typen ``OneToOneField``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b07f7f76849a4d101eb012a92aaf2d4:l:sv",
+    "source": {
+      "other": "CVE-2026-127929: Information leakage in admin changelist via reverse relations"
+    },
+    "target": {
+      "other": "CVE-2026-127929: Informationsläcka i administrationsgränssnittets ändringslista via omvända relationer"
+    },
+    "previous_target": {
+      "other": "CVE-2026-127929: Informationsläcka i admins ändringslista via bakåtrelationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bcf4d276a4f203cc9e1a7d234d70b13:l:sv",
+    "source": {
+      "other": "The admin changelist allowed staff users with view permissions on a registered model to enumerate values on those models via manipulating the querystring to perform repeated lookup searches. This requires knowledge of the related model names or :attr:`~django.db.models.ForeignKey.related_query_name` overrides. It is a special case of :cve:`2010-4534` that regressed in Django 5.0.3."
+    },
+    "target": {
+      "other": "Ändringslistan i administrationsgränssnittet tillät personal med visningsbehörighet för en registrerad modell att lista modellens värden genom att manipulera frågesträngen och upprepa sökningar. Det krävde kännedom om relaterade modellnamn eller åsidosättningar av :attr:`~django.db.models.ForeignKey.related_query_name`. Detta är ett specialfall av :cve:`2010-4534` som återkom i Django 5.0.3."
+    },
+    "previous_target": {
+      "other": "Admins ändringslista lät personal med visningsbehörighet till en registrerad modell räkna upp dess värden genom att manipulera frågesträngen och upprepa uppslagningar. Detta krävde kännedom om namnen på relaterade modeller eller åsidosättningar av :attr:`~django.db.models.ForeignKey.related_query_name`. Det är ett specialfall av :cve:`2010-4534`, där felet återkom i Django 5.0.3."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3c6622a0cb9cb66e5e5c5df1577e9029:l:sv",
+    "source": {
+      "other": "CVE-2026-132809: Heap buffer overflow in ``OGRGeometry.wkb``"
+    },
+    "target": {
+      "other": "CVE-2026-132809: Heapbuffertspill i ``OGRGeometry.wkb``"
+    },
+    "previous_target": {
+      "other": "CVE-2026-132809: Överskridning av heapbuffert i ``OGRGeometry.wkb``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6d965bf6ef5dd7bd89ef0888cd355db:l:sv",
+    "source": {
+      "other": "The :attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>` property allocated an undersized buffer for geometries larger than 4GB on 64-bit platforms. This could result in segmentation faults or undefined behavior. The :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` and :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` properties of :class:`~django.contrib.gis.gdal.OGRGeometry` and its pickling were also affected."
+    },
+    "target": {
+      "other": "Egenskapen :attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>` allokerade en för liten buffert för geometrier större än 4 GB på 64-bitarsplattformar. Det kunde orsaka segmenteringsfel eller odefinierat beteende. Även egenskaperna :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` och :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` i :class:`~django.contrib.gis.gdal.OGRGeometry` samt serialisering med pickle påverkades."
+    },
+    "previous_target": {
+      "other": ":attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>`-egenskapen allokerade en för liten buffert för geometrier större än 4 GB på 64-bitarsplattformar. Detta kunde orsaka segmenteringsfel eller odefinierat beteende. Även egenskaperna :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` och :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` i :class:`~django.contrib.gis.gdal.OGRGeometry` samt serialisering med pickle påverkades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da10fd486b1f63ee7392e8a6629ebd7a:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2.19 where a :exc:`RecursionError` from a GeoJSON value was not reraised as a :exc:`~django.core.exceptions.ValidationError` by the :class:`~django.contrib.gis.forms.GeometryField` form field (:ticket:`37491`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2.19 där ett :exc:`RecursionError` från ett GeoJSON-värde inte återutlöstes som :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2.19 där ett :exc:`RecursionError` från ett GeoJSON-värde inte omvandlades till :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1b3b6f9e1982bc23c0d5ce7debb6eedc:l:sv",
+    "source": {
+      "other": "Django 5.2.3 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.3"
+    },
+    "previous_target": {
+      "other": "Django 5.2.3 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4fa8a3897ff5c4bdc95691d4f586b76c:l:sv",
+    "source": {
+      "other": "Django 5.2.3 fixes several bugs in 5.2.2. Also, the latest string translations from Transifex are incorporated."
+    },
+    "target": {
+      "other": "Django 5.2.3 åtgärdar flera fel i version 5.2.2. Dessutom ingår de senaste strängöversättningarna från Transifex."
+    },
+    "previous_target": {
+      "other": "Django 5.2.3 åtgärdar flera buggar i 5.2.2. Dessutom har de senaste strängöversättningarna från Transifex införlivats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f36dd4a3049d3c8cfedcd06f26b19b53:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 that caused :meth:`.QuerySet.bulk_update` to incorrectly convert ``None`` to JSON ``null`` instead of SQL ``NULL`` for ``JSONField`` (:ticket:`36419`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2 som gjorde att :meth:`.QuerySet.bulk_update` felaktigt konverterade ``None`` till JSON-värdet ``null`` i stället för SQL-värdet ``NULL`` för ``JSONField`` (:ticket:`36419`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2 som orsakade att :meth:`.QuerySet.bulk_update` felaktigt konverterade ``None`` till JSON ``null`` istället för SQL ``NULL`` för ``JSONField`` (:ticket:`36419``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bf16e4251bc1cca5db2892dc0b786b93:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2.2 where the ``q`` parameter was removed from the internal ``django.http.MediaType.params`` property (:ticket:`36446`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2.2 där parametern ``q`` togs bort från den interna egenskapen ``django.http.MediaType.params`` (:ticket:`36446`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2.2 där parametern ``q`` togs bort från den interna egenskapen ``django.http.MediaType.params`` (:ticket:`36446``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6ecf375a2d470d5028eb21a7e6565fa3:l:sv",
+    "source": {
+      "other": "Django 5.2.4 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.4"
+    },
+    "previous_target": {
+      "other": "Django 5.2.4 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41e596f50769b654a834216cae6dc933:l:sv",
+    "source": {
+      "other": "Django 5.2.4 fixes several bugs in 5.2.3."
+    },
+    "target": {
+      "other": "Django 5.2.4 åtgärdar flera fel i version 5.2.3."
+    },
+    "previous_target": {
+      "other": "Django 5.2.4 åtgärdar flera buggar i 5.2.3."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fe37f23b197a0444151408c1b7a72522:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2.2 where :meth:`HttpRequest.get_preferred_type() <django.http.HttpRequest.get_preferred_type>` incorrectly preferred more specific media types with a lower quality (:ticket:`36447`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2.2 där :meth:`HttpRequest.get_preferred_type() <django.http.HttpRequest.get_preferred_type>` felaktigt prioriterade mer specifika mediatyper med lägre kvalitet (:ticket:`36447`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2.2 där :meth:`HttpRequest.get_preferred_type() <django.http.HttpRequest.get_preferred_type>` felaktigt föredrog mer specifika mediatyper med lägre kvalitet (:ticket:`36447`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1d1b1a6581447f6f6ba336fcf114d3d5:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2.3 where ``Value(None, JSONField())`` used in a :class:`~django.db.models.expressions.When` condition was incorrectly serialized as SQL ``NULL`` instead of JSON ``null`` (:ticket:`36453`)."
+    },
+    "target": {
+      "other": "Ett fel har åtgärdats i Django 5.2.3 där ``Value(None, JSONField())`` i ett villkor av typen :class:`~django.db.models.expressions.When` felaktigt serialiserades som SQL ``NULL`` i stället för JSON ``null`` (:ticket:`36453`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 5.2.3 där ``Value(None, JSONField())`` som användes i ett :class:`~django.db.models.expressions.When`-villkor felaktigt serialiserades som SQL ``NULL`` istället för JSON ``null`` (:ticket:`36453`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:02ab2038bee2621a9594b064907e92f3:l:sv",
+    "source": {
+      "other": "Fixed a crash in Django 5.2 when performing an ``__in`` lookup involving a composite primary key and a subquery on backends that lack native support for tuple lookups (:ticket:`36464`)."
+    },
+    "target": {
+      "other": "En krasch har åtgärdats i Django 5.2 vid en ``__in``-uppslagning med en sammansatt primärnyckel och en underfråga i databasmotorer utan inbyggt stöd för tuppeluppslagningar (:ticket:`36464`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch i Django 5.2 när man utförde en ``__in``-uppslagning som involverade en sammansatt primärnyckel och en underfråga på backends som saknar inbyggt stöd för tuple-uppslagningar (:ticket:`36464``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:05715da9924fb237c815acf2be91515d:l:sv",
+    "source": {
+      "other": "Django 5.2.5 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 5.2.5"
+    },
+    "previous_target": {
+      "other": "Django 5.2.5 versionsinformation"
+    },
+    "readback_verified": true
   }
 ]
