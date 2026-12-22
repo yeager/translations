@@ -227340,5 +227340,317 @@
       "other": "På PostgreSQL behöver :setting:`USER` också läsbehörighet till den inbyggda databasen ``postgres``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c2288181a25a3ffc08cd530407bd0928:l:sv",
+    "source": {
+      "other": "Aside from using a separate database, the test runner will otherwise use all of the same database settings you have in your settings file: :setting:`ENGINE <DATABASE-ENGINE>`, :setting:`USER`, :setting:`HOST`, etc. The test database is created by the user specified by :setting:`USER`, so you'll need to make sure that the given user account has sufficient privileges to create a new database on the system."
+    },
+    "target": {
+      "other": "Förutom att använda en separat databas använder testrunnern samma databasinställningar som i inställningsfilen, till exempel :setting:`ENGINE <DATABASE-ENGINE>`, :setting:`USER` och :setting:`HOST`. Testdatabasen skapas av användaren som anges i :setting:`USER`. Se därför till att användarkontot har tillräcklig behörighet för att skapa en databas i systemet."
+    },
+    "previous_target": {
+      "other": "Förutom att använda en separat databas kommer testköraren att använda samma inställningar för databasen som du har i din inställningsfil: :setting:`ENGINE <DATABASE-ENGINE>`, :setting:`USER`, :setting:`HOST`, etc. Testdatabasen skapas av den användare som anges av :setting:`USER`, så du måste se till att det angivna användarkontot har tillräckliga privilegier för att skapa en ny databas i systemet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c576a26131094b5d684f392df3830ef:l:sv",
+    "source": {
+      "other": "For fine-grained control over the character encoding of your test database, use the :setting:`CHARSET <TEST_CHARSET>` TEST option. If you're using MySQL, you can also use the :setting:`COLLATION <TEST_COLLATION>` option to control the particular collation used by the test database. See the :doc:`settings documentation </ref/settings>` for details of these and other advanced settings."
+    },
+    "target": {
+      "other": "Använd testalternativet :setting:`CHARSET <TEST_CHARSET>` för att styra testdatabasens teckenkodning mer detaljerat. Med MySQL kan du även använda :setting:`COLLATION <TEST_COLLATION>` för att välja sorteringsordning för testdatabasen. Mer information om dessa och andra avancerade inställningar finns i :doc:`dokumentationen om inställningar </ref/settings>`."
+    },
+    "previous_target": {
+      "other": "För finkornig kontroll över teckenkodningen i din testdatabas använder du alternativet :setting:`CHARSET <TEST_CHARSET>` TEST. Om du använder MySQL kan du också använda alternativet :setting:`COLLATION <TEST_COLLATION>` för att styra den specifika kollationering som används av testdatabasen. Se :doc:`settings-dokumentationen </ref/settings>` för mer information om dessa och andra avancerade inställningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bac6f43f9c9af786179f7c40752f4b11:l:sv",
+    "source": {
+      "other": "If using an SQLite in-memory database with SQLite, `shared cache <https://www.sqlite.org/sharedcache.html>`_ is enabled, so you can write tests with ability to share the database between threads."
+    },
+    "target": {
+      "other": "När du använder en SQLite-databas i minnet aktiveras `delad cache <https://www.sqlite.org/sharedcache.html>`_. Då kan tester dela databasen mellan trådar."
+    },
+    "previous_target": {
+      "other": "Om du använder en SQLite-databas i minnet med SQLite är `shared cache <https://www.sqlite.org/sharedcache.html>`_ aktiverat, så att du kan skriva tester med möjlighet att dela databasen mellan trådar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc474cff0d95988f33904f9ecb92d4cf:l:sv",
+    "source": {
+      "other": "Finding data from your production database when running tests?"
+    },
+    "target": {
+      "other": "Läser testerna in data från produktionsdatabasen?"
+    },
+    "previous_target": {
+      "other": "Hittar du data från din produktionsdatabas när du kör tester?"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2ade9284d86c869fd1b9e58bd039108b:l:sv",
+    "source": {
+      "other": "If your code attempts to access the database when its modules are compiled, this will occur *before* the test database is set up, with potentially unexpected results. For example, if you have a database query in module-level code and a real database exists, production data could pollute your tests. *It is a bad idea to have such import-time database queries in your code* anyway - rewrite your code so that it doesn't do this."
+    },
+    "target": {
+      "other": "Om koden försöker komma åt databasen när modulerna importeras sker det *innan* testdatabasen har ställts in. Det kan ge oväntade resultat. Om kod på modulnivå till exempel ställer en databasfråga och en riktig databas finns kan produktionsdata påverka testerna. *Undvik databasfrågor vid import.* Ändra koden så att den inte gör sådana frågor."
+    },
+    "previous_target": {
+      "other": "Om din kod försöker komma åt databasen när modulerna kompileras kommer detta att ske *innan* testdatabasen har skapats, vilket kan ge oväntade resultat. Om du till exempel har en databasfråga i kod på modulnivå och det finns en riktig databas, kan produktionsdata förorena dina tester. *Det är ändå en dålig idé att ha sådana databasfrågor för importtid i din kod* - skriv om din kod så att den inte gör detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13d43abe8fe9d9b9dae438232d6794ca:l:sv",
+    "source": {
+      "other": "This also applies to customized implementations of :meth:`~django.apps.AppConfig.ready`."
+    },
+    "target": {
+      "other": "Detta gäller även egna implementationer av :meth:`~django.apps.AppConfig.ready`."
+    },
+    "previous_target": {
+      "other": "Detta gäller även anpassade implementationer av :meth:`~django.apps.AppConfig.ready`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e1f5c11144f4761b320d623f8be368b:l:sv",
+    "source": {
+      "other": "The :ref:`advanced multi-db testing topics <topics-testing-advanced-multidb>`."
+    },
+    "target": {
+      "other": "Se även :ref:`avancerad testning med flera databaser <topics-testing-advanced-multidb>`."
+    },
+    "previous_target": {
+      "other": "The :ref:`avancerade ämnen för testning av flera databaser <topics-testing-advanced-multidb>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:10577a6995afda794a8a100dabad1948:l:sv",
+    "source": {
+      "other": "Order in which tests are executed"
+    },
+    "target": {
+      "other": "I vilken ordning tester körs"
+    },
+    "previous_target": {
+      "other": "Ordning i vilken testerna utförs"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2816701046005ac565672cf83424dcb7:l:sv",
+    "source": {
+      "other": "In order to guarantee that all ``TestCase`` code starts with a clean database, the Django test runner reorders tests in the following way:"
+    },
+    "target": {
+      "other": "För att se till att varje ``TestCase``-test börjar med en ren databas ordnar Djangos testrunner testerna så här:"
+    },
+    "previous_target": {
+      "other": "För att garantera att all ``TestCase``-kod startar med en ren databas, ordnar Django test runner om testerna på följande sätt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:206635c7185331a0fbfd0a6fa9bc24ae:l:sv",
+    "source": {
+      "other": "All :class:`~django.test.TestCase` subclasses are run first."
+    },
+    "target": {
+      "other": "Först körs alla underklasser till :class:`~django.test.TestCase`."
+    },
+    "previous_target": {
+      "other": "Alla :class:`~django.test.TestCase` underklasser körs först."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b92e19340a6b313e8fe83772aff40083:l:sv",
+    "source": {
+      "other": "Then, all other Django-based tests (test case classes based on :class:`~django.test.SimpleTestCase`, including :class:`~django.test.TransactionTestCase`) are run with no particular ordering guaranteed nor enforced among them."
+    },
+    "target": {
+      "other": "Sedan körs alla andra Django-baserade tester, det vill säga testfallsklasser som bygger på :class:`~django.test.SimpleTestCase`, inklusive :class:`~django.test.TransactionTestCase`. Ordningen mellan dem garanteras eller styrs inte."
+    },
+    "previous_target": {
+      "other": "Därefter körs alla andra Django-baserade tester (testfallsklasser baserade på :class:`~django.test.SimpleTestCase`, inklusive :class:`~django.test.TransactionTestCase`) utan att någon särskild ordning garanteras eller upprätthålls mellan dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3b4cde609a4869e9686112e1c401f992:l:sv",
+    "source": {
+      "other": "Then any other :class:`unittest.TestCase` tests (including doctests) that may alter the database without restoring it to its original state are run."
+    },
+    "target": {
+      "other": "Därefter körs övriga tester av typen :class:`unittest.TestCase`, inklusive doctester, som kan ändra databasen utan att återställa dess ursprungliga tillstånd."
+    },
+    "previous_target": {
+      "other": "Sedan körs alla andra :class:`unittest.TestCase`-tester (inklusive doctests) som kan ändra databasen utan att återställa den till dess ursprungliga tillstånd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:767e9a5335027f01b3c9266c39769f07:l:sv",
+    "source": {
+      "other": "The new ordering of tests may reveal unexpected dependencies on test case ordering. This is the case with doctests that relied on state left in the database by a given :class:`~django.test.TransactionTestCase` test, they must be updated to be able to run independently."
+    },
+    "target": {
+      "other": "Den nya testordningen kan visa oväntade beroenden mellan testfall. Doctester som förutsätter att ett visst :class:`~django.test.TransactionTestCase`-test har lämnat data i databasen måste till exempel ändras så att de kan köras fristående."
+    },
+    "previous_target": {
+      "other": "Den nya ordningsföljden för tester kan avslöja oväntade beroenden av testfallets ordningsföljd. Detta är fallet med doctests som förlitade sig på tillstånd som lämnats i databasen av ett visst :class:`~django.test.TransactionTestCase`-test, de måste uppdateras för att kunna köras oberoende."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:80aa2c11a3dfa61014976cea643560ff:l:sv",
+    "source": {
+      "other": "You may randomize and/or reverse the execution order inside groups using the :option:`test --shuffle` and :option:`--reverse <test --reverse>` options. This can help with ensuring your tests are independent from each other."
+    },
+    "target": {
+      "other": "Du kan blanda eller vända körordningen inom grupper med alternativen :option:`test --shuffle` och :option:`--reverse <test --reverse>`. Det kan hjälpa dig att kontrollera att testerna är oberoende av varandra."
+    },
+    "previous_target": {
+      "other": "Du kan randomisera och/eller vända exekveringsordningen inom grupper med hjälp av alternativen :option:`test --shuffle` och :option:`--reverse <test --reverse>`. Detta kan hjälpa till att säkerställa att dina tester är oberoende av varandra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:53a7c1f166bc338c1b22c9c1d818bd85:l:sv",
+    "source": {
+      "other": "Rollback emulation"
+    },
+    "target": {
+      "other": "Simulera återställning"
+    },
+    "previous_target": {
+      "other": "Rollback-emulering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b6f7c2a65c80fe35db042b759e9b660:l:sv",
+    "source": {
+      "other": "Any initial data loaded in migrations will only be available in ``TestCase`` tests and not in ``TransactionTestCase`` tests, and additionally only on backends where transactions are supported (the most important exception being MyISAM). This is also true for tests which rely on ``TransactionTestCase`` such as :class:`LiveServerTestCase` and :class:`~django.contrib.staticfiles.testing.StaticLiveServerTestCase`."
+    },
+    "target": {
+      "other": "Grunddata som läses in genom migreringar är bara tillgängliga i ``TestCase``-tester, inte i ``TransactionTestCase``-tester. De är dessutom bara tillgängliga med backendlösningar som stöder transaktioner. Det viktigaste undantaget är MyISAM. Detsamma gäller tester som bygger på ``TransactionTestCase``, till exempel :class:`LiveServerTestCase` och :class:`~django.contrib.staticfiles.testing.StaticLiveServerTestCase`."
+    },
+    "previous_target": {
+      "other": "Alla initiala data som laddas i migreringar kommer endast att vara tillgängliga i ``TestCase``-tester och inte i ``TransactionTestCase``-tester, och dessutom endast på backends där transaktioner stöds (det viktigaste undantaget är MyISAM). Detta gäller även för tester som förlitar sig på ``TransactionTestCase`` som :class:`LiveServerTestCase` och :class:`~django.contrib.staticfiles.testing.StaticLiveServerTestCase`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba9a57c55db497664c061e0d4f1666bd:l:sv",
+    "source": {
+      "other": "Django can reload that data for you on a per-testcase basis by setting the ``serialized_rollback`` option to ``True`` in the body of the ``TestCase`` or ``TransactionTestCase``, but note that this will slow down that test suite by approximately 3x."
+    },
+    "target": {
+      "other": "Django kan läsa in data på nytt för varje testfall om du anger ``serialized_rollback`` som ``True`` i ``TestCase`` eller ``TransactionTestCase``. Det gör dock att testsviten körs ungefär tre gånger långsammare."
+    },
+    "previous_target": {
+      "other": "Django kan ladda om dessa data åt dig per testfall genom att ställa in alternativet ``serialized_rollback`` till ``True`` i kroppen av ``TestCase`` eller ``TransactionTestCase``, men observera att detta kommer att sakta ner testsviten med ungefär 3x."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:50e81e78a1b037ce7952e40dd127720f:l:sv",
+    "source": {
+      "other": "Third-party apps or those developing against MyISAM will need to set this; in general, however, you should be developing your own projects against a transactional database and be using ``TestCase`` for most tests, and thus not need this setting."
+    },
+    "target": {
+      "other": "Appar från tredje part och projekt som utvecklas med MyISAM måste ange detta. I allmänhet bör du dock utveckla egna projekt med en databas som stöder transaktioner och använda ``TestCase`` för de flesta tester. Då behöver du inte den här inställningen."
+    },
+    "previous_target": {
+      "other": "Tredjepartsappar eller de som utvecklas mot MyISAM måste ställa in detta; i allmänhet bör du dock utveckla dina egna projekt mot en transaktionsdatabas och använda ``TestCase`` för de flesta tester, och därmed inte behöva denna inställning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6cee66ed05eec6d75219609c1a2443d2:l:sv",
+    "source": {
+      "other": "The initial serialization is usually very quick, but if you wish to exclude some apps from this process (and speed up test runs slightly), you may add those apps to :setting:`TEST_NON_SERIALIZED_APPS`."
+    },
+    "target": {
+      "other": "Den första serialiseringen går vanligtvis snabbt. Om du vill utesluta appar och påskynda testerna något kan du lägga till dem i :setting:`TEST_NON_SERIALIZED_APPS`."
+    },
+    "previous_target": {
+      "other": "Den första serialiseringen går vanligtvis mycket snabbt, men om du vill utesluta vissa appar från denna process (och snabba upp testkörningarna något) kan du lägga till dessa appar i :setting:`TEST_NON_SERIALIZED_APPS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:72ed35187a2cffdf9eae401fc0e45273:l:sv",
+    "source": {
+      "other": "To prevent serialized data from being loaded twice, setting ``serialized_rollback=True`` disables the :data:`~django.db.models.signals.post_migrate` signal when flushing the test database."
+    },
+    "target": {
+      "other": "För att förhindra att serialiserade data läses in två gånger inaktiverar ``serialized_rollback=True`` signalen :data:`~django.db.models.signals.post_migrate` när testdatabasen töms."
+    },
+    "previous_target": {
+      "other": "För att förhindra att serialiserade data laddas två gånger, inaktiverar inställningen ``serialized_rollback=True`` :data:`~django.db.models.signals.post_migrate`-signalen när testdatabasen rensas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:488b578aa16d7550d9de8f0addd3149b:l:sv",
+    "source": {
+      "other": "Other test conditions"
+    },
+    "target": {
+      "other": "Andra testförhållanden"
+    },
+    "previous_target": {
+      "other": "Andra testförhållanden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c9dfa1570e67d51a89c7e893950998b:l:sv",
+    "source": {
+      "other": "Regardless of the value of the :setting:`DEBUG` setting in your configuration file, all Django tests run with :setting:`DEBUG`\\=False. This is to ensure that the observed output of your code matches what will be seen in a production setting."
+    },
+    "target": {
+      "other": "Alla Django-tester körs med :setting:`DEBUG`=False, oavsett värdet i inställningsfilen. Då motsvarar resultatet från koden det som visas i produktionsmiljön."
+    },
+    "previous_target": {
+      "other": "Oavsett värdet på inställningen :setting:`DEBUG` i din konfigurationsfil körs alla Django-tester med :setting:`DEBUG`=False. Detta är för att säkerställa att den observerade utmatningen av din kod matchar vad som kommer att ses i en produktionsinställning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d241ea024334094ce1795c201127ba8:l:sv",
+    "source": {
+      "other": "Caches are not cleared after each test, and running ``manage.py test fooapp`` can insert data from the tests into the cache of a live system if you run your tests in production because, unlike databases, a separate \"test cache\" is not used. This behavior :ticket:`may change <11505>` in the future."
+    },
+    "target": {
+      "other": "Cacheminnen töms inte efter varje test. Om du kör ``manage.py test fooapp`` i produktion kan testdata därför hamna i cacheminnet för det aktiva systemet. Till skillnad från databaserna används inget separat testcacheminne. Det här beteendet :ticket:`kan ändras <11505>` i framtiden."
+    },
+    "previous_target": {
+      "other": "Cacher rensas inte efter varje test, och om du kör ``manage.py test fooapp`` kan data från testerna infogas i cacheminnet i ett live-system om du kör dina tester i produktion eftersom, till skillnad från databaser, en separat \"testcache\" inte används. Detta beteende :ticket:`kan komma att ändras <11505>` i framtiden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d569a11a613e1df640ee82cbde15741c:l:sv",
+    "source": {
+      "other": "Understanding the test output"
+    },
+    "target": {
+      "other": "Förstå testresultatet"
+    },
+    "previous_target": {
+      "other": "Förstå testutdata"
+    },
+    "readback_verified": true
   }
 ]
