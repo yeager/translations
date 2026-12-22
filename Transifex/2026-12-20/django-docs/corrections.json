@@ -159532,5 +159532,291 @@
       "other": "Precis som dekoratorn ``login_required`` kontrollerar denna mixin INTE flaggan ``is_active`` på en användare, men standardinställningen :setting:`AUTHENTICATION_BACKENDS` avvisar inaktiva användare."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:332d770efd1449e4cea71218f1cb735d:l:sv",
+    "source": {
+      "other": "The ``login_not_required`` decorator"
+    },
+    "target": {
+      "other": "Dekoratorn ``login_not_required``"
+    },
+    "previous_target": {
+      "other": "Dekoratorn ``login_not_required``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9b0139be819e61c5f0cd8a17f680eab:l:sv",
+    "source": {
+      "other": "When :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` is installed, all views require authentication by default. Some views, such as the login view, may need to disable this behavior."
+    },
+    "target": {
+      "other": "När :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` är installerad kräver alla vyer autentisering som standard. Vissa vyer, till exempel inloggningsvyn, kan behöva undantas från detta krav."
+    },
+    "previous_target": {
+      "other": "När :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` är installerad kräver alla vyer autentisering som standard. Vissa vyer, t.ex. inloggningsvyn, kan behöva inaktivera detta beteende."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5d89b109a70a39ed610e2a3494e7e0d4:l:sv",
+    "source": {
+      "other": "Allows unauthenticated requests to this view when :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` is installed."
+    },
+    "target": {
+      "other": "Tillåter oautentiserade begäranden till vyn när :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` är installerad."
+    },
+    "previous_target": {
+      "other": "Tillåter oautentiserade förfrågningar till denna vy när :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` är installerad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ca8703a472c0b8479ca8a18470eb424:l:sv",
+    "source": {
+      "other": "Limiting access to logged-in users that pass a test"
+    },
+    "target": {
+      "other": "Begränsa åtkomst till inloggade användare som uppfyller ett villkor"
+    },
+    "previous_target": {
+      "other": "Begränsa åtkomsten till inloggade användare som klarar ett test"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6807ead3b6d00b388bceca54cec385a7:l:sv",
+    "source": {
+      "other": "To limit access based on certain permissions or some other test, you'd do essentially the same thing as described in the previous section."
+    },
+    "target": {
+      "other": "Om du vill begränsa åtkomsten utifrån vissa behörigheter eller andra villkor gör du i princip på samma sätt som i föregående avsnitt."
+    },
+    "previous_target": {
+      "other": "Om du vill begränsa åtkomsten baserat på vissa behörigheter eller något annat test gör du i princip samma sak som beskrivs i föregående avsnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e2d03b981ce19f44abebc1fe5bd10b9:l:sv",
+    "source": {
+      "other": "You can run your test on :attr:`request.user <django.http.HttpRequest.user>` in the view directly. For example, this view checks to make sure the user has an email in the desired domain and if not, redirects to the login page::"
+    },
+    "target": {
+      "other": "Du kan kontrollera :attr:`request.user <django.http.HttpRequest.user>` direkt i vyn. Vyn i följande exempel kontrollerar om användarens e-postadress tillhör den önskade domänen. Om den inte gör det omdirigeras användaren till inloggningssidan::"
+    },
+    "previous_target": {
+      "other": "Du kan köra ditt test på :attr:`request.user <django.http.HttpRequest.user>` i vyn direkt. Till exempel kontrollerar den här vyn att användaren har en e-postadress i den önskade domänen och om inte, omdirigeras till inloggningssidan::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d53a22ada035a2c746604cc0048d605:l:sv",
+    "source": {
+      "other": "As a shortcut, you can use the convenient ``user_passes_test`` decorator which performs a redirect when the callable returns ``False``::"
+    },
+    "target": {
+      "other": "Du kan förenkla detta med dekoratorn ``user_passes_test``. Den omdirigerar användaren om den anropbara funktionen returnerar ``False``::"
+    },
+    "previous_target": {
+      "other": "Som en genväg kan du använda den praktiska dekoratorn ``user_passes_test`` som utför en omdirigering när den anropsbara returnerar ``False``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9541987f594296c687dcc6c5175d515e:l:sv",
+    "source": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` takes a required argument: a callable that takes a :class:`~django.contrib.auth.models.User` object and returns ``True`` if the user is allowed to view the page. Note that :func:`~django.contrib.auth.decorators.user_passes_test` does not automatically check that the :class:`~django.contrib.auth.models.User` is not anonymous."
+    },
+    "target": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` kräver ett argument: en anropbar funktion som tar ett objekt av typen :class:`~django.contrib.auth.models.User` och returnerar ``True`` om användaren får visa sidan. Observera att :func:`~django.contrib.auth.decorators.user_passes_test` inte automatiskt kontrollerar om användaren är anonym."
+    },
+    "previous_target": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` tar ett obligatoriskt argument: en anropbar som tar ett :class:`~django.contrib.auth.models.User`-objekt och returnerar ``True`` om användaren får visa sidan. Observera att :func:`~django.contrib.auth.decorators.user_passes_test` inte automatiskt kontrollerar att :class:`~django.contrib.auth.models.User` inte är anonym."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1e60c19bdae047e43b3928b33458a26e:l:sv",
+    "source": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` takes two optional arguments:"
+    },
+    "target": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` tar två valfria argument:"
+    },
+    "previous_target": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` tar två valfria argument:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:11289c7cf61529c759aa18ea6c06cc6f:l:sv",
+    "source": {
+      "other": "Lets you specify the URL that users who don't pass the test will be redirected to. It may be a login page and defaults to :setting:`settings.LOGIN_URL <LOGIN_URL>` if you don't specify one."
+    },
+    "target": {
+      "other": "Anger webbadressen som användare som inte uppfyller villkoret omdirigeras till. Det kan vara en inloggningssida. Om du inte anger någon används :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    },
+    "previous_target": {
+      "other": "Låter dig ange den URL som användare som inte klarar testet kommer att omdirigeras till. Det kan vara en inloggningssida och standardvärdet är :setting:`settings.LOGIN_URL <LOGIN_URL>` om du inte anger någon."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b0246549026f7fcad80a78fb313951f:l:sv",
+    "source": {
+      "other": "Same as for :func:`~django.contrib.auth.decorators.login_required`. Setting it to ``None`` removes it from the URL, which you may want to do if you are redirecting users that don't pass the test to a non-login page where there's no \"next page\"."
+    },
+    "target": {
+      "other": "Fungerar på samma sätt som för :func:`~django.contrib.auth.decorators.login_required`. Om du anger ``None`` tas parametern bort från webbadressen. Det kan vara användbart om användare som inte uppfyller villkoret omdirigeras till en annan sida än inloggningssidan och det inte finns någon \"nästa sida\"."
+    },
+    "previous_target": {
+      "other": "Samma som för :func:`~django.contrib.auth.decorators.login_required`. Om du ställer in den på ``None`` tas den bort från webbadressen, vilket du kanske vill göra om du omdirigerar användare som inte klarar testet till en icke-inloggningssida där det inte finns någon \"nästa sida\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:480363ebe4a890e4e0259d919deea076:l:sv",
+    "source": {
+      "other": "When using :doc:`class-based views </topics/class-based-views/index>`, you can use the ``UserPassesTestMixin`` to do this."
+    },
+    "target": {
+      "other": "Med :doc:`klassbaserade vyer </topics/class-based-views/index>` kan du använda ``UserPassesTestMixin`` för detta."
+    },
+    "previous_target": {
+      "other": "När du använder :doc:`klassbaserade vyer </topics/class-based-views/index>` kan du använda ``UserPassesTestMixin`` för att göra detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:25cf21af91466a5f18c01c5e3cd07cba:l:sv",
+    "source": {
+      "other": "You have to override the ``test_func()`` method of the class to provide the test that is performed. Furthermore, you can set any of the parameters of :class:`~django.contrib.auth.mixins.AccessMixin` to customize the handling of unauthorized users::"
+    },
+    "target": {
+      "other": "Åsidosätt klassens metod ``test_func()`` och ange villkoret som ska kontrolleras. Du kan även ange valfria parametrar i :class:`~django.contrib.auth.mixins.AccessMixin` för att anpassa hanteringen av användare utan behörighet::"
+    },
+    "previous_target": {
+      "other": "Du måste åsidosätta metoden ``test_func()`` i klassen för att tillhandahålla det test som utförs. Dessutom kan du ställa in någon av parametrarna i :class:`~django.contrib.auth.mixins.AccessMixin` för att anpassa hanteringen av obehöriga användare::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:47485cfd87249e89dc84bdc4e3e69c91:l:sv",
+    "source": {
+      "other": "You can also override the ``get_test_func()`` method to have the mixin use a differently named function for its checks (instead of :meth:`test_func`)."
+    },
+    "target": {
+      "other": "Du kan även åsidosätta metoden ``get_test_func()`` så att mixin-klassen använder en funktion med ett annat namn för kontrollerna i stället för :meth:`test_func`."
+    },
+    "previous_target": {
+      "other": "Du kan också åsidosätta metoden ``get_test_func()`` för att mixin ska använda en funktion med ett annat namn för sina kontroller (i stället för :meth:`test_func`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bc74fd5e1e12ff1dcbcf92ae81ecd191:l:sv",
+    "source": {
+      "other": "Stacking ``UserPassesTestMixin``"
+    },
+    "target": {
+      "other": "Kombinera flera ``UserPassesTestMixin``"
+    },
+    "previous_target": {
+      "other": "Stapling av ``UserPassesTestMixin``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:00965abdc35cf033952d7b0992d59c57:l:sv",
+    "source": {
+      "other": "Due to the way ``UserPassesTestMixin`` is implemented, you cannot stack them in your inheritance list. The following does NOT work::"
+    },
+    "target": {
+      "other": "På grund av hur ``UserPassesTestMixin`` är implementerad går det inte att kombinera flera sådana mixin-klasser i listan över basklasser. Följande fungerar INTE::"
+    },
+    "previous_target": {
+      "other": "På grund av det sätt som ``UserPassesTestMixin`` implementeras kan du inte stapla dem i din arvslista. Följande fungerar INTE::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:88a0d819a382530fe42f392fdfe67f01:l:sv",
+    "source": {
+      "other": "If ``TestMixin1`` would call ``super()`` and take that result into account, ``TestMixin1`` wouldn't work standalone anymore."
+    },
+    "target": {
+      "other": "Om ``TestMixin1`` anropade ``super()`` och tog hänsyn till resultatet skulle klassen inte längre fungera fristående."
+    },
+    "previous_target": {
+      "other": "Om ``TestMixin1`` skulle anropa ``super()`` och ta hänsyn till det resultatet, skulle ``TestMixin1`` inte fungera fristående längre."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:de102b4e1e5c76f18de74a93653bb705:l:sv",
+    "source": {
+      "other": "The ``permission_required`` decorator"
+    },
+    "target": {
+      "other": "Dekoratorn ``permission_required``"
+    },
+    "previous_target": {
+      "other": "Dekoratorn ``permission_required`` (tillstånd krävs)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8aff32e68e9e625edce731ac417eb9b8:l:sv",
+    "source": {
+      "other": "It's a relatively common task to check whether a user has a particular permission. For that reason, Django provides a shortcut for that case: the :func:`~django.contrib.auth.decorators.permission_required` decorator::"
+    },
+    "target": {
+      "other": "Det är vanligt att kontrollera om en användare har en viss behörighet. Därför tillhandahåller Django genvägen :func:`~django.contrib.auth.decorators.permission_required`::"
+    },
+    "previous_target": {
+      "other": "Det är en relativt vanlig uppgift att kontrollera om en användare har en viss behörighet. Därför tillhandahåller Django en genväg för det fallet: dekoratorn :func:`~django.contrib.auth.decorators.permission_required`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa1ced73c846e2ba3906d49a9d7437c9:l:sv",
+    "source": {
+      "other": "The decorator may also take an iterable of permissions, in which case the user must have all of the permissions in order to access the view."
+    },
+    "target": {
+      "other": "Dekoratorn kan också ta en itererbar samling behörigheter. Då måste användaren ha samtliga behörigheter för att få åtkomst till vyn."
+    },
+    "previous_target": {
+      "other": "Dekoratorn kan också ta en iterabel av behörigheter, i vilket fall användaren måste ha alla behörigheter för att få tillgång till vyn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bc55d16da3c348ad06b9910a7c6a4201:l:sv",
+    "source": {
+      "other": "Note that :func:`~django.contrib.auth.decorators.permission_required` also takes an optional ``login_url`` parameter::"
+    },
+    "target": {
+      "other": ":func:`~django.contrib.auth.decorators.permission_required` tar även det valfria argumentet ``login_url``::"
+    },
+    "previous_target": {
+      "other": "Observera att :func:`~django.contrib.auth.decorators.permission_required` också tar den valfria parametern ``login_url``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ce247f0c9556fc807008bd25c6791b3:l:sv",
+    "source": {
+      "other": "As in the :func:`~django.contrib.auth.decorators.login_required` decorator, ``login_url`` defaults to :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    },
+    "target": {
+      "other": "Precis som för dekoratorn :func:`~django.contrib.auth.decorators.login_required` är standardvärdet för ``login_url`` :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    },
+    "previous_target": {
+      "other": "Precis som i :func:`~django.contrib.auth.decorators.login_required`-dekoratorn är ``login_url`` standardvärdet för :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    },
+    "readback_verified": true
   }
 ]
