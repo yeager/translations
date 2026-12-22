@@ -122,3 +122,11 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Reviewed 100 current empty strings (positions 3032–3131) against receipt, repayment, entry and voice-control source code. Added 100, corrected 0. Local total is 3,128/3,656 (528 empty); server unchanged. Live postflight verified IDs and source/context pairs, and confirms targets remain empty/non-fuzzy. No upload while locked.
 - `msgfmt --check`, delta/full `l10n-lint` without `--gtk`, custom structure checks, `svlang`, Hunspell, TBX and TM reviews are recorded. Delta/full lint have 0 errors/warnings; naturalness is 10/10.
 - Details: [`review-report-0036.md`](review-report-0036.md), [`reviewed-delta-0036.json`](reviewed-delta-0036.json), [`sv-working-after-0036.json`](sv-working-after-0036.json), [`diff-0036.patch`](diff-0036.patch), and [`postflight-0036.json`](postflight-0036.json).
+
+
+## Balancia batch 0037 local review (2026-12-22)
+
+- Reviewed 100 current empty strings (positions 3132–3231); added 100 and corrected 0. Local progress: 3,228/3,656 (428 empty); server remains 1,828/3,656, 0 fuzzy.
+- Release v3.1.0 (2026-12-15); upstream main commit `f8d01713` (2026-12-21). Weblate remains locked (`auto_lock_error=true`); workflow 404/repository 403. Postflight verified all 100 source/context pairs; server targets remain empty. No upload attempted.
+- `msgfmt`, delta/full `l10n-lint` without `--gtk`, structural checks, `svlang`, Hunspell, TBX and TM review completed. Delta and full lint have 0 errors/warnings; naturalness is 10/10.
+- Details: [`review-report-0037.md`](review-report-0037.md), [`reviewed-delta-0037.json`](reviewed-delta-0037.json), [`sv-working-after-0037.json`](sv-working-after-0037.json), [`diff-0037.patch`](diff-0037.patch), [`postflight-0037.json`](postflight-0037.json).
