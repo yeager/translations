@@ -207801,5 +207801,629 @@
       "other": "Modellmetoder ``description`` argument till ``@display`` dekoratorn"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5b10a7342d0ceaa02754c08861f1dc8:l:sv",
+    "source": {
+      "other": "For model methods, you can provide translations to Django and the admin site with the ``description`` argument to the :func:`~django.contrib.admin.display` decorator::"
+    },
+    "target": {
+      "other": "För modellmetoder kan du ange översättningar som används i Django och administrationsgränssnittet med argumentet ``description`` till dekoratorn :func:`~django.contrib.admin.display`::"
+    },
+    "previous_target": {
+      "other": "För modellmetoder kan du tillhandahålla översättningar till Django och admin-webbplatsen med argumentet ``description`` till :func:`~django.contrib.admin.display` decorator::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:08154d9280602aaa34ec30eb759a7b40:l:sv",
+    "source": {
+      "other": "Working with lazy translation objects"
+    },
+    "target": {
+      "other": "Arbeta med lata översättningsobjekt"
+    },
+    "previous_target": {
+      "other": "Arbeta med objekt för latent översättning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed4a59e3758302dad237d86bb2434aef:l:sv",
+    "source": {
+      "other": "The result of a ``gettext_lazy()`` call can be used wherever you would use a string (a :class:`str` object) in other Django code, but it may not work with arbitrary Python code. For example, the following won't work because the :pypi:`requests` library doesn't handle ``gettext_lazy`` objects::"
+    },
+    "target": {
+      "other": "Resultatet av ett anrop till ``gettext_lazy()`` kan användas där du skulle använda en sträng (ett :class:`str`-objekt) i annan Django-kod, men det fungerar kanske inte med all Python-kod. Exemplet nedan fungerar till exempel inte eftersom biblioteket :pypi:`requests` inte hanterar ``gettext_lazy``-objekt::"
+    },
+    "previous_target": {
+      "other": "Resultatet av ett ``gettext_lazy()``-anrop kan användas där du skulle använda en sträng (ett :class:`str`-objekt) i annan Django-kod, men det kanske inte fungerar med godtycklig Python-kod. Till exempel kommer följande inte att fungera eftersom biblioteket :pypi:`requests` inte hanterar ``gettext_lazy``-objekt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d804c9e4ec4be491546593241b67d4cd:l:sv",
+    "source": {
+      "other": "You can avoid such problems by casting ``gettext_lazy()`` objects to text strings before passing them to non-Django code::"
+    },
+    "target": {
+      "other": "Undvik problemet genom att omvandla ``gettext_lazy()``-objekt till textsträngar innan du skickar dem till kod utanför Django::"
+    },
+    "previous_target": {
+      "other": "Du kan undvika sådana problem genom att kasta ``gettext_lazy()``-objekt till textsträngar innan du skickar dem till icke-Django-kod::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb63e3ac262e4809af7cc201899961cd:l:sv",
+    "source": {
+      "other": "If you don't like the long ``gettext_lazy`` name, you can alias it as ``_`` (underscore), like so::"
+    },
+    "target": {
+      "other": "Om du tycker att ``gettext_lazy`` är ett långt namn kan du använda ``_`` (understreck) som alias::"
+    },
+    "previous_target": {
+      "other": "Om du inte gillar det långa namnet ``gettext_lazy`` kan du använda aliaset ``_`` (understreck), så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:590a7a1db90fb73956c07bcf5c288f7a:l:sv",
+    "source": {
+      "other": "Using ``gettext_lazy()`` and ``ngettext_lazy()`` to mark strings in models and utility functions is a common operation. When you're working with these objects elsewhere in your code, you should ensure that you don't accidentally convert them to strings, because they should be converted as late as possible (so that the correct locale is in effect). This necessitates the use of the helper function described next."
+    },
+    "target": {
+      "other": "Det är vanligt att använda ``gettext_lazy()`` och ``ngettext_lazy()`` för att markera strängar i modeller och hjälpfunktioner. När du använder objekten på andra ställen i koden ska du undvika att omvandla dem till strängar i förtid. De ska omvandlas så sent som möjligt, när rätt språkområde är aktivt. Därför behöver du använda hjälpfunktionen som beskrivs härnäst."
+    },
+    "previous_target": {
+      "other": "Att använda ``gettext_lazy()`` och ``ngettext_lazy()`` för att markera strängar i modeller och verktygsfunktioner är en vanlig operation. När du arbetar med dessa objekt på andra ställen i din kod bör du se till att du inte av misstag konverterar dem till strängar, eftersom de bör konverteras så sent som möjligt (så att rätt lokal används). Detta gör det nödvändigt att använda den hjälpfunktion som beskrivs härnäst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0306d64cb42747648ee98bca324648cb:l:sv",
+    "source": {
+      "other": "Lazy translations and plural"
+    },
+    "target": {
+      "other": "Lata översättningar och pluralformer"
+    },
+    "previous_target": {
+      "other": "Lata översättningar och plural"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e455bdaaa54ef515bec7fdcffc48ee93:l:sv",
+    "source": {
+      "other": "When using lazy translation for a plural string (``n[p]gettext_lazy``), you generally don't know the ``number`` argument at the time of the string definition. Therefore, you are authorized to pass a key name instead of an integer as the ``number`` argument. Then ``number`` will be looked up in the dictionary under that key during string interpolation. Here's example::"
+    },
+    "target": {
+      "other": "När du använder lat översättning för en sträng med pluralformer (``n[p]gettext_lazy``) känner du vanligtvis inte till argumentet ``number`` när strängen definieras. Därför kan du ange ett nyckelnamn i stället för ett heltal som argument till ``number``. Vid stränginterpoleringen hämtas sedan värdet för ``number`` från ordlistan med det nyckelnamnet. Exempel::"
+    },
+    "previous_target": {
+      "other": "När du använder latent översättning för en pluralsträng (``n[p]gettext_lazy``) känner du i allmänhet inte till argumentet ``number`` vid tidpunkten för strängdefinitionen. Därför är du behörig att skicka ett nyckelnamn istället för ett heltal som argumentet ``number``. Då kommer ``number`` att slås upp i ordlistan under den nyckeln vid stränginterpolering. Här är ett exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f86d9fcbb6feb78b51b4b67e7d22cd10:l:sv",
+    "source": {
+      "other": "If the string contains exactly one unnamed placeholder, you can interpolate directly with the ``number`` argument::"
+    },
+    "target": {
+      "other": "Om strängen innehåller exakt en namnlös platshållare kan du interpolera den direkt med argumentet ``number``::"
+    },
+    "previous_target": {
+      "other": "Om strängen innehåller exakt en icke namngiven platshållare kan du interpolerar direkt med argumentet ``number``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2191ae6d6dc2c9df815c53a7bdb2408e:l:sv",
+    "source": {
+      "other": "Formatting strings: ``format_lazy()``"
+    },
+    "target": {
+      "other": "Formatera strängar: ``format_lazy()``"
+    },
+    "previous_target": {
+      "other": "Formatering av strängar: ``format_lazy()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aeb2b4c6544e8c7d38df5584642fdefa:l:sv",
+    "source": {
+      "other": "Python's :meth:`str.format` method will not work when either the ``format_string`` or any of the arguments to :meth:`str.format` contains lazy translation objects. Instead, you can use :func:`django.utils.text.format_lazy`, which creates a lazy object that runs the ``str.format()`` method only when the result is included in a string. For example::"
+    },
+    "target": {
+      "other": "Pythons metod :meth:`str.format` fungerar inte om ``format_string`` eller något argument till :meth:`str.format` innehåller lata översättningsobjekt. Använd i stället :func:`django.utils.text.format_lazy`. Den skapar ett lat objekt som anropar ``str.format()`` först när resultatet används i en sträng. Exempel::"
+    },
+    "previous_target": {
+      "other": "Pythons metod :meth:`str.format` fungerar inte när antingen ``format_string`` eller något av argumenten till :meth:`str.format` innehåller lata översättningsobjekt. Använd i stället :func:`django.utils.text.format_lazy`, som skapar ett lat objekt som kör metoden ``str.format()`` först när resultatet ingår i en sträng. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad5a5dcf89273498d662e82dc3935b6b:l:sv",
+    "source": {
+      "other": "In this case, the lazy translations in ``result`` will only be converted to strings when ``result`` itself is used in a string (usually at template rendering time)."
+    },
+    "target": {
+      "other": "De lata översättningarna i ``result`` omvandlas då till strängar först när ``result`` används i en sträng, vanligtvis när mallen renderas."
+    },
+    "previous_target": {
+      "other": "I det här fallet kommer de lata översättningarna i ``result`` endast att konverteras till strängar när ``result`` själv används i en sträng (vanligtvis vid mallens renderingstid)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e279d24c0b20793c706e6807e4e6d5ac:l:sv",
+    "source": {
+      "other": "Other uses of lazy in delayed translations"
+    },
+    "target": {
+      "other": "Andra användningsområden för lat översättning"
+    },
+    "previous_target": {
+      "other": "Andra användningar av lazy i försenade översättningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc0cd068fc72c1cc7f34d36733290226:l:sv",
+    "source": {
+      "other": "For any other case where you would like to delay the translation, but have to pass the translatable string as argument to another function, you can wrap this function inside a lazy call yourself. For example::"
+    },
+    "target": {
+      "other": "Om du vill skjuta upp översättningen i något annat sammanhang men måste skicka den översättningsbara strängen som argument till en annan funktion kan du själv omsluta funktionen i ett anrop till en lat funktion. Exempel::"
+    },
+    "previous_target": {
+      "other": "För alla andra fall där du vill fördröja översättningen, men måste skicka den översättningsbara strängen som argument till en annan funktion, kan du själv packa in den här funktionen i ett lazy call. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:78d227a3f8f32bfc5f26778e3996b265:l:sv",
+    "source": {
+      "other": "And then later::"
+    },
+    "target": {
+      "other": "Och senare::"
+    },
+    "previous_target": {
+      "other": "Och sedan senare::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fd62a4107adc60838593369b17fd0645:l:sv",
+    "source": {
+      "other": "Localized names of languages"
+    },
+    "target": {
+      "other": "Lokaliserade språknamn"
+    },
+    "previous_target": {
+      "other": "Lokaliserade namn på språk"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:17c9da638f85c2ad4af816f0ea25a173:l:sv",
+    "source": {
+      "other": "The ``get_language_info()`` function provides detailed information about languages:"
+    },
+    "target": {
+      "other": "Funktionen ``get_language_info()`` ger utförlig information om språk:"
+    },
+    "previous_target": {
+      "other": "Funktionen ``get_language_info()`` ger detaljerad information om språk:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:97aa12d07b0452ca4a1ba14ef338999e:l:sv",
+    "source": {
+      "other": "The ``name``, ``name_local``, and ``name_translated`` attributes of the dictionary contain the name of the language in English, in the language itself, and in your current active language respectively. The ``bidi`` attribute is True only for bi-directional languages."
+    },
+    "target": {
+      "other": "Ordlistans attribut ``name``, ``name_local`` och ``name_translated`` innehåller språkets namn på engelska, på språket självt respektive på det aktiva språket. Attributet ``bidi`` är ``True`` endast för språk som skrivs i båda riktningarna."
+    },
+    "previous_target": {
+      "other": "Attributen ``name``, ``name_local`` och ``name_translated`` i ordboken innehåller språkets namn på engelska, på språket självt respektive på ditt aktuella aktiva språk. Attributet ``bidi`` är True endast för dubbelriktade språk."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bfc74bd499a4a07067ecfd763f411b10:l:sv",
+    "source": {
+      "other": "The source of the language information is the ``django.conf.locale`` module. Similar access to this information is available for template code. See below."
+    },
+    "target": {
+      "other": "Språkinformationen hämtas från modulen ``django.conf.locale``. Du kan komma åt motsvarande information i mallkod, som beskrivs nedan."
+    },
+    "previous_target": {
+      "other": "Källan till språkinformationen är modulen ``django.conf.locale``. Liknande tillgång till denna information är tillgänglig för mallkod. Se nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f4789b97eab02e4a3a285c6af2af748:l:sv",
+    "source": {
+      "other": "Internationalization: in template code"
+    },
+    "target": {
+      "other": "Internationalisering: mallkod"
+    },
+    "previous_target": {
+      "other": "Internationalisering: i mallkod"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb21ed21cf35ccc166b277a87797a738:l:sv",
+    "source": {
+      "other": "Translated strings will not be escaped when rendered in a template. This allows you to include HTML in translations, for example for emphasis, but potentially dangerous characters (e.g. ``\"``) will also be rendered unchanged."
+    },
+    "target": {
+      "other": "Översatta strängar HTML-kodas inte när de renderas i en mall. Du kan därför lägga in HTML i översättningar, till exempel för att betona text. Tecken som kan vara farliga, som ``\"``, återges också oförändrade."
+    },
+    "previous_target": {
+      "other": "Översatta strängar kommer inte att escapas när de återges i en mall. Detta gör att du kan inkludera HTML i översättningar, t.ex. för att betona, men potentiellt farliga tecken (t.ex. ``\"``) kommer också att återges oförändrade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:731e5236ece9ccbd264667d7bcd502b4:l:sv",
+    "source": {
+      "other": "``translate`` template tag"
+    },
+    "target": {
+      "other": "Malltaggen ``translate``"
+    },
+    "previous_target": {
+      "other": "``translate`` mall tagg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ce6211b2ec79187ec3d57d069bc16cc0:l:sv",
+    "source": {
+      "other": "The ``{% translate %}`` template tag translates either a constant string (enclosed in single or double quotes) or variable content:"
+    },
+    "target": {
+      "other": "Malltaggen ``{% translate %}`` översätter antingen en konstant sträng (inom enkla eller dubbla citattecken) eller innehåll i en variabel:"
+    },
+    "previous_target": {
+      "other": "Malltaggen ``{% translate %}`` översätter antingen en konstant sträng (omgiven av enkla eller dubbla citattecken) eller variabelt innehåll:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ada4c14be83e12f8b27f6906b1194e96:l:sv",
+    "source": {
+      "other": "If the ``noop`` option is present, variable lookup still takes place but the translation is skipped. This is useful when \"stubbing out\" content that will require translation in the future:"
+    },
+    "target": {
+      "other": "Med alternativet ``noop`` görs fortfarande variabeluppslagningen, men översättningen hoppas över. Det är användbart när du lägger in tillfälligt innehåll som ska översättas senare:"
+    },
+    "previous_target": {
+      "other": "Om alternativet ``noop`` finns kvar sker fortfarande variabeluppslagning, men översättningen hoppas över. Detta är användbart när man \"stubbar ut\" innehåll som kommer att behöva översättas i framtiden:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5b10a7342d0ceaa02754c08861f1dc8:l:sv",
+    "source": {
+      "other": "For model methods, you can provide translations to Django and the admin site with the ``description`` argument to the :func:`~django.contrib.admin.display` decorator::"
+    },
+    "target": {
+      "other": "För modellmetoder kan du ange översättningar som används i Django och administrationsgränssnittet med argumentet ``description`` till dekoratorn :func:`~django.contrib.admin.display`::"
+    },
+    "previous_target": {
+      "other": "För modellmetoder kan du tillhandahålla översättningar till Django och admin-webbplatsen med argumentet ``description`` till :func:`~django.contrib.admin.display` decorator::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:08154d9280602aaa34ec30eb759a7b40:l:sv",
+    "source": {
+      "other": "Working with lazy translation objects"
+    },
+    "target": {
+      "other": "Arbeta med lata översättningsobjekt"
+    },
+    "previous_target": {
+      "other": "Arbeta med objekt för latent översättning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed4a59e3758302dad237d86bb2434aef:l:sv",
+    "source": {
+      "other": "The result of a ``gettext_lazy()`` call can be used wherever you would use a string (a :class:`str` object) in other Django code, but it may not work with arbitrary Python code. For example, the following won't work because the :pypi:`requests` library doesn't handle ``gettext_lazy`` objects::"
+    },
+    "target": {
+      "other": "Resultatet av ett anrop till ``gettext_lazy()`` kan användas där du skulle använda en sträng (ett :class:`str`-objekt) i annan Django-kod, men det fungerar kanske inte med all Python-kod. Exemplet nedan fungerar till exempel inte eftersom biblioteket :pypi:`requests` inte hanterar ``gettext_lazy``-objekt::"
+    },
+    "previous_target": {
+      "other": "Resultatet av ett ``gettext_lazy()``-anrop kan användas där du skulle använda en sträng (ett :class:`str`-objekt) i annan Django-kod, men det kanske inte fungerar med godtycklig Python-kod. Till exempel kommer följande inte att fungera eftersom biblioteket :pypi:`requests` inte hanterar ``gettext_lazy``-objekt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d804c9e4ec4be491546593241b67d4cd:l:sv",
+    "source": {
+      "other": "You can avoid such problems by casting ``gettext_lazy()`` objects to text strings before passing them to non-Django code::"
+    },
+    "target": {
+      "other": "Undvik problemet genom att omvandla ``gettext_lazy()``-objekt till textsträngar innan du skickar dem till kod utanför Django::"
+    },
+    "previous_target": {
+      "other": "Du kan undvika sådana problem genom att kasta ``gettext_lazy()``-objekt till textsträngar innan du skickar dem till icke-Django-kod::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb63e3ac262e4809af7cc201899961cd:l:sv",
+    "source": {
+      "other": "If you don't like the long ``gettext_lazy`` name, you can alias it as ``_`` (underscore), like so::"
+    },
+    "target": {
+      "other": "Om du tycker att ``gettext_lazy`` är ett långt namn kan du använda ``_`` (understreck) som alias::"
+    },
+    "previous_target": {
+      "other": "Om du inte gillar det långa namnet ``gettext_lazy`` kan du använda aliaset ``_`` (understreck), så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:590a7a1db90fb73956c07bcf5c288f7a:l:sv",
+    "source": {
+      "other": "Using ``gettext_lazy()`` and ``ngettext_lazy()`` to mark strings in models and utility functions is a common operation. When you're working with these objects elsewhere in your code, you should ensure that you don't accidentally convert them to strings, because they should be converted as late as possible (so that the correct locale is in effect). This necessitates the use of the helper function described next."
+    },
+    "target": {
+      "other": "Det är vanligt att använda ``gettext_lazy()`` och ``ngettext_lazy()`` för att markera strängar i modeller och hjälpfunktioner. När du använder objekten på andra ställen i koden ska du undvika att omvandla dem till strängar i förtid. De ska omvandlas så sent som möjligt, när rätt språkområde är aktivt. Därför behöver du använda hjälpfunktionen som beskrivs härnäst."
+    },
+    "previous_target": {
+      "other": "Att använda ``gettext_lazy()`` och ``ngettext_lazy()`` för att markera strängar i modeller och verktygsfunktioner är en vanlig operation. När du arbetar med dessa objekt på andra ställen i din kod bör du se till att du inte av misstag konverterar dem till strängar, eftersom de bör konverteras så sent som möjligt (så att rätt lokal används). Detta gör det nödvändigt att använda den hjälpfunktion som beskrivs härnäst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0306d64cb42747648ee98bca324648cb:l:sv",
+    "source": {
+      "other": "Lazy translations and plural"
+    },
+    "target": {
+      "other": "Lata översättningar och pluralformer"
+    },
+    "previous_target": {
+      "other": "Lata översättningar och plural"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e455bdaaa54ef515bec7fdcffc48ee93:l:sv",
+    "source": {
+      "other": "When using lazy translation for a plural string (``n[p]gettext_lazy``), you generally don't know the ``number`` argument at the time of the string definition. Therefore, you are authorized to pass a key name instead of an integer as the ``number`` argument. Then ``number`` will be looked up in the dictionary under that key during string interpolation. Here's example::"
+    },
+    "target": {
+      "other": "När du använder lat översättning för en sträng med pluralformer (``n[p]gettext_lazy``) känner du vanligtvis inte till argumentet ``number`` när strängen definieras. Därför kan du ange ett nyckelnamn i stället för ett heltal som argument till ``number``. Vid stränginterpoleringen hämtas sedan värdet för ``number`` från ordlistan med det nyckelnamnet. Exempel::"
+    },
+    "previous_target": {
+      "other": "När du använder latent översättning för en pluralsträng (``n[p]gettext_lazy``) känner du i allmänhet inte till argumentet ``number`` vid tidpunkten för strängdefinitionen. Därför är du behörig att skicka ett nyckelnamn istället för ett heltal som argumentet ``number``. Då kommer ``number`` att slås upp i ordlistan under den nyckeln vid stränginterpolering. Här är ett exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f86d9fcbb6feb78b51b4b67e7d22cd10:l:sv",
+    "source": {
+      "other": "If the string contains exactly one unnamed placeholder, you can interpolate directly with the ``number`` argument::"
+    },
+    "target": {
+      "other": "Om strängen innehåller exakt en namnlös platshållare kan du interpolera den direkt med argumentet ``number``::"
+    },
+    "previous_target": {
+      "other": "Om strängen innehåller exakt en icke namngiven platshållare kan du interpolerar direkt med argumentet ``number``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2191ae6d6dc2c9df815c53a7bdb2408e:l:sv",
+    "source": {
+      "other": "Formatting strings: ``format_lazy()``"
+    },
+    "target": {
+      "other": "Formatera strängar: ``format_lazy()``"
+    },
+    "previous_target": {
+      "other": "Formatering av strängar: ``format_lazy()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aeb2b4c6544e8c7d38df5584642fdefa:l:sv",
+    "source": {
+      "other": "Python's :meth:`str.format` method will not work when either the ``format_string`` or any of the arguments to :meth:`str.format` contains lazy translation objects. Instead, you can use :func:`django.utils.text.format_lazy`, which creates a lazy object that runs the ``str.format()`` method only when the result is included in a string. For example::"
+    },
+    "target": {
+      "other": "Pythons metod :meth:`str.format` fungerar inte om ``format_string`` eller något argument till :meth:`str.format` innehåller lata översättningsobjekt. Använd i stället :func:`django.utils.text.format_lazy`. Den skapar ett lat objekt som anropar ``str.format()`` först när resultatet används i en sträng. Exempel::"
+    },
+    "previous_target": {
+      "other": "Pythons metod :meth:`str.format` fungerar inte när antingen ``format_string`` eller något av argumenten till :meth:`str.format` innehåller lata översättningsobjekt. Använd i stället :func:`django.utils.text.format_lazy`, som skapar ett lat objekt som kör metoden ``str.format()`` först när resultatet ingår i en sträng. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad5a5dcf89273498d662e82dc3935b6b:l:sv",
+    "source": {
+      "other": "In this case, the lazy translations in ``result`` will only be converted to strings when ``result`` itself is used in a string (usually at template rendering time)."
+    },
+    "target": {
+      "other": "De lata översättningarna i ``result`` omvandlas då till strängar först när ``result`` används i en sträng, vanligtvis när mallen renderas."
+    },
+    "previous_target": {
+      "other": "I det här fallet kommer de lata översättningarna i ``result`` endast att konverteras till strängar när ``result`` själv används i en sträng (vanligtvis vid mallens renderingstid)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e279d24c0b20793c706e6807e4e6d5ac:l:sv",
+    "source": {
+      "other": "Other uses of lazy in delayed translations"
+    },
+    "target": {
+      "other": "Andra användningsområden för lat översättning"
+    },
+    "previous_target": {
+      "other": "Andra användningar av lazy i försenade översättningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc0cd068fc72c1cc7f34d36733290226:l:sv",
+    "source": {
+      "other": "For any other case where you would like to delay the translation, but have to pass the translatable string as argument to another function, you can wrap this function inside a lazy call yourself. For example::"
+    },
+    "target": {
+      "other": "Om du vill skjuta upp översättningen i något annat sammanhang men måste skicka den översättningsbara strängen som argument till en annan funktion kan du själv omsluta funktionen i ett anrop till en lat funktion. Exempel::"
+    },
+    "previous_target": {
+      "other": "För alla andra fall där du vill fördröja översättningen, men måste skicka den översättningsbara strängen som argument till en annan funktion, kan du själv packa in den här funktionen i ett lazy call. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:78d227a3f8f32bfc5f26778e3996b265:l:sv",
+    "source": {
+      "other": "And then later::"
+    },
+    "target": {
+      "other": "Och senare::"
+    },
+    "previous_target": {
+      "other": "Och sedan senare::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fd62a4107adc60838593369b17fd0645:l:sv",
+    "source": {
+      "other": "Localized names of languages"
+    },
+    "target": {
+      "other": "Lokaliserade språknamn"
+    },
+    "previous_target": {
+      "other": "Lokaliserade namn på språk"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:17c9da638f85c2ad4af816f0ea25a173:l:sv",
+    "source": {
+      "other": "The ``get_language_info()`` function provides detailed information about languages:"
+    },
+    "target": {
+      "other": "Funktionen ``get_language_info()`` ger utförlig information om språk:"
+    },
+    "previous_target": {
+      "other": "Funktionen ``get_language_info()`` ger detaljerad information om språk:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:97aa12d07b0452ca4a1ba14ef338999e:l:sv",
+    "source": {
+      "other": "The ``name``, ``name_local``, and ``name_translated`` attributes of the dictionary contain the name of the language in English, in the language itself, and in your current active language respectively. The ``bidi`` attribute is True only for bi-directional languages."
+    },
+    "target": {
+      "other": "Ordlistans attribut ``name``, ``name_local`` och ``name_translated`` innehåller språkets namn på engelska, på språket självt respektive på det aktiva språket. Attributet ``bidi`` är ``True`` endast för språk som skrivs i båda riktningarna."
+    },
+    "previous_target": {
+      "other": "Attributen ``name``, ``name_local`` och ``name_translated`` i ordboken innehåller språkets namn på engelska, på språket självt respektive på ditt aktuella aktiva språk. Attributet ``bidi`` är True endast för dubbelriktade språk."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bfc74bd499a4a07067ecfd763f411b10:l:sv",
+    "source": {
+      "other": "The source of the language information is the ``django.conf.locale`` module. Similar access to this information is available for template code. See below."
+    },
+    "target": {
+      "other": "Språkinformationen hämtas från modulen ``django.conf.locale``. Du kan komma åt motsvarande information i mallkod, som beskrivs nedan."
+    },
+    "previous_target": {
+      "other": "Källan till språkinformationen är modulen ``django.conf.locale``. Liknande tillgång till denna information är tillgänglig för mallkod. Se nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f4789b97eab02e4a3a285c6af2af748:l:sv",
+    "source": {
+      "other": "Internationalization: in template code"
+    },
+    "target": {
+      "other": "Internationalisering: mallkod"
+    },
+    "previous_target": {
+      "other": "Internationalisering: i mallkod"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb21ed21cf35ccc166b277a87797a738:l:sv",
+    "source": {
+      "other": "Translated strings will not be escaped when rendered in a template. This allows you to include HTML in translations, for example for emphasis, but potentially dangerous characters (e.g. ``\"``) will also be rendered unchanged."
+    },
+    "target": {
+      "other": "Översatta strängar HTML-kodas inte när de renderas i en mall. Du kan därför lägga in HTML i översättningar, till exempel för att betona text. Tecken som kan vara farliga, som ``\"``, återges också oförändrade."
+    },
+    "previous_target": {
+      "other": "Översatta strängar kommer inte att escapas när de återges i en mall. Detta gör att du kan inkludera HTML i översättningar, t.ex. för att betona, men potentiellt farliga tecken (t.ex. ``\"``) kommer också att återges oförändrade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:731e5236ece9ccbd264667d7bcd502b4:l:sv",
+    "source": {
+      "other": "``translate`` template tag"
+    },
+    "target": {
+      "other": "Malltaggen ``translate``"
+    },
+    "previous_target": {
+      "other": "``translate`` mall tagg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ce6211b2ec79187ec3d57d069bc16cc0:l:sv",
+    "source": {
+      "other": "The ``{% translate %}`` template tag translates either a constant string (enclosed in single or double quotes) or variable content:"
+    },
+    "target": {
+      "other": "Malltaggen ``{% translate %}`` översätter antingen en konstant sträng (inom enkla eller dubbla citattecken) eller innehåll i en variabel:"
+    },
+    "previous_target": {
+      "other": "Malltaggen ``{% translate %}`` översätter antingen en konstant sträng (omgiven av enkla eller dubbla citattecken) eller variabelt innehåll:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ada4c14be83e12f8b27f6906b1194e96:l:sv",
+    "source": {
+      "other": "If the ``noop`` option is present, variable lookup still takes place but the translation is skipped. This is useful when \"stubbing out\" content that will require translation in the future:"
+    },
+    "target": {
+      "other": "Med alternativet ``noop`` görs fortfarande variabeluppslagningen, men översättningen hoppas över. Det är användbart när du lägger in tillfälligt innehåll som ska översättas senare:"
+    },
+    "previous_target": {
+      "other": "Om alternativet ``noop`` finns kvar sker fortfarande variabeluppslagning, men översättningen hoppas över. Detta är användbart när man \"stubbar ut\" innehåll som kommer att behöva översättas i framtiden:"
+    },
+    "readback_verified": true
   }
 ]
