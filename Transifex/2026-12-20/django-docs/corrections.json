@@ -155775,5 +155775,135 @@
       "other": "Alla vyer kan förklaras asynkrona genom att den anropbara delen av den returnerar en coroutine - vanligtvis görs detta med hjälp av ``async def``. För en funktionsbaserad vy innebär detta att hela vyn deklareras med ``async def``. För en klassbaserad vy innebär det att HTTP-metodhanterarna, till exempel ``get()`` och ``post()``, deklareras som ``async def`` (inte dess ``__init__()`` eller ``as_view()``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d9b5867755a365e95668a338394b0d01:l:sv",
+    "source": {
+      "other": "Django uses ``inspect.iscoroutinefunction`` to test if your view is asynchronous or not. If you implement your own method of returning a coroutine, ensure you use ``inspect.markcoroutinefunction`` so this function returns ``True``."
+    },
+    "target": {
+      "other": "Django använder ``inspect.iscoroutinefunction`` för att kontrollera om vyn är asynkron. Om du implementerar ett eget sätt att returnera en korutin ska du använda ``inspect.markcoroutinefunction`` så att den här funktionen returnerar ``True``."
+    },
+    "previous_target": {
+      "other": "Django använder ``inspect.iscoroutinefunction`` för att testa om vyn är asynkron eller inte. Om du implementerar ett eget sätt att returnera en korutin ska du se till att använda ``inspect.markcoroutinefunction`` så att denna funktion returnerar ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e1df4b2e587ad96e52e419fb73bbeb6:l:sv",
+    "source": {
+      "other": "Under a WSGI server, async views will run in their own, one-off event loop. This means you can use async features, like concurrent async HTTP requests, without any issues, but you will not get the benefits of an async stack."
+    },
+    "target": {
+      "other": "Med en WSGI-server körs asynkrona vyer i en egen händelseslinga som bara används för den aktuella begäran. Det innebär att du kan använda asynkrona funktioner, till exempel samtidiga asynkrona HTTP-begäranden, utan problem, men du får inte fördelarna med en helt asynkron körningskedja."
+    },
+    "previous_target": {
+      "other": "Under en WSGI-server kommer asynkrona vyer att köras i sin egen engångshändelseslinga. Detta innebär att du kan använda asynkrona funktioner, som samtidiga asynkrona HTTP-förfrågningar, utan problem, men du får inte fördelarna med en asynkron stack."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e37a0d06b5db3b7c72471e5ccb27ad3:l:sv",
+    "source": {
+      "other": "The main benefits are the ability to service hundreds of connections without using Python threads. This allows you to use slow streaming, long-polling, and other exciting response types."
+    },
+    "target": {
+      "other": "De främsta fördelarna är att hundratals anslutningar kan hanteras utan Python-trådar. Då kan du använda strömning med långa svar, long polling och andra användbara svarstyper."
+    },
+    "previous_target": {
+      "other": "De främsta fördelarna är möjligheten att hantera hundratals anslutningar utan att använda Python-trådar. Detta gör att du kan använda långsam streaming, long-polling och andra spännande svarstyper."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd0b80b9b66cfaaf5159713d23d4badd:l:sv",
+    "source": {
+      "other": "If you want to use these, you will need to deploy Django using :doc:`ASGI </howto/deployment/asgi/index>` instead."
+    },
+    "target": {
+      "other": "Om du vill använda dessa måste du i stället distribuera Django med :doc:`ASGI </howto/deployment/asgi/index>`."
+    },
+    "previous_target": {
+      "other": "Om du vill använda dessa måste du distribuera Django med hjälp av :doc:`ASGI </howto/deployment/asgi/index>` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b7ab2dc6c2b078f626d5f9641834ccbf:l:sv",
+    "source": {
+      "other": "A fully asynchronous request stack requires async middleware end-to-end. Where a piece of synchronous middleware sits between an ASGI server and an async view, Django adapts it by running it in its own thread; see :ref:`async_performance` for the cost trade-off."
+    },
+    "target": {
+      "other": "En helt asynkron begärandekedja kräver asynkron mellanprogramvara hela vägen. Om synkron mellanprogramvara placeras mellan en ASGI-server och en asynkron vy anpassar Django den genom att köra den i en egen tråd. Se :ref:`async_performance` för avvägningen mellan kostnad och prestanda."
+    },
+    "previous_target": {
+      "other": "En helt asynkron begärandestack kräver asynkron middleware från början till slut. När en del synkron middleware ligger mellan en ASGI-server och en asynkron vy anpassar Django den genom att köra den i sin egen tråd; se :ref:`async_performance` för avvägningen i kostnad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1466f3dc467a3133f68db3de37ee5861:l:sv",
+    "source": {
+      "other": "Django's bundled middleware supports both :ref:`sync and async <async-middleware>`. Third-party middleware may not. To see which middleware Django adapts, turn on debug logging for the ``django.request`` logger and look for log messages about *\"Asynchronous handler adapted for middleware ...\"*."
+    },
+    "target": {
+      "other": "Djangos medföljande mellanprogramvara stöder både :ref:`synkron och asynkron användning <async-middleware>`. Tredjepartsmoduler kanske inte gör det. Om du vill se vilken mellanprogramvara Django anpassar aktiverar du felsökningsloggning för loggaren ``django.request`` och letar efter loggmeddelanden om *\"Asynchronous handler adapted for middleware ...\"*."
+    },
+    "previous_target": {
+      "other": "Djangos medföljande middleware stöder både :ref:`synkront och asynkront <async-middleware>`. Tredjepartsmiddleware kanske inte gör det. Om du vill se vilken middleware Django anpassar aktiverar du felsökningsloggning för loggaren ``django.request`` och letar efter loggmeddelanden om *\"Asynchronous handler adapted for middleware ...\"*."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9be6e2f3c03cc7379da53aedbcc24e9a:l:sv",
+    "source": {
+      "other": "In both ASGI and WSGI mode, you can still safely use asynchronous support to run code concurrently rather than serially. This is especially handy when dealing with external APIs or data stores."
+    },
+    "target": {
+      "other": "I både ASGI- och WSGI-läge kan du fortfarande använda asynkront stöd på ett säkert sätt för att köra kod samtidigt i stället för sekventiellt. Det är särskilt användbart när du arbetar med externa API:er eller datalager."
+    },
+    "previous_target": {
+      "other": "I både ASGI- och WSGI-läge kan du fortfarande på ett säkert sätt använda asynkront stöd för att köra kod samtidigt i stället för seriellt. Detta är särskilt praktiskt när du hanterar externa API:er eller datalager."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb25a8abc13dadc026baf78f23e661e0:l:sv",
+    "source": {
+      "other": "If you want to call a part of Django that is still synchronous, you will need to wrap it in a :func:`sync_to_async` call. For example::"
+    },
+    "target": {
+      "other": "Om du vill anropa en del av Django som fortfarande är synkron måste du omsluta anropet med :func:`sync_to_async`. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om du vill anropa en del av Django som fortfarande är synkron, måste du linda in den i ett :func:`sync_to_async`-anrop. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f409a809aa890c48b28cfbd6bccd3b3f:l:sv",
+    "source": {
+      "other": "If you accidentally try to call a part of Django that is synchronous-only from an async view, you will trigger Django's :ref:`asynchronous safety protection <async-safety>` to protect your data from corruption."
+    },
+    "target": {
+      "other": "Om du av misstag försöker anropa en del av Django som bara stöder synkron körning från en asynkron vy aktiveras Djangos :ref:`skyddsmekanism för asynkron kod <async-safety>` för att förhindra att data skadas."
+    },
+    "previous_target": {
+      "other": "Om du av misstag försöker anropa en del av Django som endast är synkron från en asynkron vy, kommer du att utlösa Djangos :ref:`asynkrona säkerhetsskydd <async-safety>` för att skydda dina data från korruption."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e994a53d4aeab782edb8c932857638c9:l:sv",
+    "source": {
+      "other": "The following decorators can be used with both synchronous and asynchronous view functions:"
+    },
+    "target": {
+      "other": "Följande dekoratorer kan användas med både synkrona och asynkrona vyfunktioner:"
+    },
+    "previous_target": {
+      "other": "Följande dekoratorer kan användas med både synkrona och asynkrona vyfunktioner:"
+    },
+    "readback_verified": true
   }
 ]
