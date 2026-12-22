@@ -218396,5 +218396,304 @@
       "other": "HSTS är en HTTP-header som informerar en webbläsare om att alla framtida anslutningar till en viss webbplats alltid ska använda HTTPS. I kombination med omdirigering av förfrågningar via HTTP till HTTPS säkerställer detta att anslutningar alltid har den extra säkerheten hos SSL förutsatt att en lyckad anslutning har skett. HSTS kan antingen konfigureras med :setting:`SECURE_HSTS_SECONDS`, :setting:`SECURE_HSTS_INCLUDE_SUBDOMAINS`, och :setting:`SECURE_HSTS_PRELOAD`, eller på webbservern."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b4d99f2d0d60a52cd2790c8dcb1f106:l:sv",
+    "source": {
+      "other": "Host header validation"
+    },
+    "target": {
+      "other": "Validering av värdhuvudet"
+    },
+    "previous_target": {
+      "other": "Validering av värdhuvud"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9b7ddd9cd2a94023a1b609d8895c4086:l:sv",
+    "source": {
+      "other": "Django uses the ``Host`` header provided by the client to construct URLs in certain cases. While these values are sanitized to prevent cross-site scripting attacks, a fake ``Host`` value can be used for cross-site request forgery, cache poisoning attacks, and poisoning links in emails."
+    },
+    "target": {
+      "other": "Django använder klientens ``Host``-huvud för att skapa URL:er i vissa fall. Värdet saneras för att förhindra cross-site scripting-attacker, men ett falskt ``Host``-värde kan användas för CSRF-attacker, cacheförgiftning och för att förgifta länkar i e-postmeddelanden."
+    },
+    "previous_target": {
+      "other": "Django använder rubriken ``Host`` som tillhandahålls av klienten för att konstruera URL:er i vissa fall. Dessa värden saneras för att förhindra skriptövergripande attacker, men ett förfalskat ``Host``-värde kan användas för förfalskade begäranden mellan webbplatser, cacheförgiftningsattacker och förgiftning av länkar i e-postmeddelanden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b4b1e182094b56bdef5dc8f355081494:l:sv",
+    "source": {
+      "other": "Because even seemingly-secure web server configurations are susceptible to fake ``Host`` headers, Django validates ``Host`` headers against the :setting:`ALLOWED_HOSTS` setting in the :meth:`django.http.HttpRequest.get_host` method."
+    },
+    "target": {
+      "other": "Även webbserverkonfigurationer som verkar säkra kan vara sårbara för falska ``Host``-huvuden. Därför validerar Django ``Host``-huvuden mot inställningen :setting:`ALLOWED_HOSTS` i metoden :meth:`django.http.HttpRequest.get_host`."
+    },
+    "previous_target": {
+      "other": "Eftersom även till synes säkra webbserverkonfigurationer är mottagliga för förfalskade ``Host``-rubriker validerar Django ``Host``-rubriker mot inställningen :setting:`ALLOWED_HOSTS` i metoden :meth:`django.http.HttpRequest.get_host`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7a2cc42c14ea6a856b515757194d6e27:l:sv",
+    "source": {
+      "other": "For more details see the full :setting:`ALLOWED_HOSTS` documentation."
+    },
+    "target": {
+      "other": "Mer information finns i den fullständiga dokumentationen för :setting:`ALLOWED_HOSTS`."
+    },
+    "previous_target": {
+      "other": "För mer information se den fullständiga :setting:`ALLOWED_HOSTS`-dokumentationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2fbc3d98298757fb730fb60e94ac07d9:l:sv",
+    "source": {
+      "other": "Previous versions of this document recommended configuring your web server to ensure it validates incoming HTTP ``Host`` headers. While this is still recommended, in many common web servers a configuration that seems to validate the ``Host`` header may not in fact do so. For instance, even if Apache is configured such that your Django site is served from a non-default virtual host with the ``ServerName`` set, it is still possible for an HTTP request to match this virtual host and supply a fake ``Host`` header. Thus, Django now requires that you set :setting:`ALLOWED_HOSTS` explicitly rather than relying on web server configuration."
+    },
+    "target": {
+      "other": "I tidigare versioner av det här dokumentet rekommenderades att webbservern konfigureras för att validera inkommande HTTP-``Host``-huvuden. Det rekommenderas fortfarande, men på många vanliga webbservrar garanterar en konfiguration som ser ut att validera ``Host``-huvudet inte att det faktiskt sker. Även om Apache exempelvis konfigureras så att Django-webbplatsen körs på en virtuell värd som inte är standard och har ``ServerName`` angivet, kan en HTTP-begäran ändå matcha den virtuella värden och innehålla ett falskt ``Host``-huvud. Django kräver därför att du uttryckligen anger :setting:`ALLOWED_HOSTS` i stället för att förlita dig på webbserverns konfiguration."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner av detta dokument rekommenderades att konfigurera webbservern så att den validerar inkommande HTTP ``Host``-rubriker. Detta rekommenderas fortfarande, men i många vanliga webbservrar kanske en konfiguration som verkar validera ``Host``-rubriken inte gör det i själva verket. Till exempel, även om Apache är konfigurerad så att din Django-webbplats serveras från en virtuell värd som inte är standard med inställningen ``ServerName``, är det fortfarande möjligt för en HTTP-begäran att matcha denna virtuella värd och leverera en falsk ``Host``-rubrik. Därför kräver Django nu att du ställer in :setting:`ALLOWED_HOSTS` uttryckligen snarare än att förlita dig på webbserverns konfiguration."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41e830dd8c666dc08324230176150bdf:l:sv",
+    "source": {
+      "other": "Additionally, Django requires you to explicitly enable support for the ``X-Forwarded-Host`` header (via the :setting:`USE_X_FORWARDED_HOST` setting) if your configuration requires it."
+    },
+    "target": {
+      "other": "Om konfigurationen kräver det måste du även uttryckligen aktivera stöd för ``X-Forwarded-Host``-huvudet med inställningen :setting:`USE_X_FORWARDED_HOST`."
+    },
+    "previous_target": {
+      "other": "Dessutom kräver Django att du uttryckligen aktiverar stöd för rubriken ``X-Forwarded-Host`` (via inställningen :setting:`USE_X_FORWARDED_HOST`) om din konfiguration kräver det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9100d8dd0472adabbddadb76163f47f1:l:sv",
+    "source": {
+      "other": "Referrer policy"
+    },
+    "target": {
+      "other": "Policy för hänvisande sida"
+    },
+    "previous_target": {
+      "other": "Policy för hänvisare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:46f61a764352c6472121ed03299d3ef5:l:sv",
+    "source": {
+      "other": "Browsers use the ``Referer`` header as a way to send information to a site about how users got there. By setting a *Referrer Policy* you can help to protect the privacy of your users, restricting under which circumstances the ``Referer`` header is set. See :ref:`the referrer policy section of the security middleware reference <referrer-policy>` for details."
+    },
+    "target": {
+      "other": "Webbläsare använder HTTP-huvudet ``Referer`` för att berätta för en webbplats hur användare kom dit. Med en *Referrer Policy* kan du skydda användarnas integritet genom att begränsa när ``Referer``-huvudet anges. Mer information finns i :ref:`avsnittet om Referrer Policy i referensen för säkerhetsmellanprogrammet <referrer-policy>`."
+    },
+    "previous_target": {
+      "other": "Webbläsare använder rubriken ``Referer`` som ett sätt att skicka information till en webbplats om hur användarna kom dit. Genom att ställa in en *Referrer Policy* kan du hjälpa till att skydda dina användares integritet genom att begränsa under vilka omständigheter rubriken ``Referer`` ställs in. Se :ref:`the referrer policy section of the security middleware reference <referrer-policy>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c912d808209db426d0e1a6916c6d95e7:l:sv",
+    "source": {
+      "other": "Cross-origin opener policy"
+    },
+    "target": {
+      "other": "Policy för fönsteröppnare mellan olika ursprung"
+    },
+    "previous_target": {
+      "other": "Policy för öppning av Cross-origin"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4c8770c97b6b46e1d4eb26923b0c423c:l:sv",
+    "source": {
+      "other": "The cross-origin opener policy (COOP) header allows browsers to isolate a top-level window from other documents by putting them in a different context group so that they cannot directly interact with the top-level window. If a document protected by COOP opens a cross-origin popup window, the popup’s ``window.opener`` property will be ``null``. COOP protects against cross-origin attacks. See :ref:`the cross-origin opener policy section of the security middleware reference <cross-origin-opener-policy>` for details."
+    },
+    "target": {
+      "other": "Med HTTP-huvudet Cross-Origin Opener Policy (COOP) kan webbläsaren isolera ett toppnivåfönster från andra dokument genom att placera dem i olika kontextgrupper. Då kan dokumenten inte interagera direkt med toppnivåfönstret. Om ett COOP-skyddat dokument öppnar ett popup-fönster från ett annat ursprung är popup-fönstrets egenskap ``window.opener`` ``null``. COOP skyddar mot attacker mellan olika ursprung. Mer information finns i :ref:`avsnittet om Cross-Origin Opener Policy i referensen för säkerhetsmellanprogrammet <cross-origin-opener-policy>`."
+    },
+    "previous_target": {
+      "other": "Med rubriken COOP (Cross-origin Opener Policy) kan webbläsare isolera ett toppfönster från andra dokument genom att placera dem i en annan kontextgrupp så att de inte kan interagera direkt med toppfönstret. Om ett dokument som skyddas av COOP öppnar ett popup-fönster med ursprung i andra länder, kommer popup-fönstrets egenskap ``window.opener`` att vara ``null``. COOP skyddar mot cross-origin-attacker. Se :ref:`the cross-origin opener policy section of the security middleware reference <cross-origin-opener-policy>` för detaljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9b7d97d8b3a1fe1fbf999cfa52b2093:l:sv",
+    "source": {
+      "other": "Cross-origin resource sharing (CORS)"
+    },
+    "target": {
+      "other": "Resursdelning mellan olika ursprung (CORS)"
+    },
+    "previous_target": {
+      "other": "Resursdelning mellan olika ursprung (CORS)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e02e730457ec95cecad1f5f730a4e604:l:sv",
+    "source": {
+      "other": "Cross-Origin Resource Sharing (CORS) controls which origins are permitted to access resources from your site via the browser. Django does not include built-in support for CORS headers."
+    },
+    "target": {
+      "other": "Cross-Origin Resource Sharing (CORS) styr vilka ursprung som får komma åt webbplatsens resurser via webbläsaren. Django har inget inbyggt stöd för CORS-huvuden."
+    },
+    "previous_target": {
+      "other": "Cross-Origin Resource Sharing (CORS) styr vilka ursprung som får åtkomst till resurser från din webbplats via webbläsaren. Django har inte inbyggt stöd för CORS-rubriker."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f3f10adbfdce1566ace7e8fd5fea536:l:sv",
+    "source": {
+      "other": "Django has a vibrant ecosystem. There are CORS and middleware solutions highlighted on the `Community Ecosystem`_ page. The Django Packages `Security grid`_ has even more options for you!"
+    },
+    "target": {
+      "other": "Django har ett aktivt ekosystem. På sidan `Community Ecosystem`_ finns tips om CORS-lösningar och mellanprogram. I Django Packages `Security grid`_ finns ännu fler alternativ."
+    },
+    "previous_target": {
+      "other": "Django har ett livfullt ekosystem. På sidan `Community Ecosystem`_ finns CORS- och middlewarelösningar. Django Packages `Security grid`_ erbjuder ännu fler alternativ!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9b6d14cb4fecd98d9461039f3b9870b2:l:sv",
+    "source": {
+      "other": "Similar to the :ref:`CSRF limitations <csrf-limitations>` requiring a site to be deployed such that untrusted users don't have access to any subdomains, :mod:`django.contrib.sessions` also has limitations. See :ref:`the session topic guide section on security <topics-session-security>` for details."
+    },
+    "target": {
+      "other": "Precis som :ref:`CSRF-skyddet har begränsningar <csrf-limitations>` om webbplatsen konfigureras så att obetrodda användare inte får åtkomst till några underdomäner, har även :mod:`django.contrib.sessions` begränsningar. Mer information finns i :ref:`avsnittet om säkerhet i dokumentationen om sessioner <topics-session-security>`."
+    },
+    "previous_target": {
+      "other": "I likhet med :ref:`CSRF limitations <csrf-limitations>` som kräver att en webbplats distribueras så att icke betrodda användare inte har tillgång till några underdomäner, har :mod:`django.contrib.sessions` också begränsningar. Se :ref:`avsnittet om säkerhet i sessionens ämnesguide <topics-session-security>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:01cb39d29a3e0badcb4cdf187cc439a0:l:sv",
+    "source": {
+      "other": "User-uploaded content"
+    },
+    "target": {
+      "other": "Innehåll som användare laddar upp"
+    },
+    "previous_target": {
+      "other": "Innehåll som laddats upp av användare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2206dd387a039ac06b9cace2e6027246:l:sv",
+    "source": {
+      "other": "Consider :ref:`serving static files from a cloud service or CDN <staticfiles-from-cdn>` to avoid some of these issues."
+    },
+    "target": {
+      "other": "Överväg att :ref:`leverera statiska filer från en molntjänst eller ett CDN <staticfiles-from-cdn>` för att undvika en del av problemen."
+    },
+    "previous_target": {
+      "other": "Överväg att :ref:`servera statiska filer från en molntjänst eller CDN <staticfiles-from-cdn>` för att undvika några av dessa problem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8066d6ec28204432723dbad0554a1d33:l:sv",
+    "source": {
+      "other": "If your site accepts file uploads, it is strongly advised that you limit these uploads in your web server configuration to a reasonable size in order to prevent denial of service (DOS) attacks. In Apache, this can be easily set using the LimitRequestBody_ directive. You should not rely solely on :setting:`DATA_UPLOAD_MAX_MEMORY_SIZE` nor :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`."
+    },
+    "target": {
+      "other": "Om webbplatsen tar emot filer bör du begränsa filstorleken till en rimlig nivå i webbserverns konfiguration för att förebygga överbelastningsattacker (DoS). I Apache gör du det enkelt med direktivet LimitRequestBody_. Förlita dig inte enbart på :setting:`DATA_UPLOAD_MAX_MEMORY_SIZE` eller :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`."
+    },
+    "previous_target": {
+      "other": "Om webbplatsen tar emot filuppladdningar rekommenderas starkt att begränsa dessa till en rimlig storlek i webbserverkonfigurationen för att förebygga överbelastningsangrepp (DoS). I Apache kan detta enkelt anges med direktivet LimitRequestBody_. Du bör inte enbart förlita dig på :setting:`DATA_UPLOAD_MAX_MEMORY_SIZE` eller :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7dbadf0b29f0c1c6d8053815e3100875:l:sv",
+    "source": {
+      "other": "If you are serving your own static files, be sure that handlers like Apache's ``mod_php``, which would execute static files as code, are disabled. You don't want users to be able to execute arbitrary code by uploading and requesting a specially crafted file."
+    },
+    "target": {
+      "other": "Om du levererar dina egna statiska filer ska du inaktivera hanterare som Apaches ``mod_php``, som annars kan köra de statiska filerna som kod. Användare ska inte kunna köra godtycklig kod genom att ladda upp och begära en specialkonstruerad fil."
+    },
+    "previous_target": {
+      "other": "Om du serverar dina egna statiska filer måste du se till att hanterare som Apaches ``mod_php``, som skulle exekvera statiska filer som kod, är inaktiverade. Du vill inte att användare ska kunna exekvera godtycklig kod genom att ladda upp och begära en speciellt utformad fil."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:acac9b3efae867cfa6390f318aaa73f8:l:sv",
+    "source": {
+      "other": "Django's media upload handling poses some vulnerabilities when that media is served in ways that do not follow security best practices. Specifically, an HTML file can be uploaded as an image if that file contains a valid PNG header followed by malicious HTML. This file will pass verification of the library that Django uses for :class:`~django.db.models.ImageField` image processing (Pillow). When this file is subsequently displayed to a user, it may be displayed as HTML depending on the type and configuration of your web server."
+    },
+    "target": {
+      "other": "Djangos hantering av medieuppladdningar kan medföra vissa säkerhetsrisker om filerna levereras på ett sätt som inte följer säkerhetsrekommendationerna. En HTML-fil kan till exempel laddas upp som en bild om den innehåller en giltig PNG-header följd av skadlig HTML-kod. Då godkänner biblioteket Pillow, som Django använder för bildbehandling i :class:`~django.db.models.ImageField`, filen. När filen senare visas för en användare kan webbserverns typ- och konfigurationsinställningar göra att den tolkas som HTML."
+    },
+    "previous_target": {
+      "other": "Djangos hantering av uppladdning av media utgör vissa sårbarheter när media serveras på sätt som inte följer bästa praxis för säkerhet. Specifikt kan en HTML-fil laddas upp som en bild om filen innehåller en giltig PNG-header följt av skadlig HTML. Den här filen kommer att klara verifiering av det bibliotek som Django använder för :class:`~django.db.models.ImageField` bildbehandling (Pillow). När den här filen sedan visas för en användare kan den visas som HTML beroende på typ och konfiguration av din webbserver."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3d4e3b22ab4fa3f483a7044f4a16e778:l:sv",
+    "source": {
+      "other": "No bulletproof technical solution exists at the framework level to safely validate all user uploaded file content, however, there are some other steps you can take to mitigate these attacks:"
+    },
+    "target": {
+      "other": "Det finns ingen helt säker teknisk lösning på ramverksnivå för att validera allt filinnehåll som användare laddar upp. Du kan dock vidta följande åtgärder för att minska risken för sådana attacker:"
+    },
+    "previous_target": {
+      "other": "Det finns ingen skottsäker teknisk lösning på ramverksnivå för att på ett säkert sätt validera allt filinnehåll som laddas upp av användaren, men det finns några andra åtgärder du kan vidta för att mildra dessa attacker:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:04d2af44cb3c57c3d958f975f8507d30:l:sv",
+    "source": {
+      "other": "One class of attacks can be prevented by always serving user uploaded content from a distinct top-level or second-level domain. This prevents any exploit blocked by `same-origin policy`_ protections such as cross site scripting. For example, if your site runs on ``example.com``, you would want to serve uploaded content (the :setting:`MEDIA_URL` setting) from something like ``usercontent-example.com``. It's *not* sufficient to serve content from a subdomain like ``usercontent.example.com``."
+    },
+    "target": {
+      "other": "En typ av attacker kan förhindras genom att alltid leverera användaruppladdat innehåll från en separat toppdomän eller andranivådomän. Det förhindrar angrepp som skyddas mot av `same-origin policy`_, till exempel cross-site scripting. Om webbplatsen exempelvis finns på ``example.com`` bör uppladdat innehåll (inställningen :setting:`MEDIA_URL`) levereras från en domän som ``usercontent-example.com``. Det räcker *inte* att använda en underdomän som ``usercontent.example.com``."
+    },
+    "previous_target": {
+      "other": "En klass av attacker kan förhindras genom att alltid servera innehåll som laddats upp av användaren från en separat toppdomän eller andra nivådomän. Detta förhindrar alla typer av attacker som blockeras av \"samma-ursprungs-policy\"-skydd, t.ex. cross site scripting. Om din webbplats till exempel körs på ``example.com``, skulle du vilja servera uppladdat innehåll (inställningen :setting:`MEDIA_URL`) från något i stil med ``usercontent-example.com``. Det är *inte* tillräckligt att servera innehåll från en underdomän som ``usercontent.example.com``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a6ee80cad2c9a75bf6aa113cc680aee6:l:sv",
+    "source": {
+      "other": "Form Submissions"
+    },
+    "target": {
+      "other": "Formulärinskick"
+    },
+    "previous_target": {
+      "other": "Formulärinsändningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:13fa0287eb21807a21e761f8bc85aa33:l:sv",
+    "source": {
+      "other": "Form submissions containing files are not limited by :setting:`DATA_UPLOAD_MAX_MEMORY_SIZE`. Under ASGI, the entire request may be spooled to disk before any file size validation is performed. It is strongly advised that you limit the maximum request body size in your web server configuration to prevent denial of service (DOS) attacks."
+    },
+    "target": {
+      "other": "Formulärinskick som innehåller filer begränsas inte av :setting:`DATA_UPLOAD_MAX_MEMORY_SIZE`. Med ASGI kan hela begäran skrivas till disk innan filstorleken kontrolleras. Begränsa därför den största tillåtna storleken på begärandekroppen i webbserverns konfiguration för att förebygga överbelastningsattacker (DoS)."
+    },
+    "previous_target": {
+      "other": "Formulärinskick som innehåller filer begränsas inte av :setting:`DATA_UPLOAD_MAX_MEMORY_SIZE`. Under ASGI kan hela begäran buffras till disk innan någon kontroll av filstorlek utförs. Det rekommenderas starkt att begränsa maximal storlek på begärandetexten i webbserverkonfigurationen för att förebygga överbelastningsangrepp (DoS)."
+    },
+    "readback_verified": true
   }
 ]
