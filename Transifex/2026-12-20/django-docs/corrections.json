@@ -174989,5 +174989,317 @@
       "other": ":class:`~django.db.models.ManyToManyField`-fält accepterar också ett antal extra argument som förklaras i :ref:`modellfältets referens <manytomany-arguments>`. Dessa alternativ hjälper till att definiera hur relationen ska fungera; alla är valfria."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1dbbf43e42a856e43eb2911af0bb4a04:l:sv",
+    "source": {
+      "other": "Extra fields on many-to-many relationships"
+    },
+    "target": {
+      "other": "Extra fält i många-till-många-relationer"
+    },
+    "previous_target": {
+      "other": "Extra fält i många-till-många-relationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3573133f7444d795b8e5edefbf2d79e9:l:sv",
+    "source": {
+      "other": "When you're only dealing with many-to-many relationships such as mixing and matching pizzas and toppings, a standard :class:`~django.db.models.ManyToManyField` is all you need. However, sometimes you may need to associate data with the relationship between two models."
+    },
+    "target": {
+      "other": "För enkla många-till-många-relationer, till exempel mellan pizzor och toppings, räcker ett vanligt :class:`~django.db.models.ManyToManyField`. Ibland behöver du dock koppla ytterligare data till relationen mellan två modeller."
+    },
+    "previous_target": {
+      "other": "När du bara har att göra med många-till-många-relationer som att blanda och matcha pizzor och pålägg, är en standard :class:`~django.db.models.ManyToManyField` allt du behöver. Ibland kan du dock behöva associera data med relationen mellan två modeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d277270a3a3d7acf272a00fc0dcf7b3:l:sv",
+    "source": {
+      "other": "For these situations, Django allows you to specify the model that will be used to govern the many-to-many relationship. You can then put extra fields on the intermediate model. The intermediate model is associated with the :class:`~django.db.models.ManyToManyField` using the :attr:`through <ManyToManyField.through>` argument to point to the model that will act as an intermediary. For our musician example, the code would look something like this::"
+    },
+    "target": {
+      "other": "Django låter dig ange en modell som hanterar många-till-många-relationen. Du kan sedan lägga till fält i mellanmodellen. Koppla mellanmodellen till :class:`~django.db.models.ManyToManyField` med argumentet :attr:`through <ManyToManyField.through>`. I vårt exempel med musiker kan koden se ut så här::"
+    },
+    "previous_target": {
+      "other": "För dessa situationer tillåter Django dig att ange den modell som ska användas för att styra förhållandet många-till-många. Du kan sedan lägga till extra fält på den mellanliggande modellen. Den mellanliggande modellen är associerad med :class:`~django.db.models.ManyToManyField` med :attr:`through <ManyToManyField.through>` argumentet för att peka på den modell som kommer att fungera som en mellanhand. För vårt musikexempel skulle koden se ut ungefär så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:29da11aca057eb7c794ecbb207a501ab:l:sv",
+    "source": {
+      "other": "When you set up the intermediary model, you explicitly specify foreign keys to the models that are involved in the many-to-many relationship. This explicit declaration defines how the two models are related."
+    },
+    "target": {
+      "other": "I mellanmodellen anger du uttryckligen främmande nycklar till modellerna i många-till-många-relationen. Det visar hur modellerna är relaterade."
+    },
+    "previous_target": {
+      "other": "När du konfigurerar den mellanliggande modellen anger du uttryckligen främmande nycklar till de modeller som är involverade i förhållandet många-till-många. Denna uttryckliga deklaration definierar hur de två modellerna är relaterade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f258fc4d5294659ad630668fa7e065f4:l:sv",
+    "source": {
+      "other": "If you don't want multiple associations between the same instances, add a :class:`~django.db.models.UniqueConstraint` including the ``from`` and ``to`` fields. Django's automatically generated many-to-many tables include such a constraint."
+    },
+    "target": {
+      "other": "Om samma instanser inte ska kunna kopplas ihop flera gånger lägger du till en :class:`~django.db.models.UniqueConstraint` som omfattar fälten ``from`` och ``to``. Djangos automatiskt skapade många-till-många-tabeller innehåller en sådan begränsning."
+    },
+    "previous_target": {
+      "other": "Om du inte vill ha flera associationer mellan samma instanser, lägg till en :class:`~django.db.models.UniqueConstraint` som inkluderar fälten ``from`` och ``to``. Djangos automatiskt genererade many-to-many-tabeller innehåller en sådan begränsning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:226f4547182769230f536d6c3f5b3830:l:sv",
+    "source": {
+      "other": "There are a few restrictions on the intermediate model:"
+    },
+    "target": {
+      "other": "Mellanmodellen har några begränsningar:"
+    },
+    "previous_target": {
+      "other": "Det finns några begränsningar för den mellanliggande modellen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bc7816c452239cdbe47c71e4350fdbb4:l:sv",
+    "source": {
+      "other": "Your intermediate model must contain one - and *only* one - foreign key to the source model (this would be ``Group`` in our example), or you must explicitly specify the foreign keys Django should use for the relationship using :attr:`ManyToManyField.through_fields <ManyToManyField.through_fields>`. If you have more than one foreign key and ``through_fields`` is not specified, a validation error will be raised. A similar restriction applies to the foreign key to the target model (this would be ``Person`` in our example)."
+    },
+    "target": {
+      "other": "Mellanmodellen måste innehålla en, och *endast* en, främmande nyckel till källmodellen (``Group`` i exemplet). Alternativt anger du uttryckligen vilka främmande nycklar Django ska använda med :attr:`ManyToManyField.through_fields <ManyToManyField.through_fields>`. Om det finns flera främmande nycklar och ``through_fields`` inte har angetts uppstår ett valideringsfel. En motsvarande begränsning gäller den främmande nyckeln till målmodellen (``Person`` i exemplet)."
+    },
+    "previous_target": {
+      "other": "Din mellanliggande modell måste innehålla en - och *endast* en - främmande nyckel till källmodellen (detta skulle vara ``Group`` i vårt exempel), eller så måste du uttryckligen ange de främmande nycklar som Django ska använda för relationen med :attr:`ManyToManyField.through_fields <ManyToManyField.through_fields>`. Om du har mer än en främmande nyckel och ``through_fields`` inte anges, kommer ett valideringsfel att uppstå. En liknande begränsning gäller för den främmande nyckeln till målmodellen (detta skulle vara ``Person`` i vårt exempel)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:60be152f5c66927fdb145d818253efc3:l:sv",
+    "source": {
+      "other": "For a model which has a many-to-many relationship to itself through an intermediary model, two foreign keys to the same model are permitted, but they will be treated as the two (different) sides of the many-to-many relationship. If :attr:`~.ManyToManyField.through_fields` is not specified, the first foreign key will be taken to represent the source side of the ``ManyToManyField``, while the second will be taken to represent the target side. If there are *more* than two foreign keys though, you must specify :attr:`~.ManyToManyField.through_fields` to explicitly indicate which foreign keys to use, otherwise a validation error will be raised."
+    },
+    "target": {
+      "other": "Om en modell har en många-till-många-relation till sig själv via en mellanmodell får mellanmodellen ha två främmande nycklar till samma modell. De behandlas som relationens två olika sidor. Om :attr:`~.ManyToManyField.through_fields` inte anges används den första nyckeln för källsidan av ``ManyToManyField`` och den andra för målsidan. Om det finns *fler* än två främmande nycklar måste du ange :attr:`~.ManyToManyField.through_fields` för att tala om vilka som ska användas. Annars uppstår ett valideringsfel."
+    },
+    "previous_target": {
+      "other": "För en modell som har ett många-till-många-förhållande till sig själv via en mellanliggande modell, är två främmande nycklar till samma modell tillåtna, men de kommer att behandlas som de två (olika) sidorna av många-till-många-förhållandet. Om :attr:`~.ManyToManyField.through_fields` inte anges, kommer den första främmande nyckeln att anses representera källsidan av ``ManyToManyField``, medan den andra kommer att anses representera målsidan. Om det finns *mer* än två främmande nycklar måste du dock ange :attr:`~.ManyToManyField.through_fields` för att uttryckligen ange vilka främmande nycklar som ska användas, annars kommer ett valideringsfel att uppstå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e45a5140b127d7452dc3daa4d148a72b:l:sv",
+    "source": {
+      "other": "Now that you have set up your :class:`~django.db.models.ManyToManyField` to use your intermediary model (``Membership``, in this case), you're ready to start creating some many-to-many relationships. You do this by creating instances of the intermediate model:"
+    },
+    "target": {
+      "other": "När :class:`~django.db.models.ManyToManyField` har konfigurerats att använda mellanmodellen (i det här fallet ``Membership``) kan du skapa många-till-många-relationer genom att skapa instanser av mellanmodellen:"
+    },
+    "previous_target": {
+      "other": "Nu när du har ställt in din :class:`~django.db.models.ManyToManyField` för att använda din mellanliggande modell (``Membership``, i det här fallet), är du redo att börja skapa några många-till-många-relationer. Du gör detta genom att skapa instanser av den mellanliggande modellen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f96a089caee716ae62f6b85426251011:l:sv",
+    "source": {
+      "other": "You can also use :meth:`~django.db.models.fields.related.RelatedManager.add`, :meth:`~django.db.models.fields.related.RelatedManager.create`, or :meth:`~django.db.models.fields.related.RelatedManager.set` to create relationships, as long as you specify ``through_defaults`` for any required fields:"
+    },
+    "target": {
+      "other": "Du kan också skapa relationer med :meth:`~django.db.models.fields.related.RelatedManager.add`, :meth:`~django.db.models.fields.related.RelatedManager.create` eller :meth:`~django.db.models.fields.related.RelatedManager.set`, förutsatt att du anger ``through_defaults`` för alla obligatoriska fält:"
+    },
+    "previous_target": {
+      "other": "Du kan också använda :meth:`~django.db.models.fields.related.RelatedManager.add`, :meth:`~django.db.models.fields.related.RelatedManager.create` eller :meth:`~django.db.models.fields.related.RelatedManager.set` för att skapa relationer, så länge du anger ``through_defaults`` för alla obligatoriska fält:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b3bfeea13c3976e88edcaa9ed6265f89:l:sv",
+    "source": {
+      "other": "You may prefer to create instances of the intermediate model directly."
+    },
+    "target": {
+      "other": "Du kan även skapa instanser direkt från mellanmodellen."
+    },
+    "previous_target": {
+      "other": "Du kanske föredrar att skapa instanser av den intermediära modellen direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6390111ba0e8293808590fa56b055449:l:sv",
+    "source": {
+      "other": "If the custom through table defined by the intermediate model does not enforce uniqueness on the ``(model1, model2)`` pair, allowing multiple values, the :meth:`~django.db.models.fields.related.RelatedManager.remove` call will remove all intermediate model instances:"
+    },
+    "target": {
+      "other": "Om den anpassade genomgångstabellen som mellanmodellen definierar inte har någon unikhetsbegränsning för paret ``(model1, model2)`` och därför tillåter flera förekomster, tar anropet :meth:`~django.db.models.fields.related.RelatedManager.remove` bort alla instanser av mellanmodellen:"
+    },
+    "previous_target": {
+      "other": "Om den anpassade genomgående tabellen som definieras av den mellanliggande modellen inte upprätthåller unikhet för paret ``(model1, model2)``, och tillåter flera värden, kommer :meth:`~django.db.models.fields.related.RelatedManager.remove`-anropet att ta bort alla mellanliggande modellinstanser:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:29dd6dbdc5400667e3cbbb31bd0ce30f:l:sv",
+    "source": {
+      "other": "The :meth:`~django.db.models.fields.related.RelatedManager.clear` method can be used to remove all many-to-many relationships for an instance:"
+    },
+    "target": {
+      "other": "Använd metoden :meth:`~django.db.models.fields.related.RelatedManager.clear` för att ta bort alla många-till-många-relationer för en instans:"
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~django.db.models.fields.related.RelatedManager.clear` kan användas för att ta bort alla många-till-många-relationer för en instans:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:80631a34e87c8f25edc432a132dcf980:l:sv",
+    "source": {
+      "other": "Once you have established the many-to-many relationships, you can issue queries. Just as with normal many-to-many relationships, you can query using the attributes of the many-to-many-related model:"
+    },
+    "target": {
+      "other": "När många-till-många-relationerna har skapats kan du ställa frågor. Precis som för vanliga många-till-många-relationer kan du använda attributen i den relaterade modellen:"
+    },
+    "previous_target": {
+      "other": "När du har etablerat många-till-många-relationerna kan du ställa frågor. Precis som med vanliga many-to-many-relationer kan du ställa frågor med hjälp av attributen i den many-to-many-relaterade modellen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4f0949ed9067b53ec33b1a46668e8e8:l:sv",
+    "source": {
+      "other": "As you are using an intermediate model, you can also query on its attributes:"
+    },
+    "target": {
+      "other": "Eftersom du använder en mellanmodell kan du också ställa frågor utifrån dess attribut:"
+    },
+    "previous_target": {
+      "other": "Eftersom du använder en intermediär modell kan du också ställa frågor om dess attribut:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:06ec342373b08159c31d662cd66a94f8:l:sv",
+    "source": {
+      "other": "If you need to access a membership's information you may do so by directly querying the ``Membership`` model:"
+    },
+    "target": {
+      "other": "Du kan hämta information om ett medlemskap genom att fråga direkt mot modellen ``Membership``:"
+    },
+    "previous_target": {
+      "other": "Om du behöver få tillgång till information om ett medlemskap kan du göra det genom att direkt fråga efter modellen ``Membership``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:395c0130f9b0d7cd244f362c83b7608f:l:sv",
+    "source": {
+      "other": "Another way to access the same information is by querying the :ref:`many-to-many reverse relationship<m2m-reverse-relationships>` from a ``Person`` object:"
+    },
+    "target": {
+      "other": "Du kan också hämta samma information genom att fråga via :ref:`den omvända många-till-många-relationen <m2m-reverse-relationships>` från ett ``Person``-objekt:"
+    },
+    "previous_target": {
+      "other": "Ett annat sätt att komma åt samma information är genom att fråga :ref:`many-to-many reverse relationship<m2m-reverse-relationships>` från ett ``Person``-objekt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:605fbe8c5d644a8dcdc73909c8bad8d4:l:sv",
+    "source": {
+      "other": "To define a one-to-one relationship, use :class:`~django.db.models.OneToOneField`. You use it just like any other ``Field`` type: by including it as a class attribute of your model."
+    },
+    "target": {
+      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-till-en-relation. Precis som andra typer av ``Field`` lägger du till den som ett klassattribut i modellen."
+    },
+    "previous_target": {
+      "other": "För att definiera en en-till-en-relation använder du :class:`~django.db.models.OneToOneField`. Du använder den precis som alla andra ``Field``-typer: genom att inkludera den som ett klassattribut i din modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f8d256c8937b1bd7d0b632cb3f197aec:l:sv",
+    "source": {
+      "other": "This is most useful on the primary key of an object when that object \"extends\" another object in some way."
+    },
+    "target": {
+      "other": "Det är särskilt användbart som primärnyckel för ett objekt som på något sätt ”utökar” ett annat objekt."
+    },
+    "previous_target": {
+      "other": "Detta är mest användbart på primärnyckeln för ett objekt när det objektet \"utvidgar\" ett annat objekt på något sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93ff3fe5ab2c5c3bb678a8c2c2521c59:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.OneToOneField` requires a positional argument: the class to which the model is related."
+    },
+    "target": {
+      "other": ":class:`~django.db.models.OneToOneField` kräver ett positionsargument: klassen som modellen ska relateras till."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.OneToOneField` kräver ett positionsargument: den klass som modellen är relaterad till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f392928e181c6c1fc851779a07afe49e:l:sv",
+    "source": {
+      "other": "For example, if you were building a database of \"places\", you would build pretty standard stuff such as address, phone number, etc. in the database. Then, if you wanted to build a database of restaurants on top of the places, instead of repeating yourself and replicating those fields in the ``Restaurant`` model, you could make ``Restaurant`` have a :class:`~django.db.models.OneToOneField` to ``Place`` (because a restaurant \"is a\" place; in fact, to handle this you'd typically use :ref:`inheritance <model-inheritance>`, which involves an implicit one-to-one relation)."
+    },
+    "target": {
+      "other": "Om du till exempel skapar en databas med platser lägger du in vanliga uppgifter som adress och telefonnummer. Om du sedan vill beskriva restauranger på dessa platser kan du koppla ``Restaurant`` till ``Place`` med :class:`~django.db.models.OneToOneField`, i stället för att duplicera fälten i ``Restaurant``. En restaurang ”är” en plats. Vanligtvis använder du :ref:`arv <model-inheritance>` för detta, vilket innebär en implicit en-till-en-relation."
+    },
+    "previous_target": {
+      "other": "Till exempel, om du byggde en databas med \"platser\", skulle du bygga ganska standard saker som adress, telefonnummer, etc. i databasen. Sedan, om du vill bygga en databas med restauranger ovanpå platserna, istället för att upprepa dig själv och replikera dessa fält i ``Restaurant``-modellen, kan du göra ``Restaurant`` har en :class:`~django.db.models.OneToOneField` till ``Place`` (eftersom en restaurang \"är en\" plats; i själva verket, för att hantera detta skulle du vanligtvis använda :ref:`arv <model-inheritance>`, vilket innebär en implicit en-till-en-relation)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:db84dafb9a230f1e5b8f6de504cb47a1:l:sv",
+    "source": {
+      "other": "As with :class:`~django.db.models.ForeignKey`, a :ref:`recursive relationship <recursive-relationships>` can be defined and :ref:`references to as-yet undefined models <lazy-relationships>` can be made."
+    },
+    "target": {
+      "other": "Precis som med :class:`~django.db.models.ForeignKey` kan du definiera en :ref:`rekursiv relation <recursive-relationships>` och :ref:`hänvisa till ännu odefinierade modeller <lazy-relationships>`."
+    },
+    "previous_target": {
+      "other": "Precis som med :class:`~django.db.models.ForeignKey` kan en :ref:`rekursiv relation <recursive-relationships>` definieras och :ref:`referenser till ännu odefinierade modeller <lazy-relationships>` kan göras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc500e0e59aa7c161108e40740780039:l:sv",
+    "source": {
+      "other": "See the :doc:`One-to-one relationship model example </topics/db/examples/one_to_one>` for a full example."
+    },
+    "target": {
+      "other": "Ett fullständigt exempel finns i :doc:`exemplet på en en-till-en-relation </topics/db/examples/one_to_one>`."
+    },
+    "previous_target": {
+      "other": "Se :doc:`Exempel på modell för en-till-en-relation </topics/db/examples/one_to_one>` för ett fullständigt exempel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c4b8f5c9b5eb7abdbb19a26231113f21:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.OneToOneField` fields also accept an optional :attr:`~django.db.models.OneToOneField.parent_link` argument."
+    },
+    "target": {
+      "other": "Fält av typen :class:`~django.db.models.OneToOneField` kan även ta det valfria argumentet :attr:`~django.db.models.OneToOneField.parent_link`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.db.models.OneToOneField`-fält accepterar också ett valfritt :attr:`~django.db.models.OneToOneField.parent_link`-argument."
+    },
+    "readback_verified": true
   }
 ]
