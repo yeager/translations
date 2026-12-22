@@ -27,3 +27,7 @@ Preflight API snapshots, source catalogs, prior Swedish catalogs, full candidate
 ## Blocker / next step
 
 No upload was attempted with a token for the wrong Weblate host. The candidates are locally validated, but server upload and post-upload readback remain pending a ScummVM Weblate sign-in/API credential. Do not mark the work complete on the server until both components are uploaded and their exported server files compare byte-for-byte to the reviewed candidates.
+
+## Review archive
+
+The 32 review artifacts are stored in `yeager/translations` at `Review-archive/ScummVM/2026-12-22/`. Archive commit: `41a93f580aa85705856358e602651d888d86eb1e`.
