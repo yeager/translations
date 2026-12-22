@@ -157205,5 +157205,317 @@
       "other": "Om du startar ett nytt projekt kan du ställa in en anpassad användarmodell som beter sig identiskt med standardanvändarmodellen genom att underklassa :class:`~django.contrib.auth.models.AbstractUser`::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:adcd2d88a964e125d7b4ef32643ba533:l:sv",
+    "source": {
+      "other": "Don't forget to point :setting:`AUTH_USER_MODEL` to it. Do this before creating any migrations or running ``manage.py migrate`` for the first time."
+    },
+    "target": {
+      "other": "Glöm inte att ange den här modellen i :setting:`AUTH_USER_MODEL`. Gör det innan du skapar några migreringar eller kör ``manage.py migrate`` första gången."
+    },
+    "previous_target": {
+      "other": "Glöm inte att peka :setting:`AUTH_USER_MODEL` till den. Gör detta innan du skapar några migreringar eller kör ``manage.py migrate`` för första gången."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:467ead6472253517a209accbe49a7a8a:l:sv",
+    "source": {
+      "other": "Also, register the model in the app's ``admin.py``::"
+    },
+    "target": {
+      "other": "Registrera också modellen i appens ``admin.py``::"
+    },
+    "previous_target": {
+      "other": "Registrera också modellen i appens ``admin.py``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:37cc0b0a7832a431754ff04223ddb125:l:sv",
+    "source": {
+      "other": "Changing to a custom user model mid-project"
+    },
+    "target": {
+      "other": "Byt till en anpassad användarmodell mitt i projektet"
+    },
+    "previous_target": {
+      "other": "Byte till en anpassad användarmodell mitt i projektet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4592fe968b9d2db2835422acfc84cc3:l:sv",
+    "source": {
+      "other": "Changing :setting:`AUTH_USER_MODEL` after you've created database tables is possible, but can be complex, since it affects foreign keys and many-to-many relationships, for example."
+    },
+    "target": {
+      "other": "Det går att ändra :setting:`AUTH_USER_MODEL` efter att databastabellerna har skapats, men det kan vara komplicerat eftersom ändringen till exempel påverkar främmande nycklar och många-till-många-relationer."
+    },
+    "previous_target": {
+      "other": "Det är möjligt att ändra :setting:`AUTH_USER_MODEL` efter att du har skapat databastabeller, men det kan vara komplicerat eftersom det påverkar t.ex. utländska nycklar och många-till-många-relationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:edbdf68eb19dba3b01c23a897f7fa12e:l:sv",
+    "source": {
+      "other": "This change can't be done automatically and requires manually fixing your schema, moving your data from the old user table, and possibly manually reapplying some migrations. See :ticket:`25313` for an outline of the steps."
+    },
+    "target": {
+      "other": "Ändringen kan inte göras automatiskt. Du måste själv korrigera databasschemat, flytta data från den gamla användartabellen och eventuellt tillämpa vissa migreringar igen. I :ticket:`25313` finns en översikt över stegen."
+    },
+    "previous_target": {
+      "other": "Den här ändringen kan inte göras automatiskt och kräver att du manuellt fixar ditt schema, flyttar dina data från den gamla användartabellen och eventuellt manuellt tillämpar vissa migreringar igen. Se :ticket:`25313` för en översikt över stegen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:081184ec58c9fcd260cd3d4236ee08b1:l:sv",
+    "source": {
+      "other": "Due to limitations of Django's dynamic dependency feature for swappable models, the model referenced by :setting:`AUTH_USER_MODEL` must be created in the first migration of its app (usually called ``0001_initial``); otherwise, you'll have dependency issues."
+    },
+    "target": {
+      "other": "Djangos dynamiska beroendefunktion för utbytbara modeller har vissa begränsningar. Därför måste modellen som anges i :setting:`AUTH_USER_MODEL` skapas i appens första migrering (vanligen ``0001_initial``), annars uppstår beroendeproblem."
+    },
+    "previous_target": {
+      "other": "På grund av begränsningar i Djangos dynamiska beroendefunktion för utbytbara modeller måste den modell som refereras till av :setting:`AUTH_USER_MODEL` skapas i den första migreringen av dess app (vanligtvis kallad ``0001_initial``); annars får du beroendeproblem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a648573b5fda17fd16ecd256d1ce30a5:l:sv",
+    "source": {
+      "other": "In addition, you may run into a ``CircularDependencyError`` when running your migrations as Django won't be able to automatically break the dependency loop due to the dynamic dependency. If you see this error, you should break the loop by moving the models depended on by your user model into a second migration. (You can try making two normal models that have a ``ForeignKey`` to each other and seeing how ``makemigrations`` resolves that circular dependency if you want to see how it's usually done.)"
+    },
+    "target": {
+      "other": "På grund av det dynamiska beroendet kan Django inte automatiskt bryta beroendecykeln. Därför kan du få felet ``CircularDependencyError`` när du kör migreringarna. Om det händer bryter du cykeln genom att flytta modeller som användarmodellen är beroende av till en andra migrering. (Om du vill se hur detta brukar göras kan du skapa två vanliga modeller med varsin ``ForeignKey`` till den andra och se hur ``makemigrations`` löser beroendecykeln.)"
+    },
+    "previous_target": {
+      "other": "Dessutom kan du stöta på ett ``CircularDependencyError`` när du kör dina migreringar eftersom Django inte automatiskt kan bryta beroendeslingan på grund av det dynamiska beroendet. Om du ser det här felet bör du bryta slingan genom att flytta de modeller som din användarmodell är beroende av till en andra migrering. (Du kan prova att skapa två normala modeller som har en ``ForeignKey`` till varandra och se hur ``makemigrations`` löser det cirkulära beroendet om du vill se hur det vanligtvis görs)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3328a69ec69aa193be345723c02453f1:l:sv",
+    "source": {
+      "other": "Reusable apps and ``AUTH_USER_MODEL``"
+    },
+    "target": {
+      "other": "Återanvändbara appar och ``AUTH_USER_MODEL``"
+    },
+    "previous_target": {
+      "other": "Återanvändbara appar och ``AUTH_USER_MODEL``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:00cf8b672cad315bf7e23cfd6d616b21:l:sv",
+    "source": {
+      "other": "Reusable apps shouldn't implement a custom user model. A project may use many apps, and two reusable apps that implemented a custom user model couldn't be used together. If you need to store per user information in your app, use a :class:`~django.db.models.ForeignKey` or :class:`~django.db.models.OneToOneField` to ``settings.AUTH_USER_MODEL`` as described below."
+    },
+    "target": {
+      "other": "Återanvändbara appar bör inte implementera en egen användarmodell. Ett projekt kan använda många appar, och två återanvändbara appar med varsin egen användarmodell skulle inte kunna användas tillsammans. Om appen behöver lagra information per användare använder du en :class:`~django.db.models.ForeignKey` eller :class:`~django.db.models.OneToOneField` till ``settings.AUTH_USER_MODEL``, enligt beskrivningen nedan."
+    },
+    "previous_target": {
+      "other": "Återanvändbara appar bör inte implementera en anpassad användarmodell. Ett projekt kan använda många appar, och två återanvändbara appar som implementerade en anpassad användarmodell kunde inte användas tillsammans. Om du behöver lagra information per användare i din app, använd en :class:`~django.db.models.ForeignKey` eller :class:`~django.db.models.OneToOneField` till ``settings.AUTH_USER_MODEL`` enligt beskrivningen nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ddcbae6b15ffcbe383851a7906283ba5:l:sv",
+    "source": {
+      "other": "Referencing the ``User`` model"
+    },
+    "target": {
+      "other": "Referera till modellen ``User``"
+    },
+    "previous_target": {
+      "other": "Hänvisning till modellen ``User``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c27feacbadd4261f3e83e4573673cb94:l:sv",
+    "source": {
+      "other": "If you reference :class:`~django.contrib.auth.models.User` directly (for example, by referring to it in a foreign key), your code will not work in projects where the :setting:`AUTH_USER_MODEL` setting has been changed to a different user model."
+    },
+    "target": {
+      "other": "Om du refererar direkt till :class:`~django.contrib.auth.models.User`, till exempel i en främmande nyckel, fungerar koden inte i projekt där inställningen :setting:`AUTH_USER_MODEL` har ändrats så att den pekar på en annan användarmodell."
+    },
+    "previous_target": {
+      "other": "Om du refererar till :class:`~django.contrib.auth.models.User` direkt (t.ex. genom att hänvisa till den i en främmande nyckel), kommer din kod inte att fungera i projekt där :setting:`AUTH_USER_MODEL` har ändrats till en annan användarmodell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a1b5a26d6f3bda3ef62b339cf1540a3:l:sv",
+    "source": {
+      "other": "Instead of referring to :class:`~django.contrib.auth.models.User` directly, you should reference the user model using ``django.contrib.auth.get_user_model()``. This method will return the currently active user model -- the custom user model if one is specified, or :class:`~django.contrib.auth.models.User` otherwise."
+    },
+    "target": {
+      "other": "Referera till användarmodellen med ``django.contrib.auth.get_user_model()`` i stället för att använda :class:`~django.contrib.auth.models.User` direkt. Metoden returnerar den aktiva användarmodellen: den anpassade modellen om en sådan har angetts, annars :class:`~django.contrib.auth.models.User`."
+    },
+    "previous_target": {
+      "other": "Istället för att referera till :class:`~django.contrib.auth.models.User` direkt, bör du referera till användarmodellen med ``django.contrib.auth.get_user_model()``. Denna metod returnerar den för närvarande aktiva användarmodellen - den anpassade användarmodellen om en sådan anges, eller :class:`~django.contrib.auth.models.User` annars."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe30f96760716f026c7a7fdea3461d4d:l:sv",
+    "source": {
+      "other": "When you define a foreign key or many-to-many relations to the user model, you should specify the custom model using the :setting:`AUTH_USER_MODEL` setting. For example::"
+    },
+    "target": {
+      "other": "När du skapar en främmande nyckel eller många-till-många-relation till användarmodellen anger du den anpassade modellen med inställningen :setting:`AUTH_USER_MODEL`. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du definierar en främmande nyckel eller många-till-många-relationer till användarmodellen bör du ange den anpassade modellen med hjälp av inställningen :setting:`AUTH_USER_MODEL`. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:521b108914bc1e8b9763a774ce17aae4:l:sv",
+    "source": {
+      "other": "When connecting to signals sent by the user model, you should specify the custom model using the :setting:`AUTH_USER_MODEL` setting. For example::"
+    },
+    "target": {
+      "other": "När du ansluter till signaler som skickas av användarmodellen anger du den anpassade modellen med inställningen :setting:`AUTH_USER_MODEL`. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du ansluter till signaler som skickas av användarmodellen bör du ange den anpassade modellen med hjälp av inställningen :setting:`AUTH_USER_MODEL`. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7037db9621aa0b7fe686e60c09ecf69:l:sv",
+    "source": {
+      "other": "Generally speaking, it's easiest to refer to the user model with the :setting:`AUTH_USER_MODEL` setting in code that's executed at import time, however, it's also possible to call ``get_user_model()`` while Django is importing models, so you could use ``models.ForeignKey(get_user_model(), ...)``."
+    },
+    "target": {
+      "other": "I kod som körs vid import är det oftast enklast att referera till användarmodellen med inställningen :setting:`AUTH_USER_MODEL`. Du kan dock även anropa ``get_user_model()`` medan Django importerar modeller. Då kan du till exempel använda ``models.ForeignKey(get_user_model(), ...)``."
+    },
+    "previous_target": {
+      "other": "Generellt sett är det enklast att hänvisa till användarmodellen med inställningen :setting:`AUTH_USER_MODEL` i kod som körs vid importtillfället, men det är också möjligt att anropa ``get_user_model()`` medan Django importerar modeller, så du kan använda ``models.ForeignKey(get_user_model(), ...)``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f3f1efcf40d8d535cb9c41ddb8a4817d:l:sv",
+    "source": {
+      "other": "If your app is tested with multiple user models, using ``@override_settings(AUTH_USER_MODEL=...)`` for example, and you cache the result of ``get_user_model()`` in a module-level variable, you may need to listen to the  :data:`~django.test.signals.setting_changed` signal to clear the cache. For example::"
+    },
+    "target": {
+      "other": "Om appen testas med flera användarmodeller, till exempel med ``@override_settings(AUTH_USER_MODEL=...)``, och resultatet av ``get_user_model()`` cachas i en variabel på modulnivå kan du behöva lyssna på signalen :data:`~django.test.signals.setting_changed` och tömma cachen. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om din app testas med flera användarmodeller, till exempel med hjälp av ``@override_settings(AUTH_USER_MODEL=...)`` och du cachar resultatet av ``get_user_model()`` i en variabel på modulnivå, kan du behöva lyssna på :data:`~django.test.signals.setting_changed`-signalen för att rensa cacheminnet. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:70d9a76edca8099398e6e55fc7c13208:l:sv",
+    "source": {
+      "other": "Specifying a custom user model"
+    },
+    "target": {
+      "other": "Ange en anpassad användarmodell"
+    },
+    "previous_target": {
+      "other": "Ange en anpassad användarmodell"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4428944630c294e83b348fa9007458fd:l:sv",
+    "source": {
+      "other": "When you start your project with a custom user model, stop to consider if this is the right choice for your project."
+    },
+    "target": {
+      "other": "Om du tänker använda en anpassad användarmodell i ett nytt projekt bör du först fundera på om det är rätt val."
+    },
+    "previous_target": {
+      "other": "När du börjar ditt projekt med en anpassad användarmodell bör du fundera på om det är rätt val för ditt projekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dbb52a3ed826ed113111d873d9e96dd7:l:sv",
+    "source": {
+      "other": "Keeping all user related information in one model removes the need for additional or more complex database queries to retrieve related models. On the other hand, it may be more suitable to store app-specific user information in a model that has a relation with your custom user model. That allows each app to specify its own user data requirements without potentially conflicting or breaking assumptions by other apps. It also means that you would keep your user model as simple as possible, focused on authentication, and following the minimum requirements Django expects custom user models to meet."
+    },
+    "target": {
+      "other": "Om all användarinformation finns i en och samma modell behöver du inte göra extra eller mer komplicerade databasfrågor för att hämta relaterade modeller. Appspecifik användarinformation kan dock passa bättre i en separat modell som är kopplad till den anpassade användarmodellen. Då kan varje app ange sina egna krav på användardata utan att riskera konflikter med antaganden i andra appar. Användarmodellen kan samtidigt hållas enkel och inriktad på autentisering, och uppfylla Djangos minimikrav för anpassade användarmodeller."
+    },
+    "previous_target": {
+      "other": "Om du samlar all användarrelaterad information i en modell behöver du inte göra fler eller mer komplexa databasfrågor för att hämta relaterade modeller. Å andra sidan kan det vara mer lämpligt att lagra appspecifik användarinformation i en modell som har en relation till din anpassade användarmodell. Det gör att varje app kan specificera sina egna krav på användardata utan att potentiellt motverka eller bryta mot antaganden från andra appar. Det innebär också att du håller din användarmodell så enkel som möjligt, fokuserad på autentisering och följer de minimikrav som Django förväntar sig att anpassade användarmodeller ska uppfylla."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:37ace3b502f15fa3705b177ca099e1ce:l:sv",
+    "source": {
+      "other": "If you use the default authentication backend, then your model must have a single unique field that can be used for identification purposes. This can be a username, an email address, or any other unique attribute. A non-unique username field is allowed if you use a custom authentication backend that can support it."
+    },
+    "target": {
+      "other": "Om du använder standardbackend för autentisering måste modellen ha ett enda unikt fält som kan identifiera användaren. Det kan vara ett användarnamn, en e-postadress eller något annat unikt attribut. Fältet för användarnamn behöver inte vara unikt om du använder en anpassad backend för autentisering som stöder det."
+    },
+    "previous_target": {
+      "other": "Om du använder standardbackend för autentisering måste din modell ha ett enda unikt fält som kan användas för identifiering. Detta kan vara ett användarnamn, en e-postadress eller något annat unikt attribut. Ett icke-unikt användarnamnsfält är tillåtet om du använder en anpassad autentiseringsbackend som kan stödja det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d49788188ed1df982e2d30466f8c8a07:l:sv",
+    "source": {
+      "other": "A string describing the name of the field on the user model that is used as the unique identifier. This will usually be a username of some kind, but it can also be an email address, or any other unique identifier. The field *must* be unique (e.g. have ``unique=True`` set in its definition), unless you use a custom authentication backend that can support non-unique usernames."
+    },
+    "target": {
+      "other": "En sträng med namnet på fältet i användarmodellen som används som unik identifierare. Det är vanligtvis någon form av användarnamn, men kan även vara en e-postadress eller annan unik identifierare. Fältet *måste* vara unikt (till exempel genom att ``unique=True`` anges i definitionen), såvida du inte använder en anpassad backend för autentisering som stöder användarnamn som inte är unika."
+    },
+    "previous_target": {
+      "other": "En sträng som beskriver namnet på det fält i användarmodellen som används som unik identifierare. Detta är vanligtvis ett användarnamn av något slag, men det kan också vara en e-postadress eller någon annan unik identifierare. Fältet *måste* vara unikt (t.ex. ha ``unique=True`` inställt i sin definition), såvida du inte använder en anpassad autentiseringsbackend som kan stödja icke-unika användarnamn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ab3c3649416029bad95dcd8e6f69cab:l:sv",
+    "source": {
+      "other": "In the following example, the field ``identifier`` is used as the identifying field::"
+    },
+    "target": {
+      "other": "I följande exempel används fältet ``identifier`` för att identifiera användaren::"
+    },
+    "previous_target": {
+      "other": "I följande exempel används fältet ``identifier`` som identifieringsfält::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1117f069a9bdc21570ca0dd3b77b4d50:l:sv",
+    "source": {
+      "other": "A string describing the name of the email field on the ``User`` model. This value is returned by :meth:`~models.AbstractBaseUser.get_email_field_name`."
+    },
+    "target": {
+      "other": "En sträng med namnet på e-postfältet i modellen ``User``. Värdet returneras av :meth:`~models.AbstractBaseUser.get_email_field_name`."
+    },
+    "previous_target": {
+      "other": "En sträng som beskriver namnet på e-postfältet i modellen ``User``. Detta värde returneras av :meth:`~models.AbstractBaseUser.get_email_field_name`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a13b83eca092596f19ed3faca55bfcd8:l:sv",
+    "source": {
+      "other": "A list of the field names that will be prompted for when creating a user via the :djadmin:`createsuperuser` management command. The user will be prompted to supply a value for each of these fields. It must include any field for which :attr:`~django.db.models.Field.blank` is ``False`` or undefined and may include additional fields you want prompted for when a user is created interactively. ``REQUIRED_FIELDS`` has no effect in other parts of Django, like creating a user in the admin."
+    },
+    "target": {
+      "other": "En lista med namnen på de fält som efterfrågas när en användare skapas med hanteringskommandot :djadmin:`createsuperuser`. Användaren ombeds ange ett värde för varje fält. Listan måste innehålla alla fält där :attr:`~django.db.models.Field.blank` är ``False`` eller inte har angetts. Den kan även innehålla andra fält som ska efterfrågas när användare skapas interaktivt. ``REQUIRED_FIELDS`` påverkar inte andra delar av Django, till exempel när en användare skapas i administrationsgränssnittet."
+    },
+    "previous_target": {
+      "other": "En lista över de fältnamn som kommer att efterfrågas när en användare skapas via hanteringskommandot :djadmin:`createsuperuser`. Användaren kommer att uppmanas att ange ett värde för vart och ett av dessa fält. Det måste inkludera alla fält för vilka :attr:`~django.db.models.Field.blank` är ``False`` eller odefinierat och kan inkludera ytterligare fält som du vill bli ombedd att ange när en användare skapas interaktivt. ``REQUIRED_FIELDS`` har ingen effekt i andra delar av Django, som att skapa en användare i admin."
+    },
+    "readback_verified": true
   }
 ]
