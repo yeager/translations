@@ -197557,5 +197557,278 @@
       "other": "Men om en uppladdad fil är för stor kommer Django att skriva den uppladdade filen till en temporär fil som lagras i ditt systems temporära katalog. På en Unix-liknande plattform betyder det att du kan förvänta dig att Django genererar en fil som heter något i stil med ``/tmp/tmpzfp6I6.upload``. Om en uppladdning är tillräckligt stor kan du se den här filen växa i storlek när Django strömmar data till disken."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6840c5ce7146daa0c6251e145816cd42:l:sv",
+    "source": {
+      "other": "These specifics -- 2.5 megabytes; ``/tmp``; etc. -- are \"reasonable defaults\" which can be customized as described in the next section."
+    },
+    "target": {
+      "other": "Dessa detaljer – 2,5 megabyte, ``/tmp`` osv. – är rimliga standardvärden som kan anpassas enligt beskrivningen i nästa avsnitt."
+    },
+    "previous_target": {
+      "other": "Dessa specifikationer -- 2,5 megabyte; ``/tmp``; etc. -- är \"rimliga standardvärden\" som kan anpassas enligt beskrivningen i nästa avsnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c50b829db9f58e40fe7bf74a46360e24:l:sv",
+    "source": {
+      "other": "Changing upload handler behavior"
+    },
+    "target": {
+      "other": "Ändra beteendet hos uppladdningshanterare"
+    },
+    "previous_target": {
+      "other": "Ändra beteende för uppladdningshanterare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b188d7a43cd0aeedd75d86b256739df8:l:sv",
+    "source": {
+      "other": "There are a few settings which control Django's file upload behavior. See :ref:`File Upload Settings <file-upload-settings>` for details."
+    },
+    "target": {
+      "other": "Det finns några inställningar som styr hur Django hanterar filuppladdningar. Mer information finns i :ref:`Inställningar för filuppladdning <file-upload-settings>`."
+    },
+    "previous_target": {
+      "other": "Det finns några inställningar som styr Djangos filuppladdningsbeteende. Se :ref:`Filuppladdningsinställningar <file-upload-settings>` för detaljer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5788a02b6be3da6aede6ce028aaab046:l:sv",
+    "source": {
+      "other": "Modifying upload handlers on the fly"
+    },
+    "target": {
+      "other": "Ändra uppladdningshanterare under körning"
+    },
+    "previous_target": {
+      "other": "Ändra uppladdningshanterare i farten"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2890ebc71ef1e2df3bdd632793636e0c:l:sv",
+    "source": {
+      "other": "Sometimes particular views require different upload behavior. In these cases, you can override upload handlers on a per-request basis by modifying ``request.upload_handlers``. By default, this list will contain the upload handlers given by :setting:`FILE_UPLOAD_HANDLERS`, but you can modify the list as you would any other list."
+    },
+    "target": {
+      "other": "Ibland behöver vissa vyer hantera uppladdningar på ett annat sätt. Då kan du åsidosätta uppladdningshanterarna för en enskild begäran genom att ändra ``request.upload_handlers``. Som standard innehåller listan de uppladdningshanterare som anges i :setting:`FILE_UPLOAD_HANDLERS`, men du kan ändra den som vilken annan lista som helst."
+    },
+    "previous_target": {
+      "other": "Ibland kräver särskilda vyer olika uppladdningsbeteende. I dessa fall kan du åsidosätta uppladdningshanterare per begäran genom att ändra ``request.upload_handlers``. Som standard innehåller den här listan de uppladdningshanterare som anges av :setting:`FILE_UPLOAD_HANDLERS`, men du kan ändra listan som du skulle göra med vilken annan lista som helst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a03eaf23e7589d84acb64ec4e8b7a509:l:sv",
+    "source": {
+      "other": "Using ``list.insert()``, as shown above, ensures that the progress bar handler is placed at the beginning of the list. Since upload handlers are executed in order, this placement guarantees that the progress bar handler runs before the default handlers, allowing it to track progress across the entire upload."
+    },
+    "target": {
+      "other": "Med ``list.insert()``, som i exemplet ovan, placeras förloppsindikatorns hanterare först i listan. Eftersom uppladdningshanterarna körs i ordning säkerställer placeringen att förloppsindikatorns hanterare körs före standardhanterarna och kan följa förloppet under hela uppladdningen."
+    },
+    "previous_target": {
+      "other": "Genom att använda ``list.insert()``, som visas ovan, säkerställs att förloppsindikatorn placeras i början av listan. Eftersom uppladdningshanterare exekveras i ordning garanterar denna placering att förloppsindikatorn körs före standardhanterarna, vilket gör att den kan spåra förloppet under hela uppladdningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:70e7b6462318ac360cec744500b66c7e:l:sv",
+    "source": {
+      "other": "If you want to replace the upload handlers completely, you can assign a new list::"
+    },
+    "target": {
+      "other": "Om du vill ersätta uppladdningshanterarna helt kan du tilldela en ny lista::"
+    },
+    "previous_target": {
+      "other": "Om du vill ersätta uppladdningshanterarna helt och hållet kan du tilldela en ny lista::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b16d9b499b27279a9328fdd13b81d627:l:sv",
+    "source": {
+      "other": "You can only modify upload handlers *before* accessing ``request.POST`` or ``request.FILES`` -- it doesn't make sense to change upload handlers after upload handling has already started. If you try to modify ``request.upload_handlers`` after reading from ``request.POST`` or ``request.FILES`` Django will throw an error."
+    },
+    "target": {
+      "other": "Du kan bara ändra uppladdningshanterarna *innan* du kommer åt ``request.POST`` eller ``request.FILES``. Det är inte meningsfullt att ändra dem när hanteringen av uppladdningen redan har börjat. Om du försöker ändra ``request.upload_handlers`` efter att ha läst från ``request.POST`` eller ``request.FILES`` utlöser Django ett fel."
+    },
+    "previous_target": {
+      "other": "Du kan bara ändra uppladdningshanterare *före* åtkomst till ``request.POST`` eller ``request.FILES`` - det är inte meningsfullt att ändra uppladdningshanterare efter att uppladdningshanteringen redan har börjat. Om du försöker ändra ``request.upload_handlers`` efter att ha läst från ``request.POST`` eller ``request.FILES`` kommer Django att ge ett felmeddelande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:898248cc56733b5a093c32264ffb4253:l:sv",
+    "source": {
+      "other": "Thus, you should always modify uploading handlers as early in your view as possible."
+    },
+    "target": {
+      "other": "Ändra därför alltid uppladdningshanterarna så tidigt som möjligt i vyn."
+    },
+    "previous_target": {
+      "other": "Därför bör du alltid modifiera uppladdningshanterare så tidigt som möjligt i din vy."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e75ba92c28ea79365798cb6f7c2b5143:l:sv",
+    "source": {
+      "other": "Also, ``request.POST`` is accessed by :class:`~django.middleware.csrf.CsrfViewMiddleware` which is enabled by default. This means you will need to use :func:`~django.views.decorators.csrf.csrf_exempt` on your view to allow you to change the upload handlers. You will then need to use :func:`~django.views.decorators.csrf.csrf_protect` on the function that actually processes the request. Note that this means that the handlers may start receiving the file upload before the CSRF checks have been done. Example code::"
+    },
+    "target": {
+      "other": "Dessutom används ``request.POST`` av :class:`~django.middleware.csrf.CsrfViewMiddleware`, som är aktiverad som standard. Därför måste du använda :func:`~django.views.decorators.csrf.csrf_exempt` på vyn för att kunna ändra uppladdningshanterarna. Använd sedan :func:`~django.views.decorators.csrf.csrf_protect` på funktionen som faktiskt behandlar begäran. Observera att hanterarna då kan börja ta emot filen innan CSRF-kontrollerna har utförts. Exempelkod::"
+    },
+    "previous_target": {
+      "other": "Dessutom används ``request.POST`` av :class:`~django.middleware.csrf.CsrfViewMiddleware`, som är aktiverad som standard. Det innebär att du behöver använda :func:`~django.views.decorators.csrf.csrf_exempt` på din vy för att kunna ändra uppladdningshanterarna. Du måste sedan använda :func:`~django.views.decorators.csrf.csrf_protect` på funktionen som faktiskt behandlar begäran. Observera att hanterarna då kan börja ta emot filuppladdningen innan CSRF-kontrollerna har utförts. Exempelkod::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea5a4f2a650477cbae9fbf2dbe6c848c:l:sv",
+    "source": {
+      "other": "If you are using a class-based view, you will need to use :func:`~django.views.decorators.csrf.csrf_exempt` on its :meth:`~django.views.generic.base.View.dispatch` method and :func:`~django.views.decorators.csrf.csrf_protect` on the method that actually processes the request. Example code::"
+    },
+    "target": {
+      "other": "Om du använder en klassbaserad vy måste du använda :func:`~django.views.decorators.csrf.csrf_exempt` på metoden :meth:`~django.views.generic.base.View.dispatch` och :func:`~django.views.decorators.csrf.csrf_protect` på metoden som faktiskt behandlar begäran. Exempelkod::"
+    },
+    "previous_target": {
+      "other": "Om du använder en klassbaserad vy måste du använda :func:`~django.views.decorators.csrf.csrf_exempt` på dess :meth:`~django.views.generic.base.View.dispatch` metod och :func:`~django.views.decorators.csrf.csrf_protect` på den metod som faktiskt behandlar förfrågan. Exempel på kod::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1deb3065bdc32b2b6869e8e1a9000485:l:sv",
+    "source": {
+      "other": "See :doc:`/ref/class-based-views/index`."
+    },
+    "target": {
+      "other": "Se :doc:`/ref/class-based-views/index`."
+    },
+    "previous_target": {
+      "other": "Se :doc:`/ref/class-based-views/index`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5500f0721b8c2039dace5ac72cf61146:l:sv",
+    "source": {
+      "other": "Handling HTTP requests"
+    },
+    "target": {
+      "other": "Hantera HTTP-begäranden"
+    },
+    "previous_target": {
+      "other": "Hantering av HTTP-förfrågningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f5c5c0bc6def39f4e1676835214d4e8:l:sv",
+    "source": {
+      "other": "Information on handling HTTP requests in Django:"
+    },
+    "target": {
+      "other": "Information om hur HTTP-begäranden hanteras i Django:"
+    },
+    "previous_target": {
+      "other": "Information om hantering av HTTP-förfrågningar i Django:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c9c647a602155a02cee120fa4396f5e0:l:sv",
+    "source": {
+      "other": "Each middleware component is responsible for doing some specific function. For example, Django includes a middleware component, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`, that associates users with requests using sessions."
+    },
+    "target": {
+      "other": "Varje mellanprogramskomponent ansvarar för en viss funktion. Django innehåller till exempel mellanprogramskomponenten :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`, som kopplar användare till begäranden med hjälp av sessioner."
+    },
+    "previous_target": {
+      "other": "Varje middleware-komponent är ansvarig för att utföra en specifik funktion. Till exempel innehåller Django en middleware-komponent, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`, som associerar användare med förfrågningar med hjälp av sessioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:137e75d3dfbaf1cb8177c73bae844681:l:sv",
+    "source": {
+      "other": "This document explains how middleware works, how you activate middleware, and how to write your own middleware. Django ships with some built-in middleware you can use right out of the box. They're documented in the :doc:`built-in middleware reference </ref/middleware>`."
+    },
+    "target": {
+      "other": "Det här dokumentet förklarar hur mellanprogram fungerar, hur du aktiverar det och hur du skriver eget mellanprogram. Django levereras med inbyggda mellanprogram som du kan använda direkt. De beskrivs i :doc:`referensen för inbyggda mellanprogram </ref/middleware>`."
+    },
+    "previous_target": {
+      "other": "Detta dokument förklarar hur middleware fungerar, hur du aktiverar middleware och hur du skriver din egen middleware. Django levereras med några inbyggda middleware som du kan använda direkt ur lådan. De är dokumenterade i :doc:`inbyggd middleware-referens </ref/middleware>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed30c791bfb75f8bb5403dec4872f9e7:l:sv",
+    "source": {
+      "other": "Writing your own middleware"
+    },
+    "target": {
+      "other": "Skriv eget mellanprogram"
+    },
+    "previous_target": {
+      "other": "Skriva din egen middleware"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:16c466c25c3650ae917bfc8a3effb267:l:sv",
+    "source": {
+      "other": "A middleware factory is a callable that takes a ``get_response`` callable and returns a middleware. A middleware is a callable that takes a request and returns a response, just like a view."
+    },
+    "target": {
+      "other": "En mellanprogramsfabrik är ett anropsbart objekt som tar ett ``get_response``-anropsbart objekt och returnerar ett mellanprogram. Ett mellanprogram är ett anropsbart objekt som tar emot en begäran och returnerar ett svar, precis som en vy."
+    },
+    "previous_target": {
+      "other": "En middleware-fabrik är en callable som tar en ``get_response`` callable och returnerar en middleware. En middleware är en anropsbar som tar emot en begäran och returnerar ett svar, precis som en vy."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:76e9123614eebd80afe94e2da3ce8bb9:l:sv",
+    "source": {
+      "other": "A middleware can be written as a function that looks like this::"
+    },
+    "target": {
+      "other": "Ett mellanprogram kan skrivas som en funktion enligt följande::"
+    },
+    "previous_target": {
+      "other": "En middleware kan skrivas som en funktion som ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:959a2b04c9d90bd34315b46791c00b7d:l:sv",
+    "source": {
+      "other": "Or it can be written as a class whose instances are callable, like this::"
+    },
+    "target": {
+      "other": "Det kan också skrivas som en klass vars instanser är anropsbara objekt, så här::"
+    },
+    "previous_target": {
+      "other": "Eller så kan det skrivas som en klass vars instanser är anropsbara, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:057be95c70d834101210256efcbddbf0:l:sv",
+    "source": {
+      "other": "The ``get_response`` callable provided by Django might be the actual view (if this is the last listed middleware) or it might be the next middleware in the chain. The current middleware doesn't need to know or care what exactly it is, just that it represents whatever comes next."
+    },
+    "target": {
+      "other": "Det ``get_response``-anropsbara objekt som Django tillhandahåller kan vara själva vyn (om det här är det sista mellanprogrammet i listan) eller nästa mellanprogram i kedjan. Det aktuella mellanprogrammet behöver inte veta eller bry sig om exakt vad objektet är, bara att det representerar nästa steg."
+    },
+    "previous_target": {
+      "other": "Den ``get_response`` callable som tillhandahålls av Django kan vara den faktiska vyn (om detta är den sista listade middleware) eller det kan vara nästa middleware i kedjan. Den aktuella mellanvaran behöver inte veta eller bry sig om exakt vad den är, bara att den representerar vad som kommer härnäst."
+    },
+    "readback_verified": true
   }
 ]
