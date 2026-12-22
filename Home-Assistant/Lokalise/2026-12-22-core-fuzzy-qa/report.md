@@ -19,6 +19,10 @@ Granskad **2026-12-22** mot Home Assistant Core-källrevision `454105a479c326247
 
 Lintvarningarna gäller främst svensk meningsinterpunktion där HA-källan saknar slutpunkt, en naturlig placering av platshållaren sist i en svensk mening, den tillverkarspecifika inställningen “Temp. 2” samt kompakta sensorbegrepp “Feed in” och “Upload”. De granskades i käll- och integrationskontext.
 
+## Separat kontroll av tomma mål
+
+En live-filterkontroll hittade 25 untranslated/tomma Lokalise-poster. Alla 25 nycklar saknas i aktuell Core-källrevision och har därför lämnats orörda enligt instruktionen. Nycklar och ID:n finns i `current-untranslated-empty-skip.json`.
+
 ## Genomförda synliga textändringar
 
 - `component::victron_gx::entity::sensor::battery_max_charge_current::name`: `Högsta tillåtna laddningsström (CCL)`
