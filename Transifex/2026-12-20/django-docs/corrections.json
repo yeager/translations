@@ -192565,5 +192565,330 @@
       "other": "Rendering av fält manuellt"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8dfba7470f036b6dff86fe5f4cd1ef2:l:sv",
+    "source": {
+      "other": "More fine grained control over field rendering is also possible. Likely this will be in a custom field template, to allow the template to be written once and reused for each field. However, it can also be directly accessed from the field attribute on the form. For example:"
+    },
+    "target": {
+      "other": "Du kan också styra återgivningen av fält mer detaljerat. Ofta gör du det i en egen fältmall, så att samma mall kan återanvändas för alla fält. Du kan även komma åt fältet direkt via formulärets fältattribut. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Det är också möjligt att få mer detaljerad kontroll över fältrenderingen. Sannolikt kommer detta att ske i en anpassad fältmall, så att mallen kan skrivas en gång och återanvändas för varje fält. Men det kan också nås direkt från fältattributet på formuläret. Ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa415cd3083c60e375676128738f574f:l:sv",
+    "source": {
+      "other": "Complete ``<label>`` elements can also be generated using the :meth:`~django.forms.BoundField.label_tag`. For example:"
+    },
+    "target": {
+      "other": "Du kan också skapa hela ``<label>``-element med :meth:`~django.forms.BoundField.label_tag`. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Kompletta ``<label>`` element kan också genereras med hjälp av :meth:`~django.forms.BoundField.label_tag`. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e50d7f6b7e3f9a98e5f969df2b6e7f4:l:sv",
+    "source": {
+      "other": "Rendering form error messages"
+    },
+    "target": {
+      "other": "Återge formulärens felmeddelanden"
+    },
+    "previous_target": {
+      "other": "Rendering av felmeddelanden för formulär"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa6bbfbec9a720e343ca62075b7e3521:l:sv",
+    "source": {
+      "other": "The price of this flexibility is a bit more work. Until now we haven't had to worry about how to display form errors, because that's taken care of for us. In this example we have had to make sure we take care of any errors for each field and any errors for the form as a whole. Note ``{{ form.non_field_errors }}`` at the top of the form and the template lookup for errors on each field."
+    },
+    "target": {
+      "other": "Den här flexibiliteten kräver lite mer arbete. Hittills har vi inte behövt tänka på hur formulärfel ska visas, eftersom det har skötts automatiskt. I det här exemplet måste vi hantera både fel för varje fält och fel för formuläret som helhet. Observera ``{{ form.non_field_errors }}`` högst upp i formuläret och hur mallen hämtar fel för varje fält."
+    },
+    "previous_target": {
+      "other": "Priset för denna flexibilitet är lite mer arbete. Hittills har vi inte behövt oroa oss för hur vi ska visa formulärfel, eftersom det har tagits hand om åt oss. I det här exemplet har vi varit tvungna att se till att vi tar hand om eventuella fel för varje fält och eventuella fel för formuläret som helhet. Notera ``{{ form.non_field_errors }}`` högst upp i formuläret och mallens uppslagning för fel i varje fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b2c7744ac42d78827af3c9b19a699f38:l:sv",
+    "source": {
+      "other": "Using ``{{ form.name_of_field.errors }}`` displays a list of form errors, rendered as an unordered list. This might look like:"
+    },
+    "target": {
+      "other": "Med ``{{ form.name_of_field.errors }}`` visas en lista med formulärfel som en punktlista. Den kan se ut så här:"
+    },
+    "previous_target": {
+      "other": "Om du använder ``{{ form.name_of_field.errors }}`` visas en lista över formulärfel, återgiven som en oordnad lista. Detta kan se ut så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e9b869e2140d36f786acbccccf899ac:l:sv",
+    "source": {
+      "other": "The list has a CSS class of ``errorlist`` to allow you to style its appearance. If you wish to further customize the display of errors you can do so by looping over them:"
+    },
+    "target": {
+      "other": "Listan har CSS-klassen ``errorlist``, som du kan använda för att anpassa utseendet. Om du vill styra visningen av fel mer kan du iterera över dem:"
+    },
+    "previous_target": {
+      "other": "Listan har CSS-klassen ``errorlist`` för att du ska kunna anpassa dess utseende. Om du vill anpassa visningen av fel ytterligare kan du göra det genom att loopa över dem:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e69f07884abb3026dbce1ccdb2ac3cac:l:sv",
+    "source": {
+      "other": "Non-field errors (and/or hidden field errors that are rendered at the top of the form when using helpers like ``form.as_p()``) will be rendered with an additional class of ``nonfield`` to help distinguish them from field-specific errors. For example, ``{{ form.non_field_errors }}`` would look like:"
+    },
+    "target": {
+      "other": "Fel som inte gäller ett visst fält, liksom fel för dolda fält som återges högst upp med hjälpmetoder som ``form.as_p()``, får den extra klassen ``nonfield``. Då skiljer de sig från fältspecifika fel. ``{{ form.non_field_errors }}`` kan till exempel återges så här:"
+    },
+    "previous_target": {
+      "other": "Fel som inte är fältfel (och/eller dolda fältfel som återges högst upp i formuläret när hjälpfunktioner som ``form.as_p()`` används) kommer att återges med en extra klass ``nonfield`` för att skilja dem från fältspecifika fel. Till exempel skulle ``{{ form.non_field_errors }}`` se ut så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e88176aa71139c06a75017709771cb84:l:sv",
+    "source": {
+      "other": "See :doc:`/ref/forms/api` for more on errors, styling, and working with form attributes in templates."
+    },
+    "target": {
+      "other": "Mer information om fel, formatering och formulärattribut i mallar finns i :doc:`/ref/forms/api`."
+    },
+    "previous_target": {
+      "other": "Se :doc:`/ref/forms/api` för mer information om fel, styling och att arbeta med formulärattribut i mallar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e761b66f6f91b59930025cc5c0199245:l:sv",
+    "source": {
+      "other": "Looping over the form's fields"
+    },
+    "target": {
+      "other": "Iterera över formulärets fält"
+    },
+    "previous_target": {
+      "other": "Looping över formulärets fält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:25457fd68e72a7b1346b4e512330c3c2:l:sv",
+    "source": {
+      "other": "If you're using the same HTML for each of your form fields, you can reduce duplicate code by looping through each field in turn using a ``{% for %}`` loop:"
+    },
+    "target": {
+      "other": "Om alla formulärfält använder samma HTML kan du minska mängden upprepad kod genom att gå igenom fälten i en ``{% for %}``-loop:"
+    },
+    "previous_target": {
+      "other": "Om du använder samma HTML för alla dina formulärfält kan du minska dubblerad kod genom att slinga dig igenom varje fält i tur och ordning med hjälp av en ``{% feller %}``-slinga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1a914c49d98599c2796ef2b82481e1e0:l:sv",
+    "source": {
+      "other": "Useful attributes on ``{{ field }}`` include:"
+    },
+    "target": {
+      "other": "Några användbara attribut för ``{{ field }}`` är:"
+    },
+    "previous_target": {
+      "other": "Användbara attribut på ``{{ field }}`` inkluderar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:136004c93fec62b4b48b353a7d041300:l:sv",
+    "source": {
+      "other": "``{{ field.errors }}``"
+    },
+    "target": {
+      "other": "``{{ field.errors }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.errors }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e1919b5ad01a5b80a9142fce6ae9937f:l:sv",
+    "source": {
+      "other": "Outputs a ``<ul class=\"errorlist\">`` containing any validation errors corresponding to this field. You can customize the presentation of the errors with a ``{% for error in field.errors %}`` loop. In this case, each object in the loop is a string containing the error message."
+    },
+    "target": {
+      "other": "Skriver ut ``<ul class=\"errorlist\">`` med valideringsfel för fältet. Du kan anpassa visningen genom att använda en ``{% for error in field.errors %}``-loop. Varje objekt i loopen är en sträng med ett felmeddelande."
+    },
+    "previous_target": {
+      "other": "Skickar ut en ``<ul class=\"errorlist\">`` som innehåller alla valideringsfel som motsvarar detta fält. Du kan anpassa presentationen av felen med en ``{% for error in field.errors %}`` loop. I det här fallet är varje objekt i slingan en sträng som innehåller felmeddelandet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:de5d28f250c0889b05b9259cbf7e2c8b:l:sv",
+    "source": {
+      "other": "``{{ field.field }}``"
+    },
+    "target": {
+      "other": "``{{ field.field }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.field }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ae8bd2ca86f139129bfb6e4a66cad717:l:sv",
+    "source": {
+      "other": "The :class:`~django.forms.Field` instance from the form class that this :class:`~django.forms.BoundField` wraps. You can use it to access :class:`~django.forms.Field` attributes, e.g. ``{{ char_field.field.max_length }}``."
+    },
+    "target": {
+      "other": "Den instans av :class:`~django.forms.Field` från formulärklassen som omsluts av :class:`~django.forms.BoundField`. Du kan använda den för att komma åt attribut i :class:`~django.forms.Field`, till exempel ``{{ char_field.field.max_length }}``."
+    },
+    "previous_target": {
+      "other": "Instansen :class:`~django.forms.Field` från formulärklassen som denna :class:`~django.forms.BoundField` omsluter. Du kan använda den för att komma åt :class:`~django.forms.Field`-attribut, t.ex. ``{{ char_field.field.max_length }}``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6bc833dfc60d619572ae970992162ad1:l:sv",
+    "source": {
+      "other": "``{{ field.help_text }}``"
+    },
+    "target": {
+      "other": "``{{ field.help_text }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.help_text }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8068c4e23a9bb4edbb8b62364d99bb1f:l:sv",
+    "source": {
+      "other": "Any help text that has been associated with the field."
+    },
+    "target": {
+      "other": "Eventuell hjälptext som har kopplats till fältet."
+    },
+    "previous_target": {
+      "other": "Eventuell hjälptext som har kopplats till fältet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b6b5ca1fc9167d62d3051cbee0e8c79e:l:sv",
+    "source": {
+      "other": "``{{ field.html_name }}``"
+    },
+    "target": {
+      "other": "``{{ field.html_name }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.html_name }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:800e0535b5cf805a03416aec932be0a4:l:sv",
+    "source": {
+      "other": "The name of the field that will be used in the input element's name field. This takes the form prefix into account, if it has been set."
+    },
+    "target": {
+      "other": "Namnet som används i indatans ``name``-fält. Om ett formulärprefix har angetts tas även det med."
+    },
+    "previous_target": {
+      "other": "Namnet på det fält som ska användas i input-elementets namnfält. Detta tar hänsyn till formulärprefixet, om det har ställts in."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b6ec33669a88822e8a953564d36dcba7:l:sv",
+    "source": {
+      "other": "``{{ field.id_for_label }}``"
+    },
+    "target": {
+      "other": "``{{ field.id_for_label }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.id_for_label }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:04a94578d97eb4d8b23f1f41effc1d94:l:sv",
+    "source": {
+      "other": "The ID that will be used for this field (``id_contact_email`` in the example above). If you are constructing the label manually, you may want to use this in lieu of ``label_tag``. It's also useful, for example, if you have some inline JavaScript and want to avoid hardcoding the field's ID."
+    },
+    "target": {
+      "other": "ID:t som används för fältet (``id_contact_email`` i exemplet ovan). Om du skapar etiketten manuellt kan du använda detta i stället för ``label_tag``. Det är också användbart om du till exempel har inbäddad JavaScript-kod och vill slippa hårdkoda fältets ID."
+    },
+    "previous_target": {
+      "other": "ID:t som används för detta fält (``id_contact_email`` i exemplet ovan). Om du skapar etiketten manuellt kanske du vill använda detta i stället för ``label_tag``. Det är även användbart om du till exempel har infogad JavaScript och vill undvika att hårdkoda fältets ID."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:262469010b5728046be3d73e5e3a6104:l:sv",
+    "source": {
+      "other": "``{{ field.is_hidden }}``"
+    },
+    "target": {
+      "other": "``{{ field.is_hidden }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.is_hidden }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:67c1d549df2955c35af77465ac2ba1aa:l:sv",
+    "source": {
+      "other": "This attribute is ``True`` if the form field is a hidden field and ``False`` otherwise. It's not particularly useful as a template variable, but could be useful in conditional tests such as:"
+    },
+    "target": {
+      "other": "Attributet är ``True`` om formulärfältet är dolt och annars ``False``. Det är inte särskilt användbart som mallvariabel, men kan vara användbart i villkor som:"
+    },
+    "previous_target": {
+      "other": "Detta attribut är ``True`` om formulärfältet är ett dolt fält och ``False`` annars. Det är inte särskilt användbart som en mallvariabel, men kan vara användbart i villkorliga tester som t.ex:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1be0de2de61b7d0134aa96f4d841b590:l:sv",
+    "source": {
+      "other": "``{{ field.label }}``"
+    },
+    "target": {
+      "other": "``{{ field.label }}``"
+    },
+    "previous_target": {
+      "other": "``{{ field.label }}``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8a38fdc804e4ab4e9c4fd083b0a0230:l:sv",
+    "source": {
+      "other": "The label of the field, e.g. ``Contact email``."
+    },
+    "target": {
+      "other": "Fältets etikett, till exempel ``Contact email``."
+    },
+    "previous_target": {
+      "other": "Fältets etikett, till exempel ``Contact email``."
+    },
+    "readback_verified": true
   }
 ]
