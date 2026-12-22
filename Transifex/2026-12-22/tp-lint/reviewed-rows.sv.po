@@ -1,0 +1,776 @@
+msgid ""
+msgstr ""
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: 1
+msgid "TP-LINT"
+msgstr "TP-LINT"
+
+#: 2
+msgid "February 2026"
+msgstr "Februari 2026"
+
+#: 3
+msgid "tp-lint 1.8.3"
+msgstr "tp-lint 1.8.3"
+
+#: 4
+msgid "User Commands"
+msgstr "Användarkommandon"
+
+#: 5
+msgid "NAME"
+msgstr "NAMN"
+
+#: 6
+msgid "tp-lint - lint translations from the Translation Project (TP)"
+msgstr "tp-lint – kontrollera översättningar från Translation Project (TP)"
+
+#: 7
+msgid "SYNOPSIS"
+msgstr "SYNOPSIS"
+
+#: 8
+msgid "B<tp-lint> [I<LANGUAGE>] [I<OPTIONS>]"
+msgstr "B<tp-lint> [I<SPRÅK>] [I<FLAGGOR>]"
+
+#: 9
+msgid "DESCRIPTION"
+msgstr "BESKRIVNING"
+
+#: 10
+msgid "B<tp-lint> downloads and lints PO files from the GNU Translation Project (translationproject.org). It fetches translation files for a given language, runs l10n-lint quality checks, and provides statistics and reports."
+msgstr "B<tp-lint> hämtar PO-filer från GNU Translation Project (translationproject.org) och kontrollerar dem med l10n-lint. Verktyget hämtar översättningsfiler för ett valt språk och visar statistik och rapporter."
+
+#: 11
+msgid "The tool downloads PO files to a temporary directory (or a specified output directory), then analyzes them using l10n-lint's checking engine.  Results can be grouped by package or by translator."
+msgstr "Verktyget hämtar PO-filer till en tillfällig katalog (eller en angiven utdatakatalog) och analyserar dem sedan med l10n-lints kontrollmotor. Resultaten kan grupperas efter paket eller översättare."
+
+#: 12
+msgid "Exit codes: 0 = no errors, 1 = errors found, 2 = usage error."
+msgstr "Avslutningskoder: 0 = inga fel, 1 = fel upptäckta, 2 = användningsfel."
+
+#: 13
+msgid "POSITIONAL ARGUMENTS"
+msgstr "POSITIONSARGUMENT"
+
+#: 14
+msgid "I<LANGUAGE>"
+msgstr "I<SPRÅK>"
+
+#: 15
+msgid "Language code to lint (e.g., B<sv>, B<de>, B<fr>). If omitted, some options like B<--list> and B<--stats> work without it."
+msgstr "Språkkod att kontrollera (t.ex. B<sv>, B<de>, B<fr>). Om den utelämnas fungerar vissa flaggor, till exempel B<--list> och B<--stats>, ändå."
+
+#: 16
+msgid "OPTIONS"
+msgstr "FLAGGOR"
+
+#: 17
+msgid "B<-l>, B<--list>"
+msgstr "B<-l>, B<--list>"
+
+#: 18
+msgid "List all available languages on the Translation Project. Displays language codes and names."
+msgstr "Lista alla tillgängliga språk i översättningsprojektet. Visar språkkoder och namn."
+
+#: 19
+msgid "B<-s>, B<--stats> [I<LANG>]"
+msgstr "B<-s>, B<--stats> [I<SPRÅK>]"
+
+#: 20
+msgid "Show translation statistics. Without a language argument, shows global statistics across all languages. With a language code, shows detailed statistics for that language including number of translated packages, completion percentages, and top translators."
+msgstr "Visa översättningsstatistik. Utan ett språkargument visas global statistik för alla språk. Med en språkkod visas detaljerad statistik för språket, bland annat antal översatta paket, färdigställandegrad och översättare med flest bidrag."
+
+#: 21
+msgid "B<-d>, B<--domain> I<PACKAGE>"
+msgstr "B<-d>, B<--domain> I<PAKET>"
+
+#: 22
+msgid "Show statistics for a specific package/domain across all languages.  Example: B<--domain coreutils> shows translation status for GNU coreutils in all languages."
+msgstr "Visa statistik för ett visst paket eller en viss domän för alla språk. Exempel: B<--domain coreutils> visar översättningsstatus för GNU coreutils på alla språk."
+
+#: 23
+msgid "B<-n>, B<--top> I<N>"
+msgstr "B<-n>, B<--top> I<N>"
+
+#: 24
+msgid "Number of items to show in top lists (most translated packages, top translators, etc.). Default: 15."
+msgstr "Antal objekt i topplistorna (till exempel de mest översatta paketen och översättarna med flest bidrag). Standardvärde: 15."
+
+#: 25
+msgid "B<-r>, B<--report> [I<LANG>]"
+msgstr "B<-r>, B<--report> [I<SPRÅK>]"
+
+#: 26
+msgid "Generate a detailed report. Without a language argument, generates a global report. With a language code, generates a language-specific report with per-package quality scores."
+msgstr "Generera en detaljerad rapport. Utan ett språkargument genereras en global rapport. Med en språkkod genereras en språkspecifik rapport med kvalitetspoäng per paket."
+
+#: 27
+msgid "B<--report-format> I<FORMAT>"
+msgstr "B<--report-format> I<FORMAT>"
+
+#: 28
+msgid "Report output format. Choices: B<markdown> (default), B<html>."
+msgstr "Utdataformat för rapport. Alternativ: B<markdown> (standard), B<html>."
+
+#: 29
+msgid "B<--report-output> I<FILE>"
+msgstr "B<--report-output> I<FIL>"
+
+#: 30
+msgid "Save report to a file instead of printing to stdout."
+msgstr "Spara rapporten i en fil istället för att skriva ut den till stdout."
+
+#: 31
+msgid "B<-j>, B<--json>"
+msgstr "B<-j>, B<--json>"
+
+#: 32
+msgid "Output results as JSON. Shorthand for B<--format json>."
+msgstr "Skriv ut resultaten som JSON. Förkortning för B<--format json>."
+
+#: 33
+msgid "B<-q>, B<--quiet>"
+msgstr "B<-q>, B<--quiet>"
+
+#: 34
+msgid "Suppress non-essential output. Only errors are shown."
+msgstr "Dölj mindre viktig utdata. Visa endast fel."
+
+#: 35
+msgid "B<-f>, B<--format> I<FORMAT>"
+msgstr "B<-f>, B<--format> I<FORMAT>"
+
+#: 36
+msgid "Output format. Choices: B<text> (default, human-readable), B<json> (structured output), B<github> (GitHub Actions annotations)."
+msgstr "Utdataformat. Alternativ: B<text> (standard, lättläst), B<json> (strukturerad utdata), B<github> (annoteringar för GitHub Actions)."
+
+#: 37
+msgid "B<--strict>"
+msgstr "B<--strict>"
+
+#: 38
+msgid "Treat warnings as errors. Useful for CI pipelines."
+msgstr "Behandla varningar som fel. Användbart i CI-arbetsflöden."
+
+#: 39
+msgid "B<-k>, B<--keep>"
+msgstr "B<-k>, B<--keep>"
+
+#: 40
+msgid "Keep downloaded PO files after linting. By default, the temporary directory is deleted when done."
+msgstr "Behåll hämtade PO-filer efter kontrollen. Som standard tas den tillfälliga katalogen bort när processen är klar."
+
+#: 41
+msgid "B<-o>, B<--output> I<DIR>"
+msgstr "B<-o>, B<--output> I<KAT>"
+
+#: 42
+msgid "Output directory for downloaded PO files. Implies B<--keep>.  Useful for archiving or further manual review."
+msgstr "Utdatakatalog för hämtade PO-filer. Medför B<--keep>. Användbart för arkivering eller fortsatt manuell granskning."
+
+#: 43
+msgid "B<-p>, B<--package> I<PACKAGE>"
+msgstr "B<-p>, B<--package> I<PAKET>"
+
+#: 44
+msgid "Only lint specific package(s). Can be specified multiple times: B<-p coreutils -p bash>. Other packages are skipped."
+msgstr "Kontrollera endast angivna paket. Flaggan kan användas flera gånger: B<-p coreutils -p bash>. Övriga paket hoppas över."
+
+#: 45
+msgid "B<--no-lint>"
+msgstr "B<--no-lint>"
+
+#: 46
+msgid "Download PO files only, do not run lint checks. Useful with B<-o> to just fetch files for manual review."
+msgstr "Hämta endast PO-filer utan att köra kontroller. Användbart tillsammans med B<-o> för att hämta filer för manuell granskning."
+
+#: 47
+msgid "B<-t>, B<--by-translator>"
+msgstr "B<-t>, B<--by-translator>"
+
+#: 48
+msgid "Group lint results by translator (from the PO file Last-Translator header) instead of by package. Useful for identifying translators who may need guidance."
+msgstr "Gruppera kontrollresultat efter översättare (från PO-filens Last-Translator-rubrik) i stället för efter paket. Användbart för att hitta översättare som kan behöva vägledning."
+
+#: 49
+msgid "B<-V>, B<--verbose>"
+msgstr "B<-V>, B<--verbose>"
+
+#: 50
+msgid "Show detailed progress including each file being downloaded and checked."
+msgstr "Visa detaljerat förlopp, inklusive varje fil som hämtas och kontrolleras."
+
+#: 51
+msgid "B<-h>, B<--help>"
+msgstr "B<-h>, B<--help>"
+
+#: 52
+msgid "Show help message and exit."
+msgstr "Visa hjälpinformation och avsluta."
+
+#: 53
+msgid "B<-v>, B<--version>"
+msgstr "B<-v>, B<--version>"
+
+#: 54
+msgid "Show version number and exit."
+msgstr "Visa versionsnummer och avsluta."
+
+#: 55
+msgid "EXIT STATUS"
+msgstr "AVSLUTNINGSSTATUS"
+
+#: 56
+msgid "B<0>"
+msgstr "B<0>"
+
+#: 57
+msgid "No lint errors found."
+msgstr "Inga fel hittades vid kontrollen."
+
+#: 58
+msgid "B<1>"
+msgstr "B<1>"
+
+#: 59
+msgid "Lint errors found (or warnings with B<--strict>)."
+msgstr "Kontrollfel hittades (eller varningar med B<--strict>)."
+
+#: 60
+msgid "B<2>"
+msgstr "B<2>"
+
+#: 61
+msgid "Usage error or download failure."
+msgstr "Användningsfel eller hämtningsfel."
+
+#: 62
+msgid "EXAMPLES"
+msgstr "EXEMPEL"
+
+#: 63
+msgid "Lint all Swedish translations from the Translation Project:"
+msgstr "Kontrollera alla svenska översättningar från Translation Project:"
+
+#: 64
+msgid "tp-lint sv\n"
+msgstr "tp-lint sv\n"
+
+#: 65
+msgid "List all available languages:"
+msgstr "Lista alla tillgängliga språk:"
+
+#: 66
+msgid "tp-lint --list\n"
+msgstr "tp-lint --list\n"
+
+#: 67
+msgid "Show Swedish translation statistics:"
+msgstr "Visa svensk översättningsstatistik:"
+
+#: 68
+msgid "tp-lint --stats sv\n"
+msgstr "tp-lint --stats sv\n"
+
+#: 69
+msgid "Lint only coreutils and bash, keep the files:"
+msgstr "Kontrollera endast coreutils och bash och behåll filerna:"
+
+#: 70
+msgid "tp-lint sv -p coreutils -p bash --keep\n"
+msgstr "tp-lint sv -p coreutils -p bash --keep\n"
+
+#: 71
+msgid "Generate an HTML report:"
+msgstr "Generera en HTML-rapport:"
+
+#: 72
+msgid "tp-lint sv --report --report-format html --report-output report.html\n"
+msgstr "tp-lint sv --report --report-format html --report-output report.html\n"
+
+#: 73
+msgid "Group results by translator:"
+msgstr "Gruppera resultat per översättare:"
+
+#: 74
+msgid "tp-lint sv --by-translator\n"
+msgstr "tp-lint sv --by-translator\n"
+
+#: 75
+msgid "Download files without linting:"
+msgstr "Hämta filer utan att köra kontroller:"
+
+#: 76
+msgid "tp-lint sv --no-lint -o /tmp/tp-sv/\n"
+msgstr "tp-lint sv --no-lint -o /tmp/tp-sv/\n"
+
+#: 77
+msgid "SEE ALSO"
+msgstr "SE ÄVEN"
+
+#: 78
+msgid "B<l10n-lint>(1), B<po-translate>(1), B<po-diff>(1)"
+msgstr "B<l10n-lint>(1), B<po-translate>(1), B<po-diff>(1)"
+
+#: 79
+msgid "AUTHOR"
+msgstr "UPPHOVSPERSON"
+
+#: 80
+msgid "Daniel Nylander E<lt>daniel@danielnylander.seE<gt>"
+msgstr "Daniel Nylander E<lt>daniel@danielnylander.seE<gt>"
+
+#: 81
+msgid "BUGS"
+msgstr "FEL"
+
+#: 82
+msgid "Report bugs at: https://github.com/yeager/tp-lint/issues"
+msgstr "Rapportera fel på: https://github.com/yeager/tp-lint/issues"
+
+#: 83
+msgid "COPYRIGHT"
+msgstr "UPPHOVSRÄTT"
+
+#: 84
+msgid "Copyright \\(co 2026 Daniel Nylander. License: GPL-3.0-or-later."
+msgstr "Copyright \\(co 2026 Daniel Nylander. Licens: GPL-3.0-or-later."
+
+#: 85
+msgid "Error fetching matrix: {error}"
+msgstr "Fel vid hämtning av matris: {error}"
+
+#: 86
+msgid "📊 Translation Project Statistics"
+msgstr "📊 Statistik för Translation Project"
+
+#: 87
+msgid "📈 Overview"
+msgstr "📈 Översikt"
+
+#: 88
+msgid "  Languages: {count}"
+msgstr "  Språk: {count}"
+
+#: 89
+msgid "  Domains (packages): {count}"
+msgstr "  Domäner (paket): {count}"
+
+#: 90
+msgid "  Total translations: {count}"
+msgstr "  Totalt antal översättningar: {count}"
+
+#: 91
+msgid "  Overall coverage: {pct:.1f}%"
+msgstr "  Total täckning: {pct:.1f} %"
+
+#: 92
+msgid "⚠️  Language '{lang}' not found in matrix"
+msgstr "⚠️  Språket '{lang}' hittades inte i matrisen"
+
+#: 93
+msgid "   Available: {langs}"
+msgstr "   Tillgängliga: {langs}"
+
+#: 94
+msgid "🔍 Statistics for: {lang}"
+msgstr "🔍 Statistik för: {lang}"
+
+#: 95
+msgid "  Overall coverage: {pct}%"
+msgstr "  Total täckning: {pct} %"
+
+#: 96
+msgid "  Translated: {count}/{total} packages"
+msgstr "  Översatta: {count}/{total} paket"
+
+#: 97
+msgid "✅ Best translations (100%):"
+msgstr "✅ Fullständigt översatta (100 %):"
+
+#: 98
+msgid "     ... and {more} more"
+msgstr "     … och {more} till"
+
+#: 99
+msgid "     (none)"
+msgstr "     (inga)"
+
+#: 100
+msgid "🔶 Partial translations:"
+msgstr "🔶 Delvisa översättningar:"
+
+#: 101
+msgid "❌ Missing (not translated):"
+msgstr "❌ Ej översatta:"
+
+#: 102
+msgid "     (none - all packages translated!)"
+msgstr "     (inga – alla paket är översatta!)"
+
+#: 103
+msgid "⚠️  Domain '{domain}' not found. Did you mean:"
+msgstr "⚠️  Domänen '{domain}' hittades inte. Menade du:"
+
+#: 104
+msgid "⚠️  Domain '{domain}' not found"
+msgstr "⚠️  Domänen '{domain}' hittades inte"
+
+#: 105
+msgid "🔍 Statistics for package: {domain}"
+msgstr "🔍 Statistik för paket: {domain}"
+
+#: 106
+msgid "  Translations: {count}/{total} languages"
+msgstr "  Översättningar: {count}/{total} språk"
+
+#: 107
+msgid "✅ Complete (100%): {count}"
+msgstr "✅ Fullständigt översatta (100 %): {count}"
+
+#: 108
+msgid "🔶 Partial: {count}"
+msgstr "🔶 Delvis översatta: {count}"
+
+#: 109
+msgid "❌ Missing: {count}"
+msgstr "❌ Saknas: {count}"
+
+#: 110
+msgid "🏆 Top {n} Languages (by coverage)"
+msgstr "🏆 {n} språk med högst täckning"
+
+#: 111
+msgid "📉 Bottom {n} Languages"
+msgstr "📉 {n} språk med lägst täckning"
+
+#: 112
+msgid "📦 Best Covered Packages (most translations)"
+msgstr "📦 Paket med högst täckning (flest översättningar)"
+
+#: 113
+msgid "🆘 Least Covered Packages (need translations)"
+msgstr "🆘 Paket med lägst täckning (behöver fler översättningar)"
+
+#: 114
+msgid "Report saved to: {path}"
+msgstr "Rapport sparad till: {path}"
+
+#: 115
+msgid "Error fetching team index: {error}"
+msgstr "Fel vid hämtning av teamindex: {error}"
+
+#: 116
+msgid "Language '{lang}' not found on Translation Project"
+msgstr "Språket '{lang}' hittades inte i Translation Project"
+
+#: 117
+msgid "Error fetching team page: {error}"
+msgstr "Fel vid hämtning av teamsidan: {error}"
+
+#: 118
+msgid "Error downloading {url}: {error}"
+msgstr "Fel vid hämtning av {url}: {error}"
+
+#: 119
+msgid "Error: l10n-lint not found. Please install l10n-lint first."
+msgstr "Fel: l10n-lint hittades inte. Installera först l10n-lint."
+
+#: 120
+msgid "positional arguments"
+msgstr "positionsargument"
+
+#: 121
+msgid "options"
+msgstr "flaggor"
+
+#: 122
+msgid "⚠️  Warning: l10n-lint not found. Install it for linting functionality:"
+msgstr "⚠️ Varning: l10n-lint hittades inte. Installera verktyget för att kunna kontrollera översättningar:"
+
+#: 123
+msgid "   sudo apt install l10n-lint"
+msgstr "   sudo apt install l10n-lint"
+
+#: 124
+msgid "   pip install l10n-lint"
+msgstr "   pip install l10n-lint"
+
+#: 125
+msgid "Lint PO files from the Translation Project (translationproject.org)"
+msgstr "Kontrollera PO-filer från Translation Project (translationproject.org)"
+
+#: 126
+msgid "Examples:\n  tp-lint -l                    List all available languages\n  tp-lint -s                    Show global translation statistics\n  tp-lint -s sv                 Show statistics for Swedish\n  tp-lint sv                    Lint all Swedish PO files\n  tp-lint -d coreutils sv       Lint only coreutils for Swedish\n  tp-lint --no-lint sv          Download only, don't lint\n  tp-lint -r sv --report-format html --report-output sv.html\n                                Generate HTML report for Swedish"
+msgstr "Exempel:\n  tp-lint -l                    Lista alla tillgängliga språk\n  tp-lint -s                    Visa global översättningsstatistik\n  tp-lint -s sv                 Visa statistik för svenska\n  tp-lint sv                    Kontrollera alla svenska PO-filer\n  tp-lint -d coreutils sv       Kontrollera endast coreutils för svenska\n  tp-lint --no-lint sv          Endast hämtning, ingen lint\n  tp-lint -r sv --report-format html --report-output sv.html\n                                Generera HTML-rapport för svenska"
+
+#: 127
+msgid "Language code to lint (e.g., sv, de, fr)"
+msgstr "Språkkod att kontrollera (t.ex. sv, de, fr)"
+
+#: 128
+msgid "List all available languages"
+msgstr "Lista alla tillgängliga språk"
+
+#: 129
+msgid "Show statistics (optionally for a specific language)"
+msgstr "Visa statistik (valfritt för ett specifikt språk)"
+
+#: 130
+msgid "Show statistics for a specific package/domain"
+msgstr "Visa statistik för ett specifikt paket/domän"
+
+#: 131
+msgid "Number of items in top lists (default: 15)"
+msgstr "Antal objekt i topplistor (standard: 15)"
+
+#: 132
+msgid "Generate report (optionally for a specific language)"
+msgstr "Skapa en rapport (valfritt för ett visst språk)"
+
+#: 133
+msgid "Report format (default: markdown)"
+msgstr "Rapportformat (standard: markdown)"
+
+#: 134
+msgid "Save report to file"
+msgstr "Spara rapporten i en fil"
+
+#: 135
+msgid "JSON output (shorthand for --format json)"
+msgstr "JSON-utdata (förkortning för --format json)"
+
+#: 136
+msgid "Suppress non-essential output (only errors)"
+msgstr "Dölj mindre viktig utdata (visa endast fel)"
+
+#: 137
+msgid "Output format (default: text)"
+msgstr "Utdataformat (standard: text)"
+
+#: 138
+msgid "Treat warnings as errors"
+msgstr "Behandla varningar som fel"
+
+#: 139
+msgid "Keep downloaded PO files (don't delete temp directory)"
+msgstr "Behåll hämtade PO-filer (ta inte bort den tillfälliga katalogen)"
+
+#: 140
+msgid "Output directory for downloaded PO files (implies --keep)"
+msgstr "Utdatakatalog för hämtade PO-filer (medför --keep)"
+
+#: 141
+msgid "Only lint specific package(s) (can be repeated)"
+msgstr "Kontrollera endast angivna paket (flaggan kan upprepas)"
+
+#: 142
+msgid "Download only, don't run l10n-lint"
+msgstr "Hämta endast filer, kör inte l10n-lint"
+
+#: 143
+msgid "Group results by translator"
+msgstr "Gruppera resultat efter översättare"
+
+#: 144
+msgid "Show detailed progress"
+msgstr "Visa detaljerat förlopp."
+
+#: 145
+msgid "Show this help message and exit"
+msgstr "Visa detta hjälpmeddelande och avsluta"
+
+#: 146
+msgid "Show version number and exit"
+msgstr "Visa versionsnummer och avsluta"
+
+#: 147
+msgid "⏱️  Total elapsed time: {elapsed:.2f}s"
+msgstr "⏱️ Total tid: {elapsed:.2f} s"
+
+#: 148
+msgid "🔧 tp-lint {version} starting..."
+msgstr "🔧 tp-lint {version} startar..."
+
+#: 149
+msgid "   Mode: List languages"
+msgstr "   Läge: Lista språk"
+
+#: 150
+msgid "Fetching languages from Translation Project..."
+msgstr "Hämtar språk från Translation Project..."
+
+#: 151
+msgid "Could not fetch language list"
+msgstr "Kunde inte hämta språklistan"
+
+#: 152
+msgid "Available languages ({count}):"
+msgstr "Tillgängliga språk ({count}):"
+
+#: 153
+msgid "   Mode: Generate report"
+msgstr "   Läge: Generera rapport"
+
+#: 154
+msgid "   Format: {fmt}"
+msgstr "   Format: {fmt}"
+
+#: 155
+msgid "   Output file: {file}"
+msgstr "   Utdatafil: {file}"
+
+#: 156
+msgid "Fetching translation matrix..."
+msgstr "Hämtar översättningsmatris..."
+
+#: 157
+msgid "   Connecting to translationproject.org/extra/matrix.html..."
+msgstr "   Ansluter till translationproject.org/extra/matrix.html…"
+
+#: 158
+msgid "   Matrix loaded: {langs} languages, {domains} domains"
+msgstr "   Matris inläst: {langs} språk, {domains} domäner"
+
+#: 159
+msgid "   Mode: Statistics"
+msgstr "   Läge: Statistik"
+
+#: 160
+msgid "   Domain filter: {domain}"
+msgstr "   Domänfilter: {domain}"
+
+#: 161
+msgid "   Mode: Lint language '{lang}'"
+msgstr "   Läge: Kontrollerar språket '{lang}'"
+
+#: 162
+msgid "   Output format: {fmt}"
+msgstr "   Utdataformat: {fmt}"
+
+#: 163
+msgid "   Strict mode: {strict}"
+msgstr "   Strikt läge: {strict}"
+
+#: 164
+msgid "   Domain filter (via -d): {domain}"
+msgstr "   Domänfilter (via -d): {domain}"
+
+#: 165
+msgid "   Package filter: {pkgs}"
+msgstr "   Paketfilter: {pkgs}"
+
+#: 166
+msgid "Fetching PO files for '{lang}'..."
+msgstr "Hämtar PO-filer för '{lang}'..."
+
+#: 167
+msgid "   Connecting to translationproject.org..."
+msgstr "   Ansluter till translationproject.org…"
+
+#: 168
+msgid "   Found {count} translators assigned"
+msgstr "   {count} översättare har tilldelats"
+
+#: 169
+msgid "No PO files found for language '{lang}'"
+msgstr "Inga PO-filer hittades för språket '{lang}'"
+
+#: 170
+msgid "No matching packages found"
+msgstr "Inga matchande paket hittades"
+
+#: 171
+msgid "Found {count} PO files"
+msgstr "Hittade {count} PO-filer"
+
+#: 172
+msgid "Downloading PO files..."
+msgstr "Hämtar PO-filer…"
+
+#: 173
+msgid "   Output directory: {dir}"
+msgstr "   Utdatakatalog: {dir}"
+
+#: 174
+msgid "  [{current}/{total}] {filename}"
+msgstr "  [{current}/{total}] {filename}"
+
+#: 175
+msgid "       Size: {size} bytes, {elapsed:.2f}s ({speed:.1f} KB/s)"
+msgstr "       Storlek: {size} byte, {elapsed:.2f} s ({speed:.1f} KB/s)"
+
+#: 176
+msgid "Downloaded {count} files"
+msgstr "Hämtade {count} filer"
+
+#: 177
+msgid "   Total downloaded: {size:.1f} KB in {elapsed:.2f}s"
+msgstr "   Hämtat totalt: {size:.1f} KB på {elapsed:.2f} s"
+
+#: 178
+msgid "   Average speed: {speed:.1f} KB/s"
+msgstr "   Genomsnittlig hastighet: {speed:.1f} KB/s"
+
+#: 179
+msgid "No files downloaded"
+msgstr "Inga filer hämtades"
+
+#: 180
+msgid "❌ Error: l10n-lint not found. Install it first:"
+msgstr "❌ Fel: l10n-lint hittades inte. Installera det först:"
+
+#: 181
+msgid "Running l10n-lint..."
+msgstr "Kör l10n-lint..."
+
+#: 182
+msgid "   By translator: {by_translator}"
+msgstr "   Grupperat efter översättare: {by_translator}"
+
+#: 183
+msgid "   Files to lint: {count}"
+msgstr "   Filer att kontrollera: {count}"
+
+#: 184
+msgid "Unknown"
+msgstr "Okänd"
+
+#: 185
+msgid "Results by translator:"
+msgstr "Resultat efter översättare:"
+
+#: 186
+msgid "   Files: {count}"
+msgstr "   Filer: {count}"
+
+#: 187
+msgid "   Errors: {count}"
+msgstr "   Fel: {count}"
+
+#: 188
+msgid "   Fuzzy: {count}"
+msgstr "Preliminära: {count}"
+
+#: 189
+msgid "   Warnings: {count}"
+msgstr "   Varningar: {count}"
+
+#: 190
+msgid "Total: {files} files, {errors} errors, {fuzzy} fuzzy, {warnings} warnings"
+msgstr "Totalt: {files} filer, {errors} fel, {fuzzy} preliminära, {warnings} varningar"
+
+#: 191
+msgid "✅ Downloaded {count} files to {path}"
+msgstr "✅ Hämtade {count} filer till {path}"
+
+#: 192
+msgid "   Run with --lint to check for issues"
+msgstr "   Kör med --lint för att kontrollera om det finns några problem"
+
+#: 193
+msgid "PO files saved to: {path}"
+msgstr "PO-filer sparade till: {path}"
