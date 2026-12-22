@@ -176185,5 +176185,291 @@
       "other": "Om du inte anger ett :attr:`~django.db.models.ForeignKey.related_name`-attribut för ett fält i en abstrakt basklass, kommer standardomvändningsnamnet att vara namnet på underklassen följt av ``'_set'``, precis som det normalt skulle vara om du hade deklarerat fältet direkt på underklassen. Till exempel, i ovanstående kod, om attributet :attr:`~django.db.models.ForeignKey.related_name` utelämnades, skulle det omvända namnet för fältet ``m2m`` vara ``childa_set`` i fallet ``ChildA`` och ``childb_set`` för fältet ``ChildB``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:573d6d898884f2dc92df141499398646:l:sv",
+    "source": {
+      "other": "Multi-table inheritance"
+    },
+    "target": {
+      "other": "Arv med flera tabeller"
+    },
+    "previous_target": {
+      "other": "Arv från flera tabeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6f25fd5af3f60bb82a7df99ed1ec2f76:l:sv",
+    "source": {
+      "other": "The second type of model inheritance supported by Django is when each model in the hierarchy is a model all by itself. Each model corresponds to its own database table and can be queried and created individually. The inheritance relationship introduces links between the child model and each of its parents (via an automatically-created :class:`~django.db.models.OneToOneField`). For example::"
+    },
+    "target": {
+      "other": "Den andra typen av modellarv som Django stöder innebär att varje modell i hierarkin är en egen modell. Varje modell motsvarar en egen databastabell och kan efterfrågas och skapas separat. Arvsrelationen kopplar underklassen till var och en av basklasserna med ett automatiskt skapat :class:`~django.db.models.OneToOneField`. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Den andra typen av modellarv som stöds av Django är när varje modell i hierarkin är en modell i sig själv. Varje modell motsvarar sin egen databastabell och kan efterfrågas och skapas individuellt. Arvsrelationen introducerar länkar mellan barnmodellen och var och en av dess föräldrar (via en automatiskt skapad :class:`~django.db.models.OneToOneField`). Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:164000f2b92374a60312e8bcddbe81c6:l:sv",
+    "source": {
+      "other": "All of the fields of ``Place`` will also be available in ``Restaurant``, although the data will reside in a different database table. So these are both possible:"
+    },
+    "target": {
+      "other": "Alla fält från ``Place`` är också tillgängliga i ``Restaurant``, men data lagras i en annan databastabell. Därför fungerar båda följande:"
+    },
+    "previous_target": {
+      "other": "Alla fält i ``Place`` kommer också att finnas tillgängliga i ``Restaurant``, även om uppgifterna kommer att finnas i en annan databastabell. Så dessa är båda möjliga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c7e899d75fa53786df79f3d82dfb414:l:sv",
+    "source": {
+      "other": "If you have a ``Place`` that is also a ``Restaurant``, you can get from the ``Place`` object to the ``Restaurant`` object by using the lowercase version of the model name:"
+    },
+    "target": {
+      "other": "Om ett ``Place`` också är ett ``Restaurant`` kan du hämta restaurangobjektet från platsobjektet med modellnamnet skrivet med gemener:"
+    },
+    "previous_target": {
+      "other": "Om du har ett ``Place`` som också är en ``Restaurant``, kan du komma från ``Place``-objektet till ``Restaurant``-objektet genom att använda den gemena versionen av modellnamnet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e1939ffa501b98599dab771e8d5d2bc:l:sv",
+    "source": {
+      "other": "However, if ``p`` in the above example was *not* a ``Restaurant`` (it had been created directly as a ``Place`` object or was the parent of some other class), referring to ``p.restaurant`` would raise a ``Restaurant.DoesNotExist`` exception."
+    },
+    "target": {
+      "other": "Om ``p`` i exemplet ovan *inte* är ett ``Restaurant`` (utan skapades direkt som ett ``Place`` eller är basklass till någon annan klass) utlöser hänvisningen ``p.restaurant`` undantaget ``Restaurant.DoesNotExist``."
+    },
+    "previous_target": {
+      "other": "Men om ``p`` i exemplet ovan *inte* var en ``Restaurant`` (den hade skapats direkt som ett ``Place``-objekt eller var förälder till någon annan klass), skulle en hänvisning till ``p.restaurant`` ge upphov till ett ``Restaurant.DoesNotExist`` undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc738d7b0213cdd5db8081fe1453e839:l:sv",
+    "source": {
+      "other": "The automatically-created :class:`~django.db.models.OneToOneField` on ``Restaurant`` that links it to ``Place`` looks like this::"
+    },
+    "target": {
+      "other": "Det automatiskt skapade :class:`~django.db.models.OneToOneField` i ``Restaurant`` som kopplar modellen till ``Place`` ser ut så här::"
+    },
+    "previous_target": {
+      "other": "Den automatiskt skapade :class:`~django.db.models.OneToOneField` på ``Restaurant`` som länkar den till ``Place`` ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bfe6a2933dac104ee3c9e7ac69973707:l:sv",
+    "source": {
+      "other": "You can override that field by declaring your own :class:`~django.db.models.OneToOneField` with :attr:`parent_link=True <django.db.models.OneToOneField.parent_link>` on ``Restaurant``."
+    },
+    "target": {
+      "other": "Du kan ersätta fältet genom att själv deklarera ett :class:`~django.db.models.OneToOneField` i ``Restaurant`` med :attr:`parent_link=True <django.db.models.OneToOneField.parent_link>`."
+    },
+    "previous_target": {
+      "other": "Du kan åsidosätta det fältet genom att deklarera din egen :class:`~django.db.models.OneToOneField` med :attr:`parent_link=True <django.db.models.OneToOneField.parent_link>` på ``Restaurant``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2c48794e45c4833a3da47cea6d74baa2:l:sv",
+    "source": {
+      "other": "``Meta`` and multi-table inheritance"
+    },
+    "target": {
+      "other": "``Meta`` och arv med flera tabeller"
+    },
+    "previous_target": {
+      "other": "``Meta`` och arv av flera tabeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9aaebf7b2a8ce91cd03f3bc7fddeacb3:l:sv",
+    "source": {
+      "other": "In the multi-table inheritance situation, it doesn't make sense for a child class to inherit from its parent's :ref:`Meta <meta-options>` class. All the :ref:`Meta <meta-options>` options have already been applied to the parent class and applying them again would normally only lead to contradictory behavior (this is in contrast with the abstract base class case, where the base class doesn't exist in its own right)."
+    },
+    "target": {
+      "other": "Vid arv med flera tabeller är det inte meningsfullt att en underklass ärver basklassens :ref:`Meta <meta-options>`. Alternativen i :ref:`Meta <meta-options>` har redan tillämpats på basklassen. Om de tillämpades igen skulle resultatet vanligtvis bli motstridigt. Det skiljer sig från abstrakta basklasser, som inte är egna modeller."
+    },
+    "previous_target": {
+      "other": "I arvssituationen med flera tabeller är det inte meningsfullt för en underordnad klass att ärva från sin förälders :ref:`Meta <meta-options>`-klass. Alla :ref:`Meta <meta-options>`-alternativ har redan tillämpats på föräldraklassen och att tillämpa dem igen skulle normalt bara leda till motsägelsefullt beteende (detta står i kontrast till fallet med den abstrakta basklassen, där basklassen inte existerar i sin egen rätt)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:169dd4e10ecfec4b9fdc85a30124524d:l:sv",
+    "source": {
+      "other": "So a child model does not have access to its parent's :ref:`Meta <meta-options>` class. However, there are a few limited cases where the child inherits behavior from the parent: if the child does not specify an :attr:`~django.db.models.Options.ordering` attribute or a :attr:`~django.db.models.Options.get_latest_by` attribute, it will inherit these from its parent."
+    },
+    "target": {
+      "other": "Underklassen har alltså inte tillgång till basklassens :ref:`Meta <meta-options>`. I några få fall ärvs ändå beteenden: om underklassen inte anger attributet :attr:`~django.db.models.Options.ordering` eller :attr:`~django.db.models.Options.get_latest_by` ärver den värdet från basklassen."
+    },
+    "previous_target": {
+      "other": "Så en barnmodell har inte tillgång till sin förälders :ref:`Meta <meta-options>`-klass. Det finns dock några få begränsade fall där barnet ärver beteende från föräldern: om barnet inte anger ett :attr:`~django.db.models.Options.ordering`-attribut eller ett :attr:`~django.db.models.Options.get_latest_by`-attribut, kommer det att ärva dessa från sin förälder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a3c7d9808aa1257e8fa4787ba7c72499:l:sv",
+    "source": {
+      "other": "If the parent has an ordering and you don't want the child to have any natural ordering, you can explicitly disable it::"
+    },
+    "target": {
+      "other": "Om basklassen har en sorteringsordning som du inte vill använda i underklassen kan du uttryckligen stänga av den::"
+    },
+    "previous_target": {
+      "other": "Om föräldern har en ordning och du inte vill att barnet ska ha någon naturlig ordning kan du uttryckligen inaktivera den::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:05ca8a7fe95067824c3bab3b3048ac54:l:sv",
+    "source": {
+      "other": "Inheritance and reverse relations"
+    },
+    "target": {
+      "other": "Arv och omvända relationer"
+    },
+    "previous_target": {
+      "other": "Arv och omvända relationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3dd7201860c2eb8ac98e4f01347eefa0:l:sv",
+    "source": {
+      "other": "Because multi-table inheritance uses an implicit :class:`~django.db.models.OneToOneField` to link the child and the parent, it's possible to move from the parent down to the child, as in the above example. However, this uses up the name that is the default :attr:`~django.db.models.ForeignKey.related_name` value for :class:`~django.db.models.ForeignKey` and :class:`~django.db.models.ManyToManyField` relations. If you are putting those types of relations on a subclass of the parent model, you **must** specify the :attr:`~django.db.models.ForeignKey.related_name` attribute on each such field. If you forget, Django will raise a validation error."
+    },
+    "target": {
+      "other": "Vid arv med flera tabeller länkas underklassen och basklassen med ett implicit :class:`~django.db.models.OneToOneField`. Därför kan du gå från basklassen till underklassen, som i exemplet ovan. Fältet använder dock det namn som annars är standardvärde för :attr:`~django.db.models.ForeignKey.related_name` i relationer av typen :class:`~django.db.models.ForeignKey` och :class:`~django.db.models.ManyToManyField`. Om du lägger till sådana relationer i en underklass **måste** du ange attributet :attr:`~django.db.models.ForeignKey.related_name` för varje fält. Annars rapporterar Django ett valideringsfel."
+    },
+    "previous_target": {
+      "other": "Eftersom fler-tabellsarv använder ett implicit :class:`~django.db.models.OneToOneField` för att länka barnet och föräldern går det att gå från föräldern ned till barnet, som i exemplet ovan. Detta använder dock upp namnet som är standardvärdet för :attr:`~django.db.models.ForeignKey.related_name` för relationerna :class:`~django.db.models.ForeignKey` och :class:`~django.db.models.ManyToManyField`. Om du lägger sådana relationer på en underklass till föräldramodellen **måste** du ange attributet :attr:`~django.db.models.ForeignKey.related_name` för varje sådant fält. Om du glömmer det utlöser Django ett valideringsfel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:65c4defe64bdb731da74850f29f68032:l:sv",
+    "source": {
+      "other": "For example, using the above ``Place`` class again, let's create another subclass with a :class:`~django.db.models.ManyToManyField`::"
+    },
+    "target": {
+      "other": "Använd klassen ``Place`` från exemplet ovan och skapa ytterligare en underklass med ett :class:`~django.db.models.ManyToManyField`::"
+    },
+    "previous_target": {
+      "other": "Om vi till exempel använder ovanstående klass ``Place`` igen, låt oss skapa en annan underklass med en :class:`~django.db.models.ManyToManyField`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a0a9dd35e2fa970c1152887111d3010e:l:sv",
+    "source": {
+      "other": "This results in the error:"
+    },
+    "target": {
+      "other": "Detta utlöser följande fel:"
+    },
+    "previous_target": {
+      "other": "Detta resulterar i felet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3462fff723b2ed6dfc8d82c8280fbb5c:l:sv",
+    "source": {
+      "other": "Adding ``related_name`` to the ``customers`` field as follows would resolve the error: ``models.ManyToManyField(Place, related_name='provider')``."
+    },
+    "target": {
+      "other": "Du löser felet genom att lägga till ``related_name`` i fältet ``customers`` så här: ``models.ManyToManyField(Place, related_name='provider')``."
+    },
+    "previous_target": {
+      "other": "Om du lägger till ``related_name`` i fältet ``customers`` på följande sätt skulle felet lösas: ``models.ManyToManyField(Place, related_name='provider')``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98bb92756fca3f10016479b1564ba279:l:sv",
+    "source": {
+      "other": "Specifying the parent link field"
+    },
+    "target": {
+      "other": "Ange fältet för länken till basklassen"
+    },
+    "previous_target": {
+      "other": "Ange fältet för överordnad länk"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:acfdbd7fa0892aa1f440494d254432ac:l:sv",
+    "source": {
+      "other": "As mentioned, Django will automatically create a :class:`~django.db.models.OneToOneField` linking your child class back to any non-abstract parent models. If you want to control the name of the attribute linking back to the parent, you can create your own :class:`~django.db.models.OneToOneField` and set :attr:`parent_link=True <django.db.models.OneToOneField.parent_link>` to indicate that your field is the link back to the parent class."
+    },
+    "target": {
+      "other": "Som nämnts skapar Django automatiskt ett :class:`~django.db.models.OneToOneField` som länkar underklassen till varje icke-abstrakt basklass. Om du vill styra namnet på attributet som länkar till basklassen kan du skapa ett eget :class:`~django.db.models.OneToOneField` och ange :attr:`parent_link=True <django.db.models.OneToOneField.parent_link>` för att markera det som länken till basklassen."
+    },
+    "previous_target": {
+      "other": "Som nämnts kommer Django automatiskt att skapa en :class:`~django.db.models.OneToOneField` som länkar din underordnade klass tillbaka till alla icke-abstrakta överordnade modeller. Om du vill styra namnet på attributet som länkar tillbaka till föräldern kan du skapa din egen :class:`~django.db.models.OneToOneField` och ställa in :attr:`parent_link=True <django.db.models.OneToOneField.parent_link>` för att ange att ditt fält är länken tillbaka till föräldraklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d23c26a9d296aaafc95bdaea64c90a77:l:sv",
+    "source": {
+      "other": "When using :ref:`multi-table inheritance <multi-table-inheritance>`, a new database table is created for each subclass of a model. This is usually the desired behavior, since the subclass needs a place to store any additional data fields that are not present on the base class. Sometimes, however, you only want to change the Python behavior of a model -- perhaps to change the default manager, or add a new method."
+    },
+    "target": {
+      "other": "När du använder :ref:`arv med flera tabeller <multi-table-inheritance>` skapas en ny databastabell för varje underklass. Det är vanligtvis önskvärt eftersom underklassen behöver lagra ytterligare fält som inte finns i basklassen. Ibland vill du dock bara ändra modellens beteende i Python, till exempel byta standardhanterare eller lägga till en metod."
+    },
+    "previous_target": {
+      "other": "När du använder :ref:`multi-table inheritance <multi-table-inheritance>` skapas en ny databastabell för varje underklass av en modell. Detta är vanligtvis det önskade beteendet, eftersom underklassen behöver en plats för att lagra eventuella ytterligare datafält som inte finns i basklassen. Ibland vill man dock bara ändra Python-beteendet för en modell - kanske för att ändra standardhanteraren eller lägga till en ny metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49bc7e2110cd0294892d3e428a56704a:l:sv",
+    "source": {
+      "other": "Proxy models are declared like normal models. You tell Django that it's a proxy model by setting the :attr:`~django.db.models.Options.proxy` attribute of the ``Meta`` class to ``True``."
+    },
+    "target": {
+      "other": "Deklarera proxymodeller som vanliga modeller. Ange att modellen är en proxymodell genom att sätta attributet :attr:`~django.db.models.Options.proxy` i klassen ``Meta`` till ``True``."
+    },
+    "previous_target": {
+      "other": "Proxy-modeller deklareras som vanliga modeller. Du talar om för Django att det är en proxymodell genom att ställa in attributet :attr:`~django.db.models.Options.proxy` i klassen ``Meta`` till ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1157189abfab71b55fc990c9576343f0:l:sv",
+    "source": {
+      "other": "For example, suppose you want to add a method to the ``Person`` model. You can do it like this::"
+    },
+    "target": {
+      "other": "Anta till exempel att du vill lägga till en metod i modellen ``Person``. Du kan göra så här::"
+    },
+    "previous_target": {
+      "other": "Anta till exempel att du vill lägga till en metod i modellen ``Person``. Du kan göra det så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0f9ed84bad071069f929a201fb6d5d8:l:sv",
+    "source": {
+      "other": "The ``MyPerson`` class operates on the same database table as its parent ``Person`` class. In particular, any new instances of ``Person`` will also be accessible through ``MyPerson``, and vice-versa:"
+    },
+    "target": {
+      "other": "Klassen ``MyPerson`` använder samma databastabell som basklassen ``Person``. Alla nya instanser av ``Person`` är därför även tillgängliga via ``MyPerson`` och tvärtom:"
+    },
+    "previous_target": {
+      "other": "Klassen ``MyPerson`` arbetar i samma databastabell som sin överordnade klass ``Person``. I synnerhet kommer alla nya instanser av ``Person`` också att vara tillgängliga via ``MyPerson``, och vice versa:"
+    },
+    "readback_verified": true
   }
 ]
