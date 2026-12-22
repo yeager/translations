@@ -214730,5 +214730,330 @@
       "other": "På samma sätt som när det gäller \"referenser till historiska funktioner\" i föregående avsnitt kan det uppstå problem om du tar bort anpassade modellfält från ditt projekt eller din tredjepartsapp om de refereras till i gamla migreringar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1b202895fab2f1525c53df03f31e8cb:l:sv",
+    "source": {
+      "other": "To help with this situation, Django provides some model field attributes to assist with model field deprecation using the :doc:`system checks framework </topics/checks>`."
+    },
+    "target": {
+      "other": "För att hantera detta har Django attribut för modellfält som underlättar utfasning av modellfält med hjälp av :doc:`ramverket för systemkontroller </topics/checks>`."
+    },
+    "previous_target": {
+      "other": "För att hjälpa till med den här situationen tillhandahåller Django några modellfältsattribut för att hjälpa till med borttagning av modellfält med hjälp av :doc:`systemets ramverk för kontroller </topics/checks>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7f8ebd2aff973962965da8f2d36877a:l:sv",
+    "source": {
+      "other": "Add the ``system_check_deprecated_details`` attribute to your model field similar to the following::"
+    },
+    "target": {
+      "other": "Lägg till attributet ``system_check_deprecated_details`` i modellfältet, till exempel så här::"
+    },
+    "previous_target": {
+      "other": "Lägg till attributet ``system_check_deprecated_details`` till ditt modellfält på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bb0e66c36255af8926bd1f892a9c3f73:l:sv",
+    "source": {
+      "other": "After a deprecation period of your choosing (two or three feature releases for fields in Django itself), change the ``system_check_deprecated_details`` attribute to ``system_check_removed_details`` and update the dictionary similar to::"
+    },
+    "target": {
+      "other": "När den utfasningsperiod du valt har gått (två eller tre funktionsversioner för fält i själva Django) ändrar du ``system_check_deprecated_details`` till ``system_check_removed_details`` och uppdaterar ordlistan ungefär så här::"
+    },
+    "previous_target": {
+      "other": "Efter en utfasningsperiod som du väljer (två eller tre funktionsutgåvor för fält i Django själv), ändra attributet ``system_check_deprecated_details`` till ``system_check_removed_details`` och uppdatera ordlistan på liknande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15a97e8a31488c3b69ec8404775b3bac:l:sv",
+    "source": {
+      "other": "You should keep the field's methods that are required for it to operate in database migrations such as ``__init__()``, ``deconstruct()``, and ``get_internal_type()``. Keep this stub field for as long as any migrations which reference the field exist. For example, after squashing migrations and removing the old ones, you should be able to remove the field completely."
+    },
+    "target": {
+      "other": "Behåll fältets metoder som behövs för att det ska fungera i databasmigreringar, till exempel ``__init__()``, ``deconstruct()`` och ``get_internal_type()``. Behåll stubben för fältet så länge det finns migreringar som hänvisar till det. När du har slagit ihop migreringar och tagit bort de gamla bör du till exempel kunna ta bort fältet helt."
+    },
+    "previous_target": {
+      "other": "Du bör behålla fältets metoder som krävs för att det ska fungera i databasmigreringar, t.ex. ``__init__()``, ``deconstruct()`` och ``get_internal_type()``. Behåll detta stubbfält så länge som de migreringar som refererar till fältet existerar. Till exempel, efter att ha krossat migreringar och tagit bort de gamla, bör du kunna ta bort fältet helt och hållet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4766ff9e95784c088dfd11e2e4d4a01:l:sv",
+    "source": {
+      "other": "Data Migrations"
+    },
+    "target": {
+      "other": "Datamigreringar"
+    },
+    "previous_target": {
+      "other": "Migrering av data"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5a2a2e98ad6e2dd7385541e97d464c26:l:sv",
+    "source": {
+      "other": "As well as changing the database schema, you can also use migrations to change the data in the database itself, in conjunction with the schema if you want."
+    },
+    "target": {
+      "other": "Du kan använda migreringar till att ändra databasschemat och även data i databasen, antingen tillsammans eller var för sig."
+    },
+    "previous_target": {
+      "other": "Förutom att ändra databasschemat kan du också använda migreringar för att ändra data i själva databasen, i kombination med schemat om du vill."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b63e234fee253d31f089bfc3cde5a8a2:l:sv",
+    "source": {
+      "other": "Migrations that alter data are usually called \"data migrations\"; they're best written as separate migrations, sitting alongside your schema migrations."
+    },
+    "target": {
+      "other": "Migreringar som ändrar data kallas vanligtvis datamigreringar. Skriv dem helst som separata migreringar vid sidan av schemamigreringarna."
+    },
+    "previous_target": {
+      "other": "Migreringar som ändrar data kallas vanligtvis \"datamigreringar\"; det är bäst att skriva dem som separata migreringar vid sidan av dina schemamigreringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64aa9f360323cd981cd0e9b904910ffa:l:sv",
+    "source": {
+      "other": "Django can't automatically generate data migrations for you, as it does with schema migrations, but it's not very hard to write them. Migration files in Django are made up of :doc:`Operations </ref/migration-operations>`, and the main operation you use for data migrations is :class:`~django.db.migrations.operations.RunPython`."
+    },
+    "target": {
+      "other": "Till skillnad från schemamigreringar kan Django inte skapa datamigreringar automatiskt, men det är inte svårt att skriva dem. Djangos migreringsfiler består av :doc:`åtgärder </ref/migration-operations>`. Den vanligaste åtgärden för datamigreringar är :class:`~django.db.migrations.operations.RunPython`."
+    },
+    "previous_target": {
+      "other": "Django kan inte automatiskt generera datamigreringar åt dig, som det gör med schemamigreringar, men det är inte särskilt svårt att skriva dem. Migreringsfiler i Django består av :doc:`Operations </ref/migration-operations>`, och den huvudsakliga operationen du använder för datamigreringar är :class:`~django.db.migrations.operations.RunPython`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e6b98d0a5bafec53b3ef6e3bba723bc:l:sv",
+    "source": {
+      "other": "To start, make an empty migration file you can work from (Django will put the file in the right place, suggest a name, and add dependencies for you):"
+    },
+    "target": {
+      "other": "Börja med att skapa en tom migreringsfil att arbeta i. Django placerar filen rätt, föreslår ett namn och lägger till beroenden:"
+    },
+    "previous_target": {
+      "other": "Börja med att skapa en tom migreringsfil som du kan arbeta utifrån (Django placerar filen på rätt plats, föreslår ett namn och lägger till beroenden åt dig):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f3214a138607da190704c4e2cfa68d01:l:sv",
+    "source": {
+      "other": "Then, open up the file; it should look something like this::"
+    },
+    "target": {
+      "other": "Öppna sedan filen. Den bör se ut ungefär så här::"
+    },
+    "previous_target": {
+      "other": "Öppna sedan filen; den ska se ut ungefär så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c7328c13c7e759930ac2a64c68b6c88:l:sv",
+    "source": {
+      "other": "Now, all you need to do is create a new function and have :class:`~django.db.migrations.operations.RunPython` use it. :class:`~django.db.migrations.operations.RunPython` expects a callable as its argument which takes two arguments - the first is an :doc:`app registry </ref/applications/>` that has the historical versions of all your models loaded into it to match where in your history the migration sits, and the second is a :doc:`SchemaEditor </ref/schema-editor>`, which you can use to manually effect database schema changes (but beware, doing this can confuse the migration autodetector)."
+    },
+    "target": {
+      "other": "Skapa en funktion och låt :class:`~django.db.migrations.operations.RunPython` använda den. Som argument tar :class:`~django.db.migrations.operations.RunPython` ett anropsbart objekt med två argument. Det första är ett :doc:`appregister </ref/applications/>` där alla modeller har lästs in i sina historiska versioner, motsvarande migreringens plats i historiken. Det andra är en :doc:`SchemaEditor </ref/schema-editor>` som du kan använda för att ändra databasschemat manuellt. Var försiktig: det kan förvirra migreringarnas automatdetektor."
+    },
+    "previous_target": {
+      "other": "Nu behöver du bara skapa en ny funktion och låta :class:`~django.db.migrations.operations.RunPython` använda den. :class:`~django.db.migrations.operations.RunPython` förväntar sig en anropbar funktion som argument och som tar två argument – det första är ett :doc:`applikationsregister </ref/applications/>` med historiska versioner av alla modeller inlästa för att motsvara den plats i historiken där migreringen finns, och det andra är en :doc:`SchemaEditor </ref/schema-editor>` som du kan använda för att manuellt genomföra ändringar i databasschemat (men var försiktig, eftersom det kan förvirra automatdetektorn för migreringar)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf89513437e731f482993ad80046b71f:l:sv",
+    "source": {
+      "other": "Let's write a migration that populates our new ``name`` field with the combined values of ``first_name`` and ``last_name`` (we've come to our senses and realized that not everyone has first and last names). All we need to do is use the historical model and iterate over the rows::"
+    },
+    "target": {
+      "other": "Skriv nu en migrering som fyller det nya fältet ``name`` med en kombination av ``first_name`` och ``last_name``. Vi har insett att alla inte har både för- och efternamn. Använd den historiska modellen och iterera genom raderna::"
+    },
+    "previous_target": {
+      "other": "Låt oss skriva en migrering som fyller vårt nya fält ``name`` med de kombinerade värdena för ``first_name`` och ``last_name`` (vi har tagit vårt förnuft till fånga och insett att alla inte har för- och efternamn). Allt vi behöver göra är att använda den historiska modellen och iterera över raderna::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e56ae6586b489e2b41953f9f76779d06:l:sv",
+    "source": {
+      "other": "Once that's done, we can run ``python manage.py migrate`` as normal and the data migration will run in place alongside other migrations."
+    },
+    "target": {
+      "other": "När du är klar kör du ``python manage.py migrate`` som vanligt. Datamigreringen körs då tillsammans med de andra migreringarna."
+    },
+    "previous_target": {
+      "other": "När det är gjort kan vi köra ``python manage.py migrate`` som vanligt och datamigreringen kommer att köras på plats tillsammans med andra migreringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:33fcb043eeebf14e88be67b789429389:l:sv",
+    "source": {
+      "other": "You can pass a second callable to :class:`~django.db.migrations.operations.RunPython` to run whatever logic you want executed when migrating backwards. If this callable is omitted, migrating backwards will raise an exception."
+    },
+    "target": {
+      "other": "Du kan skicka ett andra anropsbart objekt till :class:`~django.db.migrations.operations.RunPython` med den logik som ska köras när migreringen återställs. Om du utelämnar objektet utlöses ett undantag vid återställning."
+    },
+    "previous_target": {
+      "other": "Du kan skicka en andra callable till :class:`~django.db.migrations.operations.RunPython` för att köra den logik du vill ska köras när du migrerar bakåt. Om denna callable utelämnas kommer migreringen bakåt att ge upphov till ett undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c3899e265319667a175bfd44bc7f8ee3:l:sv",
+    "source": {
+      "other": "Accessing models from other apps"
+    },
+    "target": {
+      "other": "Kom åt modeller från andra appar"
+    },
+    "previous_target": {
+      "other": "Åtkomst till modeller från andra appar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a44b73641e5de2d6ef4e55627292ec68:l:sv",
+    "source": {
+      "other": "When writing a ``RunPython`` function that uses models from apps other than the one in which the migration is located, the migration's ``dependencies`` attribute should include the latest migration of each app that is involved, otherwise you may get an error similar to: ``LookupError: No installed app with label 'myappname'`` when you try to retrieve the model in the ``RunPython`` function using ``apps.get_model()``."
+    },
+    "target": {
+      "other": "Om en ``RunPython``-funktion använder modeller från andra appar än den som migreringen finns i ska migreringens attribut ``dependencies`` innehålla den senaste migreringen från varje berörd app. Annars kan ett fel som ``LookupError: No installed app with label 'myappname'`` uppstå när funktionen hämtar modellen med ``apps.get_model()``."
+    },
+    "previous_target": {
+      "other": "När du skriver en ``RunPython``-funktion som använder modeller från andra appar än den där migreringen finns, bör migreringens ``dependencies``-attribut innehålla den senaste migreringen av varje app som är inblandad, annars kan du få ett fel som liknar: ``LookupError: No installed app with label 'myappname'`` när du försöker hämta modellen i ``RunPython``-funktionen med hjälp av ``apps.get_model()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e19c5c238ba572b0bcf2976c7aea111:l:sv",
+    "source": {
+      "other": "In the following example, we have a migration in ``app1`` which needs to use models in ``app2``. We aren't concerned with the details of ``move_m1`` other than the fact it will need to access models from both apps. Therefore we've added a dependency that specifies the last migration of ``app2``::"
+    },
+    "target": {
+      "other": "I exemplet nedan finns en migrering i ``app1`` som använder modeller i ``app2``. Vi behöver inte känna till detaljerna i ``move_m1``; det viktiga är att funktionen använder modeller från båda apparna. Därför anges den senaste migreringen i ``app2`` som ett beroende::"
+    },
+    "previous_target": {
+      "other": "I följande exempel har vi en migrering i ``app1`` som behöver använda modeller i ``app2``. Vi bryr oss inte om detaljerna i ``move_m1`` annat än att den kommer att behöva komma åt modeller från båda apparna. Därför har vi lagt till ett beroende som anger den senaste migreringen av ``app2``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e0da783a19ca0d40d15846c2a5495be0:l:sv",
+    "source": {
+      "other": "More advanced migrations"
+    },
+    "target": {
+      "other": "Avancerade migreringar"
+    },
+    "previous_target": {
+      "other": "Mer avancerade migreringar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e15d30d2bb2ee2e9645a82ab6e07c171:l:sv",
+    "source": {
+      "other": "If you're interested in the more advanced migration operations, or want to be able to write your own, see the :doc:`migration operations reference </ref/migration-operations>` and the \"how-to\" on :doc:`writing migrations </howto/writing-migrations>`."
+    },
+    "target": {
+      "other": "Mer avancerade migreringsåtgärder och information om att skriva egna finns i :doc:`referensen för migreringsåtgärder </ref/migration-operations>` och :doc:`handledningen om att skriva migreringar </howto/writing-migrations>`."
+    },
+    "previous_target": {
+      "other": "Om du är intresserad av de mer avancerade migreringsoperationerna eller vill kunna skriva dina egna, se :doc:`migration operations reference </ref/migration-operations>` och \"how-to\" på :doc:`writing migrations </howto/writing-migrations>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4249e23f90f31ecd5d7f8e0298dc07fa:l:sv",
+    "source": {
+      "other": "Squashing migrations"
+    },
+    "target": {
+      "other": "Slå ihop migreringar"
+    },
+    "previous_target": {
+      "other": "Minska antalet migreringar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0984528c4efbe085796e222ba9ba0da5:l:sv",
+    "source": {
+      "other": "You are encouraged to make migrations freely and not worry about how many you have; the migration code is optimized to deal with hundreds at a time without much slowdown. However, eventually you will want to move back from having several hundred migrations to just a few, and that's where squashing comes in."
+    },
+    "target": {
+      "other": "Skapa gärna migreringar när du behöver dem och oroa dig inte för antalet. Migreringskoden är optimerad för att hantera hundratals migreringar utan större prestandaförlust. Så småningom kanske du ändå vill slå ihop hundratals migreringar till några få. Då använder du funktionen för att slå ihop migreringar."
+    },
+    "previous_target": {
+      "other": "Du uppmuntras att göra migreringar fritt och inte oroa dig för hur många du har; migreringskoden är optimerad för att hantera hundratals åt gången utan större nedgång. Men så småningom kommer du att vilja gå tillbaka från att ha flera hundra migreringar till bara några få, och det är där squashing kommer in i bilden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98d41740c238935bef53f7da677481d8:l:sv",
+    "source": {
+      "other": "Squashing is the act of reducing an existing set of many migrations down to one (or sometimes a few) migrations which still represent the same changes."
+    },
+    "target": {
+      "other": "Att slå ihop migreringar innebär att minska en stor uppsättning befintliga migreringar till en eller ibland några få migreringar som fortfarande beskriver samma ändringar."
+    },
+    "previous_target": {
+      "other": "Squashing innebär att man reducerar en befintlig uppsättning med många migreringar till en (eller ibland ett fåtal) migreringar som fortfarande representerar samma ändringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:63d764ca21d61cb1ee3178602c90a6cd:l:sv",
+    "source": {
+      "other": "Django does this by taking all of your existing migrations, extracting their ``Operation``\\s and putting them all in sequence, and then running an optimizer over them to try and reduce the length of the list - for example, it knows that :class:`~django.db.migrations.operations.CreateModel` and :class:`~django.db.migrations.operations.DeleteModel` cancel each other out, and it knows that :class:`~django.db.migrations.operations.AddField` can be rolled into :class:`~django.db.migrations.operations.CreateModel`."
+    },
+    "target": {
+      "other": "Django hämtar åtgärderna ``Operation`` från alla befintliga migreringar och lägger dem i ordning. Sedan försöker en optimerare korta listan. Den vet till exempel att :class:`~django.db.migrations.operations.CreateModel` och :class:`~django.db.migrations.operations.DeleteModel` tar ut varandra och att :class:`~django.db.migrations.operations.AddField` kan slås ihop med :class:`~django.db.migrations.operations.CreateModel`."
+    },
+    "previous_target": {
+      "other": "Django gör detta genom att ta alla dina befintliga migreringar, extrahera deras ``Operation`` och sätta dem alla i ordning, och sedan köra en optimerare över dem för att försöka minska längden på listan - till exempel vet den att :class:`~django.db.migrations.operations.CreateModel` och :class:`~django.db.migrations.operations.DeleteModel` upphäver varandra, och den vet att :class:`~django.db.migrations.operations.AddField` kan rullas in i :class:`~django.db.migrations.operations.CreateModel`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8e16ef3f36c46c6cb5941e0e72ffcd11:l:sv",
+    "source": {
+      "other": "Once the operation sequence has been reduced as much as possible - the amount possible depends on how closely intertwined your models are and if you have any :class:`~django.db.migrations.operations.RunSQL` or :class:`~django.db.migrations.operations.RunPython` operations (which can't be optimized through unless they are marked as ``elidable``) - Django will then write it back out into a new set of migration files."
+    },
+    "target": {
+      "other": "Django kortar åtgärdsföljden så mycket det går och skriver resultatet till nya migreringsfiler. Hur mycket den kan kortas beror på hur sammanflätade modellerna är och om du har åtgärderna :class:`~django.db.migrations.operations.RunSQL` eller :class:`~django.db.migrations.operations.RunPython`. Dessa kan bara optimeras bort om de är markerade som ``elidable``."
+    },
+    "previous_target": {
+      "other": "När operationssekvensen har reducerats så mycket som möjligt - hur mycket som är möjligt beror på hur nära sammanflätade dina modeller är och om du har några :class:`~django.db.migrations.operations.RunSQL` eller :class:`~django.db.migrations.operations.RunPython` operationer (som inte kan optimeras om de inte är markerade som ``elidable``) - kommer Django sedan att skriva ut det igen i en ny uppsättning migreringsfiler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4319f9b3eeb1f7bb3552ce86b9b215e7:l:sv",
+    "source": {
+      "other": "These files are marked to say they replace the previously-squashed migrations, so they can coexist with the old migration files, and Django will intelligently switch between them depending on where you are in the history. If you're still part-way through the set of migrations that you squashed, it will keep using them until it hits the end and then switch to the squashed history, while new installs will use the new squashed migration and skip all the old ones."
+    },
+    "target": {
+      "other": "De nya filerna markeras som ersättare för migreringarna som slagits ihop, så de kan finnas kvar samtidigt som de gamla migreringsfilerna. Django väljer automatiskt vilka filer som ska användas beroende på var i historiken du befinner dig. Om du har kört en del av migreringarna använder Django dem fram till den sista och växlar sedan till den sammanslagna historiken. Vid nya installationer används den nya, sammanslagna migreringen och de gamla hoppas över."
+    },
+    "previous_target": {
+      "other": "Dessa filer markeras som ersättare för de tidigare sammanslagna migreringarna, så att de kan samexistera med de gamla migreringsfilerna. Django växlar då intelligent mellan dem beroende på var du befinner dig i historiken. Om du fortfarande är mitt i den uppsättning migreringar som slogs samman fortsätter Django att använda dem tills slutet nås och växlar sedan till den sammanslagna historiken, medan nya installationer använder den nya sammanslagna migreringen och hoppar över alla gamla."
+    },
+    "readback_verified": true
   }
 ]
