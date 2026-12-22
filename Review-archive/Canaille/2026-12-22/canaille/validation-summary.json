@@ -6,7 +6,7 @@
   "reviewed_entries": 693,
   "translated_entries": 693,
   "plural_entries": 3,
-  "tbx_terms": 10,
+  "tbx_terms": 17,
   "structural_checks": {
     "placeholder_plural_markup_newline_accelerator_url": "passed",
     "issues": []
@@ -77,6 +77,18 @@
       "source": "https://mywebsite.example",
       "translation": "https://exempel.se",
       "reason": "User-facing example website URL localized; no runtime URL or protocol value."
+    },
+    {
+      "rule": "numeric-mismatch",
+      "source_examples": [
+        "132, Foobar Street, Gotham City 12401, XX",
+        "132, Foobar Street"
+      ],
+      "translation_examples": [
+        "Exempelgatan 12, 123 45 Exempelstad, SE",
+        "Exempelgatan 12"
+      ],
+      "reason": "Human-readable address placeholders localized for Swedish users; the differing numbers are illustrative, not program values."
     }
   ],
   "server": {
@@ -102,6 +114,14 @@
     {
       "accepted": 2,
       "skipped": 691
+    },
+    {
+      "accepted": 1,
+      "skipped": 692
     }
-  ]
+  ],
+  "existing_swedish_corrections": 1,
+  "new_translations": 693,
+  "reviewed_new_translation_refinements": 47,
+  "final_server_verified_scope_correction": "Omfattning → Omfång"
 }

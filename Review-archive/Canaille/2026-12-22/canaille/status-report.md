@@ -10,16 +10,16 @@ Kontrollerad 2026-12-22. Aktuell release: 0.4.5, 2026-11-19 ([GitLab-taggar](htt
 | Fuzzy | 0 | 0 |
 | Felande Weblate-kontroller | 0 | 0 |
 
-693 strängar lades till. Inga redan översatta svenska strängar fanns att rätta. Under granskningen förfinades 47 strängar före slutverifieringen. Importerna accepterade 693, därefter 37, 8 och 2 ändrade strängar.
+693 strängar lades till. En redan översatt svensk term rättades: `Scope` ändrades från `Omfattning` till `Omfång`. De 693 nya måltexterna förfinades i 47 strängar under QA. Importerna accepterade 693, därefter 37, 8, 2 och 1 ändrad sträng.
 
 Weblate API:s enhetsläsning efter uppladdning innehåller 693/693 exakta käll-/målpar som i `sv-reviewed.po`. Projektets övriga komponenter vid kontrollen var `glossary` och `documentation`; detta arbete gäller komponenten `canaille`.
 
 ## Validering
 
 - `msgfmt --check --check-format`: godkänd för hel fil och deltafil.
-- `l10n-lint` utan `--gtk`: 0 fel. Två dokumenterade varningar: ett exempeltelefonnummer flaggas som talintervall, och den lokaliserade exempel-URL:en `https://mywebsite.example` → `https://exempel.se` flaggas av URL-bevarandekontrollen.
+- `l10n-lint` utan `--gtk`: 0 fel. Två dokumenterade varningar: ett exempeltelefonnummer flaggas som talintervall, och den lokaliserade exempel-URL:en `https://mywebsite.example` → `https://exempel.se` flaggas av URL-bevarandekontrollen. Numeric mismatch-notiserna för telefon- och adressplatshållare är avsiktliga lokaliseringar av användarsynliga exempelvärden.
 - Platshållare, pluralformer, markup, radbrytningar, understreck/acceleratorer och övriga URL:er jämförda mot engelska källfilen: 0 avvikelser. Svenska pluralformer kan korrekt ha identisk text, till exempel `objekt`.
-- TBX kontrollerad med `xmllint` och XML-parser: giltig, 10 termposter.
+- TBX kontrollerad med `xmllint` och XML-parser: giltig, 17 termposter.
 - Stavning kontrollerad med `hunspell -d sv_SE`; `hunspell-sv` saknas. Rimliga tekniska och svenska sammansättningsundantag finns i `hunspell-exceptions.md` och `hunspell-unknown.txt`.
 - Weblate-kontroller för QR-förkortningen, telefonexemplets upprepade nollor, svensk identisk pluralform och korrekta återanvända etiketter avfärdades som falska positiva.
 
