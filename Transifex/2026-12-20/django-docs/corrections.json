@@ -178031,5 +178031,317 @@
       "other": "objekten ``ModelAdmin`` har följande metoder som kräver anpassning för stöd för flera databaser::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85569977222741376859e23cf0b4c3d4:l:sv",
+    "source": {
+      "other": "The implementation provided here implements a multi-database strategy where all objects of a given type are stored on a specific database (e.g., all ``User`` objects are in the ``other`` database). If your usage of multiple databases is more complex, your ``ModelAdmin`` will need to reflect that strategy."
+    },
+    "target": {
+      "other": "Exemplet visar en strategi med flera databaser där alla objekt av en viss typ lagras i en viss databas, till exempel alla ``User``-objekt i ``other``. Om du använder databaserna på ett mer avancerat sätt måste ``ModelAdmin`` anpassas efter strategin."
+    },
+    "previous_target": {
+      "other": "Den implementering som tillhandahålls här implementerar en strategi med flera databaser där alla objekt av en viss typ lagras i en specifik databas (t.ex. alla ``User``-objekt finns i databasen ``other``). Om din användning av flera databaser är mer komplex måste din ``ModelAdmin`` återspegla den strategin."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4269eebdd01edbf42cce79ba4ae745e:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.admin.InlineModelAdmin` objects can be handled in a similar fashion. They require three customized methods::"
+    },
+    "target": {
+      "other": "Du kan hantera objekt av typen :class:`~django.contrib.admin.InlineModelAdmin` på liknande sätt. De kräver tre anpassade metoder::"
+    },
+    "previous_target": {
+      "other": ":class:`~django.contrib.admin.InlineModelAdmin`-objekt kan hanteras på ett liknande sätt. De kräver tre anpassade metoder::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8fcfd46ca4b0f5fb4bb8e7da4cc2685b:l:sv",
+    "source": {
+      "other": "Once you've written your model admin definitions, they can be registered with any ``Admin`` instance::"
+    },
+    "target": {
+      "other": "När modellernas administrationsklasser är klara kan du registrera dem på valfri ``Admin``-instans::"
+    },
+    "previous_target": {
+      "other": "När du har skrivit dina modelladministratörsdefinitioner kan de registreras med valfri ``Admin``-instans::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bb2d5bf5a9f4ba8714c9ef3a672e3883:l:sv",
+    "source": {
+      "other": "This example sets up two admin sites. On the first site, the ``Author`` and ``Publisher`` objects are exposed; ``Publisher`` objects have a tabular inline showing books published by that publisher. The second site exposes just publishers, without the inlines."
+    },
+    "target": {
+      "other": "Exemplet skapar två administrationswebbplatser. Den första visar objekten ``Author`` och ``Publisher``. Förlagssidan har en tabell med böcker som förlaget har gett ut. Den andra webbplatsen visar bara förlagssidor, utan infogade objekt."
+    },
+    "previous_target": {
+      "other": "I detta exempel skapas två administratörswebbplatser. På den första webbplatsen exponeras objekten ``Author`` och ``Publisher``; ``Publisher``-objekten har en tabulär inline som visar böcker som publicerats av det förlaget. Den andra webbplatsen exponerar bara förläggare, utan inlines."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c94e0208a080964b27b93ad88ed16ef0:l:sv",
+    "source": {
+      "other": "Using raw cursors with multiple databases"
+    },
+    "target": {
+      "other": "Använda råa markörer med flera databaser"
+    },
+    "previous_target": {
+      "other": "Använda råa markörer med flera databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fcbda2e991f36a89961d01ed7b03bcef:l:sv",
+    "source": {
+      "other": "If you are using more than one database you can use ``django.db.connections`` to obtain the connection (and cursor) for a specific database. ``django.db.connections`` is a dictionary-like object that allows you to retrieve a specific connection using its alias::"
+    },
+    "target": {
+      "other": "Om du använder flera databaser hämtar du anslutningen och markören för en viss databas med ``django.db.connections``. Det är ett ordboksliknande objekt där du hämtar anslutningen via dess alias::"
+    },
+    "previous_target": {
+      "other": "Om du använder mer än en databas kan du använda ``django.db.connections`` för att få anslutningen (och markören) för en specifik databas. ``django.db.connections`` är ett ordboksliknande objekt som gör att du kan hämta en specifik anslutning med hjälp av dess alias::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5f08508443b2dfb96da6d76ecf41d3b:l:sv",
+    "source": {
+      "other": "Limitations of multiple databases"
+    },
+    "target": {
+      "other": "Begränsningar vid användning av flera databaser"
+    },
+    "previous_target": {
+      "other": "Begränsningar med flera databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d857144906d57e99a5a1281ff515ee86:l:sv",
+    "source": {
+      "other": "Cross-database relations"
+    },
+    "target": {
+      "other": "Relationer mellan databaser"
+    },
+    "previous_target": {
+      "other": "Relationer mellan olika databaser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:944b79194c1b7439c80ede1af38bfe47:l:sv",
+    "source": {
+      "other": "Django doesn't currently provide any support for foreign key or many-to-many relationships spanning multiple databases. If you have used a router to partition models to different databases, any foreign key and many-to-many relationships defined by those models must be internal to a single database."
+    },
+    "target": {
+      "other": "Django stöder för närvarande inte främmande nycklar eller många-till-många-relationer mellan databaser. Om en router delar upp modeller mellan olika databaser måste alla främmande nycklar och många-till-många-relationer mellan modellerna finnas inom en och samma databas."
+    },
+    "previous_target": {
+      "other": "Django ger för närvarande inget stöd för foreign key eller many-to-many-relationer som sträcker sig över flera databaser. Om du har använt en router för att partitionera modeller till olika databaser måste alla foreign key- och many-to-many-relationer som definieras av dessa modeller vara interna i en enda databas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d607a4cd4ed205939c8848ba6605473f:l:sv",
+    "source": {
+      "other": "This is because of referential integrity. In order to maintain a relationship between two objects, Django needs to know that the primary key of the related object is valid. If the primary key is stored on a separate database, it's not possible to easily evaluate the validity of a primary key."
+    },
+    "target": {
+      "other": "Detta beror på referensintegritet. För att upprätthålla en relation mellan två objekt måste Django kunna kontrollera att den relaterade objektets primärnyckel är giltig. Om nyckeln finns i en annan databas går det inte enkelt att kontrollera."
+    },
+    "previous_target": {
+      "other": "Detta beror på referentiell integritet. För att kunna upprätthålla en relation mellan två objekt måste Django veta att primärnyckeln för det relaterade objektet är giltig. Om primärnyckeln lagras i en separat databas är det inte möjligt att enkelt utvärdera giltigheten för en primärnyckel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03fa3fca9fff3ca44935dc9f3caeb470:l:sv",
+    "source": {
+      "other": "If you're using Postgres, SQLite, Oracle, or MySQL with InnoDB, this is enforced at the database integrity level -- database level key constraints prevent the creation of relations that can't be validated."
+    },
+    "target": {
+      "other": "PostgreSQL, SQLite, Oracle och MySQL med InnoDB upprätthåller detta på databasnivå. Begränsningar på nycklar hindrar då relationer som inte kan valideras från att skapas."
+    },
+    "previous_target": {
+      "other": "Om du använder Postgres, SQLite, Oracle eller MySQL med InnoDB verkställs detta på databasintegritetsnivå - nyckelbegränsningar på databasnivå förhindrar att relationer skapas som inte kan valideras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1337d4d62394e9379f56de546279a3d8:l:sv",
+    "source": {
+      "other": "However, if you're using MySQL with MyISAM tables, there is no enforced referential integrity; as a result, you may be able to 'fake' cross database foreign keys. However, this configuration is not officially supported by Django."
+    },
+    "target": {
+      "other": "MySQL-tabeller med MyISAM upprätthåller inte referensintegritet. Därför kan det gå att kringgå begränsningen och skapa främmande nycklar mellan databaser. Django stöder dock inte den konfigurationen officiellt."
+    },
+    "previous_target": {
+      "other": "Men om du använder MySQL med MyISAM-tabeller finns det ingen påtvingad referensintegritet; som ett resultat kan du kanske \"fejka\" utländska nycklar i korsdatabasen. Denna konfiguration stöds dock inte officiellt av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e406e6d173a7cbab23a6cd6a983ff60:l:sv",
+    "source": {
+      "other": "Behavior of contrib apps"
+    },
+    "target": {
+      "other": "Så fungerar apparna i ``contrib``"
+    },
+    "previous_target": {
+      "other": "Beteende hos Contrib-appar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8a9e826746bc11cdb66e422a32795ede:l:sv",
+    "source": {
+      "other": "Several contrib apps include models, and some apps depend on others. Since cross-database relationships are impossible, this creates some restrictions on how you can split these models across databases:"
+    },
+    "target": {
+      "other": "Flera appar i ``contrib`` innehåller modeller, och vissa appar är beroende av andra. Eftersom relationer mellan databaser inte stöds begränsas hur du kan fördela modellerna mellan databaser:"
+    },
+    "previous_target": {
+      "other": "Flera Contrib-appar innehåller modeller, och vissa appar är beroende av andra. Eftersom relationer mellan databaser är omöjliga skapar detta vissa begränsningar för hur du kan dela dessa modeller mellan olika databaser:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2b132c6571eb12dea6d24dbf71fbe22:l:sv",
+    "source": {
+      "other": "each one of ``contenttypes.ContentType``, ``sessions.Session`` and ``sites.Site`` can be stored in any database, given a suitable router."
+    },
+    "target": {
+      "other": "Var och en av ``contenttypes.ContentType``, ``sessions.Session`` och ``sites.Site`` kan lagras i valfri databas om en lämplig router används."
+    },
+    "previous_target": {
+      "other": "var och en av ``contenttypes.ContentType``, ``sessions.Session`` och ``sites.Site`` kan lagras i vilken databas som helst, förutsatt att en lämplig router används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e2f30eaf084be5215d20922435b36582:l:sv",
+    "source": {
+      "other": "``auth`` models — ``User``, ``Group`` and ``Permission`` — are linked together and linked to ``ContentType``, so they must be stored in the same database as ``ContentType``."
+    },
+    "target": {
+      "other": "Modellerna i ``auth`` – ``User``, ``Group`` och ``Permission`` – är kopplade till varandra och till ``ContentType``. De måste därför lagras i samma databas som ``ContentType``."
+    },
+    "previous_target": {
+      "other": "``auth``-modellerna - ``User``, ``Group`` och ``Permission`` - är sammanlänkade och länkade till ``ContentType``, så de måste lagras i samma databas som ``ContentType``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f683b4c8146388e731996eaf1e3ef909:l:sv",
+    "source": {
+      "other": "``admin`` depends on ``auth``, so its models must be in the same database as ``auth``."
+    },
+    "target": {
+      "other": "``admin`` är beroende av ``auth``, så dess modeller måste ligga i samma databas som ``auth``."
+    },
+    "previous_target": {
+      "other": "``admin`` är beroende av ``auth``, så dess modeller måste finnas i samma databas som ``auth``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:07c0c365ac26d43e958d813a6609949e:l:sv",
+    "source": {
+      "other": "``flatpages`` and ``redirects`` depend on ``sites``, so their models must be in the same database as ``sites``."
+    },
+    "target": {
+      "other": "``flatpages`` och ``redirects`` är beroende av ``sites``, så deras modeller måste ligga i samma databas som ``sites``."
+    },
+    "previous_target": {
+      "other": "``flatpages`` och ``redirects`` är beroende av ``sites``, så deras modeller måste finnas i samma databas som ``sites``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1a29b0aeb8d646171bc5ecd71f3c7a96:l:sv",
+    "source": {
+      "other": "a default ``Site``,"
+    },
+    "target": {
+      "other": "en standardinstans av ``Site``,"
+    },
+    "previous_target": {
+      "other": "en förvald ``Site``,"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:995f3b509e97c4eadea5cfc3422557f7:l:sv",
+    "source": {
+      "other": "a ``ContentType`` for each model (including those not stored in that database),"
+    },
+    "target": {
+      "other": "en ``ContentType`` för varje modell, även modeller som inte lagras i databasen,"
+    },
+    "previous_target": {
+      "other": "en ``ContentType`` för varje modell (även de som inte finns lagrade i databasen),"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7cb49dbce4c1564d43f6491fa20f144b:l:sv",
+    "source": {
+      "other": "the ``Permission``\\s for each model (including those not stored in that database)."
+    },
+    "target": {
+      "other": "ett ``Permission``-objekt för varje modell, även modeller som inte lagras i databasen."
+    },
+    "previous_target": {
+      "other": "\"Tillstånd\" för varje modell (även de som inte lagras i databasen)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:36f96170bcbf841f58b6c47ab3cfdd7a:l:sv",
+    "source": {
+      "other": "For common setups with multiple databases, it isn't useful to have these objects in more than one database. Common setups include primary/replica and connecting to external databases. Therefore, it's recommended to write a :ref:`database router<topics-db-multi-db-routing>` that allows synchronizing these three models to only one database. Use the same approach for contrib and third-party apps that don't need their tables in multiple databases."
+    },
+    "target": {
+      "other": "I vanliga konfigurationer med flera databaser, till exempel med primärdatabas och repliker eller med externa databaser, är det inte användbart att ha dessa objekt i flera databaser. Skriv därför en :ref:`databasrouter <topics-db-multi-db-routing>` som bara tillåter synkronisering av de tre modellerna till en databas. Gör på samma sätt med appar i ``contrib`` och från tredje part som inte behöver tabellerna i flera databaser."
+    },
+    "previous_target": {
+      "other": "För vanliga konfigurationer med flera databaser är det inte användbart att ha dessa objekt i mer än en databas. Vanliga konfigurationer inkluderar primär/replika och anslutning till externa databaser. Därför rekommenderas det att skriva en :ref:`databasrouter<topics-db-multi-db-routing>` som gör det möjligt att synkronisera dessa tre modeller till endast en databas. Använd samma tillvägagångssätt för contrib- och tredjepartsappar som inte behöver sina tabeller i flera databaser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:80b39b93346fd9dbc55f1c8c11d73760:l:sv",
+    "source": {
+      "other": "If you're synchronizing content types to more than one database, be aware that their primary keys may not match across databases. This may result in data corruption or data loss."
+    },
+    "target": {
+      "other": "Om du synkroniserar innehållstyper till flera databaser kan deras primärnycklar skilja sig åt mellan databaserna. Det kan leda till skadade eller förlorade data."
+    },
+    "previous_target": {
+      "other": "Om du synkroniserar innehållstyper till mer än en databas bör du vara medveten om att deras primärnycklar kanske inte stämmer överens mellan databaserna. Detta kan leda till datakorruption eller dataförlust."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:74cd8c38da13c5f84b5fc2c15b79f303:l:sv",
+    "source": {
+      "other": "Database access optimization"
+    },
+    "target": {
+      "other": "Optimera databasåtkomst"
+    },
+    "previous_target": {
+      "other": "Optimering av databasåtkomst"
+    },
+    "readback_verified": true
   }
 ]
