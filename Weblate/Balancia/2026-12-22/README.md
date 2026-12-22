@@ -106,3 +106,11 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Reviewed 100 current empty strings (positions 2832–2931) against reminder and add-entry source code. Added 100, corrected 0. Local total is 2,928/3,656 (728 empty); server unchanged. Live postflight verified IDs and source/context pairs, and confirms targets remain empty/non-fuzzy. No upload while locked.
 - `msgfmt --check`, delta/full `l10n-lint` without `--gtk`, custom structure checks, `svlang`, Hunspell, TBX and TM reviews are recorded. Delta/full lint have 0 errors/warnings; naturalness is 10/10 with no low scores. Swedish decimal example `0,00` is used.
 - Details: [`review-report-0034.md`](review-report-0034.md), [`reviewed-delta-0034.json`](reviewed-delta-0034.json), [`sv-working-after-0034.json`](sv-working-after-0034.json), [`diff-0034.patch`](diff-0034.patch), and [`postflight-0034.json`](postflight-0034.json).
+
+
+## Balancia batch 0035 local review (2026-12-22)
+
+- Fresh Weblate preflight: `messages` remains locked (`auto_lock_error=true`), workflow API 404, repository API 403. Stats: 1,828/3,656 (50%), 0 fuzzy, 23 failing checks. Latest release v3.1.0 (2026-12-15); upstream main commit `f8d01713` dated 2026-12-21.
+- Reviewed 100 current empty strings (positions 2932–3031) against split, category and recurrence source code. Added 100, corrected 0. Local total is 3,028/3,656 (628 empty); server unchanged. Live postflight verified IDs and source/context pairs, and confirms targets remain empty/non-fuzzy. No upload while locked.
+- `msgfmt --check`, delta/full `l10n-lint` without `--gtk`, custom structure checks, `svlang`, Hunspell, TBX and TM reviews are recorded. Delta/full lint have 0 errors/warnings; naturalness is 9.95/10. ICU branch formatting is preserved.
+- Details: [`review-report-0035.md`](review-report-0035.md), [`reviewed-delta-0035.json`](reviewed-delta-0035.json), [`sv-working-after-0035.json`](sv-working-after-0035.json), [`diff-0035.patch`](diff-0035.patch), and [`postflight-0035.json`](postflight-0035.json).

@@ -1,0 +1,5 @@
+# TM and terminology review — batch 0035
+
+Manually inspected all 51 exact matches across 24 contexts; nothing was accepted automatically. Contextual common matches such as **Alla**, **Valuta**, **Kategori**, **Nästa**, **Aldrig** and **Anpassad…** were retained. `split.methods.shares` had stale English in the TM and is translated as **Andelar**. In the compact split tabs, `percentage` is **%** (the full label is **Procent**). `repeat.done` is **Klart** in this action context, not a generic state like “Färdig”; `repeat.title` is the noun **Upprepning**, not the imperative “Upprepa”. `category.detected` is **Identifierad** rather than the awkward cognate “Detekterad”.
+
+The full FOSS TBX parsed as XML. Relevant entries were checked, including `income` → **Inkomst**, `payment` → **Betalning**, `percentage` → **procent**, `currency` → **Valuta**, `category` → **Kategori**, `file` → **Fil**, and `reload` → **Uppdatera**. The project-specific context and code choose more precise UI forms where needed.
