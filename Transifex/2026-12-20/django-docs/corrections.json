@@ -219254,5 +219254,330 @@
       "other": "Deserialisering av data är mycket likt serialisering av dem::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a5c9dddde9d55f0339e95d520dd541cb:l:sv",
+    "source": {
+      "other": "As you can see, the ``deserialize`` function takes the same format argument as ``serialize``, a string or stream of data, and returns an iterator."
+    },
+    "target": {
+      "other": "Som du ser tar funktionen ``deserialize`` samma formatargument som ``serialize``. Den tar emot en sträng eller dataström och returnerar en iterator."
+    },
+    "previous_target": {
+      "other": "Som du kan se tar funktionen ``deserialize`` samma formatargument som ``serialize``, en sträng eller dataström, och returnerar en iterator."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9f7ee7b39f6531a894fd62b2d43dad5:l:sv",
+    "source": {
+      "other": "However, here it gets slightly complicated. The objects returned by the ``deserialize`` iterator *aren't* regular Django objects. Instead, they are special ``DeserializedObject`` instances that wrap a created -- but unsaved -- object and any associated relationship data."
+    },
+    "target": {
+      "other": "Här blir det lite mer komplicerat. Objekten som iteratorn ``deserialize`` returnerar är *inte* vanliga Django-objekt. De är särskilda ``DeserializedObject``-instanser som omsluter ett skapat men osparat objekt och tillhörande relationsdata."
+    },
+    "previous_target": {
+      "other": "Här blir det dock något komplicerat. De objekt som returneras av ``deserialize`` iterator *är* inte vanliga Django-objekt. Istället är de speciella ``DeserializedObject``-instanser som omsluter ett skapat - men osparat - objekt och alla associerade relationsdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6759934dc4fe7c0f91ea1e38a01ef7ce:l:sv",
+    "source": {
+      "other": "Calling ``DeserializedObject.save()`` saves the object to the database."
+    },
+    "target": {
+      "other": "Anropa ``DeserializedObject.save()`` för att spara objektet i databasen."
+    },
+    "previous_target": {
+      "other": "Genom att anropa ``DeserializedObject.save()`` sparas objektet i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ca2100e8495576cf0b726f5b3a17dec7:l:sv",
+    "source": {
+      "other": "If the ``pk`` attribute in the serialized data doesn't exist or is null, a new instance will be saved to the database."
+    },
+    "target": {
+      "other": "Om attributet ``pk`` saknas eller har värdet null i de serialiserade data sparas en ny instans i databasen."
+    },
+    "previous_target": {
+      "other": "Om attributet ``pk`` i de serialiserade uppgifterna inte finns eller är null, sparas en ny instans i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:36dec136592d503e39391b8ec3518dbe:l:sv",
+    "source": {
+      "other": "This ensures that deserializing is a non-destructive operation even if the data in your serialized representation doesn't match what's currently in the database. Usually, working with these ``DeserializedObject`` instances looks something like::"
+    },
+    "target": {
+      "other": "Deserialiseringen är alltså inte destruktiv, även om den serialiserade representationen inte stämmer överens med innehållet i databasen. Vanligtvis hanterar du ``DeserializedObject``-instanser ungefär så här::"
+    },
+    "previous_target": {
+      "other": "Detta säkerställer att deserialisering är en icke-destruktiv operation även om data i din serialiserade representation inte matchar vad som för närvarande finns i databasen. Vanligtvis ser arbetet med dessa ``DeserializedObject``-instanser ut ungefär som::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ac16c8508e3b7ce4bbf2ac1dafa492e3:l:sv",
+    "source": {
+      "other": "In other words, the usual use is to examine the deserialized objects to make sure that they are \"appropriate\" for saving before doing so. If you trust your data source you can instead save the object directly and move on."
+    },
+    "target": {
+      "other": "Vanligtvis granskar du de deserialiserade objekten för att kontrollera att de är lämpliga att spara. Om du litar på datakällan kan du i stället spara objektet direkt och fortsätta."
+    },
+    "previous_target": {
+      "other": "Med andra ord är den vanliga användningen att undersöka de deserialiserade objekten för att se till att de är \"lämpliga\" att spara innan man gör det. Om du litar på din datakälla kan du istället spara objektet direkt och gå vidare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8117eede38bf7efaf450047c9a649a1a:l:sv",
+    "source": {
+      "other": "The Django object itself can be inspected as ``deserialized_object.object``. If fields in the serialized data do not exist on a model, a ``DeserializationError`` will be raised unless the ``ignorenonexistent`` argument is passed in as ``True``::"
+    },
+    "target": {
+      "other": "Du kommer åt själva Django-objektet via ``deserialized_object.object``. Om de serialiserade data innehåller fält som inte finns i modellen uppstår ett ``DeserializationError``. Undantaget kan undvikas genom att ange argumentet ``ignorenonexistent`` som ``True``::"
+    },
+    "previous_target": {
+      "other": "Django-objektet i sig kan inspekteras som ``deserialized_object.object``. Om fält i de serialiserade data inte finns på en modell, kommer ett ``DeserializationError`` att uppstå om inte ``ignorenonexistent`` argumentet skickas in som ``True``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f068d85d1bcb6b9e1e3f8822e9ba7491:l:sv",
+    "source": {
+      "other": "Serialization formats"
+    },
+    "target": {
+      "other": "Serialiseringsformat"
+    },
+    "previous_target": {
+      "other": "Format för serialisering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2cf708dd9c12789f331923ea08157c30:l:sv",
+    "source": {
+      "other": "Django supports a number of serialization formats, some of which require you to install third-party Python modules:"
+    },
+    "target": {
+      "other": "Django stöder flera serialiseringsformat. För vissa av dem måste du installera Python-moduler från tredje part:"
+    },
+    "previous_target": {
+      "other": "Django stöder ett antal serialiseringsformat, varav vissa kräver att du installerar Python-moduler från tredje part:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:45b136deb384e1448e8bef09b2787e4a:l:sv",
+    "source": {
+      "other": "Identifier"
+    },
+    "target": {
+      "other": "Identifierare"
+    },
+    "previous_target": {
+      "other": "Identifierare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e8fdd4382b75b42bfbd96eb7b032cf47:l:sv",
+    "source": {
+      "other": "Information"
+    },
+    "target": {
+      "other": "Information"
+    },
+    "previous_target": {
+      "other": "Information"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0b101d45228d0fb6f9b4ec15fbd1b60:l:sv",
+    "source": {
+      "other": "``xml``"
+    },
+    "target": {
+      "other": "``xml``"
+    },
+    "previous_target": {
+      "other": "``xml``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:66ad98238e5052d9a0626d7cf9a62e6d:l:sv",
+    "source": {
+      "other": "Serializes to and from a simple XML dialect."
+    },
+    "target": {
+      "other": "Serialiserar data till och från en enkel XML-dialekt."
+    },
+    "previous_target": {
+      "other": "Serialiserar till och från en enkel XML-dialekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:49a5f4362da1473832a6f64aac7fb183:l:sv",
+    "source": {
+      "other": "``json``"
+    },
+    "target": {
+      "other": "``json``"
+    },
+    "previous_target": {
+      "other": "``json``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7c61640e353c7c0ee258ea54de992b61:l:sv",
+    "source": {
+      "other": "Serializes to and from JSON_."
+    },
+    "target": {
+      "other": "Serialiserar data till och från JSON_."
+    },
+    "previous_target": {
+      "other": "Serialiserar till och från JSON_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6f8cbd3e02f67fcde143b76ca656ba24:l:sv",
+    "source": {
+      "other": "``jsonl``"
+    },
+    "target": {
+      "other": "``jsonl``"
+    },
+    "previous_target": {
+      "other": "``jsonl``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b98209b8a7fb6d12cfb67c8ff85b766:l:sv",
+    "source": {
+      "other": "Serializes to and from JSONL_."
+    },
+    "target": {
+      "other": "Serialiserar data till och från JSONL_."
+    },
+    "previous_target": {
+      "other": "Serialiserar till och från JSONL_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:81e11744e5188270d95f8e0bbe511b8e:l:sv",
+    "source": {
+      "other": "``yaml``"
+    },
+    "target": {
+      "other": "``yaml``"
+    },
+    "previous_target": {
+      "other": "``yaml``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f6e272d69b21723bf9e8fbf559a70fff:l:sv",
+    "source": {
+      "other": "Serializes to YAML (YAML Ain't a Markup Language). This serializer is only available if PyYAML_ is installed."
+    },
+    "target": {
+      "other": "Serialiserar data till YAML (YAML Ain’t a Markup Language). Den här serialiseraren är endast tillgänglig om PyYAML_ är installerat."
+    },
+    "previous_target": {
+      "other": "Serialiserar till YAML (YAML är inte ett märkspråk). Denna serialiserare är endast tillgänglig om PyYAML_ är installerat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed2cc28c2799722210c88447ff6f5236:l:sv",
+    "source": {
+      "other": "XML"
+    },
+    "target": {
+      "other": "XML"
+    },
+    "previous_target": {
+      "other": "XML"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fac47ccc3f7ebb1a17147bfbac167fff:l:sv",
+    "source": {
+      "other": "The basic XML serialization format looks like this:"
+    },
+    "target": {
+      "other": "Det grundläggande XML-serialiseringsformatet ser ut så här:"
+    },
+    "previous_target": {
+      "other": "Det grundläggande XML-serialiseringsformatet ser ut så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e3fa9cbc72b85585a7ba83b969606aa4:l:sv",
+    "source": {
+      "other": "The whole collection of objects that is either serialized or deserialized is represented by a ``<django-objects>``-tag which contains multiple ``<object>``-elements. Each such object has two attributes: \"pk\" and \"model\", the latter being represented by the name of the app (\"sessions\") and the lowercase name of the model (\"session\") separated by a dot."
+    },
+    "target": {
+      "other": "Hela samlingen av objekt som serialiseras eller deserialiseras representeras av taggen ``<django-objects>``. Den innehåller flera ``<object>``-element. Varje objekt har två attribut: ``pk`` och ``model``. Värdet för ``model`` består av appens namn (``sessions``) och modellens namn med gemener (``session``), åtskilda av en punkt."
+    },
+    "previous_target": {
+      "other": "Hela samlingen av objekt som antingen serialiseras eller deserialiseras representeras av en ``<django-objects>``-tagg som innehåller flera ``<object>``-element. Varje sådant objekt har två attribut: \"pk\" och \"model\", där det senare representeras av appens namn (\"sessions\") och modellens namn (\"session\") med gemener, åtskilda av en punkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c069d9f13b66cde3b6e1e8abab2387eb:l:sv",
+    "source": {
+      "other": "Each field of the object is serialized as a ``<field>``-element sporting the fields \"type\" and \"name\". The text content of the element represents the value that should be stored. (If the element contains child tags, :exc:`~django.core.exceptions.SuspiciousOperation` is raised.)"
+    },
+    "target": {
+      "other": "Varje objektfält serialiseras som ett ``<field>``-element med attributen ``type`` och ``name``. Elementets textinnehåll är värdet som ska lagras. Om elementet innehåller underordnade taggar uppstår :exc:`~django.core.exceptions.SuspiciousOperation`."
+    },
+    "previous_target": {
+      "other": "Varje fält i objektet serialiseras som ett ``<field>``-element med fälten \"type\" och \"name\". Elementets textinnehåll representerar värdet som ska lagras. (Om elementet innehåller underordnade taggar utlöses :exc:`~django.core.exceptions.SuspiciousOperation`.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ecbab4e21d536536dd14c17bc8314c33:l:sv",
+    "source": {
+      "other": "Foreign keys and other relational fields are treated a little bit differently:"
+    },
+    "target": {
+      "other": "Främmande nycklar och andra relationsfält hanteras lite annorlunda:"
+    },
+    "previous_target": {
+      "other": "Utländska nycklar och andra relationsfält behandlas på ett lite annorlunda sätt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4efce885d026cbed822b9c7e3a7667d:l:sv",
+    "source": {
+      "other": "In this example we specify that the ``auth.Permission`` object with the PK 27 has a foreign key to the ``contenttypes.ContentType`` instance with the PK 9."
+    },
+    "target": {
+      "other": "I det här exemplet anger vi att objektet ``auth.Permission`` med primärnyckeln 27 har en främmande nyckel till instansen ``contenttypes.ContentType`` med primärnyckeln 9."
+    },
+    "previous_target": {
+      "other": "I det här exemplet anger vi att objektet ``auth.Permission`` med PK 27 har en främmande nyckel till instansen ``contenttypes.ContentType`` med PK 9."
+    },
+    "readback_verified": true
   }
 ]
