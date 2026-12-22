@@ -165135,5 +165135,291 @@
       "other": "För att göra detta i Django, använd den praktiska :func:`django.views.decorators.vary.vary_on_headers` vydekorator, så här::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:680745b7b7c6bf93813a75ccad4d187c:l:sv",
+    "source": {
+      "other": "In this case, a caching mechanism (such as Django's own cache middleware) will cache a separate version of the page for each unique user-agent."
+    },
+    "target": {
+      "other": "I det här fallet cachelagrar ett cachesystem, till exempel Djangos cachemellanprogramvara, en separat version av sidan för varje unik användaragent."
+    },
+    "previous_target": {
+      "other": "I det här fallet kommer en cachemekanism (t.ex. Djangos egen cachemellanvara) att cacha en separat version av sidan för varje unik användaragent."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f39a729671adda13dfd6c7b370efed88:l:sv",
+    "source": {
+      "other": "The advantage to using the ``vary_on_headers`` decorator rather than manually setting the ``Vary`` header (using something like ``response.headers['Vary'] = 'user-agent'``) is that the decorator *adds* to the ``Vary`` header (which may already exist), rather than setting it from scratch and potentially overriding anything that was already in there."
+    },
+    "target": {
+      "other": "Fördelen med dekoratorn ``vary_on_headers`` jämfört med att ange rubriken ``Vary`` manuellt (till exempel med ``response.headers['Vary'] = 'user-agent'``) är att dekoratorn *lägger till* värden i rubriken ``Vary`` om den redan finns. Den skriver inte över befintliga värden genom att ersätta hela rubriken."
+    },
+    "previous_target": {
+      "other": "Fördelen med att använda dekoratorn ``vary_on_headers`` i stället för att manuellt ställa in rubriken ``Vary`` (med något som ``response.headers['Vary'] = 'user-agent'``) är att dekoratorn *lägger till* rubriken ``Vary`` (som kanske redan finns), i stället för att ställa in den från början och potentiellt åsidosätta något som redan fanns där."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b8f04a92f6f94a13dccb4d4036019b4:l:sv",
+    "source": {
+      "other": "You can pass multiple headers to ``vary_on_headers()``::"
+    },
+    "target": {
+      "other": "Du kan skicka flera rubriker till ``vary_on_headers()``::"
+    },
+    "previous_target": {
+      "other": "Du kan skicka flera rubriker till ``vary_on_headers()``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5dfee738a5be7ba1094525826ddb0d9e:l:sv",
+    "source": {
+      "other": "This tells downstream caches to vary on *both*, which means each combination of user-agent and cookie will get its own cache value. For example, a request with the user-agent ``Mozilla`` and the cookie value ``foo=bar`` will be considered different from a request with the user-agent ``Mozilla`` and the cookie value ``foo=ham``."
+    },
+    "target": {
+      "other": "Detta instruerar mellanliggande cacheminnen att variera efter *båda* värdena. Varje kombination av användaragent och kaka får då ett eget cachevärde. En begäran med användaragenten ``Mozilla`` och kakvärdet ``foo=bar`` räknas till exempel som en annan begäran än en med samma användaragent men kakvärdet ``foo=ham``."
+    },
+    "previous_target": {
+      "other": "Detta innebär att nedströmscacher varierar på *båda*, vilket innebär att varje kombination av user-agent och cookie får sitt eget cachervärde. Till exempel kommer en begäran med user-agent ``Mozilla`` och cookie-värdet ``foo=bar`` att betraktas annorlunda än en begäran med user-agent ``Mozilla`` och cookie-värdet ``foo=ham``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:18d2fb5947bc4ca520a5a3e32e00ca51:l:sv",
+    "source": {
+      "other": "Because varying on cookie is so common, there's a :func:`django.views.decorators.vary.vary_on_cookie` decorator. These two views are equivalent::"
+    },
+    "target": {
+      "other": "Det är vanligt att variera efter kaka. Därför finns dekoratorn :func:`django.views.decorators.vary.vary_on_cookie`. Följande två vyer är likvärdiga::"
+    },
+    "previous_target": {
+      "other": "Eftersom det är så vanligt att variera på cookie finns det en :func:`django.views.decorators.vary.vary_on_cookie` dekorator. Dessa två vyer är likvärdiga::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c06d17b3e5d3c85970f16329959e5b4d:l:sv",
+    "source": {
+      "other": "The headers you pass to ``vary_on_headers`` are not case sensitive; ``\"User-Agent\"`` is the same thing as ``\"user-agent\"``."
+    },
+    "target": {
+      "other": "Rubriknamnen som skickas till ``vary_on_headers`` är inte skiftlägeskänsliga. ``\"User-Agent\"`` och ``\"user-agent\"`` betyder samma sak."
+    },
+    "previous_target": {
+      "other": "De rubriker som du skickar till ``vary_on_headers`` är inte skiftlägeskänsliga; ``\"User-Agent\"`` är samma sak som ``\"user-agent\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32ad51f2c08460f6de134e79e028b8d3:l:sv",
+    "source": {
+      "other": "You can also use a helper function, :func:`django.utils.cache.patch_vary_headers`, directly. This function sets, or adds to, the ``Vary header``. For example::"
+    },
+    "target": {
+      "other": "Du kan även använda hjälpfunktionen :func:`django.utils.cache.patch_vary_headers` direkt. Funktionen anger rubriken ``Vary`` eller lägger till värden i den. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Du kan också använda en hjälpfunktion, :func:`django.utils.cache.patch_vary_headers`, direkt. Denna funktion ställer in, eller lägger till, ``Vary header``. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d569ef305f259007866049a1f2fe0a2d:l:sv",
+    "source": {
+      "other": "``patch_vary_headers`` takes an :class:`~django.http.HttpResponse` instance as its first argument and a list/tuple of case-insensitive header names as its second argument."
+    },
+    "target": {
+      "other": "``patch_vary_headers`` tar en instans av :class:`~django.http.HttpResponse` som första argument och en lista eller tupel med skiftlägesokänsliga rubriknamn som andra argument."
+    },
+    "previous_target": {
+      "other": "``patch_vary_headers`` tar en :class:`~django.http.HttpResponse`-instans som sitt första argument och en lista/tupel av skiftlägesokänsliga headernamn som sitt andra argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:be00178fc07cc72c321e5946ade0b56b:l:sv",
+    "source": {
+      "other": "For more on Vary headers, see the :rfc:`official Vary spec <9110#section-12.5.5>`."
+    },
+    "target": {
+      "other": "Mer information om Vary-rubriker finns i :rfc:`officiella Vary-specifikationen <9110#section-12.5.5>`."
+    },
+    "previous_target": {
+      "other": "Mer information om Vary-rubriker finns i :rfc:`officiella Vary-specifikationen <9110#section-12.5.5>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:05b8f18f4cf92f2aab04dff0a65d87bb:l:sv",
+    "source": {
+      "other": "``CacheMiddleware`` varies on ``Authorization`` automatically"
+    },
+    "target": {
+      "other": "``CacheMiddleware`` varierar automatiskt efter ``Authorization``"
+    },
+    "previous_target": {
+      "other": "``CacheMiddleware`` varierar automatiskt utifrån ``Authorization``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ee863789a4e9b2860d2379b92092021:l:sv",
+    "source": {
+      "other": "Although varying on ``Authorization`` is not strictly necessary given that :rfc:`9111#section-3.5` allows caches to avoid reusing authenticated responses, Django's ``CacheMiddleware`` adds ``Authorization`` to the ``Vary`` header to simplify construction of cache keys."
+    },
+    "target": {
+      "other": "Det är inte strikt nödvändigt att variera efter ``Authorization``, eftersom :rfc:`9111#section-3.5` tillåter cacheminnen att avstå från att återanvända autentiserade svar. Djangos ``CacheMiddleware`` lägger ändå till ``Authorization`` i rubriken ``Vary`` för att förenkla skapandet av cache-nycklar."
+    },
+    "previous_target": {
+      "other": "Även om det inte är strikt nödvändigt att variera på ``Authorization``, eftersom :rfc:`9111#section-3.5` tillåter cachar att undvika att återanvända autentiserade svar, lägger Djangos ``CacheMiddleware`` till ``Authorization`` i ``Vary``-rubriken för att förenkla konstruktionen av cachenycklar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94d12b739921ee08ed3bd99535476d3b:l:sv",
+    "source": {
+      "other": "Previously, ``UpdateCacheMiddleware`` did not vary on ``Authorization`` for requests bearing that header."
+    },
+    "target": {
+      "other": "Tidigare varierade ``UpdateCacheMiddleware`` inte efter ``Authorization`` för begäranden med den rubriken."
+    },
+    "previous_target": {
+      "other": "Tidigare varierade inte ``UpdateCacheMiddleware`` utifrån ``Authorization`` för begäranden som bar den rubriken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:adb995dd2cc1c62ba7f5830b900a5da7:l:sv",
+    "source": {
+      "other": "Controlling cache: Using other headers"
+    },
+    "target": {
+      "other": "Styr cachelagringen med andra rubriker"
+    },
+    "previous_target": {
+      "other": "Kontroll av cache: Använda andra rubriker"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:79c13e834b92bde988f4609cfead8960:l:sv",
+    "source": {
+      "other": "Other problems with caching are the privacy of data and the question of where data should be stored in a cascade of caches."
+    },
+    "target": {
+      "other": "Andra problem med cachelagring gäller datasekretess och var data ska sparas i en kedja av cacheminnen."
+    },
+    "previous_target": {
+      "other": "Andra problem med cachelagring är integriteten för data och frågan om var data ska lagras i en kaskad av cacher."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:53930e788fdf69d69641250c6082477c:l:sv",
+    "source": {
+      "other": "The solution is to indicate a page's cache should be \"private.\" To do this in Django, use the :func:`~django.views.decorators.cache.cache_control` view decorator. Example::"
+    },
+    "target": {
+      "other": "Lösningen är att ange att en sidas cache ska vara \"privat\". Gör detta i Django med vydekoratorn :func:`~django.views.decorators.cache.cache_control`::"
+    },
+    "previous_target": {
+      "other": "Lösningen är att ange att en sidas cache ska vara \"privat\" För att göra detta i Django, använd :func:`~django.views.decorators.cache.cache_control` vydekorator. Exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:944a584c468c1e8470f8e0a9d725d8bc:l:sv",
+    "source": {
+      "other": "This decorator takes care of sending out the appropriate HTTP header behind the scenes."
+    },
+    "target": {
+      "other": "Dekoratorn skickar automatiskt rätt HTTP-rubrik."
+    },
+    "previous_target": {
+      "other": "Denna dekoratör tar hand om att skicka ut lämplig HTTP-header bakom kulisserna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d346ea257da97930824ce12429166e45:l:sv",
+    "source": {
+      "other": "Note that the cache control settings \"private\" and \"public\" are mutually exclusive. The decorator ensures that the \"public\" directive is removed if \"private\" should be set (and vice versa). An example use of the two directives would be a blog site that offers both private and public entries. Public entries may be cached on any shared cache. The following code uses :func:`~django.utils.cache.patch_cache_control`, the manual way to modify the cache control header (it is internally called by the :func:`~django.views.decorators.cache.cache_control` decorator)::"
+    },
+    "target": {
+      "other": "Cachekontrolldirektiven \"private\" och \"public\" utesluter varandra. Om dekoratorn anger \"private\" tar den bort direktivet \"public\" och tvärtom. En blogg med både privata och offentliga inlägg kan till exempel använda båda direktiven. Offentliga inlägg kan cachelagras i delade cacheminnen. Följande kod använder :func:`~django.utils.cache.patch_cache_control` för att ändra cachekontrollrubriken manuellt. Funktionen anropas internt av dekoratorn :func:`~django.views.decorators.cache.cache_control`::"
+    },
+    "previous_target": {
+      "other": "Observera att cachekontrollinställningarna \"private\" och \"public\" är ömsesidigt uteslutande. Dekoratorn säkerställer att \"public\"-direktivet tas bort om \"private\" ska ställas in (och vice versa). Ett exempel på användning av de två direktiven är en blogg som erbjuder både privata och offentliga inlägg. Offentliga poster kan cachelagras på vilken delad cache som helst. Följande kod använder :func:`~django.utils.cache.patch_cache_control`, det manuella sättet att ändra cache-kontrollhuvudet (det kallas internt av :func:`~django.views.decorators.cache.cache_control`-dekoratorn)::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2c086d8b9828b5961f1e747b16f6bce0:l:sv",
+    "source": {
+      "other": "Any valid ``Cache-Control`` response directive is valid in ``cache_control()``. Here are some more examples:"
+    },
+    "target": {
+      "other": "Alla giltiga direktiv för svarsrubriken ``Cache-Control`` kan användas i ``cache_control()``. Här är fler exempel:"
+    },
+    "previous_target": {
+      "other": "Alla giltiga svarsdirektiv för ``Cache-Control`` är giltiga i ``cache_control()``. Här är några fler exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d31b2090acaf25630739dcd32fb42a6:l:sv",
+    "source": {
+      "other": "``no_transform=True``"
+    },
+    "target": {
+      "other": "``no_transform=True``"
+    },
+    "previous_target": {
+      "other": "``no_transform=True``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:697f127643829c6ab62e348971eb4aff:l:sv",
+    "source": {
+      "other": "``must_revalidate=True``"
+    },
+    "target": {
+      "other": "``must_revalidate=True``"
+    },
+    "previous_target": {
+      "other": "``must_revalidate=True``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:97283ba91381c2a0888ef199076ac5ff:l:sv",
+    "source": {
+      "other": "``stale_while_revalidate=num_seconds``"
+    },
+    "target": {
+      "other": "``stale_while_revalidate=num_seconds``"
+    },
+    "previous_target": {
+      "other": "``stale_while_revalidate=num_seconds``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ca0cccb5235042c0a01d08cd3a0c657:l:sv",
+    "source": {
+      "other": "``no_cache=True``"
+    },
+    "target": {
+      "other": "``no_cache=True``"
+    },
+    "previous_target": {
+      "other": "``no_cache=True``"
+    },
+    "readback_verified": true
   }
 ]
