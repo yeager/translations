@@ -6,15 +6,15 @@ Live Transifex resource: LibrePCB Application / `librepcb` (`o:librepcb:p:librep
 
 - Latest release checked: LibrePCB 2.1.1, published 2026-06-12; eligible under the 24-month activity limit.
 - Live resource snapshot: 3,605 source strings, 3,605 Swedish translations, 0 empty.
-- Contiguous row-by-row review completed: rows 1–400.
+- Contiguous row-by-row review completed: rows 1–600.
 - Additional non-contiguous rows reviewed: 57.
-- Unique rows reviewed: 457 of 3,605; 3,148 remain.
+- Unique rows reviewed: 657 of 3,605; 2,948 remain.
 - 224 corrections submitted to Transifex and verified against a fresh API readback.
 - Transifex team role is `translator`; API data reports 0 strings marked reviewed. No reviewer flag was available to this account.
 
 ## Checks
 
-- `l10n-lint`: 3,605 entries, 0 errors, 4 warnings. The three missing-shortcut warnings are false positives because their source strings contain no shortcut marker (`&&` is a literal ampersand in “Pick&&Place”). The punctuation warning is a false positive on the intentional `:-(` emoticon, present in both source and Swedish.
+- `l10n-lint`: 3,605 entries, 0 errors, 5 warnings. The four missing-shortcut warnings are false positives because their source strings contain no shortcut marker (`&&` is a literal ampersand in “Pick&&Place”). The punctuation warning is a false positive on the intentional `:-(` emoticon, present in both source and Swedish.
 - `svlang skrivregler`: no findings.
 - `svlang svengelska`: no anglicisms found.
 - `svlang consistency`: no inconsistencies found.
