@@ -176471,5 +176471,330 @@
       "other": "Klassen ``MyPerson`` arbetar i samma databastabell som sin överordnade klass ``Person``. I synnerhet kommer alla nya instanser av ``Person`` också att vara tillgängliga via ``MyPerson``, och vice versa:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:251f01bdd3c78829bf671802ae9fa871:l:sv",
+    "source": {
+      "other": "Proxy models inherit ``Meta`` attributes :ref:`in the same way as regular models <meta-and-multi-table-inheritance>`."
+    },
+    "target": {
+      "other": "Proxymodeller ärver ``Meta``-attribut :ref:`på samma sätt som vanliga modeller <meta-and-multi-table-inheritance>`."
+    },
+    "previous_target": {
+      "other": "Proxy-modeller ärver ``Meta``-attribut :ref:` på samma sätt som vanliga modeller <meta-and-multi-table-inheritance>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2fa3ebdb6e71e2bec5b87a635cc0d09b:l:sv",
+    "source": {
+      "other": "``QuerySet``\\s still return the model that was requested"
+    },
+    "target": {
+      "other": "``QuerySet`` returnerar fortfarande den modelltyp som begärdes"
+    },
+    "previous_target": {
+      "other": "``QuerySet`` returnerar fortfarande den modell som begärdes"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c193b9eeea87af5f2b35d2d620e60e1f:l:sv",
+    "source": {
+      "other": "There is no way to have Django return, say, a ``MyPerson`` object whenever you query for ``Person`` objects. A queryset for ``Person`` objects will return those types of objects. The whole point of proxy objects is that code relying on the original ``Person`` will use those and your own code can use the extensions you included (that no other code is relying on anyway). It is not a way to replace the ``Person`` (or any other) model everywhere with something of your own creation."
+    },
+    "target": {
+      "other": "Du kan inte få Django att returnera exempelvis ett ``MyPerson``-objekt när du frågar efter ``Person``-objekt. En frågeuppsättning för ``Person`` returnerar objekt av den typen. Syftet med proxyobjekt är att kod som använder den ursprungliga ``Person``-modellen fortsätter att fungera med den, medan din egen kod kan använda tilläggen. Proxymodeller ersätter inte ``Person`` eller någon annan modell överallt."
+    },
+    "previous_target": {
+      "other": "Det finns inget sätt att få Django att returnera till exempel ett ``MyPerson``-objekt när du frågar efter ``Person``-objekt. En queryset för ``Person``-objekt kommer att returnera dessa typer av objekt. Hela poängen med proxyobjekt är att kod som förlitar sig på den ursprungliga ``Person`` kommer att använda dem och din egen kod kan använda de tillägg du inkluderade (som ingen annan kod förlitar sig på ändå). Det är inte ett sätt att ersätta ``Person`` (eller någon annan) modell överallt med något av din egen skapelse."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2d7a97a956e09a6e31c1f31b224e3e4a:l:sv",
+    "source": {
+      "other": "Base class restrictions"
+    },
+    "target": {
+      "other": "Begränsningar för basklasser"
+    },
+    "previous_target": {
+      "other": "Restriktioner för basklass"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f7f5e6596b093b591e3b1ab1dcd95e3:l:sv",
+    "source": {
+      "other": "A proxy model must inherit from exactly one non-abstract model class. You can't inherit from multiple non-abstract models as the proxy model doesn't provide any connection between the rows in the different database tables. A proxy model can inherit from any number of abstract model classes, providing they do *not* define any model fields. A proxy model may also inherit from any number of proxy models that share a common non-abstract parent class."
+    },
+    "target": {
+      "other": "En proxymodell måste ärva från exakt en icke-abstrakt modellklass. Den kan inte ärva från flera icke-abstrakta modeller, eftersom den inte kopplar samman raderna i de olika databastabellerna. En proxymodell kan ärva från valfritt antal abstrakta modellklasser, förutsatt att de *inte* definierar några modellfält. Den kan också ärva från flera proxymodeller som har samma icke-abstrakta basklass."
+    },
+    "previous_target": {
+      "other": "En proxymodell måste ärva från exakt en icke-abstrakt modellklass. Du kan inte ärva från flera icke-abstrakta modeller eftersom proxymodellen inte ger någon koppling mellan raderna i de olika databastabellerna. En proxymodell kan ärva från hur många abstrakta modellklasser som helst, förutsatt att de *inte* definierar några modellfält. En proxymodell kan också ärva från ett valfritt antal proxymodeller som delar en gemensam icke-abstrakt föräldraklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b30ced25a150390faa2feb1dee801a4:l:sv",
+    "source": {
+      "other": "Proxy model managers"
+    },
+    "target": {
+      "other": "Hanterare för proxymodeller"
+    },
+    "previous_target": {
+      "other": "Förvaltare av fullmaktsmodeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:228b4c3044cfd046b947296f34d2438e:l:sv",
+    "source": {
+      "other": "If you don't specify any model managers on a proxy model, it inherits the managers from its model parents. If you define a manager on the proxy model, it will become the default, although any managers defined on the parent classes will still be available."
+    },
+    "target": {
+      "other": "Om du inte anger någon hanterare i proxymodellen ärver den hanterarna från sina basklasser. Om du definierar en hanterare i proxymodellen blir den standardhanterare, men hanterare från basklasserna är fortfarande tillgängliga."
+    },
+    "previous_target": {
+      "other": "Om du inte anger några modellhanterare för en proxymodell ärver den hanterarna från sina modellföräldrar. Om du definierar en hanterare för proxymodellen blir den standard, även om alla hanterare som definierats för de överordnade klasserna fortfarande är tillgängliga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bbf03eb0ea984b682683e8bd856ff933:l:sv",
+    "source": {
+      "other": "Continuing our example from above, you could change the default manager used when you query the ``Person`` model like this::"
+    },
+    "target": {
+      "other": "I exemplet ovan kan du ändra standardhanteraren som används för frågor mot modellen ``Person`` så här::"
+    },
+    "previous_target": {
+      "other": "Om vi fortsätter med vårt exempel från ovan kan du ändra standardhanteraren som används när du frågar ``Person``-modellen så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55d54fb1b4703a9c6ae45556f39a7c76:l:sv",
+    "source": {
+      "other": "If you wanted to add a new manager to the Proxy, without replacing the existing default, you can use the techniques described in the :ref:`custom manager <custom-managers-and-inheritance>` documentation: create a base class containing the new managers and inherit that after the primary base class::"
+    },
+    "target": {
+      "other": "Om du vill lägga till en hanterare i proxymodellen utan att ersätta den befintliga standardhanteraren kan du använda metoden i dokumentationen om :ref:`anpassade hanterare <custom-managers-and-inheritance>`. Skapa en basklass med de nya hanterarna och ärv från den efter den primära basklassen::"
+    },
+    "previous_target": {
+      "other": "Om du vill lägga till en ny hanterare i proxyn utan att ersätta den befintliga standardhanteraren kan du använda de tekniker som beskrivs i dokumentationen :ref:`custom manager <custom-managers-and-inheritance>`: skapa en basklass som innehåller de nya hanterarna och ärva den efter den primära basklassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:43d571e0d748c30fcf8efe90169ac42b:l:sv",
+    "source": {
+      "other": "You probably won't need to do this very often, but, when you do, it's possible."
+    },
+    "target": {
+      "other": "Du behöver förmodligen inte göra det här ofta, men det går när behovet uppstår."
+    },
+    "previous_target": {
+      "other": "Du kommer förmodligen inte att behöva göra det här särskilt ofta, men när du gör det är det möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:778ee404336fe0c2e47a6afbc883b470:l:sv",
+    "source": {
+      "other": "Differences between proxy inheritance and unmanaged models"
+    },
+    "target": {
+      "other": "Skillnader mellan proxyarv och ohanterade modeller"
+    },
+    "previous_target": {
+      "other": "Skillnader mellan proxy-arv och icke-hanterade modeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31772d7e7b339989689ffe7d07da246a:l:sv",
+    "source": {
+      "other": "Proxy model inheritance might look fairly similar to creating an unmanaged model, using the :attr:`~django.db.models.Options.managed` attribute on a model's ``Meta`` class."
+    },
+    "target": {
+      "other": "Proxyarv kan verka likna en ohanterad modell, där attributet :attr:`~django.db.models.Options.managed` används i modellens klass ``Meta``."
+    },
+    "previous_target": {
+      "other": "Arv av proxymodeller kan se ut ungefär som att skapa en ohanterad modell med hjälp av attributet :attr:`~django.db.models.Options.managed` på en modells ``Meta``-klass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf5f03b925070ecc9ceb5bad9b4eb1e7:l:sv",
+    "source": {
+      "other": "With careful setting of :attr:`Meta.db_table <django.db.models.Options.db_table>` you could create an unmanaged model that shadows an existing model and adds Python methods to it. However, that would be very repetitive and fragile as you need to keep both copies synchronized if you make any changes."
+    },
+    "target": {
+      "other": "Genom att ange :attr:`Meta.db_table <django.db.models.Options.db_table>` noggrant kan du skapa en ohanterad modell som speglar en befintlig modell och lägger till Python-metoder. Det blir dock onödigt repetitivt och skört, eftersom du måste hålla båda kopiorna synkroniserade när något ändras."
+    },
+    "previous_target": {
+      "other": "Med en noggrann inställning av :attr:`Meta.db_table <django.db.models.Options.db_table>` kan du skapa en ohanterad modell som skuggar en befintlig modell och lägger till Python-metoder till den. Det skulle dock vara mycket repetitivt och bräckligt eftersom du måste hålla båda kopiorna synkroniserade om du gör några ändringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e6a613832d191d5dee5030ef1309df9:l:sv",
+    "source": {
+      "other": "On the other hand, proxy models are intended to behave exactly like the model they are proxying for. They are always in sync with the parent model since they directly inherit its fields and managers."
+    },
+    "target": {
+      "other": "Proxymodeller är däremot avsedda att fungera precis som modellen de representerar. De hålls automatiskt synkroniserade med basklassen eftersom de ärver dess fält och hanterare direkt."
+    },
+    "previous_target": {
+      "other": "Å andra sidan är proxymodeller avsedda att bete sig exakt som den modell som de är proxy för. De är alltid synkroniserade med den överordnade modellen eftersom de direkt ärver dess fält och hanterare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc090eb5a8e22a48159a71bbd3fcc84a:l:sv",
+    "source": {
+      "other": "The general rules are:"
+    },
+    "target": {
+      "other": "Allmänt gäller följande:"
+    },
+    "previous_target": {
+      "other": "De allmänna reglerna är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:48446ab3fd89b2aa5cc279a2b45e72be:l:sv",
+    "source": {
+      "other": "If you are mirroring an existing model or database table and don't want all the original database table columns, use ``Meta.managed=False``. That option is normally useful for modeling database views and tables not under the control of Django."
+    },
+    "target": {
+      "other": "Om du speglar en befintlig modell eller databastabell men inte vill ha med alla ursprungliga kolumner använder du ``Meta.managed=False``. Det är vanligtvis användbart när du modellerar databasvyer eller tabeller som Django inte hanterar."
+    },
+    "previous_target": {
+      "other": "Om du speglar en befintlig modell eller databastabell och inte vill ha alla kolumner i den ursprungliga databastabellen, använd ``Meta.managed=False``. Det alternativet är normalt användbart för modellering av databasvyer och tabeller som inte är under kontroll av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:616f23b87471a9dccb5a68b64b548385:l:sv",
+    "source": {
+      "other": "If you are wanting to change the Python-only behavior of a model, but keep all the same fields as in the original, use ``Meta.proxy=True``. This sets things up so that the proxy model is an exact copy of the storage structure of the original model when data is saved."
+    },
+    "target": {
+      "other": "Om du vill ändra modellens beteende i Python men behålla alla fält från originalet använder du ``Meta.proxy=True``. Då får proxymodellen exakt samma lagringsstruktur som originalmodellen när data sparas."
+    },
+    "previous_target": {
+      "other": "Om du vill ändra Python-beteendet för en modell, men behålla alla fält som finns i originalet, använder du ``Meta.proxy=True``. Detta ställer in saker så att proxymodellen är en exakt kopia av lagringsstrukturen för den ursprungliga modellen när data sparas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:774a61507cd956d9fe139f34604653bd:l:sv",
+    "source": {
+      "other": "Multiple inheritance"
+    },
+    "target": {
+      "other": "Flera arvsklasser"
+    },
+    "previous_target": {
+      "other": "Multipel arvsmassa"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0783629e6356413b0ac86a2b7d55087:l:sv",
+    "source": {
+      "other": "Just as with Python's subclassing, it's possible for a Django model to inherit from multiple parent models. Keep in mind that normal Python name resolution rules apply. The first base class that a particular name (e.g. :ref:`Meta <meta-options>`) appears in will be the one that is used; for example, this means that if multiple parents contain a :ref:`Meta <meta-options>` class, only the first one is going to be used, and all others will be ignored."
+    },
+    "target": {
+      "other": "Precis som i Python kan en Django-modell ärva från flera basklasser. Pythons vanliga regler för namnuppslagning gäller. Den första basklassen med ett visst namn, till exempel :ref:`Meta <meta-options>`, avgör vilket som används. Om flera basklasser innehåller en :ref:`Meta <meta-options>` används alltså bara den första."
+    },
+    "previous_target": {
+      "other": "Precis som med Pythons subklassning är det möjligt för en Django-modell att ärva från flera överordnade modeller. Tänk på att Pythons normala regler för namnupplösning gäller. Den första basklassen som ett visst namn (t.ex. :ref:`Meta <meta-options>`) förekommer i kommer att vara den som används; till exempel innebär detta att om flera föräldrar innehåller en :ref:`Meta <meta-options>`-klass, kommer endast den första att användas och alla andra kommer att ignoreras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:46f57c98ec65f755bcccf9f8363b4927:l:sv",
+    "source": {
+      "other": "Generally, you won't need to inherit from multiple parents. The main use-case where this is useful is for \"mix-in\" classes: adding a particular extra field or method to every class that inherits the mix-in. Try to keep your inheritance hierarchies as simple and straightforward as possible so that you won't have to struggle to work out where a particular piece of information is coming from."
+    },
+    "target": {
+      "other": "Du behöver sällan ärva från flera basklasser. Det är främst användbart med mixinklasser som lägger till ett visst fält eller en viss metod i varje klass som ärver från dem. Försök hålla arvshierarkin enkel och tydlig, så att det är lätt att se var informationen kommer ifrån."
+    },
+    "previous_target": {
+      "other": "I allmänhet behöver du inte ärva från flera föräldrar. Det främsta användningsfallet där detta är användbart är för \"mix-in\"-klasser: att lägga till ett visst extra fält eller en viss metod till varje klass som ärver mix-in. Försök att hålla dina arvshierarkier så enkla och okomplicerade som möjligt så att du inte behöver kämpa för att ta reda på varifrån en viss information kommer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0fbb489e680f72943d639dc0a0af37d2:l:sv",
+    "source": {
+      "other": "Note that inheriting from multiple models that have a common ``id`` primary key field will raise an error. To properly use multiple inheritance, you can use an explicit :class:`~django.db.models.AutoField` in the base models::"
+    },
+    "target": {
+      "other": "Om du ärver från flera modeller med ett gemensamt primärnyckelfält ``id`` uppstår ett fel. Använd ett uttryckligt :class:`~django.db.models.AutoField` i basklasserna för att hantera flera arvsklasser korrekt::"
+    },
+    "previous_target": {
+      "other": "Observera att om du ärver från flera modeller som har ett gemensamt primärnyckelfält ``id`` kommer ett fel att uppstå. För att korrekt använda multipelt arv kan du använda en explicit :class:`~django.db.models.AutoField` i basmodellerna::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1993ddff8f03a62ab67904f4c1d1fa32:l:sv",
+    "source": {
+      "other": "Or use a common ancestor to hold the :class:`~django.db.models.AutoField`. This requires using an explicit :class:`~django.db.models.OneToOneField` from each parent model to the common ancestor to avoid a clash between the fields that are automatically generated and inherited by the child::"
+    },
+    "target": {
+      "other": "Du kan också använda en gemensam basklass för :class:`~django.db.models.AutoField`. Då måste varje överordnad modell ha ett uttryckligt :class:`~django.db.models.OneToOneField` till den gemensamma basklassen, så att fälten som skapas automatiskt och ärvs av underklassen inte krockar::"
+    },
+    "previous_target": {
+      "other": "Eller använd en gemensam förfader för att hålla :class:`~django.db.models.AutoField`. Detta kräver att man använder en explicit :class:`~django.db.models.OneToOneField` från varje överordnad modell till den gemensamma förfadern för att undvika en krock mellan de fält som genereras automatiskt och ärvs av underordnade modeller:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:41f6a61d50d858d110bbb3fda1057b5c:l:sv",
+    "source": {
+      "other": "Field name \"hiding\" is not permitted"
+    },
+    "target": {
+      "other": "Det är inte tillåtet att dölja fältnamn"
+    },
+    "previous_target": {
+      "other": "Fältnamnet \"dölja\" är inte tillåtet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a0b246e593cf46e69b08cfc06039c23:l:sv",
+    "source": {
+      "other": "In normal Python class inheritance, it is permissible for a child class to override any attribute from the parent class. In Django, this isn't usually permitted for model fields. If a non-abstract model base class has a field called ``author``, you can't create another model field or define an attribute called ``author`` in any class that inherits from that base class."
+    },
+    "target": {
+      "other": "I vanligt Python-klassarv får en underklass åsidosätta alla attribut från basklassen. I Django är detta vanligtvis inte tillåtet för modellfält. Om en icke-abstrakt basklass har ett fält som heter ``author`` kan ingen underklass skapa ett annat modellfält eller definiera ett attribut med samma namn."
+    },
+    "previous_target": {
+      "other": "I normalt Python-klassarv är det tillåtet för en underordnad klass att åsidosätta alla attribut från den överordnade klassen. I Django är detta vanligtvis inte tillåtet för modellfält. Om en icke-abstrakt modellbasklass har ett fält som heter ``author``, kan du inte skapa ett annat modellfält eller definiera ett attribut som heter ``author`` i någon klass som ärver från den basklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f856d1d943d805f40928d028351ce01:l:sv",
+    "source": {
+      "other": "This restriction doesn't apply to model fields inherited from an abstract model. Such fields may be overridden with another field or value, or be removed by setting ``field_name = None``."
+    },
+    "target": {
+      "other": "Begränsningen gäller inte modellfält som ärvs från en abstrakt modell. Sådana fält kan ersättas med ett annat fält eller värde, eller tas bort genom att sätta ``field_name = None``."
+    },
+    "previous_target": {
+      "other": "Denna begränsning gäller inte för modellfält som ärvs från en abstrakt modell. Sådana fält kan åsidosättas med ett annat fält eller värde, eller tas bort genom att ange ``field_name = None``."
+    },
+    "readback_verified": true
   }
 ]
