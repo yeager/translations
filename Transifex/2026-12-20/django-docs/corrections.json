@@ -211129,5 +211129,629 @@
       "other": "Om du vill låta varje enskild användare ange vilket språk de föredrar måste du också använda ``LocaleMiddleware``. ``LocaleMiddleware`` möjliggör språkval baserat på data från begäran. Det anpassar innehållet för varje användare."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f60afd3f04661713bdbea4ddd57f10d9:l:sv",
+    "source": {
+      "other": "To use ``LocaleMiddleware``, add ``'django.middleware.locale.LocaleMiddleware'`` to your :setting:`MIDDLEWARE` setting. Because middleware order matters, follow these guidelines:"
+    },
+    "target": {
+      "other": "Om du vill använda ``LocaleMiddleware`` lägger du till ``'django.middleware.locale.LocaleMiddleware'`` i inställningen :setting:`MIDDLEWARE`. Följ riktlinjerna nedan eftersom ordningen på mellanprogrammen spelar roll:"
+    },
+    "previous_target": {
+      "other": "För att använda ``LocaleMiddleware``, lägg till ``'django.middleware.locale.LocaleMiddleware'`` till din :setting:`MIDDLEWARE` inställning. Eftersom ordningen på middleware spelar roll, följ dessa riktlinjer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3663a4c04290ff1db9708d1f5002ddcc:l:sv",
+    "source": {
+      "other": "Make sure it's one of the first middleware installed."
+    },
+    "target": {
+      "other": "Placera det bland de första mellanprogrammen som installeras."
+    },
+    "previous_target": {
+      "other": "Se till att det är en av de första middleware som installeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a7622e1825b0d72360323e7aefeb6aff:l:sv",
+    "source": {
+      "other": "It should come after ``SessionMiddleware``, because ``LocaleMiddleware`` makes use of session data. And it should come before ``CommonMiddleware`` because ``CommonMiddleware`` needs an activated language in order to resolve the requested URL."
+    },
+    "target": {
+      "other": "Det ska placeras efter ``SessionMiddleware``, eftersom ``LocaleMiddleware`` använder sessionsdata, och före ``CommonMiddleware``, som behöver ett aktiverat språk för att slå upp den begärda URL:en."
+    },
+    "previous_target": {
+      "other": "Det bör komma efter ``SessionMiddleware``, eftersom ``LocaleMiddleware`` använder sessionsdata. Och det bör komma före ``CommonMiddleware`` eftersom ``CommonMiddleware`` behöver ett aktiverat språk för att kunna lösa den begärda URL:en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f0498c8bf5effd56d03d824f819fe4f5:l:sv",
+    "source": {
+      "other": "If you use ``CacheMiddleware``, put ``LocaleMiddleware`` after it."
+    },
+    "target": {
+      "other": "Om du använder ``CacheMiddleware`` placerar du ``LocaleMiddleware`` efter det."
+    },
+    "previous_target": {
+      "other": "Om du använder ``CacheMiddleware``, lägg till ``LocaleMiddleware`` efter det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c30bc49ed8201fb1d51d2f9aee179f5:l:sv",
+    "source": {
+      "other": "For example, your :setting:`MIDDLEWARE` might look like this::"
+    },
+    "target": {
+      "other": "Inställningen :setting:`MIDDLEWARE` kan till exempel se ut så här::"
+    },
+    "previous_target": {
+      "other": "Till exempel kan din :setting:`MIDDLEWARE` se ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f5f2f69247e8946c6a71cb6bdced9af:l:sv",
+    "source": {
+      "other": "(For more on middleware, see the :doc:`middleware documentation </topics/http/middleware>`.)"
+    },
+    "target": {
+      "other": "Mer information om mellanprogram finns i :doc:`dokumentationen om mellanprogram </topics/http/middleware>`."
+    },
+    "previous_target": {
+      "other": "(Mer information om middleware finns i :doc:`middleware documentation </topics/http/middleware>`.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b062e68cd097f554d635ff97ee881c18:l:sv",
+    "source": {
+      "other": "``LocaleMiddleware`` tries to determine the user's language preference by following this algorithm:"
+    },
+    "target": {
+      "other": "``LocaleMiddleware`` försöker avgöra användarens språkpreferens med följande algoritm:"
+    },
+    "previous_target": {
+      "other": "``LocaleMiddleware`` försöker bestämma användarens språkpreferens genom att följa denna algoritm:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b11b0ed5b6911fa3ebbee868d18c1efd:l:sv",
+    "source": {
+      "other": "First, it looks for the language prefix in the requested URL. This is only performed when you are using the ``i18n_patterns`` function in your root URLconf. See :ref:`url-internationalization` for more information about the language prefix and how to internationalize URL patterns."
+    },
+    "target": {
+      "other": "Först letar det efter ett språkprefix i den begärda URL:en. Det görs bara om du använder funktionen ``i18n_patterns`` i rotens URLconf. Mer information om språkprefix och internationalisering av URL-mönster finns i :ref:`url-internationalization`."
+    },
+    "previous_target": {
+      "other": "Först söker den efter språkprefixet i den begärda URL:en. Detta utförs endast när du använder funktionen ``i18n_patterns`` i din rot-URLconf. Mer information om språkprefixet och hur URL-mönster internationaliseras finns i :ref:`url-internationalization`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8d61781b34d8a8bde39bec66c47612b5:l:sv",
+    "source": {
+      "other": "Failing that, it looks for a cookie."
+    },
+    "target": {
+      "other": "Om inget språk hittas där letar det efter en kaka."
+    },
+    "previous_target": {
+      "other": "Om det inte lyckas letar den efter en kaka."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6695f08510a1568b06cf6b645d69ed4f:l:sv",
+    "source": {
+      "other": "The name of the cookie used is set by the :setting:`LANGUAGE_COOKIE_NAME` setting. (The default name is ``django_language``.)"
+    },
+    "target": {
+      "other": "Kakans namn anges i inställningen :setting:`LANGUAGE_COOKIE_NAME`. Standardnamnet är ``django_language``."
+    },
+    "previous_target": {
+      "other": "Namnet på den cookie som används bestäms av inställningen :setting:`LANGUAGE_COOKIE_NAME`. (Standardnamnet är ``django_language``.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e050444d04061b3f86f75e1e022bd6d1:l:sv",
+    "source": {
+      "other": "Failing that, it looks at the ``Accept-Language`` HTTP header. This header is sent by your browser and tells the server which language(s) you prefer, in order by priority. Django tries each language in the header until it finds one with available translations."
+    },
+    "target": {
+      "other": "Om språket inte anges där läser det HTTP-huvudet ``Accept-Language``. Webbläsaren skickar huvudet för att ange vilka språk du föredrar, i prioritetsordning. Django provar språken i ordning tills det hittar ett med tillgängliga översättningar."
+    },
+    "previous_target": {
+      "other": "Om så inte är fallet tittar den på HTTP-huvudet \"Accept-Language\". Denna header skickas av din webbläsare och talar om för servern vilket eller vilka språk du föredrar, i prioritetsordning. Django provar varje språk i rubriken tills den hittar ett med tillgängliga översättningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85bb624e736ec6966eda053394825d9c:l:sv",
+    "source": {
+      "other": "Failing that, it uses the global :setting:`LANGUAGE_CODE` setting."
+    },
+    "target": {
+      "other": "Om inget av detta ger ett språk används den globala inställningen :setting:`LANGUAGE_CODE`."
+    },
+    "previous_target": {
+      "other": "Om så inte är fallet används den globala inställningen :setting:`LANGUAGE_CODE`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f737f86d3299d07a78af9e5a7d47d3b2:l:sv",
+    "source": {
+      "other": "In each of these places, the language preference is expected to be in the standard :term:`language format<language code>`, as a string. For example, Brazilian Portuguese is ``pt-br``."
+    },
+    "target": {
+      "other": "På alla dessa platser anges språkpreferensen som en sträng i standardformatet :term:`språkkod <language code>`. Brasiliansk portugisiska skrivs till exempel ``pt-br``."
+    },
+    "previous_target": {
+      "other": "På var och en av dessa platser förväntas språkpreferensen vara i standard :term:`language format<language code>`, som en sträng. Till exempel är brasiliansk portugisiska ``pt-br``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c557b9316887851fe81447f04b5701df:l:sv",
+    "source": {
+      "other": "If a base language is available but the sublanguage specified is not, Django uses the base language. For example, if a user specifies ``de-at`` (Austrian German) but Django only has ``de`` available, Django uses ``de``."
+    },
+    "target": {
+      "other": "Om basspråket finns men det angivna underspråket saknas använder Django basspråket. Om användaren till exempel anger ``de-at`` (österrikisk tyska) men bara ``de`` finns tillgängligt använder Django ``de``."
+    },
+    "previous_target": {
+      "other": "Om ett basspråk är tillgängligt men det angivna underspråket inte är det, använder Django basspråket. Till exempel, om en användare anger ``de-at`` (österrikisk tyska) men Django bara har ``de`` tillgängligt, använder Django ``de``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d03ed913fabfc3c2b5adb21a3311138:l:sv",
+    "source": {
+      "other": "Only languages listed in the :setting:`LANGUAGES` setting can be selected. If you want to restrict the language selection to a subset of provided languages (because your application doesn't provide all those languages), set :setting:`LANGUAGES` to a list of languages. For example::"
+    },
+    "target": {
+      "other": "Det går bara att välja språk som anges i inställningen :setting:`LANGUAGES`. Om appen inte stöder alla dessa språk kan du begränsa språkvalet genom att ange en lista i :setting:`LANGUAGES`. Exempel::"
+    },
+    "previous_target": {
+      "other": "Endast de språk som anges i inställningen :setting:`LANGUAGES` kan väljas. Om du vill begränsa språkvalet till en delmängd av de språk som tillhandahålls (eftersom ditt program inte tillhandahåller alla dessa språk) anger du :setting:`LANGUAGES` till en lista med språk. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:78dfb606d1dc7dcce111b57401752f73:l:sv",
+    "source": {
+      "other": "This example restricts languages that are available for automatic selection to German and English (and any sublanguage, like ``de-ch`` or ``en-us``)."
+    },
+    "target": {
+      "other": "I exemplet begränsas de språk som kan väljas automatiskt till tyska och engelska samt deras underspråk, till exempel ``de-ch`` och ``en-us``."
+    },
+    "previous_target": {
+      "other": "I det här exemplet begränsas de språk som är tillgängliga för automatiskt val till tyska och engelska (och alla underspråk, som ``de-ch`` eller ``en-us``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:939317085cb99ff5e51f5ae3050acea0:l:sv",
+    "source": {
+      "other": "If you define a custom :setting:`LANGUAGES` setting, as explained in the previous bullet, you can mark the language names as translation strings -- but use :func:`~django.utils.translation.gettext_lazy` instead of :func:`~django.utils.translation.gettext` to avoid a circular import."
+    },
+    "target": {
+      "other": "Om du definierar en egen inställning för :setting:`LANGUAGES`, som i föregående punkt, kan du markera språknamnen som översättningssträngar. Använd då :func:`~django.utils.translation.gettext_lazy` i stället för :func:`~django.utils.translation.gettext` för att undvika cirkulär import."
+    },
+    "previous_target": {
+      "other": "Om du definierar en anpassad :setting:`LANGUAGES`-inställning, som förklaras i föregående punkt, kan du markera språknamnen som översättningssträngar - men använd :func:`~django.utils.translation.gettext_lazy` istället för :func:`~django.utils.translation.gettext` för att undvika en cirkulär import."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d177cc7ce8ce069043969c9c6923f0f3:l:sv",
+    "source": {
+      "other": "Once ``LocaleMiddleware`` determines the user's preference, it makes this preference available as ``request.LANGUAGE_CODE`` for each :class:`~django.http.HttpRequest`. Feel free to read this value in your view code. Here's an example::"
+    },
+    "target": {
+      "other": "När ``LocaleMiddleware`` har avgjort användarens språkpreferens gör det den tillgänglig i ``request.LANGUAGE_CODE`` för varje :class:`~django.http.HttpRequest`. Du kan läsa värdet i vyn. Exempel::"
+    },
+    "previous_target": {
+      "other": "När ``LocaleMiddleware`` har bestämt användarens preferens gör den denna preferens tillgänglig som ``request.LANGUAGE_CODE`` för varje :class:`~django.http.HttpRequest`. Läs gärna detta värde i din view-kod. Här är ett exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e2256fd20464d97a02ae29d27c51b8e:l:sv",
+    "source": {
+      "other": "Note that, with static (middleware-less) translation, the language is in ``settings.LANGUAGE_CODE``, while with dynamic (middleware) translation, it's in ``request.LANGUAGE_CODE``."
+    },
+    "target": {
+      "other": "Vid statisk översättning (utan mellanprogram) finns språket i ``settings.LANGUAGE_CODE``. Vid dynamisk översättning (med mellanprogram) finns det i ``request.LANGUAGE_CODE``."
+    },
+    "previous_target": {
+      "other": "Observera att med statisk översättning (utan middleware) finns språket i ``settings.LANGUAGE_CODE``, medan det med dynamisk översättning (middleware) finns i ``request.LANGUAGE_CODE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9242acdbc26225a7cb9c1802aeb1d3ce:l:sv",
+    "source": {
+      "other": "How Django discovers translations"
+    },
+    "target": {
+      "other": "Så hittar Django översättningar"
+    },
+    "previous_target": {
+      "other": "Hur Django upptäcker översättningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0623c7d946176eb52da08306fa7b26ba:l:sv",
+    "source": {
+      "other": "At runtime, Django builds an in-memory unified catalog of literals-translations. To achieve this it looks for translations by following this algorithm regarding the order in which it examines the different file paths to load the compiled :term:`message files <message file>` (``.mo``) and the precedence of multiple translations for the same literal:"
+    },
+    "target": {
+      "other": "När Django körs skapar det en gemensam katalog med strängar och översättningar i minnet. För att hitta översättningarna går Django igenom sökvägarna i följande ordning och avgör samtidigt vilken av flera översättningar av samma sträng som har företräde. De kompilerade :term:`meddelandefilerna <message file>` (``.mo``) läses in så här:"
+    },
+    "previous_target": {
+      "other": "Vid körning bygger Django en enhetlig katalog av bokstavs-översättningar i minnet. För att uppnå detta letar den efter översättningar genom att följa denna algoritm angående ordningen i vilken den undersöker de olika filsökvägarna för att ladda de kompilerade :term:`meddelandefilerna <message file>` (``.mo``) och företräde för flera översättningar för samma bokstav:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e392766410543e3f06ac7adb647b32c9:l:sv",
+    "source": {
+      "other": "The directories listed in :setting:`LOCALE_PATHS` have the highest precedence, with the ones appearing first having higher precedence than the ones appearing later."
+    },
+    "target": {
+      "other": "Katalogerna i :setting:`LOCALE_PATHS` har högst prioritet. Kataloger som står tidigare i listan har företräde framför dem som står senare."
+    },
+    "previous_target": {
+      "other": "De kataloger som anges i :setting:`LOCALE_PATHS` har högst prioritet, där de som visas först har högre prioritet än de som visas senare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ab54ae5674ecc915c8e465252638e27:l:sv",
+    "source": {
+      "other": "Then, it looks for and uses if it exists a ``locale`` directory in each of the installed apps listed in :setting:`INSTALLED_APPS`. The ones appearing first have higher precedence than the ones appearing later."
+    },
+    "target": {
+      "other": "Därefter letar Django efter katalogen ``locale`` i varje installerad app som anges i :setting:`INSTALLED_APPS` och använder den om den finns. Appar som står tidigare i listan har företräde framför dem som står senare."
+    },
+    "previous_target": {
+      "other": "Därefter söker den efter och använder, om den finns, en katalog ``locale`` i varje installerad app som anges i :setting:`INSTALLED_APPS`. De som förekommer först har högre prioritet än de som kommer senare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c09bef55079303bcd05d1d132baae332:l:sv",
+    "source": {
+      "other": "Finally, the Django-provided base translation in :source:`django/conf/locale` is used as a fallback."
+    },
+    "target": {
+      "other": "Till sist används Djangos grundöversättning i :source:`django/conf/locale` som reserv."
+    },
+    "previous_target": {
+      "other": "Slutligen används den Django-tillhandahållna basöversättningen i :source:`django/conf/locale` som en fallback."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f60afd3f04661713bdbea4ddd57f10d9:l:sv",
+    "source": {
+      "other": "To use ``LocaleMiddleware``, add ``'django.middleware.locale.LocaleMiddleware'`` to your :setting:`MIDDLEWARE` setting. Because middleware order matters, follow these guidelines:"
+    },
+    "target": {
+      "other": "Om du vill använda ``LocaleMiddleware`` lägger du till ``'django.middleware.locale.LocaleMiddleware'`` i inställningen :setting:`MIDDLEWARE`. Följ riktlinjerna nedan eftersom ordningen på mellanprogrammen spelar roll:"
+    },
+    "previous_target": {
+      "other": "För att använda ``LocaleMiddleware``, lägg till ``'django.middleware.locale.LocaleMiddleware'`` till din :setting:`MIDDLEWARE` inställning. Eftersom ordningen på middleware spelar roll, följ dessa riktlinjer:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3663a4c04290ff1db9708d1f5002ddcc:l:sv",
+    "source": {
+      "other": "Make sure it's one of the first middleware installed."
+    },
+    "target": {
+      "other": "Placera det bland de första mellanprogrammen som installeras."
+    },
+    "previous_target": {
+      "other": "Se till att det är en av de första middleware som installeras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a7622e1825b0d72360323e7aefeb6aff:l:sv",
+    "source": {
+      "other": "It should come after ``SessionMiddleware``, because ``LocaleMiddleware`` makes use of session data. And it should come before ``CommonMiddleware`` because ``CommonMiddleware`` needs an activated language in order to resolve the requested URL."
+    },
+    "target": {
+      "other": "Det ska placeras efter ``SessionMiddleware``, eftersom ``LocaleMiddleware`` använder sessionsdata, och före ``CommonMiddleware``, som behöver ett aktiverat språk för att slå upp den begärda URL:en."
+    },
+    "previous_target": {
+      "other": "Det bör komma efter ``SessionMiddleware``, eftersom ``LocaleMiddleware`` använder sessionsdata. Och det bör komma före ``CommonMiddleware`` eftersom ``CommonMiddleware`` behöver ett aktiverat språk för att kunna lösa den begärda URL:en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f0498c8bf5effd56d03d824f819fe4f5:l:sv",
+    "source": {
+      "other": "If you use ``CacheMiddleware``, put ``LocaleMiddleware`` after it."
+    },
+    "target": {
+      "other": "Om du använder ``CacheMiddleware`` placerar du ``LocaleMiddleware`` efter det."
+    },
+    "previous_target": {
+      "other": "Om du använder ``CacheMiddleware``, lägg till ``LocaleMiddleware`` efter det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c30bc49ed8201fb1d51d2f9aee179f5:l:sv",
+    "source": {
+      "other": "For example, your :setting:`MIDDLEWARE` might look like this::"
+    },
+    "target": {
+      "other": "Inställningen :setting:`MIDDLEWARE` kan till exempel se ut så här::"
+    },
+    "previous_target": {
+      "other": "Till exempel kan din :setting:`MIDDLEWARE` se ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4f5f2f69247e8946c6a71cb6bdced9af:l:sv",
+    "source": {
+      "other": "(For more on middleware, see the :doc:`middleware documentation </topics/http/middleware>`.)"
+    },
+    "target": {
+      "other": "Mer information om mellanprogram finns i :doc:`dokumentationen om mellanprogram </topics/http/middleware>`."
+    },
+    "previous_target": {
+      "other": "(Mer information om middleware finns i :doc:`middleware documentation </topics/http/middleware>`.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b062e68cd097f554d635ff97ee881c18:l:sv",
+    "source": {
+      "other": "``LocaleMiddleware`` tries to determine the user's language preference by following this algorithm:"
+    },
+    "target": {
+      "other": "``LocaleMiddleware`` försöker avgöra användarens språkpreferens med följande algoritm:"
+    },
+    "previous_target": {
+      "other": "``LocaleMiddleware`` försöker bestämma användarens språkpreferens genom att följa denna algoritm:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b11b0ed5b6911fa3ebbee868d18c1efd:l:sv",
+    "source": {
+      "other": "First, it looks for the language prefix in the requested URL. This is only performed when you are using the ``i18n_patterns`` function in your root URLconf. See :ref:`url-internationalization` for more information about the language prefix and how to internationalize URL patterns."
+    },
+    "target": {
+      "other": "Först letar det efter ett språkprefix i den begärda URL:en. Det görs bara om du använder funktionen ``i18n_patterns`` i rotens URLconf. Mer information om språkprefix och internationalisering av URL-mönster finns i :ref:`url-internationalization`."
+    },
+    "previous_target": {
+      "other": "Först söker den efter språkprefixet i den begärda URL:en. Detta utförs endast när du använder funktionen ``i18n_patterns`` i din rot-URLconf. Mer information om språkprefixet och hur URL-mönster internationaliseras finns i :ref:`url-internationalization`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8d61781b34d8a8bde39bec66c47612b5:l:sv",
+    "source": {
+      "other": "Failing that, it looks for a cookie."
+    },
+    "target": {
+      "other": "Om inget språk hittas där letar det efter en kaka."
+    },
+    "previous_target": {
+      "other": "Om det inte lyckas letar den efter en kaka."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6695f08510a1568b06cf6b645d69ed4f:l:sv",
+    "source": {
+      "other": "The name of the cookie used is set by the :setting:`LANGUAGE_COOKIE_NAME` setting. (The default name is ``django_language``.)"
+    },
+    "target": {
+      "other": "Kakans namn anges i inställningen :setting:`LANGUAGE_COOKIE_NAME`. Standardnamnet är ``django_language``."
+    },
+    "previous_target": {
+      "other": "Namnet på den cookie som används bestäms av inställningen :setting:`LANGUAGE_COOKIE_NAME`. (Standardnamnet är ``django_language``.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e050444d04061b3f86f75e1e022bd6d1:l:sv",
+    "source": {
+      "other": "Failing that, it looks at the ``Accept-Language`` HTTP header. This header is sent by your browser and tells the server which language(s) you prefer, in order by priority. Django tries each language in the header until it finds one with available translations."
+    },
+    "target": {
+      "other": "Om språket inte anges där läser det HTTP-huvudet ``Accept-Language``. Webbläsaren skickar huvudet för att ange vilka språk du föredrar, i prioritetsordning. Django provar språken i ordning tills det hittar ett med tillgängliga översättningar."
+    },
+    "previous_target": {
+      "other": "Om så inte är fallet tittar den på HTTP-huvudet \"Accept-Language\". Denna header skickas av din webbläsare och talar om för servern vilket eller vilka språk du föredrar, i prioritetsordning. Django provar varje språk i rubriken tills den hittar ett med tillgängliga översättningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85bb624e736ec6966eda053394825d9c:l:sv",
+    "source": {
+      "other": "Failing that, it uses the global :setting:`LANGUAGE_CODE` setting."
+    },
+    "target": {
+      "other": "Om inget av detta ger ett språk används den globala inställningen :setting:`LANGUAGE_CODE`."
+    },
+    "previous_target": {
+      "other": "Om så inte är fallet används den globala inställningen :setting:`LANGUAGE_CODE`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f737f86d3299d07a78af9e5a7d47d3b2:l:sv",
+    "source": {
+      "other": "In each of these places, the language preference is expected to be in the standard :term:`language format<language code>`, as a string. For example, Brazilian Portuguese is ``pt-br``."
+    },
+    "target": {
+      "other": "På alla dessa platser anges språkpreferensen som en sträng i standardformatet :term:`språkkod <language code>`. Brasiliansk portugisiska skrivs till exempel ``pt-br``."
+    },
+    "previous_target": {
+      "other": "På var och en av dessa platser förväntas språkpreferensen vara i standard :term:`language format<language code>`, som en sträng. Till exempel är brasiliansk portugisiska ``pt-br``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c557b9316887851fe81447f04b5701df:l:sv",
+    "source": {
+      "other": "If a base language is available but the sublanguage specified is not, Django uses the base language. For example, if a user specifies ``de-at`` (Austrian German) but Django only has ``de`` available, Django uses ``de``."
+    },
+    "target": {
+      "other": "Om basspråket finns men det angivna underspråket saknas använder Django basspråket. Om användaren till exempel anger ``de-at`` (österrikisk tyska) men bara ``de`` finns tillgängligt använder Django ``de``."
+    },
+    "previous_target": {
+      "other": "Om ett basspråk är tillgängligt men det angivna underspråket inte är det, använder Django basspråket. Till exempel, om en användare anger ``de-at`` (österrikisk tyska) men Django bara har ``de`` tillgängligt, använder Django ``de``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d03ed913fabfc3c2b5adb21a3311138:l:sv",
+    "source": {
+      "other": "Only languages listed in the :setting:`LANGUAGES` setting can be selected. If you want to restrict the language selection to a subset of provided languages (because your application doesn't provide all those languages), set :setting:`LANGUAGES` to a list of languages. For example::"
+    },
+    "target": {
+      "other": "Det går bara att välja språk som anges i inställningen :setting:`LANGUAGES`. Om appen inte stöder alla dessa språk kan du begränsa språkvalet genom att ange en lista i :setting:`LANGUAGES`. Exempel::"
+    },
+    "previous_target": {
+      "other": "Endast de språk som anges i inställningen :setting:`LANGUAGES` kan väljas. Om du vill begränsa språkvalet till en delmängd av de språk som tillhandahålls (eftersom ditt program inte tillhandahåller alla dessa språk) anger du :setting:`LANGUAGES` till en lista med språk. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:78dfb606d1dc7dcce111b57401752f73:l:sv",
+    "source": {
+      "other": "This example restricts languages that are available for automatic selection to German and English (and any sublanguage, like ``de-ch`` or ``en-us``)."
+    },
+    "target": {
+      "other": "I exemplet begränsas de språk som kan väljas automatiskt till tyska och engelska samt deras underspråk, till exempel ``de-ch`` och ``en-us``."
+    },
+    "previous_target": {
+      "other": "I det här exemplet begränsas de språk som är tillgängliga för automatiskt val till tyska och engelska (och alla underspråk, som ``de-ch`` eller ``en-us``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:939317085cb99ff5e51f5ae3050acea0:l:sv",
+    "source": {
+      "other": "If you define a custom :setting:`LANGUAGES` setting, as explained in the previous bullet, you can mark the language names as translation strings -- but use :func:`~django.utils.translation.gettext_lazy` instead of :func:`~django.utils.translation.gettext` to avoid a circular import."
+    },
+    "target": {
+      "other": "Om du definierar en egen inställning för :setting:`LANGUAGES`, som i föregående punkt, kan du markera språknamnen som översättningssträngar. Använd då :func:`~django.utils.translation.gettext_lazy` i stället för :func:`~django.utils.translation.gettext` för att undvika cirkulär import."
+    },
+    "previous_target": {
+      "other": "Om du definierar en anpassad :setting:`LANGUAGES`-inställning, som förklaras i föregående punkt, kan du markera språknamnen som översättningssträngar - men använd :func:`~django.utils.translation.gettext_lazy` istället för :func:`~django.utils.translation.gettext` för att undvika en cirkulär import."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d177cc7ce8ce069043969c9c6923f0f3:l:sv",
+    "source": {
+      "other": "Once ``LocaleMiddleware`` determines the user's preference, it makes this preference available as ``request.LANGUAGE_CODE`` for each :class:`~django.http.HttpRequest`. Feel free to read this value in your view code. Here's an example::"
+    },
+    "target": {
+      "other": "När ``LocaleMiddleware`` har avgjort användarens språkpreferens gör det den tillgänglig i ``request.LANGUAGE_CODE`` för varje :class:`~django.http.HttpRequest`. Du kan läsa värdet i vyn. Exempel::"
+    },
+    "previous_target": {
+      "other": "När ``LocaleMiddleware`` har bestämt användarens preferens gör den denna preferens tillgänglig som ``request.LANGUAGE_CODE`` för varje :class:`~django.http.HttpRequest`. Läs gärna detta värde i din view-kod. Här är ett exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e2256fd20464d97a02ae29d27c51b8e:l:sv",
+    "source": {
+      "other": "Note that, with static (middleware-less) translation, the language is in ``settings.LANGUAGE_CODE``, while with dynamic (middleware) translation, it's in ``request.LANGUAGE_CODE``."
+    },
+    "target": {
+      "other": "Vid statisk översättning (utan mellanprogram) finns språket i ``settings.LANGUAGE_CODE``. Vid dynamisk översättning (med mellanprogram) finns det i ``request.LANGUAGE_CODE``."
+    },
+    "previous_target": {
+      "other": "Observera att med statisk översättning (utan middleware) finns språket i ``settings.LANGUAGE_CODE``, medan det med dynamisk översättning (middleware) finns i ``request.LANGUAGE_CODE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9242acdbc26225a7cb9c1802aeb1d3ce:l:sv",
+    "source": {
+      "other": "How Django discovers translations"
+    },
+    "target": {
+      "other": "Så hittar Django översättningar"
+    },
+    "previous_target": {
+      "other": "Hur Django upptäcker översättningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0623c7d946176eb52da08306fa7b26ba:l:sv",
+    "source": {
+      "other": "At runtime, Django builds an in-memory unified catalog of literals-translations. To achieve this it looks for translations by following this algorithm regarding the order in which it examines the different file paths to load the compiled :term:`message files <message file>` (``.mo``) and the precedence of multiple translations for the same literal:"
+    },
+    "target": {
+      "other": "När Django körs skapar det en gemensam katalog med strängar och översättningar i minnet. För att hitta översättningarna går Django igenom sökvägarna i följande ordning och avgör samtidigt vilken av flera översättningar av samma sträng som har företräde. De kompilerade :term:`meddelandefilerna <message file>` (``.mo``) läses in så här:"
+    },
+    "previous_target": {
+      "other": "Vid körning bygger Django en enhetlig katalog av bokstavs-översättningar i minnet. För att uppnå detta letar den efter översättningar genom att följa denna algoritm angående ordningen i vilken den undersöker de olika filsökvägarna för att ladda de kompilerade :term:`meddelandefilerna <message file>` (``.mo``) och företräde för flera översättningar för samma bokstav:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e392766410543e3f06ac7adb647b32c9:l:sv",
+    "source": {
+      "other": "The directories listed in :setting:`LOCALE_PATHS` have the highest precedence, with the ones appearing first having higher precedence than the ones appearing later."
+    },
+    "target": {
+      "other": "Katalogerna i :setting:`LOCALE_PATHS` har högst prioritet. Kataloger som står tidigare i listan har företräde framför dem som står senare."
+    },
+    "previous_target": {
+      "other": "De kataloger som anges i :setting:`LOCALE_PATHS` har högst prioritet, där de som visas först har högre prioritet än de som visas senare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ab54ae5674ecc915c8e465252638e27:l:sv",
+    "source": {
+      "other": "Then, it looks for and uses if it exists a ``locale`` directory in each of the installed apps listed in :setting:`INSTALLED_APPS`. The ones appearing first have higher precedence than the ones appearing later."
+    },
+    "target": {
+      "other": "Därefter letar Django efter katalogen ``locale`` i varje installerad app som anges i :setting:`INSTALLED_APPS` och använder den om den finns. Appar som står tidigare i listan har företräde framför dem som står senare."
+    },
+    "previous_target": {
+      "other": "Därefter söker den efter och använder, om den finns, en katalog ``locale`` i varje installerad app som anges i :setting:`INSTALLED_APPS`. De som förekommer först har högre prioritet än de som kommer senare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c09bef55079303bcd05d1d132baae332:l:sv",
+    "source": {
+      "other": "Finally, the Django-provided base translation in :source:`django/conf/locale` is used as a fallback."
+    },
+    "target": {
+      "other": "Till sist används Djangos grundöversättning i :source:`django/conf/locale` som reserv."
+    },
+    "previous_target": {
+      "other": "Slutligen används den Django-tillhandahållna basöversättningen i :source:`django/conf/locale` som en fallback."
+    },
+    "readback_verified": true
   }
 ]
