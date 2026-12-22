@@ -164524,5 +164524,317 @@
       "other": "Om du vill hämta en nyckels värde eller ange ett värde om nyckeln inte finns i cacheminnet finns metoden ``get_or_set()``. Den tar samma parametrar som ``get()`` men standardvärdet sätts som det nya cachervärdet för den nyckeln, istället för att returneras:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d50cb50c3ff2b1c9d7d80c004585d7a5:l:sv",
+    "source": {
+      "other": "You can also pass any callable as a *default* value:"
+    },
+    "target": {
+      "other": "Du kan även ange ett anropbart objekt som *standardvärde*:"
+    },
+    "previous_target": {
+      "other": "Du kan också skicka vilken callable som helst som ett *standardvärde*:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:277e8ebbdbed5ace94a95671c9099732:l:sv",
+    "source": {
+      "other": "There's also a ``get_many()`` interface that only hits the cache once. ``get_many()`` returns a dictionary with all the keys you asked for that actually exist in the cache (and haven't expired):"
+    },
+    "target": {
+      "other": "Det finns också metoden ``get_many()``, som gör ett enda anrop till cachen. Den returnerar en ordbok med de efterfrågade nycklar som finns i cachen och inte har upphört att gälla:"
+    },
+    "previous_target": {
+      "other": "Det finns också ett ``get_many()``-gränssnitt som bara träffar cacheminnet en gång. ``get_many()`` returnerar en ordbok med alla nycklar du bad om som faktiskt finns i cachen (och som inte har gått ut):"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:56716d84f069bbaad9629911aed54701:l:sv",
+    "source": {
+      "other": "To set multiple values more efficiently, use ``set_many()`` to pass a dictionary of key-value pairs:"
+    },
+    "target": {
+      "other": "Om du vill ange flera värden effektivare skickar du en ordbok med nyckel/värde-par till ``set_many()``:"
+    },
+    "previous_target": {
+      "other": "Om du vill ange flera värden mer effektivt kan du använda ``set_many()`` för att skicka en ordbok med nyckel-värdepar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:315ca327ab50fbd3dcd090d5211c972c:l:sv",
+    "source": {
+      "other": "Like ``cache.set()``, ``set_many()`` takes an optional ``timeout`` parameter."
+    },
+    "target": {
+      "other": "Precis som ``cache.set()`` har ``set_many()`` en valfri parameter ``timeout``."
+    },
+    "previous_target": {
+      "other": "Liksom ``cache.set()`` har ``set_many()`` en valfri parameter ``timeout``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c20b74cdc064bbd8d408cd3b9a4cf12c:l:sv",
+    "source": {
+      "other": "On supported backends (memcached), ``set_many()`` returns a list of keys that failed to be inserted."
+    },
+    "target": {
+      "other": "På backendar som stöder detta (Memcached) returnerar ``set_many()`` en lista över nycklar som inte kunde läggas till."
+    },
+    "previous_target": {
+      "other": "På backends som stöds (memcached) returnerar ``set_many()`` en lista över nycklar som inte kunde infogas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9ffb087f6a12803ed296169c07a85a4e:l:sv",
+    "source": {
+      "other": "You can delete keys explicitly with ``delete()`` to clear the cache for a particular object:"
+    },
+    "target": {
+      "other": "Ta bort en nyckel med ``delete()`` om du vill rensa cachen för ett visst objekt:"
+    },
+    "previous_target": {
+      "other": "Du kan ta bort nycklar explicit med ``delete()`` för att rensa cacheminnet för ett visst objekt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:286e2cccd2f60165b480756428c3a714:l:sv",
+    "source": {
+      "other": "``delete()`` returns ``True`` if the key was successfully deleted, ``False`` otherwise."
+    },
+    "target": {
+      "other": "``delete()`` returnerar ``True`` om nyckeln togs bort och annars ``False``."
+    },
+    "previous_target": {
+      "other": "``delete()`` returnerar ``True`` om nyckeln har raderats framgångsrikt, ``False`` annars."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d7fff62f1f2dbaf72bbec25e5be961c:l:sv",
+    "source": {
+      "other": "If you want to clear a bunch of keys at once, ``delete_many()`` can take a list of keys to be cleared:"
+    },
+    "target": {
+      "other": "Om du vill ta bort flera nycklar samtidigt skickar du en lista med nycklar till ``delete_many()``:"
+    },
+    "previous_target": {
+      "other": "Om du vill rensa en massa nycklar på en gång kan ``delete_many()`` ta emot en lista med nycklar som ska rensas:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:564cdd7aa93eaa916b289c1222837a77:l:sv",
+    "source": {
+      "other": "Finally, if you want to delete all the keys in the cache, use ``cache.clear()``. Be careful with this; ``clear()`` will remove *everything* from the cache, not just the keys set by your application:"
+    },
+    "target": {
+      "other": "Om du vill ta bort alla nycklar i cachen använder du ``cache.clear()``. Var försiktig: ``clear()`` tar bort *allt* i cachen, inte bara nycklarna som ditt program har lagt till."
+    },
+    "previous_target": {
+      "other": "Om du vill ta bort alla nycklar ur cachen använder du slutligen ``cache.clear()``. Var försiktig med detta; ``clear()`` tar bort *allt* ur cachen, inte bara de nycklar som programmet har satt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3ebdc3e76fef26898d5fde2cdf75e963:l:sv",
+    "source": {
+      "other": "``cache.touch()`` sets a new expiration for a key. For example, to update a key to expire 10 seconds from now:"
+    },
+    "target": {
+      "other": "``cache.touch()`` anger en ny giltighetstid för en nyckel. Så här ändrar du till exempel giltighetstiden till 10 sekunder från nu:"
+    },
+    "previous_target": {
+      "other": "``cache.touch()`` anger en ny utgångsdatum för en nyckel. Till exempel, för att uppdatera en nyckel så att den upphör att gälla om 10 sekunder:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:66f020b13d0ca8fcb2a56bf3c5e712c4:l:sv",
+    "source": {
+      "other": "Like other methods, the ``timeout`` argument is optional and defaults to the ``TIMEOUT`` option of the appropriate backend in the :setting:`CACHES` setting."
+    },
+    "target": {
+      "other": "Precis som för andra metoder är ``timeout`` valfritt. Standardvärdet hämtas från alternativet ``TIMEOUT`` för aktuell backend i inställningen :setting:`CACHES`."
+    },
+    "previous_target": {
+      "other": "Precis som för andra metoder är argumentet ``timeout`` valfritt och standardvärdet är alternativet ``TIMEOUT`` för lämplig backend i inställningen :setting:`CACHES`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:87f8a388fcfb7a3f68fdd0d08a49a53d:l:sv",
+    "source": {
+      "other": "``touch()`` returns ``True`` if the key was successfully touched, ``False`` otherwise."
+    },
+    "target": {
+      "other": "``touch()`` returnerar ``True`` om nyckelns giltighetstid ändrades och annars ``False``."
+    },
+    "previous_target": {
+      "other": "``touch()`` returnerar ``True`` om nyckeln berördes framgångsrikt, ``False`` annars."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:916a2c4d007026b17ad484879428aa0b:l:sv",
+    "source": {
+      "other": "``incr()``/``decr()`` methods are not guaranteed to be atomic. On those backends that support atomic increment/decrement (most notably, the memcached backend), increment and decrement operations will be atomic. However, if the backend doesn't natively provide an increment/decrement operation, it will be implemented using a two-step retrieve/update."
+    },
+    "target": {
+      "other": "Metoderna ``incr()`` och ``decr()`` är inte garanterat atomära. Backendar som har inbyggt stöd för atomär ökning och minskning, framför allt Memcached-backend, utför dessa operationer atomärt. Om backend saknar inbyggt stöd görs operationen i två steg: värdet hämtas och uppdateras."
+    },
+    "previous_target": {
+      "other": "metoderna ``incr()``/`decr()`` garanteras inte att vara atomiska. På de backends som stödjer atomär inkrementering/dekrementering (framför allt memcached-backend) kommer inkrementerings- och dekrementeringsoperationer att vara atomära. Men om backend inte naturligt tillhandahåller en inkrementerings-/dekrementeringsoperation kommer den att implementeras med hjälp av en tvåstegshämtning/uppdatering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cedb3a5acc09abd7895b3fd3319c429a:l:sv",
+    "source": {
+      "other": "You can close the connection to your cache with ``close()`` if implemented by the cache backend."
+    },
+    "target": {
+      "other": "Du kan stänga anslutningen till cachen med ``close()`` om cachebackend stöder metoden."
+    },
+    "previous_target": {
+      "other": "Du kan stänga anslutningen till din cache med ``close()`` om det implementeras av cache-backend."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:12160d84656cf0cc4cef97a1c6ee71a9:l:sv",
+    "source": {
+      "other": "For caches that don't implement ``close`` methods it is a no-op."
+    },
+    "target": {
+      "other": "Om cachen inte har metoden ``close()`` gör anropet ingenting."
+    },
+    "previous_target": {
+      "other": "För cacher som inte implementerar ``close``-metoder är det ett no-op."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:551916144cfbaefd16255b67876d5234:l:sv",
+    "source": {
+      "other": "The async variants of base methods are prefixed with ``a``, e.g. ``cache.aadd()`` or ``cache.adelete_many()``. See `Asynchronous support`_ for more details."
+    },
+    "target": {
+      "other": "De asynkrona varianterna av grundmetoderna börjar med ``a``, till exempel ``cache.aadd()`` och ``cache.adelete_many()``. Mer information finns under `Asynkront stöd`_."
+    },
+    "previous_target": {
+      "other": "De asynkrona varianterna av basmetoderna har prefixet ``a``, t.ex. ``cache.aadd()`` eller ``cache.adelete_many()``. Se `Asynkront stöd`_ för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:63306b26d29ea4b53e6cd4322e5bfac1:l:sv",
+    "source": {
+      "other": "Cache key prefixing"
+    },
+    "target": {
+      "other": "Lägg till prefix i cache-nycklar"
+    },
+    "previous_target": {
+      "other": "Prefixering av nyckel i cacheminnet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e6e0e61171ed8ab746361deadf02b735:l:sv",
+    "source": {
+      "other": "If you are sharing a cache instance between servers, or between your production and development environments, it's possible for data cached by one server to be used by another server. If the format of cached data is different between servers, this can lead to some very hard to diagnose problems."
+    },
+    "target": {
+      "other": "Om en cache delas mellan servrar eller mellan produktions- och utvecklingsmiljöer kan en server använda data som cachelagrats av en annan. Om dataformaten skiljer sig åt kan det leda till svårdiagnostiserade problem."
+    },
+    "previous_target": {
+      "other": "Om du delar en cache-instans mellan olika servrar, eller mellan produktions- och utvecklingsmiljöerna, är det möjligt att data som har cachats av en server används av en annan server. Om formatet för cachade data skiljer sig åt mellan servrarna kan det leda till problem som är mycket svåra att diagnostisera."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ef957a8776fd1614024345140ba0ccbd:l:sv",
+    "source": {
+      "other": "To prevent this, Django provides the ability to prefix all cache keys used by a server. When a particular cache key is saved or retrieved, Django will automatically prefix the cache key with the value of the :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` cache setting."
+    },
+    "target": {
+      "other": "För att undvika detta kan Django lägga till ett prefix i alla cache-nycklar som används av en server. När en cache-nyckel sparas eller hämtas lägger Django automatiskt till värdet från cacheinställningen :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` som prefix."
+    },
+    "previous_target": {
+      "other": "För att förhindra detta ger Django möjlighet att prefixa alla cache-nycklar som används av en server. När en viss cache-nyckel sparas eller hämtas kommer Django automatiskt att prefixa cache-nyckeln med värdet av cache-inställningen :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:81def9a58bdfc0fadbf196721d73c031:l:sv",
+    "source": {
+      "other": "By ensuring each Django instance has a different :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>`, you can ensure that there will be no collisions in cache values."
+    },
+    "target": {
+      "other": "Om varje Django-instans har ett eget värde för :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` undviker du kollisioner mellan cachevärden."
+    },
+    "previous_target": {
+      "other": "Genom att se till att varje Django-instans har en annan :setting:`KEY_PREFIX <CACHES-KEY_PREFIX>` kan du se till att det inte blir några kollisioner i cache-värden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1401b7f9e6312b806216fbe19ad71440:l:sv",
+    "source": {
+      "other": "Cache versioning"
+    },
+    "target": {
+      "other": "Versionshantering av cache"
+    },
+    "previous_target": {
+      "other": "Versionering av cachen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3277db00cca0118f512942bfae210c48:l:sv",
+    "source": {
+      "other": "When you change running code that uses cached values, you may need to purge any existing cached values. The easiest way to do this is to flush the entire cache, but this can lead to the loss of cache values that are still valid and useful."
+    },
+    "target": {
+      "other": "När du ändrar kod som använder cachelagrade värden kan du behöva ta bort äldre cachevärden. Det enklaste är att tömma hela cachen, men då kan även giltiga och användbara värden försvinna."
+    },
+    "previous_target": {
+      "other": "När du ändrar körkod som använder cachade värden kan du behöva rensa bort eventuella befintliga cachade värden. Det enklaste sättet att göra detta är att rensa hela cacheminnet, men det kan leda till att cacheminnevärden som fortfarande är giltiga och användbara går förlorade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ee0de5d7047c11eb8ca4da649dfb6ceb:l:sv",
+    "source": {
+      "other": "Django provides a better way to target individual cache values. Django's cache framework has a system-wide version identifier, specified using the :setting:`VERSION <CACHES-VERSION>` cache setting. The value of this setting is automatically combined with the cache prefix and the user-provided cache key to obtain the final cache key."
+    },
+    "target": {
+      "other": "Django gör det enklare att rikta in sig på enskilda cachevärden. Djangos cache-ramverk har en systemomfattande versionsidentifierare som anges med cacheinställningen :setting:`VERSION <CACHES-VERSION>`. Värdet kombineras automatiskt med cacheprefixet och den cache-nyckel du anger för att skapa den slutliga cache-nyckeln."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller ett bättre sätt att rikta in sig på enskilda cache-värden. Djangos cache-ramverk har en systemomfattande versionsidentifierare, som anges med hjälp av cache-inställningen :setting:`VERSION <CACHES-VERSION>`. Värdet på denna inställning kombineras automatiskt med cacheprefixet och den användartillhandahållna cachekoden för att erhålla den slutliga cachekoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f4be1e38c2976344701eb19cef97598:l:sv",
+    "source": {
+      "other": "By default, any key request will automatically include the site default cache key version. However, the primitive cache functions all include a ``version`` argument, so you can specify a particular cache key version to set or get. For example:"
+    },
+    "target": {
+      "other": "Som standard använder varje nyckelbegäran webbplatsens standardversion för cache-nycklar. De grundläggande cachefunktionerna har dock ett argument ``version``, så du kan ange vilken cache-nyckelversion som ska användas när ett värde sparas eller hämtas. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Som standard kommer alla nyckelbegäran automatiskt att inkludera webbplatsens standardversion av cache-nyckeln. De primitiva cachefunktionerna innehåller dock alla ett ``version``-argument, så att du kan ange en viss cache-nyckelversion för att ställa in eller hämta. Till exempel:"
+    },
+    "readback_verified": true
   }
 ]
