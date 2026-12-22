@@ -182490,5 +182490,291 @@
       "other": "För att jämföra två modellinstanser använder du Pythons standardjämförelseoperator, det dubbla likhetstecknet: ``==``. Bakom kulisserna jämför det de primära nyckelvärdena för två modeller."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f119397074d921b4e5a8888d04a84b3c:l:sv",
+    "source": {
+      "other": "Using the ``Entry`` example above, the following two statements are equivalent:"
+    },
+    "target": {
+      "other": "I exemplet med ``Entry`` ovan är följande två satser likvärdiga:"
+    },
+    "previous_target": {
+      "other": "Med hjälp av exemplet ``Entry`` ovan är följande två uttalanden likvärdiga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eabf4cfb3f10327902164cc628277fd2:l:sv",
+    "source": {
+      "other": "If a model's primary key isn't called ``id``, no problem. Comparisons will always use the primary key, whatever it's called. For example, if a model's primary key field is called ``name``, these two statements are equivalent:"
+    },
+    "target": {
+      "other": "Det gör inget om modellens primärnyckel inte heter ``id``. Jämförelser använder alltid primärnyckeln, oavsett namn. Om primärnyckelfältet till exempel heter ``name`` är följande två satser likvärdiga:"
+    },
+    "previous_target": {
+      "other": "Om en modells primärnyckel inte heter ``id`` är det inget problem. Jämförelser kommer alltid att använda primärnyckeln, oavsett vad den heter. Om till exempel en modells primärnyckelfält heter ``name`` är dessa två påståenden likvärdiga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea76019a0e01005c00043d45ba87ffce:l:sv",
+    "source": {
+      "other": "The delete method, conveniently, is named :meth:`~django.db.models.Model.delete`. This method immediately deletes the object and returns the number of objects deleted and a dictionary with the number of deletions per object type. Example:"
+    },
+    "target": {
+      "other": "Metoden för att ta bort ett objekt heter :meth:`~django.db.models.Model.delete`. Den tar genast bort objektet och returnerar antalet borttagna objekt samt en ordbok med antalet borttagningar per objekttyp. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Metoden delete heter lägligt nog :meth:`~django.db.models.Model.delete`. Denna metod raderar omedelbart objektet och returnerar antalet objekt som raderats och en ordbok med antalet raderingar per objekttyp. Exempel på detta:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:275a9855cd2ba02a4f8683055b54ed8b:l:sv",
+    "source": {
+      "other": "You can also delete objects in bulk. Every :class:`~django.db.models.query.QuerySet` has a :meth:`~django.db.models.query.QuerySet.delete` method, which deletes all members of that :class:`~django.db.models.query.QuerySet`."
+    },
+    "target": {
+      "other": "Du kan också ta bort flera objekt samtidigt. Varje :class:`~django.db.models.query.QuerySet` har metoden :meth:`~django.db.models.query.QuerySet.delete`, som tar bort alla objekt i frågeuppsättningen."
+    },
+    "previous_target": {
+      "other": "Du kan också radera objekt i bulk. Varje :class:`~django.db.models.query.QuerySet` har en :meth:`~django.db.models.query.QuerySet.delete`-metod, som raderar alla medlemmar i den :class:`~django.db.models.query.QuerySet`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:31f44e3f29df77b38e6a89cd8f598d5f:l:sv",
+    "source": {
+      "other": "For example, this deletes all ``Entry`` objects with a ``pub_date`` year of 2005:"
+    },
+    "target": {
+      "other": "Följande tar till exempel bort alla ``Entry``-objekt där året i ``pub_date`` är 2005:"
+    },
+    "previous_target": {
+      "other": "Detta raderar till exempel alla ``Entry``-objekt med ``pub_date`` år 2005:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fc5539889a4b8be7de5487d21d787903:l:sv",
+    "source": {
+      "other": "Keep in mind that this will, whenever possible, be executed purely in SQL, and so the ``delete()`` methods of individual object instances will not necessarily be called during the process. If you've provided a custom ``delete()`` method on a model class and want to ensure that it is called, you will need to \"manually\" delete instances of that model (e.g., by iterating over a :class:`~django.db.models.query.QuerySet` and calling ``delete()`` on each object individually) rather than using the bulk :meth:`~django.db.models.query.QuerySet.delete` method of a :class:`~django.db.models.query.QuerySet`."
+    },
+    "target": {
+      "other": "När det går utförs borttagningen helt i SQL. Metoden ``delete()`` anropas då inte nödvändigtvis på varje objektinstans. Om du har en anpassad ``delete()``-metod i modellklassen och vill vara säker på att den körs måste du ta bort modellinstanserna manuellt. Du kan till exempel iterera över en :class:`~django.db.models.query.QuerySet` och anropa ``delete()`` på varje objekt i stället för att använda :meth:`~django.db.models.query.QuerySet.delete` för massborttagning."
+    },
+    "previous_target": {
+      "other": "Tänk på att detta, när det är möjligt, kommer att utföras enbart i SQL, och därför kommer inte ``delete()``-metoderna för enskilda objektinstanser nödvändigtvis att anropas under processen. Om du har tillhandahållit en anpassad ``delete()``-metod för en modellklass och vill se till att den anropas, måste du \"manuellt\" radera instanser av den modellen (t.ex, genom att iterera över en :class:`~django.db.models.query.QuerySet` och anropa ``delete()`` på varje objekt individuellt) i stället för att använda bulk :meth:`~django.db.models.query.QuerySet.delete`-metoden för en :class:`~django.db.models.query.QuerySet`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad7375fdf2d869274cf5a487600467dd:l:sv",
+    "source": {
+      "other": "When Django deletes an object, by default it emulates the behavior of the SQL constraint ``ON DELETE CASCADE`` -- in other words, any objects which had foreign keys pointing at the object to be deleted will be deleted along with it. For example::"
+    },
+    "target": {
+      "other": "När Django tar bort ett objekt efterliknar det som standard SQL-begränsningen ``ON DELETE CASCADE``. Det innebär att objekt med främmande nycklar som pekar på objektet också tas bort. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När Django raderar ett objekt emulerar det som standard beteendet hos SQL-begränsningen ``ON DELETE CASCADE`` - med andra ord kommer alla objekt som hade främmande nycklar som pekar på det objekt som ska raderas att raderas tillsammans med det. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:66539ec8c6b44d8e4568b8e705bf5a31:l:sv",
+    "source": {
+      "other": "Note that :meth:`~django.db.models.query.QuerySet.delete` is the only :class:`~django.db.models.query.QuerySet` method that is not exposed on a :class:`~django.db.models.Manager` itself. This is a safety mechanism to prevent you from accidentally requesting ``Entry.objects.delete()``, and deleting *all* the entries. If you *do* want to delete all the objects, then you have to explicitly request a complete query set::"
+    },
+    "target": {
+      "other": "Observera att :meth:`~django.db.models.query.QuerySet.delete` är den enda metoden i :class:`~django.db.models.query.QuerySet` som inte också finns i :class:`~django.db.models.Manager`. Det är en säkerhetsåtgärd som hindrar dig från att av misstag anropa ``Entry.objects.delete()`` och ta bort *alla* poster. Om du verkligen vill ta bort alla objekt måste du uttryckligen begära hela frågeuppsättningen::"
+    },
+    "previous_target": {
+      "other": "Observera att :meth:`~django.db.models.query.QuerySet.delete` är den enda :class:`~django.db.models.query.QuerySet`-metoden som inte exponeras på en :class:`~django.db.models.Manager` själv. Detta är en säkerhetsmekanism för att förhindra att du av misstag begär ``Entry.objects.delete()`` och raderar *alla* posterna. Om du *vill* ta bort alla objekt måste du uttryckligen begära en komplett frågeuppsättning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b043bdc6f3dbd84cdaa01dc261dbd069:l:sv",
+    "source": {
+      "other": "Copying model instances"
+    },
+    "target": {
+      "other": "Kopiera modellinstanser"
+    },
+    "previous_target": {
+      "other": "Kopiera modellinstanser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7bfc8f97fca7e5e644b8e302cf42a673:l:sv",
+    "source": {
+      "other": "Although there is no built-in method for copying model instances, it is possible to easily create new instance with all fields' values copied. In the simplest case, you can set ``pk`` to ``None`` and :attr:`_state.adding <django.db.models.Model._state>` to ``True``. Using our blog example::"
+    },
+    "target": {
+      "other": "Det finns ingen inbyggd metod för att kopiera modellinstanser, men du kan enkelt skapa en ny instans med kopior av alla fältvärden. I det enklaste fallet sätter du ``pk`` till ``None`` och :attr:`_state.adding <django.db.models.Model._state>` till ``True``. Med bloggeexemplet::"
+    },
+    "previous_target": {
+      "other": "Även om det inte finns någon inbyggd metod för att kopiera modellinstanser, är det möjligt att enkelt skapa en ny instans med alla fältvärden kopierade. I det enklaste fallet kan du ställa in ``pk`` till ``None`` och :attr:`_state.adding <django.db.models.Model._state>` till ``True``. Med hjälp av vårt bloggexempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:18952a1e72c345f71f151e8dc3519196:l:sv",
+    "source": {
+      "other": "Things get more complicated if you use inheritance. Consider a subclass of ``Blog``::"
+    },
+    "target": {
+      "other": "Det blir mer komplicerat med arv. Tänk dig en underklass till ``Blog``::"
+    },
+    "previous_target": {
+      "other": "Saker och ting blir mer komplicerade om man använder sig av arv. Tänk dig en subklass av ``Blog``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f4794d722f1a89fb8ea715b3f5a6b02b:l:sv",
+    "source": {
+      "other": "Due to how inheritance works, you have to set both ``pk`` and ``id`` to ``None``, and ``_state.adding`` to ``True``::"
+    },
+    "target": {
+      "other": "På grund av hur arv fungerar måste du sätta både ``pk`` och ``id`` till ``None`` och ``_state.adding`` till ``True``::"
+    },
+    "previous_target": {
+      "other": "På grund av hur arv fungerar måste du ställa in både ``pk`` och ``id`` till ``None``, och ``_state.adding`` till ``True``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e8dd385202d144c45772e9f43742021:l:sv",
+    "source": {
+      "other": "This process doesn't copy relations that aren't part of the model's database table. For example, ``Entry`` has a ``ManyToManyField`` to ``Author``. After duplicating an entry, you must set the many-to-many relations for the new entry::"
+    },
+    "target": {
+      "other": "Den här processen kopierar inte relationer som inte ingår i modellens databastabell. ``Entry`` har till exempel ett ``ManyToManyField`` till ``Author``. När du har duplicerat en post måste du skapa relationerna till den nya posten::"
+    },
+    "previous_target": {
+      "other": "Denna process kopierar inte relationer som inte är en del av modellens databastabell. Till exempel har ``Entry`` en ``ManyToManyField`` till ``Author``. När du har duplicerat en post måste du ställa in relationerna många-till-många för den nya posten::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a35d3a8a425d56412084096de46fbd0b:l:sv",
+    "source": {
+      "other": "For a ``OneToOneField``, you must duplicate the related object and assign it to the new object's field to avoid violating the one-to-one unique constraint. For example, assuming ``entry`` is already duplicated as above::"
+    },
+    "target": {
+      "other": "För ett ``OneToOneField`` måste du duplicera det relaterade objektet och tilldela det till fältet i det nya objektet för att inte bryta mot den unika begränsningen för en-till-en-relationer. Om ``entry`` redan har duplicerats som ovan kan du till exempel göra så här::"
+    },
+    "previous_target": {
+      "other": "För ett ``OneToOneField`` måste du duplicera det relaterade objektet och tilldela det till det nya objektets fält för att undvika att bryta mot den unika begränsningen för en-till-en. Om vi till exempel antar att ``entry`` redan är duplicerat enligt ovan::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:aa6660e102bc7e6256bac22dc37a7288:l:sv",
+    "source": {
+      "other": "Updating multiple objects at once"
+    },
+    "target": {
+      "other": "Uppdatera flera objekt samtidigt"
+    },
+    "previous_target": {
+      "other": "Uppdatering av flera objekt samtidigt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6fa3fa0cd5d366633ddb81128c932729:l:sv",
+    "source": {
+      "other": "Sometimes you want to set a field to a particular value for all the objects in a :class:`~django.db.models.query.QuerySet`. You can do this with the :meth:`~django.db.models.query.QuerySet.update` method. For example::"
+    },
+    "target": {
+      "other": "Ibland vill du ange samma värde för ett fält i alla objekt i en :class:`~django.db.models.query.QuerySet`. Använd metoden :meth:`~django.db.models.query.QuerySet.update` för det. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Ibland vill man sätta ett fält till ett visst värde för alla objekt i en :class:`~django.db.models.query.QuerySet`. Det kan du göra med metoden :meth:`~django.db.models.query.QuerySet.update`. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3b650f1529e949525638b4190a3911c2:l:sv",
+    "source": {
+      "other": "You can only set non-relation fields and :class:`~django.db.models.ForeignKey` fields using this method. To update a non-relation field, provide the new value as a constant. To update :class:`~django.db.models.ForeignKey` fields, set the new value to be the new model instance you want to point to. For example:"
+    },
+    "target": {
+      "other": "Med den här metoden kan du bara ange fält som inte är relationsfält och fält av typen :class:`~django.db.models.ForeignKey`. För ett vanligt fält anger du det nya värdet som en konstant. För ett :class:`~django.db.models.ForeignKey` anger du den nya modellinstans som fältet ska peka på. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Du kan bara ställa in fält som inte är relationsfält och :class:`~django.db.models.ForeignKey`-fält med den här metoden. För att uppdatera ett fält som inte är ett relationsfält anger du det nya värdet som en konstant. För att uppdatera :class:`~django.db.models.ForeignKey`-fält anger du det nya värdet som den nya modellinstans du vill peka på. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5004d5803df558607fd8e338c4f089fb:l:sv",
+    "source": {
+      "other": "The ``update()`` method is applied instantly and returns the number of rows matched by the query (which may not be equal to the number of rows updated if some rows already have the new value). The only restriction on the :class:`~django.db.models.query.QuerySet` being updated is that it can only access one database table: the model's main table. You can filter based on related fields, but you can only update columns in the model's main table. Example:"
+    },
+    "target": {
+      "other": "Metoden ``update()`` körs direkt och returnerar antalet rader som matchar frågan. Det behöver inte vara samma antal som antalet faktiskt uppdaterade rader, eftersom vissa kan ha det nya värdet redan. Den uppdaterade :class:`~django.db.models.query.QuerySet` kan bara omfatta en databastabell: modellens huvudtabell. Du kan filtrera på relaterade fält, men bara uppdatera kolumner i huvudtabellen. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Metoden ``update()`` tillämpas omedelbart och returnerar antalet rader som matchas av frågan (vilket kanske inte är lika med antalet rader som uppdaterats om vissa rader redan har det nya värdet). Den enda begränsningen för :class:`~django.db.models.query.QuerySet` som uppdateras är att den endast kan komma åt en databastabell: modellens huvudtabell. Du kan filtrera baserat på relaterade fält, men du kan bara uppdatera kolumner i modellens huvudtabell. Ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:20285bd62882c58efcbd8d8134178788:l:sv",
+    "source": {
+      "other": "Be aware that the ``update()`` method is converted directly to an SQL statement. It is a bulk operation for direct updates. It doesn't run any :meth:`~django.db.models.Model.save` methods on your models, or emit the ``pre_save`` or ``post_save`` signals (which are a consequence of calling :meth:`~django.db.models.Model.save`), or honor the :attr:`~django.db.models.DateField.auto_now` field option. If you want to save every item in a :class:`~django.db.models.query.QuerySet` and make sure that the :meth:`~django.db.models.Model.save` method is called on each instance, you don't need any special function to handle that. Loop over them and call :meth:`~django.db.models.Model.save`::"
+    },
+    "target": {
+      "other": "Metoden ``update()`` omvandlas direkt till en SQL-sats och utför en massuppdatering. Den anropar inte modellernas metoder :meth:`~django.db.models.Model.save`, skickar inte signalerna ``pre_save`` eller ``post_save`` och tar inte hänsyn till fältalternativet :attr:`~django.db.models.DateField.auto_now`. Om du vill spara varje objekt i en :class:`~django.db.models.query.QuerySet` och se till att :meth:`~django.db.models.Model.save` anropas för varje instans behöver du ingen särskild funktion. Iterera över objekten och anropa metoden::"
+    },
+    "previous_target": {
+      "other": "Tänk på att metoden ``update()`` konverteras direkt till en SQL-sats. Det är en bulkoperation för direkta uppdateringar. Den kör inte några :meth:`~django.db.models.Model.save`-metoder på dina modeller, eller avger signalerna ``pre_save`` eller ``post_save`` (som är en konsekvens av att anropa :meth:`~django.db.models.Model.save`), eller hedrar fältalternativet :attr:`~django.db.models.DateField.auto_now`. Om du vill spara varje objekt i en :class:`~django.db.models.query.QuerySet` och se till att metoden :meth:`~django.db.models.Model.save` anropas på varje instans, behöver du ingen speciell funktion för att hantera det. Loopa över dem och anropa :meth:`~django.db.models.Model.save`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:47506996263d2511d1440a3760b25bc2:l:sv",
+    "source": {
+      "other": "Calls to update can also use :ref:`f-expressions` to update one field based on the value of another field in the model. This is especially useful for incrementing counters based upon their current value. For example, to increment the pingback count for every entry in the blog:"
+    },
+    "target": {
+      "other": "Du kan också använda :ref:`F-uttryck <f-expressions>` i anrop till ``update()`` för att uppdatera ett fält utifrån ett annat fält i samma modell. Det är särskilt användbart när du vill öka räknare utifrån deras nuvarande värde. Följande ökar till exempel antalet pingbackar för varje post i bloggen:"
+    },
+    "previous_target": {
+      "other": "Anrop till update kan också använda :ref:`f-expressions` för att uppdatera ett fält utifrån värdet i ett annat fält i modellen. Detta är särskilt användbart för att öka räknare utifrån deras nuvarande värde. För att till exempel öka pingback-antalet för varje post i bloggen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:84b12c5d26ea01049d1c8c973b74c1de:l:sv",
+    "source": {
+      "other": "However, unlike ``F()`` objects in filter and exclude clauses, you can't introduce joins when you use ``F()`` objects in an update -- you can only reference fields local to the model being updated. If you attempt to introduce a join with an ``F()`` object, a ``FieldError`` will be raised:"
+    },
+    "target": {
+      "other": "Till skillnad från i filter- och exkluderingssatsers ``F()``-objekt kan du inte skapa sammanfogningar med ``F()`` i en uppdatering. Du kan bara hänvisa till fält i modellen som uppdateras. Om du försöker skapa en sammanfogning med ``F()`` utlöses ``FieldError``:"
+    },
+    "previous_target": {
+      "other": "Men till skillnad från ``F()``-objekt i filter- och exkluderingsklausuler kan du inte införa joins när du använder ``F()``-objekt i en uppdatering - du kan bara referera till fält som är lokala för den modell som uppdateras. Om du försöker införa en join med ett ``F()``-objekt, kommer ett ``FieldError`` att uppstå:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0066e73cff7bb0d0286b96cfd66e2f01:l:sv",
+    "source": {
+      "other": "Related objects"
+    },
+    "target": {
+      "other": "Relaterade objekt"
+    },
+    "previous_target": {
+      "other": "Relaterade objekt"
+    },
+    "readback_verified": true
   }
 ]
