@@ -214080,5 +214080,330 @@
       "other": "Det går även att köra delar av migreringen inom en transaktion med :func:`~django.db.transaction.atomic` eller genom att skicka ``atomic=True`` till :class:`~django.db.migrations.operations.RunPython`. Mer information finns i :ref:`non-atomic-migrations`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9915be004c77999de6effef1d3e6934:l:sv",
+    "source": {
+      "other": "While migrations are per-app, the tables and relationships implied by your models are too complex to be created for one app at a time. When you make a migration that requires something else to run - for example, you add a ``ForeignKey`` in your ``books`` app to your ``authors`` app - the resulting migration will contain a dependency on a migration in ``authors``."
+    },
+    "target": {
+      "other": "Migreringar skapas per app, men tabellerna och relationerna som följer av modellerna är för komplicerade för att kunna skapas för en app i taget. Om en migrering är beroende av något i en annan app – till exempel om du lägger till en ``ForeignKey`` i appen ``books`` som pekar på appen ``authors`` – innehåller migreringen ett beroende till en migrering i ``authors``."
+    },
+    "previous_target": {
+      "other": "Även om migreringar sker per app är tabellerna och relationerna i dina modeller för komplexa för att skapas för en app i taget. När du gör en migrering som kräver att något annat körs - till exempel om du lägger till en ``ForeignKey`` i appen ``books`` till appen ``authors`` - kommer den resulterande migreringen att innehålla ett beroende av en migrering i ``authors``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d69bb1b855439eb805cc71b8b3c09515:l:sv",
+    "source": {
+      "other": "This means that when you run the migrations, the ``authors`` migration runs first and creates the table the ``ForeignKey`` references, and then the migration that makes the ``ForeignKey`` column runs afterward and creates the constraint. If this didn't happen, the migration would try to create the ``ForeignKey`` column without the table it's referencing existing and your database would throw an error."
+    },
+    "target": {
+      "other": "Därför körs migreringen för ``authors`` först och skapar tabellen som ``ForeignKey`` hänvisar till. Därefter körs migreringen som lägger till kolumnen ``ForeignKey`` och skapar begränsningen. Annars skulle migreringen försöka skapa kolumnen innan den refererade tabellen fanns, vilket skulle orsaka ett databasfel."
+    },
+    "previous_target": {
+      "other": "Detta innebär att när du kör migreringarna körs ``authors``-migreringen först och skapar tabellen som ``ForeignKey`` refererar till, och sedan körs migreringen som skapar ``ForeignKey``-kolumnen efteråt och skapar begränsningen. Om detta inte hände skulle migreringen försöka skapa kolumnen ``ForeignKey`` utan att tabellen som den hänvisar till existerar och din databas skulle ge ett fel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a6aa77e08da333126a01a4001639da6:l:sv",
+    "source": {
+      "other": "This dependency behavior affects most migration operations where you restrict to a single app. Restricting to a single app (either in ``makemigrations`` or ``migrate``) is a best-efforts promise, and not a guarantee; any other apps that need to be used to get dependencies correct will be."
+    },
+    "target": {
+      "other": "Detta beroendebeteende gäller de flesta migreringsåtgärder när du begränsar körningen till en app. Att begränsa ``makemigrations`` eller ``migrate`` till en app är ett försök att göra det, inte en garanti. Andra appar som behövs för att hantera beroendena korrekt kan också tas med."
+    },
+    "previous_target": {
+      "other": "Detta beroendebeteende påverkar de flesta migreringar där du begränsar till en enda app. Att begränsa till en enda app (antingen i ``makemigrations`` eller ``migrate``) är ett löfte om bästa möjliga ansträngning och inte en garanti; alla andra appar som behöver användas för att få beroenden korrekta kommer att bli det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4187e35273316b3f1669a4a2e1f4e025:l:sv",
+    "source": {
+      "other": "Apps without migrations must not have relations (``ForeignKey``, ``ManyToManyField``, etc.) to apps with migrations. Sometimes it may work, but it's not supported."
+    },
+    "target": {
+      "other": "Appar utan migreringar får inte ha relationer (``ForeignKey``, ``ManyToManyField`` och så vidare) till appar med migreringar. Det kan fungera ibland, men stöds inte."
+    },
+    "previous_target": {
+      "other": "Appar utan migreringar får inte ha relationer (``ForeignKey``, ``ManyToManyField``, etc.) till appar med migreringar. Ibland kan det fungera, men det stöds inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:50201ffb731e50966d3c9b1529d759ae:l:sv",
+    "source": {
+      "other": "Swappable dependencies"
+    },
+    "target": {
+      "other": "Utbytbara beroenden"
+    },
+    "previous_target": {
+      "other": "Utbytbara beroenden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c5dfc8924913ba3f8dd3e21319e03a3:l:sv",
+    "source": {
+      "other": "The ``swappable_dependency()`` function is used in migrations to declare \"swappable\" dependencies on migrations in the app of the swapped-in model, currently, on the first migration of this app. As a consequence, the swapped-in model should be created in the initial migration. The argument ``value`` is a string ``\"<app label>.<model>\"`` describing an app label and a model name, e.g. ``\"myapp.MyModel\"``."
+    },
+    "target": {
+      "other": "Funktionen ``swappable_dependency()`` används i migreringar för att ange ett utbytbart beroende till migreringar i appen med den modell som byts in. För närvarande pekar beroendet på appens första migrering. Den utbytbara modellen bör därför skapas i den första migreringen. Argumentet ``value`` är en sträng på formatet ``\"<app label>.<model>\"`` som anger en appetikett och ett modellnamn, till exempel ``\"myapp.MyModel\"``."
+    },
+    "previous_target": {
+      "other": "Funktionen ``swappable_dependency()`` används i migreringar för att deklarera \"swappable\" beroenden av migreringar i appen för den inbytta modellen, för närvarande vid den första migreringen av denna app. Som en följd av detta bör den inbytta modellen skapas i den första migreringen. Argumentet ``value`` är en sträng ``\"<app label>.<model>\"`` som beskriver en appetikett och ett modellnamn, t.ex. ``\"myapp.MyModel\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f85f36aaad943fdbccb0db6feab454c:l:sv",
+    "source": {
+      "other": "By using ``swappable_dependency()``, you inform the migration framework that the migration relies on another migration which sets up a swappable model, allowing for the possibility of substituting the model with a different implementation in the future. This is typically used for referencing models that are subject to customization or replacement, such as the custom user model (``settings.AUTH_USER_MODEL``, which defaults to ``\"auth.User\"``) in Django's authentication system."
+    },
+    "target": {
+      "other": "Med ``swappable_dependency()`` anger du för migreringsramverket att migreringen är beroende av en annan migrering som skapar en utbytbar modell. Då kan modellen senare ersättas med en annan implementation. Funktionen används vanligtvis för modeller som kan anpassas eller bytas ut, till exempel den anpassade användarmodellen (``settings.AUTH_USER_MODEL``, som som standard är ``\"auth.User\"``) i Djangos autentiseringssystem."
+    },
+    "previous_target": {
+      "other": "Genom att använda ``swappable_dependency()`` informerar du migreringsramverket om att migreringen är beroende av en annan migrering som skapar en swappable-modell, vilket ger möjlighet att ersätta modellen med en annan implementering i framtiden. Detta används vanligtvis för att referera till modeller som är föremål för anpassning eller ersättning, till exempel den anpassade användarmodellen (``settings.AUTH_USER_MODEL``, som standard är ``\"auth.User\"``) i Djangos autentiseringssystem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e4a64cf22ce81d8f94591a1006714678:l:sv",
+    "source": {
+      "other": "Migration files"
+    },
+    "target": {
+      "other": "Migreringsfiler"
+    },
+    "previous_target": {
+      "other": "Migreringsfiler"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:be7d76fa0d10e40d0715db47f7ddf9d9:l:sv",
+    "source": {
+      "other": "Migrations are stored as an on-disk format, referred to here as \"migration files\". These files are actually normal Python files with an agreed-upon object layout, written in a declarative style."
+    },
+    "target": {
+      "other": "Migreringar sparas i ett filformat som här kallas ”migreringsfiler”. Filerna är vanliga Python-filer med en överenskommen objektstruktur, skrivna i deklarativ stil."
+    },
+    "previous_target": {
+      "other": "Migreringar lagras i ett diskformat som här kallas \"migreringsfiler\". Dessa filer är egentligen vanliga Python-filer med en överenskommen objektlayout, skrivna i en deklarativ stil."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:63aaa267d45e62e88ed1cd52dd8dae3c:l:sv",
+    "source": {
+      "other": "A basic migration file looks like this::"
+    },
+    "target": {
+      "other": "En enkel migreringsfil ser ut så här::"
+    },
+    "previous_target": {
+      "other": "En grundläggande migreringsfil ser ut så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb0b4196150c615dd3062c8b330755c8:l:sv",
+    "source": {
+      "other": "What Django looks for when it loads a migration file (as a Python module) is a subclass of ``django.db.migrations.Migration`` called ``Migration``. It then inspects this object for four attributes, only two of which are used most of the time:"
+    },
+    "target": {
+      "other": "När Django läser in en migreringsfil som en Python-modul letar det efter underklassen ``Migration`` till ``django.db.migrations.Migration``. Sedan granskar det fyra attribut i objektet. Vanligtvis används bara två av dem:"
+    },
+    "previous_target": {
+      "other": "Vad Django letar efter när den laddar en migreringsfil (som en Python-modul) är en underklass av ``django.db.migrations.Migration`` som heter ``Migration``. Det inspekterar sedan detta objekt för fyra attribut, varav endast två används för det mesta:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15daefb2744a6cf6fe85985f1b6ce605:l:sv",
+    "source": {
+      "other": "``dependencies``, a list of migrations this one depends on."
+    },
+    "target": {
+      "other": "``dependencies`` är en lista med migreringar som den här migreringen är beroende av."
+    },
+    "previous_target": {
+      "other": "``dependencies``, en lista över migreringar som den här beror på."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2bfd062e007f71c412a8db163e1c6cf5:l:sv",
+    "source": {
+      "other": "``operations``, a list of ``Operation`` classes that define what this migration does."
+    },
+    "target": {
+      "other": "``operations`` är en lista med klasser av typen ``Operation`` som anger vad migreringen gör."
+    },
+    "previous_target": {
+      "other": "``operations``, en lista över ``Operation``-klasser som definierar vad denna migrering gör."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2358aff9e1baecf750709d4047b667d:l:sv",
+    "source": {
+      "other": "The operations are the key; they are a set of declarative instructions which tell Django what schema changes need to be made. Django scans them and builds an in-memory representation of all of the schema changes to all apps, and uses this to generate the SQL which makes the schema changes."
+    },
+    "target": {
+      "other": "Operationerna är centrala. De är deklarativa instruktioner som talar om för Django vilka schemaändringar som ska göras. Django granskar dem och skapar en representation i minnet av alla schemaändringar i alla appar. Utifrån den genererar Django SQL-koden som ändrar schemat."
+    },
+    "previous_target": {
+      "other": "Operationerna är nyckeln; de är en uppsättning deklarativa instruktioner som talar om för Django vilka schemaändringar som behöver göras. Django skannar dem och bygger en representation i minnet av alla schemaändringar för alla appar och använder detta för att generera SQL som gör schemaändringarna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:92c808dc70700314e29b5939747dd391:l:sv",
+    "source": {
+      "other": "That in-memory structure is also used to work out what the differences are between your models and the current state of your migrations; Django runs through all the changes, in order, on an in-memory set of models to come up with the state of your models last time you ran ``makemigrations``. It then uses these models to compare against the ones in your ``models.py`` files to work out what you have changed."
+    },
+    "target": {
+      "other": "Django använder också representationen i minnet för att jämföra modellerna med det aktuella migreringstillståndet. Det tillämpar alla ändringar i ordning på en uppsättning modeller i minnet för att återskapa modellernas tillstånd efter den senaste körningen av ``makemigrations``. Sedan jämförs modellerna med dem i ``models.py``-filerna för att avgöra vad som har ändrats."
+    },
+    "previous_target": {
+      "other": "Den minnesstrukturen används också för att ta reda på vad skillnaderna är mellan dina modeller och det aktuella läget för dina migreringar; Django kör igenom alla ändringar, i ordning, på en minnesuppsättning av modeller för att komma fram till läget för dina modeller förra gången du körde ``makemigrations``. Den använder sedan dessa modeller för att jämföra med dem i dina ``models.py``-filer för att räkna ut vad du har ändrat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1c25c0a5c42a1d710b0e0be2e7779b98:l:sv",
+    "source": {
+      "other": "You should rarely, if ever, need to edit migration files by hand, but it's entirely possible to write them manually if you need to. Some of the more complex operations are not autodetectable and are only available via a hand-written migration, so don't be scared about editing them if you have to."
+    },
+    "target": {
+      "other": "Du behöver sällan redigera migreringsfiler för hand, men det går om det behövs. Vissa mer komplicerade åtgärder kan inte identifieras automatiskt och kräver en manuellt skriven migrering. Var därför inte rädd för att redigera filerna när det behövs."
+    },
+    "previous_target": {
+      "other": "Du behöver sällan eller aldrig redigera migreringsfiler för hand, men det är fullt möjligt att skriva dem manuellt om du behöver. Vissa av de mer komplexa operationerna kan inte autodetekteras och är endast tillgängliga via en handskriven migrering, så var inte rädd för att redigera dem om du måste."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:25a1e3a9d33d6c61b364a99ab93d2280:l:sv",
+    "source": {
+      "other": "Custom fields"
+    },
+    "target": {
+      "other": "Egna fält"
+    },
+    "previous_target": {
+      "other": "Anpassade fält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:438180e7007b84b675d21725368abe39:l:sv",
+    "source": {
+      "other": "You can't modify the number of positional arguments in an already migrated custom field without raising a ``TypeError``. The old migration will call the modified ``__init__`` method with the old signature. So if you need a new argument, please create a keyword argument and add something like ``assert 'argument_name' in kwargs`` in the constructor."
+    },
+    "target": {
+      "other": "Om du ändrar antalet positionsargument i ett eget fält som redan har migrerats utlöser det ett ``TypeError``. Den gamla migreringen anropar den ändrade metoden ``__init__`` med den gamla signaturen. Om du behöver ett nytt argument ska du därför skapa ett nyckelordsargument och lägga till något i stil med ``assert 'argument_name' in kwargs`` i konstruktorn."
+    },
+    "previous_target": {
+      "other": "Du kan inte ändra antalet positionella argument i ett redan migrerat anpassat fält utan att det uppstår ett ``TypeError``. Den gamla migreringen kommer att anropa den modifierade metoden ``__init__`` med den gamla signaturen. Så om du behöver ett nytt argument, skapa ett nyckelordsargument och lägg till något i stil med ``assert 'argument_name' in kwargs`` i konstruktören."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:948b6657db8d8d79828ec32497369caa:l:sv",
+    "source": {
+      "other": "Model managers"
+    },
+    "target": {
+      "other": "Modellhanterare"
+    },
+    "previous_target": {
+      "other": "Modell chefer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:75221827d1b8c8f7083768149d4696ac:l:sv",
+    "source": {
+      "other": "You can optionally serialize managers into migrations and have them available in :class:`~django.db.migrations.operations.RunPython` operations. This is done by defining a ``use_in_migrations`` attribute on the manager class::"
+    },
+    "target": {
+      "other": "Du kan välja att serialisera modellhanterare till migreringar och använda dem i åtgärder av typen :class:`~django.db.migrations.operations.RunPython`. Gör det genom att definiera attributet ``use_in_migrations`` i hanterarklassen::"
+    },
+    "previous_target": {
+      "other": "Du kan valfritt serialisera chefer till migreringar och ha dem tillgängliga i :class:`~django.db.migrations.operations.RunPython`-operationer. Detta görs genom att definiera ett ``use_in_migrations``-attribut på managerklassen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7623dccda91d3f8f70dd80b684dfbb90:l:sv",
+    "source": {
+      "other": "If you are using the :meth:`~django.db.models.from_queryset` function to dynamically generate a manager class, you need to inherit from the generated class to make it importable::"
+    },
+    "target": {
+      "other": "Om du använder funktionen :meth:`~django.db.models.from_queryset` för att skapa en hanterarklass dynamiskt måste du ärva från den genererade klassen för att göra klassen importerbar::"
+    },
+    "previous_target": {
+      "other": "Om du använder funktionen :meth:`~django.db.models.from_queryset` för att dynamiskt generera en managerklass måste du ärva från den genererade klassen för att göra den importerbar::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0965724970cc9942353853df0f268ed8:l:sv",
+    "source": {
+      "other": "Please refer to the notes about :ref:`historical-models` in migrations to see the implications that come along."
+    },
+    "target": {
+      "other": "Läs anteckningarna om :ref:`historiska modeller <historical-models>` i migreringar för att förstå konsekvenserna."
+    },
+    "previous_target": {
+      "other": "Se anteckningarna om :ref:`historical-models` i migreringar för att se vilka konsekvenser som följer med."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8ffd219311ebefa82eff4f6ceffe1732:l:sv",
+    "source": {
+      "other": "Initial migrations"
+    },
+    "target": {
+      "other": "Första migreringar"
+    },
+    "previous_target": {
+      "other": "Inledande migreringar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7a1997b8d51ce020541884ce1511a843:l:sv",
+    "source": {
+      "other": "The \"initial migrations\" for an app are the migrations that create the first version of that app's tables. Usually an app will have one initial migration, but in some cases of complex model interdependencies it may have two or more."
+    },
+    "target": {
+      "other": "Appens ”första migreringar” skapar den första versionen av appens tabeller. Vanligtvis har en app en första migrering, men vid komplicerade beroenden mellan modeller kan det behövas två eller fler."
+    },
+    "previous_target": {
+      "other": "De \"initiala migreringarna\" för en app är de migreringar som skapar den första versionen av appens tabeller. Vanligtvis har en app en första migrering, men i vissa fall med komplexa modellberoenden kan den ha två eller fler."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:86296aa1906e43586b526c657fa5039e:l:sv",
+    "source": {
+      "other": "Initial migrations are marked with an ``initial = True`` class attribute on the migration class. If an ``initial`` class attribute isn't found, a migration will be considered \"initial\" if it is the first migration in the app (i.e. if it has no dependencies on any other migration in the same app)."
+    },
+    "target": {
+      "other": "Första migreringar markeras med klassattributet ``initial = True`` i migreringsklassen. Om attributet ``initial`` saknas räknas migreringen som den första om den är appens första migrering, det vill säga om den inte är beroende av någon annan migrering i samma app."
+    },
+    "previous_target": {
+      "other": "Initiala migreringar markeras med ett klassattribut ``initial = True`` på migreringsklassen. Om klassattributet ``initial`` inte hittas betraktas en migrering som \"initial\" om den är den första migreringen i appen (dvs. om den inte har några beroenden till någon annan migrering i samma app)."
+    },
+    "readback_verified": true
   }
 ]
