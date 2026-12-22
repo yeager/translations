@@ -143867,5 +143867,83 @@
       "other": "Se :ref:`deprecated-features-5.0` för information om dessa ändringar, inklusive hur användningen av funktionerna tas bort."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a05e639ce2abeab204460e6179c22dfd:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.0 that prevented changing the name of a :class:`~django.db.models.ManyToManyField` from taking effect when applying migrations (:ticket:`36800`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.0 har rättats: namnbytet av ett :class:`~django.db.models.ManyToManyField` fick inte genomslag när migreringar tillämpades (:ticket:`36800`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.0 har rättats som gjorde att byte av namn på ett :class:`~django.db.models.ManyToManyField` inte fick effekt när migreringar tillämpades (:ticket:`36800`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9164de5cf38d5888c762b4b141d749b5:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.0 that caused :meth:`~django.db.models.query.QuerySet.bulk_create` to crash when introspecting the connection on SQLite (:ticket:`36818`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.0 har rättats som fick :meth:`~django.db.models.query.QuerySet.bulk_create` att krascha när anslutningen i SQLite introspekterades (:ticket:`36818`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.0 har rättats som gjorde att :meth:`~django.db.models.query.QuerySet.bulk_create` kraschade vid introspektion av anslutningen i SQLite (:ticket:`36818`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9cd3a4ed2bf8b756fbaf057efef6a8ef:l:sv",
+    "source": {
+      "other": "Fixed a crash in Django 6.0 caused by infinite recursion when calling ``repr()`` on an unevaluated ``django.utils.csp.LazyNonce`` instance (:ticket:`36810`)."
+    },
+    "target": {
+      "other": "En krasch i Django 6.0 har rättats. Den orsakades av oändlig rekursion när ``repr()`` anropades på en instans av ``django.utils.csp.LazyNonce`` som inte hade utvärderats (:ticket:`36810`)."
+    },
+    "previous_target": {
+      "other": "En krasch i Django 6.0 har rättats som orsakades av oändlig rekursion vid anrop till ``repr()`` på en ovärderad instans av ``django.utils.csp.LazyNonce`` (:ticket:`36810`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6eba2d6af87cc886a16a67322137021:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.0 where :func:`~django.urls.path` routes defined using :func:`~django.utils.translation.gettext_lazy` failed to resolve correctly (:ticket:`36796`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.0 har rättats: rutter som definierats med :func:`~django.urls.path` och :func:`~django.utils.translation.gettext_lazy` kunde inte lösas korrekt (:ticket:`36796`)."
+    },
+    "previous_target": {
+      "other": "En regression i Django 6.0 har rättats där :func:`~django.urls.path`-rutter definierade med :func:`~django.utils.translation.gettext_lazy` inte kunde lösas korrekt (:ticket:`36796`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:74d8280e8ff3ea30a9ef4f3910fe8bba:l:sv",
+    "source": {
+      "other": "Reverted an undocumented optimization in Django 6.0 that modified permission :attr:`~django.contrib.auth.models.Permission.name` and :attr:`~django.contrib.auth.models.Permission.codename` values when renaming models via a migration. This change could affect unrelated :class:`~django.contrib.auth.models.Permission` objects (:ticket:`36843`) and did not report conflicts (:ticket:`36793`)."
+    },
+    "target": {
+      "other": "En odokumenterad optimering i Django 6.0 har återställts. Den ändrade värdena för behörighetsattributen :attr:`~django.contrib.auth.models.Permission.name` och :attr:`~django.contrib.auth.models.Permission.codename` när modeller döptes om genom en migrering. Ändringen kunde påverka orelaterade :class:`~django.contrib.auth.models.Permission`-objekt (:ticket:`36843`) och rapporterade inte konflikter (:ticket:`36793`)."
+    },
+    "previous_target": {
+      "other": "En odokumenterad optimering i Django 6.0 har återställts som ändrade värdena för behörighetsattributen :attr:`~django.contrib.auth.models.Permission.name` och :attr:`~django.contrib.auth.models.Permission.codename` vid namnbyte av modeller genom en migrering. Ändringen kunde påverka orelaterade :class:`~django.contrib.auth.models.Permission`-objekt (:ticket:`36843`) och rapporterade inte konflikter (:ticket:`36793`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:57e5888d646f1bec1addce8269d2008c:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 6.0.10 where a :exc:`RecursionError` from a GeoJSON value was not reraised as a :exc:`~django.core.exceptions.ValidationError` by the :class:`~django.contrib.gis.forms.GeometryField` form field (:ticket:`37491`)."
+    },
+    "target": {
+      "other": "En regression i Django 6.0.10 har rättats: ett :exc:`RecursionError` från ett GeoJSON-värde kastades inte vidare som :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 6.0.10 där ett :exc:`RecursionError` från ett GeoJSON-värde inte omvandlades till :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
+    },
+    "readback_verified": true
   }
 ]
