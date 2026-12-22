@@ -188847,5 +188847,317 @@
       "other": "Backend för filer"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:693c67a8803a6040416a0aee6431e0c8:l:sv",
+    "source": {
+      "other": "The file backend writes emails to a file. A new file is created for each new session that is opened on this backend. To use it, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.filebased.EmailBackend\"``."
+    },
+    "target": {
+      "other": "Filbakdelen skriver e-postmeddelanden till en fil. Varje ny session som öppnas med bakdelen får en egen fil. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.filebased.EmailBackend\"``."
+    },
+    "previous_target": {
+      "other": "Filbackenden skriver e-postmeddelanden till en fil. En ny fil skapas för varje ny session som öppnas i denna backend. Använd den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` till ``\"django.core.mail.backends.filebased.EmailBackend\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bb1c9b39847ab693957d8909c503aafc:l:sv",
+    "source": {
+      "other": "The file backend supports these :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "target": {
+      "other": "Filbakdelen stöder följande :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "previous_target": {
+      "other": "Filbackenden stöder följande :setting:`OPTIONS <MAILERS-OPTIONS>`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0033bcc85e17afb0e14e7ba4b2528516:l:sv",
+    "source": {
+      "other": "``\"file_path\"`` (required): the directory to which the files are written. Can be a string or a :class:`pathlib.Path` object. If the directory does not exist, the file backend will attempt to create it."
+    },
+    "target": {
+      "other": "``\"file_path\"`` (obligatoriskt): katalogen där filerna skrivs. Värdet kan vara en sträng eller ett objekt av typen :class:`pathlib.Path`. Om katalogen inte finns försöker filbakdelen skapa den."
+    },
+    "previous_target": {
+      "other": "``\"file_path\"`` (obligatorisk): katalogen som filerna skrivs till. Kan vara en sträng eller ett :class:`pathlib.Path`-objekt. Om katalogen inte finns försöker filbackenden skapa den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bac578aca720ac0dcd8f985e6da39471:l:sv",
+    "source": {
+      "other": "``\"fail_silently\"``: set to ``True`` to ignore *all* errors while writing the message to the file -- including errors serializing the message -- but *not* errors related to ensuring the file path directory exists. (This option is available for backward compatibility but is not recommended.)"
+    },
+    "target": {
+      "other": "``\"fail_silently\"``: ange ``True`` om *alla* fel när meddelandet skrivs till filen ska ignoreras, även fel vid serialisering. Fel som gäller att skapa katalogen för sökvägen ignoreras dock *inte*. (Alternativet finns för bakåtkompatibilitet, men rekommenderas inte.)"
+    },
+    "previous_target": {
+      "other": "``\"fail_silently\"``: ange ``True`` för att ignorera *alla* fel när meddelandet skrivs till filen – inklusive fel vid serialisering av meddelandet – men *inte* fel som rör säkerställandet att filsökvägens katalog finns. (Alternativet finns för bakåtkompatibilitet men rekommenderas inte.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85b2f16ad9cf35067419b6ea55d38f54:l:sv",
+    "source": {
+      "other": "When the file backend is used without the :setting:`MAILERS` setting defined, it will get its ``file_path`` option from the :setting:`EMAIL_FILE_PATH` setting."
+    },
+    "target": {
+      "other": "Om filbakdelen används utan att inställningen :setting:`MAILERS` har definierats hämtas alternativet ``file_path`` från inställningen :setting:`EMAIL_FILE_PATH`."
+    },
+    "previous_target": {
+      "other": "När filbackenden används utan att inställningen :setting:`MAILERS` är definierad hämtar den alternativet ``file_path`` från inställningen :setting:`EMAIL_FILE_PATH`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b20970f07ece322f59689e06dee7014:l:sv",
+    "source": {
+      "other": "In-memory backend"
+    },
+    "target": {
+      "other": "Minnesbakdel"
+    },
+    "previous_target": {
+      "other": "Backend i minnet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4fd3a5a84918312638fa18a1213354c:l:sv",
+    "source": {
+      "other": "The ``'locmem'`` backend stores messages in a special attribute of the ``django.core.mail`` module. The ``outbox`` attribute is created when the first message is sent. It's a list with an :class:`EmailMessage` instance for each message that would be sent. Messages in the outbox are annotated with a ``sent_using`` attribute that identifies the :setting:`MAILERS` alias used to send the message."
+    },
+    "target": {
+      "other": "Bakdelen ``'locmem'`` lagrar meddelanden i ett särskilt attribut i modulen ``django.core.mail``. Attributet ``outbox`` skapas när det första meddelandet skickas. Det är en lista med en instans av :class:`EmailMessage` för varje meddelande som skulle ha skickats. Meddelandena får attributet ``sent_using``, som visar vilket alias i :setting:`MAILERS` som användes för att skicka meddelandet."
+    },
+    "previous_target": {
+      "other": "Backenden ``'locmem'`` lagrar meddelanden i ett särskilt attribut i modulen ``django.core.mail``. Attributet ``outbox`` skapas när det första meddelandet skickas. Det är en lista med en :class:`EmailMessage`-instans för varje meddelande som skulle ha skickats. Meddelanden i utkorgen förses med attributet ``sent_using``, som identifierar det :setting:`MAILERS`-alias som användes för att skicka meddelandet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:77c4eb88616c25f16de818346e93e8a0:l:sv",
+    "source": {
+      "other": "To use the in-memory backend, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.locmem.EmailBackend\"``. It does not support any :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "target": {
+      "other": "Aktivera minnesbakdelen genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.locmem.EmailBackend\"``. Den stöder inga alternativ i :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "previous_target": {
+      "other": "Använd minnesbackenden genom att ange :setting:`BACKEND <MAILERS-BACKEND>` till ``\"django.core.mail.backends.locmem.EmailBackend\"``. Den stöder inga :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d6e1a5cfa03ea4680a3d0baca85e1ad7:l:sv",
+    "source": {
+      "other": "Django's test runner :ref:`automatically switches to this backend for testing <topics-testing-email>`."
+    },
+    "target": {
+      "other": "Djangos testkörning :ref:`byter automatiskt till den här bakdelen vid testning <topics-testing-email>`."
+    },
+    "previous_target": {
+      "other": "Djangos testkörning :ref:`växlar automatiskt till denna backend för testning <topics-testing-email>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:922dbb9c9b4d506e293af6706db2fb1e:l:sv",
+    "source": {
+      "other": "This backend is not intended for use in production -- it is provided as a convenience that can be used during development and testing."
+    },
+    "target": {
+      "other": "Den här bakdelen är avsedd för utveckling och testning, inte för produktion."
+    },
+    "previous_target": {
+      "other": "Denna backend är inte avsedd att användas i produktion - den tillhandahålls som en bekvämlighet som kan användas under utveckling och testning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3e961e34d52f7fc33c35079c7dabd1e6:l:sv",
+    "source": {
+      "other": "The ``sent_using`` attribute was added to messages in the outbox."
+    },
+    "target": {
+      "other": "Attributet ``sent_using`` har lagts till i meddelandena i utkorgen."
+    },
+    "previous_target": {
+      "other": "Attributet ``sent_using`` lades till i meddelanden i utkorgen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f4d62a00d46466b5bc3740c1adf17a0:l:sv",
+    "source": {
+      "other": "As the name suggests the dummy backend does nothing with your messages. To use it, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.dummy.EmailBackend\"``. It does not support any :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "target": {
+      "other": "Som namnet antyder gör skenbakdelen ingenting med meddelandena. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.dummy.EmailBackend\"``. Den stöder inga alternativ i :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "previous_target": {
+      "other": "Som namnet antyder gör dummy-backenden ingenting med dina meddelanden. Använd den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` till ``\"django.core.mail.backends.dummy.EmailBackend\"``. Den stöder inga :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6cbbe830eb1f6941bfd1daeb5b4f6c2a:l:sv",
+    "source": {
+      "other": "Third-party backends"
+    },
+    "target": {
+      "other": "E-postbakdelar från tredje part"
+    },
+    "previous_target": {
+      "other": "Tredjepartsbackendar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0e3cc0b983e2b43c5ef30a065a554252:l:sv",
+    "source": {
+      "other": "Django has a vibrant ecosystem. There are email backends highlighted on the `Community Ecosystem`_ page. The Django Packages `Email grid`_ has even more options for you!"
+    },
+    "target": {
+      "other": "Django har ett aktivt ekosystem. E-postbakdelar lyfts fram på sidan `Community Ecosystem`_. Du hittar ännu fler alternativ i Djangos `Email grid`_ på Django Packages."
+    },
+    "previous_target": {
+      "other": "Django har ett levande ekosystem. Det finns e-postbackendar som lyfts fram på sidan `Community Ecosystem`_. Djangos `Email grid`_ på Django Packages erbjuder ännu fler alternativ!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4e65f3a163ebb5fc7084cc1115fa55c4:l:sv",
+    "source": {
+      "other": "Third-party email backends are available that:"
+    },
+    "target": {
+      "other": "E-postbakdelar från tredje part kan till exempel:"
+    },
+    "previous_target": {
+      "other": "Det finns tredjepartsbackendar för e-post som:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba9d1ec60f0d37182ec8be652fde3e61:l:sv",
+    "source": {
+      "other": "Integrate directly with commercial email service providers' APIs (which often have extra functionality not available through SMTP)."
+    },
+    "target": {
+      "other": "integrera direkt med kommersiella e-posttjänsters API:er, som ofta har funktioner utöver dem som finns via SMTP."
+    },
+    "previous_target": {
+      "other": "Integrerar direkt med kommersiella e-postleverantörers API:er (som ofta har extrafunktioner som inte är tillgängliga via SMTP)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5212bc5d7e1e7baaec1847ef2028fa25:l:sv",
+    "source": {
+      "other": "Offload email sending to asynchronous task queues."
+    },
+    "target": {
+      "other": "skicka e-post via asynkrona uppgiftsköer."
+    },
+    "previous_target": {
+      "other": "Lägger ut e-postsändning på asynkrona uppgiftsköer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:434f632291d3c94690f10b067d7930d4:l:sv",
+    "source": {
+      "other": "Add features to other email backends, such as enforcing do-not-send lists or logging sent messages."
+    },
+    "target": {
+      "other": "lägga till funktioner i andra e-postbakdelar, till exempel listor över adresser som inte ska kontaktas eller loggning av skickade meddelanden."
+    },
+    "previous_target": {
+      "other": "Lägger till funktioner i andra e-postbackendar, till exempel upprätthållande av listor över mottagare som inte får kontaktas eller loggning av skickade meddelanden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:07a4525108b2e47dcdd50f00c21ea635:l:sv",
+    "source": {
+      "other": "Provide development and debugging tools, such as sandbox capture and in-browser email previews."
+    },
+    "target": {
+      "other": "tillhandahålla verktyg för utveckling och felsökning, till exempel insamling i en testmiljö och förhandsvisning av e-post i webbläsaren."
+    },
+    "previous_target": {
+      "other": "Tillhandahåller verktyg för utveckling och felsökning, till exempel sandbox-fångst och förhandsvisningar av e-post i webbläsaren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9717ba1a1594ad1f040d33bb82ec27b5:l:sv",
+    "source": {
+      "other": "Defining a custom email backend"
+    },
+    "target": {
+      "other": "Definiera en egen e-postbakdel"
+    },
+    "previous_target": {
+      "other": "Definiera en anpassad backend för e-post"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2dc233386cfc3f0e79ea65c954da170:l:sv",
+    "source": {
+      "other": "If you need to change how emails are sent you can write your own email backend. To use a custom backend, set :setting:`BACKEND <MAILERS-BACKEND>` to the Python import path for your backend class and :setting:`OPTIONS <MAILERS-OPTIONS>` to any ``__init__()`` keyword arguments your backend supports."
+    },
+    "target": {
+      "other": "Om du behöver ändra hur e-post skickas kan du skriva en egen e-postbakdel. Ange Pythons importsökväg till bakdelens klass i :setting:`BACKEND <MAILERS-BACKEND>` och eventuella namngivna argument för ``__init__()`` som bakdelen stöder i :setting:`OPTIONS <MAILERS-OPTIONS>`."
+    },
+    "previous_target": {
+      "other": "Om du behöver ändra hur e-post skickas kan du skriva en egen e-postbackend. Använd en anpassad backend genom att ange :setting:`BACKEND <MAILERS-BACKEND>` till Pythons importsökväg för din backendklass och :setting:`OPTIONS <MAILERS-OPTIONS>` till de nyckelordsargument för ``__init__()`` som backenden stöder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3238f0dba360d088de3ce87fec3ba012:l:sv",
+    "source": {
+      "other": "Custom email backends should subclass ``BaseEmailBackend`` that is located in the ``django.core.mail.backends.base`` module. A custom email backend must implement the ``send_messages(email_messages)`` method. This method receives a list of :class:`EmailMessage` instances and returns the number of successfully delivered messages. If your backend has any concept of a persistent session or connection, you should also implement the ``open()`` and ``close()`` methods. Refer to ``smtp.EmailBackend`` for a reference implementation."
+    },
+    "target": {
+      "other": "Skapa anpassade e-postbakdelar som underklasser till ``BaseEmailBackend`` i modulen ``django.core.mail.backends.base``. En anpassad e-postbakdel måste implementera metoden ``send_messages(email_messages)``. Metoden tar emot en lista med instanser av :class:`EmailMessage` och returnerar antalet meddelanden som levererades. Om bakdelen använder beständiga sessioner eller anslutningar bör du även implementera metoderna ``open()`` och ``close()``. ``smtp.EmailBackend`` är ett exempel på en implementation."
+    },
+    "previous_target": {
+      "other": "Anpassade e-postbackendar bör vara underklasser till ``BaseEmailBackend``, som finns i modulen ``django.core.mail.backends.base``. En anpassad e-postbackend måste implementera metoden ``send_messages(email_messages)``. Metoden tar emot en lista med :class:`EmailMessage`-instanser och returnerar antalet meddelanden som har levererats korrekt. Om backenden har ett begrepp om en beständig session eller anslutning bör du även implementera metoderna ``open()`` och ``close()``. Se ``smtp.EmailBackend`` som referensimplementation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2afc0ab65e6547abf386bd6be1cd609:l:sv",
+    "source": {
+      "other": "Obtaining an instance of an email backend"
+    },
+    "target": {
+      "other": "Hämta en instans av en e-postbakdel"
+    },
+    "previous_target": {
+      "other": "Hämta en instans av en e-postbackend"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f96786fa0b0d3216fcfa17b438fa2abf:l:sv",
+    "source": {
+      "other": "The ``mailers`` factory in :mod:`!django.core.mail` returns instances of email backends."
+    },
+    "target": {
+      "other": "Fabriken ``mailers`` i :mod:`!django.core.mail` returnerar instanser av e-postbakdelar."
+    },
+    "previous_target": {
+      "other": "Fabriken ``mailers`` i :mod:`!django.core.mail` returnerar instanser av e-postbackendar."
+    },
+    "readback_verified": true
   }
 ]
