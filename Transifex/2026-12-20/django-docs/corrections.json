@@ -155905,5 +155905,161 @@
       "other": "Följande dekoratorer kan användas med både synkrona och asynkrona vyfunktioner:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd8cee9e2e825b7b99aac12e87f13a59:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.decorators.method_decorator` can be used with asynchronous methods, including ``async def`` view handlers. Note, though, that if decorating :meth:`~django.views.generic.base.View.dispatch` on a ``View`` with asynchronous handlers, you will need to override ``dispatch`` to make it ``async def`` as well::"
+    },
+    "target": {
+      "other": ":func:`~django.utils.decorators.method_decorator` kan användas med asynkrona metoder, även med ``async def``-vyhanterare. Om du dekorerar :meth:`~django.views.generic.base.View.dispatch` i en ``View`` med asynkrona hanterare måste du dock också åsidosätta ``dispatch`` och deklarera den som ``async def``::"
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.decorators.method_decorator` kan användas med asynkrona metoder, inklusive ``async def``-vyhanterare. Observera dock att om du dekorerar :meth:`~django.views.generic.base.View.dispatch` på en ``View`` med asynkrona hanterare måste du också åsidosätta ``dispatch`` så att den blir ``async def``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3330a379ae92df71f99a29af1fde02f4:l:sv",
+    "source": {
+      "other": "Here, because we are decorating ``dispatch``, rather than the individual handler methods, we need to make ``dispatch`` asynchronous so that ``method_decorator`` can correctly mark the resulting method as a coroutine function."
+    },
+    "target": {
+      "other": "Eftersom vi här dekorerar ``dispatch`` i stället för de enskilda hanteringsmetoderna måste ``dispatch`` vara asynkron, så att ``method_decorator`` kan markera den resulterande metoden korrekt som en korutinfunktion."
+    },
+    "previous_target": {
+      "other": "Eftersom vi här dekorerar ``dispatch`` i stället för de enskilda hanteringsmetoderna måste vi göra ``dispatch`` asynkron så att ``method_decorator`` kan markera den resulterande metoden korrekt som en korutinfunktion."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d3d4d8b39aee488273bc0dcb427728ed:l:sv",
+    "source": {
+      "other": "Queries & the ORM"
+    },
+    "target": {
+      "other": "Frågor och ORM"
+    },
+    "previous_target": {
+      "other": "Frågor och ORM"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:79df7b37c48c0a837c9f996831fc396b:l:sv",
+    "source": {
+      "other": "With some exceptions, Django can run ORM queries asynchronously::"
+    },
+    "target": {
+      "other": "Med vissa undantag kan Django köra ORM-frågor asynkront::"
+    },
+    "previous_target": {
+      "other": "Med vissa undantag kan Django köra ORM-frågor asynkront::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d5242f0d47dc64f8744f6c9e66e79af:l:sv",
+    "source": {
+      "other": "Detailed notes can be found in :ref:`async-queries`, but in short:"
+    },
+    "target": {
+      "other": "Detaljerade anvisningar finns i :ref:`async-queries`, men i korthet:"
+    },
+    "previous_target": {
+      "other": "Detaljerade anvisningar finns i :ref:`async-queries`, men i korthet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d3561058e53bfe7e88e1f6820e61299:l:sv",
+    "source": {
+      "other": "All ``QuerySet`` methods that cause an SQL query to occur have an ``a``-prefixed asynchronous variant."
+    },
+    "target": {
+      "other": "Alla ``QuerySet``-metoder som kör en SQL-fråga har en asynkron variant vars namn börjar med ``a``."
+    },
+    "previous_target": {
+      "other": "Alla ``QuerySet``-metoder som orsakar en SQL-fråga har en asynkron variant med ``a``-prefix."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ad23aee132e3a34a4a5c88736514fbb:l:sv",
+    "source": {
+      "other": "``async for`` is supported on all QuerySets (including the output of ``values()`` and ``values_list()``.)"
+    },
+    "target": {
+      "other": "``async for`` stöds för alla QuerySet-objekt, även resultatet från ``values()`` och ``values_list()``."
+    },
+    "previous_target": {
+      "other": "``async for`` stöds på alla QuerySets (inklusive utdata från ``values()`` och ``values_list()``.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a886b8ea856b6d8518d7d053ba74e7b9:l:sv",
+    "source": {
+      "other": "Asynchronous model methods that use the database are also supported::"
+    },
+    "target": {
+      "other": "Asynkrona modellmetoder som använder databasen stöds också::"
+    },
+    "previous_target": {
+      "other": "Asynkrona modellmetoder som använder databasen stöds också::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8a0c603a85c2dcb35562f5aa1780b64c:l:sv",
+    "source": {
+      "other": "Transactions do not yet work in async mode. If you have a piece of code that needs transactions behavior, we recommend you write that piece as a single synchronous function and call it using :func:`sync_to_async`."
+    },
+    "target": {
+      "other": "Transaktioner fungerar ännu inte i asynkront läge. Om en del av koden behöver transaktionshantering rekommenderar vi att du skriver den som en enda synkron funktion och anropar den med :func:`sync_to_async`."
+    },
+    "previous_target": {
+      "other": "Transaktioner fungerar ännu inte i asynkront läge. Om du har en del av koden som behöver transaktionsbeteende rekommenderar vi att du skriver den delen som en enda synkron funktion och anropar den med :func:`sync_to_async`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8d8e5feb23a36c22ef10865676992acf:l:sv",
+    "source": {
+      "other": ":ref:`Persistent database connections <persistent-database-connections>`, set via the :setting:`CONN_MAX_AGE` setting, should also be disabled in async mode. Instead, use your database backend's built-in connection pooling if available, or investigate a third-party connection pooling option if required. As in synchronous Django, concurrent requests in a single process share that pool, so size it to the target in-flight query concurrency."
+    },
+    "target": {
+      "other": ":ref:`Beständiga databasanslutningar <persistent-database-connections>`, som konfigureras med inställningen :setting:`CONN_MAX_AGE`, bör också inaktiveras i asynkront läge. Använd i stället databasdrivrutinens inbyggda anslutningspool om en sådan finns, eller undersök ett anslutningspoolbibliotek från tredje part om det behövs. Precis som i synkron Django delar samtidiga begäranden i en process på samma pool. Dimensionera den därför efter det förväntade antalet samtidiga frågor."
+    },
+    "previous_target": {
+      "other": ":ref:`Beständiga databasanslutningar <persistent-database-connections>`, som anges med inställningen :setting:`CONN_MAX_AGE`, bör också inaktiveras i asynkront läge. Använd i stället databasbackendens inbyggda anslutningspoolning om den finns tillgänglig, eller undersök ett tredjepartsalternativ för anslutningspoolning om det krävs. Precis som i synkront Django delar samtidiga begäranden i en process den poolen, så dimensionera den för den avsedda samtidigheten av pågående frågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:360dbb5faa9dee1d2b3d562e3547b328:l:sv",
+    "source": {
+      "other": "When running in a mode that does not match the view (e.g. an async view under WSGI, or a traditional sync view under ASGI), Django must emulate the other call style to allow your code to run. The per-call cost of this adaptation is small: tens of microseconds in the in-request ASGI path, where the running event loop is reused, and a few hundred microseconds in the cold-start path used by management commands, background tasks, and scripts. Against typical request times measured in milliseconds, this is rarely visible in itself, but can become so under GIL contention as the number of active threads grows."
+    },
+    "target": {
+      "other": "När körningsläget inte motsvarar vyn (till exempel en asynkron vy under WSGI eller en traditionell synkron vy under ASGI) måste Django efterlikna det andra anropssättet så att koden kan köras. Anpassningen kostar lite per anrop: tiotals mikrosekunder i ASGI-flödet för en pågående begäran, där den aktiva händelseslingan återanvänds, och några hundra mikrosekunder vid kallstart, som i hanteringskommandon, bakgrundsjobb och skript. Jämfört med typiska begärandetider på millisekunder märks kostnaden sällan i sig, men den kan bli märkbar när fler aktiva trådar konkurrerar om GIL."
+    },
+    "previous_target": {
+      "other": "När du kör i ett läge som inte motsvarar vyn (t.ex. en asynkron vy under WSGI eller en traditionell synkron vy under ASGI) måste Django emulera den andra anropsstilen för att koden ska kunna köras. Kostnaden per anrop för denna anpassning är liten: tiotals mikrosekunder i ASGI-sökvägen inom begäran, där den körande händelseslingan återanvänds, och några hundra mikrosekunder i kallstartsökvägen som används av hanteringskommandon, bakgrundsuppgifter och skript. Jämfört med typiska begärandetider på millisekunder märks detta sällan i sig, men kan bli märkbart vid GIL-konkurrens när antalet aktiva trådar ökar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:db3ae5f32b9b6023fe37217c49330d03:l:sv",
+    "source": {
+      "other": "If you find yourself wrapping individual rows or operations in a tight loop, restructure your code so the loop runs inside a single :func:`sync_to_async` (or :func:`async_to_sync`) crossing. The per-call cost of the context switch is then spread across the whole loop and effectively disappears."
+    },
+    "target": {
+      "other": "Om du märker att du omsluter enskilda rader eller operationer i en tät loop bör du strukturera om koden så att loopen körs inom en enda övergång via :func:`sync_to_async` (eller :func:`async_to_sync`). Då fördelas kontextväxlingens kostnad per anrop över hela loopen och blir i praktiken försumbar."
+    },
+    "previous_target": {
+      "other": "Om du upptäcker att du omsluter enskilda rader eller åtgärder i en snäv loop bör du strukturera om koden så att loopen körs inom en enda övergång med :func:`sync_to_async` (eller :func:`async_to_sync`). Kostnaden per anrop för kontextväxlingen fördelas då över hela loopen och försvinner i praktiken."
+    },
+    "readback_verified": true
   }
 ]
