@@ -2,11 +2,11 @@
 
 Transifex project `o:azahar:p:azahar`, locale `sv`.
 
-- Live project snapshot: 2,494 strings across 2 resources; no missing or empty Swedish translations.
-- Reviewed and read back through the API in this pass: 120 previously unreviewed strings, all marked reviewed.
-- Translation targets changed in those batches: 29.
-- Remaining unreviewed strings at the latest full API snapshot: 315.
-- No new or removed rows compared with the earlier snapshot.
-- `sv-transifex-azahar.tmx` contains 124 API-verified reviewed translation units.
+- Latest live API snapshot: 2,494 strings across the Android and Qt resources.
+- Reviewed: 2,494/2,494. Unreviewed: 0. Empty Swedish translations: 0.
+- 203 strings that differed from prior review evidence were reviewed line by line, corrected where needed, submitted, and API-readback verified.
+- 82 additional strings matched recent archived review evidence; their reviewed status was restored and API-readback verified.
+- All submitted batches have per-row readback records. The full project TMX has one unit per current live string.
+- Batch lint, Swedish writing rules, anglicism scan, and Hunspell checks were run. Lint has no blocking issues. Hunspell flags are documented tool gaps or technical/product names checked in context.
 
-Each `batch-*-readback.json` records per-row API verification. Latest batch lint: 0 warnings and 0 errors; `svlang` writing rules and anglicism scan passed. Hunspell flags a handful of specialized terms and path fragments, reviewed in context.
+`current-rows.json` is the latest full live snapshot. `final-status.json` summarizes counts.
