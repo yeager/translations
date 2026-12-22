@@ -170,3 +170,8 @@ A maintainer must resolve Weblate’s repository rebase conflict and clear the c
 - Release v3.1.0 (2026-12-15); upstream main commit `f8d01713` (2026-12-21). Weblate remains locked (`auto_lock_error=true`); workflow 404/repository 403. Postflight verified all 28 source/context pairs; server targets remain empty. No upload attempted.
 - `msgfmt`, delta/full `l10n-lint` without `--gtk` and with terminology, structural checks, `svlang`, Hunspell, TBX and TM review completed. All lint runs have 0 errors/warnings; naturalness is 9.95/10.
 - Details: [`review-report-0042.md`](review-report-0042.md), [`reviewed-delta-0042.json`](reviewed-delta-0042.json), [`sv-working-after-0042.json`](sv-working-after-0042.json), [`diff-0042.patch`](diff-0042.patch), [`postflight-0042.json`](postflight-0042.json).
+
+
+## Balancia upload attempt — 2026-12-22
+
+Submitted the complete reviewed `sv-working-after-0042.json` by API (`method=translate`, `conflicts=ignore`). Weblate returned HTTP 403, “This translation is currently locked”; no content was accepted. Fresh postflight: component locked with `auto_lock_error=true`; Swedish stays 1,828/3,656 (50%), 0 fuzzy, 23 failing checks. Awaiting maintainer resolution of the repository rebase conflict. See `upload-attempt-2026-12-22.md`.
