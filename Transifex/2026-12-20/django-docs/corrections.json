@@ -214405,5 +214405,330 @@
       "other": "Initiala migreringar markeras med ett klassattribut ``initial = True`` på migreringsklassen. Om klassattributet ``initial`` inte hittas betraktas en migrering som \"initial\" om den är den första migreringen i appen (dvs. om den inte har några beroenden till någon annan migrering i samma app)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0c2a897b24d77e8e487c6cf95027c6a6:l:sv",
+    "source": {
+      "other": "When the :option:`migrate --fake-initial` option is used, these initial migrations are treated specially. For an initial migration that creates one or more tables (``CreateModel`` operation), Django checks that all of those tables already exist in the database and fake-applies the migration if so. Similarly, for an initial migration that adds one or more fields (``AddField`` operation), Django checks that all of the respective columns already exist in the database and fake-applies the migration if so. Without ``--fake-initial``, initial migrations are treated no differently from any other migration."
+    },
+    "target": {
+      "other": "När du använder alternativet :option:`migrate --fake-initial` behandlas de första migreringarna särskilt. Om en första migrering skapar en eller flera tabeller (åtgärden ``CreateModel``) kontrollerar Django om alla tabeller redan finns i databasen. Om de gör det markeras migreringen som tillämpad utan att köras. På samma sätt kontrollerar Django om de aktuella kolumnerna redan finns när en första migrering lägger till ett eller flera fält (åtgärden ``AddField``), och markerar migreringen som tillämpad utan att köra den om så är fallet. Utan ``--fake-initial`` behandlas de första migreringarna som alla andra migreringar."
+    },
+    "previous_target": {
+      "other": "När alternativet :option:`migrate --fake-initial` används, behandlas dessa initiala migreringar speciellt. För en initial migrering som skapar en eller flera tabeller (``CreateModel`` operation), kontrollerar Django att alla dessa tabeller redan finns i databasen och tillämpar migreringen om så är fallet. På samma sätt, för en initial migrering som lägger till ett eller flera fält (``AddField`` operation), kontrollerar Django att alla respektive kolumner redan finns i databasen och fejkapplicerar migreringen om så är fallet. Utan ``--fake-initial`` behandlas initiala migreringar inte annorlunda än någon annan migrering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:232b99a584a87ebeca81b96081822964:l:sv",
+    "source": {
+      "other": "History consistency"
+    },
+    "target": {
+      "other": "Konsekvent migreringshistorik"
+    },
+    "previous_target": {
+      "other": "Historisk konsekvens"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3bb90dba593f69a7c6295d7040845eb7:l:sv",
+    "source": {
+      "other": "As previously discussed, you may need to linearize migrations manually when two development branches are joined. While editing migration dependencies, you can inadvertently create an inconsistent history state where a migration has been applied but some of its dependencies haven't. This is a strong indication that the dependencies are incorrect, so Django will refuse to run migrations or make new migrations until it's fixed. When using multiple databases, you can use the :meth:`allow_migrate` method of :ref:`database routers <topics-db-multi-db-routing>` to control which databases :djadmin:`makemigrations` checks for consistent history."
+    },
+    "target": {
+      "other": "Som tidigare nämnts kan du behöva ordna migreringar manuellt i en linjär följd när två utvecklingsgrenar slås ihop. När du ändrar migreringsberoenden kan du råka skapa ett inkonsekvent historiktillstånd där en migrering har tillämpats, men några av dess beroenden inte har det. Det tyder starkt på att beroendena är felaktiga. Django vägrar då att köra eller skapa migreringar tills problemet har åtgärdats. Om du använder flera databaser kan du använda metoden :meth:`allow_migrate` i :ref:`databasroutrar <topics-db-multi-db-routing>` för att styra vilka databaser :djadmin:`makemigrations` kontrollerar när den granskar historiken."
+    },
+    "previous_target": {
+      "other": "Som tidigare nämnts kan du behöva linjärisera migreringar manuellt när två utvecklingsgrenar sammanfogas. När du redigerar migreringsberoenden kan du oavsiktligt skapa ett inkonsekvent historiktillstånd där en migrering har tillämpats men vissa av dess beroenden inte har gjort det. Detta är en stark indikation på att beroendena är felaktiga, så Django kommer att vägra att köra migreringar eller göra nya migreringar tills det är åtgärdat. När du använder flera databaser kan du använda metoden :meth:`allow_migrate` i :ref:`database routers <topics-db-multi-db-routing>` för att kontrollera vilka databaser som :djadmin:`makemigrations` kontrollerar för konsekvent historik."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c9137c55305ce024ab27c942f01e7310:l:sv",
+    "source": {
+      "other": "Adding migrations to apps"
+    },
+    "target": {
+      "other": "Lägg till migreringar i appar"
+    },
+    "previous_target": {
+      "other": "Lägga till migreringar i appar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3352a49e7b43c6946ed58ecbb4ec0274:l:sv",
+    "source": {
+      "other": "New apps come preconfigured to accept migrations, and so you can add migrations by running :djadmin:`makemigrations` once you've made some changes."
+    },
+    "target": {
+      "other": "Nya appar är förkonfigurerade för migreringar. När du har ändrat något kan du skapa migreringar genom att köra :djadmin:`makemigrations`."
+    },
+    "previous_target": {
+      "other": "Nya appar är förkonfigurerade för att acceptera migreringar, så du kan lägga till migreringar genom att köra :djadmin:`makemigrations` när du har gjort några ändringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c35d863914e49b0dec2cd604cd51aa56:l:sv",
+    "source": {
+      "other": "If your app already has models and database tables, and doesn't have migrations yet (for example, you created it against a previous Django version), you'll need to convert it to use migrations by running:"
+    },
+    "target": {
+      "other": "Om appen redan har modeller och databastabeller men saknar migreringar (till exempel för att den skapades med en äldre Django-version) måste du aktivera migreringar genom att köra:"
+    },
+    "previous_target": {
+      "other": "Om din app redan har modeller och databastabeller och inte har migreringar ännu (till exempel om du skapade den mot en tidigare Django-version) måste du konvertera den till att använda migreringar genom att köra:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7bcd3117cf9f71c1518db18211fb424d:l:sv",
+    "source": {
+      "other": "This will make a new initial migration for your app. Now, run ``python manage.py migrate --fake-initial``, and Django will detect that you have an initial migration *and* that the tables it wants to create already exist, and will mark the migration as already applied. (Without the :option:`migrate --fake-initial` flag, the command would error out because the tables it wants to create already exist.)"
+    },
+    "target": {
+      "other": "Detta skapar en ny första migrering för appen. Kör sedan ``python manage.py migrate --fake-initial``. Django upptäcker då den första migreringen och att tabellerna som den skulle skapa redan finns, och markerar migreringen som tillämpad. Utan flaggan :option:`migrate --fake-initial` misslyckas kommandot eftersom tabellerna redan finns."
+    },
+    "previous_target": {
+      "other": "Detta kommer att skapa en ny initial migrering för din app. Kör nu ``python manage.py migrate --fake-initial``, och Django kommer att upptäcka att du har en initial migrering *och* att de tabeller som den vill skapa redan finns, och kommer att markera migreringen som redan tillämpad. (Utan :option:`migrate --fake-initial` flaggan skulle kommandot misslyckas eftersom tabellerna som den vill skapa redan existerar)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa43d6920ab4fd1e18798a5dc81d6669:l:sv",
+    "source": {
+      "other": "Note that this only works given two things:"
+    },
+    "target": {
+      "other": "Observera att detta bara fungerar om följande två villkor är uppfyllda:"
+    },
+    "previous_target": {
+      "other": "Observera att detta bara fungerar under förutsättning att två saker inträffar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8f893d2e046a7839340fcb1fcde17bab:l:sv",
+    "source": {
+      "other": "You have not changed your models since you made their tables. For migrations to work, you must make the initial migration *first* and then make changes, as Django compares changes against migration files, not the database."
+    },
+    "target": {
+      "other": "Du har inte ändrat modellerna sedan du skapade tabellerna. För att migreringar ska fungera måste du först skapa den första migreringen och sedan göra ändringar. Django jämför ändringar med migreringsfilerna, inte med databasen."
+    },
+    "previous_target": {
+      "other": "Du har inte ändrat dina modeller sedan du skapade deras tabeller. För att migreringar ska fungera måste du göra den första migreringen *först* och sedan göra ändringar, eftersom Django jämför ändringar mot migreringsfiler, inte databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c8fd072fe5d70cdc1bdab9c1406b91c7:l:sv",
+    "source": {
+      "other": "You have not manually edited your database - Django won't be able to detect that your database doesn't match your models, you'll just get errors when migrations try to modify those tables."
+    },
+    "target": {
+      "other": "Du har inte ändrat databasen manuellt. Django kan inte upptäcka om databasen inte stämmer med modellerna. I stället uppstår fel när migreringarna försöker ändra tabellerna."
+    },
+    "previous_target": {
+      "other": "Du har inte redigerat din databas manuellt - Django kommer inte att kunna upptäcka att din databas inte matchar dina modeller, du kommer bara att få fel när migreringar försöker ändra dessa tabeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6728253da89c9fbcb7ce6e65ff578ee8:l:sv",
+    "source": {
+      "other": "Reversing migrations"
+    },
+    "target": {
+      "other": "Återställ migreringar"
+    },
+    "previous_target": {
+      "other": "Återvändande av migration"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c83a85cc849061daec6a933d9d71b8c:l:sv",
+    "source": {
+      "other": "Migrations can be reversed with :djadmin:`migrate` by passing the number of the previous migration. For example, to reverse migration ``books.0003``:"
+    },
+    "target": {
+      "other": "Du kan återställa migreringar med :djadmin:`migrate` genom att ange numret på den tidigare migreringen. Återställ till exempel migreringen ``books.0003`` så här:"
+    },
+    "previous_target": {
+      "other": "Migreringar kan återställas med :djadmin:`migrate` genom att ange numret på den föregående migreringen. Till exempel, för att vända migreringen ``books.0003``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d8d0938c8ed9639b2543dedf1b5c677:l:sv",
+    "source": {
+      "other": "If you want to reverse all migrations applied for an app, use the name ``zero``:"
+    },
+    "target": {
+      "other": "Om du vill återställa alla migreringar för en app anger du namnet ``zero``:"
+    },
+    "previous_target": {
+      "other": "Använd namnet ``zero`` om du vill återkalla alla migreringar som gjorts för en app:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7361938fbf46ccb017b5074e6c285eec:l:sv",
+    "source": {
+      "other": "A migration is irreversible if it contains any irreversible operations. Attempting to reverse such migrations will raise ``IrreversibleError``:"
+    },
+    "target": {
+      "other": "En migrering går inte att återställa om den innehåller åtgärder som inte kan ångras. Om du försöker återställa en sådan migrering utlöses ``IrreversibleError``:"
+    },
+    "previous_target": {
+      "other": "En migrering är irreversibel om den innehåller några irreversibla åtgärder. Försök att vända sådana migreringar kommer att ge upphov till ``IrreversibleError``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4ef53a07a82d211fc7e97975c7c341a3:l:sv",
+    "source": {
+      "other": "Historical models"
+    },
+    "target": {
+      "other": "Historiska modeller"
+    },
+    "previous_target": {
+      "other": "Historiska modeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7e2f7c6ff68c6c09522089c4722c68ae:l:sv",
+    "source": {
+      "other": "When you run migrations, Django is working from historical versions of your models stored in the migration files. If you write Python code using the :class:`~django.db.migrations.operations.RunPython` operation, or if you have ``allow_migrate`` methods on your database routers, you **need to use** these historical model versions rather than importing them directly."
+    },
+    "target": {
+      "other": "När du kör migreringar arbetar Django med historiska versioner av modellerna som lagras i migreringsfilerna. Om du skriver Python-kod i åtgärden :class:`~django.db.migrations.operations.RunPython`, eller om databasroutrarna har metoderna ``allow_migrate``, **måste du använda** de historiska modellversionerna i stället för att importera modellerna direkt."
+    },
+    "previous_target": {
+      "other": "När du kör migreringar arbetar Django från historiska versioner av dina modeller som lagras i migreringsfilerna. Om du skriver Python-kod med hjälp av :class:`~django.db.migrations.operations.RunPython`, eller om du har ``allow_migrate``-metoder på dina databasroutrar, måste du **använda** dessa historiska modellversioner istället för att importera dem direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e23e6d010e575625b2b56a3ae6730e8d:l:sv",
+    "source": {
+      "other": "If you import models directly rather than using the historical models, your migrations *may work initially* but will fail in the future when you try to rerun old migrations (commonly, when you set up a new installation and run through all the migrations to set up the database)."
+    },
+    "target": {
+      "other": "Om du importerar modellerna direkt i stället för att använda historiska modeller kan migreringarna *fungera till en början* men misslyckas senare när gamla migreringar körs igen. Det sker ofta vid en nyinstallation, när alla migreringar körs för att skapa databasen."
+    },
+    "previous_target": {
+      "other": "Om du importerar modeller direkt i stället för att använda de historiska modellerna kan dina migreringar *fungera initialt*, men de kommer att misslyckas i framtiden när du försöker köra gamla migreringar igen (vanligtvis när du skapar en ny installation och kör igenom alla migreringar för att skapa databasen)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d1a2306da7065b6113a4da8c3c3d9da:l:sv",
+    "source": {
+      "other": "This means that historical model problems may not be immediately obvious. If you run into this kind of failure, it's OK to edit the migration to use the historical models rather than direct imports and commit those changes."
+    },
+    "target": {
+      "other": "Problem med historiska modeller märks kanske inte direkt. Om du stöter på ett sådant fel går det bra att ändra migreringen så att den använder historiska modeller i stället för direktimport och sedan checka in ändringen."
+    },
+    "previous_target": {
+      "other": "Detta innebär att problem med historiska modeller kanske inte är omedelbart uppenbara. Om du stöter på den här typen av fel är det OK att redigera migreringen så att den använder de historiska modellerna i stället för direktimport och genomföra dessa ändringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dde156c772d7a171bf0499f248872517:l:sv",
+    "source": {
+      "other": "Because it's impossible to serialize arbitrary Python code, these historical models will not have any custom methods that you have defined. They will, however, have the same fields, relationships, managers (limited to those with ``use_in_migrations = True``) and ``Meta`` options (also versioned, so they may be different from your current ones)."
+    },
+    "target": {
+      "other": "Eftersom godtycklig Python-kod inte går att serialisera innehåller de historiska modellerna inga egna metoder som du har definierat. De har däremot samma fält, relationer, hanterare (men bara de där ``use_in_migrations = True``) och ``Meta``-alternativ. Även alternativen versionshanteras och kan därför skilja sig från de aktuella."
+    },
+    "previous_target": {
+      "other": "Eftersom det är omöjligt att serialisera godtycklig Python-kod kommer dessa historiska modeller inte att ha några anpassade metoder som du har definierat. De kommer dock att ha samma fält, relationer, chefer (begränsat till dem med ``use_in_migrations = True``) och ``Meta``-alternativ (även versionerade, så de kan skilja sig från dina nuvarande)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:541282f0279c42e5650f78bb7e399447:l:sv",
+    "source": {
+      "other": "This means that you will NOT have custom ``save()`` methods called on objects when you access them in migrations, and you will NOT have any custom constructors or instance methods. Plan appropriately!"
+    },
+    "target": {
+      "other": "Det innebär att objekt inte får anpassade ``save()``-metoder anropade när de används i migreringar. De har inte heller egna konstruktorer eller instansmetoder. Planera därefter."
+    },
+    "previous_target": {
+      "other": "Detta innebär att du INTE kommer att ha anpassade ``save()``-metoder som anropas på objekt när du kommer åt dem i migreringar, och du kommer INTE att ha några anpassade konstruktörer eller instansmetoder. Planera på lämpligt sätt!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:59ec2afb38278be620177bb13187972f:l:sv",
+    "source": {
+      "other": "References to functions in field options such as ``upload_to`` and ``limit_choices_to`` and model manager declarations with managers having ``use_in_migrations = True`` are serialized in migrations, so the functions and classes will need to be kept around for as long as there is a migration referencing them. Any :doc:`custom model fields </howto/custom-model-fields>` will also need to be kept, since these are imported directly by migrations."
+    },
+    "target": {
+      "other": "Referenser till funktioner i fältalternativ som ``upload_to`` och ``limit_choices_to`` samt deklarationer av modellhanterare med ``use_in_migrations = True`` serialiseras i migreringarna. Funktionerna och klasserna måste därför finnas kvar så länge någon migrering hänvisar till dem. Även :doc:`egna modellfält </howto/custom-model-fields>` måste finnas kvar eftersom migreringarna importerar dem direkt."
+    },
+    "previous_target": {
+      "other": "Hänvisningar till funktioner i fältalternativ som ``upload_to`` och ``limit_choices_to`` och modellhanterardeklarationer med hanterare som har ``use_in_migrations = True`` serialiseras i migreringar, så funktionerna och klasserna måste sparas så länge det finns en migrering som hänvisar till dem. Eventuella :doc:`custom model fields </howto/custom-model-fields>` måste också sparas, eftersom dessa importeras direkt av migreringar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:be3d84eba2d64f599499398da95baf70:l:sv",
+    "source": {
+      "other": "In addition, the concrete base classes of the model are stored as pointers, so you must always keep base classes around for as long as there is a migration that contains a reference to them. On the plus side, methods and managers from these base classes inherit normally, so if you absolutely need access to these you can opt to move them into a superclass."
+    },
+    "target": {
+      "other": "Modellens konkreta basklasser lagras också som referenser. Du måste därför behålla dem så länge någon migrering hänvisar till dem. Metoder och hanterare ärvs som vanligt från basklasserna. Om du behöver komma åt dem kan du flytta dem till en superklass."
+    },
+    "previous_target": {
+      "other": "Dessutom lagras modellens konkreta basklasser som pekare, så du måste alltid ha kvar basklasserna så länge det finns en migration som innehåller en referens till dem. På plussidan är att metoder och managers från dessa basklasser ärvs normalt, så om man absolut behöver tillgång till dessa kan man välja att flytta dem till en superklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:daf6809c0d12ed88b2b3ea08a2c2510e:l:sv",
+    "source": {
+      "other": "To remove old references, you can :ref:`squash migrations <migration-squashing>` or, if there aren't many references, copy them into the migration files."
+    },
+    "target": {
+      "other": "Ta bort gamla referenser genom att :ref:`slå ihop migreringar <migration-squashing>` eller kopiera referenserna till migreringsfilerna om det bara finns några få."
+    },
+    "previous_target": {
+      "other": "För att ta bort gamla referenser kan du :ref:`squash migrations <migration-squashing>` eller, om det inte finns så många referenser, kopiera dem till migreringsfilerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:02535e906deaddc02654a5c7fc402a6c:l:sv",
+    "source": {
+      "other": "Considerations when removing model fields"
+    },
+    "target": {
+      "other": "Tänk på detta när du tar bort modellfält"
+    },
+    "previous_target": {
+      "other": "Överväganden vid borttagning av modellfält"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9914a8125562d21238aec6c96f44f1c9:l:sv",
+    "source": {
+      "other": "Similar to the \"references to historical functions\" considerations described in the previous section, removing custom model fields from your project or third-party app will cause a problem if they are referenced in old migrations."
+    },
+    "target": {
+      "other": "Precis som med ”referenser till historiska funktioner” i föregående avsnitt uppstår problem om du tar bort egna modellfält från projektet eller en app från tredje part när äldre migreringar hänvisar till fälten."
+    },
+    "previous_target": {
+      "other": "På samma sätt som när det gäller \"referenser till historiska funktioner\" i föregående avsnitt kan det uppstå problem om du tar bort anpassade modellfält från ditt projekt eller din tredjepartsapp om de refereras till i gamla migreringar."
+    },
+    "readback_verified": true
   }
 ]
