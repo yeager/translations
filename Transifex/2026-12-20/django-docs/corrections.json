@@ -164212,5 +164212,317 @@
       "other": "Om :setting:`USE_I18N` är inställd på ``True`` kommer den webbplatsspecifika middleware-cachen att :ref:`respektera det aktiva språket<i18n-cache-key>`. För malltaggen ``cache`` kan du använda en av de :ref:`översättningsspecifika variabler<template-translation-vars>` som finns i mallar för att uppnå samma resultat:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3402225833eca58d7b64da914f5bb70f:l:sv",
+    "source": {
+      "other": "The cache timeout can be a template variable, as long as the template variable resolves to an integer value. For example, if the template variable ``my_timeout`` is set to the value ``600``, then the following two examples are equivalent:"
+    },
+    "target": {
+      "other": "Cachelagringens giltighetstid kan anges som en mallvariabel, om variabeln har ett heltalsvärde. Om ``my_timeout`` till exempel är ``600`` motsvarar följande två exempel varandra:"
+    },
+    "previous_target": {
+      "other": "Cachens timeout kan vara en mallvariabel, så länge mallvariabeln motsvarar ett heltal. Om mallvariabeln ``my_timeout`` till exempel är inställd på värdet ``600``, är följande två exempel likvärdiga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:14e5e77f3e27fd0a3a272ddc91eca8e6:l:sv",
+    "source": {
+      "other": "This feature is useful in avoiding repetition in templates. You can set the timeout in a variable, in one place, and reuse that value."
+    },
+    "target": {
+      "other": "Detta minskar upprepningar i mallar. Ange giltighetstiden på ett ställe i en variabel och återanvänd värdet."
+    },
+    "previous_target": {
+      "other": "Den här funktionen är användbar för att undvika upprepningar i mallar. Du kan ställa in timeouten i en variabel på ett ställe och återanvända det värdet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c4137c26193a33ff0523705a913d4da9:l:sv",
+    "source": {
+      "other": "By default, the cache tag will try to use the cache called \"template_fragments\". If no such cache exists, it will fall back to using the default cache. You may select an alternate cache backend to use with the ``using`` keyword argument, which must be the last argument to the tag."
+    },
+    "target": {
+      "other": "Som standard försöker cachetaggen använda cachen ``template_fragments``. Om den inte finns används standardcachen i stället. Du kan välja en annan cache med nyckelordsargumentet ``using``. Det måste vara taggens sista argument."
+    },
+    "previous_target": {
+      "other": "Som standard kommer cache-taggen att försöka använda den cache som heter \"template_fragments\". Om ingen sådan cache finns kommer den att återgå till att använda standardcachen. Du kan välja en alternativ cache-backend att använda med nyckelordsargumentet ``using``, som måste vara det sista argumentet till taggen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93e712be3618f0368c6ba3a512a9bdfa:l:sv",
+    "source": {
+      "other": "It is considered an error to specify a cache name that is not configured."
+    },
+    "target": {
+      "other": "Det är ett fel att ange ett namn på en cache som inte har konfigurerats."
+    },
+    "previous_target": {
+      "other": "Det betraktas som ett fel att ange ett cacheminnesnamn som inte är konfigurerat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2d6b17fcc8dd13467d20a0f1ca8855d3:l:sv",
+    "source": {
+      "other": "If you want to obtain the cache key used for a cached fragment, you can use ``make_template_fragment_key``. ``fragment_name`` is the same as the second argument to the ``cache`` template tag; ``vary_on`` is a list of all additional arguments passed to the tag. This function can be useful for invalidating or overwriting a cached item, for example:"
+    },
+    "target": {
+      "other": "Om du vill hämta cache-nyckeln för ett cachelagrat fragment använder du ``make_template_fragment_key``. ``fragment_name`` är samma som cachetaggens andra argument. ``vary_on`` är en lista med alla extra argument som skickas till taggen. Du kan till exempel använda funktionen för att ogiltigförklara eller skriva över ett cachelagrat objekt:"
+    },
+    "previous_target": {
+      "other": "Om du vill hämta cachenyckeln som används för ett cachat fragment kan du använda ``make_template_fragment_key``. ``fragment_name`` är samma som det andra argumentet till malltaggen ``cache``; ``vary_on`` är en lista över alla ytterligare argument som skickas till taggen. Funktionen kan till exempel användas för att ogiltigförklara eller skriva över ett cachat objekt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fedd31638d047d59e18802d5486b6468:l:sv",
+    "source": {
+      "other": "The low-level cache API"
+    },
+    "target": {
+      "other": "Cache-API på låg nivå"
+    },
+    "previous_target": {
+      "other": "API för cache på låg nivå"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9388357089b537d0061d87a4349e8eb8:l:sv",
+    "source": {
+      "other": "Sometimes, caching an entire rendered page doesn't gain you very much and is, in fact, inconvenient overkill."
+    },
+    "target": {
+      "other": "Ibland ger det liten nytta att cachelagra en hel renderad sida och innebär i själva verket onödig komplexitet."
+    },
+    "previous_target": {
+      "other": "Ibland tjänar man inte mycket på att cacha en hel renderad sida och det är i själva verket en obekväm överdrift."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b05ad79af6ad684e1f7c892ce7cc0c9:l:sv",
+    "source": {
+      "other": "Perhaps, for instance, your site includes a view whose results depend on several expensive queries, the results of which change at different intervals. In this case, it would not be ideal to use the full-page caching that the per-site or per-view cache strategies offer, because you wouldn't want to cache the entire result (since some of the data changes often), but you'd still want to cache the results that rarely change."
+    },
+    "target": {
+      "other": "En vy kan till exempel bero på flera kostsamma databasfrågor vars resultat ändras vid olika tidpunkter. Då är det inte lämpligt att cachelagra hela sidan med cachelagring per webbplats eller per vy, eftersom vissa data ändras ofta. Du vill däremot cachelagra de resultat som sällan ändras."
+    },
+    "previous_target": {
+      "other": "Kanske innehåller din webbplats till exempel en vy vars resultat beror på flera dyra frågor, vars resultat ändras med olika intervall. I det här fallet skulle det inte vara idealiskt att använda den helsidescachelagring som cache-strategierna per webbplats eller per vy erbjuder, eftersom du inte skulle vilja cacha hela resultatet (eftersom vissa data ändras ofta), men du skulle fortfarande vilja cacha de resultat som sällan ändras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1632e1bd31e128f46a9ed858b8214a25:l:sv",
+    "source": {
+      "other": "For cases like this, Django exposes a low-level cache API. You can use this API to store objects in the cache with any level of granularity you like. You can cache any Python object that can be pickled safely: strings, dictionaries, lists of model objects, and so forth. (Most common Python objects can be pickled; refer to the :mod:`Python documentation <pickle>` for more information about pickling.)"
+    },
+    "target": {
+      "other": "För sådana fall tillhandahåller Django ett cache-API på låg nivå. Med det kan du lagra objekt i cachen på valfri detaljnivå. Du kan cachelagra alla Python-objekt som kan serialiseras säkert med pickle, till exempel strängar, ordböcker och listor med modellobjekt. De flesta vanliga Python-objekt kan serialiseras med pickle. Mer information finns i :mod:`Python-dokumentationen om pickle <pickle>`."
+    },
+    "previous_target": {
+      "other": "För sådana fall exponerar Django ett lågnivå-API för cache. Du kan använda detta API för att lagra objekt i cachen med valfri detaljeringsgrad. Du kan cachelagra alla Python-objekt som säkert kan serialiseras med pickle: strängar, ordböcker, listor med modellobjekt och så vidare. (De flesta vanliga Python-objekt kan serialiseras med pickle; se :mod:`Python-dokumentationen <pickle>` för mer information om pickle-serialisering.)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:791c8d705999ee963ecf61cdce783f4e:l:sv",
+    "source": {
+      "other": "Accessing the cache"
+    },
+    "target": {
+      "other": "Kom åt cachen"
+    },
+    "previous_target": {
+      "other": "Tillgång till cachen"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1c4bf20b3d340b9c735966923e643d3e:l:sv",
+    "source": {
+      "other": "You can access the caches configured in the :setting:`CACHES` setting through a dict-like object: ``django.core.cache.caches``. Repeated requests for the same alias in the same thread will return the same object."
+    },
+    "target": {
+      "other": "Du kommer åt cacharna som har konfigurerats i :setting:`CACHES` via det ordboksliknande objektet ``django.core.cache.caches``. Upprepade anrop med samma alias i samma tråd returnerar samma objekt."
+    },
+    "previous_target": {
+      "other": "Du kan komma åt de cacher som konfigurerats i inställningen :setting:`CACHES` genom ett diktliknande objekt: ``django.core.cache.caches``. Upprepade förfrågningar om samma alias i samma tråd kommer att returnera samma objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a18bbf6d85b9a91b9dd44681ac186e56:l:sv",
+    "source": {
+      "other": "If the named key does not exist, ``InvalidCacheBackendError`` will be raised."
+    },
+    "target": {
+      "other": "Om det angivna aliaset inte finns utlöses ``InvalidCacheBackendError``."
+    },
+    "previous_target": {
+      "other": "Om den angivna nyckeln inte finns kommer ``InvalidCacheBackendError`` att uppstå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:765619568a0ba3df1579630557af2f71:l:sv",
+    "source": {
+      "other": "To provide thread-safety, a different instance of the cache backend will be returned for each thread."
+    },
+    "target": {
+      "other": "För att säkerställa trådsäkerhet returneras en separat instans av cachebackend för varje tråd."
+    },
+    "previous_target": {
+      "other": "För att ge trådsäkerhet kommer en annan instans av cache-backend att returneras för varje tråd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:99be109c1bbc85bf311ddf027b7232e7:l:sv",
+    "source": {
+      "other": "As a shortcut, the default cache is available as ``django.core.cache.cache``:"
+    },
+    "target": {
+      "other": "Du kommer enklare åt standardcachen via ``django.core.cache.cache``:"
+    },
+    "previous_target": {
+      "other": "Som en genväg finns standardcachen tillgänglig som ``django.core.cache.cache``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:66f8bed0c2f76482d1fea0b451c0df12:l:sv",
+    "source": {
+      "other": "This object is equivalent to ``caches['default']``."
+    },
+    "target": {
+      "other": "Detta objekt motsvarar ``caches['default']``."
+    },
+    "previous_target": {
+      "other": "Detta objekt är likvärdigt med ``caches['default']``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f76d881c0437ab2931718ed5350d6029:l:sv",
+    "source": {
+      "other": "The basic interface is:"
+    },
+    "target": {
+      "other": "Det grundläggande gränssnittet är:"
+    },
+    "previous_target": {
+      "other": "Det grundläggande gränssnittet är:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8bc85e203ac67835e12f6bd3bdc9e23:l:sv",
+    "source": {
+      "other": "``key`` should be a ``str``, and ``value`` can be any picklable Python object."
+    },
+    "target": {
+      "other": "``key`` ska vara en ``str`` och ``value`` kan vara vilket Python-objekt som helst som kan serialiseras med pickle."
+    },
+    "previous_target": {
+      "other": "``key`` bör vara en ``str`` och ``value`` kan vara vilket Python-objekt som helst."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:388a2da3e5d53571d4db11061392609d:l:sv",
+    "source": {
+      "other": "The ``timeout`` argument is optional and defaults to the ``timeout`` argument of the appropriate backend in the :setting:`CACHES` setting (explained above). It's the number of seconds the value should be stored in the cache. Passing in ``None`` for ``timeout`` will cache the value forever. A ``timeout`` of ``0`` won't cache the value."
+    },
+    "target": {
+      "other": "Argumentet ``timeout`` är valfritt. Standardvärdet hämtas från argumentet ``timeout`` för den aktuella backend i inställningen :setting:`CACHES` (se ovan). Det anger hur många sekunder värdet ska sparas i cachen. Om du anger ``None`` upphör värdet aldrig att gälla. Om du anger ``0`` cachelagras det inte."
+    },
+    "previous_target": {
+      "other": "Argumentet ``timeout`` är valfritt och standardvärdet är argumentet ``timeout`` för lämplig backend i inställningen :setting:`CACHES` (förklaras ovan). Det är antalet sekunder som värdet ska lagras i cacheminnet. Om du anger ``None`` för ``timeout`` kommer värdet att cachas för alltid. En ``timeout`` på ``0`` kommer inte att cachelagra värdet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85be46cbd9d45b2768c43935bd9532f5:l:sv",
+    "source": {
+      "other": "If the object doesn't exist in the cache, ``cache.get()`` returns ``None``:"
+    },
+    "target": {
+      "other": "Om objektet saknas i cachen returnerar ``cache.get()`` värdet ``None``:"
+    },
+    "previous_target": {
+      "other": "Om objektet inte finns i cacheminnet returnerar ``cache.get()`` ``None``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0ffe74d6b1efca876be3dddc09451f0:l:sv",
+    "source": {
+      "other": "If you need to determine whether the object exists in the cache and you have stored a literal value ``None``, use a sentinel object as the default:"
+    },
+    "target": {
+      "other": "Om du behöver ta reda på om objektet finns i cachen och samtidigt har lagrat det bokstavliga värdet ``None`` använder du ett särskilt sentinel-objekt som standardvärde:"
+    },
+    "previous_target": {
+      "other": "Om du behöver avgöra om objektet finns i cacheminnet och du har lagrat ett bokstavligt värde ``None``, använd ett sentinel-objekt som standard:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e4e11b4f06328c432a8efff3abe2d8b:l:sv",
+    "source": {
+      "other": "``cache.get()`` can take a ``default`` argument. This specifies which value to return if the object doesn't exist in the cache:"
+    },
+    "target": {
+      "other": "``cache.get()`` kan ta argumentet ``default``. Det anger vilket värde som ska returneras om objektet saknas i cachen:"
+    },
+    "previous_target": {
+      "other": "``cache.get()`` kan ta ett ``default`` argument. Detta anger vilket värde som ska returneras om objektet inte finns i cacheminnet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:19479c3473db58cd9130738f9025398f:l:sv",
+    "source": {
+      "other": "To add a key only if it doesn't already exist, use the ``add()`` method. It takes the same parameters as ``set()``, but it will not attempt to update the cache if the key specified is already present:"
+    },
+    "target": {
+      "other": "Använd metoden ``add()`` för att lägga till en nyckel endast om den inte redan finns. Metoden tar samma parametrar som ``set()``, men uppdaterar inte cachen om nyckeln redan finns:"
+    },
+    "previous_target": {
+      "other": "Om du vill lägga till en nyckel bara om den inte redan finns använder du metoden ``add()``. Den tar samma parametrar som ``set()``, men den kommer inte att försöka uppdatera cachen om den angivna nyckeln redan finns:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb856af1258dcb12fb0e0d0e803f3cf8:l:sv",
+    "source": {
+      "other": "If you need to know whether ``add()`` stored a value in the cache, you can check the return value. It will return ``True`` if the value was stored, ``False`` otherwise."
+    },
+    "target": {
+      "other": "Om du behöver veta om ``add()`` lagrade ett värde i cachen kan du kontrollera returvärdet. Det är ``True`` om värdet lagrades och annars ``False``."
+    },
+    "previous_target": {
+      "other": "Om du behöver veta om ``add()`` har lagrat ett värde i cacheminnet kan du kontrollera returvärdet. Det kommer att returnera ``True`` om värdet lagrades, ``False`` annars."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cef6b7beba7b11af592935d70954522a:l:sv",
+    "source": {
+      "other": "If you want to get a key's value or set a value if the key isn't in the cache, there is the ``get_or_set()`` method. It takes the same parameters as ``get()`` but the default is set as the new cache value for that key, rather than returned:"
+    },
+    "target": {
+      "other": "Använd metoden ``get_or_set()`` om du vill hämta värdet för en nyckel eller ange ett värde om nyckeln saknas i cachen. Metoden tar samma parametrar som ``get()``, men standardvärdet sparas som ett nytt cachevärde för nyckeln i stället för att bara returneras:"
+    },
+    "previous_target": {
+      "other": "Om du vill hämta en nyckels värde eller ange ett värde om nyckeln inte finns i cacheminnet finns metoden ``get_or_set()``. Den tar samma parametrar som ``get()`` men standardvärdet sätts som det nya cachervärdet för den nyckeln, istället för att returneras:"
+    },
+    "readback_verified": true
   }
 ]
