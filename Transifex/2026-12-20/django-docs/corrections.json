@@ -226131,5 +226131,304 @@
       "other": "``durations`` visar en lista med de N långsammaste testfallen. Om alternativet anges till ``0`` visas körtiden för alla tester."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:00a29b04aabd2e94a23be5516f7453e3:l:sv",
+    "source": {
+      "other": "Django may, from time to time, extend the capabilities of the test runner by adding new arguments. The ``**kwargs`` declaration allows for this expansion. If you subclass ``DiscoverRunner`` or write your own test runner, ensure it accepts ``**kwargs``."
+    },
+    "target": {
+      "other": "Django kan ibland utöka testrunnern med nya argument. Deklarationen ``**kwargs`` gör det möjligt. Om du ärver från ``DiscoverRunner`` eller skriver en egen testrunner ska den därför ta emot ``**kwargs``."
+    },
+    "previous_target": {
+      "other": "Django kan, från tid till annan, utöka testlöparens möjligheter genom att lägga till nya argument. Deklarationen ``**kwargs`` tillåter denna expansion. Om du underklassar ``DiscoverRunner`` eller skriver din egen testlöpare, se till att den accepterar ``**kwargs``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f5e282822011f1d6915073ddf22a5d54:l:sv",
+    "source": {
+      "other": "Your test runner may also define additional command-line options. Create or override an ``add_arguments(cls, parser)`` class method and add custom arguments by calling ``parser.add_argument()`` inside the method, so that the :djadmin:`test` command will be able to use those arguments."
+    },
+    "target": {
+      "other": "Din testrunner kan också definiera egna kommandoradsalternativ. Skapa eller åsidosätt klassmetoden ``add_arguments(cls, parser)`` och lägg till argument genom att anropa ``parser.add_argument()`` i metoden. Då kan kommandot :djadmin:`test` använda argumenten."
+    },
+    "previous_target": {
+      "other": "Din testlöpare kan också definiera ytterligare kommandoradsalternativ. Skapa eller åsidosätt en klassmetod ``add_arguments(cls, parser)`` och lägg till anpassade argument genom att anropa ``parser.add_argument()`` inuti metoden, så att kommandot :djadmin:`test` kan använda dessa argument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ef02b323802f2cf3248d062cc98b158:l:sv",
+    "source": {
+      "other": "The class used to build the test suite. By default it is set to ``unittest.TestSuite``. This can be overridden if you wish to implement different logic for collecting tests."
+    },
+    "target": {
+      "other": "Klassen som används för att skapa testsviten. Standardvärdet är ``unittest.TestSuite``. Åsidosätt det om du vill använda en annan logik för att samla in tester."
+    },
+    "previous_target": {
+      "other": "Den klass som används för att bygga testsviten. Som standard är den inställd på ``unittest.TestSuite``. Detta kan åsidosättas om du vill implementera en annan logik för att samla in tester."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d9329e36d7cd8a0a0d1c9967329722a2:l:sv",
+    "source": {
+      "other": "This is the class of the low-level test runner which is used to execute the individual tests and format the results. By default it is set to ``unittest.TextTestRunner``. Despite the unfortunate similarity in naming conventions, this is not the same type of class as ``DiscoverRunner``, which covers a broader set of responsibilities. You can override this attribute to modify the way tests are run and reported."
+    },
+    "target": {
+      "other": "Klassen för den lågnivåtestrunner som kör enskilda tester och formaterar resultaten. Standardvärdet är ``unittest.TextTestRunner``. Trots de likartade namnen är det här inte samma klass som ``DiscoverRunner``, som har ett bredare ansvarsområde. Åsidosätt attributet för att ändra hur tester körs och rapporteras."
+    },
+    "previous_target": {
+      "other": "Detta är klassen för den testlöpare på låg nivå som används för att köra de enskilda testerna och formatera resultaten. Som standard är den inställd på ``unittest.TextTestRunner``. Trots den olyckliga likheten i namngivningskonventioner är detta inte samma typ av klass som ``DiscoverRunner``, som täcker en bredare uppsättning ansvarsområden. Du kan åsidosätta detta attribut för att ändra hur tester körs och rapporteras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d69c121af1290011ac0c008d1c97e40:l:sv",
+    "source": {
+      "other": "This is the class that loads tests, whether from TestCases or modules or otherwise and bundles them into test suites for the runner to execute. By default it is set to ``unittest.defaultTestLoader``. You can override this attribute if your tests are going to be loaded in unusual ways."
+    },
+    "target": {
+      "other": "Klassen som läser in tester från testfall, moduler och andra källor och samlar dem i testsviter som testrunnern kör. Standardvärdet är ``unittest.defaultTestLoader``. Åsidosätt attributet om testerna ska läsas in på ett ovanligt sätt."
+    },
+    "previous_target": {
+      "other": "Det här är klassen som laddar tester, oavsett om det är från TestCases eller moduler eller på annat sätt, och buntar ihop dem till testsviter som köraren kan köra. Som standard är den inställd på ``unittest.defaultTestLoader``. Du kan åsidosätta detta attribut om dina tester kommer att laddas på ovanliga sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6cad8192719a8f5f7f9470e4b39000ca:l:sv",
+    "source": {
+      "other": "Run the test suite."
+    },
+    "target": {
+      "other": "Kör testsviten."
+    },
+    "previous_target": {
+      "other": "Kör testsviten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b8955ead545f61d6d405499542661094:l:sv",
+    "source": {
+      "other": "``test_labels`` allows you to specify which tests to run and supports several formats (see :meth:`DiscoverRunner.build_suite` for a list of supported formats)."
+    },
+    "target": {
+      "other": "Argumentet ``test_labels`` anger vilka tester som ska köras och stöder flera format. En lista över formaten finns i :meth:`DiscoverRunner.build_suite`."
+    },
+    "previous_target": {
+      "other": "med ``test_labels`` kan du ange vilka tester som ska köras och det finns stöd för flera format (se :meth:`DiscoverRunner.build_suite` för en lista över format som stöds)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:08ab9825cc524310f68f6d0366a838bb:l:sv",
+    "source": {
+      "other": "This method should return the number of tests that failed."
+    },
+    "target": {
+      "other": "Metoden ska returnera antalet tester som misslyckades."
+    },
+    "previous_target": {
+      "other": "Denna metod bör returnera antalet tester som misslyckades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d79bca6a1c966355e731388e84be9609:l:sv",
+    "source": {
+      "other": "Override this class method to add custom arguments accepted by the :djadmin:`test` management command. See :meth:`argparse.ArgumentParser.add_argument` for details about adding arguments to a parser."
+    },
+    "target": {
+      "other": "Åsidosätt den här klassmetoden för att lägga till egna argument som kommandot :djadmin:`test` kan ta emot. Information om hur argument läggs till i en parser finns i :meth:`argparse.ArgumentParser.add_argument`."
+    },
+    "previous_target": {
+      "other": "Åsidosätt denna klassmetod för att lägga till egna argument som godtas av hanteringskommandot :djadmin:`test`. Mer information om att lägga till argument i en tolk finns i :meth:`argparse.ArgumentParser.add_argument`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:acac27009ceb1217a669f30e2052b4f3:l:sv",
+    "source": {
+      "other": "Sets up the test environment by calling :func:`~django.test.utils.setup_test_environment` and setting :setting:`DEBUG` to ``self.debug_mode`` (defaults to ``False``)."
+    },
+    "target": {
+      "other": "Ställer in testmiljön genom att anropa :func:`~django.test.utils.setup_test_environment` och ange :setting:`DEBUG` som ``self.debug_mode`` (standardvärdet är ``False``)."
+    },
+    "previous_target": {
+      "other": "Ställer in testmiljön genom att anropa :func:`~django.test.utils.setup_test_environment` och ställa in :setting:`DEBUG` till ``self.debug_mode`` (standard är ``False``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d911c9cf12add013461e4b1aab5ff10:l:sv",
+    "source": {
+      "other": "Constructs a test suite that matches the test labels provided."
+    },
+    "target": {
+      "other": "Skapar en testsvit som matchar de angivna testetiketterna."
+    },
+    "previous_target": {
+      "other": "Konstruerar en testsvit som matchar de testetiketter som anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b4194e18602a05a49707dff26be77570:l:sv",
+    "source": {
+      "other": "``test_labels`` is a list of strings describing the tests to be run. A test label can take one of four forms:"
+    },
+    "target": {
+      "other": "``test_labels`` är en lista med strängar som beskriver vilka tester som ska köras. En testetikett kan ha ett av fyra format:"
+    },
+    "previous_target": {
+      "other": "``test_labels`` är en lista med strängar som beskriver de tester som ska köras. En testetikett kan ha en av fyra former:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8b3c773a0412a518c1a1b2fea5dc4eb5:l:sv",
+    "source": {
+      "other": "``path.to.test_module.TestCase.test_method`` -- Run a single test method in a test case class."
+    },
+    "target": {
+      "other": "``path.to.test_module.TestCase.test_method`` – kör en enskild testmetod i en testfallsklass."
+    },
+    "previous_target": {
+      "other": "``path.to.test_module.TestCase.test_method`` -- Kör en enda testmetod i en testfallsklass."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6d74e11f041fcde9d503b4777fa5a6e1:l:sv",
+    "source": {
+      "other": "``path.to.test_module.TestCase`` -- Run all the test methods in a test case."
+    },
+    "target": {
+      "other": "``path.to.test_module.TestCase`` – kör alla testmetoder i ett testfall."
+    },
+    "previous_target": {
+      "other": "``path.to.test_module.TestCase`` -- Kör alla testmetoder i ett testfall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:28a4d38f32ac474c30205e1c6976c5d4:l:sv",
+    "source": {
+      "other": "``path.to.module`` -- Search for and run all tests in the named Python package or module."
+    },
+    "target": {
+      "other": "``path.to.module`` – sök efter och kör alla tester i Python-paketet eller -modulen med det angivna namnet."
+    },
+    "previous_target": {
+      "other": "``path.to.module`` -- Söker efter och kör alla tester i det angivna Python-paketet eller -modulen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b160b72db624418c88fe5f5e24cdcf98:l:sv",
+    "source": {
+      "other": "``path/to/directory`` -- Search for and run all tests below the named directory."
+    },
+    "target": {
+      "other": "``path/to/directory`` – sök efter och kör alla tester i den angivna katalogen och dess underkataloger."
+    },
+    "previous_target": {
+      "other": "``path/to/directory`` -- Sök efter och kör alla tester under den angivna katalogen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f4af1532c6621ce8bbcd47b8d659471d:l:sv",
+    "source": {
+      "other": "If ``test_labels`` has a value of ``None``, the test runner will search for tests in all files below the current directory whose names match its ``pattern`` (see above)."
+    },
+    "target": {
+      "other": "Om ``test_labels`` har värdet ``None`` söker testrunnern efter tester i alla filer under den aktuella katalogen vars namn matchar dess ``pattern`` (se ovan)."
+    },
+    "previous_target": {
+      "other": "Om ``test_labels`` har värdet ``None`` kommer testlöparen att söka efter tester i alla filer under den aktuella katalogen vars namn matchar dess ``mönster`` (se ovan)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1992b390383f70a2cbcd391581a93ed:l:sv",
+    "source": {
+      "other": "Returns a ``TestSuite`` instance ready to be run."
+    },
+    "target": {
+      "other": "Returnerar en ``TestSuite``-instans som är klar att köras."
+    },
+    "previous_target": {
+      "other": "Returnerar en instans av ``TestSuite`` som är redo att köras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dadcd4c6377f73457666e674da1aaa03:l:sv",
+    "source": {
+      "other": "Creates the test databases by calling :func:`~django.test.utils.setup_databases`."
+    },
+    "target": {
+      "other": "Skapar testdatabaserna genom att anropa :func:`~django.test.utils.setup_databases`."
+    },
+    "previous_target": {
+      "other": "Skapar testdatabaserna genom att anropa :func:`~django.test.utils.setup_databases`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd5018f8cc051fa518825a87dab3ae74:l:sv",
+    "source": {
+      "other": "Runs the :doc:`system checks </topics/checks>` on the test ``databases``."
+    },
+    "target": {
+      "other": "Kör :doc:`systemkontrollerna </topics/checks>` mot testdatabaserna ``databases``."
+    },
+    "previous_target": {
+      "other": "Kör :doc:`systemkontroller </topics/checks>` på testets ``databaser``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d34ce372c75e6a6502dd36087e26fd8b:l:sv",
+    "source": {
+      "other": "Runs the test suite."
+    },
+    "target": {
+      "other": "Kör testsviten."
+    },
+    "previous_target": {
+      "other": "Kör testsviten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:533cde2e31af5eede2df782f6aa5f463:l:sv",
+    "source": {
+      "other": "Returns the result produced by the running the test suite."
+    },
+    "target": {
+      "other": "Returnerar resultatet från testsviten."
+    },
+    "previous_target": {
+      "other": "Returnerar resultatet av körningen av testsviten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:503f5a4ce0f51f5395bf20eaeb21d981:l:sv",
+    "source": {
+      "other": "Returns the keyword arguments to instantiate the ``DiscoverRunner.test_runner`` with."
+    },
+    "target": {
+      "other": "Returnerar nyckelordsargumenten som används för att skapa ``DiscoverRunner.test_runner``."
+    },
+    "previous_target": {
+      "other": "Returnerar nyckelordsargumenten för att instansiera ``DiscoverRunner.test_runner`` med."
+    },
+    "readback_verified": true
   }
 ]
