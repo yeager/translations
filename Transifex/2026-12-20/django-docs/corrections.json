@@ -175899,5 +175899,291 @@
       "other": "Modellarv i Django fungerar nästan identiskt med hur normalt klassarv fungerar i Python, men grunderna i början av sidan bör fortfarande följas. Det betyder att basklassen bör underordna sig :class:`django.db.models.Model`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b841454795da8fce650f2a1f99778f89:l:sv",
+    "source": {
+      "other": "The only decision you have to make is whether you want the parent models to be models in their own right (with their own database tables), or if the parents are just holders of common information that will only be visible through the child models."
+    },
+    "target": {
+      "other": "Det enda du behöver avgöra är om basklasserna ska vara modeller i egen rätt, med egna databastabeller, eller bara innehålla gemensam information som endast blir synlig via underklasserna."
+    },
+    "previous_target": {
+      "other": "Det enda beslut du behöver fatta är om du vill att föräldramodellerna ska vara modeller i sig (med egna databastabeller), eller om föräldrarna bara är innehavare av gemensam information som bara kommer att vara synlig genom barnmodellerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8459f3f0e4392ab0938e5870988184a3:l:sv",
+    "source": {
+      "other": "There are three styles of inheritance that are possible in Django."
+    },
+    "target": {
+      "other": "Django stöder tre typer av arv."
+    },
+    "previous_target": {
+      "other": "Det finns tre olika typer av arv som är möjliga i Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:70606d34ebeb3fd84d230b7cd505d6ac:l:sv",
+    "source": {
+      "other": "Finally, if you only want to modify the Python-level behavior of a model, without changing the models fields in any way, you can use :ref:`proxy-models`."
+    },
+    "target": {
+      "other": "Om du bara vill ändra modellens beteende i Python utan att ändra modellfälten kan du använda :ref:`proxy-modeller`."
+    },
+    "previous_target": {
+      "other": "Slutligen, om du bara vill ändra en modells beteende på Python-nivå utan att ändra modellens fält på något sätt, kan du använda :ref:`proxy-models`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:af06d0f8f93bd9cceb3cd0f553e23186:l:sv",
+    "source": {
+      "other": "Abstract base classes"
+    },
+    "target": {
+      "other": "Abstrakta basklasser"
+    },
+    "previous_target": {
+      "other": "Abstrakta basklasser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:df5aa2a5fb67c00a6af3d7d05f0ed220:l:sv",
+    "source": {
+      "other": "Abstract base classes are useful when you want to put some common information into a number of other models. You write your base class and put ``abstract=True`` in the :ref:`Meta <meta-options>` class. This model will then not be used to create any database table. Instead, when it is used as a base class for other models, its fields will be added to those of the child class."
+    },
+    "target": {
+      "other": "Abstrakta basklasser är användbara när flera modeller ska dela information. Skriv basklassen och ange ``abstract=True`` i klassen :ref:`Meta <meta-options>`. Då skapas ingen databastabell för modellen. När den används som basklass i andra modeller läggs dess fält i stället till i underklassen."
+    },
+    "previous_target": {
+      "other": "Abstrakta basklasser är användbara när du vill lägga in viss gemensam information i ett antal andra modeller. Du skriver din basklass och sätter ``abstract=True`` i :ref:`Meta <meta-options>` klassen. Denna modell kommer då inte att användas för att skapa någon databastabell. Istället, när den används som basklass för andra modeller, kommer dess fält att läggas till fälten i underklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bcd84b5dbd1b9fb94d5e97f96e2f9a8f:l:sv",
+    "source": {
+      "other": "An example::"
+    },
+    "target": {
+      "other": "Exempel::"
+    },
+    "previous_target": {
+      "other": "Ett exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f576d10baefbed9e9bac6fc6ab3a5d81:l:sv",
+    "source": {
+      "other": "The ``Student`` model will have three fields: ``name``, ``age`` and ``home_group``. The ``CommonInfo`` model cannot be used as a normal Django model, since it is an abstract base class. It does not generate a database table or have a manager, and cannot be instantiated or saved directly."
+    },
+    "target": {
+      "other": "Modellen ``Student`` får tre fält: ``name``, ``age`` och ``home_group``. Eftersom ``CommonInfo`` är en abstrakt basklass kan den inte användas som en vanlig Django-modell. Den skapar ingen databastabell och har ingen hanterare. Du kan inte heller skapa eller spara instanser av den direkt."
+    },
+    "previous_target": {
+      "other": "Modellen ``Student`` kommer att ha tre fält: ``name``, ``age`` och ``home_group``. Modellen ``CommonInfo`` kan inte användas som en vanlig Django-modell, eftersom det är en abstrakt basklass. Den genererar inte en databastabell eller har en manager och kan inte instansieras eller sparas direkt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:789bf9700a1f4508595482c697cef638:l:sv",
+    "source": {
+      "other": "Fields inherited from abstract base classes can be overridden with another field or value, or be removed with ``None``."
+    },
+    "target": {
+      "other": "Fält som ärvs från abstrakta basklasser kan ersättas med ett annat fält eller värde, eller tas bort genom att anges som ``None``."
+    },
+    "previous_target": {
+      "other": "Fält som ärvs från abstrakta basklasser kan åsidosättas med ett annat fält eller värde, eller tas bort med ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03077e385a935f2d7702419f7fa72576:l:sv",
+    "source": {
+      "other": "For many uses, this type of model inheritance will be exactly what you want. It provides a way to factor out common information at the Python level, while still only creating one database table per child model at the database level."
+    },
+    "target": {
+      "other": "Den här typen av modellarv passar många användningsområden. Den låter dig samla gemensam information på Python-nivå, samtidigt som databasen bara får en tabell per underklass."
+    },
+    "previous_target": {
+      "other": "För många användningsområden är den här typen av modellarv exakt vad du vill ha. Det ger ett sätt att faktorisera ut gemensam information på Python-nivå, samtidigt som det bara skapas en databastabell per underordnad modell på databasnivå."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf6f9b901c4d5cac76c2b9694b13b638:l:sv",
+    "source": {
+      "other": "``Meta`` inheritance"
+    },
+    "target": {
+      "other": "Ärvning av ``Meta``"
+    },
+    "previous_target": {
+      "other": "``Meta`` arv"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f0dc92a894308a72dc139060db3342fe:l:sv",
+    "source": {
+      "other": "When an abstract base class is created, Django makes any :ref:`Meta <meta-options>` inner class you declared in the base class available as an attribute. If a child class does not declare its own :ref:`Meta <meta-options>` class, it will inherit the parent's :ref:`Meta <meta-options>`. If the child wants to extend the parent's :ref:`Meta <meta-options>` class, it can subclass it. For example::"
+    },
+    "target": {
+      "other": "När Django skapar en abstrakt basklass blir den inre klassen :ref:`Meta <meta-options>` som du deklarerade i basklassen tillgänglig som ett attribut. Om underklassen inte deklarerar en egen :ref:`Meta <meta-options>` ärver den basklassens. Underklassen kan ärva och utöka basklassens :ref:`Meta <meta-options>` genom att underklassa den. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När en abstrakt basklass skapas gör Django alla :ref:`Meta <meta-options>` innerklasser som du deklarerat i basklassen tillgängliga som attribut. Om en underordnad klass inte deklarerar sin egen :ref:`Meta <meta-options>`-klass, kommer den att ärva förälderns :ref:`Meta <meta-options>`. Om barnet vill utöka förälderns :ref:`Meta <meta-options>`-klass kan det subklassa den. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:802b5632daefff51c92638f7100f345a:l:sv",
+    "source": {
+      "other": "Django does make one adjustment to the :ref:`Meta <meta-options>` class of an abstract base class: before installing the :ref:`Meta <meta-options>` attribute, it sets ``abstract=False``. This means that children of abstract base classes don't automatically become abstract classes themselves. To make an abstract base class that inherits from another abstract base class, you need to explicitly set ``abstract=True`` on the child."
+    },
+    "target": {
+      "other": "Django ändrar klassen :ref:`Meta <meta-options>` i en abstrakt basklass: innan attributet :ref:`Meta <meta-options>` installeras sätts ``abstract=False``. Underklasser till abstrakta basklasser blir alltså inte automatiskt abstrakta. Om en abstrakt basklass ska ärva från en annan abstrakt basklass måste du uttryckligen ange ``abstract=True`` i underklassen."
+    },
+    "previous_target": {
+      "other": "Django gör en justering av klassen :ref:`Meta <meta-options>` för en abstrakt basklass: innan attributet :ref:`Meta <meta-options>` installeras, sätts ``abstract=False``. Detta innebär att barn till abstrakta basklasser inte automatiskt blir abstrakta klasser själva. För att skapa en abstrakt basklass som ärver från en annan abstrakt basklass måste du uttryckligen ställa in ``abstract=True`` på barnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:04ef44705f8d2304a1361b3b0361e982:l:sv",
+    "source": {
+      "other": "Some attributes won't make sense to include in the :ref:`Meta <meta-options>` class of an abstract base class. For example, including ``db_table`` would mean that all the child classes (the ones that don't specify their own :ref:`Meta <meta-options>`) would use the same database table, which is almost certainly not what you want."
+    },
+    "target": {
+      "other": "Vissa attribut passar inte i klassen :ref:`Meta <meta-options>` för en abstrakt basklass. Om du till exempel anger ``db_table`` använder alla underklasser som saknar en egen :ref:`Meta <meta-options>` samma databastabell. Det är nästan säkert inte vad du vill."
+    },
+    "previous_target": {
+      "other": "Vissa attribut är inte meningsfulla att inkludera i :ref:`Meta <meta-options>`-klassen för en abstrakt basklass. Att inkludera ``db_table`` skulle till exempel innebära att alla underordnade klasser (de som inte anger sin egen :ref:`Meta <meta-options>`) skulle använda samma databastabell, vilket nästan säkert inte är vad du vill."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:acb6bae2e80b2b6a0288f193b6778275:l:sv",
+    "source": {
+      "other": "Due to the way Python inheritance works, if a child class inherits from multiple abstract base classes, only the :ref:`Meta <meta-options>` options from the first listed class will be inherited by default. To inherit :ref:`Meta <meta-options>` options from multiple abstract base classes, you must explicitly declare the :ref:`Meta <meta-options>` inheritance. For example::"
+    },
+    "target": {
+      "other": "På grund av hur arv fungerar i Python ärvs som standard bara alternativen i :ref:`Meta <meta-options>` från den först angivna basklassen när en underklass ärver från flera abstrakta basklasser. Om du vill ärva alternativ från flera sådana klasser måste du uttryckligen ange hur :ref:`Meta <meta-options>` ska ärvas. Till exempel::"
+    },
+    "previous_target": {
+      "other": "På grund av hur Python-arvet fungerar, om en underordnad klass ärver från flera abstrakta basklasser, kommer endast :ref:`Meta <meta-options>`-alternativen från den första listade klassen att ärvas som standard. För att ärva :ref:`Meta <meta-options>`-alternativ från flera abstrakta basklasser måste du uttryckligen deklarera :ref:`Meta <meta-options>`-arvet. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5df8d5da8a6a4acd4de953728d7345f1:l:sv",
+    "source": {
+      "other": "Be careful with ``related_name`` and ``related_query_name``"
+    },
+    "target": {
+      "other": "Var försiktig med ``related_name`` och ``related_query_name``"
+    },
+    "previous_target": {
+      "other": "Var försiktig med ``related_name`` och ``related_query_name``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7032338d89d2ae483323953cbd915791:l:sv",
+    "source": {
+      "other": "If you are using :attr:`~django.db.models.ForeignKey.related_name` or :attr:`~django.db.models.ForeignKey.related_query_name` on a ``ForeignKey`` or ``ManyToManyField``, you must always specify a *unique* reverse name and query name for the field. This would normally cause a problem in abstract base classes, since the fields on this class are included into each of the child classes, with exactly the same values for the attributes (including :attr:`~django.db.models.ForeignKey.related_name` and :attr:`~django.db.models.ForeignKey.related_query_name`) each time."
+    },
+    "target": {
+      "other": "Om du använder :attr:`~django.db.models.ForeignKey.related_name` eller :attr:`~django.db.models.ForeignKey.related_query_name` i ett ``ForeignKey``- eller ``ManyToManyField`` måste du ange ett *unikt* omvänt namn och frågenamn för fältet. Det kan orsaka problem i abstrakta basklasser, eftersom fälten kopieras till varje underklass med samma attributvärden, inklusive :attr:`~django.db.models.ForeignKey.related_name` och :attr:`~django.db.models.ForeignKey.related_query_name`."
+    },
+    "previous_target": {
+      "other": "Om du använder :attr:`~django.db.models.ForeignKey.related_name` eller :attr:`~django.db.models.ForeignKey.related_query_name` på en ``ForeignKey`` eller ``ManyToManyField``, måste du alltid ange ett *unikt* omvänt namn och frågenamn för fältet. Detta skulle normalt orsaka problem i abstrakta basklasser, eftersom fälten i denna klass ingår i var och en av underordnade klasser, med exakt samma värden för attributen (inklusive :attr:`~django.db.models.ForeignKey.related_name` och :attr:`~django.db.models.ForeignKey.related_query_name`) varje gång."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b7837d999970fe1a34367c25a64ecc9:l:sv",
+    "source": {
+      "other": "To work around this problem, when you are using :attr:`~django.db.models.ForeignKey.related_name` or :attr:`~django.db.models.ForeignKey.related_query_name` in an abstract base class (only), part of the value should contain ``'%(app_label)s'`` and ``'%(class)s'``."
+    },
+    "target": {
+      "other": "När du använder :attr:`~django.db.models.ForeignKey.related_name` eller :attr:`~django.db.models.ForeignKey.related_query_name` i en abstrakt basklass kan du lösa problemet genom att låta en del av värdet innehålla ``'%(app_label)s'`` och ``'%(class)s'``."
+    },
+    "previous_target": {
+      "other": "För att lösa detta problem, när du använder :attr:`~django.db.models.ForeignKey.related_name` eller :attr:`~django.db.models.ForeignKey.related_query_name` i en abstrakt basklass (endast), bör en del av värdet innehålla ``'%(app_label)s'`` och ``'%(class)s'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb2dfa6a7956a567dc5386d33e0170b2:l:sv",
+    "source": {
+      "other": "``'%(class)s'`` is replaced by the lowercased name of the child class that the field is used in."
+    },
+    "target": {
+      "other": "``'%(class)s'`` ersätts med namnet, skrivet med gemener, på underklassen där fältet används."
+    },
+    "previous_target": {
+      "other": "``'%(class)s'`` ersätts av namnet med gemener på den underordnade klass som fältet används i."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:48bc64c39624b6b7c606930135454b90:l:sv",
+    "source": {
+      "other": "For example, given an app ``common/models.py``::"
+    },
+    "target": {
+      "other": "Anta till exempel att appen har filen ``common/models.py``::"
+    },
+    "previous_target": {
+      "other": "Till exempel, med en app ``common/models.py``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:561c40af0f9edfc01b589a1924a5b618:l:sv",
+    "source": {
+      "other": "Along with another app ``rare/models.py``::"
+    },
+    "target": {
+      "other": "och att en annan app har filen ``rare/models.py``::"
+    },
+    "previous_target": {
+      "other": "Tillsammans med en annan app ``rare/models.py``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e1adb39cec3a6978e93ba38a901ba645:l:sv",
+    "source": {
+      "other": "The reverse name of the ``common.ChildA.m2m`` field will be ``common_childa_related`` and the reverse query name will be ``common_childas``. The reverse name of the ``common.ChildB.m2m`` field will be ``common_childb_related`` and the reverse query name will be ``common_childbs``. Finally, the reverse name of the ``rare.ChildB.m2m`` field will be ``rare_childb_related`` and the reverse query name will be ``rare_childbs``. It's up to you how you use the ``'%(class)s'`` and ``'%(app_label)s'`` portion to construct your related name or related query name but if you forget to use it, Django will raise errors when you perform system checks (or run :djadmin:`migrate`)."
+    },
+    "target": {
+      "other": "Det omvända namnet för fältet ``common.ChildA.m2m`` blir ``common_childa_related`` och det omvända frågenamnet blir ``common_childas``. För ``common.ChildB.m2m`` blir namnen ``common_childb_related`` respektive ``common_childbs``. För ``rare.ChildB.m2m`` blir de ``rare_childb_related`` respektive ``rare_childbs``. Du avgör själv hur ``'%(class)s'`` och ``'%(app_label)s'`` används för att skapa namn på relaterade objekt och frågor. Om du glömmer dem rapporterar Django fel vid systemkontroller eller när du kör :djadmin:`migrate`."
+    },
+    "previous_target": {
+      "other": "Det omvända namnet på fältet ``common.ChildA.m2m`` kommer att vara ``common_childa_related`` och det omvända frågenamnet kommer att vara ``common_childas``. Det omvända namnet på fältet ``common.ChildB.m2m`` kommer att vara ``common_childb_related`` och det omvända frågenamnet kommer att vara ``common_childbs``. Slutligen kommer det omvända namnet på fältet ``rare.ChildB.m2m`` att vara ``rare_childb_related`` och det omvända frågenamnet kommer att vara ``rare_childbs``. Det är upp till dig hur du använder ``'%(class)s'`` och ``'%(app_label)s'``-delen för att konstruera ditt relaterade namn eller relaterade frågenamn, men om du glömmer att använda det kommer Django att göra fel när du utför systemkontroller (eller kör :djadmin:`migrate`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:286b73c685d77fd02583f156f78a2cff:l:sv",
+    "source": {
+      "other": "If you don't specify a :attr:`~django.db.models.ForeignKey.related_name` attribute for a field in an abstract base class, the default reverse name will be the name of the child class followed by ``'_set'``, just as it normally would be if you'd declared the field directly on the child class. For example, in the above code, if the :attr:`~django.db.models.ForeignKey.related_name` attribute was omitted, the reverse name for the ``m2m`` field would be ``childa_set`` in the ``ChildA`` case and ``childb_set`` for the ``ChildB`` field."
+    },
+    "target": {
+      "other": "Om du inte anger attributet :attr:`~django.db.models.ForeignKey.related_name` för ett fält i en abstrakt basklass blir standardnamnet för den omvända relationen underklassens namn följt av ``'_set'``. Det fungerar som om fältet hade deklarerats direkt i underklassen. Om attributet :attr:`~django.db.models.ForeignKey.related_name` utelämnades i koden ovan skulle det omvända namnet för fältet ``m2m`` vara ``childa_set`` för ``ChildA`` och ``childb_set`` för ``ChildB``."
+    },
+    "previous_target": {
+      "other": "Om du inte anger ett :attr:`~django.db.models.ForeignKey.related_name`-attribut för ett fält i en abstrakt basklass, kommer standardomvändningsnamnet att vara namnet på underklassen följt av ``'_set'``, precis som det normalt skulle vara om du hade deklarerat fältet direkt på underklassen. Till exempel, i ovanstående kod, om attributet :attr:`~django.db.models.ForeignKey.related_name` utelämnades, skulle det omvända namnet för fältet ``m2m`` vara ``childa_set`` i fallet ``ChildA`` och ``childb_set`` för fältet ``ChildB``."
+    },
+    "readback_verified": true
   }
 ]
