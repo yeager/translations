@@ -233300,5 +233300,239 @@
       "other": "Ogiltig sida (%(page_number)s): %(message)s"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:035c2e6189c855744738378c5e23ad9a:l:sv",
+    "source": {
+      "other": "If your view is not rendering a template containing the :ttag:`csrf_token` template tag, Django might not set the CSRF token cookie. This is common in cases where forms are dynamically added to the page. To address this case, Django provides a view decorator which forces setting of the cookie: :func:`~django.views.decorators.csrf.ensure_csrf_cookie`."
+    },
+    "target": {
+      "other": "Om vyn inte renderar någon mall som innehåller malltaggen :ttag:`csrf_token` kanske Django inte sätter CSRF-tokenkakan. Det är vanligt när formulär läggs till dynamiskt på sidan. För sådana fall tillhandahåller Django vydekoratorn :func:`~django.views.decorators.csrf.ensure_csrf_cookie`, som tvingar Django att sätta kakan."
+    },
+    "previous_target": {
+      "other": "Om din vy inte renderar en mall som innehåller :ttag:`csrf_token` malltagg, kanske Django inte ställer in CSRF-token-cookien. Detta är vanligt i fall där formulär dynamiskt läggs till på sidan. För att ta itu med detta fall tillhandahåller Django en vydekorator som tvingar inställningen av cookien: :func:`~django.views.decorators.csrf.ensure_csrf_cookie`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3c6eeb3ff90a5d11dbf04d626d222efd:l:sv",
+    "source": {
+      "other": "Acquiring the token if :setting:`CSRF_USE_SESSIONS` or :setting:`CSRF_COOKIE_HTTPONLY` is ``True``"
+    },
+    "target": {
+      "other": "Hämta token om :setting:`CSRF_USE_SESSIONS` eller :setting:`CSRF_COOKIE_HTTPONLY` är ``True``"
+    },
+    "previous_target": {
+      "other": "Förvärvar token om :setting:`CSRF_USE_SESSIONS` eller :setting:`CSRF_COOKIE_HTTPONLY` är ``True``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:13985e75456298c6f589cb7649a32847:l:sv",
+    "source": {
+      "other": "If you activate :setting:`CSRF_USE_SESSIONS` or :setting:`CSRF_COOKIE_HTTPONLY`, you must include the CSRF token in your HTML and read the token from the DOM with JavaScript:"
+    },
+    "target": {
+      "other": "Om du aktiverar :setting:`CSRF_USE_SESSIONS` eller :setting:`CSRF_COOKIE_HTTPONLY` måste du ta med CSRF-token i HTML-koden och läsa den från DOM med JavaScript:"
+    },
+    "previous_target": {
+      "other": "Om du aktiverar :setting:`CSRF_USE_SESSIONS` eller :setting:`CSRF_COOKIE_HTTPONLY` måste du inkludera CSRF-token i din HTML och läsa token från DOM med JavaScript:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cf5436f7933f3e7cf1bd9c7fb5e4a05c:l:sv",
+    "source": {
+      "other": "Using CSRF protection in Jinja2 templates"
+    },
+    "target": {
+      "other": "Använda CSRF-skydd i Jinja2-mallar"
+    },
+    "previous_target": {
+      "other": "Använda CSRF-skydd i Jinja2-mallar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6357182f54d88e733a5a18e07d6cd746:l:sv",
+    "source": {
+      "other": "Django's :class:`~django.template.backends.jinja2.Jinja2` template backend adds ``{{ csrf_input }}`` to the context of all templates which is equivalent to ``{% csrf_token %}`` in the Django template language. For example:"
+    },
+    "target": {
+      "other": "Djangos mallbackend :class:`~django.template.backends.jinja2.Jinja2` lägger till ``{{ csrf_input }}`` i alla mallars kontext. Det motsvarar ``{% csrf_token %}`` i Djangos mallspråk. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Djangos :class:`~django.template.backends.jinja2.Jinja2` mallbackend lägger till ``{{ csrf_input }}`` i kontexten för alla mallar, vilket motsvarar ``{% csrf_token %}`` i Djangos mallspråk. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0733c434cbc262df52b7d1b8c738e5f9:l:sv",
+    "source": {
+      "other": "Using the decorator method"
+    },
+    "target": {
+      "other": "Använda dekoratormetoden"
+    },
+    "previous_target": {
+      "other": "Använda dekorationsmetoden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a9a0660c7dd29a0e6a128db171a3f714:l:sv",
+    "source": {
+      "other": "Rather than adding ``CsrfViewMiddleware`` as a blanket protection, you can use the :func:`~django.views.decorators.csrf.csrf_protect` decorator, which has exactly the same functionality, on particular views that need the protection. It must be used **both** on views that insert the CSRF token in the output, and on those that accept the POST form data. (These are often the same view function, but not always)."
+    },
+    "target": {
+      "other": "I stället för att lägga till ``CsrfViewMiddleware`` som ett generellt skydd kan du använda dekoratorn :func:`~django.views.decorators.csrf.csrf_protect` på de vyer som behöver skydd. Den har samma funktion som mellanprogrammet och måste användas både på vyer som infogar CSRF-token i svaret och på vyer som tar emot POST-formulärdata. (Ofta är det samma vyfunktion, men inte alltid.)"
+    },
+    "previous_target": {
+      "other": "I stället för att lägga till ``CsrfViewMiddleware`` som ett allmänt skydd kan du använda :func:`~django.views.decorators.csrf.csrf_protect`-dekoratorn, som har exakt samma funktionalitet, på särskilda vyer som behöver skyddet. Den måste användas **både** på vyer som infogar CSRF-token i utdata och på de som accepterar POST-formulärdata. (Dessa är ofta samma vyfunktion, men inte alltid)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d80a293466b63e9f126d5749f79b709d:l:sv",
+    "source": {
+      "other": "Use of the decorator by itself is **not recommended**, since if you forget to use it, you will have a security hole. The 'belt and braces' strategy of using both is fine, and will incur minimal overhead."
+    },
+    "target": {
+      "other": "Det rekommenderas **inte** att använda dekoratorn ensam, eftersom det uppstår en säkerhetslucka om du glömmer att använda den. Det går bra att använda båda skydden; den extra belastningen blir minimal."
+    },
+    "previous_target": {
+      "other": "Det är **inte att rekommendera** att använda dekoratorn ensam, eftersom det finns ett säkerhetshål om man glömmer att använda den. Strategin med att använda båda är bra och medför minimalt med overhead."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:76ffed272cbe6604b6ff5646d306d5b7:l:sv",
+    "source": {
+      "other": "Handling rejected requests"
+    },
+    "target": {
+      "other": "Hantering av nekade begäranden"
+    },
+    "previous_target": {
+      "other": "Hantering av avvisade förfrågningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dd0e9ee912f59495a57d79eed64c7f38:l:sv",
+    "source": {
+      "other": "By default, a '403 Forbidden' response is sent to the user if an incoming request fails the checks performed by ``CsrfViewMiddleware``. This should usually only be seen when there is a genuine Cross Site Request Forgery, or when, due to a programming error, the CSRF token has not been included with a POST form."
+    },
+    "target": {
+      "other": "Som standard skickas svaret \"403 Forbidden\" till användaren om en inkommande begäran inte klarar kontrollerna i ``CsrfViewMiddleware``. Det bör bara inträffa vid ett verkligt CSRF-angrepp eller om ett programmeringsfel gör att CSRF-token saknas i ett POST-formulär."
+    },
+    "previous_target": {
+      "other": "Som standard skickas ett \"403 Forbidden\"-svar till användaren om en inkommande begäran inte klarar de kontroller som utförs av ``CsrfViewMiddleware``. Detta bör vanligtvis bara ses när det finns en äkta Cross Site Request Forgery, eller när CSRF-token på grund av ett programmeringsfel inte har inkluderats i ett POST-formulär."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bca5cf8321850fcea29e4c1f67a29330:l:sv",
+    "source": {
+      "other": "The error page, however, is not very friendly, so you may want to provide your own view for handling this condition. To do this, set the :setting:`CSRF_FAILURE_VIEW` setting."
+    },
+    "target": {
+      "other": "Felsidan är dock inte särskilt användarvänlig. Du kan därför vilja ange en egen vy för att hantera detta. Ange i så fall inställningen :setting:`CSRF_FAILURE_VIEW`."
+    },
+    "previous_target": {
+      "other": "Felsidan är dock inte särskilt användarvänlig, så du kanske vill skapa en egen vy för att hantera detta tillstånd. Detta gör du genom att ange inställningen :setting:`CSRF_FAILURE_VIEW`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:30e98ddc6f6e8b480a5368dd645628b8:l:sv",
+    "source": {
+      "other": "CSRF failures are logged as warnings to the :ref:`django.security.csrf <django-security-logger>` logger."
+    },
+    "target": {
+      "other": "CSRF-fel loggas som varningar via loggern :ref:`django.security.csrf <django-security-logger>`. "
+    },
+    "previous_target": {
+      "other": "CSRF-misslyckanden loggas som varningar till loggern :ref:`django.security.csrf <django-security-logger>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7f74203efc921ee282d63d525932f07e:l:sv",
+    "source": {
+      "other": "Using CSRF protection with caching"
+    },
+    "target": {
+      "other": "Använda CSRF-skydd med cachelagring"
+    },
+    "previous_target": {
+      "other": "Använda CSRF-skydd med cachelagring"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f2f55f9dbc69f3cb26718a4343c2220e:l:sv",
+    "source": {
+      "other": "If the :ttag:`csrf_token` template tag is used by a template (or the ``get_token`` function is called some other way), ``CsrfViewMiddleware`` will add a cookie and a ``Vary: Cookie`` header to the response. This means that the middleware will play well with the cache middleware if it is used as instructed (``UpdateCacheMiddleware`` goes before all other middleware)."
+    },
+    "target": {
+      "other": "Om en mall använder malltaggen :ttag:`csrf_token` (eller om funktionen ``get_token`` anropas på annat sätt) lägger ``CsrfViewMiddleware`` till en kaka och rubriken ``Vary: Cookie`` i svaret. Mellanprogrammet fungerar då tillsammans med cachemellanprogrammet, om det används enligt anvisningarna (``UpdateCacheMiddleware`` ska ligga före alla andra mellanprogram)."
+    },
+    "previous_target": {
+      "other": "Om malltaggen :ttag:`csrf_token` används av en mall (eller om funktionen ``get_token`` anropas på något annat sätt), kommer ``CsrfViewMiddleware`` att lägga till en cookie och en ``Vary: Cookie`` till svaret. Detta innebär att mellanvaran kommer att fungera bra tillsammans med cache-mellanvaran om den används enligt instruktionerna (``UpdateCacheMiddleware`` går före alla andra mellanvaror)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fc59fc094951acc0d987c4cd847d2ce6:l:sv",
+    "source": {
+      "other": "However, if you use cache decorators on individual views, the CSRF middleware will not yet have been able to set the Vary header or the CSRF cookie, and the response will be cached without either one. In this case, on any views that will require a CSRF token to be inserted you should use the :func:`django.views.decorators.csrf.csrf_protect` decorator first::"
+    },
+    "target": {
+      "other": "Om du däremot använder cachedekoratorer på enskilda vyer har CSRF-mellanprogrammet ännu inte hunnit lägga till ``Vary``-rubriken eller CSRF-kakan. Svaret cachelagras då utan någon av dem. På vyer där en CSRF-token ska infogas bör du i så fall använda dekoratorn :func:`django.views.decorators.csrf.csrf_protect` först::"
+    },
+    "previous_target": {
+      "other": "Men om du använder cachedekoratorer på enskilda vyer kommer CSRF-mellanvaran ännu inte att ha kunnat ställa in Vary-huvudet eller CSRF-cookien, och svaret kommer att cachas utan någon av dem. I det här fallet bör du på alla vyer som kräver att en CSRF-token infogas använda :func:`django.views.decorators.csrf.csrf_protect`-dekoratorn först::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5a65031a2d299f3e6fe9b385d69e30c9:l:sv",
+    "source": {
+      "other": "If you are using class-based views, you can refer to :ref:`Decorating class-based views<decorating-class-based-views>`."
+    },
+    "target": {
+      "other": "Om du använder klassbaserade vyer kan du läsa :ref:`Dekorera klassbaserade vyer<decorating-class-based-views>`."
+    },
+    "previous_target": {
+      "other": "Om du använder klassbaserade vyer kan du läsa :ref:`Dekorera klassbaserade vyer<decorating-class-based-views>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ebde43bd25d8517bb9b4a0e975f38ac3:l:sv",
+    "source": {
+      "other": "Testing and CSRF protection"
+    },
+    "target": {
+      "other": "Testning och CSRF-skydd"
+    },
+    "previous_target": {
+      "other": "Testning och CSRF-skydd"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cac89b6709b530cd58911d68d12b00f8:l:sv",
+    "source": {
+      "other": "The ``CsrfViewMiddleware`` will usually be a big hindrance to testing view functions, due to the need for the CSRF token which must be sent with every POST request. For this reason, Django's HTTP client for tests has been modified to set a flag on requests which relaxes the middleware and the ``csrf_protect`` decorator so that they no longer rejects requests. In every other respect (e.g. sending cookies etc.), they behave the same."
+    },
+    "target": {
+      "other": "``CsrfViewMiddleware`` gör det ofta mycket svårare att testa vyfunktioner, eftersom varje POST-begäran måste innehålla en CSRF-token. Därför har Djangos HTTP-testklient ändrats så att den sätter en flagga på begäranden. Flaggan gör ``CsrfViewMiddleware`` och dekoratorn ``csrf_protect`` mindre strikta, så att de inte avvisar begäranden. I alla andra avseenden, till exempel när det gäller kakor, fungerar de som vanligt."
+    },
+    "previous_target": {
+      "other": "``CsrfViewMiddleware`` kommer vanligtvis att vara ett stort hinder för att testa vyfunktioner, på grund av behovet av CSRF-token som måste skickas med varje POST-begäran. Av denna anledning har Djangos HTTP-klient för tester modifierats för att ställa in en flagga på förfrågningar som slappnar av mellanvaran och dekoratorn ``csrf_protect`` så att de inte längre avvisar förfrågningar. I alla andra avseenden (t.ex. skicka cookies etc.) beter de sig likadant."
+    },
+    "readback_verified": true
   }
 ]
