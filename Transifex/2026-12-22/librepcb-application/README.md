@@ -14,7 +14,7 @@ Live Transifex resource: LibrePCB Application / `librepcb` (`o:librepcb:p:librep
 
 ## Checks
 
-- `l10n-lint`: 3,605 entries, 0 errors, 3 warnings. The two missing-shortcut warnings are false positives because their source strings contain no shortcut marker. The punctuation warning is a false positive on the intentional `:-(` emoticon, present in both source and Swedish.
+- `l10n-lint`: 3,605 entries, 0 errors, 4 warnings. The three missing-shortcut warnings are false positives because their source strings contain no shortcut marker (`&&` is a literal ampersand in “Pick&&Place”). The punctuation warning is a false positive on the intentional `:-(` emoticon, present in both source and Swedish.
 - `svlang skrivregler`: no findings.
 - `svlang svengelska`: no anglicisms found.
 - `svlang consistency`: no inconsistencies found.
