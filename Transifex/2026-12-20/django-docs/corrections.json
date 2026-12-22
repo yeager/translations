@@ -173299,5 +173299,330 @@
       "other": "Hur klasserna ``Manager`` fungerar finns dokumenterat i :doc:`/topics/db/queries`; detta dokument tar specifikt upp modellalternativ som anpassar ``Manager`` beteende."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e882a5329d0de0e99aa9656d9a5d7f7:l:sv",
+    "source": {
+      "other": "Manager names"
+    },
+    "target": {
+      "other": "Namn på hanterare"
+    },
+    "previous_target": {
+      "other": "Namn på chefer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:25e6ca852ab496d1987e2eadad708b57:l:sv",
+    "source": {
+      "other": "By default, Django adds a ``Manager`` with the name ``objects`` to every Django model class. However, if you want to use ``objects`` as a field name, or if you want to use a name other than ``objects`` for the ``Manager``, you can rename it on a per-model basis. To rename the ``Manager`` for a given class, define a class attribute of type ``models.Manager()`` on that model. For example::"
+    },
+    "target": {
+      "other": "Som standard lägger Django till en ``Manager`` med namnet ``objects`` i varje Django-modellklass. Om du vill använda ``objects`` som fältnamn eller ge hanteraren ett annat namn kan du byta namn på den för en enskild modell. Definiera då ett klassattribut av typen ``models.Manager()`` i modellen. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Som standard lägger Django till en ``Manager`` med namnet ``objects`` till varje Django modellklass. Men om du vill använda ``objects`` som fältnamn, eller om du vill använda ett annat namn än ``objects`` för ``Manager``, kan du byta namn på den per modell. Om du vill byta namn på ``Manager`` för en viss klass definierar du ett klassattribut av typen ``models.Manager()`` för den modellen. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1bbd7f50a98b25e75d3199679e8a6694:l:sv",
+    "source": {
+      "other": "Using this example model, ``Person.objects`` will generate an ``AttributeError`` exception, but ``Person.people.all()`` will provide a list of all ``Person`` objects."
+    },
+    "target": {
+      "other": "Med den här modellen utlöser ``Person.objects`` undantaget ``AttributeError``, medan ``Person.people.all()`` returnerar en lista över alla ``Person``-objekt."
+    },
+    "previous_target": {
+      "other": "Med hjälp av denna exempelmodell kommer ``Person.objects`` att generera ett ``AttributeError`` undantag, men ``Person.people.all()`` kommer att ge en lista över alla ``Person`` objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc4ec1cde0cd251cfe8c1333d2f52e21:l:sv",
+    "source": {
+      "other": "Custom managers"
+    },
+    "target": {
+      "other": "Anpassade hanterare"
+    },
+    "previous_target": {
+      "other": "Anpassade chefer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03993c63ebd804719c64062e39be6ea4:l:sv",
+    "source": {
+      "other": "You can use a custom ``Manager`` in a particular model by extending the base ``Manager`` class and instantiating your custom ``Manager`` in your model."
+    },
+    "target": {
+      "other": "Du kan använda en anpassad ``Manager`` i en viss modell genom att utöka basklassen ``Manager`` och skapa en instans av den anpassade hanteraren i modellen."
+    },
+    "previous_target": {
+      "other": "Du kan använda en anpassad ``Manager`` i en viss modell genom att utöka basklassen ``Manager`` och instansiera din anpassade ``Manager`` i din modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf75b923cfbec554f58d1a410c9f7497:l:sv",
+    "source": {
+      "other": "There are two reasons you might want to customize a ``Manager``: to add extra ``Manager`` methods, and/or to modify the initial ``QuerySet`` the ``Manager`` returns."
+    },
+    "target": {
+      "other": "Det finns två skäl att anpassa en ``Manager``: du kan lägga till metoder i hanteraren eller ändra den ursprungliga ``QuerySet`` som den returnerar."
+    },
+    "previous_target": {
+      "other": "Det finns två anledningar till att du vill anpassa en ``Manager``: att lägga till extra ``Manager``-metoder och/eller att ändra den första ``QuerySet`` som ``Manager`` returnerar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9d595d9f361d2d95c73443055d02037:l:sv",
+    "source": {
+      "other": "Adding extra manager methods"
+    },
+    "target": {
+      "other": "Lägga till metoder i en hanterare"
+    },
+    "previous_target": {
+      "other": "Lägga till extra förvaltningsmetoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:339987921a9ad3ff177629c8bbc0241e:l:sv",
+    "source": {
+      "other": "Adding extra ``Manager`` methods is the preferred way to add \"table-level\" functionality to your models. (For \"row-level\" functionality -- i.e., functions that act on a single instance of a model object -- use :ref:`Model methods <model-methods>`, not custom ``Manager`` methods.)"
+    },
+    "target": {
+      "other": "Att lägga till metoder i en ``Manager`` är det rekommenderade sättet att tillföra funktioner på ”tabellnivå” i modellerna. För funktioner på ”radnivå”, det vill säga sådana som arbetar med en enskild instans av en modell, använder du :ref:`modellmetoder <model-methods>` i stället för anpassade ``Manager``-metoder."
+    },
+    "previous_target": {
+      "other": "Att lägga till extra ``Manager``-metoder är det bästa sättet att lägga till funktionalitet på \"tabellnivå\" i dina modeller. (För funktioner på \"radnivå\", dvs. funktioner som verkar på en enda instans av ett modellobjekt, ska du använda :ref:`Model methods <model-methods>`, inte anpassade ``Manager``-metoder)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8070712a3b6147d2ad7662f9904e6d44:l:sv",
+    "source": {
+      "other": "For example, this custom ``Manager`` adds a method ``with_counts()``::"
+    },
+    "target": {
+      "other": "Den här anpassade ``Manager`` lägger till metoden ``with_counts()``::"
+    },
+    "previous_target": {
+      "other": "Till exempel lägger den här anpassade ``Manager`` till en metod ``with_counts()``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:85534518edbf91ca2311a17f734542e3:l:sv",
+    "source": {
+      "other": "With this example, you'd use ``OpinionPoll.objects.with_counts()`` to get a ``QuerySet`` of ``OpinionPoll`` objects with the extra ``num_responses`` attribute attached."
+    },
+    "target": {
+      "other": "Med exemplet kan du anropa ``OpinionPoll.objects.with_counts()`` för att få en ``QuerySet`` med ``OpinionPoll``-objekt som har det extra attributet ``num_responses``."
+    },
+    "previous_target": {
+      "other": "I det här exemplet skulle du använda ``OpinionPoll.objects.with_counts()`` för att få en ``QuerySet`` av ``OpinionPoll``-objekt med det extra attributet ``num_responses``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf5e0f57ed51dd0d647ce97af12665ea:l:sv",
+    "source": {
+      "other": "A custom ``Manager`` method can return anything you want. It doesn't have to return a ``QuerySet``."
+    },
+    "target": {
+      "other": "En anpassad ``Manager``-metod kan returnera vad som helst. Den behöver inte returnera en ``QuerySet``."
+    },
+    "previous_target": {
+      "other": "En anpassad ``Manager``-metod kan returnera vad du vill. Den behöver inte returnera en ``QuerySet``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:136cc87de53a32fd8f9806b41076d110:l:sv",
+    "source": {
+      "other": "Another thing to note is that ``Manager`` methods can access ``self.model`` to get the model class to which they're attached."
+    },
+    "target": {
+      "other": "Observera också att ``Manager``-metoder kan använda ``self.model`` för att hämta modellklassen de tillhör."
+    },
+    "previous_target": {
+      "other": "En annan sak att notera är att ``Manager``-metoder kan komma åt ``self.model`` för att hämta den modellklass som de är kopplade till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6e3ea3f038b992fdf0d4a489fc10294c:l:sv",
+    "source": {
+      "other": "Modifying a manager's initial ``QuerySet``"
+    },
+    "target": {
+      "other": "Ändra en hanterares ursprungliga ``QuerySet``"
+    },
+    "previous_target": {
+      "other": "Ändra en chefs initiala ``QuerySet``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7ba1473d3e605de5c204bf454126db59:l:sv",
+    "source": {
+      "other": "A ``Manager``’s base ``QuerySet`` returns all objects in the system. For example, using this model::"
+    },
+    "target": {
+      "other": "En ``Manager`` har en bas-``QuerySet`` som returnerar alla objekt i systemet. Med följande modell::"
+    },
+    "previous_target": {
+      "other": "En ``Manager``'s bas ``QuerySet`` returnerar alla objekt i systemet. Till exempel, med hjälp av denna modell::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4417d0714ea64bc2d349c96ce925e6a8:l:sv",
+    "source": {
+      "other": "...the statement ``Book.objects.all()`` will return all books in the database."
+    },
+    "target": {
+      "other": "...returnerar satsen ``Book.objects.all()`` alla böcker i databasen."
+    },
+    "previous_target": {
+      "other": "...kommer uttalandet ``Book.objects.all()`` att returnera alla böcker i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb6aa1a197fcc5f60df9707c1d42a609:l:sv",
+    "source": {
+      "other": "You can override a ``Manager``’s base ``QuerySet`` by overriding the ``Manager.get_queryset()`` method. ``get_queryset()`` should return a ``QuerySet`` with the properties you require."
+    },
+    "target": {
+      "other": "Du kan anpassa en ``Manager``s bas-``QuerySet`` genom att åsidosätta metoden ``Manager.get_queryset()``. Metoden ska returnera en ``QuerySet`` med de egenskaper du behöver."
+    },
+    "previous_target": {
+      "other": "Du kan åsidosätta en ``Manager``'s bas ``QuerySet`` genom att åsidosätta metoden ``Manager.get_queryset()``. ``get_queryset()`` bör returnera en ``QuerySet`` med de egenskaper du behöver."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c36f174161ccac1f7e90111c483e7a7:l:sv",
+    "source": {
+      "other": "For example, the following model has *two* ``Manager``\\s -- one that returns all objects, and one that returns only the books by Roald Dahl::"
+    },
+    "target": {
+      "other": "Följande modell har till exempel *två* ``Manager``-instanser: en som returnerar alla objekt och en som bara returnerar böcker av Roald Dahl::"
+    },
+    "previous_target": {
+      "other": "Till exempel har följande modell *två* ``Manager`` - en som returnerar alla objekt och en som bara returnerar böckerna av Roald Dahl::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bd0107c21284ccf62d9f812e760b5b66:l:sv",
+    "source": {
+      "other": "With this sample model, ``Book.objects.all()`` will return all books in the database, but ``Book.dahl_objects.all()`` will only return the ones written by Roald Dahl."
+    },
+    "target": {
+      "other": "Med den här modellen returnerar ``Book.objects.all()`` alla böcker i databasen, medan ``Book.dahl_objects.all()`` bara returnerar böcker av Roald Dahl."
+    },
+    "previous_target": {
+      "other": "Med den här exempelmodellen kommer ``Book.objects.all()`` att returnera alla böcker i databasen, men ``Book.dahl_objects.all()`` kommer bara att returnera de som är skrivna av Roald Dahl."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c88d64a9b082e341b8e34f3023cae328:l:sv",
+    "source": {
+      "other": "Because ``get_queryset()`` returns a ``QuerySet`` object, you can use ``filter()``, ``exclude()`` and all the other ``QuerySet`` methods on it. So these statements are all legal::"
+    },
+    "target": {
+      "other": "Eftersom ``get_queryset()`` returnerar ett ``QuerySet``-objekt kan du använda ``filter()``, ``exclude()`` och alla andra ``QuerySet``-metoder på det. Alla följande satser är alltså giltiga::"
+    },
+    "previous_target": {
+      "other": "Eftersom ``get_queryset()`` returnerar ett ``QuerySet``-objekt kan du använda ``filter()``, ``exclude()`` och alla andra ``QuerySet``-metoder på det. Så dessa uttalanden är alla lagliga::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3f6d804518f1859efa140fa947e7ff95:l:sv",
+    "source": {
+      "other": "This example also pointed out another interesting technique: using multiple managers on the same model. You can attach as many ``Manager()`` instances to a model as you'd like. This is a non-repetitive way to define common \"filters\" for your models."
+    },
+    "target": {
+      "other": "Exemplet visar också en annan användbar teknik: att använda flera hanterare för samma modell. Du kan koppla så många ``Manager()``-instanser till en modell du vill. På så sätt kan du definiera vanliga filter för modellerna utan att upprepa kod."
+    },
+    "previous_target": {
+      "other": "Detta exempel visade också på en annan intressant teknik: att använda flera managers på samma modell. Du kan koppla så många ``Manager()``-instanser till en modell som du vill. Detta är ett icke-repetitivt sätt att definiera gemensamma \"filter\" för dina modeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94c7ef7e991ad7a774bd4d20eb7af1b5:l:sv",
+    "source": {
+      "other": "This example allows you to request ``Person.authors.all()``, ``Person.editors.all()``, and ``Person.people.all()``, yielding predictable results."
+    },
+    "target": {
+      "other": "I det här exemplet kan du anropa ``Person.authors.all()``, ``Person.editors.all()`` och ``Person.people.all()`` och få förutsägbara resultat."
+    },
+    "previous_target": {
+      "other": "I det här exemplet kan du begära ``Person.authors.all()``, ``Person.editors.all()`` och ``Person.people.all()``, vilket ger förutsägbara resultat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ee0f2a4a98bbadbe8ed59003910f009e:l:sv",
+    "source": {
+      "other": "Default managers"
+    },
+    "target": {
+      "other": "Standardhanterare"
+    },
+    "previous_target": {
+      "other": "Förvaltare som standard"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2672f12060cb68cb5a4a75f22db877cb:l:sv",
+    "source": {
+      "other": "If you use custom ``Manager`` objects, take note that the first ``Manager`` Django encounters (in the order in which they're defined in the model) has a special status. Django interprets the first ``Manager`` defined in a class as the \"default\" ``Manager``, and several parts of Django (including :djadmin:`dumpdata`) will use that ``Manager`` exclusively for that model. As a result, it's a good idea to be careful in your choice of default manager in order to avoid a situation where overriding ``get_queryset()`` results in an inability to retrieve objects you'd like to work with."
+    },
+    "target": {
+      "other": "Om du använder anpassade ``Manager``-objekt bör du känna till att den första hanteraren som Django hittar, i den ordning de definieras i modellen, har en särskild roll. Django tolkar klassens första ``Manager`` som standardhanterare. Flera delar av Django, däribland :djadmin:`dumpdata`, använder endast den hanteraren för modellen. Välj därför standardhanterare med omsorg. Om du åsidosätter ``get_queryset()`` kan det annars bli omöjligt att hämta vissa objekt."
+    },
+    "previous_target": {
+      "other": "Om du använder anpassade ``Manager``-objekt, notera att den första ``Manager`` som Django stöter på (i den ordning de definieras i modellen) har en speciell status. Django tolkar den första ``Manager`` som definieras i en klass som \"standard\" ``Manager``, och flera delar av Django (inklusive :djadmin:`dumpdata`) kommer att använda den ``Manager`` exklusivt för den modellen. Som ett resultat är det en bra idé att vara försiktig i ditt val av standardhanterare för att undvika en situation där åsidosättande av ``get_queryset()`` resulterar i en oförmåga att hämta objekt som du vill arbeta med."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d1fa7eb060934b9465d1838e1f5f60f2:l:sv",
+    "source": {
+      "other": "You can specify a custom default manager using :attr:`Meta.default_manager_name <django.db.models.Options.default_manager_name>`."
+    },
+    "target": {
+      "other": "Du kan ange en anpassad standardhanterare med :attr:`Meta.default_manager_name <django.db.models.Options.default_manager_name>`."
+    },
+    "previous_target": {
+      "other": "Du kan ange en anpassad standardhanterare med :attr:`Meta.default_manager_name <django.db.models.Options.default_manager_name>``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ad30aa459e5290eab55f325df919470e:l:sv",
+    "source": {
+      "other": "If you're writing some code that must handle an unknown model, for example, in a third-party app that implements a generic view, use this manager (or :attr:`~Model._base_manager`) rather than assuming the model has an ``objects`` manager."
+    },
+    "target": {
+      "other": "Om du skriver kod som måste hantera en okänd modell, till exempel i ett tredjepartsprogram med en generisk vy, använder du den här hanteraren eller :attr:`~Model._base_manager`. Utgå inte från att modellen har en ``objects``-hanterare."
+    },
+    "previous_target": {
+      "other": "Om du skriver kod som måste hantera en okänd modell, t.ex. i en tredjepartsapp som implementerar en generisk vy, ska du använda den här hanteraren (eller :attr:`~Model._base_manager`) i stället för att anta att modellen har en ``objects``-hanterare."
+    },
+    "readback_verified": true
   }
 ]
