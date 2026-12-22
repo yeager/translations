@@ -172428,5 +172428,278 @@
       "other": "Om du använder ``FETCH_ONE`` för exemplet ovan används:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:83b59c43a7d5440093dfc0e9c48faf75:l:sv",
+    "source": {
+      "other": "1 query to fetch ``books``"
+    },
+    "target": {
+      "other": "1 fråga för att hämta ``books``"
+    },
+    "previous_target": {
+      "other": "1 fråga för att hämta ``books``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6a96c93ba66dff26ac0f442008f77782:l:sv",
+    "source": {
+      "other": "N queries, where N is the number of books, to fetch the missing ``author`` field"
+    },
+    "target": {
+      "other": "N frågor – en per bok – för att hämta det saknade fältet ``author``"
+    },
+    "previous_target": {
+      "other": "N frågor, där N är antalet böcker, för att hämta det saknade fältet ``author``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:26016930254983921fb1ad911195e6b6:l:sv",
+    "source": {
+      "other": "…for a total of 1+N queries. This query pattern is known as the \"N+1 queries problem\" because it often leads to performance issues when N is large."
+    },
+    "target": {
+      "other": "…alltså totalt 1+N frågor. Mönstret kallas ”N+1-frågeproblemet”, eftersom det ofta försämrar prestandan när N är stort."
+    },
+    "previous_target": {
+      "other": "…vilket ger totalt 1+N frågor. Detta frågemönster kallas ”N+1-frågeproblemet” eftersom det ofta leder till prestandaproblem när N är stort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1efe0e3a06cb880b822ae1798c252bf:l:sv",
+    "source": {
+      "other": "Fetches the missing field for the current instance and its \"peers\"—instances that came from the same initial ``QuerySet``. The behavior of this mode is based on the assumption that if you need a field for one instance, you probably need it for all instances in the same batch, since you'll likely process them all identically."
+    },
+    "target": {
+      "other": "Hämtar det saknade fältet för den aktuella instansen och dess ”kamrater”, det vill säga instanser från samma ursprungliga ``QuerySet``. Läget utgår från att om du behöver ett fält för en instans behöver du troligen fältet för alla instanser i samma grupp, eftersom du sannolikt behandlar dem på samma sätt."
+    },
+    "previous_target": {
+      "other": "Hämtar det saknade fältet för den aktuella instansen och dess ”peer”-instanser – instanser som kom från samma ursprungliga ``QuerySet``. Lägets beteende bygger på antagandet att om du behöver ett fält för en instans behöver du förmodligen det för alla instanser i samma grupp, eftersom du troligen kommer att behandla dem på samma sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:39ce3ea1f832e6341ad8e3ddc146d74f:l:sv",
+    "source": {
+      "other": "Using ``FETCH_PEERS`` for the above example would use:"
+    },
+    "target": {
+      "other": "Om du använder ``FETCH_PEERS`` i exemplet ovan blir koden:"
+    },
+    "previous_target": {
+      "other": "Om du använder ``FETCH_PEERS`` för exemplet ovan används:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e468bd67670df0f29d408452beb22acd:l:sv",
+    "source": {
+      "other": "1 query to fetch all missing ``author`` fields for the batch of books"
+    },
+    "target": {
+      "other": "1 fråga för att hämta alla saknade ``author``-fält för gruppens böcker"
+    },
+    "previous_target": {
+      "other": "1 fråga för att hämta alla saknade fält ``author`` för gruppen av böcker"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cefcfe13db0a3ef5f7eebc15d9403bf9:l:sv",
+    "source": {
+      "other": "…for a total of 2 queries. The batch query makes this mode a lot more efficient than ``FETCH_ONE`` and is similar to an on-demand call to :meth:`.QuerySet.prefetch_related` or :func:`~django.db.models.prefetch_related_objects`. Using ``FETCH_PEERS`` can reduce most cases of the \"N+1 queries problem\" to two queries without much effort."
+    },
+    "target": {
+      "other": "…alltså totalt 2 frågor. Gruppfrågan gör läget mycket effektivare än ``FETCH_ONE``. Det liknar ett anrop till :meth:`.QuerySet.prefetch_related` eller :func:`~django.db.models.prefetch_related_objects` när behovet uppstår. Med ``FETCH_PEERS`` kan du enkelt minska de flesta fall av ”N+1-frågeproblemet” till två frågor."
+    },
+    "previous_target": {
+      "other": "…vilket ger totalt 2 frågor. Gruppfrågan gör det här läget mycket effektivare än ``FETCH_ONE`` och liknar ett anrop vid behov till :meth:`.QuerySet.prefetch_related` eller :func:`~django.db.models.prefetch_related_objects`. Användning av ``FETCH_PEERS`` kan med liten ansträngning minska de flesta fall av ”N+1-frågeproblemet” till två frågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:360bdd783784e84d57927db3046c35d9:l:sv",
+    "source": {
+      "other": "The \"peer\" instances are tracked in a list of weak references, to avoid memory leaks where some peer instances are discarded."
+    },
+    "target": {
+      "other": "”Kamratinstanserna” hålls reda på med en lista över svaga referenser. Det förhindrar minnesläckor när vissa instanser tas bort."
+    },
+    "previous_target": {
+      "other": "”Peer”-instanserna spåras i en lista med svaga referenser, för att undvika minnesläckor när vissa peer-instanser kasseras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b2d350e3bb5e0ac115c0429e4718debd:l:sv",
+    "source": {
+      "other": "Raises a :exc:`~django.core.exceptions.FieldFetchBlocked` exception."
+    },
+    "target": {
+      "other": "Utlöser undantaget :exc:`~django.core.exceptions.FieldFetchBlocked`."
+    },
+    "previous_target": {
+      "other": "Utlöser undantaget :exc:`~django.core.exceptions.FieldFetchBlocked`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b339bede136bb02631670c2f84516f87:l:sv",
+    "source": {
+      "other": "Using ``FETCH_RAISE`` for the above example would raise an exception at the access of ``book.author``, like:"
+    },
+    "target": {
+      "other": "Om du använder ``FETCH_RAISE`` i exemplet ovan utlöses ett undantag när ``book.author`` hämtas, till exempel:"
+    },
+    "previous_target": {
+      "other": "Om du använder ``FETCH_RAISE`` för exemplet ovan utlöses ett undantag när ``book.author`` används, så här:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5995e1446ad0f19090670e4d5be31d90:l:sv",
+    "source": {
+      "other": "Make a fetch mode the default for a model class"
+    },
+    "target": {
+      "other": "Ange ett hämtningsläge som standard för en modellklass"
+    },
+    "previous_target": {
+      "other": "Gör ett hämtningsläge till standard för en modellklass"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:226c3a8212129059b07d08db8997ef01:l:sv",
+    "source": {
+      "other": "Set the default fetch mode for a model class with a :ref:`custom manager <custom-managers>` that overrides ``get_queryset()``:"
+    },
+    "target": {
+      "other": "Ange standardläget för hämtning i en modellklass med en :ref:`anpassad hanterare <custom-managers>` som åsidosätter ``get_queryset()``:"
+    },
+    "previous_target": {
+      "other": "Ange standardhämtningsläge för en modellklass med en :ref:`anpassad hanterare <custom-managers>` som åsidosätter ``get_queryset()``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6878596a1e9c69ea91fb561a8a389aaa:l:sv",
+    "source": {
+      "other": ":doc:`/howto/initial-data`"
+    },
+    "target": {
+      "other": ":doc:`/howto/initial-data`"
+    },
+    "previous_target": {
+      "other": ":doc:`/howto/initial-data`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1eb6014843e7b078c0979dc491f3edb1:l:sv",
+    "source": {
+      "other": "How to produce a fixture"
+    },
+    "target": {
+      "other": "Skapa en datauppsättning"
+    },
+    "previous_target": {
+      "other": "Hur man tillverkar en fixtur"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bed60c08b9e21b1693f9dbb7ca719b22:l:sv",
+    "source": {
+      "other": "Fixtures can be generated by :djadmin:`manage.py dumpdata <dumpdata>`. It's also possible to generate custom fixtures by directly using :doc:`serialization tools </topics/serialization>` or even by handwriting them."
+    },
+    "target": {
+      "other": "Du kan skapa datauppsättningar med :djadmin:`manage.py dumpdata <dumpdata>`. Du kan också skapa egna datauppsättningar med :doc:`serialiseringsverktygen </topics/serialization>` eller skriva dem för hand."
+    },
+    "previous_target": {
+      "other": "Fixturer kan genereras med :djadmin:`manage.py dumpdata <dumpdata>`. Det är också möjligt att generera anpassade fixturer genom att direkt använda :doc:`serialiseringsverktyg </topics/serialization>` eller till och med genom att skriva dem för hand."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e00e6840c635b8836c7bb021470c27bb:l:sv",
+    "source": {
+      "other": "How to use a fixture"
+    },
+    "target": {
+      "other": "Använda en datauppsättning"
+    },
+    "previous_target": {
+      "other": "Hur man använder en fixtur"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f8cfc7c23a8ea7a1234b00b8f453d5d1:l:sv",
+    "source": {
+      "other": "Fixtures can be used to pre-populate the database with data for :ref:`tests <topics-testing-fixtures>`:"
+    },
+    "target": {
+      "other": "Du kan använda datauppsättningar för att fylla databasen med data inför :ref:`tester <topics-testing-fixtures>`:"
+    },
+    "previous_target": {
+      "other": "Fixturer kan användas för att i förväg fylla på databasen med data för :ref:`tester <topics-testing-fixtures>`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2c115a4496d8e4fde9dfd37663bbe051:l:sv",
+    "source": {
+      "other": "or to provide some :ref:`initial data <initial-data-via-fixtures>` using the :djadmin:`loaddata` command:"
+    },
+    "target": {
+      "other": "Du kan också ange :ref:`startdata <initial-data-via-fixtures>` med kommandot :djadmin:`loaddata`:"
+    },
+    "previous_target": {
+      "other": "eller för att tillhandahålla några :ref:`initial data <initial-data-via-fixtures>` med kommandot :djadmin:`loaddata`:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4d209cdc9917a94c47a5aaf72943275:l:sv",
+    "source": {
+      "other": "How fixtures are discovered"
+    },
+    "target": {
+      "other": "Så hittar Django datauppsättningar"
+    },
+    "previous_target": {
+      "other": "Hur fixturer upptäcks"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2f8ddf079a2ed8f475ca16f8f475a47:l:sv",
+    "source": {
+      "other": "Django will search in these locations for fixtures:"
+    },
+    "target": {
+      "other": "Django söker efter datauppsättningar på följande platser:"
+    },
+    "previous_target": {
+      "other": "Django kommer att söka efter fixturer på dessa platser:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:29de499d9f855249f213bc39c7fe075b:l:sv",
+    "source": {
+      "other": "In any directory listed in the :setting:`FIXTURE_DIRS` setting"
+    },
+    "target": {
+      "other": "I en katalog som anges i inställningen :setting:`FIXTURE_DIRS`"
+    },
+    "previous_target": {
+      "other": "I en katalog som anges i inställningen :setting:`FIXTURE_DIRS`"
+    },
+    "readback_verified": true
   }
 ]
