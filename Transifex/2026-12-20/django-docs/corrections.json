@@ -179578,5 +179578,304 @@
       "other": "Insättning i bulk"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:437c7ebc1e8e3df8c1a9d2278de5f56a:l:sv",
+    "source": {
+      "other": "When inserting objects into :class:`ManyToManyFields <django.db.models.ManyToManyField>`, use :meth:`~django.db.models.fields.related.RelatedManager.add` with multiple objects to reduce the number of SQL queries. For example::"
+    },
+    "target": {
+      "other": "När du lägger till objekt i :class:`ManyToManyFields <django.db.models.ManyToManyField>` kan du skicka flera objekt till :meth:`~django.db.models.fields.related.RelatedManager.add` för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du infogar objekt i :class:`ManyToManyFields <django.db.models.ManyToManyField>`, använd :meth:`~django.db.models.fields.related.RelatedManager.add` med flera objekt för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:15414de32a85eef3c79e86e73b7b645c:l:sv",
+    "source": {
+      "other": "...where ``Band`` and ``Artist`` are models with a many-to-many relationship."
+    },
+    "target": {
+      "other": "...där ``Band`` och ``Artist`` är modeller med en många-till-många-relation."
+    },
+    "previous_target": {
+      "other": "...där ``Band`` och ``Artist`` är modeller med ett många-till-många-förhållande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:356cf7be5622337183909536bd87e836:l:sv",
+    "source": {
+      "other": "When inserting different pairs of objects into :class:`~django.db.models.ManyToManyField` or when the custom :attr:`~django.db.models.ManyToManyField.through` table is defined, use :meth:`~django.db.models.query.QuerySet.bulk_create` method to reduce the number of SQL queries. For example::"
+    },
+    "target": {
+      "other": "När du lägger till flera olika objektpar i :class:`~django.db.models.ManyToManyField`, eller när du har definierat en anpassad tabell via :attr:`~django.db.models.ManyToManyField.through`, använder du metoden :meth:`~django.db.models.query.QuerySet.bulk_create` för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du infogar olika par av objekt i :class:`~django.db.models.ManyToManyField` eller när den anpassade tabellen :attr:`~django.db.models.ManyToManyField.through` är definierad, använd metoden :meth:`~django.db.models.query.QuerySet.bulk_create` för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f250c3da68fbfd4a564fbe7522b7ea34:l:sv",
+    "source": {
+      "other": "...where ``Pizza`` and ``Topping`` have a many-to-many relationship. Note that there are a number of :meth:`caveats to this method <django.db.models.query.QuerySet.bulk_create>`, so make sure it's appropriate for your use case."
+    },
+    "target": {
+      "other": "...där ``Pizza`` och ``Topping`` har en många-till-många-relation. Metoden :meth:`~django.db.models.query.QuerySet.bulk_create` har flera :meth:`begränsningar <django.db.models.query.QuerySet.bulk_create>`, så kontrollera att den passar för användningsfallet."
+    },
+    "previous_target": {
+      "other": "...där ``Pizza`` och ``Topping`` har en många-till-många-relation. Observera att det finns ett antal :meth:`avrådan för denna metod <django.db.models.query.QuerySet.bulk_create>`, så se till att den är lämplig för ditt användningsfall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:83d9a2e9ff880bc8d85062c4710da5fc:l:sv",
+    "source": {
+      "other": "Remove in bulk"
+    },
+    "target": {
+      "other": "Ta bort objekt i grupp"
+    },
+    "previous_target": {
+      "other": "Ta bort i bulk"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6007a78c97ebc36f9a36809085037fd6:l:sv",
+    "source": {
+      "other": "When removing objects from :class:`ManyToManyFields <django.db.models.ManyToManyField>`, use :meth:`~django.db.models.fields.related.RelatedManager.remove` with multiple objects to reduce the number of SQL queries. For example::"
+    },
+    "target": {
+      "other": "När du tar bort objekt från :class:`ManyToManyFields <django.db.models.ManyToManyField>` kan du skicka flera objekt till :meth:`~django.db.models.fields.related.RelatedManager.remove` för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du tar bort objekt från :class:`ManyToManyFields <django.db.models.ManyToManyField>`, använd :meth:`~django.db.models.fields.related.RelatedManager.remove` med flera objekt för att minska antalet SQL-frågor. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5763048bfd253ce09ff6507e5cee8eef:l:sv",
+    "source": {
+      "other": "When removing multiple many-to-many relationships involving several instances of the related models, use the :meth:`~django.db.models.query.QuerySet.delete` method on a filtered queryset of the field's :attr:`~django.db.models.ManyToManyField.through` model. By combining multiple conditions with :ref:`q-objects`, you can delete several relationships in a single query. For example::"
+    },
+    "target": {
+      "other": "Om du vill ta bort flera många-till-många-relationer mellan flera modellinstanser kan du anropa :meth:`~django.db.models.query.QuerySet.delete` på en filtrerad frågeuppsättning för fältets mellanmodell :attr:`~django.db.models.ManyToManyField.through`. Kombinera flera villkor med :ref:`Q-objekt <q-objects>` för att ta bort flera relationer i en fråga. Till exempel::"
+    },
+    "previous_target": {
+      "other": "När du tar bort flera många-till-många-relationer som omfattar flera instanser av de relaterade modellerna, använd metoden :meth:`~django.db.models.query.QuerySet.delete` på en filtrerad frågeuppsättning för fältets :attr:`~django.db.models.ManyToManyField.through`-modell. Genom att kombinera flera villkor med :ref:`q-objects` kan du ta bort flera relationer i en enda fråga. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c98ff9cf03ec72e1f4edfbccef0fab8f:l:sv",
+    "source": {
+      "other": "...where ``Pizza`` and ``Topping`` have a many-to-many relationship."
+    },
+    "target": {
+      "other": "...där ``Pizza`` och ``Topping`` har en många-till-många-relation."
+    },
+    "previous_target": {
+      "other": "...där ``Pizza`` och ``Topping`` har ett många-till-många-förhållande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c0f8e5bb73857683a7f1c80d8f04dfa8:l:sv",
+    "source": {
+      "other": "Making queries"
+    },
+    "target": {
+      "other": "Skapa frågor"
+    },
+    "previous_target": {
+      "other": "Göra förfrågningar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:552961629b68450cf05ddfad03ff10e9:l:sv",
+    "source": {
+      "other": "Once you've created your :doc:`data models </topics/db/models>`, Django automatically gives you a database-abstraction API that lets you create, retrieve, update and delete objects. This document explains how to use this API. Refer to the :doc:`data model reference </ref/models/index>` for full details of all the various model lookup options."
+    },
+    "target": {
+      "other": "När du har skapat :doc:`datamodeller </topics/db/models>` ger Django automatiskt ett databasabstraktions-API för att skapa, hämta, uppdatera och ta bort objekt. Det här dokumentet beskriver hur API:et används. Fullständig information om modelluppslagningar finns i :doc:`referensen för datamodeller </ref/models/index>`."
+    },
+    "previous_target": {
+      "other": "När du har skapat dina :doc:`datamodeller </topics/db/models>` ger Django dig automatiskt ett API för databasabstraktion som låter dig skapa, hämta, uppdatera och radera objekt. Detta dokument förklarar hur man använder detta API. Se :doc:`data model reference </ref/models/index>` för fullständig information om alla de olika alternativen för modelluppslagning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fabe3f5324650a14ff410a65b7e0e4e7:l:sv",
+    "source": {
+      "other": "To represent database-table data in Python objects, Django uses an intuitive system: A model class represents a database table, and an instance of that class represents a particular record in the database table."
+    },
+    "target": {
+      "other": "Django representerar data i databastabeller som Python-objekt på ett enkelt sätt: en modellklass motsvarar en databastabell och en instans av klassen motsvarar en viss post i tabellen."
+    },
+    "previous_target": {
+      "other": "För att representera databastabelldata i Python-objekt använder Django ett intuitivt system: En modellklass representerar en databastabell, och en instans av den klassen representerar en viss post i databastabellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f718ecf4affb8398af23fabba0e55c42:l:sv",
+    "source": {
+      "other": "To create an object, instantiate it using keyword arguments to the model class, then call :meth:`~django.db.models.Model.save` to save it to the database."
+    },
+    "target": {
+      "other": "Skapa ett objekt genom att instansiera modellklassen med nyckelordsargument. Spara sedan objektet i databasen med :meth:`~django.db.models.Model.save`."
+    },
+    "previous_target": {
+      "other": "För att skapa ett objekt, instansiera det med hjälp av nyckelordsargument till modellklassen och anropa sedan :meth:`~django.db.models.Model.save` för att spara det i databasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32e22c053d5d4386513cf3ab94141a0f:l:sv",
+    "source": {
+      "other": "Assuming models live in a ``models.py`` file inside a ``blog`` Django app, here is an example:"
+    },
+    "target": {
+      "other": "Om modellerna finns i filen ``models.py`` i Django-appen ``blog`` kan du till exempel göra så här:"
+    },
+    "previous_target": {
+      "other": "Förutsatt att modellerna finns i filen ``models.py`` i en Django-app med namnet ``blog``, följer här ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:02a327f1b940c7b84072b2dae9e810ec:l:sv",
+    "source": {
+      "other": "This performs an ``INSERT`` SQL statement behind the scenes. Django doesn't hit the database until you explicitly call :meth:`~django.db.models.Model.save`."
+    },
+    "target": {
+      "other": "I bakgrunden körs en SQL-sats av typen ``INSERT``. Django kontaktar inte databasen förrän du uttryckligen anropar :meth:`~django.db.models.Model.save`."
+    },
+    "previous_target": {
+      "other": "Detta utför en ``INSERT`` SQL-sats bakom kulisserna. Django träffar inte databasen förrän du uttryckligen anropar :meth:`~django.db.models.Model.save`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:43691ecd0f4af1f74afa7c2ef45d2a33:l:sv",
+    "source": {
+      "other": "The :meth:`~django.db.models.Model.save` method has no return value."
+    },
+    "target": {
+      "other": "Metoden :meth:`~django.db.models.Model.save` returnerar inget värde."
+    },
+    "previous_target": {
+      "other": "Metoden :meth:`~django.db.models.Model.save` har inget returvärde."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:88453866ab7c0539e477e5bd474c58a6:l:sv",
+    "source": {
+      "other": ":meth:`~django.db.models.Model.save` takes a number of advanced options not described here. See the documentation for :meth:`~django.db.models.Model.save` for complete details."
+    },
+    "target": {
+      "other": "Här beskrivs inte alla avancerade alternativ till :meth:`~django.db.models.Model.save`. En fullständig beskrivning finns i dokumentationen för metoden."
+    },
+    "previous_target": {
+      "other": ":meth:`~django.db.models.Model.save` har ett antal avancerade alternativ som inte beskrivs här. Se dokumentationen för :meth:`~django.db.models.Model.save` för fullständig information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b33b13742ae0faa5308e7a06e0709bed:l:sv",
+    "source": {
+      "other": "To create and save an object in a single step, use the :meth:`~django.db.models.query.QuerySet.create` method."
+    },
+    "target": {
+      "other": "Använd metoden :meth:`~django.db.models.query.QuerySet.create` för att skapa och spara ett objekt i ett enda steg."
+    },
+    "previous_target": {
+      "other": "Använd metoden :meth:`~django.db.models.query.QuerySet.create` för att skapa och spara ett objekt i ett enda steg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:726ffe67a7f51012741652ceea66f665:l:sv",
+    "source": {
+      "other": "Saving changes to objects"
+    },
+    "target": {
+      "other": "Spara ändringar i objekt"
+    },
+    "previous_target": {
+      "other": "Spara ändringar av objekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:03d25b265c808a95037130fd214e53a4:l:sv",
+    "source": {
+      "other": "To save changes to an object that's already in the database, use :meth:`~django.db.models.Model.save`."
+    },
+    "target": {
+      "other": "Spara ändringar i ett objekt som redan finns i databasen med :meth:`~django.db.models.Model.save`."
+    },
+    "previous_target": {
+      "other": "Om du vill spara ändringar i ett objekt som redan finns i databasen använder du :meth:`~django.db.models.Model.save`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a70e98f16914289168fa5a2bdfb1d847:l:sv",
+    "source": {
+      "other": "Given a ``Blog`` instance ``b5`` that has already been saved to the database, this example changes its name and updates its record in the database:"
+    },
+    "target": {
+      "other": "Det här exemplet ändrar namnet på instansen ``b5`` av ``Blog`` och uppdaterar posten i databasen. Instansen har redan sparats där:"
+    },
+    "previous_target": {
+      "other": "Med en ``Blog``-instans ``b5`` som redan har sparats i databasen ändrar detta exempel dess namn och uppdaterar dess post i databasen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a773cc589631500e6a82805ef9db0642:l:sv",
+    "source": {
+      "other": "This performs an ``UPDATE`` SQL statement behind the scenes. Django doesn't hit the database until you explicitly call :meth:`~django.db.models.Model.save`."
+    },
+    "target": {
+      "other": "I bakgrunden körs en SQL-sats av typen ``UPDATE``. Django kontaktar inte databasen förrän du uttryckligen anropar :meth:`~django.db.models.Model.save`."
+    },
+    "previous_target": {
+      "other": "Detta utför en ``UPDATE`` SQL-sats bakom kulisserna. Django träffar inte databasen förrän du uttryckligen anropar :meth:`~django.db.models.Model.save`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4545ac4e43e0cf775d4ec1f9cd1cd193:l:sv",
+    "source": {
+      "other": "Saving ``ForeignKey`` and ``ManyToManyField`` fields"
+    },
+    "target": {
+      "other": "Spara fält av typen ``ForeignKey`` och ``ManyToManyField``"
+    },
+    "previous_target": {
+      "other": "Spara fälten ``ForeignKey`` och ``ManyToManyField``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f86398f4574233dbfb6427c109ffcb1c:l:sv",
+    "source": {
+      "other": "Updating a :class:`~django.db.models.ForeignKey` field works exactly the same way as saving a normal field -- assign an object of the right type to the field in question. This example updates the ``blog`` attribute of an ``Entry`` instance ``entry``, assuming appropriate instances of ``Entry`` and ``Blog`` are already saved to the database (so we can retrieve them below):"
+    },
+    "target": {
+      "other": "Uppdatera ett fält av typen :class:`~django.db.models.ForeignKey` på samma sätt som ett vanligt fält: tilldela fältet ett objekt av rätt typ. Exemplet nedan uppdaterar attributet ``blog`` i en ``Entry``-instans ``entry``. Det förutsätter att instanserna av ``Entry`` och ``Blog`` redan har sparats i databasen och därför kan hämtas:"
+    },
+    "previous_target": {
+      "other": "Uppdatering av ett :class:`~django.db.models.ForeignKey`-fält fungerar exakt på samma sätt som att spara ett vanligt fält - tilldela ett objekt av rätt typ till fältet i fråga. Detta exempel uppdaterar attributet ``blog`` för en ``Entry``-instans ``entry``, förutsatt att lämpliga instanser av ``Entry`` och ``Blog`` redan har sparats i databasen (så att vi kan hämta dem nedan):"
+    },
+    "readback_verified": true
   }
 ]
