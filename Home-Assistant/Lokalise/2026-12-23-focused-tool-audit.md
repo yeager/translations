@@ -171,3 +171,14 @@ Ingen HA Core-sträng ändrades i denna passering eftersom de fyra ifyllda poste
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inga ord. TM saknar exakt match för hela positionsetiketten; FOSS uppslag av generella termer gav inget starkare kontextuellt alternativ.
 
 Ingen annan Mobile MA-sträng ändrades i denna passering.
+
+## Music Assistant Desktop – aktuell Lokalise- och källkontroll
+
+- Hämtade alla aktiva Desktop MA-poster från Lokalise (`sv_SE`): 180 nycklar, 0 tomma mål och 0 `is_unverified=true`.
+- Jämförde med aktuell `music-assistant/desktop-app` `main`, commit `2fa1957561e372023a8de0e60e79c60666a6156b`, `src-tauri/resources/translations/en.json` och `sv_SE.json`. Den engelska källkatalogen innehåller 169 nycklar; alla 169 källtexter matchar Lokalise. Elva svenska poster saknar engelsk nyckel i aktuell källkatalog och lämnades orörda.
+- Tolv svenska resursvärden skiljer sig från Lokalise. De kontrollerades mot den aktuella appkontexten: Lokalise-formuleringarna för bland annat `Starta om`, `Inställningar`, tray-ikonens utseende och den manuella Linux-uppdateringen beskriver UI:t tydligt; tidigare verifierade `Utökad Discord-status` är den konsekventa termen för samma Discord Rich Presence-inställning. Ingen av skillnaderna motiverade en ändring i Lokalise.
+- Full MA Desktop `l10n-lint` över 180 poster: 0 fel, 0 varningar (3 informationsnotiser om identisk text, konsistens och teckenposition).
+- `svlang` på hela målkatalogen gav skrivregelkontroll utan fel och ingen anglicism. Den sammanvägda naturlighetspoängen på katalogen är inte frasbedömning eftersom underlaget innehåller etiketter, platshållare och tekniska namn. Hunspell-SV:s träffar var produkt-/tekniknamn; ingen sträng ändrades på grund av dessa.
+- `swedish-tm` gav ingen exakt träff för de granskade Desktop-specifika fraserna. FOSS-termbanken stöder generella termer som `Now Playing` → `Nu spelas` och `Preferences` → `Inställningar`; UI-kontexten stöder de aktuella Lokalise-formuleringarna.
+
+Ingen Desktop MA-sträng ändrades i denna passering.
