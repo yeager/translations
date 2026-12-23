@@ -50,3 +50,10 @@
 - Måltexten är nu: `Första gången du ansluter till servern ber iOS om tillåtelse att komma åt det lokala nätverket. Tryck på ”Tillåt” – annars kan appen inte hitta eller ansluta till din server.`
 - Lokalise precondition-GET kontrollerade aktuell källa, mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Import av spellista – matchning av låtar
+
+- Granskade `playlist_import_matching` (key ID `978467579`, translation ID `10318685843`) mot `ImportPlaylistDialog.kt`, där rubriken står över matchningspolicyerna `EXACT`, `SAME_RECORDING` och `BEST_EFFORT`.
+- Ersatte den svårtolkade sammansättningen `Låtmatchning` med `Matchning av låtar`, som tydligt beskriver att importerade låtar paras ihop med katalogposter.
+- Lokalise precondition-GET kontrollerade aktuell nyckel, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
