@@ -392,3 +392,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade dess beskrivning (key ID `13389314`, translation ID `118212930`) till `Använd små cirkulära komplikationer för att visa innehåll i hörnen på urtavlan Färg.` Det återger Color-face-namnet som singular `Färg` och använder naturlig svensk ordföljd.
 - Rättade `watch.labels.complication_group.extra_large.description` (key ID `13389316`, translation ID `118212932`) till `Använd de extra stora komplikationerna för att visa innehåll på urtavlan Extrastor.` Apple Support Sverige använder `Färg` och `Extrastor` som officiella svenska urtavlenamn ([Apple Watch-urtavlor och deras funktioner](https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26)).
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel. Hunspell-SV flaggade inga ord utom det officiella egennamnet `Extrastor`. Lokalise GET-readback bekräftade alla tre mål och `is_unverified=false`.
+
+
+## HA iOS – officiellt namn på Infograf Modular
+
+- Rättade `watch.labels.complication_group.graphic.description` (key ID `13389318`, translation ID `118212934`) till `Använd grafiska komplikationer för att visa visuellt rikt innehåll på urtavlorna Infograf och Infograf – modulär.`
+- Apple Support Sveriges svenska watchOS-uppdateringsinformation använder urtavlenamnet `Infograf – modulär`; samma källa kallar den andra urtavlan `Infograf` ([watchOS 6-uppdateringar](https://support.apple.com/sv-se/118388)). Ändringen återger källans båda urtavlenamn enligt Apples svenska skrivsätt.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel. Hunspell-SV flaggade `Infograf` som egennamn/produktnamn. Lokalise GET-readback bekräftade exakt mål och `is_unverified=false`.
