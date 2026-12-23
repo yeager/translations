@@ -28,6 +28,8 @@ Projekt: Home Assistant Core, svensk Lokalise (`130246255a974bd3b5e8a1.51616605`
 - `swedish-foss-terminology`: kontrollerade fuzzy/luddig och issue tracker-termer i termbanken; bedömde träffar efter betydelse och UI-kontext, utan mekanisk ändring.
 - Källkod: hämtade aktuell `homeassistant/components/miele/strings.json` och bekräftade Boost 2 som separat tillstånd; kontrollerade att SQL-nyckeln saknas från aktuell SQL-katalog.
 
+Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskningskopian.
+
 ## Music Assistant Server – TCP-portetikett
 
 - Nyckel `common.config_entries.bind_port.label`, key ID `872965953`, translation ID `8833909027`.
@@ -41,4 +43,10 @@ Projekt: Home Assistant Core, svensk Lokalise (`130246255a974bd3b5e8a1.51616605`
 - MA OpenSubsonic `provider.opensubsonic.errors.secure_connection_failed` (translation ID `10272979059`) kontrollerades mot aktuell serverkälla och live-API. Svenska måltexten innehåller den bokstavliga `http://`-adressen, precis som instruktionen kräver; linterns URL-varning är falsk positiv. Ingen ändring.
 - HA Frontend-exemplen `ui::panel::lovelace::editor::features::types::water-heater-operation-modes::selector::style::options_description::icons` och `ui::panel::lovelace::editor::action-editor::edit_yaml` är tomma i live-Lokalise-exporten. De lämnades tomma enligt granskningsinstruktionen att hoppa över saknade svenska strängar.
 
-Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskningskopian.
+## Aktuell liveinventering av MA Server
+
+- Hämtade alla 3 438 nycklar direkt från Lokalise API (`sv_SE`, 500 per sida) och jämförde med den tidigare lokala exporten. Noll aktiva strängar har engelsk källa men tom svensk text; noll svenska poster har `is_unverified=true`.
+- Nio poster avvek från den tidigare exporten; detta omfattar redan dokumenterade MA-rättningar och `TCP-port`. Varje ändring kontrollerades via aktuell API-listning, inte antagen från exporten.
+- Byggde om en full PO-katalog från livevärden och körde `l10n-lint`: 3 438 poster, 0 fel, 397 varningar. Granskade URL-varningen för OpenSubsonic: måltexten bevarar `http://` exakt, källan ber användaren använda en sådan adress; falsklarm. Exakta MA TM-träffar saknas för denna mening.
+- OpenSubsonic-måltexten fick `svlang natural` 10/10, noll anglicismer och inga skrivregelfel. Hunspell-SV flaggade inget i svensk texten när teknisk URL/platshållare utelämnades från stavningsindata.
+- FOSS-termbankuppslagningen bekräftar bevarandet av bokstavliga HTTP-adresser i teknisk text; ingen motsägande term fanns. Ingen ändring behövdes.
