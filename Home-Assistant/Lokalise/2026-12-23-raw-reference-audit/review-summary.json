@@ -27,7 +27,7 @@
     "component::music_assistant::entity::select::sleep::state::0"
   ],
   "missing_alias_count": 17,
-  "plain_source_reference_count": 142,
+  "plain_source_reference_count": 141,
   "plain_source_reference_note": "These are current source strings with non-reference English text where Swedish uses an embedded reference; the full raw values and source text are preserved in the compressed audit file for continued contextual review.",
   "correction": {
     "alias": "component::tomorrowio::entity::sensor::china_mep_health_concern::state::unhealthy_for_sensitive_groups",
@@ -60,11 +60,37 @@
     "hunspell_sv": {
       "unknown_words": []
     },
-    "swedish_tm": "No exact contextual TM result was required for this direct-reference correction.",
-    "swedish_foss_terminology": "Ohälsosam = unhealthy in Swedish; no conflicting canonical entry was found."
+    "swedish_tm": "The exact Home Assistant Core source pair for “Unhealthy for sensitive groups” matches “Ohälsosam för känsliga grupper”. HA Frontend TM has “No devices found” → “Inga enheter hittades”.",
+    "swedish_foss_terminology": {
+      "lookups": {
+        "device": "enhet",
+        "No devices found": "low-confidence entry “Inga apparater hittades” (0.429), superseded by exact HA Frontend TM pair “Inga enheter hittades”."
+      }
+    }
   },
   "artifacts": {
-    "full_raw_audit_gzip_sha256": "024c25c111238a28ca8c8c2622928a7efb309967a3ce9c289b1ceeb7b3bff4b8",
+    "full_raw_audit_gzip_sha256": "6977ddd113fe8501065c3598c3883e173613f3facef55198dbe7ba6a21fd1905",
     "l10n_reference_check_sha256": "cfc8fae69c89d616fbf7418506152ba0027e84cb9a742c2edfc9eb67fabc5cd7"
-  }
+  },
+  "corrections": [
+    {
+      "alias": "component::tomorrowio::entity::sensor::china_mep_health_concern::state::unhealthy_for_sensitive_groups",
+      "owner": "component::tomorrowio::entity::sensor::health_concern::state::unhealthy_for_sensitive_groups",
+      "owner_before_raw": "[%key:component::airvisual::entity::sensor::pollutant_level::state::unhealthy_sensitive%]",
+      "owner_after_raw": "Ohälsosam för känsliga grupper",
+      "alias_raw_readback": "[%key:component::tomorrowio::entity::sensor::health_concern::state::unhealthy_for_sensitive_groups%]",
+      "source": "Unhealthy for sensitive groups",
+      "translation": "Ohälsosam för känsliga grupper",
+      "status": "corrected-and-raw-readback-verified"
+    },
+    {
+      "key": "component::oralb::config::abort::no_devices_found",
+      "key_id": 230919192,
+      "translation_id": 1854529286,
+      "source": "No devices found",
+      "before_raw": "[%key:common::config_flow::abort::no_devices_found%]",
+      "after_raw": "Inga enheter hittades",
+      "status": "corrected-and-read-back-verified"
+    }
+  ]
 }
