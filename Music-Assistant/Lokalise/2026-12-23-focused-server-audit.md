@@ -59,3 +59,10 @@
 - Ändrade radiovarianten `Mätt ljudstyrka` till `Uppmätt ljudstyrka`, samma tydligare formulering som redan används för låtar.
 - Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `Uppmätt ljudstyrka` och `is_unverified=false` (translation ID `9921169688`); låtvarianten lästes också tillbaka och har samma mål.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Beskrivning av strömningskvalitet hos YouSee och Telmore
+
+- Källorna för YouSee och Telmore är båda `The streaming quality to use for playback` och visas som beskrivning av respektive kvalitetsval.
+- Standardiserade båda till den korta fältbeskrivningen `Strömningskvalitet för uppspelning`, i stället för två olika omskrivningar.
+- Lokalise-live-GET verifierade båda nycklarna, källtexterna och tidigare mål före PUT. Separata GET-readbacks bekräftade båda nya värdena och `is_unverified=false` (translation IDs `8833910369`, `9994811538`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
