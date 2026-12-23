@@ -399,3 +399,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade `watch.labels.complication_group.graphic.description` (key ID `13389318`, translation ID `118212934`) till `Använd grafiska komplikationer för att visa visuellt rikt innehåll på urtavlorna Infograf och Infograf – modulär.`
 - Apple Support Sveriges svenska watchOS-uppdateringsinformation använder urtavlenamnet `Infograf – modulär`; samma källa kallar den andra urtavlan `Infograf` ([watchOS 6-uppdateringar](https://support.apple.com/sv-se/118388)). Ändringen återger källans båda urtavlenamn enligt Apples svenska skrivsätt.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel. Hunspell-SV flaggade `Infograf` som egennamn/produktnamn. Lokalise GET-readback bekräftade exakt mål och `is_unverified=false`.
+
+
+## HA iOS – preposition i Utilitarian-gruppens beskrivning
+
+- Rättade `watch.labels.complication_group.utilitarian.description` (key ID `13389322`, translation ID `118212938`) från `...visa innehåll i urtavlorna Praktisk, Rörelse, Musse Pigg och Mimmi Pigg.` till `...visa innehåll på urtavlorna Praktisk, Rörelse, Musse Pigg och Mimmi Pigg.`
+- Apple Support Sverige bekräftar namnen `Praktisk`, `Rörelse` och `Musse Pigg och Mimmi Pigg` ([Apple Watch-urtavlor och deras funktioner](https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26)). Prepositionen `på` beskriver korrekt var komplikationer visas.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. GET-readback bekräftade exakt mål och `is_unverified=false`.
