@@ -539,3 +539,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Linter visade en talavvikelse för den äldre Lokalise-nyckeln `component::miele::entity::sensor::plate::state:::217`: dess engelska segment är en referens till `...state::117`, men måltexten är `Boost 2`.
 - Aktuell Core dev `miele/strings.json` har inte längre de gamla numeriska nycklarna. Den definierar i stället direkta `plate_step_boost` (`Boost`) och `plate_step_boost_2` (`Boost 2`); integrationskoden mappar API-värdet 217 till `plate_step_boost_2`.
 - Nuvarande Lokalise-export innehåller de nya direkta nycklarna med svenska värden som matchar källans fasta lägesnamn (`Boost`, `Boost 2`). Den gamla referensposten ändrades inte eftersom dess källnyckel inte finns i aktuell upstream.
+
+
+## HA Core – bevarade exakta tecken i HTTP-exempel
+
+- Aktuell Generic-källtext är `Still image URL (e.g. http://...)`. Lokalise hade `URL för stillbild (t.ex. http://…)`; den typografiska ellipsen gjorde att URL-linten inte kunde matcha källans exakta HTTP-exempel.
+- Ändrade måltexten till `URL för stillbild (t.ex. http://...)` så att exempelprefixet och de tre ASCII-punkterna bevaras exakt.
+- Lokalise GET-readback bekräftade exakt text och `is_unverified=false`. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
