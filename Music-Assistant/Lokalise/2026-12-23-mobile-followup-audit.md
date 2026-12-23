@@ -98,3 +98,11 @@
 - Ändrade `Find on your music services` till `Sök efter objektet på dina musiktjänster`; åtgärden finns i objektets detaljmeny och söker efter det öppnade objektet. Ändrade `Provider Icon` till `Musiktjänstikon` för appens musikleverantörsikon. Förtydligade `Local player is not enabled` till `Den lokala spelaren är inte aktiverad`.
 - Lokalise precondition-GET verifierade de sex aktuella key IDs, translation IDs, källtexterna, svenska målen och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya måltexten och flaggan.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla sex; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar efter uppdateringen: `l10n-lint` 0 fel/varningar och fyra informationsnotiser; svlang skrivregler/svengelska inga fynd.
+
+## MA Mobile – spellisteimportens matchningsalternativ
+
+- Granskade tre längre beskrivningar mot `ImportPlaylistDialog.kt` och dess tre policyval `EXACT`, `SAME_RECORDING` och `BEST_EFFORT`.
+- Gjorde terminologin konsekvent: `Best effort`-beskrivningen använder nu `matchning` i stället för `träff`, och `Same recording`-beskrivningen använder samma verb `Godta` som best-effort-valet. Texterna beskriver fortsatt exakt utgåva, samma inspelning från annan utgåva och närmaste tillgängliga matchning som skilda strategier.
+- Ändrade reservkällbeskrivningen till `De valda musikkällorna fungerar som reservkällor när låtens ursprungliga källa inte är tillgänglig.` Den aktiva formuleringen förklarar hur valda tjänster används när låtens ursprungskälla saknas.
+- Lokalise precondition-GET verifierade alla tre källtexter, key IDs, translation IDs, nuvarande svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta texten och oförändrad granskningsflagga.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla tre; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
