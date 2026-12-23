@@ -45,3 +45,10 @@
 - Ändrade Podcast Index-etiketten från `Populära podcaster` till `Populära poddar`, så den använder samma svenska term som den gemensamma kategorin.
 - Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `Populära poddar` och `is_unverified=false` (translation ID `8888466145`); den gemensamma rekommendationsnyckeln lästes också tillbaka och har samma mål.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Yandex Station: källa för Yandex-konto
+
+- Källan `Yandex account source` används både som konfigurationsetikett (`provider.yandex_station.config_entries.ym_instance.label`) och som titel i installationsflödet (`provider.yandex_station.setup_flow.user.title`). `setup_flow.py` bekräftar att användaren väljer att låna ett länkat Yandex Music-konto eller använda egna uppgifter.
+- Ändrade konfigurationsetiketten `Yandex-kontokälla` till `Yandex-kontots källa`, samma tydliga svenska formulering som redan används i installationsflödet.
+- Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `Yandex-kontots källa` och `is_unverified=false` (translation ID `9151605386`); syskonnyckeln lästes också tillbaka och har samma mål.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade `Yandex-kontots` som ett sammansatt namn med egennamn; den svenska böjningen är avsiktlig.
