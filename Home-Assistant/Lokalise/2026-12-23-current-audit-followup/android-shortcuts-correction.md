@@ -1,0 +1,24 @@
+# Verifierad Home Assistant Android-korrigering
+
+Datum: 2026-12-23  
+Källa: `home-assistant/android` `main` vid `f90307c61e8ec6316155ca01911018d12d203817`  
+Lokalise-projekt: `145814835dd655bc5ab0d0.36753359`
+
+## Ändring
+
+Nyckeln `shortcuts_tile_description` hade svenska `Välj upp till 7 entiteter`, medan aktuell Android-källkod anger `Select up to 14 entities`. Home Assistant använder termen `entitet`; MA/HA-termkontrollen stöder samma term.
+
+Uppdaterad text i Lokalise: **Välj upp till 14 entiteter**.
+
+TM-arkivet från 2026-11-21 bekräftar att den äldre källtexten var `Select up to 7 entities` med svensk text `Välj upp till 7 entiteter`. Lokalise-källan har alltså ändrats utan att måltexten följde med.
+
+## Verifiering
+
+- Kontrollerade Lokalise key ID `130602390`, translation ID `969878888`, engelsk källtext och tidigare svensk text före skrivning.
+- Uppdaterade översättningstexten och läste tillbaka den via API; readback matchade exakt.
+- l10n-lint på Android-katalogen: 1 702 poster, 55 varningar och 4 fel. Samtliga fyra fel gäller tomma, andra strängar för väckningsord som lämnades orörda. Den korrigerade posten gav inget eget fel.
+- svlang: inga skrivregelfel, 10/10 naturlighet, inga anglicismer.
+- Hunspell-SV: inga flaggade ord i den korrigerade texten.
+- FOSS-termkontroll: `Select` → `Välj`; `Entity` → `Entitet` (ordlistans konsensus för ordet är svag, så HA:s projekterminologi och TM användes som stöd).
+
+Lokalise-API-token saknar behörighet att ändra statusflaggor (403: `No permission to update translation status`). Därför står `is_unverified=true` och `is_reviewed=false` kvar, trots att texten och readbacken verifierades. Den avvisade statusbegäran ändrade inte texten.
