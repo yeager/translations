@@ -536,3 +536,8 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Lokalise-live-GET verifierade nyckel, engelsk källtext och tidigare svensk text före ändring. Separata GET-readbacks bekräftade alla fyra slutvärden samt `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inga ord.
 - `swedish-tm` och `swedish-foss-terminology` finns inte som körbara kommandon i denna miljö; ingen TM-/termbankträff påstås.
+
+## Home Assistant Core – tom `options::step`
+
+- Följde upp den enda övriga aktiva Core-posten som snapshoten markerade som overifierad. Aktuell Lokalise-källa och svenska är båda plural-JSON `{"one":"","other":""}`; posten har noll ord och är markerad `is_untranslated=true`/`is_fuzzy=true`.
+- Det finns ingen synlig text att översätta eller verifiera. Lämnade posten oförändrad och overifierad i stället för att markera en tom sträng som granskad.
