@@ -41,3 +41,7 @@ Live-snapshoten innehöll frontend 3 436, mobile 774, server 3 438 och desktop 1
 ## Uppföljande granskning av uppspelning och DSP
 
 Kontrollerade även aktuella MA-värden mot serverns engelska strängar och inställningskontext: automatisk uppspelning är begränsad till när Power control inte är `None` (svenska alternativet är `Inget`); ICY-beskrivningen täcker strömmar, radio och livekällor; dynamisk volymnormalisering beskriver reservnivå och gemensam albumjustering; AirPlay-rådet hänvisar till högtalaråtkomst i Apple Hem. Ingen sakskillnad hittades som motiverar en ny Lokalise-ändring. Dessa rader lämnades orörda.
+
+## Live-kontroll av crossfade-inställningen
+
+En ny Lokalise API-readback av `common.config_entries.crossfade_different_sample_rates.description` visade att den redan matchar MA:s aktuella `sv_SE.json`, inklusive exemplet `44,1 kHz till 48 kHz`. Den äldre fullständiga exporten som användes i den föregående QA-körningen hade en kortare text och gav därför en inaktuell bild. Ingen Lokalise-skrivning gjordes. Den aktuella texten kontrollerades separat med l10n-lint (1 post, 0 fel/0 varningar), svlang skrivregler, svengelska och consistency; hunspell-sv flaggade inga ord. Källan bekräftar att inställningen gäller övertoning när samplingsfrekvenser skiljer sig.
