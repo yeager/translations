@@ -307,3 +307,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Språkgranskade `PIW-dY-j0P.text` (key ID `21366919`, translation ID `118213448`). Källans “fully formed URL” och parentesförklaring återges nu som: `Ange URL till din Home Assistant för att fortsätta. Den måste vara en fullständig URL i formatet ”http://homeassistant.local:8123” (det vill säga innehålla schema, värdnamn och port).` Formuleringen bevarar URL-exemplet och klargör kraven utan det redundanta ”schema/protokoll”.
 - PUT följdes av separat GET-readback för båda strängarna. Exact text matchar och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
+
+
+## HA iOS – korrigering av bred jämförelse mot Localizable.strings
+
+- Korrigering: föregående direkta API-till-resursjämförelse rapporterade 435 engelska och 1 195 svenska skillnader, men det var inte en giltig mismatch-räkning. Lokalise-projektet omfattar flera iOS-resursfiler (bland annat onboarding och Localizable.strings), medan jämförelsen använde en enda sammanslagen Sources/App/Resources/{en,sv}.lproj/Localizable.strings-fil. Jämförelsen inkluderade därför icke-matchande källomfång.
+- Jämförelsen jämställde även Lokalises iOS-placeholdernotation ([%s], [%i]) med den serialiserade Apple-notationen (%@, %li). Dessa representationer skiljer sig avsiktligt. Aktuell pipeline i fastlane/lanes/localization.rb, commit 48de044791f5dbe06bb99f4fbf601603c0b7e451, exporterar iOS-appsträngar som ios_sdk och de separata Core-/Frontend-projekten som strings; projektens omfattning och exporter måste jämföras var för var och med formatnormalisering.
+- Den tidigare siffran 1 195 ska alltså inte citeras som antal fel eller avvikelser i svensk översättning. Inga strängar ändrades på grundval av den felaktiga räkningen.
+- Källbelägg: aktuell .github/workflows/download_localized_strings.yml kör först push_strings, därefter update_strings. fastlane/lanes/localization.rb laddar appprojektet till Sources/App/Resources/*.lproj med format ios_sdk, och hämtar Core/Frontend separat till Core.strings/Frontend.strings med format strings.
