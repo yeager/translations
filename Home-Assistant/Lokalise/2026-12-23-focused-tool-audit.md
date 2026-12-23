@@ -548,3 +548,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Återställde rad-/styckebrytningarna i båda svenska texterna. Behöll `{platform}`, `sensor:`, `sql:`, `command_line:`, `configuration.yaml`, omstartsuppmaningen och länketiketten `Läs mer`.
 - Lokalise-live-GET verifierade nycklar, fullständiga källtexter och tidigare mål före PUT. Separata GET-readbacks bekräftade exakt måltext och `is_unverified=false` (translation IDs `6740382260`, `8413029118`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade endast det oförändrade tekniska filnamnet `configuration.yaml`.
+
+## HA Core – InfluxDB YAML-importfelens listformatering
+
+- Granskade SSL-certifikatfelet och det generella importfelet i InfluxDB. Källtexterna har två radbrytningar mellan instruktionstexten och listan över konfigurationsnycklar; de svenska texterna hade en extra tomrad där (`\n \n\n`).
+- Tog bort den extra tomraden i båda översättningarna. Bevarade den avsedda styckegränsen, listans samtliga 13 tekniska nycklar, `{domain}`, `{url}` och länken till integrationens konfiguration.
+- Lokalise-live-GET verifierade båda källorna och tidigare mål före PUT. Separata GET-readbacks bekräftade båda slutvärdena och `is_unverified=false` (translation IDs `7847519594`, `7847519722`); båda innehåller nu 19 radbrytningar, samma antal som källtexten.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade den radbrytningdelade sammansättningen `anslutnings-` i fristående stavningskontroll; ordet är korrekt sammansatt över radbrytningen i hela meningen.
