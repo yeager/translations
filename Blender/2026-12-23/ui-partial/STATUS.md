@@ -19,3 +19,5 @@ delta-470-534.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel
 delta-535-599.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. TBX-varningar avser Python None och tekniska termer. Hunspell granskat. Inte uppladdad.
 
 delta-600-664.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX och hunspell granskade, tekniska värden bevarade. Strukturjämförelse utan avvikelser. Inte uppladdad.
+
+delta-665-729.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX och hunspell granskade; tekniska namn och Python-värden bevarade. Strukturjämförelse utan avvikelser. Inte uppladdad.
