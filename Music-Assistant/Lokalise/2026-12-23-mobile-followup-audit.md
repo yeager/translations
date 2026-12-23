@@ -106,3 +106,12 @@
 - Ändrade reservkällbeskrivningen till `De valda musikkällorna fungerar som reservkällor när låtens ursprungliga källa inte är tillgänglig.` Den aktiva formuleringen förklarar hur valda tjänster används när låtens ursprungskälla saknas.
 - Lokalise precondition-GET verifierade alla tre källtexter, key IDs, translation IDs, nuvarande svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta texten och oförändrad granskningsflagga.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla tre; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
+
+## MA Mobile – låttexter, poddar och kapitel
+
+- Granskade åtta texter mot `LyricsSheet.kt`, `PlayerItems.kt`, `ItemHeader.kt` och MA Mobiles episodformatkod.
+- Standardiserade `Lyrics`-familjen från `sångtext` till `låttext`: `Låttexter`, `Stäng låttexten`, `Visa låttexten senare/tidigare` och `Inga låttexter`. Compose-koden skiljer uttryckligen en låttext från en poddtranskription; Swedish FOSS-termbanken har stödda MA-lämpliga poster som `Show Lyrics` → `Visa låttexter` och `Song Lyrics` → `Låttexter`.
+- Förtydligade poddåtgärden `Play from here to latest` till `Spela härifrån till det senaste avsnittet`. Koden väljer en särskild `ClickContext.PODCAST`-etikett för uppspelning från den valda episoden fram till den senaste.
+- Gjorde kapitelväxlarens tillgänglighetsnamn kortare: `Visa förlopp per kapitel` → `Visa kapitelförlopp`. `PlayerItems.kt` visar att växlaren skiftar tidslinjen mellan aktuellt kapitel och hela ljudboken.
+- Lokalise precondition-GET verifierade alla åtta key IDs, translation IDs, aktuella källtexter, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och flaggan.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla åtta; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
