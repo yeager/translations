@@ -7,3 +7,5 @@ Källa är Blender Projects, commit cb7d5d843f331a642d70d0715ad3f303fd4b80fa. Se
 msgfmt och kontroll av platshållare och radbrytningar passerade. l10n-lint gav 0 fel och 6 varningar, däribland procentavstånd och skiljetecken. Terminologikontrollen avbröts innan resultatet skrevs. Återstående poster kräver fortsatt granskning.
 
 Nästa delta omfattar 37 poster. Terminologikontrollen föreslår ”drift” för operation, men här avser operation en biblioteksåsidosättningsoperation. Stavningsflaggor gäller tekniska sammansättningar och identifieraren scene. Uppladdning ej verifierad.
+
+Nästa lokala del: delta-275-338.po, 64 poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX 4 varningar om Python None och array, tekniska värden som bevarats. Hunspell avser främst tekniska ord, identifierare och böjningar. Strukturjämförelse utan avvikelser. Inte uppladdad.
