@@ -1,0 +1,250 @@
+Doom 3 (boom3)
+boom3 är en källkodsport av kodbasen Doom 3.[CR][CR]Se dokumentationen för en lista över nödvändiga filer.
+Bildfrekvens (omstart krävs)
+Intern upplösning (omstart krävs)
+Invertera Y-axel
+Kvalitetsförinställning (kräver omstart av kärnan)
+Muskänslighet (tangentbords- och musläge)
+Spel (omstart krävs)
+Mjuka skuggor från rörliga ljuskällor
+Ljudsamplingsfrekvens (tips) (omstart krävs)
+Färgformat (kräver omstart)
+HDR-scenprecision (omstart krävs)
+HDR-blandning med verklig multipass
+HDR-högdagrar med hänsyn till luminans
+HDR-scenens marginal
+HDR-projektion av direktljus
+HDR-förstärkning av speglande ljus
+HDR-glöd
+HDR-konvolutionsglöd
+HDR-expansion
+Ljud: HRTF (hörlurar)
+Olåst bildfrekvens (omstart krävs)
+Form på avtoning av speglande ljus
+Val av glöd
+Kantutjämning av speglande ljus (Toksvig)
+Supersampling (2x2)
+Kromatisk aberration
+Halation
+HDR: glödomfång
+HDR: partikelenergi
+Pseudospektral ljusblandning
+HDR: marginal för emissivt ljus
+HDR: skärmens maximala luminans
+Skärmtransformering (tonkurva)
+Ljud: utmatningssteg
+Ljud: marginal
+ACES 2.0: omgivning
+ACES 2.0: begränsad färgrymd
+AgX: utseende
+GT-avtoning: tå
+GT-avtoning: linjär längd
+Filmic Log: kontrast
+Filmic Log: högdagrar
+Bevarande av högdagrarnas nyans
+Vilket spel det inlästa innehållet tillhör. "Automatiskt" känner av Resurrection of Evil när innehållet ligger i en katalog med namnet "d3xp" (butiksversionens struktur); åsidosätt för ovanliga katalogstrukturer.
+Automatiskt (känn av)
+Doom 3
+Doom 3: Resurrection of Evil
+Bygg om skuggvolymerna för rörliga ljuskällor för varje renderad bildruta vid den interpolerade ljuspositionen. Det tar bort skugghopp vid tick från roterande och svängande ljus över 60 fps, till priset av processortid. Ingen effekt vid 60 fps.
+Automatiskt
+50 fps
+60 fps
+72 fps
+75 fps
+90 fps
+100 fps
+119 fps
+120 fps
+144 fps
+155 fps
+160 fps
+165 fps
+180 fps
+200 fps
+240 fps
+244 fps
+300 fps
+360 fps
+Hur bildfrekvenser över 60 fps uppnås. Interpolering är det klassiska standardläget: simuleringen körs i 60 Hz och presentationen mjukas upp mellan tick. Fast läge simulerar i stället med utdatafrekvensen, så varje ritad bildruta också är simulerad och inmatning hanteras tidigare, ungefär 4 ms väntan vid 120 Hz jämfört med 8,3 ms vid 60 Hz. Fast läge kräver proportionellt mer processortid, inaktiverar flerspelarläge och dess sparfiler kan inte användas med interpolerade: inläsningsmenyn visar bildfrekvensen de skapades med och läser inte in dem. Tillämpas vid start.
+Interpolering
+Fast
+Utdatafrekvens för sampling. "Automatiskt" hämtar den frekvens som frontendens ljudenhet faktiskt använder och renderar direkt i den, så att omsampling inte behövs. Doom 3:s resurser är skapade för 44,1 kHz; om du väljer en frekvens uttryckligen samplas de om en gång vid inläsning. Tillämpas vid start.
+32 kHz
+44,1 kHz
+48 kHz
+96 kHz
+24-bitars (standard)
+24-bitars, tonmappat
+Scenbuffertdjup i 30-bitars HDR-läge. 10 bitar kvantiserar varje additivt ljuspass till 10-bitarssteg och begränsar ackumuleringen till ett exponeringsstegs marginal genom kodningsvikningen. FP16 (halvflyttal) gör att kvantisering per pass i praktiken försvinner och tar bort ackumuleringsgränsen helt: ljussummor byggs upp utan gräns och tonas av först vid utmatning. 10 bitar lämnar också bara 2 bitar för destinationsalfa (4 nivåer i stället för 256), så de få material som blandas mot destinationsalfa får synliga band; FP16 återställer full alfa. FP16 kräver dubbelt så hög bandbredd för scenbufferten och stöd för flyttalsrenderingsmål, vilket alla grafikprocessorer för stationära datorer har.
+10-bitars
+FP16 (halvflyttal)
+FP32 (helt flyttal)
+Med en FP16-/FP32-scenbuffert kan överlappande genomskinliga pass ackumuleras över vitt i stället för att begränsas vid varje pass. Överlappande rökplan, täta dimvolymer och explosionsmoln behåller därmed sin inre struktur i stället för att mättas till platt vitt, och summan tonas av först vid utmatning. Inaktivera för att återställa begränsning per pass, det klassiska utseendet och en reservutväg om tung partikelöverteckning på en flyttalsbuffert kräver för hög fyllnadshastighet från grafikprocessorn. Ingen effekt på 10-bitarsbufferten, som begränsar i maskinvara.
+Aktiverad
+Inaktiverad
+När en bildpunkt är för ljus för bufferten tonas den av mot sin egen luminans i stället för att varje färgkanal klipps separat. Klippning per kanal ändrar färgen på överljusa objekt: överlappande eld, mynningseffekter och kylmedelsglöd drar mot den kanal som mättas först, vilket skapar magenta och cyan kanter kring ljusa effekter. Avtoning mot luminansen behåller nyansen och låter bildpunkten tona till vitt som en verklig högdager gör. Det kostar ungefär tio extra shaderinstruktioner per fragment. Ingen effekt med verklig multipassblandning på en flyttalsbuffert, som saknar övre gräns.
+Bevarar överljus belysning i 30-bitars HDR-läge. Scenen kodas med halv intensitet så att ljussummor som tidigare begränsades till vitt överlever i bufferten, och utmatningspasset återställer skalan. Klippta högdagrar, till exempel överlappande ljus, mynningseffekter och speglande ljussummor, återfår sin form och hamnar över pappersvitt. HUD och menyer stannar exakt vid pappersvitt. Det kostar exakt en bit av 10-bitars scenbufferten överallt: scenen använder 512 av 1 024 koder och utdata-dithering kan inte återställa den, eftersom expansionen sker före avkodning. FP16-scenprecision är ett bättre alternativ om grafikprocessorn stöder det och gör valet onödigt. Ingen effekt i 24-bitarsläge.
+Ljusa partikelsystem blir verkliga ljuskällor i 30-bitars HDR-läge: de största synliga grupperna av gnistor och glöd driver en liten pool av dynamiska ljus som ger lokala diffusa och speglande högdagrar på närliggande ytor genom motorns vanliga ljussättningsväg. Medvetet utan skuggor. Varje aktivt ljus lägger till interaktionspass på närliggande geometri; fyraljusläget kräver mest prestanda. Kan ändras direkt.
+2 ljus
+4 ljus
+Hur en speglande högdager tonar ut. "Original" är spelets egen kurva som är exakt noll under ett tröskelvärde. Därför förlorar en avlägsen yta, vars normaler har medelvärdesbildats genom mipmappning, sin högdager helt i stället för att mjukna och den flimrar tillbaka när bilden rör sig. "Med svans" behåller samma högdagerbredd men tonar mjukt till noll i stället för att klippas, vilket stoppar flimret på bekostnad av ett något mjukare utseende på grova ytor. Gäller när bilder läses in på nytt.
+Original
+Med svans (mindre flimmer)
+Skalar energin i speglande reflektioner på belysta ytor i 30-bitars HDR-läge. Dielektrisk spegling är fysiskt några procent av infallande ljus och ser smutsig ut under ett SDR-tak. Förstärkning återställer reflektionskraften och högdagrar som når glödtröskeln läcker in i HDR-marginalen. Gäller bara belysta ytor; HUD, menyer och fullt ljusa objekt påverkas inte. Det krävs utrymme för den förstärkta energin, så alternativet ignoreras när scenbufferten är 10 bitar och HDR-scenmarginal är inaktiverad. Ingen effekt i 24-bitarsläge.
+Måttlig (2x)
+Stark (3x)
+Glöd i flera band för 30-bitars HDR-läge: ljust innehåll, såsom lampor, plasma och motorns egna bländningsbilder, extraheras i linjärt ljus, Gaussoskärps i två skalor och läggs samman före högdageravtoningen. Därmed överskrider glöden verkligen pappersvitt och hamnar i HDR-marginalen, vilket standardutmatning inte kan uttrycka. Eldflugkomprimeras vid extrahering för att hindra flimmer i speglande ljus. Ingen effekt i 24-bitarsläge.
+Diskret
+Standard
+Intensiv
+Vad som räknas som högdager för glöd. Klassisk behåller den uppmätta tröskeln 0,70 som glöden ställdes in mot. Kurvknä härleder den från aktiv transform: Neutrals kompressionsstart vid 0,76 eller GT:s beräknade axelstart, så att glöden väljer exakt de bildpunkter som kurvan komprimerar. Övriga kurvor behåller 0,70. Ungefärligt när dynamisk omfångsexpansion är aktiv.
+Breddar den speglande loben där ytan är grov vid den aktuella mip-avtrycksytan genom att använda normalförkortningen som mip-medelvärdesbildningen redan kodar. Det bandbegränsar själva högdagern, så speglingar mindre än en bildpunkt slutar flimra, med eller utan supersampling. Platta normaler med full längd påverkas inte. Tillämpas när shaderprogram läses in och träder därför i kraft vid nästa nivåinläsning eller omstart av renderaren.
+Renderar scenen med dubbla bredden och höjden och beräknar varje utdatabildpunkt från fyra samplingar. Det fungerar i båda färglägena med respektive upplösningsmetod: 24-bitarsinnehåll är skärmrefererat och de fyra samplingarna medelvärdesbildas med ruta, vilket är exakt; 30-bitars HDR-innehåll är linjärt ljus där ett vanligt medelvärde låter en varm sampling dominera och kanter intill högdagrar bli repiga. HDR använder därför ett Karis-medelvärde viktat efter ton, där varje sampling viktas med 1 genom 1 + ljusstyrka före medelvärdet och avviktas efteråt. Kräver fyra gånger fyllnadshastigheten och scenminnet: vid 4K-utmatning ungefär 130 MB för 24-bitarsmålet och 265 MB för HDR-målet. Avsett för kraftfull maskinvara eller lägre utdataupplösningar. Under HDR blir glöden något tätare eftersom pyramiden körs i supersamplad storlek.
+2x2 (4 samplingar per bildpunkt)
+Delar röda och blå kanaler en aning mot bildrutans kanter, som en lins när olika våglängder fokuseras med olika förstoring. Effekten växer med kvadraten på avståndet från mitten, så skärmens mitt förblir ren och endast hörnen får färgkanter. Vid 4K flyttas hörnet omkring 3 bildpunkter i diskret läge, 6 i starkt och 12 i kraftigt. En fjärdedel ut från mitten är även kraftigt läge omkring en fjärdedels bildpunkt, vilket är poängen: en lins är skarpast där du tittar. I det här spelet är motivet vanligen i mitten och hörnen vanligen mörka eller glödande, så effekten upplevs som en mjuk anamorfisk kant i stället för en tydlig delning. Förskjutningen är en fast andel av bildrutan, inte ett antal bildpunkter, så artefakten förblir densamma i alla upplösningar. Detta är en linsartefakt, inte en filmeffekt, och därför skild från halation. De används ofta tillsammans men kommer från olika delar av kameran.
+Diskret (3 px i hörnet vid 4K)
+Stark (6 px)
+Kraftig (12 px)
+Felsökning (visa förskjutningen)
+Värmer glöden runt ljusa områden mot rött, som film gör. På en verklig kopia är glöden kring ett ljust fönster orange snarare än vit eftersom ljuset passerar emulsionen, sprids mot underlaget och kommer tillbaka rödfärgat. Detta färgar den befintliga glöden i stället för att lägga till ett pass och kostar därför en instruktion. Det är en filmrespons, inte en skuggeffekt: den syns runt allt ljust. Passar naturligt med Filmic Log men är inte knuten till den.
+Stark
+Ersätter HDR-glödens två fasta oskärpeskalor med en pyramid på sex oktaver som ackumuleras uppåt igen med ett tältfilter. Resultatet motsvarar ungefär att konvolvera scenen med en bred punktutbredning med lång svans i stället för att lägga samman två enskilda Gaussfunktioner. Glöden bär mycket längre från sin källa och tonar ut mjukt i stället för att stanna vid en synlig kant där oskärpekärnan tar slut, som haloeffekten i äldre motorer. Den totala glödenergin hålls identisk med tvåbandsvägen, så samma ljus sprids bredare: räkna med mjukare, svagare högdagerkärnor och betydligt mer spill. Kräver några extra pass på små buffertar. Kräver aktiverad HDR-glöd och har ingen effekt i 24-bitarsläge.
+Hur mycket ljusstyrka som glödextraheringen får bära. Det ljusa passet begränsar vad som extraheras före oskärpa, så att en speglande topp på en enda texel inte kan få hela halon att flimra mellan bildrutor. Gränsen fastställdes när scenen begränsades till 1,0 och begränsar varje extrahering under 1: en lampa med värdet 4 och en med 64 får båda ungefär 0,8 i glöd. Ett bredare intervall behåller skyddet mot flimmer men låter en ljusare källa få starkare glöd. I brett läge extraheras 2,0 från en källa med värdet 4 i stället för 0,8. Det krävs en kurva med marginal för att visa det, så ACES 2.0 och Filmic Log har mest nytta och Reinhard minst.
+Standard (begränsad)
+Bred (4x)
+Bredast (16x)
+Skalar additiva partikelsteg, såsom mynningseffekter, plasmaboltar, eldbollar och gnistor, separat från statiska emissiva ytor. Renderaren behandlar dem som samma typ av steg, men de behöver mycket olika nivåer: en bildskärm uppfattas som ljus vid 4x, medan Filmic Logs korskopplade avmättning börjar först omkring 78 i scenvärde och är tydlig runt 400. Vid de nivåerna tvättas en projektilkärna ut till vitt och behåller sin nyans vid kanterna, som en verklig kamera återger en ljus källa, i stället för att klippas till ett platt färgblock. Fungerar bäst med Filmic Log eller ACES 2.0; Reinhard har inget omfång där uppe att visa.
+Ljus (8x)
+Intensiv (32x)
+Bländande (96x)
+Motorn belyser en yta genom att multiplicera ljus och albedo kanal för kanal. Verkligt ljus och pigment samverkar över ett spektrum, och kanalvis multiplikation misslyckas mest där spelet ofta befinner sig: smalt, mättat ljus över en mättad yta. Ett sken vid 620 nm på en cyan yta bör ge mörkrött, medan kanalvis multiplikation ger grönt. Det här blandar i stället i en bas anpassad mot spektral referens och halverar färgfelet, så att motsatta ljus inte möts i en smutsig linje. Blått ljus på en gul yta går från (0,10, 0,18, 0,10) till (0,13, 0,23, 0,18). Neutrala färger påverkas inte. Träder i kraft när programmen läses in nästa gång.
+Skalar additiva materialsteg, glödlager på bildskärmar, knappsatser och ljuspaneler, så att de når intervallet över pappersvitt. Utan detta är en texturs vita skärmvärde 1,0, samma värde som en fullt belyst vägg når, och den återges därför inte ljusare än korridoren runt den. Genom ACES 2.0 vid en topp på 1 000 nit blir det 107 nit; 1,5x når 159, 2x 206 och 4x 355. Endast additiva steg påverkas, så diffusa ytor och den allmänna ljusstyrkan ändras inte. Det krävs en kurva med marginal: ACES 2.0 eller Filmic Log visar det bäst och Reinhards mjuka knä minst.
+Lätt (1,5x)
+Diskret (2x)
+Stark (4x)
+Automatiskt (fråga frontenden)
+400 nit
+600 nit
+1 000 nit
+1 500 nit
+2 000 nit
+4 000 nit
+Spelet renderar i intervallet 0–1, så utan expansion är det bara glöd och värden som ackumulerats över vitt som bär ljusstyrka över pappersvitt; vanliga ljusa bildpunkter stannar vid pappersvitt. Expansion flyttar intervallets topp in i den marginalen så att högdagrar upplevs ljusare än vitt. Mellantoner under knät flyttas aldrig, vilket hindrar bilden från att se urtvättad ut. "Omvänd tonmappning" expanderar varje färgkanal för sig: enkelt, men den övermättar ljusa färger och förskjuter deras nyans mot den starkaste kanalen. "Nyansbevarande" expanderar luminansen och skalar kanalerna tillsammans, så att en högdager blir ljusare längs sin egen färg i stället för att driva iväg. Ingen effekt på SDR-utmatning.
+Ingen
+Omvänd tonmappning (grundläggande expansion)
+Nyansbevarande expansion
+Hur högdagrar använder marginalen mellan pappersvitt och skärmens topp i 30-bitars HDR-läge. Reinhard (mjukt knä) är referensen: mellantoner matchar 24-bitarsutmatning exakt, bara toppområdet mjukas mot toppen och högdagrar använder hela marginalen. ACES (filmiskt) använder ACES-kurvan normaliserad till pappersvitt, vilket synligt lyfter mellantonsljusstyrkan samtidigt som högdagrar formas om. Det är ett avsiktligt ljusare filmiskt utseende, inte ett kalibreringsfel. Hejl (filmiskt) är Hejl- och Burgess-Dawson-kurvan med ungefär samma lyftning av mellantonerna som ACES men en hårdare axel, så högdagrar komprimeras senare och mer abrupt. Båda filmiska kurvor planas ut av sig själva och förs till skärmens topp genom en axel i stället för att stanna där. Välj Reinhard för en trogen jämförelse med 24 bitar. GT, Hable, Drago, ACES, Hejl, Unreal och Lottes placerar mellangrått och högdagrar olika. Två poster nämner ACES 2.0 men betyder olika saker: "ACES 2.0 tonskala" är enbart den kurvan per kanal, medan "ACES 2.0 (full utmatningstransform)" omfattar utseendemodell, kromakompression och färgrymdskompression. Den avmättar högdagrar mot vitt i stället för att låta en kanal klippa själv. Den fungerar bäst med FP16-scenprecision och obegränsad blandning, som låter multipassljus ackumuleras över 1,0 på riktigt, och med HDR-expansion avstängd. Expansion skapar intervallet per kanal och ger transformen extra mättnad att kompensera för. Transformen är också absolut: den beräknar luminansen utifrån skärmens topp och pappersvitt fungerar då som exponering, inte som en rak multiplikation av utdata.
+Reinhard (mjukt knä)
+Reinhard (enkel)
+Reinhard (utökad, vitt 4)
+Reinhard-Jodie (nyansbevarande)
+Reinhard-Devlin (klassisk)
+ACES (Narkowicz)
+ACES-anpassad (Hill)
+ACES 2.0 tonskala
+ACES 2.0 (full utmatningstransform)
+Hejl (filmiskt)
+Filmic ALU (Hejl 2015)
+Filmic (Sobotka)
+Hable (Uncharted 2)
+Hable (2017, styckevis)
+Lottes (AMD)
+GT (Uchimura)
+Unreal
+Khronos PBR Neutral
+AgX
+Drago (logaritmisk)
+Exponentiell
+Tumblin-Rushmeier (klassisk)
+Ward (klassisk, linjär)
+Schlick (klassisk)
+Vad som händer med en mix som passerar full skala. Doom 3 mixar varmt och det klassiska beteendet är en mättare med mjukt knä som böjer varje sampling över tre fjärdedelar av full skala för sig. Den sänker inte höga passager utan förvränger dem. Begränsaren beräknar i stället förstärkning från signalens omslag och följer den mjukt, så vågformen behåller sin form och bara nivån flyttas. Vid en ton som drivs 40 % över full skala minskar förvrängningen från 14,3 % till 0,93 %. Tyst material påverkas inte alls. Kostar ungefär 0,02 % av ljudbearbetningstiden. Gäller endast utmatningsvägen med 32-bitarsflyttal.
+Mjukt knä (klassiskt)
+Toppbegränsare
+Lägger marginal före utmatningssteget och byter ljudstyrka mot utrymme. Doom 3 mixar tillräckligt varmt för att en kraftig träff får begränsaren att dra ned hela mixen, och den tysta atmosfären under följer med tills återgången släpper. Vid en träff på 20 ms över en tyst bakgrund duckar bakgrunden 3,4 dB vid 0, 1,6 dB vid -3 och inte alls vid -6, där träffen ryms utan förstärkningsreduktion. Kostnaden är exakt det valda antalet decibel: allt blir lika mycket tystare och kan återställas med den egna volymkontrollen. Kräver utmatningssteget toppbegränsare och gäller endast 32-bitarsflyttalsvägen.
+0 dB (högst)
+-3 dB
+-6 dB (störst dynamiskt omfång)
+Kompensation för betraktningsmiljö från ACES 2.0-transformen. Dämpad är referensantagandet och tidigare fasta beteende; mörk passar ett rum med släckta lampor, normal ett ljust rum. Ändring bygger om transformtabellerna. Påverkar bara aces2full-kurvan.
+Rec.2020 (bredast)
+P3-D65 (de flesta HDR-skärmar)
+Rec.709 (SDR-färgrymd)
+En stilgradering som endast tillämpas under AgX-transformen. Kraftfull är det officiella utseendet med högre kontrast och mättnad, kontrast 1,35 och mättnad 1,4, uttryckt enligt den här pipelineordningen: graderingen ligger på transformens utdata. Ignoreras av alla andra kurvor.
+Var GT:s linjära avsnitt börjar. Allt under detta är tån, så ett större värde ger en längre och mjukare övergång från svart och något mörkare mellantoner; ett mindre värde placerar mer av bilden på det raka avsnittet. Påverkar endast GT-avtoningen (Uchimura).
+0,10 (kort tå)
+0,16
+0,22 (standard)
+0,30
+0,40 (lång tå)
+Hur mycket av intervallet som förblir helt linjärt innan axeln tar över. Längre håller mellantonerna trognare och böjer senare men skarpare; kortare börjar mjukna mot högdagrarna tidigare. Påverkar endast GT-avtoningen (Uchimura).
+0,20 (tidig axel)
+0,40 (standard)
+0,50
+0,70 (sen axel)
+Vilken av Sobotkas sju kontrastkurvor som Filmic Log använder. De är separat skapade uppslagningar, inte en enda kurva med ett reglage, och skiljer sig främst i mörka områden. Vid scenvärdet 0,002, som det dämpade speglande ljus ett avlägset nödlampa lämnar på våt metall, ger mycket låg 0,0078 medan mycket hög ger 0,00001. Lägre kontrast lyfter högdagrarna tillräckligt för att skilja matt pansar från våt organisk växtlighet och en ståldörr medan rummet runt omkring förblir mörkt. Högre kontrast krossar dem för ett hårdare och mer klaustrofobiskt utseende. Bas är Blenders standard.
+Mycket låg (mest skuggdetaljer)
+Låg
+Medel
+Bas (standard)
+Medelhög
+Hög
+Mycket hög (mest krossad)
+Hur många exponeringssteg över mellangrått Filmic Logs avtoningskodning täcker. Blenders standard är ungefär 4, valt för kamerabilder där 1,0 är nominellt vitt. Den mättas vid scenvärdet 19 och allt ljusare avbildas likadant. Den här motorns HDR-scen går rutinmässigt över det: multipassljus ackumuleras obegränsat på ett FP16-mål och förstärkning av speglande ljus multipliceras ovanpå, så ljusa speglingar och glöd hamnar i det plana området. Ett bredare intervall håller dem åtskilda men lyfter mellangrått något: 0,389 vid 4 steg, 0,416 vid 6 och 0,442 vid 8. Påverkar bara den avtoningen.
+4 steg (Blenders standard)
+6 steg (mättas vid 64)
+8 steg (mättas vid 256)
+10 steg (mättas vid 1024)
+Behåller nyansen i mättade högdagrar. Utan detta klipps en ljus färg kanal för kanal och nyansen glider mot den kanal som överlever: starkt orange blir gult och sedan vitt. Med detta blandas färgen mot en akromatisk topp i den grad toppen har komprimerats, så den avmättas längs sin egen nyans i stället för att driva bort från den. Neutral, ACES 2.0 (full) och AgX gör redan detta internt, så raden visas endast för de kurvor som behöver den.
+Binaural rendering av rumsliga ljud genom den inbyggda KEMAR-HRTF: positionsljud för hörlurar. Låter fel i högtalare. "Automatiskt" låter cvar:n s_HRTF styra så att konsol- eller konfigurationsinställningar respekteras; "Aktiverad" och "Inaktiverad" åsidosätter den.
+Automatiskt (cvar s_HRTF)
+Välj upplösningen att rendera i.
+1920x1080 (standard)
+Välj motorns kvalitetsförinställning.
+Automatiskt (identifiera via RAM)
+Ultra
+Invertera Y-axeln för höger analogspak.
+Justera känsligheten för musseende när inmatningsenheten tangentbord och mus används. Högre värden ger snabbare kamerarörelser. Har ingen effekt i handkontrollslägen.
+0,5 (mycket långsam)
+1,0 (långsam)
+1,5
+2,0
+2,5
+3,0 (standard)
+4,0
+5,0 (snabb)
+6,0
+8,0 (mycket snabb)
+kraftfull
+320x240
+400x300
+512x384
+640x480
+800x600
+1024x768
+1152x864
+1280x1024
+1600x1200
+1280x720
+1366x768
+1440x900
+1400x1050
+1600x900
+1680x1050
+1920x1200
+2048x1152
+2560x1600
+3200x2400
+3840x2160
+4096x2304
+2880x1800
+2560x1440
+1440x1080
+1280x800
+2560x1080
+3440x1440
+3840x1600
+5120x2160
+3840x1080
+5120x1440
+7680x2160
