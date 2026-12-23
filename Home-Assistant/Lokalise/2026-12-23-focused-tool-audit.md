@@ -677,3 +677,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Standardiserade blandningen `alarm`/`larm`, ersatte det felaktiga `Tillåt lista` med `Tillåtelselista` och förtydligade att listan väljer vilka appar som får utlösa en sensoruppdatering. Den nya texten skiljer tydligt mellan ignorerade larmhändelser och när sensorns tillstånd uppdateras igen.
 - Lokalise precondition-GET kontrollerade translation ID, key ID, språk, befintlig text och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Android – sensorbeskrivning för Wi-Fi-hotspot
+
+- Granskade `sensor_description_hotspot` (key ID `409769358`, translation ID `3263830768`) mot aktuell `strings.xml` och `NetworkSensorManager.kt`. Den beskriver om enhetens Wi-Fi-hotspot är påslagen. Befintliga `Ifall Wi-Fi-hotspot är aktiverad` saknade naturlig nominalfras.
+- Ändrade måltexten till `Anger om enhetens Wi-Fi-hotspot är aktiverad`.
+- Lokalise precondition-GET bekräftade nyckel, språk, befintligt mål och `is_unverified=false`; separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
