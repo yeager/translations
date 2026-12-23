@@ -19,3 +19,10 @@
 - Standardiserade konfigurationsfelets tidigare `Parningsförsöket har gått ut.` till `Tidsgränsen för parkopplingsförsöket överskreds.`, samma precisa formulering som det andra svenska felmeddelandet. Det tar bort en obehövlig blandning av `parning`/`parkoppling` och `gått ut`/`tidsgränsen överskreds`.
 - Lokalise-live-GET kontrollerade källa och tidigare mål före PUT. Separat GET-readback bekräftade det nya värdet, `is_unverified=false`, och att motsvarande error-nyckel redan använder samma formulering.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## API base URL i Netease Cloud Music
+
+- Källan `API base URL` är etikett för NeteaseCloudMusicApi-kompatibla tjänstens lokala basadress (`providers/neteasecloudmusic/strings.json`). OpenAI-kompatibel leverantör har samma engelska etikett och svensk `API-bas-URL`.
+- Ändrade Netease-etiketten från `API-basadress` till `API-bas-URL`. Den granskade FOSS-termbasen anger `Base URL` → `Bas-URL` och har även den exakta kombinationen `OpenAI API base URL` → `OpenAI API-bas-URL`.
+- Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `API-bas-URL` och `is_unverified=false` (translation ID `8833909807`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
