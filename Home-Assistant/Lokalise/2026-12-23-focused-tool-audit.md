@@ -97,3 +97,10 @@ Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskning
 - Lokalise PUT lyckades. GET-readback bekräftar exakt den nya texten och `is_unverified=false`.
 - `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inget. FOSS-termbanken stöder deltermerna `Text color` → `Textfärg` och `Icon color` → `Ikonfärg`; `swedish-tm` hade endast den tidigare måltexten och ingen alternativt granskad fras.
 - Fokuserad l10n-lint: 0 fel; endast samma avsiktliga kolonstil som övriga fältetiketter. Full HA Android live-lint efter båda widgeträttningarna: 1 698 ifyllda poster, 0 fel, 113 varningar; fördelningen är oförändrad och består främst av katalogens dubbletter och kontextberoende skiljetecken.
+
+## HA iOS – verifierad URL-platshållare
+
+- Hämtade alla 5 176 HA iOS-nycklar direkt från Lokalise med `sv`: 495 aktiva mål saknar svensk text och lämnas tomma enligt instruktionen; 498 var ogranskade vid hämtningen, varav tre hade en svensk text.
+- Verifierade `xO0-K1-GJX.placeholder` (key ID `52443013`, translation ID `374453868`): engelska `e.g. http://homeassistant.local:8123`, svenska `t.ex. http://homeassistant.local:8123`. Nuvarande iOS-källkod har samma placeholder i `Sources/App/Resources/en.lproj/Localizable.strings` och den exakta svenska motsvarigheten i `sv.lproj/Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`.
+- `l10n-lint`: 0 fel/varningar. `swedish-tm` har exakt 1:1-träff. `svlang natural`: 10/10; inga anglicismer eller skrivfel. Hunspell-SV flaggade inget relevant. URL och protokoll bevaras ordagrant.
+- Lokalise uppdaterades med `is_unverified=false` utan textändring; separat API-readback bekräftar svensk text och flagga. De två andra ifyllda ogranskade URL-relaterade posterna lämnades orörda eftersom aktuell iOS-källnyckel inte kunde knytas säkert till respektive text.
