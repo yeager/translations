@@ -104,3 +104,29 @@ Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskning
 - Verifierade `xO0-K1-GJX.placeholder` (key ID `52443013`, translation ID `374453868`): engelska `e.g. http://homeassistant.local:8123`, svenska `t.ex. http://homeassistant.local:8123`. Nuvarande iOS-källkod har samma placeholder i `Sources/App/Resources/en.lproj/Localizable.strings` och den exakta svenska motsvarigheten i `sv.lproj/Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`.
 - `l10n-lint`: 0 fel/varningar. `swedish-tm` har exakt 1:1-träff. `svlang natural`: 10/10; inga anglicismer eller skrivfel. Hunspell-SV flaggade inget relevant. URL och protokoll bevaras ordagrant.
 - Lokalise uppdaterades med `is_unverified=false` utan textändring; separat API-readback bekräftar svensk text och flagga. De två andra ifyllda ogranskade URL-relaterade posterna lämnades orörda eftersom aktuell iOS-källnyckel inte kunde knytas säkert till respektive text.
+
+## Music Assistant Server – full verktygsgranskning av nio ändrade strängar
+
+Granskade följande nio MA Server-nycklar mot live-Lokalise, MA-källkod och svenska referensverktyg. Alla nio har svenska mål och `is_unverified=false` i Lokalise; ingen text ändrades i denna passering.
+
+- `common.config_entries.announce_volume.label` (key ID `872965935`): `Volym för meddelanden`.
+- `common.config_entries.announce_volume_max.label` (key ID `872965937`): `Maximal volymnivå för meddelanden`.
+- `common.config_entries.announce_volume_strategy.label` (key ID `872965941`): `Volymstrategi för meddelanden`.
+- `common.config_entries.bind_port.label` (key ID `872965953`): `TCP-port`.
+- `core.streams.config_entries.volume_normalization_radio.label` (key ID `876118593`): `Metod för ljudstyrkenormalisering av radioströmmar`.
+- `core.streams.config_entries.volume_normalization_tracks.label` (key ID `876118594`): `Metod för ljudstyrkenormalisering av låt`.
+- `core.player_queues.config_entries.crossfade_duration.description` (key ID `877545916`): `Hur länge den vanliga övertoningen låter slutet av ett låt överlappa början på nästa.`
+- `core.player_queues.errors.overlay_needs_continuous_stream` (key ID `993620519`): `Ljudöverlagringen kräver uppspelningsmetoden ”Sammanhängande ström”. Ändra det i inställningarna för {0}.`
+- `core.player_queues.errors.overlay_needs_leader_continuous_stream` (key ID `993620520`): `Ljudöverlagringen för {0} kräver uppspelningsmetoden ”Sammanhängande ström” på {1}, spelaren som leder gruppen. Ändra det i inställningarna för {1}.`
+
+### Verktyg och källkontroll
+
+- `l10n-lint` kördes på ett nio-posters JSON-underlag från arbetskatalogen: 1 fil kontrollerad, 0 problem. En första körning mot `/tmp` kunde inte skriva linterrapporten där; stdout-körningen i arbetskatalogen lyckades.
+- `svlang natural`: 10/10 (mycket naturlig svenska). `svlang skrivregler`: inga fel. `svlang svengelska`: inga anglicismer.
+- `hunspell-sv` kördes på de nio formuleringarna; flaggorna rörde tekniskt format/segmentering, inte svenska ord. Inga svenska ordflagor.
+- `swedish-tm`: etablerade MA-termer omfattar `Continuous stream` → `Kontinuerlig ström`, `Crossfade` → `Övertoning` och `Volume normalization` → `Volymnormalisering`. Förkortningen av etiketten till `Sammanhängande ström` är den befintliga MA-termen som står i aktuell UI och felmeddelandekontext.
+- `swedish-foss-terminology`: uppslag av announcement/meddelande, audio overlay/överlagring, crossfade/övertoning och volymnormalisering. Träffarna är kontextberoende; TM och MA:s användning stöder `meddelanden`, `ljudöverlagring`, `övertoning` och `volymnormalisering` i dessa nycklar.
+- MA Server-källkoden kontrollerades vid commit `b34405b16b4c34893b6352c1ee005adcaa5b6729`. Kontexten bekräftar att announcement är ljudmeddelande till spelaren, ljudöverlagring kräver uppspelningsmetoden `Continuous stream`, radioströmmar normaliseras separat från låtar/poddar/ljudböcker och crossfade överlappar slutet på ett spår med början på nästa.
+- Livevärdena ovan kommer från en ny direkt Lokalise API-läsning den 2026-12-23. En äldre export från 2026-12-15 innehöll andra, numera inaktuella texter för flera av samma nycklar; den äldre exporten används inte som aktuell status.
+
+Resultat: samtliga nio befintliga liveöversättningar godkänns i denna granskning. Inga ändringar behövdes i Lokalise.
