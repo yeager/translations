@@ -28,3 +28,11 @@
 - Granskade `cd_toggle_queue` (key ID `857351126`, translation ID `10318685281`) mot `CollapsibleQueue.kt`. Ikonen expanderar eller fäller ihop kön; den växlar inte själva kön. Ersatte den missvisande `Växla kö` med `Visa eller dölj kön`.
 - Lokalise precondition-GET bekräftade aktuell nyckel, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Mediasessionens uppspelningsstatus
+
+- Granskade `media_queue_now_playing` (key ID `877665095`, translation ID `10318685516`) och `media_toast_playing_players` (key ID `877665096`, translation ID `10318685517`) mot `MediaSessionStrings.kt`, `SharedMediaSessionManager.kt` och `MainMediaPlaybackService.kt`.
+- Mediasessionskön använde den ofullständiga rubriken `Nu spelar`; den är nu `Spelas nu`. Toasten visas när minst en berättigad spelare fortfarande spelar efter att uppspelningsnotisen stängts; ändrade `Du har spelande spelare` till `Uppspelning pågår på en eller flera spelare`.
+- Tog bort den nya toastens slutpunkt efter att `l10n-lint` visat att källan saknar avslutande skiljetecken.
+- Lokalise precondition-GET kontrollerade båda aktuella key/translation IDs, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback för båda; exakt sluttext och `is_unverified=false` bekräftade.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
