@@ -458,3 +458,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Rättade `cd_genre_filter` (key ID `877665071`, translation ID `10318685499`) från `Genre-filter` till `Genrefilter`. Källan är `Genre filters`; måltextens bindestreck var ett obehövligt särskrivningsliknande avbrott i ett vanligt svenskt sammansatt ord.
 - Läste aktuell `music-assistant/mobile-app`-källa `composeApp/src/commonMain/composeResources/values/strings.xml`, där `cd_genre_filter` är filteretiketten. Live-Lokalise GET bekräftade aktuell källa, mål och translation ID före ändring. Separat GET-readback bekräftade `Genrefilter` och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget. Ingen exakt TM- eller FOSS-termbankträff fanns.
+
+## Music Assistant Mobile – feltext för misslyckat liveutrop
+
+- Rättade `announcement_failed` (key ID `948727580`, translation ID `10318685647`) från `Meddelandet misslyckades` till `Det gick inte att skicka utropet`.
+- Kontext verifierad i aktuell `music-assistant/mobile-app`-källa, commit `999195c874b9f09c54eccb32f10d910702fe326d`: `AnnouncementRepository.speak()` streamar liveinspelat tal och skickar den här reservtexten till felmeddelandebussen när utropet misslyckas utan eget serverfel. Samma svenskresurser använder `utrop` i `announcement_custom_volume_unavailable`; den nya texten anger tydligt vad som misslyckades och följer befintlig term.
+- Live precondition-GET kontrollerade källtext, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
