@@ -495,3 +495,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
   - Swiss Public Transport-texten finns kvar under den nya källnyckeln `component::swiss_public_transport::config::step::connection::description`; dess aktuella svenska export är redan granskad och har korrekt styckeindelning. Den gamla Lokalise-nyckeln `...step::user::description` ska därför inte ändras.
   - De övriga åtta källtexterna finns inte längre i respektive nuvarande `strings.json` (circuit-integrationen ger 404; övriga felnycklar har tagits bort/ersatts). De lämnades orörda enligt instruktionen att hoppa över saknade källor.
 - Inga Lokalise-ändringar gjordes på grundval av fel som gäller gamla källnycklar. Fullkatalogens varningar har inte manuellt godkänts; detta är en lintinventering, inte ett påstående att hela Core-katalogen är felfri.
+
+
+## HA Core – återställde RTSP-exemplet i Generic-kamerans URL-fält
+
+- Granskning av `l10n-lint`-varningen för `component::generic::config::step::user::data::stream_source` mot aktuell `home-assistant/core` dev-källa bekräftade källtexten `Stream source URL (e.g. rtsp://...)`. Konfigurationsflödet provar URL:en och kameraentiteten skapar en videoström från den; RTSP-exemplet är relevant information.
+- Rättade Lokalise från `URL till videoströmmen` till `URL till videoströmmen (t.ex. rtsp://...)`. Det bevarar källans protokollexempel och följer syskonfältets svenska exempelstil.
+- PUT följdes av GET-readback: exakt måltext och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
