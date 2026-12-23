@@ -94,3 +94,9 @@ Uppdaterad text i Lokalise: **Hur länge den vanliga övertoningen låter slutet
 Källan i `music-assistant/server` (`music_assistant/controllers/streams/strings.json`, commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`) har etiketten `Volume normalization method for tracks`. Lokalise-texten var `Metod för ljudstyrkenormalisering av låt`, med en tung term och singular trots att engelskan avser flera spår.
 
 Uppdaterad text i Lokalise: **Metod för volymnormalisering av låtar**. Nyckel `core.streams.config_entries.volume_normalization_tracks.label`, translation ID `8889139614`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. FOSS-termdata ger `Volume normalization` → `Volymnormalisering` med konfidens 1,0 och `tracks` → `spår`; MA-katalogen använder `låtar` för tracks. Hunspell-SV flaggade den tekniska sammansättningen `volymnormalisering`, som stöds direkt av FOSS-termdata. TM kontrollerades som kontextstöd.
+
+## Verifierad Music Assistant Server-korrigering: normalisering av radioströmmar
+
+Den parallella etiketten för radio hade `Metod för ljudstyrkenormalisering av radioströmmar`. MA Server-källan `music_assistant/controllers/streams/strings.json` vid `ec4d3c62ea5202e68f44e3334565782f38c22cd1` anger `Volume normalization method for radio streams`. FOSS-termdata ger `Volume normalization` → `Volymnormalisering` med konfidens 1,0. Track-etiketten har redan korrigerats till samma term.
+
+Uppdaterad text i Lokalise: **Metod för volymnormalisering av radioströmmar**. Nyckel `core.streams.config_entries.volume_normalization_radio.label`, translation ID `8889139583`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade den tekniska sammansättningen `volymnormalisering`, som stöds av FOSS-termdata. TM kontrollerades som kontextstöd.
