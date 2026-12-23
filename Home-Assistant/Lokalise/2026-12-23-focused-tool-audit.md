@@ -486,3 +486,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Aktuell appkälla använder MediaProjection för Androids inspelnings-/skärmfångstsamtycke, separat från mikrofonbehörigheten. Att precisera `capture consent` som skärminspelning hindrar att texten uppfattas som ett samtycke till ljudinspelning.
 - Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Music Assistant Mobile – officiellt svenskt namn på iOS-inställningen
+
+- Rättade `settings_error_local_network_ios` (key ID `930148564`, translation ID `10318685618`): menystigen ändrades från `Inställningar > Sekretess och säkerhet > Lokalt nätverk` till `Inställningar > Integritet och säkerhet > Lokalt nätverk`.
+- Apples svenska supportsida för åtkomst till lokala nätverk anger exakt `Inställningar` → `Integritet och säkerhet` → `Lokalt nätverk`, och använder promptetiketten `Tillåt`. Övriga instruktioner, inklusive `Tillåt`, nätverkskravet och menystigens ordning, lämnades oförändrade.
+- Live precondition-GET kontrollerade källtext, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
