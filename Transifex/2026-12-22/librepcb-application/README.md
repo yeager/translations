@@ -1,27 +1,25 @@
 # LibrePCB Swedish review
 
-Live Transifex resource: LibrePCB Application / `librepcb` (`o:librepcb:p:librepcb-application:r:librepcb`). The review is in progress.
+Live Transifex resource: LibrePCB Application / `librepcb` (`o:librepcb:p:librepcb-application:r:librepcb`). The resource was fetched from the API and reviewed row by row on 2026-12-23.
 
 ## Scope and status
 
-- Latest release checked: LibrePCB 2.1.1, published 2026-06-12; eligible under the 24-month activity limit.
-- Live resource snapshot: 3,605 source strings, 3,605 Swedish translations, 0 empty.
-- Contiguous row-by-row review completed: rows 1–3,400.
-- Additional non-contiguous rows reviewed: 57; 37 overlap the contiguous rows.
-- Unique rows reviewed: 3,313 of 3,605; 292 remain.
-- 892 distinct corrections submitted and verified by fresh Transifex API readback.
-- Transifex team role is `translator`; API data reports 0 strings marked reviewed. No reviewer flag was available to this account.
+- Latest release checked: LibrePCB 2.1.1, published 2026-06-12; within the requested 24-month activity window.
+- Live resource: 3,605 source rows, 3,605 Swedish translations, 0 empty.
+- Row-by-row review: rows 1–3,605; all 3,605 unique rows covered.
+- 928 distinct translation corrections submitted and verified by Transifex API readback.
+- The account's Swedish team role is `translator`; API data reports 0 reviewed flags. Changes are saved, but this role cannot mark strings reviewed.
+- Supplemental audit list: 57 entries, all within the completed row coverage.
 
-## Checks
+## Final checks
 
-- `msgfmt --check`: passed for each reviewed block.
-- `l10n-lint`: no errors or warnings in rows 3,301–3,400
-- `svlang skrivregler`: no findings in rows 3,001–3,100.
-- `svlang svengelska`: no anglicisms in rows 3,001–3,100.
-- `svlang consistency`: no inconsistencies in rows 3,001–3,100.
-- Hunspell-SV accepted the reviewed Swedish text. Remaining unknowns are the DRC acronym, GPL/licence-name tokens, and LibrePCB brand forms. Hunspell-SV was updated with the source-supported PCB terms `lödyta`, `lödmask`, and `viahål` and their forms; commit `ee3225f` on `main`, with 36 tests passing.
-- Source and target punctuation matches in rows 2,801–3,100. No repeated-letter triples were found.
-- Block 2,601–2,700 plural forms were reviewed independently; both forms in each row are correct.
-- Terminology checks used the exact Swedish TM and termbank plus LibrePCB documentation. Previously reviewed corrections in rows 2,868 and 2,949 were revalidated and retained without duplicate changes.
+- `msgfmt --check`: passed on the complete PO.
+- `svlang skrivregler`: no findings on all live target forms.
+- `svlang svengelska`: no anglicisms found.
+- `svlang consistency`: all PO translations consistent.
+- `l10n-lint`: no duplicate-word or other content errors. The 22 warnings are 11 accelerator heuristics around technical Pick&Place text/mnemonics, 10 valid identical Swedish plural forms (for example `element` and `schemablad`), and the source-matching `:-(` emoticon. Informational findings cover plural notation/translated parentheticals, three length ratios, and the unchanged Swedish word `Variant`.
+- Hunspell-SV was run on all target forms; the newly corrected spelling `Tessellera` and verified via/tessellera forms were added to the tool on `main` in commit `be3019c`. The remaining unknowns are documented technical tokens, brand names, CLI options, HTML/code fragments, or terminology candidates; the report is `hunspell-full-final-unknown.txt`.
+- The repeated-letter check found no triple repeated letters in Swedish words (URL `www` excluded).
+- TMX has 3,628 current translation units (including plural forms) plus 87 preserved historical-only units; all current source/target forms were checked against the live API snapshot.
 
-Evidence files include live API snapshots and readbacks, row-by-row TSVs, correction records, release evidence, role data, and tool output. The project is not complete; remaining strings must still be reviewed individually. Latest completed block: 3,301–3,400 (8 new corrections submitted and read back)...
+The full PO, live API snapshots, row-level TSV reviews, correction records/readbacks, QA reports, TMX, release evidence, account role, and backup manifests are stored with this review. `sv-librepcb-application.tmx` is the canonical single-project TMX in the root of `yeager/swedish-tm`'s project directory.
