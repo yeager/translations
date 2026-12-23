@@ -15,6 +15,14 @@ Live-snapshoten innehöll frontend 3 436, mobile 774, server 3 438 och desktop 1
 - Lokalise key IDs `908628925` och `908628926`, translation IDs `9361254330` och `9361254367`. API preflight kontrollerade källa, mål och ID innan PUT; GET-readback matchade båda exakt.
 - Efter ändringen: frontend l10n-lint 3 436 poster, 0 fel/12 varningar; svlang skrivregler och konsistens passerar. Hunspell-sv flaggar `Låtartist`, men detta är en falsk positiv verifierad mot MA:s kanoniska svenska katalog.
 
+## Genre Library Administration: verifierad ändring
+
+- Nyckel `settings::genre_statistics`; engelsk källa `Genre Library Administration`.
+- Före: `Administration av genrebiblioteket`. Efter: `Hantera genrer i biblioteket`.
+- Källkodsvy `GenreManagement.vue` använder strängen som rubrik ovanför en tabell för att hantera genrer. Den nya svenska rubriken beskriver funktionen direkt.
+- Lokalise key ID `805610012`, translation ID `7780634928`; preflight bekräftade källa och tidigare mål, och API GET-readback efter PUT matchade exakt.
+- Efter ändringen: frontend l10n-lint 3 436 poster, 0 fel/12 varningar; svlang skrivregler, svengelska och consistency passerar; hunspell-sv flaggade inte texten. Swedish TM och FOSS-terminologin kontrollerades; ingen osäker termöversättning användes.
+
 ## Hue Entertainment: verifierad ändring
 
 - Nyckel: `provider.hue_entertainment.config_entries.brightness.description`
