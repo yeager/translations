@@ -656,3 +656,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Ändrade inställningsnamnet till `Plats som skickas` och samordnade beskrivningen: `Uppdatera din plats regelbundet i bakgrunden. \\n\\nMed inställningen "Minsta noggrannhet" kan du välja hur exakt enhetens position (i meter) måste vara för att den ska skickas till Home Assistant. \\nMed inställningen "Plats som skickas" kan du välja hur detaljerad platsinformationen till servern ska vara.`
 - Precondition-GET kontrollerade båda aktuella nycklarna, translation IDs, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback för båda; exakt nya mål bekräftades med `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Android – bakgrundsbehörighet och intern URL
+
+- Granskade aktiva `background_access_disabled` (key ID `62571289`, translation ID `449920544`) mot `SettingsFragment.updateBackgroundAccessPref()`: raden är klickbar och öppnar begäran om undantag från batterioptimering. Ändrade den otydliga instruktionen `Välj för att hantera behörigheter` till `Tryck här för att ändra behörigheten` och stramade upp meningen om bakgrundskörning.
+- Granskade `prioritize_internal_summary` (key ID `120585829`, translation ID `888276489`). Rättade dels genusfelet `platsåtkomst inaktiverat`, dels formuleringen till `platstjänsterna avstängda`, som tydligt återger Androids platsfunktion som användaren brukar stänga av. Förkortade även redundanta `först innan`.
+- För båda nycklarna verifierade Lokalise precondition-GET med aktuell källa, mål och status; separata GET-readbacks bekräftade exakt nya mål och `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
