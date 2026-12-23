@@ -562,3 +562,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Återställde de saknade styckegränserna utan att ändra innehåll, tekniska värden eller `{items}`-raden. Bevarade den befintliga etiketten `Bekräfta` för **Submit**.
 - Lokalise-live-GET verifierade nycklar, fullständiga källor och tidigare mål före PUT. Separata GET-readbacks bekräftade samtliga slutvärden och `is_unverified=false`; käll-/målantal radbrytningar stämmer nu (2/2, 5/5 och 2/2).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade endast identifikatorn `homeassistant`.
+
+## HA Core – circuit-tjänstens borttagningsvarning
+
+- Källan `component::circuit::issues::service_removal::description` har fyra radbrytningar mellan meddelandet om utfasning och instruktionen om att ta bort konfigurationen. Den svenska texten hade två.
+- Återställde samma fyra radbrytningar i den svenska Markdown-beskrivningen. Lokalise-källan är den tillgängliga auktoritativa texten; motsvarande komponent finns inte i den aktuella lokala Core-checkouten.
+- Lokalise-live-GET verifierade full källa och tidigare mål före PUT. Separat GET-readback bekräftade samma måltext, fyra radbrytningar och `is_unverified=false` (translation ID `3840995534`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
