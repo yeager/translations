@@ -64,3 +64,15 @@ Uppdaterade Lokalise-texter:
 - `core.player_queues.errors.overlay_needs_leader_continuous_stream` (translation ID `10537378486`): **Ljudöverlagringen för {0} kräver uppspelningsmetoden ”Sammanhängande ström” på {1}, spelaren som leder gruppen. Ändra det i inställningarna för {1}.**
 
 API-readback för båda strängarna matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggar den specialiserade sammansättningen `ljudöverlagring`; den behålls för konsekvens med MA Frontends befintliga term `Ljudöverlagring` och FOSS-termdata för `Overlay` → `Överlägg`/`Överlagring`.
+
+## Verifierade Music Assistant Frontend-korrigeringar: metadata
+
+Källan `music-assistant/frontend` (`src/translations/en.json`, commit `1523fd9a57235dc83201520cf70d079005b4050b`) bekräftar `Add a metadata source`, `Metadata sources, language, online lookups, genres and the artwork cache` samt `Language, online lookups, genres and the artwork cache`. I Lokalise var knapplabeln `Lägg till en metadataleverantör`, trots att samma MA-gränssnitt redan översätter `Metadata sources` som `Metadatakällor`. Två inställningsbeskrivningar hade dessutom särskrivningen `omslagsbilds cachen`.
+
+Uppdaterade texter i Lokalise:
+
+- `settings::add_metadata_provider` (translation ID `7968275430`): **Lägg till en metadatakälla**.
+- `settings::metadata_description` (translation ID `10390548231`): **Metadatakällor, språk, sökningar på nätet, genrer och cache för omslagsbilder**.
+- `settings::metadata_settings_description` (translation ID `10399856543`): **Språk, sökningar på nätet, genrer och cache för omslagsbilder**.
+
+API-readback bekräftade samtliga tre exakt. l10n-lint: inga problem. svlang: inga stavnings-/skrivregelproblem eller anglicismer, naturlighet 10/10. Hunspell-SV flaggade `metadatakällor` som specialiserad sammansättning; termen följer MA:s befintliga översättning i samma projekt. FOSS-termdata innehåller ingen exakt post för `metadata source`; TM-sökningen gav ingen exakt parning, så projektets egen terminologi användes. Översättningen av `cache` och `omslagsbilder` kontrollerades separat mot termdata.
