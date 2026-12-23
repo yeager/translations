@@ -90,3 +90,11 @@
 - Förtydligade hjälpen för reverse-proxy-sökvägen till `Om servern är tillgänglig via en underkatalog.`; fältet gäller serverns basväg när servern exponeras under en underliggande sökväg.
 - Lokalise precondition-GET verifierade alla 12 nycklar, translation IDs, aktuella engelska källor, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och samma granskningsflagga.
 - Fokuserad kontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang natural` 10/10 för varje sträng; Hunspell-SV inga flaggade ord. Full kontroll av 774 aktiva MA Mobile-strängar efter denna och föregående omgång: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
+
+## MA Mobile – favorit-, grupp- och sökåtgärder
+
+- Granskade sex strängar mot `ItemAction.kt`, `GroupSettings.kt`, `ItemHeader.kt`, `ProviderIcon.kt` och felhanteringen för den lokala spelaren i samma MA Mobile-checkout.
+- Ändrade åtgärdsverbet `Favorite` från substantivet `Favorit` till `Lägg till i favoriter`, i par med `Ta bort från favoriter`. Ändrade gruppknapparnas tillgänglighetsnamn till `Lägg till i gruppen` och `Ta bort från gruppen`, eftersom de gäller den aktuella gruppen.
+- Ändrade `Find on your music services` till `Sök efter objektet på dina musiktjänster`; åtgärden finns i objektets detaljmeny och söker efter det öppnade objektet. Ändrade `Provider Icon` till `Musiktjänstikon` för appens musikleverantörsikon. Förtydligade `Local player is not enabled` till `Den lokala spelaren är inte aktiverad`.
+- Lokalise precondition-GET verifierade de sex aktuella key IDs, translation IDs, källtexterna, svenska målen och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya måltexten och flaggan.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla sex; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar efter uppdateringen: `l10n-lint` 0 fel/varningar och fyra informationsnotiser; svlang skrivregler/svengelska inga fynd.
