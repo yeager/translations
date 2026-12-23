@@ -315,3 +315,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Jämförelsen jämställde även Lokalises iOS-placeholdernotation ([%s], [%i]) med den serialiserade Apple-notationen (%@, %li). Dessa representationer skiljer sig avsiktligt. Aktuell pipeline i fastlane/lanes/localization.rb, commit 48de044791f5dbe06bb99f4fbf601603c0b7e451, exporterar iOS-appsträngar som ios_sdk och de separata Core-/Frontend-projekten som strings; projektens omfattning och exporter måste jämföras var för var och med formatnormalisering.
 - Den tidigare siffran 1 195 ska alltså inte citeras som antal fel eller avvikelser i svensk översättning. Inga strängar ändrades på grundval av den felaktiga räkningen.
 - Källbelägg: aktuell .github/workflows/download_localized_strings.yml kör först push_strings, därefter update_strings. fastlane/lanes/localization.rb laddar appprojektet till Sources/App/Resources/*.lproj med format ios_sdk, och hämtar Core/Frontend separat till Core.strings/Frontend.strings med format strings.
+
+
+## HA iOS – kontroll av tre lintade radbrytningsposter
+
+- Full livehämtning av HA iOS Lokalise (`sv`, 5 176 nycklar) följdes av `l10n-lint`: 498 tomma mål flaggades som missing translation (lämnas tomma enligt instruktionen), och tre ifyllda poster gav käll-/målradbrytningsfel: `onboarding.local_only_disclaimer.title` (key ID 739567167), `error.client_certificate.flow_cancelled` (806819577) och `mtls.beta.info` (823136185).
+- Kontrollerade samtliga `.strings`-filer i iOS-källträdet vid commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`; ingen av de tre nycklarna finns i den aktuella källan. De är därför äldre/utan aktuell källnyckel enligt tillgängligt underlag. Inga Lokalise-texter eller statusflaggor ändrades.
+- Varningar om slutpunkt/skiljetecken för flera andra korta strängar granskades inte som automatiska fel; de kräver nyckelns aktuella UI-kontext. Denna lintkörning är kandidatupptäckt, inte godkännande av alla övriga mål.
