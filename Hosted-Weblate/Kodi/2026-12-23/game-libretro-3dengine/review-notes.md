@@ -1,0 +1,1 @@
+Granskad mot `resources/settings.xml`: setting `3dengine-modelviewer-vr-enable`, en boolesk enabled/disabled-lista. Strängen är en användarvänd inställningsetikett. `VR` är teknisk förkortning; `modellvisaren` återger modelviewer i detta sammanhang. Översättning: “Aktivera VR i modellvisaren”.
