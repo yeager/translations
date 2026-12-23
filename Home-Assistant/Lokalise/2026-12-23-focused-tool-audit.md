@@ -439,3 +439,13 @@ Ny paginerad API-kontroll av samtliga MA-projekt med verifierat språk-ISO `sv_S
 | Server | 3 438 | 0 | 0 |
 
 Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de fyra liveprojekten vid kontrolltillfället. Inga Lokalise-värden ändrades.
+
+
+## HA Frontend – granskning av ifyllda ogranskade svenska mål
+
+- Full paginerad liveinventering av HA Frontend (`3420425759f6d6d241f598.13594006`) omfattade 13 447 nycklar. 34 engelska källor har tom svensk text; de lämnades orörda enligt instruktionen. Sex ifyllda svenska mål hade `is_unverified=true`.
+- Hämtade alla sex engelska/svenska par från Lokalise och jämförde källorna med aktuell upstream `home-assistant/frontend` `dev`-fil `src/translations/en.json`. Fem oberoende strängar beskriver BLE-adaptrar/nätverksproxyer och fel vid inläsning/sparning av klimat- respektive belysningssida. Befintliga svenska texter återger samtliga källor korrekt; inga formuleringar ändrades.
+- `l10n-lint` på femsträngars JSON-underlag: 0 problem. `svlang natural`: 10/10 för alla fem; `svlang skrivregler`: inga fel. Hunspell-SV flaggade enbart tekniskt/fackligt sammansatta former (`nätverksproxyer`, `BLE-enheter`, `klimatvyns`, `belysningsvyns`), inte stavfel i allmänna svenska ord.
+- Lokalise PUT satt `is_unverified=false` för de fem målens translation ID:n `7401052122`, `10655414024`, `10655414090`, `10663524135` och `10663524201`. Separata GET-readbacks bekräftar exakt befintlig text och `is_unverified=false`; `is_reviewed` är fortsatt `false` och har inte ändrats.
+- Den sjätte nyckeln `ui::panel::lovelace::cards::energy::energy_devices_detail_graph::total_consumed` använder källreferensen `[%key:ui::panel::lovelace::cards::energy::energy_resource_graph::total_consumed%]`. Referensens ägarnyckel finns, men dess svenska mål är tomt och `is_unverified=true`; därför uppfanns eller kopierades inget mål och referensanvändaren lämnades orörd.
+- Den lokala frontend-TM har parallella `Total {num} {unit}`-poster för gas och vatten med `Totalt {num} {unit}`, men dessa räcker inte för att fylla den tomma referensägaren utan att först granska/återställa ägarnyckelns saknade svenska text.
