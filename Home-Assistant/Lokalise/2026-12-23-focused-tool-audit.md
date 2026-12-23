@@ -298,3 +298,12 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade mitten av måltexten från `...och Autoplay och dynamiska spellistor väljer andra låtar först` till `...medan automatisk uppspelning och dynamiska spellistor väljer andra låtar först`. Återställde också kolonens förklaring från källan och band ihop sista satsen med semikolon för tydlig relation. `Automatisk uppspelning` är appens befintliga term i `common.config_categories.autoplay`; FOSS-termbanken har samma term för Autoplay (kvalitet 0.4). HA/MA-TM saknar exakt match för hela meningen.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och anglicismkontroll: inga träffar; Hunspell-SV: inga flaggade ord.
 - Lokalise PUT och GET-readback bekräftade exakt ny text och `is_unverified=false` (key ID `882169739`, translation ID `8969487085`). Full MA Server lint efter de två senaste rättningarna: 3 438 poster, 0 fel och 43 varningar.
+
+
+## HA iOS – rättning av de två ogranskade posterna med 8123
+
+- Ny cache-bustad Lokalise API-kontroll av iOS-projektet bekräftade fem källträffar med `8123`. De två aktuella resursnycklarna behåller sina tidigare verifierade svenska mål. Android `manual_desc` bevarar instruktionen och båda exempeladresserna.
+- Rättade `8JC-7Y-FvP.text` (key ID `21311749`, translation ID `118213375`) från `http://homeassistant.local:8123/` till exakt källvärde `http://homeassistant.local:8123`; det extra avslutande snedstrecket togs bort.
+- Språkgranskade `PIW-dY-j0P.text` (key ID `21366919`, translation ID `118213448`). Källans “fully formed URL” och parentesförklaring återges nu som: `Ange URL till din Home Assistant för att fortsätta. Den måste vara en fullständig URL i formatet ”http://homeassistant.local:8123” (det vill säga innehålla schema, värdnamn och port).` Formuleringen bevarar URL-exemplet och klargör kraven utan det redundanta ”schema/protokoll”.
+- PUT följdes av separat GET-readback för båda strängarna. Exact text matchar och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
