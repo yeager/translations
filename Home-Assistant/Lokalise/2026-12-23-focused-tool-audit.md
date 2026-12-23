@@ -74,3 +74,12 @@ Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskning
 - Kontextkontroll av längdvarningen för `Mute` → `Stäng av ljudet`: aktuell upstream `music-assistant/mobile-app`, commit `999195c874b9f09c54eccb32f10d910702fe326d`, `GroupSettings.kt`, visar `cd_mute` och `cd_unmute` som mute-toggle för spelare/grupp. Svenskan är en tydlig handlingsetikett; behölls. FOSS har ett svagare generellt förslag `Tysta` med kvalitet 0.633.
 - `URL` → `Webbadress` stöds av FOSS-termbanken (1.0); MA-kanonisk TM saknar exakt match. Ingen ändring. `[%1$i] selected` har en intakt placeholder och blir begripligt `Antal valda: [%1$i]`.
 - `svlang` på de granskade uttrycken: naturalness 10/10, inga anglicismer eller skrivfel. Hunspell-SV flaggade inget. Ingen MA Mobile-sträng ändrades i denna passering.
+
+## Aktuell liveinventering och rättning i Music Assistant Desktop
+
+- Hämtade alla 182 Desktop-nycklar direkt från Lokalise med `sv_SE`: 0 aktiva tomma svenska mål och 0 ogranskade poster.
+- Rättade `desktop::tray::discord_rich_presence` (key ID `876914452`, translation ID `10318686143`) från `Discord - Utökad närvarostatus` till `Utökad Discord-status`, samma etablerade svenska term som `desktop::settings::discord_rich_presence`. Båda har samma engelska källa `Discord Rich Presence`.
+- Källkod kontrollerad i `music-assistant/desktop-app` commit `2fa1957561e372023a8de0e60e79c60666a6156b`: `settings.html` använder termen för funktionen att visa låten som spelas i Discord-statusen; `src-tauri/src/lib.rs` använder den andra nyckeln för samma Discord Rich Presence-växel i menyn. Därför är en gemensam term lämplig.
+- FOSS-termbanken har `Discord Presence` → `Discord-närvaro` (1.0); ingen exakt post för `Discord Rich Presence`. `svlang` på `Utökad Discord-status`: 10/10 naturlighet, inga anglicismer eller skrivfel. Hunspell-SV flaggade inget. MA-kanonisk TM saknar exakt match.
+- Lokalise PUT lyckades och separat API-readback gav exakt `Utökad Discord-status` med `is_unverified=false`.
+- Full MA Desktop live-lint efter ändringen: 180 poster, 0 fel, 3 varningar (dubblett-/kontextvarningar). Den tidigare `consistency`-varningen för två olika översättningar av `Discord Rich Presence` försvann; den enda kvarvarande konsistensvarningen gäller en annan duplicerad Linux-uppdateringstext.
