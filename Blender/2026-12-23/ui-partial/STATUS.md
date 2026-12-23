@@ -25,3 +25,5 @@ delta-665-729.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel
 delta-730-794.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX och hunspell granskade, tekniska värden bevarade. Strukturjämförelse utan avvikelser. Inte uppladdad.
 
 delta-795-859.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX och hunspell granskade; Mesh följer Blenders befintliga översättning ”Nät”. Inte uppladdad.
+
+delta-860-924.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint kontrollerad. TBX och hunspell granskade, tekniska värden bevarade. Galler, metaklot och teckensnitt följer befintlig Blender-l10n. Inte uppladdad.
