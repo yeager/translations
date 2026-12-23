@@ -89,3 +89,12 @@
 - Lokalise precondition-GET kontrollerade båda aktuella nycklar, fullständiga identiska källtexter, gamla LIFX-målet och translation IDs `8833909679` (Hue) och `10405167403` (LIFX). PUT lyckades; separat LIFX-GET bekräftade exakt nya texten och `is_unverified=false`.
 - HA/MA-TM innehöll en äldre LIFX-post där källtexten slutar efter Energetic och måltexten saknar Party-delen; den är därför inte giltig som fullständig match för den aktuella källan. Hue-nyckeln i aktuell Lokalise är den direkta syskonreferensen med exakt samma nuvarande källa och fullständig svensk text. Ingen gammal TM-post kopierades oförändrad.
 - `l10n-lint` på LIFX och Hue tillsammans: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell flaggade bara tekniska sammansättningar (`ljusstyrkemodulering`, `ljusstyrkepuls`, `nedtakten`, `ljusstyrkesvängningar`), vilka är begripliga och följer betydelsen i den engelska källan.
+
+
+## MA Server – felsökarens adress och uppspelningsprotokoll
+
+- Aktuell upstream `music-assistant/server` commit `8f5a6a1211d2f43a35e28cb1ac06144e5dde911e` innehåller alla åtta nycklar. `controllers/config/strings.json` och `controllers/config/flows.py` bekräftar sammanhanget: användaren ändrar adressen som spelare hämtar ljud från eller väljer ett annat uppspelningsprotokoll.
+- Fyllde åtta tomma aktiva svenska mål i Lokalise: publicerad MA-adress, titel och bekräftelse för sparade ströminställningar samt fyra strängar om val av annat protokoll. Källtexterna och placeholders `{0}`/`{1}` bevarades.
+- Förvillkors-GET bekräftade exakt aktuell engelsk text, tomt svenskt mål och `is_unverified=true`. Separat GET-readback bekräftade alla åtta svenska värden och `is_unverified=false`.
+- `l10n-lint`: 0 fel och varningar. `svlang natural`: 10/10; skrivregler utan fel; anglicismer 0. Hunspell flaggade endast produkt-/egennamnen Music, AirPlay och Chromecast. Lokal TM och FOSS-terminologidata kontrollerades; ingen exakt match eller relevant termpost för de nya strängarna.
+- Fullständig underlagskopia finns i `2026-12-23-server-troubleshooter-protocol-review/`.
