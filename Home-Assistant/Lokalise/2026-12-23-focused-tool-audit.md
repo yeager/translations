@@ -519,3 +519,12 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - `DeviceAudioRouter.kt` mappar statusen till serverns avslutade ljudkälla (`DeviceAudioShareEnd.ServerStopped`), inte till att stoppa ljud på telefonen. Samma begrepp `delningen av enhetens ljud` används nu även av den manuella stoppåtgärden och timeouttexten.
 - Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Home Assistant – efterkontroll av strängar med port 8123
+
+- Granskade fem HA iOS-strängar och två Android-strängar mot aktuell Lokalise-data och källkontext. iOS-texten `PIW-dY-j0P.text` har redan korrigerats i Lokalise efter den äldre snapshoten: `Den måste vara en fullständig URL i formatet …` (inte `Det måste vara …`). Den aktuella texten är verifierad och lämnades orörd.
+- Android `input_url_hint` är hint för manuell konfiguration i Wear OS (`activity_manual_setup.xml`). Källans URL `https://example.duckdns.org` måste bevaras som teknisk URL; den svenska Lokalise-texten lästes tillbaka exakt likadan och verifierad. En tillfällig översättning av domännamnet triggade `l10n-lint`-regeln `url-preservation` och återställdes omedelbart.
+- Android `manual_desc` återger `http://homeassistant.local:8123` exakt i ett exempel där källan uttryckligen anger porten.
+- Övriga fyra iOS-strängar bevarar sina URL:er och är begripligt formulerade. Två var arkiverade och omarkerade som verifierade vid snapshoten; ingen ändring gjordes på grundval av det.
+- Lokalise-live-GET användes som precondition och separat readback. Den befintliga iOS-ändringen bekräftades direkt via aktuell API-data. För Android `input_url_hint` bekräftades exakt URL och `is_unverified=false`.
+- `l10n-lint` på den isolerade Android-strängen: 0 problem. `svlang natural` för aktuell iOS-formulering: 10/10; inga anglicismer. `svlang skrivregler`: inga fel.
