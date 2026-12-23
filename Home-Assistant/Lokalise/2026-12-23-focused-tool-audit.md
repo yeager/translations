@@ -384,3 +384,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Källkod i `Sources/Shared/Common/Extensions/CLKComplication+Strings.swift`, iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`, mappar `ModularLargeStandardBody` och `GraphicRectangularStandardBody` till stilnyckeln `standard_body`, och `ModularLargeTallBody` till `tall_body`.
 - Apples ClockKit-dokumentation beskriver Standard Body som rubrik plus två textrader och Tall Body som rubrik plus en rad högre brödtext ([Modular large](https://developer.apple.com/documentation/clockkit/modular-large?changes=_2_2&language=objc)). Nycklarna är därmed etablerade layoutnamn; bokstavlig översättning av `body` till `kropp` är olämplig. De befintliga `Standard kropp`/`Lång kropp` ändrades inte i denna passering eftersom `Tall` avser layout/textytans höjd och ingen kort, parallell svensk etikett blev tillräckligt säker utan risk att ändra namnet till en annan innebörd.
 - Den konkreta `Text Gauge`-rättningen finns dokumenterad i föregående avsnitt och är genomförd i Lokalise.
+
+
+## HA iOS – korrekta Apple Watch-termer i komplikationsgrupper
+
+- Rättade `watch.labels.complication_group.circular_small.name` (key ID `13389315`, translation ID `118212931`) från `Cirkulär liten` till `Liten cirkulär`.
+- Rättade dess beskrivning (key ID `13389314`, translation ID `118212930`) till `Använd små cirkulära komplikationer för att visa innehåll i hörnen på urtavlan Färg.` Det återger Color-face-namnet som singular `Färg` och använder naturlig svensk ordföljd.
+- Rättade `watch.labels.complication_group.extra_large.description` (key ID `13389316`, translation ID `118212932`) till `Använd de extra stora komplikationerna för att visa innehåll på urtavlan Extrastor.` Apple Support Sverige använder `Färg` och `Extrastor` som officiella svenska urtavlenamn ([Apple Watch-urtavlor och deras funktioner](https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26)).
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel. Hunspell-SV flaggade inga ord utom det officiella egennamnet `Extrastor`. Lokalise GET-readback bekräftade alla tre mål och `is_unverified=false`.
