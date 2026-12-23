@@ -43,3 +43,10 @@
 - Rättade den tvetydiga `Lägg till nästa`-familjen till `Lägg till härnäst`, `Lägg till härnäst och spela upp` och `Lägg till härnäst och ersätt resten`. Samma svenska konstruktion uttrycker nu att det valda medieobjektet placeras efter den aktuella uppspelningen.
 - Lokalise precondition-GET verifierade samtliga key/translation IDs, `sv_SE`, tidigare mål och `is_unverified=false`. GET-readback efter PUT bekräftade exakt alla tre mål och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## iOS – tillstånd för lokalt nätverk
+
+- Granskade `settings_local_network_onboarding_body_ios` (key ID `930148566`, translation ID `10318685620`) mot MA Mobile-källtext. Förenklade den omständliga konstruktionen `kommer iOS att be om tillstånd att få åtkomst` och det vaga `utan detta`.
+- Måltexten är nu: `Första gången du ansluter till servern ber iOS om tillåtelse att komma åt det lokala nätverket. Tryck på ”Tillåt” – annars kan appen inte hitta eller ansluta till din server.`
+- Lokalise precondition-GET kontrollerade aktuell källa, mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
