@@ -524,3 +524,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 
 - Ny full paginerad Lokalise-kontroll bekräftade åter 81 178 nycklar, 0 engelska källor med tomt svenskt mål och samma 8 ogranskade poster. De åtta posterna är redan källkontrollerade i avsnittet ovan och saknar aktuell källa eller innehåller endast tomma pluralformer; inga ändringar gjordes.
 - Översyn av linterträffarna där engelska källan och svenska målet är lika visade att de granskade exemplen är produkt-/integrationsnamn, protokollnamn eller fasta modell-/programnamn. De ändrades inte utifrån den automatiska `source-equals-translation`-varningen ensam.
+
+
+## HA Core – kontextgranskning av återstående längd- och sifferlint
+
+- Följde upp ett urval av helkatalogens längd- och talformatvarningar mot nyckelkontext. `DHW` → `Varmvatten`, `Healthy` → `Systemet fungerar som det ska`, Cloudflare-`Records` → `Välj vilka DNS-poster som ska uppdateras` samt KNX IP Secure-instruktionerna är kontextuella formuleringar, inte oavsiktliga utelämnanden.
+- ZHA:s `Squawk` är en action type för varningsenhetens ljudsignal; `Avge kort varningssignal` förklarar dess funktion och behölls trots längdvarningen. Källan är aktuell `home-assistant/core/dev` `zha/strings.json` och action implementationen i `device_action.py`.
+- Nmap-adressintervallet `192.168.1.0-32`, ZCL-tabell-/avsnittsnummer, produktprogramnamnen `ECO 40-60` och RGB-/kodvärden bedömdes som syntax eller fasta identifierare, inte svensk löptext att typografiskt ändra.
+- Ingen Lokalise-ändring gjordes i dessa fall; automatiska varningar granskades mot sammanhang i stället för att ändra tekniska värden slentrianmässigt.
