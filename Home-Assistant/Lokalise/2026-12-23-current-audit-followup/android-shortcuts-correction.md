@@ -41,3 +41,9 @@ Uppdaterad text: **Lokala Bluetooth-adaptrar eller nätverksproxyer för BLE-enh
 ## Full referensgranskning av HA Frontend
 
 Granskade 13 447 Lokalise-poster med råa referenser. Referenskontrollen hittade 1 992 referenser: 1 973 giltiga `link`, 18 med saknad svensk måltext och 1 avvikelse där svensk referens pekar på `energy_gas_graph::total_consumed` i stället för källans `energy_resource_graph::total_consumed`. Den förväntade målnyckeln saknar svensk text. Ingen av de 19 posterna ändrades, enligt instruktionen att hoppa över saknade mål. `--plan-links` gav endast förslag vars svenska målnycklar saknas; inga säkra skrivningar.
+
+## Verifierad Frontend-korrigering: Python-kod
+
+Nyckeln `ui::panel::config::tools::tabs::debug_console::placeholder` har källtexten `Python code. Enter to run, Shift+Enter for a new line.` Den svenska texten var `Python kod. Tryck på Enter för att köra, Shift+Enter för en ny rad.` Aktuell HA Frontend-källkod bekräftar sammanhanget: platshållaren visas i utvecklarkonsolen för Python-kod.
+
+Uppdaterad text i Lokalise: **Python-kod. Tryck på Enter för att köra, Shift+Enter för en ny rad.** Lokalise translation ID `10054612937`, key ID `957928334`. API-readback matchade exakt. l10n-lint: inga fel eller varningar. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel; `Shift` markeras endast som ovanligt ord men bevaras som tangentnamn enligt källan. Hunspell-SV gav inga flaggor för `Python-kod`; tangentnamnen är källsyntax. TM har en exakt QGIS-parning `Python code` → `Python-kod`, och FOSS-termdata anger samma term med konfidens 1,0.
