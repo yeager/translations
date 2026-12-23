@@ -150,3 +150,13 @@ Efter full inventering av MA Server (3 438 nycklar) hittades 0 tomma aktiva sven
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inga ord i formuleringarna. TM stöder `Volume normalization` → `Volymnormalisering` och `tracks` → `spår`; aktuell MA-kod beskriver uttryckligen spår, poddavsnitt och ljudböcker.
 
 `svlang check` kördes även på hela katalogen. Den blandar fullständiga meningar med etiketter, tekniska värden, produktnamn och identifierare, vilket gör den samlade naturlighetspoängen 0/10 och de sällsynta orden olämpliga som automatiska kvalitetsbeslut. Hela katalogen gav inga skrivregelfel; anglicismkontrollen pekade på egennamn/produkttermer (`Buster`, `Task`, `Community`). Full Hunspell-körning gav huvudsakligen tekniska namn och varumärken; de ändrade texterna testades separat utan stavningsflaggor.
+
+## HA Core – uppdaterad livekontroll av ogranskade poster
+
+- Ny full Lokalise-läsning av HA Core med rätt språk-ISO `sv`: 81 158 aktiva nycklar, 0 tomma aktiva svenska mål och 5 svenska poster med `is_unverified=true`.
+- Fyra poster är System Monitor-nycklar under `options.step.init.sections.legacy`: `resources`, dess `data_description`, sektionens `description` och `name`. Aktuell upstream `homeassistant/components/systemmonitor/strings.json` på `dev`, blob `bcca38d7a4f9b9aa0b2c56264eaddb5d0f3685c8`, innehåller inte `legacy` eller någon av dessa texter. Därför ändrades varken text eller granskningsstatus.
+- Den femte posten `component::homeassistant::options::step` har källan och målet `{"one":"","other":""}`. Den är tom på båda språken; ingen text uppfanns och statusen lämnades orörd.
+- De fyra svenska System Monitor-texterna kontrollerades med l10n-lint (0 problem), `svlang natural` (10/10), skrivregler (0 fel), anglicismkontroll (0) och hunspell-sv (inga flaggade ord). FOSS-termbanken har exakt `Resources` → `Resurser` (1.0); TM stöder samma etablerade term.
+- Källan till projektets svenska core-texter använder ISO `sv`. Den aktuella Core-checkouten lokalt är från 2026-11-29 och användes inte som bevis för dagens status; kontrollen av System Monitor gjordes mot aktuell upstream `dev`.
+
+Ingen HA Core-sträng ändrades i denna passering eftersom de fyra ifyllda posterna saknar aktuell upstream-nyckel och den femte saknar text på båda sidor.
