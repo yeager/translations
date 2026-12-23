@@ -470,3 +470,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - `component::homeassistant::options::step` har en tom källa (`step: {}`), medan svenska översättningen endast innehåller pusta pluralformer. Källan ger ingen text att granska.
 - Alla åtta lämnades orörda enligt instruktionen att hoppa över saknade eller tomma källor. Inga Lokalise-ändringar gjordes i denna omgranskning.
 - Lokal skrivning är fortfarande blockerad av användarkvoten (Errno 122); denna granskningsanteckning lades därför till i GitHub-kopian.
+
+
+## HA Frontend och Music Assistant – uppföljning av ogranskade statusar
+
+- Ny paginerad Lokalise-inventering fann i HA Frontend 13 450 nycklar, 21 tomma svenska mål med engelsk källa och en ifylld svensk text markerad `is_unverified=true`. MA Frontend: 3 436 nycklar, 0 tomma och 0 ogranskade; MA Server: 3 438, 0/0; MA Mobile: 774, 0/0; MA Desktop: 182, 0/0.
+- HA Frontend-posten `ui::panel::lovelace::cards::energy::energy_devices_detail_graph::total_consumed` har upstream-källan `[%key:ui::panel::lovelace::cards::energy::energy_resource_graph::total_consumed%]`. Ägarnyckelns svenska `Totalt {num} {unit}` är verifierad (`is_unverified=false`) och exakt samma mål fanns på referensanvändaren.
+- Försöket att endast sätta statusfältet gav HTTP 400. Uppdateringen skickades därefter med oförändrad text och `is_unverified=false`; Lokalise GET-readback bekräftade exakt `Totalt {num} {unit}` och `false`.
+- De 21 tomma HA Frontend-målen lämnades orörda i denna statusinventering. Inga MA-ändringar behövdes.
