@@ -663,3 +663,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Granskade `prioritize_internal_summary` (key ID `120585829`, translation ID `888276489`). Rättade dels genusfelet `platsåtkomst inaktiverat`, dels formuleringen till `platstjänsterna avstängda`, som tydligt återger Androids platsfunktion som användaren brukar stänga av. Förkortade även redundanta `först innan`.
 - För båda nycklarna verifierade Lokalise precondition-GET med aktuell källa, mål och status; separata GET-readbacks bekräftade exakt nya mål och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Android – språkfel i anslutnings- och sensortexter
+
+- Granskade tre aktiva strängar mot aktuell HA Android `strings.xml` och onboarding-UI: `location_secure_connection_title` (key ID `760837536`, translation ID `7138091359`), `sensor_description_speakerphone` (key ID `56501481`, translation ID `404002796`) och `sensor_description_screen_brightness` (key ID `222793940`, translation ID `1785204090`).
+- Rättade stavfelet `Lås oss hjälp` till `Låt oss hjälpa`, rättade genus i `högtalartelefonen är aktiverad` och skrev om ljusstyrkebeskrivningen för tydlig meningsbyggnad samt korrekt genus: `Enhetens aktuella skärmljusstyrka. Ett attribut anger även om automatisk ljusstyrka är aktiverad`. Slutpunkten togs bort för att bevara källans gränstecken.
+- Precondition-GET kontrollerade varje key/translation ID, aktuell svensk måltext och `is_unverified=false`. PUT följdes av GET-readback; exakt slutlig text bekräftad för alla tre med `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem efter att målgränsen matchats mot källan. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
