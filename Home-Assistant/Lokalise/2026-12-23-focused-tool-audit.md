@@ -346,3 +346,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade `watch.labels.complication_template.modular_small_simple_text.description` (key ID `13389393`, translation ID `118213009`) från `Mall för att visa kort text` till `En mall för att visa en liten mängd text.` Källan är aktuell i både `en.lproj/Localizable.strings` och `sv.lproj/Localizable.strings` vid iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`.
 - `small amount of text` beskriver mängden som komplikationsmallen visar, inte längden på själva texten. HA iOS-TM innehåller exakt samma granskade formulering för den parallella nyckeln `watch.labels.complication_template.extra_large_simple_text.description`, vilket stöder konsekvensen.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. Lokalise PUT följdes av GET-readback: exakt ny text och `is_unverified=false`.
+
+
+## HA iOS – tydligare Crashlytics-testvarning
+
+- Rättade aktiv nyckel `settings.developer.crashlytics_test.fatal.notification.body` (key ID `50974486`, translation ID `362204286`). Ersatte det vardagliga och tunga `NOTERA ... Sen måste du ...` med `Obs! Det här fungerar inte om felsökaren är ansluten. När du trycker på OK kraschar appen. Öppna sedan appen igen och vänta i upp till 5 minuter tills kraschen visas i konsolen.`
+- Engelsk och svensk sträng finns i aktuell iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Varningens villkor, OK-åtgärd, omstart av appen och väntetid på högst fem minuter bevaras.
+- HA iOS-TM innehöll bara det tidigare Lokalise-målet. Fokuserad `l10n-lint`: 0 fel; två varningar enbart för att svensk normal interpunktion avslutar en källa som saknar slutpunkt. `svlang natural`: 10/10; inga skrivregelfel eller anglicismer. Hunspell-SV flaggade inga ord.
+- Separat Lokalise GET-readback bekräftade exakt måltext och `is_unverified=false`.
