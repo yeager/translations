@@ -354,3 +354,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Engelsk och svensk sträng finns i aktuell iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Varningens villkor, OK-åtgärd, omstart av appen och väntetid på högst fem minuter bevaras.
 - HA iOS-TM innehöll bara det tidigare Lokalise-målet. Fokuserad `l10n-lint`: 0 fel; två varningar enbart för att svensk normal interpunktion avslutar en källa som saknar slutpunkt. `svlang natural`: 10/10; inga skrivregelfel eller anglicismer. Hunspell-SV flaggade inga ord.
 - Separat Lokalise GET-readback bekräftade exakt måltext och `is_unverified=false`.
+
+
+## HA iOS – konsekventa Open Gauge-etiketter för Watch-komplikationer
+
+- Rättade tre aktuella `watch.labels.complication_template.style`-etiketter som tidigare hade onaturlig svensk ordföljd: `open_gauge_image` (key ID `13389406`, translation ID `118213022`) → `Bild med öppen mätare`; `open_gauge_range_text` (13389407, 118213023) → `Intervalltext med öppen mätare`; `open_gauge_simple_text` (13389408, 118213024) → `Enkel text med öppen mätare`.
+- Alla tre nycklar finns i engelsk och svensk aktuell `Localizable.strings` vid iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. De är parallella typnamn i samma komplikationsmallsväljare; ny ordföljd placerar innehållstypen före mätarformen.
+- HA iOS-TM innehöll endast de gamla målen. FOSS-termbanken stöder deltermen `Image` → `Bild`; inget exakt Open Gauge-begrepp hittades. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
+- Separat GET-readback av alla tre Lokalise-poster bekräftade exakt nya mål och `is_unverified=false`.
