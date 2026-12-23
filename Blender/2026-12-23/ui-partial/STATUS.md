@@ -69,3 +69,5 @@ delta-2095-2159.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och T
 delta-2160-2224.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och TBX kontrollerade. Kodvärden och struktur bevarade. Inte uppladdad.
 
 delta-2225-2289.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och TBX kontrollerade. Kodvärden och struktur bevarade. Inte uppladdad.
+
+delta-2290-2315.po: 26 lokalt granskade poster, sista gruppen i ursprungskatalogens ofärdiga urval. msgfmt godkänd för delta och samlad arbetsfil. l10n-lint, TBX och hunspell kontrollerade. Uppladdning till Blender återstår. Befintliga översättningar och aktuell serverstatus behöver slutgranskas.
