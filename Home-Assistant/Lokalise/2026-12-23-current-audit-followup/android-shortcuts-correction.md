@@ -1,0 +1,43 @@
+# Verifierad Home Assistant Android-korrigering
+
+Datum: 2026-12-23  
+Källa: `home-assistant/android` `main` vid `f90307c61e8ec6316155ca01911018d12d203817`  
+Lokalise-projekt: `145814835dd655bc5ab0d0.36753359`
+
+## Ändring
+
+Nyckeln `shortcuts_tile_description` hade svenska `Välj upp till 7 entiteter`, medan aktuell Android-källkod anger `Select up to 14 entities`.
+
+Uppdaterad text i Lokalise: **Välj upp till 14 entiteter**.
+
+TM-arkivet från 2026-11-21 bekräftar att den äldre källtexten var `Select up to 7 entities` med svensk text `Välj upp till 7 entiteter`.
+
+## Verifiering
+
+- Lokalise key ID `130602390`, translation ID `969878888`; API-readback matchade exakt.
+- l10n-lint: korrigerad post utan eget fel; katalogens 4 fel gäller tomma strängar som lämnades orörda.
+- svlang: inga skrivregelfel, 10/10 naturlighet, inga anglicismer.
+- Hunspell-SV: inga flaggade ord.
+- FOSS-termer och HA/TM-terminologi användes.
+
+API-token saknar behörighet för statusflaggor (403), så `is_unverified=true` och `is_reviewed=false` kvarstår.
+
+## Ytterligare korrigering: aviseringssensor
+
+`It's disabled by default` stod tidigare som `Den är aktiverad som standard`. Uppdaterad text: **Totalt antal aktiva aviseringar som är synliga för användaren, inklusive tysta aviseringar, ihållande aviseringar och aviseringar om sensoruppdateringar. Attributen innehåller innehållet i alla aviseringar om motsvarande inställning är aktiverad. Inställningen är inaktiverad som standard.**
+
+Key ID `70397888`, translation ID `505057305`. API-readback matchade exakt. l10n-lint utan fel på posten, Hunspell utan flaggor, svlang inga skrivregelfel/anglicismer och naturlighet 10/10. Statusflaggor kvarstår på grund av API-behörighet.
+
+## Ytterligare korrigering: Home Assistant Link
+
+`input_cloud` hade källtext `Use Home Assistant Link` men svensk text `Använd Home Assistant Cloud`. Uppdaterad text: **Använd Home Assistant Link**. Key ID `229258246`, translation ID `1839049233`; API-readback matchade exakt. Stavning, svlang och Hunspell kontrollerade. [Officiell namnändring i 2026.10](https://www.home-assistant.io/blog/2026/10/07/release-202610/). Statusflaggor kvarstår på grund av API-behörighet.
+
+## Verifierad Frontend-korrigering: Bluetooth-adaptrar
+
+Källa: `home-assistant/frontend` `dev` vid `350fd0314c6be60e107b2ae619637e6184add4fd`. Nyckeln `ui::panel::config::dashboard::bluetooth::secondary` hade `Lokal anslutning av enheter` för `Local adapters or network proxies for BLE devices`.
+
+Uppdaterad text: **Lokala Bluetooth-adaptrar eller nätverksproxyer för BLE-enheter**. Key ID `779983884`, translation ID `7401052122`; rå och upplöst API-readback matchade. l10n-lint: 0 fel/varningar. svlang: inga skrivregelfel, 10/10 naturlighet, inga anglicismer. Hunspell markerade sammansättningarna `nätverksproxyer` och `BLE-enheter`; de är avsiktliga facktermer. FOSS-termkontroll anger `Network Proxy` → `Nätverksproxy`; HA-TM använder Bluetooth-adapter/proxy. Statusflaggorna kvarstår på grund av API-behörighet.
+
+## Full referensgranskning av HA Frontend
+
+Granskade 13 447 Lokalise-poster med råa referenser. Referenskontrollen hittade 1 992 referenser: 1 973 giltiga `link`, 18 med saknad svensk måltext och 1 avvikelse där svensk referens pekar på `energy_gas_graph::total_consumed` i stället för källans `energy_resource_graph::total_consumed`. Den förväntade målnyckeln saknar svensk text. Ingen av de 19 posterna ändrades, enligt instruktionen att hoppa över saknade mål. `--plan-links` gav endast förslag vars svenska målnycklar saknas; inga säkra skrivningar.
