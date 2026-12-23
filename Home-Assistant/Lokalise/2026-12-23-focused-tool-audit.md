@@ -233,3 +233,19 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 
 - Granskade historiken för `common/src/main/res/values/strings.xml` över de 30 senaste commitsen före aktuell jämförelse. Fem av de 122 extra Lokalise-nycklarna finns i tidigare versioner och är därmed bekräftade äldre resursnycklar: `changelog`, `label_entity_ids`, `refresh_external`, `refresh_internal` och `widget_text_size_template`.
 - Övriga 117 extra nycklar hittades inte i dessa 30 versioner av just denna resursfil. Eftersom ingen aktuell upstream-källa bekräftar dem ändrades varken text eller status; de är fortsatt olösta, inte påstått borttagna i en viss commit.
+
+
+## Sökning efter `8123` i HA Lokalise-projekten
+
+Cache-bustad API-sökning över alla aktiva käll- och svenska måltexter i tre Home Assistant-projekt:
+
+- HA Core: 81 178 nycklar; ingen källa eller svensk måltext innehåller `8123`.
+- HA Android: 1 702 nycklar; en träff, `manual_desc`. Källan innehåller exempeladresserna `http://homeassistant.local:8123` och `https://example.duckdns.org`; svenska målet bevarar båda.
+- HA iOS: 5 176 nycklar; fem träffar:
+  - `8JC-7Y-FvP.text`: målet `http://homeassistant.local:8123/` (källan saknar avslutande snedstreck).
+  - `settings.connection_section.internal_base_url.placeholder`: `till exempel http://homeassistant.local:8123/`.
+  - `PIW-dY-j0P.text`: URL-formatinstruktion med `http://homeassistant.local:8123`.
+  - `xO0-K1-GJX.placeholder`: `t.ex. http://homeassistant.local:8123`.
+  - `onboarding.manual_setup.text_field.placeholder`: `t.ex. http://homeassistant.local:8123`.
+
+Detta är en sökinventering; ingen Lokalise-text ändrades.
