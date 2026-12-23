@@ -503,3 +503,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Rättade Lokalise från `URL till videoströmmen` till `URL till videoströmmen (t.ex. rtsp://...)`. Det bevarar källans protokollexempel och följer syskonfältets svenska exempelstil.
 - PUT följdes av GET-readback: exakt måltext och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
+
+
+## HA Core – svensk procenttypografi i Matter-värden
+
+- Granskning av `l10n-lint`-varningar visade att de två Matter-väljarnas `led_off_white_tone` och `led_on_white_tone` exponerar fasta procentvärden `0%` till `100%`. Aktuell `home-assistant/core/dev` `matter/strings.json` bekräftar att `led_off_white_tone`-värdena refererar till `led_on_white_tone`; därför ändrades bara ägarnycklarna.
+- Rättade de elva ägarvärdena `0%`, `10%`, …, `100%` till svensk typografi med mellanrum före procenttecknet: `0 %`, `10 %`, …, `100 %`. API-kontrollen verifierade aktuell källa och samtliga Lokalise-ID:n; separata GET-readbacks bekräftade exakt värde och `is_unverified=false` för alla elva.
+- `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord. Referensnycklarna för avstängt vitt ljus fick inga egna direkta mål.
