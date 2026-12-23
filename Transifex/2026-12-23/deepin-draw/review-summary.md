@@ -6,7 +6,7 @@ Datum: 2026-12-23
 
 - Granskade 724 aktuella Transifex-rader: alla har svensk översättning och inga är tomma.
 - Den tidigare backupen från 2026-12-15 hade ingen fullständig radgranskning. Källor och mål i live-data matchade dåvarande snapshot; de 356 unika källtext-/kontextfallen granskades manuellt.
-- Gjorde 26 API-uppdateringar på 19 rader för åtta unika uttryck. Alla slutliga värden lästes tillbaka från Transifex.
+- Gjorde 26 API-uppdateringar på 21 rader för åtta unika uttryck. Alla slutliga värden lästes tillbaka från Transifex.
 - Svenska är aktivt. Kontot har översättarroll och API:t visar `reviewed=false`; den rollen kan inte sätta granskningsstatus.
 - Releasekravet är uppfyllt: Deepin Draw 6.5.44 publicerades 2026-10-30.
 
