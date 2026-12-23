@@ -39,3 +39,16 @@ Nyckeln `input_cloud` hade källtexten `Use Home Assistant Link`, men måltexten
 Uppdaterad text i Lokalise: **Använd Home Assistant Link**.
 
 Förkontrollerade key ID `229258246`, translation ID `1839049233`, källtext och tidigare måltext. Lokalise API-readback matchade exakt. Skrivregler och svlang naturalness/anglicismkontroll gav inga problem; Hunspell-SV flaggade inga ord. `Link` bevaras som del av produktnamnet. Även denna post står kvar som `is_unverified=true`, `is_reviewed=false` eftersom API-tokenen saknar granskarbehörighet. [Officiell namnändring](https://www.home-assistant.io/blog/2026/10/07/release-202610/).
+
+
+## Verifierad Home Assistant Frontend-korrigering: Bluetooth-adaptrar
+
+Källa: `home-assistant/frontend` `dev` vid `350fd0314c6be60e107b2ae619637e6184add4fd`. Nyckeln `ui::panel::config::dashboard::bluetooth::secondary` har källtexten `Local adapters or network proxies for BLE devices`; den svenska texten var `Lokal anslutning av enheter`.
+
+Uppdaterad text i Lokalise: **Lokala Bluetooth-adaptrar eller nätverksproxyer för BLE-enheter**.
+
+Kontrollerade key ID `779983884`, translation ID `7401052122`, källtext och tidigare måltext. Lokalise API-readback med både `disable_references=1` och upplösta referenser matchade exakt. l10n-lint på posten: 0 fel och 0 varningar. svlang: inga skrivregelfel, 10/10 naturlighet och inga anglicismer. Hunspell-SV flaggade `nätverksproxyer` och `BLE-enheter`; dessa är avsiktliga facktermer/akronymsammansättningar: FOSS-termordlistan anger `Network Proxy` → `Nätverksproxy`, och HA:s TM använder `Bluetooth-adapter`/ `Bluetooth-proxy`. Statusflaggorna ligger kvar som `is_unverified=true`, `is_reviewed=false` eftersom API-tokenen saknar granskarbehörighet.
+
+## Referensgranskning
+
+HA Frontend-nyckeln `ui::panel::lovelace::cards::energy::energy_devices_detail_graph::total_consumed` har källreferensen `energy_resource_graph::total_consumed`, men Lokalises råa svenska målreferens är `energy_gas_graph::total_consumed`. Referenskontrollen markerar därför `whole reference differs`. Den förväntade `energy_resource_graph::total_consumed`-nyckeln saknar svensk måltext; ingen ändring gjordes enligt instruktionen att hoppa över saknade mål. Detta referensfynd är separat från Bluetooth-korrigeringen.
