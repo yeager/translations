@@ -5,3 +5,5 @@ Granskade två nya, aktiva nycklar mot Core upstream `baf3d84acfeaf09d37bfd7fe1a
 Lokalise-förvillkor: båda exakta engelska källtexterna, tomma svenska mål och `is_unverified=true`. Inskickade översättningar lästes tillbaka separat; båda har `is_unverified=false`.
 
 QA finns i `qa.json`; förvillkor och readback i JSON-filerna; PO-par i `reviewed.sv.po`.
+
+Netto-diffen av `strings.json` från Core-commit `454105a479c32624746b2b963a4a0a572799637b` (före senaste statusinventeringen) till aktuell `dev` `baf3d84acfeaf09d37bfd7fe1a646589c7e203d3` innehåller exakt dessa två nya Template Cover-källtexter. Båda är översatta och verifierade i Lokalise.
