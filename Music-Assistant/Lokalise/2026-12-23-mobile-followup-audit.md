@@ -22,3 +22,9 @@
 - Första fokuserade linten upptäckte att två identiska engelska källor `Add playlist` fick olika svenska mål. Korrigerade båda till samma text och körde linten igen; slutresultat 0 problem.
 - Lokalise precondition-GET verifierade samtliga key/translation IDs, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback för alla sex. Även den efterföljande konsekvensrättningen verifierades med separat GET; alla slutmål exakta och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem efter konsekvensrättningen. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Köknappens tillgänglighetsbeskrivning
+
+- Granskade `cd_toggle_queue` (key ID `857351126`, translation ID `10318685281`) mot `CollapsibleQueue.kt`. Ikonen expanderar eller fäller ihop kön; den växlar inte själva kön. Ersatte den missvisande `Växla kö` med `Visa eller dölj kön`.
+- Lokalise precondition-GET bekräftade aktuell nyckel, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
