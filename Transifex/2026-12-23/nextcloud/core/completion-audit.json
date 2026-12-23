@@ -1,7 +1,7 @@
 {
   "project": "Nextcloud",
   "resource": "core",
-  "status": "row_review_complete_submission_pending",
+  "status": "row_review_complete_22_corrections_live_1_blocked",
   "source_rows": 628,
   "previously_reviewed_ids_live_matched": 86,
   "new_unique_rows_reviewed": 542,
@@ -12,7 +12,7 @@
     60
   ],
   "corrections_proposed": 23,
-  "corrections_live": 0,
+  "corrections_live": 22,
   "correction_positions": [
     60,
     68,
@@ -38,9 +38,9 @@
     607,
     608
   ],
-  "transifex_write_attempt": "HTTP 403 Forbidden on the first PATCH",
-  "readback_verified_live_not_updated": 23,
-  "browser_fallback": "Transifex browser requires a six-digit authenticator code; request is pending.",
+  "transifex_write_attempt": "Transifex API returned 403; signed-in browser editor saved 22 corrections; API GET verified 22 live",
+  "readback_verified_live_not_updated": 1,
+  "browser_fallback": "Signed-in Transifex browser session used; 22 corrections live. Position 60 remains unchanged because the approved translation is not saveable with current translator role.",
   "qa": {
     "msgfmt_check": "pass",
     "l10n_lint": {
@@ -60,5 +60,14 @@
     "foss_terminology": "checked against Swedish FOSS termbank",
     "translation_memory": "searched; no canonical Nextcloud Core TMX exists in the local swedish-tm set"
   },
-  "backup_path": "Transifex/2026-12-23/nextcloud/core/"
+  "backup_path": "Transifex/2026-12-23/nextcloud/core/",
+  "permission_blocker": {
+    "position": 60,
+    "string_id": "o:nextcloud:p:nextcloud:r:core:s:101634275dd8a5951b89d8e07ce58509",
+    "source": "Turned on maintenance mode",
+    "current": "Aktiverade underhållsläge",
+    "proposed": "Aktiverade underhållsläget",
+    "reviewed": true,
+    "evidence": "Browser editor retained OSPARAD ÖVERSÄTTNING and did not update live after save attempts; API GET confirmed old target."
+  }
 }
