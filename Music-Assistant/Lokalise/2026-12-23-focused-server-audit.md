@@ -80,3 +80,12 @@
 - Aktuell upstream `composeApp/src/commonMain/composeResources/values/strings.xml` innehåller `settings_port_home_assistant_hint`: `Port 8123 is Home Assistant. Music Assistant uses its own port, 8095 by default.` UI:t visar texten i `ConnectScreen.kt` vid portinställningen.
 - Aktuell Lokalise GET-readback (translation ID `10357628480`) bekräftade `Port 8123 är Home Assistant. Music Assistant använder sin egen port, som standard 8095.` och `is_unverified=false`. Både portarna och deras betydelse är korrekta och bevarade.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; `svlang skrivregler`: inga fel. Hunspell flaggade endast produktnamnet `Music`; det ska stå kvar oförändrat. Ingen ändring gjordes.
+
+
+## MA Server – full LIFX Entertainment-färgbeskrivning
+
+- Aktuell upstream `music-assistant/server` (`music_assistant/providers/lifx_entertainment/strings.json`) kontrollerades i commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`. LIFX och Hue har identisk engelsk `Visualization style...`-källtext inklusive den avslutande Party-beskrivningen.
+- LIFX-målet hade en särskrivning (`Visualiserings stil`), stavningsmässigt problematisk sammansättning (`palett rotation`) och saknade hela Party-delen. Ersatte det med Hue-strängens fullständiga, liveverifierade svenska översättning. Båda likadana engelska källor har nu samma måltext; lägesetiketten `Ambient` och alla beskrivningar bevaras.
+- Lokalise precondition-GET kontrollerade båda aktuella nycklar, fullständiga identiska källtexter, gamla LIFX-målet och translation IDs `8833909679` (Hue) och `10405167403` (LIFX). PUT lyckades; separat LIFX-GET bekräftade exakt nya texten och `is_unverified=false`.
+- HA/MA-TM innehöll en äldre LIFX-post där källtexten slutar efter Energetic och måltexten saknar Party-delen; den är därför inte giltig som fullständig match för den aktuella källan. Hue-nyckeln i aktuell Lokalise är den direkta syskonreferensen med exakt samma nuvarande källa och fullständig svensk text. Ingen gammal TM-post kopierades oförändrad.
+- `l10n-lint` på LIFX och Hue tillsammans: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell flaggade bara tekniska sammansättningar (`ljusstyrkemodulering`, `ljusstyrkepuls`, `nedtakten`, `ljusstyrkesvängningar`), vilka är begripliga och följer betydelsen i den engelska källan.
