@@ -82,3 +82,9 @@ API-readback bekräftade samtliga tre exakt. l10n-lint: inga problem. svlang: in
 Nyckeln `providers::music_quiz::game_type_music_timeline_description` har källtexten `Place songs in chronological order, then earn bonus points by identifying the artist and title.` Den svenska texten var `Placera låtar i kronologisk ordning och tjäna sedan bonuspoäng genom att identifiera artist och titel.` MA Frontend-källan `src/translations/en.json` vid `1523fd9a57235dc83201520cf70d079005b4050b` bekräftar texten. Music Timeline-flödet använder separata artist- och titelsvar för bonuspoäng.
 
 Uppdaterad text i Lokalise: **Placera låtar i kronologisk ordning och få bonuspoäng genom att ange artist och låttitel.** Translation ID `9090128889`. Lokalise API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggade ord. TM-sökningen gav ingen exakt parning; FOSS-termdata granskades tillsammans med Music Assistant-spelets kontext.
+
+## Verifierad Music Assistant Server-korrigering: crossfade-beskrivning
+
+Källan i `music-assistant/server` (`music_assistant/controllers/player_queues/strings.json`, commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`) säger `How long the standard crossfade overlaps the end of one track with the start of the next.` Den svenska texten hade genusfelet `slutet av ett låt`.
+
+Uppdaterad text i Lokalise: **Hur länge den vanliga övertoningen låter slutet av en låt överlappa början på nästa.** Nyckel `core.player_queues.config_entries.crossfade_duration.description`, translation ID `8909920329`. API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggade ord. FOSS-termdata anger `Crossfade` → `Övertoning`; TM-kontrollen användes som stöd för projektets termval.
