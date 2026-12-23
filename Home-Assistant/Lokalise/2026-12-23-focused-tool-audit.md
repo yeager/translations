@@ -258,3 +258,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - `8JC-7Y-FvP.text`, `PIW-dY-j0P.text` och `xO0-K1-GJX.placeholder` hittades inte i de aktuella iOS-resursfilerna. De lämnades orörda som saknade/äldre källnycklar. Deras svenska formuleringar är begripliga; ``8JC-7Y-FvP.text` lägger dock till ett avslutande snedstreck som inte finns i dess Lokalise-källtext.
 - Fokuserad `l10n-lint` på de fem posterna: 0 fel, 1 varning för URL-preservation/slutgräns på `8JC-7Y-FvP.text`. `svlang natural` gav 10/10 på instruktionstexten; skrivregler och anglicismkontroll gav inga träffar. Hunspell-SV flaggade inga ord. TM saknade exakt match för instruktionen; FOSS-termbanken stöder URL-termerna men avgör inte om de tre äldre nycklarna används.
 - Ingen Lokalise-text eller statusflagga ändrades.
+
+
+## Music Assistant Server – ny fullständig käll- och statusjämförelse
+
+- Hämtade aktuell upstream `music-assistant/server` `dev` vid commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1` och jämförde `music_assistant/translations/en.json` med live-Lokalise.
+- 3 438 källnycklar och 3 438 Lokalise-nycklar; 0 saknade nycklar, 0 extra nycklar och 0 skillnader i engelska källvärden. Cache-bustade svenska mål hade 0 tomma och 0 `is_unverified=true`.
+- Full `l10n-lint` på aktuell export: 0 fel och 45 varningar. Samtliga 45 är inom redan granskade klasser: interpunktion/slutpunkt, en avslutande blankstegsskillnad och en URL-varning; inga nya avvikelser i denna källjämförelse.
+- Ingen Lokalise-text ändrades i denna passering. De befintliga verktygsgranskningarna med HA/MA-TM, FOSS-termbank, `svlang` och Hunspell-SV finns i föregående MA Server-avsnitt.
