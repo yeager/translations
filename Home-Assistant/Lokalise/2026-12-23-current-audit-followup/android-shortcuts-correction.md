@@ -53,3 +53,14 @@ Uppdaterad text i Lokalise: **Python-kod. Tryck på Enter för att köra, Shift+
 Nyckeln `add_to_camera_widget` har källtexten `Add camera/picture to home screen`. Källkoden i `EntityAddToAction.kt` anger uttryckligen att `CameraWidget` är en åtgärd för att lägga till en kamerawidget på hemskärmen. Lokalise-texten var `Lägg till kamera/bild till hemskärmen`, vilket blandar `lägga till` med `till hemskärmen`.
 
 Uppdaterad text i Lokalise: **Lägg till kamera/bild på hemskärmen**. Key ID `752443074`, translation ID `7011315022`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggade ord. TM:s äldre Android-export innehöll den tidigare konstruktionen `till hemskärmen`; FOSS-termdata bekräftar `Home Screen` → `Hemskärm` (konfidens 1,0). `på hemskärmen` återger här naturligt placeringen av widgeten.
+
+## Verifierad Music Assistant Server-korrigering: ljudöverlagring
+
+Vid jämförelse mellan MA Server och MA Frontend hittades särskrivningen `Ljud överlägget` i två relaterade felmeddelanden om uppspelningsmetoden `Continuous stream`. MA Frontend använder redan `Ljudöverlagring` för `Audio overlay`. Källan kontrollerades i `music-assistant/server` vid `ec4d3c62ea5202e68f44e3334565782f38c22cd1`, `music_assistant/controllers/player_queues/strings.json`; controller-koden använder felnycklarna för ljudöverläggsfunktionen.
+
+Uppdaterade Lokalise-texter:
+
+- `core.player_queues.errors.overlay_needs_continuous_stream` (translation ID `10537378454`): **Ljudöverlagringen kräver uppspelningsmetoden ”Sammanhängande ström”. Ändra det i inställningarna för {0}.**
+- `core.player_queues.errors.overlay_needs_leader_continuous_stream` (translation ID `10537378486`): **Ljudöverlagringen för {0} kräver uppspelningsmetoden ”Sammanhängande ström” på {1}, spelaren som leder gruppen. Ändra det i inställningarna för {1}.**
+
+API-readback för båda strängarna matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggar den specialiserade sammansättningen `ljudöverlagring`; den behålls för konsekvens med MA Frontends befintliga term `Ljudöverlagring` och FOSS-termdata för `Overlay` → `Överlägg`/`Överlagring`.
