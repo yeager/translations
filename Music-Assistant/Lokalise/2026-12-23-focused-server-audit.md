@@ -26,3 +26,8 @@
 - Ändrade Netease-etiketten från `API-basadress` till `API-bas-URL`. Den granskade FOSS-termbasen anger `Base URL` → `Bas-URL` och har även den exakta kombinationen `OpenAI API base URL` → `OpenAI API-bas-URL`.
 - Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `API-bas-URL` och `is_unverified=false` (translation ID `8833909807`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Exempel på olika samplingsfrekvenser vid övertoning
+
+- Följde upp `numeric-mismatch` för `Enable this option ... (e.g. 44.1kHz to 48kHz)`. Den svenska källkopian anger `44,1 kHz till 48 kHz`, vilket bevarar båda frekvenserna och följer svensk decimalnotation. Källtexten från MA Server använder punktdecimal i engelska.
+- Ingen ändring gjordes. `l10n-lint` flaggar falskt positivt saknat `44` eftersom decimalcomma `44,1` inte matchas mot källans punktdecimal `44.1`. `svlang natural`: 10/10; `svlang skrivregler`: inga fel; Hunspell-SV flaggade inget.
