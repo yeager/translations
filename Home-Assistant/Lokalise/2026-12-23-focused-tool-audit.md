@@ -505,3 +505,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 
 - Live-GET efter rättningen av `playlist_import_match_best_effort` bekräftade `Bästa möjliga matchning` och `is_unverified=false`.
 - Granskade samtidigt de intilliggande etiketterna och beskrivningarna mot `ImportPlaylistDialog.kt`: `Exact release` → `Exakt utgåva`, `Same recording (recommended)` → `Samma inspelning (rekommenderas)`, och beskrivningarna korrekt begränsar respektive policy till samma utgåva eller inspelning. Samtliga livevärden stämmer med sina källor och lämnades oförändrade.
+
+## Music Assistant Mobile – menyåtgärd för att stoppa ljuddelning
+
+- Rättade `device_audio_stop` (key ID `984689737`, translation ID `10399984000`) från `Stoppa enhetens ljud` till `Stoppa delning av enhetens ljud`.
+- Aktuell `PlayersPager.kt` visar strängen som overflow-menyns åtgärd när `deviceAudio.sharing` är aktiv; `onClick` anropar `deviceAudioRouter.stop`. Den stoppar alltså delningen, inte ljuduppspelning på själva enheten. Den nya texten anger handlingen tydligt och följer befintlig formulering `Delningen av enhetens ljud`.
+- Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
