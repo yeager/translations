@@ -339,3 +339,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - `native_home.profile.mfa_confirm_disable` kontrollerades men finns inte i aktuell svensk `Localizable.strings`; lämnades orörd.
 - TM för den första källan innehöll samma felaktiga äldre Lokalise-mål, ingen oberoende korrekt variant. Inga exakta TM-träffar som avgör hela Apple Health-frågan. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
 - Separat Lokalise GET-readback bekräftade båda exakta måltexterna och `is_unverified=false`.
+
+
+## HA iOS – Apple Watch-komplikation: mängd text
+
+- Rättade `watch.labels.complication_template.modular_small_simple_text.description` (key ID `13389393`, translation ID `118213009`) från `Mall för att visa kort text` till `En mall för att visa en liten mängd text.` Källan är aktuell i både `en.lproj/Localizable.strings` och `sv.lproj/Localizable.strings` vid iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`.
+- `small amount of text` beskriver mängden som komplikationsmallen visar, inte längden på själva texten. HA iOS-TM innehåller exakt samma granskade formulering för den parallella nyckeln `watch.labels.complication_template.extra_large_simple_text.description`, vilket stöder konsekvensen.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. Lokalise PUT följdes av GET-readback: exakt ny text och `is_unverified=false`.
