@@ -64,3 +64,10 @@
 - Ändrade till `När appen är öppen och en annan spelare än den här enheten är vald ändrar volymknapparna den spelarens volym i stället för telefonens.` och bevarade källans slutpunkt.
 - Lokalise precondition-GET verifierade aktuell källa, mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt sluttext och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Delning av enhetens ljud – introduktion
+
+- Granskade `device_audio_intro_body` (key ID `984689727`, translation ID `10399983860`) mot `DeviceAudioShareDialog.kt`, `DeviceAudioShareLauncher.android.kt` och `DeviceAudioShareService.kt`. Android ber om mikrofonbehörighet och separat användarsamtycke via MediaProjection-systemdialogen; fångsten använder bara ljud. Därför var `behörighet till mikrofonen och skärminspelning` grammatiskt oklar och förklaringen av fördröjningen svår att tolka.
+- Skrev om måltexten så behörighetsstegen framgår, bara ljudanvändningen uttrycks tydligt och fördröjningen kopplas till ljud/video: `Music Assistant skickar ljudet från andra appar på den här enheten till spelaren. Därefter ber Android om mikrofonbehörighet och tillstånd att starta skärminspelning. Appen använder bara ljudet. Uppspelningen på spelaren är fördröjd med cirka 2 sekunder, så ljudet synkroniseras inte med videon. Vissa appar blockerar ljudinsamlingen, vilket gör att det blir tyst.`
+- Lokalise precondition-GET kontrollerade aktuell källa, mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt nytt mål och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar. Hunspell-SV flaggade endast produktnamnet `Music`, som ska behållas.
