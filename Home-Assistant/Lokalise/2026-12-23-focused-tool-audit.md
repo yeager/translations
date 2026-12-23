@@ -130,3 +130,23 @@ Granskade följande nio MA Server-nycklar mot live-Lokalise, MA-källkod och sve
 - Livevärdena ovan kommer från en ny direkt Lokalise API-läsning den 2026-12-23. En äldre export från 2026-12-15 innehöll andra, numera inaktuella texter för flera av samma nycklar; den äldre exporten används inte som aktuell status.
 
 Resultat: samtliga nio befintliga liveöversättningar godkänns i denna granskning. Inga ändringar behövdes i Lokalise.
+
+## Ytterligare livegranskning och två rättningar i MA Server
+
+Efter full inventering av MA Server (3 438 nycklar) hittades 0 tomma aktiva svenska mål och 0 svenska poster med `is_unverified=true`. Full katalogkontroll med `l10n-lint` gav 0 fel och 45 varningar. Varningarna kontrollerades efter innehåll: flertalet gäller avsiktlig svensk frågeform, skiljetecken, tekniska siffer-/formatvärden eller dubbletter med olika UI-kontext. De ledde inte i sig till ändringar.
+
+### Last.fm-rekommendationer
+
+- `provider.lastfm_recommendations.config_entries.clear_cache.description` (key ID `872966656`, translation ID `8833909730`) hade `Genomför rekommendationerna omedelbart istället för att vänta på nästa schemalagda uppdatering.` Det återgav inte `Rebuild recommendations immediately instead of waiting for the next scheduled refresh.` korrekt: rekommendationerna byggs om, de genomförs inte.
+- Rättad till `Bygg om rekommendationerna direkt i stället för att vänta på nästa schemalagda uppdatering.` Aktuell MA Server-källa bekräftad i `music_assistant/translations/en.json`, `dev` commit `b34405b16b4c34893b6352c1ee005adcaa5b6729`.
+- Lokalise PUT lyckades och separat GET-readback bekräftade exakt ny text samt `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10, inga anglicismer; `svlang skrivregler`: inga fel; `hunspell-sv`: inga flaggade ord. TM saknar exakt mening; FOSS-termuppslag för “rebuild” stöder “bygg om”.
+
+### Volymnormalisering
+
+- Livevärdet för `core.streams.config_entries.volume_normalization_radio.label` (key ID `876118593`, translation ID `8889139583`) var redan `Metod för volymnormalisering av radioströmmar`; det verifierades och lämnades orört.
+- `core.streams.config_entries.volume_normalization_tracks.label` (key ID `876118594`, translation ID `8889139614`) hade `Metod för volymnormalisering av låtar`. Källan säger “tracks”, och dess aktuella beskrivning omfattar även poddavsnitt och ljudböcker. Rättad till `Metod för volymnormalisering av spår`, parallellt med radioströmmarnas etikett och utan att begränsa betydelsen till låtar.
+- Lokalise PUT och separat GET-readback bekräftade båda etikettvärdena och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inga ord i formuleringarna. TM stöder `Volume normalization` → `Volymnormalisering` och `tracks` → `spår`; aktuell MA-kod beskriver uttryckligen spår, poddavsnitt och ljudböcker.
+
+`svlang check` kördes även på hela katalogen. Den blandar fullständiga meningar med etiketter, tekniska värden, produktnamn och identifierare, vilket gör den samlade naturlighetspoängen 0/10 och de sällsynta orden olämpliga som automatiska kvalitetsbeslut. Hela katalogen gav inga skrivregelfel; anglicismkontrollen pekade på egennamn/produkttermer (`Buster`, `Task`, `Community`). Full Hunspell-körning gav huvudsakligen tekniska namn och varumärken; de ändrade texterna testades separat utan stavningsflaggor.
