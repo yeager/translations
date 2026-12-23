@@ -106,3 +106,15 @@ Uppdaterad text i Lokalise: **Metod för volymnormalisering av radioströmmar**.
 MA Frontend hade översättningen `Normalisering av volymen` för `Volume normalization`. MA Server-etiketterna för normaliseringsmetod använder nu `Volymnormalisering`; svensk TM och FOSS-termdata innehåller den exakta parningen `Volume normalization` → `Volymnormalisering` (konfidens 1,0).
 
 Uppdaterad text i Lokalise: **Volymnormalisering**. Nyckel `volume_normalization`, translation ID `3539734800`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade den tekniska sammansättningen, som stöds av både svensk TM och FOSS-termdata.
+
+## Verifierade Music Assistant Server-korrigeringar: meddelandevolym
+
+MA Server-källan `music_assistant/strings.json` vid `ec4d3c62ea5202e68f44e3334565782f38c22cd1` bekräftar att de tre etiketterna gäller `Volume for announcements`, `Maximum volume level for announcements` och `Volume strategy for announcements`. MA använder redan `Meddelanden` för kategorin `Announcements`, och minimi-/maxbeskrivningarna talar om meddelanden. Etiketterna avvek med `tillkännagivanden`.
+
+Uppdaterade texter i Lokalise:
+
+- `common.config_entries.announce_volume.label` (translation ID `8833909009`): **Volym för meddelanden**.
+- `common.config_entries.announce_volume_max.label` (translation ID `8833909011`): **Maximal volymnivå för meddelanden**.
+- `common.config_entries.announce_volume_strategy.label` (translation ID `8833909015`): **Volymstrategi för meddelanden**.
+
+API-readback bekräftade samtliga tre exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade `volymstrategi` som sammansättning; verktygskontroll användes tillsammans med MA:s konsekventa `meddelanden`-terminologi. FOSS-termdata har en generell post för `Announcements` med svag konfidens, så domänkontexten och MA:s egna texter styrde valet.
