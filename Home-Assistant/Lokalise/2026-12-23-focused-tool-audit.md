@@ -66,3 +66,11 @@ Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskning
 - Aktuell upstream-kod i `music-assistant/frontend`, commit `1523fd9a57235dc83201520cf70d079005b4050b`, `src/components/music-quiz/game_types.ts`, använder `providers.music_quiz.name_that_track` som `answeringPromptKey`; svensk frågeform återger quizkontexten.
 - `svlang` på `Vad heter låten?`: naturalness 10/10, inga anglicismer eller skrivfel. Hunspell-SV flaggade inget. MA-kanonisk TM saknar exakt match; FOSS-termbanken gav ingen direkt fraspost.
 - Inga ändringar behövdes i MA Frontend i denna passering.
+
+## Aktuell liveinventering av Music Assistant Mobile
+
+- Hämtade alla 774 MA Mobile-nycklar direkt från Lokalise med bekräftat språk-ISO `sv_SE`. 0 aktiva tomma svenska mål och 0 ogranskade poster.
+- Full live-PO `l10n-lint`: 774 poster, 0 fel och 72 varningar; varningarna gäller främst dubbletter och kontextlösa skillnader när samma källa återanvänds i flera komponenter. Ingen stavnings-, newline-, URL- eller terminologivarning.
+- Kontextkontroll av längdvarningen för `Mute` → `Stäng av ljudet`: aktuell upstream `music-assistant/mobile-app`, commit `999195c874b9f09c54eccb32f10d910702fe326d`, `GroupSettings.kt`, visar `cd_mute` och `cd_unmute` som mute-toggle för spelare/grupp. Svenskan är en tydlig handlingsetikett; behölls. FOSS har ett svagare generellt förslag `Tysta` med kvalitet 0.633.
+- `URL` → `Webbadress` stöds av FOSS-termbanken (1.0); MA-kanonisk TM saknar exakt match. Ingen ändring. `[%1$i] selected` har en intakt placeholder och blir begripligt `Antal valda: [%1$i]`.
+- `svlang` på de granskade uttrycken: naturalness 10/10, inga anglicismer eller skrivfel. Hunspell-SV flaggade inget. Ingen MA Mobile-sträng ändrades i denna passering.
