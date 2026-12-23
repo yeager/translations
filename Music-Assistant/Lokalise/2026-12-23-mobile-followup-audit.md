@@ -124,3 +124,10 @@
 - Kortade det redundanta felmeddelandet om offline/nätverk till att enheten ska vara ansluten till samma nätverk som servern; behöll kravet att kontrollera adressen och försöka igen.
 - Lokalise precondition-GET verifierade de tre nycklarna, translation IDs, aktuella källtexter, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och oförändrad granskningsflagga.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla tre. Full kontroll av samtliga 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
+
+## MA Mobile – statusetiketter för autoplay, crossfade och timer
+
+- Granskade statusetiketter mot `PlayerBadgesRow.kt` och `SleepTimerBadge.kt`. Autoplay- och crossfade-strängarna läses både upp som status för tillgänglighet och visas som toast efter knapptryckning; shuffle använder redan formatet `Slumpvis ordning: av/på`.
+- Standardiserade autoplay- och crossfade-statusarna till `Automatisk uppspelning: av/på` respektive `Övertoning: av/på`. Rättade även avstängt läge för insomningstimern från `Insomningstimer av` till `Insomningstimer avstängd` och omgivningsljudets status till `Omgivningsljud: på`.
+- Lokalise precondition-GET verifierade samtliga sex nycklar, translation IDs, aktuella engelska källor, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET exakt sluttext och oförändrad granskningsflagga.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla sex; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
