@@ -76,3 +76,9 @@ Uppdaterade texter i Lokalise:
 - `settings::metadata_settings_description` (translation ID `10399856543`): **Språk, sökningar på nätet, genrer och cache för omslagsbilder**.
 
 API-readback bekräftade samtliga tre exakt. l10n-lint: inga problem. svlang: inga stavnings-/skrivregelproblem eller anglicismer, naturlighet 10/10. Hunspell-SV flaggade `metadatakällor` som specialiserad sammansättning; termen följer MA:s befintliga översättning i samma projekt. FOSS-termdata innehåller ingen exakt post för `metadata source`; TM-sökningen gav ingen exakt parning, så projektets egen terminologi användes. Översättningen av `cache` och `omslagsbilder` kontrollerades separat mot termdata.
+
+## Verifierad Music Assistant Frontend-korrigering: Music Timeline
+
+Nyckeln `providers::music_quiz::game_type_music_timeline_description` har källtexten `Place songs in chronological order, then earn bonus points by identifying the artist and title.` Den svenska texten var `Placera låtar i kronologisk ordning och tjäna sedan bonuspoäng genom att identifiera artist och titel.` MA Frontend-källan `src/translations/en.json` vid `1523fd9a57235dc83201520cf70d079005b4050b` bekräftar texten. Music Timeline-flödet använder separata artist- och titelsvar för bonuspoäng.
+
+Uppdaterad text i Lokalise: **Placera låtar i kronologisk ordning och få bonuspoäng genom att ange artist och låttitel.** Translation ID `9090128889`. Lokalise API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggade ord. TM-sökningen gav ingen exakt parning; FOSS-termdata granskades tillsammans med Music Assistant-spelets kontext.
