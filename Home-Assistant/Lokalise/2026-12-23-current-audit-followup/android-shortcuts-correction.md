@@ -100,3 +100,9 @@ Uppdaterad text i Lokalise: **Metod för volymnormalisering av låtar**. Nyckel 
 Den parallella etiketten för radio hade `Metod för ljudstyrkenormalisering av radioströmmar`. MA Server-källan `music_assistant/controllers/streams/strings.json` vid `ec4d3c62ea5202e68f44e3334565782f38c22cd1` anger `Volume normalization method for radio streams`. FOSS-termdata ger `Volume normalization` → `Volymnormalisering` med konfidens 1,0. Track-etiketten har redan korrigerats till samma term.
 
 Uppdaterad text i Lokalise: **Metod för volymnormalisering av radioströmmar**. Nyckel `core.streams.config_entries.volume_normalization_radio.label`, translation ID `8889139583`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade den tekniska sammansättningen `volymnormalisering`, som stöds av FOSS-termdata. TM kontrollerades som kontextstöd.
+
+## Verifierad Music Assistant Frontend-korrigering: volymnormalisering
+
+MA Frontend hade översättningen `Normalisering av volymen` för `Volume normalization`. MA Server-etiketterna för normaliseringsmetod använder nu `Volymnormalisering`; svensk TM och FOSS-termdata innehåller den exakta parningen `Volume normalization` → `Volymnormalisering` (konfidens 1,0).
+
+Uppdaterad text i Lokalise: **Volymnormalisering**. Nyckel `volume_normalization`, translation ID `3539734800`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade den tekniska sammansättningen, som stöds av både svensk TM och FOSS-termdata.
