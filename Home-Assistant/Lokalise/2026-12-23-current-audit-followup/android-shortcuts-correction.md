@@ -47,3 +47,9 @@ Granskade 13 447 Lokalise-poster med råa referenser. Referenskontrollen hittade
 Nyckeln `ui::panel::config::tools::tabs::debug_console::placeholder` har källtexten `Python code. Enter to run, Shift+Enter for a new line.` Den svenska texten var `Python kod. Tryck på Enter för att köra, Shift+Enter för en ny rad.` Aktuell HA Frontend-källkod bekräftar sammanhanget: platshållaren visas i utvecklarkonsolen för Python-kod.
 
 Uppdaterad text i Lokalise: **Python-kod. Tryck på Enter för att köra, Shift+Enter för en ny rad.** Lokalise translation ID `10054612937`, key ID `957928334`. API-readback matchade exakt. l10n-lint: inga fel eller varningar. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel; `Shift` markeras endast som ovanligt ord men bevaras som tangentnamn enligt källan. Hunspell-SV gav inga flaggor för `Python-kod`; tangentnamnen är källsyntax. TM har en exakt QGIS-parning `Python code` → `Python-kod`, och FOSS-termdata anger samma term med konfidens 1,0.
+
+## Verifierad Android-korrigering: kamerawidget
+
+Nyckeln `add_to_camera_widget` har källtexten `Add camera/picture to home screen`. Källkoden i `EntityAddToAction.kt` anger uttryckligen att `CameraWidget` är en åtgärd för att lägga till en kamerawidget på hemskärmen. Lokalise-texten var `Lägg till kamera/bild till hemskärmen`, vilket blandar `lägga till` med `till hemskärmen`.
+
+Uppdaterad text i Lokalise: **Lägg till kamera/bild på hemskärmen**. Key ID `752443074`, translation ID `7011315022`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggade ord. TM:s äldre Android-export innehöll den tidigare konstruktionen `till hemskärmen`; FOSS-termdata bekräftar `Home Screen` → `Hemskärm` (konfidens 1,0). `på hemskärmen` återger här naturligt placeringen av widgeten.
