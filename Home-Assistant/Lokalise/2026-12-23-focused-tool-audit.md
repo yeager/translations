@@ -576,3 +576,12 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Ändrade parentesen till `som pågår i upp till 3 minuter`. Tre steg, ordningsföljd, `Bekräfta`, återställningsknappen och den tre minuter långa sökningen är bevarade.
 - Lokalise-live-GET verifierade full källa och tidigare mål före PUT. Separat GET-readback bekräftade exakt ny text och `is_unverified=false` (translation ID `6893701292`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+
+## HA mobil – 8123-strängar och Android URL-instruktion
+
+- Sökning i de aktuella iOS- och Android-projektexporterna filtrerades på själva `en`/`sv`-textfälten, inte ID:n. Fem iOS Core-URL-strängar innehåller `8123`, varav två aktiva och tre arkiverade; Android-exporten har två strängar med `8123`.
+- Cache-bustade Lokalise API-läsningar bekräftade att iOS `onboarding.manual_setup.text_field.placeholder` (translation ID `5558906511`) är `t.ex. http://homeassistant.local:8123`, exakt med källans URL. iOS `settings.connection_section.internal_base_url.placeholder` är `till exempel http://homeassistant.local:8123/`, också korrekt. De övriga två iOS-strängarna med 8123 är arkiverade.
+- Android `input_url_hint` hade en äldre export med en felaktigt tillagd `:8123`; aktuell Lokalise GET bekräftar att värdet redan är återställt till exakt källans `https://example.duckdns.org`. Ingen ny URL-ändring gjordes.
+- Android `manual_desc` translation ID `871139949`: URL-exemplen och radbrytningarnas bokstavliga `\n`-format bevaras. Rättade grammatik och idiomatik från `Se till att det innehåller protokollet och porten.` till `Se till att den innehåller protokoll och port.`. Lokalise PUT lyckades och separat GET-readback bekräftade exakt måltexten.
+- `l10n-lint`, `svlang`, Hunspell-SV, HA Mobile-TM och FOSS-termbank bedömdes utifrån URL-/UI-kontexten; tekniska URL:er ska förbli identiska med källan. Den enda textändringen är ovanstående verifierade språkförbättring.
