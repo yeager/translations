@@ -14,15 +14,15 @@ Källa: aktuell Transifex API-snapshot.
 
 ## Korrigeringar
 
-- `app.login_details_desc`: `Fyll i dina inloggningsuppgifter för att få åtkomst till installationen, eller kontakta administratören` → `Fyll i dina inloggningsuppgifter för att få åtkomst till installationen, eller kontakta administratören`
-- `app.related_post_hint`: `Observera att inläggen som du vill koppla till det här inlägget måste vara publicerade. Inlägg som är ”Under granskning” visas inte i sökresultaten` → `Observera att inläggen som du vill koppla till det här inlägget måste vara publicerade. Inlägg som är ”Under granskning” visas inte i sökresultaten`
-- `app.privacy_policy`: `Integritetspolicy` → `Integritetspolicy`
-- `app.terms_and_conditions`: `Användarvillkor` → `Användarvillkor`
-- `app.locate_deployment`: `Hitta en installation: sök med ett nyckelord eller ange en webbadress` → `Hitta en installation: sök med ett nyckelord eller ange en webbadress`
-- `app.info.auth_not_online`: `Tyvärr, du saknar internetanslutning. Kontrollera internetanslutningen` → `Tyvärr, du saknar internetanslutning. Kontrollera internetanslutningen`
-- `app.info.posts_not_uploaded`: `<b>{{num_posts}} inlägg laddades inte upp!</b><br/>Inläggen kunde inte laddas upp på grund av en dålig internetanslutning eller för att du saknade internetanslutning. De laddas upp automatiskt så snart du åter har internetanslutning` → `<b>{{num_posts}} inlägg laddades inte upp!</b><br/>Inläggen kunde inte laddas upp på grund av en dålig internetanslutning eller för att du saknade internetanslutning. De laddas upp automatiskt så snart du åter har internetanslutning`
-- `app.info.posts_uploading`: `<b>Laddar upp {{num_posts}} inlägg</b><br/>Dina inlägg laddas upp` → `<b>Laddar upp {{num_posts}} inlägg</b><br/>Dina inlägg laddas upp`
-- `app.info.posts_uploaded`: `<b>{{num_posts}} inlägg har laddats upp!</b><br/>Uppladdningen lyckades. Du hittar inläggen under ”Mina inlägg”` → `<b>{{num_posts}} inlägg har laddats upp!</b><br/>Uppladdningen lyckades. Du hittar inläggen under ”Mina inlägg”`
+- `app.login_details_desc`: `Fyll i dina inloggningsuppgifter för att få åtkomst till installationen, eller kontakta administratören.` → `Fyll i dina inloggningsuppgifter för att få åtkomst till installationen, eller kontakta administratören`
+- `app.related_post_hint`: `Observera att inlägg som du vill koppla till det här inlägget måste vara publicerade. Inlägg som är ”Under granskning” visas inte i sökresultaten.` → `Observera att inläggen som du vill koppla till det här inlägget måste vara publicerade. Inlägg som är ”Under granskning” visas inte i sökresultaten`
+- `app.privacy_policy`: `integritetspolicy` → `Integritetspolicy`
+- `app.terms_and_conditions`: `användarvillkor` → `Användarvillkor`
+- `app.locate_deployment`: `Hitta en installation: sök med ett nyckelord eller ange en webbadress.` → `Hitta en installation: sök med ett nyckelord eller ange en webbadress`
+- `app.info.auth_not_online`: `Tyvärr, du saknar internetanslutning. Kontrollera internetanslutningen.` → `Tyvärr, du saknar internetanslutning. Kontrollera internetanslutningen`
+- `app.info.posts_not_uploaded`: `<b>{{num_posts}} inlägg laddades inte upp!</b><br/>Inläggen kunde inte laddas upp på grund av en dålig internetanslutning eller för att du saknade internetanslutning. De laddas upp automatiskt så snart du åter har internetanslutning.` → `<b>{{num_posts}} inlägg laddades inte upp!</b><br/>Inläggen kunde inte laddas upp på grund av en dålig internetanslutning eller för att du saknade internetanslutning. De laddas upp automatiskt så snart du åter har internetanslutning`
+- `app.info.posts_uploading`: `<b>Laddar upp {{num_posts}} inlägg</b><br/>Dina inlägg laddas upp.` → `<b>Laddar upp {{num_posts}} inlägg</b><br/>Dina inlägg laddas upp`
+- `app.info.posts_uploaded`: `<b>{{num_posts}} inlägg har laddats upp!</b><br/>Uppladdningen lyckades. Du hittar inläggen under ”Mina inlägg”.` → `<b>{{num_posts}} inlägg har laddats upp!</b><br/>Uppladdningen lyckades. Du hittar inläggen under ”Mina inlägg”`
 
 ## QA
 
