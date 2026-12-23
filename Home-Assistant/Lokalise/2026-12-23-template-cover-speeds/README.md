@@ -13,3 +13,5 @@ De fyra Lokalise-paren lades även till i den aktiva `swedish-tm` Core-TMX-ledge
 Terminologisk granskning av närliggande Cover-fält noterade att befintlig UI-text använder både `luckan` och `skyddet`. Eftersom Template Cover kan representera flera slags enheter och HA:s termmaterial avråder från generiskt `lucka` för jalusi-/solskyddssammanhang används det neutrala `enheten` i den nya beskrivningen.
 
 Efter inventeringen hittades också två tomma options-flow-aliaser. Aktuell `strings.json` pekar dem uttryckligen på respektive config-fält med `[key:...]`; därför fick båda exakt samma svenska mål. De lästes tillbaka från Lokalise med `is_unverified=false`. Den aktiva TM-ledgern innehåller nu fyra Lokalise-poster (config och alias), totalt 54 419 enheter.
+
+Efter att aliaserna sparats kördes en ny full inventering av samtliga 81 162 aktiva Core-nycklar: 0 tomma svenska mål. Den enda kvarvarande omarkerade raden är `component::homeassistant::options::step`, vars engelska och svenska pluralvärden båda är tomma; den innehåller ingen översättningstext.
