@@ -512,3 +512,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Aktuell `PlayersPager.kt` visar strängen som overflow-menyns åtgärd när `deviceAudio.sharing` är aktiv; `onClick` anropar `deviceAudioRouter.stop`. Den stoppar alltså delningen, inte ljuduppspelning på själva enheten. Den nya texten anger handlingen tydligt och följer befintlig formulering `Delningen av enhetens ljud`.
 - Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Music Assistant Mobile – status när servern stoppar enhetsljuddelningen
+
+- Rättade `device_audio_end_server_stopped` (key ID `984689725`, translation ID `10399983832`) från `Servern stoppade enhetens ljud.` till `Servern stoppade delningen av enhetens ljud.`
+- `DeviceAudioRouter.kt` mappar statusen till serverns avslutade ljudkälla (`DeviceAudioShareEnd.ServerStopped`), inte till att stoppa ljud på telefonen. Samma begrepp `delningen av enhetens ljud` används nu även av den manuella stoppåtgärden och timeouttexten.
+- Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
