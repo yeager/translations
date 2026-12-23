@@ -12,3 +12,10 @@
 - Följde upp `numeric-mismatch`-varningen för `Enter the 4-digit pairing code shown on the device`. Aktuell AirPlay-källkod i `music_assistant/providers/airplay/strings.json` bekräftar att fältet gäller en fyrsiffrig kod. De tre aktiva Lokalise-nycklarna (vanlig, companion och MRP-parkoppling) har samma korrekta svenska `Ange den fyrsiffriga parningskoden som visas på enheten`, alla med `is_unverified=false`.
 - Ingen ändring gjordes: svenska sammansättningen `fyrsiffrig` uttrycker talet 4 korrekt. Den isolerade `l10n-lint`-kontrollen flaggar fortfarande siffran 4 som saknad, eftersom regeln inte normaliserar utskriven siffra till numeriskt värde; det är en falsk positiv.
 - `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Timeout vid Sendspin-parkoppling
+
+- Källan `The pairing attempt timed out.` förekommer både som konfigurationsfel och i Sendspin-felmeddelandena (`providers/sendspin/strings.json`, `helpers.py`). Källkoden mappar samma `PairAbortReason.ATTEMPT_TIMEOUT` till båda platserna.
+- Standardiserade konfigurationsfelets tidigare `Parningsförsöket har gått ut.` till `Tidsgränsen för parkopplingsförsöket överskreds.`, samma precisa formulering som det andra svenska felmeddelandet. Det tar bort en obehövlig blandning av `parning`/`parkoppling` och `gått ut`/`tidsgränsen överskreds`.
+- Lokalise-live-GET kontrollerade källa och tidigare mål före PUT. Separat GET-readback bekräftade det nya värdet, `is_unverified=false`, och att motsvarande error-nyckel redan använder samma formulering.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
