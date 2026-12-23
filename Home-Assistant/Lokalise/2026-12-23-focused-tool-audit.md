@@ -266,3 +266,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - 3 438 källnycklar och 3 438 Lokalise-nycklar; 0 saknade nycklar, 0 extra nycklar och 0 skillnader i engelska källvärden. Cache-bustade svenska mål hade 0 tomma och 0 `is_unverified=true`.
 - Full `l10n-lint` på aktuell export: 0 fel och 45 varningar. Samtliga 45 är inom redan granskade klasser: interpunktion/slutpunkt, en avslutande blankstegsskillnad och en URL-varning; inga nya avvikelser i denna källjämförelse.
 - Ingen Lokalise-text ändrades i denna passering. De befintliga verktygsgranskningarna med HA/MA-TM, FOSS-termbank, `svlang` och Hunspell-SV finns i föregående MA Server-avsnitt.
+
+
+## Music Assistant Mobile – granskning av skillnader mot aktuell svensk resurs
+
+- Aktuell upstream `music-assistant/mobile-app` `main` commit `999195c874b9f09c54eccb32f10d910702fe326d`: 763 engelska och 763 svenska strängar. Live-Lokalise hade 774 nycklar, inga tomma mål och inga ogranskade flaggor; 11 Lokalise-nycklar saknar aktuell upstream-nyckel.
+- Jämförelse av svenska resurser hittade 75 målskillnader. 68 käll-/målskillnader är platshållarsyntax (`[%1$s]`, `[%1$i]`) jämfört med genererade resursers `%1$s`/`%1$d`; dessa är inte automatiskt översättningsfel. Resterande skillnader granskades mot Compose-koden. Shuffle-strängarna är knappens tillgänglighetsnamn och beskriver aktuellt läge; ``settings_server_host` gäller värdnamn/IP-fältet; Lokalise-formuleringarna för uppspelningsfel och egen drift är tydliga; versionsetiketten använder begripligt `byggnummer`. De lämnades orörda.
+- Korrigerade `queue_clear` från `Rensa kön` till `Töm kön`. Koden i `PlayersPager.kt` visar texten som åtgärd i spelarmenyn. HA/MA-TM saknar exakt match; swedish-foss-terminology har `Clear queue` → `Töm kö` med kvalitet 1.0. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler och anglicismkontroll: inga träffar; Hunspell-SV: inga flaggade ord.
+- Lokalise PUT och separat GET-readback bekräftade exakt `Töm kön` och `is_unverified=false` (key ID `857351214`, translation ID `10318685369`). Full mobilkatalog efter ändringen: 774 poster, 0 lintfel och 10 varningar.
