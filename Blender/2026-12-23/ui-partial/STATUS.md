@@ -31,3 +31,5 @@ delta-860-924.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel
 delta-925-989.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint, TBX och hunspell kontrollerade. Action och riggskelett följer Blender-terminologin. Inte uppladdad.
 
 delta-990-1054.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX och hunspell kontrollerade, tekniska värden bevarade. Strukturjämförelse utan avvikelser. Inte uppladdad.
+
+delta-1055-1119.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint, TBX och hunspell kontrollerade. Strukturjämförelse utan avvikelser. Inte uppladdad.
