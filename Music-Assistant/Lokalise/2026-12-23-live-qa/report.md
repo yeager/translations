@@ -57,3 +57,9 @@ Nyckel `provider.filesystem_local.config_entries.content_type.description`; käl
 ## Share Provider: verifierad URL-term
 
 Nyckel `provider.share_provider.config_entries.share_base_url.description`; källa `Base URL of the share landing page.` Före `Bas URL för landningssidan för delning.`, efter `Bas-URL för delningssidan.` API preflight och readback verifierade ändringen. FOSS-termkällan anger `Base URL` → `Bas-URL`; riktade l10n-lint, svlang skrivregler/svengelska/consistency och hunspell-sv passerade utan flaggor.
+
+## Mobilappen: färsk Lokalise-kontroll
+
+Hämtade de aktuella 774 mobilnycklarna direkt från Lokalise och jämförde engelska och svenska mot Kotlin `values` och `values-sv-rSE`-resurserna. 0 nycklar saknades; alla 774 svenska mål var ifyllda, inte fuzzy och inte unverified. Sex svenska rader skiljer sig från repo-resursen; granskning av UI-/skärmläsarkontext visar att de aktuella Lokalise-värdena är avsiktliga och tydliga. Ingen ändring gjordes på dessa sex.
+
+Verifierad mobilrättning: `settings_app_version_info`, `Version [%1$s], bygge [%2$s]` → `Version [%1$s], byggnummer [%2$s]`. Kotlin-koden matar in `appVersion.name` och `appVersion.code`; det senare visas som byggnummer. Lokalise key ID `946422617`, translation ID `10318685631`; preflight bekräftade källa och tidigare mål, och GET-readback efter PUT matchade. Full mobil l10n-lint: 785 poster inklusive pluralformer, 0 fel/10 varningar. svlang skrivregler, svengelska och consistency passerade; hunspell-sv flaggade inte ändringstexten.
