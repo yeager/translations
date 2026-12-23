@@ -218,3 +218,12 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - `svlang natural` gav 10/10 på kandidaterna; skrivregler och anglicismkontroll gav inga träffar. Hunspell-SV flaggade inga ord. Fullkatalogens varningsutskrift är inte använd som automatisk ändringslista.
 - Lokalise-status uppdaterades för samtliga 13 ifyllda strängar. Varje translation PUT följdes av separat GET-readback som bekräftade oförändrad exakt svensk text och `is_unverified=false`.
 - Ny cache-bustad liveinventering: 1 702 aktiva nycklar, 4 tomma svenska mål och 0 ifyllda ogranskade mål. De fyra tomma är Assist wake word-strängar och lämnades orörda enligt instruktionen att hoppa över saknade texter.
+
+
+## Android – fullständig jämförelse mellan Lokalise och upstream-resurser
+
+- Jämförde cache-bustad liveexport från HA Android Lokalise (`sv`) med samtliga aktuella Android-strängresurser i upstream commit `f90307c61e8ec6316155ca01911018d12d203817`: `common/src/main/res/values/strings.xml`, `common/src/main/res/values/strings_changelog.xml` och `app/src/debug/res/values/strings.xml`.
+- Upstream-filerna innehåller 1 596 unika källnycklar. Av dessa finns 1 580 i Lokalise; de 16 saknade är changelog-/debugnycklar. De lämnades utan svensk text enligt instruktionen att hoppa över saknade strängar.
+- Lokalise har 1 702 nycklar. 122 saknar motsvarighet i de aktuella upstream-resursfilerna; de lämnades orörda eftersom de inte kan verifieras som aktuella källsträngar.
+- Alla 1 580 matchande källvärden jämfördes. De 71 första skenbara skillnaderna bestod av XML-escaping av apostrofer och citationstecken; efter normalisering återstår 0 källdriftavvikelser.
+- Ingen text ändrades i denna jämförelse. Den fullständiga liveinventeringen tidigare i denna rapport bekräftar 0 ifyllda ogranskade svenska mål; de fyra tomma Assist-målen förblir tomma.
