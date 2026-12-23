@@ -330,3 +330,12 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Aktuell upstream `Sources/App/Resources/{en,sv}.lproj/Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`, har nyckeln och bekräftar att det gäller borttagning från macOS-verktygsfältet. Apple-exporten representerar Lokalises `[%s]` som `%@`; platshållaren bevaras.
 - HA iOS-TM innehöll den gamla felaktiga översättningen, inte en oberoende korrekt frasträff. FOSS-termbanken använder verktygsfält som etablerad term. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan stavningsflaggor.
 - Lokalise PUT följdes av separat GET-readback: exakt rättad text och `is_unverified=false`.
+
+
+## HA iOS – två rättade interpunktions-/placeholderfel
+
+- Rättade `settings.debugging.database_transfer.error.wrong_feature_file` (key ID `892385320`, translation ID `9116892904`) från `Den här filen innehåller [%s]. Importera den istället från inställningarna på [%s] .` till `Den här filen innehåller [%s]. Importera den i stället från inställningarna för [%s].` Källan är aktuell i engelsk och svensk iOS `Localizable.strings`; båda placeholders bevaras, och relationen till inställningarna uttrycks idiomatiskt.
+- Rättade `settings_sensors.health.sensors.enable_all.confirmation.title` (key ID `902582291`, translation ID `9261649511`) från `Aktivera alla Apple Health-sensorer på [%i] ? Alla avläsningar kommer då att samlas in och skickas till Home Assistant.` till `Aktivera alla [%i] Apple Health-sensorer? Då läses de alla av och skickas till Home Assistant.` Källan är aktuell i båda iOS-resurserna; antalsplaceholdern placeras nu före enheterna, som källan anger.
+- `native_home.profile.mfa_confirm_disable` kontrollerades men finns inte i aktuell svensk `Localizable.strings`; lämnades orörd.
+- TM för den första källan innehöll samma felaktiga äldre Lokalise-mål, ingen oberoende korrekt variant. Inga exakta TM-träffar som avgör hela Apple Health-frågan. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
+- Separat Lokalise GET-readback bekräftade båda exakta måltexterna och `is_unverified=false`.
