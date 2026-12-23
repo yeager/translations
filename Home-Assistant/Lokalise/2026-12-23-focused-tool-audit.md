@@ -182,3 +182,13 @@ Ingen annan Mobile MA-sträng ändrades i denna passering.
 - `swedish-tm` gav ingen exakt träff för de granskade Desktop-specifika fraserna. FOSS-termbanken stöder generella termer som `Now Playing` → `Nu spelas` och `Preferences` → `Inställningar`; UI-kontexten stöder de aktuella Lokalise-formuleringarna.
 
 Ingen Desktop MA-sträng ändrades i denna passering.
+
+
+## Home Assistant Android – kontroll av aktuell katalog
+
+- Källkod: `home-assistant/android` main, commit `f90307c61e8ec6316155ca01911018d12d203817`; aktuell gemensam `strings.xml` blob `ec7e39db0b0a52e0ff122303727ca3e33d72f2c7`.
+- Cache-bustad liveinventering från Lokalise (`sv`): 1 702 aktiva nycklar, 4 tomma mål och 17 poster med `is_unverified=true`. De fyra tomma är Assist wake word-strängar och lämnades tomma enligt instruktionen att hoppa över sådant som saknas.
+- Full `l10n-lint` på katalogens 1 698 ifyllda poster: 0 fel, 37 varningar. Granskningen tog hänsyn till kontext för platshållare, radbrytningar och UI-etiketter; varningar användes inte ensamma som skäl att skriva om text.
+- Tidigare genomförda ändringar i denna granskning har separat GET-readback från Lokalise och verifierad status: korrekt exempel-URL i `input_url_hint`, platsbeskrivningens källa och radbrytningar, `welcome_hass_desc` radbrytningar, `Ethernet`-versalisering, SSID-introduktionens formulering samt sex UI-etiketter utan onödig kolon. Ändringarna är dokumenterade i föregående Android-avsnitt.
+- Den återstående språkverktygskörningen på ifyllda ogranskade kandidater gav inga skrivregelfel, inga anglicismer och inga Hunspell-SV-träffar. Dessa resultat verifierar språkformen men inte nyckelkontext; därför är ingen ytterligare `is_unverified`-flagga ändrad i denna kontroll. `label_dynamic_data` saknar bekräftad användning i den aktuella källträffen och lämnades ogranskad.
+- Fullkatalogens varningsmängd och kandidaterna utan verifierad källkontext är dokumenterade som kvarstående granskningsarbete, inte som godkända ändringar.
