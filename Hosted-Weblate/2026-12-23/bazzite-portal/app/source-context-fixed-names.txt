@@ -1,0 +1,17 @@
+bazzite_portal/core/i18n.py:22-28
+_FIXED_NAMES = frozenset({
+    "Bazzite Portal", "Bazzite", "Steam", "Homebrew", "Flatpak", "Universal Blue",
+    "GitHub", "GNOME", "KDE Plasma", "Xbox", "PlayStation", "RPM-OSTree", "UUPD",
+    "Discord", "AppImages", "Stable", "Testing", "Unstable",
+    "Proton", "Bootc", "bootc", "Distrobox", "HTTPS",
+})
+_CHANNEL_NAMES = {"stable": "Stable", "testing": "Testing", "unstable": "Unstable"}
+
+bazzite_portal/ui/maintenance.py:36
+refresh = button(N_("Refresh"), self._refresh_system, "view-refresh-symbolic")
+refresh.set_tooltip_text(_("Refresh system information"))
+
+bazzite_portal/ui/maintenance.py:1445
+self.client.call(N_("Refresh"), error_callback=failed)
+
+N_ is a no-op used to mark English wire values, so the PO translation affects only the button label. The TBX glossary maps Refresh to Uppdatera; the same Swedish form is used for source Update.
