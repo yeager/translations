@@ -9,7 +9,7 @@ Live Transifex resource: LibrePCB Application / `librepcb` (`o:librepcb:p:librep
 - Contiguous row-by-row review completed: rows 1–3,400.
 - Additional non-contiguous rows reviewed: 57; 37 overlap the contiguous rows.
 - Unique rows reviewed: 3,313 of 3,605; 292 remain.
-- 866 distinct corrections submitted and verified by fresh Transifex API readback.
+- 892 distinct corrections submitted and verified by fresh Transifex API readback.
 - Transifex team role is `translator`; API data reports 0 strings marked reviewed. No reviewer flag was available to this account.
 
 ## Checks
