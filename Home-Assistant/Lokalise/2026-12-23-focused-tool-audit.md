@@ -445,3 +445,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Granskade `settings::catalog::community::whats_new` (key ID `1000126099`, translation ID `10632697225`): engelska `What's new`, svenska `Vad är nytt?`.
 - MA:s officiella community catalog-dokumentation beskriver att GitHub-utgåvans text visas i Marketplace under rubriken “What's new”. Det svenska frågetecknet ger en naturlig svensk rubrik för frågan “Vad är nytt?”; lintervarningen om skillnad i slutskiljetecken är därför inte ett översättningsfel.
 - Liveinventeringen av MA Frontend bekräftar måltexten och `is_unverified=false`. Ingen Lokalise-ändring gjordes.
+
+## Music Assistant Server – AirPlay-beskrivningens exempel
+
+- Rättade `provider.airplay.manifest.description` (key ID `872966312`, translation ID `8833909386`) från `Strömma till AirPlay-kompatibla enheter i ditt lokala nätverk.` till `Strömma till AirPlay-kompatibla enheter i ditt lokala nätverk, till exempel HomePod och Apple TV.`
+- Engelsk källtext nämner uttryckligen HomePod och Apple TV; tidigare svenska text hade tappat båda exemplen. MA:s aktuella AirPlay-providerkälla beskriver stöd för Apple HomePods och Apple TVs: `music_assistant/providers/airplay/README.md`.
+- Live precondition-GET kontrollerade nyckel, engelska källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade endast produktnamnen `AirPlay` och `HomePod`.
