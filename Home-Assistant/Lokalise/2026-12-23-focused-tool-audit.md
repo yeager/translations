@@ -83,3 +83,10 @@ Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskning
 - FOSS-termbanken har `Discord Presence` → `Discord-närvaro` (1.0); ingen exakt post för `Discord Rich Presence`. `svlang` på `Utökad Discord-status`: 10/10 naturlighet, inga anglicismer eller skrivfel. Hunspell-SV flaggade inget. MA-kanonisk TM saknar exakt match.
 - Lokalise PUT lyckades och separat API-readback gav exakt `Utökad Discord-status` med `is_unverified=false`.
 - Full MA Desktop live-lint efter ändringen: 180 poster, 0 fel, 3 varningar (dubblett-/kontextvarningar). Den tidigare `consistency`-varningen för två olika översättningar av `Discord Rich Presence` försvann; den enda kvarvarande konsistensvarningen gäller en annan duplicerad Linux-uppdateringstext.
+
+## HA Android – verifierad widgetetikett
+
+- Ändrade `widget_text_size_label` (key ID `54656676`, translation ID `390561602`) från `Widgetstextstorlek:` till `Textstorlek för widget:`. Aktuell Android-kod använder strängen som Material-fältetikett för widgetens storlek; formulärets närliggande etiketter använder samma svenska kolonstil.
+- Lokalise API uppdaterades med `is_unverified=false`; separat GET-readback bekräftar både måltexten `Textstorlek för widget:` och flaggan `is_unverified=false`. `is_reviewed` lämnades orörd.
+- `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inget. `swedish-foss-terminology`: `Text size` → `Textstorlek` (1.0). HA Android TM innehöll endast den gamla Lokalise-exporten `Widgetstextstorlek:`.
+- Fokuserad `l10n-lint`: 0 fel; rapporterar endast den avsiktliga kolonformen (fyra relaterade skiljetecken-/gränsregler), som följer de angränsande widgetfältetiketterna i samma UI.
