@@ -20,3 +20,8 @@
 - Ändrade `Typ av filter` till `Filtertyp`, så båda motsvarande fältetiketter använder samma naturliga svenska term.
 - Lokalise-live-GET kontrollerade källa och tidigare mål före PUT. Separata GET-readbacks bekräftade båda värdena `Filtertyp` och `is_unverified=false` (translation IDs `5005897766` och `5005897969`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Contextkontroll av Currently playing-varianterna
+
+- Lint-rapporten visar två svenskor för `Currently playing`: `Spelas just nu` (`currently_playing`) och `Spelar just nu` (`currently_playing_players`). Sökning i aktuell frontend-källkod hittade inget direkt UI-anrop för dessa nycklar; träffen på `currently_playing` avsåg API-kommandot `players/currently_playing_track`.
+- Eftersom användningskontexten för de två lokaliseringsnycklarna inte kunde beläggas i den aktuella källrevisionen lämnades båda oförändrade. De ska inte harmoniseras utan säker kontext.
