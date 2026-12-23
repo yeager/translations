@@ -118,3 +118,9 @@ Uppdaterade texter i Lokalise:
 - `common.config_entries.announce_volume_strategy.label` (translation ID `8833909015`): **Volymstrategi för meddelanden**.
 
 API-readback bekräftade samtliga tre exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade `volymstrategi` som sammansättning; verktygskontroll användes tillsammans med MA:s konsekventa `meddelanden`-terminologi. FOSS-termdata har en generell post för `Announcements` med svag konfidens, så domänkontexten och MA:s egna texter styrde valet.
+
+## Verifierad Home Assistant Android-korrigering: enhetskontroller
+
+Källan i `home-assistant/android` anger `Choose which device controls mode you would like to use:`. I `ManageControlsView.kt` är valet mellan inbyggda kontroller och en Home Assistant-panel. Den tidigare texten `Välj vilket enhetskontrollläge du vill använda:` var kompakt och kunde tolkas som ett särskilt kontrolläge i stället för hur kontrollerna visas.
+
+Uppdaterad text i Lokalise: **Välj hur enhetskontrollerna ska visas:** Key ID `374035789`, translation ID `3020842307`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade den böjda sammansättningen `enhetskontrollerna`; HA:s egen TM använder `enhetskontroller` för `device controls`, och FOSS-termdata anger `controls` → `kontroller`.
