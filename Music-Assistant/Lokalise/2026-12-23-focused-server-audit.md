@@ -31,3 +31,10 @@
 
 - Följde upp `numeric-mismatch` för `Enable this option ... (e.g. 44.1kHz to 48kHz)`. Den svenska källkopian anger `44,1 kHz till 48 kHz`, vilket bevarar båda frekvenserna och följer svensk decimalnotation. Källtexten från MA Server använder punktdecimal i engelska.
 - Ingen ändring gjordes. `l10n-lint` flaggar falskt positivt saknat `44` eftersom decimalcomma `44,1` inte matchas mot källans punktdecimal `44.1`. `svlang natural`: 10/10; `svlang skrivregler`: inga fel; Hunspell-SV flaggade inget.
+
+## Venue-läge för Party och Music Quiz
+
+- Källbeskrivningarna för Party och Music Quiz definierar `venue mode` som uppspelning via en befintlig spelare för alla i rummet, till skillnad från fjärrläge där deltagarna lyssnar på egna enheter.
+- Standardiserade båda `Venue (play on a real speaker)`-valen (tidigare `Lokal …` respektive `Spelplats …`) till `På plats (spela upp på en riktig högtalare)`. Det beskriver lyssningsläget och skiljer tydligt mellan lokala deltagare och fjärrlyssnare.
+- Lokalise-live-GET verifierade båda nycklarna, engelska källtexter och tidigare mål före PUT. Separata GET-readbacks bekräftade båda nya värdena och `is_unverified=false` (translation IDs `9071381856`, `9080460645`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
