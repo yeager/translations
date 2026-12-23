@@ -649,3 +649,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Ändrade måltexten till `Överhoppade`, en begriplig svensk status-/filteretikett. Svensk TM innehåller jämförbara användningar av `överhoppade` för `Most Skipped`.
 - Lokalise precondition-GET bekräftade nyckel, språk, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback med exakt nytt mål och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Android – namn på inställningen för skickad plats
+
+- Granskade `sensor_description_location_background` (key ID `55633879`, translation ID `396529409`) och inställningen `sensor_setting_location_send_as_title` (key ID `230270663`, translation ID `1849010475`) mot aktuell `strings.xml`. Inställningen avgör om exakt plats eller endast zon skickas. `Plats skickad` lät som en redan genomförd åtgärd och gjorde hänvisningen i sensorbeskrivningen oklar.
+- Ändrade inställningsnamnet till `Plats som skickas` och samordnade beskrivningen: `Uppdatera din plats regelbundet i bakgrunden. \\n\\nMed inställningen "Minsta noggrannhet" kan du välja hur exakt enhetens position (i meter) måste vara för att den ska skickas till Home Assistant. \\nMed inställningen "Plats som skickas" kan du välja hur detaljerad platsinformationen till servern ska vara.`
+- Precondition-GET kontrollerade båda aktuella nycklarna, translation IDs, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback för båda; exakt nya mål bekräftades med `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
