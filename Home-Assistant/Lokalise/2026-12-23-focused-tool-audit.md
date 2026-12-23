@@ -426,3 +426,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - För alla tre strängar gjordes live precondition-check av nyckel, engelska källa, tidigare svenska mål och translation ID före PUT. Separat Lokalise GET-readback bekräftade exakt nytt mål.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade bara `VoIP` och `samtalshistorik`, sammansättningar/tekniska former som granskades mot HA:s befintliga VoIP-terminologi; övriga ord godkändes. FOSS-termbanken hade ingen exakt post för VoIP-hook-termerna.
 - Övriga tre tidigare efterfrågade poster kontrollerades också mot aktuell källa och live-Lokalise: `VoIP phone hook status` → `VoIP-telefonens kopplingsstatus` och `Loss of frame` → `Ramförlust` är oförändrade; call history-raden uppdaterades enligt ovan.
+
+## HA Core – Ekey Bionyx Home Assistant URL-etikett
+
+- Rättade `component::ekeybionyx::config::step::webhooks::data::url` (key ID `716354875`, translation ID `6673069366`) från oförändrat `Home Assistant URL` till `Home Assistant-URL`.
+- Aktuell Core-källa i `homeassistant/components/ekeybionyx/strings.json` använder `Home Assistant URL` som etikett för URL-fältet. HA:s etablerade svenska TM använder redan `Home Assistant-URL` för samma UI-term, bland annat i Reolink-webhookinstruktionen; den formuleringen bevarar produktnamnet och följer svensk sammansättning.
+- Lokalise precondition-GET bekräftade nyckel, engelska källa, tidigare svenska mål och translation ID innan PUT. Separat GET-readback bekräftade `Home Assistant-URL` och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inga ord.
