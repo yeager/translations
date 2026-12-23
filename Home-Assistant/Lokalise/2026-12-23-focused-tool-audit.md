@@ -249,3 +249,12 @@ Cache-bustad API-sökning över alla aktiva käll- och svenska måltexter i tre 
   - `onboarding.manual_setup.text_field.placeholder`: `t.ex. http://homeassistant.local:8123`.
 
 Detta är en sökinventering; ingen Lokalise-text ändrades.
+
+
+## iOS – verifiering av de fem strängarna med `8123`
+
+- Jämförde Lokalise-posterna med aktuell `home-assistant/iOS` main commit `48de044791f5dbe06bb99f4fbf601603c0b7e451` och resursfilerna `Sources/App/Resources/en.lproj/Localizable.strings` samt `sv.lproj/Localizable.strings`.
+- Två nycklar finns kvar i båda aktuella resurserna och deras svenska mål matchar upstream: `settings.connection_section.internal_base_url.placeholder` → `till exempel http://homeassistant.local:8123/` och `onboarding.manual_setup.text_field.placeholder` → `t.ex. http://homeassistant.local:8123`.
+- `8JC-7Y-FvP.text`, `PIW-dY-j0P.text` och `xO0-K1-GJX.placeholder` hittades inte i de aktuella iOS-resursfilerna. De lämnades orörda som saknade/äldre källnycklar. Deras svenska formuleringar är begripliga; ``8JC-7Y-FvP.text` lägger dock till ett avslutande snedstreck som inte finns i dess Lokalise-källtext.
+- Fokuserad `l10n-lint` på de fem posterna: 0 fel, 1 varning för URL-preservation/slutgräns på `8JC-7Y-FvP.text`. `svlang natural` gav 10/10 på instruktionstexten; skrivregler och anglicismkontroll gav inga träffar. Hunspell-SV flaggade inga ord. TM saknade exakt match för instruktionen; FOSS-termbanken stöder URL-termerna men avgör inte om de tre äldre nycklarna används.
+- Ingen Lokalise-text eller statusflagga ändrades.
