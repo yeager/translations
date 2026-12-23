@@ -478,3 +478,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - HA Frontend-posten `ui::panel::lovelace::cards::energy::energy_devices_detail_graph::total_consumed` har upstream-källan `[%key:ui::panel::lovelace::cards::energy::energy_resource_graph::total_consumed%]`. Ägarnyckelns svenska `Totalt {num} {unit}` är verifierad (`is_unverified=false`) och exakt samma mål fanns på referensanvändaren.
 - Försöket att endast sätta statusfältet gav HTTP 400. Uppdateringen skickades därefter med oförändrad text och `is_unverified=false`; Lokalise GET-readback bekräftade exakt `Totalt {num} {unit}` och `false`.
 - De 21 tomma HA Frontend-målen lämnades orörda i denna statusinventering. Inga MA-ändringar behövdes.
+
+
+## HA Frontend – sista direkta tomma mål och referensägare
+
+- Ny full inventering visade 13 450 nycklar och 21 engelska källor med tomt svenskt mål. Upstream `en.json` innehåller 20 referenser och en direkt källa. Varje referensägare är ifylld och markerad verifierad (`is_unverified=false`); de 20 användarnycklarna lämnades utan separat direkt översättning.
+- Den sista direkta strängen, `ui::panel::lovelace::editor::card::gauge::sections::colors::name`, har källan `Colors`. Fylldes som `Färger`; PUT och GET-readback bekräftade exakt värde och `is_unverified=false`.
+- Fokuserad validering av `Färger`: `l10n-lint` 0 problem, `svlang natural` 10/10, `svlang skrivregler` utan fel och Hunspell-SV utan flaggade ord.
+- Inga andra tomma HA Frontend-mål ändrades i denna batch.
