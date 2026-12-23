@@ -192,3 +192,10 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Tidigare genomförda ändringar i denna granskning har separat GET-readback från Lokalise och verifierad status: korrekt exempel-URL i `input_url_hint`, platsbeskrivningens källa och radbrytningar, `welcome_hass_desc` radbrytningar, `Ethernet`-versalisering, SSID-introduktionens formulering samt sex UI-etiketter utan onödig kolon. Ändringarna är dokumenterade i föregående Android-avsnitt.
 - Den återstående språkverktygskörningen på ifyllda ogranskade kandidater gav inga skrivregelfel, inga anglicismer och inga Hunspell-SV-träffar. Dessa resultat verifierar språkformen men inte nyckelkontext; därför är ingen ytterligare `is_unverified`-flagga ändrad i denna kontroll. `label_dynamic_data` saknar bekräftad användning i den aktuella källträffen och lämnades ogranskad.
 - Fullkatalogens varningsmängd och kandidaterna utan verifierad källkontext är dokumenterade som kvarstående granskningsarbete, inte som godkända ändringar.
+
+
+## Android – källkontext för Data-etiketten
+
+- Korrigering av föregående anteckning: `label_dynamic_data` finns i aktuell upstream-kod. GitHub-kodsökning mot commit `f90307c61e8ec6316155ca01911018d12d203817` hittar den både i `common/src/main/res/values/strings.xml` (`Data`) och i `app/src/main/res/layout/widget_button_configure_dynamic_field.xml`, där den visas som etikett för det dynamiska datafältet. Den tidigare formuleringen att användning inte kunde bekräftas var fel.
+- Svenskt Lokalise-mål är `Data:`. Den bokstavliga källkontrollen bekräftar användningen, men inte ensam om kolon är önskad i just layouten. Kataloglintens fristående interpunktionsvarning är därför inte tillräckligt underlag för textändring. Ingen text eller granskningsflagga ändrades.
+- Fokuserad `l10n-lint` på de kvarvarande kandidaterna rapporterade 0 fel och 12 varningar, samtliga kopplade till slutkolon i korta etiketter. De bedöms i respektive UI-kontext och är inte automatiska fel. Språkformskontrollerna på kandidaterna gav inga skrivregelfel, anglicismer eller Hunspell-SV-träffar. TM/termbankens generella träffar på korta ord kan inte avgöra UI-interpunktionen.
