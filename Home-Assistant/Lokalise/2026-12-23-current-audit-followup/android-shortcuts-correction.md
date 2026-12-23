@@ -88,3 +88,9 @@ Uppdaterad text i Lokalise: **Placera låtar i kronologisk ordning och få bonus
 Källan i `music-assistant/server` (`music_assistant/controllers/player_queues/strings.json`, commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`) säger `How long the standard crossfade overlaps the end of one track with the start of the next.` Den svenska texten hade genusfelet `slutet av ett låt`.
 
 Uppdaterad text i Lokalise: **Hur länge den vanliga övertoningen låter slutet av en låt överlappa början på nästa.** Nyckel `core.player_queues.config_entries.crossfade_duration.description`, translation ID `8909920329`. API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggade ord. FOSS-termdata anger `Crossfade` → `Övertoning`; TM-kontrollen användes som stöd för projektets termval.
+
+## Verifierad Music Assistant Server-korrigering: normalisering av låtar
+
+Källan i `music-assistant/server` (`music_assistant/controllers/streams/strings.json`, commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`) har etiketten `Volume normalization method for tracks`. Lokalise-texten var `Metod för ljudstyrkenormalisering av låt`, med en tung term och singular trots att engelskan avser flera spår.
+
+Uppdaterad text i Lokalise: **Metod för volymnormalisering av låtar**. Nyckel `core.streams.config_entries.volume_normalization_tracks.label`, translation ID `8889139614`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. FOSS-termdata ger `Volume normalization` → `Volymnormalisering` med konfidens 1,0 och `tracks` → `spår`; MA-katalogen använder `låtar` för tracks. Hunspell-SV flaggade den tekniska sammansättningen `volymnormalisering`, som stöds direkt av FOSS-termdata. TM kontrollerades som kontextstöd.
