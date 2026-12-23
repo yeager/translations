@@ -21,4 +21,12 @@ TM-arkivet från 2026-11-21 bekräftar att den äldre källtexten var `Select up
 - Hunspell-SV: inga flaggade ord i den korrigerade texten.
 - FOSS-termkontroll: `Select` → `Välj`; `Entity` → `Entitet` (ordlistans konsensus för ordet är svag, så HA:s projekterminologi och TM användes som stöd).
 
-Lokalise-API-token saknar behörighet att ändra statusflaggor (403: `No permission to update translation status`). Därför står `is_unverified=true` och `is_reviewed=false` kvar, trots att texten och readbacken verifierades. Den avvisade statusbegäran ändrade inte texten.
+Lokalise-API-token saknar behörighet att ändra statusflaggor (403: `No permission to update translation status`). Därför står `is_unverified=true` och `is_reviewed=false` kvar för posten, trots att texten och readbacken verifierades. Den avvisade statusbegäran ändrade inte texten.
+
+## Ytterligare korrigering: aviseringssensor
+
+Källtexten `sensor_description_active_notification_count` säger `It's disabled by default`, medan svenska tidigare sade `Den är aktiverad som standard`. Android-källan placerar texten på beskrivningen av sensorn för aktiva aviseringar. Den tillhörande attributinställningen gäller om aviseringarnas innehåll inkluderas; den är avstängd som standard.
+
+Ny text i Lokalise: **Totalt antal aktiva aviseringar som är synliga för användaren, inklusive tysta aviseringar, ihållande aviseringar och aviseringar om sensoruppdateringar. Attributen innehåller innehållet i alla aviseringar om motsvarande inställning är aktiverad. Inställningen är inaktiverad som standard.**
+
+Förkontrollerade key ID `70397888`, translation ID `505057305`, källtext och tidigare måltext. Lokalise API-readback matchade den nya texten exakt. l10n-lint hade inga fel på posten; Hunspell-SV flaggade inga ord; svlang gav inga skrivregelfel, inga anglicismer och naturlighet 10/10. Även denna översättning står kvar som `is_unverified=true`, `is_reviewed=false` eftersom API-tokenen saknar rätt att ändra granskningsstatus.
