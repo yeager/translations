@@ -7,3 +7,5 @@ Lokalise-förvillkor: båda exakta engelska källtexterna, tomma svenska mål oc
 QA finns i `qa.json`; förvillkor och readback i JSON-filerna; PO-par i `reviewed.sv.po`.
 
 Netto-diffen av `strings.json` från Core-commit `454105a479c32624746b2b963a4a0a572799637b` (före senaste statusinventeringen) till aktuell `dev` `baf3d84acfeaf09d37bfd7fe1a646589c7e203d3` innehåller exakt dessa två nya Template Cover-källtexter. Båda är översatta och verifierade i Lokalise.
+
+De två paren lades även till i den aktiva `swedish-tm` Core-TMX-ledgern. Valideringen gick från 54 415 till 54 417 enheter. `reviewed.tmx` är den lilla kopierbara TM-deltan; den fullständiga ledgern finns lokalt i `tools/swedish-tm/Home-Assistant/` och dess spegel i denna katalogs förälder.
