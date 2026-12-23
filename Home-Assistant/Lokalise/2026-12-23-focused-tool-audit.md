@@ -684,3 +684,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Ändrade måltexten till `Anger om enhetens Wi-Fi-hotspot är aktiverad`.
 - Lokalise precondition-GET bekräftade nyckel, språk, befintligt mål och `is_unverified=false`; separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Android – sensorinställningarnas sammanfattning
+
+- Granskade `sensor_summary` (key ID `53942353`, translation ID `384946065`) mot `app/src/main/res/xml/preferences.xml`, där texten visas som sammanfattning för sensorinställningarna.
+- Ersatte den slash-tunga `Använd detta för att hantera vilka sensorer som är aktiverade/inaktiverade.` med den korta instruktionen `Välj vilka sensorer som ska vara aktiverade.`
+- Lokalise precondition-GET bekräftade aktuell nyckel, svensk text och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
