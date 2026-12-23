@@ -115,3 +115,12 @@
 - Gjorde kapitelväxlarens tillgänglighetsnamn kortare: `Visa förlopp per kapitel` → `Visa kapitelförlopp`. `PlayerItems.kt` visar att växlaren skiftar tidslinjen mellan aktuellt kapitel och hela ljudboken.
 - Lokalise precondition-GET verifierade alla åtta key IDs, translation IDs, aktuella källtexter, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och flaggan.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla åtta; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
+
+## MA Mobile – anslutningsstatus och adresshjälp
+
+- Granskade tre anslutningssträngar mot `ConnectScreen.kt` och MA Mobiles aktuella anslutningsresurser.
+- Ändrade `Connecting to [%1$s]:[%2$s]…` från nominalfrasen `Anslutning till …` till statusformen `Ansluter till …`, i linje med intilliggande anslutningsstatusar.
+- Förtydligade porttipset till `Home Assistant använder port 8123. Music Assistant använder en egen port, som standard 8095.`
+- Kortade det redundanta felmeddelandet om offline/nätverk till att enheten ska vara ansluten till samma nätverk som servern; behöll kravet att kontrollera adressen och försöka igen.
+- Lokalise precondition-GET verifierade de tre nycklarna, translation IDs, aktuella källtexter, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och oförändrad granskningsflagga.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla tre. Full kontroll av samtliga 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
