@@ -66,3 +66,17 @@
 - Standardiserade båda till den korta fältbeskrivningen `Strömningskvalitet för uppspelning`, i stället för två olika omskrivningar.
 - Lokalise-live-GET verifierade båda nycklarna, källtexterna och tidigare mål före PUT. Separata GET-readbacks bekräftade båda nya värdena och `is_unverified=false` (translation IDs `8833910369`, `9994811538`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+
+## MA Server – Home Assistant-URL:er med port 8123
+
+- Granskade aktiva strängar som innehåller `8123` mot aktuell MA Server `strings.json` och livevärden i Lokalise.
+- `common.config_entries.pre_announcement_chime_url.description` (translation ID `8833909163`) beskriver en anpassad ljudfil före meddelanden. Alla filändelser och hela URL-exemplet `http://homeassistant.local:8123/local/audio/custom_chime.mp3` är bevarade exakt.
+- `provider.hass.config_entries.url.description` (translation ID `8833909658`) beskriver URL:en till HA-instansen. Exemplet `http://192.168.1.1:8123` är bevarat exakt.
+- Båda aktuella Lokalise GET-readbacks bekräftade måltext och `is_unverified=false`. `l10n-lint` på de granskade HA-/MA-strängarna: 0 problem. Inga ändringar behövdes i MA Server.
+
+## Mobile MA – HA-port 8123
+
+- Aktuell upstream `composeApp/src/commonMain/composeResources/values/strings.xml` innehåller `settings_port_home_assistant_hint`: `Port 8123 is Home Assistant. Music Assistant uses its own port, 8095 by default.` UI:t visar texten i `ConnectScreen.kt` vid portinställningen.
+- Aktuell Lokalise GET-readback (translation ID `10357628480`) bekräftade `Port 8123 är Home Assistant. Music Assistant använder sin egen port, som standard 8095.` och `is_unverified=false`. Både portarna och deras betydelse är korrekta och bevarade.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; `svlang skrivregler`: inga fel. Hunspell flaggade endast produktnamnet `Music`; det ska stå kvar oförändrat. Ingen ändring gjordes.
