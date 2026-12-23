@@ -436,6 +436,6 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 
 ## HA Core – Swiss Public Transport radbrytning
 
-- Rättade `component::swiss_public_transport::config::step::user::description` (key ID `421045992`, translation ID `3364773238`). Tog bort en extra radbrytning mitt i första meningen; källan och svenskan har nu båda exakt två radbrytningar som styckeavskiljare. Ordval, länktext och `{stationboard_url}` bevarades.
+- Rättade `component::swiss_public_transport::config::step::user::description` (key ID `421045992`, translation ID `3364773238`). Rättade en extra radbrytning mitt i första meningen och förbättrade den kontextuella terminologin: `via stations` blev `mellanliggande stationer` och länktexten `stationboard` blev `avgångstavlan`. Källan och svenskan har nu båda exakt två radbrytningar som styckeavskiljare; `{stationboard_url}` bevarades.
 - Aktuell `homeassistant/components/swiss_public_transport/strings.json` och Lokalise live-GET bekräftade källtext, måltext och nyckel. API PUT följdes av separat GET-readback med exakt nytt mål och `is_unverified=false`.
-- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell flaggade `start-` (sammansatt med bindestreck) och `stationboard` (länkens UI-term); båda förekommer med avsikt och lämnades oförändrade.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell flaggade endast `start-`, en del av den korrekta sammansättningen `start- och slutstation`.
