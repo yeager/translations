@@ -139,3 +139,11 @@
 - Ändrade åtkomstmetadata `Collaborative` från `Samarbetsinriktad` till `Samarbetsredigering`. Källkoden visar att fältet betyder att delade användare också får redigera spellistan; Swedish TM och FOSS-termbanken stöder `Collaborative editing` → `Samarbetsredigering`.
 - Lokalise precondition-GET verifierade båda aktuella nycklarna, translation IDs, källtexterna, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och oförändrad granskningsflagga.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för båda; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
+
+
+## MA Mobile – ångra ogilla-markering
+
+- Granskade `action_dislike` och `action_remove_dislike` mot `ItemAction.kt` och `ItemActionResolver.kt`. `RemoveDislike` återställer objektets ogillandestatus; appens svenska knapptext `Ogilla` är ett verb.
+- Förtydligade `Remove dislike` från `Ta bort ogilla-markering` till `Ta bort ogilla-markeringen`, så knappåtgärden får naturlig svensk nominalfras. `Ogilla` behölls.
+- Lokalise precondition-GET verifierade aktuell svensk text, engelska källan, key ID `961336608`, translation ID `10318685691` och `is_unverified=false`. PUT följdes av separat GET-readback som bekräftade exakt `Ta bort ogilla-markeringen` och `is_unverified=false`.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; `svlang skrivregler` inga fynd; `svlang svengelska` inga fynd; `svlang check` inga problem; `svlang natural` 10/10; Hunspell-SV flaggade inga ord. Lokal MA-TM innehåller `ogillade objekt` för statusbeskrivning men ingen exakt åtgärdsfras. Inget separat `swedish-tm` eller `swedish-foss-terminology` CLI finns i miljön.
