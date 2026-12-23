@@ -32,3 +32,10 @@
 - Ändrade smartspellisteetiketten `Bara favoriter` till `Endast favoriter` för att matcha listfiltret och ge samma tydliga svenska term i båda vyerna.
 - Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `Endast favoriter` och `is_unverified=false` (translation ID `10311087131`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Needs attention-status för Home Assistant-anslutningen
+
+- Källan `settings.home_assistant.state_needs_attention` används i `HomeAssistantSettings.vue` för anslutningsstatusen. Felstatusar (`auth required`, `error`, `incompatible`, `unavailable`) mappas till `needs_attention` i aktuell `helpers/home_assistant.ts`.
+- Ändrade `Kräver uppmärksamhet` till `Kräver åtgärd`, samma statusetikett som redan används för leverantörer (`provider_requires_attention`) och onboarding (`onboarding.needs_attention`). Det beskriver tydligare att användaren behöver göra något åt anslutningen.
+- Lokalise-live-GET verifierade källa och tidigare mål före PUT. Separat GET-readback bekräftade `Kräver åtgärd` och `is_unverified=false` (translation ID `10380049390`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
