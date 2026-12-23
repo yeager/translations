@@ -45,3 +45,15 @@ Kontrollerade även aktuella MA-värden mot serverns engelska strängar och inst
 ## Live-kontroll av crossfade-inställningen
 
 En ny Lokalise API-readback av `common.config_entries.crossfade_different_sample_rates.description` visade att den redan matchar MA:s aktuella `sv_SE.json`, inklusive exemplet `44,1 kHz till 48 kHz`. Den äldre fullständiga exporten som användes i den föregående QA-körningen hade en kortare text och gav därför en inaktuell bild. Ingen Lokalise-skrivning gjordes. Den aktuella texten kontrollerades separat med l10n-lint (1 post, 0 fel/0 varningar), svlang skrivregler, svengelska och consistency; hunspell-sv flaggade inga ord. Källan bekräftar att inställningen gäller övertoning när samplingsfrekvenser skiljer sig.
+
+## Färsk fullständig frontend- och serverexport
+
+Lokalise API-export jämfördes igen med MA:s aktuella engelska källfiler: frontend 3 436/3 436 nycklar, server 3 438/3 438; 0 saknade nycklar, 0 extra nycklar och 0 engelsk källtextavvikelse. Full aktuell l10n-lint: frontend 3 436 poster, 0 fel/12 varningar; server 3 438 poster, 0 fel/45 varningar. svlang skrivregler och consistency passerade för båda katalogerna. Frontend gav inga svengelska-flaggor; serverns tre flaggor är artistnamnet Buster, MA/HA-typnamnet AI Task och produktnamnet Community Catalog. Hunspell-sv gav tekniska namn, protokoll och sammansättningar att bedöma i kontext; inga ändringar gjordes automatiskt utifrån ordlistan.
+
+## Filesystem Local: verifierad formulering
+
+Nyckel `provider.filesystem_local.config_entries.content_type.description`; källa `The type of content to expect in the media folder(s)`. Före `Vilken typ av innehåll som förväntas finnas i mediemapp(ar)`, efter `Typ av innehåll som ska finnas i mediemappen eller mapparna`. Providerinställningen beskriver innehållstypen för en eller flera mediemappar. API-preflight bekräftade källa och befintligt mål; readback efter PUT matchade. Lokal l10n-lint: 1 post, 0 fel/0 varningar; svlang skrivregler, svengelska och consistency passerar; hunspell-sv flaggade inte frasen.
+
+## Share Provider: verifierad URL-term
+
+Nyckel `provider.share_provider.config_entries.share_base_url.description`; källa `Base URL of the share landing page.` Före `Bas URL för landningssidan för delning.`, efter `Bas-URL för delningssidan.` API preflight och readback verifierade ändringen. FOSS-termkällan anger `Base URL` → `Bas-URL`; riktade l10n-lint, svlang skrivregler/svengelska/consistency och hunspell-sv passerade utan flaggor.
