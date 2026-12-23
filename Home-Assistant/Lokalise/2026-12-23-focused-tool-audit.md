@@ -160,3 +160,14 @@ Efter full inventering av MA Server (3 438 nycklar) hittades 0 tomma aktiva sven
 - Källan till projektets svenska core-texter använder ISO `sv`. Den aktuella Core-checkouten lokalt är från 2026-11-29 och användes inte som bevis för dagens status; kontrollen av System Monitor gjordes mot aktuell upstream `dev`.
 
 Ingen HA Core-sträng ändrades i denna passering eftersom de fyra ifyllda posterna saknar aktuell upstream-nyckel och den femte saknar text på båda sidor.
+
+## Music Assistant Mobile – aktuell katalog och positionsetikett
+
+- Hämtade alla aktiva Mobile MA-nycklar från Lokalise med ISO `sv_SE`: 774 nycklar, 0 tomma svenska mål och 0 poster med `is_unverified=true` efter rättningen.
+- Jämförde mot aktuell `music-assistant/mobile-app` `main`, commit `999195c874b9f09c54eccb32f10d910702fe326d`, särskilt Compose-resurserna `values/strings.xml` och `values-sv-rSE/strings.xml`. Dessa innehåller 763 strängar vardera. Elva Lokalise-nycklar finns inte i någon av de aktuella Compose-resurserna; de lämnades orörda. De observerade källtextskillnaderna omfattar bland annat skillnader i platshållarrepresentation (`%1$d` kontra Lokalise-format med hakparenteser och `%1$i`); de behandlades inte som fel utan bevis för fel runtime-rendering.
+- `l10n-lint` över samtliga 774 aktuella Lokalise-poster: 0 fel, 10 varningar. Fem varningar gäller slutpunkt på naturliga svenska meddelanden där källan saknar punkt; de bedömdes som avsiktlig svensk interpunktion. Övriga rapporterade poster är informationsnivå och längdförhållande.
+- Rättade `queue_label_with_position` (key ID `857351205`, translation ID `10318685360`) från `Kö ([%1$i] /[%2$i])` till `Kö ([%1$i]/[%2$i])`. Aktuell kod i `CollapsibleQueue.kt` anropar resursen med positionen `currentIndex + 1` och antal `itemCount`; engelska resursen är `Queue ([%1$i]/[%2$i])`. Ändringen tar bort ett oavsiktligt blanksteg och bevarar båda platshållarna.
+- Lokalise PUT lyckades och separat GET-readback bekräftade exakt `Kö ([%1$i]/[%2$i])` med `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inga ord. TM saknar exakt match för hela positionsetiketten; FOSS uppslag av generella termer gav inget starkare kontextuellt alternativ.
+
+Ingen annan Mobile MA-sträng ändrades i denna passering.
