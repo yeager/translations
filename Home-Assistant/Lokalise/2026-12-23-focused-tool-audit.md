@@ -518,3 +518,9 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Efter den föregående inventeringen hade tre nya direkta gauge-nycklar tillkommit: `tap_action`, `hold_action`, `double_tap_action`. Källorna kontrollerades i aktuell Frontend `en.json`; översattes till `När du trycker på kortet eller klickar på det.`, `När du håller fingret på kortet eller klickar och håller ned musknappen.` och `När du trycker eller klickar snabbt två gånger på kortet. Enstaka tryck reagerar då lite senare eftersom kortet väntar på ett andra tryck.`
 - Alla tre nya poster fick exakt GET-readback och `is_unverified=false`. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord. TM-kontroll av Home Assistant bekräftar `Double tap` → `Dubbeltryck`.
 - Slutlig paginerad HA Frontend-inventering: 13 453 nycklar, 0 engelska källor med tomt svenskt mål och 0 ifyllda svenska mål markerade ogranskade.
+
+
+## HA Core – statuskontroll efter källgranskning
+
+- Ny full paginerad Lokalise-kontroll bekräftade åter 81 178 nycklar, 0 engelska källor med tomt svenskt mål och samma 8 ogranskade poster. De åtta posterna är redan källkontrollerade i avsnittet ovan och saknar aktuell källa eller innehåller endast tomma pluralformer; inga ändringar gjordes.
+- Översyn av linterträffarna där engelska källan och svenska målet är lika visade att de granskade exemplen är produkt-/integrationsnamn, protokollnamn eller fasta modell-/programnamn. De ändrades inte utifrån den automatiska `source-equals-translation`-varningen ensam.
