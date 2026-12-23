@@ -274,3 +274,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Jämförelse av svenska resurser hittade 75 målskillnader. 68 käll-/målskillnader är platshållarsyntax (`[%1$s]`, `[%1$i]`) jämfört med genererade resursers `%1$s`/`%1$d`; dessa är inte automatiskt översättningsfel. Resterande skillnader granskades mot Compose-koden. Shuffle-strängarna är knappens tillgänglighetsnamn och beskriver aktuellt läge; ``settings_server_host` gäller värdnamn/IP-fältet; Lokalise-formuleringarna för uppspelningsfel och egen drift är tydliga; versionsetiketten använder begripligt `byggnummer`. De lämnades orörda.
 - Korrigerade `queue_clear` från `Rensa kön` till `Töm kön`. Koden i `PlayersPager.kt` visar texten som åtgärd i spelarmenyn. HA/MA-TM saknar exakt match; swedish-foss-terminology har `Clear queue` → `Töm kö` med kvalitet 1.0. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler och anglicismkontroll: inga träffar; Hunspell-SV: inga flaggade ord.
 - Lokalise PUT och separat GET-readback bekräftade exakt `Töm kön` och `is_unverified=false` (key ID `857351214`, translation ID `10318685369`). Full mobilkatalog efter ändringen: 774 poster, 0 lintfel och 10 varningar.
+
+
+### MA Mobile – bekräftat Lokalise-exportformat för platshållare
+
+- Läste aktuell upstream `.github/workflows/lokalise-pull.yml`: schemalagd Lokalise-pull exporterar XML till `composeApp/src/commonMain/composeResources`, med efterbearbetning av apostrof-/citationsteckenescape och iOS-synk.
+- Jämförde oförändrade exempel i live-Lokalise och den incheckade `values-sv-rSE/strings.xml` vid commit `999195c874b9f09c54eccb32f10d910702fe326d`: `cd_current_player` API-värde `Nuvarande spelare: [%1$s]` exporteras som `Nuvarande spelare: %1$s`; `item_narrated_by` `Berättad av [%1$s]` exporteras som `Berättad av %1$s`; `episode_number` `E[%1$i]` exporteras som `E%1$d`. Det bekräftar att hakparentes-/typformatet i Lokalise är särskild placeholder-syntax och inte synliga literaltecken i appen.
+- Den incheckade svenska XML-filen föregår den senaste Lokalise-rättningen av `queue_clear`; dess `Rensa kö` är därför en äldre export. Aktuellt live-Lokalise-readback efter rättningen är `Töm kön`.
+- Ingen ytterligare ändring gjordes.
