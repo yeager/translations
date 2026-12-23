@@ -227,3 +227,9 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Lokalise har 1 702 nycklar. 122 saknar motsvarighet i de aktuella upstream-resursfilerna; de lämnades orörda eftersom de inte kan verifieras som aktuella källsträngar.
 - Alla 1 580 matchande källvärden jämfördes. De 71 första skenbara skillnaderna bestod av XML-escaping av apostrofer och citationstecken; efter normalisering återstår 0 källdriftavvikelser.
 - Ingen text ändrades i denna jämförelse. Den fullständiga liveinventeringen tidigare i denna rapport bekräftar 0 ifyllda ogranskade svenska mål; de fyra tomma Assist-målen förblir tomma.
+
+
+### Uppföljning av Lokalise-nycklar utan aktuell upstream-resurs
+
+- Granskade historiken för `common/src/main/res/values/strings.xml` över de 30 senaste commitsen före aktuell jämförelse. Fem av de 122 extra Lokalise-nycklarna finns i tidigare versioner och är därmed bekräftade äldre resursnycklar: `changelog`, `label_entity_ids`, `refresh_external`, `refresh_internal` och `widget_text_size_template`.
+- Övriga 117 extra nycklar hittades inte i dessa 30 versioner av just denna resursfil. Eftersom ingen aktuell upstream-källa bekräftar dem ändrades varken text eller status; de är fortsatt olösta, inte påstått borttagna i en viss commit.
