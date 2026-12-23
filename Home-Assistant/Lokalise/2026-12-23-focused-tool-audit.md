@@ -282,3 +282,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Jämförde oförändrade exempel i live-Lokalise och den incheckade `values-sv-rSE/strings.xml` vid commit `999195c874b9f09c54eccb32f10d910702fe326d`: `cd_current_player` API-värde `Nuvarande spelare: [%1$s]` exporteras som `Nuvarande spelare: %1$s`; `item_narrated_by` `Berättad av [%1$s]` exporteras som `Berättad av %1$s`; `episode_number` `E[%1$i]` exporteras som `E%1$d`. Det bekräftar att hakparentes-/typformatet i Lokalise är särskild placeholder-syntax och inte synliga literaltecken i appen.
 - Den incheckade svenska XML-filen föregår den senaste Lokalise-rättningen av `queue_clear`; dess `Rensa kö` är därför en äldre export. Aktuellt live-Lokalise-readback efter rättningen är `Töm kön`.
 - Ingen ytterligare ändring gjordes.
+
+
+## Music Assistant Server – naturligare OpenSubsonic HTTP-instruktion
+
+- Källan `provider.opensubsonic.errors.secure_connection_failed` i `music_assistant/translations/en.json` (upstream `dev`, commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`) säger att om servern bara stöder vanlig HTTP ska en `http://`-adress användas. Anropskoden i `music_assistant/providers/opensubsonic/sonic_provider.py` returnerar texten vid TLS-/protokollfel.
+- Rättade Lokalise från `Det gick inte att upprätta en säker anslutning till {0}. Om servern endast stöder vanlig HTTP, använd en http://-adress.` till `Det gick inte att upprätta en säker anslutning till {0}. Om servern bara stöder vanlig HTTP kan du använda en adress som börjar med http://.` Den nya formuleringen bevarar schemaexemplet och undviker den klumpiga sammansättningen `http://-adress`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga skrivregelfel eller anglicismer. Hunspell-SV flaggade inga ord. HA/MA-TM saknar exakt match; FOSS-termbanken bekräftar `HTTP protocol` → `HTTP-protokoll` (1.0), vilket stöder den svenska protokollterminologin.
+- Lokalise PUT följdes av GET-readback: exakt ny text och `is_unverified=false` (key ID `975758797`, translation ID `10272979059`). Ny full MA Server lint på 3 438 liveposter: 0 fel, 44 varningar; URL-preservation-varningen för den här strängen försvann.
