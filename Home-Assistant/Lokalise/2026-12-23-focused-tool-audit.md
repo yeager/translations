@@ -700,3 +700,12 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Swedish TM innehåller exakt paret `Close button` → `Stängknapp` och `Hue button` → `Hue-knapp`. FOSS-termbanken stöder `Stängknapp`; källkontexten bekräftar att `Hue` ska behållas som varumärke.
 - Kontroller av de två slutliga strängarna: `l10n-lint` 0 fel/varningar; `svlang skrivregler` inga fynd; `svlang svengelska` inga fynd; `svlang natural` 10/10; Hunspell-SV flaggade inga ord.
 - Övriga 118 poster i intervallet lämnades oförändrade efter denna fokuserade granskning.
+
+## HA Core – E3/DC, Intesis Modbus och UniFi, batch 77657–77746
+
+- Hämtade och kontrollerade alla 90 poster i intervallet direkt från Lokalise. Alla 90 är aktiva och har svenska mål; inga tomma mål eller ogranskade mål (`is_unverified=false`). Källnycklar och engelska texter jämfördes med HA Core-källan i checkout `home-assistant-core-pr` (`4f1bae1ee4663c40ae5ebd847139ee9ea6f0a2e1`).
+- Rättade Intesis Modbus-knappen `clear_external_temperature` från `Tydlig referens för utomhustemperatur` till `Rensa referensen för utomhustemperaturen`. Källkoden anropar `async_set_external_temperature(None)`, alltså rensas den externa temperaturreferensen så att enheten använder sin egen givare. Swedish TM har samma granskade Intesis-par.
+- Rättade E3/DC:s fasetiketter till `Skenbar effekt i fas {phase}`, `Elnätseffekt i fas {phase}` och `Spänning i fas {phase}`. Koden skapar separata sensorer per fas; TM:s tidigare HA-granskning stöder formuleringarna för skenbar effekt och spänning.
+- Rättade UniFi-etiketterna för veckodagar från versal efter kolon till svensk gemen: `Schema: fredag`, `Schema: måndag`, `Schema: lördag`, `Schema: söndag`, `Schema: torsdag`, `Schema: tisdag` och `Schema: onsdag`. Källkoden använder varje etikett för att lägga till eller ta bort motsvarande veckodag i en brandväggspolicys schema. Swedish TM:s tidigare granskade värden använder gemen.
+- Varje PUT hade en separat live GET-readback; alla 11 måltexter matchade exakt. `l10n-lint`: 0 fel/varningar. `svlang skrivregler`: inga fynd; `svlang svengelska`: inga fynd; `svlang check`: inga problem; `svlang natural`: 10/10. Hunspell-SV flaggade bara det engelska platshållarnamnet `phase` i de tre tekniska sensorplatshållarna. Swedish FOSS-termbanken har inga direkta poster för dessa integrationsspecifika fraser.
+- Övriga 79 poster i intervallet lämnades oförändrade efter käll- och språkgranskning.
