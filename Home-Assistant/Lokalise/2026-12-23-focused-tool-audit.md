@@ -370,3 +370,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Engelska och svenska strängar finns i aktuell iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Apple HIG beskriver closed gauge som en mätarstyp; samma grupps Open Gauge-etiketter använder nu parallell svensk ordföljd.
 - HA iOS-TM innehöll de gamla målen; ingen oberoende exakt Closed Gauge-fras. FOSS-termbanken stöder `meter` → `mätare`. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
 - GET-readback bekräftade båda nya texterna och `is_unverified=false`.
+
+
+## HA iOS – Text Gauge-etikett
+
+- Rättade `watch.labels.complication_template.style.text_gauge` (key ID `13389419`, translation ID `118213035`) från `Text mätare` till `Mätare med text`.
+- Källan är aktuell i iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Apples komplikationsdokumentation beskriver Text Gauge som en layout med text och mätare; den svenska etiketten anger nu komponenterna i naturlig ordföljd ([Apple HIG: Complications](https://developer.apple.com/design/human-interface-guidelines/complications)).
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. GET-readback bekräftade exakt mål och `is_unverified=false`.
