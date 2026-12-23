@@ -290,3 +290,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade Lokalise från `Det gick inte att upprätta en säker anslutning till {0}. Om servern endast stöder vanlig HTTP, använd en http://-adress.` till `Det gick inte att upprätta en säker anslutning till {0}. Om servern bara stöder vanlig HTTP kan du använda en adress som börjar med http://.` Den nya formuleringen bevarar schemaexemplet och undviker den klumpiga sammansättningen `http://-adress`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga skrivregelfel eller anglicismer. Hunspell-SV flaggade inga ord. HA/MA-TM saknar exakt match; FOSS-termbanken bekräftar `HTTP protocol` → `HTTP-protokoll` (1.0), vilket stöder den svenska protokollterminologin.
 - Lokalise PUT följdes av GET-readback: exakt ny text och `is_unverified=false` (key ID `975758797`, translation ID `10272979059`). Ny full MA Server lint på 3 438 liveposter: 0 fel, 44 varningar; URL-preservation-varningen för den här strängen försvann.
+
+
+## Music Assistant Server – konsekvent Autoplay-term i smart shuffle
+
+- Granskade `core.player_queues.config_entries.smart_shuffle_song_recency.description` mot den aktuella serverkällan och controller-kontexten för Smart Shuffle, Autoplay och dynamiska spellistor.
+- Rättade mitten av måltexten från `...och Autoplay och dynamiska spellistor väljer andra låtar först` till `...medan automatisk uppspelning och dynamiska spellistor väljer andra låtar först`. Återställde också kolonens förklaring från källan och band ihop sista satsen med semikolon för tydlig relation. `Automatisk uppspelning` är appens befintliga term i `common.config_categories.autoplay`; FOSS-termbanken har samma term för Autoplay (kvalitet 0.4). HA/MA-TM saknar exakt match för hela meningen.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och anglicismkontroll: inga träffar; Hunspell-SV: inga flaggade ord.
+- Lokalise PUT och GET-readback bekräftade exakt ny text och `is_unverified=false` (key ID `882169739`, translation ID `8969487085`). Full MA Server lint efter de två senaste rättningarna: 3 438 poster, 0 fel och 43 varningar.
