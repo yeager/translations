@@ -419,3 +419,9 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 
 - Ny full paginerad API-kontroll av HA iOS (`834452985a05254348aee2.46389241`), med `en` och `sv` inkluderade, omfattade samtliga 5 176 nycklar.
 - 0 poster har samtidigt en ifylld svensk text och `is_unverified=true`. Därmed finns ingen aktiv ogranskad svensk måltext att lägga till i denna kontroll; tomma svenska mål är utanför denna kvalitetsgranskning och lämnas orörda.
+
+
+## HA Android – aktuell kontroll av ifyllda ogranskade poster
+
+- Ny full paginerad API-kontroll av HA Companion för Android (`145814835dd655bc5ab0d0.36753359`), med `en` och `sv` inkluderade, omfattade samtliga 1 702 nycklar.
+- 0 poster har samtidigt en ifylld svensk text och `is_unverified=true`. Ingen aktiv ogranskad svensk måltext behöver språk- eller källkodskontroll i denna delmängd; tomma svenska mål lämnas orörda.
