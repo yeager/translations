@@ -472,3 +472,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Kontext verifierad i aktuell `music-assistant/mobile-app`-källa, commit `999195c874b9f09c54eccb32f10d910702fe326d`: `AndroidAutoPlaybackService` använder texten som Android Auto-felstatus när MA-sessionen hamnar i `SessionState.Disconnected.Error`. `device_audio_end_connection_lost` i samma app använder parallellt `...anslutningen ... bröts`, vilket stöder samma idiom.
 - Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Music Assistant Mobile – timeout för delning av enhetens ljud
+
+- Rättade `device_audio_end_timeout` (key ID `984689726`, translation ID `10399983846`) från `Enhetens ljud startade inte. Försök igen.` till `Delningen av enhetens ljud startade inte. Försök igen.`
+- Aktuell Kotlin-kod i `DeviceAudioRouter.kt` visar att timeout täcker att servern inte accepterar/listar ljudkällan eller att ljudströmmen inte börjar. Den aktuella introtexten kallar funktionen att skicka ljudet från andra appar till spelaren för ljuddelning, och systersträngen `device_audio_end_connection_lost` säger `Delningen av enhetens ljud stoppades`. Den nya texten anger därför tydligt att delningen inte startade.
+- Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
