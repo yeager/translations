@@ -36,3 +36,10 @@
 - Tog bort den nya toastens slutpunkt efter att `l10n-lint` visat att källan saknar avslutande skiljetecken.
 - Lokalise precondition-GET kontrollerade båda aktuella key/translation IDs, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback för båda; exakt sluttext och `is_unverified=false` bekräftade.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Kövalen för att lägga till nästa objekt
+
+- Granskade `action_insert_next` (key ID `857351098`, translation ID `10318685254`), `action_insert_next_and_play` (`857351097` / `10318685253`) och `action_replace_next` (`964992459` / `10318685729`) mot `ItemAction.title()` och mappningen till `QueueOption.NEXT`, `PLAY` och `REPLACE_NEXT`.
+- Rättade den tvetydiga `Lägg till nästa`-familjen till `Lägg till härnäst`, `Lägg till härnäst och spela upp` och `Lägg till härnäst och ersätt resten`. Samma svenska konstruktion uttrycker nu att det valda medieobjektet placeras efter den aktuella uppspelningen.
+- Lokalise precondition-GET verifierade samtliga key/translation IDs, `sv_SE`, tidigare mål och `is_unverified=false`. GET-readback efter PUT bekräftade exakt alla tre mål och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
