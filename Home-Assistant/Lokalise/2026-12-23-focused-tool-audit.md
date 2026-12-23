@@ -569,3 +569,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Återställde samma fyra radbrytningar i den svenska Markdown-beskrivningen. Lokalise-källan är den tillgängliga auktoritativa texten; motsvarande komponent finns inte i den aktuella lokala Core-checkouten.
 - Lokalise-live-GET verifierade full källa och tidigare mål före PUT. Separat GET-readback bekräftade samma måltext, fyra radbrytningar och `is_unverified=false` (translation ID `3840995534`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## HA Core – DALI Center: upprepning i sökinstruktionen
+
+- Granskade `component::sunricher_dali_center::config::step::user::description`. Listans steg 2 sade `starta sökningen (sökningen pågår i upp till 3 minuter)`, vilket upprepade samma substantiv i samma mening.
+- Ändrade parentesen till `som pågår i upp till 3 minuter`. Tre steg, ordningsföljd, `Bekräfta`, återställningsknappen och den tre minuter långa sökningen är bevarade.
+- Lokalise-live-GET verifierade full källa och tidigare mål före PUT. Separat GET-readback bekräftade exakt ny text och `is_unverified=false` (translation ID `6893701292`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
