@@ -510,3 +510,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Granskning av `l10n-lint`-varningar visade att de två Matter-väljarnas `led_off_white_tone` och `led_on_white_tone` exponerar fasta procentvärden `0%` till `100%`. Aktuell `home-assistant/core/dev` `matter/strings.json` bekräftar att `led_off_white_tone`-värdena refererar till `led_on_white_tone`; därför ändrades bara ägarnycklarna.
 - Rättade de elva ägarvärdena `0%`, `10%`, …, `100%` till svensk typografi med mellanrum före procenttecknet: `0 %`, `10 %`, …, `100 %`. API-kontrollen verifierade aktuell källa och samtliga Lokalise-ID:n; separata GET-readbacks bekräftade exakt värde och `is_unverified=false` för alla elva.
 - `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord. Referensnycklarna för avstängt vitt ljus fick inga egna direkta mål.
+
+
+## HA Frontend – fyllde återstående referensmål och tre nya gauge-mål
+
+- För att referensvärden också ska finnas som lokaliserade Lokalise-mål kopierades ägarnycklarnas exakta svenska till de 20 tomma målen vars aktuella upstream-källa är `[%key:...%]`. Alla 16 unika ägare var ifyllda och verifierade (`is_unverified=false`); varje mål lämnades ordagrant identiskt med sin ägare. PUT följdes av GET-readback för samtliga 20.
+- Efter den föregående inventeringen hade tre nya direkta gauge-nycklar tillkommit: `tap_action`, `hold_action`, `double_tap_action`. Källorna kontrollerades i aktuell Frontend `en.json`; översattes till `När du trycker på kortet eller klickar på det.`, `När du håller fingret på kortet eller klickar och håller ned musknappen.` och `När du trycker eller klickar snabbt två gånger på kortet. Enstaka tryck reagerar då lite senare eftersom kortet väntar på ett andra tryck.`
+- Alla tre nya poster fick exakt GET-readback och `is_unverified=false`. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord. TM-kontroll av Home Assistant bekräftar `Double tap` → `Dubbeltryck`.
+- Slutlig paginerad HA Frontend-inventering: 13 453 nycklar, 0 engelska källor med tomt svenskt mål och 0 ifyllda svenska mål markerade ogranskade.
