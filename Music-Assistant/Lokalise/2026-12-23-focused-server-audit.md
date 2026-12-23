@@ -38,3 +38,10 @@
 - Standardiserade båda `Venue (play on a real speaker)`-valen (tidigare `Lokal …` respektive `Spelplats …`) till `På plats (spela upp på en riktig högtalare)`. Det beskriver lyssningsläget och skiljer tydligt mellan lokala deltagare och fjärrlyssnare.
 - Lokalise-live-GET verifierade båda nycklarna, engelska källtexter och tidigare mål före PUT. Separata GET-readbacks bekräftade båda nya värdena och `is_unverified=false` (translation IDs `9071381856`, `9080460645`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Trending Podcasts i Podcast Index
+
+- Källan `Trending Podcasts` förekommer i den gemensamma rekommendationskatalogen (`common.media.recommendations.trending_podcasts.name`) och i Podcast Index (`provider.podcast_index.media.folder.trending_podcasts.name`). Båda avser samma rekommendationskategori.
+- Ändrade Podcast Index-etiketten från `Populära podcaster` till `Populära poddar`, så den använder samma svenska term som den gemensamma kategorin.
+- Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `Populära poddar` och `is_unverified=false` (translation ID `8888466145`); den gemensamma rekommendationsnyckeln lästes också tillbaka och har samma mål.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
