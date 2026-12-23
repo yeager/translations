@@ -691,3 +691,12 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Ersatte den slash-tunga `Använd detta för att hantera vilka sensorer som är aktiverade/inaktiverade.` med den korta instruktionen `Välj vilka sensorer som ska vara aktiverade.`
 - Lokalise precondition-GET bekräftade aktuell nyckel, svensk text och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Core – ZHA-knappnamn, aktuell batch 77177–77296
+
+- Hämtade alla 120 posterna i intervallet live från HA Core-projektet i Lokalise. Samtliga är aktiva, har svensk text och `is_unverified=false`; ändringarna nedan verifierades separat med nya API-anrop.
+- Jämförde ZHA-källnycklarna med `homeassistant/components/zha/strings.json` i checkout `home-assistant-core-pr` (`4f1bae1ee4663c40ae5ebd847139ee9ea6f0a2e1`). `close_button` och `hue_button` är benämningar på knapphändelser.
+- Rättade `component::zha::entity::event::close_button::name` (translation ID `10462474116`) från `Stäng knapp` till `Stängknapp`. Rättade `component::zha::entity::event::hue_button::name` (translation ID `10462474441`) från `Nyansknapp` till `Hue-knapp`, eftersom Hue är produktnamnet här. Lokalise GET bekräftar båda måltexterna efter uppdateringen.
+- Swedish TM innehåller exakt paret `Close button` → `Stängknapp` och `Hue button` → `Hue-knapp`. FOSS-termbanken stöder `Stängknapp`; källkontexten bekräftar att `Hue` ska behållas som varumärke.
+- Kontroller av de två slutliga strängarna: `l10n-lint` 0 fel/varningar; `svlang skrivregler` inga fynd; `svlang svengelska` inga fynd; `svlang natural` 10/10; Hunspell-SV flaggade inga ord.
+- Övriga 118 poster i intervallet lämnades oförändrade efter denna fokuserade granskning.
