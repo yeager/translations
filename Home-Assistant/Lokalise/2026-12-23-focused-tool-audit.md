@@ -493,3 +493,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Apples svenska supportsida för åtkomst till lokala nätverk anger exakt `Inställningar` → `Integritet och säkerhet` → `Lokalt nätverk`, och använder promptetiketten `Tillåt`. Övriga instruktioner, inklusive `Tillåt`, nätverkskravet och menystigens ordning, lämnades oförändrade.
 - Live precondition-GET kontrollerade källtext, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Music Assistant Mobile – spellistmatchningens Best effort-policy
+
+- Rättade `playlist_import_match_best_effort` (key ID `978467573`, translation ID `10318685837`) från `Bästa insats` till `Bästa möjliga matchning`.
+- Aktuell `ImportPlaylistDialog.kt` visar värdet som en `PlaylistMatchPolicy`-etikett bredvid den separata beskrivningen: prioritera exakt träff, sedan samma inspelning och annars närmaste tillgängliga träff. `Bästa insats` är en alltför bokstavlig och onaturlig översättning; den nya etiketten anger tydligt matchningsstrategin. Beskrivningstexten lämnades oförändrad.
+- Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget. Ingen exakt TM- eller FOSS-termbankträff fanns.
