@@ -73,3 +73,7 @@ Verifierad mobilrättning: `settings_app_version_info`, `Version [%1$s], bygge [
 ## Mobiluppföljning: aktuell API-readback
 
 Efter omkörningen av mobilens fulla linterkontroll hämtades båda rättade nycklarna på nytt direkt från Lokalise; de matchar exakt kandidatvärdena och platshållarna är kvar i `volume_keys_setting_off`. De övriga fem strängarna som skiljer sig från appens checkade svenska resursfil (`settings_server_host`, tre shuffle-skärmläsarbeskrivningar och `settings_about_music_assistant_description`) granskades mot skärmkod och är begripliga, avsiktliga förbättringar. Inga ytterligare ändringar gjordes.
+
+## Mobiluppföljning: kontextgranskning av lintervarningar
+
+Granskade mobilkatalogens återstående linterflaggor mot Kotlin-användningen. `cd_mute` är en TalkBack-/tillgänglighetstext (`Stäng av ljudet`); `%1$d selected` har naturlig svensk ordföljd (`Antal valda: %1$d`); `MB`, `s` och `ms` är format-/enhetsvärden. Punkter på svenska för deep-link-, enhetsljud- och inställningsmeddelanden behölls eftersom de är fullständiga meningar, även där engelska källan saknar slutpunkt. Inga ändringar behövdes.
