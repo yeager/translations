@@ -39,3 +39,8 @@
 - Ändrade `Kräver uppmärksamhet` till `Kräver åtgärd`, samma statusetikett som redan används för leverantörer (`provider_requires_attention`) och onboarding (`onboarding.needs_attention`). Det beskriver tydligare att användaren behöver göra något åt anslutningen.
 - Lokalise-live-GET verifierade källa och tidigare mål före PUT. Separat GET-readback bekräftade `Kräver åtgärd` och `is_unverified=false` (translation ID `10380049390`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Open player settings – olika destinationskontexter
+
+- Granskade lintens par `open_player_settings` (`Öppna spelarinställningarna`) och `providers::sendspin::calibration::pick::none::action` (`Öppna spelarinställningar`). Första nyckeln i `player_settings_actions.ts` öppnar inställningssidan för den valda spelaren (`/settings/editplayer/{playerId}`). Den andra används i kalibreringens tomläge när inga kompatibla spelare finns och länkar till den generella spelarsidan (`name: 'playersettings'`).
+- Lät skillnaden mellan den bestämda formen för en specifik spelares inställningar och den generiska pluralformen för den allmänna sidan stå kvar. Ingen ändring behövs.
