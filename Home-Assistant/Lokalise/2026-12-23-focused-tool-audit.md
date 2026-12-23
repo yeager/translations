@@ -36,4 +36,9 @@ Projekt: Home Assistant Core, svensk Lokalise (`130246255a974bd3b5e8a1.51616605`
 - `l10n-lint`: 0 fel och 0 varningar. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggor.
 - `swedish-foss-terminology`: exakt `TCP Port` → `TCP-port` med kvalitet 1.0; relaterade poster använder också `TCP-port`. Lokal MA-kanonisk TM saknade en exakt `TCP port`-träff.
 
+## Ytterligare kontroll av linterträffar
+
+- MA OpenSubsonic `provider.opensubsonic.errors.secure_connection_failed` (translation ID `10272979059`) kontrollerades mot aktuell serverkälla och live-API. Svenska måltexten innehåller den bokstavliga `http://`-adressen, precis som instruktionen kräver; linterns URL-varning är falsk positiv. Ingen ändring.
+- HA Frontend-exemplen `ui::panel::lovelace::editor::features::types::water-heater-operation-modes::selector::style::options_description::icons` och `ui::panel::lovelace::editor::action-editor::edit_yaml` är tomma i live-Lokalise-exporten. De lämnades tomma enligt granskningsinstruktionen att hoppa över saknade svenska strängar.
+
 Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskningskopian.
