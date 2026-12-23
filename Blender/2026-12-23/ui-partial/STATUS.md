@@ -9,3 +9,5 @@ msgfmt och kontroll av platshållare och radbrytningar passerade. l10n-lint gav 
 Nästa delta omfattar 37 poster. Terminologikontrollen föreslår ”drift” för operation, men här avser operation en biblioteksåsidosättningsoperation. Stavningsflaggor gäller tekniska sammansättningar och identifieraren scene. Uppladdning ej verifierad.
 
 Nästa lokala del: delta-275-338.po, 64 poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX 4 varningar om Python None och array, tekniska värden som bevarats. Hunspell avser främst tekniska ord, identifierare och böjningar. Strukturjämförelse utan avvikelser. Inte uppladdad.
+
+delta-339-404.po: 66 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint 0 fel/varningar. TBX 7 varningar avser Python None och funktionsnamnet generate(). Strukturjämförelse utan avvikelser. Inte uppladdad.
