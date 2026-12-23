@@ -1,0 +1,358 @@
+Sony – PlayStation 2 (LRPS2)
+LRPS2 är en egen gren av PCSX2 som är särskilt anpassad för Libretro.
+Använd extern GameIndex-databas
+Läs in databasen för spelkompatibilitet från <system>/resources/GameIndex.yaml om den finns. Om den saknas används den inbyggda databasen. När alternativet är inaktiverat används alltid kärnans inbyggda databas.
+System
+Visa systemalternativ.
+System > BIOS
+System > Snabbstart (kräver omstart)
+Hoppar över BIOS-startskärmen och startar spelet direkt. Inaktivera det här alternativet om du vill öppna PS2-systeminställningarna eller minneskortshanteraren.
+System > Snabb åtkomst till CD/DVD (kräver omstart)
+Snabbar upp åtkomst till och sökning på CD/DVD. Ett fåtal spel kan få kompatibilitetsproblem när alternativet är aktiverat.
+System > Delade minneskort (kräver omstart)
+Använd separata minneskort för varje innehåll eller delade minneskort.
+System > Aktivera fuskkoder
+Tillåt att fuskfiler läses från katalogen 'cheats' i systemmappen.
+System > Lås upp språk
+Om funktionen är aktiverad söker emulatorn i den interna databasen efter alternativ för att låsa upp språk. Exempel: tvinga en internationell japansk version att använda engelska eller låsa upp fler europeiska språk, med mera
+System > Hårddisk (DEV9)
+Emulerar SPEED-expansionens ATA-hårddisk. Diskavbildningen sparas som 'pcsx2/DEV9hdd.raw' i gränssnittets systemkatalog och skapas i angiven storlek första gången den används.
+System > Hårddiskstorlek
+Storlek som används när en ny hårddiskavbildning skapas. En befintlig avbildning behåller storleken den skapades med.
+System > Ethernet (DEV9)
+Emulerar SPEED-expansionens Ethernet-adapter via Sockets-bakänden: en TCP/UDP-stack i användarrymden med en inbyggd DHCP-server. Ingen nätverkskonfiguration eller särskild behörighet på värddatorn krävs.
+Video
+Visa videoinställningar.
+Video > Renderare
+OpenGL
+Vulkan
+paraLLEl-GS
+Mjukvara (HW)
+Mjukvara (SW)
+Video > Intern upplösning (kräver omstart)
+Video > paraLLEl-super sampling
+Använder kantutjämning med supersampling (SSAA). Till skillnad från vanlig uppskalning ger supersampling ett enhetligt utseende där 3D-objekt och gränssnittselement har liknande upplösning. Uppskalning av högupplöst bildutmatning kräver minst '4x SSAA ordered'. Värdet 'Native' inaktiverar supersampling.
+Video > paraLLEl experimentell högupplöst bildutmatning
+Tillåter uppskalning med paraLLEl. Funktionen fungerar inte med alla spel och vissa kan behöva ytterligare korrigeringsfiler. Supersampling måste vara inställt på minst 4x SSAA ordered.
+Video > paraLLEl experimentell SSAA-textur
+Video > paraLLEl experimentell skarp bakbuffert
+Försöker hantera spel som lägger till extra blit-pass innan bilden skickas till skärmen. Kan förbättra bildkvaliteten i vissa sådana spel.
+Video > Tvinga textur-LOD0
+Inaktivera det här alternativet för traditionell mipmappning i maskinvaran. När det är aktiverat hoppas mipmappningen över och textur-LOD0 används alltid i stället, vilket ger bättre bildkvalitet. Endast ett fåtal spel får grafikproblem när alternativet är aktiverat.
+Video > Avflätning
+Välj metod för avflätning. Välj 'Automatisk' om du är osäker.
+Automatisk
+Väv TFF
+Väv BFF
+Bob TFF
+Bob BFF
+Blanda TFF
+Blanda BFF
+Adaptiv TFF
+Adaptiv BFF
+Video > Återläsningsläge från maskinvaran
+Styr hur GS läser tillbaka renderade data till CPU:n, till exempel sparfiler för minneskort. 'Korrekt' är säkrast och motsvarar maskinvaran, men tvingar fram synkronisering mellan CPU och GPU vid varje återläsning. Bildfrekvensen kan då sjunka kraftigt på skärmbilder som ofta läser tillbaka data, till exempel vissa menyer för att spara, läsa in eller välja bana. Effekten märks särskilt med renderaren paraLLEl-GS. 'Osynkroniserad' undviker väntan och är mycket snabbare, men kan ge fel resultat i de få spel som läser tillbaka GPU-renderat innehåll. 'Inaktivera återläsning' och 'Inaktiverat' ger högre hastighet på bekostnad av precision.
+Korrekt
+Inaktivera återläsning
+Osynkroniserad
+Video > Förslag om ingen sammanflätning (kräver omstart)
+Video > Texturfiltrering
+Video > Trilinär filtrering
+Trilinär (PS2)
+Trilinär (tvingad)
+Video > Anisotropisk filtrering
+2x
+4x
+8x
+16x
+Video > Dithering
+Skalad
+Oskalad
+Tvinga 32-bitars
+Video > Blandningsprecision
+Video > Bredbildsförslag (kräver omstart)
+Använder en bredbildskorrigering om det finns en sådan för spelet i den interna databasen.
+aktiverat (16:9)
+aktiverat (16:10)
+aktiverat (21:9)
+aktiverat (32:9)
+Video > PCRTC avoskärpning
+Inaktivera det här för en så korrekt bildutmatning som möjligt. När alternativet är aktiverat försöker emulatorn ta bort oskärpa. Effekten märks tydligast med mjukvarurenderaren och paraLLEl.
+Video > PCRTC-skärmförskjutningar
+Video > Inaktivera sammanflätningsförskjutning
+Video > Automatisk tömning (mjukvara)
+Emulering
+Visa emuleringsalternativ.
+Emulering > Korrekt VU-addition/subtraktion
+Modellerar hur VU-adderaren kapar värden baserat på exponentavstånd. Det här är korrigeringen som ersatte den äldre spelkorrigeringen VuAddSub. Tri-Ace-spel som Star Ocean 3, Radiata Stories och Valkyrie Profile 2 behöver den aktiverad. Sänker hastigheten i spel med hög VU-belastning.
+Emulering > Korrekt EE-FPU-aritmetik
+Kör EE-FPU-addition, subtraktion, multiplikation och sammansatta beräkningar genom en pipeline med utökat intervall och dubbel precision: addition och subtraktion följer maskinvarumodellen exakt, multiplikationerna är nästan exakta och stora PS2-värden hanteras korrekt. Kostar viss prestanda.
+Emulering > Exakt VU-multiplikation
+Bitexakt maskinvarumodell av VU-multiplikatorn. Verkliga speldata använder den fullständiga modellen vid de flesta multiplikationer, eftersom nollor, ettor och kvantiserade värden dominerar. Räkna med märkbar prestandaförlust i spel med hög VU-belastning.
+Emulering > Exakt VU-division
+Bitexakt maskinvarumodell av VU-divideraren. Verkliga speldata använder den fullständiga modellen vid de flesta divisioner, eftersom nollor, ettor och kvantiserade värden dominerar. Räkna med märkbar prestandaförlust i spel med hög VU-belastning.
+Emulering > EE-FPU mjukvaruflyttal (omkompilator)
+Kör omkompilerad EE-FPU-aritmetik genom den bitexakta FPU:n i mjukvara. Tolkad FPU-kod är alltid bitexakt; det här utökar egenskapen till omkompilatorn, till viss prestandakostnad. Korrigerar spel vars logik kräver exakta resultat från konsolens FPU.
+Emulering > EE-cykelfrekvens
+Emulering > MTVU (flertrådad VU1) (kräver omstart)
+Kör VU1 i en egen tråd. Ger stor hastighetsökning på processorer med flera kärnor, men ett fåtal spel låser sig. Standardvärdet följer plattformens standard. På arm64 är MTVU aktiverat när den inbyggda VU1-omkompilatorn kör VU1.
+Emulering > Omedelbar VU1 (kräver omstart)
+Kör klart VU1 direkt. Ignoreras när MTVU är aktiverat. Ökar vanligtvis hastigheten.
+Emulering > Hoppa över EE-cykler
+Måttlig underklockning
+Kraftigare underklockning
+Maximal underklockning
+Emulering > Förslag på spelförbättringar (kräver omstart)
+Använder spelspecifika förbättringar om det finns korrigeringsfiler för spelet i den interna databasen. Exempel: högre detaljnivå (LOD), längre synavstånd och möjlighet att hoppa över FMV-sekvenser.
+Emulering > Förslag på obegränsad bildfrekvens (kräver omstart)
+Tar bort bildfrekvensgränsen om det finns en korrigeringsfil för spelet i den interna databasen. Det kan låsa ett spel på 30 fps till 60 fps eller stabilisera bildfrekvensen. Du kan behöva höja EE-cykelfrekvensen för att få en stabil bildfrekvens. Alternativet 60 fps PAL-till-NTSC gör detta om en korrigeringsfil finns; annars används standardkorrigeringen för obegränsad bildfrekvens (50 fps för PAL, 60 fps för NTSC)
+60 fps PAL-till-NTSC
+Manuella korrigeringar för hårdvarurenderaren
+Visa manuella korrigeringar för hårdvarurenderaren.
+HW-hack > Aktivera manuella korrigeringar för hårdvarurenderaren (rekommenderas inte)
+Inaktiverar automatiska inställningar från databasen. Aktivera INTE det här om du inte vet vad du gör.
+HW-hack > Renderingsstorlek för CPU-sprites
+inaktiverat
+1 (maxbredd 64)
+2 (maxbredd 128)
+3 (maxbredd 192)
+4 (maxbredd 256)
+5 (maxbredd 320)
+6 (maxbredd 384)
+7 (maxbredd 448)
+8 (maxbredd 512)
+9 (maxbredd 576)
+10 (maxbredd 640)
+HW-hack > Renderingsnivå för CPU-sprites
+HW-hack > CLUT-rendering i mjukvara
+Normal
+Aggressiv
+HW-hack > Automatisk tömning
+Endast sprites
+Alla primitiver
+HW-hack > Textur inuti RT
+Inuti målet
+Sammanfoga mål
+HW-hack > Inaktiverad djupkonvertering
+HW-hack > Rambuffertkonvertering
+HW-hack > Inaktivera partiell ogiltigförklaring av källa
+HW-hack > GPU-palettkonvertering
+HW-hack > Läs in bildrutedata i förväg
+HW-hack > Halvpixelförskjutning
+Normal (vertex)
+Special (textur)
+Special (textur – aggressiv)
+Anpassa till ursprunglig upplösning
+HW-hack > Avrunda sprite
+Halv
+Fullständig
+HW-hack > Justera sprite
+HW-hack > Slå samman sprite
+HW-hack > Rita texturer med palett utan skalning
+HW-hack > Tvinga jämna spritepositioner
+Inmatning
+Visa inmatningsalternativ.
+Inmatning > Port 1 > Analog dödzon
+Inmatning > Port 1 > Avtryckarens dödzon
+Inmatning > Port 1 > Analog känslighet
+Inmatning > Port 1 > Invertera vänster analog spakaxel
+Vänster/höger
+Upp/ned
+Upp/ned och vänster/höger
+Inmatning > Port 1 > Invertera höger analog spakaxel
+Inmatning > Port 1 > Starta i analogt läge
+Startar handkontrollen i analogt läge i stället för digitalt. Vissa spel, till exempel Ridge Racer V, startar handkontrollen i digitalt läge och kräver vanligtvis att du trycker på handkontrollens ANALOG-knapp för att aktivera spakarna. Aktivera det här alternativet för att använda analog styrning direkt. Spel som låser handkontrollsläget påverkas inte.
+Inmatning > Port 1 > Vibration
+5 %
+10 %
+15 %
+20 %
+25 %
+30 %
+35 %
+40 %
+45 %
+50 %
+55 %
+60 %
+65 %
+70 %
+75 %
+80 %
+85 %
+90 %
+95 %
+100 %
+Inmatning > Port 2 > Analog dödzon
+Inmatning > Port 2 > Avtryckarens dödzon
+Inmatning > Port 2 > Analog känslighet
+Inmatning > Port 2 > Invertera vänster analog spakaxel
+Inmatning > Port 2 > Invertera höger analog spakaxel
+Inmatning > Port 2 > Starta i analogt läge
+Inmatning > Port 2 > Vibration
+aktiverat (2x)
+aktiverat (4x)
+aktiverat (4x, kantutjämnat)
+Modellerar hur VU-adderaren kapar värden baserat på exponentavstånd vid varje addition och subtraktion. Tri-Ace-spel som kräver funktionen (Star Ocean 3, Radiata Stories och Valkyrie Profile 2) får den automatiskt via speldatabasen även när alternativet är inaktiverat. Aktivera globalt endast om du vill förbättra precisionen i andra spel. Sänker hastigheten i spel med hög VU-belastning.
+Kör EE-FPU-addition, subtraktion, multiplikation och sammansatta beräkningar genom en pipeline med utökat intervall och dubbel precision: addition och subtraktion följer maskinvarumodellen exakt; multiplikationerna är nästan exakta och stora PS2-värden hanteras korrekt. Heltalskonvertering är exakt och ABS/NEG utförs som rena bitoperationer. Mätningar visar ingen märkbar prestandakostnad. Aktiverat som standard.
+Bitexakt maskinvarumodell av VU-divideraren (DIV, SQRT, RSQRT).
+Emulering > VU0-flyttal i mjukvara (mikroprogram)
+Kör VU0-mikroprogram i den bitexakta tolken, vars flyttalsoperationer använder konsolens exakta mjukvarumodell, i stället för SSE-omkompilatorn. COP2-kod i makroläge omfattas inte. Kostar mycket prestanda; aktivera per spel när exakta VU0-resultat behövs.
+Emulering > VU1-flyttal i mjukvara
+Kör VU1 i den bitexakta tolken, vars flyttalsoperationer använder konsolens exakta mjukvarumodell, i stället för SSE-omkompilatorn. Korrigerar spel vars rendering kräver exakta VU-resultat från konsolen. Kostar mycket prestanda och påverkan ökar med scenens komplexitet. Aktivera per spel endast när det behövs.
+Emulering > EE-CPU-motor (kräver omstart)
+Väljer vad som kör Emotion Engine-kod. Omkompilatorn är det normala valet. Tolken kör EE i vanlig C-kod: den är alldeles för långsam för spel, men kopplar helt bort EE-omkompilatorn. Om spelet ändå låser sig beror det alltså inte på kodgenereringen. När Tolken väljs inaktiveras även Fastmem, som bara används av omkompilatorn.
+Emulering > Fastmem (kräver omstart)
+Hanterar gästsystemets minnesåtkomst med en direkt 4 GB-mappning och korrigerar åtkomst som orsakar fel. Inaktivera för att skicka all åtkomst genom minneshanterarna i mjukvara. Det går långsammare, men kopplar bort Fastmems fel- och korrigeringsmekanismer helt, vilket kan hjälpa vid felsökning av låsningar.
+Rendera med en multipel av PS2:ans upplösning. Mjukvarurenderarna använder 2x för värden på 2x och högre.
+Video > Skalning till ursprunglig upplösning
+Renderar buffertar som spelet ritar i en del av bildrutan, till exempel en glöd- eller oskärpepassering, med ursprunglig upplösning i stället för intern upplösning. Oskärpans radie och position blir då som på konsolen, men bilden får lägre upplösning. 'Aggressiv' gäller även uppritningar som skalar upp buffertarna igen. 'Automatisk' använder spelets inställning i databasen eller 'Normal' om en sådan saknas. Övriga värden används oavsett databas och inställningen 'Aktivera manuella HW-hack'.
+Använder kantutjämning med supersampling (SSAA). Till skillnad från vanlig uppskalning ger supersampling ett enhetligt utseende där 3D-objekt och gränssnittselement har liknande upplösning. 2x högupplöst bildutmatning kräver minst '4x SSAA ordered'; 4x kräver '16x SSAA (ordered)': det vanliga 16x-läget använder ett glest rutnät som endast stöder 2x. '32x SSAA (ordered)' använder ett rutnät på 4x8, med fyra sampel i sidled och åtta i höjdled. Det ger även 4x-utmatningen full fälthöjd, vilket fördubblar den vertikala upplösningen jämfört med 16x ordered för spel som renderar fält, till dubbla prestandakostnaden. 'Native' inaktiverar supersampling.
+Skickar ut bilden i högre upplösning än den ursprungliga med paraLLEl (2x: 640x448 blir 1280x896; 4x: 2560x1792). Fungerar inte med alla spel; vissa kan behöva ytterligare korrigeringsfiler. 2x kräver minst 4x SSAA ordered; 4x kräver 16x SSAA ordered och faller tillbaka till 2x med glesare rutnät. Vid 16x SSAA och vanlig 4x-utmatning används hela samplingsrutnätet till upplösningen, så kanterna får ingen kvarvarande kantutjämning. Det kantutjämnade 4x-läget återskapar i stället varje bildpunkt från närliggande sampel med ett tältfilter. Bilden blir något mjukare, men flimmer i texturer minskar betydligt. Spel som renderar ett fält i taget får halva höjden vid 4x (2560x896). Läget med full fälthöjd ger hela 2560x1792 och kräver 32x SSAA ordered; med glesare rutnät används vanlig 4x. Den kantutjämnade varianten använder samma tältfilter vid denna höjd och faller tillbaka till kantutjämnad 4x med glesare rutnät.
+aktiverat (4x, full fälthöjd)
+aktiverat (4x, kantutjämnat, full fälthöjd)
+Återkopplar texturer med högre upplösning. När supersampling används behåller en kopia av bilden (en efterbehandlingspassering som flyttar den bildpunkt för bildpunkt) alltid sina supersamplade värden. Med det här alternativet skickas de även till oskärpefilter och andra effekter som läser tillbaka bilden. Kan förbättra bildkvaliteten vid högupplöst bildutmatning. Mycket experimentellt och kan orsaka grafikfel.
+Video > Extra trådar för mjukvarurenderaren
+Antal extra arbetstrådar som mjukvarurenderaren använder för rastrering utöver GS-tråden. 0 innebär att endast GS-tråden rastrerar (lägst fördröjning, bäst för processorer med 2–4 kärnor). Fler trådar hjälper i scener med många effekter som använder alfakanal på processorer med lediga kärnor. Används bara av mjukvarurenderaren.
+System > USB-kamera (kräver omstart)
+Ansluter en kamera till en ledig USB-port för EyeToy-spel. Bild och ljud hämtas från gränssnittets kamera och mikrofon. Om gränssnittet saknar dessa används den första webbkameran och dess mikrofon i Linux.
+Sony EyeToy
+Konami Capture Eye
+Video > VR
+Visa spelet i 3D utifrån det djup som användes när varje bildruta renderades. 'Stereoskopisk' skickar separata bilder för vänster och höger öga till gränssnittets 3D-skärm eller en skärm i ett VR-headset. Kräver ett gränssnitt som kan visa stereobilder och en hårdvarurenderare med Vulkan eller OpenGL. Annars visas bilden som vanligt.
+Av
+Stereoskopisk
+Video > VR-djup
+Djupet i 3D-bilden. Ett lägre värde är skonsammare för ögonen; ett högre placerar avlägsen omgivning längre bort.
+Video > Inaktivera shader-cache (kräver omstart)
+Kompilerar shaders under körning i stället för att läsa in och spara dem i system/pcsx2/cache. Starten går långsammare och hack kan uppstå medan nya shaders kompileras. Utesluter en inaktuell eller skadad cache utan att du behöver ta bort mappen manuellt. Gäller renderarna OpenGL, Vulkan, D3D11 och D3D12. paraLLEl-GS och mjukvarurenderarna har ingen shader-cache. Grafikdrivrutinens egen shader-cache påverkas inte.
+BIOS
+Delade minneskort (kräver omstart)
+Snabbstart (kräver omstart)
+Snabb åtkomst till CD/DVD (kräver omstart)
+USB-kamera (kräver omstart)
+Hårddisk (DEV9)
+Emulerar SPEED-expansionens ATA-hårddisk. Diskavbildningen sparas som 'pcsx2/DEV9hdd.raw' i gränssnittets systemkatalog och skapas i angiven storlek första gången den används. Om 'DEV9hdd.chd' eller 'DEV9hdd.vhd' finns där används den i stället. En CHD-fil skrivs inte till; ändringar sparas i 'DEV9hdd.chd.overlay' bredvid den.
+Hårddiskstorlek
+Ethernet (DEV9)
+Lås upp språk (kräver omstart)
+Aktivera fuskkoder
+Renderare
+Intern upplösning (kräver omstart)
+Skalning till ursprunglig upplösning
+paraLLEl-super sampling
+paraLLEl experimentell högupplöst bildutmatning
+paraLLEl experimentell SSAA-textur
+paraLLEl experimentell skarp bakbuffert
+Bredbildsförslag (kräver omstart)
+Avflätning
+Inaktivera sammanflätningsförskjutning
+Återläsningsläge från maskinvaran
+Tvinga textur-LOD0
+Texturfiltrering
+Trilinär filtrering
+Anisotropisk filtrering
+Dithering
+Blandningsprecision
+PCRTC avoskärpning
+PCRTC-skärmförskjutningar
+VR
+VR-djup
+Extra trådar för mjukvarurenderaren
+Inaktivera shader-cache (kräver omstart)
+Korrekt VU-addition/subtraktion
+Exakt VU-multiplikation
+Exakt VU-division
+VU0-flyttal i mjukvara (mikroprogram)
+VU1-flyttal i mjukvara
+MTVU (flertrådad VU1) (kräver omstart)
+Omedelbar VU1 (kräver omstart)
+Korrekt EE-FPU-aritmetik
+EE-FPU mjukvaruflyttal (omkompilator)
+EE-cykelfrekvens
+EE-CPU-motor (kräver omstart)
+Hoppning av EE-cykler
+Fastmem (kräver omstart)
+Förslag på spelförbättringar (kräver omstart)
+Förslag på obegränsad bildfrekvens (kräver omstart)
+Aktivera manuella korrigeringar för hårdvarurenderaren (rekommenderas inte)
+Renderingsstorlek för CPU-spritar
+Renderingsnivå för CPU-spritar
+CLUT-rendering i mjukvara
+Textur inuti RT
+Inaktiverad djupkonvertering
+Konvertering av rambuffert
+Inaktivera partiell ogiltigförklaring av källa
+GPU-konvertering av palett
+Förinläs bildrutedata
+Halvpixelförskjutning
+Avrunda sprite
+Justera sprite
+Slå samman sprites
+Rita texturer med palett utan skalning
+Tvinga jämna spritepositioner
+Multitap (kräver omstart)
+Ansluter en multitap till en konsolport. Varje multitap stöder fyra handkontroller. Gränssnittets portar fyller först platserna på konsolport 1 och därefter port 2. Endast spel med stöd för multitap använder den.
+Port 1
+Port 2
+Port 1 och 2
+Port 1 > Analog dödzon
+Port 1 > Avtryckarens dödzon
+Port 1 > Analog känslighet
+Port 1 > Invertera vänster analog spakaxel
+Port 1 > Invertera höger analog spakaxel
+Port 1 > Starta i analogt läge
+Port 1 > Vibration
+Port 2 > Analog dödzon
+Port 2 > Avtryckarens dödzon
+Port 2 > Analog känslighet
+Port 2 > Invertera vänster analog spakaxel
+Port 2 > Invertera höger analog spakaxel
+Port 2 > Starta i analogt läge
+Port 2 > Vibration
+Systemminne
+Välj storlek på systemminnet. TOOL-läget ger 128 MB EE-RAM och 8 MB IOP-RAM. Starta om innehållet för att tillämpa ändringarna.
+HLE-emulering
+Experimentella värdimplementationer av IOP-modulfunktioner som stöds. De matchar modulversioner och implementationer; anrop som inte stöds använder automatiskt vanlig lågnivåemulering. Gäller alla spel och minnesstorlekar. Starta om innehållet för att tillämpa ändringarna.
+På
+Förslag på bildutmatning (kräver omstart)
+Begär ursprunglig bildutmatning, progressiv skanning via kabel eller VESA-utmatning om spelets korrigeringsfil stöder det. AUTO i Tekken Display Enhancements följer det här valet. Andra korrigeringsfiler använder det progressiva läge de stöder. Starta om innehållet för att tillämpa ändringarna.
+Port 1 > Kombination för ANALOG-knappen
+Om du trycker på knapparna samtidigt trycks handkontrollens ANALOG-knapp in och växlar mellan digitalt och analogt läge. Används för spel som stänger av analogläget vid start (till exempel Ridge Racer V) och väntar på att ANALOG-knappen trycks in. Spel som låser handkontrollsläget påverkas inte.
+L1 + R1 + Select
+L1 + R1 + Start
+L1 + R1 + L3 + R3
+L3 + R3
+Port 2 > Kombination för ANALOG-knappen
+Hantera korrigeringsfiler
+Inbyggda förbättringskorrigeringar för spelet som körs.
+Lås upp FPS
+Kör den emulerade bildskärmen och loppet i vald frekvens. Spelets hastighet, inmatningstakt och bildrutebaserade tidsmätning förblir inställda på spelets egna 60. Värdet 60 innebär exakt 60 Hz i stället för konsolens 59.94 Hz. Vid 90 och 120 uppdateras loppet och reprisen för varje bild; EE-cykelfrekvensen höjs till 180 % respektive 300 % om den är lägre. Menyer, inläsning och demonstrationsläget behåller 60. Starta om innehållet för att ändringen ska börja gälla.
+AV
+60 fps
+90 fps
+120 fps
+Grafikförbättringar
+Detaljerade bilmodeller visas på fyra gånger längre avstånd och bilarna ritas upp till dubbelt så långt bort. Banan ritas upp till sexton avsnitt längre fram så att avlägsna byggnader syns tidigare. Kostar prestanda på värddatorn. Starta om innehållet för att ändringen ska börja gälla.
+Sammanflätad bildutmatning (kräver omstart)
+När alternativet är av visas samma 224 linjer vid varje vertikalt blankningsintervall i stället för två halvlinjeförskjutna fält. Bilden blir stabil och behöver inte avflätas; uppskalning och supersampling lägger då till mellanliggande linjer. Med paraLLEl-GS-supersampling eller en hårdvarurenderare över ursprunglig upplösning gäller detta även text och HUD, som spelet ritar över två fält. Annars behåller menyerna sina två fält. Automatisk följer inställningen Inget sammanflätningsförslag.
+Automatisk
+PÅ
+Bredbild (kräver omstart)
+Spelets kameror visar ett bredare synfält i valt bildformat i stället för en utdragen 4:3-bild. Introt fyller skärmen på höjden, loppets HUD behåller formen vid skärmens kanter och menytexten sträcks ut. Automatisk följer inställningen Bredbildsförslag.
+16:9
+16:10
+21:9
+32:9
+Gör 3D-kamerans synfält bredare samtidigt som det vertikala synfältet bevaras. Stöder verifierade amerikanska, europeiska, japanska och koreanska programversioner. HUD, menyer och filmer behåller sin ursprungliga layout och sträcks ut till bildutmatningens format. Automatisk följer inställningen Bredbildsförslag. Starta om innehållet för att tillämpa ändringarna.
+Kör den emulerade bildskärmen med vald frekvens. Spelet uppdateras sextio gånger per sekund oavsett frekvens, så hastighet, bildrutetiming och inmatningstiming förblir som i originalspelet. Värdet 60 innebär exakt 60 Hz i stället för konsolens 59.94 Hz. Vid 90 och 120 interpoleras rotation och position för kämparnas leder mellan speluppdateringarna, med bibehållen ledhierarki; övriga scendata interpoleras med skyddskontroller. Bilden kan visa striden en uppdatering efter. EE-cykelfrekvensen höjs till 300 % om den är lägre. Starta om innehållet för att ändringen ska börja gälla.
+Bildförbättringar
+AUTO följer Förslag på bildutmatning när innehållet startar: Stock behåller ursprunglig utmatning, Progressive (Cable) väljer DTV 480p och Progressive (VESA) väljer VESA 640x480. Kabelutmatning renderas i 720x480 och VESA i 640x480. Båda använder 8 MB GS-minne. AUTO (MAX) ökar även djupprecisionen; AUTO (MAX FX) lägger till skuggor i 512x512. AV behåller ursprunglig bildutmatning. Stöder båda verifierade amerikanska versionerna och båda europeiska versionerna med Vulkan och paraLLEl-GS. Starta om innehållet för att tillämpa ändringarna. Sparade tillstånd kräver samma bildläge.
+AUTO (MAX)
+AUTO (MAX FX)
+Förbättringar för utökat RAM
+Automatisk använder en cache på 64 MB i det utökade EE-RAM-minnet för data från kämpar, banor och annat som lästs in av EE när Systemminne är inställt på 128 MB + 8 MB IOP (TOOL). Tidigare inlästa sektorer kan hämtas utan sökning på den optiska skivan; första inläsningen använder den vanliga diskläsningen. Stöder verifierade amerikanska, europeiska, japanska v3- och koreanska programversioner. Starta om innehållet för att tillämpa ändringarna. Sparade tillstånd kräver samma inställning för minnesutökning.
+Snabb I/O
+Automatisk följer Snabb åtkomst till CD/DVD och ökar blockstorleken vid läsning av stora filer från 256 KB till 288 KB. Med TOOL-minne och Förbättringar för utökat RAM aktiverade kan IOP-moduler som stöds använda särskilda filbuffertar på 512 KB. Buffring av ljudströmmar påverkas inte. Stöder verifierade amerikanska, europeiska och japanska v3-versioner. Starta om innehållet för att tillämpa ändringarna.
+Kodoptimeringar
+Använder inbyggd kod för VU1-transformering och ljusberäkning där det stöds, optimerar LZSS-avkodning av startbilder, minskar CPU-kostnaden för interpolering av kämparnas poser vid 90/120 FPS och samlar renderingsarbete i större omgångar. Spelet skickar en ritning till GS för varje pass av varje del av en bana, ibland tusentals per bildruta, samt ytterligare 560 vid varje vertikalt blankningsintervall för att bygga upp bilden i remsor. Banpassen och remsorna skickas i en ordning som låter GS rita samma bild med betydligt färre anrop: samma bild ritas så oavsett FPS-upplåsning. Starta om innehållet för att ändringen ska börja gälla.
