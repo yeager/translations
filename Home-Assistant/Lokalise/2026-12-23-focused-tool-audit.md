@@ -465,3 +465,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Kontext verifierad i aktuell `music-assistant/mobile-app`-källa, commit `999195c874b9f09c54eccb32f10d910702fe326d`: `AnnouncementRepository.speak()` streamar liveinspelat tal och skickar den här reservtexten till felmeddelandebussen när utropet misslyckas utan eget serverfel. Samma svenskresurser använder `utrop` i `announcement_custom_volume_unavailable`; den nya texten anger tydligt vad som misslyckades och följer befintlig term.
 - Live precondition-GET kontrollerade källtext, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Music Assistant Mobile – naturlig anslutningsstatus i Android Auto
+
+- Rättade `media_error_connection_lost` (key ID `877665092`, translation ID `10318685513`) från `Anslutningen förlorades` till `Anslutningen bröts`.
+- Kontext verifierad i aktuell `music-assistant/mobile-app`-källa, commit `999195c874b9f09c54eccb32f10d910702fe326d`: `AndroidAutoPlaybackService` använder texten som Android Auto-felstatus när MA-sessionen hamnar i `SessionState.Disconnected.Error`. `device_audio_end_connection_lost` i samma app använder parallellt `...anslutningen ... bröts`, vilket stöder samma idiom.
+- Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
