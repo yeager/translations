@@ -1,0 +1,5389 @@
+# LANGUAGE translation for 99Managers Futsal Edition for the following files:
+# res://src/classes/calendar/calendar.gd
+# res://src/classes/competition/competition.gd
+# res://src/classes/competition/cup.gd
+# res://src/classes/competition/friendly_matches.gd
+# res://src/classes/competition/league.gd
+# res://src/classes/competition/table/table.gd
+# res://src/classes/competition/table/table_value.gd
+# res://src/classes/data_packs/data_pack.gd
+# res://src/classes/deleted_id_list.gd
+# res://src/classes/email/email_message.gd
+# res://src/classes/email/email_util.gd
+# res://src/classes/email/emails.gd
+# res://src/classes/email/inbox.gd
+# res://src/classes/formation/field_position.gd
+# res://src/classes/formation/formation.gd
+# res://src/classes/formation/position.gd
+# res://src/classes/id.gd
+# res://src/classes/image_ids.gd
+# res://src/classes/l10n/ctx.gd
+# res://src/classes/l10n/l10n.gd
+# res://src/classes/l10n/translate_array.gd
+# res://src/classes/linked_list.gd
+# res://src/classes/matchday/matchday.gd
+# res://src/classes/matchday/matchday_statistics.gd
+# res://src/classes/matchday/player_matchday_statistics.gd
+# res://src/classes/person/contract.gd
+# res://src/classes/person/person.gd
+# res://src/classes/person/player/attributes/attributes.gd
+# res://src/classes/person/player/attributes/goalkeeper.gd
+# res://src/classes/person/player/attributes/mental.gd
+# res://src/classes/person/player/attributes/physical.gd
+# res://src/classes/person/player/attributes/technical.gd
+# res://src/classes/person/player/injury.gd
+# res://src/classes/person/player/player.gd
+# res://src/classes/person/player/player_contract.gd
+# res://src/classes/person/player/player_match_info.gd
+# res://src/classes/person/player/statistics.gd
+# res://src/classes/person/player/transfer_log.gd
+# res://src/classes/person/staff/agent.gd
+# res://src/classes/person/staff/manager/manager.gd
+# res://src/classes/person/staff/manager/manager_target.gd
+# res://src/classes/person/staff/manager/manager_targets.gd
+# res://src/classes/person/staff/medical.gd
+# res://src/classes/person/staff/president.gd
+# res://src/classes/person/staff/scout.gd
+# res://src/classes/person/staff/staff_member.gd
+# res://src/classes/save_games/checksums/checksum.gd
+# res://src/classes/save_games/checksums/checksum_list.gd
+# res://src/classes/save_games/deleted_save_game.gd
+# res://src/classes/save_games/save_game.gd
+# res://src/classes/save_games/save_game_config.gd
+# res://src/classes/save_games/save_games.gd
+# res://src/classes/settings/settings_local.gd
+# res://src/classes/settings/settings_sync.gd
+# res://src/classes/team/finances.gd
+# res://src/classes/team/stadium/stadium.gd
+# res://src/classes/team/stadium/stadium_colors.gd
+# res://src/classes/team/stadium/stadium_colors_list.gd
+# res://src/classes/team/team.gd
+# res://src/classes/theme/color_variation.gd
+# res://src/classes/theme/theme_configuration.gd
+# res://src/classes/transfers/loan_contract.gd
+# res://src/classes/transfers/offer.gd
+# res://src/classes/transfers/offer_collection.gd
+# res://src/classes/transfers/offer_list.gd
+# res://src/classes/transfers/player_search.gd
+# res://src/classes/watch_list.gd
+# res://src/classes/world/continent.gd
+# res://src/classes/world/locale.gd
+# res://src/classes/world/nation.gd
+# res://src/classes/world/world.gd
+# res://src/colors.gd
+# res://src/const.gd
+# res://src/enum.gd
+# res://src/flags.gd
+# res://src/global.gd
+# res://src/scenes.gd
+# res://src/screens/about/about.gd
+# res://src/screens/about/about.tscn
+# res://src/screens/about/changelog/changelog.tscn
+# res://src/screens/about/contributors/contributors.gd
+# res://src/screens/about/contributors/contributors.tscn
+# res://src/screens/about/license/license.gd
+# res://src/screens/about/license/license.tscn
+# res://src/screens/dashboard/dashboard.gd
+# res://src/screens/dashboard/dashboard.tscn
+# res://src/screens/dashboard/dashboard_history.gd
+# res://src/screens/dashboard/dashboard_history_entry.gd
+# res://src/screens/datapack_screen/data_pack_entry/data_pack_entry.gd
+# res://src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+# res://src/screens/datapack_screen/data_pack_list/data_pack_list.gd
+# res://src/screens/datapack_screen/data_pack_list/data_pack_list.tscn
+# res://src/screens/datapack_screen/data_pack_screen.gd
+# res://src/screens/datapack_screen/data_pack_screen.tscn
+# res://src/screens/editor/continent_editor/continent_editor.gd
+# res://src/screens/editor/continent_editor/continent_editor.tscn
+# res://src/screens/editor/cup_editor/cup_editor.gd
+# res://src/screens/editor/cup_editor/cup_editor.tscn
+# res://src/screens/editor/data_pack_editor/data_pack_editor.gd
+# res://src/screens/editor/data_pack_editor/data_pack_editor.tscn
+# res://src/screens/editor/editor.gd
+# res://src/screens/editor/editor.tscn
+# res://src/screens/editor/image_bulk_editor/image_bulk_editor.gd
+# res://src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+# res://src/screens/editor/image_bulk_editor/image_path_button/image_path_button.gd
+# res://src/screens/editor/image_bulk_editor/image_path_button/image_path_button.tscn
+# res://src/screens/editor/image_bulk_editor/player_image_button/player_image_button.gd
+# res://src/screens/editor/image_bulk_editor/player_image_button/player_image_button.tscn
+# res://src/screens/editor/image_bulk_editor/team_logo_button/team_logo_button.gd
+# res://src/screens/editor/image_bulk_editor/team_logo_button/team_logo_button.tscn
+# res://src/screens/editor/league_editor/league_editor.gd
+# res://src/screens/editor/league_editor/league_editor.tscn
+# res://src/screens/editor/league_editor/team_row/team_row.gd
+# res://src/screens/editor/league_editor/team_row/team_row.tscn
+# res://src/screens/editor/league_picker/league_picker.gd
+# res://src/screens/editor/league_picker/league_picker.tscn
+# res://src/screens/editor/nation_editor/league_row/league_row.gd
+# res://src/screens/editor/nation_editor/league_row/league_row.tscn
+# res://src/screens/editor/nation_editor/nation_editor.gd
+# res://src/screens/editor/nation_editor/nation_editor.tscn
+# res://src/screens/editor/player_editor/player_editor.gd
+# res://src/screens/editor/player_editor/player_editor.tscn
+# res://src/screens/editor/team_editor/team_editor.gd
+# res://src/screens/editor/team_editor/team_editor.tscn
+# res://src/screens/editor/team_editor/team_style_editor/team_style_editor.gd
+# res://src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+# res://src/screens/editor/team_picker/team_picker.gd
+# res://src/screens/editor/team_picker/team_picker.tscn
+# res://src/screens/editor/world_editor/world_editor.gd
+# res://src/screens/editor/world_editor/world_editor.tscn
+# res://src/screens/main/dialogs/dialogs.gd
+# res://src/screens/main/dialogs/dialogs.tscn
+# res://src/screens/main/loading_screen/loading_screen.gd
+# res://src/screens/main/loading_screen/loading_screen.tscn
+# res://src/screens/main/main.gd
+# res://src/screens/main/main.tscn
+# res://src/screens/match_screen/futsal/match_buffer/match_buffer.gd
+# res://src/screens/match_screen/futsal/match_buffer/match_buffer_entry.gd
+# res://src/screens/match_screen/futsal/match_overview/match_overview.gd
+# res://src/screens/match_screen/futsal/match_overview/match_overview.tscn
+# res://src/screens/match_screen/futsal/match_screen.gd
+# res://src/screens/match_screen/futsal/match_screen.tscn
+# res://src/screens/match_screen/futsal/match_status/match_status.gd
+# res://src/screens/match_screen/futsal/match_status/match_status.tscn
+# res://src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd
+# res://src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.tscn
+# res://src/screens/match_screen/futsal/penalties_bar/penalties_bar.gd
+# res://src/screens/match_screen/futsal/penalties_bar/penalties_bar.tscn
+# res://src/screens/match_screen/futsal/player_feedback/player_feedback.gd
+# res://src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+# res://src/screens/match_screen/futsal/statistics/match_stats.gd
+# res://src/screens/match_screen/futsal/statistics/match_stats.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_actor.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_ball/visual_ball.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_ball/visual_ball.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_field/visual_field.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_field/visual_field.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_goals/visual_goals.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_goals/visual_goals.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_person.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_person.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_player/visual_player.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_player/visual_player.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_referee/visual_referee.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_referee/visual_referee.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_spectators/visual_spectator/visual_spectator.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_spectators/visual_spectator/visual_spectator.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_spectators/visual_spectators.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_person/visual_spectators/visual_spectators.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_team/visual_team.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_actors/visual_team/visual_team.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_field_sectors_score/visual_field_sector_score.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_field_sectors_score/visual_field_sector_score.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_match.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_match.tscn
+# res://src/screens/match_screen/futsal/visual_match/visual_state_machine/visual_state_machine.gd
+# res://src/screens/match_screen/futsal/visual_match/visual_state_machine/visual_state_machine.tscn
+# res://src/screens/match_screen/futsal/visual_match_events/visual_match_events.gd
+# res://src/screens/match_screen/futsal/visual_match_events/visual_match_events.tscn
+# res://src/screens/match_screen/volleyball/visual_volleyball_match/visual_volleball_match.gd
+# res://src/screens/match_screen/volleyball/visual_volleyball_match/visual_volleball_match.tscn
+# res://src/screens/match_screen/volleyball/visual_volleyball_match/visual_volleyball_actors/visual_volleyball_ball/visual_volleyball_ball.gd
+# res://src/screens/match_screen/volleyball/visual_volleyball_match/visual_volleyball_actors/visual_volleyball_ball/visual_volleyball_ball.tscn
+# res://src/screens/match_screen/volleyball/visual_volleyball_match/visual_volleyball_actors/visual_volleyball_field/visual_volleyball_field.gd
+# res://src/screens/match_screen/volleyball/visual_volleyball_match/visual_volleyball_actors/visual_volleyball_field/visual_volleyball_field.tscn
+# res://src/screens/menu/menu.gd
+# res://src/screens/menu/menu.tscn
+# res://src/screens/save_games_screen/save_game_entry/save_game_entry.gd
+# res://src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+# res://src/screens/save_games_screen/save_games_screen.gd
+# res://src/screens/save_games_screen/save_games_screen.tscn
+# res://src/screens/settings/audio/audio_settings.gd
+# res://src/screens/settings/audio/audio_settings.tscn
+# res://src/screens/settings/editor_settings/editor_settings.gd
+# res://src/screens/settings/editor_settings/editor_settings.tscn
+# res://src/screens/settings/gameplay/gameplay_settings.gd
+# res://src/screens/settings/gameplay/gameplay_settings.tscn
+# res://src/screens/settings/input/input_settings.gd
+# res://src/screens/settings/input/input_settings.tscn
+# res://src/screens/settings/interface/interface_settings.gd
+# res://src/screens/settings/interface/interface_settings.tscn
+# res://src/screens/settings/language_picker/language_picker.gd
+# res://src/screens/settings/language_picker/language_picker.tscn
+# res://src/screens/settings/match_settings/match_settings.gd
+# res://src/screens/settings/match_settings/match_settings.tscn
+# res://src/screens/settings/settings.gd
+# res://src/screens/settings/settings.tscn
+# res://src/screens/settings/theme_picker/theme_picker.gd
+# res://src/screens/settings/theme_picker/theme_picker.tscn
+# res://src/screens/setup/setup_game/setup_game.gd
+# res://src/screens/setup/setup_game/setup_game.tscn
+# res://src/screens/setup/setup_initial/setup_initial.gd
+# res://src/screens/setup/setup_initial/setup_initial.tscn
+# res://src/screens/setup/setup_manager/setup_manager.gd
+# res://src/screens/setup/setup_manager/setup_manager.tscn
+# res://src/screens/setup/setup_team/setup_team.gd
+# res://src/screens/setup/setup_team/setup_team.tscn
+# res://src/screens/splash/splash_screen.gd
+# res://src/screens/splash/splash_screen.tscn
+# res://src/ui_components/arrow_indicator/arrow_indicator.gd
+# res://src/ui_components/arrow_indicator/arrow_indicator.tscn
+# res://src/ui_components/backgrounds/background_waves.gd
+# res://src/ui_components/backgrounds/background_waves.tscn
+# res://src/ui_components/base/color_button/color_button.gd
+# res://src/ui_components/base/color_button/color_button.tscn
+# res://src/ui_components/base/color_label/color_label.gd
+# res://src/ui_components/base/color_label/color_label.tscn
+# res://src/ui_components/base/color_picker/color_picker.gd
+# res://src/ui_components/base/color_picker/color_picker.tscn
+# res://src/ui_components/base/confirm_dialog/default_confirm_dialog.gd
+# res://src/ui_components/base/confirm_dialog/default_confirm_dialog.tscn
+# res://src/ui_components/base/custom_progress_bar/custom_progress_bar.tscn
+# res://src/ui_components/base/custom_tab_container/custom_tab_container.gd
+# res://src/ui_components/base/custom_tab_container/custom_tab_container.tscn
+# res://src/ui_components/base/date_picker/date_picker.gd
+# res://src/ui_components/base/date_picker/date_picker.tscn
+# res://src/ui_components/base/defaults/default_button.gd
+# res://src/ui_components/base/defaults/default_check_button.gd
+# res://src/ui_components/base/defaults/default_file_dialog.gd
+# res://src/ui_components/base/defaults/default_link_button.gd
+# res://src/ui_components/base/defaults/default_menu_button.gd
+# res://src/ui_components/base/defaults/default_option_button.gd
+# res://src/ui_components/base/defaults/default_spin_box.gd
+# res://src/ui_components/base/money_edit/money_edit.gd
+# res://src/ui_components/base/money_edit/money_edit.tscn
+# res://src/ui_components/base/search_line_edit/search_line_edit.gd
+# res://src/ui_components/base/search_line_edit/search_line_edit.tscn
+# res://src/ui_components/base/swtich_option_button/switch_option_button.gd
+# res://src/ui_components/base/swtich_option_button/switch_option_button.tscn
+# res://src/ui_components/competitions_tree/competitions_tree.gd
+# res://src/ui_components/competitions_tree/competitions_tree.tscn
+# res://src/ui_components/data/export_dialog/export_dialog.gd
+# res://src/ui_components/data/export_dialog/export_dialog.tscn
+# res://src/ui_components/data/import_dialog/import_dialog.gd
+# res://src/ui_components/data/import_dialog/import_dialog.tscn
+# res://src/ui_components/email/email.gd
+# res://src/ui_components/email/email.tscn
+# res://src/ui_components/email/list/message_list.gd
+# res://src/ui_components/email/list/message_list.tscn
+# res://src/ui_components/email/list/message_row/message_row.gd
+# res://src/ui_components/email/list/message_row/message_row.tscn
+# res://src/ui_components/email/visual_message/visual_message.gd
+# res://src/ui_components/email/visual_message/visual_message.tscn
+# res://src/ui_components/graphs/doughnut_graph/doughnut_graph.gd
+# res://src/ui_components/graphs/doughnut_graph/doughnut_graph.tscn
+# res://src/ui_components/graphs/in_out_bar_graph/in_out_bar_graph.gd
+# res://src/ui_components/graphs/in_out_bar_graph/in_out_bar_graph.tscn
+# res://src/ui_components/graphs/in_out_bar_graph/in_out_bar_graph_entry/in_out_bar_graph_entry.gd
+# res://src/ui_components/graphs/in_out_bar_graph/in_out_bar_graph_entry/in_out_bar_graph_entry.tscn
+# res://src/ui_components/graphs/line_graph/line_graph.gd
+# res://src/ui_components/graphs/line_graph/line_graph.tscn
+# res://src/ui_components/graphs/line_graph/line_graph_with_labels.gd
+# res://src/ui_components/graphs/line_graph/line_graph_with_labels.tscn
+# res://src/ui_components/info/info.gd
+# res://src/ui_components/info/info.tscn
+# res://src/ui_components/jobs_view/job_offer_entry/job_offer_entry.gd
+# res://src/ui_components/jobs_view/job_offer_entry/job_offer_entry.tscn
+# res://src/ui_components/jobs_view/jobs_view.gd
+# res://src/ui_components/jobs_view/jobs_view.tscn
+# res://src/ui_components/match_info/match_info.gd
+# res://src/ui_components/match_info/match_info.tscn
+# res://src/ui_components/match_info_big/match_info_big.gd
+# res://src/ui_components/match_info_big/match_info_big.tscn
+# res://src/ui_components/mouse_cursor/mouse_cursor.gd
+# res://src/ui_components/mouse_cursor/mouse_cursor.tscn
+# res://src/ui_components/offer_list_view/offer_list_entry/offer_list_entry.gd
+# res://src/ui_components/offer_list_view/offer_list_entry/offer_list_entry.tscn
+# res://src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.gd
+# res://src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.tscn
+# res://src/ui_components/offer_list_view/offer_list_view.gd
+# res://src/ui_components/offer_list_view/offer_list_view.tscn
+# res://src/ui_components/offer_list_view/transfer_state_list/transfer_state_entry.gd
+# res://src/ui_components/offer_list_view/transfer_state_list/transfer_state_entry.tscn
+# res://src/ui_components/offer_list_view/transfer_state_list/transfer_state_list.gd
+# res://src/ui_components/offer_list_view/transfer_state_list/transfer_state_list.tscn
+# res://src/ui_components/offer_list_view/visual_global_offer_list/visual_global_offer_list.gd
+# res://src/ui_components/offer_list_view/visual_global_offer_list/visual_global_offer_list.tscn
+# res://src/ui_components/offer_list_view/visual_offer_list/visual_offer_list.gd
+# res://src/ui_components/offer_list_view/visual_offer_list/visual_offer_list.tscn
+# res://src/ui_components/overview/overview.gd
+# res://src/ui_components/overview/overview.tscn
+# res://src/ui_components/paginator/paginator.gd
+# res://src/ui_components/paginator/paginator.tscn
+# res://src/ui_components/path_info/path_info.gd
+# res://src/ui_components/path_info/path_info.tscn
+# res://src/ui_components/player_comparison_view/player_comparison_column/player_comparison_column.gd
+# res://src/ui_components/player_comparison_view/player_comparison_column/player_comparison_column.tscn
+# res://src/ui_components/player_comparison_view/player_comparison_view.gd
+# res://src/ui_components/player_comparison_view/player_comparison_view.tscn
+# res://src/ui_components/player_list/player_list.gd
+# res://src/ui_components/player_list/player_list.tscn
+# res://src/ui_components/player_list/player_list_view/player_list_header/player_list_header.gd
+# res://src/ui_components/player_list/player_list_view/player_list_header/player_list_header.tscn
+# res://src/ui_components/player_list/player_list_view/player_list_header/player_list_sort_button.gd
+# res://src/ui_components/player_list/player_list_view/player_list_row/player_list_row.gd
+# res://src/ui_components/player_list/player_list_view/player_list_row/player_list_row.tscn
+# res://src/ui_components/player_list/player_list_view/player_list_view.gd
+# res://src/ui_components/player_list/player_list_view/player_list_view.tscn
+# res://src/ui_components/player_list/player_list_view/views/contract/player_list_row_contract.gd
+# res://src/ui_components/player_list/player_list_view/views/contract/player_list_row_contract.tscn
+# res://src/ui_components/player_list/player_list_view/views/contract/player_list_view_contract.tscn
+# res://src/ui_components/player_list/player_list_view/views/general/player_list_row_general.gd
+# res://src/ui_components/player_list/player_list_view/views/general/player_list_row_general.tscn
+# res://src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+# res://src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_row_goalkeeper.gd
+# res://src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_row_goalkeeper.tscn
+# res://src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_view_goalkeeper.tscn
+# res://src/ui_components/player_list/player_list_view/views/mental/player_list_row_mental.gd
+# res://src/ui_components/player_list/player_list_view/views/mental/player_list_row_mental.tscn
+# res://src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+# res://src/ui_components/player_list/player_list_view/views/physical/player_list_row_physical.gd
+# res://src/ui_components/player_list/player_list_view/views/physical/player_list_row_physical.tscn
+# res://src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+# res://src/ui_components/player_list/player_list_view/views/statistics/player_list_row_statistics.gd
+# res://src/ui_components/player_list/player_list_view/views/statistics/player_list_row_statistics.tscn
+# res://src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+# res://src/ui_components/player_list/player_list_view/views/technical/player_list_row_technical.gd
+# res://src/ui_components/player_list/player_list_view/views/technical/player_list_row_technical.tscn
+# res://src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+# res://src/ui_components/player_preview/player_preview.gd
+# res://src/ui_components/player_preview/player_preview.tscn
+# res://src/ui_components/prestige_indicator/prestige_edit/prestige_edit.gd
+# res://src/ui_components/prestige_indicator/prestige_edit/prestige_edit.tscn
+# res://src/ui_components/prestige_indicator/prestige_indicator.gd
+# res://src/ui_components/prestige_indicator/prestige_indicator.tscn
+# res://src/ui_components/profiles/continent_profile/continent_profile.gd
+# res://src/ui_components/profiles/continent_profile/continent_profile.tscn
+# res://src/ui_components/profiles/league_profile/league_profile.gd
+# res://src/ui_components/profiles/league_profile/league_profile.tscn
+# res://src/ui_components/profiles/league_profile/league_profile_team_row/league_profile_team_row.gd
+# res://src/ui_components/profiles/league_profile/league_profile_team_row/league_profile_team_row.tscn
+# res://src/ui_components/profiles/nation_profile/nation_profile.gd
+# res://src/ui_components/profiles/nation_profile/nation_profile.tscn
+# res://src/ui_components/profiles/player_profile/attributes_view/attribute_value/attribute_value.gd
+# res://src/ui_components/profiles/player_profile/attributes_view/attribute_value/attribute_value.tscn
+# res://src/ui_components/profiles/player_profile/attributes_view/attributes_view.gd
+# res://src/ui_components/profiles/player_profile/attributes_view/attributes_view.tscn
+# res://src/ui_components/profiles/player_profile/contract_view/contract_view.gd
+# res://src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+# res://src/ui_components/profiles/player_profile/info_view/info_view.gd
+# res://src/ui_components/profiles/player_profile/info_view/info_view.tscn
+# res://src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd
+# res://src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+# res://src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd
+# res://src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+# res://src/ui_components/profiles/player_profile/player_face/player_face.gd
+# res://src/ui_components/profiles/player_profile/player_face/player_face.tscn
+# res://src/ui_components/profiles/player_profile/player_overview/player_overview.gd
+# res://src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+# res://src/ui_components/profiles/player_profile/player_profile.gd
+# res://src/ui_components/profiles/player_profile/player_profile.tscn
+# res://src/ui_components/profiles/player_profile/statistics_view/statistics_view.gd
+# res://src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+# res://src/ui_components/profiles/team_profile/team_profile.gd
+# res://src/ui_components/profiles/team_profile/team_profile.tscn
+# res://src/ui_components/team_info/team_info.gd
+# res://src/ui_components/team_info/team_info.tscn
+# res://src/ui_components/team_logo/team_logo.gd
+# res://src/ui_components/team_logo/team_logo.tscn
+# res://src/ui_components/team_view/shirt_numbers_editor/shirt_number_row/shirt_number_row.gd
+# res://src/ui_components/team_view/shirt_numbers_editor/shirt_number_row/shirt_number_row.tscn
+# res://src/ui_components/team_view/shirt_numbers_editor/shirt_numbers_editor.gd
+# res://src/ui_components/team_view/shirt_numbers_editor/shirt_numbers_editor.tscn
+# res://src/ui_components/team_view/team_view.gd
+# res://src/ui_components/team_view/team_view.tscn
+# res://src/ui_components/transfer_state_settings/transfer_state_settings.gd
+# res://src/ui_components/transfer_state_settings/transfer_state_settings.tscn
+# res://src/ui_components/visual_calendar/visual_calendar.gd
+# res://src/ui_components/visual_calendar/visual_calendar.tscn
+# res://src/ui_components/visual_calendar/visual_day/visual_day.gd
+# res://src/ui_components/visual_calendar/visual_day/visual_day.tscn
+# res://src/ui_components/visual_competitions/visual_competitions.gd
+# res://src/ui_components/visual_competitions/visual_competitions.tscn
+# res://src/ui_components/visual_competitions/visual_knockout/knockout_line/knockout_line.gd
+# res://src/ui_components/visual_competitions/visual_knockout/knockout_line/knockout_line.tscn
+# res://src/ui_components/visual_competitions/visual_knockout/visual_knockout.gd
+# res://src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+# res://src/ui_components/visual_competitions/visual_table/visual_form_row/visual_form_row.gd
+# res://src/ui_components/visual_competitions/visual_table/visual_form_row/visual_form_row.tscn
+# res://src/ui_components/visual_competitions/visual_table/visual_table.gd
+# res://src/ui_components/visual_competitions/visual_table/visual_table.tscn
+# res://src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd
+# res://src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+# res://src/ui_components/visual_formation/formation_field/formation_field.gd
+# res://src/ui_components/visual_formation/formation_field/formation_field.tscn
+# res://src/ui_components/visual_formation/formation_list_entry/formation_list_entry.gd
+# res://src/ui_components/visual_formation/formation_list_entry/formation_list_entry.tscn
+# res://src/ui_components/visual_formation/formation_player/formation_player.gd
+# res://src/ui_components/visual_formation/formation_player/formation_player.tscn
+# res://src/ui_components/visual_formation/players_bar/players_bar.gd
+# res://src/ui_components/visual_formation/players_bar/players_bar.tscn
+# res://src/ui_components/visual_formation/position_label/position_label.gd
+# res://src/ui_components/visual_formation/position_label/position_label.tscn
+# res://src/ui_components/visual_formation/stamina_indicator/stamina_indicator.gd
+# res://src/ui_components/visual_formation/stamina_indicator/stamina_indicator.tscn
+# res://src/ui_components/visual_formation/visual_formation.gd
+# res://src/ui_components/visual_formation/visual_formation.tscn
+# res://src/ui_components/visual_management/finances_view/cash_flow_graph/cash_flow_graph.gd
+# res://src/ui_components/visual_management/finances_view/cash_flow_graph/cash_flow_graph.tscn
+# res://src/ui_components/visual_management/finances_view/finances_view.gd
+# res://src/ui_components/visual_management/finances_view/finances_view.tscn
+# res://src/ui_components/visual_management/salaries_view/salaries_view.gd
+# res://src/ui_components/visual_management/salaries_view/salaries_view.tscn
+# res://src/ui_components/visual_management/visual_management.gd
+# res://src/ui_components/visual_management/visual_management.tscn
+# res://src/ui_components/visual_management/visual_manager_targets/manager_target_entry/manager_target_entry.gd
+# res://src/ui_components/visual_management/visual_manager_targets/manager_target_entry/manager_target_entry.tscn
+# res://src/ui_components/visual_management/visual_manager_targets/visual_manager_targets.gd
+# res://src/ui_components/visual_management/visual_manager_targets/visual_manager_targets.tscn
+# res://src/ui_components/visual_stadium/visual_stadium.gd
+# res://src/ui_components/visual_stadium/visual_stadium.tscn
+# res://src/utils/benchmark_util.gd
+# res://src/utils/data/csv/csv_headers.gd
+# res://src/utils/data/csv/csv_util.gd
+# res://src/utils/data/data.gd
+# res://src/utils/data/data_util.gd
+# res://src/utils/data/export_util.gd
+# res://src/utils/data/file_dialog_paths.gd
+# res://src/utils/data/file_util.gd
+# res://src/utils/data/image_util.gd
+# res://src/utils/data/import_util.gd
+# res://src/utils/data/sort_util.gd
+# res://src/utils/data/version_util/semantic_version.gd
+# res://src/utils/data/version_util/version_migration.gd
+# res://src/utils/data/version_util/version_util.gd
+# res://src/utils/data/version_util/versions/v0_10_0.gd
+# res://src/utils/data/version_util/versions/v0_10_1.gd
+# res://src/utils/data/version_util/versions/v0_10_2.gd
+# res://src/utils/data/version_util/versions/v0_6_0.gd
+# res://src/utils/data/version_util/versions/v0_6_1.gd
+# res://src/utils/data/version_util/versions/v0_7_0.gd
+# res://src/utils/data/version_util/versions/v0_7_3.gd
+# res://src/utils/data/version_util/versions/v0_7_5.gd
+# res://src/utils/data/version_util/versions/v0_7_8.gd
+# res://src/utils/data/version_util/versions/v0_7_9.gd
+# res://src/utils/data/version_util/versions/v0_8_0.gd
+# res://src/utils/data/version_util/versions/v0_8_3.gd
+# res://src/utils/data/version_util/versions/v0_9_0.gd
+# res://src/utils/data/version_util/versions/v0_9_2.gd
+# res://src/utils/data/zip_util.gd
+# res://src/utils/debug_util.gd
+# res://src/utils/id_util.gd
+# res://src/utils/input/input_util.gd
+# res://src/utils/input/joypad_axis_util.gd
+# res://src/utils/input/joypad_mapping_util.gd
+# res://src/utils/input/joypad_util.gd
+# res://src/utils/logic/competition_util.gd
+# res://src/utils/logic/date_util.gd
+# res://src/utils/logic/link_util.gd
+# res://src/utils/logic/matchday_util.gd
+# res://src/utils/logic/player_util.gd
+# res://src/utils/logic/rng_util.gd
+# res://src/utils/logic/uuid_util.gd
+# res://src/utils/ui/format_util.gd
+# res://src/utils/ui/sound_util.gd
+# res://src/utils/ui/team_logo_util.gd
+# res://src/utils/ui/text_util.gd
+# res://src/utils/ui/theme_util.gd
+#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: 99Managers Futsal Edition\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#. TRANSLATORS: Example: Greetings Simon Dalvai
+#: src/classes/email/emails.gd:110
+msgid "Greetings {manager_name}"
+msgstr ""
+
+#. TRANSLATORS: Example: Hello {manager_name}
+#: src/classes/email/emails.gd:112
+msgid "Hello {manager_name}"
+msgstr ""
+
+#. TRANSLATORS: Example: Next home match: Bolzano, Campionato A
+#: src/classes/email/emails.gd:117
+msgid "Next home match: {team_name}, {competition_name}"
+msgstr ""
+
+#. TRANSLATORS: Example: Next away match: Bolzano, Campionato A
+#: src/classes/email/emails.gd:123
+msgid "Next away match: {team_name}, {competition_name}"
+msgstr ""
+
+#. TRANSLATORS: Example: The next away match of the Italy Cup is against Bolzano.
+#: src/classes/email/emails.gd:125
+#: src/classes/email/emails.gd:538
+msgid "The next away match of the {competition_name} is against {team_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: You play the next Campionato A match away against Bolzano
+#: src/classes/email/emails.gd:127
+#: src/classes/email/emails.gd:540
+msgid "You play the next {competition_name} match away against {team_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: Europe Cup semifinals against Bolzano
+#. Example: Campionato A Semifinals against Bolzano
+#. Example: Europe Cup Semifinals against Bolzano
+#: src/classes/email/emails.gd:132
+#: src/classes/email/emails.gd:136
+#: src/classes/email/emails.gd:140
+msgid "{competition_name} {knockout_stage} against {team_name}"
+msgstr ""
+
+#. TRANSLATORS: Example: You team won the Italy Cup
+#: src/classes/email/emails.gd:146
+msgid "Your team won the {cup_name}!"
+msgstr ""
+
+#. TRANSLATORS: Example: The fans are excited for the Italy Cup win!
+#: src/classes/email/emails.gd:148
+msgid "The fans are excited for the {cup_name} win!"
+msgstr ""
+
+#. TRANSLATORS: Example: We got the Italy Cup trophy
+#: src/classes/email/emails.gd:150
+msgid "We got the {cup_name} trophy"
+msgstr ""
+
+#. TRANSLATORS: Email subject when coming second at a cup, by loosing the final match
+#: src/classes/email/emails.gd:157
+msgid "2nd place"
+msgstr ""
+
+#. TRANSLATORS: Email subject when coming second at a cup, by loosing the final match
+#: src/classes/email/emails.gd:159
+msgid "So close!"
+msgstr ""
+
+#. TRANSLATORS: Email subject when coming second at a cup, by loosing the final match
+#: src/classes/email/emails.gd:161
+msgid "Silver medal for us"
+msgstr ""
+
+#. TRANSLATORS: Example: Italy cup elimination.
+#: src/classes/email/emails.gd:168
+msgid "{cup_name} elimination"
+msgstr ""
+
+#. TRANSLATORS: Example: Italy Cup out
+#: src/classes/email/emails.gd:170
+msgid "{cup_name} out"
+msgstr ""
+
+#. TRANSLATORS: Example: Our Italy Cup journey is over
+#: src/classes/email/emails.gd:172
+msgid "Our {cup_name} journey is over"
+msgstr ""
+
+#. TRANSLATORS: Example: Your team won the Italian League 1!
+#: src/classes/email/emails.gd:179
+msgid "Your team won the {competition_name}!"
+msgstr ""
+
+#. TRANSLATORS: Example: The Campionato A regular season trophy is ours
+#: src/classes/email/emails.gd:181
+msgid "The {competition_name} regular season trophy is ours"
+msgstr ""
+
+#: src/classes/email/emails.gd:185
+msgid "League relegation"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts safe
+#: src/classes/email/emails.gd:191
+msgid "We are safe!"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts safe
+#: src/classes/email/emails.gd:193
+msgid "No relegation this year"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts safe
+#: src/classes/email/emails.gd:195
+msgid "The playouts are over"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts relegation
+#: src/classes/email/emails.gd:202
+msgid "We got relegated..."
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts relegation
+#: src/classes/email/emails.gd:204
+msgid "The playouts did not go in our favor"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts relegation
+#: src/classes/email/emails.gd:206
+msgid "We fought until the last minute!"
+msgstr ""
+
+#. TRANSLATORS: Example: Campionato A prize money
+#: src/classes/email/emails.gd:211
+#: src/classes/email/emails.gd:637
+msgid "{competition_name} prize money"
+msgstr ""
+
+#: src/classes/email/emails.gd:214
+msgid "Regular season over"
+msgstr ""
+
+#: src/classes/email/emails.gd:219
+msgid "Transfer market"
+msgstr ""
+
+#: src/classes/email/emails.gd:220
+msgid "The transfer market is open"
+msgstr ""
+
+#: src/classes/email/emails.gd:221
+msgid "Today the transfer market opens"
+msgstr ""
+
+#: src/classes/email/emails.gd:225
+msgid "The transfer market is over"
+msgstr ""
+
+#: src/classes/email/emails.gd:228
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Sponsor"
+msgstr ""
+
+#: src/classes/email/emails.gd:231
+msgid "New ticket prices"
+msgstr ""
+
+#: src/classes/email/emails.gd:234
+msgid "Your seasonal targets are ready"
+msgstr ""
+
+#: src/classes/email/emails.gd:237
+msgid "Warning!"
+msgstr ""
+
+#: src/classes/email/emails.gd:240
+msgid "Second and last warning..."
+msgstr ""
+
+#: src/classes/email/emails.gd:245
+msgid "You are fired"
+msgstr ""
+
+#: src/classes/email/emails.gd:246
+msgid "It's over..."
+msgstr ""
+
+#: src/classes/email/emails.gd:247
+msgid "Time for a new adventure"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: There is an offer by Bolzano for Simon Dalvai
+#: src/classes/email/emails.gd:256
+msgctxt "Men"
+msgid "There is an offer by {team_name} for {player_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: There is an offer by Bolzano for Fernanda Lopez
+#: src/classes/email/emails.gd:260
+msgctxt "Women"
+msgid "There is an offer by {team_name} for {player_name}"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai got a contract offer by Bolzano
+#: src/classes/email/emails.gd:265
+msgctxt "Men"
+msgid "{player_name} got a contract offer by {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez got a contract offer by Bolzano
+#: src/classes/email/emails.gd:269
+msgctxt "Women"
+msgid "{player_name} got a contract offer by {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai accepted your contract offer
+#: src/classes/email/emails.gd:274
+msgctxt "Men"
+msgid "{player_name} accepted your contract offer"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez accepted your contract offer
+#: src/classes/email/emails.gd:278
+msgctxt "Women"
+msgid "{player_name} accepted your contract offer"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai has declined the contract offer
+#: src/classes/email/emails.gd:283
+msgctxt "Men"
+msgid "{player_name} has declined the contract offer"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez has declined the contract offer
+#: src/classes/email/emails.gd:287
+msgctxt "Women"
+msgid "{player_name} has declined the contract offer"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai got a loan offer by Bolzano
+#: src/classes/email/emails.gd:292
+msgctxt "Men"
+msgid "{player_name} got a loan offer by {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez got a loan offer by Bolzano
+#: src/classes/email/emails.gd:296
+msgctxt "Women"
+msgid "{player_name} got a loan offer by {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai will join Bolzano
+#: src/classes/email/emails.gd:301
+msgctxt "Men"
+msgid "{player_name} will join {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez will join Bolzano
+#: src/classes/email/emails.gd:305
+msgctxt "Women"
+msgid "{player_name} will join {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Loan offer for Simon Dalvai accepted
+#: src/classes/email/emails.gd:310
+msgctxt "Men"
+msgid "Loan offer for {player_name} accepted"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Loan offer for Fernanda Lopez accepted
+#: src/classes/email/emails.gd:314
+msgctxt "Women"
+msgid "Loan offer for {player_name} accepted"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Loan offer for Simon Dalvai declined
+#: src/classes/email/emails.gd:319
+msgctxt "Men"
+msgid "Loan offer for {player_name} declined"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Loan offer for Fernanda Lopez declined
+#: src/classes/email/emails.gd:323
+msgctxt "Women"
+msgid "Loan offer for {player_name} declined"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai is back from loan
+#: src/classes/email/emails.gd:328
+msgctxt "Men"
+msgid "{player_name} is back from loan"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez is back from loan
+#: src/classes/email/emails.gd:332
+msgctxt "Women"
+msgid "{player_name} is back from loan"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Offer for Simon Dalvai accepted
+#: src/classes/email/emails.gd:337
+msgctxt "Men"
+msgid "Offer for {player_name} accepted"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Offer for Fernanda Lopez accepted
+#: src/classes/email/emails.gd:341
+msgctxt "Women"
+msgid "Offer for {player_name} accepted"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Offer for Simon Dalvai declined
+#: src/classes/email/emails.gd:346
+msgctxt "Men"
+msgid "Offer for {player_name} declined"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Offer for Fernanda Lopez declined
+#: src/classes/email/emails.gd:350
+msgctxt "Women"
+msgid "Offer for {player_name} declined"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Offer for Simon Dalvai rejected
+#: src/classes/email/emails.gd:355
+#: src/classes/email/emails.gd:408
+msgctxt "Men"
+msgid "Offer for {player_name} rejected"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Offer for Fernanda Lopez rejected
+#: src/classes/email/emails.gd:359
+#: src/classes/email/emails.gd:412
+msgctxt "Women"
+msgid "Offer for {player_name} rejected"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai cannot be sold
+#: src/classes/email/emails.gd:364
+msgctxt "Men"
+msgid "{player_name} cannot be sold"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez cannot be sold
+#: src/classes/email/emails.gd:368
+msgctxt "Women"
+msgid "{player_name} cannot be sold"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai declined your offer
+#: src/classes/email/emails.gd:373
+#: src/classes/email/emails.gd:384
+msgctxt "Men"
+msgid "{player_name} declined your offer"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez declined your offer
+#: src/classes/email/emails.gd:377
+#: src/classes/email/emails.gd:390
+msgctxt "Women"
+msgid "{player_name} declined your offer"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai declined the offer
+#: src/classes/email/emails.gd:397
+msgctxt "Men"
+msgid "{player_name} declined the offer"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez declined the offer
+#: src/classes/email/emails.gd:403
+msgctxt "Women"
+msgid "{player_name} declined the offer"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Offer for Simon Dalvai expired
+#: src/classes/email/emails.gd:417
+msgctxt "Men"
+msgid "Offer for {player_name} expired"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Offer for Fernanda Lopez expired
+#: src/classes/email/emails.gd:421
+msgctxt "Women"
+msgid "Offer for {player_name} expired"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai joins your team soon
+#: src/classes/email/emails.gd:426
+msgctxt "Men"
+msgid "{player_name} joins your team soon"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez joins your team soon
+#: src/classes/email/emails.gd:430
+msgctxt "Women"
+msgid "{player_name} joins your team soon"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai joins Bolzano
+#: src/classes/email/emails.gd:437
+msgctxt "Men"
+msgid "{player_name} joins {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai leaves our club for Bolzano
+#: src/classes/email/emails.gd:440
+msgctxt "Men"
+msgid "{player_name} leaves our club for {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez joins Bolzano
+#: src/classes/email/emails.gd:447
+msgctxt "Women"
+msgid "{player_name} joins {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez leaves our club for Bolzano
+#: src/classes/email/emails.gd:450
+msgctxt "Women"
+msgid "{player_name} leaves our club for {team_name}"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai joins your team
+#: src/classes/email/emails.gd:458
+msgctxt "Men"
+msgid "{player_name} joins your team"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai signed successfully
+#: src/classes/email/emails.gd:461
+msgctxt "Men"
+msgid "{player_name} signed successfully"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Welcome Simon Dalvai to our club
+#: src/classes/email/emails.gd:464
+msgctxt "Men"
+msgid "Welcome {player_name} to our club"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez joins your team
+#: src/classes/email/emails.gd:471
+msgctxt "Women"
+msgid "{player_name} joins your team"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Fernanda Lopez signed successfully
+#: src/classes/email/emails.gd:474
+msgctxt "Women"
+msgid "{player_name} signed successfully"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Welcome Fernanda Lopez to our club
+#: src/classes/email/emails.gd:477
+msgctxt "Women"
+msgid "Welcome {player_name} to our club"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai becomes a free agent
+#: src/classes/email/emails.gd:483
+msgctxt "Men"
+msgid "{player_name} becomes a free agent"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez becomes a free agent
+#: src/classes/email/emails.gd:487
+msgctxt "Women"
+msgid "{player_name} becomes a free agent"
+msgstr ""
+
+#: src/classes/email/emails.gd:490
+msgctxt "Men"
+msgid "Expiring player contracts"
+msgstr ""
+
+#: src/classes/email/emails.gd:492
+msgctxt "Women"
+msgid "Expiring player contracts"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Injury for Simon Dalvai
+#: src/classes/email/emails.gd:497
+msgctxt "Men"
+msgid "Injury for {player_name}"
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Injury for Fernanda Lopez
+#: src/classes/email/emails.gd:501
+msgctxt "Women"
+msgid "Injury for {player_name}"
+msgstr ""
+
+#: src/classes/email/emails.gd:505
+msgid "404 not found"
+msgstr ""
+
+#. TRANSLATORS: Example: A warm welcome from the whole staff of Lisbon.
+#: src/classes/email/emails.gd:516
+msgid "A warm welcome from the whole staff of {team_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: Lisbon welcomes you to a new journey.
+#: src/classes/email/emails.gd:518
+msgid "{team_name} welcomes you to a new journey."
+msgstr ""
+
+#. TRANSLATORS: Example: The next home match of the Italy Cup is against Bolzano.
+#: src/classes/email/emails.gd:525
+msgid "The next home match of the {competition_name} is against {team_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: Your team is ready to play against Bolzano for the Campionato A.
+#: src/classes/email/emails.gd:527
+#: src/classes/email/emails.gd:536
+msgid "Your team is ready to play against {team_name} for the {competition_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: You play the next Campionato A match at home against Bolzano
+#: src/classes/email/emails.gd:529
+msgid "You play the next {competition_name} match at home against {team_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: This match is decisive for the Europe Cup.
+#. Bolzano are good opponents but I'm confident we can win.
+#: src/classes/email/emails.gd:546
+msgid ""
+"This match is decisive for the {competition_name}.\n"
+"{team_name} are good opponents but I'm confident we can win."
+msgstr ""
+
+#: src/classes/email/emails.gd:552
+msgid "This is the first match out of two for the {competition_name} {knockout_stage} against {team_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: This second match is decisive Semifinals for the Europe Cup against Bolzano.
+#. The first match result was 5:2.
+#: src/classes/email/emails.gd:560
+msgid ""
+"This second match is decisive {knockout_stage} for the {competition_name} against {team_name}.\n"
+"The first match result was {match_result}."
+msgstr ""
+
+#. TRANSLATORS: Example: Congratulations for the victory in the final of the Italy Cup.
+#: src/classes/email/emails.gd:570
+msgid "Congratulations for the victory in the final of the {cup_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: The Italy Cup cup win is a historic success for our club.
+#: src/classes/email/emails.gd:572
+msgid "The {cup_name} cup win is a historic success for our club."
+msgstr ""
+
+#. TRANSLATORS: Example: All players are happy for the Italy Cup win.
+#: src/classes/email/emails.gd:574
+msgid "All players are happy for the {cup_name} win."
+msgstr ""
+
+#. TRANSLATORS: Example: Congratulations to the second place in the Italy Cup.
+#: src/classes/email/emails.gd:581
+msgid "Congratulations to the second place in the {cup_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: We nearly won the Italy Cup, good job!
+#: src/classes/email/emails.gd:583
+msgid "We nearly won the {cup_name}, good job!"
+msgstr ""
+
+#. TRANSLATORS: Example: We are really happy to have reached the final of the Italy Cup, but luck was not on our side this time.
+#: src/classes/email/emails.gd:585
+msgid "We are really happy to have reached the final of the {cup_name}, but luck was not on our side this time."
+msgstr ""
+
+#. TRANSLATORS: Example: Your team has been eliminated from the Italy cup.
+#: src/classes/email/emails.gd:592
+msgid "Your team has been eliminated from the {cup_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: Sadly we have been eliminated from the Italy Cup.
+#: src/classes/email/emails.gd:594
+msgid "Sadly we have been eliminated from the {cup_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: This won't be the Italy Cup year, we are out.
+#: src/classes/email/emails.gd:596
+msgid "This won't be the {cup_name} year, we are out."
+msgstr ""
+
+#. TRANSLATORS: Example: Congratulations for the 1st place in the Italian League 1.
+#: src/classes/email/emails.gd:603
+msgid "Congratulations for the 1st place in the {competition_name}."
+msgstr ""
+
+#. TRANSLATORS: Example: We won the Campionato A regular seasons! Now let's go for the playoffs.
+#: src/classes/email/emails.gd:605
+msgid "We won the {competition_name} regular seasons! Now let's go for the playoffs."
+msgstr ""
+
+#: src/classes/email/emails.gd:609
+msgid "We have been relegated to the lower league."
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts safe
+#: src/classes/email/emails.gd:615
+msgid "Congratulations! We made it and will stay here also next season."
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts safe
+#: src/classes/email/emails.gd:617
+msgid "Well done. This year we are safe, let's hope next season will go better."
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts safe
+#: src/classes/email/emails.gd:619
+msgid "We made it with our last energy and are safe. Good job!"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts relegation
+#: src/classes/email/emails.gd:626
+msgid "We will play in the lower league next year."
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts relegation
+#: src/classes/email/emails.gd:628
+msgid "Nothing to do, we got relegated. Hopefully we can come back next season!"
+msgstr ""
+
+#. TRANSLATORS: Email subject about playouts relegation
+#: src/classes/email/emails.gd:630
+msgid "We did everything we could but it was not enough to keep us safe from relegation."
+msgstr ""
+
+#. TRANSLATORS: Example: We won 10.000€ from the Campionato A.
+#: src/classes/email/emails.gd:639
+msgid "We won {amount} from the {competition_name}."
+msgstr ""
+
+#: src/classes/email/emails.gd:643
+msgid "Time for playoffs."
+msgstr ""
+
+#: src/classes/email/emails.gd:648
+msgid "The transfer market ends today."
+msgstr ""
+
+#: src/classes/email/emails.gd:649
+msgid "Today the transfer market ends."
+msgstr ""
+
+#. TRANSLATORS: Example: Our sponsor agreed to fund our team with 10.000€ this season.
+#: src/classes/email/emails.gd:654
+msgid "Our sponsor agreed to fund our team with {amount} this season."
+msgstr ""
+
+#. TRANSLATORS: Example: The base ticket price for league games this season is 10€.
+#. For cup games the prices can increase up to 50% for the final match.
+#: src/classes/email/emails.gd:659
+msgid ""
+"The base ticket price for league games this season is {price}.\n"
+"For cup games the prices can increase up to 50% for the final match. The earnings are payed after every match."
+msgstr ""
+
+#: src/classes/email/emails.gd:666
+msgid ""
+"New manager targets have been defined by the club management.\n"
+"You can find them in the {management_view}."
+msgstr ""
+
+#: src/classes/email/emails.gd:672
+msgid ""
+"The club management is currently not happy with your performance. Improve over the next weeks or they will be forced to search a new manager.\n"
+"Check which manager targets need to improve in the {management_view}."
+msgstr ""
+
+#: src/classes/email/emails.gd:679
+msgid ""
+"You are still missing important targets, improve them quickly! Another warning and the club management board will let you go.\n"
+"Check which manager targets need to improve in the {management_view}."
+msgstr ""
+
+#: src/classes/email/emails.gd:686
+msgid ""
+"After a long meeting, we decided to relieve you and your staff from your duties. We wish you good luck for the future and hope that you find a new team soon!\n"
+"Best regards,\n"
+"The club board"
+msgstr ""
+
+#. TRANSLATORS: For men.
+#: src/classes/email/emails.gd:700
+msgctxt "Men"
+msgid ""
+"The transfer market starts today.\n"
+"Your team might need some new players."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#: src/classes/email/emails.gd:706
+msgctxt "Men"
+msgid "Check if we need to buy or sell some players."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#: src/classes/email/emails.gd:712
+msgctxt "Women"
+msgid ""
+"The transfer market starts today.\n"
+"Your team might need some new players."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#: src/classes/email/emails.gd:718
+msgctxt "Women"
+msgid "Check if we need to buy or sell some players."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: There is a new offer for Simon Dalvai from Bolzano of 10.000€.
+#. Accept or decline it in the offer list.
+#: src/classes/email/emails.gd:727
+#: src/classes/email/emails.gd:743
+msgctxt "Men"
+msgid ""
+"There is a new offer for {player_name} from {team_name} of {amount}.\n"
+"Accept or decline it in the {offer_list}."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: You got an offer for Simon Dalvai from Bolzano of 10.000€.\n
+#. Go to the offer list to accept or decline.
+#: src/classes/email/emails.gd:735
+msgctxt "Men"
+msgid ""
+"You got an offer for {player_name} from {team_name} of {amount}.\n"
+"Go to the {offer_list} to accept or decline."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: There is a new offer for Fernanda Lopez from Bolzano of 10.000€.
+#. Accept or decline it in the offer list.
+#. For women.
+#. Example: There is a new offer for Fernanda Lopez from Bolzano at 10.000€.
+#. Accept or decline it in the offer list.
+#: src/classes/email/emails.gd:755
+#: src/classes/email/emails.gd:771
+msgctxt "Women"
+msgid ""
+"There is a new offer for {player_name} from {team_name} of {amount}.\n"
+"Accept or decline it in the {offer_list}."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: You got an offer for Fernanda Lopez from Bolzano of 10.000€.\n
+#. Go to the offer list to accept or decline.
+#: src/classes/email/emails.gd:763
+msgctxt "Women"
+msgid ""
+"You got an offer for {player_name} from {team_name} of {amount}.\n"
+"Go to the {offer_list} to accept or decline."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your player Simon Dalvai got a contract offer from Bolzano at 10.000€.
+#. He will join Lisbon the next possible date, if he accepts.
+#. Offer a new contract to keep him.
+#: src/classes/email/emails.gd:783
+msgctxt "Men"
+msgid ""
+"Your player {player_name} got a contract offer from {team_name} at {amount}.\n"
+"He will join {team_name} the next possible date, if he accepts.\n"
+"Offer a new contract to keep him."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Your player Fernanda Lopez got a contract offer from Bolzano at 10.000€.
+#. She will join Lisbon the next possible date, if she accepts.
+#. Offer a new contract to keep the her.
+#: src/classes/email/emails.gd:794
+msgctxt "Women"
+msgid ""
+"Your player {player_name} got a contract offer from {team_name} at {amount}.\n"
+"She will join {team_name} the next possible date, if she accepts.\n"
+"Offer a new contract to keep her."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai accepted your contract offer.\n
+#. You can now accept or decline the player in the offer list.
+#: src/classes/email/emails.gd:805
+msgctxt "Men"
+msgid ""
+"{player_name} accepted your contract offer.\n"
+"You can now accept or decline the player in the {offer_list}."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez accepted your contract offer.\n
+#. You can now accept or decline the player in the offer list.
+#: src/classes/email/emails.gd:814
+msgctxt "Women"
+msgid ""
+"{player_name} accepted your contract offer.\n"
+"You can now accept or decline the player in the {offer_list}."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai declined the contract offer from Bolzano.
+#. Therefore the transfer won't happen.
+#: src/classes/email/emails.gd:824
+msgctxt "Men"
+msgid ""
+"{player_name} declined the contract offer from {team_name}.\n"
+"Therefore the transfer won't happen."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez declined the contract offer from Bolzano.
+#. Therefore the transfer won't happen.
+#: src/classes/email/emails.gd:833
+msgctxt "Women"
+msgid ""
+"{player_name} declined the contract offer from {team_name}.\n"
+"Therefore the transfer won't happen."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Dalvai signed will leave your team and join Bolzano on {transfer_date}.
+#: src/classes/email/emails.gd:842
+msgctxt "Men"
+msgid "{player_name} will leave your team and join {team_name} on {transfer_date}."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez will leave your team and join Bolzano on {transfer_date}.
+#: src/classes/email/emails.gd:849
+msgctxt "Women"
+msgid "{player_name} will leave your team and join {team_name} on {transfer_date}."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your player Simon Dalvai got a loan offer from Bolzano for 10.000€.
+#. If you accept, he will join Bolazno for the rest of the season.
+#. Go to the offer list to accept or decline.
+#: src/classes/email/emails.gd:859
+msgctxt "Men"
+msgid ""
+"Your player {player_name} got a loan offer from {team_name} for {amount} .\n"
+"If you accept, he will join {team_name} for the rest of the season.\n"
+"Go to the {offer_list} to accept or decline."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Your player Fernanda Lopez got a loan offer from Bolzano for 10.000€.
+#. If you accept, she will join Bolazno for the rest of the season.
+#. Go to the offer list to accept or decline.
+#: src/classes/email/emails.gd:870
+msgctxt "Women"
+msgid ""
+"Your player {player_name} got a loan offer from {team_name} for {amount}.\n"
+"If you accept, she will join {team_name} for the rest of the season.\n"
+"Go to the {offer_list} to accept or decline."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Bolzano has accepted your loan offer for Simon Dalvai.
+#. Go to the offer list to accept or decline.
+#: src/classes/email/emails.gd:881
+msgctxt "Men"
+msgid ""
+"{team_name} has accepted your loan offer for {player_name}.\n"
+"Go to the {offer_list} to accept or decline."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Bolzano has accepted your offer for Fernanda Lopez.
+#. Go to the offer list to accept or decline.
+#: src/classes/email/emails.gd:890
+msgctxt "Women"
+msgid ""
+"{team_name} has accepted your offer for {player_name}.\n"
+"Go to the {offer_list} to accept or decline."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The loan offer for Simon Dalvai has been decline, but you can retry.
+#: src/classes/email/emails.gd:899
+msgctxt "Men"
+msgid "The loan offer for {player_name} has been declined, but you can retry."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The loan offer for Fernanda Lopez has been decline, but you can retry.
+#: src/classes/email/emails.gd:906
+msgctxt "Women"
+msgid "The loan offer for {player_name} has been declined, but you can retry."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai has returned from the loan at Bolzano today.
+#: src/classes/email/emails.gd:914
+msgctxt "Men"
+msgid "{player_name} has returned from the loan at {team_name} today."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez has returned from the loan at Bolzano today.
+#: src/classes/email/emails.gd:918
+msgctxt "Women"
+msgid "{player_name} has returned from the loan at {team_name} today."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Bolzano has accepted your offer for Simon Dalvai.
+#. You can now offer a contract to the player.
+#: src/classes/email/emails.gd:924
+msgctxt "Men"
+msgid ""
+"{team_name} has accepted your offer for {player_name}.\n"
+"You can now offer a contract to the player."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Bolzano has accepted your offer for Fernanda Lopez.
+#. You can now offer a contract to the player.
+#: src/classes/email/emails.gd:933
+msgctxt "Women"
+msgid ""
+"{team_name} has accepted your offer for {player_name}.\n"
+"You can now offer a contract to the player."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The offer for Simon Dalvai has been declined, but you can retry.
+#: src/classes/email/emails.gd:942
+msgctxt "Men"
+msgid "The offer for {player_name} has been declined, but you can retry."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The offer for Fernanda Lopez has been declined, but you can retry.
+#: src/classes/email/emails.gd:949
+msgctxt "Women"
+msgid "The offer for {player_name} has been declined, but you can retry."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The offer for Simon Dalvai has been rejected. No other offer can be made.
+#: src/classes/email/emails.gd:957
+msgctxt "Men"
+msgid "The offer for {player_name} has been rejected. No other offer can be made."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The offer for Fernanda Lopez has been rejected. No other offer can be made.
+#: src/classes/email/emails.gd:964
+msgctxt "Women"
+msgid "The offer for {player_name} has been rejected. No other offer can be made."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The offer for Simon Dalvai can't be accepted by Bolzano.
+#. The team does not have enough players, if another player is sold.
+#: src/classes/email/emails.gd:973
+msgctxt "Men"
+msgid ""
+"The offer for {player_name} can't be accepted by {team_name}.\n"
+"The team does not have enough players, if another player is sold."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The offer for Fernanda Lopez can't be accepted by Bolzano.
+#. The team does not have enough players, if another player is sold.
+#: src/classes/email/emails.gd:982
+msgctxt "Women"
+msgid ""
+"The offer for {player_name} can't be accepted by {team_name}.\n"
+"The team does not have enough players, if another player is sold."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The player Simon Dalvai finds your team is too weak.
+#: src/classes/email/emails.gd:991
+msgctxt "Men"
+msgid "The player {player_name} finds your team is too weak."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The player Fernanda Lopez finds your team is too weak.
+#: src/classes/email/emails.gd:995
+msgctxt "Women"
+msgid "The player {player_name} finds your team is too weak."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The player Simon Dalvai does not want to join a lower league.
+#: src/classes/email/emails.gd:1000
+msgctxt "Men"
+msgid "The player {player_name} does not want to join a lower league."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The player Fernanda Lopez does not want to join a lower league.
+#: src/classes/email/emails.gd:1004
+msgctxt "Women"
+msgid "The player {player_name} does not want to join a lower league."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The player Simon Dalvai is retiring at the end of the current contract.
+#: src/classes/email/emails.gd:1009
+msgctxt "Men"
+msgid "The player {player_name} is retiring at the end of the current contract."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The player Fernanda Lopez is retiring at the end of the current contract.
+#: src/classes/email/emails.gd:1013
+msgctxt "Women"
+msgid "The player {player_name} is retiring at the end of the current contract."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your player Simon Dalvai finds Bolzano is too weak and rejected the offer.
+#: src/classes/email/emails.gd:1018
+msgctxt "Men"
+msgid "Your player {player_name} finds {team_name} is too weak and rejected the offer."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Your player Fernanda Lopez finds Bolzano is too weak and rejected the offer.
+#: src/classes/email/emails.gd:1025
+msgctxt "Women"
+msgid "Your player {player_name} finds {team_name} is too weak and rejected the offer."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your player Simon Dalvai has rejected the offer from Bolzano.
+#. He doesn't want to join a lower league.
+#: src/classes/email/emails.gd:1034
+msgctxt "Men"
+msgid ""
+"Your player {player_name} has rejected the offer from {team_name}.\n"
+"He doesn't want to join a lower league."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your player Fernanda Lopez has rejected the offer from Bolzano.
+#. He doesn't want to join a lower league.
+#: src/classes/email/emails.gd:1043
+msgctxt "Women"
+msgid ""
+"Your player {player_name} has rejected the offer from {team_name}.\n"
+"She doesn't want to join a lower league."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your player Simon Dalvai has rejected the offer from Bolzano.
+#. He doesn't want to join a lower league.
+#: src/classes/email/emails.gd:1053
+msgctxt "Men"
+msgid ""
+"Your player {player_name} has rejected the offer from {team_name}.\n"
+"He is retiring at the end of the season."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Your player Fernanda Lopez has rejected the offer from Bolzano.
+#. She doesn't want to join a lower league.
+#: src/classes/email/emails.gd:1062
+msgctxt "Women"
+msgid ""
+"Your player {player_name} has rejected the offer from {team_name}.\n"
+"She is retiring at the end of the season."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Your offer for Simon Dalvai has been rejected, because another offer was successful.
+#: src/classes/email/emails.gd:1071
+msgctxt "Men"
+msgid "Your offer for {player_name} has been rejected, because another offer was successful."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Your offer for Fernanda Lopez has been rejected, because another offer was successful.
+#: src/classes/email/emails.gd:1078
+msgctxt "Women"
+msgid "Your offer for {player_name} has been rejected, because another offer was successful."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The offer for Simon Dalvai has expired.
+#: src/classes/email/emails.gd:1086
+msgctxt "Men"
+msgid "The offer for {player_name} has expired."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The offer for Fernanda Lopez has expired.
+#: src/classes/email/emails.gd:1090
+msgctxt "Women"
+msgid "The offer for {player_name} has expired."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai will join your team on 01/07/2029.
+#: src/classes/email/emails.gd:1095
+msgctxt "Men"
+msgid "{player_name} will join your team on {transfer_date}."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez will join your team on 01/07/2029.
+#: src/classes/email/emails.gd:1099
+msgctxt "Women"
+msgid "{player_name} will join your team on {transfer_date}."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai was successful transferred to Bolzano.
+#: src/classes/email/emails.gd:1104
+msgctxt "Men"
+msgid "{player_name} was successfully transferred to {team_name}."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez was successful transferred to Bolzano.
+#: src/classes/email/emails.gd:1108
+msgctxt "Women"
+msgid "{player_name} was successfully transferred to {team_name}."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: Simon Dalvai was successfully transferred to your team.
+#: src/classes/email/emails.gd:1113
+msgctxt "Men"
+msgid "{player_name} was successfully transferred to your team."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: Fernanda Lopez was successfully transferred to your team.
+#: src/classes/email/emails.gd:1117
+msgctxt "Women"
+msgid "{player_name} was successfully transferred to your team."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The contract of Simon Dalvai expired today and is a free agent now.
+#: src/classes/email/emails.gd:1122
+msgctxt "Men"
+msgid "The contract of {player_name} expired today and is a free agent now."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The contract of Fernanda Lopez expired today and is a free agent now.
+#: src/classes/email/emails.gd:1126
+msgctxt "Women"
+msgid "The contract of {player_name} expired today and is a free agent now."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The contract of the following players are expiring soon:
+#. {player_list}
+#. Offer them a new contract or let it expire and they will become free agents.)
+#: src/classes/email/emails.gd:1133
+msgctxt "Men"
+msgid ""
+"The contract of the following players are expiring soon:\n"
+"{player_list}\n"
+"Offer them a new contract or let it expire and they will become free agents."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The contract of the following players are expiring soon:
+#. {player_list}
+#. Offer them a new contract or let it expire and they will become free agents.)
+#: src/classes/email/emails.gd:1144
+msgctxt "Women"
+msgid ""
+"The contract of the following players are expiring soon:\n"
+"{player_list}\n"
+"Offer them a new contract or let it expire and they will become free agents."
+msgstr ""
+
+#. TRANSLATORS: For men.
+#. Example: The player Dalvai was injured and will be out for at least 90 days.
+#: src/classes/email/emails.gd:1154
+msgctxt "Men"
+msgid "The player {player_name} was injured and will be out for at least {duration} days."
+msgstr ""
+
+#. TRANSLATORS: For women.
+#. Example: The Fernanda Lopez was injured and will be out for at least 90 days.
+#: src/classes/email/emails.gd:1161
+msgctxt "Women"
+msgid "The player {player_name} was injured and will be out for at least {duration} days."
+msgstr ""
+
+#: src/classes/email/emails.gd:1168
+msgid ""
+"This email got probably lost during updates of the game, sorry!\n"
+"If this happens frequently let me know at 99managers.org/bugs"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:108
+msgid "Unable to read file."
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:110
+msgid "Invalid csv format."
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:112
+msgid "File too big. Max file size is {file_size}"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:114
+msgid "File has non valid characters."
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:116
+msgid "Wrong amount of headers in first line, expected {header_size}"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:118
+msgid "Wrong format of headers in first line, expected {headers}"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:120
+msgid "No valid league was found in file."
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:122
+msgid "League {league_name} has less than 8 teams."
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:124
+msgid "Nation {nation_name} has wrong format"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:126
+msgid "Nation {nation_name} not found"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:128
+msgid "League {league_name} has more than 20 teams."
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:130
+msgid "League with no name defined in line {line_number}"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:132
+msgid "Team with no name defined in line {line_number}"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:134
+msgid "Undefined error occurred."
+msgstr ""
+
+#. TRANSLATORS: 2 letter abbreviation for goalkeeper
+#: src/classes/l10n/l10n.gd:142
+#: src/ui_components/visual_formation/position_label/position_label.tscn
+msgid "GK"
+msgstr ""
+
+#. TRANSLATORS: 2 letter abbreviation for defender
+#: src/classes/l10n/l10n.gd:145
+msgid "DE"
+msgstr ""
+
+#. TRANSLATORS: 2 letter abbreviation for wing left
+#: src/classes/l10n/l10n.gd:148
+msgid "WL"
+msgstr ""
+
+#. TRANSLATORS: 2 letter abbreviation for wing right
+#: src/classes/l10n/l10n.gd:151
+msgid "WR"
+msgstr ""
+
+#. TRANSLATORS: 2 letter abbreviation for pivot
+#: src/classes/l10n/l10n.gd:154
+msgid "PI"
+msgstr ""
+
+#. TRANSLATORS: 2 letter abbreviation for universal
+#: src/classes/l10n/l10n.gd:157
+msgid "UN"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:164
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/profiles/player_profile/attributes_view/attributes_view.tscn
+msgid "Goalkeeper"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:166
+msgid "Defender"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:168
+msgid "Wing left"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:170
+msgid "Wing right"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:172
+msgid "Pivot"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:174
+msgid "Universal"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:200
+msgctxt "ManagerTarget"
+msgid "Excellent"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:202
+msgctxt "ManagerTarget"
+msgid "Good"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:204
+msgctxt "ManagerTarget"
+msgid "Insufficient"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:206
+msgctxt "ManagerTarget"
+msgid "Fail"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:221
+msgid "Auto save weekly"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:222
+msgid "Auto save monthly"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:223
+msgid "Auto save after matches"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:224
+msgid "Manual save"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:228
+msgid "Men"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:229
+msgid "Women"
+msgstr ""
+
+#. TRANSLATORS: Player team role
+#: src/classes/l10n/l10n.gd:235
+msgid "Key player"
+msgstr ""
+
+#. TRANSLATORS: Player team role
+#: src/classes/l10n/l10n.gd:237
+msgid "Rotation player"
+msgstr ""
+
+#. TRANSLATORS: Player team role
+#: src/classes/l10n/l10n.gd:239
+msgid "Reserve player"
+msgstr ""
+
+#. TRANSLATORS: Player team role
+#: src/classes/l10n/l10n.gd:241
+msgid "Future star"
+msgstr ""
+
+#. TRANSLATORS: Player team role
+#: src/classes/l10n/l10n.gd:243
+msgid "Youth player"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:244
+msgid "Not defined"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:249
+msgid "Mouse and keyboard"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:250
+msgid "Joypad"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:251
+msgid "Touchscreen"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:255
+msgid "Highlights"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:256
+msgid "Goals only"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:257
+msgid "Never slow down"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:261
+msgid "January"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:262
+msgid "February"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:263
+msgid "March"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:264
+msgid "April"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:265
+msgid "May"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:266
+msgid "June"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:267
+msgid "July"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:268
+msgid "August"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:269
+msgid "September"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:270
+msgid "October"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:271
+msgid "November"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:272
+msgid "December"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:276
+msgid "Single match"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:277
+msgid "Two legged match"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:281
+msgid "Not started"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:282
+#: src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+msgid "Round of 64"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:283
+#: src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+msgid "Round of 32"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:284
+#: src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+msgid "Round of 16"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:285
+#: src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+msgid "Quarterfinals"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:286
+#: src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+msgid "Semifinals"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:287
+#: src/ui_components/visual_competitions/visual_knockout/visual_knockout.tscn
+msgid "Final"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:288
+msgid "Over"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:292
+msgid "Defensive"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:293
+#: src/classes/l10n/l10n.gd:299
+msgid "Balanced"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:294
+msgid "Offensive"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:298
+msgid "Moderate"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:300
+msgid "Aggressive"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:304
+#: src/classes/transfers/offer.gd:164
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Loan"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:305
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Buy"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:306
+#: src/classes/transfers/offer.gd:166
+#: src/ui_components/profiles/player_profile/player_profile.gd:32
+msgid "Contract"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:311
+msgid "Nothing set"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:312
+msgid "For sale"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:313
+msgid "For loan"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:314
+msgid "Not for sale"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:315
+#: src/screens/dashboard/dashboard.gd:680
+msgid "Free agent"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:320
+#: src/classes/person/staff/manager/manager_target.gd:119
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:549
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+#: src/screens/editor/world_editor/world_editor.gd:98
+#: src/ui_components/jobs_view/job_offer_entry/job_offer_entry.tscn
+#: src/ui_components/player_list/player_list.gd:148
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "League"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:321
+#: src/ui_components/visual_competitions/visual_competitions.gd:153
+#: src/ui_components/visual_competitions/visual_table/visual_table.gd:52
+msgid "Playoffs"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:322
+#: src/ui_components/visual_competitions/visual_competitions.gd:160
+#: src/ui_components/visual_competitions/visual_table/visual_table.gd:58
+msgid "Playouts"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:323
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "National cup"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:324
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Continental cup"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:325
+#: src/utils/logic/competition_util.gd:77
+msgid "Intercontinental cup"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:326
+#: src/screens/match_screen/futsal/match_overview/match_overview.tscn
+#: src/utils/data/data.gd:134
+msgid "Friendly matches"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:327
+#: src/ui_components/team_info/team_info.gd:40
+msgid "Undefined"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:332
+msgid "No injury"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:333
+msgid "Minor injury"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:334
+msgid "Moderate injury"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:335
+msgid "Serious injury"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:340
+msgctxt "Settings"
+msgid "Gameplay"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:341
+msgctxt "Settings"
+msgid "Match"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:342
+msgctxt "Settings"
+msgid "Interface"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:343
+msgctxt "Settings"
+msgid "Audio"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:344
+msgctxt "Settings"
+msgid "Input"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:345
+msgctxt "Settings"
+msgid "Editor"
+msgstr ""
+
+#. TRANSLATORS: Speed of match simulation
+#: src/classes/l10n/l10n.gd:350
+msgctxt "MatchScreen"
+msgid "1x"
+msgstr ""
+
+#. TRANSLATORS: Speed of match simulation
+#: src/classes/l10n/l10n.gd:352
+msgctxt "MatchScreen"
+msgid "2x"
+msgstr ""
+
+#. TRANSLATORS: Speed of match simulation
+#: src/classes/l10n/l10n.gd:354
+msgctxt "MatchScreen"
+msgid "3x"
+msgstr ""
+
+#. TRANSLATORS: Speed of match simulation
+#: src/classes/l10n/l10n.gd:356
+msgctxt "MatchScreen"
+msgid "4x"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:361
+msgctxt "ManagerTarget"
+msgid "Low"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:362
+msgctxt "ManagerTarget"
+msgid "Medium"
+msgstr ""
+
+#: src/classes/l10n/l10n.gd:363
+msgctxt "ManagerTarget"
+msgid "High"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:123
+msgctxt "Injury"
+msgid "Ankle"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:126
+msgctxt "Injury"
+msgid "Knee"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:129
+msgctxt "Injury"
+msgid "Arm"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:132
+msgctxt "Injury"
+msgid "Hip"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:135
+msgctxt "Injury"
+msgid "Hand"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:138
+msgctxt "Injury"
+msgid "Head"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:141
+msgctxt "Injury"
+msgid "Shoulder"
+msgstr ""
+
+#. TRANSLATORS: Injury type
+#: src/classes/person/player/injury.gd:144
+msgctxt "Injury"
+msgid "Back"
+msgstr ""
+
+#. TRANSLATORS: Injury time period
+#. Example: Between 30 and 90 days
+#: src/classes/person/player/injury.gd:156
+msgid "Between {min_days} and {max_days} days."
+msgstr ""
+
+#. TRANSLATORS: Player morale, for men
+#: src/classes/person/player/player.gd:235
+msgctxt "Men"
+msgid "Happy"
+msgstr ""
+
+#. TRANSLATORS: Player morale, for women
+#: src/classes/person/player/player.gd:237
+msgctxt "Women"
+msgid "Happy"
+msgstr ""
+
+#. TRANSLATORS: Player morale, for men
+#: src/classes/person/player/player.gd:242
+msgctxt "Men"
+msgid "Good"
+msgstr ""
+
+#. TRANSLATORS: Player morale, for women
+#: src/classes/person/player/player.gd:244
+msgctxt "Women"
+msgid "Good"
+msgstr ""
+
+#: src/classes/person/player/player.gd:249
+msgctxt "Men"
+msgid "Bad"
+msgstr ""
+
+#. TRANSLATORS: Player morale, for women
+#: src/classes/person/player/player.gd:251
+msgctxt "Women"
+msgid "Bad"
+msgstr ""
+
+#. TRANSLATORS: Player morale
+#: src/classes/person/player/player.gd:255
+msgctxt "Men"
+msgid "Worst"
+msgstr ""
+
+#. TRANSLATORS: Player morale, for women
+#: src/classes/person/player/player.gd:257
+msgctxt "Women"
+msgid "Worst"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:121
+msgid "Cup"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:123
+msgid "Player morale"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:125
+#: src/ui_components/visual_management/visual_management.gd:30
+msgid "Finances"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:127
+msgid "Team prestige"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:137
+msgid "Don't get directly relegated"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:139
+msgid "Stay in safe zone"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:141
+msgid "Reach the playoffs"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:143
+msgid "Win the league"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:147
+msgid "Be competitive"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:149
+msgid "Reach quarter finals"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:151
+msgid "Reach semi finals"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:153
+msgid "Win the cup"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:157
+msgid "Keep or improve player morale"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:159
+msgid "Improve player morale"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:163
+msgid "Keep or increase balance"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:165
+msgid "Increase balance"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:169
+msgid "Keep or increase team prestige"
+msgstr ""
+
+#: src/classes/person/staff/manager/manager_target.gd:171
+msgid "Increase team prestige"
+msgstr ""
+
+#: src/classes/team/team.gd:69
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/editor/data_pack_editor/data_pack_editor.gd:215
+#: src/screens/editor/team_editor/team_editor.gd:268
+#: src/ui_components/team_info/team_info.tscn
+msgid "Stadium"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:137
+msgid "First offer negotiations"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:139
+msgid "Declined"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:141
+msgid "Contract negotiation"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:143
+msgid "Waiting for team confirmation"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:145
+msgid "Future transfer pending"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:147
+msgid "Waiting for finalization"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:149
+msgid "Rejected"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:151
+msgid "Expired"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:153
+msgid "Completed"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:162
+msgid "Transfer"
+msgstr ""
+
+#: src/classes/transfers/offer.gd:167
+msgid "Undefined offer. Please report bug"
+msgstr ""
+
+#: src/screens/about/about.gd:18
+#: src/screens/about/about.tscn
+#: src/screens/menu/menu.tscn
+msgid "About"
+msgstr ""
+
+#: src/screens/about/about.gd:19
+msgid "Changelog"
+msgstr ""
+
+#: src/screens/about/about.gd:20
+msgid "Contributors"
+msgstr ""
+
+#: src/screens/about/about.gd:21
+msgid "Licenses and Credits"
+msgstr ""
+
+#: src/screens/about/about.tscn
+msgid "A futsal management game with a 2D match engine and integrated editor."
+msgstr ""
+
+#: src/screens/about/about.tscn
+#: src/screens/menu/menu.tscn
+msgid "Proudly libre software."
+msgstr ""
+
+#: src/screens/about/about.tscn
+msgid ""
+"99Managers is a sports management game, and this is the Futsal Edition, the first in the series.\n"
+"\n"
+"Run real futsal matches with a real-time 2D match engine and take full control with the in-game editor. Customize players, teams, and competitions. And since it’s open source, you can get the full source code and make it yours.\n"
+"\n"
+"2D match engine\n"
+"- Watch full matches or just the highlights\n"
+"- Influence outcomes by changing players and tactics\n"
+"- Simulate matches and get final results instantly\n"
+"\n"
+"Data pack editor\n"
+"- Create custom data packs and share them with others\n"
+"- Customize competitions, and build your own leagues and cups\n"
+"- Create teams, use logos, and edit player attributes\n"
+"\n"
+"Join the community\n"
+"- Because your feedback matters\n"
+"- Report bugs\n"
+"- Improve translations\n"
+"- Contribute fixes and features\n"
+"\n"
+"Made with Godot Engine 4 and much love <3"
+msgstr ""
+
+#: src/screens/about/about.tscn
+#: src/screens/datapack_screen/data_pack_screen.tscn
+#: src/screens/editor/editor.tscn
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/screens/settings/settings.tscn
+#: src/screens/setup/setup_game/setup_game.tscn
+#: src/screens/setup/setup_manager/setup_manager.tscn
+#: src/screens/setup/setup_team/setup_team.tscn
+msgctxt "NavigationAction"
+msgid "Back"
+msgstr ""
+
+#: src/screens/about/contributors/contributors.tscn
+msgid "Code contributors"
+msgstr ""
+
+#: src/screens/about/contributors/contributors.tscn
+msgid "Translation contributors"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Game License"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid ""
+"This game is Open Source and released under the AGPL-v3-or-later license. This means you can do many things you normally can't, like studying, modifying and sharing the code.\n"
+"I hope this inspires more game developers to open their games!"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Full license text"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Source code"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid ""
+"The source code of the game is available online as a git repository.\n"
+"Happy hacking!"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Code Repository"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Trademark"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Full trademark notice"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Godot Engine Licenses"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid ""
+"This game was built using the Godot Engine, that is released under the MIT license.\n"
+"The Godot Engine builds on top of other Open Source projects. You can read the full license with all third party licenses here."
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Full Godot license text"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "Credits"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid ""
+"This game uses assets like fonts, audio or icons from other kind people, that shared their hard work with a open license. Thanks to all <3\n"
+"You can find all used assets, their license and creators here."
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "All credits"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "This game uses the FSFE REUSE tool and format. It makes licensing easy for humans and machines alike. Thanks for this great tool!"
+msgstr ""
+
+#: src/screens/about/license/license.tscn
+msgid "More about REUSE"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:108
+#: src/screens/dashboard/dashboard.gd:871
+#: src/screens/dashboard/dashboard.tscn
+msgid "Next match"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:109
+#: src/screens/dashboard/dashboard.gd:869
+msgid "Next day"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:317
+msgid "Player has retired"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:318
+msgid "The player has retired and is no longer available in the database."
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:696
+#: src/screens/dashboard/dashboard.gd:698
+#: src/screens/dashboard/dashboard.tscn
+msgid "Email"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:711
+msgid "Demo version finished."
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:712
+msgid ""
+"I hope you enjoyed the demo!\n"
+"To continue playing, the full version is required or a new season can be started."
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:733
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.gd:155
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:252
+#: src/screens/editor/league_editor/league_editor.gd:86
+#: src/screens/editor/league_editor/league_editor.gd:109
+#: src/screens/editor/league_editor/league_editor.gd:122
+#: src/screens/editor/nation_editor/nation_editor.gd:65
+#: src/screens/editor/nation_editor/nation_editor.gd:94
+#: src/screens/editor/team_editor/team_editor.gd:363
+#: src/screens/main/dialogs/dialogs.gd:16
+#: src/screens/main/dialogs/dialogs.gd:23
+#: src/screens/main/dialogs/dialogs.gd:32
+#: src/screens/main/dialogs/dialogs.gd:38
+#: src/screens/main/dialogs/dialogs.gd:47
+#: src/screens/main/dialogs/dialogs.gd:53
+#: src/screens/save_games_screen/save_games_screen.gd:263
+#: src/screens/save_games_screen/save_games_screen.gd:275
+#: src/ui_components/data/export_dialog/export_dialog.gd:119
+#: src/ui_components/data/export_dialog/export_dialog.gd:127
+#: src/ui_components/data/import_dialog/import_dialog.gd:69
+#: src/ui_components/data/import_dialog/import_dialog.gd:77
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:54
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:64
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:109
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:119
+msgid "Error"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:734
+msgid "Formation is not valid."
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:861
+msgid "Next season"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:865
+msgid "Match day"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:880
+msgid "Weekly saving the game"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:886
+msgid "Monthly saving the game"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:914
+msgid "Save the game before exiting?"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:923
+msgid "Save the game now?"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:927
+msgid "Saving game"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.gd:934
+msgid "Saving game and exiting to menu"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/match_screen/futsal/match_screen.tscn
+msgid "Dashboard"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Calendar"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Competitions"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/ui_components/visual_formation/visual_formation.tscn
+msgid "Formation"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:579
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+#: src/screens/editor/nation_editor/nation_editor.gd:110
+#: src/screens/editor/world_editor/world_editor.gd:114
+#: src/ui_components/jobs_view/job_offer_entry/job_offer_entry.tscn
+#: src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.tscn
+#: src/ui_components/player_list/player_list.gd:135
+#: src/ui_components/player_list/player_list.gd:685
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Team"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/ui_components/base/search_line_edit/search_line_edit.tscn
+msgid "Search"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Transferlist"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Watchlist"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Management"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Jobs"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Editor"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/editor/team_editor/team_editor.gd:81
+#: src/screens/editor/team_editor/team_editor.gd:85
+#: src/ui_components/profiles/team_profile/team_profile.gd:31
+#: src/ui_components/profiles/team_profile/team_profile.gd:35
+#: src/ui_components/team_view/team_view.gd:38
+#: src/ui_components/team_view/team_view.gd:48
+msgid "Info"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/screens/menu/menu.tscn
+msgid "Settings"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Save Game"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/save_games_screen/save_games_screen.tscn
+msgid "Menu"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Next Match"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/main/loading_screen/loading_screen.tscn
+msgid "Stop"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "How to play next match?"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/editor/league_picker/league_picker.tscn
+#: src/screens/editor/team_picker/team_picker.tscn
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+#: src/ui_components/base/confirm_dialog/default_confirm_dialog.tscn
+#: src/ui_components/data/export_dialog/export_dialog.tscn
+msgid "Cancel"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Instant result"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+msgid "Play match"
+msgstr ""
+
+#: src/screens/dashboard/dashboard.tscn
+#: src/screens/match_screen/futsal/match_screen.gd:565
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/screens/menu/menu.tscn
+#: src/screens/setup/setup_game/setup_game.tscn
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Continue"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+msgid "new"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+msgid "Start year"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Leagues"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Teams (with logo)"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Players (with image)"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+msgid "Last modification"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Created"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Version"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Path can be copied with Ctrl+A -> Ctrl+C"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/ui_components/jobs_view/job_offer_entry/job_offer_entry.tscn
+msgid "Select"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+msgid "Edit"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Copy"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+#: src/ui_components/data/export_dialog/export_dialog.gd:112
+#: src/ui_components/data/export_dialog/export_dialog.tscn
+msgid "Export"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_entry/data_pack_entry.tscn
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:168
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:203
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:603
+#: src/screens/editor/league_editor/league_editor.gd:95
+#: src/screens/editor/league_editor/team_row/team_row.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+#: src/screens/editor/nation_editor/nation_editor.gd:69
+#: src/screens/editor/nation_editor/nation_editor.gd:138
+#: src/screens/editor/player_editor/player_editor.gd:306
+#: src/screens/editor/team_editor/team_editor.gd:193
+#: src/screens/editor/team_editor/team_editor.gd:211
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Delete"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.gd:47
+msgid "Default Data Packs"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.gd:47
+msgid "Custom Data Packs"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.gd:113
+msgid "Delete Data Pack"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.gd:114
+msgid "Are you sure you want delete?"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.gd:156
+msgid "Select a valid Data Pack."
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.tscn
+#: src/screens/save_games_screen/save_games_screen.tscn
+#: src/ui_components/data/import_dialog/import_dialog.tscn
+msgid "Import"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.tscn
+msgid "Create new"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_list/data_pack_list.tscn
+msgid "Create or import a custom data pack for a more immersive experience."
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_screen.gd:29
+#: src/screens/setup/setup_game/setup_game.gd:53
+msgid "Loading Data Pack"
+msgstr ""
+
+#: src/screens/datapack_screen/data_pack_screen.tscn
+#: src/screens/menu/menu.tscn
+msgid "Data Pack Editor"
+msgstr ""
+
+#: src/screens/editor/continent_editor/continent_editor.gd:44
+#: src/screens/save_games_screen/save_games_screen.gd:154
+#: src/ui_components/visual_formation/visual_formation.gd:463
+msgid "Confirm deletion"
+msgstr ""
+
+#: src/screens/editor/continent_editor/continent_editor.gd:45
+#: src/screens/save_games_screen/save_games_screen.gd:155
+#: src/ui_components/visual_formation/visual_formation.gd:464
+msgid "Are you sure you want to delete?"
+msgstr ""
+
+#: src/screens/editor/continent_editor/continent_editor.gd:56
+#: src/screens/editor/continent_editor/continent_editor.tscn
+msgid "Create continental cup"
+msgstr ""
+
+#: src/screens/editor/continent_editor/continent_editor.gd:58
+msgid "Delete continental cup"
+msgstr ""
+
+#: src/screens/editor/cup_editor/cup_editor.tscn
+msgid "Cup Name"
+msgstr ""
+
+#: src/screens/editor/cup_editor/cup_editor.tscn
+msgid "Knockout stages matches"
+msgstr ""
+
+#: src/screens/editor/cup_editor/cup_editor.tscn
+msgid "Final match"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.gd:140
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Delete all players"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.gd:141
+msgid "Confirm deletion all players?"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.gd:160
+msgid "Generating players"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/ui_components/player_comparison_view/player_comparison_column/player_comparison_column.tscn
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/player_list_header/player_list_header.tscn
+msgid "Name"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+#: src/ui_components/info/info.tscn
+msgid "Data Pack Name"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Id"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+#: src/ui_components/path_info/path_info.tscn
+msgid "Path"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Season start year"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Note: Changing start year with existing players, will update all existing dates like birthdays."
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "League Type"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Note: Delete all existing players to change league type."
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Randomize all teams"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Generate all players"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Randomize all teams prestige"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Randomize all teams style"
+msgstr ""
+
+#: src/screens/editor/data_pack_editor/data_pack_editor.tscn
+msgid "Update stadium name for all teams"
+msgstr ""
+
+#: src/screens/editor/editor.gd:543
+#: src/screens/editor/editor.tscn
+msgid "Save Data Pack"
+msgstr ""
+
+#: src/screens/editor/editor.gd:544
+msgid "Save Data Pack before exit?"
+msgstr ""
+
+#: src/screens/editor/editor.tscn
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/ui_components/profiles/player_profile/player_profile.gd:32
+msgid "Overview"
+msgstr ""
+
+#: src/screens/editor/editor.tscn
+msgid "Select nations"
+msgstr ""
+
+#: src/screens/editor/editor.tscn
+msgid "All Players"
+msgstr ""
+
+#: src/screens/editor/editor.tscn
+msgid "Team logos"
+msgstr ""
+
+#: src/screens/editor/editor.tscn
+msgid "Player images"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:169
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:204
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:604
+msgid "Confirm deletion?"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:252
+msgid "Open a directory with images first."
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:256
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "Assign all"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.gd:257
+msgid "This will assign all images directly. Proceed?"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "Change directory"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "Open directory with images"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "Next"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "Remove all"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "All"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "No image"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "With image"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+msgid "Open a Directory"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/image_bulk_editor.tscn
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Open a File"
+msgstr ""
+
+#: src/screens/editor/image_bulk_editor/player_image_button/player_image_button.tscn
+#: src/ui_components/offer_list_view/transfer_state_list/transfer_state_entry.tscn
+#: src/ui_components/player_comparison_view/player_comparison_column/player_comparison_column.tscn
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+msgid "Age"
+msgstr ""
+
+#. TRANSLATORS: Example: Every league needs at least 6 Teams.
+#: src/screens/editor/league_editor/league_editor.gd:88
+#: src/screens/editor/league_editor/league_editor.gd:111
+#: src/screens/editor/team_editor/team_editor.gd:365
+msgid "Every league needs at least {amount} Teams."
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.gd:96
+#: src/screens/editor/nation_editor/nation_editor.gd:70
+#: src/screens/editor/nation_editor/nation_editor.gd:139
+#: src/screens/editor/player_editor/player_editor.gd:307
+msgid "Confirm deletion of {name}?"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.gd:122
+msgid "Team name cannot be empty."
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+#: src/screens/editor/nation_editor/nation_editor.tscn
+msgid "League Name"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+msgid "Teams"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+msgid "Direct Relegation"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+msgid "Direct Promotion"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+msgid "Playoff Teams"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/nation_editor/league_row/league_row.tscn
+msgid "Playout Teams"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+msgid "Price money"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+#: src/screens/editor/league_editor/team_row/team_row.tscn
+#: src/screens/editor/team_editor/team_editor.tscn
+#: src/ui_components/team_info/team_info.tscn
+msgid "Team Name"
+msgstr ""
+
+#: src/screens/editor/league_editor/league_editor.tscn
+msgid "Add Team"
+msgstr ""
+
+#: src/screens/editor/league_editor/team_row/team_row.gd:44
+msgid "Players"
+msgstr ""
+
+#: src/screens/editor/league_editor/team_row/team_row.tscn
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Change league"
+msgstr ""
+
+#: src/screens/editor/nation_editor/nation_editor.gd:65
+msgid "A nation needs at least 1 league."
+msgstr ""
+
+#: src/screens/editor/nation_editor/nation_editor.gd:94
+msgid "League name cannot be empty."
+msgstr ""
+
+#: src/screens/editor/nation_editor/nation_editor.gd:150
+#: src/screens/editor/nation_editor/nation_editor.tscn
+msgid "Create national cup"
+msgstr ""
+
+#: src/screens/editor/nation_editor/nation_editor.gd:152
+msgid "Delete national cup"
+msgstr ""
+
+#: src/screens/editor/nation_editor/nation_editor.tscn
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+msgid "Nation"
+msgstr ""
+
+#: src/screens/editor/nation_editor/nation_editor.tscn
+msgid "Add League"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.gd:223
+msgid "Update attributes"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.gd:224
+msgid "Do you want to update the attributes to reflect the new position?"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.gd:361
+#: src/screens/editor/team_editor/team_editor.gd:342
+msgid "Remove custom image"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.gd:363
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/screens/editor/team_editor/team_editor.gd:344
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Load custom image"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "First name"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Surname"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Full name"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Common name"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Common name (known as)"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/ui_components/player_list/player_list.gd:173
+msgid "Nationality"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+msgid "Birth date"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Injury resistance"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Foot ability"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/ui_components/profiles/player_profile/info_view/info_view.gd:52
+msgid "Left"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/ui_components/profiles/player_profile/info_view/info_view.gd:52
+msgid "Right"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Skintone"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Hair color"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Eyes color"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Preferred shirt number"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Randomize Attributes"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+#: src/screens/editor/team_editor/team_editor.tscn
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+msgid "Prestige"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Potential"
+msgstr ""
+
+#: src/screens/editor/player_editor/player_editor.tscn
+msgid "Delete Player"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:81
+#: src/ui_components/profiles/team_profile/team_profile.gd:31
+#: src/ui_components/team_view/team_view.gd:34
+msgctxt "Women"
+msgid "Players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:81
+#: src/ui_components/profiles/team_profile/team_profile.gd:31
+#: src/ui_components/team_view/team_view.gd:35
+msgctxt "Women"
+msgid "Second team players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:85
+#: src/ui_components/profiles/team_profile/team_profile.gd:35
+#: src/ui_components/team_view/team_view.gd:44
+msgctxt "Men"
+msgid "Players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:85
+#: src/ui_components/profiles/team_profile/team_profile.gd:35
+#: src/ui_components/team_view/team_view.gd:45
+msgctxt "Men"
+msgid "Second team players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:188
+msgctxt "Men"
+msgid "Confirm deletion of team players?"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:190
+msgctxt "Women"
+msgid "Confirm deletion of team players?"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:206
+msgctxt "Men"
+msgid "Confirm deletion of second team players?"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.gd:208
+msgctxt "Women"
+msgid "Confirm deletion of second team players?"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Randomize properties"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Three letter name"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+#: src/ui_components/team_info/team_info.tscn
+msgid "Budget"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Set initial budget manually"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Stadium Name"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Use Team Name"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+#: src/ui_components/visual_stadium/visual_stadium.gd:62
+msgid "Year built"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Randomize style"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Generate Players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Generate single player"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Delete Players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Generate Youth Players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_editor.tscn
+msgid "Delete Youth Players"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+msgid "Half"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+msgid "Squares"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+msgid "Stripes"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+msgid "Empty"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+msgid "Angle"
+msgstr ""
+
+#: src/screens/editor/team_editor/team_style_editor/team_style_editor.tscn
+msgid "Scale"
+msgstr ""
+
+#: src/screens/editor/team_picker/team_picker.tscn
+msgid "Change team"
+msgstr ""
+
+#: src/screens/editor/world_editor/world_editor.gd:85
+msgid "Delete nation"
+msgstr ""
+
+#: src/screens/editor/world_editor/world_editor.gd:86
+msgid "Deleting a nation deletes also leagues, teams and players. Proceed?"
+msgstr ""
+
+#: src/screens/editor/world_editor/world_editor.tscn
+msgid "Only active nations"
+msgstr ""
+
+#: src/screens/main/dialogs/dialogs.gd:17
+#: src/screens/main/dialogs/dialogs.gd:24
+msgid "The maximum team amount is already reached."
+msgstr ""
+
+#: src/screens/main/dialogs/dialogs.gd:33
+msgctxt "Women"
+msgid "The maximum player amount is already reached."
+msgstr ""
+
+#: src/screens/main/dialogs/dialogs.gd:39
+msgctxt "Men"
+msgid "The maximum player amount is already reached."
+msgstr ""
+
+#: src/screens/main/dialogs/dialogs.gd:48
+msgctxt "Women"
+msgid "Minimum amount of players reached, no player can be deleted."
+msgstr ""
+
+#: src/screens/main/dialogs/dialogs.gd:54
+msgctxt "Men"
+msgid "Minimum amount of players reached, no player can be deleted."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/screens/main/dialogs/dialogs.gd:62
+msgctxt "Women"
+msgid "The player is currently on loan."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/screens/main/dialogs/dialogs.gd:65
+msgctxt "Men"
+msgid "The player is currently on loan."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/screens/main/dialogs/dialogs.gd:73
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:36
+msgctxt "Women"
+msgid "The player is retiring at the end of the season."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/screens/main/dialogs/dialogs.gd:78
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:41
+msgctxt "Men"
+msgid "The player is retiring at the end of the season."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/screens/main/dialogs/dialogs.gd:84
+msgctxt "Women"
+msgid "The player is retiring at the end of the current contract."
+msgstr ""
+
+#. TRANSLATORS: For men
+#. For women
+#: src/screens/main/dialogs/dialogs.gd:89
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:47
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:52
+msgctxt "Men"
+msgid "The player is retiring at the end of the current contract."
+msgstr ""
+
+#: src/screens/main/dialogs/dialogs.gd:94
+msgid "Future transfer pending."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/screens/main/dialogs/dialogs.gd:99
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:111
+msgctxt "Women"
+msgid "The player just signed a new contract recently."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/screens/main/dialogs/dialogs.gd:102
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:114
+msgctxt "Men"
+msgid "The player just signed a new contract recently."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/screens/main/dialogs/dialogs.gd:107
+msgctxt "Women"
+msgid "This player is not available for sale. The team will decline every offer."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/screens/main/dialogs/dialogs.gd:113
+msgctxt "Men"
+msgid "This player is not available for sale. The team will decline every offer."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/screens/main/dialogs/dialogs.gd:123
+msgctxt "Women"
+msgid "Player cannot be transferred."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/screens/main/dialogs/dialogs.gd:125
+msgctxt "Men"
+msgid "Player cannot be transferred."
+msgstr ""
+
+#: src/screens/main/loading_screen/loading_screen.tscn
+msgid "Loading"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.gd:484
+msgid "Saving the game after the match"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.gd:516
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Simulation"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.gd:517
+#: src/screens/match_screen/futsal/match_screen.tscn
+msgid "Do you want to simulate the whole match?"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.gd:567
+#: src/screens/match_screen/futsal/match_screen.tscn
+msgid "Pause"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.tscn
+msgid "Simulate"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.tscn
+msgid "Match has not started yet"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_screen.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Confirm"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_status/match_status.gd:67
+#: src/screens/match_screen/futsal/match_status/match_status.gd:68
+#: src/screens/match_screen/futsal/match_status/match_status.gd:96
+#: src/screens/match_screen/futsal/match_status/match_status.gd:100
+msgid "Foul committed"
+msgid_plural "Fouls committed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/screens/match_screen/futsal/match_status/match_status.tscn
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Fouls"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for 1st Period
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:23
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.tscn
+msgid "1P"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:50
+msgid "2P"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for 1st Overtime
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:54
+msgid "1O"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for 2nd Overtime
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:58
+msgid "2O"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for Full Time
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:62
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:71
+msgid "FT"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for Penalties
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.gd:65
+msgid "PE"
+msgstr ""
+
+#: src/screens/match_screen/futsal/match_status/time_indicator/time_indicator.tscn
+msgid "Period"
+msgstr ""
+
+#: src/screens/match_screen/futsal/penalties_bar/penalties_bar.tscn
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Penalties"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Feedback"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Positive"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Good job"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Exactly what I asked"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Awesome lets go!"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Neutral"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Stay calm..."
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Continue what you are doing"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Everything okay"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Negative"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "More concentration please..."
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "We need to do more"
+msgstr ""
+
+#: src/screens/match_screen/futsal/player_feedback/player_feedback.tscn
+msgid "Follow my instructions!"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Possession"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Goals"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Shots (on target)"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Shots hit post"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Passes (success)"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Passes accuracy"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Kick-ins"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Corners"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Tackles (success)"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Yellow cards"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Red cards"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Free kicks"
+msgstr ""
+
+#: src/screens/match_screen/futsal/statistics/match_stats.tscn
+msgid "Penalties 10m"
+msgstr ""
+
+#: src/screens/menu/menu.gd:92
+#: src/screens/save_games_screen/save_games_screen.gd:135
+msgid "Loading game"
+msgstr ""
+
+#: src/screens/menu/menu.gd:129
+msgid "Exit game"
+msgstr ""
+
+#: src/screens/menu/menu.gd:130
+msgid "You are exiting the game. Proceed?"
+msgstr ""
+
+#: src/screens/menu/menu.tscn
+msgid ""
+"[b]Demo version[/b]\n"
+"This demo includes all features of the full version, [b]but is limited to 1 season[/b]. After the season ends, the full version is required to continue or a new season can be started."
+msgstr ""
+
+#: src/screens/menu/menu.tscn
+msgid "New game"
+msgstr ""
+
+#: src/screens/menu/menu.tscn
+msgid "Load game"
+msgstr ""
+
+#: src/screens/menu/menu.tscn
+msgid "Exit"
+msgstr ""
+
+#: src/screens/menu/menu.tscn
+msgid "Play on a computer for the best experience."
+msgstr ""
+
+#: src/screens/menu/menu.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:265
+msgid "Goodbye!"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.gd:56
+msgid "Backup 1"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.gd:58
+msgid "Backup 2"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.gd:81
+msgid "Load backup 1"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.gd:83
+msgid "Load backup 2"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Last save"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Corrupt"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Load without integrity tests"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Force load"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Load"
+msgstr ""
+
+#: src/screens/save_games_screen/save_game_entry/save_game_entry.tscn
+msgid "Backups"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:63
+msgid "No save game found, start a new one to play."
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:129
+msgid "Loading backup 1"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:132
+msgid "Loading backup 2"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:142
+msgid "Force loading backup 1"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:145
+msgid "Force loading backup 2"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:148
+msgid "Force loading game"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:167
+msgid ""
+"The following files are corrupt or have been changed since the last save.\n"
+"\n"
+"{files_list}\n"
+"\n"
+"If this is unexpected, try to resolve the issues with the files or load a backup.\n"
+"If changes are made by you, force load to skip verification."
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:179
+msgid "Corrupt files found"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:239
+msgid "No backup"
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:240
+msgid ""
+"No backup found for this save state.\n"
+"A backup is created every time a game is saved."
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:264
+msgid "The selected path does not contain the needed files."
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.gd:276
+msgid "There was an error while importing."
+msgstr ""
+
+#: src/screens/save_games_screen/save_games_screen.tscn
+msgid "Save states"
+msgstr ""
+
+#: src/screens/settings/audio/audio_settings.tscn
+msgid "Audio"
+msgstr ""
+
+#: src/screens/settings/audio/audio_settings.tscn
+msgid "Button click sfx"
+msgstr ""
+
+#: src/screens/settings/audio/audio_settings.tscn
+msgid "Sfx volume"
+msgstr ""
+
+#: src/screens/settings/audio/audio_settings.tscn
+msgid "Referee whistle"
+msgstr ""
+
+#: src/screens/settings/audio/audio_settings.tscn
+msgid "Spectators"
+msgstr ""
+
+#: src/screens/settings/editor_settings/editor_settings.tscn
+msgid "Save game editor"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Language"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "The percentages indicate how complete the translations for each language are. Improve translations, fix errors or add new languages at [url]weblate.org[/url]"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Formatting"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Dates"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Currencies"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Number format"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Example"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Save"
+msgstr ""
+
+#: src/screens/settings/gameplay/gameplay_settings.tscn
+msgid "Save mode"
+msgstr ""
+
+#: src/screens/settings/input/input_settings.tscn
+msgid "Vim mode"
+msgstr ""
+
+#: src/screens/settings/input/input_settings.tscn
+msgid "Joypad status"
+msgstr ""
+
+#: src/screens/settings/input/input_settings.tscn
+#: src/utils/input/joypad_util.gd:30
+msgid "No joypad connected"
+msgstr ""
+
+#: src/screens/settings/input/input_settings.tscn
+msgid "Automatic Input detection"
+msgstr ""
+
+#: src/screens/settings/input/input_settings.tscn
+msgid "Input type"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "Full screen"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "Font size"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "Default"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "Big"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "Themes"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "Screen fade animation"
+msgstr ""
+
+#: src/screens/settings/interface/interface_settings.tscn
+msgid "FPS indicator (on bottom right)"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "This settings can also be adjusted during matches."
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Graphics"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Visible spectators (disable to improve performance)"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Graphical style"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Simple"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Advanced"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Camera"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Camera follows ball"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Zoom"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Show fast simulated match"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Default visible actions"
+msgstr ""
+
+#: src/screens/settings/match_settings/match_settings.tscn
+msgid "Default speed"
+msgstr ""
+
+#: src/screens/settings/settings.gd:31
+msgid "Default Settings"
+msgstr ""
+
+#: src/screens/settings/settings.gd:32
+msgid "All changed settings will be restored to the default value. Proceed?"
+msgstr ""
+
+#: src/screens/settings/settings.tscn
+msgid "Default settings"
+msgstr ""
+
+#: src/screens/settings/theme_picker/theme_picker.tscn
+msgid "Font color"
+msgstr ""
+
+#: src/screens/settings/theme_picker/theme_picker.tscn
+msgid "Change"
+msgstr ""
+
+#: src/screens/settings/theme_picker/theme_picker.tscn
+msgid "Buttons color"
+msgstr ""
+
+#: src/screens/settings/theme_picker/theme_picker.tscn
+msgid "Background color"
+msgstr ""
+
+#: src/screens/setup/setup_game/setup_game.gd:105
+msgid "Data Pack loading error"
+msgstr ""
+
+#: src/screens/setup/setup_game/setup_game.gd:106
+msgid "There was an error while loading the Data Pack."
+msgstr ""
+
+#: src/screens/setup/setup_game/setup_game.tscn
+msgid "Select a Data Pack"
+msgstr ""
+
+#: src/screens/setup/setup_initial/setup_initial.tscn
+msgid "Hello!"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.gd:57
+msgid "Your nationality"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Manager Info"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Random"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Clear"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Your name"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Your surname"
+msgstr ""
+
+#: src/screens/setup/setup_manager/setup_manager.tscn
+msgid "Birthday"
+msgstr ""
+
+#: src/screens/setup/setup_team/setup_team.gd:118
+msgid "Setting up game"
+msgstr ""
+
+#: src/screens/setup/setup_team/setup_team.tscn
+msgid "Choose team"
+msgstr ""
+
+#: src/screens/setup/setup_team/setup_team.tscn
+msgid "No team"
+msgstr ""
+
+#: src/screens/setup/setup_team/setup_team.tscn
+#: src/ui_components/jobs_view/job_offer_entry/job_offer_entry.gd:74
+msgid "Select team"
+msgstr ""
+
+#: src/ui_components/base/confirm_dialog/default_confirm_dialog.tscn
+msgid "No"
+msgstr ""
+
+#: src/ui_components/base/confirm_dialog/default_confirm_dialog.tscn
+msgid "Yes"
+msgstr ""
+
+#: src/ui_components/base/confirm_dialog/default_confirm_dialog.tscn
+msgid "Okay"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Monday"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Tuesday"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Wednesday"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Thursday"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Friday"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Saturday"
+msgstr ""
+
+#: src/ui_components/base/date_picker/date_picker.tscn
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Sunday"
+msgstr ""
+
+#: src/ui_components/competitions_tree/competitions_tree.gd:53
+msgid "World"
+msgstr ""
+
+#: src/ui_components/competitions_tree/competitions_tree.gd:59
+msgid "Free Agents"
+msgstr ""
+
+#: src/ui_components/competitions_tree/competitions_tree.gd:398
+msgid "Youth"
+msgstr ""
+
+#: src/ui_components/data/export_dialog/export_dialog.gd:112
+msgid "Export was successful."
+msgstr ""
+
+#: src/ui_components/data/export_dialog/export_dialog.gd:120
+#: src/ui_components/data/import_dialog/import_dialog.gd:70
+msgid "Select a valid .zip file."
+msgstr ""
+
+#: src/ui_components/data/export_dialog/export_dialog.gd:128
+#: src/ui_components/data/import_dialog/import_dialog.gd:78
+msgid "There was an error."
+msgstr ""
+
+#: src/ui_components/data/export_dialog/export_dialog.tscn
+msgid "Include team logos"
+msgstr ""
+
+#: src/ui_components/data/export_dialog/export_dialog.tscn
+msgid "Include player images"
+msgstr ""
+
+#: src/ui_components/data/export_dialog/export_dialog.tscn
+msgid "Export as zip archive"
+msgstr ""
+
+#: src/ui_components/data/import_dialog/import_dialog.tscn
+msgid "Open a File or Directory"
+msgstr ""
+
+#: src/ui_components/email/email.tscn
+msgid "Unread"
+msgstr ""
+
+#: src/ui_components/email/email.tscn
+msgid "Starred"
+msgstr ""
+
+#: src/ui_components/email/email.tscn
+msgid "Mark as read"
+msgstr ""
+
+#: src/ui_components/email/list/message_list.gd:56
+msgid "No message found"
+msgstr ""
+
+#: src/ui_components/email/list/message_row/message_row.gd:20
+msgid "Click to read message"
+msgstr ""
+
+#: src/ui_components/email/visual_message/visual_message.tscn
+msgid "From"
+msgstr ""
+
+#: src/ui_components/email/visual_message/visual_message.tscn
+msgid "To"
+msgstr ""
+
+#: src/ui_components/email/visual_message/visual_message.tscn
+msgid "Subject"
+msgstr ""
+
+#: src/ui_components/graphs/in_out_bar_graph/in_out_bar_graph.tscn
+#: src/ui_components/graphs/line_graph/line_graph.tscn
+msgid "No data to show"
+msgstr ""
+
+#: src/ui_components/info/info.tscn
+#: src/ui_components/player_list/player_list_view/views/contract/player_list_view_contract.tscn
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Start date"
+msgstr ""
+
+#: src/ui_components/jobs_view/job_offer_entry/job_offer_entry.gd:75
+msgid "Confirm new team?"
+msgstr ""
+
+#: src/ui_components/jobs_view/job_offer_entry/job_offer_entry.tscn
+#: src/ui_components/player_list/player_list_view/player_list_header/player_list_header.tscn
+msgid "Value"
+msgstr ""
+
+#: src/ui_components/jobs_view/jobs_view.gd:63
+#: src/ui_components/jobs_view/jobs_view.tscn
+msgid "Resign from team"
+msgstr ""
+
+#: src/ui_components/jobs_view/jobs_view.gd:64
+msgid "Confirm resignation from team?"
+msgstr ""
+
+#: src/ui_components/jobs_view/jobs_view.tscn
+msgid "Open job offers"
+msgstr ""
+
+#: src/ui_components/jobs_view/jobs_view.tscn
+msgid "No matching job offer found."
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_entry/offer_list_entry.gd:33
+msgid "years"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_entry/offer_list_entry.tscn
+msgid "Player"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.gd:50
+msgid "salary"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.tscn
+msgid "Reject other offers"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.tscn
+msgid "Decline"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_entry/team_offer_entry.tscn
+msgid "Accept"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_view.gd:18
+#: src/ui_components/profiles/player_profile/player_profile.gd:32
+msgid "Transfers"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_view.gd:18
+msgid "Transfer list"
+msgstr ""
+
+#: src/ui_components/offer_list_view/offer_list_view.gd:18
+msgid "Global transfers"
+msgstr ""
+
+#: src/ui_components/offer_list_view/transfer_state_list/transfer_state_entry.tscn
+msgid "Contract end date"
+msgstr ""
+
+#: src/ui_components/offer_list_view/transfer_state_list/transfer_state_list.tscn
+msgid "Delegate to Assistant Manager"
+msgstr ""
+
+#: src/ui_components/offer_list_view/transfer_state_list/transfer_state_list.tscn
+#: src/ui_components/profiles/player_profile/info_view/info_view.gd:119
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:118
+#: src/ui_components/transfer_state_settings/transfer_state_settings.tscn
+msgid "Market value"
+msgstr ""
+
+#: src/ui_components/offer_list_view/transfer_state_list/transfer_state_list.tscn
+msgid "Ask value"
+msgstr ""
+
+#: src/ui_components/offer_list_view/transfer_state_list/transfer_state_list.tscn
+msgid "Contract end"
+msgstr ""
+
+#: src/ui_components/offer_list_view/visual_global_offer_list/visual_global_offer_list.gd:25
+msgid "The transfer market is currently quiet, nothing to show."
+msgstr ""
+
+#: src/ui_components/offer_list_view/visual_global_offer_list/visual_global_offer_list.tscn
+msgid "Search player or team"
+msgstr ""
+
+#: src/ui_components/offer_list_view/visual_offer_list/visual_offer_list.tscn
+msgid "Received offers"
+msgstr ""
+
+#: src/ui_components/offer_list_view/visual_offer_list/visual_offer_list.tscn
+msgid "No offers received."
+msgstr ""
+
+#: src/ui_components/offer_list_view/visual_offer_list/visual_offer_list.tscn
+msgid "Sent offers"
+msgstr ""
+
+#: src/ui_components/offer_list_view/visual_offer_list/visual_offer_list.tscn
+msgid "No offers sent."
+msgstr ""
+
+#: src/ui_components/overview/overview.gd:93
+#: src/ui_components/visual_calendar/visual_calendar.tscn
+msgid "Today"
+msgstr ""
+
+#: src/ui_components/overview/overview.gd:96
+#: src/utils/logic/matchday_util.gd:422
+msgid "days"
+msgstr ""
+
+#: src/ui_components/overview/overview.gd:98
+#: src/utils/logic/matchday_util.gd:424
+msgid "tomorrow"
+msgstr ""
+
+#: src/ui_components/overview/overview.gd:130
+msgid "No match planned."
+msgstr ""
+
+#: src/ui_components/path_info/path_info.tscn
+msgid "Note: Deleted files might still exist in the trash directory of your operating system. Press the reload button after files have been restored."
+msgstr ""
+
+#: src/ui_components/path_info/path_info.tscn
+msgid "Reload"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list.gd:165
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+msgid "Position"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/profiles/player_profile/attributes_view/attributes_view.tscn
+msgid "Mental"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Aggression"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Anticipation"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Decisions"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Concentration"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Vision"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Workrate"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+msgid "Offensive Movement"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Marking"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/profiles/player_profile/attributes_view/attributes_view.tscn
+msgid "Technical"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Crossing"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Passing"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Long passing"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Tackling"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Heading"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Interception"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Shooting"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Long shooting"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Free kick"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Penalty"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Finishing"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Dribbling"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/technical/player_list_view_technical.tscn
+msgid "Blocking"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_view_goalkeeper.tscn
+msgid "Reflexes"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_view_goalkeeper.tscn
+msgid "Positioning"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+msgid "Save feet"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+msgid "Save hands"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_view_goalkeeper.tscn
+msgid "Diving"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/profiles/player_profile/attributes_view/attributes_view.tscn
+msgid "Physical"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+msgid "Pace"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+msgid "Acceleration"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+msgid "Resistance"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+msgid "Strength"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+msgid "Agility"
+msgstr ""
+
+#: src/ui_components/player_comparison_view/player_comparison_view.tscn
+#: src/ui_components/player_list/player_list_view/views/physical/player_list_view_physical.tscn
+msgid "Jump"
+msgstr ""
+
+#: src/ui_components/player_list/player_list.gd:185
+msgid "Transfers state"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/player_list_view.tscn
+msgid "No players found"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/contract/player_list_view_contract.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:208
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Income"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/contract/player_list_view_contract.tscn
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:147
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Team role"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/contract/player_list_view_contract.tscn
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "End date"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/contract/player_list_view_contract.tscn
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Buy clause"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+msgid "Morale"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/general/player_list_view_general.tscn
+#: src/ui_components/visual_formation/formation_list_entry/formation_list_entry.tscn
+msgid "Injury"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_view_goalkeeper.tscn
+msgid "Feet"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/goalkeeper/player_list_view_goalkeeper.tscn
+msgid "Hands"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/mental/player_list_view_mental.tscn
+msgid "Offensive movement"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Games played"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Minutes played"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Assists"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+msgid "Red Cards"
+msgstr ""
+
+#: src/ui_components/player_list/player_list_view/views/statistics/player_list_view_statistics.tscn
+msgid "Average vote"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Current contract"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:145
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Salary"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Bonus"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Goal"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Assist"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/contract_view/contract_view.tscn
+msgid "Clean sheet"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/info_view/info_view.gd:47
+msgid "years old"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/info_view/info_view.gd:83
+msgid "Suspended competitions: "
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/info_view/info_view.tscn
+msgid "Player Name"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/info_view/info_view.tscn
+msgid "on loan from"
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:75
+msgctxt "Women"
+msgid "You already offered a contract to this player."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:80
+msgctxt "Men"
+msgid "You already offered a contract to this player."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:96
+msgid "Your offer has been rejected. No other offer can be made this transfer window."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:123
+msgid "The contract will not expire this season. No new contract can be offered."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:129
+msgctxt "Women"
+msgid "The player can join your team at the end of this season."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:135
+msgctxt "Men"
+msgid "The player can join your team at the end of this season."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:144
+msgctxt "Women"
+msgid "The player is currently not happy and therefore not interested in a new contract."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:150
+msgctxt "Men"
+msgid "The player is currently not happy and therefore not interested in a new contract."
+msgstr ""
+
+#. TRANSLATORS: For women
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:159
+msgctxt "Women"
+msgid "The result of the offer can affect the player's morale."
+msgstr ""
+
+#. TRANSLATORS: For men
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.gd:164
+msgctxt "Men"
+msgid "The result of the offer can affect the player's morale."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+msgid "Contract offer"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+msgid "You can offer a new contract."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Income per week"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Duration in years"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+msgid "Monthly income"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+msgid "Yearly income"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+msgid "Total income"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_contract_offer/visual_contract_offer.tscn
+msgid "Start negotiation"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:75
+msgid "on loan"
+msgstr ""
+
+#. TRANSLATORS: Example: Joins Bolzano on 01.07.2027.
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:92
+msgid "Joins {team_name} on {date}."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:100
+msgid ""
+"The player is currently on loan.\n"
+"You still can make an buy offer to sign the player at the end of the season."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:129
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:130
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:211
+msgid "The transfer market is closed."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:181
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:217
+msgid "The team declined your offer, but you can retry."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:186
+msgid "The team accepted your offer. You can now offer a contract."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:192
+msgid "Your offer has been rejected. No other buy offer can be made this transfer window."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:198
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:220
+msgid "You already made an offer."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:205
+msgid "Is already on loan."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:268
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:308
+msgid "Offer sent."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:268
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.gd:308
+msgid "Your offer has been sent."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Transfer state"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Make a buy offer."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Price"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Send buy offer"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Make a loan offer."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Salary percentage"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Additional money"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Send loan offer"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/offer_view/visual_transfers_view.tscn
+msgid "Transfer history"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:34
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:184
+msgid "Remove from watchlist"
+msgstr ""
+
+#. TRANSLATORS: For women
+#. Example: Your team has already the maximum of 18 players.
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:57
+msgctxt "Women"
+msgid "Your team has already the maximum of {max_players} players."
+msgstr ""
+
+#. TRANSLATORS: For men
+#. Example: Your team has already the maximum of 18 players.
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:67
+msgctxt "Men"
+msgid "Your team has already the maximum of {max_players} players."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:75
+msgid "Promote to first team"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:76
+msgid "Please confirm the promotion."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:91
+msgid "Relegate to second team"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:92
+msgid "Please confirm the relegation."
+msgstr ""
+
+#. TRANSLATORS: For women
+#. Example: If you release this player, your team has less than 8 players.
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:112
+msgctxt "Women"
+msgid "If you release this player, your team has less than {amount} players."
+msgstr ""
+
+#. TRANSLATORS: For men
+#. Example: If you release this player, your team has less than 8 players.
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:122
+msgctxt "Men"
+msgid "If you release this player, your team has less than {amount} players."
+msgstr ""
+
+#. TRANSLATORS: For women
+#. Example: Please confirm to release the player.
+#. You will pay the remaining salary until end of contract date: 100.000.
+#. The player will become a free agents."
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:139
+msgctxt "Women"
+msgid ""
+"Please confirm to release the player.\n"
+"You will pay the remaining salary until end of contract date: {amount}.\n"
+"The player will become a free agents."
+msgstr ""
+
+#. TRANSLATORS: For men
+#. Example: Please confirm to release the player.
+#. You will pay the remaining salary until end of contract date: 100.000.
+#. The player will become a free agents."
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:150
+msgctxt "Men"
+msgid ""
+"Please confirm to release the player.\n"
+"You will pay the remaining salary until end of contract date: {amount}.\n"
+"The player will become a free agents."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:160
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "Release"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.gd:181
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "Add to watchlist"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "This youth player can be promoted to play for your first team."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "Promote"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "This player can be relegated to play for your youth team."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "Relegate"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/player_overview/player_overview.tscn
+msgid "Terminate the contract with the player. The player will become a free agent."
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Competition"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Season"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "Vote (average)"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+#: src/ui_components/visual_management/visual_manager_targets/manager_target_entry/manager_target_entry.tscn
+msgid "Vote"
+msgstr ""
+
+#: src/ui_components/profiles/player_profile/statistics_view/statistics_view.tscn
+msgid "No competitions played."
+msgstr ""
+
+#. TRANSLATORS: Stadium capacity. Example Capacity 5486
+#: src/ui_components/team_info/team_info.gd:41
+#: src/ui_components/team_info/team_info.gd:46
+#: src/ui_components/visual_stadium/visual_stadium.gd:61
+msgid "Capacity"
+msgstr ""
+
+#: src/ui_components/team_info/team_info.gd:42
+#: src/ui_components/team_info/team_info.gd:47
+msgid "Year"
+msgstr ""
+
+#: src/ui_components/team_view/team_view.gd:36
+#: src/ui_components/team_view/team_view.gd:46
+msgid "Loans"
+msgstr ""
+
+#: src/ui_components/team_view/team_view.gd:37
+#: src/ui_components/team_view/team_view.gd:47
+msgid "Shirt numbers"
+msgstr ""
+
+#: src/ui_components/visual_calendar/visual_day/visual_day.tscn
+msgid "Transfermarket"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:46
+msgid "Standings"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:46
+msgid "Matches"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:46
+msgid "Winners"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:170
+msgid "Group"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:362
+msgid "No winners yet."
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:385
+msgid "Regular season winner"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:386
+msgid "Playoffs winner"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:387
+msgid "Playouts loser"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.gd:388
+msgid "Cup winner"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_competitions.tscn
+msgid "Winner prize money"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_form_row/visual_form_row.gd:30
+msgid "To be played"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_form_row/visual_form_row.gd:38
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Draw"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_form_row/visual_form_row.gd:41
+msgid "Defeat"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.gd:49
+msgid "Direct promotion"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.gd:55
+msgid "Direct relegation"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Played"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Win"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Lost"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Goal difference"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Difference"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Form"
+msgstr ""
+
+#: src/ui_components/visual_competitions/visual_table/visual_table.tscn
+msgid "Points"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:114
+msgid "This are my contract demands..."
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:120
+msgid "I'm not interested in changing to a lower league."
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:123
+msgid "I'm not interested in joining your low prestige team."
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:146
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:209
+msgid "Duration"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:207
+msgid "We can offer the following:"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:222
+msgid "Seems good to me. I accept the offer!"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:245
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:264
+msgid "Sorry I can't accept this offer."
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:246
+msgid "This are my demands:"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.gd:255
+msgid "This is my final offer:"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Reset"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Maximal possible income"
+msgstr ""
+
+#: src/ui_components/visual_contract_negotiation/visual_contract_negotiation.tscn
+msgid "Leave negotiation"
+msgstr ""
+
+#: src/ui_components/visual_formation/formation_list_entry/formation_list_entry.tscn
+msgid "Yellow card"
+msgstr ""
+
+#: src/ui_components/visual_formation/formation_list_entry/formation_list_entry.tscn
+msgid "Red card"
+msgstr ""
+
+#: src/ui_components/visual_formation/formation_list_entry/formation_list_entry.tscn
+msgid "Remove"
+msgstr ""
+
+#: src/ui_components/visual_formation/formation_list_entry/formation_list_entry.tscn
+msgid "Add"
+msgstr ""
+
+#: src/ui_components/visual_formation/formation_player/formation_player.tscn
+msgid "Red card penalty time"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for substitute player
+#: src/ui_components/visual_formation/position_label/position_label.gd:21
+msgctxt "Formation"
+msgid "S"
+msgstr ""
+
+#: src/ui_components/visual_formation/position_label/position_label.gd:22
+msgctxt "Formation"
+msgid "Substitute"
+msgstr ""
+
+#. TRANSLATORS: Abbreviation for reserve player
+#: src/ui_components/visual_formation/position_label/position_label.gd:28
+msgctxt "Formation"
+msgid "R"
+msgstr ""
+
+#: src/ui_components/visual_formation/position_label/position_label.gd:29
+msgctxt "Formation"
+msgid "Reserve"
+msgstr ""
+
+#: src/ui_components/visual_formation/visual_formation.tscn
+msgid "Tackle intensity"
+msgstr ""
+
+#: src/ui_components/visual_formation/visual_formation.tscn
+msgid "Play style"
+msgstr ""
+
+#: src/ui_components/visual_formation/visual_formation.tscn
+msgid "Suggested lineup"
+msgstr ""
+
+#: src/ui_components/visual_formation/visual_formation.tscn
+msgid "Clear lineup"
+msgstr ""
+
+#: src/ui_components/visual_formation/visual_formation.tscn
+msgid "Clear changes"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Balance"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Expenses"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Season salary"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Pending salary"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Maximal possible salary"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Summary"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Initial season balance"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Base ticket price"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "End of season estimated balance"
+msgstr ""
+
+#: src/ui_components/visual_management/finances_view/finances_view.tscn
+msgid "Cash flow"
+msgstr ""
+
+#: src/ui_components/visual_management/salaries_view/salaries_view.tscn
+#: src/ui_components/visual_management/visual_management.gd:31
+msgid "Salaries"
+msgstr ""
+
+#: src/ui_components/visual_management/salaries_view/salaries_view.tscn
+msgid "Second team salaries"
+msgstr ""
+
+#. TRANSLATORS: Targets (or objectives) that club defines for team manager in charge.
+#: src/ui_components/visual_management/visual_management.gd:29
+msgid "Manager targets"
+msgstr ""
+
+#: src/ui_components/visual_management/visual_manager_targets/manager_target_entry/manager_target_entry.tscn
+msgid "Objective"
+msgstr ""
+
+#: src/ui_components/visual_management/visual_manager_targets/manager_target_entry/manager_target_entry.tscn
+msgid "Priority"
+msgstr ""
+
+#: src/ui_components/visual_management/visual_manager_targets/visual_manager_targets.tscn
+msgid "New targets will be defined at the start of next season."
+msgstr ""
+
+#: src/ui_components/visual_stadium/visual_stadium.tscn
+msgid "Use your color in all stadiums"
+msgstr ""
+
+#: src/utils/data/data_util.gd:497
+msgid "Saving data..."
+msgstr ""
+
+#: src/utils/data/data_util.gd:1081
+msgid "Updating images. This might take some time..."
+msgstr ""
+
+#: src/utils/logic/link_util.gd:65
+msgid "offer list"
+msgstr ""
+
+#: src/utils/logic/link_util.gd:69
+msgid "management view"
+msgstr ""
+
+#: src/utils/logic/matchday_util.gd:407
+msgid "No match planned"
+msgstr ""
+
+#: src/utils/logic/matchday_util.gd:425
+msgid "today"
+msgstr ""
+
+#. TRANSLATORS: Example: 1k€/week, 4k€/month, 48k€/season
+#: src/utils/ui/format_util.gd:85
+msgid "{salary_week}/week, {salary_month}/month, {salary_season}/season"
+msgstr ""
+
+msgid "99Managers Futsal Edition"
+msgstr ""
