@@ -14,7 +14,7 @@ The five HA fuzzy/unverified targets remain the four legacy System Monitor paths
 
 ## Lint candidates checked against source or domain meaning
 
-- ZHA `stall_time`: retained `Tidsgräns för tillståndsändring`. The exposed attribute is a timeout for a state transition; the current Swedish value matches that meaning. Live API readback is verified.
+- ZHA `stall_time`: retained `Tidsgräns för tillståndsändring`. The generated HA string gives no attribute-specific description; the same Zigbee attribute is documented as “Timeout for state transition” for PushOk valve devices in [Zigbee2MQTT POK001 documentation](https://www.zigbee2mqtt.io/devices/POK001.html). This supports the Swedish wording but is not evidence that every ZHA device uses the attribute identically. Live API readback is verified.
 - IAMMETER `ExportGrid A`: retained `Exporterad energi till elnätet, fas A`. Current `sensor.py` defines this as an energy sensor in kWh (`UnitOfEnergy.KILO_WATT_HOUR`), so “energi” is correct. Live API readback is verified.
 - Reolink `Play chime`: retained `Spela upp ringsignal på Reolink Chime`. The source description says the ringtone is played on a Reolink Chime; the extra device context is accurate. Live API readback is verified.
 - UniFi Protect `API key only`: retained `Endast API-nyckel (begränsad funktionsuppsättning)`. The current source explains that the public API lacks features available with a local user. Live API readback is verified.
