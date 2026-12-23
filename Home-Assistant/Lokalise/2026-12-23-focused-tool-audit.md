@@ -628,3 +628,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Rättade `ui::panel::config::automation::editor::triggers::duplicate_id_warning` (translation ID `8591114685`) till `Samma utlösar-ID används flera gånger i den här automatiseringen. Utlösar-ID:n måste vara unika.` och `ui::panel::config::automation::editor::conditions::type::trigger::assign_unique_ids_title` (translation ID `9761272765`) till `Åtgärda dubbletter av utlösar-ID:n?`. Ändringarna skiljer svensk UI-text från kodidentifieraren `trigger.id`.
 - Lokalise precondition-GET verifierade båda aktuella källtexterna och tidigare mål före PUT. Separata GET-readbacks bekräftade exakta nya mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inget relevant.
+
+## HA Android – förtydligande av bakgrundsåtkomst till Wi-Fi
+
+- Granskade `location_perm_info_message` (key ID `65976787`, translation ID `476919245`) mot aktuell Lokalise-källtext. Källan säger uttryckligen att bakgrundsåtkomst behövs för URL-val och sensorer; den tidigare svenska formuleringen ”för sensorer och annat” tappade den konkreta URL-valsinformationen. Måltexten hade också onödiga mellanslag kring de escapade styckebrytningarna.
+- Uppdaterade svenskan till: `Android begränsar appar som vill använda Wi-Fi, eftersom Wi-Fi i teorin kan användas för att fastställa din plats. \\n \\n För att appen ska kunna komma åt Wi-Fi i bakgrunden (för val av URL och sensorer) måste du tillåta platsåtkomst hela tiden. \\n \\n Därför krävs platsåtkomst hela tiden för att använda det här alternativet. \\n \\n Vill du fortsätta att tillåta platsåtkomst?`
+- Lokalise GET precondition kontrollerade translation ID, key ID, språk, tidigare mål och `is_unverified=false`. PUT följdes av separat GET-readback; exakt nytt mål bekräftat och `is_unverified=false`.
+- `l10n-lint` på isolerad PO-rad: 0 problem. `svlang natural`: 10/10; `svlang skrivregler`: inga fel; `svlang svengelska`: inga träffar. Hunspell-SV kontrollerades på svensk text; produkt-/protokollnamnet Wi-Fi och URL-förkortningen URL behölls enligt källkontext.
