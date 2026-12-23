@@ -322,3 +322,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Full livehämtning av HA iOS Lokalise (`sv`, 5 176 nycklar) följdes av `l10n-lint`: 498 tomma mål flaggades som missing translation (lämnas tomma enligt instruktionen), och tre ifyllda poster gav käll-/målradbrytningsfel: `onboarding.local_only_disclaimer.title` (key ID 739567167), `error.client_certificate.flow_cancelled` (806819577) och `mtls.beta.info` (823136185).
 - Kontrollerade samtliga `.strings`-filer i iOS-källträdet vid commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`; ingen av de tre nycklarna finns i den aktuella källan. De är därför äldre/utan aktuell källnyckel enligt tillgängligt underlag. Inga Lokalise-texter eller statusflaggor ändrades.
 - Varningar om slutpunkt/skiljetecken för flera andra korta strängar granskades inte som automatiska fel; de kräver nyckelns aktuella UI-kontext. Denna lintkörning är kandidatupptäckt, inte godkännande av alla övriga mål.
+
+
+## HA iOS – rättad bekräftelserubrik för macOS-verktygsfält
+
+- Korrigerade aktiv nyckel `settings.mac_toolbar.remove_confirmation.title` (key ID `885758620`, translation ID `9028426323`). Före: `Ta bort "[%s]"från verktygsfältet?"` (saknat mellanslag och extra avslutande citationstecken). Efter: `Ta bort ”[%s]” från verktygsfältet?`.
+- Aktuell upstream `Sources/App/Resources/{en,sv}.lproj/Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`, har nyckeln och bekräftar att det gäller borttagning från macOS-verktygsfältet. Apple-exporten representerar Lokalises `[%s]` som `%@`; platshållaren bevaras.
+- HA iOS-TM innehöll den gamla felaktiga översättningen, inte en oberoende korrekt frasträff. FOSS-termbanken använder verktygsfält som etablerad term. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan stavningsflaggor.
+- Lokalise PUT följdes av separat GET-readback: exakt rättad text och `is_unverified=false`.
