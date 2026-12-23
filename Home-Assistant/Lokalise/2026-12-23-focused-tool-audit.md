@@ -28,4 +28,12 @@ Projekt: Home Assistant Core, svensk Lokalise (`130246255a974bd3b5e8a1.51616605`
 - `swedish-foss-terminology`: kontrollerade fuzzy/luddig och issue tracker-termer i termbanken; bedömde träffar efter betydelse och UI-kontext, utan mekanisk ändring.
 - Källkod: hämtade aktuell `homeassistant/components/miele/strings.json` och bekräftade Boost 2 som separat tillstånd; kontrollerade att SQL-nyckeln saknas från aktuell SQL-katalog.
 
+## Music Assistant Server – TCP-portetikett
+
+- Nyckel `common.config_entries.bind_port.label`, key ID `872965953`, translation ID `8833909027`.
+- Ändring i Lokalise: `TCP port` → `TCP-port`. API-skrivning lyckades; separat GET-readback gav exakt `TCP-port` och `is_unverified=false`.
+- Aktuell upstream-källa kontrollerad i `music-assistant/server` commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`, `music_assistant/translations/en.json`: etiketten är `TCP port`, och beskrivningen säger att det är serverns TCP-port.
+- `l10n-lint`: 0 fel och 0 varningar. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV: inga flaggor.
+- `swedish-foss-terminology`: exakt `TCP Port` → `TCP-port` med kvalitet 1.0; relaterade poster använder också `TCP-port`. Lokal MA-kanonisk TM saknade en exakt `TCP port`-träff.
+
 Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskningskopian.
