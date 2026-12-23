@@ -14,3 +14,11 @@
 - Granskade `settings_about_description` (key ID `857351227`, translation ID `10318685382`). Ersatte det vaga `drivs på egen server` med `som du kör på din egen server`, samma klara formulering som redan används i MA Mobiles nyare `settings_about_music_assistant_description`.
 - Lokalise precondition-GET kontrollerade båda aktuella nycklarna, språk `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakta nya mål och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Spelliste- och köåtgärder
+
+- Granskade `action_remove_from_playlist` (857351106 / translation 10318685261), `action_add_to_queue` (857351114 / 10318685269), `cd_add_playlist` (857351140 / 10318685295), `playlist_create_title` (857351150 / 10318685305), `playlist_add_button` (879241261 / 10318685520) och `queue_transfer` (857351215 / 10318685370) mot MA Mobile-källkod commit `999195c874b9f09c54eccb32f10d910702fe326d`.
+- Rättade objektsformer till `Ta bort från spellistan`, `Lägg till i kön` och `Överför kön`. Koden visar att båda `Add playlist`-åtgärderna skapar en ny spellista; översatte dem konsekvent som `Skapa en spellista`. Dialogrubriken `Create new playlist` blev `Skapa en ny spellista`.
+- Första fokuserade linten upptäckte att två identiska engelska källor `Add playlist` fick olika svenska mål. Korrigerade båda till samma text och körde linten igen; slutresultat 0 problem.
+- Lokalise precondition-GET verifierade samtliga key/translation IDs, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback för alla sex. Även den efterföljande konsekvensrättningen verifierades med separat GET; alla slutmål exakta och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem efter konsekvensrättningen. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
