@@ -593,3 +593,9 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Aktuell checkout `home-assistant-core-pr` saknar Tesla-komponenten helt. Därför ändrades varken Tesla-texter eller granskningsstatus utan aktuell källkontext.
 - Aktuell `homeassistant/components/systemmonitor/strings.json` innehåller inte längre de gamla `options.step.init.sections.legacy`-nycklarna. De fyra befintliga svenska texterna är dock begripliga beskrivningar av legacy-importerade YAML-resurser och har redan `is_unverified=false`; inget skrevs till Lokalise.
 - `component::homeassistant::options::step` har tomma engelska och svenska pluralvärden och lämnas tomt.
+
+
+## HA Android – färsk readback av tidigare ogranskade översättningar
+
+- Den äldre Android-exporten från 2026-12-23 markerade 21 ifyllda aktiva poster som ogranskade. Separata GET-anrop till aktuellt Android-Lokalise-projekt kontrollerade samtliga 21 translation IDs. Ingen har längre `is_unverified=true`.
+- Den tidigare exporten innehöll även det gamla värdet för `input_url_hint`; den aktuella Android-URL:en och grammatikkorrigeringen i `manual_desc` verifierades separat i avsnittet om port 8123. Inga ytterligare ändringar gjordes i denna readback.
