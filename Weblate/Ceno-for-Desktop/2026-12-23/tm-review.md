@@ -1,0 +1,3 @@
+# Translation memory review
+
+Searched the Swedish Mozilla TM (`sv-mozilla.tmx`) for exact source matches. Thirteen source strings had candidates. Clear matches such as `Connect` → `Anslut`, `Connection` → `Anslutning`, `Network` → `Nätverk`, `Warning` → `Varning`, `Error` → `Fel`, `Offline` → `Nedkopplad`, and `Connected` → `Ansluten` were used where their Ceno UI context matched. `Disconnect` → `Koppla ner` was rejected in favor of `Koppla från` for the Ceno connection button. DNS wording candidates were manually reviewed; no TM result was copied automatically. All candidates are listed in `tm-exact-matches.json`.
