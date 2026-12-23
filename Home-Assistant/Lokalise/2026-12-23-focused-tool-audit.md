@@ -90,3 +90,10 @@ Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskning
 - Lokalise API uppdaterades med `is_unverified=false`; separat GET-readback bekräftar både måltexten `Textstorlek för widget:` och flaggan `is_unverified=false`. `is_reviewed` lämnades orörd.
 - `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inget. `swedish-foss-terminology`: `Text size` → `Textstorlek` (1.0). HA Android TM innehöll endast den gamla Lokalise-exporten `Widgetstextstorlek:`.
 - Fokuserad `l10n-lint`: 0 fel; rapporterar endast den avsiktliga kolonformen (fyra relaterade skiljetecken-/gränsregler), som följer de angränsande widgetfältetiketterna i samma UI.
+
+## HA Android – verifierad widgetfärgetikett
+
+- Ändrade `widget_text_color_label_icon` (key ID `172790671`, translation ID `1313168675`) från `Text/ikon-färg för widget:` till `Färg på widgetens text och ikoner:`. Aktuell `widget_button_configure.xml` visar etiketten ovanför valen för text-/ikonfärg; den nya formuleringen beskriver båda tydligt utan den svårlästa snedstreckssammansättningen.
+- Lokalise PUT lyckades. GET-readback bekräftar exakt den nya texten och `is_unverified=false`.
+- `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inget. FOSS-termbanken stöder deltermerna `Text color` → `Textfärg` och `Icon color` → `Ikonfärg`; `swedish-tm` hade endast den tidigare måltexten och ingen alternativt granskad fras.
+- Fokuserad l10n-lint: 0 fel; endast samma avsiktliga kolonstil som övriga fältetiketter. Full HA Android live-lint efter båda widgeträttningarna: 1 698 ifyllda poster, 0 fel, 113 varningar; fördelningen är oförändrad och består främst av katalogens dubbletter och kontextberoende skiljetecken.
