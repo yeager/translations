@@ -6,3 +6,5 @@
 - Serverns aktuella enskilda QA-fel och aktuell statistik efter uppladdning kan inte verifieras medan API:t spärrar anrop. De senast tillgängliga förvärdena är 250/282 översatta, 0 fuzzy och 14 felande kontroller.
 
 Nästa steg när spärren hävts och en roterad token finns: hämta komponentstatus och svensk statistik på nytt, skicka `delta-upload.po`, läsa tillbaka alla 57 ändrade strängar och uppdatera efterstatistiken. Projektets `translation_review=true`; filen ska inte godkännas av översättarkontot.
+
+- Weblate-webbläsaren är utloggad (”Logga in” visas). Ingen filuppladdning gjordes i webbläsaren.

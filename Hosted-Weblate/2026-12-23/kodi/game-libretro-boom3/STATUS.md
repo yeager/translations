@@ -33,6 +33,6 @@ Rättelserna omfattar bland annat sparfilsbeskrivningen för fast bildfrekvens, 
 
 ## Blockerare
 
-Tokenen användes inte igen efter säkerhetsincidenten och tokenrotation är inte bekräftad. Anonyma statistik- och enhets-API-anrop returnerade HTTP 429 med 83 454 sekunders spärrtid. Därför saknas serverns aktuella QA-detaljer och statistik efter uppladdning. Se `API_BLOCKER.md` och `API_BLOCKER-response.txt`.
+Tokenen användes inte igen efter säkerhetsincidenten och tokenrotation är inte bekräftad. Anonyma statistik- och enhets-API-anrop returnerade HTTP 429 med 83 454 sekunders spärrtid. Weblate-webbläsaren är också utloggad. Därför saknas serverns aktuella QA-detaljer och statistik efter uppladdning. Se `API_BLOCKER.md` och `API_BLOCKER-response.txt`.
 
 Nästa steg efter tokenrotation och när API-spärren hävts: hämta aktuell status/statistik igen, skicka `delta-upload.po`, läsa tillbaka alla 57 strängar och dokumentera serverns eftervärden. Godkännande lämnas åt en separat granskare eftersom projektet kräver granskningsflöde.
