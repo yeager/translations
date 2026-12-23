@@ -377,3 +377,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade `watch.labels.complication_template.style.text_gauge` (key ID `13389419`, translation ID `118213035`) från `Text mätare` till `Mätare med text`.
 - Källan är aktuell i iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Apples komplikationsdokumentation beskriver Text Gauge som en layout med text och mätare; den svenska etiketten anger nu komponenterna i naturlig ordföljd ([Apple HIG: Complications](https://developer.apple.com/design/human-interface-guidelines/complications)).
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. GET-readback bekräftade exakt mål och `is_unverified=false`.
+
+
+## HA iOS – teknisk kontroll av Standard Body och Tall Body
+
+- Källkod i `Sources/Shared/Common/Extensions/CLKComplication+Strings.swift`, iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`, mappar `ModularLargeStandardBody` och `GraphicRectangularStandardBody` till stilnyckeln `standard_body`, och `ModularLargeTallBody` till `tall_body`.
+- Apples ClockKit-dokumentation beskriver Standard Body som rubrik plus två textrader och Tall Body som rubrik plus en rad högre brödtext ([Modular large](https://developer.apple.com/documentation/clockkit/modular-large?changes=_2_2&language=objc)). Nycklarna är därmed etablerade layoutnamn; bokstavlig översättning av `body` till `kropp` är olämplig. De befintliga `Standard kropp`/`Lång kropp` ändrades inte i denna passering eftersom `Tall` avser layout/textytans höjd och ingen kort, parallell svensk etikett blev tillräckligt säker utan risk att ändra namnet till en annan innebörd.
+- Den konkreta `Text Gauge`-rättningen finns dokumenterad i föregående avsnitt och är genomförd i Lokalise.
