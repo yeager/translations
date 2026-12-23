@@ -2,7 +2,7 @@
 
 Datum: 2026-12-23  
 HA Core-källrevision: `454105a479c32624746b2b963a4a0a572799637b`  
-Lokalise-snapshot: `2026-12-23T02:26:03.892174+00:00`
+Lokalise-snapshot: `2026-12-23T02:59:29.085362+00:00`
 
 ## Omfattning
 
@@ -23,10 +23,12 @@ Aktuell HA Core-källa genererade 71 250 strängvägar. Lokalise-exporten inneh�
 - Fressnapf-exemplet på internationellt telefonnummer använder `+46` i svensk text i stället för källans tyska `+49`. Det lokaliserar exemplet till målgruppen och behåller internationellt format; siffrorna i `numeric-mismatch` är därför en falsk positiv.
 - Generics `http://...` är ett protokollexempel. MQTT:s `http://` och `https://` står i kodmarkeringar i översättningen och `homeassistant://` bevaras. Theben Conexa-exemplet behåller `https://` och lokaliserar endast förklaringen till `[IP-adressen för din gateway]`. URL-varningarna är falska positiva.
 - `Eco 40-60`-programnamn och övriga identiska produkt-/protokollnamn ska inte ändras enbart för att linter föreslår tankstreck eller rapporterar engelsk text.
-- De tre radbrytningsposterna OwnTracks, HERE Travel Time och iZone granskades mot aktuell `strings.json`; kandidattexten följer Markdown-list-/styckeformat. Lokalise-värden har inte ändrats i denna genomgång.
+- De elva formateringsposterna OwnTracks, HERE Travel Time, Lidarr, Subaru (två), Nobo Hub, Google Mail, Radarr, Telldus, iZone och Google Assistant SDK jämfördes med aktuell `strings.json`. Extra tomrader togs bort där källan inte hade styckeavstånd, och Nobo Hubs CR-radbrytningar samt OwnTracks appens bokstavliga exempelvärden bevarades exakt.
 - Två linterförslag om `spårare` gäller Home Assistant-entitetsbegreppet `device_tracker` och GPS-enheten, inte en issue tracker; termen behålls.
 - Forecast.Solar-värdet ”otydligt” är begriplig svenska i fältbeskrivningen. Ingen ändring gjordes endast utifrån fuzzy-termförslaget ”luddig”.
 
 ## Ändringar och verifiering
 
-Inga ändringar skrevs till Lokalise i denna omgång. Ingen ny svensk text eller referensalias skapades. Rapporten är en kopia av den lokala granskningen; den bevisar inte att kandidatvärden har sparats i Lokalise.
+Elva formaterings- och läsbarhetskorrigeringar skrevs till Lokalise och verifierades med API-läsning efter sparning. Ändringarna är begränsade till radbrytningar/styckeindelning, med två OwnTracks exempelvärden återställda till appens bokstavliga engelska exempel (`'(Your name)'`, `'(Your device name)'`) så att användaren kan ange värdena som appen visar. Inga nya svenska texter eller referensalias skapades.
+
+Efter ändringarna kördes `l10n-lint` om på alla 50 642 direkta, icke-tomma poster: 0 fel och 2 665 varningar. De 11 ändrade posterna passerade `svlang skrivregler`, `svlang consistency` och `svlang svengelska` utan flaggor. Utökad `hunspell-sv` granskning gav sju tekniska/produktkontextflaggor (`-ikonen`, `HERE`, `MySubaru`, `MySubaru-inloggningsuppgifter.`, `SDK.`, `Travel`, `UserID`); de bedömdes som namn eller giltiga tekniska former, inte stavfel. Fullständig sparning/readback finns i manifestet.
