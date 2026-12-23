@@ -147,3 +147,11 @@
 - Förtydligade `Remove dislike` från `Ta bort ogilla-markering` till `Ta bort ogilla-markeringen`, så knappåtgärden får naturlig svensk nominalfras. `Ogilla` behölls.
 - Lokalise precondition-GET verifierade aktuell svensk text, engelska källan, key ID `961336608`, translation ID `10318685691` och `is_unverified=false`. PUT följdes av separat GET-readback som bekräftade exakt `Ta bort ogilla-markeringen` och `is_unverified=false`.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; `svlang skrivregler` inga fynd; `svlang svengelska` inga fynd; `svlang check` inga problem; `svlang natural` 10/10; Hunspell-SV flaggade inga ord. Lokal MA-TM innehåller `ogillade objekt` för statusbeskrivning men ingen exakt åtgärdsfras. Inget separat `swedish-tm` eller `swedish-foss-terminology` CLI finns i miljön.
+
+
+## MA Mobile – biblioteksåtgärder i objektmenyn
+
+- Hämtade tio åtgärder live från Lokalise och jämförde `ItemAction.kt`, `ItemActionResolver.kt`, `ActionsViewModel.kt` och `BrowsableItemWithMenu.kt`. Alla strängar var ifyllda, aktiva och verifierade (`is_unverified=false`).
+- Kontexten bekräftar att `Lägg till i en spellista` öppnar dialogen för val av spellista, `Ta bort från spellistan` gäller den aktuella spellistan och spelad/ospelad gäller ljudböcker och poddavsnitt. Biblioteks- och favoritåtgärderna är också tydliga. Endast ogilla-frasen behövde rättas; de övriga nio texterna lämnades oförändrade.
+- `l10n-lint` för alla tio: 0 fel/varningar. `svlang skrivregler`, `svengelska` och `check`: inga fynd. `svlang natural`: 10/10 för varje fras. Hunspell-SV: inga flaggade ord.
+- Den nya ogilla-texten `Ta bort ogilla-markeringen` verifierades separat med Lokalise GET-readback; övriga nio livevärden stämdes av i samma uppdaterade readback.
