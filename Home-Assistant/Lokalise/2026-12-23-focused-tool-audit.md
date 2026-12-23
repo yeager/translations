@@ -183,7 +183,6 @@ Ingen annan Mobile MA-sträng ändrades i denna passering.
 
 Ingen Desktop MA-sträng ändrades i denna passering.
 
-
 ## Home Assistant Android – kontroll av aktuell katalog
 
 - Källkod: `home-assistant/android` main, commit `f90307c61e8ec6316155ca01911018d12d203817`; aktuell gemensam `strings.xml` blob `ec7e39db0b0a52e0ff122303727ca3e33d72f2c7`.
@@ -193,13 +192,11 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Den återstående språkverktygskörningen på ifyllda ogranskade kandidater gav inga skrivregelfel, inga anglicismer och inga Hunspell-SV-träffar. Dessa resultat verifierar språkformen men inte nyckelkontext; därför är ingen ytterligare `is_unverified`-flagga ändrad i denna kontroll. `label_dynamic_data` saknar bekräftad användning i den aktuella källträffen och lämnades ogranskad.
 - Fullkatalogens varningsmängd och kandidaterna utan verifierad källkontext är dokumenterade som kvarstående granskningsarbete, inte som godkända ändringar.
 
-
 ## Android – källkontext för Data-etiketten
 
 - Korrigering av föregående anteckning: `label_dynamic_data` finns i aktuell upstream-kod. GitHub-kodsökning mot commit `f90307c61e8ec6316155ca01911018d12d203817` hittar den både i `common/src/main/res/values/strings.xml` (`Data`) och i `app/src/main/res/layout/widget_button_configure_dynamic_field.xml`, där den visas som etikett för det dynamiska datafältet. Den tidigare formuleringen att användning inte kunde bekräftas var fel.
 - Svenskt Lokalise-mål är `Data:`. Den bokstavliga källkontrollen bekräftar användningen, men inte ensam om kolon är önskad i just layouten. Kataloglintens fristående interpunktionsvarning är därför inte tillräckligt underlag för textändring. Ingen text eller granskningsflagga ändrades.
 - Fokuserad `l10n-lint` på de kvarvarande kandidaterna rapporterade 0 fel och 12 varningar, samtliga kopplade till slutkolon i korta etiketter. De bedöms i respektive UI-kontext och är inte automatiska fel. Språkformskontrollerna på kandidaterna gav inga skrivregelfel, anglicismer eller Hunspell-SV-träffar. TM/termbankens generella träffar på korta ord kan inte avgöra UI-interpunktionen.
-
 
 ## Android – UI-kontext, TM och live-status för etiketter
 
@@ -208,7 +205,6 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Cache-bustade Lokalise-läsningar bekräftade att `label_label` = `Etikett:`, `label_icon` = `Ikon:` och `label_action` = `Åtgärd:`; samtliga har fortfarande `is_unverified=true`. Ingen av dessa tre ändrades i denna kontroll.
 - Samma livekontroll bekräftade sex tidigare korrigerade Material-fältetiketter utan kolon och med `is_unverified=false`: `label_attribute`, `widget_state_separator_label`, `widget_attribute_separator_label`, `widget_text_size_label`, `widget_text_color_label` och `widget_tap_action_label`. `widget_background_type_label` (`Widget-tema:`) och `widget_spinner_server` (`Server:`) är fortfarande markerade ogranskade.
 - Kvarstående flaggstatus lämnades oförändrad. De aktuella GET-svaren är evidens för livevärde/status; inga API-skrivningar gjordes i denna passering.
-
 
 ## Android – verifiering av återstående ifyllda strängar
 
@@ -219,7 +215,6 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Lokalise-status uppdaterades för samtliga 13 ifyllda strängar. Varje translation PUT följdes av separat GET-readback som bekräftade oförändrad exakt svensk text och `is_unverified=false`.
 - Ny cache-bustad liveinventering: 1 702 aktiva nycklar, 4 tomma svenska mål och 0 ifyllda ogranskade mål. De fyra tomma är Assist wake word-strängar och lämnades orörda enligt instruktionen att hoppa över saknade texter.
 
-
 ## Android – fullständig jämförelse mellan Lokalise och upstream-resurser
 
 - Jämförde cache-bustad liveexport från HA Android Lokalise (`sv`) med samtliga aktuella Android-strängresurser i upstream commit `f90307c61e8ec6316155ca01911018d12d203817`: `common/src/main/res/values/strings.xml`, `common/src/main/res/values/strings_changelog.xml` och `app/src/debug/res/values/strings.xml`.
@@ -228,12 +223,10 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Alla 1 580 matchande källvärden jämfördes. De 71 första skenbara skillnaderna bestod av XML-escaping av apostrofer och citationstecken; efter normalisering återstår 0 källdriftavvikelser.
 - Ingen text ändrades i denna jämförelse. Den fullständiga liveinventeringen tidigare i denna rapport bekräftar 0 ifyllda ogranskade svenska mål; de fyra tomma Assist-målen förblir tomma.
 
-
 ### Uppföljning av Lokalise-nycklar utan aktuell upstream-resurs
 
 - Granskade historiken för `common/src/main/res/values/strings.xml` över de 30 senaste commitsen före aktuell jämförelse. Fem av de 122 extra Lokalise-nycklarna finns i tidigare versioner och är därmed bekräftade äldre resursnycklar: `changelog`, `label_entity_ids`, `refresh_external`, `refresh_internal` och `widget_text_size_template`.
 - Övriga 117 extra nycklar hittades inte i dessa 30 versioner av just denna resursfil. Eftersom ingen aktuell upstream-källa bekräftar dem ändrades varken text eller status; de är fortsatt olösta, inte påstått borttagna i en viss commit.
-
 
 ## Sökning efter `8123` i HA Lokalise-projekten
 
@@ -250,15 +243,13 @@ Cache-bustad API-sökning över alla aktiva käll- och svenska måltexter i tre 
 
 Detta är en sökinventering; ingen Lokalise-text ändrades.
 
-
 ## iOS – verifiering av de fem strängarna med `8123`
 
 - Jämförde Lokalise-posterna med aktuell `home-assistant/iOS` main commit `48de044791f5dbe06bb99f4fbf601603c0b7e451` och resursfilerna `Sources/App/Resources/en.lproj/Localizable.strings` samt `sv.lproj/Localizable.strings`.
 - Två nycklar finns kvar i båda aktuella resurserna och deras svenska mål matchar upstream: `settings.connection_section.internal_base_url.placeholder` → `till exempel http://homeassistant.local:8123/` och `onboarding.manual_setup.text_field.placeholder` → `t.ex. http://homeassistant.local:8123`.
-- `8JC-7Y-FvP.text`, `PIW-dY-j0P.text` och `xO0-K1-GJX.placeholder` hittades inte i de aktuella iOS-resursfilerna. De lämnades orörda som saknade/äldre källnycklar. Deras svenska formuleringar är begripliga; ``8JC-7Y-FvP.text` lägger dock till ett avslutande snedstreck som inte finns i dess Lokalise-källtext.
+- `8JC-7Y-FvP.text`, `PIW-dY-j0P.text` och `xO0-K1-GJX.placeholder` hittades inte i de aktuella iOS-resursfilerna. De lämnades orörda som saknade/äldre källnycklar. Deras svenska formuleringar är begripliga; `8JC-7Y-FvP.text` lägger dock till ett avslutande snedstreck som inte finns i dess Lokalise-källtext.
 - Fokuserad `l10n-lint` på de fem posterna: 0 fel, 1 varning för URL-preservation/slutgräns på `8JC-7Y-FvP.text`. `svlang natural` gav 10/10 på instruktionstexten; skrivregler och anglicismkontroll gav inga träffar. Hunspell-SV flaggade inga ord. TM saknade exakt match för instruktionen; FOSS-termbanken stöder URL-termerna men avgör inte om de tre äldre nycklarna används.
 - Ingen Lokalise-text eller statusflagga ändrades.
-
 
 ## Music Assistant Server – ny fullständig käll- och statusjämförelse
 
@@ -267,14 +258,12 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Full `l10n-lint` på aktuell export: 0 fel och 45 varningar. Samtliga 45 är inom redan granskade klasser: interpunktion/slutpunkt, en avslutande blankstegsskillnad och en URL-varning; inga nya avvikelser i denna källjämförelse.
 - Ingen Lokalise-text ändrades i denna passering. De befintliga verktygsgranskningarna med HA/MA-TM, FOSS-termbank, `svlang` och Hunspell-SV finns i föregående MA Server-avsnitt.
 
-
 ## Music Assistant Mobile – granskning av skillnader mot aktuell svensk resurs
 
 - Aktuell upstream `music-assistant/mobile-app` `main` commit `999195c874b9f09c54eccb32f10d910702fe326d`: 763 engelska och 763 svenska strängar. Live-Lokalise hade 774 nycklar, inga tomma mål och inga ogranskade flaggor; 11 Lokalise-nycklar saknar aktuell upstream-nyckel.
-- Jämförelse av svenska resurser hittade 75 målskillnader. 68 käll-/målskillnader är platshållarsyntax (`[%1$s]`, `[%1$i]`) jämfört med genererade resursers `%1$s`/`%1$d`; dessa är inte automatiskt översättningsfel. Resterande skillnader granskades mot Compose-koden. Shuffle-strängarna är knappens tillgänglighetsnamn och beskriver aktuellt läge; ``settings_server_host` gäller värdnamn/IP-fältet; Lokalise-formuleringarna för uppspelningsfel och egen drift är tydliga; versionsetiketten använder begripligt `byggnummer`. De lämnades orörda.
+- Jämförelse av svenska resurser hittade 75 målskillnader. 68 käll-/målskillnader är platshållarsyntax (`[%1$s]`, `[%1$i]`) jämfört med genererade resursers `%1$s`/`%1$d`; dessa är inte automatiskt översättningsfel. Resterande skillnader granskades mot Compose-koden. Shuffle-strängarna är knappens tillgänglighetsnamn och beskriver aktuellt läge; `settings_server_host` gäller värdnamn/IP-fältet; Lokalise-formuleringarna för uppspelningsfel och egen drift är tydliga; versionsetiketten använder begripligt `byggnummer`. De lämnades orörda.
 - Korrigerade `queue_clear` från `Rensa kön` till `Töm kön`. Koden i `PlayersPager.kt` visar texten som åtgärd i spelarmenyn. HA/MA-TM saknar exakt match; swedish-foss-terminology har `Clear queue` → `Töm kö` med kvalitet 1.0. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler och anglicismkontroll: inga träffar; Hunspell-SV: inga flaggade ord.
 - Lokalise PUT och separat GET-readback bekräftade exakt `Töm kön` och `is_unverified=false` (key ID `857351214`, translation ID `10318685369`). Full mobilkatalog efter ändringen: 774 poster, 0 lintfel och 10 varningar.
-
 
 ### MA Mobile – bekräftat Lokalise-exportformat för platshållare
 
@@ -283,14 +272,12 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Den incheckade svenska XML-filen föregår den senaste Lokalise-rättningen av `queue_clear`; dess `Rensa kö` är därför en äldre export. Aktuellt live-Lokalise-readback efter rättningen är `Töm kön`.
 - Ingen ytterligare ändring gjordes.
 
-
 ## Music Assistant Server – naturligare OpenSubsonic HTTP-instruktion
 
 - Källan `provider.opensubsonic.errors.secure_connection_failed` i `music_assistant/translations/en.json` (upstream `dev`, commit `ec4d3c62ea5202e68f44e3334565782f38c22cd1`) säger att om servern bara stöder vanlig HTTP ska en `http://`-adress användas. Anropskoden i `music_assistant/providers/opensubsonic/sonic_provider.py` returnerar texten vid TLS-/protokollfel.
 - Rättade Lokalise från `Det gick inte att upprätta en säker anslutning till {0}. Om servern endast stöder vanlig HTTP, använd en http://-adress.` till `Det gick inte att upprätta en säker anslutning till {0}. Om servern bara stöder vanlig HTTP kan du använda en adress som börjar med http://.` Den nya formuleringen bevarar schemaexemplet och undviker den klumpiga sammansättningen `http://-adress`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga skrivregelfel eller anglicismer. Hunspell-SV flaggade inga ord. HA/MA-TM saknar exakt match; FOSS-termbanken bekräftar `HTTP protocol` → `HTTP-protokoll` (1.0), vilket stöder den svenska protokollterminologin.
 - Lokalise PUT följdes av GET-readback: exakt ny text och `is_unverified=false` (key ID `975758797`, translation ID `10272979059`). Ny full MA Server lint på 3 438 liveposter: 0 fel, 44 varningar; URL-preservation-varningen för den här strängen försvann.
-
 
 ## Music Assistant Server – konsekvent Autoplay-term i smart shuffle
 
@@ -299,15 +286,13 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och anglicismkontroll: inga träffar; Hunspell-SV: inga flaggade ord.
 - Lokalise PUT och GET-readback bekräftade exakt ny text och `is_unverified=false` (key ID `882169739`, translation ID `8969487085`). Full MA Server lint efter de två senaste rättningarna: 3 438 poster, 0 fel och 43 varningar.
 
-
 ## HA iOS – rättning av de två ogranskade posterna med 8123
 
 - Ny cache-bustad Lokalise API-kontroll av iOS-projektet bekräftade fem källträffar med `8123`. De två aktuella resursnycklarna behåller sina tidigare verifierade svenska mål. Android `manual_desc` bevarar instruktionen och båda exempeladresserna.
 - Rättade `8JC-7Y-FvP.text` (key ID `21311749`, translation ID `118213375`) från `http://homeassistant.local:8123/` till exakt källvärde `http://homeassistant.local:8123`; det extra avslutande snedstrecket togs bort.
 - Språkgranskade `PIW-dY-j0P.text` (key ID `21366919`, translation ID `118213448`). Källans “fully formed URL” och parentesförklaring återges nu som: `Ange URL till din Home Assistant för att fortsätta. Den måste vara en fullständig URL i formatet ”http://homeassistant.local:8123” (det vill säga innehålla schema, värdnamn och port).` Formuleringen bevarar URL-exemplet och klargör kraven utan det redundanta ”schema/protokoll”.
-- PUT följdes av separat GET-readback för båda strängarna. Exact text matchar och `is_unverified=false`.
+- PUT följdes av separat GET-readback för båda strängarna. Exakt text matchar och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
-
 
 ## HA iOS – korrigering av bred jämförelse mot Localizable.strings
 
@@ -316,13 +301,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Den tidigare siffran 1 195 ska alltså inte citeras som antal fel eller avvikelser i svensk översättning. Inga strängar ändrades på grundval av den felaktiga räkningen.
 - Källbelägg: aktuell .github/workflows/download_localized_strings.yml kör först push_strings, därefter update_strings. fastlane/lanes/localization.rb laddar appprojektet till Sources/App/Resources/*.lproj med format ios_sdk, och hämtar Core/Frontend separat till Core.strings/Frontend.strings med format strings.
 
-
 ## HA iOS – kontroll av tre lintade radbrytningsposter
 
 - Full livehämtning av HA iOS Lokalise (`sv`, 5 176 nycklar) följdes av `l10n-lint`: 498 tomma mål flaggades som missing translation (lämnas tomma enligt instruktionen), och tre ifyllda poster gav käll-/målradbrytningsfel: `onboarding.local_only_disclaimer.title` (key ID 739567167), `error.client_certificate.flow_cancelled` (806819577) och `mtls.beta.info` (823136185).
 - Kontrollerade samtliga `.strings`-filer i iOS-källträdet vid commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`; ingen av de tre nycklarna finns i den aktuella källan. De är därför äldre/utan aktuell källnyckel enligt tillgängligt underlag. Inga Lokalise-texter eller statusflaggor ändrades.
 - Varningar om slutpunkt/skiljetecken för flera andra korta strängar granskades inte som automatiska fel; de kräver nyckelns aktuella UI-kontext. Denna lintkörning är kandidatupptäckt, inte godkännande av alla övriga mål.
-
 
 ## HA iOS – rättad bekräftelserubrik för macOS-verktygsfält
 
@@ -330,7 +313,6 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Aktuell upstream `Sources/App/Resources/{en,sv}.lproj/Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`, har nyckeln och bekräftar att det gäller borttagning från macOS-verktygsfältet. Apple-exporten representerar Lokalises `[%s]` som `%@`; platshållaren bevaras.
 - HA iOS-TM innehöll den gamla felaktiga översättningen, inte en oberoende korrekt frasträff. FOSS-termbanken använder verktygsfält som etablerad term. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan stavningsflaggor.
 - Lokalise PUT följdes av separat GET-readback: exakt rättad text och `is_unverified=false`.
-
 
 ## HA iOS – två rättade interpunktions-/placeholderfel
 
@@ -340,13 +322,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - TM för den första källan innehöll samma felaktiga äldre Lokalise-mål, ingen oberoende korrekt variant. Inga exakta TM-träffar som avgör hela Apple Health-frågan. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
 - Separat Lokalise GET-readback bekräftade båda exakta måltexterna och `is_unverified=false`.
 
-
 ## HA iOS – Apple Watch-komplikation: mängd text
 
 - Rättade `watch.labels.complication_template.modular_small_simple_text.description` (key ID `13389393`, translation ID `118213009`) från `Mall för att visa kort text` till `En mall för att visa en liten mängd text.` Källan är aktuell i både `en.lproj/Localizable.strings` och `sv.lproj/Localizable.strings` vid iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`.
 - `small amount of text` beskriver mängden som komplikationsmallen visar, inte längden på själva texten. HA iOS-TM innehåller exakt samma granskade formulering för den parallella nyckeln `watch.labels.complication_template.extra_large_simple_text.description`, vilket stöder konsekvensen.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. Lokalise PUT följdes av GET-readback: exakt ny text och `is_unverified=false`.
-
 
 ## HA iOS – tydligare Crashlytics-testvarning
 
@@ -355,14 +335,12 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - HA iOS-TM innehöll bara det tidigare Lokalise-målet. Fokuserad `l10n-lint`: 0 fel; två varningar enbart för att svensk normal interpunktion avslutar en källa som saknar slutpunkt. `svlang natural`: 10/10; inga skrivregelfel eller anglicismer. Hunspell-SV flaggade inga ord.
 - Separat Lokalise GET-readback bekräftade exakt måltext och `is_unverified=false`.
 
-
 ## HA iOS – konsekventa Open Gauge-etiketter för Watch-komplikationer
 
 - Rättade tre aktuella `watch.labels.complication_template.style`-etiketter som tidigare hade onaturlig svensk ordföljd: `open_gauge_image` (key ID `13389406`, translation ID `118213022`) → `Bild med öppen mätare`; `open_gauge_range_text` (13389407, 118213023) → `Intervalltext med öppen mätare`; `open_gauge_simple_text` (13389408, 118213024) → `Enkel text med öppen mätare`.
 - Alla tre nycklar finns i engelsk och svensk aktuell `Localizable.strings` vid iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. De är parallella typnamn i samma komplikationsmallsväljare; ny ordföljd placerar innehållstypen före mätarformen.
 - HA iOS-TM innehöll endast de gamla målen. FOSS-termbanken stöder deltermen `Image` → `Bild`; inget exakt Open Gauge-begrepp hittades. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
 - Separat GET-readback av alla tre Lokalise-poster bekräftade exakt nya mål och `is_unverified=false`.
-
 
 ## HA iOS – parallella Closed Gauge-etiketter
 
@@ -371,42 +349,36 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - HA iOS-TM innehöll de gamla målen; ingen oberoende exakt Closed Gauge-fras. FOSS-termbanken stöder `meter` → `mätare`. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
 - GET-readback bekräftade båda nya texterna och `is_unverified=false`.
 
-
 ## HA iOS – Text Gauge-etikett
 
 - Rättade `watch.labels.complication_template.style.text_gauge` (key ID `13389419`, translation ID `118213035`) från `Text mätare` till `Mätare med text`.
-- Källan är aktuell i iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Apples komplikationsdokumentation beskriver Text Gauge som en layout med text och mätare; den svenska etiketten anger nu komponenterna i naturlig ordföljd ([Apple HIG: Complications](https://developer.apple.com/design/human-interface-guidelines/complications)).
+- Källan är aktuell i iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Apples komplikationsdokumentation beskriver Text Gauge som en layout med text och mätare; den svenska etiketten anger nu komponenterna i naturlig ordföljd (Apple HIG: Complications).
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. GET-readback bekräftade exakt mål och `is_unverified=false`.
-
 
 ## HA iOS – teknisk kontroll av Standard Body och Tall Body
 
 - Källkod i `Sources/Shared/Common/Extensions/CLKComplication+Strings.swift`, iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`, mappar `ModularLargeStandardBody` och `GraphicRectangularStandardBody` till stilnyckeln `standard_body`, och `ModularLargeTallBody` till `tall_body`.
-- Apples ClockKit-dokumentation beskriver Standard Body som rubrik plus två textrader och Tall Body som rubrik plus en rad högre brödtext ([Modular large](https://developer.apple.com/documentation/clockkit/modular-large?changes=_2_2&language=objc)). Nycklarna är därmed etablerade layoutnamn; bokstavlig översättning av `body` till `kropp` är olämplig. De befintliga `Standard kropp`/`Lång kropp` ändrades inte i denna passering eftersom `Tall` avser layout/textytans höjd och ingen kort, parallell svensk etikett blev tillräckligt säker utan risk att ändra namnet till en annan innebörd.
+- Apples ClockKit-dokumentation beskriver Standard Body som rubrik plus två textrader och Tall Body som rubrik plus en rad högre brödtext (Modular large: https://developer.apple.com/documentation/clockkit/modular-large?changes=_2_2&language=objc). Nycklarna är därmed etablerade layoutnamn; bokstavlig översättning av `body` till `kropp` är olämplig. De befintliga `Standard kropp`/`Lång kropp` ändrades inte i denna passering eftersom `Tall` avser layout/textytans höjd och ingen kort, parallell svensk etikett blev tillräckligt säker utan risk att ändra namnet till en annan innebörd.
 - Den konkreta `Text Gauge`-rättningen finns dokumenterad i föregående avsnitt och är genomförd i Lokalise.
-
 
 ## HA iOS – korrekta Apple Watch-termer i komplikationsgrupper
 
 - Rättade `watch.labels.complication_group.circular_small.name` (key ID `13389315`, translation ID `118212931`) från `Cirkulär liten` till `Liten cirkulär`.
 - Rättade dess beskrivning (key ID `13389314`, translation ID `118212930`) till `Använd små cirkulära komplikationer för att visa innehåll i hörnen på urtavlan Färg.` Det återger Color-face-namnet som singular `Färg` och använder naturlig svensk ordföljd.
-- Rättade `watch.labels.complication_group.extra_large.description` (key ID `13389316`, translation ID `118212932`) till `Använd de extra stora komplikationerna för att visa innehåll på urtavlan Extrastor.` Apple Support Sverige använder `Färg` och `Extrastor` som officiella svenska urtavlenamn ([Apple Watch-urtavlor och deras funktioner](https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26)).
+- Rättade `watch.labels.complication_group.extra_large.description` (key ID `13389316`, translation ID `118212932`) till `Använd de extra stora komplikationerna för att visa innehåll på urtavlan Extrastor.` Apple Support Sverige använder `Färg` och `Extrastor` som officiella svenska urtavlenamn (Apple Watch-urtavlor och deras funktioner, https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26).
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel. Hunspell-SV flaggade inga ord utom det officiella egennamnet `Extrastor`. Lokalise GET-readback bekräftade alla tre mål och `is_unverified=false`.
-
 
 ## HA iOS – officiellt namn på Infograf Modular
 
 - Rättade `watch.labels.complication_group.graphic.description` (key ID `13389318`, translation ID `118212934`) till `Använd grafiska komplikationer för att visa visuellt rikt innehåll på urtavlorna Infograf och Infograf – modulär.`
-- Apple Support Sveriges svenska watchOS-uppdateringsinformation använder urtavlenamnet `Infograf – modulär`; samma källa kallar den andra urtavlan `Infograf` ([watchOS 6-uppdateringar](https://support.apple.com/sv-se/118388)). Ändringen återger källans båda urtavlenamn enligt Apples svenska skrivsätt.
+- Apple Support Sveriges svenska watchOS-uppdateringsinformation använder urtavlenamnet `Infograf – modulär`; samma källa kallar den andra urtavlan `Infograf` (watchOS 6-uppdateringar: https://support.apple.com/sv-se/118388). Ändringen återger källans båda urtavlenamn enligt Apples svenska skrivsätt.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel. Hunspell-SV flaggade `Infograf` som egennamn/produktnamn. Lokalise GET-readback bekräftade exakt mål och `is_unverified=false`.
-
 
 ## HA iOS – preposition i Utilitarian-gruppens beskrivning
 
 - Rättade `watch.labels.complication_group.utilitarian.description` (key ID `13389322`, translation ID `118212938`) från `...visa innehåll i urtavlorna Praktisk, Rörelse, Musse Pigg och Mimmi Pigg.` till `...visa innehåll på urtavlorna Praktisk, Rörelse, Musse Pigg och Mimmi Pigg.`
-- Apple Support Sverige bekräftar namnen `Praktisk`, `Rörelse` och `Musse Pigg och Mimmi Pigg` ([Apple Watch-urtavlor och deras funktioner](https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26)). Prepositionen `på` beskriver korrekt var komplikationer visas.
+- Apple Support Sverige bekräftar namnen `Praktisk`, `Rörelse` och `Musse Pigg och Mimmi Pigg` (Apple Watch-urtavlor och deras funktioner, https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26). Prepositionen `på` beskriver korrekt var komplikationer visas.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. GET-readback bekräftade exakt mål och `is_unverified=false`.
-
 
 ## HA Core – sökning efter `8123`
 
@@ -414,18 +386,15 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Jämförelseomfång: Core-projektets nycklar i Lokalise. Resultatet säger inte att andra HA-projekt saknar `8123`.
 - Separat iOS-projektgenomgång fann fem engelska källsegment med `8123`, samtliga med exempeladressen `http://homeassistant.local:8123`. De svenska värdena bevarar URL:en. Den längre instruktionstexten passerade `svlang skrivregler` och Hunspell-SV utan fel.
 
-
 ## HA iOS – ny kontroll av ifyllda ogranskade poster
 
 - Ny full paginerad API-kontroll av HA iOS (`834452985a05254348aee2.46389241`), med `en` och `sv` inkluderade, omfattade samtliga 5 176 nycklar.
 - 0 poster har samtidigt en ifylld svensk text och `is_unverified=true`. Därmed finns ingen aktiv ogranskad svensk måltext att lägga till i denna kontroll; tomma svenska mål är utanför denna kvalitetsgranskning och lämnas orörda.
 
-
 ## HA Android – aktuell kontroll av ifyllda ogranskade poster
 
 - Ny full paginerad API-kontroll av HA Companion för Android (`145814835dd655bc5ab0d0.36753359`), med `en` och `sv` inkluderade, omfattade samtliga 1 702 nycklar.
 - 0 poster har samtidigt en ifylld svensk text och `is_unverified=true`. Ingen aktiv ogranskad svensk måltext behöver språk- eller källkodskontroll i denna delmängd; tomma svenska mål lämnas orörda.
-
 
 ## Music Assistant – uppdaterad full kontroll av svenska målstatusar
 
@@ -440,7 +409,6 @@ Ny paginerad API-kontroll av samtliga MA-projekt med verifierat språk-ISO `sv_S
 
 Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de fyra liveprojekten vid kontrolltillfället. Inga Lokalise-värden ändrades.
 
-
 ## HA Frontend – granskning av ifyllda ogranskade svenska mål
 
 - Full paginerad liveinventering av HA Frontend (`3420425759f6d6d241f598.13594006`) omfattade 13 447 nycklar. 34 engelska källor har tom svensk text; de lämnades orörda enligt instruktionen. Sex ifyllda svenska mål hade `is_unverified=true`.
@@ -450,99 +418,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Den sjätte nyckeln `ui::panel::lovelace::cards::energy::energy_devices_detail_graph::total_consumed` använder källreferensen `[%key:ui::panel::lovelace::cards::energy::energy_resource_graph::total_consumed%]`. Referensens ägarnyckel finns, men dess svenska mål är tomt och `is_unverified=true`; därför uppfanns eller kopierades inget mål och referensanvändaren lämnades orörd.
 - Den lokala frontend-TM har parallella `Total {num} {unit}`-poster för gas och vatten med `Totalt {num} {unit}`, men dessa räcker inte för att fylla den tomma referensägaren utan att först granska/återställa ägarnyckelns saknade svenska text.
 
+## HA Core – rättade VoIP-statusar och samtalshistorik
 
-## HA Frontend – fyllde direkta tomma mål och rättade två referensägare
-
-- Ny full paginerad Lokalise-inventering av HA Frontend bekräftade 13 447 nycklar och 34 engelska källor med tomt svenskt mål. Samtliga 34 källsökvägar matchades mot aktuell upstream `src/translations/en.json`: 16 direkta texter granskades och 18 var källreferenser. De 18 referensposterna pekar på 17 ägarnycklar; två ägare hade felaktig svenska.
-- Fyllde de 16 direkta målen med: `Den här YAML-konfigurationen används inte eftersom den inte är en giltig åtgärd av typen perform-action. Kontrollera att "action" är "perform-action", att "target" och "data" är mappningar och att inget alternativ är tomt eller okänt.`, `Totalt {num} {unit}`, `Total kostnad: {cost}`, `Förbrukningsdiagram`, `Sankeydiagram för förbrukning`, `Sankeydiagram för flöde`, `Total effekt`, `Aktuellt värmeflöde`, `Visning`, aktiverings-/inaktiveringsknappar och bekräftelsetexter med ICU-plural samt ` {numberOfAdditionalActions, plural, one {och 1 åtgärd till} other {och {numberOfAdditionalActions} åtgärder till}}`.
-- Rättade ägarvärdet `Heat power` från `Värmekraft` till `Värmeeffekt` och `Structure` från `Strukturera` till `Struktur` (termbanken anger Structure → Struktur, 0,895). De 15 referensanvändarna fick inga separata direkta översättningar; de kan ärva ägarnas svenska.
-- Validering av de 16 direkta strängarna: `l10n-lint` 0 problem; `svlang natural` 10/10; `svlang skrivregler` utan fel. Hunspell-SV flaggade endast kod-/placeholderord (`perform-action`, `target`, `num`, `unit`, pluralvariabler) samt det sammansatta fackordet `Sankeydiagram`.
-- Lokalise PUT satt `is_unverified=false` för 16 direkta mål och två ägarnycklar. Separata GET-readbacks bekräftade exakt måltext och status för samtliga 18 ändringar.
-- Skrivning av lokal granskningsfil blockerades av användarkvot (Errno 122); granskningen har därför dokumenterats här på `yeager/translations` main.
-
-
-## HA Core – omgranskning av åtta ogranskade mål mot aktuell källa
-
-- Ny full paginerad inventering av HA Core-projektet omfattade 81 178 nycklar: 0 engelska källor med tomt svenskt mål och 8 ifyllda svenska mål markerade ogranskade.
-- Aktuell upstream `home-assistant/core` dev (`2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc`) kontrollerades direkt mot respektive komponentkälla.
-- Tre värden under `component::tesla::config::step::user` saknar källa eftersom `homeassistant/components/tesla/strings.json` ger HTTP 404. Integrationen finns inte i aktuell Core-källa; de flyttas inte eller kopieras till `tesla_fleet`.
-- Fyra ogranskade `systemmonitor`-värden (`resources`, `data_description::resources`, `legacy::description`, `legacy::name`) finns inte i aktuell `homeassistant/components/systemmonitor/strings.json`. Aktuell `options.step.init` innehåller endast `process`, dess beskrivning och en generell beskrivning.
-- `component::homeassistant::options::step` har en tom källa (`step: {}`), medan svenska översättningen endast innehåller pusta pluralformer. Källan ger ingen text att granska.
-- Alla åtta lämnades orörda enligt instruktionen att hoppa över saknade eller tomma källor. Inga Lokalise-ändringar gjordes i denna omgranskning.
-- Lokal skrivning är fortfarande blockerad av användarkvoten (Errno 122); denna granskningsanteckning lades därför till i GitHub-kopian.
-
-
-## HA Frontend och Music Assistant – uppföljning av ogranskade statusar
-
-- Ny paginerad Lokalise-inventering fann i HA Frontend 13 450 nycklar, 21 tomma svenska mål med engelsk källa och en ifylld svensk text markerad `is_unverified=true`. MA Frontend: 3 436 nycklar, 0 tomma och 0 ogranskade; MA Server: 3 438, 0/0; MA Mobile: 774, 0/0; MA Desktop: 182, 0/0.
-- HA Frontend-posten `ui::panel::lovelace::cards::energy::energy_devices_detail_graph::total_consumed` har upstream-källan `[%key:ui::panel::lovelace::cards::energy::energy_resource_graph::total_consumed%]`. Ägarnyckelns svenska `Totalt {num} {unit}` är verifierad (`is_unverified=false`) och exakt samma mål fanns på referensanvändaren.
-- Försöket att endast sätta statusfältet gav HTTP 400. Uppdateringen skickades därefter med oförändrad text och `is_unverified=false`; Lokalise GET-readback bekräftade exakt `Totalt {num} {unit}` och `false`.
-- De 21 tomma HA Frontend-målen lämnades orörda i denna statusinventering. Inga MA-ändringar behövdes.
-
-
-## HA Frontend – sista direkta tomma mål och referensägare
-
-- Ny full inventering visade 13 450 nycklar och 21 engelska källor med tomt svenskt mål. Upstream `en.json` innehåller 20 referenser och en direkt källa. Varje referensägare är ifylld och markerad verifierad (`is_unverified=false`); de 20 användarnycklarna lämnades utan separat direkt översättning.
-- Den sista direkta strängen, `ui::panel::lovelace::editor::card::gauge::sections::colors::name`, har källan `Colors`. Fylldes som `Färger`; PUT och GET-readback bekräftade exakt värde och `is_unverified=false`.
-- Fokuserad validering av `Färger`: `l10n-lint` 0 problem, `svlang natural` 10/10, `svlang skrivregler` utan fel och Hunspell-SV utan flaggade ord.
-- Inga andra tomma HA Frontend-mål ändrades i denna batch.
-
-
-## HA Core – helkataloglint och aktuell källkontroll av newline-fel
-
-- Körde `l10n-lint` på Lokalise-exporten med 81 178 poster. Resultatet innehöll 9 `escaped-chars-mismatch`-fel av typen radbrytningsantal och 41 491 varningar. Varningsmängden domineras av upprepade identiska `msgid`-värden i olika integrationskontexter och kräver granskning med nyckelkontext; den kan inte tolkas som 41 491 översättningsfel.
-- Varje felnyckel jämfördes med aktuell Core dev-källa (`2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc`). Av de nio:
-  - Swiss Public Transport-texten finns kvar under den nya källnyckeln `component::swiss_public_transport::config::step::connection::description`; dess aktuella svenska export är redan granskad och har korrekt styckeindelning. Den gamla Lokalise-nyckeln `...step::user::description` ska därför inte ändras.
-  - De övriga åtta källtexterna finns inte längre i respektive nuvarande `strings.json` (circuit-integrationen ger 404; övriga felnycklar har tagits bort/ersatts). De lämnades orörda enligt instruktionen att hoppa över saknade källor.
-- Inga Lokalise-ändringar gjordes på grundval av fel som gäller gamla källnycklar. Fullkatalogens varningar har inte manuellt godkänts; detta är en lintinventering, inte ett påstående att hela Core-katalogen är felfri.
-
-
-## HA Core – återställde RTSP-exemplet i Generic-kamerans URL-fält
-
-- Granskning av `l10n-lint`-varningen för `component::generic::config::step::user::data::stream_source` mot aktuell `home-assistant/core` dev-källa bekräftade källtexten `Stream source URL (e.g. rtsp://...)`. Konfigurationsflödet provar URL:en och kameraentiteten skapar en videoström från den; RTSP-exemplet är relevant information.
-- Rättade Lokalise från `URL till videoströmmen` till `URL till videoströmmen (t.ex. rtsp://...)`. Det bevarar källans protokollexempel och följer syskonfältets svenska exempelstil.
-- PUT följdes av GET-readback: exakt måltext och `is_unverified=false`.
-- Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
-
-
-## HA Core – svensk procenttypografi i Matter-värden
-
-- Granskning av `l10n-lint`-varningar visade att de två Matter-väljarnas `led_off_white_tone` och `led_on_white_tone` exponerar fasta procentvärden `0%` till `100%`. Aktuell `home-assistant/core/dev` `matter/strings.json` bekräftar att `led_off_white_tone`-värdena refererar till `led_on_white_tone`; därför ändrades bara ägarnycklarna.
-- Rättade de elva ägarvärdena `0%`, `10%`, …, `100%` till svensk typografi med mellanrum före procenttecknet: `0 %`, `10 %`, …, `100 %`. API-kontrollen verifierade aktuell källa och samtliga Lokalise-ID:n; separata GET-readbacks bekräftade exakt värde och `is_unverified=false` för alla elva.
-- `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord. Referensnycklarna för avstängt vitt ljus fick inga egna direkta mål.
-
-
-## HA Frontend – fyllde återstående referensmål och tre nya gauge-mål
-
-- För att referensvärden också ska finnas som lokaliserade Lokalise-mål kopierades ägarnycklarnas exakta svenska till de 20 tomma målen vars aktuella upstream-källa är `[%key:...%]`. Alla 16 unika ägare var ifyllda och verifierade (`is_unverified=false`); varje mål lämnades ordagrant identiskt med sin ägare. PUT följdes av GET-readback för samtliga 20.
-- Efter den föregående inventeringen hade tre nya direkta gauge-nycklar tillkommit: `tap_action`, `hold_action`, `double_tap_action`. Källorna kontrollerades i aktuell Frontend `en.json`; översattes till `När du trycker på kortet eller klickar på det.`, `När du håller fingret på kortet eller klickar och håller ned musknappen.` och `När du trycker eller klickar snabbt två gånger på kortet. Enstaka tryck reagerar då lite senare eftersom kortet väntar på ett andra tryck.`
-- Alla tre nya poster fick exakt GET-readback och `is_unverified=false`. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord. TM-kontroll av Home Assistant bekräftar `Double tap` → `Dubbeltryck`.
-- Slutlig paginerad HA Frontend-inventering: 13 453 nycklar, 0 engelska källor med tomt svenskt mål och 0 ifyllda svenska mål markerade ogranskade.
-
-
-## HA Core – statuskontroll efter källgranskning
-
-- Ny full paginerad Lokalise-kontroll bekräftade åter 81 178 nycklar, 0 engelska källor med tomt svenskt mål och samma 8 ogranskade poster. De åtta posterna är redan källkontrollerade i avsnittet ovan och saknar aktuell källa eller innehåller endast tomma pluralformer; inga ändringar gjordes.
-- Översyn av linterträffarna där engelska källan och svenska målet är lika visade att de granskade exemplen är produkt-/integrationsnamn, protokollnamn eller fasta modell-/programnamn. De ändrades inte utifrån den automatiska `source-equals-translation`-varningen ensam.
-
-
-## HA Core – kontextgranskning av återstående längd- och sifferlint
-
-- Följde upp ett urval av helkatalogens längd- och talformatvarningar mot nyckelkontext. `DHW` → `Varmvatten`, `Healthy` → `Systemet fungerar som det ska`, Cloudflare-`Records` → `Välj vilka DNS-poster som ska uppdateras` samt KNX IP Secure-instruktionerna är kontextuella formuleringar, inte oavsiktliga utelämnanden.
-- ZHA:s `Squawk` är en action type för varningsenhetens ljudsignal; `Avge kort varningssignal` förklarar dess funktion och behölls trots längdvarningen. Källan är aktuell `home-assistant/core/dev` `zha/strings.json` och action implementationen i `device_action.py`.
-- Nmap-adressintervallet `192.168.1.0-32`, ZCL-tabell-/avsnittsnummer, produktprogramnamnen `ECO 40-60` och RGB-/kodvärden bedömdes som syntax eller fasta identifierare, inte svensk löptext att typografiskt ändra.
-- Ingen Lokalise-ändring gjordes i dessa fall; automatiska varningar granskades mot sammanhang i stället för att ändra tekniska värden slentrianmässigt.
-
-
-## HA Core – Miele-referensvarning mot aktuell källmigrering
-
-- Linter visade en talavvikelse för den äldre Lokalise-nyckeln `component::miele::entity::sensor::plate::state:::217`: dess engelska segment är en referens till `...state::117`, men måltexten är `Boost 2`.
-- Aktuell Core dev `miele/strings.json` har inte längre de gamla numeriska nycklarna. Den definierar i stället direkta `plate_step_boost` (`Boost`) och `plate_step_boost_2` (`Boost 2`); integrationskoden mappar API-värdet 217 till `plate_step_boost_2`.
-- Nuvarande Lokalise-export innehåller de nya direkta nycklarna med svenska värden som matchar källans fasta lägesnamn (`Boost`, `Boost 2`). Den gamla referensposten ändrades inte eftersom dess källnyckel inte finns i aktuell upstream.
-
-
-## HA Core – bevarade exakta tecken i HTTP-exempel
-
-- Aktuell Generic-källtext är `Still image URL (e.g. http://...)`. Lokalise hade `URL för stillbild (t.ex. http://…)`; den typografiska ellipsen gjorde att URL-linten inte kunde matcha källans exakta HTTP-exempel.
-- Ändrade måltexten till `URL för stillbild (t.ex. http://...)` så att exempelprefixet och de tre ASCII-punkterna bevaras exakt.
-- Lokalise GET-readback bekräftade exakt text och `is_unverified=false`. Fokuserad `l10n-lint`: 0 problem; `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV utan flaggade ord.
+- Källan `homeassistant/components/sfr_box/strings.json` har `voip_hook_status.state.off = On-hook` och `state.on = Off-hook`; live-Lokalise hade samma engelska ord kvar på svenska. Kontexten i komponenten är en binary sensor för VoIP-telefonens lurstatus.
+- Rättade `component::sfr_box::entity::binary_sensor::voip_hook_status::state::off` (key ID `831103749`, translation ID `8166990942`) till `Luren på` och `...::state::on` (key ID `831103750`, translation ID `8166991006`) till `Luren lyft`.
+- Källan `VoIP call history active` i samma komponent rättades från `VoIP-samtalhistorik aktiv` till `VoIP-samtalshistorik aktiv` (key ID `831103747`, translation ID `8166990814`) för korrekt sammansättning.
+- För alla tre strängar gjordes live precondition-check av nyckel, engelska källa, tidigare svenska mål och translation ID före PUT. Separat Lokalise GET-readback bekräftade exakt nytt mål.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade bara `VoIP` och `samtalshistorik`, sammansättningar/tekniska former som granskades mot HA:s befintliga VoIP-terminologi; övriga ord godkändes. FOSS-termbanken hade ingen exakt post för VoIP-hook-termerna.
+- Övriga tre tidigare efterfrågade poster kontrollerades också mot aktuell källa och live-Lokalise: `VoIP phone hook status` → `VoIP-telefonens kopplingsstatus` och `Loss of frame` → `Ramförlust` är oförändrade; call history-raden uppdaterades enligt ovan.
