@@ -620,3 +620,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - `l10n-lint` på de 22 paren: 0 fel; en varning på det engelska källordet `plugins`, som är korrekt översatt till `insticksmoduler` i måltexten. `svlang natural`: 22/22 fick 10/10. `svlang svengelska` och skrivregler: inga träffar. Hunspell-SV flaggade endast tekniska namn/termer (`Assistant-demot`, `blueprints`, `marketplace`); de bedömdes i produktkontext.
 - Den fulla HA Frontend-linten kördes separat på 13 453 ifyllda poster och gav 0 fel samt 5 käll-/nyckelvarningar (IFTTT och `plugin`). Full katalogkontroll med `svlang` gav tre skrivregelkandidater som granskades som avsiktliga exempel (talformat, ICU-pluralradbrytningar och listade datumseparatorer); den fulla anglicismkontrollen gav 35 kandidatord och Hunspell 737 unika flaggformer. Dessa breda träffar ändrades inte automatiskt.
 - Färsk HA Frontend-liveinventering från rätt Lokalise-projekt och språk-ID `sv` visar 13 464 käll-/målposter, 13 453 ifyllda svenska mål, 11 tomma och 0 ifyllda ogranskade mål. De tomma lämnades orörda enligt instruktionen att hoppa över sådant som saknas.
+
+
+## HA Frontend – utlösar-ID i automationsredigeraren
+
+- Aktuell upstream `home-assistant/frontend` använder `assign_unique_ids_title` i `automation-trigger-controller.ts` för bekräftelsedialogen och bevarar kodidentifieraren `trigger.id` i beskrivningen. Den närliggande HA-TM har `Trigger ID` → `Utlösar-ID`; FOSS-termbanken stöder `Trigger` → `Utlösare` (0.933).
+- Rättade `ui::panel::config::automation::editor::triggers::duplicate_id_warning` (translation ID `8591114685`) till `Samma utlösar-ID används flera gånger i den här automatiseringen. Utlösar-ID:n måste vara unika.` och `ui::panel::config::automation::editor::conditions::type::trigger::assign_unique_ids_title` (translation ID `9761272765`) till `Åtgärda dubbletter av utlösar-ID:n?`. Ändringarna skiljer svensk UI-text från kodidentifieraren `trigger.id`.
+- Lokalise precondition-GET verifierade båda aktuella källtexterna och tidigare mål före PUT. Separata GET-readbacks bekräftade exakta nya mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer eller skrivregelfel. Hunspell-SV flaggade inget relevant.
