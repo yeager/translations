@@ -425,3 +425,17 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 
 - Ny full paginerad API-kontroll av HA Companion för Android (`145814835dd655bc5ab0d0.36753359`), med `en` och `sv` inkluderade, omfattade samtliga 1 702 nycklar.
 - 0 poster har samtidigt en ifylld svensk text och `is_unverified=true`. Ingen aktiv ogranskad svensk måltext behöver språk- eller källkodskontroll i denna delmängd; tomma svenska mål lämnas orörda.
+
+
+## Music Assistant – uppdaterad full kontroll av svenska målstatusar
+
+Ny paginerad API-kontroll av samtliga MA-projekt med verifierat språk-ISO `sv_SE`, engelska källor inkluderade:
+
+| Projekt | Nycklar kontrollerade | Engelska källor med tomt svenskt mål | Ifyllda svenska mål med `is_unverified=true` |
+| --- | ---: | ---: | ---: |
+| Desktop | 182 | 0 | 0 |
+| Frontend | 3 436 | 0 | 0 |
+| Mobile | 774 | 0 | 0 |
+| Server | 3 438 | 0 | 0 |
+
+Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de fyra liveprojekten vid kontrolltillfället. Inga Lokalise-värden ändrades.
