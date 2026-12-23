@@ -39,3 +39,5 @@ delta-1120-1184.po: 65 lokalt granskade poster. msgfmt godkänd för delta och h
 delta-1185-1249.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint, TBX och hunspell kontrollerade. Strukturjämförelse utan avvikelser. Inte uppladdad.
 
 delta-1250-1314.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint, TBX och hunspell kontrollerade. Strukturjämförelse utan avvikelser. Inte uppladdad.
+
+delta-1315-1379.po: 65 lokalt granskade poster. msgfmt godkänd för delta och hel arbetsfil. l10n-lint, TBX och hunspell kontrollerade. Strukturjämförelse utan avvikelser. Inte uppladdad.
