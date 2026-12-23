@@ -130,3 +130,14 @@ Uppdaterad text i Lokalise: **Välj hur enhetskontrollerna ska visas:** Key ID `
 Källan i `home-assistant/android` (`common/src/main/res/values/strings.xml`, `manage_ssids_warning`) säger att offentliga Wi-Fi-nätverk eller flera Ethernet/VPN-anslutningar kan exponera information om appen/servern eller åtkomst till dem. `SetHomeNetworkScreen.kt` visar att texten används som varning i vyn där användaren väljer vilka nätverk som räknas som hemnätverk. Den tidigare svenska formuleringen lät verbet `avslöja` styra både `information` och `åtkomst`, vilket inte fungerar idiomatiskt.
 
 Uppdaterad text i Lokalise: **Se till att konfigurera hemnätverket korrekt. Om du lägger till offentliga Wi-Fi-nätverk eller använder flera Ethernet/VPN-anslutningar kan du oavsiktligt exponera information om din app eller server eller ge åtkomst till dem.** Key ID `578561279`, translation ID `4965172560`; API-readback matchade exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel; `Ethernet` noterades endast som ovanligt ord. Hunspell-SV flaggade `hemnätverket` och `exponera`; FOSS-termdata bekräftar `Home network` → `Hemnätverk` och `Expose` → `Exponera`, båda med stark konfidens. TM-kontrollen gjordes mot HA Android-minnet. Lokalise-statusflaggan står kvar som `is_unverified=true`, `is_reviewed=false`.
+
+## Verifierade Home Assistant Frontend-korrigeringar: felrapporteringssystem
+
+Källan i `home-assistant/frontend` (`src/translations/en.json`, commit `350fd0314c6be60e107b2ae619637e6184add4fd`) använder `report it on its issue tracker` och `Its issue tracker is unavailable` i detaljvyn för en loggpost från en anpassad integration. Länktexten hade `dess felrapporteringssystem`, medan fallback-texten hade det missvisande `Dess problemspårare`. MA/HA:s Frontend översätter `Issue tracker` till `Felrapportering` på andra ställen; TM innehåller även `felrapporteringssystem`.
+
+Uppdaterade texter i Lokalise:
+
+- `ui::panel::config::logs::detail::report_issue::custom::link_text` (translation ID `9832841945`): **rapportera felet i integrationens felrapporteringssystem**.
+- `ui::panel::config::logs::detail::report_issue::custom_fallback::introduction` (translation ID `9832842010`): **Den här loggposten kommer från {integration}, en anpassad integration. Felrapporteringssystemet för den här integrationen är inte tillgängligt.**
+
+API-readback bekräftade båda exakt. l10n-lint: inga problem. svlang: 10/10 naturlighet, inga anglicismer eller skrivregelfel. Hunspell-SV flaggade `felrapporteringssystem`; svensk TM och HA:s befintliga UI-terminologi stöder denna sammansättning. FOSS-termdata har en generell alternativterm för `Issue Tracker` med svagare konfidens, men HA-projektets egna termer och den specifika felrapporteringskontexten användes.
