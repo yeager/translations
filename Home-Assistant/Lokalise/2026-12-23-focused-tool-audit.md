@@ -555,3 +555,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Tog bort den extra tomraden i båda översättningarna. Bevarade den avsedda styckegränsen, listans samtliga 13 tekniska nycklar, `{domain}`, `{url}` och länken till integrationens konfiguration.
 - Lokalise-live-GET verifierade båda källorna och tidigare mål före PUT. Separata GET-readbacks bekräftade båda slutvärdena och `is_unverified=false` (translation IDs `7847519594`, `7847519722`); båda innehåller nu 19 radbrytningar, samma antal som källtexten.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade den radbrytningdelade sammansättningen `anslutnings-` i fristående stavningskontroll; ordet är korrekt sammansatt över radbrytningen i hela meningen.
+
+## HA Core – ELK M1- och Hass.io-åtgärdsvarningars stycken
+
+- Granskade `elkm1::issues::deprecated_sensor`, `elkm1::issues::deprecated_sensor_scripts` och `hassio::issues::legacy_homeassistant_folder::fix_flow::step::confirm`. De aktuella engelska texterna skiljer beskrivning från instruktioner med blankrad(er); svenska hade saknat en styckegräns i ELK M1-texterna och i Hass.io-texten.
+- Återställde de saknade styckegränserna utan att ändra innehåll, tekniska värden eller `{items}`-raden. Bevarade den befintliga etiketten `Bekräfta` för **Submit**.
+- Lokalise-live-GET verifierade nycklar, fullständiga källor och tidigare mål före PUT. Separata GET-readbacks bekräftade samtliga slutvärden och `is_unverified=false`; käll-/målantal radbrytningar stämmer nu (2/2, 5/5 och 2/2).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade endast identifikatorn `homeassistant`.
