@@ -1,0 +1,31 @@
+# HA Core – fokuserad verktygsgranskning (2026-12-23)
+
+Projekt: Home Assistant Core, svensk Lokalise (`130246255a974bd3b5e8a1.51616605`). Granskningen kombinerade en full lintskanning av den lokala PO-exporten med riktad kontroll av live-API, aktuell Core-kod, TM, svensk språkgranskning och FOSS-termbank. PO-exporten innehåller syntetiska/äldre poster; exportlarm har därför följts till aktuell källa och livevärde innan beslut.
+
+## Verifierad ändring
+
+- Nyckel `component::ambiclimate::config::step::auth::description`, translation ID `116925744`.
+- Ändring: tog bort en extra tomrad mellan instruktionen och parentesmeningen. Källan har en radbrytning (`\n`), den svenska texten hade två (`\n\n`). Texten och `{authorization_url}`/`{cb_url}` bevarades.
+- Lokalise API PUT lyckades; separat GET-readback matchade exakt.
+- Fokuserad `l10n-lint`: före ändringen 1 fel och 1 varning (`escaped-chars-mismatch`, `newline-mismatch`); efter ändringen 0 fel och 0 varningar.
+- `svlang natural`: 10/10. `svlang svengelska`: inga anglicismer. `svlang skrivregler --enable-interpunktion`: inga fel. Hunspell-SV: endast `cb`, som kommer från platshållaren `{cb_url}`.
+- Livevärdet har `is_unverified=false`. Ingen statusflagga ändrades.
+
+## Kandidater som kontrollerades och lämnades orörda
+
+- Miele alias `component::miele::entity::sensor::plate::state:::118` och `:::217`: livevärdena `Boost` respektive `Boost 2` följer källnyckelaliaset för `Boost` respektive det separata Core-tillståndet `plate_step_boost_2` → “Boost 2”. Lintervarningen om olika mål för samma aliastext saknar nyckelkontext; det finns inget verifierat fel.
+- Forecast.Solar `component::forecast_solar::options::step::init::description`: aktuell live-SV `…om något fält är otydligt` är naturlig och korrekt i betydelsen unclear. Linterförslaget “luddig” kommer från TM/terminologi för fuzzy-översättningsstatus och passar inte här. `svlang` gav 10/10 och inga skrivfel/anglicismer.
+- Home Connect `component::home_connect::entity::sensor::poor_i_dos_1_fill_level::name`: “Låg nivå i i-Dos 1” är kort och begripligt i sensor-/tillståndskontext. Hunspell/längdlarm räcker inte för att motivera ändring.
+- SQL `component::sql::issues::platform_yaml_not_supported::description`: linten rapporterar saknade radbrytningar, men posten finns inte i nuvarande Core `strings.json` och var tidigare markerad source-absent. Ändrades inte.
+- Swiss Public Transport: lintervarning om radbrytning fångar att aktuell svensk text delar första meningen mitt i meningsflödet, men ingen ändring gjordes i denna granskning eftersom befintliga käll-/UI-underlag inte gav tillräcklig säkerhet om önskat format.
+
+## Verktyg och underlag
+
+- `l10n-lint` kördes på full HA/MA PO-export (8 kataloger; HA Core 56 101 issues i den exporterade rapporten) och separat på ändrad Ambiclimate-sträng. Den breda skanningen innehåller bland annat dubbletter och falsklarm på Lokalise-nyckelreferenser; den användes som kandidatlista, inte som automatisk ändringslista.
+- `swedish-tm`: slog upp HA Core-kanonisk TM och arkiverade liveexporter; ingen TM-träff som motiverar alternativ för Ambiclimate-radbrytningen.
+- `svlang`: naturalness, anglicisms och skrivregler på den ändrade texten.
+- `hunspell-sv`: kontrollerade svensk text; `cb` är en placeholder-del.
+- `swedish-foss-terminology`: kontrollerade fuzzy/luddig och issue tracker-termer i termbanken; bedömde träffar efter betydelse och UI-kontext, utan mekanisk ändring.
+- Källkod: hämtade aktuell `homeassistant/components/miele/strings.json` och bekräftade Boost 2 som separat tillstånd; kontrollerade att SQL-nyckeln saknas från aktuell SQL-katalog.
+
+Ingen annan Lokalise-sträng ändrades. Denna fil är den beständiga granskningskopian.
