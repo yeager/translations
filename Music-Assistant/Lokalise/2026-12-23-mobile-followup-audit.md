@@ -57,3 +57,10 @@
 - Ersatte den svårtolkade sammansättningen `Låtmatchning` med `Matchning av låtar`, som tydligt beskriver att importerade låtar paras ihop med katalogposter.
 - Lokalise precondition-GET kontrollerade aktuell nyckel, `sv_SE`, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt ny text och `is_unverified=false`.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## Volymknappar – valt ljudmål
+
+- Granskade `settings_volume_keys_control_player_hint` (key ID `977698363`, translation ID `10318685832`) i MA Mobile-inställningarna. Den nuvarande formuleringen hade en felaktig kommaavgränsning efter den inledande bisatsen, skrev `istället` ihop och upprepade `volymen på`.
+- Ändrade till `När appen är öppen och en annan spelare än den här enheten är vald ändrar volymknapparna den spelarens volym i stället för telefonens.` och bevarade källans slutpunkt.
+- Lokalise precondition-GET verifierade aktuell källa, mål och `is_unverified=false`. PUT följdes av GET-readback som bekräftade exakt sluttext och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
