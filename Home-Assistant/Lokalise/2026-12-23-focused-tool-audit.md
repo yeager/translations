@@ -528,3 +528,11 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Övriga fyra iOS-strängar bevarar sina URL:er och är begripligt formulerade. Två var arkiverade och omarkerade som verifierade vid snapshoten; ingen ändring gjordes på grundval av det.
 - Lokalise-live-GET användes som precondition och separat readback. Den befintliga iOS-ändringen bekräftades direkt via aktuell API-data. För Android `input_url_hint` bekräftades exakt URL och `is_unverified=false`.
 - `l10n-lint` på den isolerade Android-strängen: 0 problem. `svlang natural` för aktuell iOS-formulering: 10/10; inga anglicismer. `svlang skrivregler`: inga fel.
+
+## Home Assistant Core – systemmonitor: importerade YAML-resurser
+
+- Granskade fyra aktiva, overifierade nycklar i systemmonitor-konfigurationen mot integrationens befintliga hantering av äldre YAML-resurser (`homeassistant/components/systemmonitor/__init__.py` och `sensor.py`). De beskriver resurser som importerats från YAML och att borttagning av en ej monterad disk även tar bort dess sensorer.
+- `Resources` → `Resurser`, `Resources that were imported from the YAML configuration.` → `Resurser som importerats från YAML-konfigurationen.` och `Imported YAML resources` → `Importerade YAML-resurser` behölls. För `Deselect a resource to remove it. Removed disks that are not mounted also have their sensors removed.` ändrades texten till `Avmarkera en resurs om du vill ta bort den. Om du tar bort en disk som inte är monterad tas dess sensorer också bort.` Den nya formuleringen skiljer tydligare mellan att avmarkera en resurs och den särskilda effekten på en disk som inte är monterad.
+- Lokalise-live-GET verifierade nyckel, engelsk källtext och tidigare svensk text före ändring. Separata GET-readbacks bekräftade alla fyra slutvärden samt `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inga ord.
+- `swedish-tm` och `swedish-foss-terminology` finns inte som körbara kommandon i denna miljö; ingen TM-/termbankträff påstås.
