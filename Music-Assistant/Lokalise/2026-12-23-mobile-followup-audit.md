@@ -131,3 +131,11 @@
 - Standardiserade autoplay- och crossfade-statusarna till `Automatisk uppspelning: av/på` respektive `Övertoning: av/på`. Rättade även avstängt läge för insomningstimern från `Insomningstimer av` till `Insomningstimer avstängd` och omgivningsljudets status till `Omgivningsljud: på`.
 - Lokalise precondition-GET verifierade samtliga sex nycklar, translation IDs, aktuella engelska källor, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET exakt sluttext och oförändrad granskningsflagga.
 - Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för alla sex; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
+
+## MA Mobile – skapa spellista och samarbetsredigering
+
+- Granskade två etiketter mot `ItemListContent.kt`, `PlaylistAccess.kt` och `ItemMetadata.kt`.
+- Ändrade knappen `Add new` i spellistbiblioteket till `Skapa en spellista`; knappens callback öppnar skapandedialogen och den står bredvid knappen `Importera`.
+- Ändrade åtkomstmetadata `Collaborative` från `Samarbetsinriktad` till `Samarbetsredigering`. Källkoden visar att fältet betyder att delade användare också får redigera spellistan; Swedish TM och FOSS-termbanken stöder `Collaborative editing` → `Samarbetsredigering`.
+- Lokalise precondition-GET verifierade båda aktuella nycklarna, translation IDs, källtexterna, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och oförändrad granskningsflagga.
+- Fokuserad slutkontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang check` inga problem; `svlang natural` 10/10 för båda; Hunspell-SV inga flaggade ord. Full kontroll av alla 774 aktiva MA Mobile-strängar: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
