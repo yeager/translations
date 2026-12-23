@@ -479,3 +479,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Aktuell Kotlin-kod i `DeviceAudioRouter.kt` visar att timeout täcker att servern inte accepterar/listar ljudkällan eller att ljudströmmen inte börjar. Den aktuella introtexten kallar funktionen att skicka ljudet från andra appar till spelaren för ljuddelning, och systersträngen `device_audio_end_connection_lost` säger `Delningen av enhetens ljud stoppades`. Den nya texten anger därför tydligt att delningen inte startade.
 - Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## Music Assistant Mobile – preciserat Android-samtycke för enhetsljud
+
+- Rättade `device_audio_permission_denied` (key ID `984689735`, translation ID `10399983972`) från `Utan mikrofonbehörighet och samtycke till inspelning kan appen inte dela enhetens ljud.` till `Utan mikrofonbehörighet och samtycke till skärminspelning kan appen inte dela enhetens ljud.`
+- Aktuell appkälla använder MediaProjection för Androids inspelnings-/skärmfångstsamtycke, separat från mikrofonbehörigheten. Att precisera `capture consent` som skärminspelning hindrar att texten uppfattas som ett samtycke till ljudinspelning.
+- Live precondition-GET kontrollerade källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
