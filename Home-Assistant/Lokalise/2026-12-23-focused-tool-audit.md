@@ -459,3 +459,14 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Validering av de 16 direkta strängarna: `l10n-lint` 0 problem; `svlang natural` 10/10; `svlang skrivregler` utan fel. Hunspell-SV flaggade endast kod-/placeholderord (`perform-action`, `target`, `num`, `unit`, pluralvariabler) samt det sammansatta fackordet `Sankeydiagram`.
 - Lokalise PUT satt `is_unverified=false` för 16 direkta mål och två ägarnycklar. Separata GET-readbacks bekräftade exakt måltext och status för samtliga 18 ändringar.
 - Skrivning av lokal granskningsfil blockerades av användarkvot (Errno 122); granskningen har därför dokumenterats här på `yeager/translations` main.
+
+
+## HA Core – omgranskning av åtta ogranskade mål mot aktuell källa
+
+- Ny full paginerad inventering av HA Core-projektet omfattade 81 178 nycklar: 0 engelska källor med tomt svenskt mål och 8 ifyllda svenska mål markerade ogranskade.
+- Aktuell upstream `home-assistant/core` dev (`2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc`) kontrollerades direkt mot respektive komponentkälla.
+- Tre värden under `component::tesla::config::step::user` saknar källa eftersom `homeassistant/components/tesla/strings.json` ger HTTP 404. Integrationen finns inte i aktuell Core-källa; de flyttas inte eller kopieras till `tesla_fleet`.
+- Fyra ogranskade `systemmonitor`-värden (`resources`, `data_description::resources`, `legacy::description`, `legacy::name`) finns inte i aktuell `homeassistant/components/systemmonitor/strings.json`. Aktuell `options.step.init` innehåller endast `process`, dess beskrivning och en generell beskrivning.
+- `component::homeassistant::options::step` har en tom källa (`step: {}`), medan svenska översättningen endast innehåller pusta pluralformer. Källan ger ingen text att granska.
+- Alla åtta lämnades orörda enligt instruktionen att hoppa över saknade eller tomma källor. Inga Lokalise-ändringar gjordes i denna omgranskning.
+- Lokal skrivning är fortfarande blockerad av användarkvoten (Errno 122); denna granskningsanteckning lades därför till i GitHub-kopian.
