@@ -635,3 +635,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Uppdaterade svenskan till: `Android begränsar appar som vill använda Wi-Fi, eftersom Wi-Fi i teorin kan användas för att fastställa din plats. \\n \\n För att appen ska kunna komma åt Wi-Fi i bakgrunden (för val av URL och sensorer) måste du tillåta platsåtkomst hela tiden. \\n \\n Därför krävs platsåtkomst hela tiden för att använda det här alternativet. \\n \\n Vill du fortsätta att tillåta platsåtkomst?`
 - Lokalise GET precondition kontrollerade translation ID, key ID, språk, tidigare mål och `is_unverified=false`. PUT följdes av separat GET-readback; exakt nytt mål bekräftat och `is_unverified=false`.
 - `l10n-lint` på isolerad PO-rad: 0 problem. `svlang natural`: 10/10; `svlang skrivregler`: inga fel; `svlang svengelska`: inga träffar. Hunspell-SV kontrollerades på svensk text; produkt-/protokollnamnet Wi-Fi och URL-förkortningen URL behölls enligt källkontext.
+
+## HA Android – sensor för appens processprioritet
+
+- Granskade `basic_sensor_name_app_importance` (key ID `71857787`, translation ID `513264778`) mot aktuell HA Android-kod. `AppSensorManagerBase.kt` läser `RunningAppProcessInfo.importance` och mappar processens tillstånd till `cached`, `foreground`, `foreground_service`, `gone` m.fl.; det handlar alltså om Android-processens prioritet, inte appens allmänna ”viktighet”.
+- Ändrade den missvisande etiketten `Appens viktighet` till `Appens processprioritet`. Svensk TM har stöd för termen `processprioritet` (bl.a. Translation Project och GNOME); ingen exakt HA-strängmatchning användes som facit.
+- Lokalise precondition-GET bekräftade key/translation ID, tidigare mål och `is_unverified=false`. PUT följdes av separat GET-readback som bekräftade exakt `Appens processprioritet` och `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
