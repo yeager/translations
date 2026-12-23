@@ -37,3 +37,7 @@ Live-snapshoten innehöll frontend 3 436, mobile 774, server 3 438 och desktop 1
 - Swedish TM matchar källsträngen med `Övergripande ljusstyrka (0–100).` för LIFX Entertainment. Swedish FOSS Terminology stöder `ljusstyrka` som term; ingen separat terminologisk ersättning gjordes.
 
 Övriga lintvarningar i katalogerna bedömdes som kontextberoende skiljetecken, formattering, lokala talformat eller produkt-/protokollnamn och ändrades inte automatiskt.
+
+## Uppföljande granskning av uppspelning och DSP
+
+Kontrollerade även aktuella MA-värden mot serverns engelska strängar och inställningskontext: automatisk uppspelning är begränsad till när Power control inte är `None` (svenska alternativet är `Inget`); ICY-beskrivningen täcker strömmar, radio och livekällor; dynamisk volymnormalisering beskriver reservnivå och gemensam albumjustering; AirPlay-rådet hänvisar till högtalaråtkomst i Apple Hem. Ingen sakskillnad hittades som motiverar en ny Lokalise-ändring. Dessa rader lämnades orörda.
