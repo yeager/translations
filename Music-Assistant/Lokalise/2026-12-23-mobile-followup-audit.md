@@ -81,3 +81,12 @@
 - Fokuserad slutkontroll på de sex ändringarna: `l10n-lint` 0 fel/varningar; `svlang skrivregler` inga fynd; `svlang svengelska` inga fynd; `svlang check` inga problem; `svlang natural` 10/10. Hunspell-SV flaggade bara produktnamnet `Music`.
 - Ny fullkontroll av samtliga 774 aktiva poster: `l10n-lint` 0 fel och 0 varningar; fyra informationsnotiser återstår (längdförhållande för `Mute` och `URL`, samt gränstecken för `filter_selected_count`). `svlang skrivregler` och `svlang svengelska` ger inga fynd; `svlang natural` ger 10/10. `svlang check` listar 32 sällsynta eller tekniska ord, däribland produktnamn och formatnamn.
 - `filter_selected_count` ändrades inte: Lokalise-källan `[%1$i] selected` avviker från MA Mobile-källan `filter_selected_count` i checkouten (`%1$d selected`). Det kräver en källsynk; måltexten lämnades orörd för att bevara Lokalise-källans placeholder.
+
+## MA Mobile – tryckåtgärder och anslutningsetiketter
+
+- Granskade 12 poster mot MA Mobile-checkout `999195c874b9f09c54eccb32f10d910702fe326d`, särskilt `TapSettingsScreen.kt`, `ConnectScreen.kt` och `DiscoveredServersList.kt`.
+- Ändrade inställningsrubriken `Tap & play` till `Tryckåtgärd`. Raderna för album, artist, genre, spellista, poddavsnitt, radiostation och låt använder nu den parallella formen `När du trycker på …`. Alternativen ändrades från `Öppna den` / `Spela den` till `Öppna` / `Spela upp`, eftersom raderna avser både en- och ett-ord och därför inte kan dela samma pronomen.
+- Rättade `Home Assistant appar` till `Home Assistant-tillägg`; servern förklaras som ett Home Assistant-tillägg i upptäcktslistan. Swedish TM stöder termen `Home Assistant-tillägg` i samma produktkontext.
+- Förtydligade hjälpen för reverse-proxy-sökvägen till `Om servern är tillgänglig via en underkatalog.`; fältet gäller serverns basväg när servern exponeras under en underliggande sökväg.
+- Lokalise precondition-GET verifierade alla 12 nycklar, translation IDs, aktuella engelska källor, svenska mål och `is_unverified=false`. Efter varje PUT bekräftade separat GET den exakta nya texten och samma granskningsflagga.
+- Fokuserad kontroll: `l10n-lint` 0 fel/varningar; svlang skrivregler och svengelska inga fynd; `svlang natural` 10/10 för varje sträng; Hunspell-SV inga flaggade ord. Full kontroll av 774 aktiva MA Mobile-strängar efter denna och föregående omgång: `l10n-lint` 0 fel/varningar (4 informationsnotiser), svlang skrivregler/svengelska inga fynd.
