@@ -433,3 +433,9 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Aktuell Core-källa i `homeassistant/components/ekeybionyx/strings.json` använder `Home Assistant URL` som etikett för URL-fältet. HA:s etablerade svenska TM använder redan `Home Assistant-URL` för samma UI-term, bland annat i Reolink-webhookinstruktionen; den formuleringen bevarar produktnamnet och följer svensk sammansättning.
 - Lokalise precondition-GET bekräftade nyckel, engelska källa, tidigare svenska mål och translation ID innan PUT. Separat GET-readback bekräftade `Home Assistant-URL` och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inga ord.
+
+## HA Core – Swiss Public Transport radbrytning
+
+- Rättade `component::swiss_public_transport::config::step::user::description` (key ID `421045992`, translation ID `3364773238`). Tog bort en extra radbrytning mitt i första meningen; källan och svenskan har nu båda exakt två radbrytningar som styckeavskiljare. Ordval, länktext och `{stationboard_url}` bevarades.
+- Aktuell `homeassistant/components/swiss_public_transport/strings.json` och Lokalise live-GET bekräftade källtext, måltext och nyckel. API PUT följdes av separat GET-readback med exakt nytt mål och `is_unverified=false`.
+- Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell flaggade `start-` (sammansatt med bindestreck) och `stationboard` (länkens UI-term); båda förekommer med avsikt och lämnades oförändrade.
