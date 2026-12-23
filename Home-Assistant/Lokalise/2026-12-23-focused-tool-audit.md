@@ -452,3 +452,9 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Engelsk källtext nämner uttryckligen HomePod och Apple TV; tidigare svenska text hade tappat båda exemplen. MA:s aktuella AirPlay-providerkälla beskriver stöd för Apple HomePods och Apple TVs: `music_assistant/providers/airplay/README.md`.
 - Live precondition-GET kontrollerade nyckel, engelska källa, tidigare `sv_SE`-mål och translation ID före PUT. Separat GET-readback bekräftade exakt nytt mål och `is_unverified=false`.
 - `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade endast produktnamnen `AirPlay` och `HomePod`.
+
+## Music Assistant Mobile – sammansättning i filteretikett
+
+- Rättade `cd_genre_filter` (key ID `877665071`, translation ID `10318685499`) från `Genre-filter` till `Genrefilter`. Källan är `Genre filters`; måltextens bindestreck var ett obehövligt särskrivningsliknande avbrott i ett vanligt svenskt sammansatt ord.
+- Läste aktuell `music-assistant/mobile-app`-källa `composeApp/src/commonMain/composeResources/values/strings.xml`, där `cd_genre_filter` är filteretiketten. Live-Lokalise GET bekräftade aktuell källa, mål och translation ID före ändring. Separat GET-readback bekräftade `Genrefilter` och `is_unverified=false`.
+- `l10n-lint`: 0 problem. `svlang natural`: 10/10; inga anglicismer. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget. Ingen exakt TM- eller FOSS-termbankträff fanns.
