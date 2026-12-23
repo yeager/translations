@@ -77,3 +77,7 @@ Efter omkörningen av mobilens fulla linterkontroll hämtades båda rättade nyc
 ## Mobiluppföljning: kontextgranskning av lintervarningar
 
 Granskade mobilkatalogens återstående linterflaggor mot Kotlin-användningen. `cd_mute` är en TalkBack-/tillgänglighetstext (`Stäng av ljudet`); `%1$d selected` har naturlig svensk ordföljd (`Antal valda: %1$d`); `MB`, `s` och `ms` är format-/enhetsvärden. Punkter på svenska för deep-link-, enhetsljud- och inställningsmeddelanden behölls eftersom de är fullständiga meningar, även där engelska källan saknar slutpunkt. Inga ändringar behövdes.
+
+## Server: provider- och formatteringsflaggor
+
+Granskade de aktuella serverflaggorna för numeric mismatch, URL-preservation och trailing space mot providersträngar. Samplingsfrekvenser med svensk decimal (44,1; 88,2; 176,4; 352,8 kHz), orden `tvåvägssynkronisering` och `fyrsiffriga`, samt CPU-exempel som `2,4 × CPU` och `6,6 × CPU` bevarar källans värden. NTS `24/7` återges som `dygnet runt`. `http://` i OpenSubsonic är ett schemaprefix i instruktionstexten och bevaras; Party-källans avslutande blanksteg är endast källformatering. Inga ytterligare Lokalise-ändringar behövdes.
