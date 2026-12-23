@@ -642,3 +642,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Ändrade den missvisande etiketten `Appens viktighet` till `Appens processprioritet`. Svensk TM har stöd för termen `processprioritet` (bl.a. Translation Project och GNOME); ingen exakt HA-strängmatchning användes som facit.
 - Lokalise precondition-GET bekräftade key/translation ID, tidigare mål och `is_unverified=false`. PUT följdes av separat GET-readback som bekräftade exakt `Appens processprioritet` och `is_unverified=false`.
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
+
+## HA Android – svenskt namn för överhoppade platsuppdateringar
+
+- Granskade `location_history_skipped` (key ID `385083483`, translation ID `3076922401`) mot aktuell kod i `LocationTrackingView.kt` och `menu_fragment_locationtracking.xml`. Etiketten används som filter för överhoppade platsuppdateringar och som ikonens tillgänglighetsbeskrivning. `Skippade` var en anglism.
+- Ändrade måltexten till `Överhoppade`, en begriplig svensk status-/filteretikett. Svensk TM innehåller jämförbara användningar av `överhoppade` för `Most Skipped`.
+- Lokalise precondition-GET bekräftade nyckel, språk, tidigare mål och `is_unverified=false`. PUT följdes av GET-readback med exakt nytt mål och `is_unverified=false`.
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler och svengelska: inga träffar; Hunspell-SV: inga flaggade ord.
