@@ -44,3 +44,10 @@
 
 - Granskade lintens par `open_player_settings` (`Öppna spelarinställningarna`) och `providers::sendspin::calibration::pick::none::action` (`Öppna spelarinställningar`). Första nyckeln i `player_settings_actions.ts` öppnar inställningssidan för den valda spelaren (`/settings/editplayer/{playerId}`). Den andra används i kalibreringens tomläge när inga kompatibla spelare finns och länkar till den generella spelarsidan (`name: 'playersettings'`).
 - Lät skillnaden mellan den bestämda formen för en specifik spelares inställningar och den generiska pluralformen för den allmänna sidan stå kvar. Ingen ändring behövs.
+
+## Media type i genreinställningar
+
+- Granskade lintens `Media type`-par. Nyckeln `tooltip::genre_content_type` används som etikett i `AddGenreDialog.vue`, `GenreManagement.vue`, `GenreTable.vue` och genre-detaljvyn för valet mellan musik, poddar och ljudböcker. En annan aktiv MA Frontend-nyckel för samma `Media type`-term använder `Medietyp`.
+- Ändrade `Typ av media` till `Medietyp` för konsekvent svensk terminologi i genrevalet.
+- Lokalise-live-GET verifierade nyckel, källa och tidigare mål före PUT. Separat GET-readback bekräftade `Medietyp` och `is_unverified=false` (translation ID `8930814980`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
