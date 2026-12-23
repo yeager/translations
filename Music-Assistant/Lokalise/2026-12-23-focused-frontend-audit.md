@@ -13,3 +13,10 @@
 - Ändrade villkorsfältets `Senast spelade` till `Senast spelad` för korrekt och konsekvent form.
 - Lokalise-live-GET kontrollerade källa och tidigare mål före PUT. Separat GET-readback bekräftade `Senast spelad` och `is_unverified=false` (translation ID `9020661968`).
 - Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
+
+## DSP-etiketten Filter Type
+
+- Granskade två nycklar som båda används som fältetikett för val av DSP-filtertyp: `settings.dsp.filter.type` i `EditPlayerDsp.vue` (dialogen Lägg till filter) och `settings.dsp.parametric_eq.filter_type` i `DSPParametricEQ.vue` (bandkontrollerna).
+- Ändrade `Typ av filter` till `Filtertyp`, så båda motsvarande fältetiketter använder samma naturliga svenska term.
+- Lokalise-live-GET kontrollerade källa och tidigare mål före PUT. Separata GET-readbacks bekräftade båda värdena `Filtertyp` och `is_unverified=false` (translation IDs `5005897766` och `5005897969`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade inget.
