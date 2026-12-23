@@ -486,3 +486,12 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - Den sista direkta strängen, `ui::panel::lovelace::editor::card::gauge::sections::colors::name`, har källan `Colors`. Fylldes som `Färger`; PUT och GET-readback bekräftade exakt värde och `is_unverified=false`.
 - Fokuserad validering av `Färger`: `l10n-lint` 0 problem, `svlang natural` 10/10, `svlang skrivregler` utan fel och Hunspell-SV utan flaggade ord.
 - Inga andra tomma HA Frontend-mål ändrades i denna batch.
+
+
+## HA Core – helkataloglint och aktuell källkontroll av newline-fel
+
+- Körde `l10n-lint` på Lokalise-exporten med 81 178 poster. Resultatet innehöll 9 `escaped-chars-mismatch`-fel av typen radbrytningsantal och 41 491 varningar. Varningsmängden domineras av upprepade identiska `msgid`-värden i olika integrationskontexter och kräver granskning med nyckelkontext; den kan inte tolkas som 41 491 översättningsfel.
+- Varje felnyckel jämfördes med aktuell Core dev-källa (`2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc`). Av de nio:
+  - Swiss Public Transport-texten finns kvar under den nya källnyckeln `component::swiss_public_transport::config::step::connection::description`; dess aktuella svenska export är redan granskad och har korrekt styckeindelning. Den gamla Lokalise-nyckeln `...step::user::description` ska därför inte ändras.
+  - De övriga åtta källtexterna finns inte längre i respektive nuvarande `strings.json` (circuit-integrationen ger 404; övriga felnycklar har tagits bort/ersatts). De lämnades orörda enligt instruktionen att hoppa över saknade källor.
+- Inga Lokalise-ändringar gjordes på grundval av fel som gäller gamla källnycklar. Fullkatalogens varningar har inte manuellt godkänts; detta är en lintinventering, inte ett påstående att hela Core-katalogen är felfri.
