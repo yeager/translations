@@ -1,0 +1,201 @@
+CPU: %1 %
+Transparent komprimering har stoppats för valda filsystem
+Transparent komprimering körs för valda filsystem
+Inget valt
+Välj minst ett filsystem vars Beesd-konfiguration ska tas bort.
+Du håller på att ta bort konfigurationen för filsystemets dedupliceringsmotor.
+
+Detta leder inte till dataförlust, men du förlorar dedupliceringsfunktionen tills du konfigurerar Beesd igen.
+
+
+Vill du fortsätta?
+Bekräfta borttagning av konfiguration
+Automatisk rullning
+Det gick inte att öppna loggen vid 
+Välj ett filsystem för att visa dess status för transparent komprimering
+Uppdatera
+Starta
+Stoppa
+Konfigurera
+Starta deduplicering av filsystem automatiskt vid systemstart
+Starta inte deduplicering av filsystem vid systemstart
+Visa loggar
+Läser in…
+&Arkiv
+Avsluta
+&Hjälp
+Tangentbordsnavigering
+Transparent komprimering och deduplicering
+Om beekeeper-qt
+Starta med loggning aktiverad
+Loggning av Beesd-dedupliceringen är mycket resurskrävande och tar mycket diskutrymme eftersom Beesd-loggarna blir enorma och bara är avsedda för felsökning.
+Vanliga användare avråds från att aktivera detta. Därför visas alternativet bara i felsökningsutgåvan av beekeeper-qt.
+Om du bara vill se hur mycket diskutrymme du har frigjort sedan tjänsten startades kan du hålla pekaren över ett filsystem eller markera det och titta i statusraden. Där visas hur mycket ledigt utrymme du hade tidigare och hur mycket du har nu.
+Även detta är enbart avsett för felsökning och det avråds från att aktivera det i vanliga fall.
+Är du säker på att du vill fortsätta?
+Varning
+Ta bort konfigurationsfil
+UUID
+Namn
+Dedupliceringsstatus
+Deduplicering av filer. Startade med %1 ledigt, har nu %2 ledigt.
+Bees-demonen hittades inte
+Bees är inte installerat på systemet.
+Installera det från: 
+Om den här strängen visas översatt tillämpas översättningar även i kommandoradsgränssnittet!
+Konfigurerar valda filsystem
+Endast filsystem utan befintlig konfiguration ändras.
+
+Välj databasstorlek. Det här värdet passar de flesta användningsfall.
+Databasstorlek: 
+16 MiB
+128 MiB
+256 MiB
+1 GiB
+4 GiB
+Aktivera transparent komprimering
+Fjäderlätt
+Lätt
+Balanserad
+Hög
+Kraftigare
+Maximal
+Obs! Komprimering gäller bara nya filer när de skapas.
+Kör det här kommandot för att komprimera filsystemet första gången:
+sudo btrfs filesystem defrag -r -czstd mountpoint
+Tips: Installera beekeeper-qt direkt efter att du installerat Linux för att minska komprimeringsbelastningen från början.
+Godkänn
+Avbryt
+Fel
+Det går inte att starta rotskalet. Konfigurationen avbryts.
+Internt fel: huvudfönstret saknas.
+UUID kopierat till urklipp.
+Startade beesd för %1
+Startade beesd för %1 med loggning aktiverad
+Det gick inte att starta beesd för %1
+Stoppade beesd för %1
+Det gick inte att stoppa beesd för %1
+Startade om beesd för %1
+Det gick inte att starta om beesd för %1
+Status för %1: %2
+Inget UUID angavs
+Rensade PID-filen för %1
+Fel: db-size måste vara ett positivt heltal.
+Fel: Ogiltigt db-size-värde. Måste vara ett positivt heltal.
+Det gick inte att ta bort %1: %2
+Inget togs bort (filen fanns inte): %1
+Tog bort konfiguration: %1
+Konfiguration skapad/uppdaterad: %1
+Fel: Det gick inte att skapa eller uppdatera konfigurationen
+Monteringspunkter för %1:
+%1: inte monterat eller hittades inte
+Inga btrfs-filsystem hittades.
+UUID
+ETIKETT
+STATUS
+Fel: UUID har inte angetts
+Ledigt utrymme: %1
+Använt utrymme: %2
+Konfiguration finns: %1
+Ingen konfiguration hittades för %1
+Aktiverad automatisk komprimering vid systemstart;
+Inaktiverad automatisk komprimering vid systemstart;
+komprimerar
+pausad, körs inte
+med algoritmen %1
+på nivå %1
+Starta beesd-demonen
+Stoppa beesd-demonen
+Starta om beesd-demonen
+Kontrollera status för beesd
+Visa loggfilen
+Rensa PID-filen
+Skapa eller uppdatera konfiguration för ett btrfs-filsystem
+Visa monteringspunkterna för ett btrfs-filsystem med dess UUID
+Hantera transparent komprimering (starta, pausa, visa status, lägga till eller ta bort) på filsystem.
+Alternativen --algorithm / --algo och --level åsidosätter förinställningar från --compression-level.
+Visa tillgängliga btrfs-filsystem
+Kontrollera om ett btrfs-filsystem har en konfiguration
+Lägg till eller ta bort filsystem i autostartfilen
+Visa hjälpinformation
+Godkänn
+# Tangentbordsnavigering i beekeeper-qt
+## 1. Navigera i tabellen
+- Flytta markeringen mellan filsystem med piltangenterna **↑** och **↓**. Det flyttar den visuella hovringsmarkeringen utan att välja något.
+- Tryck på **Enter** eller **Blanksteg** för att välja det markerade filsystemet.
+- Så här väljer du flera rader:
+lägg bara till den markerade raden i urvalet.
+välj från den senast valda raden till den markerade raden. Om ingen rad har valts väljs raderna från den första raden till den markerade.
+välj alla filsystem.
+kopiera UUID:na för de valda filsystemen i ordning, ett per rad. Om inget är valt kopieras det markerade filsystemets UUID.
+## 2. Navigera i verktygsfältet
+- När ett filsystem är markerat trycker du på **Enter** eller **Blanksteg** för att flytta fokus till verktygsfältet och markera den första aktiverade knappen.
+- Flytta mellan knapparna i verktygsfältet med **→** / **Tab** och **←** / **Skift+Tab**. Navigeringen går runt i en cykel och hoppar över inaktiverade knappar.
+- **↑** har ingen funktion i verktygsfältet.
+- Du kan lämna verktygsfältet med både **↓** och **Esc**.
+- Tryck på **Enter** eller **Blanksteg** för att aktivera den markerade knappen i verktygsfältet.
+## 3. Esc och avsluta
+- Tryck på **Esc** i verktygsfältet → flytta tillbaka fokus till tabellen.
+- Tryck på **Esc** i tabellen:
+Om något är valt → rensa urvalet.
+Om inget är valt → stäng programmet (**Alt + F4**).
+## 4. Tabbtangentens funktion
+- **Tab** / **Skift+Tab** flyttar markeringen mellan verktygsfältets knappar när verktygsfältet har fokus.
+- **Tab** ändrar inte urvalet i tabellen; den flyttar bara markeringen mellan filsystemen.
+## 5. Cirkulär navigering
+- Navigering med piltangenterna (**↑**/**↓** i tabellen, **→**/**←** i verktygsfältet) går runt när du når det första eller sista objektet.
+- Inaktiverade knappar hoppas över vid cirkulär navigering.
+Sammanfattning: Tangentbordsnavigeringen skiljer mellan markering (visuell återkoppling som vid hovring) och urval. I tabellen flyttar du markeringen och väljer filsystem; i verktygsfältet aktiverar du knappar och navigeringen går runt. Tab flyttar horisontellt i verktygsfältet utan att påverka urvalet i tabellen.
+# Vad är beekeeper-qt?
+**beekeeper-qt** använder ett annat program, ``beesd``, för att söka igenom hela filsystemet efter redundans och duplicerat innehåll på blocknivå, inte bara filnivå. beekeeper-qt kan ta bort upprepade datamönster i och mellan filer, till och med över hela disken. Med andra ord **deduplicerar** programmet onödiga data för att frigöra diskutrymme.
+Tillsammans med *transparent komprimering* (som ännu inte har implementerats i beekeeper-qt) kan detta minska diskutrymmet med upp till 50 %, eftersom återkommande mönster i körbara filer dedupliceras. Wine-prefix som används för att installera Windows-program och spel sammanförs på disk, vilket gör prefixens diskutrymmesbehov nästan obefintligt och frigör mer utrymme.
+Tryck på knappen **Konfigurera** i verktygsfältet och sedan på Enter för att komma igång.
+Första gången programmet körs kan processorn nästan nå 100 % belastning, beroende på hur mycket diskutrymme som används. Belastningen sjunker när hela disken har genomsökts och deduplicerats. Till en början kan det lediga utrymmet minska tillfälligt eftersom hash-tabellen som ``beesd`` använder för deduplicering måste uppdateras. När transparent komprimering har implementerats visas en varning om att processorbelastningen ökar beroende på hur mycket diskutrymme som används. Vid normal användning blir belastningen liten, men om du ofta flyttar stora datamängder rekommenderas att du deduplicerar när du inte använder systemet aktivt.
+Tryck på knappen **+** för att låta beekeeper-qt börja deduplicera filsystemen vid systemstart.
+__”Lagring är billig i det stora 2025, säger de … Pfft.”__
+# Transparent komprimering och deduplicering
+Du kanske har sett den här anteckningen när du konfigurerade ett filsystem:
+> *Obs! Komprimering gäller bara nya filer när de skapas. Kör det här kommandot för att komprimera filsystemet första gången.*
+Det kan först verka förvirrande, eftersom **deduplicering** och **transparent komprimering** fungerar på helt olika sätt. De hjälper båda till att minska diskutrymmet, men är två separata mekanismer som saknar samband och inte hanteras av samma verktyg.
+I **beekeeper-qt** är de, precis som i själva filsystemslagret, helt oberoende av varandra.
+## Deduplicering
+Det här sköter *beesd*. Oavsett när du aktiverar eller konfigurerar deduplicering för ett filsystem kommer *beesd* **alltid att deduplicera befintliga filer**. Det går till så här:
+Genomsöker disken
+Bygger en hash-tabell för btrfs-filsystemet
+Hittar matchande data
+Deduplicerar identiska dataområden på blocknivå
+Dedupliceringen börjar alltså alltid med data som redan finns på disken. Även om du tar bort och återskapar *beesd*-konfigurationen förblir befintliga data deduplicerade. När du startar om tjänsten *beesd* med knappen **Starta** bygger den upp hash-tabellen igen och söker efter nya matchande mönster.
+Det är en rekursiv process där varje körning ger fler möjligheter till deduplicering över tid, i takt med att nya filer skrivs.
+🢒 Du kan se om **deduplicering** är aktiv i tabellens kolumn **Status** i beekeeper-qt.
+## Transparent komprimering
+**Transparent komprimering** fungerar tvärtom: den komprimerar **bara nya filer som skrivs** till disken. Det innebär att:
+Befintliga filer förblir okomprimerade om de skrevs när transparent komprimering var inaktiverad.
+När funktionen är aktiverad använder *btrfs*-drivrutinen sina egna metoder för att avgöra om nya data går att komprimera.
+Data som går att komprimera skrivs med den valda komprimeringsalgoritmen och nivån, som du ställer in när du väljer **Konfigurera** i beekeeper-qt.
+Därför är transparent komprimering bara meningsfull om den **är aktiverad så länge systemet är igång**. I beekeeper-qt är den aktiverad som standard så att diskutrymmet sparas redan från det att filerna skapas.
+🢒 Du kan kontrollera om **transparent komprimering** är aktiv för ett filsystem genom att markera det med musen eller tangentbordet (se **Tangentbordsnavigering**) och hålla pekaren över **zip-knappen**. Dess verktygstips visar om komprimeringen körs.
+## Att tänka på
+- Du kan starta transparent komprimering manuellt genom att trycka på **zip-knappen**.
+Om du inte har konfigurerat komprimering används den lägsta komprimeringsnivån (*fjäderlätt*).
+Inställningen sparas dock **inte** mellan omstarter. Komprimeringen är därför inaktiv efter omstart om du inte har aktiverat den under **Konfigurera**.
+### Om du bara vill deduplicera vid systemstart:
+Ta bort konfigurationen för **filsystemet/filsystemen** om du inte redan har gjort det.
+Klicka på **Konfigurera**.
+Avmarkera **Aktivera transparent komprimering** och tryck på **Enter**.
+Då inaktiveras automatisk komprimering vid systemstart.
+*Obs! Enbart **deduplicering** är sällan till någon större nytta eftersom den inte minskar diskutrymmet nämnvärt utan komprimering.*
+### Om du bara vill använda transparent komprimering:
+Ta bort konfigurationen för **filsystemet/filsystemen**.
+Välj önskad komprimeringsnivå och tryck på **Enter**.
+Om **deduplicering** startas automatiskt vid systemstart inaktiverar du den med knappen **✕** i verktygsfältet.
+Komprimering gör ofta större nytta på egen hand än deduplicering, men då går du miste om fördelarna med att kombinera båda.
+### Om du vill använda både transparent komprimering och deduplicering:
+Aktivera deduplicering vid systemstart med knappen **+** i verktygsfältet.
+🢒 Tillsammans kan de minska diskutrymmet med upp till **50 %**, beroende på vilka data du lagrar. Mycket repetitiva data, som loggar eller virtuella maskinavbildningar, drar stor nytta av deduplicering. Vanliga data som dokument, medier och källkod sparar i stället utrymme med komprimering.
+Kort sagt kompletterar transparent komprimering och deduplicering varandra. Deduplicering tar bort överflödiga kopior i befintliga data, medan komprimering ser till att varje ny fil skrivs så utrymmeseffektivt som möjligt. Tillsammans sparar de diskutrymme och förlänger lagringsmediets livslängd.
+Deduplicerar filer
+Körs inte
+Det gick inte att köra
+Inte konfigurerat
+Deduplicerar filer. Startade med %1 ledigt, har nu %2 ledigt.
+Deduplicerar filer. Just nu har du %1 ledigt.
