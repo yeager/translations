@@ -362,3 +362,11 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Alla tre nycklar finns i engelsk och svensk aktuell `Localizable.strings` vid iOS-commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. De är parallella typnamn i samma komplikationsmallsväljare; ny ordföljd placerar innehållstypen före mätarformen.
 - HA iOS-TM innehöll endast de gamla målen. FOSS-termbanken stöder deltermen `Image` → `Bild`; inget exakt Open Gauge-begrepp hittades. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
 - Separat GET-readback av alla tre Lokalise-poster bekräftade exakt nya mål och `is_unverified=false`.
+
+
+## HA iOS – parallella Closed Gauge-etiketter
+
+- Rättade `watch.labels.complication_template.style.closed_gauge_image` (key ID `13389398`, translation ID `118213014`) från `Stängd mätare bild` till `Bild med sluten mätare` och `closed_gauge_text` (13389399, 118213015) från `Stängd mätare text` till `Text med sluten mätare`.
+- Engelska och svenska strängar finns i aktuell iOS `Localizable.strings`, commit `48de044791f5dbe06bb99f4fbf601603c0b7e451`. Apple HIG beskriver closed gauge som en mätarstyp; samma grupps Open Gauge-etiketter använder nu parallell svensk ordföljd.
+- HA iOS-TM innehöll de gamla målen; ingen oberoende exakt Closed Gauge-fras. FOSS-termbanken stöder `meter` → `mätare`. Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord.
+- GET-readback bekräftade båda nya texterna och `is_unverified=false`.
