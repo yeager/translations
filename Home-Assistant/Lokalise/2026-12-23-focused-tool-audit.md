@@ -208,3 +208,13 @@ Ingen Desktop MA-sträng ändrades i denna passering.
 - Cache-bustade Lokalise-läsningar bekräftade att `label_label` = `Etikett:`, `label_icon` = `Ikon:` och `label_action` = `Åtgärd:`; samtliga har fortfarande `is_unverified=true`. Ingen av dessa tre ändrades i denna kontroll.
 - Samma livekontroll bekräftade sex tidigare korrigerade Material-fältetiketter utan kolon och med `is_unverified=false`: `label_attribute`, `widget_state_separator_label`, `widget_attribute_separator_label`, `widget_text_size_label`, `widget_text_color_label` och `widget_tap_action_label`. `widget_background_type_label` (`Widget-tema:`) och `widget_spinner_server` (`Server:`) är fortfarande markerade ogranskade.
 - Kvarstående flaggstatus lämnades oförändrad. De aktuella GET-svaren är evidens för livevärde/status; inga API-skrivningar gjordes i denna passering.
+
+
+## Android – verifiering av återstående ifyllda strängar
+
+- Granskade alla 13 ifyllda svenska Android-poster som hade `is_unverified=true` mot aktuella Android-källor och UI-användning: `label_label`, `label_icon`, `label_dynamic_data`, `confirm_positive`, `confirm_negative`, `sensor_description_active_notification_count`, `shortcuts_tile_description`, `widget_background_type_label`, `input_cloud`, `widget_spinner_server`, `label_action`, `manage_ssids_warning` och `widget_media_selected_entities`.
+- TM-kontroll: canonical HA-TM stöder bland annat `Label` → `Etikett`, `Icon` → `Ikon`, `Action` → `Åtgärd`, `Data` → `Data`, `Server` → `Server`, `Yes` → `Ja` och `No` → `Nej`. FOSS-termbanken stöder `Icon:` → `Ikon:`, `Action:` → `Åtgärd:` och `Label:` → `Etikett:`; `entiteter` används konsekvent i HA-TM/FOSS.
+- `l10n-lint` på aktuell liveexport (1 698 ifyllda poster): 0 fel och 37 varningar. Kvarvarande varningar är främst interpunktion och kontextberoende skillnader; de har granskats mot UI-källan.
+- `svlang natural` gav 10/10 på kandidaterna; skrivregler och anglicismkontroll gav inga träffar. Hunspell-SV flaggade inga ord. Fullkatalogens varningsutskrift är inte använd som automatisk ändringslista.
+- Lokalise-status uppdaterades för samtliga 13 ifyllda strängar. Varje translation PUT följdes av separat GET-readback som bekräftade oförändrad exakt svensk text och `is_unverified=false`.
+- Ny cache-bustad liveinventering: 1 702 aktiva nycklar, 4 tomma svenska mål och 0 ifyllda ogranskade mål. De fyra tomma är Assist wake word-strängar och lämnades orörda enligt instruktionen att hoppa över saknade texter.
