@@ -532,3 +532,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 - ZHA:s `Squawk` är en action type för varningsenhetens ljudsignal; `Avge kort varningssignal` förklarar dess funktion och behölls trots längdvarningen. Källan är aktuell `home-assistant/core/dev` `zha/strings.json` och action implementationen i `device_action.py`.
 - Nmap-adressintervallet `192.168.1.0-32`, ZCL-tabell-/avsnittsnummer, produktprogramnamnen `ECO 40-60` och RGB-/kodvärden bedömdes som syntax eller fasta identifierare, inte svensk löptext att typografiskt ändra.
 - Ingen Lokalise-ändring gjordes i dessa fall; automatiska varningar granskades mot sammanhang i stället för att ändra tekniska värden slentrianmässigt.
+
+
+## HA Core – Miele-referensvarning mot aktuell källmigrering
+
+- Linter visade en talavvikelse för den äldre Lokalise-nyckeln `component::miele::entity::sensor::plate::state:::217`: dess engelska segment är en referens till `...state::117`, men måltexten är `Boost 2`.
+- Aktuell Core dev `miele/strings.json` har inte längre de gamla numeriska nycklarna. Den definierar i stället direkta `plate_step_boost` (`Boost`) och `plate_step_boost_2` (`Boost 2`); integrationskoden mappar API-värdet 217 till `plate_step_boost_2`.
+- Nuvarande Lokalise-export innehåller de nya direkta nycklarna med svenska värden som matchar källans fasta lägesnamn (`Boost`, `Boost 2`). Den gamla referensposten ändrades inte eftersom dess källnyckel inte finns i aktuell upstream.
