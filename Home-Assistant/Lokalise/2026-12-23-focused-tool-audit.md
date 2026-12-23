@@ -406,3 +406,10 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Rättade `watch.labels.complication_group.utilitarian.description` (key ID `13389322`, translation ID `118212938`) från `...visa innehåll i urtavlorna Praktisk, Rörelse, Musse Pigg och Mimmi Pigg.` till `...visa innehåll på urtavlorna Praktisk, Rörelse, Musse Pigg och Mimmi Pigg.`
 - Apple Support Sverige bekräftar namnen `Praktisk`, `Rörelse` och `Musse Pigg och Mimmi Pigg` ([Apple Watch-urtavlor och deras funktioner](https://support.apple.com/sv-se/guide/watch/apde9218b440/26/watchos/26)). Prepositionen `på` beskriver korrekt var komplikationer visas.
 - Fokuserad `l10n-lint`: 0 problem. `svlang natural`: 10/10; skrivregler utan fel; Hunspell-SV flaggade inga ord. GET-readback bekräftade exakt mål och `is_unverified=false`.
+
+
+## HA Core – sökning efter `8123`
+
+- Full paginerad Lokalise API-genomgång av HA Core-projektet (`130246255a974bd3b5e8a1.51616605`): 81 178 nycklar, 500 per sida (sista sidan 178; efterföljande sida tom). Med engelska och svenska översättningar inkluderade söktes samtliga engelska källsegment efter den exakta delsträngen `8123`; 0 träffar.
+- Jämförelseomfång: Core-projektets nycklar i Lokalise. Resultatet säger inte att andra HA-projekt saknar `8123`.
+- Separat iOS-projektgenomgång fann fem engelska källsegment med `8123`, samtliga med exempeladressen `http://homeassistant.local:8123`. De svenska värdena bevarar URL:en. Den längre instruktionstexten passerade `svlang skrivregler` och Hunspell-SV utan fel.
