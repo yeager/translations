@@ -53,3 +53,5 @@ delta-1575-1639.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och T
 delta-1640-1704.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och TBX kontrollerade. Kodvärden och struktur bevarade. Inte uppladdad.
 
 delta-1705-1769.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och TBX kontrollerade. Kodvärden och struktur bevarade. Inte uppladdad.
+
+delta-1770-1834.po: 65 lokalt granskade poster. msgfmt godkänd, l10n-lint och TBX kontrollerade. Kodvärden och struktur bevarade. Inte uppladdad.
