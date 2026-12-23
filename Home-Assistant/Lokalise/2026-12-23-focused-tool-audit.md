@@ -413,3 +413,9 @@ Detta är en sökinventering; ingen Lokalise-text ändrades.
 - Full paginerad Lokalise API-genomgång av HA Core-projektet (`130246255a974bd3b5e8a1.51616605`): 81 178 nycklar, 500 per sida (sista sidan 178; efterföljande sida tom). Med engelska och svenska översättningar inkluderade söktes samtliga engelska källsegment efter den exakta delsträngen `8123`; 0 träffar.
 - Jämförelseomfång: Core-projektets nycklar i Lokalise. Resultatet säger inte att andra HA-projekt saknar `8123`.
 - Separat iOS-projektgenomgång fann fem engelska källsegment med `8123`, samtliga med exempeladressen `http://homeassistant.local:8123`. De svenska värdena bevarar URL:en. Den längre instruktionstexten passerade `svlang skrivregler` och Hunspell-SV utan fel.
+
+
+## HA iOS – ny kontroll av ifyllda ogranskade poster
+
+- Ny full paginerad API-kontroll av HA iOS (`834452985a05254348aee2.46389241`), med `en` och `sv` inkluderade, omfattade samtliga 5 176 nycklar.
+- 0 poster har samtidigt en ifylld svensk text och `is_unverified=true`. Därmed finns ingen aktiv ogranskad svensk måltext att lägga till i denna kontroll; tomma svenska mål är utanför denna kvalitetsgranskning och lämnas orörda.
