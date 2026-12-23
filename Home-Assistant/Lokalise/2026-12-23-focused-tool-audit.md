@@ -541,3 +541,10 @@ Kontrollen fann alltså inga saknade eller ifyllda ogranskade svenska mål i de 
 
 - Följde upp den enda övriga aktiva Core-posten som snapshoten markerade som overifierad. Aktuell Lokalise-källa och svenska är båda plural-JSON `{"one":"","other":""}`; posten har noll ord och är markerad `is_untranslated=true`/`is_fuzzy=true`.
 - Det finns ingen synlig text att översätta eller verifiera. Lämnade posten oförändrad och overifierad i stället för att markera en tom sträng som granskad.
+
+## HA Core – SQL- och command-line-plattformarnas YAML-varningar
+
+- Källorna för `component::sql::issues::platform_yaml_not_supported::description` och `component::command_line::issues::platform_yaml_not_supported::description` innehåller tre separata instruktionstycken. De tidigare svenska texterna hade slagit ihop samtliga stycken till ett enda stycke.
+- Återställde rad-/styckebrytningarna i båda svenska texterna. Behöll `{platform}`, `sensor:`, `sql:`, `command_line:`, `configuration.yaml`, omstartsuppmaningen och länketiketten `Läs mer`.
+- Lokalise-live-GET verifierade nycklar, fullständiga källtexter och tidigare mål före PUT. Separata GET-readbacks bekräftade exakt måltext och `is_unverified=false` (translation IDs `6740382260`, `8413029118`).
+- Isolerad `l10n-lint`: 0 problem. `svlang natural`: 10/10. `svlang skrivregler`: inga fel. Hunspell-SV flaggade endast det oförändrade tekniska filnamnet `configuration.yaml`.
