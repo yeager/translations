@@ -4,3 +4,4 @@ Kontroll 2026-12-26. Delgranskning. Källfil, granskad fil, delta och serveråte
 Weblate 2026.12.2 publicerades 2026-12-11. 22 strängar ändrades och verifierades via API. Ursprungligen 179 ofärdiga. Delta: msgfmt och l10n-lint utan fel. Hel fil: 84 kvarvarande lintfel. Hunspell körd, tekniska namn och kod kan ge utslag. Fortsatt granskning återstår.
 Ytterligare 22 strängar verifierade. Totalt 44 ändrade av ursprungligen 179 ofärdiga.
 Ytterligare 23 verifierade, totalt 67 av 179.
+Arkiverad 2026-12-26T16:45:36+01:00. Totalt 91 msgid-rader i delta inklusive header. Delgranskning.
