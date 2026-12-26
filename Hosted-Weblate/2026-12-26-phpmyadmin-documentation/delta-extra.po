@@ -127,6 +127,25 @@ msgstr ""
 "Ett fönster med rubriken \"Display chart\" visas där du kan anpassa "
 "diagrammet med följande alternativ."
 
+#: ../phpmyadmin/docs/charts.rst:15
+msgid ""
+"Chart type: Allows you to choose the type of chart. Supported types are bar "
+"charts, column charts, line charts, spline charts, area charts, pie charts "
+"and timeline charts (only the chart types applicable for current series "
+"selection are offered)."
+msgstr ""
+"Diagramtyp: Här väljer du diagramtyp. Liggande och stående stapeldiagram, "
+"linjediagram, splinediagram, ytdiagram, cirkeldiagram och tidslinjediagram "
+"stöds. Bara de typer som passar det aktuella serievalet visas."
+
+#: ../phpmyadmin/docs/charts.rst:20
+msgid ""
+"Start row and a number of rows: Allows generating charts only for a "
+"specified number of rows of the results set."
+msgstr ""
+"Startrad och antal rader: Här kan du begränsa diagrammet till ett angivet "
+"antal rader i resultatmängden."
+
 #: ../phpmyadmin/docs/charts.rst:48
 msgid "amount"
 msgstr "belopp"
@@ -537,6 +556,16 @@ msgstr ""
 "Autentiseringsläget 'signon' (``$auth_type = 'signon'``) låter dig logga in "
 "med förberedda PHP-sessionsdata eller med ett angivet PHP-skript."
 
+#: ../phpmyadmin/docs/config.rst:742
+msgid ""
+"More information on regular expressions can be found in the `PCRE pattern "
+"syntax <https://www.php.net/manual/en/reference.pcre.pattern.syntax.php>`_ "
+"portion of the PHP reference manual."
+msgstr ""
+"Mer information om reguljära uttryck finns i avsnittet `PCRE-mönstersyntax "
+"<https://www.php.net/manual/en/reference.pcre.pattern.syntax.php>`_ i PHP:s "
+"referenshandbok."
+
 #: ../phpmyadmin/docs/config.rst:765
 msgid ""
 "This setting was removed. The ``mysql`` extension will only be used when the"
@@ -705,6 +734,14 @@ msgstr ""
 msgid "Example configuration:"
 msgstr "Exempelkonfiguration:"
 
+#: ../phpmyadmin/docs/config.rst:1760
+msgid ""
+"Path for storing session data (`session\\_save\\_path PHP parameter "
+"<https://www.php.net/session_save_path>`_)."
+msgstr ""
+"Sökväg för lagring av sessionsdata (`PHP-parametern session\\_save\\_path "
+"<https://www.php.net/session_save_path>`_)."
+
 #: ../phpmyadmin/docs/config.rst:1765
 msgid ""
 "This folder should not be publicly accessible through the webserver, "
@@ -755,6 +792,24 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:1919
 msgid "Maximum number of rows retrieved for zoom search."
 msgstr "Högsta antal rader som hämtas vid zoomsökning."
+
+#: ../phpmyadmin/docs/config.rst:2010
+msgid ""
+"Define how long a login cookie is valid. Please note that php configuration "
+"option `session.gc\\_maxlifetime "
+"<https://www.php.net/manual/en/session.configuration.php#ini.session.gc- "
+"maxlifetime>`_ might limit session validity and if the session is lost, the "
+"login cookie is also invalidated. So it is a good idea to set "
+"``session.gc_maxlifetime`` at least to the same value of "
+":config:option:`$cfg['LoginCookieValidity']`."
+msgstr ""
+"Ange hur länge en inloggningskaka är giltig. Observera att PHP-inställningen"
+" `session.gc\\_maxlifetime "
+"<https://www.php.net/manual/en/session.configuration.php#ini.session.gc- "
+"maxlifetime>`_ kan begränsa sessionens giltighet. Om sessionen förloras blir"
+" även inloggningskakan ogiltig. Det är därför lämpligt att sätta "
+"``session.gc_maxlifetime`` till minst samma värde som "
+":config:option:`$cfg['LoginCookieValidity']`."
 
 # 4a21c55c9e6f4a2bbfe7072af3318fa2
 #: ../phpmyadmin/docs/config.rst:2047
@@ -1048,6 +1103,20 @@ msgstr ""
 "angett någon. Se `MySQL-dokumentationen om teckenuppsättningar "
 "<https://dev.mysql.com/doc/refman/5.7/en/charset-charsets.html>`_ för "
 "möjliga värden."
+
+#: ../phpmyadmin/docs/config.rst:3025
+msgid ""
+"Specify some parameters for iconv used in charset conversion. See `iconv "
+"documentation <https://www.gnu.org/savannah-"
+"checkouts/gnu/libiconv/documentati on/libiconv-1.15/iconv_open.3.html>`_ for"
+" details. By default ``//TRANSLIT`` is used, so that invalid characters will"
+" be transliterated."
+msgstr ""
+"Ange några parametrar för iconv som används vid konvertering av "
+"teckenuppsättningar. Se `iconv-dokumentationen "
+"<https://www.gnu.org/savannah-checkouts/gnu/libiconv/documentati "
+"on/libiconv-1.15/iconv_open.3.html>`_ för mer information. Som standard "
+"används ``//TRANSLIT`` så att ogiltiga tecken translittereras."
 
 #: ../phpmyadmin/docs/config.rst:3033
 msgid "array [list of strings]"
@@ -1401,6 +1470,14 @@ msgstr ""
 #: ../phpmyadmin/docs/copyright.rst:32
 msgid "Third party licenses"
 msgstr "Tredjepartslicenser"
+
+#: ../phpmyadmin/docs/copyright.rst:34
+msgid ""
+"phpMyAdmin includes several third-party libraries which come under their "
+"respective licenses."
+msgstr ""
+"phpMyAdmin innehåller flera tredjepartsbibliotek som omfattas av sina "
+"respektive licenser."
 
 #: ../phpmyadmin/docs/copyright.rst:41
 msgid ""
@@ -3742,6 +3819,30 @@ msgstr ""
 "”Client does not support authentication protocol requested by server; "
 "consider upgrading MySQL client”."
 
+#: ../phpmyadmin/docs/faq.rst:208
+msgid ""
+"You tried to access MySQL with an old MySQL client library. The version of "
+"your MySQL client library can be checked in your phpinfo() output. In "
+"general, it should have at least the same minor version as your server - as "
+"mentioned in :ref:`faq1_17`. This problem is generally caused by using MySQL"
+" version 4.1 or newer. MySQL changed the authentication hash and your PHP is"
+" trying to use the old method. The proper solution is to use the `mysqli "
+"extension <https://www.php.net/mysqli>`_ with the proper client library to "
+"match your MySQL installation. More information (and several workarounds) "
+"are located in the `MySQL Documentation "
+"<https://dev.mysql.com/doc/refman/5.7/en/common-errors.html>`_."
+msgstr ""
+"Du försökte ansluta till MySQL med ett gammalt MySQL-klientbibliotek. Du kan"
+" kontrollera bibliotekets version i utdata från phpinfo(). I allmänhet bör "
+"det ha minst samma delversion som servern, vilket nämns i :ref:`faq1_17`. "
+"Problemet orsakas vanligen av MySQL 4.1 eller senare. MySQL ändrade "
+"autentiseringens hashfunktion och PHP försöker använda den gamla metoden. "
+"Den riktiga lösningen är att använda `mysqli-tillägget "
+"<https://www.php.net/mysqli>`_ med ett klientbibliotek som passar din MySQL-"
+"installation. Mer information och flera tillfälliga lösningar finns i "
+"`MySQL-dokumentationen <https://dev.mysql.com/doc/refman/5.7/en/common-"
+"errors.html>`_."
+
 # 03ff6368091640a980151e951a41404c
 #: ../phpmyadmin/docs/faq.rst:223
 msgid "1.18 (withdrawn)."
@@ -5016,6 +5117,18 @@ msgstr ""
 " och MySQL-servern. PHP kan inte ange teckenuppsättningen före "
 "autentiseringen."
 
+#: ../phpmyadmin/docs/faq.rst:1137
+msgid ""
+"`phpMyAdmin issue 12232 "
+"<https://github.com/phpmyadmin/phpmyadmin/issues/12232>`_, `MySQL "
+"documentation note <https://www.php.net/manual/en/mysqli.real-"
+"connect.php#refsect1-mysqli.real-connect-notes>`_"
+msgstr ""
+"`phpMyAdmin-ärende 12232 "
+"<https://github.com/phpmyadmin/phpmyadmin/issues/12232>`_, `Anmärkning i "
+"MySQL-dokumentationen <https://www.php.net/manual/en/mysqli.real-"
+"connect.php#refsect1-mysqli.real-connect-notes>`_"
+
 # bc00024405fb4a0e8cc97bd910cb7489
 #: ../phpmyadmin/docs/faq.rst:1143
 msgid "ISPs, multi-user installations"
@@ -6245,6 +6358,20 @@ msgstr ""
 msgid "6.27 What format strings can I use?"
 msgstr "6.27 Vilka formatsträngar kan jag använda?"
 
+#: ../phpmyadmin/docs/faq.rst:1857
+msgid ""
+"In all places where phpMyAdmin accepts format strings, you can use "
+"``@VARIABLE@`` expansion and `strftime <https://www.php.net/strftime>`_ "
+"format strings. The expanded variables depend on a context (for example, if "
+"you haven't chosen a table, you can not get the table name), but the "
+"following variables can be used:"
+msgstr ""
+"Överallt där phpMyAdmin accepterar formatsträngar kan du använda expansion "
+"av ``@VARIABLE@`` och formatsträngar för `strftime "
+"<https://www.php.net/strftime>`_. Vilka variabler som kan expanderas beror "
+"på sammanhanget. Om du till exempel inte har valt en tabell kan du inte "
+"hämta tabellnamnet. Följande variabler kan användas:"
+
 #: ../phpmyadmin/docs/faq.rst:1863
 msgid "``@HTTP_HOST@``"
 msgstr "``@HTTP_HOST@``"
@@ -6957,6 +7084,14 @@ msgstr ""
 "annan information som vanligtvis finns på en webbsida på en webbplats på "
 "webben."
 
+#: ../phpmyadmin/docs/glossary.rst:29
+msgid ""
+"a free software/open-source data compression algorithm and program developed"
+" by Julian Seward."
+msgstr ""
+"En fri algoritm och ett program med öppen källkod för datakomprimering, "
+"utvecklade av Julian Seward."
+
 # ff58d047992e48eb8f5e3f084f300bd5
 #: ../phpmyadmin/docs/glossary.rst:39
 msgid "Changelog"
@@ -7038,6 +7173,16 @@ msgstr "En del av uppdelade data, en kolumn."
 msgid "Foreign key"
 msgstr "Främmande nyckel"
 
+#: ../phpmyadmin/docs/glossary.rst:93
+msgid ""
+"a column or group of columns in a database row that points to a key column "
+"or group of columns forming a key of another database row in some (usually "
+"different) table."
+msgstr ""
+"En kolumn eller grupp av kolumner i en databasrad som pekar på en "
+"nyckelkolumn eller grupp av kolumner som bildar en nyckel i en annan "
+"databasrad i en annan, vanligtvis separat, tabell."
+
 # 0883045924c843c280926b7ae4449b53
 #: ../phpmyadmin/docs/glossary.rst:98
 msgid "GD"
@@ -7118,6 +7263,16 @@ msgstr ""
 "ett unikt nummer som enheter använder för att identifiera varandra och "
 "kommunicera i ett nätverk som använder Internet Protocol."
 
+#: ../phpmyadmin/docs/glossary.rst:160
+msgid ""
+"IPv6 (Internet Protocol version 6) is the latest revision of the Internet "
+"Protocol (:term:`IP`), designed to deal with the long-anticipated problem of"
+" its predecessor IPv4 running out of addresses."
+msgstr ""
+"IPv6 (Internet Protocol version 6) är den senaste versionen av Internet "
+"Protocol (:term:`IP`). Det utvecklades för att hantera det sedan länge "
+"förutsedda problemet att föregångaren IPv4 skulle få slut på adresser."
+
 # 78fe37858e8a4b84b3a7cef077004ad6
 #: ../phpmyadmin/docs/glossary.rst:167
 msgid ""
@@ -7126,6 +7281,14 @@ msgid ""
 msgstr ""
 "Internet Server Application Programming Interface är "
 "programmeringsgränssnittet för Internet Information Services (IIS)."
+
+#: ../phpmyadmin/docs/glossary.rst:172
+msgid ""
+"An Internet service provider is a business or organization that offers users"
+" access to the Internet and related services."
+msgstr ""
+"En internetleverantör är ett företag eller en organisation som ger användare"
+" tillgång till internet och tillhörande tjänster."
 
 #: ../phpmyadmin/docs/glossary.rst:175
 msgid "<https://en.wikipedia.org/wiki/Internet_service_provider>"
@@ -7195,6 +7358,14 @@ msgstr ""
 msgid "module"
 msgstr "modul"
 
+#: ../phpmyadmin/docs/glossary.rst:234
+msgid ""
+"an Apache module implementing a Fast CGI interface; PHP can be run as a CGI "
+"module, FastCGI, or directly as an Apache module."
+msgstr ""
+"En Apache-modul som implementerar ett Fast CGI-gränssnitt. PHP kan köras som"
+" CGI-modul, FastCGI eller direkt som Apache-modul."
+
 #: ../phpmyadmin/docs/glossary.rst:237
 msgid "<https://en.wikipedia.org/wiki/Mod_proxy>"
 msgstr "<https://en.wikipedia.org/wiki/Mod_proxy>"
@@ -7234,6 +7405,15 @@ msgstr "En öppen standard för kontorsdokument."
 #: ../phpmyadmin/docs/glossary.rst:261
 msgid "look at :term:`macOS`."
 msgstr "se :term:`macOS`."
+
+#: ../phpmyadmin/docs/glossary.rst:266
+msgid ""
+"Portable Document Format is a file format developed by Adobe Systems for "
+"representing two-dimensional documents in a device-independent and "
+"resolution-independent format."
+msgstr ""
+"Portable Document Format är ett filformat som utvecklats av Adobe Systems "
+"för att återge tvådimensionella dokument oberoende av enhet och upplösning."
 
 #: ../phpmyadmin/docs/glossary.rst:270
 msgid "<https://en.wikipedia.org/wiki/PDF>"
@@ -7427,6 +7607,16 @@ msgstr ""
 "programkod som körs automatiskt som svar på vissa händelser för en viss "
 "tabell eller vy i en databas"
 
+#: ../phpmyadmin/docs/glossary.rst:407
+msgid ""
+"A unique key is an index over one or more fields in a table which has a "
+"unique value for each row.  The first unique key will be treated as "
+":term:`primary key` if there is no *primary key* defined."
+msgstr ""
+"En unik nyckel är ett index över ett eller flera fält i en tabell som har "
+"ett unikt värde för varje rad. Den första unika nyckeln behandlas som "
+":term:`primary key` om ingen *primärnyckel* har definierats."
+
 # 96a82e8dba684255ab055757a1f4bb83
 #: ../phpmyadmin/docs/glossary.rst:412
 msgid ""
@@ -7441,6 +7631,15 @@ msgstr ""
 #: ../phpmyadmin/docs/glossary.rst:421
 msgid "<https://en.wikipedia.org/wiki/Web_server>"
 msgstr "<https://en.wikipedia.org/wiki/Web_server>"
+
+#: ../phpmyadmin/docs/glossary.rst:424
+msgid ""
+"Extensible Markup Language is a W3C-recommended general-purpose markup "
+"language for creating special-purpose markup languages, capable of "
+"describing many different kinds of data."
+msgstr ""
+"Extensible Markup Language är ett allmänt märkspråk som rekommenderas av W3C"
+" för att skapa specialiserade märkspråk och beskriva många olika slags data."
 
 #: ../phpmyadmin/docs/glossary.rst:433
 msgid "<https://en.wikipedia.org/wiki/Zip_(file_format)>"
@@ -8122,6 +8321,14 @@ msgstr ""
 "Du behöver stöd för `GD2 <https://www.php.net/gd>`_ i PHP för att visa "
 "infogade miniatyrbilder av JPEG-filer (``\"image/jpeg: inline\"``) med "
 "ursprungliga proportioner."
+
+#: ../phpmyadmin/docs/require.rst:42
+msgid ""
+"When using the cookie authentication (the default), the `openssl "
+"<https://www.php.net/openssl>`_ extension is strongly suggested."
+msgstr ""
+"När du använder cookie-autentisering (standard) rekommenderas starkt "
+"tillägget `openssl <https://www.php.net/openssl>`_."
 
 #: ../phpmyadmin/docs/security.rst:2
 msgid "Security policy"
@@ -9115,6 +9322,18 @@ msgid ""
 msgstr ""
 "Tillåt endast åtkomst till phpMyAdmin via HTTPS. Använd helst även HSTS för "
 "att skydda dig mot nedgraderingsangrepp på protokollet."
+
+#: ../phpmyadmin/docs/setup.rst:1227
+msgid ""
+"Ensure your PHP setup follows recommendations for production sites, for "
+"example `display_errors "
+"<https://www.php.net/manual/en/errorfunc.configuration.php#ini.display-"
+"errors>`_ should be disabled."
+msgstr ""
+"Kontrollera att PHP-konfigurationen följer rekommendationerna för "
+"produktionswebbplatser. Till exempel bör `display_errors "
+"<https://www.php.net/manual/en/errorfunc.configuration.php#ini.display-"
+"errors>`_ vara inaktiverat."
 
 # be6f0d95f59d4035b2bf222edebfc480
 #: ../phpmyadmin/docs/setup.rst:1231
