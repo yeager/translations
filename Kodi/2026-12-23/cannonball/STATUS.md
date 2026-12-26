@@ -1,8 +1,7 @@
-# Kodi cannonball
+# Kodi VICE cannonball
 
-Senaste tagg 0.191.0.45-Piers. Tre texter verifierade.
-Före 100/103 översatta, 0 fuzzy.
-Efter 103/103 översatta, 0 fuzzy.
-Ändringar verifierade via API och serverfil. msgfmt, l10n-lint utan GTK, hunspell och strukturkontroll körda.
+Granskade: 103. Ändrade översättningar: 4. Återläst och godkänt: 103.
 
-Granskade ändringar markerade som godkända i Weblate (state 30). Se approved-stats.json och approved-readback.json.
+Före: 103 översatta, 3 godkända. Efter: 103 översatta, 103 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.
