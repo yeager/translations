@@ -32300,5 +32300,413 @@
     "readback": {
       "other": "Vektorfiler kan läsas med kommandot ``readOGR()`` i stället för ``st_read()`` genom att ange ``##load_vector_using_rgdal``. Då skapas ett ``Spatial*DataFrame``-objekt i stället för ett ``sf``-objekt."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:2c86db7f9f3d0cebc878aab2c0340111:l:sv",
+    "source": {
+      "other": "Since we have declared a vector output named ``Output``, we have to create a variable named ``Output`` containing an ``sf`` object."
+    },
+    "old": {
+      "other": "Eftersom vi har deklarerat en vektorutgång med namnet ``Output`` måste vi skapa en variabel med namnet ``Output`` som innehåller ett ``sf``-objekt."
+    },
+    "readback": {
+      "other": "Eftersom vi har deklarerat utdata för ett vektorlager med namnet ``Output`` måste vi skapa en variabel med samma namn som innehåller ett ``sf``-objekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:4de6b2cc69a9381b057eb53e94905494:l:sv",
+    "source": {
+      "other": "You can use whatever names you like for your intermediate variables. Just make sure that the variable storing your final result has the defined name (in this case ``Output``), and that it contains a suitable value (an ``sf`` object for vector layer output)."
+    },
+    "old": {
+      "other": "Du kan använda vilka namn du vill för dina mellanliggande variabler. Se bara till att variabeln som lagrar ditt slutresultat har det definierade namnet (i det här fallet ``Output``) och att den innehåller ett lämpligt värde (ett ``sf``-objekt för vektorlagerutdata)."
+    },
+    "readback": {
+      "other": "Du kan ge mellanvariablerna vilka namn du vill. Se bara till att variabeln som lagrar slutresultatet har det angivna namnet (här ``Output``) och innehåller ett lämpligt värde (ett ``sf``-objekt för ett vektorlager)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:41557f03149c89a34762ce2abca2a8b4:l:sv",
+    "source": {
+      "other": "In this case, the result obtained from the ``spsample`` method had to be converted explicitly into an ``sf`` object via a ``SpatialPointsDataFrame`` object, since it is itself an object of class ``ppp``, which can not be returned to QGIS."
+    },
+    "old": {
+      "other": "I det här fallet måste resultatet från metoden ``spsample`` uttryckligen konverteras till ett ``sf``-objekt via ett ``SpatialPointsDataFrame``-objekt, eftersom det i sig är ett objekt av klassen ``ppp``, som inte kan returneras till QGIS."
+    },
+    "readback": {
+      "other": "I det här fallet behövde resultatet från metoden ``spsample`` uttryckligen konverteras till ett ``sf``-objekt via ett ``SpatialPointsDataFrame``-objekt. Resultatet är nämligen ett objekt av klassen ``ppp``, som inte kan returneras till QGIS."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:6fc532d20dc5fad53dd298de86dcd049:l:sv",
+    "source": {
+      "other": "If your algorithm creates any kind of graphics (using the ``plot()`` method), add the following line (``output_plots_to_html`` used to be ``showplots``):"
+    },
+    "old": {
+      "other": "Om din algoritm skapar någon form av grafik (med hjälp av metoden ``plot()``), lägg till följande rad (``output_plots_to_html`` brukade vara ``showplots``):"
+    },
+    "readback": {
+      "other": "Om algoritmen skapar någon form av grafik med metoden ``plot()`` lägger du till följande rad (tidigare hette ``output_plots_to_html`` i stället ``showplots``):"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:b6dbe2acbbb6012196d27be729f87af7:l:sv",
+    "source": {
+      "other": "For more information, please check the R scripts in the official QGIS collection (you download and install them using the *QGIS Resource Sharing* plugin, as explained in :ref:`adding_r_scripts`). Most of them are rather simple and will greatly help you understand how to create your own scripts."
+    },
+    "old": {
+      "other": "För mer information, se R-skript i den officiella QGIS-samlingen (du hämtar och installerar dem med hjälp av tillägget *QGIS Resource Sharing*, som förklaras i :ref:`adding_r_scripts`). De flesta av dem är ganska enkla och kommer att hjälpa dig att förstå hur du skapar dina egna skript."
+    },
+    "readback": {
+      "other": "Mer information finns i R-skripten i den officiella QGIS-samlingen. Du hämtar och installerar dem med insticksmodulen *QGIS Resource Sharing*, som beskrivs i :ref:`adding_r_scripts`. De flesta är ganska enkla och hjälper dig att förstå hur du skapar egna skript."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:7771569eba13b1e2b14773da0db2ccd2:l:sv",
+    "source": {
+      "other": "The ``sf``, ``rgdal`` and ``raster`` libraries are loaded by default, so you do not have to add the corresponding ``library()`` commands. However, other libraries that you might need have to be explicitly loaded by typing: ``library(ggplot2)`` (to load the ``ggplot2`` library). If the package is not already installed on your machine, Processing will try to download and install it. In this way the package will also become available in R Standalone. **Be aware** that if the package has to be downloaded, the script may take a long time to run the first time."
+    },
+    "old": {
+      "other": "Biblioteken ``sf``, ``rgdal`` och ``raster`` laddas som standard, så du behöver inte lägga till motsvarande kommandon ``library()``. Andra bibliotek som du kan behöva måste dock laddas explicit genom att skriva: ``library(ggplot2)`` (för att ladda biblioteket ``ggplot2``). Om paketet inte redan finns installerat på din dator kommer Processing att försöka hämta och installera det. På detta sätt kommer paketet också att bli tillgängligt i R Standalone. **Tänk på** att om paketet måste laddas ner kan det ta lång tid att köra skriptet första gången."
+    },
+    "readback": {
+      "other": "Biblioteken ``sf``, ``rgdal`` och ``raster`` läses in som standard, så du behöver inte lägga till motsvarande ``library()``-kommandon. Andra bibliotek som du behöver måste du läsa in uttryckligen, till exempel med ``library(ggplot2)`` för att läsa in ``ggplot2``. Om paketet inte redan är installerat försöker bearbetningsverktygen hämta och installera det. Då blir paketet också tillgängligt i fristående R. **Tänk på** att skriptet kan ta lång tid att köra första gången om paketet måste hämtas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:6c745c3547c3d5fd9d4c09eceae692dd:l:sv",
+    "source": {
+      "other": "To use `LAStools`_ in QGIS, you need to download and install LAStools on your computer and install the LAStools plugin (available from the official repository) in QGIS."
+    },
+    "old": {
+      "other": "För att använda `LAStools`_ i QGIS måste du ladda ner och installera LAStools på din dator och installera LAStools plugin (tillgängligt från det officiella arkivet) i QGIS."
+    },
+    "readback": {
+      "other": "För att använda `LAStools`_ i QGIS behöver du hämta och installera LAStools på datorn och installera insticksmodulen LAStools i QGIS. Den finns i det officiella arkivet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:213aa4c012b194425301346e53e2fd65:l:sv",
+    "source": {
+      "other": "LAStools is activated and configured in the Processing options (:menuselection:`Settings --> Options`, :guilabel:`Processing` tab, :menuselection:`Providers --> LAStools`), where you can specify the location of LAStools (:guilabel:`LAStools folder`) and Wine (:guilabel:`Wine folder`). On Ubuntu, the default Wine folder is :file:`/usr/bin`."
+    },
+    "old": {
+      "other": "LAStools aktiveras och konfigureras i Processing options (:menuselection:`Inställningar --> Alternativ`, :guilabel:`Processing` tab, :menuselection:`Leverantörer --> LAStools`), där du kan ange platsen för LAStools (:guilabel:`LAStools folder`) och Wine (:guilabel:`Wine folder`). På Ubuntu är standardmappen för Wine :file:`/usr/bin`."
+    },
+    "readback": {
+      "other": "Du aktiverar och konfigurerar LAStools i bearbetningsinställningarna under :menuselection:`Settings --> Options`, fliken :guilabel:`Processing`, :menuselection:`Providers --> LAStools`. Där kan du ange platsen för LAStools (:guilabel:`LAStools folder`) och Wine (:guilabel:`Wine folder`). På Ubuntu är Wines standardmapp :file:`/usr/bin`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:ab705c31b153cc3b820ec682c50c5d8d:l:sv",
+    "source": {
+      "other": "OTB Applications"
+    },
+    "old": {
+      "other": "OTB-applikationer"
+    },
+    "readback": {
+      "other": "OTB-program"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:0c9b38eb552e9bff14525ad4ec4f3cfa:l:sv",
+    "source": {
+      "other": "OTB applications are fully supported within the QGIS Processing framework."
+    },
+    "old": {
+      "other": "OTB-applikationer stöds fullt ut inom ramen för QGIS Processing."
+    },
+    "readback": {
+      "other": "QGIS bearbetningsramverk ger fullt stöd för OTB-program."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:a12a0cd09f8c15b502b171434922f9cf:l:sv",
+    "source": {
+      "other": "Note that OTB is not distributed with QGIS and needs to be installed separately. Binary packages for OTB can be found on the `download page <https://www.orfeo-toolbox.org/download>`_."
+    },
+    "old": {
+      "other": "Observera att OTB inte distribueras med QGIS och måste installeras separat. Binära paket för OTB finns på nedladdningssidan <https://www.orfeo-toolbox.org/download>`_."
+    },
+    "readback": {
+      "other": "Observera att OTB inte distribueras med QGIS och måste installeras separat. Binärpaket för OTB finns på `nedladdningssidan <https://www.orfeo-toolbox.org/download>`_."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:3b157d0c85f83aea6424d1d712ba5730:l:sv",
+    "source": {
+      "other": "Open the processing settings: :menuselection:`Settings --> Options --> Processing`"
+    },
+    "old": {
+      "other": "Öppna bearbetningsinställningarna: :menuselection:`Inställningar --> Alternativ --> Bearbetning`"
+    },
+    "readback": {
+      "other": "Öppna bearbetningsinställningarna: :menuselection:`Settings --> Options --> Processing`"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:1ae45ecaf9a11bca81cf4d3c744ad466:l:sv",
+    "source": {
+      "other": "You can see ``OTB`` under :menuselection:`Providers` menu:"
+    },
+    "old": {
+      "other": "Du kan se ``OTB`` under :menuselection:`Leverantörer`-menyn:"
+    },
+    "readback": {
+      "other": "Du hittar ``OTB`` under menyn :menuselection:`Providers`:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:6306113247a8deb4416db93768f3e96f:l:sv",
+    "source": {
+      "other": "Expand the :guilabel:`OTB` entry"
+    },
+    "old": {
+      "other": "Utöka :guilabel:`OTB`-posten"
+    },
+    "readback": {
+      "other": "Fäll ut posten :guilabel:`OTB`"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:c5ba7a88857996ff37d1b8bbbcc822a8:l:sv",
+    "source": {
+      "other": "Set the :guilabel:`OTB folder`. This is the location of your OTB installation."
+    },
+    "old": {
+      "other": "Ställ in :guilabel:`OTB-mapp`. Detta är platsen för din OTB-installation."
+    },
+    "readback": {
+      "other": "Ange :guilabel:`OTB folder`. Det är platsen där OTB är installerat."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:7dab0852db717dbd8d677900df79a795:l:sv",
+    "source": {
+      "other": "Set the :guilabel:`OTB application folder`. This is the location of your OTB applications ( :file:`<PATH_TO_OTB_INSTALLATION>/lib/otb/applications`)"
+    },
+    "old": {
+      "other": "Ställ in :guilabel:`OTB applikationsmapp`. Detta är platsen för dina OTB-applikationer ( :file:`<PATH_TO_OTB_INSTALLATION>/lib/otb/applications`)"
+    },
+    "readback": {
+      "other": "Ange :guilabel:`OTB application folder`. Det är platsen för dina OTB-program (:file:`<PATH_TO_OTB_INSTALLATION>/lib/otb/applications`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:c6c0d357ab0ad822ef6cb9d1dc098180:l:sv",
+    "source": {
+      "other": "**OTB application folder**: This is the location(s) of OTB applications."
+    },
+    "old": {
+      "other": "**OTB applikationsmapp**: Detta är platsen/platserna för OTB-applikationer."
+    },
+    "readback": {
+      "other": "**OTB application folder**: Här anger du var OTB-programmen finns."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:90bab072d8ee5ad2a78ab67be3ad5b55:l:sv",
+    "source": {
+      "other": "**Logger level** (optional): Level of logger to use by OTB applications."
+    },
+    "old": {
+      "other": "**Loggningsnivå** (valfritt): Loggarens nivå som ska användas av OTB-applikationer."
+    },
+    "readback": {
+      "other": "**Loggningsnivå** (valfritt): Loggningsnivå som OTB-programmen ska använda."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:7bb0a69e4b9ded2f4b0c17a928db2007:l:sv",
+    "source": {
+      "other": "**Geoid file** (optional): Path to the geoid file."
+    },
+    "old": {
+      "other": "**Geoid-fil** (valfritt): Sökväg till geoidfilen."
+    },
+    "readback": {
+      "other": "**Geoidfil** (valfritt): Sökväg till geoidfilen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:7cbf549a7e889dda0371797419155113:l:sv",
+    "source": {
+      "other": "This option sets the value of the elev.dem.geoid and elev.geoid parameters in OTB applications. Setting this value globally enables users to share it across multiple processing algorithms. Empty by default."
+    },
+    "old": {
+      "other": "Detta alternativ anger värdet för parametrarna elev.dem.geoid och elev.geoid i OTB-applikationer. Genom att ställa in detta värde globalt kan användare dela det mellan flera bearbetningsalgoritmer. Tomt som standard."
+    },
+    "readback": {
+      "other": "Alternativet anger värdet för parametrarna elev.dem.geoid och elev.geoid i OTB-programmen. Om du anger värdet globalt kan flera bearbetningsalgoritmer använda det. Som standard är värdet tomt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:d9605cb29546333adf25d00df977c156:l:sv",
+    "source": {
+      "other": "**SRTM tiles folder** (optional): Directory where SRTM tiles are available."
+    },
+    "old": {
+      "other": "**SRTM tiles folder** (valfritt): Katalog där SRTM-plattor finns tillgängliga."
+    },
+    "readback": {
+      "other": "**SRTM tiles folder** (valfritt): Katalog där SRTM-rutorna finns."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:f3d47eb1f7f098d3e9684a9743832349:l:sv",
+    "source": {
+      "other": "SRTM data can be stored locally to avoid downloading of files during processing. This option sets the value of elev.dem.path and elev.dem parameters in OTB applications. Setting this value globally enables users to share it across multiple processing algorithms. Empty by default."
+    },
+    "old": {
+      "other": "SRTM-data kan lagras lokalt för att undvika nedladdning av filer under bearbetningen. Detta alternativ anger värdet för parametrarna elev.dem.path och elev.dem i OTB-applikationer. Genom att ställa in detta värde globalt kan användare dela det mellan flera bearbetningsalgoritmer. Tomt som standard."
+    },
+    "readback": {
+      "other": "Du kan lagra SRTM-data lokalt för att slippa hämta filer under bearbetningen. Alternativet anger värdet för parametrarna elev.dem.path och elev.dem i OTB-programmen. Om du anger värdet globalt kan flera bearbetningsalgoritmer använda det. Som standard är värdet tomt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:1f3de51061e644cb264615918b24eba2:s:18e3bd1fb5c51d011a0d22e6257e8f3a:l:sv",
+    "source": {
+      "other": "If you have issues with OTB applications in QGIS Processing, please open an issue on the `OTB bug tracker <https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues>`_, using the ``qgis`` label."
+    },
+    "old": {
+      "other": "Om du har problem med OTB-applikationer i QGIS Processing, vänligen öppna ett ärende på `OTB bug tracker <https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues>`_, med etiketten ``qgis``."
+    },
+    "readback": {
+      "other": "Om du har problem med OTB-program i QGIS bearbetningsverktyg kan du rapportera dem i `OTB:s ärendehanterare <https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues>`_. Använd etiketten ``qgis``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:e83a6d6a4a9a8b9aafafff82b3d96e6b:l:sv",
+    "source": {
+      "other": "Vector data is arguably the most common kind of data in the daily use of GIS. The vector model represents the location and shape of geographic features using points, lines and polygons (and for 3D data also surfaces and volumes), while their other properties are included as attributes (often presented as a table in QGIS)."
+    },
+    "old": {
+      "other": "Vektordata är utan tvekan den vanligaste typen av data i den dagliga användningen av GIS. Vektormodellen representerar geografiska objekts läge och form med hjälp av punkter, linjer och polygoner (och för 3D-data även ytor och volymer), medan deras övriga egenskaper ingår som attribut (ofta presenterade som en tabell i QGIS)."
+    },
+    "readback": {
+      "other": "Vektordata är sannolikt den vanligaste datatypen i det dagliga arbetet med GIS. Vektormodellen återger geografiska objekts läge och form med punkter, linjer och polygoner samt, för 3D-data, även ytor och volymer. Övriga egenskaper lagras som attribut, som ofta visas i en tabell i QGIS."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:6f0f87c1e0d13daefd16b099ac72a1e2:l:sv",
+    "source": {
+      "other": "It's important to know that the data you will be working with does not only represent **where** objects are in space, but also tells you **what** those objects are."
+    },
+    "old": {
+      "other": "Det är viktigt att veta att de data du kommer att arbeta med inte bara visar **var** objekten befinner sig i rymden, utan också berättar **vad** dessa objekt är."
+    },
+    "readback": {
+      "other": "Det är viktigt att veta att de data du arbetar med visar både **var** objekten finns i rummet och **vad** de är."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:0f428bd2bf71d51f2a0bfa528b9528ae:l:sv",
+    "source": {
+      "other": "From the previous exercise, you should have the ``protected_areas`` layer loaded in your map. If it is not loaded, then you can find the :file:`protected_areas.shp` *ESRI Shapefile* format dataset in directory :file:`exercise_data/shapefile`."
+    },
+    "old": {
+      "other": "Från föregående övning bör du ha lagret ``protected_areas`` laddat i din karta. Om det inte är laddat kan du hitta datasetet :file:`protected_areas.shp` *ESRI Shapefile*-format i katalogen :file:`exercise_data/shapefile`."
+    },
+    "readback": {
+      "other": "Från föregående övning bör du ha lagret ``protected_areas`` inläst på kartan. Om det inte är inläst hittar du datamängden :file:`protected_areas.shp` i *ESRI Shapefile*-format i katalogen :file:`exercise_data/shapefile`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:2e6a7ebe632790a2c795a7ac9892f005:l:sv",
+    "source": {
+      "other": "The polygons representing the protected areas constitute the **spatial data**, but we can learn more about the protected areas by exploring the **attribute table**."
+    },
+    "old": {
+      "other": "Polygonerna som representerar de skyddade områdena utgör de **spatiala uppgifterna**, men vi kan lära oss mer om de skyddade områdena genom att utforska **attributtabellen**."
+    },
+    "readback": {
+      "other": "Polygonerna som visar de skyddade områdena utgör **geodata**, men du kan lära dig mer om områdena genom att undersöka **attributtabellen**."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:0b6412e1187729bf2c9cd7aaff2ea273:l:sv",
+    "source": {
+      "other": "In the :menuselection:`Layer` menu, click the |openTable| :sup:`Open Attribute Table` button (also accessible from top toolbars buttons). This will open a new window showing the attribute table of the ``protected_areas`` layer."
+    },
+    "old": {
+      "other": "I menyn :menuselection:`Lager` klickar du på knappen |openTable| :sup:`Öppna attributtabell` (även tillgänglig från de övre verktygsfältens knappar). Detta öppnar ett nytt fönster som visar attributtabellen för lagret ``protected_areas``."
+    },
+    "readback": {
+      "other": "På menyn :menuselection:`Layer` klickar du på knappen |openTable| :sup:`Open Attribute Table`, som också finns i verktygsfälten överst. Då öppnas ett nytt fönster med attributtabellen för lagret ``protected_areas``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:26b3db7506524b227564a858dc7098f4:l:sv",
+    "source": {
+      "other": "A row is called a **record** and is associated with a **feature** in the Canvas Map, such as a polygon. A column is called a **field** (or an **attribute**), and has a name that helps describe it, such as ``name`` or ``id``. Values in the cells are known as **attribute values**. These definitions are commonly used in GIS, so it is good to become familiar with them."
+    },
+    "old": {
+      "other": "En rad kallas för en **record** och är associerad med en **feature** i Canvas Map, t.ex. en polygon. En kolumn kallas ett **fält** (eller ett **attribut**) och har ett namn som hjälper till att beskriva det, t.ex. ``namn`` eller ``id``. Värdena i cellerna kallas **attributvärden**. Dessa definitioner används ofta i GIS, så det är bra att bekanta sig med dem."
+    },
+    "readback": {
+      "other": "En rad kallas en **post** och hör ihop med ett **objekt** på kartan, till exempel en polygon. En kolumn kallas ett **fält** (eller ett **attribut**) och har ett beskrivande namn, till exempel ``name`` eller ``id``. Värdena i cellerna kallas **attributvärden**. De här begreppen används ofta inom GIS och är bra att känna till."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:abe7db48cc60f4c83dd5c3a9d1096dda:l:sv",
+    "source": {
+      "other": "In the ``protected_areas`` layer, there are two **features**, which are represented by the two polygons we see on the Map Canvas."
+    },
+    "old": {
+      "other": "I lagret ``protected_areas`` finns det två **features**, som representeras av de två polygoner som vi ser på kartbilden."
+    },
+    "readback": {
+      "other": "I lagret ``protected_areas`` finns två **objekt**, som visas som de två polygonerna i kartvyn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:54c6062bb2b4b558b3349fc17a88b7bc:l:sv",
+    "source": {
+      "other": "Next, let's see how a record in the attribute table is linked to a polygon feature that we see on the Map Canvas."
+    },
+    "old": {
+      "other": "Nu ska vi se hur en post i attributtabellen länkas till en polygonfunktion som vi ser på kartbilden."
+    },
+    "readback": {
+      "other": "Nu ska vi se hur en post i attributtabellen är kopplad till ett polygonobjekt som vi ser i kartvyn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:47eba82e46897d72103b8034ad0ec4fe:l:sv",
+    "source": {
+      "other": "You can also select a feature using the Attribute Table."
+    },
+    "old": {
+      "other": "Du kan också välja en funktion med hjälp av attributtabellen."
+    },
+    "readback": {
+      "other": "Du kan också välja ett objekt med hjälp av attributtabellen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:c51fb8d12b934edee7eafe697a8b8cc6:l:sv",
+    "source": {
+      "other": "To deselect the feature, go to the :guilabel:`Attribute Table` window and click on |deselectActiveLayer| :sup:`Deselect all features from the layer` button."
+    },
+    "old": {
+      "other": "Du avmarkerar funktionen genom att gå till fönstret :guilabel:`Attributtabell` och klicka på knappen |deselectActiveLayer| :sup:`Avmarkera alla funktioner från lagret`."
+    },
+    "readback": {
+      "other": "Om du vill avmarkera objektet går du till fönstret :guilabel:`Attribute Table` och klickar på knappen |deselectActiveLayer| :sup:`Deselect all features from the layer`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:208085c5e6404cce5931b51495b8ad46:s:4ddd0225eacb31eeacf5b2d7876e9a52:l:sv",
+    "source": {
+      "other": "Sometimes there are many features shown on the Map Canvas and it might be difficult to see which feature is selected from the Attribute Table.  Another way to identify the location of a feature is to use the :guilabel:`Flash Feature` tool."
+    },
+    "old": {
+      "other": "Ibland visas många funktioner på kartbilden och det kan vara svårt att se vilken funktion som har valts från attributtabellen.  Ett annat sätt att identifiera platsen för en funktion är att använda verktyget :guilabel:`Flash Feature`."
+    },
+    "readback": {
+      "other": "Ibland visas många objekt i kartvyn och det kan vara svårt att se vilket objekt du har valt i attributtabellen. Ett annat sätt att hitta objektet är att använda verktyget :guilabel:`Flash Feature`."
+    }
   }
 ]
