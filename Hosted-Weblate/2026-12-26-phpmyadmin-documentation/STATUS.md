@@ -10,3 +10,4 @@ Ytterligare 40 fuzzy-poster rättade och verifierade. Totalt 370 ändrade.
 Ytterligare 27 tekniska referenser bevarade och verifierade. Totalt 397 ändrade.
 Ytterligare 38 fuzzy-poster rättade och verifierade. Totalt 433 ändrade.
 Ytterligare 12 FAQ-poster verifierade.
+Arkiverad 2026-12-26T17:24:49+01:00. Totalt 477 msgid-rader i delta inklusive header. Delgranskning.
