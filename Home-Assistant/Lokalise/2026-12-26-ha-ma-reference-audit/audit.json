@@ -1,0 +1,109 @@
+{
+  "checked_at": "2026-12-26T22:59:16.340187+00:00",
+  "scope": "Raw Lokalise inventories of HA Core, Frontend, Android, iOS and MA Server, Frontend, Mobile, Desktop. Automated reference audit includes active keys. Linguistic lint excludes reviewed, recently modified, empty and reference-containing entries.",
+  "reference_counts": {
+    "haa": {
+      "keys": 1702,
+      "source_references": 0,
+      "target_references": 5
+    },
+    "hac": {
+      "keys": 81747,
+      "source_references": 24907,
+      "target_references": 25131
+    },
+    "haf": {
+      "keys": 13473,
+      "source_references": 1995,
+      "target_references": 2087
+    },
+    "hai": {
+      "keys": 9923,
+      "source_references": 1,
+      "target_references": 9,
+      "target_cross_project": 6
+    },
+    "mad": {
+      "keys": 180,
+      "source_references": 0,
+      "target_references": 0
+    },
+    "maf": {
+      "keys": 4073,
+      "source_references": 0,
+      "target_references": 0
+    },
+    "mam": {
+      "keys": 775,
+      "source_references": 0,
+      "target_references": 0
+    },
+    "mas": {
+      "keys": 3705,
+      "source_references": 0,
+      "target_references": 0
+    }
+  },
+  "reference_findings": [
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::118",
+      "side": "source",
+      "issue": "missing",
+      "token": "[%key:component::miele::entity::sensor::plate::state::117%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::118",
+      "issue": "different_destinations",
+      "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::217",
+      "side": "source",
+      "issue": "missing",
+      "token": "[%key:component::miele::entity::sensor::plate::state::117%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::217",
+      "issue": "different_destinations",
+      "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost_2%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::220",
+      "side": "source",
+      "issue": "missing",
+      "token": "[%key:component::miele::entity::sensor::plate::state::110%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::220",
+      "issue": "different_destinations",
+      "source": "[%key:component::miele::entity::sensor::plate::state::110%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_warm%]"
+    }
+  ],
+  "assessment": "Three Miele source references point to nonexistent numeric key names. Swedish references point to existing semantically appropriate Boost, Boost 2 and Warming keys. No changes made to recent translations.",
+  "lint": {
+    "files_checked": 8,
+    "entries_checked": 46764,
+    "errors": 0,
+    "warnings": 439
+  },
+  "lint_note": "Warnings include punctuation and other heuristic checks requiring context.",
+  "ma_frontend_source": {
+    "commit": "9845f9234587b44507c47627ce1067c8fa806d29",
+    "upstream_keys": 4073,
+    "lokalise_shared": 4073,
+    "missing": 0,
+    "source_differences": 0
+  },
+  "reference_unit_tests": {
+    "passed": 17
+  }
+}
