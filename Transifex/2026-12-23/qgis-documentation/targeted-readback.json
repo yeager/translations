@@ -35104,5 +35104,281 @@
     "readback": {
       "other": "Om du bara behöver ändra geometrier kan du använda :class:`QgsVectorLayerEditUtils <qgis.core.QgsVectorLayerEditUtils>`. Klassen har användbara metoder för att redigera geometrier, till exempel för att förflytta dem eller infoga och flytta hörnpunkter."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:fdea88598fd05eaa14885bf0229a83e8:l:sv",
+    "source": {
+      "other": "In order to make undo/redo work properly, the above mentioned calls have to be wrapped into undo commands. (If you do not care about undo/redo and want to have the changes stored immediately, then you will have easier work by :ref:`editing with data provider <editing>`.)"
+    },
+    "old": {
+      "other": "För att undo/redo ska fungera korrekt måste de ovan nämnda anropen paketeras in i undokommandon. (Om du inte bryr dig om undo/redo och vill att ändringarna ska lagras omedelbart är det enklare att :ref:`redigera med dataleverantör <editing>`.)"
+    },
+    "readback": {
+      "other": "För att ångra och göra om ska fungera korrekt måste anropen ovan ingå i ångrakommandon. (Om du inte behöver ångra eller göra om och vill lagra ändringarna direkt är det enklare att :ref:`redigera via dataleverantören <editing>`.)"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:bb6db9fb359447a3e177a54a5b6e0848:l:sv",
+    "source": {
+      "other": "Here is how you can use the undo functionality:"
+    },
+    "old": {
+      "other": "Så här kan du använda funktionen för att ångra:"
+    },
+    "readback": {
+      "other": "Så här kan du använda funktionen för att ångra:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:89714fcedca9a678ebcc3db13a30bcc7:l:sv",
+    "source": {
+      "other": "The :meth:`beginEditCommand() <qgis.core.QgsVectorLayer.beginEditCommand>` method will create an internal \"active\" command and will record subsequent changes in vector layer. With the call to :meth:`endEditCommand() <qgis.core.QgsVectorLayer.endEditCommand>` the command is pushed onto the undo stack and the user will be able to undo/redo it from GUI. In case something went wrong while doing the changes, the :meth:`destroyEditCommand() <qgis.core.QgsVectorLayer.destroyEditCommand>` method will remove the command and rollback all changes done while this command was active."
+    },
+    "old": {
+      "other": "Metoden :meth:`beginEditCommand() <qgis.core.QgsVectorLayer.beginEditCommand>` skapar ett internt \"aktivt\" kommando och registrerar efterföljande ändringar i vektorlagret. Med anropet till :meth:`endEditCommand() <qgis.core.QgsVectorLayer.endEditCommand>` flyttas kommandot till ångra-stacken och användaren kommer att kunna ångra/återställa det från det grafiska gränssnittet. Om något gick fel när ändringarna gjordes kommer metoden :meth:`destroyEditCommand() <qgis.core.QgsVectorLayer.destroyEditCommand>` att ta bort kommandot och återställa alla ändringar som gjorts medan kommandot var aktivt."
+    },
+    "readback": {
+      "other": "Metoden :meth:`beginEditCommand() <qgis.core.QgsVectorLayer.beginEditCommand>` skapar ett internt ”aktivt” kommando och registrerar efterföljande ändringar i vektorlagret. När du anropar :meth:`endEditCommand() <qgis.core.QgsVectorLayer.endEditCommand>` läggs kommandot på ångra-stacken och användaren kan ångra och göra om det i gränssnittet. Om något går fel tar :meth:`destroyEditCommand() <qgis.core.QgsVectorLayer.destroyEditCommand>` bort kommandot och återställer alla ändringar som gjorts medan det var aktivt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:b8d4287ebf07ddac5200510b8acac86c:l:sv",
+    "source": {
+      "other": "You can also use the :code:`with edit(layer)`-statement to wrap commit and rollback into a more semantic code block as shown in the example below:"
+    },
+    "old": {
+      "other": "Du kan också använda :code:`with edit(layer)`-satsen för att packa in commit och rollback i ett mer semantiskt kodblock, som i exemplet nedan:"
+    },
+    "readback": {
+      "other": "Du kan också använda satsen :code:`with edit(layer)` för att samla bekräftelse och återställning i ett tydligare kodblock, som i exemplet nedan:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:b63e50df1b55538355704f678c3c255f:l:sv",
+    "source": {
+      "other": "This will automatically call :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` in the end. If any exception occurs, it will :meth:`rollBack() <qgis.core.QgsVectorLayer.rollBack>` all the changes. In case a problem is encountered within :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` (when the method returns False) a :class:`QgsEditError <qgis.core.QgsEditError>` exception will be raised."
+    },
+    "old": {
+      "other": "Detta kommer automatiskt att anropa :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` i slutet. Om något undantag inträffar kommer det att :meth:`rollBack() <qgis.core.QgsVectorLayer.rollBack>` alla ändringar. Om ett problem uppstår inom :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` (när metoden returnerar False) kommer ett :class:`QgsEditError <qgis.core.QgsEditError>` undantag att tas upp."
+    },
+    "readback": {
+      "other": "Detta anropar automatiskt :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` på slutet. Om ett undantag uppstår återställer det alla ändringar med :meth:`rollBack() <qgis.core.QgsVectorLayer.rollBack>`. Om :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` misslyckas och returnerar False utlöses ett undantag av typen :class:`QgsEditError <qgis.core.QgsEditError>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:c2e2df747070e6a33adb17465833d410:l:sv",
+    "source": {
+      "other": "**Directly save changes using** ``with`` **based command**"
+    },
+    "old": {
+      "other": "**Spara ändringar direkt med hjälp av** ``med`` **baserat kommando**"
+    },
+    "readback": {
+      "other": "**Spara ändringar direkt med** ``with`` **-satsen**"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:2a578101d18435af0e3e2d606123031a:l:sv",
+    "source": {
+      "other": "Using ``with edit(layer):`` the changes will be committed automatically calling :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` at the end. If any exception occurs, it will :meth:`rollBack() <qgis.core.QgsVectorLayer.rollBack>` all the changes. See :ref:`editing-buffer`."
+    },
+    "old": {
+      "other": "Genom att använda ``with edit(layer):`` kommer ändringarna att överföras automatiskt genom att anropa :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` i slutet. Om något undantag inträffar kommer det att :meth:`rollBack() <qgis.core.QgsVectorLayer.rollBack>` alla ändringar. Se :ref:`editing-buffer`."
+    },
+    "readback": {
+      "other": "Med ``with edit(layer):`` bekräftas ändringarna automatiskt genom ett anrop till :meth:`commitChanges() <qgis.core.QgsVectorLayer.commitChanges>` på slutet. Om ett undantag uppstår återställs alla ändringar med :meth:`rollBack() <qgis.core.QgsVectorLayer.rollBack>`. Se :ref:`editing-buffer`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:3b5eb1ec8a1e3099dff15a122d1d06b0:l:sv",
+    "source": {
+      "other": "add features to index --- index takes :class:`QgsFeature <qgis.core.QgsFeature>` object and adds it to the internal data structure. You can create the object manually or use one from a previous call to the provider's :meth:`getFeatures() <qgis.core.QgsVectorDataProvider.getFeatures>` method."
+    },
+    "old": {
+      "other": "add features to index --- index tar :class:`QgsFeature <qgis.core.QgsFeature>` objekt och lägger till det i den interna datastrukturen. Du kan skapa objektet manuellt eller använda ett från ett tidigare anrop till providerns :meth:`getFeatures() <qgis.core.QgsVectorDataProvider.getFeatures>`-metod."
+    },
+    "readback": {
+      "other": "Lägg till objekt i indexet. Indexet tar emot ett :class:`QgsFeature <qgis.core.QgsFeature>`-objekt och lägger till det i den interna datastrukturen. Du kan skapa objektet själv eller hämta ett från ett tidigare anrop till dataleverantörens metod :meth:`getFeatures() <qgis.core.QgsVectorDataProvider.getFeatures>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:0355f81a74b7103c8da67a839bd103e6:l:sv",
+    "source": {
+      "other": "alternatively, you can load all features of a layer at once using bulk loading"
+    },
+    "old": {
+      "other": "alternativt kan du ladda alla funktioner i ett lager på en gång med hjälp av bulkbelastning"
+    },
+    "readback": {
+      "other": "Du kan också läsa in alla objekt i ett lager på en gång med massinläsning"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:2d9650cbb769af320bb60e7209c7d545:l:sv",
+    "source": {
+      "other": "once spatial index is filled with some values, you can do some queries"
+    },
+    "old": {
+      "other": "när det spatiala indexet har fyllts med vissa värden kan du göra några frågor"
+    },
+    "readback": {
+      "other": "När det spatiala indexet innehåller värden kan du göra sökningar"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:24c1e4b03f6ed068f99279d8bf2963f7:l:sv",
+    "source": {
+      "other": "You can also use the :class:`QgsSpatialIndexKDBush <qgis.core.QgsSpatialIndexKDBush>` spatial index. This index is similar to the *standard* :class:`QgsSpatialIndex <qgis.core.QgsSpatialIndex>` but:"
+    },
+    "old": {
+      "other": "Du kan också använda det spatiala indexet :class:`QgsSpatialIndexKDBush <qgis.core.QgsSpatialIndexKDBush>`. Detta index liknar det *standardiserade* :class:`QgsSpatialIndex <qgis.core.QgsSpatialIndex>` men:"
+    },
+    "readback": {
+      "other": "Du kan också använda det spatiala indexet :class:`QgsSpatialIndexKDBush <qgis.core.QgsSpatialIndexKDBush>`. Det liknar standardindexet :class:`QgsSpatialIndex <qgis.core.QgsSpatialIndex>`, men"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:cd12f4c631a71bd73a9e31d73ce51a3d:l:sv",
+    "source": {
+      "other": "supports **only** single point features"
+    },
+    "old": {
+      "other": "stöder **endast** funktioner med en enda punkt"
+    },
+    "readback": {
+      "other": "stöder **endast** objekt med en enda punkt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:6da2c7efd280f45c8510b403e1750ae0:l:sv",
+    "source": {
+      "other": "is **static** (no additional features can be added to the index after the construction)"
+    },
+    "old": {
+      "other": "är **statisk** (inga ytterligare funktioner kan läggas till i indexet efter konstruktionen)"
+    },
+    "readback": {
+      "other": "är **statiskt** (inga ytterligare objekt kan läggas till efter att indexet skapats)"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:a5ee7001e3af31abbc280eadef2bde50:l:sv",
+    "source": {
+      "other": "allows direct retrieval of the original feature’s points, without requiring additional feature requests"
+    },
+    "old": {
+      "other": "möjliggör direkt hämtning av den ursprungliga funktionens punkter, utan att ytterligare funktionsförfrågningar krävs"
+    },
+    "readback": {
+      "other": "gör det möjligt att hämta originalobjektets punkter direkt utan ytterligare objektförfrågningar"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:0fca66d7aa9649c67ab9f5fb0a82d459:l:sv",
+    "source": {
+      "other": "the :class:`QgsVectorFileWriter <qgis.core.QgsVectorFileWriter>` class: A convenient class for writing vector files to disk, using either a static call to :meth:`writeAsVectorFormatV3() <qgis.core.QgsVectorFileWriter.writeAsVectorFormatV3>` which saves the whole vector layer or creating an instance of the class and issue calls to inherited :meth:`addFeature() <qgis.core.QgsFeatureSink.addFeature>`. This class supports all the vector formats that GDAL supports (GeoPackage, Shapefile, GeoJSON, KML and others)."
+    },
+    "old": {
+      "other": "klassen :class:`QgsVectorFileWriter <qgis.core.QgsVectorFileWriter>`: En praktisk klass för att skriva vektorfiler till disk. Du kan antingen spara hela vektorlagret med ett statiskt anrop till :meth:`writeAsVectorFormatV3() <qgis.core.QgsVectorFileWriter.writeAsVectorFormatV3>` eller skapa en instans av klassen och anropa den ärvda metoden :meth:`addFeature() <qgis.core.QgsFeatureSink.addFeature>`. Klassen stöder alla vektorformat som GDAL stöder, till exempel GeoPackage, Shapefile, GeoJSON och KML)."
+    },
+    "readback": {
+      "other": "klassen :class:`QgsVectorFileWriter <qgis.core.QgsVectorFileWriter>`: En praktisk klass för att skriva vektorfiler till disk. Du kan antingen spara hela vektorlagret med ett statiskt anrop till :meth:`writeAsVectorFormatV3() <qgis.core.QgsVectorFileWriter.writeAsVectorFormatV3>` eller skapa en instans av klassen och anropa den ärvda metoden :meth:`addFeature() <qgis.core.QgsFeatureSink.addFeature>`. Klassen stöder alla vektorformat som GDAL stöder, till exempel GeoPackage, Shapefile, GeoJSON och KML)"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:6a2f834b79534002807480b710772cac:l:sv",
+    "source": {
+      "other": "the :class:`QgsVectorLayer <qgis.core.QgsVectorLayer>` class: instantiates a data provider that interprets the supplied path (url) of the data source to connect to and access the data. It can be used to create temporary, memory-based layers (``memory``) and connect to GDAL vector datasets (``ogr``), databases (``postgres``, ``spatialite``, ``mysql``, ``mssql``) and more (``wfs``, ``gpx``, ``delimitedtext``...)."
+    },
+    "old": {
+      "other": "klassen :class:`QgsVectorLayer <qgis.core.QgsVectorLayer>`: instansierar en dataleverantör som tolkar den angivna sökvägen (url) till datakällan för att ansluta till och komma åt data. Den kan användas för att skapa tillfälliga, minnesbaserade lager (``memory``) och ansluta till GDAL-vektordataset (``ogr``), databaser (``postgres``, ``spatialite``, ``mysql``, ``mssql``) och mer (``wfs``, ``gpx``, ``delimitedtext``...)."
+    },
+    "readback": {
+      "other": "klassen :class:`QgsVectorLayer <qgis.core.QgsVectorLayer>`: Skapar en instans av en dataleverantör som tolkar datakällans angivna sökväg (URL) för att ansluta till data. Klassen kan skapa tillfälliga, minnesbaserade lager (``memory``) och ansluta till GDAL-vektordatamängder (``ogr``), databaser (``postgres``, ``spatialite``, ``mysql``, ``mssql``) och annat (``wfs``, ``gpx``, ``delimitedtext``...)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:058f809a5b41d62b0541a17ba22a63ff:l:sv",
+    "source": {
+      "other": "A destination CRS may also be specified --- if a valid instance of :class:`QgsCoordinateReferenceSystem <qgis.core.QgsCoordinateReferenceSystem>` is passed as the fourth parameter, the layer is transformed to that CRS."
+    },
+    "old": {
+      "other": "Ett destinations-CRS kan också anges --- om en giltig instans av :class:`QgsCoordinateReferenceSystem <qgis.core.QgsCoordinateReferenceSystem>` skickas som den fjärde parametern, transformeras lagret till det CRS:et."
+    },
+    "readback": {
+      "other": "Du kan också ange ett målreferenssystem. Om du skickar en giltig instans av :class:`QgsCoordinateReferenceSystem <qgis.core.QgsCoordinateReferenceSystem>` som fjärde parameter transformeras lagret till det koordinatreferenssystemet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:33a3927d990d10f994dd45a60c75c296:l:sv",
+    "source": {
+      "other": "For valid driver names please call the :meth:`supportedFiltersAndFormats() <qgis.core.QgsVectorFileWriter.supportedFiltersAndFormats>` method or consult the `supported formats by OGR`_ --- you should pass the value in the \"Code\" column as the driver name."
+    },
+    "old": {
+      "other": "För giltiga drivrutinsnamn, anropa metoden :meth:`supportedFiltersAndFormats() <qgis.core.QgsVectorFileWriter.supportedFiltersAndFormats>` eller konsultera `supported formats by OGR`_ --- du bör skicka värdet i kolumnen \"Code\" som drivrutinsnamn."
+    },
+    "readback": {
+      "other": "För giltiga drivrutinsnamn kan du anropa metoden :meth:`supportedFiltersAndFormats() <qgis.core.QgsVectorFileWriter.supportedFiltersAndFormats>` eller läsa i `supported formats by OGR`_. Använd värdet i kolumnen ”Code” som drivrutinsnamn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:83ffb7a19c79cd6550d7d265a2f12668:l:sv",
+    "source": {
+      "other": "Optionally you can set whether to export only selected features, pass further driver-specific options for creation or tell the writer not to create attributes... There are a number of other (optional) parameters; see the :class:`QgsVectorFileWriter <qgis.core.QgsVectorFileWriter>` documentation for details."
+    },
+    "old": {
+      "other": "Alternativt kan du ange om du bara vill exportera utvalda funktioner, skicka ytterligare drivrutinsspecifika alternativ för skapande eller tala om för skrivaren att inte skapa attribut... Det finns ett antal andra (valfria) parametrar; se :class:`QgsVectorFileWriter <qgis.core.QgsVectorFileWriter>`-dokumentationen för detaljer."
+    },
+    "readback": {
+      "other": "Du kan också ange om endast valda objekt ska exporteras, skicka ytterligare drivrutinsspecifika alternativ för skapandet eller be skrivaren att inte skapa attribut. Fler valfria parametrar beskrivs i dokumentationen för :class:`QgsVectorFileWriter <qgis.core.QgsVectorFileWriter>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:99e259ca9bbcf6dab4af4dc9922cf502:l:sv",
+    "source": {
+      "other": "Directly from features"
+    },
+    "old": {
+      "other": "Direkt från funktioner"
+    },
+    "readback": {
+      "other": "Direkt från objekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:f67c32824c7fa23e53d44b06a37e075e:l:sv",
+    "source": {
+      "other": "Among all the data providers supported by the :class:`QgsVectorLayer <qgis.core.QgsVectorLayer>` class, let's focus on the memory-based layers. Memory provider is intended to be used mainly by plugin or 3rd party app developers. It does not store data on disk, allowing developers to use it as a fast backend for some temporary layers."
+    },
+    "old": {
+      "other": "Bland alla dataleverantörer som stöds av :class:`QgsVectorLayer <qgis.core.QgsVectorLayer>`-klassen, låt oss fokusera på de minnesbaserade lagren. Memory provider är avsedd att användas främst av tilläggs- eller tredjepartsapputvecklare. Den lagrar inte data på disk, vilket gör att utvecklare kan använda den som en snabb backend för vissa tillfälliga lager."
+    },
+    "readback": {
+      "other": "Bland dataleverantörerna som stöds av :class:`QgsVectorLayer <qgis.core.QgsVectorLayer>` ska vi här titta på minnesbaserade lager. Minnesleverantören är främst avsedd för utvecklare av insticksmoduler och tredjepartsprogram. Den lagrar inga data på disk och fungerar därför som en snabb bakomliggande lagring för tillfälliga lager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:b80c9038acdcf0a7f40c85c8457405ce:l:sv",
+    "source": {
+      "other": "The provider supports string, int and double fields."
+    },
+    "old": {
+      "other": "Providern stöder string-, int- och double-fält."
+    },
+    "readback": {
+      "other": "Leverantören stöder fält av typerna string, int och double."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:b6eb27138ef19d2d73bef7c85839e6ef:l:sv",
+    "source": {
+      "other": "The memory provider also supports spatial indexing, which is enabled by calling the provider's :meth:`createSpatialIndex() <qgis.core.QgsVectorDataProvider.createSpatialIndex>` function. Once the spatial index is created you will be able to iterate over features within smaller regions faster (since it's not necessary to traverse all the features, only those in specified rectangle)."
+    },
+    "old": {
+      "other": "Minnesprovidern stöder även spatial indexering, som aktiveras genom att anropa providerns :meth:`createSpatialIndex() <qgis.core.QgsVectorDataProvider.createSpatialIndex>`-funktion. När det spatiala indexet har skapats kommer du att kunna iterera över funktioner inom mindre regioner snabbare (eftersom det inte är nödvändigt att traversera alla funktioner, bara de som finns i den angivna rektangeln)."
+    },
+    "readback": {
+      "other": "Minnesleverantören stöder också spatial indexering, som du aktiverar genom att anropa leverantörens metod :meth:`createSpatialIndex() <qgis.core.QgsVectorDataProvider.createSpatialIndex>`. När indexet har skapats kan du snabbare iterera över objekten i mindre områden, eftersom du bara behöver gå igenom objekten i den angivna rektangeln."
+    }
   }
 ]
