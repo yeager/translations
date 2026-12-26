@@ -1,0 +1,19 @@
+SoundCloud erbjuder ingen inloggning för andra appar, så du behöver kopiera tre värden från webbläsaren. [Dokumentationen](https://www.music-assistant.io/music-providers/soundcloud/) visar stegen med bilder.
+
+1. Öppna [soundcloud.com](https://soundcloud.com) i ett privat webbläsarfönster. Logga inte in ännu.
+
+2. Öppna webbläsarens utvecklarverktyg, välj fliken **Network** och skriv `auth` i filtret. Logga sedan in.
+
+3. Leta efter `client_id` i nätverksanropen som visas och kopiera värdet.
+
+4. Leta upp kakorna för `https://soundcloud.com`. I Chrome finns de under **Application** > **Storage** > **Cookies**, i Firefox under **Storage** > **Cookies**. Kopiera värdena för `oauth_token` och `oauth_refresh_token`.
+
+5. Klistra in värdena nedan och stäng det privata fönstret. Music Assistant tar då över den inloggningssessionen.
+Normalt upptäcker Music Assistant automatiskt alla spelare på nätverket genom multicast på det lokala nätverket (lager 2), till exempel med mDNS eller UPnP.
+
+Vid särskilda nätverkskonfigurationer, eller om en eller flera spelare inte upptäcks, kan du lägga till spelarnas IP-adresser manuellt här.
+
+Inställningen rekommenderas inte för normal användning. Använd den bara om du vet vad du gör. Om spelarna inte finns i samma undernät som Music Assistant-servern kan det uppstå problem med strömningen. Kontrollera då alltid att spelarna kan nå servern via nätverket och att bas-URL:en för strömningsservern är rätt angiven i inställningarna.
+Övertoning låter slutet av varje spår överlappa med början av nästa, så att uppspelningen flyter på utan pauser eller tvära klipp. Här väljer du typ av övertoning. Du aktiverar eller inaktiverar den i spelarens reglage. En spelare använder övertoning med uppspelningsmetoden ”Sammanhängande ström” och med ”Låt för låt, köade på spelaren” när spelaren stöder det.
+
+Smart övertoning väljer en övergång som passar varje par av låtar, till exempel en taktmatchad mix eller en lång uttoning över ett lågmält slut. Funktionen kräver leverantören för analys av smarta övertoningar och ett system som klarar analysen. Om funktionen inte är tillgänglig används en standardövergång.
