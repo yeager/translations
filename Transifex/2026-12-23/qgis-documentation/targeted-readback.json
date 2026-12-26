@@ -8660,9 +8660,11 @@
     "source": {
       "other": "At this point we have the path, in the form of the inverted list of vertices (vertices are listed in reversed order from end point to start point) that will be visited during traveling by this path."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Nu har vi vägen som en omvänd lista över hörn, från sluthörnet till starthörnet, som man passerar längs vägen."
+    },
+    "readback": {
+      "other": "Nu har vi vägen som en lista över hörnen i omvänd ordning, från slutpunkten till startpunkten."
     }
   },
   {
@@ -8670,9 +8672,11 @@
     "source": {
       "other": "Here is the sample code for QGIS Python Console (you may need to load and select a linestring layer in TOC and replace coordinates in the code with yours) that uses the :meth:`shortestTree() <qgis.analysis.QgsGraphAnalyzer.shortestTree>` or :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` method:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Här är exempelkoden för QGIS Python-konsol som använder metoden :meth:`shortestTree() <qgis.analysis.QgsGraphAnalyzer.shortestTree>` eller :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>`. Du kan behöva läsa in och välja ett linjelager i lagerpanelen och ersätta koordinaterna i koden med dina egna:"
+    },
+    "readback": {
+      "other": "Här är ett exempel för QGIS Python-konsol som använder metoden :meth:`shortestTree() <qgis.analysis.QgsGraphAnalyzer.shortestTree>` eller :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>`. Du kan behöva läsa in och välja ett linjelager i panelen :guilabel:`Layers` och ersätta koordinaterna med dina egna:"
     }
   },
   {
@@ -8680,9 +8684,11 @@
     "source": {
       "other": "The area of availability for vertex A is the subset of graph vertices that are accessible from vertex A and the cost of the paths from A to these vertices are not greater that some value."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Tillgänglighetsområdet för hörn A är den delmängd av grafens hörn som kan nås från A och för vilka vägkostnaden från A inte överstiger ett visst värde."
+    },
+    "readback": {
+      "other": "Tillgänglighetsområdet för hörn A består av de hörn i grafen som kan nås från A till en kostnad som inte överstiger ett visst värde."
     }
   },
   {
@@ -8690,9 +8696,11 @@
     "source": {
       "other": "A more difficult problem is to get the borders of the area of availability. The bottom border is the set of vertices that are still accessible, and the top border is the set of vertices that are not accessible. In fact this is simple: it is the availability border based on the edges of the shortest path tree for which the source vertex of the edge is accessible and the target vertex of the edge is not."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Det är svårare att hitta tillgänglighetsområdets gränser. Den nedre gränsen utgörs av de hörn som fortfarande kan nås och den övre av de hörn som inte kan nås. Tillgänglighetsgränsen kan bestämmas utifrån de kanter i trädet av kortaste vägar vars starthörn kan nås men vars sluthörn inte kan nås."
+    },
+    "readback": {
+      "other": "Det är svårare att avgränsa tillgänglighetsområdet. Den nedre gränsen utgörs av hörn som fortfarande kan nås och den övre av hörn som inte kan nås. Gränsen kan bestämmas med de kanter i det kortaste vägträdet vars starthörn kan nås men vars sluthörn inte kan nås."
     }
   },
   {
@@ -113161,6 +113169,54 @@
     },
     "readback": {
       "other": "``criterionNum`` --- index för den kantegenskap som ska användas (räknat från 0)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:33b8b13b6f68028134ce778660df36a5:l:sv",
+    "source": {
+      "other": "Use this code only as an example, it creates a lot of :class:`QgsRubberBand <qgis.gui.QgsRubberBand>` objects and may be slow on large datasets."
+    },
+    "old": {
+      "other": "Använd koden enbart som exempel. Den skapar många :class:`QgsRubberBand <qgis.gui.QgsRubberBand>`-objekt och kan gå långsamt för stora datamängder."
+    },
+    "readback": {
+      "other": "Använd koden enbart som exempel. Den skapar många :class:`QgsRubberBand <qgis.gui.QgsRubberBand>`-objekt och kan gå långsamt för stora datamängder."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:6a1da49cd26d37c104ee0d7af12a1184:l:sv",
+    "source": {
+      "other": "To find the optimal path between two points the following approach is used. Both points (start A and end B) are \"tied\" to the graph when it is built. Then using the :meth:`shortestTree() <qgis.analysis.QgsGraphAnalyzer.shortestTree>` or :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` method we build the shortest path tree with root in the start point A. In the same tree we also find the end point B and start to walk through the tree from point B to point A. The whole algorithm can be written as:"
+    },
+    "old": {
+      "other": "För att hitta den optimala vägen mellan två punkter knyter vi startpunkten A och slutpunkten B till grafen när den byggs. Med metoden :meth:`shortestTree() <qgis.analysis.QgsGraphAnalyzer.shortestTree>` eller :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` bygger vi sedan det kortaste vägträdet med A som rot. I trädet hittar vi B och följer kanterna tillbaka till A. Hela algoritmen kan skrivas så här:"
+    },
+    "readback": {
+      "other": "För att hitta den optimala vägen mellan två punkter knyter vi startpunkten A och slutpunkten B till grafen när den byggs. Med metoden :meth:`shortestTree() <qgis.analysis.QgsGraphAnalyzer.shortestTree>` eller :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` bygger vi sedan det kortaste vägträdet med A som rot. I trädet hittar vi B och följer kanterna tillbaka till A. Hela algoritmen kan skrivas så här:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:8660420932bf9fcad8a413cbb21e92fa:l:sv",
+    "source": {
+      "other": "More clearly this can be shown with the following example: \"There is a fire station. Which parts of city can a fire truck reach in 5 minutes? 10 minutes? 15 minutes?\". Answers to these questions are fire station's areas of availability."
+    },
+    "old": {
+      "other": "Detta kan tydliggöras med följande exempel: \"Det finns en brandstation. Vilka delar av staden kan en brandbil nå på 5 minuter? 10 minuter? 15 minuter?\". Svaren på dessa frågor är brandstationens tillgänglighetsområden."
+    },
+    "readback": {
+      "other": "Ett exempel är en brandstation. Vilka delar av staden kan en brandbil nå på 5 minuter? På 10 minuter? På 15 minuter? Svaren anger brandstationens tillgänglighetsområden."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:6982abaf8eccd422b2a8f5924cb557e6:l:sv",
+    "source": {
+      "other": "To find the areas of availability we can use the :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` method of the :class:`QgsGraphAnalyzer <qgis.analysis.QgsGraphAnalyzer>` class. It is enough to compare the elements of the cost array with a predefined value. If cost[i] is less than or equal to a predefined value, then vertex i is inside the area of availability, otherwise it is outside."
+    },
+    "old": {
+      "other": "För att hitta områden med tillgänglighet kan vi använda metoden :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` i klassen :class:`QgsGraphAnalyzer <qgis.analysis.QgsGraphAnalyzer>`. Det räcker att jämföra elementen i kostnadsarrayen med ett fördefinierat värde. Om cost[i] är mindre än eller lika med ett fördefinierat värde, ligger vertex i inom tillgänglighetsområdet, annars ligger det utanför."
+    },
+    "readback": {
+      "other": "För att hitta tillgänglighetsområdena kan vi använda metoden :meth:`dijkstra() <qgis.analysis.QgsGraphAnalyzer.dijkstra>` i klassen :class:`QgsGraphAnalyzer <qgis.analysis.QgsGraphAnalyzer>`. Jämför elementen i kostnadsarrayen med ett fördefinierat värde. Om cost[i] är mindre än eller lika med värdet ligger hörn i inom tillgänglighetsområdet, annars utanför."
     }
   }
 ]
