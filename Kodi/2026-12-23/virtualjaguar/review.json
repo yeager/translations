@@ -1,0 +1,92 @@
+[
+  {
+    "id": 13609606,
+    "context": "#30402",
+    "source": "Analog Dead Zone (X)",
+    "target": "Analog dödzon (X)"
+  },
+  {
+    "id": 13609607,
+    "context": "#30403",
+    "source": "Analog Dead Zone (Y)",
+    "target": "Analog dödzon (Y)"
+  },
+  {
+    "id": 13609608,
+    "context": "#30404",
+    "source": "Analog Offset (X)",
+    "target": "Analog förskjutning (X)"
+  },
+  {
+    "id": 13609609,
+    "context": "#30405",
+    "source": "Analog Offset (Y)",
+    "target": "Analog förskjutning (Y)"
+  },
+  {
+    "id": 13609610,
+    "context": "#30406",
+    "source": "Analog Response Curve (X)",
+    "target": "Analog responskurva (X)"
+  },
+  {
+    "id": 13609611,
+    "context": "#30407",
+    "source": "Analog Response Curve (Y)",
+    "target": "Analog responskurva (Y)"
+  },
+  {
+    "id": 13609645,
+    "context": "#30441",
+    "source": "Skip blits whose inputs are provably unchanged since an identical earlier blit (some titles re-render the same scene every engine cycle while the player is idle). Output is bit-identical by construction. Enabled per title via the enhancement database; not available for CD content. 'Verify' never skips -- it runs every would-be skip and logs any divergence, for validating new titles.",
+    "target": "Hoppa över blit-operationer vars data bevisligen är oförändrade sedan en identisk tidigare operation. Vissa spel ritar om samma scen varje motorkörning när spelaren är inaktiv. Utdata är bitidentiska. Aktiveras per spel via förbättringsdatabasen och är inte tillgängligt för CD-innehåll. 'Verify' hoppar aldrig över något utan kör alla operationer som skulle ha hoppats över och loggar avvikelser för att validera nya spel."
+  },
+  {
+    "id": 13916667,
+    "context": "#30442",
+    "source": "GameDrive SD Card Timing (Developers)",
+    "target": "GameDrive SD-kortstiming (utvecklare)"
+  },
+  {
+    "id": 13916668,
+    "context": "#30443",
+    "source": "For homebrew developers: make the GameDrive's SD card calls take as long as they do on a console (measured on an NTSC Jaguar: a read costs about 1 ms a call plus 3.3 us a byte, some 300 KB a second; a seek 3.7 ms; an open 7 ms). Off, they complete at once, so a program that reads the card while it runs looks faster here than it is. Interrupts run during a call, as on the console. Takes effect when the program next installs the GameDrive BIOS, normally at its start.",
+    "target": "För utvecklare av hembryggd programvara: låt GameDrives SD-kortsanrop ta lika lång tid som på konsolen. På en NTSC Jaguar tar en läsning cirka 1 ms per anrop plus 3,3 µs per byte, ungefär 300 KB/s. En sökning tar 3,7 ms och en öppning 7 ms. När funktionen är avstängd slutförs anropen genast, så program som läser kortet under körning verkar snabbare här än på konsolen. Avbrott körs under anropet precis som på konsolen. Börjar gälla nästa gång programmet installerar GameDrive-BIOS, normalt vid start."
+  },
+  {
+    "id": 13916669,
+    "context": "#30444",
+    "source": "Hardware Hazard Checks (Developers)",
+    "target": "Kontroll av maskinvarurisker (utvecklare)"
+  },
+  {
+    "id": 13916670,
+    "context": "#30445",
+    "source": "For homebrew developers: watch for code the Atari documentation says is unreliable on a real console, which this core otherwise runs cleanly. 'Warn' logs each place once and changes nothing. 'Strict' also makes it fail the way the console can, so a hazard shows up here instead of only on hardware. Checked now: a GPU/DSP flags store in the delay slot of a taken jump that switches the register bank (the branch target can run in the old bank; JTRM v8 p.140), an indexed load/store in a jump's delay slot with interrupts enabled (warned only), and GameDrive calls the real cartridge hangs on (a read into a buffer not on a 4-byte boundary, a read past the end of a file, a sixth open file, a second debug string with nothing reading the USB port). Leave Off for playing games.",
+    "target": "För utvecklare av hembryggd programvara: upptäck kod som Atari-dokumentationen beskriver som opålitlig på en riktig konsol men som denna kärna annars kör utan problem. 'Warn' loggar varje plats en gång utan att ändra något. 'Strict' får dessutom koden att misslyckas så som den kan på konsolen, så att risken syns här. Kontrolleras nu: lagring av GPU/DSP-flaggor i fördröjningsplatsen för ett taget hopp som byter registerbank (målet kan köras i den gamla banken, JTRM v8 s. 140), indexerad läsning/lagring i ett hopps fördröjningsplats med avbrott aktiverade (endast varning) samt GameDrive-anrop som får den riktiga kassetten att hänga sig (läsning till en buffert som inte är fyrabytesjusterad, läsning förbi filslutet, en sjätte öppen fil eller en andra felsökningssträng utan att något läser USB-porten). Låt vara Off när du spelar."
+  },
+  {
+    "id": 13916671,
+    "context": "#30446",
+    "source": "Warn",
+    "target": "Varna"
+  },
+  {
+    "id": 13916672,
+    "context": "#30447",
+    "source": "Strict",
+    "target": "Strikt"
+  },
+  {
+    "id": 13916673,
+    "context": "#30448",
+    "source": "Charge the GPU and 68000 realistic DRAM access time once they leave their local buses, pacing hardware-timed games (Doom-class) closer to real hardware. Each processor pays only its own costs, so relative CPU/GPU timing is preserved. Still being calibrated. 'Measured' uses 68000 bus and Object Processor costs fitted to a real NTSC Jaguar (jaguar-hw-probe). Switches off DSP Idle-Loop Fast-Forward while enabled.",
+    "target": "Ge GPU:n och 68000 realistiska DRAM-åtkomsttider när de lämnar sina lokala bussar, så att maskinvarutajmade spel (av Doom-typ) körs närmare verklig hastighet. Varje processor belastas bara med sina egna kostnader, så den relativa CPU/GPU-timingen bevaras. Kalibreringen pågår. 'Measured' använder kostnader för 68000-bussen och bildprocessorn som anpassats till en riktig NTSC Jaguar (jaguar-hw-probe). Inaktiverar DSP Idle-Loop Fast-Forward medan detta är aktiverat."
+  },
+  {
+    "id": 13916674,
+    "context": "#30449",
+    "source": "Measured (real Jaguar)",
+    "target": "Uppmätt (riktig Jaguar)"
+  }
+]
