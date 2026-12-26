@@ -14718,9 +14718,11 @@
     "source": {
       "other": "To create a new authentication configuration:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Så här skapar du en ny autentiseringskonfiguration."
+    },
+    "readback": {
+      "other": "Så här skapar du en ny autentiseringskonfiguration"
     }
   },
   {
@@ -14728,9 +14730,11 @@
     "source": {
       "other": "Press the |symbologyAdd| :sup:`Add a new authentication configuration`"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Tryck på |symbologyAdd| :sup:`Add a new authentication configuration`."
+    },
+    "readback": {
+      "other": "Tryck på |symbologyAdd| :sup:`Lägg till en ny autentiseringskonfiguration`"
     }
   },
   {
@@ -126703,6 +126707,102 @@
     },
     "readback": {
       "other": "Det enda sättet att konfigurera en egen autentiseringsdatabas är att ange anslutningens URI i miljövariabeln ``QGIS_AUTH_DB_URI``. URI:n har formen ``driver://username:password@hostname:port/database?options``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:6095c6c11135a45e8fba651a31de0626:l:sv",
+    "source": {
+      "other": "``options`` are the options to pass to the driver, e.g. ``sslmode=require`` for PostgreSQL"
+    },
+    "old": {
+      "other": "``options`` är alternativen som ska skickas till drivrutinen, t.ex. ``sslmode = require`` för PostgreSQL"
+    },
+    "readback": {
+      "other": "``options`` är alternativen som skickas till drivrutinen, till exempel ``sslmode=require`` för PostgreSQL"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:46e39c39a937912bccd896c9373f7bcf:l:sv",
+    "source": {
+      "other": "The ``schema`` can be specified in the URI options, e.g. ``QPSQL://username:password@hostname:port/database?schema=schema_name``"
+    },
+    "old": {
+      "other": "Schemat kan anges i URI-alternativen, t.ex. ``QPSQL://användarnamn:lösenord@hostname:port/database?schema=schema_name``"
+    },
+    "readback": {
+      "other": "Schemat (``schema``) kan anges i URI-alternativen, till exempel ``QPSQL://username:password@hostname:port/database?schema=schema_name``"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:d83cebb432b5c676ef2099d9470b64a8:l:sv",
+    "source": {
+      "other": "Any database not based on SQLite is considered to be read-only (this can be changed by Python plugins if necessary)."
+    },
+    "old": {
+      "other": "Alla databaser som inte är baserade på SQLite anses vara skrivskyddade (detta kan ändras av Python-tillägg vid behov)."
+    },
+    "readback": {
+      "other": "Alla databaser som inte bygger på SQLite betraktas som skrivskyddade (detta kan ändras av Python-insticksmoduler vid behov)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:10010cab2ecf8329bd29098f1d10510a:l:sv",
+    "source": {
+      "other": "The system is also designed to allow for multiple authentication databases to be used but there is currently no user facing interface to manage multiple credential storages so its usage requires manual configuration and management, typically from a Python plugin."
+    },
+    "old": {
+      "other": "Systemet är också utformat för att möjliggöra användning av flera autentiseringsdatabaser, men det finns för närvarande inget användargränssnitt för att hantera lagring av flera autentiseringsuppgifter, så användningen kräver manuell konfiguration och hantering, vanligtvis från ett Python-plugin."
+    },
+    "readback": {
+      "other": "Systemet är också utformat för att kunna använda flera autentiseringsdatabaser, men det finns för närvarande inget användargränssnitt för att hantera flera lagringsplatser för autentiseringsuppgifter. Användningen kräver därför manuell konfiguration och hantering, vanligen från en Python-insticksmodul."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:ef52b4c637ff422eb68578121890dcc0:l:sv",
+    "source": {
+      "other": "To store or access sensitive information within the database, a user must define a `master password`. A new master password is requested and verified when initially storing any encrypted data to the database. When sensitive information is accessed, the user is prompted for the master password. The password is then cached for the remainder of the session (until application is quit), unless the user manually chooses an action to clear its cached value. Some instances of using the authentication system do not require input of the master password, such as when selecting an existing authentication configuration, or applying a configuration to a server configuration (such as when adding a WMS layer)."
+    },
+    "old": {
+      "other": "För att lagra eller få tillgång till känslig information i databasen måste användaren definiera ett \"huvudlösenord\". Ett nytt huvudlösenord begärs och verifieras när krypterade data första gången lagras i databasen. Vid åtkomst till känslig information uppmanas användaren att ange huvudlösenordet. Lösenordet cachelagras sedan under resten av sessionen (tills programmet avslutas), såvida inte användaren manuellt väljer en åtgärd för att rensa det cachelagrade värdet. Vid vissa tillfällen då autentiseringssystemet används krävs inte att huvudlösenordet anges, t.ex. när en befintlig autentiseringskonfiguration väljs eller när en konfiguration tillämpas på en serverkonfiguration (t.ex. när ett WMS-lager läggs till)."
+    },
+    "readback": {
+      "other": "För att lagra eller komma åt känslig information i databasen måste användaren ange ett `huvudlösenord`. Ett nytt huvudlösenord efterfrågas och verifieras när krypterade data först lagras i databasen. När känslig information nås uppmanas användaren att ange huvudlösenordet. Lösenordet cachelagras sedan under resten av sessionen (tills programmet avslutas), om inte användaren väljer att rensa det cachelagrade värdet. I vissa fall krävs inget huvudlösenord, till exempel när en befintlig autentiseringskonfiguration väljs eller tillämpas på en serverkonfiguration (som när ett WMS-lager läggs till)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:1d1aacadf04d9c7b8b20727436c9627f:l:sv",
+    "source": {
+      "other": "Once set, the master password can be reset; the current master password will be needed prior to resetting. During this process, there is an option to generate a complete backup of the current database."
+    },
+    "old": {
+      "other": "När huvudlösenordet har ställts in kan det återställas; det aktuella huvudlösenordet måste anges innan återställningen kan göras. Under denna process finns det möjlighet att generera en fullständig säkerhetskopia av den aktuella databasen."
+    },
+    "readback": {
+      "other": "När huvudlösenordet har ställts in kan det återställas. Det nuvarande huvudlösenordet måste anges före återställningen. Under processen går det att skapa en fullständig säkerhetskopia av den aktuella databasen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:5dd8ae22932f6d69be71ebe66aa88d39:l:sv",
+    "source": {
+      "other": "If a user inputs their existing password incorrectly three times, the dialog will offer to erase the database."
+    },
+    "old": {
+      "other": "Om en användare skriver in sitt befintliga lösenord felaktigt tre gånger kommer dialogrutan att erbjuda sig att radera databasen."
+    },
+    "readback": {
+      "other": "Om en användare anger sitt befintliga lösenord felaktigt tre gånger erbjuder dialogrutan att radera databasen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b934bb9a4e50d29d666ccfdde902b660:s:237b1683acdc04660438e2d17b5ec1f5:l:sv",
+    "source": {
+      "other": "Configurations editor"
+    },
+    "old": {
+      "other": "Redaktör för konfigurationer"
+    },
+    "readback": {
+      "other": "Konfigurationsredigeraren"
     }
   }
 ]
