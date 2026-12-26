@@ -182,6 +182,14 @@ msgstr ""
 msgid "Chart implementation"
 msgstr "Diagramimplementering"
 
+#: ../phpmyadmin/docs/charts.rst:27
+msgid ""
+"Charts in phpMyAdmin are drawn using the `Chart.js "
+"<https://www.chartjs.org/>`_ library."
+msgstr ""
+"Diagrammen i phpMyAdmin ritas med biblioteket `Chart.js "
+"<https://www.chartjs.org/>`_."
+
 #: ../phpmyadmin/docs/charts.rst:30 ../phpmyadmin/docs/config.rst:3932
 msgid "Examples"
 msgstr "Exempel"
@@ -657,6 +665,27 @@ msgstr ""
 " blocket eller de delar som behövs. Du behöver bara ange de inställningar du"
 " vill ändra."
 
+#: ../phpmyadmin/docs/config.rst:239
+msgid ""
+"The :config:option:`$cfg['Servers']` array starts with "
+"``$cfg['Servers'][1]``. Do not use ``$cfg['Servers'][0]``. If you want more "
+"than one server, just copy following section (including ``$i`` increment) "
+"several times. There is no need to define full server array, just define "
+"values you need to change."
+msgstr ""
+"Arrayen :config:option:`$cfg['Servers']` börjar med ``$cfg['Servers'][1]``. "
+"Använd inte ``$cfg['Servers'][0]``. Om du vill ha fler än en server kopierar"
+" du följande avsnitt flera gånger, inklusive ökningen av ``$i``. Du behöver "
+"inte definiera hela serverarrayen, bara de värden du vill ändra."
+
+#: ../phpmyadmin/docs/config.rst:250
+msgid ""
+"The hostname or :term:`IP` address of your ``$i``-th MySQL-server. E.g. "
+"``localhost``."
+msgstr ""
+"Värdnamnet eller :term:`IP`-adressen för MySQL-servern med index ``$i``, "
+"till exempel ``localhost``."
+
 #: ../phpmyadmin/docs/config.rst:257
 msgid "IPv6 address, e.g. ``2001:cdba:0000:0000:0000:0000:3257:9652``"
 msgstr "IPv6-adress, till exempel ``2001:cdba:0000:0000:0000:0000:3257:9652``"
@@ -683,6 +712,14 @@ msgid ""
 msgstr ""
 ":config:option:`$cfg['Servers'][$i]['port']`, "
 "<https://dev.mysql.com/doc/refman/8.0/en/connecting.html>"
+
+#: ../phpmyadmin/docs/config.rst:279
+msgid ""
+"The port-number of your ``$i``-th MySQL-server. Default is 3306 (leave "
+"blank)."
+msgstr ""
+"Portnumret för MySQL-servern med index ``$i``. Standardvärdet är 3306 om du "
+"lämnar fältet tomt."
 
 #: ../phpmyadmin/docs/config.rst:291 ../phpmyadmin/docs/config.rst:311
 msgid ""
@@ -951,6 +988,14 @@ msgstr ""
 "Autentiseringsläget 'signon' (``$auth_type = 'signon'``) låter dig logga in "
 "med förberedda PHP-sessionsdata eller med ett angivet PHP-skript."
 
+#: ../phpmyadmin/docs/config.rst:641
+msgid ""
+"This setting was named ``$cfg['Servers'][$i]['auth_feebee_config']`` and was"
+" renamed before the `3.0.0.0` release."
+msgstr ""
+"Inställningen hette tidigare ``$cfg['Servers'][$i]['auth_feebee_config']`` "
+"och fick ett nytt namn före version `3.0.0.0`."
+
 #: ../phpmyadmin/docs/config.rst:645
 msgid ""
 "This setting was removed because their servers are no longer working and it "
@@ -974,6 +1019,18 @@ msgid ""
 msgstr ""
 "Namnet på filen med Swekey-id:n och inloggningsnamn för maskinvarubaserad "
 "autentisering. Lämna tomt för att inaktivera funktionen."
+
+#: ../phpmyadmin/docs/config.rst:665
+msgid ""
+"When using :config:option:`$cfg['Servers'][$i]['auth_type']` set to "
+"``'config'``, this is the user/password-pair which phpMyAdmin will use to "
+"connect to the MySQL server. This user/password pair is not needed when "
+":term:`HTTP` or cookie authentication is used and should be empty."
+msgstr ""
+"När :config:option:`$cfg['Servers'][$i]['auth_type']` är satt till "
+"``'config'`` är detta det användarnamn och lösenord som phpMyAdmin använder "
+"för att ansluta till MySQL-servern. Vid :term:`HTTP`- eller cookie-"
+"autentisering behövs inte dessa uppgifter och de bör lämnas tomma."
 
 #: ../phpmyadmin/docs/config.rst:679
 msgid "This setting was removed as it can produce unexpected results."
@@ -1041,6 +1098,36 @@ msgid ""
 msgstr ""
 "Du kan inaktivera funktionen genom att sätta konfigurationen till ``false``."
 
+#: ../phpmyadmin/docs/config.rst:822
+msgid ""
+"display in an optional tool-tip the \"display column\" when browsing the "
+"master table, if you move the mouse to a column containing a foreign key "
+"(use also the ``table_info`` table); (see :ref:`faqdisplay`)"
+msgstr ""
+"visa den ”visade kolumnen” i ett valfritt verktygstips när du bläddrar i "
+"huvudtabellen och för muspekaren över en kolumn med en främmande nyckel "
+"(använder även tabellen ``table_info``), se :ref:`faqdisplay`"
+
+#: ../phpmyadmin/docs/config.rst:830
+msgid ""
+"enable you to get a :term:`PDF` schema of your database (also uses the "
+"``table_coords`` table)."
+msgstr ""
+"gör det möjligt att få ett :term:`PDF`-schema över databasen (använder även "
+"tabellen ``table_coords``)."
+
+#: ../phpmyadmin/docs/config.rst:859
+msgid ""
+"Since release 2.3.0 you can describe, in a special ``table_info`` table, "
+"which column is to be displayed as a tool-tip when moving the cursor over "
+"the corresponding key. This configuration variable will hold the name of "
+"this special table. To allow the usage of this functionality:"
+msgstr ""
+"Sedan version 2.3.0 kan du i en särskild tabell, ``table_info``, ange vilken"
+" kolumn som ska visas i ett verktygstips när du för pekaren över motsvarande"
+" nyckel. Den här konfigurationsvariabeln innehåller namnet på den särskilda "
+"tabellen. För att använda funktionen:"
+
 #: ../phpmyadmin/docs/config.rst:882
 msgid ""
 "The designer feature can save your page layout; by pressing the \"Save "
@@ -1056,6 +1143,23 @@ msgstr ""
 " i den här tabellen. Tabellen behövs också för export av relationer till "
 "PDF. Se :config:option:`$cfg['Servers'][$i]['pdf\\_pages']` för mer "
 "information."
+
+#: ../phpmyadmin/docs/config.rst:895
+msgid ""
+"Since release 2.3.0 you can have phpMyAdmin create :term:`PDF` pages showing"
+" the relations between your tables. Further, the designer interface permits "
+"visually managing the relations. To do this it needs two tables "
+"\"``pdf_pages``\" (storing information about the available :term:`PDF` "
+"pages) and \"``table_coords``\" (storing coordinates where each table will "
+"be placed on a :term:`PDF` schema output).  You must be using the "
+"\"relation\" feature."
+msgstr ""
+"Sedan version 2.3.0 kan phpMyAdmin skapa :term:`PDF`-sidor som visar "
+"relationerna mellan tabellerna. I designerns gränssnitt kan du också hantera"
+" relationerna visuellt. Det kräver två tabeller, ”``pdf_pages``” med "
+"information om tillgängliga :term:`PDF`-sidor och ”``table_coords``” med "
+"koordinaterna för varje tabells placering i ett :term:`PDF`-schema. Du måste"
+" använda relationsfunktionen."
 
 #: ../phpmyadmin/docs/config.rst:909 ../phpmyadmin/docs/config.rst:1130
 msgid ""
@@ -1092,6 +1196,61 @@ msgstr ""
 "för konfigurationslagring och ta bort "
 ":config:option:`$cfg['Servers'][$i]['designer\\_coords']` från "
 "konfigurationsfilen."
+
+#: ../phpmyadmin/docs/config.rst:949
+msgid ""
+"Also new in release 2.5.0 is a MIME- transformation system which is also "
+"based on the following table structure. See :ref:`transformations` for "
+"further information. To use the MIME- transformation system, your "
+"``column_info`` table has to have the three new columns ``'mimetype'``, "
+"``'transformation'``, ``'transformation_options'``."
+msgstr ""
+"I version 2.5.0 tillkom också ett transformationssystem för MIME-typer som "
+"bygger på följande tabellstruktur. Se :ref:`transformations` för mer "
+"information. För att använda systemet måste tabellen ``column_info`` ha de "
+"tre nya kolumnerna ``'mimetype'``, ``'transformation'`` och "
+"``'transformation_options'``."
+
+#: ../phpmyadmin/docs/config.rst:955
+msgid ""
+"Starting with release 4.3.0, a new input-oriented transformation system has "
+"been introduced. Also, backward compatibility code used in the old "
+"transformations system was removed. As a result, an update to "
+"``column_info`` table is necessary for previous transformations and the new "
+"input-oriented transformation system to work. phpMyAdmin will upgrade it "
+"automatically for you by analyzing your current ``column_info`` table "
+"structure. However, if something goes wrong with the auto-upgrade then you "
+"can use the SQL script found in "
+"``./resources/sql/upgrade_column_info_4_3_0+.sql`` to upgrade it manually."
+msgstr ""
+"Från version 4.3.0 finns ett nytt inmatningsorienterat "
+"transformationssystem. Koden för bakåtkompatibilitet med det gamla systemet "
+"har också tagits bort. Tabellen ``column_info`` måste därför uppdateras för "
+"att tidigare transformationer och det nya systemet ska fungera. phpMyAdmin "
+"uppgraderar tabellen automatiskt genom att analysera den nuvarande "
+"strukturen i ``column_info``. Om den automatiska uppgraderingen misslyckas "
+"kan du uppgradera manuellt med SQL-skriptet i "
+"``./resources/sql/upgrade_column_info_4_3_0+.sql``."
+
+#: ../phpmyadmin/docs/config.rst:970
+msgid ""
+"to update your PRE-2.5.0 ``column_comments`` table use this:  and remember "
+"that the Variable in :file:`config.inc.php` has been renamed from "
+":samp:`$cfg['Servers'][$i]['column\\_comments']` to "
+":config:option:`$cfg['Servers'][$i]['column\\_info']`"
+msgstr ""
+"uppdatera tabellen ``column_comments`` från före 2.5.0 med följande och kom "
+"ihåg att variabeln i :file:`config.inc.php` har bytt namn från "
+":samp:`$cfg['Servers'][$i]['column\\\\_comments']` till "
+":config:option:`$cfg['Servers'][$i]['column\\\\_info']`"
+
+#: ../phpmyadmin/docs/config.rst:981
+msgid ""
+"to update your PRE-4.3.0 ``column_info`` table manually use this "
+"``./resources/sql/upgrade_column_info_4_3_0+.sql`` SQL script."
+msgstr ""
+"uppdatera tabellen ``column_info`` från före 4.3.0 manuellt med SQL-skriptet"
+" ``./resources/sql/upgrade_column_info_4_3_0+.sql``."
 
 #: ../phpmyadmin/docs/config.rst:988
 msgid ""
@@ -1263,6 +1422,16 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:3070 ../phpmyadmin/docs/config.rst:3637
 msgid "``[]``"
 msgstr "``[]``"
+
+#: ../phpmyadmin/docs/config.rst:1434
+msgid ""
+"There are a few shortcuts you can use in the *ipmask* field as well (please "
+"note that those containing ``SERVER_ADDRESS`` might not be available on all "
+"webservers):"
+msgstr ""
+"Det finns också några kortformer som du kan använda i fältet *ipmask*. "
+"Observera att de som innehåller ``SERVER_ADDRESS`` kanske inte är "
+"tillgängliga på alla webbservrar:"
 
 #: ../phpmyadmin/docs/config.rst:1451
 msgid "For the :term:`IP Address` matching system, the following work:"
@@ -1835,6 +2004,14 @@ msgstr ""
 "Anger om diskutrymmesanvändning och statistik om databaser och tabeller ska "
 "visas."
 
+#: ../phpmyadmin/docs/config.rst:2445
+msgid ""
+"Defines whether to display detailed server information on main page. "
+"Possible values are:"
+msgstr ""
+"Anger om detaljerad serverinformation ska visas på huvudsidan. Möjliga "
+"värden är:"
+
 #: ../phpmyadmin/docs/config.rst:2448
 msgid "``true`` to show all server information"
 msgstr "``true`` visar all serverinformation"
@@ -1843,6 +2020,14 @@ msgstr "``true`` visar all serverinformation"
 msgid "``false`` to hide server information"
 msgstr "``false`` döljer serverinformation"
 
+#: ../phpmyadmin/docs/config.rst:2450
+msgid "``'database-server'`` to show only database server information"
+msgstr "``'database-server'`` för att bara visa information om databasservern"
+
+#: ../phpmyadmin/docs/config.rst:2451
+msgid "``'web-server'`` to show only web server information"
+msgstr "``'web-server'`` för att bara visa information om webbservern"
+
 #: ../phpmyadmin/docs/config.rst:2453
 msgid ""
 "You can additionally hide more information by using "
@@ -1850,6 +2035,11 @@ msgid ""
 msgstr ""
 "Du kan dessutom dölja mer information med "
 ":config:option:`$cfg['Servers'][$i]['verbose']`."
+
+#: ../phpmyadmin/docs/config.rst:2456
+msgid "Added ``'database-server'`` and ``'web-server'`` options."
+msgstr ""
+"Alternativen ``'database-server'`` och ``'web-server'`` har lagts till."
 
 #: ../phpmyadmin/docs/config.rst:2464
 msgid ""
@@ -2848,6 +3038,10 @@ msgstr "`Utvecklarhandbok för hCaptcha <https://docs.hcaptcha.com/>`_"
 msgid "reCaptcha using Turnstile"
 msgstr "reCaptcha med Turnstile"
 
+#: ../phpmyadmin/docs/config.rst:4134
+msgid "`Cloudflare Dashboard <https://dash.cloudflare.com/>`_"
+msgstr "`Cloudflares kontrollpanel <https://dash.cloudflare.com/>`_"
+
 #: ../phpmyadmin/docs/config.rst:4135
 msgid ""
 "`Turnstile Developer Guide <https://developers.cloudflare.com/turnstile/get-"
@@ -2919,6 +3113,17 @@ msgid ""
 msgstr ""
 "phpMyAdmin innehåller flera tredjepartsbibliotek som omfattas av sina "
 "respektive licenser."
+
+#: ../phpmyadmin/docs/copyright.rst:37
+msgid ""
+"jQuery's license, which is where we got the files under "
+"public/js/vendor/jquery/ is (MIT|GPL), a copy of each license is available "
+"in this repository (GPL is available as LICENSE, MIT as "
+"public/js/vendor/jquery/MIT-LICENSE.txt)."
+msgstr ""
+"Licensen för jQuery, som filerna under public/js/vendor/jquery/ kommer från,"
+" är (MIT|GPL). En kopia av varje licens finns i det här arkivet. GPL finns "
+"som LICENSE och MIT som public/js/vendor/jquery/MIT-LICENSE.txt."
 
 #: ../phpmyadmin/docs/copyright.rst:41
 msgid ""
@@ -6258,6 +6463,10 @@ msgid ""
 msgstr ""
 "Eventuella oanvända teman i :file:`./public/themes/` utom standardtemat "
 "`pmahomme`."
+
+#: ../phpmyadmin/docs/faq.rst:692
+msgid ":file:`./app/language_stats.inc.php` (translation statistics)"
+msgstr ":file:`./app/language_stats.inc.php` (översättningsstatistik)"
 
 #: ../phpmyadmin/docs/faq.rst:694
 msgid ":file:`./setup/` (setup script)"
@@ -13071,6 +13280,19 @@ msgstr ""
 msgid "Zero configuration"
 msgstr "Ingen konfiguration"
 
+#: ../phpmyadmin/docs/setup.rst:927
+msgid ""
+"In many cases, this database structure can be automatically created and "
+"configured. This is called “Zero Configuration” mode and can be particularly"
+" useful in shared hosting situations. “ZeroConf” mode is on by default, to "
+"disable set :config:option:`$cfg['ZeroConf']` to false."
+msgstr ""
+"I många fall kan den här databasstrukturen skapas och konfigureras "
+"automatiskt. Det kallas läget ”Zero Configuration” och kan vara särskilt "
+"användbart vid delad webbhotellstjänst. ”ZeroConf” är aktiverat som "
+"standard. Inaktivera det genom att sätta :config:option:`$cfg['ZeroConf']` "
+"till false."
+
 # 4e7857305bda497ba90c53a49764ad04
 #: ../phpmyadmin/docs/setup.rst:932
 msgid ""
@@ -14146,6 +14368,22 @@ msgstr ""
 "Name]TransformationsPlugin``. Alla metoder som en "
 "transformationsinsticksmodul måste implementera är följande:"
 
+#: ../phpmyadmin/docs/transformations.rst:136
+msgid ""
+"Please see the :file:`src/Plugins/Transformations/TEMPLATE` and "
+":file:`src/Plugins/Transformations/TEMPLATE\\_ABSTRACT` files for adding "
+"your own transformation plug-in. You can also generate a new transformation "
+"plug-in (with or without the abstract transformation class), by using "
+":file:`bin/transformations_generator_plugin.sh` or "
+":file:`bin/transformations_generator_main_class.sh`."
+msgstr ""
+"Se filerna :file:`src/Plugins/Transformations/TEMPLATE` och "
+":file:`src/Plugins/Transformations/TEMPLATE\\\\_ABSTRACT` för att lägga till"
+" en egen transformationsinsticksmodul. Du kan också skapa en ny sådan "
+"insticksmodul med eller utan den abstrakta transformationsklassen genom att "
+"använda :file:`bin/transformations_generator_plugin.sh` eller "
+":file:`bin/transformations_generator_main_class.sh`."
+
 #: ../phpmyadmin/docs/transformations.rst:150
 msgid ""
 "**$meta** - Contains an object with information about your column. The data "
@@ -14306,6 +14544,14 @@ msgstr ""
 "andra programpaket, till exempel Linux-distributioner eller paket som "
 "innehåller både webbserver och MySQL-server."
 
+#: ../phpmyadmin/docs/vendors.rst:9
+msgid ""
+"Generally, you can customize some basic aspects (paths to some files and "
+"behavior) in :file:`app/vendor_config.php`."
+msgstr ""
+"I :file:`app/vendor_config.php` kan du anpassa vissa grundläggande saker, "
+"till exempel sökvägar till filer och beteendet."
+
 #: ../phpmyadmin/docs/vendors.rst:12
 msgid ""
 "For example, if you want setup script to generate a config file in var, "
@@ -14338,6 +14584,10 @@ msgstr ""
 #: ../phpmyadmin/docs/vendors.rst:25
 msgid "Currently known list of external libraries:"
 msgstr "För närvarande kända externa bibliotek:"
+
+#: ../phpmyadmin/docs/vendors.rst:27
+msgid "public/js/vendor"
+msgstr "public/js/vendor"
 
 #: ../phpmyadmin/docs/vendors.rst:28
 msgid "jQuery js framework libraries and various js libraries."
