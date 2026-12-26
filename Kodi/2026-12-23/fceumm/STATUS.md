@@ -1,8 +1,7 @@
-# Kodi fceumm
+# Kodi VICE fceumm
 
-Senaste tagg 0.0.1.70-Piers. Sex texter verifierade.
-Före 191/197 översatta, 0 fuzzy.
-Efter 197/197 översatta, 0 fuzzy.
-Ändringar verifierade via API och serverfil. msgfmt, l10n-lint utan GTK, hunspell och strukturkontroll körda.
+Granskade: 197. Ändrade översättningar: 0. Återläst och godkänt: 197.
 
-Granskade ändringar markerade som godkända i Weblate (state 30). Se approved-stats.json och approved-readback.json.
+Före: 197 översatta, 7 godkända. Efter: 197 översatta, 197 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.

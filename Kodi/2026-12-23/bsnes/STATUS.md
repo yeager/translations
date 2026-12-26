@@ -1,8 +1,7 @@
-# Kodi bsnes
+# Kodi VICE bsnes
 
-Senaste tagg 115.0.0.32-Piers. En ny text verifierad.
-Före 192/193 översatta, 0 fuzzy.
-Efter 193/193 översatta, 0 fuzzy.
-Ändringar verifierade via API och serverfil. msgfmt, l10n-lint utan GTK, hunspell och strukturkontroll körda.
+Granskade: 193. Ändrade översättningar: 3. Återläst och godkänt: 193.
 
-Granskade ändringar markerade som godkända i Weblate (state 30). Se approved-stats.json och approved-readback.json.
+Före: 193 översatta, 3 godkända. Efter: 193 översatta, 193 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.

@@ -1,3 +1,7 @@
-# Kodi gearsystem
-Senaste tagg 3.9.27.42-Piers, inga publicerade GitHub-releaser. 4 poster skickade och återlästa. Serverns PO matchar deltan. Statistik före och efter bifogas.
-msgfmt, strukturkontroll, l10n-lint utan GTK och hunspell körda.
+# Kodi VICE gearsystem
+
+Granskade: 111. Ändrade översättningar: 0. Återläst och godkänt: 111.
+
+Före: 111 översatta, 0 godkända. Efter: 111 översatta, 111 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.
