@@ -1,0 +1,4 @@
+# noosfero / noosfero, svenska
+
+Kontroll 2026-12-26. Delgranskning. Källfil, granskad fil, delta och serveråterläsning bifogas.
+Ingen publicerad release på GitLab hittades vid kontrollen. 2 333 ofärdiga före granskning, 130 ändrade och verifierade via API. Delta: msgfmt och l10n-lint utan fel. Hel fil: kvarvarande ofärdiga strängar ger lintfel. Hunspell körd, tekniska namn kan ge utslag. Fortsatt granskning återstår.
