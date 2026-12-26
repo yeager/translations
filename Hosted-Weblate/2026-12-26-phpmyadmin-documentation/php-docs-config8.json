@@ -1,0 +1,22 @@
+{
+"3641412":"Anger om SSL ska användas för att säkra anslutningen mellan phpMyAdmin och MySQL-servern.",
+"3641419":"Om certifikatverifieringen inaktiveras förlorar SSL-användningen sitt syfte. Anslutningen blir sårbar för man-in-the-middle-angrepp.",
+"3641421":"Autentiseringsläget 'config' (``$auth_type = 'config'``) är det traditionella sättet. Användarnamnet och lösenordet lagras i :file:`config.inc.php`.",
+"3641422":"Autentiseringsläget 'cookie' (``$auth_type = 'cookie'``) gör att du med hjälp av kakor kan logga in som valfri giltig MySQL-användare.",
+"3641423":"Autentiseringsläget 'signon' (``$auth_type = 'signon'``) låter dig logga in med förberedda PHP-sessionsdata eller med ett angivet PHP-skript.",
+"3641424":"Aktivera loggning av frågor och körtider till syslog. Kräver att :config:option:`$cfg['DBG']['sql']` är aktiverat.",
+"3641427":"Exempel på en konfigurationsfil som kan kopieras till :file:`config.inc.php` för att ge en grundläggande konfiguration. Den följer med phpMyAdmin som :file:`config.sample.inc.php`. Observera att den bara innehåller de vanligaste konfigurationsalternativen.",
+"3641428":"Använd inte kontrollanvändaren 'pma' om den ännu inte finns och använd inte 'pmapass' som lösenord.",
+"3641430":"Det här exemplet använder :file:`examples/signon.php` för att visa hur :ref:`auth_signon` fungerar:",
+"3641432":"Om du vill logga in automatiskt vid lokal åtkomst till phpMyAdmin men ange lösenord vid fjärråtkomst kan du använda följande kod:",
+"3641433":"Filtrering efter IP-adress är inte tillförlitlig över internet. Använd den bara för lokala adresser.",
+"3641437":"Problemet kan också bero på felaktiga sökvägar i :file:`php.ini` eller på att fel :file:`php.ini` används.",
+"3641438":"Kontrollera att tilläggsfilerna finns i katalogen som ``extension_dir`` anger och att motsvarande rader i :file:`php.ini` inte är utkommenterade. Med ``phpinfo()`` kan du kontrollera den aktuella konfigurationen:",
+"3641439":":file:`php.ini` kan läsas in från flera platser, särskilt i Windows. Kontrollera därför att du ändrar rätt fil. Om du använder Apache kan du ange en särskild sökväg för filen med direktivet ``PHPIniDir``:",
+"3641441":"Detta beror på att PHP-skripten inte känner till att webbplatsen använder https. Beroende på vilken webbserver du använder bör du konfigurera den så att PHP får veta vilken URL och vilket schema som används vid åtkomsten.",
+"3641442":"Om du använder Apache ska du till exempel se till att både ``SSLOptions`` och ``StdEnvVars`` är aktiverade i konfigurationen.",
+"3641444":"Felmeddelandet kan också vara :guilabel:`Error #2002 - The server is not responding (or the local MySQL server's socket is not correctly configured)`.",
+"3641445":"Först behöver du ta reda på vilken socket MySQL använder. Anslut till servern och gå till MySQL:s bin-katalog. Där bör det finnas en fil som heter *mysqladmin*. Skriv ``./mysqladmin variables`` för att få information om MySQL-servern, bland annat dess socket (till exempel */tmp/mysql.sock*). Du kan också fråga din internetleverantör efter anslutningsuppgifterna. Om du driver en egen server kan du ansluta med kommandoradsklienten 'mysql' och skriva 'status' för att se anslutningstypen och socketen eller portnumret.",
+"3641446":"Sedan behöver du ange att PHP ska använda denna socket. Du kan göra det för hela PHP i :file:`php.ini` eller enbart för phpMyAdmin i :file:`config.inc.php`. Till exempel: :config:option:`$cfg['Servers'][$i]['socket']`  Se också till att webbservern har behörighet att läsa filen.",
+"3641447":"Katalogen som anges av direktivet ``session.save_path`` i :file:`php.ini` finns inte eller är skrivskyddad. Detta kan orsakas av ett `fel i PHP-installationsprogrammet <https://bugs.php.net/bug.php?id=39842>`_."
+}

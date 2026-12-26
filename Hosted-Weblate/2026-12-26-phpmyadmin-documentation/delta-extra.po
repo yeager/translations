@@ -205,6 +205,14 @@ msgstr ""
 "Detta får bara effekt om :config:option:`$cfg['Servers'][$i]['host']` är "
 "satt till ``localhost``."
 
+#: ../phpmyadmin/docs/config.rst:319
+msgid ""
+"Whether to enable SSL for the connection between phpMyAdmin and the MySQL "
+"server to secure the connection."
+msgstr ""
+"Anger om SSL ska användas för att säkra anslutningen mellan phpMyAdmin och "
+"MySQL-servern."
+
 #: ../phpmyadmin/docs/config.rst:451
 msgid ""
 "If your PHP install uses the MySQL Native Driver (mysqlnd), your MySQL "
@@ -216,6 +224,39 @@ msgstr ""
 "är version 5.6 eller senare och SSL-certifikatet är självsignerat kan SSL-"
 "anslutningen misslyckas vid valideringen. Med värdet ``false`` inaktiveras "
 "valideringskontrollen."
+
+#: ../phpmyadmin/docs/config.rst:462
+msgid ""
+"Disabling the certificate verification defeats purpose of using SSL. This "
+"will make the connection vulnerable to man in the middle attacks."
+msgstr ""
+"Om certifikatverifieringen inaktiveras förlorar SSL-användningen sitt syfte."
+" Anslutningen blir sårbar för man-in-the-middle-angrepp."
+
+#: ../phpmyadmin/docs/config.rst:610
+msgid ""
+"'config' authentication (``$auth_type = 'config'``) is the plain old way: "
+"username and password are stored in :file:`config.inc.php`."
+msgstr ""
+"Autentiseringsläget 'config' (``$auth_type = 'config'``) är det "
+"traditionella sättet. Användarnamnet och lösenordet lagras i "
+":file:`config.inc.php`."
+
+#: ../phpmyadmin/docs/config.rst:612
+msgid ""
+"'cookie' authentication mode (``$auth_type = 'cookie'``) allows you to log "
+"in as any valid MySQL user with the help of cookies."
+msgstr ""
+"Autentiseringsläget 'cookie' (``$auth_type = 'cookie'``) gör att du med "
+"hjälp av kakor kan logga in som valfri giltig MySQL-användare."
+
+#: ../phpmyadmin/docs/config.rst:616
+msgid ""
+"'signon' authentication mode (``$auth_type = 'signon'``) allows you to log "
+"in from prepared PHP session data or using supplied PHP script."
+msgstr ""
+"Autentiseringsläget 'signon' (``$auth_type = 'signon'``) låter dig logga in "
+"med förberedda PHP-sessionsdata eller med ett angivet PHP-skript."
 
 #: ../phpmyadmin/docs/config.rst:1057
 msgid ""
@@ -657,6 +698,14 @@ msgstr "Konsolinställningar"
 msgid "Sets the working environment."
 msgstr "Anger arbetsmiljön."
 
+#: ../phpmyadmin/docs/config.rst:3904
+msgid ""
+"Enable logging of queries and execution times to the syslog. Requires "
+":config:option:`$cfg['DBG']['sql']` to be enabled."
+msgstr ""
+"Aktivera loggning av frågor och körtider till syslog. Kräver att "
+":config:option:`$cfg['DBG']['sql']` är aktiverat."
+
 #: ../phpmyadmin/docs/config.rst:3915
 msgid "It currently changes following behavior:"
 msgstr "Det ändrar för närvarande följande beteende:"
@@ -676,9 +725,54 @@ msgid ""
 msgstr ""
 "Kan användas för att testa tvåfaktorsautentisering med :ref:`simple2fa`."
 
+#: ../phpmyadmin/docs/config.rst:3939
+msgid ""
+"Example configuration file, which can be copied to :file:`config.inc.php` to"
+" get some core configuration layout; it is distributed with phpMyAdmin as "
+":file:`config.sample.inc.php`. Please note that it does not contain all "
+"configuration options, only the most frequently used ones."
+msgstr ""
+"Exempel på en konfigurationsfil som kan kopieras till :file:`config.inc.php`"
+" för att ge en grundläggande konfiguration. Den följer med phpMyAdmin som "
+":file:`config.sample.inc.php`. Observera att den bara innehåller de "
+"vanligaste konfigurationsalternativen."
+
+#: ../phpmyadmin/docs/config.rst:3949
+msgid ""
+"Don't use the controluser 'pma' if it does not yet exist and don't use "
+"'pmapass' as password."
+msgstr ""
+"Använd inte kontrollanvändaren 'pma' om den ännu inte finns och använd inte "
+"'pmapass' som lösenord."
+
 #: ../phpmyadmin/docs/config.rst:3955
 msgid "Example for signon authentication"
 msgstr "Exempel på autentisering med gemensam inloggning"
+
+#: ../phpmyadmin/docs/config.rst:3957
+msgid ""
+"This example uses :file:`examples/signon.php` to demonstrate usage of "
+":ref:`auth_signon`:"
+msgstr ""
+"Det här exemplet använder :file:`examples/signon.php` för att visa hur "
+":ref:`auth_signon` fungerar:"
+
+#: ../phpmyadmin/docs/config.rst:3971
+msgid ""
+"If you want to automatically login when accessing phpMyAdmin locally while "
+"asking for a password when accessing remotely, you can achieve it using "
+"following snippet:"
+msgstr ""
+"Om du vill logga in automatiskt vid lokal åtkomst till phpMyAdmin men ange "
+"lösenord vid fjärråtkomst kan du använda följande kod:"
+
+#: ../phpmyadmin/docs/config.rst:3986
+msgid ""
+"Filtering based on IP addresses isn't reliable over the internet, use it "
+"only for local address."
+msgstr ""
+"Filtrering efter IP-adress är inte tillförlitlig över internet. Använd den "
+"bara för lokala adresser."
 
 #: ../phpmyadmin/docs/config.rst:4037
 msgid ""
@@ -3001,6 +3095,36 @@ msgstr ""
 "vanligen genom att installera ett programpaket som heter ”PHP-MySQL” eller "
 "liknande."
 
+#: ../phpmyadmin/docs/faq.rst:250
+msgid ""
+"This problem can be also caused by wrong paths in the :file:`php.ini` or "
+"using wrong :file:`php.ini`."
+msgstr ""
+"Problemet kan också bero på felaktiga sökvägar i :file:`php.ini` eller på "
+"att fel :file:`php.ini` används."
+
+#: ../phpmyadmin/docs/faq.rst:253
+msgid ""
+"Make sure that the extension files do exist in the folder which the "
+"``extension_dir`` points to and that the corresponding lines in your "
+":file:`php.ini` are not commented out (you can use ``phpinfo()`` to check "
+"current setup):"
+msgstr ""
+"Kontrollera att tilläggsfilerna finns i katalogen som ``extension_dir`` "
+"anger och att motsvarande rader i :file:`php.ini` inte är utkommenterade. "
+"Med ``phpinfo()`` kan du kontrollera den aktuella konfigurationen:"
+
+#: ../phpmyadmin/docs/faq.rst:265
+msgid ""
+"The :file:`php.ini` can be loaded from several locations (especially on "
+"Windows), so please check you're updating the correct one. If using Apache, "
+"you can tell it to use specific path for this file using ``PHPIniDir`` "
+"directive:"
+msgstr ""
+":file:`php.ini` kan läsas in från flera platser, särskilt i Windows. "
+"Kontrollera därför att du ändrar rätt fil. Om du använder Apache kan du ange"
+" en särskild sökväg för filen med direktivet ``PHPIniDir``:"
+
 # ce0f5bb65f764910be06fde02233aa43
 #: ../phpmyadmin/docs/faq.rst:287
 msgid ""
@@ -3355,6 +3479,24 @@ msgstr ""
 "1.39 När jag försöker ansluta via https kan jag logga in, men sedan "
 "omdirigeras anslutningen till http. Vad kan orsaka detta?"
 
+#: ../phpmyadmin/docs/faq.rst:600
+msgid ""
+"This is caused by the fact that PHP scripts have no knowledge that the site "
+"is using https. Depending on used webserver, you should configure it to let "
+"PHP know about URL and scheme used to access it."
+msgstr ""
+"Detta beror på att PHP-skripten inte känner till att webbplatsen använder "
+"https. Beroende på vilken webbserver du använder bör du konfigurera den så "
+"att PHP får veta vilken URL och vilket schema som används vid åtkomsten."
+
+#: ../phpmyadmin/docs/faq.rst:604
+msgid ""
+"For example in Apache ensure that you have enabled ``SSLOptions`` and "
+"``StdEnvVars`` in the configuration."
+msgstr ""
+"Om du använder Apache ska du till exempel se till att både ``SSLOptions`` "
+"och ``StdEnvVars`` är aktiverade i konfigurationen."
+
 # 19e561b2222b4791b636ebae043510e6
 #: ../phpmyadmin/docs/faq.rst:612
 msgid ""
@@ -3484,6 +3626,49 @@ msgstr ""
 "2.3 Felmeddelandet \"Warning: MySQL Connection Failed: Can't connect to "
 "local MySQL server through socket '/tmp/mysql.sock' (111) ...\" visas. Vad "
 "kan jag göra?"
+
+#: ../phpmyadmin/docs/faq.rst:778
+msgid ""
+"The error message can also be: :guilabel:`Error #2002 - The server is not "
+"responding (or the local MySQL server's socket is not correctly "
+"configured)`."
+msgstr ""
+"Felmeddelandet kan också vara :guilabel:`Error #2002 - The server is not "
+"responding (or the local MySQL server's socket is not correctly "
+"configured)`."
+
+#: ../phpmyadmin/docs/faq.rst:781
+msgid ""
+"First, you need to determine what socket is being used by MySQL. To do this,"
+" connect to your server and go to the MySQL bin directory. In this directory"
+" there should be a file named *mysqladmin*. Type ``./mysqladmin variables``,"
+" and this should give you a bunch of info about your MySQL server, including"
+" the socket (*/tmp/mysql.sock*, for example). You can also ask your ISP for "
+"the connection info or, if you're hosting your own, connect from the 'mysql'"
+" command-line client and type 'status' to get the connection type and socket"
+" or port number."
+msgstr ""
+"Först behöver du ta reda på vilken socket MySQL använder. Anslut till "
+"servern och gå till MySQL:s bin-katalog. Där bör det finnas en fil som heter"
+" *mysqladmin*. Skriv ``./mysqladmin variables`` för att få information om "
+"MySQL-servern, bland annat dess socket (till exempel */tmp/mysql.sock*). Du "
+"kan också fråga din internetleverantör efter anslutningsuppgifterna. Om du "
+"driver en egen server kan du ansluta med kommandoradsklienten 'mysql' och "
+"skriva 'status' för att se anslutningstypen och socketen eller portnumret."
+
+#: ../phpmyadmin/docs/faq.rst:790
+msgid ""
+"Then, you need to tell PHP to use this socket. You can do this for all PHP "
+"in the :file:`php.ini` or for phpMyAdmin only in the :file:`config.inc.php`."
+" For example: :config:option:`$cfg['Servers'][$i]['socket']`  Please also "
+"make sure that the permissions of this file allow to be readable by your "
+"webserver."
+msgstr ""
+"Sedan behöver du ange att PHP ska använda denna socket. Du kan göra det för "
+"hela PHP i :file:`php.ini` eller enbart för phpMyAdmin i "
+":file:`config.inc.php`. Till exempel: "
+":config:option:`$cfg['Servers'][$i]['socket']`  Se också till att "
+"webbservern har behörighet att läsa filen."
 
 # 57074c9c3ef541609e0aa8cc57e9a389
 #: ../phpmyadmin/docs/faq.rst:795
@@ -3618,6 +3803,16 @@ msgid ""
 msgstr ""
 "För direktivet ``arg_separator.input`` i :file:`php.ini` orsakar värdet "
 "\";\" det här felet. Ersätt det med \"&;\"."
+
+#: ../phpmyadmin/docs/faq.rst:876
+msgid ""
+"The directory specified in the :file:`php.ini` directive "
+"``session.save_path`` does not exist or is read-only (this can be caused by "
+"`bug in the PHP installer <https://bugs.php.net/bug.php?id=39842>`_)."
+msgstr ""
+"Katalogen som anges av direktivet ``session.save_path`` i :file:`php.ini` "
+"finns inte eller är skrivskyddad. Detta kan orsakas av ett `fel i PHP-"
+"installationsprogrammet <https://bugs.php.net/bug.php?id=39842>`_."
 
 # d4fcadeceffb40a98a9ae062f0c563e6
 #: ../phpmyadmin/docs/faq.rst:883
