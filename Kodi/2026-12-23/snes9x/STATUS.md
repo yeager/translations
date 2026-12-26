@@ -1,3 +1,7 @@
-# Kodi snes9x
-Senaste tagg 1.63.0.66-Piers, inga publicerade GitHub-releaser. 3 poster skickade och återlästa. Serverns PO matchar deltan. Statistik före och efter bifogas.
-msgfmt, strukturkontroll, l10n-lint utan GTK och hunspell körda.
+# Kodi VICE snes9x
+
+Granskade: 109. Ändrade översättningar: 2. Återläst och godkänt: 109.
+
+Före: 109 översatta, 4 godkända. Efter: 109 översatta, 109 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.
