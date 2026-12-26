@@ -2671,6 +2671,10 @@ msgstr ""
 msgid "6.8 How can I produce a PDF schema of my database?"
 msgstr "6.8 Hur skapar jag ett PDF-schema över min databas?"
 
+#: ../phpmyadmin/docs/faq.rst:1629
+msgid "Select your database in the navigation panel."
+msgstr "Välj din databas i navigeringspanelen."
+
 #: ../phpmyadmin/docs/faq.rst:1631
 msgid "Move the tables the way you want them."
 msgstr "Flytta tabellerna som du vill ha dem."
@@ -2693,20 +2697,98 @@ msgstr ""
 "6.10 Vad händer med understreck i databasnamnet när jag skapar en "
 "behörighet?"
 
+# 3b00cde0892e429da7aa683fda08ef86
+#: ../phpmyadmin/docs/faq.rst:1654
+msgid ""
+"If you do not put a backslash before the underscore, this is a wildcard "
+"grant, and the underscore means \"any character\". So, if the database name "
+"is \"john\\_db\", the user would get rights to john1db, john2db ... If you "
+"put a backslash before the underscore, it means that the database name will "
+"have a real underscore."
+msgstr ""
+"Om du inte sätter ett omvänt snedstreck före understrecket blir det en "
+"behörighet med jokertecken, och understrecket betyder ”vilket tecken som "
+"helst”. Om databasnamnet är ”john\\_db” får användaren alltså åtkomst till "
+"alla namn som matchar mönstret."
+
 # 43ac259bc89e4be28868ce3082a57960
 #: ../phpmyadmin/docs/faq.rst:1663
 msgid "6.11 What is the curious symbol ø in the statistics pages?"
 msgstr "6.11 Vad betyder den märkliga symbolen ø på statistiksidorna?"
+
+# 2e890a7f5cc94a1a9310fa57ce597292
+#: ../phpmyadmin/docs/faq.rst:1665
+msgid "It means \"average\"."
+msgstr "Det betyder ”genomsnitt”."
 
 # d32a2d624f5c431b8214910da9f33175
 #: ../phpmyadmin/docs/faq.rst:1670
 msgid "6.12 I want to understand some Export options."
 msgstr "6.12 Jag vill förstå några av exportalternativen."
 
+# 30560ed931c6468599704fa78806093b
+#: ../phpmyadmin/docs/faq.rst:1672
+msgid "**Structure:**"
+msgstr "**Struktur:**"
+
+# bb113063817046989b968409d9767ebe
+#: ../phpmyadmin/docs/faq.rst:1678
+msgid ""
+"\"If Not Exists\" will only create the table if it doesn't exist. Otherwise,"
+" you may get an error if the table name exists but has a different "
+"structure."
+msgstr ""
+"”If Not Exists” skapar bara tabellen om den inte finns. Annars kan ett fel "
+"uppstå om tabellnamnet finns men strukturen skiljer sig."
+
+# f9b2cb1b190441359901be61c1181e22
+#: ../phpmyadmin/docs/faq.rst:1681
+msgid ""
+"\"Add AUTO\\_INCREMENT value\" ensures that AUTO\\_INCREMENT value (if any) "
+"will be included in backup."
+msgstr ""
+"”Add AUTO_INCREMENT value” säkerställer att värdet för AUTO_INCREMENT (om "
+"det finns) tas med i säkerhetskopian."
+
+# cd9edd06af9148d48697163318c04f8b
+#: ../phpmyadmin/docs/faq.rst:1689
+msgid "**Data:**"
+msgstr "**Data:**"
+
+# 12ef5019f2ae4d4baa093d2b7db1742e
+#: ../phpmyadmin/docs/faq.rst:1691
+msgid ""
+"\"Complete inserts\" adds the column names on every INSERT command, for "
+"better documentation (but resulting file is bigger)."
+msgstr ""
+"”Complete inserts” lägger till kolumnnamnen i varje INSERT-kommando för "
+"tydligare dokumentation, men filen blir större."
+
+# 742c1ba15d77401398995516e0c1d6e9
+#: ../phpmyadmin/docs/faq.rst:1693
+msgid ""
+"\"Extended inserts\" provides a shorter dump file by using only once the "
+"INSERT verb and the table name."
+msgstr ""
+"”Extended inserts” ger en kortare dumpfil genom att bara ange INSERT och "
+"tabellnamnet en gång."
+
 # 73484d6aa9254dca89deb6821417db7e
 #: ../phpmyadmin/docs/faq.rst:1706
 msgid "6.13 I would like to create a database with a dot in its name."
 msgstr "6.13 Jag skulle vilja skapa en databas med en punkt i namnet."
+
+# 971311d88c96480ab520e9dadc0adc23
+#: ../phpmyadmin/docs/faq.rst:1708
+msgid ""
+"This is a bad idea, because in MySQL the syntax \"database.table\" is the "
+"normal way to reference a database and table name. Worse, MySQL will usually"
+" let you create a database with a dot, but then you cannot work with it, nor"
+" delete it."
+msgstr ""
+"Det här är en dålig idé eftersom syntaxen ”database.table” är det vanliga "
+"sättet i MySQL att hänvisa till en databas och tabell. Ännu värre är att "
+"MySQL vanligen låter dig skapa en databas med en punkt i namnet."
 
 # 7da4f51d3cb74a69af34e80e9cf466b7
 #: ../phpmyadmin/docs/faq.rst:1716
@@ -2722,11 +2804,34 @@ msgstr ""
 "6.15 Jag vill lägga till en BLOB-kolumn och indexera den, men MySQL säger "
 "”BLOB column '...' used in key specification without a key length”."
 
+# 0718d52eda124b0baf23a3e19448b44a
+#: ../phpmyadmin/docs/faq.rst:1723
+msgid ""
+"The right way to do this, is to create the column without any indexes, then "
+"display the table structure and use the \"Create an index\" dialog. On this "
+"page, you will be able to choose your BLOB column, and set a size to the "
+"index, which is the condition to create an index on a BLOB column."
+msgstr ""
+"Det rätta sättet är att skapa kolumnen utan index, visa tabellstrukturen och"
+" använda dialogrutan ”Skapa ett index”. Där kan du välja kolumnerna för "
+"indexet."
+
 # 5a431898cd7144cc9c015a83a83e1e05
 #: ../phpmyadmin/docs/faq.rst:1732
 msgid "6.16 How can I simply move in page with plenty editing fields?"
 msgstr ""
 "6.16 Hur förflyttar jag mig enkelt på en sida med många redigeringsfält?"
+
+# 9b421b19c3364ab99044e3dd124d955f
+#: ../phpmyadmin/docs/faq.rst:1734
+msgid ""
+"You can use :kbd:`Ctrl+arrows` (:kbd:`Option+Arrows` in Safari) for moving "
+"on most pages with many editing fields (table structure changes, row "
+"editing, etc.)."
+msgstr ""
+"Du kan använda :kbd:`Ctrl+arrows` (:kbd:`Option+Arrows` i Safari) för att "
+"förflytta dig på de flesta sidor med många redigeringsfält, till exempel vid"
+" ändring av tabellstrukturen eller redigering av rader."
 
 # faaf3c04aeea4b2e8813b6cfa9d5d1bb
 #: ../phpmyadmin/docs/faq.rst:1766
@@ -2735,12 +2840,35 @@ msgstr ""
 "6.19 Hur skapar jag ett enkelt LATEX-dokument som inkluderar en exporterad "
 "tabell?"
 
+# 013e203592fc460ca06efa62726ed4ee
+#: ../phpmyadmin/docs/faq.rst:1768
+msgid ""
+"You can simply include table in your LATEX documents, minimal sample "
+"document should look like following one (assuming you have table exported in"
+" file :file:`table.tex`):"
+msgstr ""
+"Du kan enkelt infoga tabellen i dina LaTeX-dokument. Ett minimalt "
+"exempeldokument kan se ut så här, förutsatt att du har exporterat tabellen "
+"till :file:`table.tex`:"
+
 # 4fb5d58e2c084fffaf565fbfe00b7179
 #: ../phpmyadmin/docs/faq.rst:1783
 msgid ""
 "6.20 I see a lot of databases which are not mine, and cannot access them."
 msgstr ""
 "6.20 Jag ser många databaser som inte är mina och kan inte komma åt dem."
+
+# 1c1bc9c6e7c344ee8aa5e8919b89959b
+#: ../phpmyadmin/docs/faq.rst:1785
+msgid ""
+"You have one of these global privileges: CREATE TEMPORARY TABLES, SHOW "
+"DATABASES, LOCK TABLES. Those privileges also enable users to see all the "
+"database names. So if your users do not need those privileges, you can "
+"remove them and their databases list will shorten."
+msgstr ""
+"Du har någon av följande globala behörigheter, CREATE TEMPORARY TABLES, SHOW"
+" DATABASES eller LOCK TABLES. Dessa behörigheter gör också att användare kan"
+" se alla databasnamn."
 
 # fc2bdaf05bdb4d6db28daf8d2e5fa3f4
 #: ../phpmyadmin/docs/faq.rst:1795
@@ -2751,6 +2879,24 @@ msgstr ""
 "6.21 Hur visar jag i redigerings- eller infogningsläget en lista över "
 "möjliga värden för en kolumn utifrån en främmande tabell?"
 
+# b4e154369d564c7a90e8cb0aa34f2c9e
+#: ../phpmyadmin/docs/faq.rst:1797
+msgid ""
+"You have to setup appropriate links between the tables, and also setup the "
+"\"display column\" in the foreign table. See :ref:`faq6_6` for an example. "
+"Then, if there are 100 values or less in the foreign table, a drop-down list"
+" of values will be available. You will see two lists of values, the first "
+"list containing the key and the display column, the second list containing "
+"the display column and the key. The reason for this is to be able to type "
+"the first letter of either the key or the display column. For 100 values or "
+"more, a distinct window will appear, to browse foreign key values and choose"
+" one. To change the default limit of 100, see "
+":config:option:`$cfg['ForeignKeyMaxLimit']`."
+msgstr ""
+"Du måste skapa lämpliga länkar mellan tabellerna och även ange "
+"”visningskolumn” i den främmande tabellen. Se :ref:`faq6_6` för ett exempel."
+" Om det sedan finns 100 värden visas de som en lista."
+
 # dedb751b4bcd446ea1568fa99c979d09
 #: ../phpmyadmin/docs/faq.rst:1811
 msgid ""
@@ -2760,12 +2906,36 @@ msgstr ""
 "6.22 Bokmärken: Kan jag köra ett standardbokmärke automatiskt när jag öppnar"
 " bläddringsläget för en tabell?"
 
+#: ../phpmyadmin/docs/faq.rst:1813
+msgid ""
+"Yes. If a bookmark has the same label as a table name and it's not a public "
+"bookmark, it will be executed."
+msgstr ""
+"Ja. Om ett bokmärke har samma etikett som ett tabellnamn och inte är "
+"offentligt körs det."
+
 # 42676a1f99684ff5b091f23f9c7200a4
 #: ../phpmyadmin/docs/faq.rst:1821
 msgid "6.23 Export: I heard phpMyAdmin can export Microsoft Excel files?"
 msgstr ""
 "6.23 Export: Jag har hört att phpMyAdmin kan exportera Microsoft Excel-"
 "filer?"
+
+# 2d4881e3b23f4b73bbbb8bb3d92f3fee
+#: ../phpmyadmin/docs/faq.rst:1823
+msgid ""
+"You can use :term:`CSV` for Microsoft Excel, which works out of the box."
+msgstr ""
+"Du kan använda :term:`CSV` för Microsoft Excel, vilket fungerar direkt."
+
+# 28317a1f25814f6dae47af366e9bdc5d
+#: ../phpmyadmin/docs/faq.rst:1826
+msgid ""
+"Since phpMyAdmin 3.4.5 support for direct export to Microsoft Excel version "
+"97 and newer was dropped."
+msgstr ""
+"Från phpMyAdmin 3.4.5 togs stödet för direkt export till Microsoft Excel "
+"version 97 och senare bort."
 
 # 6104171116d042bf8fb420135aea4d37
 #: ../phpmyadmin/docs/faq.rst:1833
@@ -2776,6 +2946,14 @@ msgstr ""
 "6.24 När phpMyAdmin nu stöder inbyggda kolumnkommentarer i MySQL 4.1.x, vad "
 "händer med mina kolumnkommentarer i pmadb?"
 
+#: ../phpmyadmin/docs/faq.rst:1835
+msgid ""
+"Automatic migration of a table's pmadb-style column comments to the native "
+"ones is done whenever you enter Structure page for this table."
+msgstr ""
+"Automatisk migrering av en tabells kolumnkommentarer från pmadb-formatet "
+"till det inbyggda formatet sker varje gång du öppnar tabellens struktursida."
+
 # 08aac63787154907b47170d57723ccd8
 #: ../phpmyadmin/docs/faq.rst:1841
 msgid "6.25 (withdrawn)."
@@ -2785,6 +2963,16 @@ msgstr "6.25 (indragen)."
 #: ../phpmyadmin/docs/faq.rst:1846
 msgid "6.26 How can I select a range of rows?"
 msgstr "6.26 Hur markerar jag ett intervall av rader?"
+
+#: ../phpmyadmin/docs/faq.rst:1848
+msgid ""
+"Click the first row of the range, hold the shift key and click the last row "
+"of the range. This works everywhere you see rows, for example in Browse mode"
+" or on the Structure page."
+msgstr ""
+"Klicka på intervallets första rad, håll ned skifttangenten och klicka på den"
+" sista raden. Det fungerar överallt där du ser rader, exempelvis i "
+"bläddringsläget eller på struktursidan."
 
 # 1223d4e3c60c48ef883d800da5d87cd4
 #: ../phpmyadmin/docs/faq.rst:1855
