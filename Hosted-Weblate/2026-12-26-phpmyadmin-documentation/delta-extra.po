@@ -189,6 +189,18 @@ msgstr ""
 "Splinediagram ritar jämna linjer medan tidslinjediagram tar hänsyn till "
 "avstånden mellan datum och tider på X-axeln."
 
+#: ../phpmyadmin/docs/config.rst:21
+msgid ""
+"The parameters which relate to design (like colors) are placed in "
+":file:`themes/themename/scss/_variables.scss`. You might also want to create"
+" :file:`config.footer.inc.php` and :file:`config.header.inc.php` files to "
+"add your site specific code to be included on start and end of each page."
+msgstr ""
+"Parametrarna som rör utseendet, till exempel färger, finns i "
+":file:`themes/themename/scss/_variables.scss`. Du kan också skapa filerna "
+":file:`config.footer.inc.php` och :file:`config.header.inc.php` för "
+"webbplatsspecifik kod som ska ingå i början och slutet av varje sida."
+
 #: ../phpmyadmin/docs/config.rst:0
 msgid "Default value"
 msgstr "Standardvärde"
@@ -836,6 +848,26 @@ msgstr ""
 "MySQL-serverns :term:`IP`-adress eller värdnamn mot det angivna reguljära "
 "uttrycket. Det reguljära uttrycket måste omges av ett avgränsningstecken."
 
+#: ../phpmyadmin/docs/config.rst:2062
+msgid ""
+"It is recommended to include start and end symbols in the regular "
+"expression, so that you can avoid partial matches on the string."
+msgstr ""
+"Vi rekommenderar att du tar med start- och slutankare i det reguljära "
+"uttrycket så att du undviker delvisa träffar i strängen."
+
+#: ../phpmyadmin/docs/config.rst:2080
+msgid ""
+"The whole server name is matched, it can include port as well. Due to way "
+"MySQL is permissive in connection parameters, it is possible to use "
+"connection strings as ```server:3306-mysql```. This can be used to bypass "
+"regular expression by the suffix, while connecting to another server."
+msgstr ""
+"Hela servernamnet matchas och kan även innehålla porten. Eftersom MySQL "
+"tillåter olika anslutningsparametrar går det att använda anslutningssträngar"
+" som ```server:3306-mysql```. Med ändelsen kan man kringgå det reguljära "
+"uttrycket och samtidigt ansluta till en annan server."
+
 #: ../phpmyadmin/docs/config.rst:2124
 msgid "The request parameter used for the reCaptcha v2 service."
 msgstr "Begäransparametern som används för reCaptcha v2-tjänsten."
@@ -1131,6 +1163,14 @@ msgstr ""
 "Följande exempel anger att phpMyAdmin ska lita på ett "
 "``HTTP_X_FORWARDED_FOR``-huvud (``X-Forwarded-For``) från proxyn 1.2.3.4:"
 
+#: ../phpmyadmin/docs/config.rst:3153
+msgid ""
+"Please directly modify :file:`themes/themename/scss/_variables.scss`, "
+"although your changes will be overwritten with the next update."
+msgstr ""
+"Ändra :file:`themes/themename/scss/_variables.scss` direkt, men observera "
+"att ändringarna skrivs över vid nästa uppdatering."
+
 # c726987ae2dd47d990832367fe19a43c
 #: ../phpmyadmin/docs/config.rst:3164
 msgid ""
@@ -1309,6 +1349,14 @@ msgstr "Konsolinställningar"
 #: ../phpmyadmin/docs/config.rst:3879
 msgid "Sets the working environment."
 msgstr "Anger arbetsmiljön."
+
+#: ../phpmyadmin/docs/config.rst:3881
+msgid ""
+"This only needs to be changed when you are developing phpMyAdmin itself. The"
+" ``development`` mode may display debug information in some places."
+msgstr ""
+"Det här behöver bara ändras när du utvecklar phpMyAdmin självt. Läget "
+"``development`` kan visa felsökningsinformation på vissa ställen."
 
 #: ../phpmyadmin/docs/config.rst:3904
 msgid ""
@@ -4309,6 +4357,18 @@ msgstr ""
 "1.37 Jag kör phpMyAdmin på ett kluster med olika datorer och "
 "lösenordskrypteringen vid cookieautentisering fungerar inte."
 
+#: ../phpmyadmin/docs/faq.rst:528
+msgid ""
+"If your cluster consist of different architectures, PHP code used for "
+"encryption/decryption won't work correctly. This is caused by use of "
+"pack/unpack functions in code. Only solution is to use openssl extension "
+"which works fine in this case."
+msgstr ""
+"Om klustret består av olika arkitekturer fungerar PHP-koden för kryptering "
+"och dekryptering inte korrekt. Det beror på att koden använder funktionerna "
+"pack och unpack. Den enda lösningen är att använda tillägget openssl, som "
+"fungerar i det här fallet."
+
 # e11360ef028f41f5ab5a63bb9f12cf08
 #: ../phpmyadmin/docs/faq.rst:536
 msgid "1.38 Can I use phpMyAdmin on a server on which Suhosin is enabled?"
@@ -4492,6 +4552,71 @@ msgstr ""
 #: ../phpmyadmin/docs/faq.rst:695
 msgid ":file:`./examples/` (configuration examples)"
 msgstr ":file:`./examples/` (konfigurationsexempel)"
+
+#: ../phpmyadmin/docs/faq.rst:707
+msgid ""
+"1.45 I get an error message about unknown authentication method "
+"caching_sha2_password when trying to log in"
+msgstr ""
+"1.45 Jag får ett felmeddelande om den okända autentiseringsmetoden "
+"caching_sha2_password när jag försöker logga in"
+
+#: ../phpmyadmin/docs/faq.rst:709
+msgid ""
+"When logging in using MySQL version 8 or newer, you may encounter an error "
+"message like this:"
+msgstr ""
+"När du loggar in med MySQL version 8 eller senare kan du få ett "
+"felmeddelande som detta:"
+
+#: ../phpmyadmin/docs/faq.rst:711
+msgid ""
+"mysqli_real_connect(): The server requested authentication method unknown to"
+" the client [caching_sha2_password]"
+msgstr ""
+"mysqli_real_connect(): Servern begärde en autentiseringsmetod som klienten "
+"inte känner till [caching_sha2_password]"
+
+#: ../phpmyadmin/docs/faq.rst:713
+msgid ""
+"mysqli_real_connect(): (HY000/2054): The server requested authentication "
+"method unknown to the client"
+msgstr ""
+"mysqli_real_connect(): (HY000/2054): Servern begärde en autentiseringsmetod "
+"som klienten inte känner till"
+
+#: ../phpmyadmin/docs/faq.rst:715
+msgid ""
+"This error is because of a version compatibility problem between PHP and "
+"MySQL. The MySQL project introduced a new authentication method (our tests "
+"show this began with version 8.0.11) however PHP did not include the ability"
+" to use that authentication method. PHP reports that this was fixed in PHP "
+"version 7.4."
+msgstr ""
+"Felet beror på ett versionskompatibilitetsproblem mellan PHP och MySQL. "
+"MySQL-projektet införde en ny autentiseringsmetod, enligt våra tester i "
+"version 8.0.11, men PHP saknade stöd för den. Enligt PHP rättades detta i "
+"version 7.4."
+
+#: ../phpmyadmin/docs/faq.rst:719
+msgid ""
+"Users experiencing this are encouraged to upgrade their PHP installation, "
+"however a workaround exists. Your MySQL user account can be set to use the "
+"older authentication with a command such as"
+msgstr ""
+"Om du har det här problemet rekommenderar vi att du uppgraderar PHP. Det "
+"finns dock en tillfällig lösning. Du kan ställa in ditt MySQL-användarkonto "
+"på att använda den äldre autentiseringsmetoden med ett kommando som"
+
+#: ../phpmyadmin/docs/faq.rst:726
+msgid ""
+"<https://github.com/phpmyadmin/phpmyadmin/issues/14220>, "
+"<https://stackoverflow.com/questions/49948350/phpmyadmin-on-mysql-8-0>, "
+"<https://bugs.php.net/bug.php?id=76243>"
+msgstr ""
+"<https://github.com/phpmyadmin/phpmyadmin/issues/14220>, "
+"<https://stackoverflow.com/questions/49948350/phpmyadmin-on-mysql-8-0>, "
+"<https://bugs.php.net/bug.php?id=76243>"
 
 #: ../phpmyadmin/docs/faq.rst:735
 msgid "Two-factor authentication won't work"
@@ -5679,6 +5804,14 @@ msgstr ""
 "Detta orsakas vanligtvis av en brandvägg för webbapplikationer som filtrerar"
 " begäranden. Den försöker förhindra SQL-injektion, men phpMyAdmin är avsett "
 "att köra SQL-frågor och blir därför oanvändbart."
+
+#: ../phpmyadmin/docs/faq.rst:1465
+msgid ""
+"Please allow phpMyAdmin scripts from the web application firewall settings "
+"or disable it completely for phpMyAdmin path."
+msgstr ""
+"Tillåt phpMyAdmins skript i webbapplikationsbrandväggens inställningar eller"
+" inaktivera brandväggen helt för phpMyAdmins sökväg."
 
 # f9310a389ec04496b46c478647c239f4
 #: ../phpmyadmin/docs/faq.rst:1480
@@ -8041,6 +8174,18 @@ msgstr "phpMyAdmin stöder för närvarande följande kortkommandon:"
 msgid "s - Open settings"
 msgstr "s – Öppna inställningarna"
 
+#: ../phpmyadmin/docs/intro.rst:75
+msgid ""
+"phpMyAdmin can compress (:term:`ZIP`, :term:`GZip` or :term:`RFC 1952` "
+"formats) dumps and :term:`CSV` exports if you use PHP with :term:`Zlib` "
+"support (``--with-zlib``). Proper support may also need changes in "
+":file:`php.ini`."
+msgstr ""
+"phpMyAdmin kan komprimera dumpar i formaten :term:`ZIP`, :term:`GZip` eller "
+":term:`RFC 1952` samt :term:`CSV`-exporter om PHP har stöd för :term:`Zlib` "
+"(``--with-zlib``). För att stödet ska fungera kan du även behöva ändra "
+":file:`php.ini`."
+
 #: ../phpmyadmin/docs/other.rst:2
 msgid "Other sources of information"
 msgstr "Andra informationskällor"
@@ -8329,6 +8474,32 @@ msgid ""
 msgstr ""
 "När du använder cookie-autentisering (standard) rekommenderas starkt "
 "tillägget `openssl <https://www.php.net/openssl>`_."
+
+#: ../phpmyadmin/docs/require.rst:47
+msgid ""
+"To support XML and Open Document Spreadsheet importing, you need the `libxml"
+" <https://www.php.net/libxml>`_ extension."
+msgstr ""
+"För att kunna importera XML och kalkylblad i OpenDocument-format behöver du "
+"tillägget `libxml <https://www.php.net/libxml>`_."
+
+#: ../phpmyadmin/docs/require.rst:50
+msgid ""
+"To support reCAPTCHA on the login page, you need the `openssl "
+"<https://www.php.net/openssl>`_ extension."
+msgstr ""
+"För att använda reCAPTCHA på inloggningssidan behöver du tillägget `openssl "
+"<https://www.php.net/openssl>`_."
+
+#: ../phpmyadmin/docs/require.rst:53
+msgid ""
+"To support displaying phpMyAdmin's latest version, you need to enable "
+"``allow_url_open`` in your :file:`php.ini` or to have the `curl "
+"<https://www.php.net/curl>`_ extension."
+msgstr ""
+"För att visa den senaste versionen av phpMyAdmin behöver du aktivera "
+"``allow_url_open`` i :file:`php.ini` eller ha tillägget `curl "
+"<https://www.php.net/curl>`_."
 
 #: ../phpmyadmin/docs/security.rst:2
 msgid "Security policy"
@@ -9112,6 +9283,16 @@ msgstr "För MySQL 8.0 och senare:"
 msgid "For MySQL older than 8.0:"
 msgstr "För MySQL före 8.0:"
 
+#: ../phpmyadmin/docs/setup.rst:1002
+msgid ""
+"Note that MySQL installations with PHP older than 7.4 and MySQL newer than "
+"8.0 may require using the mysql_native_password authentication as a "
+"workaround, see :ref:`faq1_45` for details."
+msgstr ""
+"Observera att MySQL-installationer med PHP äldre än 7.4 och MySQL nyare än "
+"8.0 kan behöva använda autentiseringsmetoden mysql_native_password som en "
+"tillfällig lösning. Se :ref:`faq1_45` för mer information."
+
 #: ../phpmyadmin/docs/setup.rst:1013
 msgid ""
 "**Never** extract the new version over an existing installation of "
@@ -9588,6 +9769,27 @@ msgstr ""
 "En handledning i hur du använder transformationer på ett effektivt sätt "
 "finns i vårt `avsnitt om länkar <https://www.phpmyadmin.net/docs/>`_ på "
 "phpMyAdmins officiella webbplats."
+
+#: ../phpmyadmin/docs/transformations.rst:150
+msgid ""
+"**$meta** - Contains an object with information about your column. The data "
+"is drawn from the output of the `mysql\\_fetch\\_field() "
+"<https://www.php.net/mysql_fetch_field>`_ function. This means, all object "
+"properties described on the `manual page "
+"<https://www.php.net/mysql_fetch_field>`_ are available in this variable and"
+" can be used to transform a column accordingly to "
+"unsigned/zerofill/not\\_null/... properties. The $meta->mimetype variable "
+"contains the original :term:`Media type` of the column (i.e. 'text/plain', "
+"'image/jpeg' etc.)"
+msgstr ""
+"**$meta** – Innehåller ett objekt med information om kolumnen. Data hämtas "
+"från utdata från funktionen `mysql\\_fetch\\_field() "
+"<https://www.php.net/mysql_fetch_field>`_. Alla objektegenskaper som "
+"beskrivs på `manuelsidan <https://www.php.net/mysql_fetch_field>`_ är därför"
+" tillgängliga i variabeln och kan användas för att omvandla en kolumn efter "
+"egenskaper som unsigned, zerofill och not\\_null. Variabeln $meta->mimetype "
+"innehåller kolumnens ursprungliga :term:`Media type`, till exempel "
+"'text/plain' eller 'image/jpeg'."
 
 #: ../phpmyadmin/docs/two_factor.rst:8
 msgid ""
