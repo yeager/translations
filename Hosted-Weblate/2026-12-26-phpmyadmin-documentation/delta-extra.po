@@ -967,6 +967,14 @@ msgstr ""
 msgid "This setting was removed as it can produce unexpected results."
 msgstr "Inställningen har tagits bort eftersom den kan ge oväntade resultat."
 
+#: ../phpmyadmin/docs/config.rst:690
+msgid ""
+"It is possible to allow logging in with no password with the "
+":config:option:`$cfg['Servers'][$i]['AllowNoPassword']` directive."
+msgstr ""
+"Du kan tillåta inloggning utan lösenord med direktivet "
+":config:option:`$cfg['Servers'][$i]['AllowNoPassword']`."
+
 #: ../phpmyadmin/docs/config.rst:742
 msgid ""
 "More information on regular expressions can be found in the `PCRE pattern "
@@ -1293,6 +1301,14 @@ msgstr ""
 "Felmeddelandet kan innehålla värdnamnet eller IP-adressen för "
 "måldatabasservern, vilket kan röja information om ditt nätverk för en "
 "angripare."
+
+#: ../phpmyadmin/docs/config.rst:1596
+msgid ""
+"You can disable phpMyAdmin shortcut keys by setting "
+":config:option:`$cfg['DisableShortcutKeys']` to true."
+msgstr ""
+"Du kan inaktivera phpMyAdmins kortkommandon genom att sätta "
+":config:option:`$cfg['DisableShortcutKeys']` till true."
 
 #: ../phpmyadmin/docs/config.rst:1664
 msgid ""
@@ -2111,6 +2127,18 @@ msgstr ""
 "<https://dev.mysql.com/doc/refman/5.7/en/charset-charsets.html>`_ för "
 "möjliga värden."
 
+#: ../phpmyadmin/docs/config.rst:3007
+msgid "``'mb'`` - use :term:`mbstring` extension"
+msgstr "``'mb'`` – använd :term:`mbstring`-tillägget"
+
+#: ../phpmyadmin/docs/config.rst:3017
+msgid ""
+"Support for the Recode extension has been removed. The ``'recode'`` value is"
+" ignored and the default value (``'auto'``) is used instead."
+msgstr ""
+"Stödet för tillägget Recode har tagits bort. Värdet ``'recode'`` ignoreras "
+"och standardvärdet (``'auto'``) används i stället."
+
 #: ../phpmyadmin/docs/config.rst:3025
 msgid ""
 "Specify some parameters for iconv used in charset conversion. See `iconv "
@@ -2128,6 +2156,18 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:3033
 msgid "array [list of strings]"
 msgstr "array [lista med strängar]"
+
+#: ../phpmyadmin/docs/config.rst:3036
+msgid ""
+"Available character sets for MySQL conversion. You can add your own (any of "
+"supported by mbstring/iconv) or remove these which you don't use. Character "
+"sets will be shown in same order as here listed, so if you frequently use "
+"some of these move them to the top."
+msgstr ""
+"Tillgängliga teckenuppsättningar för MySQL-konvertering. Du kan lägga till "
+"egna som stöds av mbstring eller iconv och ta bort dem du inte använder. "
+"Teckenuppsättningarna visas i den ordning som anges här, så flytta dem du "
+"använder ofta till början."
 
 #: ../phpmyadmin/docs/config.rst:3077
 msgid ""
@@ -2356,6 +2396,16 @@ msgstr "Standardvärdet sänktes till 50000 av prestandaskäl."
 msgid "The default value was changed to 500000."
 msgstr "Standardvärdet ändrades till 500000."
 
+#: ../phpmyadmin/docs/config.rst:3639
+msgid ""
+"Contains names of configuration options (keys in ``$cfg`` array) that users "
+"can't set through user preferences. For possible values, refer to classes "
+"under :file:`src/Config/Forms/User/`."
+msgstr ""
+"Innehåller namn på konfigurationsalternativ (nycklar i arrayen ``$cfg``) som"
+" användarna inte kan ange i sina inställningar. För möjliga värden, se "
+"klasserna under :file:`src/Config/Forms/User/`."
+
 #: ../phpmyadmin/docs/config.rst:3656
 msgid ""
 "The page title displayed by your browser's window or tab title bar can be "
@@ -2372,6 +2422,10 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:3663
 msgid "``'@HTTP_HOST@ / @VSERVER@ / @DATABASE@ / @TABLE@ | @PHPMYADMIN@'``"
 msgstr "``'@HTTP_HOST@ / @VSERVER@ / @DATABASE@ / @TABLE@ | @PHPMYADMIN@'``"
+
+#: ../phpmyadmin/docs/config.rst:3695
+msgid "The default theme (a subdirectory under :file:`./public/themes/`)."
+msgstr "Standardtemat (en underkatalog till :file:`./public/themes/`)."
 
 #: ../phpmyadmin/docs/config.rst:3711
 msgid ""
@@ -2689,6 +2743,34 @@ msgstr "`Utvecklarhandbok för hCaptcha <https://docs.hcaptcha.com/>`_"
 #: ../phpmyadmin/docs/config.rst:4121
 msgid "reCaptcha using Turnstile"
 msgstr "reCaptcha med Turnstile"
+
+#: ../phpmyadmin/docs/config.rst:4135
+msgid ""
+"`Turnstile Developer Guide <https://developers.cloudflare.com/turnstile/get-"
+"started/>`_"
+msgstr ""
+"`Utvecklarhandbok för Turnstile "
+"<https://developers.cloudflare.com/turnstile/get-started/>`_"
+
+#: ../phpmyadmin/docs/config.rst:4138
+msgid "reCaptcha using Google reCaptcha v2/v3"
+msgstr "reCaptcha med Google reCaptcha v2/v3"
+
+#: ../phpmyadmin/docs/config.rst:4147
+msgid ""
+"`Google reCaptcha Developer's Guide "
+"<https://developers.google.com/recaptcha/intro>`_"
+msgstr ""
+"`Googles utvecklarhandbok för reCaptcha "
+"<https://developers.google.com/recaptcha/intro>`_"
+
+#: ../phpmyadmin/docs/config.rst:4148
+msgid ""
+"`Google reCaptcha types "
+"<https://developers.google.com/recaptcha/docs/versions>`_"
+msgstr ""
+"`Typer av Google reCaptcha "
+"<https://developers.google.com/recaptcha/docs/versions>`_"
 
 #: ../phpmyadmin/docs/copyright.rst:19
 msgid ""
@@ -4905,6 +4987,17 @@ msgstr ""
 msgid "1.6 I can't use phpMyAdmin on PWS: nothing is displayed!"
 msgstr "1.6 Jag kan inte använda phpMyAdmin på PWS. Ingenting visas!"
 
+#: ../phpmyadmin/docs/faq.rst:64
+msgid ""
+"This seems to be a PWS bug. Filippo Simoncini found a workaround (at this "
+"time there is no better fix): remove or comment the ``DOCTYPE`` declarations"
+" (2 lines) from the scripts :file:`src/Header.php` and :file:`index.php`."
+msgstr ""
+"Det här verkar vara ett PWS-fel. Filippo Simoncini fann en tillfällig "
+"lösning eftersom det för närvarande inte finns någon bättre. Ta bort eller "
+"kommentera bort ``DOCTYPE``-deklarationerna, två rader, från skripten "
+":file:`src/Header.php` och :file:`index.php`."
+
 #: ../phpmyadmin/docs/faq.rst:72
 msgid "1.7 How can I gzip a dump or a CSV export? It does not seem to work."
 msgstr ""
@@ -6032,6 +6125,14 @@ msgstr ""
 "tas bort utan att resten slutar fungera, men då försämras motsvarande "
 "funktioner:"
 
+#: ../phpmyadmin/docs/faq.rst:691
+msgid ""
+"Any unused themes in :file:`./public/themes/` except the default theme "
+"`pmahomme`."
+msgstr ""
+"Eventuella oanvända teman i :file:`./public/themes/` utom standardtemat "
+"`pmahomme`."
+
 #: ../phpmyadmin/docs/faq.rst:694
 msgid ":file:`./setup/` (setup script)"
 msgstr ":file:`./setup/` (installationsskript)"
@@ -6039,6 +6140,13 @@ msgstr ":file:`./setup/` (installationsskript)"
 #: ../phpmyadmin/docs/faq.rst:695
 msgid ":file:`./examples/` (configuration examples)"
 msgstr ":file:`./examples/` (konfigurationsexempel)"
+
+#: ../phpmyadmin/docs/faq.rst:696
+msgid ""
+":file:`./resources/sql/` (SQL scripts to configure advanced functionalities)"
+msgstr ""
+":file:`./resources/sql/` (SQL-skript för att konfigurera avancerade "
+"funktioner)"
 
 #: ../phpmyadmin/docs/faq.rst:698
 msgid ""
@@ -11811,6 +11919,10 @@ msgstr "Uttagsfil för databasanslutningen."
 msgid "Comma-separated list of socket files for the database connections."
 msgstr "Kommaseparerad lista över uttagsfiler för databasanslutningarna."
 
+#: ../phpmyadmin/docs/setup.rst:233
+msgid "Used only if :envvar:`PMA_SOCKET` is empty."
+msgstr "Används bara om :envvar:`PMA_SOCKET` är tom."
+
 #: ../phpmyadmin/docs/setup.rst:237
 msgid ""
 "The fully-qualified path (``https://pma.example.net/``) where the reverse "
@@ -12197,6 +12309,18 @@ msgstr ""
 "phpMyAdmin på `IBM Cloud-plattformen "
 "<https://github.com/KissConsult/phpmyadmin_tutorial#readme>`_."
 
+#: ../phpmyadmin/docs/setup.rst:665
+msgid ""
+"Choose an appropriate distribution kit from the phpmyadmin.net Downloads "
+"page. Some kits contain only the English messages, others contain all "
+"languages. We'll assume you chose a kit whose name looks like "
+"``phpMyAdmin-x.x.x-all-languages.tar.gz``."
+msgstr ""
+"Välj ett lämpligt distributionspaket på phpmyadmin.nets nedladdningssida. "
+"Vissa paket innehåller bara engelska meddelanden, andra alla språk. Vi antar"
+" att du har valt ett paket med ett namn som liknar ``phpMyAdmin-x.x.x-all-"
+"languages.tar.gz``."
+
 #: ../phpmyadmin/docs/setup.rst:669
 msgid "Ensure you have downloaded a genuine archive, see :ref:`verify`."
 msgstr "Kontrollera att arkivet du hämtat är äkta, se :ref:`verify`."
@@ -12541,6 +12665,59 @@ msgstr ""
 msgid "Manual configuration"
 msgstr "Manuell konfiguration"
 
+#: ../phpmyadmin/docs/setup.rst:951
+msgid ""
+"Please look at your ``./resources/sql/`` directory, where you should find a "
+"file called *create\\_tables.sql*. (If you are using a Windows server, pay "
+"special attention to :ref:`faq1_23`)."
+msgstr ""
+"Titta i katalogen ``./resources/sql/`` där det bör finnas en fil som heter "
+"*create\\\\_tables.sql*. Om du använder en Windows-server ska du vara "
+"särskilt uppmärksam på :ref:`faq1_23`."
+
+#: ../phpmyadmin/docs/setup.rst:957
+msgid ""
+"upgraded to MySQL 4.1.2 or newer, please use "
+":file:`resources/sql/upgrade_tables_mysql_4_1_2+.sql`."
+msgstr ""
+"Om du har uppgraderat till MySQL 4.1.2 eller senare, använd "
+":file:`resources/sql/upgrade_tables_mysql_4_1_2+.sql`."
+
+#: ../phpmyadmin/docs/setup.rst:959
+msgid ""
+"upgraded to phpMyAdmin 4.3.0 or newer from 2.5.0 or newer (<= 4.2.x), please"
+" use :file:`resources/sql/upgrade_column_info_4_3_0+.sql`."
+msgstr ""
+"Om du har uppgraderat till phpMyAdmin 4.3.0 eller senare från 2.5.0 eller "
+"senare (<= 4.2.x), använd "
+":file:`resources/sql/upgrade_column_info_4_3_0+.sql`."
+
+#: ../phpmyadmin/docs/setup.rst:961
+msgid ""
+"upgraded to phpMyAdmin 4.7.0 or newer from 4.3.0 or newer, please use "
+":file:`resources/sql/upgrade_tables_4_7_0+.sql`."
+msgstr ""
+"Om du har uppgraderat till phpMyAdmin 4.7.0 eller senare från 4.3.0 eller "
+"senare, använd :file:`resources/sql/upgrade_tables_4_7_0+.sql`."
+
+#: ../phpmyadmin/docs/setup.rst:964
+msgid ""
+"and then create new tables by importing "
+":file:`resources/sql/create_tables.sql`."
+msgstr ""
+"Skapa sedan nya tabeller genom att importera "
+":file:`resources/sql/create_tables.sql`."
+
+#: ../phpmyadmin/docs/setup.rst:971
+msgid ""
+"After having imported the :file:`resources/sql/create_tables.sql` file, you "
+"should specify the table names in your :file:`config.inc.php` file. The "
+"directives used for that can be found in the :ref:`config`."
+msgstr ""
+"När du har importerat filen :file:`resources/sql/create_tables.sql` ska du "
+"ange tabellnamnen i :file:`config.inc.php`. Direktiven för detta finns i "
+":ref:`config`."
+
 #: ../phpmyadmin/docs/setup.rst:981
 msgid "And for any MariaDB version:"
 msgstr "Och för alla MariaDB-versioner:"
@@ -12637,6 +12814,29 @@ msgstr "Testa att allt fungerar som det ska."
 #: ../phpmyadmin/docs/setup.rst:1034
 msgid "Remove backup of a previous version (``phpmyadmin-old``)."
 msgstr "Ta bort säkerhetskopian av en tidigare version (``phpmyadmin-old``)."
+
+#: ../phpmyadmin/docs/setup.rst:1036
+msgid ""
+"If you have upgraded your MySQL server from a version previous to 4.1.2 to "
+"version 5.x or newer and if you use the phpMyAdmin configuration storage, "
+"you should run the :term:`SQL` script found in "
+":file:`resources/sql/upgrade_tables_mysql_4_1_2+.sql`."
+msgstr ""
+"Om du har uppgraderat MySQL-servern från en version före 4.1.2 till version "
+"5.x eller senare och använder phpMyAdmins konfigurationslagring bör du köra "
+":term:`SQL`-skriptet i "
+":file:`resources/sql/upgrade_tables_mysql_4_1_2+.sql`."
+
+#: ../phpmyadmin/docs/setup.rst:1041
+msgid ""
+"If you have upgraded your phpMyAdmin to 4.3.0 or newer from 2.5.0 or newer "
+"(<= 4.2.x) and if you use the phpMyAdmin configuration storage, you should "
+"run the :term:`SQL` script found in "
+":file:`resources/sql/upgrade_column_info_4_3_0+.sql`."
+msgstr ""
+"Om du har uppgraderat phpMyAdmin från 2.5.0 eller senare (<= 4.2.x) till "
+"4.3.0 eller senare och använder konfigurationslagringen bör du köra "
+":term:`SQL`-skriptet i :file:`resources/sql/upgrade_column_info_4_3_0+.sql`."
 
 #: ../phpmyadmin/docs/setup.rst:1046
 msgid ""
@@ -13096,6 +13296,27 @@ msgstr ""
 "phpMyAdmin stöder teman från tredje part. Du kan hämta fler teman från vår "
 "webbplats på <https://www.phpmyadmin.net/themes/>."
 
+#: ../phpmyadmin/docs/themes.rst:12
+msgid ""
+"Themes are configured with :config:option:`$cfg['ThemeManager']` and "
+":config:option:`$cfg['ThemeDefault']`.  Under :file:`./public/themes/`, you "
+"should not delete the directory ``pmahomme`` or its underlying structure, "
+"because this is the system theme used by phpMyAdmin. ``pmahomme`` contains "
+"all images and styles, for backwards compatibility and for all themes that "
+"would not include images or css-files.  If "
+":config:option:`$cfg['ThemeManager']` is enabled, you can select your "
+"favorite theme on the main page. Your selected theme will be stored in a "
+"cookie."
+msgstr ""
+"Teman konfigureras med :config:option:`$cfg['ThemeManager']` och "
+":config:option:`$cfg['ThemeDefault']`. Under :file:`./public/themes/` bör du"
+" inte ta bort katalogen ``pmahomme`` eller dess underliggande struktur, "
+"eftersom det är systemtemat som phpMyAdmin använder. ``pmahomme`` innehåller"
+" alla bilder och stilar för bakåtkompatibilitet och för teman som saknar "
+"bilder eller CSS-filer. Om :config:option:`$cfg['ThemeManager']` är "
+"aktiverat kan du välja ditt favoritt­ema på huvudsidan. Det valda temat "
+"sparas i en kaka."
+
 #: ../phpmyadmin/docs/themes.rst:22
 msgid "Creating custom theme"
 msgstr "Skapa ett eget tema"
@@ -13103,6 +13324,14 @@ msgstr "Skapa ett eget tema"
 #: ../phpmyadmin/docs/themes.rst:24
 msgid "To create a theme:"
 msgstr "För att skapa ett tema"
+
+#: ../phpmyadmin/docs/themes.rst:26
+msgid ""
+"make a new subdirectory (for example \"your\\_theme\\_name\") under "
+":file:`./public/themes/`."
+msgstr ""
+"Skapa en ny underkatalog, till exempel \"your\\\\_theme\\\\_name\", under "
+":file:`./public/themes/`."
 
 #: ../phpmyadmin/docs/themes.rst:27
 msgid "copy the files and directories from ``pmahomme`` to \"your\\_theme\\_name\""
@@ -13401,6 +13630,18 @@ msgstr ""
 "display transformation options' ovan. Här anger du valfria och obligatoriska"
 " parametrar."
 
+#: ../phpmyadmin/docs/transformations.rst:105
+msgid ""
+"All specific transformations for mimetypes are defined through class files "
+"in the directory :file:`src/Plugins/Transformations/`. Each of them extends "
+"a certain transformation abstract class declared in "
+":file:`src/Plugins/Transformations/Abs`."
+msgstr ""
+"Alla specifika transformationer för MIME-typer definieras i klassfiler i "
+"katalogen :file:`src/Plugins/Transformations/`. Var och en utökar en viss "
+"abstrakt transformationsklass som deklareras i "
+":file:`src/Plugins/Transformations/Abs`."
+
 #: ../phpmyadmin/docs/transformations.rst:110
 msgid ""
 "They are stored in files to ease customization and to allow easy adding of "
@@ -13419,6 +13660,14 @@ msgstr ""
 "transformationerna alltid fungerar. Det är ingen mening med att tillämpa en "
 "transformation på en MIME-typ som transformationsfunktionen inte känner "
 "till."
+
+#: ../phpmyadmin/docs/transformations.rst:118
+msgid ""
+"There is a file called :file:`src/Plugins/Transformations.php` that provides"
+" some basic functions which can be included by any other transform function."
+msgstr ""
+"Filen :file:`src/Plugins/Transformations.php` tillhandahåller grundläggande "
+"funktioner som andra transformationsfunktioner kan inkludera."
 
 #: ../phpmyadmin/docs/transformations.rst:121
 msgid ""
