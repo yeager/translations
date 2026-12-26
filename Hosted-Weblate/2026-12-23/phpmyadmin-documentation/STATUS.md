@@ -4,3 +4,4 @@ Pågående. Före 247/2747 översatta, 155 fuzzy. Första 105 ofärdiga posterna
 msgfmt, l10n-lint utan GTK, hunspell och platshållarkontroll körda. Helfilens tomma poster är ännu ej översatta och rapporteras som saknade av linter.
 
 Batch 2: ytterligare 40 poster verifierade via API och serverfil. Sammanlagt 101 unika ändrade poster, inklusive rättning av en felaktig fuzzy-post. Dokumentationen är fortsatt pågående.
+Batch 3: ytterligare 35 poster verifierade via API och serverfil. Sammanlagt 136 unika ändrade poster. Dokumentationen är fortsatt pågående.
