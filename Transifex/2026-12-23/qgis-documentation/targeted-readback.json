@@ -4032,9 +4032,11 @@
     "source": {
       "other": "For bulk line direction changes, use the :ref:`qgisreverselinedirection` processing algorithm which can reverse all lines in a layer or a selection at once."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "För att ändra riktningen på flera linjer samtidigt använder du bearbetningsalgoritmen :ref:`qgisreverselinedirection`, som kan vända alla linjer i ett lager eller ett urval på en gång."
+    },
+    "readback": {
+      "other": "För att ändra riktning på flera linjer samtidigt använder du bearbetningsalgoritmen :ref:`qgisreverselinedirection`, som kan vända alla linjer i ett lager eller i ett urval på en gång."
     }
   },
   {
@@ -58193,6 +58195,606 @@
     },
     "readback": {
       "other": "Du kan skapa ringpolygoner med ikonen |addRing| :sup:`Add Ring` i verktygsfältet. Digitalisera en ny polygon inuti ett befintligt område så att den bildar ett hål. Då återstår området mellan den yttre och den inre polygonens gränser som en ringpolygon."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:7cd12345fc4c0170696b9536adeef40c:l:sv",
+    "source": {
+      "other": "Select the feature(s) to modify"
+    },
+    "old": {
+      "other": "Välj den eller de funktioner som ska modifieras"
+    },
+    "readback": {
+      "other": "Markera de objekt som ska ändras"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:753f5c23b6097ba47b250c2adc6fdd23:l:sv",
+    "source": {
+      "other": "**Order of vertices in polygon rings**"
+    },
+    "old": {
+      "other": "**Ordningsföljd för hörn i polygonringar**"
+    },
+    "readback": {
+      "other": "**Brytpunkternas ordning i polygonringar**"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:31413095b2440b8cb1af6c673b15faec:l:sv",
+    "source": {
+      "other": "Unlike the OGC standards, QGIS doesn't constrain vertices of the exterior boundary of a polygon feature to be ordered counterclockwise. Thus, you can find both directions in a layer. However, every rings of the same (multi)polygon feature will have their vertices ordered in the opposite direction to the outer boundary's."
+    },
+    "old": {
+      "other": "Till skillnad från OGC-standarderna kräver inte QGIS att hörnpunkterna i den yttre gränsen för en polygonfunktion ska ordnas moturs. Du kan alltså hitta båda riktningarna i ett lager. Alla ringar i samma (multi)polygonfunktion kommer dock att ha sina toppar ordnade i motsatt riktning mot den yttre gränsen."
+    },
+    "readback": {
+      "other": "Till skillnad från OGC-standarderna kräver QGIS inte att brytpunkterna längs ett polygonobjekts yttergräns ordnas moturs. Därför kan båda riktningarna förekomma i ett lager. Ringarna i samma polygon- eller multipolygonobjekt har dock sina brytpunkter ordnade i motsatt riktning mot yttergränsen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:78f5e402f857438d2a8176bb6c018c30:l:sv",
+    "source": {
+      "other": "You can however use the :ref:`qgisforcerhr` algorithm to constrain features of a layer to have vertices of their outer boundaries ordered in the clockwise direction, and vertices of their interior rings ordered in the counter-clockwise direction."
+    },
+    "old": {
+      "other": "Du kan dock använda algoritmen :ref:`qgisforcerhr` för att begränsa funktioner i ett lager så att hörnpunkterna i deras yttre gränser ordnas medurs och hörnpunkterna i deras inre ringar ordnas moturs."
+    },
+    "readback": {
+      "other": "Du kan använda algoritmen :ref:`qgisforcerhr` för att ordna brytpunkterna längs objektens yttergränser medurs och längs de inre ringarna moturs."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:e344377ec5479b6cd414f3cef3c99185:l:sv",
+    "source": {
+      "other": "The |fillRing| :sup:`Fill Ring` tool helps you create polygon feature that totally falls within another one without any overlapping area; that is the new feature covers a hole within the existing one. To create such a feature:"
+    },
+    "old": {
+      "other": "Verktyget |fillRing| :sup:`Fill Ring` hjälper dig att skapa polygonelement som helt faller inom ett annat utan överlappande område; det vill säga det nya elementet täcker ett hål i det befintliga. För att skapa en sådan funktion:"
+    },
+    "readback": {
+      "other": "Verktyget |fillRing| :sup:`Fill Ring` hjälper dig att skapa ett polygonobjekt som helt ryms i ett annat utan att överlappa dess yta. Det nya objektet fyller ett hål i det befintliga. Så här skapar du ett sådant objekt:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:1c5ac4b79039a4f2adfa50c6a5b9f8ef:l:sv",
+    "source": {
+      "other": "Draw a new polygon over the existing feature: QGIS adds a ring to its geometry (like if you used the |addRing| :sup:`Add Ring` tool) and creates a new feature whose geometry matches the ring (like if you :ref:`traced <tracing>` over the interior boundaries with the |capturePolygon| :sup:`Add polygon feature` tool)."
+    },
+    "old": {
+      "other": "Rita en ny polygon över den befintliga funktionen: QGIS lägger till en ring till dess geometri (som om du använde verktyget |addRing| :sup:`Add Ring`) och skapar en ny funktion vars geometri matchar ringen (som om du :ref:`traced <tracing>` över de inre gränserna med verktyget |capturePolygon| :sup:`Add polygon feature`)."
+    },
+    "readback": {
+      "other": "Rita en ny polygon över det befintliga objektet. QGIS lägger till en ring i dess geometri, som med verktyget |addRing| :sup:`Add Ring`, och skapar ett nytt objekt vars geometri motsvarar ringen, som om du hade :ref:`spårat <tracing>` de inre gränserna med |capturePolygon| :sup:`Add polygon feature`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:4019d7eb42431d618717d395ff11b72f:l:sv",
+    "source": {
+      "other": "Or alternatively, if the ring already exists on the feature, place the mouse over the ring and left-click while pressing :kbd:`Shift`: a new feature filling the hole is drawn at that place."
+    },
+    "old": {
+      "other": "Eller alternativt, om ringen redan finns på objektet, placera musen över ringen och vänsterklicka medan du trycker på :kbd:`Shift`: ett nytt objekt som fyller hålet ritas på den platsen."
+    },
+    "readback": {
+      "other": "Om ringen redan finns på objektet kan du i stället hålla pekaren över ringen och vänsterklicka medan du håller ned :kbd:`Shift`. Då ritas ett nytt objekt som fyller hålet på den platsen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:c7ecde95dd4832169069dd75f6e592f4:l:sv",
+    "source": {
+      "other": "The :guilabel:`Feature Attributes` form of the new feature opens, pre-filled with values of the \"parent\" feature and/or :ref:`fields constraints <configure_field>`."
+    },
+    "old": {
+      "other": "Formuläret :guilabel:`Feature Attributes` för den nya funktionen öppnas, förifyllt med värden för den \"överordnade\" funktionen och/eller :ref:`fields constraints <configure_field>`."
+    },
+    "readback": {
+      "other": "Formuläret :guilabel:`Feature Attributes` för det nya objektet öppnas med värden från det ”överordnade” objektet och/eller :ref:`fields constraints <configure_field>` förifyllda."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:eb78f317375816c0cad1c46c6d18dc31:l:sv",
+    "source": {
+      "other": "The |deleteRing| :sup:`Delete Ring` tool allows you to delete rings within an existing polygon, by clicking inside the hole. This tool only works with polygon and multi-polygon features. It doesn't change anything when it is used on the outer ring of the polygon."
+    },
+    "old": {
+      "other": "Med verktyget |deleteRing| :sup:`Delete Ring` kan du ta bort ringar inom en befintlig polygon genom att klicka inuti hålet. Detta verktyg fungerar endast med polygon- och multipolygonfunktioner. Det ändrar ingenting när det används på polygonens yttre ring."
+    },
+    "readback": {
+      "other": "Med verktyget |deleteRing| :sup:`Delete Ring` kan du ta bort inre ringar i en befintlig polygon genom att klicka inuti hålet. Verktyget fungerar bara med polygon- och multipolygonobjekt. Det påverkar inte polygonen om du använder det på den yttre ringen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:ba5090f6fdae4974eb4e6bcb7a58d256:l:sv",
+    "source": {
+      "other": "You can reshape line and polygon features using the |reshape| :sup:`Reshape Features` tool on the toolbar. For lines, it replaces the line part from the first to the last intersection with the original line."
+    },
+    "old": {
+      "other": "Du kan omforma linje- och polygonfunktioner med hjälp av verktyget |reshape| :sup:`Reshape Features` i verktygsfältet. För linjer ersätter verktyget linjedelen från den första till den sista skärningspunkten med den ursprungliga linjen."
+    },
+    "readback": {
+      "other": "Du kan omforma linje- och polygonobjekt med verktyget |reshape| :sup:`Reshape Features` i verktygsfältet. För linjer ersätter det linjedelen mellan den första och den sista skärningspunkten med den ursprungliga linjen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:b7c2399a6f5cf0914d0001174eaf7f27:l:sv",
+    "source": {
+      "other": "**Extend linestring geometries with reshape tool**"
+    },
+    "old": {
+      "other": "**Utöka geometrier med linjestring med verktyget reshape**"
+    },
+    "readback": {
+      "other": "**Förläng linjesträngsgeometrier med omformningsverktyget**"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:be88a4ecddcc3a4a8f3b068c368780ab:l:sv",
+    "source": {
+      "other": "Use the |reshape| :sup:`Reshape Features` tool to extend existing linestring geometries: snap to the first or last vertex of the line and draw a new one. Validate and the feature's geometry becomes the combination of the two lines."
+    },
+    "old": {
+      "other": "Använd verktyget |reshape| :sup:`Reshape Features` för att utöka befintliga linjegeometrier: snäpp till linjens första eller sista toppunkt och rita en ny. Validera och objektets geometri blir en kombination av de två linjerna."
+    },
+    "readback": {
+      "other": "Använd verktyget |reshape| :sup:`Reshape Features` för att förlänga befintliga linjesträngsgeometrier. Snäpp till linjens första eller sista brytpunkt och rita en ny del. Bekräfta så blir objektets geometri en kombination av de två linjerna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:bbd15fdbf5b1040b19f5430f9808bd10:l:sv",
+    "source": {
+      "other": "With polygons, reshaping can sometimes lead to unintended results. It is mainly useful to replace smaller parts of a polygon, not for major overhauls, and the reshape line is not allowed to cross several polygon rings, as this would generate an invalid polygon."
+    },
+    "old": {
+      "other": "Med polygoner kan omformning ibland leda till oavsiktliga resultat. Det är främst användbart för att ersätta mindre delar av en polygon, inte för större översyner, och omformningslinjen får inte korsa flera polygonringar, eftersom detta skulle generera en ogiltig polygon."
+    },
+    "readback": {
+      "other": "För polygoner kan omformning ibland ge oavsiktliga resultat. Verktyget passar främst för att ersätta mindre delar av en polygon. Omformningslinjen får inte korsa flera polygonringar eftersom det skulle skapa en ogiltig polygon."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:2a91af77fdd24f387bbb70cf959bd32e:l:sv",
+    "source": {
+      "other": "Offset Curves"
+    },
+    "old": {
+      "other": "Offset-kurvor"
+    },
+    "readback": {
+      "other": "Förskjutning av kurvor"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:26f809d1b3e05657f0dba3c9d0774f32:l:sv",
+    "source": {
+      "other": "The |offsetCurve| :sup:`Offset Curve` tool creates parallel shifts of line layers. The tool can be applied to the edited layer (the geometries are modified) or also to background layers (in which case it creates copies of the lines / rings and adds them to the edited layer). It is thus ideally suited for the creation of distance line layers. The :guilabel:`User Input` dialog pops-up, showing the displacement distance and other settings."
+    },
+    "old": {
+      "other": "Verktyget |offsetCurve| :sup:`Offset Curve` skapar parallella förskjutningar av linjelager. Verktyget kan användas på det redigerade lagret (geometrierna ändras) eller på bakgrundslager (i så fall skapas kopior av linjerna/ringarna och läggs till i det redigerade lagret). Den är därför idealisk för att skapa lager med avståndslinjer. Dialogrutan :guilabel:`User Input` dyker upp och visar förskjutningsavståndet och andra inställningar."
+    },
+    "readback": {
+      "other": "Verktyget |offsetCurve| :sup:`Offset Curve` skapar parallella förskjutningar av linjegeometrier. Det kan användas på lagret som redigeras, vilket ändrar dess geometrier, eller på bakgrundslager, vilket skapar kopior av linjerna eller ringarna och lägger till dem i lagret som redigeras. Det passar därför bra för att skapa lager med avståndslinjer. Dialogrutan :guilabel:`User Input` visas med förskjutningsavståndet och andra inställningar."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:ae3b19aa956654f0c8853f4f40dd17bf:l:sv",
+    "source": {
+      "other": "To create a shift of a line or polygon layer, you must first go into editing mode and activate the |offsetCurve| :sup:`Offset Curve` tool. Then click on a feature to shift it. Move the mouse and click where wanted or enter the desired distance in the user input widget. Holding :kbd:`Ctrl` during the 2nd click will make an offset copy. Your changes may then be saved with the |saveEdits| :sup:`Save Layer Edits` tool."
+    },
+    "old": {
+      "other": "För att skapa en förskjutning av ett linje- eller polygonlager måste du först gå till redigeringsläget och aktivera verktyget |offsetCurve| :sup:`Offset Curve`. Klicka sedan på en funktion för att skifta den. Flytta musen och klicka där du vill eller ange önskat avstånd i widgeten för användarinmatning. Håll in :kbd:`Ctrl` under det andra klicket för att göra en offsetkopia. Dina ändringar kan sedan sparas med verktyget |saveEdits| :sup:`Save Layer Edits`."
+    },
+    "readback": {
+      "other": "För att förskjuta en geometri i ett linje- eller polygonlager aktiverar du först redigeringsläget och sedan verktyget |offsetCurve| :sup:`Offset Curve`. Klicka på ett objekt för att förskjuta det. Flytta muspekaren och klicka där du vill placera geometrin, eller ange avståndet i kontrollen för användarinmatning. Håll ned :kbd:`Ctrl` vid det andra klicket för att skapa en förskjuten kopia. Spara sedan ändringarna med |saveEdits| :sup:`Save Layer Edits`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:7535d3702e1e53630f44ee3fb2e68aeb:l:sv",
+    "source": {
+      "other": "For geometries on background layers make sure that snapping is on and hold :kbd:`Ctrl` to select the geometry from the background. Also hold :kbd:`Ctrl` when doing the second click. Geometries will be converted to the target layer geometry type."
+    },
+    "old": {
+      "other": "För geometrier på bakgrundslager, se till att snapping är aktiverat och håll in :kbd:`Ctrl` för att välja geometrin från bakgrunden. Håll även inne :kbd:`Ctrl` när du gör det andra klicket. Geometrierna kommer att konverteras till mållagrets geometrityp."
+    },
+    "readback": {
+      "other": "För geometrier i bakgrundslager ska snäppning vara aktiverad. Håll ned :kbd:`Ctrl` för att välja geometrin från bakgrunden och även vid det andra klicket. Geometrierna konverteras till mållagrets geometrityp."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:e24f8ab2bb652d8b4b4e5ce2c63c2ed5:l:sv",
+    "source": {
+      "other": "QGIS options dialog (Digitizing tab then **Curve offset tools** section) or the |settings| icon in the :guilabel:`User Input` dialog allows you to configure :ref:`some parameters <curve_offset_tool>` like **Join style**, **Quadrant segments**, **Miter limit** and **End cap style**."
+    },
+    "old": {
+      "other": "I QGIS alternativdialog (fliken Digitalisering och avsnittet **Värktyg för kurvoffset**) eller ikonen |settings| i dialogrutan :guilabel:`User Input` kan du konfigurera :ref:`vissa parametrar <curve_offset_tool>` som **Join style**, **Quadrant segments**, **Miter limit** och **End cap style**."
+    },
+    "readback": {
+      "other": "I QGIS alternativdialog, på fliken Digitalisering under **Curve offset tools**, eller via ikonen |settings| i dialogrutan :guilabel:`User Input`, kan du konfigurera :ref:`vissa parametrar <curve_offset_tool>`, exempelvis **Join style**, **Quadrant segments**, **Miter limit** och **End cap style**."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:b03c86af0ca12ce534c21e4107308b8a:l:sv",
+    "source": {
+      "other": "Reverse Line"
+    },
+    "old": {
+      "other": "Omvänd linje"
+    },
+    "readback": {
+      "other": "Vänd linje"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:3162c1fa28e1ca3bee6a9b2cc9bef0ad:l:sv",
+    "source": {
+      "other": "Use the |splitFeatures| :sup:`Split Features` tool to split a feature into two or more new and independent features, ie. each geometry corresponding to a new row in the attribute table."
+    },
+    "old": {
+      "other": "Använd verktyget |splitFeatures| :sup:`Split Features` för att dela upp en funktion i två eller flera nya och oberoende funktioner, dvs. varje geometri motsvarar en ny rad i attributtabellen."
+    },
+    "readback": {
+      "other": "Använd verktyget |splitFeatures| :sup:`Split Features` för att dela ett objekt i två eller flera nya, oberoende objekt. Varje geometri motsvarar då en ny rad i attributtabellen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:af857a108e9d0dcd7603c9f6f038f358:l:sv",
+    "source": {
+      "other": "To split line or polygon features:"
+    },
+    "old": {
+      "other": "För att dela linje- eller polygonfunktioner:"
+    },
+    "readback": {
+      "other": "För att dela linje- eller polygonobjekt:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:37dbfd433638f215d2d79ca0d849eac6:l:sv",
+    "source": {
+      "other": "Draw a line across the feature(s) you want to split. If a selection is active, only selected features are split. The original feature is then assigned the biggest geometry resulting from the splitting, and new features are created for the remaining parts. Fields of the features are filled/updated according to the datasource provider rules or their :ref:`splitting policy <policies>`."
+    },
+    "old": {
+      "other": "Dra en linje över den eller de funktioner som du vill dela. Om en markering är aktiv delas endast markerade features. Den ursprungliga funktionen tilldelas sedan den största geometri som blir resultatet av delningen, och nya funktioner skapas för de återstående delarna. Fälten i funktionerna fylls i/uppdateras enligt reglerna för datakällans leverantör eller deras :ref:`splitting policy <policies>`."
+    },
+    "readback": {
+      "other": "Dra en linje över de objekt du vill dela. Om det finns en aktiv markering delas bara markerade objekt. Det ursprungliga objektet får den största geometrin som delningen ger, och nya objekt skapas för de återstående delarna. Objektens fält fylls i eller uppdateras enligt datakällans leverantörs regler eller deras :ref:`splitting policy <policies>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:5a59117d4a3b15b1be258f7dc572541a:l:sv",
+    "source": {
+      "other": "You can then as usual modify any of the attributes of any resulting feature."
+    },
+    "old": {
+      "other": "Du kan sedan som vanligt modifiera alla attribut för den resulterande funktionen."
+    },
+    "readback": {
+      "other": "Du kan sedan som vanligt ändra attributen för de nya objekten."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:918cd54af6cd6f10a38a02727f9efe71:l:sv",
+    "source": {
+      "other": "**Split a polyline into new features in one-click**"
+    },
+    "old": {
+      "other": "**Dela upp en polylinje i nya funktioner med ett klick**"
+    },
+    "readback": {
+      "other": "**Dela en polylinje i nya objekt med ett klick**"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:e003bd1058958cc74567cdfd9c5d6b31:l:sv",
+    "source": {
+      "other": "Using the |splitFeatures| :sup:`Split Features` tool, snap and click on an existing vertex of a polyline feature to split that feature into two new features."
+    },
+    "old": {
+      "other": "Använd verktyget |splitFeatures| :sup:`Split Features` och klicka på ett befintligt toppunkt i en polylinjefunktion för att dela upp funktionen i två nya funktioner."
+    },
+    "readback": {
+      "other": "Med verktyget |splitFeatures| :sup:`Split Features` snäpper du till och klickar på en befintlig brytpunkt i ett polylinjeobjekt för att dela det i två nya objekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:561f970c04a4d932e7c9e6742baa5de6:l:sv",
+    "source": {
+      "other": "Split parts"
+    },
+    "old": {
+      "other": "Delade delar"
+    },
+    "readback": {
+      "other": "Dela delar"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:1879062a9d0faab80f530182bdb79c5f:l:sv",
+    "source": {
+      "other": "In QGIS it is possible to split the parts of a multi part feature so that the number of parts is increased. Just draw a line across the part you want to split using the |splitParts| :sup:`Split Parts` icon."
+    },
+    "old": {
+      "other": "I QGIS är det möjligt att dela upp delarna i en flerdelad funktion så att antalet delar ökar. Dra bara en linje över den del som du vill dela med hjälp av ikonen |splitParts| :sup:`Split Parts`."
+    },
+    "readback": {
+      "other": "I QGIS kan du dela delar av ett flerdelat objekt så att antalet delar ökar. Dra en linje över den del du vill dela med verktyget |splitParts| :sup:`Split Parts`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:472de5cbdc7627021a3236165dfefb6d:l:sv",
+    "source": {
+      "other": "Using the |splitParts| :sup:`Split Parts` tool, snap and click on an existing vertex of a polyline feature to split the feature into two new polylines belonging to the same feature."
+    },
+    "old": {
+      "other": "Använd verktyget |splitParts| :sup:`Split Parts` och klicka på ett befintligt toppunkt i en polylinjefunktion för att dela upp funktionen i två nya polylinjer som tillhör samma funktion."
+    },
+    "readback": {
+      "other": "Med verktyget |splitParts| :sup:`Split Parts` snäpper du till och klickar på en befintlig brytpunkt i ett polylinjeobjekt för att dela det i två nya polylinjer som tillhör samma objekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:addbf021552cea032da383210e10f77b:l:sv",
+    "source": {
+      "other": "Merge selected features"
+    },
+    "old": {
+      "other": "Slå samman utvalda funktioner"
+    },
+    "readback": {
+      "other": "Slå samman markerade objekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:4c119977833f98b22d47ab79bcc60489:l:sv",
+    "source": {
+      "other": "The |mergeFeatures| :sup:`Merge Selected Features` tool allows you to create a new feature by merging existing ones: their geometries are merged to generate a new one. If features don't have common boundaries, a multipolygon/multipolyline/multipoint feature is created."
+    },
+    "old": {
+      "other": "Med verktyget |mergeFeatures| :sup:`Merge Selected Features` kan du skapa en ny funktion genom att slå samman befintliga funktioner: deras geometrier slås samman för att generera en ny. Om funktionerna inte har gemensamma gränser skapas en multipolygon/multipolylinje/multipunktsfunktion."
+    },
+    "readback": {
+      "other": "Med verktyget |mergeFeatures| :sup:`Merge Selected Features` kan du skapa ett nytt objekt genom att slå samman befintliga objekts geometrier. Om objekten inte har gemensamma gränser skapas ett flerdelat punkt-, linje- eller polygonobjekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:a2047802537ee2cb9dc350ea25f055cd:l:sv",
+    "source": {
+      "other": "First, select the features you'd like to combine."
+    },
+    "old": {
+      "other": "Välj först de funktioner som du vill kombinera."
+    },
+    "readback": {
+      "other": "Markera först de objekt du vill kombinera."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:2746bd25b1165108ac6d050ab0fa9629:l:sv",
+    "source": {
+      "other": "selecting a row in the table and pressing :guilabel:`Take attributes from selected feature` to use the values of this initial feature;"
+    },
+    "old": {
+      "other": "välja en rad i tabellen och trycka på :guilabel:`Take attributes from selected feature` för att använda värdena för denna första funktion;"
+    },
+    "readback": {
+      "other": "markera en rad i tabellen och trycka på :guilabel:`Take attributes from selected feature` för att använda värdena från det ursprungliga objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:ee4d7032ca1b4ff9994ca723ea5f6eba:l:sv",
+    "source": {
+      "other": "pressing the :guilabel:`Take attributes from the largest geometry` to use the attributes from the longest line feature, the largest polygon, or the multipoints with the most parts;"
+    },
+    "old": {
+      "other": "tryck på :guilabel:`Take attributes from the largest geometry` för att använda attributen från den längsta linjefunktionen, den största polygonen eller multipunkterna med flest delar;"
+    },
+    "readback": {
+      "other": "trycka på :guilabel:`Take attributes from the largest geometry` för att använda attributen från det längsta linjeobjektet, den största polygonen eller det flerdelade punktobjekt som har flest delar"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:b30f9227ac44697ed594aa9f23283ec9:l:sv",
+    "source": {
+      "other": "pressing :guilabel:`Skip all fields` to use empty attributes;"
+    },
+    "old": {
+      "other": "tryck på :guilabel:`Skippa alla fält` för att använda tomma attribut;"
+    },
+    "readback": {
+      "other": "trycka på :guilabel:`Skip all fields` för att använda tomma attribut"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:4290201e62dd9e4db23e54d962dcda41:l:sv",
+    "source": {
+      "other": "expanding the drop down menu at the top of the table, select any of the above options to apply to the corresponding field only. There, you can also choose to aggregate the initial features attributes (Minimum, Maximum, Median, Sum, Count, Concatenation... depending on the type of the field. see :ref:`statistical_summary` for the full list of functions)."
+    },
+    "old": {
+      "other": "expandera rullgardinsmenyn längst upp i tabellen och välj något av ovanstående alternativ som endast ska gälla för motsvarande fält. Där kan du också välja att aggregera de ursprungliga funktionernas attribut (Minimum, Maximum, Median, Sum, Count, Concatenation ... beroende på fältets typ. se :ref:`statistical_summary` för en fullständig lista över funktioner)."
+    },
+    "readback": {
+      "other": "öppna rullgardinsmenyn överst i tabellen och välja något av alternativen ovan för enbart det aktuella fältet. Där kan du också aggregera de ursprungliga objektens attribut med exempelvis minimum, maximum, median, summa, antal eller sammanfogning, beroende på fälttyp. Se :ref:`statistical_summary` för hela listan med funktioner."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:a7add898601e56d1b8268f03b69716d5:l:sv",
+    "source": {
+      "other": "If the layer has default values or clauses present on fields, these are used as the initial value for the merged feature."
+    },
+    "old": {
+      "other": "Om lagret har standardvärden eller klausuler för fält används dessa som det ursprungliga värdet för den sammanslagna funktionen."
+    },
+    "readback": {
+      "other": "Om lagret har standardvärden eller villkor för fälten används dessa som utgångsvärden för det sammanslagna objektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:5311c3fa0a897616391ca559eefe1299:l:sv",
+    "source": {
+      "other": "Press :guilabel:`OK` to apply the modifications. A single (multi)feature is created in the layer, replacing the previously selected ones."
+    },
+    "old": {
+      "other": "Tryck på :guilabel:`OK` för att tillämpa ändringarna. En enskild (multi)feature skapas i lagret och ersätter de tidigare valda."
+    },
+    "readback": {
+      "other": "Tryck på :guilabel:`OK` för att tillämpa ändringarna. Ett enda objekt, eventuellt flerdelat, skapas i lagret och ersätter de tidigare markerade objekten."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:94f7656e6efa9cfea5165f65b46f4d6f:l:sv",
+    "source": {
+      "other": "Merge attributes of selected features"
+    },
+    "old": {
+      "other": "Slå samman attribut för utvalda funktioner"
+    },
+    "readback": {
+      "other": "Slå samman attribut för markerade objekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:0675f80d21041fa890768a8432801be4:l:sv",
+    "source": {
+      "other": "The |mergeFeatureAttributes| :sup:`Merge Attributes of Selected Features` tool allows you to apply same attributes to features without merging their boundaries. The dialog is the same as the ``Merge Selected Features`` tool's except that unlike that tool, selected objects are kept with their geometry while some of their attributes are made identical."
+    },
+    "old": {
+      "other": "Med verktyget |mergeFeatureAttributes| :sup:`Merge Attributes of Selected Features` kan du använda samma attribut på objekt utan att sammanfoga deras gränser. Dialogrutan är densamma som för verktyget ``Merge Selected Features``, men till skillnad från det verktyget behåller valda objekt sin geometri medan vissa av deras attribut görs identiska."
+    },
+    "readback": {
+      "other": "Med verktyget |mergeFeatureAttributes| :sup:`Merge Attributes of Selected Features` kan du ge objekt samma attribut utan att slå samman deras gränser. Dialogrutan är densamma som för ``Merge Selected Features``, men de markerade objekten behåller sina geometrier medan vissa attribut görs identiska."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:880e53aa7114470b57c0f34fee58d106:l:sv",
+    "source": {
+      "other": "The |rotatePointSymbols| :sup:`Rotate Point Symbols` allows you to individually change the rotation of point symbols in the map canvas."
+    },
+    "old": {
+      "other": "Med funktionen |rotatePointSymbols| :sup:`Rotate Point Symbols` kan du individuellt ändra rotationen för punktsymboler i kartbilden."
+    },
+    "readback": {
+      "other": "Med verktyget |rotatePointSymbols| :sup:`Rotate Point Symbols` kan du ändra rotationen för enskilda punktsymboler i kartvyn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:fd32ee76019ad8fae55c2aa0451f0274:l:sv",
+    "source": {
+      "other": "First, you need to indicate the field to store the rotation value in. This is made by assigning a field to the symbol :ref:`data-defined <data_defined>` rotation property:"
+    },
+    "old": {
+      "other": "Först måste du ange det fält som rotationsvärdet ska lagras i. Detta görs genom att tilldela ett fält till symbolen :ref:`data-defined <data_defined>` rotationsegenskap:"
+    },
+    "readback": {
+      "other": "Ange först vilket fält rotationsvärdet ska lagras i. Tilldela ett fält till symbolens :ref:`data-defined <data_defined>` rotationsegenskap."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:01758ec763f5d44af387a3f1b7c79e62:l:sv",
+    "source": {
+      "other": "In the :menuselection:`Layer Properties --> Symbology` dialog, browse to the symbol editor dialog."
+    },
+    "old": {
+      "other": "I dialogrutan :menuselection:`Lageregenskaper --> Symbology` bläddrar du till dialogrutan för symbolredigering."
+    },
+    "readback": {
+      "other": "Öppna symbolredigeraren via dialogrutan :menuselection:`Layer Properties --> Symbology`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:69e6d695801dafb84ce58a993b7bf4cc:l:sv",
+    "source": {
+      "other": "Click the |dataDefine| :guilabel:`Data-defined override` widget near the :guilabel:`Rotation` option of the top :guilabel:`Marker` level (preferably) of the symbol layers."
+    },
+    "old": {
+      "other": "Klicka på widgeten |dataDefine| :guilabel:`Data-defined override` nära alternativet :guilabel:`Rotation` på den översta :guilabel:`Marker`-nivån (helst) i symbollagren."
+    },
+    "readback": {
+      "other": "Klicka på kontrollen |dataDefine| :guilabel:`Data-defined override` vid alternativet :guilabel:`Rotation`, helst på symbollagrens översta :guilabel:`Marker`-nivå."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:a662397862913769f5b1b5e587ee61b7:l:sv",
+    "source": {
+      "other": "Choose a field in the :guilabel:`Field Type` combobox. Values of this field are hence used to rotate each feature's symbol accordingly."
+    },
+    "old": {
+      "other": "Välj ett fält i kombinationsrutan :guilabel:`Field Type`. Värdena i detta fält används för att rotera varje objekts symbol i enlighet med detta."
+    },
+    "readback": {
+      "other": "Välj ett fält i kombinationsrutan :guilabel:`Field Type`. Fältets värden används sedan för att rotera respektive objekts symbol."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:c74beedf4f77e191380f236020c05e47:l:sv",
+    "source": {
+      "other": "You can also check the :sup:`Store data in project` entry to generate an :ref:`auxiliary data storage <vector_auxiliary_storage>` field to control the rotation value."
+    },
+    "old": {
+      "other": "Du kan också kontrollera :sup:`Lagra data i projekt` för att generera ett :ref:`auxiliary data storage <vector_auxiliary_storage>`-fält för att styra rotationsvärdet."
+    },
+    "readback": {
+      "other": "Du kan också markera :sup:`Store data in project` för att skapa ett fält i :ref:`auxiliary data storage <vector_auxiliary_storage>` som styr rotationsvärdet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:3cea792de78a9fe206ecdb8d5ff819c9:l:sv",
+    "source": {
+      "other": "Setting the data-defined rotation field at the topmost level of the symbol tree automatically propagates it to all the symbol layers, a prerequisite to perform graphical symbol rotation with the :guilabel:`Rotate Point Symbols` tool. Indeed, if a symbol layer does not have the same field attached to its rotation property, the tool will not work."
+    },
+    "old": {
+      "other": "Om det datadefinierade rotationsfältet ställs in på symbolträdets översta nivå sprids det automatiskt till alla symbollager, vilket är en förutsättning för att kunna utföra grafisk symbolrotation med verktyget :guilabel:`Rotate Point Symbols`. Om ett symbollager inte har samma fält kopplat till sin rotationsegenskap kommer verktyget inte att fungera."
+    },
+    "readback": {
+      "other": "Om du anger det datadefinierade rotationsfältet på symbolträdets översta nivå tilldelas det automatiskt alla symbollager. Det krävs för att kunna rotera symboler grafiskt med :guilabel:`Rotate Point Symbols`. Verktyget fungerar inte om något symbollager saknar samma fält för rotationsegenskapen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:862b9fe2355c4a8a5b0160639bcca0d8:l:sv",
+    "source": {
+      "other": "Then click on a point symbol in the map canvas with the |rotatePointSymbols| :sup:`Rotate Point Symbols` tool"
+    },
+    "old": {
+      "other": "Klicka sedan på en punktsymbol i kartbilden med verktyget |rotatePointSymbols| :sup:`Rotate Point Symbols` (rotera punktsymboler)"
+    },
+    "readback": {
+      "other": "Klicka sedan på en punktsymbol i kartvyn med verktyget |rotatePointSymbols| :sup:`Rotate Point Symbols`"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:c98889c63cdf14ef04ab8a6d380a529c:l:sv",
+    "source": {
+      "other": "Move the mouse around. A red arrow with the rotation value will be visualized (see :numref:`Figure_rotate_point`). If you hold the :kbd:`Ctrl` key while moving, the rotation will be done in 15 degree steps."
+    },
+    "old": {
+      "other": "Flytta musen runt. En röd pil med rotationsvärdet kommer att visualiseras (se :numref:`Figure_rotate_point`). Om du håller ned :kbd:`Ctrl`-tangenten medan du rör dig kommer rotationen att ske i steg om 15 grader."
+    },
+    "readback": {
+      "other": "Flytta muspekaren. En röd pil med rotationsvärdet visas (se :numref:`Figure_rotate_point`). Om du håller ned :kbd:`Ctrl` medan du flyttar pekaren sker rotationen i steg om 15 grader."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:053902eab820f5920bb2e44776d3f184:l:sv",
+    "source": {
+      "other": "The |offsetPointSymbols| :sup:`Offset Point Symbols` allows you to interactively change the rendered position of point symbols in the map canvas. This tool behaves like the |rotatePointSymbols| :sup:`Rotate Point Symbols` tool except that it requires you to connect a field to the data-defined :guilabel:`Offset (X,Y)` property of each layer of the symbol. The field will then be populated with the offset coordinates for the features whose symbol is moved in the map canvas."
+    },
+    "old": {
+      "other": "Med |offsetPointSymbols| :sup:`Offset Point Symbols` kan du interaktivt ändra den återgivna positionen för punktsymboler i kartbilden. Det här verktyget fungerar som verktyget |rotatePointSymbols| :sup:`Rotate Point Symbols` förutom att du måste ansluta ett fält till den datadefinierade egenskapen :guilabel:`Offset (X,Y)` för varje lager i symbolen. Fältet kommer sedan att fyllas med offsetkoordinaterna för de objekt vars symbol flyttas i kartbilden."
+    },
+    "readback": {
+      "other": "Med verktyget |offsetPointSymbols| :sup:`Offset Point Symbols` kan du interaktivt ändra den återgivna positionen för punktsymboler i kartvyn. Det fungerar som |rotatePointSymbols| :sup:`Rotate Point Symbols`, men kräver att du kopplar ett fält till den datadefinierade egenskapen :guilabel:`Offset (X,Y)` i varje symbollager. Fältet fylls sedan med förskjutningskoordinaterna för de objekt vars symbol flyttas i kartvyn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:65471463a83147889109bc7dd56c3120:s:6c3b17a6562191efb49281964b91b4c9:l:sv",
+    "source": {
+      "other": "Associate a field to the data-defined widget of the :guilabel:`Offset (X,Y)` property of the symbol. If the symbol is made with many layers, you may want to assign the field to each of them"
+    },
+    "old": {
+      "other": "Associera ett fält till den datadefinierade widgeten för egenskapen :guilabel:`Offset (X,Y)` i symbolen. Om symbolen består av många lager kanske du vill tilldela fältet till vart och ett av dem"
+    },
+    "readback": {
+      "other": "Koppla ett fält till den datadefinierade kontrollen för symbolens egenskap :guilabel:`Offset (X,Y)`. Om symbolen består av flera lager kan du behöva tilldela fältet till vart och ett av dem."
     }
   }
 ]
