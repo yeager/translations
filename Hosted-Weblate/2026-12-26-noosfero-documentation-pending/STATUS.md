@@ -1,0 +1,2 @@
+# Noosfero documentation, väntande ändringar
+2026-12-26. 40 översättningar förberedda lokalt. Ingen av dessa skickades upp. API svarar 403 med ”This translation is currently locked.” Komponentens API anger locked=true och auto_lock_error=true. Återuppta efter att det automatiska felet har åtgärdats. Kontrollera serverns aktuella innehåll före uppladdning. Delta klarar msgfmt och l10n-lint. Hel fil har ofärdiga strängar. Hunspell körd. Senaste GitLab-tagg 2.10.0 från 2019, kod aktiv 2026.
