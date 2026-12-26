@@ -1,0 +1,19 @@
+diff --git a/src/i18n.js b/src/i18n.js
+index 82a85b7..4369832 100644
+--- a/src/i18n.js
++++ b/src/i18n.js
+@@ -77,12 +77,13 @@ const STR = {
+  ,
+     wbPickFiles: 'Wybierz utwory do dodania do Apple Music', wbPickFolder: 'Wybierz foldery albumów do dodania do Apple Music', wbAudio: 'Pliki audio'
+   }
++  ,sv: {"show": "Visa fönster", "hide": "Dölj fönster", "play": "Spela upp", "pause": "Pausa", "next": "Nästa spår", "previous": "Föregående spår", "coverView": "Omslagsvy", "love": "Gilla", "unlove": "Ta bort från gillade", "lyrics": "Sångtext", "notifications": "Avisera om varje låt", "closeToTray": "Stäng till systembrickan", "theme": "Tema", "themeSystem": "System (ljust/mörkt)", "themeAurora": "Aurora (ljust/mörkt)", "layout": "Layout", "layoutClassic": "Klassisk (före 0.3)", "layoutDock": "Docka (stor spelare längst ned)", "startHidden": "Starta med systemet (dold i systembrickan)", "history": "Spara lyssningshistorik (statistik)", "historyNote": "Sparas endast på den här datorn i ~/.local/share/linux-apple-music-player/history.jsonl.", "reload": "Läs in på nytt", "settings": "Inställningar", "accentNote": "Systemtemat använder accentfärgen du valde i Ubuntu (Inställningar → Utseende).", "general": "Allmänt", "account": "Konto", "signOut": "Logga ut och rensa data", "signOutConfirm": "Vill du logga ut från Apple Music och ta bort alla lokala appdata?", "quit": "Avsluta", "nothingPlaying": "Inget spelas upp", "nowPlaying": "Spelas nu", "cancel": "Avbryt", "ok": "Logga ut", "drmWait": "Förbereder DRM-modulen (första starten kan ta en stund)…", "drmFail": "Widevine-modulen kunde inte läsas in. Endast förhandsvisningar kan spelas upp. Kontrollera internetanslutningen och starta om appen.", "wbPickFiles": "Välj låtar att lägga till i Apple Music", "wbPickFolder": "Välj albumkataloger att lägga till i Apple Music", "wbAudio": "Ljudfiler"}
+ };
+ 
+ function detectLang(appLocale) {
+   const cands = [process.env.LC_ALL, process.env.LC_MESSAGES, process.env.LANG, process.env.LANGUAGE, appLocale];
+   for (const c of cands) {
+-    if (c && c.trim()) return c.toLowerCase().startsWith('pl') ? 'pl' : 'en';
++    if (c && c.trim()) return c.toLowerCase().startsWith('sv') ? 'sv' : c.toLowerCase().startsWith('pl') ? 'pl' : 'en';
+   }
+   return 'en';
+ }

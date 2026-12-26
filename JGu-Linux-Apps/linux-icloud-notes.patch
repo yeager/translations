@@ -1,0 +1,39 @@
+diff --git a/src/src/linux_icloud_notes/i18n.py b/src/src/linux_icloud_notes/i18n.py
+index 8fab070..149c4e1 100644
+--- a/src/src/linux_icloud_notes/i18n.py
++++ b/src/src/linux_icloud_notes/i18n.py
+@@ -52,6 +52,9 @@ PL = {
+     "Supported by Claude": "Supported by Claude",
+ }
+ 
++# Swedish translations, keyed like the existing catalog.
++SV = {'Notes': 'Anteckningar', 'Reload (F5)': 'Läs in på nytt (F5)', 'Main menu': 'Huvudmeny', 'Preferences': 'Inställningar', 'Theme': 'Tema', 'System': 'System', 'Aurora': 'Aurora', 'Language': 'Språk', 'Automatic (system language)': 'Automatiskt (systemspråk)', 'Language change takes effect after restarting the app': 'Språkändringen börjar gälla när appen startas om', 'Zoom': 'Zoom', 'Zoom in': 'Zooma in', 'Zoom out': 'Zooma ut', 'Reset zoom': 'Återställ zoom', 'Print…': 'Skriv ut…', 'Sign out and forget this computer…': 'Logga ut och glöm den här datorn…', 'Sign out?': 'Logga ut?', 'This removes the saved iCloud session from this computer. Your notes stay in iCloud.': 'Detta tar bort den sparade iCloud-sessionen från datorn. Dina anteckningar finns kvar i iCloud.', 'Cancel': 'Avbryt', 'Sign out': 'Logga ut', 'Signed out': 'Utloggad', 'About Linux iCloud Notes': 'Om Linux iCloud Notes', 'Quit': 'Avsluta', 'Appearance': 'Utseende', 'Window colours; light or dark follows the system': 'Fönsterfärgerna följer systemets ljusa eller mörka läge', 'Spell checking (Polish + English)': 'Stavningskontroll (polska och engelska)', 'General': 'Allmänt', 'Write and edit your iCloud notes on Ubuntu': 'Skriv och redigera dina iCloud-anteckningar på Ubuntu', 'Unofficial – not affiliated with Apple.': 'Inofficiell – har ingen anknytning till Apple.', 'Opening your notes…': 'Öppnar dina anteckningar…', 'Downloaded: %s': 'Hämtat: %s', 'Open': 'Öppna', 'Download failed: %s': 'Hämtningen misslyckades: %s', 'No connection – retrying…': 'Ingen anslutning – försöker igen…', 'Offline – changes may not be saved': 'Offline – ändringar kanske inte sparas', 'Back online': 'Ansluten igen', 'made by: JGu': 'Skapad av JGu', 'Supported by Claude': 'Med stöd av Claude'}
++
+ 
+ def load_settings():
+     try:
+@@ -76,16 +79,20 @@ def system_lang():
+     for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+         v = os.environ.get(var, "")
+         if v:
+-            return "pl" if v.lower().startswith("pl") else "en"
++            if v.lower().startswith("sv"):
++                return "sv"
++            return "sv" if v.lower().startswith("sv") else "pl" if v.lower().startswith("pl") else "en"
+     try:
+-        return "pl" if (locale.getlocale()[0] or "").lower().startswith("pl") else "en"
++        if (locale.getlocale()[0] or "").lower().startswith("sv"):
++            return "sv"
++        return "sv" if (locale.getlocale()[0] or "").lower().startswith("sv") else "pl" if (locale.getlocale()[0] or "").lower().startswith("pl") else "en"
+     except Exception:  # noqa: BLE001
+         return "en"
+ 
+ 
+ _pref = load_settings().get("language", "auto")
+-LANG = _pref if _pref in ("pl", "en") else system_lang()
++LANG = _pref if _pref in ("pl", "en", "sv") else system_lang()
+ 
+ 
+ def _(s):
+-    return PL.get(s, s) if LANG == "pl" else s
++    return SV.get(s, s) if LANG == "sv" else PL.get(s, s) if LANG == "pl" else s
