@@ -33,9 +33,31 @@ msgstr ""
 " på frågerutans sida strängarna ``/*[VARIABLE{variable-number}]*/`` i den "
 "sparade frågan."
 
+#: ../phpmyadmin/docs/bookmarks.rst:34
+msgid ""
+"Also remember, that everything else inside the ``/*[VARIABLE{variable-"
+"number}]*/`` string for your query will remain the way it is, but will be "
+"stripped of the ``/**/`` chars. So you can use:"
+msgstr ""
+"Kom också ihåg att allt annat inuti strängen ``/*[VARIABLE{variable-"
+"number}]*/`` för din fråga lämnas oförändrat, men att tecknen ``/**/`` tas "
+"bort. Därför kan du använda:"
+
 #: ../phpmyadmin/docs/bookmarks.rst:42
 msgid "which will be expanded to"
 msgstr "som expanderas till"
+
+#: ../phpmyadmin/docs/bookmarks.rst:63
+msgid ""
+"**NOTE THE ABSENCE OF SPACES** inside the ``/**/`` construct. Any spaces "
+"inserted there will be later also inserted as spaces in your query and may "
+"lead to unexpected results especially when using the variable expansion "
+"inside of a \"LIKE ''\" expression."
+msgstr ""
+"**OBSERVERA ATT DET INTE FINNS NÅGRA MELLANSLAG** inuti konstruktionen "
+"``/**/``. Alla mellanrum du lägger in där sätts senare också in som "
+"mellanrum i frågan och kan ge oväntade resultat, särskilt när "
+"variabelexpansion används inuti ett uttryck av typen \"LIKE ''\"."
 
 #: ../phpmyadmin/docs/bookmarks.rst:69
 msgid "Browsing a table using a bookmark"
@@ -739,6 +761,14 @@ msgstr ""
 msgid "Default export format."
 msgstr "Standardformat för export."
 
+#: ../phpmyadmin/docs/config.rst:2810
+msgid ""
+"Defines charset for generated export. By default no charset conversion is "
+"done assuming UTF-8."
+msgstr ""
+"Anger teckenuppsättningen för exporterade data. Som standard görs ingen "
+"konvertering eftersom UTF-8 förutsätts."
+
 #: ../phpmyadmin/docs/config.rst:2845
 msgid "Remove DEFINER clause from the event, view and routine definitions."
 msgstr ""
@@ -917,6 +947,15 @@ msgid ""
 msgstr ""
 "Aktivera loggning av frågor och körtider till syslog. Kräver att "
 ":config:option:`$cfg['DBG']['sql']` är aktiverat."
+
+#: ../phpmyadmin/docs/config.rst:3912
+msgid ""
+"Enable to let server present itself as demo server. This is used for "
+"`phpMyAdmin demo server <https://www.phpmyadmin.net/try/>`_."
+msgstr ""
+"Aktivera för att låta servern presentera sig som en demonstrationsserver. "
+"Detta används för `phpMyAdmins demonstrationsserver "
+"<https://www.phpmyadmin.net/try/>`_."
 
 #: ../phpmyadmin/docs/config.rst:3915
 msgid "It currently changes following behavior:"
@@ -3535,6 +3574,20 @@ msgstr ""
 "1.28 Min MySQL-server avvisar ibland frågor och returnerar meddelandet "
 "”Errorcode: 13”. Vad betyder det?"
 
+#: ../phpmyadmin/docs/faq.rst:375
+msgid ""
+"This can happen due to a MySQL bug when having database / table names with "
+"upper case characters although ``lower_case_table_names`` is set to 1. To "
+"fix this, turn off this directive, convert all database and table names to "
+"lower case and turn it on again. Alternatively, there's a bug-fix available "
+"starting with MySQL 3.23.56 / 4.0.11-gamma."
+msgstr ""
+"Det här kan inträffa på grund av ett MySQL-fel om databas- eller tabellnamn "
+"innehåller versaler trots att ``lower_case_table_names`` är satt till 1. "
+"Åtgärda det genom att stänga av direktivet, konvertera alla databas- och "
+"tabellnamn till gemener och sedan aktivera det igen. Det finns också en "
+"felrättning från och med MySQL 3.23.56 / 4.0.11-gamma."
+
 # 22c528af29de44ed8baf490252acd7f3
 #: ../phpmyadmin/docs/faq.rst:385
 msgid ""
@@ -3803,6 +3856,14 @@ msgstr ""
 "måste tilde (~) URL-kodas som %7E på raderna med ProxyPassReverse\\*. Detta "
 "gäller inte specifikt phpMyAdmin utan är Apaches beteende."
 
+#: ../phpmyadmin/docs/faq.rst:634
+msgid ""
+"<https://httpd.apache.org/docs/2.2/mod/mod_proxy.html>, "
+":config:option:`$cfg['PmaAbsoluteUri']`"
+msgstr ""
+"<https://httpd.apache.org/docs/2.2/mod/mod_proxy.html>, "
+":config:option:`$cfg['PmaAbsoluteUri']`"
+
 # ac9185a8b4694125afb082bc8b084fc7
 #: ../phpmyadmin/docs/faq.rst:639
 msgid ""
@@ -4016,6 +4077,16 @@ msgstr ""
 "2.5 Varje gång jag vill infoga eller ändra en rad eller ta bort en databas "
 "eller tabell visas ett 404-fel (sidan hittades inte), eller så ombeds jag "
 "logga in igen vid HTTP- eller cookieautentisering. Vad är fel?"
+
+#: ../phpmyadmin/docs/faq.rst:831
+msgid ""
+"If you are running phpMyAdmin behind reverse proxy, please set the "
+":config:option:`$cfg['PmaAbsoluteUri']` directive in the phpMyAdmin "
+"configuration file to match your setup."
+msgstr ""
+"Om du kör phpMyAdmin bakom en omvänd proxy ska du ange ett värde för "
+"direktivet :config:option:`$cfg['PmaAbsoluteUri']` i phpMyAdmins "
+"konfigurationsfil som motsvarar din installation."
 
 # 974dc07cbc09437fa95239c21669c07b
 #: ../phpmyadmin/docs/faq.rst:838
@@ -4964,6 +5035,24 @@ msgstr ""
 "konfigurerad att skicka :mailheader:`Content Security Policy`-huvuden kan de"
 " åsidosätta dem från phpMyAdmin."
 
+#: ../phpmyadmin/docs/faq.rst:1453
+msgid ""
+"5.21 I get errors about potentially unsafe operation when browsing table or "
+"executing SQL query."
+msgstr ""
+"5.21 Jag får fel om en potentiellt osäker åtgärd när jag bläddrar i en "
+"tabell eller kör en SQL-fråga."
+
+#: ../phpmyadmin/docs/faq.rst:1461
+msgid ""
+"This is usually caused by web application firewall doing requests filtering."
+" It tries to prevent SQL injection, however phpMyAdmin is tool designed to "
+"execute SQL queries, thus it makes it unusable."
+msgstr ""
+"Detta orsakas vanligtvis av en brandvägg för webbapplikationer som filtrerar"
+" begäranden. Den försöker förhindra SQL-injektion, men phpMyAdmin är avsett "
+"att köra SQL-frågor och blir därför oanvändbart."
+
 # f9310a389ec04496b46c478647c239f4
 #: ../phpmyadmin/docs/faq.rst:1480
 msgid ""
@@ -5095,6 +5184,14 @@ msgstr ""
 "Kör. Från version 2.7.0 har importmotorn skrivits om. Uppgradera om möjligt "
 "för att använda de nya funktionerna. För mer hjälp, sök efter ordet ”upload”"
 " i det här dokumentet."
+
+#: ../phpmyadmin/docs/faq.rst:1542
+msgid ""
+"Note: For errors while importing of dumps exported from older MySQL versions"
+" to newer MySQL versions, please check :ref:`faq6_41`."
+msgstr ""
+"Obs! Om du får fel när du importerar dumpar från äldre MySQL-versioner till "
+"nyare versioner, se :ref:`faq6_41`."
 
 # 51e30f2dca5346078de17f5ea18ded0d
 #: ../phpmyadmin/docs/faq.rst:1548
@@ -6106,9 +6203,45 @@ msgstr ""
 "parameters\" är markerad identifieras parametrarna och inmatningsfält för "
 "dem visas. Värdena som anges i fälten sätts in i frågan innan den körs."
 
+#: ../phpmyadmin/docs/faq.rst:2171
+msgid ""
+"6.41 I get import errors while importing the dumps exported from older MySQL"
+" versions (pre-5.7.6) into newer MySQL versions (5.7.7+), but they work fine"
+" when imported back on same older versions ?"
+msgstr ""
+"6.41 Jag får importfel när jag importerar dumpar från äldre MySQL-versioner "
+"(före 5.7.6) till nyare versioner (5.7.7+), men de fungerar bra när jag "
+"importerar dem till samma äldre versioner. Varför?"
+
+#: ../phpmyadmin/docs/faq.rst:2178
+msgid ""
+"Since MySQL version 5.7.9, the default value for `innodb_strict_mode` is "
+"`ON` and thus would generate an error when such a CREATE TABLE or ALTER "
+"TABLE statement is encountered."
+msgstr ""
+"Sedan MySQL 5.7.9 är standardvärdet för `innodb_strict_mode` `ON`, vilket "
+"gör att ett fel uppstår när en sådan CREATE TABLE- eller ALTER TABLE-sats "
+"påträffas."
+
+#: ../phpmyadmin/docs/faq.rst:2183
+msgid ""
+"Change the value of `innodb_strict_mode` to `OFF` before starting the import"
+" and turn it `ON` after the import is successfully completed."
+msgstr ""
+"Ändra värdet för `innodb_strict_mode` till `OFF` innan du påbörjar importen "
+"och sätt det till `ON` när importen är klar."
+
 #: ../phpmyadmin/docs/faq.rst:2185
 msgid "This can be achieved in two ways:"
 msgstr "Det kan göras på två sätt:"
+
+#: ../phpmyadmin/docs/faq.rst:2190
+msgid ""
+"After the import is done, it is suggested that the value of "
+"`innodb_strict_mode` should be reset to the original value."
+msgstr ""
+"När importen är klar bör du återställa värdet för `innodb_strict_mode` till "
+"det ursprungliga värdet."
 
 # 5405efb60e934acdb63634ec2aaf507f
 #: ../phpmyadmin/docs/faq.rst:2201
@@ -7460,6 +7593,14 @@ msgstr "Uttagsfil för databasanslutningen."
 msgid "Comma-separated list of socket files for the database connections."
 msgstr "Kommaseparerad lista över uttagsfiler för databasanslutningarna."
 
+#: ../phpmyadmin/docs/setup.rst:237
+msgid ""
+"The fully-qualified path (``https://pma.example.net/``) where the reverse "
+"proxy makes phpMyAdmin available."
+msgstr ""
+"Den fullständigt kvalificerade sökvägen (``https://pma.example.net/``) där "
+"omvända proxyn gör phpMyAdmin tillgängligt."
+
 #: ../phpmyadmin/docs/setup.rst:344
 msgid ""
 "Comma-separated list of `0` and `1` defining SSL usage for the corresponding"
@@ -7518,6 +7659,44 @@ msgstr ""
 #: ../phpmyadmin/docs/setup.rst:795
 msgid "Verifying phpMyAdmin releases"
 msgstr "Verifiera phpMyAdmin-versioner"
+
+#: ../phpmyadmin/docs/setup.rst:797
+msgid ""
+"Since July 2015 all phpMyAdmin releases are cryptographically signed by the "
+"releasing developer, who through January 2016 was Marc Delisle. His key id "
+"is 0xFEFC65D181AF644A, his PGP fingerprint is:"
+msgstr ""
+"Sedan juli 2015 signeras alla utgåvor av phpMyAdmin kryptografiskt av "
+"utvecklaren som ger ut dem. Till och med januari 2016 var det Marc Delisle. "
+"Hans nyckel-id är 0xFEFC65D181AF644A och hans PGP-fingeravtryck är:"
+
+#: ../phpmyadmin/docs/setup.rst:807
+msgid ""
+"Beginning in January 2016, the release manager is Isaac Bennetch. His key id"
+" is 0xCE752F178259BD92, and his PGP fingerprint is:"
+msgstr ""
+"Från januari 2016 är Isaac Bennetch utgivningsansvarig. Hans nyckel-id är "
+"0xCE752F178259BD92 och hans PGP-fingeravtryck är:"
+
+#: ../phpmyadmin/docs/setup.rst:816
+msgid ""
+"Some additional downloads (for example themes) might be signed by Michal "
+"Čihař. His key id is 0x9C27B31342B7511D, and his PGP fingerprint is:"
+msgstr ""
+"Vissa ytterligare filer, till exempel teman, kan vara signerade av Michal "
+"Čihař. Hans nyckel-id är 0x9C27B31342B7511D och hans PGP-fingeravtryck är:"
+
+#: ../phpmyadmin/docs/setup.rst:825
+msgid ""
+"You should verify that the signature matches the archive you have "
+"downloaded. This way you can be sure that you are using the same code that "
+"was released. You should also verify the date of the signature to make sure "
+"that you downloaded the latest version."
+msgstr ""
+"Kontrollera att signaturen stämmer med arkivet du har hämtat. Då kan du vara"
+" säker på att du använder samma kod som gavs ut. Kontrollera också "
+"signaturens datum för att försäkra dig om att du har hämtat den senaste "
+"versionen."
 
 #: ../phpmyadmin/docs/setup.rst:842
 msgid ""
@@ -7703,6 +7882,19 @@ msgstr ""
 ":file:`./templates/` i webbserverns konfiguration. Det förhindrar att "
 "sökvägar röjs och att sårbarheter för skriptinjektion utnyttjas i koden. I "
 "Apache görs detta ofta med en :term:`.htaccess`-fil i dessa kataloger."
+
+#: ../phpmyadmin/docs/setup.rst:1247
+msgid ""
+"In case you don't want all MySQL users to be able to access phpMyAdmin, you "
+"can use :config:option:`$cfg['Servers'][$i]['AllowDeny']['rules']` to limit "
+"them or :config:option:`$cfg['Servers'][$i]['AllowRoot']` to deny root user "
+"access."
+msgstr ""
+"Om du inte vill att alla MySQL-användare ska kunna komma åt phpMyAdmin kan "
+"du använda :config:option:`$cfg['Servers'][$i]['AllowDeny']['rules']` för "
+"att begränsa åtkomsten eller "
+":config:option:`$cfg['Servers'][$i]['AllowRoot']` för att neka root-"
+"användaren åtkomst."
 
 #: ../phpmyadmin/docs/setup.rst:1250
 msgid "Enable :ref:`2fa` for your account."
