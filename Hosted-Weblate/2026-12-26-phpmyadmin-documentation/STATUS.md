@@ -68,3 +68,5 @@ Arkiverad 2026-12-26T19:02:17+01:00. Totalt 2073 msgid-rader i delta inklusive h
 Arkiverad 2026-12-26T19:03:30+01:00. Totalt 2085 msgid-rader i delta inklusive header. Delgranskning.
 Arkiverad 2026-12-26T19:04:53+01:00. Totalt 2125 msgid-rader i delta inklusive header. Delgranskning.
 Arkiverad 2026-12-26T19:07:15+01:00. Totalt 2127 msgid-rader i delta inklusive header. Delgranskning.
+
+Slutkontroll 2026-12-26. Weblate API: 2747/2747 översatta, 0 fuzzy. msgfmt godkänd. l10n-lint fullfil: 0 fel, 165 varningar. Delta validerat separat före varje uppladdning. Kvarvarande Weblate-kontroller cirka 7,4 % kräver separat bedömning, bland annat RST och interpunktion. Språkliga undantag omfattar kod, namn och tekniska värden.
