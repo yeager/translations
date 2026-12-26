@@ -674,6 +674,14 @@ msgstr ""
 "Inställningen togs bort i en underhållsutgåva eftersom deras servrar inte "
 "längre fungerar och inställningen inte fungerade korrekt."
 
+#: ../phpmyadmin/docs/config.rst:651
+msgid ""
+"The name of the file containing swekey ids and login names for hardware "
+"authentication. Leave empty to deactivate this feature."
+msgstr ""
+"Namnet på filen med Swekey-id:n och inloggningsnamn för maskinvarubaserad "
+"autentisering. Lämna tomt för att inaktivera funktionen."
+
 #: ../phpmyadmin/docs/config.rst:742
 msgid ""
 "More information on regular expressions can be found in the `PCRE pattern "
@@ -1022,6 +1030,53 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:1919
 msgid "Maximum number of rows retrieved for zoom search."
 msgstr "Högsta antal rader som hämtas vid zoomsökning."
+
+#: ../phpmyadmin/docs/config.rst:1933
+msgid ""
+"Since a binary string is usually not printable, it can be converted into a "
+"hexadecimal representation (using a function like `sodium_bin2hex "
+"<https://www.php.net/sodium_bin2hex>`_) and then used in the configuration "
+"file. For example:"
+msgstr ""
+"Eftersom en binär sträng vanligtvis inte går att skriva ut kan den "
+"konverteras till hexadecimal form med exempelvis `sodium_bin2hex "
+"<https://www.php.net/sodium_bin2hex>`_ och sedan användas i "
+"konfigurationsfilen. Till exempel:"
+
+#: ../phpmyadmin/docs/config.rst:1942
+msgid ""
+"Using a binary string is recommended. However, if all 32 bytes of the string"
+" are visible characters, then a function like `sodium_bin2hex "
+"<https://www.php.net/sodium_bin2hex>`_ is not required. For example:"
+msgstr ""
+"En binär sträng rekommenderas. Om alla strängens 32 byte är synliga tecken "
+"behövs dock ingen funktion som `sodium_bin2hex "
+"<https://www.php.net/sodium_bin2hex>`_. Till exempel:"
+
+#: ../phpmyadmin/docs/config.rst:1953
+msgid ""
+"The encryption key must be 32 bytes long. If it is longer than the length of"
+" bytes, only the first 32 bytes will be used, and if it is shorter, a new "
+"temporary key will be automatically generated for you. However, this "
+"temporary key will only last for the duration of the session."
+msgstr ""
+"Krypteringsnyckeln måste vara 32 byte lång. Om den är längre används bara de"
+" första 32 byten. Om den är kortare skapas automatiskt en ny tillfällig "
+"nyckel. Den tillfälliga nyckeln gäller dock bara under sessionen."
+
+#: ../phpmyadmin/docs/config.rst:1971
+msgid ""
+"Since version 5.2.0, phpMyAdmin uses the `sodium\\_crypto\\_secretbox "
+"<https://www.php.net/sodium_crypto_secretbox>`_ and "
+"`sodium\\_crypto\\_secretbox\\_open "
+"<https://www.php.net/sodium_crypto_secretbox_open>`_ PHP functions to "
+"encrypt and decrypt cookies, respectively."
+msgstr ""
+"Sedan version 5.2.0 använder phpMyAdmin PHP-funktionerna "
+"`sodium\\_crypto\\_secretbox <https://www.php.net/sodium_crypto_secretbox>`_"
+" och `sodium\\_crypto\\_secretbox\\_open "
+"<https://www.php.net/sodium_crypto_secretbox_open>`_ för att kryptera "
+"respektive dekryptera kakor."
 
 #: ../phpmyadmin/docs/config.rst:1985
 msgid ""
@@ -4961,6 +5016,50 @@ msgstr ""
 msgid ":file:`./examples/` (configuration examples)"
 msgstr ":file:`./examples/` (konfigurationsexempel)"
 
+#: ../phpmyadmin/docs/faq.rst:698
+msgid ""
+"Run `rm -rv vendor/tecnickcom/tcpdf && composer dump-autoload --no-"
+"interaction --optimize --dev` (exporting to PDF)"
+msgstr ""
+"Kör `rm -rv vendor/tecnickcom/tcpdf && composer dump-autoload --no-"
+"interaction --optimize --dev` (export till PDF)"
+
+#: ../phpmyadmin/docs/faq.rst:699
+msgid ""
+"Run `rm -rv vendor/williamdes/mariadb-mysql-kbs && composer dump-autoload "
+"--no-interaction --optimize --dev` (external links to MariaDB and MySQL "
+"documentations)"
+msgstr ""
+"Kör `rm -rv vendor/williamdes/mariadb-mysql-kbs && composer dump-autoload "
+"--no-interaction --optimize --dev` (externa länkar till dokumentationen för "
+"MariaDB och MySQL)"
+
+#: ../phpmyadmin/docs/faq.rst:700
+msgid ""
+"Run `rm -rv vendor/code-lts/u2f-php-server && composer dump-autoload --no-"
+"interaction --optimize --dev` (U2F second factor authentication)"
+msgstr ""
+"Kör `rm -rv vendor/code-lts/u2f-php-server && composer dump-autoload --no-"
+"interaction --optimize --dev` (U2F som andra autentiseringsfaktor)"
+
+#: ../phpmyadmin/docs/faq.rst:701
+msgid ""
+"Run `rm -rv vendor/pragmarx/* && composer dump-autoload --no-interaction "
+"--optimize --dev` (2FA second factor authentication)"
+msgstr ""
+"Kör `rm -rv vendor/pragmarx/* && composer dump-autoload --no-interaction "
+"--optimize --dev` (tvåfaktorsautentisering)"
+
+#: ../phpmyadmin/docs/faq.rst:702
+msgid ""
+"Run `rm -rv vendor/bacon/bacon-qr-code && composer dump-autoload --no-"
+"interaction --optimize --dev` (QRcode generation for 2FA second factor "
+"authentication)"
+msgstr ""
+"Kör `rm -rv vendor/bacon/bacon-qr-code && composer dump-autoload --no-"
+"interaction --optimize --dev` (generering av QR-koder för "
+"tvåfaktorsautentisering)"
+
 #: ../phpmyadmin/docs/faq.rst:707
 msgid ""
 "1.45 I get an error message about unknown authentication method "
@@ -5291,6 +5390,29 @@ msgstr ""
 #: ../phpmyadmin/docs/faq.rst:883
 msgid "2.9 Seeing an upload progress bar"
 msgstr "2.9 Visa en förloppsindikator för uppladdning"
+
+#: ../phpmyadmin/docs/faq.rst:897
+msgid ""
+"One way to generate a string of random bytes suitable for cryptographic use "
+"is using the `random_bytes <https://www.php.net/random_bytes>`_ :term:`PHP` "
+"function. Since this function returns a binary string, the returned value "
+"should be converted to printable format before being able to copy it."
+msgstr ""
+"Ett sätt att skapa en sträng med slumpmässiga byte som lämpar sig för "
+"kryptografisk användning är att använda :term:`PHP`-funktionen `random_bytes"
+" <https://www.php.net/random_bytes>`_. Eftersom funktionen returnerar en "
+"binär sträng bör värdet konverteras till utskrivbart format innan du "
+"kopierar det."
+
+#: ../phpmyadmin/docs/faq.rst:901
+msgid ""
+"For example, the :config:option:`$cfg['blowfish_secret']` configuration "
+"directive requires a 32-bytes long string. The following command can be used"
+" to generate a hexadecimal representation of this string."
+msgstr ""
+"Konfigurationsdirektivet :config:option:`$cfg['blowfish_secret']` kräver "
+"till exempel en sträng som är 32 byte lång. Följande kommando kan användas "
+"för att skapa en hexadecimal representation av strängen."
 
 #: ../phpmyadmin/docs/faq.rst:926
 msgid "Known limitations"
@@ -7102,6 +7224,25 @@ msgstr ""
 "antal rader som ska visas i diagrammet genom att ange det i fältet 'Max rows"
 " to plot'. När du har valt dina villkor klickar du på 'Go' för att visa "
 "diagrammet."
+
+#: ../phpmyadmin/docs/faq.rst:1960
+msgid ""
+"After the plot is generated, you can use the mouse wheel to zoom in and out "
+"of the plot. In addition, panning feature is enabled to navigate through the"
+" plot. You can zoom-in to a certain level of detail and use panning to "
+"locate your area of interest. Clicking on a point opens a dialogue box, "
+"displaying field values of the data row represented by the point. You can "
+"edit the values if required and click on submit to issue an update query. "
+"Basic instructions on how to use can be viewed by clicking the 'How to use?'"
+" link located just above the plot."
+msgstr ""
+"När diagrammet har skapats kan du zooma in och ut med mushjulet. Du kan "
+"också panorera för att förflytta dig i diagrammet. Zooma till önskad "
+"detaljnivå och panorera till området du vill undersöka. När du klickar på en"
+" punkt öppnas en dialogruta med fältvärdena för dataraden som punkten "
+"representerar. Du kan ändra värdena och klicka på skicka för att utföra en "
+"uppdateringsfråga. Grundläggande instruktioner finns via länken 'How to "
+"use?' precis ovanför diagrammet."
 
 # 124b7d5f3ca04aaeb077aa4dba6b2fb7
 #: ../phpmyadmin/docs/faq.rst:1973
@@ -9471,6 +9612,16 @@ msgstr ""
 "webbserver, till exempel `XAMPP "
 "<https://www.apachefriends.org/index.html>`_."
 
+#: ../phpmyadmin/docs/setup.rst:91
+msgid ""
+"`Git <https://git-scm.com/downloads>`_ to download the source, or you can "
+"download the most recent source directly from `Github "
+"<https://codeload.github.com/phpmyadmin/phpmyadmin/zip/QA_5_2>`_"
+msgstr ""
+"Använd `Git <https://git-scm.com/downloads>`_ för att hämta källkoden, eller"
+" hämta den senaste källkoden direkt från `GitHub "
+"<https://codeload.github.com/phpmyadmin/phpmyadmin/zip/QA_5_2>`_"
+
 #: ../phpmyadmin/docs/setup.rst:96
 msgid ""
 "You can clone current phpMyAdmin source from "
@@ -9594,6 +9745,36 @@ msgstr ""
 "Den fullständigt kvalificerade sökvägen (``https://pma.example.net/``) där "
 "omvända proxyn gör phpMyAdmin tillgängligt."
 
+#: ../phpmyadmin/docs/setup.rst:244
+msgid ""
+"When set to `true`, enables storing SQL history to "
+":config:option:`$cfg['Servers'][$i]['pmadb']`. When `false`, history is "
+"stored in the browser and is cleared when logging out."
+msgstr ""
+"Med `true` aktiveras lagring av SQL-historiken i "
+":config:option:`$cfg['Servers'][$i]['pmadb']`. Med `false` lagras historiken"
+" i webbläsaren och rensas vid utloggning."
+
+#: ../phpmyadmin/docs/setup.rst:258
+msgid ""
+"When set, this points to an alternate database host used for storing the "
+"\":ref:`linked-tables`\" database."
+msgstr ""
+"Om värdet anges pekar det på en annan databasserver där databasen för "
+":ref:`linked-tables` lagras."
+
+#: ../phpmyadmin/docs/setup.rst:282
+msgid ""
+"When set, define the name of the database to be used for the \":ref:`linked-"
+"tables`\" database. When not set, the advanced features are not enabled by "
+"default: they can still potentially be enabled by the user when logging in "
+"with the :ref:`zeroconf` feature."
+msgstr ""
+"Om värdet anges definierar det namnet på databasen för :ref:`linked-tables`."
+" Om det inte anges är de avancerade funktionerna inaktiverade som standard. "
+"Användaren kan eventuellt ändå aktivera dem vid inloggning med funktionen "
+":ref:`zeroconf`."
+
 #: ../phpmyadmin/docs/setup.rst:291
 msgid ""
 "If defined, this option will hide the PHP version (`expose_php = Off`). Set "
@@ -9609,6 +9790,31 @@ msgid ""
 msgstr ""
 "Om alternativet anges åsidosätter det standardvärdet för Apache och php-fpm."
 " Det ändrar värdena för ``upload_max_filesize`` och ``post_max_size``."
+
+#: ../phpmyadmin/docs/setup.rst:302
+msgid ""
+"If set, this option will override the phpMyAdmin memory limit "
+":config:option:`$cfg['MemoryLimit']` and PHP's `memory_limit`."
+msgstr ""
+"Om värdet anges åsidosätter alternativet phpMyAdmins minnesgräns "
+":config:option:`$cfg['MemoryLimit']` och PHP:s `memory_limit`."
+
+#: ../phpmyadmin/docs/setup.rst:304
+msgid ""
+"Format as `[0-9+](K,M,G)` where `K` is for Kilobytes, `M` for Megabytes, `G`"
+" for Gigabytes and `1K` = 1024 bytes. Default value is `512M`."
+msgstr ""
+"Formatet är `[0-9+](K,M,G)`, där `K` står för kilobyte, `M` för megabyte, "
+"`G` för gigabyte och `1K` = 1 024 byte. Standardvärdet är `512M`."
+
+#: ../phpmyadmin/docs/setup.rst:308
+msgid ""
+"If set, this option will override the maximum execution time in seconds for "
+"phpMyAdmin :config:option:`$cfg['ExecTimeLimit']` and PHP's "
+"`max_execution_time`."
+msgstr ""
+"Om värdet anges åsidosätter det phpMyAdmins maximala körtid i sekunder, "
+":config:option:`$cfg['ExecTimeLimit']`, och PHP:s `max_execution_time`."
 
 #: ../phpmyadmin/docs/setup.rst:314
 msgid ""
