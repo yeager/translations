@@ -93748,5 +93748,149 @@
     "readback": {
       "other": "Varje cell i utdatarastret anger hur många motsvarande celler i rasterlistan som har ett värde större än cellens värde i värderastret. Celler med ``NoData`` (grå) tas med i beräkningen."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:026f0971558d2dc7b0a0712b93edec68:l:sv",
+    "source": {
+      "other": "Highest position in raster stack"
+    },
+    "old": {
+      "other": "Högsta positionen i rasterstacken"
+    },
+    "readback": {
+      "other": "Position för högsta värdet i rasterstapeln"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:78fab222d5d1a735ae46443156ab5248:l:sv",
+    "source": {
+      "other": "Evaluates on a cell-by-cell basis the position of the raster with the highest value in a stack of rasters. Position counts start with 1 and range to the total number of input rasters. The order of the input rasters is relevant for the algorithm. If multiple rasters feature the highest value, the first raster will be used for the position value."
+    },
+    "old": {
+      "other": "Utvärderar cell för cell positionen för det raster som har det högsta värdet i en stapel med raster. Positionsräkningarna börjar med 1 och sträcker sig till det totala antalet inmatningsraster. Ordningen på de ingående rastrerna är relevant för algoritmen. Om flera raster har det högsta värdet kommer det första rastret att användas för positionsvärdet."
+    },
+    "readback": {
+      "other": "För varje cell beräknas positionen för det raster som har högst värde i stapeln. Positionerna räknas från 1 till antalet indataraster. Rasterlagrens ordning spelar roll. Om flera raster har samma högsta värde används det första rastrets position."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:5117c1e05d09e22529edcd46976fd443:l:sv",
+    "source": {
+      "other": "If multiband rasters are used in the data raster stack, the algorithm will always perform the analysis on the first band of the rasters - use GDAL to use other bands in the analysis. Any NoData cells in the raster layer stack will result in a NoData cell in the output raster unless the \"ignore NoData\" parameter is checked. The output NoData value can be set manually. The output rasters extent and resolution is defined by a reference raster layer and is always of ``Int32`` type."
+    },
+    "old": {
+      "other": "Om flerbandsraster används i datarasterstacken kommer algoritmen alltid att utföra analysen på det första bandet i rastren - använd GDAL för att använda andra band i analysen. Alla NoData-celler i rasterlagerstacken kommer att resultera i en NoData-cell i utdatarastret om inte parametern \"ignore NoData\" är markerad. NoData-värdet för utdata kan ställas in manuellt. Utdatarasterns utsträckning och upplösning definieras av ett referensrasterlager och är alltid av typen ``Int32``."
+    },
+    "readback": {
+      "other": "Om stapeln innehåller flerbandsraster utför algoritmen alltid analysen på det första bandet. Använd GDAL för att analysera andra band. Om alternativet ”ignore NoData” inte är markerat blir utdatacellen NoData när någon motsvarande indatacell har värdet NoData. Du kan ange NoData-värdet för utdata manuellt. Ett referensraster anger utdatarastrets utbredning och upplösning. Datatypen är alltid ``Int32``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:ea48faab89b268216d0b7eb9c41c28f1:l:sv",
+    "source": {
+      "other": "If unchecked, any NoData cells in the data layer stack will result in a NoData cell in the output raster"
+    },
+    "old": {
+      "other": "Om det inte är markerat kommer alla NoData-celler i datalagerstapeln att resultera i en NoData-cell i utdatarastern"
+    },
+    "readback": {
+      "other": "Om alternativet inte är markerat blir utdatacellen NoData om någon motsvarande cell i stapeln med indataraster har värdet NoData."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:4d8163b40ad89c6a0d3677620116cf20:l:sv",
+    "source": {
+      "other": "Specification of the output raster containing the result. :ref:`One of <output_parameter_widget>`:"
+    },
+    "old": {
+      "other": "Specifikation av utdatarastret som innehåller resultatet. :ref:`En av <output_parameter_widget>`:"
+    },
+    "readback": {
+      "other": "Ange utdatarastret med resultatet. :ref:`One of <output_parameter_widget>`:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:7b756576a9909ea1dacb41ba6de1c4af:l:sv",
+    "source": {
+      "other": "Less than frequency"
+    },
+    "old": {
+      "other": "Mindre än frekvensen"
+    },
+    "readback": {
+      "other": "Frekvens för mindre värden"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:6b3333d6fe25d2ea91aed721dc69cf15:l:sv",
+    "source": {
+      "other": "Evaluates on a cell-by-cell basis the frequency (number of times) the values of an input stack of rasters are less than the value of a value raster. The output raster extent and resolution is defined by the input raster layer and is always of ``Int32`` type."
+    },
+    "old": {
+      "other": "Utvärderar cell för cell frekvensen (antalet gånger) som värdena i en inmatningsstapel av raster är mindre än värdet i ett värderaster. Utgångsrastrets utsträckning och upplösning definieras av ingångsrasterlagret och är alltid av typen ``Int32``."
+    },
+    "readback": {
+      "other": "Beräknar för varje cell hur många gånger värdena i stapeln med indataraster är mindre än värdet i värderastret. Indatarastret anger utdatarastrets utbredning och upplösning. Datatypen är alltid ``Int32``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:2773474abc1e091c0bf332f5e5a5b008:l:sv",
+    "source": {
+      "other": "For each cell in the output raster, the value represents the number of times that the corresponding cells in the list of rasters are less than the value raster. ``NoData`` cells (grey) are taken into account."
+    },
+    "old": {
+      "other": "För varje cell i utdatarastret representerar värdet det antal gånger som motsvarande celler i listan med raster är mindre än värdet raster. ``NoData``-celler (grå) tas med i beräkningen."
+    },
+    "readback": {
+      "other": "Varje cell i utdatarastret anger hur många motsvarande celler i rasterlistan som har ett värde mindre än cellens värde i värderastret. Celler med ``NoData`` (grå) tas med i beräkningen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:43a30ede3a4ddb06e5dcf652f5b95315:l:sv",
+    "source": {
+      "other": "Lowest position in raster stack"
+    },
+    "old": {
+      "other": "Lägsta positionen i rasterstapeln"
+    },
+    "readback": {
+      "other": "Position för lägsta värdet i rasterstapeln"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:fd30b38360879c83e42f92d13be7e064:l:sv",
+    "source": {
+      "other": "Evaluates on a cell-by-cell basis the position of the raster with the lowest value in a stack of rasters. Position counts start with 1 and range to the total number of input rasters. The order of the input rasters is relevant for the algorithm. If multiple rasters feature the lowest value, the first raster will be used for the position value."
+    },
+    "old": {
+      "other": "Utvärderar cell för cell positionen för det raster som har det lägsta värdet i en stapel med raster. Positionsräkningarna börjar med 1 och sträcker sig till det totala antalet inmatningsraster. Ordningen på de ingående rastrerna är relevant för algoritmen. Om flera raster har det lägsta värdet kommer det första rastret att användas för positionsvärdet."
+    },
+    "readback": {
+      "other": "För varje cell beräknas positionen för det raster som har lägst värde i stapeln. Positionerna räknas från 1 till antalet indataraster. Rasterlagrens ordning spelar roll. Om flera raster har samma lägsta värde används det första rastrets position."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:3a0fe7f6eb4ba6a73259e4836a757879:l:sv",
+    "source": {
+      "other": "Raster boolean AND"
+    },
+    "old": {
+      "other": "Raster boolean AND"
+    },
+    "readback": {
+      "other": "Booleskt OCH för raster"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9ab949cb187b4fedf973a618de17a05a:s:6dc6da2c167afe96549f579b950cff95:l:sv",
+    "source": {
+      "other": "Calculates the boolean ``AND`` for a set of input rasters. If all of the input rasters have a non-zero value for a pixel, that pixel will be set to ``1`` in the output raster. If any of the input rasters have ``0`` values for the pixel it will be set to ``0`` in the output raster."
+    },
+    "old": {
+      "other": "Beräknar det booleska ``AND`` för en uppsättning inmatningsraster. Om alla indataraster har ett värde som inte är noll för en pixel, kommer den pixeln att sättas till ``1`` i utdatarastret. Om något av indatarastren har värden på ``0`` för pixeln kommer den att sättas till ``0`` i utdatarastret."
+    },
+    "readback": {
+      "other": "Beräknar booleskt ``AND`` för en uppsättning indataraster. Om alla indataraster har ett värde skilt från noll för en pixel får pixeln värdet ``1`` i utdatarastret. Om något indataraster har värdet ``0`` för pixeln får den värdet ``0``."
+    }
   }
 ]
