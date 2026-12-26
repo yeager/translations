@@ -5,3 +5,5 @@ msgfmt, l10n-lint utan GTK, hunspell och platshållarkontroll körda. Helfilens 
 
 Batch 2: ytterligare 40 poster verifierade via API och serverfil. Sammanlagt 101 unika ändrade poster, inklusive rättning av en felaktig fuzzy-post. Dokumentationen är fortsatt pågående.
 Batch 3: ytterligare 35 poster verifierade via API och serverfil. Sammanlagt 136 unika ändrade poster. Dokumentationen är fortsatt pågående.
+
+Batch 4: 161 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
