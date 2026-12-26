@@ -5576,11 +5576,12 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:3377
 msgid "Whether to display a link to refresh a query in any SQL Query box."
 msgstr ""
+"Huruvida en länk för att uppdatera en fråga ska visas i ett SQL-frågefält."
 
 # e6c5aa8a1c97414f8e524a17178ab3af
 #: ../phpmyadmin/docs/config.rst:3382
 msgid "Web server upload/save/import directories"
-msgstr ""
+msgstr "Webbserverns kataloger för uppladdning, sparande och import"
 
 #: ../phpmyadmin/docs/config.rst:3384
 msgid ""
@@ -5619,6 +5620,8 @@ msgid ""
 "If you want different directory for each user, %u will be replaced with "
 "username."
 msgstr ""
+"Om du vill ha en separat katalog för varje användare ersätts %u med "
+"användarnamnet."
 
 # 69a09f446a7d4ba687d4d9bb8bc16cc0
 #: ../phpmyadmin/docs/config.rst:3413
@@ -5626,6 +5629,8 @@ msgid ""
 "Please note that the file names must have the suffix \".sql\" (or "
 "\".sql.bz2\" or \".sql.gz\" if support for compressed formats is enabled)."
 msgstr ""
+"Observera att filnamnen måste sluta med ”.sql” (eller ”.sql.bz2” eller "
+"”.sql.gz” om stöd för komprimerade format är aktiverat)."
 
 # c76a6fdffdb54531b06dc95d64e40ab3
 #: ../phpmyadmin/docs/config.rst:3417
@@ -5633,6 +5638,8 @@ msgid ""
 "This feature is useful when your file is too big to be uploaded via "
 ":term:`HTTP`, or when file uploads are disabled in PHP."
 msgstr ""
+"Funktionen är användbar när filen är för stor för att laddas upp via "
+":term:`HTTP` eller när filuppladdning är avstängd i PHP."
 
 #: ../phpmyadmin/docs/config.rst:3423 ../phpmyadmin/docs/config.rst:3445
 #: ../phpmyadmin/docs/config.rst:3486
@@ -5662,6 +5669,7 @@ msgid ""
 "Please note that the directory must exist and has to be writable for the "
 "user running webserver."
 msgstr ""
+"Katalogen måste finnas och vara skrivbar för användaren som kör webbservern."
 
 #: ../phpmyadmin/docs/config.rst:3451
 msgid "``'./tmp/'``"
@@ -5694,6 +5702,10 @@ msgid ""
 " you have root privileges, simply make this user owner of this directory and"
 " make it accessible only by it:"
 msgstr ""
+"Katalogen bör ha så strikta behörigheter som möjligt, eftersom bara "
+"användaren som kör webbservern behöver komma åt den. Om du har root-"
+"behörighet kan du göra användaren till ägare av katalogen och ge bara den "
+"åtkomst:"
 
 # 58ba0d0f718145a1a0b12e2054fffb9a
 #: ../phpmyadmin/docs/config.rst:3471
@@ -5701,6 +5713,8 @@ msgid ""
 "If you cannot change owner of the directory, you can achieve a similar setup"
 " using :term:`ACL`:"
 msgstr ""
+"Om du inte kan ändra katalogens ägare kan du åstadkomma något liknande med "
+":term:`ACL`:"
 
 # 372006e9371f4a0c90330bc055eca531
 #: ../phpmyadmin/docs/config.rst:3480
@@ -5709,15 +5723,19 @@ msgid ""
 ":command:`chmod 777`, but it might impose risk of other users on system "
 "reading and writing data in this directory."
 msgstr ""
+"Om inget av detta fungerar kan du fortfarande köra :command:`chmod 777` på "
+"katalogen, men då kan andra användare på systemet läsa och skriva data i "
+"den."
 
 # 83f115e0768c47f09e704d4ce06a4622
 #: ../phpmyadmin/docs/config.rst:3490
 msgid "Various display setting"
-msgstr ""
+msgstr "Övriga visningsinställningar"
 
 #: ../phpmyadmin/docs/config.rst:3497
 msgid "Repeat the headers every X cells, or 0 to deactivate."
 msgstr ""
+"Upprepa tabellhuvudena var X:e cell, eller ange 0 för att inaktivera detta."
 
 #: ../phpmyadmin/docs/config.rst:3504
 msgid ""
@@ -5742,6 +5760,10 @@ msgid ""
 "queries will be appended to the form, but only as long as your window is "
 "opened they remain saved."
 msgstr ""
+"Om :config:option:`$cfg['QueryHistoryDB']` är ``true`` loggas alla frågor i "
+"en tabell som du måste skapa själv, se "
+":config:option:`$cfg['Servers'][$i]['history']`. Om värdet är false läggs "
+"frågorna till i formuläret och sparas bara så länge fönstret är öppet."
 
 # ec803978f879469fb7987ff27387f4a5
 #: ../phpmyadmin/docs/config.rst:3553
@@ -5758,6 +5780,13 @@ msgid ""
 "whenever you definitely want the query window to get updated even though you"
 " have made alterations."
 msgstr ""
+"När du använder det JavaScript-baserade frågefönstret uppdateras det alltid "
+"när du klickar på en ny tabell eller databas för att bläddra i den. Det får "
+"fokus om du klickar på :guilabel:`Edit SQL` efter att ha använt en fråga. Du"
+" kan förhindra uppdatering av frågefönstret genom att markera :guilabel:`Do "
+"not overwrite this query from outside the window` under textområdet. Då kan "
+"du bläddra i tabeller och databaser i bakgrunden utan att förlora "
+"textområdets innehåll, så detta"
 
 # c3ef37301e4f4e26af100c1dc302d204
 #: ../phpmyadmin/docs/config.rst:3565
@@ -5766,6 +5795,9 @@ msgid ""
 "specify the amount of saved history items using "
 ":config:option:`$cfg['QueryHistoryMax']`."
 msgstr ""
+"Om :config:option:`$cfg['QueryHistoryDB']` är inställt på ``true`` kan du "
+"ange hur många historikposter som sparas med "
+":config:option:`$cfg['QueryHistoryMax']`."
 
 #: ../phpmyadmin/docs/config.rst:3576
 msgid "Allow users to create bookmarks that are available for all other users"
@@ -5776,7 +5808,7 @@ msgstr ""
 # 4131351fbb374d5f897b07c0625c03d3
 #: ../phpmyadmin/docs/config.rst:3583
 msgid "Enable :ref:`transformations`."
-msgstr ""
+msgstr "Aktivera :ref:`transformations`."
 
 #: ../phpmyadmin/docs/config.rst:3588
 msgid "50000"
@@ -5790,6 +5822,10 @@ msgid ""
 "returned by ``SHOW TABLE STATUS`` is smaller than this value, ``SELECT "
 "COUNT`` will be used, otherwise the approximate count will be used."
 msgstr ""
+"För InnoDB-tabeller anger detta hur stora tabeller phpMyAdmin ska hämta "
+"exakt radantal för med ``SELECT COUNT``. Om det uppskattade radantalet från "
+"``SHOW TABLE STATUS`` är mindre än värdet används ``SELECT COUNT``, annars "
+"används uppskattningen."
 
 #: ../phpmyadmin/docs/config.rst:3598
 #, fuzzy
@@ -5813,6 +5849,9 @@ msgid ""
 "performance, this value is the maximum to be displayed, using a ``SELECT "
 "COUNT ... LIMIT``. Setting this to 0 bypasses any row counting."
 msgstr ""
+"För vyer kan exakt räkning påverka prestandan. Detta är därför det högsta "
+"antal som visas med ``SELECT COUNT ... LIMIT``. Värdet 0 hoppar över "
+"räkningen."
 
 #: ../phpmyadmin/docs/config.rst:3621
 msgid ""
@@ -5825,7 +5864,7 @@ msgstr ""
 # 346ab3e9db7544919bb5edc2850c122f
 #: ../phpmyadmin/docs/config.rst:3628
 msgid "``'closed'``"
-msgstr ""
+msgstr "``'closed'``"
 
 # b01f33d9f882461094a1808ee830d5f9
 #: ../phpmyadmin/docs/config.rst:3630
@@ -5834,6 +5873,9 @@ msgid ""
 "A value of ``'open'`` does the reverse. To completely disable all visual "
 "sliders, use ``'disabled'``."
 msgstr ""
+"Med värdet ``'closed'`` är de visuella skjutreglagen stängda från början. "
+"``'open'`` gör tvärtom. Använd ``'disabled'`` för att stänga av alla "
+"skjutreglage."
 
 #: ../phpmyadmin/docs/config.rst:3639
 msgid ""
@@ -5847,6 +5889,8 @@ msgid ""
 "Activates in the user preferences a tab containing options for developers of"
 " phpMyAdmin."
 msgstr ""
+"Aktiverar en flik med utvecklaralternativ för phpMyAdmin i "
+"användarinställningarna."
 
 # 99fec2eca5cd429382bb4709ca73a1c5
 #: ../phpmyadmin/docs/config.rst:3654
@@ -12979,7 +13023,7 @@ msgstr "<https://en.wikipedia.org/wiki/Mac>"
 # 9b482a7c2e9e41ebbd2ee5b3ae834bbf
 #: ../phpmyadmin/docs/glossary.rst:285 ../phpmyadmin/docs/require.rst:13
 msgid "PHP"
-msgstr ""
+msgstr "PHP"
 
 # fcec6d4e7f45464ebb625cab6ce867ec
 #: ../phpmyadmin/docs/glossary.rst:287
@@ -13945,15 +13989,16 @@ msgstr ""
 msgid ""
 "execute, edit and bookmark any :term:`SQL`-statement, even batch-queries"
 msgstr ""
+"köra, redigera och bokmärka alla :term:`SQL` -satser, även grupper av frågor"
 
 #: ../phpmyadmin/docs/intro.rst:23
 msgid "load text files into tables"
-msgstr ""
+msgstr "läsa in textfiler i tabeller"
 
 # 198ca3339e474d79a8f0631870e2b441
 #: ../phpmyadmin/docs/intro.rst:24
 msgid "create [#f1]_ and read dumps of tables"
-msgstr ""
+msgstr "skapa [#f1]_ och läsa dumpar av tabeller"
 
 # 8bb01ae6337d4dee867b0e0da04b1faa
 #: ../phpmyadmin/docs/intro.rst:25
@@ -13962,6 +14007,9 @@ msgid ""
 ":term:`PDF`, :term:`ISO`/:term:`IEC` 26300 - :term:`OpenDocument` Text and "
 "Spreadsheet, Microsoft Word 2000, and LATEX formats"
 msgstr ""
+"exportera [#f1]_ data till olika format som :term:`CSV`, :term:`XML`, "
+":term:`PDF`, :term:`ISO`/:term:`IEC` 26300 – :term:`OpenDocument`-text och "
+"kalkylblad, Microsoft Word 2000 och LATEX"
 
 # 1825a1a149f9456a9840c60601ead30a
 #: ../phpmyadmin/docs/intro.rst:28
@@ -13969,10 +14017,13 @@ msgid ""
 "import data and :term:`MySQL` structures from :term:`OpenDocument` "
 "spreadsheets, as well as :term:`XML`, :term:`CSV`, and :term:`SQL` files"
 msgstr ""
+"importera data och :term:`MySQL`-strukturer från kalkylblad i "
+":term:`OpenDocument` samt från :term:`XML`-, :term:`CSV`- och "
+":term:`SQL`-filer"
 
 #: ../phpmyadmin/docs/intro.rst:30
 msgid "administer multiple servers"
-msgstr ""
+msgstr "administrera flera servrar"
 
 #: ../phpmyadmin/docs/intro.rst:31
 msgid "add, edit, and remove MySQL user accounts and privileges"
@@ -13980,12 +14031,12 @@ msgstr ""
 
 #: ../phpmyadmin/docs/intro.rst:32
 msgid "check referential integrity in MyISAM tables"
-msgstr ""
+msgstr "kontrollera referensintegritet i MyISAM-tabeller"
 
 # 50063779e050452895ab307ba8a2f542
 #: ../phpmyadmin/docs/intro.rst:33
 msgid "create :term:`PDF` graphics of your database layout"
-msgstr ""
+msgstr "skapa :term:`PDF`-bilder av databasens struktur"
 
 #: ../phpmyadmin/docs/intro.rst:35
 msgid "search globally in a database or a subset of it"
@@ -13996,28 +14047,32 @@ msgid ""
 "transform stored data into any format using a set of predefined functions, "
 "like displaying BLOB-data as image or download-link"
 msgstr ""
+"omvandla lagrade data till valfritt format med fördefinierade funktioner, "
+"till exempel visa BLOB-data som en bild eller nedladdningslänk"
 
 #: ../phpmyadmin/docs/intro.rst:38
 msgid "track changes on databases, tables and views"
-msgstr ""
+msgstr "spåra ändringar i databaser, tabeller och vyer"
 
 # caed46ad90924e4eaf9db67cfbddb6b6
 #: ../phpmyadmin/docs/intro.rst:39
 msgid "support InnoDB tables and foreign keys"
-msgstr ""
+msgstr "stödja InnoDB-tabeller och främmande nycklar"
 
 # cecb8f6737884e2b8fd407b7ebe7c330
 #: ../phpmyadmin/docs/intro.rst:40
 msgid "support mysqli, the improved MySQL extension see :ref:`faq1_17`"
-msgstr ""
+msgstr "stödja mysqli, det förbättrade MySQL-tillägget, se :ref:`faq1_17`"
 
 #: ../phpmyadmin/docs/intro.rst:41
 msgid "create, edit, call, export and drop stored procedures and functions"
 msgstr ""
+"skapa, redigera, anropa, exportera och ta bort lagrade procedurer och "
+"funktioner"
 
 #: ../phpmyadmin/docs/intro.rst:42
 msgid "create, edit, export and drop events and triggers"
-msgstr ""
+msgstr "skapa, redigera, exportera och ta bort händelser och utlösare"
 
 #: ../phpmyadmin/docs/intro.rst:43
 msgid ""
@@ -14078,7 +14133,7 @@ msgstr ""
 # eacdb356591244ca95ff9c99414726d5
 #: ../phpmyadmin/docs/intro.rst:62
 msgid "A word about users"
-msgstr ""
+msgstr "Några ord om användare"
 
 #: ../phpmyadmin/docs/intro.rst:64
 msgid ""
@@ -14088,11 +14143,16 @@ msgid ""
 "management on its own (other than allowing one to manipulate the MySQL user "
 "account information); all users must be valid MySQL users."
 msgstr ""
+"Många har svårt att förstå hur användarhanteringen fungerar i phpMyAdmin. "
+"När en användare loggar in i phpMyAdmin skickas användarnamnet och "
+"lösenordet direkt till MySQL. phpMyAdmin hanterar inga konton på egen hand, "
+"men låter dig ändra uppgifterna för MySQL-konton. Alla användare måste vara "
+"giltiga MySQL-användare."
 
 # 95974928e6564fa28e065f1665d15765
 #: ../phpmyadmin/docs/intro.rst:72
 msgid "Footnotes"
-msgstr ""
+msgstr "Fotnoter"
 
 #: ../phpmyadmin/docs/intro.rst:75
 msgid ""
@@ -14502,7 +14562,7 @@ msgstr ""
 # fee61d81567941c69fa0aa7c8fb218c0
 #: ../phpmyadmin/docs/require.rst:45
 msgid "To support upload progress bars, see :ref:`faq2_9`."
-msgstr ""
+msgstr "För stöd för förloppsindikatorer vid uppladdning, se :ref:`faq2_9`."
 
 #: ../phpmyadmin/docs/require.rst:47
 msgid ""
@@ -14531,7 +14591,7 @@ msgstr ":ref:`faq1_31`, :ref:`authentication_modes`"
 # 3085a787b3db46009a809b1e12d62617
 #: ../phpmyadmin/docs/require.rst:62
 msgid "phpMyAdmin supports MySQL-compatible databases."
-msgstr ""
+msgstr "phpMyAdmin stöder MySQL-kompatibla databaser."
 
 #: ../phpmyadmin/docs/require.rst:64
 msgid "MySQL 5.5 or newer"
@@ -14545,12 +14605,12 @@ msgstr "MariaDB 5.5 eller nyare"
 # dcfcfdd1a8354c749ec3acfd317c8313
 #: ../phpmyadmin/docs/require.rst:67
 msgid ":ref:`faq1_17`"
-msgstr ""
+msgstr ":ref:`faq1_17`"
 
 # adbc1ae0004f4b4fb2442a940c747207
 #: ../phpmyadmin/docs/require.rst:70
 msgid "Web browser"
-msgstr ""
+msgstr "Webbläsare"
 
 #: ../phpmyadmin/docs/require.rst:72
 msgid ""
@@ -14786,7 +14846,7 @@ msgstr ""
 
 #: ../phpmyadmin/docs/setup.rst:4
 msgid "Installation"
-msgstr ""
+msgstr "Installation"
 
 # 57a19d01b67248338ed2ad47c4fdb195
 #: ../phpmyadmin/docs/setup.rst:6
@@ -14796,11 +14856,15 @@ msgid ""
 "the MySQL databases properly. phpMyAdmin's :guilabel:`Users` page can be "
 "used for this."
 msgstr ""
+"phpMyAdmin tillämpar inga särskilda säkerhetsmetoder på MySQL-"
+"databasservern. Det är fortfarande systemadministratörens uppgift att "
+"tilldela rätt behörigheter för MySQL-databaserna. Sidan :guilabel:`Users` i "
+"phpMyAdmin kan användas för detta."
 
 # 82348762005c46439ed99db89bc91c2e
 #: ../phpmyadmin/docs/setup.rst:12
 msgid "Linux distributions"
-msgstr ""
+msgstr "Linuxdistributioner"
 
 # d294e1db75fd4bce914a9f29d3e61a92
 #: ../phpmyadmin/docs/setup.rst:14
@@ -14810,6 +14874,9 @@ msgid ""
 "your distribution and you will automatically get security updates from your "
 "distribution."
 msgstr ""
+"phpMyAdmin ingår i de flesta Linuxdistributioner. Använd om möjligt "
+"distributionens paket. De är vanligen anpassade till distributionen och ger "
+"dig automatiskt säkerhetsuppdateringar från den."
 
 #: ../phpmyadmin/docs/setup.rst:21
 msgid "Debian and Ubuntu"
@@ -14865,7 +14932,7 @@ msgstr ""
 # a97fc68e193b4749ac024e0b7406a642
 #: ../phpmyadmin/docs/setup.rst:46
 msgid "Gentoo"
-msgstr ""
+msgstr "Gentoo"
 
 #: ../phpmyadmin/docs/setup.rst:48
 msgid ""
@@ -14877,7 +14944,7 @@ msgstr ""
 # a9efc96f777e487099325d028cfbe9ca
 #: ../phpmyadmin/docs/setup.rst:53
 msgid "Mandriva"
-msgstr ""
+msgstr "Mandriva"
 
 # 2dc5ab595af44e3fb7a2d6e68b6985dd
 #: ../phpmyadmin/docs/setup.rst:55
@@ -14885,11 +14952,13 @@ msgid ""
 "Mandriva ships the phpMyAdmin package in their ``contrib`` branch and can be"
 " installed via the usual Control Center."
 msgstr ""
+"Mandriva tillhandahåller phpMyAdmin-paketet i grenen ``contrib``. Det kan "
+"installeras via det vanliga kontrollcentret."
 
 # 403072e5977d4702b306706c0ee1ded6
 #: ../phpmyadmin/docs/setup.rst:59
 msgid "Fedora"
-msgstr ""
+msgstr "Fedora"
 
 # e3d07e5902644d45a1bfcb04b3319633
 #: ../phpmyadmin/docs/setup.rst:61
@@ -14898,11 +14967,14 @@ msgid ""
 "file is maintained in ``/etc/phpMyAdmin/`` and may differ in some ways from "
 "the official phpMyAdmin documentation."
 msgstr ""
+"Fedora tillhandahåller phpMyAdmin-paketet, men tänk på att "
+"konfigurationsfilen underhålls i ``/etc/phpMyAdmin/`` och på vissa sätt kan "
+"skilja sig från den officiella dokumentationen för phpMyAdmin."
 
 # d7d8a4a5c8494c3ebaf2a1ee929397dd
 #: ../phpmyadmin/docs/setup.rst:66
 msgid "Red Hat Enterprise Linux"
-msgstr ""
+msgstr "Red Hat Enterprise Linux"
 
 #: ../phpmyadmin/docs/setup.rst:68
 msgid ""
@@ -14917,7 +14989,7 @@ msgstr ""
 # c1b28af5c37840e999fcb03ca6e0f37b
 #: ../phpmyadmin/docs/setup.rst:78
 msgid "Installing on Windows"
-msgstr ""
+msgstr "Installation på Windows"
 
 #: ../phpmyadmin/docs/setup.rst:80
 msgid ""
@@ -14932,6 +15004,8 @@ msgid ""
 "You can find more of such options at `Wikipedia "
 "<https://en.wikipedia.org/wiki/List_of_AMP_packages>`_."
 msgstr ""
+"Fler sådana alternativ finns på `Wikipedia "
+"<https://en.wikipedia.org/wiki/List_of_AMP_packages>`_."
 
 #: ../phpmyadmin/docs/setup.rst:87
 msgid "Installing from Git"
@@ -15618,7 +15692,7 @@ msgstr ""
 
 #: ../phpmyadmin/docs/setup.rst:663
 msgid "Quick Install"
-msgstr ""
+msgstr "Snabbinstallation"
 
 #: ../phpmyadmin/docs/setup.rst:665
 msgid ""
@@ -15649,6 +15723,9 @@ msgid ""
 "other scripts will be a problem). See :ref:`faq4_2` and :ref:`faq1_26` for "
 "suggestions."
 msgstr ""
+"Se till att alla skript har rätt ägare. Om PHP körs i säkert läge kan olika "
+"ägare till skripten orsaka problem. Se :ref:`faq4_2` och :ref:`faq1_26` för "
+"förslag."
 
 # 434197f9c2184779aa7659445f588b99
 #: ../phpmyadmin/docs/setup.rst:680
@@ -15659,11 +15736,16 @@ msgid ""
 "those who prefer a graphical installation. Creating a :file:`config.inc.php`"
 " is still a quick way to get started and needed for some advanced features."
 msgstr ""
+"Nu måste du konfigurera installationen. Det finns två metoder. Traditionellt"
+" har användare redigerat en kopia av :file:`config.inc.php` för hand, men "
+"det finns också ett installationsskript med en guide för dem som föredrar "
+"grafisk installation. Att skapa en :file:`config.inc.php` är fortfarande ett"
+" snabbt sätt att komma igång och behövs för vissa avancerade funktioner."
 
 # 8ba1ef1ee71b4c529349de07bc55f622
 #: ../phpmyadmin/docs/setup.rst:688
 msgid "Manually creating the file"
-msgstr ""
+msgstr "Skapa filen manuellt"
 
 #: ../phpmyadmin/docs/setup.rst:690
 msgid ""
@@ -15680,7 +15762,7 @@ msgstr ""
 
 #: ../phpmyadmin/docs/setup.rst:712
 msgid "Or, if you prefer to not be prompted every time you log in:"
-msgstr ""
+msgstr "Eller, om du föredrar att slippa få frågan varje gång du loggar in"
 
 #: ../phpmyadmin/docs/setup.rst:726
 msgid ""
@@ -15694,6 +15776,8 @@ msgid ""
 "For a full explanation of possible configuration values, see the "
 ":ref:`config` of this document."
 msgstr ""
+"En fullständig beskrivning av möjliga konfigurationsvärden finns i avsnittet"
+" :ref:`config` i detta dokument."
 
 #: ../phpmyadmin/docs/setup.rst:737
 #, fuzzy
@@ -15736,6 +15820,12 @@ msgid ""
 "cookie or http. See the :ref:`faqmultiuser` for additional information, "
 "especially :ref:`faq4_4`."
 msgstr ""
+"Om du använder ``auth_type`` \"config\" bör du skydda installationskatalogen"
+" för phpMyAdmin, eftersom config inte kräver att användaren anger ett "
+"lösenord för att komma åt installationen. En annan autentiseringsmetod "
+"rekommenderas, till exempel HTTP–AUTH i en :term:`.htaccess`-fil, eller byt "
+"till cookie eller http för ``auth_type``. Se :ref:`faqmultiuser` för mer "
+"information, särskilt :ref:`faq4_4`."
 
 #: ../phpmyadmin/docs/setup.rst:759
 msgid ""
@@ -15960,7 +16050,7 @@ msgstr ""
 # ab298a94ced547269b5118df223a6a4e
 #: ../phpmyadmin/docs/setup.rst:955
 msgid "If you already had this infrastructure and:"
-msgstr ""
+msgstr "Om du redan hade den här infrastrukturen och"
 
 #: ../phpmyadmin/docs/setup.rst:957
 msgid ""
@@ -15993,6 +16083,10 @@ msgid ""
 "and tables, and that the script may need some tuning, depending on the "
 "database name."
 msgstr ""
+"Du kan använda phpMyAdmin för att skapa tabellerna. Tänk på att du kan "
+"behöva särskild behörighet (administratörsbehörighet) för att skapa "
+"databasen och tabellerna, och att skriptet kan behöva anpassas beroende på "
+"databasens namn."
 
 #: ../phpmyadmin/docs/setup.rst:971
 msgid ""
@@ -16010,6 +16104,11 @@ msgid ""
 "proper rights to those tables. For example you can create it using following"
 " statement:"
 msgstr ""
+"Du behöver också en controluser "
+"(:config:option:`$cfg['Servers'][$i]['controluser']` och "
+":config:option:`$cfg['Servers'][$i]['controlpass']` i inställningarna) med "
+"rätt behörigheter för tabellerna. Du kan till exempel skapa den med följande"
+" sats"
 
 #: ../phpmyadmin/docs/setup.rst:981
 msgid "And for any MariaDB version:"
@@ -16034,7 +16133,7 @@ msgstr ""
 
 #: ../phpmyadmin/docs/setup.rst:1009
 msgid "Upgrading from an older version"
-msgstr ""
+msgstr "Uppgradering från en äldre version"
 
 #: ../phpmyadmin/docs/setup.rst:1013
 msgid ""
