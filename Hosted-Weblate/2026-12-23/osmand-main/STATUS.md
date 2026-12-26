@@ -1,0 +1,1 @@
+OsmAnd/Main. 215 nya och rättade poster återlästa och jämförda med serverns XML. XML-escaping för radbrytning kontrollerad. Senaste commit 2026-12-25, senaste GitHub-release 2.0.0 (2019). XML, l10n-lint och platshållare kontrollerade.
