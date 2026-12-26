@@ -88550,5 +88550,125 @@
     "readback": {
       "other": ":meth:`displayName() <qgis.core.QgsProcessingAlgorithm.displayName>`: Ett namn för algoritmen som är lätt att läsa."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:3b788a1fcb5f2b03edf88251783734cd:l:sv",
+    "source": {
+      "other": ":meth:`initAlgorithm() <qgis.core.QgsProcessingAlgorithm.initAlgorithm>`: Configure the parameterDefinitions and outputDefinitions."
+    },
+    "old": {
+      "other": ":meth:`initAlgorithm() <qgis.core.QgsProcessingAlgorithm.initAlgorithm>`: Konfigurera parameterDefinitioner och outputDefinitioner."
+    },
+    "readback": {
+      "other": ":meth:`initAlgorithm() <qgis.core.QgsProcessingAlgorithm.initAlgorithm>`: Konfigurera parameterDefinitions och outputDefinitions."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:9ce488f561bc98b7bab4158bbd508bec:l:sv",
+    "source": {
+      "other": "Here you describe the parameters and output of the algorithm.  In this case, a feature source for the input, a feature sink for the result and a number for the buffer distance."
+    },
+    "old": {
+      "other": "Här beskriver du algoritmens parametrar och utdata.  I det här fallet en funktionskälla för indata, en funktionssänka för resultatet och ett tal för buffertavståndet."
+    },
+    "readback": {
+      "other": "Här beskriver du algoritmens parametrar och utdata. I det här fallet behövs en objektkälla för indata, en objektmottagare för resultatet och ett tal för buffertavståndet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:937d648054981241be7a92d05bfa5536:l:sv",
+    "source": {
+      "other": "Here we first run the ``smoothgeometry`` algorithm to smooth the geometry, and then we run the ``buffer`` algorithm on the smoothed output. To be able to run algorithms from within another algorithm we have to set the ``is_child_algorithm`` argument to :const:`True`. You can see how input and output parameters are used as parameters to the ``smoothgeometry`` and ``buffer`` algorithms."
+    },
+    "old": {
+      "other": "Här kör vi först algoritmen ``smoothgeometry`` för att jämna ut geometrin, och sedan kör vi algoritmen ``buffer`` på det utjämnade resultatet. För att kunna köra algoritmer inifrån en annan algoritm måste vi sätta argumentet ``is_child_algorithm`` till :const:`True`. Du kan se hur in- och utparametrar används som parametrar för algoritmerna ``smoothgeometry`` och ``buffer``."
+    },
+    "readback": {
+      "other": "Här kör vi först algoritmen ``smoothgeometry`` för att jämna ut geometrin och sedan algoritmen ``buffer`` på det utjämnade resultatet. För att köra algoritmer inifrån en annan algoritm måste vi sätta argumentet ``is_child_algorithm`` till :const:`True`. Du kan se hur in- och utdata används som parametrar för algoritmerna ``smoothgeometry`` och ``buffer``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:83405adf6d22e3855e972dd1b949fd24:l:sv",
+    "source": {
+      "other": "The first parameter to the constructors is the name of the parameter, and the second is the description of the parameter (for the user interface). The rest of the constructor parameters are parameter type specific."
+    },
+    "old": {
+      "other": "Den första parametern till konstruktörerna är namnet på parametern och den andra är beskrivningen av parametern (för användargränssnittet). Resten av konstruktörsparametrarna är parametertypspecifika."
+    },
+    "readback": {
+      "other": "Konstruktörernas första parameter är parameterns namn och den andra är dess beskrivning för användargränssnittet. De återstående parametrarna beror på parametertypen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:0bf9220f068e4f30444c9fd5d1f58c7a:l:sv",
+    "source": {
+      "other": "Well behaved algorithms should define and return as many outputs as makes sense. Non-feature outputs, such as numbers and strings, are very useful when running your algorithm as part of a larger model, as these values can be used as input parameters for subsequent algorithms within the model. Consider adding numeric outputs for things like the number of features processed, the number of invalid features encountered, the number of features output, etc. The more outputs you return, the more useful your algorithm becomes!"
+    },
+    "old": {
+      "other": "Välskötta algoritmer bör definiera och returnera så många utdata som är rimligt. Utdata som inte är funktioner, t.ex. siffror och strängar, är mycket användbara när du kör din algoritm som en del av en större modell, eftersom dessa värden kan användas som inparametrar för efterföljande algoritmer inom modellen. Överväg att lägga till numeriska utdata för saker som antalet bearbetade funktioner, antalet ogiltiga funktioner som påträffats, antalet funktioner som matats ut osv. Ju fler utdata du returnerar, desto mer användbar blir din algoritm!"
+    },
+    "readback": {
+      "other": "Algoritmer bör definiera och returnera så många utdata som är rimligt. Andra utdata än objekt, till exempel tal och strängar, är mycket användbara när algoritmen ingår i en större modell. Värdena kan då användas som indataparametrar för efterföljande algoritmer i modellen. Överväg att lägga till numeriska utdata som antalet bearbetade objekt, antalet ogiltiga objekt och antalet utmatade objekt. Ju fler användbara utdata du returnerar, desto mer användbar blir algoritmen!"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:8f663701d21805121eb06d56dc826e27:l:sv",
+    "source": {
+      "other": "The :class:`feedback <qgis.core.QgsProcessingFeedback>` object passed to :meth:`processAlgorithm() <qgis.core.QgsProcessingAlgorithm.processAlgorithm>` should be used for user feedback / interaction. You can use the :meth:`setProgress() <qgis.core.QgsFeedback.setProgress>` function of the :class:`feedback <qgis.core.QgsProcessingFeedback>` object to update the progress bar (0 to 100) to inform the user about the progress of the algorithm. This is very useful if your algorithm takes a long time to complete."
+    },
+    "old": {
+      "other": "Objektet :class:`feedback <qgis.core.QgsProcessingFeedback>` som skickas till :meth:`processAlgorithm() <qgis.core.QgsProcessingAlgorithm.processAlgorithm>` bör användas för användarens återkoppling/interaktion. Du kan använda funktionen :meth:`setProgress() <qgis.core.QgsFeedback.setProgress>` i objektet :class:`feedback <qgis.core.QgsProcessingFeedback>` för att uppdatera förloppsindikatorn (0 till 100) för att informera användaren om algoritmens framsteg. Detta är mycket användbart om din algoritm tar lång tid att slutföra."
+    },
+    "readback": {
+      "other": "Använd objektet :class:`feedback <qgis.core.QgsProcessingFeedback>` som skickas till :meth:`processAlgorithm() <qgis.core.QgsProcessingAlgorithm.processAlgorithm>` för återkoppling och interaktion med användaren. Med funktionen :meth:`setProgress() <qgis.core.QgsFeedback.setProgress>` i objektet kan du uppdatera förloppsindikatorn (0 till 100) så att användaren ser hur arbetet fortskrider. Det är särskilt användbart om algoritmen tar lång tid att köra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:f5227bbd053b083701da8c3c9910a142:l:sv",
+    "source": {
+      "other": "Algorithms should avoid using other forms of providing feedback to users, such as print statements or logging to :class:`QgsMessageLog <qgis.core.QgsMessageLog>`, and should always use the feedback object instead. This allows verbose logging for the algorithm, and is also thread-safe (which is important, given that algorithms are typically run in a background thread)."
+    },
+    "old": {
+      "other": "Algoritmer bör undvika att använda andra former av återkoppling till användare, t.ex. utskriftssatser eller loggning till :class:`QgsMessageLog <qgis.core.QgsMessageLog>`, och bör alltid använda feedback-objektet istället. Detta möjliggör utförlig loggning för algoritmen och är även trådsäkert (vilket är viktigt eftersom algoritmer vanligtvis körs i en bakgrundstråd)."
+    },
+    "readback": {
+      "other": "Algoritmer bör undvika andra sätt att ge användaren återkoppling, till exempel utskriftssatser eller loggning till :class:`QgsMessageLog <qgis.core.QgsMessageLog>`. Använd alltid återkopplingsobjektet i stället. Det medger utförlig loggning och är trådsäkert, vilket är viktigt eftersom algoritmer vanligtvis körs i en bakgrundstråd."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:a3e50d8917ed43468318c927ead8158a:l:sv",
+    "source": {
+      "other": "If your algorithm encounters an error which prevents it from executing, such as invalid input values or some other condition from which it cannot or should not recover, then you should raise a :class:`QgsProcessingException <qgis.core.QgsProcessingException>`. E.g.::"
+    },
+    "old": {
+      "other": "Om din algoritm stöter på ett fel som hindrar den från att köras, t.ex. ogiltiga indatavärden eller något annat tillstånd som den inte kan eller bör återhämta sig från, bör du skapa en :class:`QgsProcessingException <qgis.core.QgsProcessingException>`. T.ex.::"
+    },
+    "readback": {
+      "other": "Om algoritmen stöter på ett fel som hindrar den från att köras, till exempel ogiltiga indatavärden eller något annat tillstånd som den inte kan eller bör återhämta sig från, bör du kasta ett undantag av typen :class:`QgsProcessingException <qgis.core.QgsProcessingException>`. Till exempel::"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:c4bd9d30d8156821e9584782adeaff44:l:sv",
+    "source": {
+      "other": "Try to avoid raising :class:`QgsProcessingException <qgis.core.QgsProcessingException>` for non-fatal errors (e.g. when a feature has a null geometry), and instead just report these errors via ``feedback.reportError()`` and skip the feature. This helps make your algorithm \"model-friendly\", as it avoids halting the execution of an entire algorithm when a non-fatal error is encountered."
+    },
+    "old": {
+      "other": "Försök att undvika :class:`QgsProcessingException <qgis.core.QgsProcessingException>` för icke-fatala fel (t.ex. när en funktion har en null-geometri), och rapportera istället bara dessa fel via ``feedback.reportError()`` och hoppa över funktionen. Detta bidrar till att göra din algoritm \"modellvänlig\", eftersom den undviker att stoppa exekveringen av en hel algoritm när ett icke-fatalt fel påträffas."
+    },
+    "readback": {
+      "other": "Undvik att kasta :class:`QgsProcessingException <qgis.core.QgsProcessingException>` vid fel som inte är avgörande, till exempel när ett objekt har nullgeometri. Rapportera i stället felet via ``feedback.reportError()`` och hoppa över objektet. Då fungerar algoritmen bättre i modeller eftersom ett sådant fel inte avbryter hela algoritmen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:94d126eaa06c87f537e871db4a427227:s:57041a46fc62f8cedc9b44ec6108b6f8:l:sv",
+    "source": {
+      "other": ":class:`QgsProcessingAlgorithm <qgis.core.QgsProcessingAlgorithm>` provides the :meth:`helpString() <qgis.core.QgsProcessingAlgorithm.helpString>`, :meth:`shortHelpString() <qgis.core.QgsProcessingAlgorithm.shortHelpString>` and :meth:`helpUrl() <qgis.core.QgsProcessingAlgorithm.helpUrl>` functions for that purpose. Specify / override these to provide more help to the user."
+    },
+    "old": {
+      "other": ":class:`QgsProcessingAlgorithm <qgis.core.QgsProcessingAlgorithm>` tillhandahåller :meth:`helpString() <qgis.core.QgsProcessingAlgorithm.helpString>`, :meth:`shortHelpString() <qgis.core.QgsProcessingAlgorithm.shortHelpString>` och :meth:`helpUrl() <qgis.core.QgsProcessingAlgorithm.helpUrl>` funktioner för detta ändamål. Ange / åsidosätt dessa för att ge mer hjälp till användaren."
+    },
+    "readback": {
+      "other": "För detta ändamål tillhandahåller :class:`QgsProcessingAlgorithm <qgis.core.QgsProcessingAlgorithm>` funktionerna :meth:`helpString() <qgis.core.QgsProcessingAlgorithm.helpString>`, :meth:`shortHelpString() <qgis.core.QgsProcessingAlgorithm.shortHelpString>` och :meth:`helpUrl() <qgis.core.QgsProcessingAlgorithm.helpUrl>`. Ange eller åsidosätt dem för att ge användaren mer hjälp."
+    }
   }
 ]
