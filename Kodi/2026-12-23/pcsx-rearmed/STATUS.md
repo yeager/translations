@@ -1,3 +1,7 @@
-# Kodi pcsx-rearmed
-Senaste tagg 26.0.0.86-Piers, inga publicerade GitHub-releaser. 6 poster skickade och återlästa. Serverns PO matchar deltan. Statistik före och efter bifogas.
-msgfmt, strukturkontroll, l10n-lint utan GTK och hunspell körda.
+# Kodi VICE pcsx-rearmed
+
+Granskade: 292. Ändrade översättningar: 6. Återläst och godkänt: 292.
+
+Före: 292 översatta, 5 godkända. Efter: 292 översatta, 292 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.
