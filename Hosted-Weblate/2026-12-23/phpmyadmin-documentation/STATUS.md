@@ -17,3 +17,5 @@ Batch 7: 226 unika poster verifierade via API och serverfil. Dokumentationen är
 Batch 8: 246 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
 
 Batch 9: 266 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
+
+Batch 10: 286 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
