@@ -9,3 +9,4 @@ Ytterligare 44 FAQ-rubriker verifierade. Totalt 330 ändrade.
 Ytterligare 40 fuzzy-poster rättade och verifierade. Totalt 370 ändrade.
 Ytterligare 27 tekniska referenser bevarade och verifierade. Totalt 397 ändrade.
 Ytterligare 38 fuzzy-poster rättade och verifierade. Totalt 433 ändrade.
+Ytterligare 12 FAQ-poster verifierade.
