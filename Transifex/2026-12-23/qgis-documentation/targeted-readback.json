@@ -36715,10 +36715,10 @@
       "other": "To pass the master password to Server, write it to the first line of file at a path on the file system readable by the Server processes user and defined using the ``QGIS_AUTH_PASSWORD_FILE`` environment variable. Ensure to limit the file as only readable by the Server's process user and to not store the file within web-accessible directories."
     },
     "old": {
-      "other": "För att skicka huvudlösenordet till Server, skriv det till den första raden i filen på en sökväg i filsystemet som kan läsas av Serverns processanvändare och som definieras med hjälp av miljövariabeln ``QGIS_AUTH_PASSWORD_FILE``. Se till att begränsa filen så att den endast kan läsas av serverns processanvändare och att filen inte lagras i kataloger som är tillgängliga för webben."
+      "other": "För att ge QGIS Server tillgång till huvudlösenordet skriver du det på första raden i en fil vars sökväg anges i miljövariabeln ``QGIS_AUTH_PASSWORD_FILE``. Användaren som kör serverprocessen måste kunna läsa filen. Begränsa åtkomsten till filen."
     },
     "readback": {
-      "other": "För att ge QGIS Server tillgång till huvudlösenordet skriver du det på första raden i en fil vars sökväg anges i miljövariabeln ``QGIS_AUTH_PASSWORD_FILE``. Användaren som kör serverprocessen måste kunna läsa filen. Begränsa åtkomsten till filen."
+      "other": "För att ge QGIS Server tillgång till huvudlösenordet skriver du det på första raden i en fil vars sökväg anges i miljövariabeln ``QGIS_AUTH_PASSWORD_FILE``. Användaren som kör serverprocessen måste kunna läsa filen. Begränsa läsbehörigheten till den användaren och lagra inte filen i kataloger som är åtkomliga via webben."
     }
   },
   {
@@ -36787,10 +36787,10 @@
       "other": "In case you could not create the full model yourself and you need some extra help, the data folder corresponding to this lesson contains an 'almost' finished version of it. Open the modeler and then open the model file that you will find in the data folder. You should see something like this."
     },
     "old": {
-      "other": "Om du inte kunde skapa hela modellen själv och behöver lite extra hjälp innehåller datamappen som hör till den här lektionen en \"nästan\" färdig version av den. Öppna modelleringsprogrammet och öppna sedan modellfilen som du hittar i datamappen. Du bör se något i stil med detta."
+      "other": "Om du inte kunde skapa hela modellen själv och behöver extra hjälp finns en nästan färdig version i datamappen för den här lektionen. Öppna modelldesignern och sedan modellfilen som du hittar i datamappen."
     },
     "readback": {
-      "other": "Om du inte kunde skapa hela modellen själv och behöver extra hjälp finns en nästan färdig version i datamappen för den här lektionen. Öppna modelldesignern och sedan modellfilen som du hittar i datamappen."
+      "other": "Om du inte kunde skapa hela modellen själv och behöver extra hjälp finns en nästan färdig version i datamappen för den här lektionen. Öppna modelldesignern och sedan modellfilen i datamappen. Det bör se ut ungefär så här."
     }
   },
   {
@@ -36803,6 +36803,90 @@
     },
     "readback": {
       "other": "Låt oss först lägga till ett numeriskt indatafält. Där får användaren ange ett tal som vi kan använda när något av modellens algoritmsteg behöver ett sådant värde."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:29d944c836f903781a650a9269b4483e:s:434310dc949fecba4ba16ba5f29845f6:l:sv",
+    "source": {
+      "other": ":guilabel:`Default value`: ``1,000,000``"
+    },
+    "old": {
+      "other": ":guilabel:`Förhandsvärde`: ``1.000.000``"
+    },
+    "readback": {
+      "other": ":guilabel:`Standardvärde`: ``1 000 000``"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:29d944c836f903781a650a9269b4483e:s:805e17506e3ae3c739a987b7b5cd8276:l:sv",
+    "source": {
+      "other": "The dialog is filled with the current values used by the algorithm. You can see that the :guilabel:`Initiation threshold` parameter has a fixed value of 1,000,000 (this is also the default value of the algorithm, but any other value could be put in there). However, you might notice that the parameter is not entered in a common text box, but in a drop-down menu."
+    },
+    "old": {
+      "other": "Dialogrutan är fylld med de aktuella värden som används av algoritmen. Du kan se att parametern :guilabel:`Initiation threshold` har ett fast värde på 1.000.000 (detta är också algoritmens standardvärde, men vilket annat värde som helst kan läggas in där). Du kanske dock lägger märke till att parametern inte anges i en vanlig textruta utan i en rullgardinsmeny."
+    },
+    "readback": {
+      "other": "Dialogrutan visar de aktuella värden som algoritmen använder. Parametern :guilabel:`Initiation threshold` har det fasta värdet 1 000 000. Det är också algoritmens standardvärde, men du kan ange vilket annat värde som helst. Lägg märke till att parametern visas i en rullgardinsmeny i stället för i en vanlig textruta."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:29d944c836f903781a650a9269b4483e:s:df87bf08814ed4fad1ae8592a518d22d:l:sv",
+    "source": {
+      "other": "The input that we added is there and we can select it. Whenever an algorithm in a model requires a numerical value, you can hardcode it and directly type it, or you can use any of the available inputs and values (remember that some algorithms generate single numerical values. We will see more about this soon). In the case of a string parameter, you will also see string inputs and you will be able to select one of them or type the desired fixed value."
+    },
+    "old": {
+      "other": "Den indata som vi lade till finns där och vi kan välja den. När en algoritm i en modell kräver ett numeriskt värde kan du hårdkoda det och skriva in det direkt, eller så kan du använda någon av de tillgängliga indata och värden (kom ihåg att vissa algoritmer genererar enstaka numeriska värden. Vi kommer att se mer om detta snart). När det gäller en strängparameter visas också stränginmatningar och du kan välja en av dem eller skriva in önskat fast värde."
+    },
+    "readback": {
+      "other": "De indata vi lade till finns nu att välja. När en algoritm i modellen behöver ett numeriskt värde kan du ange ett fast värde direkt eller använda tillgängliga indata och värden. Vissa algoritmer ger enstaka numeriska värden, vilket vi snart ska titta närmare på. För en strängparameter visas även strängindata, så att du kan välja en av dem eller skriva in önskat fast värde."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:29d944c836f903781a650a9269b4483e:s:a195af279786e676e4de710077e6308d:l:sv",
+    "source": {
+      "other": "Below you have a sample of the result obtained for different values. You can compare with the result for the default value, which is the one we obtained in the :ref:`hydrological analysis lesson <tm_hydro_analysis>`."
+    },
+    "old": {
+      "other": "Nedan har du ett exempel på det resultat som erhållits för olika värden. Du kan jämföra med resultatet för standardvärdet, som är det som vi fick i :ref:`hydrological analysis lesson <tm_hydro_analysis>`."
+    },
+    "readback": {
+      "other": "Nedan visas exempel på resultat för olika värden. Du kan jämföra med resultatet för standardvärdet som vi fick i :ref:`hydrologisk analys <tm_hydro_analysis>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:29d944c836f903781a650a9269b4483e:s:1e76c28bc59f09119741a05340c46fe5:l:sv",
+    "source": {
+      "other": "Threshold = 100,000"
+    },
+    "old": {
+      "other": "Tröskelvärde = 100.000"
+    },
+    "readback": {
+      "other": "Tröskelvärde = 100 000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:29d944c836f903781a650a9269b4483e:s:33a2364177bc35f1ec42b2b21caa871b:l:sv",
+    "source": {
+      "other": "Threshold = 1,0000,000"
+    },
+    "old": {
+      "other": "Tröskelvärde = 1.0000.000"
+    },
+    "readback": {
+      "other": "Tröskelvärde = 1 000 000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:2b3103ba12aa062935b0fe6543e32512:s:dcab9c17ba3bc89729d524b39f0e92a6:l:sv",
+    "source": {
+      "other": "The above copyright notice excludes the QGIS User Manual which may be appended to this document. Consult the QGIS Manuals for further copyright and licensing information."
+    },
+    "old": {
+      "other": "Ovanstående upphovsrättsmeddelande omfattar inte QGIS användarmanual som kan bifogas detta dokument. Se QGIS-manualerna för ytterligare information om upphovsrätt och licenser."
+    },
+    "readback": {
+      "other": "Upphovsrättsmeddelandet ovan omfattar inte QGIS användarhandbok, som kan bifogas detta dokument. Se QGIS-manualerna för mer information om upphovsrätt och licenser."
     }
   }
 ]
