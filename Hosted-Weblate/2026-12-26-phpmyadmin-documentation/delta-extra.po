@@ -205,6 +205,31 @@ msgstr ""
 "Detta får bara effekt om :config:option:`$cfg['Servers'][$i]['host']` är "
 "satt till ``localhost``."
 
+#: ../phpmyadmin/docs/config.rst:451
+msgid ""
+"If your PHP install uses the MySQL Native Driver (mysqlnd), your MySQL "
+"server is 5.6 or later, and your SSL certificate is self-signed, there is a "
+"chance your SSL connection will fail due to validation. Setting this to "
+"``false`` will disable the validation check."
+msgstr ""
+"Om PHP-installationen använder MySQL Native Driver (mysqlnd), MySQL-servern "
+"är version 5.6 eller senare och SSL-certifikatet är självsignerat kan SSL-"
+"anslutningen misslyckas vid valideringen. Med värdet ``false`` inaktiveras "
+"valideringskontrollen."
+
+#: ../phpmyadmin/docs/config.rst:1057
+msgid ""
+"Since release 4.2.0 you can show a list of selected tables in the navigation"
+" panel. It helps you to jump to the table directly, without the need to "
+"select the database, and then select the table. When you select a table from"
+" the list, it will jump to the page specified in "
+":config:option:`$cfg['NavigationTreeDefaultTabTable']`."
+msgstr ""
+"Sedan version 4.2.0 kan du visa en lista över valda tabeller i "
+"navigeringspanelen. Då kan du gå direkt till tabellen utan att först välja "
+"databasen. När du väljer en tabell i listan öppnas sidan som anges i "
+":config:option:`$cfg['NavigationTreeDefaultTabTable']`."
+
 #: ../phpmyadmin/docs/config.rst:1074
 msgid ""
 "put the table name in :config:option:`$cfg['Servers'][$i]['favorite']` (e.g."
@@ -287,6 +312,14 @@ msgid ""
 "routine list."
 msgstr "Högsta antal rutinnamn som visas i huvudpanelens rutinlista."
 
+#: ../phpmyadmin/docs/config.rst:1713
+msgid ""
+"This setting is no longer available since phpMyAdmin 4.6.0. Please adjust "
+"your webserver instead."
+msgstr ""
+"Den här inställningen finns inte längre sedan phpMyAdmin 4.6.0. Ändra i "
+"stället webbserverns inställningar."
+
 #: ../phpmyadmin/docs/config.rst:1727
 msgid "array [list of non-empty strings]"
 msgstr "array [lista med icke-tomma strängar]"
@@ -301,6 +334,25 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:1739 ../phpmyadmin/docs/config.rst:3041
 msgid "Example configuration:"
 msgstr "Exempelkonfiguration:"
+
+#: ../phpmyadmin/docs/config.rst:1773
+msgid ""
+"Set the number of bytes a script is allowed to allocate. If set to ``'-1'``,"
+" no limit is imposed. If set to ``'0'``, no change of the memory limit is "
+"attempted and the :file:`php.ini` ``memory_limit`` is used."
+msgstr ""
+"Ange hur många byte ett skript får allokera. Värdet ``'-1'`` innebär att "
+"ingen gräns sätts. Med ``'0'`` görs inget försök att ändra minnesgränsen och"
+" värdet för ``memory_limit`` i :file:`php.ini` används."
+
+#: ../phpmyadmin/docs/config.rst:1778
+msgid ""
+"This setting is used while importing/exporting dump files so you definitely "
+"don't want to put here a too low value. It has no effect when PHP is running"
+" in safe mode."
+msgstr ""
+"Inställningen används vid import och export av dumpfiler, så ange inte ett "
+"för lågt värde. Den har ingen effekt när PHP körs i säkert läge."
 
 #: ../phpmyadmin/docs/config.rst:1919
 msgid "Maximum number of rows retrieved for zoom search."
@@ -338,6 +390,14 @@ msgstr "Begäransparametern som används för reCaptcha v2-tjänsten."
 #: ../phpmyadmin/docs/config.rst:2133
 msgid "The response parameter used for the reCaptcha v2 service."
 msgstr "Svarsparametern som används för reCaptcha v2-tjänsten."
+
+#: ../phpmyadmin/docs/config.rst:2214
+msgid ""
+"The string used to separate the parts of the database name when showing them"
+" in a tree."
+msgstr ""
+"Strängen som används för att skilja delarna av databasnamnet åt när de visas"
+" i ett träd."
 
 # 501509a0077842bda65dd932ba431012
 #: ../phpmyadmin/docs/config.rst:2262
@@ -3070,6 +3130,16 @@ msgstr ""
 "Det här problemet kan uppstå när servern kör Turck MMCache. Uppgradering av "
 "MMCache till version 2.3.21 löser problemet."
 
+#: ../phpmyadmin/docs/faq.rst:428
+msgid ""
+"Since release 4.5, phpMyAdmin supports only PHP 5.5 and newer. Since release"
+" 4.1 phpMyAdmin supports only PHP 5.3 and newer. For PHP 5.2 you can use "
+"4.0.x releases."
+msgstr ""
+"Från version 4.5 stöder phpMyAdmin endast PHP 5.5 och senare. Från version "
+"4.1 stöds endast PHP 5.3 och senare. För PHP 5.2 kan du använda versionerna "
+"4.0.x."
+
 #: ../phpmyadmin/docs/faq.rst:435
 msgid "HHVM is supported up to phpMyAdmin 4.8."
 msgstr "HHVM stöds till och med phpMyAdmin 4.8."
@@ -3285,6 +3355,19 @@ msgid ""
 "Because your PHP's ``memory_limit`` is too low; adjust it in "
 ":file:`php.ini`."
 msgstr "PHP:s ``memory_limit`` är för lågt. Justera det i :file:`php.ini`."
+
+#: ../phpmyadmin/docs/faq.rst:686
+msgid ""
+"Some users have requested to be able to reduce the size of the phpMyAdmin "
+"installation. This is not recommended and could lead to confusion over "
+"missing features, but can be done. A list of files and corresponding "
+"functionality which degrade gracefully when removed include:"
+msgstr ""
+"Vissa användare har efterfrågat möjligheten att minska storleken på "
+"installationen av phpMyAdmin. Detta rekommenderas inte och kan leda till "
+"förvirring när funktioner saknas, men det går att göra. Följande filer kan "
+"tas bort utan att resten slutar fungera, men då försämras motsvarande "
+"funktioner:"
 
 #: ../phpmyadmin/docs/faq.rst:695
 msgid ":file:`./examples/` (configuration examples)"
@@ -5167,13 +5250,65 @@ msgstr "Ta bort din gamla id-kolumn"
 msgid "Rename the future_id column to id"
 msgstr "Byt namn på kolumnen future_id till id"
 
+#: ../phpmyadmin/docs/faq.rst:2127
+msgid ""
+"6.39 What is the \"Adjust privileges\" option when renaming, copying, or "
+"moving a database, table, column, or procedure?"
+msgstr ""
+"6.39 Vad innebär alternativet \"Adjust privileges\" när jag byter namn på, "
+"kopierar eller flyttar en databas, tabell, kolumn eller procedur?"
+
+#: ../phpmyadmin/docs/faq.rst:2134
+msgid ""
+"For example: A user 'bob'@'localhost' has a 'SELECT' privilege on a column "
+"named 'id'. Now, if this column is renamed to 'id_new', MySQL, on its own, "
+"would **not** adjust the column privileges to the new column name. "
+"phpMyAdmin can make this adjustment for you automatically."
+msgstr ""
+"En användare 'bob'@'localhost' har till exempel behörigheten 'SELECT' för en"
+" kolumn som heter 'id'. Om kolumnen döps om till 'id_new' skulle MySQL på "
+"egen hand **inte** anpassa kolumnbehörigheterna till det nya namnet. "
+"phpMyAdmin kan göra den ändringen automatiskt."
+
 #: ../phpmyadmin/docs/faq.rst:2139
 msgid "Notes:"
 msgstr "Anteckningar:"
 
+#: ../phpmyadmin/docs/faq.rst:2141
+msgid ""
+"While adjusting privileges for a database, the privileges of all database-"
+"related elements (tables, columns and procedures) are also adjusted to the "
+"database's new name."
+msgstr ""
+"När behörigheterna för en databas justeras anpassas även behörigheterna för "
+"alla databasens element (tabeller, kolumner och procedurer) till databasens "
+"nya namn."
+
+#: ../phpmyadmin/docs/faq.rst:2145
+msgid ""
+"Similarly, while adjusting privileges for a table, the privileges of all the"
+" columns inside the new table are also adjusted."
+msgstr ""
+"När behörigheterna för en tabell justeras anpassas på samma sätt "
+"behörigheterna för alla kolumner i den nya tabellen."
+
 #: ../phpmyadmin/docs/faq.rst:2153
 msgid "FLUSH privilege (GLOBAL)"
 msgstr "Behörigheten FLUSH (GLOBAL)"
+
+#: ../phpmyadmin/docs/faq.rst:2163
+msgid ""
+"From version 4.5, phpMyAdmin allows users to execute parameterized queries "
+"in the \"SQL\" page. Parameters should be prefixed with a colon(:) and when "
+"the \"Bind parameters\" checkbox is checked these parameters will be "
+"identified and input fields for these parameters will be presented. Values "
+"entered in these field will be substituted in the query before being "
+"executed."
+msgstr ""
+"Från version 4.5 kan användare köra parameteriserade frågor på SQL-sidan i "
+"phpMyAdmin. Parametrarna ska inledas med kolon (:). När kryssrutan \"Bind "
+"parameters\" är markerad identifieras parametrarna och inmatningsfält för "
+"dem visas. Värdena som anges i fälten sätts in i frågan innan den körs."
 
 #: ../phpmyadmin/docs/faq.rst:2185
 msgid "This can be achieved in two ways:"
@@ -5910,6 +6045,14 @@ msgstr "Rapportera säkerhetsproblem"
 msgid "Configuring phpMyAdmin"
 msgstr "Konfigurera phpMyAdmin"
 
+#: ../phpmyadmin/docs/setup.rst:96
+msgid ""
+"You can clone current phpMyAdmin source from "
+"``https://github.com/phpmyadmin/phpmyadmin.git``:"
+msgstr ""
+"Du kan klona den aktuella källkoden för phpMyAdmin från "
+"``https://github.com/phpmyadmin/phpmyadmin.git``:"
+
 # e84fd0cd192748b6ab8fd53f694b0e82
 #: ../phpmyadmin/docs/setup.rst:173
 msgid "Docker environment variables"
@@ -5957,6 +6100,14 @@ msgid ""
 msgstr ""
 "Kommaseparerad lista med `0` och `1` som anger SSL-användningen för "
 "motsvarande MySQL-anslutningar."
+
+#: ../phpmyadmin/docs/setup.rst:424
+msgid ""
+"By default, :ref:`cookie` is used, but if :envvar:`PMA_USER` and "
+":envvar:`PMA_PASSWORD` are set, it is switched to :ref:`auth_config`."
+msgstr ""
+"Som standard används :ref:`cookie`, men om :envvar:`PMA_USER` och "
+":envvar:`PMA_PASSWORD` är angivna används i stället :ref:`auth_config`."
 
 #: ../phpmyadmin/docs/setup.rst:438
 msgid "Customizing configuration"
@@ -6098,6 +6249,26 @@ msgstr ""
 "Hämta den senaste versionen av phpMyAdmin från "
 "<https://www.phpmyadmin.net/downloads/>."
 
+#: ../phpmyadmin/docs/setup.rst:1107
+msgid ""
+"When PHP is running under Apache's :term:`mod_proxy_fcgi` (e.g. with PHP-"
+"FPM), ``Authorization`` headers are not passed to the underlying FCGI "
+"application, such that your credentials will not reach the application. In "
+"this case, you can add the following configuration directive:"
+msgstr ""
+"När PHP körs under Apaches :term:`mod_proxy_fcgi` (till exempel med PHP-FPM)"
+" skickas inte huvudfälten ``Authorization`` vidare till FCGI-programmet. "
+"Därför når dina inloggningsuppgifter inte programmet. I så fall kan du lägga"
+" till följande konfigurationsdirektiv:"
+
+#: ../phpmyadmin/docs/setup.rst:1225
+msgid ""
+"Serve phpMyAdmin on HTTPS only. Preferably, you should use HSTS as well, so "
+"that you're protected from protocol downgrade attacks."
+msgstr ""
+"Tillåt endast åtkomst till phpMyAdmin via HTTPS. Använd helst även HSTS för "
+"att skydda dig mot nedgraderingsangrepp på protokollet."
+
 # be6f0d95f59d4035b2bf222edebfc480
 #: ../phpmyadmin/docs/setup.rst:1231
 msgid ""
@@ -6119,6 +6290,27 @@ msgstr ""
 #: ../phpmyadmin/docs/setup.rst:1250
 msgid "Enable :ref:`2fa` for your account."
 msgstr "Aktivera :ref:`2fa` för ditt konto."
+
+#: ../phpmyadmin/docs/setup.rst:1251
+msgid ""
+"Consider hiding phpMyAdmin behind an authentication proxy, so that users "
+"need to authenticate prior to providing MySQL credentials to phpMyAdmin. You"
+" can achieve this by configuring your web server to request HTTP "
+"authentication. For example in Apache this can be done with:"
+msgstr ""
+"Överväg att placera phpMyAdmin bakom en autentiseringsproxy så att "
+"användarna måste autentisera sig innan de anger sina MySQL-uppgifter i "
+"phpMyAdmin. Det kan du åstadkomma genom att konfigurera webbservern så att "
+"den kräver HTTP-autentisering. I Apache kan du till exempel göra så här:"
+
+#: ../phpmyadmin/docs/setup.rst:1263
+msgid ""
+"Once you have changed the configuration, you need to create a list of users "
+"which can authenticate. This can be done using the :program:`htpasswd` "
+"utility:"
+msgstr ""
+"När du har ändrat konfigurationen behöver du skapa en lista över användare "
+"som får autentisera sig. Det kan du göra med verktyget :program:`htpasswd`:"
 
 # 6afba4ed6ba04699a68c0c55131bc141
 #: ../phpmyadmin/docs/setup.rst:1270
@@ -6155,6 +6347,34 @@ msgid ""
 msgstr ""
 ":config:option:`$cfg['Servers'][$i]['ssl_ca']` och "
 ":config:option:`$cfg['Servers'][$i]['ssl_ca_path']`"
+
+#: ../phpmyadmin/docs/setup.rst:1324
+msgid ""
+"If a user has only column-specific privileges on some (but not all) columns "
+"in a table, \"Browse\" will fail with an error message."
+msgstr ""
+"Om en användare endast har behörighet till vissa kolumner i en tabell "
+"misslyckas \"Browse\" och ett felmeddelande visas."
+
+#: ../phpmyadmin/docs/setup.rst:1327
+msgid ""
+"As a workaround, a bookmarked query with the same name as the table can be "
+"created, this will run when using the \"Browse\" link instead. `Issue 11922 "
+"<https://github.com/phpmyadmin/phpmyadmin/issues/11922>`_."
+msgstr ""
+"Som en lösning kan du skapa en bokmärkt fråga med samma namn som tabellen. "
+"Den körs då i stället när du använder länken \"Browse\". `Issue 11922 "
+"<https://github.com/phpmyadmin/phpmyadmin/issues/11922>`_."
+
+#: ../phpmyadmin/docs/setup.rst:1333
+msgid ""
+"When using the 'http' ``auth_type``, it can be impossible to log back in "
+"(when the logout comes manually or after a period of inactivity). `Issue "
+"11898 <https://github.com/phpmyadmin/phpmyadmin/issues/11898>`_."
+msgstr ""
+"När 'http' används som ``auth_type`` kan det vara omöjligt att logga in igen"
+" efter manuell utloggning eller efter en tids inaktivitet. `Issue 11898 "
+"<https://github.com/phpmyadmin/phpmyadmin/issues/11898>`_."
 
 #: ../phpmyadmin/docs/themes.rst:4
 msgid "Custom Themes"
