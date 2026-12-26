@@ -12306,9 +12306,11 @@
     "source": {
       "other": "It is good practice to check the feedback object for cancellation as much as is sensibly possible! Doing so allows for responsive cancellation, instead of forcing users to wait for unwanted processing to occur."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Det är god praxis att kontrollera återkopplingsobjektet för avbrott så ofta som det är rimligt. Då kan användaren avbryta snabbt och slipper vänta på att onödig bearbetning ska slutföras."
+    },
+    "readback": {
+      "other": "Kontrollera om körningen har avbrutits genom att läsa av feedback-objektet så ofta det är rimligt. Då reagerar algoritmen snabbt på en begäran om avbrott och användaren behöver inte vänta på onödig bearbetning."
     }
   },
   {
@@ -124159,6 +124161,102 @@
     },
     "readback": {
       "other": "initAlgorithm (obligatorisk)"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:85151955fb37819ef7145b285eb8932b:l:sv",
+    "source": {
+      "other": "``INPUT`` and ``OUTPUT`` are recommended names for the main input and main output parameters, respectively."
+    },
+    "old": {
+      "other": "``INPUT`` och ``OUTPUT`` är rekommenderade namn för huvudparametrarna för inmatning respektive utmatning."
+    },
+    "readback": {
+      "other": "``INPUT`` och ``OUTPUT`` är de rekommenderade namnen på huvudparametrarna för indata respektive utdata."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:3d7d097f5215e036bda3b509cd7cb05e:l:sv",
+    "source": {
+      "other": "If a parameter depends on another parameter, ``parentParameterName`` is used to specify this relationship (could be the field / band of a layer or the distance units of a layer)."
+    },
+    "old": {
+      "other": "Om en parameter är beroende av en annan parameter används ``parentParameterName`` för att ange detta förhållande (kan vara fältet/bandet för ett lager eller avståndsenheterna för ett lager)."
+    },
+    "readback": {
+      "other": "Om en parameter beror på en annan anger du sambandet med ``parentParameterName``. Det kan till exempel gälla ett fält, ett band eller avståndsenheterna för ett lager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:60bf26b50a08778f5ecd8d50b620f0ac:l:sv",
+    "source": {
+      "other": "``processing.run`` can be used to run other processing algorithms from a processing algorithm. The first parameter is the name of the algorithm, the second is a dictionary of the parameters to the algorithm. ``is_child_algorithm`` is normally set to ``True`` when running an algorithm from within another algorithm. ``context`` and ``feedback`` inform the algorithm about the environment to run in and the channel for communicating with the user (catching cancel request, reporting progress, providing textual feedback). When using the (parent) algorithm's parameters as parameters to \"child\" algorithms, the original parameter values should be used (e.g. ``parameters['OUTPUT']``)."
+    },
+    "old": {
+      "other": "``processing.run`` kan användas för att köra andra bearbetningsalgoritmer från en bearbetningsalgoritm. Den första parametern är namnet på algoritmen, den andra är en ordbok med parametrarna för algoritmen. ``is_child_algorithm`` sätts normalt till ``True`` när en algoritm körs från en annan algoritm. ``context`` och ``feedback`` informerar algoritmen om den miljö den ska köras i och kanalen för att kommunicera med användaren (fånga upp begäran om avbrytande, rapportera framsteg, ge textuell feedback). När (föräldra)algoritmens parametrar används som parametrar för \"underordnade\" algoritmer, skall de ursprungliga parametervärdena användas (t.ex. ``parameters['OUTPUT']``)."
+    },
+    "readback": {
+      "other": "Med ``processing.run`` kan du köra andra bearbetningsalgoritmer från en bearbetningsalgoritm. Den första parametern är algoritmens namn och den andra är en ordbok med algoritmens parametrar. ``is_child_algorithm`` sätts normalt till ``True`` när du kör en algoritm inifrån en annan. ``context`` och ``feedback`` informerar algoritmen om körmiljön och hur den kommunicerar med användaren, exempelvis för att fånga upp avbrott, rapportera framsteg och ge textåterkoppling. När den överordnade algoritmens parametrar används för underordnade algoritmer ska de ursprungliga parametervärdena användas, exempelvis ``parameters['OUTPUT']``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:56e6e6539e5002c34513a6937ab54efc:l:sv",
+    "source": {
+      "other": "The algorithm should return values for all the output parameters it has defined as a dictionary. In this case, that's the buffer and rasterized output layers, and the count of features processed. The dictionary keys must match the original parameter/output names."
+    },
+    "old": {
+      "other": "Algoritmen ska returnera värden för alla utdataparametrar som den har definierat som en ordbok. I det här fallet är det buffert- och rastrerade utdatalager samt antalet bearbetade funktioner. Ordbokens nycklar måste matcha de ursprungliga parameter-/utdatanamnen."
+    },
+    "readback": {
+      "other": "Algoritmen ska returnera värdena för alla definierade utdataparametrar i en ordbok. Här gäller det lagren med buffert och rasterdata samt antalet bearbetade objekt. Ordbokens nycklar måste motsvara de ursprungliga namnen på parametrarna och utdata."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:a7a836991235cb318eb9a8f7ad166d76:l:sv",
+    "source": {
+      "other": "Using the @alg decorator, you can create your own algorithms by writing the Python code and adding a few extra lines to supply additional information needed to make it a proper Processing algorithm. This simplifies the creation of algorithms and the specification of inputs and outputs."
+    },
+    "old": {
+      "other": "Med hjälp av @alg-dekoratorn kan du skapa dina egna algoritmer genom att skriva Python-koden och lägga till några extra rader för att tillhandahålla ytterligare information som behövs för att göra den till en riktig Processing-algoritm. Detta förenklar skapandet av algoritmer och specifikationen av in- och utgångar."
+    },
+    "readback": {
+      "other": "Med dekoratorn @alg kan du skapa egna algoritmer genom att skriva Python-koden och lägga till några rader med den information som behövs för en fullständig bearbetningsalgoritm. Det förenklar både skapandet av algoritmer och definitionen av indata och utdata."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:ff8e53b4d84d3ed82597fa54bbd04e1f:l:sv",
+    "source": {
+      "other": "One important limitation with the decorator approach is that algorithms created in this way will always be added to a user's Processing Scripts provider -- it is not possible to add these algorithms to a custom provider, e.g. for use in plugins."
+    },
+    "old": {
+      "other": "En viktig begränsning med dekoratormetoden är att algoritmer som skapas på detta sätt alltid kommer att läggas till i användarens Processing Scripts-provider - det är inte möjligt att lägga till dessa algoritmer i en anpassad provider, t.ex. för användning i tillägg."
+    },
+    "readback": {
+      "other": "En viktig begränsning med dekoratorn är att algoritmer som skapas på detta sätt alltid läggs till i användarens leverantör för bearbetningsskript. Du kan inte lägga till dem i en egen leverantör, exempelvis för användning i insticksmoduler."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:2dae726697b57199b0db7981ea5fd74f:l:sv",
+    "source": {
+      "other": "count the number of features"
+    },
+    "old": {
+      "other": "räkna antalet funktioner"
+    },
+    "readback": {
+      "other": "räkna antalet objekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b6e149752b3f5712b9cc9b7f17bc8ed5:s:b3486650ced9e52bb339d8174e243174:l:sv",
+    "source": {
+      "other": "do a buffer operation"
+    },
+    "old": {
+      "other": "göra en buffertoperation"
+    },
+    "readback": {
+      "other": "utföra en buffertåtgärd"
     }
   }
 ]
