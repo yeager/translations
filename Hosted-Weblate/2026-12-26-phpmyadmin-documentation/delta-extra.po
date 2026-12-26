@@ -492,6 +492,11 @@ msgstr "Standardvärdet sänktes till 50000 av prestandaskäl."
 msgid "The default value was changed to 500000."
 msgstr "Standardvärdet ändrades till 500000."
 
+# 57a99cf5b2894f0983f6fde78d1de89b
+#: ../phpmyadmin/docs/config.rst:3663
+msgid "``'@HTTP_HOST@ / @VSERVER@ / @DATABASE@ / @TABLE@ | @PHPMYADMIN@'``"
+msgstr "``'@HTTP_HOST@ / @VSERVER@ / @DATABASE@ / @TABLE@ | @PHPMYADMIN@'``"
+
 #: ../phpmyadmin/docs/config.rst:3745
 msgid "Example configuration"
 msgstr "Exempelkonfiguration"
@@ -2802,6 +2807,11 @@ msgstr ""
 "I ``Custom Errors`` väljer du intervallet från ``401;1`` till ``401;5`` och "
 "klickar på knappen ``Set to Default``."
 
+# a26ed483cf7841a49b466d97aea96adb
+#: ../phpmyadmin/docs/faq.rst:458
+msgid ":rfc:`2616`"
+msgstr ":rfc:`2616`"
+
 # 6d0e6ef8404a4b93868390cc92118d17
 #: ../phpmyadmin/docs/faq.rst:463
 msgid "1.33 (withdrawn)."
@@ -2853,6 +2863,35 @@ msgstr ""
 msgid "1.38 Can I use phpMyAdmin on a server on which Suhosin is enabled?"
 msgstr ""
 "1.38 Kan jag använda phpMyAdmin på en server där Suhosin är aktiverat?"
+
+# 3a9b515d0c234bf9a2843bf7248980ce
+#: ../phpmyadmin/docs/faq.rst:542
+msgid ""
+"Suhosin configuration might lead to malfunction in some cases and it can not"
+" be fully avoided as phpMyAdmin is kind of application which needs to "
+"transfer big amounts of columns in single HTTP request, what is something "
+"what Suhosin tries to prevent. Generally all ``suhosin.request.*``, "
+"``suhosin.post.*`` and ``suhosin.get.*`` directives can have negative effect"
+" on phpMyAdmin usability. You can always find in your error logs which limit"
+" did cause dropping of variable, so you can diagnose the problem and adjust "
+"matching configuration variable."
+msgstr ""
+"Suhosin-konfigurationen kan i vissa fall orsaka fel som inte helt går att "
+"undvika. phpMyAdmin behöver nämligen överföra ett stort antal kolumner i en "
+"enda HTTP-begäran, vilket Suhosin försöker förhindra. I allmänhet kan alla "
+"direktiv i grupperna ``suhosin.request.*``, ``suhosin.post.*`` och "
+"``suhosin.get.*`` påverka användbarheten i phpMyAdmin negativt. I "
+"felloggarna kan du se vilken gräns som gjorde att en variabel utelämnades. "
+"På så sätt kan du felsöka problemet och justera motsvarande "
+"konfigurationsvariabel."
+
+#: ../phpmyadmin/docs/faq.rst:552
+msgid ""
+"The default values for most Suhosin configuration options will work in most "
+"scenarios, however you might want to adjust at least following parameters:"
+msgstr ""
+"Standardvärdena för de flesta konfigurationsalternativen i Suhosin fungerar "
+"i de flesta fall, men du kan behöva justera åtminstone följande parametrar:"
 
 # 4c6f7512706142a3a5b6abf5f2d048c9
 #: ../phpmyadmin/docs/faq.rst:593
@@ -2977,6 +3016,26 @@ msgstr ""
 "Antingen är det fel i PHP-konfigurationen eller så är användarnamnet eller "
 "lösenordet fel. Försök skapa ett litet skript för att kontrollera "
 "anslutningen."
+
+# 9294757d4fb34640badc61c0daf4b057
+#: ../phpmyadmin/docs/faq.rst:776
+msgid ""
+"2.3 The error message \"Warning: MySQL Connection Failed: Can't connect to "
+"local MySQL server through socket '/tmp/mysql.sock' (111) ...\" is "
+"displayed. What can I do?"
+msgstr ""
+"2.3 Felmeddelandet \"Warning: MySQL Connection Failed: Can't connect to "
+"local MySQL server through socket '/tmp/mysql.sock' (111) ...\" visas. Vad "
+"kan jag göra?"
+
+# 57074c9c3ef541609e0aa8cc57e9a389
+#: ../phpmyadmin/docs/faq.rst:795
+msgid ""
+"On my RedHat-Box the socket of MySQL is */var/lib/mysql/mysql.sock*. In your"
+" :file:`php.ini` you will find a line"
+msgstr ""
+"På min Red Hat-dator finns MySQL:s socket i */var/lib/mysql/mysql.sock*. I "
+":file:`php.ini` hittar du en rad"
 
 #: ../phpmyadmin/docs/faq.rst:802
 msgid "change it to"
@@ -4403,6 +4462,29 @@ msgstr "6.27 Vilka formatsträngar kan jag använda?"
 msgid "``@HTTP_HOST@``"
 msgstr "``@HTTP_HOST@``"
 
+#: ../phpmyadmin/docs/faq.rst:1864
+msgid "HTTP host that runs phpMyAdmin"
+msgstr "HTTP-värddatorn som kör phpMyAdmin"
+
+#: ../phpmyadmin/docs/faq.rst:1866
+msgid "MySQL server name"
+msgstr "MySQL-serverns namn"
+
+# 92eea29159f34bdca5c3f4acf6fcfaa7
+#: ../phpmyadmin/docs/faq.rst:1868
+msgid ""
+"Verbose MySQL server name as defined in "
+":config:option:`$cfg['Servers'][$i]['verbose']`"
+msgstr ""
+"Beskrivande namn på MySQL-servern enligt "
+":config:option:`$cfg['Servers'][$i]['verbose']`"
+
+#: ../phpmyadmin/docs/faq.rst:1870
+msgid "Verbose MySQL server name if set, otherwise normal"
+msgstr ""
+"Beskrivande namn på MySQL-servern om det har angetts, annars det vanliga "
+"namnet"
+
 #: ../phpmyadmin/docs/faq.rst:1871
 msgid "``@DATABASE@``"
 msgstr "``@DATABASE@``"
@@ -4427,6 +4509,41 @@ msgstr ""
 msgid "6.30 Import: How can I import ESRI Shapefiles?"
 msgstr "6.30 Import: Hur importerar jag ESRI Shapefiles?"
 
+# 6816a5dd51c241099d0dcf2e20929b25
+#: ../phpmyadmin/docs/faq.rst:1900
+msgid ""
+"An ESRI Shapefile is actually a set of several files, where .shp file "
+"contains geometry data and .dbf file contains data related to those geometry"
+" data. To read data from .dbf file you need to have PHP compiled with the "
+"dBase extension (--enable-dbase). Otherwise only geometry data will be "
+"imported."
+msgstr ""
+"En ESRI Shapefile består egentligen av flera filer. Filen .shp innehåller "
+"geometridata och filen .dbf innehåller data som hör till geometrin. För att "
+"läsa data från .dbf-filen måste PHP ha kompilerats med dBase-tillägget "
+"(--enable-dbase). Annars importeras bara geometridata."
+
+#: ../phpmyadmin/docs/faq.rst:1906
+msgid ""
+"To upload these set of files you can use either of the following methods:"
+msgstr "Du kan ladda upp dessa filer på något av följande sätt:"
+
+# a4db4cadae7a492d96fe7b0858c5e348
+#: ../phpmyadmin/docs/faq.rst:1909
+msgid ""
+"Configure upload directory with :config:option:`$cfg['UploadDir']`, upload "
+"both .shp and .dbf files with the same filename and chose the .shp file from"
+" the import page."
+msgstr ""
+"Konfigurera uppladdningskatalogen med :config:option:`$cfg['UploadDir']`, "
+"ladda upp både .shp- och .dbf-filerna med samma filnamn och välj .shp-filen "
+"på importsidan."
+
+#: ../phpmyadmin/docs/faq.rst:1916
+msgid "To create the temporary directory on a UNIX-based system, you can do:"
+msgstr ""
+"På ett Unix-baserat system kan du skapa den tillfälliga katalogen så här:"
+
 # f802fcaac5e54c82904d1065fbbd0bdb
 #: ../phpmyadmin/docs/faq.rst:1927
 msgid "6.31 How do I create a relation in designer?"
@@ -4437,10 +4554,76 @@ msgstr "6.31 Hur skapar jag en relation i designern?"
 msgid "6.32 How can I use the zoom search feature?"
 msgstr "6.32 Hur använder jag zoomsökningen?"
 
+# 3161fcf36ddb4bb5a924d5481e6df7d8
+#: ../phpmyadmin/docs/faq.rst:1938
+msgid ""
+"The Zoom search feature is an alternative to table search feature. It allows"
+" you to explore a table by representing its data in a scatter plot. You can "
+"locate this feature by selecting a table and clicking the :guilabel:`Search`"
+" tab. One of the sub-tabs in the :guilabel:`Table Search` page is "
+":guilabel:`Zoom Search`."
+msgstr ""
+"Zoomsökning är ett alternativ till tabellsökning. Du kan utforska en tabell "
+"genom att visa dess data i ett spridningsdiagram. Välj en tabell och klicka "
+"på fliken :guilabel:`Search` för att hitta funktionen. En av underflikarna "
+"på sidan :guilabel:`Table Search` är :guilabel:`Zoom Search`."
+
+# 672e408ee7804417bf93d951f392774f
+#: ../phpmyadmin/docs/faq.rst:1944
+msgid ""
+"Consider the table REL\\_persons in :ref:`faq6_6` for an example. To use "
+"zoom search, two columns need to be selected, for example, id and "
+"town\\_code. The id values will be represented on one axis and town\\_code "
+"values on the other axis. Each row will be represented as a point in a "
+"scatter plot based on its id and town\\_code. You can include two additional"
+" search criteria apart from the two fields to display."
+msgstr ""
+"Ta tabellen REL\\_persons i :ref:`faq6_6` som exempel. För att använda "
+"zoomsökning måste du välja två kolumner, till exempel id och town\\_code. "
+"Värdena för id visas på den ena axeln och värdena för town\\_code på den "
+"andra. Varje rad visas som en punkt i spridningsdiagrammet utifrån dess id "
+"och town\\_code. Utöver de två fält som ska visas kan du ange ytterligare "
+"två sökvillkor."
+
+# 4ac17dae87e5458e880476e2be4bd42c
+#: ../phpmyadmin/docs/faq.rst:1952
+msgid ""
+"You can choose which field should be displayed as label for each point. If a"
+" display column has been set for the table (see :ref:`faqdisplay`), it is "
+"taken as the label unless you specify otherwise. You can also select the "
+"maximum number of rows you want to be displayed in the plot by specifing it "
+"in the 'Max rows to plot' field. Once you have decided over your criteria, "
+"click 'Go' to display the plot."
+msgstr ""
+"Du kan välja vilket fält som ska visas som etikett för varje punkt. Om en "
+"visningskolumn har angetts för tabellen (se :ref:`faqdisplay`) används den "
+"som etikett om du inte anger något annat. Du kan också välja det högsta "
+"antal rader som ska visas i diagrammet genom att ange det i fältet 'Max rows"
+" to plot'. När du har valt dina villkor klickar du på 'Go' för att visa "
+"diagrammet."
+
 # 124b7d5f3ca04aaeb077aa4dba6b2fb7
 #: ../phpmyadmin/docs/faq.rst:1973
 msgid "6.33 When browsing a table, how can I copy a column name?"
 msgstr "6.33 Hur kopierar jag ett kolumnnamn när jag bläddrar i en tabell?"
+
+# d95c04246ffa49578001dac72857125f
+#: ../phpmyadmin/docs/faq.rst:1975
+msgid ""
+"Selecting the name of the column within the browse table header cell for "
+"copying is difficult, as the columns support reordering by dragging the "
+"header cells as well as sorting by clicking on the linked column name. To "
+"copy a column name, double-click on the empty area next to the column name, "
+"when the tooltip tells you to do so. This will show you an input box with "
+"the column name. You may right-click the column name within this input box "
+"to copy it to your clipboard."
+msgstr ""
+"Det är svårt att markera ett kolumnnamn i tabellhuvudet för att kopiera det,"
+" eftersom kolumnerna kan flyttas genom att dra i huvudcellerna och sorteras "
+"genom att klicka på den länkade kolumnrubriken. Dubbelklicka på det tomma "
+"området bredvid kolumnnamnet när verktygstipset uppmanar dig att göra det. "
+"Då visas en inmatningsruta med kolumnnamnet. Du kan högerklicka på namnet i "
+"rutan för att kopiera det till urklipp."
 
 # f2617577f4fa460bac410f5955932a4a
 #: ../phpmyadmin/docs/faq.rst:1986
