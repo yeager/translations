@@ -339,6 +339,15 @@ msgstr ""
 msgid "Examples:"
 msgstr "Exempel:"
 
+#: ../phpmyadmin/docs/config.rst:1497
+msgid ""
+"Disable using ``INFORMATION_SCHEMA`` to retrieve information (use ``SHOW`` "
+"commands instead), because of speed issues when many databases are present."
+msgstr ""
+"Inaktivera användningen av ``INFORMATION_SCHEMA`` för att hämta information "
+"och använd i stället ``SHOW``-kommandon. Det kan förbättra hastigheten när "
+"det finns många databaser."
+
 #: ../phpmyadmin/docs/config.rst:1664
 msgid ""
 "The maximum number of table names to be displayed in the main panel's list "
@@ -606,6 +615,18 @@ msgstr ""
 msgid "``databases``,"
 msgstr "``databases``,"
 
+#: ../phpmyadmin/docs/config.rst:2975
+msgid ""
+"Defines the default connection collation to use, if not user-defined. See "
+"the `MySQL documentation for charsets "
+"<https://dev.mysql.com/doc/refman/5.7/en/charset-charsets.html>`_ for list "
+"of possible values."
+msgstr ""
+"Anger standardsorteringsordningen för anslutningen om användaren inte har "
+"angett någon. Se `MySQL-dokumentationen om teckenuppsättningar "
+"<https://dev.mysql.com/doc/refman/5.7/en/charset-charsets.html>`_ för "
+"möjliga värden."
+
 #: ../phpmyadmin/docs/config.rst:3033
 msgid "array [list of strings]"
 msgstr "array [lista med strängar]"
@@ -656,6 +677,19 @@ msgstr ""
 "Anger var länkarna för tabellrader (Redigera, Kopiera, Ta bort) ska visas "
 "när tabellinnehållet visas. De kan visas till vänster, till höger, på båda "
 "sidorna eller inte alls."
+
+#: ../phpmyadmin/docs/config.rst:3205
+msgid ""
+"Defines whether to show row links (Edit, Copy, Delete) and checkboxes for "
+"multiple row operations even when the selection does not have a "
+":term:`unique key`. Using row actions in the absence of a unique key may "
+"result in different/more rows being affected since there is no guaranteed "
+"way to select the exact row(s)."
+msgstr ""
+"Anger om radlänkar (Redigera, Kopiera, Ta bort) och kryssrutor för åtgärder "
+"på flera rader ska visas även när urvalet saknar en :term:`unique key`. Utan"
+" en unik nyckel kan åtgärderna påverka andra eller fler rader, eftersom det "
+"inte finns något säkert sätt att välja exakt rätt rader."
 
 #: ../phpmyadmin/docs/config.rst:3320
 msgid "The default value was changed from 2 to 7."
@@ -773,6 +807,14 @@ msgid ""
 msgstr ""
 "Filtrering efter IP-adress är inte tillförlitlig över internet. Använd den "
 "bara för lokala adresser."
+
+#: ../phpmyadmin/docs/config.rst:3992
+msgid ""
+"You can configure any number of servers using "
+":config:option:`$cfg['Servers']`, following example shows two of them:"
+msgstr ""
+"Du kan konfigurera valfritt antal servrar med "
+":config:option:`$cfg['Servers']`. Följande exempel visar två av dem:"
 
 #: ../phpmyadmin/docs/config.rst:4037
 msgid ""
@@ -3002,6 +3044,14 @@ msgid "1.12 I have lost my MySQL root password, what can I do?"
 msgstr ""
 "1.12 Jag har tappat bort mitt root-lösenord för MySQL. Vad kan jag göra?"
 
+#: ../phpmyadmin/docs/faq.rst:134
+msgid ""
+"The MySQL manual explains how to `reset the permissions "
+"<https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html>`_."
+msgstr ""
+"MySQL-manualen förklarar hur du `återställer behörigheter "
+"<https://dev.mysql.com/doc/refman/5.7/en/resetting-permissions.html>`_."
+
 # 2c7b67fad458440a96344bd12470e4a5
 #: ../phpmyadmin/docs/faq.rst:143
 msgid "1.13 (withdrawn)."
@@ -3197,6 +3247,15 @@ msgid ""
 msgstr ""
 "Spara sedan filen och starta om MySQL-tjänsten. Du kan alltid kontrollera "
 "värdet för direktivet med frågan med"
+
+#: ../phpmyadmin/docs/faq.rst:327
+msgid ""
+"`Identifier Case Sensitivity in the MySQL Reference Manual "
+"<https://dev.mysql.com/doc/refman/5.7/en/identifier-case-sensitivity.html>`_"
+msgstr ""
+"`Skillnad mellan stora och små bokstäver i identifierare i MySQL:s "
+"referenshandbok <https://dev.mysql.com/doc/refman/5.7/en/identifier-case-"
+"sensitivity.html>`_"
 
 # 996e3d3270a04813a4db7ebbd6952d32
 #: ../phpmyadmin/docs/faq.rst:332
@@ -3431,6 +3490,17 @@ msgstr ""
 msgid "1.38 Can I use phpMyAdmin on a server on which Suhosin is enabled?"
 msgstr ""
 "1.38 Kan jag använda phpMyAdmin på en server där Suhosin är aktiverat?"
+
+#: ../phpmyadmin/docs/faq.rst:538
+msgid ""
+"Yes but the default configuration values of Suhosin are known to cause "
+"problems with some operations, for example editing a table with many columns"
+" and no :term:`primary key` or with textual :term:`primary key`."
+msgstr ""
+"Ja, men Suhosins standardvärden är kända för att orsaka problem vid vissa "
+"åtgärder, till exempel när en tabell med många kolumner och utan "
+":term:`primary key` redigeras, eller när en textbaserad :term:`primary key` "
+"används."
 
 # 3a9b515d0c234bf9a2843bf7248980ce
 #: ../phpmyadmin/docs/faq.rst:542
@@ -3687,6 +3757,14 @@ msgstr "ändra det till"
 msgid "Then restart apache and it will work."
 msgstr "Starta sedan om Apache så fungerar det."
 
+#: ../phpmyadmin/docs/faq.rst:810
+msgid ""
+"Have also a look at the `corresponding section of the MySQL documentation "
+"<https://dev.mysql.com/doc/refman/5.7/en/can-not-connect-to-server.html>`_."
+msgstr ""
+"Läs också det `aktuella avsnittet i MySQL-dokumentationen "
+"<https://dev.mysql.com/doc/refman/5.7/en/can-not-connect-to-server.html>`_."
+
 # a61428d657b446b6b89ccf9a13589f37
 #: ../phpmyadmin/docs/faq.rst:816
 msgid ""
@@ -3851,6 +3929,20 @@ msgstr ""
 "3.2 När jag dumpar en stor tabell i komprimerat läge får jag ett fel om "
 "minnes- eller tidsgränsen."
 
+#: ../phpmyadmin/docs/faq.rst:943
+msgid ""
+"Compressed dumps are built in memory and because of this are limited to "
+"php's memory limit. For gzip/bzip2 exports this can be overcome since 2.5.4 "
+"using :config:option:`$cfg['CompressOnFly']` (enabled by default). zip "
+"exports can not be handled this way, so if you need zip files for larger "
+"dump, you have to use another way."
+msgstr ""
+"Komprimerade dumpar byggs upp i minnet och begränsas därför av PHP:s "
+"minnesgräns. För gzip- och bzip2-export kan du sedan version 2.5.4 kringgå "
+"detta med :config:option:`$cfg['CompressOnFly']` (aktiverat som standard). "
+"ZIP-export kan inte hanteras så här. För större dumpar i ZIP-format måste du"
+" därför använda ett annat sätt."
+
 # ed19e3f4ddcf4f0a82b65b7f8ab850e6
 #: ../phpmyadmin/docs/faq.rst:952
 msgid ""
@@ -3934,6 +4026,18 @@ msgstr ""
 "3.7 Jag har en tabell med många (över 100) kolumner och får en serie fel som"
 " ”Warning: unable to parse url” när jag bläddrar i den. Hur kan det rättas?"
 
+#: ../phpmyadmin/docs/faq.rst:1001
+msgid ""
+"Your table neither have a :term:`primary key` nor an :term:`unique key`, so "
+"we must use a long expression to identify this row. This causes problems to "
+"parse\\_url function. The workaround is to create a :term:`primary key` or "
+":term:`unique key`."
+msgstr ""
+"Tabellen saknar både :term:`primary key` och :term:`unique key`, så vi måste"
+" använda ett långt uttryck för att identifiera raden. Det orsakar problem "
+"för funktionen parse\\_url. Som lösning kan du skapa en :term:`primary key` "
+"eller :term:`unique key`."
+
 # adbe0fe4ef81409e8a83fe4640608870
 #: ../phpmyadmin/docs/faq.rst:1009
 msgid ""
@@ -3965,6 +4069,14 @@ msgstr ""
 "flera kolumner med samma värde (exempelvis ``SELECT lastname from employees "
 "where firstname like 'A%'`` och två värden ”Smith” visas) kan jag inte vara "
 "säker på att jag redigerar rätt rad när jag klickar på Redigera."
+
+#: ../phpmyadmin/docs/faq.rst:1041
+msgid ""
+"Please make sure that your table has a :term:`primary key`, so that "
+"phpMyAdmin can use it for the Edit and Delete links."
+msgstr ""
+"Kontrollera att tabellen har en :term:`primary key` så att phpMyAdmin kan "
+"använda den för länkarna Redigera och Ta bort."
 
 # 9edcf9a427f44a2787707387545ab6d5
 #: ../phpmyadmin/docs/faq.rst:1047
@@ -4361,6 +4473,22 @@ msgstr ""
 msgid "5.3 I have problems dumping tables with Konqueror (phpMyAdmin 2.2.2)."
 msgstr ""
 "5.3 Jag har problem med att dumpa tabeller med Konqueror (phpMyAdmin 2.2.2)."
+
+#: ../phpmyadmin/docs/faq.rst:1297
+msgid ""
+"With Konqueror 2.1.1: plain dumps, zip and gzip dumps work ok, except that "
+"the proposed file name for the dump is always 'tbl\\_dump.php'. The bzip2 "
+"dumps don't seem to work. With Konqueror 2.2.1: plain dumps work; zip dumps "
+"are placed into the user's temporary directory, so they must be moved before"
+" closing Konqueror, or else they disappear. gzip dumps give an error "
+"message. Testing needs to be done for Konqueror 2.2.2."
+msgstr ""
+"Med Konqueror 2.1.1 fungerar vanliga dumpar samt ZIP- och gzip-dumpar, "
+"förutom att det föreslagna filnamnet alltid är 'tbl\\_dump.php'. "
+"Bzip2-dumpar verkar inte fungera. Med Konqueror 2.2.1 fungerar vanliga "
+"dumpar. ZIP-dumpar hamnar i användarens tillfälliga katalog och måste "
+"flyttas innan Konqueror stängs, annars försvinner de. Gzip-dumpar ger ett "
+"felmeddelande. Konqueror 2.2.2 återstår att testa."
 
 # 4b6e1784e4c246ceb9626276d50ea062
 #: ../phpmyadmin/docs/faq.rst:1308
@@ -4866,6 +4994,14 @@ msgstr "Exportdialogrutan öppnas."
 msgid "6.9 phpMyAdmin is changing the type of one of my columns!"
 msgstr "6.9 phpMyAdmin ändrar typen för en av mina kolumner!"
 
+#: ../phpmyadmin/docs/faq.rst:1646
+msgid ""
+"No, it's MySQL that is doing `silent column type changing "
+"<https://dev.mysql.com/doc/refman/5.7/en/silent-column-changes.html>`_."
+msgstr ""
+"Nej, det är MySQL som gör `tysta ändringar av kolumntyper "
+"<https://dev.mysql.com/doc/refman/5.7/en/silent-column-changes.html>`_."
+
 # a2909fe4d0524d25860bb0b23dd41cb6
 #: ../phpmyadmin/docs/faq.rst:1652
 msgid ""
@@ -4909,6 +5045,18 @@ msgstr "6.12 Jag vill förstå några av exportalternativen."
 msgid "**Structure:**"
 msgstr "**Struktur:**"
 
+#: ../phpmyadmin/docs/faq.rst:1674
+msgid ""
+"\"Add DROP TABLE\" will add a line telling MySQL to `drop the table "
+"<https://dev.mysql.com/doc/refman/5.7/en/drop-table.html>`_, if it already "
+"exists during the import. It does NOT drop the table after your export, it "
+"only affects the import file."
+msgstr ""
+"\"Add DROP TABLE\" lägger till en rad som säger åt MySQL att `ta bort "
+"tabellen <https://dev.mysql.com/doc/refman/5.7/en/drop-table.html>`_ om den "
+"redan finns vid importen. Det tar INTE bort tabellen efter exporten utan "
+"påverkar endast importfilen."
+
 # bb113063817046989b968409d9767ebe
 #: ../phpmyadmin/docs/faq.rst:1678
 msgid ""
@@ -4950,6 +5098,28 @@ msgid ""
 msgstr ""
 "”Extended inserts” ger en kortare dumpfil genom att bara ange INSERT och "
 "tabellnamnet en gång."
+
+#: ../phpmyadmin/docs/faq.rst:1695
+msgid ""
+"\"Delayed inserts\" are best explained in the `MySQL manual - INSERT DELAYED"
+" Syntax <https://dev.mysql.com/doc/refman/5.7/en/insert-delayed.html>`_."
+msgstr ""
+"\"Delayed inserts\" förklaras bäst i `MySQL-manualen – INSERT DELAYED Syntax"
+" <https://dev.mysql.com/doc/refman/5.7/en/insert-delayed.html>`_."
+
+#: ../phpmyadmin/docs/faq.rst:1697
+msgid ""
+"\"Ignore inserts\" treats errors as a warning instead. Again, more info is "
+"provided in the `MySQL manual - INSERT Syntax "
+"<https://dev.mysql.com/doc/refman/5.7/en/insert.html>`_, but basically with "
+"this selected, invalid values are adjusted and inserted rather than causing "
+"the entire statement to fail."
+msgstr ""
+"\"Ignore inserts\" behandlar fel som varningar. Mer information finns i "
+"`MySQL-manualen – INSERT Syntax "
+"<https://dev.mysql.com/doc/refman/5.7/en/insert.html>`_. När alternativet är"
+" valt justeras och infogas ogiltiga värden i stället för att hela satsen "
+"misslyckas."
 
 # 73484d6aa9254dca89deb6821417db7e
 #: ../phpmyadmin/docs/faq.rst:1706
@@ -5042,6 +5212,16 @@ msgid ""
 msgstr ""
 "6.18 Bokmärken: Var kan jag spara bokmärken? Varför ser jag inga bokmärken "
 "under frågerutan? Vad används dessa variabler till?"
+
+#: ../phpmyadmin/docs/faq.rst:1758
+msgid ""
+"You need to have configured the :ref:`linked-tables` for using bookmarks "
+"feature. Once you have done that, you can use bookmarks in the "
+":guilabel:`SQL` tab."
+msgstr ""
+"Du måste ha konfigurerat :ref:`linked-tables` för att kunna använda "
+"bokmärkesfunktionen. Därefter kan du använda bokmärken på fliken "
+":guilabel:`SQL`."
 
 # faaf3c04aeea4b2e8813b6cfa9d5d1bb
 #: ../phpmyadmin/docs/faq.rst:1766
@@ -5269,6 +5449,16 @@ msgstr ""
 "Konfigurera uppladdningskatalogen med :config:option:`$cfg['UploadDir']`, "
 "ladda upp både .shp- och .dbf-filerna med samma filnamn och välj .shp-filen "
 "på importsidan."
+
+#: ../phpmyadmin/docs/faq.rst:1912
+msgid ""
+"Create a zip archive with .shp and .dbf files and import it. For this to "
+"work, you need to set :config:option:`$cfg['TempDir']` to a place where the "
+"web server user can write (for example ``'./tmp'``)."
+msgstr ""
+"Skapa ett ZIP-arkiv med .shp- och .dbf-filer och importera det. För att det "
+"ska fungera måste :config:option:`$cfg['TempDir']` ange en plats där "
+"webbserverns användare får skriva, till exempel ``'./tmp'``."
 
 #: ../phpmyadmin/docs/faq.rst:1916
 msgid "To create the temporary directory on a UNIX-based system, you can do:"
@@ -5533,6 +5723,20 @@ msgstr ""
 "för tabellen till första, andra eller tredje normalformen. När du startar "
 "guiden väljer du vilken normalform du vill uppnå."
 
+#: ../phpmyadmin/docs/faq.rst:2081
+msgid ""
+"The above table is not in First normal Form as no :term:`primary key` "
+"exists. Primary key is supposed to be "
+"(`petName`,`ownerLastName`,`ownerFirstName`) . If the :term:`primary key` is"
+" chosen as suggested the resultant table won't be in Second as well as Third"
+" Normal form as the following dependencies exists."
+msgstr ""
+"Tabellen ovan är inte i första normalformen eftersom den saknar "
+":term:`primary key`. Primärnyckeln antas vara "
+"(`petName`,`ownerLastName`,`ownerFirstName`) . Om :term:`primary key` väljs "
+"enligt förslaget kommer den resulterande tabellen varken att vara i andra "
+"eller tredje normalformen, eftersom följande beroenden finns."
+
 # e18e52946d5848e6841fac0c9c58c527
 #: ../phpmyadmin/docs/faq.rst:2092
 msgid ""
@@ -5723,6 +5927,16 @@ msgid ""
 msgstr ""
 "Du kan sedan använda valfritt logganalysverktyg för att upptäcka möjliga "
 "intrångsförsök."
+
+#: ../phpmyadmin/docs/faq.rst:2281
+msgid ""
+"It is possible to generate a :term:`CSV` file that, when imported to a "
+"spreadsheet program such as Microsoft Excel, could potentially allow the "
+"execution of arbitrary commands."
+msgstr ""
+"Det går att skapa en :term:`CSV`-fil som potentiellt kan tillåta körning av "
+"godtyckliga kommandon när den importeras till ett kalkylprogram som "
+"Microsoft Excel."
 
 # 30092401ac9c499681ecbdce44a90c2d
 #: ../phpmyadmin/docs/faq.rst:2300
