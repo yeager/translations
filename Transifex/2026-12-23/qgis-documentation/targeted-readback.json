@@ -3522,9 +3522,11 @@
     "source": {
       "other": "QGIS Server provides standard OGC web services like `WMS, WFS, etc. <https://www.ogc.org/standards>`_ thus it can be used by a wide variety of end user tools."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "QGIS Server tillhandahåller standardiserade OGC-webbtjänster som `WMS, WFS med flera <https://www.ogc.org/standards>`_. Därför kan många olika slutanvändarverktyg använda tjänsterna."
+    },
+    "readback": {
+      "other": "QGIS Server tillhandahåller standardiserade OGC-webbtjänster som `WMS, WFS, etc. <https://www.ogc.org/standards>`_ och kan därför användas av många olika klientprogram."
     }
   },
   {
@@ -10426,9 +10428,11 @@
     "source": {
       "other": "Apart from configuring metadata individually for each layer, in QGIS you can fine tune your group of WMS layers. This is useful if you want the group to appear as a single entity in the WMS GetCapabilities, instead of exposing only its child layers. By setting metadata at the group level, you can provide a clearer description of related layers and improve the usability of your service. To configure metadata for a group of layers:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Utöver att konfigurera metadata för varje lager separat kan du finjustera grupper av WMS-lager i QGIS. Det är användbart om du vill att gruppen ska visas som en enda enhet i WMS GetCapabilities i stället för att bara exponera dess underordnade lager. Genom att ange metadata på gruppnivå kan du ge en tydligare beskrivning av relaterade lager och göra tjänsten lättare att använda."
+    },
+    "readback": {
+      "other": "Utöver att konfigurera metadata för varje lager separat kan du finjustera en grupp WMS-lager i QGIS. Det är användbart om du vill att gruppen ska visas som en enda enhet i WMS GetCapabilities i stället för att bara dess underordnade lager visas. Genom att ange metadata på gruppnivå kan du ge en tydligare beskrivning av relaterade lager och göra tjänsten lättare att använda. Så här konfigurerar du metadata för en lagergrupp:"
     }
   },
   {
@@ -53557,6 +53561,318 @@
     },
     "readback": {
       "other": "Om ett av dina lager använder :ref:`Map Tip display <maptips>`, det vill säga visar text med hjälp av uttryck, tas denna text med i GetFeatureInfo-svaret. Om lagret använder en värdekarta för ett av sina attribut visas även den informationen i GetFeatureInfo-svaret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:23a8d6b8c2297cbd6299537d5a9e6187:l:sv",
+    "source": {
+      "other": "When a layer group is passed to ``GetLegendGraphic`` request, all of its leaf layers are added to the legend picture (however without the groups' labels). Check the |checkbox| :guilabel:`Add layer groups in GetLegendGraphic` option if you want to also insert the layer groups (and subgroups) names into the layer tree, just like in QGIS Desktop legend."
+    },
+    "old": {
+      "other": "När en lagergrupp skickas till ``GetLegendGraphic`` begäran, läggs alla dess bladlager till i legendbilden (dock utan gruppernas etiketter). Markera alternativet |checkbox| :guilabel:`Add layer groups in GetLegendGraphic` om du även vill infoga lagergruppernas (och undergruppernas) namn i lagerträdet, precis som i QGIS Desktop-förklaringen."
+    },
+    "readback": {
+      "other": "När en lagergrupp skickas med en ``GetLegendGraphic``-begäran läggs alla dess bladlager till i teckenförklaringen, dock utan gruppernas etiketter. Markera |checkbox| :guilabel:`Add layer groups in GetLegendGraphic` om du även vill infoga lagergruppernas och undergruppernas namn i lagerträdet, precis som i teckenförklaringen i QGIS Desktop."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:a155e3a23d7e7235b8246cdf00686022:l:sv",
+    "source": {
+      "other": "When QGIS project contains layer groups, they are listed in WMS capabilities document alongside with layers. If a group (its name as listed in capabilities) is included in WMS GetMap ``LAYERS`` parameter alongside with names of layers in that group, QGIS would duplicate the layers: once for the group and once for specific layer. If you check the |checkbox| :guilabel:`Skip name attribute for groups` option, GetCapabilities will only return title attribute for the group but not its name attribute, making it impossible to include groups in list of layers of GetMap request."
+    },
+    "old": {
+      "other": "När QGIS-projektet innehåller lagergrupper listas de i WMS kapacitetsdokument tillsammans med lager. Om en grupp (dess namn som listas i capabilities) inkluderas i WMS GetMap ``LAYERS`` parameter tillsammans med namn på lager i den gruppen, skulle QGIS duplicera lagren: en gång för gruppen och en gång för det specifika lagret. Om du markerar alternativet |checkbox| :guilabel:`Skippa namnattribut för grupper`, kommer GetCapabilities endast att returnera titelattribut för gruppen men inte dess namnattribut, vilket gör det omöjligt att inkludera grupper i listan över lager i GetMap-begäran."
+    },
+    "readback": {
+      "other": "När ett QGIS-projekt innehåller lagergrupper listas de i WMS-kapabilitetsdokumentet tillsammans med lagren. Om en grupp, med det namn som anges i dokumentet, tas med i WMS GetMap-parametern ``LAYERS`` tillsammans med namnen på lagren i gruppen skulle QGIS duplicera lagren, en gång för gruppen och en gång för respektive lager. Om du markerar |checkbox| :guilabel:`Skip name attribute for groups` returnerar GetCapabilities bara titelattributet för gruppen, inte dess namnattribut. Då går det inte att ta med grupper i lagerlistan i en GetMap-begäran."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:e020c77a2fc0b457bfe3e434e36dae07:l:sv",
+    "source": {
+      "other": "You can change the limit for atlas features to be printed in one request by setting the :guilabel:`Maximum features for Atlas print requests` field."
+    },
+    "old": {
+      "other": "Du kan ändra gränsen för hur många atlasfunktioner som ska skrivas ut i en begäran genom att ange fältet :guilabel:`Maximum features for Atlas print requests`."
+    },
+    "readback": {
+      "other": "Du kan ändra gränsen för hur många objekt i en atlas som får skrivas ut i en enda begäran genom att ange fältet :guilabel:`Maximum features for Atlas print requests`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:19bfbe7904b87a08cdf6358e624be9ef:l:sv",
+    "source": {
+      "other": "When QGIS Server is used in tiled mode (see :ref:`TILED parameter <wms_tiled>`), you can set the :guilabel:`Tile buffer in pixels`. The recommended value is the size of the largest symbol or line width in your QGIS project."
+    },
+    "old": {
+      "other": "När QGIS Server används i tiled-läge (se :ref:`TILED-parametern <wms_tiled>`) kan du ställa in :guilabel:`Tile buffer in pixels`. Det rekommenderade värdet är storleken på den största symbolen eller linjebredden i ditt QGIS-projekt."
+    },
+    "readback": {
+      "other": "När QGIS Server används i kakelläge (se :ref:`TILED parameter <wms_tiled>`) kan du ange :guilabel:`Tile buffer in pixels`. Det rekommenderade värdet är storleken på den största symbolen eller den största linjebredden i QGIS-projektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:87e9adae7bd1e24b4de0f72c283e3210:l:sv",
+    "source": {
+      "other": "Depending on whether the map uses a projected CRS or a geographic CRS and if there is no information to evaluate the map unit sized symbols, you can provide reference for size through either a :guilabel:`Default scale for legend` or :guilabel:`Default map units per mm in legend`."
+    },
+    "old": {
+      "other": "Beroende på om kartan använder ett projicerat CRS eller ett geografiskt CRS och om det inte finns någon information för att utvärdera symbolerna med kartans enhetsstorlek, kan du ge en referens för storlek genom antingen :guilabel:`Förvald skala för teckenförklaring` eller :guilabel:`Förvald kartans enheter per mm i teckenförklaring`."
+    },
+    "readback": {
+      "other": "Beroende på om kartan använder ett projicerat eller geografiskt koordinatreferenssystem och om det saknas information för att bedöma storleken på symboler i kartenheter kan du ange en storleksreferens med antingen :guilabel:`Default scale for legend` eller :guilabel:`Default map units per mm in legend`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:bacbdd97edc390305846c6831513f1fa:l:sv",
+    "source": {
+      "other": "WMTS capabilities"
+    },
+    "old": {
+      "other": "WMTS kapacitet"
+    },
+    "readback": {
+      "other": "WMTS-kapabiliteter"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:e972dc55cedd33fd480f5fa523dcf7cd:l:sv",
+    "source": {
+      "other": "Under :guilabel:`Grids`, for each :ref:`restricted CRS <restricted_crs>`, you can indicate whether the tile matrices should be published and configure their top-left corner, minimum and maximum scales and the last level of the tile matrices. Note that for ``EPSG:3857`` and ``EPSG:4326`` CRS, only the last level of the tile matrices can be edited."
+    },
+    "old": {
+      "other": "Under :guilabel:`Rutnät`, för varje :ref:`restricted CRS <restricted_crs>`, kan du ange om plattmatriserna ska publiceras och konfigurera deras övre vänstra hörn, minsta och största skalor och den sista nivån i kakelmatriserna. Observera att för CRS ``EPSG:3857`` och ``EPSG:4326`` kan endast den sista nivån i plattmatriserna redigeras."
+    },
+    "readback": {
+      "other": "Under :guilabel:`Grids` kan du för varje :ref:`restricted CRS <restricted_crs>` ange om kakelmatriserna ska publiceras och konfigurera deras övre vänstra hörn, minsta och största skala samt sista nivå. För koordinatreferenssystemen ``EPSG:3857`` och ``EPSG:4326`` kan endast kakelmatrisernas sista nivå redigeras."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:fa77a4598fe2479c2ae322ef7f23867a:l:sv",
+    "source": {
+      "other": "You can also set a :guilabel:`Minimum scale` for the tiles display."
+    },
+    "old": {
+      "other": "Du kan också ange en :guilabel:`Minsta skala` för visning av brickor."
+    },
+    "readback": {
+      "other": "Du kan också ange :guilabel:`Minimum scale` för visning av kartkakel."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:03b842bb7075ec52e58e166045bfb8a5:l:sv",
+    "source": {
+      "other": "If you enter a URL in the :guilabel:`Advertised URL` field, QGIS Server will advertise this specific URL in the WMTS GetCapabilities response."
+    },
+    "old": {
+      "other": "Om du anger en URL i fältet :guilabel:`Advertised URL`, kommer QGIS Server att annonsera denna specifika URL i WMTS GetCapabilities-svaret."
+    },
+    "readback": {
+      "other": "Om du anger en URL i fältet :guilabel:`Advertised URL` anger QGIS Server denna URL i WMTS GetCapabilities-svaret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:aae52227f9495073125390476a92b616:l:sv",
+    "source": {
+      "other": "If you enter a URL in the :guilabel:`Advertised URL` field, QGIS Server will advertise this specific URL in the WFS GetCapabilities response."
+    },
+    "old": {
+      "other": "Om du anger en URL i fältet :guilabel:`Advertised URL`, kommer QGIS Server att annonsera denna specifika URL i WFS GetCapabilities-svaret."
+    },
+    "readback": {
+      "other": "Om du anger en URL i fältet :guilabel:`Advertised URL` anger QGIS Server denna URL i WFS GetCapabilities-svaret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:93fd5ed316cce79333e8a6aef7163e47:l:sv",
+    "source": {
+      "other": "WCS capabilities"
+    },
+    "old": {
+      "other": "WCS kapacitet"
+    },
+    "readback": {
+      "other": "WCS-kapabiliteter"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:7ae930da919adb4da9c6978d5f3f9f1e:l:sv",
+    "source": {
+      "other": "If you enter a URL in the :guilabel:`Advertised URL` field of the :guilabel:`WCS capabilities` section, QGIS Server will advertise this specific URL in the WCS GetCapabilities response."
+    },
+    "old": {
+      "other": "Om du anger en URL i fältet :guilabel:`Advertised URL` i avsnittet :guilabel:`WCS capabilities`, kommer QGIS Server att annonsera denna specifika URL i WCS GetCapabilities-svaret."
+    },
+    "readback": {
+      "other": "Om du anger en URL i fältet :guilabel:`Advertised URL` i avsnittet :guilabel:`WCS capabilities` anger QGIS Server denna URL i WCS GetCapabilities-svaret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:202ba834e26c65aa57a3ce63032118c8:l:sv",
+    "source": {
+      "other": "Integration with third parties"
+    },
+    "old": {
+      "other": "Integration med tredje part"
+    },
+    "readback": {
+      "other": "Integration med tredje part"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:52361936fad68aa11b580b50da22d95f:l:sv",
+    "source": {
+      "other": ":guilabel:`Do not expose in WFS`"
+    },
+    "old": {
+      "other": ":guilabel:`Exponeras inte i WFS`"
+    },
+    "readback": {
+      "other": ":guilabel:`Publiceras inte i WFS`"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:ad5d943419591f81df5dd2a2d14f56c1:l:sv",
+    "source": {
+      "other": ":guilabel:`Do not expose in WMS`"
+    },
+    "old": {
+      "other": ":guilabel:`Exponeras inte i WMS`"
+    },
+    "readback": {
+      "other": ":guilabel:`Publiceras inte i WMS`"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:30a7e83dc9e5a69e7f95c60565ea7661:l:sv",
+    "source": {
+      "other": "QGIS Desktop is the map designer where QGIS Server is the map server. The maps or QGIS projects will be served by the QGIS Server to provide OGC standards. These QGIS projects can either be files or entries in a database (by using :menuselection:`Project --> Save to --> PostgreSQL` in QGIS Desktop)."
+    },
+    "old": {
+      "other": "QGIS Desktop är kartdesignern där QGIS Server är kartservern. Kartorna eller QGIS-projekten kommer att serveras av QGIS Server för att tillhandahålla OGC-standarder. Dessa QGIS-projekt kan antingen vara filer eller poster i en databas (genom att använda :menuselection:`Project --> Save to --> PostgreSQL` i QGIS Desktop)."
+    },
+    "readback": {
+      "other": "I QGIS Desktop utformar du kartorna och i QGIS Server tillhandahåller du dem. QGIS Server publicerar kartorna eller QGIS-projekten enligt OGC-standarder. Projekten kan antingen vara filer eller poster i en databas (använd :menuselection:`Project --> Save to --> PostgreSQL` i QGIS Desktop)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:325860342d678e128e8cd2c11c00402b:l:sv",
+    "source": {
+      "other": "Furthermore, dedicated update workflow must be established to refresh a project used by a QGIS Server (ie. copy project files into server location and restart QGIS Server). For now, automated processes (as server reloading over message queue service) are not implemented yet."
+    },
+    "old": {
+      "other": "Dessutom måste ett särskilt uppdateringsarbetsflöde upprättas för att uppdatera ett projekt som används av en QGIS Server (dvs. kopiera projektfiler till serverplatsen och starta om QGIS Server). För närvarande är automatiserade processer (som serveromladdning via Message Queue Service) ännu inte implementerade."
+    },
+    "readback": {
+      "other": "Dessutom måste det finnas en särskild rutin för att uppdatera ett projekt som används av QGIS Server, det vill säga kopiera projektfilerna till servern och starta om QGIS Server. Automatiserade processer, som att ladda om servern via en meddelandekötjänst, har ännu inte implementerats."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5d281e2637e5bf9bb2ac4e9ea19331a9:s:a6f12f689ba0f94acf15ca965ab2a4e9:l:sv",
+    "source": {
+      "other": "`QWC2 <https://github.com/qgis/qwc2>`_ is a responsive web application dedicated to QGIS Server. It helps you to build a highly customized map viewer with layer selection, feature info, etc.. Also many plugins are available like authentication or print service, the full list is available in this `repository <https://github.com/qwc-services>`_."
+    },
+    "old": {
+      "other": "`QWC2 <https://github.com/qgis/qwc2>`_ är en responsiv webbapplikation som är dedikerad till QGIS Server. Det hjälper dig att bygga en mycket anpassad kartvisare med lagerval, funktionsinformation etc. Många tillägg finns också tillgängliga som autentisering eller utskriftstjänst, den fullständiga listan finns i detta `repository <https://github.com/qwc-services>`_."
+    },
+    "readback": {
+      "other": "`QWC2 <https://github.com/qgis/qwc2>`_ är en responsiv webbapplikation för QGIS Server. Med den kan du bygga en anpassad kartvisare med bland annat lagerval och objektinformation. Det finns också många insticksmoduler för exempelvis autentisering och utskriftstjänster. Hela listan finns i detta `arkiv <https://github.com/qwc-services>`_."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:fad38ba7eefac25f675184df52cf9ee0:l:sv",
+    "source": {
+      "other": "**The goal of this lesson:** To learn how to create queries that will return useful information."
+    },
+    "old": {
+      "other": "**Målet med den här lektionen:** Att lära dig hur du skapar frågor som ger användbar information."
+    },
+    "readback": {
+      "other": "**Målet med den här lektionen:** Att lära dig skapa frågor som returnerar användbar information."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:b5f1af877a0593d9052c816000a380be:l:sv",
+    "source": {
+      "other": "Ordering Results"
+    },
+    "old": {
+      "other": "Beställning av resultat"
+    },
+    "readback": {
+      "other": "Sortera resultat"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:2f01faef470f3b23aebb8781ce3aa0d9:l:sv",
+    "source": {
+      "other": "Filtering"
+    },
+    "old": {
+      "other": "FIltrering"
+    },
+    "readback": {
+      "other": "Filtrering"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:2abd50a532c4a9dac5f27dea7e2f4124:l:sv",
+    "source": {
+      "other": "Joins"
+    },
+    "old": {
+      "other": "Anslutningar"
+    },
+    "readback": {
+      "other": "Sammanfogningar"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:a5943a03afd3f1ee959a29b82776958d:l:sv",
+    "source": {
+      "other": "With joins, you will always state the two tables the information is coming from, in this case people and streets. You also need to specify which two keys must match (foreign key & primary key). If you don't specify that, you will get a list of all possible combinations of people and streets, but no way to know who actually lives on which street!"
+    },
+    "old": {
+      "other": "Med joins anger du alltid de två tabeller som informationen kommer från, i det här fallet personer och gator. Du måste också ange vilka två nycklar som måste matcha (främmande nyckel och primärnyckel). Om du inte anger det får du en lista med alla möjliga kombinationer av personer och gator, men inget sätt att veta vem som faktiskt bor på vilken gata!"
+    },
+    "readback": {
+      "other": "Vid sammanfogningar anger du alltid de två tabeller som informationen hämtas från, i det här fallet people och streets. Du måste också ange vilka två nycklar som ska matcha (främmande nyckel och primärnyckel). Annars får du en lista över alla möjliga kombinationer av personer och gator, men kan inte avgöra vem som faktiskt bor på vilken gata."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:b478bace663833075b13cc73841aa470:l:sv",
+    "source": {
+      "other": "We will revisit joins as we create more complex queries later. Just remember they provide a simple way to combine the information from two or more tables."
+    },
+    "old": {
+      "other": "Vi kommer att återkomma till joins när vi skapar mer komplexa frågor senare. Kom bara ihåg att de är ett enkelt sätt att kombinera information från två eller flera tabeller."
+    },
+    "readback": {
+      "other": "Vi återkommer till sammanfogningar när vi senare skapar mer komplexa frågor. Kom bara ihåg att de är ett enkelt sätt att kombinera information från två eller flera tabeller."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:6f3121419bda0b618beec773eb48fc13:l:sv",
+    "source": {
+      "other": "Sub-Select"
+    },
+    "old": {
+      "other": "Välj under"
+    },
+    "readback": {
+      "other": "Underfråga"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:5f394252648966a2121b8ef0ce19a4f2:s:bd14533610708790315738c0fd69a8ad:l:sv",
+    "source": {
+      "other": "Sub-selections allow you to select objects from one table based on the data from another table which is linked via a foreign key relationship. In our case, we want to find people who live on a specific street."
+    },
+    "old": {
+      "other": "Med hjälp av underval kan du välja objekt från en tabell baserat på data från en annan tabell som är länkad via en främmande nyckelrelation. I vårt fall vill vi hitta personer som bor på en viss gata."
+    },
+    "readback": {
+      "other": "Med underfrågor kan du välja objekt från en tabell utifrån data i en annan tabell som är kopplad till den via en främmande nyckel. I vårt fall vill vi hitta personer som bor på en viss gata."
     }
   }
 ]
