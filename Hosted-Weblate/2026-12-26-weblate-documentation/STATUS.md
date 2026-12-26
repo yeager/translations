@@ -9,3 +9,4 @@ Arkiverad 2026-12-26T16:47:29+01:00. Totalt 108 msgid-rader i delta inklusive he
 Arkiverad 2026-12-26T16:48:45+01:00. Totalt 117 msgid-rader i delta inklusive header. Delgranskning.
 Arkiverad 2026-12-26T16:52:41+01:00. Totalt 162 msgid-rader i delta inklusive header. Delgranskning.
 Arkiverad 2026-12-26T16:54:23+01:00. Totalt 178 msgid-rader i delta inklusive header. Delgranskning.
+En lång säkerhetstext (235549601) har svensk text på servern men förblir fuzzy. Weblates RST-kontroll har en längdgräns på 4096 tecken. Den andra säkerhetstexten verifierades som översatt. Resterande kontroll behövs.
