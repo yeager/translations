@@ -1,0 +1,91 @@
+{
+  "checked_at_utc": "2026-12-26T14:35:28.953531+00:00",
+  "tool": "l10n_lint.py 1.23.37",
+  "scope": "Lokalise full API inventory snapshot. Excludes keys reviewed in Lokalise or logged in the last two months, and entries using key references. Automated checks with manual assessment of reported findings.",
+  "checks": [
+    "false-friends",
+    "domain-terminology",
+    "terminology",
+    "typo",
+    "untranslated-words",
+    "placeholder-mismatch",
+    "escaped-chars-mismatch",
+    "html-tag-mismatch"
+  ],
+  "projects": {
+    "hac": {
+      "entries_checked": 56406,
+      "terminology_and_structure_findings": [
+        {
+          "key": "component::forecast_solar::options::step::init::description",
+          "rule": "terminology",
+          "message": "Swedish terminology: prefer 'luddig' over 'otydlig' (fuzzy translation term)",
+          "assessment": "false positive",
+          "reason": "Otydligt beskriver ett fält som är oklart, inte en oskarp bild."
+        },
+        {
+          "key": "component::fressnapf_tracker::issues::invalid_fressnapf_tracker::description",
+          "rule": "domain-terminology",
+          "message": "Web platform terminology: prefer 'ärendehanterare' over 'spårare' (tracker (issue))",
+          "assessment": "false positive",
+          "reason": "Spårare avser en fysisk GPS-enhet."
+        },
+        {
+          "key": "component::device_tracker::issues::deprecated_see_action::fix_flow::step::confirm::description",
+          "rule": "domain-terminology",
+          "message": "Web platform terminology: prefer 'ärendehanterare' over 'spårare' (tracker (issue))",
+          "assessment": "false positive",
+          "reason": "Enhetsspårare är korrekt i Home Assistant."
+        },
+        {
+          "key": "component::webostv::options::error::cannot_retrieve",
+          "rule": "typo",
+          "message": "Possible typo(s): källlistan",
+          "assessment": "false positive",
+          "reason": "Källlistan är ett korrekt sammansatt ord."
+        },
+        {
+          "key": "component::ifttt::services::trigger::name",
+          "rule": "typo",
+          "message": "Possible typo(s): IFTTT",
+          "assessment": "false positive",
+          "reason": "IFTTT är produktnamnet."
+        }
+      ],
+      "errors": 0,
+      "warnings_by_rule": {
+        "terminology": 1,
+        "domain-terminology": 2,
+        "typo": 2
+      }
+    },
+    "haf": {
+      "entries_checked": 11190,
+      "terminology_and_structure_findings": [],
+      "errors": 0,
+      "warnings_by_rule": {}
+    },
+    "haa": {
+      "entries_checked": 1659,
+      "terminology_and_structure_findings": [],
+      "errors": 0,
+      "warnings_by_rule": {}
+    },
+    "hai": {
+      "entries_checked": 5280,
+      "terminology_and_structure_findings": [
+        {
+          "key": "live_activity.sample.security.note",
+          "rule": "domain-terminology",
+          "message": "Music domain terminology: prefer 'sats' over 'rörelse' (movement (music))",
+          "assessment": "false positive",
+          "reason": "Rörelse avser en säkerhetssensors rörelsedetektering."
+        }
+      ],
+      "errors": 0,
+      "warnings_by_rule": {
+        "domain-terminology": 1
+      }
+    }
+  }
+}
