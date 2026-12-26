@@ -1,8 +1,7 @@
-# Kodi cap32
+# Kodi VICE cap32
 
-Senaste tagg 4.5.4.56-Piers. Två texter verifierade.
-Före 44/46 översatta, 0 fuzzy.
-Efter 46/46 översatta, 0 fuzzy.
-Ändringar verifierade via API och serverfil. msgfmt, l10n-lint utan GTK, hunspell och strukturkontroll körda.
+Granskade: 46. Ändrade översättningar: 0. Återläst och godkänt: 46.
 
-Granskade ändringar markerade som godkända i Weblate (state 30). Se approved-stats.json och approved-readback.json.
+Före: 46 översatta, 4 godkända. Efter: 46 översatta, 46 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.
