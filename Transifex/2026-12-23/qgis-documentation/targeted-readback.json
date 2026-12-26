@@ -35714,5 +35714,317 @@
     "readback": {
       "other": "Som tidigare nämnts bestämmer symbollagren (underklasser till :class:`QgsSymbolLayer <qgis.core.QgsSymbolLayer>`) hur objekten ser ut. Det finns flera grundläggande symbollagerklasser för allmänt bruk. Du kan implementera nya typer av symbollager och därmed anpassa återgivningen efter behov. Metoden :meth:`layerType() <qgis.core.QgsSymbolLayer.layerType>` identifierar symbollagerklassen entydigt. De grundläggande standardtyperna är ``SimpleMarker``, ``SimpleLine`` och ``SimpleFill``."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:352417d7da60eb32cc2050eac8e71635:l:sv",
+    "source": {
+      "other": "The :class:`QgsSymbolLayerRegistry <qgis.core.QgsSymbolLayerRegistry>` class manages a database of all available symbol layer types."
+    },
+    "old": {
+      "other": "Klassen :class:`QgsSymbolLayerRegistry <qgis.core.QgsSymbolLayerRegistry>` hanterar en databas med alla tillgängliga symbolskiktstyper."
+    },
+    "readback": {
+      "other": "Klassen :class:`QgsSymbolLayerRegistry <qgis.core.QgsSymbolLayerRegistry>` hanterar en databas med alla tillgängliga symbollagertyper."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:36baa5b011f97639f1f56cdec64def84:l:sv",
+    "source": {
+      "other": "To access symbol layer data, use its :meth:`properties() <qgis.core.QgsSymbolLayer.properties>` method that returns a key-value dictionary of properties which determine the appearance. Each symbol layer type has a specific set of properties that it uses. Additionally, there are the generic methods :meth:`color() <qgis.core.QgsSymbol.color>`, :meth:`size() <qgis.core.QgsMarkerSymbol.size>`, :meth:`angle() <qgis.core.QgsMarkerSymbol.angle>` and :meth:`width() <qgis.core.QgsLineSymbol.width>`, with their setter counterparts. Of course size and angle are available only for marker symbol layers and width for line symbol layers."
+    },
+    "old": {
+      "other": "För att komma åt symbolskiktsdata använder du dess :meth:`properties() <qgis.core.QgsSymbolLayer.properties>`-metod som returnerar en nyckelvärdesordbok med egenskaper som bestämmer utseendet. Varje symbolskiktstyp har en specifik uppsättning egenskaper som den använder. Dessutom finns det de generiska metoderna :meth:`color() <qgis.core.QgsSymbol.color>`, :meth:`size() <qgis.core.QgsMarkerSymbol.size>`, :meth:`angle() <qgis.core.QgsMarkerSymbol.angle>` och :meth:`width() <qgis.core.QgsLineSymbol.width>`, med deras motsvarigheter i setter. Naturligtvis är storlek och vinkel endast tillgängliga för markörsymbolskikt och bredd för linjesymbolskikt."
+    },
+    "readback": {
+      "other": "För att komma åt symbollagrets data använder du metoden :meth:`properties() <qgis.core.QgsSymbolLayer.properties>`, som returnerar en ordbok med nycklar och värden för egenskaperna som bestämmer utseendet. Varje symbollagertyp använder en viss uppsättning egenskaper. Därutöver finns de generella metoderna :meth:`color() <qgis.core.QgsSymbol.color>`, :meth:`size() <qgis.core.QgsMarkerSymbol.size>`, :meth:`angle() <qgis.core.QgsMarkerSymbol.angle>` och :meth:`width() <qgis.core.QgsLineSymbol.width>` med motsvarande metoder för att ange värden. Storlek och vinkel är bara tillgängliga för markörsymbollager och bredd för linjesymbollager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:fd0750bc7b58943846261ef3d4b4ad5a:l:sv",
+    "source": {
+      "other": "Imagine you would like to customize the way how the data gets rendered. You can create your own symbol layer class that will draw the features exactly as you wish. Here is an example of a marker that draws red circles with specified radius"
+    },
+    "old": {
+      "other": "Tänk dig att du skulle vilja anpassa hur data återges. Du kan skapa din egen symbollagerklass som ritar funktionerna exakt som du vill. Här är ett exempel på en markör som ritar röda cirklar med angiven radie"
+    },
+    "readback": {
+      "other": "Du kan anpassa hur data återges genom att skapa en egen symbollagerklass som ritar objekten precis som du vill. Här är ett exempel på en markör som ritar röda cirklar med angiven radie"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:de6ce1474670949112603e60487de6e7:l:sv",
+    "source": {
+      "other": "The :meth:`layerType() <qgis.core.QgsSymbolLayer.layerType>` method determines the name of the symbol layer; it has to be unique among all symbol layers. The :meth:`properties() <qgis.core.QgsSymbolLayer.properties>` method is used for persistence of attributes. The :meth:`clone() <qgis.core.QgsSymbolLayer.clone>` method must return a copy of the symbol layer with all attributes being exactly the same. Finally there are rendering methods: :meth:`startRender() <qgis.core.QgsSymbolLayer.startRender>` is called before rendering the first feature, :meth:`stopRender() <qgis.core.QgsSymbolLayer.stopRender>` when the rendering is done, and :meth:`renderPoint() <qgis.core.QgsMarkerSymbolLayer.renderPoint>` is called to do the rendering. The coordinates of the point(s) are already transformed to the output coordinates."
+    },
+    "old": {
+      "other": "Metoden :meth:`layerType() <qgis.core.QgsSymbolLayer.layerType>` bestämmer namnet på symbollagret; det måste vara unikt bland alla symbollager. Metoden :meth:`properties() <qgis.core.QgsSymbolLayer.properties>` används för att bevara attribut. Metoden :meth:`clone() <qgis.core.QgsSymbolLayer.clone>` måste returnera en kopia av symbollagret med alla attribut exakt lika. Slutligen finns det renderingsmetoder: :meth:`startRender() <qgis.core.QgsSymbolLayer.startRender>` anropas innan den första funktionen renderas, :meth:`stopRender() <qgis.core.QgsSymbolLayer.stopRender>` när renderingen är klar, och :meth:`renderPoint() <qgis.core.QgsMarkerSymbolLayer.renderPoint>` anropas för att göra renderingen. Koordinaterna för punkten/punkterna är redan transformerade till utdatakoordinaterna."
+    },
+    "readback": {
+      "other": "Metoden :meth:`layerType() <qgis.core.QgsSymbolLayer.layerType>` bestämmer symbollagrets namn, som måste vara unikt bland alla symbollager. Metoden :meth:`properties() <qgis.core.QgsSymbolLayer.properties>` används för att spara attributen. Metoden :meth:`clone() <qgis.core.QgsSymbolLayer.clone>` måste returnera en kopia av symbollagret med exakt samma attribut. Slutligen finns metoder för återgivning. :meth:`startRender() <qgis.core.QgsSymbolLayer.startRender>` anropas innan det första objektet återges, :meth:`stopRender() <qgis.core.QgsSymbolLayer.stopRender>` när återgivningen är klar och :meth:`renderPoint() <qgis.core.QgsMarkerSymbolLayer.renderPoint>` för att utföra återgivningen. Punktkoordinaterna har redan transformerats till utdatakoordinaterna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:af587f581cb172cc16c463c0f75e40c3:l:sv",
+    "source": {
+      "other": "Usually it is convenient to add a GUI for setting attributes of the symbol layer type to allow users to customize the appearance: in case of our example above we can let user set circle radius. The following code implements such widget"
+    },
+    "old": {
+      "other": "Vanligtvis är det bekvämt att lägga till ett grafiskt gränssnitt för att ställa in attribut för symbollagertypen så att användarna kan anpassa utseendet: i vårt exempel ovan kan vi låta användaren ställa in cirkelradie. Följande kod implementerar en sådan widget"
+    },
+    "readback": {
+      "other": "Det är ofta praktiskt att lägga till ett grafiskt gränssnitt där användarna kan ställa in symbollagertypens attribut och anpassa utseendet. I exemplet ovan kan användaren få ange cirkelns radie. Följande kod implementerar en sådan widget"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:2d110a80d9068b3de26ca1b38b73c4dd:l:sv",
+    "source": {
+      "other": "Now we are missing only the final glue: to make QGIS aware of these new classes. This is done by adding the symbol layer to registry. It is possible to use the symbol layer also without adding it to the registry, but some functionality will not work: e.g. loading of project files with the custom symbol layers or inability to edit the layer's attributes in GUI."
+    },
+    "old": {
+      "other": "Nu saknas bara det sista limmet: att göra QGIS medvetet om dessa nya klasser. Detta görs genom att lägga till symbollagret i registret. Det är möjligt att använda symbollagret även utan att lägga till det i registret, men vissa funktioner kommer inte att fungera: t.ex. laddning av projektfiler med de anpassade symbollagren eller oförmåga att redigera lagrets attribut i det grafiska gränssnittet."
+    },
+    "readback": {
+      "other": "För att QGIS ska känna till de nya klasserna behöver vi lägga till symbollagret i registret. Det går att använda det även utan registrering, men då fungerar vissa saker inte, till exempel inläsning av projektfiler med de anpassade symbollagren och redigering av lagrets attribut i det grafiska gränssnittet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:4c085651ccef95c92300f4209b35eede:l:sv",
+    "source": {
+      "other": "You should pass layer type (the same as returned by the layer) and symbol type (marker/line/fill) to the constructor of the parent class. The :meth:`createSymbolLayer() <qgis.core.QgsSymbolLayerAbstractMetadata.createSymbolLayer>` method takes care of creating an instance of symbol layer with attributes specified in the `props` dictionary. And there is the :meth:`createSymbolLayerWidget() <qgis.core.QgsSymbolLayerAbstractMetadata.createSymbolLayerWidget>` method which returns the settings widget for this symbol layer type."
+    },
+    "old": {
+      "other": "Du bör skicka lagertyp (samma som returneras av lagret) och symboltyp (markör/linje/fyllning) till konstruktören för den överordnade klassen. Metoden :meth:`createSymbolLayer() <qgis.core.QgsSymbolLayerAbstractMetadata.createSymbolLayer>` tar hand om att skapa en instans av symbollagret med attribut som anges i ordlistan `props`. Och det finns metoden :meth:`createSymbolLayerWidget() <qgis.core.QgsSymbolLayerAbstractMetadata.createSymbolLayerWidget>` som returnerar inställningswidgeten för denna symbolskiktstyp."
+    },
+    "readback": {
+      "other": "Skicka lagertypen (samma som lagret returnerar) och symboltypen (markör, linje eller fyllning) till den överordnade klassens konstruktor. Metoden :meth:`createSymbolLayer() <qgis.core.QgsSymbolLayerAbstractMetadata.createSymbolLayer>` skapar en instans av symbollagret med attributen i ordboken `props`. Metoden :meth:`createSymbolLayerWidget() <qgis.core.QgsSymbolLayerAbstractMetadata.createSymbolLayerWidget>` returnerar inställningswidgeten för denna symbollagertyp."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:de69eba8f50b16909fea95dd6db544b9:l:sv",
+    "source": {
+      "other": "Creating Custom Renderers"
+    },
+    "old": {
+      "other": "Skapa anpassade renderingar"
+    },
+    "readback": {
+      "other": "Skapa anpassade renderare"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:68895890425dcc27a078d266455fe964:l:sv",
+    "source": {
+      "other": "It might be useful to create a new renderer implementation if you would like to customize the rules how to select symbols for rendering of features. Some use cases where you would want to do it: symbol is determined from a combination of fields, size of symbols changes depending on current scale etc."
+    },
+    "old": {
+      "other": "Det kan vara bra att skapa en ny renderingsimplementering om du vill anpassa reglerna för hur symboler ska väljas för rendering av funktioner. Några användningsfall där du skulle vilja göra det: symbolen bestäms utifrån en kombination av fält, storleken på symbolerna ändras beroende på aktuell skala etc."
+    },
+    "readback": {
+      "other": "Det kan vara användbart att skapa en ny renderare om du vill anpassa reglerna för hur symboler väljs när objekt återges. Symbolen kan till exempel bestämmas av en kombination av fält eller dess storlek ändras beroende på aktuell skala."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:8d2dfd212cc237af1bce4d8db70e73d5:l:sv",
+    "source": {
+      "other": "The constructor of the parent :class:`QgsFeatureRenderer <qgis.core.QgsFeatureRenderer>` class needs a renderer name (which has to be unique among renderers). The :meth:`symbolForFeature() <qgis.core.QgsFeatureRenderer.symbolForFeature>` method is the one that decides what symbol will be used for a particular feature. :meth:`startRender() <qgis.core.QgsFeatureRenderer.startRender>` and :meth:`stopRender() <qgis.core.QgsFeatureRenderer.stopRender>` take care of initialization/finalization of symbol rendering. The :meth:`usedAttributes() <qgis.core.QgsFeatureRenderer.usedAttributes>` method can return a list of field names that the renderer expects to be present. Finally, the :meth:`clone() <qgis.core.QgsFeatureRenderer.clone>` method should return a copy of the renderer."
+    },
+    "old": {
+      "other": "Konstruktören för den överordnade klassen :class:`QgsFeatureRenderer <qgis.core.QgsFeatureRenderer>` behöver ett namn på renderingsprogrammet (som måste vara unikt bland renderingsprogrammen). Metoden :meth:`symbolForFeature() <qgis.core.QgsFeatureRenderer.symbolForFeature>` är den som bestämmer vilken symbol som ska användas för en viss funktion. :meth:`startRender() <qgis.core.QgsFeatureRenderer.startRender>` och :meth:`stopRender() <qgis.core.QgsFeatureRenderer.stopRender>` tar hand om initialisering/avslutning av symbolrendering. Metoden :meth:`usedAttributes() <qgis.core.QgsFeatureRenderer.usedAttributes>` kan returnera en lista med fältnamn som renderingsprogrammet förväntar sig ska finnas. Slutligen bör metoden :meth:`clone() <qgis.core.QgsFeatureRenderer.clone>` returnera en kopia av renderingsprogrammet."
+    },
+    "readback": {
+      "other": "Konstruktören för den överordnade klassen :class:`QgsFeatureRenderer <qgis.core.QgsFeatureRenderer>` behöver ett namn på renderaren som är unikt bland renderarna. Metoden :meth:`symbolForFeature() <qgis.core.QgsFeatureRenderer.symbolForFeature>` avgör vilken symbol som används för ett visst objekt. :meth:`startRender() <qgis.core.QgsFeatureRenderer.startRender>` och :meth:`stopRender() <qgis.core.QgsFeatureRenderer.stopRender>` sköter initiering och avslutning av symbolåtergivningen. Metoden :meth:`usedAttributes() <qgis.core.QgsFeatureRenderer.usedAttributes>` kan returnera namnen på de fält som renderaren behöver. Slutligen bör :meth:`clone() <qgis.core.QgsFeatureRenderer.clone>` returnera en kopia av renderaren."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:248f54fdcb824842576b63c4df845c40:s:8949182e4b4d503fa3d3ff433cefac8e:l:sv",
+    "source": {
+      "other": "exploring symbol layer and renderer registries"
+    },
+    "old": {
+      "other": "utforska symbollager och renderingsregister"
+    },
+    "readback": {
+      "other": "utforska registren för symbollager och renderare"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:bf59989e6bcdc717d3449f49b37a2f22:l:sv",
+    "source": {
+      "other": "Estimating the parameters of the forest is the goal of the forest inventory. Continuing the example from previous lesson, you will use the inventory information gathered in the field to calculate the forest parameters, for the whole forest first, and then for the stands you digitized before."
+    },
+    "old": {
+      "other": "Att uppskatta skogens parametrar är målet med skogsinventeringen. Genom att fortsätta med exemplet från föregående lektion kommer du att använda den inventeringsinformation som samlats in i fält för att beräkna skogsparametrarna, först för hela skogen och sedan för de bestånd som du digitaliserade tidigare."
+    },
+    "readback": {
+      "other": "Målet med skogsinventeringen är att uppskatta skogens parametrar. Du fortsätter med exemplet från föregående lektion och använder informationen från fältinventeringen för att beräkna skogsparametrarna, först för hela skogen och sedan för de bestånd som du digitaliserade tidigare."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:6b44d6f18727e99877fc53d14730d7a4:l:sv",
+    "source": {
+      "other": "**The goal for this lesson:** Calculate forest parameters at general and stand level."
+    },
+    "old": {
+      "other": "**Målet för den här lektionen:** Beräkna skogsparametrar på allmän nivå och beståndsnivå."
+    },
+    "readback": {
+      "other": "**Målet för den här lektionen:** Beräkna skogsparametrar för hela skogen och för enskilda bestånd."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:a5b5429e129acbedf3ce9a70fe903366:l:sv",
+    "source": {
+      "other": "Go to :menuselection:`Layer --> Add Layer --> Add Delimited Text Layer...`."
+    },
+    "old": {
+      "other": "Gå till :menuselection:`Lager --> Lägg till lager --> Lägg till lager med avgränsad text...`."
+    },
+    "readback": {
+      "other": "Gå till :menuselection:`Layer --> Add Layer --> Add Delimited Text Layer...`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:13c7b968ee8fe30627eefa5edb87357e:l:sv",
+    "source": {
+      "other": "Make sure that the :guilabel:`Point coordinates` option is checked."
+    },
+    "old": {
+      "other": "Kontrollera att alternativet :guilabel:`Punktkoordinater` är markerat."
+    },
+    "readback": {
+      "other": "Kontrollera att alternativet :guilabel:`Point coordinates` är markerat."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:28080af31b5849985b046928f73e4e2a:l:sv",
+    "source": {
+      "other": "Check :guilabel:`Add saved file to map`."
+    },
+    "old": {
+      "other": "Kontrollera :guilabel:`Lägg till sparad fil på kartan`."
+    },
+    "readback": {
+      "other": "Markera :guilabel:`Add saved file to map`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:952e85cce8d88b54166d2a2400a8be08:l:sv",
+    "source": {
+      "other": "Open :menuselection:`Vector --> Analysis Tools --> Basic statistics for Fields`."
+    },
+    "old": {
+      "other": "Öppna :menuselection:`Vector --> Analysverktyg --> Grundläggande statistik för fält`."
+    },
+    "readback": {
+      "other": "Öppna :menuselection:`Vector --> Analysis Tools --> Basic statistics for Fields`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:c82cfc762bb4308d0a644f1e60f18e59:l:sv",
+    "source": {
+      "other": "The average volume in the forest is ``135.2 m3/ha``."
+    },
+    "old": {
+      "other": "Den genomsnittliga volymen i skogen är ``135,2 m3/ha``."
+    },
+    "readback": {
+      "other": "Den genomsnittliga volymen i skogen är ``135.2 m3/ha``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:5d97b10abe5ce329008f08d9aca0425d:l:sv",
+    "source": {
+      "other": ":abbr:`★☆☆ (Basic level)` Follow Along: Estimating Stand Parameters"
+    },
+    "old": {
+      "other": ":abbr:`★☆☆ (Grundläggande nivå)` Följ med: Uppskattning av standparametrar"
+    },
+    "readback": {
+      "other": ":abbr:`★☆☆ (Grundläggande nivå)` Följ med: Uppskatta beståndsparametrar"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:75785233bd1b0ad3cccb01d6d2e8574a:l:sv",
+    "source": {
+      "other": "You can make use of those same systematic sample plots to calculate estimates for the different forest stands you digitized previously. Some of the forest stands did not get any sample plot and for those you will not get information. You could have planned some extra sample plots when you planned the systematic inventory, so that the field teams would have measured a few extra sample plots for this purpose. Or you could send a field team later to get estimates of the missing forest stands to complete the stand inventory. Nevertheless, you will get information for a good number of stands just using the planned plots."
+    },
+    "old": {
+      "other": "Du kan använda samma systematiska provytor för att beräkna skattningar för de olika skogsbestånd som du tidigare digitaliserat. Vissa skogsbestånd fick inga provytor och för dem kommer du inte att få någon information. Du kunde ha planerat några extra provytor när du planerade den systematiska inventeringen, så att fältteamen skulle ha mätt några extra provytor för detta ändamål. Eller så kan du skicka ett fältteam senare för att få uppskattningar av de skogsbestånd som saknas för att slutföra beståndsinventeringen. Du kommer ändå att få information om ett stort antal bestånd genom att bara använda de planerade provytorna."
+    },
+    "readback": {
+      "other": "Du kan använda samma systematiska provytor för att beräkna skattningar för de skogsbestånd som du digitaliserade tidigare. Vissa bestånd saknar provytor, så för dem får du ingen information. Du kunde ha planerat extra provytor när du planerade den systematiska inventeringen, så att fältteamen hade mätt några extra ytor för detta ändamål. Du kan också skicka ut ett fältteam senare för att uppskatta parametrarna för de bestånd som saknas och på så sätt slutföra beståndsinventeringen. Med enbart de planerade provytorna får du ändå information om många bestånd."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:cca6c28abe5360ff53f319886a2c03c2:l:sv",
+    "source": {
+      "other": "Set ``forest_stands_2012`` as the :guilabel:`Target vector layer`. The layer you want the results for."
+    },
+    "old": {
+      "other": "Ange ``forest_stands_2012`` som :guilabel:`Målvektorlager`. Det lager du vill ha resultaten för."
+    },
+    "readback": {
+      "other": "Ange ``forest_stands_2012`` som :guilabel:`Target vector layer`, det lager du vill ha resultat för."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:a1eafb83b0e6ac8687b2bda41dcb4981:l:sv",
+    "source": {
+      "other": "Set ``sample_plots_results`` as the :guilabel:`Join vector layer`. The layer you want to calculate estimates from."
+    },
+    "old": {
+      "other": "Ange ``sample_plots_results`` som :guilabel:`Join vector layer`. Det lager du vill beräkna skattningar från."
+    },
+    "readback": {
+      "other": "Ange ``sample_plots_results`` som :guilabel:`Join vector layer`, det lager du vill beräkna skattningarna från."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:c943a9bd36788239b7f6f9fd38ab918c:l:sv",
+    "source": {
+      "other": "Check :guilabel:`Take summary of intersecting features`."
+    },
+    "old": {
+      "other": "Kontrollera :guilabel:`Ta en sammanfattning av korsande funktioner`."
+    },
+    "readback": {
+      "other": "Markera :guilabel:`Take summary of intersecting features`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:2ff41af13b36341d208bf1a24554b6ce:l:sv",
+    "source": {
+      "other": "Finally select :guilabel:`Keep all records...`, so you can check later what stands did not get information."
+    },
+    "old": {
+      "other": "Välj slutligen :guilabel:`Keep all records...`, så att du senare kan kontrollera vilka ställen som inte fick information."
+    },
+    "readback": {
+      "other": "Välj slutligen :guilabel:`Keep all records...`, så att du senare kan kontrollera vilka bestånd som saknar information."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:7aca230587d16e9c6b66b1576333fae2:l:sv",
+    "source": {
+      "other": "Accept adding the new layer to your project when prompted."
+    },
+    "old": {
+      "other": "Acceptera att lägga till det nya lagret i ditt projekt när du uppmanas att göra det."
+    },
+    "readback": {
+      "other": "Lägg till det nya lagret i projektet när du uppmanas att göra det."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:24d9814a371e101622c866eff2794b7d:s:69381199fb5d48b6f29c97ed09acd967:l:sv",
+    "source": {
+      "other": "Close the :guilabel:`Join attributes by location` tool."
+    },
+    "old": {
+      "other": "Stäng :guilabel:`Join attributes by location` verktyget."
+    },
+    "readback": {
+      "other": "Stäng verktyget :guilabel:`Join attributes by location`."
+    }
   }
 ]
