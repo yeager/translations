@@ -35,6 +35,11 @@ msgstr "Bläddra i en tabell med ett bokmärke"
 msgid "amount"
 msgstr "belopp"
 
+# 99fec2eca5cd429382bb4709ca73a1c5
+#: ../phpmyadmin/docs/charts.rst:84
+msgid "title"
+msgstr "titel"
+
 #: ../phpmyadmin/docs/config.rst:0
 msgid "Default value"
 msgstr "Standardvärde"
@@ -50,6 +55,15 @@ msgstr "Logga i PHP:s fellogg."
 #: ../phpmyadmin/docs/config.rst:98
 msgid "Log into PHP SAPI logging."
 msgstr "Logga via PHP SAPI."
+
+#: ../phpmyadmin/docs/config.rst:134
+msgid ""
+"A warning is displayed on the main page if the PHP parameter "
+"``session.gc_maxlifetime`` is lower than cookie validity configured in "
+"phpMyAdmin."
+msgstr ""
+"En varning visas på huvudsidan om PHP-parametern ``session.gc_maxlifetime`` "
+"är lägre än den cookie-giltighetstid som konfigurerats i phpMyAdmin."
 
 #: ../phpmyadmin/docs/config.rst:176 ../phpmyadmin/docs/config.rst:2091
 msgid "Valid values are:"
@@ -162,6 +176,35 @@ msgstr ""
 msgid "boolean|string"
 msgstr "boolean|string"
 
+#: ../phpmyadmin/docs/config.rst:214
+msgid ""
+"Setting this to ``true`` allows phpMyAdmin to be included inside a frame, "
+"and is a potential security hole allowing cross-frame scripting attacks or "
+"clickjacking. Setting this to 'sameorigin' prevents phpMyAdmin to be "
+"included from another document in a frame, unless that document belongs to "
+"the same domain."
+msgstr ""
+"Om detta sätts till ``true`` kan phpMyAdmin infogas i en ram, vilket innebär"
+" en möjlig säkerhetsrisk genom skriptangrepp mellan ramar eller "
+"klickkapning. Värdet 'sameorigin' förhindrar att phpMyAdmin infogas i en ram"
+" i ett annat dokument, såvida dokumentet inte tillhör samma domän."
+
+#: ../phpmyadmin/docs/config.rst:306
+msgid ""
+"This takes effect only if :config:option:`$cfg['Servers'][$i]['host']` is "
+"set to ``localhost``."
+msgstr ""
+"Detta får bara effekt om :config:option:`$cfg['Servers'][$i]['host']` är "
+"satt till ``localhost``."
+
+#: ../phpmyadmin/docs/config.rst:1074
+msgid ""
+"put the table name in :config:option:`$cfg['Servers'][$i]['favorite']` (e.g."
+" ``pma__favorite``)"
+msgstr ""
+"placera tabellnamnet i :config:option:`$cfg['Servers'][$i]['favorite']` "
+"(t.ex. ``pma__favorite``)"
+
 #: ../phpmyadmin/docs/config.rst:1190
 msgid ""
 "put the table name in "
@@ -182,6 +225,33 @@ msgstr ""
 ":config:option:`$cfg['Servers'][$i]['export_templates']` (t.ex. "
 "``pma__export_templates``)"
 
+# b06a062c6e2d4e39b0d21f774ecd8090
+#: ../phpmyadmin/docs/config.rst:1299
+msgid ""
+"Whether a `DROP VIEW IF EXISTS` statement will be added as first line to the"
+" log when creating a view."
+msgstr ""
+"Om ett `DROP VIEW IF EXISTS`-påstående ska läggas till som första rad i "
+"loggen när en vy skapas."
+
+# 64d7343e65b742aba65477524dde2404
+#: ../phpmyadmin/docs/config.rst:1308
+msgid ""
+"Whether a `DROP TABLE IF EXISTS` statement will be added as first line to "
+"the log when creating a table."
+msgstr ""
+"Om ett `DROP TABLE IF EXISTS`-påstående ska läggas till som första rad i "
+"loggen när en tabell skapas."
+
+# a99c6238bb99457a8f9f6b1ea31b1c3a
+#: ../phpmyadmin/docs/config.rst:1317
+msgid ""
+"Whether a `DROP DATABASE IF EXISTS` statement will be added as first line to"
+" the log when creating a database."
+msgstr ""
+"Om ett `DROP DATABASE IF EXISTS`-påstående ska läggas till som första rad i "
+"loggen när en databas skapas."
+
 #: ../phpmyadmin/docs/config.rst:1472
 msgid "Examples:"
 msgstr "Exempel:"
@@ -193,6 +263,12 @@ msgid ""
 msgstr ""
 "Det högsta antalet tabellnamn som visas i huvudpanelens lista (utom på "
 "exportsidan)."
+
+#: ../phpmyadmin/docs/config.rst:1672
+msgid ""
+"The maximum number of routine names to be displayed in the main panel's "
+"routine list."
+msgstr "Högsta antal rutinnamn som visas i huvudpanelens rutinlista."
 
 #: ../phpmyadmin/docs/config.rst:1727
 msgid "array [list of non-empty strings]"
@@ -208,6 +284,10 @@ msgstr ""
 #: ../phpmyadmin/docs/config.rst:1739 ../phpmyadmin/docs/config.rst:3041
 msgid "Example configuration:"
 msgstr "Exempelkonfiguration:"
+
+#: ../phpmyadmin/docs/config.rst:1919
+msgid "Maximum number of rows retrieved for zoom search."
+msgstr "Högsta antal rader som hämtas vid zoomsökning."
 
 #: ../phpmyadmin/docs/config.rst:2124
 msgid "The request parameter used for the reCaptcha v2 service."
@@ -237,6 +317,41 @@ msgstr "Om procedurer ska visas under databasen i navigeringspanelen."
 msgid "Whether to show events under database in the navigation panel."
 msgstr "Om händelser ska visas under databasen i navigeringspanelen."
 
+#: ../phpmyadmin/docs/config.rst:2437
+msgid ""
+"Defines whether or not to display space usage and statistics about databases"
+" and tables."
+msgstr ""
+"Anger om diskutrymmesanvändning och statistik om databaser och tabeller ska "
+"visas."
+
+#: ../phpmyadmin/docs/config.rst:2448
+msgid "``true`` to show all server information"
+msgstr "``true`` visar all serverinformation"
+
+#: ../phpmyadmin/docs/config.rst:2449
+msgid "``false`` to hide server information"
+msgstr "``false`` döljer serverinformation"
+
+#: ../phpmyadmin/docs/config.rst:2453
+msgid ""
+"You can additionally hide more information by using "
+":config:option:`$cfg['Servers'][$i]['verbose']`."
+msgstr ""
+"Du kan dessutom dölja mer information med "
+":config:option:`$cfg['Servers'][$i]['verbose']`."
+
+#: ../phpmyadmin/docs/config.rst:2491
+msgid ""
+"Please note that enabling the :guilabel:`Change password` link has no effect"
+" with config authentication mode: because of the hard coded password value "
+"in the configuration file, end users can't be allowed to change their "
+"passwords."
+msgstr ""
+"Observera att länken :guilabel:`Change password` inte har någon effekt när "
+"konfigurationsautentisering används. Eftersom lösenordet är hårdkodat i "
+"konfigurationsfilen kan slutanvändarna inte tillåtas ändra sina lösenord."
+
 #: ../phpmyadmin/docs/config.rst:2510
 msgid ""
 "Defines whether to display information about the current Git revision (if "
@@ -245,6 +360,30 @@ msgstr ""
 "Anger om information om den aktuella Git-revisionen (om tillämpligt) ska "
 "visas på huvudsidan."
 
+#: ../phpmyadmin/docs/config.rst:2530
+msgid ""
+"Defines whether to show a column displaying the charset for all tables in "
+"the database structure page."
+msgstr ""
+"Anger om en kolumn med teckenuppsättningen för alla tabeller ska visas på "
+"databasens struktursida."
+
+#: ../phpmyadmin/docs/config.rst:2537
+msgid ""
+"Defines whether to show a column displaying the comments for all tables in "
+"the database structure page."
+msgstr ""
+"Anger om en kolumn med kommentarerna för alla tabeller ska visas på "
+"databasens struktursida."
+
+#: ../phpmyadmin/docs/config.rst:2568
+msgid ""
+"Defines whether the table structure actions are hidden under a "
+"\":guilabel:`More`\" drop-down."
+msgstr ""
+"Anger om åtgärderna för tabellstrukturen döljs under rullgardinsmenyn "
+"”:guilabel:`More`”."
+
 #: ../phpmyadmin/docs/config.rst:2576
 msgid ""
 "Defines whether to show column comments as a column in the table structure "
@@ -252,11 +391,32 @@ msgid ""
 msgstr ""
 "Anger om kolumnkommentarer ska visas som en kolumn i tabellstrukturvyn."
 
+#: ../phpmyadmin/docs/config.rst:2621
+msgid ""
+"Number of rows displayed when browsing a result set and no LIMIT clause is "
+"used. If the result set contains more rows, \":guilabel:`Previous`\" and "
+"\":guilabel:`Next`\" links will be shown. Possible values: "
+"25,50,100,250,500."
+msgstr ""
+"Antal rader som visas vid bläddring i en resultatuppsättning när ingen "
+"LIMIT-sats används. Om resultatuppsättningen innehåller fler rader visas "
+"länkarna ”:guilabel:`Previous`” och ”:guilabel:`Next`”. Möjliga värden är "
+"25,50,100,250,500."
+
 #: ../phpmyadmin/docs/config.rst:2649 ../phpmyadmin/docs/config.rst:3065
 #: ../phpmyadmin/docs/config.rst:3508 ../phpmyadmin/docs/config.rst:3517
 #: ../phpmyadmin/docs/config.rst:3526 ../phpmyadmin/docs/config.rst:3540
 msgid "This setting was removed."
 msgstr "Den här inställningen har tagits bort."
+
+#: ../phpmyadmin/docs/config.rst:2783
+msgid "Default export format."
+msgstr "Standardformat för export."
+
+#: ../phpmyadmin/docs/config.rst:2845
+msgid "Remove DEFINER clause from the event, view and routine definitions."
+msgstr ""
+"Ta bort DEFINER-satsen från definitionerna av händelser, vyer och rutiner."
 
 # 9426f093eaeb4d90a8206ccb10ad4773
 #: ../phpmyadmin/docs/config.rst:2906
@@ -266,6 +426,15 @@ msgstr "``databases``,"
 #: ../phpmyadmin/docs/config.rst:3033
 msgid "array [list of strings]"
 msgstr "array [lista med strängar]"
+
+#: ../phpmyadmin/docs/config.rst:3077
+msgid ""
+"The following example specifies that phpMyAdmin should trust a "
+"``HTTP_X_FORWARDED_FOR`` (``X-Forwarded-For``) header coming from the proxy "
+"1.2.3.4:"
+msgstr ""
+"Följande exempel anger att phpMyAdmin ska lita på ett "
+"``HTTP_X_FORWARDED_FOR``-huvud (``X-Forwarded-For``) från proxyn 1.2.3.4:"
 
 #: ../phpmyadmin/docs/config.rst:3320
 msgid "The default value was changed from 2 to 7."
@@ -307,11 +476,24 @@ msgstr "Anger arbetsmiljön."
 msgid "It currently changes following behavior:"
 msgstr "Det ändrar för närvarande följande beteende:"
 
+#: ../phpmyadmin/docs/config.rst:3919
+msgid "The setup script is enabled even with existing configuration."
+msgstr ""
+"Installationsskriptet är aktiverat även om det redan finns en konfiguration."
+
+#: ../phpmyadmin/docs/config.rst:3920
+msgid "The setup does not try to connect to the MySQL server."
+msgstr "Installationsprogrammet försöker inte ansluta till MySQL-servern."
+
 #: ../phpmyadmin/docs/config.rst:3927
 msgid ""
 "Can be used for testing two-factor authentication using :ref:`simple2fa`."
 msgstr ""
 "Kan användas för att testa tvåfaktorsautentisering med :ref:`simple2fa`."
+
+#: ../phpmyadmin/docs/config.rst:3955
+msgid "Example for signon authentication"
+msgstr "Exempel på autentisering med gemensam inloggning"
 
 # 4ad2db87ba4c4dbfbf10a40124817c63
 #: ../phpmyadmin/docs/copyright.rst:32
@@ -1111,9 +1293,18 @@ msgstr "1.33 (indragen)."
 msgid ":ref:`faq4_8`"
 msgstr ":ref:`faq4_8`"
 
+#: ../phpmyadmin/docs/faq.rst:695
+msgid ":file:`./examples/` (configuration examples)"
+msgstr ":file:`./examples/` (konfigurationsexempel)"
+
 #: ../phpmyadmin/docs/faq.rst:735
 msgid "Two-factor authentication won't work"
 msgstr "Tvåfaktorsautentisering fungerar inte"
+
+#: ../phpmyadmin/docs/faq.rst:739
+msgid "To fix this issue, add the following line to your nginx configuration:"
+msgstr ""
+"För att rätta problemet lägger du till följande rad i nginx-konfigurationen:"
 
 # 516dd3a5dc2248be9e6b5fad00fd4323
 #: ../phpmyadmin/docs/faq.rst:757
@@ -1878,6 +2069,10 @@ msgstr "se :term:`macOS`."
 msgid "<https://en.wikipedia.org/wiki/PDF>"
 msgstr "<https://en.wikipedia.org/wiki/PDF>"
 
+#: ../phpmyadmin/docs/glossary.rst:276
+msgid "`Wikipedia page for PEAR <https://en.wikipedia.org/wiki/PEAR>`_"
+msgstr "`Wikipediasida för PEAR <https://en.wikipedia.org/wiki/PEAR>`_"
+
 #: ../phpmyadmin/docs/glossary.rst:284
 msgid "<https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions>"
 msgstr "<https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions>"
@@ -1895,6 +2090,10 @@ msgstr "<https://en.wikipedia.org/wiki/Port_(computer_networking)>"
 #: ../phpmyadmin/docs/glossary.rst:327
 msgid "Row (record, tuple)"
 msgstr "Rad (post, tupel)"
+
+#: ../phpmyadmin/docs/glossary.rst:339
+msgid "The Sodium PHP extension."
+msgstr "PHP-tillägget Sodium."
 
 #: ../phpmyadmin/docs/glossary.rst:353
 msgid "<https://en.wikipedia.org/wiki/Database_engine>"
@@ -2003,6 +2202,15 @@ msgstr ""
 "skapa, bläddra i, redigera och ta bort databaser, tabeller, vyer, kolumner "
 "och index"
 
+#: ../phpmyadmin/docs/intro.rst:49
+msgid "Currently phpMyAdmin supports following shortcuts:"
+msgstr "phpMyAdmin stöder för närvarande följande kortkommandon:"
+
+# 52a288902cd749e0a34dd8c57b53e3a0
+#: ../phpmyadmin/docs/intro.rst:54
+msgid "s - Open settings"
+msgstr "s – Öppna inställningarna"
+
 #: ../phpmyadmin/docs/other.rst:2
 msgid "Other sources of information"
 msgstr "Andra informationskällor"
@@ -2014,6 +2222,16 @@ msgstr "Tryckt bok"
 #: ../phpmyadmin/docs/other.rst:14
 msgid "Tutorials"
 msgstr "Handledningar"
+
+#: ../phpmyadmin/docs/privileges.rst:57
+msgid ""
+"By enabling :config:option:`$cfg['Servers'][$i]['users']` and "
+":config:option:`$cfg['Servers'][$i]['usergroups']` you can customize what "
+"users will see in the phpMyAdmin navigation."
+msgstr ""
+"Genom att aktivera :config:option:`$cfg['Servers'][$i]['users']` och "
+":config:option:`$cfg['Servers'][$i]['usergroups']` kan du anpassa vad "
+"användarna ser i phpMyAdmins navigering."
 
 #: ../phpmyadmin/docs/relations.rst:18
 msgid "Technical info"
@@ -2035,6 +2253,24 @@ msgstr "Du behöver PHP 8.2.0 eller senare."
 #: ../phpmyadmin/docs/require.rst:29
 msgid "manual installation required:"
 msgstr "manuell installation krävs:"
+
+#: ../phpmyadmin/docs/require.rst:37
+msgid ""
+"To support uploading of ZIP files, you need the PHP `zip "
+"<https://www.php.net/zip>`_ extension."
+msgstr ""
+"För att kunna ladda upp ZIP-filer behöver du PHP-tillägget `zip "
+"<https://www.php.net/zip>`_."
+
+#: ../phpmyadmin/docs/require.rst:39
+msgid ""
+"You need `GD2 <https://www.php.net/gd>`_ support in PHP to display inline "
+"thumbnails of JPEGs (``\"image/jpeg: inline\"``) with their original aspect "
+"ratio."
+msgstr ""
+"Du behöver stöd för `GD2 <https://www.php.net/gd>`_ i PHP för att visa "
+"infogade miniatyrbilder av JPEG-filer (``\"image/jpeg: inline\"``) med "
+"ursprungliga proportioner."
 
 #: ../phpmyadmin/docs/security.rst:2
 msgid "Security policy"
@@ -2088,6 +2324,10 @@ msgstr ""
 msgid "Verbose name of the database server."
 msgstr "Beskrivande namn på databasservern."
 
+#: ../phpmyadmin/docs/setup.rst:203
+msgid "Comma-separated verbose name of the database servers."
+msgstr "Beskrivande namn på databasservrarna, kommaseparerade."
+
 #: ../phpmyadmin/docs/setup.rst:217
 msgid "Port of the database server to use."
 msgstr "Port för databasservern som ska användas."
@@ -2099,6 +2339,18 @@ msgstr "Portar för databasservern som ska användas, kommaseparerade."
 #: ../phpmyadmin/docs/setup.rst:227
 msgid "Socket file for the database connection."
 msgstr "Uttagsfil för databasanslutningen."
+
+#: ../phpmyadmin/docs/setup.rst:231
+msgid "Comma-separated list of socket files for the database connections."
+msgstr "Kommaseparerad lista över uttagsfiler för databasanslutningarna."
+
+#: ../phpmyadmin/docs/setup.rst:344
+msgid ""
+"Comma-separated list of `0` and `1` defining SSL usage for the corresponding"
+" MySQL connections."
+msgstr ""
+"Kommaseparerad lista med `0` och `1` som anger SSL-användningen för "
+"motsvarande MySQL-anslutningar."
 
 #: ../phpmyadmin/docs/setup.rst:438
 msgid "Customizing configuration"
@@ -2152,6 +2404,14 @@ msgstr "För MySQL 8.0 och senare:"
 #: ../phpmyadmin/docs/setup.rst:995
 msgid "For MySQL older than 8.0:"
 msgstr "För MySQL före 8.0:"
+
+#: ../phpmyadmin/docs/setup.rst:1029
+msgid ""
+"Download the latest phpMyAdmin version from "
+"<https://www.phpmyadmin.net/downloads/>."
+msgstr ""
+"Hämta den senaste versionen av phpMyAdmin från "
+"<https://www.phpmyadmin.net/downloads/>."
 
 #: ../phpmyadmin/docs/setup.rst:1250
 msgid "Enable :ref:`2fa` for your account."
