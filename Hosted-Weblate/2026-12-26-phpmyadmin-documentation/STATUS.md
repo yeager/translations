@@ -1,0 +1,2 @@
+# phpMyAdmin documentation, svenska
+2026-12-26. Senaste phpMyAdmin-release 5.2.3 publicerades 2025-10-08. Dokumentationsförrådet saknar egna taggar och releaser. 24 indragna rubriker översatta och verifierade via API. Delta klarar msgfmt och l10n-lint. Hel fil har återstående lintfel. Hunspell körd. Fortsatt granskning återstår.
