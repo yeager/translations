@@ -1,3 +1,3 @@
 # fcitx
 
-3432 rader genomgångna. 0 ändringar återlästa via API.
+3432 rader genomgångna. 7 ändringar återlästa via API.
