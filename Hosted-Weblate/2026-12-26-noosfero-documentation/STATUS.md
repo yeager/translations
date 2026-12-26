@@ -4,3 +4,4 @@ Ytterligare 48 poster verifierade, inklusive rättelser av två översättningar
 Ytterligare 33 poster om varukorgen verifierade. Totalt 109 ändrade.
 Ytterligare 40 poster om utcheckning och administration verifierade. Totalt 149 ändrade.
 Ytterligare 40 poster om kvoter och sökning verifierade.
+Ytterligare 40 poster om person- och gemenskapsrutor verifierade.
