@@ -8472,9 +8472,11 @@
     "source": {
       "other": "As a source we can use any polyline vector layer. Nodes of the polylines become graph vertices, and segments of the polylines are graph edges. If several nodes have the same coordinates then they are the same graph vertex. So two lines that have a common node become connected to each other."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Som källa kan vi använda valfritt polylinjevektorlager. Polylinjernas noder blir grafens hörn och deras segment blir grafens kanter. Om flera noder har samma koordinater motsvarar de samma grafhörn. Två linjer med en gemensam nod blir alltså förbundna med varandra."
+    },
+    "readback": {
+      "other": "Som källa kan vi använda valfritt vektorlager med polylinjer. Polylinjernas noder blir hörn i grafen och segmenten blir kanter. Noder med samma koordinater motsvarar samma hörn i grafen. Två linjer som delar en nod blir alltså förbundna."
     }
   },
   {
@@ -8492,9 +8494,11 @@
     "source": {
       "other": "First of all, to use this library we should import the analysis module:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Först måste vi importera analysmodulen för att kunna använda biblioteket:"
+    },
+    "readback": {
+      "other": "För att använda biblioteket behöver vi först importera analysmodulen:"
     }
   },
   {
@@ -8502,9 +8506,11 @@
     "source": {
       "other": "Then some examples for creating a director:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Här är sedan några exempel på hur du skapar en vägledare:"
+    },
+    "readback": {
+      "other": "Här är några exempel på hur du skapar en Director:"
     }
   },
   {
@@ -8512,9 +8518,11 @@
     "source": {
       "other": "To construct a director, we should pass a vector layer that will be used as the source for the graph structure and information about allowed movement on each road segment (one-way or bidirectional movement, direct or reverse direction). The call looks like this (find more details on the parameters at :class:`qgis.analysis.QgsVectorLayerDirector`):"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "För att skapa en vägledare anger vi ett vektorlager som källa för grafstrukturen och information om tillåten färdriktning på varje vägsegment (enkelriktat eller dubbelriktat, i linjens riktning eller motsatt). Anropet ser ut så här. Mer information om parametrarna finns i :class:`qgis.analysis.QgsVectorLayerDirector`:"
+    },
+    "readback": {
+      "other": "För att skapa en Director behöver vi skicka med ett vektorlager som anger grafens struktur och tillåtna färdriktningar på varje vägsegment (enkelriktat eller dubbelriktat, framåt eller bakåt). Anropet ser ut så här. Mer information om parametrarna finns i :class:`qgis.analysis.QgsVectorLayerDirector`:"
     }
   },
   {
@@ -8522,9 +8530,11 @@
     "source": {
       "other": "Now we can use the builder, which will create the graph, using the :class:`QgsGraphBuilder <qgis.analysis.QgsGraphBuilder>` class constructor."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Nu kan vi använda konstruktorn för klassen :class:`QgsGraphBuilder <qgis.analysis.QgsGraphBuilder>` för att skapa grafen."
+    },
+    "readback": {
+      "other": "Nu kan vi använda byggaren för att skapa grafen med konstruktorn för klassen :class:`QgsGraphBuilder <qgis.analysis.QgsGraphBuilder>`."
     }
   },
   {
@@ -8532,9 +8542,11 @@
     "source": {
       "other": "Also we can define several points, which will be used in the analysis. For example:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Vi kan också definiera flera punkter som ska användas i analysen, till exempel:"
+    },
+    "readback": {
+      "other": "Vi kan också ange flera punkter som ska användas i analysen. Till exempel:"
     }
   },
   {
@@ -8542,9 +8554,11 @@
     "source": {
       "other": "Now all is in place so we can build the graph and \"tie\" these points to it:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Nu är allt på plats så att vi kan bygga grafen och ”knyta” punkterna till den:"
+    },
+    "readback": {
+      "other": "Nu är allt på plats så att vi kan bygga grafen och knyta punkterna till den:"
     }
   },
   {
@@ -8552,9 +8566,11 @@
     "source": {
       "other": "Building the graph can take some time (which depends on the number of features in a layer and layer size). ``tiedPoints`` is a list with coordinates of \"tied\" points."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Det kan ta en stund att bygga grafen, beroende på antalet objekt i lagret och lagrets storlek. ``tiedPoints`` är en lista med koordinater för de ”knutna” punkterna."
+    },
+    "readback": {
+      "other": "Det kan ta en stund att bygga grafen, beroende på antalet objekt i lagret och lagrets storlek. ``tiedPoints`` är en lista med koordinater för de knutna punkterna."
     }
   },
   {
@@ -8562,9 +8578,11 @@
     "source": {
       "other": "When the build operation is finished we can get the graph and use it for the analysis:"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "När konstruktionen är klar kan vi hämta grafen och använda den i analysen:"
+    },
+    "readback": {
+      "other": "När grafen har byggts kan vi hämta den och använda den i analysen:"
     }
   },
   {
@@ -112989,6 +113007,78 @@
     },
     "readback": {
       "other": "köra en grafanalys"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:7bd15e1f777a3bac4b1e021cb03480f7:l:sv",
+    "source": {
+      "other": "The first thing you need to do --- is to prepare input data, that is to convert a vector layer into a graph. All further actions will use this graph, not the layer."
+    },
+    "old": {
+      "other": "Först behöver du förbereda indata genom att omvandla ett vektorlager till en graf. Alla fortsatta åtgärder använder grafen i stället för lagret."
+    },
+    "readback": {
+      "other": "Först behöver du förbereda indata genom att omvandla ett vektorlager till en graf. Alla fortsatta åtgärder använder grafen i stället för lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:7abf242ab9c17ff7327edaf9bbd00152:l:sv",
+    "source": {
+      "other": "Additionally, during graph creation it is possible to \"fix\" (\"tie\") to the input vector layer any number of additional points. For each additional point a match will be found --- the closest graph vertex or closest graph edge. In the latter case the edge will be split and a new vertex added."
+    },
+    "old": {
+      "other": "Under skapandet av grafen är det dessutom möjligt att \"fixera\" (\"knyta\") ytterligare ett antal punkter till det ingående vektorlagret. För varje ytterligare punkt hittas en matchning --- den närmaste grafvertexen eller den närmaste grafkanten. I det senare fallet delas kanten och ett nytt vertex läggs till."
+    },
+    "readback": {
+      "other": "När grafen skapas kan du dessutom knyta valfritt antal ytterligare punkter till indatavektorlagret. För varje punkt hittas det närmaste hörnet eller den närmaste kanten i grafen. I det senare fallet delas kanten och ett nytt hörn läggs till."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:c2b2d454a97ba3335d6501be789fe7ed:l:sv",
+    "source": {
+      "other": "Vector layer attributes and length of an edge can be used as the properties of an edge."
+    },
+    "old": {
+      "other": "Vektorlagrets attribut och längden på en kant kan användas som egenskaper för en kant."
+    },
+    "readback": {
+      "other": "Vektorlagrets attribut och en kants längd kan användas som egenskaper för kanten."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:6167095d473484ac242ae3b7caf3a9b0:l:sv",
+    "source": {
+      "other": "It's time to dive into the process."
+    },
+    "old": {
+      "other": "Det är dags att dyka in i processen."
+    },
+    "readback": {
+      "other": "Nu går vi vidare till själva arbetet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:999519d0da5109d589b26e3b7ca351f8:l:sv",
+    "source": {
+      "other": "It is necessary then to create a strategy for calculating edge properties"
+    },
+    "old": {
+      "other": "Det är då nödvändigt att skapa en strategi för att beräkna kantegenskaper"
+    },
+    "readback": {
+      "other": "Därefter behöver vi skapa en strategi för att beräkna kanternas egenskaper"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:aa6b863e3c5d2796c7acb2665bb23201:s:eb5d296f3f5d42747f19d6a85e243c55:l:sv",
+    "source": {
+      "other": "And tell the director about this strategy"
+    },
+    "old": {
+      "other": "Och berätta för chefen om denna strategi"
+    },
+    "readback": {
+      "other": "Och ange strategin för Director"
     }
   }
 ]
