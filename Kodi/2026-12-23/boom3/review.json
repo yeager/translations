@@ -1,0 +1,194 @@
+[
+  {
+    "id": 13762121,
+    "context": "#30256",
+    "source": "Renderer (Restart Required)",
+    "target": "Renderare (kräver omstart)"
+  },
+  {
+    "id": 13762122,
+    "context": "#30257",
+    "source": "Which renderer draws the game, and the context it asks for. 'Auto' follows the frontend's video driver: Vulkan on a Vulkan driver, 'ES3.1' on a core-profile OpenGL driver (glcore), 'ARB2' on a compatibility one (gl). 'ARB2' is the classic desktop path on a compatibility context. 'ES2', 'ES3' and 'ES3.1' are the GLSL renderers of the mobile builds on the desktop context matching their GLES version: OpenGL 2.1, OpenGL 3.3 Core and OpenGL 4.3 Core. 'ES3.1' packs static geometry into shared buffers drawn with base-vertex draws, streams each frame's data through one persistently mapped ring and gives each light interaction its parameters in a uniform buffer. It falls back to 'ES3' where the context lacks what it needs. 'Vulkan' draws straight into the frontend's image on a Vulkan device.",
+    "target": "Vilken renderare som ritar spelet och vilken kontext den begär. 'Auto' följer gränssnittets videodrivrutin: Vulkan med en Vulkan-drivrutin, 'ES3.1' med en OpenGL-drivrutin med kärnprofil (glcore) och 'ARB2' med en kompatibilitetsprofil (gl). 'ARB2' är det klassiska alternativet för skrivbordet med en kompatibilitetskontext. 'ES2', 'ES3' och 'ES3.1' är GLSL-renderarna från mobilversionerna, körda i skrivbordskontexter som motsvarar deras GLES-versioner: OpenGL 2.1, OpenGL 3.3 Core och OpenGL 4.3 Core. 'ES3.1' packar statisk geometri i delade buffertar som ritas med basvertexanrop, strömmar varje bildrutas data genom en permanent mappad ringbuffert och ger varje ljusinteraktion dess parametrar i en uniformbuffert. Den faller tillbaka till 'ES3' om kontexten saknar det som krävs. 'Vulkan' ritar direkt till gränssnittets bild på en Vulkan-enhet."
+  },
+  {
+    "id": 13762123,
+    "context": "#30258",
+    "source": "ARB2",
+    "target": "ARB2"
+  },
+  {
+    "id": 13762124,
+    "context": "#30259",
+    "source": "ES2 (OpenGL 2.1)",
+    "target": "ES2 (OpenGL 2.1)"
+  },
+  {
+    "id": 13762125,
+    "context": "#30260",
+    "source": "ES3 (OpenGL 3.3 Core)",
+    "target": "ES3 (OpenGL 3.3 Core)"
+  },
+  {
+    "id": 13762126,
+    "context": "#30261",
+    "source": "ES3.1 (OpenGL 4.3 Core)",
+    "target": "ES3.1 (OpenGL 4.3 Core)"
+  },
+  {
+    "id": 13762127,
+    "context": "#30262",
+    "source": "Vulkan",
+    "target": "Vulkan"
+  },
+  {
+    "id": 13762128,
+    "context": "#30263",
+    "source": "Vulkan Render Thread",
+    "target": "Rendertråd för Vulkan"
+  },
+  {
+    "id": 13762129,
+    "context": "#30264",
+    "source": "Records and submits the Vulkan renderer's frame on a thread of its own while the core mixes the frame's sound, and hands the GPU the 3D views as soon as they are recorded. The frame is still presented within the same call, so no latency is added. Vulkan renderer only.",
+    "target": "Registrerar och skickar Vulkan-renderarens bildruta i en egen tråd medan kärnan mixar bildrutans ljud. GPU:n får 3D-vyerna så snart de har registrerats. Bildrutan visas fortfarande inom samma anrop, så ingen latens tillkommer. Endast Vulkan-renderaren."
+  },
+  {
+    "id": 13762130,
+    "context": "#30265",
+    "source": "ARB2 Program Tier (Restart Required)",
+    "target": "Programnivå för ARB2 (kräver omstart)"
+  },
+  {
+    "id": 13762131,
+    "context": "#30266",
+    "source": "Which assembly programs the ARB2 renderer lights with. 'Auto' takes the highest tier the driver offers. 'ARB Assembly' is the stock ARB vertex/fragment program path every vendor runs, and the only tier outside NVIDIA's own driver; where the driver offers them it uploads each interaction's changed parameters in one call per program (EXT_gpu_program_parameters) and streams the frame's geometry through a persistently mapped ring with static geometry in shared buffers, drawing the same pixels. 'NVIDIA GPU Program 4' (GeForce 8 and later) hands each light interaction its parameters in one parameter-buffer update instead of a call per parameter, normalises the light vector exactly instead of through an 8-bit cube map, and skips the blend for pixels a light cannot reach. 'NVIDIA GPU Program 5' (GeForce 400 and later) draws each light's interactions as multi-draw-indirect batches from shared vertex buffers, with every draw's parameters read by the GPU straight from a persistently mapped ring and its textures from a per-batch texture array: a handful of calls per batch instead of a dozen per draw; where the driver has geometry programs, global stores and transform feedback it also builds dynamic shadow volumes on the GPU, the same triangles the CPU would. A tier the driver lacks falls back to the next one down. ARB2 renderer only.",
+    "target": "Vilka assemblerprogram ARB2-renderaren använder för belysningen. 'Auto' väljer den högsta nivån som drivrutinen erbjuder. 'ARB Assembly' är den vanliga vägen för ARB-vertex- och fragmentprogram som alla tillverkare stöder, och den enda nivån utanför NVIDIAs egen drivrutin. Där drivrutinen stöder det skickas varje interaktions ändrade parametrar i ett anrop per program (EXT_gpu_program_parameters), och bildrutans geometri strömmas genom en permanent mappad ringbuffert med statisk geometri i delade buffertar. Samma pixlar ritas. 'NVIDIA GPU Program 4' (GeForce 8 och senare) ger varje ljusinteraktion dess parametrar i en enda uppdatering av parameterbufferten i stället för ett anrop per parameter, normaliserar ljusvektorn exakt i stället för via en 8-bitars kubkarta och hoppar över blandningen för pixlar som ljuset inte når. 'NVIDIA GPU Program 5' (GeForce 400 och senare) ritar varje ljus interaktioner i omgångar med indirekta fleranrop från delade vertexbuffertar. GPU:n läser varje anrops parametrar direkt från en permanent mappad ringbuffert och texturerna från en texturarray per omgång. Det blir några få anrop per omgång i stället för ett dussin per ritning. Om drivrutinen har geometriprogram, globala lagringar och transformfeedback bygger den också dynamiska skuggvolymer på GPU:n med samma trianglar som CPU:n skulle använda. Om drivrutinen saknar en nivå används nästa lägre. Endast ARB2-renderaren."
+  },
+  {
+    "id": 13762132,
+    "context": "#30267",
+    "source": "ARB Assembly",
+    "target": "ARB Assembly"
+  },
+  {
+    "id": 13762133,
+    "context": "#30268",
+    "source": "NVIDIA GPU Program 4",
+    "target": "NVIDIA GPU Program 4"
+  },
+  {
+    "id": 13762134,
+    "context": "#30269",
+    "source": "NVIDIA GPU Program 5",
+    "target": "NVIDIA GPU Program 5"
+  },
+  {
+    "id": 13762135,
+    "context": "#30270",
+    "source": "Static World Shadows",
+    "target": "Statiska världsskuggor"
+  },
+  {
+    "id": 13762136,
+    "context": "#30271",
+    "source": "Draw the shadows the level's static geometry casts, precomputed when the map was built. Disabling it leaves walls and architecture unshadowed while monsters and moving objects keep their shadows; it saves stencil fill in light-heavy rooms. Takes effect at once.",
+    "target": "Rita skuggorna från nivåns statiska geometri, som förberäknades när kartan byggdes. Om detta stängs av saknar väggar och arkitektur skuggor, medan monster och rörliga objekt behåller sina. Det sparar stencilfyllning i rum med många ljus. Gäller omedelbart."
+  },
+  {
+    "id": 13762137,
+    "context": "#30272",
+    "source": "Fog Lights",
+    "target": "Dimljus"
+  },
+  {
+    "id": 13762138,
+    "context": "#30273",
+    "source": "Draw fog volumes: the haze, smoke and dust levels place as fog lights. Disabling it removes them and their fill cost. Takes effect at once.",
+    "target": "Rita dimvolymerna som nivåerna placerar ut som dimljus, exempelvis dis, rök och damm. Om detta stängs av tas de bort tillsammans med sin fyllningskostnad. Gäller omedelbart."
+  },
+  {
+    "id": 13762139,
+    "context": "#30274",
+    "source": "Blend Lights",
+    "target": "Blandningsljus"
+  },
+  {
+    "id": 13762140,
+    "context": "#30275",
+    "source": "Draw blend lights: projected light textures blended over surfaces, such as caustics, flashing hazard washes and some light shafts. Disabling it removes them and their fill cost. Takes effect at once.",
+    "target": "Rita blandningsljus, det vill säga projicerade ljustexturer som blandas över ytor, exempelvis ljusmönster från brytning, blinkande varningsljus och vissa ljusstrålar. Om detta stängs av tas de bort tillsammans med sin fyllningskostnad. Gäller omedelbart."
+  },
+  {
+    "id": 13762141,
+    "context": "#30276",
+    "source": "Choose the desired frame rate. Auto follows the rate the frontend targets, including a VR headset's refresh once its session runs, so the sound and game speed match it.",
+    "target": "Välj önskad bildfrekvens. Auto följer den frekvens som gränssnittet eftersträvar, även ett VR-headsets uppdateringsfrekvens när sessionen har startat, så att ljud och spelhastighet matchar den."
+  },
+  {
+    "id": 13762142,
+    "context": "#30277",
+    "source": "24-bit is the standard XRGB8888 output. 30-bit Color (HDR) renders into a 10-bit surface and emits HDR10 (PQ, Rec.2020): use with the frontend's HDR output enabled on an HDR display, and with a video driver that can present one. Most can, including the gl driver on Windows, which accepts it and converts to an scRGB backbuffer. If a driver does refuse it, the core runs the 24-bit tone-mapped path so the display transform still applies. The conversion honors the frontend's paper white, peak luminance, and Colour Boost settings, and dithers the 10-bit quantization. 24-bit tone-mapped runs that same scene pipeline - curves, bloom, every enhancement - encoded to the stock 24-bit surface: the full transform family on any SDR display, with no HDR frontend support needed. 16-bit float scRGB hands the frontend the transformed scene as linear light (Rec.709, 1.0 = 80 nits) in a half-float surface: no PQ curve and no dither on the way out, with the frontend converting to its display. It needs a frontend that offers the surface; one that does not gets HDR10, and failing that the tone-mapped path.",
+    "target": "24-bitars är standardutmatningen XRGB8888. 30-bitars färg (HDR) renderar till en 10-bitarsyta och matar ut HDR10 (PQ, Rec.2020). Använd det med HDR-utmatning aktiverad i gränssnittet, en HDR-skärm och en videodrivrutin som kan visa den. De flesta kan det, även gl-drivrutinen i Windows, som konverterar till en scRGB-buffert. Om drivrutinen avvisar det använder kärnan 24-bitarsvägen med tonmappning så att skärmtransformen ändå tillämpas. Konverteringen följer gränssnittets inställningar för pappersvitt, maximal luminans och färgförstärkning och använder dithering vid 10-bitarskvantiseringen. 24-bitars tonmappning kör samma scenpipeline med kurvor, bloom och alla förbättringar, kodad till standardytan på 24 bitar. Hela transformfamiljen fungerar då på alla SDR-skärmar utan HDR-stöd i gränssnittet. 16-bitars float scRGB skickar den transformerade scenen som linjärt ljus (Rec.709, 1.0 = 80 nits) i en halvflyttalsyta. Ingen PQ-kurva eller dithering används på vägen ut, och gränssnittet konverterar till skärmen. Det kräver att gränssnittet erbjuder ytan. Annars används HDR10 och därefter tonmappning om även det misslyckas."
+  },
+  {
+    "id": 13762143,
+    "context": "#30278",
+    "source": "30-bit Color (HDR10)",
+    "target": "30-bitars färg (HDR10)"
+  },
+  {
+    "id": 13762144,
+    "context": "#30279",
+    "source": "16-bit float scRGB (HDR, linear)",
+    "target": "16-bitars float scRGB (HDR, linjär)"
+  },
+  {
+    "id": 13762145,
+    "context": "#30280",
+    "source": "Particle Resolution",
+    "target": "Partikelupplösning"
+  },
+  {
+    "id": 13762146,
+    "context": "#30281",
+    "source": "Draws particle systems (smoke, steam, fire, sparks) at half the scene's width and height and blends them onto it in one pass, a quarter of the fill cost where particles pile up. Where the scene's depth breaks behind a particle - an edge in front of it - those pixels are drawn again at full resolution, so particles stay sharp against geometry. With Supersampling this shades particles at the output resolution. 'Half' is close to 'Full' but not identical: soft gradients can differ by a step or two. Needs a scene target the core owns (Supersampling or 30-bit HDR on OpenGL, any Vulkan setup); elsewhere particles draw at full resolution. Live-switchable.",
+    "target": "Ritar partikelsystem (rök, ånga, eld, gnistor) med halva scenens bredd och höjd och blandar in dem i ett pass. Där partiklar överlappar blir fyllningskostnaden en fjärdedel. Där scenens djup bryts bakom en partikel, vid en kant framför den, ritas dessa pixlar på nytt i full upplösning så att partiklarna förblir skarpa mot geometrin. Med Supersampling skuggas partiklarna i utmatningsupplösningen. 'Half' ligger nära 'Full' men är inte identiskt. Mjuka övergångar kan skilja sig ett eller två steg. Kräver ett scenmål som kärnan äger (Supersampling eller 30-bitars HDR i OpenGL, valfri Vulkan-konfiguration). I övriga fall ritas partiklar i full upplösning. Kan växlas direkt."
+  },
+  {
+    "id": 13762147,
+    "context": "#30282",
+    "source": "Full",
+    "target": "Full"
+  },
+  {
+    "id": 13762148,
+    "context": "#30283",
+    "source": "Half",
+    "target": "Halv"
+  },
+  {
+    "id": 13762149,
+    "context": "#30284",
+    "source": "Overrides the peak brightness the frontend reports. 'Display' takes the peak the panel itself reports, when the frontend knows it. ACES 2.0's tone scale is parameterised by this single number and rebuilds when it moves, so it retargets the whole transform rather than just scaling the output - mid grey lands on 10.0 nits at a 100 nit peak, 14.5 at 1000 and 17.8 at 10000, with the roll-off adjusting to match. Leave on Auto unless the frontend reports nothing, in which case it falls back to 1000, or unless your display's real peak differs from what it claims. Only the full ACES 2.0 transform uses it; the other roll-offs have no notion of an absolute peak. HDR10 output only: the 24-bit tone-mapped mode fixes the display at the 100-nit SDR reference.",
+    "target": "Åsidosätter den maximala ljusstyrka som gränssnittet rapporterar. 'Display' använder panelens egen rapporterade topp när gränssnittet känner till den. Tonkurvan i ACES 2.0 parametriseras av detta enda tal och byggs om när det ändras. Därmed anpassas hela transformen, inte bara utmatningens skala. Mellangrått hamnar på 10,0 nit vid en topp på 100 nit, 14,5 vid 1 000 och 17,8 vid 10 000, med en motsvarande justering av högdageravtoningen. Låt Auto vara valt om inte gränssnittet saknar rapportering, då används 1 000, eller om skärmens verkliga topp skiljer sig från den rapporterade. Bara den fullständiga ACES 2.0-transformen använder värdet. Övriga avtoningar saknar absolut toppvärde. Endast HDR10-utmatning berörs. Läget med 24-bitars tonmappning låser skärmen till SDR-referensen 100 nit."
+  },
+  {
+    "id": 13762150,
+    "context": "#30285",
+    "source": "Display (the panel's reported peak)",
+    "target": "Skärm (panelens rapporterade toppvärde)"
+  },
+  {
+    "id": 13762151,
+    "context": "#30286",
+    "source": "Which gamut the full ACES 2.0 transform compresses colour toward. Its gamut compression works by pulling out-of-range colour onto a boundary, so the boundary should be the one the display actually has. 'Auto' takes the display's own primaries when the frontend reports them (from its EDID or the platform), else P3-D65. Most HDR displays are close to P3, which covers about 72% of Rec.2020 - leaving this at Rec.2020 on such a panel means the compression stops short and the panel clips the difference itself, which is the harsh clipping the transform exists to avoid. Rec.709 is for an SDR-gamut display. Only affects the full transform; no other roll-off has a gamut to limit to.",
+    "target": "Vilket färgomfång den fullständiga ACES 2.0-transformen komprimerar färgerna mot. Färgomfångskomprimeringen drar färger utanför gränsen till en gränsyta, så den bör motsvara skärmens verkliga omfång. 'Auto' använder skärmens egna primärfärger när gränssnittet rapporterar dem (från EDID eller plattformen), annars P3-D65. De flesta HDR-skärmar ligger nära P3, som täcker cirka 72 % av Rec.2020. Om Rec.2020 väljs för en sådan panel stannar komprimeringen för tidigt och panelen klipper själv bort skillnaden, vilket ger den hårda klippning som transformen ska undvika. Rec.709 är avsett för en skärm med SDR-omfång. Påverkar endast den fullständiga transformen. Övriga avtoningar har inget färgomfång att begränsa till."
+  },
+  {
+    "id": 13762152,
+    "context": "#30287",
+    "source": "Auto (the display's, else P3-D65)",
+    "target": "Auto (skärmens, annars P3-D65)"
+  }
+]
