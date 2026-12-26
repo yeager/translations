@@ -12270,7 +12270,9 @@
     "source": {
       "other": ":file:`polygons.shp` into ``region``"
     },
-    "old": {},
+    "old": {
+      "other": ":file:`polygons.shp` till ``region``"
+    },
     "readback": {
       "other": ":file:`polygons.shp` till ``region``"
     }
@@ -12280,9 +12282,11 @@
     "source": {
       "other": "Load these three database layers into QGIS via the :guilabel:`Add PostGIS Layers` dialog, as usual. When you open their attribute tables, you'll note that they have both an ``id`` field and a ``gid`` field created by the PostGIS import."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Läs in de tre databaslagren i QGIS via dialogrutan :guilabel:`Add PostGIS Layers` som vanligt. När du öppnar attributtabellerna ser du att de har både ett fält med namnet ``id`` och ett fält med namnet ``gid`` som skapades vid PostGIS-importen."
+    },
+    "readback": {
+      "other": "Läs som vanligt in de tre databaslagren i QGIS via dialogrutan :guilabel:`Add PostGIS Layers`. När du öppnar attributtabellerna ser du både ett ``id``-fält och ett ``gid``-fält som skapades vid PostGIS-importen."
     }
   },
   {
@@ -12290,9 +12294,11 @@
     "source": {
       "other": "In this query, the original buffer view is used as any other table would be. It is given the alias ``a``, and its geometry field, ``a.geom``, is used to select any polygon in the ``region`` table (alias ``b``) that intersects it. However, Hokkaido itself is excluded from this select statement, because we don't want it; we only want the regions adjoining it."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "I den här frågan används den ursprungliga buffertvyn som vilken annan tabell som helst. Den får aliaset ``a``, och dess geometrifält ``a.geom`` används för att välja alla polygoner i tabellen ``region`` (alias ``b``) som skär den. Hokkaido självt utesluts dock från urvalet eftersom vi bara vill ha regionerna som gränsar till det."
+    },
+    "readback": {
+      "other": "I den här frågan används den ursprungliga buffertvyn som vilken annan tabell som helst. Den får aliaset ``a`` och dess geometrifält, ``a.geom``, används för att välja de polygoner i tabellen ``region`` (alias ``b``) som skär den. Hokkaido självt utesluts från select-satsen eftersom vi bara vill ha de angränsande regionerna."
     }
   },
   {
@@ -123749,6 +123755,42 @@
     },
     "readback": {
       "other": "Kom ihåg att installera PostGIS-tilläggen:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b56259c98f7c02186967998f5634b271:s:6513cb85a605c430a8c6c06f9d658a95:l:sv",
+    "source": {
+      "other": "We'll demo some of these select statements by creating views from them, so that you can open them in QGIS and see the results."
+    },
+    "old": {
+      "other": "Vi kommer att demonstrera några av dessa select statements genom att skapa vyer från dem, så att du kan öppna dem i QGIS och se resultatet."
+    },
+    "readback": {
+      "other": "Vi demonstrerar några av dessa select-satser genom att skapa vyer från dem, så att du kan öppna dem i QGIS och se resultaten."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b56259c98f7c02186967998f5634b271:s:c324a5537db89b1a0962db7fd8d4d85a:l:sv",
+    "source": {
+      "other": "Get all the buildings in the KwaZulu region:"
+    },
+    "old": {
+      "other": "Få tag på alla byggnader i KwaZulu-regionen:"
+    },
+    "readback": {
+      "other": "Hämta alla byggnader i KwaZulu-regionen:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:b56259c98f7c02186967998f5634b271:s:e5195520187525d5450fc4154f6a97db:l:sv",
+    "source": {
+      "other": "Note the missing region (Queensland). This may be due to a topology error. Artifacts such as this can alert us to potential problems in the data. To solve this enigma without getting caught up in the anomalies the data may have, we could use a buffer intersect instead:"
+    },
+    "old": {
+      "other": "Observera att det saknas en region (Queensland). Detta kan bero på ett topologifel. Artefakter som denna kan varna oss för potentiella problem i data. För att lösa denna gåta utan att fastna i de anomalier som data kan ha kan vi använda en buffertintersect istället:"
+    },
+    "readback": {
+      "other": "Observera att en region (Queensland) saknas. Det kan bero på ett topologifel. Sådana avvikelser kan uppmärksamma oss på möjliga problem i data. För att lösa detta utan att fastna i anomalierna kan vi i stället använda en buffert och testa vilka objekt som skär den:"
     }
   }
 ]
