@@ -990,6 +990,22 @@ msgstr ""
 msgid "The name of the webserver directory where exported files can be saved."
 msgstr "Namnet på katalogen på webbservern där exporterade filer kan sparas."
 
+#: ../phpmyadmin/docs/config.rst:3453
+msgid ""
+"The name of the directory where temporary files can be stored. It is used "
+"for several purposes, currently:"
+msgstr ""
+"Namnet på katalogen där tillfälliga filer kan lagras. Den används för flera "
+"ändamål, för närvarande:"
+
+#: ../phpmyadmin/docs/config.rst:3458
+msgid ""
+"To work around limitations of ``open_basedir`` for uploaded files, see "
+":ref:`faq1_11`."
+msgstr ""
+"Om du vill kringgå begränsningar i ``open_basedir`` för uppladdade filer, se"
+" :ref:`faq1_11`."
+
 #: ../phpmyadmin/docs/config.rst:3598
 msgid "The default value was lowered to 50000 for performance reasons."
 msgstr "Standardvärdet sänktes till 50000 av prestandaskäl."
@@ -7638,6 +7654,18 @@ msgstr ""
 msgid "Security policy"
 msgstr "Säkerhetspolicy"
 
+#: ../phpmyadmin/docs/security.rst:4
+msgid ""
+"The phpMyAdmin developer team is putting lot of effort to make phpMyAdmin as"
+" secure as possible. But still web application like phpMyAdmin can be "
+"vulnerable to a number of attacks and new ways to exploit are still being "
+"explored."
+msgstr ""
+"Utvecklingsteamet lägger ner mycket arbete på att göra phpMyAdmin så säkert "
+"som möjligt. En webbapplikation som phpMyAdmin kan ändå vara sårbar för "
+"flera slags angrepp, och nya sätt att utnyttja sårbarheter utforskas "
+"ständigt."
+
 #: ../phpmyadmin/docs/security.rst:16
 msgid "Typical vulnerabilities"
 msgstr "Vanliga sårbarheter"
@@ -7646,9 +7674,71 @@ msgstr "Vanliga sårbarheter"
 msgid "Cross-site scripting (XSS)"
 msgstr "Skriptinjektion mellan webbplatser (XSS)"
 
+#: ../phpmyadmin/docs/security.rst:25
+msgid ""
+"When phpMyAdmin shows a piece of user data, e.g. something inside a user's "
+"database, all html special chars have to be escaped. When this escaping is "
+"missing somewhere a malicious user might fill a database with specially "
+"crafted content to trick an other user of that database into executing "
+"something. This could for example be a piece of JavaScript code that would "
+"do any number of nasty things."
+msgstr ""
+"När phpMyAdmin visar användardata, till exempel innehåll i en användares "
+"databas, måste alla specialtecken i HTML kodas om. Om detta saknas "
+"någonstans kan en illvillig användare fylla databasen med särskilt utformat "
+"innehåll för att lura en annan användare av databasen att köra något. Det "
+"kan till exempel vara JavaScript-kod som gör olika slags skada."
+
+#: ../phpmyadmin/docs/security.rst:32
+msgid ""
+"phpMyAdmin tries to escape all userdata before it is rendered into html for "
+"the browser."
+msgstr ""
+"phpMyAdmin försöker koda om alla användardata innan de återges som HTML för "
+"webbläsaren."
+
+#: ../phpmyadmin/docs/security.rst:37
+msgid ""
+"`Cross-site scripting on Wikipedia <https://en.wikipedia.org/wiki/Cross-"
+"site_scripting>`_"
+msgstr ""
+"`Cross-site scripting på Wikipedia <https://en.wikipedia.org/wiki/Cross-"
+"site_scripting>`_"
+
 #: ../phpmyadmin/docs/security.rst:40
 msgid "Cross-site request forgery (CSRF)"
 msgstr "Förfalskning av förfrågningar mellan webbplatser (CSRF)"
+
+#: ../phpmyadmin/docs/security.rst:42
+msgid ""
+"An attacker would trick a phpMyAdmin user into clicking on a link to provoke"
+" some action in phpMyAdmin. This link could either be sent via email or some"
+" random website. If successful this the attacker would be able to perform "
+"some action with the users privileges."
+msgstr ""
+"En angripare skulle kunna lura en phpMyAdmin-användare att klicka på en länk"
+" för att utlösa en åtgärd i phpMyAdmin. Länken kan skickas via e-post eller "
+"visas på en webbplats. Om angreppet lyckas kan angriparen utföra en åtgärd "
+"med användarens behörigheter."
+
+#: ../phpmyadmin/docs/security.rst:47
+msgid ""
+"To mitigate this phpMyAdmin requires a token to be sent on sensitive "
+"requests. The idea is that an attacker does not poses the currently valid "
+"token to include in the presented link."
+msgstr ""
+"För att motverka detta kräver phpMyAdmin att en token skickas med känsliga "
+"begäranden. Tanken är att en angripare inte har den aktuella giltiga token "
+"som behövs i länken."
+
+#: ../phpmyadmin/docs/security.rst:51
+msgid ""
+"The token is regenerated for every login, so it's generally valid only for "
+"limited time, what makes it harder for attacker to obtain valid one."
+msgstr ""
+"En ny token skapas vid varje inloggning. Den är därför vanligtvis bara "
+"giltig en begränsad tid, vilket gör det svårare för en angripare att få tag "
+"på en giltig token."
 
 #: ../phpmyadmin/docs/security.rst:59
 msgid "SQL injection"
@@ -7682,6 +7772,41 @@ msgid ""
 msgstr ""
 "Du kan klona den aktuella källkoden för phpMyAdmin från "
 "``https://github.com/phpmyadmin/phpmyadmin.git``:"
+
+#: ../phpmyadmin/docs/setup.rst:109
+msgid ""
+"If you do not intend to develop, you can skip the installation of developer "
+"tools by invoking:"
+msgstr ""
+"Om du inte tänker utveckla programmet kan du hoppa över installationen av "
+"utvecklingsverktygen genom att köra:"
+
+#: ../phpmyadmin/docs/setup.rst:127
+msgid ""
+"You can install phpMyAdmin using the `Composer tool`_, since 4.7.0 the "
+"releases are automatically mirrored to the default `Packagist`_ repository."
+msgstr ""
+"Du kan installera phpMyAdmin med verktyget `Composer tool`_. Sedan version "
+"4.7.0 speglas utgåvorna automatiskt till standardarkivet `Packagist`_."
+
+#: ../phpmyadmin/docs/setup.rst:132
+msgid ""
+"The content of the Composer repository is automatically generated separately"
+" from the releases, so the content doesn't have to be 100% same as when you "
+"download the tarball. There should be no functional differences though."
+msgstr ""
+"Innehållet i Composer-arkivet genereras automatiskt och separat från "
+"utgåvorna. Det behöver därför inte vara helt identiskt med innehållet i den "
+"hämtade tar-filen. Det bör dock inte finnas några funktionella skillnader."
+
+#: ../phpmyadmin/docs/setup.rst:143
+msgid ""
+"Alternatively you can use our own composer repository, which contains the "
+"release tarballs and is available at "
+"<https://www.phpmyadmin.net/packages.json>:"
+msgstr ""
+"Du kan också använda vårt eget Composer-arkiv, som innehåller utgåvornas "
+"tar-filer och finns på <https://www.phpmyadmin.net/packages.json>:"
 
 # e84fd0cd192748b6ab8fd53f694b0e82
 #: ../phpmyadmin/docs/setup.rst:173
@@ -7789,6 +7914,16 @@ msgstr ""
 "Katalog där PHP-sessionerna lagras. Du kan behöva dela den, till exempel när"
 " du använder :ref:`auth_signon`."
 
+#: ../phpmyadmin/docs/setup.rst:499
+msgid ""
+"Directory where phpMyAdmin looks for themes. By default only those shipped "
+"with phpMyAdmin are included, but you can include additional phpMyAdmin "
+"themes (see :ref:`themes`) by using Docker volumes."
+msgstr ""
+"Katalog där phpMyAdmin söker efter teman. Som standard ingår bara de teman "
+"som följer med phpMyAdmin, men du kan lägga till fler teman (se "
+":ref:`themes`) med Docker-volymer."
+
 #: ../phpmyadmin/docs/setup.rst:504
 msgid "Docker Examples"
 msgstr "Docker-exempel"
@@ -7801,10 +7936,28 @@ msgstr "Köra med ytterligare konfiguration:"
 msgid "Running with additional themes:"
 msgstr "Köra med ytterligare teman:"
 
+#: ../phpmyadmin/docs/setup.rst:556
+msgid ""
+"You can use an external file to customize phpMyAdmin configuration and pass "
+"it using the volumes directive:"
+msgstr ""
+"Du kan använda en extern fil för att anpassa phpMyAdmins konfiguration och "
+"skicka med den med direktivet volumes:"
+
 # 678878647da8497396dcff91f5f33cee
 #: ../phpmyadmin/docs/setup.rst:577
 msgid "Running behind haproxy in a subdirectory"
 msgstr "Köra bakom haproxy i en underkatalog"
+
+#: ../phpmyadmin/docs/setup.rst:579
+msgid ""
+"When you want to expose phpMyAdmin running in a Docker container in a "
+"subdirectory, you need to rewrite the request path in the server proxying "
+"the requests."
+msgstr ""
+"Om du vill exponera phpMyAdmin som körs i en Docker-behållare i en "
+"underkatalog måste servern som proxyförmedlar begärandena skriva om begärans"
+" sökväg."
 
 # cbc064c915bc45bb929b10470877ccb5
 #: ../phpmyadmin/docs/setup.rst:631
@@ -8109,6 +8262,14 @@ msgstr ""
 "sökvägar röjs och att sårbarheter för skriptinjektion utnyttjas i koden. I "
 "Apache görs detta ofta med en :term:`.htaccess`-fil i dessa kataloger."
 
+#: ../phpmyadmin/docs/setup.rst:1241
+msgid ""
+"Deny access to temporary files, see :config:option:`$cfg['TempDir']` (if "
+"that is placed inside your web root, see also :ref:`web-dirs`."
+msgstr ""
+"Neka åtkomst till tillfälliga filer, se :config:option:`$cfg['TempDir']` (om"
+" katalogen ligger i webbrotens katalogträd, se även :ref:`web-dirs`)."
+
 #: ../phpmyadmin/docs/setup.rst:1247
 msgid ""
 "In case you don't want all MySQL users to be able to access phpMyAdmin, you "
@@ -8223,6 +8384,24 @@ msgstr "För att skapa ett tema"
 msgid "Theme metadata"
 msgstr "Temats metadata"
 
+#: ../phpmyadmin/docs/themes.rst:40
+msgid ""
+"Before 4.8.0 the theme metadata was passed in the :file:`info.inc.php` file."
+" It has been replaced by :file:`theme.json` to allow easier parsing (without"
+" need to handle PHP code) and to support additional features."
+msgstr ""
+"Före version 4.8.0 angavs temats metadata i :file:`info.inc.php`. Filen har "
+"ersatts av :file:`theme.json` för att underlätta tolkningen utan att PHP-kod"
+" behöver hanteras och för att stödja fler funktioner."
+
+#: ../phpmyadmin/docs/themes.rst:44
+msgid ""
+"In theme directory there is file :file:`theme.json` which contains theme "
+"metadata. Currently it consists of:"
+msgstr ""
+"I temakatalogen finns filen :file:`theme.json` med temats metadata. Den "
+"består för närvarande av:"
+
 #: ../phpmyadmin/docs/themes.rst:49
 msgid "Display name of the theme."
 msgstr "Temats visningsnamn."
@@ -8234,6 +8413,16 @@ msgstr "Namnet på temats upphovsperson."
 #: ../phpmyadmin/docs/themes.rst:96
 msgid "Sharing images"
 msgstr "Dela bilder"
+
+#: ../phpmyadmin/docs/themes.rst:98
+msgid ""
+"If you do not want to use your own symbols and buttons, remove the directory"
+" \"img\" in \"your\\_theme\\_name\". phpMyAdmin will use the default icons "
+"and buttons (from the system-theme ``pmahomme``)."
+msgstr ""
+"Om du inte vill använda egna symboler och knappar tar du bort katalogen "
+"\"img\" i \"your\\_theme\\_name\". phpMyAdmin använder då standardikonerna "
+"och standardknapparna från systemtemat ``pmahomme``."
 
 #: ../phpmyadmin/docs/transformations.rst:42
 msgid ""
