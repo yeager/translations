@@ -1,49 +1,3 @@
-Tuya-entiteten `{entity}` är föråldrad och har ersatts av en ny ventilentitet.
-Uppdatera dina instrumentpaneler, automatiseringar och skript. Inaktivera `{entity}` och ladda om integrationen eller starta om Home Assistant för att åtgärda problemet.
-Åtgärden `{action}` är föråldrad och kommer att tas bort i en framtida version.
-
-Uppdatera dina automatiseringar och skript så att de använder aviseringsentiteterna med åtgärden `{new_action_1}` eller `{new_action_2}` i stället.
-
-## Exempel på en automation med åtgärden `{new_action_1}`:
-
-{example_yaml_1}
-
-## Exempel på en automation med åtgärden `{new_action_2}`:
-
-{example_yaml_2}
-Åtgärden `device_tracker.see` är föråldrad och kommer att tas bort i Home Assistant Core 2027.5.
-
-Använd en [mallbaserad enhetsspårare]({docs_url}). Ta sedan bort åtgärden från dina automatiseringar och skript och välj **Skicka** för att stänga problemet.
-Åtgärden `{action}` är föråldrad och tas bort i en framtida version.
-
-Uppdatera dina automatiseringar och skript så att de i stället använder aviseringsentiteterna med åtgärden `{new_action_1}` eller `{new_action_2}`.
-
-## Exempel på automation med åtgärden `{new_action_1}`:
-
-{example_yaml_1}
-
-## Exempel på automation med åtgärden `{new_action_2}`:
-
-{example_yaml_2}
-Åtgärden `{action}` är föråldrad och tas bort i en kommande version. Använd i stället åtgärden `{replacement}` för dina att göra-listor i Remember The Milk och uppdatera automatiseringar och skript som använder `{action}`.
-Sensorn `{entity_id}` ({entity_name}) är föråldrad och har ersatts av sensorn **Automatisk avstängning**, som visar den inställda tiden till automatisk avstängning.
-
-Uppdatera eventuella instrumentpaneler, mallar, automatiseringar och skript så att de använder den nya sensorn. Inaktivera sedan `{entity_id}` för att ta bort den.
-Sensorn `{entity_id}` ({entity_name}) är föråldrad och har ersatts av sensorn **Automatisk avstängning**, som visar den inställda tiden till automatisk avstängning.
-
-Den används fortfarande i följande automatiseringar eller skript:
-{items}
-
-Uppdatera dem så att de använder den nya sensorn. Inaktivera sedan `{entity_id}` för att ta bort den.
-Sensorn `{entity_id}` ({entity_name}) är föråldrad och har ersatts av sensorn **Avstängningstid**, som visar när enheten stängs av.
-
-Uppdatera eventuella instrumentpaneler, mallar, automatiseringar och skript så att de använder den nya sensorn. Inaktivera sedan `{entity_id}` för att ta bort den.
-Sensorn `{entity_id}` ({entity_name}) är föråldrad och har ersatts av sensorn **Avstängningstid**, som visar när enheten stängs av.
-
-Den används fortfarande i följande automatiseringar eller skript:
-{items}
-
-Uppdatera dem så att de använder den nya sensorn. Inaktivera sedan `{entity_id}` för att ta bort den.
 Åtgärden `lifx.effect_sky` och effekten `effect_sky` i `light.turn_on` är föråldrade och tas bort i Home Assistant 2027.7.0. Varje himmelstyp har nu en egen åtgärd och effekt: `effect_clouds`, `effect_sunrise` och `effect_sunset`.
 
 Det senaste anropet använde himmelstypen {sky_type}, så den kan ersättas med `{replacement}`. Alternativen skiljer sig från Sky-effektens. Välj **Läs mer** för att se dem innan du uppdaterar automatiseringar och skript som använder Sky-effekten. Det här problemet visas igen varje gång åtgärden körs.
@@ -113,18 +67,9 @@ Alternativen `scan_interval` och `location_idx` importerades inte eftersom de in
 Händelsen `smartthings.button` är föråldrad och kommer att tas bort. Något i Home Assistant, till exempel en automation, lyssnar på den här händelsen.
 
 Uppdatera dina automatiseringar så att de i stället använder händelseentiteterna för SmartThings-knapparna. Problemet åtgärdas vid nästa omstart eller knapptryckning efter att inget längre lyssnar på händelsen.
-Det går inte att slå på {entity} eftersom ingen automatisering är konfigurerad för den.
 En automatisering, ett skript eller någon annan åtgärd ställer in `white` till ett tal i en `light.turn_on`-åtgärd. Att ange ett tal för `white` är föråldrat och kommer att sluta fungera i Home Assistant 2027.7.0.
 
 Ställ in `white` till `true` och ställ istället in nivån med `brightness` eller `brightness_pct`. Starta sedan om Home Assistant för att åtgärda detta problem.
-Fler än {max_routes} Waze Travel Time-poster hämtar automatiskt uppdateringar. Om du uppdaterar alla dessa rutter samtidigt överskrids gränsen för hur många anrop som får göras under en tvåtimmarsperiod, vilket kan leda till att Waze blockerar uppdateringar.
-
-Minska antalet rutter som uppdateras automatiskt genom att ta bort poster du inte längre behöver eller inaktivera automatisk hämtning för vissa poster:
-1. Gå till Inställningar > Enheter och tjänster och leta reda på Waze Travel Time-posten.
-2. Öppna postens meny, välj Systemalternativ och inaktivera automatisk hämtning.
-3. Använd åtgärden `homeassistant.update_entity` i en automatisering för att uppdatera rutterna endast vid behov.
-
-Varningen försvinner när högst {max_routes} rutter hämtas automatiskt. Manuella uppdateringar och andra begäranden från din offentliga IP-adress kan fortfarande överskrida gränsen.
 YAML-konfiguration av {integration_title} tas bort.
 
 Din befintliga YAML-konfiguration har importerats automatiskt till användargränssnittet.
