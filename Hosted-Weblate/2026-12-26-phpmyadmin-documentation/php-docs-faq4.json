@@ -1,0 +1,22 @@
+{
+"572322":"Försök sätta :config:option:`$cfg['OBGzip']` till ``false`` i phpMyAdmins konfigurationsfil. Ibland hjälper det. Kontrollera också versionsnumret för PHP. Om det innehåller ”b” eller ”alpha” kör du en testversion. Uppgradera till en stabil version.",
+"572323":"2.5 Varje gång jag vill infoga eller ändra en rad eller ta bort en databas eller tabell visas ett 404-fel (sidan hittades inte), eller så ombeds jag logga in igen vid HTTP- eller cookieautentisering. Vad är fel?",
+"572325":"2.6 Jag får felet ”Access denied for user: 'root@localhost' (Using password: YES)” när jag försöker nå en MySQL-server på en värd vars port vidarebefordras till min localhost.",
+"572326":"När du använder en port på localhost som vidarebefordras till en annan värd löser MySQL inte localhost som väntat. Erik Wasser förklarar lösningen. Om värden är ”localhost” försöker MySQL, även kommandoradsverktyget :command:`mysql`, alltid använda en socketanslutning för att det går snabbare. Det fungerar inte med den här portvidarebefordringen. Ange ”127.0.0.1” som värdnamn så använder MySQL en :term:`TCP`-anslutning.",
+"572341":"Försök lämna direktivet :config:option:`$cfg['PmaAbsoluteUri']` tomt i :file:`config.inc.php`. Se även :ref:`faq4_7`.",
+"572343":"Om du använder Hardened PHP med ini-direktivet ``varfilter.max_request_variables`` satt till standardvärdet (200) eller ett annat lågt värde kan du få det här felet om tabellen har många kolumner. Justera inställningen därefter. (Tack till Klaus Dorninger för tipset.)",
+"572344":"För direktivet ``arg_separator.input`` i :file:`php.ini` orsakar värdet \";\" det här felet. Ersätt det med \"&;\".",
+"572354":"Detta beror på autentiseringsmekanismen (protokollet) som phpMyAdmin använder. För att kringgå problemet stänger du alla öppna webbläsarfönster och går sedan tillbaka till phpMyAdmin. Då bör du kunna logga in igen.",
+"572360":"Problemet är att äldre versioner av ``mysqldump`` skapade ogiltiga kommentarer som denna:",
+"572361":"Den ogiltiga delen av koden är den horisontella streckraden som förekommer en gång i varje dump skapad med mysqldump. Om du vill köra dumpen måste du göra den giltig för MySQL. Lägg till ett blanksteg efter radens två första bindestreck eller ett # före dem: ``-- -------------------------------------------------------`` eller ``#---------------------------------------------------------``",
+"572378":"Mina tester med MySQL 5.1.49 visar att API:et inte godtar den här syntaxen för kommandot USE.",
+"572380":"Detta har varit en känd begränsning i phpMyAdmin från början och kommer sannolikt inte att lösas framöver.",
+"572385":"Det finns inget tillförlitligt sätt att skilja tabeller åt i :term:`CSV`-format. Tills vidare måste du dela upp :term:`CSV`-filer som innehåller flera tabeller.",
+"572389":"Vid något tillfälle ändrades teckenuppsättningen som används för bokmärkesinnehåll. Det är bättre att skapa om bokmärket i den nyare versionen av phpMyAdmin.",
+"572392":"Sedan version 2.0.3 kan du sätta upp en central kopia av phpMyAdmin för alla användare. Utvecklingen av funktionen sponsrades av NetCologne GmbH. Detta kräver korrekt konfigurerad användarhantering i MySQL och :term:`HTTP`- eller cookieautentisering i phpMyAdmin.",
+"572394":"Det beror på systemet. Om andra inte kan komma åt servern räcker det att använda webbserverns inbyggda katalogskydd, exempelvis :term:`.htaccess`-filer med Apache. Om andra har telnetåtkomst till servern bör du använda phpMyAdmins :term:`HTTP`- eller cookieautentisering.",
+"572397":"Alla phpMyAdmin-filer bör få ägaren med chown -R phpmy.apache, där phpmy är en användare vars lösenord bara du känner till och apache är gruppen som Apache körs under.",
+"572400":"Kontrollera :file:`php.ini` eller be systemadministratören göra det. ``include_path`` måste innehålla \".\" någonstans, och ``open_basedir``, om det används, måste innehålla \".\" och \"./lang\" för att phpMyAdmin ska fungera normalt.",
+"572405":"Du har redan konfigurerat en säkerhetsmekanism för phpMyAdmin-katalogen, exempelvis en :term:`.htaccess`-fil. Den skulle störa phpMyAdmins autentisering, så ta bort den.",
+"572409":"Om du har befintliga regler från en gammal :term:`.htaccess`-fil kan du använda dem och lägga till ett användarnamn mellan strängarna ``'deny'``/``'allow'`` och ``'from'``. Jokertecknet ``'%'`` för användarnamn är till stor hjälp om installationen lämpar sig för det. Lägg sedan till de uppdaterade raderna i arrayen :config:option:`$cfg['Servers'][$i]['AllowDeny']['rules']`."
+}

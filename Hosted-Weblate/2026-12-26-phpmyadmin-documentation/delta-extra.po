@@ -1575,6 +1575,60 @@ msgstr ""
 "2.4 Ingenting visas i webbläsaren när jag försöker köra phpMyAdmin. Vad kan "
 "jag göra?"
 
+# 8c520bca218b40af8bb44793abf78c81
+#: ../phpmyadmin/docs/faq.rst:818
+msgid ""
+"Try to set the :config:option:`$cfg['OBGzip']` directive to ``false`` in the"
+" phpMyAdmin configuration file. It helps sometime. Also have a look at your "
+"PHP version number: if it contains \"b\" or \"alpha\" it means you're "
+"running a testing version of PHP. That's not a so good idea, please upgrade "
+"to a plain revision."
+msgstr ""
+"Försök sätta :config:option:`$cfg['OBGzip']` till ``false`` i phpMyAdmins "
+"konfigurationsfil. Ibland hjälper det. Kontrollera också versionsnumret för "
+"PHP. Om det innehåller ”b” eller ”alpha” kör du en testversion. Uppgradera "
+"till en stabil version."
+
+# 4cc318346479477e85a33c577b53ec4a
+#: ../phpmyadmin/docs/faq.rst:827
+msgid ""
+"2.5 Each time I want to insert or change a row or drop a database or a "
+"table, an error 404 (page not found) is displayed or, with HTTP or cookie "
+"authentication, I'm asked to log in again. What's wrong?"
+msgstr ""
+"2.5 Varje gång jag vill infoga eller ändra en rad eller ta bort en databas "
+"eller tabell visas ett 404-fel (sidan hittades inte), eller så ombeds jag "
+"logga in igen vid HTTP- eller cookieautentisering. Vad är fel?"
+
+# 974dc07cbc09437fa95239c21669c07b
+#: ../phpmyadmin/docs/faq.rst:838
+msgid ""
+"2.6 I get an \"Access denied for user: 'root@localhost' (Using password: "
+"YES)\"-error when trying to access a MySQL-Server on a host which is port-"
+"forwarded for my localhost."
+msgstr ""
+"2.6 Jag får felet ”Access denied for user: 'root@localhost' (Using password:"
+" YES)” när jag försöker nå en MySQL-server på en värd vars port "
+"vidarebefordras till min localhost."
+
+# 830adcc855cb452ca54adf138c21d369
+#: ../phpmyadmin/docs/faq.rst:840
+msgid ""
+"When you are using a port on your localhost, which you redirect via port-"
+"forwarding to another host, MySQL is not resolving the localhost as "
+"expected. Erik Wasser explains: The solution is: if your host is "
+"\"localhost\" MySQL (the command line tool :command:`mysql` as well) always "
+"tries to use the socket connection for speeding up things. And that doesn't "
+"work in this configuration with port forwarding. If you enter \"127.0.0.1\" "
+"as hostname, everything is right and MySQL uses the :term:`TCP` connection."
+msgstr ""
+"När du använder en port på localhost som vidarebefordras till en annan värd "
+"löser MySQL inte localhost som väntat. Erik Wasser förklarar lösningen. Om "
+"värden är ”localhost” försöker MySQL, även kommandoradsverktyget "
+":command:`mysql`, alltid använda en socketanslutning för att det går "
+"snabbare. Det fungerar inte med den här portvidarebefordringen. Ange "
+"”127.0.0.1” som värdnamn så använder MySQL en :term:`TCP`-anslutning."
+
 # 9a4803351de24aa6a4f89e66b1709114
 #: ../phpmyadmin/docs/faq.rst:852
 msgid "2.7 Using and creating themes"
@@ -1588,6 +1642,38 @@ msgstr "2.8 Jag får felmeddelanden om saknade parametrar. Vad kan jag göra?"
 #: ../phpmyadmin/docs/faq.rst:861
 msgid "Here are a few points to check:"
 msgstr "Här är några saker att kontrollera:"
+
+# 32dbf2ebbcad463ea6a14a945d8d9c36
+#: ../phpmyadmin/docs/faq.rst:863
+msgid ""
+"In :file:`config.inc.php`, try to leave the "
+":config:option:`$cfg['PmaAbsoluteUri']` directive empty. See also "
+":ref:`faq4_7`."
+msgstr ""
+"Försök lämna direktivet :config:option:`$cfg['PmaAbsoluteUri']` tomt i "
+":file:`config.inc.php`. Se även :ref:`faq4_7`."
+
+# 71068a26f74e4a8896debfb1a37142a6
+#: ../phpmyadmin/docs/faq.rst:867
+msgid ""
+"If you are using Hardened PHP with the ini directive "
+"``varfilter.max_request_variables`` set to the default (200) or another low "
+"value, you could get this error if your table has a high number of columns. "
+"Adjust this setting accordingly. (Thanks to Klaus Dorninger for the hint)."
+msgstr ""
+"Om du använder Hardened PHP med ini-direktivet "
+"``varfilter.max_request_variables`` satt till standardvärdet (200) eller ett"
+" annat lågt värde kan du få det här felet om tabellen har många kolumner. "
+"Justera inställningen därefter. (Tack till Klaus Dorninger för tipset.)"
+
+# 7e6f94afca6349ecbdae3a32f264a9a3
+#: ../phpmyadmin/docs/faq.rst:872
+msgid ""
+"In the :file:`php.ini` directive ``arg_separator.input``, a value of \";\" "
+"will cause this error. Replace it with \"&;\"."
+msgstr ""
+"För direktivet ``arg_separator.input`` i :file:`php.ini` orsakar värdet "
+"\";\" det här felet. Ersätt det med \"&;\"."
 
 # d4fcadeceffb40a98a9ae062f0c563e6
 #: ../phpmyadmin/docs/faq.rst:883
@@ -1606,6 +1692,16 @@ msgid ""
 msgstr ""
 "3.1 När HTTP-autentisering används kan en användare som loggat ut inte logga"
 " in igen med samma användarnamn."
+
+#: ../phpmyadmin/docs/faq.rst:933
+msgid ""
+"This is related to the authentication mechanism (protocol) used by "
+"phpMyAdmin. To bypass this problem: just close all the opened browser "
+"windows and then go back to phpMyAdmin. You should be able to log in again."
+msgstr ""
+"Detta beror på autentiseringsmekanismen (protokollet) som phpMyAdmin "
+"använder. För att kringgå problemet stänger du alla öppna webbläsarfönster "
+"och går sedan tillbaka till phpMyAdmin. Då bör du kunna logga in igen."
 
 # e87d789915264c068f2a429050283a52
 #: ../phpmyadmin/docs/faq.rst:941
@@ -1633,6 +1729,32 @@ msgid ""
 msgstr ""
 "3.4 Jag kan inte importera dumpar som jag skapat med mysqldump från MySQL-"
 "serverdistributionen."
+
+# 5f9219c6f6154c79990f27d887121832
+#: ../phpmyadmin/docs/faq.rst:961
+msgid ""
+"The problem is that older versions of ``mysqldump`` created invalid comments"
+" like this:"
+msgstr ""
+"Problemet är att äldre versioner av ``mysqldump`` skapade ogiltiga "
+"kommentarer som denna:"
+
+# 6f9ae1b217ad4c6f9b411c69c78a5fc2
+#: ../phpmyadmin/docs/faq.rst:972
+msgid ""
+"The invalid part of the code is the horizontal line made of dashes that "
+"appears once in every dump created with mysqldump. If you want to run your "
+"dump you have to turn it into valid MySQL. This means, you have to add a "
+"whitespace after the first two dashes of the line or add a # before it:  "
+"``-- -------------------------------------------------------`` or "
+"``#---------------------------------------------------------``"
+msgstr ""
+"Den ogiltiga delen av koden är den horisontella streckraden som förekommer "
+"en gång i varje dump skapad med mysqldump. Om du vill köra dumpen måste du "
+"göra den giltig för MySQL. Lägg till ett blanksteg efter radens två första "
+"bindestreck eller ett # före dem: ``-- "
+"-------------------------------------------------------`` eller "
+"``#---------------------------------------------------------``"
 
 # 7b880d9a514f4dfe98c5837af4e78342
 #: ../phpmyadmin/docs/faq.rst:982
@@ -1710,6 +1832,14 @@ msgstr ""
 "3.13 Jag får ett fel när jag anger ``USE`` följt av ett databasnamn som "
 "innehåller bindestreck."
 
+#: ../phpmyadmin/docs/faq.rst:1069
+msgid ""
+"The tests I have made with MySQL 5.1.49 shows that the API does not accept "
+"this syntax for the USE command."
+msgstr ""
+"Mina tester med MySQL 5.1.49 visar att API:et inte godtar den här syntaxen "
+"för kommandot USE."
+
 # 05957b2b707640ed884bd5a460403da5
 #: ../phpmyadmin/docs/faq.rst:1075
 msgid ""
@@ -1718,6 +1848,14 @@ msgid ""
 msgstr ""
 "3.14 Jag kan inte bläddra i en tabell när jag saknar behörighet att använda "
 "SELECT på en av kolumnerna."
+
+#: ../phpmyadmin/docs/faq.rst:1077
+msgid ""
+"This has been a known limitation of phpMyAdmin since the beginning and it's "
+"not likely to be solved in the future."
+msgstr ""
+"Detta har varit en känd begränsning i phpMyAdmin från början och kommer "
+"sannolikt inte att lösas framöver."
 
 # bda95c2fc6654806a407b6b6a4ce54bd
 #: ../phpmyadmin/docs/faq.rst:1083
@@ -1743,6 +1881,17 @@ msgstr ""
 "3.18 När jag importerar en CSV-fil som innehåller flera tabeller slås de "
 "ihop till en enda tabell."
 
+# fd7fe9e4be4a4cfc8ade3e81bbbeb1ce
+#: ../phpmyadmin/docs/faq.rst:1100
+msgid ""
+"There is no reliable way to differentiate tables in :term:`CSV` format. For "
+"the time being, you will have to break apart :term:`CSV` files containing "
+"multiple tables."
+msgstr ""
+"Det finns inget tillförlitligt sätt att skilja tabeller åt i "
+":term:`CSV`-format. Tills vidare måste du dela upp :term:`CSV`-filer som "
+"innehåller flera tabeller."
+
 # d967653796314f3382d2e5ee5ce53338
 #: ../phpmyadmin/docs/faq.rst:1107
 msgid ""
@@ -1761,6 +1910,16 @@ msgstr ""
 "3.20 Efter uppgraderingen saknas vissa bokmärken eller så kan deras innehåll"
 " inte visas."
 
+# dceabb66077c4828b0b38c39a2b0dd61
+#: ../phpmyadmin/docs/faq.rst:1123
+msgid ""
+"At some point, the character set used to store bookmark content has changed."
+" It's better to recreate your bookmark from the newer phpMyAdmin version."
+msgstr ""
+"Vid något tillfälle ändrades teckenuppsättningen som används för "
+"bokmärkesinnehåll. Det är bättre att skapa om bokmärket i den nyare "
+"versionen av phpMyAdmin."
+
 # bc00024405fb4a0e8cc97bd910cb7489
 #: ../phpmyadmin/docs/faq.rst:1143
 msgid "ISPs, multi-user installations"
@@ -1775,6 +1934,19 @@ msgstr ""
 "4.1 Jag är internetleverantör. Kan jag installera en central kopia av "
 "phpMyAdmin eller måste jag installera en för varje kund?"
 
+# acef26c7bd454de7b82f0f371c51b579
+#: ../phpmyadmin/docs/faq.rst:1150
+msgid ""
+"Since version 2.0.3, you can setup a central copy of phpMyAdmin for all your"
+" users. The development of this feature was kindly sponsored by NetCologne "
+"GmbH. This requires a properly setup MySQL user management and phpMyAdmin "
+":term:`HTTP` or cookie authentication."
+msgstr ""
+"Sedan version 2.0.3 kan du sätta upp en central kopia av phpMyAdmin för alla"
+" användare. Utvecklingen av funktionen sponsrades av NetCologne GmbH. Detta "
+"kräver korrekt konfigurerad användarhantering i MySQL och :term:`HTTP`- "
+"eller cookieautentisering i phpMyAdmin."
+
 # 8378f8b8b304467bb80d269f6223680c
 #: ../phpmyadmin/docs/faq.rst:1160
 msgid ""
@@ -1782,6 +1954,20 @@ msgid ""
 "access?"
 msgstr ""
 "4.2 Vad är det bästa sättet att skydda phpMyAdmin mot obehörig åtkomst?"
+
+# 4af8f2218b6c49c19b6b33163735c3f4
+#: ../phpmyadmin/docs/faq.rst:1162
+msgid ""
+"This depends on your system. If you're running a server which cannot be "
+"accessed by other people, it's sufficient to use the directory protection "
+"bundled with your webserver (with Apache you can use :term:`.htaccess` "
+"files, for example). If other people have telnet access to your server, you "
+"should use phpMyAdmin's :term:`HTTP` or cookie authentication features."
+msgstr ""
+"Det beror på systemet. Om andra inte kan komma åt servern räcker det att "
+"använda webbserverns inbyggda katalogskydd, exempelvis "
+":term:`.htaccess`-filer med Apache. Om andra har telnetåtkomst till servern "
+"bör du använda phpMyAdmins :term:`HTTP`- eller cookieautentisering."
 
 # edba88d73e4a46e0a11c3572d1877d1d
 #: ../phpmyadmin/docs/faq.rst:1168
@@ -1792,6 +1978,16 @@ msgstr "Förslag:"
 #: ../phpmyadmin/docs/faq.rst:1170
 msgid "Your :file:`config.inc.php` file should be ``chmod 660``."
 msgstr "Filen :file:`config.inc.php` bör ha behörigheten ``chmod 660``."
+
+#: ../phpmyadmin/docs/faq.rst:1171
+msgid ""
+"All your phpMyAdmin files should be chown -R phpmy.apache, where phpmy is a "
+"user whose password is only known to you, and apache is the group under "
+"which Apache runs."
+msgstr ""
+"Alla phpMyAdmin-filer bör få ägaren med chown -R phpmy.apache, där phpmy är "
+"en användare vars lösenord bara du känner till och apache är gruppen som "
+"Apache körs under."
 
 #: ../phpmyadmin/docs/faq.rst:1174
 msgid "Follow security recommendations for PHP and your webserver."
@@ -1805,6 +2001,19 @@ msgid ""
 msgstr ""
 "4.3 Jag får fel om att en fil i */lang* eller i */libraries* inte kan "
 "inkluderas."
+
+# 8436ef33f60f45e4bcc2d553ef18bc34
+#: ../phpmyadmin/docs/faq.rst:1181
+msgid ""
+"Check :file:`php.ini`, or ask your sysadmin to check it. The "
+"``include_path`` must contain \".\" somewhere in it, and ``open_basedir``, "
+"if used, must contain \".\" and \"./lang\" to allow normal operation of "
+"phpMyAdmin."
+msgstr ""
+"Kontrollera :file:`php.ini` eller be systemadministratören göra det. "
+"``include_path`` måste innehålla \".\" någonstans, och ``open_basedir``, om "
+"det används, måste innehålla \".\" och \"./lang\" för att phpMyAdmin ska "
+"fungera normalt."
 
 # 62772ab67034404ab0497c5b56bcafc7
 #: ../phpmyadmin/docs/faq.rst:1189
@@ -1834,6 +2043,17 @@ msgstr ""
 "Användarnamnet eller lösenordet som du anger i inloggningsdialogrutan är "
 "ogiltigt."
 
+# 9898f4d3da3c40a59c60d0c89ff8f894
+#: ../phpmyadmin/docs/faq.rst:1195
+msgid ""
+"You have already setup a security mechanism for the phpMyAdmin- directory, "
+"eg. a :term:`.htaccess` file. This would interfere with phpMyAdmin's "
+"authentication, so remove it."
+msgstr ""
+"Du har redan konfigurerat en säkerhetsmekanism för phpMyAdmin-katalogen, "
+"exempelvis en :term:`.htaccess`-fil. Den skulle störa phpMyAdmins "
+"autentisering, så ta bort den."
+
 # e5ee4cf255d743cd9ed3ce5c524ffd46
 #: ../phpmyadmin/docs/faq.rst:1202
 msgid "4.5 Is it possible to let users create their own databases?"
@@ -1843,6 +2063,23 @@ msgstr "4.5 Går det att låta användare skapa sina egna databaser?"
 #: ../phpmyadmin/docs/faq.rst:1213
 msgid "4.6 How can I use the Host-based authentication additions?"
 msgstr "4.6 Hur använder jag tilläggen för värdbaserad autentisering?"
+
+# 91c36a70f7394147a6080a3fa881373a
+#: ../phpmyadmin/docs/faq.rst:1215
+msgid ""
+"If you have existing rules from an old :term:`.htaccess` file, you can take "
+"them and add a username between the ``'deny'``/``'allow'`` and ``'from'`` "
+"strings. Using the username wildcard of ``'%'`` would be a major benefit "
+"here if your installation is suited to using it. Then you can just add those"
+" updated lines into the "
+":config:option:`$cfg['Servers'][$i]['AllowDeny']['rules']` array."
+msgstr ""
+"Om du har befintliga regler från en gammal :term:`.htaccess`-fil kan du "
+"använda dem och lägga till ett användarnamn mellan strängarna "
+"``'deny'``/``'allow'`` och ``'from'``. Jokertecknet ``'%'`` för användarnamn"
+" är till stor hjälp om installationen lämpar sig för det. Lägg sedan till de"
+" uppdaterade raderna i arrayen "
+":config:option:`$cfg['Servers'][$i]['AllowDeny']['rules']`."
 
 # 94be40d9c88c441a83164a6d31ded22b
 #: ../phpmyadmin/docs/faq.rst:1241
