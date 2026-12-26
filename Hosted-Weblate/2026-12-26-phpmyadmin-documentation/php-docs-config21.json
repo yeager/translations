@@ -1,0 +1,22 @@
+{
+"14444675":"Om du till exempel vill ändra standardbeteendet för CSV-export kan du använda följande konfigurationsfil:",
+"14444678":"Du kan också använda docker-compose med docker-compose.yml från <https://github.com/phpmyadmin/docker>. Då körs phpMyAdmin med stöd för valfri server, så att du kan ange MySQL/MariaDB-servern på inloggningssidan.",
+"14444681":"Nu är filen klar att använda. Du kan granska eller redigera den i valfri textredigerare om du vill ange avancerade alternativ som installationsskriptet inte erbjuder.",
+"14444682":"Debian och Ubuntu har ändrat hur installationsskriptet aktiveras och inaktiveras så att det krävs ett enda kommando för respektive åtgärd.",
+"14444683":"Varje arkiv åtföljs av en ``.asc``-fil med dess PGP-signatur. När båda filerna finns i samma katalog kan du verifiera signaturen:",
+"14444684":"Som du ser klagar gpg på att den offentliga nyckeln är okänd. Nu bör du göra något av följande:",
+"14444685":"Detta förbättrar situationen något. Du kan nu verifiera att signaturen från den angivna nyckeln är korrekt, men du kan fortfarande inte lita på namnet i nyckeln:",
+"14444687":"Före phpMyAdmin 3.4.0 kallades detta Linked Tables Infrastructure. Namnet ändrades eftersom lagringens användningsområde utökades.",
+"14444688":"På så sätt lämnar du inga gamla eller inaktuella filer i katalogen, vilket kan få allvarliga säkerhetskonsekvenser eller orsaka olika fel.",
+"14444690":"Packa upp den nyhämtade versionen av phpMyAdmin på önskad plats, till exempel ``phpmyadmin``.",
+"14444691":"Kopiera :file:`config.inc.php` från den gamla platsen (``phpmyadmin-old``) till den nya (``phpmyadmin``).",
+"14444693":":term:`HTTP`- och cookie-autentisering rekommenderas i en **miljö med flera användare** där användarna ska få åtkomst till sina egna databaser utan att kunna ändra andras. Observera dock att MS Internet Explorer verkar ha stora problem med kakor, åtminstone till och med version 6. Även i en **miljö med en enda användare** kan du föredra :term:`HTTP`- eller cookie-läget så att användarnamnet och lösenordet inte lagras i klartext i konfigurationsfilen.",
+"14444694":":term:`HTTP`- och cookie-autentisering är säkrare. Inloggningsuppgifterna för MySQL behöver inte anges i phpMyAdmins konfigurationsfil, möjligen med undantag för :config:option:`$cfg['Servers'][$i]['controluser']`. Tänk dock på att lösenordet överförs i klartext om du inte använder HTTPS. I cookie-läget lagras lösenordet i en tillfällig kaka, krypterat med AES-algoritmen.",
+"14444695":"Därefter bör var och en av de *verkliga* användarna få en uppsättning behörigheter för vissa databaser. Normalt bör du inte ge en vanlig användare globala behörigheter om du inte förstår följderna, till exempel när du skapar en superanvändare. Så här ger du exempelvis användaren *real_user* alla behörigheter för databasen *user_base*:",
+"14444696":"Det går inte att logga ut ordentligt vid HTTP-autentisering. De flesta webbläsare minns inloggningsuppgifterna tills en annan autentisering lyckas. Därför kan du inte logga in som samma användare igen efter utloggning med den här metoden.",
+"14444697":"Det här läget är ett enkelt sätt att använda inloggningsuppgifter från ett annat program för autentisering i phpMyAdmin och därmed möjliggöra gemensam inloggning.",
+"14444698":"Du kan också använda metoden för att integrera med OpenID, som visas i :file:`examples/openid.php`:",
+"14444699":"Om du tänker överföra inloggningsuppgifterna på något annat sätt måste du skapa ett omslag i PHP som hämtar uppgifterna och ange det i :config:option:`$cfg['Servers'][$i]['SignonScript']`. Ett mycket enkelt exempel finns i :file:`examples/signon-script.php`:",
+"14444701":"Det är i allmänhet klokt att skydda en offentligt tillgänglig phpMyAdmin-installation mot robotar, eftersom de sällan har något att göra där. Använd filen ``robots.txt`` i webbserverns rotkatalog eller begränsa åtkomsten i webbserverns konfiguration. Se :ref:`faq1_42`.",
+"14444702":"Om du kör phpMyAdmin tillsammans med andra PHP-program rekommenderas i allmänhet separat sessionslagring för phpMyAdmin för att undvika möjliga sessionsbaserade angrepp. Använd :config:option:`$cfg['SessionSavePath']` för detta."
+}
