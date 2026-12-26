@@ -89618,5 +89618,161 @@
     "readback": {
       "other": "Så här lägger du till ett lager på en bestämd position:"
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:960ebbc145ee2fa3cf0638b70c189c8a:s:e21dc038091c07ed5dde164834405834:l:sv",
+    "source": {
+      "other": "In the above code, the layer id is passed (you can get it calling the :meth:`id() <qgis.core.QgsMapLayer.id>` method of the layer), but you can also pass the layer object itself."
+    },
+    "old": {
+      "other": "I koden ovan skickas lagrets id (du kan få det genom att anropa :meth:`id() <qgis.core.QgsMapLayer.id>`-metoden för lagret), men du kan också skicka själva lagerobjektet."
+    },
+    "readback": {
+      "other": "I koden ovan skickas lagrets ID. Du kan hämta det genom att anropa lagrets metod :meth:`id() <qgis.core.QgsMapLayer.id>`. Du kan också skicka själva lagerobjektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:960ebbc145ee2fa3cf0638b70c189c8a:s:6e6f633487df793b8d2b55433fb18705:l:sv",
+    "source": {
+      "other": "For a list of loaded layers and layer ids, use the :meth:`mapLayers() <qgis.core.QgsProject.mapLayers>` method:"
+    },
+    "old": {
+      "other": "För en lista över laddade lager och lager-id:n, använd metoden :meth:`mapLayers() <qgis.core.QgsProject.mapLayers>`:"
+    },
+    "readback": {
+      "other": "Använd metoden :meth:`mapLayers() <qgis.core.QgsProject.mapLayers>` för att få en lista över inlästa lager och deras ID:n:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:0b7c0688d2f2f15a08afbe683891e57b:l:sv",
+    "source": {
+      "other": "Clipping and merging raster layers"
+    },
+    "old": {
+      "other": "Klippning och sammanslagning av rasterlager"
+    },
+    "readback": {
+      "other": "Klippa och sammanfoga rasterlager"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:0e04a533a3421d8c6e5f27f3c4aa867f:l:sv",
+    "source": {
+      "other": "In this lesson we will see another example of spatial data preparation, to continue using geoalgorithms in real-world scenarios."
+    },
+    "old": {
+      "other": "I den här lektionen kommer vi att se ett annat exempel på förberedelse av spatiala data för att fortsätta använda geoalgoritmer i verkliga scenarier."
+    },
+    "readback": {
+      "other": "I den här lektionen ska vi se ytterligare ett exempel på hur spatiala data förbereds och fortsätta använda geoalgoritmer i praktiska situationer."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:ce31412674f0f1a08e3551504506bfc5:l:sv",
+    "source": {
+      "other": "For this lesson, we are going to calculate a slope layer for an area surrounding a city area, which is given in a vector layer with a single polygon. The base DEM is divided in two raster layers that, together, cover an area much larger than that around the city that we want to work with. If you open the project corresponding to this lesson, you will see something like this."
+    },
+    "old": {
+      "other": "I den här lektionen ska vi beräkna ett lutningslager för ett område som omger en stad, vilket ges i ett vektorlager med en enda polygon. DEM-basen är uppdelad i två rasterlager som tillsammans täcker ett område som är mycket större än området runt den stad som vi vill arbeta med. Om du öppnar projektet som motsvarar den här lektionen kommer du att se ungefär så här."
+    },
+    "readback": {
+      "other": "I den här lektionen ska vi beräkna ett lutningslager för ett område runt en stad. Området anges i ett vektorlager med en enda polygon. Den ursprungliga digitala höjdmodellen (DEM) är uppdelad i två rasterlager som tillsammans täcker ett mycket större område än det runt staden som vi vill arbeta med. Om du öppnar projektet för lektionen ser du ungefär följande."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:476dade1352a04beb5165cb7a5c062a7:l:sv",
+    "source": {
+      "other": "They cover an area that is too large for what we want (we are interested in a smaller region around the city center)"
+    },
+    "old": {
+      "other": "De täcker ett område som är för stort för det vi vill ha (vi är intresserade av en mindre region runt stadens centrum)"
+    },
+    "readback": {
+      "other": "De täcker ett för stort område. Vi är intresserade av ett mindre område runt stadens centrum."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:241706419d180b5cf232ed127f3e41ae:l:sv",
+    "source": {
+      "other": "They are in two different files (the city limits fall into just one single raster layer, but, as it's been said, we want some extra area around it)."
+    },
+    "old": {
+      "other": "De ligger i två olika filer (stadsgränsen ligger i ett enda rasterlager, men som sagt, vi vill ha lite extra yta runtomkring)."
+    },
+    "readback": {
+      "other": "De ligger i två olika filer. Stadsgränsen ligger inom ett enda rasterlager, men vi vill också ha med ett område runt staden."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:a099d0f975c5581122aa3d02eb90ca57:l:sv",
+    "source": {
+      "other": "First, we create a rectangle defining the area that we want. To do it, we create a layer containing the bounding box of the layer with the limits of the city area, and then we buffer it, so as to have a raster layer that covers a bit more that the strictly necessary."
+    },
+    "old": {
+      "other": "Först skapar vi en rektangel som definierar det område vi vill ha. För att göra det skapar vi ett lager som innehåller begränsningsrutan för lagret med gränserna för stadsområdet, och sedan buffrar vi det så att vi får ett rasterlager som täcker lite mer än vad som är absolut nödvändigt."
+    },
+    "readback": {
+      "other": "Först skapar vi en rektangel som avgränsar området vi vill ha. Vi skapar ett lager med begränsningsrutan för lagret som anger stadsområdets gränser och lägger sedan till en buffert, så att rasterlagret täcker lite mer än nödvändigt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:f6b61e4100c557931110086081ef199c:l:sv",
+    "source": {
+      "other": "Syntax changed in recent versions; set both Distance and Arc vertex to .25"
+    },
+    "old": {
+      "other": "Syntaxen har ändrats i de senaste versionerna; ställ in både Distance och Arc vertex till .25"
+    },
+    "readback": {
+      "other": "Syntaxen har ändrats i senare versioner. Ange .25 för både Distance och Arc vertex."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:ee4e9a2103a28d57ea328804408fac9d:l:sv",
+    "source": {
+      "other": "Here is the resulting bounding box obtained using the parameters shown above"
+    },
+    "old": {
+      "other": "Här är den resulterande begränsningsrutan som erhålls med hjälp av parametrarna som visas ovan"
+    },
+    "readback": {
+      "other": "Här är begränsningsrutan som vi får med parametrarna ovan"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:0c3f4ed3ee843c49b054d1b9f469a584:l:sv",
+    "source": {
+      "other": "You can save time merging first and then cropping, and you will avoid calling the clipping algorithm twice. However, if there are several layers to merge and they have a rather big size, you will end up with a large layer than it can later be difficult to process. In that case, you might have to call the clipping algorithm several times, which might be time consuming, but don't worry, we will soon see that there are some additional tools to automate that operation. In this example, we just have two layers, so you shouldn't worry about that now."
+    },
+    "old": {
+      "other": "Du kan spara tid genom att först sammanfoga och sedan beskära, och du undviker att anropa beskärningsalgoritmen två gånger. Men om det finns flera lager att slå samman och de har en ganska stor storlek, kommer du att få ett stort lager som det senare kan vara svårt att bearbeta. I det fallet kan du behöva anropa klippalgoritmen flera gånger, vilket kan vara tidskrävande, men oroa dig inte, vi kommer snart att se att det finns några ytterligare verktyg för att automatisera den operationen. I det här exemplet har vi bara två lager, så du behöver inte oroa dig för det nu."
+    },
+    "readback": {
+      "other": "Du kan spara tid genom att först sammanfoga och sedan klippa. Då slipper du köra klippalgoritmen två gånger. Om flera stora lager ska sammanfogas kan det dock resultera i ett lager som är svårt att bearbeta. Då kan du behöva köra klippalgoritmen flera gånger, vilket kan ta tid. Vi ska snart se verktyg som automatiserar detta. I exemplet har vi bara två lager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:d918d5aa4fb2b332dd1540ba626f9a3a:l:sv",
+    "source": {
+      "other": "With that, we get the final DEM we want."
+    },
+    "old": {
+      "other": "Därmed får vi den slutliga DEM som vi vill ha."
+    },
+    "readback": {
+      "other": "Därmed får vi den slutliga höjdmodellen (DEM)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9661cd0301b93945ee4dcf91a29b5a9e:s:9b804e16a262f53595cf7c5316d1ff5f:l:sv",
+    "source": {
+      "other": "With the new DEM, slope can now be computed."
+    },
+    "old": {
+      "other": "Med den nya DEM kan lutningen nu beräknas."
+    },
+    "readback": {
+      "other": "Med den nya höjdmodellen kan vi nu beräkna lutningen."
+    }
   }
 ]
