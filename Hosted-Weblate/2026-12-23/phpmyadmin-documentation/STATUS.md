@@ -23,3 +23,5 @@ Batch 10: 286 unika poster verifierade via API och serverfil. Dokumentationen ä
 Batch 11: 286 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
 
 Batch 12: 351 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
+
+Batch 13: 375 unika poster verifierade via API och serverfil. Dokumentationen är fortsatt pågående.
