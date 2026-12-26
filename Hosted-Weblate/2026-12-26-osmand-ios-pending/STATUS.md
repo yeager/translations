@@ -1,2 +1,3 @@
 # OsmAnd iOS
 Kontroll 2026-12-26. 4 463 av 4 502 översatta, 39 oöversatta, 0 fuzzy. Komponenten är låst och auto_lock_error=true. 39 svenska strängar har förberetts lokalt. Inget har skickats till Weblate. Kontrollera serverläge och lås före uppladdning. Delta: l10n-lint utan fel, platshållare jämförda. Fullfilens lint har kvarstående fel, granska före uppladdning. Originalet är Apples strings-format, så msgfmt är inte tillämpligt. Hunspell sv_SE körd.
+Fullfilens lokala lint visar nu ett befintligt platshållarproblem vid nyckeln of, utanför de 39 ändringarna. Apple-escape av enkla citattecken och frågetecken normaliserades i den lokala arbetskopian. Ingen uppladdning gjordes.
