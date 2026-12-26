@@ -1,8 +1,7 @@
 # Kodi game-controller-amiga-pro-joystick
 
-Sex poster verifierade. Källtext hämtad från Weblates svenska PO eftersom separat källfil nekades.
-Före 14/20 översatta, 0 fuzzy.
-Efter 20/20 översatta, 0 fuzzy.
-Ändringar verifierade via API och serverfil. msgfmt, l10n-lint utan GTK, hunspell och strukturkontroll körda.
+Granskade: 20. Ändrade översättningar: 6. Återläst och godkänt: 20.
 
-Granskade ändringar markerade som godkända i Weblate (state 30). Se approved-stats.json och approved-readback.json.
+Före: 14 översatta, 2 godkända. Efter: 20 översatta, 20 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Serverns godkända texter har återlästs via API. approved-server.po är rekonstruerad från API-strängarna. Se release-check.json för versionskontrollen.

@@ -1,8 +1,7 @@
 # Kodi game-controller-odyssey2
 
-Nio poster verifierade. Ursprunglig PO rekonstruerad från API eftersom filhämtning fick timeout.
-Före 9/18 översatta, 0 fuzzy.
-Efter 18/18 översatta, 0 fuzzy.
-Ändringar verifierade via API och serverfil. msgfmt, l10n-lint utan GTK, hunspell och strukturkontroll körda.
+Granskade: 18. Ändrade översättningar: 0. Återläst och godkänt: 18.
 
-Granskade ändringar markerade som godkända i Weblate (state 30). Se approved-stats.json och approved-readback.json.
+Före: 9 översatta, 0 godkända. Efter: 18 översatta, 18 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Serverns godkända texter har återlästs via API. approved-server.po är rekonstruerad från API-strängarna. Se release-check.json för versionskontrollen.
