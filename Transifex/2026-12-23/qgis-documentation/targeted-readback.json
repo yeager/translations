@@ -7226,5 +7226,205 @@
     "readback": {
       "other": "Du ser att kommandot slutar med ett ``;``. Alla SQL-kommandon ska avslutas så. När du trycker på :kbd:`Enter` visar psql något i stil med detta:"
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:8698ad7caef23140a5e91d8ab8752d0c:l:sv",
+    "source": {
+      "other": "That means your table was created successfully, with a primary key ``streets_pkey`` using ``streets.id``."
+    },
+    "old": {},
+    "readback": {
+      "other": "Det betyder att tabellen skapades utan problem, med primärnyckeln ``streets_pkey`` som använder ``streets.id``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:dfd118fb39dd7804cd361442472871b0:l:sv",
+    "source": {
+      "other": "Note: If you hit return without entering a ``;``, then you will get a prompt like this: ``address-#``. This is because PostgreSQL is expecting you to enter more. Enter ``;`` to run your command."
+    },
+    "old": {},
+    "readback": {
+      "other": "Obs! Om du trycker på Retur utan att skriva ett ``;`` får du en prompt som denna: ``address-#``. Det beror på att PostgreSQL väntar på mer inmatning. Ange ``;`` för att köra kommandot."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:f37e114e1fa7c2b264b1d07f0befa662:l:sv",
+    "source": {
+      "other": "That tells the ``people`` table that its ``street_id`` fields must match a valid street ``id`` from the ``streets`` table."
+    },
+    "old": {},
+    "readback": {
+      "other": "Det anger att fälten ``street_id`` i tabellen ``people`` måste motsvara ett giltigt gatu-``id`` i tabellen ``streets``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:1a58ecec790559a683e6e109df1cc6d5:l:sv",
+    "source": {
+      "other": "If you want to get rid of a table you can use the ``DROP`` command:"
+    },
+    "old": {},
+    "readback": {
+      "other": "Om du vill ta bort en tabell kan du använda kommandot ``DROP``:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:91c37af2d41411dfd5f56188e6e3c0e4:l:sv",
+    "source": {
+      "other": "The reason the DROP command would not work in this case is because the ``people`` table has a Foreign Key constraint to the ``streets`` table. This means that dropping (or deleting) the ``streets`` table would leave the ``people`` table with references to non-existent ``streets`` data."
+    },
+    "old": {},
+    "readback": {
+      "other": "Kommandot DROP skulle inte fungera här eftersom tabellen ``people`` har en begränsning med en främmande nyckel till tabellen ``streets``. Om tabellen ``streets`` togs bort skulle tabellen ``people`` innehålla referenser till gatudata som inte längre finns."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:c31aac30b6d24ba0fb3d257b420fa5e3:l:sv",
+    "source": {
+      "other": "It is possible to 'force' the ``streets`` table to be deleted by using the ``CASCADE`` command, but this would also delete the ``people`` and any other table which had a relationship to the ``streets`` table. Use with caution!"
+    },
+    "old": {},
+    "readback": {
+      "other": "Du kan tvinga bort tabellen ``streets`` med kommandot ``CASCADE``, men då tas även tabellen ``people`` och alla andra tabeller med en relation till ``streets`` bort. Använd det med försiktighet!"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:c6d29b5c3934cf0621356d93e44ae872:l:sv",
+    "source": {
+      "other": "If you used the same ``drop table`` command on the ``people`` table, it would be successful:"
+    },
+    "old": {},
+    "readback": {
+      "other": "Om du använde samma ``drop table``-kommando på tabellen ``people`` skulle det fungera:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:98587dfe019171da8c8b32a160670d2b:s:bff1bfa563ab9dce2f85f752938d7bf3:l:sv",
+    "source": {
+      "other": "If you actually did enter that command and dropped the ``people`` table, now would be a good time to rebuild it, as you will need it in the next exercises."
+    },
+    "old": {},
+    "readback": {
+      "other": "Om du faktiskt körde kommandot och tog bort tabellen ``people`` är det nu lämpligt att återskapa den, eftersom du behöver den i nästa övningar."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9a4826cfd7b01b75ace7f244c21372c9:s:1384a6b9d9cd376b06215ed94b25ae30:l:sv",
+    "source": {
+      "other": "In order to correctly project data into a specific target CRS, either your data must contain information about its coordinate reference system or you will need to manually assign the correct CRS to the layer. For PostgreSQL layers, QGIS uses the spatial reference identifier that was specified when that PostgreSQL layer was created. For data supported by GDAL, QGIS relies on the presence of a recognized means of specifying the CRS. For instance, for the Shapefile format this is a file containing an ESRI Well-Known Text (WKT) representation of the layer's CRS. This projection file has the same base name as the :file:`.shp` file and a :file:`.prj` extension. For example, :file:`alaska.shp` would have a corresponding projection file named :file:`alaska.prj`."
+    },
+    "old": {},
+    "readback": {
+      "other": "För att data ska kunna projiceras korrekt till ett visst målreferenssystem måste de antingen innehålla information om sitt koordinatreferenssystem eller så måste du tilldela lagret rätt system manuellt. För PostgreSQL-lager använder QGIS den spatiala referensidentifierare som angavs när lagret skapades. För data som stöds av GDAL förlitar sig QGIS på att referenssystemet anges på ett sätt som känns igen. För Shapefile-formatet är det exempelvis en fil med en ESRI-representation i Well-Known Text (WKT) av lagrets referenssystem. Projektionsfilen har samma basnamn som :file:`.shp`-filen och filändelsen :file:`.prj`. Till :file:`alaska.shp` hör exempelvis projektionsfilen :file:`alaska.prj`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9a4826cfd7b01b75ace7f244c21372c9:s:a63024ecab3983adff838b179c1b6ac8:l:sv",
+    "source": {
+      "other": "|radioButtonOn| :guilabel:`Leave as unknown CRS (take no action)`: there will be no prompt to select a CRS when a layer without CRS is loaded, deferring CRS choice to a later time. Convenient when loading a lot of layers at once. Such layers will be identifiable in the :guilabel:`Layers` panel by the |indicatorNoCRS| icon next to them. They'll also be un-referenced, with coordinates from the layer treated as purely numerical, non-earth values, i.e. the same behavior as all layers get when :ref:`a project is set to have no CRS <project_crs>`."
+    },
+    "old": {},
+    "readback": {
+      "other": "|radioButtonOn| :guilabel:`Leave as unknown CRS (take no action)`: ingen fråga om referenssystem visas när ett lager utan sådant system läses in. Du kan välja systemet senare. Det är praktiskt när du läser in många lager samtidigt. Sådana lager känns igen på ikonen |indicatorNoCRS| i panelen :guilabel:`Layers`. De saknar också geografisk referens och lagrets koordinater behandlas som rena tal utan koppling till jordytan, precis som för alla lager när :ref:`projektet saknar referenssystem <project_crs>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9a4826cfd7b01b75ace7f244c21372c9:s:5314598e676af0cbb4dd4323f133b511:l:sv",
+    "source": {
+      "other": "If you change your project's CRS and want the units (for distance and area) to match the units defined by the CRS, make sure you have selected :guilabel:`Map units` in the relevant settings, in the :guilabel:`General` tab of the :menuselection:`Project --> Properties…` dialog."
+    },
+    "old": {},
+    "readback": {
+      "other": "Om du ändrar projektets koordinatreferenssystem och vill att enheterna för avstånd och area ska motsvara systemets enheter måste du välja :guilabel:`Map units` i de berörda inställningarna på fliken :guilabel:`General` i dialogrutan :menuselection:`Project --> Properties…`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:9db7d93e613e6d9fba20e824a39a5090:l:sv",
+    "source": {
+      "other": "In that case, calling the algorithm repeatedly on the toolbox is not the best option. Instead, the batch processing interface should be used, which greatly simplifies performing a multiple execution of a given algorithm. To run an algorithm as a batch process, find it in the toolbox, and instead of double-clicking on it, right-click on it and select :guilabel:`Run as batch process`."
+    },
+    "old": {},
+    "readback": {
+      "other": "Då är det opraktiskt att köra algoritmen upprepade gånger från verktygslådan. Gränssnittet för batchbearbetning förenklar körning av samma algoritm flera gånger. Leta upp algoritmen i verktygslådan, högerklicka på den och välj :guilabel:`Run as batch process` i stället för att dubbelklicka."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:eead621c40bab478f36f6b8eed3f622a:l:sv",
+    "source": {
+      "other": "For this example, we will use the :guilabel:`Reproject layer` algorithm, so find it and do as described above. You will get to the following dialog."
+    },
+    "old": {},
+    "readback": {
+      "other": "I det här exemplet använder vi algoritmen :guilabel:`Reproject layer`. Leta upp den och följ stegen ovan så öppnas följande dialogruta."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:0325655e11644f565ae781887847bca2:l:sv",
+    "source": {
+      "other": "Let's start filling the fields one by one. The first column to fill is the :guilabel:`Input layer` one. Instead of entering the names of each one of the layers we want to process, you can select all of them and let the dialog put one in each row. Click on the button in the upper-left cell, and in the file selection dialog that will popup, select the three files to reproject. Since only one of them is needed for each row, the remaining ones will be used to fill the rows underneath."
+    },
+    "old": {},
+    "readback": {
+      "other": "Vi fyller i fälten ett i taget. Den första kolumnen är :guilabel:`Input layer`. I stället för att skriva in namnen på alla lager som ska bearbetas kan du välja dem samtidigt och låta dialogrutan lägga ett lager på varje rad. Klicka på knappen i cellen överst till vänster och välj de tre filerna som ska omprojiceras i filväljaren som öppnas. Bara en fil behövs per rad, så de övriga fyller raderna nedanför."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:d4d1de3b3c83e14de2728492076b9f1f:l:sv",
+    "source": {
+      "other": "The default number of rows is 3, which is exactly the number of layers we have to convert, but if you select more layers, new rows will be added automatically. If you want to fill the entries manually, you can add more rows using the :guilabel:`Add row` button."
+    },
+    "old": {},
+    "readback": {
+      "other": "Standardantalet rader är 3, vilket är precis antalet lager vi ska konvertera. Om du väljer fler lager läggs nya rader till automatiskt. Om du vill fylla i uppgifterna manuellt kan du lägga till fler rader med knappen :guilabel:`Add row`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:0c587641c8f4523b1a08920aacc71144:l:sv",
+    "source": {
+      "other": "We are going to convert all those layers to the ``EPSG:23029`` CRS, so we have to select that CRS in the second field. We want the same on for all rows, but we do not have to do it for every single row. Instead, set that CRS for the first row (the one at the top) using the button in the corresponding cell, and then double click on the column header. That causes all the cells in the column to be filled using the value of the top cell."
+    },
+    "old": {},
+    "readback": {
+      "other": "Vi ska konvertera alla lagren till referenssystemet ``EPSG:23029`` och måste därför välja det i det andra fältet. Vi vill ha samma system på alla rader, men behöver inte välja det för varje rad. Ange systemet på den första raden med knappen i motsvarande cell och dubbelklicka sedan på kolumnrubriken. Då fylls alla celler i kolumnen med värdet från den översta cellen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:e7cbf4091cc726ec942cfae6d284651a:l:sv",
+    "source": {
+      "other": "Finally, we have to select an output file for each execution, which will contain the corresponding reprojected layer. Once again, let's do it just for the first row. Click on the button in the upper cell and, in a folder where you want to put your output files, enter a filename (for instance, :file:`reprojected.shp`)."
+    },
+    "old": {},
+    "readback": {
+      "other": "Till sist måste vi välja en utdatafil för varje körning som ska innehålla motsvarande omprojicerade lager. Än en gång gör vi det bara för den första raden. Klicka på knappen i den översta cellen och ange ett filnamn, exempelvis :file:`reprojected.shp`, i den mapp där du vill spara utdata."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:6ace597f9b31ceaa939084aee965f1cb:l:sv",
+    "source": {
+      "other": "Now, when you click :guilabel:`OK` on the file selection dialog, the file does not automatically gets written to the cell, but an input box like the following one is shown instead."
+    },
+    "old": {},
+    "readback": {
+      "other": "När du nu klickar på :guilabel:`OK` i filväljaren skrivs filen inte automatiskt in i cellen. I stället visas en inmatningsruta som den här."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:2042369415f4d6c61c34bb9ba877a7e2:l:sv",
+    "source": {
+      "other": "If you select the first option, only the current cell will be filled. If you select any of the other ones, all the rows below will be filled with a given pattern. In this case, we are going to select the :guilabel:`Fill with parameter value` option, and then the ``Input Layer`` value in the drop down menu below. That will cause the value in the ``Input Layer`` (that is, the layer name) to be added to the filename we have added, making each output filename different. The batch processing table should now look like this."
+    },
+    "old": {},
+    "readback": {
+      "other": "Om du väljer det första alternativet fylls bara den aktuella cellen i. Om du väljer något av de andra fylls alla rader nedanför enligt ett visst mönster. Här väljer vi :guilabel:`Fill with parameter value` och sedan värdet ``Input Layer`` i listrutan nedanför. Då läggs värdet i ``Input Layer``, alltså lagernamnet, till i filnamnet vi angav, så att varje utdatafil får ett eget namn. Tabellen för batchbearbetning bör nu se ut så här."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:9aa71803a2638bfdb51ca50962d4a892:s:4af506bb27a2befd3fb622c07d0bc338:l:sv",
+    "source": {
+      "other": "The last column sets whether or not to add the resulting layers to the current QGIS project. Leave the default ``Yes`` option, so you can see your results in this case."
+    },
+    "old": {},
+    "readback": {
+      "other": "I den sista kolumnen anger du om de resulterande lagren ska läggas till i det aktuella QGIS-projektet. Låt standardalternativet ``Yes`` vara valt så att du kan se resultaten i det här exemplet."
+    }
   }
 ]
