@@ -1,3 +1,7 @@
-# Kodi virtualjaguar
-Senaste tagg 3.15.0.63-Piers, inga publicerade GitHub-releaser. 15 poster skickade och återlästa. Serverns PO matchar deltan. Statistik före och efter bifogas.
-msgfmt, strukturkontroll, l10n-lint utan GTK och hunspell körda.
+# Kodi VICE virtualjaguar
+
+Granskade: 336. Ändrade översättningar: 6. Återläst och godkänt: 336.
+
+Före: 321 översatta, 0 godkända. Efter: 336 översatta, 336 godkända.
+
+Kontroll: msgfmt, l10n-lint utan GTK, hunspell sv_SE, jämförelse av källtext och radbrytningar. Stavningsutslag omfattar produktnamn, filnamn och tekniska beteckningar. Se lint.txt och spelling.txt. Källfil och serverfil sparade.
