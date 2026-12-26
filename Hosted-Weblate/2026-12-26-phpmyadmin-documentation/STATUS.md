@@ -4,3 +4,4 @@ Ytterligare 31 strängar verifierade. Totalt 55 ändrade.
 Ytterligare 35 rubriker verifierade. Totalt 90 ändrade.
 Ytterligare 20 termer och rubriker verifierade. Totalt 110 ändrade.
 Ytterligare 68 ordliste- och historikposter verifierade. Totalt 178 ändrade.
+Ytterligare 108 poster verifierade. Totalt 286 ändrade.
