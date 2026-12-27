@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-27",
+  "scope": "Read-only comparison of current Lokalise snapshots and cached upstream English sources. No translation approval is implied.",
+  "exclusions": [
+    "Archived keys",
+    "Recently reviewed translations since 2026-10-27 for lint and spelling",
+    "Lokalise reference strings excluded from PO lint export",
+    "Missing static upstream keys skipped for translation changes"
+  ],
+  "projects": {
+    "mas": {
+      "source_comparison": {
+        "exact": 3716,
+        "upstream_without_lokalise": 0
+      },
+      "normalized_remaining_differences": 0,
+      "lint_entries": 3028,
+      "lint_errors": 0,
+      "lint_warnings": 36,
+      "hunspell_candidate_lines": 55
+    },
+    "maf": {
+      "source_comparison": {
+        "exact": 4090,
+        "upstream_without_lokalise": 0
+      },
+      "normalized_remaining_differences": 0,
+      "lint_entries": 3245,
+      "lint_errors": 0,
+      "lint_warnings": 12,
+      "hunspell_candidate_lines": 15
+    },
+    "mam": {
+      "source_comparison": {
+        "exact": 695,
+        "different": 78,
+        "not_in_static_source": 1,
+        "encoding_equivalent": 1,
+        "upstream_without_lokalise": 0
+      },
+      "normalized_remaining_differences": 0,
+      "lint_entries": 685,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "hunspell_candidate_lines": 4
+    },
+    "mad": {
+      "source_comparison": {
+        "exact": 169,
+        "not_in_static_source": 11,
+        "upstream_without_lokalise": 0
+      },
+      "normalized_remaining_differences": 0,
+      "lint_entries": 161,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "hunspell_candidate_lines": 0
+    }
+  },
+  "checks": [
+    "l10n-lint --terminology",
+    "hunspell-sv",
+    "svlang skrivregler and svengelska",
+    "swedish-tm recent review exclusion",
+    "source and context inspection"
+  ],
+  "limitations": [
+    "Warnings and spelling candidates require contextual review.",
+    "Placeholder normalization compares text only and does not verify runtime formatting.",
+    "Static source coverage excludes generated or unavailable keys.",
+    "Snapshot checks do not prove all Swedish translations are correct."
+  ]
+}
