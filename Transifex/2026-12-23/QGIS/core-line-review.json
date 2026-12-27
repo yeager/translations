@@ -506004,7 +506004,7 @@
       "other": "This algorithm creates hub and spoke diagrams by connecting lines from points on the Spoke layer to matching points in the Hub layer.\n\nDetermination of which hub goes with each point is based on a match between the Hub ID field on the hub points and the Spoke ID field on the spoke points.\n\nIf input layers are not point layers, a point on the surface of the geometries will be taken as the connecting location.\n\nOptionally, geodesic lines can be created, which represent the shortest path on the surface of an ellipsoid. When geodesic mode is used, it is possible to split the created lines at the antimeridian (±180 degrees longitude), which can improve rendering of the lines. Additionally, the distance between vertices can be specified. A smaller distance results in a denser, more accurate line."
     },
     "old": {
-      "other": "Denna algoritm skapar nav- och destinationsdiagram genom att koppla linjer från punkter i destinationslagret till matchande punkter i nav-lagret.\n\nDet som avgör vilket nav som kopplas till vilken punkt baseras på överensstämmelsen mellan nav ID-fältet i navlagret och Destinations ID-fältet i destinationspunkterna.\n\nOm indatalagerna inte är punktlager kommer en punkt på ytan av geometrierna att tas som sammankopplingsplats.\n\nMan kan välja att skapa geodetiska linjer som representerar den kortaste vägen på en ellipsoids yta. När det geodetiska läget används är det möjligt att dela linjerna på antimeridianen (±180 graders longitud), som kan förbättra renderingen av linjerna. Dessutom kan avståndet mellan brytpunkterna anges. Ett mindre avstånd ger en tätare, mer exakt linje."
+      "other": "Den här algoritmen skapar nav- och destinationsdiagram genom att dra linjer från punkter i destinationslagret till matchande punkter i navlagret.\n\nVilket nav som hör till varje punkt avgörs genom att jämföra navpunkternas ID-fält med destinationspunkternas ID-fält.\n\nOm indatalagren inte är punktlager används en punkt på respektive geometris yta som anslutningspunkt.\n\nGeodetiska linjer kan skapas för att representera den kortaste vägen på en ellipsoids yta. I geodetiskt läge kan linjerna delas vid antimeridianen (±180 graders longitud), vilket kan förbättra renderingen. Avståndet mellan brytpunkterna kan också anges. Ett mindre avstånd ger en tätare och mer exakt linje."
     },
     "readback": {
       "other": "Den här algoritmen skapar nav- och destinationsdiagram genom att dra linjer från punkter i destinationslagret till matchande punkter i navlagret.\n\nVilket nav som hör till varje punkt avgörs genom att jämföra navpunkternas ID-fält med destinationspunkternas ID-fält.\n\nOm indatalagren inte är punktlager används en punkt på respektive geometris yta som anslutningspunkt.\n\nGeodetiska linjer kan skapas för att representera den kortaste vägen på en ellipsoids yta. I geodetiskt läge kan linjerna delas vid antimeridianen (±180 graders longitud), vilket kan förbättra renderingen. Avståndet mellan brytpunkterna kan också anges. Ett mindre avstånd ger en tätare och mer exakt linje."
@@ -506424,6 +506424,692 @@
     },
     "target": {
       "other": "Fält att behålla (lämna tomt för att behålla alla)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43382,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e06d3b50ebcafd228b6997024e5507de:l:sv",
+    "source": {
+      "other": "This algorithm joins all connected parts of MultiLineString geometries into single LineString geometries.\n\nIf any parts of the input MultiLineString geometries are not connected, the resultant geometry will be a MultiLineString containing any lines which could be merged and any non-connected line parts."
+    },
+    "old": {
+      "other": "Denna algoritm slår samman alla anslutna delar av en MultiLineString geometri till en enkel LineString geometri\n\nOm någon del av indatageometrierna inte är anslutna, kommer den resulterande geometrin att vara en MultiLineString med alla linjer som kunde slås samman samt alla ej anslutande linjedelar."
+    },
+    "readback": {
+      "other": "Den här algoritmen sammanfogar alla anslutna delar av MultiLineString-geometrier till enskilda LineString-geometrier.\n\nOm delar av indatageometrierna inte är anslutna blir resultatet en MultiLineString med de linjer som kunde sammanfogas och de linjedelar som inte är anslutna."
+    }
+  },
+  {
+    "index": 43383,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:46053c174d65a6f7bb30af533e9dd789:l:sv",
+    "source": {
+      "other": "Joins all connected parts of MultiLineString geometries into single LineString geometries."
+    },
+    "old": {
+      "other": "Kopplar ihop alla sammanhänhande delar av multilinjer-geometrier till enkla linje-geometrier."
+    },
+    "readback": {
+      "other": "Sammanfogar alla anslutna delar av MultiLineString-geometrier till enskilda LineString-geometrier."
+    }
+  },
+  {
+    "index": 43395,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6ccb21ad86e40a25243982dafa5ce530:l:sv",
+    "source": {
+      "other": "Could not create input file list %1"
+    },
+    "old": {
+      "other": "Kunde inte skapa lista för indatafiler %1"
+    },
+    "readback": {
+      "other": "Kunde inte skapa listan över indatafiler %1"
+    }
+  },
+  {
+    "index": 43396,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:226ffb753fa267b5fba690436ecdf50b:l:sv",
+    "source": {
+      "other": "Destination CRS"
+    },
+    "old": {
+      "other": "Målreferenskoordinatsystem"
+    },
+    "readback": {
+      "other": "Målkoordinatsystem"
+    }
+  },
+  {
+    "index": 43397,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f01d46af4dc507705441ef6fbed35871:l:sv",
+    "source": {
+      "other": "Add source layer information (layer name and path)"
+    },
+    "old": {
+      "other": "Lägg till information för lagrets källa (lagernamn och sökväg)"
+    },
+    "readback": {
+      "other": "Lägg till information om källagret (lagernamn och sökväg)"
+    }
+  },
+  {
+    "index": 43398,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:68f1472fda0f8b184309b7330e61f2f6:l:sv",
+    "source": {
+      "other": "This algorithm combines multiple vector layers of the same geometry type into a single one.\n\nThe attribute table of the resulting layer will contain the fields from all input layers. If fields with the same name but different types are found then the exported field will be automatically converted into a string type field. Optionally, new fields storing the original layer name and source can be added.\n\nIf any input layers contain Z or M values, then the output layer will also contain these values. Similarly, if any of the input layers are multi-part, the output layer will also be a multi-part layer.\n\nOptionally, the destination coordinate reference system (CRS) for the merged layer can be set. If it is not set, the CRS will be taken from the first input layer. All layers will all be reprojected to match this CRS."
+    },
+    "old": {
+      "other": "Denna algoritm kombinerar flera vektorlager med samma geometrityp till ett enda.\n\nAttributtabellen för resultatlagret kommer att innehålla fälten från alla indatalager. Om fält med samma namn men olika typ hittas kommer det exporterade fältet automatiskt att konverteras till ett fält av typen text. Eventuellt kan nya fält som lagrar originallagrets namn och källa läggs till.\n\nOm något indatalager innehåller Z- eller M-värden kommer resultatet också att innehålla dessa värden. Likaledes om något av indatalagren har flerdelad geometri kommer också resultatet att vara flerdelat.\n\nDet är valfritt att ange referenskoordinatsystemet för det hopslagna lagret. Anges inget, tas referenskoordinatsystemet från det första indatalagret. Alla lager kommer omprojiceras till detta."
+    },
+    "readback": {
+      "other": "Den här algoritmen kombinerar flera vektorlager med samma geometrityp till ett enda lager.\n\nResultatlagrets attributtabell innehåller fälten från alla indatalager. Om fält med samma namn men olika typer hittas konverteras det exporterade fältet automatiskt till typen text. Nya fält med ursprungslagrets namn och källa kan läggas till.\n\nOm något indatalager innehåller Z- eller M-värden kommer även utdatalagret att innehålla dessa värden. Om något indatalager innehåller flerdelade geometrier blir även utdatalagret flerdelat.\n\nMålkoordinatsystemet för det sammanfogade lagret kan anges. Om det inte anges används koordinatsystemet från det första indatalagret. Alla lager projiceras om till detta koordinatsystem."
+    }
+  },
+  {
+    "index": 43399,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5e92da859cd69eedc52ce07d598e41b2:l:sv",
+    "source": {
+      "other": "Using specified destination CRS %1"
+    },
+    "old": {
+      "other": "Använder angiven destinations CRS %1"
+    },
+    "readback": {
+      "other": "Använder angivet målkoordinatsystem %1"
+    }
+  },
+  {
+    "index": 43403,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:77dcc838af7ca32b646b69654369c55e:l:sv",
+    "source": {
+      "other": "Taking destination CRS %1 from layer"
+    },
+    "old": {
+      "other": "Hämtar destinations CRS %1 från lager"
+    },
+    "readback": {
+      "other": "Hämtar målkoordinatsystem %1 från lager"
+    }
+  },
+  {
+    "index": 43404,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:edd14d99e30ab0e41c31ba58b7ce6ada:l:sv",
+    "source": {
+      "other": "All layers must have same geometry type! Encountered a %1 layer when expecting a %2 layer."
+    },
+    "old": {
+      "other": "Alla lager måste vara av samma geometrityp! Hittade ett %1 lager men förväntade sig ett %2 lager."
+    },
+    "readback": {
+      "other": "Alla lager måste ha samma geometrityp! Hittade ett lager av typen %1 men förväntade ett lager av typen %2."
+    }
+  },
+  {
+    "index": 43407,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:147564f1790f26422553525639d0f700:l:sv",
+    "source": {
+      "other": "Found a layer with multiparts, upgrading output type to %1"
+    },
+    "old": {
+      "other": "Hittade ett lager med multiparts, uppgraderar utdatatyp till %1"
+    },
+    "readback": {
+      "other": "Hittade ett lager med flerdelade geometrier, ändrar utdatatypen till %1"
+    }
+  },
+  {
+    "index": 43409,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cffb6882737fdf2a578d2d61e981cd32:l:sv",
+    "source": {
+      "other": "%1 field in layer %2 has different data type than the destination layer (%3 instead of %4). %1 field will be converted to string type."
+    },
+    "old": {
+      "other": "%1 fält i lager %2 har en annan datatyp än i mållagret (%3 istället för %4). Fältet %1 kommer att konverteras till ett fält av typen text."
+    },
+    "readback": {
+      "other": "Fältet %1 i lager %2 har en annan datatyp än i mållagret (%3 i stället för %4). Fältet %1 konverteras till typen text."
+    }
+  },
+  {
+    "index": 43410,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:4638e4d86e660b71fc768a1d9bdd1b39:l:sv",
+    "source": {
+      "other": "%1 field in layer %2 has different field length than the destination layer (%3 vs %4). %1 field length will be extended to match the larger of the two."
+    },
+    "old": {
+      "other": "Fältet %1 i lager %2 har en annan fältlängd än i mållagret (%3 jämfört med %4). Fältet %1 längd kommer att förlängas för att matcha den större av de två."
+    },
+    "readback": {
+      "other": "Fältet %1 i lager %2 har en annan längd än i mållagret (%3 jämfört med %4). Fältlängden för %1 utökas till den större av de två."
+    }
+  },
+  {
+    "index": 43411,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0919101cd91ebb0bf28a4c03ff58e511:l:sv",
+    "source": {
+      "other": "%1 field in layer %2 has different field precision than the destination layer (%3 vs %4). %1 field precision will be extended to match the larger of the two."
+    },
+    "old": {
+      "other": "Fältet %1 i lager %2 har en annan fältprecision än i mållagret (%3 jämfört med %4). Fältet %1 precision kommer att förlängas för att matcha den större av de två."
+    },
+    "readback": {
+      "other": "Fältet %1 i lager %2 har en annan precision än i mållagret (%3 jämfört med %4). Precisionen för %1 ökas till den högre av de två."
+    }
+  },
+  {
+    "index": 43355,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cb79e1abecb5734235a39a7b1dcba95b:l:sv",
+    "source": {
+      "other": "Overlay fields prefix"
+    },
+    "target": {
+      "other": "Fältprefix för överlagring"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43356,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:97f369762fdcedd19ed48d5106c0c661:l:sv",
+    "source": {
+      "other": "Input fields to keep (leave empty to keep all fields)"
+    },
+    "target": {
+      "other": "Indatafält att behålla (lämnas tomt för att behålla alla fält)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43357,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5dc7f7fb72dd5229543db092df06f48f:l:sv",
+    "source": {
+      "other": "Intersect fields to keep (leave empty to keep all fields)"
+    },
+    "target": {
+      "other": "Skärningslagerfält att behålla (lämnas tomt för att behålla alla fält)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43358,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c2e6b90e28d394f64e1e3b358d4ba60d:l:sv",
+    "source": {
+      "other": "GEOS geoprocessing error: intersection failed."
+    },
+    "target": {
+      "other": "GEOS bearbetningsfel: skärning misslyckades."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43359,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:51c4a19f09dcf71e423b64b2a25f1408:l:sv",
+    "source": {
+      "other": "GEOS geoprocessing error: difference failed."
+    },
+    "target": {
+      "other": "GEOS geoberbetningsfel: differens misslyckades."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43360,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a96e87958513161d1d9cb6c5ed4e40af:l:sv",
+    "source": {
+      "other": "Could not write feature"
+    },
+    "target": {
+      "other": "Kunde inte skriva objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43361,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:463147cac90eb1a470157d78594fe5e1:l:sv",
+    "source": {
+      "other": "Creating spatial index"
+    },
+    "target": {
+      "other": "Skapar spatialt index"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43362,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2ab639f74cd54005ce422cffa51a25a6:l:sv",
+    "source": {
+      "other": "Calculating difference"
+    },
+    "target": {
+      "other": "Beräknar skillnad"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43363,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d5aaae22f3658be7b018d813afa61502:l:sv",
+    "source": {
+      "other": "GEOS geoprocessing error: unary union failed."
+    },
+    "target": {
+      "other": "GEOS bearbetningsfel: unary union misslyckades."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43364,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d33778ca4aa02e7e82f99bd102080051:l:sv",
+    "source": {
+      "other": "Calculating intersection"
+    },
+    "target": {
+      "other": "Beräknar skärning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43365,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:bdf150f2272e30d647f108eaf5ae4de0:l:sv",
+    "source": {
+      "other": "Intersections"
+    },
+    "target": {
+      "other": "Skärningar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43366,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:3e28c755d8a046e942e9f0eec5fd0ea0:l:sv",
+    "source": {
+      "other": "This algorithm creates point features where the lines in the Intersect layer intersect the lines in the Input layer."
+    },
+    "target": {
+      "other": "Denna algoritm skapar punktobjekt där linjerna i skärningslagret skär linjerna i indatalagret."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43367,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e055f60ec2d2c46f34eb14e366046c0b:l:sv",
+    "source": {
+      "other": "Mean coordinate(s)"
+    },
+    "target": {
+      "other": "Medelvärdeskoordinat(er)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43368,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7198a0bd1ae9efd33e6dba003762c03d:l:sv",
+    "source": {
+      "other": "mean,average,coordinate"
+    },
+    "target": {
+      "other": "medel,koordinat"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43369,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fa26262a44ade3910591135e4b701951:l:sv",
+    "source": {
+      "other": "Weight field"
+    },
+    "target": {
+      "other": "Viktfält"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43370,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:89da5cfcd8566ddcadd921d43d506f86:l:sv",
+    "source": {
+      "other": "Unique ID field"
+    },
+    "target": {
+      "other": "Unikt ID fält"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43371,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:8011a80802b5d8c6db8176391d8bcb77:l:sv",
+    "source": {
+      "other": "Mean coordinates"
+    },
+    "target": {
+      "other": "Genomsnittliga koordinater"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43372,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:66b2e7e9e900f2d7b219afadb0a96f74:l:sv",
+    "source": {
+      "other": "This algorithm computes a point layer with the center of mass of geometries in an input layer.\n\nAn attribute can be specified as containing weights to be applied to each feature when computing the center of mass.\n\nIf an attribute is selected in the <Unique ID field> parameter, features will be grouped according to values in this field. Instead of a single point with the center of mass of the whole layer, the output layer will contain a center of mass for the features in each category."
+    },
+    "target": {
+      "other": "Denna algoritm beräknar ett punktlager med masscentrum för geometrierna i ett indatalager.\n\nEtt attribut kan anges för att vikta varje objekt när masscentrum beräknas.\n\nOm ett attribut väljs för 'Unikt ID fält', grupperas objekten enligt värdena i detta fält. I stället för en enda punkt med masscentrum för hela lagret kommer utdatalagret att innehålla masscentrum för objekt i respektive kategori."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43373,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:09b770d204252474290876c8c3b9bac6:l:sv",
+    "source": {
+      "other": "Computes a point layer with the center of mass of geometries in an input layer."
+    },
+    "target": {
+      "other": "Beräknar ett punktlager med geometriers masscentrum i ett indatalager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43374,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:820cdb40f6daf7bb2411a355c7387ec7:l:sv",
+    "source": {
+      "other": "Negative weight value found. Please fix your data and try again."
+    },
+    "target": {
+      "other": "Negativt värde för viktning upptäckt. Vänligen kontrollera dina data och försök igen."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43375,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1bb5c484095d3559dc0d81e3f2ce4aea:l:sv",
+    "source": {
+      "other": "Merge lines"
+    },
+    "target": {
+      "other": "Slå ihop linjer"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43376,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:9ebcccc13f39acb0197778f13c8de8a1:l:sv",
+    "source": {
+      "other": "line,merge,join,parts"
+    },
+    "target": {
+      "other": "linje,kombinera,slå ihop,delar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43377,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:dca16f4c69f4382c1989b517c66b8c0d:l:sv",
+    "source": {
+      "other": "Merge"
+    },
+    "target": {
+      "other": "Slå ihop"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43378,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d5f2642995ed7e706dcc4bbe815a9c44:l:sv",
+    "source": {
+      "other": "pdal,lidar,collect,merge,combine"
+    },
+    "target": {
+      "other": "pdal,lidar,samla,slå,ihop,sammanfoga,kombinera"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43379,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a78ca27ac17a3c1f72acbf1b11aaa3ba:l:sv",
+    "source": {
+      "other": "This algorithm merges multiple point cloud files to a single one."
+    },
+    "target": {
+      "other": "Denna algoritm slår ihop flera punktmolnsfiler till en enda."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43380,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ee3f75e2707cf936158c50ab50c060f3:l:sv",
+    "source": {
+      "other": "Merged"
+    },
+    "target": {
+      "other": "Ihopslagen"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43381,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:29442c67d4c112c34c9be0b97ceb53a8:l:sv",
+    "source": {
+      "other": "This algorithm does not support output to VPC. Please use LAS or LAZ as the output format. To create a VPC please use \"Build virtual point cloud (VPC)\" algorithm."
+    },
+    "target": {
+      "other": "Denna algoritm stöder inte att skriva VPC. Använd LAS eller LAZ som utdataformat. För att skapa VPC använd algoritmen \"Bygg virtuellt punktmoln (VPC)\"."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43384,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:13f5dcfb41e05221d4afa8ef796fde45:l:sv",
+    "source": {
+      "other": "Error merging lines for feature %1"
+    },
+    "target": {
+      "other": "Fel vid sammanslagning av linjer för objekt %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43385,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c00d75357b4ddf7eda9e93e6aa648ea4:l:sv",
+    "source": {
+      "other": "Merge vector layers"
+    },
+    "target": {
+      "other": "Slå ihop vektorlager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43386,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:68d002682c39a454347796acecc29892:l:sv",
+    "source": {
+      "other": "vector,layers,collect,merge,combine"
+    },
+    "target": {
+      "other": "vektor,lager,samla,slå,ihop,sammanfoga,kombinera"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43387,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5af11958a260406361bddde95381134b:l:sv",
+    "source": {
+      "other": "Build virtual point cloud (VPC)"
+    },
+    "target": {
+      "other": "Bygg virtuellt punktmoln (VPC)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43388,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f55ae6f00af86d3a60552dc5d5df437c:l:sv",
+    "source": {
+      "other": "collect,merge,combine,pdal,lidar,virtual,vpc"
+    },
+    "target": {
+      "other": "samla,slå ihop,kombinera,pdal,lidar,virtuellt,vpc"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43389,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fd5c676df19695d10f8c5ce6b822784b:l:sv",
+    "source": {
+      "other": "This algorithm creates a virtual point cloud from input data."
+    },
+    "target": {
+      "other": "Denna algoritm skapar ett virtuellt punktmoln från indata."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43390,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5f56bacf8b2a7e9866ad321f1feff93c:l:sv",
+    "source": {
+      "other": "Input layers"
+    },
+    "target": {
+      "other": "Indatalager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43391,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6ca7de10e895750df6850494f406a52a:l:sv",
+    "source": {
+      "other": "Calculate boundary polygons"
+    },
+    "target": {
+      "other": "Beräkna begränsningspolygoner"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43392,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7a65ca730e62bcac30dad18faee2eef8:l:sv",
+    "source": {
+      "other": "Calculate statistics"
+    },
+    "target": {
+      "other": "Beräkna statistik"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43393,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b404b26d7bd65b2ef2252b912a695a97:l:sv",
+    "source": {
+      "other": "Build overview point cloud"
+    },
+    "target": {
+      "other": "Bygg översiktligt punktmoln"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43394,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5da56c0f7a0b563ae8c5c281949138b1:l:sv",
+    "source": {
+      "other": "Virtual point cloud"
+    },
+    "target": {
+      "other": "Virtuellt punktmoln"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43400,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:9667562242e0893137f2479d554e4c73:l:sv",
+    "source": {
+      "other": "Error retrieving map layer."
+    },
+    "target": {
+      "other": "Fel vid hämtning av kartlager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43401,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f01cfac7c891eee5bda4429f8ebdbd45:l:sv",
+    "source": {
+      "other": "Combines multiple vector layers of the same geometry type into a single one."
+    },
+    "target": {
+      "other": "Kombinerar flera vektorlager med samma geometrityp till ett enda."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43402,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:42fba2f857a21dd696a39a643fa610df:l:sv",
+    "source": {
+      "other": "All layers must be vector layers!"
+    },
+    "target": {
+      "other": "Alla lager måste vara vektorlager!"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43405,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cad98345256cf52357a5fdd85d33da54:l:sv",
+    "source": {
+      "other": "Found a layer with M values, upgrading output type to %1"
+    },
+    "target": {
+      "other": "Hittade ett lager med M-värden, uppgraderar utdatatyp till %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43406,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b7888a7b71414dbb82bdde78e488e811:l:sv",
+    "source": {
+      "other": "Found a layer with Z values, upgrading output type to %1"
+    },
+    "target": {
+      "other": "Hittade ett lager med Z-värden, uppgraderar utdatatyp till %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43408,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fffb8f45a1b1b3e9e6d2a0e23e39ce3e:l:sv",
+    "source": {
+      "other": "Setting output type to %1"
+    },
+    "target": {
+      "other": "Sätter utdatatyp till %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43412,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0816a6656174159dfdaa7a84f9ff73d2:l:sv",
+    "source": {
+      "other": "Packaging layer %1/%2: %3"
+    },
+    "target": {
+      "other": "Packar lager %1/%2: %3"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43413,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:498dd0aba531afaaf99d331ebfeb17b3:l:sv",
+    "source": {
+      "other": "Error obtained while merging one or more layers."
+    },
+    "target": {
+      "other": "Ett fel uppstod vid sammanslagning av ett eller flera lager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 43414,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:db17988dce239cf44fc16e19fae2da3c:l:sv",
+    "source": {
+      "other": "Minimum enclosing circles"
+    },
+    "target": {
+      "other": "Minsta omslutande cirklar"
     },
     "status": "linguistically-reviewed-snapshot"
   }
