@@ -1,0 +1,30 @@
+Återautentisering med MQTT-brokern krävs
+Om nyttolasten är en bytesliteral i Python utvärderas den och rådata publiceras.
+Det gick inte att hämta information om appen {addon}.
+Välj hur du vill ansluta till MQTT-brokern:
+Ogiltigt val av färglägen som stöds
+Maxvärdet för färgtemperaturen måste vara högre än minvärdet.
+Schemat som ska användas. [Läs mer.]({url}#comparison-of-light-mqtt-schemas)
+[Mall]({value_templating_url}) för att extrahera den blå färgkomponenten ur tillståndsnyttolasten. Mallens resultat ska vara ett heltal mellan 0 och 255.
+[Mall]({value_templating_url}) för att extrahera ljusstyrka från tillståndsnyttolasten. Förväntat resultat är ett heltal mellan 0 och 255.
+[Mall]({value_templating_url}) för att extrahera färgtemperaturen i Kelvin från tillståndsnyttolasten. Förväntat resultat är ett heltal.
+[Mallen]({command_templating_url}) för tillståndsändringar till ”off”. Tillgängliga variabler är `state` och `transition`.
+[Mallen]({command_templating_url}) för tillståndsändringar till ”on”. Tillgängliga variabler är: `state`, `brightness`, `color_temp`, `red`, `green`, `blue`, `hue`, `sat`, `flash`, `transition` och `effect`. Värdena `red`, `green`, `blue` och `brightness` anges som heltal mellan 0 och 255. Värdet för `hue` anges som flyttal mellan 0 och 360. Värdet för `sat` anges som flyttal mellan 0 och 100. Värdet för `color_temp` anges som ett heltal i kelvin.
+[Mall]({value_templating_url}) för att extrahera den gröna färgkomponenten ur tillståndsnyttolasten. Mallens resultat ska vara ett heltal mellan 0 och 255.
+[Mall]({value_templating_url}) för att extrahera den röda färgkomponenten ur tillståndsnyttolasten. Mallens resultat ska vara ett heltal mellan 0 och 255.
+[Mall]({value_templating_url}) för att extrahera tillstånd från nyttolasten.
+En lista över de färglägen som ljuskällan stöder. Möjliga färglägen är På/Av, Ljusstyrka, Färgtemperatur, HS, XY, RGB, RGBW, RGBWW och Vitt. Om På/Av eller Ljusstyrka används måste det vara det enda värdet i listan. [Läs mer.]({url}#supported_color_modes)
+Flagga som definierar om ljuskällan stöder ljusstyrka när RGB-, RGBW- eller RGBWW-färgläget stöds.
+En [mall]({command_templating_url}) för att skapa nyttolasten som ska publiceras i ämnet för ljusstyrkekommandon.
+Anger det skalvärde som motsvarar den maximala ljusstyrkan (100 %).
+Det MQTT-ämne som integrationen prenumererar på för att ta emot tillståndsvärden för ljusstyrka. [Läs mer.]({url}#brightness_state_topic)
+Det MQTT-ämne som prenumereras på för att ta emot uppdateringar av färgläget. Om inget ämne har angetts ställs färgläget automatiskt in utifrån den senast mottagna giltiga färgen eller färgtemperaturen.
+En [mall]({command_templating_url}) för att skapa nyttolasten som ska publiceras i ämnet för färgtemperaturkommandon.
+Ämnet där kommandon publiceras för att styra färgtemperaturen. [Läs mer.]({url}#color_temp_command_topic)
+Det MQTT-ämne som integrationen prenumererar på för att ta emot uppdateringar av färgtemperaturen. [Läs mer.]({url}#color_temp_state_topic)
+Flagga som definierar om ljuskällan stöder effekter.
+Ämnet där kommandon publiceras för att styra ljuskällans effekttillstånd. [Läs mer.]({url}#effect_command_topic)
+Listan över effekter som ljuskällan stöder.
+Det MQTT-ämne som integrationen prenumererar på för att ta emot uppdateringar av effektens tillstånd. [Läs mer.]({url}#effect_state_topic)
+MQTT-ämnet där kommandon publiceras för att ändra ljuskällans färg i HS-format (nyans och färgmättnad). Nyansintervallet är 0°–360° och färgmättnadsintervallet 0–100. Obs! Ljusstyrka skickas separat i ämnet för ljusstyrkekommandon. [Läs mer.]({url}#hs_command_topic)
+Det MQTT-ämne som integrationen prenumererar på för att ta emot uppdateringar av färgen i HS-format. Nyttolasten ska innehålla nyans och färgmättnad, åtskilda med kommatecken, till exempel `359.5,100.0`. Ljusstyrkan tas emot separat i ämnet för ljusstyrketillstånd. [Läs mer.]({url}#hs_state_topic)
