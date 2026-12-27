@@ -22774,9 +22774,11 @@
     "source": {
       "other": "There are several variations in buffering. The **buffer distance** or buffer size **can vary** according to numerical values provided in the vector layer attribute table for each feature. The numerical values have to be defined in map units according to the Coordinate Reference System (CRS) used with the data. For example, the width of a buffer zone along the banks of a river can vary depending on the intensity of the adjacent land use. For intensive cultivation the buffer distance may be bigger than for organic farming (see Figure :numref:`figure_variable_buffer` and :numref:`table_buffer_attributes`)."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Det finns flera varianter av buffertberäkning. **Buffertavståndet**, eller buffertens storlek, **kan variera** utifrån talvärden som anges för varje objekt i vektorlagrets attributtabell. Värdena måste anges i kartenheter enligt det koordinatreferenssystem (CRS) som används för data. Bredden på en buffertzon längs en flodstrand kan till exempel variera beroende på hur intensivt marken intill används. Vid intensiv odling kan buffertavståndet vara större än vid ekologisk odling (se figur :numref:`figure_variable_buffer` och :numref:`table_buffer_attributes`)."
+    },
+    "readback": {
+      "other": "Buffringen kan varieras på flera sätt. **Buffertavståndet** eller buffertens storlek **kan variera** efter numeriska värden i vektorlagrets attributtabell för varje geoobjekt. Värdena måste anges i kartenheter enligt det koordinatreferenssystem (CRS) som används för data. Bredden på en buffertzon längs en flodstrand kan till exempel variera med intensiteten i den angränsande markanvändningen. Vid intensiv odling kan buffertavståndet vara större än vid ekologiskt jordbruk (se figur :numref:`figure_variable_buffer` och tabell :numref:`table_buffer_attributes`)."
     }
   },
   {
@@ -22784,9 +22786,11 @@
     "source": {
       "other": "Different buffer distances to rivers based on adjacent land use."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Olika buffertavstånd till floder beroende på angränsande markanvändning."
+    },
+    "readback": {
+      "other": "Olika buffertavstånd längs floder beroende på angränsande markanvändning."
     }
   },
   {
@@ -164599,6 +164603,246 @@
     },
     "readback": {
       "other": "I ett GIS-program representeras **buffertzoner** alltid som **vektorpolygoner** som omsluter andra polygon-, linje- eller punktobjekt (se :numref:`figure_point_buffer`, :numref:`figure_line_buffer`, :numref:`figure_polygon_buffer`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:58daddfa5def2d08a975a6cd3f40be6f:l:sv",
+    "source": {
+      "other": "Buffers around polyline features, such as rivers or roads, do not have to be on both sides of the lines. They can be on either the left side or the right side of the line feature. In these cases the left or right side is determined by the direction from the starting point to the end point of the line during digitising."
+    },
+    "old": {
+      "other": "Buffertar runt polylinjeobjekt, t.ex. floder eller vägar, behöver inte ligga på båda sidor om linjerna. De kan ligga antingen på vänster eller höger sida av linjefunktionen. I dessa fall bestäms vänster eller höger sida av riktningen från linjens startpunkt till dess slutpunkt under digitaliseringen."
+    },
+    "readback": {
+      "other": "Buffertar runt polylinjeobjekt, till exempel floder eller vägar, behöver inte ligga på båda sidor om linjerna. De kan ligga antingen till vänster eller till höger om linjeobjektet. Vilken sida som är vänster respektive höger avgörs av riktningen från linjens startpunkt till dess slutpunkt vid digitaliseringen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:c58d8b47eb95e2ee5b2449e3e00c2231:l:sv",
+    "source": {
+      "other": "A feature can also have more than one buffer zone. A nuclear power plant may be buffered with distances of 10, 15, 25 and 30 km, thus forming multiple rings around the plant as part of an evacuation plan (see :numref:`figure_multiple_buffers`)."
+    },
+    "old": {
+      "other": "En funktion kan också ha mer än en buffertzon. Ett kärnkraftverk kan buffras med avstånd på 10, 15, 25 och 30 km, vilket bildar flera ringar runt anläggningen som en del av en evakueringsplan (se :numref:`figure_multiple_buffers`)."
+    },
+    "readback": {
+      "other": "Ett geoobjekt kan också ha flera buffertzoner. Runt ett kärnkraftverk kan man till exempel skapa buffertar på 10, 15, 25 och 30 km. Då bildas flera ringar runt anläggningen som kan användas i en evakueringsplan (se :numref:`figure_multiple_buffers`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:6dbc6d6a87be2f5b894a73e26c0e43bf:l:sv",
+    "source": {
+      "other": "Buffering a point feature with distances of 10, 15, 25 and 30 km."
+    },
+    "old": {
+      "other": "Buffring av en punktfunktion med avstånden 10, 15, 25 och 30 km."
+    },
+    "readback": {
+      "other": "Buffring av ett punktobjekt med avstånden 10, 15, 25 och 30 km."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:8fb771494ac61f650af7b178a9f6bbc9:l:sv",
+    "source": {
+      "other": "Buffer zones often have dissolved boundaries so that there are no overlapping areas between the buffer zones. In some cases though, it may also be useful for boundaries of buffer zones to remain intact, so that each buffer zone is a separate polygon and you can identify the overlapping areas (see Figure :numref:`figure_buffer_dissolve`)."
+    },
+    "old": {
+      "other": "Buffertzoner har ofta upplösta gränser så att det inte finns några överlappande områden mellan buffertzonerna. I vissa fall kan det dock också vara användbart att gränserna för buffertzoner förblir intakta, så att varje buffertzon är en separat polygon och du kan identifiera de överlappande områdena (se figur :numref:`figure_buffer_dissolve`)."
+    },
+    "readback": {
+      "other": "Buffertzoner har ofta upplösta gränser så att zonerna inte överlappar varandra. I vissa fall är det däremot användbart att behålla gränserna, så att varje buffertzon är en separat polygon och överlappande områden går att identifiera (se figur :numref:`figure_buffer_dissolve`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:0ac4e6916c6b8778acbabaf9506e7f9c:l:sv",
+    "source": {
+      "other": "Buffer zones around polygon features are usually extended outward from a polygon boundary but it is also possible to create a buffer zone inward from a polygon boundary. Say, for example, the Department of Tourism wants to plan a new road around Robben Island and environmental laws require that the road is at least 200 meters inward from the coastline. They could use an inward buffer to find the 200 m line inland and then plan their road not to go beyond that line."
+    },
+    "old": {
+      "other": "Buffertzoner runt polygonelement sträcker sig vanligtvis utåt från polygonens gräns, men det är också möjligt att skapa en buffertzon inåt från polygonens gräns. Säg till exempel att turistdepartementet vill planera en ny väg runt Robben Island och att miljölagarna kräver att vägen ligger minst 200 meter in från kustlinjen. De skulle kunna använda en inåtriktad buffert för att hitta 200-meterslinjen inåt land och sedan planera sin väg så att den inte går utanför den linjen."
+    },
+    "readback": {
+      "other": "Buffertzoner runt polygonobjekt sträcker sig vanligtvis utåt från polygongränsen, men det går också att skapa en buffertzon inåt från gränsen. Tänk dig att turistdepartementet vill planera en ny väg runt Robben Island och att miljölagstiftningen kräver att vägen ligger minst 200 meter innanför kustlinjen. Med en inåtriktad buffert kan man hitta linjen 200 m inåt land och sedan planera vägen så att den inte går utanför linjen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:6382368e792a8759768cb62b6447be8e:l:sv",
+    "source": {
+      "other": "Most GIS Applications offer buffer creation as an analysis tool, but the options for creating buffers can vary. For example, not all GIS Applications allow you to buffer on either the left side or the right side of a line feature, to dissolve the boundaries of buffer zones or to buffer inward from a polygon boundary."
+    },
+    "old": {
+      "other": "De flesta GIS-program erbjuder buffertskapande som ett analysverktyg, men alternativen för att skapa buffertar kan variera. Det är t.ex. inte alla GIS-program som tillåter att man buffrar på antingen vänster eller höger sida av en linjefunktion, att man löser upp gränserna för buffertzoner eller att man buffrar inåt från en polygongräns."
+    },
+    "readback": {
+      "other": "De flesta GIS-program erbjuder buffring som analysverktyg, men alternativen varierar. Alla program låter dig till exempel inte buffra enbart till vänster eller höger om ett linjeobjekt, lösa upp buffertzonernas gränser eller buffra inåt från en polygongräns."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:5c836dd57bdb1bef79ff4501f2f260fa:l:sv",
+    "source": {
+      "other": "**Spatial overlay** is a process that allows you to identify the relationships between two polygon features that share all or part of the same area. The output vector layer is a combination of the input features information (see :numref:`figure_overlay_operations`)."
+    },
+    "old": {
+      "other": "**Spatial overlay** är en process som gör att du kan identifiera relationerna mellan två polygonfunktioner som delar hela eller delar av samma område. Det utgående vektorlagret är en kombination av informationen om de ingående funktionerna (se :numref:`figure_overlay_operations`)."
+    },
+    "readback": {
+      "other": "**Spatial överlagring** är en process som gör det möjligt att identifiera relationerna mellan två polygonobjekt som helt eller delvis täcker samma område. Vektorlagret som skapas kombinerar informationen om indatageoobjekten (se :numref:`figure_overlay_operations`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:ab4f59f045d8d9dadc1542df4d9982e8:l:sv",
+    "source": {
+      "other": "**Intersection**: The output layer contains all areas where both layers overlap (intersect)."
+    },
+    "old": {
+      "other": "**Intersektion**: Utmatningslagret innehåller alla områden där de båda lagren överlappar varandra (skär varandra)."
+    },
+    "readback": {
+      "other": "**Intersektion**: Utdatalagret innehåller alla områden där de båda lagren överlappar varandra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:022a604ec2afacbb745a6d92f79c950d:l:sv",
+    "source": {
+      "other": "**Union**: the output layer contains all areas of the two input layers combined."
+    },
+    "old": {
+      "other": "**Union**: det utgående lagret innehåller alla områden i de två ingående lagren kombinerade."
+    },
+    "readback": {
+      "other": "**Union**: Utdatalagret innehåller alla områden i de båda indatalagren."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:0dfdeb271220b73a9bc5cc591a10849c:l:sv",
+    "source": {
+      "other": "**Symmetrical difference**: The output layer contains all areas of the input layers except those areas where the two layers overlap (intersect)."
+    },
+    "old": {
+      "other": "**Symmetrisk skillnad**: Utmatningslagret innehåller alla områden i inmatningslagren utom de områden där de två lagren överlappar varandra (korsar varandra)."
+    },
+    "readback": {
+      "other": "**Symmetrisk differens**: Utdatalagret innehåller alla områden i indatalagren utom dem där lagren överlappar varandra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:00771baa23907a8505712391cb94fb92:l:sv",
+    "source": {
+      "other": "**Difference**: The output layer contains all areas of the first input layer that do not overlap (intersect) with the second input layer."
+    },
+    "old": {
+      "other": "**Differens**: Utmatningslagret innehåller alla områden i det första inmatningslagret som inte överlappar (skär) det andra inmatningslagret."
+    },
+    "readback": {
+      "other": "**Differens**: Utdatalagret innehåller alla områden i det första indatalagret som inte överlappar det andra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:9ad77373954dabfb9fc659cfeca1e924:l:sv",
+    "source": {
+      "other": "**Buffer zones** describe areas around real world features."
+    },
+    "old": {
+      "other": "**Buffertzoner** beskriver områden runt verkliga funktioner."
+    },
+    "readback": {
+      "other": "**Buffertzoner** beskriver områden runt objekt i verkligheten."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:77d914524a0d996081ac2eae655ff800:l:sv",
+    "source": {
+      "other": "A feature can have **multiple** buffer zones."
+    },
+    "old": {
+      "other": "En funktion kan ha **flera** buffertzoner."
+    },
+    "readback": {
+      "other": "Ett geoobjekt kan ha **flera** buffertzoner."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:388a1d9224eecc8d6da48b07a2f489f0:l:sv",
+    "source": {
+      "other": "The size of a buffer zone is defined by a **buffer distance**."
+    },
+    "old": {
+      "other": "Storleken på en buffertzon definieras av ett **bufferavstånd**."
+    },
+    "readback": {
+      "other": "Storleken på en buffertzon definieras av ett **buffertavstånd**."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:e18cd6837f91b9db274ac3d879c70a72:l:sv",
+    "source": {
+      "other": "A buffer distance has to be an **integer** or **floating point** value."
+    },
+    "old": {
+      "other": "Ett buffertavstånd måste vara ett **integer**- eller **floating point**-värde."
+    },
+    "readback": {
+      "other": "Ett buffertavstånd måste vara ett **heltal** eller ett **flyttal**."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:17b9d4ac1fefac41a3505ac0a1b4e11b:l:sv",
+    "source": {
+      "other": "A buffer distance can be different for each feature within a vector layer."
+    },
+    "old": {
+      "other": "Ett buffertavstånd kan vara olika för varje funktion inom ett vektorlager."
+    },
+    "readback": {
+      "other": "Ett buffertavstånd kan vara olika för varje geoobjekt i ett vektorlager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:144a211e73bf0f836dcf17a65008e1ab:l:sv",
+    "source": {
+      "other": "For controlling protesting groups, the police want to establish a neutral zone to keep protesters at least 100 meters from a building. Create a buffer around a building and colour it so that event planners can see where the buffer area is."
+    },
+    "old": {
+      "other": "För att kontrollera protesterande grupper vill polisen upprätta en neutral zon för att hålla demonstranter minst 100 meter från en byggnad. Skapa en buffert runt en byggnad och färglägg den så att evenemangsplanerare kan se var buffertområdet finns."
+    },
+    "readback": {
+      "other": "Polisen vill skapa en neutral zon för att hålla demonstranter minst 100 meter från en byggnad. Skapa en buffert runt byggnaden och färglägg den så att evenemangsplanerarna ser var buffertzonen ligger."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:9d16a49efff73ca37f0d88501d7b234a:l:sv",
+    "source": {
+      "other": "Imagine that the city wants to introduce a law stipulating that no bottle stores may be within a 1000 meter buffer zone of a school or a church. Create a 1 km buffer around your school and then go and see if there would be any bottle stores too close to your school."
+    },
+    "old": {
+      "other": "Föreställ dig att staden vill införa en lag som föreskriver att inga flaskbutiker får finnas inom en 1000 meters buffertzon från en skola eller en kyrka. Skapa en buffert på 1 km runt din skola och gå sedan och se om det skulle finnas några flaskbutiker för nära din skola."
+    },
+    "readback": {
+      "other": "Föreställ dig att staden vill införa en lag som förbjuder alkoholbutiker inom en buffertzon på 1 000 meter runt en skola eller kyrka. Skapa en buffert på 1 km runt skolan och undersök om någon alkoholbutik ligger för nära."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:bf6e56dba0956c9c02c77884af364244:l:sv",
+    "source": {
+      "other": "If you don't have a computer available, you can use a toposheet and a compass to create buffer zones around buildings. Make small pencil marks at an equal distance all along your feature using the compass, then connect the marks using a ruler!"
+    },
+    "old": {
+      "other": "Om du inte har tillgång till en dator kan du använda ett toposblad och en kompass för att skapa buffertzoner runt byggnader. Gör små blyertsmarkeringar på lika avstånd längs hela objektet med hjälp av kompassen och anslut sedan markeringarna med en linjal!"
+    },
+    "readback": {
+      "other": "Om du inte har tillgång till en dator kan du använda ett topografiskt kartblad och en passare för att skapa buffertzoner runt byggnader. Gör små blyertsmarkeringar på samma avstånd från objektet längs hela dess kant med passaren och förena sedan markeringarna med en linjal!"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:dcc100d642970a0385f274fac485b264:s:abafb33d803676574b0fc7f2a0d74f6d:l:sv",
+    "source": {
+      "other": "The QGIS User Guide also has more detailed information on analysing vector data in QGIS."
+    },
+    "old": {
+      "other": "I QGIS User Guide finns också mer detaljerad information om hur man analyserar vektordata i QGIS."
+    },
+    "readback": {
+      "other": "I QGIS User Guide finns också mer detaljerad information om hur du analyserar vektordata i QGIS."
     }
   }
 ]
