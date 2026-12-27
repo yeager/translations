@@ -143372,5 +143372,197 @@
     "readback": {
       "other": "För att lägga till enhetstestet i byggsystemet redigerar du :file:`CMakeLists.txt` i testkatalogen. Kopiera ett befintligt testblock och ersätt klassnamnet med ditt eget. Till exempel:"
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:9c2dcf25729606bf9cd1f18b1754ab9e:l:sv",
+    "source": {
+      "other": "Let's look a little more in detail at the individual lines. First we define the list of sources for our test. Since we have only one source file (following the methodology described above where class declaration and definition are in the same file) its a simple statement:"
+    },
+    "old": {
+      "other": "Låt oss titta lite mer i detalj på de enskilda raderna. Först definierar vi listan med källor för vårt test. Eftersom vi bara har en källfil (enligt den metodik som beskrivs ovan där klassdeklaration och definition finns i samma fil) är det ett enkelt uttalande:"
+    },
+    "readback": {
+      "other": "Vi går igenom raderna lite närmare. Först definierar vi listan över testets källfiler. Eftersom klassdeklarationen och definitionen finns i samma fil, som i exemplet ovan, räcker en enkel deklaration:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:c7ad46591219c324b75d938e6ff10902:l:sv",
+    "source": {
+      "other": "Next we tell cmake that it must make an executable from the test class. Remember in the previous section on the last line of the class implementation we included the moc outputs directly into our test class, so that will give it (among other things) a main method so the class can be compiled as an executable:"
+    },
+    "old": {
+      "other": "Därefter talar vi om för cmake att den måste skapa en körbar fil av testklassen. Kom ihåg att vi i föregående avsnitt på den sista raden i klassimplementeringen inkluderade moc-utgångarna direkt i vår testklass, så det kommer att ge den (bland annat) en main-metod så att klassen kan kompileras som en körbar fil:"
+    },
+    "readback": {
+      "other": "Sedan anger vi för CMake att testklassen ska byggas till ett körbart program. På sista raden i klassimplementeringen inkluderade vi filerna som moc genererar. Därmed får klassen bland annat en main-metod och kan kompileras till ett körbart program:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:055b13b433c00ee0a4c56891165d6c66:l:sv",
+    "source": {
+      "other": "Next we need to specify any library dependencies. At the moment, classes have been implemented with a catch-all QT_LIBRARIES dependency, but we will be working to replace that with the specific Qt libraries that each class needs only. Of course you also need to link to the relevant qgis libraries as required by your unit test."
+    },
+    "old": {
+      "other": "Därefter måste vi specificera eventuella biblioteksberoenden. För närvarande har klasser implementerats med ett övergripande QT_LIBRARIES-beroende, men vi kommer att arbeta för att ersätta det med de specifika Qt-bibliotek som varje klass bara behöver. Naturligtvis måste du också länka till de relevanta qgis-biblioteken som krävs av ditt enhetstest."
+    },
+    "readback": {
+      "other": "Därefter anger vi eventuella biblioteksberoenden. Klasserna har för närvarande ett gemensamt beroende av QT_LIBRARIES, men vi planerar att ersätta det med de Qt-bibliotek som varje klass behöver. Länka också till de QGIS-bibliotek som enhetstestet kräver."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:2c51bed0400be824e2d601af7d15a8b9:l:sv",
+    "source": {
+      "other": "Next we tell cmake to install the tests to the same place as the qgis binaries itself. This is something we plan to remove in the future so that the tests can run directly from inside the source tree."
+    },
+    "old": {
+      "other": "Därefter säger vi till cmake att installera testerna på samma plats som qgis-binärfilerna själva. Detta är något vi planerar att ta bort i framtiden så att testerna kan köras direkt inifrån källträdet."
+    },
+    "readback": {
+      "other": "Sedan anger vi för CMake att testerna ska installeras på samma plats som QGIS körbara filer. Vi planerar att ta bort detta så att testerna kan köras direkt från källträdet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:23890ba762b807cbe6d4e03b1ba5ff76:l:sv",
+    "source": {
+      "other": "Finally the above uses ``ADD_TEST`` to register the test with cmake / ctest. Here is where the best magic happens - we register the class with ctest. If you recall in the overview we gave in the beginning of this section, we are using both QtTest and CTest together. To recap, QtTest adds a main method to your test unit and handles calling your test methods within the class. It also provides some macros like ``QVERIFY`` that you can use as to test for failure of the tests using conditions. The output from a QtTest unit test is an executable which you can run from the command line. However when you have a suite of tests and you want to run each executable in turn, and better yet integrate running tests into the build process, the CTest is what we use."
+    },
+    "old": {
+      "other": "Slutligen använder ovanstående ``ADD_TEST`` för att registrera testet med cmake / ctest. Det är här den bästa magin händer - vi registrerar klassen med ctest. Om du minns i den översikt vi gav i början av detta avsnitt använder vi både QtTest och CTest tillsammans. För att sammanfatta, QtTest lägger till en huvudmetod till din testenhet och hanterar anrop av dina testmetoder inom klassen. Det ger också några makron som ``QVERIFY`` som du kan använda för att testa om testerna misslyckas med hjälp av villkor. Utdata från ett QtTest-enhetstest är en körbar fil som du kan köra från kommandoraden. Men när du har en svit med tester och du vill köra varje körbar i tur och ordning, och ännu bättre integrera körtester i byggprocessen, är CTest det vi använder."
+    },
+    "readback": {
+      "other": "Slutligen registrerar ``ADD_TEST`` testet hos CMake/CTest. QtTest och CTest används tillsammans. QtTest lägger till en main-metod i testet och anropar klassens testmetoder. Det tillhandahåller också makron som ``QVERIFY`` för att kontrollera villkor och upptäcka misslyckade tester. Ett QtTest-enhetstest blir ett körbart program som du kan starta från kommandoraden. CTest använder vi för att köra en hel uppsättning tester i tur och ordning och för att integrera testkörningen i byggprocessen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:e7c40953a27e79d155c611781f08c717:l:sv",
+    "source": {
+      "other": "Building your unit test"
+    },
+    "old": {
+      "other": "Bygga ditt enhetstest"
+    },
+    "readback": {
+      "other": "Bygga enhetstestet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:3dab9e6e8b5a6933b8589cb3a1c3d779:l:sv",
+    "source": {
+      "other": "Run ``ccmake ..`` ( or ``cmakesetup ..`` under windows) and interactively set the ``ENABLE_TESTS`` flag to ``ON``."
+    },
+    "old": {
+      "other": "Kör ``ccmake ..`` ( eller ``cmakesetup ..`` under Windows) och sätt interaktivt flaggan ``ENABLE_TESTS`` till ``ON``."
+    },
+    "readback": {
+      "other": "Kör ``ccmake ..`` (eller ``cmakesetup ..`` i Windows) och sätt flaggan ``ENABLE_TESTS`` till ``ON`` interaktivt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:97f3e8264102fa06c25f6f1df9d5e7ff:l:sv",
+    "source": {
+      "other": "Add a command line flag to cmake e.g. ``cmake -DENABLE_TESTS=true ..``"
+    },
+    "old": {
+      "other": "Lägg till en kommandoradsflagga till cmake, t.ex. ``cmake -DENABLE_TESTS=true ..```"
+    },
+    "readback": {
+      "other": "Lägg till en flagga på kommandoraden för CMake, till exempel ``cmake -DENABLE_TESTS=true ..``"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:062647f2d618cfda71af17338918dcb4:l:sv",
+    "source": {
+      "other": "Other than that, just build QGIS as per normal and the tests should build too."
+    },
+    "old": {
+      "other": "Utöver detta är det bara att bygga QGIS som vanligt och testerna bör också byggas."
+    },
+    "readback": {
+      "other": "Bygg sedan QGIS som vanligt. Då bör även testerna byggas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:ff4d8eed30e9c84e34f7c2d96ea0a814:l:sv",
+    "source": {
+      "other": "The ``make test`` command will invoke CTest which will run each test that was registered using the ADD_TEST CMake directive described above. Typical output from ``make test`` will look like this:"
+    },
+    "old": {
+      "other": "Kommandot ``make test`` kommer att anropa CTest som kommer att köra varje test som registrerades med hjälp av ADD_TEST CMake-direktivet som beskrivs ovan. Typisk utdata från ``make test`` kommer att se ut så här:"
+    },
+    "readback": {
+      "other": "Kommandot ``make test`` anropar CTest, som kör varje test som registrerats med CMake-direktivet ADD_TEST ovan. Typiska utdata från ``make test`` ser ut så här:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:3bad29af26ece48c1449e4704ebb4c82:l:sv",
+    "source": {
+      "other": "If a test fails, you can use the ctest command to examine more closely why it failed. Use the ``-R`` option to specify a regex for which tests you want to run and ``-V`` to get verbose output:"
+    },
+    "old": {
+      "other": "Om ett test misslyckas kan du använda kommandot ctest för att undersöka närmare varför det misslyckades. Använd alternativet ``-R`` för att ange en regex för vilka tester du vill köra och ``-V`` för att få utförliga utdata:"
+    },
+    "readback": {
+      "other": "Om ett test misslyckas kan du använda ctest för att undersöka orsaken. Med ``-R`` anger du ett reguljärt uttryck för vilka tester som ska köras och med ``-V`` får du utförliga utdata:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:247ba50aaaa6377c47d648e4ed90ddfc:l:sv",
+    "source": {
+      "other": "C++ tests are ordinary applications. You can run them from the build folder like any executable."
+    },
+    "old": {
+      "other": "C++-tester är vanliga applikationer. Du kan köra dem från build-mappen som vilken körbar fil som helst."
+    },
+    "readback": {
+      "other": "C++-testerna är vanliga program. Du kan köra dem från byggkatalogen som vilket körbart program som helst."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:d697b7d30c583c8659a43341218927a5:l:sv",
+    "source": {
+      "other": "By default all test temporary files are written to the system temp directory (for example ``/tmp/`` on Linux systems or ``C:\\temp`` on Windows). A lot of files can be created in this directory during the test run."
+    },
+    "old": {
+      "other": "Som standard skrivs alla temporära testfiler till systemets temp-katalog (t.ex. ``/tmp/`` på Linux-system eller ``C:\\temp`` på Windows). Många filer kan skapas i den här katalogen under testkörningen."
+    },
+    "readback": {
+      "other": "Som standard skrivs alla tillfälliga testfiler till systemets temporära katalog, till exempel ``/tmp/`` på Linux eller ``C:\\temp`` på Windows. Många filer kan skapas där under testkörningen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:12bf5d27043e75176153aafbcc457e74:l:sv",
+    "source": {
+      "other": "If you do not want to mix up with the common system temp directory (for example on a multi user server or in case of permission issue), you can create your own temp directory and specify it to ``ctest`` by setting the ``TMPDIR`` environment variable with your new directory."
+    },
+    "old": {
+      "other": "Om du inte vill blanda dig med systemets vanliga temp-katalog (t.ex. på en server med flera användare eller vid behörighetsproblem) kan du skapa din egen temp-katalog och ange den för ``ctest`` genom att ange din nya katalog i miljövariabeln ``TMPDIR``."
+    },
+    "readback": {
+      "other": "Om du vill undvika systemets gemensamma temporära katalog, till exempel på en server med flera användare eller vid behörighetsproblem, kan du skapa en egen katalog och ange den för ``ctest`` genom att sätta miljövariabeln ``TMPDIR``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:b860db2409c21f4d77d991e468f52464:l:sv",
+    "source": {
+      "other": "C++ Tests"
+    },
+    "old": {
+      "other": "C++-test"
+    },
+    "readback": {
+      "other": "C++-tester"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:f186a4652c7bc8492475268cd8a1e313:l:sv",
+    "source": {
+      "other": "For C++ unit tests, QtCreator automatically adds run targets, so you can start them from the debugger."
+    },
+    "old": {
+      "other": "För C++-enhetstester lägger QtCreator automatiskt till körmål så att du kan starta dem från felsökaren."
+    },
+    "readback": {
+      "other": "För C++-enhetstester lägger Qt Creator automatiskt till körmål, så att du kan starta testerna från felsökaren."
+    }
   }
 ]
