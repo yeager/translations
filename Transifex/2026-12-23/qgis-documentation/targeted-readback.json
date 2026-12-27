@@ -180634,5 +180634,269 @@
     "readback": {
       "other": "Utöver attributen som beskriver flygplatserna har lagret `airports` ett fält, ``fk_region``, som fungerar som främmande nyckel. Om du använder en databas vill du troligen definiera en begränsning för fältet. Det innehåller alltid ett region-id och kan ses som en pekare till regionen som flygplatsen tillhör."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:0c077ed5b1191c8ca209fd7604819276:l:sv",
+    "source": {
+      "other": "All you have to do is to tell QGIS the relation between the layers so that you can design a custom edit form for editing and QGIS takes care of the setup. It works with different providers (so you can also use it with shape and csv files)."
+    },
+    "old": {
+      "other": "Allt du behöver göra är att tala om för QGIS relationen mellan lagren så att du kan utforma ett anpassat redigeringsformulär för redigering och QGIS tar hand om installationen. Det fungerar med olika leverantörer (så du kan också använda det med shape- och csv-filer)."
+    },
+    "readback": {
+      "other": "Du behöver bara ange relationen mellan lagren i QGIS. Sedan kan du utforma ett eget redigeringsformulär medan QGIS sköter inställningarna. Det fungerar med olika dataleverantörer, även för shapefiler och CSV-filer."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:178a4346557093f660e73e9c4e3a0f64:l:sv",
+    "source": {
+      "other": "The first thing we are going to do is to let QGIS know about the relations between the layers. This is done in :menuselection:`Project --> Properties...`. Open the :guilabel:`Relations` tab and click on |symbologyAdd| :guilabel:`Add Relation`."
+    },
+    "old": {
+      "other": "Det första vi ska göra är att berätta för QGIS om relationerna mellan lagren. Detta görs i :menuselection:`Projekt --> Egenskaper...`. Öppna fliken :guilabel:`Relationer` och klicka på |symbologyAdd| :guilabel:`Lägg till relation`."
+    },
+    "readback": {
+      "other": "Börja med att ange relationerna mellan lagren i QGIS. Välj :menuselection:`Project --> Properties...`. Öppna fliken :guilabel:`Relations` och klicka på |symbologyAdd| :guilabel:`Add Relation`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:845061e59838dc38a8394d822a0add78:l:sv",
+    "source": {
+      "other": "**Name** is going to be used as a title. It should be a human readable string describing what the relation is used for. We will just call say **airport_relation** in this case."
+    },
+    "old": {
+      "other": "**Namn** kommer att användas som en titel. Det ska vara en mänskligt läsbar sträng som beskriver vad relationen används till. I det här fallet säger vi bara **airport_relation**."
+    },
+    "readback": {
+      "other": "**Name** används som titel. Ange en lättläst text som beskriver vad relationen används till. Här kallar vi den **airport_relation**."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:a19c01a16b209580ec8e0f84058ab347:l:sv",
+    "source": {
+      "other": "**Referenced Layer (Parent)** also considered as parent layer, is the one with the primary key, pointed to, so here it is the ``regions`` layer. You need to define the primary key of the referenced layer, so it is ``ID``."
+    },
+    "old": {
+      "other": "**Referenced Layer (Parent)** betraktas också som överordnat lager, är det med primärnyckeln, pekade på, så här är det ``regioner``-lagret. Du måste definiera den primära nyckeln för det refererade lagret, så det är ``ID``."
+    },
+    "readback": {
+      "other": "**Referenced Layer (Parent)** är det överordnade lagret som primärnyckeln finns i och som referensen pekar på. Här är det lagret ``regions``. Ange primärnyckeln för det refererade lagret, här ``ID``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:68eeb29c1eee975ee5b918fcb2be72c7:l:sv",
+    "source": {
+      "other": "**Referencing Layer (Child)** also considered as child layer, is the one with the foreign key field on it. In our case, this is the ``airports`` layer. For this layer you need to add a referencing field which points to the other layer, so this is ``fk_region``."
+    },
+    "old": {
+      "other": "**Referencing Layer (Child)** betraktas också som barnlager, det är det som har det främmande nyckelfältet på sig. I vårt fall är detta ``flygplatser``-lagret. För detta lager måste du lägga till ett referensfält som pekar på det andra lagret, så det här är ``fk_region``."
+    },
+    "readback": {
+      "other": "**Referencing Layer (Child)** är det underordnade lagret som innehåller fältet med den främmande nyckeln. Här är det lagret ``airports``. Lägg till ett referensfält som pekar på det andra lagret, här ``fk_region``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:1fa35efd6cf7de40585cc77cc73dbe6e:l:sv",
+    "source": {
+      "other": "Sometimes, you need more than a single field to uniquely identify features in a layer. Creating a relation with such a layer requires a **composite key**, i.e. more than a single pair of matching fields. Use the |symbologyAdd| :sup:`Add new field pair as part of a composite foreign key` button to add as many pairs as necessary."
+    },
+    "old": {
+      "other": "Ibland behöver du mer än ett enda fält för att unikt identifiera funktioner i ett lager. För att skapa en relation med ett sådant lager krävs en **kompositnyckel**, dvs. mer än ett enda par matchande fält. Använd knappen |symbologyAdd| :sup:`Lägg till nytt fältpar som en del av en sammansatt främmande nyckel` för att lägga till så många par som behövs."
+    },
+    "readback": {
+      "other": "Ibland behövs flera fält för att entydigt identifiera geoobjekt i ett lager. En sådan relation kräver en **sammansatt nyckel**, alltså flera par av matchande fält. Använd knappen |symbologyAdd| :sup:`Add new field pair as part of a composite foreign key` för att lägga till så många par som behövs."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:37a0c62ba4c3fba800d40d9016cc1e07:l:sv",
+    "source": {
+      "other": "**Id** will be used for internal purposes and has to be unique. You may need it to build :ref:`custom forms <customize_form>`. If you leave it empty, one will be generated for you but you can assign one yourself to get one that is easier to handle"
+    },
+    "old": {
+      "other": "**Id** kommer att användas för interna ändamål och måste vara unikt. Du kan behöva det för att bygga :ref:`custom forms <customize_form>`. Om du lämnar det tomt kommer ett att genereras åt dig, men du kan tilldela ett själv för att få ett som är lättare att hantera"
+    },
+    "readback": {
+      "other": "**Id** används internt och måste vara unikt. Du kan behöva det för att skapa :ref:`anpassade formulär <customize_form>`. Om du lämnar fältet tomt skapas ett id automatiskt. Du kan också ange ett eget som är lättare att hantera"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:c1ba29f59d86c47bfcccd336e539ca23:l:sv",
+    "source": {
+      "other": "**Relationship strength** sets the strength of the relation between the parent and the child layer. The default :guilabel:`Association` type means that the parent layer is *simply* linked to the child one while the :guilabel:`Composition` type allows you to duplicate also the child features when duplicating the parent ones and on deleting a feature the children are deleted as well, resulting in cascade over all levels (means children of children of... are deleted as well)."
+    },
+    "old": {
+      "other": "**Relationship strength** anger styrkan i relationen mellan det överordnade och det underordnade lagret. Standardtypen :guilabel:`Association` innebär att det överordnade lagret är *enkelt* länkat till det underordnade medan typen :guilabel:`Composition` gör att du kan duplicera även de underordnade funktionerna när du duplicerar de överordnade och när du tar bort en funktion tas även de underordnade bort, vilket resulterar i en kaskad över alla nivåer (vilket innebär att barn till barn till... också tas bort)."
+    },
+    "readback": {
+      "other": "**Relationship strength** anger relationens styrka mellan det överordnade och det underordnade lagret. Med standardtypen :guilabel:`Association` länkas lagren till varandra. Med :guilabel:`Composition` kan även underordnade geoobjekt dupliceras när du duplicerar överordnade objekt. Om du tar bort ett objekt tas dess underordnade objekt också bort, och borttagningen fortsätter genom alla nivåer."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:e550e90d65d1f0240087c116da26dbdf:l:sv",
+    "source": {
+      "other": "Adding a relation between regions and airports layers"
+    },
+    "old": {
+      "other": "Lägga till en relation mellan region- och flygplatslager"
+    },
+    "readback": {
+      "other": "Lägga till en relation mellan lagren med regioner och flygplatser"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:f1e8b8722c500531577ebdb7b4f1e4a8:l:sv",
+    "source": {
+      "other": "From the :guilabel:`Relations` tab, you can also press the |symbologyAdd| :guilabel:`Discover Relation` button to fetch the relations available from the providers of the loaded layers. This is possible for layers stored in data providers like PostgreSQL or SpatiaLite."
+    },
+    "old": {
+      "other": "Från fliken :guilabel:`Relations` kan du också trycka på knappen |symbologyAdd| :guilabel:`Discover Relation` för att hämta de relationer som är tillgängliga från leverantörerna av de laddade lagren. Detta är möjligt för lager som lagras i dataleverantörer som PostgreSQL eller SpatiaLite."
+    },
+    "readback": {
+      "other": "På fliken :guilabel:`Relations` kan du också klicka på |symbologyAdd| :guilabel:`Discover Relation` för att hämta tillgängliga relationer från de inlästa lagrens dataleverantörer. Det fungerar för lager i exempelvis PostgreSQL och SpatiaLite."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:16453bc33674559697f7001f39873feb:l:sv",
+    "source": {
+      "other": "Now that QGIS knows about the relation, it will be used to improve the forms it generates. As we did not change the default form method (autogenerated), it will just add a new widget in our form. So let's select the layer region in the legend and use the identify tool. Depending on your settings, the form might open directly or you will have to choose to open it in the identification dialog under actions."
+    },
+    "old": {
+      "other": "Nu när QGIS känner till relationen kommer den att användas för att förbättra de formulär som genereras. Eftersom vi inte har ändrat standardmetoden för formuläret (autogenererat) kommer det bara att lägga till en ny widget i vårt formulär. Så låt oss välja lagerregionen i förklaringen och använda identifieringsverktyget. Beroende på dina inställningar kan formuläret öppnas direkt eller så måste du välja att öppna det i identifieringsdialogen under åtgärder."
+    },
+    "readback": {
+      "other": "Nu när QGIS känner till relationen används den i formulären som skapas. Eftersom vi behöll standardmetoden för formulär (automatisk generering) läggs en ny komponent till i formuläret. Välj lagret med regioner i kartförklaringen och använd identifieringsverktyget. Beroende på inställningarna öppnas formuläret direkt, eller så får du välja att öppna det under åtgärder i identifieringsdialogrutan."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:b3ca01c49a7e76b29184e09e66d5335e:l:sv",
+    "source": {
+      "other": "Identification dialog regions with relation to airports"
+    },
+    "old": {
+      "other": "Identifiering av dialogregioner i förhållande till flygplatser"
+    },
+    "readback": {
+      "other": "Identifieringsdialogrutan för regioner med relation till flygplatser"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:afbdd67633ed0e56b64229bc55440540:l:sv",
+    "source": {
+      "other": "As you can see, the airports assigned to this particular region are all shown in a table. And there are also some buttons available. Let's review them shortly:"
+    },
+    "old": {
+      "other": "Som du kan se visas alla flygplatser som tilldelats den här regionen i en tabell. Och det finns också några knappar tillgängliga. Låt oss granska dem kort:"
+    },
+    "readback": {
+      "other": "Alla flygplatser som hör till regionen visas i en tabell. Här finns också några knappar som vi ska titta närmare på:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:4f6aa49f335b9c7f644871119cf31a04:l:sv",
+    "source": {
+      "other": "The |toggleEditing| button is for toggling the edit mode. Be aware that it toggles the edit mode of the airport layer, although we are in the feature form of a feature from the region layer. But the table is representing features of the airport layer."
+    },
+    "old": {
+      "other": "Knappen |toggleEditing| är till för att växla redigeringsläge. Tänk på att den växlar redigeringsläget för flygplatslagret, även om vi befinner oss i funktionsformatet för en funktion från regionlagret. Men tabellen representerar funktioner i flygplatslagret."
+    },
+    "readback": {
+      "other": "Med knappen |toggleEditing| växlar du redigeringsläge. Observera att den gäller flygplatslagret, även om du befinner dig i formuläret för ett geoobjekt i regionlagret. Tabellen visar geoobjekt från flygplatslagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:e7bada7757495fd63e0280d193a48031:l:sv",
+    "source": {
+      "other": "The |capturePoint| button lets you digitize the airport geometry in the map canvas and assigns the new feature to the current region by default. Note that the icon will change according to the geometry type."
+    },
+    "old": {
+      "other": "Med knappen |capturePoint| kan du digitalisera flygplatsgeometrin i kartbilden och tilldela den nya funktionen till den aktuella regionen som standard. Observera att ikonen kommer att ändras beroende på geometritypen."
+    },
+    "readback": {
+      "other": "Med knappen |capturePoint| kan du digitalisera flygplatsens geometri i kartvyn. Det nya geoobjektet tilldelas som standard den aktuella regionen. Ikonen ändras beroende på geometritypen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:56406eaf4ffbd2570aad9c646dd6b38b:l:sv",
+    "source": {
+      "other": "The |newTableRow| button adds a new record to the airport layer attribute table and assigns the new feature to the current region by default. The geometry can be drawn later with the :guilabel:`Add part` digitizing tool."
+    },
+    "old": {
+      "other": "Knappen |newTableRow| lägger till en ny post i attributtabellen för flygplatslagret och tilldelar den nya funktionen till den aktuella regionen som standard. Geometrin kan ritas senare med digitaliseringsverktyget :guilabel:`Add part`."
+    },
+    "readback": {
+      "other": "Knappen |newTableRow| lägger till en ny post i flygplatslagrets attributtabell och tilldelar som standard det nya geoobjektet till den aktuella regionen. Geometrin kan du rita senare med digitaliseringsverktyget :guilabel:`Add part`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:907b6228fc28c452df6ea34a5df5cea0:l:sv",
+    "source": {
+      "other": "The |duplicateFeature| button allows you to copy and paste one or more child features within the child layer. They can later be assigned to a different parent feature or have their attributes modified."
+    },
+    "old": {
+      "other": "Med knappen |duplicateFeature| kan du kopiera och klistra in en eller flera underordnade funktioner i det underordnade lagret. De kan senare tilldelas en annan överordnad funktion eller få sina attribut modifierade."
+    },
+    "readback": {
+      "other": "Med knappen |duplicateFeature| kan du kopiera och klistra in ett eller flera underordnade geoobjekt inom lagret. Du kan sedan tilldela dem ett annat överordnat objekt eller ändra deras attribut."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:16683fad96f94548f3ca8d4113fdc4b2:l:sv",
+    "source": {
+      "other": "The |deleteSelectedFeatures| button deletes the selected airport(s) permanently."
+    },
+    "old": {
+      "other": "Knappen |deleteSelectedFeatures| raderar den eller de valda flygplatserna permanent."
+    },
+    "readback": {
+      "other": "Knappen |deleteSelectedFeatures| tar permanent bort de valda flygplatserna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:adbc026fcca0a6e3e0203902132a6227:l:sv",
+    "source": {
+      "other": "The |link| symbol opens a new dialog where you can select any existing airport which will then be assigned to the current region. This may be handy if you created the airport on the wrong region by accident."
+    },
+    "old": {
+      "other": "Symbolen |link| öppnar en ny dialogruta där du kan välja en befintlig flygplats som sedan kommer att tilldelas den aktuella regionen. Detta kan vara praktiskt om du råkade skapa flygplatsen i fel region."
+    },
+    "readback": {
+      "other": "Symbolen |link| öppnar en dialogruta där du kan välja en befintlig flygplats som då tilldelas den aktuella regionen. Det är användbart om du av misstag skapade flygplatsen i fel region."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:20da63a20d9f7ca6a73bfc4c28894bdd:l:sv",
+    "source": {
+      "other": "The |unlink| symbol unlinks the selected airport(s) from the current region, leaving them unassigned (the foreign key is set to NULL) effectively."
+    },
+    "old": {
+      "other": "Symbolen |unlink| kopplar bort den eller de valda flygplatserna från den aktuella regionen och lämnar dem utan tilldelning (främmande nyckel sätts till NULL) i praktiken."
+    },
+    "readback": {
+      "other": "Symbolen |unlink| kopplar bort de valda flygplatserna från den aktuella regionen. De saknar då tilldelning och den främmande nyckeln sätts till NULL."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:46651dba9ea952f623cfaf90672a0bde:l:sv",
+    "source": {
+      "other": "With the |zoomToSelected| button you can zoom the map to the selected child features."
+    },
+    "old": {
+      "other": "Med knappen |zoomToSelected| kan du zooma kartan till de valda barnfunktionerna."
+    },
+    "readback": {
+      "other": "Med knappen |zoomToSelected| kan du zooma kartan till de valda underordnade geoobjekten."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:9b217f05c6d613715418f4f80d10a884:l:sv",
+    "source": {
+      "other": "The two buttons |formView| and |openTable| to the right switch between the :ref:`table view and form view <attribute_table_view>` of the related child features."
+    },
+    "old": {
+      "other": "De två knapparna |formView| och |openTable| till höger växlar mellan :ref:`tabellvy och formulärvy <attribute_table_view>` för de relaterade underordnade funktionerna."
+    },
+    "readback": {
+      "other": "Knapparna |formView| och |openTable| till höger växlar mellan :ref:`tabellvy och formulärvy <attribute_table_view>` för de relaterade underordnade geoobjekten."
+    }
   }
 ]
