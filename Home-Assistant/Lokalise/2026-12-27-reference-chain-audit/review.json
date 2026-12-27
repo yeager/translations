@@ -1,0 +1,89 @@
+{
+  "scope": "Live Lokalise API snapshots of HA Core, Frontend, Android, iOS and MA Server, Frontend, Mobile, Desktop. References expanded within each project; archived keys excluded from roots.",
+  "method": "Compare explicit source and Swedish reference paths, check target existence and traverse target references for cycles.",
+  "projects": {
+    "haa": {
+      "counts": {
+        "active": 1702,
+        "source_with_references": 0,
+        "target_with_references": 4
+      },
+      "different_reference_paths": []
+    },
+    "hac": {
+      "counts": {
+        "active": 81751,
+        "source_with_references": 24909,
+        "target_with_references": 25123,
+        "different_reference_paths": 3
+      },
+      "different_reference_paths": [
+        {
+          "key": "component::miele::entity::sensor::plate::state:::118",
+          "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+          "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost%]"
+        },
+        {
+          "key": "component::miele::entity::sensor::plate::state:::217",
+          "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+          "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost_2%]"
+        },
+        {
+          "key": "component::miele::entity::sensor::plate::state:::220",
+          "source": "[%key:component::miele::entity::sensor::plate::state::110%]",
+          "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_warm%]"
+        }
+      ]
+    },
+    "haf": {
+      "counts": {
+        "active": 13473,
+        "source_with_references": 1995,
+        "target_with_references": 2086
+      },
+      "different_reference_paths": []
+    },
+    "hai": {
+      "counts": {
+        "active": 9923,
+        "source_with_references": 0,
+        "target_with_references": 2
+      },
+      "different_reference_paths": []
+    },
+    "mad": {
+      "counts": {
+        "active": 180,
+        "source_with_references": 0,
+        "target_with_references": 0
+      },
+      "different_reference_paths": []
+    },
+    "maf": {
+      "counts": {
+        "active": 4090,
+        "source_with_references": 0,
+        "target_with_references": 0
+      },
+      "different_reference_paths": []
+    },
+    "mam": {
+      "counts": {
+        "active": 775,
+        "source_with_references": 0,
+        "target_with_references": 0
+      },
+      "different_reference_paths": []
+    },
+    "mas": {
+      "counts": {
+        "active": 3716,
+        "source_with_references": 0,
+        "target_with_references": 0
+      },
+      "different_reference_paths": []
+    }
+  },
+  "assessment": "The three Miele paths differ. Current Miele PlatePowerStep maps 118 to boost, 217 to boost 2 and 220 to warming. Existing Swedish references preserve those meanings. Legacy numeric root keys are absent from current static strings; no writes.",
+  "lokalise_writes": 0
+}
