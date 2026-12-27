@@ -143024,5 +143024,149 @@
     "readback": {
       "other": "Vi skapade ett regressionstest som återskapade felet med en liten testdatamängd (ett raster på 10 × 10 celler)."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:2554acef23c3e5da37a7f4e61baf303e:l:sv",
+    "source": {
+      "other": "Better yet, before committing any changes in the future, running our tests will ensure our changes don't have unexpected side effects - like breaking existing functionality."
+    },
+    "old": {
+      "other": "Ännu bättre: innan vi gör några ändringar i framtiden kan vi genom att köra våra tester se till att ändringarna inte får oväntade bieffekter - som att befintlig funktionalitet bryts."
+    },
+    "readback": {
+      "other": "Innan du checkar in framtida ändringar kan du köra testerna för att upptäcka oväntade bieffekter, till exempel att befintlig funktionalitet slutar fungera."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:31ee69c4ef18638b9f95a930e4f8ddb6:l:sv",
+    "source": {
+      "other": "There is one more benefit to regression tests - they can save you time. If you ever fixed a bug that involved making changes to the source, and then running the application and performing a series of convoluted steps to replicate the issue, it will be immediately apparent that simply implementing your regression test before fixing the bug will let you automate the testing for bug resolution in an efficient manner."
+    },
+    "old": {
+      "other": "Det finns ytterligare en fördel med regressionstester - de kan spara tid. Om du någonsin har åtgärdat en bugg som innebar att du gjorde ändringar i källan och sedan körde applikationen och utförde en rad invecklade steg för att replikera problemet, kommer det att vara omedelbart uppenbart att om du helt enkelt implementerar ditt regressionstest innan du åtgärdar buggen kan du automatisera testningen för bugglösning på ett effektivt sätt."
+    },
+    "readback": {
+      "other": "Regressionstester kan också spara tid. Om du tidigare har behövt ändra källkoden, köra programmet och gå igenom en lång serie steg för att återskapa ett fel vet du hur värdefullt det är att automatisera kontrollen. Skriv regressionstestet innan du rättar felet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:a27eae1835f10c480ac3abca5a7d1fe0:l:sv",
+    "source": {
+      "other": "To implement your regression test, you should follow the naming convention of **regression<TicketID>** for your test functions. If no ticket exists for the regression, you should create one first. Using this approach allows the person running a failed regression test easily go and find out more information."
+    },
+    "old": {
+      "other": "För att genomföra ditt regressionstest bör du följa namnkonventionen **regression<TicketID>** för dina testfunktioner. Om det inte finns någon biljett för regressionen bör du först skapa en. Genom att använda detta tillvägagångssätt kan den person som kör ett misslyckat regressionstest enkelt gå och ta reda på mer information."
+    },
+    "readback": {
+      "other": "Följ namnkonventionen **regression<TicketID>** för testfunktionerna i regressionstestet. Om det saknas ett ärende för felet bör du skapa ett först. Då kan den som kör ett misslyckat regressionstest enkelt hitta mer information."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:34128d362ebc1ec4f5e60a8f6143b0c4:l:sv",
+    "source": {
+      "other": "Finally in your test class declaration you can declare privately any data members and helper methods your unit test may need. In our case we will declare a ``QgsRasterLayer *`` which can be used by any of our test methods. The raster layer will be created in the ``initTestCase()`` function which is run before any other tests, and then destroyed using ``cleanupTestCase()`` which is run after all tests. By declaring helper methods (which may be called by various test functions) privately, you can ensure that they won't be automatically run by the QTest executable that is created when we compile our test."
+    },
+    "old": {
+      "other": "Slutligen kan du i din testklassdeklaration privat deklarera alla datamedlemmar och hjälpmetoder som ditt enhetstest kan behöva. I vårt fall kommer vi att deklarera ett ``QgsRasterLayer *`` som kan användas av någon av våra testmetoder. Rasterlagret skapas i funktionen ``initTestCase()`` som körs före alla andra tester, och förstörs sedan med ``cleanupTestCase()`` som körs efter alla tester. Genom att deklarera hjälpmetoder (som kan anropas av olika testfunktioner) privat kan du se till att de inte körs automatiskt av den QTest-körbara fil som skapas när vi kompilerar vårt test."
+    },
+    "readback": {
+      "other": "I testklassens deklaration kan du slutligen deklarera de datamedlemmar och hjälpmetoder som enhetstestet behöver som privata. Här deklarerar vi en ``QgsRasterLayer *`` som alla testmetoder kan använda. Rasterlagret skapas i ``initTestCase()`` före testerna och förstörs i ``cleanupTestCase()`` efteråt. Genom att deklarera hjälpmetoderna som privata undviker du att QTest-programmet som skapas när testet kompileras kör dem automatiskt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:269faebf94199bede5174a5a6fea939d:l:sv",
+    "source": {
+      "other": "That ends our class declaration. The implementation is simply inlined in the same file lower down. First our init and cleanup functions:"
+    },
+    "old": {
+      "other": "Det avslutar vår klassdeklaration. Implementationen är helt enkelt inlined i samma fil längre ner. Först våra init- och cleanup-funktioner:"
+    },
+    "readback": {
+      "other": "Därmed är klassdeklarationen klar. Implementationen skrivs direkt i samma fil längre ned. Först kommer init- och cleanup-funktionerna:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:a1358889024dd66687618ed5755bcdc8:l:sv",
+    "source": {
+      "other": "We needed to manually set the QGIS application data path so that resources such as :file:`srs.db` can be found properly."
+    },
+    "old": {
+      "other": "Vi behövde manuellt ställa in QGIS-applikationens datasökväg så att resurser som :file:`srs.db` kan hittas på rätt sätt."
+    },
+    "readback": {
+      "other": "Vi behövde ange sökvägen till QGIS programdata manuellt så att resurser som :file:`srs.db` kunde hittas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:2d5de025f924bcb8857b8fdcf4f7c7b9:l:sv",
+    "source": {
+      "other": "Secondly, this is a data driven test so we needed to provide a way to generically locate the :file:`tenbytenraster.asc` file. This was achieved by using the compiler define ``TEST_DATA_PATH``. The define is created in the ``CMakeLists.txt`` configuration file under :file:`<QGIS Source Root>/tests/CMakeLists.txt` and is available to all QGIS unit tests. If you need test data for your test, commit it under :file:`<QGIS Source Root>/tests/testdata`. You should only commit very small datasets here. If your test needs to modify the test data, it should make a copy of it first."
+    },
+    "old": {
+      "other": "För det andra är detta ett datadrivet test så vi behövde tillhandahålla ett sätt att generiskt lokalisera filen :file:`tenbytenraster.asc`. Detta uppnåddes genom att använda kompilatorns definition ``TEST_DATA_PATH``. Definitionen skapas i konfigurationsfilen ``CMakeLists.txt`` under :file:`<QGIS Source Root>/tests/CMakeLists.txt` och är tillgänglig för alla QGIS-enhetstester. Om du behöver testdata för ditt test ska du överföra dem till :file:`<QGIS Source Root>/tests/testdata`. Du bör bara lägga in mycket små dataset här. Om ditt test behöver modifiera testdata bör det först göra en kopia av det."
+    },
+    "readback": {
+      "other": "Eftersom testet är datadrivet behövde vi också ett generellt sätt att hitta :file:`tenbytenraster.asc`. Därför använde vi kompilatordefinitionen ``TEST_DATA_PATH``. Den skapas i konfigurationsfilen ``CMakeLists.txt`` under :file:`<QGIS Source Root>/tests/CMakeLists.txt` och är tillgänglig för alla QGIS-enhetstester. Om testet behöver testdata checkar du in dem under :file:`<QGIS Source Root>/tests/testdata`. Checka bara in mycket små datamängder här. Om testet behöver ändra testdata ska det först skapa en kopia."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:66c7503cf454710584022450ad42010f:l:sv",
+    "source": {
+      "other": "Qt also provides some other interesting mechanisms for data driven testing, so if you are interested to know more on the topic, consult the Qt documentation."
+    },
+    "old": {
+      "other": "Qt tillhandahåller också några andra intressanta mekanismer för datadriven testning, så om du är intresserad av att veta mer om ämnet kan du läsa Qt-dokumentationen."
+    },
+    "readback": {
+      "other": "Qt har också andra mekanismer för datadriven testning. Läs Qt-dokumentationen om du vill veta mer."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:f92805161a1b96f69444214a97914e39:l:sv",
+    "source": {
+      "other": "Next lets look at our functional test. The ``isValid()`` test simply checks if the raster layer was loaded correctly in the initTestCase. QVERIFY is a Qt macro that you can use to evaluate a test condition. There are a few other macros Qt provides for use in your tests including:"
+    },
+    "old": {
+      "other": "Låt oss sedan titta på vårt funktionella test. Testet ``isValid()`` kontrollerar helt enkelt om rasterlagret laddades korrekt i initTestCase. QVERIFY är ett Qt-makro som du kan använda för att utvärdera ett testvillkor. Det finns några andra makron som Qt tillhandahåller för användning i dina tester, t.ex:"
+    },
+    "readback": {
+      "other": "Nu tittar vi på vårt funktionella test. Testet av ``isValid()`` kontrollerar om rasterlagret lästes in korrekt i initTestCase. QVERIFY är ett Qt-makro som du kan använda för att kontrollera ett testvillkor. Qt tillhandahåller också andra makron, bland annat:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:c0fee19c439dcfd03c9aa948df6d0b3b:l:sv",
+    "source": {
+      "other": "Some of these macros are useful only when using the Qt framework for data driven testing (see the Qt docs for more detail)."
+    },
+    "old": {
+      "other": "Vissa av dessa makron är endast användbara när du använder Qt-ramverket för datadriven testning (se Qt-dokumenten för mer information)."
+    },
+    "readback": {
+      "other": "Vissa av makrona är bara användbara vid datadriven testning med Qt-ramverket. Se Qt-dokumentationen för mer information."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:b6846ff170fadd8479350e0601c4062f:l:sv",
+    "source": {
+      "other": "Normally your functional tests would cover all the range of functionality of your classes public API where feasible. With our functional tests out the way, we can look at our regression test example."
+    },
+    "old": {
+      "other": "Normalt bör dina funktionella tester täcka alla funktioner i dina klassers offentliga API där det är möjligt. Med våra funktionella tester ur vägen kan vi titta på vårt regressionstest exempel."
+    },
+    "readback": {
+      "other": "Dina funktionella tester bör om möjligt täcka hela funktionaliteten i klassens publika API. Nu går vi vidare till exemplet på ett regressionstest."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:7d1cbc412357e82148284ec38755e49c:l:sv",
+    "source": {
+      "other": "Since the issue in bug #832 is a misreported cell count, writing our test is simply a matter of using QVERIFY to check that the cell count meets the expected value:"
+    },
+    "old": {
+      "other": "Eftersom problemet i bugg #832 är ett felaktigt rapporterat cellantal, är det bara att använda QVERIFY för att kontrollera att cellantalet motsvarar det förväntade värdet när vi skriver vårt test:"
+    },
+    "readback": {
+      "other": "Eftersom felet i ärende #832 gäller ett felaktigt rapporterat cellantal räcker det att använda QVERIFY för att kontrollera att antalet motsvarar det förväntade värdet:"
+    }
   }
 ]
