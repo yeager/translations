@@ -150940,5 +150940,497 @@
     "readback": {
       "other": "``overlay_disjoint(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som är rumsligt åtskilda från den aktuella objektet"
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:18f43a8d25b9f08dcd3eaf3c6148eda6:l:sv",
+    "source": {
+      "other": "Returns whether the current feature has feature(s) from a target layer within a given distance, or an array of expression-based results for the features in the target layer within a distance from the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen har funktion(er) från ett mållager inom ett givet avstånd, eller en array med uttrycksbaserade resultat för funktionerna i mållagret inom ett avstånd från den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det finns objekt från ett mållager inom ett visst avstånd från det aktuella objektet, eller en array med uttrycksbaserade resultat för objekten inom avståndet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:06e24bc17d994ef5b9ca00aba492a91e:l:sv",
+    "source": {
+      "other": "**layer** - the target layer"
+    },
+    "old": {
+      "other": "**lager** - mållagret"
+    },
+    "readback": {
+      "other": "**layer** – mållagret"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:80edc7abea134a6292ed84191bbc3afe:l:sv",
+    "source": {
+      "other": "**filter** - an optional expression to filter the target features to check. If not set, all the features in the target layer will be used."
+    },
+    "old": {
+      "other": "**filter** - ett valfritt uttryck för att filtrera de målfunktioner som ska kontrolleras. Om det inte anges kommer alla funktioner i mållagret att användas."
+    },
+    "readback": {
+      "other": "**filter** – valfritt uttryck för att filtrera objekten i mållagret. Om det utelämnas används alla objekt i lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:a2aca286c5a204f848f08f279b659493:l:sv",
+    "source": {
+      "other": "**limit** - an optional integer to limit the number of matching features. If not set, only the nearest feature will be returned. If set to -1, returns all the matching features."
+    },
+    "old": {
+      "other": "**limit** - ett valfritt heltal för att begränsa antalet matchande funktioner. Om värdet inte anges returneras endast den närmaste funktionen. Om värdet sätts till -1 returneras alla matchande funktioner."
+    },
+    "readback": {
+      "other": "**limit** – valfritt heltal som begränsar antalet matchande objekt. Om det utelämnas returneras endast det närmaste objektet. Värdet -1 returnerar alla matchande objekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:2b1ff5e5cff844eaf4a116bbba80991e:l:sv",
+    "source": {
+      "other": "**max_distance** - an optional distance to limit the search of matching features. If not set, all the features in the target layer will be used."
+    },
+    "old": {
+      "other": "**max_distance** - ett valfritt avstånd för att begränsa sökningen efter matchande funktioner. Om det inte anges kommer alla funktioner i mållagret att användas."
+    },
+    "readback": {
+      "other": "**max_distance** – valfritt avstånd som begränsar sökningen efter matchande objekt. Om det utelämnas används alla objekt i mållagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:64a1778b77390c14f8ee869e68c80ee3:l:sv",
+    "source": {
+      "other": "Returns whether the current feature spatially touches at least one feature from a target layer, or an array of expression-based results for the features in the target layer touched by the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen spatialt berör minst en funktion från ett mållager, eller en array med uttrycksbaserade resultat för de funktioner i mållagret som berörs av den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet rumsligt berör minst ett objekt från ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret som det aktuella objektet berör."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:3d48010fb99beba4cb323fdb1800ef17:l:sv",
+    "source": {
+      "other": "Returns whether the current feature is spatially within at least one feature from a target layer, or an array of expression-based results for the features in the target layer that contain the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen är spatialt inom minst en funktion från ett mållager, eller en array med uttrycksbaserade resultat för de funktioner i mållagret som innehåller den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet ligger rumsligt inom minst ett objekt från ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret som innehåller det aktuella objektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:7f5ec5d916ce04f6f0986fe40cf506a1:l:sv",
+    "source": {
+      "other": "Returns the perimeter length of the current feature. The perimeter calculated by this function respects both the current project's ellipsoid setting and distance unit settings. For example, if an ellipsoid has been set for the project then the calculated perimeter will be ellipsoidal, and if no ellipsoid is set then the calculated perimeter will be planimetric."
+    },
+    "old": {
+      "other": "Returnerar omkretslängden för den aktuella funktionen. Den omkrets som beräknas med den här funktionen respekterar både ellipsoidinställningen och inställningarna för avståndsenhet i det aktuella projektet. Om t.ex. en ellipsoid har ställts in för projektet kommer den beräknade omkretsen att vara ellipsoidisk, och om ingen ellipsoid har ställts in kommer den beräknade omkretsen att vara planimetrisk."
+    },
+    "readback": {
+      "other": "Returnerar omkretsen för det aktuella objektet. Beräkningen tar hänsyn till det aktuella projektets inställningar för ellipsoid och avståndsenheter. Om en ellipsoid har angetts beräknas omkretsen ellipsoidiskt. Annars beräknas den planimetriskt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:4a4c40cda7323529da00b7db60418de7:l:sv",
+    "source": {
+      "other": "Returns the perimeter of a geometry polygon object. Calculations are always planimetric in the Spatial Reference System (SRS) of this geometry, and the units of the returned perimeter will match the units for the SRS. This differs from the calculations performed by the $perimeter function, which will perform ellipsoidal calculations based on the project's ellipsoid and distance unit settings."
+    },
+    "old": {
+      "other": "Returnerar omkretsen för ett geometriskt polygonobjekt. Beräkningarna är alltid planimetriska i det spatiala referenssystemet (SRS) för denna geometri, och enheterna för den returnerade omkretsen kommer att matcha enheterna för SRS. Detta skiljer sig från de beräkningar som utförs av funktionen $perimeter, som utför ellipsoidiska beräkningar baserat på projektets inställningar för ellipsoid och avståndsenheter."
+    },
+    "readback": {
+      "other": "Returnerar omkretsen för ett polygongeometriobjekt. Beräkningen är alltid planimetrisk i geometrins rumsliga referenssystem (SRS), och omkretsen anges i referenssystemets enheter. Funktionen $perimeter använder däremot projektets inställningar för ellipsoid och avståndsenheter för ellipsoidiska beräkningar."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:74ac68083d4afcacca752c68a00d527f:l:sv",
+    "source": {
+      "other": "**index** - index of node to return, where 1 is the first node; if the value is negative, the selected vertex index will be its total count minus the absolute value"
+    },
+    "old": {
+      "other": "**index** - index för den nod som ska returneras, där 1 är den första noden; om värdet är negativt kommer det valda vertexindexet att vara dess totala antal minus det absoluta värdet"
+    },
+    "readback": {
+      "other": "**index** – index för noden som ska returneras. Den första noden har index 1. Ett negativt värde räknas bakifrån från den sista noden."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:7bdecdf9fdb380f6608aaf5f631eb064:l:sv",
+    "source": {
+      "other": "Calculates the approximate pole of inaccessibility for a surface, which is the most distant internal point from the boundary of the surface. This function uses the 'polylabel' algorithm (Vladimir Agafonkin, 2016), which is an iterative approach guaranteed to find the true pole of inaccessibility within a specified tolerance. More precise tolerances require more iterations and will take longer to calculate."
+    },
+    "old": {
+      "other": "Beräknar den ungefärliga otillgänglighetspolen för en yta, vilket är den mest avlägsna inre punkten från ytans gräns. Denna funktion använder \"polylabel\"-algoritmen (Vladimir Agafonkin, 2016), som är en iterativ metod som garanterat hittar den verkliga otillgänglighetspolen inom en angiven tolerans. Mer exakta toleranser kräver fler iterationer och tar längre tid att beräkna."
+    },
+    "readback": {
+      "other": "Beräknar en approximation av otillgänglighetspolen för en yta, det vill säga den inre punkt som ligger längst från ytans gräns. Funktionen använder den iterativa algoritmen 'polylabel' (Vladimir Agafonkin, 2016), som garanterar att den verkliga polen hittas inom angiven tolerans. En snävare tolerans kräver fler iterationer och längre beräkningstid."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:529b239ac47d656f2ed6d31ba6147c44:l:sv",
+    "source": {
+      "other": "**tolerance** - maximum distance between the returned point and the true pole location"
+    },
+    "old": {
+      "other": "**tolerans** - maximalt avstånd mellan den returnerade punkten och den verkliga stolppositionen"
+    },
+    "readback": {
+      "other": "**tolerance** – största avstånd mellan den returnerade punkten och den verkliga polens läge"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:f90154c842c9c0c1de68e1874b7999f0:l:sv",
+    "source": {
+      "other": "Pole of inaccessibility"
+    },
+    "old": {
+      "other": "Pol av otillgänglighet"
+    },
+    "readback": {
+      "other": "Otillgänglighetspol"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:731c5badf94d20002f52f41184e53dbc:l:sv",
+    "source": {
+      "other": "**point** - start point"
+    },
+    "old": {
+      "other": "**punkt** - startpunkt"
+    },
+    "readback": {
+      "other": "**point** – startpunkt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c25be820246853846120b92bc1c07085:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_intersects('regions', name))`` → a string as a comma separated list of names, for the regions intersected by the current feature"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_intersects('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som genomkorsas av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_intersects('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som skärs av det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:ca7b19d86c9f849282af10c5d978a8ea:l:sv",
+    "source": {
+      "other": "``array_sort(overlay_intersects(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions intersected by the current feature and with a population greater than 10000"
+    },
+    "old": {
+      "other": "``array_sort(overlay_intersects(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som genomkorsas av den aktuella funktionen och med en befolkning som är större än 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_intersects(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som skärs av det aktuella objektet och med en befolkning som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:90eec9b20518ee8b7dcea88710259b03:l:sv",
+    "source": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions intersected by the current feature"
+    },
+    "old": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som genomskärs av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som skärs av det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:9db7d9fa7a982681001ec85e9a138356:l:sv",
+    "source": {
+      "other": "``overlay_intersects(layer:='regions', min_overlap:=0.54)`` → TRUE if the current feature spatially intersects a region and the intersection area (of at least one of the parts in case of multipolygons) is greater or equal to 0.54"
+    },
+    "old": {
+      "other": "``overlay_intersects(layer:='regions', min_overlap:=0.54)`` → TRUE om den aktuella funktionen spatialt skär en region och skärningsområdet (för minst en av delarna när det gäller multipolygoner) är större än eller lika med 0.54"
+    },
+    "readback": {
+      "other": "``overlay_intersects(layer:='regions', min_overlap:=0.54)`` → TRUE om det aktuella objektet rumsligt skär en region och skärningsområdet (för minst en av delarna när det gäller multipolygoner) är större än eller lika med 0.54"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6ac6a42200d15cd7c0009e064de257a0:l:sv",
+    "source": {
+      "other": "``overlay_intersects(layer:='regions', min_inscribed_circle_radius:=0.54)`` → TRUE if the current feature spatially intersects a region and the intersection area maximum inscribed circle's radius (of at least one of the parts in case of multipart) is greater or equal to 0.54"
+    },
+    "old": {
+      "other": "``overlay_intersects(layer:='regions', min_inscribed_circle_radius:=0.54)`` → TRUE om den aktuella funktionen spatialt skär en region och skärningsområdets maximala radie för den inskrivna cirkeln (för minst en av delarna om det gäller flera delar) är större än eller lika med 0,54"
+    },
+    "readback": {
+      "other": "``overlay_intersects(layer:='regions', min_inscribed_circle_radius:=0.54)`` → TRUE om det aktuella objektet rumsligt skär en region och skärningsområdets maximala radie för den inskrivna cirkeln (för minst en av delarna om det gäller flera delar) är större än eller lika med 0,54"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:3cbffb1e2c98121296119594e73ce1a1:l:sv",
+    "source": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), return_details:=true)`` → an array of maps containing 'id', 'result', 'overlap' and 'radius'"
+    },
+    "old": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), return_details:=true)`` → en array med kartor som innehåller 'id', 'result', 'overlap' och 'radius'"
+    },
+    "readback": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), return_details:=true)`` → en array med uppslagstabeller som innehåller 'id', 'result', 'overlap' och 'radius'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:56689aaee1574dd28a7efaf619baceda:l:sv",
+    "source": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), sort_by_intersection_size:='des')`` → an array of geometries (in WKT) ordered by the overlap value in descending order"
+    },
+    "old": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), sort_by_intersection_size:='des')`` → en array med geometrier (i WKT) ordnade efter överlappningsvärdet i fallande ordning"
+    },
+    "readback": {
+      "other": "``overlay_intersects(layer:='regions', expression:= geom_to_wkt(@geometry), sort_by_intersection_size:='des')`` → en array med geometrier (i WKT) ordnade efter överlappningsvärdet i fallande ordning"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d3b42e2aaff069ba5f32aeae7e1a193d:l:sv",
+    "source": {
+      "other": "``overlay_nearest('airports')`` → TRUE if the \"airports\" layer has at least one feature"
+    },
+    "old": {
+      "other": "``overlay_nearest('airports')`` → TRUE om lagret \"airports\" har minst en funktion"
+    },
+    "readback": {
+      "other": "``overlay_nearest('airports')`` → TRUE om lagret \"airports\" har minst ett objekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:b2df9d2bf8011ca5c348ee89688cd4ee:l:sv",
+    "source": {
+      "other": "``overlay_nearest('airports', max_distance:= 5000)`` → TRUE if there is an airport within a distance of 5000 map units from the current feature"
+    },
+    "old": {
+      "other": "``overlay_nearest('airports', max_distance:= 5000)`` → TRUE om det finns en flygplats inom ett avstånd på 5000 kartenheter från den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_nearest('airports', max_distance:= 5000)`` → TRUE om det finns en flygplats inom ett avstånd på 5000 kartenheter från det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:da0190503a537051445c3221c74a84bf:l:sv",
+    "source": {
+      "other": "``overlay_nearest('airports', name)`` → the name of the closest airport to the current feature, as an array"
+    },
+    "old": {
+      "other": "``overlay_nearest('airports', name)`` → namnet på den flygplats som ligger närmast den aktuella funktionen, som en array"
+    },
+    "readback": {
+      "other": "``overlay_nearest('airports', name)`` → namnet på den flygplats som ligger närmast det aktuella objektet, som en array"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:213c91d62cd1367fa5ce48cfd0f95189:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_nearest('airports', name))`` → the name of the closest airport to the current feature, as a string"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_nearest('airports', name))`` → namnet på den flygplats som ligger närmast den aktuella funktionen, som en sträng"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_nearest('airports', name))`` → namnet på den flygplats som ligger närmast det aktuella objektet, som en sträng"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c99b5261b7d4c2d001173d23631ccd14:l:sv",
+    "source": {
+      "other": "``overlay_nearest(layer:='airports', expression:= name, max_distance:= 5000)`` → the name of the closest airport within a distance of 5000 map units from the current feature, as an array"
+    },
+    "old": {
+      "other": "``overlay_nearest(layer:='airports', expression:= name, max_distance:= 5000)`` → namnet på den närmaste flygplatsen inom ett avstånd på 5000 kartenheter från den aktuella funktionen, som en array"
+    },
+    "readback": {
+      "other": "``overlay_nearest(layer:='airports', expression:= name, max_distance:= 5000)`` → namnet på den närmaste flygplatsen inom ett avstånd på 5000 kartenheter från det aktuella objektet, som en array"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:64940ae1a8c8d707c97668044b845287:l:sv",
+    "source": {
+      "other": "``overlay_nearest(layer:='airports', expression:=\"name\", filter:= \"Use\"='Civilian', limit:=3)`` → an array of names, for up to the three closest civilian airports ordered by distance"
+    },
+    "old": {
+      "other": "``overlay_nearest(layer:='airports', expression:=\"name\", filter:=\"Use\"='Civilian', limit:=3)`` → en array med namn, för upp till de tre närmaste civila flygplatserna ordnade efter avstånd"
+    },
+    "readback": {
+      "other": "``overlay_nearest(layer:='airports', expression:=\"name\", filter:= \"Use\"='Civilian', limit:=3)`` → en array med namn, för upp till de tre närmaste civila flygplatserna ordnade efter avstånd"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:a848217164c98dd79405aefe11a17bfe:l:sv",
+    "source": {
+      "other": "``overlay_nearest(layer:='airports', expression:=\"name\", limit:= -1, max_distance:= 5000)`` → an array of names, for all the airports within a distance of 5000 map units from the current feature, ordered by distance"
+    },
+    "old": {
+      "other": "``overlay_nearest(layer:='airports', expression:=\"name\", limit:= -1, max_distance:= 5000)`` → en array med namn för alla flygplatser inom ett avstånd på 5000 kartenheter från den aktuella funktionen, ordnade efter avstånd"
+    },
+    "readback": {
+      "other": "``overlay_nearest(layer:='airports', expression:=\"name\", limit:= -1, max_distance:= 5000)`` → en array med namn för alla flygplatser inom ett avstånd på 5000 kartenheter från det aktuella objektet, ordnade efter avstånd"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:46c487f784b2efe6f1a65f1237d9e3ce:l:sv",
+    "source": {
+      "other": "``overlay_touches('regions')`` → TRUE if the current feature spatially touches a region"
+    },
+    "old": {
+      "other": "``overlay_touches('regions')`` → TRUE om den aktuella funktionen spatialt berör en region"
+    },
+    "readback": {
+      "other": "``overlay_touches('regions')`` → TRUE om det aktuella objektet rumsligt berör en region"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6dc1a15924422a9bb1e023f24773e0cc:l:sv",
+    "source": {
+      "other": "``overlay_touches('regions', filter:= population > 10000)`` → TRUE if the current feature spatially touches a region with a population greater than 10000"
+    },
+    "old": {
+      "other": "``overlay_touches('regions', filter:= population > 10000)`` → TRUE om den aktuella funktionen spatialt berör en region med en population som är större än 10000"
+    },
+    "readback": {
+      "other": "``overlay_touches('regions', filter:= population > 10000)`` → TRUE om det aktuella objektet rumsligt berör en region med en population som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6747a30e275a716a1877dd48784b04cb:l:sv",
+    "source": {
+      "other": "``overlay_touches('regions', name)`` → an array of names, for the regions touched by the current feature"
+    },
+    "old": {
+      "other": "``overlay_touches('regions', name)`` → en array med namn för de regioner som berörs av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_touches('regions', name)`` → en array med namn för de regioner som berörs av det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d97be211287ff69e5b19ab3de316b387:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_touches('regions', name))`` → a string as a comma separated list of names, for the regions touched by the current feature"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_touches(’regions’, name))`` → en sträng som en kommaseparerad lista med namn för de regioner som berörs av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_touches('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som berörs av det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:5c4d6543bd828613f00cd3c12c129d5c:l:sv",
+    "source": {
+      "other": "``array_sort(overlay_touches(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions touched by the current feature and with a population greater than 10000"
+    },
+    "old": {
+      "other": "``array_sort(overlay_touches(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som berörs av den aktuella funktionen och med en befolkning som är större än 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_touches(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som berörs av det aktuella objektet och med en befolkning som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:87d696a7eded9884d3fc9cd82cfdaaea:l:sv",
+    "source": {
+      "other": "``overlay_touches(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions touched by the current feature"
+    },
+    "old": {
+      "other": "``overlay_touches(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som berörs av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_touches(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som berörs av det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:8e76269469e4e56611092c473ed4d08f:l:sv",
+    "source": {
+      "other": "``overlay_within('regions')`` → TRUE if the current feature is spatially within a region"
+    },
+    "old": {
+      "other": "``overlay_within('regions')`` → TRUE om den aktuella funktionen är spatialt inom en region"
+    },
+    "readback": {
+      "other": "``overlay_within('regions')`` → TRUE om det aktuella objektet är rumsligt inom en region"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:3e9ae9523da86e8976ddb1ae44b565e0:l:sv",
+    "source": {
+      "other": "``overlay_within('regions', filter:= population > 10000)`` → TRUE if the current feature is spatially within a region with a population greater than 10000"
+    },
+    "old": {
+      "other": "``overlay_within('regions', filter:= population > 10000)`` → TRUE om den aktuella funktionen ligger spatialt inom en region med en population som är större än 10000"
+    },
+    "readback": {
+      "other": "``overlay_within('regions', filter:= population > 10000)`` → TRUE om det aktuella objektet ligger rumsligt inom en region med en population som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6a427efa99b795c6f001802828a66e93:l:sv",
+    "source": {
+      "other": "``overlay_within('regions', name)`` → an array of names, for the regions containing the current feature"
+    },
+    "old": {
+      "other": "``overlay_within('regions', name)`` → en array med namn för de regioner som innehåller den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_within('regions', name)`` → en array med namn för de regioner som innehåller det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:eace953aa83e26f02746be3ee109fa4d:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_within('regions', name))`` → a string as a comma separated list of names, for the regions containing the current feature"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_within('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som innehåller den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_within('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som innehåller det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:60129a38e29d2fbbe57b8fe3504ad3fe:l:sv",
+    "source": {
+      "other": "``array_sort(overlay_within(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions containing the current feature and with a population greater than 10000"
+    },
+    "old": {
+      "other": "``array_sort(overlay_within(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som innehåller den aktuella funktionen och har en befolkning som är större än 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_within(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som innehåller det aktuella objektet och har en befolkning som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:63204b46364d944a5c443632616ae84f:l:sv",
+    "source": {
+      "other": "``overlay_within(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions containing the current feature"
+    },
+    "old": {
+      "other": "``overlay_within(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som innehåller den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_within(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som innehåller det aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:f742ca27ce2b75209c1527d16a8af069:l:sv",
+    "source": {
+      "other": "``geom_to_wkt(point_n(geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))'),2))`` → 'Point (4 0)'"
+    },
+    "old": {
+      "other": "``geom_to_wkt(point_n(geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))'),2))`` → 'Punkt (4 0)'"
+    },
+    "readback": {
+      "other": "``geom_to_wkt(point_n(geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))'),2))`` → 'Point (4 0)'"
+    }
   }
 ]
