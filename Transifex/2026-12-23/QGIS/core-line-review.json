@@ -639576,5 +639576,687 @@
       "other": "Returnerar huruvida aktuellt objekts geometri är exakt lika med åtminstone ett objekts geometri  från mållagret, eller en array av uttrycksbaserade resultat för objekten i mållagret vars geometri är exakt lika med aktuellt objekts geometri. Observera att ordningen på brytpunkter har betydelse."
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54883,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6fcfcb28ded9a8c472e71c123c646ff6:l:sv",
+    "source": {
+      "other": "This function requires exact equality of geometries, meaning that the geometries 'LINESTRING( 0 0, 1 1 )' and 'LINESTRING( 1 1, 0 0 )' are different."
+    },
+    "old": {
+      "other": "Denna funktion kräver exakt likhet av geometrier vilket innebär att geometrierna 'LINESTRING( 0 0, 1 1 )' och 'LINESTRING( 1 1, 0 0 )' är olika."
+    },
+    "readback": {
+      "other": "Den här funktionen kräver exakt likhet mellan geometrierna. Därför betraktas 'LINESTRING( 0 0, 1 1 )' och 'LINESTRING( 1 1, 0 0 )' som olika."
+    }
+  },
+  {
+    "index": 54884,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e25832da85bc7a136dac24ec81044eb5:l:sv",
+    "source": {
+      "other": "Returns whether the current feature spatially intersects at least one feature from a target layer, or an array of expression-based results for the features in the target layer intersected by the current feature.<br><br>Read more on the underlying GEOS \"Intersects\" predicate, as described in PostGIS <a href='https://postgis.net/docs/ST_Intersects.html'>ST_Intersects</a> function."
+    },
+    "old": {
+      "other": "Returnerar huruvida aktuellt objekt rumsligt skär åtminstone ett objekt från mållagret, eller en array av uttrycksbaserade resultat för objekten i mållagret som skärs av aktuellt objekt.<br><br>Läs mer om underliggande GEOS \"Intersects\" , som den beskrivs i PostGIS <a href='https://postgis.net/docs/ST_Intersects.html'>ST_Intersects</a> funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet rumsligt skär minst ett objekt från ett mållager, eller en lista med uttrycksbaserade resultat för objekten i mållagret som skärs av det aktuella objektet.<br><br>Läs mer om det underliggande GEOS-predikatet ”Intersects” i PostGIS-funktionen <a href='https://postgis.net/docs/ST_Intersects.html'>ST_Intersects</a>."
+    }
+  },
+  {
+    "index": 54886,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d72d6ab87bf324c6d9cdb2606e95d50b:l:sv",
+    "source": {
+      "other": "defines an optional exclusion filter:<ul><li>for polygons, a minimum area in current feature squared units for the intersection. If the intersection results in multiple polygons the intersection will be returned if at least one of the polygons has an area greater or equal to the value</li><li>for lines, a minimum length in current feature units. If the intersection results in multiple lines the intersection will be returned if at least one of the lines has a length greater or equal to the value.</li></ul>"
+    },
+    "old": {
+      "other": "definierar ett valfritt filter för uteslutning:<ul><li>för polygoner är det en minsta yta i aktuellt objekts kvadratenheter för skärningen. Om skärningen resulterar i flera polygoner kommer skärningen returneras om minst en av polygonerna har en yta som är större eller lika med värdet</li><li>för linjer, en minsta längd i aktuellt objekts enheter. Om skärningen resulterar i flera linjer kommer skärningen returneras om minst en av linjerna har en yta som är större eller lika med värdet.</li></ul>"
+    },
+    "readback": {
+      "other": "anger ett valfritt uteslutningsfilter:<ul><li>för polygoner den minsta skärningsarean i kvadrerade enheter för det aktuella objektet. Om skärningen ger flera polygoner returneras den om minst en av dem har en area som är större än eller lika med värdet</li><li>för linjer den minsta längden i det aktuella objektets enheter. Om skärningen ger flera linjer returneras den om minst en av dem har en längd som är större än eller lika med värdet.</li></ul>"
+    }
+  },
+  {
+    "index": 54887,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:15cb3ceca0514b9bd8e7dab60df49a9c:l:sv",
+    "source": {
+      "other": "defines an optional exclusion filter (for polygons only): minimum radius in current feature units for the maximum inscribed circle of the intersection. If the intersection results in multiple polygons the intersection will be returned if at least one of the polygons has a radius for the maximum inscribed circle greater or equal to the value.<br>Read more on the underlying GEOS predicate, as described in PostGIS <a href='https://postgis.net/docs/ST_MaximumInscribedCircle.html'>ST_MaximumInscribedCircle</a> function.<br>This argument requires GEOS >= 3.9."
+    },
+    "old": {
+      "other": "definierar ett valfritt filter för uteslutning (endast för polygoner): minsta radie i aktuellt objekts enheter för största inskrivna cirkel för skärningen. Om skärningen resulterar i flera polygoner kommer skärningen returneras om minst en av polygonerna har en radie för största inskrivna cirkel som är större eller lika med värdet.<br>Läs mer om det underliggande GEOS predikatet, som det beskrivs i PostGIS <a href='https://postgis.net/docs/ST_MaximumInscribedCircle.html'>ST_MaximumInscribedCircle</a> -funktionen.<br>Detta argument kräver GEOS >= 3.9."
+    },
+    "readback": {
+      "other": "anger ett valfritt uteslutningsfilter (endast för polygoner): minsta radie för skärningens största inskrivna cirkel, i det aktuella objektets enheter. Om skärningen ger flera polygoner returneras den om minst en av dem har en sådan radie som är större än eller lika med värdet.<br>Läs mer om det underliggande GEOS-predikatet i PostGIS-funktionen <a href='https://postgis.net/docs/ST_MaximumInscribedCircle.html'>ST_MaximumInscribedCircle</a>.<br>Argumentet kräver GEOS >= 3.9."
+    }
+  },
+  {
+    "index": 54888,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e93a744fe81b821bd12fe0b53d727e1e:l:sv",
+    "source": {
+      "other": "only valid when used with an expression, set this to 'des' to return the results ordered by the overlap value in descending order or set this to 'asc' for ascending order."
+    },
+    "old": {
+      "other": "endast giltig när det används tillsammans med uttryck, sätt denna till \"dec\" för att returnera resultaten efter överlappningsvärdet i fallande ordning eller sätt det till \"asc\" för stigande ordning."
+    },
+    "readback": {
+      "other": "gäller endast tillsammans med ett uttryck. Sätt detta till 'des' för att ordna resultaten efter överlappningsvärdet i fallande ordning eller till 'asc' för stigande ordning."
+    }
+  },
+  {
+    "index": 54900,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f85aaca47204b7fd7b6847869a5db6e9:l:sv",
+    "source": {
+      "other": "an array of maps containing 'id', 'result', 'overlap' and 'radius'"
+    },
+    "old": {
+      "other": "en lista med värdekartor som innehåller 'id', 'result', 'overlap' och 'radius'"
+    },
+    "readback": {
+      "other": "en lista med avbildningar som innehåller 'id', 'result', 'overlap' och 'radius'"
+    }
+  },
+  {
+    "index": 54905,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0eebadf6d44ef44e7f73dfe3643640ca:l:sv",
+    "source": {
+      "other": "an optional expression to filter the target features to check. If not set, all the features in the target layer will be used."
+    },
+    "old": {
+      "other": "valfritt uttryck för att filtrera de objekt i mållagret som ska kontrolleras. Om det inte är angett, används alla objekt i mållagret."
+    },
+    "readback": {
+      "other": "valfritt uttryck för att filtrera målobjekten som ska kontrolleras. Om inget anges används alla objekt i mållagret."
+    }
+  },
+  {
+    "index": 54906,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:65269a6c5b4518c7c6adf19812903743:l:sv",
+    "source": {
+      "other": "an optional integer to limit the number of matching features. If not set, only the nearest feature will be returned. If set to -1, returns all the matching features."
+    },
+    "old": {
+      "other": "valfritt heltal för att begränsa antalet objekt som matchas. Om det inte är angett, returneras endast det närmsta objektet. Om det sätts till -1, returneras alla matchande objekt."
+    },
+    "readback": {
+      "other": "valfritt heltal för att begränsa antalet matchande objekt. Om inget anges returneras endast det närmaste objektet. Om värdet är -1 returneras alla matchande objekt."
+    }
+  },
+  {
+    "index": 54907,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:794d94738202ee0a6116dd33fe45c965:l:sv",
+    "source": {
+      "other": "an optional distance to limit the search of matching features. If not set, all the features in the target layer will be used."
+    },
+    "old": {
+      "other": "valfritt avstånd för att begränsa sökningen av matchande objekt. Om det inte är angett, används alla objekt i mållagret."
+    },
+    "readback": {
+      "other": "valfritt avstånd för att begränsa sökningen efter matchande objekt. Om inget anges används alla objekt i mållagret."
+    }
+  },
+  {
+    "index": 54920,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1e30ceb614124492a017a4642895574f:l:sv",
+    "source": {
+      "other": "Returns whether the current feature spatially touches at least one feature from a target layer, or an array of expression-based results for the features in the target layer touched by the current feature.<br><br>Read more on the underlying GEOS \"Touches\" predicate, as described in PostGIS <a href='https://postgis.net/docs/ST_Touches.html'>ST_Touches</a> function."
+    },
+    "old": {
+      "other": "Returnerar huruvida aktuellt objekt rumsligt berör åtminstone ett objekt från mållagret, eller en array av uttrycksbaserade resultat för objekten i mållagret som berörs av aktuellt objekt.<br><br>Läs mer om underliggande GEOS \"Touches\", som den beskrivs i PostGIS <a href='https://postgis.net/docs/ST_Touches.html'>ST_Touches</a> funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet rumsligt berör minst ett objekt från ett mållager, eller en lista med uttrycksbaserade resultat för objekten i mållagret som berörs av det aktuella objektet.<br><br>Läs mer om det underliggande GEOS-predikatet ”Touches” i PostGIS-funktionen <a href='https://postgis.net/docs/ST_Touches.html'>ST_Touches</a>."
+    }
+  },
+  {
+    "index": 54930,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c5298ad998866b0e393a590dca255a88:l:sv",
+    "source": {
+      "other": "Returns whether the current feature is spatially within at least one feature from a target layer, or an array of expression-based results for the features in the target layer that contain the current feature.<br><br>Read more on the underlying GEOS \"Within\" predicate, as described in PostGIS <a href='https://postgis.net/docs/ST_Within.html'>ST_Within</a> function."
+    },
+    "old": {
+      "other": "Returnerar huruvida aktuellt objekt är rumsligt inom åtminstone ett objekt från mållagret, eller en array av uttrycksbaserade resultat för objekten i mållagret som innehåller aktuellt objekt.<br><br>Läs mer om underliggande GEOS \"Within\", som den beskrivs i PostGIS <a href='https://postgis.net/docs/ST_Within.html'>ST_Within</a> funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet ligger rumsligt inom minst ett objekt från ett mållager, eller en lista med uttrycksbaserade resultat för objekten i mållagret som innehåller det aktuella objektet.<br><br>Läs mer om det underliggande GEOS-predikatet ”Within” i PostGIS-funktionen <a href='https://postgis.net/docs/ST_Within.html'>ST_Within</a>."
+    }
+  },
+  {
+    "index": 54875,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ef2946e0db03edbf7b2117245065b355:l:sv",
+    "source": {
+      "other": "overlay_equals"
+    },
+    "target": {
+      "other": "overlay_equals"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54876,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a4920687e94c0e95213f2ece4d477ebe:l:sv",
+    "source": {
+      "other": "overlay_equals('regions')"
+    },
+    "target": {
+      "other": "overlay_equals('regions')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54877,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a9972d42ea90f40701b1cee8ae05f53e:l:sv",
+    "source": {
+      "other": "TRUE if the current feature's geometry is exactly the same as the geometry of a region"
+    },
+    "target": {
+      "other": "TRUE om aktuellt objekts geometri är exakt samma som geometrin för en region"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54878,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e38bf1329c82d73f94826aa23bad09be:l:sv",
+    "source": {
+      "other": "overlay_equals('regions', filter:= population > 10000)"
+    },
+    "target": {
+      "other": "overlay_equals('regions', filter:= population > 10000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54879,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:46fa94c3a923c58f531182487341bd8a:l:sv",
+    "source": {
+      "other": "TRUE if the current feature's geometry is exactly the same as the geometry of a region whose population is greater than 10000"
+    },
+    "target": {
+      "other": "TRUE om aktuellt objekts geometri är exakt samma som geometrin för en region vars befolkning är större än 10000"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54880,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:3797054a8d068a082fd86ebed3cf9081:l:sv",
+    "source": {
+      "other": "overlay_equals('regions', name)"
+    },
+    "target": {
+      "other": "overlay_equals('regions', name)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54881,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d3a7344c8cf7ba3d2a2caa710ed5e337:l:sv",
+    "source": {
+      "other": "array_to_string(overlay_equals('regions', name))"
+    },
+    "target": {
+      "other": "array_to_string(overlay_equals('regions', name))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54882,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d9998f2ea7ad9afa93869f41b1d88e4a:l:sv",
+    "source": {
+      "other": "array_sort(overlay_equals(layer:='regions', expression:=\"name\", filter:= population > 10000))"
+    },
+    "target": {
+      "other": "array_sort(overlay_equals(layer:='regions', expression:=\"name\", filter:= population > 10000))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54885,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:eec6b1688a61477ae9ab3eb6b8636d31:l:sv",
+    "source": {
+      "other": "overlay_intersects"
+    },
+    "target": {
+      "other": "overlay_intersects"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54889,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2a0fb6df5ae8fc9eaca6741e8a8cdb21:l:sv",
+    "source": {
+      "other": "overlay_intersects('regions')"
+    },
+    "target": {
+      "other": "overlay_intersects('regions')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54890,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:08011ea44ac78145a95f247915b8fa9f:l:sv",
+    "source": {
+      "other": "overlay_intersects('regions', filter:= population > 10000)"
+    },
+    "target": {
+      "other": "overlay_intersects('regions', filter:= population > 10000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54891,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b373e0dbcb34f6be810297efa3372d1a:l:sv",
+    "source": {
+      "other": "overlay_intersects('regions', name)"
+    },
+    "target": {
+      "other": "overlay_intersects('regions', name)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54892,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7a35358b2d3cf96d384ba9981fbe9f31:l:sv",
+    "source": {
+      "other": "an array of names, for the regions intersected by the current feature"
+    },
+    "target": {
+      "other": "en array med namn, för regionerna som skärs av aktuellt objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54893,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e2077ba71dd00e888f2f2d637c263e98:l:sv",
+    "source": {
+      "other": "array_to_string(overlay_intersects('regions', name))"
+    },
+    "target": {
+      "other": "array_to_string(overlay_intersects('regions', name))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54894,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b570e6beddf48f04f872f97426989729:l:sv",
+    "source": {
+      "other": "a string as a comma separated list of names, for the regions intersected by the current feature"
+    },
+    "target": {
+      "other": "en textsträng som en kommaseparerad lista av namn på regioner som skärs av aktuellt objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54895,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:885983f766c54b39c4e1867e7cf2c7f5:l:sv",
+    "source": {
+      "other": "array_sort(overlay_intersects(layer:='regions', expression:=\"name\", filter:= population > 10000))"
+    },
+    "target": {
+      "other": "array_sort(overlay_intersects(layer:='regions', expression:=\"name\", filter:= population > 10000))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54896,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:74c147398fd1c84c996feb1ba9a3ae76:l:sv",
+    "source": {
+      "other": "an ordered array of names, for the regions intersected by the current feature and with a population greater than 10000"
+    },
+    "target": {
+      "other": "en ordnad array med namn, för regionerna som skärs av aktuellt objekt och med en befolkning större än 10000"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54897,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2e52229fe0f99c4bb844b8272f56e7ad:l:sv",
+    "source": {
+      "other": "an array of geometries (in WKT), for up to two regions intersected by the current feature"
+    },
+    "target": {
+      "other": "en array med geometrier (i WKT), för upp till två regioner som skärs av aktuellt objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54898,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5423aeac7f847eac8fbd4ad721c40000:l:sv",
+    "source": {
+      "other": "overlay_intersects(layer:='regions', min_overlap:=0.54)"
+    },
+    "target": {
+      "other": "overlay_intersects(layer:='regions', min_overlap:=0.54)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54899,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0869755cdada0ea5e878d1882496d961:l:sv",
+    "source": {
+      "other": "overlay_intersects(layer:='regions', min_inscribed_circle_radius:=0.54)"
+    },
+    "target": {
+      "other": "overlay_intersects(layer:='regions', min_inscribed_circle_radius:=0.54)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54901,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b2723af8345f34d32c518110dc3d077d:l:sv",
+    "source": {
+      "other": "an array of geometries (in WKT) ordered by the overlap value in descending order"
+    },
+    "target": {
+      "other": "en lista med geometrier (i WKT) sorterade efter överlappningens storlek i fallande ordning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54902,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b2603be7d7999b5a05c73eb47effb606:l:sv",
+    "source": {
+      "other": "Returns whether the current feature has feature(s) from a target layer within a given distance, or an array of expression-based results for the features in the target layer within a distance from the current feature.<br><br>Note: This function can be slow and consume a lot of memory for large layers."
+    },
+    "target": {
+      "other": "Returnerar huruvida aktuellt objekt har objekt från ett mållager inom ett angivet avstånd, eller en array av uttrycksbaserade resultat för objekten i mållagret inom ett avstånd från det aktuella objektet.<br><br>Obs: Denna funktion kan vara långsam och använda mycket minne för stora lager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54903,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d7e1ed0161216d859dcc191a45a68b0b:l:sv",
+    "source": {
+      "other": "overlay_nearest"
+    },
+    "target": {
+      "other": "overlay_nearest"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54904,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f84c2f1b0537a07203699185b70da57a:l:sv",
+    "source": {
+      "other": "the target layer"
+    },
+    "target": {
+      "other": "mållagret"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54908,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d865d8aaecebec7abcb71c3153dcceb8:l:sv",
+    "source": {
+      "other": "overlay_nearest('airports')"
+    },
+    "target": {
+      "other": "overlay_nearest('airports')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54909,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:dbc0e46426beb1ec83714ca9d30f6d45:l:sv",
+    "source": {
+      "other": "overlay_nearest('airports', max_distance:= 5000)"
+    },
+    "target": {
+      "other": "overlay_nearest('airports', max_distance:= 5000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54910,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:04f0196aaf52efcc48c161b3508866a3:l:sv",
+    "source": {
+      "other": "overlay_nearest('airports', name)"
+    },
+    "target": {
+      "other": "overlay_nearest('airports', name)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54911,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5cc8352b3cb57f6dad19d48b15317cc6:l:sv",
+    "source": {
+      "other": "the name of the closest airport to the current feature, as an array"
+    },
+    "target": {
+      "other": "namnet på den närmsta flygplatsen från aktuellt objekt, som en array"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54912,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7b1112572a6f628614f5ca7cf01c7d06:l:sv",
+    "source": {
+      "other": "array_to_string(overlay_nearest('airports', name))"
+    },
+    "target": {
+      "other": "array_to_string(overlay_nearest('airports', name))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54913,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:65801a441b6fd5ff6f33b7ade9597c45:l:sv",
+    "source": {
+      "other": "the name of the closest airport to the current feature, as a string"
+    },
+    "target": {
+      "other": "namnet på den närmsta flygplatsen från aktuellt objekt, som en textsträng"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54914,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1dbe34862b8a7f3f5c2db519ad4f0b7c:l:sv",
+    "source": {
+      "other": "overlay_nearest(layer:='airports', expression:= name, max_distance:= 5000)"
+    },
+    "target": {
+      "other": "overlay_nearest(layer:='airports', expression:= name, max_distance:= 5000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54915,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:313cb28d5f7bbd0252bcc3463f5d8633:l:sv",
+    "source": {
+      "other": "the name of the closest airport within a distance of 5000 map units from the current feature, as an array"
+    },
+    "target": {
+      "other": "namnet på den närmsta flygplatsen inom ett avstånd på 5000 kartenheter från aktuellt objekt, som en array"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54916,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:df830dc819dd646304b790308411a849:l:sv",
+    "source": {
+      "other": "overlay_nearest(layer:='airports', expression:=\"name\", filter:= \"Use\"='Civilian', limit:=3)"
+    },
+    "target": {
+      "other": "overlay_nearest(layer:='airports', expression:=\"name\", filter:= \"Use\"='Civilian', limit:=3)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54917,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:67b9b9928df78290d34f017047b9a113:l:sv",
+    "source": {
+      "other": "an array of names, for up to the three closest civilian airports ordered by distance"
+    },
+    "target": {
+      "other": "en array med namn, med upp till de tre närmsta civila flygplatserna sorterade efter avstånd"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54918,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6a739a41eeb267a3fed66713a8fcaf04:l:sv",
+    "source": {
+      "other": "overlay_nearest(layer:='airports', expression:=\"name\", limit:= -1, max_distance:= 5000)"
+    },
+    "target": {
+      "other": "overlay_nearest(layer:='airports', expression:=\"name\", limit:= -1, max_distance:= 5000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54919,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c5b86c286b81df4e3a36bbd315f4e1cb:l:sv",
+    "source": {
+      "other": "an array of names, for all the airports within a distance of 5000 map units from the current feature, ordered by distance"
+    },
+    "target": {
+      "other": "en array med namn, för alla flygplatserna inom ett avstånd på 5000 kartenheter från aktuellt objekt, sorterade efter avstånd"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54921,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2990d449153e3bfe5ca4dbe520f8a160:l:sv",
+    "source": {
+      "other": "overlay_touches"
+    },
+    "target": {
+      "other": "overlay_touches"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54922,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:39ed9186a843ff7b4f914e0a292581cf:l:sv",
+    "source": {
+      "other": "overlay_touches('regions')"
+    },
+    "target": {
+      "other": "overlay_touches('regions')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54923,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5b6755177cd7b2923e13fda3b6a97d81:l:sv",
+    "source": {
+      "other": "overlay_touches('regions', filter:= population > 10000)"
+    },
+    "target": {
+      "other": "overlay_touches('regions', filter:= population > 10000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54924,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ad978a26e96d419ec616ff1b6f4d2cac:l:sv",
+    "source": {
+      "other": "overlay_touches('regions', name)"
+    },
+    "target": {
+      "other": "overlay_touches('regions', name)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54925,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:05100a3e287647d0068d89bb752c0dec:l:sv",
+    "source": {
+      "other": "an array of names, for the regions touched by the current feature"
+    },
+    "target": {
+      "other": "en array med namn, för regionerna som berörs av aktuellt objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54926,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f56f99e4e03911b5315e57431b0cd211:l:sv",
+    "source": {
+      "other": "a string as a comma separated list of names, for the regions touched by the current feature"
+    },
+    "target": {
+      "other": "en textsträng som en kommaseparerad lista av namn på regioner som berörs av aktuellt objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54927,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2616d32ff426d69248a310eab1fe5845:l:sv",
+    "source": {
+      "other": "array_sort(overlay_touches(layer:='regions', expression:=\"name\", filter:= population > 10000))"
+    },
+    "target": {
+      "other": "array_sort(overlay_touches(layer:='regions', expression:=\"name\", filter:= population > 10000))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54928,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d841f77721129880de322d0db7f42f36:l:sv",
+    "source": {
+      "other": "an ordered array of names, for the regions touched by the current feature and with a population greater than 10000"
+    },
+    "target": {
+      "other": "en ordnad array med namn, för regionerna som berörs av aktuellt objekt och med en befolkning större än 10000"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54929,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f79d5e0a1a28d733987caff8b44a145c:l:sv",
+    "source": {
+      "other": "an array of geometries (in WKT), for up to two regions touched by the current feature"
+    },
+    "target": {
+      "other": "en array med geometrier (i WKT), för upp till två regioner som berörs av aktuellt objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54931,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:015925299e09bc164b7e5a61b06c85f0:l:sv",
+    "source": {
+      "other": "overlay_within"
+    },
+    "target": {
+      "other": "overlay_within"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54932,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e180fff93ad8a64cabc4f308e716a7b9:l:sv",
+    "source": {
+      "other": "overlay_within('regions')"
+    },
+    "target": {
+      "other": "overlay_within('regions')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54933,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:30cb7be90e20a643c68cf169e3dbf305:l:sv",
+    "source": {
+      "other": "overlay_within('regions', filter:= population > 10000)"
+    },
+    "target": {
+      "other": "overlay_within('regions', filter:= population > 10000)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 54934,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:4d9e095e8480d0ee197829fcd6008ab3:l:sv",
+    "source": {
+      "other": "overlay_within('regions', name)"
+    },
+    "target": {
+      "other": "overlay_within('regions', name)"
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
