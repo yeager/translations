@@ -132428,12 +132428,10 @@
     "source": {
       "other": "Bounding box defining output raster extent."
     },
-    "old": {
+    "target": {
       "other": "Begränsningsruta som anger utsträckningen för utdatarastret."
     },
-    "readback": {
-      "other": "Omslutande ruta som anger utdatarastrets utbredning."
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11327,
@@ -132441,12 +132439,10 @@
     "source": {
       "other": "Optional output vector layer to save triangulation network lines."
     },
-    "old": {
+    "target": {
       "other": "Valfritt utdata-vektorlager för att spara trianguleringsnätets linjer."
     },
-    "readback": {
-      "other": "Valfritt vektorlager i utdata med trianguleringsnätets linjer."
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11334,
@@ -132454,12 +132450,10 @@
     "source": {
       "other": "Minimum stream order threshold"
     },
-    "old": {
+    "target": {
       "other": "Minsta tröskelvärde för strömningsordning"
     },
-    "readback": {
-      "other": "Minsta tröskelvärde för Strahler-ordning"
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11335,
@@ -132467,12 +132461,10 @@
     "source": {
       "other": "Minimum Strahler stream order required to initiate a channel segment. Cells with a Strahler order equal to or greater than this threshold will be extracted as channel networks. Output stream orders on extracted vector features will be shifted so that the threshold order equals order 1."
     },
-    "old": {
+    "target": {
       "other": "Minsta Strahler-ordning som krävs för att initiera ett kanalavsnitt. Celler med en Strahler-ordning som är lika med eller högre än detta tröskelvärde kommer att extraheras som kanalnätverk. Ordningstalen för de extraherade vektorobjekten kommer att justeras så att tröskelvärdets ordning motsvarar ordning 1."
     },
-    "readback": {
-      "other": "Minsta Strahler-ordning som krävs för att skapa ett vattendragssegment. Celler med en Strahler-ordning som är lika med eller högre än tröskelvärdet extraheras som vattendragsnätverk. Ordningstalen för de extraherade vektorobjekten förskjuts så att tröskelvärdet motsvarar ordning 1."
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11336,
@@ -132480,12 +132472,10 @@
     "source": {
       "other": "Delineate subbasins"
     },
-    "old": {
+    "target": {
       "other": "Avgränsa delbassänger"
     },
-    "readback": {
-      "other": "Avgränsa delavrinningsområden"
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11341,
@@ -132504,12 +132494,10 @@
     "source": {
       "other": "GDAL MEM driver is unavailable."
     },
-    "old": {
+    "target": {
       "other": "GDAL MEM-drivrutin är inte tillgänglig"
     },
-    "readback": {
-      "other": "GDAL:s MEM-drivrutin är inte tillgänglig."
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11348,
@@ -132517,12 +132505,10 @@
     "source": {
       "other": "GDAL Polygonize failed during basin vectorization."
     },
-    "old": {
+    "target": {
       "other": "GDAL Polygonize misslyckades under vektorisering av avrinningsområden."
     },
-    "readback": {
-      "other": "GDAL Polygonize misslyckades vid vektorisering av avrinningsområden."
-    }
+    "status": "linguistically-reviewed-snapshot"
   },
   {
     "index": 11316,
@@ -132695,10 +132681,12 @@
     "source": {
       "other": "dem,channels,network,basins,drainage,junctions,strahler,hydrology"
     },
-    "target": {
+    "old": {
       "other": "dem,kanaler,nätverk,bassänger,dränering,korsningar,strahler,hydrologi"
     },
-    "status": "linguistically-reviewed-snapshot"
+    "readback": {
+      "other": "dem,vattendrag,nätverk,avrinningsområden,dränering,knutpunkter,strahler,hydrologi"
+    }
   },
   {
     "index": 11337,
@@ -132873,6 +132861,462 @@
     },
     "target": {
       "other": "Beräkning av flödesriktning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11357,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:69aa6051ceb6d7d91f0325677898cc55:l:sv",
+    "source": {
+      "other": "Channel network and drainage basins from multiple inputs"
+    },
+    "target": {
+      "other": "Vattendragsnät och avrinningsområden från flera indata"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11359,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fcf6f818ec31ccb366067056f262a0ef:l:sv",
+    "source": {
+      "other": "This algorithm extracts vector channel network lines, drainage basin polygons, and topological junction node points using pre-computed elevation (DEM), D8 flow direction, and Strahler stream order rasters.\n\nThis variant bypasses internal raster flow routing and stream order generation, making it ideal when flow direction and Strahler order rasters have already been computed in prior processing steps.\n\nThe output Junctions layer contains topological nodes from the channel network. These are classified according to type:\n• Spring: Channel headwater initiation point matching the stream order threshold.\n• Junction: Tributary confluence point where two or more stream channels meet.\n• Outlet: Terminal discharge node exiting the raster boundary or draining into a terrain sink.\n• Mouth: Confluence pour point entering a higher-order stream segment (delineated when subbasins are enabled).\n\nThis algorithm is a port of SAGA's 'Channel Network and Drainage Basins' tool."
+    },
+    "old": {
+      "other": "Denna algoritm extraherar vektorer för kanalnätverk, polygoner för avrinningsområden samt topologiska knutpunkter (junctions) med hjälp av förberäknade rasterdata för höjd (DEM), D8-flödesriktning och Strahler-klassificering av vattendrag.\n\nDenna variant hoppar över den interna beräkningen av flödesvägar och Strahler-klassificering i rasterformat, vilket gör den idealisk när rasterdata för flödesriktning och Strahler-ordning redan har tagits fram i tidigare steg.\n\nResultatlagret med knutpunkter (Junctions) innehåller topologiska noder från kanalnätverket. Dessa klassificeras efter typ:\n• Källa (Spring): Startpunkt för ett vattendrag som uppfyller tröskelvärdet för Strahler-ordning.\n• Förgrening (Junction): Punkt där två eller flera vattendrag sammanflödar.\n• Utlopp (Outlet): Slutpunkt där flödet lämnar rasterområdet eller rinner ut i en sänka i terrängen.\n• Mynning (Mouth): Punkt där ett vattendrag ansluter till ett vattendrag av högre ordning (fastställs när delavrinningsområden används).\n\nDenna algoritm är en portning av verktyget ”Channel Network and Drainage Basins” från programvaran SAGA."
+    },
+    "readback": {
+      "other": "Den här algoritmen extraherar vektorer för vattendragsnät, polygoner för avrinningsområden och topologiska knutpunkter från förberäknade raster för höjd (DEM), D8-flödesriktning och Strahler-ordning.\n\nVarianten hoppar över den interna beräkningen av flödesvägar och vattendragens ordning. Den passar när raster för flödesriktning och Strahler-ordning redan har tagits fram i tidigare steg.\n\nResultatlagret med knutpunkter (Junctions) innehåller topologiska noder från vattendragsnätet. De klassificeras efter typ:\n• Källa (Spring): Startpunkt för ett vattendrag som uppfyller tröskelvärdet för Strahler-ordning.\n• Sammanflöde (Junction): Punkt där två eller flera vattendrag möts.\n• Utlopp (Outlet): Slutpunkt där flödet lämnar rasterområdet eller rinner ut i en sänka i terrängen.\n• Mynning (Mouth): Punkt där ett vattendrag ansluter till ett vattendrag av högre ordning (avgränsas när delavrinningsområden används).\n\nAlgoritmen är en portning av verktyget ”Channel Network and Drainage Basins” från SAGA."
+    }
+  },
+  {
+    "index": 11366,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:86d23c2d0c946072438cab74e9adfc6a:l:sv",
+    "source": {
+      "other": "Calculates single-direction D8 flow directions from a digital elevation model."
+    },
+    "old": {
+      "other": "Beräknar flödesriktningar med en enda riktning (D8) från en digital höjdmodell."
+    },
+    "readback": {
+      "other": "Beräknar entydiga D8-flödesriktningar från en digital höjdmodell."
+    }
+  },
+  {
+    "index": 11368,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:603bd2cf7640952693ec1c7691483b68:l:sv",
+    "source": {
+      "other": "Raster grid cell index"
+    },
+    "old": {
+      "other": "Rasterrutnätscellindex"
+    },
+    "readback": {
+      "other": "Rastercellernas index"
+    }
+  },
+  {
+    "index": 11369,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:642f7de191dd90e0d2935e9a290784d2:l:sv",
+    "source": {
+      "other": "grid,cell,index,sort,rank,order,ascending,descending"
+    },
+    "old": {
+      "other": "rutnät,cell,index,sortera,ranka,ordna,ökande,minskande"
+    },
+    "readback": {
+      "other": "rutnät,cell,index,sortera,rang,ordna,stigande,fallande"
+    }
+  },
+  {
+    "index": 11377,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:5217082ec44bde28027b80fdfd925a95:l:sv",
+    "source": {
+      "other": "groups,stats,statistics,table,layer,sum,maximum,minimum,mean,average,standard,deviation,count,distinct,unique,variance,median,quartile,range,majority,minority,histogram,distinct,summary"
+    },
+    "old": {
+      "other": "grupper,statistik,tabell,lager,summa,maximum,minimum,medel,standardavvikelse,antal,exakt,unik,varians,median,kvartil,intervall,majoritet,minoritet,histogram,summering"
+    },
+    "readback": {
+      "other": "grupper,statistik,tabell,lager,summa,maximum,minimum,medel,standardavvikelse,antal,distinkta,unika,varians,median,kvartil,intervall,majoritet,minoritet,histogram,sammanfattning"
+    }
+  },
+  {
+    "index": 11379,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:3e5c650c8994f701c47ff78666fafca7:l:sv",
+    "source": {
+      "other": "Calculates statistics of fields depending on a parent class."
+    },
+    "old": {
+      "other": "Beräknar statistik för fält beroende på en klassning."
+    },
+    "readback": {
+      "other": "Beräknar statistik för fält utifrån en överordnad klass."
+    }
+  },
+  {
+    "index": 11391,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:5242a89565c691282712df89fb33fea7:l:sv",
+    "source": {
+      "other": "This algorithm calculates Strahler stream order from an input elevation raster (DEM).\n\nD8 flow directions are computed internally to traverse channel trees topographically.\nConfluences of two stream channels of order N produce a downstream channel of order N + 1.\nWhen the threshold is set to 1, raw stream orders (1, 2, 3...) are calculated. Higher threshold values mask non-stream cells as NoData and offset stream orders.\n\nThis algorithm is a port of the Strahler stream order calculation from SAGA 'Channel Network and Drainage Basins' tool."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar Strahler-strömordningen från ett inmatat höjdraster (DEM).\n\nD8-flödesriktningar beräknas internt för att topografiskt korsa kanalträd.\n\nKonfluenser av två strömkanaler av ordning N producerar en nedströms kanal av ordning N + 1.\nNär tröskelvärdet är satt till 1 beräknas råa strömordningar (1, 2, 3...). Högre tröskelvärden maskerar icke-strömceller som NoData och förskjuter strömordningar.\n\nDenna algoritm är en port av Strahler-strömordningsberäkningen från SAGA-verktyget 'Channel Network and Drainage Basins'."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar Strahler-ordningen för vattendrag från ett indataraster med höjdvärden (DEM).\n\nD8-flödesriktningar beräknas internt för att följa vattendragens förgreningar genom terrängen.\nNär två vattendrag av ordning N flyter samman får vattendraget nedströms ordning N + 1.\nNär tröskelvärdet är 1 beräknas de ursprungliga ordningstalen (1, 2, 3 …). Högre tröskelvärden markerar celler som inte tillhör vattendrag som NoData och förskjuter ordningstalen.\n\nAlgoritmen är en portning av Strahler-beräkningen i SAGA-verktyget ”Channel Network and Drainage Basins”."
+    }
+  },
+  {
+    "index": 11394,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2b3db9a9cef97fbd1c7e13b1a2fb1c0f:l:sv",
+    "source": {
+      "other": "This algorithm calculates Strahler stream order from an input elevation raster (DEM) and a pre-computed D8 flow direction raster.\n\nConfluences of two stream channels of order N produce a downstream channel of order N + 1.\nWhen the threshold is set to 1, raw stream orders (1, 2, 3...) are calculated. Higher threshold values mask non-stream cells as NoData and offset stream orders.\n\nThis algorithm is a port of the Strahler stream order calculation from SAGA 'Channel Network and Drainage Basins' tool."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar Strahler-klass (stream order) utifrån ett höjdraster (DEM) och ett förberäknat D8-flödesriktningsraster.\n\nDär två vattendrag av klass N sammanflödar bildas ett nedströmsliggande vattendrag av klass N + 1.\nNär tröskelvärdet är inställt på 1 beräknas de ursprungliga klasserna (1, 2, 3...). Högre tröskelvärden gör att celler som inte utgör vattendrag markeras som NoData, vilket förskjuter klassvärdena.\n\nAlgoritmen är en portning av beräkningen för Strahler-klass från verktyget ”Channel Network and Drainage Basins” i SAGA."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar Strahler-ordningen från ett indataraster med höjdvärden (DEM) och ett förberäknat D8-raster med flödesriktningar.\n\nNär två vattendrag av ordning N flyter samman får vattendraget nedströms ordning N + 1.\nNär tröskelvärdet är 1 beräknas de ursprungliga ordningstalen (1, 2, 3 …). Högre tröskelvärden markerar celler som inte tillhör vattendrag som NoData och förskjuter ordningstalen.\n\nAlgoritmen är en portning av Strahler-beräkningen i SAGA-verktyget ”Channel Network and Drainage Basins”."
+    }
+  },
+  {
+    "index": 11356,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9ff4f0f251d84899a5e49276434fb6d5:l:sv",
+    "source": {
+      "other": "Calculating Strahler stream orders"
+    },
+    "target": {
+      "other": "Beräkning av Strahler-ordning för vattendrag"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11358,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b5c386359d0fae5dd8b7cb25537e9425:l:sv",
+    "source": {
+      "other": "Calculates channel network lines, drainage basin polygons, and junction nodes using DEM, flow direction, and Strahler order rasters."
+    },
+    "target": {
+      "other": "Beräknar vattendragslinjer, polygoner för avrinningsområden och knutpunkter med hjälp av raster för höjd (DEM), flödesriktning och Strahler-ordning."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11360,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c71093e695041c2351be79aede8ae589:l:sv",
+    "source": {
+      "other": "Flow direction raster"
+    },
+    "target": {
+      "other": "Raster för flödesriktning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11361,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7f73907a260ea3028e89af90d019ea04:l:sv",
+    "source": {
+      "other": "Strahler order raster"
+    },
+    "target": {
+      "other": "Raster med Strahler-ordning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11362,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ac294b79032bb211a86de30dbcefb05b:l:sv",
+    "source": {
+      "other": "Could not read input flow direction block."
+    },
+    "target": {
+      "other": "Kunde inte läsa rasterblock för flödesriktning."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11363,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:127d7b58878ec2037ac65aeb7401515a:l:sv",
+    "source": {
+      "other": "Could not read input Strahler order block."
+    },
+    "target": {
+      "other": "Kunde inte läsa rasterblock för Strahler-ordning."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11364,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e76184ffe158500cc4f8732d732d2eda:l:sv",
+    "source": {
+      "other": "SAGA tool source code"
+    },
+    "target": {
+      "other": "SAGA-verktygets källkod"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11365,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1290d7c5d31029480cd9c3b6f14d4c79:l:sv",
+    "source": {
+      "other": "dem,flow,direction,d8,steepest,hydrology,catchment,drainage"
+    },
+    "target": {
+      "other": "dem,flöde,riktning,d8,brantast,hydrologi,avrinningsområde,avrinning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11367,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9f149398a1f6e40adad7f50bd4ddbee1:l:sv",
+    "source": {
+      "other": "This algorithm calculates deterministic 8 (D8) flow directions for each cell in an input elevation raster (DEM).\n\nFlow direction values are output as 8-neighbor directional indices numbered clockwise starting from North:\n0 = North, 1 = North-East, 2 = East, 3 = South-East, 4 = South, 5 = South-West, 6 = West, 7 = North-West.\n\nSink/pit cells are assigned a value of -1 in the output, and flat areas are assigned -2.\n\nCells with no downslope neighbor or NoData elevation values are assigned nodata in the output.\n\nThis algorithm is a port of the flow direction calculation from SAGA 'Channel Network and Drainage Basins' tool."
+    },
+    "target": {
+      "other": "Denna algoritm beräknar deterministiska flödesriktningar (D8) för varje cell i ett höjdraster (DEM) som används som indata.\n\nFlödesriktningsvärdena anges som riktningsindex för de åtta granncellerna, numrerade medurs med början i norr:\n0 = norr, 1 = nordost, 2 = öst, 3 = sydost, 4 = syd, 5 = sydväst, 6 = väst, 7 = nordväst.\n\nSänkor (sink/pit-celler) tilldelas värdet -1 i utdata, och plana områden tilldelas värdet -2.\n\nCeller som saknar grannceller i nedåtgående riktning eller som har NoData-värden för höjd tilldelas NoData i utdata.\n\nDenna algoritm är en överföring av beräkningen av flödesriktning från verktyget ”Channel Network and Drainage Basins” i SAGA."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11370,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1165633f1d7011b442a6a84b2d94d86c:l:sv",
+    "source": {
+      "other": "This algorithm ranks valid non-NoData raster grid cells according to their value, outputting a new grid where each cell contains its 0-based sorted index (rank).\n\nNoData cells in the input layer are preserved as NoData in the output layer.\n\nThis algorithm is a port of the SAGA 'Grid Cell Index' tool."
+    },
+    "target": {
+      "other": "Denna algoritm rangordnar giltiga rasterceller (exklusive NoData-celler) utifrån deras värde och skapar ett nytt rutnät där varje cell innehåller sitt sorterade index (rang), räknat från noll.\n\nNoData-celler i indatalagret bevaras som NoData i utdatalagret.\n\nDenna algoritm är en portning av verktyget ”Grid Cell Index” från SAGA."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11371,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a40ae352d9e4446b9e644c2f92ad17f0:l:sv",
+    "source": {
+      "other": "Creates an index raster according to the cell values in either ascending or descending order."
+    },
+    "target": {
+      "other": "Skapar ett indexraster baserat på cellvärdena, antingen i stigande eller fallande ordning."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11372,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:faeb9b4728edb9f51d5ababd6faa1c88:l:sv",
+    "source": {
+      "other": "Ascending"
+    },
+    "target": {
+      "other": "Stigande"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11373,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:318f782de559a00a18ed5ca5bd723c74:l:sv",
+    "source": {
+      "other": "Descending"
+    },
+    "target": {
+      "other": "Fallande"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11374,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1d8f106a5b163d86b682ea71ab919e04:l:sv",
+    "source": {
+      "other": "Sort order"
+    },
+    "target": {
+      "other": "Sorteringsordning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11375,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:247d41057c7875d39bc5fdd02593486f:l:sv",
+    "source": {
+      "other": "Sort order: Ascending (assigns 0 to the lowest value) or Descending (assigns 0 to the highest value)."
+    },
+    "target": {
+      "other": "Sorteringsordning: Stigande (tilldelar 0 till det lägsta värdet) eller fallande (tilldelar 0 till det högsta värdet)."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11376,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:833422ac8a8af2b3dab4e691bafe6c8c:l:sv",
+    "source": {
+      "other": "Statistics by categories"
+    },
+    "target": {
+      "other": "Statistik efter kategorier"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11378,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:272218812ae015949be50541605ee005:l:sv",
+    "source": {
+      "other": "This algorithm calculates statistics of fields depending on a parent class. Numeric, date, time and string fields are supported. The statistics returned will depend on the field type.\n\nNOTE that numeric NULL values are ignored when calculating statistics."
+    },
+    "target": {
+      "other": "Denna algoritm beräknar statistik för fält baserat på en överordnad klass. Fält av typerna numeriskt värde, datum, tid och sträng stöds. Vilken statistik som returneras beror på fälttypen.\n\nObservera att numeriska NULL-värden ignoreras vid beräkning av statistik."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11380,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a6b300182530ffaa4b7921df2f1bd5b2:l:sv",
+    "source": {
+      "other": "Input vector layer containing values to categorize and analyze."
+    },
+    "target": {
+      "other": "Indatavektorlager som innehåller värden att kategorisera och analysera."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11381,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:64a01f4a906c81bc974d52c41f3fd91a:l:sv",
+    "source": {
+      "other": "Feld containing the values to analyze. If left empty, the algorithm will only compute the total feature count for each unique category."
+    },
+    "target": {
+      "other": "Fält med värdena som ska analyseras. Om fältet lämnas tomt beräknar algoritmen endast det totala antalet objekt för varje unik kategori."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11382,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9d748e64f30669fc84ae28067887caa2:l:sv",
+    "source": {
+      "other": "Field(s) with categories"
+    },
+    "target": {
+      "other": "Fält med kategorier"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11383,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d1bebdf7b61d7973adb158d0c9948d88:l:sv",
+    "source": {
+      "other": "One or more fields to group features by. A separate row of statistical summary values will be generated for every unique combination of these category values."
+    },
+    "target": {
+      "other": "Ett eller flera fält att gruppera objekt efter. En separat rad med statistiska sammanfattningsvärden genereras för varje unik kombination av dessa kategorivärden."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11384,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fd5a923b953ac6c8a6c546c25613a125:l:sv",
+    "source": {
+      "other": "Statistics by category"
+    },
+    "target": {
+      "other": "Statistik efter kategori"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11385,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:90e36899229c7fb65e009493e37145d8:l:sv",
+    "source": {
+      "other": "Output table where the calculated summary statistics per category will be saved."
+    },
+    "target": {
+      "other": "Utdatatabell där den beräknade sammanfattande statistiken per kategori ska sparas."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11386,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c87baf320e14790855858bcbc532137a:l:sv",
+    "source": {
+      "other": "Field “%1” does not exist."
+    },
+    "target": {
+      "other": "Fältet ”%1” finns inte."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11387,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ac1a759ef2ae28d4273792cc950888f5:l:sv",
+    "source": {
+      "other": "dem,strahler,order,stream,channels,hydrology,network,catchment"
+    },
+    "target": {
+      "other": "dem,strahler,ordning,ström,kanaler,hydrologi,nätverk,upptagningsområde"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11388,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4fff157aa6ebece280a31ba9339cc4b6:l:sv",
+    "source": {
+      "other": "Strahler order"
+    },
+    "target": {
+      "other": "Strahler-ordning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11389,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e413ff3528089ce35681eed84e5e934f:l:sv",
+    "source": {
+      "other": "Strahler order from DEM"
+    },
+    "target": {
+      "other": "Strahler-ordning från DEM"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11390,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1cdd2aea12eff34a2a1e3ffc24b80481:l:sv",
+    "source": {
+      "other": "Calculates Strahler stream order directly from an input DEM raster."
+    },
+    "target": {
+      "other": "Beräknar Strahler-ordning för vattendrag direkt från ett höjdraster (DEM)."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11392,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:aa78b6a4503c66ea822d76ec48f683a8:l:sv",
+    "source": {
+      "other": "Strahler order from DEM and flow direction"
+    },
+    "target": {
+      "other": "Strahler-ordning från DEM och flödesriktning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11393,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:49fee8e19cbe0f07d2150d37f57398ad:l:sv",
+    "source": {
+      "other": "Calculates Strahler stream order using an elevation raster (DEM) and a D8 flow direction raster."
+    },
+    "target": {
+      "other": "Beräknar Strahler-vattendragsordning med hjälp av ett höjdraster (DEM) och ett D8-flödesriktningsraster."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11395,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:859708601d61325d34e52c57c6054388:l:sv",
+    "source": {
+      "other": "Text to float"
+    },
+    "target": {
+      "other": "Text till flyttal"
     },
     "status": "linguistically-reviewed-snapshot"
   }
