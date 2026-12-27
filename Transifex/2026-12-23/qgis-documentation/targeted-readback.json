@@ -155060,5 +155060,521 @@
     "readback": {
       "other": "``is_feature_valid(get_feature('my_layer', 'FID', 10), 'my_layer')`` → FALSE om alla fält från objektet med \"FID\"=10 i 'my_layer' inte uppfyller alla begränsningar."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:16016a466391409f46ec20ae82738ee9:l:sv",
+    "source": {
+      "other": "Returns TRUE if a feature is selected. Can be used with zero, one or two arguments, see below for details."
+    },
+    "old": {
+      "other": "Returnerar TRUE om en funktion är vald. Kan användas med noll, ett eller två argument, se nedan för mer information."
+    },
+    "readback": {
+      "other": "Returnerar TRUE om ett objekt är valt. Funktionen kan användas med noll, ett eller två argument."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:5927bd333d5b91a791995971710b56f9:l:sv",
+    "source": {
+      "other": "If called with no parameters, the function will return TRUE if the current feature in the current layer is selected."
+    },
+    "old": {
+      "other": "Om funktionen anropas utan parametrar returnerar den TRUE om den aktuella funktionen i det aktuella lagret är vald."
+    },
+    "readback": {
+      "other": "Utan parametrar returnerar funktionen TRUE om det aktuella objektet i det aktuella lagret är valt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:91dffaf2b62dbb7fcf2bc9c0966ff265:l:sv",
+    "source": {
+      "other": "If called with a 'feature' parameter only, the function returns TRUE if the specified feature from the current layer is selected."
+    },
+    "old": {
+      "other": "Om funktionen endast anropas med en \"feature\"-parameter returnerar den TRUE om den angivna funktionen från det aktuella lagret har valts."
+    },
+    "readback": {
+      "other": "Om endast parametern feature anges returnerar funktionen TRUE om det angivna objektet i det aktuella lagret är valt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:fc898ee0104f6b686633cd09d0c70b44:l:sv",
+    "source": {
+      "other": "**feature** - The feature which should be checked for selection."
+    },
+    "old": {
+      "other": "**feature** - Den funktion som ska kontrolleras för urval."
+    },
+    "readback": {
+      "other": "**feature** – objektet som ska kontrolleras för urval"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:ce747ce4727b48d03aae62d10c1e8171:l:sv",
+    "source": {
+      "other": "If the function is called with both a layer and a feature, it will return TRUE if the specified feature from the specified layer is selected."
+    },
+    "old": {
+      "other": "Om funktionen anropas med både ett lager och en funktion returnerar den TRUE om den angivna funktionen från det angivna lagret har valts."
+    },
+    "readback": {
+      "other": "Om både ett lager och ett objekt anges returnerar funktionen TRUE om objektet är valt i lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:524a3f4969828a62d380696e6e2e5aff:l:sv",
+    "source": {
+      "other": "Returns the maptip for a given feature in a layer. The expression is evaluated by default. Can be used with zero, one or more arguments, see below for details."
+    },
+    "old": {
+      "other": "Returnerar karttipset för en given funktion i ett lager. Uttrycket utvärderas som standard. Kan användas med noll, ett eller flera argument, se nedan för detaljer."
+    },
+    "readback": {
+      "other": "Returnerar karttipset för ett angivet objekt i ett lager. Uttrycket utvärderas som standard. Funktionen kan användas med noll, ett eller flera argument."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:096a55af003fcc1ee6da4485aaa12502:l:sv",
+    "source": {
+      "other": "If called with no parameters, the function will evaluate the maptip of the current feature in the current layer."
+    },
+    "old": {
+      "other": "Om funktionen anropas utan parametrar utvärderar den karttipset för den aktuella funktionen i det aktuella lagret."
+    },
+    "readback": {
+      "other": "Utan parametrar utvärderar funktionen karttipset för det aktuella objektet i det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:439d56b8ad20911415af09605318942a:l:sv",
+    "source": {
+      "other": "**evaluate** - If the expression must be evaluated. If false, the expression will be returned as a string literal only (which could potentially be later evaluated using the 'eval_template' function)."
+    },
+    "old": {
+      "other": "**evaluate** - Om uttrycket måste utvärderas. Om false returneras uttrycket endast som en strängbokstav (som eventuellt kan utvärderas senare med hjälp av funktionen \"eval_template\")."
+    },
+    "readback": {
+      "other": "**evaluate** – anger om uttrycket ska utvärderas. Om värdet är false returneras uttrycket som en strängliteral som vid behov kan utvärderas senare med funktionen 'eval_template'."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:55f48cc10a5bea42bc86129466c286de:l:sv",
+    "source": {
+      "other": "Returns the number of selected features on a given layer. By default works on the layer on which the expression is evaluated."
+    },
+    "old": {
+      "other": "Returnerar antalet valda funktioner på ett visst lager. Arbetar som standard på det lager som uttrycket utvärderas på."
+    },
+    "readback": {
+      "other": "Returnerar antalet valda objekt i ett angivet lager. Som standard används det lager där uttrycket utvärderas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:dde5885ad18b9c8cb095058c1b4b6bfb:l:sv",
+    "source": {
+      "other": "Returns a map with the attribute names as keys and the configured representation values as values. The representation value for the attributes depends on the configured widget type for each attribute.  Can be used with zero, one or more arguments, see below for details."
+    },
+    "old": {
+      "other": "Returnerar en karta med attributnamnen som nycklar och de konfigurerade representationsvärdena som värden. Representationsvärdet för attributen beror på den konfigurerade widget-typen för varje attribut.  Kan användas med noll, ett eller flera argument, se nedan för mer information."
+    },
+    "readback": {
+      "other": "Returnerar en uppslagstabell med attributnamnen som nycklar och de konfigurerade representationsvärdena som värden. Representationen beror på den widgettyp som har konfigurerats för respektive attribut. Funktionen kan användas med noll, ett eller flera argument."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:86c2114ef69f6bb5c96a22456a54e41f:l:sv",
+    "source": {
+      "other": "If called with no parameters, the function will return the representation of the attributes of the current feature in the current layer."
+    },
+    "old": {
+      "other": "Om funktionen anropas utan parametrar returnerar den representationen av attributen för den aktuella funktionen i det aktuella lagret."
+    },
+    "readback": {
+      "other": "Utan parametrar returnerar funktionen representationen av attributen för det aktuella objektet i det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:5c0d1b705a6e0d5940882b6c67c9657c:l:sv",
+    "source": {
+      "other": "If called with a 'feature' parameter only, the function will return the representation of the attributes of the specified feature from the current layer."
+    },
+    "old": {
+      "other": "Om funktionen endast anropas med en \"feature\"-parameter returnerar den representationen av attributen för den angivna funktionen från det aktuella lagret."
+    },
+    "readback": {
+      "other": "Om endast parametern feature anges returneras representationen av attributen för det angivna objektet i det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0d5e772ce25da6449d8dd3b2b04c37ca:l:sv",
+    "source": {
+      "other": "If called with a 'layer' and a 'feature' parameter, the function will return the representation of the attributes of the specified feature from the specified layer."
+    },
+    "old": {
+      "other": "Om funktionen anropas med en \"layer\"- och en \"feature\"-parameter returnerar den representationen av attributen för den angivna funktionen från det angivna lagret."
+    },
+    "readback": {
+      "other": "Om både parametrarna layer och feature anges returneras representationen av attributen för det angivna objektet i det angivna lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:ab758b177d4d326b95f5e211052d33d3:l:sv",
+    "source": {
+      "other": "Returns the configured representation value for a field value. It depends on the configured widget type. Often, this is useful for 'Value Map' widgets."
+    },
+    "old": {
+      "other": "Returnerar det konfigurerade representationsvärdet för ett fältvärde. Det beror på den konfigurerade widget-typen. Detta är ofta användbart för widgetar av typen \"Value Map\"."
+    },
+    "readback": {
+      "other": "Returnerar det konfigurerade representationsvärdet för ett fältvärde. Det beror på den konfigurerade widgettypen och är ofta användbart för widgetar av typen 'Value Map'."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:8958fa4ce1ec5dea1e8e59f4667d189c:l:sv",
+    "source": {
+      "other": "**value** - The value which should be resolved. Most likely a field."
+    },
+    "old": {
+      "other": "**value** - Det värde som ska lösas. Mest troligt ett fält."
+    },
+    "readback": {
+      "other": "**value** – värdet vars representation ska hämtas, vanligtvis ett fältvärde"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:a5abe79f9dc146f856e565fa0653eede:l:sv",
+    "source": {
+      "other": "**fieldName** - The field name for which the widget configuration should be loaded."
+    },
+    "old": {
+      "other": "**fieldName** - Det fältnamn för vilket widgetkonfigurationen ska laddas."
+    },
+    "readback": {
+      "other": "**fieldName** – namnet på fältet vars widgetkonfiguration ska läsas in"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:793767ab01dadd27156fb68d8e6165d5:l:sv",
+    "source": {
+      "other": "Manage autoincrementing values in sqlite databases."
+    },
+    "old": {
+      "other": "Hantera automatiskt ökande värden i sqlite-databaser."
+    },
+    "readback": {
+      "other": "Hanterar automatiskt ökande värden i SQLite-databaser."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:4cb286c02804328ccdcafe74f61d6d42:l:sv",
+    "source": {
+      "other": "SQlite default values can only be applied on insert and not prefetched."
+    },
+    "old": {
+      "other": "SQlite-standardvärden kan endast tillämpas vid infogning och inte förskjutas."
+    },
+    "readback": {
+      "other": "Standardvärden i SQLite kan endast tillämpas vid infogning och kan inte hämtas i förväg."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:66cfee9c21960e794360178ffed3f3c3:l:sv",
+    "source": {
+      "other": "This makes it impossible to acquire an incremented primary key via AUTO_INCREMENT before creating the row in the database. Sidenote: with postgres, this works via the option *evaluate default values*."
+    },
+    "old": {
+      "other": "Detta gör det omöjligt att skaffa en inkrementerad primärnyckel via AUTO_INCREMENT innan raden skapas i databasen. Sidenote: med postgres fungerar detta via alternativet *evaluate default values*."
+    },
+    "readback": {
+      "other": "Det går därför inte att hämta en uppräknad primärnyckel via AUTO_INCREMENT innan raden skapas i databasen. I PostgreSQL fungerar detta med alternativet *evaluate default values*."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0d3d19f1dbe4dbc595f74213bc405fb9:l:sv",
+    "source": {
+      "other": "When adding new features with relations, it is really nice to be able to already add children for a parent, while the parents form is still open and hence the parent feature uncommitted."
+    },
+    "old": {
+      "other": "När man lägger till nya funktioner med relationer är det väldigt trevligt att redan kunna lägga till barn för en förälder, medan förälderns formulär fortfarande är öppet och förälderns funktion därmed inte är bekräftad."
+    },
+    "readback": {
+      "other": "När nya objekt med relationer läggs till är det praktiskt att kunna lägga till underordnade objekt medan det överordnade objektets formulär fortfarande är öppet och objektet ännu inte har sparats."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:8601737b51dbf6e660259e7efcd54d98:l:sv",
+    "source": {
+      "other": "To get around this limitation, this function can be used to manage sequence values in a separate table on sqlite based formats like gpkg."
+    },
+    "old": {
+      "other": "För att komma runt denna begränsning kan denna funktion användas för att hantera sekvensvärden i en separat tabell i sqlite-baserade format som gpkg."
+    },
+    "readback": {
+      "other": "För att kringgå begränsningen kan funktionen hantera sekvensvärden i en separat tabell i SQLite-baserade format som GeoPackage."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:fcc6697d127d89d7a3b662978c9a465c:l:sv",
+    "source": {
+      "other": "The sequence table will be filtered for a sequence id (filter_attribute and filter_value) and the current value of the id_field will be incremented by 1 and the incremented value returned."
+    },
+    "old": {
+      "other": "Sekvenstabellen filtreras efter ett sekvens-ID (filter_attribute och filter_value) och det aktuella värdet för id_field ökas med 1 och det ökade värdet returneras."
+    },
+    "readback": {
+      "other": "Sekvenstabellen filtreras efter ett sekvens-ID (filter_attribute och filter_value). Det aktuella värdet i id_field ökas med 1 och det nya värdet returneras."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:27bfcf0a9f9476a9df1298acbb4915aa:l:sv",
+    "source": {
+      "other": "If additional columns require values to be specified, the default_values map can be used for this purpose."
+    },
+    "old": {
+      "other": "Om ytterligare kolumner kräver att värden anges kan default_values-kartan användas för detta ändamål."
+    },
+    "readback": {
+      "other": "Om värden behöver anges för ytterligare kolumner kan uppslagstabellen default_values användas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:efddad4fae7a2c0f7ced5f4312e5d99d:l:sv",
+    "source": {
+      "other": "This function modifies the target sqlite table. It is intended for usage with default value configurations for attributes."
+    },
+    "old": {
+      "other": "Denna funktion modifierar målets sqlite-tabell. Den är avsedd att användas med standardvärdeskonfigurationer för attribut."
+    },
+    "readback": {
+      "other": "Funktionen ändrar måltabellen i SQLite och är avsedd för attributens konfiguration av standardvärden."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0b54962e7d801ef92b4d9d499c05cd18:l:sv",
+    "source": {
+      "other": "When the database parameter is a layer and the layer is in transaction mode, the value will only be retrieved once during the lifetime of a transaction and cached and incremented. This makes it unsafe to work on the same database from several processes in parallel."
+    },
+    "old": {
+      "other": "När databasparametern är ett lager och lagret är i transaktionsläge hämtas värdet bara en gång under transaktionens livstid och cachelagras och inkrementeras. Detta gör det osäkert att arbeta med samma databas från flera parallella processer."
+    },
+    "readback": {
+      "other": "Om database är ett lager i transaktionsläge hämtas värdet bara en gång per transaktion. Det cachelagras och räknas upp under transaktionen. Det gör det osäkert att arbeta med samma databas från flera processer samtidigt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c91f300e14d24d68c238cee22f18bbb8:l:sv",
+    "source": {
+      "other": "**filter_attribute** - Name the field that contains a unique identifier for this sequence. Must have a UNIQUE index."
+    },
+    "old": {
+      "other": "**filter_attribute** - Namnge det fält som innehåller en unik identifierare för denna sekvens. Måste ha ett UNIQUE-index."
+    },
+    "readback": {
+      "other": "**filter_attribute** – namn på fältet med en unik identifierare för sekvensen. Fältet måste ha ett UNIQUE-index."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:21c1186cdf68a72e37225730764f73ed:l:sv",
+    "source": {
+      "other": "**default_values** - Map with default values for additional columns on the table. The values need to be fully quoted. Functions are allowed."
+    },
+    "old": {
+      "other": "**default_values** - Karta med standardvärden för ytterligare kolumner i tabellen. Värdena måste vara fullständigt citerade. Funktioner är tillåtna."
+    },
+    "readback": {
+      "other": "**default_values** – uppslagstabell med standardvärden för ytterligare kolumner. Värdena måste omges av fullständiga citattecken. Funktioner är tillåtna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:98cf2d5dfacad8753d509a22a63c754f:l:sv",
+    "source": {
+      "other": "``is_selected()`` → TRUE if the current feature in the current layer is selected."
+    },
+    "old": {
+      "other": "``is_selected()`` → TRUE om den aktuella funktionen i det aktuella lagret är vald."
+    },
+    "readback": {
+      "other": "``is_selected()`` → TRUE om den aktuella objektet i det aktuella lagret är vald."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:85ecb5a3fe076b3b6a99753f8eb86913:l:sv",
+    "source": {
+      "other": "``is_selected(@atlas_feature)`` → TRUE if the current atlas feature is selected."
+    },
+    "old": {
+      "other": "``is_selected(@atlas_feature)`` → TRUE om den aktuella atlasfunktionen är vald."
+    },
+    "readback": {
+      "other": "``is_selected(@atlas_feature)`` → TRUE om den aktuella atlasobjektet är vald."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:f9d6ff48fef5e22bea7330b26d14b56f:l:sv",
+    "source": {
+      "other": "``is_selected(get_feature('streets', 'name', 'Main St.'))`` → TRUE if the unique named \"Main St.\" feature on the active \"streets\" layer is selected."
+    },
+    "old": {
+      "other": "``is_selected(get_feature('streets', 'name', 'Main St.'))`` → TRUE om den unika funktionen med namnet \"Main St.\" i det aktiva \"streets\"-lagret är vald."
+    },
+    "readback": {
+      "other": "``is_selected(get_feature('streets', 'name', 'Main St.'))`` → TRUE om den unika objektet med namnet \"Main St.\" i det aktiva \"streets\"-lagret är vald."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:fd8771a4b097190b263fb31ad378dd9f:l:sv",
+    "source": {
+      "other": "``is_selected(get_feature_by_id('streets', 1))`` → TRUE if the feature with the id 1 on the active \"streets\" layer is selected."
+    },
+    "old": {
+      "other": "``is_selected(get_feature_by_id('streets', 1))`` → TRUE om funktionen med id 1 på det aktiva lagret \"streets\" är vald."
+    },
+    "readback": {
+      "other": "``is_selected(get_feature_by_id('streets', 1))`` → TRUE om objektet med id 1 på det aktiva lagret \"streets\" är vald."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:bdf56b71dbe7d0d8cd35039c7eff5d38:l:sv",
+    "source": {
+      "other": "``is_selected( 'streets', get_feature('streets', 'name', \"street_name\"))`` → TRUE if the current building's street is selected (assuming the building layer has a field named 'street_name' and the 'streets' layer has a field called 'name' with unique values)."
+    },
+    "old": {
+      "other": "``is_selected( 'streets', get_feature('streets', 'name', \"street_name\"))`` → TRUE om den aktuella byggnadens gata är vald (förutsatt att byggnadslagret har ett fält med namnet \"street_name\" och att lagret \"streets\" har ett fält med namnet \"name\" med unika värden)."
+    },
+    "readback": {
+      "other": "``is_selected( 'streets', get_feature('streets', 'name', \"street_name\"))`` → TRUE om den aktuella byggnadens gata är vald (förutsatt att byggnadslagret har ett fält med namnet \"street_name\" och att lagret \"streets\" har ett fält med namnet \"name\" med unika värden)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:518cfb7732489431ba9276440e0af483:l:sv",
+    "source": {
+      "other": "``is_selected( 'streets', get_feature_by_id('streets', 1))`` → TRUE if the feature with the id 1 on the \"streets\" layer is selected."
+    },
+    "old": {
+      "other": "``is_selected( 'streets', get_feature_by_id('streets', 1))`` → TRUE om funktionen med id 1 på lagret \"streets\" är vald."
+    },
+    "readback": {
+      "other": "``is_selected( 'streets', get_feature_by_id('streets', 1))`` → TRUE om objektet med id 1 på lagret \"streets\" är vald."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:18710592cafe9718f601f200ba30908c:l:sv",
+    "source": {
+      "other": "``maptip()`` → The maptip of the current feature in the current layer."
+    },
+    "old": {
+      "other": "``maptip()`` → Karttipset för den aktuella funktionen i det aktuella lagret."
+    },
+    "readback": {
+      "other": "``maptip()`` → Karttipset för den aktuella objektet i det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:a90cbc6a0bab1d04dad6967fbb0e3219:l:sv",
+    "source": {
+      "other": "``maptip(@atlas_feature)`` → The maptip of the current atlas feature."
+    },
+    "old": {
+      "other": "``maptip(@atlas_feature)`` → Karttipset för den aktuella atlasfunktionen."
+    },
+    "readback": {
+      "other": "``maptip(@atlas_feature)`` → Karttipset för den aktuella atlasobjektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:41b335c0ee8af77e5e114ca267548751:l:sv",
+    "source": {
+      "other": "``maptip('streets', get_feature_by_id('streets', 1))`` → The maptip of the feature with the ID 1 on the layer 'streets'."
+    },
+    "old": {
+      "other": "``maptip('streets', get_feature_by_id('streets', 1))`` → Karttipset för funktionen med ID 1 i lagret \"streets\"."
+    },
+    "readback": {
+      "other": "``maptip('streets', get_feature_by_id('streets', 1))`` → Karttipset för objektet med ID 1 i lagret \"streets\"."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:a4a07976cb211f5212a6e223ecc3652f:l:sv",
+    "source": {
+      "other": "``maptip('a_layer_id', @feature, 'False')`` → The maptip of the given feature not evaluated."
+    },
+    "old": {
+      "other": "``maptip('a_layer_id', @feature, 'False')`` → Karttipset för den angivna funktionen utvärderades inte."
+    },
+    "readback": {
+      "other": "``maptip('a_layer_id', @feature, 'False')`` → Karttipset för den angivna objektet utvärderades inte."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:32f352ee976031f870a3c7426593a8ae:l:sv",
+    "source": {
+      "other": "``num_selected()`` → The number of selected features on the current layer."
+    },
+    "old": {
+      "other": "``num_selected()`` → Antalet valda funktioner i det aktuella lagret."
+    },
+    "readback": {
+      "other": "``num_selected()`` → Antalet valda funktioner i det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:50ee60bbe19513de2fd00b66a0c3b36d:l:sv",
+    "source": {
+      "other": "``num_selected('streets')`` → The number of selected features on the layer streets"
+    },
+    "old": {
+      "other": "``num_selected('streets')`` → Antalet utvalda funktioner i lagret streets"
+    },
+    "readback": {
+      "other": "``num_selected('streets')`` → Antalet utvalda funktioner i lagret streets"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d5f9770a2aeae6c8d4c65e19618f333d:l:sv",
+    "source": {
+      "other": "``represent_attributes()`` → The representation of the attributes for the current feature."
+    },
+    "old": {
+      "other": "``represent_attributes()`` → Representationen av attributen för den aktuella funktionen."
+    },
+    "readback": {
+      "other": "``represent_attributes()`` → Representationen av attributen för den aktuella objektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:e57333b406d819a383aec6ca8324d531:l:sv",
+    "source": {
+      "other": "``represent_attributes(@atlas_feature)`` → The representation of the attributes for the specified feature from the current layer."
+    },
+    "old": {
+      "other": "``represent_attributes(@atlas_feature)`` → Representationen av attributen för den angivna funktionen från det aktuella lagret."
+    },
+    "readback": {
+      "other": "``represent_attributes(@atlas_feature)`` → Representationen av attributen för den angivna objektet från det aktuella lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:09ef2d5870af00d8c84111f9953380f0:l:sv",
+    "source": {
+      "other": "``represent_attributes('atlas_layer', @atlas_feature)`` → The representation of the attributes for the specified feature from the specified layer."
+    },
+    "old": {
+      "other": "``represent_attributes('atlas_layer', @atlas_feature)`` → → Representationen av attributen för den angivna funktionen från det angivna lagret."
+    },
+    "readback": {
+      "other": "``represent_attributes('atlas_layer', @atlas_feature)`` → → Representationen av attributen för den angivna objektet från det angivna lagret."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:8a24d372787c08c111e20e8ac24f8558:l:sv",
+    "source": {
+      "other": "``represent_value('static value', 'field_name')`` → Description for static value"
+    },
+    "old": {
+      "other": "``represent_value('statiskt värde', 'fältnamn')`` → Beskrivning för statiskt värde"
+    },
+    "readback": {
+      "other": "``represent_value('static value', 'field_name')`` → Beskrivning för statiskt värde"
+    }
   }
 ]
