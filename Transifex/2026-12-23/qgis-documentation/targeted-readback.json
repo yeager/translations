@@ -181184,5 +181184,281 @@
     "readback": {
       "other": "Välj slutligen rätt kardinalitet under :menuselection:`Layer Properties --> Attributes Form` för lagren ``airports`` och ``airlines``. För det första väljer du **airlines (id)** och för det andra **airports (id)**."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:629dd18aec56ad249fd8b59ff8d58ed8:l:sv",
+    "source": {
+      "other": "Using **Many to one relation** cardinality"
+    },
+    "old": {
+      "other": "Använda **Många till en relation** kardinalitet"
+    },
+    "readback": {
+      "other": "Använd kardinaliteten **Many to one relation**"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:1e4a97d58b58c0408143515681f06670:l:sv",
+    "source": {
+      "other": "Sometimes hiding the pivot table in an N-M relationship is not desirable. Mainly because there are attributes in the relationship that can only have values when a relationship is established. If your tables have a geometry field, it could be interesting to activate the :guilabel:`On map identification` option (:menuselection:`Layer Properties --> Attributes Form --> Available widgets --> Fields`) for the foreign key fields in the pivot table."
+    },
+    "old": {
+      "other": "Ibland är det inte önskvärt att dölja pivottabellen i en N-M-relation. Främst för att det finns attribut i relationen som bara kan ha värden när en relation är etablerad. Om dina tabeller har ett geometrifält kan det vara intressant att aktivera alternativet :guilabel:`On map identification` (:menuselection:`Lageregenskaper --> Attributes Form --> Available widgets --> Fields`) för fälten med främmande nycklar i pivottabellen."
+    },
+    "readback": {
+      "other": "Ibland är det olämpligt att dölja kopplingstabellen i en N-M-relation, främst när relationen har attribut som bara kan få värden när en koppling finns. Om tabellerna har ett geometrifält kan du aktivera :guilabel:`On map identification` under :menuselection:`Layer Properties --> Attributes Form --> Available widgets --> Fields` för kopplingstabellens främmande nyckelfält."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:829fdbf67771275beaaf3f23e79ab323:l:sv",
+    "source": {
+      "other": "Avoid using multiple fields in the primary key in a pivot table. QGIS assumes a single  primary key so a constraint like ``constraint airports_airlines_pkey primary key (airport_fk, airline_fk)`` will not work."
+    },
+    "old": {
+      "other": "Undvik att använda flera fält i den primära nyckeln i en pivottabell. QGIS förutsätter en enda primärnyckel, så en begränsning som ``constraint airports_airlines_pkey primary key (airport_fk, airline_fk)`` fungerar inte."
+    },
+    "readback": {
+      "other": "Undvik flera fält i kopplingstabellens primärnyckel. QGIS förutsätter en enda primärnyckel, så en begränsning som ``constraint airports_airlines_pkey primary key (airport_fk, airline_fk)`` fungerar inte."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:c7e38f6c5b51d4dfd4a9ed04f421bee7:l:sv",
+    "source": {
+      "other": "Polymorphic relations are special case of 1-N relations, where a single referencing (document) layer contains the features for multiple referenced layers. This differs from normal relations which require different referencing layer for each referenced layer. A single referencing (document) layer is achieved by adding an adiditonal ``layer_field`` column in the referencing (document) layer that stores information to identify the referenced layer. In its most simple form, the referencing (document) layer will just insert the layer name of the referenced layer into this field."
+    },
+    "old": {
+      "other": "Polymorfa relationer är ett specialfall av 1-N-relationer, där ett enda refererande (dokument)lager innehåller egenskaper för flera refererade lager. Detta skiljer sig från normala relationer som kräver olika referenslager för varje refererat lager. Ett enda referenslager (dokumentlager) uppnås genom att lägga till en extra kolumn \"layer_field\" i referenslagret (dokumentlagret) som lagrar information för att identifiera det refererade lagret. I sin enklaste form kommer det refererande lagret (dokumentlagret) bara att infoga lagernamnet för det refererade lagret i detta fält."
+    },
+    "readback": {
+      "other": "Polymorfa relationer är ett specialfall av 1-N-relationer där ett enda refererande dokumentlager innehåller geoobjekt för flera refererade lager. Vanliga relationer kräver ett separat refererande lager för varje refererat lager. För att använda ett enda dokumentlager lägger du till kolumnen ``layer_field`` i det. Kolumnen lagrar information som identifierar det refererade lagret. Enklast är att lagra det refererade lagrets namn i fältet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:f56a53e1705307527f38642781a68f54:l:sv",
+    "source": {
+      "other": "To be more precise, a polymorphic relation is a set of normal relations having the same referencing layer but having the referenced layer dynamically defined. The polymorphic setting of the layer is solved by using an expression which has to match some properties of the referenced layer like the table name, layer id, layer name."
+    },
+    "old": {
+      "other": "För att vara mer exakt är en polymorf relation en uppsättning normala relationer som har samma referenslager men där det refererade lagret definieras dynamiskt. Den polymorfa inställningen av lagret löses genom att använda ett uttryck som måste matcha vissa egenskaper hos det refererade lagret, t.ex. tabellnamn, lager-ID, lagernamn."
+    },
+    "readback": {
+      "other": "En polymorf relation är närmare bestämt en uppsättning vanliga relationer med samma refererande lager men med ett dynamiskt definierat refererat lager. Ett uttryck identifierar lagret genom att matcha egenskaper som tabellnamn, lager-id eller lagernamn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:49f885c3a086393e2f6f5fc6291041d2:l:sv",
+    "source": {
+      "other": "Imagine we are going to the park and want to take pictures of different species of ``plants`` and ``animals`` we see there. Each plant or animal has multiple pictures associated with it, so if we use the normal 1:N relations to store pictures, we would need two separate tables, ``animal_images`` and ``plant_images``. This might not be a problem for 2 tables, but imagine if we want to take separate pictures for mushrooms, birds etc."
+    },
+    "old": {
+      "other": "Tänk dig att vi går till parken och vill ta bilder av olika arter av \"växter\" och \"djur\" som vi ser där. Varje växt eller djur har flera bilder associerade med sig, så om vi använder de normala 1:N-relationerna för att lagra bilder skulle vi behöva två separata tabeller, ``animal_images`` och ``plant_images``. Detta kanske inte är ett problem för 2 tabeller, men tänk om vi vill ta separata bilder för svampar, fåglar etc."
+    },
+    "readback": {
+      "other": "Tänk dig att vi går till parken och vill fotografera olika arter av ``plants`` och ``animals``. Varje växt eller djur har flera bilder. Med vanliga 1:N-relationer skulle vi behöva två separata tabeller, ``animal_images`` och ``plant_images``. Det är kanske inget problem med två tabeller, men tänk om vi också vill fotografera svampar, fåglar och så vidare."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:339a16cf540a40e44de27b7112c920fd:l:sv",
+    "source": {
+      "other": "Polymorphic relations solve this problem as all the referencing features are stored in the same table ``documents``. For each feature the referenced layer is stored in the ``referenced_layer`` field and the referenced feature id in the ``referenced_id`` field."
+    },
+    "old": {
+      "other": "Polymorfiska relationer löser detta problem eftersom alla refererande funktioner lagras i samma tabell ``documents``. För varje funktion lagras det refererade lagret i fältet ``referenced_layer`` och den refererade funktionens id i fältet ``referenced_id``."
+    },
+    "readback": {
+      "other": "Polymorfa relationer löser problemet genom att lagra alla refererande geoobjekt i tabellen ``documents``. För varje objekt lagras det refererade lagret i fältet ``referenced_layer`` och det refererade objektets id i ``referenced_id``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:c10277f7d41413da9509a63cba3ff749:l:sv",
+    "source": {
+      "other": "First, let QGIS know about the polymorphic relations between the layers. This is done in :menuselection:`Project --> Properties...`. Open the :guilabel:`Relations` tab and click on the little down arrow next to the |symbologyAdd| :guilabel:`Add Relation` button, so you can select the :guilabel:`Add Polymorphic Relation` option from the newly appeared dropdown."
+    },
+    "old": {
+      "other": "Låt först QGIS veta om de polymorfa relationerna mellan lagren. Detta görs i :menuselection:`Projekt --> Egenskaper...`. Öppna fliken :guilabel:`Relationer` och klicka på den lilla nedåtpilen bredvid knappen |symbologyAdd| :guilabel:`Lägg till relation`, så att du kan välja alternativet :guilabel:`Lägg till polymorfisk relation` i den nya rullgardinsmenyn."
+    },
+    "readback": {
+      "other": "Börja med att ange de polymorfa relationerna i QGIS. Välj :menuselection:`Project --> Properties...`. Öppna fliken :guilabel:`Relations` och klicka på den lilla nedåtpilen bredvid |symbologyAdd| :guilabel:`Add Relation`. Välj sedan :guilabel:`Add Polymorphic Relation` i rullgardinsmenyn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:dc5ed988b6e3f649e78a5df95fbf0743:l:sv",
+    "source": {
+      "other": "Adding a polymorphic relation using ``documents`` layer as referencing and ``animals`` and ``plants`` as referenced layers."
+    },
+    "old": {
+      "other": "Lägga till en polymorf relation med lagret ``dokument`` som refererande och lagren ``djur`` och ``växter`` som refererande."
+    },
+    "readback": {
+      "other": "Lägg till en polymorf relation med lagret ``documents`` som refererande och lagren ``animals`` och ``plants`` som refererade."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:c7015349a8d40b5db2294a2e1a1d42b0:l:sv",
+    "source": {
+      "other": "**Referencing Layer (Child)** also considered as child layer, is the one with the foreign key field on it. In our case, this is the ``documents`` layer. For this layer you need to add a referencing field which points to the other layer, so this is ``referenced_id``."
+    },
+    "old": {
+      "other": "**Referencing Layer (Child)** betraktas också som barnlager och är det lager som innehåller fältet med främmande nyckel. I vårt fall är detta ``documents``-lagret. För detta lager måste du lägga till ett referensfält som pekar på det andra lagret, så detta är ``referenced_id``."
+    },
+    "readback": {
+      "other": "**Referencing Layer (Child)** är det underordnade lagret som innehåller fältet med den främmande nyckeln. Här är det lagret ``documents``. Lägg till ett referensfält som pekar på det andra lagret, här ``referenced_id``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:a0124b01109454889b6037d36332a980:l:sv",
+    "source": {
+      "other": "**Layer Field** is the field in the referencing table that stores the result of the evaluated layer expression which is the referencing table that this feature belongs to. In our example, this would be the ``referenced_layer`` field."
+    },
+    "old": {
+      "other": "**Lagerfält** är det fält i referenstabellen som lagrar resultatet av det utvärderade lageruttrycket, vilket är den referenstabell som den här funktionen tillhör. I vårt exempel skulle detta vara fältet ``referenced_layer``."
+    },
+    "readback": {
+      "other": "**Layer Field** är fältet i den refererande tabellen som lagrar resultatet av lageruttrycket och identifierar det lager som geoobjektet tillhör. Här är det fältet ``referenced_layer``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:49bd59b5d4b9a4cfb2ee90898a79af05:l:sv",
+    "source": {
+      "other": "**Relationship strength** sets the strength of the generated relations between the parent and the child layer. The default :guilabel:`Association` type means that the parent layer is *simply* linked to the child one while the :guilabel:`Composition` type allows you to duplicate also the child features when duplicating the parent ones and on deleting a feature the children are deleted as well, resulting in cascade over all levels (means children of children of... are deleted as well)."
+    },
+    "old": {
+      "other": "**Relationship strength** anger styrkan i de genererade relationerna mellan det överordnade och det underordnade lagret. Standardtypen :guilabel:`Association` innebär att det överordnade lagret är *enkelt* länkat till det underordnade medan typen :guilabel:`Composition` gör att du kan duplicera även de underordnade funktionerna när du duplicerar de överordnade och när du tar bort en funktion tas även de underordnade bort, vilket resulterar i en kaskad över alla nivåer (vilket innebär att barn till barn till... också tas bort)."
+    },
+    "readback": {
+      "other": "**Relationship strength** anger styrkan hos de skapade relationerna. Med standardtypen :guilabel:`Association` länkas det överordnade och det underordnade lagret till varandra. Med :guilabel:`Composition` kan även underordnade geoobjekt dupliceras när du duplicerar överordnade objekt. Om du tar bort ett objekt tas även dess underordnade objekt bort genom alla nivåer."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:9de773c471776b1ac6260907bcdefd31:l:sv",
+    "source": {
+      "other": "**Referenced Layers** also considered as parent layers, are those with the primary key, pointed to, so here they would be ``plants`` and ``animals`` layers. You need to define the primary key of the referenced layers from the dropdown, so it is ``fid``. Note that the definition of a valid primary key requires all the referenced layers to have a field with that name. If there is no such field you cannot save a polymorphic relation."
+    },
+    "old": {
+      "other": "** Refererade lager ** betraktas också som föräldralager, är de med den primära nyckeln, pekade på, så här skulle de vara `` växter `` och `` djur `` lager. Du måste definiera den primära nyckeln för de refererade lagren från rullgardinsmenyn, så det är ``fid``. Observera att definitionen av en giltig primärnyckel kräver att alla refererade lager har ett fält med det namnet. Om det inte finns något sådant fält kan du inte spara en polymorf relation."
+    },
+    "readback": {
+      "other": "**Referenced Layers** är de överordnade lagren som innehåller primärnyckeln och som referenserna pekar på. Här är det lagren ``plants`` och ``animals``. Välj primärnyckeln för lagren i rullgardinslistan, här ``fid``. Alla refererade lager måste ha ett fält med detta namn. Annars kan du inte spara den polymorfa relationen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:a46b0c2cfac4934439280fba0af3274f:l:sv",
+    "source": {
+      "other": "Once relations are established, the :ref:`Identify Features <identify_features_vector>` result panel will display related features, allowing you to view associated data directly."
+    },
+    "old": {},
+    "readback": {
+      "other": "När relationerna har skapats visas relaterade geoobjekt i resultatpanelen för :ref:`Identify Features <identify_features_vector>`. Där kan du visa tillhörande data direkt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:5ee746abe78a371c4f362ef7f5db3f2a:l:sv",
+    "source": {
+      "other": "Dataset-stored Relationships"
+    },
+    "old": {},
+    "readback": {
+      "other": "Relationer lagrade i datamängden"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:6624aefdf6727df0a2d33b2cdb78a860:l:sv",
+    "source": {
+      "other": "Other than the above mentioned relationships that are created in the project properties and apply only in the active project, QGIS can also read database-level relations, i.e., connections defined between layers in the dataset. This is supported for database providers such as PostgreSQL, SpatiaLite, GeoPackage, ESRI FileGeodatabase. When such parent and child layers are loaded in a project, QGIS can automatically detect the relation settings and fill appropriately the :menuselection:`Project --> Project properties --> Relations` tab. This can also be triggered using the |symbologyAdd| :guilabel:`Discover relations` button."
+    },
+    "old": {},
+    "readback": {
+      "other": "Relationerna ovan skapas i projektegenskaperna och gäller bara det aktiva projektet. QGIS kan också läsa relationer på databasnivå, alltså kopplingar som definierats mellan lager i datamängden. Det stöds för bland annat PostgreSQL, SpatiaLite, GeoPackage och ESRI File Geodatabase. När du läser in sådana överordnade och underordnade lager kan QGIS automatiskt identifiera relationerna och fylla i fliken :menuselection:`Project --> Project properties --> Relations`. Du kan också klicka på |symbologyAdd| :guilabel:`Discover relations`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:f6c63c43b6f5074158c8723ffff029ec:l:sv",
+    "source": {
+      "other": "For some data types (e.g., GeoPackage, SpatiaLite or ESRI FileGeodatabase), QGIS also allows to create and edit the relations between the tables in the database. This can be managed through the :guilabel:`Browser Panel`. From the :guilabel:`Browser panel`, right-click on the database entry, select :guilabel:`New relationship...`, and in the new dialog, fill the following options:"
+    },
+    "old": {},
+    "readback": {
+      "other": "För vissa datatyper, till exempel GeoPackage, SpatiaLite och ESRI File Geodatabase, kan du även skapa och redigera relationer mellan databastabellerna i QGIS. Högerklicka på databasposten i :guilabel:`Browser panel`, välj :guilabel:`New relationship...` och fyll i följande i dialogrutan:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:3efe3ba04129e84b65d4bbdcb4185c01:l:sv",
+    "source": {
+      "other": ":guilabel:`Name`: set the name of the new relationship."
+    },
+    "old": {},
+    "readback": {
+      "other": ":guilabel:`Name`: ange den nya relationens namn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:2bb751850bc13a89ab00686fd0c2c802:l:sv",
+    "source": {
+      "other": ":guilabel:`Cardinality`: define the cardinality of the relationship."
+    },
+    "old": {},
+    "readback": {
+      "other": ":guilabel:`Cardinality`: ange relationens kardinalitet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:45b37e5a522088159d2a6314c58b536d:l:sv",
+    "source": {
+      "other": ":guilabel:`Strength`: specify the strength of the relationship."
+    },
+    "old": {},
+    "readback": {
+      "other": ":guilabel:`Strength`: ange relationens styrka."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:8b07e5f0c0f20520ead995e576213be1:l:sv",
+    "source": {
+      "other": "Under the :guilabel:`Tables` group, set your :guilabel:`Parent` and :guilabel:`Child` tables."
+    },
+    "old": {},
+    "readback": {
+      "other": "Under :guilabel:`Tables` anger du tabellerna :guilabel:`Parent` och :guilabel:`Child`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:3c24e33b6aa0a970b3f223603462e8da:l:sv",
+    "source": {
+      "other": "Under the :guilabel:`Fields` group, set your :guilabel:`Parent field` and :guilabel:`Child field`."
+    },
+    "old": {},
+    "readback": {
+      "other": "Under :guilabel:`Fields` anger du :guilabel:`Parent field` och :guilabel:`Child field`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:38c64369a5e7c6084340f4ce066fac89:l:sv",
+    "source": {
+      "other": "Under the :guilabel:`Advanced` section, depending on the database type, you can set:"
+    },
+    "old": {},
+    "readback": {
+      "other": "Under :guilabel:`Advanced` kan du, beroende på databastyp, ange följande:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:a01ed1bc401e85ca6d94a483eb61b736:l:sv",
+    "source": {
+      "other": ":guilabel:`Related table type`:"
+    },
+    "old": {},
+    "readback": {
+      "other": ":guilabel:`Related table type`:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ed644f7284bb20974f2be69e6ca0421c:s:b26c0cbdb6779bbebcf0bcff8662a00d:l:sv",
+    "source": {
+      "other": ":guilabel:`features`: for standard feature tables."
+    },
+    "old": {},
+    "readback": {
+      "other": ":guilabel:`features`: för vanliga geoobjektstabeller."
+    }
   }
 ]
