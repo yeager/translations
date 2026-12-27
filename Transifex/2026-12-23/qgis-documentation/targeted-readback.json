@@ -179866,5 +179866,269 @@
     "readback": {
       "other": "Det finns olika slags topologiska fel som kan grupperas efter om vektorobjekten är polygoner eller polylinjer. För **polygoner** kan felen vara öppna polygoner, mellanrum mellan polygongränser eller överlappande gränser. Ett vanligt fel för **polylinjer** är att de inte möts exakt i en punkt (nod). Om det finns ett mellanrum mellan linjerna kallas felet **undershoot**. Om en linje slutar bortom den linje som den ska ansluta till kallas det **overshoot** (se :numref:`figure_topology_errors`)."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:ea214c53eaf745a087683e8e254b9395:l:sv",
+    "source": {
+      "other": "Undershoots (1) occur when digitised vector lines that should connect to each other don’t quite touch. Overshoots (2) happen if a line ends beyond the line it should connect to. Slivers (3) occur when the vertices of two polygons do not match up on their borders."
+    },
+    "old": {
+      "other": "Undershoots (1) uppstår när digitaliserade vektorlinjer som ska ansluta till varandra inte riktigt rör vid varandra. Overshoots (2) inträffar om en linje slutar bortom den linje som den ska ansluta till. Slivers (3) uppstår när hörnen på två polygoner inte matchar varandra på sina kanter."
+    },
+    "readback": {
+      "other": "Undershoot (1) uppstår när digitaliserade vektorlinjer som ska ansluta till varandra inte riktigt möts. Overshoot (2) uppstår när en linje slutar bortom den linje som den ska ansluta till. Slivers (3) uppstår när två polygoners hörn inte sammanfaller längs gränserna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:ffeb328dfbb22553343038c5512ee04c:l:sv",
+    "source": {
+      "other": "The result of overshoot and undershoot errors are so-called 'dangling nodes' at the end of the lines. Dangling nodes are acceptable in special cases, for example if they are attached to dead-end streets."
+    },
+    "old": {
+      "other": "Resultatet av över- och underskridningsfel är så kallade \"dinglande noder\" i slutet av linjerna. Dangling nodes kan accepteras i speciella fall, t.ex. om de är anslutna till återvändsgränder."
+    },
+    "readback": {
+      "other": "Över- och underskjutningar ger så kallade lösa noder i linjernas ändar. De är godtagbara i särskilda fall, till exempel vid återvändsgator."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:d004f598e37f89ff1b39c83dad257f4c:l:sv",
+    "source": {
+      "other": "Topological errors break the relationship between features. These errors need to be fixed in order to be able to analyse vector data with procedures like network analysis (e.g. finding the best route across a road network) or measurement (e.g. finding out the length of a river). In addition to topology being useful for network analysis and measurement, there are other reasons why it is important and useful to create or have vector data with correct topology. Just imagine you digitise a municipal boundaries map for your province and the polygons overlap or show slivers. If such errors were present, you would be able to use the measurement tools, but the results you get will be incorrect. You will not know the correct area for any municipality and you will not be able to define exactly, where the borders between the municipalities are."
+    },
+    "old": {
+      "other": "Topologiska fel bryter förhållandet mellan objekten. Dessa fel måste åtgärdas för att man ska kunna analysera vektordata med procedurer som nätverksanalys (t.ex. hitta den bästa rutten över ett vägnät) eller mätning (t.ex. ta reda på längden på en flod). Förutom att topologi är användbart för nätverksanalys och mätning finns det andra skäl till varför det är viktigt och användbart att skapa eller ha vektordata med korrekt topologi. Tänk dig att du digitaliserar en karta över kommungränser för din provins och polygonerna överlappar varandra eller visar delar. Om sådana fel förekommer skulle du kunna använda mätverktygen, men de resultat du får blir felaktiga. Du kommer inte att veta det korrekta området för någon kommun och du kommer inte att kunna definiera exakt var gränserna mellan kommunerna går."
+    },
+    "readback": {
+      "other": "Topologiska fel bryter relationerna mellan geoobjekt. Felen måste rättas för att du ska kunna analysera vektordata med exempelvis nätverksanalys eller mätning. Om du digitaliserar kommungränser och polygonerna överlappar varandra eller lämnar smala glipor kan du fortfarande mäta, men resultaten blir fel. Då kan du varken fastställa kommunernas rätta arealer eller ange exakt var gränserna går."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:72b5ea06ba3c8ff5e5583472462d33c7:l:sv",
+    "source": {
+      "other": "Fortunately, many common errors that can occur when digitising vector features can be prevented by topology rules that are implemented in many GIS applications."
+    },
+    "old": {
+      "other": "Lyckligtvis kan många vanliga fel som kan uppstå när man digitaliserar vektorfunktioner förebyggas med hjälp av topologiregler som implementeras i många GIS-applikationer."
+    },
+    "readback": {
+      "other": "Många vanliga fel vid digitalisering av vektorobjekt kan förebyggas med topologiregler som finns i många GIS-program."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:e5268408eed17ad080ed40e61044a123:l:sv",
+    "source": {
+      "other": "Except for some special GIS data formats, topology is usually not enforced by default. Many common GIS, like QGIS, define topology as relationship rules and let the user choose the rules, if any, to be implemented in a vector layer."
+    },
+    "old": {
+      "other": "Med undantag för vissa speciella GIS-dataformat är topologi vanligtvis inte påtvingad som standard. Många vanliga GIS, som QGIS, definierar topologi som relationsregler och låter användaren välja vilka regler, om några, som ska implementeras i ett vektorlager."
+    },
+    "readback": {
+      "other": "Med undantag för vissa särskilda GIS-dataformat tillämpas topologiska krav vanligen inte som standard. Många GIS-program, däribland QGIS, beskriver topologi med relationsregler och låter användaren välja vilka regler som ska tillämpas i ett vektorlager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:0f54ca9efbf0d00ad67d54ab77fcf064:l:sv",
+    "source": {
+      "other": "The following list shows some examples of where topology rules can be defined for real world features in a vector map:"
+    },
+    "old": {
+      "other": "I följande lista visas några exempel på hur topologiregler kan definieras för verkliga funktioner i en vektorkarta:"
+    },
+    "readback": {
+      "other": "Följande lista visar några exempel på topologiregler för verkliga geoobjekt i en vektorkarta:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:ceadf652bf1a4fcbcb5d3159fe916ff1:l:sv",
+    "source": {
+      "other": "Area edges of a municipality map must not overlap."
+    },
+    "old": {
+      "other": "Områdeskanterna på en kommunkarta får inte överlappa varandra."
+    },
+    "readback": {
+      "other": "Kommunpolygoner får inte överlappa varandra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:779e8f20c9ee1bb64f76b43a0b05018f:l:sv",
+    "source": {
+      "other": "Area edges of a municipality map must not have gaps (slivers)."
+    },
+    "old": {
+      "other": "Områdeskanter på en kommunkarta får inte ha luckor (slivers)."
+    },
+    "readback": {
+      "other": "Det får inte finnas glipor (slivers) mellan kommunpolygonerna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:a69ed464a15a166cda315c0727aa44a1:l:sv",
+    "source": {
+      "other": "Polygons showing property boundaries must be closed. Undershoots or overshoots of the border lines are not allowed."
+    },
+    "old": {
+      "other": "Polygoner som visar egenskapsgränser måste vara slutna. Underskott eller överskott av gränslinjerna är inte tillåtna."
+    },
+    "readback": {
+      "other": "Polygoner som visar fastighetsgränser måste vara slutna. Gränslinjer får varken sluta före eller sträcka sig förbi anslutande linjer."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:f7630d420ca2a8db36e65193a76fbae2:l:sv",
+    "source": {
+      "other": "Contour lines in a vector line layer must not intersect (cross each other)."
+    },
+    "old": {
+      "other": "Konturlinjer i ett vektorlinjelager får inte intersektera (korsa varandra)."
+    },
+    "readback": {
+      "other": "Höjdkurvor i ett linjelager får inte korsa varandra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:0e57fa12b27aa411764333e39e459318:l:sv",
+    "source": {
+      "other": "Many GIS applications provide tools for topological editing. For example in QGIS you can **enable topological editing** to improve editing and maintaining common boundaries in polygon layers. A GIS such as QGIS 'detects' a shared boundary in a polygon map so you only have to move the edge vertex of one polygon boundary and QGIS will ensure the updating of the other polygon boundaries as shown in :numref:`figure_topological_tools` (1)."
+    },
+    "old": {
+      "other": "Många GIS-program innehåller verktyg för topologisk redigering. I QGIS kan du t.ex. **aktivera topologisk redigering** för att förbättra redigering och underhåll av gemensamma gränser i polygonlager. Ett GIS som QGIS \"upptäcker\" en delad gräns i en polygonkarta så att du bara behöver flytta kantvertexet på en polygongräns och QGIS kommer att säkerställa uppdateringen av de andra polygongränserna som visas i :numref:`figure_topological_tools` (1)."
+    },
+    "readback": {
+      "other": "Många GIS-program har verktyg för topologisk redigering. I QGIS kan du till exempel **aktivera topologisk redigering** för att enklare redigera och underhålla gemensamma gränser i polygonlager. QGIS känner igen en gemensam gräns. När du flyttar en brytpunkt på den ena polygonens gräns uppdateras även den andra polygonens gräns, som i :numref:`figure_topological_tools` (1)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:791160c42428909adf5671ed1136d32f:l:sv",
+    "source": {
+      "other": "Another topological option allows you to prevent** polygon overlaps** during digitising (see :numref:`figure_topological_tools` (2)). If you already have one polygon, it is possible with this option to digitise a second adjacent polygon so that both polygons overlap and QGIS then clips the second polygon to the common boundary."
+    },
+    "old": {
+      "other": "Ett annat topologiskt alternativ gör att du kan förhindra** polygonöverlappningar** under digitaliseringen (se :numref:`figure_topological_tools` (2)). Om du redan har en polygon är det med detta alternativ möjligt att digitalisera en andra intilliggande polygon så att båda polygonerna överlappar varandra och QGIS klipper sedan den andra polygonen till den gemensamma gränsen."
+    },
+    "readback": {
+      "other": "Ett annat topologiskt alternativ låter dig **förhindra polygonöverlappningar** vid digitalisering (se :numref:`figure_topological_tools` (2)). Du kan digitalisera en ny polygon så att den överlappar en befintlig. QGIS klipper då den nya polygonen längs den gemensamma gränsen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:2a95c418c702ca5cb00d608b749d2350:l:sv",
+    "source": {
+      "other": "(1) Topological editing to detect shared boundaries, when moving vertices. When moving a vertex, all features that share that vertex are updated. (2) To avoid polygon overlaps, when a new polygon is digitised (shown in red) it is clipped to avoid overlapping neighbouring areas."
+    },
+    "old": {
+      "other": "(1) Topologisk redigering för att upptäcka delade gränser när vertex flyttas. När en vertex flyttas uppdateras alla funktioner som delar den vertexen. (2) För att undvika polygonöverlappningar, när en ny polygon digitaliseras (visas i rött) klipps den för att undvika överlappning av angränsande områden."
+    },
+    "readback": {
+      "other": "(1) Topologisk redigering upptäcker gemensamma gränser när brytpunkter flyttas. När en brytpunkt flyttas uppdateras alla geoobjekt som delar den. (2) För att undvika överlappning klipps en ny, digitaliserad polygon (visad i rött) mot de angränsande områdena."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:42acd95de54e5ec3a0645376192564f0:l:sv",
+    "source": {
+      "other": "Snapping distance is the distance a GIS uses to search for the closest vertex and / or segment you are trying to connect when you digitise. A **segment** is a straight line formed between two vertices in a polygon or polyline geometry. If you aren't within the snapping distance, a GIS such as QGIS will leave the vertex where you release the mouse button, instead of snapping it to an existing vertex and / or segment (see :numref:`figure_snapping_distance`)."
+    },
+    "old": {
+      "other": "Snapping distance är det avstånd som ett GIS använder för att söka efter närmaste toppunkt och/eller segment som du försöker ansluta när du digitaliserar. Ett **segment** är en rak linje som bildas mellan två hörn i en polygon- eller polylinjegeometri. Om du inte befinner dig inom snäppavståndet kommer ett GIS som QGIS att lämna vertexen där du släppte musknappen, i stället för att snäppa den till en befintlig vertex och/eller ett befintligt segment (se :numref:`figure_snapping_distance`)."
+    },
+    "readback": {
+      "other": "Snäppavståndet är det avstånd inom vilket ett GIS söker efter närmaste brytpunkt eller segment som du vill ansluta till när du digitaliserar. Ett **segment** är en rak linje mellan två brytpunkter i en polygon eller polylinje. Om du är utanför snäppavståndet lämnar QGIS brytpunkten där du släpper musknappen, utan att snäppa den till en befintlig brytpunkt eller ett segment (se :numref:`figure_snapping_distance`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:f79eaf8a92950c2dc4631f535a10547c:l:sv",
+    "source": {
+      "other": "The snapping distance (black circle) is defined in map units (e.g. decimal degrees) for snapping to either vertices or segments."
+    },
+    "old": {
+      "other": "Snappingavståndet (svart cirkel) definieras i kartenheter (t.ex. decimalgrader) för snapping till antingen toppar eller segment."
+    },
+    "readback": {
+      "other": "Snäppavståndet (svart cirkel) anges i kartenheter, till exempel decimalgrader, för snäppning till brytpunkter eller segment."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:9112d915440569d2c824e29ab3db84cf:l:sv",
+    "source": {
+      "other": "Search radius is the distance a GIS uses to search for the closest vertex you are trying to move when you click on the map. If you aren't within the search radius, the GIS won't find and select any vertex of a feature for editing. In principle, it is quite similar to the snapping distance functionality."
+    },
+    "old": {
+      "other": "Sökradie är det avstånd som GIS använder för att söka efter det närmaste toppunktet som du försöker flytta när du klickar på kartan. Om du inte befinner dig inom sökradien kommer GIS inte att hitta och välja något vertex för en funktion för redigering. I princip är det ganska likt funktionen för snäppavstånd."
+    },
+    "readback": {
+      "other": "Sökradien är det avstånd inom vilket ett GIS söker efter närmaste brytpunkt som du vill flytta när du klickar på kartan. Om du klickar utanför sökradien hittar och väljer programmet ingen brytpunkt för redigering. Principen liknar den för snäppavståndet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:0faafa5d28296e0ce9cddec673f12235:l:sv",
+    "source": {
+      "other": "Snapping distance and search radius are both set in map units so you may need to experiment to get the distance value set right. If you specify a value that is too big, the GIS may snap to a wrong vertex, especially if you are dealing with a large number of vertices close together. If you specify the search radius too small the GIS application won't find any feature or vertex to move or edit."
+    },
+    "old": {
+      "other": "Både snäppavstånd och sökradie anges i kartenheter, så du kan behöva experimentera för att få rätt avståndsvärde. Om du anger ett för stort värde kan GIS snäppa till fel vertex, särskilt om du har att göra med ett stort antal vertex som ligger nära varandra. Om du anger en för liten sökradie kommer GIS-programmet inte att hitta någon funktion eller vertex att flytta eller redigera."
+    },
+    "readback": {
+      "other": "Både snäppavstånd och sökradie anges i kartenheter. Du kan behöva experimentera för att hitta lämpliga värden. Ett för stort snäppavstånd kan göra att GIS snäpper till fel brytpunkt, särskilt när många brytpunkter ligger nära varandra. Med en för liten sökradie hittar programmet kanske inget geoobjekt eller någon brytpunkt att flytta eller redigera."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:c9a6366233c7106ea6f6890776ddd2e9:l:sv",
+    "source": {
+      "other": "Mainly designed for simplicity and for fast rendering but not for data analysis that requires topology (such as finding routes across a network), many GIS applications are able to show topological and simple feature data together and some can also create, edit and analyse both."
+    },
+    "old": {
+      "other": "Många GIS-program är främst utformade för enkelhet och snabb rendering, men inte för dataanalys som kräver topologi (t.ex. att hitta rutter i ett nätverk). Många GIS-program kan visa topologiska data och data om enkla funktioner tillsammans och vissa kan även skapa, redigera och analysera båda."
+    },
+    "readback": {
+      "other": "Många GIS-program är främst utformade för enkelhet och snabb återgivning, men inte för dataanalys som kräver topologi, till exempel nätverksruttning. De kan ändå visa topologiska data och data med enkla geoobjekt tillsammans. Vissa kan också skapa, redigera och analysera båda typerna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:0bfab7eee7d3f91aeb15eba7839ff1a2:l:sv",
+    "source": {
+      "other": "**Topology** shows the spatial relation of neighbouring vector features."
+    },
+    "old": {
+      "other": "**Topologi** visar den spatiala relationen mellan närliggande vektorfunktioner."
+    },
+    "readback": {
+      "other": "**Topologi** visar den rumsliga relationen mellan närliggande vektorobjekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:3598ecfa639fb27f703a3affed62d52e:l:sv",
+    "source": {
+      "other": "Topology can be used to **detect and correct digitizing errors**."
+    },
+    "old": {
+      "other": "Topologi kan användas för att **detektera och korrigera digitaliseringsfel**."
+    },
+    "readback": {
+      "other": "Topologi kan användas för att **upptäcka och rätta digitaliseringsfel**."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:093bebff0718a706ffed910f1c7d6518:l:sv",
+    "source": {
+      "other": "**Snapping distance** and **search radius** help us to digitise topologically correct vector data."
+    },
+    "old": {
+      "other": "**Snapping distance** och **search radius** hjälper oss att digitalisera topologiskt korrekt vektordata."
+    },
+    "readback": {
+      "other": "**Snäppavstånd** och **sökradie** hjälper oss att digitalisera topologiskt korrekta vektordata."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:ec3977e21238633b4f2a1d60950b4fe0:s:ebb262991cb98ebbe5769197c9a3ebd4:l:sv",
+    "source": {
+      "other": "**Simple feature** data is not a true topological data format but it is commonly used by GIS applications."
+    },
+    "old": {
+      "other": "**Simple feature** data är inte ett riktigt topologiskt dataformat men det används ofta i GIS-applikationer."
+    },
+    "readback": {
+      "other": "Data med **enkla geoobjekt** är inget fullständigt topologiskt dataformat men används ofta i GIS-program."
+    }
   }
 ]
