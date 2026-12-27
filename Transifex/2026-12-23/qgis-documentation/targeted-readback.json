@@ -15678,9 +15678,11 @@
     "source": {
       "other": "There are other interesting things about this algorithm that we have just run, apart from the no--data values and how they are handled. If you have a look at the extents of the layers that we have multiplied (you can do it double-clicking on the names of the layers in the table of contents and looking at the properties), you will see that they are not the same, since the extent covered by the flow accumulation layer is smaller that the extent of the full DEM."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Det finns fler intressanta saker med algoritmen vi just körde, utöver värden för saknade data och hur de hanteras. Om du tittar på utbredningen för lagren vi multiplicerade (dubbelklicka på lagernamnen i innehållsförteckningen och granska egenskaperna) ser du att de skiljer sig åt."
+    },
+    "readback": {
+      "other": "Det finns fler intressanta saker med algoritmen vi just körde, utöver värdena för saknade data och hur de hanteras. Om du tittar på utbredningen för lagren som vi multiplicerade (dubbelklicka på lagernamnen i lagerförteckningen och öppna egenskaperna) ser du att de skiljer sig åt. Lagret med ackumulerat flöde täcker en mindre utbredning än hela DEM."
     }
   },
   {
@@ -129839,6 +129841,246 @@
     },
     "readback": {
       "other": "Lagren som ska användas i analysen. Indataparametern kan innehålla flera lager. Klicka på knappen till höger och välj de lager du vill använda i dialogrutan som öppnas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:04a05b03245e1ec6d037018d091dc92d:l:sv",
+    "source": {
+      "other": "The formula to apply. The formula uses the layers selected in the above parameter, which are named using alphabet letters (``a, b, c...``) or ``g1, g2, g3...`` as variable names. That is, the formula ``a + 2 * b`` is the same as ``g1 + 2 * g2`` and will compute the sum of the value in the first layer plus two times the value in the second layer. The ordering of the layers is the same ordering that you see in the selection dialog."
+    },
+    "old": {
+      "other": "Formeln som ska tillämpas. Formeln använder de lager som valts i parametern ovan och som namnges med bokstäver i alfabetet (``a, b, c...``) eller ``g1, g2, g3...`` som variabelnamn. Det innebär att formeln ``a + 2 * b`` är densamma som ``g1 + 2 * g2`` och beräknar summan av värdet i det första lagret plus två gånger värdet i det andra lagret. Ordningen på lagren är densamma som du ser i urvalsdialogen."
+    },
+    "readback": {
+      "other": "Formeln som ska användas. Den använder lagren som valts i parametern ovan. De namnges med bokstäver (``a, b, c...``) eller ``g1, g2, g3...`` som variabelnamn. Formeln ``a + 2 * b`` är alltså likvärdig med ``g1 + 2 * g2`` och beräknar summan av värdet i det första lagret och två gånger värdet i det andra. Lagren har samma ordning som i urvalsdialogrutan."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:2d4a6bfe1a86f8404427f5a043550d69:l:sv",
+    "source": {
+      "other": "Select the DEM in the layers field and type ``a * 3.28084`` in the formula field."
+    },
+    "old": {
+      "other": "Välj DEM i fältet Lager och skriv ``a * 3.28084`` i formelfältet."
+    },
+    "readback": {
+      "other": "Välj DEM i lagerfältet och skriv ``a * 3.28084`` i formelfältet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:3fcaa9cdfa3a92bb6365c22f6f42e839:l:sv",
+    "source": {
+      "other": "For non English users: use always \".\", not \",\"."
+    },
+    "old": {
+      "other": "För personer som inte använder engelska: använd alltid \".\", inte \",\"."
+    },
+    "readback": {
+      "other": "Om du använder ett annat språk än engelska ska du alltid använda punkt (.) som decimaltecken."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:c1a5c07e846390e8cb8a52bd5784808a:l:sv",
+    "source": {
+      "other": "Click *Run* to run the algorithm. You will get a layer that has the same appearance of the input layer, but with different values. The input layer that we used has valid values in all its cells, so the last parameter has no effect at all."
+    },
+    "old": {
+      "other": "Klicka på *Run* för att köra algoritmen. Du kommer att få ett lager som har samma utseende som inputlagret, men med olika värden. Ingångslageret som vi använde har giltiga värden i alla sina celler, så den sista parametern har ingen effekt alls."
+    },
+    "readback": {
+      "other": "Klicka på *Run* för att köra algoritmen. Du får ett lager som ser ut som indatalagret men har andra värden. Indatalagret har giltiga värden i alla celler, så den sista parametern har ingen effekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:0bc03a1292960feaf849ce035e0c9fe2:l:sv",
+    "source": {
+      "other": "Let's now perform another calculation, this time on the *accflow* layer. This layer contains values of accumulated flow, a hydrological parameter. It contains those values only within the area of a given watershed, with no--data values outside of it. As you can see, the rendering is not very informative, due to the way values are distributed. Using the logarithm of that flow accumulation will yield a much more informative representation. We can calculate that using the raster calculator."
+    },
+    "old": {
+      "other": "Låt oss nu utföra en ny beräkning, den här gången på lageret *accflow*. Detta lager innehåller värden för ackumulerat flöde, en hydrologisk parameter. Det innehåller dessa värden endast inom området för en viss vattendelare, utan några datavärden utanför det. Som du kan se är renderingen inte särskilt informativ på grund av hur värdena är fördelade. Om man använder logaritmen för flödesackumuleringen får man en mycket mer informativ representation. Vi kan beräkna det med hjälp av rasterkalkylatorn."
+    },
+    "readback": {
+      "other": "Nu gör vi en annan beräkning på lagret *accflow*. Det innehåller värden för ackumulerat flöde, en hydrologisk parameter. Värdena finns bara inom ett visst avrinningsområde, med värden för saknade data utanför. Renderingen är inte särskilt informativ eftersom värdena är fördelade som de är. Logaritmen av det ackumulerade flödet ger en tydligare bild. Den kan vi beräkna med rasterkalkylatorn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:41fc46852519af8c956fd56131a6f664:l:sv",
+    "source": {
+      "other": "Open the algorithm dialog again, select the *accflow* layer as the only input layer, and enter the following formula: ``log(a)``."
+    },
+    "old": {
+      "other": "Öppna algoritmdialogen igen, välj *accflow*-lagret som det enda inmatningslagret och ange följande formel: ``log(a)``."
+    },
+    "readback": {
+      "other": "Öppna algoritmens dialogruta igen, välj lagret *accflow* som enda indatalager och ange följande formel: ``log(a)``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:5aad6f98d54b5de6486e09222b593cf8:l:sv",
+    "source": {
+      "other": "If you select the *Identify* tool to know the value of a layer at a given point, select the layer that we have just created, and click on a point outside of the basin, you will see that it contains a no--data value."
+    },
+    "old": {
+      "other": "Om du väljer verktyget *Identify* för att få veta värdet på ett lager vid en viss punkt, väljer det lager som vi just har skapat och klickar på en punkt utanför bassängen, ser du att det innehåller ett no-data-värde."
+    },
+    "readback": {
+      "other": "Om du väljer verktyget *Identify* för att se lagrets värde vid en viss punkt, väljer det nyskapade lagret och klickar utanför avrinningsområdet ser du ett värde för saknade data."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:75b22ebda03e5fa0cd9e6f4ccc32648f:l:sv",
+    "source": {
+      "other": "For the next exercise we are going to use two layers instead of one, and we are going to get a DEM with valid elevation values only within the basin defined in the second layer. Open the calculator dialog and select both layers of the project in the input layers field. Enter the following formula in the corresponding field:"
+    },
+    "old": {
+      "other": "I nästa övning ska vi använda två lager i stället för ett, och vi ska få en DEM med giltiga höjdvärden endast inom den bassäng som definieras i det andra lageret. Öppna kalkylatorns dialogruta och välj projektets båda lager i fältet Input layers. Ange följande formel i motsvarande fält:"
+    },
+    "readback": {
+      "other": "I nästa övning använder vi två lager för att få en DEM med giltiga höjdvärden endast inom det avrinningsområde som definieras i det andra lagret. Öppna kalkylatorns dialogruta och välj båda lagren i projektet i fältet Input layers. Ange följande formel i motsvarande fält:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:52cbc8282146726aa048a9d9650e96d6:l:sv",
+    "source": {
+      "other": "``a`` refers to the accumulated flow layer (since it is the first one to appear in the list) and ``b`` refers to the DEM. What we are doing in the first part of the formula here is to divide the accumulated flow layer by itself, which will result in a value of 1 inside the basin, and a no--data value outside. Then we multiply by the DEM, to get the elevation value in those cells inside the basin (``DEM * 1 = DEM``) and the no--data value outside (``DEM * no_data = no_data``)"
+    },
+    "old": {
+      "other": "\"a\" avser det ackumulerade flödeslageret (eftersom det är det första som visas i listan) och \"b\" avser DEM. Vad vi gör i den första delen av formeln här är att dividera det ackumulerade flödeslageret med sig självt, vilket resulterar i ett värde på 1 inuti bassängen och ett värde utan data utanför. Sedan multiplicerar vi med DEM för att få höjdvärdet i dessa celler inne i bassängen (``DEM * 1 = DEM``) och värdet utan data utanför (``DEM * no_data = no_data``)"
+    },
+    "readback": {
+      "other": "``a`` avser lagret med ackumulerat flöde, eftersom det visas först i listan, och ``b`` avser DEM. I formelns första del dividerar vi flödeslagret med sig självt. Det ger värdet 1 inom avrinningsområdet och ett värde för saknade data utanför. Sedan multiplicerar vi med DEM för att få höjdvärdena i cellerna inom området (``DEM * 1 = DEM``) och värdet för saknade data utanför (``a, b, c...``0)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:82c086be09ee366d0f84b186a6e30e67:l:sv",
+    "source": {
+      "other": "This technique is used frequently to *mask* values in a raster layer, and is useful whenever you want to perform calculations for a region other that the arbitrary rectangular region that is used by raster layer. For instance, an elevation histogram of a raster layer doesn't have much meaning. If it is instead computed using only values corresponding to a basin (as in he case above), the result that we obtain is a meaningful one that actually gives information about the configuration of the basin."
+    },
+    "old": {
+      "other": "Denna teknik används ofta för att *mask* värden i ett rasterlager och är användbar när du vill utföra beräkningar för en annan region än den godtyckliga rektangulära region som används av rasterlagret. Till exempel har ett höjdhistogram för ett rasterlager inte så stor betydelse. Om det istället beräknas med hjälp av endast värden som motsvarar en bassäng (som i fallet ovan), får vi ett meningsfullt resultat som faktiskt ger information om bassängens konfiguration."
+    },
+    "readback": {
+      "other": "Tekniken används ofta för att *maska* värden i ett rasterlager. Den är användbar när du vill göra beräkningar för ett annat område än rasterlagrets godtyckliga rektangulära område. Ett höjdhistogram för hela rasterlagret säger till exempel inte så mycket. Om du i stället bara använder värdena inom ett avrinningsområde, som ovan, får du ett meningsfullt resultat som faktiskt säger något om områdets utformning."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:947129a6aa8b04ef3357fa25944cdb88:l:sv",
+    "source": {
+      "other": "That means that those layers do not match, and that they cannot be multiplied directly without homogenizing those sizes and extents by resampling one or both layers. However, we did not do anything. QGIS takes care of this situation and automatically resamples input layers when needed. The output extent is the minimum covering extent calculated from the input layers, and the minimum cell size of their cellsizes."
+    },
+    "old": {
+      "other": "Det innebär att dessa lager inte matchar varandra och att de inte kan multipliceras direkt utan att homogenisera dessa storlekar och utbredning genom att omsampla ett eller båda lagren. Vi har dock inte gjort någonting. QGIS tar hand om den här situationen och omsamplar automatiskt indatalageren när det behövs. Den utgående utbredningen är den minsta täckande utbredningen som beräknas från de ingående lageren och den minsta cellstorleken för deras cellstorlekar."
+    },
+    "readback": {
+      "other": "Lagren passar alltså inte ihop och kan inte multipliceras direkt utan att storlekarna och utbredningarna anpassas genom omsampling av det ena eller båda lagren. Vi behövde dock inte göra något. QGIS hanterar detta och samplar automatiskt om indatalagren vid behov. Utdatas utbredning är den minsta utbredning som täcker indatalagren, och cellstorleken är den minsta av deras cellstorlekar."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:f459ac42cb100b344481416624c3beee:l:sv",
+    "source": {
+      "other": "In this case (and in most cases), this produces the desired results, but you should always be aware of the additional operations that are taking place, since they might affect the result. In cases when this behaviour might not be the desired, manual resampling should be applied in advance. In later chapters, we will see more about the behaviour of algorithms when using multiple raster layers."
+    },
+    "old": {
+      "other": "I det här fallet (och i de flesta fall) ger detta önskat resultat, men du bör alltid vara medveten om de ytterligare operationer som äger rum, eftersom de kan påverka resultatet. I de fall då detta beteende kanske inte är det önskade bör manuell omsampling göras i förväg. I senare kapitel kommer vi att se mer om hur algoritmerna beter sig när man använder flera rasterlager."
+    },
+    "readback": {
+      "other": "I det här fallet, liksom i de flesta fall, ger det önskat resultat. Var ändå alltid uppmärksam på de extra åtgärder som utförs, eftersom de kan påverka resultatet. Om du vill undvika detta beteende bör du sampla om lagren manuellt i förväg. I senare kapitel tittar vi närmare på hur algoritmer beter sig när flera rasterlager används."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:32d806d4e6db59883ead179c999e1f6c:l:sv",
+    "source": {
+      "other": "Let's finish this lesson with another masking exercise. We are going to calculate the slope in all areas with an elevation between 1000 and 1500 meters."
+    },
+    "old": {
+      "other": "Låt oss avsluta den här lektionen med en annan maskeringsövning. Vi ska beräkna lutningen i alla områden med en höjd mellan 1000 och 1500 meter."
+    },
+    "readback": {
+      "other": "Vi avslutar lektionen med en till maskeringsövning. Vi ska beräkna lutningen i alla områden med en höjd mellan 1 000 och 1 500 meter."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:9a0071a3175b0b90a4ff11bb16cc6e65:l:sv",
+    "source": {
+      "other": "In this case, we do not have a layer to use as a mask, but we can create it using the calculator."
+    },
+    "old": {
+      "other": "I det här fallet har vi inte något lager att använda som mask, men vi kan skapa en sådan med hjälp av kalkylatorn."
+    },
+    "readback": {
+      "other": "Vi har inget lager att använda som mask i det här fallet, men vi kan skapa ett med kalkylatorn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:4925ef3b0edeb2a1575307447f9ac439:l:sv",
+    "source": {
+      "other": "Run the calculator using the DEM as only input layer and the following formula"
+    },
+    "old": {
+      "other": "Kör kalkylatorn med DEM som enda inmatningslager och följande formel"
+    },
+    "readback": {
+      "other": "Kör kalkylatorn med DEM som enda indatalager och följande formel"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:51188deb952d3b2c4079d5db9c2a6b50:l:sv",
+    "source": {
+      "other": "As you can see, we can use the calculator not only to do simple algebraic operations, but also to run more complex calculation involving conditional sentences, like the one above."
+    },
+    "old": {
+      "other": "Som du ser kan vi använda miniräknaren inte bara för att göra enkla algebraiska operationer, utan också för att göra mer komplexa beräkningar med villkorliga meningar, som den ovan."
+    },
+    "readback": {
+      "other": "Som du ser kan vi använda kalkylatorn både för enkla algebraiska operationer och för mer komplexa beräkningar med villkorsuttryck, som i exemplet ovan."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:bf21222263c128f68b9e959851dde091:l:sv",
+    "source": {
+      "other": "The result has a value of 1 inside the range we want to work with, and no-data in cells outside of it."
+    },
+    "old": {
+      "other": "Resultatet har värdet 1 inom det intervall vi vill arbeta med, och ingen data i celler utanför det."
+    },
+    "readback": {
+      "other": "Resultatet har värdet 1 inom det intervall vi vill arbeta med och värden för saknade data i cellerna utanför."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:afc1db535b027894acb87acfad14995a:l:sv",
+    "source": {
+      "other": "The no-data value comes from the 0/0 expression. Since that is an undetermined value, SAGA will add a NaN (Not a Number) value, which is actually handled as a no-data value. With this little trick you can set a no-data value without needing to know what the no--data value of the cell is."
+    },
+    "old": {
+      "other": "Värdet utan data kommer från 0/0-uttrycket. Eftersom det är ett obestämt värde kommer SAGA att lägga till ett NaN-värde (Not a Number), som faktiskt hanteras som ett no-data-värde. Med det här lilla tricket kan du ställa in ett no-data-värde utan att behöva veta vad cellens no-data-värde är."
+    },
+    "readback": {
+      "other": "Värdet för saknade data kommer från uttrycket 0/0. Eftersom det är ett obestämt värde lägger SAGA till värdet NaN (Not a Number), som hanteras som saknade data. På det här sättet kan du ange ett värde för saknade data utan att behöva känna till cellens ursprungliga värde för saknade data."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:e055c4dbc1cedc6da84dc24315e522ca:l:sv",
+    "source": {
+      "other": "Now you just have to multiply it by the slope layer included in the project, and you will get the desired result."
+    },
+    "old": {
+      "other": "Nu behöver du bara multiplicera det med det sluttningslager som ingår i projektet, så får du önskat resultat."
+    },
+    "readback": {
+      "other": "Multiplicera nu bara resultatet med lutningslagret som ingår i projektet så får du önskat resultat."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:c32fa60fe16bad241e6412728d39c323:s:0fa5b76c30fe90a777cd4cf08d4d039a:l:sv",
+    "source": {
+      "other": "All that can be done in a single operation with the calculator. We leave that as an exercise for the reader."
+    },
+    "old": {
+      "other": "Allt detta kan göras i en enda operation med miniräknaren. Vi lämnar det som en övning för läsaren."
+    },
+    "readback": {
+      "other": "Allt detta kan göras i en enda operation med kalkylatorn. Vi lämnar det som en övning för läsaren."
     }
   }
 ]
