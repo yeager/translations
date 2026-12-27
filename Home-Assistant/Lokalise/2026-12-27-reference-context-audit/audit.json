@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-27",
+  "check": "Raw Lokalise key references against source references, with upstream context for discrepancies.",
+  "projects": {
+    "hac": {
+      "keys": 81771,
+      "source_reference_issues": 10
+    },
+    "haf": {
+      "keys": 13473,
+      "source_reference_issues": 0
+    },
+    "haa": {
+      "keys": 1702,
+      "source_reference_issues": 0
+    },
+    "hai": {
+      "keys": 9957,
+      "source_reference_issues": 0
+    }
+  },
+  "exceptions": [
+    {
+      "key": "component::tesla::config::step::user::data::password",
+      "source": "[%key:common::config_flow::data::password%]",
+      "target": "Lösenord",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::tesla::config::step::user::data::username",
+      "source": "[%key:common::config_flow::data::email%]",
+      "target": "E-postadress",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::tesla::config::error::cannot_connect",
+      "source": "[%key:common::config_flow::error::cannot_connect%]",
+      "target": "Det gick inte att ansluta",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::tesla::config::error::invalid_auth",
+      "source": "[%key:common::config_flow::error::invalid_auth%]",
+      "target": "Ogiltig autentisering",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::tesla::config::error::already_configured",
+      "source": "[%key:common::config_flow::abort::already_configured_account%]",
+      "target": "Kontot är redan konfigurerat",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::tesla::config::abort::already_configured",
+      "source": "[%key:common::config_flow::abort::already_configured_account%]",
+      "target": "Kontot är redan konfigurerat",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::tesla::config::abort::reauth_successful",
+      "source": "[%key:common::config_flow::abort::reauth_successful%]",
+      "target": "Återautentiseringen lyckades",
+      "checker_issues": [
+        "whole reference differs"
+      ],
+      "assessment": "Integration absent from current upstream; skipped"
+    },
+    {
+      "key": "component::miele::entity::sensor::plate::state:::118",
+      "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost%]",
+      "checker_issues": [
+        "missing: component::miele::entity::sensor::plate::state::117",
+        "whole reference differs"
+      ],
+      "assessment": "Miele numeric IDs map to the existing named plate modes in const.py; kept existing references"
+    },
+    {
+      "key": "component::miele::entity::sensor::plate::state:::217",
+      "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost_2%]",
+      "checker_issues": [
+        "missing: component::miele::entity::sensor::plate::state::117",
+        "whole reference differs"
+      ],
+      "assessment": "Miele numeric IDs map to the existing named plate modes in const.py; kept existing references"
+    },
+    {
+      "key": "component::miele::entity::sensor::plate::state:::220",
+      "source": "[%key:component::miele::entity::sensor::plate::state::110%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_warm%]",
+      "checker_issues": [
+        "missing: component::miele::entity::sensor::plate::state::110",
+        "whole reference differs"
+      ],
+      "assessment": "Miele numeric IDs map to the existing named plate modes in const.py; kept existing references"
+    }
+  ],
+  "upstream_evidence": [
+    "home-assistant/core dfc30ec: homeassistant/components/miele/const.py and strings.json",
+    "home-assistant/core dfc30ec: no homeassistant/components/tesla directory"
+  ],
+  "limitations": [
+    "Reference check covers raw tokens in the cached snapshot. It does not prove semantic correctness of every translation.",
+    "No Lokalise changes made in this audit."
+  ]
+}
