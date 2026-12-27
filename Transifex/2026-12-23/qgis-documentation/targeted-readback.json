@@ -148639,10 +148639,10 @@
       "other": "**target_percent** - the percentage of area of the convex hull the solution tries to approach. A target_percent of 1 gives the same result as the convex hull. A target_percent between 0 and 0.99 produces a result that should have a smaller area than the convex hull."
     },
     "old": {
-      "other": "**target_percent** – procentandelen av det konvexa skalets area som resultatet ska närma sig. Värdet 1 ger samma resultat som det konvexa skalet. Ett värde mellan 0 och 0,99 bör ge en mindre area."
+      "other": "**target_percent** – den andel av det konvexa höljets area som resultatet ska närma sig. Värdet 1 ger samma resultat som det konvexa höljet. Ett värde mellan 0 och 0,99 ger ett resultat vars area bör vara mindre än det konvexa höljets."
     },
     "readback": {
-      "other": "**target_percent** – den andel av det konvexa höljets area som resultatet ska närma sig. Värdet 1 ger samma resultat som det konvexa höljet. Ett värde mellan 0 och 0,99 ger ett resultat vars area bör vara mindre än det konvexa höljets."
+      "other": "**target_percent** – den andel av den omslutande polygonens area som resultatet ska närma sig. Värdet 1 ger samma resultat som den omslutande polygonen. Ett värde mellan 0 och 0,99 ger ett resultat vars area bör vara mindre än den omslutande polygonens."
     }
   },
   {
@@ -148699,10 +148699,10 @@
       "other": "Returns the convex hull of a geometry. It represents the minimum convex geometry that encloses all geometries within the set."
     },
     "old": {
-      "other": "Returnerar det konvexa skrovet för en geometri. Den representerar den minsta konvexa geometrin som omsluter alla geometrier i uppsättningen."
+      "other": "Returnerar det konvexa höljet för en geometri. Det är den minsta konvexa geometri som omsluter alla geometrier i mängden."
     },
     "readback": {
-      "other": "Returnerar det konvexa höljet för en geometri. Det är den minsta konvexa geometri som omsluter alla geometrier i mängden."
+      "other": "Returnerar den omslutande polygonen för en geometri. Den är den minsta konvexa geometri som omsluter alla geometrier i mängden."
     }
   },
   {
@@ -148711,10 +148711,10 @@
       "other": "Black lines identify the convex hull for each feature"
     },
     "old": {
-      "other": "Svarta linjer identifierar det konvexa skrovet för varje funktion"
+      "other": "Svarta linjer visar det konvexa höljet för varje objekt"
     },
     "readback": {
-      "other": "Svarta linjer visar det konvexa höljet för varje objekt"
+      "other": "Svarta linjer visar den omslutande polygonen för varje objekt"
     }
   },
   {
@@ -149107,7 +149107,7 @@
       "other": "``distance( geom_from_wkt( 'POINT(4 4)' ), geom_from_wkt( 'POINT(4 8)' ) )`` → 4"
     },
     "old": {
-      "other": "``avstånd( geom_from_wkt( 'POINT(4 4)' ), geom_from_wkt( 'POINT(4 8)' ) )`` → 4"
+      "other": "``distance( geom_from_wkt( 'POINT(4 4)' ), geom_from_wkt( 'POINT(4 8)' ) )`` → 4"
     },
     "readback": {
       "other": "``distance( geom_from_wkt( 'POINT(4 4)' ), geom_from_wkt( 'POINT(4 8)' ) )`` → 4"
@@ -149119,7 +149119,7 @@
       "other": "``geom_to_wkt(exif_geotag('/my/photo.jpg'))`` → 'Point (2 4)'"
     },
     "old": {
-      "other": "``geom_to_wkt(exif_geotag('/my/photo.jpg'))`` → \"Punkt (2 4)"
+      "other": "``geom_to_wkt(exif_geotag('/my/photo.jpg'))`` → 'Point (2 4)'"
     },
     "readback": {
       "other": "``geom_to_wkt(exif_geotag('/my/photo.jpg'))`` → 'Point (2 4)'"
@@ -149171,6 +149171,354 @@
     },
     "readback": {
       "other": "``geom_to_wkt(flip_coordinates(make_point(1, 2)))`` → 'Point (2 1)'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:f9be25cfc380c54a45300abf9969d8b7:l:sv",
+    "source": {
+      "other": "``geom_from_gml('<gml:LineString srsName=\"EPSG:4326\"><gml:coordinates>4,4 5,5 6,6</gml:coordinates></gml:LineString>')`` → a line geometry object"
+    },
+    "old": {
+      "other": "``geom_from_gml(')<gml:LineString srsName=\"EPSG:4326\"><gml:coordinates>4,4 5,5 6,6</gml:coordinates></gml:LineString>')`` → ett linjegeometriobjekt"
+    },
+    "readback": {
+      "other": "``geom_from_gml('<gml:LineString srsName=\"EPSG:4326\"><gml:coordinates>4,4 5,5 6,6</gml:coordinates></gml:LineString>')`` → ett linjegeometriobjekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:dc0de0d4e173e1618cd47e6692b2d45b:l:sv",
+    "source": {
+      "other": "``geom_from_wkb( geom_to_wkb( make_point(4,5) ) )`` → a point geometry object"
+    },
+    "old": {
+      "other": "``geom_från_wkb( geom_till_wkb( make_point(4,5) ) )`` → ett punktgeometriobjekt"
+    },
+    "readback": {
+      "other": "``geom_from_wkb( geom_to_wkb( make_point(4,5) ) )`` → ett punktgeometriobjekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:ab4aa3f62f293e875d6642762f04c3de:l:sv",
+    "source": {
+      "other": "Returns the geometry of the current feature. Can be used for processing with other functions. **WARNING: This function is deprecated. It is recommended to use the replacement @geometry variable instead.**"
+    },
+    "old": {
+      "other": "Returnerar geometrin för den aktuella funktionen. Kan användas för bearbetning med andra funktioner. **VARNING: Denna funktion är föråldrad. Vi rekommenderar att du använder ersättningsvariabeln @geometry istället.**"
+    },
+    "readback": {
+      "other": "Returnerar geometrin för det aktuella objektet. Den kan användas för bearbetning med andra funktioner. **VARNING: Funktionen är föråldrad. Använd variabeln @geometry i stället.**"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6e1ab9f8843205707a7f7fe776aa5780:l:sv",
+    "source": {
+      "other": "Returns a feature's geometry."
+    },
+    "old": {
+      "other": "Returnerar en objekts geometri."
+    },
+    "readback": {
+      "other": "Returnerar ett objekts geometri."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:86274059f0f1f3cd56f63528c59f9f3b:l:sv",
+    "source": {
+      "other": "**feature** - a feature object"
+    },
+    "old": {
+      "other": "**feature** - ett funktionsobjekt"
+    },
+    "readback": {
+      "other": "**feature** – ett objekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:7a3df4ed5f42a8ca9e0f6f382ba6102b:l:sv",
+    "source": {
+      "other": "``geometry( @feature )`` → the geometry of the current feature. Prefer using @geometry."
+    },
+    "old": {
+      "other": "``geometry( @feature )`` → geometrin för den aktuella funktionen. Föredrar att använda @geometry."
+    },
+    "readback": {
+      "other": "``geometry( @feature )`` → geometrin för det aktuella objektet. Använd helst @geometry."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:f92d1a861f5c620b1fdaa738c89e6123:l:sv",
+    "source": {
+      "other": "``geom_to_wkt( geometry( get_feature_by_id( 'streets', 1 ) ) )`` → the geometry in WKT of the feature with the id 1 on the layer \"streets\", e.g. 'POINT(6 50)'"
+    },
+    "old": {
+      "other": "``geom_to_wkt( geometry( get_feature_by_id( 'streets', 1 ) ) )`` → geometrin i WKT för objektet med id 1 i lagret \"streets\", t.ex. \"POINT(6 50)"
+    },
+    "readback": {
+      "other": "``geom_to_wkt( geometry( get_feature_by_id( 'streets', 1 ) ) )`` → geometrin i WKT för objektet med id 1 i lagret ”streets”, t.ex. 'POINT(6 50)'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0d5423dd39474ffe6407e10af26cd6a5:l:sv",
+    "source": {
+      "other": "``intersects( @geometry, geometry( get_feature( 'streets', 'name', 'Main St.' ) ) )`` → TRUE if the current feature spatially intersects the 'Main St.' named feature in the \"streets\" layer"
+    },
+    "old": {
+      "other": "``intersects( @geometry, geometry( get_feature( 'streets', 'name', 'Main St.' ) ) )`` → TRUE om den aktuella funktionen spatialt skär den namngivna funktionen \"Main St.\" i lagret \"streets"
+    },
+    "readback": {
+      "other": "``intersects( @geometry, geometry( get_feature( 'streets', 'name', 'Main St.' ) ) )`` → TRUE om det aktuella objektet skär objektet med namnet 'Main St.' i lagret ”streets”"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:035c3d115ba06bb8e2013ea5e59a8df1:l:sv",
+    "source": {
+      "other": "Returns a string value describing the type of a geometry (Point, Line or Polygon)"
+    },
+    "old": {
+      "other": "Returnerar ett strängvärde som beskriver typen av geometri (punkt, linje eller polygon)"
+    },
+    "readback": {
+      "other": "Returnerar ett strängvärde som beskriver typen av geometri (Point, Line eller Polygon)"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6bc25d7d46d5a2248f6ddbb8b16ee6be:l:sv",
+    "source": {
+      "other": "Returns the Hausdorff distance between two geometries. This is basically a measure of how similar or dissimilar 2 geometries are, with a lower distance indicating more similar geometries."
+    },
+    "old": {
+      "other": "Returnerar Hausdorff-avståndet mellan två geometrier. Detta är i princip ett mått på hur lika eller olika 2 geometrier är, där ett lägre avstånd indikerar mer likartade geometrier."
+    },
+    "readback": {
+      "other": "Returnerar Hausdorff-avståndet mellan två geometrier. Det är ett mått på hur lika geometrierna är, där ett mindre avstånd innebär större likhet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:64964b4f8ceafc7145d25cd1694778d8:l:sv",
+    "source": {
+      "other": "The function can be executed with an optional densify fraction argument. If not specified, an approximation to the standard Hausdorff distance is used. This approximation is exact or close enough for a large subset of useful cases. Examples of these are:"
+    },
+    "old": {
+      "other": "Funktionen kan utföras med ett valfritt densify-fraktionsargument. Om inget anges används en approximation av standard Hausdorff-avstånd. Denna approximation är exakt eller tillräckligt nära för en stor undergrupp av användbara fall. Exempel på dessa är:"
+    },
+    "readback": {
+      "other": "Funktionen kan köras med det valfria argumentet densify_fraction. Om det utelämnas används en approximation av det vanliga Hausdorff-avståndet. I många användbara fall är approximationen exakt eller tillräckligt nära. Exempel är följande."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:bd726780d04ca5b8ef71716e8ca57d38:l:sv",
+    "source": {
+      "other": "computing distance between Linestrings that are roughly parallel to each other, and roughly equal in length. This occurs in matching linear networks."
+    },
+    "old": {
+      "other": "beräknar avståndet mellan Linestrings som är ungefär parallella med varandra och ungefär lika långa. Detta inträffar i matchande linjära nätverk."
+    },
+    "readback": {
+      "other": "Beräkning av avståndet mellan linjestringar som är ungefär parallella och ungefär lika långa, vilket förekommer när linjära nätverk matchas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6640f3209259cd55b22c71fe6c7d423d:l:sv",
+    "source": {
+      "other": "If the default approximate provided by this method is insufficient, specify the optional densify fraction argument. Specifying this argument performs a segment densification before computing the discrete Hausdorff distance. The parameter sets the fraction by which to densify each segment. Each segment will be split into a number of equal-length subsegments, whose fraction of the total length is closest to the given fraction. Decreasing the densify fraction parameter will make the distance returned approach the true Hausdorff distance for the geometries."
+    },
+    "old": {
+      "other": "Om den approximativa standardmetoden som tillhandahålls av denna metod är otillräcklig, ange det valfria argumentet densify fraction. Om du anger detta argument utförs en segmentförtätning innan det diskreta Hausdorff-avståndet beräknas. Parametern anger den fraktion som varje segment ska förtätas med. Varje segment delas upp i ett antal lika långa undersegment, vars fraktion av den totala längden är närmast den angivna fraktionen. Om parametern för densify fraction minskas kommer det returnerade avståndet att närma sig det verkliga Hausdorff-avståndet för geometrierna."
+    },
+    "readback": {
+      "other": "Om standardapproximationen är otillräcklig kan du ange det valfria argumentet densify_fraction. Då förtätas segmenten innan det diskreta Hausdorff-avståndet beräknas. Parametern anger förtätningsandelen för varje segment. Varje segment delas upp i lika långa undersegment vars andel av den totala längden ligger så nära det angivna värdet som möjligt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:7e7b63e8e4f912727915850e6256476f:l:sv",
+    "source": {
+      "other": "**densify_fraction** - densify fraction amount"
+    },
+    "old": {
+      "other": "**densify_fraction** - mängd förtätningsfraktion"
+    },
+    "readback": {
+      "other": "**densify_fraction** – andel för förtätning"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:b9b76295ae7d452d7e5ec2a7818ad070:l:sv",
+    "source": {
+      "other": "Returns the inclination measured from the zenith (0) to the nadir (180) on point_a to point_b."
+    },
+    "old": {
+      "other": "Returnerar lutningen mätt från zenit (0) till nadir (180) på punkt_a till punkt_b."
+    },
+    "readback": {
+      "other": "Returnerar lutningen från point_a till point_b, mätt från zenit (0) till nadir (180)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0b3132ce975b568f854ba638fe5aec38:l:sv",
+    "source": {
+      "other": "**geometry** - polygon geometry"
+    },
+    "old": {
+      "other": "**geometri** - polygongeometri"
+    },
+    "readback": {
+      "other": "**geometry** – en polygongeometri"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:fb00f64358ae12bb612737972b05eebe:l:sv",
+    "source": {
+      "other": "**index** - index of interior to return, where 1 is the first interior ring"
+    },
+    "old": {
+      "other": "**index** - index för den interiör som ska returneras, där 1 är den första interiörringen"
+    },
+    "readback": {
+      "other": "**index** – index för den inre ring som ska returneras, där 1 är den första inre ringen"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:e30928e2b3a5b829ed43fd1a3373f228:l:sv",
+    "source": {
+      "other": "``geom_to_wkt(centroid(geom_from_wkt('Polygon((1 1, 0 0, -1 1, 1 1))')), 2)`` → 'POINT(0 0.67)'"
+    },
+    "old": {
+      "other": "``geom_to_wkt(centroid(geom_from_wkt('Polygon((1 1, 0 0, -1 1, 1 1))')), 2)`` → 'POINT(0 0,67)'"
+    },
+    "readback": {
+      "other": "``geom_to_wkt(centroid(geom_from_wkt('Polygon((1 1, 0 0, -1 1, 1 1))')), 2)`` → 'POINT(0 0.67)'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:ada6e722687a043a5834aa6cbb7abb0a:l:sv",
+    "source": {
+      "other": "``geom_to_wkt( $geometry )`` → 'POINT(6 50)'"
+    },
+    "old": {
+      "other": "``geom_to_wkt( $geometri )`` → 'POINT(6 50)'"
+    },
+    "readback": {
+      "other": "``geom_to_wkt( $geometry )`` → 'POINT(6 50)'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:e6b2ad8f697c4698db39fbc77354533f:l:sv",
+    "source": {
+      "other": "``geom_to_wkt(geometry_n(geom_from_wkt('GEOMETRYCOLLECTION(POINT(0 1), POINT(0 0), POINT(1 0), POINT(1 1))'),3))`` → 'Point (1 0)'"
+    },
+    "old": {
+      "other": "``geom_to_wkt(geometry_n(geom_from_wkt('GEOMETRYCOLLECTION(POINT(0 1), POINT(0 0), POINT(1 0), POINT(1 1))'),3))`` → 'Punkt (1 0)'"
+    },
+    "readback": {
+      "other": "``geom_to_wkt(geometry_n(geom_from_wkt('GEOMETRYCOLLECTION(POINT(0 1), POINT(0 0), POINT(1 0), POINT(1 1))'),3))`` → 'Point (1 0)'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6af29f917e43f820d1d4b182fa45e63f:l:sv",
+    "source": {
+      "other": "``geometry_type( geom_from_wkt( 'LINESTRING(2 5, 3 6, 4 8)') )`` → 'Line'"
+    },
+    "old": {
+      "other": "``geometry_type( geom_from_wkt( 'LINESTRING(2 5, 3 6, 4 8)') )`` → 'Linje'"
+    },
+    "readback": {
+      "other": "``geometry_type( geom_from_wkt( 'LINESTRING(2 5, 3 6, 4 8)') )`` → 'Line'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:26c138661e66cf675ae726c600c0c852:l:sv",
+    "source": {
+      "other": "``geometry_type( geom_from_wkt( 'MULTILINESTRING((2 5, 3 6, 4 8), (1 1, 0 0))') )`` → 'Line'"
+    },
+    "old": {
+      "other": "``geometry_type( geom_from_wkt( 'MULTILINESTRING((2 5, 3 6, 4 8), (1 1, 0 0))') )`` → 'Linje'"
+    },
+    "readback": {
+      "other": "``geometry_type( geom_from_wkt( 'MULTILINESTRING((2 5, 3 6, 4 8), (1 1, 0 0))') )`` → 'Line'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:767887f0ae18693a36a81da20b4ac24d:l:sv",
+    "source": {
+      "other": "``geometry_type( geom_from_wkt( 'POINT(2 5)') )`` → 'Point'"
+    },
+    "old": {
+      "other": "``geometry_type( geom_from_wkt( 'POINT(2 5)') )`` → 'Punkt'"
+    },
+    "readback": {
+      "other": "``geometry_type( geom_from_wkt( 'POINT(2 5)') )`` → 'Point'"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:2e9ddfcc5837fab26e7ab4cfecc14df8:l:sv",
+    "source": {
+      "other": "``hausdorff_distance( geom_from_wkt('LINESTRING (130 0, 0 0, 0 150)'),geom_from_wkt('LINESTRING (10 10, 10 150, 130 10)'),0.5)`` → 70.0"
+    },
+    "old": {
+      "other": "``hausdorff_distance( geom_from_wkt('LINESTRING (130 0, 0 0, 0 150)'),geom_from_wkt('LINESTRING (10 10, 10 150, 130 10)'),0,5)`` → 70,0"
+    },
+    "readback": {
+      "other": "``hausdorff_distance( geom_from_wkt('LINESTRING (130 0, 0 0, 0 150)'),geom_from_wkt('LINESTRING (10 10, 10 150, 130 10)'),0.5)`` → 70.0"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c12b3596f4e08ecf8ed1397c3365d663:l:sv",
+    "source": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 5, 10, 5 ) )`` → 0.0"
+    },
+    "old": {
+      "other": "``inklination( make_point( 5, 10, 0 ), make_point( 5, 10, 5 ) )`` → 0,0"
+    },
+    "readback": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 5, 10, 5 ) )`` → 0.0"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c2284ae51888f1fe323813923d8dfa2b:l:sv",
+    "source": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 5, 10, 0 ) )`` → 90.0"
+    },
+    "old": {
+      "other": "``inklination( make_point( 5, 10, 0 ), make_point( 5, 10, 0 ) )`` → 90,0"
+    },
+    "readback": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 5, 10, 0 ) )`` → 90.0"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0dcb4b78867ceb6513b8efa02e0241ed:l:sv",
+    "source": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 50, 100, 0 ) )`` → 90.0"
+    },
+    "old": {
+      "other": "``inklination( make_point( 5, 10, 0 ), make_point( 50, 100, 0 ) )`` → 90,0"
+    },
+    "readback": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 50, 100, 0 ) )`` → 90.0"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:5f36f43aa4941fffef1c383d4bb31905:l:sv",
+    "source": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 5, 10, -5 ) )`` → 180.0"
+    },
+    "old": {
+      "other": "``inklination( make_point( 5, 10, 0 ), make_point( 5, 10, -5 ) )`` → 180,0"
+    },
+    "readback": {
+      "other": "``inclination( make_point( 5, 10, 0 ), make_point( 5, 10, -5 ) )`` → 180.0"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0fee9d6c9c882c7c775e1d19305ce9be:l:sv",
+    "source": {
+      "other": "``geom_to_wkt(interior_ring_n(geom_from_wkt('POLYGON((-1 -1, 4 0, 4 2, 0 2, -1 -1),(-0.1 -0.1, 0.4 0, 0.4 0.2, 0 0.2, -0.1 -0.1),(-1 -1, 4 0, 4 2, 0 2, -1 -1))'),1))`` → 'LineString (-0.1 -0.1, 0.4 0, 0.4 0.2, 0 0.2, -0.1 -0.1))'"
+    },
+    "old": {
+      "other": "``geom_to_wkt(interior_ring_n(geom_from_wkt('POLYGON((-1 -1, 4 0, 4 2, 0 2, -1 -1),(-0,1 -0,1, 0,4 0, 0,4 0,2, 0 0.2, -0.1 -0.1),(-1 -1, 4 0, 4 2, 0 2, -1 -1))'),1))`` → 'LineString (-0.1 -0.1, 0.4 0, 0.4 0.2, 0 0.2, -0.1 -0.1))'"
+    },
+    "readback": {
+      "other": "``geom_to_wkt(interior_ring_n(geom_from_wkt('POLYGON((-1 -1, 4 0, 4 2, 0 2, -1 -1),(-0.1 -0.1, 0.4 0, 0.4 0.2, 0 0.2, -0.1 -0.1),(-1 -1, 4 0, 4 2, 0 2, -1 -1))'),1))`` → 'LineString (-0.1 -0.1, 0.4 0, 0.4 0.2, 0 0.2, -0.1 -0.1))'"
     }
   }
 ]
