@@ -229064,5 +229064,472 @@
       "other": "'GeometryCollection (MultiLineString EMPTY,MultiLineString ((76 175, 90 161),(90 161, 101 150),(126 125, 126 156.25)))'"
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19596,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:70db987467d7a192f2bbcd850f582778:l:sv",
+    "source": {
+      "other": "linestrings,paths,overlapping,shared,linestring,multilinestring"
+    },
+    "old": {
+      "other": "linjer,sträckningar,överlappar,delar,linje,multilinje"
+    },
+    "readback": {
+      "other": "linjesträngar,sträckor,överlappar,gemensam,linjesträng,flerlinjesträng"
+    }
+  },
+  {
+    "index": 19598,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2202585a9e54691ee190f2e9c98b382d:l:sv",
+    "source": {
+      "other": "geometry to find shortest line from"
+    },
+    "current": {
+      "other": "geometriobjekt att hitta kortaste linjen från"
+    },
+    "proposed": {
+      "other": "geometri som den kortaste linjen ska dras från"
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 19599,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9adbd0aa7007249b2c6aa71ec599d27c:l:sv",
+    "source": {
+      "other": "geometry to find shortest line to"
+    },
+    "current": {
+      "other": "geometriobjekt att hitta den kortaste linjen till"
+    },
+    "proposed": {
+      "other": "geometri som den kortaste linjen ska dras till"
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 19605,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:93f9e96edc47e3c1e5e6ebda955d5c36:l:sv",
+    "source": {
+      "other": "Returns the sinuosity of a curve, which is the ratio of the curve length to the straight (2D) distance between its endpoints."
+    },
+    "old": {
+      "other": "Returnerar sinuositeten för en kurva, som är förhållandet mellan längden av kurvan och det raka avståndet (2D) mellan dess slutpunkter."
+    },
+    "readback": {
+      "other": "Returnerar en kurvas sinuositet, förhållandet mellan kurvans längd och fågelvägsavståndet (2D) mellan dess ändpunkter."
+    }
+  },
+  {
+    "index": 19607,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1f02698284a05acbb60ca9f44c5d8088:l:sv",
+    "source": {
+      "other": "Input curve (circularstring, linestring)"
+    },
+    "old": {
+      "other": "Indata-kurva (circularstring, linestring)"
+    },
+    "readback": {
+      "other": "indatakurva (CircularString, LineString)"
+    }
+  },
+  {
+    "index": 19613,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b0df8077e2b201b2970ae573b3f7e0e5:l:sv",
+    "source": {
+      "other": "Returns the Soundex representation of a string. Soundex is a phonetic matching algorithm, so strings with similar sounds should be represented by the same Soundex code."
+    },
+    "current": {
+      "other": "Returnerar soundexrepresentationen av en textsträng. Soundex är en fonetisk matchningsalgoritm, så strängar med liknande ljud bör företrädas av samma soundexkod."
+    },
+    "proposed": {
+      "other": "Returnerar Soundex-representationen av en sträng. Soundex är en fonetisk matchningsalgoritm, så strängar som låter lika bör få samma Soundex-kod."
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 19620,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c72ca13a371771d5347defb1206c87f5:l:sv",
+    "source": {
+      "other": "Manage autoincrementing values in sqlite databases.<p>SQlite default values can only be applied on insert and not prefetched.</p><p>This makes it impossible to acquire an incremented primary key via AUTO_INCREMENT before creating the row in the database. Sidenote: with postgres, this works via the option <i>evaluate default values</i>.</p><p>When adding new features with relations, it is really nice to be able to already add children for a parent, while the parents form is still open and hence the parent feature uncommitted.</p><p>To get around this limitation, this function can be used to manage sequence values in a separate table on sqlite based formats like gpkg.</p><p>The sequence table will be filtered for a sequence id (filter_attribute and filter_value) and the current value of the id_field will be incremented by 1 and the incremented value returned.</p><p>If additional columns require values to be specified, the default_values map can be used for this purpose.</p><p><b>Note</b><br/>This function modifies the target sqlite table. It is intended for usage with default value configurations for attributes.</p><p>When the database parameter is a layer and the layer is in transaction mode, the value will only be retrieved once during the lifetime of a transaction and cached and incremented. This makes it unsafe to work on the same database from several processes in parallel.</p>"
+    },
+    "old": {
+      "other": "Hantera automatisk uppräkning av värden i sqlite-databaser.<p>SQlite standardvärden kan endast tillämpas vid insert och inte hämtas i förväg.</p><p>Detta gör det omöjligt att hämta en uppräknad primärnyckel via AUTO_INCREMENT före raden skapas i databasen. Notering: i postgres fungerar detta med valet <i>utvärdera standardvärden på serversidan</i>.</p><p>När man lägger till nya objekt med relationer är det smidigt att kunna lägga till barnobjekt till ett föräldraobjekt direkt medan formuläret för föräldern fortfarande är öppet och följaktligen då föräldraobjektet fortfarande är osparat</p><p>För att komma runt denna begränsning kan denna funktion användas för att hantera sekvensvärden i en separat tabell på sqlite-baserade format som gpkg.</p><p>Sekvenstabellen filtreras med ett sekvens-id (filter_attribute och filter_value) och det aktuella värdet för id_field räknas upp med 1 för det uppräknade värdet som returneras.</p><p>Om ytterligare kolumner kräver specificerade värden kan default_values värdekarta användas för detta syfte.</p><p><b>Notera</b><br/>Denna funktion ändrar måltabellen i sqlite. Den är avsedd för användning med konfiguration av standardvärden för attribut.</p><p>När databasparametern är ett lager och lagret är i transaktionsläge, kommer värdet bara att hämtas en gång under en transaktions livstid, cachas och räknas upp. Detta gör det osäkert att arbeta parallellt med samma databas från flera processer</p>"
+    },
+    "readback": {
+      "other": "Hanterar automatiskt uppräknade värden i SQLite-databaser.<p>Standardvärden i SQLite kan bara tillämpas när en rad infogas och kan inte hämtas i förväg.</p><p>Därför går det inte att hämta en uppräknad primärnyckel via AUTO_INCREMENT innan raden skapas i databasen. Med PostgreSQL fungerar detta via alternativet <i>utvärdera standardvärden</i>.</p><p>När nya objekt med relationer läggs till är det praktiskt att kunna lägga till underordnade objekt medan det överordnade objektets formulär fortfarande är öppet och objektet ännu inte har sparats.</p><p>För att kringgå begränsningen kan funktionen hantera sekvensvärden i en separat tabell i SQLite-baserade format som GeoPackage.</p><p>Sekvenstabellen filtreras efter ett sekvens-ID (filter_attribute och filter_value). Det aktuella värdet i id_field ökas med 1 och det ökade värdet returneras.</p><p>Om ytterligare kolumner behöver värden kan värdekartan default_values användas för detta.</p><p><b>Obs</b><br/>Funktionen ändrar SQLite-måltabellen. Den är avsedd för konfiguration av standardvärden för attribut.</p><p>När databasparametern är ett lager och lagret är i transaktionsläge hämtas värdet bara en gång under transaktionen och lagras i cache för uppräkning. Det gör det osäkert att arbeta med samma databas från flera processer parallellt.</p>"
+    }
+  },
+  {
+    "index": 19622,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7aa5e4fd97a22dc00eb64b5fbca75518:l:sv",
+    "source": {
+      "other": "Path to the sqlite file or geopackage layer"
+    },
+    "old": {
+      "other": "Sökväg till sqlite-filen eller geopackage-lagret"
+    },
+    "readback": {
+      "other": "sökväg till SQLite-filen eller GeoPackage-lagret"
+    }
+  },
+  {
+    "index": 19625,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c225aa248c1c29d8aad481ed5027de16:l:sv",
+    "source": {
+      "other": "Name the field that contains a unique identifier for this sequence. Must have a UNIQUE index."
+    },
+    "old": {
+      "other": "Namnet på fältet som innehåller en unik identifierare för denna sekvens. Måste ha ett UNIQUE-index."
+    },
+    "readback": {
+      "other": "namnet på fältet med en unik identifierare för sekvensen. Fältet måste ha ett UNIQUE-index."
+    }
+  },
+  {
+    "index": 19627,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2cef16f3b0062e897fcde39890cb4a1c:l:sv",
+    "source": {
+      "other": "Map with default values for additional columns on the table. The values need to be fully quoted. Functions are allowed."
+    },
+    "old": {
+      "other": "Map med standardvärden för övriga kolumner i tabellen. Värdena måste vara fullt 'citerade'. Funktioner är tillåtna."
+    },
+    "readback": {
+      "other": "värdekarta med standardvärden för ytterligare kolumner i tabellen. Värdena måste vara fullständigt citerade. Funktioner är tillåtna."
+    }
+  },
+  {
+    "index": 19633,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2b6411cf21333530180ccddf889e58b6:l:sv",
+    "source": {
+      "other": "Constructs square/rectangular waves along the boundary of a geometry."
+    },
+    "old": {
+      "other": "Skapar fyrkantiga vågor längs kanten av en geometri."
+    },
+    "readback": {
+      "other": "Skapar fyrkantsvågor längs geometrins rand."
+    }
+  },
+  {
+    "index": 19635,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d2c7b8326d800b49f823b09c66671b71:l:sv",
+    "source": {
+      "other": "wavelength of square waveform"
+    },
+    "old": {
+      "other": "våglängd av fyrkantig vågform"
+    },
+    "readback": {
+      "other": "fyrkantsvågens våglängd"
+    }
+  },
+  {
+    "index": 19597,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:811ddc55a26cd7847c73b16448cd42bd:l:sv",
+    "source": {
+      "other": "shortest_line"
+    },
+    "target": {
+      "other": "shortest_line"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19600,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a7a3bde727d8207d82524a3910c16766:l:sv",
+    "source": {
+      "other": "geom_to_wkt(shortest_line(geom_from_wkt('LINESTRING (20 80, 98 190, 110 180, 50 75 )'),geom_from_wkt('POINT(100 100)')))"
+    },
+    "target": {
+      "other": "geom_to_wkt(shortest_line(geom_from_wkt('LINESTRING (20 80, 98 190, 110 180, 50 75 )'),geom_from_wkt('POINT(100 100)')))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19601,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:f2dee238e088b3f85215d223fba1f2b2:l:sv",
+    "source": {
+      "other": "Returns the sine of an angle."
+    },
+    "target": {
+      "other": "Returnerar sinus för en vinkel."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19602,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:00d6b917a5855ed95ec157026c8b8004:l:sv",
+    "source": {
+      "other": "sin"
+    },
+    "target": {
+      "other": "sin"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19603,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1df22efb39ad021e2b11af864d0bc437:l:sv",
+    "source": {
+      "other": "sin(1.571)"
+    },
+    "target": {
+      "other": "sin(1.571)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19604,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c1ece5a9679d75a93d71bb1602db671f:l:sv",
+    "source": {
+      "other": "0.999999682931835"
+    },
+    "target": {
+      "other": "0.999999682931835"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19606,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:bd6b34bb705225fc4403464468a594d2:l:sv",
+    "source": {
+      "other": "sinuosity"
+    },
+    "target": {
+      "other": "sinuosity"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19608,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d515eae9244cab1672d3aac0e4726d16:l:sv",
+    "source": {
+      "other": "round(sinuosity(geom_from_wkt('LINESTRING(2 0, 2 2, 3 2, 3 3)')), 3)"
+    },
+    "target": {
+      "other": "round(sinuosity(geom_from_wkt('LINESTRING(2 0, 2 2, 3 2, 3 3)')), 3)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19609,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:f48ed786c9a8bc1777736b682a23e2ce:l:sv",
+    "source": {
+      "other": "1.265"
+    },
+    "target": {
+      "other": "1.265"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19610,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:70af7c195586dbad671749eb47974867:l:sv",
+    "source": {
+      "other": "sinuosity(geom_from_wkt('LINESTRING( 3 1, 5 1)'))"
+    },
+    "target": {
+      "other": "sinuosity(geom_from_wkt('LINESTRING( 3 1, 5 1)'))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19611,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d41e6526a70671f4365ac467fa5dbc52:l:sv",
+    "source": {
+      "other": "1.0"
+    },
+    "target": {
+      "other": "1.0"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19612,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fa43f8075857aa694ec47d4f8075e141:l:sv",
+    "source": {
+      "other": "Smooths a geometry by adding extra nodes which round off corners in the geometry. If input geometries contain Z or M values, these will also be smoothed and the output geometry will retain the same dimensionality as the input geometry."
+    },
+    "target": {
+      "other": "Jämnar ut en geometri genom att lägga till extra noder för att runda av hörn hos geometrin. Om den ursprungliga geometrin innehåller Z- eller M-värden kommer även dessa att jämnas ut och resultatet kommer att behålla samma antal dimensioner som den ursprungliga geometrin."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19614,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9d6d9adf4636a64c6626a5785839f099:l:sv",
+    "source": {
+      "other": "soundex"
+    },
+    "target": {
+      "other": "soundex"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19615,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d9ae3f040acb26c3b13d80531b8877b1:l:sv",
+    "source": {
+      "other": "soundex('robert')"
+    },
+    "target": {
+      "other": "soundex('robert')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19616,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:69ee5848d8f604b0f30bb090ca518e0f:l:sv",
+    "source": {
+      "other": "'R163'"
+    },
+    "target": {
+      "other": "'R163'"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19617,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:397ceeb97ce2ebc781f2b7d9a00a2f3c:l:sv",
+    "source": {
+      "other": "soundex('rupert')"
+    },
+    "target": {
+      "other": "soundex('rupert')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19618,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e33d3b30d8d9e3b9d63268322393a4c2:l:sv",
+    "source": {
+      "other": "soundex('rubin')"
+    },
+    "target": {
+      "other": "soundex('rubin')"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19619,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ee63073edad720124f914d4a2067453d:l:sv",
+    "source": {
+      "other": "'R150'"
+    },
+    "target": {
+      "other": "'R150'"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19621,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:f2d1de946c40c067d475fda48f24931b:l:sv",
+    "source": {
+      "other": "sqlite_fetch_and_increment"
+    },
+    "target": {
+      "other": "sqlite_fetch_and_increment"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19623,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:313c056acc8958bb3c07f5f43d376532:l:sv",
+    "source": {
+      "other": "Name of the table that manages the sequences"
+    },
+    "target": {
+      "other": "Namnet på tabellen som hanterar sekvenserna"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19624,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0945dfcff15f0f00c981d01feea68c73:l:sv",
+    "source": {
+      "other": "Name of the field that contains the current value"
+    },
+    "target": {
+      "other": "Namnet på fältet som innehåller aktuellt värde"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19626,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4eaab5fdf525779a9c806e01e128b582:l:sv",
+    "source": {
+      "other": "Name of the sequence to use."
+    },
+    "target": {
+      "other": "Namnet på sekvensen som ska användas."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19628,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4818a16e1179a75b7b7fd90d17e8fe8c:l:sv",
+    "source": {
+      "other": "sqlite_fetch_and_increment(@layer, 'sequence_table', 'last_unique_id', 'sequence_id', 'global', map('last_change', 'date(''now'')', 'user', '''' || @user_account_name || ''''))"
+    },
+    "target": {
+      "other": "sqlite_fetch_and_increment(@layer, 'sequence_table', 'last_unique_id', 'sequence_id', 'global', map('last_change', 'date(''now'')', 'user', '''' || @user_account_name || ''''))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19629,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:54ebc5146891f94e09bdb2339a7073ec:l:sv",
+    "source": {
+      "other": "sqlite_fetch_and_increment(layer_property(@layer, 'path'), 'sequence_table', 'last_unique_id', 'sequence_id', 'global', map('last_change', 'date(''now'')', 'user', '''' || @user_account_name || ''''))"
+    },
+    "target": {
+      "other": "sqlite_fetch_and_increment(layer_property(@layer, 'path'), 'sequence_table', 'last_unique_id', 'sequence_id', 'global', map('last_change', 'date(''now'')', 'user', '''' || @user_account_name || ''''))"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19630,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9b13b7035020865f56a03840ab59b134:l:sv",
+    "source": {
+      "other": "Returns square root of a value."
+    },
+    "target": {
+      "other": "Returnerar kvadratroten av ett värde."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19631,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:940d2ffaf7e54fb767fbf9eb109a9787:l:sv",
+    "source": {
+      "other": "sqrt"
+    },
+    "target": {
+      "other": "sqrt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19632,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2208c0fc8fc903b624d566c912533abb:l:sv",
+    "source": {
+      "other": "sqrt(9)"
+    },
+    "target": {
+      "other": "sqrt(9)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 19634,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8737be3f4995d9b1bcb06dec5209585f:l:sv",
+    "source": {
+      "other": "square_wave"
+    },
+    "target": {
+      "other": "square_wave"
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
