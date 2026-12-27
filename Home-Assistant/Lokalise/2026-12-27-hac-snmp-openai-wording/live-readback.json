@@ -1,0 +1,7 @@
+[
+  {
+    "key": "component::snmp::issues::deprecated_yaml_device_tracker::description",
+    "translation_id": 10572229368,
+    "translation": "Enhetsspåraren ”{integration_title}”, som konfigureras via YAML, är utfasad och kommer att tas bort i Home Assistant Core 2027.5. Så här flyttar du den till användargränssnittet:\n\n1. Ta bort enhetsspåraren `snmp` från din `configuration.yaml`.\n2. Ta bort posterna för de enheter som spåras via SNMP från `known_devices.yaml`. De har `track: true`; sök efter dem utifrån deras `mac`-fält, eftersom deras nycklar är enhets-ID:n. Behåll filen och de poster som används av en annan enhetsspårare.\n3. Starta om Home Assistant. De gamla enhetsspårarna behåller sina entitets-ID:n fram till denna omstart.\n4. Lägg till SNMP-integrationen och ange bas-OID:n för tabellen som listar de anslutna enheterna. De enhetsspårare som skapas är inaktiverade tills du aktiverar dem.\n5. De nya enhetsspårarna får andra entitets-ID:n. Ändra deras entitets-ID:n till de ID:n som dina automatiseringar, skript och instrumentpaneler redan använder, eller uppdatera dessa till de nya ID:n."
+  }
+]
