@@ -133775,5 +133775,463 @@
       "other": "Den globala matrisen är singulär och kunde inte lösas."
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11437,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e31241186d770a99ce93966df323e51a:l:sv",
+    "source": {
+      "other": "Input digital elevation model (DEM) raster layer."
+    },
+    "old": {
+      "other": "Indata-rasterlager för digital höjdmodell (DEM)."
+    },
+    "readback": {
+      "other": "Indataraster med en digital höjdmodell (DEM)."
+    }
+  },
+  {
+    "index": 11445,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4cd152ee87c24da4a137ab41a4cb091d:l:sv",
+    "source": {
+      "other": "Flow routing algorithm used to determine flow distribution to downslope cells."
+    },
+    "old": {
+      "other": "Algoritm för flödesstyrning som används för att bestämma flödesfördelningen till nedströms belägna celler."
+    },
+    "readback": {
+      "other": "Algoritm för flödesstyrning som bestämmer hur flödet fördelas till celler längre ned i sluttningen."
+    }
+  },
+  {
+    "index": 11449,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:3ea647879f88772861b737bd64abbfa2:l:sv",
+    "source": {
+      "other": "Include pseudo contour length weighting factor in multiple flow routing. Reduces flow to diagonal neighbour cells by a factor of 0.71 (see Quinn et al. 1991 for details)."
+    },
+    "old": {
+      "other": "Inkludera en viktfaktor baserad på pseudo-konturlängd vid flödesfördelning till flera grannceller. Minskar flödet till diagonala grannceller med faktorn 0,71 (se Quinn m.fl. 1991 för detaljer)."
+    },
+    "readback": {
+      "other": "Ta med en viktfaktor baserad på pseudokonturlängd när flödet fördelas till flera grannceller. Flödet till diagonala grannceller minskas med faktorn 0,71 (se Quinn m.fl. 1991)."
+    }
+  },
+  {
+    "index": 11452,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c661c76c6fc791eb0ed04764ac6a8627:l:sv",
+    "source": {
+      "other": "All target point(s) lie outside the DEM extent."
+    },
+    "old": {
+      "other": "Alla målpunkter ligger utanför DEM-utbredningen."
+    },
+    "readback": {
+      "other": "Alla målpunkter ligger utanför höjdmodellens utbredning."
+    }
+  },
+  {
+    "index": 11454,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c2eb573484d152f1351d1320fdbc0e91:l:sv",
+    "source": {
+      "other": "Calculates the upslope contributing area for a specified target point coordinate."
+    },
+    "old": {
+      "other": "Beräknar den tillrinnande arean uppströms för en angiven koordinat för en målpunkt."
+    },
+    "readback": {
+      "other": "Beräknar den tillrinnande arean uppströms för en angiven målpunkt."
+    }
+  },
+  {
+    "index": 11459,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7787b9f0ee3604869cecbab70736e94e:l:sv",
+    "source": {
+      "other": "Calculates the combined upslope contributing area for target points in a vector layer."
+    },
+    "old": {
+      "other": "Beräknar den sammanlagda uppströms avrinningsytan för målpunkter i ett vektorlager."
+    },
+    "readback": {
+      "other": "Beräknar den sammanlagda tillrinnande arean uppströms för målpunkter i ett vektorlager."
+    }
+  },
+  {
+    "index": 11460,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4f7295d6741e39f15429ccfe459c1269:l:sv",
+    "source": {
+      "other": "This algorithm calculates the combined upslope contributing area (catchments) for all target point locations provided in an input vector layer.\n\nEach output raster cell value represents the percentage (0% to 100%) of surface flow originating at that cell that reaches at least one of the target points in the input vector layer.\n\nSupported flow routing methods are:\n\n• Deterministic 8: Single-flow direction algorithm, routing 100% of flow to the steepest downslope neighbor (O'Callaghan & Mark 1984).\n• Deterministic Infinity: Continuous single-facet flow direction algorithm, routing flow along triangular facets using a 3×3 finite-difference aspect calculation (Tarboton 1997).\n• Multiple Flow Direction: Divergent flow distribution to all lower-elevation neighbors, weighted by slope and a configurable convergence exponent (Freeman 1991, Quinn et al. 1991).\n• Multiple Triangular Flow Direction: Advanced divergent routing utilizing 3D vector normal cross-products across triangular facets to distribute flow smoothly across complex terrain (Seibert & McGlynn 2007).\n• Multiple Maximum Downslope Gradient: Adaptive MFD variant scaling exponent weights dynamically based on the local maximum gradient (Qin et al. 2011).\n\nAn optional sink routes raster layer can be provided to explicitly override topographic flow and direct water through karst features, culverts, or artificial depressions.\n\nThis algorithm is a port of the SAGA 'Upslope Area' tool."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar den sammanlagda tillrinningsytan (avrinningsområden) för alla målpunkter som anges i ett vektorskikt.\n\nVärdet i varje cell i utdatarastret motsvarar den andel (0 % till 100 %) av ytavrinningen från den aktuella cellen som når minst en av målpunkterna i indatavektorskiktet.\n\nMetoder för flödesstyrning som stöds är:\n\n• Deterministic 8: Algoritm för enkelriktat flöde som leder 100 % av flödet till den brantaste granncellen nedströms (O'Callaghan & Mark 1984).\n• Deterministic Infinity: Algoritm för kontinuerligt enkelriktat flöde över triangulära ytor, där flödet styrs längs triangelytor med hjälp av en beräkning av expositionsriktning (aspect) baserad på finita differenser i ett 3×3-fönster (Tarboton 1997).\n• Multiple Flow Direction: Divergent flödesfördelning till alla lägre belägna grannceller, viktad utifrån lutning och en konvergensexponent som kan konfigureras (Freeman 1991, Quinn et al. 1991).\n• Multiple Triangular Flow Direction: Avancerad divergent flödesstyrning som använder kryssprodukter av normalvektorer i 3D över triangulära ytor för att fördela flödet jämnt över komplex terräng (Seibert & McGlynn 2007).\n• Multiple Maximum Downslope Gradient: En adaptiv variant av MFD där exponentvikter skalas dynamiskt baserat på den lokala maximala lutningen (Qin et al. 2011).\n\nEtt valfritt rasterskikt för flödesstyrning vid sänkor (sink routes) kan användas för att uttryckligen åsidosätta det topografiska flödet och leda vatten genom karstformationer, kulvertar eller konstgjorda sänkor.\n\nDenna algoritm är en portning av verktyget \"Upslope Area\" från SAGA."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar den sammanlagda tillrinnande arean uppströms (avrinningsområdena) för alla målpunkter i ett indatavektorlager.\n\nVärdet i varje cell i utdatarastret motsvarar den andel (0–100 %) av ytavrinningen från cellen som når minst en målpunkt i indatalagret.\n\nMetoder för flödesstyrning som stöds:\n\n• Deterministic 8: Leder 100 % av flödet till granncellen med brantast nedåtlutning (O’Callaghan och Mark 1984).\n• Deterministic Infinity: Styr kontinuerligt flödet längs triangelytor med hjälp av en beräkning av expositionsriktning baserad på finita differenser i ett 3 × 3-fönster (Tarboton 1997).\n• Multiple Flow Direction: Fördelar flödet till alla lägre grannceller och viktar efter lutning och en konfigurerbar konvergensexponent (Freeman 1991, Quinn m.fl. 1991).\n• Multiple Triangular Flow Direction: Använder kryssprodukter av normalvektorer i 3D över triangelytor för att fördela flödet jämnt över komplex terräng (Seibert och McGlynn 2007).\n• Multiple Maximum Downslope Gradient: En adaptiv MFD-variant där exponentvikterna skalas dynamiskt efter den lokala maximala lutningen (Qin m.fl. 2011).\n\nEtt valfritt rasterlager med flödesvägar genom sänkor kan åsidosätta det topografiska flödet och leda vatten genom karstformationer, kulvertar eller konstgjorda sänkor.\n\nAlgoritmen är en portning av verktyget ”Upslope Area” i SAGA."
+    }
+  },
+  {
+    "index": 11470,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7432052eb13d2510444ea7b061400e1d:l:sv",
+    "source": {
+      "other": "Processing models (*.model3 *.MODEL3)"
+    },
+    "old": {
+      "other": "Geobearbetningsmodeller (*.model3 *.MODEL3)"
+    },
+    "readback": {
+      "other": "Bearbetningsmodeller (*.model3 *.MODEL3)"
+    }
+  },
+  {
+    "index": 11473,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:6285961f35b37739248e79f9795e15e5:l:sv",
+    "source": {
+      "other": "The selected file does not contain a valid model."
+    },
+    "old": {
+      "other": "Vald fil innehåller inte en giltig modell."
+    },
+    "readback": {
+      "other": "Den valda filen innehåller ingen giltig modell."
+    }
+  },
+  {
+    "index": 11436,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:44004848829bc0993b31fe27eaeb0bf8:l:sv",
+    "source": {
+      "other": "upslope,area,flow,accumulation,hydrology,catchment,watershed,target"
+    },
+    "target": {
+      "other": "uppström,område,flöde,ackumulering,hydrologi,avrinningsområde,vattendelare,mål"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11438,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:29ad03ff04fcf3c8b1cc45f323938362:l:sv",
+    "source": {
+      "other": "Sink routes"
+    },
+    "target": {
+      "other": "Flödesvägar genom sänkor"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11439,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9f29a6e233606cf22fdf244feae3985b:l:sv",
+    "source": {
+      "other": "Optional raster layer specifying explicit flow routes through sinks/depressions."
+    },
+    "target": {
+      "other": "Valfritt rasterlager som anger explicita flödesvägar genom sänkor."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11440,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4d61d33794b2c2af75f02617ac4adf8a:l:sv",
+    "source": {
+      "other": "Deterministic 8"
+    },
+    "target": {
+      "other": "Deterministisk 8"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11441,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a5f9796a261c706401308f5c095a7f51:l:sv",
+    "source": {
+      "other": "Deterministic Infinity"
+    },
+    "target": {
+      "other": "Deterministisk oändlighet"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11442,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:5df140dacfc09e01c2b4b812248f56fe:l:sv",
+    "source": {
+      "other": "Multiple Flow Direction"
+    },
+    "target": {
+      "other": "Flera flödesriktningar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11443,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2ae82f0a406a81d3da04033b26ad90c8:l:sv",
+    "source": {
+      "other": "Multiple Triangular Flow Direction"
+    },
+    "target": {
+      "other": "Flödesriktning baserad på flera trianglar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11444,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:43dbcbfdaf1cacd1ed0a310ee4e4edf9:l:sv",
+    "source": {
+      "other": "Multiple Maximum Downslope Gradient Based Flow Direction"
+    },
+    "target": {
+      "other": "Flödesriktning baserad på maximal nedåtlutning i flera riktningar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11446,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:26a42528244661164fb8d47034d860fc:l:sv",
+    "source": {
+      "other": "Convergence"
+    },
+    "target": {
+      "other": "Konvergens"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11447,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:3a7d68dec0930de62f523dc4559fc286:l:sv",
+    "source": {
+      "other": "Convergence factor for Multiple Flow Direction algorithms."
+    },
+    "target": {
+      "other": "Konvergensfaktor för algoritmer för flöde i flera riktningar."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11448,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:386830328431a6aae8708ff01c26b380:l:sv",
+    "source": {
+      "other": "Use contour length weighting"
+    },
+    "target": {
+      "other": "Använd viktning baserad på konturlängd"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11450,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0b3d1ce3870de33017d2f36bbff07112:l:sv",
+    "source": {
+      "other": "Upslope area"
+    },
+    "target": {
+      "other": "Uppströmsområde"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11451,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8ea07a79701226d7b541b5dd0b267f83:l:sv",
+    "source": {
+      "other": "Could not read DEM raster block."
+    },
+    "target": {
+      "other": "Kunde inte läsa rasterblock i DEM."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11453,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:40f35d4a64f45ff256dd78e22919b409:l:sv",
+    "source": {
+      "other": "Upslope area (from point)"
+    },
+    "target": {
+      "other": "Uppströmsområde (från punkt)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11455,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2de763aafa3c6775ff0430e8c3eacba6:l:sv",
+    "source": {
+      "other": "This algorithm calculates the upslope contributing area (catchment) for a single target coordinate point on a Digital Elevation Model (DEM).\n\nEach output raster cell value represents the percentage (0% to 100%) of surface flow originating at that cell that drains to or passes through the target point.\n\nSupported flow routing methods are:\n\n• Deterministic 8: Single-flow direction algorithm, routing 100% of flow to the steepest downslope neighbor (O'Callaghan & Mark 1984).\n• Deterministic Infinity: Continuous single-facet flow direction algorithm, routing flow along triangular facets using a 3×3 finite-difference aspect calculation (Tarboton 1997).\n• Multiple Flow Direction: Divergent flow distribution to all lower-elevation neighbors, weighted by slope and a configurable convergence exponent (Freeman 1991, Quinn et al. 1991).\n• Multiple Triangular Flow Direction: Advanced divergent routing utilizing 3D vector normal cross-products across triangular facets to distribute flow smoothly across complex terrain (Seibert & McGlynn 2007).\n• Multiple Maximum Downslope Gradient: Adaptive MFD variant scaling exponent weights dynamically based on the local maximum gradient (Qin et al. 2011).\n\nAn optional sink routes raster layer can be provided to explicitly override topographic flow and direct water through karst features, culverts, or artificial depressions.\n\nThis algorithm is a port of the SAGA 'Upslope Area' tool."
+    },
+    "target": {
+      "other": "Denna algoritm beräknar den uppströms bidragande arean (avrinningsområdet) för en enskild målpunkt i en digital höjdmodell (DEM).\n\nVärdet i varje utdata-rastercell motsvarar den andel (0 % till 100 %) av ytavrinningen från den cellen som rinner till eller passerar genom målpunkten.\n\nFöljande metoder för flödesstyrning stöds:\n\n• Deterministic 8: Algoritm för enkelriktat flöde som leder 100 % av flödet till den brantaste nedströmsgrannen (O'Callaghan & Mark 1984).\n• Deterministic Infinity: Algoritm för kontinuerligt enkelriktat flöde över triangulära ytor, där flödet styrs längs triangelytor med hjälp av en beräkning av expositionsriktning (aspect) baserad på finita differenser i ett 3×3-fönster (Tarboton 1997).\n• Multiple Flow Direction: Divergent flödesfördelning till alla grannar på lägre nivå, viktad utifrån lutning och en konfigurerbar konvergensexponent (Freeman 1991, Quinn et al. 1991).\n• Multiple Triangular Flow Direction: Avancerad divergent flödesstyrning som använder kryssprodukter av 3D-normalvektorer över triangelytor för att fördela flödet jämnt över komplex terräng (Seibert & McGlynn 2007).\n• Multiple Maximum Downslope Gradient: En adaptiv variant av MFD där exponentvikter skalas dynamiskt baserat på den lokala maximala lutningen (Qin et al. 2011).\n\nEtt valfritt rasterlager för flödesstyrning vid sänkor (sink routes) kan användas för att uttryckligen åsidosätta det topografiska flödet och leda vatten genom karstformationer, kulvertar eller konstgjorda sänkor.\n\nDenna algoritm är en portning av verktyget \"Upslope Area\" i SAGA."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11456,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4bd7902d30f3060a0e2f6de3d0322afd:l:sv",
+    "source": {
+      "other": "Target point"
+    },
+    "target": {
+      "other": "Målpunkt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11457,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:81c6c425a47032749c5c0e03bbad593d:l:sv",
+    "source": {
+      "other": "World coordinate point defining the target cell."
+    },
+    "target": {
+      "other": "Punkt i världskoordinater som anger målcellen."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11458,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:83b725402b32b438a473bfac8ee26531:l:sv",
+    "source": {
+      "other": "Upslope area (from layer)"
+    },
+    "target": {
+      "other": "Uppströmsområde (från lager)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11461,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e47d602931699f4b5bc3ce992154edd3:l:sv",
+    "source": {
+      "other": "Vector point layer containing target locations."
+    },
+    "target": {
+      "other": "Vektorlager med målpunkternas positioner."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11462,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ea2aa1b826a4dda03755cbe74eb2b5fb:l:sv",
+    "source": {
+      "other": "Input target point layer contains no valid point geometries."
+    },
+    "target": {
+      "other": "Indatalagret med målpunkter innehåller inga giltiga punktgeometrier."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11463,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:66d0d8db8dd3e4cfbc22e5ddf17d1e0f:l:sv",
+    "source": {
+      "other": "Add to Favorites"
+    },
+    "target": {
+      "other": "Lägg till i favoriter"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11464,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0ec317a4395af9d4a28ce6777b172c5b:l:sv",
+    "source": {
+      "other": "Remove from Favorites"
+    },
+    "target": {
+      "other": "Ta bort från favoriter"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11465,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:6d3041e13fc975a88df64b0f3229430a:l:sv",
+    "source": {
+      "other": "Edit Default Styles for Outputs…"
+    },
+    "target": {
+      "other": "Redigera standardstilar för utdata…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11466,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b10db541d61118a836999756a24e8e3f:l:sv",
+    "source": {
+      "other": "Create New Model…"
+    },
+    "target": {
+      "other": "Skapa ny modell…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11467,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b889f4162f9212d2c4cc341c97369627:l:sv",
+    "source": {
+      "other": "Tools"
+    },
+    "target": {
+      "other": "Verktyg"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11468,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:993d17972c26f79c5da78c3f200f59e5:l:sv",
+    "source": {
+      "other": "Open Existing Model…"
+    },
+    "target": {
+      "other": "Öppna befintlig modell…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11469,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:506e768e1689861c135fc8586c099efa:l:sv",
+    "source": {
+      "other": "Open Model"
+    },
+    "target": {
+      "other": "Öppna modell"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11471,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e1bf19f461c86b026e4ebd9d337a305a:l:sv",
+    "source": {
+      "other": "The selected model could not be loaded.\nSee the log for more information."
+    },
+    "target": {
+      "other": "Det gick inte att läsa in den valda modellen.\nSe loggen för mer information."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11472,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:3debd1b1ced6e269a9c39c348f5eaf3d:l:sv",
+    "source": {
+      "other": "Add Model to Toolbox…"
+    },
+    "target": {
+      "other": "Lägg till modell i verktygslåda…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11474,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e2c3cf18a5a7d4831c4d36798680b65e:l:sv",
+    "source": {
+      "other": "A model with the same name already exists."
+    },
+    "target": {
+      "other": "En modell med detta namn finns redan."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 11475,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a4648e39a357fb3363894472e563c315:l:sv",
+    "source": {
+      "other": "There is already a model file with the same file name. Overwrite?"
+    },
+    "target": {
+      "other": "En modellfil med detta filnamn finns redan. Skriv över?"
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
