@@ -21582,9 +21582,11 @@
     "source": {
       "other": "**source_crs** - an optional string or CRS object representing the source CRS of the points. By default the current layer's CRS is used."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "**source_crs** – en valfri sträng eller ett CRS-objekt som anger punkternas ursprungliga koordinatreferenssystem. Som standard används det aktuella lagrets CRS."
+    },
+    "readback": {
+      "other": "**source_crs** – valfri sträng eller ett CRS-objekt som anger punkternas koordinatreferenssystem. Som standard används det aktuella lagrets system."
     }
   },
   {
@@ -21592,9 +21594,11 @@
     "source": {
       "other": "**ellipsoid** - an optional string representing the acronym or the authority ID (e.g., 'EPSG:7030') of the ellipsoid on which the bearing should be measured. By default the current project's ellipsoid setting is used."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "**ellipsoid** – en valfri sträng som anger förkortningen eller auktoritets-ID:t (till exempel ”EPSG:7030”) för den ellipsoid på vilken bäringen ska mätas. Som standard används det aktuella projektets ellipsoidinställning."
+    },
+    "readback": {
+      "other": "**ellipsoid** – valfri sträng med ellipsoidens förkortning eller auktoritetsidentifierare (t.ex. EPSG:7030). Som standard används projektets inställning för ellipsoid."
     }
   },
   {
@@ -148219,6 +148223,138 @@
     },
     "readback": {
       "other": "Returnerar polygongeometrins area. Beräkningen görs alltid i planet i geometrins koordinatreferenssystem (SRS), och arean anges i systemets enheter. Funktionen $area använder däremot projektets inställningar för ellipsoid och areaenhet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:41afd50e58d984de49894f8a6911eb41:l:sv",
+    "source": {
+      "other": "``area(geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))'))`` → 8.0"
+    },
+    "old": {
+      "other": "``area(geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))'))`` → 8,0"
+    },
+    "readback": {
+      "other": "``area(geom_from_wkt('POLYGON((0 0, 4 0, 4 2, 0 2, 0 0))'))`` → 8.0"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:1de7126ff62b96b4fef01abd8f42acf0:l:sv",
+    "source": {
+      "other": "``degrees( azimuth( make_point(75, 100), make_point(25,45) ) )`` → 222.273689"
+    },
+    "old": {
+      "other": "``grader( azimut( make_point(75, 100), make_point(25,45) ) )`` → 222.273689"
+    },
+    "readback": {
+      "other": "``degrees( azimuth( make_point(75, 100), make_point(25,45) ) )`` → 222.273689"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:dee799c994196c730f808fc22913a099:l:sv",
+    "source": {
+      "other": "Returns the north-based azimuth as the angle in radians measured clockwise from the vertical on point_a to point_b."
+    },
+    "old": {
+      "other": "Returnerar den nordbaserade azimuten som vinkeln i radianer mätt medurs från vertikalen på punkt_a till punkt_b."
+    },
+    "readback": {
+      "other": "Returnerar azimuten som vinkeln i radianer från norr, mätt medurs från point_a mot point_b."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:93547f0fe7d29f9c8385c8ca1a8d70f0:l:sv",
+    "source": {
+      "other": "Returns the north-based bearing as the angle in radians measured clockwise on the ellipsoid from the vertical on point_a to point_b."
+    },
+    "old": {
+      "other": "Returnerar den nordbaserade bäringen som vinkeln i radianer mätt medurs på ellipsoiden från vertikalen på punkt_a till punkt_b."
+    },
+    "readback": {
+      "other": "Returnerar bäringen som vinkeln i radianer från norr, mätt medurs på ellipsoiden från point_a mot point_b."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d0bf05fa1d1d27ba4b1d57789d8096b7:l:sv",
+    "source": {
+      "other": "Returns the closure of the combinatorial boundary of the geometry (ie the topological boundary of the geometry). For instance, a polygon geometry will have a boundary consisting of the linestrings for each ring in the polygon. Some geometry types do not have a defined boundary, e.g., points or geometry collections, and will return NULL."
+    },
+    "old": {
+      "other": "Returnerar stängningen av geometrins kombinatoriska gräns (dvs. geometrins topologiska gräns). Till exempel kommer en polygongeometri att ha en gräns som består av linjestringarna för varje ring i polygonen. Vissa geometrityper har inte någon definierad gräns, t.ex. punkter eller geometrisamlingar, och returnerar NULL."
+    },
+    "readback": {
+      "other": "Returnerar slutningen av geometrins kombinatoriska rand, det vill säga dess topologiska rand. För en polygon består randen av linjestringarna för varje ring. Vissa geometrityper, till exempel punkter och geometrisamlingar, saknar definierad rand och ger NULL."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:48898819972e36d470d604b4859dcb1e:l:sv",
+    "source": {
+      "other": "Boundary (black dashed line) of the source polygon layer"
+    },
+    "old": {
+      "other": "Gräns (svart streckad linje) för källans polygonlager"
+    },
+    "readback": {
+      "other": "Rand (svart streckad linje) för källans polygonlager"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:30688acc78d1924b9d56a29415c63fdd:l:sv",
+    "source": {
+      "other": "Returns a geometry which represents the bounding box of an input geometry. Calculations are in the Spatial Reference System of this geometry."
+    },
+    "old": {
+      "other": "Returnerar en geometri som representerar begränsningsboxen för en indatageometri. Beräkningar görs i det spatiala referenssystemet för denna geometri."
+    },
+    "readback": {
+      "other": "Returnerar en geometri som motsvarar indatageometrins begränsningsruta. Beräkningarna görs i geometrins koordinatreferenssystem."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:42f8656832426c815c37c75aa6b8cd49:l:sv",
+    "source": {
+      "other": "``bounds(@geometry)`` → bounding box of the current feature's geometry"
+    },
+    "old": {
+      "other": "``bounds(@geometry)`` → avgränsningsbox för den aktuella funktionens geometri"
+    },
+    "readback": {
+      "other": "``bounds(@geometry)`` → begränsningsrutan för det aktuella objektets geometri"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:666066cfe9fb03531993e59a326b4e03:l:sv",
+    "source": {
+      "other": "Black lines represent the bounding boxes of each polygon feature"
+    },
+    "old": {
+      "other": "Svarta linjer representerar de avgränsande boxarna för varje polygonfunktion"
+    },
+    "readback": {
+      "other": "Svarta linjer visar begränsningsrutorna för varje polygonobjekt"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:94f6d15b5759f33b237c2f551788b454:l:sv",
+    "source": {
+      "other": "Returns the height of the bounding box of a geometry. Calculations are in the Spatial Reference System of this geometry."
+    },
+    "old": {
+      "other": "Returnerar höjden på den avgränsande boxen för en geometri. Beräkningar görs i geometrins spatiala referenssystem."
+    },
+    "readback": {
+      "other": "Returnerar höjden på geometrins begränsningsruta. Beräkningarna görs i geometrins koordinatreferenssystem."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:3dfbb32a20289b4275fd5bfebe022a90:l:sv",
+    "source": {
+      "other": "``bounds_height(@geometry)`` → height of bounding box of the current feature's geometry"
+    },
+    "old": {
+      "other": "``bounds_height(@geometry)`` → höjden på begränsningsrutan för den aktuella funktionens geometri"
+    },
+    "readback": {
+      "other": "``bounds_height(@geometry)`` → höjden på begränsningsrutan för det aktuella objektets geometri"
     }
   }
 ]
