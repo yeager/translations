@@ -1,0 +1,99 @@
+{
+  "scope": "Automated raw reference integrity check across eight Lokalise projects; no linguistic re-review",
+  "snapshot": "2026-12-27",
+  "counts": {
+    "haa": {
+      "keys": 1702,
+      "source_references": 0,
+      "target_references": 5
+    },
+    "hac": {
+      "keys": 81751,
+      "archived_keys": 20,
+      "source_references": 24909,
+      "target_references": 25133
+    },
+    "haf": {
+      "keys": 13473,
+      "source_references": 1995,
+      "target_references": 2087
+    },
+    "hai": {
+      "keys": 9923,
+      "archived_keys": 34,
+      "source_references": 1,
+      "target_references": 9,
+      "target_cross_project": 6
+    },
+    "mad": {
+      "keys": 180,
+      "archived_keys": 2,
+      "source_references": 0,
+      "target_references": 0
+    },
+    "maf": {
+      "keys": 4090,
+      "source_references": 0,
+      "target_references": 0
+    },
+    "mam": {
+      "keys": 775,
+      "source_references": 0,
+      "target_references": 0
+    },
+    "mas": {
+      "keys": 3716,
+      "source_references": 0,
+      "target_references": 0
+    }
+  },
+  "findings": [
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::118",
+      "side": "source",
+      "issue": "missing",
+      "token": "[%key:component::miele::entity::sensor::plate::state::117%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::118",
+      "issue": "different_destinations",
+      "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::217",
+      "side": "source",
+      "issue": "missing",
+      "token": "[%key:component::miele::entity::sensor::plate::state::117%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::217",
+      "issue": "different_destinations",
+      "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost_2%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::220",
+      "side": "source",
+      "issue": "missing",
+      "token": "[%key:component::miele::entity::sensor::plate::state::110%]"
+    },
+    {
+      "project": "hac",
+      "key": "component::miele::entity::sensor::plate::state:::220",
+      "issue": "different_destinations",
+      "source": "[%key:component::miele::entity::sensor::plate::state::110%]",
+      "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_warming%]"
+    }
+  ],
+  "assessment": "Three known Miele source references have missing legacy numeric targets. Swedish named targets remain as documented in tools/l10n-reference-check/README.md. No translation changes made.",
+  "tests": {
+    "reference-check": "22 passed",
+    "l10n-lint": "456 passed"
+  }
+}
