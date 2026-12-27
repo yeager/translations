@@ -1,0 +1,72 @@
+Behandla detta ID som ett lösenord: håll det hemligt och gör det svårt att gissa.
+Endast tillgänglig från det lokala nätverket
+Valfritt tillstånd (ignorerar attributförändringar)
+När ett MQTT-meddelande har tagits emot
+När solen går ner{hasDuration, select,
+true { förskjutet med {duration}}
+other {}
+}
+När solen går upp{hasDuration, select,
+true { förskjutet med {duration}}
+other {}
+}
+När en mall ändras från falskt till sant{hasDuration, select, 
+ true { i {duration}} 
+ other {}
+ }
+När en webhook-nyttolast har tagits emot
+Är du säker på att du vill radera denna mening?
+Du bör inte använda skiljetecken i din mening
+När en beständig avisering uppdateras
+Utlöses när något händer med en enhet. Bra sätt att börja.
+Utlöses när en kalenderhändelse börjar eller slutar.
+Utlöses när en händelse tas emot (händelser är en byggsten som används i Home Assistant).
+Utlöses när tillståndet för en entitet (eller attribut) ändras.
+Utlöses när Home Assistant startar eller stängs av.
+Utlöses när det numeriska värdet för en entitets tillstånd (eller ett attributvärde) passerar ett angivet tröskelvärde.
+Utlöses när en beständig avisering läggs till eller tas bort.
+Utlöses när solen går ner eller upp.
+Utlöses när Assist matchar en mening från en röstassistent.
+Utlöses när en tagg skannas (taggar skapas vanligtvis i Companion-appen).
+Utlöses när en mall utvärderas till sant.
+Utlöses vid en specifik tidpunkt eller på ett specifikt datum.
+Utlöses regelbundet, med ett definierat intervall.
+Utlöses när Home Assistant tar emot en webbförfrågan till en webhook-slutpunkt.
+Utlöses när någon (eller något) går in i eller lämnar en zon.
+Utlös {secondsChoice, select, 
+ every {varje sekund av }
+ every_interval {varje {seconds} sekunder av }
+ on_the_xth {på den {secondsWithOrdinal} sekunden av }
+ other {}
+ } {minutesChoice, select,
+ every {varje minut av }
+ every_interval {varje {minutes} minuter av }
+ has_seconds {den {minutesWithOrdinal} minuten av }
+ on_the_xth {på den {minutesWithOrdinal} minuten av }
+ other {}
+ } {hoursChoice, select,
+ every {varje timme}
+ every_interval {varje {hours} timmar}
+ has_seconds_or_minutes {den {hoursWithOrdinal} timmen}
+ on_the_xth {på den {hoursWithOrdinal} timmen}
+ other {}
+ }
+{part, selectordinal, 
+one {#:a}
+two {#:a}
+few {#:e}
+other {#:e}
+}
+När{offsetChoice, select, 
+ before { det är {offset} före}
+ after { det är {offset} efter}
+ other {}
+} en kalenderhändelse{eventChoice, select, 
+ start { börjar}
+ end { slutar}
+ other { börjar eller slutar}
+}{hasCalendar, select, 
+ true { i {calendar}}
+ other {}
+}
+Lägg till "/" före värdet för att matcha när värdet är delbart med det talet. Använd "*" för att matcha alla värden.
