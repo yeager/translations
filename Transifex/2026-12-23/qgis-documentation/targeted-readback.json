@@ -202604,5 +202604,157 @@
     "readback": {
       "other": "Välj åtgärdens :guilabel:`Type` och ange ett beskrivande namn. Själva åtgärden måste innehålla namnet på det program som ska köras när åtgärden anropas. Du kan lägga till ett eller flera attributfältsvärden som argument till programmet. När åtgärden anropas ersätts varje följd av tecken som börjar med ``%`` och följs av ett fältnamn med det fältets värde. Specialtecknen ``%%`` ersätts med värdet i det fält som valdes i identifieringsresultaten eller attributtabellen (se :ref:`using_actions`). Dubbla citationstecken kan användas för att gruppera text till ett enda argument för programmet, skriptet eller kommandot. Dubbla citationstecken ignoreras om de föregås av ett omvänt snedstreck."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:28e9359fce8b62edf97098eef810b743:l:sv",
+    "source": {
+      "other": ":guilabel:`Layer`: action is available in the action button in the attribute table toolbar. Be aware that this type of action involves the entire layer and not the single features."
+    },
+    "old": {
+      "other": ":guilabel:`Layer`: åtgärd är tillgänglig via åtgärdsknappen i attributtabellens verktygsfält. Tänk på att den här typen av åtgärd omfattar hela lagret och inte de enskilda funktionerna."
+    },
+    "readback": {
+      "other": ":guilabel:`Layer`: åtgärden är tillgänglig via åtgärdsknappen i attributtabellens verktygsfält. Den gäller hela lagret och inte enskilda geoobjekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:caebd591c67469826e1dc1905b602c06:l:sv",
+    "source": {
+      "other": "If you have field names that are substrings of other field names (e.g., ``col1`` and ``col10``), you should indicate that by surrounding the field name (and the \\% character) with square brackets (e.g., ``[%col10]``). This will prevent the ``%col10`` field name from being mistaken for the ``%col1`` field name with a ``0`` on the end. The brackets will be removed by QGIS when it substitutes in the value of the field. If you want the substituted field to be surrounded by square brackets, use a second set like this: ``[[%col10]]``."
+    },
+    "old": {
+      "other": "Om du har fältnamn som är delsträngar av andra fältnamn (t.ex. ``col1`` och ``col10``), bör du ange detta genom att omge fältnamnet (och tecknet `% c) med hakparenteser (t.ex. ``[%col10]``). Detta förhindrar att fältnamnet ``%col10`` misstas för fältnamnet ``%col1`` med ett ``0`` i slutet. Parenteserna kommer att tas bort av QGIS när fältets värde ersätts. Om du vill att det ersatta fältet ska omges av hakparenteser använder du en andra uppsättning så här: ``[[%col10]]``."
+    },
+    "readback": {
+      "other": "Om ett fältnamn är en del av ett annat (t.ex. ``col1`` och ``col10``) bör du omge fältnamnet och procenttecknet med hakparenteser (t.ex. ``[%col10]``). Då förväxlas inte ``%col10`` med ``%col1`` följt av en ``0``. QGIS tar bort hakparenteserna när fältvärdet sätts in. Om du vill behålla hakparenteser runt värdet använder du ytterligare ett par så här: ``[[%col10]]``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:f76421ac116199d29a2b50f261b9f5ce:l:sv",
+    "source": {
+      "other": "``konqueror https://www.google.com/search?q=%name``"
+    },
+    "old": {},
+    "readback": {
+      "other": "``konqueror https://www.google.com/search?q=%name``"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:c6b8c6b268d6fc67d472d4199dc672fe:l:sv",
+    "source": {
+      "other": "In the first example, the web browser konqueror is invoked and passed a URL to open. The URL performs a Google search on the value of the ``name`` field from our vector layer. Note that the application or script called by the action must be in the path, or you must provide the full path. To be certain, we could rewrite the first example as: ``/opt/kde3/bin/konqueror https://www.google.com/search?q=%name``. This will ensure that the konqueror application will be executed when the action is invoked."
+    },
+    "old": {},
+    "readback": {
+      "other": "I det första exemplet startas webbläsaren Konqueror och får en URL att öppna. URL:en gör en Google-sökning på värdet i vektorlagrets fält ``name``. Programmet eller skriptet som åtgärden anropar måste finnas i sökvägen, annars måste du ange hela sökvägen. För att vara säker kan vi skriva om det första exemplet så här: ``/opt/kde3/bin/konqueror https://www.google.com/search?q=%name``. Då körs Konqueror när åtgärden anropas."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:0b5c778dfb15cf0303db3669165baa43:l:sv",
+    "source": {
+      "other": "The second example uses the \\%\\% notation, which does not rely on a particular field for its value. When the action is invoked, the \\%\\% will be replaced by the value of the selected field in the identify results or attribute table."
+    },
+    "old": {
+      "other": "I det andra exemplet används funktionen \\%\\% notation, som inte är beroende av ett visst fält för sitt värde. När åtgärden aktiveras ersätts \\%\\% med värdet för det valda fältet i tabellen för identifieringsresultat eller attribut."
+    },
+    "readback": {
+      "other": "I det andra exemplet används notationen \\\\%\\\\%, vars värde inte är beroende av ett visst fält. När åtgärden anropas ersätts \\\\%\\\\% med värdet i det valda fältet i identifieringsresultaten eller attributtabellen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:932f65dc8a809cb3a2cbfc4b1da4b419:l:sv",
+    "source": {
+      "other": "QGIS allows you to duplicate existing actions. To duplicate an attribute action, open the vector :guilabel:`Layer Properties` dialog and click on the :guilabel:`Actions` tab. In the :guilabel:`Actions` tab, click the |duplicateLayout| :sup:`Duplicate an action` to open the :guilabel:`Duplicate Action` dialog. You must have selected at least one existing action in order to create a duplicate."
+    },
+    "old": {
+      "other": "I QGIS kan du duplicera befintliga åtgärder. För att duplicera en attributåtgärd öppnar du dialogen vector :guilabel:`Lageregenskaper` och klickar på fliken :guilabel:`Actions`. På fliken :guilabel:`Actions` klickar du på |duplicateLayout| :sup:`Duplicera en åtgärd` för att öppna dialogrutan :guilabel:`Duplicera åtgärd`. Du måste ha valt minst en befintlig åtgärd för att kunna skapa en kopia."
+    },
+    "readback": {
+      "other": "I QGIS kan du duplicera befintliga åtgärder. Öppna dialogrutan :guilabel:`Layer Properties` för vektorlagret och klicka på fliken :guilabel:`Actions`. Klicka där på |duplicateLayout| :sup:`Duplicate an action` för att öppna dialogrutan :guilabel:`Duplicate Action`. Du måste ha valt minst en befintlig åtgärd för att skapa en kopia."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:ea1b1c1bb3228bfcc5d675bc2a060405:l:sv",
+    "source": {
+      "other": "when right-clicking a feature with the |identify| :sup:`Identify Features` tool (see :ref:`identify` for more information);"
+    },
+    "old": {
+      "other": "när du högerklickar på en funktion med verktyget |identify| :sup:`Identify Features` (se :ref:`identify` för mer information);"
+    },
+    "readback": {
+      "other": "när du högerklickar på ett geoobjekt med verktyget |identify| :sup:`Identify Features` (se :ref:`identify` för mer information);"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:7467722dbdb3917162153e419d6f48d6:l:sv",
+    "source": {
+      "other": "as items of an :guilabel:`Actions` column in the :guilabel:`Attribute Table` dialog."
+    },
+    "old": {
+      "other": "som objekt i kolumnen :guilabel:`Actions` i dialogrutan :guilabel:`Attributtabell`."
+    },
+    "readback": {
+      "other": "som poster i kolumnen :guilabel:`Actions` i dialogrutan :guilabel:`Attribute Table`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:022400344fa9c1f95e961486dfacddac:l:sv",
+    "source": {
+      "other": "Here is another example that pulls data out of a vector layer and inserts it into a file using bash and the ``echo`` command (so it will only work on |nix| or perhaps |osx|). The layer in question has fields for a species name ``taxon_name``, latitude ``lat`` and longitude ``long``. We would like to be able to make a spatial selection of localities and export these field values to a text file for the selected record (shown in yellow in the QGIS map area). Here is the action to achieve this:"
+    },
+    "old": {
+      "other": "Här är ett annat exempel som hämtar data från ett vektorlager och infogar dem i en fil med hjälp av bash och kommandot ``echo`` (så det fungerar bara på |nix| eller kanske |osx|). Lagret i fråga har fält för ett artnamn ``taxon_name``, latitud ``lat`` och longitud ``long``. Vi skulle vilja kunna göra ett spatialt urval av lokaler och exportera dessa fältvärden till en textfil för den valda posten (visas i gult i QGIS-kartområdet). Här är åtgärden för att uppnå detta:"
+    },
+    "readback": {
+      "other": "Här är ett annat exempel som hämtar data från ett vektorlager och skriver dem till en fil med bash och kommandot ``echo`` (det fungerar därför bara på |nix| eller möjligen |osx|). Lagret har fält för artnamn ``taxon_name``, latitud ``lat`` och longitud ``long``. Vi vill kunna göra ett geografiskt urval av lokaler och exportera fältvärdena för den valda posten (gulmarkerad på QGIS-kartan) till en textfil. Följande åtgärd gör detta:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:843d1f9ea8262fbc8464d5eccc9c3128:l:sv",
+    "source": {
+      "other": "After selecting a few localities and running the action on each one, opening the output file will show something like this:"
+    },
+    "old": {
+      "other": "Efter att ha valt några platser och kört åtgärden på var och en av dem, kommer utdatafilen att visa något liknande detta:"
+    },
+    "readback": {
+      "other": "När du har valt några lokaler och kört åtgärden för var och en visas något i stil med följande när du öppnar utdatafilen:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:4b6d1a8f158d4e089a76ba329ca9eae2:l:sv",
+    "source": {
+      "other": "As an exercise, we can create an action that does a Google search on the ``lakes`` layer. First, we need to determine the URL required to perform a search on a keyword. This is easily done by just going to Google and doing a simple search, then grabbing the URL from the address bar in your browser. From this little effort, we see that the format is https://www.google.com/search?q=QGIS, where ``QGIS`` is the search term. Armed with this information, we can proceed:"
+    },
+    "old": {
+      "other": "Som en övning kan vi skapa en åtgärd som gör en Google-sökning på lagret ``lakes``. Först måste vi bestämma den URL som krävs för att utföra en sökning på ett nyckelord. Detta görs enkelt genom att bara gå till Google och göra en enkel sökning och sedan ta tag i URL: en från adressfältet i din webbläsare. Från denna lilla ansträngning ser vi att formatet är https://www.google.com/search?q=QGIS, där ``QGIS`` är söktermen. Med denna information kan vi gå vidare:"
+    },
+    "readback": {
+      "other": "Som övning kan vi skapa en åtgärd som gör en Google-sökning på lagret ``lakes``. Först behöver vi hitta den URL som krävs för en sökning på ett sökord. Gör en enkel sökning på Google och kopiera URL:en från webbläsarens adressfält. Formatet är https://www.google.com/search?q=QGIS, där ``QGIS`` är sökordet. Nu kan vi gå vidare:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:db259fb940bc193bf8c6c4382969ba78:l:sv",
+    "source": {
+      "other": "Open the :guilabel:`Layer Properties` dialog by double-clicking on the layer in the legend, or right-click and choose :menuselection:`Properties` from the pop-up menu."
+    },
+    "old": {
+      "other": "Öppna dialogrutan :guilabel:`Lageregenskaper` genom att dubbelklicka på lagret i teckenförklaringen eller högerklicka och välj :menuselection:`Egenskaper` från popup-menyn."
+    },
+    "readback": {
+      "other": "Öppna dialogrutan :guilabel:`Layer Properties` genom att dubbelklicka på lagret i teckenförklaringen eller högerklicka och välja :menuselection:`Properties` på popupmenyn."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:fce207e501c8022aeb9ba838f94aaed7:s:a051416ab915e9aac3f1be8413aaa07c:l:sv",
+    "source": {
+      "other": "Additionally you can add a :guilabel:`Short Name` or even an :guilabel:`Icon`."
+    },
+    "old": {
+      "other": "Dessutom kan du lägga till ett :guilabel:`Kort namn` eller till och med en :guilabel:`Icon`."
+    },
+    "readback": {
+      "other": "Du kan också lägga till ett :guilabel:`Short Name` eller en :guilabel:`Icon`."
+    }
   }
 ]
