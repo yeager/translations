@@ -72373,5 +72373,463 @@
       "other": "Längsta gräns"
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6201,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:59b83fc4eb8e6f59d3d35b7657c0b0d0:l:sv",
+    "source": {
+      "other": "Cleans a coverage of polygon features to fix cases where the geometries do not exactly align."
+    },
+    "old": {
+      "other": "Rensar en täckning med polygonobjekt för att åtgärda fall där geometrierna inte är exakt justerade."
+    },
+    "readback": {
+      "other": "Rensar ett polygonlager med täckning för att rätta fall där geometrierna inte sammanfaller exakt."
+    }
+  },
+  {
+    "index": 6202,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:12108ad7bdb27252b31f713840033340:l:sv",
+    "source": {
+      "other": "This algorithm operates on a coverage (represented as a list of polygon features) to fix cases where the geometry does not in fact exactly match, repairing small overlaps and gaps to restore a valid topological coverage.\n\nIt uses a combination of snapping and gap/overlap merging. Snapping to nearby vertices and line segments improves noding robustness and eliminates small errors. If the snapping distance is not specified, an automatic distance based on the data extent is used. A distance of 0 disables snapping.\n\nGaps and holes that are narrower than the Maximum Gap Width are merged with an adjacent polygon. Gaps which are not fully enclosed ('inlets') are not removed.\n\nWhen repairing overlaps and gaps, the Overlap Merge Strategy determines which adjacent polygon the problematic area is merged into (e.g., merging with the polygon that shares the longest border, or the one with the maximum/minimum area).\n\nPolygons that have collapsed during cleaning will be returned as empty polygons."
+    },
+    "old": {
+      "other": "Den här algoritmen arbetar med en täckning (representerad som en lista med polygonobjekt) för att åtgärda fall där geometrierna inte sammanfaller exakt. Små överlappningar och mellanrum repareras för att återställa en giltig topologisk täckning.\n\nDen använder en kombination av snäppning samt sammanslagning av mellanrum och överlappningar. Snäppning till närliggande hörn och linjesegment förbättrar nodningsrobustheten och eliminerar små fel. Om snäppningsavståndet inte anges används ett automatiskt avstånd baserat på datautsträckningen. Ett avstånd på 0 inaktiverar snäppning.\n\nMellanrum och hål som är smalare än maximal bredd på mellanrum slås samman med en angränsande polygon. Mellanrum som inte är helt inneslutna ('inlopp') tas inte bort.\n\nVid reparation av överlappningar och mellanrum avgör strategin för sammanslagning av överlappningar vilken angränsande polygon det problematiska området ska slås samman med, till exempel polygonen som delar den längsta gränsen eller den med största/minsta area.\n\nPolygoner som har kollapsat under rensningen returneras som tomma polygoner."
+    },
+    "readback": {
+      "other": "Den här algoritmen arbetar med en täckning (en lista med polygonobjekt) och rättar små överlappningar och mellanrum där geometrierna inte matchar exakt för att återställa en giltig topologisk täckning.\n\nDen kombinerar snäppning med sammanslagning av mellanrum och överlappningar. Snäppning till närliggande brytpunkter och linjesegment gör nodningen robustare och eliminerar små fel. Om snäppningsavståndet inte anges används ett automatiskt avstånd utifrån datas utsträckning. Avståndet 0 stänger av snäppning.\n\nMellanrum och hål som är smalare än den största tillåtna bredden slås samman med en angränsande polygon. Mellanrum som inte är helt inneslutna (”inlopp”) tas inte bort.\n\nNär överlappningar och mellanrum rättas avgör strategin för sammanslagning av överlappningar vilken angränsande polygon området ska slås samman med, till exempel den med längst gemensam gräns eller störst eller minst area.\n\nPolygoner som har kollapsat vid rensningen returneras som tomma polygoner."
+    }
+  },
+  {
+    "index": 6207,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c2f37cccade501510484a4fa96db9ad5:l:sv",
+    "source": {
+      "other": "This algorithm removes duplicate vertices from features, wherever removing the vertices does not result in a degenerate geometry.\n\nThe tolerance parameter specifies the tolerance for coordinates when determining whether vertices are identical.\n\nBy default, z values are not considered when detecting duplicate vertices. E.g. two vertices with the same x and y coordinate but different z values will still be considered duplicate and one will be removed. If the Use Z Value parameter is true, then the z values are also tested and vertices with the same x and y but different z will be maintained.\n\nNote that duplicate vertices are not tested between different parts of a multipart geometry. E.g. a multipoint geometry with overlapping points will not be changed by this method."
+    },
+    "old": {
+      "other": "Detta algoritm tar bort duplicerade noder från objekt, där detta inte innebär en degenerering av geometrin.\n\nToleransparametern anger toleransen för koordinater när det fastställs om noder är identiska.\n\nSom standard, tas inte hänsyn till z-värden när detektering av duplicerade geometrier utförs. M.a.o. två noder med samma z och y koordinat men olika z värde kommer att anses vara duplicerade och en kommer att tas bort. Om Använd Z Värde parametern är sann, så kommer även z värden att testas och noder med samma x och y men olika z kommer att vara kvar.\n\nNotera att duplicerade noder inte testas mellan olika delar av en multipartgeometri. M.a.o. en multipunktgeometri med överlappande punkter kommer inte att ändras med denna metod. "
+    },
+    "readback": {
+      "other": "Den här algoritmen tar bort duplicerade brytpunkter från objekt när det kan göras utan att geometrin blir degenererad.\n\nToleransparametern anger koordinattoleransen vid jämförelse av brytpunkter.\n\nSom standard beaktas inte Z-värden när duplicerade brytpunkter identifieras. Två brytpunkter med samma X- och Y-koordinater men olika Z-värden betraktas alltså som dubbletter och en av dem tas bort. Om parametern ”Använd Z-värde” är aktiverad jämförs även Z-värdena. Brytpunkter med samma X och Y men olika Z behålls då.\n\nDubbletter söks inte mellan olika delar av en flerdelad geometri. En multipunktgeometri med överlappande punkter ändras till exempel inte av metoden."
+    }
+  },
+  {
+    "index": 6210,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7661cbe84ee4712fb6dde11343f5df45:l:sv",
+    "source": {
+      "other": "This algorithm calculates the pole of inaccessibility for a polygon layer, which is the most distant internal point from the boundary of the surface. This algorithm uses the 'polylabel' algorithm (Vladimir Agafonkin, 2016), which is an iterative approach guaranteed to find the true pole of inaccessibility within a specified tolerance (in layer units). More precise tolerances require more iterations and will take longer to calculate."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar den approximativa otillgänglighetspolen för ett polygonlager, som är den mest avlägsna interna punkten från ytans gränslinje. Algoritmen använder algoritmen 'polylabel' (Vladimir Agafonkin, 2016), som är en iterativ metod för att garanterat hitta den sanna otillgänglighetspolen inom en angiven tolerans (i lagrets enheter). Mer precisa toleranser kräver fler interationer och tar längre tid att beräkna."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar otillgänglighetspolen för ett polygonlager, det vill säga den inre punkt som ligger längst från ytans gräns. Algoritmen använder ”polylabel” (Vladimir Agafonkin, 2016), en iterativ metod som garanterar att den sanna otillgänglighetspolen hittas inom angiven tolerans i lagrets enheter. Snävare toleranser kräver fler iterationer och längre beräkningstid."
+    }
+  },
+  {
+    "index": 6212,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b95f0870b857bdba57bc833558cbc790:l:sv",
+    "source": {
+      "other": "Creates a point layer with features representing the most distant internal point from the boundary of the surface for a polygon layer."
+    },
+    "old": {
+      "other": "Skapar ett punktlager med objekt som representerar den mest avlägsna interna punkten från begränsningen av ytan för ett polygonlager."
+    },
+    "readback": {
+      "other": "Skapar ett punktlager med objekt som representerar den inre punkt som ligger längst från ytans gräns för varje polygon."
+    }
+  },
+  {
+    "index": 6215,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7f431e531f0692a49ef5614b2ece0940:l:sv",
+    "source": {
+      "other": "This algorithm creates a polygon layer with the Delaunay triangulation corresponding to a points layer."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett polygonlager med Delaunay triangulering motsvarande ett punktlager."
+    },
+    "readback": {
+      "other": "Den här algoritmen skapar ett polygonlager med Delaunaytrianguleringen för ett punktlager."
+    }
+  },
+  {
+    "index": 6216,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8aa43472ee37f3e785414d8f9e4607cf:l:sv",
+    "source": {
+      "other": "Creates a polygon layer with the Delaunay triangulation corresponding to a points layer."
+    },
+    "old": {
+      "other": "Skapar ett polygonlager med Delaunay triangulering motsvarande ett punktlager."
+    },
+    "readback": {
+      "other": "Skapar ett polygonlager med Delaunaytrianguleringen för ett punktlager."
+    }
+  },
+  {
+    "index": 6228,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:912ed59a4264844af97144512411696b:l:sv",
+    "source": {
+      "other": "Minimum angle (in degrees)"
+    },
+    "old": {
+      "other": "Mista vinkel (i grader)"
+    },
+    "readback": {
+      "other": "Minsta vinkel (i grader)"
+    }
+  },
+  {
+    "index": 6231,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7a889f8c834b22ff6d0e785dbaddfe9e:l:sv",
+    "source": {
+      "other": "The \"Tolerance\" advanced parameter defines the numerical precision of geometric operations, given as an integer n, meaning that any difference smaller than 10⁻ⁿ (in map units) is considered zero."
+    },
+    "old": {
+      "other": "Den avancerade parametern \"Tolerans\" definierar den numeriska precisionen för geometriska operationer, angiven som ett heltal n. Det innebär att en skillnad mindre än  10⁻ⁿ (i kartenheter) betraktas som noll."
+    },
+    "readback": {
+      "other": "Den avancerade parametern ”Tolerans” anger den numeriska precisionen för geometriska operationer som ett heltal n. Skillnader mindre än 10⁻ⁿ i kartenheter betraktas som noll."
+    }
+  },
+  {
+    "index": 6196,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:29336df3a8a7d6900303fd18901ff1f7:l:sv",
+    "source": {
+      "other": "Maximum area"
+    },
+    "target": {
+      "other": "Största area"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6197,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:6a40d2f4ef30539e918385660bf00f21:l:sv",
+    "source": {
+      "other": "Minimum area"
+    },
+    "target": {
+      "other": "Minsta area"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6198,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:15bc4684ddbac546d1d0d3bd9bbda943:l:sv",
+    "source": {
+      "other": "Minimum index"
+    },
+    "target": {
+      "other": "Lägsta index"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6199,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b584c6976d9b3d58688ba8471c3adc6b:l:sv",
+    "source": {
+      "other": "Determines the strategy used to merge gaps with adjacent polygons. Strategies include merging with the polygon sharing the longest border, the polygon with the maximum or minimum area, or the first encountered polygon (Minimum Index)."
+    },
+    "target": {
+      "other": "Anger vilken strategi som används för att slå samman mellanrum med angränsande polygoner. Strategierna omfattar sammanslagning med polygonen som delar den längsta gränsen, polygonen med största eller minsta area eller den första påträffade polygonen (lägsta index)."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6200,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:be65f7f69373e3b5d40dcaa74be8e1a3:l:sv",
+    "source": {
+      "other": "Cleaned"
+    },
+    "target": {
+      "other": "Rensat resultat"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6203,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:21788265033c2779328463e3d08888ef:l:sv",
+    "source": {
+      "other": "This algorithm requires a QGIS build based on GEOS 3.14 or later"
+    },
+    "target": {
+      "other": "Den här algoritmen kräver en QGIS-version baserad på GEOS 3.14 eller senare"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6204,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:058a00b438505b869c95e5f356497f25:l:sv",
+    "source": {
+      "other": "Cleaning coverage"
+    },
+    "target": {
+      "other": "Rensar täckning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6205,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2cbe7e8bd6405ecba99ebb1775179dd3:l:sv",
+    "source": {
+      "other": "No geometry was returned for cleaned coverage"
+    },
+    "target": {
+      "other": "Ingen geometri returnerades för den rensade täckningen"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6206,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:11c9f05765a7447acca43c040033928d:l:sv",
+    "source": {
+      "other": "Remove duplicate vertices"
+    },
+    "target": {
+      "other": "Ta bort brytpunktsdubletter"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6208,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:00e832d4b29576b2a23d0d226142ab67:l:sv",
+    "source": {
+      "other": "Pole of inaccessibility"
+    },
+    "target": {
+      "other": "Otillgänglighetspol"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6209,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:5ae710b28fe57b115cf4eaa793a9d21c:l:sv",
+    "source": {
+      "other": "furthest,point,distant,extreme,maximum,centroid,center,centre"
+    },
+    "target": {
+      "other": "mest,avlägsna,punkt,extrem,maximum,centroid,centrum"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6211,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:f5503b07926742083f3d0d291893ca54:l:sv",
+    "source": {
+      "other": "The distance from the calculated pole to the polygon boundary will be stored as a new attribute in the output layer."
+    },
+    "target": {
+      "other": "Avståndet från den beräknade polen till polygonens gränslinje kommer att sparas i ett nytt attribut i utdatalagret."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6213,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8d4643bbb31b2af34963b2828b356750:l:sv",
+    "source": {
+      "other": "Sets/specifies the tolerance for the calculation."
+    },
+    "target": {
+      "other": "Anger toleransen för beräkningen."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6214,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:73fa1844ad027ae613279bcec9766ae8:l:sv",
+    "source": {
+      "other": "delaunay,triangulation,polygons,voronoi"
+    },
+    "target": {
+      "other": "delaunay,triangulering,polygoner,voronoi"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6217,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d10370cb588a12f4a9c3cb188e9d24be:l:sv",
+    "source": {
+      "other": "Specifies whether fields storing involved point features ID should be added to the output. If False, an id field is used to identify the polygons."
+    },
+    "target": {
+      "other": "Anger om fält med de berörda punktobjektens ID ska läggas till i utdata. Om alternativet är avstängt används ett ID-fält för att identifiera polygonerna."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6218,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:6a4c1d3e269a345c637663722fbb502a:l:sv",
+    "source": {
+      "other": "Simplify coverage"
+    },
+    "target": {
+      "other": "Förenkla täckningslager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6219,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c8547af45f7c8d87f8c144b064671626:l:sv",
+    "source": {
+      "other": "topological,boundary"
+    },
+    "target": {
+      "other": "topologisk,gräns"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6220,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fbcac639339e0f0ba86d448939737b81:l:sv",
+    "source": {
+      "other": "Vector coverage"
+    },
+    "target": {
+      "other": "Vektortäckningslager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6221,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:329964156a41c1b2af9c447571be17b1:l:sv",
+    "source": {
+      "other": "check,geometry,angle"
+    },
+    "target": {
+      "other": "kontrollera,geometri,vinkel"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6222,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:67cd79934d087916ccb6232f973340b3:l:sv",
+    "source": {
+      "other": "Check geometry"
+    },
+    "target": {
+      "other": "Kontrollera geometri"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6223,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1af2d2cfa3cbcada978c86026e2a9e40:l:sv",
+    "source": {
+      "other": "Unique feature identifier"
+    },
+    "target": {
+      "other": "Unik objektidentifierare"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6224,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a55774e1b02fad7e1f3591e8f9637910:l:sv",
+    "source": {
+      "other": "Error layer"
+    },
+    "target": {
+      "other": "Fellager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6225,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ff1d14a81f22a8e6f24d7800bb14d19f:l:sv",
+    "source": {
+      "other": "Small angles"
+    },
+    "target": {
+      "other": "Små vinklar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6226,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2abe7d67be7616987f926fa5e15694fb:l:sv",
+    "source": {
+      "other": "Detects angles smaller than a given angle."
+    },
+    "target": {
+      "other": "Detekterar vinklar mindre än en angiven vinkel."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6227,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:efd5fff659d31e3afe8ce68e0031f16f:l:sv",
+    "source": {
+      "other": "This algorithm checks the angles of line or polygon geometries.\nAngles below the minimum angle are errors."
+    },
+    "target": {
+      "other": "Denna algoritm kontrollerar vinklar på linje- eller polygongeometrier.\nVinkar under den minsta vinkeln är fel."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6229,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0baba2b5d6622c8577972297eeded31e:l:sv",
+    "source": {
+      "other": "Small angle errors"
+    },
+    "target": {
+      "other": "Fel för små vinklar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6230,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:85706c5c0baa1b221407156d1e586dc3:l:sv",
+    "source": {
+      "other": "Tolerance"
+    },
+    "target": {
+      "other": "Tolerans"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6232,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8bda214bc1b732374a1adfe18ec26357:l:sv",
+    "source": {
+      "other": "Missing field %1 in input layer"
+    },
+    "target": {
+      "other": "Saknat fält %1 i indatalager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6233,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ffc6a801464b47c487a3bbaa36085cb4:l:sv",
+    "source": {
+      "other": "Preparing features…"
+    },
+    "target": {
+      "other": "Förbereder objekt…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6234,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b7cf89b632216e435b649b6ac5f027d6:l:sv",
+    "source": {
+      "other": "Collecting errors…"
+    },
+    "target": {
+      "other": "Samlar fel…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 6235,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b8cd7e051ce3366eaa4c40fe684b6351:l:sv",
+    "source": {
+      "other": "Errors collected successfully."
+    },
+    "target": {
+      "other": "Felen samlades in."
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
