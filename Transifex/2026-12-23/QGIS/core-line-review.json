@@ -552556,5 +552556,715 @@
       "other": "kontrollera,geometri,skärning"
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47316,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:85374f8e0b3f1c4240bfae08f1a04b3d:l:sv",
+    "source": {
+      "other": "Self-intersecting errors"
+    },
+    "old": {
+      "other": "Självskärande fel"
+    },
+    "readback": {
+      "other": "Fel med självskärningar"
+    }
+  },
+  {
+    "index": 47317,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:710b4283e8198c2024853e21d78d542d:l:sv",
+    "source": {
+      "other": "Self-intersecting features"
+    },
+    "old": {
+      "other": "Självskärande objekt"
+    },
+    "readback": {
+      "other": "Objekt med självskärningar"
+    }
+  },
+  {
+    "index": 47319,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ce77503db232c7a07f0cad414e32fd03:l:sv",
+    "source": {
+      "other": "Detects sliver polygons that are too thin."
+    },
+    "old": {
+      "other": "Detekterar smala polygoner som är för tunna."
+    },
+    "readback": {
+      "other": "Hittar smala polygoner som är för tunna."
+    }
+  },
+  {
+    "index": 47321,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7e87dd74bcff0b4be0d8b23b64d44905:l:sv",
+    "source": {
+      "other": "This algorithm checks sliver polygons.\n\nThe thinness is the ratio between the area of the minimum square containing the polygon and the area of the polygon itself (a square has a thinness value of  1).\nThe thinness value is between 1 and +infinity.\nIf a polygon has an area higher than the maximum area, it is skipped (a maximum area value of 0 means no area check).\n\nPolygons having a thinness higher than the maximum thinness are errors.\n\nTo fix sliver polygons, use the \"Fix small polygons\" algorithm."
+    },
+    "old": {
+      "other": "Denna algoritm kontrollerar smala (sliver) polygoner.\n\nTunnheten är kvoten mellan arean av den minsta kvadrat som innehåller polygonen och arean av själva polygonen (en kvadrat har tunnheten 1).\nTunnhetsvärdet är mellan 1 och oändligheten.\nOm en polygon har en större area än största area hoppas den över (en största area på 0 innebär ingen areakontroll.).\n\nPolygoner som har en tunnhet större än den största tunnheten är fel.\n\nFör att fixa smala polygoner, använd algoritmen \"Laga små polygoner\"."
+    },
+    "readback": {
+      "other": "Denna algoritm kontrollerar smala polygoner.\n\nTunnheten är kvoten mellan arean av den minsta kvadrat som innehåller polygonen och polygonens egen area (en kvadrat har tunnheten 1).\nTunnhetsvärdet ligger mellan 1 och plus oändligheten.\nOm en polygon har större area än den maximala arean hoppas den över (värdet 0 innebär att ingen areakontroll görs).\n\nPolygoner vars tunnhet överstiger det maximala värdet räknas som fel.\n\nAnvänd algoritmen ”Laga små polygoner” för att laga smala polygoner."
+    }
+  },
+  {
+    "index": 47322,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:70383f645dfa23862662fae9933a6abf:l:sv",
+    "source": {
+      "other": "Sliver polygon errors"
+    },
+    "old": {
+      "other": "Smala polygoner fel"
+    },
+    "readback": {
+      "other": "Fel med smala polygoner"
+    }
+  },
+  {
+    "index": 47323,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1d1b8a3121a0a737faa5633e8b390406:l:sv",
+    "source": {
+      "other": "Sliver polygon features"
+    },
+    "old": {
+      "other": "Smala polygoner objekt"
+    },
+    "readback": {
+      "other": "Objekt med smala polygoner"
+    }
+  },
+  {
+    "index": 47325,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:da0b7237ff3235dc783246586e51411d:l:sv",
+    "source": {
+      "other": "Maximum area (map units squared)"
+    },
+    "old": {
+      "other": "Största area (kartenhet i kvadrat):"
+    },
+    "readback": {
+      "other": "Maximal area (kartenheter i kvadrat)"
+    }
+  },
+  {
+    "index": 47328,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:71d566dcb82045cd6ee8bb545fc07e08:l:sv",
+    "source": {
+      "other": "This algorithm performs a validity check on the geometries of a vector layer.\n\nThe geometries are classified in three groups (valid, invalid and error), and a vector layer is generated with the features in each of these categories.\n\nBy default the algorithm uses the strict OGC definition of polygon validity, where a polygon is marked as invalid if a self-intersecting ring causes an interior hole. If the 'Ignore ring self intersections' option is checked, then this rule will be ignored and a more lenient validity check will be performed.\n\nThe GEOS method is faster and performs better on larger geometries, but is limited to only returning the first error encountered in a geometry. The QGIS method will be slower but reports all errors encountered in the geometry, not just the first."
+    },
+    "old": {
+      "other": "Denna algoritm utför en giltighetstest på geometrier i ett vektorlager.\n\nGeometrierna klassas i tre grupper (giltiga, ogiltiga och fel), och ett vektorlager skapas med objekten i var och en av dessa kategorier.\n\nSom standard använder algoritmen strikt OGC-defintion av giltighet för polygoner, där en polygon markeras som ogiltig om en självskärande ring orsakar ett inre hål. Om valet \"Ignorera självskärande ringar\" markeras, kommer denna regel att ignoreras och en mer överseende giltighetskontroll genomföras. \nGEOS-metoden är snabbare och fungerar bättre på stora geometrier, men är begränsad till att bara returnera det första felet som påträffas i en geometri. QGIS-metoden är långsammare men rapporterar alla fel som påträffas i geometrin, inte bara det första."
+    },
+    "readback": {
+      "other": "Denna algoritm kontrollerar giltigheten hos geometrierna i ett vektorlager.\n\nGeometrierna delas in i tre grupper (giltiga, ogiltiga och fel) och ett vektorlager skapas för objekten i varje kategori.\n\nSom standard använder algoritmen OGC:s strikta definition av polygongiltighet. En polygon markeras som ogiltig om en självskärande ring orsakar ett inre hål. Om alternativet ”Ignorera självskärande ringar” markeras ignoreras denna regel och giltighetskontrollen blir mindre strikt.\n\nGEOS-metoden är snabbare och fungerar bättre på större geometrier, men kan bara rapportera det första felet i en geometri. QGIS-metoden är långsammare men rapporterar alla fel i geometrin."
+    }
+  },
+  {
+    "index": 47329,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:193a99339669a8b9ae46044eed3dfab7:l:sv",
+    "source": {
+      "other": "Performs a validity check on the geometries of a vector layer and classifies them in three groups (valid, invalid and error)."
+    },
+    "old": {
+      "other": "Utför en giltighetstest på geometrier i ett vektorlager och klassar geometrierna i tre grupper (giltiga, ogiltiga och fel),"
+    },
+    "readback": {
+      "other": "Utför en giltighetskontroll av geometrierna i ett vektorlager och delar in dem i tre grupper (giltiga, ogiltiga och fel)."
+    }
+  },
+  {
+    "index": 47334,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1f754f2c3932cf5aacd93524a2db0636:l:sv",
+    "source": {
+      "other": "Error output"
+    },
+    "old": {
+      "other": "Fel i utdata"
+    },
+    "readback": {
+      "other": "Utdata för fel"
+    }
+  },
+  {
+    "index": 47340,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b0c76855be6c7de6768173c4cb29d105:l:sv",
+    "source": {
+      "other": "This algorithm calculates the total climb and descent along line geometries.\n\nInput layer must have Z values present. If Z values are not available, the \"Drape\" (set Z value from raster) algorithm may be used to add Z values from a DEM layer.\n\nThe output layer is a copy of the input layer with additional fields that contain the total climb, total descent, the minimum elevation and the maximum elevation for each line geometry.If the input layer contains fields with the same names as these added fields, they will be renamed (field names will be altered to \"name_2\", \"name_3\", etc, finding the first non-duplicate name)."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar den totala stigningen och nedstigningen längs linjegeometrier.\n\nIndatalager måste ha Z-värden. Om Z-värden inte finns, kan algoritmen \"Drapera\" (ta Z-värde från raster) användas för att lägga till Z-värden från ett DEM-lager.\n\nUtdatalagret är en kopia av indatalagret  med extra fält som innehåller den totala stigningen, totala nedstigningen, minsta och högsta höjd för varje linjegeometri. Om indatalagret innehåller fält med samma namn som dessa nya fält kommer de att få nya namn (fältnamnen kommer ändras till \"namn_2\", \"namn_3\", etc, för att hitta det första ej dubbla namnet)."
+    },
+    "readback": {
+      "other": "Denna algoritm beräknar den totala stigningen och nedstigningen längs linjegeometrier.\n\nIndatalagret måste ha Z-värden. Om Z-värden saknas kan algoritmen ”Drapera” (ange Z-värde från raster) användas för att lägga till Z-värden från ett DEM-lager.\n\nUtdatalagret är en kopia av indatalagret med ytterligare fält för den totala stigningen, den totala nedstigningen samt den lägsta och högsta höjden för varje linjegeometri. Om indatalagret innehåller fält med samma namn som de tillagda fälten ändras namnen till exempelvis ”namn_2” och ”namn_3” tills ett unikt namn hittas."
+    }
+  },
+  {
+    "index": 47348,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:030adb7d8b1733030fef9873b2bec596:l:sv",
+    "source": {
+      "other": "The layer does not have Z values. If you have a DEM, use the Drape algorithm to extract Z values."
+    },
+    "old": {
+      "other": "Lagret har inte Z-värden. Om du har en DEM, använd algoritmen drapera för att extrahera Z-värden."
+    },
+    "readback": {
+      "other": "Lagret saknar Z-värden. Om du har en digital höjdmodell kan du använda algoritmen Drapera för att hämta Z-värden."
+    }
+  },
+  {
+    "index": 47353,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c70dfda251a167f45f8d44536a08188e:l:sv",
+    "source": {
+      "other": "Concave hull (by layer)"
+    },
+    "old": {
+      "other": "Uteslutande polygon (från lager)"
+    },
+    "readback": {
+      "other": "Konkavt hölje (per lager)"
+    }
+  },
+  {
+    "index": 47354,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7cbf2bf61ee350013d00898685d28c9a:l:sv",
+    "source": {
+      "other": "concave,hull,bounds,bounding"
+    },
+    "old": {
+      "other": "uteslutande,polygon,utbredning"
+    },
+    "readback": {
+      "other": "konkavt,hölje,gränser,omslutande"
+    }
+  },
+  {
+    "index": 47355,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f88773bb60cede819e4a76b1542032fe:l:sv",
+    "source": {
+      "other": "This algorithm computes the concave hull covering all features from an input point layer."
+    },
+    "old": {
+      "other": "Denna algoritmen beräknar det konkava höljet som täcker alla objekt från ett punktlager."
+    },
+    "readback": {
+      "other": "Denna algoritm beräknar det konkava hölje som täcker alla objekt i ett indatapunktlager."
+    }
+  },
+  {
+    "index": 47356,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cea6702cd76b7d4fae2a494150938654:l:sv",
+    "source": {
+      "other": "See the 'Concave hull (by feature)' algorithm for a concave hull calculation which covers individual features from a layer."
+    },
+    "old": {
+      "other": "Se \"Uteslutande polygon (från objekt)\".-algoritmen för beräkningar av uteslutande polygoner som täcker individuella objekt i ett lager. "
+    },
+    "readback": {
+      "other": "Se algoritmen ”Konkavt hölje (per objekt)” för beräkning av konkava höljen kring enskilda objekt i ett lager."
+    }
+  },
+  {
+    "index": 47358,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a0eebdc7d13a54c0a38e5e30d6988cc5:l:sv",
+    "source": {
+      "other": "Threshold (0-1, where 1 is equivalent with Convex Hull)"
+    },
+    "old": {
+      "other": "Tröskelvärde (0-1, där 1 är lika med Omslutande Polygon)"
+    },
+    "readback": {
+      "other": "Tröskelvärde (0–1, där 1 motsvarar ett konvext hölje)"
+    }
+  },
+  {
+    "index": 47360,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0c4979aac34ca62721493b322c20f020:l:sv",
+    "source": {
+      "other": "Split multipart geometry into singleparts"
+    },
+    "old": {
+      "other": "Dela flerdelade geometrier till enkla"
+    },
+    "readback": {
+      "other": "Dela upp flerdelade geometrier i enkeldelade"
+    }
+  },
+  {
+    "index": 47361,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6bb955496e52faac9d230de3554db733:l:sv",
+    "source": {
+      "other": "Concave hull"
+    },
+    "old": {
+      "other": "Uteslutande polygon"
+    },
+    "readback": {
+      "other": "Konkavt hölje"
+    }
+  },
+  {
+    "index": 47364,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cfb388d6c70be59169ef5b918e2013f2:l:sv",
+    "source": {
+      "other": "Failed to compute concave hull: Delaunay triangulation algorithm not found!"
+    },
+    "old": {
+      "other": "Misslyckades med att beräkna det konkava höljet: algoritm för Delaunay triangulering hittades inte!"
+    },
+    "readback": {
+      "other": "Kunde inte beräkna det konkava höljet. Algoritmen för Delaunay-triangulering hittades inte."
+    }
+  },
+  {
+    "index": 47365,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c38e7d8593dc96aba51af6898d3443f7:l:sv",
+    "source": {
+      "other": "Failed to compute Delaunay triangulation."
+    },
+    "old": {
+      "other": "Misslyckades med att beräkna Delaunay triangulering."
+    },
+    "readback": {
+      "other": "Kunde inte beräkna Delaunay-trianguleringen."
+    }
+  },
+  {
+    "index": 47370,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:78c59c93fda9831b2ac7f0fff2705387:l:sv",
+    "source": {
+      "other": "Failed to compute concave hull: Dissolve algorithm not found!"
+    },
+    "old": {
+      "other": "Misslyckades med att beräkna det konkava höljet: algoritm för att lösa upp hittades inte!"
+    },
+    "readback": {
+      "other": "Kunde inte beräkna det konkava höljet. Algoritmen för upplösning av gränser hittades inte."
+    }
+  },
+  {
+    "index": 47371,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cd4d6fa258832bc3e80ade0a0348738e:l:sv",
+    "source": {
+      "other": "Failed to dissolve Delaunay triangles."
+    },
+    "old": {
+      "other": "Misslyckades med att lösa uppDelaunay trianglar."
+    },
+    "readback": {
+      "other": "Kunde inte lösa upp Delaunay-trianglarna."
+    }
+  },
+  {
+    "index": 47372,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:512cc349dde1bb1d49d91708e2fe07e8:l:sv",
+    "source": {
+      "other": "There are no features in the dissolved layer."
+    },
+    "target": {
+      "other": "Det finns inga objekt i det upplösta lagret."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47373,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:44c89ec568d2a2b66bfe88e9ba309e0c:l:sv",
+    "source": {
+      "other": "Concave hull (by feature)"
+    },
+    "old": {
+      "other": "Uteslutande polygon (från objekt)"
+    },
+    "readback": {
+      "other": "Konkavt hölje (per objekt)"
+    }
+  },
+  {
+    "index": 47374,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:604c75c2e33dc05d2defa7542e583258:l:sv",
+    "source": {
+      "other": "concave,hull,bounds,bounding,convex"
+    },
+    "old": {
+      "other": "uteslutande,polygon,utbredning,konvex"
+    },
+    "readback": {
+      "other": "konkavt,hölje,gränser,omslutande,konvext"
+    }
+  },
+  {
+    "index": 47315,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ea667d6017a8e59606b9c628bd5a9e75:l:sv",
+    "source": {
+      "other": "This algorithm checks self-intersecting geometries.\nSelf-intersecting geometries are errors."
+    },
+    "target": {
+      "other": "Denna algoritm kontrollerar självskärande geometrier.\nSjälvskärande geometrier är fel."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47318,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6fbf9f22bb4b337479f3b2002850c8ac:l:sv",
+    "source": {
+      "other": "Sliver polygons"
+    },
+    "target": {
+      "other": "Smala polygoner"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47320,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:88d985728faed657c73d1495b867ee1e:l:sv",
+    "source": {
+      "other": "check,geometry,sliver,polygon"
+    },
+    "target": {
+      "other": "kontrollera,geometri,smala,polygon"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47324,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c9025ac0828de1ce79710c259424924d:l:sv",
+    "source": {
+      "other": "Maximum thinness"
+    },
+    "target": {
+      "other": "Största tunnhet"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47326,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1c2558bcc63e53e5df4082fa4a6e4eb1:l:sv",
+    "source": {
+      "other": "Check validity"
+    },
+    "target": {
+      "other": "Kontrollera giltighet"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47327,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:3143ae5e52a1ff98d840e951d4550723:l:sv",
+    "source": {
+      "other": "valid,invalid,detect,error"
+    },
+    "target": {
+      "other": "giltig,ogiltig,detektera,fel"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47330,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5ac49b87d3c3a5b9aa8c2ae7126c60d9:l:sv",
+    "source": {
+      "other": "The one selected in digitizing settings"
+    },
+    "target": {
+      "other": "Den som valts i digitaliseringsinställningarna"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47331,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1d89da06220e9deb41efa4fb0bd89cce:l:sv",
+    "source": {
+      "other": "Ignore ring self intersections"
+    },
+    "target": {
+      "other": "Ignorera självskärande ringar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47332,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:8f11cfd74f1488879792a7cd9fc498ad:l:sv",
+    "source": {
+      "other": "Valid output"
+    },
+    "target": {
+      "other": "Giltig utdata"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47333,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:742c99cfa934213a28168a7c95e947e9:l:sv",
+    "source": {
+      "other": "Invalid output"
+    },
+    "target": {
+      "other": "Ogiltig utdata"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47335,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:f752b8a5e8674c2487f712f6975899ca:l:sv",
+    "source": {
+      "other": "Count of valid features"
+    },
+    "target": {
+      "other": "Antal giltiga objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47336,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:9e4204adb443ed5809f8129a9022e475:l:sv",
+    "source": {
+      "other": "Count of invalid features"
+    },
+    "target": {
+      "other": "Antal ogiltiga objekt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47337,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:3e0c453220bd3ab1200ba7cef945ad17:l:sv",
+    "source": {
+      "other": "Count of errors"
+    },
+    "target": {
+      "other": "Antal fel"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47338,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:331ed8d05fe8a1e9f084303510134d94:l:sv",
+    "source": {
+      "other": "Climb along line"
+    },
+    "target": {
+      "other": "Stigning längs linje"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47339,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d2bd1a4c0f61a0ac6e4e6e86cf66e7c0:l:sv",
+    "source": {
+      "other": "line,climb,descent,elevation"
+    },
+    "target": {
+      "other": "linje,stigning,nedstigning,höjd"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47341,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ec863abe826b61729e92997c9f6e0873:l:sv",
+    "source": {
+      "other": "Calculates the total climb and descent along line geometries with Z values."
+    },
+    "target": {
+      "other": "Beräknar den totala stigningen och nedstigningen längs linjegeometrier med Z-värden."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47342,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fa808ab499c64200d2e481ee17c79df9:l:sv",
+    "source": {
+      "other": "Line layer"
+    },
+    "target": {
+      "other": "Linjelager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47343,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:4a0683f4fb290bbb2b41f376393f20d0:l:sv",
+    "source": {
+      "other": "Climb layer"
+    },
+    "target": {
+      "other": "Stigningslager"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47344,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ea584f072af3fd8517a2c56874feb3ea:l:sv",
+    "source": {
+      "other": "Total climb"
+    },
+    "target": {
+      "other": "Total stigning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47345,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:77c82c832c27c403101bbadae9c5aa15:l:sv",
+    "source": {
+      "other": "Total descent"
+    },
+    "target": {
+      "other": "Total nedstigning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47346,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:98b4826798950ae796fb9064ec21e49a:l:sv",
+    "source": {
+      "other": "Minimum elevation"
+    },
+    "target": {
+      "other": "Minsta höjd"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47347,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:4967e249a3b99d6be37455bc243300a8:l:sv",
+    "source": {
+      "other": "Maximum elevation"
+    },
+    "target": {
+      "other": "Högsta höjd"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47349,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:9f278873c9b40820f598ea9958273e72:l:sv",
+    "source": {
+      "other": "Feature: %1"
+    },
+    "target": {
+      "other": "Objekt: %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47350,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:bcec96ab5ef9669ccaf7f9299b65cb05:l:sv",
+    "source": {
+      "other": "Feature: %1, part: %2, point: %3"
+    },
+    "target": {
+      "other": "Objekt: %1, del: %2, punkt: %3"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47351,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7dc0ff1f90f4b827a3a7bcea7d97654a:l:sv",
+    "source": {
+      "other": "The following features do not have geometry: %1"
+    },
+    "target": {
+      "other": "Följande objekt har ingen geometri: %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47352,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2ed4995906191ebbe22b89bfddd954df:l:sv",
+    "source": {
+      "other": "The following points do not have Z value: %1"
+    },
+    "target": {
+      "other": "Följande punkter har inget Z-värde: %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47357,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1baa4dde93437e87e41c2d2afd3b468f:l:sv",
+    "source": {
+      "other": "Computes the concave hull of all features from an input point layer."
+    },
+    "target": {
+      "other": "Beräknar det konkava höljet för alla objekt från ett punktlager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47359,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fe8b6d994a1c642f3f2bd92c440c3f86:l:sv",
+    "source": {
+      "other": "Allow holes"
+    },
+    "target": {
+      "other": "Tillåt hål"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47362,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:46d52c711c8065eb1523899c13f2d945:l:sv",
+    "source": {
+      "other": "Input layer should contain at least 3 points."
+    },
+    "target": {
+      "other": "Indatalagret måste innehålla minst 3 punkter."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47363,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:afdb36f32b2e3628a2eaa3d0a8144097:l:sv",
+    "source": {
+      "other": "Creating Delaunay triangles…"
+    },
+    "target": {
+      "other": "Skapar Delaunay-trianglar…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47366,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:cd61eb7e8c7d6cf50be088b077d99f69:l:sv",
+    "source": {
+      "other": "No Delaunay triangles created."
+    },
+    "target": {
+      "other": "Inga Delaunay trianglar skapades."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47367,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d2461d6ad19e638f4184a69fca3b1253:l:sv",
+    "source": {
+      "other": "Computing edges max length…"
+    },
+    "target": {
+      "other": "Beräknar kanternas största längd…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47368,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:99cc5b332684a7a1778e13e314da3917:l:sv",
+    "source": {
+      "other": "Removing features…"
+    },
+    "target": {
+      "other": "Tar bort objekt…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 47369,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6d6ec8e7b614b2a3b27d17f66833296a:l:sv",
+    "source": {
+      "other": "Dissolving Delaunay triangles…"
+    },
+    "target": {
+      "other": "Löser upp Delaunay trianglar…"
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
