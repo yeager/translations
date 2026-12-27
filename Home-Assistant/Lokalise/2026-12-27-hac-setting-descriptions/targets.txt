@@ -1,0 +1,148 @@
+Anger antalet decimaler i det beräknade sensorvärdet.
+Anger antalet decimaler i det beräknade sensorvärdet.
+Anger typen av enkelt glidande medelvärde.
+Anger programmets körtid. Efteråt stoppas apparaten.
+Anger när programmet ska avslutas i sekunder.
+Anger det föredragna rengöringsläget.
+Anger vilken referenskarta som ska användas.
+Anger mängden mjölk.
+Anger den temperatur som är lämplig för den aktuella typen av te.
+Anger om ugnsutrymmet värms upp snabbt. Måltemperaturen måste vara minst 100 °C eller 212 °F, annars aktiveras inte snabbläget.
+Anger ugnens måltemperatur, som ugnen sedan håller.
+Anger om förbättrad torkning för glas och plastprodukter är aktiverad.
+Anger centrifugeringshastigheten för ett tvättprogram.
+Anger temperaturen för tvättprogrammet.
+Anger när den dagliga uppgiften blir aktiv och anger exakt vilken veckodag eller dag i månaden som den upprepas på.
+Anger sensorns måttenhet, om sådan finns.
+Anger en [mall]({value_templating_url}) för att hämta tidpunkten för den senaste återställningen. Om mallen anges måste tillståndsklassen vara Total. [Läs mer.]({url}#last_reset_value_template)
+Anger en [mall]({value_templating_url}) för att extrahera entitetsvärdet för {platform}. [Läs mer.]({url}#value_template)
+Anger när nyttolasten ”on” skickas. Med ”Sist” (standardinställningen) publiceras först eventuella ämnen för ljusinställningar, till exempel ljusstyrka och färg, och därefter nyttolasten ”on” på kommandots ämne. Med ”Först” publiceras nyttolasten ”on” först och därefter ämnena för ljusinställningar. Med ”Ljusstyrka” skickas endast ljusstyrkekommandon i stället för nyttolasten ”on” för att tända ljuskällan.
+Anger en [mall]({value_templating_url}) för att extrahera ljusstyrkans värde.
+Anger en [mall]({value_templating_url}) för att extrahera färglägesvärdet.
+Anger en [mall]({value_templating_url}) för att extrahera värdet för färgtemperatur.
+Anger en [mall]({command_templating_url}) för att skapa ett meddelande som skickas till ämnet för HS-kommandon. Tillgängliga variabler: `hue` och `sat`.
+Anger en [mall]({value_templating_url}) för att extrahera HS-värdet.
+Anger en [mall]({command_templating_url}) för att skapa ett meddelande som skickas till ämnet för RGB-kommandon. Tillgängliga variabler: `red`, `green` och `blue`.
+Anger en [mall]({value_templating_url}) för att extrahera RGB-värdet.
+Anger en [mall]({command_templating_url}) för att skapa ett meddelande som skickas till ämnet för RGBW-kommandon. Tillgängliga variabler: `red`, `green`, `blue` och `white`.
+Anger en [mall]({value_templating_url}) för att extrahera RGBW-värdet.
+Anger en [mall]({command_templating_url}) för att skapa ett meddelande som skickas till ämnet för RGBWW-kommandon. Tillgängliga variabler: `red`, `green`, `blue`, `cold_white` och `warm_white`.
+Anger en [mall]({value_templating_url}) för att extrahera RGBWW-värdet.
+Anger den maximala vitnivån (dvs. 100 %) för maximalt värde.
+Anger en [mall]({command_templating_url}) för att skapa ett meddelande som skickas till ämnet för XY-kommandon. Tillgängliga variabler: `x` och `y`.
+Anger en [mall]({value_templating_url}) för att extrahera XY-värdet.
+Anger en [mall]({value_templating_url}) för att hämta nyttolasten från positionsämnet. Följande variabler är också tillgängliga i mallen: `entity_id`, `position_open`, `position_closed`, `tilt_min` och `tilt_max`. [Läs mer.]({url}#position_template)
+Anger en [mall]({value_templating_url}) för att hämta nyttolasten från statusämnet för lutning. Följande variabler finns tillgängliga i mallen: `entity_id`, `position_open`, `position_closed`, `tilt_min` och `tilt_max`. [Läs mer.]({url}#tilt_status_template)
+Anger en [mall]({value_templating_url}) för att hämta fläktens riktning. Mallen ska returnera antingen `forward` eller `reverse`. Om mallen returnerar en tom sträng ignoreras riktningen.
+Anger en [mall]({value_templating_url}) för att hämta värdet för fläktens svängning.
+Anger en [mall]({value_templating_url}) som hämtar värdet för fläktens förinställda läge.
+Anger en [mall]({value_templating_url}) för att hämta hastigheten i procent.
+Anger vilka åtgärder som körs när skyddet stängs.
+Anger vilka åtgärder som körs när skyddet öppnas.
+Anger en mall som hämtar skyddets tillstånd. Giltiga utdatavärden från mallen är `open`, `opening`, `closing` och `closed`, som direkt motsvarar tillstånden. Om både ett tillstånd och en position anges hämtas endast `opening` och `closing` från mallen för tillståndet.
+Anger en [mall]({value_templating_url}) som extraherar driftlägets tillstånd. [Läs mer.]({url}#mode_state_template)
+Anger en [mall]({value_templating_url}) som hämtar värdet för klimatenhetens fläktläge.
+Anger en [mall]({value_templating_url}) som hämtar värdet för klimatenhetens horisontella svängläge.
+Anger en [mall]({value_templating_url}) som hämtar värdet för klimatenhetens svängläge.
+Anger en [mall]({value_templating_url}) som hämtar värdet för den aktuella luftfuktigheten. [Läs mer.]({url}#current_humidity_template)
+Anger en [mall]({value_templating_url}) som hämtar värdet för den aktuella temperaturen. [Läs mer.]({url}#current_temperature_template)
+Anger åtgärder som ska utföras när fläkten slås på. Tar emot variablerna `percentage` och/eller `preset_mode`.
+Anger en mall för att hämta entitetens `available`-tillstånd. Om mallen antingen inte kan återges eller returnerar `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"` eller ett tal som inte är noll blir entiteten `available`. Om mallen returnerar något annat värde blir entiteten `unavailable`. Om den inte konfigureras är entiteten alltid `available`. Observera att strängjämförelsen inte är skiftlägeskänslig; `"TrUe"` och `"yEs"` tillåts.
+Anger åtgärder som ska utföras när larmcentralen är avaktiverad. Tar emot variabeln `code`.
+Anger en mall som anger larmcentralens tillstånd. Mallen kan returnera något av följande värden: `armed_away`, `armed_home`, `armed_night`, `armed_vacation`, `arming`, `disarmed`, `pending` och `triggered`.
+Anger åtgärder som ska köras när knappen trycks.
+Anger en mall för att hämta URL:en som bilden visas på.
+Anger åtgärder som ska utföras när lampan släcks.
+Anger åtgärder som ska utföras när lampan tänds.
+Anger en mall för att hämta låsets `code_format`-attribut.
+Anger åtgärder som ska köras när låset låses.
+Anger åtgärder som ska köras när låset öppnas.
+Anger en mall som anger låsets tillstånd. Låset är låst om mallen utvärderas till `True`, `true`, `on` eller `locked`. Låset är upplåst om mallen utvärderas till `False`, `false`, `off` eller `unlocked`. Andra giltiga tillstånd är `jammed`, `opening`, `locking`, `open` och `unlocking`.
+Anger åtgärder som ska utföras när låset låses upp.
+Anger talets maximala värde.
+Anger talets minimivärde.
+Anger åtgärder som ska utföras när talet sätts till ett värde. Tar emot variabeln `value`.
+Anger eventuell måttenhet för talet.
+Anger åtgärder som ska utföras när ett `option` från listan `options` väljs. Mottar variabeln `option`.
+Anger en mall som hämtar sensorns tillstånd. Om sensorn är numerisk, det vill säga har en `state_class` eller `unit_of_measurement`, måste tillståndsmallen returnera ett tal eller `none`. Den får inte returnera en sträng, till exempel `unknown` eller `unavailable`. Du kan ange en mall för `availability` som hindrar tillståndsmallen från att köras.
+Anger sensorns måttenhet, om den har en. Måttenheten påverkar även hur värdet visas enligt talformatet i användarprofilen och hur värdet visas som en kontinuerlig kurva i historiken.
+Anger åtgärder som ska köras när brytaren slås av.
+Anger åtgärder som ska köras när brytaren slås på.
+Anger åtgärder som ska köras när dammsugaren startas.
+Anger en mall för att hämta dammsugarens tillstånd. Giltiga värden är `cleaning`, `docked`, `idle`, `paused`, `returning` och `error`.
+Anger en mall för händelsetypen.
+Anger en mall för en lista över tillgängliga händelsetyper.
+Anger en mall för att hämta den installerade versionen.
+Anger en mall för att hämta den senaste versionen.
+Anger sugkraften.
+Anger en mall som hämtar spårningsenhetens latitud. Giltiga värden är tal mellan `-90` och `90`.
+Anger en mall som hämtar spårningsenhetens longitud. Giltiga värden är tal mellan `-180` och `180`.
+Anger en mall som returnerar en lista över zonerna där spårningsenheten befinner sig. Mallen ska returnera en lista med zonernas entitets-ID:n. Om spårningsenheten inte befinner sig i någon zon ska mallen returnera en tom lista.
+Anger en mall som anger om sensorn är tillgänglig.
+Anger en mall som hämtar sensorns tillstånd.
+Anger en mall som hämtar enhetsspårarens positionsnoggrannhet i meter. Giltiga värden är tal som är minst 0.
+Anger en mall för en lista med tillgängliga driftlägen.
+Anger en mall för det aktuella driftläget.
+Anger åtgärder som körs när varmvattenberedaren får kommandot `set_operation_mode`. Tar emot variabeln `operation_mode`.
+Anger en mall som anger mediespelarens tillstånd. Giltiga värden är `off`, `on`, `idle`, `playing`, `paused` och `buffering`. Om mallen inte anges är tillståndet optimistiskt och följer åtgärderna.
+Anger en mall för aktuell HVAC-åtgärd. Giltiga HVAC-åtgärder är `cooling`, `defrosting`, `drying`, `fan`, `heating`, `idle`, `off` och `preheating`.
+Anger en mall för aktuellt HVAC-läge. Giltiga HVAC-lägen är `auto`, `cool`, `dry`, `fan_only`, `heat`, `heat_cool` och `off`.
+Anger en mall för en lista över tillgängliga HVAC-lägen. Giltiga HVAC-lägen i listan är `auto`, `cool`, `dry`, `fan_only`, `heat`, `heat_cool` och `off`.
+Anger åtgärder som körs när klimatet får kommandot `set_hvac_mode`. Tar emot variabeln `hvac_mode`.
+Anger en mall för den aktuella temperaturen.
+Anger åtgärder som körs när klimatet får kommandot `set_temperature`. Tar emot variablerna `hvac_mode`, `temperature`, `target_temp_high` och `target_temp_low`. Om `hvac_mode` tas emot körs åtgärderna för `set_hvac_mode` före åtgärderna för `set_temperature`.
+Anger en mall för måltemperaturen.
+Anger en mall som anger om uppdateringen pågår.
+Anger åtgärder som ska köras när uppdateringen installeras. Tar emot variablerna `specific_version` och `backup` när de är aktiverade.
+Anger en mall för att hämta uppdateringens slutförandeprocent.
+Anger en mall som hämtar versionssammanfattningen.
+Anger en mall som hämtar webbadressen till versionen.
+Anger en mall som hämtar uppdateringens titel.
+Anger åtgärder som körs när larmkontrollpanelen aktiveras i läget `arm_away`. Tar emot variabeln `code`.
+Anger åtgärder som körs när larmkontrollpanelen aktiveras i läget `arm_custom_bypass`. Tar emot variabeln `code`.
+Anger åtgärder som körs när larmkontrollpanelen aktiveras i läget `arm_home`. Tar emot variabeln `code`.
+Anger åtgärder som körs när larmkontrollpanelen aktiveras i läget `arm_night`. Tar emot variabeln `code`.
+Anger åtgärder som körs när larmkontrollpanelen aktiveras i läget `arm_vacation`. Tar emot variabeln `code`.
+Anger åtgärder som körs när larmkontrollpanelen utlöses. Tar emot variabeln `code`.
+Anger en mall som hämtar luckans position. Giltiga värden är tal mellan `0` (`closed`) och `100` (`open`).
+Anger åtgärder som körs när luckan får kommandot `set_cover_position`. Tar emot variabeln `position`.
+Anger en mall som hämtar fläktens hastighet i procent.
+Anger åtgärder som körs när fläkten får ett kommando om hastighet i procent. Tar emot variabeln `percentage`.
+Anger en mall som hämtar lampans ljusstyrka. Giltiga värden är 0–255.
+Anger åtgärder som körs när lampan får ett kommando om ljusstyrka. Skriptet körs bara om anropet `turn_on` endast innehåller `brightness` och eventuellt `transition`. Tar emot variablerna `brightness` och eventuellt `transition`.
+Anger åtgärder som körs när lampan får ett kommando om färgtemperatur. Tar emot variabeln `color_temp_kelvin` och kan även ta emot `brightness` och/eller `transition`.
+Anger en mall som hämtar lampans färgtemperatur i kelvin.
+Anger en mall som hämtar lampans HS-färg. Resultatet måste vara en tupel (nyans, mättnad).
+Anger åtgärder som körs när lampan får ett kommando om HS-färg. Tillgängliga variabler: `hs` som en tupel samt `h` och `s`.
+Anger en mall som anger om mediespelaren har stängt av ljudet.
+Anger åtgärder som körs när ljudet på mediespelaren stängs av eller slås på. Tar emot variabeln `is_volume_muted`.
+Anger åtgärder som körs när mediespelaren får kommandot ”Nästa spår”.
+Anger åtgärder som körs när mediespelaren pausas.
+Anger åtgärder som körs när mediespelaren får kommandot ”Spela upp”.
+Anger åtgärder som körs när mediespelaren får kommandot ”Föregående spår”.
+Anger åtgärder som körs när mediespelaren stoppas.
+Anger åtgärder som körs när mediespelaren får ett kommando om att välja källa. Tar emot variabeln `source`. En källista krävs.
+Anger en mall som hämtar mediespelarens aktuella källa. Källan måste finnas i källistan.
+Anger en mall som hämtar listan över källor som mediespelaren stöder.
+Anger åtgärder som körs när mediespelaren får kommandot ”Sänk volymen”. Åtgärder för att höja volymen måste också anges.
+Anger en mall som hämtar mediespelarens volymnivå. Giltiga värden är tal mellan `0` och `1`.
+Anger åtgärder som körs när mediespelaren får ett kommando om att ställa in volymen. Tar emot variabeln `volume_level`.
+Anger åtgärder som körs när mediespelaren får kommandot ”Höj volymen”. Åtgärder för att sänka volymen måste också anges.
+Anger åtgärder som körs när dammsugaren får kommandot ”Punktrengöring”.
+Anger åtgärder som körs när dammsugaren får kommandot ”Hitta”.
+Anger åtgärder som körs när dammsugaren pausas.
+Anger åtgärder som körs när dammsugaren får kommandot ”Återgå till dockningsstationen”.
+Anger åtgärder som körs när dammsugaren stoppas.
+Anger en mall som hämtar dammsugarens fläkthastighet.
+Anger åtgärder som körs när dammsugaren får ett kommando om att ställa in fläkthastigheten. Tar emot variabeln `fan_speed`.
+Anger en mall som hämtar [data för dygnsprognosen]({daily_link})
+Anger en mall som hämtar [data för timprognosen]({hourly_link})
+Anger en mall för statusen för bortaläge.
+Anger åtgärder som körs när varmvattenberedaren får kommandot `turn_away_mode_off`.
+Anger åtgärder som körs när varmvattenberedaren får kommandot `turn_away_mode_on`.
+Anger åtgärder som körs när varmvattenberedaren stängs av.
+Anger åtgärder som körs när varmvattenberedaren slås på.
+Anger en mall för den aktuella temperaturen.
+Anger åtgärder som körs när varmvattenberedaren får kommandot `set_temperature`. Tar emot variablerna `temperature` och `operation_mode`.
+Anger en mall för måltemperaturen.
+Brytarlås
