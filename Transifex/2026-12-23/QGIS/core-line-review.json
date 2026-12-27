@@ -491588,5 +491588,719 @@
       "other": "Denna rasterfil har inga band och är ogiltig som rasterlager."
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42096,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e4f02b1ac468a34526b7c8df5b872b17:l:sv",
+    "source": {
+      "other": "Dataset is not valid and raster attribute table could not be loaded."
+    },
+    "old": {
+      "other": "Datasetet är inte giltigt och attributtabellen kunde inte läsas in."
+    },
+    "readback": {
+      "other": "Datamängden är ogiltig och rasterattributtabellen kunde inte läsas in."
+    }
+  },
+  {
+    "index": 42097,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2410ea4bc3e7f4da4a5b855d99b8aad8:l:sv",
+    "source": {
+      "other": "GDAL error setting the table type, raster attribute table could not be saved."
+    },
+    "old": {
+      "other": "GDAL-fel vid angivande av tabelltyp, rastertabellen kunde inte sparas."
+    },
+    "readback": {
+      "other": "GDAL-fel vid angivande av tabelltyp. Rasterattributtabellen kunde inte sparas."
+    }
+  },
+  {
+    "index": 42098,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7940b986ddb19b53d6d90feda3319490:l:sv",
+    "source": {
+      "other": "GDAL error creating column '%1, raster attribute table could not be saved."
+    },
+    "old": {
+      "other": "GDAL-fel vid skapande av kolumn \"%1\", rastertabellen kunde inte sparas."
+    },
+    "readback": {
+      "other": "GDAL-fel när kolumnen \"%1\" skapades. Rasterattributtabellen kunde inte sparas."
+    }
+  },
+  {
+    "index": 42100,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:3b469f83998b914cfc4a4ad88a6b9f7c:l:sv",
+    "source": {
+      "other": "This algorithm aligns raster by resampling it to the same cell size and reprojecting to the same CRS as a reference raster."
+    },
+    "old": {
+      "other": "Denna algoritm justerar in raster genom omsampling av det till samma cellstorlek och omprojicering till samma koordinatsystem som referensrastret."
+    },
+    "readback": {
+      "other": "Den här algoritmen anpassar ett raster genom att sampla om det till samma cellstorlek och projicera om det till samma referenskoordinatsystem som ett referensraster."
+    }
+  },
+  {
+    "index": 42101,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5241d2d31f4b8acfcc5d4df69f28f04a:l:sv",
+    "source": {
+      "other": "Aligns raster by resampling it to the same cell size and reprojecting to the same CRS as a reference raster."
+    },
+    "old": {
+      "other": "Justerar in raster genom omsampling av det till samma cellstorlek och omprojicering till samma koordinatsystem som referensrastret."
+    },
+    "readback": {
+      "other": "Anpassar ett raster genom att sampla om det till samma cellstorlek och projicera om det till samma referenskoordinatsystem som ett referensraster."
+    }
+  },
+  {
+    "index": 42105,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:40845476332ffd70ca008eafbb4c6d11:l:sv",
+    "source": {
+      "other": "Cubic B-Spline (4x4 Kernel)"
+    },
+    "old": {
+      "other": "Kubisk B-Kurva (4x4 kernel)"
+    },
+    "readback": {
+      "other": "Kubisk B-spline (4x4 kärna)"
+    }
+  },
+  {
+    "index": 42115,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:61c20ee05eb3f7c47f236618828186db:l:sv",
+    "source": {
+      "other": "DTM filter (slope-based)"
+    },
+    "old": {
+      "other": "DTM-filter (lutningsbaserade)"
+    },
+    "readback": {
+      "other": "DTM-filter (lutningsbaserat)"
+    }
+  },
+  {
+    "index": 42116,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a480713a83d3d50e7874d2edc0ea0fbd:l:sv",
+    "source": {
+      "other": "dem,filter,slope,dsm,dtm,terrain"
+    },
+    "old": {
+      "other": "dem,filter,sluttning,dsm,dtm,terräng"
+    },
+    "readback": {
+      "other": "dem,filter,lutning,dsm,dtm,terräng"
+    }
+  },
+  {
+    "index": 42117,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ea45ba7d7fd2e10d1e77369fb72009e5:l:sv",
+    "source": {
+      "other": "This algorithm can be used to filter a Digital Elevation Model in order to classify its cells into ground and object (non-ground) cells.\n\nThe tool uses concepts as described by Vosselman (2000) and is based on the assumption that a large height difference between two nearby cells is unlikely to be caused by a steep slope in the terrain. The probability that the higher cell might be non-ground increases when the distance between the two cells decreases. Therefore the filter defines a maximum height difference (<i>dz_max</i>) between two cells as a function of the distance (<i>d</i>) between the cells (<i>dz_max( d ) = d</i>).\n\nA cell is classified as terrain if there is no cell within the kernel radius to which the height difference is larger than the allowed maximum height difference at the distance between these two cells.\n\nThe approximate terrain slope (<i>s</i>) parameter is used to modify the filter function to match the overall slope in the study area (<i>dz_max( d ) = d * s</i>).\n\nA 5 % confidence interval (<i>ci = 1.65 * sqrt( 2 * stddev )</i>) may be used to modify the filter function even further by either relaxing (<i>dz_max( d ) = d * s + ci</i>) or amplifying (<i>dz_max( d ) = d * s - ci</i>) the filter criterium.\n\nReferences: Vosselman, G. (2000): Slope based filtering of laser altimetry data. IAPRS, Vol. XXXIII, Part B3, Amsterdam, The Netherlands, 935-942\n\nThis algorithm is a port of the SAGA 'DTM Filter (slope-based)' tool."
+    },
+    "old": {
+      "other": "Denna algoritm kan användas till att filtrera en digital höjdmodell (DEM) för att klassificera dess celler i mark- och objekt- (icke mark) celler.\n\nVerktyget använder konceptet beskrivet av Vosselman (2000) och baserar sig på antagandet att en stor höjdskillnad mellan två närliggande celler osannolikt beror på en brant lutning i terrängen. Sannolikheten att en högre cell skulle kunna vara icke mark ökar då avståndet mellan de två cellerna minskar. Därför definierar filtret en största höjdskillnad (dz_max) mellan två celler som en funktion av avståndet (d) mellan cellerna (dz_max( d ) = d).\n\nEn cell klassificeras som terräng om det inte finns några celler inom kärnradien till vilken höjdskillnaden är större än det tillåtna största höjdskillnaden vid avståndet mellan dessa två celler.\n\nDen approximativa terränglutningsparametern (s) används för att modifiera filterfunktionen så den passar den generella lutningen i studieområdet ( dz_max( d ) = d * s ).\n\nEtt 5 % konfidensintervall (ci = 1.65 * sqrt( 2 * stddev )) kan användas för att modifiera filterfunktionen ytterligare genom att antingen försvaga (dz_max( d ) = d * s + ci) eller förstärka (dz_max( d ) = d * s - ci) filterkriteriet.\n\nReferenser: Vosselman, G. (2000): Slope based filtering of laser altimetry data. IAPRS, Vol. XXXIII, Part B3, Amsterdam, The Netherlands, 935-942\n\nDenna algoritm är en portning av SAGA-verktyget 'DTM Filter (slope-based)' ."
+    },
+    "readback": {
+      "other": "Den här algoritmen filtrerar en digital höjdmodell för att klassificera cellerna som mark eller objekt (icke-mark).\n\nVerktyget bygger på Vosselman (2000) och antagandet att en stor höjdskillnad mellan två närliggande celler sannolikt inte beror på en brant terränglutning. Sannolikheten att den högre cellen är ett objekt ökar när avståndet mellan cellerna minskar. Filtret anger därför en maximal höjdskillnad (<i>dz_max</i>) mellan två celler som en funktion av avståndet (<i>d</i>) mellan dem (<i>dz_max( d ) = d</i>).\n\nEn cell klassificeras som mark om det inte finns någon cell inom kärnradien där höjdskillnaden överskrider den tillåtna maximala höjdskillnaden vid avståndet mellan cellerna.\n\nParametern för ungefärlig terränglutning (<i>s</i>) används för att anpassa filterfunktionen till den övergripande lutningen i studieområdet (<i>dz_max( d ) = d * s</i>).\n\nEtt konfidensintervall på 5 % (<i>ci = 1.65 * sqrt( 2 * stddev )</i>) kan användas för att ytterligare ändra filterfunktionen genom att antingen försvaga (<i>dz_max( d ) = d * s + ci</i>) eller förstärka (<i>dz_max( d ) = d * s - ci</i>) filterkriteriet.\n\nReferenser: Vosselman, G. (2000): Slope based filtering of laser altimetry data. IAPRS, Vol. XXXIII, Part B3, Amsterdam, The Netherlands, 935-942\n\nDen här algoritmen är en portning av SAGA-verktyget 'DTM Filter (slope-based)'."
+    }
+  },
+  {
+    "index": 42118,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6e73ee56d8283ae0f759d80bcac71c90:l:sv",
+    "source": {
+      "other": "Filters a Digital Elevation Model in order to classify its cells into ground and object (non-ground) cells."
+    },
+    "old": {
+      "other": "Filtrerar en digital höjdmodell (DEM) för att klassificera dess celler i mark- och objekt- (icke mark) celler."
+    },
+    "readback": {
+      "other": "Filtrerar en digital höjdmodell för att klassificera dess celler som mark eller objekt (icke-mark)."
+    }
+  },
+  {
+    "index": 42120,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:7b05ced90f591379b4ed024d1cf285a3:l:sv",
+    "source": {
+      "other": "The radius of the filter kernel (in pixels). Must be large enough to reach ground cells next to non-ground objects."
+    },
+    "old": {
+      "other": "Radien av filterkärnan (i pixel). Måste vara stort nog att nå markceller bredvid icke-mark-objekt."
+    },
+    "readback": {
+      "other": "Filterkärnans radie (i pixlar). Den måste vara tillräckligt stor för att nå markceller intill objekt ovan mark."
+    }
+  },
+  {
+    "index": 42122,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:17e27fbdfb2195e65b812cfc262020db:l:sv",
+    "source": {
+      "other": "The approximate terrain slope in %. The terrain slope must be adjusted to account for the ratio of height units vs raster pixel dimensions. Used to relax the filter criterium in steeper terrain."
+    },
+    "old": {
+      "other": "Den approximativa lutningen i %. Terränglutningen måste justeras för att ta hänsyn till kvoten höjdenheter mot rasterpixelns dimensioner. Används för att försvaga filterkriteriet i brantare terräng."
+    },
+    "readback": {
+      "other": "Den ungefärliga terränglutningen i %. Lutningen måste justeras med hänsyn till förhållandet mellan höjdenheterna och rasterpixelns dimensioner. Används för att försvaga filterkriteriet i brantare terräng."
+    }
+  },
+  {
+    "index": 42127,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:8dc8315149c04dd114f0e8533e1379f6:l:sv",
+    "source": {
+      "other": "Choose whether to apply the filter kernel without modification or to use a confidence interval to relax or amplify the height criterium."
+    },
+    "old": {
+      "other": "Välj huruvida att använda filterkärnan utan modifiering eller att använda ett konfidensintervall för att försvaga eller förstärka höjdkriteriet."
+    },
+    "readback": {
+      "other": "Välj om filterkärnan ska tillämpas oförändrad eller om ett konfidensintervall ska användas för att försvaga eller förstärka höjdkriteriet."
+    }
+  },
+  {
+    "index": 42128,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:59ee3e150137dbdd42168e1326dbfd38:l:sv",
+    "source": {
+      "other": "The standard deviation used to calculate a 5% confidence interval applied to the height threshold."
+    },
+    "old": {
+      "other": "Standardavvikelsen som används för att beräkna 5%-konfidensintervallet applicerat på tröskelvärdet för höjd."
+    },
+    "readback": {
+      "other": "Standardavvikelsen som används för att beräkna ett konfidensintervall på 5 % för höjdtröskeln."
+    }
+  },
+  {
+    "index": 42130,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:1613fdc951a051555fbf82519f4edbdc:l:sv",
+    "source": {
+      "other": "The filtered DEM containing only cells classified as ground."
+    },
+    "old": {
+      "other": "Den filtrerade DEM innehållande endast celler klassificerade som mark."
+    },
+    "readback": {
+      "other": "Den filtrerade höjdmodellen med endast celler som klassificerats som mark."
+    }
+  },
+  {
+    "index": 42131,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ea915c4107895c627a8d6be17fa31a5f:l:sv",
+    "source": {
+      "other": "Output layer (non-ground objects)"
+    },
+    "old": {
+      "other": "Utdatalager (icke-mark-objekt)"
+    },
+    "readback": {
+      "other": "Utdatalager (objekt ovan mark)"
+    }
+  },
+  {
+    "index": 42132,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:e2be14d3a83e4dd4f26e42edaab42bf5:l:sv",
+    "source": {
+      "other": "The non-ground objects removed by the filter."
+    },
+    "old": {
+      "other": "Icke-mark-objekt borttagna av filtret."
+    },
+    "readback": {
+      "other": "Objekten ovan mark som filtret tog bort."
+    }
+  },
+  {
+    "index": 42135,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:960f91718405dd3fe30e01edc66b52ae:l:sv",
+    "source": {
+      "other": "GPS eXchange format provider"
+    },
+    "old": {
+      "other": "GPS eXchange format datakälla"
+    },
+    "readback": {
+      "other": "Datakälla för GPS eXchange Format"
+    }
+  },
+  {
+    "index": 42136,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:c770f854d461097a50679704e9deb159:l:sv",
+    "source": {
+      "other": "Choose GRASS installation path (GISBASE)"
+    },
+    "old": {
+      "other": "Välj sökväg till GRASS installation (GISBASE)"
+    },
+    "readback": {
+      "other": "Välj sökväg till GRASS-installationen (GISBASE)"
+    }
+  },
+  {
+    "index": 42138,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:94bf5664e46c99e5c1ddbe733c3933b7:l:sv",
+    "source": {
+      "other": "%1 is not a GRASS mapset."
+    },
+    "old": {
+      "other": "%1 är inte ett GRASS kartset."
+    },
+    "readback": {
+      "other": "%1 är inte en GRASS-kartuppsättning."
+    }
+  },
+  {
+    "index": 42140,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d2624e602fe36e4897407822f9cea26e:l:sv",
+    "source": {
+      "other": "Mapset is already in use."
+    },
+    "old": {
+      "other": "Kartset används redan."
+    },
+    "readback": {
+      "other": "Kartuppsättningen används redan."
+    }
+  },
+  {
+    "index": 42141,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0bf7542655c80beaeea79dceef427c24:l:sv",
+    "source": {
+      "other": "Mapset lock failed (%1)"
+    },
+    "old": {
+      "other": "Låsning av kartset misslyckades (%1)"
+    },
+    "readback": {
+      "other": "Låsning av kartuppsättningen misslyckades (%1)"
+    }
+  },
+  {
+    "index": 42142,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:62a5fc0cf394d9380ba7239e28f06570:l:sv",
+    "source": {
+      "other": "Temporary directory %1 exists but is not writable"
+    },
+    "old": {
+      "other": "Temporärbibliotek %1 finns men är ej skrivbart"
+    },
+    "readback": {
+      "other": "Den tillfälliga katalogen %1 finns men är inte skrivbar"
+    }
+  },
+  {
+    "index": 42143,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:11efb8a970abc0fd1cbc567f7aceb233:l:sv",
+    "source": {
+      "other": "Cannot create temporary directory %1"
+    },
+    "old": {
+      "other": "Kan inte skapa temporärbilbiotek %1"
+    },
+    "readback": {
+      "other": "Kan inte skapa den tillfälliga katalogen %1"
+    }
+  },
+  {
+    "index": 42145,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:250c0afd489f0e2bda2638e5cb6de705:l:sv",
+    "source": {
+      "other": "Cannot remove mapset lock: %1"
+    },
+    "old": {
+      "other": "Kan inte ta bort låsning för kartset: %1"
+    },
+    "readback": {
+      "other": "Kan inte ta bort låset för kartuppsättningen: %1"
+    }
+  },
+  {
+    "index": 42153,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:01d5b7c55c850961a77a67c8459776d4:l:sv",
+    "source": {
+      "other": "Delete confirmation"
+    },
+    "old": {
+      "other": "Radera bekräftelse"
+    },
+    "readback": {
+      "other": "Bekräfta borttagning"
+    }
+  },
+  {
+    "index": 42154,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d2aa4608784944bc0ebba9b41e1934d0:l:sv",
+    "source": {
+      "other": "Are you sure you want to delete %1 %2?"
+    },
+    "old": {
+      "other": "Är du säker att du vill radera %1 %2?"
+    },
+    "readback": {
+      "other": "Är du säker på att du vill radera %1 %2?"
+    }
+  },
+  {
+    "index": 42095,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fcb173e2f70f132a198643abf30da59a:l:sv",
+    "source": {
+      "other": "Raster attribute table has no columns: skipping."
+    },
+    "target": {
+      "other": "Attributtabellen för raster har inga kolumner: hoppar över."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42099,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:fa12f5a75371e7d14b5ce29916569f17:l:sv",
+    "source": {
+      "other": "Align raster"
+    },
+    "target": {
+      "other": "Justera in raster"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42102,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:5e066fed2505f3727ef8215e6832cd17:l:sv",
+    "source": {
+      "other": "Nearest Neighbour"
+    },
+    "target": {
+      "other": "Närmaste granne"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42103,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:31f226c0b3ba758522646be03718ed53:l:sv",
+    "source": {
+      "other": "Bilinear (2x2 Kernel)"
+    },
+    "target": {
+      "other": "Bilinjär (2x2 kernel)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42104,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:85686e478b009242064be7bed75d6bd7:l:sv",
+    "source": {
+      "other": "Cubic (4x4 Kernel)"
+    },
+    "target": {
+      "other": "Kubisk (4x4 kernel)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42106,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:217cfb822ff76f5667834fc8e3a7c96f:l:sv",
+    "source": {
+      "other": "Lanczos (6x6 Kernel)"
+    },
+    "target": {
+      "other": "Lanczos (6x6 kernel)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42107,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:faf7e8e36097a40c819eff0a80ac063a:l:sv",
+    "source": {
+      "other": "Average"
+    },
+    "target": {
+      "other": "Medel"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42108,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6cbb31b26b6f1ff48ee7d7c52f46c775:l:sv",
+    "source": {
+      "other": "First Quartile (Q1)"
+    },
+    "target": {
+      "other": "Första kvartilen (Q1)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42109,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:8836290e0732fac607c36b73f37034b8:l:sv",
+    "source": {
+      "other": "Third Quartile (Q3)"
+    },
+    "target": {
+      "other": "Tredje kvartilen (Q3)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42110,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:844a64a2921e12e9bb27570e6b21ebb3:l:sv",
+    "source": {
+      "other": "Resampling method"
+    },
+    "target": {
+      "other": "Omsamplingsmetod"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42111,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:876460fed93ff8815c9470a6a332932c:l:sv",
+    "source": {
+      "other": "Rescale values according to the cell size"
+    },
+    "target": {
+      "other": "Skala om värden efter cellstorlek"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42112,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:17f859af4db7f0e2411ba28c80bb9406:l:sv",
+    "source": {
+      "other": "Aligned raster"
+    },
+    "target": {
+      "other": "Injusterat raster"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42113,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:6a5007c0099a32e0bdafd8ebf3bd078d:l:sv",
+    "source": {
+      "other": "Gauss"
+    },
+    "target": {
+      "other": "Gauss"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42114,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a8fe2c25b670067d1819b7424039fdff:l:sv",
+    "source": {
+      "other": "Mode"
+    },
+    "target": {
+      "other": "Läge"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42119,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:42f884e5243658333276c1e43ec0c691:l:sv",
+    "source": {
+      "other": "Kernel radius (pixels)"
+    },
+    "target": {
+      "other": "Kärnradie (pixel)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42121,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:30eda52cbaab41145506bdc1d8b630a8:l:sv",
+    "source": {
+      "other": "Terrain slope (%, pixel size/vertical units)"
+    },
+    "target": {
+      "other": "Terränglutning (%, pixelstorlek/vertikala enheter)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42123,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:010ea444c772560800fcd8f454e77164:l:sv",
+    "source": {
+      "other": "None"
+    },
+    "target": {
+      "other": "Ingen"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42124,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:3a3f943413bb69c2bd7047cc0a03e0ee:l:sv",
+    "source": {
+      "other": "Filter modification"
+    },
+    "target": {
+      "other": "Filtermodifiering"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42125,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b2a58f02293a096c3462910e8a703b26:l:sv",
+    "source": {
+      "other": "Relax filter"
+    },
+    "target": {
+      "other": "Försvaga filter"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42126,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ea44eac89403d148ea4821a23c92c762:l:sv",
+    "source": {
+      "other": "Amplify"
+    },
+    "target": {
+      "other": "Förstärk"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42129,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0197c41e9b6f2fef469c6af4fd8c41b5:l:sv",
+    "source": {
+      "other": "Output layer (ground)"
+    },
+    "target": {
+      "other": "Utdatalager (mark)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42133,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:02a244580dab7736791e1f292a265ade:l:sv",
+    "source": {
+      "other": "Couldn't open the data source: %1"
+    },
+    "target": {
+      "other": "Kunde inte öppna datakällan: %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42134,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:9b6a165d8bf9bc473532df36d15e892b:l:sv",
+    "source": {
+      "other": "Parse error at line %1 : %2"
+    },
+    "target": {
+      "other": "Tolkningsfel på rad %1 : %2"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42137,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:d49a11a6126f843b2005f0143cfde9c1:l:sv",
+    "source": {
+      "other": "GISBASE is not set."
+    },
+    "target": {
+      "other": "GISBASE är inte satt."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42139,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2e9b977a4492fff390f1b28400466d7e:l:sv",
+    "source": {
+      "other": "Cannot start %1"
+    },
+    "target": {
+      "other": "Kan inte starta %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42144,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:b74d25d074526ab4869f20a010570273:l:sv",
+    "source": {
+      "other": "Cannot create %1"
+    },
+    "target": {
+      "other": "Kan inte skapa %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42146,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:0fbd772d2e645c0de33ca4df8d882813:l:sv",
+    "source": {
+      "other": "Cannot create table: %1"
+    },
+    "target": {
+      "other": "Kan inte skapa tabell: %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42147,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:2f6bdf29f1b3b60488777954774097c4:l:sv",
+    "source": {
+      "other": "Cannot read vector map region"
+    },
+    "target": {
+      "other": "Kan inte läsa vektorkartans region"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42148,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:36990ef58dbab5ead15a09c114b0ef3e:l:sv",
+    "source": {
+      "other": "Cannot find module %1"
+    },
+    "target": {
+      "other": "Kan inte hitta modul %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42149,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:ad86f532e758b3b3974ab28755552e88:l:sv",
+    "source": {
+      "other": "Cannot open GISRC file"
+    },
+    "target": {
+      "other": "Kan inte öppna GISRC-fil"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42150,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:a43124eb9ddc5706903f75a327d7054a:l:sv",
+    "source": {
+      "other": "Cannot run module"
+    },
+    "target": {
+      "other": "Kan inte köra modul"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42151,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:43afde93f5ff023a072ec46f74b7358f:l:sv",
+    "source": {
+      "other": "command: %1 %2\nstdout: %3\nstderr: %4"
+    },
+    "target": {
+      "other": "kommando: %1 %2\nstdout: %3\nstderr: %4"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 42152,
+    "id": "o:qgis:p:QGIS:r:release-3_44-qgis-application:s:44085b41c02707cbd595dd62573be659:l:sv",
+    "source": {
+      "other": "Attempt to copy from different location."
+    },
+    "target": {
+      "other": "Försöker kopiera från annan plats."
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
