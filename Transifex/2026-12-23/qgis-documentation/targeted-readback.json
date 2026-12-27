@@ -21342,9 +21342,11 @@
     "source": {
       "other": "Then we went to fix the bug and reran the unit test and the regression test passed. We committed the regression test along with the bug fix. Now if anybody breaks this in the source code again in the future, we can immediately identify that the code has regressed."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Vi rättade sedan felet och körde enhetstestet igen, och regressionstestet lyckades. Vi checkade in regressionstestet tillsammans med felrättningen. Om någon senare råkar införa felet igen i källkoden kan vi genast upptäcka regressionen."
+    },
+    "readback": {
+      "other": "Sedan rättade vi felet och körde enhetstestet igen. Regressionstestet lyckades. Vi lade in regressionstestet tillsammans med felrättningen i versionshanteringen. Om någon senare återinför felet i källkoden kan vi nu upptäcka det direkt."
     }
   },
   {
@@ -142793,6 +142795,234 @@
     },
     "readback": {
       "other": "Enhetstester körs med en kombination av QTestLib (Qt:s testbibliotek) och CTest (ett ramverk för att kompilera och köra tester som en del av byggprocessen i CMake). Först ger vi en översikt över processen:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:febab070fdcc0bcc1622a88655fe041e:l:sv",
+    "source": {
+      "other": "There is some code you want to test, e.g. a class or function. Extreme programming advocates suggest that the code should not even be written yet when you start building your tests, and then as you implement your code you can immediately validate each new functional part you add with your test. In practice you will probably need to write tests for pre-existing code in QGIS since we are starting with a testing framework well after much application logic has already been implemented."
+    },
+    "old": {
+      "other": "Det finns en kod som du vill testa, t.ex. en klass eller funktion. Förespråkare för extrem programmering föreslår att koden inte ens ska vara skriven ännu när du börjar bygga dina tester, och sedan när du implementerar din kod kan du omedelbart validera varje ny funktionell del som du lägger till med ditt test. I praktiken kommer du förmodligen att behöva skriva tester för redan existerande kod i QGIS eftersom vi börjar med ett testramverk långt efter att mycket av applikationslogiken redan har implementerats."
+    },
+    "readback": {
+      "other": "Det finns kod som du vill testa, till exempel en klass eller funktion. Förespråkare för extrem programmering rekommenderar att du börjar skriva testerna innan koden finns. När du sedan skriver koden kan du genast kontrollera varje ny del av funktionaliteten med testet. I praktiken behöver du troligen skriva tester för befintlig kod i QGIS, eftersom vi inför ett testramverk efter att en stor del av programlogiken redan har implementerats."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:e14b42671ef919a2d8a257fd7437df9e:l:sv",
+    "source": {
+      "other": "You create a unit test. This happens under ``<QGIS Source Dir>/tests/src/core`` in the case of the core lib. The test is basically a client that creates an instance of a class and calls some methods on that class. It will check the return from each method to make sure it matches the expected value. If any one of the calls fails, the unit will fail."
+    },
+    "old": {
+      "other": "Du skapar ett enhetstest. Detta sker under ``<QGIS Source Dir>/tests/src/core`` i fallet med core lib. Testet är i grunden en klient som skapar en instans av en klass och anropar några metoder på den klassen. Det kommer att kontrollera avkastningen från varje metod för att se till att den matchar det förväntade värdet. Om något av anropen misslyckas kommer enheten att misslyckas."
+    },
+    "readback": {
+      "other": "Du skapar ett enhetstest. För kärnbiblioteket gör du det under ``<QGIS Source Dir>/tests/src/core``. Testet fungerar i princip som en klient som skapar en instans av en klass och anropar några av dess metoder. Det kontrollerar att varje metods returvärde motsvarar det förväntade värdet. Om något anrop misslyckas misslyckas testet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:c4e1535e4c3a63057b2eeac22b14b931:l:sv",
+    "source": {
+      "other": "You include QtTestLib macros in your test class. This macro is processed by the Qt meta object compiler (moc) and expands your test class into a runnable application."
+    },
+    "old": {
+      "other": "Du inkluderar QtTestLib-makron i din testklass. Detta makro bearbetas av Qt meta object compiler (moc) och utökar din testklass till en körbar applikation."
+    },
+    "readback": {
+      "other": "Du lägger till QtTestLib-makron i testklassen. Qt:s metaobjektkompilator (moc) bearbetar makrot och utökar testklassen till ett körbart program."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:4f0a741b70ee63e7f1a56776c40d5bde:l:sv",
+    "source": {
+      "other": "You add a section to the CMakeLists.txt in your tests directory that will build your test."
+    },
+    "old": {
+      "other": "Du lägger till ett avsnitt i CMakeLists.txt i din testkatalog som kommer att bygga ditt test."
+    },
+    "readback": {
+      "other": "Du lägger till ett avsnitt i CMakeLists.txt i testkatalogen för att bygga testet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:d8a2fa77bf055ac41a3571e7ef7310ad:l:sv",
+    "source": {
+      "other": "You ensure you have ``ENABLE_TESTING`` enabled in ccmake / cmakesetup. This will ensure your tests actually get compiled when you type make."
+    },
+    "old": {
+      "other": "Du måste se till att du har aktiverat ``ENABLE_TESTING`` i ccmake / cmakesetup. Detta kommer att säkerställa att dina tester faktiskt kompileras när du skriver make."
+    },
+    "readback": {
+      "other": "Du ser till att ``ENABLE_TESTING`` är aktiverat i ccmake eller cmakesetup. Då kompileras testerna när du kör make."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:6b2bc15fc5fed01192c170061bbca2b3:l:sv",
+    "source": {
+      "other": "You optionally add test data to ``<QGIS Source Dir>/tests/testdata`` if your test is data driven (e.g. needs to load a shapefile). These test data should be as small as possible and wherever possible you should use the existing datasets already there. Your tests should never modify this data in situ, but rather make a temporary copy somewhere if needed."
+    },
+    "old": {
+      "other": "Du kan lägga till testdata i<QGIS Source Dir>/tests/testdata om ditt test är datadrivet (t.ex. om du behöver ladda en shapefile). Dessa testdata ska vara så små som möjligt och när det är möjligt ska du använda de befintliga dataset som redan finns där. Dina tester ska aldrig modifiera dessa data på plats, utan snarare göra en tillfällig kopia någonstans om det behövs."
+    },
+    "readback": {
+      "other": "Om testet är datadrivet kan du lägga till testdata i ``<QGIS Source Dir>/tests/testdata`` (till exempel om du behöver läsa in en shapefil). Håll testdata så små som möjligt och använd befintliga datamängder när det går. Testerna ska aldrig ändra dessa data på plats. Skapa vid behov en tillfällig kopia."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:980891750e3d546428415df36d7bf5af:l:sv",
+    "source": {
+      "other": "You compile your sources and install. Do this using normal ``make && (sudo)  make install`` procedure."
+    },
+    "old": {
+      "other": "Du kompilerar dina källor och installerar. Detta gör du med den vanliga proceduren ``make && (sudo) make install``."
+    },
+    "readback": {
+      "other": "Du kompilerar källkoden och installerar programmet med den vanliga proceduren ``make && (sudo)  make install``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:ba9610a224dde1f22cd0e9d3dc904048:l:sv",
+    "source": {
+      "other": "You run your tests. This is normally done simply by doing ``make test`` after the ``make install`` step, though we will explain other approaches that offer more fine grained control over running tests."
+    },
+    "old": {
+      "other": "Du kör dina tester. Detta görs normalt genom att helt enkelt göra ``make test`` efter ``make install``, men vi kommer att förklara andra tillvägagångssätt som ger mer finkornig kontroll över testkörningen."
+    },
+    "readback": {
+      "other": "Du kör testerna. Vanligtvis räcker det att köra ``make test`` efter ``make install``. Vi beskriver också andra sätt som ger mer detaljerad kontroll över testkörningen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:6e2c015094195f419d9464a0fa158a64:l:sv",
+    "source": {
+      "other": "Right with that overview in mind, we will delve into a bit of detail. We've already done much of the configuration for you in CMake and other places in the source tree so all you need to do are the easy bits - writing unit tests!"
+    },
+    "old": {
+      "other": "Med den översikten i åtanke kommer vi att gå in lite mer i detalj. Vi har redan gjort mycket av konfigurationen åt dig i CMake och på andra ställen i källträdet, så allt du behöver göra är de enkla bitarna - att skriva enhetstester!"
+    },
+    "readback": {
+      "other": "Nu går vi in mer på detaljerna. Vi har redan gjort en stor del av konfigurationen i CMake och på andra ställen i källträdet. Det som återstår är att skriva enhetstesterna."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:8b8dfe5025ad790c86968df2d76721f1:l:sv",
+    "source": {
+      "other": "Creating a unit test is easy - typically you will do this by just creating a single :file:`.cpp` file (no :file:`.h` file is used) and implement all your test methods as private methods that return void. We'll use a simple test class for ``QgsRasterLayer`` throughout the section that follows to illustrate. By convention we will name our test with the same name as the class they are testing but prefixed with 'Test'. So our test implementation goes in a file called :file:`testqgsrasterlayer.cpp` and the class itself will be ``TestQgsRasterLayer``. First we add our standard copyright banner:"
+    },
+    "old": {
+      "other": "Att skapa ett enhetstest är enkelt - vanligtvis gör du detta genom att bara skapa en enda :file:`.cpp`-fil (ingen :file:`.h`-fil används) och implementera alla dina testmetoder som privata metoder som returnerar void. Vi kommer att använda en enkel testklass för ``QgsRasterLayer`` i hela avsnittet som följer för att illustrera. Enligt konvention kommer vi att namnge vårt test med samma namn som klassen de testar men prefix med 'Test'. Så vår testimplementering går i en fil som heter :file:`testqgsrasterlayer.cpp` och själva klassen kommer att vara ``TestQgsRasterLayer``. Först lägger vi till vår standard copyright banner:"
+    },
+    "readback": {
+      "other": "Du skapar vanligtvis ett enhetstest genom att skapa en enda :file:`.cpp`-fil utan någon :file:`.h`-fil och implementera testmetoderna som privata metoder som returnerar void. I följande avsnitt använder vi en enkel testklass för ``QgsRasterLayer`` som exempel. Enligt konvention får testet samma namn som klassen det testar, med prefixet Test. Implementationen hamnar därför i :file:`testqgsrasterlayer.cpp` och klassen heter ``TestQgsRasterLayer``. Först lägger vi till vår vanliga upphovsrättstext:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:78d052c95f606eee798f459b958a479a:l:sv",
+    "source": {
+      "other": "Next we start our includes needed for the tests we plan to run. There is one special include all tests should have:"
+    },
+    "old": {
+      "other": "Därefter börjar vi med de inkluderingar som behövs för de tester vi planerar att köra. Det finns en speciell inkludering som alla tester bör ha:"
+    },
+    "readback": {
+      "other": "Sedan lägger vi till de huvudfiler som behövs för testerna. Alla tester bör innehålla en särskild huvudfil:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:599beffe0d913a52f6c0fd9453aaa9e7:l:sv",
+    "source": {
+      "other": "Beyond that you just continue implementing your class as per normal, pulling in whatever headers you may need:"
+    },
+    "old": {
+      "other": "Utöver det fortsätter du bara att implementera din klass som vanligt och drar in de rubriker du behöver:"
+    },
+    "readback": {
+      "other": "Därefter implementerar du klassen som vanligt och inkluderar de huvudfiler du behöver:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:02173dc7c3f6a7bc5c52e080f2ea50f8:l:sv",
+    "source": {
+      "other": "Since we are combining both class declaration and implementation in a single file the class declaration comes next. We start with our doxygen documentation. Every test case should be properly documented. We use the doxygen ingroup directive so that all the UnitTests appear as a module in the generated Doxygen documentation. After that comes a short description of the unit test and the class must inherit from QObject and include the Q_OBJECT macro."
+    },
+    "old": {
+      "other": "Eftersom vi kombinerar både klassdeklaration och implementation i en enda fil kommer klassdeklarationen härnäst. Vi börjar med vår doxygen-dokumentation. Varje testfall bör vara ordentligt dokumenterat. Vi använder doxygen ingroup-direktivet så att alla UnitTests visas som en modul i den genererade Doxygen-dokumentationen. Efter det kommer en kort beskrivning av enhetstestet och klassen måste ärva från QObject och innehålla Q_OBJECT-makrot."
+    },
+    "readback": {
+      "other": "Eftersom vi kombinerar klassdeklaration och implementation i en enda fil kommer klassdeklarationen härnäst. Vi börjar med Doxygen-dokumentationen. Varje testfall bör dokumenteras ordentligt. Med Doxygens ingroup-direktiv ser vi till att alla UnitTests visas som en modul i den genererade dokumentationen. Sedan följer en kort beskrivning av enhetstestet. Klassen måste ärva från QObject och innehålla makrot Q_OBJECT."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:0b5b1f03529914e70bcc85a4b35d4ff7:l:sv",
+    "source": {
+      "other": "All our test methods are implemented as private slots. The QtTest framework will sequentially call each private slot method in the test class. There are four 'special' methods which if implemented will be called at the start of the unit test (``initTestCase``), at the end of the unit test (``cleanupTestCase``). Before each test method is called, the ``init()`` method will be called and after each test method is called the ``cleanup()`` method is called. These methods are handy in that they allow you to allocate and cleanup resources prior to running each test, and the test unit as a whole."
+    },
+    "old": {
+      "other": "Alla våra testmetoder är implementerade som privata slots. QtTest-ramverket kommer sekventiellt att anropa varje privat slot-metod i testklassen. Det finns fyra \"speciella\" metoder som om de implementeras kommer att anropas i början av enhetstestet (``initTestCase``), i slutet av enhetstestet (``cleanupTestCase``). Innan varje testmetod anropas kommer metoden ``init()`` att anropas och efter att varje testmetod har anropats anropas metoden ``cleanup()``. Dessa metoder är praktiska eftersom de gör att du kan allokera och rensa resurser innan du kör varje test och testenheten som helhet."
+    },
+    "readback": {
+      "other": "Alla testmetoder implementeras som privata slots. QtTest anropar dem i tur och ordning. Fyra särskilda metoder kan implementeras. Vid början av enhetstestet anropas då ``initTestCase`` och vid slutet ``cleanupTestCase``. Före varje testmetod anropas ``init()`` och efter varje testmetod anropas ``cleanup()``. Med dessa metoder kan du tilldela och frigöra resurser för varje test eller för hela testklassen."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:534ff698c3dcada4a296c9adbee7f240:l:sv",
+    "source": {
+      "other": "Then come your test methods, all of which should take no parameters and should return void. The methods will be called in order of declaration. We are implementing two methods here which illustrate two types of testing."
+    },
+    "old": {
+      "other": "Sedan kommer dina testmetoder, som alla inte ska ta några parametrar och ska returnera void. Metoderna kommer att anropas i deklarationsordning. Här implementerar vi två metoder som illustrerar två olika typer av testning."
+    },
+    "readback": {
+      "other": "Sedan följer testmetoderna, som inte ska ta några parametrar och ska returnera void. Metoderna anropas i den ordning de deklareras. Här implementerar vi två metoder som visar två typer av testning."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:b584abf52351a116400f5af3023d6783:l:sv",
+    "source": {
+      "other": "In the first case we want to generally test if the various parts of the class are working, We can use a functional testing approach. Once again, extreme programmers would advocate writing these tests before implementing the class. Then as you work your way through your class implementation you iteratively run your unit tests. More and more test functions should complete successfully as your class implementation work progresses, and when the whole unit test passes, your new class is done and is now complete with a repeatable way to validate it."
+    },
+    "old": {
+      "other": "I det första fallet vill vi i allmänhet testa om de olika delarna av klassen fungerar, Vi kan använda en funktionell testmetod. Återigen skulle extrema programmerare förespråka att skriva dessa tester innan klassen implementeras. När du sedan arbetar dig igenom din klassimplementering kör du iterativt dina enhetstester. Fler och fler testfunktioner bör slutföras framgångsrikt när ditt klassimplementeringsarbete fortskrider, och när hela enhetstestet passerar är din nya klass klar och är nu komplett med ett repeterbart sätt att validera den."
+    },
+    "readback": {
+      "other": "I det första fallet vill vi allmänt kontrollera om klassens olika delar fungerar. Då kan vi använda funktionell testning. Förespråkare för extrem programmering rekommenderar att skriva testerna innan klassen implementeras. Medan du implementerar klassen kör du enhetstesterna upprepade gånger. Allt fler testfunktioner bör lyckas i takt med att arbetet fortskrider. När hela enhetstestet lyckas har du en färdig klass och ett sätt att kontrollera den på nytt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:b97fc012d2598d13d6ea67784cf06039:l:sv",
+    "source": {
+      "other": "Next we implement our regression tests. Regression tests should be implemented to replicate the conditions of a particular bug. For example:"
+    },
+    "old": {
+      "other": "Därefter implementerar vi våra regressionstester. Regressionstester bör implementeras för att replikera förhållandena för en viss bugg. Till exempel:"
+    },
+    "readback": {
+      "other": "Sedan implementerar vi regressionstesterna. De bör återskapa förhållandena kring ett visst fel. Till exempel:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:573147ef8ac4725bee6d0ee75f67f186:l:sv",
+    "source": {
+      "other": "We received a report by email that the cell count by rasters was off by 1, throwing off all the statistics for the raster bands."
+    },
+    "old": {
+      "other": "Vi fick en rapport via e-post om att cellantalet per raster var felaktigt med 1, vilket påverkade all statistik för rasterbanden."
+    },
+    "readback": {
+      "other": "Vi fick en felrapport via e-post om att antalet celler i rastren avvek med 1, vilket gav fel i all statistik för rasterbanden."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d221a5ac7bdbbd6fc70b1fda67dd818f:s:5fd89763d181c9f37c9ba5d94faf45f4:l:sv",
+    "source": {
+      "other": "We created a regression test that replicated the bug using a small test dataset (a 10x10 raster)."
+    },
+    "old": {
+      "other": "Vi skapade ett regressionstest som replikerade felet med hjälp av en liten testdataset (en 10x10 raster)."
+    },
+    "readback": {
+      "other": "Vi skapade ett regressionstest som återskapade felet med en liten testdatamängd (ett raster på 10 × 10 celler)."
     }
   }
 ]
