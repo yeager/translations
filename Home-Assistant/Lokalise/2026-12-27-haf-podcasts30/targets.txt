@@ -1,0 +1,34 @@
+{hasAttribute, select,
+ true {{attribute}}
+ other {Tillstånd}
+}{anyChange, select,
+ true { eller något attribut}
+ other {}
+} ändrades{fromChoice, select,
+ fromUsed { från {fromString}}
+ fromNotUsed { från vilket tillstånd som helst utom {fromString}}
+ null { från vilket tillstånd som helst}
+ other {}
+}{toChoice, select,
+ toUsed { till {toString}}
+ toNotUsed { till vilket tillstånd som helst utom {toString}}
+ null { till vilket tillstånd som helst}
+ other {}
+}{hasDuration, select,
+ true { i {duration}}
+ other {}
+}
+{attribute, select,
+ undefined {Numeriskt tillstånd}
+ other {{attribute}}
+} blev högre än {above}{duration, select,
+ undefined {}
+ other { i {duration}}
+}
+{attribute, select,
+ undefined {Numeriskt tillstånd}
+ other {{attribute}}
+} blev lägre än {below}{duration, select,
+ undefined {}
+ other { i {duration}}
+}
