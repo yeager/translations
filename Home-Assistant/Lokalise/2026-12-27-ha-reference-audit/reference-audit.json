@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-27",
+  "scope": "HA Core, frontend, Android, iOS; raw Lokalise inventory delta8",
+  "method": "reference_check.py --check with all other HA project catalogs; no translations changed",
+  "projects": {
+    "hac": {
+      "issues": [
+        {
+          "key": "component::tesla::config::step::user::data::password",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::data::password%]",
+          "references": [
+            "common::config_flow::data::password"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::tesla::config::step::user::data::username",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::data::email%]",
+          "references": [
+            "common::config_flow::data::email"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::tesla::config::error::cannot_connect",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::error::cannot_connect%]",
+          "references": [
+            "common::config_flow::error::cannot_connect"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::tesla::config::error::invalid_auth",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::error::invalid_auth%]",
+          "references": [
+            "common::config_flow::error::invalid_auth"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::tesla::config::error::already_configured",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::abort::already_configured_account%]",
+          "references": [
+            "common::config_flow::abort::already_configured_account"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::tesla::config::abort::already_configured",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::abort::already_configured_account%]",
+          "references": [
+            "common::config_flow::abort::already_configured_account"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::tesla::config::abort::reauth_successful",
+          "action": "invalid",
+          "target": "[%key:common::config_flow::abort::reauth_successful%]",
+          "references": [
+            "common::config_flow::abort::reauth_successful"
+          ],
+          "issues": [
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::miele::entity::sensor::plate::state:::118",
+          "action": "invalid",
+          "target": null,
+          "references": [
+            "component::miele::entity::sensor::plate::state::117"
+          ],
+          "issues": [
+            "missing: component::miele::entity::sensor::plate::state::117",
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::miele::entity::sensor::plate::state:::217",
+          "action": "invalid",
+          "target": null,
+          "references": [
+            "component::miele::entity::sensor::plate::state::117"
+          ],
+          "issues": [
+            "missing: component::miele::entity::sensor::plate::state::117",
+            "whole reference differs"
+          ]
+        },
+        {
+          "key": "component::miele::entity::sensor::plate::state:::220",
+          "action": "invalid",
+          "target": null,
+          "references": [
+            "component::miele::entity::sensor::plate::state::110"
+          ],
+          "issues": [
+            "missing: component::miele::entity::sensor::plate::state::110",
+            "whole reference differs"
+          ]
+        }
+      ]
+    },
+    "haf": {
+      "issues": []
+    },
+    "haa": {
+      "issues": []
+    },
+    "hai": {
+      "issues": []
+    }
+  },
+  "notes": [
+    "Tesla integration strings are absent from current HA Core; GitHub returned 404 for components/tesla/strings.json. No changes made.",
+    "Three Miele legacy references have missing source destinations. Existing Swedish references follow the current named state mapping; see reference-check README."
+  ]
+}
