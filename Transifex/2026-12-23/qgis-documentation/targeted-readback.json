@@ -21606,9 +21606,11 @@
     "source": {
       "other": "Returns whether the current feature's geometry is exactly equal to at least one feature's geometry from a target layer, or an array of expression-based results for the features in the target layer whose geometry is exactly equal to the current feature's geometry. Note that the order of vertices matters."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Returnerar om det aktuella objektets geometri är exakt lika med geometrin för minst ett objekt i ett mållager, eller en lista med uttrycksbaserade resultat för de objekt i mållagret vars geometri är exakt lika med det aktuella objektets. Brytpunkternas ordning har betydelse."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektets geometri är exakt lika med geometrin för minst ett objekt i ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret vars geometri är exakt lika med det aktuella objektets. Ordningen på hörnpunkterna har betydelse."
     }
   },
   {
@@ -21616,9 +21618,11 @@
     "source": {
       "other": "``overlay_equals('regions')`` → TRUE if the current feature's geometry is exactly the same as the geometry of a region"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "``overlay_equals('regions')`` → TRUE om det aktuella objektets geometri är exakt densamma som en regions geometri"
+    },
+    "readback": {
+      "other": "``overlay_equals('regions')`` → TRUE om det aktuella objektets geometri är exakt lika med en regions geometri"
     }
   },
   {
@@ -21626,9 +21630,11 @@
     "source": {
       "other": "``overlay_equals('regions', filter:= population > 10000)`` → TRUE if the current feature's geometry is exactly the same as the geometry of a region whose population is greater than 10000"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "``overlay_equals('regions', filter:= population > 10000)`` → TRUE om det aktuella objektets geometri är exakt lika med geometrin för en region vars befolkning överstiger 10000"
+    },
+    "readback": {
+      "other": "``overlay_equals('regions', filter:= population > 10000)`` → TRUE om det aktuella objektets geometri är exakt lika med geometrin för en region med fler än 10000 invånare"
     }
   },
   {
@@ -21636,9 +21642,11 @@
     "source": {
       "other": "``overlay_equals('regions', name)`` → an array of names, for the regions exactly equal to the current feature"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "``overlay_equals('regions', name)`` → en lista med namn för de regioner som är exakt lika med det aktuella objektet"
+    },
+    "readback": {
+      "other": "``overlay_equals('regions', name)`` → en array med namn för regionerna vars geometri är exakt lika med det aktuella objektets"
     }
   },
   {
@@ -21646,9 +21654,11 @@
     "source": {
       "other": "``array_to_string(overlay_equals('regions', name))`` → a string as a comma separated list of names, for the regions exactly equal to the current feature"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "``array_to_string(overlay_equals('regions', name))`` → en sträng med en kommaseparerad lista över namn för de regioner som är exakt lika med det aktuella objektet"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_equals('regions', name))`` → en sträng med en kommaseparerad lista över namnen på regionerna vars geometri är exakt lika med det aktuella objektets"
     }
   },
   {
@@ -21656,9 +21666,11 @@
     "source": {
       "other": "``array_sort(overlay_equals(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions exactly equal to the current feature and with a population greater than 10000"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "``array_sort(overlay_equals(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en sorterad lista med namn för de regioner som är exakt lika med det aktuella objektet och har en befolkning över 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_equals(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en sorterad array med namn för regionerna vars geometri är exakt lika med det aktuella objektets och som har fler än 10000 invånare"
     }
   },
   {
@@ -21666,9 +21678,11 @@
     "source": {
       "other": "``overlay_equals(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions exactly equal to the current feature"
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "``overlay_equals(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en lista med geometrier (i WKT) för högst två regioner som är exakt lika med det aktuella objektet"
+    },
+    "readback": {
+      "other": "``overlay_equals(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array med geometrier (i WKT) för högst två regioner vars geometri är exakt lika med det aktuella objektets"
     }
   },
   {
@@ -21676,9 +21690,11 @@
     "source": {
       "other": "This function requires exact equality of geometries, meaning that the geometries 'LINESTRING( 0 0, 1 1 )' and 'LINESTRING( 1 1, 0 0 )' are different."
     },
-    "old": {},
-    "readback": {
+    "old": {
       "other": "Funktionen kräver exakt likhet mellan geometrierna, vilket innebär att geometrierna 'LINESTRING( 0 0, 1 1 )' och 'LINESTRING( 1 1, 0 0 )' skiljer sig åt."
+    },
+    "readback": {
+      "other": "Funktionen kräver att geometrierna är exakt lika. Därför betraktas geometrierna 'LINESTRING( 0 0, 1 1 )' och 'LINESTRING( 1 1, 0 0 )' som olika."
     }
   },
   {
@@ -150515,6 +150531,414 @@
     },
     "readback": {
       "other": "``num_interior_rings(geom_from_wkt('POLYGON((-1 -1, 4 0, 4 2, 0 2, -1 -1),(-0.1 -0.1, 0.4 0, 0.4 0.2, 0 0.2, -0.1 -0.1))'))`` → 1"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:f7c9718f86be9d436a182834836ab3a2:l:sv",
+    "source": {
+      "other": "Returns a geometry which represents the minimal oriented bounding box of an input geometry."
+    },
+    "old": {
+      "other": "Returnerar en geometri som representerar den minimala orienterade begränsningsboxen för en indatageometri."
+    },
+    "readback": {
+      "other": "Returnerar en geometri som motsvarar den minsta orienterade avgränsningsrektangeln för en indatageometri."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:cf1148a25a49f90755c5e4b3799c9fb6:l:sv",
+    "source": {
+      "other": "Oriented minimum bounding box"
+    },
+    "old": {
+      "other": "Orienterad minsta avgränsande box"
+    },
+    "readback": {
+      "other": "Minsta orienterade avgränsningsrektangel"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c230e8e2c9a0bdd057cd1914552f702c:l:sv",
+    "source": {
+      "other": "Tests whether a geometry overlaps another. Returns TRUE if the geometries share space, are of the same dimension, but are not completely contained by each other."
+    },
+    "old": {
+      "other": "Testar om en geometri överlappar en annan. Returnerar TRUE om geometrierna delar utrymme, har samma dimension, men inte är helt inneslutna av varandra."
+    },
+    "readback": {
+      "other": "Testar om en geometri överlappar en annan. Returnerar TRUE om geometrierna har en gemensam del, har samma dimension och ingen av dem helt omsluter den andra."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c0e3d85188a54e2b7ccdf397e367faf0:l:sv",
+    "source": {
+      "other": "Returns whether the current feature spatially contains at least one feature from a target layer, or an array of expression-based results for the features in the target layer contained in the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen spatialt innehåller minst en funktion från ett mållager, eller en array med uttrycksbaserade resultat för funktionerna i mållagret som ingår i den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet rumsligt innehåller minst ett objekt från ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret som det aktuella objektet innehåller."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0a2622b66b84dcad11defa9eb43d0922:l:sv",
+    "source": {
+      "other": "**layer** - the layer whose overlay is checked"
+    },
+    "old": {
+      "other": "**lager** - det lager vars överlagring kontrolleras"
+    },
+    "readback": {
+      "other": "**layer** – lagret vars objekt kontrolleras"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d5264b3e755b6b8778fc447e5860894c:l:sv",
+    "source": {
+      "other": "**expression** - an optional expression to evaluate on the features from the target layer. If not set, the function will just return a boolean indicating whether there is at least one match."
+    },
+    "old": {
+      "other": "**expression** - ett valfritt uttryck som ska utvärderas på funktionerna från mållagret. Om det inte anges kommer funktionen bara att returnera ett booleanskt värde som anger om det finns minst en matchning."
+    },
+    "readback": {
+      "other": "**expression** – valfritt uttryck som utvärderas för objekten i mållagret. Om det utelämnas returneras endast ett booleskt värde som anger om det finns minst en träff."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:fdd5c53783c37ff5c5df7689c1138603:l:sv",
+    "source": {
+      "other": "**filter** - an optional expression to filter the target features to check. If not set, all the features will be checked."
+    },
+    "old": {
+      "other": "**filter** - ett valfritt uttryck för att filtrera de målfunktioner som ska kontrolleras. Om det inte anges kommer alla funktioner att kontrolleras."
+    },
+    "readback": {
+      "other": "**filter** – valfritt uttryck för att filtrera objekten i mållagret. Om det utelämnas kontrolleras alla objekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:82ac974b736eda40bd6d22b1b913221d:l:sv",
+    "source": {
+      "other": "**limit** - an optional integer to limit the number of matching features. If not set, all the matching features will be returned."
+    },
+    "old": {
+      "other": "**limit** - ett valfritt heltal för att begränsa antalet matchande funktioner. Om inget anges kommer alla matchande funktioner att returneras."
+    },
+    "readback": {
+      "other": "**limit** – valfritt heltal som begränsar antalet matchande objekt. Om det utelämnas returneras alla matchande objekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:8d93054d8b8233024a1f123474ad8c2a:l:sv",
+    "source": {
+      "other": "**cache** - set this to true to build a local spatial index (most of the time, this is unwanted, unless you are working with a particularly slow data provider)"
+    },
+    "old": {
+      "other": "**cache** - sätt detta till true för att bygga ett lokalt spatialt index (för det mesta är detta oönskat, såvida du inte arbetar med en särskilt långsam dataleverantör)"
+    },
+    "readback": {
+      "other": "**cache** – ange true för att bygga ett lokalt rumsligt index. Det är oftast onödigt, utom vid arbete med en särskilt långsam dataleverantör."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:b3f44f2a38e9f56c19ce3b36e73ace81:l:sv",
+    "source": {
+      "other": "Returns whether the current feature spatially crosses at least one feature from a target layer, or an array of expression-based results for the features in the target layer crossed by the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen spatialt korsar minst en funktion från ett mållager, eller en uppsättning uttrycksbaserade resultat för de funktioner i mållagret som korsas av den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet rumsligt korsar minst ett objekt från ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret som det aktuella objektet korsar."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:0599b2fa50ab9f742d400d9ffe782229:l:sv",
+    "source": {
+      "other": "Returns whether the current feature is spatially disjoint from all the features of a target layer, or an array of expression-based results for the features in the target layer that are disjoint from the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen är spatialt disjunkt från alla funktioner i ett mållager, eller en array med uttrycksbaserade resultat för de funktioner i mållagret som är disjunkta från den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet är rumsligt åtskilt från alla objekt i ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret som är rumsligt åtskilda från det aktuella objektet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c5ee864bc22738080b01b9ddc29b74f7:l:sv",
+    "source": {
+      "other": "Returns whether the current feature spatially intersects at least one feature from a target layer, or an array of expression-based results for the features in the target layer intersected by the current feature."
+    },
+    "old": {
+      "other": "Returnerar om den aktuella funktionen spatialt skär minst en funktion från ett mållager, eller en array med uttrycksbaserade resultat för de funktioner i mållagret som skärs av den aktuella funktionen."
+    },
+    "readback": {
+      "other": "Returnerar om det aktuella objektet rumsligt skär minst ett objekt från ett mållager, eller en array med uttrycksbaserade resultat för de objekt i mållagret som det aktuella objektet skär."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:37e1000501e8ab8cac41724a0f4181d3:l:sv",
+    "source": {
+      "other": "for polygons, a minimum area in current feature squared units for the intersection. If the intersection results in multiple polygons the intersection will be returned if at least one of the polygons has an area greater or equal to the value"
+    },
+    "old": {
+      "other": "för polygoner, en minsta area i kvadratenheter för aktuell funktion för skärningspunkten. Om skärningspunkten resulterar i flera polygoner returneras skärningspunkten om minst en av polygonerna har en area som är större än eller lika med värdet"
+    },
+    "readback": {
+      "other": "för polygoner, minsta area för skärningen i det aktuella objektets kvadrerade enheter. Om skärningen ger flera polygoner returneras den om minst en av dem har en area som är större än eller lika med värdet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:2986d856a5dd4d964880b0343dbd7a35:l:sv",
+    "source": {
+      "other": "for lines, a minimum length in current feature units. If the intersection results in multiple lines the intersection will be returned if at least one of the lines has a length greater or equal to the value."
+    },
+    "old": {
+      "other": "för linjer, en minimilängd i aktuella funktionsenheter. Om skärningen resulterar i flera linjer returneras skärningen om minst en av linjerna har en längd som är större än eller lika med värdet."
+    },
+    "readback": {
+      "other": "för linjer, minsta längd i det aktuella objektets enheter. Om skärningen ger flera linjer returneras den om minst en av dem har en längd som är större än eller lika med värdet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:852e8270113e5ffa385bba672c2d5a53:l:sv",
+    "source": {
+      "other": "**min_inscribed_circle_radius** - defines an optional exclusion filter (for polygons only): minimum radius in current feature units for the maximum inscribed circle of the intersection. If the intersection results in multiple polygons the intersection will be returned if at least one of the polygons has a radius for the maximum inscribed circle greater or equal to the value."
+    },
+    "old": {
+      "other": "**min_inscribed_circle_radius** - definierar ett valfritt uteslutningsfilter (endast för polygoner): minsta radie i aktuella funktionsenheter för den maximalt inskrivna cirkeln i skärningspunkten. Om skärningspunkten resulterar i flera polygoner returneras skärningspunkten om minst en av polygonerna har en radie för den maximalt inskrivna cirkeln som är större än eller lika med värdet."
+    },
+    "readback": {
+      "other": "**min_inscribed_circle_radius** – valfritt uteslutningsfilter (endast för polygoner). Anger minsta radie för skärningens största inskrivna cirkel i det aktuella objektets enheter. Om skärningen ger flera polygoner returneras den om minst en av dem har en största inskriven cirkel med en radie som är större än eller lika med värdet."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:cc065a83bdb9a9da25cabb41ee359a5c:l:sv",
+    "source": {
+      "other": "**return_details** - Set this to true to return a list of maps containing (key names in quotes) the feature 'id', the expression 'result' and the 'overlap' value (of the largest element in case of multipart). The 'radius' of the maximum inscribed circle is also returned when the target layer is a polygon. Only valid when used with the expression parameter"
+    },
+    "old": {
+      "other": "**return_details** - Sätt detta till true för att returnera en lista med kartor som innehåller (nyckelnamn inom citationstecken) funktionens \"id\", uttrycket \"result\" och \"overlap\"-värdet (för det största elementet vid multipart). Radien för den maximalt inskrivna cirkeln returneras också när mållagret är en polygon. Endast giltig när den används med parametern expression"
+    },
+    "readback": {
+      "other": "**return_details** – ange true för att returnera en lista med uppslagstabeller som innehåller objektets 'id', uttryckets 'result' och värdet 'overlap' för det största elementet om geometrin har flera delar. Om mållagret innehåller polygoner returneras även 'radius' för den största inskrivna cirkeln. Gäller endast tillsammans med parametern expression."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:7ea6bab67cc9400281f65e5e13a9a504:l:sv",
+    "source": {
+      "other": "``overlay_contains('regions')`` → TRUE if the current feature spatially contains a region"
+    },
+    "old": {
+      "other": "``overlay_contains('regions')`` → TRUE om den aktuella funktionen spatialt innehåller en region"
+    },
+    "readback": {
+      "other": "``overlay_contains('regions')`` → TRUE om den aktuella objektet rumsligt innehåller en region"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6dacb314e18fb6a8ff6d1bbbb1d75813:l:sv",
+    "source": {
+      "other": "``overlay_contains('regions', filter:= population > 10000)`` → TRUE if the current feature spatially contains a region with a population greater than 10000"
+    },
+    "old": {
+      "other": "``overlay_contains('regions', filter:= population > 10000)`` → TRUE om den aktuella funktionen spatialt innehåller en region med en population som är större än 10000"
+    },
+    "readback": {
+      "other": "``overlay_contains('regions', filter:= population > 10000)`` → TRUE om den aktuella objektet rumsligt innehåller en region med en population som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:e25a6254c662a124fe60cdad2204d011:l:sv",
+    "source": {
+      "other": "``overlay_contains('regions', name)`` → an array of names, for the regions contained in the current feature"
+    },
+    "old": {
+      "other": "``overlay_contains('regions', name)`` → en array med namn för de regioner som ingår i den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_contains('regions', name)`` → en array med namn för de regioner som ingår i den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:7553c7fab7cdab18d016b7e44f2a2a59:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_contains('regions', name))`` → a string as a comma separated list of names, for the regions contained in the current feature"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_contains('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som ingår i den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_contains('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som ingår i den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:a21bd9cab9ac092ae924211782388d2e:l:sv",
+    "source": {
+      "other": "``array_sort(overlay_contains(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions contained in the current feature and with a population greater than 10000"
+    },
+    "old": {
+      "other": "``array_sort(overlay_contains(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som ingår i den aktuella funktionen och med en population större än 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_contains(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som ingår i den aktuella objektet och med en population större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:db3cae45e90cb97a17358dc03f3a1dc2:l:sv",
+    "source": {
+      "other": "``overlay_contains(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions contained in the current feature"
+    },
+    "old": {
+      "other": "``overlay_contains(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som ingår i den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_contains(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som ingår i den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:e2ebf45880efd7ce055fda17964b538f:l:sv",
+    "source": {
+      "other": "``overlay_crosses('regions')`` → TRUE if the current feature spatially crosses a region"
+    },
+    "old": {
+      "other": "``overlay_crosses('regions')`` → TRUE om den aktuella funktionen spatialt korsar en region"
+    },
+    "readback": {
+      "other": "``overlay_crosses('regions')`` → TRUE om den aktuella objektet rumsligt korsar en region"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:6a64018fa04238278eebc2459149277f:l:sv",
+    "source": {
+      "other": "``overlay_crosses('regions', filter:= population > 10000)`` → TRUE if the current feature spatially crosses a region with a population greater than 10000"
+    },
+    "old": {
+      "other": "``overlay_crosses('regions', filter:= population > 10000)`` → TRUE om den aktuella funktionen spatialt korsar en region med en population som är större än 10000"
+    },
+    "readback": {
+      "other": "``overlay_crosses('regions', filter:= population > 10000)`` → TRUE om den aktuella objektet rumsligt korsar en region med en population som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:991e4a3b0863d0bc07dfaa505d1c4ef7:l:sv",
+    "source": {
+      "other": "``overlay_crosses('regions', name)`` → an array of names, for the regions crossed by the current feature"
+    },
+    "old": {
+      "other": "``overlay_crosses('regions', name)`` → en array med namn för de regioner som korsas av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_crosses('regions', name)`` → en array med namn för de regioner som korsas av den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d26613bf688d720ce11c358d3374b006:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_crosses('regions', name))`` → a string as a comma separated list of names, for the regions crossed by the current feature"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_crosses('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som korsas av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_crosses('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som korsas av den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:d3fd864c711e11494572619fc37f3545:l:sv",
+    "source": {
+      "other": "``array_sort(overlay_crosses(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions crossed by the current feature and with a population greater than 10000"
+    },
+    "old": {
+      "other": "``array_sort(overlay_crosses(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som korsas av den aktuella funktionen och med en befolkning som är större än 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_crosses(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som korsas av den aktuella objektet och med en befolkning som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:809ad96d572646abf258e318c7d2c94f:l:sv",
+    "source": {
+      "other": "``overlay_crosses(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions crossed by the current feature"
+    },
+    "old": {
+      "other": "``overlay_crosses(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som korsas av den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_crosses(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som korsas av den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:acd3e08664314c8e0bdaa7a69b847a1e:l:sv",
+    "source": {
+      "other": "``overlay_disjoint('regions')`` → TRUE if the current feature is spatially disjoint from all the regions"
+    },
+    "old": {
+      "other": "``overlay_disjoint('regions')`` → TRUE om den aktuella funktionen är spatialt åtskild från alla regioner"
+    },
+    "readback": {
+      "other": "``overlay_disjoint('regions')`` → TRUE om den aktuella objektet är rumsligt åtskild från alla regioner"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:228884a3594a8f791305d7eafe014dfe:l:sv",
+    "source": {
+      "other": "``overlay_disjoint('regions', filter:= population > 10000)`` → TRUE if the current feature is spatially disjoint from all the regions with a population greater than 10000"
+    },
+    "old": {
+      "other": "``overlay_disjoint('regions', filter:= population > 10000)`` → TRUE om den aktuella funktionen är spatialt åtskild från alla regioner med en population som är större än 10000"
+    },
+    "readback": {
+      "other": "``overlay_disjoint('regions', filter:= population > 10000)`` → TRUE om den aktuella objektet är rumsligt åtskild från alla regioner med en population som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:389cdbc666f7006981607ca68c3fc45b:l:sv",
+    "source": {
+      "other": "``overlay_disjoint('regions', name)`` → an array of names, for the regions spatially disjoint from the current feature"
+    },
+    "old": {
+      "other": "``overlay_disjoint('regions', name)`` → en array med namn för de regioner som är spatialt åtskilda från den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_disjoint('regions', name)`` → en array med namn för de regioner som är rumsligt åtskilda från den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:12422063ea3d0d273467800c335935e7:l:sv",
+    "source": {
+      "other": "``array_to_string(overlay_disjoint('regions', name))`` → a string as a comma separated list of names, for the regions spatially disjoint from the current feature"
+    },
+    "old": {
+      "other": "``array_to_string(overlay_disjoint('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som är spatialt åtskilda från den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``array_to_string(overlay_disjoint('regions', name))`` → en sträng som en kommaseparerad lista med namn för de regioner som är rumsligt åtskilda från den aktuella objektet"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:637c03c8748429723cc4e15bd4e03be5:l:sv",
+    "source": {
+      "other": "``array_sort(overlay_disjoint(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → an ordered array of names, for the regions spatially disjoint from the current feature and with a population greater than 10000"
+    },
+    "old": {
+      "other": "``array_sort(overlay_disjoint(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som är spatialt åtskilda från den aktuella funktionen och har en befolkning som är större än 10000"
+    },
+    "readback": {
+      "other": "``array_sort(overlay_disjoint(layer:='regions', expression:=\"name\", filter:= population > 10000))`` → en ordnad array med namn, för de regioner som är rumsligt åtskilda från den aktuella objektet och har en befolkning som är större än 10000"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d2e6cee359541c2dfb418c7d00b560d2:s:c7e9483603df90c97e2432d0b7f0cf93:l:sv",
+    "source": {
+      "other": "``overlay_disjoint(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → an array of geometries (in WKT), for up to two regions spatially disjoint from the current feature"
+    },
+    "old": {
+      "other": "``overlay_disjoint(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som är spatialt åtskilda från den aktuella funktionen"
+    },
+    "readback": {
+      "other": "``overlay_disjoint(layer:='regions', expression:= geom_to_wkt(@geometry), limit:=2)`` → en array av geometrier (i WKT), för upp till två regioner som är rumsligt åtskilda från den aktuella objektet"
     }
   }
 ]
