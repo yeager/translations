@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-27",
+  "projects": [
+    "haa",
+    "hac",
+    "haf",
+    "hai",
+    "mad",
+    "maf",
+    "mam",
+    "mas"
+  ],
+  "format_check": {
+    "files_checked": 8,
+    "entries_checked": 87293,
+    "errors": 0,
+    "warnings": 2,
+    "issues": [
+      {
+        "file": "/tmp/l10n-full-format/hac.po",
+        "line": 90474,
+        "severity": "warning",
+        "rule": "url-preservation",
+        "message": "URLs missing in translation: ['http://', 'https://']",
+        "context": "A link to the webpage that can manage the configur"
+      },
+      {
+        "file": "/tmp/l10n-full-format/hac.po",
+        "line": 180330,
+        "severity": "warning",
+        "rule": "url-preservation",
+        "message": "URLs missing in translation: ['https://[IP']",
+        "context": "As a prerequisite you must be able to log in to yo"
+      }
+    ]
+  },
+  "terminology_check": {
+    "files_checked": 8,
+    "entries_checked": 87293,
+    "errors": 0,
+    "warnings": 0,
+    "issues": []
+  },
+  "reference_check": {
+    "counts": {
+      "haa": {
+        "keys": 1702,
+        "source_references": 0,
+        "target_references": 5
+      },
+      "hac": {
+        "keys": 81751,
+        "archived_keys": 20,
+        "source_references": 24909,
+        "target_references": 25133
+      },
+      "haf": {
+        "keys": 13473,
+        "source_references": 1995,
+        "target_references": 2087
+      },
+      "hai": {
+        "keys": 9923,
+        "archived_keys": 34,
+        "source_references": 1,
+        "target_references": 9,
+        "target_cross_project": 6
+      },
+      "mad": {
+        "keys": 180,
+        "archived_keys": 2,
+        "source_references": 0,
+        "target_references": 0
+      },
+      "maf": {
+        "keys": 4073,
+        "source_references": 0,
+        "target_references": 0
+      },
+      "mam": {
+        "keys": 775,
+        "source_references": 0,
+        "target_references": 0
+      },
+      "mas": {
+        "keys": 3705,
+        "source_references": 0,
+        "target_references": 0
+      }
+    },
+    "findings": [
+      {
+        "project": "hac",
+        "key": "component::miele::entity::sensor::plate::state:::118",
+        "side": "source",
+        "issue": "missing",
+        "token": "[%key:component::miele::entity::sensor::plate::state::117%]"
+      },
+      {
+        "project": "hac",
+        "key": "component::miele::entity::sensor::plate::state:::118",
+        "issue": "different_destinations",
+        "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+        "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost%]"
+      },
+      {
+        "project": "hac",
+        "key": "component::miele::entity::sensor::plate::state:::217",
+        "side": "source",
+        "issue": "missing",
+        "token": "[%key:component::miele::entity::sensor::plate::state::117%]"
+      },
+      {
+        "project": "hac",
+        "key": "component::miele::entity::sensor::plate::state:::217",
+        "issue": "different_destinations",
+        "source": "[%key:component::miele::entity::sensor::plate::state::117%]",
+        "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_boost_2%]"
+      },
+      {
+        "project": "hac",
+        "key": "component::miele::entity::sensor::plate::state:::220",
+        "side": "source",
+        "issue": "missing",
+        "token": "[%key:component::miele::entity::sensor::plate::state::110%]"
+      },
+      {
+        "project": "hac",
+        "key": "component::miele::entity::sensor::plate::state:::220",
+        "issue": "different_destinations",
+        "source": "[%key:component::miele::entity::sensor::plate::state::110%]",
+        "target": "[%key:component::miele::entity::sensor::plate::state::plate_step_warm%]"
+      }
+    ]
+  },
+  "scope": "Active nonempty source and target; reference-bearing entries excluded from format lint and checked separately.",
+  "warning_review": [
+    {
+      "rule": "url-preservation",
+      "assessment": "MQTT URL schemes are preserved in inline code."
+    },
+    {
+      "rule": "url-preservation",
+      "assessment": "The Theben example preserves https:// and translates the bracketed explanatory placeholder."
+    }
+  ],
+  "reference_review": "The three Miele source references point to missing numeric keys. Swedish references use the previously verified semantic overrides documented in 2026-12-26-hac-miele-reference-audit."
+}
