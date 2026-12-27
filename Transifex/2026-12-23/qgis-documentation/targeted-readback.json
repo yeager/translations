@@ -162650,5 +162650,293 @@
     "readback": {
       "other": "Följande stycken beskriver de tillgängliga återanropsfunktionerna i detalj."
     }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:e7bd643788d17f5f3380fd0b3a5d2919:l:sv",
+    "source": {
+      "other": "This is called when the request is ready: incoming URL and data have been parsed and before entering the core services (WMS, WFS etc.) switch, this is the point where you can manipulate the input and perform actions like:"
+    },
+    "old": {
+      "other": "Detta kallas när begäran är klar: inkommande URL och data har analyserats och innan de går in i kärntjänsterna (WMS, WFS etc.) växlar, detta är den punkt där du kan manipulera inmatningen och utföra åtgärder som:"
+    },
+    "readback": {
+      "other": "Detta anropas när begäran är klar: inkommande URL och data har tolkats och kärntjänsterna (WMS, WFS med flera) har ännu inte valts. Här kan du ändra indata och till exempel"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:b9de8348893ceccb3d4cb6b4b4495311:l:sv",
+    "source": {
+      "other": "raise exceptions"
+    },
+    "old": {
+      "other": "göra undantag"
+    },
+    "readback": {
+      "other": "utlösa undantag"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:7e1bf7579e7740e287390f135019f13e:l:sv",
+    "source": {
+      "other": "This is called whenever any partial output is flushed from response buffer (i.e to **FCGI** ``stdout`` if the fcgi server is used) and from there, to the client. This occurs when huge content is streamed (like WFS GetFeature). In this case :meth:`onSendResponse() <qgis.server.QgsServerFilter.onSendResponse>` may be called multiple times."
+    },
+    "old": {
+      "other": "Detta anropas närhelst någon del av utdata spolas från svarsbufferten (dvs. till **FCGI** ``stdout`` om fcgi-servern används) och därifrån till klienten. Detta inträffar när stort innehåll strömmas (som WFS GetFeature). I detta fall kan :meth:`onSendResponse() <qgis.server.QgsServerFilter.onSendResponse>` anropas flera gånger."
+    },
+    "readback": {
+      "other": "Detta anropas när delar av utdata töms ur svarsbufferten (dvs. till **FCGI** ``stdout`` om FCGI-servern används) och skickas vidare till klienten. Detta inträffar när stora datamängder strömmas, till exempel vid WFS GetFeature. Då kan :meth:`onSendResponse() <qgis.server.QgsServerFilter.onSendResponse>` anropas flera gånger."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:e8d032958e552285f765216a942409cc:l:sv",
+    "source": {
+      "other": "This is called once when core services (if hit) finish their process and the request is ready to be sent to the client. As discussed above, this method will be called before the last (or unique) chunk of data is sent to the client. For streaming services, multiple calls to :meth:`onSendResponse() <qgis.server.QgsServerFilter.onSendResponse>` might have been called."
+    },
+    "old": {
+      "other": "Detta anropas en gång när kärntjänsterna (om de har träffats) har avslutat sin process och begäran är klar att skickas till klienten. Som diskuterats ovan kommer den här metoden att anropas innan den sista (eller unika) delen av data skickas till klienten. För strömningstjänster kan flera anrop till :meth:`onSendResponse() <qgis.server.QgsServerFilter.onSendResponse>` ha anropats."
+    },
+    "readback": {
+      "other": "Detta anropas en gång när kärntjänsterna, om de har anropats, har bearbetat begäran och den är klar att skickas till klienten. Metoden anropas innan den sista (eller enda) datadelen skickas till klienten. För strömmande tjänster kan :meth:`onSendResponse() <qgis.server.QgsServerFilter.onSendResponse>` ha anropats flera gånger."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:4c152a7588c970f98248a55621d59ac0:l:sv",
+    "source": {
+      "other": "Some work has still to be done on this topic: the current implementation can distinguish between handled and unhandled exceptions by setting a :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` property to an instance of QgsMapServiceException, this way the main C++ code can catch handled python exceptions and ignore unhandled exceptions (or better: log them)."
+    },
+    "old": {
+      "other": "Det återstår fortfarande en del arbete med detta ämne: den nuvarande implementeringen kan skilja mellan hanterade och ohanterade undantag genom att ställa in en :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>`-egenskap till en instans av QgsMapServiceException, på så sätt kan den huvudsakliga C++-koden fånga hanterade pythonundantag och ignorera ohanterade undantag (eller bättre: logga dem)."
+    },
+    "readback": {
+      "other": "Det återstår arbete på området. Den nuvarande implementationen kan skilja mellan hanterade och ohanterade undantag genom att tilldela en :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>`-egenskap en instans av QgsMapServiceException. Då kan den huvudsakliga C++-koden fånga hanterade Python-undantag och ignorera eller, hellre, logga ohanterade undantag."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:320b86a5f749e3c38c481e6c89245b1a:l:sv",
+    "source": {
+      "other": "This approach basically works but it is not very \"pythonic\": a better approach would be to raise exceptions from python code and see them bubbling up into C++ loop for being handled there."
+    },
+    "old": {
+      "other": "Detta tillvägagångssätt fungerar i princip men det är inte särskilt \"pythoniskt\": ett bättre tillvägagångssätt skulle vara att skapa undantag från pythonkod och se dem bubbla upp till C++-loopen för att hanteras där."
+    },
+    "readback": {
+      "other": "Tillvägagångssättet fungerar i princip, men följer inte riktigt Pythons konventioner. En bättre lösning vore att utlösa undantag i Python-koden och låta dem fortplantas till C++-loopen för hantering där."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:916b9432a31ec429d86b3331df6a149b:l:sv",
+    "source": {
+      "other": "This file is required by Python's import system. Also, QGIS Server requires that this file contains a :func:`serverClassFactory()` function, which is called when the plugin gets loaded into QGIS Server when the server starts. It receives reference to instance of :class:`QgsServerInterface <qgis.server.QgsServerInterface>` and must return instance of your plugin's class. This is how the example plugin :file:`__init__.py` looks like:"
+    },
+    "old": {
+      "other": "Denna fil krävs av Pythons importsystem. QGIS Server kräver också att denna fil innehåller en :func:`serverClassFactory()`-funktion, som anropas när tillägget laddas in i QGIS Server när servern startar. Den tar emot en referens till en instans av :class:`QgsServerInterface <qgis.server.QgsServerInterface>` och måste returnera en instans av plugin-programmets klass. Så här ser exempelpluginet :file:`__init__.py` ut:"
+    },
+    "readback": {
+      "other": "Denna fil krävs av Pythons importsystem. QGIS Server kräver också att filen innehåller en :func:`serverClassFactory()`-funktion, som anropas när insticksmodulen laddas i QGIS Server vid serverstart. Den tar emot en referens till en instans av :class:`QgsServerInterface <qgis.server.QgsServerInterface>` och måste returnera en instans av insticksmodulens klass. Så här ser exempelmodulens :file:`__init__.py` ut:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:8eeba783a41b598438b2dab5ec558011:l:sv",
+    "source": {
+      "other": "This is where the magic happens and this is how magic looks like: (e.g. :file:`HelloServer.py`)"
+    },
+    "old": {
+      "other": "Det är här det magiska händer och det är så här det magiska ser ut: (t.ex. :file:`HelloServer.py`)"
+    },
+    "readback": {
+      "other": "Här sker bearbetningen. Så här kan den se ut (t.ex. :file:`HelloServer.py`):"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:60eaf1ab9d3f6f64f7daadb3ab95e4a2:l:sv",
+    "source": {
+      "other": "A server plugin typically consists in one or more callbacks packed into instances of a :class:`QgsServerFilter <qgis.server.QgsServerFilter>`."
+    },
+    "old": {
+      "other": "Ett servertillägg består vanligtvis av en eller flera callbacks som packas in i instanser av en :class:`QgsServerFilter <qgis.server.QgsServerFilter>`."
+    },
+    "readback": {
+      "other": "En servertilläggsmodul består vanligtvis av en eller flera återanropsfunktioner som ingår i instanser av :class:`QgsServerFilter <qgis.server.QgsServerFilter>`."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:523c69a3791757fe22fd8db5483fffe5:l:sv",
+    "source": {
+      "other": "Each :class:`QgsServerFilter <qgis.server.QgsServerFilter>` implements one or more of the following callbacks:"
+    },
+    "old": {
+      "other": "Varje :class:`QgsServerFilter <qgis.server.QgsServerFilter>` implementerar en eller flera av följande callbacks:"
+    },
+    "readback": {
+      "other": "Varje :class:`QgsServerFilter <qgis.server.QgsServerFilter>` implementerar en eller flera av följande återanropsfunktioner:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:f5d64fa69764f37879760e5e8d7b159f:l:sv",
+    "source": {
+      "other": "The second parameter of :meth:`registerFilter() <qgis.server.QgsServerInterface.registerFilter>` sets a priority which defines the order for the callbacks with the same name (the lower priority is invoked first)."
+    },
+    "old": {
+      "other": "Den andra parametern i :meth:`registerFilter() <qgis.server.QgsServerInterface.registerFilter>` anger en prioritet som definierar ordningen för callbacks med samma namn (den med lägre prioritet anropas först)."
+    },
+    "readback": {
+      "other": "Den andra parametern i :meth:`registerFilter() <qgis.server.QgsServerInterface.registerFilter>` anger en prioritet som bestämmer ordningen för återanropsfunktioner med samma namn. Den med lägst prioritet anropas först."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:46f595bc73f46e3e70ac06eee3a65a62:l:sv",
+    "source": {
+      "other": "By using the three callbacks, plugins can manipulate the input and/or the output of the server in many different ways. In every moment, the plugin instance has access to the :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` through the :class:`QgsServerInterface <qgis.server.QgsServerInterface>`. The :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` class has plenty of methods that can be used to alter the input parameters before entering the core processing of the server (by using :func:`requestReady`) or after the request has been processed by the core services (by using :func:`sendResponse`)."
+    },
+    "old": {
+      "other": "Genom att använda de tre callbacks kan tillägg manipulera ingången och/eller utgången från servern på många olika sätt. I varje ögonblick har plugin-instansen tillgång till :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` genom :class:`QgsServerInterface <qgis.server.QgsServerInterface>`. Klassen :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` har många metoder som kan användas för att ändra ingångsparametrarna innan de går in i serverns kärnbearbetning (genom att använda :func:`requestReady`) eller efter att begäran har bearbetats av kärntjänsterna (genom att använda :func:`sendResponse`)."
+    },
+    "readback": {
+      "other": "Med de tre återanropsfunktionerna kan insticksmoduler ändra serverns indata och utdata på många sätt. Insticksmodulens instans har hela tiden tillgång till :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` via :class:`QgsServerInterface <qgis.server.QgsServerInterface>`. Klassen :class:`QgsRequestHandler <qgis.server.QgsRequestHandler>` har många metoder för att ändra indataparametrarna innan serverns kärnbearbetning börjar (med :func:`requestReady`) eller efter att kärntjänsterna har bearbetat begäran (med :func:`sendResponse`)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:e96de80fa30cdc351509710f142ab6b7:l:sv",
+    "source": {
+      "other": "The example plugin contains a test example that changes input parameters coming from the query string, in this example a new parameter is injected into the (already parsed) ``parameterMap``, this parameter is then visible by core services (WMS etc.), at the end of core services processing we check that the parameter is still there:"
+    },
+    "old": {
+      "other": "Exempeltillägget innehåller ett testexempel som ändrar inmatningsparametrar som kommer från frågesträngen, i det här exemplet injiceras en ny parameter i (redan analyserad) ``parameterMap``, den här parametern är sedan synlig av kärntjänster (WMS etc.), i slutet av kärntjänstbearbetningen kontrollerar vi att parametern fortfarande finns kvar:"
+    },
+    "readback": {
+      "other": "Exempelmodulen innehåller ett test som ändrar indataparametrar från frågesträngen. Här läggs en ny parameter till i den redan tolkade strukturen ``parameterMap``. Parametern blir då synlig för kärntjänsterna (WMS med flera). När kärntjänsterna har bearbetat begäran kontrollerar vi att parametern finns kvar:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:5d76dcfa53ae45bc31b75c62c44317c3:l:sv",
+    "source": {
+      "other": "The same technique can be exploited to use a custom service instead of a core one: you could for example skip a **WFS** **SERVICE** request or any other core request just by changing the **SERVICE** parameter to something different and the core service will be skipped. Then you can inject your custom results into the output and send them to the client (this is explained below)."
+    },
+    "old": {
+      "other": "Samma teknik kan utnyttjas för att använda en anpassad tjänst i stället för en kärntjänst: du kan t.ex. hoppa över en **WFS** **SERVICE**-begäran eller någon annan kärntjänstbegäran bara genom att ändra **SERVICE**-parametern till något annat och kärntjänsten kommer att hoppas över. Sedan kan du injicera dina anpassade resultat i utdata och skicka dem till klienten (detta förklaras nedan)."
+    },
+    "readback": {
+      "other": "Samma teknik kan användas för en egen tjänst i stället för en kärntjänst. Du kan till exempel hoppa över en **WFS**-begäran med **SERVICE** eller någon annan kärnbegäran genom att ändra parametern **SERVICE** till ett annat värde. Då hoppas kärntjänsten över. Sedan kan du lägga dina egna resultat i utdata och skicka dem till klienten (se nedan)."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:de6cb3845eed5b5b02494a96a372f694:l:sv",
+    "source": {
+      "other": "In this example the **SERVICE** parameter value is checked and if the incoming request is a **WMS** **GETMAP** and no exceptions have been set by a previously executed plugin or by the core service (WMS in this case), the WMS generated image is retrieved from the output buffer and the watermark image is added. The final step is to clear the output buffer and replace it with the newly generated image. Please note that in a real-world situation we should also check for the requested image type instead of supporting PNG or JPG only."
+    },
+    "old": {
+      "other": "I det här exemplet kontrolleras parametervärdet **SERVICE** och om den inkommande begäran är en **WMS** **GETMAP** och inga undantag har ställts in av ett tidigare exekverat plugin eller av kärntjänsten (WMS i det här fallet), hämtas den WMS-genererade bilden från utmatningsbufferten och vattenstämpelbilden läggs till. Det sista steget är att rensa utmatningsbufferten och ersätta den med den nyligen genererade bilden. Observera att i en verklig situation bör vi också kontrollera den begärda bildtypen i stället för att bara stödja PNG eller JPG."
+    },
+    "readback": {
+      "other": "I det här exemplet kontrolleras värdet på parametern **SERVICE**. Om den inkommande begäran är en **WMS**-**GETMAP** och varken en tidigare körd insticksmodul eller kärntjänsten (här WMS) har angett några undantag, hämtas bilden som WMS har skapat från utdatabufferten och vattenstämpeln läggs till. Det sista steget är att tömma utdatabufferten och ersätta innehållet med den nya bilden. I praktiken bör vi också kontrollera vilken bildtyp som begärts i stället för att bara stödja PNG eller JPG."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:0dc8b124e2015ec0c530e6ce8f3c7f29:l:sv",
+    "source": {
+      "other": "Access control filters gives the developer a fine-grained control over which layers, features and attributes can be accessed, the following callbacks can be implemented in an access control filter:"
+    },
+    "old": {
+      "other": "Filter för åtkomstkontroll ger utvecklaren en finkornig kontroll över vilka lager, funktioner och attribut som kan nås, följande callbacks kan implementeras i ett filter för åtkomstkontroll:"
+    },
+    "readback": {
+      "other": "Filter för åtkomstkontroll ger utvecklaren detaljerad kontroll över vilka lager, geoobjekt och attribut som är tillgängliga. Följande återanropsfunktioner kan implementeras i ett sådant filter:"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:6aa0c591995f9ac11e3074acc778c0fe:l:sv",
+    "source": {
+      "other": "On all those methods we have the layer on argument to be able to customise the restriction per layer."
+    },
+    "old": {
+      "other": "För alla dessa metoder har vi argumentet lager på lager för att kunna anpassa begränsningen per lager."
+    },
+    "readback": {
+      "other": "Alla dessa metoder tar lagret som argument så att begränsningen kan anpassas per lager."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:b2eee546887391e48f52f5d03d2514f2:l:sv",
+    "source": {
+      "other": "For example, to limit to features where the attribute ``role`` is equal to ``user``."
+    },
+    "old": {
+      "other": "Till exempel för att begränsa till funktioner där attributet ``role`` är lika med ``user``."
+    },
+    "readback": {
+      "other": "Till exempel för att begränsa resultatet till geoobjekt där attributet ``role`` är lika med ``user``."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:be38505c02309d21a8990a911b45aee8:l:sv",
+    "source": {
+      "other": "A server plugin is a standard QGIS Python plugin as described in :ref:`developing_plugins`, that just provides an additional (or alternative) interface: a typical QGIS desktop plugin has access to QGIS application through the :class:`QgisInterface <qgis.gui.QgisInterface>` instance, a server plugin has only access to a :class:`QgsServerInterface <qgis.server.QgsServerInterface>` when it is executed within the QGIS Server application context."
+    },
+    "old": {
+      "other": "Ett servertillägg är ett standard QGIS Python-tillägg enligt beskrivningen i :ref:`developing_plugins`, som bara tillhandahåller ett ytterligare (eller alternativt) gränssnitt: ett typiskt QGIS-skrivbordsplugin har tillgång till QGIS-applikationen via :class:`QgisInterface <qgis.gui.QgisInterface>`, medan ett servertillägg endast har tillgång till :class:`QgsServerInterface <qgis.server.QgsServerInterface>` när det körs i QGIS Server-applikationskontext."
+    },
+    "readback": {
+      "other": "Ett servertillägg är ett standard QGIS Python-tillägg enligt beskrivningen i :ref:`developing_plugins`, som bara tillhandahåller ett ytterligare (eller alternativt) gränssnitt: ett typiskt QGIS-skrivbordsinsticksmodul har tillgång till QGIS-applikationen via :class:`QgisInterface <qgis.gui.QgisInterface>`, medan ett servertillägg endast har tillgång till :class:`QgsServerInterface <qgis.server.QgsServerInterface>` när det körs i QGIS Server-applikationskontext."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:94bece5e43c62399964043046ea10547:l:sv",
+    "source": {
+      "other": "To make QGIS Server aware that a plugin has a server interface, a special metadata entry is needed (in :file:`metadata.txt`)::"
+    },
+    "old": {
+      "other": "För att göra QGIS Server medveten om att ett tillägg har ett servergränssnitt behövs en speciell metadatapost (i :file:`metadata.txt`)::"
+    },
+    "readback": {
+      "other": "För att QGIS Server ska känna till att en insticksmodul har ett servergränssnitt behövs en särskild metadatapost (i :file:`metadata.txt`)::"
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:2dac0d4e44ab84fd7f3d77ab4661f000:l:sv",
+    "source": {
+      "other": "The `qgis3-server-vagrant <https://github.com/elpaso/qgis3-server-vagrant/tree/master/resources/web/plugins>`_ example plugin discussed here (with many more) is available on github, a few server plugins are also published in the official `QGIS plugins repository <https://plugins.qgis.org/plugins/server>`_."
+    },
+    "old": {
+      "other": "Exempeltillägget `qgis3-server-vagrant <https://github.com/elpaso/qgis3-server-vagrant/tree/master/resources/web/tillägg>`_ som diskuteras här (med många fler) finns tillgängligt på github, några servertillägg publiceras också i det officiella `QGIS tillägg repository <https://tillägg.qgis.org/tillägg/server>`_."
+    },
+    "readback": {
+      "other": "Exempeltillägget `qgis3-server-vagrant <https://github.com/elpaso/qgis3-server-vagrant/tree/master/resources/web/plugins>`_ som diskuteras här (med många fler) finns tillgängligt på github, några servertillägg publiceras också i det officiella `QGIS plugins repository <https://plugins.qgis.org/plugins/server>`_."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:fcf419242636f769fe836e41a4bdd367:l:sv",
+    "source": {
+      "other": ":attr:`canInsert <qgis.server.QgsAccessControlFilter.LayerPermissions.canInsert>` to be able to insert a new feature."
+    },
+    "old": {
+      "other": ":attr:`canInsert <qgis.server.QgsAccessControlFilter.LayerPermissions.canInsert>` för att kunna infoga en ny funktion."
+    },
+    "readback": {
+      "other": ":attr:`canInsert <qgis.server.QgsAccessControlFilter.LayerPermissions.canInsert>` för att kunna infoga en ny geoobjekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:8ebd4c44eac8e12111e6a58aeeb69c4c:l:sv",
+    "source": {
+      "other": ":attr:`canUpdate <qgis.server.QgsAccessControlFilter.LayerPermissions.canUpdate>` to be able to update a feature."
+    },
+    "old": {
+      "other": ":attr:`canUpdate <qgis.server.QgsAccessControlFilter.LayerPermissions.canUpdate>` för att kunna uppdatera en funktion."
+    },
+    "readback": {
+      "other": ":attr:`canUpdate <qgis.server.QgsAccessControlFilter.LayerPermissions.canUpdate>` för att kunna uppdatera en geoobjekt."
+    }
+  },
+  {
+    "id": "o:qgis:p:qgis-documentation:r:d7ee3f7e98cc960e172d57de8bea546b:s:db95fe36cd11592deaf845054b493508:l:sv",
+    "source": {
+      "other": ":attr:`canDelete <qgis.server.QgsAccessControlFilter.LayerPermissions.canDelete>` to be able to delete a feature."
+    },
+    "old": {
+      "other": ":attr:`canDelete <qgis.server.QgsAccessControlFilter.LayerPermissions.canDelete>` för att kunna ta bort en funktion."
+    },
+    "readback": {
+      "other": ":attr:`canDelete <qgis.server.QgsAccessControlFilter.LayerPermissions.canDelete>` för att kunna ta bort en geoobjekt."
+    }
   }
 ]
