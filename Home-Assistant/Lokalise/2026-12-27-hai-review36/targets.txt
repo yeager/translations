@@ -1,0 +1,25 @@
+till exempel http://homeassistant.local:8123/
+Du kan inte ta bort den enda tillgängliga URL:en.
+Intern URL kommer att användas när det primära nätverksgränssnittet har en MAC-adress som matchar en av de här hårdvaruadresserna.
+Hårdvaruadresser måste se ut som aa:bb:cc:dd:ee:ff
+Är du säker på att du vill radera den här servern?
+Om du aktiverar detta med en osäker URL (http) kan din säkerhet äventyras i offentliga nätverk.
+Om du har en osäker anslutning kan detta exponera din autentiseringstoken på offentliga nätverk.
+Importera ett PKCS#12 (.p12)-certifikat för ömsesidig TLS-autentisering. Krävs när din Home Assistant-server kräver klientcertifikat.
+Ange lösenordet för certifikatfilen
+Certifikatet kommer att tas bort från enheten. Du måste importera det igen för att använda mTLS-autentisering.
+Behandla denna URL som känslig. Alla som har den kan skicka förfrågningar till denna webhook för mobilappen.
+Dra för att ändra ordningen på dina servrar. Den som ligger överst används som standardserver.
+Ge full åtkomst till ”Påminnelser” i appen ”Inställningar” för att synkronisera dina listor.
+Inga listor har synkroniserats än. Välj en lista i Apple Påminnelser och en att-göra-lista i Home Assistant som du vill hålla synkroniserade.
+Detta gäller endast vid tvåvägssynkronisering. Om samma objekt har redigerats i båda apparna sedan den senaste synkroniseringen behålls den version som kommer från den sida du väljer här.
+Ingenting synkroniseras när appen är stängd eller körs i bakgrunden. Ändringar från Apple Påminnelser och Home Assistant synkroniseras när appen körs igen. Den här inställningen ber iOS att kortvarigt väcka appen för synkronisering, men iOS avgör om och när det sker utifrån batterinivån, energisparläget och hur ofta du använder appen.
+Ändringar som görs i Apple Påminnelser synkroniseras direkt så länge appen är öppen. Home Assistant kan inte meddela appen om sina ändringar, så dessa hämtas när du öppnar appen, när du synkroniserar manuellt och enligt detta schema.
+Håll Apple Påminnelselistor och Home Assistant-att-göra-listor synkroniserade.
+Behandla dessa URL:er som känsliga. Den som har tillgång till dem kan skicka förfrågningar till den här mobilappens webhook.
+För att upptäcka ditt hemnätverk måste appen läsa av dess Wi-Fi-namn. iOS delar bara namnet med appar som har platsåtkomst. ”Exakt position” måste vara aktiverat för att namnet ska kunna läsas av, även när du använder appen. Dessutom krävs ”Alltid” för att läsa av namnet i bakgrunden för sensorer och aviseringar. Tryck här för att ändra inställningarna.
+Ingen URL kan användas med de nuvarande inställningarna
+Sensoruppdateringar, aviseringsåtgärder och lokal push fortsätter att fungera när appen är stängd. I bakgrunden delar iOS bara nätverksnamnet när platsåtkomsten är inställd på ”Alltid” i stället för ”När appen används”. Utan den behörigheten känns hemnätverket inte igen och anslutningarna sker på samma sätt som när du är borta.
+”Exakt position” måste vara aktiverat varje gång Wi-Fi-namnet läses av. Alternativet ”Alltid” behövs också för att läsa av namnet i bakgrunden. Utan det används den interna URL:en fortfarande när appen är öppen. Om nätverket inte kan matchas väljer appen en annan anslutning enligt beskrivningen ovan.
+Minst en hårdvaruadress anges
+Du kommer hem och öppnar appen. Wi-Fi-namnet läses av direkt och stämmer överens med ett nätverk i listan. Kontrollpanelen läses då in via den interna URL:en. För detta måste ”Exakt position” redan vara aktiverat. Om det är avstängt lämnar iOS bara ut en ungefärlig position och aldrig nätverksnamnet. Då fortsätter appen att använda den externa URL:en även när du är hemma.
