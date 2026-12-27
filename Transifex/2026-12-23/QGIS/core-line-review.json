@@ -104561,5 +104561,367 @@
       "other": "Skapar ett punktlager med önskat antal slumpvisa punkter i varje polygon i ett givet lager."
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8963,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:70221ac738aa7003a06135193d4cf981:l:sv",
+    "source": {
+      "other": "<p>This algorithm creates a point layer with points placed randomly on the lines of the <i>Input line layer</i>. The default behavior is that the generated point features inherit the attributes of the line feature on which they were generated.</p><p>Parameters / options:</p> <ul> <li>For each feature in the <i><b>Input line layer</b></i>, the algorithm attempts to add the specified <i><b>Number of points for each feature</b></i> to the output layer.</li> <li>A <i><b>Minimum distance between points</b></i> and a <i><b>Global minimum distance between points</b></i> can be specified. A point will not be added if there is an already generated point within this (Euclidean) distance from the generated location. With <i>Minimum distance between points</i>, only points on the same line feature are considered, while for <i>Global minimum distance between points</i> all previously generated points are considered. If the <i>Global minimum distance between points</i> is set larger than the (local) <i>Minimum distance between points</i>, the latter has no effect.<br> If the <i>Minimum distance between points</i> is too large, it may not be possible to generate the specified <i>Number of points for each feature</i>.</li> <li>The <i><b>Maximum number of attempts per point</b></i> is only relevant if <i>Minimum distance between points</i> or <i>Global minimum distance between points</i> is greater than 0. The total number of points will be<br> <b>number of input features</b> * <b>Number of points for each feature</i><br> if there are no misses and all features have proper geometries.</li> <li>The seed for the random generator can be provided (<i>Random seed</i> - integer, greater than 0).</li> <li>The user can choose not to <i><b>Include line feature attributes</b></i> in the generated point features.</li> </ul> <p>Output from the algorithm:</p> <ul> <li> A point layer containing the random points (<code>OUTPUT</code>).</li> <li> The number of generated features (<code>POINTS_GENERATED</code>).</li> <li> The number of missed points (<code>POINTS_MISSED</code>).</li> <li> The number of features with non-empty geometry and missing points (<code>LINES_WITH_MISSED_POINTS</code>).</li> <li> The number of features with an empty or no geometry (<code>LINES_WITH_EMPTY_OR_NO_GEOMETRY</code>).</li> </ul>"
+    },
+    "old": {
+      "other": "<p>Denna algoritm skapar ett punktlager med punkter placerade slumpmässigt på linjerna av <i>Indatalager, linje</i>. Standardbeteendet är att de skapade punkterna ärver attributen från linjen vilken de skapades på.</p><p>Parametrar / alternativ:</p> <ul> <li>För varje objekt i <i><b>Indatalager, linje</b></i>, försöker algoritmen skapa det angivna <i><b>Antal punkter för varje objekt</b></i> i utdatalagret.</li> <li>Ett <i><b>Minsta avstånd mellan punkter</b></i> och ett <i><b>Globalt minsta avstånd mellan punkter</b></i> kan anges. En punkt kommer inte att läggas till om det redan finns en skapad punkt inom detta (Euklidiska) avstånd från den genererade positionen. Med <i>Minsta avstånd mellan punkter</i>, tas endast hänsyn till punkter på samma linje, medan <i>Globalt minsta avstånd mellan punkter</i> tar hänsyn till alla tidigare genererade punkter. Om <i>Globalt minsta avstånd mellan punkter</i> är angivet större än det (lokala)<i>Minsta avstånd mellan punkter</i>, har det senare ingen verkan.<br> Om <i>Minsta avstånd mellan punkter</i> är för stort, är det kanske inte möjligt att skapa det angivna <i>Antal punkter för varje objekt</i>.</li> <li><i><b>Största antal försök att hitta en punkt</b></i> är bara relevant om <i>Minsta avstånd mellan punkter</i> eller <i>Globalt minsta avstånd mellan punkter</i>är större än 0. Totalt antal skapade punkter kommer bli<br> <b>antalet indataobjekt</b> * <b>Antal punkter för varje objekt</i><br> om det inte blir några missar och alla objekt har rätt geometrier.</li> <li>Seedningen för slumpgeneratorn kan anges (<i>Seedning för slumpgenerator</i> - heltal, större än 0).</li> <li>Användaren kan välja att inte <i><b>Inkludera linjeattribut</b></i> i de skapade punktobjekten.</li> </ul> <p>Utdata från algoritmen:</p> <ul> <li> Ett punktlager med de slumpmässiga punkterna (<code>OUTPUT</code>).</li> <li> Antalet skapade punkter (<code>POINTS_GENERATED</code>).</li> <li> Antalet missade punkter (<code>POINTS_MISSED</code>).</li> <li> Antalet objekt med icke tom geometri och missade punkter (<code>LINES_WITH_MISSED_POINTS</code>).</li> <li> Antalet objekt med tom eller ingen geometri (<code>LINES_WITH_EMPTY_OR_NO_GEOMETRY</code>).</li> </ul>"
+    },
+    "readback": {
+      "other": "<p>Den här algoritmen skapar ett punktlager med slumpmässigt placerade punkter på linjerna i <i>Indatalager, linje</i>. Som standard ärver punktobjekten attributen från den linje där de skapades.</p><p>Parametrar och alternativ</p> <ul> <li>För varje objekt i <i><b>Indatalager, linje</b></i> försöker algoritmen lägga till det angivna antalet punkter i utdatalagret.</li> <li>Ett <i><b>Minsta avstånd mellan punkter</b></i> och ett <i><b>Globalt minsta avstånd mellan punkter</b></i> kan anges. En punkt läggs inte till om en tidigare skapad punkt finns inom detta euklidiska avstånd från positionen. Med <i>Minsta avstånd mellan punkter</i> beaktas bara punkter på samma linje. Med <i>Globalt minsta avstånd mellan punkter</i> beaktas alla tidigare skapade punkter. Om det globala avståndet är större än det lokala har det lokala ingen effekt.<br> Om det lokala avståndet är för stort kanske det angivna antalet punkter inte kan skapas.</li> <li><i><b>Maximalt antal försök per punkt</b></i> är bara relevant om något av minimiavstånden är större än 0. Om inga punkter missas och alla objekt har giltiga geometrier blir antalet punkter<br> <b>antal indataobjekt</b> * <b>antal punkter för varje objekt</b>.</li> <li>Startvärdet för slumptalsgeneratorn kan anges (<i>Startvärde</i> – heltal större än 0).</li> <li>Du kan välja att inte <i><b>inkludera linjeobjektens attribut</b></i> i de skapade punktobjekten.</li> </ul> <p>Utdata från algoritmen</p> <ul> <li>Ett punktlager med de slumpmässiga punkterna (<code>OUTPUT</code>).</li> <li>Antalet skapade objekt (<code>POINTS_GENERATED</code>).</li> <li>Antalet missade punkter (<code>POINTS_MISSED</code>).</li> <li>Antalet objekt med icke tom geometri och missade punkter (<code>LINES_WITH_MISSED_POINTS</code>).</li> <li>Antalet objekt med tom eller ingen geometri (<code>LINES_WITH_EMPTY_OR_NO_GEOMETRY</code>).</li> </ul>"
+    }
+  },
+  {
+    "index": 8968,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d94171079cac9662e3a48f75f2d83d0f:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with random values.\nBy default, the values will range between the minimum and maximum value of the specified output raster type. This can be overridden by using the advanced parameters for lower and upper bound value. If the bounds have the same value or both are zero (default) the algorithm will create random values in the full value range of the chosen raster data type. Choosing bounds outside the acceptable range of the output raster type will abort the algorithm."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med  slumpmässiga värden.\nSom standard kommer värdena att fördelas mellan minsta och största värdet av den angivna rastertypen i utdata. Detta kan åsidosättas genom att använda de avancerade parametrarna för värde på undre och övre gränsvärde. Om gränsvärdena har samma värde eller båda är noll (standard) kommer algoritmen att skapa slumpvärden i hela intervallet för rastrets datatyp. Att välja gränsvärden utanför det acceptabla intervallet för datatypen kommer att avbryta algoritmen."
+    },
+    "readback": {
+      "other": "Den här algoritmen sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med slumpmässiga värden.\nSom standard kommer värdena att fördelas mellan minsta och största värdet av den angivna rastertypen i utdata. Detta kan åsidosättas genom att använda de avancerade parametrarna för undre och övre gränsvärde. Om gränsvärdena har samma värde eller båda är noll (standard) kommer algoritmen att skapa slumpvärden i hela värdeintervallet för rastrets datatyp. Att välja gränsvärden utanför det acceptabla intervallet för datatypen kommer att avbryta algoritmen."
+    }
+  },
+  {
+    "index": 8969,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:44b6cc47260d2a02e22ec464fbc0c9c4:l:sv",
+    "source": {
+      "other": "Generates a raster layer for a given extent and cell size filled with random values."
+    },
+    "old": {
+      "other": "Skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med slumpmässiga värden."
+    },
+    "readback": {
+      "other": "Sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med slumpmässiga värden."
+    }
+  },
+  {
+    "index": 8975,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d6a9fd8d39281054bf4b433c43290bb7:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with binomially distributed random values.\nBy default, the values will be chosen given an N of 10 and a probability of 0.5. This can be overridden by using the advanced parameter for N and probability. The raster data type is set to Integer types (Integer16 by default). The binomial distribution random values are defined as positive integer numbers. A floating point raster will represent a cast of integer values to floating point."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med binomiala slumpmässiga värden.\nSom standard kommer värdena väljas med ett N på 10 och en sannolikhet på 0,5. Detta kan åsidosättas genom att använda de avancerade parametrarna för värde på N och sannolikhet. Rastrets datatyp sätts till heltal (Integer 16 som standard). Den binomiala fördelningens slumpvärden definieras som positiva heltal. Ett raster med flyttal kommer att innehålla en konvertering av heltal till flyttal."
+    },
+    "readback": {
+      "other": "Den här algoritmen sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med binomiala slumpmässiga värden.\nSom standard väljs värdena med N = 10 och en sannolikhet på 0,5. Detta kan åsidosättas genom att använda de avancerade parametrarna för N och sannolikhet. Rastrets datatyp sätts till heltal (Integer 16 som standard). Den binomiala fördelningens slumpvärden definieras som positiva heltal. Ett raster med flyttal kommer att innehålla en konvertering av heltal till flyttal."
+    }
+  },
+  {
+    "index": 8976,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4890a2a4b2e406ca34ceb2c70fb80d73:l:sv",
+    "source": {
+      "other": "Generates a raster layer for a given extent and cell size filled with binomially distributed random values."
+    },
+    "old": {
+      "other": "Skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med binomiala slumpmässiga värden."
+    },
+    "readback": {
+      "other": "Sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med binomiala slumpmässiga värden."
+    }
+  },
+  {
+    "index": 8977,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c4d0c7617521fb68e1c0f3f56d35aa59:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with exponentially distributed random values.\nBy default, the values will be chosen given a lambda of 1.0. This can be overridden by using the advanced parameter for lambda. The raster data type is set to Float32 by default as the exponential distribution random values are floating point numbers."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med exponentiellt fördelade slumpmässiga värden.\nSom standard kommer värdena väljas med ett lambda på 1,0. Detta kan åsidosättas genom att använda den avancerade parametern för lambda. Rastrets datatyp sätts till Float32 som standard eftersom den exponentiella fördelningens slumvärden är flyttal."
+    },
+    "readback": {
+      "other": "Den här algoritmen sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med exponentiellt fördelade slumpmässiga värden.\nSom standard väljs värdena med lambda = 1,0. Detta kan åsidosättas genom att använda den avancerade parametern för lambda. Rastrets datatyp sätts till Float32 som standard eftersom den exponentiella fördelningens slumpvärden är flyttal."
+    }
+  },
+  {
+    "index": 8978,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:beb46f376b50d79242f0b1b35b228dc7:l:sv",
+    "source": {
+      "other": "Generates a raster layer for a given extent and cell size filled with exponentially distributed random values."
+    },
+    "old": {
+      "other": "Skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med exponentiellt fördelade slumpmässiga värden."
+    },
+    "readback": {
+      "other": "Sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med exponentiellt fördelade slumpmässiga värden."
+    }
+  },
+  {
+    "index": 8979,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0d0932b347433ac9e406438fa35873e0:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with gamma distributed random values.\nBy default, the values will be chosen given an alpha and beta value of 1.0. This can be overridden by using the advanced parameter for alpha and beta. The raster data type is set to Float32 by default as the gamma distribution random values are floating point numbers."
+    },
+    "old": {
+      "other": "Denna algoritm kapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med gamma-fördelade slumpmässiga värden.\nSom standard kommer värdena väljas med ett alfa- och betavärde på 1,0. Detta kan åsidosättas genom att använda den avancerade parametern för alfa och beta. Rastrets datatyp sätts till Float32 som standard eftersom den gamma-fördelningens slumvärden är flyttal."
+    },
+    "readback": {
+      "other": "Den här algoritmen skapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med gammafördelade slumpmässiga värden.\nSom standard väljs värdena med ett alfa- och betavärde på 1,0. Detta kan åsidosättas genom att använda de avancerade parametrarna för alfa och beta. Rastrets datatyp sätts till Float32 som standard eftersom gammafördelningens slumpvärden är flyttal."
+    }
+  },
+  {
+    "index": 8980,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:141971343272286f10dbb7a833bb9a6c:l:sv",
+    "source": {
+      "other": "Generates a raster layer for a given extent and cell size filled with gamma distributed random values."
+    },
+    "old": {
+      "other": "Skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med gamma-fördelade slumpmässiga värden."
+    },
+    "readback": {
+      "other": "Sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med gammafördelade slumpmässiga värden."
+    }
+  },
+  {
+    "index": 8981,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1571502535d1833d9f3baf7301edc56a:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with geometrically distributed random values.\nBy default, the values will be chosen given a probability of 0.5. This can be overridden by using the advanced parameter for mean value. The raster data type is set to Integer types (Integer16 by default). The geometric distribution random values are defined as positive integer numbers. A floating point raster will represent a cast of integer values to floating point."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med geometriskt fördelade slumpmässiga värden.\nSom standard kommer värdena väljas med en sannolikhet på 0,5. Detta kan åsidosättas genom att använda de avancerade parametrarna för medelvärde. Rastrets datatyp sätts till heltal (Integer 16 som standard). Den geometriska fördelningens slumpvärden definieras som positiva heltal. Ett raster med flyttal kommer att innehålla en konvertering av heltal till flyttal."
+    },
+    "readback": {
+      "other": "Den här algoritmen sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med geometriskt fördelade slumpmässiga värden.\nSom standard väljs värdena med en sannolikhet på 0,5. Detta kan åsidosättas genom att använda de avancerade parametrarna för medelvärde. Rastrets datatyp sätts till heltal (Integer 16 som standard). Den geometriska fördelningens slumpvärden definieras som positiva heltal. Ett raster med flyttal kommer att innehålla en konvertering av heltal till flyttal."
+    }
+  },
+  {
+    "index": 8982,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1c8711d8507f1a41f92d660a89f8632b:l:sv",
+    "source": {
+      "other": "Generates a raster layer for a given extent and cell size filled with geometrically distributed random values."
+    },
+    "old": {
+      "other": "Skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med geometriskt fördelade slumpmässiga värden."
+    },
+    "readback": {
+      "other": "Sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med geometriskt fördelade slumpmässiga värden."
+    }
+  },
+  {
+    "index": 8983,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:18027dda752867b37d902f2e7c2c5708:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with negative binomially distributed random values.\nBy default, the values will be chosen given a distribution parameter k of 10.0 and a probability of 0.5. This can be overridden by using the advanced parameters for k and probability. The raster data type is set to Integer types (Integer 16 by default). The negative binomial distribution random values are defined as positive integer numbers. A floating point raster will represent a cast of integer values to floating point."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med binominala slumpmässiga värden.\nSom standard kommer värdena väljas med etn distributionsparameter k på 10,0 och en sannolikhet på 0,5. Detta kan åsidosättas genom att använda de avancerade parametrarna för värde på k och sannolikhet. Rastrets datatyp sätts till heltal (Integer 16 som standard). Den negativa binominala fördelningens slumpvärden definieras som positiva heltal. Ett raster med flyttal kommer att innehålla en konvertering av heltal till flyttal."
+    },
+    "readback": {
+      "other": "Den här algoritmen sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med binomialfördelade slumpmässiga värden.\nSom standard väljs värdena med en distributionsparameter k på 10,0 och en sannolikhet på 0,5. Detta kan åsidosättas genom att använda de avancerade parametrarna för k och sannolikhet. Rastrets datatyp sätts till heltal (Integer 16 som standard). Den negativa binomialfördelningens slumpvärden definieras som positiva heltal. Ett raster med flyttal kommer att innehålla en konvertering av heltal till flyttal."
+    }
+  },
+  {
+    "index": 8984,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4b21b6e5e4231431066a65f65d670dc2:l:sv",
+    "source": {
+      "other": "Generates a raster layer for a given extent and cell size filled with negative binomially distributed random values."
+    },
+    "old": {
+      "other": "Skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med binominala slumpmässiga värden"
+    },
+    "readback": {
+      "other": "Skapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med negativt binomialfördelade slumpvärden."
+    }
+  },
+  {
+    "index": 8985,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d1deb3c30d9561d600e999818d26712b:l:sv",
+    "source": {
+      "other": "This algorithm generates a raster layer for a given extent and cell size filled with normally distributed random values.\nBy default, the values will be chosen given a mean of 0.0 and a standard deviation of 1.0. This can be overridden by using the advanced parameters for mean and standard deviation value. The raster data type is set to Float32 by default as the normal distribution random values are floating point numbers."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett rasterlager för en angiven utsträckning och cellstorlek fyllt med normalfördelade slumpmässiga värden.\nSom standard kommer värdena väljas med ett medelvärde på 0,0 och en standardavvikelse på 1,0. Detta kan åsidosättas genom att använda de avancerade parametrarna för värde på medel och standardavvikelse. Rastrets datatyp sätts till Float32 som standard eftersom normalfördelningens slumvärden är flyttal."
+    },
+    "readback": {
+      "other": "Den här algoritmen sskapar ett rasterlager för en angiven utbredning och cellstorlek fyllt med normalfördelade slumpmässiga värden.\nSom standard väljs värdena med ett medelvärde på 0,0 och en standardavvikelse på 1,0. Detta kan åsidosättas genom att använda de avancerade parametrarna för medelvärde och standardavvikelse. Rastrets datatyp sätts till Float32 som standard eftersom normalfördelningens slumpvärden är flyttal."
+    }
+  },
+  {
+    "index": 8956,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:f65ff40c54a44acf119b8041814a8cd5:l:sv",
+    "source": {
+      "other": "Total number of points generated: %1\nNumber of missed points: %2\nPolygons with missing points: %3\nFeatures with empty or missing geometries: %4"
+    },
+    "old": {
+      "other": "Totalt antal skapade punkter:  %1\nAntalet missade punkter: %2\nPolygoner med missade punkter:  %3\nObjekt med tom eller ingen geometri: %4"
+    },
+    "readback": {
+      "other": "Totalt antal skapade punkter: %1\nAntal missade punkter: %2\nPolygoner med missade punkter: %3\nObjekt med tom eller ingen geometri: %4"
+    }
+  },
+  {
+    "index": 8965,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2584a59b8797b0bbcc0d35ca83ab5822:l:sv",
+    "source": {
+      "other": "Total number of points generated:  %1\nNumber of missed points: %2\nFeatures with missing points:  %3\nFeatures with empty or missing geometries: %4"
+    },
+    "old": {
+      "other": "Totalt antal skapade punkter:  %1\nAntalet missade punkter: %2\nObjekt med missade punkter:  %3\nObjekt med tom eller ingen geometri: %4"
+    },
+    "readback": {
+      "other": "Totalt antal skapade punkter: %1\nAntal missade punkter: %2\nObjekt med missade punkter: %3\nObjekt med tom eller ingen geometri: %4"
+    }
+  },
+  {
+    "index": 8957,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:301916f937aa7bd84d08f218cee12037:l:sv",
+    "source": {
+      "other": "Random points on lines"
+    },
+    "target": {
+      "other": "Slumpmässiga punkter på linjer"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8958,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c799f41aae2911a03b48ed484990f939:l:sv",
+    "source": {
+      "other": "Minimum distance between points (per feature)"
+    },
+    "target": {
+      "other": "Minsta avstånd mellan punkter (per objekt)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8959,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:40b462624f859cb7a8d69eac3179c9b3:l:sv",
+    "source": {
+      "other": "The minimum distance between points within one line feature."
+    },
+    "target": {
+      "other": "Minsta avstånd mellan punkter inom ett linjeobjekt."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8960,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c3ef0e10e1bfb57a028a7ca7c1d260cb:l:sv",
+    "source": {
+      "other": "Include line attributes"
+    },
+    "target": {
+      "other": "Inkludera linjeattribut"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8961,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:48cb45e6d224d2fba6b5aeca6edb0f9c:l:sv",
+    "source": {
+      "other": "If checked, a point will get the attributes from the line on which it is placed."
+    },
+    "target": {
+      "other": "Om alternativet är markerat får varje punkt attributen från linjen där den placeras."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8962,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:64704b3916dca3e617b81da194542297:l:sv",
+    "source": {
+      "other": "Number of features with missed points"
+    },
+    "target": {
+      "other": "Antal objekt med missade punkter"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8964,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2d329972458cacb22d9b15a0b08677e9:l:sv",
+    "source": {
+      "other": "Creates a point layer with points placed randomly on the lines of an input layer."
+    },
+    "target": {
+      "other": "Skapar ett nytt punktlager med punkter slumpmässigt placerade på linjer i ett indatalager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8966,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:9a932453b3df3842cd935d976e37b576:l:sv",
+    "source": {
+      "other": "Create random raster layer (uniform distribution)"
+    },
+    "target": {
+      "other": "Skapa slumpraster (jämn fördelning)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8967,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:efbc1a8f3ada10b1ae9b441a85fdd0af:l:sv",
+    "source": {
+      "other": "raster,create,random"
+    },
+    "target": {
+      "other": "raster,skapa,slumpmässigt"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8970,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:adcb4280f04e835791789d4b01259377:l:sv",
+    "source": {
+      "other": "The chosen lower bound for random number range is greater than the upper bound. The lower bound value must be smaller than the upper bound value."
+    },
+    "target": {
+      "other": "Det undre gränsvärdet för slumptalens intervall är större än det övre gränsvärdet. Det undre gränsvärdet måste vara mindre än det övre gränsvärdet."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8971,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:148054395b60aa5ce050412d67026588:l:sv",
+    "source": {
+      "other": "Raster datasets of type %3 only accept positive values between %1 and %2. Please choose other bounds for random values."
+    },
+    "target": {
+      "other": "Raster av typ %3 kan bara innehålla positiva värden mellan %1 och %2. Välj andra gränsvärden för slumpvärden."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8972,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ef5d3aac6521198b226565011a11f341:l:sv",
+    "source": {
+      "other": "Raster datasets of type %3 only accept values between %1 and %2. Please choose other bounds for random values."
+    },
+    "target": {
+      "other": "Raster av typ %3 kan bara innehålla värden mellan %1 och %2. Välj andra gränsvärden för slumpvärden."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8973,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fd0ed6f5f0bbdc067cb831fa75684e3a:l:sv",
+    "source": {
+      "other": "Create random raster layer (binomial distribution)"
+    },
+    "target": {
+      "other": "Skapa slumpraster (binomial fördelning)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 8974,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:352af42d1d349592da8a7ca55e1d052a:l:sv",
+    "source": {
+      "other": "raster,create,binomial,random"
+    },
+    "target": {
+      "other": "raster,skapa,binomial,slumpmässigt"
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
