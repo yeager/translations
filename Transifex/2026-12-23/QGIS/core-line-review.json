@@ -328041,5 +328041,466 @@
       "other": "5432"
     },
     "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28036,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:824f71feb0216e8820f9258bf86ab8d2:l:sv",
+    "source": {
+      "other": "Restricts the displayed tables to those that are found in the layer registries (geometry_columns, geography_columns, topology.layer). This can speed up the initial display of spatial tables."
+    },
+    "current": {
+      "other": "Begränsa tabellerna till de som finns i lagerregisterna (geometry_columns, geography_columns, topology.layer). Detta kan snabba upp visningen av spatiala tabeller."
+    },
+    "proposed": {
+      "other": "Begränsar de visade tabellerna till dem som finns i lagerregistren (geometry_columns, geography_columns, topology.layer). Detta kan påskynda den första visningen av spatiala tabeller."
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 28043,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:e726879324e6704af0a1d3134a6025cb:l:sv",
+    "source": {
+      "other": "When searching for spatial tables that are not in the geometry_columns tables, restrict the search to tables that are in the public schema (for some databases this can save lots of time)"
+    },
+    "current": {
+      "other": "Sökning för rumsliga tabeller som inte finns i tabellen geometri_kolumner begränsa sökningen till tabeller som finns i det allmäna schemat (för vissa databaser sparar detta mycket tid)"
+    },
+    "proposed": {
+      "other": "När du söker efter spatiala tabeller som inte finns i geometry_columns begränsas sökningen till tabeller i schemat public. För vissa databaser sparar det mycket tid."
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 28044,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:90e3f614fa7bd9c2e6edc9bc7c2fa438:l:sv",
+    "source": {
+      "other": "Only look in the 'public' schema"
+    },
+    "current": {
+      "other": "Leta bara i 'public' schema"
+    },
+    "proposed": {
+      "other": "Sök endast i schemat 'public'"
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 28048,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ee6b203a836ae58661f6bad0f79f468b:l:sv",
+    "source": {
+      "other": "Don't resolve type of unrestricted columns (GEOMETRY)"
+    },
+    "current": {
+      "other": "slå inte upp typer med obegränsade kolumner (GEOMETRY)"
+    },
+    "proposed": {
+      "other": "Slå inte upp typen för obegränsade kolumner (GEOMETRY)"
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 28049,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c441585c34e7cb082219136c7015e3ad:l:sv",
+    "source": {
+      "other": "Session ROLE"
+    },
+    "old": {
+      "other": "Session ROLE"
+    },
+    "readback": {
+      "other": "Sessions-ROLE"
+    }
+  },
+  {
+    "index": 28051,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ec890174cdb5290b49430dbff99a4a82:l:sv",
+    "source": {
+      "other": "<html>\n<body>\n<p><b>Use estimated table statistics for the layer metadata.</b></p>\n<p>When the layer is setup various metadata is required for the PostGIS table. This includes information such as the table row count, geometry type and spatial extents of the data in the geometry column. If the table contains a large number of rows determining this metadata is time consuming.</p>\n<p>By activating this option the following fast table metadata operations are done:</p>\n<p>1) Row count is determined from results of running the PostgreSQL Analyze function on the table.</p>\n<p>2) Table extents are always determined with the estimated_extent PostGIS function even if a layer filter is applied.</p>\n<p>3) If the table geometry type is unknown and is not exclusively taken from the geometry_columns table, then it is determined from the first 100 non-null geometry rows in the table.</p>\n</body>\n</html>"
+    },
+    "old": {
+      "other": "<html>\n<body>\n<p><b>Använd uppskattad tabellstatistik fär lagrets metadata.</b></p>\n<p>När lagret skapas krävs flera metadata för PostGIS-tabellen. Detta inkluderar information som antal tabellrader, geometrityp och rumslig utsträckning för data i geometrikolumnen. Om tabellen innehåller ett stort antal rader kan detta vara tidsödande.</p>\n<p>Genom att aktivera detta alternativ kommer följande snabba tabellmetadataoperationer att utföras:</p>\n<p>1) Radantal fastställs från resultatet från en körning av PostgreSQL analysfunktion på tabellen.</p>\n<p>2) Tabellutsträckning fastställs alltid med estimated_extent PostGIS funktionen även om ett lagerfilter tillämpas.</p>\n<p>3) Om tabellgeometritypen är okänd och inte uteslutande hämtas från geometry_columns tabellen, så kommer den att fastställas av de första 100 icke-null geometriraderna i tabellen.</p>\n</body>\n</html>"
+    },
+    "readback": {
+      "other": "<html>\n<body>\n<p><b>Använd uppskattad tabellstatistik för lagrets metadata.</b></p>\n<p>När lagret konfigureras behövs olika metadata för PostGIS-tabellen, till exempel antal rader, geometrityp och rumslig utbredning för data i geometrikolumnen. Om tabellen har många rader tar det tid att fastställa dessa metadata.</p>\n<p>Med det här alternativet används följande snabba metoder för tabellmetadata:</p>\n<p>1) Antalet rader fastställs från resultatet av PostgreSQLs Analyze-funktion för tabellen.</p>\n<p>2) Tabellens utbredning fastställs alltid med PostGIS-funktionen estimated_extent, även om ett lagerfilter används.</p>\n<p>3) Om tabellens geometrityp är okänd och inte enbart hämtas från geometry_columns fastställs den från de första 100 raderna med geometri som inte är null.</p>\n</body>\n</html>"
+    }
+  },
+  {
+    "index": 28056,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fcab35e7dd76bd57300ba8755404d571:l:sv",
+    "source": {
+      "other": "If specified, only tables from the matching schema will be fetched and listed for the provider"
+    },
+    "old": {
+      "other": "Om angett så hämtas och listas endast tabeller för matchande schema"
+    },
+    "readback": {
+      "other": "Om ett schema anges hämtas och listas endast tabeller från det schemat för dataleverantören"
+    }
+  },
+  {
+    "index": 28059,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:bf7066aa04cd0b900446a20b35b5aaa7:l:sv",
+    "source": {
+      "other": "Are you sure you want to remove the %1 connection and all associated settings?"
+    },
+    "current": {
+      "other": "Är du säker att du vill ta bort anslutningen %1 och alla tillhörande inställningar?"
+    },
+    "proposed": {
+      "other": "Är du säker på att du vill ta bort anslutningen %1 och alla tillhörande inställningar?"
+    },
+    "status": "forbidden"
+  },
+  {
+    "index": 28037,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:f1d541f4616e7b01f42add82f000c752:l:sv",
+    "source": {
+      "other": "Only show layers in the layer registries"
+    },
+    "target": {
+      "other": "Visa bara lager i lagerregistren"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28038,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0db201a126275fd846fc66705605d262:l:sv",
+    "source": {
+      "other": "&Test Connection"
+    },
+    "target": {
+      "other": "&Testa anslutning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28039,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b070ee81ce43d2716af329408391b994:l:sv",
+    "source": {
+      "other": "&Name"
+    },
+    "target": {
+      "other": "&Namn"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28040,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8897a563b7e8cceea7b83e90d3504841:l:sv",
+    "source": {
+      "other": "Hos&t"
+    },
+    "target": {
+      "other": "Vär&d"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28041,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b15ca668f8cc72dbd0a3301827e5afdf:l:sv",
+    "source": {
+      "other": "&Database"
+    },
+    "target": {
+      "other": "&Databas"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28042,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8441ed4e2f01d3f8ec3373dec10ae684:l:sv",
+    "source": {
+      "other": "SSL &mode"
+    },
+    "target": {
+      "other": "SSL-&läge"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28045,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0d03cadad7f6f8f4a5ae9e9260051798:l:sv",
+    "source": {
+      "other": "Allow saving/loading QGIS projects in the database"
+    },
+    "target": {
+      "other": "Tillåt att spara/läsa QGIS-projekt i databasen"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28046,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1b04f861f2e790808113220ecd395d4f:l:sv",
+    "source": {
+      "other": "Use estimated table metadata"
+    },
+    "target": {
+      "other": "Använd uppskattad tabellmetadata"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28047,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:363b467d4bbf80a0aca4a068d3d95630:l:sv",
+    "source": {
+      "other": "Also list tables with no geometry"
+    },
+    "target": {
+      "other": "Lista även tabeller utan geometri"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28050,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:fd9b644cce24f0861861e936bf6a2b1a:l:sv",
+    "source": {
+      "other": "Allow saving/loading QGIS layer metadata in the database"
+    },
+    "target": {
+      "other": "Tillåt att spara/läsa QGIS-metadata för lager i databasen"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28052,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7fef086f919bd42991ffb6a14556fa8a:l:sv",
+    "source": {
+      "other": "Also list raster overview tables"
+    },
+    "target": {
+      "other": "Lista också tabeller för rasterpyramider"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28053,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:681fdbd5aaefed9c9689259c13dafa6a:l:sv",
+    "source": {
+      "other": "Connection Details"
+    },
+    "target": {
+      "other": "Anslutningsdetaljer"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28054,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a0ec2427f03e49c1f6d8f8c3d6f0bc61:l:sv",
+    "source": {
+      "other": "Database Details"
+    },
+    "target": {
+      "other": "Databasdetaljer"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28055,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:de19574cc5830111a18a804bad7a59d2:l:sv",
+    "source": {
+      "other": "Schema"
+    },
+    "target": {
+      "other": "Schema"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28057,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0eaf85d44878d0613a63f079116c2bb2:l:sv",
+    "source": {
+      "other": "Limit to tables from specific schema"
+    },
+    "target": {
+      "other": "Begränsa till tabeller från specifikt schema"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28058,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:68eca3305aa4fa965f33881e766e50cd:l:sv",
+    "source": {
+      "other": "Create a New PostgreSQL Connection"
+    },
+    "target": {
+      "other": "Skapa en ny PostgreSQL-anslutning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28060,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ad6ff0c751d6435f5c3167d07571fbce:l:sv",
+    "source": {
+      "other": "Confirm Delete"
+    },
+    "target": {
+      "other": "Bekräfta borttagning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28061,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:64e3d96aa6491b2feae2b66c98591180:l:sv",
+    "source": {
+      "other": "Load Connections"
+    },
+    "target": {
+      "other": "Läs in anslutningar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28062,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:440146f820927173e9ca9d9144ba5574:l:sv",
+    "source": {
+      "other": "XML files (*.xml *.XML)"
+    },
+    "target": {
+      "other": "XML-filer (*.xml *.XML)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28063,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8ea2e95989504b9d773b5aed19432eeb:l:sv",
+    "source": {
+      "other": "Add PostgreSQL Table(s)"
+    },
+    "target": {
+      "other": "Lägg till PostgreSQL-tabell(er)"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28064,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:dff25c736bc0a8f3242734e070cb67e3:l:sv",
+    "source": {
+      "other": "Edit PostgreSQL Connection"
+    },
+    "target": {
+      "other": "Ändra PostgreSQL-anslutning"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28065,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c0ac44864245cbadd8ca338ac35a4a4d:l:sv",
+    "source": {
+      "other": "Select Table"
+    },
+    "target": {
+      "other": "Välj tabell"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28066,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:62dd9f341821d549bc4f9f44a005d053:l:sv",
+    "source": {
+      "other": "You must select a table in order to add a layer."
+    },
+    "target": {
+      "other": "Du måste välja en tabell för att lägga till ett lager."
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28067,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2251cc86b2502ee7d643f22b34c17d03:l:sv",
+    "source": {
+      "other": "Scanning tables for %1"
+    },
+    "target": {
+      "other": "Skannar av tabeller efter %1"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28068,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1937bbd8bd22ad3f9dde48e1d88c0f3f:l:sv",
+    "source": {
+      "other": "Stop"
+    },
+    "target": {
+      "other": "Stanna"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28069,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:44b2e42e2d112b81e90a2e435b9be9c6:l:sv",
+    "source": {
+      "other": "Connect"
+    },
+    "target": {
+      "other": "Anslut"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28070,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c65c8424ef84fd516dd562d92a0aa7e2:l:sv",
+    "source": {
+      "other": "Select…"
+    },
+    "target": {
+      "other": "Välj…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28071,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:bb36c3d8e357e0ce72251f309284afab:l:sv",
+    "source": {
+      "other": "Enter…"
+    },
+    "target": {
+      "other": "Skriv in…"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28072,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1ad43ed5a04161eeeef7ebf437594c61:l:sv",
+    "source": {
+      "other": "Schema"
+    },
+    "target": {
+      "other": "Schema"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28073,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0ce45bd030a9917aa46764cee7c059cc:l:sv",
+    "source": {
+      "other": "Table"
+    },
+    "target": {
+      "other": "Tabell"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28074,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:7bcec12b56163ea9a353256448ffacc7:l:sv",
+    "source": {
+      "other": "Comment"
+    },
+    "target": {
+      "other": "Kommentar"
+    },
+    "status": "linguistically-reviewed-snapshot"
+  },
+  {
+    "index": 28075,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:5252163d3e044fa99f0e14e5c3a63468:l:sv",
+    "source": {
+      "other": "Column"
+    },
+    "target": {
+      "other": "Kolumn"
+    },
+    "status": "linguistically-reviewed-snapshot"
   }
 ]
