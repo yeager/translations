@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-27",
+  "scope": "Automated checks only. No translations changed or marked reviewed by this audit.",
+  "selection": "Active, unreviewed Lokalise entries with matching upstream English source (Swift format normalization for iOS); excludes locally recorded reviews within two months.",
+  "tools": [
+    "l10n-lint --language sv --terminology",
+    "hunspell-sv sv_SE",
+    "svlang check",
+    "swedish-tm canonical ID/source comparison"
+  ],
+  "limitations": [
+    "Reference tokens and code inflate spellcheck and svlang findings.",
+    "Warnings require contextual review. A passing lint result does not establish semantic correctness."
+  ],
+  "projects": {
+    "hac": {
+      "entries_checked": 14136,
+      "lint_errors": 0,
+      "lint_warnings": 610,
+      "warning_rules": {
+        "inconsistent-punctuation": 274,
+        "end-stop-mismatch": 274,
+        "punctuation-mismatch": 14,
+        "max-length-ratio": 23,
+        "percent-spacing": 16,
+        "number-range-dash": 2,
+        "inconsistent-capitalization": 7
+      },
+      "hunspell_distinct_flagged_word_forms": 843,
+      "svlang_reported_findings": 2762,
+      "lokalise_snapshot_sha256": "d71ae24a6732a8173a86057659b3a4e0d3f8490b97f5324106cfe3d31645c3d8",
+      "checked_po_sha256": "5866b0b2e1eda2adae910eb42e750a7e45e464d01d0b33bfb657497fbee41e5b"
+    },
+    "haf": {
+      "entries_checked": 10793,
+      "lint_errors": 0,
+      "lint_warnings": 104,
+      "warning_rules": {
+        "duplicate-words": 1,
+        "inconsistent-punctuation": 41,
+        "end-stop-mismatch": 41,
+        "max-length-ratio": 18,
+        "suspicious-length": 1,
+        "percent-spacing": 2
+      },
+      "hunspell_distinct_flagged_word_forms": 505,
+      "svlang_reported_findings": 2993,
+      "lokalise_snapshot_sha256": "708f64dab9ba1be24667cf96997ad7c963a63a767f115dd05e7547a5604b9333",
+      "checked_po_sha256": "0a0cc699e571d30934983b7d6914f8faa308693ee6c32894de697b194f043700"
+    },
+    "hai": {
+      "entries_checked": 4147,
+      "lint_errors": 0,
+      "lint_warnings": 16,
+      "warning_rules": {
+        "inconsistent-punctuation": 6,
+        "end-stop-mismatch": 6,
+        "percent-spacing": 2,
+        "inconsistent-capitalization": 2
+      },
+      "hunspell_distinct_flagged_word_forms": 125,
+      "svlang_reported_findings": 263,
+      "lokalise_snapshot_sha256": "bfff9cc24e79814312c02080600d93e24e14727c746dbf17d991fb3ae3b7a883",
+      "checked_po_sha256": "2e0859b47437ef295613f990b692c529f6306b7bbd413c17c72711667352ec71"
+    },
+    "haa": {
+      "entries_checked": 1361,
+      "lint_errors": 0,
+      "lint_warnings": 31,
+      "warning_rules": {
+        "inconsistent-punctuation": 11,
+        "end-stop-mismatch": 11,
+        "percent-spacing": 1,
+        "duplicate-words": 4,
+        "punctuation-mismatch": 4
+      },
+      "hunspell_distinct_flagged_word_forms": 47,
+      "svlang_reported_findings": 108,
+      "lokalise_snapshot_sha256": "2a89a66b39d29af7c9358b3edce16b75b58a7913c3976e5ff20920b49341bb05",
+      "checked_po_sha256": "0f4e421f58d35c1aca9d466a3fe052da8456ee7cc88cb0ad6407fd82b3c705b6"
+    }
+  },
+  "contextual_checks": [
+    "Reolink play_chime targets Reolink Chime hardware in services.yaml; existing product name retained.",
+    "Cloud backup off-site wording checked in cloud-account context."
+  ]
+}

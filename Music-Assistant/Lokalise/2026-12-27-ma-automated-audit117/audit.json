@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-27",
+  "scope": "Automated checks only. No translations changed or marked reviewed by this audit.",
+  "selection": "Active, unreviewed Lokalise entries with matching upstream English source (Swift format normalization for iOS); excludes locally recorded reviews within two months.",
+  "tools": [
+    "l10n-lint --language sv --terminology",
+    "hunspell-sv sv_SE",
+    "svlang check",
+    "swedish-tm canonical ID/source comparison"
+  ],
+  "limitations": [
+    "Reference tokens and code inflate spellcheck and svlang findings.",
+    "Warnings require contextual review. A passing lint result does not establish semantic correctness."
+  ],
+  "projects": {
+    "mas": {
+      "entries_checked": 2386,
+      "lint_errors": 0,
+      "lint_warnings": 27,
+      "warning_rules": {
+        "inconsistent-punctuation": 10,
+        "end-stop-mismatch": 10,
+        "missing-trailing-space": 1,
+        "punctuation-mismatch": 6
+      },
+      "hunspell_distinct_flagged_word_forms": 205,
+      "svlang_reported_findings": 396,
+      "lokalise_snapshot_sha256": "f862e860324880538c2844584a556c87627227b6b137138dd0ad9d4a4eef8932",
+      "checked_po_sha256": "cf6aa4d6218b187bb98642199080533ad571679f62155ec480a11fcffd4cd72f"
+    },
+    "maf": {
+      "entries_checked": 2941,
+      "lint_errors": 0,
+      "lint_warnings": 10,
+      "warning_rules": {
+        "inconsistent-punctuation": 5,
+        "end-stop-mismatch": 5
+      },
+      "hunspell_distinct_flagged_word_forms": 82,
+      "svlang_reported_findings": 168,
+      "lokalise_snapshot_sha256": "d5fcb81eca07e073cc17e3d509958c45967bc0fd5b7dd2c333389f7753ceab96",
+      "checked_po_sha256": "1f37c395b0028d32d9594b5dbd4763495819463b14a6c00115caa68678c96fc7"
+    },
+    "mam": {
+      "entries_checked": 614,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "warning_rules": {},
+      "hunspell_distinct_flagged_word_forms": 10,
+      "svlang_reported_findings": 23,
+      "lokalise_snapshot_sha256": "7342a492d9479311df015c36294e0961fd540f0f2ee3d354c69b02fcdd70b0af",
+      "checked_po_sha256": "4e5f7b22595893f23d56c66bea39a21e7fc1196230d66bc9a66cd73005e5c534"
+    },
+    "mad": {
+      "entries_checked": 108,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "warning_rules": {},
+      "hunspell_distinct_flagged_word_forms": 2,
+      "svlang_reported_findings": 5,
+      "lokalise_snapshot_sha256": "f04dc64a14a30e9940d3328b4112bbd0d2d1d509125fb62c7333d7a7981fa5bb",
+      "checked_po_sha256": "73746148df36a7da283be234661722ef962ce743472b95a31768eef993ed1cb1"
+    }
+  },
+  "contextual_checks": [
+    "AirPlay and Squeezelite synchronization direction checked against source text.",
+    "Endless mix terminology checked against the queue controller README and existing UI keys."
+  ]
+}
