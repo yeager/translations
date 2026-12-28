@@ -223,3 +223,5 @@ Enhetsinställningarna har jämförts rad för rad, inklusive pennor, skrivare o
 Anslutningsinställningarnas återstående poster har jämförts rad för rad, inklusive brandvägg och WireGuard. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Installationsguidens återstående texter har jämförts rad för rad, inklusive återställning och säker start. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+De återstående gemensamma gränssnittstexterna har jämförts, inklusive säkerhetsnycklar och återställningsord. Se qa/manual-review.tsv. Ändringarna är lokala.
