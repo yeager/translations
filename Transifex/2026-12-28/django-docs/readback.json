@@ -44854,5 +44854,185 @@
     "readback": {
       "other": "Den nya klassen :class:`~django.contrib.postgres.indexes.GistIndex` gör det möjligt att skapa ``GiST``-index i databasen. Den nya migreringsoperationen :class:`~django.contrib.postgres.operations.BtreeGistExtension` installerar tillägget ``btree_gist`` för att ge stöd åt operatorklasser som inte är inbyggda."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b08e882208a5c512eb7413bcf770d09:l:sv",
+    "source": {
+      "other": ":meth:`.CursorWrapper.callproc` now takes an optional dictionary of keyword parameters, if the backend supports this feature. Of Django's built-in backends, only Oracle supports it."
+    },
+    "old": {
+      "other": ":meth:`.CursorWrapper.callproc` tar nu emot en valfri ordbok med nyckelordsargument, om backend-programmet stöder det. Av Djangos inbyggda backend-program är det bara Oracle som gör det."
+    },
+    "readback": {
+      "other": ":meth:`.CursorWrapper.callproc` tar nu emot en valfri ordbok med nyckelordsargument om bakänden stöder funktionen. Av Djangos inbyggda bakändar är det bara Oracle som stöder den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:01cf1257969e47c5b30c433cdbe2c7ae:l:sv",
+    "source": {
+      "other": "The new :meth:`connection.execute_wrapper() <django.db.connection.execute_wrapper>` method allows :doc:`installing wrappers around execution of database queries </topics/db/instrumentation>`."
+    },
+    "old": {
+      "other": "Den nya metoden :meth:`connection.execute_wrapper() <django.db.connection.execute_wrapper>` gör det möjligt att :doc:`installera omslutare runt körningen av databasfrågor </topics/db/instrumentation>`."
+    },
+    "readback": {
+      "other": "Den nya metoden :meth:`connection.execute_wrapper() <django.db.connection.execute_wrapper>` gör det möjligt att :doc:`lägga in omslagsfunktioner runt körningen av databasfrågor </topics/db/instrumentation>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0317206fb1c17e4d68076b4397979cc9:l:sv",
+    "source": {
+      "other": "The new :class:`.FilteredRelation` class allows adding an ``ON`` clause to querysets."
+    },
+    "old": {
+      "other": "Den nya klassen :class:`.FilteredRelation` gör det möjligt att lägga till en ``ON``-sats i frågeuppsättningar."
+    },
+    "readback": {
+      "other": "Den nya klassen :class:`.FilteredRelation` gör det möjligt att lägga till en ``ON``-sats i frågeuppsättningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab6a361d88e284c8bbce9d231e44375f:l:sv",
+    "source": {
+      "other": "To support native Python 2 strings, older Django versions had to accept both bytestrings and Unicode strings. Now that Python 2 support is dropped, bytestrings should only be encountered around input/output boundaries (handling of binary fields or HTTP streams, for example). You might have to update your code to limit bytestring usage to a minimum, as Django no longer accepts bytestrings in certain code paths. Python's :option:`-b` option may help detect that mistake in your code."
+    },
+    "old": {
+      "other": "För att stödja Pythons inbyggda strängtyp i version 2 var äldre Django-versioner tvungna att godta både byte-strängar och Unicode-strängar. Nu när Python 2 inte längre stöds bör byte-strängar bara förekomma vid gränser för indata och utdata, till exempel vid hantering av binärfält eller HTTP-strömmar. Du kan behöva begränsa användningen av byte-strängar i koden, eftersom Django inte längre godtar dem i vissa kodvägar. Pythons alternativ :option:`-b` kan hjälpa dig att hitta sådana fel i koden."
+    },
+    "readback": {
+      "other": "För att stödja Pythons inbyggda strängtyp i version 2 var äldre Django-versioner tvungna att godta både bytesträngar och Unicode-strängar. Nu när Python 2 inte längre stöds bör bytesträngar bara förekomma vid gränserna för in- och utdata, till exempel vid hantering av binärfält eller HTTP-strömmar. Du kan behöva begränsa användningen av bytesträngar i koden, eftersom Django inte längre godtar dem i vissa kodvägar. Pythons alternativ :option:`-b` kan hjälpa dig att hitta sådana fel i koden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c41ca0423a5ce89d4c71cc9489269ad:l:sv",
+    "source": {
+      "other": "Third-party database backends should add a ``DatabaseWrapper.display_name`` attribute with the name of the database that your backend works with. Django may use it in various messages, such as in system checks."
+    },
+    "old": {
+      "other": "Tredjepartsdatabasbackendar bör lägga till attributet ``DatabaseWrapper.display_name`` med namnet på databasen som backendprogrammet hanterar. Django kan använda namnet i olika meddelanden, till exempel i systemkontroller."
+    },
+    "readback": {
+      "other": "Databasbakändar från tredje part bör lägga till attributet ``DatabaseWrapper.display_name`` med namnet på databasen som bakänden arbetar med. Django kan använda namnet i olika meddelanden, till exempel i systemkontroller."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:072c39c169a3a413b9c9ffae2704d645:l:sv",
+    "source": {
+      "other": "Third-party database backends should add a ``DatabaseIntrospection.get_sequences()`` method based on the stub in ``BaseDatabaseIntrospection``."
+    },
+    "old": {
+      "other": "Tredjeparts databasers backends bör lägga till en ``DatabaseIntrospection.get_sequences()`` metod baserad på stubben i ``BaseDatabaseIntrospection``."
+    },
+    "readback": {
+      "other": "Databasbakändar från tredje part bör lägga till en metod ``DatabaseIntrospection.get_sequences()`` baserad på platshållaren i ``BaseDatabaseIntrospection``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8bda8304a9b1e6242241173d6836e30b:l:sv",
+    "source": {
+      "other": "MySQL's default isolation level, repeatable read, may cause data loss in typical Django usage. To prevent that and for consistency with other databases, the default isolation level is now read committed. You can use the :setting:`DATABASES` setting to :ref:`use a different isolation level <mysql-isolation-level>`, if needed."
+    },
+    "old": {
+      "other": "MySQL:s standardisoleringsnivå, repeatable read, kan orsaka dataförlust vid typisk Django-användning. För att förhindra detta och för att vara konsekvent med andra databaser är standardisoleringsnivån nu read committed. Du kan använda inställningen :setting:`DATABASES` för att :ref:`använda en annan isoleringsnivå <mysql-isolation-level>`, om det behövs."
+    },
+    "readback": {
+      "other": "MySQL:s standardisoleringsnivå, repeatable read, kan orsaka dataförlust vid vanlig användning av Django. För att förhindra detta och vara konsekvent med andra databaser är standardisoleringsnivån nu read committed. Du kan vid behov använda inställningen :setting:`DATABASES` för att :ref:`använda en annan isoleringsnivå <mysql-isolation-level>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e51f7a3fd6e291d2305e4a6a4e4195e3:l:sv",
+    "source": {
+      "other": "In addition, because of a table alteration limitation of SQLite, it's prohibited to perform :class:`~django.db.migrations.operations.RenameModel` and :class:`~django.db.migrations.operations.RenameField` operations on models or fields referenced by other models in a transaction. In order to allow migrations containing these operations to be applied, you must set the ``Migration.atomic`` attribute to ``False``."
+    },
+    "old": {
+      "other": "Dessutom förbjuder en begränsning i hur SQLite ändrar tabeller att köra :class:`~django.db.migrations.operations.RenameModel` och :class:`~django.db.migrations.operations.RenameField` i en transaktion när modellerna eller fälten refereras av andra modeller. Om du vill kunna tillämpa migreringar med sådana åtgärder måste du ange ``Migration.atomic`` som ``False``."
+    },
+    "readback": {
+      "other": "Dessutom gör en begränsning i hur SQLite ändrar tabeller att åtgärderna :class:`~django.db.migrations.operations.RenameModel` och :class:`~django.db.migrations.operations.RenameField` inte får utföras i en transaktion när andra modeller refererar till modellerna eller fälten. För att kunna tillämpa migreringar med sådana åtgärder måste du ange ``Migration.atomic`` som ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9e9d008e3aa6bed9792ba24310a65fc5:l:sv",
+    "source": {
+      "other": "A model instance's primary key now appears in the default ``Model.__str__()`` method, e.g. ``Question object (1)``."
+    },
+    "old": {
+      "other": "Primärnyckeln för en modellinstans visas nu i standardmetoden ``Model.__str__()``, till exempel ``Question object (1)``."
+    },
+    "readback": {
+      "other": "Standardmetoden ``Model.__str__()`` visar nu modellinstansens primärnyckel, till exempel ``Question object (1)``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:17b8efa012e314218d2ea9e9c16932fc:l:sv",
+    "source": {
+      "other": "Performing queries that require :ref:`automatic spatial transformations <automatic-spatial-transformations>` now raises ``NotImplementedError`` on MySQL instead of silently using non-transformed geometries."
+    },
+    "old": {
+      "other": "Frågor som kräver :ref:`automatisk rumslig transformation <automatic-spatial-transformations>` kastar nu ``NotImplementedError`` i MySQL i stället för att använda geometridata utan att transformera den."
+    },
+    "readback": {
+      "other": "Frågor som kräver :ref:`automatisk rumslig transformation <automatic-spatial-transformations>` utlöser nu ``NotImplementedError`` i MySQL i stället för att utan meddelande använda geometrier som inte transformerats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3201527b7bf194d9b00ae557610a855f:l:sv",
+    "source": {
+      "other": "When time zone support is enabled, database backends that don't support time zones no longer convert aware datetimes to naive values in UTC anymore when such values are passed as parameters to SQL queries executed outside of the ORM, e.g. with ``cursor.execute()``."
+    },
+    "old": {
+      "other": "När tidszonstöd är aktiverat konverterar databasbackendar utan tidszonstöd inte längre datetime-värden med tidszon till tidszonslösa UTC-värden när de skickas som parametrar till SQL-frågor utanför ORM-systemet, till exempel med ``cursor.execute()``."
+    },
+    "readback": {
+      "other": "När tidszonsstöd är aktiverat konverterar databasbakändar utan tidszonsstöd inte längre datum- och tidsvärden med tidszon till tidszonslösa UTC-värden när de skickas som parametrar till SQL-frågor utanför ORM-systemet, till exempel med ``cursor.execute()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:317a2845a4fb30e40e43a0d0746975e8:l:sv",
+    "source": {
+      "other": "Support for passing a 3-tuple (including ``admin.site.urls``) as the first argument to ``include()`` is removed."
+    },
+    "old": {
+      "other": "Stödet för att skicka en 3-tupel, inklusive ``admin.site.urls``, som första argument till ``include()`` har tagits bort."
+    },
+    "readback": {
+      "other": "Stödet för att skicka en 3-tupel (däribland ``admin.site.urls``) som första argument till ``include()`` har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19d9df9baaa99eaf5e4f0f6dfa0d4ac1:l:sv",
+    "source": {
+      "other": "Support for direct assignment to a reverse foreign key or many-to-many relation is removed."
+    },
+    "old": {
+      "other": "Stödet för direkttilldelning till en omvänd främmande nyckel eller en många-till-många-relation har tagits bort."
+    },
+    "readback": {
+      "other": "Stödet för direkt tilldelning till en omvänd främmande nyckelrelation eller en många-till-många-relation har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ca3e969cba4049b55a68ea42d2a595da:l:sv",
+    "source": {
+      "other": "Model ``Manager`` inheritance follows MRO inheritance rules. The requirement to use ``Meta.manager_inheritance_from_future`` to opt-in to the behavior is removed."
+    },
+    "old": {
+      "other": "Arv mellan modellernas ``Manager`` följer nu MRO-reglerna. Kravet på att aktivera beteendet med ``Meta.manager_inheritance_from_future`` har tagits bort."
+    },
+    "readback": {
+      "other": "Deras ``Manager``-klasser i modeller ärver nu enligt MRO-reglerna. Kravet på att aktivera beteendet med ``Meta.manager_inheritance_from_future`` har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0701220d9d0282f48c50dd6e847d4768:l:sv",
+    "source": {
+      "other": "Fixed a regression where a queryset that annotates with geometry objects crashes (:ticket:`29054`)."
+    },
+    "old": {
+      "other": "Åtgärdade ett regressionsfel som fick en frågeuppsättning med geometriobjekt i en annotering att krascha (:ticket:`29054`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression som fick en frågeuppsättning med geometriobjekt i en annotering att krascha (:ticket:`29054`)."
+    }
   }
 ]
