@@ -51430,5 +51430,89 @@
     "readback": {
       "other": "Beskrivningen ovan är något förenklad. Det anropsbara objektet ``get_response`` för kedjans sista mellanprogram är inte själva vyn, utan en omslagsmetod i hanteraren. Den tillämpar :ref:`vymellanprogram <view-middleware>`, anropar vyn med lämpliga URL-argument och tillämpar mellanprogram för :ref:`mallsvar <template-response-middleware>` och :ref:`undantag <exception-middleware>`."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bab7097bd35cacbb725ef29687685fd9:l:sv",
+    "source": {
+      "other": "You should only use cache-based sessions if you're using the Memcached or Redis cache backend. The local-memory cache backend doesn't retain data long enough to be a good choice, and it'll be faster to use file or database sessions directly instead of sending everything through the file or database cache backends. Additionally, the local-memory cache backend is NOT multi-process safe, therefore probably not a good choice for production environments."
+    },
+    "old": {
+      "other": "Använd cachebaserade sessioner endast med Memcached- eller Redis-backenden. Backend för lokalt minne sparar inte data tillräckligt länge för att vara ett bra val. Det går dessutom snabbare att använda fil- eller databassessioner direkt än att skicka allt via fil- eller databascachen. Backend för lokalt minne är inte heller säker att använda med flera processer och lämpar sig därför troligen inte för produktionsmiljöer."
+    },
+    "readback": {
+      "other": "Använd cachebaserade sessioner endast med Memcached eller Redis som cachemotor. Den lokala minnescachen behåller inte data tillräckligt länge. Det går dessutom snabbare att använda fil- eller databassessioner direkt än att skicka allt via fil- eller databascachen. Den lokala minnescachen är heller inte säker att använda med flera processer och lämpar sig därför troligen inte för produktionsmiljöer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fbd6d0e3de8a86bf2f2760ae3ce291cd:l:sv",
+    "source": {
+      "other": "The cached database backend (``cached_db``) uses a write-through cache -- session writes are applied to both the database and cache, in that order. If writing to the cache fails, the exception is handled and logged via the :ref:`sessions logger <django-contrib-sessions-logger>`, to avoid failing an otherwise successful write operation."
+    },
+    "old": {
+      "other": "Den cachade databasbackendlösningen (``cached_db``) använder en skrivgenom-cache: sessionsdata skrivs först till databasen och sedan till cachen. Om skrivningen till cachen misslyckas hanteras och loggas undantaget via :ref:`sessionsloggaren <django-contrib-sessions-logger>`, så att en skrivning som annars hade lyckats inte fallerar."
+    },
+    "readback": {
+      "other": "Databasmotorn med cache (``cached_db``) använder genomskrivande cache. Sessionsdata skrivs först till databasen och sedan till cachen. Om skrivningen till cachen misslyckas hanteras och loggas undantaget via :ref:`sessionsloggaren <django-contrib-sessions-logger>`, så att en skrivning som annars hade lyckats inte misslyckas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2362f604592bfedfee50a49c567c2408:l:sv",
+    "source": {
+      "other": "Session reads use the cache, or the database if the data has been evicted from the cache. To use this backend, set :setting:`SESSION_ENGINE` to ``\"django.contrib.sessions.backends.cached_db\"``, and follow the configuration instructions for the `using database-backed sessions`_."
+    },
+    "old": {
+      "other": "När sessioner läses används cachen, eller databasen om data har rensats ur cachen. Om du vill använda den här backendlösningen anger du ``\"django.contrib.sessions.backends.cached_db\"`` i :setting:`SESSION_ENGINE` och följer anvisningarna för `databassessioner`_."
+    },
+    "readback": {
+      "other": "Sessionsdata läses från cachen, eller från databasen om data har rensats ur cachen. Om du vill använda den här motorn anger du ``\"django.contrib.sessions.backends.cached_db\"`` i :setting:`SESSION_ENGINE` och följer anvisningarna för `databassessioner`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:17437e0442f4750e9495bd46cbaa752e:l:sv",
+    "source": {
+      "other": "The cache backend (``cache``) stores session data only in your cache. This is faster because it avoids database persistence, but you will have to consider what happens when cache data is evicted. Eviction can occur if the cache fills up or the cache server is restarted, and it will mean session data is lost, including logging out users. To use this backend, set :setting:`SESSION_ENGINE` to ``\"django.contrib.sessions.backends.cache\"``."
+    },
+    "old": {
+      "other": "Cachebackendlösningen (``cache``) lagrar sessionsdata enbart i cachen. Det går snabbare eftersom data inte sparas i databasen, men du måste ta hänsyn till vad som händer när data rensas ur cachen. Det kan ske om cachen blir full eller om cacheservern startas om. Då går sessionsdata förlorade och användarna loggas ut. Om du vill använda den här backendlösningen anger du ``\"django.contrib.sessions.backends.cache\"`` i :setting:`SESSION_ENGINE`."
+    },
+    "readback": {
+      "other": "Cachemotorn (``cache``) lagrar sessionsdata enbart i cachen. Det går snabbare eftersom data inte sparas i databasen, men du måste ta hänsyn till vad som händer när data rensas ur cachen. Det kan ske om cachen blir full eller om cacheservern startas om. Då går sessionsdata förlorade och användarna loggas ut. Om du vill använda den här motorn anger du ``\"django.contrib.sessions.backends.cache\"`` i :setting:`SESSION_ENGINE`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ba33ddf315f404190c1c0f18f316ac8d:l:sv",
+    "source": {
+      "other": "The cache backend can be made persistent by using a persistent cache, such as Redis with appropriate configuration. But unless your cache is definitely configured for sufficient persistence, opt for the cached database backend. This avoids edge cases caused by unreliable data storage in production."
+    },
+    "old": {
+      "other": "Du kan göra cachebackendlösningen beständig genom att använda en beständig cache, till exempel Redis med lämplig konfiguration. Om du inte är säker på att cachen är tillräckligt beständig bör du välja den cachade databasbackendlösningen. Då undviker du specialfall som orsakas av opålitlig datalagring i produktion."
+    },
+    "readback": {
+      "other": "Du kan göra cachemotorn beständig genom att använda en beständig cache, till exempel Redis med lämplig konfiguration. Om du inte är säker på att cachen är tillräckligt beständig bör du välja databasmotorn med cache. Då undviker du specialfall som orsakas av opålitlig datalagring i produktion."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:90de340524b000d45caf6a71b68b896b:l:sv",
+    "source": {
+      "other": "When using the cookies backend the session data can be read by the client."
+    },
+    "old": {
+      "other": "När du använder kakbackendlösningen kan klienten läsa sessionsdata."
+    },
+    "readback": {
+      "other": "När du använder kakmotorn kan klienten läsa sessionsdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6bf71d599c19cf6ab91f7e1a04116a28:l:sv",
+    "source": {
+      "other": "Returns the value of the setting :setting:`SESSION_COOKIE_AGE`. This can be overridden in a custom session backend."
+    },
+    "old": {
+      "other": "Returnerar värdet för inställningen :setting:`SESSION_COOKIE_AGE`. Värdet kan åsidosättas i en anpassad sessionsbackend."
+    },
+    "readback": {
+      "other": "Returnerar värdet för inställningen :setting:`SESSION_COOKIE_AGE`. Värdet kan åsidosättas i en anpassad sessionsmotor."
+    }
   }
 ]
