@@ -25,3 +25,9 @@ DigiAgriApp App: 444 strängar genomgångna, 81 rättade. Weblate rapporterade 8
 OSGeoLive: QGIS overview (50 strängar), 52nSOS overview (62) och GDAL overview granskades för terminologi och språkfel. 19 rättningar skickades. 52nSOS (5) och GDAL (1) återlästes exakt. QGIS rapporterade 13 uppdateringar, men nedladdningen från Weblate har hittills inte fungerat i webbläsaren. Fullständig återläsning av QGIS återstår. En tidigare import av 52nSOS till fel komponent hittade inga strängar och ändrade ingenting. Övriga OSGeoLive-kataloger och övriga projekt kräver fortsatt radgranskning.
 
 OSGeoLive: QGIS och ytterligare sex översikter (GRASS, PostGIS, pgRouting, MapServer, GEOS och GeoServer) återlästa via Weblates sökning. Senaste sex översikter: 24 rättningar, inga nya. 22 sökningar samt två GRASS-rättningar verifierade. msgfmt godkände deltan och l10n-lint gav 0 fel. Fullständig radgranskning av återstående filer pågår.
+
+OSGeoLive: JTS, GeoExt, R, OTB, OpenLayers och GeoMoose, 39 rättningar. Weblate rapporterade 6, 8, 3, 3, 8 respektive 6 uppdateringar; övriga hoppades över. En ändrad text per komponent återfunnen i Weblate. msgfmt och l10n-lint godkände samtliga deltan (0 fel). Fullständig serverjämförelse av dessa deltan återstår.
+
+OSGeoLive: omgång 6 omfattar 32 rättningar i sex översikter, omgång 7 omfattar 34 i sex. Samtliga importerade, en söktext per komponent återfunnen. msgfmt godkände deltan. l10n-lint gav 0 fel. En felaktigt ändrad URL i actinia korrigerades och skickades om. Fullständig serverjämförelse återstår.
+
+OSGeoLive: omgång 8, Leaflet och MapBender skickade. MapCache-importens svar blockerades av Cloudflare och måste verifieras. Omgång 9–12 samt återstående delar av 8 finns i pending-osgeolive och är ännu inte skickade. API svarar 403.
