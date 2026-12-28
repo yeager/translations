@@ -701,7 +701,7 @@
       "other": "When Django compiles a template, it splits the raw template text into *nodes*. Each node is an instance of ``django.template.Node`` and has a ``render()`` method. A compiled template is a list of ``Node`` objects. When you call ``render()`` on a compiled template object, the template calls ``render()`` on each ``Node`` in its node list, with the given context. The results are all concatenated together to form the output of the template."
     },
     "old": {
-      "other": "När Django kompilerar en mall delar det upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i listan med den angivna kontexten. Resultaten sammanfogas till mallens utdata."
+      "other": "När Django kompilerar en mall delar Django upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i listan med den angivna kontexten. Resultaten sammanfogas till mallens utdata."
     },
     "readback": {
       "other": "När Django kompilerar en mall delar Django upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i listan med den angivna kontexten. Resultaten sammanfogas till mallens utdata."
@@ -713,7 +713,7 @@
       "other": "For example, let's write a full implementation of our template tag, ``{% current_time %}``, that displays the current date/time, formatted according to a parameter given in the tag, in :func:`~time.strftime` syntax. It's a good idea to decide the tag syntax before anything else. In our case, let's say the tag should be used like this:"
     },
     "old": {
-      "other": "Låt oss till exempel skriva en fullständig implementering av vår malltagg, ``{% current_time %}``, som visar aktuellt datum/tid, formaterat enligt en parameter som anges i taggen, i :func:`~time.strftime`-syntax. Det är en bra idé att bestämma taggens syntax före allt annat. I vårt fall kan vi säga att taggen ska användas så här:"
+      "other": "Låt oss till exempel skriva en fullständig implementering av vår malltagg, ``{% current_time %}``, som visar aktuellt datum och klockslag, formaterat enligt en parameter som anges i taggen, i :func:`~time.strftime`-syntax. Det är en bra idé att bestämma taggens syntax före allt annat. I vårt fall kan vi säga att taggen ska användas så här:"
     },
     "readback": {
       "other": "Låt oss till exempel skriva en fullständig implementering av vår malltagg, ``{% current_time %}``, som visar aktuellt datum och klockslag, formaterat enligt en parameter som anges i taggen, i :func:`~time.strftime`-syntax. Det är en bra idé att bestämma taggens syntax före allt annat. I vårt fall kan vi säga att taggen ska användas så här:"
@@ -725,7 +725,7 @@
       "other": "This function is responsible for raising ``django.template.TemplateSyntaxError``, with helpful messages, for any syntax error."
     },
     "old": {
-      "other": "Denna funktion är ansvarig för att skapa ``django.template.TemplateSyntaxError``, med användbara meddelanden, för alla syntaxfel."
+      "other": "Denna funktion ska utlösa ``django.template.TemplateSyntaxError``, med informativa meddelanden, för alla syntaxfel."
     },
     "readback": {
       "other": "Denna funktion ska utlösa ``django.template.TemplateSyntaxError``, med informativa meddelanden, för alla syntaxfel."
@@ -737,7 +737,7 @@
       "other": "The parsing is very low-level. The Django developers have experimented with writing small frameworks on top of this parsing system, using techniques such as EBNF grammars, but those experiments made the template engine too slow. It's low-level because that's fastest."
     },
     "old": {
-      "other": "Parsningen sker på mycket låg nivå. Djangos utvecklare har experimenterat med små ramverk ovanpå det här parsningssystemet och använt tekniker som EBNF-grammatiker, men försöken gjorde mallmotorn för långsam. Den arbetar på låg nivå för att det går snabbast så."
+      "other": "Parsningen sker på mycket låg nivå. Djangos utvecklare har experimenterat med små ramverk ovanpå det här parsningssystemet och använt tekniker som EBNF-grammatiker, men försöken gjorde mallmotorn för långsam. Den arbetar på låg nivå eftersom det är snabbast."
     },
     "readback": {
       "other": "Parsningen sker på mycket låg nivå. Djangos utvecklare har experimenterat med små ramverk ovanpå det här parsningssystemet och använt tekniker som EBNF-grammatiker, men försöken gjorde mallmotorn för långsam. Den arbetar på låg nivå eftersom det är snabbast."
@@ -749,10 +749,178 @@
       "other": "The function returns a ``CurrentTimeNode`` with everything the node needs to know about this tag. In this case, it passes the argument -- ``\"%Y-%m-%d %I:%M %p\"``. The leading and trailing quotes from the template tag are removed in ``format_string[1:-1]``."
     },
     "old": {
-      "other": "Funktionen returnerar en ``CurrentTimeNode`` med allt noden behöver veta om den här taggen. I det här fallet skickar den argumentet -- ``\"%Y-%m-%d %I:%M %p\"``. De inledande och avslutande citaten från malltaggen tas bort i ``format_string[1:-1]``."
+      "other": "Funktionen returnerar en ``CurrentTimeNode`` med allt noden behöver veta om den här taggen. I det här fallet skickar den argumentet – ``\"%Y-%m-%d %I:%M %p\"``. De inledande och avslutande citattecknen från malltaggen tas bort i ``format_string[1:-1]``."
     },
     "readback": {
       "other": "Funktionen returnerar en ``CurrentTimeNode`` med allt noden behöver veta om den här taggen. I det här fallet skickar den argumentet – ``\"%Y-%m-%d %I:%M %p\"``. De inledande och avslutande citattecknen från malltaggen tas bort i ``format_string[1:-1]``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d519feaef3ef2a28b07280ae478141fc:l:sv",
+    "source": {
+      "other": "If the ``render()`` method of your template tag stores the result in a context variable (rather than returning the result in a string), it should take care to call ``mark_safe()`` if appropriate. When the variable is ultimately rendered, it will be affected by the auto-escape setting in effect at the time, so content that should be safe from further escaping needs to be marked as such."
+    },
+    "old": {
+      "other": "Om metoden ``render()`` i din malltagg lagrar resultatet i en kontextvariabel i stället för att returnera det som en sträng bör den anropa ``mark_safe()`` när det är lämpligt. När variabeln sedan renderas gäller den inställning för automatisk escapning som då är aktiv. Innehåll som ska vara skyddat från ytterligare escapning måste därför markeras som sådant."
+    },
+    "readback": {
+      "other": "Om metoden ``render()`` i din malltagg lagrar resultatet i en kontextvariabel i stället för att returnera det som en sträng bör den anropa ``mark_safe()`` när det är lämpligt. När variabeln sedan renderas gäller den inställning för automatisk escapning som då är aktiv. Innehåll som ska vara skyddat mot ytterligare escapning måste därför markeras som sådant."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:95ea615fc2b4bf93c4096df1ed9de4e3:l:sv",
+    "source": {
+      "other": "If we had neglected to pass in the current ``context.autoescape`` value to our new ``Context`` in this example, the results would have *always* been automatically escaped, which may not be the desired behavior if the template tag is used inside a :ttag:`{% autoescape off %}<autoescape>` block."
+    },
+    "old": {
+      "other": "Om vi inte hade skickat det aktuella värdet på ``context.autoescape`` till vår nya ``Context`` skulle resultaten *alltid* ha escapats automatiskt. Det kanske inte är önskvärt om malltaggen används i ett block med :ttag:`{% autoescape off %}<autoescape>`."
+    },
+    "readback": {
+      "other": "Om vi inte hade skickat det aktuella värdet på ``context.autoescape`` till vår nya ``Context`` skulle resultaten *alltid* ha escapats automatiskt. Det kanske inte är önskvärt om malltaggen används i ett block med :ttag:`{% autoescape off %}<autoescape>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:db7c579dfffa7a24ea1021b56a869fa4:l:sv",
+    "source": {
+      "other": "Once a node is parsed, its ``render`` method may be called any number of times. Since Django is sometimes run in multi-threaded environments, a single node may be simultaneously rendering with different contexts in response to two separate requests. Therefore, it's important to make sure your template tags are thread safe."
+    },
+    "old": {
+      "other": "När en nod har parsats kan dess ``render``-metod anropas ett obegränsat antal gånger. Eftersom Django ibland körs i flertrådade miljöer kan en enda nod samtidigt renderas med olika kontexter som svar på två separata begäranden. Därför är det viktigt att se till att dina malltaggar är trådsäkra."
+    },
+    "readback": {
+      "other": "När en nod har parsats kan dess ``render``-metod anropas ett obegränsat antal gånger. Eftersom Django ibland körs i flertrådade miljöer kan en enda nod samtidigt renderas med olika kontexter som svar på två separata begäranden. Därför är det viktigt att se till att dina malltaggar är trådsäkra."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0a1093cb4a74af8e71698ab2d01b8d2b:l:sv",
+    "source": {
+      "other": "The output from template tags is **not** automatically run through the auto-escaping filters (with the exception of :meth:`~django.template.Library.simple_tag` as described above). However, there are still a couple of things you should keep in mind when writing a template tag."
+    },
+    "old": {
+      "other": "Utdata från malltaggar körs **inte** automatiskt genom filtren för automatisk escapning (med undantag för :meth:`~django.template.Library.simple_tag` som beskrivs ovan). Det finns dock fortfarande ett par saker som du bör tänka på när du skriver en malltagg."
+    },
+    "readback": {
+      "other": "Utdata från malltaggar körs **inte** automatiskt genom filtren för automatisk escapning (med undantag för :meth:`~django.template.Library.simple_tag` som beskrivs ovan). Det finns dock fortfarande ett par saker som du bör tänka på när du skriver en malltagg."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:af02e0276b5dbbdacb39dfe06126a6b3:l:sv",
+    "source": {
+      "other": "The CycleNode is iterating, but it's iterating globally. As far as Thread 1 and Thread 2 are concerned, it's always returning the same value. This is not what we want!"
+    },
+    "old": {
+      "other": "CycleNode itererar, men den itererar globalt. När det gäller tråd 1 och tråd 2 returnerar den alltid samma värde. Det är inte vad vi vill ha!"
+    },
+    "readback": {
+      "other": "CycleNode itererar, men den itererar globalt. När det gäller tråd 1 och tråd 2 returnerar den alltid samma värde. Det är inte vad vi vill ha!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:44d78e54465a6e337e2320b47f78ed1e:l:sv",
+    "source": {
+      "other": "To address this problem, Django provides a ``render_context`` that's associated with the ``context`` of the template that is currently being rendered. The ``render_context`` behaves like a Python dictionary, and should be used to store ``Node`` state between invocations of the ``render`` method."
+    },
+    "old": {
+      "other": "För att lösa problemet tillhandahåller Django en ``render_context`` som hör till ``context`` för mallen som renderas. ``render_context`` fungerar som en Python-ordbok och bör användas för att lagra tillståndet för en ``Node`` mellan anrop av metoden ``render``."
+    },
+    "readback": {
+      "other": "För att lösa problemet tillhandahåller Django en ``render_context`` som hör till ``context`` för mallen som renderas. ``render_context`` fungerar som en Python-ordbok och bör användas för att lagra tillståndet för en ``Node`` mellan anrop av metoden ``render``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:02d570c86808182d4d537e34a007decd:l:sv",
+    "source": {
+      "other": "Also, if your template tag creates a new context for performing some sub-rendering, set the auto-escape attribute to the current context's value. The ``__init__`` method for the ``Context`` class takes a parameter called ``autoescape`` that you can use for this purpose. For example::"
+    },
+    "old": {
+      "other": "Om din malltagg skapar en ny kontext för en underrendering bör du också sätta attributet för automatisk escapning till värdet i den aktuella kontexten. Metoden ``__init__`` i klassen ``Context`` tar parametern ``autoescape`` för detta ändamål. Till exempel::"
+    },
+    "readback": {
+      "other": "Om din malltagg skapar en ny kontext för en underrendering bör du också ställa in attributet för automatisk escapning till värdet i den aktuella kontexten. Metoden ``__init__`` i klassen ``Context`` tar parametern ``autoescape`` för detta ändamål. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:66530674256e320432e7b35619e8913d:l:sv",
+    "source": {
+      "other": "Finally, register the tag with your module's ``Library`` instance, as explained in :ref:`writing custom template tags<howto-writing-custom-template-tags>` above. Example::"
+    },
+    "old": {
+      "other": "Registrera slutligen taggen i modulens ``Library``-instans, som beskrivs i :ref:`skriva anpassade malltaggar <howto-writing-custom-template-tags>` ovan. Exempel::"
+    },
+    "readback": {
+      "other": "Registrera slutligen taggen i modulens ``Library``-instans, enligt beskrivningen i :ref:`skriva anpassade malltaggar <howto-writing-custom-template-tags>` ovan. Exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0af997550eab0db41a5005ad23681809:l:sv",
+    "source": {
+      "other": "As with filter registration, it is also possible to use this as a decorator::"
+    },
+    "old": {
+      "other": "Precis som med filterregistrering är det också möjligt att använda detta som en dekorator::"
+    },
+    "readback": {
+      "other": "Precis som med filterregistrering är det också möjligt att använda metoden som en dekorator::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5115f8dd8dd1770582d44629b5d5a0a0:l:sv",
+    "source": {
+      "other": "Although you can pass any number of arguments to a template tag using ``token.split_contents()``, the arguments are all unpacked as string literals. A little more work is required in order to pass dynamic content (a template variable) to a template tag as an argument."
+    },
+    "old": {
+      "other": "Du kan skicka valfritt antal argument till en malltagg med ``token.split_contents()``, men då packas alla argument upp som stränglitteraler. Det krävs lite mer arbete för att skicka dynamiskt innehåll, som en mallvariabel, som argument."
+    },
+    "readback": {
+      "other": "Du kan skicka valfritt antal argument till en malltagg med ``token.split_contents()``, men då tolkas alla argument som stränglitteraler. Det krävs lite mer arbete för att skicka dynamiskt innehåll, som en mallvariabel, som argument."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:284e4a42de4d39f9aaebf40295c0fa85:l:sv",
+    "source": {
+      "other": "The formatting string ``'\"%Y-%m-%d %I:%M %p\"'``. The return value from ``split_contents()`` will include the leading and trailing quotes for string literals like this."
+    },
+    "old": {
+      "other": "Formateringssträngen ``'\"%Y-%m-%d %I:%M %p\"'``. Returvärdet från ``split_contents()`` kommer att inkludera inledande och avslutande citattecken för stränglitteraler som denna."
+    },
+    "readback": {
+      "other": "Formateringssträngen ``'\"%Y-%m-%d %I:%M %p\"'``. Returvärdet från ``split_contents()`` innehåller inledande och avslutande citattecken för stränglitteraler som denna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:44a9af29b0b602fad7e9c8be8168f398:l:sv",
+    "source": {
+      "other": "To use the ``Variable`` class, instantiate it with the name of the variable to be resolved, and then call ``variable.resolve(context)``. So, for example::"
+    },
+    "old": {
+      "other": "För att använda klassen ``Variable`` skapar du en instans med namnet på variabeln som ska hämtas och anropar sedan ``variable.resolve(context)``. Till exempel så här::"
+    },
+    "readback": {
+      "other": "För att använda klassen ``Variable`` skapar du en instans med namnet på variabeln som ska hämtas och anropar sedan ``variable.resolve(context)``. Exempelvis så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2bb95e5423518557e9cb6f812e67e32f:l:sv",
+    "source": {
+      "other": "The above examples output a value. Generally, it's more flexible if your template tags set template variables instead of outputting values. That way, template authors can reuse the values that your template tags create."
+    },
+    "old": {
+      "other": "Exemplen ovan matar ut ett värde. I allmänhet är det mer flexibelt om dina malltaggar ställer in mallvariabler istället för att mata ut värden. På så sätt kan mallförfattare återanvända de värden som dina malltaggar skapar."
+    },
+    "readback": {
+      "other": "Exemplen ovan skriver ut ett värde. I allmänhet är det mer flexibelt om dina malltaggar ställer in mallvariabler istället för att skriva ut värden. På så sätt kan mallförfattare återanvända de värden som dina malltaggar skapar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:40048a325377ab542ea5ae0f06ca0f28:l:sv",
+    "source": {
+      "other": "Any variable set in the context will only be available in the same ``block`` of the template in which it was assigned. This behavior is intentional; it provides a scope for variables so that they don't conflict with context in other blocks."
+    },
+    "old": {
+      "other": "En variabel som anges i kontexten är bara tillgänglig i samma ``block`` i mallen där den tilldelades. Det är avsiktligt och ger variablerna en räckvidd som förhindrar konflikter med kontexten i andra block."
+    },
+    "readback": {
+      "other": "En variabel som anges i kontexten är bara tillgänglig i det ``block`` i mallen där den tilldelades. Det är avsiktligt och ger variablerna en räckvidd som förhindrar konflikter med kontexten i andra block."
     }
   }
 ]
