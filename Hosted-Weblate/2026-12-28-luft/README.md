@@ -55,3 +55,5 @@ Magpie har 156 nya svenska poster för bildvisning, media, dokument och teckensn
 Enhetsinställningarna har kompletterats med 155 poster för ljud, pennor och skrivare. De 329 befintliga posterna har kontrollerats strukturellt. Se work/devices/.
 
 Systeminställningarna har kompletterats med 155 poster för konton, uppdateringar och kalendrar. De 297 befintliga posterna har kontrollerats strukturellt. Se work/system/.
+
+Draft (129), Diskars systemhantering (116) och Flatbed (116) har kompletterats. Se work/draft/, work/disk-systems/ och work/flatbed/.
