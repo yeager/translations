@@ -129,3 +129,5 @@ Vid jämförelsen förtydligades Barometers minnesvisning och kontextväxlingar.
 check-markup.py verifierar HTML-taggar, namngivna element och länkmål för samtliga 9 368 poster. 13 poster innehåller taggar och inga skillnader hittades. Se qa/markup/.
 
 Ytterligare svlang-kontroller kördes med skrivregler inklusive interpunktion och med svengelska. De två träffarna gäller en filsökväg och en GitHub-adress. Se check-svlang-rules.py och qa/svlang-rules/ för radkopplingar.
+
+Patchen har applicerats i en separat arbetskopia. Lufts egen i18n-lint passerade med Bun 1.5.0, och alla 78 kataloger jämfördes byte för byte. Runtime-testet provade 28 725 formateringar. Tre ogiltiga strängargument till NUMBER gav samma fel på båda språken. Se qa/native/ och check-fluent-runtime.mjs. Testet täcker inte alla möjliga väljare och argument.
