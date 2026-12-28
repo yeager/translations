@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-28",
+  "scope": "Automated structural checks and translation-memory screening of existing Swedish strings. No translations changed or marked reviewed.",
+  "checks": [
+    "format arguments",
+    "HTML tags",
+    "Markdown link destinations",
+    "ICU fields and plural branches where applicable",
+    "l10n-lint",
+    "hunspell-sv",
+    "svlang",
+    "swedish-tm",
+    "swedish-foss-terminology"
+  ],
+  "limitations": [
+    "Source must match current upstream snapshot. Archived, recently reviewed and reference-containing strings excluded from structural checks.",
+    "Spelling and style warnings require contextual assessment. Structural checks do not establish linguistic correctness."
+  ],
+  "projects": {
+    "hac": {
+      "name": "HA Core",
+      "counts": {
+        "archived": 20,
+        "source_unmatched": 10176,
+        "recent_or_reviewed": 60327,
+        "checked": 6895,
+        "reference_excluded": 4386
+      },
+      "issues": [],
+      "audit_file": "hac-audit.json",
+      "sha256": "9773b98b813579197588145011edffbfb80eb7d43c7d3305228a52b412d5ee2f",
+      "snapshot_sha256": "db2456281b52e80410980d109a4de56acbbbbbf68cc5e5578ca087fc23f8c2a6"
+    },
+    "hai": {
+      "name": "HA iOS",
+      "counts": {
+        "checked": 2359,
+        "recent_or_reviewed": 1103,
+        "source_unmatched": 197,
+        "archived": 34
+      },
+      "issues": [],
+      "audit_file": "hai-audit.json",
+      "sha256": "e8e21390b82493de4f12701e262ed3be6721c747325a80f8dc09c517692549ab",
+      "snapshot_sha256": "6fe1e58ca4c598358fab50763f6e91a6e185a96fda885d09a087e6c34aa2c243"
+    },
+    "haf": {
+      "name": "HA Frontend",
+      "counts": {
+        "checked": 6314,
+        "source_unmatched": 1908,
+        "reference_excluded": 1812,
+        "recent_or_reviewed": 3439
+      },
+      "issues": [],
+      "audit_file": "haf-audit.json",
+      "sha256": "bcedcee2c90d29b063c517940b54f366fc3768dd822220de621bd1f0dc6c0b46",
+      "snapshot_sha256": "5abf27bcfbae4759830f8fb1297cd7f5a4b0a7f68acb190fe3ff9f6b8bdfbc53"
+    },
+    "haa": {
+      "name": "HA Android",
+      "counts": {
+        "recent_or_reviewed": 480,
+        "reference_excluded": 3,
+        "source_unmatched": 122,
+        "checked": 1097
+      },
+      "issues": [],
+      "audit_file": "haa-audit.json",
+      "sha256": "7254ab850c97191cd365fc29c76b2c6009230aeb4ac2ca3bd6f6b65d76a044ac",
+      "snapshot_sha256": "4d0b598cf1d49cd741678aeb1e3d23827ce5051ca7d9894201bfba5e0e73562e"
+    }
+  },
+  "contextual_tm_checks": [
+    {
+      "source": "Incident response",
+      "target": "Svar på larm",
+      "decision": "Retained. FireServiceRota switch sends acknowledge/reject response to an incident."
+    },
+    {
+      "source": "Cleaned area",
+      "target": "Rengjord yta",
+      "decision": "Retained. Roborock uses area as a measurable cleaning surface."
+    }
+  ]
+}
