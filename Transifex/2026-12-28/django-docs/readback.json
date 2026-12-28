@@ -1800,18 +1800,6 @@
     }
   },
   {
-    "id": "o:django:p:django-docs:r:howto:s:7112b34847b6523512ce645a0dd8f29c:l:sv",
-    "source": {
-      "other": "If you need to customize error reports beyond filtering you may specify a custom error reporter class by defining the :setting:`DEFAULT_EXCEPTION_REPORTER` setting::"
-    },
-    "old": {
-      "other": "Om du behöver anpassa felrapporterna mer än vad filtreringen medger kan du ange en egen felrapports­klass genom inställningen :setting:`DEFAULT_EXCEPTION_REPORTER`::"
-    },
-    "readback": {
-      "other": "Om du behöver anpassa felrapporterna mer än vad filtreringen medger kan du ange en egen felrapportklass genom inställningen :setting:`DEFAULT_EXCEPTION_REPORTER`::"
-    }
-  },
-  {
     "id": "o:django:p:django-docs:r:howto:s:be8f8594ca398ddc04a321d812072ca9:l:sv",
     "source": {
       "other": "The exception reporter is responsible for compiling the exception report data, and formatting it as text or HTML appropriately. (The exception reporter uses :setting:`DEFAULT_EXCEPTION_REPORTER_FILTER` when preparing the exception report data.)"
@@ -1845,6 +1833,66 @@
     },
     "readback": {
       "other": "En egenskap som returnerar en :class:`pathlib.Path` med den absoluta sökvägen i filsystemet till en mall för att återge undantaget som oformaterad text. Som standard används Djangos mall."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7112b34847b6523512ce645a0dd8f29c:l:sv",
+    "source": {
+      "other": "If you need to customize error reports beyond filtering you may specify a custom error reporter class by defining the :setting:`DEFAULT_EXCEPTION_REPORTER` setting::"
+    },
+    "old": {
+      "other": "Om du behöver anpassa felrapporterna mer än vad filtreringen medger kan du ange en egen felrapportklass genom inställningen :setting:`DEFAULT_EXCEPTION_REPORTER`::"
+    },
+    "readback": {
+      "other": "Om du behöver anpassa felrapporterna mer än vad filtreringen medger kan du ange en egen felrapportsklass genom inställningen :setting:`DEFAULT_EXCEPTION_REPORTER`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a3612a3578bf2163af446ff551285eaa:l:sv",
+    "source": {
+      "other": "You can load data by calling :djadmin:`manage.py loaddata <loaddata>` ``<fixturename>``, where ``<fixturename>`` is the name of the fixture file you've created. Each time you run :djadmin:`loaddata`, the data will be read from the fixture and reloaded into the database. Note this means that if you change one of the rows created by a fixture and then run :djadmin:`loaddata` again, you'll wipe out any changes you've made."
+    },
+    "old": {
+      "other": "Du kan ladda data genom att anropa :djadmin:`manage.py loaddata <loaddata>` ``<fixturename>``, där ``<fixturename>`` är namnet på den fixturfil du har skapat. Varje gång du kör :djadmin:`loaddata` kommer data att läsas från fixturen och laddas om till databasen. Observera att detta innebär att om du ändrar en av raderna som skapats av en fixtur och sedan kör :djadmin:`loaddata` igen, kommer du att radera alla ändringar du har gjort."
+    },
+    "readback": {
+      "other": "Du kan ladda data genom att anropa :djadmin:`manage.py loaddata <loaddata>` ``<fixturename>``, där ``<fixturename>`` är namnet på den fixturfil du har skapat. Varje gång du kör :djadmin:`loaddata` kommer data att läsas från fixturen och läsas in på nytt i databasen. Observera att detta innebär att om du ändrar en av raderna som skapats av en fixtur och sedan kör :djadmin:`loaddata` igen, kommer du att radera alla ändringar du har gjort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a446b7f1b4b23fe2154ba7025247bde7:l:sv",
+    "source": {
+      "other": "Django will use the first fixture file it finds whose name matches, so if you have fixture files with the same name in different applications, you will be unable to distinguish between them in your ``loaddata`` commands. The easiest way to avoid this problem is by *namespacing* your fixture files. That is, by putting them inside a directory named for their application, as in the relative path example above."
+    },
+    "old": {
+      "other": "Django kommer att använda den första fixturfilen som den hittar vars namn matchar, så om du har fixturfiler med samma namn i olika appar kommer du inte att kunna skilja mellan dem i dina ``loaddata``-kommandon. Det enklaste sättet att undvika det här problemet är att använda *namnavstånd* mellan fixturfilerna. Det vill säga genom att placera dem i en katalog som har samma namn som appen, som i exemplet med den relativa sökvägen ovan."
+    },
+    "readback": {
+      "other": "Django kommer att använda den första fixturfilen som den hittar vars namn matchar, så om du har fixturfiler med samma namn i olika appar kommer du inte att kunna skilja mellan dem i dina ``loaddata``-kommandon. Det enklaste sättet att undvika det här problemet är att använda *att lägga dem i separata namnrymder* mellan fixturfilerna. Det vill säga genom att placera dem i en katalog som har samma namn som appen, som i exemplet med den relativa sökvägen ovan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1b4f7afd145da5bb624f1d79f25a7584:l:sv",
+    "source": {
+      "other": "While Django is best suited for developing new applications, it's quite possible to integrate it into legacy databases. Django includes a couple of utilities to automate as much of this process as possible."
+    },
+    "old": {
+      "other": "Även om Django är bäst lämpat för att utveckla nya appar är det fullt möjligt att integrera det i äldre databaser. Django innehåller ett par verktyg för att automatisera så mycket som möjligt av denna process."
+    },
+    "readback": {
+      "other": "Även om Django är bäst lämpat för att utveckla nya appar är det fullt möjligt att integrera det med äldre databaser. Django innehåller ett par verktyg för att automatisera så mycket som möjligt av denna process."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:7d65867951208d7f52f30ab3488b973a:l:sv",
+    "source": {
+      "other": "You'll need to tell Django what your database connection parameters are, and what the name of the database is. Do that by editing the :setting:`DATABASES` setting and assigning values to the following keys for the ``'default'`` connection:"
+    },
+    "old": {
+      "other": "Ange databasens namn och parametrarna för anslutningen för Django. Redigera inställningen :setting:`DATABASES` och tilldela följande nycklar värden för anslutningen ``'default'``:"
+    },
+    "readback": {
+      "other": "Ange databasens namn och Djangos anslutningsparametrar. Redigera inställningen :setting:`DATABASES` och tilldela följande nycklar värden för anslutningen ``'default'``:"
     }
   }
 ]
