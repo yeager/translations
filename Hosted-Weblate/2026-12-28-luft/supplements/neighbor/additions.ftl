@@ -1,5 +1,5 @@
 notice-not-shut-down-title = Windows stängdes inte av helt
-notice-not-shut-down = Stäng av Snabb start i Windows så att ljud, Wi-Fi och Bluetooth fortsätter fungera i Luft.
+notice-not-shut-down = Stäng av Snabb start i Windows så att ljud, Wi-Fi och Bluetooth fungerar i Luft.
 notice-fast-startup-done = Snabb start är avstängd
 notice-clock-title = Vill du att klockan ska visa rätt tid även i Windows?
 notice-clock-action = Ställ in rätt tid

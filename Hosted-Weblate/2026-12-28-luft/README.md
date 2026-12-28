@@ -289,3 +289,15 @@ Inställningsvyns återstående etiketter har jämförts med källan. Se qa/manu
 Installationsprogrammets återstående felmeddelanden har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Inställningssidornas återstående sökord har jämförts med engelskan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Inställningarnas startsida har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Nätverksinloggningens texter har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Sandlådans återstående behörighetstexter har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Organisationens fil- och policyfel har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Windows-relaterade systemaviseringar har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Nedladdningens återstående kontrollsummetexter har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.

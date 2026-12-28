@@ -13,5 +13,5 @@ sandbox-unreadable = Det gick inte att läsa vilka behörigheter appen har.
 
 sandbox-drive-given = { $app } får använda { $drive }
 sandbox-drive-given-unnamed = { $app } får använda disken
-sandbox-drive-restart-body = Appen ser disken när den öppnas igen.
+sandbox-drive-restart-body = Appen ser disken nästa gång den öppnas.
 sandbox-restart = Starta om
