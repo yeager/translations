@@ -231,3 +231,7 @@ Programkatalogens texter har jämförts rad för rad, inklusive paketkällor och
 Soundboards katalog har jämförts rad för rad, inklusive mikrofon och kortkommandon. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Tre Phosphor-poster har sparats i Babblebird och verifierats via läs-API:t. Se live-verified.tsv. Övriga lokala tillägg väntar på publicering.
+
+Drafts katalog har jämförts rad för rad, inklusive kodredigering och teckenkodningar. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Drafts skrivbordsdialoger har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
