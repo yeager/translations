@@ -1,6 +1,6 @@
 # Luft – svenska
 
-Källkod [Lantharos/Luft](https://github.com/Lantharos/Luft), revision a5981628ad0d22f69dc07c21697a50172cb31b70.
+Källkod [Lantharos/Luft](https://github.com/Lantharos/Luft), revision 8f8003c74176ba182f045b71d187eccc0b66a580.
 
 Network Sign-In har fyra översättningar sparade och verifierade i Babblebird. Terminal har 69 manuellt översatta Fluent-poster i reviewed/. Åtta av dessa har även sparats i Babblebird. Focus har 34 lokalt granskade poster. Keystrokes, Now Playing och Visualizer har ytterligare 96 lokalt granskade poster. Ytterligare verifierade poster redovisas i live-verified.tsv.
 
@@ -66,11 +66,11 @@ Mailmans inställningar, skrivfönster och skrivbordsmeddelanden har komplettera
 
 Manifestet täcker samtliga källfiler med saknade svenska nycklar i den granskade källkodsrevisionen. Befintliga översättningar har jämförts radvis med engelskan. Förslagen har ännu inte masspublicerats på Babblebird. Se live-verified.tsv för de få poster som verifierats på webbplatsen.
 
-En direkt användbar patch för 77 källfiler finns i luft-sv.patch. Den har kontrollerats med git apply --check mot a5981628ad0d22f69dc07c21697a50172cb31b70. export-patch.py skapar om patchen från de granskade katalogerna. Den är inte inskickad till Lufts källkodsförråd.
+En direkt användbar patch för 77 källfiler finns i luft-sv.patch. Den har kontrollerats med git apply --check mot 8f8003c74176ba182f045b71d187eccc0b66a580. export-patch.py skapar om patchen från de granskade katalogerna. Den är inte inskickad till Lufts källkodsförråd.
 
 Terrarium-poster har sparats och verifierats i Babblebird. Sidans källtexter kan skilja sig från källkodsrevisionen. Kontrollera därför källtext och sökväg för varje post före publicering.
 
-Alla 78 engelska Fluent-filer i källrevisionen ingår nu i kontrollen, totalt 9 367 poster. Källrevisionens HEAD verifierades mot GitHub. Granskningen av befintlig svenska hittade två attributavvikelser i WireGuard, redan korrigerade, och fyra texter där hänvisningen till NVIDIA hade fallit bort eller ändrats. Dessa har korrigerats. Enterprise för nätverkssäkerhet har återgetts som Företag. Se work/system/corrections.ftl och work/connections/corrections.ftl.
+Alla 78 engelska Fluent-filer i källrevisionen ingår nu i kontrollen, totalt 9 368 poster. Källrevisionens HEAD verifierades mot GitHub. Granskningen av befintlig svenska hittade två attributavvikelser i WireGuard, redan korrigerade, och fyra texter där hänvisningen till NVIDIA hade fallit bort eller ändrats. Dessa har korrigerats. Enterprise för nätverkssäkerhet har återgetts som Företag. Se work/system/corrections.ftl och work/connections/corrections.ftl.
 
 audit-source.py redovisar ursprungliga källfilers saknade nycklar, identiska texter och strukturella avvikelser i qa/source-audit/. Identiska texter kan vara korrekta namn, tangentbeteckningar eller tekniska termer. qa/manual-review.tsv redovisar jämförelsen av samtliga 2 461 befintliga poster. Kontrollen av svensk FOSS-terminologi använder den lokala termlistan och Lufts TBX; ett separat kommando med namnet swedish-foss-terminology kunde inte hittas. Hunspell kördes med sv_SE. Lint- och svlang-varningar kräver fortsatt bedömning.
 
@@ -100,8 +100,10 @@ Soundboard: 84 poster sparades och arbetslistan var tom efter omladdning. Plural
 
 Phosphor: 56 poster skickades via gränssnittet före ett serverfel (HTTP 500). Beständig sparning kunde inte verifieras efter omladdning. Kontrollera dessa innan fortsatt publicering. Alla 175 poster finns i den lokala katalogen.
 
-Samtliga 9 367 poster ingår i den lokala strukturkontrollen. l10n-lint och svlang rapporterar varningar. Hunspell, msgfmt och konsistenskontrollen avslutades utan fel. Ett separat swedish-foss-terminology saknas, så terminologin kontrollerades mot den lokala ordlistan och Lufts TBX.
+Samtliga 9 368 poster ingår i den lokala strukturkontrollen. l10n-lint och svlang rapporterar varningar. Hunspell, msgfmt och konsistenskontrollen avslutades utan fel. Ett separat swedish-foss-terminology saknas, så terminologin kontrollerades mot den lokala ordlistan och Lufts TBX.
 
 Ny kontroll av https://luft.computer/sv den 2026-12-28 visar svenska på stora delar av sidan. Start-rubriken och dess beskrivning visas fortfarande på engelska. Fullständig driftsättning är därför inte verifierad.
 
 Manuell extrakontroll av Meet Luft rättade två upprepningar av produktnamnet i installationsbekräftelsen. Rättningarna finns i den lokala patchen och är ännu inte verifierade i Babblebird.
+
+Källrevision 8f8003c74176ba182f045b71d187eccc0b66a580 innehåller ytterligare en engelsk nyckel för frost i appar. Den har översatts och lagts till i patchen.

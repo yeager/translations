@@ -6,7 +6,7 @@ import subprocess
 
 root = Path(__file__).resolve().parent
 source = Path('/tmp/luft-source')
-revision = 'a5981628ad0d22f69dc07c21697a50172cb31b70'
+revision = '8f8003c74176ba182f045b71d187eccc0b66a580'
 assert subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip() == revision
 manifest = json.loads((root / 'supplements/manifest.json').read_text())
 patch = []

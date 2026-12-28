@@ -114,6 +114,7 @@ settings-appearance-glass-material = Material
 settings-appearance-glass-blurs = Glas gör bara bakgrundsbilden oskarp
 settings-appearance-glass-power-saver = Endast bakgrundsbild i strömsparläge
 settings-appearance-glass-frost = Frost
+settings-appearance-glass-window-frost = Frost i appar
 settings-gust-look = Utseende
 settings-gust-look-panel = Panel
 settings-gust-look-palette = Palett
