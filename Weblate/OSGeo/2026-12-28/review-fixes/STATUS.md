@@ -17,3 +17,7 @@ Ytterligare elva DigiAgriApp-rättningar av plant (planta) skickades och återl�
 Två rättningar av Thesis till försöksled skickades och verifierades mot serverfilen.
 
 DigiAgriApp Server: ytterligare radgenomgång av katalogens 995 aktiva strängar. 106 rättningar, inga nya strängar. Weblate uppdaterade 106; samtliga överensstämmer med återläst fil. Delta godkändes av msgfmt och l10n-lint (0 fel). Fullfilens två lintfel gäller bokstavliga procenttecken och dess sju formatflaggor behöver korrigeras i källan. Teknisk text, kodidentifierare och egennamn ger stavningsundantag.
+
+DigiAgriApp QGIS plugin: 135 rader genomgångna, 14 rättningar uppladdade och återlästa utan avvikelse. lrelease6 godkände helfil och delta. l10n-lint gav 0 fel.
+
+DigiAgriApp App: 444 strängar genomgångna, 81 rättade. Weblate rapporterade 81 uppdateringar och samtliga jämfördes med återläst fil. JSON och ICU-platshållare kontrollerade, l10n-lint 0 fel. Plantor, försöksled och mätningar används konsekvent.
