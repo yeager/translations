@@ -2,7 +2,7 @@
 
 [Weblate](https://hosted.weblate.org/projects/peach/) · [Källkod](https://github.com/peach-mitao/peach)
 
-11 svenska UI-kataloger saknades i Weblate. Den separata TBX-ordlistan var redan översatt och lämnades orörd. Engelska Weblate-värden användes som översättningsunderlag. Kinesiska originalet har inte genomgående jämförts. Navigeringen har språkgranskats manuellt. Försök att lägga till svenska i navigation via API gav HTTP 400.
+11 svenska UI-kataloger saknades i Weblate. Den separata TBX-ordlistan var redan översatt och lämnades orörd. Engelska Weblate-värden användes som översättningsunderlag. Kinesiska originalet har inte genomgående jämförts. Navigeringen och CLI-katalogen har språkgranskats manuellt. Försök att lägga till svenska i navigation via API gav HTTP 400.
 
 ## Innehåll
 
@@ -14,7 +14,7 @@
 
 ## Kontroller
 
-Svlang, l10n-lint med projektordlista, hunspell med sv_SE, msgfmt för PO, svlang consistency för PO, platshållar- och märkningskontroller samt termmatchning mot Swedish FOSS Terminology användes. Termmatchning visar förslag, inte automatiskt godkända översättningar. Stavnings- och naturlighetskontroller ger även utslag för kod, namn och facktermer. Lintervarningar på fuzzy-utkast är förväntade. Se `qa/summary.json` och respektive lint-rapport för kvarvarande problem. Detaljrapporter är gzip-komprimerade.
+Svlang, l10n-lint med projektordlista, hunspell med sv_SE, msgfmt för PO, svlang consistency för PO, platshållar- och märkningskontroller samt termmatchning mot Swedish FOSS Terminology användes. Termmatchning visar förslag, inte automatiskt godkända översättningar. Stavnings- och naturlighetskontroller ger även utslag för kod, namn och facktermer. Lintervarningar på fuzzy-utkast är förväntade. CLI-granskningens separata rapporter heter `cli-manual.*.gz`. Se `qa/summary.json` och respektive lint-rapport för kvarvarande problem. Detaljrapporter är gzip-komprimerade.
 
 ## Publicering
 
