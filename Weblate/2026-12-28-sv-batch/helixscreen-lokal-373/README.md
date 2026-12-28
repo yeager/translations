@@ -1,5 +1,5 @@
-# HelixScreen – lokal språkgranskning
+# HelixScreen, lokal granskning
 
-1340 poster har fått manuellt bearbetade svenska förslag, bland annat för filament, byggplatta och kalibrering. Det sammanslagna JSON-underlaget är en arbetsfil med interna index. Återstående 6 410 poster är maskinutkast och behöver språkgranskas.
+1340 lokalt bearbetade förslag av 7 750 källposter. Återstående 6410 poster är maskinutkast. Ingen uppladdning har gjorts. Försök att aktivera svenska i Weblate gav HTTP 403.
 
-Platshållare kontrollerades i de bearbetade posterna. svlang, hunspell-sv, swedish-tm, swedish-foss-terminology, l10n-lint och msgfmt kördes. Lint varnar bland annat för fuzzy eftersom arbetsutkastet ännu inte är godkänt. Weblate nekade aktivering med HTTP 403. Inget har laddats upp.
+Kontrollfilerna innehåller stavnings-, terminologi-, minnes- och formatkontroller. Maskinella varningar kräver bedömning. PO-posterna är markerade fuzzy i väntan på slutgranskning. Skripten kräver även den lokala källkatalogen och granskningsverktygen.
