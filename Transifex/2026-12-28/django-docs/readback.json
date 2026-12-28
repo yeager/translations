@@ -17746,5 +17746,581 @@
     "readback": {
       "other": "Vid efterföljande körningar av ``collectstatic`` (om ``STATIC_ROOT`` inte är tom) kopieras filer bara om deras ändringstid är senare än ändringstiden för motsvarande fil i ``STATIC_ROOT``. Om du tar bort en app från :setting:`INSTALLED_APPS` är det därför en god idé att använda alternativet :option:`collectstatic --clear` för att ta bort inaktuella statiska filer."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:39382a255ecf6ed757b805c62f074f5f:l:sv",
+    "source": {
+      "other": "The :djadmin:`collectstatic` management command calls the :meth:`~django.contrib.staticfiles.storage.StaticFilesStorage.post_process` method of the ``staticfiles`` storage backend from :setting:`STORAGES` after each run and passes a list of paths that have been found by the management command. It also receives all command line options of :djadmin:`collectstatic`. This is used by the :class:`~django.contrib.staticfiles.storage.ManifestStaticFilesStorage` by default."
+    },
+    "old": {
+      "other": "Hanteringskommandot :djadmin:`collectstatic` anropar metoden :meth:`~django.contrib.staticfiles.storage.StaticFilesStorage.post_process` för lagringsserverdelen ``staticfiles`` från :setting:`STORAGES` efter varje körning och skickar en lista över sökvägar som kommandot har hittat. Metoden tar också emot alla kommandoradsalternativ för :djadmin:`collectstatic`. Detta används som standard av :class:`~django.contrib.staticfiles.storage.ManifestStaticFilesStorage`."
+    },
+    "readback": {
+      "other": "Administrationskommandot :djadmin:`collectstatic` anropar metoden :meth:`~django.contrib.staticfiles.storage.StaticFilesStorage.post_process` för lagringslösningen ``staticfiles`` i :setting:`STORAGES` efter varje körning och skickar en lista över sökvägar som kommandot har hittat. Metoden tar också emot alla kommandoradsalternativ för :djadmin:`collectstatic`. Detta används som standard av :class:`~django.contrib.staticfiles.storage.ManifestStaticFilesStorage`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f8ce57cc43ef237c157405d32d0b29f4:l:sv",
+    "source": {
+      "other": "Do NOT prompt the user for input of any kind."
+    },
+    "old": {
+      "other": "Be INTE användaren om någon form av inmatning."
+    },
+    "readback": {
+      "other": "Be INTE användaren att ange något."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1ea9bb7b4881de5f257f413620af686f:l:sv",
+    "source": {
+      "other": "Don't ignore the common private glob-style patterns ``'CVS'``, ``'.*'`` and ``'*~'``."
+    },
+    "old": {
+      "other": "Ignorera inte de vanliga privata glob-stilmönstren ``'CVS'``, ``'.*'`` och ``'*~'``."
+    },
+    "readback": {
+      "other": "Ignorera inte de vanliga globmönstren för privata filer ``'CVS'``, ``'.*'`` och ``'*~'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc69244a2bc831e895bc96a1c830c458:l:sv",
+    "source": {
+      "other": "Use the ``--insecure`` option to force serving of static files with the :doc:`staticfiles </ref/contrib/staticfiles>` app even if the :setting:`DEBUG` setting is ``False``. By using this you acknowledge the fact that it's **grossly inefficient** and probably **insecure**. This is only intended for local development, should **never be used in production** and is only available if the :doc:`staticfiles </ref/contrib/staticfiles>` app is in your project's :setting:`INSTALLED_APPS` setting."
+    },
+    "old": {
+      "other": "Använd alternativet ``--insecure`` för att tvinga fram servering av statiska filer med appen :doc:`staticfiles </ref/contrib/staticfiles>` även om inställningen :setting:`DEBUG`` är ``False``. Genom att använda detta godkänner du det faktum att det är **grovt ineffektivt** och förmodligen **osäkert**. Detta är endast avsett för lokal utveckling, bör **aldrig användas i produktion** och är endast tillgängligt om :doc:`staticfiles </ref/contrib/staticfiles>`-appen finns i ditt projekts :setting:`INSTALLED_APPS`-inställning."
+    },
+    "readback": {
+      "other": "Använd alternativet ``--insecure`` för att tvinga fram servering av statiska filer med appen :doc:`staticfiles </ref/contrib/staticfiles>` även om inställningen :setting:`DEBUG` är ``False``. Genom att använda alternativet accepterar du att detta är **grovt ineffektivt** och förmodligen **osäkert**. Det är endast avsett för lokal utveckling, ska **aldrig användas i produktion** och är bara tillgängligt om appen finns i projektets :setting:`INSTALLED_APPS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9bc201c43baad0ac7b75a5c204c5a26d:l:sv",
+    "source": {
+      "other": "If this method is defined on a storage, it's called by the :djadmin:`collectstatic` management command after each run and gets passed the local storages and paths of found files as a dictionary, as well as the command line options. It yields tuples of three values: ``original_path, processed_path, processed``. The path values are strings and ``processed`` is a boolean indicating whether or not the value was post-processed, or an exception if post-processing failed."
+    },
+    "old": {
+      "other": "Om den här metoden är definierad på en lagringsplats anropas den av kommandot :djadmin:`collectstatic` efter varje körning och får de lokala lagringsplatserna och sökvägarna till de filer som hittats som en ordbok, samt kommandoradsalternativen. Den ger tupler med tre värden: ``original_path, processed_path, processed``. Sökvägsvärdena är strängar och ``processed`` är en boolean som anger om värdet har efterbearbetats eller inte, eller ett undantag om efterbearbetningen misslyckades."
+    },
+    "readback": {
+      "other": "Om metoden är definierad för en lagringslösning anropas den av administrationskommandot :djadmin:`collectstatic` efter varje körning. Den får de lokala lagringslösningarna och sökvägarna till hittade filer som en ordbok, samt kommandoradsalternativen. Den ger tupler med tre värden, ``original_path, processed_path, processed``. Sökvägarna är strängar och ``processed`` är ett booleskt värde som anger om efterbearbetning skett, eller ett undantag om den misslyckades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9d2d3831f93fa17089a61fc7a4b2d872:l:sv",
+    "source": {
+      "other": "The storage backend automatically replaces the paths found in the saved files matching other saved files with the path of the cached copy (using the :meth:`~django.contrib.staticfiles.storage.StaticFilesStorage.post_process` method). The regular expressions used to find those paths (``django.contrib.staticfiles.storage.HashedFilesMixin.patterns``) cover:"
+    },
+    "old": {
+      "other": "Lagringsbackenden ersätter automatiskt sökvägarna som finns i de sparade filer som matchar andra sparade filer med sökvägen till den cachade kopian (med metoden :meth:`~django.contrib.staticfiles.storage.StaticFilesStorage.post_process`). De reguljära uttryck som används för att hitta dessa sökvägar (``django.contrib.staticfiles.storage.HashedFilesMixin.patterns``) täcker:"
+    },
+    "readback": {
+      "other": "Lagringslösningen ersätter automatiskt sökvägar till andra sparade filer med sökvägarna till de cachelagrade kopiorna (med metoden :meth:`~django.contrib.staticfiles.storage.StaticFilesStorage.post_process`). De reguljära uttryck som används för att hitta dessa sökvägar (``django.contrib.staticfiles.storage.HashedFilesMixin.patterns``) omfattar:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:16bb3b2d888f6e2c93a2d5022a8f2e60:l:sv",
+    "source": {
+      "other": "The method that is used when creating the hashed name of a file. Needs to return a hash for the given file name and content. By default it calculates a MD5 hash from the content's chunks as mentioned above. Feel free to override this method to use your own hashing algorithm."
+    },
+    "old": {
+      "other": "Den metod som används när man skapar det hashade namnet på en fil. Måste returnera en hash för det angivna filnamnet och innehållet. Som standard beräknas en MD5-hash från innehållets chunks som nämnts ovan. Du får gärna åsidosätta den här metoden för att använda din egen hashalgoritm."
+    },
+    "readback": {
+      "other": "Metoden används när en fils hashbaserade namn skapas. Den ska returnera en hash för angivet filnamn och innehåll. Som standard beräknas en MD5-hash från innehållets delar. Du kan åsidosätta metoden för att använda en egen hashalgoritm."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d65dd98c5610a3a8e1099a99737ed3f4:l:sv",
+    "source": {
+      "other": "Due to the requirement of running :djadmin:`collectstatic`, this storage typically shouldn't be used when running tests as ``collectstatic`` isn't run as part of the normal test setup. During testing, ensure that ``staticfiles`` storage backend in the :setting:`STORAGES` setting is set to something else like ``'django.contrib.staticfiles.storage.StaticFilesStorage'`` (the default)."
+    },
+    "old": {
+      "other": "På grund av kravet på att köra :djadmin:`collectstatic`, bör denna lagring vanligtvis inte användas när du kör tester eftersom ``collectstatic`` inte körs som en del av den normala testinställningen. Under testning, se till att ``staticfiles`` lagringsbackend i :setting:`STORAGES`-inställningen är inställd på något annat som ``'django.contrib.staticfiles.storage.StaticFilesStorage'`` (standard)."
+    },
+    "readback": {
+      "other": "Eftersom :djadmin:`collectstatic` måste köras bör du normalt inte använda denna lagringslösning vid tester. Då körs nämligen inte ``collectstatic`` som del av den vanliga testuppsättningen. Se till att lagringslösningen för ``staticfiles`` i inställningen :setting:`STORAGES` under tester är inställd på något annat, till exempel ``'django.contrib.staticfiles.storage.StaticFilesStorage'`` (standardvärdet)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de7b9f68fd661977d058808fb86842bf:l:sv",
+    "source": {
+      "other": "This will inspect your :setting:`STATIC_URL` setting and wire up the view to serve static files accordingly. Don't forget to set the :setting:`STATICFILES_DIRS` setting appropriately to let ``django.contrib.staticfiles`` know where to look for files in addition to files in app directories."
+    },
+    "old": {
+      "other": "Detta kommer att inspektera din :setting:`STATIC_URL`-inställning och koppla upp vyn för att servera statiska filer i enlighet därmed. Glöm inte att ställa in :setting:`STATICFILES_DIRS` på rätt sätt för att låta ``django.contrib.staticfiles`` veta var de ska leta efter filer utöver filer i appkataloger."
+    },
+    "readback": {
+      "other": "Detta läser inställningen :setting:`STATIC_URL` och kopplar vyn så att den serverar statiska filer därefter. Glöm inte att ställa in :setting:`STATICFILES_DIRS` så att ``django.contrib.staticfiles`` vet var det ska leta efter filer utöver dem i appkatalogerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d0b5b482edbef8bbc6061bebf8a44abe:l:sv",
+    "source": {
+      "other": "Just like its parent, you can use it to write tests that involve running the code under test and consuming it with testing tools through HTTP (e.g. Selenium, PhantomJS, etc.), because of which it's needed that the static assets are also published."
+    },
+    "old": {
+      "other": "Precis som sin förälder kan du använda den för att skriva tester som innebär att du kör koden under test och konsumerar den med testverktyg via HTTP (t.ex. Selenium, PhantomJS, etc.), varför det behövs att de statiska tillgångarna också publiceras."
+    },
+    "readback": {
+      "other": "Precis som basklassen kan den användas för att skriva tester där koden som testas körs och används via HTTP av testverktyg (t.ex. Selenium och PhantomJS). Därför måste även de statiska filerna publiceras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5da76ec8e030ff0cc3cf8f5946a80afb:l:sv",
+    "source": {
+      "other": "The high-level feed-generating framework is supplied by the :class:`~django.contrib.syndication.views.Feed` class. To create a feed, write a :class:`~django.contrib.syndication.views.Feed` class and point to an instance of it in your :doc:`URLconf </topics/http/urls>`."
+    },
+    "old": {
+      "other": "Det högnivåramverk som genererar flöden tillhandahålls av klassen :class:`~django.contrib.syndication.views.Feed`. För att skapa ett flöde, skriv en :class:`~django.contrib.syndication.views.Feed`-klass och peka på en instans av den i din :doc:`URLconf </topics/http/urls>`."
+    },
+    "readback": {
+      "other": "Ramverket för flödesgenerering på hög nivå tillhandahålls av klassen :class:`~django.contrib.syndication.views.Feed`. Skapa ett flöde genom att skriva en :class:`~django.contrib.syndication.views.Feed`-klass och hänvisa till en instans av den i din :doc:`URLconf </topics/http/urls>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6e4fea15b9305c3803c72da954b20c6b:l:sv",
+    "source": {
+      "other": "``Feed`` classes"
+    },
+    "old": {
+      "other": "klasserna ``Feed``"
+    },
+    "readback": {
+      "other": "Klassreferens för ``Feed``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a014b6075324b0da188c8084ba12af20:l:sv",
+    "source": {
+      "other": "Feed classes subclass :class:`django.contrib.syndication.views.Feed`. They can live anywhere in your codebase."
+    },
+    "old": {
+      "other": "Feed-klasser är underklasser till :class:`django.contrib.syndication.views.Feed`. De kan finnas var som helst i din kodbas."
+    },
+    "readback": {
+      "other": "Flödesklasser är underklasser till :class:`django.contrib.syndication.views.Feed`. De kan finnas var som helst i din kodbas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a0e270942dfdb5ddb51fbba5d8028914:l:sv",
+    "source": {
+      "other": "If you want to do any special formatting for either the title or description, :doc:`Django templates </ref/templates/language>` can be used instead. Their paths can be specified with the ``title_template`` and ``description_template`` attributes on the :class:`~django.contrib.syndication.views.Feed` class. The templates are rendered for each item and are passed two template context variables:"
+    },
+    "old": {
+      "other": "Om du vill göra någon speciell formatering för antingen titeln eller beskrivningen kan :doc:`Django templates </ref/templates/language>` användas istället. Deras sökvägar kan anges med attributen ``title_template`` och ``description_template`` på klassen :class:`~django.contrib.syndication.views.Feed`. Mallarna återges för varje objekt och skickas till två mallkontextvariabler:"
+    },
+    "readback": {
+      "other": "Om du vill formatera titeln eller beskrivningen på ett särskilt sätt kan du i stället använda :doc:`Django-mallar </ref/templates/language>`. Deras sökvägar kan anges med attributen ``title_template`` och ``description_template`` på klassen :class:`~django.contrib.syndication.views.Feed`. Mallarna återges för varje objekt och får två mallkontextvariabler:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:91770b3d3e260a6b58ea98bfc4c12371:l:sv",
+    "source": {
+      "other": "For example, a website could offer an RSS feed of recent crimes for every police beat in a city. It'd be silly to create a separate :class:`~django.contrib.syndication.views.Feed` class for each police beat; that would violate the :ref:`DRY principle <dry>` and would couple data to programming logic. Instead, the syndication framework lets you access the arguments passed from your :doc:`URLconf </topics/http/urls>` so feeds can output items based on information in the feed's URL."
+    },
+    "old": {
+      "other": "En webbplats kan till exempel erbjuda ett RSS-flöde med de senaste brotten för varje polisområde i en stad. Det skulle vara dumt att skapa en separat :class:`~django.contrib.syndication.views.Feed`-klass för varje polisområde; det skulle bryta mot :ref:`DRY-principen <dry>` och skulle koppla data till programmeringslogik. Istället låter syndikeringsramverket dig komma åt de argument som skickas från din :doc:`URLconf </topics/http/urls>` så att flöden kan mata ut objekt baserat på information i flödets URL."
+    },
+    "readback": {
+      "other": "En webbplats kan till exempel erbjuda ett RSS-flöde med de senaste brotten för varje polisområde i en stad. Att skapa en separat :class:`~django.contrib.syndication.views.Feed`-klass för varje polisområde skulle bryta mot :ref:`DRY-principen <dry>` och koppla data till programlogiken. I stället låter syndikeringsramverket dig komma åt argumenten från din :doc:`URLconf </topics/http/urls>` så att flöden kan ge objekt utifrån informationen i flödets URL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a0094c15505ec6fbe6e5bcd9bcba37c2:l:sv",
+    "source": {
+      "other": "These can be matched with a :doc:`URLconf </topics/http/urls>` line such as::"
+    },
+    "old": {
+      "other": "Dessa kan matchas med en :doc:`URLconf </topics/http/urls>` rad såsom::"
+    },
+    "readback": {
+      "other": "Dessa kan matchas med en rad i :doc:`URLconf </topics/http/urls>` såsom::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6bf2861ea9d5ace68911afb5d14f9fcc:l:sv",
+    "source": {
+      "other": "Like a view, the arguments in the URL are passed to the ``get_object()`` method along with the request object."
+    },
+    "old": {
+      "other": "Precis som i en vy skickas argumenten i URL:en till metoden ``get_object()`` tillsammans med request-objektet."
+    },
+    "readback": {
+      "other": "Precis som för en vy skickas argumenten i URL:en till metoden ``get_object()`` tillsammans med begäransobjektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0f80b9aa0ab3a2a3dadf9e7bfaf8dd79:l:sv",
+    "source": {
+      "other": "We are using a template for the item descriptions. It can be as minimal as this:"
+    },
+    "old": {
+      "other": "Vi använder en mall för artikelbeskrivningarna. Den kan vara så minimal som detta:"
+    },
+    "readback": {
+      "other": "Vi använder en mall för objektbeskrivningarna. Den kan vara så här enkel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45c1afd573c5c5b674a8ae548b709da1:l:sv",
+    "source": {
+      "other": "To specify enclosures, such as those used in creating podcast feeds, use the ``item_enclosures`` hook or, alternatively and if you only have a single enclosure per item, the ``item_enclosure_url``, ``item_enclosure_length``, and ``item_enclosure_mime_type`` hooks. See the ``ExampleFeed`` class below for usage examples."
+    },
+    "old": {
+      "other": "Om du vill ange bilagor, t.ex. de som används för att skapa podcast-flöden, använder du hook ``item_enclosures`` eller, alternativt och om du bara har en enda bilaga per artikel, hooks ``item_enclosure_url``, ``item_enclosure_length`` och ``item_enclosure_mime_type``. Se klassen ``ExampleFeed`` nedan för användningsexempel."
+    },
+    "readback": {
+      "other": "Om du vill ange bilagor, till exempel för att skapa poddflöden, använder du kroken ``item_enclosures``. Om du bara har en bilaga per objekt kan du i stället använda krokarna ``item_enclosure_url``, ``item_enclosure_length`` och ``item_enclosure_mime_type``. Se klassen ``ExampleFeed`` nedan för exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fedce0dea556f00612264b1bbda4eceb:l:sv",
+    "source": {
+      "other": "Feeds created by the syndication framework automatically include the appropriate ``<language>`` tag (RSS 2.0) or ``xml:lang`` attribute (Atom). By default, this is :func:`django.utils.translation.get_language`. You can change it by setting the ``language`` class attribute."
+    },
+    "old": {
+      "other": "Flöden som skapas av syndikeringsramverket inkluderar automatiskt lämplig tagg ``<language>`` (RSS 2.0) eller attributet ``xml:lang`` (Atom). Som standard är detta :func:`django.utils.translation.get_language`. Du kan ändra det genom att ange klassattributet ``language``."
+    },
+    "readback": {
+      "other": "Flöden som skapas av syndikeringsramverket innehåller automatiskt lämplig ``<language>``-tagg (RSS 2.0) eller ``xml:lang``-attribut (Atom). Som standard används :func:`django.utils.translation.get_language`. Du kan ändra detta genom att ange klassattributet ``language``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc649ef62888dfd4efbb0f2bdb660d85:l:sv",
+    "source": {
+      "other": "Some developers like to make available both Atom *and* RSS versions of their feeds. To do that, you can create a subclass of your :class:`~django.contrib.syndication.views.Feed` class and set the ``feed_type`` to something different. Then update your URLconf to add the extra versions."
+    },
+    "old": {
+      "other": "Vissa utvecklare vill göra både Atom *och* RSS-versioner av sina flöden tillgängliga. För att göra det kan du skapa en underklass av din :class:`~django.contrib.syndication.views.Feed`-klass och ställa in ``feed_type`` till något annat. Uppdatera sedan din URLconf för att lägga till de extra versionerna."
+    },
+    "readback": {
+      "other": "Vissa utvecklare vill göra både Atom- och RSS-versioner av sina flöden tillgängliga. Du kan då skapa en underklass till :class:`~django.contrib.syndication.views.Feed` och ange ett annat värde för ``feed_type``. Uppdatera sedan din URLconf för att lägga till de extra versionerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9b2739a52a0d6295bc3d4456bda3b763:l:sv",
+    "source": {
+      "other": "In this example, the RSS feed uses a ``description`` while the Atom feed uses a ``subtitle``. That's because Atom feeds don't provide for a feed-level \"description,\" but they *do* provide for a \"subtitle.\""
+    },
+    "old": {
+      "other": "I det här exemplet använder RSS-flödet en ”beskrivning” medan Atom-flödet använder en ”undertitel”. Det beror på att Atom-flöden saknar en ”beskrivning” på flödesnivå men *har* en ”undertitel”."
+    },
+    "readback": {
+      "other": "I det här exemplet använder RSS-flödet ``description`` medan Atom-flödet använder ``subtitle``. Det beror på att Atom-flöden saknar en ”description” på flödesnivå men *har* en ”subtitle”."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bbafea67f00ba3aa7547bebb77cd19ab:l:sv",
+    "source": {
+      "other": "In the above example, we set the Atom feed's ``subtitle`` to the RSS feed's ``description``, because it's quite short already."
+    },
+    "old": {
+      "other": "I exemplet ovan sätter vi Atom-flödets ``subtitle`` till RSS-flödets ``description``, eftersom den redan är ganska kort."
+    },
+    "readback": {
+      "other": "I exemplet ovan sätter vi Atom-flödets ``subtitle`` till RSS-flödets ``description``, eftersom beskrivningen redan är ganska kort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e2a4011812225206c0a2e2be8c1623de:l:sv",
+    "source": {
+      "other": "And the accompanying URLconf::"
+    },
+    "old": {
+      "other": "Och den medföljande URLconf::"
+    },
+    "readback": {
+      "other": "Och den tillhörande URLconf-filen::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:632d538c424f392461089f07931ad1c1:l:sv",
+    "source": {
+      "other": "``Feed`` class reference"
+    },
+    "old": {
+      "other": "klassreferens för ``Feed``"
+    },
+    "readback": {
+      "other": "Klassreferens för ``Feed``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:49fa762049a7261da3dbffe874ac8138:l:sv",
+    "source": {
+      "other": "``SyndicationFeed`` classes"
+    },
+    "old": {
+      "other": "klasserna ``SyndicationFeed``"
+    },
+    "readback": {
+      "other": "Klasserna ``SyndicationFeed``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6378d6ba756ff6763e78a32fe07fa235:l:sv",
+    "source": {
+      "other": "Each of these three classes knows how to render a certain type of feed as XML. They share this interface:"
+    },
+    "old": {
+      "other": "Var och en av dessa tre klasser vet hur man renderar en viss typ av feed som XML. De delar detta gränssnitt:"
+    },
+    "readback": {
+      "other": "Var och en av dessa tre klasser kan rendera en viss typ av flöde som XML. De delar detta gränssnitt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:42d19027d5bdbd4ccf85c7cce1045c44:l:sv",
+    "source": {
+      "other": "Initialize the feed with the given dictionary of metadata, which applies to the entire feed. Required keyword arguments are:"
+    },
+    "old": {
+      "other": "Initiera flödet med den angivna ordlistan med metadata, som gäller för hela flödet. Obligatoriska nyckelordsargument är:"
+    },
+    "readback": {
+      "other": "Initiera flödet med den angivna ordlistan med metadata som gäller för hela flödet. Obligatoriska nyckelordsargument är:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5dc1945688b728eae521ba38abe75c2d:l:sv",
+    "source": {
+      "other": "There's also a bunch of other optional keywords:"
+    },
+    "old": {
+      "other": "Det finns också en massa andra valfria nyckelord:"
+    },
+    "readback": {
+      "other": "Det finns också flera andra valfria nyckelord:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7485745be05e305ccd8fc2515f4e6886:l:sv",
+    "source": {
+      "other": "Any extra keyword arguments you pass to ``__init__`` will be stored in ``self.feed`` for use with `custom feed generators`_."
+    },
+    "old": {
+      "other": "Eventuella extra nyckelordsargument som du skickar till ``__init__`` kommer att lagras i ``self.feed`` för användning med `custom feed generators`_."
+    },
+    "readback": {
+      "other": "Eventuella extra nyckelordsargument som du skickar till ``__init__`` lagras i ``self.feed`` för användning med `custom feed generators`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c106aa8a1e515b49c76f2e78e45ac84f:l:sv",
+    "source": {
+      "other": "``stylesheets`` should be a sequence of either strings or :class:`~django.utils.feedgenerator.Stylesheet` instances."
+    },
+    "old": {
+      "other": "``stylesheets`` ska vara en sekvens av antingen strängar eller :class:`~django.utils.feedgenerator.Stylesheet`-instanser."
+    },
+    "readback": {
+      "other": "``stylesheets`` ska vara en sekvens av antingen strängar eller instanser av :class:`~django.utils.feedgenerator.Stylesheet`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0e17068d34152ce537ac307af563c879:l:sv",
+    "source": {
+      "other": "Extra keyword arguments will be stored for `custom feed generators`_."
+    },
+    "old": {
+      "other": "Extra nyckelordsargument lagras för `egna flödesgeneratorer`_."
+    },
+    "readback": {
+      "other": "Extra nyckelordsargument lagras för `custom feed generators`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ca05a7ea8965346a16c5f39962dac75:l:sv",
+    "source": {
+      "other": "``pubdate`` should be a Python  :class:`~datetime.datetime` object."
+    },
+    "old": {
+      "other": "``pubdate`` bör vara ett Python :class:`~datetime.datetime`-objekt."
+    },
+    "readback": {
+      "other": "``pubdate`` bör vara ett Python-objekt av typen :class:`~datetime.datetime`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb6134ea5e0d8f6f40cc182b65f85656:l:sv",
+    "source": {
+      "other": "``updateddate`` should be a Python  :class:`~datetime.datetime` object."
+    },
+    "old": {
+      "other": "``updateddate`` bör vara ett Python :class:`~datetime.datetime`-objekt."
+    },
+    "readback": {
+      "other": "``updateddate`` bör vara ett Python-objekt av typen :class:`~datetime.datetime`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6aa7aee12c2ed35e82aa305472b7b645:l:sv",
+    "source": {
+      "other": "Outputs the feed in the given encoding to outfile, which is a file-like object."
+    },
+    "old": {
+      "other": "Matar ut flödet i den angivna kodningen till outfile, som är ett filliknande objekt."
+    },
+    "readback": {
+      "other": "Skriver flödet i den angivna kodningen till outfile, som är ett filliknande objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7abafb95de4acfd46d615dd58e0136c1:l:sv",
+    "source": {
+      "other": "For example, to create an Atom 1.0 feed and print it to standard output:"
+    },
+    "old": {
+      "other": "Till exempel kan du skapa ett Atom 1.0-flöde och skriva ut det till standardutmatningen."
+    },
+    "readback": {
+      "other": "Så här kan du till exempel skapa ett Atom 1.0-flöde och skriva ut det till standardutmatningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c6430f41d7d0531028d6b567dcf73c1:l:sv",
+    "source": {
+      "other": "However, if the feed format is a spin-off of RSS or Atom (i.e. GeoRSS_, Apple's `iTunes podcast format`_, etc.), you've got a better choice. These types of feeds typically add extra elements and/or attributes to the underlying format, and there are a set of methods that ``SyndicationFeed`` calls to get these extra attributes. Thus, you can subclass the appropriate feed generator class (``Atom1Feed`` or ``Rss201rev2Feed``) and extend these callbacks. They are:"
+    },
+    "old": {
+      "other": "Om flödesformatet däremot bygger på RSS eller Atom (t.ex. GeoRSS_ eller Apples `iTunes podcast format`_) har du ett bättre alternativ. Dessa flöden lägger vanligtvis till element eller attribut i grundformatet. Klassen ``SyndicationFeed`` anropar ett antal metoder för att hämta de extra attributen. Du kan därför skapa en underklass till lämplig flödesgeneratorklass (``Atom1Feed`` eller ``Rss201rev2Feed``) och utöka dessa återanropsfunktioner. De är följande:"
+    },
+    "readback": {
+      "other": "Om flödesformatet däremot bygger på RSS eller Atom (till exempel GeoRSS_ eller Apples `iTunes podcast format`_) har du ett bättre alternativ. Dessa flöden lägger vanligtvis till element eller attribut i grundformatet. Klassen ``SyndicationFeed`` anropar ett antal metoder för att hämta de extra attributen. Du kan därför skapa en underklass till lämplig flödesgeneratorklass (``Atom1Feed`` eller ``Rss201rev2Feed``) och utöka dessa återanropsfunktioner. De är följande:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:37d97028dbb1296aadc75ab8f4620eba:l:sv",
+    "source": {
+      "other": "Callback to add elements inside the root feed element (``feed``/``channel``). ``handler`` is an :class:`~xml.sax.saxutils.XMLGenerator` from Python's built-in SAX library; you'll call methods on it to add to the XML document in process."
+    },
+    "old": {
+      "other": "Callback för att lägga till element inuti rotfeed-elementet (``feed``/``channel``). ``handler`` är en :class:`~xml.sax.saxutils.XMLGenerator` från Pythons inbyggda SAX-bibliotek; du kommer att anropa metoder på den för att lägga till XML-dokumentet i processen."
+    },
+    "readback": {
+      "other": "Återanropsfunktion som lägger till element inuti flödets rotelement (``feed``/``channel``). ``handler`` är en :class:`~xml.sax.saxutils.XMLGenerator` från Pythons inbyggda SAX-bibliotek. Du anropar dess metoder för att lägga till innehåll i XML-dokumentet som skapas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:407db1196b7b5ee472c426f5eae0fdda:l:sv",
+    "source": {
+      "other": "If you wish to have your RSS feed render nicely in a browser, you will need to provide styling information for the XML file, typically in XSLT_ or CSS formats."
+    },
+    "old": {
+      "other": "Om du vill att ditt RSS-flöde ska visas snyggt i en webbläsare måste du tillhandahålla stylinginformation för XML-filen, vanligtvis i XSLT_- eller CSS-format."
+    },
+    "readback": {
+      "other": "Om du vill att ditt RSS-flöde ska visas snyggt i en webbläsare behöver du ange formateringsinformation för XML-filen, vanligtvis i XSLT_- eller CSS-format."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:82c25de523fdd6470bab633886358fd1:l:sv",
+    "source": {
+      "other": "You can add this to your RSS feed by setting the ``stylesheets`` attribute on the feed class."
+    },
+    "old": {
+      "other": "Du kan lägga till detta i ditt RSS-flöde genom att ställa in attributet ``stylesheets`` på feed-klassen."
+    },
+    "readback": {
+      "other": "Du kan lägga till detta i ditt RSS-flöde genom att ange attributet ``stylesheets`` i flödesklassen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a454176f74c36efbfb65c489fbadaaac:l:sv",
+    "source": {
+      "other": "Django will normally try to guess the MIME type of the given URL based on its extension, but if that fails you can specify it using the :class:`~django.utils.feedgenerator.Stylesheet` class::"
+    },
+    "old": {
+      "other": "Django kommer normalt att försöka gissa MIME-typen för den angivna URL:en baserat på dess tillägg, men om det misslyckas kan du ange den med hjälp av :class:`~django.utils.feedgenerator.Stylesheet` class::"
+    },
+    "readback": {
+      "other": "Django försöker normalt avgöra MIME-typen för den angivna URL:en utifrån filändelsen. Om det misslyckas kan du ange den med klassen :class:`~django.utils.feedgenerator.Stylesheet`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bdec5ac822336226966a817a33060f9e:l:sv",
+    "source": {
+      "other": "``Content-Security-Policy-Report-Only``: Reports CSP violations without blocking content, allowing for non-intrusive testing."
+    },
+    "old": {
+      "other": "``Content-Security-Policy-Report-Only``: Rapporterar CSP-överträdelser utan att blockera innehåll, vilket möjliggör icke-störande tester."
+    },
+    "readback": {
+      "other": "``Content-Security-Policy-Report-Only``: Rapporterar CSP-överträdelser utan att blockera innehåll, vilket möjliggör tester utan att störa driften."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a0a0312b8e218b16dbdf06927ece823c:l:sv",
+    "source": {
+      "other": "When the :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` is enabled, Django automatically builds and attaches the appropriate headers to each response based on the configured :ref:`settings <csp-settings>`, unless they have already been set by another layer."
+    },
+    "old": {
+      "other": "När :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` är aktiverad skapar och bifogar Django automatiskt lämpliga rubriker till varje svar baserat på de konfigurerade :ref:`inställningarna <csp-settings>`, om de inte redan har satts av ett annat lager."
+    },
+    "readback": {
+      "other": "När :class:`~django.middleware.csp.ContentSecurityPolicyMiddleware` är aktiverad skapar Django automatiskt lämpliga huvudfält och lägger till dem i varje svar utifrån de konfigurerade :ref:`inställningarna <csp-settings>`, om de inte redan har angetts av ett annat lager."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f23a78b8a0d4b0e20013c99f9b6d0bc9:l:sv",
+    "source": {
+      "other": ":setting:`SECURE_CSP`: defines the **enforced Content Security Policy**."
+    },
+    "old": {
+      "other": ":setting:`SECURE_CSP`: definierar den **verkställande Content Security Policy**."
+    },
+    "readback": {
+      "other": ":setting:`SECURE_CSP`: definierar den **Content Security Policy som ska tillämpas**."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e3ce8c71006e5655ba9edc7401e6e97:l:sv",
+    "source": {
+      "other": "Use *both* to maintain an enforced baseline while experimenting with changes. Even for well-established policies, continuing to collect reports can help detect regressions, unexpected changes in behavior, or potential tampering in production environments."
+    },
+    "old": {
+      "other": "Använd *båda* för att behålla en verkställd baslinje samtidigt som du experimenterar med ändringar. Även för väletablerade policyer kan fortsatt insamling av rapporter hjälpa till att upptäcka regressioner, oväntade beteendeförändringar eller potentiell manipulering i produktionsmiljöer."
+    },
+    "readback": {
+      "other": "Använd *båda* för att upprätthålla en grundläggande policy samtidigt som du testar ändringar. Även för väletablerade policyer kan fortsatt insamling av rapporter hjälpa till att upptäcka regressioner, oväntade beteendeförändringar eller möjlig manipulering i produktionsmiljöer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6e18e6149170d4b035612b6051cf0724:l:sv",
+    "source": {
+      "other": "When a CSP violation occurs, browsers typically log details to the developer console, providing immediate feedback during development. To also receive these reports programmatically, the policy must include a `reporting directive <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#reporting_directives>`_ such as ``report-uri`` that specifies where violation data should be sent."
+    },
+    "old": {
+      "other": "När en CSP-överträdelse inträffar loggar webbläsare vanligtvis detaljer i utvecklarkonsolen, vilket ger omedelbar återkoppling under utveckling. För att också ta emot rapporterna programmatiskt måste policyn innehålla ett `rapporteringsdirektiv <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#reporting_directives>`_ såsom ``report-uri`` som anger vart överträdelsedata ska skickas."
+    },
+    "readback": {
+      "other": "När en CSP-överträdelse inträffar loggar webbläsare vanligtvis detaljer i utvecklarkonsolen, vilket ger omedelbar återkoppling under utveckling. För att även ta emot rapporterna programmässigt måste policyn innehålla ett `rapporteringsdirektiv <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#reporting_directives>`_ som ``report-uri``, som anger vart uppgifterna ska skickas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a5e1f8a218e0bf9a383b30abe0818cbf:l:sv",
+    "source": {
+      "other": "Represents ``'report-sample'``. Instructs the browser to include a sample of the violating code in reports. Note that this may expose sensitive data."
+    },
+    "old": {
+      "other": "Representerar ``'report-sample'``. Instruerar webbläsaren att inkludera ett prov av den överträdande koden i rapporter. Observera att detta kan exponera känsliga data."
+    },
+    "readback": {
+      "other": "Representerar ``'report-sample'``. Instruerar webbläsaren att inkludera ett utdrag ur koden som bryter mot policyn i rapporterna. Observera att detta kan exponera känsliga uppgifter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d039fa1ad32bcdf1b2f237fddd99871:l:sv",
+    "source": {
+      "other": "Represents ``'unsafe-eval'``. Allows use of ``eval()`` and similar JavaScript functions. Strongly discouraged."
+    },
+    "old": {
+      "other": "Representerar ``'unsafe-eval'``. Tillåter användning av ``eval()`` och liknande JavaScript-funktioner. Starkt avrått."
+    },
+    "readback": {
+      "other": "Representerar ``'unsafe-eval'``. Tillåter användning av ``eval()`` och liknande JavaScript-funktioner. Avråds starkt."
+    }
   }
 ]
