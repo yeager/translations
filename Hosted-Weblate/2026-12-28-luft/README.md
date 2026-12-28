@@ -135,3 +135,5 @@ Patchen har applicerats i en separat arbetskopia. Lufts egen i18n-lint passerade
 Integritetssidan har granskats mot den engelska texten. Konton, Google Drive, serverkontakter och besöksanalys förtydligades. Lufts egen lint och runtime-test kördes på nytt för den aktuella patchen.
 
 Installationsguidens 275 poster har jämförts radvis med engelskan. Flera tillagda påståenden och otydliga formuleringar togs bort eller förtydligades. Se setup/additions.ftl och setup/corrections.ftl.
+
+Installationsprogrammets 56 poster jämfördes med källkoden. Fel om systemversioner och säkerhetsetiketter förtydligades. Nya patchen klarade Lufts egen lint och runtime-test.

@@ -314,7 +314,7 @@ setup-stage-finished = Klart
 setup-network-type-title = Vad är det här för slags nätverk?
 setup-network-type-description = Du är ansluten till { $network }.
 setup-network-type-home = Hemma
-    .detail = Hemma eller på jobbet. Strömning, spel och fildelning fungerar direkt
+    .detail = Hemma eller på jobbet. Strömning till andra enheter, spel och fildelning fungerar direkt
 setup-network-type-public = Offentligt
     .detail = På ett kafé, hotell eller en flygplats. Ingenting på nätverket kan nå datorn
 

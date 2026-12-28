@@ -48,8 +48,8 @@ installer-shrink-failed = Det gick inte att krympa Windows
 installer-no-esp = Disken har ingen EFI-systempartition
 installer-no-root = Ingen partition för Luft skapades
 installer-copy-failed = Det gick inte att kopiera Luft
-installer-no-deployment = Det nya systemet har ingen driftsättning
-installer-deployment-unnamed = Det nya systemets driftsättning har inget namn
+installer-no-deployment = Det finns ingen installerad systemversion
+installer-deployment-unnamed = Den installerade systemversionen saknar namn
 installer-deployment-unopened = Det gick inte att öppna det nya systemet
 installer-boot-menu-failed = Det gick inte att lägga Lufts startmeny på EFI-systempartitionen
 installer-key-queue-failed = Det gick inte att förbereda Lufts Secure Boot-nyckel för nästa omstart
@@ -60,7 +60,7 @@ installer-replacing-for-owner = Luft kan inte ersätta ett system åt någon ann
 installer-encryption-keeps-old = Luft kan inte krypteras när det behåller det gamla systemets filer bredvid sig.
 installer-leftovers-failed = Det gick inte att rensa det som ett tidigare försök lämnade kvar
 installer-default-failed = Det gick inte att göra Luft till systemet som startar
-installer-relabel-failed = Det gick inte att märka dina filer för Luft
+installer-relabel-failed = Det gick inte att uppdatera säkerhetsetiketterna för dina filer
 installer-set-aside-failed = Det gick inte att flytta undan det gamla systemet
 
 ## Things packed with Meet Luft
