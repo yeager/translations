@@ -15,3 +15,5 @@ Ytterligare fyra DigiAgriApp-rättningar av GIS-begreppet features skickades och
 Ytterligare elva DigiAgriApp-rättningar av plant (planta) skickades och återlästes. Källkoden använder begreppet för enskilda plantor.
 
 Två rättningar av Thesis till försöksled skickades och verifierades mot serverfilen.
+
+DigiAgriApp Server: ytterligare radgenomgång av katalogens 995 aktiva strängar. 106 rättningar, inga nya strängar. Weblate uppdaterade 106; samtliga överensstämmer med återläst fil. Delta godkändes av msgfmt och l10n-lint (0 fel). Fullfilens två lintfel gäller bokstavliga procenttecken och dess sju formatflaggor behöver korrigeras i källan. Teknisk text, kodidentifierare och egennamn ger stavningsundantag.
