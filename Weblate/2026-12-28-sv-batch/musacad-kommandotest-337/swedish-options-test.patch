@@ -1,0 +1,19 @@
+--- a/src/ui/translate_tests.cpp
++++ b/src/ui/translate_tests.cpp
+@@ -107,6 +107,16 @@
+         check(QStringLiteral("numbers keep the point"), QString::number(2.5) == QStringLiteral("2.5") &&
+                                                            QStringLiteral("%L1").arg(2.5) == QStringLiteral("2.5"));
+     }
++    load_language(QStringLiteral("sv"));
++    if (language() == QStringLiteral("sv")) {
++        const std::string origin = "[Use current origin/Set new origin/Default to boundary extents] <Use current origin>: ";
++        const std::string sync = "ATTSYNC block %1? [Yes/No] <Yes>: ";
++        check(QStringLiteral("Swedish origin choices map to the original command options"),
++              answer(origin, "b") == "U" && answer(origin, "a") == "S" && answer(origin, "u") == "D" &&
++                  answer(origin, "Behåll nuvarande origo") == "U");
++        check(QStringLiteral("Swedish yes and no map to the original command options"),
++              answer(sync, "j") == "Y" && answer(sync, "n") == "N");
++    }
+     load_language(before);
+     return all;
+ }
