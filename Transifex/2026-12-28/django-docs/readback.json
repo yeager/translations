@@ -45766,5 +45766,173 @@
     "readback": {
       "other": "Inställningen ``PASSWORD_RESET_TIMEOUT_DAYS`` fasas ut till förmån för :setting:`PASSWORD_RESET_TIMEOUT`."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41ebf9d038ea17da711124f74a801864:l:sv",
+    "source": {
+      "other": "The purely documentational ``providing_args`` argument for :class:`~django.dispatch.Signal` is deprecated. If you rely on this argument as documentation, you can move the text to a code comment or docstring."
+    },
+    "old": {
+      "other": "Det rent dokumentationsmässiga argumentet ``providing_args`` för :class:`~django.dispatch.Signal` fasas ut. Om argumentet används för dokumentation kan du flytta texten till en kodkommentar eller dokumentationssträng."
+    },
+    "readback": {
+      "other": "Det argument som enbart tjänar som dokumentation, ``providing_args``, för :class:`~django.dispatch.Signal` fasas ut. Om argumentet används för dokumentation kan du flytta texten till en kodkommentar eller dokumentationssträng."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:03d73243090ed0de9cba5eeb0aa683c7:l:sv",
+    "source": {
+      "other": "The ``RemoteUserBackend.configure_user()`` method requires ``request`` as the first positional argument."
+    },
+    "old": {
+      "other": "Metoden ``RemoteUserBackend.configure_user()`` tar emot ``request`` som första positionsargument."
+    },
+    "readback": {
+      "other": "Metoden ``RemoteUserBackend.configure_user()`` kräver ``request`` som första positionsargument."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f11db8c6a751953f65750640de6389a5:l:sv",
+    "source": {
+      "other": "Fixed detecting an async ``get_response`` callable in various builtin middlewares (:ticket:`31928`)."
+    },
+    "old": {
+      "other": "Åtgärdade identifieringen av anropbara asynkrona ``get_response``-objekt i flera inbyggda mellanprogram (:ticket:`31928`)."
+    },
+    "readback": {
+      "other": "Åtgärdade identifieringen av anropbara asynkrona ``get_response``-objekt i flera inbyggda mellanprogram (:ticket:`31928`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aae1b1971c23e153b331a73d480c15ec:l:sv",
+    "source": {
+      "other": "Fixed a ``QuerySet.order_by()`` crash on PostgreSQL when ordering and grouping by :class:`~django.db.models.JSONField` with a custom :attr:`~django.db.models.JSONField.decoder` (:ticket:`31956`). As a consequence, fetching a ``JSONField`` with raw SQL now returns a string instead of preloaded data. You will need to explicitly call ``json.loads()`` in such cases."
+    },
+    "old": {
+      "other": "Fixade en ``QuerySet.order_by()`` krasch på PostgreSQL när du sorterar och grupperar efter :class:`~django.db.models.JSONField` med en anpassad :attr:`~django.db.models.JSONField.decoder` (:ticket:`31956`). Som en följd av detta returnerar hämtning av en ``JSONField`` med rå SQL nu en sträng istället för förinstallerade data. Du måste uttryckligen anropa ``json.loads()`` i sådana fall."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch i ``QuerySet.order_by()`` i PostgreSQL vid sortering och gruppering efter :class:`~django.db.models.JSONField` med en anpassad :attr:`~django.db.models.JSONField.decoder` (:ticket:`31956`). När ett ``JSONField`` hämtas med rå SQL returneras nu därför en sträng i stället för förinlästa data. I sådana fall måste du uttryckligen anropa ``json.loads()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a692b239275731cbcc4007626428812:l:sv",
+    "source": {
+      "other": "Unsanitized user input passed to ``QuerySet.order_by()`` could bypass intended column reference validation in path marked for deprecation resulting in a potential SQL injection even if a deprecation warning is emitted."
+    },
+    "old": {
+      "other": "Osanerade indata från användare till ``QuerySet.order_by()`` kunde kringgå den avsedda valideringen av kolumnreferenser i en sökväg som fasas ut. Det kunde leda till SQL-injektion även om en varning om utfasning visades."
+    },
+    "readback": {
+      "other": "Osanerade indata från användare till ``QuerySet.order_by()`` kunde kringgå den avsedda valideringen av kolumnreferenser i den kodväg som markerats för utfasning. Det kunde leda till SQL-injektion även om en varning om utfasning visades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c80300589471499d54ebab71fd982872:l:sv",
+    "source": {
+      "other": "The issue is not present in the main branch as the deprecated path has been removed."
+    },
+    "old": {
+      "other": "Problemet finns inte i huvudgrenen eftersom den utfasade sökvägen har tagits bort."
+    },
+    "readback": {
+      "other": "Problemet finns inte i huvudgrenen eftersom den utfasade kodvägen har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bd96efb424f3a4d3c718de42085c4d66:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-3.2>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-3.2>` you'll want to be aware of when upgrading from Django 3.1 or earlier. We've :ref:`begun the deprecation process for some features <deprecated-features-3.2>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-3.2>`, samt några :ref:`bakåtkompatibla förändringar <backwards-incompatible-3.2>` som du vill vara medveten om när du uppgraderar från Django 3.1 eller tidigare. Vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-3.2>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-3.2>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-3.2>` som är bra att känna till när du uppgraderar från Django 3.1 eller tidigare. Vi har :ref:`börjat fasa ut vissa funktioner <deprecated-features-3.2>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:591735fc7c062315dae53aef28bec318:l:sv",
+    "source": {
+      "other": "``default_app_config`` made it possible to declare only the application's path in :setting:`INSTALLED_APPS` (e.g. ``'django.contrib.admin'``) rather than the app config's path (e.g. ``'django.contrib.admin.apps.AdminConfig'``). It was introduced for backwards-compatibility with the former style, with the intent to switch the ecosystem to the latter, but the switch didn't happen."
+    },
+    "old": {
+      "other": "``default_app_config`` gjorde det möjligt att endast deklarera appens sökväg i :setting:`INSTALLED_APPS` (t.ex. ``'django.contrib.admin'``) istället för appkonfigurationens sökväg (t.ex. ``'django.contrib.admin.apps.AdminConfig'``). Det infördes för bakåtkompatibilitet med den tidigare stilen, med avsikten att byta ekosystemet till den senare, men bytet skedde inte."
+    },
+    "readback": {
+      "other": "``default_app_config`` gjorde det möjligt att endast deklarera appens sökväg i :setting:`INSTALLED_APPS` (t.ex. ``'django.contrib.admin'``) i stället för appkonfigurationens sökväg (t.ex. ``'django.contrib.admin.apps.AdminConfig'``). Den infördes för bakåtkompatibilitet med det tidigare sättet, med avsikten att ekosystemet skulle övergå till det senare, men bytet skedde inte."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d6ef5afcf946f673cd0d42bf648c7558:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher is increased from 216,000 to 260,000."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshashen ökas från 216.000 till 260.000."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för PBKDF2-algoritmen för lösenordshashning höjs från 216 000 till 260 000."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75830f12f23975fb2cda898b3321a256:l:sv",
+    "source": {
+      "other": "The default variant for the Argon2 password hasher is changed to Argon2id. ``memory_cost`` and ``parallelism`` are increased to 102,400 and 8 respectively to match the ``argon2-cffi`` defaults."
+    },
+    "old": {
+      "other": "Standardvarianten för lösenordshashen Argon2 ändras till Argon2id. ``memory_cost`` och ``parallelism`` ökas till 102.400 respektive 8 för att matcha ``argon2-cffi`` standardinställningarna."
+    },
+    "readback": {
+      "other": "Standardvarianten för lösenordshashning med Argon2 ändras till Argon2id. ``memory_cost`` och ``parallelism`` höjs till 102 400 respektive 8 för att motsvara standardvärdena i ``argon2-cffi``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1738e97348fbda4fe1178b4ca9c18932:l:sv",
+    "source": {
+      "other": "The new :class:`~django.contrib.sitemaps.Sitemap` attributes :attr:`~django.contrib.sitemaps.Sitemap.alternates`, :attr:`~django.contrib.sitemaps.Sitemap.languages` and :attr:`~django.contrib.sitemaps.Sitemap.x_default` allow generating sitemap *alternates* to localized versions of your pages."
+    },
+    "old": {
+      "other": "De nya attributen :attr:`~django.contrib.sitemaps.Sitemap.alternates`, :attr:`~django.contrib.sitemaps.Sitemap.languages` och :attr:`~django.contrib.sitemaps.Sitemap.x_default` i :class:`~django.contrib.sitemaps.Sitemap` gör det möjligt att skapa *alternativa* webbplatskartor för lokaliserade versioner av sidorna."
+    },
+    "readback": {
+      "other": "De nya attributen :attr:`~django.contrib.sitemaps.Sitemap.alternates`, :attr:`~django.contrib.sitemaps.Sitemap.languages` och :attr:`~django.contrib.sitemaps.Sitemap.x_default` i :class:`~django.contrib.sitemaps.Sitemap` gör det möjligt att skapa *alternativa länkar* i webbplatskartan till lokaliserade versioner av dina sidor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4958175ca5a1f4cd69b7a71047548867:l:sv",
+    "source": {
+      "other": ":class:`When() <django.db.models.expressions.When>` expression now allows using the ``condition`` argument with ``lookups``."
+    },
+    "old": {
+      "other": "Uttrycket :class:`When() <django.db.models.expressions.When>` godtar nu argumentet ``condition`` tillsammans med uppslag."
+    },
+    "readback": {
+      "other": "Uttrycket :class:`When() <django.db.models.expressions.When>` godtar nu argumentet ``condition`` tillsammans med uppslag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:57d2f8611fefea03bb6f4603b8febbab:l:sv",
+    "source": {
+      "other": "Response headers are now stored in :attr:`.HttpResponse.headers`. This can be used instead of the original dict-like interface of ``HttpResponse`` objects. Both interfaces will continue to be supported. See :ref:`setting-header-fields` for details."
+    },
+    "old": {
+      "other": "Svarshuvuden lagras nu i :attr:`.HttpResponse.headers`. Det kan användas i stället för det ursprungliga dictionary-liknande gränssnittet för ``HttpResponse``-objekt. Båda gränssnitten fortsätter att stödjas. Mer information finns i :ref:`setting-header-fields`."
+    },
+    "readback": {
+      "other": "Svarshuvuden lagras nu i :attr:`.HttpResponse.headers`. Det kan användas i stället för det ursprungliga uppslagsverksliknande gränssnittet för ``HttpResponse``-objekt. Båda gränssnitten kommer även fortsättningsvis att stödjas. Mer information finns i :ref:`setting-header-fields`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8db1f21ff6ba3d02f7d83c1201c9d6bb:l:sv",
+    "source": {
+      "other": "The new :ref:`JSONL <serialization-formats-jsonl>` serializer allows using the JSON Lines format with :djadmin:`dumpdata` and :djadmin:`loaddata`. This can be useful for populating large databases because data is loaded line by line into memory, rather than being loaded all at once."
+    },
+    "old": {
+      "other": "Den nya serialiseraren :ref:`JSONL <serialization-formats-jsonl>` gör det möjligt att använda JSON Lines-formatet med :djadmin:`dumpdata` och :djadmin:`loaddata`. Det kan vara användbart när stora databaser fylls, eftersom data läses in rad för rad i minnet i stället för allt på en gång."
+    },
+    "readback": {
+      "other": "Den nya serialiseraren :ref:`JSONL <serialization-formats-jsonl>` gör det möjligt att använda JSON Lines-formatet med :djadmin:`dumpdata` och :djadmin:`loaddata`. Det kan vara användbart när stora databaser fylls, eftersom data läses in i minnet rad för rad i stället för allt på en gång."
+    }
   }
 ]
