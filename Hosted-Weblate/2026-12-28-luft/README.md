@@ -23,3 +23,5 @@ Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ inneh
 Schelf core (87 poster) och huvudkatalogen (210 poster) har också granskats. Radgranskningen finns i work/schelf-core/ och work/schelf/.
 
 Schelf Install (65 poster) och Pages (260 poster) har också granskats. Se work/schelf-install/ och work/schelf-pages/.
+
+Schelf Developer (272 poster) har också granskats. Se work/schelf-developer/.
