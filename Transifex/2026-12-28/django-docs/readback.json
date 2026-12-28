@@ -52726,5 +52726,149 @@
     "readback": {
       "other": "Loggningen konfigureras som en del av Djangos allmänna funktion ``setup()``. Därför kan du vara säker på att loggarna är redo att användas i projektkoden."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9e5b1a2c3d8f77422e4e5b10db299fa0:l:sv",
+    "source": {
+      "other": "If you use this example, be sure to change the ``'filename'`` path to a location that's writable by the user that's running the Django application."
+    },
+    "old": {
+      "other": "Om du använder det här exemplet måste du ändra sökvägen för ``'filnamn`` till en plats som är skrivbar för den användare som kör Django-appen."
+    },
+    "readback": {
+      "other": "Om du använder det här exemplet måste du ändra sökvägen för ``'filename'`` till en plats som användaren som kör Django-appen har skrivrättigheter till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:28326601b46488b6268c823055857585:l:sv",
+    "source": {
+      "other": "The :setting:`LOGGING_CONFIG` setting defines the callable that will be used to configure Django's loggers. By default, it points at Python's :func:`logging.config.dictConfig` function. However, if you want to use a different configuration process, you can use any other callable that takes a single argument. The contents of :setting:`LOGGING` will be provided as the value of that argument when logging is configured."
+    },
+    "old": {
+      "other": "Inställningen :setting:`LOGGING_CONFIG` anger det anropsbara objekt som används för att konfigurera Djangos loggare. Som standard pekar den på Pythons funktion :func:`logging.config.dictConfig`. Om du vill använda en annan konfigurationsmetod kan du ange ett annat anropsbart objekt som tar ett enda argument. Innehållet i :setting:`LOGGING` skickas som argument när loggningen konfigureras."
+    },
+    "readback": {
+      "other": "Inställningen :setting:`LOGGING_CONFIG` anger det anropsbara objekt som används för att konfigurera Djangos loggare. Som standard pekar den på Pythons funktion :func:`logging.config.dictConfig`. Om du vill använda en annan konfigurationsmetod kan du ange ett annat anropsbart objekt som tar ett enda argument. Innehållet i :setting:`LOGGING` skickas som argument när loggningen konfigureras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bc5b34676a5e13b34be85bc1987f0917:l:sv",
+    "source": {
+      "other": "You should think of migrations as a version control system for your database schema. ``makemigrations`` is responsible for packaging up your model changes into individual migration files - analogous to commits - and ``migrate`` is responsible for applying those to your database."
+    },
+    "old": {
+      "other": "Se migreringar som ett versionshanteringssystem för databasschemat. ``makemigrations`` paketerar modelländringarna i separata migreringsfiler, ungefär som incheckningar. ``migrate`` tillämpar ändringarna på databasen."
+    },
+    "readback": {
+      "other": "Se migreringar som ett versionshanteringssystem för databasschemat. ``makemigrations`` paketerar modelländringarna i separata migreringsfiler, ungefär som incheckningar. ``migrate`` tillämpar ändringarna på databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b0bdc96c76c954802812e4522354dc98:l:sv",
+    "source": {
+      "other": "Migrations are supported on all backends that Django ships with, as well as any third-party backends if they have programmed in support for schema alteration (done via the :doc:`SchemaEditor </ref/schema-editor>` class)."
+    },
+    "old": {
+      "other": "Migreringar stöds i alla backendlösningar som ingår i Django samt i backendlösningar från tredje part som har stöd för schemaändringar via klassen :doc:`SchemaEditor </ref/schema-editor>`."
+    },
+    "readback": {
+      "other": "Migreringar stöds i alla backendlösningar som ingår i Django samt i backendlösningar från tredje part med stöd för schemaändringar via klassen :doc:`SchemaEditor </ref/schema-editor>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bf213d710efb93e5adbafbf9e5c39438:l:sv",
+    "source": {
+      "other": "MySQL 8.0 introduced significant performance enhancements for `DDL operations`_, making them more efficient and reducing the need for full table rebuilds. However, it cannot guarantee a complete absence of locks or interruptions. In situations where locks are still necessary, the duration of these operations will be proportionate to the number of rows involved."
+    },
+    "old": {
+      "other": "MySQL 8.0 gav `DDL-åtgärder`_ betydande prestandaförbättringar. De blev effektivare och kräver mer sällan att hela tabeller byggs om. Det går dock inte att garantera att lås eller avbrott aldrig uppstår. När lås behövs beror åtgärdernas varaktighet på antalet berörda rader."
+    },
+    "readback": {
+      "other": "MySQL 8.0 gav `DDL-åtgärder <DDL operations>`_ betydande prestandaförbättringar. De blev effektivare och kräver mer sällan att hela tabeller byggs om. Det går dock inte att garantera att lås eller avbrott aldrig uppstår. När lås behövs beror åtgärdernas varaktighet på antalet berörda rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:10c0d0121aa47f0d8f5d891404c19421:l:sv",
+    "source": {
+      "other": "By convention, Django appends ``\"_id\"`` to the foreign key field name. (Yes, you can override this, as well.)"
+    },
+    "old": {
+      "other": "Enligt konvention lägger Django till ``\"_id\"`` i namnet på främmande nyckel-fält. Även det går att åsidosätta."
+    },
+    "readback": {
+      "other": "Enligt konvention lägger Django till ``\"_id\"`` i namnet på fältet för den främmande nyckeln. Även det går att åsidosätta."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f9915be004c77999de6effef1d3e6934:l:sv",
+    "source": {
+      "other": "While migrations are per-app, the tables and relationships implied by your models are too complex to be created for one app at a time. When you make a migration that requires something else to run - for example, you add a ``ForeignKey`` in your ``books`` app to your ``authors`` app - the resulting migration will contain a dependency on a migration in ``authors``."
+    },
+    "old": {
+      "other": "Migreringar skapas per app, men tabellerna och relationerna som följer av modellerna är för komplicerade för att kunna skapas för en app i taget. Om en migrering är beroende av något i en annan app – till exempel om du lägger till en ``ForeignKey`` i appen ``books`` som pekar på appen ``authors`` – innehåller migreringen ett beroende till en migrering i ``authors``."
+    },
+    "readback": {
+      "other": "Migreringar skapas per app, men tabellerna och relationerna som följer av modellerna är för komplicerade för att kunna skapas för en app i taget. Om en migrering är beroende av något i en annan app – till exempel om du lägger till en ``ForeignKey`` i appen ``books`` som pekar på appen ``authors`` – innehåller migreringen ett beroende till en migrering i ``authors``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a6aa77e08da333126a01a4001639da6:l:sv",
+    "source": {
+      "other": "This dependency behavior affects most migration operations where you restrict to a single app. Restricting to a single app (either in ``makemigrations`` or ``migrate``) is a best-efforts promise, and not a guarantee; any other apps that need to be used to get dependencies correct will be."
+    },
+    "old": {
+      "other": "Detta beroendebeteende gäller de flesta migreringsåtgärder när du begränsar körningen till en app. Att begränsa ``makemigrations`` eller ``migrate`` till en app är ett försök att göra det, inte en garanti. Andra appar som behövs för att hantera beroendena korrekt kan också tas med."
+    },
+    "readback": {
+      "other": "Detta beroendebeteende gäller de flesta migreringsåtgärder när du begränsar körningen till en app. När du begränsar ``makemigrations`` eller ``migrate`` till en app försöker Django följa begränsningen, men kan även ta med andra appar som behövs för att hantera beroendena korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5c5dfc8924913ba3f8dd3e21319e03a3:l:sv",
+    "source": {
+      "other": "The ``swappable_dependency()`` function is used in migrations to declare \"swappable\" dependencies on migrations in the app of the swapped-in model, currently, on the first migration of this app. As a consequence, the swapped-in model should be created in the initial migration. The argument ``value`` is a string ``\"<app label>.<model>\"`` describing an app label and a model name, e.g. ``\"myapp.MyModel\"``."
+    },
+    "old": {
+      "other": "Funktionen ``swappable_dependency()`` används i migreringar för att ange ett utbytbart beroende till migreringar i appen med den modell som byts in. För närvarande pekar beroendet på appens första migrering. Den utbytbara modellen bör därför skapas i den första migreringen. Argumentet ``value`` är en sträng på formatet ``\"<app label>.<model>\"`` som anger en appetikett och ett modellnamn, till exempel ``\"myapp.MyModel\"``."
+    },
+    "readback": {
+      "other": "Funktionen ``swappable_dependency()`` används i migreringar för att ange utbytbara beroenden till migreringar i appen som innehåller den modell som sätts in. För närvarande pekar beroendet på appens första migrering. Den utbytbara modellen bör därför skapas i den första migreringen. Argumentet ``value`` är en sträng på formatet ``\"<app label>.<model>\"`` som anger en appetikett och ett modellnamn, till exempel ``\"myapp.MyModel\"``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:541282f0279c42e5650f78bb7e399447:l:sv",
+    "source": {
+      "other": "This means that you will NOT have custom ``save()`` methods called on objects when you access them in migrations, and you will NOT have any custom constructors or instance methods. Plan appropriately!"
+    },
+    "old": {
+      "other": "Det innebär att objekt inte får anpassade ``save()``-metoder anropade när de används i migreringar. De har inte heller egna konstruktorer eller instansmetoder. Planera därefter."
+    },
+    "readback": {
+      "other": "Det innebär att dina egna ``save()``-metoder INTE anropas på objekten när du använder dem i migreringar. Objekten har INTE heller några egna konstruktorer eller instansmetoder. Planera därefter!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5a2a2e98ad6e2dd7385541e97d464c26:l:sv",
+    "source": {
+      "other": "As well as changing the database schema, you can also use migrations to change the data in the database itself, in conjunction with the schema if you want."
+    },
+    "old": {
+      "other": "Du kan använda migreringar till att ändra databasschemat och även data i databasen, antingen tillsammans eller var för sig."
+    },
+    "readback": {
+      "other": "Du kan använda migreringar till att ändra databasschemat och även data i databasen, vid behov tillsammans med schemaändringarna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf89513437e731f482993ad80046b71f:l:sv",
+    "source": {
+      "other": "Let's write a migration that populates our new ``name`` field with the combined values of ``first_name`` and ``last_name`` (we've come to our senses and realized that not everyone has first and last names). All we need to do is use the historical model and iterate over the rows::"
+    },
+    "old": {
+      "other": "Skriv nu en migrering som fyller det nya fältet ``name`` med en kombination av ``first_name`` och ``last_name``. Vi har insett att alla inte har både för- och efternamn. Använd den historiska modellen och iterera genom raderna::"
+    },
+    "readback": {
+      "other": "Skriv en migrering som fyller det nya fältet ``name`` med en kombination av ``first_name`` och ``last_name``. Vi har insett att alla inte har både för- och efternamn. Använd den historiska modellen och iterera över raderna::"
+    }
   }
 ]
