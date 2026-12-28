@@ -17218,5 +17218,533 @@
     "readback": {
       "other": "Ett fält som tar emot JSON-kodade data för en :class:`~django.contrib.postgres.fields.HStoreField`. Det konverterar alla värden utom nullvärden till strängar och representeras av ett HTML-``<textarea>``-element."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:55329713bd435c521ee84dfa2149126a:l:sv",
+    "source": {
+      "other": "To use this index on data types not in the `built-in operator classes <https://www.postgresql.org/docs/current/gin.html#GIN-BUILTIN-OPCLASSES>`_, you need to activate the `btree_gin extension <https://www.postgresql.org/docs/current/btree-gin.html>`_ on PostgreSQL. You can install it using the :class:`~django.contrib.postgres.operations.BtreeGinExtension` migration operation."
+    },
+    "old": {
+      "other": "För att använda indexet för datatyper som inte finns bland de inbyggda `operatörsklasserna för GiST <https://www.postgresql.org/docs/current/gist.html#GIST-BUILTIN-OPCLASSES>`_ måste du aktivera tillägget `btree_gist <https://www.postgresql.org/docs/current/btree-gist.html>`_ i PostgreSQL. Du kan installera det med migreringsoperationen :class:`~django.contrib.postgres.operations.BtreeGistExtension`."
+    },
+    "readback": {
+      "other": "För att använda indexet för datatyper som inte finns bland de inbyggda `operatörsklasserna för GIN <https://www.postgresql.org/docs/current/gin.html#GIN-BUILTIN-OPCLASSES>`_ måste du aktivera tillägget `btree_gin <https://www.postgresql.org/docs/current/btree-gin.html>`_ i PostgreSQL. Du kan installera det med migreringsoperationen :class:`~django.contrib.postgres.operations.BtreeGinExtension`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:775a95b3df9f3da3e8066fd311348b4f:l:sv",
+    "source": {
+      "other": "Django is, and will continue to be, a database-agnostic web framework. We would encourage those writing reusable applications for the Django community to write database-agnostic code where practical. However, we recognize that real world projects written using Django need not be database-agnostic. In fact, once a project reaches a given size changing the underlying data store is already a significant challenge and is likely to require changing the code base in some ways to handle differences between the data stores."
+    },
+    "old": {
+      "other": "Django är, och kommer att fortsätta att vara, ett databasagnostiskt webbramverk. Vi vill uppmuntra dem som skriver återanvändbara appar för Django-gemenskapen att skriva databasagnostisk kod där det är praktiskt möjligt. Vi är dock medvetna om att verkliga projekt som skrivs med Django inte behöver vara databasagnostiska. Faktum är att när ett projekt når en viss storlek är det redan en betydande utmaning att ändra den underliggande datalagret och det kommer sannolikt att kräva att kodbasen ändras på vissa sätt för att hantera skillnader mellan datalagren."
+    },
+    "readback": {
+      "other": "Django är och kommer att förbli ett databasagnostiskt webbramverk. Vi uppmuntrar dem som skriver återanvändbara appar för Django-gemenskapen att skriva databasagnostisk kod när det är praktiskt möjligt. Vi är dock medvetna om att verkliga projekt som skrivs med Django inte behöver vara databasagnostiska. När ett projekt når en viss storlek är det en betydande utmaning att byta underliggande datalager. Det kräver sannolikt också att kodbasen ändras för att hantera skillnaderna mellan datalagren."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4d469126ee449df8badc65d75c8635a9:l:sv",
+    "source": {
+      "other": "The ``trigram_word_similar`` lookup allows you to perform trigram word similarity lookups using a dedicated PostgreSQL extension. It can be approximately understood as measuring the greatest number of trigrams shared between the parameter and any substring of the field. A trigram word lookup is given an expression and returns results that have a word similarity measurement greater than the current similarity threshold."
+    },
+    "old": {
+      "other": "Med ``trigram_word_similar`` lookup kan du utföra trigramordlikhetsuppslagningar med hjälp av ett dedikerat PostgreSQL-tillägg. Det kan ungefär förstås som att mäta det största antalet trigram som delas mellan parametern och någon understräng i fältet. En trigramorduppslagning ges ett uttryck och returnerar resultat som har en ordlikhetsmätning som är större än det aktuella likhetströskeln."
+    },
+    "readback": {
+      "other": "Med uppslaget ``trigram_word_similar`` kan du söka efter liknande trigramord med hjälp av ett särskilt PostgreSQL-tillägg. Förenklat mäts det största antalet trigram som parametern delar med någon delsträng i fältet. Uppslaget tar ett uttryck och returnerar resultat vars ordlikhetsvärde överstiger det aktuella tröskelvärdet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e546b72d06bf18634ac237ba95aeda0b:l:sv",
+    "source": {
+      "other": "You can create a PostgreSQL extension in your database using a migration file. This example creates an hstore extension, but the same principles apply for other extensions."
+    },
+    "old": {
+      "other": "Du kan skapa ett PostgreSQL-tillägg i din databas med hjälp av en migreringsfil. Detta exempel skapar en hstore-förlängning, men samma principer gäller för andra tillägg."
+    },
+    "readback": {
+      "other": "Du kan skapa ett PostgreSQL-tillägg i databasen med hjälp av en migreringsfil. Exemplet skapar ett hstore-tillägg, men samma principer gäller för andra tillägg."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f88b17eec1facad99c906773ae914c2b:l:sv",
+    "source": {
+      "other": "Set up the hstore extension in PostgreSQL before the first ``CreateModel`` or ``AddField`` operation that involves :class:`~django.contrib.postgres.fields.HStoreField` by adding a migration with the :class:`~django.contrib.postgres.operations.HStoreExtension` operation. For example::"
+    },
+    "old": {
+      "other": "Ställ in hstore-tillägget i PostgreSQL före den första ``CreateModel`` eller ``AddField`` -operationen som involverar :class:`~django.contrib.postgres.fields.HStoreField` genom att lägga till en migrering med :class:`~django.contrib.postgres.operations.HStoreExtension` -operationen. Till exempel::"
+    },
+    "readback": {
+      "other": "Skapa hstore-tillägget i PostgreSQL före den första ``CreateModel``- eller ``AddField``-operationen som berör :class:`~django.contrib.postgres.fields.HStoreField`. Lägg till en migrering med operationen :class:`~django.contrib.postgres.operations.HStoreExtension`. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5f610aab21a846d1ca8026dae7f6c33e:l:sv",
+    "source": {
+      "other": "If you need to filter or order a column using a particular collation that your operating system provides but PostgreSQL does not, you can manage collations in your database using a migration file. These collations can then be used with the ``db_collation`` parameter on :class:`~django.db.models.CharField`, :class:`~django.db.models.TextField`, and their subclasses."
+    },
+    "old": {
+      "other": "Om du behöver filtrera eller sortera en kolumn med en viss kollationering som ditt operativsystem tillhandahåller men PostgreSQL inte gör det, kan du hantera kollationer i din databas med hjälp av en migreringsfil. Dessa kollationer kan sedan användas med parametern ``db_collation`` på :class:`~django.db.models.CharField`, :class:`~django.db.models.TextField`, och deras underklasser."
+    },
+    "readback": {
+      "other": "Om du behöver filtrera eller sortera en kolumn med en viss kollation som operativsystemet tillhandahåller men PostgreSQL saknar kan du hantera kollationer i databasen med en migreringsfil. Dessa kollationer kan sedan användas med parametern ``db_collation`` på :class:`~django.db.models.CharField`, :class:`~django.db.models.TextField` och deras underklasser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5edb3c87d466392dac07521ff918c48b:l:sv",
+    "source": {
+      "other": "For example, to create a collation for German phone book ordering::"
+    },
+    "old": {
+      "other": "Till exempel för att skapa en kollationering för tysk telefonkatalogordning::"
+    },
+    "readback": {
+      "other": "Till exempel för att skapa en kollation för tysk telefonkatalogsortering::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9b0e50ecc60b8deb0e215a8dc4714269:l:sv",
+    "source": {
+      "other": "Creates a collation with the given ``name``, ``locale`` and ``provider``."
+    },
+    "old": {
+      "other": "Skapar en kollationering med de angivna ``name``, ``locale`` och ``provider``."
+    },
+    "readback": {
+      "other": "Skapar en kollation med angivna värden för ``name``, ``locale`` och ``provider``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a3583918ee19f57074e7eaa9fa15ee29:l:sv",
+    "source": {
+      "other": "When reversed this is creating a collation with the provided ``locale``, ``provider``, and ``deterministic`` arguments. Therefore, ``locale`` is required to make this operation reversible."
+    },
+    "old": {
+      "other": "När den reverseras skapar detta en kollationering med de angivna argumenten ``locale``, ``provider`` och ``deterministic``. Därför krävs ``locale`` för att göra denna operation reversibel."
+    },
+    "readback": {
+      "other": "När operationen återställs skapas en kollation med de angivna argumenten ``locale``, ``provider`` och ``deterministic``. Därför krävs ``locale`` för att operationen ska kunna återställas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:087ddb7b218a6c4e850bad206b6c9fbc:l:sv",
+    "source": {
+      "other": "The optional ``hints`` argument will be passed as ``**hints`` to the :meth:`allow_migrate` method of database routers to assist them in :ref:`making routing decisions <topics-db-multi-db-hints>`."
+    },
+    "old": {
+      "other": "Det valfria argumentet ``hints`` skickas som ``**hints`` till metoden :meth:`allow_migrate` för databasroutrar, för att hjälpa dem att :ref:`fatta ruttbeslut <topics-db-multi-db-hints>`."
+    },
+    "readback": {
+      "other": "Det valfria argumentet ``hints`` skickas som ``**hints`` till databasroutrarnas metod :meth:`allow_migrate` för att hjälpa dem att :ref:`fatta beslut om dirigering <topics-db-multi-db-hints>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:65f3a98d6905dc1a8ad2a73b3a53a191:l:sv",
+    "source": {
+      "other": "``AddConstraintNotValid`` and ``ValidateConstraint`` operations should be performed in two separate migrations. Performing both operations in the same atomic migration has the same effect as :class:`~django.db.migrations.operations.AddConstraint`, whereas performing them in a single non-atomic migration, may leave your database in an inconsistent state if the ``ValidateConstraint`` operation fails."
+    },
+    "old": {
+      "other": "operationerna ``AddConstraintNotValid`` och ``ValidateConstraint`` bör utföras i två separata migreringar. Att utföra båda operationerna i samma atomiska migrering har samma effekt som :class:`~django.db.migrations.operations.AddConstraint`, medan att utföra dem i en enda icke-atomisk migrering kan lämna din databas i ett inkonsekvent tillstånd om operationen ``ValidateConstraint`` misslyckas."
+    },
+    "readback": {
+      "other": "Operationerna ``AddConstraintNotValid`` och ``ValidateConstraint`` bör utföras i två separata migreringar. Att utföra båda i samma atomiska migrering har samma effekt som :class:`~django.db.migrations.operations.AddConstraint`. Om du utför dem i en enda icke-atomisk migrering kan databasen däremot hamna i ett inkonsekvent tillstånd om ``ValidateConstraint`` misslyckas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3877a0ac909246d409e54c6dbfd7864d:l:sv",
+    "source": {
+      "other": "For a high-level overview of searching, see the :doc:`topic documentation </topics/db/search>`."
+    },
+    "old": {
+      "other": "För en översikt på hög nivå över sökning, se :doc:`topic documentation </topics/db/search>`."
+    },
+    "readback": {
+      "other": "För en övergripande beskrivning av sökning, se :doc:`ämnesdokumentationen </topics/db/search>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95b39cd264c2d8c62bc1aa6ff78add9d:l:sv",
+    "source": {
+      "other": "``SearchQuery`` translates the terms the user provides into a search query object that the database compares to a search vector. By default, all the words the user provides are passed through the stemming algorithms, and then it looks for matches for all of the resulting terms."
+    },
+    "old": {
+      "other": "``SearchQuery`` översätter de termer som användaren anger till ett sökfrågeobjekt som databasen jämför med en sökvektor. Som standard skickas alla ord som användaren anger genom stamningsalgoritmerna och sedan letar den efter matchningar för alla resulterande termer."
+    },
+    "readback": {
+      "other": "``SearchQuery`` översätter de termer som användaren anger till ett sökfrågeobjekt som databasen jämför med en sökvektor. Som standard bearbetas alla ord av stamningsalgoritmerna, varefter sökningen efter matchningar omfattar alla resulterande termer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ecb04a9b45b6d0542e6b3dea428a8500:l:sv",
+    "source": {
+      "other": "If ``search_type`` is ``'plain'``, which is the default, the terms are treated as separate keywords. If ``search_type`` is ``'phrase'``, the terms are treated as a single phrase. If ``search_type`` is ``'raw'``, then you can provide a formatted search query with terms and operators. If ``search_type`` is ``'websearch'``, then you can provide a formatted search query, similar to the one used by web search engines. ``'websearch'`` requires PostgreSQL ≥ 11. Read PostgreSQL's `Full Text Search docs`_ to learn about differences and syntax. Examples:"
+    },
+    "old": {
+      "other": "Om ``search_type`` är ``'plain``, vilket är standard, behandlas termerna som separata nyckelord. Om ``search_type`` är ``'phrase`` behandlas termerna som en enda fras. Om ``search_type`` är ``'raw`` kan du ange en formaterad sökfråga med termer och operatorer. Om ``search_type`` är ``'websearch`` kan du ange en formaterad sökfråga som liknar den som används av webbsökmotorer. ``'websearch'`` kräver PostgreSQL ≥ 11. Läs PostgreSQL: s `Full Text Search docs`_ för att lära dig mer om skillnader och syntax. Exempel:"
+    },
+    "readback": {
+      "other": "Om ``search_type`` är ``'plain'``, vilket är standard, behandlas termerna som separata nyckelord. Om ``search_type`` är ``'phrase'`` behandlas termerna som en enda fras. Med ``'raw'`` kan du ange en formaterad sökfråga med termer och operatorer. Med ``'websearch'`` kan du ange en formaterad sökfråga som liknar den som används av webbsökmotorer. ``'websearch'`` kräver PostgreSQL ≥ 11. Läs PostgreSQL:s `Full Text Search docs`_ om skillnader och syntax. Exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bf0d7621eb29f7757e6a889ed568dcfb:l:sv",
+    "source": {
+      "other": "Set the ``cover_density`` parameter to ``True`` to enable the cover density ranking, which means that the proximity of matching query terms is taken into account."
+    },
+    "old": {
+      "other": "Ställ in parametern ``cover_density`` på ``True`` för att aktivera täckningsdensitetsrankningen, vilket innebär att närheten mellan matchande söktermer beaktas."
+    },
+    "readback": {
+      "other": "Sätt parametern ``cover_density`` till ``True`` för att aktivera rangordning efter täckningsdensitet. Då beaktas hur nära varandra de matchande söktermerna finns."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:918820048314c7623ac4280fc37529e5:l:sv",
+    "source": {
+      "other": "Provide integer values to the ``max_words`` and ``min_words`` parameters to determine the longest and shortest headlines. PostgreSQL's defaults are 35 and 15."
+    },
+    "old": {
+      "other": "Ge heltalsvärden till parametrarna ``max_words`` och ``min_words`` för att bestämma de längsta och kortaste rubrikerna. PostgreSQL: s standardvärden är 35 och 15."
+    },
+    "readback": {
+      "other": "Ange heltalsvärden för parametrarna ``max_words`` och ``min_words`` för att bestämma rubrikernas längd. PostgreSQL:s standardvärden är 35 och 15."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bd8c8d7f3a1e81c0bd77efb468753853:l:sv",
+    "source": {
+      "other": "Provide an integer value to the ``short_word`` parameter to discard words of this length or less in each headline. PostgreSQL's default is 3."
+    },
+    "old": {
+      "other": "Ge ett heltalsvärde till parametern ``short_word`` för att kassera ord av denna längd eller mindre i varje rubrik. PostgreSQL: s standard är 3."
+    },
+    "readback": {
+      "other": "Ange ett heltalsvärde för parametern ``short_word`` för att utelämna ord som är högst så långa i varje rubrik. PostgreSQL:s standardvärde är 3."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1bd6baa79b2bec17965bbc81a751f3fd:l:sv",
+    "source": {
+      "other": "The weight should be one of the following letters: D, C, B, A. By default, these weights refer to the numbers ``0.1``, ``0.2``, ``0.4``, and ``1.0``, respectively. If you wish to weight them differently, pass a list of four floats to :class:`SearchRank` as ``weights`` in the same order above:"
+    },
+    "old": {
+      "other": "Vikten ska vara en av följande bokstäver: D, C, B, A. Som standard hänvisar dessa vikter till siffrorna ``0,1``, ``0,2``, ``0,4`` respektive ``1,0``. Om du vill vikta dem annorlunda, skicka en lista med fyra flyttal till :class:`SearchRank` som ``vikter`` i samma ordning som ovan:"
+    },
+    "readback": {
+      "other": "Vikten ska vara en av följande bokstäver: D, C, B, A. Som standard motsvarar vikterna talen ``0.1``, ``0.2``, ``0.4`` respektive ``1.0``. Om du vill vikta dem annorlunda skickar du en lista med fyra flyttal till :class:`SearchRank` som ``weights`` i samma ordning som ovan:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:106d0e72c6e7c99c1727e9c46415b8b0:l:sv",
+    "source": {
+      "other": "``Lexeme`` objects allow search operators to be safely used with strings from an untrusted source. The content of each lexeme is escaped so that any operators that may exist in the string itself will not be interpreted."
+    },
+    "old": {
+      "other": "``Lexeme``-objekt gör det möjligt att använda sökoperatorer på ett säkert sätt med strängar från en obetrodd källa. Innehållet i varje lexem escapeas så att operatorer som kan finnas i själva strängen inte tolkas."
+    },
+    "readback": {
+      "other": "Med ``Lexeme``-objekt kan du använda sökoperatorer säkert med strängar från en källa som inte är betrodd. Innehållet i varje lexem förses med escape-tecken så att eventuella operatorer i själva strängen inte tolkas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d20a27ad0bdf1dc248ba818d40bacaa8:l:sv",
+    "source": {
+      "other": "You can combine lexemes with other lexemes using the ``&`` and ``|`` operators and also negate them with the ``~`` operator. For example:"
+    },
+    "old": {
+      "other": "Du kan kombinera lexem med andra lexem med operatorerna ``&`` och ``|`` samt negera dem med operatorn ``~``. Till exempel:"
+    },
+    "readback": {
+      "other": "Du kan kombinera lexem med andra lexem med operatorerna ``&`` och ``|`` samt negera dem med operatorn ``~``. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cab09c8d21d4e4cf811a7f60cdcafb0b:l:sv",
+    "source": {
+      "other": "Accepts a string or expression, and a field name or expression. Returns the trigram strict word similarity between the two arguments. Similar to :class:`TrigramWordSimilarity() <TrigramWordSimilarity>`, except that it forces extent boundaries to match word boundaries."
+    },
+    "old": {
+      "other": "Accepterar en sträng eller ett uttryck och ett fältnamn eller ett uttryck. Returnerar den trigramstrikta ordlikheten mellan de två argumenten. Liknar :class:`TrigramWordSimilarity() <TrigramWordSimilarity>`, förutom att den tvingar gränser för utsträckning att matcha ordgränser."
+    },
+    "readback": {
+      "other": "Accepterar en sträng eller ett uttryck och ett fältnamn eller uttryck. Returnerar den strikta trigramordlikheten mellan argumenten. Funktionen liknar :class:`TrigramWordSimilarity() <TrigramWordSimilarity>`, men kräver att delsträngens gränser sammanfaller med ordgränserna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c9e93bc65700787b69d7494c831877ad:l:sv",
+    "source": {
+      "other": "Accepts a string or expression, and a field name or expression. Returns the trigram strict word distance between the two arguments."
+    },
+    "old": {
+      "other": "Accepterar en sträng eller ett uttryck och ett fältnamn eller ett uttryck. Returnerar det trigramstrikta ordavståndet mellan de två argumenten."
+    },
+    "readback": {
+      "other": "Accepterar en sträng eller ett uttryck och ett fältnamn eller uttryck. Returnerar det strikta trigramordavståndet mellan de två argumenten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e9d028f72d005d8f7f16694b41daa6bc:l:sv",
+    "source": {
+      "other": "The ``messages`` passed should be a dict containing the keys ``missing_keys`` and/or ``extra_keys``."
+    },
+    "old": {
+      "other": "De ``messages`` som skickas bör vara en dict som innehåller nycklarna ``missing_keys`` och/eller ``extra_keys``."
+    },
+    "readback": {
+      "other": "De ``messages`` som skickas bör vara en ordbok som innehåller nycklarna ``missing_keys`` eller ``extra_keys``, eller båda."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:be7cee76c2d29e1371c4bd7ab4662129:l:sv",
+    "source": {
+      "other": "The :class:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware` does all of the work. Each time any Django application raises a 404 error, this middleware checks the redirects database for the requested URL as a last resort. Specifically, it checks for a redirect with the given ``old_path`` with a site ID that corresponds to the :setting:`SITE_ID` setting."
+    },
+    "old": {
+      "other": ":class:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware` gör allt arbete. Varje gång en Django-app ger upphov till ett 404-fel kontrollerar denna middleware omdirigeringsdatabasen för den begärda webbadressen som en sista utväg. Specifikt söker det efter en omdirigering med den givna ``old_path`` med ett webbplats-ID som motsvarar inställningen :setting:`SITE_ID`."
+    },
+    "readback": {
+      "other": ":class:`~django.contrib.redirects.middleware.RedirectFallbackMiddleware` gör allt arbete. Varje gång en Django-app ger upphov till ett 404-fel söker denna middleware som en sista utväg efter den begärda webbadressen i omdirigeringsdatabasen. Den söker efter en omdirigering med angivet ``old_path`` och ett webbplats-ID som motsvarar inställningen :setting:`SITE_ID`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:100a5fc0e46b5e5f0625763acdad022d:l:sv",
+    "source": {
+      "other": "Django comes with a high-level sitemap-generating framework to create sitemap_ XML files."
+    },
+    "old": {
+      "other": "Django levereras med ett ramverk på hög nivå för att generera sitemap_ XML-filer."
+    },
+    "readback": {
+      "other": "Django levereras med ett ramverk på hög nivå för att generera XML-filer för sitemap_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6f9020b378863a8696024b38597b752c:l:sv",
+    "source": {
+      "other": "Make sure you've installed the :mod:`sites framework<django.contrib.sites>`."
+    },
+    "old": {
+      "other": "Se till att du har installerat :mod:`sites-ramverket<django.contrib.sites>`."
+    },
+    "readback": {
+      "other": "Se till att du har installerat :mod:`ramverket sites <django.contrib.sites>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:097f5ae81e9d585ed3b8ed142a616523:l:sv",
+    "source": {
+      "other": "(Note: The sitemap application doesn't install any database tables. The only reason it needs to go into :setting:`INSTALLED_APPS` is so that the :func:`~django.template.loaders.app_directories.Loader` template loader can find the default templates.)"
+    },
+    "old": {
+      "other": "(Obs: Appen för webbplatskartan installerar inga databastabeller. Den enda anledningen till att den behöver läggas in i :setting:`INSTALLED_APPS` är så att :func:`~django.template.loaders.app_directories.Loader` mallladdaren kan hitta standardmallarna)"
+    },
+    "readback": {
+      "other": "(Obs! Appen för webbplatskartor installerar inga databastabeller. Den behöver finnas i :setting:`INSTALLED_APPS` enbart för att mallinläsaren :func:`~django.template.loaders.app_directories.Loader` ska kunna hitta standardmallarna.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9c4812a0fb7be0fed370ad1d79b013bd:l:sv",
+    "source": {
+      "other": "``Sitemap`` classes"
+    },
+    "old": {
+      "other": "klasserna ``Sitemap``"
+    },
+    "readback": {
+      "other": "Klassreferens för ``Sitemap``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6b40d451e91036fa451ea45030cd0265:l:sv",
+    "source": {
+      "other": "In the simplest case, all these sections get lumped together into one :file:`sitemap.xml`, but it's also possible to use the framework to generate a sitemap index that references individual sitemap files, one per section. (See `Creating a sitemap index`_ below.)"
+    },
+    "old": {
+      "other": "I det enklaste fallet klumpas alla dessa avsnitt ihop i en :file:`sitemap.xml`, men det är också möjligt att använda ramverket för att generera ett sitemap-index som refererar till enskilda sitemap-filer, en per avsnitt. (Se \"Skapa ett sitemap-index\" nedan.)"
+    },
+    "readback": {
+      "other": "I det enklaste fallet samlas alla dessa avsnitt i en enda :file:`sitemap.xml`. Du kan också använda ramverket för att skapa ett webbplatskarteindex som hänvisar till enskilda webbplatskartor, en per avsnitt. (Se `Creating a sitemap index`_ nedan.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fbabeb006567b7748e25ff5ede63eb90:l:sv",
+    "source": {
+      "other": "**Optional.** Either a method or attribute."
+    },
+    "old": {
+      "other": "**Optionell.** Antingen en metod eller ett attribut."
+    },
+    "readback": {
+      "other": "**Valfritt.** Antingen en metod eller ett attribut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f8331f7ec8620f7a2321505e310fb4bb:l:sv",
+    "source": {
+      "other": "This attribute defines the protocol (``'http'`` or ``'https'``) of the URLs in the sitemap. If it isn't set, the protocol with which the sitemap was requested is used. If the sitemap is built outside the context of a request, the default is ``'https'``."
+    },
+    "old": {
+      "other": "Detta attribut definierar protokollet (``'http'`` eller ``'https'``) för webbadresserna i webbplatskartan. Om det inte anges används det protokoll som webbplatskartan begärdes med. Om webbplatskartan skapas utanför ramen för en begäran är standardvärdet ``'https''."
+    },
+    "readback": {
+      "other": "Detta attribut definierar protokollet (``'http'`` eller ``'https'``) för webbadresserna i webbplatskartan. Om det inte anges används det protokoll som webbplatskartan begärdes med. Om webbplatskartan skapas utanför en begäran är standardvärdet ``'https'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3783fd43f8b04fccfd66622e8fdb14cd:l:sv",
+    "source": {
+      "other": "The sitemap framework also has the ability to create a sitemap index that references individual sitemap files, one per each section defined in your ``sitemaps`` dictionary. The only differences in usage are:"
+    },
+    "old": {
+      "other": "Sitemap-ramverket har också möjlighet att skapa ett sitemap-index som refererar till enskilda sitemap-filer, en för varje avsnitt som definieras i din ``sitemaps``-dictionary. De enda skillnaderna i användning är:"
+    },
+    "readback": {
+      "other": "Ramverket för webbplatskartor kan också skapa ett index som hänvisar till enskilda webbplatskartor, en för varje avsnitt i ordboken ``sitemaps``. De enda skillnaderna i användning är följande."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:63f2383032c7be9f71f96839ae3f78f6:l:sv",
+    "source": {
+      "other": "This will automatically generate a :file:`sitemap.xml` file that references both :file:`sitemap-flatpages.xml` and :file:`sitemap-blog.xml`. The :class:`~django.contrib.sitemaps.Sitemap` classes and the ``sitemaps`` dict don't change at all."
+    },
+    "old": {
+      "other": "Detta kommer automatiskt att generera en :file:`sitemap.xml`-fil som refererar till både :file:`sitemap-flatpages.xml` och :file:`sitemap-blog.xml`. Klasserna :class:`~django.contrib.sitemaps.Sitemap` och dict ``sitemaps`` ändras inte alls."
+    },
+    "readback": {
+      "other": "Detta genererar automatiskt en fil :file:`sitemap.xml` som hänvisar till både :file:`sitemap-flatpages.xml` och :file:`sitemap-blog.xml`. Klasserna :class:`~django.contrib.sitemaps.Sitemap` och ordboken ``sitemaps`` ändras inte alls."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6cb540e08e247a596df9cec688bb1e90:l:sv",
+    "source": {
+      "other": "If you're not using the vanilla sitemap view -- for example, if it's wrapped with a caching decorator -- you must name your sitemap view and pass ``sitemap_url_name`` to the index view::"
+    },
+    "old": {
+      "other": "Om du inte använder vaniljvyn för webbplatskartan - till exempel om den är förpackad med en cachningsdekorator - måste du namnge din webbplatskartvy och skicka ``sitemap_url_name`` till indexvyn::"
+    },
+    "readback": {
+      "other": "Om du använder en anpassad webbplatskartevy, till exempel en som omges av en cachedekoratör, måste du namnge vyn och skicka ``sitemap_url_name`` till indexvyn::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ac11d0937a18b973ee4bc3ad05d85033:l:sv",
+    "source": {
+      "other": "If you wish to use a different template for each sitemap or sitemap index available on your site, you may specify it by passing a ``template_name`` parameter to the ``sitemap`` and ``index`` views via the URLconf::"
+    },
+    "old": {
+      "other": "Om du vill använda en annan mall för varje webbplatskarta eller index för webbplatskartor som finns på din webbplats kan du ange det genom att skicka en parameter \"template_name\" till vyerna \"sitemap\" och \"index\" via URLconf::"
+    },
+    "readback": {
+      "other": "Om du vill använda en annan mall för varje webbplatskarta eller index för webbplatskartor på din webbplats kan du ange parametern ``template_name`` för vyerna ``sitemap`` och ``index`` via URLconf::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4ef7ac581ed365bf1b3b8549ea5b1231:l:sv",
+    "source": {
+      "other": "The ``alternates`` attribute is available when :attr:`~Sitemap.i18n` and :attr:`~Sitemap.alternates` are enabled. It is a list of other language versions, including the optional :attr:`~Sitemap.x_default` fallback, for each URL. Each alternate is a dictionary with ``location`` and ``lang_code`` keys."
+    },
+    "old": {
+      "other": "Attributet ``alternates`` är tillgängligt när :attr:`~Sitemap.i18n` och :attr:`~Sitemap.alternates` är aktiverade. Det är en lista över andra språkversioner, inklusive den valfria :attr:`~Sitemap.x_default` fallbacken, för varje URL. Varje alternativ är en ordbok med nycklarna ``location`` och ``lang_code``."
+    },
+    "readback": {
+      "other": "Attributet ``alternates`` är tillgängligt när :attr:`~Sitemap.i18n` och :attr:`~Sitemap.alternates` är aktiverade. För varje webbadress innehåller det en lista över andra språkversioner, inklusive den valfria reservposten :attr:`~Sitemap.x_default`. Varje alternativ är en ordbok med nycklarna ``location`` och ``lang_code``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:43e23710fac4a97dc1c5e8e5a4d91028:l:sv",
+    "source": {
+      "other": "The naive way of solving the problem would be to require site producers to publish the same story twice: once for LJWorld.com and again for Lawrence.com. But that's inefficient for site producers, and it's redundant to store multiple copies of the same story in the database."
+    },
+    "old": {
+      "other": "Det enklaste sättet att lösa problemet vore att kräva att webbplatsredaktörerna publicerar samma artikel två gånger, en gång för LJWorld.com och en gång för Lawrence.com. Det är ineffektivt för redaktörerna och överflödigt att lagra flera kopior av samma artikel i databasen."
+    },
+    "readback": {
+      "other": "En enkel lösning vore att kräva att webbplatsredaktörerna publicerar samma artikel två gånger, en gång för LJWorld.com och en gång för Lawrence.com. Det är dock ineffektivt för redaktörerna och överflödigt att lagra flera kopior av samma artikel i databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0f17d7530549b2f9622d2ac2ea4d7364:l:sv",
+    "source": {
+      "other": "It lets the site developers use the same Django view code for both sites. The view code that displays a given story checks to make sure the requested story is on the current site. It looks something like this::"
+    },
+    "old": {
+      "other": "Det gör att webbplatsutvecklarna kan använda samma Django-visningskod för båda webbplatserna. Vykoden som visar en viss berättelse kontrollerar att den begärda berättelsen finns på den aktuella webbplatsen. Det ser ut ungefär så här::"
+    },
+    "readback": {
+      "other": "Det gör att webbplatsutvecklarna kan använda samma Django-vykod för båda webbplatserna. Vykoden som visar en viss artikel kontrollerar att den begärda artikeln finns på den aktuella webbplatsen. Den kan se ut ungefär så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3dcde4c46811e47fa7347801f267f761:l:sv",
+    "source": {
+      "other": "It's fragile to hardcode the site IDs like that, in case they change. The cleaner way of accomplishing the same thing is to check the current site's domain::"
+    },
+    "old": {
+      "other": "Det är sårbart att hårdkoda webbplats-ID:n på det sättet, eftersom de kan ändras. Ett tydligare sätt att uppnå samma sak är att kontrollera den aktuella webbplatsens domän::"
+    },
+    "readback": {
+      "other": "Det är känsligt för ändringar att hårdkoda webbplats-ID:n på det sättet. Ett bättre sätt att uppnå samma sak är att kontrollera den aktuella webbplatsens domän::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:667bc8a09c778ed11908b39c08848c2b:l:sv",
+    "source": {
+      "other": "It'd be inefficient and redundant to implement this sign up processing code twice, so the sites use the same code behind the scenes. But the \"thank you for signing up\" notice needs to be different for each site. By using :class:`~django.contrib.sites.models.Site` objects, we can abstract the \"thank you\" notice to use the values of the current site's :attr:`~django.contrib.sites.models.Site.name` and :attr:`~django.contrib.sites.models.Site.domain`."
+    },
+    "old": {
+      "other": "Det skulle vara ineffektivt och överflödigt att implementera den här koden för registrering två gånger, så webbplatserna använder samma kod bakom kulisserna. Men meddelandet \"tack för att du registrerade dig\" måste vara olika för varje webbplats. Genom att använda :class:`~django.contrib.sites.models.Site`-objekt kan vi abstrahera \"tack\"-meddelandet för att använda värdena för den aktuella webbplatsens :attr:`~django.contrib.sites.models.Site.name` och :attr:`~django.contrib.sites.models.Site.domain`."
+    },
+    "readback": {
+      "other": "Det vore ineffektivt att implementera registreringskoden två gånger, så webbplatserna använder samma kod. Meddelandet som tackar för registreringen måste dock skilja sig åt mellan webbplatserna. Med :class:`~django.contrib.sites.models.Site`-objekt kan vi skapa tackmeddelandet utifrån den aktuella webbplatsens :attr:`~django.contrib.sites.models.Site.name` och :attr:`~django.contrib.sites.models.Site.domain`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6b91e94c027e51f0b45e8120e96e8c67:l:sv",
+    "source": {
+      "other": "Finally, note that you'll probably want to keep a normal (non-site-specific) ``Manager`` on your model, even if you use :class:`~django.contrib.sites.managers.CurrentSiteManager`. As explained in the :doc:`manager documentation </topics/db/managers>`, if you define a manager manually, then Django won't create the automatic ``objects = models.Manager()`` manager for you. Also note that certain parts of Django -- namely, the Django admin site and generic views -- use whichever manager is defined *first* in the model, so if you want your admin site to have access to all objects (not just site-specific ones), put ``objects = models.Manager()`` in your model, before you define :class:`~django.contrib.sites.managers.CurrentSiteManager`."
+    },
+    "old": {
+      "other": "Slutligen, notera att du förmodligen vill behålla en normal (icke-platsspecifik) ``Manager`` på din modell, även om du använder :class:`~django.contrib.sites.managers.CurrentSiteManager`. Som förklaras i :doc:`manager documentation </topics/db/managers>`, om du definierar en manager manuellt, kommer Django inte att skapa den automatiska ``objects = models.Manager()``-managern åt dig. Observera också att vissa delar av Django - nämligen Djangos administratörssida och generiska vyer - använder den hanterare som definieras *först* i modellen, så om du vill att din administratörssida ska ha tillgång till alla objekt (inte bara platsspecifika), lägg till ``objects = models.Manager()`` i din modell innan du definierar :class:`~django.contrib.sites.managers.CurrentSiteManager`."
+    },
+    "readback": {
+      "other": "Behåll gärna en vanlig, webbplatsoberoende ``Manager`` i modellen även om du använder :class:`~django.contrib.sites.managers.CurrentSiteManager`. Som beskrivs i :doc:`dokumentationen om hanterare </topics/db/managers>` skapar Django ingen automatisk hanterare med ``objects = models.Manager()`` om du definierar en själv. Djangos administrationsgränssnitt och generiska vyer använder den hanterare som definieras *först* i modellen. Om administrationsgränssnittet ska nå alla objekt lägger du därför till ``objects = models.Manager()`` före :class:`~django.contrib.sites.managers.CurrentSiteManager`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c019c660561e029b961a9535e571d3e:l:sv",
+    "source": {
+      "other": "The shortcut view (``django.contrib.contenttypes.views.shortcut``) uses the domain of the current :class:`~django.contrib.sites.models.Site` object when calculating an object's URL."
+    },
+    "old": {
+      "other": "Genvägsvyn (``django.contrib.contenttypes.views.shortcut``) använder domänen för det aktuella :class:`~django.contrib.sites.models.Site`-objektet när den beräknar ett objekts URL."
+    },
+    "readback": {
+      "other": "Genvägsvyn (``django.contrib.contenttypes.views.shortcut``) använder domänen för det aktuella :class:`~django.contrib.sites.models.Site`-objektet när den beräknar ett objekts URL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6670f760d662c16768aebe2ad251e29:l:sv",
+    "source": {
+      "other": "Some :doc:`django.contrib </ref/contrib/index>` applications take advantage of the sites framework but are architected in a way that doesn't *require* the sites framework to be installed in your database. (Some people don't want to, or just aren't *able* to install the extra database table that the sites framework requires.) For those cases, the framework provides a :class:`django.contrib.sites.requests.RequestSite` class, which can be used as a fallback when the database-backed sites framework is not available."
+    },
+    "old": {
+      "other": "Vissa :doc:`django.contrib </ref/contrib/index>` appar drar nytta av sites-ramverket men är uppbyggda på ett sätt som inte *kräver* att sites-ramverket installeras i din databas. (Vissa människor vill inte, eller kan inte *installera* den extra databastabell som sites-ramverket kräver) För dessa fall tillhandahåller ramverket en :class:`django.contrib.sites.requests.RequestSite`-klass, som kan användas som en reserv när det databasstödda sites-ramverket inte är tillgängligt."
+    },
+    "readback": {
+      "other": "Vissa appar i :doc:`django.contrib </ref/contrib/index>` använder sites-ramverket utan att *kräva* att det är installerat i databasen. Alla vill eller kan inte installera den extra databastabell som ramverket kräver. För sådana fall tillhandahåller ramverket klassen :class:`django.contrib.sites.requests.RequestSite`, som kan användas som reserv när det databasstödda sites-ramverket inte är tillgängligt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:28a248fe5b64273fea652bbff1c2e407:l:sv",
+    "source": {
+      "other": "On subsequent ``collectstatic`` runs (if ``STATIC_ROOT`` isn't empty), files are copied only if they have a modified timestamp greater than the timestamp of the file in ``STATIC_ROOT``. Therefore if you remove an application from :setting:`INSTALLED_APPS`, it's a good idea to use the :option:`collectstatic --clear` option in order to remove stale static files."
+    },
+    "old": {
+      "other": "Vid efterföljande körningar av ``collectstatic`` (om ``STATIC_ROOT`` inte är tom) kopieras filer endast om de har en ändrad tidsstämpel som är större än tidsstämpeln för filen i ``STATIC_ROOT``. Om du tar bort ett program från :setting:`INSTALLED_APPS` är det därför en god idé att använda alternativet :option:`collectstatic --clear` för att ta bort inaktuella statiska filer."
+    },
+    "readback": {
+      "other": "Vid efterföljande körningar av ``collectstatic`` (om ``STATIC_ROOT`` inte är tom) kopieras filer bara om deras ändringstid är senare än ändringstiden för motsvarande fil i ``STATIC_ROOT``. Om du tar bort en app från :setting:`INSTALLED_APPS` är det därför en god idé att använda alternativet :option:`collectstatic --clear` för att ta bort inaktuella statiska filer."
+    }
   }
 ]
