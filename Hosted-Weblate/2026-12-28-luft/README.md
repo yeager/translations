@@ -217,3 +217,5 @@ Systeminställningarnas återstående poster har jämförts med engelskan. Beskr
 Skyddsinställningarnas återstående poster har jämförts rad för rad, inklusive återställning, USB och fjärrinloggning. Se qa/manual-review.tsv.
 
 Personaliseringens katalog har jämförts rad för rad, inklusive tillägg, teckensnitt, bakgrundsbilder och låsskärm. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Enhetsinställningarna har jämförts rad för rad, inklusive pennor, skrivare och ljud. Se qa/manual-review.tsv. Ändringarna är lokala.
