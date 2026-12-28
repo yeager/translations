@@ -5,3 +5,5 @@
 Alla ändrade strängar återlästes och jämfördes med serverfilerna. msgfmt godkände samtliga tio GRASS/PostGIS-serverfiler. l10n-lint kördes utan --gtk och gav 0 fel för dessa filer, med kvarvarande varningar. Hunspell sv_SE kontrollerade deltan, där bland annat namn, tekniska identifierare och sammansättningar gav träffar. OSGeoLive-deltan kontrollerades med msgfmt och l10n-lint.
 
 Fullständig manuell radgranskning av äldre översättningar återstår. Weblates kontrollmarkeringar kvarstår och omfattar även tekniska namn och markup. Redmarkerade projekt har lämnats orörda enligt tidigare instruktion.
+
+DigiAgriApp Server: 132 felaktiga platshållare rättades och återlästes exakt från Weblate. Importen rapporterade 55 uppdaterade och 77 överhoppade, samtliga 132 matchar efteråt. msgfmt för hela serverfilen rapporterar sju fel för bokstavliga procenttecken i strängar flaggade python-format. Källans formatflaggor behöver utredas innan dessa kan valideras. Fullständig manuell granskning återstår.
