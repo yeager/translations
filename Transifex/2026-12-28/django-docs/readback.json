@@ -47062,5 +47062,89 @@
     "readback": {
       "other": "``HttpRequest.accepted_types`` sorteras nu efter klientens preferenser enligt begärans ``Accept``-rubrik."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bd0ae68bdd6eca30484bacbce0c072e4:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 that caused unnecessary queries when prefetching nullable foreign key relationships (:ticket:`36290`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 5.2 som orsakade onödiga frågor vid förhandsläsning av nullbara främmande nyckelrelationer (:ticket:`36290`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 5.2 som ledde till onödiga frågor vid förhämtning av relationer med nullbara främmande nycklar (:ticket:`36290`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1728c55afc1077a11315187916385d7:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 where the password validation error message from ``MinimumLengthValidator`` was not translated when using non-English locales (:ticket:`36314`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 5.2 där felmeddelandet för lösenordsvalidering från ``MinimumLengthValidator`` inte översattes när man använde icke-engelska lokala (:ticket:`36314`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 5.2 där felmeddelandet för lösenordsvalidering från ``MinimumLengthValidator`` inte översattes för andra språk än engelska (:ticket:`36314`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8b1a3605391ac7352f666f358789d4ec:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 5.2 where data exceeding ``max_length`` was silently truncated by :meth:`.QuerySet.bulk_create` on PostgreSQL (:ticket:`33647`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där :meth:`.QuerySet.bulk_create` tyst trunkerade data som överskred ``max_length`` i PostgreSQL (:ticket:`33647`)."
+    },
+    "readback": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där :meth:`.QuerySet.bulk_create` utan varning trunkerade data som överskred ``max_length`` i PostgreSQL (:ticket:`33647`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:483815bbf2b4ee7609c11dabcf599f63:l:sv",
+    "source": {
+      "other": "Cookies are now signed with an unambiguous salt derivation. For backwards compatibility, cookies signed by older Django versions are accepted until Django 2028. Projects affected by the above ambiguity should set :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` to ``False`` to reject older cookies immediately."
+    },
+    "old": {
+      "other": "Kakor signeras nu med en entydig metod för att härleda saltvärdet. För bakåtkompatibilitet godtas kakor som signerats med äldre Django-versioner till och med Django 2028. Projekt som påverkas av den tidigare tvetydigheten bör ange ``False`` för :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` om de vill avvisa äldre kakor direkt."
+    },
+    "readback": {
+      "other": "Kakor signeras nu med en entydig metod för att härleda saltvärdet. För bakåtkompatibilitet godtas kakor som signerats med äldre Django-versioner till och med Django 2028. Projekt som påverkas av den tidigare tvetydigheten bör ange ``False`` för :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` om de vill avvisa äldre kakor direkt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ec11953d3dda75699c4928409136cf90:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` decorator allowed responses to requests bearing an ``Authorization`` header (and without ``Cache-Control: public``) to be cached. To conform with the existing mechanism for constructing cache keys, responses to these requests will now :ref:`vary on <using-vary-headers>` ``Authorization``."
+    },
+    "old": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och dekoratorn :func:`~django.views.decorators.cache.cache_page` tillät att svar cachelagrades för begäranden med ett ``Authorization``-huvud och utan ``Cache-Control: public``. För att följa den befintliga metoden för att skapa cacheminnesnycklar kommer svaren nu att :ref:`variera efter <using-vary-headers>` ``Authorization``."
+    },
+    "readback": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och dekoratorn :func:`~django.views.decorators.cache.cache_page` tillät att svar cachelagrades för begäranden med en ``Authorization``-rubrik och utan ``Cache-Control: public``. För att följa den befintliga metoden för att skapa cachenycklar kommer svaren nu att :ref:`variera efter <using-vary-headers>` ``Authorization``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c8400f806eb97bd6e91ea2b924aee0f6:l:sv",
+    "source": {
+      "other": "``django.utils.http.parse_header_parameters()`` was subject to a potential denial-of-service attack due to quadratic time complexity when parsing a value with many separators inside a quoted parameter. An unauthenticated request could reach this parsing through headers such as ``Accept`` or ``Content-Type``, for instance via the content negotiation performed by ``HttpRequest.accepts()``. The per-call length limit does not bound the combined size of repeated headers."
+    },
+    "old": {
+      "other": "``django.utils.http.parse_header_parameters()`` kunde utsättas för överbelastningsangrepp på grund av kvadratisk tidskomplexitet när ett värde med många avgränsare i en citerad parameter tolkades. En obehörig begäran kunde nå den här kodvägen via huvuden som ``Accept`` eller ``Content-Type``, till exempel genom innehållsförhandlingen i ``HttpRequest.accepts()``. Längdgränsen för varje anrop begränsar inte den sammanlagda storleken på upprepade huvuden."
+    },
+    "readback": {
+      "other": "``django.utils.http.parse_header_parameters()`` kunde utsättas för överbelastningsangrepp på grund av kvadratisk tidskomplexitet när ett värde med många avgränsare i en citerad parameter tolkades. En oautentiserad begäran kunde nå den här kodvägen via rubriker som ``Accept`` eller ``Content-Type``, till exempel genom innehållsförhandlingen i ``HttpRequest.accepts()``. Längdgränsen för varje anrop begränsar inte den sammanlagda storleken på upprepade rubriker."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:115e7c1a89d3ec0862af072ad213de50:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.2 where admin's ``filter_horizontal`` buttons lacked ``type=\"button\"``, causing them to intercept form submission when pressing the Enter key (:ticket:`36423`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där knapparna ``filter_horizontal`` i administrationsgränssnittet saknade ``type=\"button\"``. Därför kunde de fånga upp formulärinskickning när Retur-tangenten trycktes ned (:ticket:`36423`)."
+    },
+    "readback": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där knapparna ``filter_horizontal`` i administrationsgränssnittet saknade ``type=\"button\"``. Därför kunde de fånga upp formulärinskickning när Retur-tangenten trycktes ned (:ticket:`36423`)."
+    }
   }
 ]
