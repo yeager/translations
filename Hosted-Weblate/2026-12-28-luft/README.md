@@ -39,3 +39,5 @@ Diskar har 270 nya svenska poster för bland annat partitioner, diskavbildningar
 Barometer har 264 nya svenska poster för processer och maskinvarustatistik. Se work/barometer/.
 
 Convertible har 186 nya svenska poster för konvertering och redigering. Se work/convertible/.
+
+Tangentbord har 163 nya svenska poster, inklusive namn på döda tangenter och inmatningsmetoder. Se work/keyboards/.
