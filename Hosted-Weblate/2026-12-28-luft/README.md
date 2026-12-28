@@ -41,3 +41,5 @@ Barometer har 264 nya svenska poster för processer och maskinvarustatistik. Se 
 Convertible har 186 nya svenska poster för konvertering och redigering. Se work/convertible/.
 
 Tangentbord har 163 nya svenska poster, inklusive namn på döda tangenter och inmatningsmetoder. Se work/keyboards/.
+
+Fyra Schelf CLI-texter har sparats i Babblebird och verifierats efter att sidan öppnats på nytt med filtret All. Se live-verified.tsv. Detta bekräftar sparandet i Babblebird, inte att uppströmskoden har uppdaterats.
