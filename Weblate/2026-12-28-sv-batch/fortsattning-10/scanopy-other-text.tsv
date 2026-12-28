@@ -1,0 +1,53 @@
+Privacy (encryption) algorithm.|Krypteringsalgoritm.
+Must match the level the device's SNMPv3 user is configured for.|Måste matcha nivån som enhetens SNMPv3-användare är konfigurerad för.
+Authentication, no privacy (authNoPriv)|Autentisering utan kryptering (authNoPriv)
+Authentication and privacy (authPriv)|Autentisering och kryptering (authPriv)
+No authentication, no privacy (noAuthNoPriv)|Varken autentisering eller kryptering (noAuthNoPriv)
+SNMPv3 USM user name (security name).|SNMPv3 USM-användarnamn (säkerhetsnamn).
+Uses SNMPv3.|Använder SNMPv3.
+Only if the private key is encrypted.|Endast om den privata nyckeln är krypterad.
+OpenSSH (ssh-keygen's default) or PEM private key whose public key is in the account's authorized_keys.|Privat OpenSSH-nyckel (standard för ssh-keygen) eller PEM-nyckel vars publika nyckel finns i kontots authorized_keys.
+Linux, macOS or BSD|Linux, macOS eller BSD
+Daemon hasn't connected yet|Tjänsten har inte anslutit ännu
+Upgrade the daemon before its sunset date|Uppgradera tjänsten innan stödet upphör
+Daemon install failed|Installationen av tjänsten misslyckades
+Daemon install hasn't finished|Installationen av tjänsten är inte klar
+Daemon stopped checking in|Tjänsten slutade stämma av
+Daemon upgrade available|En uppgradering av tjänsten finns
+Restart or upgrade the daemon to end standby|Starta om eller uppgradera tjänsten för att avsluta viloläget
+Daemon on standby|Tjänsten är i viloläge
+Daemon version unknown|Tjänstens version är okänd
+Daemon unreachable|Tjänsten kan inte nås
+Daemon version no longer supported|Tjänstens version stöds inte längre
+Daemon|Bakgrundstjänst
+Credentials|Autentiseringsuppgifter
+Device type|Enhetstyp
+Subnet|Undernät
+Topology|Topologi
+Daemons|Bakgrundstjänster
+Firewall configuration varies by platform and provider. Consult your system or network administrator if unsure.|Brandväggens konfiguration varierar med plattform och leverantör. Fråga system- eller nätverksadministratören om du är osäker.
+If the service doesn't exist, run the install command again.|Om tjänsten inte finns, kör installationskommandot igen.
+If the daemon isn't running, restart it:|Starta om tjänsten om den inte körs:
+Self-signed or untrusted certificate|Självsignerat eller obetrott certifikat
+Enable self-signed certs in the daemon config|Aktivera självsignerade certifikat i tjänstens konfiguration
+Server not running or wrong URL/port|Servern körs inte eller URL/port är fel
+Check server is running; verify URL and port|Kontrollera att servern körs och att URL och port stämmer
+Hostname cannot be resolved|Värdnamnet kan inte slås upp
+Check the server URL hostname and DNS configuration|Kontrollera värdnamnet i serverns URL och DNS-konfigurationen
+Key is invalid or was regenerated|Nyckeln är ogiltig eller har skapats på nytt
+Re-run the install command from the wizard|Kör installationskommandot från guiden igen
+URL points to the wrong service|URL:en pekar på fel tjänst
+Verify the server URL is correct|Kontrollera att serverns URL är korrekt
+Firewall blocking outbound traffic or server unreachable|Brandväggen blockerar utgående trafik eller servern kan inte nås
+Check firewall allows outbound on {server_port}|Kontrollera att brandväggen tillåter utgående trafik på {server_port}
+Via Docker logs:|Via Docker-loggar:
+Log file (custom path set): {custom_log_path}|Loggfil (egen sökväg angiven): {custom_log_path}
+Or via systemd journal:|Eller via systemd-journalen:
+Log file: {log_path}|Loggfil: {log_path}
+Or on the host via mounted volume:|Eller på värddatorn via monterad volym:
+Run this command to test connectivity. If it returns JSON, the server is reachable:|Kör kommandot för att testa anslutningen. Om det returnerar JSON kan servern nås:
+If DNS resolves but connectivity still fails, check that your firewall allows outbound traffic on {server_port}.|Om DNS-uppslagningen fungerar men anslutningen misslyckas, kontrollera att brandväggen tillåter utgående trafik på {server_port}.
+If that fails, test DNS resolution. You should see an IP address in the response:|Om det misslyckas, testa DNS-uppslagningen. Du bör se en IP-adress i svaret:
+"commercial" means the key reached the server, and license_problem names what stops it connecting. "community" means it didn't: check that .env sits next to the compose file, then run the docker compose up command again. docker compose restart doesn't read a changed .env.|"commercial" betyder att nyckeln nådde servern och license_problem anger vad som hindrar anslutningen. "community" betyder att den inte gjorde det. Kontrollera att .env finns bredvid compose-filen och kör sedan docker compose up igen. docker compose restart läser inte en ändrad .env.
+"commercial" means the key reached the server, and license_problem names what stops it connecting. "community" means it didn't: check that /etc/scanopy/server.env holds SCANOPY_LICENSE_KEY, then run sudo systemctl restart scanopy-server.|"commercial" betyder att nyckeln nådde servern och license_problem anger vad som hindrar anslutningen. "community" betyder att den inte gjorde det. Kontrollera att /etc/scanopy/server.env innehåller SCANOPY_LICENSE_KEY och kör sedan sudo systemctl restart scanopy-server.
+"commercial" means the key reached the server, and license_problem names what stops it connecting. "community" means it didn't: check that C:\\ProgramData\\Scanopy\\server.env holds SCANOPY_LICENSE_KEY, then run Restart-Service scanopy-server.|"commercial" betyder att nyckeln nådde servern och license_problem anger vad som hindrar anslutningen. "community" betyder att den inte gjorde det. Kontrollera att C:\\ProgramData\\Scanopy\\server.env innehåller SCANOPY_LICENSE_KEY och kör sedan Restart-Service scanopy-server.

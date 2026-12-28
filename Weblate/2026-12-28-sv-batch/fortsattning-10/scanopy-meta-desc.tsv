@@ -1,0 +1,439 @@
+[issue_types]
+AirGappedKeyExpiring|Nyckeln på servern har ett eget slutdatum. Hämta den förnyade nyckeln från Inställningar och ange den som SCANOPY_LICENSE_KEY.
+AirGappedRenewalInvoice|Nyckeln på servern har ett eget slutdatum. Då skickas förnyelsefakturan och en förnyad nyckel finns i Inställningar, giltig till 30 dagar efter fakturans förfallodatum. Ange den som SCANOPY_LICENSE_KEY och betala fakturan senast på förfallodagen.
+BillingPastDue|En kortbetalning misslyckades eller en faktura har förfallit, så abonnemanget är förfallet.
+ClientIpSourceNotSet|Begäranden når servern via en proxy, så alla användare delar en gemensam gräns för inloggningsförsök och autentiseringsloggarna visar proxyns adress.
+CredentialUnansweredOnDaemonHost|Inget på datorn där bakgrundstjänsten körs svarade på autentiseringsuppgiften, så den nådde aldrig en enhet där.
+DaemonHealth|Bakgrundstjänsten kan inte skanna förrän dess status har åtgärdats.
+DefaultDatabasePassword|PostgreSQL använder lösenordet från Scanopys installationsfiler, som vem som helst kan slå upp.
+EmailDeliveryFailing|Servern kan inte skicka e-post, så lösenordsåterställningar, kontoverifiering och problemvarningar misslyckas.
+FailedScans|Fysiska länkar ritades inte ut, eftersom en skanning ritar dem först när den slutförts.
+InsecureSessionCookies|Servern tillhandahålls via HTTPS och dess sessionskakor skickas också över vanlig HTTP.
+LicenseExpiring|När licensen löper ut fortsätter servern i ytterligare 7 dagar och blir sedan skrivskyddad.
+LicenseInstanceLimit|Servrar utöver abonnemangets gräns är skrivskyddade.
+MissingPaymentMethod|Utan betalningssätt slutar abonnemanget vid nästa förnyelse.
+PublicUrlNotSet|SCANOPY_PUBLIC_URL är inte angiven, så inbjudningar och tjänstens anslutningsförfrågningar blockeras och e-postlänkar och OIDC-inloggning pekar på standardvärdet localhost.
+RunWarnings|Bakgrundstjänstens senaste skanning kunde inte läsa en del av nätverket.
+ServerHealth|En licensierad servers installation, avstämningar eller version kräver åtgärd.
+SiteWithoutDaemon|Inget på platsen skannas förrän den har en bakgrundstjänst.
+TargetlessCredential|Ingen plats, värd eller identifiering använder autentiseringsuppgiften, så ingen bakgrundstjänst får den.
+TrialEndingWithQuote|När du godkänner offerten skickas den första fakturan och licensen fortsätter gälla. Om den inte godkänns före provperiodens slut löper licensen ut.
+TrialEndingWithoutPayment|Utan ett registrerat kort eller en godkänd offert slutar abonnemanget med provperioden.
+UnconfirmedHosts|Andra enheter rapporterade dessa värdar och ingen skanning har nått dem ännu.
+UnconfirmedSubnets|Andra enheter rapporterade dessa undernät och ingen skanning har nått dem ännu.
+UncoveredIntegration|Skanningar hittade den här integrationen på dina värdar, men ingen autentiseringsuppgift låter en bakgrundstjänst läsa vad den rapporterar.
+UpgradeAvailable|En nyare version av Scanopy har släppts.
+[setup_items]
+ApiKeys|Läs och uppdatera inventeringen från skript och andra verktyg.
+ApplicationTags|Tagga en värd eller tjänst med en applikation för att se vad som ingår i den som en grupp på kartan.
+ClientTags|Skapa en tagg för varje kund du hanterar. Tagga varje plats med dess kund för att lista platserna under kunden.
+Dependencies|Registrera vilka tjänster som är beroende av varandra och se vilken väg begäranden tar.
+DependencyTutorial|Registrera vilka tjänster som är beroende av varandra och se vilken väg begäranden tar.
+ExploreViews|Växla kartan till vyn för lager 2, arbetslaster eller applikationer.
+InstallDaemon|Bakgrundstjänsten skannar nätverket och rapporterar vad den hittar. Installera den på en värd i nätverket du vill kartlägga.
+InstallServer|Installera Scanopy på din egen server med licensnyckeln. Steget är klart när servern har stämt av.
+InviteTeam|Ditt abonnemang omfattar fler användarplatser. Bjud in personerna som driver nätverket tillsammans med dig.
+MultiSite|Ditt abonnemang omfattar fler platser. Lägg till en för varje anläggning du skannar.
+OpenTopology|Se värdarna, undernäten och länkarna som skanningen hittade.
+RunFirstScan|Bakgrundstjänsten är ansluten. Den första skanningen kartlägger nätverket.
+Share|Dela en skrivskyddad länk till en nätverkskarta eller bädda in den i en wiki.
+Tags|Tagga en värd, tjänst eller annan post. Taggar grupperar poster efter roll, ägare eller miljö och filtrerar alla listor.
+[discovery_terminal_reasons]
+Completed|Skanningen slutfördes normalt.
+DaemonBusy|Bakgrundstjänsten körde redan en annan skanning och nekade den här.
+DaemonDroppedSession|Bakgrundstjänsten körs och är inaktiv men hade inte längre den här skanningen, och slutrapporten nådde aldrig servern. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+DaemonOffline|Bakgrundstjänsten slutade stämma av med servern under skanningen, så varken förlopp eller avbrytning kunde nå fram. Kontrollera att tjänsten körs och når servern.
+DaemonReportedFailure|Bakgrundstjänsten rapporterade ett fel och stoppade skanningen.
+DaemonRestarted|Bakgrundstjänsten startades om under skanningen, så skanningens förlopp gick förlorat.
+DaemonUnreachable|Servern kunde inte nå bakgrundstjänsten för att starta, kontrollera eller stoppa skanningen. Kontrollera att tjänsten körs och kan nås från servern.
+SessionSilent|Bakgrundstjänsten fortsatte stämma av med servern men skickade inget om skanningen på 5 minuter, så servern slutade vänta. Tjänsten borde själv ha rapporterat en fastnad skanning. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+SessionStoppedAdvancing|Skanningen fortsatte i 20 minuter utan att hitta en värd eller slutföra ett steg, så tjänsten stoppade den. Inget steg bör ta så lång tid utan framsteg, inte ens SNMP-insamling som tar upp till 15 minuter per värd. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+SessionStoppedResponding|Skanningen slutade svara, så bakgrundstjänsten startade om för att återhämta sig. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+StalledNoUpdates|Servern hörde inget från bakgrundstjänsten på 5 minuter och slutade vänta. Kontrollera att tjänsten körs och når servern.
+UserCancelled|Någon stoppade skanningen innan den var klar.
+WatchdogTimeout|Skanningen överskred maximal identifieringstid och tjänsten stoppade den. Höj tiden på fliken Prestanda eller fördela skanningens undernät mellan flera tjänster.
+[license_problems]
+certificate_dates|Servern underkände licensserverns certifikat eftersom det ligger utanför giltighetstiden och förblir skrivskyddad. Kontrollera serverns klocka. Den fortsätter försöka.
+connect|Servern kunde inte ansluta till app.scanopy.net och förblir skrivskyddad. Tillåt utgående HTTPS dit eller ange {proxy} om nätverket kräver en proxy. Den fortsätter försöka.
+dns|Servern kunde inte slå upp app.scanopy.net och förblir skrivskyddad. Kontrollera DNS-inställningarna. Den fortsätter försöka.
+instance_limit|Licensnyckeln körs redan på så många servrar som abonnemanget tillåter, så den här servern är skrivskyddad. Ta bort en server du inte längre kör under {license} i Scanopy Cloud och starta sedan om den här.
+key_malformed|Licensnyckeln är ofullständig eller ändrad, så servern är skrivskyddad. Kopiera den igen från {license} i Scanopy Cloud, ange SCANOPY_LICENSE_KEY och starta om servern.
+key_refused|Scanopy Cloud nekade licensnyckeln, så servern är skrivskyddad. Kopiera den igen från {license} i Scanopy Cloud, ange SCANOPY_LICENSE_KEY och starta om servern.
+key_regenerated|Licensnyckeln har ersatts, så servern är skrivskyddad. Kopiera den aktuella nyckeln från {license} i Scanopy Cloud, ange SCANOPY_LICENSE_KEY och starta om servern.
+organization_missing|Organisationen som licensnyckeln tillhör finns inte längre, så servern är skrivskyddad. Kontakta {email}.
+plan_has_no_key|Organisationens abonnemang saknar licensnyckel, så servern är skrivskyddad. Välj något av följande abonnemang i Scanopy Cloud: {plans}. Starta sedan om servern.
+proxy|En proxy eller brandvägg svarade i stället för app.scanopy.net, så servern förblir skrivskyddad. Tillåt anslutningen till app.scanopy.net. Den fortsätter försöka.
+rate_limited|app.scanopy.net begränsar anrop från adressen, så servern förblir tills vidare skrivskyddad. Den fortsätter försöka.
+server_error|app.scanopy.net returnerade ett fel, så servern förblir tills vidare skrivskyddad. Den fortsätter försöka.
+timeout|app.scanopy.net svarade inte i tid, så servern förblir skrivskyddad. Tillåt utgående HTTPS dit eller ange {proxy} om nätverket kräver en proxy. Den fortsätter försöka.
+untrusted_certificate|Servern litar inte på certifikatet den fick för app.scanopy.net och förblir skrivskyddad. Om nätverket avlyssnar TLS, ange {ca_bundle} till din samling certifikatutfärdare. Den fortsätter försöka.
+[container_types]
+ApplicationUngrouped|Tjänster som inte tilldelats en applikation
+Application|Tjänster grupperade efter applikationstagg
+ContainerRuntime|Containrar grupperade efter körmiljö
+DeviceType|Värdar grupperade efter enhetstyp
+Host|Fysisk nätverksenhet
+Hypervisor|Virtuella maskiner grupperade efter hypervisor
+NestedServiceCategory|Element grupperade efter tjänstekategori
+NestedTag|Element grupperade efter tagg
+PortOpStatus|Portar grupperade efter driftstatus
+Root|Rotbehållare
+ServiceCategory|Tjänster grupperade efter kategori
+Stack|Arbetslaster som distribuerats tillsammans som en enhet
+Subnet|Behållare för nätverksundernät
+TrunkPort|Trunkportar som bär flera VLAN
+VLAN|Åtkomstportar grupperade efter sitt inbyggda VLAN
+[api_key_types]
+daemon|Ansluter en bakgrundstjänst till servern
+mcp|Ansluter en AI-agent till Scanopy
+user|Anropar Scanopys API från dina skript och verktyg
+[billing_plans]
+Business|För IT-tjänsteleverantörer som hanterar kunders infrastruktur
+CommercialSelfHosted|Kommersiell utgåva för företag med lokal installation
+Community|Community-utgåvan för egen drift och entusiaster av öppen källkod
+Demo|Demoläge
+Enterprise|För organisationer som behöver en anpassad installation
+Free|För hobbyanvändare som utforskar ett litet nätverk
+Pro|För IT-proffs som hanterar flera platser
+SelfHostedPlus|Självhostad licens med offline-nycklar och högre gränser
+SelfHostedStandard|Kommersiell självhostad licens för en enda organisation
+Starter|För hemmalabbsanvändare som automatiserar dokumentation
+Team|Samarbeta med teamet kring infrastrukturdokumentation
+[container_network_types]
+IpVlan|Container på ett ipvlan-nätverk med egen IP-adress på det lokala nätverket
+MacVlan|Container på ett macvlan-nätverk med egen MAC- och IP-adress på det lokala nätverket
+[container_rule_types]
+ByApplication|Gruppera tjänster efter applikationstagg
+ByHost|Gruppera objekt efter värd
+BySubnet|Gruppera objekt efter undernät
+MergeContainerBridges|Slå ihop en värds bryggundernät för containermotorn till en grupp, till exempel Docker-bryggnätverk. Det förhindrar att flera bryggundernät på samma värd rör till kartan.
+[credential_integrations]
+Docker|Identifiera Docker-containrar och tjänsterna de exponerar.
+Gnmi|Identifiera värdens gränssnitt och LLDP-grannar via gNMI (OpenConfig).
+InstantOn|Identifiera Instant On-switchar, åtkomstpunkter och gateways, deras portar, upplänkarna mellan dem och MAC-adresserna på varje port.
+Libvirt|Identifiera KVM-maskinerna som en libvirt-värd kör eller har stoppat och matcha dem mot värdarna som skanningen hittar via deras MAC-adresser.
+Podman|Identifiera Podman-containrar och tjänsterna de exponerar.
+Proxmox|Identifiera Proxmox VE-noder och deras virtuella maskiner och LXC-containrar med tillhörande adresser.
+Snmp|Identifiera värdens gränssnitt, systemuppgifter och CDP-/LLDP-grannar.
+Ssh|Kör ditt eget skript på en värd och registrera systemuppgifterna och gränssnitten som det rapporterar.
+UnifiController|Identifiera UniFi-hanterade switchar, åtkomstpunkter och gateways, deras portar samt LLDP-grannarna och upplänkarna som styrenheten ser.
+WakeOnLan|Väck vilande värdar före en skanning så att de kan identifieras.
+[daemon_healths]
+awaiting_connection|Bakgrundstjänsten har ännu inte anslutit till servern.
+deprecated|Servern avvisar den här tjänsteversionen efter dess slutdatum.
+healthy|Bakgrundstjänsten är ansluten och kör den aktuella versionen.
+install_failed|Tjänstens installation rapporterade ett misslyckat steg och tjänsten har inte anslutit.
+installing|Installationen av tjänsten pågår och tjänsten har inte anslutit ännu.
+not_checking_in|Tjänsten har inte stämt av med servern på över 15 minuter. Kontrollera att den körs och kan nå servern.
+outdated|En nyare version av tjänsten finns.
+restart_needed|Tjänsten gick i viloläge efter 30 dagar utan slutförd skanning och den här versionen kan inte väckas från appen. Starta om eller uppgradera den. Kontrollera att den körs och når servern om den inte återkommer.
+standby|Tjänsten har inte slutfört någon skanning på 30 dagar och är därför i viloläge. Kör en skanning för att väcka den. Skanningen börjar inom ungefär 2 minuter.
+unknown|Tjänsten har inte rapporterat sin version. Uppgradera till den aktuella versionen.
+unreachable|Servern slutade fråga tjänsten efter upprepade misslyckade anslutningar.
+unsupported|Tjänstens version har passerat sitt slutdatum, så servern avvisar den. Uppgradera tjänsten.
+[dependency_types]
+HubAndSpoke|Central tjänst som ansluter till flera beroende tjänster enligt nav- och ekermodellen. Den första tjänsten i listan är navet.
+RequestPath|Ordning för nätverkstrafik genom tjänster. Visar hur begäranden flödar mellan tjänsterna i infrastrukturen.
+[discovery_protocols]
+CDP|En enhets grannlista från CDP (Cisco Discovery Protocol)
+ForwardingTable|Inlärt från en switchs vidarebefordringstabell, som såg enhetens MAC-adress bakom en av portarna. Enheten kan finnas längre bort än en direkt kabelanslutning.
+LLDP|En enhets grannlista från LLDP (Link Layer Discovery Protocol)
+Manual|En person angav enheten som enheten i andra änden av portens länk.
+[discovery_types]
+Docker|Identifiera Docker-containrar och deras konfiguration på tjänstens värddator
+InterfaceRefresh|Läs på nytt vilka undernät tjänstens värddator är ansluten till
+Network|Skanna nätverkets undernät för att identifiera värdar och tjänster
+Rescan|Skanna en tidigare identifierad värd på nytt
+SelfReport|Registrera uppgifter som tjänstens värddator rapporterar om sig själv
+[entity_sources]
+DiscoveryWithMatch|Hittad av en skanning som kontaktade objektet direkt och matchad mot en känd definition.
+Discovery|Hittad av en skanning som kontaktade objektet direkt.
+Inferred|En annan enhet rapporterade detta via LLDP/CDP eller sin vidarebefordringstabell, men ingen skanning har kontaktat det.
+Manual|Skapad av en person i Scanopy.
+System|Skapad av Scanopy självt.
+Unknown|Skapad av en nyare version av Scanopy än den här.
+[element_sorts]
+Address|Lägsta adress först, IPv4 före IPv6
+Automatic|Ordnas för att passa kompakt i varje ruta
+Category|Grupperat efter tjänstekategori, sedan efter namn
+Name|Alfabetiskt, med tal i numerisk ordning
+PortIndex|I den ordning som enheten numrerar sina portar
+[features]
+air_gapped_deployment|Licensen valideras helt offline. Installera i nätverk utan utgående internetåtkomst.
+api_access|Programmatisk åtkomst till dina data i Scanopy via API
+application_mapping|Diagram över varje applikation, tjänsterna den beror på och värdarna de körs på
+audit_logs|Spåra alla användaråtgärder och dataändringar för regelefterlevnad och säkerhet
+confluence_export|Exportera topologin som tabeller med Confluence-wikimarkering för teamets dokumentation
+csv_export|Hämta värd-, tjänst- och nätverksdata som CSV för kalkylblad och andra verktyg
+custom_billing|Faktureringsschema och betalningsvillkor som förhandlas för din inköpsprocess
+custom_sso|Använd din egen identitetsleverantör (Okta, Azure AD med flera) för enkel inloggning
+device_inventory|Sökbar inventering av alla identifierade värdar med adresser, tjänster, portar och gränssnitt
+discovery_integrations|Autentiseringsuppgifter som låter identifieringen läsa switchar, styrenheter, hypervisorer, containermotorer och värdar
+drawio_export|Exportera nätverksdiagram som redigerbara draw.io-filer med former, grupper och anslutningar
+email_support|Kontakt med Scanopy-teamet via supportärenden med e-post
+exports|Exportera diagram till bild-, dokument- och diagramfiler
+html_export|Exportera nätverksdiagram som fristående HTML-sidor för visning offline
+instant_on_integration|Lägg till Aruba Instant On-uppgifter så att identifieringen läser switchar, åtkomstpunkter och länkar från Instant On-portalen
+invoice_billing|Betala via faktura mot en inköpsorder i stället för med kort
+live_chat_support|Kontakt med Scanopy-teamet via chatt i realtid
+managed_deployment|Vi installerar, konfigurerar och hanterar Scanopy åt dig på en särskild instans
+mcp_server|Anslut AI-assistenter till dina nätverksdata i Scanopy via Model Context Protocol
+mermaid_export|Exportera topologin som ett Mermaid-flödesschema för dokumentation och wikier
+network_discovery|Skanna undernäten efter värdar, öppna portar och tjänster som körs
+network_topology|Fysiska (L2) och logiska (L3) diagram över nätverket, ritade från nätverket självt
+onboarding_call|Ett samtal med Scanopy-teamet för att konfigurera och installera Scanopy och kartlägga ditt första nätverk
+pdf_export|Exportera nätverksdiagram som utskrivbara PDF-dokument
+png_export|Exportera nätverksdiagram som högupplösta PNG-bilder
+priority_support|Prioriterad e-postsupport med kortare svarstider
+procurement_documents|Intyg om W-9 och NDAA avsnitt 889 för leverantörsregistrering
+remove_created_with|Ta bort ”Created using scanopy.net” längst ner till höger i exporterade bilder
+saml|Anslut din SAML 2.0-identitetsleverantör för enkel inloggning i företaget
+scheduled_discovery|Schemalägg automatiska nätverksidentifieringar
+service_detection|Identifiera tjänster som körs på varje värd, från databaser och webbservrar till skrivare och IoT-enheter
+sharing|Dela aktuella diagram via länk eller inbäddning
+signed_sla|Undertecknat tjänstenivåavtal med garanterade svarstider för support
+snapshot_retention_days|Ögonblicksbilder av nätverkskartan som sparas under abonnemangets lagringstid
+svg_export|Exportera nätverksdiagram som skalbara SVG-vektorbilder
+tagging|Tagga allt i Scanopy, från värdar och VLAN till autentiseringsuppgifter och API-nycklar, för att gruppera och filtrera det
+vlan_subnet_inventory|VLAN som lästs från switcharna och länkats till undernäten bakom dem
+vsdx_export|Exportera nätverksdiagram som redigerbara Visio-filer (VSDX) med former, grupper och anslutningar
+webhooks|Skicka händelser i realtid till externa system när värdar, tjänster eller topologi ändras
+whitelabeling|Installera Scanopy med din egen logotyp och dina profilfärger
+workload_mapping|Diagram över hypervisorer, virtuella maskiner och containrar, grupperade som de körs
+[discovery_types]
+Unified|Gemensam identifiering som kombinerar egenrapportering, nätverksskanning och integrationer
+[edge_colorings]
+Speed|En färg för varje hastighetsintervall, bredare för snabbare länkar, utifrån hastigheten som varje port rapporterar
+Type|Varje länk får färgen för sin typ
+[element_rule_types]
+ByContainerRuntime|Gruppera containrar efter körmiljö
+ByDeviceType|Gruppera värdar efter enhetstyp
+ByHypervisor|Gruppera virtuella maskiner efter hypervisor
+ByPortOpStatus|Gruppera portar efter driftstatus
+ByServiceCategory|Gruppera tjänster efter kategori
+ByStack|Gruppera containrar som installerats tillsammans som en stack, till exempel Docker Compose eller Podman Compose
+ByTag|Gruppera objekt efter tagg
+ByTrunkPort|Gruppera trunkportar (portar som bär flera VLAN)
+ByVLAN|Gruppera åtkomstportar efter inbyggt VLAN-ID
+[guest_states]
+Paused|Pausad eller vilande vid senaste skanningen
+Restarting|Startade om vid senaste skanningen
+Running|Kördes vid senaste skanningen
+Stopped|Stoppad vid senaste skanningen
+[host_virtualizations]
+Docker|En värd som körs som Docker-container med egen adress på det lokala nätverket
+ESXi|En värd som körs som ESXi-virtuell maskin
+Libvirt|En värd som körs som en libvirt-hanterad KVM-maskin
+NetworkIdentity|En adress och MAC-adress som en annan värd visar på nätverket från ett av sina egna gränssnitt
+Podman|En värd som körs som Podman-container med egen adress på det lokala nätverket
+Proxmox|En värd som körs som Proxmox-maskin eller LXC-container
+VCenter|En värd som körs som en vCenter-hanterad virtuell maskin
+[inspector_sections]
+Application|Applikationen som tjänsten tillhör
+Dependencies|Beroenden som tjänsten ingår i
+DependencySummary|Beroenden med medlemmar både inuti och utanför rutan
+ElementSummary|Vad rutan innehåller, räknat per typ
+Identity|Objektet du valde
+OtherInterfaces|Alla adresser som värden har
+PortBindings|Portar som tjänsten lyssnar på
+Services|Tjänster på värden och på värdarna som den visar eller kör
+[issue_categories]
+Account|Fakturerings- och licensproblem att åtgärda innan de låser appen.
+Credentials|Autentiseringsuppgifter som misslyckades eller som ingen skanning använder.
+Daemons|Tjänster som behöver åtgärdas, uppgraderas eller installeras.
+Devices|Enheter som svarade på en skanning med mindre information än de har.
+Review|Värdar och undernät som andra enheter rapporterade och som behöver bekräftas eller avfärdas.
+Scans|Skanningar som stoppades tidigt eller inte kunde nå en del av nätverket.
+Server|Serverinställningar som installationsguiden rekommenderar.
+[issue_priorities]
+Critical|Något fungerar inte nu: skanningen har stoppats eller kan inte slutföras, eller en betalning misslyckades. Åtgärda detta först.
+Deadline|Något slutar fungera ett känt datum om du inte agerar innan dess.
+Degraded|Något fungerar bara delvis, till exempel skanningar som lämnar delar av nätverket olästa eller en server som licensen inte omfattar.
+Improvement|Inget saknas just nu. Varje punkt utökar det som Scanopy kartlägger.
+Security|Något lämnar servern öppen för angrepp, till exempel ett standardlösenord eller en föråldrad version. Allt fungerar fortfarande.
+[link_speed_tiers]
+Gigabit|Från 1 Gb/s till under 10 Gb/s
+TenGigabit|Från 10 Gb/s till under 25 Gb/s
+TwentyFiveGigabitPlus|25 Gb/s eller snabbare
+UpTo100M|Långsammare än 1 Gb/s
+[permissions]
+Admin|Bestämmer hur organisationen drivs: användare, platser, tjänster och autentiseringsuppgifter
+Member|Håller nätverket dokumenterat: värdar, topologier, skanningar och taggar
+Owner|Ansvarar för organisationens fakturering, licenser och inställningar
+Viewer|Ser nätverket och hanterar sina egna API-nycklar
+[plan_limits]
+non_production_servers|Servrar för förproduktion, test eller återställning, startade med SCANOPY_NON_PRODUCTION=true. De räknas mot sin egen gräns.
+seats|Varje användare i organisationen använder en plats. Bakgrundstjänster och API-nycklar använder inga användarplatser.
+servers|Scanopy-produktionsservrar som licensnyckeln omfattar. Varje container och replika på en databas räknas som en server.
+sites|Platserna där nätverket finns, till exempel ett kontor eller datacenter. Varje plats har egna värdar, tjänster och en egen topologi.
+[product_areas]
+api|Programmatisk åtkomst till dina Scanopy-data
+billing|Betalnings- och inköpsvillkor
+deployment|Sätt att köra Scanopy i din egen miljö
+discovery|Hur Scanopy hittar värdar, tjänster och enheter i nätverket och vilka autentiseringsuppgifter det använder
+inventory|Sökbara poster för alla värdar, VLAN och undernät som identifieringen hittar, med CSV-export
+platform|Taggar, användare och API-nycklar i hela organisationen
+security|Kontroller för inloggning och granskning i organisationen
+support|Sätt att nå Scanopy-teamet
+topology|Diagram över nätverket, arbetslasterna och applikationerna, deras ögonblicksbilder och sätt att dela dem
+[proxmox_guest_types]
+Lxc|LXC-container
+Qemu|Virtuell QEMU-maskin
+[resources]
+Billing|Abonnemanget, betalningssättet och fakturorna
+Credential|Autentiseringsuppgifter som skanningar använder för att nå enheter
+DaemonApiKey|Nycklarna som tjänster autentiserar sig med samt deras installations- och uppgraderingskommandon
+Daemon|Bakgrundstjänster och deras inställningar
+Dependency|Beroenden mellan tjänster
+Discovery|Skanningar, deras scheman och historik
+Host|Värdar, deras gränssnitt, adresser och portar
+License|Självhostade licensnycklar
+Member|Personerna i organisationen och deras väntande inbjudningar
+NewSite|Lägg till en plats i organisationen
+Organization|Organisationens namn och borttagning
+Server|Självhostade servrar konfigurerade med licensnyckeln
+Service|Tjänster och deras bindningar
+Setup|Avfärda valfria steg från konfigurationslistan
+Share|Delningslänkar och inbäddningar
+Site|Platsuppgifter och själva platserna
+Subnet|Undernät
+Tag|Taggar och tagggrupper
+Topology|Topologier och deras ögonblicksbilder
+UserApiKey|API-nycklar du äger
+Vlan|VLAN
+[run_statuses]
+Disabled|Skanningen har ett schema, men det är inaktiverat. Den körs bara när någon startar den.
+Manual|Skanningen körs bara när någon startar den.
+NotOnPlan|Schemalagda skanningar ingår inte i abonnemanget, så skanningen körs bara när någon startar den. Uppgradera för att köra den enligt schemat.
+PlanEnded|Organisationens abonnemang har löpt ut, så skanningen körs bara när någon startar den. Välj ett abonnemang för att köra den enligt schemat.
+Scheduled|Skanningen körs automatiskt enligt sitt schema.
+[save_offers]
+discount|Behåll abonnemanget till lägre pris de närmaste månaderna.
+downgrade|Byt till ett abonnemang med färre funktioner men lägre pris.
+pause|Ta en paus i 30, 60 eller 90 dagar. Vi behåller dina data och återupptar faktureringen när du återkommer.
+[service_virtualizations]
+Docker|Körs i en Docker-container
+Podman|Körs i en Podman-container
+[subnet_create_purposes]
+Record|Behåll det som ett intervall, till exempel ett adressblock som innehåller andra undernät eller ett undernät som ingen tjänst når.
+Scan|Hitta värdarna i undernätet.
+[troubleshooting_checks]
+daemon_firewall|Servern måste kunna nå tjänsten på {daemon_url}. Konfigurera portvidarebefordran om den finns bakom NAT. Kontrollera att brandväggen tillåter inkommande anslutningar på tjänstens port.
+daemon_listening|Kontrollera att tjänstens process körs och lyssnar på den konfigurerade porten:
+daemon_logs|Tjänstens loggar innehåller detaljerad felinformation. Kontrollera loggfilen eller använd dessa kommandon:
+daemon_running|Kör kommandot på tjänstens värddator för att kontrollera om processen är aktiv:
+server_key|Detta skriver ut de första 12 tecknen i nyckeln som servern ser. De ska stämma med början av din nyckel.
+server_logs|Rader om licensen i loggen anger varför varje anslutning misslyckades:
+server_reaches_cloud|Servern ansluter via HTTPS till app.scanopy.net på port 443. Kör detta på serverns värddator:
+server_reaches_daemon|Använd knappen nedan för att testa om servern kan ansluta till tjänsten. Tjänsten måste kunna nås från internet (eller serverns nätverk).
+[use_cases]
+homelab|Ett hemnätverk eller labb
+internal_it|Jag arbetar med IT eller drift på ett företag, en skola eller en offentlig verksamhet
+msp|Jag hanterar nätverk åt andra organisationer
+[views]
+Application|Tjänster per applikation
+L2Physical|Gränssnitt och fysiska länkar mellan värdar
+L3Logical|IP-adresser och anslutningar mellan undernät
+Workloads|Tjänster, virtuella maskiner och containrar per värd
+[warning_remedies]
+CheckTheDevice|Enheten svarade men tillhandahöll mindre än den anger att den har. Inget i Scanopy ändrar det. Agentens SNMP-vy eller VLAN-kontext måste ändras.
+ClearsOnTheNextScan|En avläsning stoppades innan den var klar. Tidigare identifierade värden behölls och en fullständig skanning bör ersätta dem.
+FixInScanopy|En autentiseringsuppgift eller skanningsinställning måste ändras. Nästa skanning läser det som den här inte kunde läsa.
+NothingToDo|Detta gäller för enheten eller dess returnerade data. En ny skanning ändrar det inte.
+ReportABug|Scanopy stötte på ett fel som det inte kunde återhämta sig från. Kopiera tjänstens logg och rapportera det.
+[credential_types]
+DockerProxy|Identifiera Docker-containrar och tjänsterna de exponerar. Ansluter via TCP, valfritt med TLS.
+DockerSocket|Identifiera Docker-containrar och tjänsterna de exponerar. Ansluter via tjänstens lokala socket.
+Gnmi|Identifiera värdens gränssnitt och LLDP-grannar via gNMI (OpenConfig). Ansluter via gRPC. Användarnamn och lösenord skickas som begärandemetadata.
+InstantOnAccount|Identifiera Instant On-switchar, åtkomstpunkter och gateways, deras portar, upplänkarna mellan dem och MAC-adresserna på varje port. Ansluter till Instant On-molnportalen med ett platskonto.
+Libvirt|Identifiera KVM-maskiner som en libvirt-värd kör eller har stoppat och matcha dem mot värdarna som skanningen hittar via deras MAC-adresser. Kör virsh via SSH med en SSH-inloggning.
+PodmanProxy|Identifiera Podman-containrar och tjänsterna de exponerar. Ansluter via TCP, valfritt med TLS.
+PodmanSocket|Identifiera Podman-containrar och tjänsterna de exponerar. Ansluter via tjänstens lokala socket.
+ProxmoxApiToken|Identifiera Proxmox VE-noder och deras virtuella maskiner och LXC-containrar med tillhörande adresser. Ansluter till nodens API via HTTPS med en API-token.
+SnmpCommunity|Identifiera värdens gränssnitt, systemuppgifter och CDP-/LLDP-grannar. Använder SNMPv2c och SNMPv1 för enheter som inte svarar på v2c.
+SnmpV3|Identifiera värdens gränssnitt, systemuppgifter och CDP-/LLDP-grannar. Använder SNMPv3.
+SshKey|En privat nyckel som andra autentiseringsuppgifter använder för inloggning.
+SshPassword|Ett användarnamn och lösenord som andra autentiseringsuppgifter använder för inloggning.
+SshScript|Kör ditt eget skript på en värd och registrera systemuppgifterna och gränssnitten som det rapporterar. Ansluter via SSH med en SSH-inloggning.
+UnifiApiKey|Identifiera UniFi-hanterade switchar, åtkomstpunkter och gateways, deras portar samt LLDP-grannarna och upplänkarna som styrenheten ser. Ansluter med en API-nyckel för styrenheten. Kräver UniFi OS. Den äldre självhostade Network Application stöder inte API-nycklar.
+UnifiLocalAdmin|Identifiera UniFi-hanterade switchar, åtkomstpunkter och gateways, deras portar samt LLDP-grannarna och upplänkarna som styrenheten ser. Ansluter med ett lokalt administratörskonto. Fungerar med alla styrenheter, även den äldre självhostade Network Application.
+WakeOnLan|Väck vilande värdar före skanning så att de identifieras. Skickar ett magic packet via UDP. Tjänsten måste finnas på värdens nätverkssegment, eller så måste routern vidarebefordra riktade broadcastmeddelanden eller reläa paketet.
+[warning_codes]
+ArpSweepTruncated|{cidr} innehåller {subnet_addresses} adresser och ARP-sökningen omfattade de första {addresses_swept}, vilket är det högsta antal som gränsen /{cutoff} tillåter. Värdar utanför hittades därför inte. Sänk gränsen för ARP-skanning på fliken Prestanda för att täcka undernätet.
+ArpSweepUnavailable|{daemon} kunde inte skicka ARP, så skanningen hittade bara värdar där en provad port svarade, registrerade inga MAC-adresser och tog längre tid. ARP kräver root eller rättigheterna NET_RAW och NET_ADMIN, och på Windows med Npcap ARP aktiverat krävs en Npcap-installation.
+ClaimedCapabilityEmpty|{addresses} annonserade {source}, men returnerade inget {group} alls. En enhet som anger detta men sedan inte rapporterar något begränsar vanligtvis vad autentiseringsuppgiften får se genom en SNMP-vy eller en VLAN-kontext som frågan måste ange.
+ClaimedCapabilityReadCutShort|{addresses} annonserade {source} och avläsningen av {group} avslutades utan att returnera något. Varningen Delvis avläsning förkastades eller Delvis avläsning registrerades för samma enhet anger varför den avslutades. Eftersom enheten annonserar detta är det värt att läsa igen i stället för att betrakta det som tomt.
+ClaimedCountReadCutShort|{addresses} rapporterade {source} som {expected}, och avläsningen slutade vid {observed} utan att bli klar. Så stor del av tabellen saknas. Varningen Delvis avläsning förkastades eller Delvis avläsning registrerades för samma enhet anger varför den avslutades. Det som lästes registreras.
+ClaimedCountUnderRead|{addresses} rapporterade {source} som {expected}, men bara {observed} kunde läsas. Det som lästes registreras. Enheten kan rapportera fel antal eller neka autentiseringsuppgiften åtkomst till resten av tabellen.
+ConnectedDeviceDiscovered|{count} enheter som angetts som anslutna till en switchport rapporteras nu också där av identifieringen, som själv ritar länken. Ta bort posten du angav under Portens anslutna enheter.
+ConnectedDeviceNotLearned|{count} enheter som angetts som anslutna till en switchport fanns inte i portens vidarebefordringstabell vid skanningen. Om en enhet flyttats till en annan port, uppdatera eller ta bort den under Portens anslutna enheter. En inaktiv enhet kan försvinna ur tabellen och återkomma vid en senare skanning.
+ConnectedDevicePortDown|{count} enheter som angetts som anslutna till en switchport finns på en port som switchen rapporterar är nere, så inget kan nås via den nu. Om en enhet kopplats ur eller flyttats, uppdatera eller ta bort den under Portens anslutna enheter.
+ConnectionsWithoutProtocolResponse|{declined} adresser i {cidr} slutförde en TCP-anslutning på {ports} men svarade sedan inte på något, så ingen värd registrerades där. Något längs vägen, en brandväggs sessionshjälpare, lastbalanserare eller filtreringsenhet, svarar för adresser utan enheter, och enbart handskakningen kan inte skilja dem åt. Om adresserna har enheter, installera en tjänst på {cidr} för att skanna dem inifrån.
+ContainerSubnetScanned|{cidr} är ett containerbryggnätverk och skanningen provade det över nätverket. Docker- och Podman-identifiering läser samma containrar från körmiljön på några sekunder. Ta bort det från skanningens mål.
+CredentialCollectionFailed|Autentiseringsuppgiften {credential} för {addresses} loggade in men insamlingen misslyckades sedan. ({detail}) Vanligaste orsaken är att uppgiften saknar behörighet att läsa allt.
+CredentialCollectionTimedOut|Autentiseringsuppgiften {credential} för {addresses} loggade in men överskred integrationens tidsgräns på en värd innan insamlingen var klar. ({detail}) Nästa skanning försöker igen.
+CredentialDaemonOsMismatch|Autentiseringsuppgiften {credential} är inställd på att läsa filer på tjänster med {declared}, men {daemon} kör {actual} och hoppade därför över uppgiften. Ändra uppgiftens tjänsteoperativsystem.
+CredentialGateClosed|Autentiseringsuppgiften {credential} för {addresses} provades inte eftersom porten {ports} inte var öppen där. Kontrollera porten som angetts för uppgiften.
+CredentialLoginUnavailable|Autentiseringsuppgiften {credential} använder en SSH-inloggning som inte längre finns eller inte är en inloggning, så ingen tjänst fick den. Välj en inloggning för uppgiften.
+CredentialMalformed|Autentiseringsuppgiften {credential} för {addresses} är ofullständig och kunde inte användas. Ange den igen. ({detail})
+CredentialNeedsNewerDaemon|Autentiseringsuppgiften {credential} {gap}. Det kräver en tjänst nyare än {required}, och {daemon} kör {version}. Uppgradera tjänsten för att använda den.
+CredentialNotThisService|Autentiseringsuppgiften {credential} för {addresses} nådde något som inte är den förväntade tjänsten. Kontrollera porten på uppgiften. ({detail})
+CredentialRejected|Autentiseringsuppgiften {credential} för {addresses} nekades. Kontrollera användarnamnet, lösenordet eller community-strängen. ({detail})
+CredentialTargetNotResponding|Autentiseringsuppgiften {credential} för {addresses} provades inte eftersom inget svarade där under skanningen. Adressen är fel eller värden var offline. Kontrollera uppgiftens mål.
+CredentialTargetNotScanned|Autentiseringsuppgiften {credential} för {addresses} provades inte. Inget undernät som skanningen omfattar innehåller adressen. Rikta uppgiften mot en värd som skanningen når.
+CredentialTimedOut|Autentiseringsuppgiften {credential} för {addresses} fick inget svar innan tidsgränsen. Adressen eller porten är fel, eller tjänsten körs inte på värden. Kontrollera uppgiftens adress och port. ({detail})
+CredentialTlsFailed|Autentiseringsuppgiften {credential} för {addresses} kunde inte förhandla om TLS. Om enheten använder ett självsignerat certifikat, aktivera Godta ogiltiga skanningscertifikat i konfigurationen för {daemon} och starta om den. ({detail})
+CredentialUnreachable|Autentiseringsuppgiften {credential} för {addresses} kunde inte nås. Adressen eller porten är fel, eller tjänsten körs inte på värden. Kontrollera uppgiftens adress och port. ({detail})
+CredentialWithoutTarget|Autentiseringsuppgiften {credential} är inte tilldelad en plats eller värd och ingen identifiering har den som mål, så ingen tjänst får den. Lägg till ett mål för att använda uppgiften.
+DaemonInDesktopVm|{daemon} körs i {vm}:s virtuella maskin och kan därför inte se ARP-, mDNS- eller LLDP-trafik på nätverket. Värdar får inga MAC-adresser eller mDNS-namn och switchar inga LLDP-länkar. Installera en tjänst direkt på datorn, utanför {vm}.
+DcpSweepTimedOut|PROFINET-sökningen efter enheter slutfördes inte inom {seconds} s, så enheter som bara svarar på den saknas i skanningen. Nästa skanning kör sökningen igen. Rapportera ett fel om det upprepas.
+DeepScanConcurrencyReduced|{daemon} har en gräns på {fd_limit} filbeskrivare och djupskannade därför {concurrency} värdar åt gången i stället för {expected_concurrency}, vilket tog längre tid. Höj den hårda gränsen för filbeskrivare för tjänsten och starta om den.
+EqualReachIntegrationsMerged|{addresses} svarade på både {first} och {second}, och båda integrationerna rapporterade en fullständig gränssnittstabell. Scanopy slog ihop dem. På en port som båda beskriver svarade {first} först, så Scanopy använde dess rad och grannar. Det stöds att köra båda.
+FdbResolutionIncomplete|Matchningen av vidarebefordringstabellens poster med en enda MAC-adress mot enheterna de anger stoppades efter {budget_seconds} s, med {interfaces} gränssnitt kvar med en sådan post. Fysisk topologi saknar länkar som skanningen annars skulle ha ritat. Nästa skanning försöker igen. Rapportera ett fel om det upprepas.
+GuestBehindHypervisor|{addresses} körs på {integration} på {bridge}, en brygga utan upplänk där bara {hypervisor} har en adress. Skanningen nådde därför inga portar eller tjänster där. Kör en tjänst på {hypervisor} för att skanna dem.
+GuestIsolated|{addresses} körs på {integration} på {bridge}, en brygga utan upplänk eller hypervisoradress. Ingen tjänst utanför bryggan når dem och de registrerades utan portar eller tjänster. Installera en tjänst på en gäst ansluten till {bridge} för att skanna dem.
+GuestOutsideScan|{addresses} körs på {integration} på adresser som inget undernät i skanningen omfattar, så de registrerades utan portar eller tjänster. Lägg till deras undernät bland skanningens mål.
+IcmpSweepTimedOut|Pingsökningen slutfördes inte inom {seconds} s, så värdar som bara svarar på ping saknas i skanningen. Nästa skanning kör sökningen igen. Rapportera ett fel om det upprepas.
+IcmpSweepTruncated|Pingsökningen stoppades efter {addresses_pinged} adresser, det högsta antal som gränsen för ARP-skanning /{cutoff} tillåter. Därför pingades inte hela {cidrs} och värdar som bara svarar på ping hittades inte. Sänk gränsen för ARP-skanning på fliken Prestanda.
+IcmpSweepUnavailable|{daemon} kunde inte öppna en rå ICMP-socket, vilket kräver root eller rättigheten NET_RAW. Värdar som bara svarar på ping hittades därför inte.
+IntegrationWithoutCredential|Skanningar hittade {integration} på {count} värdar och ingen autentiseringsuppgift för {integration} har anslutit till dem. Skapa en för värdarna för att {discovers}.
+InterfaceDetailsCutShort|{addresses} returnerade alla SNMP-gränssnitt, men avläsningen av deras detaljer stoppades halvvägs, så vissa beskrivningar eller hastigheter kan vara tomma.
+InterfaceFilterMatchedNothing|Gränssnitten i konfigurationen för {daemon} är satta till {filters} och värden har {interfaces}, så tjänsten hittade inget eget undernät att skanna. Ange namn från listan eller töm inställningen och starta om tjänsten.
+InterfaceSetCutShort|SNMP-listan över gränssnitt från {addresses} stoppades halvvägs, så vissa gränssnitt saknas.
+LldpLocalPortDroppedReadCutShort|{addresses} rapporterade LLDP-grannar på en lokal port som inte matchar något gränssnitt på enheten ({dropped} av {total}), så de förkastas och inga länkar ritas. Enheterna ser då ut att sakna LLDP-grannar. Avläsningen av deras egen portnumrering slutfördes inte, så numren kunde inte matchas. Varningen Delvis avläsning förkastades eller Delvis avläsning registrerades för samma enhet anger vilken tabell som stoppades och varför. En fullständig skanning kan placera grannarna.
+LldpLocalPortDropped|{addresses} rapporterade LLDP-grannar på en lokal port som inte matchar något gränssnitt på enheten ({dropped} av {total}), så de förkastas och inga länkar ritas. Enheterna ser då ut att sakna LLDP-grannar. Det betyder oftast att switchen numrerar LLDP-portarna separat från gränssnitten eller inte svarade för LLDP-porttabellen.
+LldpLocalPortMisplaced|{addresses} rapporterade LLDP-grannar vars lokala port inte kunde identifieras men matchar ett gränssnittsnummer ({misplaced} totalt), så de ritas vid en port som kanske inte är rätt.
+LldpNeighbourAmbiguous|LLDP-/CDP-grannar annonserar en identifierare som flera värdar på platsen har ({count} totalt), så ingen länk ritas till någon av dem. Om värdarna är en enhet som registrerats två gånger, slå ihop dem så löses länken. Om de är separata enheter delar de en standardidentifierare som sysName, och ingen länk ritas förrän en av dem annonserar en annan.
+LldpNeighbourNotFound|LLDP-/CDP-grannar anger enheter som inte identifierats på platsen ({count} totalt), så inga länkar ritas. Det är väntat när andra änden är en slutpunkt eller ohanterad enhet. Om enheten borde ha skannats är identifieraren som den annonserar inte en som platsen har.
+LldpPortAmbiguous|LLDP-/CDP-grannar matchades mot en enhet men flera av dess portar matchar annonserat port-ID ({count} totalt). Ingen identifieras, så Fysisk topologi ritar en streckad länk på enhetsnivå i stället för en mellan portar.
+LldpPortNoStrategy|LLDP-/CDP-grannar matchades mot en enhet men annonserar ett port-ID av en undertyp som saknar uppslagsmetod ({count} totalt). Fysisk topologi ritar därför en streckad länk på enhetsnivå i stället för mellan portar.
+LldpPortNotFound|LLDP-/CDP-grannar matchades mot en enhet men ingen port på den matchar annonserat port-ID ({count} totalt). Fysisk topologi ritar därför en streckad länk på enhetsnivå i stället för mellan portar.
+MalformedNeighboursGhostRows|{addresses} rapporterade grannposter utan identifieraren som krävs för att matcha andra änden ({discarded} totalt), så {consequence}. Raderna fanns bara i kolumnerna som beskriver grannen, aldrig i den som identifierar den, så ingen identifierare gick förlorad. Omskanning ändrar inte detta.
+MalformedNeighboursIncompleteRecords|{addresses} rapporterade grannposter utan identifieraren som krävs för att matcha andra änden ({discarded} totalt), så {consequence}. Grannarna listades men ingen identifierare angavs för dem. Avläsningen slutfördes, så omskanning ändrar inte detta.
+MalformedNeighboursUnexpectedType|{addresses} rapporterade grannposter utan identifieraren som krävs för att matcha andra änden ({discarded} totalt), så {consequence}. Identifieringskolumnen returnerade ett värde av en typ som den inte kan innehålla. Omskanning ändrar inte detta.
+MalformedNeighboursUnreadableIndex|{addresses} rapporterade grannposter utan identifieraren som krävs för att matcha andra änden ({discarded} totalt), så {consequence}. Deras position i grannskapstabellen kunde inte läsas, så de kunde inte kopplas till en lokal port. Omskanning ändrar inte detta.
+MalformedNeighboursWalkCutShort|{addresses} rapporterade grannposter utan identifieraren som krävs för att matcha andra änden ({discarded} totalt), så {consequence}. Avläsningen av kolumnen som identifierar andra änden stoppades innan den var klar. Poster­na kan återkomma vid nästa fullständiga skanning.
+NeighbourResolutionIncomplete|Matchningen av LLDP-/CDP-grannar mot enheterna och portarna de anger stoppades efter {budget_seconds} s, med {neighbours} gränssnitt som fortfarande annonserar en granne på platsen. Fysisk topologi saknar länkar som skanningen annars skulle ha ritat, och nästa skanning gör om matchningen. Rapportera ett fel om det upprepas.
+OutdatedDaemonFormat|Tjänsten som körde skanningen använder {daemon_version}. Uppgradera den.
+PortScanDescriptorsExhausted|Portskanningen fick slut på filbeskrivare och minskade sin gruppstorlek {reductions} gånger, ner till {lowest_batch_size} portar åt gången. Portar som provades då returnerade inget resultat, så öppna portar kan saknas på värdarna i skanningen. Höj tjänstens hårda gräns för filbeskrivare och starta om den.
+ProvisionalSubnetInferred|{count} undernät på platsen har ett intervall som Scanopy antagit i stället för att läsa, eftersom enheter rapporterade adresser i dem som inget skannat objekt har. Ingen annonserar nätmasken, så intervallet runt en adress är en konvention. Bekräfta eller korrigera det på undernätet. Ingen tjänst har ett gränssnitt mot dessa intervall och de rapporteras vid varje skanning tills de bekräftas.
+ReverseDnsTimedOut|{count} omvända DNS-uppslagningar fick inget svar i tid från DNS-resolvern som tjänstens värddator använder, så värdarna saknar DNS-värdnamn i skanningen.
+ScanTimeLimitWithEstimate|Skanningen nådde tidsgränsen ({hours} h). {hosts_not_scanned} värdar skannades inte (~{minutes_remaining} min uppskattat arbete återstår). Höj maximal identifieringstid på skanningens flik Prestanda.
+ScanTimeLimit|Skanningen nådde tidsgränsen ({hours} h). {hosts_not_scanned} värdar skannades inte. Höj maximal identifieringstid på skanningens flik Prestanda.
+SessionStuckDaemonRestarted|Skanningen slutade svara under {phase}. Tjänsten startade om för att återhämta sig. Rapportera detta på GitHub med tjänstens logg.
+SnmpCollectedNothing|{addresses} svarade på SNMP-sonden men returnerade inga gränssnitt, grannar, adresser eller vidarebefordringsdata alls. {failures}
+SnmpWalkBridgeMibAbsent|{addresses} svarade inte för {groups}, som dessa switchar ofta inte implementerar. Deras MAC-adresstabell och VLAN-medlemskap kan inte läsas via SNMP.
+SnmpWalkDesynchronised|{addresses} svarade osynkroniserat med frågan för {groups}, vilket vanligen betyder att agenten är belastad. Tidigare identifierade värden behölls och uppdateras vid nästa fullständiga skanning.
+SnmpWalkEntryCap|{addresses} har fler {groups} än en skanning läser. Insamlingen slutar vid {limit} poster per tabell, så resten lästes inte. Registrerade data är korrekta så långt de sträcker sig.
+SnmpWalkFailed|Avläsningen av {groups} från {addresses} returnerade inget. Den sista begäran {cause} efter nya försök. Tidigare värden behålls tills en skanning läser dem.
+SnmpWalkNoAnswer|{addresses} returnerade inga data för {groups}, vilket oftast betyder att SNMP-vyn för uppgiftens community eller användare utelämnar tabellerna. Tidigare värden behålls tills en skanning läser dem.
+SnmpWalkPartialDiscarded|{addresses} slutförde inte rapporteringen av {groups}, så det som besvarades registrerades inte. En delvis avläsning kan inte skilja ett borttaget värde från ett som inte nåddes. Tidigare identifierade värden behölls och uppdateras vid nästa fullständiga skanning.
+SnmpWalkPartialRecorded|{addresses} slutförde inte rapporteringen av {groups}, så det som lästes registrerades och resten uppdateras vid nästa fullständiga skanning.
+SnmpWalkUnsupported|{addresses} implementerar inte {groups} via SNMP, så det kan inte läsas från enheten alls. Tidigare identifierade värden behölls.
+SubnetProbedWithoutInterface|Skanningen lade ungefär {minutes} minuter på {addresses} adresser i {cidr} som saknar innehåll. Tjänsten har inget gränssnitt på undernätet och provade därför varje adress via TCP. En tjänst på undernätet söker av det med ARP på några sekunder. Begränsa målet till delen med värdar eller ta bort det från skanningens mål.
+SubnetTooLargeToScan|Skanningen hoppade över {cidr} eftersom det innehåller {addresses} adresser, för många för att skanna en i taget. Skanna en del genom att lägga till intervallet med värdar bland skanningens mål.
+UnconfirmedHostInferred|{count} värdar på platsen är bara kända för att en annan enhet rapporterat dem. En LLDP-/CDP-granne annonserade dem eller en switch lärde sig deras MAC-adress på en port. Ingen skanning har nått dem. Bekräfta och namnge, slå ihop eller avfärda var och en på värden. De rapporteras vid varje skanning tills de bekräftats.
+Unknown|{detail}
+VlanPortsUnresolved|{addresses} listade VLAN-medlemmar som inte matchar något gränssnitt på enheten ({unresolved} totalt), så dessa medlemmar saknar VLAN-medlemskap. De är länkaggregeringsgrupper eller portnamn som saknas i enhetens porttabell. Alla andra portar på enheten har sina VLAN.
+VlanRecordingFailed|VLAN som rapporterades av {addresses} kunde inte sparas, så VLAN-medlemskap saknas på deras gränssnitt. Enheterna svarade korrekt men det gick inte att spara resultatet. Nästa skanning försöker igen. Rapportera ett fel om det upprepas.
+WarningsTruncated|Ytterligare {elided} varningar från skanningen registrerades inte eftersom de var fler än skanningsposten rymmer. En senare skanning med färre varningar registrerar dem.
