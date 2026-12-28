@@ -23506,5 +23506,593 @@
     "readback": {
       "other": "När du skapar en underklass till en egen ``Form``-klass innehåller underklassen alla fält från den eller de överordnade klasserna, följda av fälten som du definierar i underklassen."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2baa2c630df5ab27e182c3007dacb52f:l:sv",
+    "source": {
+      "other": "The corresponding ``<label>`` tags around the labels. An HTML ``<label>`` tag designates which label text is associated with which form element. This small enhancement makes forms more usable and more accessible to assistive devices. It's always a good idea to use ``<label>`` tags."
+    },
+    "old": {
+      "other": "Motsvarande ``<label>``-taggar runt etiketterna. En HTML-tagg ``<label>`` anger vilken etikettens text som hör till vilket formulärelement. Det gör formulären lättare att använda och mer tillgängliga för hjälpmedel. Det är alltid en god idé att använda ``<label>``-taggar."
+    },
+    "readback": {
+      "other": "Motsvarande ``<label>``-taggar runt etiketterna. En HTML-tagg av typen ``<label>`` anger vilken etiketttext som hör till vilket formulärelement. Det gör formulären lättare att använda och mer tillgängliga för hjälpmedel. Det är alltid en god idé att använda ``<label>``-taggar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ddfcd8bc717c44236e89debe875e859:l:sv",
+    "source": {
+      "other": "When you create a ``Form`` class, the most important part is defining the fields of the form. Each field has custom validation logic, along with a few other hooks."
+    },
+    "old": {
+      "other": "När du skapar en ``Form``-klass är den viktigaste delen att definiera fälten i formuläret. Varje fält har en anpassad valideringslogik, tillsammans med några andra hooks."
+    },
+    "readback": {
+      "other": "När du skapar en ``Form``-klass är det viktigast att definiera formulärets fält. Varje fält har egen valideringslogik och några andra anropspunkter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5db0ee63e01eb1e160d99118e0402e9d:l:sv",
+    "source": {
+      "other": "Although the primary way you'll use ``Field`` classes is in ``Form`` classes, you can also instantiate them and use them directly to get a better idea of how they work. Each ``Field`` instance has a ``clean()`` method, which takes a single argument and either raises a ``django.core.exceptions.ValidationError`` exception or returns the clean value:"
+    },
+    "old": {
+      "other": "Även om det primära sättet du kommer att använda ``Field``-klasser är i ``Form``-klasser, kan du också instansiera dem och använda dem direkt för att få en bättre uppfattning om hur de fungerar. Varje ``Field``-instans har en ``clean()``-metod, som tar ett enda argument och antingen ger upphov till ett ``django.core.exceptions.ValidationError``-undantag eller returnerar det rena värdet:"
+    },
+    "readback": {
+      "other": "Även om du främst använder ``Field``-klasser i ``Form``-klasser kan du också instansiera och använda dem direkt för att få en bättre bild av hur de fungerar. Varje ``Field``-instans har en ``clean()``-metod som tar ett enda argument och antingen utlöser ett ``django.core.exceptions.ValidationError``-undantag eller returnerar det rensade värdet:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d8a066355ed51fd190c49ce3a93c43a6:l:sv",
+    "source": {
+      "other": "Each ``Field`` class constructor takes at least these arguments. Some ``Field`` classes take additional, field-specific arguments, but the following should *always* be accepted:"
+    },
+    "old": {
+      "other": "Varje ``Field``-klass konstruktör tar minst dessa argument. Vissa ``Field``-klasser tar ytterligare fältspecifika argument, men följande bör *alltid* accepteras:"
+    },
+    "readback": {
+      "other": "Konstruktorn för varje ``Field``-klass tar minst dessa argument. Vissa ``Field``-klasser tar ytterligare fältspecifika argument, men följande bör *alltid* accepteras:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f6433c7174544f9cf6fb9ff276cc53f9:l:sv",
+    "source": {
+      "other": "By default, each ``Field`` class assumes the value is required, so if you pass an empty value -- either ``None`` or the empty string (``\"\"``) -- then ``clean()`` will raise a ``ValidationError`` exception:"
+    },
+    "old": {
+      "other": "Som standard antar varje ``Field``-klass att värdet är obligatoriskt, så om du skickar ett tomt värde - antingen ``None`` eller den tomma strängen (``\"\"``) - kommer ``clean()`` att ge upphov till ett ``ValidationError`` undantag:"
+    },
+    "readback": {
+      "other": "Som standard antar varje ``Field``-klass att värdet är obligatoriskt. Om du skickar ett tomt värde, antingen ``None`` eller den tomma strängen (``\"\"``), utlöser därför ``clean()`` ett ``ValidationError``-undantag:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5bb36904d01b4120b6be791bea1e0403:l:sv",
+    "source": {
+      "other": "If a ``Field`` has ``required=False`` and you pass ``clean()`` an empty value, then ``clean()`` will return a *normalized* empty value rather than raising ``ValidationError``. For ``CharField``, this will return :attr:`~CharField.empty_value` which defaults to an empty string. For other ``Field`` classes, it might be ``None``. (This varies from field to field.)"
+    },
+    "old": {
+      "other": "Om en ``Field`` har ``required=False`` och du ger ``clean()`` ett tomt värde, så kommer ``clean()`` att returnera ett *normaliserat* tomt värde istället för att ge upphov till ``ValidationError``. För ``CharField`` kommer detta att returnera :attr:`~CharField.empty_value` som standard är en tom sträng. För andra klasser av ``Field`` kan det vara ``None``. (Detta varierar från fält till fält.)"
+    },
+    "readback": {
+      "other": "Om en ``Field`` har ``required=False`` och du ger ``clean()`` ett tomt värde returnerar metoden ett *normaliserat* tomt värde i stället för att utlösa ``ValidationError``. För ``CharField`` returneras :attr:`~CharField.empty_value`, som normalt är en tom sträng. För andra ``Field``-klasser kan värdet vara ``None``. (Det varierar mellan fälttyperna.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22f855d8732f8edf5c3fc8cde85fb3da:l:sv",
+    "source": {
+      "other": "Widgets of required form fields have the ``required`` HTML attribute. Set the :attr:`Form.use_required_attribute` attribute to ``False`` to disable it. The ``required`` attribute isn't included on forms of formsets because the browser validation may not be correct when adding and deleting formsets."
+    },
+    "old": {
+      "other": "Widgets för obligatoriska formulärfält har HTML-attributet ``required``. Ställ in attributet :attr:`Form.use_required_attribute` till ``False`` för att inaktivera det. Attributet ``required`` ingår inte i formulär för formuläruppsättningar eftersom webbläsarens validering kanske inte är korrekt när formuläruppsättningar läggs till och tas bort."
+    },
+    "readback": {
+      "other": "Widgetar för obligatoriska formulärfält har HTML-attributet ``required``. Sätt :attr:`Form.use_required_attribute` till ``False`` för att inaktivera det. Attributet ``required`` tas inte med i formulär i formuläruppsättningar, eftersom webbläsarens validering kan bli fel när formulär läggs till eller tas bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9a9e482470c33fc7363167198646e72:l:sv",
+    "source": {
+      "other": "``label``"
+    },
+    "old": {
+      "other": "``etikett``"
+    },
+    "readback": {
+      "other": "``label``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:906a0536a8040cde8abd1b8547873704:l:sv",
+    "source": {
+      "other": "The ``label`` argument lets you specify the \"human-friendly\" label for this field. This is used when the ``Field`` is displayed in a ``Form``."
+    },
+    "old": {
+      "other": "Med argumentet ``label`` kan du ange en lättläst etikett för fältet. Den används när ``Field`` visas i en ``Form``."
+    },
+    "readback": {
+      "other": "Med argumentet ``label`` kan du ange en användarvänlig etikett för fältet. Den används när ``Field`` visas i en ``Form``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2e416b99504e5ea81a111cf526bb136:l:sv",
+    "source": {
+      "other": "As explained in :ref:`ref-forms-api-outputting-html`, the default label for a ``Field`` is generated from the field name by converting all underscores to spaces and upper-casing the first letter. Specify a string for ``label`` if that default behavior doesn't result in an adequate label. Use an empty string (``\"\"``) to hide the label."
+    },
+    "old": {
+      "other": "Som förklaras i :ref:`ref-forms-api-outputting-html` skapas standardetiketten för ett ``Field`` från fältnamnet genom att ersätta alla understreck med blanksteg och göra första bokstaven versal. Ange en sträng för ``label`` om detta standardbeteende inte ger en tillräcklig etikett. Använd en tom sträng (``\"\"``) för att dölja etiketten."
+    },
+    "readback": {
+      "other": "Som beskrivs i :ref:`ref-forms-api-outputting-html` skapas standardetiketten för ett ``Field`` från fältnamnet genom att ersätta alla understreck med blanksteg och göra första bokstaven till versal. Ange en sträng för ``label`` om standardbeteendet inte ger en lämplig etikett. Använd en tom sträng (``\"\"``) för att dölja etiketten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc3f6dede11d63efd1c6aa7ddf4e22cd:l:sv",
+    "source": {
+      "other": "The ``initial`` argument lets you specify the initial value to use when rendering this ``Field`` in an unbound ``Form``."
+    },
+    "old": {
+      "other": "Med argumentet ``initial`` kan du ange det initiala värde som ska användas när detta ``Field`` återges i ett obundet ``Form``."
+    },
+    "readback": {
+      "other": "Med argumentet ``initial`` kan du ange det startvärde som ska användas när detta ``Field`` återges i en obunden ``Form``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4b9c4ce3d71305832f837d42e077340c:l:sv",
+    "source": {
+      "other": "To specify dynamic initial data, see the :attr:`Form.initial` parameter."
+    },
+    "old": {
+      "other": "För att ange dynamiska initialdata, se parametern :attr:`Form.initial`."
+    },
+    "readback": {
+      "other": "För att ange dynamiska startvärden, se parametern :attr:`Form.initial`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aa65c3118778a5a60d4193138a1fe0cd:l:sv",
+    "source": {
+      "other": "Also note that ``initial`` values are *not* used as \"fallback\" data in validation if a particular field's value is not given. ``initial`` values are *only* intended for initial form display:"
+    },
+    "old": {
+      "other": "Observera också att \"initiala\" värden *inte* används som \"fallback\"-data vid validering om värdet för ett visst fält inte anges. ``initial``-värden är *endast* avsedda för initial visning av formuläret:"
+    },
+    "readback": {
+      "other": "Observera också att ``initial``-värden *inte* används som reservvärden vid validering om värdet för ett visst fält saknas. De är *endast* avsedda för att visa formuläret första gången:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4a4fbdd0b8ee86b33a98adefa59a4b42:l:sv",
+    "source": {
+      "other": "Like the model field's :attr:`~django.db.models.Field.help_text`, this value isn't HTML-escaped in automatically-generated forms."
+    },
+    "old": {
+      "other": "Precis som modellfältets :attr:`~django.db.models.Field.help_text` HTML-escapas inte detta värde i automatiskt genererade formulär."
+    },
+    "readback": {
+      "other": "Precis som för modellfältets :attr:`~django.db.models.Field.help_text` HTML-specialkodas inte detta värde i automatiskt genererade formulär."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:efbc314ef44a28cfc6f890f4ebf12982:l:sv",
+    "source": {
+      "other": "When adding a custom ``aria-describedby`` attribute, make sure to also include the ``id`` of the ``help_text`` element (if used) in the desired order. For screen reader users, descriptions will be read in their order of appearance inside ``aria-describedby``:"
+    },
+    "old": {
+      "other": "När du lägger till ett anpassat ``aria-describedby``-attribut, se till att även inkludera ``id`` för ``help_text``-elementet (om det används) i önskad ordning. För användare av skärmläsare kommer beskrivningarna att läsas i den ordning de förekommer i ``aria-describedby``:"
+    },
+    "readback": {
+      "other": "När du lägger till ett eget ``aria-describedby``-attribut ska du se till att även inkludera ``id`` för ``help_text``-elementet (om det används) i önskad ordning. För skärmläsaranvändare läses beskrivningarna i den ordning de förekommer i ``aria-describedby``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2af32910c220b0c97d846f8ed1cb3c5c:l:sv",
+    "source": {
+      "other": "See the :doc:`validators documentation </ref/validators>` for more information."
+    },
+    "old": {
+      "other": "Se :doc:`validators dokumentation </ref/validators>` för mer information."
+    },
+    "readback": {
+      "other": "Se :doc:`dokumentationen om validerare </ref/validators>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:09e2dbb667e2a02c37b29bf5f62f5255:l:sv",
+    "source": {
+      "other": "The ``localize`` argument enables the localization of form data input, as well as the rendered output."
+    },
+    "old": {
+      "other": "Argumentet ``localize`` gör det möjligt att lokalisera inmatning av formulärdata samt den renderade utdata."
+    },
+    "readback": {
+      "other": "Argumentet ``localize`` aktiverar lokalisering av både inmatade formulärdata och renderad utdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1d2c87b5c724eefea3aea587e2986932:l:sv",
+    "source": {
+      "other": "See the :doc:`format localization documentation </topics/i18n/formatting>` for more information."
+    },
+    "old": {
+      "other": "Se :doc:`format localization documentation </topics/i18n/formatting>` för mer information."
+    },
+    "readback": {
+      "other": "Se :doc:`dokumentationen om formatlokalisering </topics/i18n/formatting>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6b8d9aabc3a8cb418b900fc31b4f2c4e:l:sv",
+    "source": {
+      "other": "The ``template_name`` argument allows a custom template to be used when the field is rendered with :meth:`~django.forms.BoundField.as_field_group`. By default this value is set to ``\"django/forms/field.html\"``. Can be changed per field by overriding this attribute or more generally by overriding the default template, see also :ref:`overriding-built-in-field-templates`."
+    },
+    "old": {
+      "other": "Argumentet ``template_name`` tillåter en anpassad mall som ska användas när fältet återges med :meth:`~django.forms.BoundField.as_field_group`. Som standard är detta värde inställt på ``\"django/forms/field.html\"``. Kan ändras per fält genom att åsidosätta detta attribut eller mer allmänt genom att åsidosätta standardmallen, se även :ref:`overriding-built-in-field-templates`."
+    },
+    "readback": {
+      "other": "Med argumentet ``template_name`` kan en egen mall användas när fältet återges med :meth:`~django.forms.BoundField.as_field_group`. Standardvärdet är ``\"django/forms/field.html\"``. Du kan ändra det per fält genom att åsidosätta attributet eller mer generellt genom att åsidosätta standardmallen. Se även :ref:`overriding-built-in-field-templates`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:871ca8b9f40a1142f2ad0437e1bdbd8c:l:sv",
+    "source": {
+      "other": "See the :class:`Form.has_changed` documentation for more information."
+    },
+    "old": {
+      "other": "Se dokumentationen för :class:`Form.has_changed` för mer information."
+    },
+    "readback": {
+      "other": "Se dokumentationen för :class:`Form.has_changed` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:36b36434df9d54e98ad5dc8465a1ef6f:l:sv",
+    "source": {
+      "other": "Naturally, the ``forms`` library comes with a set of ``Field`` classes that represent common validation needs. This section documents each built-in field."
+    },
+    "old": {
+      "other": "Biblioteket ``forms`` levereras naturligtvis med en uppsättning ``Field``-klasser som representerar vanliga valideringsbehov. Detta avsnitt dokumenterar varje inbyggt fält."
+    },
+    "readback": {
+      "other": "Biblioteket ``forms`` innehåller en uppsättning ``Field``-klasser för vanliga valideringsbehov. I det här avsnittet beskrivs varje inbyggt fält."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2a1aee3cb1dbdc06dd325c5ef53aa74b:l:sv",
+    "source": {
+      "other": "Since all ``Field`` subclasses have ``required=True`` by default, the validation condition here is important. If you want to include a boolean in your form that can be either ``True`` or ``False`` (e.g. a checked or unchecked checkbox), you must remember to pass in ``required=False`` when creating the ``BooleanField``."
+    },
+    "old": {
+      "other": "Eftersom alla underklasser till ``Field`` har ``required=True`` som standard, är valideringsvillkoret här viktigt. Om du vill inkludera en boolean i ditt formulär som kan vara antingen ``True`` eller ``False`` (t.ex. en markerad eller avmarkerad kryssruta), måste du komma ihåg att skicka in ``required=False`` när du skapar ``BooleanField``."
+    },
+    "readback": {
+      "other": "Eftersom alla underklasser till ``Field`` har ``required=True`` som standard är valideringsvillkoret här viktigt. Om du vill ha ett booleskt värde i formuläret som kan vara antingen ``True`` eller ``False`` (till exempel en markerad eller omarkerad kryssruta) måste du komma ihåg att skicka ``required=False`` när du skapar ett ``BooleanField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c3df15934918640df514c0fd9d580199:l:sv",
+    "source": {
+      "other": "If provided, these arguments ensure that the string is at most or at least the given length."
+    },
+    "old": {
+      "other": "Om dessa argument anges säkerställer de att strängen är högst eller minst den angivna längden."
+    },
+    "readback": {
+      "other": "Om dessa argument anges säkerställer de att strängen är högst eller minst så lång som det angivna värdet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:81ee79fd08fee8cc937ff6742ad85fd5:l:sv",
+    "source": {
+      "other": "If ``True`` (default), the value will be stripped of leading and trailing whitespace."
+    },
+    "old": {
+      "other": "Om ``True`` (standard), kommer värdet att rensas från inledande och efterföljande blanksteg."
+    },
+    "readback": {
+      "other": "Om ``True`` (standard) tas inledande och avslutande blanktecken bort från värdet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ceeeab6781dd449cee94c20103915f8:l:sv",
+    "source": {
+      "other": "Error message keys: ``required``, ``invalid_choice``"
+    },
+    "old": {
+      "other": "Nycklar för felmeddelanden: ``krävs``, ``invalid_choice``"
+    },
+    "readback": {
+      "other": "Nycklar för felmeddelanden: ``required``, ``invalid_choice``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e293cf6b3407057a41459ea70fd29539:l:sv",
+    "source": {
+      "other": "Either an :term:`iterable` of 2-tuples to use as choices for this field, :ref:`enumeration type <field-choices-enum-types>`, or a callable that returns such an iterable. This argument accepts the same formats as the ``choices`` argument to a model field. See the :ref:`model field reference documentation on choices <field-choices>` for more details. If the argument is a callable, it is evaluated each time the field's form is initialized, in addition to during rendering. Defaults to an empty list."
+    },
+    "old": {
+      "other": "Antingen en :term:`iterabel` av 2-tuples att använda som val för detta fält, :ref:`enumerationstyp <field-choices-enum-types>`, eller en callable som returnerar en sådan iterabel. Detta argument accepterar samma format som argumentet ``choices`` till ett modellfält. Se :ref:`modellfältets referensdokumentation om choices <field-choices>` för mer information. Om argumentet är en callable utvärderas det varje gång fältets form initieras, förutom under rendering. Standardvärdet är en tom lista."
+    },
+    "readback": {
+      "other": "Antingen en :term:`iterable` med 2-tupler som ska användas som alternativ för fältet, en :ref:`uppräkningstyp <field-choices-enum-types>` eller ett anropbart objekt som returnerar en sådan iterabel. Argumentet accepterar samma format som argumentet ``choices`` till ett modellfält. Se :ref:`referensdokumentationen om modellfältets choices <field-choices>` för mer information. Om argumentet är anropbart utvärderas det varje gång fältets formulär initieras och även vid rendering. Standardvärdet är en tom lista."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f35d6250839a8b06f6f2931fd3738e23:l:sv",
+    "source": {
+      "other": "This field normalizes choices to strings, so if choices are required in other data types, such as integers or booleans, consider using :class:`TypedChoiceField` instead."
+    },
+    "old": {
+      "other": "Det här fältet normaliserar val till strängar, så om val krävs i andra datatyper, t.ex. heltal eller booleaner, bör du överväga att använda :class:`TypedChoiceField` i stället."
+    },
+    "readback": {
+      "other": "Fältet normaliserar alternativen till strängar. Om du behöver alternativ med andra datatyper, som heltal eller booleska värden, kan du i stället använda :class:`TypedChoiceField`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c8c6020ed0af81f202c8002f3c003ef:l:sv",
+    "source": {
+      "other": "Validates that the given value is either a ``datetime.date``, ``datetime.datetime`` or string formatted in a particular date format."
+    },
+    "old": {
+      "other": "Validerar att det angivna värdet är antingen ett ``datetime.date``, ``datetime.datetime`` eller en sträng formaterad i ett visst datumformat."
+    },
+    "readback": {
+      "other": "Validerar att det angivna värdet är antingen ett ``datetime.date``- eller ``datetime.datetime``-objekt eller en sträng i ett visst datumformat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:23eae91c5e78c8a5355a525311b2b1ed:l:sv",
+    "source": {
+      "other": "If no ``input_formats`` argument is provided, the default input formats are taken from the active locale format ``DATE_INPUT_FORMATS`` key, or from :setting:`DATE_INPUT_FORMATS` if localization is disabled. See also :doc:`format localization </topics/i18n/formatting>`."
+    },
+    "old": {
+      "other": "Om inget ``input_formats``-argument anges hämtas standardinmatningsformaten från det aktiva lokala formatet ``DATE_INPUT_FORMATS``, eller från :setting:`DATE_INPUT_FORMATS` om lokalisering är inaktiverad. Se även :doc:`format localization </topics/i18n/formatting>`."
+    },
+    "readback": {
+      "other": "Om inget ``input_formats``-argument anges hämtas standardformaten för indata från det aktiva språkets formatnyckel ``DATE_INPUT_FORMATS`` eller från :setting:`DATE_INPUT_FORMATS` om lokalisering är inaktiverad. Se även :doc:`formatlokalisering </topics/i18n/formatting>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7fe832bde6dae106d30d36c167d7dd0b:l:sv",
+    "source": {
+      "other": "Validates that the given value is either a ``datetime.datetime``, ``datetime.date`` or string formatted in a particular datetime format."
+    },
+    "old": {
+      "other": "Validerar att det angivna värdet är antingen en ``datetime.datetime``, ``datetime.date`` eller en sträng formaterad i ett visst datetime-format."
+    },
+    "readback": {
+      "other": "Validerar att det angivna värdet är antingen ett ``datetime.datetime``- eller ``datetime.date``-objekt eller en sträng i ett visst datum- och tidsformat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d8bbb6193220aec1ff9934987ddfeba2:l:sv",
+    "source": {
+      "other": "The field always accepts strings in ISO 8601 formatted dates or similar recognized by :func:`~django.utils.dateparse.parse_datetime`. Some examples are:"
+    },
+    "old": {
+      "other": "Fältet accepterar alltid strängar i ISO 8601-formaterade datum eller liknande som känns igen av :func:`~django.utils.dateparse.parse_datetime`. Några exempel är:"
+    },
+    "readback": {
+      "other": "Fältet accepterar alltid strängar med datum i ISO 8601-format eller liknande format som känns igen av :func:`~django.utils.dateparse.parse_datetime`. Några exempel är:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b944dc88cf6d30d6cb61d82135f3efff:l:sv",
+    "source": {
+      "other": "If no ``input_formats`` argument is provided, the default input formats are taken from the active locale format ``DATETIME_INPUT_FORMATS`` and ``DATE_INPUT_FORMATS`` keys, or from :setting:`DATETIME_INPUT_FORMATS` and :setting:`DATE_INPUT_FORMATS` if localization is disabled. See also :doc:`format localization </topics/i18n/formatting>`."
+    },
+    "old": {
+      "other": "Om inget ``input_formats``-argument anges hämtas standardformaten för indata från det aktiva språkets formatnycklar ``DATETIME_INPUT_FORMATS`` och ``DATE_INPUT_FORMATS``, eller från :setting:`DATETIME_INPUT_FORMATS` och :setting:`DATE_INPUT_FORMATS` om lokalisering är inaktiverad. Se även :doc:`lokalisering av format </topics/i18n/formatting>`."
+    },
+    "readback": {
+      "other": "Om inget ``input_formats``-argument anges hämtas standardformaten för indata från det aktiva språkets formatnycklar ``DATETIME_INPUT_FORMATS`` och ``DATE_INPUT_FORMATS``, eller från :setting:`DATETIME_INPUT_FORMATS` och :setting:`DATE_INPUT_FORMATS` om lokalisering är inaktiverad. Se även :doc:`formatlokalisering </topics/i18n/formatting>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:961650aa2aaaaf40f564abdbcabf4185:l:sv",
+    "source": {
+      "other": "Validates that the given value is a decimal. Uses :class:`~django.core.validators.MaxValueValidator` and :class:`~django.core.validators.MinValueValidator` if ``max_value`` and ``min_value`` are provided. Uses :class:`~django.core.validators.StepValueValidator` if ``step_size`` is provided. Leading and trailing whitespace is ignored."
+    },
+    "old": {
+      "other": "Validerar att det angivna värdet är en decimal. Använder :class:`~django.core.validators.MaxValueValidator` och :class:`~django.core.validators.MinValueValidator` om ``max_value`` och ``min_value`` anges. Använder :class:`~django.core.validators.StepValueValidator` om ``step_size`` anges. Ledande och efterföljande blanksteg ignoreras."
+    },
+    "readback": {
+      "other": "Validerar att det angivna värdet är ett decimaltal. Använder :class:`~django.core.validators.MaxValueValidator` och :class:`~django.core.validators.MinValueValidator` om ``max_value`` och ``min_value`` anges. Använder :class:`~django.core.validators.StepValueValidator` om ``step_size`` anges. Inledande och avslutande blanktecken ignoreras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0d883526469f453b5134fcab9bdbd07:l:sv",
+    "source": {
+      "other": "Limit valid inputs to an integral multiple of ``step_size``. If ``min_value`` is also provided, it's added as an offset to determine if the step size matches."
+    },
+    "old": {
+      "other": "Begränsa giltiga indata till en integrerad multipel av ``step_size``. Om ``min_value`` också anges läggs det till som en förskjutning för att avgöra om stegstorleken matchar."
+    },
+    "readback": {
+      "other": "Begränsar giltiga indata till heltalsmultiplar av ``step_size``. Om även ``min_value`` anges läggs det till som en förskjutning när steglängden kontrolleras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5655057fd5581e6672018e514032472e:l:sv",
+    "source": {
+      "other": "The field allows choosing from files inside a certain directory. It takes five extra arguments; only ``path`` is required:"
+    },
+    "old": {
+      "other": "Fältet gör det möjligt att välja bland filer i en viss katalog. Det tar fem extra argument; endast ``path`` är obligatoriskt:"
+    },
+    "readback": {
+      "other": "Fältet gör det möjligt att välja bland filer i en viss katalog. Det tar fem extra argument, varav endast ``path`` är obligatoriskt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bf3a513b4a253dbf14d44ba43afb0c56:l:sv",
+    "source": {
+      "other": "The absolute path to the directory whose contents you want listed. This directory must exist."
+    },
+    "old": {
+      "other": "Den absoluta sökvägen till den katalog vars innehåll du vill lista. Denna katalog måste existera."
+    },
+    "readback": {
+      "other": "Den absoluta sökvägen till katalogen vars innehåll ska listas. Katalogen måste finnas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a04a84dbd4d7f7989c3b8ac891073f1b:l:sv",
+    "source": {
+      "other": "If ``False`` (the default) only the direct contents of ``path`` will be offered as choices. If ``True``, the directory will be descended into recursively and all descendants will be listed as choices."
+    },
+    "old": {
+      "other": "Om värdet är ``False`` (standard) erbjuds bara det direkta innehållet i ``path`` som val. Om det är ``True`` genomsöks katalogen rekursivt och allt innehåll i underkatalogerna listas som val."
+    },
+    "readback": {
+      "other": "Om värdet är ``False`` (standard) erbjuds bara det direkta innehållet i ``path`` som alternativ. Om det är ``True`` genomsöks katalogen rekursivt och allt innehåll i underkatalogerna listas som alternativ."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4077805bc18fabfaf74e806d4fc52967:l:sv",
+    "source": {
+      "other": "Optional. Either ``True`` or ``False``. Default is ``False``. Specifies whether folders in the specified location should be included. Either this or :attr:`allow_files` must be ``True``."
+    },
+    "old": {
+      "other": "Valfritt. Antingen ``True`` eller ``False``. Standardvärdet är ``False``. Anger om mappar på den angivna platsen ska inkluderas. Antingen detta eller :attr:`allow_files` måste vara ``True``."
+    },
+    "readback": {
+      "other": "Valfritt. Antingen ``True`` eller ``False``. Standardvärdet är ``False``. Anger om kataloger på den angivna platsen ska inkluderas. Antingen detta eller :attr:`allow_files` måste vara ``True``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a8ff32d08c8c889b532a04e7b98ea942:l:sv",
+    "source": {
+      "other": "Scans the directory at :attr:`path` and refreshes the field's choices. This is called automatically during ``__init__()``, but it can also be called explicitly to pick up files added to the directory after the field was first instantiated (usually at server startup). For example, call it in a form's ``__init__()`` to get fresh choices per request::"
+    },
+    "old": {
+      "other": "Genomsöker katalogen vid :attr:`path` och uppdaterar fältets val. Detta anropas automatiskt under ``__init__()``, men kan även anropas uttryckligen för att ta med filer som lagts till i katalogen efter att fältet först instansierades (vanligen vid serverstart). Anropa det exempelvis i ett formulärs ``__init__()`` för att få aktuella val för varje begäran::"
+    },
+    "readback": {
+      "other": "Genomsöker katalogen vid :attr:`path` och uppdaterar fältets alternativ. Metoden anropas automatiskt under ``__init__()``, men kan också anropas uttryckligen för att ta med filer som lagts till i katalogen efter att fältet först instansierades (vanligen vid serverstart). Anropa den till exempel i ett formulärs ``__init__()`` för att få aktuella alternativ för varje begäran::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:02e0addbd6378fc341d1f166a1b11adf:l:sv",
+    "source": {
+      "other": "Validates that the given value is a float. Uses :class:`~django.core.validators.MaxValueValidator` and :class:`~django.core.validators.MinValueValidator` if ``max_value`` and ``min_value`` are provided. Uses :class:`~django.core.validators.StepValueValidator` if ``step_size`` is provided. Leading and trailing whitespace is allowed, as in Python's ``float()`` function."
+    },
+    "old": {
+      "other": "Validerar att det angivna värdet är en float. Använder :class:`~django.core.validators.MaxValueValidator` och :class:`~django.core.validators.MinValueValidator` om ``max_value`` och ``min_value`` anges. Använder :class:`~django.core.validators.StepValueValidator` om ``step_size`` anges. Ledande och efterföljande blanktecken är tillåtna, som i Pythons funktion ``float()``."
+    },
+    "readback": {
+      "other": "Validerar att det angivna värdet är ett flyttal. Använder :class:`~django.core.validators.MaxValueValidator` och :class:`~django.core.validators.MinValueValidator` om ``max_value`` och ``min_value`` anges. Använder :class:`~django.core.validators.StepValueValidator` om ``step_size`` anges. Inledande och avslutande blanktecken är tillåtna, som i Pythons funktion ``float()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a43c6002a587d517e12d407cf2302b6d:l:sv",
+    "source": {
+      "other": "The IPv6 address normalization follows :rfc:`4291#section-2.2` section 2.2, including using the IPv4 format suggested in paragraph 3 of that section, like ``::ffff:192.0.2.0``. For example, ``2001:0::0:01`` would be normalized to ``2001::1``, and ``::ffff:0a0a:0a0a`` to ``::ffff:10.10.10.10``. All characters are converted to lowercase."
+    },
+    "old": {
+      "other": "Normaliseringen av IPv6-adresser följer :rfc:`4291#section-2.2` avsnitt 2.2, inklusive användning av det IPv4-format som föreslås i punkt 3 i det avsnittet, som ``::ffff:192.0.2.0``. Till exempel: skulle ``2001:0::0:01`` normaliseras till ``2001::1``, och ``::ffff:0a0a:0a0a`` till ``::ffff:10.10.10.10``. Alla tecken konverteras till gemener."
+    },
+    "readback": {
+      "other": "Normaliseringen av IPv6-adresser följer avsnitt 2.2 i :rfc:`4291#section-2.2` och använder bland annat det IPv4-format som föreslås i avsnittets tredje stycke, till exempel ``::ffff:192.0.2.0``. Exempelvis normaliseras ``2001:0::0:01`` till ``2001::1`` och ``::ffff:0a0a:0a0a`` till ``::ffff:10.10.10.10``. Alla bokstäver omvandlas till gemener."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:71ad9c3a0c6cb25a8c1f2dea04f07361:l:sv",
+    "source": {
+      "other": "Unpacks IPv4 mapped addresses like ``::ffff:192.0.2.1``. If this option is enabled that address would be unpacked to ``192.0.2.1``. Default is disabled. Can only be used when ``protocol`` is set to ``'both'``."
+    },
+    "old": {
+      "other": "Packar upp IPv4-mappade adresser som ``::ffff:192.0.2.1``. Om detta alternativ är aktiverat kommer den adressen att packas upp till ``192.0.2.1``. Standard är inaktiverat. Kan endast användas när ``protocol`` är inställt på ``'both'``."
+    },
+    "readback": {
+      "other": "Packar upp IPv4-mappade adresser som ``::ffff:192.0.2.1``. Om alternativet är aktiverat packas adressen upp till ``192.0.2.1``. Det är inaktiverat som standard och kan bara användas när ``protocol`` är satt till ``'both'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d23a471292f25a35809831d79ae6fbc1:l:sv",
+    "source": {
+      "other": "Validates that file data has been bound to the form. Also uses :class:`~django.core.validators.FileExtensionValidator` to validate that the file extension is supported by Pillow."
+    },
+    "old": {
+      "other": "Validerar att fildata har bundits till formuläret. Använder även :class:`~django.core.validators.FileExtensionValidator` för att validera att filändelsen stöds av Pillow."
+    },
+    "readback": {
+      "other": "Validerar att fildata har bundits till formuläret. Använder också :class:`~django.core.validators.FileExtensionValidator` för att validera att filändelsen stöds av Pillow."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fdd43aaf2bd7e74ad2b129bcb42dbc8b:l:sv",
+    "source": {
+      "other": "Using an ``ImageField`` requires that :pypi:`pillow` is installed with support for the image formats you use. If you encounter a ``corrupt image`` error when you upload an image, it usually means that Pillow doesn't understand its format. To fix this, install the appropriate library and reinstall Pillow."
+    },
+    "old": {
+      "other": "För att använda en ``ImageField`` krävs att :pypi:`pillow` är installerat med stöd för de bildformat du använder. Om du stöter på ett ``corrupt image``-fel när du laddar upp en bild, betyder det vanligtvis att Pillow inte förstår dess format. För att åtgärda detta installerar du lämpligt bibliotek och installerar om Pillow."
+    },
+    "readback": {
+      "other": "För att använda en ``ImageField`` måste :pypi:`pillow` vara installerat med stöd för de bildformat du använder. Om du får felet ``corrupt image`` när du laddar upp en bild betyder det vanligtvis att Pillow inte känner igen formatet. Installera lämpligt bibliotek och installera sedan om Pillow för att åtgärda problemet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:56261f1afc555f20b55031489b3b21e8:l:sv",
+    "source": {
+      "other": "After the field has been cleaned and validated, the ``UploadedFile`` object will have an additional ``image`` attribute containing the Pillow `Image`_ instance used to check if the file was a valid image. Pillow closes the underlying file descriptor after verifying an image, so while non-image data attributes, such as ``format``, ``height``, and ``width``, are available, methods that access the underlying image data, such as ``getdata()`` or ``getpixel()``, cannot be used without reopening the file. For example:"
+    },
+    "old": {
+      "other": "När fältet har rensats och validerats får objektet ``UploadedFile`` ett ytterligare attribut, ``image``, med den Pillow-instans av `Image`_ som användes för att kontrollera om filen var en giltig bild. Pillow stänger den underliggande filbeskrivaren efter bildkontrollen. Därför är attribut som inte innehåller bilddata, exempelvis ``format``, ``height`` och ``width``, tillgängliga, men metoder som hämtar bilddata, exempelvis ``getdata()`` och ``getpixel()``, kan inte användas utan att filen öppnas igen. Ett exempel:"
+    },
+    "readback": {
+      "other": "När fältet har rensats och validerats får ``UploadedFile``-objektet ett ytterligare attribut, ``image``, med den instans av Pillow-typen `Image`_ som användes för att kontrollera att filen var en giltig bild. Pillow stänger den underliggande filbeskrivaren efter kontrollen. Attribut som inte innehåller bilddata, till exempel ``format``, ``height`` och ``width``, är därför tillgängliga, men metoder som hämtar bilddata, till exempel ``getdata()`` och ``getpixel()``, kan inte användas utan att filen öppnas på nytt. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:34fd66617cc91650bc423a03bf9cb3cc:l:sv",
+    "source": {
+      "other": "Validates that the given value is an integer. Uses :class:`~django.core.validators.MaxValueValidator` and :class:`~django.core.validators.MinValueValidator` if ``max_value`` and ``min_value`` are provided. Uses :class:`~django.core.validators.StepValueValidator` if ``step_size`` is provided. Leading and trailing whitespace is allowed, as in Python's ``int()`` function."
+    },
+    "old": {
+      "other": "Validerar att det givna värdet är ett heltal. Använder :class:`~django.core.validators.MaxValueValidator` och :class:`~django.core.validators.MinValueValidator` om ``max_value`` och ``min_value`` anges. Använder :class:`~django.core.validators.StepValueValidator` om ``step_size`` anges. Ledande och efterföljande blanktecken är tillåtna, som i Pythons funktion ``int()``."
+    },
+    "readback": {
+      "other": "Validerar att det angivna värdet är ett heltal. Använder :class:`~django.core.validators.MaxValueValidator` och :class:`~django.core.validators.MinValueValidator` om ``max_value`` och ``min_value`` anges. Använder :class:`~django.core.validators.StepValueValidator` om ``step_size`` anges. Inledande och avslutande blanktecken är tillåtna, som i Pythons funktion ``int()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3c79093b82b7c01b2f6dbdb1ee83a275:l:sv",
+    "source": {
+      "other": "Validates that the given value is a valid JSON."
+    },
+    "old": {
+      "other": "Validerar att det angivna värdet är giltig JSON."
+    },
+    "readback": {
+      "other": "Validerar att det angivna värdet är giltig JSON."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a3302493db3a8b41c05d0f93e5f8154b:l:sv",
+    "source": {
+      "other": "A :class:`json.JSONDecoder` subclass to deserialize the input. Your deserialization may need to account for the fact that you can't be certain of the input type. For example, you run the risk of returning a ``datetime`` that was actually a string that just happened to be in the same format chosen for ``datetime``\\s."
+    },
+    "old": {
+      "other": "En underklass till :class:`json.JSONDecoder` för att avserialisera indata. Vid avserialisering kan du behöva ta hänsyn till att indatatypen inte kan fastställas säkert. Du riskerar till exempel att returnera en ``datetime`` som egentligen var en sträng som bara råkade ha samma format som det som valts för ``datetime``-värden."
+    },
+    "readback": {
+      "other": "En underklass till :class:`json.JSONDecoder` för att avserialisera indata. Vid avserialisering kan du behöva ta hänsyn till att indatatypen är osäker. Du riskerar till exempel att returnera en ``datetime`` som egentligen var en sträng som råkade ha samma format som valts för ``datetime``-värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9765610e879e541eb04dd7ae35073c77:l:sv",
+    "source": {
+      "other": "``JSONField`` is not particularly user friendly in most cases. However, it is a useful way to format data from a client-side widget for submission to the server."
+    },
+    "old": {
+      "other": "``JSONField`` är inte särskilt användarvänligt i de flesta fall. Det är dock ett användbart sätt att formatera data från en widget på klientsidan för inlämning till servern."
+    },
+    "readback": {
+      "other": "``JSONField`` är i de flesta fall inte särskilt användarvänligt. Det är dock ett användbart sätt att formatera data från en widget på klientsidan för att skicka dem till servern."
+    }
   }
 ]
