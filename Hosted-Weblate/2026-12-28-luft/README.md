@@ -59,3 +59,5 @@ Systeminställningarna har kompletterats med 155 poster för konton, uppdatering
 Draft (129), Diskars systemhantering (116) och Flatbed (116) har kompletterats. Se work/draft/, work/disk-systems/ och work/flatbed/.
 
 Installationen har kompletterats med 105 poster och Terrarium med 98. Se work/setup/ och work/terrarium/.
+
+Anslutningar har kompletterats med 87 poster. Två WireGuard-poster fick dessutom saknade beskrivningsattribut. Se work/connections/.
