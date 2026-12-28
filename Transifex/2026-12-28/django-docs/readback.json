@@ -101,7 +101,7 @@
       "other": "Called by ``Storage.open()``, this is the actual mechanism the storage class uses to open the file. This must return a ``File`` object, though in most cases, you'll want to return some subclass here that implements logic specific to the backend storage system. The :exc:`FileNotFoundError` exception should be raised when a file doesn't exist."
     },
     "old": {
-      "other": "Den här metoden anropas av ``Storage.open()`` och öppnar filen. Den måste returnera ett ``File``-objekt, men oftast vill du returnera en underklass som implementerar logik för det underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` ska utlösas när en fil saknas."
+      "other": "Den här mekanismen anropas av ``Storage.open()`` för att öppna filen. Den måste returnera ett ``File``-objekt, men oftast vill du returnera en underklass som implementerar logik för det underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` ska utlösas när en fil saknas."
     },
     "readback": {
       "other": "Den här mekanismen anropas av ``Storage.open()`` för att öppna filen. Den måste returnera ett ``File``-objekt, men oftast vill du returnera en underklass som implementerar logik för det underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` ska utlösas när en fil saknas."
@@ -497,10 +497,106 @@
       "other": "This flag tells Django that if a \"safe\" string is passed into your filter, the result will still be \"safe\" and if a non-safe string is passed in, Django will automatically escape it, if necessary."
     },
     "old": {
-      "other": "Flaggan anger för Django att resultatet förblir säkert om en säker sträng skickas till filtret. Om en osäker sträng skickas till filtret escaperar Django den automatiskt vid behov."
+      "other": "Flaggan anger för Django att resultatet förblir säkert om en säker sträng skickas till filtret. Om en osäker sträng skickas till filtret eskapar Django den automatiskt vid behov."
     },
     "readback": {
       "other": "Flaggan anger för Django att resultatet förblir säkert om en säker sträng skickas till filtret. Om en osäker sträng skickas till filtret eskapar Django den automatiskt vid behov."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f6a880f17341ec37f5d7690ac49b4063:l:sv",
+    "source": {
+      "other": "When this filter is used in a template where auto-escaping is enabled, Django will escape the output whenever the input is not already marked as \"safe\"."
+    },
+    "old": {
+      "other": "När filtret används i en mall med automatisk escapning aktiverad escaper Django utdata om indata inte redan har markerats som ”säkra”."
+    },
+    "readback": {
+      "other": "När filtret används i en mall med automatisk escapning aktiverad escaper Django utdata om indata inte redan har markerats som ”säker”."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3835703deeba224c502cccf253d75a2c:l:sv",
+    "source": {
+      "other": "To mark the output as a safe string, use :func:`django.utils.safestring.mark_safe`."
+    },
+    "old": {
+      "other": "För att markera utdata som en säker sträng, använd :func:`django.utils.safestring.mark_safe`."
+    },
+    "readback": {
+      "other": "För att markera utdata som en säker sträng använder du :func:`django.utils.safestring.mark_safe`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:372e7d624d7e10a8b517fa9f49b5bd90:l:sv",
+    "source": {
+      "other": "In order for your filter to know the current auto-escaping state, set the ``needs_autoescape`` flag to ``True`` when you register your filter function. (If you don't specify this flag, it defaults to ``False``). This flag tells Django that your filter function wants to be passed an extra keyword argument, called ``autoescape``, that is ``True`` if auto-escaping is in effect and ``False`` otherwise. It is recommended to set the default of the ``autoescape`` parameter to ``True``, so that if you call the function from Python code it will have escaping enabled by default."
+    },
+    "old": {
+      "other": "För att ditt filter ska känna till det aktuella auto-escaping-läget ska du ställa in flaggan ``needs_autoescape`` till ``True`` när du registrerar din filterfunktion. (Om du inte anger den här flaggan är standardvärdet ``False``). Denna flagga talar om för Django att din filterfunktion vill få ett extra nyckelordsargument, kallat ``autoescape``, som är ``True`` om auto-escaping är i kraft och ``False`` annars. Det rekommenderas att ställa in standardvärdet för parametern ``autoescape`` till ``True``, så att om du anropar funktionen från Python-kod kommer den att ha escaping aktiverad som standard."
+    },
+    "readback": {
+      "other": "För att ditt filter ska känna till det aktuella läget för automatisk escapning ska du ställa in flaggan ``needs_autoescape`` till ``True`` när du registrerar din filterfunktion. (Om du inte anger den här flaggan är standardvärdet ``False``). Denna flagga talar om för Django att din filterfunktion vill få ett extra nyckelordsargument, kallat ``autoescape``, som är ``True`` om automatisk escapning är aktiverad och ``False`` annars. Det rekommenderas att ställa in standardvärdet för parametern ``autoescape`` till ``True``, så att om du anropar funktionen från Python-kod kommer den att ha escapning aktiverad som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:17f624e314d9883fa9f1c107fe148557:l:sv",
+    "source": {
+      "other": "For example, let's write a filter that emphasizes the first character of a string::"
+    },
+    "old": {
+      "other": "Låt oss t.ex. skriva ett filter som betonar det första tecknet i en sträng::"
+    },
+    "readback": {
+      "other": "Låt oss till exempel skriva ett filter som betonar det första tecknet i en sträng::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b298f3049336b6ae69d41d36d1fb8787:l:sv",
+    "source": {
+      "other": "Django's built-in filters have ``autoescape=True`` by default in order to get the proper autoescaping behavior and avoid a cross-site script vulnerability."
+    },
+    "old": {
+      "other": "Djangos inbyggda filter har ``autoescape=True`` som standard för att få rätt autoescaping-beteende och undvika en cross-site script-sårbarhet."
+    },
+    "readback": {
+      "other": "Djangos inbyggda filter har ``autoescape=True`` som standard för att få rätt automatisk escapning och undvika en XSS-sårbarhet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9d80a32468f10ac4e8d5b30ed38ba05d:l:sv",
+    "source": {
+      "other": "In older versions of Django, be careful when reusing Django's built-in filters as ``autoescape`` defaults to ``None``. You'll need to pass ``autoescape=True`` to get autoescaping."
+    },
+    "old": {
+      "other": "I äldre versioner av Django bör du vara försiktig när du återanvänder Djangos inbyggda filter eftersom ``autoescape`` som standard är ``None``. Du måste skicka ``autoescape=True`` för att få autoescaping."
+    },
+    "readback": {
+      "other": "I äldre versioner av Django bör du vara försiktig när du återanvänder Djangos inbyggda filter eftersom ``autoescape`` som standard är ``None``. Du måste skicka ``autoescape=True`` för att aktivera automatisk escapning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:05e4d83a51b003e52256af2847815d21:l:sv",
+    "source": {
+      "other": "Then:"
+    },
+    "old": {
+      "other": "Då så:"
+    },
+    "readback": {
+      "other": "Då:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bb56e8c00133ab7831a9383473dca40a:l:sv",
+    "source": {
+      "other": "To ease the creation of these types of tags, Django provides a helper function, ``simple_tag``. This function, which is a method of ``django.template.Library``, takes a function that accepts any number of arguments, wraps it in a ``render`` function and the other necessary bits mentioned above and registers it with the template system."
+    },
+    "old": {
+      "other": "För att förenkla arbetet med dessa slags taggar tillhandahåller Django hjälpfunktionen ``simple_tag``. Funktionen är en metod i ``django.template.Library`` och tar emot en funktion som kan ha valfritt antal argument. Den anropar funktionen från en ``render``-funktion, lägger till övriga nödvändiga delar som nämnts ovan och registrerar den i mallsystemet."
+    },
+    "readback": {
+      "other": "För att förenkla skapandet av sådana taggar tillhandahåller Django hjälpfunktionen ``simple_tag``. Funktionen är en metod i ``django.template.Library`` och tar emot en funktion som kan ha valfritt antal argument. Den omsluter funktionen med en ``render``-funktion och övriga nödvändiga delar som nämnts ovan och registrerar den i mallsystemet."
     }
   }
 ]
