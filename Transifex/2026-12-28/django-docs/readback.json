@@ -44530,5 +44530,329 @@
     "readback": {
       "other": "Du bör undvika att registrera en global adapter eller konverterare på DB-API-modulnivå för att hantera tidszonsinformation i :class:`~datetime.datetime`-värden som skickas som frågeparametrar eller returneras som frågeresultat för databaser utan tidszonstöd. Det kan leda till konflikter med andra bibliotek."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8615feb3b8734fed6055f652d8a2c12:l:sv",
+    "source": {
+      "other": "In the rare case that you need the old behavior (discovered with an ancient version of Apache with ``mod_scgi`` that interprets a relative redirect as an \"internal redirect\"), you can restore it by writing a custom middleware::"
+    },
+    "old": {
+      "other": "Om du i det sällsynta fall som en gammal Apache-version med ``mod_scgi`` kräver det tidigare beteendet (den versionen tolkar en relativ omdirigering som en ”intern omdirigering”) kan du återställa det genom att skriva ett eget mellanlager::"
+    },
+    "readback": {
+      "other": "Om du i det sällsynta fall som en gammal version av Apache med ``mod_scgi`` kräver det tidigare beteendet (den tolkar en relativ omdirigering som en ”intern omdirigering”) kan du återställa det genom att skriva ett eget mellanprogram::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c20e9749f33214d5824505671a10e2e:l:sv",
+    "source": {
+      "other": "The contents of the text version of the email were modified to provide a traceback of the same structure as in the case of AJAX requests. The traceback details are rendered by the ``ExceptionReporter.get_traceback_text()`` method."
+    },
+    "old": {
+      "other": "Innehållet i textversionen av e-postmeddelandet ändrades för att ge en spårning med samma struktur som vid AJAX-förfrågningar. Spårningsinformationen återges med metoden ``ExceptionReporter.get_traceback_text()``."
+    },
+    "readback": {
+      "other": "Textversionen av e-postmeddelandet har ändrats så att den innehåller en anropsspårning med samma struktur som vid AJAX-begäranden. Spårningsinformationen återges med metoden ``ExceptionReporter.get_traceback_text()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b661f5ed0bc53e01dafb8449300a38b2:l:sv",
+    "source": {
+      "other": "Django template loaders previously required an ``is_usable`` attribute to be defined. If a loader was configured in the template settings and this attribute was ``False``, the loader would be silently ignored. In practice, this was only used by the egg loader to detect if ``setuptools`` was installed. The ``is_usable`` attribute is now removed and the egg loader instead fails at runtime if ``setuptools`` is not installed."
+    },
+    "old": {
+      "other": "Djangos malladdare krävde tidigare att attributet ``is_usable`` definierades. Om en laddare var konfigurerad i mallinställningarna och attributet var ``False`` ignorerades laddaren utan meddelande. I praktiken användes attributet bara av egg-laddaren för att kontrollera om ``setuptools`` var installerat. Attributet ``is_usable`` har nu tagits bort. I stället misslyckas egg-laddaren vid körning om ``setuptools`` inte är installerat."
+    },
+    "readback": {
+      "other": "Djangos mallinläsare krävde tidigare att attributet ``is_usable`` definierades. Om en inläsare var konfigurerad i mallinställningarna och attributet var ``False`` ignorerades inläsaren utan meddelande. I praktiken användes attributet bara av inläsaren för Python-ägg för att kontrollera om ``setuptools`` var installerat. Attributet ``is_usable`` har nu tagits bort. I stället misslyckas inläsaren vid körning om ``setuptools`` inte är installerat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:578c1a8de5492966570dcf11ddfee0dc:l:sv",
+    "source": {
+      "other": "The :class:`~django.template.backends.django.DjangoTemplates` backend now performs discovery on installed template tag modules when instantiated. This update enables libraries to be provided explicitly via the ``'libraries'`` key of :setting:`OPTIONS <TEMPLATES-OPTIONS>` when defining a :class:`~django.template.backends.django.DjangoTemplates` backend. Import or syntax errors in template tag modules now fail early at instantiation time rather than when a template with a :ttag:`{% load %}<load>` tag is first compiled."
+    },
+    "old": {
+      "other": "Backend :class:`~django.template.backends.django.DjangoTemplates` utför nu upptäckt på installerade malltaggmoduler när den instansieras. Denna uppdatering gör det möjligt att tillhandahålla bibliotek uttryckligen via nyckeln ``'libraries'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>` när man definierar en :class:`~django.template.backends.django.DjangoTemplates`-backend. Import- eller syntaxfel i malltaggmoduler misslyckas nu tidigt vid instantiering snarare än när en mall med en :ttag:`{% load %}<load>`-tagg först kompileras."
+    },
+    "readback": {
+      "other": ":class:`~django.template.backends.django.DjangoTemplates` söker nu efter installerade malltaggsmoduler när bakänden instansieras. Bibliotek kan därför anges uttryckligen via nyckeln ``'libraries'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>` när en :class:`~django.template.backends.django.DjangoTemplates`-bakände definieras. Import- och syntaxfel i malltaggsmoduler upptäcks nu redan vid instansieringen i stället för när en mall med en :ttag:`{% load %}<load>`-tagg först kompileras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:acdeb35db026aa8c5daea1815e8dabad:l:sv",
+    "source": {
+      "other": "The text displayed for null columns in the admin changelist ``list_display`` cells has changed from ``(None)`` (or its translated equivalent) to ``-`` (a dash)."
+    },
+    "old": {
+      "other": "Texten för NULL-värden i kolumner i adminns ändringslista ``list_display`` har ändrats från ``(None)`` (eller dess översatta motsvarighet) till ``-`` (ett streck)."
+    },
+    "readback": {
+      "other": "Texten som visas för nullvärden i cellerna i administrationsgränssnittets ändringslista ``list_display`` har ändrats från ``(None)`` (eller dess översatta motsvarighet) till ``-`` (ett streck)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:07dd3b2a5e4096ffb766e5ebf2dea996:l:sv",
+    "source": {
+      "other": "``{% cycle %}`` syntax with comma-separated arguments"
+    },
+    "old": {
+      "other": "``{% cycle %}`` syntax med kommaseparerade argument"
+    },
+    "readback": {
+      "other": "Syntaxen med kommaseparerade argument i ``{% cycle %}``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:85336ae95c1e117d26cb8157977ff5c2:l:sv",
+    "source": {
+      "other": "Its parsing caused bugs with the current syntax, so support for the old syntax will be removed in Django 1.10 following an accelerated deprecation."
+    },
+    "old": {
+      "other": "Dess parsning orsakade buggar med den nuvarande syntaxen, så stöd för den gamla syntaxen kommer att tas bort i Django 1.10 efter en påskyndad avskrivning."
+    },
+    "readback": {
+      "other": "Tolkningen av den orsakade fel i kombination med den nuvarande syntaxen, så stödet för den gamla syntaxen tas bort i Django 1.10 efter en förkortad utfasningsperiod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d7cbb1f13495bb749da5c21fd841eff:l:sv",
+    "source": {
+      "other": "All custom ``GeoQuerySet`` methods (``area()``, ``distance()``, ``gml()``, ...) have been replaced by equivalent geographic expressions in annotations (see in new features). Hence the need to set a custom ``GeoManager`` to GIS-enabled models is now obsolete. As soon as your code doesn't call any of the deprecated methods, you can simply remove the ``objects = GeoManager()`` lines from your models."
+    },
+    "old": {
+      "other": "Alla anpassade metoder i ``GeoQuerySet`` (``area()``, ``distance()``, ``gml()`` och så vidare) har ersatts med motsvarande geografiska uttryck i annoteringar (se avsnittet om nya funktioner). Därför behöver GIS-stödda modeller inte längre ha en anpassad ``GeoManager``. När koden inte längre anropar någon av de utfasade metoderna kan du ta bort raderna ``objects = GeoManager()`` från modellerna."
+    },
+    "readback": {
+      "other": "Alla anpassade metoder i ``GeoQuerySet`` (``area()``, ``distance()``, ``gml()`` och så vidare) har ersatts med motsvarande geografiska uttryck i annoteringar (se avsnittet om nya funktioner). Därför behöver modeller med GIS-stöd inte längre ha en anpassad ``GeoManager``. När koden inte längre anropar någon av de utfasade metoderna kan du ta bort raderna ``objects = GeoManager()`` från modellerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c70e621ed3a6672baabd5417b76e2add:l:sv",
+    "source": {
+      "other": "In the past, an instance namespace without an application namespace would serve the same purpose as the application namespace, but it was impossible to reverse the patterns if there was an application namespace with the same name. Includes that specify an instance namespace require that the included URLconf sets an application namespace."
+    },
+    "old": {
+      "other": "Tidigare kunde en instansnamnrymd utan en appnamnrymd tjäna samma syfte som appnamnrymden, men det var omöjligt att vända på mönstret om det fanns en appnamnrymd med samma namn. Inkluderingar som anger ett instansnamnområde kräver att den inkluderade URLconf anger ett appnamnområde."
+    },
+    "readback": {
+      "other": "Tidigare kunde en instansnamnrymd utan en appnamnrymd tjäna samma syfte som appnamnrymden, men det gick inte att göra omvänd uppslagning av mönstren om det fanns en appnamnrymd med samma namn. Inkluderingar som anger en instansnamnrymd kräver att den inkluderade URL-konfigurationen anger en appnamnrymd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6f0210abcb55991c889d90a365118128:l:sv",
+    "source": {
+      "other": "The ``django.contrib.auth.tests.utils.skipIfCustomUser()`` decorator is deprecated. With the test discovery changes in Django 1.6, the tests for ``django.contrib`` apps are no longer run as part of the user's project. Therefore, the ``@skipIfCustomUser`` decorator is no longer needed to decorate tests in ``django.contrib.auth``."
+    },
+    "old": {
+      "other": "Dekoratorn ``django.contrib.auth.tests.utils.skipIfCustomUser()`` fasas ut. Sedan ändringarna av testupptäckten i Django 1.6 körs tester för appar i ``django.contrib`` inte längre som en del av användarens projekt. Därför behöver tester i ``django.contrib.auth`` inte längre dekoreras med ``@skipIfCustomUser``."
+    },
+    "readback": {
+      "other": "Dekoratorn ``django.contrib.auth.tests.utils.skipIfCustomUser()`` fasas ut. Sedan ändringarna av hur tester hittas i Django 1.6 körs tester för appar i ``django.contrib`` inte längre som en del av användarens projekt. Därför behöver tester i ``django.contrib.auth`` inte längre dekoreras med ``@skipIfCustomUser``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2cf6ee2812aa9dfaa795926df6d95e60:l:sv",
+    "source": {
+      "other": "``django.template.loaders.eggs.Loader`` is deprecated as distributing applications as eggs is not recommended."
+    },
+    "old": {
+      "other": "``django.template.loaders.eggs.Loader`` är föråldrad eftersom det inte rekommenderas att distribuera appar som ägg."
+    },
+    "readback": {
+      "other": "``django.template.loaders.eggs.Loader`` fasas ut eftersom distribution av appar som Python-ägg inte rekommenderas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:47e56b9d36617abbbd21e022445b0d06:l:sv",
+    "source": {
+      "other": "FastCGI support via the ``runfcgi`` management command is removed."
+    },
+    "old": {
+      "other": "Stödet för FastCGI via administrationskommandot ``runfcgi`` har tagits bort."
+    },
+    "readback": {
+      "other": "Stödet för FastCGI via hanteringskommandot ``runfcgi`` har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:df6b70c38a8f1be169b2e94fa33a75dc:l:sv",
+    "source": {
+      "other": "Fixed ``BaseCache.get_or_set()`` with the ``DummyCache`` backend (:ticket:`25840`)."
+    },
+    "old": {
+      "other": "Korrigerade ``BaseCache.get_or_set()`` för backenden ``DummyCache`` (:ticket:`25840`)."
+    },
+    "readback": {
+      "other": "Åtgärdade ``BaseCache.get_or_set()`` för bakänden ``DummyCache`` (:ticket:`25840`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ddcceb424d9a35c9fc8f3eb170935871:l:sv",
+    "source": {
+      "other": "Avoided hiding some exceptions, like an invalid ``INSTALLED_APPS`` setting, behind ``AppRegistryNotReady`` when starting ``runserver`` (:ticket:`25510`). This regression appeared in 1.8.5 as a side effect of fixing :ticket:`24704` and by mistake the fix wasn't applied to the ``stable/1.9.x`` branch."
+    },
+    "old": {
+      "other": "Förhindrade att vissa undantag, till exempel en ogiltig inställning av ``INSTALLED_APPS``, dolde sig bakom ``AppRegistryNotReady`` när ``runserver`` startades (:ticket:`25510`). Regressionsfelet uppstod i version 1.8.5 som en bieffekt av åtgärden för :ticket:`24704`. Av misstag tillämpades den inte i grenen ``stable/1.9.x``."
+    },
+    "readback": {
+      "other": "Förhindrade att vissa undantag, till exempel vid en ogiltig inställning av ``INSTALLED_APPS``, doldes bakom ``AppRegistryNotReady`` när ``runserver`` startades (:ticket:`25510`). Regressionen uppstod i version 1.8.5 som en bieffekt av rättningen av :ticket:`24704`, och rättningen tillämpades av misstag inte i grenen ``stable/1.9.x``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c011e3b68ad1f27a1c36d1fb8429b753:l:sv",
+    "source": {
+      "other": "Backwards incompatible change: ``.py-tpl`` files rewritten in project/app templates"
+    },
+    "old": {
+      "other": "Bakåtinkompatibel ändring: ``.py-tpl``-filer skrivs om i projekt- och appmallar"
+    },
+    "readback": {
+      "other": "Bakåtinkompatibel ändring: ``.py-tpl``-filer används i projekt- och appmallar"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:91ed6aef75153c7ca3ce23f91c8118e3:l:sv",
+    "source": {
+      "other": "Fixed a regression where defining a relation on an abstract model's field using a string model name without an app_label no longer resolved that reference to the abstract model's app if using that model in another application (:ticket:`25858`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression där definitionen av en relation på en abstrakt modells fält med hjälp av ett strängmodellnamn utan en app_label inte längre löste referensen till den abstrakta modellens app om modellen användes i en annan app (:ticket:`25858`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression där en relation i ett fält i en abstrakt modell, angiven med ett modellnamn som sträng utan ``app_label``, inte längre kunde kopplas till den abstrakta modellens app när modellen användes i en annan app (:ticket:`25858`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:04c404377c3a61ddd1f03b4cbefdef3b:l:sv",
+    "source": {
+      "other": "Fixed a crash when calling the ``migrate`` command in a test case with the ``available_apps`` attribute pointing to an application with migrations disabled using the ``MIGRATION_MODULES`` setting (:ticket:`26135`)."
+    },
+    "old": {
+      "other": "En krasch inträffade när kommandot ``migrate`` anropades i ett testfall med attributet ``available_apps`` som pekade på en app med migreringar inaktiverade med inställningen ``MIGRATION_MODULES`` (:ticket:`26135`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch när kommandot ``migrate`` anropades i ett testfall där attributet ``available_apps`` pekade på en app vars migreringar hade inaktiverats med inställningen ``MIGRATION_MODULES`` (:ticket:`26135`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5aac40e03382de512c27b492d116f0bf:l:sv",
+    "source": {
+      "other": "Reverted a change in Django 1.9.2 (:ticket:`25858`) that prevented relative lazy relationships defined on abstract models to be resolved according to their concrete model's ``app_label`` (:ticket:`26186`)."
+    },
+    "old": {
+      "other": "Återställde ändringen i Django 1.9.2 (:ticket:`25858`) som hindrade relativa, fördröjt utvärderade relationer i abstrakta modeller från att lösas utifrån ``app_label`` för den konkreta modellen (:ticket:`26186`)."
+    },
+    "readback": {
+      "other": "Återkallade ändringen i Django 1.9.2 (:ticket:`25858`) som hindrade relativa, fördröjt utvärderade relationer i abstrakta modeller från att lösas utifrån ``app_label`` för den konkreta modellen (:ticket:`26186`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c815909ac70d21d2d47fde4e4d0ce958:l:sv",
+    "source": {
+      "other": "The forms in ``contrib.auth`` no longer strip trailing and leading whitespace from the password fields (:ticket:`26334`). The change requires users who set their password to something with such whitespace after a site updated to Django 1.9 to reset their password. It provides backwards-compatibility for earlier versions of Django."
+    },
+    "old": {
+      "other": "Formulären i ``contrib.auth`` tar inte längre bort efterföljande och ledande blanksteg från lösenordsfälten (:ticket:`26334`). Ändringen kräver att användare som ställer in sitt lösenord till något med sådana blanksteg efter att en webbplats uppdaterats till Django 1.9 måste återställa sitt lösenord. Det ger bakåtkompatibilitet för tidigare versioner av Django."
+    },
+    "readback": {
+      "other": "Formulären i ``contrib.auth`` tar inte längre bort inledande och avslutande blanktecken från lösenordsfälten (:ticket:`26334`). Användare som efter uppgraderingen till Django 1.9 angav lösenord med sådana blanktecken måste återställa dem. Ändringen ger bakåtkompatibilitet med tidigare Django-versioner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5d8e02d0d5880859915f6814924dcfa2:l:sv",
+    "source": {
+      "other": "Prevented ``makemigrations`` from generating infinite migrations for a model field that references a ``functools.partial`` (:ticket:`26475`)."
+    },
+    "old": {
+      "other": "Förhindrade ``makemigrations`` från att fastna i en oändlig loop och skapa migreringar för modellfält som refererar till ``functools.partial`` (:ticket:`26475`)."
+    },
+    "readback": {
+      "other": "Förhindrade att ``makemigrations`` skapade oändligt många migreringar för ett modellfält som refererar till ``functools.partial`` (:ticket:`26475`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9b888f8142716c1f67dd540baf0e9b3b:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-2.0>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-2.0>` you'll want to be aware of when upgrading from Django 1.11 or earlier. We've :ref:`dropped some features<removed-features-2.0>` that have reached the end of their deprecation cycle, and we've :ref:`begun the deprecation process for some features <deprecated-features-2.0>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker de :ref:`nya funktionerna <whats-new-2.0>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-2.0>` som du vill vara medveten om när du uppgraderar från Django 1.11 eller tidigare. Vi har :ref:`ta bort några funktioner<removed-features-2.0>` som har nått slutet av sin utfasningscykel, och vi har :ref:`startat utfasningsprocessen för några funktioner <deprecated-features-2.0>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-2.0>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-2.0>` som du bör känna till när du uppgraderar från Django 1.11 eller äldre. Vi har :ref:`tagit bort vissa funktioner <removed-features-2.0>` som nått slutet av sin utfasningsperiod och :ref:`inlett utfasningen av vissa funktioner <deprecated-features-2.0>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6dddb20be127900138e21520ab8cb7e5:l:sv",
+    "source": {
+      "other": "This release starts Django's use of a :ref:`loose form of semantic versioning <internal-release-cadence>`, but there aren't any major backwards incompatible changes that might be expected of a 2.0 release. Upgrading should be a similar amount of effort as past feature releases."
+    },
+    "old": {
+      "other": "Denna utgåva börjar Djangos användning av en :ref:`lös form av semantisk versionshantering <internal-release-cadence>`, men det finns inga större bakåtinkompatibla ändringar som kan förväntas av en 2.0-utgåva. Uppgradering bör vara en liknande mängd ansträngning som tidigare funktionsutgåvor."
+    },
+    "readback": {
+      "other": "Med denna utgåva börjar Django använda en :ref:`friare form av semantisk versionshantering <internal-release-cadence>`, men det finns inga större bakåtinkompatibla ändringar av det slag som man kan förvänta sig av en 2.0-utgåva. Uppgraderingen bör kräva ungefär lika mycket arbete som tidigare funktionsutgåvor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:560cabab99864d64ea1ccda6f46df51a:l:sv",
+    "source": {
+      "other": "The new :func:`django.urls.path` function allows a simpler, more readable URL routing syntax. For example, this example from previous Django releases::"
+    },
+    "old": {
+      "other": "Den nya funktionen :func:`django.urls.path` ger en enklare och mer lättläst syntax för URL-dirigering. Till exempel detta exempel från tidigare Django-versioner::"
+    },
+    "readback": {
+      "other": "Den nya funktionen :func:`django.urls.path` ger en enklare och mer lättläst syntax för URL-dirigering. Exemplet nedan från tidigare Django-utgåvor::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:be327bbfcf9e4700f8135e3e7528b19d:l:sv",
+    "source": {
+      "other": "The new syntax supports type coercion of URL parameters. In the example, the view will receive the ``year`` keyword argument as an integer rather than as a string. Also, the URLs that will match are slightly less constrained in the rewritten example. For example, the year 10000 will now match since the year integers aren't constrained to be exactly four digits long as they are in the regular expression."
+    },
+    "old": {
+      "other": "Den nya syntaxen stöder typkoercition av URL-parametrar. I exemplet kommer vyn att ta emot nyckelordsargumentet ``year`` som ett heltal snarare än som en sträng. Dessutom är de webbadresser som kommer att matcha något mindre begränsade i det omskrivna exemplet. Till exempel kommer år 10000 nu att matcha eftersom årtalen inte är begränsade till att vara exakt fyra siffror långa som de är i det reguljära uttrycket."
+    },
+    "readback": {
+      "other": "Den nya syntaxen stöder typkonvertering av URL-parametrar. I exemplet får vyn nyckelordsargumentet ``year`` som ett heltal i stället för en sträng. I det omskrivna exemplet är kraven på matchande webbadresser också något mindre strikta. År 10000 matchar till exempel nu, eftersom heltalet för året inte behöver bestå av exakt fyra siffror som i det reguljära uttrycket."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f3c6e60715d9ff5021f2b2dda2db95e9:l:sv",
+    "source": {
+      "other": "Mobile-friendly ``contrib.admin``"
+    },
+    "old": {
+      "other": "Mobilanpassade ``contrib.admin``"
+    },
+    "readback": {
+      "other": "Mobilanpassat ``contrib.admin``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5fce7c513e9a5db7a0a14730c5117e5a:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher is increased from 36,000 to 100,000."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshashen ökas från 36 000 till 100 000."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för lösenordshasharen PBKDF2 ökas från 36 000 till 100 000."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:549abacc8d32636a6d39085f7f298c96:l:sv",
+    "source": {
+      "other": "The new :class:`~django.contrib.postgres.indexes.GistIndex` class allows creating ``GiST`` indexes in the database. The new :class:`~django.contrib.postgres.operations.BtreeGistExtension` migration operation installs the ``btree_gist`` extension to add support for operator classes that aren't built-in."
+    },
+    "old": {
+      "other": "Den nya klassen :class:`~django.contrib.postgres.indexes.GistIndex` gör det möjligt att skapa ``GiST``-index i databasen. Den nya migreringsoperationen :class:`~django.contrib.postgres.operations.BtreeGistExtension` installerar tillägget ``btree_gist`` för att ge stöd åt operator-klasser som inte är inbyggda."
+    },
+    "readback": {
+      "other": "Den nya klassen :class:`~django.contrib.postgres.indexes.GistIndex` gör det möjligt att skapa ``GiST``-index i databasen. Den nya migreringsoperationen :class:`~django.contrib.postgres.operations.BtreeGistExtension` installerar tillägget ``btree_gist`` för att ge stöd åt operatorklasser som inte är inbyggda."
+    }
   }
 ]
