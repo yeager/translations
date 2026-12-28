@@ -21,3 +21,5 @@ DigiAgriApp Server: ytterligare radgenomgång av katalogens 995 aktiva strängar
 DigiAgriApp QGIS plugin: 135 rader genomgångna, 14 rättningar uppladdade och återlästa utan avvikelse. lrelease6 godkände helfil och delta. l10n-lint gav 0 fel.
 
 DigiAgriApp App: 444 strängar genomgångna, 81 rättade. Weblate rapporterade 81 uppdateringar och samtliga jämfördes med återläst fil. JSON och ICU-platshållare kontrollerade, l10n-lint 0 fel. Plantor, försöksled och mätningar används konsekvent.
+
+OSGeoLive: QGIS overview (50 strängar), 52nSOS overview (62) och GDAL overview granskades för terminologi och språkfel. 19 rättningar skickades. 52nSOS (5) och GDAL (1) återlästes exakt. QGIS rapporterade 13 uppdateringar, men nedladdningen från Weblate har hittills inte fungerat i webbläsaren. Fullständig återläsning av QGIS återstår. En tidigare import av 52nSOS till fel komponent hittade inga strängar och ändrade ingenting. Övriga OSGeoLive-kataloger och övriga projekt kräver fortsatt radgranskning.
