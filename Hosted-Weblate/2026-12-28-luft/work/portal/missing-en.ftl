@@ -1,0 +1,21 @@
+portal-access-denied = Only the desktop portal can make this request.
+keys-super = Super
+keys-ctrl = Ctrl
+keys-alt = Alt
+keys-shift = Shift
+keys-meta = Meta
+keys-hyper = Hyper
+keys-enter = Enter
+keys-escape = Esc
+keys-space = Space
+keys-tab = Tab
+keys-backspace = Backspace
+keys-delete = Delete
+keys-insert = Insert
+keys-home = Home
+keys-end = End
+keys-page-up = Page Up
+keys-page-down = Page Down
+keys-print-screen = Print Screen
+# Two or more ways to press the same shortcut, such as "Ctrl+K or Super+K"
+shortcuts-either = { $first } or { $last }

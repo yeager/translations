@@ -1,0 +1,31 @@
+# The name of the extension in Settings and the store
+extension-name = Visualizer
+extension-description = A soft glow along the edges of the desktop that moves with whatever is playing
+style = Style
+glow = Glow
+wave = Wave
+bars = Bars
+color = Color
+wallpaper = Wallpaper
+accent = Accent color
+warm-white = Warm white
+intensity = Intensity
+    .description = How bright it gets
+reach = Reach
+    .description = How far from the edge the loudest moments rise
+edges = Sits along
+    .description = Pick any of the edges of the screen
+edges-top = Top
+edges-bottom = Bottom
+edges-left = Left
+edges-right = Right
+displays = Shows on
+every-display = Every display
+main-display = The main display
+look = Look
+where = Where
+now = Now
+moving = Moving with what's playing
+resting = Resting until something plays
+# What the page says under the title Now, about the cost of the extension
+resting-detail = It uses nothing while it waits

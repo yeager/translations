@@ -1,0 +1,32 @@
+# Post sends files to phones and computers nearby, like a postal service
+settings-page-post = Post
+    .keywords = send files, share, nearby, phone, localsend, airdrop, receive, transfer, visible
+settings-page-pen = Pen
+    .keywords = stylus, drawing tablet, graphics tablet, wacom, palm rejection, handedness, left-handed, pressure, eraser, pen buttons, side buttons
+settings-page-printers = Printers
+    .keywords = printer, print, printing, test page, ink, toner, paper, airprint, scanner, print queue, cups
+settings-page-extensions = Extensions
+    .keywords = extensions, add-ons, plugins, rain, desktop effects
+settings-page-firewall = Firewall
+    .keywords = firewall, ports, open port, home network, public network, incoming connections, network type
+settings-page-custom-sounds = Your own sounds
+    .keywords = system sounds, custom sounds, sound theme, sound set, notification sound, alert sound, ringtone
+settings-page-sharing = Screen and input sharing
+    .keywords = screen sharing, screen recording, screencast, remote desktop, remote control, capture, who can see my screen, control my computer, revoke, tandem, agents
+settings-page-remote-login = Remote login
+    .keywords = ssh, sshd, remote login, remote access, authorized keys, public key, terminal, server, sign in from another device
+settings-page-update-settings = Update settings
+    .keywords = automatic updates, schedule, download in the background, release channel, nightly, stable, firmware, bios, go back, previous version, rollback, nvidia, driver
+settings-page-colors = Colors
+    .keywords = dark mode, light mode, dark style, light style, night, accent color, highlight color, pure black, oled, schedule
+settings-page-taskbar = Taskbar
+    .keywords = panel, dock, auto-hide, hide automatically, hide taskbar, floating, transparent, pinned apps, alignment, layout, islands, edit taskbar, move taskbar, start button, start menu, displays, workspace, desktop, virtual desktop
+settings-page-themes = Themes
+    .keywords = theme, look, save theme, import theme, export theme, share theme, theme from wallpaper
+settings-page-lock = Lock screen
+    .keywords = edit lock screen, lock screen clock, lock screen message
+# Start is the name of what Super opens, keep it as is
+settings-page-gust = Start
+    .keywords = gust button, palette, search bar, launcher, web search, search engine, app menu, pin new apps
+settings-page-corners = Corners
+    .keywords = rounded corners, round corners, square corners, sharp corners, window corners, corner radius

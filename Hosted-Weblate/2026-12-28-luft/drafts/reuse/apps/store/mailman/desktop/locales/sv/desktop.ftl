@@ -1,1 +1,0 @@
-mailman-notify-open = Öppna

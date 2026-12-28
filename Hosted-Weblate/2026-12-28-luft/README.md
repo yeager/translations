@@ -61,3 +61,7 @@ Draft (129), Diskars systemhantering (116) och Flatbed (116) har kompletterats. 
 Installationen har kompletterats med 105 poster och Terrarium med 98. Se work/setup/ och work/terrarium/.
 
 Anslutningar har kompletterats med 87 poster. Två WireGuard-poster fick dessutom saknade beskrivningsattribut. Se work/connections/.
+
+Mailmans inställningar, skrivfönster och skrivbordsmeddelanden har kompletterats. Detsamma gäller organisationens policytexter, diskredigeraren, programvarufel, konton, skrivbordets inställningar, webbgränssnittet och återstående mindre källfiler. Tidigare granskade terminal- och tilläggsfiler ingår nu också i manifestet.
+
+Manifestet täcker samtliga källfiler med saknade svenska nycklar i den granskade källkodsrevisionen. Befintliga översättningar är till största delen strukturkontrollerade och har ännu inte fått fullständig manuell radgranskning. Förslagen är lokala och har inte masspublicerats på Babblebird. Se live-verified.tsv för de få poster som verifierats på webbplatsen.
