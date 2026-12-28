@@ -40330,5 +40330,437 @@
     "readback": {
       "other": "Django 1.4 lägger till både ett API på låg nivå för att signera värden och ett API på hög nivå för att ställa in och läsa signerade kakor, ett av de vanligaste användningsområdena för signering i webbappar."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2084469d5e1f6b1b433817e0260a5b67:l:sv",
+    "source": {
+      "other": "Cookie-based session backend"
+    },
+    "old": {
+      "other": "Cookie-baserad sessionsbackend"
+    },
+    "readback": {
+      "other": "Kakbaserad sessionsmodul"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4576eb233ba8c6ed1093aec1358241d9:l:sv",
+    "source": {
+      "other": "A lazily evaluated version of ``reverse()`` was added to allow using URL reversals before the project's URLconf gets loaded."
+    },
+    "old": {
+      "other": "En lat utvärdering av ``reverse()`` lades till så att URL:er kan återskapas innan projektets URLconf har laddats."
+    },
+    "readback": {
+      "other": "En lat version av ``reverse()`` lades till så att URL-uppslagningar kan användas innan projektets URL-konfiguration har laddats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d5658964051addc2147e553d8f92f420:l:sv",
+    "source": {
+      "other": "Django can now look for a language prefix in the URLpattern when using the new :func:`~django.conf.urls.i18n.i18n_patterns` helper function. It's also now possible to define translatable URL patterns using ``django.utils.translation.ugettext_lazy()``. See :ref:`url-internationalization` for more information about the language prefix and how to internationalize URL patterns."
+    },
+    "old": {
+      "other": "Django kan nu leta efter ett språkprefix i URL-mönstret när man använder den nya :func:`~django.conf.urls.i18n.i18n_patterns` hjälpfunktionen. Det är nu också möjligt att definiera översättningsbara URL-mönster med hjälp av ``django.utils.translation.ugettext_lazy()``. Se :ref:`url-internationalization` för mer information om språkprefixet och hur man internationaliserar URL-mönster."
+    },
+    "readback": {
+      "other": "Django kan nu leta efter ett språkprefix i URL-mönstret när du använder den nya hjälpfunktionen :func:`~django.conf.urls.i18n.i18n_patterns`. Du kan också definiera översättningsbara URL-mönster med ``django.utils.translation.ugettext_lazy()``. Se :ref:`url-internationalization` för mer information om språkprefixet och hur du internationaliserar URL-mönster."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c09239f051ade69090bee44f5d6582ba:l:sv",
+    "source": {
+      "other": "Customizable ``SingleObjectMixin`` URLConf kwargs"
+    },
+    "old": {
+      "other": "Anpassningsbara URLconf-nyckelordsargument för ``SingleObjectMixin``"
+    },
+    "readback": {
+      "other": "Anpassningsbara nyckelordsargument för URL-konfiguration i ``SingleObjectMixin``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c04d91f9271d882ece4369381ebca437:l:sv",
+    "source": {
+      "other": "In previous versions of Django, whenever the ``TEMPLATE_DEBUG`` setting was ``True``, any exception raised during template rendering (even exceptions unrelated to template syntax) were wrapped in ``TemplateSyntaxError`` and re-raised. This was done in order to provide detailed template source location information in the debug 500 page."
+    },
+    "old": {
+      "other": "I tidigare versioner av Django, när inställningen ``TEMPLATE_DEBUG`` var ``True``, lindades alla undantag som uppstod under mallrendering (även undantag som inte var relaterade till mallsyntax) i ``TemplateSyntaxError`` och uppstod igen. Detta gjordes för att kunna tillhandahålla detaljerad information om mallens källplacering på debug 500-sidan."
+    },
+    "readback": {
+      "other": "I tidigare versioner av Django, när ``TEMPLATE_DEBUG`` var ``True``, kapslades alla undantag som uppstod under mallrendering (även sådana som saknade koppling till mallsyntaxen) in i ``TemplateSyntaxError`` och kastades på nytt. Detta gjordes för att visa detaljerad information om platsen i mallen på felsökningssidan för fel 500."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a2a1cf70689f09193aa404c3d972ff9:l:sv",
+    "source": {
+      "other": "The :mod:`staticfiles<django.contrib.staticfiles>` contrib app now has a ``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` backend that caches the files it saves (when running the :djadmin:`collectstatic` management command) by appending the MD5 hash of the file's content to the filename. For example, the file ``css/styles.css`` would also be saved as ``css/styles.55e7cbb9ba48.css``"
+    },
+    "old": {
+      "other": "Contrib-appen :mod:`staticfiles<django.contrib.staticfiles>` har nu en ``django.contrib.staticfiles.storage.CachedStaticFilesStorage``-backend som cachelagrar filerna den sparar (när du kör hanteringskommandot :djadmin:`collectstatic`) genom att lägga till MD5-hashen för filens innehåll till filnamnet. Till exempel skulle filen ``css/styles.css`` också sparas som ``css/styles.55e7cbb9ba48.css``"
+    },
+    "readback": {
+      "other": "Contrib-appen :mod:`staticfiles<django.contrib.staticfiles>` har nu en ``django.contrib.staticfiles.storage.CachedStaticFilesStorage``-modul som cachelagrar filerna den sparar (när du kör hanteringskommandot :djadmin:`collectstatic`) genom att lägga till MD5-hashen för filens innehåll till filnamnet. Till exempel skulle filen ``css/styles.css`` också sparas som ``css/styles.55e7cbb9ba48.css``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:312bcb9316904fd8a0e4c64c088fe48e:l:sv",
+    "source": {
+      "other": "We've made various improvements to our CSRF features, including the :func:`~django.views.decorators.csrf.ensure_csrf_cookie` decorator, which can help with AJAX-heavy sites; protection for PUT and DELETE requests; and the :setting:`CSRF_COOKIE_SECURE` and :setting:`CSRF_COOKIE_PATH` settings, which can improve the security and usefulness of CSRF protection. See the :doc:`CSRF docs </ref/csrf>` for more information."
+    },
+    "old": {
+      "other": "Vi har gjort olika förbättringar av våra CSRF-funktioner, inklusive :func:`~django.views.decorators.csrf.ensure_csrf_cookie`-dekoratorn, som kan hjälpa till med AJAX-tunga webbplatser; skydd för PUT- och DELETE-förfrågningar; och inställningarna :setting:`CSRF_COOKIE_SECURE` och :setting:`CSRF_COOKIE_PATH`, som kan förbättra säkerheten och användbarheten av CSRF-skydd. Se :doc:`CSRF docs </ref/csrf>` för mer information."
+    },
+    "readback": {
+      "other": "Vi har gjort flera förbättringar av CSRF-funktionerna. Bland dem finns dekoratorn :func:`~django.views.decorators.csrf.ensure_csrf_cookie`, som kan vara till hjälp på webbplatser som använder mycket AJAX, samt skydd för PUT- och DELETE-begäranden. Inställningarna :setting:`CSRF_COOKIE_SECURE` och :setting:`CSRF_COOKIE_PATH` kan förbättra CSRF-skyddets säkerhet och användbarhet. Se :doc:`CSRF-dokumentationen </ref/csrf>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6948555f06cdb0aa8d0592555fb014a3:l:sv",
+    "source": {
+      "other": "``o`` -- the ISO 8601 year number"
+    },
+    "old": {
+      "other": "``o`` -- ISO 8601-årsnumret"
+    },
+    "readback": {
+      "other": "``o`` -- årtalet enligt ISO 8601"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c971366b3a13ba327aca2dfe92b0c7c:l:sv",
+    "source": {
+      "other": "But now it needs to also escape ``e`` and ``o``::"
+    },
+    "old": {
+      "other": "Men nu måste den också kunna escapa ``e`` och ``o``::"
+    },
+    "readback": {
+      "other": "Men nu måste den även använda escape-sekvenser för ``e`` och ``o``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:26212b8749d8f292baa48493e10837e8:l:sv",
+    "source": {
+      "other": "A more usable stacktrace in the technical 500 page. Frames in the stack trace that reference Django's framework code are dimmed out, while frames in application code are slightly emphasized. This change makes it easier to scan a stacktrace for issues in application code."
+    },
+    "old": {
+      "other": "En mer användbar stacktrace på den tekniska 500-sidan. Ramar i stackspåret som refererar till Djangos ramverkskod är nedtonade, medan ramar i appkod är något framhävda. Denna förändring gör det lättare att skanna en stacktrace efter problem i appkoden."
+    },
+    "readback": {
+      "other": "En mer lättläst stackspårning på den tekniska felsökningssidan för fel 500. Stackramar som hänvisar till Djangos ramverkskod tonas ned, medan ramar i appkoden framhävs något. Det gör det lättare att hitta problem i appkoden i stackspårningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:80e4bbc9064b8e705015fa7d6d96eb24:l:sv",
+    "source": {
+      "other": "A new, plain-text, version of the HTTP 500 status code internal error page served when :setting:`DEBUG` is ``True`` is now sent to the client when Django detects that the request has originated in JavaScript code. (``is_ajax()`` is used for this.)"
+    },
+    "old": {
+      "other": "En ny version i klartext av den interna felsidan med statuskod HTTP 500 som visas när :setting:`DEBUG` är ``True`` skickas nu till klienten när Django upptäcker att begäran har sitt ursprung i JavaScript-kod. (``is_ajax()`` används för detta.)"
+    },
+    "readback": {
+      "other": "En ny version i klartext av sidan för internt serverfel med HTTP-statuskod 500 skickas nu till klienten när :setting:`DEBUG` är ``True`` och Django upptäcker att begäran kommer från JavaScript-kod. (Detta kontrolleras med ``is_ajax()``.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f40593b486834e2798c9b6d4cff24baa:l:sv",
+    "source": {
+      "other": "Like its HTML counterpart, it contains a collection of different pieces of information about the state of the application."
+    },
+    "old": {
+      "other": "Precis som sin HTML-motsvarighet innehåller den en samling av olika informationsbitar om appens tillstånd."
+    },
+    "readback": {
+      "other": "Precis som sin HTML-motsvarighet innehåller den olika uppgifter om appens tillstånd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b6b95a3b98c1ccfc1972654a2700e54f:l:sv",
+    "source": {
+      "other": "The admin login page will add a password reset link if you include a URL with the name ``'admin_password_reset'`` in your ``urls.py``, so plugging in the built-in password reset mechanism and making it available is now much easier. For details, see :ref:`auth_password_reset`."
+    },
+    "old": {
+      "other": "Den administrativa inloggningssidan kommer att lägga till en länk för återställning av lösenord om du inkluderar en URL med namnet ``'admin_password_reset'`` i din ``urls.py``, så det är nu mycket enklare att koppla in den inbyggda mekanismen för återställning av lösenord och göra den tillgänglig. För detaljer, se :ref:`auth_password_reset`."
+    },
+    "readback": {
+      "other": "Administrationsgränssnittets inloggningssida lägger till en länk för lösenordsåterställning om du anger en URL med namnet ``'admin_password_reset'`` i ``urls.py``. Det är därför mycket enklare att aktivera den inbyggda funktionen för lösenordsåterställning. Se :ref:`auth_password_reset` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:77f8740437c9bb00cb7f29883f0e1144:l:sv",
+    "source": {
+      "other": "Django hasn't had a clear policy on which browsers are supported by the admin app. Our new policy formalizes existing practices: `YUI's A-grade`_ browsers should provide a fully-functional admin experience, with the notable exception of Internet Explorer 6, which is no longer supported."
+    },
+    "old": {
+      "other": "Django har inte haft en tydlig policy för vilka webbläsare som stöds av admin-appen. Vår nya policy formaliserar befintlig praxis: `YUI:s A-grade`_-webbläsare bör ge en fullt fungerande administratörsupplevelse, med det anmärkningsvärda undantaget Internet Explorer 6, som inte längre stöds."
+    },
+    "readback": {
+      "other": "Django har inte haft någon tydlig policy för vilka webbläsare administrationsappen stöder. Den nya policyn fastställer den praxis som redan gäller. Webbläsare i `YUI:s A-klass`_ bör ge ett fullt fungerande administrationsgränssnitt, med undantag för Internet Explorer 6, som inte längre stöds."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5b9a5065932eb22670860b05fc168c2d:l:sv",
+    "source": {
+      "other": "Removed admin icons"
+    },
+    "old": {
+      "other": "Borttagna administratörsikoner"
+    },
+    "readback": {
+      "other": "Ikoner i administrationsgränssnittet som tagits bort"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c699ca919bf99f46839a421debb96ff:l:sv",
+    "source": {
+      "other": "If you used those icons to customize the admin, then you'll need to replace them with your own icons or get the files from a previous release."
+    },
+    "old": {
+      "other": "Om du använde dessa ikoner för att anpassa administratören måste du ersätta dem med dina egna ikoner eller hämta filerna från en tidigare version."
+    },
+    "readback": {
+      "other": "Om du använde dessa ikoner för att anpassa administrationsgränssnittet måste du ersätta dem med egna ikoner eller hämta filerna från en tidigare version."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ff1b6d627e56fa638de408d05729a2f:l:sv",
+    "source": {
+      "other": "To avoid conflicts with other common CSS class names (e.g. \"button\"), we added a prefix (\"field-\") to all CSS class names automatically generated from the form field names in the main admin forms, stacked inline forms and tabular inline cells. You'll need to take that prefix into account in your custom style sheets or JavaScript files if you previously used plain field names as selectors for custom styles or JavaScript transformations."
+    },
+    "old": {
+      "other": "För att undvika konflikter med andra vanliga CSS-klassnamn, exempelvis ”button”, lade vi till prefixet ”field-” till alla CSS-klassnamn som genereras automatiskt från formulärfältens namn i de huvudsakliga administrationsformulären, staplade inbäddade formulär och tabellceller för inbäddade formulär. Ta hänsyn till prefixet i egna stilmallar eller JavaScript-filer om du tidigare använde enbart fältnamnen som väljare för egna stilar eller JavaScript-ändringar."
+    },
+    "readback": {
+      "other": "För att undvika konflikter med andra vanliga CSS-klassnamn, exempelvis ”button”, lade vi till prefixet ”field-” till alla CSS-klassnamn som genereras automatiskt från formulärfältens namn i de huvudsakliga administrationsformulären, staplade inbäddade formulär och tabellceller för inbäddade formulär. Ta hänsyn till prefixet i egna stilmallar eller JavaScript-filer om du tidigare använde enbart fältnamnen som väljare för egna stilar eller JavaScript-ändringar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:709930c5aa9cf17e40cd8f21f7548cf4:l:sv",
+    "source": {
+      "other": "``contrib.auth`` password reset hash"
+    },
+    "old": {
+      "other": "``contrib.auth`` hash för återställning av lösenord"
+    },
+    "readback": {
+      "other": "Hashvärde för lösenordsåterställning i ``contrib.auth``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:481d1d0d034c59ea5fad8117c909625b:l:sv",
+    "source": {
+      "other": "Consequences: The user will see the validation error \"Security hash failed.\""
+    },
+    "old": {
+      "other": "Konsekvenser: Användaren kommer att se valideringsfelet \"Security hash failed.\""
+    },
+    "readback": {
+      "other": "Konsekvenser: Användaren får valideringsfelet ”Security hash failed.”"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d656fdf38a2f53aceb122db9e8df7f9:l:sv",
+    "source": {
+      "other": "Note: This is actually a Django 1.1 fallback, not Django 1.2, and it applies only if you're upgrading from 1.1."
+    },
+    "old": {
+      "other": "Obs: Detta är faktiskt en Django 1.1 fallback, inte Django 1.2, och det gäller endast om du uppgraderar från 1.1."
+    },
+    "readback": {
+      "other": "Obs! Detta är en reservlösning för Django 1.1, inte Django 1.2, och den gäller endast om du uppgraderar från 1.1."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b475aadeeebc7c564bd707bf783e65f2:l:sv",
+    "source": {
+      "other": "``contrib.auth`` user password hash-upgrade sequence"
+    },
+    "old": {
+      "other": "``contrib.auth`` användare lösenord hash-upgrade sekvens"
+    },
+    "readback": {
+      "other": "Sekvens för uppgradering av användarnas lösenordshashar i ``contrib.auth``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f96ff1da80f23dd5670a2c146f725cc1:l:sv",
+    "source": {
+      "other": "It includes the time zone for aware datetime objects. It raises an exception for aware time objects."
+    },
+    "old": {
+      "other": "Det inkluderar tidszonen för medvetna datetime-objekt. Det ger upphov till ett undantag för medvetna tidsobjekt."
+    },
+    "readback": {
+      "other": "Den tar med tidszonen för datetime-objekt med tidszonsinformation. För tidsobjekt med tidszonsinformation ger den upphov till ett undantag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d94480885104b0d5a9a52e13b4f1961a:l:sv",
+    "source": {
+      "other": "The database feature ``supports_timezone`` used to be ``True`` for SQLite. Indeed, if you saved an aware datetime object, SQLite stored a string that included an UTC offset. However, this offset was ignored when loading the value back from the database, which could corrupt the data."
+    },
+    "old": {
+      "other": "Databasfunktionen ``supports_timezone`` brukade vara ``True`` för SQLite. Om du sparade ett medvetet datetime-objekt lagrade SQLite faktiskt en sträng som inkluderade en UTC-offset. Denna förskjutning ignorerades dock när värdet laddades tillbaka från databasen, vilket kunde korrumpera data."
+    },
+    "readback": {
+      "other": "Databasfunktionen ``supports_timezone`` var tidigare ``True`` för SQLite. Om du sparade ett datetime-objekt med tidszonsinformation lagrade SQLite en sträng som innehöll en UTC-förskjutning. Förskjutningen ignorerades dock när värdet lästes tillbaka från databasen, vilket kunde skada data."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aa403783523d486e05167b49818627fa:l:sv",
+    "source": {
+      "other": "In the context of time-zone support, this flag was changed to ``False``, and datetimes are now stored without time-zone information in SQLite. When :setting:`USE_TZ` is ``False``, if you attempt to save an aware datetime object, Django raises an exception."
+    },
+    "old": {
+      "other": "I samband med tidszonsstöd ändrades denna flagga till ``False``, och datatider lagras nu utan tidszonsinformation i SQLite. När :setting:`USE_TZ` är ``False``, om du försöker spara ett medvetet datetime-objekt, ger Django upphov till ett undantag."
+    },
+    "readback": {
+      "other": "I samband med tidszonsstödet ändrades flaggan till ``False``, och datum och tider lagras nu utan tidszonsinformation i SQLite. När :setting:`USE_TZ` är ``False`` ger Django upphov till ett undantag om du försöker spara ett datetime-objekt med tidszonsinformation."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a4358ec1fbf7baacb742ee1aa1c91956:l:sv",
+    "source": {
+      "other": "Database connection's thread-locality"
+    },
+    "old": {
+      "other": "Databasanslutningars trådlokala räckvidd"
+    },
+    "readback": {
+      "other": "Trådlokal räckvidd för databasanslutningar"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12537a83038ece4972b78e95b9f930f7:l:sv",
+    "source": {
+      "other": "``COMMENTS_BANNED_USERS_GROUP`` setting"
+    },
+    "old": {
+      "other": "Inställningen ``COMMENTS_BANNED_USERS_GROUP``"
+    },
+    "readback": {
+      "other": "Inställningen ``COMMENTS_BANNED_USERS_GROUP``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c6843056e3e775be1521160f1ec115c7:l:sv",
+    "source": {
+      "other": "Save this model manager in your custom comment app (e.g., in ``my_comments_app/managers.py``) and add it your custom comment app model::"
+    },
+    "old": {
+      "other": "Spara modellhanteraren i din egen kommentarsapp, till exempel i ``my_comments_app/managers.py``, och lägg till den i appens modell::"
+    },
+    "readback": {
+      "other": "Spara modellhanteraren i din egen kommentarsapp, till exempel i ``my_comments_app/managers.py``, och lägg till den i appens modell::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:674da5d241210a8dcf03b5e366dd47e5:l:sv",
+    "source": {
+      "other": "Don't forget to escape characters that have a special meaning in a regular expression, such as periods."
+    },
+    "old": {
+      "other": "Glöm inte att escapa tecken som har en speciell betydelse i ett reguljärt uttryck, t.ex. punkter."
+    },
+    "readback": {
+      "other": "Glöm inte att använda escape-sekvenser för tecken som har särskild betydelse i reguljära uttryck, till exempel punkter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f72c81824b64b206d0205a8131f65b69:l:sv",
+    "source": {
+      "other": "The ``open`` method of the base Storage class used to take an obscure parameter ``mixin`` that allowed you to dynamically change the base classes of the returned file object. This has been removed. In the rare case you relied on the ``mixin`` parameter, you can easily achieve the same by overriding the ``open`` method, like this::"
+    },
+    "old": {
+      "other": "Metoden ``open`` i basklassen Storage brukade ta en obskyr parameter ``mixin`` som gjorde att du dynamiskt kunde ändra basklasserna för det returnerade filobjektet. Detta har tagits bort. I det sällsynta fall du förlitade dig på parametern ``mixin`` kan du enkelt uppnå samma sak genom att åsidosätta metoden ``open``, så här::"
+    },
+    "readback": {
+      "other": "Metoden ``open`` i basklassen Storage tog tidigare emot den ovanliga parametern ``mixin``, som gjorde det möjligt att dynamiskt ändra basklasserna för det returnerade filobjektet. Parametern har tagits bort. Om du förlitade dig på den kan du åstadkomma samma sak genom att åsidosätta metoden ``open``, så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dfa011098cbffd04d004d99a1ac531a9:l:sv",
+    "source": {
+      "other": "The :tfilter:`urlize` filter no longer escapes every URL"
+    },
+    "old": {
+      "other": "Filtret :tfilter:`urlize` escaperar inte längre alla URL:er"
+    },
+    "readback": {
+      "other": "Filtret :tfilter:`urlize` escape-kodar inte längre alla URL:er"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6295b5866f4748a3f9fa88446571aedc:l:sv",
+    "source": {
+      "other": "When a URL contains a ``%xx`` sequence, where ``xx`` are two hexadecimal digits, :tfilter:`urlize` now assumes that the URL is already escaped and doesn't apply URL escaping again. This is wrong for URLs whose unquoted form contains a ``%xx`` sequence, but such URLs are very unlikely to happen in the wild, because they would confuse browsers too."
+    },
+    "old": {
+      "other": "När en URL innehåller en ``%xx``-sekvens där ``xx`` är två hexadecimala siffror antar :tfilter:`urlize` nu att URL:en redan har escapats och gör det inte igen. Det blir fel för URL:er vars ociterade form innehåller en ``%xx``-sekvens, men sådana URL:er är mycket osannolika eftersom de även skulle förvirra webbläsare."
+    },
+    "readback": {
+      "other": "När en URL innehåller en ``%xx``-sekvens där ``xx`` är två hexadecimala siffror antar :tfilter:`urlize` nu att URL:en redan har escape-kodats och kodar den inte igen. Det blir fel för URL:er vars avkodade form innehåller en ``%xx``-sekvens, men sådana URL:er är mycket osannolika eftersom de även skulle förvirra webbläsare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff13ea7785e5fce1d80102dc510d7697:l:sv",
+    "source": {
+      "other": "The default test runner no longer restores the database connections after tests' execution. This prevents the production database from being exposed to potential threads that would still be running and attempting to create new connections."
+    },
+    "old": {
+      "other": "Standardtestlöparen återställer inte längre databasanslutningarna efter att testerna har körts. Detta förhindrar att produktionsdatabasen exponeras för potentiella trådar som fortfarande skulle vara igång och försöka skapa nya anslutningar."
+    },
+    "readback": {
+      "other": "Standardtestköraren återställer inte längre databasanslutningarna efter att testerna har körts. Det hindrar att produktionsdatabasen exponeras för trådar som fortfarande kan vara aktiva och försöka skapa nya anslutningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fb2276831797a2b05791a5ad392248ee:l:sv",
+    "source": {
+      "other": ":djadmin:`manage.py help <help>` now groups available commands by application. If you depended on the output of this command -- if you parsed it, for example -- then you'll need to update your code. To get a list of all available management commands in a script, use :djadmin:`manage.py help --commands <help>` instead."
+    },
+    "old": {
+      "other": ":djadmin:`manage.py help <help>` grupperar nu tillgängliga kommandon efter app. Om du var beroende av utdata från det här kommandot - om du till exempel analyserade det - måste du uppdatera din kod. Om du vill få en lista över alla tillgängliga hanteringskommandon i ett skript använder du :djadmin:`manage.py help --commands <help>` istället."
+    },
+    "readback": {
+      "other": ":djadmin:`manage.py help <help>` grupperar nu tillgängliga kommandon efter app. Om du förlitade dig på utdata från kommandot, till exempel genom att tolka dem i kod, måste du uppdatera koden. Använd i stället :djadmin:`manage.py help --commands <help>` för att få en lista över alla tillgängliga hanteringskommandon i ett skript."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d30b49982ef7e1e7bdef2843e7e28ce:l:sv",
+    "source": {
+      "other": "Prior to 1.4, a default value was inserted for fixture objects that were missing a specific date or datetime value when auto_now or auto_now_add was set for the field. This was something that should not have worked, and in 1.4 loading such incomplete fixtures will fail. Because fixtures are a raw import, they should explicitly specify all field values, regardless of field options on the model."
+    },
+    "old": {
+      "other": "Före 1.4 infogades ett standardvärde för fixturobjekt som saknade ett specifikt datum- eller datetime-värde när auto_now eller auto_now_add ställdes in för fältet. Detta var något som inte borde ha fungerat, och i 1.4 kommer laddning av sådana ofullständiga fixturer att misslyckas. Eftersom fixturer är en råimport bör de uttryckligen ange alla fältvärden, oavsett fältalternativ i modellen."
+    },
+    "readback": {
+      "other": "Före 1.4 infogades ett standardvärde för fixturobjekt som saknade ett visst datum- eller datetime-värde när auto_now eller auto_now_add hade angetts för fältet. Det borde aldrig ha fungerat så, och i 1.4 misslyckas inläsning av sådana ofullständiga fixturer. Eftersom fixturer importeras utan bearbetning bör de uttryckligen ange alla fältvärden, oavsett modellfältens alternativ."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e634d9a481d5f55947756718bb25293:l:sv",
+    "source": {
+      "other": "Prior to Django 1.4, attributes were included in any markdown output regardless of safe mode setting of the filter. With version > 2.1 of the Python-Markdown library, an enable_attributes option was added. When the safe argument is passed to the markdown filter, both the ``safe_mode=True`` and ``enable_attributes=False`` options are set. If using a version of the Python-Markdown library less than 2.1, a warning is issued that the output is insecure."
+    },
+    "old": {
+      "other": "Före Django 1.4 inkluderades attribut i all Markdown-utdata oavsett filtrets inställning för säkert läge. I versioner av Python-Markdown över 2.1 tillkom alternativet ``enable_attributes``. När argumentet ``safe`` skickas till Markdown-filtret aktiveras både ``safe_mode=True`` och ``enable_attributes=False``. Om du använder en version av Python-Markdown under 2.1 visas en varning om att utdata är osäkra."
+    },
+    "readback": {
+      "other": "Före Django 1.4 inkluderades attribut i all Markdown-utdata oavsett filtrets inställning för säkert läge. I versioner av Python-Markdown över 2.1 tillkom alternativet ``enable_attributes``. När argumentet ``safe`` skickas till Markdown-filtret ställs både ``safe_mode=True`` och ``enable_attributes=False`` in. Om du använder en version av Python-Markdown under 2.1 visas en varning om att utdata är osäkra."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:938cefcab9da592f4225f071c8ea65ec:l:sv",
+    "source": {
+      "other": "The code that powers Databrowse is licensed under the same terms as Django itself, so it's available to be adopted by an individual or group as a third-party project."
+    },
+    "old": {
+      "other": "Koden som driver Databrowse är licensierad enligt samma villkor som Django själv, så den är tillgänglig för att antas av en individ eller grupp som ett tredjepartsprojekt."
+    },
+    "readback": {
+      "other": "Koden bakom Databrowse har samma licensvillkor som Django självt. En person eller grupp kan därför ta över den som ett tredjepartsprojekt."
+    }
   }
 ]
