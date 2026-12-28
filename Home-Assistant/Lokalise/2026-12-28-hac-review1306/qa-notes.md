@@ -1,0 +1,1 @@
+Granskning av HA 2026.9.0 mot aktiv svensk text i Lokalise. Referenser kontrollerades efter upplösning. L10n-lint rapporterar 0 fel och 34 varningar i upplöst text. 32 varningar gäller slutpunkt i den gemensamma OAuth2-referensen och 2 gäller slutpunkt i den gemensamma timeout-referensen. Referenserna har behållits.
