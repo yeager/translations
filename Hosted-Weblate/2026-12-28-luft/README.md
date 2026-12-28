@@ -125,3 +125,5 @@ check-swedish-tm.py jämför bokstavliga källtexter med de 15 installerade TMX-
 Vid jämförelsen förtydligades Barometers minnesvisning och kontextväxlingar. Publik nyckel används konsekvent i nätverks- och säkerhetsinställningarna. Senaste ändringar finns i den lokala patchen och är inte verifierade i Babblebird.
 
 Översättningsminnet och källkoden användes också för att kontrollera Mailmans utfällning och konsekvent benämning av Secure Boot. Grammatik och benämningar har anpassats i installations- och säkerhetstexterna.
+
+check-markup.py verifierar HTML-taggar, namngivna element och länkmål för samtliga 9 368 poster. 13 poster innehåller taggar och inga skillnader hittades. Se qa/markup/.
