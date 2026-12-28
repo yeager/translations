@@ -177,3 +177,5 @@ Anslutningsvyns återstående svenska poster sparades i Babblebird. Efter omladd
 Terrariums 56 återstående poster sparades i Babblebird. Efter omladdning var kön tom. De verifierade formuleringarna finns i live-verified.tsv.
 
 Convertibles 208 tidigare saknade poster sparades i Babblebird. Efter omladdning var To do tom. Pluralformer ingick. Se live-verified.tsv. Detta verifierar Babblebird, inte driftsättningen på luft.computer.
+
+Inställningarnas 71 saknade poster sparades i Babblebird, inklusive sökord för sidnamn. Arbetskön var tom efter omladdning. Se live-verified.tsv. Skärmväxling och Starts sökord har också förtydligats lokalt.

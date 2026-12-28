@@ -25,6 +25,6 @@ settings-page-themes = Teman
 settings-page-lock = Låsskärm
     .keywords = redigera låsskärm, låsskärmsklocka, meddelande på låsskärmen
 settings-page-gust = Start
-    .keywords = gust-knapp, palett, sökfält, programstartare, webbsökning, sökmotor, appmeny, fäst nya appar
+    .keywords = startknapp, palett, sökfält, programstartare, webbsökning, sökmotor, appmeny, fäst nya appar
 settings-page-corners = Hörn
     .keywords = rundade hörn, runda hörn, fyrkantiga hörn, skarpa hörn, fönsterhörn, hörnradie

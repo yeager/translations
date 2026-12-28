@@ -84,7 +84,7 @@ settings-page-lock = Låsskärm
 # These names never show as titles. They and their .keywords help search find the page that holds these settings.
 
 settings-page-gust = Start
-    .keywords = gust-knapp, palett, sökfält, programstartare, webbsökning, sökmotor, appmeny, fäst nya appar
+    .keywords = startknapp, palett, sökfält, programstartare, webbsökning, sökmotor, appmeny, fäst nya appar
 settings-page-keyboard = Tangentbord
     .keywords = inmatningskällor, tangentbordslayout, layout, kortkommandon, snabbtangenter, upprepning, tangentupprepning, språk, diktering
     .copilot-key = copilot-tangent
