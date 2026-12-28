@@ -17,6 +17,9 @@ for slug,path in manifest.items():
  baseline=entries((d/'baseline.ftl').read_text())
  additions=entries((d/'additions.ftl').read_text())
  en=entries(original)
+ corrections=entries((d/'corrections.ftl').read_text()) if (d/'corrections.ftl').exists() else {}
+ assert corrections.keys()<=baseline.keys(),slug
+ baseline.update(corrections)
  assert not (baseline.keys()|additions.keys())-en.keys(),slug
  assert not baseline.keys()&additions.keys(),slug
  assert en.keys()==baseline.keys()|additions.keys(),slug

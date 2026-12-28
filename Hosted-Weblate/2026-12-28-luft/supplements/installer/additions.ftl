@@ -1,0 +1,11 @@
+installer-user-name-taken = Systemet använder redan namnet { $name }. Välj ett annat användarnamn.
+installer-private-password = Välj ett lösenord med minst 8 tecken som skiljer sig från återställningsnyckeln.
+installer-recovery-key-invalid = Återställningsnyckeln är ogiltig
+installer-no-data = Ingen partition för Lufts data skapades
+installer-replacing-for-owner = Luft kan inte ersätta ett system åt någon annan och samtidigt behålla dess konton.
+installer-box-wrong-code = Koden öppnar inte flyttlådan
+installer-box-unsealed = Flyttlådan är inte låst med en kod och packas därför inte upp
+installer-erase-failed = Det gick inte att radera datorn
+installer-managed-layout = Din organisation kräver en personlig installation med krypterade konton.
+installer-managed-recovery = Din organisation kräver en personlig återställningsnyckel.
+installer-managed-startup = Din organisation kräver betrodd start. Aktivera Secure Boot och en kompatibel TPM före installationen.
