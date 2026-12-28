@@ -21,3 +21,5 @@ find-reuse.py tar sökvägen till källkodens checkout och hittar entydiga exakt
 Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ innehåller radgranskningen och en separat kontroll av variabler och pluralgrenar. Rovers dialogkatalog med 260 poster och skrivbordskatalog med 131 poster har också granskats. work/rover-dialogs/ innehåller radgranskningen.
 
 Schelf core (87 poster) och huvudkatalogen (210 poster) har också granskats. Radgranskningen finns i work/schelf-core/ och work/schelf/.
+
+Schelf Install (65 poster) och Pages (260 poster) har också granskats. Se work/schelf-install/ och work/schelf-pages/.
