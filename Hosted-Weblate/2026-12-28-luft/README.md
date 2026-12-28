@@ -265,3 +265,17 @@ audit-live-format.py jämför variabler, termer och attribut i liveöversättnin
 Portalernas gemensamma texter för utskrift och kortkommandon har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 De återstående startsidetexterna har jämförts med engelskan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Barometers skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Convertibles skrivbordsdialoger har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Easels skrivbordsdialoger har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Keyboards skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Magpies skrivbordsdialoger har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Soundboards skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Terrariums skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.

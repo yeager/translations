@@ -1,13 +1,13 @@
 error-no-sound = Filen innehåller inget ljud
 error-no-hotkeys = Det här skrivbordet har inga globala kortkommandon
 first-board = Ljud
-error-sound-gone = Ljudet är borta
+error-sound-gone = Ljudet finns inte längre
 app-name = Soundboard
 open = Öppna Soundboard
 error-unreadable = Det går inte att läsa ljudet
 error-no-sound-server = Ljudservern körs inte
 stop-all = Stoppa alla ljud
-error-board-gone = Tavlan är borta
+error-board-gone = Tavlan finns inte längre
 error-board-damaged = Tavelfilen är skadad
 quit = Avsluta
 error-too-long = Ljudet är för långt

@@ -1,15 +1,15 @@
 ## File dialogs
 
 magpie-dialog-open = Öppna
-magpie-dialog-filter = Foton, videor, musik, dokument och typsnitt
+magpie-dialog-filter = Foton, videor, musik, dokument och teckensnitt
 
 ## Fonts
 
-magpie-font-collection = Typsnittssamling
+magpie-font-collection = Teckensnittssamling
 magpie-font-damaged = Typsnittsfilen är skadad
 magpie-font-unreadable = Magpie kan inte läsa det här typsnittet
-magpie-font-no-free-name = Det finns inget ledigt namn för typsnittet i din typsnittsmapp
-magpie-font-not-found = Det gick inte att hitta typsnittet efter installationen
+magpie-font-no-free-name = Det finns inget ledigt namn för teckensnittet i din teckensnittsmapp
+magpie-font-not-found = Det gick inte att hitta teckensnittet efter installationen
 
 ## Videos
 

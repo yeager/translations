@@ -11,8 +11,8 @@ first-board = Ljud
 
 ## Things that can go wrong, shown in a message at the bottom of the window
 
-error-sound-gone = Ljudet är borta
-error-board-gone = Tavlan är borta
+error-sound-gone = Ljudet finns inte längre
+error-board-gone = Tavlan finns inte längre
 error-board-damaged = Tavelfilen är skadad
 error-too-long = Ljudet är för långt
 error-unreadable = Det går inte att läsa ljudet
