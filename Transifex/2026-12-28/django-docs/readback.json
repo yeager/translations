@@ -43966,5 +43966,329 @@
     "readback": {
       "other": "Använd parametern ``context`` i stället. När ``dictionary`` skickas som ett positionellt argument, vilket är vanligast, behövs inga ändringar."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21a0fcce86ddbfc1137703f4b45d5e79:l:sv",
+    "source": {
+      "other": "In previous Django versions, various internal ORM methods (mostly ``as_sql`` methods) accepted a ``qn`` (for \"quote name\") argument, which was a reference to a function that quoted identifiers for sending to the database. In Django 1.8, that argument has been renamed to ``compiler`` and is now a full ``SQLCompiler`` instance. For backwards-compatibility, calling a ``SQLCompiler`` instance performs the same name-quoting that the ``qn`` function used to. However, this backwards-compatibility shim is immediately deprecated: you should rename your ``qn`` arguments to ``compiler``, and call ``compiler.quote_name_unless_alias(...)`` where you previously called ``qn(...)``."
+    },
+    "old": {
+      "other": "I tidigare versioner av Django tog olika interna ORM-metoder, främst ``as_sql``, emot argumentet ``qn`` (”quote name”). Det var en referens till en funktion som citerade identifierare innan de skickades till databasen. I Django 1.8 har argumentet döpts om till ``compiler`` och är nu en fullständig instans av ``SQLCompiler``. Av bakåtkompatibilitetsskäl citerar anrop på en ``SQLCompiler``-instans namn på samma sätt som funktionen ``qn`` gjorde. Bakåtkompatibilitetsstödet har dock fasats ut direkt. Döp om argumenten ``qn`` till ``compiler`` och anropa ``compiler.quote_name_unless_alias(...)`` där du tidigare anropade ``qn(...)``."
+    },
+    "readback": {
+      "other": "I tidigare Django-versioner tog olika interna ORM-metoder, främst ``as_sql``-metoder, emot argumentet ``qn`` (”quote name”), en referens till en funktion som citerade identifierare för att skicka dem till databasen. I Django 1.8 har argumentet döpts om till ``compiler`` och är nu en fullständig ``SQLCompiler``-instans. För bakåtkompatibilitet citerar ett anrop till en ``SQLCompiler``-instans namn på samma sätt som funktionen ``qn`` gjorde. Detta stöd har dock redan fasats ut. Döp om dina ``qn``-argument till ``compiler`` och anropa ``compiler.quote_name_unless_alias(...)`` där du tidigare anropade ``qn(...)``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5bc4eebef975bec1cfb3c882698c27a9:l:sv",
+    "source": {
+      "other": "``ssi`` template tag"
+    },
+    "old": {
+      "other": "``ssi`` mall tagg"
+    },
+    "readback": {
+      "other": "Malltaggen ``ssi``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a863fcc4b0d1f822e27fafa84095355e:l:sv",
+    "source": {
+      "other": "``GeoQuerySet`` aggregate methods"
+    },
+    "old": {
+      "other": "aggregerade metoder för ``GeoQuerySet``"
+    },
+    "readback": {
+      "other": "Aggregatmetoder för ``GeoQuerySet``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d7717d3226ff0c7fe3bf095c25bfe2c4:l:sv",
+    "source": {
+      "other": "Usage of the hardcoded *Hold down \"Control\", or \"Command\" on a Mac, to select more than one.* string to override or append to user-provided ``help_text`` in forms for ``ManyToMany`` model fields is not performed by Django anymore either at the model or forms layer."
+    },
+    "old": {
+      "other": "Django använder inte längre den hårdkodade strängen *Håll ned Control, eller Kommando på en Mac, för att välja flera.* för att ersätta eller lägga till text i användarens ``help_text`` för formulärfält av typen ``ManyToMany``. Detta gäller både modell- och formulärlagret."
+    },
+    "readback": {
+      "other": "Django använder inte längre den hårdkodade texten *Hold down \"Control\", or \"Command\" on a Mac, to select more than one.* för att ersätta eller lägga till text i användarens ``help_text`` för formulärfält av typen ``ManyToMany``. Detta gäller både modell- och formulärlagret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d7b436a54f10d33a95f3b70666ccc2bb:l:sv",
+    "source": {
+      "other": "Fixed database introspection with SQLite 3.8.9 (released April 8, 2015) (:ticket:`24637`)."
+    },
+    "old": {
+      "other": "Fixad databasintrospektion med SQLite 3.8.9 (släppt 8 april 2015) (:ticket:`24637`)."
+    },
+    "readback": {
+      "other": "Åtgärdade databasinspektionen med SQLite 3.8.9 (släppt den 8 april 2015) (:ticket:`24637`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:30411c905386e1b708b9825d31657d95:l:sv",
+    "source": {
+      "other": "Fixed a database table name quoting regression (:ticket:`24605`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression vid citering av tabellnamn i databas (:ticket:`24605`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression vid citering av databastabellnamn (:ticket:`24605`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:488b2dd1c1e4b876072389b271127e14:l:sv",
+    "source": {
+      "other": "Fixed a migration crash when applying migrations with model managers on Python 3 that were generated on Python 2 (:ticket:`24701`)."
+    },
+    "old": {
+      "other": "Åtgärdade en krasch vid migrering när man använde migreringar med modellhanterare på Python 3 som genererades på Python 2 (:ticket:`24701`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch vid migrering när migreringar med modellhanterare som genererats på Python 2 tillämpades på Python 3 (:ticket:`24701`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5a92553ceb30a5f307960b06215143a8:l:sv",
+    "source": {
+      "other": "CVE-2016-2512: Malicious redirect and possible XSS attack via user-supplied redirect URLs containing basic auth"
+    },
+    "old": {
+      "other": "CVE-2016-2512: Skadlig omdirigering och möjlig XSS-attack via omdirigeringsadresser från användare med grundläggande autentiseringsuppgifter"
+    },
+    "readback": {
+      "other": "CVE-2016-2512: Skadlig omdirigering och möjlig XSS-attack via användarangivna omdirigeringsadresser med grundläggande autentiseringsuppgifter"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b731f8cfa9b4cd149b038741e2dd7621:l:sv",
+    "source": {
+      "other": "In each major version of Django since 1.6, the default number of iterations for the ``PBKDF2PasswordHasher`` and its subclasses has increased. This improves the security of the password as the speed of hardware increases, however, it also creates a timing difference between a login request for a user with a password encoded in an older number of iterations and login request for a nonexistent user (which runs the default hasher's default number of iterations since Django 1.6)."
+    },
+    "old": {
+      "other": "I varje större version av Django sedan 1.6 har standardantalet iterationer för ``PBKDF2PasswordHasher`` och dess underklasser ökat. Detta förbättrar lösenordets säkerhet när hårdvarans hastighet ökar, men det skapar också en tidsskillnad mellan en inloggningsbegäran för en användare med ett lösenord kodat i ett äldre antal iterationer och inloggningsbegäran för en icke-existerande användare (som kör standardhasherens standardantal iterationer sedan Django 1.6)."
+    },
+    "readback": {
+      "other": "I varje större version av Django sedan 1.6 har standardantalet iterationer för ``PBKDF2PasswordHasher`` och dess underklasser ökat. Det förbättrar lösenordens säkerhet när hårdvaran blir snabbare. Samtidigt uppstår en tidsskillnad mellan en inloggningsbegäran för en användare vars lösenord kodats med ett äldre antal iterationer och en begäran för en användare som inte finns. I det senare fallet används standardhasharens standardantal iterationer, vilket har varit fallet sedan Django 1.6."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:90dcd8bb15575c4fa1b2cfe105c912f4:l:sv",
+    "source": {
+      "other": "The new ``BasePasswordHasher.harden_runtime()`` method allows hashers to bridge the runtime gap between the work factor (e.g. iterations) supplied in existing encoded passwords and the default work factor of the hasher. This method is implemented for ``PBKDF2PasswordHasher``  and ``BCryptPasswordHasher``. The number of rounds for the latter hasher hasn't changed since Django 1.4, but some projects may subclass it and increase the work factor as needed."
+    },
+    "old": {
+      "other": "Den nya metoden ``BasePasswordHasher.harden_runtime()`` gör det möjligt för hashare att överbrygga körtidsgapet mellan arbetsfaktorn (t.ex. iterationer) som tillhandahålls i befintliga kodade lösenord och standardarbetsfaktorn för hasharen. Den här metoden är implementerad för ``PBKDF2PasswordHasher`` och ``BCryptPasswordHasher``. Antalet rundor för den senare hasharen har inte ändrats sedan Django 1.4, men vissa projekt kan underklassa den och öka arbetsfaktorn efter behov."
+    },
+    "readback": {
+      "other": "Den nya metoden ``BasePasswordHasher.harden_runtime()`` gör det möjligt för hashare att kompensera för skillnaden i körtid mellan arbetsfaktorn (t.ex. antalet iterationer) för befintliga kodade lösenord och hasharens standardarbetsfaktor. Metoden har implementerats för ``PBKDF2PasswordHasher`` och ``BCryptPasswordHasher``. Antalet rundor för den senare har inte ändrats sedan Django 1.4, men vissa projekt kan skapa en underklass och öka arbetsfaktorn efter behov."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0748b73c7474af30234c978d45b28973:l:sv",
+    "source": {
+      "other": "A warning will be emitted for any :ref:`third-party password hashers that don't implement <write-your-own-password-hasher>` a ``harden_runtime()`` method."
+    },
+    "old": {
+      "other": "En varning kommer att skickas ut för alla :ref:`tredjeparts lösenordshashers som inte implementerar <write-your-own-password-hasher>` en ``harden_runtime()`` metod."
+    },
+    "readback": {
+      "other": "En varning utfärdas för alla :ref:`lösenordshashare från tredje part som inte implementerar <write-your-own-password-hasher>` en metod ``harden_runtime()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:04c7c1b3b8cefd599667f9f3c9b457a5:l:sv",
+    "source": {
+      "other": "Fixed ``BoundField`` to reallow slices of subwidgets (:ticket:`26267`)."
+    },
+    "old": {
+      "other": "Åtgärdade ``BoundField`` så att det åter går att använda snitt på underkomponenter (:ticket:`26267`)."
+    },
+    "readback": {
+      "other": "Rättade ``BoundField`` så att det åter går att använda utsnitt av underkomponenter (:ticket:`26267`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3266aecb894b7830ebc85f3461c39467:l:sv",
+    "source": {
+      "other": "CSRF protection bypass on a site with Google Analytics"
+    },
+    "old": {
+      "other": "Omkoppling av CSRF-skydd på en webbplats med Google Analytics"
+    },
+    "readback": {
+      "other": "Kringgående av CSRF-skydd på en webbplats med Google Analytics"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db63ef857c15513011ba7ff6fdcf114f:l:sv",
+    "source": {
+      "other": "Older versions of Django don't validate the ``Host`` header against ``settings.ALLOWED_HOSTS`` when ``settings.DEBUG=True``. This makes them vulnerable to a `DNS rebinding attack <https://benmmurphy.github.io/blog/2016/07/11/rails-webconsole-dns-rebinding/>`_."
+    },
+    "old": {
+      "other": "Äldre versioner av Django validerar inte ``Host``-huvudet mot ``settings.ALLOWED_HOSTS`` när ``settings.DEBUG=True``. Därför är de sårbara för en `DNS-omdirigeringsattack <https://benmmurphy.github.io/blog/2016/07/11/rails-webconsole-dns-rebinding/>`_."
+    },
+    "readback": {
+      "other": "Äldre versioner av Django validerar inte ``Host``-huvudet mot ``settings.ALLOWED_HOSTS`` när ``settings.DEBUG=True``. Därför är de sårbara för en attack med DNS-ombindning, en så kallad `DNS rebinding attack <https://benmmurphy.github.io/blog/2016/07/11/rails-webconsole-dns-rebinding/>`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2b321de6b7387f3e3a5c8c15dc096dc9:l:sv",
+    "source": {
+      "other": "The ``django.utils.html.urlize()`` function was extremely slow to evaluate certain inputs due to a catastrophic backtracking vulnerability in a regular expression. The ``urlize()`` function is used to implement the ``urlize`` and ``urlizetrunc`` template filters, which were thus vulnerable."
+    },
+    "old": {
+      "other": "Funktionen ``django.utils.html.urlize()`` var extremt långsam när den utvärderade vissa indata på grund av en katastrofal backtracking-sårbarhet i ett reguljärt uttryck. Funktionen ``urlize()`` används för att implementera mallfiltren ``urlize`` och ``urlizetrunc``, som därmed var sårbara."
+    },
+    "readback": {
+      "other": "Funktionen ``django.utils.html.urlize()`` var extremt långsam när den utvärderade vissa indata på grund av en sårbarhet för katastrofal backtracking i ett reguljärt uttryck. Funktionen ``urlize()`` används för att implementera mallfiltren ``urlize`` och ``urlizetrunc``, som därmed var sårbara."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0e479f1a8c6d54ecc93e32317af61c7c:l:sv",
+    "source": {
+      "other": "A change to ``session.flush()`` in the ``cached_db`` session backend in Django 1.8 mistakenly sets the session key to an empty string rather than ``None``. An empty string is treated as a valid session key and the session cookie is set accordingly. Any users with an empty string in their session cookie will use the same session store. ``session.flush()`` is called by ``django.contrib.auth.logout()`` and, more seriously, by ``django.contrib.auth.login()`` when a user switches accounts. If a user is logged in and logs in again to a different account (without logging out) the session is flushed to avoid reuse. After the session is flushed (and its session key becomes ``''``) the account details are set on the session and the session is saved. Any users with an empty string in their session cookie will now be logged into that account."
+    },
+    "old": {
+      "other": "En ändring av ``session.flush()`` i ``cached_db`` session backend i Django 1.8 sätter felaktigt sessionsnyckeln till en tom sträng istället för ``None``. En tom sträng behandlas som en giltig sessionsnyckel och sessionskakan ställs in i enlighet med detta. Alla användare med en tom sträng i sin sessionskaka kommer att använda samma sessionslager. ``session.flush()`` anropas av ``django.contrib.auth.logout()`` och, mer allvarligt, av ``django.contrib.auth.login()`` när en användare byter konto. Om en användare är inloggad och loggar in igen på ett annat konto (utan att logga ut) spolas sessionen för att undvika återanvändning. När sessionen har spolats (och dess sessionsnyckel blir ``''``) ställs kontouppgifterna in på sessionen och sessionen sparas. Alla användare som har en tom sträng i sin sessionskaka kommer nu att vara inloggade på det kontot."
+    },
+    "readback": {
+      "other": "En ändring av ``session.flush()`` i sessionsbakänden ``cached_db`` i Django 1.8 sätter felaktigt sessionsnyckeln till en tom sträng i stället för ``None``. En tom sträng behandlas som en giltig sessionsnyckel och sessionskakan ställs in i enlighet med detta. Alla användare med en tom sträng i sin sessionskaka använder samma sessionslager. ``session.flush()`` anropas av ``django.contrib.auth.logout()`` och, allvarligare, av ``django.contrib.auth.login()`` när en användare byter konto. Om en inloggad användare loggar in på ett annat konto utan att först logga ut töms sessionen för att undvika återanvändning. När sessionen har tömts och sessionsnyckeln blivit ``''`` läggs kontouppgifterna in i sessionen och den sparas. Alla användare som har en tom sträng i sin sessionskaka blir då inloggade på det kontot."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ceefcc4455e9e7f443824aa734576f46:l:sv",
+    "source": {
+      "other": "Corrected join promotion for ``Case`` expressions. For example, annotating a query with a  ``Case`` expression could unexpectedly filter out results (:ticket:`24766`)."
+    },
+    "old": {
+      "other": "Åtgärdade främjandet av join-kopplingar i ``Case``-uttryck. En fråga med annotering av ett ``Case``-uttryck kunde exempelvis oväntat filtrera bort resultat (:ticket:`24766`)."
+    },
+    "readback": {
+      "other": "Rättade uppgraderingen av join-kopplingar för ``Case``-uttryck. En fråga med annotering av ett ``Case``-uttryck kunde exempelvis oväntat filtrera bort resultat (:ticket:`24766`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:74228ccadfcefb6b0fbdda560bca2782:l:sv",
+    "source": {
+      "other": "Fixed ``isnull`` lookup for ``HStoreField`` (:ticket:`24751`)."
+    },
+    "old": {
+      "other": "Fixad ``isnull`` lookup för ``HStoreField`` (:ticket:`24751`)."
+    },
+    "readback": {
+      "other": "Rättade ``isnull``-uppslagning för ``HStoreField`` (:ticket:`24751`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:57e71a5f3f099957916dfbc627e48dd7:l:sv",
+    "source": {
+      "other": "Reverted an optimization to the CSRF template context processor which caused a regression (:ticket:`24836`)."
+    },
+    "old": {
+      "other": "Återställde en optimering av CSRF-mallkontextprocessorn som orsakade en regression (:ticket:`24836`)."
+    },
+    "readback": {
+      "other": "Återkallade en optimering av CSRF-mallkontextprocessorn som orsakade en regression (:ticket:`24836`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b49936ccdf551958c3df6049ce21cc45:l:sv",
+    "source": {
+      "other": "Fixed quoting of SQL when renaming a field to ``AutoField`` in PostgreSQL (:ticket:`24892`)."
+    },
+    "old": {
+      "other": "Åtgärdade citeringen av SQL när ett fält döps om till ``AutoField`` i PostgreSQL (:ticket:`24892`)."
+    },
+    "readback": {
+      "other": "Åtgärdade citeringen i SQL när ett fält ändras till ``AutoField`` i PostgreSQL (:ticket:`24892`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:88b13bb8178dbe1d0735a1bdd5499657:l:sv",
+    "source": {
+      "other": "Corrected join promotion for multiple ``Case`` expressions. Annotating a query with multiple  ``Case`` expressions could unexpectedly filter out results (:ticket:`24924`)."
+    },
+    "old": {
+      "other": "Åtgärdade främjandet av join-kopplingar för flera ``Case``-uttryck. En fråga med annoteringar från flera ``Case``-uttryck kunde oväntat filtrera bort resultat (:ticket:`24924`)."
+    },
+    "readback": {
+      "other": "Rättade uppgraderingen av join-kopplingar för flera ``Case``-uttryck. En fråga med annoteringar från flera ``Case``-uttryck kunde oväntat filtrera bort resultat (:ticket:`24924`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5c5e027e87a8c5e5493d1668117dfea1:l:sv",
+    "source": {
+      "other": "Fixed crash when uploading images with MIME types that Pillow doesn't detect, such as bitmap, in ``forms.ImageField`` (:ticket:`24948`)."
+    },
+    "old": {
+      "other": "Åtgärdade en krasch vid uppladdning av bilder med MIME-typer som Pillow inte identifierar, exempelvis bitmappar, i ``forms.ImageField`` (:ticket:`24948`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch vid uppladdning av bilder med MIME-typer som Pillow inte identifierar, exempelvis för bitmappsbilder, i ``forms.ImageField`` (:ticket:`24948`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b8e894006a5c2fde6ad7832820671c22:l:sv",
+    "source": {
+      "other": "Made the development server's autoreload more robust (:ticket:`24704`)."
+    },
+    "old": {
+      "other": "Gjorde utvecklingsserverns automatiska omladdning tåligare (:ticket:`24704`)."
+    },
+    "readback": {
+      "other": "Gjorde utvecklingsserverns automatiska omladdning mer robust (:ticket:`24704`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:77f7761452704c039fd4c9f86097770c:l:sv",
+    "source": {
+      "other": "Made ``translation.override()`` clear the overridden language when a translation isn't initially active (:ticket:`25295`)."
+    },
+    "old": {
+      "other": "Ändrade ``translation.override()`` så att det åsidosatta språket rensas när ingen översättning är aktiv från början (:ticket:`25295`)."
+    },
+    "readback": {
+      "other": "Ändrade ``translation.override()`` så att den återställer språket till oaktiverat när ingen översättning var aktiv från början (:ticket:`25295`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b4ed0297191b9c3adf948b22143a3f10:l:sv",
+    "source": {
+      "other": "Fixed incorrect queries with multiple many-to-many fields on a model with the same 'to' model and with ``related_name`` set to '+' (:ticket:`24505`, :ticket:`25486`)."
+    },
+    "old": {
+      "other": "Åtgärdade felaktiga frågor med flera många-till-många-fält i en modell som har samma relaterade modell och ``related_name`` inställt på ``'+'`` (:ticket:`24505`, :ticket:`25486`)."
+    },
+    "readback": {
+      "other": "Åtgärdade felaktiga frågor när en modell har flera många-till-många-fält som pekar på samma målmodell och har ``related_name`` satt till ``'+'`` (:ticket:`24505`, :ticket:`25486`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ad1ed7c37dd8ba65b79c9b50a0e66493:l:sv",
+    "source": {
+      "other": "Made deferred models use their proxied model's ``_meta.apps`` for caching and retrieval (:ticket:`25563`). This prevents any models generated in data migrations using ``QuerySet.defer()`` from leaking to test and application code."
+    },
+    "old": {
+      "other": "Skapade uppskjutna modeller använder sin proxied-modells ``_meta.apps`` för cachelagring och hämtning (:ticket:`25563`). Detta förhindrar att modeller som genereras i datamigreringar med hjälp av ``QuerySet.defer()`` läcker ut till test- och appkod."
+    },
+    "readback": {
+      "other": "Modeller som skapats genom uppskjuten inläsning använder nu den underliggande modellens ``_meta.apps`` för cachelagring och hämtning (:ticket:`25563`). Det hindrar modeller som skapas i datamigreringar med ``QuerySet.defer()`` från att läcka ut till test- och appkod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5e48e61fddc28662efbff6b2db1aef63:l:sv",
+    "source": {
+      "other": "Fixed a regression in ``URLValidator`` that allowed URLs with consecutive dots in the domain section (like ``http://example..com/``) to pass (:ticket:`25620`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i ``URLValidator`` som tillät URL:er med på varandra följande punkter i domänavsnittet (som ``http://example..com/``) att godkännas (:ticket:`25620`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i ``URLValidator`` som gjorde att URL:er med två eller flera punkter i följd i domännamnet (som ``http://example..com/``) godkändes (:ticket:`25620`)."
+    }
   }
 ]
