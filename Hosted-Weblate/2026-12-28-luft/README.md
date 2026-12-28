@@ -45,3 +45,5 @@ Tangentbord har 163 nya svenska poster, inklusive namn på döda tangenter och i
 Fyra Schelf CLI-texter har sparats i Babblebird och verifierats efter att sidan öppnats på nytt med filtret All. Se live-verified.tsv. Detta bekräftar sparandet i Babblebird, inte att uppströmskoden har uppdaterats.
 
 Heft har 345 nya svenska poster för anteckningar, pennverktyg och inspelningar. Se work/heft/.
+
+Easel har 390 nya svenska poster för bildredigering, lager och arbetsytor. Se work/easel/.
