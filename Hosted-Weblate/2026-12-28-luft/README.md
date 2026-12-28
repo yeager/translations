@@ -37,3 +37,5 @@ Mailmans katalog har 200 nya svenska poster, inklusive läsvy, skräppost, avsä
 Diskar har 270 nya svenska poster för bland annat partitioner, diskavbildningar och kryptering. Se work/disks/.
 
 Barometer har 264 nya svenska poster för processer och maskinvarustatistik. Se work/barometer/.
+
+Convertible har 186 nya svenska poster för konvertering och redigering. Se work/convertible/.
