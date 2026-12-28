@@ -1,0 +1,372 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-17 07:16+0000\n"
+"PO-Revision-Date: 2026-12-28 22:11+0000\n"
+"Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
+"Language-Team: Swedish <https://weblate.osgeo.org/projects/postgis/postgis-manual/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1\n"
+
+#. Tag: para
+#, no-c-format
+msgid "<varname>data</varname> input FlatGeobuf data."
+msgstr "<varname>data</varname> FlatGeobuf-data."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If <varname>startfraction</varname> and <varname>endfraction</varname> have "
+"the same value this is equivalent to <xref "
+"linkend=\"ST_LineInterpolatePoint\"/>."
+msgstr ""
+"Om <varname>startfraction</varname> och <varname>endfraction</varname> har "
+"samma värde är detta likvärdigt med <xref "
+"linkend=\"ST_LineInterpolatePoint\"/>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"A concave hull is a (usually) concave geometry which contains the input, and"
+" whose vertices are a subset of the input vertices. In the general case the "
+"concave hull is a Polygon. The concave hull of two or more collinear points "
+"is a two-point LineString. The concave hull of one or more identical points "
+"is a Point. The polygon will not contain holes unless the optional "
+"<varname>param_allow_holes</varname> argument is specified as true."
+msgstr ""
+"Ett konkavt skrov är en (vanligtvis) konkav geometri som innehåller indata "
+"och vars hörn är en delmängd av indatans hörn. I det allmänna fallet är det "
+"konkava skrovet en polygon. Det konkava skrovet av två eller flera "
+"kollinjära punkter är en LineString med två punkter. Det konkava skrovet av "
+"en eller flera identiska punkter är en Point. Polygonen kommer inte att "
+"innehålla hål om inte det valfria "
+"<varname>param_allow_holes</varname>-argumentet anges som true."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The <varname>param_pctconvex</varname> controls the concaveness of the "
+"computed hull. A value of 1 produces the convex hull. Values between 1 and 0"
+" produce hulls of increasing concaveness. A value of 0 produces a hull with "
+"maximum concaveness (but still a single polygon). Choosing a suitable value "
+"depends on the nature of the input data, but often values between 0.3 and "
+"0.1 produce reasonable results."
+msgstr ""
+"<varname>param_pctconvex</varname> styr den beräknade skrovets konkavitet. "
+"Ett värde på 1 ger det konvexa skrovet. Värden mellan 1 och 0 ger skrov med "
+"ökande konkavitet. Ett värde på 0 ger ett skrov med maximal konkavitet (men "
+"fortfarande en enda polygon). Valet av ett lämpligt värde beror på hur "
+"indata ser ut, men ofta ger värden mellan 0,3 och 0,1 rimliga resultat."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Computes the <link "
+"xlink:href=\"http://en.wikipedia.org/wiki/Delaunay_triangulation\">Delaunay "
+"triangulation</link> of the vertices of the input geometry. The optional "
+"<varname>tolerance</varname> can be used to snap nearby input vertices "
+"together, which improves robustness in some situations. The result geometry "
+"is bounded by the convex hull of the input vertices. The result geometry "
+"representation is determined by the <varname>flags</varname> code:"
+msgstr ""
+"Beräknar <link "
+"xlink:href=\"http://en.wikipedia.org/wiki/Delaunay_triangulation\">Delaunay-"
+"trianguleringen</link> av hörnen i indatageometrin. Den valfria "
+"<varname>tolerance</varname> kan användas för att fästa ihop närliggande "
+"indatavertikaler, vilket förbättrar robustheten i vissa situationer. "
+"Resultatgeometrin avgränsas av den konvexa skrovet av indatapunkterna. "
+"Representationen av resultatgeometrin bestäms av "
+"<varname>flaggkoden</varname>:"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The algorithm iterates until the distance change between successive "
+"iterations is less than the supplied <varname>tolerance</varname> parameter."
+" If this condition has not been met after <varname>max_iterations</varname> "
+"iterations, the function produces an error and exits, unless "
+"<varname>fail_if_not_converged</varname> is set to <code>false</code> (the "
+"default)."
+msgstr ""
+"Algoritmen itererar tills avståndsförändringen mellan på varandra följande "
+"iterationer är mindre än den angivna <varname>tolerance</varname>. Om detta "
+"villkor inte har uppfyllts efter <varname>max_iterations</varname> "
+"iterationer, producerar funktionen ett fel och avslutas, såvida inte "
+"<varname>fail_if_not_converged</varname> är satt till <code>false</code> "
+"(standard)."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If a <varname>tolerance</varname> argument is not provided, the tolerance "
+"value is calculated based on the extent of the input geometry."
+msgstr ""
+"Om inget <varname>tolerance</varname> anges beräknas toleransvärdet baserat "
+"på omfattningen av indatageometrin."
+
+#. Tag: para
+#, no-c-format
+msgid "<varname>radius</varname> - radius of the circle"
+msgstr "<varname>radius</varname> - cirkelns radie"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Computes a two-dimensional <link "
+"xlink:href=\"https://en.wikipedia.org/wiki/Voronoi_diagram\">Voronoi "
+"diagram</link> from the vertices of the supplied geometry and returns the "
+"boundaries between cells in the diagram as a MultiLineString. Returns null "
+"if input geometry is null. Returns an empty geometry collection if the input"
+" geometry contains only one vertex. Returns an empty geometry collection if "
+"the <varname>extend_to</varname> envelope has zero area."
+msgstr ""
+"Beräknar ett tvådimensionellt <link "
+"xlink:href=\"https://en.wikipedia.org/wiki/Voronoi_diagram\">Voronoi-"
+"diagram</link> från hörnen i den angivna geometrin och returnerar gränserna "
+"mellan cellerna i diagrammet som en MultiLineString. Returnerar null om "
+"indatageometrin är null. Returnerar en tom geometrisamling om "
+"indatageometrin endast innehåller ett vertex. Returnerar en tom "
+"geometrisamling om <varname>extend_to</varname>-kuvertet har noll area."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>tolerance</varname>: The distance within which vertices will be "
+"considered equivalent. Robustness of the algorithm can be improved by "
+"supplying a nonzero tolerance distance. (default = 0.0)"
+msgstr ""
+"<varname>tolerance</varname>: Det avstånd inom vilket hörn anses vara "
+"likvärdiga. Algoritmens robusthet kan förbättras genom att ange ett "
+"toleransavstånd som inte är noll. (standard = 0,0)"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Computes a two-dimensional <link "
+"xlink:href=\"https://en.wikipedia.org/wiki/Voronoi_diagram\">Voronoi "
+"diagram</link> from the vertices of the supplied geometry. The result is a "
+"GEOMETRYCOLLECTION of POLYGONs that covers an envelope larger than the "
+"extent of the input vertices. Returns null if input geometry is null. "
+"Returns an empty geometry collection if the input geometry contains only one"
+" vertex. Returns an empty geometry collection if the "
+"<varname>extend_to</varname> envelope has zero area."
+msgstr ""
+"Beräknar ett tvådimensionellt <link "
+"xlink:href=\"https://en.wikipedia.org/wiki/Voronoi_diagram\">Voronoi-"
+"diagram</link> från hörnen i den angivna geometrin. Resultatet är en "
+"GEOMETRYCOLLECTION av POLYGONER som täcker ett kuvert som är större än "
+"omfattningen av de ingående hörnen. Returnerar null om indatageometrin är "
+"null. Returnerar en tom geometrisamling om indatageometrin endast innehåller"
+" en vertex. Returnerar en tom geometrisamling om "
+"<varname>extend_to</varname>-kuvertet har noll area."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"When the <varname>ovschema</varname> and <varname>refschema</varname> "
+"parameters are omitted, the first table found scanning the "
+"<varname>search_path</varname> will be used."
+msgstr ""
+"När parametrarna <varname>ovschema</varname> och "
+"<varname>refschema</varname> utelämnas används den första tabellen som "
+"hittas när <varname>search_path</varname> skannas."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"When the <varname>ovschema</varname> parameter is omitted, the first table "
+"found scanning the <varname>search_path</varname> will be used."
+msgstr ""
+"Om parametern <varname>ovschema</varname> utelämnas används den första "
+"tabellen som hittas när <varname>search_path</varname> skannas."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"For the variant that takes an array of rasters (Variant 5), if "
+"<varname>torast</varname> is NULL then the <varname>fromband</varname> band "
+"of each raster in the array is accumulated into a new raster."
+msgstr ""
+"För den variant som tar en array av raster (variant 5), om "
+"<varname>torast</varname> är NULL, ackumuleras "
+"<varname>fromband</varname>-bandet för varje raster i arrayen till ett nytt "
+"raster."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"For Variant 1, the specific pixels to be set are determined by the "
+"<varname>columnx</varname>, <varname>rowy</varname> pixel coordinates and "
+"the dimensions of the <varname>newvalueset</varname> array. "
+"<varname>noset</varname> can be used to prevent pixels with values present "
+"in <varname>newvalueset</varname> from being set (due to PostgreSQL not "
+"permitting ragged/jagged arrays). See example Variant 1."
+msgstr ""
+"För variant 1 bestäms de specifika pixlarna som ska ställas in av "
+"<varname>columnx</varname>, <varname>rowy</varname>-pixelkoordinaterna och "
+"dimensionerna för <varname>newvalueset</varname>-arrayen. "
+"<varname>noset</varname> kan användas för att förhindra att pixlar med "
+"värden som finns i <varname>newvalueset</varname> ställs in (på grund av att"
+" PostgreSQL inte tillåter ragged / jagged arrays). Se exempel Variant 1."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Variant 2 is like Variant 1 but with a simple double precision "
+"<varname>nosetvalue</varname> instead of a boolean <varname>noset</varname> "
+"array. Elements in <varname>newvalueset</varname> with the "
+"<varname>nosetvalue</varname> value with be skipped. See example Variant 2."
+msgstr ""
+"Variant 2 är som variant 1 men med ett enkelt <varname>nosetvalue</varname> "
+"med dubbel precision i stället för en boolesk "
+"<varname>noset</varname>-array. Element i <varname>newvalueset</varname> med"
+" värdet <varname>nosetvalue</varname> hoppas över. Se exempel Variant 2."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>quality</varname> number from 0 to 100. The higher the number the "
+"crisper the image."
+msgstr ""
+"<varname>quality</varname> från 0 till 100. Ju högre siffra desto skarpare "
+"blir bilden."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>compression</varname> number from 1 to 9. The higher the number the"
+" greater the compression."
+msgstr ""
+"<varname>compression</varname> från 1 till 9. Ju högre siffra desto större "
+"kompression."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>compression</varname> Compression expression -- JPEG90 (or some "
+"other percent), LZW, JPEG, DEFLATE9."
+msgstr ""
+"<varname>compression</varname> Kompressionsuttryck -- JPEG90 (eller någon "
+"annan procent), LZW, JPEG, DEFLATE9."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Apply a <varname>colormap</varname> to the band at <varname>nband</varname> "
+"of <varname>rast</varname> resulting a new raster comprised of up to four "
+"8BUI bands. The number of 8BUI bands in the new raster is determined by the "
+"number of color components defined in <varname>colormap</varname>."
+msgstr ""
+"Tillämpa en <varname>colormap</varname> på bandet vid "
+"<varname>nband</varname> i <varname>rast</varname>, vilket resulterar i ett "
+"nytt raster som består av upp till fyra 8BUI-band. Antalet 8BUI-band i det "
+"nya rastret bestäms av antalet färgkomponenter som definieras i "
+"<varname>colormap</varname>."
+
+#. Tag: para
+#, no-c-format
+msgid "Valid pre-defined <varname>colormap</varname> keyword:"
+msgstr "Giltigt fördefinierat nyckelord för <varname>colormap</varname>:"
+
+#. Tag: para
+#, no-c-format
+msgid "Valid keywords for <varname>method</varname>:"
+msgstr "Giltiga nyckelord för <varname>method</varname>:"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If <varname>pixeltype</varname> is passed in, then the new raster will have "
+"a band of that pixeltype. If pixeltype is passed NULL, then the new raster "
+"band will have the same pixeltype as the input <varname>rast</varname> band."
+msgstr ""
+"Om <varname>pixeltype</varname> skickas in kommer det nya rastret att ha ett"
+" band av den pixeltypen. Om pixeltyp skickas till NULL kommer det nya "
+"rasterbandet att ha samma pixeltyp som det ingående "
+"<varname>rasterbandet</varname>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If <varname>pixeltype</varname> is passed in, then the new raster will have "
+"a band of that pixeltype. If pixeltype is passed NULL or no pixel type "
+"specified, then the new raster band will have the same pixeltype as the "
+"input <varname>rast1</varname> band."
+msgstr ""
+"Om <varname>pixeltype</varname> skickas in kommer det nya rastret att ha ett"
+" band av den pixeltypen. Om pixeltype skickas till NULL eller ingen pixeltyp"
+" anges, kommer det nya rasterbandet att ha samma pixeltyp som det inmatade "
+"<varname>rast1</varname>-bandet."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The <varname>userfunction</varname> may accept two or three arguments: a "
+"float value, an optional integer array, and a variadic text array. The first"
+" argument is the value of an individual raster cell (regardless of the "
+"raster datatype). The second argument is the position of the current "
+"processing cell in the form '{x,y}'. The third argument indicates that all "
+"remaining parameters to <xref linkend=\"RT_ST_MapAlgebraFct\"/> shall be "
+"passed through to the <varname>userfunction</varname>."
+msgstr ""
+"<varname>userfunction</varname> kan ta emot två eller tre argument: ett "
+"floatvärde, en valfri heltalsarray och en variadisk textarray. Det första "
+"argumentet är värdet för en enskild rastercell (oberoende av rasterdatatyp)."
+" Det andra argumentet är positionen för den aktuella bearbetningscellen i "
+"formen '{x,y}'. Det tredje argumentet anger att alla återstående parametrar "
+"till <xref linkend=\"RT_ST_MapAlgebraFct\"/> ska skickas vidare till "
+"<varname>userfunction</varname>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The third argument to the <varname>userfunction</varname> is a "
+"<type>variadic text</type> array. All trailing text arguments to any <xref "
+"linkend=\"RT_ST_MapAlgebraFct\"/> call are passed through to the specified "
+"<varname>userfunction</varname>, and are contained in the "
+"<varname>args</varname> argument."
+msgstr ""
+"Det tredje argumentet till <varname>userfunction</varname> är en "
+"<type>variadisk textmatris</type>. Alla efterföljande textargument i ett "
+"anrop till <xref linkend=\"RT_ST_MapAlgebraFct\"/> skickas vidare till den "
+"angivna <varname>userfunction</varname> och ingår i argumentet "
+"<varname>args</varname>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The <type>text[]</type> argument to the <varname>userfunction</varname> is "
+"required, regardless of whether you choose to pass any arguments to your "
+"user function for processing or not."
+msgstr ""
+"Argumentet <type>text[]</type> till <varname>userfunction</varname> är "
+"obligatoriskt, oavsett om du väljer att skicka några argument till din "
+"användarfunktion för bearbetning eller inte."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If <varname>pixeltype</varname> is passed in, then the new raster will have "
+"a band of that pixeltype. If pixeltype is passed NULL or left out, then the "
+"new raster band will have the same pixeltype as the input "
+"<varname>rast1</varname> band."
+msgstr ""
+"Om <varname>pixeltype</varname> skickas in kommer det nya rastret att ha ett"
+" band av den pixeltypen. Om pixeltype skickas som NULL eller utelämnas "
+"kommer det nya rasterbandet att ha samma pixeltype som det ingående "
+"<varname>rast1</varname>-bandet."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Allowed <varname>flags</varname> are documented in <xref "
+"linkend=\"ST_IsValidDetail\"/>."
+msgstr ""
+"Tillåtna <varname>flags</varname> finns dokumenterade i <xref "
+"linkend=\"ST_IsValidDetail\"/>."

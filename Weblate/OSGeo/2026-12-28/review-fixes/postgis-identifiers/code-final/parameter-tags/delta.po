@@ -1,0 +1,211 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-17 07:16+0000\n"
+"PO-Revision-Date: 2026-12-28 22:11+0000\n"
+"Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
+"Language-Team: Swedish <https://weblate.osgeo.org/projects/postgis/postgis-manual/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1\n"
+
+#. Tag: refpurpose
+#, no-c-format
+msgid "Returns a set of ordered edges that bound <varname>aface</varname>."
+msgstr ""
+"Returnerar en uppsättning ordnade kanter som avgränsar "
+"<varname>aface</varname>.."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Returns a set of ordered edges that bound <varname>aface</varname>. Each "
+"output consists of a sequence and edgeid. Sequence numbers start with value "
+"1."
+msgstr ""
+"Returnerar en uppsättning ordnade kanter som avgränsar "
+"<varname>aface</varname>. Varje utdata består av en sekvens och edgeid. "
+"Sekvensnummer börjar med värde 1."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Note that border geometries may be within <varname>eps</varname> distance of"
+" core geometries in more than one cluster. Either assignment would be "
+"correct, so the border geometry will be arbitrarily assigned to one of the "
+"available clusters. In this situation it is possible for a correct cluster "
+"to be generated with fewer than <varname>minpoints</varname> geometries. To "
+"ensure deterministic assignment of border geometries (so that repeated calls"
+" to ST_ClusterDBSCAN will produce identical results) use an <code>ORDER "
+"BY</code> clause in the window definition. Ambiguous cluster assignments may"
+" differ from other DBSCAN implementations."
+msgstr ""
+"Observera att gränsgeometrier kan ligga inom <varname>eps</varname>-avstånd "
+"från kärngeometrier i mer än ett kluster. Båda tilldelningarna skulle vara "
+"korrekta, så gränsgeometrin kommer godtyckligt att tilldelas ett av de "
+"tillgängliga klustren. I den här situationen är det möjligt att ett korrekt "
+"kluster genereras med färre än <varname>minpoints</varname> geometrier. För "
+"att säkerställa deterministisk tilldelning av gränsgeometrier (så att "
+"upprepade anrop till ST_ClusterDBSCAN ger identiska resultat), använd en "
+"<code>ORDER BY-klausul</code> i fönsterdefinitionen. Tvetydiga "
+"klustertilldelningar kan skilja sig från andra DBSCAN-implementeringar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"A window function that returns a cluster number for each input geometry. "
+"Clustering partitions the geometries into sets in which each geometry is "
+"within the specified <varname>distance</varname> of at least one other "
+"geometry in the same cluster. Distances are Cartesian distances in the units"
+" of the SRID."
+msgstr ""
+"En fönsterfunktion som returnerar ett klusternummer för varje "
+"indatageometri. Klusterindelningen delar in geometrierna i uppsättningar där"
+" varje geometri ligger inom det angivna <varname>distance</varname> från "
+"minst en annan geometri i samma kluster. Avstånden är kartesiska avstånd i "
+"SRID-enheterna."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Forces the geometries into XYZ mode. This is an alias for ST_Force3DZ. If a "
+"geometry has no Z component, then a <parameter>Zvalue</parameter> Z "
+"coordinate is tacked on."
+msgstr ""
+"Forcerar geometrierna till XYZ-läge. Detta är ett alias för ST_Force3DZ. Om "
+"en geometri inte har någon Z-komponent läggs en Z-koordinat med "
+"<parameter>Zvalue</parameter> till."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Forces the geometries into XYZ mode. If a geometry has no Z component, then "
+"a <parameter>Zvalue</parameter> Z coordinate is tacked on."
+msgstr ""
+"Tvingar geometrierna till XYZ-läge. Om en geometri inte har någon "
+"Z-komponent läggs en Z-koordinat med <parameter>Zvalue</parameter> till."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Forces the geometries into XYM mode. If a geometry has no M component, then "
+"a <parameter>Mvalue</parameter> M coordinate is tacked on. If it has a Z "
+"component, then Z is removed"
+msgstr ""
+"Forcerar geometrierna till XYM-läge. Om en geometri inte har någon "
+"M-komponent läggs en M-koordinat med <parameter>Mvalue</parameter> till. Om "
+"den har en Z-komponent tas Z bort"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Forces the geometries into XYZM mode. <parameter>Zvalue</parameter> and "
+"<parameter>Mvalue</parameter> is tacked on for missing Z and M dimensions, "
+"respectively."
+msgstr ""
+"Forcerar geometrierna till XYZM-läge. <parameter>Zvalue</parameter> och "
+"<parameter>Mvalue</parameter> läggs till för saknade Z- respektive "
+"M-dimensioner."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The second group, composed of four variants, let you set the dimensions of "
+"the raster by providing the parameters of a pixel size "
+"(<varname>scalex</varname> &amp; <varname>scaley</varname> and "
+"<varname>skewx</varname> &amp; <varname>skewy</varname>). The "
+"<varname>width</varname> &amp; <varname>height</varname> of the resulting "
+"raster will be adjusted to fit the extent of the geometry. In most cases, "
+"you must cast integer <varname>scalex</varname> &amp; "
+"<varname>scaley</varname> arguments to double precision so that PostgreSQL "
+"choose the right variant."
+msgstr ""
+"Den andra gruppen, som består av fyra varianter, låter dig ställa in "
+"rastrets dimensioner genom att ange parametrarna för en pixelstorlek "
+"(<varname>scalex</varname> &amp; <varname>scaley</varname> och "
+"<varname>skewx</varname> &amp; <varname>skewy</varname>). "
+"<varname>width</varname> och <varname>height</varname> på det resulterande "
+"rastret kommer att justeras för att passa geometrins omfattning. I de flesta"
+" fall måste du kasta heltal <varname>scalex</varname> &amp; <varname>scaley-"
+"argument</varname> till dubbel precision så att PostgreSQL väljer rätt "
+"variant."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If <varname>exclude_nodata_value</varname> is set to true, will only count "
+"pixels with value not equal to the <varname>NODATA</varname> value of the "
+"raster. Set <varname>exclude_nodata_value</varname> to false to get count "
+"all pixels"
+msgstr ""
+"Om <varname>exclude_nodata_value</varname> är satt till true räknas endast "
+"pixlar med ett värde som inte är lika med <varname>NODATA</varname>-värdet i"
+" rastret. Ställ in <varname>exclude_nodata_value</varname> till false för "
+"att räkna alla pixlar"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"By default only considers pixel values not equal to the "
+"<varname>nodata</varname> value . Set "
+"<varname>exclude_nodata_value</varname> to false to get count all pixels."
+msgstr ""
+"Som standard beaktas endast pixelvärden som inte är lika med "
+"<varname>nodata</varname>-värdet. Ställ in "
+"<varname>exclude_nodata_value</varname> på false för att räkna alla pixlar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"By default only considers pixel values not equal to the "
+"<varname>nodata</varname> value. Set <varname>exclude_nodata_value</varname>"
+" to false to get count of all pixels."
+msgstr ""
+"Som standard beaktas endast pixelvärden som inte är lika med "
+"<varname>nodata</varname>-värdet. Ställ in "
+"<varname>exclude_nodata_value</varname> på false för att få en räkning av "
+"alla pixlar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"By default only considers pixel values not equal to the "
+"<varname>NODATA</varname> value. Set <varname>exclude_nodata_value</varname>"
+" to False to get count of all pixels."
+msgstr ""
+"Som standard beaktas endast pixelvärden som inte är lika med "
+"<varname>NODATA</varname>-värdet. Ställ in "
+"<varname>exclude_nodata_value</varname> på False för att få en räkning av "
+"alla pixlar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>grayscale</varname> or <varname>greyscale</varname> for a one 8BUI "
+"band raster of shades of gray."
+msgstr ""
+"<varname>grayscale</varname> eller <varname>greyscale</varname> för ett "
+"8BUI-bandraster av nyanser av grått."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>pseudocolor</varname> for a four 8BUI (RGBA) band raster with "
+"colors going from blue to green to red."
+msgstr ""
+"<varname>pseudocolor</varname> för ett raster med fyra 8BUI (RGBA)-band med "
+"färger från blått till grönt till rött."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>altitude</varname> is a value between 0 and 90 degrees where 0 "
+"degrees is at the horizon and 90 degrees is directly overhead."
+msgstr ""
+"<varname>altitude</varname> är ett värde mellan 0 och 90 grader där 0 grader"
+" är vid horisonten och 90 grader är rakt ovanför."
