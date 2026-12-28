@@ -89,3 +89,5 @@ Visualizer: alla 26 poster inklusive tre beskrivningsattribut sparades och arbet
 Paketorganisation: 15 poster sparade och verifierade med tom arbetslista i Babblebird.
 
 Web organization: samtliga 76 poster inklusive pluralformer sparades. To do var tom efter omladdning. Pluralformer finns i live-web-organization-forms.json.
+
+Strays: 59 poster sparades och arbetslistan var tom efter omladdning. Pluralformer finns i live-strays-forms.json.
