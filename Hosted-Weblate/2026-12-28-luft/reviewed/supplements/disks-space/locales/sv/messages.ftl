@@ -54,7 +54,7 @@ disks-space-part-other = Systemfiler
     .description = Loggar, cacher och systeminställningar
 disks-space-measuring-part = Mäter…
 disks-space-version = Luft { $version }
-disks-space-version-nightly = Luft { $version } Nightly { $number }
+disks-space-version-nightly = Luft { $version } nattbygge { $number }
 
 ## What's using space: freeing up space
 

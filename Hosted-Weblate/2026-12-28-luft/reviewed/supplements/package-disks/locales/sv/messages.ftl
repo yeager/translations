@@ -15,7 +15,7 @@ luft-disks-mount-no-identifier = Volymen saknar identifierare för montering
 
 ## Resizing
 
-luft-disks-resize-unknown-file-system = Diskar kan bara ändra storlek på partitioner med filsystem som programmet känner igen
+luft-disks-resize-unknown-file-system = Disks kan bara ändra storlek på partitioner med filsystem som programmet känner igen
 luft-disks-resize-cannot-grow = Filsystem av typen { $kind } kan inte växa här
 luft-disks-resize-cannot-shrink = Filsystem av typen { $kind } kan inte krympa här
 luft-disks-resize-unrepaired = Filsystemet har problem som inte kunde repareras
@@ -23,9 +23,9 @@ luft-disks-resize-in-use = Det måste avmonteras för att storleken ska kunna ä
 
 ## Moving Luft to another drive
 
-luft-disks-move-internal-only = Luft flyttar bara till enheter inuti datorn, som den startar från mer tillförlitligt.
+luft-disks-move-internal-only = Luft flyttas bara till enheter inuti datorn, eftersom starten fungerar tillförlitligare därifrån.
 luft-disks-move-read-only = { $drive } kan bara läsas.
-luft-disks-move-erase-system = { $system } finns på enheten, så Diskar raderar den inte för Luft. Skapa utrymme bredvid systemet i stället.
+luft-disks-move-erase-system = { $system } finns på enheten, så Disks raderar den inte för Luft. Skapa utrymme bredvid systemet i stället.
 luft-disks-move-erase-in-use = { $volume } används, så enheten kan inte raderas just nu.
 luft-disks-move-drive-gone = Enheten finns inte längre
 luft-disks-move-partition-gone = Partitionen finns inte längre

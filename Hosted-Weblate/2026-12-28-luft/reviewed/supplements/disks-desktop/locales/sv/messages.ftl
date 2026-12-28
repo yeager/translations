@@ -1,4 +1,4 @@
-disks-app-name = Diskar
+disks-app-name = Disks
 
 ## Keeping the computer awake while Disks works
 
@@ -27,18 +27,18 @@ disks-guard-system-drive = Det körande systemet använder ”{ $drive }”, så
 disks-guard-no-longer-fits = Enheten har ändrats sedan detta planerades, så ”{ $volume }” får inte längre plats där
 disks-guard-system-volume = Det körande systemet använder ”{ $volume }”, så volymen kan inte ändras medan systemet körs
 disks-guard-extended-move = ”{ $volume }” ligger i en utökad partition och kan därför inte flyttas
-disks-guard-extended-resize = ”{ $volume }” ligger i en utökad partition och kan därför inte ändra storlek
-disks-guard-encrypted-resize = ”{ $volume }” är krypterad och kan därför inte ändra storlek
+disks-guard-extended-resize = ”{ $volume }” ligger i en utökad partition och kan därför inte storleksändras
+disks-guard-encrypted-resize = ”{ $volume }” är krypterad och kan därför inte storleksändras
 
 ## Encryption passphrases
 
 disks-passphrase-not-saved = Lösenfrasen kunde inte sparas i nyckelringen
-disks-passphrase-keyring-label = Krypteringens lösenfras för { $volume }
+disks-passphrase-keyring-label = Lösenfras för kryptering av { $volume }
 
 ## Encrypting drives
 
 disks-trust-needs-device-encryption = Bara en dator vars egen disk är krypterad kan låsa upp enheten automatiskt, eftersom upplåsningsnyckeln förvaras på den disken.
-disks-trust-unknown-method = Diskar kan inte avgöra hur enheten ska krypteras
+disks-trust-unknown-method = Disks kan inte avgöra hur enheten ska krypteras
 
 ## Recovery keys
 

@@ -245,3 +245,9 @@ Varumärkessidans texter har jämförts, med tydligare skillnad mellan ordmärke
 Integritetssidans texter har jämförts med källan, inklusive beskrivningen av Google-åtkomst. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Organisationens policytexter på webbplatsen har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Disks skrivbordsdialoger har jämförts rad för rad, med rättat appnamn och partitionsbeskrivningar. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Disks utrymmesvy har jämförts rad för rad, inklusive rensningsalternativen. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Disks paketdialoger har jämförts rad för rad, inklusive varningar inför flytt och radering. Se qa/manual-review.tsv. Ändringarna är lokala.
