@@ -16102,5 +16102,1121 @@
     "readback": {
       "other": "Det spatiala referenssystemet som används som standard för geometrifält är WGS84 (vilket innebär att `SRID`__ är 4326). Fältkoordinaterna består alltså av longitud- och latitudpar i grader. Om du vill använda ett annat koordinatsystem anger du geometrifältets SRID med argumentet ``srid``. Använd ett heltal som motsvarar koordinatsystemets EPSG-kod."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:61d295c7a0db219801d40d3e24e28f3a:l:sv",
+    "source": {
+      "other": "Unfortunately, the shapefile data format does not allow for greater specificity with regards to geometry types. This shapefile, like many others, actually includes ``MultiPolygon`` geometries, not Polygons. It's important to use a more general field type in models: a GeoDjango ``MultiPolygonField`` will accept a ``Polygon`` geometry, but a ``PolygonField`` will not accept a ``MultiPolygon`` type geometry. This is why the ``WorldBorder`` model defined above uses a ``MultiPolygonField``."
+    },
+    "old": {
+      "other": "Tyvärr tillåter shapefilens dataformat inte större precision när det gäller geometrityper. Denna shapefil innehåller, liksom många andra, faktiskt ``MultiPolygon``-geometrier, inte Polygoner. Det är viktigt att använda en mer generell fälttyp i modeller: ett GeoDjango-``MultiPolygonField`` accepterar en ``Polygon``-geometri, men ett ``PolygonField`` accepterar inte en geometri av typen ``MultiPolygon``. Därför använder modellen ``WorldBorder`` ovan ett ``MultiPolygonField``."
+    },
+    "readback": {
+      "other": "Tyvärr tillåter shapefilens dataformat ingen större precision när det gäller geometrityper. Den här shapefilen innehåller, som många andra, ``MultiPolygon``-geometrier, inte polygoner. Det är viktigt att använda en mer generell fälttyp i modellerna. Ett GeoDjango-``MultiPolygonField`` accepterar en ``Polygon``-geometri, men ett ``PolygonField`` accepterar inte en geometri av typen ``MultiPolygon``. Därför använder modellen ``WorldBorder`` ovan ett ``MultiPolygonField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cafdc02842945eb42bab94b24f7cb274:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.gis.gdal.Layer` objects may be sliced:"
+    },
+    "old": {
+      "other": ":class:`~django.contrib.gis.gdal.Layer`-objekt kan delas upp i skivor:"
+    },
+    "readback": {
+      "other": ":class:`~django.contrib.gis.gdal.Layer`-objekt kan skivas:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:20170fc601507a7ce7448cf09d303c1d:l:sv",
+    "source": {
+      "other": "The path to the shapefile is not absolute -- in other words, if you move the ``world`` application (with ``data`` subdirectory) to a different location, the script will still work."
+    },
+    "old": {
+      "other": "Sökvägen till shapefilen är inte absolut - med andra ord, om du flyttar programmet ``world`` (med underkatalogen ``data``) till en annan plats kommer skriptet fortfarande att fungera."
+    },
+    "readback": {
+      "other": "Sökvägen till shapefilen är inte absolut. Om du flyttar appen ``world`` med underkatalogen ``data`` till en annan plats fortsätter skriptet alltså att fungera."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1b4f8c8e22d4e3a4f72d5966a413360a:l:sv",
+    "source": {
+      "other": "Now that you've seen how to define geographic models and import data with the :doc:`/ref/contrib/gis/layermapping`, it's possible to further automate this process with use of the :djadmin:`ogrinspect` management command. The :djadmin:`ogrinspect` command  introspects a GDAL-supported vector data source (e.g., a shapefile) and generates a model definition and ``LayerMapping`` dictionary automatically."
+    },
+    "old": {
+      "other": "Nu när du har sett hur du definierar geografiska modeller och importerar data med :doc:`/ref/contrib/gis/layermapping` kan du automatisera processen ytterligare med hanteringskommandot :djadmin:`ogrinspect`. Kommandot :djadmin:`ogrinspect` undersöker en vektordatakälla som GDAL stöder, till exempel en shapefil, och genererar automatiskt en modelldefinition och en ``LayerMapping``-ordbok."
+    },
+    "readback": {
+      "other": "Nu när du har sett hur du definierar geografiska modeller och importerar data med :doc:`/ref/contrib/gis/layermapping` kan du automatisera processen ytterligare med administrationskommandot :djadmin:`ogrinspect`. Kommandot undersöker en vektordatakälla som GDAL stöder, till exempel en shapefil, och genererar automatiskt en modelldefinition och en ``LayerMapping``-ordbok."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0b9b5d80bbed28a6045afe2b2e0c011f:l:sv",
+    "source": {
+      "other": "GeoDjango adds spatial lookups to the Django ORM. For example, you can find the country in the ``WorldBorder`` table that contains a particular point. First, fire up the management shell:"
+    },
+    "old": {
+      "other": "GeoDjango lägger till rumsliga uppslag i Djangos ORM. Du kan till exempel hitta det land i tabellen ``WorldBorder`` som innehåller en viss punkt. Starta först hanteringsskalet:"
+    },
+    "readback": {
+      "other": "GeoDjango lägger till rumsliga uppslag i Djangos ORM. Du kan till exempel hitta det land i tabellen ``WorldBorder`` som innehåller en viss punkt. Starta först administrationsskalet:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f79f4b035418083b0d10df6dda435b3:l:sv",
+    "source": {
+      "other": "Here, you retrieved a ``QuerySet`` with only one model instance: the border of the United States (exactly what you would expect)."
+    },
+    "old": {
+      "other": "Här hämtade du en ``QuerySet`` med endast en modellinstans, USA:s gräns (precis som väntat)."
+    },
+    "readback": {
+      "other": "Här hämtade du en ``QuerySet`` med endast en modellinstans, USA:s gräns (precis som väntat)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:80de3b0cc656498ba685041592ee7d80:l:sv",
+    "source": {
+      "other": "Similarly, you may also use a :doc:`GEOS geometry object </ref/contrib/gis/geos>`. Here, you can combine the ``intersects`` spatial lookup with the ``get`` method to retrieve only the ``WorldBorder`` instance for San Marino instead of a queryset:"
+    },
+    "old": {
+      "other": "Du kan också använda ett :doc:`GEOS-geometriobjekt </ref/contrib/gis/geos>`. Här kan du kombinera det rumsliga uppslaget ``intersects`` med metoden ``get`` för att hämta enbart ``WorldBorder``-instansen för San Marino i stället för en frågeuppsättning."
+    },
+    "readback": {
+      "other": "Du kan också använda ett :doc:`GEOS-geometriobjekt </ref/contrib/gis/geos>`. Här kan du kombinera det rumsliga uppslaget ``intersects`` med metoden ``get`` för att hämta enbart ``WorldBorder``-instansen för San Marino i stället för en QuerySet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c88ee2ab1b8790a25d91ef524b14dc05:l:sv",
+    "source": {
+      "other": "Raw queries"
+    },
+    "old": {
+      "other": "Råa förfrågningar"
+    },
+    "readback": {
+      "other": "Råa SQL-frågor"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:72f7fa99e9ac97bdccdc47604414c9dd:l:sv",
+    "source": {
+      "other": "You should only use raw queries when you know exactly what you're doing."
+    },
+    "old": {
+      "other": "Du bör bara använda råa frågor när du vet exakt vad du gör."
+    },
+    "readback": {
+      "other": "Du bör bara använda råa SQL-frågor när du vet exakt vad du gör."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:699a030d089e467c5c8446b922eb7728:l:sv",
+    "source": {
+      "other": "GeoDjango loads geometries in a standardized textual representation. When the geometry field is first accessed, GeoDjango creates a :class:`~django.contrib.gis.geos.GEOSGeometry` object, exposing powerful functionality, such as serialization properties for popular geospatial formats:"
+    },
+    "old": {
+      "other": "GeoDjango läser in geometrier i en standardiserad textrepresentation. När geometrifältet används första gången skapar GeoDjango ett :class:`~django.contrib.gis.geos.GEOSGeometry`-objekt som exponerar kraftfull funktionalitet, som serialiseringsegenskaper för populära geospatiala format:"
+    },
+    "readback": {
+      "other": "GeoDjango läser in geometrier i en standardiserad textrepresentation. När geometrifältet används första gången skapar GeoDjango ett :class:`~django.contrib.gis.geos.GEOSGeometry`-objekt som ger tillgång till bland annat serialisering för vanliga geospatiala format:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bed9265ab1029568763cddc85e60b609:l:sv",
+    "source": {
+      "other": ":doc:`Django's admin application </ref/contrib/admin/index>` supports editing geometry fields."
+    },
+    "old": {
+      "other": ":doc:`Djangos admin-applikation </ref/contrib/admin/index>` stöder redigering av geometriska fält."
+    },
+    "readback": {
+      "other": ":doc:`Djangos administrationsapp </ref/contrib/admin/index>` stöder redigering av geometrifält."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0ae51f59f8a3fe997bf315be388b8991:l:sv",
+    "source": {
+      "other": "Let's dive right in. Create a file called ``admin.py`` inside the ``world`` application with the following code::"
+    },
+    "old": {
+      "other": "Låt oss dyka rätt in. Skapa en fil som heter ``admin.py`` inuti appen ``world`` med följande kod::"
+    },
+    "readback": {
+      "other": "Skapa en fil som heter ``admin.py`` i appen ``world`` med följande kod::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:299fa0bdd46b0db3eb0ce3fa09d18ffb:l:sv",
+    "source": {
+      "other": "Finally, browse to ``http://localhost:8000/admin/``, and log in with the user you just created. Browse to any of the ``WorldBorder`` entries -- the borders may be edited by clicking on a polygon and dragging the vertices to the desired position."
+    },
+    "old": {
+      "other": "Slutligen, bläddra till ``http://localhost:8000/admin/`` och logga in med den användare du just skapat. Bläddra till någon av ``WorldBorder``-posterna - gränserna kan redigeras genom att klicka på en polygon och dra hörnen till önskad position."
+    },
+    "readback": {
+      "other": "Gå slutligen till ``http://localhost:8000/admin/`` och logga in med användaren du just skapade. Öppna någon av posterna i ``WorldBorder``. Du kan redigera gränserna genom att klicka på en polygon och dra hörnen till önskad position."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ac138ed2c242a319bf11fd3cc2ffe858:l:sv",
+    "source": {
+      "other": "The PROJ datum shifting files must be installed (see the :ref:`PROJ installation instructions <proj4>` for more details)."
+    },
+    "old": {
+      "other": "PROJ datumskiftesfiler måste installeras (se :ref:`PROJ installationsinstruktioner <proj4>` för mer information)."
+    },
+    "readback": {
+      "other": "PROJ:s filer för datumskifte måste installeras (se :ref:`PROJ:s installationsinstruktioner <proj4>` för mer information)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c791bf2fd2de9eb25fac7541abedc1be:l:sv",
+    "source": {
+      "other": "Special thanks to Bjørn Sandvik of `mastermaps.net <https://mastermaps.net/>`_ for providing and maintaining this dataset."
+    },
+    "old": {
+      "other": "Ett särskilt tack till Bjørn Sandvik på `mastermaps.net <https://mastermaps.net/>`_ för tillhandahållande och underhåll av detta dataset."
+    },
+    "readback": {
+      "other": "Ett särskilt tack till Bjørn Sandvik på `mastermaps.net <https://mastermaps.net/>`_ för att han tillhandahåller och underhåller denna datamängd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:25122e2d2396523e21d64cce67787a6f:l:sv",
+    "source": {
+      "other": "For numbers 1-9, returns the number spelled out. Otherwise, returns the number. This follows Associated Press style."
+    },
+    "old": {
+      "other": "För talen 1–9 returneras talet utskrivet med bokstäver. För övriga tal returneras talet. Detta följer Associated Press stil."
+    },
+    "readback": {
+      "other": "För talen 1–9 returneras talet utskrivet med bokstäver. För övriga tal returneras talet. Detta följer Associated Press stilregler."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7d3ccfe5344d9ee9277ad903e8957e0b:l:sv",
+    "source": {
+      "other": "For dates that are the current day or within one day, return \"today\", \"tomorrow\" or \"yesterday\", as appropriate. Otherwise, format the date using the passed in format string."
+    },
+    "old": {
+      "other": "För datum som är innevarande dag eller inom en dag returneras \"today\", \"tomorrow\" eller \"yesterday\", beroende på vad som är lämpligt. I annat fall formateras datumet med hjälp av den formatsträng som skickas in."
+    },
+    "readback": {
+      "other": "För datum som infaller i dag, i morgon eller i går returneras ”today”, ”tomorrow” eller ”yesterday”, beroende på vilket som passar. I annat fall formateras datumet med den angivna formatsträngen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:000ea7ecb5c28b919d787f3a0eec37ad:l:sv",
+    "source": {
+      "other": "``contrib`` packages"
+    },
+    "old": {
+      "other": "``contrib`` paket"
+    },
+    "readback": {
+      "other": "``contrib``-paket"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d75658e4ac34ee5795d6cc15697d29f:l:sv",
+    "source": {
+      "other": "Django aims to follow Python's :ref:`\"batteries included\" philosophy <tut-batteries-included>`. It ships with a variety of extra, optional tools that solve common web development problems."
+    },
+    "old": {
+      "other": "Django strävar efter att följa Pythons :ref:`\"batterier ingår\" filosofi <tut-batteries-included>`. Det levereras med en mängd extra, valfria verktyg som löser vanliga webbutvecklingsproblem."
+    },
+    "readback": {
+      "other": "Django strävar efter att följa Pythons :ref:`”batterier ingår”-filosofi <tut-batteries-included>`. Det levereras med en mängd extra, valfria verktyg som löser vanliga webbutvecklingsproblem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:184574b9392f3841c8a340a498b8c788:l:sv",
+    "source": {
+      "other": "This code lives in :source:`django/contrib` in the Django distribution. This document gives a rundown of the packages in ``contrib``, along with any dependencies those packages have."
+    },
+    "old": {
+      "other": "Den här koden finns i :source:`django/contrib` i Django-distributionen. Detta dokument ger en översikt över paketen i ``contrib``, tillsammans med alla beroenden som dessa paket har."
+    },
+    "readback": {
+      "other": "Den här koden finns i :source:`django/contrib` i Django-distributionen. Dokumentet ger en översikt över paketen i ``contrib`` och deras beroenden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9fc6d9fcd5ed7ebb0a8ea007cab2fbe3:l:sv",
+    "source": {
+      "other": "A light framework for hooking into \"types\" of content, where each installed Django model is a separate content type."
+    },
+    "old": {
+      "other": "Ett lätt ramverk för att koppla in sig på \"typer\" av innehåll, där varje installerad Django-modell är en separat innehållstyp."
+    },
+    "readback": {
+      "other": "Ett lättviktigt ramverk för att hantera olika innehållstyper, där varje installerad Django-modell utgör en separat innehållstyp."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b855abe26321f6452a25f0bc98c4f254:l:sv",
+    "source": {
+      "other": "A framework for managing \"flat\" HTML content in a database."
+    },
+    "old": {
+      "other": "Ett ramverk för att hantera \"platt\" HTML-innehåll i en databas."
+    },
+    "readback": {
+      "other": "Ett ramverk för att hantera fristående HTML-innehåll i en databas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7255bb3ba745bfa66a6fef6b6566908f:l:sv",
+    "source": {
+      "other": "Requires the sites_ contrib package to be installed as well."
+    },
+    "old": {
+      "other": "Kräver att paketet sites_ contrib också installeras."
+    },
+    "readback": {
+      "other": "Kräver att även contrib-paketet sites_ är installerat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d3da676905dde60982909662372f826:l:sv",
+    "source": {
+      "other": "A world-class geospatial framework built on top of Django, that enables storage, manipulation and display of spatial data."
+    },
+    "old": {
+      "other": "Ett geospatialt ramverk i världsklass som bygger på Django och som möjliggör lagring, hantering och visning av spatiala data."
+    },
+    "readback": {
+      "other": "Ett geospatialt ramverk i världsklass som bygger på Django och gör det möjligt att lagra, bearbeta och visa rumsliga data."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a93b4bbb2f271000f7764c8d9763245d:l:sv",
+    "source": {
+      "other": "See the :doc:`humanize documentation </ref/contrib/humanize>`."
+    },
+    "old": {
+      "other": "Se :doc:`humanisera dokumentation </ref/contrib/humanize>`."
+    },
+    "readback": {
+      "other": "Se :doc:`dokumentationen om humanize </ref/contrib/humanize>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2b728aa5434c9bb655283d5740834c6:l:sv",
+    "source": {
+      "other": "Quite commonly in web applications, you need to display a one-time notification message (also known as \"flash message\") to the user after processing a form or some other types of user input."
+    },
+    "old": {
+      "other": "I webbappar är det vanligt att du behöver visa ett engångsmeddelande (även kallat \"flashmeddelande\") till användaren efter att ha bearbetat ett formulär eller någon annan typ av användarinmatning."
+    },
+    "readback": {
+      "other": "I webbappar behöver du ofta visa ett engångsmeddelande (även kallat ”flash message”) för användaren efter att ha behandlat ett formulär eller någon annan typ av användarinmatning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:349c494c27015dcf8b33e84aa297b970:l:sv",
+    "source": {
+      "other": "Messages are implemented through a :doc:`middleware </ref/middleware>` class and corresponding :doc:`context processor </ref/templates/api>`."
+    },
+    "old": {
+      "other": "Meddelanden hanteras av en klass för :doc:`mellanprogram </ref/middleware>` och en motsvarande :doc:`kontextprocessor </ref/templates/api>`."
+    },
+    "readback": {
+      "other": "Meddelanden implementeras med en :doc:`mellanprograms- </ref/middleware>`klass och en motsvarande :doc:`kontextprocessor </ref/templates/api>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:565443318aa28337aa681eb63eb11340:l:sv",
+    "source": {
+      "other": "The messages framework can use different backends to store temporary messages."
+    },
+    "old": {
+      "other": "Meddelanderamen kan använda olika backends för att lagra tillfälliga meddelanden."
+    },
+    "readback": {
+      "other": "Meddelandesystemet kan använda olika lagringslösningar för att lagra tillfälliga meddelanden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2b4731fb60dd2679a033d54a69a7e435:l:sv",
+    "source": {
+      "other": "This class stores all messages inside of the request's session. Therefore it requires Django's ``contrib.sessions`` application."
+    },
+    "old": {
+      "other": "Den här klassen lagrar alla meddelanden i begäran om session. Därför kräver den Djangos ``contrib.sessions`` app."
+    },
+    "readback": {
+      "other": "Den här klassen lagrar alla meddelanden i begärans session. Därför kräver den Djangos app ``contrib.sessions``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e264e4f60599fd5239c1b85ef2a79cbf:l:sv",
+    "source": {
+      "other": "This class stores the message data in a cookie (signed with a secret hash to prevent manipulation) to persist notifications across requests. Old messages are dropped if the cookie data size would exceed 2048 bytes."
+    },
+    "old": {
+      "other": "Denna klass lagrar meddelandedata i en cookie (signerad med en hemlig hash för att förhindra manipulation) för att hålla kvar meddelanden över förfrågningar. Gamla meddelanden tas bort om cookiedatastorleken skulle överstiga 2048 byte."
+    },
+    "readback": {
+      "other": "Den här klassen lagrar meddelandedata i en cookie (signerad med en hemlig hash för att förhindra manipulation) så att meddelandena finns kvar mellan förfrågningar. Gamla meddelanden tas bort om cookiedata skulle överstiga 2 048 byte."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:555682673b52bba80d461652407f97fa:l:sv",
+    "source": {
+      "other": "This class first uses ``CookieStorage``, and falls back to using ``SessionStorage`` for the messages that could not fit in a single cookie. It also requires Django's ``contrib.sessions`` application."
+    },
+    "old": {
+      "other": "Denna klass använder först ``CookieStorage``, och faller tillbaka till att använda ``SessionStorage`` för de meddelanden som inte kunde rymmas i en enda cookie. Den kräver också Djangos app ``contrib.sessions``."
+    },
+    "readback": {
+      "other": "Den här klassen använder först ``CookieStorage`` och övergår till ``SessionStorage`` för de meddelanden som inte ryms i en enda cookie. Den kräver också Djangos app ``contrib.sessions``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:14d96b556929b8e349bd67a8f8c17f89:l:sv",
+    "source": {
+      "other": "The messages framework is based on a configurable level architecture similar to that of the Python logging module. Message levels allow you to group messages by type so they can be filtered or displayed differently in views and templates."
+    },
+    "old": {
+      "other": "Meddelanderamen bygger på en konfigurerbar nivåarkitektur som liknar den i Pythons loggmodul. Med meddelandenivåer kan du gruppera meddelanden efter typ så att de kan filtreras eller visas på olika sätt i vyer och mallar."
+    },
+    "readback": {
+      "other": "Meddelandesystemet bygger på en konfigurerbar nivåstruktur som liknar den i Pythons loggningsmodul. Meddelandenivåer gör att du kan gruppera meddelanden efter typ så att de kan filtreras eller visas på olika sätt i vyer och mallar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b86db86aa322e812791bfe416bd23a66:l:sv",
+    "source": {
+      "other": "Level Constant"
+    },
+    "old": {
+      "other": "Nivå Konstant"
+    },
+    "readback": {
+      "other": "Nivåkonstant"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:084a9a43089db5dc6fc6feccd335f54d:l:sv",
+    "source": {
+      "other": "To change the default tags for a message level (either built-in or custom), set the :setting:`MESSAGE_TAGS` setting to a dictionary containing the levels you wish to change. As this extends the default tags, you only need to provide tags for the levels you wish to override::"
+    },
+    "old": {
+      "other": "Om du vill ändra standardtaggarna för en meddelandenivå (antingen inbyggd eller anpassad) anger du inställningen :setting:`MESSAGE_TAGS` till en ordbok som innehåller de nivåer du vill ändra. Eftersom detta utökar standardtaggarna behöver du bara ange taggar för de nivåer som du vill åsidosätta::"
+    },
+    "readback": {
+      "other": "Om du vill ändra standardtaggarna för en meddelandenivå (inbyggd eller anpassad) anger du inställningen :setting:`MESSAGE_TAGS` till en ordbok som innehåller de nivåer du vill ändra. Eftersom detta utökar standardtaggarna behöver du bara ange taggar för de nivåer som du vill åsidosätta::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:192c5628d46b2ed82a8ea6a1607894d4:l:sv",
+    "source": {
+      "other": ":func:`~django.contrib.messages.get_messages` will return an instance of the configured storage backend."
+    },
+    "old": {
+      "other": ":func:`~django.contrib.messages.get_messages` kommer att returnera en instans av den konfigurerade lagringsbackend."
+    },
+    "readback": {
+      "other": ":func:`~django.contrib.messages.get_messages` returnerar en instans av den konfigurerade lagringslösningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7d42d87a6a6a4513b808718e34f72c6f:l:sv",
+    "source": {
+      "other": "When you loop over the list of messages in a template, what you get are instances of the ``Message`` class. They have only a few attributes:"
+    },
+    "old": {
+      "other": "När man loopar över listan med meddelanden i en mall får man fram instanser av klassen ``Message``. De har bara ett fåtal attribut:"
+    },
+    "readback": {
+      "other": "När du itererar över listan med meddelanden i en mall får du instanser av klassen ``Message``. De har bara ett fåtal attribut:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d3d4eec8e2a43740b81aa25256c19168:l:sv",
+    "source": {
+      "other": "``level_tag``: The string representation of the level. By default, it's the lowercase version of the name of the associated constant, but this can be changed if you need by using the :setting:`MESSAGE_TAGS` setting."
+    },
+    "old": {
+      "other": "``level_tag``: Strängrepresentationen av nivån. Som standard är det den gemena versionen av namnet på den associerade konstanten, men detta kan ändras om du behöver genom att använda inställningen :setting:`MESSAGE_TAGS`."
+    },
+    "readback": {
+      "other": "``level_tag``: Strängrepresentationen av nivån. Som standard är det namnet på den tillhörande konstanten skrivet med gemener. Du kan ändra detta med inställningen :setting:`MESSAGE_TAGS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:41d7901ce1bd3660b7777c599a84b16b:l:sv",
+    "source": {
+      "other": "Similarly, the current effective level can be retrieved with ``get_level``::"
+    },
+    "old": {
+      "other": "På samma sätt kan den aktuella effektiva nivån hämtas med ``get_level``::"
+    },
+    "readback": {
+      "other": "På samma sätt kan du hämta den aktuella gällande nivån med ``get_level``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:357c1ed5d2a4a290943c73d1c8dd3cd8:l:sv",
+    "source": {
+      "other": "Failing silently when the message framework is disabled"
+    },
+    "old": {
+      "other": "Uteblivna felmeddelanden när meddelanderamverket är inaktiverat"
+    },
+    "readback": {
+      "other": "Hantera fel utan att visa dem när meddelandesystemet är inaktiverat"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f5fcd8d464fce91d8509fe234befe987:l:sv",
+    "source": {
+      "other": "If you're writing a reusable app (or other piece of code) and want to include messaging functionality, but don't want to require your users to enable it if they don't want to, you may pass an additional keyword argument ``fail_silently=True`` to any of the ``add_message`` family of methods. For example::"
+    },
+    "old": {
+      "other": "Om du skriver en återanvändbar app (eller annan kod) och vill inkludera meddelandefunktionalitet, men inte vill kräva att dina användare aktiverar det om de inte vill, kan du skicka ett ytterligare nyckelordsargument ``fail_silently=True`` till någon av metoderna i ``add_message``-familjen. Till exempel::"
+    },
+    "readback": {
+      "other": "Om du skriver en återanvändbar app (eller annan kod) och vill inkludera meddelandefunktionalitet utan att kräva att användarna aktiverar den kan du skicka det extra nyckelordsargumentet ``fail_silently=True`` till någon av metoderna i ``add_message``-familjen. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d075a0158a6d77bd19036a73548f945a:l:sv",
+    "source": {
+      "other": "Adds a success message attribute to :class:`~django.views.generic.edit.FormView` based classes"
+    },
+    "old": {
+      "other": "Lägger till ett attribut för framgångsmeddelande till :class:`~django.views.generic.edit.FormView`-baserade klasser"
+    },
+    "readback": {
+      "other": "Lägger till ett attribut för ett meddelande om lyckad åtgärd i klasser som bygger på :class:`~django.views.generic.edit.FormView`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de242eb82fd5b13b9e2afd708edcdf2b:l:sv",
+    "source": {
+      "other": "The cleaned data from the ``form`` is available for string interpolation using the ``%(field_name)s`` syntax. For ModelForms, if you need access to fields from the saved ``object`` override the :meth:`~django.contrib.messages.views.SuccessMessageMixin.get_success_message` method."
+    },
+    "old": {
+      "other": "De rensade uppgifterna från ``formuläret`` är tillgängliga för stränginterpolering med syntaxen ``%(field_name)s``. För ModelForms, om du behöver tillgång till fält från det sparade ``objektet`` åsidosätt metoden :meth:`~django.contrib.messages.views.SuccessMessageMixin.get_success_message`."
+    },
+    "readback": {
+      "other": "De rensade uppgifterna från formuläret finns tillgängliga för stränginterpolering med syntaxen ``%(field_name)s``. För ModelForms kan du åsidosätta metoden :meth:`~django.contrib.messages.views.SuccessMessageMixin.get_success_message` om du behöver komma åt fält från det sparade objektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fefbc352470bc00f5aeb2f948bda2fd8:l:sv",
+    "source": {
+      "other": "Expiration of messages"
+    },
+    "old": {
+      "other": "När meddelanden rensas"
+    },
+    "readback": {
+      "other": "När meddelanden upphör att gälla"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a40b7f250dca3ae886d0b43443ca6af3:l:sv",
+    "source": {
+      "other": "In short, when multiple simultaneous requests from the same client are involved, messages are not guaranteed to be delivered to the same window that created them nor, in some cases, at all. Note that this is typically not a problem in most applications and will become a non-issue in HTML5, where each window/tab will have its own browsing context."
+    },
+    "old": {
+      "other": "Kort sagt, när flera samtidiga förfrågningar från samma klient är inblandade, är det inte garanterat att meddelanden levereras till samma fönster som skapade dem eller, i vissa fall, inte alls. Observera att detta normalt inte är ett problem i de flesta tillämpningar och att det kommer att bli ett icke-problem i HTML5, där varje fönster/flik kommer att ha sin egen webbläsarkontext."
+    },
+    "readback": {
+      "other": "Kort sagt kan det inte garanteras att meddelanden levereras till samma fönster som skapade dem när flera samtidiga begäranden kommer från samma klient. I vissa fall kanske de inte levereras alls. Detta är vanligen inget problem i de flesta tillämpningar och blir inget problem i HTML5, där varje fönster eller flik får en egen webbläsarkontext."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e753c5444cd9a7d5e027214e91b0d092:l:sv",
+    "source": {
+      "other": "A few :ref:`settings<settings-messages>` give you control over message behavior:"
+    },
+    "old": {
+      "other": "Några :ref:`inställningar<settings-messages>` ger dig kontroll över meddelandets beteende:"
+    },
+    "readback": {
+      "other": "Några :ref:`inställningar<settings-messages>` ger dig kontroll över hur meddelanden hanteras:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d43da8fa737caeda36f6964f89013fed:l:sv",
+    "source": {
+      "other": "Testing"
+    },
+    "old": {
+      "other": "Testar"
+    },
+    "readback": {
+      "other": "Testning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a2952c7a5f0539d2c82356d7d039bf5e:l:sv",
+    "source": {
+      "other": "An optional boolean argument that determines if array values will be distinct. Defaults to ``False``."
+    },
+    "old": {
+      "other": "Ett valfritt booleskt argument som avgör om matrisvärdena ska vara distinkta. Standardvärdet är ``False``."
+    },
+    "readback": {
+      "other": "Ett valfritt booleskt argument som avgör om arrayens värden ska vara unika. Standardvärdet är ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:46f73b9b6cc2aacc6d45898fecdd77c4:l:sv",
+    "source": {
+      "other": "This class is deprecated in favor of the generally available :class:`~django.db.models.BitAnd` class."
+    },
+    "old": {
+      "other": "Klassen är föråldrad och har ersatts av den allmänt tillgängliga klassen :class:`~django.db.models.BitAnd`."
+    },
+    "readback": {
+      "other": "Klassen är utfasad till förmån för den allmänt tillgängliga klassen :class:`~django.db.models.BitAnd`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1607ad625af14f304b5a9351d56d094d:l:sv",
+    "source": {
+      "other": "This class is deprecated in favor of the generally available :class:`~django.db.models.BitOr` class."
+    },
+    "old": {
+      "other": "Klassen är föråldrad och har ersatts av den allmänt tillgängliga klassen :class:`~django.db.models.BitOr`."
+    },
+    "readback": {
+      "other": "Klassen är utfasad till förmån för den allmänt tillgängliga klassen :class:`~django.db.models.BitOr`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e9742e294ea163e309dcfd7755479c38:l:sv",
+    "source": {
+      "other": "This class is deprecated in favor of the generally available :class:`~django.db.models.BitXor` class."
+    },
+    "old": {
+      "other": "Klassen är föråldrad och har ersatts av den allmänt tillgängliga klassen :class:`~django.db.models.BitXor`."
+    },
+    "readback": {
+      "other": "Klassen är utfasad till förmån för den allmänt tillgängliga klassen :class:`~django.db.models.BitXor`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3c918b2a0b2fc35a86d14e8c0e006bcc:l:sv",
+    "source": {
+      "other": "An optional boolean argument that determines if concatenated values will be distinct. Defaults to ``False``."
+    },
+    "old": {
+      "other": "Ett valfritt booleanskt argument som avgör om sammanlänkade värden ska vara distinkta. Standardvärdet är ``False``."
+    },
+    "readback": {
+      "other": "Ett valfritt booleskt argument som avgör om sammanlänkade värden ska vara unika. Standardvärdet är ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:265aa140009671a1cad62aac242d9eb5:l:sv",
+    "source": {
+      "other": "Returns the correlation coefficient as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar korrelationskoefficienten som en ``flata``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar korrelationskoefficienten som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb263ad93cee8c9d605b5694abc74406:l:sv",
+    "source": {
+      "other": "Returns the population covariance as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar populationens kovarians som en ``flata``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar populationens kovarians som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b42f6f98a0f80ef002c7df020f7dc3b3:l:sv",
+    "source": {
+      "other": "Returns the average of the independent variable (``sum(x)/N``) as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar medelvärdet av den oberoende variabeln (``sum(x)/N``) som en ``flata``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar medelvärdet av den oberoende variabeln (``sum(x)/N``) som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2b976e134ab483caa826ce6d08d8afcd:l:sv",
+    "source": {
+      "other": "Returns the average of the dependent variable (``sum(y)/N``) as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar medelvärdet av den beroende variabeln (``sum(y)/N``) som en ``flata``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar medelvärdet av den beroende variabeln (``sum(y)/N``) som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0220a9ef7fc6d9b29570f63a4dacb9d9:l:sv",
+    "source": {
+      "other": "Returns an ``int`` of the number of input rows in which both expressions are not null."
+    },
+    "old": {
+      "other": "Returnerar ett ``int`` av antalet indatarader där båda uttrycken inte är null."
+    },
+    "readback": {
+      "other": "Returnerar ett ``int`` med antalet indatarader där båda uttrycken inte är null."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c143ab9121af4d308412cd6bdf6f3777:l:sv",
+    "source": {
+      "other": "Returns the y-intercept of the least-squares-fit linear equation determined by the ``(x, y)`` pairs as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar y-interceptet för den linjära ekvationen med minsta kvadratanpassning som bestäms av paren ``(x, y)`` som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar y-interceptet för den linjära ekvationen med minsta kvadratanpassning som bestäms av paren ``(x, y)`` som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cabb462f4c4fbec65b59cb70d02bf083:l:sv",
+    "source": {
+      "other": "Returns the square of the correlation coefficient as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar kvadraten på korrelationskoefficienten som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar kvadraten på korrelationskoefficienten som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e64b4d97ffb56890e7e21974e5e87c85:l:sv",
+    "source": {
+      "other": "Returns the slope of the least-squares-fit linear equation determined by the ``(x, y)`` pairs as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar lutningen för den linjära ekvation som anpassats med minsta kvadratmetoden till paren ``(x, y)`` som ett ``float``, eller ``default`` om inga rader matchar."
+    },
+    "readback": {
+      "other": "Returnerar lutningen för den linjära ekvation som anpassats med minsta kvadratmetoden till paren ``(x, y)`` som ett ``float``, eller ``default`` om inga rader matchar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:911483c5f03e9bb2f053559147b23f79:l:sv",
+    "source": {
+      "other": "Returns ``sum(x^2) - sum(x)^2/N`` (\"sum of squares\" of the independent variable) as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar ``sum(x^2) - sum(x)^2/N`` (\"kvadratsumman\" för den oberoende variabeln) som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar ``sum(x^2) - sum(x)^2/N`` (”kvadratsumman” för den oberoende variabeln) som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc3bd4910b7748c26e3d9f93838ef698:l:sv",
+    "source": {
+      "other": "Returns ``sum(x*y) - sum(x) * sum(y)/N`` (\"sum of products\" of independent times dependent variable) as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar ``sum(x*y) - sum(x) * sum(y)/N`` (\"summan av produkter\" av oberoende gånger beroende variabel) som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar ``sum(x*y) - sum(x) * sum(y)/N`` (”summan av produkter” av oberoende och beroende variabel) som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba9e1fd3c915959054657c4d484c55fd:l:sv",
+    "source": {
+      "other": "Returns ``sum(y^2) - sum(y)^2/N`` (\"sum of squares\" of the dependent variable) as a ``float``, or ``default`` if there aren't any matching rows."
+    },
+    "old": {
+      "other": "Returnerar ``sum(y^2) - sum(y)^2/N`` (\"kvadratsumman\" för den beroende variabeln) som en ``float``, eller ``default`` om det inte finns några matchande rader."
+    },
+    "readback": {
+      "other": "Returnerar ``sum(y^2) - sum(y)^2/N`` (”kvadratsumman” för den beroende variabeln) som ett ``float``, eller ``default`` om det inte finns några matchande rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2663d72ae7bdce663994a1d8aa345960:l:sv",
+    "source": {
+      "other": "PostgreSQL supports additional data integrity constraints available from the ``django.contrib.postgres.constraints`` module. They are added in the model :attr:`Meta.constraints <django.db.models.Options.constraints>` option."
+    },
+    "old": {
+      "other": "PostgreSQL stöder ytterligare dataintegritetsbegränsningar tillgängliga från modulen ``django.contrib.postgres.constraints``. De läggs till i modellen :attr:`Meta.constraints <django.db.models.Options.constraints>` alternativ."
+    },
+    "readback": {
+      "other": "PostgreSQL stöder ytterligare dataintegritetsvillkor som finns i modulen ``django.contrib.postgres.constraints``. De läggs till med modellalternativet :attr:`Meta.constraints <django.db.models.Options.constraints>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7b8768ac4d356147664d1aba75421125:l:sv",
+    "source": {
+      "other": "If you attempt to insert a new row that conflicts with an existing row, an :exc:`~django.db.IntegrityError` is raised. Similarly, when update conflicts with an existing row."
+    },
+    "old": {
+      "other": "Om du försöker infoga en ny rad som står i konflikt med en befintlig rad, uppstår ett :exc:`~django.db.IntegrityError`. På samma sätt när en uppdatering står i konflikt med en befintlig rad."
+    },
+    "readback": {
+      "other": "Om du försöker infoga en ny rad som står i konflikt med en befintlig rad uppstår ett :exc:`~django.db.IntegrityError`. Detsamma gäller om en uppdatering står i konflikt med en befintlig rad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8902473a255877d49081ae127c385ff4:l:sv",
+    "source": {
+      "other": "An iterable of 2-tuples. The first element is an expression or string. The second element is an SQL operator represented as a string. To avoid typos, you may use :class:`~django.contrib.postgres.fields.RangeOperators` which maps the operators with strings. For example::"
+    },
+    "old": {
+      "other": "En iterabel med tvåtup­lar. Det första elementet är ett uttryck eller en sträng. Det andra är en SQL-operator som representeras av en sträng. För att undvika skrivfel kan du använda :class:`~django.contrib.postgres.fields.RangeOperators`, som mappar operatorerna till strängar. Till exempel::"
+    },
+    "readback": {
+      "other": "En iterabel samling av 2-tupler. Det första elementet är ett uttryck eller en sträng. Det andra är en SQL-operator som representeras av en sträng. För att undvika skrivfel kan du använda :class:`~django.contrib.postgres.fields.RangeOperators`, som mappar operatorerna till strängar. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e79684abe443c130f94e8379ea2b044c:l:sv",
+    "source": {
+      "other": "Restrictions on operators."
+    },
+    "old": {
+      "other": "Begränsningar för operatörer."
+    },
+    "readback": {
+      "other": "Begränsningar för operatorer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a8d8e7cb34835e8c16f18fe7076ff0f1:l:sv",
+    "source": {
+      "other": "Support for exclusion constraints using Hash indexes was added."
+    },
+    "old": {
+      "other": "Stöd för exkluderingsbegränsningar med Hash-index har lagts till."
+    },
+    "readback": {
+      "other": "Stöd för uteslutningsvillkor med hashindex har lagts till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0cd9e4f49481a1a42db7f6c4dc156ed2:l:sv",
+    "source": {
+      "other": "``ArraySubquery()`` expressions"
+    },
+    "old": {
+      "other": "uttryck för ``ArraySubquery()``"
+    },
+    "readback": {
+      "other": "Uttryck för ``ArraySubquery()``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19845b03d9ac36c4c5ed121714fe469d:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.Index` and :attr:`.Field.db_index` both create a B-tree index, which isn't particularly helpful when querying complex data types. Indexes such as :class:`~django.contrib.postgres.indexes.GinIndex` and :class:`~django.contrib.postgres.indexes.GistIndex` are better suited, though the index choice is dependent on the queries that you're using. Generally, GiST may be a good choice for the :ref:`range fields <range-fields>` and :class:`HStoreField`, and GIN may be helpful for :class:`ArrayField`."
+    },
+    "old": {
+      "other": ":class:`~django.db.models.Index` och :attr:`.Field.db_index` skapar båda ett B-tree-index, vilket inte är särskilt användbart vid frågor om komplexa datatyper. Index som :class:`~django.contrib.postgres.indexes.GinIndex` och :class:`~django.contrib.postgres.indexes.GistIndex` är bättre lämpade, även om indexvalet beror på de frågor som du använder. Generellt kan GiST vara ett bra val för :ref:`range fields <range-fields>` och :class:`HStoreField`, och GIN kan vara till hjälp för :class:`ArrayField`."
+    },
+    "readback": {
+      "other": "Både :class:`~django.db.models.Index` och :attr:`.Field.db_index` skapar ett B-trädsindex, som inte är särskilt användbart när du gör frågor mot komplexa datatyper. Index som :class:`~django.contrib.postgres.indexes.GinIndex` och :class:`~django.contrib.postgres.indexes.GistIndex` passar bättre, men valet beror på vilka frågor du använder. GiST kan generellt vara ett bra val för :ref:`intervallfält <range-fields>` och :class:`HStoreField`, medan GIN kan vara användbart för :class:`ArrayField`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e746f04fa1799da6ec5258c1b45deba7:l:sv",
+    "source": {
+      "other": "It is possible to nest array fields - you can specify an instance of ``ArrayField`` as the ``base_field``. For example::"
+    },
+    "old": {
+      "other": "Det är möjligt att nesta array-fält - du kan ange en instans av ``ArrayField`` som ``base_field``. Till exempel::"
+    },
+    "readback": {
+      "other": "Det går att nästla arrayfält. Du kan ange en instans av ``ArrayField`` som ``base_field``. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8541fb3b143420d806c649bfe883e7ac:l:sv",
+    "source": {
+      "other": "When nesting ``ArrayField``, whether you use the ``size`` parameter or not, PostgreSQL requires that the arrays are rectangular::"
+    },
+    "old": {
+      "other": "När du häckar ``ArrayField``, oavsett om du använder parametern ``size`` eller inte, kräver PostgreSQL att matriserna är rektangulära::"
+    },
+    "readback": {
+      "other": "När du nästlar ``ArrayField`` kräver PostgreSQL att matriserna är rektangulära, oavsett om du använder parametern ``size`` eller inte::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:064e7979700db12f9caf5d6d3ffc9ed0:l:sv",
+    "source": {
+      "other": "If irregular shapes are required, then the underlying field should be made nullable and the values padded with ``None``."
+    },
+    "old": {
+      "other": "Om oregelbundna former krävs, bör det underliggande fältet göras nollställbart och värdena fyllas i med ``None``."
+    },
+    "readback": {
+      "other": "Om oregelbundna former krävs bör det underliggande fältet tillåta nullvärden och värdena fyllas ut med ``None``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3b5ac3138bdf5aa9ce10fa2f23f6a6e0:l:sv",
+    "source": {
+      "other": "Multidimensional arrays with indexes and slices"
+    },
+    "old": {
+      "other": "Flerdimensionella matriser med index och slices"
+    },
+    "readback": {
+      "other": "Flerdimensionella matriser med index och delintervall"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3218bf8763ed12c23f11988182ab1281:l:sv",
+    "source": {
+      "other": "PostgreSQL has some rather esoteric behavior when using indexes and slices on multidimensional arrays. It will always work to use indexes to reach down to the final underlying data, but most other slices behave strangely at the database level and cannot be supported in a logical, consistent fashion by Django."
+    },
+    "old": {
+      "other": "PostgreSQL har något ganska esoteriskt beteende när man använder index och skivor på flerdimensionella matriser. Det kommer alltid att fungera att använda index för att nå ner till de slutliga underliggande uppgifterna, men de flesta andra skivor beter sig konstigt på databasnivå och kan inte stödjas på ett logiskt, konsekvent sätt av Django."
+    },
+    "readback": {
+      "other": "PostgreSQL beter sig på ett speciellt sätt när du använder index och delintervall på flerdimensionella matriser. Det fungerar alltid att använda index för att nå de underliggande data, men de flesta andra delintervall beter sig märkligt på databasnivå och kan inte stödjas på ett logiskt och konsekvent sätt av Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:753fdc0949669b655e4f7a2562524a5b:l:sv",
+    "source": {
+      "other": "A field for storing key-value pairs. The Python data type used is a ``dict``. Keys must be strings, and values may be either strings or nulls (``None`` in Python)."
+    },
+    "old": {
+      "other": "Ett fält för lagring av nyckel-värde-par. Python-datatypen som används är en ``dict``. Nycklar måste vara strängar och värden kan vara antingen strängar eller nollor (``None`` i Python)."
+    },
+    "readback": {
+      "other": "Ett fält för lagring av nyckel–värde-par. Python-datatypen är en ``dict``. Nycklar måste vara strängar och värden kan vara antingen strängar eller nullvärden (``None`` i Python)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:17b8be4427bed949d0eadeec72bba866:l:sv",
+    "source": {
+      "other": "or use ``F()`` expressions to annotate a key value. For example:"
+    },
+    "old": {
+      "other": "eller använda ``F()``-uttryck för att kommentera ett nyckelvärde. Till exempel:"
+    },
+    "readback": {
+      "other": "eller använda ``F()``-uttryck för att annotera ett nyckelvärde. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2bd9da111dbb8d30e9bf49032bdc44e:l:sv",
+    "source": {
+      "other": "The :lookup:`contains` lookup is overridden on :class:`~django.contrib.postgres.fields.HStoreField`. The returned objects are those where the given ``dict`` of key-value pairs are all contained in the field. It uses the SQL operator ``@>``. For example:"
+    },
+    "old": {
+      "other": "Uppslaget :lookup:`contains` är åsidosatt på :class:`~django.contrib.postgres.fields.HStoreField`. De returnerade objekten är de där den givna ``dict`` av nyckel-värdepar alla finns i fältet. Den använder SQL-operatorn ``@>``. Till exempel:"
+    },
+    "readback": {
+      "other": "Uppslaget :lookup:`contains` har åsidosatts för :class:`~django.contrib.postgres.fields.HStoreField`. De returnerade objekten är de där fältet innehåller alla nyckel–värdepar i den angivna ``dict``. Uppslaget använder SQL-operatorn ``@>``. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:abe8435f025d49e063095f28822b77f8:l:sv",
+    "source": {
+      "other": "Returns objects where the array of values is the given value. Note that the order is not guaranteed to be reliable, so this transform is mainly useful for using in conjunction with lookups on :class:`~django.contrib.postgres.fields.ArrayField`. Uses the SQL function ``avals()``. For example:"
+    },
+    "old": {
+      "other": "Returnerar objekt där matrisen av värden är det givna värdet. Observera att ordningen inte garanteras vara tillförlitlig, så denna transform är främst användbar för att använda i samband med uppslagningar på :class:`~django.contrib.postgres.fields.ArrayField`. Använder SQL-funktionen ``avals()``. Till exempel: ``avals()``:"
+    },
+    "readback": {
+      "other": "Returnerar objekt där matrisen med värden motsvarar det angivna värdet. Ordningen är inte garanterad, så denna transformation är främst användbar tillsammans med uppslag på :class:`~django.contrib.postgres.fields.ArrayField`. Den använder SQL-funktionen ``avals()``. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:75a829c7c08c0e8a6bbe89863535bfe2:l:sv",
+    "source": {
+      "other": "All of the range fields translate to :ref:`psycopg Range objects <psycopg:adapt-range>` in Python, but also accept tuples as input if no bounds information is necessary. The default is lower bound included, upper bound excluded, that is ``[)`` (see the PostgreSQL documentation for details about `different bounds`_). The default bounds can be changed for non-discrete range fields (:class:`.DateTimeRangeField` and :class:`.DecimalRangeField`) by using the ``default_bounds`` argument."
+    },
+    "old": {
+      "other": "Alla intervallfält översätts till :ref:`psycopg Range objects <psycopg:adapt-range>` i Python, men accepterar också tuples som inmatning om ingen gränsinformation är nödvändig. Standardvärdet är nedre gräns inkluderad, övre gräns utesluten, det vill säga ``[)`` (se PostgreSQL-dokumentationen för detaljer om `olika gränser`_). Standardgränserna kan ändras för icke-diskreta intervallfält (:class:`.DateTimeRangeField` och :class:`.DecimalRangeField`) med hjälp av argumentet ``default_bounds``."
+    },
+    "readback": {
+      "other": "Alla intervallfält motsvarar :ref:`psycopg Range-objekt <psycopg:adapt-range>` i Python, men accepterar också tupler som indata om inga gränsuppgifter behövs. Som standard ingår den nedre gränsen men inte den övre, alltså ``[)`` (se PostgreSQL-dokumentationen om `olika gränser`_). För icke-diskreta intervallfält (:class:`.DateTimeRangeField` och :class:`.DecimalRangeField`) kan standardgränserna ändras med argumentet ``default_bounds``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aea3b91e8ddb6faa926060ed756a390d:l:sv",
+    "source": {
+      "other": "Optional. The value of ``bounds`` for list and tuple inputs. The default is lower bound included, upper bound excluded, that is ``[)`` (see the PostgreSQL documentation for details about `different bounds`_). ``default_bounds`` is not used for ``django.db.backends.postgresql.psycopg_any.NumericRange`` inputs."
+    },
+    "old": {
+      "other": "Valfritt. Värdet på ``bounds`` för list- och tupelingångar. Standardvärdet är nedre gränsen inkluderad, övre gränsen utesluten, det vill säga ``[)`` (se PostgreSQL-dokumentationen för detaljer om `olika gränser`_). ``default_bounds`` används inte för ``django.db.backends.postgresql.psycopg_any.NumericRange`` inmatningar."
+    },
+    "readback": {
+      "other": "Valfritt. Värdet på ``bounds`` för listor och tupler som indata. Som standard ingår den nedre gränsen men inte den övre, alltså ``[)`` (se PostgreSQL-dokumentationen om `olika gränser`_). ``default_bounds`` används inte för indata av typen ``django.db.backends.postgresql.psycopg_any.NumericRange``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ab294defad1b9c32ab0de7b88781fb8d:l:sv",
+    "source": {
+      "other": "Optional. The value of ``bounds`` for list and tuple inputs. The default is lower bound included, upper bound excluded, that is ``[)`` (see the PostgreSQL documentation for details about `different bounds`_). ``default_bounds`` is not used for ``django.db.backends.postgresql.psycopg_any.DateTimeTZRange`` inputs."
+    },
+    "old": {
+      "other": "Valfritt. Värdet på ``bounds`` för list- och tupelingångar. Standardvärdet är nedre gränsen inkluderad, övre gränsen utesluten, det vill säga ``[)`` (se PostgreSQL-dokumentationen för detaljer om `olika gränser`_). ``default_bounds`` används inte för ``django.db.backends.postgresql.psycopg_any.DateTimeTZRange`` inmatningar."
+    },
+    "readback": {
+      "other": "Valfritt. Värdet på ``bounds`` för listor och tupler som indata. Som standard ingår den nedre gränsen men inte den övre, alltså ``[)`` (se PostgreSQL-dokumentationen om `olika gränser`_). ``default_bounds`` används inte för indata av typen ``django.db.backends.postgresql.psycopg_any.DateTimeTZRange``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07bb0726048e487afe14c56dc12a6d07:l:sv",
+    "source": {
+      "other": "Range fields support the standard lookups: :lookup:`lt`, :lookup:`gt`, :lookup:`lte` and :lookup:`gte`. These are not particularly helpful - they compare the lower bounds first and then the upper bounds only if necessary. This is also the strategy used to order by a range field. It is better to use the specific range comparison operators."
+    },
+    "old": {
+      "other": "Range-fält stöder standarduppslagningar: :lookup:`lt`, :lookup:`gt`, :lookup:`lte` och :lookup:`gte`. Dessa är inte särskilt användbara - de jämför de nedre gränserna först och sedan de övre gränserna endast om det behövs. Detta är också den strategi som används för att sortera efter ett intervallfält. Det är bättre att använda de specifika operatörerna för jämförelse av intervall."
+    },
+    "readback": {
+      "other": "Intervallfält stöder standarduppslagen :lookup:`lt`, :lookup:`gt`, :lookup:`lte` och :lookup:`gte`. De är inte särskilt användbara eftersom de först jämför de nedre gränserna och bara vid behov jämför de övre. Samma strategi används för att sortera efter ett intervallfält. Använd helst de särskilda operatorerna för intervalljämförelser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a047a156b1c86755e850fdfdb0f1482:l:sv",
+    "source": {
+      "other": "The returned ranges are strictly less than the passed range. In other words, all the points in the returned range are less than all those in the passed range."
+    },
+    "old": {
+      "other": "De returnerade intervallen är strikt mindre än det passerade intervallet. Med andra ord är alla punkter i det returnerade intervallet mindre än alla punkter i det passerade intervallet."
+    },
+    "readback": {
+      "other": "De returnerade intervallen är strikt mindre än det angivna intervallet. Alla punkter i det returnerade intervallet är alltså mindre än alla punkter i det angivna intervallet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e6b8d014f5adb1dce3c071393daa48ca:l:sv",
+    "source": {
+      "other": "The returned ranges are strictly greater than the passed range. In other words, the all the points in the returned range are greater than all those in the passed range."
+    },
+    "old": {
+      "other": "De returnerade intervallen är strikt större än det passerade intervallet. Med andra ord är alla punkter i det returnerade intervallet större än alla punkter i det passerade intervallet."
+    },
+    "readback": {
+      "other": "De returnerade intervallen är strikt större än det angivna intervallet. Alla punkter i det returnerade intervallet är alltså större än alla punkter i det angivna intervallet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38c0b204a1788b7add7d9a5bcc1a923b:l:sv",
+    "source": {
+      "other": "The returned ranges do not contain any points less than the passed range, that is the lower bound of the returned range is at least the lower bound of the passed range."
+    },
+    "old": {
+      "other": "De returnerade intervallen innehåller inte några punkter som är mindre än det passerade intervallet, dvs. den nedre gränsen för det returnerade intervallet är minst den nedre gränsen för det passerade intervallet."
+    },
+    "readback": {
+      "other": "De returnerade intervallen innehåller inga punkter som ligger före det angivna intervallet. Deras nedre gräns är alltså minst lika hög som det angivna intervallets nedre gräns."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a5f155811c301b89256b2ea8b7c2e9af:l:sv",
+    "source": {
+      "other": "The returned ranges do not contain any points greater than the passed range, that is the upper bound of the returned range is at most the upper bound of the passed range."
+    },
+    "old": {
+      "other": "De returnerade intervallen innehåller inte några punkter som är större än det passerade intervallet, dvs. den övre gränsen för det returnerade intervallet är högst den övre gränsen för det passerade intervallet."
+    },
+    "readback": {
+      "other": "De returnerade intervallen innehåller inga punkter som ligger efter det angivna intervallet. Deras övre gräns är alltså högst lika hög som det angivna intervallets övre gräns."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6d4e4c2eb3a85ded61cab0916142d1f:l:sv",
+    "source": {
+      "other": "PostgreSQL allows the definition of custom range types. Django's model and form field implementations use base classes below, and ``psycopg`` provides a :func:`~psycopg:psycopg.types.range.register_range` to allow use of custom range types."
+    },
+    "old": {
+      "other": "PostgreSQL tillåter definitionen av anpassade intervalltyper. Djangos modell- och formulärfältimplementeringar använder basklasser nedan, och ``psycopg`` tillhandahåller en :func:`~psycopg:psycopg.types.range.register_range` för att tillåta användning av anpassade intervalltyper."
+    },
+    "readback": {
+      "other": "PostgreSQL tillåter att du definierar egna intervalltyper. Djangos implementeringar av modell- och formulärfält använder basklasserna nedan, och ``psycopg`` tillhandahåller :func:`~psycopg:psycopg.types.range.register_range` så att du kan använda egna intervalltyper."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:34ce7ca30204b43099aa9d731e848205:l:sv",
+    "source": {
+      "other": "PostgreSQL provides a set of SQL operators that can be used together with the range data types (see `the PostgreSQL documentation for the full details of range operators <https://www.postgresql.org/docs/current/ functions-range.html#RANGE-OPERATORS-TABLE>`_). This class is meant as a convenient method to avoid typos. The operator names overlap with the names of corresponding lookups."
+    },
+    "old": {
+      "other": "PostgreSQL tillhandahåller en uppsättning SQL-operatörer som kan användas tillsammans med intervalldatatyperna (se `PostgreSQL-dokumentationen för fullständig information om intervalloperatörer <https://www.postgresql.org/docs/current/ functions-range.html#RANGE-OPERATORS-TABLE>`_). Denna klass är tänkt som en bekväm metod för att undvika skrivfel. Operatörsnamnen överlappar namnen på motsvarande uppslagningar."
+    },
+    "readback": {
+      "other": "PostgreSQL tillhandahåller SQL-operatorer för intervalldatatyper (se `PostgreSQL-dokumentationen om intervalloperatorer <https://www.postgresql.org/docs/current/functions-range.html#RANGE-OPERATORS-TABLE>`_). Klassen hjälper dig att undvika skrivfel. Operatorernas namn överlappar namnen på motsvarande uppslag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:003971401f5d9d6977e74bd3a6fda97a:l:sv",
+    "source": {
+      "other": "A ``RangeBoundary()`` expression represents the range boundaries. It can be used with a custom range functions that expected boundaries, for example to define :class:`~django.contrib.postgres.constraints.ExclusionConstraint`. See `the PostgreSQL documentation for the full details <https://www.postgresql.org/ docs/current/rangetypes.html#RANGETYPES-INCLUSIVITY>`_."
+    },
+    "old": {
+      "other": "Ett ``RangeBoundary()``-uttryck representerar intervallgränserna. Det kan användas med anpassade intervallfunktioner som förväntade gränser, till exempel för att definiera :class:`~django.contrib.postgres.constraints.ExclusionConstraint`. Se `PostgreSQL-dokumentationen för fullständiga detaljer <https://www.postgresql.org/ docs/current/rangetypes.html#RANGETYPES-INCLUSIVITY>`_."
+    },
+    "readback": {
+      "other": "Ett ``RangeBoundary()``-uttryck representerar intervallgränserna. Det kan användas med egna intervallfunktioner som förväntar sig gränser, till exempel för att definiera :class:`~django.contrib.postgres.constraints.ExclusionConstraint`. Se `PostgreSQL-dokumentationen <https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-INCLUSIVITY>`_ för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:824b2c99e4a08fc7493366fe358df29a:l:sv",
+    "source": {
+      "other": "A field which maps to an array. It is represented by an HTML ``<input>``."
+    },
+    "old": {
+      "other": "Ett fält som mappar till en array. Det representeras av en HTML ``<input>``."
+    },
+    "readback": {
+      "other": "Ett fält som motsvarar en array. Det representeras av ett HTML-``<input>``-element."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba0f50aff7a867c28aa8b9d459566ac0:l:sv",
+    "source": {
+      "other": "The field does not support escaping of the delimiter, so be careful in cases where the delimiter is a valid character in the underlying field. The delimiter does not need to be only one character."
+    },
+    "old": {
+      "other": "Fältet stöder inte att avgränsaren maskeras. Var därför försiktig om avgränsaren är ett giltigt tecken i det underliggande fältet. Avgränsaren kan bestå av flera tecken."
+    },
+    "readback": {
+      "other": "Fältet stöder inte att avgränsaren föregås av ett escape-tecken. Var därför försiktig om avgränsaren är ett giltigt tecken i det underliggande fältet. Avgränsaren kan bestå av flera tecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ee2f76a66e85da17bef38a4ff1a5836:l:sv",
+    "source": {
+      "other": "By default, this is set to ``False``. When ``False``, each value from the repeated fields is stored. When set to ``True``, any trailing values which are blank will be stripped from the result. If the underlying field has ``required=True``, but ``remove_trailing_nulls`` is ``True``, then null values are only allowed at the end, and will be stripped."
+    },
+    "old": {
+      "other": "Som standard är detta inställt på ``False``. När ``False``, lagras varje värde från de upprepade fälten. När den är inställd på ``True`` kommer alla efterföljande värden som är tomma att tas bort från resultatet. Om det underliggande fältet har ``required=True``, men ``remove_trailing_nulls`` är ``True``, är null-värden endast tillåtna i slutet och kommer att tas bort."
+    },
+    "readback": {
+      "other": "Som standard är detta inställt på ``False``. Då lagras varje värde från de upprepade fälten. Om värdet är ``True`` tas alla avslutande tomma värden bort från resultatet. Om det underliggande fältet har ``required=True`` och ``remove_trailing_nulls`` är ``True`` tillåts nullvärden bara i slutet, där de tas bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:84f2d0820d40a1f74398cb2261a3f6c9:l:sv",
+    "source": {
+      "other": "A field which accepts JSON encoded data for an :class:`~django.contrib.postgres.fields.HStoreField`. It casts all values (except nulls) to strings. It is represented by an HTML ``<textarea>``."
+    },
+    "old": {
+      "other": "Ett fält som tar emot JSON-kodade data för en :class:`~django.contrib.postgres.fields.HStoreField`. Det konverterar alla värden utom null till strängar och representeras av ett HTML-``<textarea>``."
+    },
+    "readback": {
+      "other": "Ett fält som tar emot JSON-kodade data för en :class:`~django.contrib.postgres.fields.HStoreField`. Det konverterar alla värden utom nullvärden till strängar och representeras av ett HTML-``<textarea>``-element."
+    }
   }
 ]
