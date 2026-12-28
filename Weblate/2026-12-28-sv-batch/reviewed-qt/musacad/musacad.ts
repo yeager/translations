@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE TS>
+<TS version="2.1" language="sv" sourcelanguage="en">
+<context>
+    <name>Commands</name>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation></message>
+    <message>
+        <source>Continue</source>
+        <translation>Fortsätt</translation></message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiera</translation></message>
+    <message>
+        <source>Create</source>
+        <translation>Skapa</translation></message>
+    <message>
+        <source>Cut</source>
+        <translation>Klipp ut</translation></message>
+    <message>
+        <source>Edit</source>
+        <translation>Redigera</translation></message>
+    <message>
+        <source>Home</source>
+        <translation>Hem</translation></message>
+    <message>
+        <source>Open</source>
+        <translation>Öppna</translation></message>
+    <message>
+        <source>Paste</source>
+        <translation>Klistra in</translation></message>
+    <message>
+        <source>Previous</source>
+        <translation>Föregående</translation></message>
+    <message>
+        <source>Reload</source>
+        <translation>Läs in på nytt</translation></message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation></message>
+    </context>
+<context>
+    <name>Language</name>
+    <message>
+        <source>English</source>
+        <extracomment>The name of this language, in the language itself: "Français", "Deutsch". The list of languages shows it.</extracomment>
+        <translation>Engelska</translation></message>
+</context>
+<context>
+    <name>Messages</name>
+    <message>
+        <source>Redo</source>
+        <translation>Gör om</translation></message>
+    <message>
+        <source>Undo</source>
+        <translation>Ångra</translation></message>
+    </context>
+<context>
+    <name>Names</name>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation></message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation></message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation></message>
+    </context>
+<context>
+    <name>Text</name>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiera</translation></message>
+    <message>
+        <source>About</source>
+        <translation>Om</translation></message>
+    <message>
+        <source>Privacy</source>
+        <translation>Integritet</translation></message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation></message>
+    <message>
+        <source>Description</source>
+        <translation>Beskrivning</translation></message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation></message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation></message>
+    <message>
+        <source>Size</source>
+        <translation>Storlek</translation></message>
+    <message>
+        <source>All</source>
+        <translation>Alla</translation></message>
+    <message>
+        <source>Name</source>
+        <translation>Namn</translation></message>
+    <message>
+        <source>Help</source>
+        <translation>Hjälp</translation></message>
+    <message>
+        <source>Open</source>
+        <translation>Öppna</translation></message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation></message>
+    <message>
+        <source>Apply</source>
+        <translation>Verkställ</translation></message>
+    <message>
+        <source>Clear</source>
+        <translation>Rensa</translation></message>
+    <message>
+        <source>Add</source>
+        <translation>Lägg till</translation></message>
+    <message>
+        <source>Remove</source>
+        <translation>Ta bort</translation></message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation></message>
+    <message>
+        <source>Details</source>
+        <translation>Detaljer</translation></message>
+    <message>
+        <source>Title</source>
+        <translation>Titel</translation></message>
+    <message>
+        <source>Download</source>
+        <translation>Hämta</translation></message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation></message>
+    <message>
+        <source>File</source>
+        <translation>Fil</translation></message>
+    <message>
+        <source>Options</source>
+        <translation>Alternativ</translation></message>
+    <message>
+        <source>Language</source>
+        <translation>Språk</translation></message>
+    <message>
+        <source>Files</source>
+        <translation>Filer</translation></message>
+    <message>
+        <source>Undo</source>
+        <translation>Ångra</translation></message>
+    <message>
+        <source>Redo</source>
+        <translation>Gör om</translation></message>
+    <message>
+        <source>Exit</source>
+        <translation>Avsluta</translation></message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation></message>
+    <message>
+        <source>Refresh</source>
+        <translation>Uppdatera</translation></message>
+    <message>
+        <source>Cut</source>
+        <translation>Klipp ut</translation></message>
+    <message>
+        <source>Paste</source>
+        <translation>Klistra in</translation></message>
+    </context>
+</TS>
