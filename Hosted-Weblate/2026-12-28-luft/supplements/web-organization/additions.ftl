@@ -69,7 +69,7 @@ organization-managed-printers =
         [one] En skrivare har lagts till för alla
        *[other] { $count } skrivare har lagts till för alla
     }
-organization-managed-wallpaper = Alla får samma skrivbordsunderlägg
+organization-managed-wallpaper = Alla får samma bakgrundsbild
 organization-managed-time-zone = Tidszonen är { $zone }
 organization-managed-language = Luft visas på { $language }
 organization-managed-hidden-settings =
@@ -95,8 +95,8 @@ organization-managed-installed-apps =
 organization-managed-downloaded = Endast apparna som följer med datorn körs
 organization-managed-kiosk-app = { $account } loggas in automatiskt och visar en app i helskärm
 organization-managed-kiosk-site = { $account } loggas in automatiskt och visar endast { $site }
-organization-managed-kiosk-reset-after = Kiosken startar om efter { $duration } utan användning
-organization-managed-kiosk-reset-at = Kiosken startar om varje dag kl. { $time }
+organization-managed-kiosk-reset-after = Kiosken återställs efter { $duration } utan användning
+organization-managed-kiosk-reset-at = Kiosken återställs varje dag kl. { $time }
 organization-managed-one-app =
     { $count ->
         [one] Ett konto kan bara öppna apparna som organisationen valt
