@@ -2794,5 +2794,137 @@
     "readback": {
       "other": "Detta kommer att ladda ned och installera den senaste Django-versionen."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cfddfc99f2f296ac2e2ece00a8c6ebce:l:sv",
+    "source": {
+      "other": "If ``django-admin`` only displays the help text no matter what arguments it is given, there is probably a problem with the file association in Windows. Check if there is more than one environment variable set for running Python scripts in ``PATH``. This usually occurs when there is more than one Python version installed."
+    },
+    "old": {
+      "other": "Om ``django-admin`` bara visar hjälptexten oavsett vilka argument du anger finns det troligen ett problem med filassociationen i Windows. Kontrollera om flera miljövariabler i ``PATH`` anger hur Python-skript ska köras. Det brukar inträffa när flera Python-versioner är installerade."
+    },
+    "readback": {
+      "other": "Om ``django-admin`` bara visar hjälptexten oavsett vilka argument du anger finns det troligen ett problem med filassociationen i Windows. Kontrollera om flera miljövariabler i ``PATH`` anger hur Pythonskript ska köras. Det brukar inträffa när flera Python-versioner är installerade."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:af8484238b6baefd75f62d86244ae13d:l:sv",
+    "source": {
+      "other": "If your ``RunPython`` or ``RunSQL`` operation only affects one model, it's good practice to pass ``model_name`` as a hint to make it as transparent as possible to the router. This is especially important for reusable and third-party apps."
+    },
+    "old": {
+      "other": "Om en ``RunPython``- eller ``RunSQL``-operation bara påverkar en modell bör du skicka ``model_name`` som ledtråd så att routern får så tydlig information som möjligt. Det är särskilt viktigt för återanvändbara appar och tredjepartsappar."
+    },
+    "readback": {
+      "other": "Om en ``RunPython``- eller ``RunSQL``-operation bara påverkar en modell bör du skicka ``model_name`` som ledtråd till routern så att routern får så tydlig information som möjligt. Det är särskilt viktigt för återanvändbara appar och tredjepartsappar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f66d2cbaa5130ca5300d35b990330bd8:l:sv",
+    "source": {
+      "other": "Applying a \"plain\" migration that adds a unique non-nullable field to a table with existing rows will raise an error because the value used to populate existing rows is generated only once, thus breaking the unique constraint."
+    },
+    "old": {
+      "other": "En vanlig migrering som lägger till ett unikt fält som inte får vara null i en tabell med befintliga rader ger ett fel. Värdet för de befintliga raderna genereras bara en gång och bryter därför mot unikhetsvillkoret."
+    },
+    "readback": {
+      "other": "En vanlig migrering som lägger till ett unikt fält som inte får vara null i en tabell med befintliga rader ger ett fel. Värdet för de befintliga raderna genereras bara en gång och bryter därför mot kravet på unika värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:14dc3e9f4367cb24d5ef18718ad4ae57:l:sv",
+    "source": {
+      "other": "Change ``unique=True`` to ``null=True`` -- this will create the intermediary null field and defer creating the unique constraint until we've populated unique values on all the rows."
+    },
+    "old": {
+      "other": "Ändra ``unique=True`` till ``null=True`` - detta kommer att skapa det mellanliggande null-fältet och skjuta upp skapandet av den unika begränsningen tills vi har fyllt i unika värden på alla rader."
+    },
+    "readback": {
+      "other": "Ändra ``unique=True`` till ``null=True`` - detta kommer att skapa det mellanliggande null-fältet och skjuta upp skapandet av unikhetsvillkoret tills vi har fyllt i unika värden på alla rader."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e9e445ea00d5101d0915364f7f8bcbb7:l:sv",
+    "source": {
+      "other": "Here's an example of a non-atomic data migration that updates a large table in smaller batches::"
+    },
+    "old": {
+      "other": "Här är ett exempel på en icke-atomisk datamigrering som uppdaterar en stor tabell i mindre satser::"
+    },
+    "readback": {
+      "other": "Här är ett exempel på en icke-atomisk datamigrering som uppdaterar en stor tabell i mindre omgångar::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bd5ca0fb4c4d01e4f01cb0c72d918d35:l:sv",
+    "source": {
+      "other": "Usually this will be enough, but from time to time you may need to ensure that your migration runs *before* other migrations. This is useful, for example, to make third-party apps' migrations run *after* your :setting:`AUTH_USER_MODEL` replacement."
+    },
+    "old": {
+      "other": "Vanligtvis räcker detta, men ibland behöver du se till att din migrering körs *före* andra migreringar. Det kan till exempel vara användbart för att få tredjepartsapparnas migreringar att köras *efter* att du ersatt :setting:`AUTH_USER_MODEL`."
+    },
+    "readback": {
+      "other": "Vanligtvis räcker detta, men ibland behöver du se till att din migrering körs *före* andra migreringar. Det kan till exempel vara användbart för att få tredjepartsprogrammens migreringar att köras *efter* att du ersatt :setting:`AUTH_USER_MODEL`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:49957153787cead6d301f3b4dcd42188:l:sv",
+    "source": {
+      "other": "Migrating data between third-party apps"
+    },
+    "old": {
+      "other": "Migrera data mellan tredjepartsappar"
+    },
+    "readback": {
+      "other": "Migrera data mellan tredjepartsprogram"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9868f34f3b24dfdb070eacaa6ca52dff:l:sv",
+    "source": {
+      "other": "Also consider what you want to happen when the migration is unapplied. You could either do nothing (as in the example above) or remove some or all of the data from the new application. Adjust the second argument of the :mod:`~django.db.migrations.operations.RunPython` operation accordingly."
+    },
+    "old": {
+      "other": "Fundera också på vad du vill ska hända när migreringen inte tillämpas. Du kan antingen inte göra någonting (som i exemplet ovan) eller ta bort vissa eller alla data från den nya appen. Justera det andra argumentet i :mod:`~django.db.migrations.operations.RunPython`-operationen i enlighet med detta."
+    },
+    "readback": {
+      "other": "Fundera också på vad du vill ska hända när migreringen återställs. Du kan antingen inte göra någonting (som i exemplet ovan) eller ta bort vissa eller alla data från den nya appen. Justera det andra argumentet i :mod:`~django.db.migrations.operations.RunPython`-operationen i enlighet med detta."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:76ba9c7b47537e7cfd95e32f25864f82:l:sv",
+    "source": {
+      "other": "If you change a :class:`~django.db.models.ManyToManyField` to use a ``through`` model, the default migration will delete the existing table and create a new one, losing the existing relations. To avoid this, you can use :class:`.SeparateDatabaseAndState` to rename the existing table to the new table name while telling the migration autodetector that the new model has been created. You can check the existing table name and constraint name through :djadmin:`sqlmigrate` or :djadmin:`dbshell`. You can check the new table name with the through model's ``_meta.db_table`` property. Your new ``through`` model should use the same names for the ``ForeignKey``\\s as Django did. Also if it needs any extra fields, they should be added in operations after :class:`.SeparateDatabaseAndState`."
+    },
+    "old": {
+      "other": "Om du ändrar en :class:`~django.db.models.ManyToManyField` så att den använder en ``through``-modell raderar standardmigreringen den befintliga tabellen och skapar en ny. Då går de befintliga relationerna förlorade. För att undvika det kan du använda :class:`.SeparateDatabaseAndState` för att byta namn på den befintliga tabellen och samtidigt meddela migreringens automatiska detektor att den nya modellen har skapats. Kontrollera det befintliga tabellnamnet och namnet på begränsningen med :djadmin:`sqlmigrate` eller :djadmin:`dbshell`. Det nya tabellnamnet kan du kontrollera med ``_meta.db_table`` i through-modellen. Den nya modellen bör använda samma namn för sina ``ForeignKey``-fält som Django gjorde. Eventuella extra fält ska läggas till i operationer efter :class:`.SeparateDatabaseAndState`."
+    },
+    "readback": {
+      "other": "Om du ändrar en :class:`~django.db.models.ManyToManyField` så att den använder en ``through``-modell raderar standardmigreringen den befintliga tabellen och skapar en ny. Då går de befintliga relationerna förlorade. För att undvika det kan du använda :class:`.SeparateDatabaseAndState` för att byta namn på den befintliga tabellen och samtidigt meddela migreringsdetektorn att den nya modellen har skapats. Kontrollera det befintliga tabellnamnet och namnet på begränsningen med :djadmin:`sqlmigrate` eller :djadmin:`dbshell`. Det nya tabellnamnet kan du kontrollera med ``_meta.db_table`` i through-modellen. Den nya modellen bör använda samma namn för sina ``ForeignKey``-fält som Django gjorde. Eventuella extra fält ska läggas till i operationer efter :class:`.SeparateDatabaseAndState`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:index:s:25fae4a501ac6cf6ece4a541aff073d7:l:sv",
+    "source": {
+      "other": "Report bugs with Django in our `ticket tracker`_."
+    },
+    "old": {
+      "other": "Rapportera Django-fel i vår `felhanterare`_."
+    },
+    "readback": {
+      "other": "Rapportera Django-fel i vår `ärendehanterare`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:index:s:4e1677b133053840d3d3e51039713fdb:l:sv",
+    "source": {
+      "other": "**QuerySets:** :doc:`Making queries </topics/db/queries>` | :doc:`QuerySet method reference </ref/models/querysets>` | :doc:`Lookup expressions </ref/models/lookups>`"
+    },
+    "old": {
+      "other": "**QuerySets:** :doc:`Göra databasfrågor </topics/db/queries>` | :doc:`Referens för QuerySet-metoder </ref/models/querysets>` | :doc:`Uppslagsuttryck </ref/models/lookups>`"
+    },
+    "readback": {
+      "other": "**QuerySets:** :doc:`Ställa databasfrågor </topics/db/queries>` | :doc:`Referens för QuerySet-metoder </ref/models/querysets>` | :doc:`Uppslagsuttryck </ref/models/lookups>`"
+    }
   }
 ]
