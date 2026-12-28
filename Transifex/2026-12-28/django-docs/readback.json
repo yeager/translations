@@ -29338,5 +29338,377 @@
     "readback": {
       "other": "Se :doc:`En-till-en-relationer </topics/db/examples/one_to_one>` för användningsexempel på ``OneToOneField``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b4698f2cb5c09f659894ea83848b0b9a:l:sv",
+    "source": {
+      "other": "Absolute references specify a model using its ``app_label`` and class name, allowing for model references across different applications. This type of lazy relationship can also help resolve circular imports."
+    },
+    "old": {
+      "other": "Absoluta referenser specificerar en modell med hjälp av dess ``app_label`` och klassnamn, vilket möjliggör modellreferenser mellan olika appar. Denna typ av latent relation kan också hjälpa till att lösa cirkulär import."
+    },
+    "readback": {
+      "other": "Absoluta referenser anger en modell med dess ``app_label`` och klassnamn, vilket möjliggör modellreferenser mellan olika appar. Denna typ av relation med uppskjuten referens kan också hjälpa till att lösa cirkulära importer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:59a7fbf14092c7d69b938b6a1b128c8e:l:sv",
+    "source": {
+      "other": "In models, a field is instantiated as a class attribute and represents a particular table column, see :doc:`/topics/db/models`. It has attributes such as :attr:`null` and :attr:`unique`, and methods that Django uses to map the field value to database-specific values."
+    },
+    "old": {
+      "other": "I modeller är ett fält instansierat som ett klassattribut och representerar en viss tabellkolumn, se :doc:`/topics/db/models`. Det har attribut som :attr:`null` och :attr:`unique`, och metoder som Django använder för att mappa fältvärdet till databasspecifika värden."
+    },
+    "readback": {
+      "other": "I modeller instansieras ett fält som ett klassattribut och representerar en viss tabellkolumn, se :doc:`/topics/db/models`. Det har attribut som :attr:`null` och :attr:`unique` och metoder som Django använder för att mappa fältvärdet till databasspecifika värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc67ccab065d4333cb59804bf040b1c8:l:sv",
+    "source": {
+      "other": "A class implementing the :ref:`descriptor protocol <descriptors>` that is instantiated and assigned to the model instance attribute. The constructor must accept a single argument, the ``Field`` instance. Overriding this class attribute allows for customizing the get and set behavior."
+    },
+    "old": {
+      "other": "En klass som implementerar :ref:`descriptor protocol <descriptors>` och som instansieras och tilldelas modellinstansattributet. Konstruktorn måste acceptera ett enda argument, ``Field``-instansen. Om du åsidosätter det här klassattributet kan hämtnings- och tilldelningsbeteendet anpassas."
+    },
+    "readback": {
+      "other": "En klass som implementerar :ref:`deskriptorprotokollet <descriptors>` och som instansieras och tilldelas modellinstansattributet. Konstruktorn måste ta emot ett enda argument, ``Field``-instansen. Om du åsidosätter det här klassattributet kan hämtnings- och tilldelningsbeteendet anpassas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9fc8c3e8acbf94adcf48d4bc1b48f168:l:sv",
+    "source": {
+      "other": "To map a ``Field`` to a database-specific type, Django exposes several methods:"
+    },
+    "old": {
+      "other": "För att mappa en ``Field`` till en databasspecifik typ, exponerar Django flera metoder:"
+    },
+    "readback": {
+      "other": "För att mappa en ``Field`` till en databasspecifik typ tillhandahåller Django flera metoder:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1ddc5a00535681e92e4c473a65fa3df2:l:sv",
+    "source": {
+      "other": "Returns the database column data type for fields such as ``ForeignKey`` and ``OneToOneField`` that point to the :class:`Field`, taking into account the ``connection``."
+    },
+    "old": {
+      "other": "Returnerar databasens kolumndatatyp för fält som ``ForeignKey`` och ``OneToOneField`` som pekar på :class:`Field`, med hänsyn tagen till ``connection``."
+    },
+    "readback": {
+      "other": "Returnerar databaskolumnens datatyp för fält som ``ForeignKey`` och ``OneToOneField`` som pekar på :class:`Field`, med hänsyn tagen till ``connection``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:773eb011cf6bb491468ac3e0862aa752:l:sv",
+    "source": {
+      "other": "For performance reasons, ``from_db_value`` is not implemented as a no-op on fields which do not require it (all Django fields). Consequently you may not call ``super`` in your definition."
+    },
+    "old": {
+      "other": "Av prestandaskäl implementeras inte ``from_db_value`` som en tom operation på fält som inte behöver den (alla Django-fält). Därför kan du inte anropa ``super`` i din definition."
+    },
+    "readback": {
+      "other": "Av prestandaskäl implementeras inte ``from_db_value`` som en tom operation på fält som inte behöver den (alla Django-fält). Därför kan du inte anropa ``super`` i din definition."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:58cf05ea70a7e9aadcf4abe61bda8454:l:sv",
+    "source": {
+      "other": "Returns the default :class:`django.forms.Field` of this field for :class:`~django.forms.ModelForm`."
+    },
+    "old": {
+      "other": "Returnerar standardfältet av typen :class:`django.forms.Field` för detta fält i en :class:`~django.forms.ModelForm`."
+    },
+    "readback": {
+      "other": "Returnerar standardfältet av typen :class:`django.forms.Field` för detta fält i en :class:`~django.forms.ModelForm`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e2effcc8bf0a00204f8528a6014a87b5:l:sv",
+    "source": {
+      "other": "By default, if both ``form_class`` and ``choices_form_class`` are ``None``, it uses :class:`~django.forms.CharField`. If the field has :attr:`~django.db.models.Field.choices` and ``choices_form_class`` isn't specified, it uses :class:`~django.forms.TypedChoiceField`."
+    },
+    "old": {
+      "other": "Som standard, om både ``form_class`` och ``choices_form_class`` är ``None``, används :class:`~django.forms.CharField`. Om fältet har :attr:`~django.db.models.Field.choices` och ``choices_form_class`` inte är specificerat, används :class:`~django.forms.TypedChoiceField`."
+    },
+    "readback": {
+      "other": "Som standard används :class:`~django.forms.CharField` om både ``form_class`` och ``choices_form_class`` är ``None``. Om fältet har :attr:`~django.db.models.Field.choices` och ``choices_form_class`` inte anges används :class:`~django.forms.TypedChoiceField`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1cedfd9fbd99ef5f64b330830fc1f63d:l:sv",
+    "source": {
+      "other": "A list of positional arguments."
+    },
+    "old": {
+      "other": "En lista med positionella argument."
+    },
+    "readback": {
+      "other": "En lista med positionsargument."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0e799166c1c08daf7c6399200e60964:l:sv",
+    "source": {
+      "other": "A dict of keyword arguments."
+    },
+    "old": {
+      "other": "En ordbok med nyckelordsargument."
+    },
+    "readback": {
+      "other": "En ordbok med nyckelordsargument."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:51f0995d3e403cfa1a3e06092227dac4:l:sv",
+    "source": {
+      "other": "Every ``Field`` instance contains several attributes that allow introspecting its behavior. Use these attributes instead of ``isinstance`` checks when you need to write code that depends on a field's functionality. These attributes can be used together with the :ref:`Model._meta API <model-meta-field-api>` to narrow down a search for specific field types. Custom model fields should implement these flags."
+    },
+    "old": {
+      "other": "Varje ``Field``-instans innehåller flera attribut som gör det möjligt att introspektera dess beteende. Använd dessa attribut istället för ``isinstance``-kontroller när du behöver skriva kod som är beroende av ett fälts funktionalitet. Dessa attribut kan användas tillsammans med :ref:`Model._meta API <model-meta-field-api>` för att begränsa en sökning efter specifika fälttyper. Anpassade modellfält bör implementera dessa flaggor."
+    },
+    "readback": {
+      "other": "Varje ``Field``-instans innehåller flera attribut som gör det möjligt att undersöka dess beteende. Använd dessa attribut i stället för ``isinstance``-kontroller när du behöver skriva kod som beror på ett fälts funktionalitet. Dessa attribut kan användas tillsammans med :ref:`Model._meta API <model-meta-field-api>` för att begränsa en sökning till specifika fälttyper. Anpassade modellfält bör implementera dessa flaggor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7ee60c231be07086992906ec27d79cf6:l:sv",
+    "source": {
+      "other": "Boolean flag that indicates if the field has a database column associated with it."
+    },
+    "old": {
+      "other": "Boolesk flagga som anger om fältet har en databaskolumn associerad med sig."
+    },
+    "readback": {
+      "other": "Boolesk flagga som anger om fältet har en tillhörande databaskolumn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aac58cff96ee848f3d2cf5abde7201c1:l:sv",
+    "source": {
+      "other": "Index classes ease creating database indexes. They can be added using the :attr:`Meta.indexes <django.db.models.Options.indexes>` option. This document explains the API references of :class:`Index` which includes the `index options`_."
+    },
+    "old": {
+      "other": "Indexklasser underlättar skapandet av databasindex. De kan läggas till med hjälp av alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>`. Detta dokument förklarar API-referenserna för :class:`Index` som inkluderar `index options`_."
+    },
+    "readback": {
+      "other": "Indexklasser underlättar skapandet av databasindex. De kan läggas till med hjälp av alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>`. Detta dokument beskriver API:et för :class:`Index`, inklusive dess :ref:`indexalternativ <index-options>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ecb7105fdb2cfc4cb0092b206fefaae3:l:sv",
+    "source": {
+      "other": "Positional argument ``*expressions`` allows creating functional indexes on expressions and database functions."
+    },
+    "old": {
+      "other": "Det positionella argumentet ``*expressions`` gör det möjligt att skapa funktionella index på uttryck och databasfunktioner."
+    },
+    "readback": {
+      "other": "Det positionella argumentet ``*expressions`` gör det möjligt att skapa funktionella index på uttryck och databasfunktioner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d4e3c26679b5d8f18172ea3fa08f7354:l:sv",
+    "source": {
+      "other": "For example ``Index(fields=['headline', '-pub_date'])`` would create SQL with ``(headline, pub_date DESC)``."
+    },
+    "old": {
+      "other": "Till exempel: skulle ``Index(fields=['headline', '-pub_date'])`` skapa SQL med ``(headline, pub_date DESC)``."
+    },
+    "readback": {
+      "other": "Till exempel skulle ``Index(fields=['headline', '-pub_date'])`` skapa SQL med ``(headline, pub_date DESC)``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2fe16b6343076b4835ecf359bb499f05:l:sv",
+    "source": {
+      "other": "You must always specify a unique name for an index. As such, you cannot normally specify a partial index on an abstract base class, since the :attr:`Meta.indexes <django.db.models.Options.indexes>` option is inherited by subclasses, with exactly the same values for the attributes (including ``name``) each time. To work around name collisions, part of the name may contain ``'%(app_label)s'`` and ``'%(class)s'``, which are replaced, respectively, by the lowercased app label and class name of the concrete model. For example ``Index(fields=['title'], name='%(app_label)s_%(class)s_title_index')``."
+    },
+    "old": {
+      "other": "Du måste alltid ange ett unikt namn för ett index. Du kan därför normalt inte ange ett partiellt index på en abstrakt basklass, eftersom alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>` ärvs av underklasser med exakt samma värden för attributen (inklusive ``name``) varje gång. För att undvika namnkollisioner kan en del av namnet innehålla ``'%(app_label)s'`` och ``'%(class)s'``, som ersätts med den konkreta modellens appetikett respektive klassnamn i gemener. Till exempel ``Index(fields=['title'], name='%(app_label)s_%(class)s_title_index')``."
+    },
+    "readback": {
+      "other": "Du måste alltid ange ett unikt namn för ett index. Du kan därför normalt inte ange ett partiellt index på en abstrakt basklass, eftersom alternativet :attr:`Meta.indexes <django.db.models.Options.indexes>` ärvs av underklasser med exakt samma värden för attributen (inklusive ``name``) varje gång. För att undvika namnkollisioner kan en del av namnet innehålla ``'%(app_label)s'`` och ``'%(class)s'``, som ersätts med den konkreta modellens appetikett respektive klassnamn i gemener. Till exempel ``Index(fields=['title'], name='%(app_label)s_%(class)s_title_index')``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9a9da2d4de163ed3253fbcd60473277:l:sv",
+    "source": {
+      "other": "For example, ``GinIndex(name='json_index', fields=['jsonfield'], opclasses=['jsonb_path_ops'])`` creates a gin index on ``jsonfield`` using ``jsonb_path_ops``."
+    },
+    "old": {
+      "other": "Till exempel: skapar ``GinIndex(name='json_index', fields=['jsonfield'], opclasses=['jsonb_path_ops'])`` ett ginindex på ``jsonfield`` med hjälp av ``jsonb_path_ops``."
+    },
+    "readback": {
+      "other": "Till exempel skapar ``GinIndex(name='json_index', fields=['jsonfield'], opclasses=['jsonb_path_ops'])`` ett GIN-index på ``jsonfield`` med hjälp av ``jsonb_path_ops``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9f0e494c4278510593a10518a4cd3fa9:l:sv",
+    "source": {
+      "other": "PostgreSQL requires functions referenced in the condition to be marked as IMMUTABLE. Django doesn't validate this but PostgreSQL will error. This means that functions such as :ref:`date-functions` and :class:`~django.db.models.functions.Concat` aren't accepted. If you store dates in :class:`~django.db.models.DateTimeField`, comparison to :class:`~datetime.datetime` objects may require the ``tzinfo`` argument to be provided because otherwise the comparison could result in a mutable function due to the casting Django does for :ref:`lookups <field-lookups>`."
+    },
+    "old": {
+      "other": "PostgreSQL kräver att funktioner som refereras till i villkoret markeras som IMMUTABLE. Django validerar inte detta, men PostgreSQL ger ett fel. Det innebär att funktioner som :ref:`date-functions` och :class:`~django.db.models.functions.Concat` inte accepteras. Om du lagrar datum i :class:`~django.db.models.DateTimeField` kan du behöva ange argumentet ``tzinfo`` vid jämförelse med :class:`~datetime.datetime`-objekt. Annars kan Djangos typkonvertering för :ref:`uppslagningar <field-lookups>` leda till en föränderlig funktion."
+    },
+    "readback": {
+      "other": "PostgreSQL kräver att funktioner som refereras till i villkoret markeras som IMMUTABLE. Django validerar inte detta, men PostgreSQL ger ett fel. Det innebär att funktioner som :ref:`date-functions` och :class:`~django.db.models.functions.Concat` inte accepteras. Om du lagrar datum i :class:`~django.db.models.DateTimeField` kan du behöva ange argumentet ``tzinfo`` vid jämförelse med :class:`~datetime.datetime`-objekt. Annars kan Djangos typkonvertering för :ref:`uppslagningar <field-lookups>` leda till en föränderlig funktion."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:114b72043d733f4a1c665200cc0cae55:l:sv",
+    "source": {
+      "other": "This document describes the details of the ``Model`` API. It builds on the material presented in the :doc:`model </topics/db/models>` and :doc:`database query </topics/db/queries>` guides, so you'll probably want to read and understand those documents before reading this one."
+    },
+    "old": {
+      "other": "Detta dokument beskriver detaljerna i API:et ``Model``. Det bygger på det material som presenteras i guiderna :doc:`model </topics/db/models>` och :doc:`database query </topics/db/queries>`, så du vill förmodligen läsa och förstå dessa dokument innan du läser det här."
+    },
+    "readback": {
+      "other": "Detta dokument beskriver detaljerna i API:et för ``Model``. Det bygger på materialet i guiderna :doc:`modeller </topics/db/models>` och :doc:`databasfrågor </topics/db/queries>`, så du vill förmodligen läsa och förstå dessa dokument innan du läser det här."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:820d1408bf5068010e8e6d351bf7c3bc:l:sv",
+    "source": {
+      "other": "You may be tempted to customize the model by overriding the ``__init__`` method. If you do so, however, take care not to change the calling signature as any change may prevent the model instance from being saved. Additionally, referring to model fields within ``__init__`` may potentially result in infinite recursion errors in some circumstances. Rather than overriding ``__init__``, try using one of these approaches:"
+    },
+    "old": {
+      "other": "Du kanske vill anpassa modellen genom att åsidosätta metoden ``__init__``. Om du gör det måste du dock vara noga med att inte ändra anropssignaturen, eftersom en ändring kan hindra modellinstansen från att sparas. Dessutom kan referenser till modellfält i ``__init__`` i vissa situationer orsaka oändliga rekursionsfel. I stället för att åsidosätta ``__init__``, prova något av följande tillvägagångssätt:"
+    },
+    "readback": {
+      "other": "Du kanske vill anpassa modellen genom att åsidosätta metoden ``__init__``. Var då noga med att inte ändra anropssignaturen, eftersom en ändring kan hindra modellinstansen från att sparas. Referenser till modellfält i ``__init__`` kan dessutom orsaka oändlig rekursion i vissa situationer. Prova något av följande tillvägagångssätt i stället för att åsidosätta ``__init__``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cdad63bee5908f935fe6becfd3299ed:l:sv",
+    "source": {
+      "other": "Add a method on a custom manager (usually preferred)::"
+    },
+    "old": {
+      "other": "Lägg till en metod i en anpassad hanterare (vanligtvis att föredra)::"
+    },
+    "readback": {
+      "other": "Lägg till en metod i en anpassad hanterare (vanligtvis att föredra)::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e46765591142b0218c208522e15fc979:l:sv",
+    "source": {
+      "other": "The ``db`` argument contains the database alias for the database the model is loaded from, ``field_names`` contains the names of all loaded fields, and ``values`` contains the loaded values for each field in ``field_names``. The ``field_names`` are in the same order as the ``values``. If all of the model's fields are present, then ``values`` are guaranteed to be in the order ``__init__()`` expects them. That is, the instance can be created by ``cls(*values)``. If any fields are deferred, they won't appear in ``field_names``. In that case, assign a value of ``django.db.models.DEFERRED`` to each of the missing fields. The ``fetch_mode`` argument contains the :doc:`fetch mode </topics/db/fetch-modes>` of the query that loaded the instance, or ``None`` if it was loaded outside of a query."
+    },
+    "old": {
+      "other": "Argumentet ``db`` innehåller databasaliaset för den databas som modellen läses in från, ``field_names`` innehåller namnen på alla inlästa fält och ``values`` innehåller de inlästa värdena för varje fält i ``field_names``. ``field_names`` har samma ordning som ``values``. Om alla modellens fält finns med garanteras att ``values`` har den ordning som ``__init__()`` förväntar sig. Det innebär att instansen kan skapas med ``cls(*values)``. Om några fält är uppskjutna visas de inte i ``field_names``. Tilldela då värdet ``django.db.models.DEFERRED`` till vart och ett av de saknade fälten. Argumentet ``fetch_mode`` innehåller :doc:`hämtningsläget </topics/db/fetch-modes>` för den fråga som läste in instansen, eller ``None`` om den lästes in utanför en fråga."
+    },
+    "readback": {
+      "other": "Argumentet ``db`` innehåller databasaliaset för den databas som modellen läses in från, ``field_names`` innehåller namnen på alla inlästa fält och ``values`` innehåller de inlästa värdena för varje fält i ``field_names``. ``field_names`` har samma ordning som ``values``. Om alla modellens fält finns med garanteras att ``values`` har den ordning som ``__init__()`` förväntar sig. Det innebär att instansen kan skapas med ``cls(*values)``. Om några fält är uppskjutna finns de inte i ``field_names``. Tilldela då värdet ``django.db.models.DEFERRED`` till vart och ett av de saknade fälten. Argumentet ``fetch_mode`` innehåller :doc:`hämtningsläget </topics/db/fetch-modes>` för den fråga som läste in instansen, eller ``None`` om den lästes in utanför en fråga."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:069298bc26f0e17001cb06850e4e89de:l:sv",
+    "source": {
+      "other": "In addition to creating the new model, the ``from_db()`` method must set the ``adding`` and ``db`` flags in the new instance's :attr:`~Model._state` attribute, and, when ``fetch_mode`` is not ``None``, its ``fetch_mode`` attribute."
+    },
+    "old": {
+      "other": "Utöver att skapa den nya modellen måste metoden ``from_db()`` ange flaggorna ``adding`` och ``db`` i den nya instansens :attr:`~Model._state`-attribut och, när ``fetch_mode`` inte är ``None``, dess ``fetch_mode``-attribut."
+    },
+    "readback": {
+      "other": "Utöver att skapa den nya modellinstansen måste metoden ``from_db()`` ange flaggorna ``adding`` och ``db`` i den nya instansens :attr:`~Model._state`-attribut och, när ``fetch_mode`` inte är ``None``, dess ``fetch_mode``-attribut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:451cee0fb28a3cfb6f5145486bbff78e:l:sv",
+    "source": {
+      "other": "Refreshing objects from database"
+    },
+    "old": {
+      "other": "Uppdatering av objekt från databas"
+    },
+    "readback": {
+      "other": "Läsa in objekt på nytt från databasen"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1ce6b82a7402f53ddf8d38f1c8228dcf:l:sv",
+    "source": {
+      "other": "This method calls :meth:`Model.clean_fields`, :meth:`Model.clean`, :meth:`Model.validate_unique` (if ``validate_unique`` is ``True``),  and :meth:`Model.validate_constraints` (if ``validate_constraints`` is ``True``) in that order and raises a :exc:`~django.core.exceptions.ValidationError` that has a ``message_dict`` attribute containing errors from all four stages."
+    },
+    "old": {
+      "other": "Metoden anropar :meth:`Model.clean_fields`, :meth:`Model.clean`, :meth:`Model.validate_unique` (om ``validate_unique`` är ``True``) och :meth:`Model.validate_constraints` (om ``validate_constraints`` är ``True``) i den ordningen och utlöser en :exc:`~django.core.exceptions.ValidationError` som har attributet ``message_dict`` med fel från alla fyra steg."
+    },
+    "readback": {
+      "other": "Metoden anropar :meth:`Model.clean_fields`, :meth:`Model.clean`, :meth:`Model.validate_unique` (om ``validate_unique`` är ``True``) och :meth:`Model.validate_constraints` (om ``validate_constraints`` är ``True``) i den ordningen och utlöser en :exc:`~django.core.exceptions.ValidationError` som har attributet ``message_dict`` med fel från alla fyra stegen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7917c4966d141539a8bea893ba47ac3:l:sv",
+    "source": {
+      "other": "Note that ``full_clean()`` will *not* be called automatically when you call your model's :meth:`~Model.save` method. You'll need to call it manually when you want to run one-step model validation for your own manually created models. For example::"
+    },
+    "old": {
+      "other": "Observera att ``full_clean()`` *inte* anropas automatiskt när du anropar modellens :meth:`~Model.save`-metod. Du måste anropa den manuellt när du vill köra modellvalidering på en gång för egna manuellt skapade modeller. Till exempel::"
+    },
+    "readback": {
+      "other": "Observera att ``full_clean()`` *inte* anropas automatiskt när du anropar modellens :meth:`~Model.save`-metod. Du måste anropa den manuellt när du vill validera egna manuellt skapade modeller i ett enda steg. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f23c49177a52ffe7cf8a2a24cff7fe82:l:sv",
+    "source": {
+      "other": "You can't raise validation errors in ``Model.clean()`` for fields that don't appear in a model form (a form may limit its fields using ``Meta.fields`` or ``Meta.exclude``). Doing so will raise a ``ValueError`` because the validation error won't be able to be associated with the excluded field."
+    },
+    "old": {
+      "other": "Du kan inte skapa valideringsfel i ``Model.clean()`` för fält som inte visas i ett modellformulär (ett formulär kan begränsa sina fält med hjälp av ``Meta.fields`` eller ``Meta.exclude``). Om du gör det kommer ett ``ValueError`` att uppstå eftersom valideringsfelet inte kommer att kunna associeras med det uteslutna fältet."
+    },
+    "readback": {
+      "other": "Du kan inte utlösa valideringsfel i ``Model.clean()`` för fält som inte finns i ett modellformulär (ett formulär kan begränsa sina fält med hjälp av ``Meta.fields`` eller ``Meta.exclude``). Om du gör det uppstår ett ``ValueError`` eftersom valideringsfelet inte kan kopplas till det uteslutna fältet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:58e91e818de8b534e88027405847977a:l:sv",
+    "source": {
+      "other": "This method is similar to :meth:`~Model.clean_fields`, but validates uniqueness constraints defined via :attr:`.Field.unique`, :attr:`.Field.unique_for_date`, :attr:`.Field.unique_for_month`, :attr:`.Field.unique_for_year`, or :attr:`Meta.unique_together <django.db.models.Options.unique_together>` on your model instead of individual field values. The optional ``exclude`` argument allows you to provide a ``set`` of field names to exclude from validation. It will raise a :exc:`~django.core.exceptions.ValidationError` if any fields fail validation."
+    },
+    "old": {
+      "other": "Denna metod liknar :meth:`~Model.clean_fields`, men validerar unikhetsbegränsningar som definieras via :attr:`.Field.unique`, :attr:`.Field.unique_for_date`, :attr:`.Field.unique_for_month`, :attr:`.Field.unique_for_year` eller :attr:`Meta.unique_together <django.db.models.Options.unique_together>` på din modell istället för enskilda fältvärden. Det valfria argumentet ``exclude`` låter dig tillhandahålla en ``uppsättning`` av fältnamn som ska uteslutas från validering. Det kommer att ge upphov till en :exc:`~django.core.exceptions.ValidationError` om några fält misslyckas med valideringen."
+    },
+    "readback": {
+      "other": "Denna metod liknar :meth:`~Model.clean_fields`, men validerar unikhetsbegränsningar som definieras via :attr:`.Field.unique`, :attr:`.Field.unique_for_date`, :attr:`.Field.unique_for_month`, :attr:`.Field.unique_for_year` eller :attr:`Meta.unique_together <django.db.models.Options.unique_together>` på modellen i stället för enskilda fältvärden. Det valfria argumentet ``exclude`` låter dig ange en ``set`` med fältnamn som ska undantas från validering. Metoden utlöser en :exc:`~django.core.exceptions.ValidationError` om något fält inte klarar valideringen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a699fd705e4a5c3c2a1a093d65d0974:l:sv",
+    "source": {
+      "other": "Note that if you provide an ``exclude`` argument to ``validate_unique()``, any :attr:`~django.db.models.Options.unique_together` constraint involving one of the fields you provided will not be checked."
+    },
+    "old": {
+      "other": "Observera att om du anger ett ``exclude``-argument till ``validate_unique()``, kommer alla :attr:`~django.db.models.Options.unique_together`-begränsningar som involverar ett av de fält du angav inte att kontrolleras."
+    },
+    "readback": {
+      "other": "Observera att om du anger ett ``exclude``-argument till ``validate_unique()`` kontrolleras inte någon :attr:`~django.db.models.Options.unique_together`-begränsning som omfattar ett av de angivna fälten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9bff32ebb6a6b803ba3b088c0d3d4caf:l:sv",
+    "source": {
+      "other": "If you want customized saving behavior, you can override this ``save()`` method. See :ref:`overriding-model-methods` for more details."
+    },
+    "old": {
+      "other": "Om du vill ha ett anpassat sparbeteende kan du åsidosätta denna metod ``save()``. Se :ref:`overriding-model-methods` för mer information."
+    },
+    "readback": {
+      "other": "Om du vill anpassa sparandet kan du åsidosätta metoden ``save()``. Se :ref:`overriding-model-methods` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2d5d1dedc8a08ff9dcd7c952e37c39b:l:sv",
+    "source": {
+      "other": "The model save process also has some subtleties; see the sections below."
+    },
+    "old": {
+      "other": "Processen för att spara modeller har också vissa finesser; se avsnitten nedan."
+    },
+    "readback": {
+      "other": "Det finns också vissa detaljer att tänka på när modeller sparas. Se avsnitten nedan."
+    }
   }
 ]
