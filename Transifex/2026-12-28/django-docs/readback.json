@@ -46774,5 +46774,125 @@
     "readback": {
       "other": "Den nya funktionen :class:`ClosestPoint() <django.contrib.gis.db.models.functions.ClosestPoint>` returnerar den tvådimensionella punkt på geometrin som ligger närmast en annan geometri."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bddbe355b7fa4734b29933db33eaef41:l:sv",
+    "source": {
+      "other": "The :ref:`force_insert <ref-models-force-insert>` argument of :meth:`.Model.save` now allows specifying a tuple of parent classes that must be forced to be inserted."
+    },
+    "old": {
+      "other": "Argumentet :ref:`force_insert <ref-models-force-insert>` till :meth:`.Model.save` kan nu vara en tupel med överordnade klasser som måste infogas."
+    },
+    "readback": {
+      "other": "Argumentet :ref:`force_insert <ref-models-force-insert>` till :meth:`.Model.save` kan nu anges som en tupel med överordnade klasser vars instanser måste infogas med tvång."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:feffe78d8b8df0ec237d06973f4a1a03:l:sv",
+    "source": {
+      "other": "The new :func:`~django.db.models.aprefetch_related_objects` function allows asynchronous prefetching of model instances."
+    },
+    "old": {
+      "other": "Med den nya funktionen :func:`~django.db.models.aprefetch_related_objects` går det att förhandsläsa modellinstanser asynkront."
+    },
+    "readback": {
+      "other": "Med den nya funktionen :func:`~django.db.models.aprefetch_related_objects` går det att förhämta modellinstanser asynkront."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b6797a327b8d0182b17e1ae572baf8c6:l:sv",
+    "source": {
+      "other": "The undocumented ``Query.annotation_select_mask`` attribute is changed from a set of strings to an ordered list of strings."
+    },
+    "old": {
+      "other": "Det odokumenterade attributet ``Query.annotation_select_mask`` ändras från en mängd strängar till en sorterad lista med strängar."
+    },
+    "readback": {
+      "other": "Det odokumenterade attributet ``Query.annotation_select_mask`` ändras från en mängd strängar till en ordnad lista med strängar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9237d3c2d1f84844beb6640171a215f8:l:sv",
+    "source": {
+      "other": "On databases without native support for the SQL ``XOR`` operator, ``^`` as the exclusive or (``XOR``) operator now returns rows that are matched by an odd number of operands rather than exactly one operand. This is consistent with the behavior of MySQL, MariaDB, and Python."
+    },
+    "old": {
+      "other": "I databaser utan inbyggt stöd för SQL-operatorn ``XOR`` returnerar ``^`` nu, som operatorn exklusivt eller (``XOR``), rader som matchas av ett udda antal operander i stället för exakt en operand. Det stämmer med beteendet i MySQL, MariaDB och Python."
+    },
+    "readback": {
+      "other": "I databaser utan inbyggt stöd för SQL-operatorn ``XOR`` returnerar ``^`` nu, som operator för exklusivt eller (``XOR``), rader som matchas av ett udda antal operander i stället för exakt en operand. Det stämmer med beteendet i MySQL, MariaDB och Python."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c1483c7e4cdd0d3c46b7d66b8da92904:l:sv",
+    "source": {
+      "other": "Filtering querysets against overflowing integer values now always returns an empty queryset. As a consequence, you may need to use ``ExpressionWrapper()`` to :ref:`explicitly wrap <using-f-with-annotations>` arithmetic against integer fields in such cases."
+    },
+    "old": {
+      "other": "Filtrering av querysets mot överflödiga heltalsvärden returnerar nu alltid en tom queryset. Som en följd av detta kan du behöva använda ``ExpressionWrapper()`` för att :ref:`explicit omsluta <using-f-with-annotations>` aritmetik mot heltalsfält i sådana fall."
+    },
+    "readback": {
+      "other": "Filtrering av frågeuppsättningar mot heltalsvärden som orsakar överflöde returnerar nu alltid en tom frågeuppsättning. Därför kan du behöva använda ``ExpressionWrapper()`` för att :ref:`uttryckligen omsluta <using-f-with-annotations>` aritmetiska uttryck för heltalsfält i sådana fall."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:89b692877ba8bc2daff65075fc970108:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.field_cast_sql()`` is deprecated in favor of ``DatabaseOperations.lookup_cast()``. Starting with Django 6.0, ``BuiltinLookup.process_lhs()`` will no longer call ``field_cast_sql()``. Third-party database backends should implement ``lookup_cast()`` instead."
+    },
+    "old": {
+      "other": "``DatabaseOperations.field_cast_sql()`` är föråldrad till förmån för ``DatabaseOperations.lookup_cast()``. Från och med Django 6.0 kommer ``BuiltinLookup.process_lhs()`` inte längre att anropa ``field_cast_sql()``. Tredjeparts databasers backends bör implementera ``lookup_cast()`` istället."
+    },
+    "readback": {
+      "other": "``DatabaseOperations.field_cast_sql()`` fasas ut till förmån för ``DatabaseOperations.lookup_cast()``. Från och med Django 6.0 kommer ``BuiltinLookup.process_lhs()`` inte längre att anropa ``field_cast_sql()``. Databasmotorer från tredje part bör implementera ``lookup_cast()`` i stället."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d93dcb6501ef057d4fd8379706822c9:l:sv",
+    "source": {
+      "other": "Python's :func:`NFKC normalization <python:unicodedata.normalize>` is slow on Windows. As a consequence, :class:`~django.contrib.auth.views.LoginView`, :class:`~django.contrib.auth.views.LogoutView`, and :func:`~django.views.i18n.set_language` were subject to a potential denial-of-service attack via certain inputs with a very large number of Unicode characters."
+    },
+    "old": {
+      "other": "NFKC-normaliseringen i Pythons :func:`NFKC normalization <python:unicodedata.normalize>` är långsam i Windows. Därför kunde :class:`~django.contrib.auth.views.LoginView`, :class:`~django.contrib.auth.views.LogoutView` och :func:`~django.views.i18n.set_language` utsättas för överbelastningsangrepp via vissa indata med mycket många Unicode-tecken."
+    },
+    "readback": {
+      "other": "Djangos :func:`NFKC normalization <python:unicodedata.normalize>` är långsam i Windows. Därför kunde :class:`~django.contrib.auth.views.LoginView`, :class:`~django.contrib.auth.views.LogoutView` och :func:`~django.views.i18n.set_language` utsättas för överbelastningsangrepp via vissa indata med mycket många Unicode-tecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f68d6b3c4378140e0d805759431bd2e4:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 5.0 where the ``AdminFileWidget`` could be rendered with two ``id`` attributes on the \"Clear\" checkbox (:ticket:`35273`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 5.0 där ``AdminFileWidget`` kunde återges med två ``id``-attribut på kryssrutan för att rensa fältet (:ticket:`35273`)."
+    },
+    "readback": {
+      "other": "Ett fel har åtgärdats i Django 5.0 där ``AdminFileWidget`` kunde återges med två ``id``-attribut på kryssrutan för att rensa fältet (:ticket:`35273`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3147bfaff478ef7b5f6aec4f1f82de14:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-5.1>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-5.1>` you should be aware of when upgrading from Django 5.0 or earlier. We've :ref:`begun the deprecation process for some features <deprecated-features-5.1>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-5.1>`, samt några :ref:`bakåtkompatibla förändringar <backwards-incompatible-5.1>` som du bör vara medveten om när du uppgraderar från Django 5.0 eller tidigare. Vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-5.1>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-5.1>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-5.1>` som är bra att känna till när du uppgraderar från Django 5.0 eller tidigare. Vi har :ref:`börjat fasa ut vissa funktioner <deprecated-features-5.1>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:83a7950de577d330280eae3d8749b3a5:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher is increased from 720,000 to 870,000."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshashen ökas från 720.000 till 870.000."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för PBKDF2-algoritmen för lösenordshashning höjs från 720 000 till 870 000."
+    }
   }
 ]
