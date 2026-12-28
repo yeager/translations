@@ -82,3 +82,7 @@ wxGUI 8.5 och 8.6: de sex avlastnings- och databasrättningarna var redan likaly
 GRASS kategorinummer: 3 + 22 + 1 rättningar i huvudkomponenterna, exakt återlästa. Motsvarande versionsdeltan kontrollerade lokalt inför import.
 Samtliga 52 kategoriposter i GRASS 8.5/8.6 var redan likalydande vid import och matchade nedladdade filer exakt.
 GRASS: 3 biblioteks- och 10 modulposter om X11, tolkning, tidsstämplar och omklassificering kontrollerades mot källkoden. Huvudversionen uppdaterade 11 och hade två redan likalydande. Versionerna 8.5/8.6 hade redan motsvarande texter. Samtliga följdposter återlästa exakt i serverfilerna.
+
+OSGeoLive: nio serverfiler återlästa och samtliga 23 följdposter exakt jämförda, inklusive fem rättningar av innehållsbortfall. DigiAgriApp App: 13 språkposter uppdaterade och exakt återlästa; 444 poster behandlades vid ARB-importen. msgfmt/l10n-lint godkände PO-deltan och l10n-lint godkände ARB.
+
+Stavningskandidater för följddeltan granskade: OGC, GeoJSON, GML, WFS, OpenAPI, GeoExt, ExtJS, OpenLayers, Itasca och pygeoapi är namn eller standarder. Sammansättningar med dessa är avsiktliga. airports och County Boundaries är gränssnittsetiketter, serverVersion och appVersion är variabler. URL- och RST-kontroll godkänd efter normalisering av avslutande interpunktion.
