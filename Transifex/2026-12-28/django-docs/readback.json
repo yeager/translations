@@ -25810,5 +25810,1037 @@
     "readback": {
       "other": "Den här loggern används i :doc:`/ref/signals`, särskilt i klassen :mod:`~django.dispatch.Signal`, för att rapportera problem när en signal skickas till en ansluten mottagare. Loggposten på nivån ``ERROR`` innehåller det fångade undantaget som ``exc_info`` och följande ytterligare kontext:"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:49ffb8e7290c7be75146144353ae8c22:l:sv",
+    "source": {
+      "other": "The security loggers will receive messages on any occurrence of :exc:`~django.core.exceptions.SuspiciousOperation` and other security-related errors. There is a sub-logger for each subtype of security error, including all ``SuspiciousOperation``\\s. The level of the log event depends on where the exception is handled. Most occurrences are logged as a warning, while any ``SuspiciousOperation`` that reaches the WSGI handler will be logged as an error. For example, when an HTTP ``Host`` header is included in a request from a client that does not match :setting:`ALLOWED_HOSTS`, Django will return a 400 response, and an error message will be logged to the ``django.security.DisallowedHost`` logger."
+    },
+    "old": {
+      "other": "Säkerhetsloggrarna tar emot meddelanden vid varje förekomst av :exc:`~django.core.exceptions.SuspiciousOperation` och andra säkerhetsrelaterade fel. Det finns en underloggare för varje underkategori av säkerhetsfel, inklusive alla ``SuspiciousOperation``\\s. Logghändelsens nivå beror på var undantaget hanteras. De flesta händelser loggas som varningar, medan en ``SuspiciousOperation`` som når WSGI-hanteraren loggas som fel. Om en HTTP-rubrik ``Host`` i en klientbegäran exempelvis inte matchar :setting:`ALLOWED_HOSTS` returnerar Django ett 400-svar och ett felmeddelande loggas till ``django.security.DisallowedHost``."
+    },
+    "readback": {
+      "other": "Säkerhetsloggrarna tar emot meddelanden när :exc:`~django.core.exceptions.SuspiciousOperation` eller andra säkerhetsrelaterade fel uppstår. Det finns en underordnad logger för varje typ av säkerhetsfel, däribland alla ``SuspiciousOperation``. Loggnivån beror på var undantaget hanteras. De flesta händelser loggas som varningar, medan en ``SuspiciousOperation`` som når WSGI-hanteraren loggas som ett fel. Om till exempel huvudfältet ``Host`` i en HTTP-begäran från en klient inte matchar :setting:`ALLOWED_HOSTS` returnerar Django ett 400-svar och loggar ett felmeddelande till ``django.security.DisallowedHost``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32d9d4617f9903bdc555086342fdfc71:l:sv",
+    "source": {
+      "other": "Other ``django.security`` loggers not based on ``SuspiciousOperation`` are:"
+    },
+    "old": {
+      "other": "Andra ``django.security`` loggrar som inte är baserade på ``SuspiciousOperation`` är:"
+    },
+    "readback": {
+      "other": "Andra ``django.security``-loggrar som inte baseras på ``SuspiciousOperation`` är:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cb618ce8b2dc961f5e1821f83bc597f:l:sv",
+    "source": {
+      "other": "Logs the SQL queries that are executed during schema changes to the database by the :doc:`migrations framework </topics/migrations>`. Note that it won't log the queries executed by :class:`~django.db.migrations.operations.RunPython`. Messages to this logger have ``params`` and ``sql`` in their extra context (but unlike ``django.db.backends``, not duration). The values have the same meaning as explained in :ref:`django-db-logger`."
+    },
+    "old": {
+      "other": "Loggar de SQL-frågor som körs vid schemaändringar i databasen av :doc:`migrations framework </topics/migrations>`. Observera att frågor som körs av :class:`~django.db.migrations.operations.RunPython` inte loggas. Meddelanden till den här loggern har ``params`` och ``sql`` i sin extra kontext (men till skillnad från ``django.db.backends`` ingen varaktighet). Värdena har samma betydelse som i :ref:`django-db-logger`."
+    },
+    "readback": {
+      "other": "Loggar SQL-frågor som :doc:`migreringsramverket </topics/migrations>` kör när databasens schema ändras. Frågor som :class:`~django.db.migrations.operations.RunPython` kör loggas inte. Meddelanden till den här loggern har ``params`` och ``sql`` i sin extra kontext, men till skillnad från ``django.db.backends`` saknar de uppgift om varaktighet. Värdena har samma betydelse som i :ref:`django-db-logger`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2c14db7f4a9b6b591f4714342a2509e0:l:sv",
+    "source": {
+      "other": "Log messages related to the :doc:`session framework</topics/http/sessions>`."
+    },
+    "old": {
+      "other": "Loggar meddelanden relaterade till :doc:`session framework</topics/http/sessions>`."
+    },
+    "readback": {
+      "other": "Loggar meddelanden om :doc:`sessionsramverket</topics/http/sessions>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c28bc469c3db3694ec04b0bfbf7e674:l:sv",
+    "source": {
+      "other": "Django provides one log handler in addition to :mod:`those provided by the Python logging module <python:logging.handlers>`."
+    },
+    "old": {
+      "other": "Django tillhandahåller en logghanterare utöver :mod:`those provided by the Python logging module <python:logging.handlers>`."
+    },
+    "readback": {
+      "other": "Django tillhandahåller en logghanterare utöver :mod:`dem som tillhandahålls av Pythons loggningsmodul <python:logging.handlers>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ca1fea8f36b0ed7afaac1bb18b43632:l:sv",
+    "source": {
+      "other": "Email is sent using the default :ref:`mailer <topic-email-configuration>`. This can be overridden by setting the ``using`` argument of ``AdminEmailHandler``, like this::"
+    },
+    "old": {
+      "other": "E-post skickas med standard-:ref:`posthanteraren <topic-email-configuration>`. Detta kan åsidosättas genom att ange argumentet ``using`` för ``AdminEmailHandler``, så här::"
+    },
+    "readback": {
+      "other": "E-post skickas med standardinställningens :ref:`e-posthanterare <topic-email-configuration>`. Du kan åsidosätta den genom att ange argumentet ``using`` för ``AdminEmailHandler``, så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dad91738b6330926cf4d15f93bb1fa41:l:sv",
+    "source": {
+      "other": "By setting the deprecated ``email_backend`` argument of ``AdminEmailHandler``, the :ref:`email backend <topic-email-backends>` that is being used by the handler can be overridden. ``email_backend`` is not supported when :setting:`MAILERS` is defined or when the ``using`` argument is provided."
+    },
+    "old": {
+      "other": "Genom att ange det föråldrade argumentet ``email_backend`` för ``AdminEmailHandler`` kan :ref:`e-postbackend <topic-email-backends>` som används av hanteraren åsidosättas. ``email_backend`` stöds inte när :setting:`MAILERS` är definierad eller när argumentet ``using`` anges."
+    },
+    "readback": {
+      "other": "Genom att ange det föråldrade argumentet ``email_backend`` för ``AdminEmailHandler`` kan du åsidosätta den :ref:`e-postbakände <topic-email-backends>` som hanteraren använder. ``email_backend`` stöds inte när :setting:`MAILERS` är definierad eller när argumentet ``using`` anges."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:13c5ac5ac9e60ac4fb38d7a17993bf82:l:sv",
+    "source": {
+      "other": "The ``reporter_class`` argument of ``AdminEmailHandler`` allows providing an ``django.views.debug.ExceptionReporter`` subclass to customize the traceback text sent in the email body. You provide a string import path to the class you wish to use, like this::"
+    },
+    "old": {
+      "other": "Argumentet ``reporter_class`` i ``AdminEmailHandler`` gör det möjligt att ange en underklass till ``django.views.debug.ExceptionReporter`` för att anpassa stackspårningstexten i e-postmeddelandets brödtext. Ange sökvägen till klassen som en sträng, så här::"
+    },
+    "readback": {
+      "other": "Argumentet ``reporter_class`` i ``AdminEmailHandler`` låter dig ange en underklass till ``django.views.debug.ExceptionReporter`` för att anpassa stackspårningstexten i e-postmeddelandets brödtext. Ange importsökvägen till klassen som en sträng, så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:089ef3c543e621fe2e47416cb18e648f:l:sv",
+    "source": {
+      "other": "Sends emails to admin users. To customize this behavior, you can subclass the :class:`~django.utils.log.AdminEmailHandler` class and override this method."
+    },
+    "old": {
+      "other": "Skickar e-postmeddelanden till administratörsanvändare. För att anpassa beteendet kan du skapa en underklass till :class:`~django.utils.log.AdminEmailHandler` och åsidosätta den här metoden."
+    },
+    "readback": {
+      "other": "Skickar e-postmeddelanden till administratörer. För att anpassa beteendet kan du skapa en underklass till :class:`~django.utils.log.AdminEmailHandler` och åsidosätta den här metoden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cc06a78ed2ad37bc0627762424130bff:l:sv",
+    "source": {
+      "other": "For instance, to filter out :exc:`~django.http.UnreadablePostError` (raised when a user cancels an upload) from the admin emails, you would create a filter function::"
+    },
+    "old": {
+      "other": "Om du till exempel vill filtrera bort :exc:`~django.http.UnreadablePostError` (som uppstår när en användare avbryter en uppladdning) från admin-e-postmeddelandena, skapar du en filterfunktion::"
+    },
+    "readback": {
+      "other": "Om du till exempel vill filtrera bort :exc:`~django.http.UnreadablePostError` (som utlöses när en användare avbryter en uppladdning) från e-postmeddelanden till administratörer skapar du en filterfunktion::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:87058c91ab9a57a0667c37215e46446e:l:sv",
+    "source": {
+      "other": "This document explains all middleware components that come with Django. For information on how to use them and how to write your own middleware, see the :doc:`middleware usage guide </topics/http/middleware>`."
+    },
+    "old": {
+      "other": "Detta dokument förklarar alla middleware-komponenter som medföljer Django. För information om hur du använder dem och hur du skriver din egen middleware, se :doc:`middleware usage guide </topics/http/middleware>`."
+    },
+    "readback": {
+      "other": "Det här dokumentet beskriver alla mellanprogram som följer med Django. Information om hur du använder dem och skriver egna finns i :doc:`guiden för användning av mellanprogram </topics/http/middleware>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:962e7c96efb9d37f86102f157eef323a:l:sv",
+    "source": {
+      "other": "Enable the site-wide cache. If these are enabled, each Django-powered page will be cached for as long as the :setting:`CACHE_MIDDLEWARE_SECONDS` setting defines. See the :doc:`cache documentation </topics/cache>`."
+    },
+    "old": {
+      "other": "Aktivera cacheminnet för hela webbplatsen. Om dessa är aktiverade lagras varje Django-sida i cacheminnet så länge som anges i inställningen :setting:`CACHE_MIDDLEWARE_SECONDS`. Se :doc:`cache documentation </topics/cache>`."
+    },
+    "readback": {
+      "other": "Aktivera cachelagring för hela webbplatsen. Om mellanprogrammen är aktiverade lagras varje Django-sida i cachen så länge som anges i inställningen :setting:`CACHE_MIDDLEWARE_SECONDS`. Se :doc:`dokumentationen om cachelagring </topics/cache>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32b4219fded2ce89666550c01697f56c:l:sv",
+    "source": {
+      "other": "\"Common\" middleware"
+    },
+    "old": {
+      "other": "Middleware för ”Common”"
+    },
+    "readback": {
+      "other": "Mellanprogrammet ”Common”"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c0a9b5d3da5bb65d72bc38295249d62:l:sv",
+    "source": {
+      "other": "Sets the ``Content-Length`` header for non-streaming responses."
+    },
+    "old": {
+      "other": "Ställer in rubriken ``Content-Length`` för svar som inte strömmas."
+    },
+    "readback": {
+      "other": "Ställer in huvudfältet ``Content-Length`` för svar som inte strömmas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19b3b7ce558ca55a2d8f064b6d91d99b:l:sv",
+    "source": {
+      "other": "Defaults to 100. Subclass ``GZipMiddleware`` and override the attribute to change the maximum number of random bytes that is included with compressed responses."
+    },
+    "old": {
+      "other": "Standardvärde är 100. Underklassa ``GZipMiddleware`` och åsidosätt attributet för att ändra det maximala antalet slumpmässiga byte som ingår i komprimerade svar."
+    },
+    "readback": {
+      "other": "Standardvärdet är 100. Skapa en underklass till ``GZipMiddleware`` och åsidosätt attributet för att ändra det maximala antalet slumpmässiga byte som ingår i komprimerade svar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f734bbd815b97835e17771a8fabd5b52:l:sv",
+    "source": {
+      "other": "This middleware should be placed before any other middleware that need to read or write the response body so that compression happens afterward."
+    },
+    "old": {
+      "other": "Det här mellanprogrammet bör placeras före alla andra mellanprogram som behöver läsa eller skriva svarskroppen, så att komprimeringen sker efteråt."
+    },
+    "readback": {
+      "other": "Det här mellanprogrammet bör placeras före alla andra mellanprogram som behöver läsa eller skriva svarskroppen, så att komprimeringen sker efteråt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fd39452c380338195bf6c12fc2302863:l:sv",
+    "source": {
+      "other": "The response has already set the ``Content-Encoding`` header."
+    },
+    "old": {
+      "other": "Svaret har redan ställt in rubriken ``Content-Encoding``."
+    },
+    "readback": {
+      "other": "Svaret har redan angett huvudfältet ``Content-Encoding``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:82b8412ee66b0810f86f3b28b07ab42e:l:sv",
+    "source": {
+      "other": "The request (the browser) hasn't sent an ``Accept-Encoding`` header containing ``gzip``."
+    },
+    "old": {
+      "other": "Begäran (webbläsaren) har inte skickat ett ``Accept-Encoding``-huvud som innehåller ``gzip``."
+    },
+    "readback": {
+      "other": "Begäran (från webbläsaren) har inte skickat något ``Accept-Encoding``-huvudfält med värdet ``gzip``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2133e1275cc4136d0ac5c594588bb84d:l:sv",
+    "source": {
+      "other": "If the response has an ``ETag`` header, the ETag is made weak to comply with :rfc:`9110#section-8.8.1`."
+    },
+    "old": {
+      "other": "Om svaret har ett ``ETag``-huvud görs ETag svag för att följa :rfc:`9110#section-8.8.1`."
+    },
+    "readback": {
+      "other": "Om svaret har ett ``ETag``-huvudfält görs ETag-värdet svagt för att följa :rfc:`9110#section-8.8.1`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:16b9802475c08a0dcb8f6b4e0efb1fb7:l:sv",
+    "source": {
+      "other": "Handles conditional GET operations. If the response doesn't have an ``ETag`` header, the middleware adds one if needed. If the response has an ``ETag`` or ``Last-Modified`` header, and the request has ``If-None-Match`` or ``If-Modified-Since``, the response is replaced by an :class:`~django.http.HttpResponseNotModified`."
+    },
+    "old": {
+      "other": "Hanterar villkorliga GET-anrop. Om svaret saknar ett ``ETag``-huvud lägger mellanprogrammet till ett vid behov. Om svaret har ett ``ETag``- eller ``Last-Modified``-huvud och begäran har ``If-None-Match`` eller ``If-Modified-Since`` ersätts svaret av en :class:`~django.http.HttpResponseNotModified`."
+    },
+    "readback": {
+      "other": "Hanterar villkorliga GET-anrop. Om svaret saknar ett ``ETag``-huvudfält lägger mellanprogrammet till ett vid behov. Om svaret har ett ``ETag``- eller ``Last-Modified``-huvudfält och begäran har ``If-None-Match`` eller ``If-Modified-Since`` ersätts svaret av en :class:`~django.http.HttpResponseNotModified`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c167fb7573340a7cc773e069495362d:l:sv",
+    "source": {
+      "other": "Enables language selection based on data from the request. It customizes content for each user. See the :doc:`internationalization documentation </topics/i18n/translation>`."
+    },
+    "old": {
+      "other": "Möjliggör språkval baserat på data från begäran. Det anpassar innehållet för varje användare. Se :doc:`dokumentation om internationalisering </topics/i18n/translation>`."
+    },
+    "readback": {
+      "other": "Möjliggör språkval utifrån data i begäran. Innehållet anpassas för varje användare. Se :doc:`dokumentationen om internationalisering </topics/i18n/translation>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ffe09149af80a70fe88ac08ea7a9127f:l:sv",
+    "source": {
+      "other": "Message middleware"
+    },
+    "old": {
+      "other": "Middleware för meddelanden"
+    },
+    "readback": {
+      "other": "Mellanprogram för meddelanden"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:762f5030c12b892c88dc34f8b4d10465:l:sv",
+    "source": {
+      "other": "If your deployment situation allows, it's usually a good idea to have your front-end web server perform the functionality provided by the ``SecurityMiddleware``. That way, if there are requests that aren't served by Django (such as static media or user-uploaded files), they will have the same protections as requests to your Django application."
+    },
+    "old": {
+      "other": "Om din distributionssituation tillåter det är det vanligtvis en bra idé att låta din front-end webbserver utföra den funktionalitet som tillhandahålls av ``SecurityMiddleware``. På så sätt, om det finns förfrågningar som inte serveras av Django (t.ex. statiska media eller användaruppladdade filer), kommer de att ha samma skydd som förfrågningar till din Django-app."
+    },
+    "readback": {
+      "other": "Om driftsättningen tillåter det är det vanligtvis en bra idé att låta webbservern framför Django sköta funktionerna i ``SecurityMiddleware``. Då får även begäranden som Django inte hanterar, till exempel för statiska medier eller användaruppladdade filer, samma skydd som begäranden till Django-programmet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:229e2bd6992fc844480ca6fa7b19ae2b:l:sv",
+    "source": {
+      "other": "The ``django.middleware.security.SecurityMiddleware`` provides several security enhancements to the request/response cycle. Each one can be independently enabled or disabled with a setting."
+    },
+    "old": {
+      "other": "``django.middleware.security.SecurityMiddleware`` ger flera säkerhetsförbättringar för cykeln med begäranden och svar. Var och en kan aktiveras eller inaktiveras oberoende med en inställning."
+    },
+    "readback": {
+      "other": "``django.middleware.security.SecurityMiddleware`` ger flera säkerhetsförbättringar i cykeln för begäranden och svar. Varje förbättring kan aktiveras eller inaktiveras separat med en inställning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:48efeee2412b370f5981f8aafcb5c89b:l:sv",
+    "source": {
+      "other": "For sites that should only be accessed over HTTPS, you can instruct modern browsers to refuse to connect to your domain name via an insecure connection (for a given period of time) by setting the `\"Strict-Transport-Security\" header`__. This reduces your exposure to some SSL-stripping man-in-the-middle (MITM) attacks."
+    },
+    "old": {
+      "other": "För webbplatser som endast bör nås via HTTPS kan du instruera moderna webbläsare att vägra ansluta till ditt domännamn via en osäker anslutning (under en viss tidsperiod) genom att ställa in rubriken \"Strict-Transport-Security\". Detta minskar din exponering för vissa SSL-strippande MITM-attacker (man-in-the-middle)."
+    },
+    "readback": {
+      "other": "För webbplatser som bara ska nås via HTTPS kan du instruera moderna webbläsare att under en viss tid vägra ansluta till ditt domännamn via en osäker anslutning genom att ange `\"Strict-Transport-Security\" header`__. Det minskar risken för vissa MITM-attacker som försöker nedgradera SSL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c911ba1084b328a5a5d66bdb1f3a0400:l:sv",
+    "source": {
+      "other": "``SecurityMiddleware`` will set this header for you on all HTTPS responses if you set the :setting:`SECURE_HSTS_SECONDS` setting to a non-zero integer value."
+    },
+    "old": {
+      "other": "``SecurityMiddleware`` anger det här huvudet i alla HTTPS-svar om du ställer in :setting:`SECURE_HSTS_SECONDS` på ett heltal som inte är noll."
+    },
+    "readback": {
+      "other": "``SecurityMiddleware`` anger det här huvudfältet i alla HTTPS-svar om du sätter :setting:`SECURE_HSTS_SECONDS` till ett heltal som inte är noll."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:741374db8842c73e7ddfe923bc262d41:l:sv",
+    "source": {
+      "other": "If you wish to submit your site to the `browser preload list`_, set the :setting:`SECURE_HSTS_PRELOAD` setting to ``True``. That appends the ``preload`` directive to the ``Strict-Transport-Security`` header."
+    },
+    "old": {
+      "other": "Om du vill lägga till din webbplats i listan över förinlästa sidor i webbläsaren ska du ställa in :setting:`SECURE_HSTS_PRELOAD` på ``True``. Då läggs direktivet ``preload`` till i rubriken ``Strict-Transport-Security``."
+    },
+    "readback": {
+      "other": "Om du vill anmäla webbplatsen till `browser preload list`_ sätter du :setting:`SECURE_HSTS_PRELOAD` till ``True``. Då läggs direktivet ``preload`` till i huvudfältet ``Strict-Transport-Security``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:016b2b8ff0d490dbf019e9710eb6c97b:l:sv",
+    "source": {
+      "other": "The HSTS policy applies to your entire domain, not just the URL of the response that you set the header on. Therefore, you should only use it if your entire domain is served via HTTPS only."
+    },
+    "old": {
+      "other": "HSTS-policyn gäller för hela din domän, inte bara webbadressen till det svar som du anger rubriken för. Därför bör du bara använda den om hela din domän endast serveras via HTTPS."
+    },
+    "readback": {
+      "other": "HSTS-policyn gäller hela domänen, inte bara URL:en för svaret där du anger huvudfältet. Använd den därför bara om hela domänen uteslutande tillhandahålls via HTTPS."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aaf04f7655f9d37ae6f459c591bbc102:l:sv",
+    "source": {
+      "other": "Browsers use `the Referer header`__ as a way to send information to a site about how users got there. When a user clicks a link, the browser will send the full URL of the linking page as the referrer. While this can be useful for some purposes -- like figuring out who's linking to your site -- it also can cause privacy concerns by informing one site that a user was visiting another site."
+    },
+    "old": {
+      "other": "Webbläsare använder Referer-headern som ett sätt att skicka information till en webbplats om hur användarna kom dit. När en användare klickar på en länk skickar webbläsaren hela webbadressen till den länkande sidan som referent. Detta kan vara användbart för vissa ändamål - som att ta reda på vem som länkar till din webbplats - men det kan också orsaka integritetsproblem genom att informera en webbplats om att en användare har besökt en annan webbplats."
+    },
+    "readback": {
+      "other": "Webbläsare använder `the Referer header`__ för att skicka information till en webbplats om hur användarna kom dit. När en användare klickar på en länk skickar webbläsaren hela URL:en till sidan med länken som hänvisare. Det kan vara användbart för att till exempel ta reda på vem som länkar till webbplatsen, men kan också innebära integritetsproblem eftersom en webbplats får veta att användaren besökte en annan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d891ef85a1031a91f876bdbf5009f079:l:sv",
+    "source": {
+      "other": "Some browsers have the ability to accept hints about whether they should send the HTTP ``Referer`` header when a user clicks a link; this hint is provided via `the Referrer-Policy header`__. This header can suggest any of three behaviors to browsers:"
+    },
+    "old": {
+      "other": "Vissa webbläsare kan ta emot anvisningar om huruvida de ska skicka HTTP-huvudet ``Referer`` när en användare klickar på en länk. Anvisningen ges via `the Referrer-Policy header`__. Huvudet kan föreslå något av tre beteenden för webbläsaren."
+    },
+    "readback": {
+      "other": "Vissa webbläsare kan ta emot anvisningar om huruvida de ska skicka HTTP-huvudfältet ``Referer`` när en användare klickar på en länk. Anvisningen ges via `the Referrer-Policy header`__. Huvudfältet kan föreslå något av tre beteenden för webbläsaren:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:92cb5b9b6cb02fba098f051ddafbce8c:l:sv",
+    "source": {
+      "other": "Full URL: send the entire URL in the ``Referer`` header. For example, if the user is visiting ``https://example.com/page.html``, the ``Referer`` header would contain ``\"https://example.com/page.html\"``."
+    },
+    "old": {
+      "other": "Full URL: skicka hela URL:en i rubriken ``Referer``. Om användaren t.ex. besöker ``https://example.com/page.html``, skulle ``Referer``-headern innehålla ``\"https://example.com/page.html\"``."
+    },
+    "readback": {
+      "other": "Fullständig URL: skicka hela URL:en i huvudfältet ``Referer``. Om användaren till exempel besöker ``https://example.com/page.html`` innehåller huvudfältet ``Referer`` värdet ``\"https://example.com/page.html\"``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:79a8c4bbba954abaf9270fb3b61452fe:l:sv",
+    "source": {
+      "other": "No referrer: do not send a ``Referer`` header at all."
+    },
+    "old": {
+      "other": "Ingen referent: skicka inget ``Referer``-huvud alls."
+    },
+    "readback": {
+      "other": "Ingen hänvisare: skicka inget ``Referer``-huvudfält alls."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:00f05b7c188cf9aea90ba382e785e7a8:l:sv",
+    "source": {
+      "other": "There are two types of conditions this header can tell a browser to watch out for:"
+    },
+    "old": {
+      "other": "Det finns två typer av villkor som huvudet kan be webbläsaren att vara uppmärksam på:"
+    },
+    "readback": {
+      "other": "Det finns två typer av villkor som huvudfältet kan be webbläsaren att vara uppmärksam på:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e305a8c7569513b4342b6d95dbdb6c5b:l:sv",
+    "source": {
+      "other": "When your site is served via HTTPS, :ref:`Django's CSRF protection system <how-csrf-works>` requires the ``Referer`` header to be present, so completely disabling the ``Referer`` header will interfere with CSRF protection. To gain most of the benefits of disabling ``Referer`` headers while also keeping CSRF protection, consider enabling only same-origin referrers."
+    },
+    "old": {
+      "other": "När webbplatsen tillhandahålls via HTTPS kräver :ref:`Djangos CSRF-skyddssystem <how-csrf-works>` att huvudet ``Referer`` finns. Om du helt inaktiverar det störs CSRF-skyddet. För att få de flesta fördelarna med att inaktivera ``Referer``-huvuden och samtidigt behålla skyddet kan du överväga att endast tillåta referenter med samma ursprung."
+    },
+    "readback": {
+      "other": "När webbplatsen tillhandahålls via HTTPS kräver :ref:`Djangos CSRF-skyddssystem <how-csrf-works>` att huvudfältet ``Referer`` finns. Om du helt inaktiverar det störs CSRF-skyddet. För att få de flesta fördelarna med att inaktivera ``Referer``-huvudfält och samtidigt behålla skyddet kan du överväga att bara tillåta hänvisare med samma ursprung."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d87065cb90d03b2767fe198dec459acf:l:sv",
+    "source": {
+      "other": "``SecurityMiddleware`` can set the ``Referrer-Policy`` header for you, based on the :setting:`SECURE_REFERRER_POLICY` setting (note spelling: browsers send a ``Referer`` header when a user clicks a link, but the header instructing a browser whether to do so is spelled ``Referrer-Policy``). The valid values for this setting are:"
+    },
+    "old": {
+      "other": "``SecurityMiddleware`` kan ställa in rubriken ``Referrer-Policy`` åt dig, baserat på inställningen :setting:`SECURE_REFERRER_POLICY` (notera stavning: webbläsare skickar en rubrik ``Referer`` när en användare klickar på en länk, men rubriken som instruerar en webbläsare om att göra det stavas ``Referrer-Policy``). De giltiga värdena för denna inställning är:"
+    },
+    "readback": {
+      "other": "``SecurityMiddleware`` kan ange huvudfältet ``Referrer-Policy`` utifrån inställningen :setting:`SECURE_REFERRER_POLICY`. Observera stavningen. Webbläsare skickar huvudfältet ``Referer`` när en användare klickar på en länk, medan huvudfältet som instruerar webbläsaren heter ``Referrer-Policy``. Giltiga värden för inställningen är:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:14eba86ed342b298e9e5aff8d835e34e:l:sv",
+    "source": {
+      "other": "Instructs the browser to send only the origin, not the full URL, as the referrer."
+    },
+    "old": {
+      "other": "Instruerar webbläsaren att endast skicka ursprunget, inte hela URL:en, som referent."
+    },
+    "readback": {
+      "other": "Instruerar webbläsaren att bara skicka ursprunget, inte hela URL:en, som hänvisare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b6c02ad9bf1fd1bfe60d5b6bf8381563:l:sv",
+    "source": {
+      "other": "Instructs the browser to send a full URL, but only for same-origin links. No referrer will be sent for cross-origin links."
+    },
+    "old": {
+      "other": "Anvisar webbläsaren att skicka en fullständig URL, men endast för länkar med samma ursprung. Ingen referrer kommer att skickas för länkar med korsande ursprung."
+    },
+    "readback": {
+      "other": "Anvisar webbläsaren att skicka en fullständig URL, men bara för länkar med samma ursprung. Ingen hänvisare skickas för länkar med annat ursprung."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38f0fb1549ab43716ee2711797707b23:l:sv",
+    "source": {
+      "other": "Instructs the browser to always send the full URL as the referrer."
+    },
+    "old": {
+      "other": "Instruerar webbläsaren att alltid skicka den fullständiga URL:en som referent."
+    },
+    "readback": {
+      "other": "Instruerar webbläsaren att alltid skicka hela URL:en som hänvisare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc166ed320cf8a382f8e1db14a5e81ba:l:sv",
+    "source": {
+      "other": "Cross-Origin Opener Policy"
+    },
+    "old": {
+      "other": "Policy för öppnare över ursprungsgränser"
+    },
+    "readback": {
+      "other": "Policy för fönsteröppnare över ursprungsgränser"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:133f46920e3384e417919b172f083af4:l:sv",
+    "source": {
+      "other": "Note that in most deployment situations where Django isn't involved in serving user-uploaded files, this setting won't help you. For example, if your :setting:`MEDIA_URL` is served directly by your front-end web server (nginx, Apache, etc.) then you'd want to set this header there. On the other hand, if you are using Django to do something like require authorization in order to download files and you cannot set the header using your web server, this setting will be useful."
+    },
+    "old": {
+      "other": "Observera att inställningen inte hjälper i de flesta driftsmiljöer där Django inte tillhandahåller filer som användare har laddat upp. Om :setting:`MEDIA_URL` exempelvis tillhandahålls direkt av webbservern framför Django (nginx, Apache osv.) bör du ange huvudet där. Om du däremot använder Django för att exempelvis kräva behörighet för att ladda ned filer och inte kan ange huvudet i webbservern är inställningen användbar."
+    },
+    "readback": {
+      "other": "Observera att inställningen inte hjälper i de flesta driftsmiljöer där Django inte tillhandahåller filer som användare har laddat upp. Om :setting:`MEDIA_URL` exempelvis tillhandahålls direkt av webbservern framför Django (nginx, Apache osv.) bör du ange rubriken där. Om du däremot använder Django för att exempelvis kräva behörighet för att ladda ned filer och inte kan ange rubriken i webbservern är inställningen användbar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b6df8b7e7430ed7e585ba9b71a31b426:l:sv",
+    "source": {
+      "other": "If your site offers both HTTP and HTTPS connections, most users will end up with an unsecured connection by default. For best security, you should redirect all HTTP connections to HTTPS."
+    },
+    "old": {
+      "other": "Om din webbplats erbjuder både HTTP- och HTTPS-anslutningar kommer de flesta användare att hamna på en osäker anslutning som standard. För bästa säkerhet bör du omdirigera alla HTTP-anslutningar till HTTPS."
+    },
+    "readback": {
+      "other": "Om din webbplats erbjuder både HTTP- och HTTPS-anslutningar kommer de flesta användare som standard att få en osäker anslutning. För bästa säkerhet bör du omdirigera alla HTTP-anslutningar till HTTPS."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:98f711a5a18437954824f39410bfee1e:l:sv",
+    "source": {
+      "other": "If there are a few pages on your site that should be available over HTTP, and not redirected to HTTPS, you can list regular expressions to match those URLs in the :setting:`SECURE_REDIRECT_EXEMPT` setting."
+    },
+    "old": {
+      "other": "Om det finns några sidor på din webbplats som ska vara tillgängliga via HTTP och inte omdirigeras till HTTPS kan du lista reguljära uttryck för att matcha dessa webbadresser i inställningen :setting:`SECURE_REDIRECT_EXEMPT`."
+    },
+    "readback": {
+      "other": "Om det finns några sidor på webbplatsen som ska vara tillgängliga via HTTP utan att omdirigeras till HTTPS kan du ange reguljära uttryck som matchar dessa webbadresser i inställningen :setting:`SECURE_REDIRECT_EXEMPT`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cb08a0ee3b1abd003ffe0105e1f0892b:l:sv",
+    "source": {
+      "other": "Adds the ``site`` attribute representing the current site to every incoming ``HttpRequest`` object. See the :ref:`sites documentation <site-middleware>`."
+    },
+    "old": {
+      "other": "Lägger till attributet ``site`` som representerar den aktuella webbplatsen till varje inkommande ``HttpRequest``-objekt. Se :ref:`sites dokumentation <site-middleware>`."
+    },
+    "readback": {
+      "other": "Lägger till attributet ``site`` som representerar den aktuella webbplatsen till varje inkommande ``HttpRequest``-objekt. Se :ref:`sites documentation <site-middleware>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:85a8b3c9d4ba5687e884aee0d617fc22:l:sv",
+    "source": {
+      "other": "Returns the URL that unauthenticated requests will be redirected to. This result is either the ``login_url`` set on the :func:`~django.contrib.auth.decorators.login_required` decorator (if not ``None``), or :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    },
+    "old": {
+      "other": "Returnerar URL:en som oautentiserade förfrågningar kommer att omdirigeras till. Detta resultat är antingen ``login_url`` som ställts in på :func:`~django.contrib.auth.decorators.login_required` decorator (om inte ``None``), eller :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    },
+    "readback": {
+      "other": "Returnerar webbadressen som oautentiserade begäranden omdirigeras till. Resultatet är antingen ``login_url`` som ställts in på dekoratorn :func:`~django.contrib.auth.decorators.login_required` (om inte ``None``), eller :setting:`settings.LOGIN_URL <LOGIN_URL>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:697ba7e6caef2c5dff67617fc239936d:l:sv",
+    "source": {
+      "other": "Returns the name of the query parameter that contains the URL the user should be redirected to after a successful login. This result is either the ``redirect_field_name`` set on the :func:`~.django.contrib.auth.decorators.login_required` decorator (if not ``None``), or :attr:`redirect_field_name`. If ``None`` is returned, a query parameter won't be added."
+    },
+    "old": {
+      "other": "Returnerar namnet på den frågeparameter som innehåller den URL som användaren ska omdirigeras till efter en lyckad inloggning. Detta resultat är antingen ``redirect_field_name`` som ställts in på :func:`~.django.contrib.auth.decorators.login_required` decorator (om inte ``None``), eller :attr:`redirect_field_name`. Om ``None`` returneras kommer ingen frågeparameter att läggas till."
+    },
+    "readback": {
+      "other": "Returnerar namnet på frågeparametern som innehåller webbadressen dit användaren ska omdirigeras efter en lyckad inloggning. Resultatet är antingen ``redirect_field_name`` som ställts in på dekoratorn :func:`~.django.contrib.auth.decorators.login_required` (om inte ``None``), eller :attr:`redirect_field_name`. Om ``None`` returneras läggs ingen frågeparameter till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e80e18d2048e310551698556eb8ebe0e:l:sv",
+    "source": {
+      "other": "Enable this middleware by adding it to the :setting:`MIDDLEWARE` setting **after** :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`::"
+    },
+    "old": {
+      "other": "Aktivera det här mellanprogrammet genom att lägga till det i inställningen :setting:`MIDDLEWARE` **after** :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`::"
+    },
+    "readback": {
+      "other": "Aktivera det här mellanprogrammet genom att lägga till det i inställningen :setting:`MIDDLEWARE` **efter** :class:`~django.contrib.auth.middleware.AuthenticationMiddleware`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d551b0c946e833b8976feca76edc5319:l:sv",
+    "source": {
+      "other": "To prevent infinite redirects, ensure you have :ref:`enabled unauthenticated requests <disable-login-required-middleware-for-views>` to your login view."
+    },
+    "old": {
+      "other": "För att förhindra oändliga omdirigeringar, se till att du har :ref:`enabled unauthenticated requests <disable-login-required-middleware-for-views>` till din inloggningsvy."
+    },
+    "readback": {
+      "other": "För att förhindra oändliga omdirigeringar, se till att du har :ref:`enabled unauthenticated requests <disable-login-required-middleware-for-views>` för din inloggningsvy."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bba45fdefdedca7069b0892ad2abd76a:l:sv",
+    "source": {
+      "other": "Middleware for utilizing web server provided authentication. See :doc:`/howto/auth-remote-user` for usage details, including security considerations."
+    },
+    "old": {
+      "other": "Middleware för att använda autentisering som tillhandahålls av webbservern. Användningsinformation, inklusive säkerhetsöverväganden, finns i :doc:`/howto/auth-remote-user`."
+    },
+    "readback": {
+      "other": "Mellanprogram för att använda autentisering som tillhandahålls av webbservern. Användningsinformation, inklusive säkerhetsöverväganden, finns i :doc:`/howto/auth-remote-user`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c2e7778a344f96edb49202753bd8d4e7:l:sv",
+    "source": {
+      "other": "Middleware for utilizing web server provided authentication when enabled only on the login page. See :ref:`persistent-remote-user-middleware-howto` for usage details, including security considerations."
+    },
+    "old": {
+      "other": "Middleware för att använda autentisering som tillhandahålls av webbservern när den endast är aktiverad på inloggningssidan. Användningsinformation, inklusive säkerhetsöverväganden, finns i :ref:`persistent-remote-user-middleware-howto`."
+    },
+    "readback": {
+      "other": "Mellanprogram för att använda autentisering som tillhandahålls av webbservern när den endast är aktiverad på inloggningssidan. Användningsinformation, inklusive säkerhetsöverväganden, finns i :ref:`persistent-remote-user-middleware-howto`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:85d84a31f7e796422067b35f28d3ba20:l:sv",
+    "source": {
+      "other": "Adds protection against Cross Site Request Forgeries by adding hidden form fields to POST forms and checking requests for the correct value. See the :doc:`Cross Site Request Forgery protection documentation </ref/csrf>`."
+    },
+    "old": {
+      "other": "Lägger till skydd mot Cross Site Request Forgeries genom att lägga till dolda formulärfält i POST-formulär och kontrollera förfrågningar om rätt värde. Se :doc:`Dokumentation om skydd mot Cross Site Request Forgery </ref/csrf>`."
+    },
+    "readback": {
+      "other": "Ger skydd mot förfalskade begäranden mellan webbplatser genom att lägga till dolda formulärfält i POST-formulär och kontrollera att begärandena innehåller rätt värde. Se :doc:`Cross Site Request Forgery protection documentation </ref/csrf>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3e19cb3c0995be29e4598cd7555edd6d:l:sv",
+    "source": {
+      "other": "Simple :doc:`clickjacking protection via the X-Frame-Options header </ref/clickjacking/>`."
+    },
+    "old": {
+      "other": "Enkelt :doc:`skydd mot klickkapning via huvudet X-Frame-Options </ref/clickjacking/>`."
+    },
+    "readback": {
+      "other": "Enkelt :doc:`skydd mot klickkapning via rubriken X-Frame-Options </ref/clickjacking/>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9c84438cd86baa2a678a0909131e1545:l:sv",
+    "source": {
+      "other": "Content Security Policy middleware"
+    },
+    "old": {
+      "other": "Middleware för Content Security Policy"
+    },
+    "readback": {
+      "other": "Mellanprogram för innehållssäkerhetspolicy"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0347f3a6aea6446be47acc4f1bd6326c:l:sv",
+    "source": {
+      "other": "Adds support for Content Security Policy (CSP), which helps mitigate risks such as Cross-Site Scripting (XSS) and data injection attacks by controlling the sources of content that can be loaded in the browser. See the :ref:`csp-overview` documentation for details on configuring policies."
+    },
+    "old": {
+      "other": "Lägger till stöd för Content Security Policy (CSP), som hjälper till att minska risker som Cross-Site Scripting (XSS) och datainjektionsangrepp genom att styra vilka innehållskällor som kan laddas i webbläsaren. Mer information om hur policies konfigureras finns i dokumentationen :ref:`csp-overview`."
+    },
+    "readback": {
+      "other": "Lägger till stöd för Content Security Policy (CSP), som hjälper till att minska risker som skriptangrepp mellan webbplatser (XSS) och datainjektionsangrepp genom att styra vilka innehållskällor som kan laddas i webbläsaren. Mer information om hur policyer konfigureras finns i dokumentationen :ref:`csp-overview`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:75ba3b4d368e42d5286cfa304266a030:l:sv",
+    "source": {
+      "other": "This middleware sets the following headers on the response depending on the available settings:"
+    },
+    "old": {
+      "other": "Det här mellanprogrammet anger följande huvuden i svaret beroende på tillgängliga inställningar:"
+    },
+    "readback": {
+      "other": "Det här mellanprogrammet anger följande rubriker i svaret beroende på tillgängliga inställningar:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:97e4c0ecc0b73917048635f31869a9ee:l:sv",
+    "source": {
+      "other": "``Content-Security-Policy``, based on :setting:`SECURE_CSP`."
+    },
+    "old": {
+      "other": "``Content-Security-Policy``, baserat på :setting:`SECURE_CSP`."
+    },
+    "readback": {
+      "other": "``Content-Security-Policy``, baserat på :setting:`SECURE_CSP`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:08277bc86cbdc5c91d6d00dc0aa9d358:l:sv",
+    "source": {
+      "other": "``Content-Security-Policy-Report-Only``, based on :setting:`SECURE_CSP_REPORT_ONLY`."
+    },
+    "old": {
+      "other": "``Content-Security-Policy-Report-Only``, baserat på :setting:`SECURE_CSP_REPORT_ONLY`."
+    },
+    "readback": {
+      "other": "``Content-Security-Policy-Report-Only``, baserat på :setting:`SECURE_CSP_REPORT_ONLY`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:29e75c2d7368a5469ae48463fe5d5f2f:l:sv",
+    "source": {
+      "other": "Middleware ordering"
+    },
+    "old": {
+      "other": "Ordning för middleware"
+    },
+    "readback": {
+      "other": "Mellanprogrammens ordning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2ccb5f7563d865373c448f76faebda1f:l:sv",
+    "source": {
+      "other": "Here are some hints about the ordering of various Django middleware classes:"
+    },
+    "old": {
+      "other": "Här är några tips om ordningen för olika Django-mellanprogramklasser:"
+    },
+    "readback": {
+      "other": "Här är några tips om ordningen för olika Django-mellanprogramklasser:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:27af73f5fd93ffc3aa10c68539cf8f27:l:sv",
+    "source": {
+      "other": "It should go near the top of the list if you're going to turn on the SSL redirect as that avoids running through a bunch of other unnecessary middleware."
+    },
+    "old": {
+      "other": "Den bör ligga högst upp på listan om du ska aktivera SSL-omdirigeringen eftersom du då slipper köra igenom en massa andra onödiga mellanprogram."
+    },
+    "readback": {
+      "other": "Det bör ligga nära toppen av listan om du ska aktivera SSL-omdirigeringen. Då slipper du köra igenom en mängd andra onödiga mellanprogram."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:106703f71e451abb4c8dc4ee133875a2:l:sv",
+    "source": {
+      "other": "Before those that modify the ``Vary`` header (``SessionMiddleware``, ``GZipMiddleware``, ``LocaleMiddleware``)."
+    },
+    "old": {
+      "other": "Före de som ändrar ``Vary``-headern (``SessionMiddleware``, ``GZipMiddleware``, ``LocaleMiddleware``)."
+    },
+    "readback": {
+      "other": "Före de mellanprogram som ändrar rubriken ``Vary`` (``SessionMiddleware``, ``GZipMiddleware``, ``LocaleMiddleware``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4126b1864ff1a3f8550aecf4b21fb5d3:l:sv",
+    "source": {
+      "other": "Before any middleware that may raise an exception to trigger an error view (such as :exc:`~django.core.exceptions.PermissionDenied`) if you're using :setting:`CSRF_USE_SESSIONS`."
+    },
+    "old": {
+      "other": "Före alla mellanprogram som kan utlösa ett undantag för att visa en felvy (t.ex. :exc:`~django.core.exceptions.PermissionDenied`) om du använder :setting:`CSRF_USE_SESSIONS`."
+    },
+    "readback": {
+      "other": "Före alla mellanprogram som kan utlösa ett undantag för att visa en felvy (t.ex. :exc:`~django.core.exceptions.PermissionDenied`) om du använder :setting:`CSRF_USE_SESSIONS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:17b743b8f1648fe758027e63ebef8c8d:l:sv",
+    "source": {
+      "other": "Before any middleware that may change the response (it sets the ``ETag`` header)."
+    },
+    "old": {
+      "other": "Innan någon middleware som kan ändra svaret (den sätter ``ETag``-headern)."
+    },
+    "readback": {
+      "other": "Före alla mellanprogram som kan ändra svaret (det anger rubriken ``ETag``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:15fd6f1a60129843142873199dbe8b83:l:sv",
+    "source": {
+      "other": "After ``GZipMiddleware`` so it won't calculate an ``ETag`` header on gzipped contents."
+    },
+    "old": {
+      "other": "Efter ``GZipMiddleware`` så att den inte beräknar ett ``ETag``-huvud för gzip-komprimerat innehåll."
+    },
+    "readback": {
+      "other": "Efter ``GZipMiddleware`` så att det inte beräknar en ``ETag``-rubrik för gzip-komprimerat innehåll."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:089a461ea465fe2daa854fa3bcd3b52b:l:sv",
+    "source": {
+      "other": "One of the topmost, after ``SessionMiddleware`` (uses session data) and ``UpdateCacheMiddleware`` (modifies ``Vary`` header)."
+    },
+    "old": {
+      "other": "Ett av de översta, efter ``SessionMiddleware`` (använder sessionsdata) och ``UpdateCacheMiddleware`` (ändrar ``Vary``-huvudet)."
+    },
+    "readback": {
+      "other": "Ett av de översta, efter ``SessionMiddleware`` (använder sessionsdata) och ``UpdateCacheMiddleware`` (ändrar rubriken ``Vary``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cc91da46622700f843ce94aab49ca362:l:sv",
+    "source": {
+      "other": "Before any middleware that may change the response (it sets the ``Content-Length`` header). A middleware that appears before ``CommonMiddleware`` and changes the response must reset ``Content-Length``."
+    },
+    "old": {
+      "other": "Före alla mellanprogram som kan ändra svaret (det anger huvudet ``Content-Length``). Ett mellanprogram som ligger före ``CommonMiddleware`` och ändrar svaret måste återställa ``Content-Length``."
+    },
+    "readback": {
+      "other": "Före alla mellanprogram som kan ändra svaret (det anger rubriken ``Content-Length``). Ett mellanprogram som ligger före ``CommonMiddleware`` och ändrar svaret måste återställa ``Content-Length``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:43d1f4d90a8f056852b694851f227a2b:l:sv",
+    "source": {
+      "other": "Before any view middleware that assumes that CSRF attacks have been dealt with."
+    },
+    "old": {
+      "other": "Före alla vymellanprogram som förutsätter att CSRF-attacker har hanterats."
+    },
+    "readback": {
+      "other": "Före alla vymellanprogram som förutsätter att CSRF-angrepp har hanterats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a671121c5cc0645bfc6f36636d9ec087:l:sv",
+    "source": {
+      "other": "After any middleware that modifies the ``Vary`` header: that header is used to pick a value for the cache hash-key."
+    },
+    "old": {
+      "other": "Efter alla mellanprogram som ändrar rubriken ``Vary``: den rubriken används för att välja ett värde för cachens hash-nyckel."
+    },
+    "readback": {
+      "other": "Efter alla mellanprogram som ändrar rubriken ``Vary``: den rubriken används för att välja ett värde för cachens hashnyckel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dbf40bc711d02f9eb52c94c7c5d0ea43:l:sv",
+    "source": {
+      "other": "Can be placed near the bottom, but since the :ref:`csp_nonce <csp-nonce>` is lazy, ensure any middleware that accesses it is positioned after, so the nonce is generated before this middleware builds the response header."
+    },
+    "old": {
+      "other": "Kan placeras nära slutet, men eftersom :ref:`csp_nonce <csp-nonce>` utvärderas först när den behövs måste alla mellanprogram som använder den placeras efter detta, så att engångsvärdet skapas innan svarshuvudet byggs."
+    },
+    "readback": {
+      "other": "Kan placeras nära slutet, men eftersom :ref:`csp_nonce <csp-nonce>` utvärderas först när det behövs måste alla mellanprogram som använder värdet placeras efter detta, så att engångsvärdet skapas innan svarsrubriken byggs."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:76f110ccd1ca332a40a555d83cbfbf56:l:sv",
+    "source": {
+      "other": "Should be near the bottom as it's a last-resort type of middleware."
+    },
+    "old": {
+      "other": "Borde ligga längst ner eftersom det är en sista utväg för mellanprogram."
+    },
+    "readback": {
+      "other": "Bör ligga nära slutet eftersom det är ett mellanprogram som används i sista hand."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:721782e8a1809638980467697f8fbcf6:l:sv",
+    "source": {
+      "other": "Migration files are composed of one or more ``Operation``\\s, objects that declaratively record what the migration should do to your database."
+    },
+    "old": {
+      "other": "Migreringsfiler består av ett eller flera ``Operation``-objekt som deklarativt anger vad migreringen ska göra med databasen."
+    },
+    "readback": {
+      "other": "Migreringsfiler består av ett eller flera objekt av typen ``Operation``, som deklarativt anger vad migreringen ska göra med databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1eb780cfc611b8c5f50143ff845b5da:l:sv",
+    "source": {
+      "other": "Django also uses these ``Operation`` objects to work out what your models looked like historically, and to calculate what changes you've made to your models since the last migration so it can automatically write your migrations; that's why they're declarative, as it means Django can easily load them all into memory and run through them without touching the database to work out what your project should look like."
+    },
+    "old": {
+      "other": "Django använder också dessa ``Operation``-objekt för att fastställa hur modellerna såg ut tidigare och beräkna vilka ändringar du har gjort sedan den senaste migreringen, så att migreringarna kan skrivas automatiskt. Därför är de deklarativa. Django kan enkelt läsa in dem i minnet och gå igenom dem utan att röra databasen för att avgöra hur projektet ska se ut."
+    },
+    "readback": {
+      "other": "Django använder också dessa ``Operation``-objekt för att fastställa hur modellerna såg ut tidigare och beräkna vilka ändringar du har gjort i modellerna sedan den senaste migreringen, så att Django kan skriva migreringarna automatiskt. Det är därför de är deklarativa. Django kan enkelt läsa in dem i minnet och gå igenom dem utan att röra databasen för att avgöra hur projektet ska se ut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9e824ea83c8997972fb2f2ae0bd24bf:l:sv",
+    "source": {
+      "other": "There are also more specialized ``Operation`` objects which are for things like :ref:`data migrations <data-migrations>` and for advanced manual database manipulation. You can also write your own ``Operation`` classes if you want to encapsulate a custom change you commonly make."
+    },
+    "old": {
+      "other": "Det finns också mer specialiserade ``Operation``-objekt som är till för saker som :ref:`datamigreringar <data-migrations>` och för avancerad manuell databasmanipulation. Du kan också skriva dina egna ``Operation``-klasser om du vill kapsla in en anpassad förändring som du ofta gör."
+    },
+    "readback": {
+      "other": "Det finns också mer specialiserade ``Operation``-objekt för exempelvis :ref:`datamigreringar <data-migrations>` och avancerad manuell databashantering. Du kan också skriva egna ``Operation``-klasser för att kapsla in en anpassad ändring som du ofta gör."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6eca0c03f67893f448fe68517c7f4cf9:l:sv",
+    "source": {
+      "other": "If you need an empty migration file to write your own ``Operation`` objects into, use ``python manage.py makemigrations --empty yourappname``, but be aware that manually adding schema-altering operations can confuse the migration autodetector and make resulting runs of :djadmin:`makemigrations` output incorrect code."
+    },
+    "old": {
+      "other": "Om du behöver en tom migreringsfil för att skriva in dina egna ``Operation``-objekt i, använd ``python manage.py makemigrations --empty yourappname``, men tänk på att manuellt tillägg av schemaändrande operationer kan förvirra migreringsautodetektorn och göra att resulterande körningar av :djadmin:`makemigrations` ger felaktig kod."
+    },
+    "readback": {
+      "other": "Om du behöver en tom migreringsfil för att skriva in egna ``Operation``-objekt använder du ``python manage.py makemigrations --empty yourappname``. Tänk dock på att manuellt tillagda schemaändrande operationer kan förvirra den automatiska migreringsidentifieringen och få efterföljande körningar av :djadmin:`makemigrations` att generera felaktig kod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:55bfc0fc6d2a27ad24ab8c41fe4447ba:l:sv",
+    "source": {
+      "other": "For introductory material, see the :doc:`migrations topic guide </topics/migrations>`."
+    },
+    "old": {
+      "other": "För introduktionsmaterial, se :doc:`migrations topic guide </topics/migrations>`."
+    },
+    "readback": {
+      "other": "För en introduktion, se :doc:`migrations topic guide </topics/migrations>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fef554c30ef79d9328e93f00116aa61c:l:sv",
+    "source": {
+      "other": "Creates a new model in the project history and a corresponding table in the database to match it."
+    },
+    "old": {
+      "other": "Skapar en ny modell i projekthistoriken och en motsvarande tabell i databasen för att matcha den."
+    },
+    "readback": {
+      "other": "Skapar en ny modell i projekthistoriken och en motsvarande tabell i databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8b66cef4b8b898d7baa11ab0a8517ffa:l:sv",
+    "source": {
+      "other": "``name`` is the model name, as would be written in the ``models.py`` file."
+    },
+    "old": {
+      "other": "``name`` är modellnamnet, som det skulle skrivas i filen ``models.py``."
+    },
+    "readback": {
+      "other": "``name`` är modellnamnet, så som det skulle skrivas i filen ``models.py``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0aafa1b3769d5ac1d8812e9fb0d9848d:l:sv",
+    "source": {
+      "other": "``fields`` is a list of 2-tuples of ``(field_name, field_instance)``. The field instance should be an unbound field (so just ``models.CharField(...)``, rather than a field taken from another model)."
+    },
+    "old": {
+      "other": "``fields`` är en lista med 2-tupler av formen ``(field_name, field_instance)``. Fältinstansen ska vara obunden (alltså bara ``models.CharField(...)`` och inte ett fält från en annan modell)."
+    },
+    "readback": {
+      "other": "``fields`` är en lista med 2-tupler av formen ``(field_name, field_instance)``. Fältinstansen ska vara obunden (alltså bara ``models.CharField(...)`` och inte ett fält från en annan modell)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:34cb6049a90ed3b9ad3e2c19a81dea17:l:sv",
+    "source": {
+      "other": "``managers`` takes a list of 2-tuples of ``(manager_name, manager_instance)``. The first manager in the list will be the default manager for this model during migrations."
+    },
+    "old": {
+      "other": "``managers`` tar en lista med 2-tuples av ``(manager_name, manager_instance)``. Den första hanteraren i listan kommer att vara standardhanteraren för den här modellen under migreringar."
+    },
+    "readback": {
+      "other": "``managers`` tar en lista med 2-tupler av formen ``(manager_name, manager_instance)``. Den första hanteraren i listan blir standardhanterare för modellen under migreringar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fea01ab45abce108fb421ee8bb335301:l:sv",
+    "source": {
+      "other": "``AlterIndexTogether`` is officially supported only for pre-Django 4.2 migration files. For backward compatibility reasons, it's still part of the public API, and there's no plan to deprecate or remove it, but it should not be used for new migrations. Use :class:`~django.db.migrations.operations.AddIndex` and :class:`~django.db.migrations.operations.RemoveIndex` operations instead."
+    },
+    "old": {
+      "other": "``AlterIndexTogether`` stöds officiellt endast för migreringsfiler från före Django 4.2. Av bakåtkompatibilitetsskäl är det fortfarande en del av det offentliga API:et, och det finns ingen plan att avskriva eller ta bort det, men det bör inte användas för nya migreringar. Använd istället :class:`~django.db.migrations.operations.AddIndex` och :class:`~django.db.migrations.operations.RemoveIndex`."
+    },
+    "readback": {
+      "other": "``AlterIndexTogether`` stöds officiellt endast för migreringsfiler från före Django 4.2. Av bakåtkompatibilitetsskäl är det fortfarande en del av det offentliga API:et och det finns inga planer på att utmönstra eller ta bort det, men det bör inte användas för nya migreringar. Använd i stället :class:`~django.db.migrations.operations.AddIndex` och :class:`~django.db.migrations.operations.RemoveIndex`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da0fc43304bf2b1894f267f005989cd9:l:sv",
+    "source": {
+      "other": "Adds a field to a model. ``model_name`` is the model's name, ``name`` is the field's name, and ``field`` is an unbound Field instance (the thing you would put in the field declaration in ``models.py`` - for example, ``models.IntegerField(null=True)``)."
+    },
+    "old": {
+      "other": "Lägger till ett fält i en modell. ``model_name`` är modellens namn, ``name`` är fältets namn och ``field`` är en obunden Field-instans (det som du skulle skriva i fältdeklarationen i ``models.py`` - till exempel ``models.IntegerField(null=True)``)."
+    },
+    "readback": {
+      "other": "Lägger till ett fält i en modell. ``model_name`` är modellens namn, ``name`` är fältets namn och ``field`` är en obunden Field-instans (det du skulle skriva i fältdeklarationen i ``models.py``, till exempel ``models.IntegerField(null=True)``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc071002d0f8324581fe9126fc465da2:l:sv",
+    "source": {
+      "other": "The ``preserve_default`` argument indicates whether the field's default value is permanent and should be baked into the project state (``True``), or if it is temporary and just for this migration (``False``) - usually because the migration is adding a non-nullable field to a table and needs a default value to put into existing rows. It does not affect the behavior of setting defaults in the database directly."
+    },
+    "old": {
+      "other": "Argumentet ``preserve_default`` anger om fältets standardvärde är permanent och ska bakas in i projektets tillstånd (``True``), eller om det är tillfälligt och endast avsett för denna migrering (``False``) - vanligen eftersom migreringen lägger till ett icke-nullbart fält i en tabell och behöver ett standardvärde att lägga in i befintliga rader. Det påverkar inte beteendet när standardvärden anges direkt i databasen."
+    },
+    "readback": {
+      "other": "Argumentet ``preserve_default`` anger om fältets standardvärde är permanent och ska ingå i projektets tillstånd (``True``), eller om det är tillfälligt och endast avsett för den här migreringen (``False``). Det senare behövs vanligen eftersom migreringen lägger till ett fält som inte tillåter null i en tabell och behöver ett standardvärde för befintliga rader. Det påverkar inte hur standardvärden anges direkt i databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bada1118aa591ecf1366905065bacab0:l:sv",
+    "source": {
+      "other": "On older databases, adding a field with a default value may cause a full rewrite of the table. This happens even for nullable fields and may have a negative performance impact. To avoid that, the following steps should be taken."
+    },
+    "old": {
+      "other": "I äldre databaser kan tillägg av ett fält med ett standardvärde leda till att tabellen skrivs om helt och hållet. Det händer även för fält som tillåter null och kan påverka prestandan negativt. För att undvika det bör du följa dessa steg."
+    },
+    "readback": {
+      "other": "I äldre databaser kan tillägg av ett fält med ett standardvärde leda till att tabellen skrivs om helt. Det händer även för fält som tillåter null och kan påverka prestandan negativt. För att undvika det bör du följa dessa steg."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a2a4cc636b195c7eaf3853bc8e213472:l:sv",
+    "source": {
+      "other": "Bear in mind that when reversed, this is actually adding a field to a model. The operation is reversible (apart from any data loss, which is irreversible) if the field is nullable or if it has a default value that can be used to populate the recreated column. If the field is not nullable and does not have a default value, the operation is irreversible."
+    },
+    "old": {
+      "other": "Tänk på att detta faktiskt innebär att ett fält läggs till i en modell när det vänds. Åtgärden är reversibel (bortsett från eventuell dataförlust, som är irreversibel) om fältet är nollställbart eller om det har ett standardvärde som kan användas för att fylla i den återskapade kolumnen. Om fältet inte är nollställbart och inte har något standardvärde är åtgärden irreversibel."
+    },
+    "readback": {
+      "other": "Tänk på att ett fält faktiskt läggs till i modellen när operationen körs baklänges. Åtgärden är reversibel (bortsett från eventuell dataförlust, som är irreversibel) om fältet tillåter null eller har ett standardvärde som kan användas för att fylla i den återskapade kolumnen. Om fältet inte tillåter null och saknar standardvärde är åtgärden irreversibel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:af260aa9e2820360779100ad87e891ba:l:sv",
+    "source": {
+      "other": ":class:`~django.db.backends.base.schema.BaseDatabaseSchemaEditor` and PostgreSQL backends no longer use ``CASCADE`` to delete dependent related database objects, such as views. Any dependent objects that are not managed by Django may need to be removed manually before running ``RemoveField``."
+    },
+    "old": {
+      "other": ":class:`~django.db.backends.base.schema.BaseDatabaseSchemaEditor` och PostgreSQL-bakändar använder inte längre ``CASCADE`` för att ta bort beroende databasobjekt, till exempel vyer. Beroende objekt som Django inte hanterar kan behöva tas bort manuellt innan ``RemoveField`` körs."
+    },
+    "readback": {
+      "other": ":class:`~django.db.backends.base.schema.BaseDatabaseSchemaEditor` och PostgreSQL-bakändar använder inte längre ``CASCADE`` för att ta bort beroende databasobjekt, till exempel vyer. Beroende objekt som Django inte hanterar kan behöva tas bort manuellt innan ``RemoveField`` körs."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:335547f2646b853a6356a996dce19b99:l:sv",
+    "source": {
+      "other": "Note that not all changes are possible on all databases - for example, you cannot change a text-type field like ``models.TextField()`` into a number-type field like ``models.IntegerField()`` on most databases."
+    },
+    "old": {
+      "other": "Observera att alla ändringar inte är möjliga i alla databaser - du kan t.ex. inte ändra ett fält av texttyp som ``models.TextField()`` till ett fält av siffertyp som ``models.IntegerField()`` i de flesta databaser."
+    },
+    "readback": {
+      "other": "Observera att alla ändringar inte är möjliga i alla databaser. I de flesta databaser kan du till exempel inte ändra ett textfält som ``models.TextField()`` till ett talfält som ``models.IntegerField()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:66b9bbc4db04f98200e5d0ab4e23307b:l:sv",
+    "source": {
+      "other": "Renames an index in the database table for the model with ``model_name``. Exactly one of ``old_name`` and ``old_fields`` can be provided. ``old_fields`` is an iterable of the strings, often corresponding to fields of ``index_together`` (pre-Django 5.1 option)."
+    },
+    "old": {
+      "other": "Byter namn på ett index i databastabellen för modellen med ``model_name``. Exakt ett av ``old_name`` och ``old_fields`` kan anges. ``old_fields`` är en iterabel av strängarna, som ofta motsvarar fält i ``index_together`` (alternativ före Django 5.1)."
+    },
+    "readback": {
+      "other": "Byter namn på ett index i databastabellen för modellen med ``model_name``. Exakt ett av ``old_name`` och ``old_fields`` kan anges. ``old_fields`` är ett itererbart objekt med strängar som ofta motsvarar fält i ``index_together`` (alternativ före Django 5.1)."
+    }
   }
 ]
