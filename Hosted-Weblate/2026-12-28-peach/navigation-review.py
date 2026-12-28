@@ -35,11 +35,11 @@ HD upgrades|HD-uppgraderingar
 Review|Granska
 Stats|Statistik
 Subscriptions|Prenumerationer
-Taste|Smak
+Taste|Smakprofil
 Trash|Papperskorg
 Favorites|Favoriter
 JAV|JAV
-Preferences|Inställningar
+Preferences|Gränssnittsinställningar
 Review categories|Granskningskategorier
 Sidebar|Sidofält
 Tag vocabulary|Taggordlista
