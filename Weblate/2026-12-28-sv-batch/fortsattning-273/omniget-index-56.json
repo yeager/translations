@@ -1,0 +1,110 @@
+{
+  "washmybelly": {
+    "power": {
+      "sleep": {
+        "title": "Håller datorn vaken",
+        "none": "Inget håller den vaken.",
+        "needs_admin": "Windows visar bara den här listan för en administratör."
+      }
+    },
+    "security": {
+      "subtitle": "Allt som har ställts in att starta automatiskt eller finnas inuti systemet, med det macOS kan kontrollera.",
+      "not_antivirus": "Det här är inget antivirus. Listan visar vad som startar automatiskt, vem som har signerat det, om Apple har notariserat det och om det kommer från en hämtning. Osignerat betyder inte skadligt, men du bör veta vad det är.",
+      "mac_only": "Den här inventeringen är bara tillgänglig på macOS",
+      "count": "{{count}} tredjepartsobjekt",
+      "look_count": "{{count}} värda en närmare titt",
+      "loading": "Kontrollerar signaturer och notarisering …",
+      "search": "Sök efter namn, utvecklare eller sökväg",
+      "third_only": "Bara från tredje part",
+      "look_only": "Bara sådant att granska",
+      "look_empty_title": "Inget behöver granskas närmare",
+      "look_empty_body": "Alla tredjepartsobjekt är signerade och pekar på en befintlig fil.",
+      "empty_title": "Inget extra körs automatiskt",
+      "empty_body": "Inga agenter, hjälpprogram, tillägg eller profiler från tredje part hittades.",
+      "footer": "Använd Autostart för att stänga av något eller ändra det i Systeminställningar.",
+      "open_login_items": "Öppna Inloggningsobjekt och tillägg",
+      "manage": "Hantera under Autostart",
+      "since": "Installerat {{date}}",
+      "signed_at": "Signerat {{date}}",
+      "xprotect_match": "XProtect-regel",
+      "xprotect_rules": "Matchar regler i XProtect, Apples inbyggda skanner: {{name}}",
+      "notes": {
+        "btm_unavailable": "Bakgrundsobjekt kunde inte läsas. Några inloggningsobjekt kan saknas i listan.",
+        "profiles_device_need_admin": "Enhetsomfattande profiler kräver administratörsbehörighet för att listas. Se Systeminställningar > Allmänt > Enhetshantering.",
+        "profiles_unavailable": "Konfigurationsprofiler kunde inte läsas.",
+        "yara_unavailable": "Installera yara för att även köra XProtect-reglerna som redan följer med macOS.",
+        "system_extensions_unavailable": "Systemtillägg kunde inte läsas.",
+        "kexts_unavailable": "Kärntillägg kunde inte läsas."
+      },
+      "kind": {
+        "launch_agent": "Startagenter",
+        "launch_daemon": "Startdemoner",
+        "privileged_helper": "Privilegierade hjälpprogram",
+        "system_extension": "Systemtillägg",
+        "network_extension": "Nätverkstillägg",
+        "kernel_extension": "Kärntillägg",
+        "cron": "Schemalagda kommandon (cron)"
+      },
+      "class": {
+        "notarized": "Notariserad",
+        "signed": "Signerad, inte notariserad",
+        "unsigned": "Inte signerad",
+        "invalid": "Ogiltig signatur",
+        "unknown": "Inte kontrollerad"
+      },
+      "state": {
+        "loaded": "Inläst",
+        "not_loaded": "Inte inläst"
+      },
+      "note": {
+        "runs_script": "Kör ett skript",
+        "in_temp_folder": "I en tillfällig mapp",
+        "hidden_folder": "I en dold mapp"
+      }
+    },
+    "maintenance": {
+      "subtitle": "Reparationer som åtgärdar specifika problem. Ingen av dem gör datorn snabbare.",
+      "review": "Kör ”{{name}}”?",
+      "empty_title": "Inga underhållsuppgifter för det här systemet",
+      "footer": "Dessa uppgifter kan inte ångras och behöver inte heller ångras. De återskapar cache som systemet fyller igen eller utför bara kontroller.",
+      "footer_windows": "Dessa uppgifter kan inte ångras och behöver inte heller ångras. De reparerar Windows egna filer från Windows eget lager.",
+      "long_warning": "Tar en stund. Du kan fortsätta arbeta under tiden.",
+      "unavailable": "Inte tillgängligt här",
+      "group": {
+        "system": "Systemfiler"
+      },
+      "task": {
+        "dns_flush": {
+          "what": "Glömmer webbplatsadresser som datorn sparat så att en flyttad webbplats eller ändrad nätverksinställning fungerar direkt. Inget annat ändras."
+        },
+        "launchservices_rebuild": {
+          "title": "Bygg om listan ”Öppna med”",
+          "what": "Rensar gamla poster och registrerar apparna på Macen igen. Åtgärdar dubbla eller saknade appar i ”Öppna med” och felaktiga ikoner. Standardapparna behålls."
+        },
+        "spotlight_reindex": {
+          "title": "Bygg om Spotlight-indexet",
+          "what": "Raderar sökindexet på startdisken och bygger om det. Åtgärdar sökningar som missar filer. Sökresultaten är ofullständiga under ombyggnaden, som kan ta flera timmar."
+        },
+        "quicklook_reset": {
+          "title": "Återställ Quick Look-förhandsvisningar",
+          "what": "Rensar cachen för filers miniatyrbilder och förhandsvisningar. Åtgärdar gamla eller trasiga bilder som skapas på nytt när du tittar nästa gång."
+        },
+        "disk_verify": {
+          "what": "Läser filsystemet på startdisken och rapporterar problem, ungefär som Skivverktygets Första hjälpen. Kontrollerar bara. Inget repareras eller ändras."
+        },
+        "sfc_scan": {
+          "title": "Kontrollera och reparera systemfiler",
+          "what": "System File Checker jämför Windows egna filer med kopiorna som Windows sparar och ersätter skadade filer. Dina filer och appar lämnas orörda."
+        },
+        "dism_restore_health": {
+          "title": "Reparera Windows komponentlager",
+          "what": "Reparerar lagret som System File Checker hämtar reparationsfiler från genom att ladda ned rena delar via Windows Update. Kör detta när systemfilskontrollen inte kunde åtgärda allt och kör sedan kontrollen igen."
+        },
+        "fstrim": {
+          "title": "Trimma SSD-enheter",
+          "what": "Meddelar varje monterad SSD vilka block som är lediga, vilket håller skrivningarna snabba. De flesta system gör redan detta en gång i veckan. Det är ofarligt att köra igen."
+        }
+      }
+    }
+  }
+}
