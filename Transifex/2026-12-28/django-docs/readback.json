@@ -12970,5 +12970,341 @@
     "readback": {
       "other": "Detta styr inte nödvändigtvis om användaren kan logga in. Autentiseringsbakändar behöver inte kontrollera flaggan ``is_active``, men standardbakänden (:class:`~django.contrib.auth.backends.ModelBackend`) och :class:`~django.contrib.auth.backends.RemoteUserBackend` gör det. Du kan använda :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` eller :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` om du vill tillåta inaktiva användare att logga in. Då bör du också anpassa :class:`~django.contrib.auth.forms.AuthenticationForm` som används av :class:`~django.contrib.auth.views.LoginView`, eftersom den avvisar inaktiva användare. Metoder för behörighetskontroll, till exempel :meth:`~django.contrib.auth.models.User.has_perm`, och autentiseringen i Djangos administrationsgränssnitt returnerar alla ``False`` för inaktiva användare."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:05f20419e5e7de6a20a3dec12a19b91b:l:sv",
+    "source": {
+      "other": "Sets the user's password to the given raw string, taking care of the password hashing. Doesn't save the :class:`~django.contrib.auth.models.User` object."
+    },
+    "old": {
+      "other": "Ställer in användarens lösenord till den angivna råsträngen och tar hand om lösenordets hashing. Sparar inte :class:`~django.contrib.auth.models.User`-objektet."
+    },
+    "readback": {
+      "other": "Ställer in användarens lösenord till den angivna råsträngen och beräknar lösenordets hash. Sparar inte :class:`~django.contrib.auth.models.User`-objektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0bcafe0cf5df37f14da44fafb9de230a:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the given raw string is the correct password for the user. (This takes care of the password hashing in making the comparison.)"
+    },
+    "old": {
+      "other": "Returnerar ``True`` om den angivna råsträngen är rätt lösenord för användaren. (Detta tar hand om lösenordets hashing vid jämförelsen.)"
+    },
+    "readback": {
+      "other": "Returnerar ``True`` om den angivna råsträngen är rätt lösenord för användaren. Vid jämförelsen beräknas lösenordets hash."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f151498cc756e44b1ff066b7fdd5024f:l:sv",
+    "source": {
+      "other": "When the ``raw_password`` is ``None``, the password will be set to an unusable password, as if :meth:`~django.contrib.auth.models.User.set_unusable_password` were used."
+    },
+    "old": {
+      "other": "När ``raw_password`` är ``None`` sätts lösenordet till ett obrukbart lösenord, som om :meth:`~django.contrib.auth.models.User.set_unusable_password` hade använts."
+    },
+    "readback": {
+      "other": "När ``raw_password`` är ``None`` sätts lösenordet till ett oanvändbart lösenord, som om :meth:`~django.contrib.auth.models.User.set_unusable_password` hade använts."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:faeeb149c6c3b46d4f8170012c63028d:l:sv",
+    "source": {
+      "other": "Returns users that have the given permission ``perm`` either in the ``\"<app label>.<permission codename>\"`` format or as a :class:`~django.contrib.auth.models.Permission` instance. Returns an empty queryset if no users who have the ``perm`` found."
+    },
+    "old": {
+      "other": "Returnerar användare som har den givna behörigheten ``perm`` antingen i formatet ``\"<app label>.<permission codename>\"`` eller som en :class:`~django.contrib.auth.models.Permission`-instans. Returnerar en tom frågeuppsättning om inga användare som har ``perm`` hittas."
+    },
+    "readback": {
+      "other": "Returnerar de användare som har den angivna behörigheten ``perm``, antingen i formatet ``\"<app label>.<permission codename>\"`` eller som en :class:`~django.contrib.auth.models.Permission`-instans. Returnerar en tom frågeuppsättning om ingen användare har ``perm``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4fd82f1818bee0c219d96d76beb9647e:l:sv",
+    "source": {
+      "other": "If ``is_active`` is ``True`` (default), returns only active users, or if ``False``, returns only inactive users. Use ``None`` to return all users irrespective of active state."
+    },
+    "old": {
+      "other": "Om ``is_active`` är ``True`` (standard) returneras endast aktiva användare, eller om ``False`` returneras endast inaktiva användare. Använd ``None`` för att returnera alla användare oavsett aktivt tillstånd."
+    },
+    "readback": {
+      "other": "Om ``is_active`` är ``True`` (standard) returneras bara aktiva användare. Om värdet är ``False`` returneras bara inaktiva användare. Använd ``None`` för att returnera alla användare oavsett om de är aktiva."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:43cf8502829ea6f579d5c505f2cf8b9f:l:sv",
+    "source": {
+      "other": ":meth:`~django.contrib.auth.models.User.set_password`, :meth:`~django.contrib.auth.models.User.check_password`, :meth:`~django.db.models.Model.save` and :meth:`~django.db.models.Model.delete` raise :exc:`NotImplementedError`."
+    },
+    "old": {
+      "other": ":meth:`~django.contrib.auth.models.User.set_password`, :meth:`~django.contrib.auth.models.User.check_password`, :meth:`~django.db.models.Model.save` och :meth:`~django.db.models.Model.delete` genererar :exc:`NotImplementedError`."
+    },
+    "readback": {
+      "other": ":meth:`~django.contrib.auth.models.User.set_password`, :meth:`~django.contrib.auth.models.User.check_password`, :meth:`~django.db.models.Model.save` och :meth:`~django.db.models.Model.delete` utlöser :exc:`NotImplementedError`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1049a1e358320432fab165e208d173e2:l:sv",
+    "source": {
+      "other": "A field validator allowing Unicode characters, in addition to ``@``, ``.``, ``+``, ``-``, and ``_``. The default validator for ``User.username``."
+    },
+    "old": {
+      "other": "En fältvalidator som tillåter Unicode-tecken, utöver ``@``, ``.``, ``+``, ``-`` och ``_``. Standardvalideraren för ``User.username``."
+    },
+    "readback": {
+      "other": "En fältvaliderare som tillåter Unicode-tecken utöver ``@``, ``.``, ``+``, ``-`` och ``_``. Standardvalideraren för ``User.username``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0cbd3dcaa31840f8032162b2b40edab1:l:sv",
+    "source": {
+      "other": "The auth framework uses the following :doc:`signals </topics/signals>` that can be used for notification when a user logs in or out."
+    },
+    "old": {
+      "other": "Autentiseringsramverket använder följande :doc:`signaler <signals>`, som kan användas för att meddela när en användare loggar in eller ut."
+    },
+    "readback": {
+      "other": "Autentiseringsramverket använder följande :doc:`signaler </topics/signals>` för att meddela när en användare loggar in eller ut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:15833caf9b1a5dcd45ace79f74b1ef79:l:sv",
+    "source": {
+      "other": "``sender``"
+    },
+    "old": {
+      "other": "``sender``"
+    },
+    "readback": {
+      "other": "``sender``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e2dd3393f35b25a18fd489c6b0320f21:l:sv",
+    "source": {
+      "other": "A dictionary of keyword arguments containing the user credentials that were passed to :func:`~django.contrib.auth.authenticate` or your own custom authentication backend. Credentials matching a set of 'sensitive' patterns (including password) will not be sent in the clear as part of the signal."
+    },
+    "old": {
+      "other": "En ordbok med nyckelordsargument som innehåller de användaruppgifter som skickades till :func:`~django.contrib.auth.authenticate` eller till din egen anpassade autentiseringsbackend. Uppgifter som matchar en uppsättning \"känsliga\" mönster (inklusive lösenord) skickas inte i klartext som en del av signalen."
+    },
+    "readback": {
+      "other": "En ordbok med nyckelordsargument som innehåller de användaruppgifter som skickades till :func:`~django.contrib.auth.authenticate` eller till din egen autentiseringsbakände. Uppgifter som matchar vissa ”känsliga” mönster, däribland lösenord, skickas inte i klartext som en del av signalen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:191cdc61cdd64b93370573cda58d81a0:l:sv",
+    "source": {
+      "other": ":meth:`with_perm` also allows an object to be passed as a parameter, but unlike other methods it returns an empty queryset if ``obj is not None``."
+    },
+    "old": {
+      "other": ":meth:`with_perm` tillåter också att ett objekt skickas som parameter, men returnerar till skillnad från de andra metoderna ett tomt frågeuppsättningsobjekt om ``obj is not None``."
+    },
+    "readback": {
+      "other": ":meth:`with_perm` tillåter också att ett objekt skickas som parameter. Till skillnad från de andra metoderna returnerar den en tom frågeuppsättning om ``obj is not None``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d5eda11cab985e02bcca54d0c8bad90c:l:sv",
+    "source": {
+      "other": "When using this backend, you'll likely want to customize the :class:`~django.contrib.auth.forms.AuthenticationForm` used by the :class:`~django.contrib.auth.views.LoginView` by overriding the :meth:`~django.contrib.auth.forms.AuthenticationForm.confirm_login_allowed` method as it rejects inactive users."
+    },
+    "old": {
+      "other": "När du använder den här backend kommer du sannolikt att vilja anpassa :class:`~django.contrib.auth.forms.AuthenticationForm` som används av :class:`~django.contrib.auth.views.LoginView` genom att åsidosätta :meth:`~django.contrib.auth.forms.AuthenticationForm.confirm_login_allowed`-metoden eftersom den avvisar inaktiva användare."
+    },
+    "readback": {
+      "other": "När du använder den här bakänden vill du sannolikt anpassa :class:`~django.contrib.auth.forms.AuthenticationForm` som används av :class:`~django.contrib.auth.views.LoginView` genom att åsidosätta :meth:`~django.contrib.auth.forms.AuthenticationForm.confirm_login_allowed`-metoden, eftersom den avvisar inaktiva användare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:004411e7d885878d8f1e2fd42825832b:l:sv",
+    "source": {
+      "other": "Use this backend to take advantage of external-to-Django-handled authentication. It authenticates using usernames passed in :attr:`request.META['REMOTE_USER'] <django.http.HttpRequest.META>`. See the :doc:`Authenticating against REMOTE_USER </howto/auth-remote-user>` documentation."
+    },
+    "old": {
+      "other": "Använd denna backend för att dra nytta av autentisering som hanteras utanför Django. Den autentiserar med användarnamn som skickas i :attr:`request.META['REMOTE_USER'] <django.http.HttpRequest.META>`. Se dokumentationen :doc:`Autentisera mot REMOTE_USER </howto/auth-remote-user>`."
+    },
+    "readback": {
+      "other": "Använd den här bakänden för autentisering som hanteras utanför Django. Den autentiserar med användarnamn som skickas i :attr:`request.META['REMOTE_USER'] <django.http.HttpRequest.META>`. Se dokumentationen :doc:`Autentisera mot REMOTE_USER </howto/auth-remote-user>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:458194d9f4907730c817ca860337c2d0:l:sv",
+    "source": {
+      "other": "The admin application uses it to log the history of each object added or changed through the admin interface."
+    },
+    "old": {
+      "other": "Admin-programmet använder den för att logga historiken för varje objekt som läggs till eller ändras via admin-gränssnittet."
+    },
+    "readback": {
+      "other": "Administrationsappen använder det för att logga historiken för varje objekt som läggs till eller ändras via administrationsgränssnittet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2008c9699af0c63f4bfba7f511cc7ca9:l:sv",
+    "source": {
+      "other": "The name of the application the model is part of. This is taken from the :attr:`app_label` attribute of the model, and includes only the *last* part of the application's Python import path; ``django.contrib.contenttypes``, for example, becomes an :attr:`app_label` of ``contenttypes``."
+    },
+    "old": {
+      "other": "Namnet på den app som modellen är en del av. Detta tas från :attr:`app_label`-attributet för modellen och inkluderar endast den *sista* delen av appens Python-importväg; ``django.contrib.contenttypes``, till exempel, blir en :attr:`app_label` av ``contenttypes``."
+    },
+    "readback": {
+      "other": "Namnet på appen som modellen är en del av. Det hämtas från modellens :attr:`app_label`-attribut och omfattar bara den *sista* delen av appens Python-importsökväg. För ``django.contrib.contenttypes`` blir :attr:`app_label` till exempel ``contenttypes``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:48f8563a313c88e08be3ab14991ea2d8:l:sv",
+    "source": {
+      "other": "Let's look at an example to see how this works. If you already have the :mod:`~django.contrib.contenttypes` application installed, and then add :mod:`the sites application <django.contrib.sites>` to your :setting:`INSTALLED_APPS` setting and run ``manage.py migrate`` to install it, the model :class:`django.contrib.sites.models.Site` will be installed into your database. Along with it a new instance of :class:`~django.contrib.contenttypes.models.ContentType` will be created with the following values:"
+    },
+    "old": {
+      "other": "Låt oss titta på ett exempel för att se hur detta fungerar. Om du redan har :mod:`~django.contrib.contenttypes`-programmet installerat, och sedan lägger till :mod:`the sites application <django.contrib.sites>` till din :setting:`INSTALLED_APPS`-inställning och kör ``manage.py migrate`` för att installera det, kommer modellen :class:`django.contrib.sites.models.Site` att installeras i din databas. Tillsammans med det kommer en ny instans av :class:`~django.contrib.contenttypes.models.ContentType` att skapas med följande värden:"
+    },
+    "readback": {
+      "other": "Här är ett exempel på hur det fungerar. Om du redan har :mod:`~django.contrib.contenttypes` installerat och sedan lägger till :mod:`webbplatsappen <django.contrib.sites>` i inställningen :setting:`INSTALLED_APPS` och kör ``manage.py migrate`` för att installera den, installeras modellen :class:`django.contrib.sites.models.Site` i databasen. Samtidigt skapas en ny instans av :class:`~django.contrib.contenttypes.models.ContentType` med följande värden:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b5da467b227b7d3ebdd2cd5926edf91b:l:sv",
+    "source": {
+      "other": "And then use it to query for a particular :class:`~django.contrib.auth.models.User`, or to get access to the ``User`` model class:"
+    },
+    "old": {
+      "other": "Och sedan använda den för att fråga efter en viss :class:`~django.contrib.auth.models.User`, eller för att få tillgång till modellklassen ``User``:"
+    },
+    "readback": {
+      "other": "Sedan kan vi använda den för att söka efter en viss :class:`~django.contrib.auth.models.User` eller för att få tillgång till modellklassen ``User``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a966a69a99bbaa3ecd75fa03a068147:l:sv",
+    "source": {
+      "other": "Several of Django's bundled applications make use of the latter technique. For example, :ref:`the permissions system <topic-authorization>` in Django's authentication framework uses a :class:`~django.contrib.auth.models.Permission` model with a foreign key to :class:`~django.contrib.contenttypes.models.ContentType`; this lets :class:`~django.contrib.auth.models.Permission` represent concepts like \"can add blog entry\" or \"can delete news story\"."
+    },
+    "old": {
+      "other": "Flera av Djangos medföljande appar använder den senare tekniken. Till exempel använder :ref:`behörighetssystemet <topic-authorization>` i Djangos autentiseringsramverk en modell :class:`~django.contrib.auth.models.Permission` med en främmande nyckel till :class:`~django.contrib.contenttypes.models.ContentType`; detta låter :class:`~django.contrib.auth.models.Permission` representera begrepp som \"får lägga till blogginlägg\" eller \"får ta bort nyhetsartikel\"."
+    },
+    "readback": {
+      "other": "Flera av Djangos medföljande appar använder den senare tekniken. Till exempel använder :ref:`behörighetssystemet <topic-authorization>` i Djangos autentiseringsramverk modellen :class:`~django.contrib.auth.models.Permission` med en främmande nyckel till :class:`~django.contrib.contenttypes.models.ContentType`. Det gör att :class:`~django.contrib.auth.models.Permission` kan representera begrepp som ”får lägga till blogginlägg” eller ”får ta bort nyhetsartikel”."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eae03ea38a6dff34737d9874d2bfaa3d:l:sv",
+    "source": {
+      "other": "Takes a variadic number of model classes, and returns a dictionary mapping the model classes to the :class:`~django.contrib.contenttypes.models.ContentType` instances representing them. ``for_concrete_models=False`` allows fetching the :class:`~django.contrib.contenttypes.models.ContentType` of proxy models."
+    },
+    "old": {
+      "other": "Tar ett variabelt antal modellklasser och returnerar en ordbok som mappar modellklasserna till :class:`~django.contrib.contenttypes.models.ContentType`-instanser som representerar dem. ``for_concrete_models=False`` tillåter hämtning av :class:`~django.contrib.contenttypes.models.ContentType` för proxymodeller."
+    },
+    "readback": {
+      "other": "Tar ett variabelt antal modellklasser och returnerar en ordbok som kopplar modellklasserna till de :class:`~django.contrib.contenttypes.models.ContentType`-instanser som representerar dem. Med ``for_concrete_models=False`` kan du hämta :class:`~django.contrib.contenttypes.models.ContentType` för proxymodeller."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7f03d677e7f2a8cb492e56f24b690e7:l:sv",
+    "source": {
+      "other": "Give your model a field that can store primary key values from the models you'll be relating to. For most models, this means a :class:`~django.db.models.PositiveBigIntegerField`. The usual name for this field is \"object_id\"."
+    },
+    "old": {
+      "other": "Ge din modell ett fält som kan lagra primära nyckelvärden från de modeller du kommer att relatera till. För de flesta modeller innebär detta en :class:`~django.db.models.PositiveBigIntegerField`. Det vanliga namnet för detta fält är \"object_id\"."
+    },
+    "readback": {
+      "other": "Ge din modell ett fält som kan lagra primärnyckelvärden från de modeller du ska skapa relationer till. För de flesta modeller innebär detta en :class:`~django.db.models.PositiveBigIntegerField`. Det vanliga namnet för detta fält är \"object_id\"."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7fc4d92afd93b1828cdd324d0bde1b5f:l:sv",
+    "source": {
+      "other": "Likewise, :class:`~django.contrib.contenttypes.fields.GenericForeignKey`\\s do not appear in :class:`~django.forms.ModelForm`\\s."
+    },
+    "old": {
+      "other": "På samma sätt visas inte :class:`~django.contrib.contenttypes.fields.GenericForeignKey`\\s i :class:`~django.forms.ModelForm`\\s."
+    },
+    "readback": {
+      "other": "På samma sätt visas inte :class:`~django.contrib.contenttypes.fields.GenericForeignKey` i :class:`~django.forms.ModelForm`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9eb6b11e69fcd7e9562e23f5445d5b2:l:sv",
+    "source": {
+      "other": "The ``remove()`` call will bulk delete the specified model objects:"
+    },
+    "old": {
+      "other": "Anropet ``remove()`` raderar de angivna modellobjekten i bulk:"
+    },
+    "readback": {
+      "other": "Anropet ``remove()`` raderar de angivna modellobjekten i en enda operation."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8711fac05d4669db59270a0d7924c698:l:sv",
+    "source": {
+      "other": "Just as :class:`~django.contrib.contenttypes.fields.GenericForeignKey` accepts the names of the content-type and object-ID fields as arguments, so too does :class:`~django.contrib.contenttypes.fields.GenericRelation`; if the model which has the generic foreign key is using non-default names for those fields, you must pass the names of the fields when setting up a :class:`.GenericRelation` to it. For example, if the ``TaggedItem`` model referred to above used fields named ``content_type_fk`` and ``object_primary_key`` to create its generic foreign key, then a :class:`.GenericRelation` back to it would need to be defined like so::"
+    },
+    "old": {
+      "other": "Precis som :class:`~django.contrib.contenttypes.fields.GenericForeignKey` accepterar namnen på fälten för innehållstyp och objekt-ID som argument gör :class:`~django.contrib.contenttypes.fields.GenericRelation` det också. Om modellen med den generiska främmande nyckeln använder andra fältnamn än standardnamnen måste du ange fältnamnen när du konfigurerar en :class:`.GenericRelation` till modellen. Om exempelvis modellen ``TaggedItem`` ovan använde fälten ``content_type_fk`` och ``object_primary_key`` för att skapa sin generiska främmande nyckel skulle en :class:`.GenericRelation` tillbaka till den behöva definieras så här::"
+    },
+    "readback": {
+      "other": "Precis som :class:`~django.contrib.contenttypes.fields.GenericForeignKey` accepterar namnen på fälten för innehållstyp och objekt-ID som argument gör även :class:`~django.contrib.contenttypes.fields.GenericRelation` det också. Om modellen med den generiska främmande nyckeln använder andra fältnamn än standardnamnen måste du ange fältnamnen när du konfigurerar en :class:`.GenericRelation` till modellen. Om exempelvis modellen ``TaggedItem`` ovan använde fälten ``content_type_fk`` och ``object_primary_key`` för att skapa sin generiska främmande nyckel skulle en :class:`.GenericRelation` tillbaka till den behöva definieras så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5435be9402752a9b6bbf50744a10d905:l:sv",
+    "source": {
+      "other": "A formset factory, :func:`generic_inlineformset_factory`, for use with :class:`~django.contrib.contenttypes.fields.GenericForeignKey`."
+    },
+    "old": {
+      "other": "En formuläruppsättningsfabrik, :func:`generic_inlineformset_factory`, för användning med :class:`~django.contrib.contenttypes.fields.GenericForeignKey`."
+    },
+    "readback": {
+      "other": "En funktion som skapar formuläruppsättningar, :func:`generic_inlineformset_factory`, för användning med :class:`~django.contrib.contenttypes.fields.GenericForeignKey`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:35bdd5d1d00c1ace65d4fc470b723545:l:sv",
+    "source": {
+      "other": "The :class:`~django.contrib.contenttypes.admin.GenericInlineModelAdmin` class inherits all properties from an :class:`~django.contrib.admin.InlineModelAdmin` class. However, it adds a couple of its own for working with the generic relation:"
+    },
+    "old": {
+      "other": "Klassen :class:`~django.contrib.contenttypes.admin.GenericInlineModelAdmin` ärver alla egenskaper från klassen :class:`~django.contrib.admin.InlineModelAdmin`. Den lägger dock till ett par egna för att arbeta med den generiska relationen:"
+    },
+    "readback": {
+      "other": "Klassen :class:`~django.contrib.contenttypes.admin.GenericInlineModelAdmin` ärver alla egenskaper från klassen :class:`~django.contrib.admin.InlineModelAdmin`. Den lägger dock till ett par egna egenskaper för att arbeta med den generiska relationen:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a40e9e943e91db2d64a0df7430b62d8a:l:sv",
+    "source": {
+      "other": "The name of the :class:`~django.contrib.contenttypes.models.ContentType` foreign key field on the model. Defaults to ``content_type``."
+    },
+    "old": {
+      "other": "Namnet på :class:`~django.contrib.contenttypes.models.ContentType` främmande nyckelfält på modellen. Standardvärdet är ``content_type``."
+    },
+    "readback": {
+      "other": "Namnet på :class:`~django.contrib.contenttypes.models.ContentType`-fält för en främmande nyckel på modellen. Standardvärdet är ``content_type``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e897b85926809ed49a6072082f04fadf:l:sv",
+    "source": {
+      "other": "Django comes with an optional \"flatpages\" application. It lets you store \"flat\" HTML content in a database and handles the management for you via Django's admin interface and a Python API."
+    },
+    "old": {
+      "other": "Django levereras med en valfri \"flatpages\"-app. Den låter dig lagra \"platt\" HTML-innehåll i en databas och hanterar hanteringen åt dig via Djangos admin-gränssnitt och ett Python API."
+    },
+    "readback": {
+      "other": "Django levereras med en valfri \"flatpages\"-app. Den låter dig lagra \"platt\" HTML-innehåll i en databas och sköter hanteringen åt dig via Djangos admin-gränssnitt och ett Python API."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cd0853d70e521dfc983fe11d6d710142:l:sv",
+    "source": {
+      "other": "A flatpage can use a custom template or a default, systemwide flatpage template. It can be associated with one, or multiple, sites."
+    },
+    "old": {
+      "other": "En flatpage kan använda en anpassad mall eller en systemövergripande standardmall. Den kan vara kopplad till en eller flera webbplatser."
+    },
+    "readback": {
+      "other": "En flatpage-sida kan använda en anpassad mall eller en systemövergripande standardmall. Den kan vara kopplad till en eller flera webbplatser."
+    }
   }
 ]
