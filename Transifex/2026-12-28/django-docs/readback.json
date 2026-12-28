@@ -28090,5 +28090,389 @@
     "readback": {
       "other": "För att undvika en SQL-injektionssårbarhet får ``extra_context`` :ref:`inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle specialkoda dem."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32d522587b539ac62d3609c950de0956:l:sv",
+    "source": {
+      "other": "The ``**extra`` kwargs are ``key=value`` pairs that can be interpolated into the ``template`` attribute. To avoid an SQL injection vulnerability, ``extra`` :ref:`must not contain untrusted user input <avoiding-sql-injection-in-query-expressions>` as these values are interpolated into the SQL string rather than passed as query parameters, where the database driver would escape them."
+    },
+    "old": {
+      "other": "De ``**extra`` kwargs är ``key=value`` par som kan interpoleras in i ``template`` attributet. För att undvika en SQL-injektionssårbarhet, ``extra`` :ref:`får inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle escapa dem."
+    },
+    "readback": {
+      "other": "Nyckelordsargumenten ``**extra`` är par av typen ``key=value`` som kan interpoleras in i attributet ``template``. För att undvika en SQL-injektionssårbarhet får ``extra`` :ref:`inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle specialkoda dem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:10dd0e15ab0d428885b468b30903ab92:l:sv",
+    "source": {
+      "other": "Built-in database functions (such as :class:`~django.db.models.functions.Cast`) vary in whether arguments such as ``output_field`` can be supplied as positional arguments or only by keyword. For ``output_field`` and several other cases, the input ultimately reaches ``Func()`` as a keyword argument, so the advice to avoid constructing keyword arguments from untrusted user input applies as equally to these arguments as it does to ``**extra``."
+    },
+    "old": {
+      "other": "Inbyggda databasfunktioner (som :class:`~django.db.models.functions.Cast`) varierar i om argument som ``output_field`` kan skickas som positionsargument eller endast som nyckelordsargument. För ``output_field`` och flera andra fall når indatan slutligen ``Func()`` som ett nyckelordsargument, så rådet att undvika att skapa nyckelordsargument från obetrodd användarindata gäller lika mycket för dessa argument som för ``**extra``."
+    },
+    "readback": {
+      "other": "Inbyggda databasfunktioner (som :class:`~django.db.models.functions.Cast`) skiljer sig åt i fråga om huruvida argument som ``output_field`` kan skickas som positionsargument eller endast som nyckelordsargument. För ``output_field`` och flera andra fall når indatan slutligen ``Func()`` som ett nyckelordsargument. Rådet att undvika att skapa nyckelordsargument från otillförlitlig användarinmatning gäller därför lika mycket för dessa argument som för ``**extra``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d699ed934eb1aae4f24a92c7d9823bbe:l:sv",
+    "source": {
+      "other": "Defaults to ``True`` since most aggregate functions can be used as the source expression in :class:`~django.db.models.expressions.Window`."
+    },
+    "old": {
+      "other": "Standardvärdet är ``True`` eftersom de flesta aggregerade funktioner kan användas som källuttryck i :class:`~django.db.models.expressions.Window`."
+    },
+    "readback": {
+      "other": "Standardvärdet är ``True`` eftersom de flesta aggregeringsfunktioner kan användas som källuttryck i :class:`~django.db.models.expressions.Window`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a30da2b5e959ac7baf9f7fa6c6e580d8:l:sv",
+    "source": {
+      "other": "The ``expressions`` positional arguments can include expressions, transforms of the model field, or the names of model fields. They will be converted to a string and used as the ``expressions`` placeholder within the ``template``."
+    },
+    "old": {
+      "other": "Positionsargumentet ``expressions`` kan innehålla uttryck, transformationer av modellfältet eller namn på modellfält. De konverteras till en sträng och används som platshållaren ``expressions`` i ``template``."
+    },
+    "readback": {
+      "other": "Positionsargumenten i ``expressions`` kan omfatta uttryck, transformationer av modellfält eller namn på modellfält. De konverteras till en sträng och används som platshållaren ``expressions`` i ``template``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:24dc2cb2c642a7fa8b6d0c679d9be819:l:sv",
+    "source": {
+      "other": "The ``**extra`` kwargs are ``key=value`` pairs that can be interpolated into the ``template`` attribute."
+    },
+    "old": {
+      "other": "De ``**extra`` kwargs är ``nyckel=värde``-par som kan interpoleras in i ``template``-attributet."
+    },
+    "readback": {
+      "other": "Nyckelordsargumenten ``**extra`` är par av typen ``key=value`` som kan interpoleras in i attributet ``template``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cfc2a75228a2257d7947617525944f0b:l:sv",
+    "source": {
+      "other": "You can create your own aggregate functions, too. At a minimum, you need to define ``function``, but you can also completely customize the SQL that is generated. Here's a brief example::"
+    },
+    "old": {
+      "other": "Du kan också skapa dina egna aggregerade funktioner. Som ett minimum måste du definiera ``function``, men du kan också helt anpassa den SQL som genereras. Här är ett kort exempel::"
+    },
+    "readback": {
+      "other": "Du kan också skapa egna aggregeringsfunktioner. Som minimum måste du definiera ``function``, men du kan även anpassa den SQL som genereras helt och hållet. Här är ett kort exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c58578052ebcd38ba10250d70d2bb81d:l:sv",
+    "source": {
+      "other": "A ``Value()`` object represents the smallest possible component of an expression: a simple value. When you need to represent the value of an integer, boolean, or string within an expression, you can wrap that value within a ``Value()``."
+    },
+    "old": {
+      "other": "Ett ``Value()``-objekt representerar den minsta möjliga beståndsdelen i ett uttryck, ett enkelt värde. När du behöver representera värdet av ett heltal, ett booleskt värde eller en sträng i ett uttryck kan du kapsla in värdet i ett ``Value()``."
+    },
+    "readback": {
+      "other": "Ett ``Value()``-objekt representerar den minsta möjliga beståndsdelen i ett uttryck, ett enkelt värde. När du behöver representera värdet av ett heltal, ett booleskt värde eller en sträng i ett uttryck kan du kapsla in värdet i ett ``Value()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c54a4608116b1ba4cc35f235e472ad1:l:sv",
+    "source": {
+      "other": "``ExpressionWrapper`` surrounds another expression and provides access to properties, such as :ref:`output_field<output-field>`, that may not be available on other expressions. ``ExpressionWrapper`` is necessary when using arithmetic on ``F()`` expressions with different types as described in :ref:`using-f-with-annotations`."
+    },
+    "old": {
+      "other": "``ExpressionWrapper`` omger ett annat uttryck och ger tillgång till egenskaper, t.ex. :ref:`output_field<output-field>`, som kanske inte är tillgängliga för andra uttryck. ``ExpressionWrapper`` är nödvändig när man använder aritmetik på ``F()``-uttryck med olika typer enligt beskrivningen i :ref:`using-f-with-annotations`."
+    },
+    "readback": {
+      "other": "``ExpressionWrapper`` omsluter ett annat uttryck och ger tillgång till egenskaper, t.ex. :ref:`output_field<output-field>`, som kanske inte är tillgängliga för andra uttryck. ``ExpressionWrapper`` behövs vid aritmetiska operationer på ``F()``-uttryck med olika typer enligt beskrivningen i :ref:`using-f-with-annotations`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d17a78292e3eef23033b1892c259fa1c:l:sv",
+    "source": {
+      "other": "The examples in this section are designed to show how to force Django to execute a subquery. In some cases it may be possible to write an equivalent queryset that performs the same task more clearly or efficiently."
+    },
+    "old": {
+      "other": "Exemplen i detta avsnitt är utformade för att visa hur man tvingar Django att utföra en underfråga. I vissa fall kan det vara möjligt att skriva ett likvärdigt queryset som utför samma uppgift tydligare eller effektivare."
+    },
+    "readback": {
+      "other": "Exemplen i detta avsnitt visar hur man tvingar Django att köra en underfråga. I vissa fall kan det vara möjligt att skriva en likvärdig frågeuppsättning som utför samma uppgift tydligare eller effektivare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19bf4122f0bb70954cf203e818ab84f6:l:sv",
+    "source": {
+      "other": "To prevent a subquery from returning multiple rows, a slice (``[:1]``) of the queryset is used:"
+    },
+    "old": {
+      "other": "För att förhindra att en underfråga returnerar flera rader används en del (``[:1]``) av frågeuppsättningen:"
+    },
+    "readback": {
+      "other": "För att förhindra att en underfråga returnerar flera rader används ett intervall (``[:1]``) av frågeuppsättningen:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7f0aa3277802e95924a85fd51e262692:l:sv",
+    "source": {
+      "other": "(Using :meth:`~.QuerySet.get` instead of a slice would fail because the ``OuterRef`` cannot be resolved until the queryset is used within a ``Subquery``.)"
+    },
+    "old": {
+      "other": "(Att använda :meth:`~.QuerySet.get` i stället för en skivning skulle misslyckas eftersom ``OuterRef`` inte kan lösas upp förrän frågeuppsättningen används i en ``Subquery``.)"
+    },
+    "readback": {
+      "other": "(Att använda :meth:`~.QuerySet.get` i stället för ett intervall skulle misslyckas eftersom ``OuterRef`` inte kan lösas upp förrän frågeuppsättningen används i en ``Subquery``.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1fff6c356295c8a68112b60ad72ce8a9:l:sv",
+    "source": {
+      "other": "Aggregates may be used within a ``Subquery``, but they require a specific combination of :meth:`~.QuerySet.filter`, :meth:`~.QuerySet.values`, and :meth:`~.QuerySet.annotate` to get the subquery grouping correct."
+    },
+    "old": {
+      "other": "Aggregat kan användas i en ``Subquery``, men de kräver en specifik kombination av :meth:`~.QuerySet.filter`, :meth:`~.QuerySet.values` och :meth:`~.QuerySet.annotate` för att grupperingen av subquery ska bli korrekt."
+    },
+    "readback": {
+      "other": "Aggregat kan användas i en ``Subquery``, men de kräver en specifik kombination av :meth:`~.QuerySet.filter`, :meth:`~.QuerySet.values` och :meth:`~.QuerySet.annotate` för att underfrågan ska grupperas korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d2adb6fc4ebc6d7090e523198fcdb0bc:l:sv",
+    "source": {
+      "other": "The initial ``filter(...)`` limits the subquery to the relevant parameters. ``order_by()`` removes the default :attr:`~django.db.models.Options.ordering` (if any) on the ``Comment`` model. ``values('post')`` aggregates comments by ``Post``. Finally, ``annotate(...)`` performs the aggregation. The order in which these queryset methods are applied is important. In this case, since the subquery must be limited to a single column, ``values('total')`` is required."
+    },
+    "old": {
+      "other": "Den inledande ``filter(...)`` begränsar underfrågan till de relevanta parametrarna. ``order_by()`` tar bort standardvärdet för :attr:`~django.db.models.Options.ordering` (om det finns något) på ``Comment``-modellen. ``values('post')`` aggregerar kommentarer efter ``Post``. Slutligen utför ``annotate(...)`` aggregeringen. Ordningen som metoderna för frågeuppsättningen tillämpas i är viktig. Eftersom underfrågan här måste begränsas till en enda kolumn krävs ``values('total')``."
+    },
+    "readback": {
+      "other": "Den inledande ``filter(...)`` begränsar underfrågan till de relevanta parametrarna. ``order_by()`` tar bort standardvärdet för :attr:`~django.db.models.Options.ordering` (om det finns något) på ``Comment``-­modellen. ``values('post')`` aggregerar kommentarer efter ``Post``. Slutligen utför ``annotate(...)`` aggregeringen. Ordningen som metoderna för frågeuppsättningen tillämpas i är viktig. Eftersom underfrågan här måste begränsas till en enda kolumn krävs ``values('total')``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4782d76af612804b31d468a2356e407a:l:sv",
+    "source": {
+      "other": "Sometimes database expressions can't easily express a complex ``WHERE`` clause. In these edge cases, use the ``RawSQL`` expression. For example:"
+    },
+    "old": {
+      "other": "Ibland är det svårt att uttrycka en komplex ``WHERE``-klausul med databasuttryck. Använd då uttrycket ``RawSQL``. Till exempel:"
+    },
+    "readback": {
+      "other": "Ibland är det svårt att uttrycka en komplex ``WHERE``-klausul med databasuttryck. Använd då uttrycket ``RawSQL``. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1ba56caf8d789ec7f145f9b936b84a48:l:sv",
+    "source": {
+      "other": "To protect against `SQL injection attacks <https://en.wikipedia.org/wiki/SQL_injection>`_, you must escape any parameters that the user can control by using ``params``. ``params`` is a required argument to force you to acknowledge that you're not interpolating your SQL with user-provided data."
+    },
+    "old": {
+      "other": "För att skydda mot `SQL injection attacks <https://en.wikipedia.org/wiki/SQL_injection>`_, måste du escapa alla parametrar som användaren kan kontrollera genom att använda ``params``. ``params`` är ett obligatoriskt argument för att tvinga dig att erkänna att du inte interpolerar din SQL med användartillhandahållna data."
+    },
+    "readback": {
+      "other": "För att skydda mot `SQL-injektionsangrepp <https://en.wikipedia.org/wiki/SQL_injection>`_, måste du escapa alla parametrar som användaren kan kontrollera genom att använda ``params``. ``params`` är ett obligatoriskt argument för att säkerställa att du är medveten om att du inte interpolerar användarens data i SQL-koden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fa9963ff4d9eaa399440285ad578ce3d:l:sv",
+    "source": {
+      "other": "You also must not quote placeholders in the SQL string. This example is vulnerable to SQL injection because of the quotes around ``%s``::"
+    },
+    "old": {
+      "other": "Du får inte heller använda citattecken för platshållare i SQL-strängen. Det här exemplet är sårbart för SQL-injektion på grund av citaten runt ``%s``::"
+    },
+    "readback": {
+      "other": "Du får inte heller sätta platshållare inom citattecken i SQL-strängen. Det här exemplet är sårbart för SQL-injektion på grund av citattecknen runt ``%s``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1961e8bdc5de05a079387af94a05f2f:l:sv",
+    "source": {
+      "other": "Window functions provide a way to apply functions on partitions. Unlike a normal aggregation function which computes a final result for each set defined by the group by, window functions operate on :ref:`frames <window-frames>` and partitions, and compute the result for each row."
+    },
+    "old": {
+      "other": "Fönsterfunktioner är ett sätt att tillämpa funktioner på partitioner. Till skillnad från en vanlig aggregeringsfunktion som beräknar ett slutresultat för varje uppsättning som definieras av group by, arbetar fönsterfunktioner med :ref:`ramar <window-frames>` och partitioner och beräknar resultatet för varje rad."
+    },
+    "readback": {
+      "other": "Fönsterfunktioner gör det möjligt att tillämpa funktioner på partitioner. Till skillnad från en vanlig aggregeringsfunktion som beräknar ett slutresultat för varje uppsättning som definieras av group by arbetar fönsterfunktioner med :ref:`ramar <window-frames>` och partitioner och beräknar resultatet för varje rad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8b2b4defdc95c5a6ee54e9fb95d230cf:l:sv",
+    "source": {
+      "other": "The ``order_by`` argument accepts an expression on which you can call :meth:`~django.db.models.Expression.asc` and :meth:`~django.db.models.Expression.desc`, a string of a field name (with an optional ``\"-\"`` prefix which indicates descending order), or a tuple or list of strings and/or expressions. The ordering controls the order in which the expression is applied. For example, if you sum over the rows in a partition, the first result is the value of the first row, the second is the sum of first and second row."
+    },
+    "old": {
+      "other": "Argumentet ``order_by`` accepterar ett uttryck som du kan anropa :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc`, en sträng med ett fältnamn (med ett valfritt prefix ``\"-\"`` som anger fallande ordning), eller en tupel eller lista med strängar och/eller uttryck. Ordningsföljden styr i vilken ordning uttrycket tillämpas. Om du t.ex. summerar över raderna i en partition är det första resultatet värdet på den första raden, det andra är summan av den första och den andra raden."
+    },
+    "readback": {
+      "other": "Argumentet ``order_by`` accepterar ett uttryck som du kan anropa :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc` på, en sträng med ett fältnamn (med ett valfritt prefix ``\"-\"`` som anger fallande ordning), eller en tupel eller lista med strängar och/eller uttryck. Ordningsföljden styr i vilken ordning uttrycket tillämpas. Om du till exempel summerar över raderna i en partition är det första resultatet värdet på den första raden och det andra summan av den första och den andra raden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:81261e3f428b154359ee92d34c1eeb66:l:sv",
+    "source": {
+      "other": "You may want to apply multiple expressions over the same window, i.e., the same partition and frame. For example, you could modify the previous example to also include the best and worst rating in each movie's group (same studio, genre, and release year) by using three window functions in the same query. The partition and ordering from the previous example is extracted into a dictionary to reduce repetition:"
+    },
+    "old": {
+      "other": "Du kanske vill använda flera uttryck över samma fönster, dvs. samma partition och ram. Du kan exempelvis ändra det föregående exemplet så att det även inkluderar det bästa och sämsta betyget i varje filmgrupp (samma studio, genre och utgivningsår) genom att använda tre fönsterfunktioner i samma fråga. Partitionen och ordningen från föregående exempel samlas i en ordbok för att minska upprepning:"
+    },
+    "readback": {
+      "other": "Du kanske vill använda flera uttryck över samma fönster, det vill säga samma partition och ram. Du kan exempelvis ändra det föregående exemplet så att det även inkluderar det bästa och sämsta betyget i varje filmgrupp (samma studio, genre och utgivningsår) genom att använda tre fönsterfunktioner i samma fråga. Partitionen och ordningen från föregående exempel samlas i en ordbok för att minska upprepning:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:af6129d91ad6695680da90d1bfa7d196:l:sv",
+    "source": {
+      "other": "Among Django's built-in database backends, MySQL, PostgreSQL, and Oracle support window expressions. Support for different window expression features varies among the different databases. For example, the options in :meth:`~django.db.models.Expression.asc` and :meth:`~django.db.models.Expression.desc` may not be supported. Consult the documentation for your database as needed."
+    },
+    "old": {
+      "other": "Bland Djangos inbyggda databasbakändar stöder MySQL, PostgreSQL och Oracle fönsteruttryck. Stödet för olika funktioner i fönsteruttryck varierar mellan databaserna. Alternativen i :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc` kanske exempelvis inte stöds. Se vid behov databasens dokumentation."
+    },
+    "readback": {
+      "other": "Bland Djangos inbyggda databasbakändar stöder MySQL, PostgreSQL och Oracle fönsteruttryck. Stödet för olika funktioner i fönsteruttryck varierar mellan databaserna. Alternativen i :meth:`~django.db.models.Expression.asc` och :meth:`~django.db.models.Expression.desc` kanske exempelvis inte stöds. Se vid behov databasens dokumentation."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:46c76cd9f857396ec13ce2ccd70fcc04:l:sv",
+    "source": {
+      "other": "PostgreSQL has limited support for ``ValueRange`` and only supports use of the standard start and end points, such as ``CURRENT ROW`` and ``UNBOUNDED FOLLOWING``."
+    },
+    "old": {
+      "other": "PostgreSQL har begränsat stöd för ``ValueRange`` och stöder endast användning av standardstart- och slutpunkter, såsom ``CURRENT ROW`` och ``UNBOUNDED FOLLOWING``."
+    },
+    "readback": {
+      "other": "PostgreSQL har begränsat stöd för ``ValueRange`` och stöder endast användning av standardvärden för start- och slutpunkter, såsom ``CURRENT ROW`` och ``UNBOUNDED FOLLOWING``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e9d09f129bac8f4deb3b0fa0cdf3ab2:l:sv",
+    "source": {
+      "other": "Frames narrow the rows that are used for computing the result. They shift from some start point to some specified end point. Frames can be used with and without partitions, but it's often a good idea to specify an ordering of the window to ensure a deterministic result. In a frame, a peer in a frame is a row with an equivalent value, or all rows if an ordering clause isn't present."
+    },
+    "old": {
+      "other": "Ramar begränsar de rader som används för att beräkna resultatet. De sträcker sig från en startpunkt till en angiven slutpunkt. Ramar kan användas med och utan partitioner, men det är ofta klokt att ange en ordning för fönstret för att säkerställa ett deterministiskt resultat. I en ram är en jämbördig rad en rad med ett likvärdigt värde, eller vilken rad som helst om en ordningsklausul saknas."
+    },
+    "readback": {
+      "other": "Ramar begränsar de rader som används för att beräkna resultatet. De sträcker sig från en startpunkt till en angiven slutpunkt. Ramar kan användas med och utan partitioner, men det är ofta klokt att ange en ordning för fönstret för att säkerställa ett deterministiskt resultat. I en ram är en likvärdig rad en rad med samma värde, eller vilken rad som helst om en ordningsklausul saknas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e43d012879fcb746c19a4e698e8b98c7:l:sv",
+    "source": {
+      "other": "If a movie's \"peers\" are described as movies released by the same studio in the same genre in the same year, this ``RowRange`` example annotates each movie with the average rating of a movie's two prior and two following peers:"
+    },
+    "old": {
+      "other": "Om en films ”jämbördiga” filmer är filmer som släppts av samma studio i samma genre under samma år, annoterar detta ``RowRange``-exempel varje film med genomsnittsbetyget för dess två föregående och två efterföljande jämbördiga filmer:"
+    },
+    "readback": {
+      "other": "Om en films ”likvärdiga” filmer är filmer som släppts av samma studio i samma genre under samma år, annoterar detta ``RowRange``-exempel varje film med genomsnittsbetyget för dess två föregående och två efterföljande likvärdiga filmer:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee99d3acd0c7fff526c6377b1967f928:l:sv",
+    "source": {
+      "other": "When a query expression wraps another expression, it is responsible for calling the appropriate methods on the wrapped expression."
+    },
+    "old": {
+      "other": "När ett frågeuttryck omsluter ett annat uttryck är det ansvarigt för att anropa lämpliga metoder för det omslutna uttrycket."
+    },
+    "readback": {
+      "other": "När ett frågeuttryck omsluter ett annat uttryck ansvarar det för att anropa lämpliga metoder för det omslutna uttrycket."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d89e4fe8fb0a16b50451308fb1a31f9:l:sv",
+    "source": {
+      "other": "Tells Django that this expression contains a set-returning function, enforcing subquery evaluation. It's used, for example, to allow some Postgres set-returning functions (e.g. ``JSONB_PATH_QUERY``, ``UNNEST``, etc.) to skip optimization and be properly evaluated when annotations spawn rows themselves. Defaults to ``False``."
+    },
+    "old": {
+      "other": "Talar om för Django att detta uttryck innehåller en mängdreturnerande funktion, vilket tvingar fram utvärdering av underfrågor. Det används exempelvis för att låta vissa mängdreturnerande Postgres-funktioner (t.ex. ``JSONB_PATH_QUERY`` och ``UNNEST``) hoppa över optimering och utvärderas korrekt när annoteringar själva skapar rader. Standardvärdet är ``False``."
+    },
+    "readback": {
+      "other": "Talar om för Django att detta uttryck innehåller en funktion som returnerar en mängd, vilket tvingar fram utvärdering av underfrågor. Det används exempelvis för att låta vissa Postgres-funktioner som returnerar mängder (t.ex. ``JSONB_PATH_QUERY`` och ``UNNEST``) hoppa över optimering och utvärderas korrekt när annoteringar själva skapar rader. Standardvärdet är ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f4d7ace9367252ff9ef3c533063335d0:l:sv",
+    "source": {
+      "other": "``change_map`` is a dictionary mapping old aliases to new aliases."
+    },
+    "old": {
+      "other": "``change_map`` är en ordlista som mappar gamla alias till nya alias."
+    },
+    "readback": {
+      "other": "``change_map`` är en ordbok som mappar gamla alias till nya alias."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dc4addd64aea1382232e4fadf2eb2a9a:l:sv",
+    "source": {
+      "other": "Responsible for returning the list of columns referenced by this expression. ``get_group_by_cols()`` should be called on any nested expressions. ``F()`` objects, in particular, hold a reference to a column."
+    },
+    "old": {
+      "other": "Ansvarar för att returnera listan över kolumner som detta uttryck hänvisar till. ``get_group_by_cols()`` bör anropas för alla nästlade uttryck. I synnerhet innehåller ``F()``-objekt en hänvisning till en kolumn."
+    },
+    "readback": {
+      "other": "Ansvarar för att returnera listan över kolumner som detta uttryck hänvisar till. ``get_group_by_cols()`` bör anropas för alla nästlade uttryck. I synnerhet innehåller ``F()``-objekt en hänvisning till en kolumn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e4e315d2338d812a41f10729527bddc1:l:sv",
+    "source": {
+      "other": "You can write your own query expression classes that use, and can integrate with, other query expressions. Let's step through an example by writing an implementation of the ``COALESCE`` SQL function, without using the built-in :ref:`Func() expressions <func-expressions>`."
+    },
+    "old": {
+      "other": "Du kan skriva egna klasser för frågeuttryck som använder och kan integreras med andra frågeuttryck. Vi går igenom ett exempel genom att implementera SQL-funktionen ``COALESCE`` utan att använda de inbyggda :ref:`Func()-uttrycken <func-expressions>`."
+    },
+    "readback": {
+      "other": "Du kan skriva egna klasser för frågeuttryck som använder och kan integreras med andra frågeuttryck. Vi går igenom ett exempel genom att implementera SQL-funktionen ``COALESCE`` utan att använda de inbyggda :ref:`Func()-uttrycken <func-expressions>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:93524f8e559e9f3fc4307b6ab3f7df6b:l:sv",
+    "source": {
+      "other": "We do some basic validation on the parameters, including requiring at least 2 columns or values, and ensuring they are expressions. We are requiring :ref:`output_field<output-field>` here so that Django knows what kind of model field to assign the eventual result to."
+    },
+    "old": {
+      "other": "Vi gör en del grundläggande validering av parametrarna, inklusive att kräva minst 2 kolumner eller värden och säkerställa att de är uttryck. Vi kräver :ref:`output_field<output-field>` här så att Django vet vilken typ av modellfält som ska tilldelas det slutliga resultatet."
+    },
+    "readback": {
+      "other": "Vi gör en del grundläggande validering av parametrarna, bland annat genom att kräva minst två kolumner eller värden och säkerställa att de är uttryck. Vi kräver :ref:`output_field<output-field>` här så att Django vet vilken typ av modellfält som ska tilldelas det slutliga resultatet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:950d2815f1f345c5913d3bcd644d55b2:l:sv",
+    "source": {
+      "other": "``as_sql()`` methods can support custom keyword arguments, allowing ``as_vendorname()`` methods to override data used to generate the SQL string. Using ``as_sql()`` keyword arguments for customization is preferable to mutating ``self`` within ``as_vendorname()`` methods as the latter can lead to errors when running on different database backends. If your class relies on class attributes to define data, consider allowing overrides in your ``as_sql()`` method."
+    },
+    "old": {
+      "other": "Metoderna ``as_sql()`` kan stödja anpassade nyckelordsargument, så att metoderna ``as_vendorname()`` kan åsidosätta data som används för att generera SQL-strängen. För anpassningar är nyckelordsargument till ``as_sql()`` att föredra framför att ändra ``self`` i metoderna ``as_vendorname()``, eftersom det senare kan orsaka fel med olika databasbakändar. Om klassen använder klassattribut för att definiera data kan du överväga att tillåta åsidosättningar i metoden ``as_sql()``."
+    },
+    "readback": {
+      "other": "Metoderna ``as_sql()`` kan stödja anpassade nyckelordsargument, så att metoderna ``as_vendorname()`` kan åsidosätta data som används för att generera SQL-strängen. För anpassningar är nyckelordsargument till ``as_sql()`` att föredra framför att ändra ``self`` i metoderna ``as_vendorname()``, eftersom det senare kan orsaka fel med olika databasbakändar. Om klassen använder klassattribut för att definiera data kan du överväga att tillåta åsidosättningar i metoden ``as_sql()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4271467d3f778f0f6a7df5f9ac562460:l:sv",
+    "source": {
+      "other": "If you're using a database backend that uses a different SQL syntax for a certain function, you can add support for it by monkey patching a new method onto the function's class."
+    },
+    "old": {
+      "other": "Om du använder en databasbackend som använder en annan SQL-syntax för en viss funktion kan du lägga till stöd för den genom att apa till en ny metod till funktionens klass."
+    },
+    "readback": {
+      "other": "Om du använder en databasbakände som använder en annan SQL-syntax för en viss funktion kan du lägga till stöd för den genom att dynamiskt lägga till en ny metod i funktionens klass."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e02c5cac36ed7928c0249a3f63bf7906:l:sv",
+    "source": {
+      "other": "For user projects wishing to patch the backend that they're using, this code should live in an :meth:`AppConfig.ready()<django.apps.AppConfig.ready>` method."
+    },
+    "old": {
+      "other": "För användarprojekt som vill patcha den backend som de använder bör den här koden finnas i en :meth:`AppConfig.ready()<django.apps.AppConfig.ready>`-metod."
+    },
+    "readback": {
+      "other": "För användarprojekt som vill ändra den bakände de använder bör den här koden finnas i en :meth:`AppConfig.ready()<django.apps.AppConfig.ready>`-metod."
+    }
   }
 ]
