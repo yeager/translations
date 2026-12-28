@@ -23,7 +23,7 @@ barometer-preferences-glide-description = Låt graferna rulla när nya värden k
 barometer-preferences-bits = Nätverkshastighet i bitar
 barometer-preferences-bits-description = Visa Mbit/s i stället för MB/s
 barometer-preferences-share = Andel av hela processorn
-barometer-preferences-share-description = Visa processernas användning av alla kärnor i stället för en
+barometer-preferences-share-description = Visa processens andel av den sammanlagda kapaciteten hos alla kärnor i stället för en kärna
 barometer-preferences-virtual = Virtuella enheter
 barometer-preferences-virtual-description = Loop-enheter, bryggor och andra virtuella diskar och nätverk
 
@@ -112,11 +112,11 @@ barometer-details-command-line = Kommandorad
 barometer-details-program = Program
 barometer-details-folder = Arbetsmapp
 barometer-details-started = { $date }, för { $duration } sedan
-barometer-details-parent = Förälder
+barometer-details-parent = Överordnad process
 barometer-details-parent-named = { $name } ({ $pid })
 barometer-details-open-files = Öppna filer
 barometer-details-runs-in = Körs i
-barometer-details-cgroup = Kontrollgrupp
+barometer-details-cgroup = Kontrollgrupp (cgroup)
 barometer-details-resident = Minne i RAM
 barometer-details-private = Privat
 barometer-details-mapped = Mappade filer
@@ -130,7 +130,7 @@ barometer-details-state-sleeping = Sover
 barometer-details-state-waiting = Väntar på en enhet
 barometer-details-state-paused = Pausad
 barometer-details-state-traced = Spåras
-barometer-details-state-zombie = Avslutad, väntar på föräldern
+barometer-details-state-zombie = Avslutad, väntar på den överordnade processen
 barometer-details-state-idle = Inaktiv
 barometer-close = Stäng
 
@@ -145,7 +145,7 @@ barometer-priority-normal = Normal
 barometer-priority-low = Låg
 barometer-priority-lowest = Lägst
 barometer-priority-niceness = Nice-värde
-barometer-priority-range = Nice-värde från −20, högst prioritet, till 19, lägst.
+barometer-priority-range = Nice-värdet går från −20 (högst prioritet) till 19 (lägst prioritet).
 barometer-cancel = Avbryt
 barometer-priority-change = Ändra
 
@@ -234,7 +234,7 @@ barometer-swap-ratio = Komprimeringsgrad
 
 barometer-gpu-integrated = Integrerad grafik
 barometer-gpu-usage = Användning
-barometer-gpu-engines = Videomotorer
+barometer-gpu-engines = Videoenheter
 barometer-gpu-power = Effekt
 barometer-gpu-clock = Klockfrekvens
 barometer-gpu-memory-clock = Minnesfrekvens
@@ -277,7 +277,7 @@ barometer-drive-kind = Typ
 barometer-drive-device = Enhet
 barometer-drive-capacity = Kapacitet
 barometer-drive-mounted = Monterad på
-barometer-drive-removable = Flyttbar
+barometer-drive-removable = Löstagbar
 barometer-drive-read-only = Skrivskyddad
 
 ## Networks
@@ -326,6 +326,6 @@ barometer-battery-status = Status
 barometer-battery-plugged-in = Anslutet
 barometer-battery-energy = Energi
 barometer-battery-energy-full = Full laddning
-barometer-battery-energy-design = Konstruktionskapacitet
+barometer-battery-energy-design = Nominell kapacitet
 barometer-battery-voltage = Spänning
 barometer-battery-technology = Teknik

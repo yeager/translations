@@ -201,3 +201,5 @@ Magpies 169 poster har jämförts rad för rad. Bland annat förtydligades spår
 Easels katalog har jämförts rad för rad. Blandningslägena Raster och Efterbelys med färg har justerats med stöd av [Adobes svenska dokumentation](https://helpx.adobe.com/se/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html). Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Mailmans huvudvy, skrivvy, inställningar och skrivbordstexter har jämförts med engelskan. Bland annat förtydligades avsändargranskning och meddelandehantering. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Barometers katalog har jämförts rad för rad. Processrelationer, prioritet och löstagbara diskar har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
