@@ -90,3 +90,7 @@ Stavningskandidater för följddeltan granskade: OGC, GeoJSON, GML, WFS, OpenAPI
 DigiAgriApp QGIS: 11 uppdaterade, 2 redan likalydande. Samtliga 13 poster exakt återlästa i serverfilen.
 
 DigiAgriApp webbplats: 18 rättningar och presentation: 1 uppdaterad, 3 redan likalydande. Samtliga följdposter återlästa exakt. l10n-lint godkände ARB och TS, lrelease6 kompilerade 135 QGIS-poster. TS-formatjämförelse gav inga avvikelser.
+
+GRASS: 7 huvudposter följdrättade, 6 uppdaterade och 1 likalydande. 14 versionsposter redan likalydande i 8.5/8.6. PostGIS: 12 uppdaterade. Samtliga följdposter återlästa exakt. msgfmt och l10n-lint godkände.
+
+DigiAgriApp: ett formaterat procenttecken återställt och verifierat. OSGeoLive: MapCache RST-länk uppdaterad och verifierad. Sponsor-URL fanns redan korrekt i den länkade komponenten.
