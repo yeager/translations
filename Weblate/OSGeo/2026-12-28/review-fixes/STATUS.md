@@ -108,3 +108,5 @@ OSGeoLive presentation: 26 rättningar av språk, produktnamn och logotypidentif
 OSGeoLive sponsors och sponsors_osgeo: 23 ändrade måltexter återlästa i redigeraren, inklusive återställda personnamn, kontouppgifter och tekniska identifierare. Källans contributors.csv och translators.csv användes för namnkontroll. Deltan klarade msgfmt och l10n-lint (0 fel, 4 varningar om bland annat identiska namn). Filimport gav 524, därför sparades rättningarna enskilt. Hela katalogerna finns i sponsors-followup.
 
 OSGeoLive copyright: 13 måltexter korrigerade och återlästa i redigeraren. Licenshänvisningar och bildsubstitutioner bevarade. msgfmt och l10n-lint godkände delta och helfil.
+
+OSGeoLive: åtta tekniska rättningar i GeoServer, GeoExt, MapServer, OpenLayers och pygeoapi återlästa i redigeraren. Datakällor, objekttabeller, RST-länkar och kodidentifierare korrigerade. msgfmt och l10n-lint godkände deltan och helfiler med 0 fel.
