@@ -10,3 +10,4 @@ settings-accounts-kept =
        *[other] { $count } objekt sparade, resten hämtas när objekten öppnas
     }
 settings-accounts-apple-note = Använd lösenordet för ditt Apple-konto. Appspecifika lösenord fungerar inte här. Apple visar sedan en kod på din iPhone, iPad eller Mac.
+settings-accounts-finish-in-browser = Slutför inloggningen med { $provider } i webbläsaren. Luft ser aldrig ditt lösenord.

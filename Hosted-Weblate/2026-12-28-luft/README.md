@@ -113,3 +113,5 @@ Phosphor har fått en extra kontextgranskning mot tilläggets inställningar och
 Stavningskontrollens 874 träffar (407 unika) omfattar även namn och tekniska termer. Kontextgranskning rättade bland annat pekskärmsfältet, musstyrning och avregistrering. Se corrections.ftl i devices och personalization samt additions.ftl i mailman.
 
 Webbplatsens texter har jämförts med engelskan igen. Formuleringar om uppdateringar, öppningsdialoger och TPM har förtydligats i home-web/corrections.ftl. De senaste rättningarna är inte verifierade i Babblebird.
+
+En jämförelse av tal och textlängder ledde till att obelagda tillägg om säkerhetsnycklarnas tidsgräns och kontoinloggning togs bort. Meet Lufts krypteringsråd anpassades också till källtexten.
