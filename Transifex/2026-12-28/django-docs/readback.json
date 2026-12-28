@@ -54310,5 +54310,245 @@
     "readback": {
       "other": "Djangos klass :class:`TestCase` är en vanligare använd underklass till ``TransactionTestCase`` som använder databasens transaktioner för att snabbare återställa databasen till ett känt tillstånd efter varje test. Det innebär dock att vissa databaserbeteenden inte kan testas i en Django-klass av typen ``TestCase``. Du kan till exempel inte kontrollera att ett kodblock körs i en transaktion, vilket krävs när du använder :meth:`~django.db.models.query.QuerySet.select_for_update`. Använd då ``TransactionTestCase``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7bb55261205684677b6213b2dd066e85:l:sv",
+    "source": {
+      "other": "Fixture loading"
+    },
+    "old": {
+      "other": "Läs in fixtures"
+    },
+    "readback": {
+      "other": "Läs in testdata"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f88465c643e1a63727e54daba4bf6191:l:sv",
+    "source": {
+      "other": "During ``setUpClass()``, all the named fixtures are installed. In this example, Django will install any JSON fixture named ``mammals``, followed by any fixture named ``birds``. See the :ref:`fixtures-explanation` topic for more details on defining and installing fixtures."
+    },
+    "old": {
+      "other": "Alla namngivna fixtures läses in under ``setUpClass()``. I det här exemplet läser Django först in alla JSON-fixtures med namnet ``mammals`` och sedan alla fixtures med namnet ``birds``. Mer information om hur du definierar och läser in fixtures finns i avsnittet :ref:`fixtures-explanation`."
+    },
+    "readback": {
+      "other": "Alla namngivna testdatafiler läses in under ``setUpClass()``. I det här exemplet läser Django först in alla JSON-filer med namnet ``mammals`` och sedan alla testdatafiler med namnet ``birds``. Mer information om hur du definierar och läser in testdatafiler finns i avsnittet :ref:`fixtures-explanation`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:650fbd17fba69108df81507538f8b02e:l:sv",
+    "source": {
+      "other": "Django sets up a test database corresponding to every database that is defined in the :setting:`DATABASES` definition in your settings and referred to by at least one test through ``databases``."
+    },
+    "old": {
+      "other": "Django skapar en testdatabas som motsvarar varje databas som definieras i :setting:`DATABASES`-definitionen i dina inställningar och som minst ett test hänvisar till via ``databaser``."
+    },
+    "readback": {
+      "other": "Django skapar en testdatabas som motsvarar varje databas som definieras i :setting:`DATABASES` och som minst ett test hänvisar till via ``databases``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bc8902e476767b809a69a3693a17aabe:l:sv",
+    "source": {
+      "other": "Queries against databases not in ``databases`` will give assertion errors to prevent state leaking between tests."
+    },
+    "old": {
+      "other": "Frågor mot databaser som inte anges i ``databases`` ger ett kontrollfel. På så sätt förhindras att tillstånd läcker mellan tester."
+    },
+    "readback": {
+      "other": "Frågor mot databaser som inte anges i ``databases`` ger ett kontrollfel. På så sätt förhindras att tillstånd läcker mellan tester."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40f60648b47e60bcedf6009ce6656af4:l:sv",
+    "source": {
+      "other": "By default, only the ``default`` database will be wrapped in a transaction during a ``TestCase``'s execution and attempts to query other databases will result in assertion errors to prevent state leaking between tests."
+    },
+    "old": {
+      "other": "Som standard kommer endast ``default``-databasen att omslutas av en transaktion under exekveringen av ett ``TestCase`` och försök att fråga andra databaser kommer att resultera i assertionfel för att förhindra att tillstånd läcker mellan tester."
+    },
+    "readback": {
+      "other": "Som standard omsluts endast databasen ``default`` av en transaktion när ett ``TestCase`` körs. Försök att fråga andra databaser ger kontrollfel för att förhindra att tillstånd läcker mellan tester."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:17fdfe8f070c6dbb32cf8178076aaa07:l:sv",
+    "source": {
+      "other": "Use the ``databases`` class attribute on the test class to request transaction wrapping against non-``default`` databases."
+    },
+    "old": {
+      "other": "Använd klassattributet ``databases`` på testklassen för att begära transaktionsomslag mot databaser som inte är ``default``."
+    },
+    "readback": {
+      "other": "Använd klassattributet ``databases`` på testklassen för att även använda transaktioner för andra databaser än ``default``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2cf756f29d12b53a10696c843cab8047:l:sv",
+    "source": {
+      "other": "We do not recommend altering the :setting:`DATABASES` setting. Altering the :setting:`CACHES` setting is possible, but a bit tricky if you are using internals that make using of caching, like :mod:`django.contrib.sessions`. For example, you will have to reinitialize the session backend in a test that uses cached sessions and overrides :setting:`CACHES`."
+    },
+    "old": {
+      "other": "Vi rekommenderar inte att du ändrar inställningen :setting:`DATABASES`. Det är möjligt att ändra inställningen :setting:`CACHES`, men det är lite knepigt om du använder interna funktioner som använder cachelagring, som :mod:`django.contrib.sessions`. Du måste till exempel initiera sessionsbackend på nytt i ett test som använder cachade sessioner och åsidosätter :setting:`CACHES`."
+    },
+    "readback": {
+      "other": "Vi rekommenderar inte att du ändrar inställningen :setting:`DATABASES`. Det går att ändra :setting:`CACHES`, men det är lite knepigt om du använder interna funktioner som utnyttjar cachning, till exempel :mod:`django.contrib.sessions`. Du måste till exempel initiera sessionsbackend på nytt i ett test som använder cachade sessioner och åsidosätter :setting:`CACHES`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d07db9b72971803161886f147f120d80:l:sv",
+    "source": {
+      "other": "Storages configuration"
+    },
+    "old": {
+      "other": "Konfiguration av lagring"
+    },
+    "readback": {
+      "other": "Lagringskonfiguration"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f05f232c2495141bcf4f201a500d6e8:l:sv",
+    "source": {
+      "other": "Registers the models defined within a wrapped context into their own isolated :attr:`~django.apps.apps` registry. This functionality is useful when creating model classes for tests, as the classes will be cleanly deleted afterward, and there is no risk of name collisions."
+    },
+    "old": {
+      "other": "Registrerar modeller som definieras i ett omslutet sammanhang i ett eget isolerat :attr:`~django.apps.apps`-register. Funktionen är användbar när du skapar modellklasser för tester. Klasserna tas sedan bort utan att kollidera med andra namn."
+    },
+    "readback": {
+      "other": "Registrerar modeller som definieras i ett omslutet sammanhang i ett eget isolerat :attr:`~django.apps.apps`-register. Funktionen är användbar när du skapar modellklasser för tester. Klasserna tas sedan bort utan risk för namnkonflikter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5ef796aa7a1dcddd5fcd83e231f3e969:l:sv",
+    "source": {
+      "other": "As Python's normal :class:`unittest.TestCase` class implements assertion methods such as :meth:`~unittest.TestCase.assertTrue` and :meth:`~unittest.TestCase.assertEqual`, Django's custom :class:`TestCase` class provides a number of custom assertion methods that are useful for testing web applications:"
+    },
+    "old": {
+      "other": "Precis som Pythons normala klass :class:`unittest.TestCase` implementerar assertion-metoder som :meth:`~unittest.TestCase.assertTrue` och :meth:`~unittest.TestCase.assertEqual`, tillhandahåller Djangos anpassade klass :class:`TestCase` ett antal anpassade assertion-metoder som är användbara för att testa webbappar:"
+    },
+    "readback": {
+      "other": "Precis som Pythons vanliga klass :class:`unittest.TestCase` har kontrollmetoder som :meth:`~unittest.TestCase.assertTrue` och :meth:`~unittest.TestCase.assertEqual` har Djangos anpassade klass :class:`TestCase` flera egna kontrollmetoder för testning av webbappar:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f40ce1616d66c2b11a841ecd2c3d29d6:l:sv",
+    "source": {
+      "other": "a dictionary mapping valid inputs to their expected cleaned values."
+    },
+    "old": {
+      "other": "en ordlista som kopplar giltiga indata till de förväntade rensade värdena."
+    },
+    "readback": {
+      "other": "en ordlista som kopplar giltiga indata till de förväntade validerade värdena."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:81cd11f6387b11d782234e2809b13f88:l:sv",
+    "source": {
+      "other": "the expected clean output for inputs in ``empty_values``."
+    },
+    "old": {
+      "other": "förväntade rensade utdata för indata i ``empty_values``."
+    },
+    "readback": {
+      "other": "förväntade validerade utdata för indata i ``empty_values``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:075b2d69c88721313164c4bb92e51e49:l:sv",
+    "source": {
+      "other": "Asserts that the strings ``xml1`` and ``xml2`` are equal. The comparison is based on XML semantics. Similarly to :meth:`~SimpleTestCase.assertHTMLEqual`, the comparison is made on parsed content, hence only semantic differences are considered, not syntax differences. When invalid XML is passed in any parameter, an ``AssertionError`` is always raised, even if both strings are identical."
+    },
+    "old": {
+      "other": "Påstår att strängarna ``xml1`` och ``xml2`` är lika. Jämförelsen baseras på XML-semantik. På samma sätt som :meth:`~SimpleTestCase.assertHTMLEqual`, görs jämförelsen på parsat innehåll, vilket innebär att endast semantiska skillnader beaktas, inte syntaxskillnader. När ogiltig XML skickas i någon parameter, uppstår alltid ett ``AssertionError``, även om båda strängarna är identiska."
+    },
+    "readback": {
+      "other": "Kontrollerar att strängarna ``xml1`` och ``xml2`` är lika. Jämförelsen bygger på XML-semantik. Precis som i :meth:`~SimpleTestCase.assertHTMLEqual` jämförs det tolkade innehållet, så bara semantiska skillnader räknas. Om någon parameter innehåller ogiltig XML utlöses alltid ``AssertionError``, även om strängarna är identiska."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1f87806d59204299e80afe54e4296891:l:sv",
+    "source": {
+      "other": "Asserts that a queryset ``qs`` matches a particular iterable of values ``values``."
+    },
+    "old": {
+      "other": "Kontrollerar att frågeuppsättningen ``qs`` motsvarar den angivna itererbara samlingen av värden ``values``."
+    },
+    "readback": {
+      "other": "Kontrollerar att frågeuppsättningen ``qs`` motsvarar den angivna itererbara samlingen av värden ``values``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ec24018243299cee06a89322a8d00fa:l:sv",
+    "source": {
+      "other": "The decorators use a string identifier to describe database features. This string corresponds to attributes of the database connection features class. See :source:`django.db.backends.base.features.BaseDatabaseFeatures class <django/db/backends/base/features.py>` for a full list of database features that can be used as a basis for skipping tests."
+    },
+    "old": {
+      "other": "Dekoratorerna använder en strängidentifierare för att beskriva databasfunktioner. Strängen motsvarar attribut i klassen för databasanslutningens funktioner. En fullständig lista över funktioner som kan användas för att hoppa över tester finns i :source:`klassen django.db.backends.base.features.BaseDatabaseFeatures <django/db/backends/base/features.py>`."
+    },
+    "readback": {
+      "other": "Dekoratorerna använder en strängidentifierare för att beskriva databasfunktioner. Strängen motsvarar ett attribut i klassen för databasanslutningens funktioner. En fullständig lista över funktioner som kan användas för att hoppa över tester finns i :source:`klassen django.db.backends.base.features.BaseDatabaseFeatures <django/db/backends/base/features.py>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:website-strings:s:d31196fb59c28704c6b3b293d1be5352:l:sv",
+    "source": {
+      "other": "Search %s documentation"
+    },
+    "old": {
+      "other": "Sök i dokumentationen för %s"
+    },
+    "readback": {
+      "other": "Sök i dokumentationen för %s"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:website-strings:s:cbe4e12647490563e5bdc925a73bec03:l:sv",
+    "source": {
+      "other": "How-to guides"
+    },
+    "old": {
+      "other": "Hur man gör-guider"
+    },
+    "readback": {
+      "other": "Praktiska guider"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:website-strings:s:df572eaccd4e93146de1d9479ae8e3f5:l:sv",
+    "source": {
+      "other": "Handy when looking for specific information."
+    },
+    "old": {
+      "other": "Praktiskt när du letar efter viss information."
+    },
+    "readback": {
+      "other": "Praktiskt när du letar efter viss information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:website-strings:s:a3050ed8f719dc351ba85fcca3bf24c6:l:sv",
+    "source": {
+      "other": "Join the community on the Django Forum."
+    },
+    "old": {
+      "other": "Gå med i gemenskapen på Djangos forum."
+    },
+    "readback": {
+      "other": "Gå med i gemenskapen på Djangos forum."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:website-strings:s:9f3b8cb3e331c80baad2276148892a0b:l:sv",
+    "source": {
+      "other": "Page is not 'last', nor can it be converted to an int."
+    },
+    "old": {
+      "other": "Sidan är varken 'last' eller möjlig att konvertera till ett heltal."
+    },
+    "readback": {
+      "other": "Sidan är varken 'last' eller ett värde som kan konverteras till ett heltal."
+    }
   }
 ]
