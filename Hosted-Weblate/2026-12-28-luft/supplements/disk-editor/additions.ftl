@@ -7,7 +7,7 @@ disks-editor-changes =
        *[other] { $count } ändringar
     }
 disks-editor-planned = Planerade ändringar
-disks-editor-layout = Partition och ledigt utrymme
+disks-editor-layout = Partitioner och ledigt utrymme
 disks-editor-no-filesystem = Inget filsystem
 disks-editor-new-partition = Ny partition
 disks-editor-new-partition-button = Ny partition
@@ -37,7 +37,7 @@ disks-editor-name-limit =
         [one] Högst { $limit } tecken
        *[other] Högst { $limit } tecken
     }
-disks-editor-settings = partitionsinställningar
+disks-editor-settings = Partitionsinställningar
 disks-editor-settings-type = Typ
 disks-editor-settings-type-label = Partitionstyp
 disks-editor-settings-name = Namn i tabellen
@@ -49,7 +49,7 @@ disks-editor-note-system-fixed = Det körande systemet använder partitionen, s�
 disks-editor-note-logical = Den ligger inuti en utökad partition och stannar därför där den är.
 disks-editor-note-encrypted = Krypterade partitioner behåller sin storlek. En partition som flyttas förblir krypterad.
 disks-editor-note-mount = Montera den för att se hur mycket den kan krympas.
-disks-editor-note-unknown-contents = Diskar kan inte ändra storleken på innehållet, bara flytta det.
+disks-editor-note-unknown-contents = Disks kan inte ändra storleken på innehållet, bara flytta det.
 disks-editor-note-unmounts = Den avmonteras vid behov medan den ändras.
 disks-plan-move-system = Flytta ”{ $name }” till de { $room } som är lediga framför den nästa gång datorn startar
 disks-plan-move-system-grow = Flytta ”{ $name }” till de { $room } som är lediga framför den nästa gång datorn startar och utöka den sedan med de { $rest } som är lediga efter den

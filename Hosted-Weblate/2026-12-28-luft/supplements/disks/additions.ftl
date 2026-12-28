@@ -250,12 +250,12 @@ disks-size-gigabytes-unit = GB
 disks-typed-name = Disken är inbyggd i datorn. Skriv dess namn för att radera den: { $name }
 disks-typed-name-label = Diskens namn
 disks-delete-title = Radera ”{ $name }”?
-disks-delete-description = Partitionen och allt dess innehåll på { $size } tas bort från { $drive }. Detta kan inte ångras.
+disks-delete-description = Partitionen och allt innehåll på den ({ $size }) tas bort från { $drive }. Detta kan inte ångras.
 disks-delete-action = Radera partition
 disks-discard-title = Förkasta de planerade ändringarna?
 disks-discard-description = Ingenting på disken har ändrats ännu.
 disks-discard-action = Förkasta
-disks-still-working = Diskar arbetar fortfarande
+disks-still-working = Disks arbetar fortfarande
 disks-still-working-description = { $work ->
     [writing] En diskavbildning håller fortfarande på att skrivas. Om du stoppar nu blir disken bara delvis skriven och avbildningen måste skrivas om.
     [saving] En diskavbildning håller fortfarande på att sparas. Om du stoppar nu blir den ofullständig.
@@ -301,7 +301,7 @@ disks-image-change-folder = Ändra…
 disks-image-write-title = Skriv ”{ $name }” till en disk
 disks-image-write-none = Anslut en disk på minst { $size }.
 disks-image-write-confirm = Skriva ”{ $name }” till { $drive }?
-disks-image-write-loss = Allt på { $drive } ({ $size }) raderas och ersätts av den här avbildningen { $image }. Detta kan inte ångras.
+disks-image-write-loss = Allt på { $drive } ({ $size }) raderas och ersätts av avbildningen { $image }. Detta kan inte ångras.
 disks-restore-title = Skriva ”{ $name }”?
 disks-restore-drive = Allt på { $drive } ({ $size }) ersätts av avbildningen { $image }. Detta kan inte ångras.
 disks-restore-partition = Allt på ”{ $name }” på { $drive } ersätts av avbildningen { $image }. Detta kan inte ångras.

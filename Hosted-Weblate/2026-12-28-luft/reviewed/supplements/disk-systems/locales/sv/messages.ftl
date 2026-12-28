@@ -44,7 +44,7 @@ disks-remove-title =
     }
 disks-remove-deleted-files = Dessa raderas permanent tillsammans med allt på dem:
 disks-remove-deleted = Detta raderas permanent:
-disks-remove-bitlocker = Windows är låst med BitLocker, så Luft kan inte läsa filerna. De försvinner när det tas bort.
+disks-remove-bitlocker = Windows är låst med BitLocker, så Luft kan inte läsa filerna. De försvinner när Windows tas bort.
 disks-remove-copy-first = Kopiera först allt du vill behålla.
 disks-remove-open = Öppna i Rover
 disks-remove-action = Ta bort { $name }
@@ -123,7 +123,7 @@ disks-move-action = Flytta Luft
 disks-move-preparing = Förbereder
 disks-move-erase-title = Radera { $name } för Luft?
 disks-move-erase-unreadable = Ingenting på den går att läsa nu och allt som finns kvar försvinner permanent när den raderas.
-disks-move-erase-then = Luft får då alla dess { $size } och flyttas dit nästa gång datorn startar.
+disks-move-erase-then = Luft får då hela utrymmet på { $size } och flyttas dit nästa gång datorn startar.
 disks-move-erase-action = Radera och flytta Luft
 disks-move-waiting-title = Luft flyttas vid nästa start
 disks-move-waiting = Luft flyttas till { $drive } nästa gång datorn startar.
