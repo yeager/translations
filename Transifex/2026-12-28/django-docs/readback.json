@@ -18322,5 +18322,833 @@
     "readback": {
       "other": "Representerar ``'unsafe-eval'``. Tillåter användning av ``eval()`` och liknande JavaScript-funktioner. Avråds starkt."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:52cc9f4c0b2c7404b82ac584cf91163e:l:sv",
+    "source": {
+      "other": "Represents ``'unsafe-inline'``. Allows execution of inline scripts, styles, and ``javascript:`` URLs. Generally discouraged, especially for scripts."
+    },
+    "old": {
+      "other": "Representerar ``'unsafe-inline'``. Tillåter körning av infogade skript, stilar och ``javascript:``-URL:er. Generellt avrått, särskilt för skript."
+    },
+    "readback": {
+      "other": "Representerar ``'unsafe-inline'``. Tillåter körning av infogade skript, stilar och ``javascript:``-URL:er. Användning avråds generellt, särskilt för skript."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:754bdcb3c0502435407bce27204fd0bf:l:sv",
+    "source": {
+      "other": "Django provides decorators to control the Content Security Policy headers on a per-view basis. These allow overriding or disabling the enforced or report-only policy for specific views, providing fine-grained control when the global settings are not sufficient. Applying these overrides fully replaces the base CSP: they do not merge with existing rules. They can be used alongside the constants defined in :class:`~django.utils.csp.CSP`."
+    },
+    "old": {
+      "other": "Django tillhandahåller dekoratorer som styr Content Security Policy-huvudfälten per vy. De gör det möjligt att åsidosätta eller inaktivera den verkställda policyn eller policyn för enbart rapportering i specifika vyer. Därmed får du detaljerad kontroll när de globala inställningarna inte räcker. Dessa åsidosättningar ersätter hela den grundläggande CSP:n och sammanfogas inte med befintliga regler. De kan användas tillsammans med konstanterna i :class:`~django.utils.csp.CSP`."
+    },
+    "readback": {
+      "other": "Django tillhandahåller dekoratorer som styr huvudfälten för Content Security Policy per vy. De gör det möjligt att åsidosätta eller inaktivera policyn som tillämpas eller policyn för enbart rapportering i specifika vyer. Därmed får du detaljerad kontroll när de globala inställningarna inte räcker. Åsidosättningarna ersätter hela den grundläggande CSP:n och slås inte ihop med befintliga regler. De kan användas tillsammans med konstanterna i :class:`~django.utils.csp.CSP`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc7a1750c182b7e75dec87ed28c38bd9:l:sv",
+    "source": {
+      "other": "Overrides the ``Content-Security-Policy`` header for the decorated view using directives in the same format as the :setting:`SECURE_CSP` setting."
+    },
+    "old": {
+      "other": "Åsidosätter rubriken ``Content-Security-Policy`` för den dekorerade vyn med direktiv i samma format som inställningen :setting:`SECURE_CSP`."
+    },
+    "readback": {
+      "other": "Åsidosätter huvudfältet ``Content-Security-Policy`` för den dekorerade vyn med direktiv i samma format som inställningen :setting:`SECURE_CSP`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7a4b4efd6943f4dae4daba9a922a734:l:sv",
+    "source": {
+      "other": "The ``config`` argument must be a mapping with the desired CSP directives. If ``config`` is an empty mapping (``{}``), no CSP enforcement header will be added to the response returned by that view, effectively disabling CSP for that view."
+    },
+    "old": {
+      "other": "Argumentet ``config`` måste vara en mappning med önskade CSP-direktiv. Om ``config`` är en tom mappning (``{}``) läggs ingen verkställande CSP-rubrik till i svaret från vyn, vilket i praktiken inaktiverar CSP för den vyn."
+    },
+    "readback": {
+      "other": "Argumentet ``config`` måste vara en mappning med önskade CSP-direktiv. Om ``config`` är en tom mappning (``{}``) läggs inget CSP-huvudfält för tillämpning till i svaret från vyn, vilket i praktiken inaktiverar CSP för den vyn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bfafafad6587502d67d150ed9c12b888:l:sv",
+    "source": {
+      "other": "Overrides the ``Content-Security-Policy-Report-Only`` header for the decorated view using directives in the same format as the :setting:`SECURE_CSP_REPORT_ONLY` setting."
+    },
+    "old": {
+      "other": "Åsidosätter rubriken ``Content-Security-Policy-Report-Only`` för den dekorerade vyn med direktiv i samma format som inställningen :setting:`SECURE_CSP_REPORT_ONLY`."
+    },
+    "readback": {
+      "other": "Åsidosätter huvudfältet ``Content-Security-Policy-Report-Only`` för den dekorerade vyn med direktiv i samma format som inställningen :setting:`SECURE_CSP_REPORT_ONLY`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bae26989f8735e5199709a33dffae2e6:l:sv",
+    "source": {
+      "other": "Django's nonce generation is **lazy**: the middleware only generates a nonce if ``{{ csp_nonce }}`` is accessed during template rendering. This avoids unnecessary work for pages that do not use nonces."
+    },
+    "old": {
+      "other": "Djangos nonce-generering är **lat**: mellanprogramvaran genererar endast ett nonce om ``{{ csp_nonce }}`` används vid mallrendering. Detta undviker onödigt arbete för sidor som inte använder noncer."
+    },
+    "readback": {
+      "other": "Djangos generering av noncer sker **vid behov**. Mellanprogramvaran genererar en nonce endast om ``{{ csp_nonce }}`` används när mallen renderas. Det undviker onödigt arbete för sidor som inte använder noncer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c10ec21964e397831d1b380a07eb9c5:l:sv",
+    "source": {
+      "other": "If caching is necessary, use a strategy that injects a fresh nonce on each request, or consider refactoring your application to avoid inline scripts and styles altogether."
+    },
+    "old": {
+      "other": "Om cachning är nödvändig, använd en strategi som infogar ett nytt nonce vid varje begäran eller överväg att refaktorera programmet för att helt undvika infogade skript och stilar."
+    },
+    "readback": {
+      "other": "Om cachning är nödvändig använder du en strategi som infogar en ny nonce vid varje begäran. Du kan också överväga att refaktorera programmet för att helt undvika infogade skript och stilar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3965bf00c2141de7db5fc49290a60ace:l:sv",
+    "source": {
+      "other": "Cross Site Request Forgery protection"
+    },
+    "old": {
+      "other": "Skydd mot Cross Site Request Forgery"
+    },
+    "readback": {
+      "other": "Skydd mot förfalskning av begäranden mellan webbplatser"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ec7aa658d7b90dbb611de33f63b120a:l:sv",
+    "source": {
+      "other": "The CSRF middleware and template tag provides easy-to-use protection against `Cross Site Request Forgeries`_. This type of attack occurs when a malicious website contains a link, a form button or some JavaScript that is intended to perform some action on your website, using the credentials of a logged-in user who visits the malicious site in their browser. A related type of attack, 'login CSRF', where an attacking site tricks a user's browser into logging into a site with someone else's credentials, is also covered."
+    },
+    "old": {
+      "other": "CSRF-mellanprogramvaran och malltaggen ger ett lättanvänt skydd mot `Cross Site Request Forgeries`_. Denna typ av attack inträffar när en skadlig webbplats innehåller en länk, en formulärknapp eller JavaScript som är avsett att utföra en åtgärd på din webbplats med inloggningsuppgifterna för en inloggad användare som besöker den skadliga webbplatsen i sin webbläsare. En relaterad typ av attack, ”login CSRF”, där en angripande webbplats lurar en användares webbläsare att logga in på en webbplats med någon annans inloggningsuppgifter, omfattas också."
+    },
+    "readback": {
+      "other": "CSRF-mellanprogramvaran och malltaggen ger ett lättanvänt skydd mot `Cross Site Request Forgeries`_. Den här typen av attack inträffar när en skadlig webbplats innehåller en länk, en formulärknapp eller JavaScript som är avsett att utföra en åtgärd på din webbplats med inloggningsuppgifterna för en inloggad användare som besöker den skadliga webbplatsen i sin webbläsare. Skyddet omfattar också en relaterad attack, ”login CSRF”, där en angripares webbplats lurar en användares webbläsare att logga in på en webbplats med någon annans inloggningsuppgifter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:16a19a9e458fc8ddb70e8dcb627ba37d:l:sv",
+    "source": {
+      "other": "The first defense against CSRF attacks is to ensure that GET requests (and other 'safe' methods, as defined by :rfc:`9110#section-9.2.1`) are side effect free. Requests via 'unsafe' methods, such as POST, PUT, and DELETE, can then be protected by the steps outlined in :ref:`using-csrf`."
+    },
+    "old": {
+      "other": "Det första försvaret mot CSRF-attacker är att se till att GET-begäranden (och andra \"säkra\" metoder, enligt definitionen i :rfc:`9110#section-9.2.1`) är bieffektsfria. Förfrågningar via \"osäkra\" metoder, som POST, PUT och DELETE, kan sedan skyddas genom de steg som beskrivs i :ref:`using-csrf`."
+    },
+    "readback": {
+      "other": "Det första försvaret mot CSRF-attacker är att se till att GET-begäranden och andra ”säkra” metoder enligt :rfc:`9110#section-9.2.1` är fria från bieffekter. Begäranden med ”osäkra” metoder, som POST, PUT och DELETE, kan sedan skyddas genom stegen i :ref:`using-csrf`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:018dc840cefe3c7990574a9579457892:l:sv",
+    "source": {
+      "other": "The CSRF protection is based on the following things:"
+    },
+    "old": {
+      "other": "CSRF-skyddet baseras på följande saker:"
+    },
+    "readback": {
+      "other": "CSRF-skyddet bygger på följande:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:61fd2a789815f63d19881b7978ec5703:l:sv",
+    "source": {
+      "other": "When validating the 'csrfmiddlewaretoken' field value, only the secret, not the full token, is compared with the secret in the cookie value. This allows the use of ever-changing tokens. While each request may use its own token, the secret remains common to all."
+    },
+    "old": {
+      "other": "Vid validering av fältvärdet \"csrfmiddlewaretoken\" jämförs endast hemligheten, inte hela token, med hemligheten i cookie-värdet. Detta gör det möjligt att använda ständigt föränderliga token. Även om varje begäran kan använda sin egen token förblir hemligheten gemensam för alla."
+    },
+    "readback": {
+      "other": "När fältvärdet ”csrfmiddlewaretoken” valideras jämförs endast hemligheten, inte hela tokenvärdet, med hemligheten i cookievärdet. Det gör att tokenvärdena kan ändras hela tiden. Varje begäran kan använda ett eget tokenvärde, medan hemligheten förblir gemensam för alla."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7beb4d58987799b530560cb296c86842:l:sv",
+    "source": {
+      "other": "``CsrfViewMiddleware`` verifies the `Origin header`_, if provided by the browser, against the current host and the :setting:`CSRF_TRUSTED_ORIGINS` setting. This provides protection against cross-subdomain attacks."
+    },
+    "old": {
+      "other": "``CsrfViewMiddleware`` verifierar `Origin header`_, om det tillhandahålls av webbläsaren, mot den aktuella värden och inställningen :setting:`CSRF_TRUSTED_ORIGINS`. Detta ger skydd mot attacker över flera underdomäner."
+    },
+    "readback": {
+      "other": "``CsrfViewMiddleware`` jämför `Origin header`_, om webbläsaren anger det, med den aktuella värden och inställningen :setting:`CSRF_TRUSTED_ORIGINS`. Detta ger skydd mot attacker mellan underdomäner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4d7783e1bd9ef5eb39070f4b897a12b1:l:sv",
+    "source": {
+      "other": "In addition, for HTTPS requests, if the ``Origin`` header isn't provided, ``CsrfViewMiddleware`` performs strict referer checking. This means that even if a subdomain can set or modify cookies on your domain, it can't force a user to post to your application since that request won't come from your own exact domain."
+    },
+    "old": {
+      "other": "Dessutom, för HTTPS-förfrågningar, om ``Origin``-headern inte tillhandahålls, utför ``CsrfViewMiddleware`` strikt referer-kontroll. Detta innebär att även om en underdomän kan ställa in eller ändra cookies på din domän, kan den inte tvinga en användare att posta till din app eftersom den begäran inte kommer från din egen exakta domän."
+    },
+    "readback": {
+      "other": "För HTTPS-begäranden gör ``CsrfViewMiddleware`` dessutom en strikt kontroll av hänvisaren om huvudfältet ``Origin`` saknas. Även om en underdomän kan ställa in eller ändra cookies på din domän kan den därför inte tvinga en användare att skicka en begäran till ditt program, eftersom begäran inte kommer från exakt din egen domän."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:510fc170c3e9b072eb312d45718a2807:l:sv",
+    "source": {
+      "other": "This also addresses a man-in-the-middle attack that's possible under HTTPS when using a session independent secret, due to the fact that HTTP ``Set-Cookie`` headers are (unfortunately) accepted by clients even when they are talking to a site under HTTPS. (Referer checking is not done for HTTP requests because the presence of the ``Referer`` header isn't reliable enough under HTTP.)"
+    },
+    "old": {
+      "other": "Detta hanterar också en man-in-the-middle-attack som är möjlig under HTTPS när en sessionsoberoende hemlighet används, på grund av att HTTP ``Set-Cookie``-rubriker (tyvärr) accepteras av klienter även när de pratar med en webbplats under HTTPS. (Referer-kontroll görs inte för HTTP-förfrågningar eftersom närvaron av ``Referer``-rubriken inte är tillräckligt tillförlitlig under HTTP)"
+    },
+    "readback": {
+      "other": "Detta skyddar också mot en man-in-the-middle-attack som är möjlig under HTTPS när en sessionsoberoende hemlighet används, eftersom klienter (tyvärr) accepterar HTTP-huvudfältet ``Set-Cookie`` även när de kommunicerar med en webbplats via HTTPS. (Hänvisaren kontrolleras inte för HTTP-begäranden eftersom huvudfältet ``Referer`` inte förekommer tillräckligt tillförlitligt under HTTP.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eab36f78aecf24d8b1227182501de92b:l:sv",
+    "source": {
+      "other": "If the :setting:`CSRF_COOKIE_DOMAIN` setting is set, the referer is compared against it. You can allow cross-subdomain requests by including a leading dot. For example, ``CSRF_COOKIE_DOMAIN = '.example.com'`` will allow POST requests from ``www.example.com`` and ``api.example.com``. If the setting is not set, then the referer must match the HTTP ``Host`` header."
+    },
+    "old": {
+      "other": "Om inställningen :setting:`CSRF_COOKIE_DOMAIN` är angiven jämförs hänvisaren med den. Du kan tillåta förfrågningar mellan underdomäner genom att lägga till en inledande punkt. Till exempel tillåter ``CSRF_COOKIE_DOMAIN = '.example.com'`` POST-förfrågningar från ``www.example.com`` och ``api.example.com``. Om inställningen inte är angiven måste hänvisaren matcha HTTP-huvudfältet ``Host``."
+    },
+    "readback": {
+      "other": "Om inställningen :setting:`CSRF_COOKIE_DOMAIN` är angiven jämförs hänvisaren med den. Du kan tillåta begäranden mellan underdomäner genom att lägga till en inledande punkt. Till exempel tillåter ``CSRF_COOKIE_DOMAIN = '.example.com'`` POST-begäranden från ``www.example.com`` och ``api.example.com``. Om inställningen inte är angiven måste hänvisaren matcha HTTP-huvudfältet ``Host``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6e381916dcc2c738895a9ada65084016:l:sv",
+    "source": {
+      "other": "Expanding the accepted referers beyond the current host or cookie domain can be done with the :setting:`CSRF_TRUSTED_ORIGINS` setting."
+    },
+    "old": {
+      "other": "Att utöka de accepterade referenserna utöver den aktuella värd- eller cookiedomänen kan göras med inställningen :setting:`CSRF_TRUSTED_ORIGINS`."
+    },
+    "readback": {
+      "other": "Du kan godkänna hänvisare utanför den aktuella värden eller cookiedomänen med inställningen :setting:`CSRF_TRUSTED_ORIGINS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9683f40d61c94026f9bd680e48d9a952:l:sv",
+    "source": {
+      "other": "The CSRF protection cannot protect against man-in-the-middle attacks, so use :ref:`HTTPS <security-recommendation-ssl>` with :ref:`http-strict-transport-security`. It also assumes :ref:`validation of the HOST header <host-headers-virtual-hosting>` and that there aren't any :ref:`cross-site scripting vulnerabilities <cross-site-scripting>` on your site (because XSS vulnerabilities already let an attacker do anything a CSRF vulnerability allows and much worse)."
+    },
+    "old": {
+      "other": "CSRF-skyddet kan inte skydda mot man-in-the-middle-attacker, så använd :ref:`HTTPS <security-recommendation-ssl>` med :ref:`http-strict-transport-security`. Det förutsätter också :ref:`validering av HOST-headern <host-headers-virtual-hosting>` och att det inte finns några :ref:`cross-site scripting-sårbarheter <cross-site-scripting>` på din webbplats (eftersom XSS-sårbarheter redan låter en angripare göra allt som en CSRF-sårbarhet tillåter och mycket värre)."
+    },
+    "readback": {
+      "other": "CSRF-skyddet kan inte skydda mot man-in-the-middle-attacker, så använd :ref:`HTTPS <security-recommendation-ssl>` med :ref:`http-strict-transport-security`. Det förutsätter också :ref:`validering av HOST-huvudfältet <host-headers-virtual-hosting>` och att det inte finns några :ref:`sårbarheter för skriptinjektion mellan webbplatser <cross-site-scripting>` på din webbplats. XSS-sårbarheter låter redan en angripare göra allt som en CSRF-sårbarhet tillåter och mycket mer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b98588dfbfcd7f3aba1687ad6c825215:l:sv",
+    "source": {
+      "other": "Removing the ``Referer`` header"
+    },
+    "old": {
+      "other": "Ta bort rubriken ``Referer``"
+    },
+    "readback": {
+      "other": "Ta bort huvudfältet ``Referer``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19734a5ba2e251c78410c709b1e9febd:l:sv",
+    "source": {
+      "other": "To avoid disclosing the referrer URL to third-party sites, you might want to `disable the referer`_ on your site's ``<a>`` tags. For example, you might use the ``<meta name=\"referrer\" content=\"no-referrer\">`` tag or include the ``Referrer-Policy: no-referrer`` header. Due to the CSRF protection's strict referer checking on HTTPS requests, those techniques cause a CSRF failure on requests with 'unsafe' methods. Instead, use alternatives like ``<a rel=\"noreferrer\" ...>\"`` for links to third-party sites."
+    },
+    "old": {
+      "other": "För att undvika att avslöja hänvisningsadressen för tredjepartswebbplatser kan du vilja `inaktivera hänvisaren`_ på webbplatsens ``<a>``-taggar. Du kan till exempel använda taggen ``<meta name=\"referrer\" content=\"no-referrer\">`` eller inkludera huvudfältet ``Referrer-Policy: no-referrer``. Eftersom CSRF-skyddet kontrollerar hänvisaren strikt vid HTTPS-förfrågningar misslyckas CSRF-kontrollen för förfrågningar med ”osäkra” metoder om du använder dessa tekniker. Använd i stället alternativ som ``<a rel=\"noreferrer\" ...>`` för länkar till tredjepartswebbplatser."
+    },
+    "readback": {
+      "other": "För att undvika att avslöja hänvisningsadressen för tredjepartswebbplatser kan du vilja `inaktivera hänvisaren`_ på webbplatsens ``<a>``-taggar. Du kan till exempel använda taggen ``<meta name=\"referrer\" content=\"no-referrer\">`` eller inkludera huvudfältet ``Referrer-Policy: no-referrer``. Eftersom CSRF-skyddet kontrollerar hänvisaren strikt vid HTTPS-begäranden misslyckas CSRF-kontrollen för begäranden med ”osäkra” metoder om du använder dessa tekniker. Använd i stället alternativ som ``<a rel=\"noreferrer\" ...>`` för länkar till tredjepartswebbplatser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6ebf1023ccdb56992343d6552ba2ec06:l:sv",
+    "source": {
+      "other": "Subdomains within a site will be able to set cookies on the client for the whole domain. By setting the cookie and using a corresponding token, subdomains will be able to circumvent the CSRF protection. The only way to avoid this is to ensure that subdomains are controlled by trusted users (or, are at least unable to set cookies). Note that even without CSRF, there are other vulnerabilities, such as session fixation, that make giving subdomains to untrusted parties a bad idea, and these vulnerabilities cannot easily be fixed with current browsers."
+    },
+    "old": {
+      "other": "Underdomäner inom en webbplats kommer att kunna ställa in cookies på klienten för hela domänen. Genom att ställa in cookien och använda en motsvarande token kan underdomäner kringgå CSRF-skyddet. Det enda sättet att undvika detta är att se till att underdomäner kontrolleras av betrodda användare (eller åtminstone inte kan ställa in cookies). Observera att även utan CSRF finns det andra sårbarheter, t.ex. sessionsfixering, som gör att det är en dålig idé att ge underdomäner till icke betrodda parter, och dessa sårbarheter kan inte enkelt åtgärdas med nuvarande webbläsare."
+    },
+    "readback": {
+      "other": "Underdomäner inom en webbplats kan ställa in cookies på klienten för hela domänen. Genom att ställa in cookien och använda ett motsvarande tokenvärde kan underdomäner kringgå CSRF-skyddet. Det enda sättet att undvika detta är att se till att underdomäner kontrolleras av betrodda användare eller åtminstone inte kan ställa in cookies. Observera att det även utan CSRF finns andra sårbarheter, som sessionsfixering, som gör det olämpligt att ge underdomäner till parter man inte litar på. Dessa sårbarheter är svåra att åtgärda med dagens webbläsare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5d4634d66aac10553d1308d17347ea1b:l:sv",
+    "source": {
+      "other": "The examples below assume you are using function-based views. If you are working with class-based views, you can refer to :ref:`Decorating class-based views<decorating-class-based-views>`."
+    },
+    "old": {
+      "other": "Exemplen nedan förutsätter att du använder funktionsbaserade vyer. Om du arbetar med klassbaserade vyer kan du läsa :ref:`Dekorera klassbaserade vyer<decorating-class-based-views>`."
+    },
+    "readback": {
+      "other": "Exemplen nedan förutsätter att du använder funktionsbaserade vyer. Om du arbetar med klassbaserade vyer kan du läsa :ref:`Dekorera klassbaserade vyer<decorating-class-based-views>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:11612a6b80ca76100f7199950a98eeb5:l:sv",
+    "source": {
+      "other": "Is posting an arbitrary CSRF token pair (cookie and POST data) a vulnerability?"
+    },
+    "old": {
+      "other": "Är det en sårbarhet att lägga upp ett godtyckligt CSRF-tokenpar (cookie och POST-data)?"
+    },
+    "readback": {
+      "other": "Är det en sårbarhet att skicka ett godtyckligt CSRF-tokenpar (cookie och POST-data)?"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:944ea7778417995e09f52f8003229be9:l:sv",
+    "source": {
+      "other": "No, this is by design. Without a man-in-the-middle attack, there is no way for an attacker to send a CSRF token cookie to a victim's browser, so a successful attack would need to obtain the victim's browser's cookie via XSS or similar, in which case an attacker usually doesn't need CSRF attacks."
+    },
+    "old": {
+      "other": "Nej, detta är avsiktligt. Utan en man-in-the-middle-attack finns det inget sätt för en angripare att skicka en CSRF-token-cookie till ett offers webbläsare, så en framgångsrik attack skulle behöva få offrets webbläsares cookie via XSS eller liknande, i vilket fall en angripare vanligtvis inte behöver CSRF-attacker."
+    },
+    "readback": {
+      "other": "Nej, det är avsiktligt. Utan en man-in-the-middle-attack finns det inget sätt för en angripare att skicka en CSRF-token-cookie till offrets webbläsare. För att lyckas skulle angriparen behöva komma åt cookien i offrets webbläsare via XSS eller liknande, och då behövs vanligtvis ingen CSRF-attack."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:80daee2b01e21bdc49c7574835d0bd6b:l:sv",
+    "source": {
+      "other": "No, this is by design. Not linking CSRF protection to a session allows using the protection on sites such as a *pastebin* that allow submissions from anonymous users which don't have a session."
+    },
+    "old": {
+      "other": "Nej, detta är avsiktligt. Att inte koppla CSRF-skydd till en session gör det möjligt att använda skyddet på webbplatser som en *pastebin* som tillåter inskick från anonyma användare som inte har en session."
+    },
+    "readback": {
+      "other": "Nej, det är avsiktligt. När CSRF-skyddet inte är kopplat till en session kan det användas på webbplatser som en *pastebin* som tillåter anonyma användare utan session att skicka in innehåll."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:045b4d63684063e4f6ead52e35bdcdc3:l:sv",
+    "source": {
+      "other": "For security reasons, CSRF tokens are rotated each time a user logs in. Any page with a form generated before a login will have an old, invalid CSRF token and need to be reloaded. This might happen if a user uses the back button after a login or if they log in a different browser tab."
+    },
+    "old": {
+      "other": "Av säkerhetsskäl roteras CSRF-tokens varje gång en användare loggar in. Alla sidor med ett formulär som genereras före en inloggning kommer att ha en gammal, ogiltig CSRF-token och måste laddas om. Detta kan hända om en användare använder bakåtknappen efter en inloggning eller om de loggar in i en annan webbläsarflik."
+    },
+    "readback": {
+      "other": "Av säkerhetsskäl byts CSRF-tokenvärdet varje gång en användare loggar in. Alla sidor med formulär som skapats före inloggningen har då ett gammalt, ogiltigt CSRF-tokenvärde och måste laddas om. Det kan hända om användaren går tillbaka efter inloggningen eller loggar in i en annan webbläsarflik."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:104d4c8c6cd1effbeb64633dcfe9b573:l:sv",
+    "source": {
+      "other": "There are also a number of :ref:`database backends provided by third parties <third-party-notes>`."
+    },
+    "old": {
+      "other": "Det finns också ett antal :ref:`databasbackends som tillhandahålls av tredje part <third-party-notes>`."
+    },
+    "readback": {
+      "other": "Det finns också ett antal :ref:`databasbakändar från tredje part <third-party-notes>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9a4624fa7693fd217a11cc3e73ee05a0:l:sv",
+    "source": {
+      "other": "Django attempts to support as many features as possible on all database backends. However, not all database backends are alike, and we've had to make design decisions on which features to support and which assumptions we can make safely."
+    },
+    "old": {
+      "other": "Django försöker att stödja så många funktioner som möjligt på alla databasbackends. Alla databasbackends är dock inte likadana, och vi har varit tvungna att fatta designbeslut om vilka funktioner som ska stödjas och vilka antaganden vi kan göra på ett säkert sätt."
+    },
+    "readback": {
+      "other": "Django försöker stödja så många funktioner som möjligt i alla databasbakändar. Alla bakändar fungerar dock inte likadant, och vi har behövt besluta vilka funktioner som ska stödjas och vilka antaganden vi kan göra utan risk."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc9590cd17b4f5fc84aa98f93d66d649:l:sv",
+    "source": {
+      "other": "Persistent connections avoid the overhead of reestablishing a connection to the database in each HTTP request. They're controlled by the :setting:`CONN_MAX_AGE` parameter which defines the maximum lifetime of a connection. It can be set independently for each database."
+    },
+    "old": {
+      "other": "Med beständiga anslutningar undviks omkostnaderna för att återupprätta en anslutning till databasen vid varje HTTP-begäran. De styrs av parametern :setting:`CONN_MAX_AGE` som definierar den maximala livslängden för en anslutning. Den kan ställas in oberoende för varje databas."
+    },
+    "readback": {
+      "other": "Beständiga anslutningar undviker kostnaden för att återupprätta en anslutning till databasen vid varje HTTP-begäran. De styrs av parametern :setting:`CONN_MAX_AGE`, som anger en anslutnings maximala livslängd. Den kan ställas in separat för varje databas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de03674e8d4236f1e8d9961681946e24:l:sv",
+    "source": {
+      "other": "When using ASGI, persistent connections should be disabled. Instead, use your database backend's built-in connection pooling if available, or investigate a third-party connection pooling option if required."
+    },
+    "old": {
+      "other": "När ASGI används bör permanenta anslutningar inaktiveras. Använd istället databasens inbyggda anslutningspoolning om den finns tillgänglig, eller undersök ett alternativ för anslutningspoolning från tredje part om det behövs."
+    },
+    "readback": {
+      "other": "När du använder ASGI bör du inaktivera beständiga anslutningar. Använd i stället databasbakändens inbyggda anslutningspoolning om den finns, eller undersök ett alternativ från tredje part om det behövs."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2802879bb19d9057dff28a1d868e3a7c:l:sv",
+    "source": {
+      "other": "Django opens a connection to the database when it first makes a database query. It keeps this connection open and reuses it in subsequent requests. Django closes the connection once it exceeds the maximum age defined by :setting:`CONN_MAX_AGE` or when it isn't usable any longer."
+    },
+    "old": {
+      "other": "Django öppnar en anslutning till databasen när den först gör en databasförfrågan. Den håller denna anslutning öppen och återanvänder den i efterföljande förfrågningar. Django stänger anslutningen när den överskrider den maximala ålder som definieras av :setting:`CONN_MAX_AGE` eller när den inte längre kan användas."
+    },
+    "readback": {
+      "other": "Django öppnar en anslutning till databasen när det först gör en databasfråga. Det håller anslutningen öppen och återanvänder den vid efterföljande begäranden. Django stänger anslutningen när den överskrider den maximala livslängd som anges av :setting:`CONN_MAX_AGE` eller när den inte längre går att använda."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dd3fe498a5c771ed494622741a149cd2:l:sv",
+    "source": {
+      "other": "In detail, Django automatically opens a connection to the database whenever it needs one and doesn't have one already — either because this is the first connection, or because the previous connection was closed."
+    },
+    "old": {
+      "other": "I detalj öppnar Django automatiskt en anslutning till databasen när den behöver en och inte redan har en - antingen för att detta är den första anslutningen eller för att den tidigare anslutningen stängdes."
+    },
+    "readback": {
+      "other": "Mer exakt öppnar Django automatiskt en databasanslutning när det behövs och ingen anslutning redan finns, antingen för att det är den första anslutningen eller för att den föregående har stängts."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:615499176a43675765658d4a40f96a5d:l:sv",
+    "source": {
+      "other": "At the beginning of each request, Django closes the connection if it has reached its maximum age. If your database terminates idle connections after some time, you should set :setting:`CONN_MAX_AGE` to a lower value, so that Django doesn't attempt to use a connection that has been terminated by the database server. (This problem may only affect very low traffic sites.)"
+    },
+    "old": {
+      "other": "I början av varje begäran stänger Django anslutningen om den har nått sin maximala ålder. Om din databas avslutar inaktiva anslutningar efter en viss tid bör du ställa in :setting:`CONN_MAX_AGE` till ett lägre värde, så att Django inte försöker använda en anslutning som har avslutats av databasservern. (Detta problem kan endast påverka webbplatser med mycket låg trafik)"
+    },
+    "readback": {
+      "other": "I början av varje begäran stänger Django anslutningen om den har nått sin maximala livslängd. Om databasen avslutar inaktiva anslutningar efter en viss tid bör du sätta :setting:`CONN_MAX_AGE` till ett lägre värde så att Django inte försöker använda en anslutning som databasservern har avslutat. (Det här problemet kan drabba webbplatser med mycket låg trafik.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8d819aa2b38b4024e09f4c0b9ddab06:l:sv",
+    "source": {
+      "other": "At the end of each request, Django closes the connection if it has reached its maximum age or if it is in an unrecoverable error state. If any database errors have occurred while processing the requests, Django checks whether the connection still works, and closes it if it doesn't. Thus, database errors affect at most one request per each application's worker thread; if the connection becomes unusable, the next request gets a fresh connection."
+    },
+    "old": {
+      "other": "I slutet av varje begäran stänger Django anslutningen om den har nått sin maximala ålder eller om den befinner sig i ett feltillstånd som inte kan återställas. Om några databasfel har inträffat under behandlingen av begärandena kontrollerar Django om anslutningen fortfarande fungerar och stänger den om den inte gör det. Databasfel påverkar således högst en begäran per varje apps arbetstråd; om anslutningen blir oanvändbar får nästa begäran en ny anslutning."
+    },
+    "readback": {
+      "other": "I slutet av varje begäran stänger Django anslutningen om den har nått sin maximala livslängd eller befinner sig i ett feltillstånd som inte går att återställa. Om databasfel har inträffat när begärandena behandlades kontrollerar Django om anslutningen fortfarande fungerar och stänger den om den inte gör det. Databasfel påverkar därför högst en begäran per arbetstråd i varje program. Om anslutningen blir oanvändbar får nästa begäran en ny anslutning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:190336dfdc1e9f132974d9d07cbfb706:l:sv",
+    "source": {
+      "other": "Setting :setting:`CONN_HEALTH_CHECKS` to ``True`` can be used to improve the robustness of connection reuse and prevent errors when a connection has been closed by the database server which is now ready to accept and serve new connections, e.g. after database server restart. The health check is performed only once per request and only if the database is being accessed during the handling of the request."
+    },
+    "old": {
+      "other": "Om du sätter :setting:`CONN_HEALTH_CHECKS` till ``True`` kan du förbättra robustheten för återanvändning av anslutningar och förhindra fel när en anslutning har stängts av databasservern som nu är redo att ta emot och hantera nya anslutningar, t.ex. efter omstart av databasservern. Hälsokontrollen utförs endast en gång per begäran och endast om databasen nås under hanteringen av begäran."
+    },
+    "readback": {
+      "other": "Om du sätter :setting:`CONN_HEALTH_CHECKS` till ``True`` kan återanvändningen av anslutningar bli mer tillförlitlig och fel undvikas när databasservern har stängt en anslutning men nu är redo att ta emot och hantera nya anslutningar, till exempel efter en omstart. Hälsokontrollen görs bara en gång per begäran och bara om databasen används när begäran hanteras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4e414616d03ead10121740e470da2cdc:l:sv",
+    "source": {
+      "other": "Sometimes a database won't be accessed by the majority of your views, for example because it's the database of an external system, or thanks to caching. In such cases, you should set :setting:`CONN_MAX_AGE` to a low value or even ``0``, because it doesn't make sense to maintain a connection that's unlikely to be reused. This will help keep the number of simultaneous connections to this database small."
+    },
+    "old": {
+      "other": "Ibland kommer majoriteten av dina vyer inte åt en databas, t.ex. för att det är databasen för ett externt system eller tack vare cachning. I sådana fall bör du ställa in :setting:`CONN_MAX_AGE` till ett lågt värde eller till och med ``0``, eftersom det inte är meningsfullt att upprätthålla en anslutning som sannolikt inte kommer att återanvändas. Detta bidrar till att hålla nere antalet samtidiga anslutningar till databasen."
+    },
+    "readback": {
+      "other": "Ibland använder de flesta av dina vyer inte en viss databas, till exempel för att den tillhör ett externt system eller tack vare cachning. Då bör du sätta :setting:`CONN_MAX_AGE` till ett lågt värde eller till och med ``0``, eftersom det inte finns någon anledning att behålla en anslutning som sannolikt inte återanvänds. Det hjälper till att hålla nere antalet samtidiga anslutningar till databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a7ed031a8d54d3949947ec4b0c078f51:l:sv",
+    "source": {
+      "other": "When Django establishes a connection to the database, it sets up appropriate parameters, depending on the backend being used. If you enable persistent connections, this setup is no longer repeated every request. If you modify parameters such as the connection's isolation level or time zone, you should either restore Django's defaults at the end of each request, force an appropriate value at the beginning of each request, or disable persistent connections."
+    },
+    "old": {
+      "other": "När Django upprättar en anslutning till databasen ställer den in lämpliga parametrar, beroende på vilken backend som används. Om du aktiverar beständiga anslutningar upprepas inte längre denna inställning vid varje begäran. Om du ändrar parametrar som anslutningens isoleringsnivå eller tidszon, bör du antingen återställa Djangos standardvärden i slutet av varje begäran, tvinga fram ett lämpligt värde i början av varje begäran eller inaktivera beständiga anslutningar."
+    },
+    "readback": {
+      "other": "När Django upprättar en databasanslutning ställer det in lämpliga parametrar beroende på vilken bakända som används. Om du aktiverar beständiga anslutningar upprepas inte denna inställning vid varje begäran. Om du ändrar parametrar som anslutningens isoleringsnivå eller tidszon bör du antingen återställa Djangos standardvärden i slutet av varje begäran, tvinga fram ett lämpligt värde i början av varje begäran eller inaktivera beständiga anslutningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:91783b2aaaacc44e92069118bdf60029:l:sv",
+    "source": {
+      "other": "If a connection is created in a long-running process, outside of Django’s request-response cycle, the connection will remain open until explicitly closed, or timeout occurs. You can use ``django.db.close_old_connections()`` to close all old or unusable connections."
+    },
+    "old": {
+      "other": "Om en anslutning skapas i en långvarig process utanför Djangos begäran-svar-cykel förblir den öppen tills den uttryckligen stängs eller en tidsgräns nås. Du kan använda ``django.db.close_old_connections()`` för att stänga alla gamla eller oanvändbara anslutningar."
+    },
+    "readback": {
+      "other": "Om en anslutning skapas i en långvarig process utanför Djangos cykel för begäranden och svar förblir den öppen tills den uttryckligen stängs eller en tidsgräns nås. Du kan använda ``django.db.close_old_connections()`` för att stänga alla gamla eller oanvändbara anslutningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2f0cceddc91fcc4f1dc735e713816bda:l:sv",
+    "source": {
+      "other": "To connect using a service name from the `connection service file`_ and a password from the `password file`_, you must specify them in the :setting:`OPTIONS` part of your database configuration in :setting:`DATABASES`:"
+    },
+    "old": {
+      "other": "Om du vill ansluta med ett servicenamn från `connection service file`_ och ett lösenord från `password file`_ måste du ange dem i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`:"
+    },
+    "readback": {
+      "other": "Om du vill ansluta med ett servicenamn från `connection service file`_ och ett lösenord från `password file`_ måste du ange dem i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:af76b27581d83b0638aa689584b06ce8:l:sv",
+    "source": {
+      "other": "The PostgreSQL backend passes the content of :setting:`OPTIONS` as keyword arguments to the connection constructor, allowing for more advanced control of driver behavior. All available `parameters`_ are described in detail in the PostgreSQL documentation."
+    },
+    "old": {
+      "other": "PostgreSQL-backend skickar innehållet i :setting:`OPTIONS` som nyckelordsargument till anslutningskonstruktören, vilket möjliggör mer avancerad kontroll av drivrutinsbeteendet. Alla tillgängliga `parametrar`_ beskrivs i detalj i PostgreSQL-dokumentationen."
+    },
+    "readback": {
+      "other": "PostgreSQL-bakänden skickar innehållet i :setting:`OPTIONS` som nyckelordsargument till anslutningskonstruktorn, vilket ger mer avancerad kontroll över drivrutinens beteende. Alla tillgängliga `parameters`_ beskrivs i detalj i PostgreSQL-dokumentationen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e338582daabe1dd354190980ae771888:l:sv",
+    "source": {
+      "other": "Django will work just fine without this optimization, but each new connection will do some additional queries to set these parameters."
+    },
+    "old": {
+      "other": "Django fungerar bra utan denna optimering, men varje ny anslutning kommer att göra några ytterligare frågor för att ställa in dessa parametrar."
+    },
+    "readback": {
+      "other": "Django fungerar bra utan denna optimering, men för varje ny anslutning behöver det göra några extra databasfrågor för att ställa in dessa parametrar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4fcb1eae3f7d444c2acd13de964ff1fc:l:sv",
+    "source": {
+      "other": "Like PostgreSQL itself, Django defaults to the ``READ COMMITTED`` `isolation level`_. If you need a higher isolation level such as ``REPEATABLE READ`` or ``SERIALIZABLE``, set it in the :setting:`OPTIONS` part of your database configuration in :setting:`DATABASES`::"
+    },
+    "old": {
+      "other": "Precis som PostgreSQL använder Django som standard isoleringsnivån `READ COMMITTED` (`isolation level`_). Om du behöver en högre isoleringsnivå, till exempel ``REPEATABLE READ`` eller ``SERIALIZABLE``, ställer du in den i delen :setting:`OPTIONS` av din databaskonfiguration i :setting:`DATABASES`::"
+    },
+    "readback": {
+      "other": "Precis som PostgreSQL använder Django som standard isoleringsnivån ``READ COMMITTED`` (`isolation level`_). Om du behöver en högre isoleringsnivå, till exempel ``REPEATABLE READ`` eller ``SERIALIZABLE``, anger du den i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a752882ca242929f6a9ebae5dc923fa7:l:sv",
+    "source": {
+      "other": "Connection pooling allows connections to be reused across threads, reducing connection setup overhead. When enabled, Django maintains a separate pool for each database alias in each process. Closing a Django database connection returns it to the pool for reuse."
+    },
+    "old": {
+      "other": "Med anslutningspoolning kan anslutningar återanvändas mellan trådar, vilket minskar kostnaden för att upprätta anslutningar. När funktionen är aktiverad har Django en separat pool för varje databasalias i varje process. När en Django-databasanslutning stängs återförs den till poolen för återanvändning."
+    },
+    "readback": {
+      "other": "Med anslutningspoolning kan anslutningar återanvändas mellan trådar, vilket minskar kostnaden för att upprätta anslutningar. När funktionen är aktiverad har Django en separat pool för varje databasalias i varje process. När en Django-databasanslutning stängs återförs den till poolen för återanvändning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:98457e8d1140ef66915cc9a6a35fbb1b:l:sv",
+    "source": {
+      "other": "With `psycopg`_ 3.1.8+, Django defaults to the :ref:`client-side binding cursors <psycopg:client-side-binding-cursors>`. If you want to use the :ref:`server-side binding <psycopg:server-side-binding>` set it in the :setting:`OPTIONS` part of your database configuration in :setting:`DATABASES`::"
+    },
+    "old": {
+      "other": "Med `psycopg`_ 3.1.8+ använder Django som standard :ref:`client-side binding cursors <psycopg:client-side-binding-cursors>`. Om du vill använda :ref:`server-side binding <psycopg:server-side-binding>` ställ in det i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`::"
+    },
+    "readback": {
+      "other": "Med `psycopg`_ 3.1.8+ använder Django som standard :ref:`client-side binding cursors <psycopg:client-side-binding-cursors>`. Om du vill använda :ref:`server-side binding <psycopg:server-side-binding>` anger du det i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dff436e1f6b581f97461a17bbe192d41:l:sv",
+    "source": {
+      "other": "When using :meth:`QuerySet.iterator() <django.db.models.query.QuerySet.iterator>`, Django opens a :ref:`server-side cursor <psycopg:server-side-cursors>`. By default, PostgreSQL assumes that only the first 10% of the results of cursor queries will be fetched. The query planner spends less time planning the query and starts returning results faster, but this could diminish performance if more than 10% of the results are retrieved. PostgreSQL's assumptions on the number of rows retrieved for a cursor query is controlled with the `cursor_tuple_fraction`_ option."
+    },
+    "old": {
+      "other": "När du använder :meth:`QuerySet.iterator() <django.db.models.query.QuerySet.iterator>` öppnar Django en :ref:`markör på serversidan <psycopg:server-side-cursors>`. Som standard antar PostgreSQL att bara de första 10 % av resultaten från markörfrågor hämtas. Frågeplaneraren lägger mindre tid på att planera frågan och börjar returnera resultat snabbare, men prestandan kan försämras om mer än 10 % av resultaten hämtas. PostgreSQLs antagande om antalet rader som hämtas för en markörfråga styrs med alternativet `cursor_tuple_fraction`_."
+    },
+    "readback": {
+      "other": "När du använder :meth:`QuerySet.iterator() <django.db.models.query.QuerySet.iterator>` öppnar Django en :ref:`markör på serversidan <psycopg:server-side-cursors>`. Som standard antar PostgreSQL att bara de första 10 % av resultaten från markörfrågor hämtas. Frågeplaneraren lägger mindre tid på att planera frågan och börjar returnera resultat snabbare, men prestandan kan försämras om mer än 10 % av resultaten hämtas. PostgreSQLs antagande om antalet rader som hämtas för en markörfråga styrs med alternativet `cursor_tuple_fraction`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3369fd321ddfe4c7ac72a2c305ad6719:l:sv",
+    "source": {
+      "other": "Manually-specifying values of auto-incrementing primary keys"
+    },
+    "old": {
+      "other": "Manuellt specificerade värden för primärnycklar med automatisk inkrementering"
+    },
+    "readback": {
+      "other": "Manuell tilldelning av värden till automatiskt ökande primärnycklar"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9c812d2baa9030e1bec485454d896205:l:sv",
+    "source": {
+      "other": "Django uses PostgreSQL's identity columns to store auto-incrementing primary keys. An identity column is populated with values from a `sequence`_ that keeps track of the next available value. Manually assigning a value to an auto-incrementing field doesn't update the field's sequence, which might later cause a conflict. For example:"
+    },
+    "old": {
+      "other": "Django använder PostgreSQLs identitetskolumner för att lagra automatiskt ökande primärnycklar. En identitetskolumn fylls med värden från en `sequence`_ som håller reda på nästa tillgängliga värde. Om du tilldelar ett värde till ett fält med automatisk ökning manuellt uppdateras inte fältets sekvens, vilket senare kan orsaka en konflikt. Ett exempel:"
+    },
+    "readback": {
+      "other": "Django använder PostgreSQLs identitetskolumner för att lagra automatiskt ökande primärnycklar. En identitetskolumn fylls med värden från en `sequence`_ som håller reda på nästa tillgängliga värde. Om du manuellt tilldelar ett värde till ett fält med automatisk ökning uppdateras inte fältets sekvens, vilket senare kan orsaka en konflikt. Ett exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dae055e791352c4007703def62e93eab:l:sv",
+    "source": {
+      "other": "Speeding up test execution with non-durable settings"
+    },
+    "old": {
+      "other": "Snabbare testkörning med icke-durabla inställningar"
+    },
+    "readback": {
+      "other": "Snabbare testkörning utan beständig lagring"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:08038a4a45583a060be2974137b35005:l:sv",
+    "source": {
+      "other": "MariaDB notes"
+    },
+    "old": {
+      "other": "MariaDB anteckningar"
+    },
+    "readback": {
+      "other": "Anmärkningar om MariaDB"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6b5d2b7ea99c54f557d20c867e1cfd65:l:sv",
+    "source": {
+      "other": "To use MariaDB, use the MySQL backend, which is shared between the two. See the :ref:`MySQL notes <mysql-notes>` for more details."
+    },
+    "old": {
+      "other": "För att använda MariaDB, använd MySQL-backend, som delas mellan de två. Se :ref:`MySQL notes <mysql-notes>` för mer information."
+    },
+    "readback": {
+      "other": "För att använda MariaDB använder du MySQL-bakänden, som är gemensam för båda. Se :ref:`MySQL notes <mysql-notes>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4ce5b096a6222b8483971e305947ec0f:l:sv",
+    "source": {
+      "other": "MySQL notes"
+    },
+    "old": {
+      "other": "Anteckningar om MySQL"
+    },
+    "readback": {
+      "other": "Anmärkningar om MySQL"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:db3e65767b4ef7fd7399cd2e343fd2d8:l:sv",
+    "source": {
+      "other": "Version support"
+    },
+    "old": {
+      "other": "Stöd för version"
+    },
+    "readback": {
+      "other": "Versionsstöd"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fbb5218be4b0bddf6fa2bcc131cd09df:l:sv",
+    "source": {
+      "other": "Django expects the database to support Unicode (UTF-8 encoding) and delegates to it the task of enforcing transactions and referential integrity. It is important to be aware of the fact that the two latter ones aren't actually enforced by MySQL when using the MyISAM storage engine, see the next section."
+    },
+    "old": {
+      "other": "Django förväntar sig att databasen stöder Unicode (UTF-8-kodning) och delegerar till den uppgiften att upprätthålla transaktioner och referensintegritet. Det är viktigt att vara medveten om det faktum att de två sistnämnda faktiskt inte upprätthålls av MySQL när MyISAM-lagringsmotorn används, se nästa avsnitt."
+    },
+    "readback": {
+      "other": "Django förväntar sig att databasen stöder Unicode (UTF-8-kodning) och överlåter åt den att hantera transaktioner och upprätthålla referensintegritet. Det är viktigt att vara medveten om att MySQL faktiskt inte upprätthåller någotdera när lagringsmotorn MyISAM används. Se nästa avsnitt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:960e2414a0c2db8acbcd3032312039d2:l:sv",
+    "source": {
+      "other": "MySQL's default storage engine is InnoDB_. This engine is fully transactional and supports foreign key references. It's the recommended choice. However, the InnoDB autoincrement counter is lost on a MySQL restart because it does not remember the ``AUTO_INCREMENT`` value, instead recreating it as \"max(id)+1\". This may result in an inadvertent reuse of :class:`~django.db.models.AutoField` values."
+    },
+    "old": {
+      "other": "MySQL:s standardlagringsmotor är InnoDB_. Denna motor är helt transaktionell och stöder utländska nyckelreferenser. Det är det rekommenderade valet. InnoDB:s autoincrement-räknare går dock förlorad vid en MySQL-omstart eftersom den inte kommer ihåg värdet ``AUTO_INCREMENT``, utan istället återskapar det som \"max(id)+1\". Detta kan resultera i en oavsiktlig återanvändning av :class:`~django.db.models.AutoField`-värden."
+    },
+    "readback": {
+      "other": "MySQL:s standardlagringsmotor är InnoDB_. Denna motor är helt transaktionell och stöder referenser med främmande nycklar. Den rekommenderas. InnoDB:s räknare för automatisk ökning går dock förlorad när MySQL startas om, eftersom den inte sparar värdet för ``AUTO_INCREMENT`` utan återskapar det som ”max(id)+1”. Detta kan leda till att :class:`~django.db.models.AutoField`-värden oavsiktligt återanvänds."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2174fd890a70855847d5030bd521ae8d:l:sv",
+    "source": {
+      "other": "MySQL DB API Drivers"
+    },
+    "old": {
+      "other": "MySQL DB API-drivrutiner"
+    },
+    "readback": {
+      "other": "Drivrutiner för MySQL:s DB API"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c751a706666ae4332cadcb9002c3a39:l:sv",
+    "source": {
+      "other": ":pypi:`mysqlclient` is a native driver. It's **the recommended choice**."
+    },
+    "old": {
+      "other": ":pypi:`mysqlclient` är en inbyggd drivrutin. Det är **det rekommenderade valet**."
+    },
+    "readback": {
+      "other": ":pypi:`mysqlclient` är en inbyggd drivrutin. Den är **det rekommenderade valet**."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7597a897beb53e5dcafa3654d3789d1f:l:sv",
+    "source": {
+      "other": "In addition to a DB API driver, Django needs an adapter to access the database drivers from its ORM. Django provides an adapter for mysqlclient while MySQL Connector/Python includes `its own`_."
+    },
+    "old": {
+      "other": "Förutom en DB API-drivrutin behöver Django en adapter för att komma åt databasdrivrutinerna från sin ORM. Django tillhandahåller en adapter för mysqlclient medan MySQL Connector/Python innehåller `sin egen`_."
+    },
+    "readback": {
+      "other": "Förutom en DB API-drivrutin behöver Django en adapter för att komma åt databasdrivrutinerna från sin ORM. Django tillhandahåller en adapter för mysqlclient medan MySQL Connector/Python innehåller `sin egen`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:611f26f8a35141ca22297ca112c58f26:l:sv",
+    "source": {
+      "other": "MySQL Connector/Python is available from the `download page`_. The Django adapter is available in versions 1.1.X and later. It may not support the most recent releases of Django."
+    },
+    "old": {
+      "other": "MySQL Connector/Python finns på `download page`_. Django-adaptern finns i version 1.1.X och senare. Den kanske inte stöder de senaste versionerna av Django."
+    },
+    "readback": {
+      "other": "MySQL Connector/Python finns på `download page`_. Django-adaptern finns i version 1.1.X och senare. Den kanske inte stöder de senaste versionerna av Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6b815cbacd9878a580a2448ffb151c7d:l:sv",
+    "source": {
+      "other": "If you plan on using Django's :doc:`timezone support </topics/i18n/timezones>`, use `mysql_tzinfo_to_sql`_ to load time zone tables into the MySQL database. This needs to be done just once for your MySQL server, not per database."
+    },
+    "old": {
+      "other": "Om du planerar att använda Djangos :doc:`tidszonsstöd </topics/i18n/timezones>`, använd `mysql_tzinfo_to_sql`_ för att ladda tidszonstabeller i MySQL-databasen. Detta behöver bara göras en gång för din MySQL-server, inte per databas."
+    },
+    "readback": {
+      "other": "Om du planerar att använda Djangos :doc:`tidszonsstöd </topics/i18n/timezones>` använder du `mysql_tzinfo_to_sql`_ för att ladda tidszonstabeller i MySQL-databasen. Det behöver bara göras en gång för MySQL-servern, inte för varje databas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:59cd2ad97a38dee399293188398161b0:l:sv",
+    "source": {
+      "other": "The collation can also be set on a database-wide level and per-table. This is `documented thoroughly`_ in the MySQL documentation. In such cases, you must set the collation by directly manipulating the database settings or tables. Django doesn't provide an API to change them."
+    },
+    "old": {
+      "other": "Kollationen kan också ställas in på en databasomfattande nivå och per tabell. Detta är `dokumenterat grundligt`_ i MySQL-dokumentationen. I sådana fall måste du ställa in sorteringen genom att direkt manipulera databasinställningarna eller tabellerna. Django tillhandahåller inte ett API för att ändra dem."
+    },
+    "readback": {
+      "other": "Sorteringsregeln kan också anges för hela databasen och per tabell. Detta beskrivs utförligt i MySQL-dokumentationen under `documented thoroughly`_. I sådana fall måste du ange sorteringsregeln genom att ändra databasinställningarna eller tabellerna direkt. Django tillhandahåller inget API för att ändra dem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:81c1d5472ad0322290bbf9b93ab3c864:l:sv",
+    "source": {
+      "other": "By default, with a UTF-8 database, MySQL will use the ``utf8mb4_0900_ai_ci`` collation. This results in all string equality comparisons being done in a *case-insensitive* manner. That is, ``\"Fred\"`` and ``\"freD\"`` are considered equal at the database level. If you have a unique constraint on a field, it would be illegal to try to insert both ``\"aa\"`` and ``\"AA\"`` into the same column, since they compare as equal (and, hence, non-unique) with the default collation. If you want case-sensitive comparisons on a particular column or table, change the column or table to use the ``utf8mb4_0900_as_cs`` collation."
+    },
+    "old": {
+      "other": "Som standard, med en UTF-8-databas, kommer MySQL att använda kollationen ``utf8mb4_0900_ai_ci``. Detta resulterar i att alla jämförelser av stränglikhet görs på ett *case-insensitive* sätt. Det innebär att ``\"Fred\"`` och ``\"freD\"`` betraktas som lika på databasnivå. Om du har en unik begränsning på ett fält skulle det vara olagligt att försöka infoga både ``\"aa\"`` och ``\"AA\"`` i samma kolumn, eftersom de jämförs som lika (och därmed icke-unika) med standardkollationen. Om du vill ha jämförelser med skiftlägeskänslighet i en viss kolumn eller tabell, ändrar du kolumnen eller tabellen så att den använder sorteringen ``utf8mb4_0900_as_cs``."
+    },
+    "readback": {
+      "other": "Som standard använder MySQL sorteringsregeln ``utf8mb4_0900_ai_ci`` för en UTF-8-databas. Det innebär att alla likhetsjämförelser av strängar görs *utan hänsyn till skiftläge*. ``\"Fred\"`` och ``\"freD\"`` betraktas alltså som lika på databasnivå. Om ett fält har ett unikhetsvillkor går det inte att infoga både ``\"aa\"`` och ``\"AA\"`` i samma kolumn, eftersom de jämförs som lika med standardsorteringsregeln. Om du vill ha skiftlägeskänsliga jämförelser i en viss kolumn eller tabell ändrar du kolumnens eller tabellens sorteringsregel till ``utf8mb4_0900_as_cs``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:891e0038d75158aca9228a627b45ae9a:l:sv",
+    "source": {
+      "other": "Please note that according to `MySQL Unicode Character Sets`_, comparisons for the ``utf8mb4_general_ci`` collation are faster, but slightly less correct, than comparisons for ``utf8mb4_unicode_ci``. If this is acceptable for your application, you should use ``utf8mb4_general_ci`` because it is faster. If this is not acceptable (for example, if you require German dictionary order), use ``utf8mb4_unicode_ci`` because it is more accurate."
+    },
+    "old": {
+      "other": "Observera att enligt `MySQL Unicode Character Sets`_ är jämförelser för `` utf8mb4_general_ci`` kollation snabbare, men något mindre korrekta än jämförelser för `` utf8mb4_unicode_ci``. Om detta är acceptabelt för ditt program bör du använda ``utf8mb4_general_ci`` eftersom det är snabbare. Om detta inte är acceptabelt (t.ex. om du behöver tysk ordboksordning), använd ``utf8mb4_unicode_ci`` eftersom det är mer exakt."
+    },
+    "readback": {
+      "other": "Observera att jämförelser med sorteringsregeln ``utf8mb4_general_ci`` enligt `MySQL Unicode Character Sets`_ är snabbare men något mindre korrekta än med ``utf8mb4_unicode_ci``. Om det är acceptabelt för ditt program bör du använda ``utf8mb4_general_ci`` eftersom den är snabbare. Om det inte är acceptabelt, till exempel om du behöver tysk ordboksordning, använder du ``utf8mb4_unicode_ci`` eftersom den är mer exakt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:460c1145cbd223666b810c79400c791d:l:sv",
+    "source": {
+      "other": "Model formsets validate unique fields in a case-sensitive manner. Thus when using a case-insensitive collation, a formset with unique field values that differ only by case will pass validation, but upon calling ``save()``, an ``IntegrityError`` will be raised."
+    },
+    "old": {
+      "other": "Modellformulären validerar unika fält på ett skiftlägeskänsligt sätt. Om man använder en kollationering som inte tar hänsyn till versaler kommer en formuläruppsättning med unika fältvärden som endast skiljer sig åt genom versaler att klara valideringen, men när man anropar ``save()`` kommer ett ``IntegrityError`` att uppstå."
+    },
+    "readback": {
+      "other": "Modellformuläruppsättningar validerar unika fält med hänsyn till skiftläge. Med en sorteringsregel som inte tar hänsyn till skiftläge klarar därför en formuläruppsättning med unika fältvärden som bara skiljer sig i skiftläge valideringen, men när du anropar ``save()`` uppstår ett ``IntegrityError``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:96965d6369a6dd918c0c5f65e92ab4c4:l:sv",
+    "source": {
+      "other": "MySQL option files."
+    },
+    "old": {
+      "other": "MySQL-alternativfiler."
+    },
+    "readback": {
+      "other": "MySQL:s alternativfiler."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0855c4cb0626f9c4dc6ef8d1ac7c59dd:l:sv",
+    "source": {
+      "other": "The default value of the ``sql_mode`` option contains ``STRICT_TRANS_TABLES``. That option escalates warnings into errors when data are truncated upon insertion, so Django highly recommends activating a `strict mode`_ for MySQL to prevent data loss (either ``STRICT_TRANS_TABLES`` or ``STRICT_ALL_TABLES``)."
+    },
+    "old": {
+      "other": "Standardvärdet för alternativet ``sql_mode`` innehåller ``STRICT_TRANS_TABLES``. Alternativet gör varningar till fel när data trunkeras vid infogning, så Django rekommenderar starkt att du aktiverar ett `strict mode`_ för MySQL för att förhindra dataförlust (antingen ``STRICT_TRANS_TABLES`` eller ``STRICT_ALL_TABLES``)."
+    },
+    "readback": {
+      "other": "Standardvärdet för alternativet ``sql_mode`` innehåller ``STRICT_TRANS_TABLES``. Alternativet gör varningar till fel när data trunkeras vid infogning, så Django rekommenderar starkt att du aktiverar ett `strict mode`_ för MySQL för att förhindra dataförlust (antingen ``STRICT_TRANS_TABLES`` eller ``STRICT_ALL_TABLES``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:27ba51fe21f27d807af8269f40f60f2e:l:sv",
+    "source": {
+      "other": "When running concurrent loads, database transactions from different sessions (say, separate threads handling different requests) may interact with each other. These interactions are affected by each session's `transaction isolation level`_. You can set a connection's isolation level with an ``'isolation_level'`` entry in the :setting:`OPTIONS` part of your database configuration in :setting:`DATABASES`. Valid values for this entry are the four standard isolation levels:"
+    },
+    "old": {
+      "other": "När samtidiga belastningar körs kan databastransaktioner från olika sessioner (t.ex. separata trådar som hanterar olika förfrågningar) interagera med varandra. Dessa interaktioner påverkas av varje sessions `transaktionsisoleringsnivå`_. Du kan ange en anslutnings isoleringsnivå med en ``'isolation_level'``-post i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`. Giltiga värden för den här posten är de fyra standardisoleringsnivåerna:"
+    },
+    "readback": {
+      "other": "När flera sessioner körs samtidigt kan deras databastransaktioner påverka varandra, till exempel när separata trådar hanterar olika begäranden. Hur de påverkar varandra beror på varje sessions `transaction isolation level`_. Du kan ange en anslutnings isoleringsnivå med en ``'isolation_level'``-post i :setting:`OPTIONS`-delen av din databaskonfiguration i :setting:`DATABASES`. Giltiga värden för posten är de fyra standardisoleringsnivåerna:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ce8a9146a6a56e0c6829ff1da5ef6173:l:sv",
+    "source": {
+      "other": "or ``None`` to use the server's configured isolation level. However, Django works best with and defaults to read committed rather than MySQL's default, repeatable read. Data loss is possible with repeatable read. In particular, you may see cases where :meth:`~django.db.models.query.QuerySet.get_or_create` will raise an :exc:`~django.db.IntegrityError` but the object won't appear in a subsequent :meth:`~django.db.models.query.QuerySet.get` call."
+    },
+    "old": {
+      "other": "eller ``None`` för att använda serverns konfigurerade isoleringsnivå. Django fungerar dock bäst med och använder som standard read committed i stället för MySQL:s standard, repeatable read. Dataförlust är möjlig med repeterbar läsning. I synnerhet kan du se fall där :meth:`~django.db.models.query.QuerySet.get_or_create` kommer att ge upphov till ett :exc:`~django.db.IntegrityError` men objektet kommer inte att visas i ett efterföljande :meth:`~django.db.models.query.QuerySet.get`-anrop."
+    },
+    "readback": {
+      "other": "eller ``None`` för att använda serverns konfigurerade isoleringsnivå. Django fungerar dock bäst med och använder som standard read committed i stället för MySQL:s standard, repeatable read. Dataförlust är möjlig med repeatable read. Du kan till exempel råka ut för att :meth:`~django.db.models.query.QuerySet.get_or_create` ger ett :exc:`~django.db.IntegrityError` men att objektet inte visas vid ett efterföljande :meth:`~django.db.models.query.QuerySet.get`-anrop."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c0e3e62b88e49bf057be9f0ded85740:l:sv",
+    "source": {
+      "other": "This sets the default storage engine upon connecting to the database. After your tables have been created, you should remove this option as it adds a query that is only needed during table creation to each database connection."
+    },
+    "old": {
+      "other": "Detta anger standardlagringsmotorn vid anslutning till databasen. När tabellerna har skapats bör du ta bort det här alternativet eftersom det lägger till en fråga som bara behövs när tabellerna skapas i varje databasanslutning."
+    },
+    "readback": {
+      "other": "Detta anger standardlagringsmotorn vid anslutning till databasen. När tabellerna har skapats bör du ta bort alternativet, eftersom det lägger till en fråga i varje databasanslutning som bara behövs när tabellerna skapas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:868bccebb552452117dd3e130affe4da:l:sv",
+    "source": {
+      "other": "There are `known issues`_ in even the latest versions of MySQL that can cause the case of a table name to be altered when certain SQL statements are executed under certain conditions. It is recommended that you use lowercase table names, if possible, to avoid any problems that might arise from this behavior. Django uses lowercase table names when it auto-generates table names from models, so this is mainly a consideration if you are overriding the table name via the :class:`~django.db.models.Options.db_table` parameter."
+    },
+    "old": {
+      "other": "Det finns `kända problem`_ även i de senaste versionerna av MySQL som kan leda till att versalerna i ett tabellnamn ändras när vissa SQL-satser körs under vissa förhållanden. Det rekommenderas att du använder små bokstäver i tabellnamn, om möjligt, för att undvika problem som kan uppstå på grund av detta beteende. Django använder små bokstäver i tabellnamn när det automatiskt genererar tabellnamn från modeller, så detta är främst ett övervägande om du åsidosätter tabellnamnet via :class:`~django.db.models.Options.db_table`-parametern."
+    },
+    "readback": {
+      "other": "Det finns `known issues`_ även i de senaste versionerna av MySQL som kan göra att skiftläget i ett tabellnamn ändras när vissa SQL-satser körs under vissa förhållanden. Använd om möjligt små bokstäver i tabellnamn för att undvika problem som kan uppstå till följd av detta beteende. Django använder små bokstäver när det automatiskt skapar tabellnamn från modeller, så detta behöver du främst tänka på om du åsidosätter tabellnamnet med parametern :class:`~django.db.models.Options.db_table`."
+    }
   }
 ]
