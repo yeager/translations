@@ -37162,5 +37162,209 @@
     "readback": {
       "other": "För enkelhetens skull innehöll Django 1.0 en valfri mellanprogramsklass, ``django.middleware.http.SetRemoteAddrFromForwardedFor``, som uppdaterade värdet på ``REMOTE_ADDR`` utifrån HTTP-huvudet ``X-Forwarded-For``, som ofta anges av vissa proxykonfigurationer."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f624236e6ea6faa7447bc1a698e5d541:l:sv",
+    "source": {
+      "other": "Introduce your modified version of ``SetRemoteAddrFromForwardedFor`` as a piece of middleware in your own project."
+    },
+    "old": {
+      "other": "Presentera din modifierade version av ``SetRemoteAddrFromForwardedFor`` som en del av middleware i ditt eget projekt."
+    },
+    "readback": {
+      "other": "Föreslå din modifierade version av ``SetRemoteAddrFromForwardedFor`` som ett mellanprogram i ditt eget projekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:04ebde821ecaae6f8c598f8058c07a62:l:sv",
+    "source": {
+      "other": "In Django 1.0, files uploaded and stored in a model's :class:`FileField` were saved to disk before the model was saved to the database. This meant that the actual file name assigned to the file was available before saving. For example, it was available in a model's pre-save signal handler."
+    },
+    "old": {
+      "other": "I Django 1.0 sparades filer som laddades upp och lagrades i en modells :class:`FileField` till disk innan modellen sparades till databasen. Detta innebar att det faktiska filnamnet som tilldelats filen var tillgängligt innan det sparades. Det var t.ex. tillgängligt i en modells signalhanterare före sparandet."
+    },
+    "readback": {
+      "other": "I Django 1.0 sparades filer som laddats upp och lagrats i en modells :class:`FileField` till disk innan modellen sparades i databasen. Det innebar att det faktiska filnamnet var tillgängligt före sparandet, till exempel i en modells signalhanterare före sparandet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3394fc5da5884d0f8612fbf034536183:l:sv",
+    "source": {
+      "other": "This is backwards-incompatible if you were modifying ``self.initial`` in a model formset's ``__init__``, or if you relied on the internal ``_total_form_count`` or ``_initial_form_count`` attributes of BaseFormSet. Those attributes are now public methods."
+    },
+    "old": {
+      "other": "Ändringen är inte bakåtkompatibel om du ändrade ``self.initial`` i en formuläruppsättnings ``__init__`` eller förlitade dig på de interna attributen ``_total_form_count`` och ``_initial_form_count`` i BaseFormSet. De är nu publika metoder."
+    },
+    "readback": {
+      "other": "Ändringen är inte bakåtkompatibel om du ändrade ``self.initial`` i en formuläruppsättnings ``__init__`` eller förlitade dig på de interna attributen ``_total_form_count`` och ``_initial_form_count`` i BaseFormSet. De är nu publika metoder."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eaf5995ae3525b35aab47f0371d25f09:l:sv",
+    "source": {
+      "other": "It's now possible to run SQL aggregate queries (i.e. ``COUNT()``, ``MAX()``, ``MIN()``, etc.) from within Django's ORM. You can choose to either return the results of the aggregate directly, or else annotate the objects in a :class:`~django.db.models.query.QuerySet` with the results of the aggregate query."
+    },
+    "old": {
+      "other": "Det är nu möjligt att köra SQL-aggregatfrågor (dvs. ``COUNT()``, ``MAX()``, ``MIN()``, etc.) från Djangos ORM. Du kan välja att antingen returnera resultaten av aggregatet direkt, eller annotera objekten i en :class:`~django.db.models.query.QuerySet` med resultaten av den aggregerade frågan."
+    },
+    "readback": {
+      "other": "Det är nu möjligt att köra SQL-aggregatfrågor (dvs. ``COUNT()``, ``MAX()``, ``MIN()`` osv.) från Djangos ORM. Du kan välja att returnera resultaten av aggregatet direkt eller annotera objekten i en :class:`~django.db.models.query.QuerySet` med resultaten av aggregatfrågan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:03b33d02677a93dfd3156fb9a1d62b92:l:sv",
+    "source": {
+      "other": "You can now control whether or not Django manages the life-cycle of the database tables for a model using the :attr:`~Options.managed` model option. This defaults to ``True``, meaning that Django will create the appropriate database tables in ``syncdb`` and remove them as part of the ``reset`` command. That is, Django *manages* the database table's lifecycle."
+    },
+    "old": {
+      "other": "Du kan nu kontrollera om Django hanterar livscykeln för databastabellerna för en modell med hjälp av modellalternativet :attr:`~Options.managed`. Standardvärdet är ``True``, vilket innebär att Django kommer att skapa lämpliga databastabeller i ``syncdb`` och ta bort dem som en del av kommandot ``reset``. Det vill säga, Django *hanterar* databastabellens livscykel."
+    },
+    "readback": {
+      "other": "Du kan nu styra om Django hanterar livscykeln för en modells databastabeller med modellalternativet :attr:`~Options.managed`. Standardvärdet är ``True``, vilket innebär att Django skapar de aktuella databastabellerna i ``syncdb`` och tar bort dem som en del av kommandot ``reset``. Django *hanterar* alltså databastabellens livscykel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41443a6a840ae39b1619d68ddaba276b:l:sv",
+    "source": {
+      "other": "All the details can be found in the :ref:`proxy models documentation <proxy-models>`. This feature is similar on the surface to unmanaged models, so the documentation has an explanation of :ref:`how proxy models differ from unmanaged models <proxy-vs-unmanaged-models>`."
+    },
+    "old": {
+      "other": "Alla detaljer finns i :ref:`dokumentationen för proxymodeller <proxy-models>`. Den här funktionen liknar på ytan ohanterade modeller, så dokumentationen innehåller en förklaring av :ref:`hur proxymodeller skiljer sig från ohanterade modeller <proxy-vs-unmanaged-models>`."
+    },
+    "readback": {
+      "other": "Mer information finns i :ref:`dokumentationen om proxymodeller <proxy-models>`. Funktionen liknar vid första anblick modeller som Django inte hanterar, så dokumentationen förklarar :ref:`hur proxymodeller skiljer sig från modeller som inte hanteras <proxy-vs-unmanaged-models>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a66a09ccc921017eaceb61246763f4d1:l:sv",
+    "source": {
+      "other": "A few notable improvements have been made to the :doc:`testing framework </topics/testing/index>`."
+    },
+    "old": {
+      "other": "Några anmärkningsvärda förbättringar har gjorts i :doc:`testningsramverket </topics/testing/index>`."
+    },
+    "readback": {
+      "other": "Några märkbara förbättringar har gjorts i :doc:`testramverket </topics/testing/index>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1397ea236d6c955ba06a1ee7e29ecfb5:l:sv",
+    "source": {
+      "other": "This was accomplished through the introduction of transaction-based tests: when using :class:`django.test.TestCase`, your tests will now be run in a transaction which is rolled back when finished, instead of by flushing and re-populating the database. This results in an immense speedup for most types of unit tests. See the documentation for :class:`TestCase` and :class:`TransactionTestCase` for a full description, and some important notes on database support."
+    },
+    "old": {
+      "other": "Detta åstadkoms genom införandet av transaktionsbaserade tester: när du använder :class:`django.test.TestCase`, kommer dina tester nu att köras i en transaktion som rullas tillbaka när den är klar, istället för genom att spola och fylla på databasen igen. Detta resulterar i en enorm hastighetshöjning för de flesta typer av enhetstester. Se dokumentationen för :class:`TestCase` och :class:`TransactionTestCase` för en fullständig beskrivning och några viktiga anmärkningar om databasstöd."
+    },
+    "readback": {
+      "other": "Detta blev möjligt genom transaktionsbaserade tester. När du använder :class:`django.test.TestCase` körs testerna nu i en transaktion som återställs när den är klar, i stället för att databasen töms och fylls på nytt. Det ger en mycket stor hastighetsökning för de flesta typer av enhetstester. Se dokumentationen för :class:`TestCase` och :class:`TransactionTestCase` för en fullständig beskrivning och viktig information om databasstöd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a4d0900cd4a4d3cf8dafa83f01af734a:l:sv",
+    "source": {
+      "other": "A new list interface methods for ``GEOSGeometry`` objects."
+    },
+    "old": {
+      "other": "En ny listbaserad uppsättning metoder för ``GEOSGeometry``-objekt."
+    },
+    "readback": {
+      "other": "Ett nytt listgränssnitt med metoder för ``GEOSGeometry``-objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3fa1d9e34e785309938d513f94dbfc35:l:sv",
+    "source": {
+      "other": ":doc:`Cache backends </topics/cache>` now support ``incr()`` and ``decr()`` commands to increment and decrement the value of a cache key. On cache backends that support atomic increment/decrement -- most notably, the memcached backend -- these operations will be atomic, and quite fast."
+    },
+    "old": {
+      "other": ":doc:`Cache-backendmoduler </topics/cache>` stöder nu kommandona ``incr()`` och ``decr()`` för att öka och minska värdet på en cachenyckel. På cache-backendmoduler som stöder atomär ökning och minskning, framför allt memcached, är operationerna atomära och går ganska snabbt."
+    },
+    "readback": {
+      "other": ":doc:`Serverdelar för cachelagring </topics/cache>` stöder nu kommandona ``incr()`` och ``decr()`` för att öka och minska värdet på en cachenyckel. I serverdelar som stöder atomär ökning och minskning, framför allt memcached, är operationerna atomära och går ganska snabbt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9a3e6ada322a682acad6938068bf9eee:l:sv",
+    "source": {
+      "other": "The ``postgresql_psycopg2`` backend now supports :ref:`native PostgreSQL autocommit <postgresql-notes>`. This is an advanced, PostgreSQL-specific feature, that can make certain read-heavy applications a good deal faster."
+    },
+    "old": {
+      "other": "Backend `` postgresql_psycopg2`` stöder nu :ref:`native PostgreSQL autocommit <postgresql-notes>`. Detta är en avancerad, PostgreSQL-specifik funktion som kan göra vissa läskrävande appar en hel del snabbare."
+    },
+    "readback": {
+      "other": "Serverdelen ``postgresql_psycopg2`` stöder nu :ref:`PostgreSQLs inbyggda automatiska bekräftelse <postgresql-notes>`. Detta är en avancerad, PostgreSQL-specifik funktion som kan göra vissa läsintensiva appar betydligt snabbare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce6702395b6c4386031976196f45af28:l:sv",
+    "source": {
+      "other": "To fix bugs with cookies in Internet Explorer, Safari, and possibly other browsers, our encoding of cookie values was changed so that the characters comma and semi-colon are treated as non-safe characters, and are therefore encoded as ``\\054`` and ``\\073`` respectively. This could produce backwards incompatibilities, especially if you are storing comma or semi-colon in cookies and have JavaScript code that parses and manipulates cookie values client-side."
+    },
+    "old": {
+      "other": "För att rätta fel med kakor i Internet Explorer, Safari och möjligen andra webbläsare ändrades kodningen av kakvärden så att komma och semikolon behandlas som osäkra tecken och därför kodas som ``\\\\054`` respektive ``\\\\073``. Det kan leda till bakåtinkompatibilitet, särskilt om du lagrar kommatecken eller semikolon i kakor och har JavaScript-kod som tolkar och ändrar kakvärden på klientsidan."
+    },
+    "readback": {
+      "other": "För att rätta fel med kakor i Internet Explorer, Safari och möjligen andra webbläsare ändrades kodningen av kakvärden så att komma och semikolon behandlas som osäkra tecken och därför kodas som ``\\054`` respektive ``\\073``. Det kan leda till problem med bakåtkompatibiliteten, särskilt om du lagrar kommatecken eller semikolon i kakor och har JavaScript-kod som tolkar och ändrar kakvärden på klientsidan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:10532be4303ecc239ab2bcb4aefe14c8:l:sv",
+    "source": {
+      "other": "With one exception, Django 1.1.3 maintains backwards compatibility with Django 1.1.2. It also contains a number of fixes and other improvements. Django 1.1.2 is a recommended upgrade for any development or deployment currently using or targeting Django 1.1."
+    },
+    "old": {
+      "other": "Med ett undantag är Django 1.1.3 bakåtkompatibel med Django 1.1.2. Den innehåller också ett antal korrigeringar och andra förbättringar. Django 1.1.2 är en rekommenderad uppgradering för all utveckling eller distribution som för närvarande använder eller riktar in sig på Django 1.1."
+    },
+    "readback": {
+      "other": "Med ett undantag är Django 1.1.3 bakåtkompatibelt med Django 1.1.2. Det innehåller också ett antal rättelser och andra förbättringar. Django 1.1.2 är en rekommenderad uppgradering för all utveckling eller driftsättning som använder eller riktar sig mot Django 1.1."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4b2fd0b05e845c86a36ff1d79dd5873d:l:sv",
+    "source": {
+      "other": "Browsers have strict same-origin policies regarding XMLHttpRequest."
+    },
+    "old": {
+      "other": "Webbläsare har en strikt policy för samma ursprung vid XMLHttpRequest."
+    },
+    "readback": {
+      "other": "Webbläsare har strikta regler om samma ursprung för XMLHttpRequest."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:38f107f35e94dd29609ab62db3c491fc:l:sv",
+    "source": {
+      "other": "To remedy this, Django will now apply full CSRF validation to all requests, regardless of apparent AJAX origin. This is technically backwards-incompatible, but the security risks have been judged to outweigh the compatibility concerns in this case."
+    },
+    "old": {
+      "other": "För att åtgärda detta kommer Django nu att tillämpa fullständig CSRF-validering på alla förfrågningar, oavsett uppenbart AJAX-ursprung. Detta är tekniskt sett bakåtkompatibelt, men säkerhetsriskerna har bedömts vara större än kompatibilitetsproblemen i det här fallet."
+    },
+    "readback": {
+      "other": "För att åtgärda detta tillämpar Django nu fullständig CSRF-validering på alla begäranden, oavsett om de verkar komma från AJAX. Ändringen bryter tekniskt sett bakåtkompatibiliteten, men säkerhetsriskerna har bedömts väga tyngre än kompatibilitetsproblemen i det här fallet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c4ae3c89a0bf84f746948ce1cefe9979:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-1.10>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-1.10>` you'll want to be aware of when upgrading from Django 1.9 or older versions. We've :ref:`dropped some features <removed-features-1.10>` that have reached the end of their deprecation cycle, and we've :ref:`begun the deprecation process for some features <deprecated-features-1.10>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker de :ref:`nya funktionerna <whats-new-1.10>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-1.10>` som du vill vara medveten om när du uppgraderar från Django 1.9 eller äldre versioner. Vi har :ref:`ta bort några funktioner <removed-features-1.10>` som har nått slutet av sin utfasningscykel, och vi har :ref:`startat utfasningsprocessen för några funktioner <deprecated-features-1.10>`."
+    },
+    "readback": {
+      "other": "Den här versionsinformationen beskriver :ref:`nya funktioner <whats-new-1.10>` och vissa :ref:`ändringar som bryter bakåtkompatibiliteten <backwards-incompatible-1.10>` som du bör känna till när du uppgraderar från Django 1.9 eller äldre. Vi har :ref:`tagit bort vissa funktioner <removed-features-1.10>` som nått slutet av sin utfasningscykel och :ref:`börjat fasa ut vissa funktioner <deprecated-features-1.10>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:93a0c84ce9b224fcd10ef740d3472f2b:l:sv",
+    "source": {
+      "other": "For sites running on a subpath, the default :attr:`URL for the \"View site\" link <django.contrib.admin.AdminSite.site_url>` at the top of each admin page will now point to ``request.META['SCRIPT_NAME']`` if set, instead of ``/``."
+    },
+    "old": {
+      "other": "För webbplatser som körs under en undersökväg pekar standardvärdet för :attr:`URL:en för länken ”Visa webbplats” <django.contrib.admin.AdminSite.site_url>` högst upp på varje administrationssida nu på ``request.META['SCRIPT_NAME']`` om det är angivet, annars på ``/``."
+    },
+    "readback": {
+      "other": "För webbplatser som körs under en undersökväg pekar standardvärdet för :attr:`URL:en för länken ”Visa webbplats” <django.contrib.admin.AdminSite.site_url>` högst upp på varje administrationssida nu på ``request.META['SCRIPT_NAME']`` om det är angivet, annars på ``/``."
+    }
   }
 ]
