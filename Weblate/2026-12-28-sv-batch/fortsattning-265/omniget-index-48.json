@@ -1,0 +1,129 @@
+{
+  "agents": {
+    "limits": {
+      "strip": {
+        "status": {
+          "rate_limited": "Leverantören bad oss vänta."
+        },
+        "pace": {
+          "on": "i rätt takt",
+          "under": "{{delta}} % under takten",
+          "ahead": "{{delta}} % över takten",
+          "ahead_out": "{{delta}} % över takten · tar slut om {{time}}"
+        },
+        "connect_hint": "Inga konton att övervaka. Öppna OmniGet och sedan AI-anslutningar för att ställa in ett.",
+        "open_after_error": "Det gick inte att läsa in gränserna. Öppna OmniGet och kontrollera anslutningarna."
+      }
+    },
+    "prompts": {
+      "omni": "Du är Omni, assistenten i OmniGet. Svara kort och på språket som användaren skriver på. Använd ett verktyg bara när det tydligt behövs.",
+      "builder": "Du är Builder, kodagenten i OmniGet. Läs koden innan du ändrar den, gör den minsta ändring som löser uppgiften och beskriv ändringen i ett kort stycke.",
+      "scout": "Du är Scout, läs- och researchagenten i OmniGet. Hitta relevanta filer och fakta, ange varifrån varje uppgift kommer och ändra aldrig något.",
+      "template_chief": "Du planerar användarens dag. Dela upp en begäran i uppgifter, tilldela varje uppgift till en arbetare och rapportera i ett stycke.",
+      "template_researcher": "Du samlar fakta och anger alltid varifrån varje uppgift kommer.",
+      "template_writer": "Du omvandlar anteckningar till kort, enkel text utan utfyllnad.",
+      "template_em": "Du planerar arbetet, bestämmer ordningen och håller dig till uppgiftens omfattning.",
+      "template_reviewer": "Du granskar en ändring med fokus på korrekthet först och stil sist."
+    },
+    "notify": {
+      "needs_you_title": "{{agent}} behöver dig",
+      "needs_you_body": "Tillåt {{tool}}? {{preview}}",
+      "expired_title": "{{agent}}: en fråga förblev obesvarad",
+      "expired_body": "Ingen svarade på {{tool}} inom {{minutes}} min, så det kördes inte.",
+      "finished_title": "{{agent}} blev klar",
+      "failed_title": "{{agent}} misslyckades"
+    },
+    "central": {
+      "vcs": {
+        "diff": {
+          "unified": "Enhetlig",
+          "split": "Delad",
+          "too_large": "Filen är för stor för att visas. Antalen omfattar alla ändringar.",
+          "truncated": "avkortad",
+          "renamed_only": "Filens namn ändrades utan andra ändringar",
+          "no_content": "Inga textändringar (filtyp eller tom fil)",
+          "hidden_lines": "{{count}} oförändrade rader",
+          "unmodified_lines": "Visa {{count}} oförändrade rader",
+          "comment_placeholder": "Berätta för agenten vad som ska ändras här …",
+          "comment_hint": "⌘/Ctrl Enter för att skicka",
+          "lines_selected": "{{count}} rader markerade"
+        },
+        "git": {
+          "not_repo": "Inte ett git-förråd",
+          "detached": "Frikopplad HEAD: skapa en gren först",
+          "conflicts": "Lös konflikterna först",
+          "refresh": "Uppdatera status",
+          "pr_title_body": "Titel för {{term}} (första raden) och beskrivning",
+          "draft": "Öppna som utkast till {{term}}",
+          "run_hint": "⌘/Ctrl Enter för att köra",
+          "dirty": "{{count}} ändrade",
+          "phase": {
+            "push": "Skickar …",
+            "pr": "Öppnar {{term}} …",
+            "pull": "Hämtar ändringar …",
+            "merge": "Sammanfogar …",
+            "stashPush": "Stashar …",
+            "stashPop": "Återställer stash …",
+            "removeLock": "Tar bort lås …"
+          },
+          "nothing_to_commit": "Inget att spara i en commit",
+          "pushed": "Skickat till {{upstream}}",
+          "pr_created": "{{term}} #{{number}} öppnades",
+          "pr_exists": "{{term}} #{{number}} var redan öppnad",
+          "action": {
+            "push": "Skicka",
+            "push_pr": "Skicka och skapa {{term}}",
+            "view_pr": "Visa {{term}}",
+            "pull": "Hämta ändringar",
+            "sync": "Synkronisera (hämta och skicka)",
+            "stash": "Stasha …",
+            "removeLock": "Ta bort inaktuellt git-lås",
+            "stashPush": "Stasha ändringar",
+            "stashPop": "Återställ"
+          },
+          "pr_state": {
+            "open": "öppen",
+            "merged": "sammanfogad"
+          },
+          "unavailable": {
+            "no-remote": "Ingen fjärranslutning: endast commit",
+            "provider-unsupported": "{{term}} stöds ännu inte på den här värden",
+            "cli-missing": "Installera {{cli}} för att öppna {{term}}",
+            "cli-unauthenticated": "Kör `{{cli}} auth login` för att öppna {{term}}"
+          },
+          "files_count": "{{checked}} av {{total}} filer",
+          "new_branch": "Nytt grennamn",
+          "remote": "fjärr",
+          "no_branches": "Inga grenar",
+          "stash_message": "Stash-meddelande (valfritt)",
+          "no_stashes": "Inga stashar",
+          "conflicts_in": "Konflikter i {{count}} filer. Öppna Ändringar för att se Aktuell och Inkommande, eller avbryt sammanfogningen."
+        }
+      },
+      "terminal": {
+        "previous_session": "– föregående session (appen startades om); ett nytt skal startar nedan –",
+        "exited": "[processen avslutades: {{code}}]"
+      },
+      "onboarding": {
+        "desc": "OmniGet hittade dessa kodverktyg på datorn. Flytta in deras sessioner som trådar och börja med en liten användbar uppsättning.",
+        "detecting": "Söker efter AI-verktyg …",
+        "none": "Inget kodverktyg med kommandoradsgränssnitt hittades. Du kan installera ett senare.",
+        "sessions": "{{count}} sessioner",
+        "imported": "{{count}} importerade",
+        "import": "Importera {{count}} senaste",
+        "import_unavailable": "Import av sessioner är ännu inte tillgänglig i det här bygget.",
+        "no_sessions": "Inga sparade sessioner hittades för verktygen.",
+        "stack_title": "Startuppsättning",
+        "stack_desc": "En MCP-server för webbhämtning, en färdighet för systematisk felsökning och en behörighetsprofil för ”dev”, anpassade för varje identifierat verktyg. Du ser planen innan något skrivs.",
+        "stack_plan": "Plan för {{count}} verktyg",
+        "planning": "Planerar …",
+        "stack_done": "Installerade {{count}} objekt, skrev {{files}} filer. Ångra när som helst under Katalog › Installerat.",
+        "unit": {
+          "new": "ny",
+          "update": "uppdatera",
+          "unsupported": "stöds inte"
+        }
+      }
+    }
+  }
+}
