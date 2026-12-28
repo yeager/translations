@@ -43654,5 +43654,317 @@
     "readback": {
       "other": "En :ref:`generell mekanism för att hantera utfasning av modellfält <migrations-removing-model-fields>` lades till."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5246877fccaf2c64e513b6e187b71963:l:sv",
+    "source": {
+      "other": "Model field ``default``’s are now used when primary key field's are set to ``None``."
+    },
+    "old": {
+      "other": "Modellfältets ``default`` används nu när primärnyckelfältet är inställt på ``None``."
+    },
+    "readback": {
+      "other": "Standardvärdena för modellfält (``default``) används nu när primärnyckelfälten sätts till ``None``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ef73a8f8c1e09b926a2fd2290008a57d:l:sv",
+    "source": {
+      "other": "The ``GET`` and ``POST`` attributes of an :class:`~django.http.HttpRequest` object are now :class:`~django.http.QueryDict`\\s rather than dictionaries, and the ``FILES`` attribute is now a ``MultiValueDict``. This brings this class into line with the documentation and with ``WSGIRequest``."
+    },
+    "old": {
+      "other": "Attributen ``GET`` och ``POST`` i ett :class:`~django.http.HttpRequest`-objekt är nu :class:`~django.http.QueryDict``er i stället för lexikon, och attributet ``FILES`` är nu en ``MultiValueDict``. Detta gör att denna klass överensstämmer med dokumentationen och med ``WSGIRequest``."
+    },
+    "readback": {
+      "other": "Attributen ``GET`` och ``POST`` i ett :class:`~django.http.HttpRequest`-objekt är nu av typen :class:`~django.http.QueryDict` i stället för ordböcker, och attributet ``FILES`` är nu en ``MultiValueDict``. Detta gör att klassen överensstämmer med dokumentationen och med ``WSGIRequest``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e032957ba077231e489194faa62c22ed:l:sv",
+    "source": {
+      "other": "The new :meth:`HttpResponse.setdefault() <django.http.HttpResponse.setdefault>` method allows setting a header unless it has already been set."
+    },
+    "old": {
+      "other": "Den nya :meth:`HttpResponse.setdefault() <django.http.HttpResponse.setdefault>`-metoden gör det möjligt att ställa in en header om den inte redan har ställts in."
+    },
+    "readback": {
+      "other": "Den nya :meth:`HttpResponse.setdefault() <django.http.HttpResponse.setdefault>`-metoden gör det möjligt att ange ett svarshuvud om det inte redan har angetts."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff73bbff74df62d64c97bfc6ed5abdfe:l:sv",
+    "source": {
+      "other": "If you have written a custom management command that only accepts positional arguments and you didn't specify the ``args`` command variable, you might get an error like ``Error: unrecognized arguments: ...``, as variable parsing is now based on :mod:`argparse` which doesn't implicitly accept positional arguments. You can make your command backwards compatible by simply setting the ``args`` class variable. However, if you don't have to keep compatibility with older Django versions, it's better to implement the new :meth:`~django.core.management.BaseCommand.add_arguments` method as described in :doc:`/howto/custom-management-commands`."
+    },
+    "old": {
+      "other": "Om du har skrivit ett eget administrationskommando som endast accepterar positionella argument och inte angett kommandovariabeln ``args``, kan du få ett fel som ``Error: unrecognized arguments: ...`` eftersom tolkningen av variabler nu bygger på :mod:`argparse`, som inte implicit accepterar positionella argument. Du kan göra kommandot bakåtkompatibelt genom att helt enkelt ange klassvariabeln ``args``. Om du inte behöver behålla kompatibilitet med äldre Django-versioner är det dock bättre att implementera den nya metoden :meth:`~django.core.management.BaseCommand.add_arguments` enligt beskrivningen i :doc:`/howto/custom-management-commands`."
+    },
+    "readback": {
+      "other": "Om du har skrivit ett eget hanteringskommando som endast accepterar positionella argument och inte har angett kommandovariabeln ``args``, kan du få ett fel som ``Error: unrecognized arguments: ...``. Tolkningen av variabler bygger nu på :mod:`argparse`, som inte automatiskt accepterar positionella argument. Du kan göra kommandot bakåtkompatibelt genom att ange klassvariabeln ``args``. Om du inte behöver behålla kompatibiliteten med äldre Django-versioner är det dock bättre att implementera den nya metoden :meth:`~django.core.management.BaseCommand.add_arguments` enligt beskrivningen i :doc:`/howto/custom-management-commands`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a7b5b4df6770f38491d362f00a2b1e9e:l:sv",
+    "source": {
+      "other": "A field name that's longer than the column name length supported by a database can create problems. For example, with MySQL you'll get an exception trying to create the column, and with PostgreSQL the column name is truncated by the database (you may see a warning in the PostgreSQL logs)."
+    },
+    "old": {
+      "other": "Ett fältnamn som är längre än kolumnnamnets längd som stöds av en databas kan skapa problem. Med MySQL får du till exempel ett undantag som försöker skapa kolumnen, och med PostgreSQL trunkeras kolumnnamnet av databasen (du kan se en varning i PostgreSQL-loggarna)."
+    },
+    "readback": {
+      "other": "Ett fältnamn som är längre än vad databasen tillåter för kolumnnamn kan skapa problem. I MySQL får du till exempel ett undantag när du försöker skapa kolumnen, och i PostgreSQL trunkerar databasen kolumnnamnet (du kan se en varning i PostgreSQL-loggarna)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6894aba4557ceaeb6099cef9ca8b7a53:l:sv",
+    "source": {
+      "other": "The check also applies to the columns generated in an implicit ``ManyToManyField.through`` model. If you run into an issue there, use :attr:`~django.db.models.ManyToManyField.through` to create an explicit model and then specify :attr:`~django.db.models.Field.db_column` on its column(s) as needed."
+    },
+    "old": {
+      "other": "Kontrollen gäller även de kolumner som genereras i en implicit ``ManyToManyField.through``-modell. Om du stöter på problem där, använd :attr:`~django.db.models.ManyToManyField.through` för att skapa en explicit modell och ange sedan :attr:`~django.db.models.Field.db_column` på dess kolumn(er) efter behov."
+    },
+    "readback": {
+      "other": "Kontrollen gäller även kolumner som genereras i en implicit ``ManyToManyField.through``-modell. Om du stöter på problem där kan du använda :attr:`~django.db.models.ManyToManyField.through` för att skapa en explicit modell och sedan ange :attr:`~django.db.models.Field.db_column` för de kolumner som behöver det."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2cd312d891a90100f2a815abcda4b32e:l:sv",
+    "source": {
+      "other": "This also includes dropping support for PostGIS 1.3 and 1.4 as these versions are not supported on versions of PostgreSQL later than 8.4."
+    },
+    "old": {
+      "other": "Det innebär också att stödet för PostGIS 1.3 och 1.4 upphör, eftersom dessa versioner saknar stöd för PostgreSQL-versioner senare än 8.4."
+    },
+    "readback": {
+      "other": "Det innebär också att stödet för PostGIS 1.3 och 1.4 upphör, eftersom dessa versioner inte stöds på PostgreSQL-versioner senare än 8.4."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4bc0fb1dda75f7c353daaaabfd0623c6:l:sv",
+    "source": {
+      "other": "Priority of context processors for ``TemplateResponse`` brought in line with ``render``"
+    },
+    "old": {
+      "other": "Prioritering av kontextprocessorer för ``TemplateResponse`` i linje med ``render``"
+    },
+    "readback": {
+      "other": "Prioriteringen av kontextprocessorer för ``TemplateResponse`` följer nu samma ordning som för ``render``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:14b5c57d68d1fba901388318b0853f87:l:sv",
+    "source": {
+      "other": "The :class:`~django.template.response.TemplateResponse` constructor is designed to be a drop-in replacement for the :func:`~django.shortcuts.render` function. However, it had a slight incompatibility, in that for ``TemplateResponse``, context data from the passed in context dictionary could be shadowed by context data returned from context processors, whereas for ``render`` it was the other way around. This was a bug, and the behavior of ``render`` is more appropriate, since it allows the globally defined context processors to be overridden locally in the view. If you were relying on the fact context data in a ``TemplateResponse`` could be overridden using a context processor, you will need to change your code."
+    },
+    "old": {
+      "other": "Konstruktören :class:`~django.template.response.TemplateResponse` är utformad för att vara en direkt ersättning för funktionen :func:`~django.shortcuts.render`. Den hade dock en liten inkompatibilitet, i det att för ``TemplateResponse`` kunde kontextdata från den passerade kontextordboken skuggas av kontextdata som returnerades från kontextprocessorer, medan det för ``render`` var tvärtom. Detta var en bugg, och beteendet för ``render`` är mer lämpligt, eftersom det tillåter att de globalt definierade kontextprocessorerna åsidosätts lokalt i vyn. Om du förlitade dig på att kontextdata i en ``TemplateResponse`` kunde åsidosättas med hjälp av en kontextprocessor, måste du ändra din kod."
+    },
+    "readback": {
+      "other": "Konstruktören :class:`~django.template.response.TemplateResponse` är avsedd att kunna ersätta funktionen :func:`~django.shortcuts.render` direkt. Det fanns dock en mindre skillnad. För ``TemplateResponse`` kunde kontextdata från kontextprocessorer skugga data i den angivna kontextordboken, medan det för ``render`` var tvärtom. Det var ett fel. Beteendet hos ``render`` är lämpligare eftersom det gör det möjligt att åsidosätta de globalt definierade kontextprocessorerna lokalt i vyn. Om du förlitade dig på att en kontextprocessor kunde åsidosätta kontextdata i en ``TemplateResponse`` måste du ändra din kod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dc2649eee267abee2c2d0bc67eec8ce8:l:sv",
+    "source": {
+      "other": "``BaseDatabaseXXX`` classes have been moved to ``django.db.backends.base``. Please import them from the new locations::"
+    },
+    "old": {
+      "other": "klasserna ``BaseDatabaseXXX`` har flyttats till ``django.db.backends.base``. Importera dem från de nya platserna::"
+    },
+    "readback": {
+      "other": "Klasserna ``BaseDatabaseXXX`` har flyttats till ``django.db.backends.base``. Importera dem från de nya platserna::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ff02614928c1f4181f343a601ef5b97:l:sv",
+    "source": {
+      "other": "``join``"
+    },
+    "old": {
+      "other": "\"Ansluta"
+    },
+    "readback": {
+      "other": "``join``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a71c52936ca590d9e3f8fe3d425229f:l:sv",
+    "source": {
+      "other": "``linenumbers``"
+    },
+    "old": {
+      "other": "``linenummer``"
+    },
+    "readback": {
+      "other": "``linenumbers``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9ed0ef6fb455354a2468f1d7257c120e:l:sv",
+    "source": {
+      "other": "``unordered_list``"
+    },
+    "old": {
+      "other": "\"oordnad lista"
+    },
+    "readback": {
+      "other": "``unordered_list``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff9040971f040402c6047ea603c91310:l:sv",
+    "source": {
+      "other": "The default max size of the Oracle test tablespace has increased from 300M (or 200M, before 1.7.2) to 500M."
+    },
+    "old": {
+      "other": "Den maximala standardstorleken för Oracle test tablespace har ökat från 300M (eller 200M, före 1.7.2) till 500M."
+    },
+    "readback": {
+      "other": "Den maximala standardstorleken för Oracles tabellutrymme för tester har ökats från 300 M (eller 200 M före 1.7.2) till 500 M."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:77bf4d26d4a5b755488ec08d4b8a09b0:l:sv",
+    "source": {
+      "other": "``GenericIPAddressField.empty_strings_allowed`` is now ``False``. Database backends that interpret empty strings as null (only Oracle among the backends that Django includes) will no longer convert null values back to an empty string. This is consistent with other backends."
+    },
+    "old": {
+      "other": "``GenericIPAddressField.empty_strings_allowed`` är nu ``False``. Databasbackends som tolkar tomma strängar som null (endast Oracle bland de backends som Django inkluderar) kommer inte längre att konvertera null-värden tillbaka till en tom sträng. Detta är i överensstämmelse med andra backends."
+    },
+    "readback": {
+      "other": "``GenericIPAddressField.empty_strings_allowed`` är nu ``False``. Databasbakändar som tolkar tomma strängar som null (av dem som ingår i Django är det bara Oracle) omvandlar inte längre nullvärden tillbaka till en tom sträng. Detta stämmer överens med övriga bakändars beteende."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:940d49986c0ab84480d7f2d10bb198d3:l:sv",
+    "source": {
+      "other": "Django 1.6 introduced ``{% load cycle from future %}`` and ``{% load firstof from future %}`` syntax for forward compatibility of the :ttag:`cycle` and :ttag:`firstof` template tags. This syntax is now deprecated and will be removed in Django 1.10. You can simply remove the ``{% load ... from future %}`` tags."
+    },
+    "old": {
+      "other": "Django 1.6 introducerade ``{% load cycle from future %}`` och ``{% load firstof from future %}`` syntax för framåtkompatibilitet av :ttag:`cycle` och :ttag:`firstof` malltaggar. Denna syntax är nu föråldrad och kommer att tas bort i Django 1.10. Du kan helt enkelt ta bort ``{% load ... from future %}``-taggarna."
+    },
+    "readback": {
+      "other": "Django 1.6 introducerade syntaxen ``{% load cycle from future %}`` och ``{% load firstof from future %}`` för att ge malltaggarna :ttag:`cycle` och :ttag:`firstof` framåtkompatibilitet. Syntaxen har nu fasats ut och tas bort i Django 1.10. Du kan helt enkelt ta bort taggarna ``{% load ... from future %}``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:598a0f6e1efbe70475b54cf9798fbb96:l:sv",
+    "source": {
+      "other": "Passing a dotted path to ``reverse()`` and :ttag:`url`"
+    },
+    "old": {
+      "other": "Skicka en prickad sökväg till ``reverse()`` och :ttag:`url`"
+    },
+    "readback": {
+      "other": "Skicka en punkterad sökväg till ``reverse()`` och :ttag:`url`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e33ed072c222c6479f3e45b78b5ca130:l:sv",
+    "source": {
+      "other": "Reversing URLs by Python path is an expensive operation as it causes the path being reversed to be imported. This behavior has also resulted in a `security issue`_. Use :ref:`named URL patterns <naming-url-patterns>` for reversing instead."
+    },
+    "old": {
+      "other": "Omvänd URL-uppslagning med Python-sökväg är kostsam eftersom den importerade sökvägen måste läsas in. Beteendet har även lett till ett `säkerhetsproblem`_. Använd :ref:`namngivna URL-mönster <naming-url-patterns>` för omvänd uppslagning i stället."
+    },
+    "readback": {
+      "other": "Omvänd URL-uppslagning med en Python-sökväg är kostsam eftersom den kräver att sökvägen importeras. Beteendet har även lett till ett `säkerhetsproblem`_. Använd :ref:`namngivna URL-mönster <naming-url-patterns>` för omvänd uppslagning i stället."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6f9efda0af3455a2fbbad8f30f2a6cb3:l:sv",
+    "source": {
+      "other": "Aggregate methods and modules"
+    },
+    "old": {
+      "other": "Aggregerade metoder och moduler"
+    },
+    "readback": {
+      "other": "Aggregatmetoder och moduler"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff5dcc8dce9cbe249a3d7ba9b4b07567:l:sv",
+    "source": {
+      "other": ":class:`~django.forms.ModelChoiceField` and :class:`~django.forms.ModelMultipleChoiceField` took an undocumented, untested option ``cache_choices``. This cached querysets between multiple renderings of the same ``Form`` object. This option is subject to an accelerated deprecation and will be removed in Django 1.9."
+    },
+    "old": {
+      "other": ":class:`~django.forms.ModelChoiceField` och :class:`~django.forms.ModelMultipleChoiceField` hade det odokumenterade och otestade alternativet ``cache_choices``. Det cachelagrade QuerySet mellan flera återgivningar av samma ``Form``-objekt. Alternativet fasas ut enligt en förkortad tidsplan och tas bort i Django 1.9."
+    },
+    "readback": {
+      "other": ":class:`~django.forms.ModelChoiceField` och :class:`~django.forms.ModelMultipleChoiceField` hade det odokumenterade och otestade alternativet ``cache_choices``. Det cachelagrade frågeuppsättningar mellan flera återgivningar av samma ``Form``-objekt. Alternativet fasas ut enligt en förkortad tidsplan och tas bort i Django 1.9."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7da8f629f427649895778042b1477067:l:sv",
+    "source": {
+      "other": "Old :tfilter:`unordered_list` syntax"
+    },
+    "old": {
+      "other": "Gammal syntax för :tfilter:`unordered_list"
+    },
+    "readback": {
+      "other": "Gammal syntax för :tfilter:`unordered_list`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a579640493f411794fa1fcf2b02a0b56:l:sv",
+    "source": {
+      "other": "An older (pre-1.0), more restrictive and verbose input format for the :tfilter:`unordered_list` template filter has been deprecated::"
+    },
+    "old": {
+      "other": "Ett äldre och mer begränsat, utförligt indataformat från tiden före version 1.0 har fasats ut för mallfiltret :tfilter:`unordered_list`::"
+    },
+    "readback": {
+      "other": "Ett äldre, mer begränsat och omständligt indataformat från tiden före version 1.0 har fasats ut för mallfiltret :tfilter:`unordered_list`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b1d6164e98072500a8c0b3a1670f3a3a:l:sv",
+    "source": {
+      "other": "``is_admin_site`` argument to ``django.contrib.auth.views.password_reset()``"
+    },
+    "old": {
+      "other": "``is_admin_site`` argument till ``django.contrib.auth.views.password_reset()``"
+    },
+    "readback": {
+      "other": "Argumentet ``is_admin_site`` till ``django.contrib.auth.views.password_reset()``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f216e646af96f74c0258184f1af0147:l:sv",
+    "source": {
+      "other": "``django.views.generic.edit.FormMixin.get_form()``’s ``form_class`` argument"
+    },
+    "old": {
+      "other": "``django.views.generic.edit.FormMixin.get_form()``'s ``form_class`` argument"
+    },
+    "readback": {
+      "other": "Argumentet ``form_class`` för ``django.views.generic.edit.FormMixin.get_form()``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a458bd0f61b118b5edfde7838c8cfb7:l:sv",
+    "source": {
+      "other": "The following functions and classes will no longer accept a ``current_app`` parameter to set an URL namespace in Django 1.10:"
+    },
+    "old": {
+      "other": "Följande funktioner och klasser tar inte längre emot parametern ``current_app`` för att ange ett URL-namnrymd i Django 1.10:"
+    },
+    "readback": {
+      "other": "Följande funktioner och klasser tar inte längre emot parametern ``current_app`` för att ange en URL-namnrymd i Django 1.10:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c8616f1a4ff978f55a66e5c7239173eb:l:sv",
+    "source": {
+      "other": "Use the ``context`` parameter instead. When ``dictionary`` is passed as a positional argument, which is the most common idiom, no changes are needed."
+    },
+    "old": {
+      "other": "Använd parametern ``context`` istället. När ``dictionary`` skickas som ett positionellt argument, vilket är det vanligaste idiomet, behövs inga ändringar."
+    },
+    "readback": {
+      "other": "Använd parametern ``context`` i stället. När ``dictionary`` skickas som ett positionellt argument, vilket är vanligast, behövs inga ändringar."
+    }
   }
 ]
