@@ -149,3 +149,5 @@ Meet Lufts 256 poster jämfördes radvis. Formuleringar om diskutrymme, strömf�
 Systeminställningarnas 452 poster granskades mot engelskan. Bland annat förtydligades smartkort, språkinställningar och appbehörigheter. Lufts egen lint och runtime-test passerade för den aktuella patchen.
 
 Nätverks- och Bluetooth-inställningarnas 323 poster granskades mot engelskan. Bland annat rättades formuleringar om nycklar, parkoppling och anslutningar.
+
+Rovers 332 poster jämfördes radvis med engelskan. Bland annat förtydligades filbehörigheter, Git-åtgärder och ersättning av filer.
