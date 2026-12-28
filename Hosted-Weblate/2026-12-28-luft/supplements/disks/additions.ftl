@@ -93,15 +93,15 @@ disks-job-progress = { $operation ->
 disks-partition-type-linux-data = Linux-data
 disks-partition-type-linux-root = Linux-rot
 disks-partition-type-linux-home = Linux-hemkatalog
-disks-partition-type-linux-encrypted = Krypterad Linux
+disks-partition-type-linux-encrypted = Krypterad Linux-partition
 disks-partition-type-luft-state = Krypterad lagring för Luft
 disks-partition-type-linux-lvm = Linux LVM
 disks-partition-type-linux-swap = Linux-växlingsutrymme
 disks-partition-type-linux-boot = Linux-start
 disks-partition-type-efi = EFI-system
 disks-partition-type-bios-boot = BIOS-start
-disks-partition-type-microsoft-data = Microsoft grundläggande data
-disks-partition-type-microsoft-reserved = Microsoft reserverad
+disks-partition-type-microsoft-data = Grundläggande Microsoft-data
+disks-partition-type-microsoft-reserved = Reserverad för Microsoft
 disks-partition-type-windows-recovery = Windows-återställning
 disks-partition-type-apple-hfs = Apple HFS+
 disks-partition-type-apple-apfs = Apple APFS
@@ -320,10 +320,10 @@ disks-encryption-recovery-key = Återställningsnyckel
 disks-encryption-recovery-key-show = Visa
 disks-encryption-recovery-key-new = Ny nyckel…
 disks-encryption-passphrase = Lösenfras
-    .hint = Låser upp den här och på andra datorer
+    .hint = Låser upp den på den här datorn och på andra datorer
 disks-encryption-passphrase-change = Ändra…
 disks-encryption-saved = Sparad i din nyckelring
-    .hint = Du behöver inte skriva något för att låsa upp den här
+    .hint = Du behöver inte skriva något för att låsa upp den på den här datorn
 disks-encryption-forget = Glöm
 disks-encryption-turn-off-more = Stäng av kryptering…
 disks-encryption-turn-off-title = Stänga av krypteringen för ”{ $name }”?
@@ -378,7 +378,7 @@ disks-encrypt-ready-reformat = Redo att radera och kryptera
 disks-encrypt-summary-erased = Allt på ”{ $name }” raderas.
 disks-encrypt-summary-formatted = Den formateras som ext4 och krypteras.
 disks-encrypt-summary-auto = { $drive ->
-    [removable] Den låses upp automatiskt när du ansluter den här.
+    [removable] Den låses upp automatiskt när du ansluter den till den här datorn.
    *[built-in] Den låses upp automatiskt när datorn startar.
 }
 disks-encrypt-summary-background = Den är otillgänglig i några sekunder och krypteras sedan i bakgrunden medan du använder den.

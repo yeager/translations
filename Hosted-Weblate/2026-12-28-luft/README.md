@@ -139,3 +139,5 @@ Installationsguidens 275 poster har jämförts radvis med engelskan. Flera tilla
 Installationsprogrammets 56 poster jämfördes med källkoden. Fel om systemversioner och säkerhetsetiketter förtydligades. Nya patchen klarade Lufts egen lint och runtime-test.
 
 Skyddsinställningarnas 449 poster har jämförts radvis med engelskan. Bland annat förtydligades återställningsnycklar, USB-regler, kryptering och fjärrinloggning. Lufts egen lint och runtime-test passerade för den nya patchen.
+
+Diskarnas 270 poster har jämförts radvis. Partitionstyper och texter om lösenfraser och automatisk upplåsning förtydligades. Lufts egen lint och runtime-test passerade för den nya patchen.
