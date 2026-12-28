@@ -4066,5 +4066,281 @@
     "readback": {
       "other": "Ett undantag från :pep:`8` är våra regler om radlängder. Vi tillåter upp till 88 tecken i kod, eftersom det är radlängden som ``black`` använder. Dokumentation, kommentarer och dokumentationssträngar bör radbrytas vid 79 tecken. Dessa gränser kontrolleras när ``flake8`` körs."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:e07c683acab660bfc3cb763d468ff4c2:l:sv",
+    "source": {
+      "other": "f-strings should not be used for any string that may require translation, including error and logging messages. In general ``format()`` is more verbose, so the other formatting methods are preferred."
+    },
+    "old": {
+      "other": "f-strings bör inte användas för strängar som kan behöva översättas, t.ex. fel- och loggmeddelanden. I allmänhet är ``format()`` mer omständlig, så de andra formateringsmetoderna är att föredra."
+    },
+    "readback": {
+      "other": "f-strängar bör inte användas för strängar som kan behöva översättas, t.ex. fel- och loggmeddelanden. I allmänhet är uttryck med ``format()`` mer omständliga, så de andra formateringsmetoderna är att föredra."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:d97cf7c80466e1da69d431be0569e4f7:l:sv",
+    "source": {
+      "other": "In tests, use :meth:`~django.test.SimpleTestCase.assertRaisesMessage` and :meth:`~django.test.SimpleTestCase.assertWarnsMessage` instead of :meth:`~unittest.TestCase.assertRaises` and :meth:`~unittest.TestCase.assertWarns` so you can check the exception or warning message. Use :meth:`~unittest.TestCase.assertRaisesRegex` and :meth:`~unittest.TestCase.assertWarnsRegex` only if you need regular expression matching."
+    },
+    "old": {
+      "other": "I tester, använd :meth:`~django.test.SimpleTestCase.assertRaisesMessage` och :meth:`~django.test.SimpleTestCase.assertWarnsMessage` istället för :meth:`~unittest.TestCase.assertRaises` och :meth:`~unittest.TestCase.assertWarns` så att du kan kontrollera undantaget eller varningsmeddelandet. Använd :meth:`~unittest.TestCase.assertRaisesRegex` och :meth:`~unittest.TestCase.assertWarnsRegex` endast om du behöver matchning med reguljära uttryck."
+    },
+    "readback": {
+      "other": "Använd i tester :meth:`~django.test.SimpleTestCase.assertRaisesMessage` och :meth:`~django.test.SimpleTestCase.assertWarnsMessage` i stället för :meth:`~unittest.TestCase.assertRaises` och :meth:`~unittest.TestCase.assertWarns` så att du kan kontrollera undantags- eller varningsmeddelandet. Använd :meth:`~unittest.TestCase.assertRaisesRegex` och :meth:`~unittest.TestCase.assertWarnsRegex` endast om du behöver matcha reguljära uttryck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:da80e2fdae1a77751d175b45aea4e3e2:l:sv",
+    "source": {
+      "other": "Use :meth:`assertIs(…, True/False)<unittest.TestCase.assertIs>` for testing boolean values, rather than :meth:`~unittest.TestCase.assertTrue` and :meth:`~unittest.TestCase.assertFalse`, so you can check the actual boolean value, not the truthiness of the expression."
+    },
+    "old": {
+      "other": "Använd :meth:`assertIs(..., True/False)<unittest.TestCase.assertIs>` för att testa booleska värden, snarare än :meth:`~unittest.TestCase.assertTrue` och :meth:`~unittest.TestCase.assertFalse`, så att du kan kontrollera det faktiska booleska värdet, inte sanningshalten i uttrycket."
+    },
+    "readback": {
+      "other": "Använd :meth:`assertIs(…, True/False)<unittest.TestCase.assertIs>` för att testa booleska värden, i stället för :meth:`~unittest.TestCase.assertTrue` och :meth:`~unittest.TestCase.assertFalse`, så att du kan kontrollera det faktiska booleska värdet och inte uttryckets sanningsvärde."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:cce721f389b10bf5a0bac7f1538ff00e:l:sv",
+    "source": {
+      "other": "Quick start:"
+    },
+    "old": {
+      "other": "Snabb start:"
+    },
+    "readback": {
+      "other": "Snabbstart:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:898e7edca56d74c69803d2620e72ab2a:l:sv",
+    "source": {
+      "other": "Break long lines using parentheses and indent continuation lines by 4 spaces. Include a trailing comma after the last import and put the closing parenthesis on its own line."
+    },
+    "old": {
+      "other": "Bryt långa rader med parenteser och dra in fortsättningsraderna med 4 mellanslag. Sätt ett efterföljande kommatecken efter den sista importen och sätt den avslutande parentesen på en egen rad."
+    },
+    "readback": {
+      "other": "Bryt långa rader med parenteser och dra in fortsättningsraderna med 4 mellanslag. Sätt ett kommatecken efter den sista importen och den avslutande parentesen på en egen rad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9097eaa808d425639e771296f49effad:l:sv",
+    "source": {
+      "other": "In ``{% load ... %}``, list libraries in alphabetical order."
+    },
+    "old": {
+      "other": "Lista biblioteken i alfabetisk ordning i ``{% load ... %}``."
+    },
+    "readback": {
+      "other": "Lista biblioteken i alfabetisk ordning i ``{% load ... %}``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:3aab438a8d4f705c52f835dc25406957:l:sv",
+    "source": {
+      "other": "Put the ``{% block %}`` tag name in the ``{% endblock %}`` tag if it is not on the same line."
+    },
+    "old": {
+      "other": "Ange namnet på ``{% block %}``-taggen i ``{% endblock %}``-taggen om de inte står på samma rad."
+    },
+    "readback": {
+      "other": "Ange namnet på ``{% block %}``-taggen i ``{% endblock %}``-taggen om de inte står på samma rad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:2bb596141f22532e53d0bd74e46f10b7:l:sv",
+    "source": {
+      "other": "Inside curly braces, separate tokens by single spaces, except for around the ``.`` for attribute access and the ``|`` for a filter."
+    },
+    "old": {
+      "other": "Inuti klammerparenteser skiljer du elementen åt med enkla mellanslag, utom runt ``.`` för attributåtkomst och ``|`` för filter."
+    },
+    "readback": {
+      "other": "Inuti klammerparenteser skiljer du elementen åt med enkla mellanslag, utom runt ``.`` för attributåtkomst och ``|`` för filter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0ad79e856906fb729ae1ca83a8eddb0c:l:sv",
+    "source": {
+      "other": "Custom manager attributes"
+    },
+    "old": {
+      "other": "Anpassade manager-attribut"
+    },
+    "readback": {
+      "other": "Anpassade attribut för hanterare"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f93f6e12a6065e9229c046b288e8e1ba:l:sv",
+    "source": {
+      "other": "The ``class Meta`` should appear *after* the fields are defined, with a single blank line separating the fields and the class definition."
+    },
+    "old": {
+      "other": "Klass Meta bör visas *efter* att fälten har definierats, med en enda blankrad som skiljer fälten och klassdefinitionen åt."
+    },
+    "readback": {
+      "other": "``class Meta`` bör placeras *efter* fältdefinitionerna, med en enda blankrad mellan fälten och klassdefinitionen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:d673bac4a9275496f4b765eded835d30:l:sv",
+    "source": {
+      "other": "If ``choices`` is defined for a given model field, define each choice as a mapping, with an all-uppercase name as a class attribute on the model. Example::"
+    },
+    "old": {
+      "other": "Om ``choices`` definieras för ett visst modellfält, definieras varje val som en mappning, med ett namn i versaler som ett klassattribut på modellen. Exempel::"
+    },
+    "readback": {
+      "other": "Om ``choices`` definieras för ett visst modellfält ska varje val definieras som en mappning, med ett namn i versaler som ett klassattribut på modellen. Exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f80f4367d2c2af6ffb954de0eac5fe27:l:sv",
+    "source": {
+      "other": "...then importing this module will cause the settings object to be configured. That means that the ability for third parties to import the module at the top level is incompatible with the ability to configure the settings object manually, or makes it very difficult in some circumstances."
+    },
+    "old": {
+      "other": "...då gör en import av modulen att inställningsobjektet konfigureras. Tredje parts möjlighet att importera modulen på toppnivå är därför oförenlig med manuell konfiguration av inställningsobjektet, eller gör den mycket svår i vissa fall."
+    },
+    "readback": {
+      "other": "...då gör en import av modulen att inställningsobjektet konfigureras. Tredje parts möjlighet att importera modulen på toppnivå är därför oförenlig med möjligheten att konfigurera inställningsobjektet manuellt, eller gör det mycket svårt i vissa fall."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0c93036fa91cc4619fe9a43efc76d4cf:l:sv",
+    "source": {
+      "other": "For details about the JavaScript code style used by Django, see :doc:`/internals/contributing/writing-code/javascript`."
+    },
+    "old": {
+      "other": "För information om den JavaScript-kodstil som Django använder, se :doc:`/internals/contributing/writing-code/javascript`."
+    },
+    "readback": {
+      "other": "För information om Javascripts kodstil i Django, se :doc:`/internals/contributing/writing-code/javascript`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:cbe4e12647490563e5bdc925a73bec03:l:sv",
+    "source": {
+      "other": "How-to guides"
+    },
+    "old": {
+      "other": "Hur man gör-guider"
+    },
+    "readback": {
+      "other": "Praktiska guider"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:5a77a7989ae1d6eeed094450bf239cc6:l:sv",
+    "source": {
+      "other": ":doc:`How to submit a patch to Django for new and/or fixed behavior </internals/contributing/writing-code/submitting-patches>`"
+    },
+    "old": {
+      "other": ":doc:`Så skickar du en patch till Django för nytt och/eller korrigerat beteende </internals/contributing/writing-code/submitting-patches>`"
+    },
+    "readback": {
+      "other": ":doc:`Så skickar du en patch till Django för nytt eller korrigerat beteende </internals/contributing/writing-code/submitting-patches>`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:bd46585207852f342c00354f86d5a039:l:sv",
+    "source": {
+      "other": "It's important to understand how we work and the conventions we adopt."
+    },
+    "old": {
+      "other": "Det är viktigt att förstå hur vi arbetar och vilka konventioner vi använder oss av."
+    },
+    "readback": {
+      "other": "Det är viktigt att förstå hur vi arbetar och vilka konventioner vi följer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:8581b67a74669bb1664c91f724f71d7a:l:sv",
+    "source": {
+      "other": ":doc:`/internals/contributing/writing-code/javascript`"
+    },
+    "old": {
+      "other": ":doc:`/internals/contributing/writing-code/javascript`"
+    },
+    "readback": {
+      "other": ":doc:`/internals/contributing/writing-code/javascript`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0247ffddaa77b69809c505a3c1309ac4:l:sv",
+    "source": {
+      "other": "Please conform to the indentation style dictated in the ``.editorconfig`` file. We recommend using a text editor with `EditorConfig`_ support to avoid indentation and whitespace issues. Most of the JavaScript files use 4 spaces for indentation, but there are some exceptions."
+    },
+    "old": {
+      "other": "Följ den indragningsstil som anges i filen ``.editorconfig``. Vi rekommenderar att du använder en textredigerare med stöd för `EditorConfig`_ för att undvika problem med indrag och blanksteg. De flesta JavaScript-filer använder 4 blanksteg för indragning, men det finns några undantag."
+    },
+    "readback": {
+      "other": "Följ den indragning som anges i filen ``.editorconfig``. Vi rekommenderar att du använder en textredigerare med stöd för `EditorConfig`_ för att undvika problem med indrag och blanksteg. De flesta JavaScript-filer använder 4 blanksteg för indragning, men det finns några undantag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:321496f322057cd87acdd8e31fc121f4:l:sv",
+    "source": {
+      "other": "When naming variables, use ``camelCase`` instead of ``underscore_case``. Different JavaScript files sometimes use a different code style. Please try to conform to the code style of each file."
+    },
+    "old": {
+      "other": "När du namnger variabler, använd ``camelCase`` istället för ``underscore_case``. Olika JavaScript-filer använder ibland en annan kodstil. Försök att följa kodstilen för varje fil."
+    },
+    "readback": {
+      "other": "När du namnger variabler ska du använda ``camelCase`` i stället för ``underscore_case``. Olika JavaScript-filer använder ibland olika kodstilar. Försök följa kodstilen i varje fil."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:19e70ab51b15f731c6787ef2e66a3bee:l:sv",
+    "source": {
+      "other": "Use the `Biome`_ code linter to check your code for bugs and style errors. Biome will be run by the pre-commit hooks. We also recommended installing a Biome plugin in your text editor."
+    },
+    "old": {
+      "other": "Använd kodlintaren `Biome`_ för att kontrollera koden efter fel och stilproblem. Biome körs av pre-commit-hakarna. Vi rekommenderar också att du installerar ett Biome-insticksprogram i textredigeraren."
+    },
+    "readback": {
+      "other": "Använd kodlintaren `Biome`_ för att kontrollera koden efter fel och stilproblem. Biome körs av pre-commit-hakarna. Vi rekommenderar också att du installerar ett Biome-insticksprogram i textredigeraren."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:a8f082c14b4d83f33715b97fb47008c8:l:sv",
+    "source": {
+      "other": "JavaScript patches"
+    },
+    "old": {
+      "other": "JavaScript-korrigeringar"
+    },
+    "readback": {
+      "other": "JavaScript-förslag"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:3ea46f2cc304c17a036a5670601cab62:l:sv",
+    "source": {
+      "other": "Please consult the ``QUnit`` documentation for information on the types of `assertions supported by QUnit <https://api.qunitjs.com/assert/>`_."
+    },
+    "old": {
+      "other": "Se dokumentationen för ``QUnit`` för information om `typer av kontroller som QUnit stöder <https://api.qunitjs.com/assert/>`_."
+    },
+    "readback": {
+      "other": "Se dokumentationen för ``QUnit`` för information om de `typer av kontroller som QUnit stöder <https://api.qunitjs.com/assert/>`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:44ecc8589f1d75d2cae3830a39d3f061:l:sv",
+    "source": {
+      "other": "To run the tests from the command line, you need to have `Node.js`_ installed."
+    },
+    "old": {
+      "other": "För att köra testerna från kommandoraden måste du ha `Node.js`_ installerat."
+    },
+    "readback": {
+      "other": "För att köra testerna från kommandoraden behöver du ha `Node.js`_ installerat."
+    }
   }
 ]
