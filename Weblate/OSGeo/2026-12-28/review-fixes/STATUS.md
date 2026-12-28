@@ -112,3 +112,5 @@ OSGeoLive copyright: 13 måltexter korrigerade och återlästa i redigeraren. Li
 OSGeoLive: åtta tekniska rättningar i GeoServer, GeoExt, MapServer, OpenLayers och pygeoapi återlästa i redigeraren. Datakällor, objekttabeller, RST-länkar och kodidentifierare korrigerade. msgfmt och l10n-lint godkände deltan och helfiler med 0 fel.
 
 GRASS grassmods och 8.5/8.6: två renderingstermer per gren rättade och återlästa. Källkoden för m.nviz.image visar ljusemission på ytor. Deltan klarade msgfmt och l10n-lint. Versionsgrenarna överlappar huvudgrenen.
+
+PostGIS Manual: 39 identifierarrättningar importerades, 12 markupjusteringar och 27 WKT-/kodrättningar samt en sista WKT-rättning rapporterades uppdaterade. Källans SQL- och WKT-värden jämfördes lokalt, och sökvyn verifierade exempelvis valid_detail, geometry_dump, feature_type och POINT. Full serverfiljämförelse för denna omgång återstår. Weblates sökning hastighetsbegränsade en omfattande sökning. msgfmt och l10n-lint godkände deltan. Granskningsfilen finns i postgis-identifiers.
