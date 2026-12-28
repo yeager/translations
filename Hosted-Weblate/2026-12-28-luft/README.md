@@ -18,4 +18,4 @@ reference/ innehåller Lufts svenska TBX och stilguider. terminology.tsv bygger 
 
 find-reuse.py tar sökvägen till källkodens checkout och hittar entydiga exakta träffar i befintliga svenska kataloger. build-reuse-drafts.py skapar partiella utkast i drafts/reuse/. 614 poster i 36 filer återstår att kontextgranska. De är inte publicerade. QA finns i qa/reuse-draft/. De svenska källfilerna på GitHub och Babblebird kan skilja sig åt.
 
-Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ innehåller radgranskningen och en separat kontroll av variabler och pluralgrenar. Rovers dialogkatalog med 260 poster har också granskats. work/rover-dialogs/ innehåller radgranskningen.
+Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ innehåller radgranskningen och en separat kontroll av variabler och pluralgrenar. Rovers dialogkatalog med 260 poster och skrivbordskatalog med 131 poster har också granskats. work/rover-dialogs/ innehåller radgranskningen.
