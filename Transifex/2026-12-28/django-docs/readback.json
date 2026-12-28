@@ -8782,5 +8782,389 @@
     "readback": {
       "other": "Som nämnts i :doc:`handledning 3 </intro/tutorial03>` är ``request`` ett :class:`~django.http.HttpRequest`-objekt. Mer information om sådana objekt finns i :doc:`dokumentationen om begäran och svar </ref/request-response>`."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:5d3a5e7455200d56f78d19e450a0a6dc:l:sv",
+    "source": {
+      "other": "This is almost exactly the same as the ``detail()`` view from :doc:`Tutorial 3 </intro/tutorial03>`. The only difference is the template name. We'll fix this redundancy later."
+    },
+    "old": {
+      "other": "Detta är nästan exakt samma sak som vyn ``detail()`` från :doc:`Tutorial 3 </intro/tutorial03>`. Den enda skillnaden är mallnamnet. Vi kommer att åtgärda denna redundans senare."
+    },
+    "readback": {
+      "other": "Det här är nästan exakt samma sak som vyn ``detail()`` från :doc:`handledning 3 </intro/tutorial03>`. Den enda skillnaden är mallnamnet. Vi tar bort den här upprepningen senare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:5e6957e9176a46ce2efb0d9547306a9a:l:sv",
+    "source": {
+      "other": "Use generic views: Less code is better"
+    },
+    "old": {
+      "other": "Använd generiska vyer: Mindre kod är bättre"
+    },
+    "readback": {
+      "other": "Använd generiska vyer – mindre kod är bättre"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:cfa45b3d402ab69906892353b3eb3992:l:sv",
+    "source": {
+      "other": "The ``detail()`` (from :doc:`Tutorial 3 </intro/tutorial03>`) and ``results()`` views are very short -- and, as mentioned above, redundant. The ``index()`` view, which displays a list of polls, is similar."
+    },
+    "old": {
+      "other": "Vyerna ``detail()`` (från :doc:`Tutorial 3 </intro/tutorial03>`) och ``results()`` är mycket korta - och, som nämnts ovan, överflödiga. Vyn ``index()``, som visar en lista med omröstningar, är liknande."
+    },
+    "readback": {
+      "other": "Vyerna ``detail()`` (från :doc:`handledning 3 </intro/tutorial03>`) och ``results()`` är mycket korta och innehåller som nämnts ovan upprepningar. Vyn ``index()``, som visar en lista med enkäter, är liknande."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1a652d9862638605253d82d4c685d2e2:l:sv",
+    "source": {
+      "other": "Convert the URLconf."
+    },
+    "old": {
+      "other": "Konvertera URLconf."
+    },
+    "readback": {
+      "other": "Ändra URLconf."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:da404ebf1712fac6def20e9ec72f8f40:l:sv",
+    "source": {
+      "other": "Introduce new views based on Django's generic views."
+    },
+    "old": {
+      "other": "Införa nya vyer som bygger på Djangos generiska vyer."
+    },
+    "readback": {
+      "other": "Införa nya vyer som bygger på Djangos generiska vyer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a1e866e02ccb81997f6d66e66ece4863:l:sv",
+    "source": {
+      "other": "Generally, when writing a Django app, you'll evaluate whether generic views are a good fit for your problem, and you'll use them from the beginning, rather than refactoring your code halfway through. But this tutorial intentionally has focused on writing the views \"the hard way\" until now, to focus on core concepts."
+    },
+    "old": {
+      "other": "När du skriver en Django-app brukar du bedöma om generiska vyer passar problemet och använda dem från början. Då slipper du strukturera om koden halvvägs. I handledningen har vi hittills skrivit vyerna för hand för att fokusera på grundbegreppen."
+    },
+    "readback": {
+      "other": "När du skriver en Django-app brukar du bedöma om generiska vyer passar problemet och använda dem från början. Då slipper du strukturera om koden halvvägs. I handledningen har vi hittills avsiktligt skrivit vyerna för hand för att fokusera på grundbegreppen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a7ddacd0675d8c3ab5be5d8b745cdea3:l:sv",
+    "source": {
+      "other": "Next, we're going to remove our old ``index``, ``detail``, and ``results`` views and use Django's generic views instead. To do so, open the ``polls/views.py`` file and change it like so:"
+    },
+    "old": {
+      "other": "Därefter ska vi ta bort våra gamla vyer ``index``, ``detail`` och ``results`` och använda Djangos generiska vyer istället. För att göra det, öppna filen ``polls/views.py`` och ändra den så här:"
+    },
+    "readback": {
+      "other": "Därefter ska vi ta bort våra gamla vyer ``index``, ``detail`` och ``results`` och använda Djangos generiska vyer i stället. Öppna filen ``polls/views.py`` och ändra den så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:19c4e86b31387c61361bfbd8bc184263:l:sv",
+    "source": {
+      "other": "Each generic view needs to know what model it will be acting upon. This is provided using either the ``model`` attribute (in this example, ``model = Question`` for  ``DetailView`` and ``ResultsView``) or by defining the :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` method (as shown in ``IndexView``)."
+    },
+    "old": {
+      "other": "Varje generisk vy måste veta vilken modell den ska agera utifrån. Detta tillhandahålls antingen med attributet ``model`` (i detta exempel ``model = Question`` för ``DetailView`` och ``ResultsView``) eller genom att definiera metoden :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` (som visas i ``IndexView``)."
+    },
+    "readback": {
+      "other": "Varje generisk vy behöver veta vilken modell den ska arbeta med. Ange antingen attributet ``model`` (här ``model = Question`` för ``DetailView`` och ``ResultsView``) eller definiera metoden :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset` (som i ``IndexView``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:400ba1105290bcd1aa06e6ad42d8233b:l:sv",
+    "source": {
+      "other": "When you're comfortable with forms and generic views, read :doc:`part 5 of this tutorial</intro/tutorial05>` to learn about testing our polls app."
+    },
+    "old": {
+      "other": "När du känner dig bekväm med formulär och generiska vyer kan du läsa :doc:`del 5 av denna handledning</intro/tutorial05>` för att lära dig hur du testar vår polls app."
+    },
+    "readback": {
+      "other": "När du har bekantat dig med formulär och generiska vyer kan du läsa :doc:`del 5 av handledningen </intro/tutorial05>` för att lära dig hur du testar enkätappen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a34034fc44639257a44e73a2740f1a6b:l:sv",
+    "source": {
+      "other": "This tutorial begins where :doc:`Tutorial 4 </intro/tutorial04>` left off. We've built a web-poll application, and we'll now create some automated tests for it."
+    },
+    "old": {
+      "other": "Denna handledning börjar där :doc:`Tutorial 4 </intro/tutorial04>` slutade. Vi har byggt en app för webbenkäter och nu ska vi skapa några automatiserade tester för den."
+    },
+    "readback": {
+      "other": "Den här handledningen börjar där :doc:`handledning 4 </intro/tutorial04>` slutade. Vi har byggt en webbapp för enkäter och ska nu skapa automatiserade tester för den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:48a1942ba76c23a285124669b5468762:l:sv",
+    "source": {
+      "other": "Introducing automated testing"
+    },
+    "old": {
+      "other": "Introduktion av automatiserad testning"
+    },
+    "readback": {
+      "other": "Introduktion till automatiserad testning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:98210a669c419a140e8794579c806309:l:sv",
+    "source": {
+      "other": "You may feel that you have quite enough on your plate just learning Python/Django, and having yet another thing to learn and do may seem overwhelming and perhaps unnecessary. After all, our polls application is working quite happily now; going through the trouble of creating automated tests is not going to make it work any better. If creating the polls application is the last bit of Django programming you will ever do, then true, you don't need to know how to create automated tests. But, if that's not the case, now is an excellent time to learn."
+    },
+    "old": {
+      "other": "Du kanske tycker att du har tillräckligt att göra bara med att lära dig Python/Django, och att ha ännu en sak att lära sig och göra kan verka överväldigande och kanske onödigt. När allt kommer omkring fungerar vår pollsapp ganska lyckligt nu; att gå igenom besväret med att skapa automatiserade tester kommer inte att få det att fungera bättre. Om skapandet av omröstningsappen är den sista delen av Django-programmering som du någonsin kommer att göra, då är det sant att du inte behöver veta hur man skapar automatiserade tester. Men om så inte är fallet är det nu en utmärkt tid att lära sig."
+    },
+    "readback": {
+      "other": "Du kanske tycker att du har fullt upp med att lära dig Python och Django och att ännu en sak att lära sig och göra verkar överväldigande och kanske onödig. Vår enkätapp fungerar ju redan, och automatiserade tester får den inte att fungera bättre. Om du aldrig tänker programmera mer i Django efter att ha skapat enkätappen behöver du heller inte lära dig att skapa automatiserade tester. Annars är det ett utmärkt tillfälle att lära sig det."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:56bc5e35f99f62a202ebfe4dc3a44948:l:sv",
+    "source": {
+      "other": "Up to a certain point, 'checking that it seems to work' will be a satisfactory test. In a more sophisticated application, you might have dozens of complex interactions between components."
+    },
+    "old": {
+      "other": "Upp till en viss punkt är det tillräckligt att \"kontrollera att det verkar fungera\". I en mer sofistikerad app kan du ha dussintals komplexa interaktioner mellan komponenter."
+    },
+    "readback": {
+      "other": "Upp till en viss punkt räcker det att ”kontrollera att det verkar fungera”. I en mer avancerad app kan det finnas dussintals komplexa samspel mellan komponenter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:15eb107660a752cf641f98a97a79e156:l:sv",
+    "source": {
+      "other": "A change in any of those components could have unexpected consequences on the application's behavior. Checking that it still 'seems to work' could mean running through your code's functionality with twenty different variations of your test data to make sure you haven't broken something - not a good use of your time."
+    },
+    "old": {
+      "other": "En förändring i någon av dessa komponenter kan få oväntade konsekvenser för appens beteende. Att kontrollera att det fortfarande \"verkar fungera\" kan innebära att du kör igenom din kods funktionalitet med tjugo olika variationer av dina testdata för att se till att du inte har brutit något - inte en bra användning av din tid."
+    },
+    "readback": {
+      "other": "En ändring i någon av komponenterna kan få oväntade konsekvenser för appens beteende. Att kontrollera att den fortfarande ”verkar fungera” kan innebära att du testar kodens funktioner med tjugo olika varianter av testdata för att se till att du inte har orsakat något fel. Det är ingen bra användning av din tid."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:9bb2d6ed4f41095c48a0004c003bbb43:l:sv",
+    "source": {
+      "other": "However, the task of writing tests is a lot more fulfilling than spending hours testing your application manually or trying to identify the cause of a newly-introduced problem."
+    },
+    "old": {
+      "other": "Att skriva tester är dock mycket mer tillfredsställande än att spendera timmar på att testa din app manuellt eller att försöka identifiera orsaken till ett nytillkommet problem."
+    },
+    "readback": {
+      "other": "Att skriva tester är ändå mycket mer givande än att ägna timmar åt att testa appen manuellt eller försöka hitta orsaken till ett nytillkommet problem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:3f16a8583746ee792bea82c7c054d09c:l:sv",
+    "source": {
+      "other": "Tests don't just identify problems, they prevent them"
+    },
+    "old": {
+      "other": "Tester identifierar inte bara problem, de förebygger dem"
+    },
+    "readback": {
+      "other": "Tester upptäcker och förebygger problem"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:556fd4cbf1974da48cc9ab23b424843c:l:sv",
+    "source": {
+      "other": "Tests change that; they light up your code from the inside, and when something goes wrong, they focus light on the part that has gone wrong - *even if you hadn't even realized it had gone wrong*."
+    },
+    "old": {
+      "other": "Tester gör det lättare att upptäcka fel i koden, *även om du själv ännu inte har märkt att något gått fel*."
+    },
+    "readback": {
+      "other": "Tester förändrar detta. De belyser koden inifrån och riktar ljuset mot den del där något har gått fel, *även om du själv ännu inte har märkt att något gått fel*."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4200b6871f7187e4d2279a1e3929c2e1:l:sv",
+    "source": {
+      "other": "The previous points are written from the point of view of a single developer maintaining an application. Complex applications will be maintained by teams. Tests guarantee that colleagues don't inadvertently break your code (and that you don't break theirs without knowing). If you want to make a living as a Django programmer, you must be good at writing tests!"
+    },
+    "old": {
+      "other": "De föregående punkterna är skrivna ur en enskild utvecklares synvinkel som underhåller en app. Komplexa appar kommer att underhållas av team. Tester garanterar att kollegor inte oavsiktligt bryter din kod (och att du inte bryter deras utan att veta om det). Om du vill kunna försörja dig som Django-programmerare måste du vara bra på att skriva tester!"
+    },
+    "readback": {
+      "other": "De föregående punkterna är skrivna ur en enskild utvecklares perspektiv. Komplexa appar underhålls av team. Tester säkerställer att kollegor inte oavsiktligt förstör din kod och att du inte gör detsamma med deras utan att veta om det. Om du vill försörja dig som Django-programmerare behöver du vara bra på att skriva tester!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:88b70d147b65e2c8459a68dc417284b1:l:sv",
+    "source": {
+      "other": "Fortunately, there's a little bug in the ``polls`` application for us to fix right away: the ``Question.was_published_recently()`` method returns ``True`` if the ``Question`` was published within the last day (which is correct) but also if the ``Question``’s ``pub_date`` field is in the future (which certainly isn't)."
+    },
+    "old": {
+      "other": "Lyckligtvis finns det en liten bugg i appen ``polls`` som vi kan åtgärda direkt: metoden ``Question.was_published_recently()`` returnerar ``True`` om ``Question`` publicerades under den senaste dagen (vilket är korrekt) men också om ``Question`` fältet ``pub_date`` ligger i framtiden (vilket det verkligen inte gör)."
+    },
+    "readback": {
+      "other": "Lyckligtvis finns det ett litet fel i appen ``polls`` som vi kan rätta direkt. Metoden ``Question.was_published_recently()`` returnerar ``True`` om ``Question`` publicerades under det senaste dygnet (vilket är korrekt), men också om fältet ``pub_date`` för ``Question`` ligger i framtiden (vilket är fel)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:7f21fb2dff7720f4d5addba725068d2a:l:sv",
+    "source": {
+      "other": "Create a test to expose the bug"
+    },
+    "old": {
+      "other": "Skapa ett test för att avslöja felet"
+    },
+    "readback": {
+      "other": "Skapa ett test som påvisar felet"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:9876802fc8695eb7505db1435cef2091:l:sv",
+    "source": {
+      "other": "A conventional place for an application's tests is in the application's ``tests.py`` file; the testing system will automatically find tests in any file whose name begins with ``test``."
+    },
+    "old": {
+      "other": "En konventionell plats för en apps tester är i appens fil ``tests.py``; testsystemet hittar automatiskt tester i alla filer vars namn börjar med ``test``."
+    },
+    "readback": {
+      "other": "En apps tester brukar ligga i appens fil ``tests.py``. Testsystemet hittar automatiskt tester i alla filer vars namn börjar med ``test``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:5e3d4494b5d05ddde04e068974e95d52:l:sv",
+    "source": {
+      "other": "Here we have created a :class:`django.test.TestCase` subclass with a method that creates a ``Question`` instance with a ``pub_date`` in the future. We then check the output of ``was_published_recently()`` - which *ought* to be False."
+    },
+    "old": {
+      "other": "Här har vi skapat en underklass till :class:`django.test.TestCase` med en metod som skapar en ``Question``-instans med ett ``pub_date`` i framtiden. Vi kontrollerar sedan resultatet av ``was_published_recently()``, som *bör* vara False."
+    },
+    "readback": {
+      "other": "Här har vi skapat en underklass till :class:`django.test.TestCase` med en metod som skapar en ``Question``-instans med ett ``pub_date`` i framtiden. Vi kontrollerar sedan resultatet av ``was_published_recently()``, som *bör* vara False."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:ab82451de825ceda03a2487402969be5:l:sv",
+    "source": {
+      "other": "Running tests"
+    },
+    "old": {
+      "other": "Genomföra tester"
+    },
+    "readback": {
+      "other": "Köra tester"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:556831c8fc26f0dc6972cea573a25335:l:sv",
+    "source": {
+      "other": "Many other things might go wrong with our application in the future, but we can be sure that we won't inadvertently reintroduce this bug, because running the test will warn us immediately. We can consider this little portion of the application pinned down safely forever."
+    },
+    "old": {
+      "other": "Många andra saker kan gå fel med vår app i framtiden, men vi kan vara säkra på att vi inte oavsiktligt kommer att återinföra den här buggen, eftersom testet varnar oss omedelbart. Vi kan betrakta den här lilla delen av appen som säker för alltid."
+    },
+    "readback": {
+      "other": "Många andra saker kan gå fel med appen i framtiden, men vi kan vara säkra på att vi inte oavsiktligt återinför det här felet. Testet varnar oss omedelbart om det händer. Den här lilla delen av appen är därmed skyddad även framöver."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:75de09f76dd90f1d65aa012f746bc2ed:l:sv",
+    "source": {
+      "other": "Again, ``polls`` is a minimal application, but however complex it grows in the future and whatever other code it interacts with, we now have some guarantee that the method we have written tests for will behave in expected ways."
+    },
+    "old": {
+      "other": "Återigen, ``polls`` är en minimal app, men hur komplex den än blir i framtiden och vilken annan kod den än interagerar med, har vi nu en viss garanti för att den metod vi har skrivit tester för kommer att bete sig på förväntade sätt."
+    },
+    "readback": {
+      "other": "Återigen är ``polls`` en liten app. Hur komplex den än blir och vilken annan kod den än samverkar med har vi nu en viss garanti för att metoden vi har testat fungerar som väntat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:e9f87ff4e4813edb9943a264c91b7482:l:sv",
+    "source": {
+      "other": "The polls application is fairly undiscriminating: it will publish any question, including ones whose ``pub_date`` field lies in the future. We should improve this. Setting a ``pub_date`` in the future should mean that the Question is published at that moment, but invisible until then."
+    },
+    "old": {
+      "other": "Enkätappen visar alla frågor, även dem vars ``pub_date`` ligger i framtiden. Det bör vi ändra. Om ``pub_date`` ligger i framtiden ska frågan publiceras först vid den tidpunkten och vara osynlig fram till dess."
+    },
+    "readback": {
+      "other": "Enkätappen visar alla frågor, även dem vars ``pub_date`` ligger i framtiden. Det bör vi ändra. Om ``pub_date`` ligger i framtiden ska frågan publiceras först vid den tidpunkten och vara osynlig fram till dess."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1e7edb887a170f79bf4f6a0363c0d099:l:sv",
+    "source": {
+      "other": "Before we try to fix anything, let's have a look at the tools at our disposal."
+    },
+    "old": {
+      "other": "Innan vi försöker fixa något, låt oss ta en titt på de verktyg vi har till vårt förfogande."
+    },
+    "readback": {
+      "other": "Innan vi försöker rätta något tittar vi på vilka verktyg vi har till vår hjälp."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:8c5146fd89598e10a4c2aed00290e782:l:sv",
+    "source": {
+      "other": "In :doc:`Tutorial 4 </intro/tutorial04>` we introduced a class-based view, based on :class:`~django.views.generic.list.ListView`:"
+    },
+    "old": {
+      "other": "I :doc:`Tutorial 4 </intro/tutorial04>` introducerade vi en klassbaserad vy, baserad på :class:`~django.views.generic.list.ListView`:"
+    },
+    "readback": {
+      "other": "I :doc:`handledning 4 </intro/tutorial04>` introducerade vi en klassbaserad vy som bygger på :class:`~django.views.generic.list.ListView`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:d92e2ad91aa57af030041b76a5fce9fe:l:sv",
+    "source": {
+      "other": "``Question.objects.filter(pub_date__lte=timezone.now())`` returns a queryset containing ``Question``\\s whose ``pub_date`` is less than or equal to - that is, earlier than or equal to - ``timezone.now()``."
+    },
+    "old": {
+      "other": "``Question.objects.filter(pub_date__lte=timezone.now())`` returnerar en frågeuppsättning med de ``Question``-objekt vars ``pub_date`` är mindre än eller lika med, alltså infaller före eller vid, ``timezone.now()``."
+    },
+    "readback": {
+      "other": "``Question.objects.filter(pub_date__lte=timezone.now())`` returnerar en frågeuppsättning med de ``Question``-objekt vars ``pub_date`` är mindre än eller lika med, alltså infaller före eller vid, ``timezone.now()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1b6a5bb35effb33744114e81e66fcfdf:l:sv",
+    "source": {
+      "other": "Testing our new view"
+    },
+    "old": {
+      "other": "Testar vår nya vy"
+    },
+    "readback": {
+      "other": "Testa vår nya vy"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:8cbc60cc7ff7b521360aac8cc389f8a7:l:sv",
+    "source": {
+      "other": "Now you can satisfy yourself that this behaves as expected by firing up ``runserver``, loading the site in your browser, creating a few ``Question`` entries with dates in the past and future, and checking that only those that have been published are listed. You don't want to have to do that *every single time you make any change that might affect this* - so let's also create a test, based on our :djadmin:`shell` session above."
+    },
+    "old": {
+      "other": "Du kan kontrollera att detta fungerar genom att starta ``runserver``, öppna webbplatsen i webbläsaren och skapa några ``Question``-poster med datum både före och efter dagens datum. Kontrollera sedan att bara publicerade frågor visas. Du vill slippa upprepa det *varje gång du gör en ändring som kan påverka resultatet*. Skapa därför också ett test utifrån vår :djadmin:`shell`-session ovan."
+    },
+    "readback": {
+      "other": "Du kan kontrollera att detta fungerar genom att starta ``runserver``, öppna webbplatsen i webbläsaren och skapa några ``Question``-poster med datum i det förflutna och i framtiden. Kontrollera sedan att bara publicerade frågor visas. Du vill slippa upprepa det *varje gång du gör en ändring som kan påverka resultatet*. Skapa därför också ett test utifrån vår :djadmin:`shell`-session ovan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:37e14282ec0ec42e63c6b364796814fd:l:sv",
+    "source": {
+      "other": "And so on. In effect, we are using the tests to tell a story of admin input and user experience on the site, and checking that at every state and for every new change in the state of the system, the expected results are published."
+    },
+    "old": {
+      "other": "Och så vidare. I själva verket använder vi testerna för att berätta en historia om administratörsinmatning och användarupplevelse på webbplatsen, och kontrollerar att de förväntade resultaten publiceras vid varje tillstånd och för varje ny förändring i systemets tillstånd."
+    },
+    "readback": {
+      "other": "På så sätt använder vi testerna för att beskriva administratörens inmatning och användarens upplevelse av webbplatsen. Vi kontrollerar att de förväntade resultaten visas i varje tillstånd och efter varje ny ändring av systemets tillstånd."
+    }
   }
 ]
