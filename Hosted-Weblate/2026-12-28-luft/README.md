@@ -97,3 +97,7 @@ Webbplatsens 60 saknade poster har sparats i Babblebird. To do var tom efter oml
 Terminal: 61 tidigare saknade poster sparades i Babblebird. To do var tom efter omladdning. Pluralformer finns i live-terminal-forms.json.
 
 Soundboard: 84 poster sparades och arbetslistan var tom efter omladdning. Pluralformer finns i live-soundboard-forms.json.
+
+Phosphor: 56 poster skickades via gränssnittet före ett serverfel (HTTP 500). Beständig sparning kunde inte verifieras efter omladdning. Kontrollera dessa innan fortsatt publicering. Alla 175 poster finns i den lokala katalogen.
+
+Samtliga 9 367 poster ingår i den lokala strukturkontrollen. l10n-lint och svlang rapporterar varningar. Hunspell, msgfmt och konsistenskontrollen avslutades utan fel. Ett separat swedish-foss-terminology saknas, så terminologin kontrollerades mot den lokala ordlistan och Lufts TBX.
