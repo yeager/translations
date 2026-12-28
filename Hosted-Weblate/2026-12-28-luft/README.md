@@ -93,3 +93,5 @@ Web organization: samtliga 76 poster inklusive pluralformer sparades. To do var 
 Strays: 59 poster sparades och arbetslistan var tom efter omladdning. Pluralformer finns i live-strays-forms.json.
 
 Webbplatsens 60 saknade poster har sparats i Babblebird. To do var tom efter omladdning. Den driftsatta sidan https://luft.computer/sv innehöll fortfarande engelsk text om Start vid kontrollen. Driftsättning är inte verifierad.
+
+Terminal: 61 tidigare saknade poster sparades i Babblebird. To do var tom efter omladdning. Pluralformer finns i live-terminal-forms.json.
