@@ -46,3 +46,10 @@ end-session-cancel = Avbryt
 end-session-boot-options = Startalternativ
 end-session-remote-user = { $userName } (fjärr)
 end-session-console-user = { $userName } (konsol)
+
+end-session-awake-reason = Räknar ned till avstängning, omstart eller utloggning
+end-session-power-options-title = Vad ska datorn göra?
+end-session-power-options-description = Du tryckte på strömknappen.
+end-session-suspend-button = Vila
+end-session-installing = Installerar uppdateringen. Öppna appar stängs därefter.
+end-session-install-failed = Det gick inte att installera uppdateringen.

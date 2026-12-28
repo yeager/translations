@@ -26,7 +26,7 @@ for row in glossary:
  src=row['source'].strip()
  words=re.findall(r'\w+',src.casefold())
  if len(src)>=5 and words:byword[words[0]].append(row)
-for name in ['taskbar','start','shell','switchers']:
+for name in ['taskbar','start','shell','switchers','quick-settings','notifications','osd','sign-in','lock','session','system','guard','capture','tandem','prompt']:
  a=entries((r/f'source/en/{name}.ftl').read_text());b=entries((r/f'reviewed/sv/{name}.ftl').read_text());old=entries((r/f'source/sv/{name}.ftl').read_text())
  assert a.keys()==b.keys()
  for k in a:

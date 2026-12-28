@@ -1,3 +1,545 @@
+diff --git a/locales/sv/capture.ftl b/locales/sv/capture.ftl
+--- a/locales/sv/capture.ftl
++++ b/locales/sv/capture.ftl
+@@ -24,3 +24,19 @@
+ screenshot-screencast-write-failed = Videon kunde inte sparas.
+ screenshot-screencast-view = Klicka här för att visa videon
+ privacy-stop-recording = Stoppa inspelningen
++
++screenshot-managed = Din organisation har stängt av skärmbilder
++screenshot-record-managed = Din organisation har stängt av skärminspelning
++screenshot-draw = Rita på skärmbilden
++screenshot-markup-pen = Penna
++screenshot-markup-highlighter = Överstrykningspenna
++screenshot-markup-eraser = Suddgummi
++screenshot-markup-crop = Beskär
++screenshot-markup-undo = Ångra
++screenshot-markup-red = Röd
++screenshot-markup-yellow = Gul
++screenshot-markup-green = Grön
++screenshot-markup-blue = Blå
++screenshot-markup-black = Svart
++screenshot-markup-white = Vit
++screenshot-markup-save = Kopiera och spara
+diff --git a/locales/sv/guard.ftl b/locales/sv/guard.ftl
+--- a/locales/sv/guard.ftl
++++ b/locales/sv/guard.ftl
+@@ -0,0 +1,29 @@
++
++
++usb-protection-refused-title = Nya USB-enheter väntar
++usb-protection-refused-body = Luft kunde inte bekräfta att det var ditt skrivbord som låstes upp. Tangentbord och möss fungerar fortfarande.
++usb-protection-refused-settings = Inställningar
++lock-before-sleep-reason = Låser skärmen före viloläget
++window-capture-error-unknown-app = Luft kan inte avgöra vilken app som begär detta
++window-capture-error-declined = Personen vid datorn avböjde detta. Appen kan fråga igen när den har startats om.
++window-capture-error-not-allowed = Den som använder datorn tillät det inte
++window-capture-error-managed = Din organisation har stängt av skärminspelning
++changes-error-not-luft = Bara det installerade kommandot luft kan begära en granskning.
++changes-error-locked = Lås upp skärmen och fråga igen.
++changes-error-busy = En annan uppsättning ändringar väntar på granskning.
++changes-error-limit = För många begäranden. Vänta en minut och försök igen.
++changes-error-action = Okänd datoråtgärd.
++changes-error-machine = Det finns ingen sådan dator.
++changes-error-name = Datorns namn saknas.
++changes-error-type = En inställning behöver text, ett tal eller ett reglage.
++changes-error-empty = Det finns inga ändringar att granska.
++changes-error-service = Inget svar från inställningstjänsten.
++changes-error-missing = { $setting } är inte installerad på datorn.
++changes-error-managed = { $setting } kan inte ändras.
++changes-error-value = Ogiltigt värde för { $setting }.
++changes-error-unknown = Ingen inställning heter { $setting }.
++changes-error-twice = { $setting } skulle ändras två gånger.
++changes-error-read = Det gick inte att läsa { $setting }.
++changes-error-extra = Oväntad inställning: { $setting }.
++guard-tandem-required = Bara Tandem får begära skrivbordsåtkomst.
++guard-tandem-revoked = Åtkomsten för Tandem återkallades.
+diff --git a/locales/sv/lock.ftl b/locales/sv/lock.ftl
+--- a/locales/sv/lock.ftl
++++ b/locales/sv/lock.ftl
+@@ -14,3 +14,55 @@
+ greeter-restart = Starta om
+ greeter-power-off = Stäng av
+ greeter-another-account = Ett annat konto
++
++greeter-user-name = Kontonamn
++greeter-power-button-reason = Inloggningsskärmen frågar vad strömknappen ska göra
++recovery-save-title = Spara din återställningsnyckel
++recovery-save-detail = Skriv ned orden i rätt ordning. Håll dem hemliga.
++recovery-copy-title = Kontrollera din kopia
++recovery-copy-detail = Ange de 12 ord som du nyss sparade.
++recovery-enter-title = Ange din personliga återställningsnyckel
++recovery-startup-detail = Bekräfta nyckeln för att aktivera betrodd start för alla.
++recovery-wrong-title = Nyckeln stämmer inte
++recovery-wrong-detail = Kontrollera orden och deras ordning och försök sedan igen.
++recovery-checking = Kontrollerar återställningsnyckeln…
++recovery-words = Visa orden igen
++step-continue = Fortsätt
++step-back = Tillbaka till inloggningen
++migration-waiting-title = Din nyckel är klar
++migration-waiting-detail = Alla behöver en nyckel före uppgraderingen. Saknas fortfarande: { $names }.
++migration-encrypt-title = Kryptera den här datorn
++migration-encrypt-detail = Varje konto får en egen kryptering så att ingen annan kan öppna dess filer. Det tar flera timmar och kan inte ångras. Starta därför när du inte behöver datorn, till exempel över natten. Efter omstarten behöver alla sin nya återställningsnyckel.
++migration-personal-key-detail = Använd de 12 ord som du sparade tidigare.
++migration-new-key = Skapa en ny nyckel
++migration-settings-title = Vissa inställningar följer inte med
++migration-settings-detail = Det nya systemet hanterar dessa självt: { $names }.
++migration-settings-more = { $names } och ytterligare { $count }
++migration-protect-title = Skydda dina filer
++migration-protect-detail = Varje konto får en egen kryptering så att ingen annan kan öppna dess filer. Det tar flera timmar och kan inte ångras. Starta därför när du inte behöver datorn, till exempel över natten. Efter omstarten behöver du den ursprungliga disknyckeln och allas nya nycklar.
++migration-key-title = Ange diskens ursprungliga återställningsnyckel
++migration-key-detail = Använd de 12 ord som du sparade när du krypterade datorn. Om du saknar dem kan du uppgradera senare och leta i Inställningar under Integritet och säkerhet.
++migration-power-title = Anslut laddaren
++migration-power-detail = Låt datorn vara ansluten till ström tills uppgraderingen är klar.
++migration-admin-title = En administratör måste logga in
++migration-admin-detail = Administratören kan starta uppgraderingen för alla på datorn.
++migration-failed-title = Det gick inte att förbereda uppgraderingen
++migration-failed-detail = Dina filer har inte ändrats. Försök igen eller uppgradera senare.
++migration-offline-title = Du är inte ansluten till internet
++migration-offline-detail = Anslut en nätverkskabel för att hämta Luft eller uppgradera senare.
++migration-space-title = Frigör { $amount } GB för uppgraderingen
++migration-space-detail = Uppgradera senare för att logga in och radera det du inte behöver.
++migration-update-title = Slutför den senaste uppdateringen först
++migration-update-detail = Starta om för att installera den och logga sedan in igen.
++migration-restart-title = Startar om för uppgraderingen
++migration-restart-detail = Ha din återställningsnyckel till hands.
++migration-finish-title = Starta om för att slutföra
++migration-older-key-title = Ersätt återställningsnyckeln först
++migration-older-key-detail = Uppgradera senare och skapa en ny i Inställningar under Integritet och säkerhet.
++migration-unsupported-title = Datorn kan inte uppgraderas
++migration-unsupported-detail = Datorns disk eller ett av dess konton är inte konfigurerat så som uppgraderingen kräver.
++migration-retry = Försök igen
++migration-later = Uppgradera senare
++migration-preparing = Förbereder uppgraderingen…
++migration-downloading = Hämtar Luft, { $percent } %
++migration-restarting = Startar om…
+diff --git a/locales/sv/notifications.ftl b/locales/sv/notifications.ftl
+--- a/locales/sv/notifications.ftl
++++ b/locales/sv/notifications.ftl
+@@ -15,3 +15,151 @@
+ ## Calendar
+ 
+ calendar-month-week = { $month }, vecka { $week }
++
++notifications-open = Öppna
++notifications-dismiss = Stäng
++notifications-settings = Notisinställningar
++notifications-clear-app = Rensa notiser från { $app }
++notifications-send-reply = Skicka svar
++notifications-media-previous = Föregående spår
++notifications-media-next = Nästa spår
++notifications-media-play = Spela upp
++notifications-media-pause = Pausa
++calendar-all-day = Hela dagen
++calendar-previous-month = Föregående månad
++calendar-next-month = Nästa månad
++calendar-event-hours = { $start }–{ $end }
++calendar-event-from = Från { $start }
++calendar-event-until = Till { $end }
++calendar-join = Anslut
++calendar-no-events = Inga händelser
++calendar-event-new = Ny händelse
++calendar-event-edit = Redigera händelse
++calendar-event-title = Titel
++calendar-event-title-example = Ring mamma i morgon kl. 9
++calendar-event-pick-time = Välj tid
++calendar-reminder-new = Ny påminnelse
++calendar-event-starts = Börjar
++calendar-event-ends = Slutar
++calendar-event-repeat = Upprepa
++calendar-event-reminder = Påminnelse
++calendar-event-place = Plats eller möteslänk
++calendar-event-add = Lägg till
++calendar-event-save = Spara
++calendar-event-delete = Ta bort
++calendar-event-cancel = Avbryt
++calendar-event-only-this = Bara den här händelsen
++calendar-event-all = Alla händelser
++calendar-event-delete-this = Ta bort händelse
++calendar-repeat-never = Aldrig
++calendar-repeat-daily = Varje dag
++calendar-repeat-weekly = Varje vecka
++calendar-repeat-monthly = Varje månad
++calendar-repeat-yearly = Varje år
++calendar-repeat-custom = Anpassat
++calendar-repeat-every-days =
++    { $count ->
++        [one] Varje dag
++       *[other] Med { $count } dagars mellanrum
++    }
++calendar-repeat-every-weeks =
++    { $count ->
++        [one] Varje vecka
++       *[other] Med { $count } veckors mellanrum
++    }
++calendar-repeat-every-months =
++    { $count ->
++        [one] Varje månad
++       *[other] Med { $count } månaders mellanrum
++    }
++calendar-repeat-every-years =
++    { $count ->
++        [one] Varje år
++       *[other] Med { $count } års mellanrum
++    }
++calendar-repeat-working-days = Varje vardag
++calendar-repeat-on = Varje { $days }
++calendar-repeat-weeks-on =
++    { $count ->
++        [one] Varje vecka på { $days }
++       *[other] Med { $count } veckors mellanrum på { $days }
++    }
++calendar-repeat-nth =
++    { $week ->
++        [1] Första { $day } i månaden
++        [2] Andra { $day } i månaden
++        [3] Tredje { $day } i månaden
++        [4] Fjärde { $day } i månaden
++       *[last] Sista { $day } i månaden
++    }
++calendar-repeat-until = { $repeat } till { $date }
++calendar-reminder-none = Ingen
++calendar-reminder-start = Vid start
++calendar-reminder-minutes =
++    { $count ->
++        [one] { $count } minut innan
++       *[other] { $count } minuter innan
++    }
++calendar-reminder-hours =
++    { $count ->
++        [one] { $count } timme innan
++       *[other] { $count } timmar innan
++    }
++calendar-reminder-days =
++    { $count ->
++        [one] { $count } dag innan
++       *[other] { $count } dagar innan
++    }
++calendar-reminder-same-day = Samma dag kl. { $time }
++calendar-reminder-days-at =
++    { $count ->
++        [one] Dagen innan kl. { $time }
++       *[other] { $count } dagar innan kl. { $time }
++    }
++calendar-snooze-minutes =
++    { $count ->
++        [one] Om { $count } minut
++       *[other] Om { $count } minuter
++    }
++calendar-snooze-hours =
++    { $count ->
++        [one] Om { $count } timme
++       *[other] Om { $count } timmar
++    }
++calendar-problem-offline = Du är frånkopplad. Försök igen när du är ansluten.
++calendar-problem-read-only = Den här kalendern går inte längre att ändra.
++calendar-problem-sign-in = Logga in på kontot igen i Inställningar.
++calendar-problem-gone = Händelsen har tagits bort någon annanstans.
++calendar-problem-changed = Händelsen har ändrats någon annanstans. Stäng den och försök igen.
++calendar-problem-unavailable = Kalenderservern svarar inte. Försök igen senare.
++calendar-problem-refused = Kalenderservern godkände inte ändringen.
++calendar-problem-unmovable = Händelsen kan inte flyttas till den kalendern.
++calendar-problem-fixed-repeat = Händelsen kan inte upprepas den dagen.
++calendar-problem-failed = Det gick inte att spara ändringen.
++notification-app-unknown = Det gick inte att hitta appen.
++notification-title-needed = Notisen behöver en titel.
++notification-invalid-buttons = Det gick inte att läsa notisernas knappar.
++calendar-source = Kalender
++notifications-lock-screen-content = Visa notisernas innehåll på låsskärmen
++network-menu-sign-in = Logga in på nätverket
++drive-unlock-retry = Fel lösenord. Försök igen.
++drive-failed = Det gick inte att öppna ”{ $driveName }”
++drive-failed-why = Enheten kan vara skadad eller använda ett format som Luft inte kan läsa.
++autorun-connected = ”{ $driveName }” anslöts
++autorun-ready = Enheten är klar att använda
++autorun-open-with = Öppna med { $appName }
++post-sent-text = { $device } skickade text till dig
++post-text-copied = Text från { $device } kopierades
++post-copy = Kopiera
++post-open-link = Öppna länk
++post-incoming = Filer från { $device }
++post-decline = Avvisa
++post-accept = Acceptera
++post-trust = Acceptera alltid
++post-cancel = Avbryt
++post-arrived = Tog emot från { $device }
++post-complete = Skickade till { $device }
++post-interrupted = Överföringen med { $device } stoppades
++post-open = Öppna
++post-send-text = Skicka text
++post-show-folder = Visa i mapp
+diff --git a/locales/sv/osd.ftl b/locales/sv/osd.ftl
+--- a/locales/sv/osd.ftl
++++ b/locales/sv/osd.ftl
+@@ -18,3 +18,16 @@
+ dictation-unsupported-title = Diktering på { $language } är inte tillgänglig på den här datorn
+ dictation-unsupported-body = Processorn klarar inte den taligenkänning som { $language } kräver. Du kan diktera på ett annat språk.
+ dictation-settings-action = Dikteringsinställningar
++
++sound-invalid-name = Välj ett ljud efter namn
++kbd-a11y-slow-keys-on = Långsamma tangenter aktiverades
++kbd-a11y-slow-keys-off = Långsamma tangenter inaktiverades
++kbd-a11y-slow-keys-description = Håll ned Skift i 8 sekunder för att aktivera långsamma tangenter.
++kbd-a11y-sticky-keys-on = Tröga skifttangenter aktiverades
++kbd-a11y-sticky-keys-off = Tröga skifttangenter inaktiverades
++kbd-a11y-sticky-keys-on-description = Tryck på Skift 5 gånger i följd för att aktivera tröga skifttangenter.
++kbd-a11y-sticky-keys-off-description = Tryck på två tangenter samtidigt eller på Skift 5 gånger i följd för att inaktivera tröga skifttangenter.
++kbd-a11y-leave-on = Behåll aktiverat
++kbd-a11y-turn-on = Slå på
++kbd-a11y-turn-off = Inaktivera
++kbd-a11y-leave-off = Behåll inaktiverat
+diff --git a/locales/sv/prompt.ftl b/locales/sv/prompt.ftl
+--- a/locales/sv/prompt.ftl
++++ b/locales/sv/prompt.ftl
+@@ -119,3 +119,170 @@
+ keyring-cancel = Avbryt
+ keyring-unlock = Lås upp
+ polkit-administrator = Administratör
++
++portal-deny = Tillåt inte
++shortcuts-consent-title = Tillåt { $appName } att använda kortkommandon?
++shortcuts-consent-description = Kortkommandona når { $appName } även när du använder andra appar.
++shortcuts-record-title = Kortkommandon för { $appName }
++shortcuts-record-description = Välj ett kortkommando och tryck sedan på de tangenter du vill använda. Backsteg rensar det.
++shortcuts-not-set = Inte angivet
++shortcuts-press-keys = Tryck på tangenter
++shortcuts-unusable = { $shortcut } kan inte användas
++shortcuts-taken = { $shortcut } används redan
++shortcuts-save = Spara
++keys-super = Super
++keys-ctrl = Ctrl
++keys-alt = Alt
++keys-shift = Skift
++keys-meta = Meta
++keys-hyper = Hyper
++keys-enter = Retur
++keys-escape = Esc
++keys-space = Mellanslag
++keys-tab = Tabb
++keys-backspace = Backsteg
++keys-delete = Delete
++keys-insert = Insert
++keys-home = Home
++keys-end = End
++keys-page-up = Page Up
++keys-page-down = Page Down
++keys-print-screen = Print Screen
++crash-reports-body = En rapport kan hjälpa till att lösa problemet. Den innehåller aldrig dina filer, det som visades på skärmen eller något som avslöjar vem du är.
++crash-reports-remember = Gör likadant nästa gång utan att fråga
++crash-reports-contents = Vad innehåller den?
++crash-reports-dont-send = Skicka inte
++crash-reports-send = Skicka
++crash-reports-contents-title = Det här står i rapporten
++crash-reports-contents-body = Det här är exakt vad som skulle skickas.
++crash-reports-close = Stäng
++polkit-allow-title = Tillåt den här ändringen?
++polkit-allow-app-title = Tillåt att { $app } gör den här ändringen?
++polkit-allow = Tillåt
++print-open-settings = Skrivarinställningar
++print-two-sided-by-hand = För hand
++print-margins = Marginaler
++print-margins-default = Standard
++print-margins-none = Inga
++print-margins-narrow = Smala
++print-margins-wide = Bred
++print-turn-pages-title = Vänd på sidorna
++print-turn-pages-description = När { $printer } är klar lägger du tillbaka sidorna i pappersfacket så att de tomma sidorna på arken skrivs ut, med den första sidan först.
++print-turn-pages-continue = Skriv ut andra sidan
++capture-this-app-subject = Den här appen
++capture-this-app-object = den här appen
++capture-screenshot-title = Tillåt { $appName } att ta en skärmbild?
++capture-screenshot-description = { $appName } får en bild av det du väljer.
++screen-share-remote-desktop-with-screen = { $appName } kan se det du väljer och använda de enheter du tillåter.
++screen-share-remote-desktop-description = { $appName } kan använda de enheter du tillåter.
++screen-share-devices = Enheter
++screen-share-device-keyboard = Tangentbord
++screen-share-device-pointer = Mus och styrplatta
++screen-share-device-touchscreen = Pekskärm
++screen-share-clipboard = Dela urklippet
++screen-share-clipboard-description = Kopiera och klistra in åt båda hållen
++screen-share-remember = Kom ihåg mitt val
++screen-share-remember-description = { $appName } behöver inte fråga igen
++capture-main-display = { $name } (huvudskärm)
++shortcuts-restore = Tryck på Super+Esc för att få tillbaka dem.
++window-capture-request = Tillåt { $app } att se dina fönster?
++window-capture-description = Appen kan spela in valfritt fönster och visa anteckningar över helskärmsspel utan att fråga igen.
++location-dialog-title = Tillåt platsåtkomst?
++location-dialog-description = { $appName } vill veta var du befinner dig.
++location-dialog-info = Du kan ändra detta när som helst under Integritet i Inställningar.
++drive-access-title = Tillåt { $app } att använda { $drive }?
++drive-access-title-unnamed = Tillåt { $app } att använda den här enheten?
++drive-access-body = Det är en enhet på { $size }. { $app } kan läsa och ändra allt på den från nästa gång den öppnas.
++firewall-app-title = { $app } vill ta emot anslutningar från andra enheter
++firewall-app-body = Enheter i dina hemnätverk, VPN och virtuella maskiner kan ansluta till den. Om du är osäker bör du inte tillåta det. { $app } fortsätter fungera på den här datorn.
++network-agent-auth-required = Lösenord krävs
++network-agent-wifi-rejected = Det sparade lösenordet för ”{ $networkName }” fungerade inte. Ange det igen.
++network-agent-wifi-secrets = Ange lösenordet för Wi-Fi-nätverket ”{ $networkName }”.
++network-agent-connect = Anslut
++network-agent-cancel = Avbryt
++network-agent-password = Lösenord
++changes-title =
++    { $count ->
++        [one] Ändra den här inställningen?
++       *[other] Ändra dessa { $count } inställningar?
++    }
++changes-asked-by =
++    { $count ->
++        [one] { $requester } vill ändra den här inställningen.
++       *[other] { $requester } vill ändra dessa inställningar.
++    }
++changes-asked =
++    { $count ->
++        [one] Ett program vill ändra den här inställningen.
++       *[other] Ett program vill ändra dessa inställningar.
++    }
++changes-administrator = Om du godkänner måste du sedan ange ett administratörslösenord.
++changes-setting = { $page } · { $setting }
++changes-from-to = { $from } → { $to }
++changes-on = På
++changes-off = Av
++changes-unknown = Okänt
++changes-seconds =
++    { $count ->
++        [one] { $count } sekund
++       *[other] { $count } sekunder
++    }
++changes-milliseconds = { $count } ms
++changes-pixels = { $count } px
++changes-decline = Ändra inte
++changes-approve = Ändra
++machines-review-stop = Tillåt { $requester } att stoppa { $machine }?
++machines-review-delete = Tillåt { $requester } att radera { $machine }?
++machines-review-run = Tillåt { $requester } att köra detta i { $machine }?
++machines-review-read = Tillåt { $requester } att läsa den här filen i { $machine }?
++machines-review-write = Tillåt { $requester } att skriva till den här filen i { $machine }?
++machines-review-open = Tillåt { $requester } att öppna den här appen i { $machine }?
++machines-review-copy = Tillåt { $requester } att kopiera { $machine }?
++machines-review-drive = Tillåt { $requester } att använda skärmen i { $machine }?
++machines-review-restore = Tillåt { $requester } att återställa { $machine } till en ögonblicksbild?
++machines-review-change = Tillåt { $requester } att ändra { $machine }?
++machines-review-program = ett program
++machines-review-once = Detta ger tillåtelse en gång.
++machines-review-replaces = En befintlig fil ersätts.
++machines-review-copied = Programmet kan göra vad som helst i kopian.
++machines-review-administrator = Körs som administratör
++machines-review-account = Körs som { $account }
++machines-review-folder = I { $folder }
++machines-review-input = Får inmatning som inte visas här
++machines-review-decline = Tillåt inte
++machines-review-approve = Tillåt
++administrator-managed = Den här datorn hanteras centralt
++administrator-choose = Välj vad du vill göra som administratör.
++administrator-restart = Börja om
++administrator-settings = Inställningar
++administrator-leave = Lämna kioskläget
++administrator-sign-out = Logga ut
++administrator-cancel = Avbryt
++portal-launcher-website-title = Lägg till webbplatsen bland dina appar?
++portal-launcher-website-description = { $site } öppnas i ett eget fönster från Start.
++portal-launcher-title = Lägg till detta bland dina appar?
++portal-launcher-description = { $appName } vill lägga till en app i Start.
++portal-launcher-name = Namn
++portal-launcher-add = Lägg till
++vpn-certificate-untrusted = { $host } visade ett certifikat som inte kan verifieras ({ $reason }). Dess fingeravtryck är { $fingerprint }.
++vpn-certificate-warning = Någon kan utge sig för att vara den här servern. Anslut bara om du väntade dig detta.
++vpn-certificate-connect = Anslut ändå
++network-agent-pin-title = SIM-PIN krävs
++network-agent-pin-body = Ange PIN-koden för ditt SIM-kort för att använda mobildata.
++network-agent-vpn-title = VPN-lösenord
++network-agent-password-required = Ange lösenordet för att ansluta till ”{ $networkName }”.
++network-agent-username = Användarnamn
++network-agent-private-key-password = Den privata nyckelns lösenord
++network-agent-service = Tjänst
++network-agent-pin = PIN-kod
++mount-title = Anslut till enhet
++mount-domain = Domän
++mount-pim = Multiplikator för personliga iterationer
++mount-guest = Anslut som gäst
++mount-hidden = Dold volym
++mount-system = Systemvolym
++mount-remember = Kom ihåg lösenordet
++mount-unlock = Lås upp
++post-pin-title = Ange PIN-koden som visas på { $device }
++post-pin-wrong = PIN-koden stämde inte. Försök igen.
++post-send = Skicka
+diff --git a/locales/sv/quick-settings.ftl b/locales/sv/quick-settings.ftl
+--- a/locales/sv/quick-settings.ftl
++++ b/locales/sv/quick-settings.ftl
+@@ -42,3 +42,60 @@
+ ## Tile and menu states
+ 
+ quick-settings-awake-reason = Håll vaken
++
++night-light-title = Nattljus
++night-light-until = Till { $time }
++night-light-from = Från { $time }
++night-light-paused = Avstängt till i morgon
++night-light-pause = Pausa till i morgon
++night-light-settings = Inställningar för nattljus
++backlight-low = Låg
++backlight-high = Hög
++volume-mute = Ljud av
++volume-unmute = Slå på ljudet
++volume-output-slider = Volym
++volume-input-slider = Mikrofon
++brightness-title = Ljusstyrka
++quick-settings-show-options = Visa alternativ
++quick-settings-connecting = Ansluter
++quick-settings-devices =
++    { $count ->
++        [one] { $count } enhet
++       *[other] { $count } enheter
++    }
++quick-settings-battery-full-short = Full
++quick-settings-no-devices = Inga enheter
++quick-settings-bluetooth-off = Bluetooth är avstängt
++quick-settings-wifi-off = Wi-Fi är avstängt
++quick-settings-wifi-settings = Wi-Fi-inställningar
++quick-settings-connected = Ansluten
++quick-settings-disconnected = Frånkopplad
++airplane-mode-title = Flygplansläge
++auto-rotate-title = Rotera automatiskt
++quick-settings-screenshot = Skärmbild
++displays-configuration-unavailable = Skärmkonfigurationen är inte längre tillgänglig.
++quick-settings-battery-plugged-in = Ansluten till ström
++quick-settings-battery-until-full = { $duration } tills batteriet är fulladdat
++quick-settings-battery-left = { $duration } kvar
++quick-battery-hours = { $hours } tim
++quick-battery-minutes = { $minutes } min
++battery-device-mouse = Mus
++battery-device-keyboard = Tangentbord
++battery-device-phone = Telefon
++battery-device-tablet = Surfplatta
++battery-device-controller = Spelkontroll
++battery-device-pen = Penna
++battery-device-touchpad = Styrplatta
++battery-device-headset = Headset
++battery-device-speaker = Högtalare
++battery-device-headphones = Hörlurar
++battery-device-remote = Fjärrkontroll
++battery-device-other = Enhet
++battery-device-low = Batterinivån för { $name } är låg
++battery-device-very-low = Batterinivån för { $name } är mycket låg
++battery-device-left = { $percent } % kvar
++network-menu-vpn = VPN
++network-menu-vpn-settings = VPN-inställningar
++network-menu-mobile = Mobilnät
++network-menu-phone = Telefon
++network-menu-tether = Internetdelning via Bluetooth
+diff --git a/locales/sv/session.ftl b/locales/sv/session.ftl
+--- a/locales/sv/session.ftl
++++ b/locales/sv/session.ftl
+@@ -46,3 +46,10 @@
+ end-session-boot-options = Startalternativ
+ end-session-remote-user = { $userName } (fjärr)
+ end-session-console-user = { $userName } (konsol)
++
++end-session-awake-reason = Räknar ned till avstängning, omstart eller utloggning
++end-session-power-options-title = Vad ska datorn göra?
++end-session-power-options-description = Du tryckte på strömknappen.
++end-session-suspend-button = Vila
++end-session-installing = Installerar uppdateringen. Öppna appar stängs därefter.
++end-session-install-failed = Det gick inte att installera uppdateringen.
 diff --git a/locales/sv/shell.ftl b/locales/sv/shell.ftl
 --- a/locales/sv/shell.ftl
 +++ b/locales/sv/shell.ftl
@@ -60,6 +602,46 @@ diff --git a/locales/sv/shell.ftl b/locales/sv/shell.ftl
 +send-closed = Dialogrutan för att skicka filer stängdes.
 +send-unavailable = Appen är inte tillgänglig.
 +board-text = Skriv här…
+diff --git a/locales/sv/sign-in.ftl b/locales/sv/sign-in.ftl
+--- a/locales/sv/sign-in.ftl
++++ b/locales/sv/sign-in.ftl
+@@ -11,3 +11,36 @@
+ fingerprint-remove-and-retry = Lyft fingret och försök igen
+ fingerprint-not-recognized = Fingeravtrycket kändes inte igen
+ fingerprint-unavailable = Fingeravtryck är inte tillgängligt, ange ditt lösenord
++
++auth-prompt-password-delay =
++    { $seconds ->
++        [one] Försök igen om en sekund.
++       *[other] Försök igen om { $seconds } sekunder.
++    }
++auth-prompt-key-pin = Säkerhetsnyckelns PIN-kod
++auth-prompt-card-pin = Det smarta kortets PIN-kod
++auth-prompt-activate-home = Ange din personliga återställningsnyckel för att slutföra konfigurationen av kontot.
++auth-prompt-wrong-personal-key = Det är inte din personliga återställningsnyckel.
++auth-prompt-waiting-for-recovery = Alla måste först logga in och spara en återställningsnyckel.
++auth-prompt-startup-admin = En administratör måste logga in för att aktivera betrodd start.
++auth-prompt-startup-unavailable = Betrodd start är inte tillgänglig. Kontrollera Secure Boot och TPM.
++auth-prompt-startup-recovery = Luft kunde inte verifiera starten. Ange din återställningsnyckel.
++auth-prompt-wrong-password = Det är inte ditt lösenord
++auth-prompt-failed = Något gick fel. Försök igen.
++auth-prompt-home-failed = Det gick inte att öppna dina filer: { $reason }
++auth-prompt-plug-in-key = Anslut säkerhetsnyckeln
++auth-prompt-touch-key = Vidrör säkerhetsnyckeln
++auth-prompt-insert-card = Sätt in ditt smarta kort
++auth-prompt-password-off = Inloggning med lösenord är avstängd
++auth-prompt-pin-blocked = PIN-koden har spärrats efter för många felaktiga försök
++auth-prompt-not-enrolled = Det här är inte konfigurerat för ditt konto
++auth-prompt-not-here = Säkerhetsnycklar och smarta kort fungerar bara direkt vid datorn
++auth-prompt-session-failed = Skrivbordet startade inte. Försök igen.
++fingerprint-preparing = Förbereder sensorn
++fingerprint-unavailable-no-password = Fingeravtryck är inte tillgängliga
++auth-recovery-start = Tryck på Retur för att skriva in återställningsnyckeln.
++auth-recovery-hint = Skriv fyra bokstäver och tryck sedan på mellanslag.
++auth-recovery-unknown = Kontrollera stavningen av ord { $number }.
++auth-recovery-check = Kontrollera stavningen och ordningen på orden.
++auth-recovery-ready = Tryck på Retur för att fortsätta.
++auth-recovery-count = { $count } av { $total } ord. Ange de återstående orden.
 diff --git a/locales/sv/start.ftl b/locales/sv/start.ftl
 --- a/locales/sv/start.ftl
 +++ b/locales/sv/start.ftl
@@ -154,6 +736,103 @@ diff --git a/locales/sv/switchers.ftl b/locales/sv/switchers.ftl
 +switch-monitor-join = Utöka skrivbordet
 +switch-monitor-external-only = Endast extern skärm
 +switch-monitor-built-in-only = Endast inbyggd skärm
+diff --git a/locales/sv/system.ftl b/locales/sv/system.ftl
+--- a/locales/sv/system.ftl
++++ b/locales/sv/system.ftl
+@@ -29,3 +29,70 @@
+ updates-available-body = Öppna Inställningar för att hämta och installera dem.
+ updates-ready-title = Uppdateringarna är redo att installeras
+ updates-ready-body = Starta om när det passar dig för att installera dem.
++
++crash-reports-title-desktop = Skrivbordet stängdes oväntat
++crash-reports-title-app = { $app } stängdes oväntat
++crash-reports-title-part = En del av Luft stängdes oväntat
++crash-reports-name-post = Post
++crash-reports-name-search = Sök
++crash-reports-name-desktop-settings = Skrivbordets inställningstjänst
++crash-reports-name-watchdog = Grafikens övervakningstjänst
++crash-reports-name-accounts = Onlinekonton
++crash-reports-name-firewall = Brandväggen
++crash-reports-name-handwriting = Handstilsigenkänning
++crash-reports-name-keyring = Lufts nyckelring
++crash-reports-name-printers = Skriver ut
++crash-reports-name-remote-login = Fjärrinloggning
++crash-reports-name-dictation = Diktering
++crash-reports-name-thumbnails = Miniatyrbilder
++crash-reports-name-updates = Uppdateringar
++crash-reports-name-usb-protection = USB-skydd
++crash-reports-name-tandem = Tandem
++crash-reports-name-encryption = Enhetskryptering
++health-luft-moved-title = Luft har flyttats
++health-luft-moved-body = Det har nu allt utrymme som tilldelades.
++health-luft-move-paused-title = Luft kunde inte slutföra flytten
++health-luft-move-paused-body = Flytten fortsätter nästa gång datorn startar.
++memory-growing-title = { $app } använder allt mer minne
++memory-growing-container-title = En behållare använder allt mer minne
++memory-growing-body = Den använder { $size } och begär fortfarande mer. Tvångsavsluta den så att allt annat fortsätter att svara.
++incident-date =
++    { $month ->
++        [1] { $day } januari
++        [2] { $day } februari
++        [3] { $day } mars
++        [4] { $day } april
++        [5] { $day } maj
++        [6] { $day } juni
++        [7] { $day } juli
++        [8] { $day } augusti
++        [9] { $day } september
++        [10] { $day } oktober
++        [11] { $day } november
++       *[12] { $day } december
++    }
++extensions-turned-off = { $name } stängdes av
++extensions-crash = Skrivbordet startades om två gånger medan tillägget kördes. Du kan aktivera det igen i Inställningar.
++extensions-error = Det slutade fungera. Du kan aktivera det igen i Inställningar.
++screen-effect-off-title = { $effect } stängdes av
++screen-effect-off-shader = Effekten fungerar inte med datorns grafik. { $name } fortsätter utan den.
++screen-effect-off-slow = Effekten gjorde skrivbordet mycket långsamt. { $name } fortsätter utan den.
++screen-effects-off-title = Skärmeffekter är avstängda
++screen-effects-off-body = De förblir avstängda tills du aktiverar dem igen.
++screen-effects-off-action = Slå på igen
++extension-network-busy = För många begäranden pågår redan.
++extension-network-timeout = Begäran tog för lång tid.
++extension-network-invalid = Adressen behöver ett värdnamn och en giltig port.
++extension-network-blocked = Tillägget kan bara kontakta värdar i sitt manifest via HTTPS eller en lokal testserver.
++extension-network-header = Tillägget kan inte ange huvudet { $header }.
++extension-network-method = Begäran använder en metod som inte stöds.
++extension-network-weather = Väderlekstjänsten returnerade ingen rapport.
++extension-network-redirects = Begäran omdirigerades för många gånger.
++extension-network-size = Svaret överskrider gränsen på { $limit } byte.
++extension-image-type = En PNG-, JPEG-, WebP- eller GIF-bild förväntades
++extension-image-outside = Bilden ligger utanför tilläggets mappar
++extension-image-path = Ogiltig bildsökväg
++extension-image-size = En bild på högst 64 MiB förväntades
++extension-file-path = Ogiltig filsökväg
++extension-rover-only = Bara Rover får använda filåtgärder
++extension-approval-required = Tillägget behöver godkännande för att använda { $permissions }.
+diff --git a/locales/sv/tandem.ftl b/locales/sv/tandem.ftl
+--- a/locales/sv/tandem.ftl
++++ b/locales/sv/tandem.ftl
+@@ -28,3 +28,19 @@
+ tandem-error-display-owner = Den här skärmen tillhör ett annat program
+ tandem-error-display-run = Program på en dold skärm startas av tandem run
+ tandem-error-display-handle = Den här skärmen startades som { $handle }, inte { $requested }
++
++tandem-request = Tillåt { $app } att använda Tandem?
++tandem-always = Tillåt alltid
++tandem-until-quit = Tillåt under den här sessionen
++tandem-error-mouse-button = Musknappen är 1 (vänster), 2 (mitten) eller 3 (höger)
++tandem-error-click-count = Ett klick kan vara enkelt, dubbelt eller tredubbelt
++tandem-private-request = Tillåt ett program att använda Tandem?
++tandem-private-description = Det kan se och styra appar som det öppnar på sin arbetsyta. Appar kan dela dina filer och konton.
++tandem-disabled = Tandem är avstängt.
++tandem-settings-only = Bara Inställningar kan ändra åtkomsten till Tandem.
++tandem-disconnected = Tandems behörighetstjänst kopplades från.
++tandem-error-paused = Personen tog tillbaka kontrollen över fönstret. Vänta tills personen återupptar Tandem.
++tandem-error-handoff = Fönstret kan inte flyttas mellan arbetsytor.
++tandem-error-drawing = Kontrollera ritkoordinaterna eller korta meddelandet.
++tandem-window-request = Dela det här fönstret med Tandem?
++tandem-window-description = Flytta { $window } till agentens arbetsyta och tillåt styrning av fönstret.
 diff --git a/locales/sv/taskbar.ftl b/locales/sv/taskbar.ftl
 --- a/locales/sv/taskbar.ftl
 +++ b/locales/sv/taskbar.ftl

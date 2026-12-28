@@ -1,0 +1,29 @@
+
+
+usb-protection-refused-title = Nya USB-enheter väntar
+usb-protection-refused-body = Luft kunde inte bekräfta att det var ditt skrivbord som låstes upp. Tangentbord och möss fungerar fortfarande.
+usb-protection-refused-settings = Inställningar
+lock-before-sleep-reason = Låser skärmen före viloläget
+window-capture-error-unknown-app = Luft kan inte avgöra vilken app som begär detta
+window-capture-error-declined = Personen vid datorn avböjde detta. Appen kan fråga igen när den har startats om.
+window-capture-error-not-allowed = Den som använder datorn tillät det inte
+window-capture-error-managed = Din organisation har stängt av skärminspelning
+changes-error-not-luft = Bara det installerade kommandot luft kan begära en granskning.
+changes-error-locked = Lås upp skärmen och fråga igen.
+changes-error-busy = En annan uppsättning ändringar väntar på granskning.
+changes-error-limit = För många begäranden. Vänta en minut och försök igen.
+changes-error-action = Okänd datoråtgärd.
+changes-error-machine = Det finns ingen sådan dator.
+changes-error-name = Datorns namn saknas.
+changes-error-type = En inställning behöver text, ett tal eller ett reglage.
+changes-error-empty = Det finns inga ändringar att granska.
+changes-error-service = Inget svar från inställningstjänsten.
+changes-error-missing = { $setting } är inte installerad på datorn.
+changes-error-managed = { $setting } kan inte ändras.
+changes-error-value = Ogiltigt värde för { $setting }.
+changes-error-unknown = Ingen inställning heter { $setting }.
+changes-error-twice = { $setting } skulle ändras två gånger.
+changes-error-read = Det gick inte att läsa { $setting }.
+changes-error-extra = Oväntad inställning: { $setting }.
+guard-tandem-required = Bara Tandem får begära skrivbordsåtkomst.
+guard-tandem-revoked = Åtkomsten för Tandem återkallades.
