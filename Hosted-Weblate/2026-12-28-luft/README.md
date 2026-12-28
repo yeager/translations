@@ -229,3 +229,5 @@ De återstående gemensamma gränssnittstexterna har jämförts, inklusive säke
 Programkatalogens texter har jämförts rad för rad, inklusive paketkällor och signaturer. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Soundboards katalog har jämförts rad för rad, inklusive mikrofon och kortkommandon. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Tre Phosphor-poster har sparats i Babblebird och verifierats via läs-API:t. Se live-verified.tsv. Övriga lokala tillägg väntar på publicering.
