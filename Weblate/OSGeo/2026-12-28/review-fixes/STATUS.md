@@ -110,3 +110,5 @@ OSGeoLive sponsors och sponsors_osgeo: 23 ändrade måltexter återlästa i redi
 OSGeoLive copyright: 13 måltexter korrigerade och återlästa i redigeraren. Licenshänvisningar och bildsubstitutioner bevarade. msgfmt och l10n-lint godkände delta och helfil.
 
 OSGeoLive: åtta tekniska rättningar i GeoServer, GeoExt, MapServer, OpenLayers och pygeoapi återlästa i redigeraren. Datakällor, objekttabeller, RST-länkar och kodidentifierare korrigerade. msgfmt och l10n-lint godkände deltan och helfiler med 0 fel.
+
+GRASS grassmods och 8.5/8.6: två renderingstermer per gren rättade och återlästa. Källkoden för m.nviz.image visar ljusemission på ytor. Deltan klarade msgfmt och l10n-lint. Versionsgrenarna överlappar huvudgrenen.
