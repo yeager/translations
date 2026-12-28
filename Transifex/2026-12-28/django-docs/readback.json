@@ -38170,5 +38170,977 @@
     "readback": {
       "other": "Metoden ``DatabaseOperations.datetime_cast_time_sql()`` har lagts till för att stödja uppslagningen :lookup:`time`. Den tar emot argumenten ``field_name`` och ``tzname`` och returnerar den SQL som krävs för att konvertera ett datum- och tidsvärde till ett tidsvärde."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:73ffbd90af0ed777f8527b6727e9d651:l:sv",
+    "source": {
+      "other": "Renamed the ``ignores_quoted_identifier_case`` feature to ``ignores_table_name_case`` to more accurately reflect how it is used."
+    },
+    "old": {
+      "other": "Funktionen ``ignores_quoted_identifier_case`` har bytt namn till ``ignores_table_name_case`` för att bättre beskriva hur den används."
+    },
+    "readback": {
+      "other": "Funktionen ``ignores_quoted_identifier_case`` har fått namnet ``ignores_table_name_case`` för att bättre beskriva hur den används."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9664244ddd15d4f86bfb3ef5103de564:l:sv",
+    "source": {
+      "other": "``LiveServerTestCase`` binds to port zero"
+    },
+    "old": {
+      "other": "``LiveServerTestCase`` binder till port noll"
+    },
+    "readback": {
+      "other": "``LiveServerTestCase`` binds till port noll"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:581225bc73dde2485f5be7499b8ce490:l:sv",
+    "source": {
+      "other": "``LoginView``, ``LogoutView`` (and the deprecated function-based equivalents), and :func:`~django.views.i18n.set_language` protect users from being redirected to non-HTTPS ``next`` URLs when the app is running over HTTPS."
+    },
+    "old": {
+      "other": "``LoginView``, ``LogoutView`` (och de föråldrade funktionsbaserade motsvarigheterna) och :func:`~django.views.i18n.set_language` skyddar användare från att omdirigeras till icke-HTTPS ``next`` URL:er när appen körs över HTTPS."
+    },
+    "readback": {
+      "other": "``LoginView``, ``LogoutView`` (och de utfasade funktionsbaserade motsvarigheterna) och :func:`~django.views.i18n.set_language` skyddar användare från att omdirigeras till ``next``-URL:er som inte använder HTTPS när appen körs över HTTPS."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:73a46376b59f855e7a8427cff0f21f16:l:sv",
+    "source": {
+      "other": "Some widget values, such as ``<select>`` options, are now localized if ``settings.USE_L10N=True``. You could revert to the old behavior with custom widget templates that uses the :ttag:`localize` template tag to turn off localization."
+    },
+    "old": {
+      "other": "Vissa widgetvärden, till exempel alternativen ``<select>``, är nu lokaliserade om ``settings.USE_L10N=True``. Du kan återgå till det gamla beteendet med anpassade widgetmallar som använder :ttag:`localize`-malltaggen för att stänga av lokalisering."
+    },
+    "readback": {
+      "other": "Vissa widgetvärden, till exempel alternativen i ``<select>``, lokaliseras nu om ``settings.USE_L10N=True``. Du kan återgå till det gamla beteendet med anpassade widgetmallar som använder :ttag:`localize`-malltaggen för att stänga av lokalisering."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:188eae989133792c3638ea1cb1f16ff0:l:sv",
+    "source": {
+      "other": "For compatibility with multiple template engines, ``django.template.backends.django.Template.render()`` (returned from high-level template loader APIs such as ``loader.get_template()``) must receive a dictionary of context rather than ``Context`` or ``RequestContext``. If you were passing either of the two classes, pass a dictionary instead -- doing so is backwards-compatible with older versions of Django."
+    },
+    "old": {
+      "other": "För att vara kompatibel med flera mallmotorer måste ``django.template.backends.django.Template.render()`` (som returneras av malladdnings-API:er på hög nivå, till exempel ``loader.get_template()``) ta emot en ordbok med kontext i stället för ``Context`` eller ``RequestContext``. Om du har skickat någon av de två klasserna ska du skicka en ordbok i stället. Det fungerar även med äldre versioner av Django."
+    },
+    "readback": {
+      "other": "För att fungera med flera mallmotorer måste ``django.template.backends.django.Template.render()`` (som returneras av mallinläsnings-API:er på hög nivå, till exempel ``loader.get_template()``) ta emot en ordbok med kontext i stället för ``Context`` eller ``RequestContext``. Om du har skickat någon av de två klasserna ska du skicka en ordbok i stället. Det fungerar även med äldre versioner av Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:71d1812d1eec5967b2dd3afb7de38df9:l:sv",
+    "source": {
+      "other": "``EmailField`` and ``URLField`` no longer accept the ``strip`` keyword argument. Remove it because it doesn't have an effect in older versions of Django as these fields always strip whitespace."
+    },
+    "old": {
+      "other": "``EmailField`` och ``URLField`` accepterar inte längre nyckelordsargumentet ``strip``. Ta bort det, eftersom det inte har någon effekt i äldre versioner av Django heller. Fälten tar alltid bort inledande och avslutande blanktecken."
+    },
+    "readback": {
+      "other": "``EmailField`` och ``URLField`` accepterar inte längre nyckelordsargumentet ``strip``. Ta bort det, eftersom det inte har någon effekt i äldre versioner av Django heller. Fälten tar alltid bort inledande och avslutande blanktecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9688d4bbbee84792947df4cd4811ca4d:l:sv",
+    "source": {
+      "other": "The ``checked`` and ``selected`` attribute rendered by form widgets now uses HTML5 boolean syntax rather than XHTML's ``checked='checked'`` and ``selected='selected'``."
+    },
+    "old": {
+      "other": "Attributen ``checked`` och ``selected`` som återges av formulärwidgets använder nu HTML5:s booleska syntax i stället för XHTML:s ``checked='checked'`` och ``selected='selected'``."
+    },
+    "readback": {
+      "other": "Attributen ``checked`` och ``selected`` som återges av formulärwidgetar använder nu HTML5:s booleska syntax i stället för XHTML:s ``checked='checked'`` och ``selected='selected'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7097aae59835f38a3608c5e56bcf614d:l:sv",
+    "source": {
+      "other": "The admin's widget for ``IntegerField`` uses ``type=\"number\"`` rather than ``type=\"text\"``."
+    },
+    "old": {
+      "other": "Administratörens widget för ``IntegerField`` använder ``type=\"number\"`` i stället för ``type=\"text\"``."
+    },
+    "readback": {
+      "other": "Administrationsgränssnittets widget för ``IntegerField`` använder ``type=\"number\"`` i stället för ``type=\"text\"``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ff40ce74151f34931142ba9b249af797:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.http.ConditionalGetMiddleware` no longer sets the ``Date`` header as web servers set that header. It also no longer sets the ``Content-Length`` header as this is now done by :class:`~django.middleware.common.CommonMiddleware`."
+    },
+    "old": {
+      "other": ":class:`~django.middleware.http.ConditionalGetMiddleware` anger inte längre rubriken ``Date`` eftersom webbservrar anger den rubriken. Den ställer inte heller längre in rubriken ``Content-Length`` eftersom detta nu görs av :class:`~django.middleware.common.CommonMiddleware`."
+    },
+    "readback": {
+      "other": ":class:`~django.middleware.http.ConditionalGetMiddleware` anger inte längre huvudet ``Date`` eftersom webbservrar anger det. Den anger inte heller längre huvudet ``Content-Length`` eftersom det nu görs av :class:`~django.middleware.common.CommonMiddleware`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e6deefeecaef64ce551c541115714b7b:l:sv",
+    "source": {
+      "other": "If you have a middleware that modifies a response's content and appears before ``CommonMiddleware`` in the ``MIDDLEWARE`` or ``MIDDLEWARE_CLASSES`` settings, you must reorder your middleware so that responses aren't modified after ``Content-Length`` is set, or have the response modifying middleware reset the ``Content-Length`` header."
+    },
+    "old": {
+      "other": "Om du har mellanprogramvara som ändrar innehållet i ett svar och står före ``CommonMiddleware`` i inställningarna ``MIDDLEWARE`` eller ``MIDDLEWARE_CLASSES`` måste du ändra ordningen så att svaren inte ändras efter att ``Content-Length`` har angetts. Du kan också låta den svarsändrande mellanprogramvaran återställa huvudet ``Content-Length``."
+    },
+    "readback": {
+      "other": "Om du har mellanprogramvara som ändrar innehållet i ett svar och står före ``CommonMiddleware`` i inställningarna ``MIDDLEWARE`` eller ``MIDDLEWARE_CLASSES`` måste du ändra ordningen så att svaren inte ändras efter att ``Content-Length`` har angetts. Du kan också låta mellanprogramvaran som ändrar svaret återställa huvudet ``Content-Length``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4cb9e468564376bffcb9e6ef60f024e0:l:sv",
+    "source": {
+      "other": "For consistency with non-multipart requests, ``MultiPartParser.parse()`` now leaves ``request.POST`` immutable. If you're modifying that ``QueryDict``, you must now first copy it, e.g. ``request.POST.copy()``."
+    },
+    "old": {
+      "other": "För att stämma överens med andra begäranden än multipart lämnar ``MultiPartParser.parse()`` nu ``request.POST`` oföränderlig. Om du vill ändra detta ``QueryDict`` måste du först kopiera det, t.ex. med ``request.POST.copy()``."
+    },
+    "readback": {
+      "other": "För att bete sig som vid begäranden som inte är flerdelade lämnar ``MultiPartParser.parse()`` nu ``request.POST`` oföränderlig. Om du vill ändra detta ``QueryDict`` måste du först kopiera det, t.ex. med ``request.POST.copy()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7230e748f98773d771da3ad561d812d8:l:sv",
+    "source": {
+      "other": ":class:`~django.db.models.FileField` now moves rather than copies the file it receives. With the default file upload settings, files larger than :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE` now have the same permissions as temporary files (often ``0o600``) rather than the system's standard umask (often ``0o6644``). Set the :setting:`FILE_UPLOAD_PERMISSIONS` if you need the same permission regardless of file size."
+    },
+    "old": {
+      "other": ":class:`~django.db.models.FileField` flyttar nu den fil det tar emot. Med standardinställningarna för filuppladdning får filer som är större än :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE` nu samma behörigheter som temporära filer (ofta ``0o600``), i enlighet med vilka behörigheter som systemets umask medger. Ange :setting:`FILE_UPLOAD_PERMISSIONS` om du behöver samma behörigheter oavsett filstorlek."
+    },
+    "readback": {
+      "other": ":class:`~django.db.models.FileField` flyttar nu den fil det tar emot i stället för att kopiera den. Med standardinställningarna för filuppladdning får filer som är större än :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE` nu samma behörigheter som temporära filer (ofta ``0o600``) i stället för systemets vanliga umask (ofta ``0o6644``). Ange :setting:`FILE_UPLOAD_PERMISSIONS` om du behöver samma behörigheter oavsett filstorlek."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:10ffb8b1387ad0d8b79bca2ef7c9d539:l:sv",
+    "source": {
+      "other": "``contrib.auth``’s ``password_change()``, ``password_change_done()``, ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()``, and ``password_reset_complete()`` function-based views are deprecated in favor of new class-based views :class:`~django.contrib.auth.views.PasswordChangeView`, :class:`~django.contrib.auth.views.PasswordChangeDoneView`, :class:`~django.contrib.auth.views.PasswordResetView`, :class:`~django.contrib.auth.views.PasswordResetDoneView`, :class:`~django.contrib.auth.views.PasswordResetConfirmView`, and :class:`~django.contrib.auth.views.PasswordResetCompleteView`."
+    },
+    "old": {
+      "other": "``contrib.auth``:s funktionsbaserade vyer ``password_change()``, ``password_change_done()``, ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()`` och ``password_reset_complete()`` är föråldrade till förmån för nya klassbaserade vyer :class:`~django.contrib.auth.views.PasswordChangeView`, :class:`~django.contrib.auth.views.PasswordChangeDoneView`, :class:`~django.contrib.auth.views.PasswordResetView`, :class:`~django.contrib.auth.views.PasswordResetDoneView`, :class:`~django.contrib.auth.views.PasswordResetConfirmView`, och :class:`~django.contrib.auth.views.PasswordResetCompleteView`."
+    },
+    "readback": {
+      "other": "De funktionsbaserade vyerna ``password_change()``, ``password_change_done()``, ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()`` och ``password_reset_complete()`` i ``contrib.auth`` fasas ut till förmån för de nya klassbaserade vyerna :class:`~django.contrib.auth.views.PasswordChangeView`, :class:`~django.contrib.auth.views.PasswordChangeDoneView`, :class:`~django.contrib.auth.views.PasswordResetView`, :class:`~django.contrib.auth.views.PasswordResetDoneView`, :class:`~django.contrib.auth.views.PasswordResetConfirmView` och :class:`~django.contrib.auth.views.PasswordResetCompleteView`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:80109c0a20adf58b64bd466526d905e3:l:sv",
+    "source": {
+      "other": "``Model._meta.has_auto_field`` is deprecated in favor of checking if ``Model._meta.auto_field is not None``."
+    },
+    "old": {
+      "other": "``Model._meta.has_auto_field`` är föråldrad till förmån för att kontrollera om ``Model._meta.auto_field is not None``."
+    },
+    "readback": {
+      "other": "``Model._meta.has_auto_field`` fasas ut till förmån för att kontrollera om ``Model._meta.auto_field is not None``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2f97df2def798f1d017b66284fb5d05b:l:sv",
+    "source": {
+      "other": "Using regular expression groups with ``iLmsu#`` in ``url()`` is deprecated. The only group that's useful is ``(?i)`` for case-insensitive URLs, however, case-insensitive URLs aren't a good practice because they create multiple entries for search engines, for example. An alternative solution could be to create a :data:`~django.conf.urls.handler404` that looks for uppercase characters in the URL and redirects to a lowercase equivalent."
+    },
+    "old": {
+      "other": "Användning av grupper i reguljära uttryck med ``iLmsu#`` i ``url()`` fasas ut. Den enda användbara gruppen är ``(?i)`` för skiftlägesokänsliga URL:er. Sådana URL:er är dock olämpliga eftersom de exempelvis skapar flera poster för sökmotorer. En alternativ lösning är att skapa en :data:`~django.conf.urls.handler404` som letar efter versaler i URL:en och omdirigerar till en motsvarighet med gemener."
+    },
+    "readback": {
+      "other": "Användning av grupper i reguljära uttryck med ``iLmsu#`` i ``url()`` fasas ut. Den enda användbara gruppen är ``(?i)`` för skiftlägesokänsliga URL:er. Sådana URL:er är dock olämpliga eftersom de exempelvis skapar flera poster för sökmotorer. En alternativ lösning är att skapa en :data:`~django.conf.urls.handler404` som letar efter versaler i URL:en och omdirigerar till en motsvarighet med gemener."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8c73752458bf23aab48a94e100f0ed7f:l:sv",
+    "source": {
+      "other": "Django 1.11.1 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.1 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.1"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6e1a24e56654fb95cc4a2130a2909e71:l:sv",
+    "source": {
+      "other": "Fixed ``QuerySet.filter()`` crash when it references the name of a ``OneToOneField`` primary key (:ticket:`28047`)."
+    },
+    "old": {
+      "other": "Rättade en krasch i ``QuerySet.filter()`` när det refererar till namnet på en ``OneToOneField``-primärnyckel (:ticket:`28047`)."
+    },
+    "readback": {
+      "other": "Rättade en krasch i ``QuerySet.filter()`` när metoden refererar till namnet på en ``OneToOneField``-primärnyckel (:ticket:`28047`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fefc199f15d7c8afbacb76d16a106a02:l:sv",
+    "source": {
+      "other": "Restored ``BoundField``\\s without any ``choices`` evaluating to ``True`` (:ticket:`28058`)."
+    },
+    "old": {
+      "other": "Återställde ``BoundField`` utan några ``choices`` som utvärderar till ``True`` (:ticket:`28058`)."
+    },
+    "readback": {
+      "other": "Återställde beteendet där ``BoundField`` utan några ``choices`` utvärderas till ``True`` (:ticket:`28058`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8abd5deb6e750ef3069c73726f58bd84:l:sv",
+    "source": {
+      "other": "Fixed layout of ``ReadOnlyPasswordHashWidget`` (used in the admin's user change page) (:ticket:`28097`)."
+    },
+    "old": {
+      "other": "Fixad layout för ``ReadOnlyPasswordHashWidget`` (används i admins användarändringssida) (:ticket:`28097`)."
+    },
+    "readback": {
+      "other": "Rättade layouten för ``ReadOnlyPasswordHashWidget`` (som används på administrationsgränssnittets sida för användarändringar) (:ticket:`28097`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:13e866a9d409cf52f630b6ab393e0c37:l:sv",
+    "source": {
+      "other": "Fixed change password link in the ``contrib.auth`` admin for ``el``, ``es_MX``, and ``pt`` translations (:ticket:`28100`)."
+    },
+    "old": {
+      "other": "Fixat länken för att ändra lösenord i ``contrib.auth``-admin för ``el``, ``es_MX`` och ``pt``-översättningar (:ticket:`28100`)."
+    },
+    "readback": {
+      "other": "Rättade länken för att ändra lösenord i administrationsgränssnittet för ``contrib.auth`` i översättningarna för ``el``, ``es_MX`` och ``pt`` (:ticket:`28100`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:648181d0dd336e194f44970ffa4698b8:l:sv",
+    "source": {
+      "other": "Fixed crash in  ``BaseInlineFormSet._construct_form()`` when using ``save_as_new`` (:ticket:`28159`)."
+    },
+    "old": {
+      "other": "Fixad krasch i ``BaseInlineFormSet._construct_form()`` när ``save_as_new`` används (:ticket:`28159`)."
+    },
+    "readback": {
+      "other": "Rättade en krasch i ``BaseInlineFormSet._construct_form()`` när ``save_as_new`` används (:ticket:`28159`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a86f34a6aad8830e0fc965fed8d1d1a1:l:sv",
+    "source": {
+      "other": "Prevented hiding GDAL errors if it's not installed when using ``contrib.gis`` (:ticket:`28160`). (It's a required dependency as of Django 1.11.)"
+    },
+    "old": {
+      "other": "Förhindrade att GDAL-fel döljs om det inte är installerat när man använder ``contrib.gis`` (:ticket:`28160`). (Det är ett obligatoriskt beroende från och med Django 1.11.)"
+    },
+    "readback": {
+      "other": "Förhindrade att GDAL-fel döljs när GDAL inte är installerat och ``contrib.gis`` används (:ticket:`28160`). (GDAL är ett obligatoriskt beroende från och med Django 1.11.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:97dac3c3099760cea80e1a8b7e1afbfe:l:sv",
+    "source": {
+      "other": "This issue is fixed with the caveat that ``AuthenticationForm`` can no longer raise the \"This account is inactive.\" error if the authentication backend rejects inactive users (the default authentication backend, ``ModelBackend``, has done that since Django 1.10). This issue will be revisited for Django 2.1 as a fix to address the caveat will likely be too invasive for inclusion in older versions."
+    },
+    "old": {
+      "other": "Detta problem är åtgärdat med förbehållet att ``AuthenticationForm`` inte längre kan ge felet \"Detta konto är inaktivt.\" om autentiseringsbackend avvisar inaktiva användare (standardautentiseringsbackend, ``ModelBackend``, har gjort det sedan Django 1.10). Denna fråga kommer att ses över för Django 2.1 eftersom en fix för att ta itu med varningen sannolikt kommer att vara för invasiv för att inkluderas i äldre versioner."
+    },
+    "readback": {
+      "other": "Problemet har åtgärdats med förbehållet att ``AuthenticationForm`` inte längre kan ge felet ”This account is inactive.” om autentiseringsmodulen avvisar inaktiva användare (standardmodulen ``ModelBackend`` har gjort det sedan Django 1.10). Frågan kommer att ses över för Django 2.1 eftersom en ändring som löser detta sannolikt blir för omfattande för att tas med i äldre versioner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:435fdefe28675666a2b95249c733dc18:l:sv",
+    "source": {
+      "other": "Django 1.11.11 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.11 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.11"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:40264c1223308302f0b9ee178f0c299a:l:sv",
+    "source": {
+      "other": "Django 1.11.12 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.12 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.12"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1ac0c229e65fca04ea71e188f3fc62f:l:sv",
+    "source": {
+      "other": "Django 1.11.13 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.13 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.13"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:665bbf95048192039af1743e0d2085ac:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 1.11.12 where ``QuerySet.values()`` or ``values_list()`` after combining an annotated and unannotated queryset with ``union()``, ``difference()``, or ``intersection()`` crashed due to mismatching columns (:ticket:`29286`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 1.11.12 där ``QuerySet.values()`` eller ``values_list()`` efter att ha kombinerat en annoterad och oannoterad queryset med ``union()``, ``difference()`` eller ``intersection()`` kraschade på grund av felmatchande kolumner (:ticket:`29286`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 1.11.12 där ``QuerySet.values()`` eller ``values_list()`` kraschade på grund av att kolumnerna inte stämde överens efter att en annoterad och en oannoterad frågeuppsättning kombinerats med ``union()``, ``difference()`` eller ``intersection()`` (:ticket:`29286`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d83c5f717cd345b9e306e8b11d80886a:l:sv",
+    "source": {
+      "other": "Django 1.11.14 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.14 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.14"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d19a6dcb8d67129c1a65a468c25e248e:l:sv",
+    "source": {
+      "other": "Django 1.11.15 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.15 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.15"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cf8437cd3814bfcdec195798659ebfb7:l:sv",
+    "source": {
+      "other": "``CommonMiddleware`` now escapes leading slashes to prevent redirects to other domains."
+    },
+    "old": {
+      "other": "``CommonMiddleware`` kodar nu inledande snedstreck för att förhindra omdirigeringar till andra domäner."
+    },
+    "readback": {
+      "other": "``CommonMiddleware`` kodar nu inledande snedstreck med escape-sekvenser för att förhindra omdirigeringar till andra domäner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea5ddf61a840c10a5aa4624fe8f08e1f:l:sv",
+    "source": {
+      "other": "Django 1.11.16 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.16 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.16"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:316693700e7adfc3c40a8999ef3a7401:l:sv",
+    "source": {
+      "other": "Django 1.11.17 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.17 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.17"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8da59e20609b620ef3893539a5b9c5bd:l:sv",
+    "source": {
+      "other": "Django 1.11.18 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.18 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.18"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:93c4c204cbe56e77dddb3b9dcb99285c:l:sv",
+    "source": {
+      "other": "The URL path is no longer displayed in the default 404 template and the ``request_path`` context variable is now quoted to fix the issue for custom templates that use the path."
+    },
+    "old": {
+      "other": "URL-sökvägen visas inte längre i standardmallen för 404. Kontextvariabeln ``request_path`` citeras nu så att problemet även rättas i egna mallar som använder sökvägen."
+    },
+    "readback": {
+      "other": "URL-sökvägen visas inte längre i standardmallen för 404. Kontextvariabeln ``request_path`` citeras nu så att problemet även rättas i egna mallar som använder sökvägen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9ee54cefc22cb04965326fa8e6e1b24d:l:sv",
+    "source": {
+      "other": "Django 1.11.19 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.19 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.19"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d6482eca9774a52dd7f4e79498dba483:l:sv",
+    "source": {
+      "other": "CVE-2019-6975: Memory exhaustion in ``django.utils.numberformat.format()``"
+    },
+    "old": {
+      "other": "CVE-2019-6975: Minnesutmattning i ``django.utils.numberformat.format()``"
+    },
+    "readback": {
+      "other": "CVE-2019-6975: Uttömning av minne i ``django.utils.numberformat.format()``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3177542fb1749a607d991013769242ee:l:sv",
+    "source": {
+      "other": "If ``django.utils.numberformat.format()`` -- used by ``contrib.admin`` as well as the ``floatformat``, ``filesizeformat``, and ``intcomma`` templates filters -- received a ``Decimal`` with a large number of digits or a large exponent, it could lead to significant memory usage due to a call to ``'{:f}'.format()``."
+    },
+    "old": {
+      "other": "Om ``django.utils.numberformat.format()``, som används av ``contrib.admin`` och mallfiltren ``floatformat``, ``filesizeformat`` och ``intcomma``, fick ett ``Decimal``-värde med många siffror eller en stor exponent kunde anropet till ``'{:f}'.format()`` leda till hög minnesanvändning."
+    },
+    "readback": {
+      "other": "Om ``django.utils.numberformat.format()``, som används av ``contrib.admin`` och mallfiltren ``floatformat``, ``filesizeformat`` och ``intcomma``, fick ett ``Decimal``-värde med många siffror eller en stor exponent, kunde anropet till ``'{:f}'.format()`` leda till hög minnesanvändning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4664d79845058334ca04a7e7594c7a87:l:sv",
+    "source": {
+      "other": "Django 1.11.2 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.2 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.2"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d8d2e17658c9c164317a628051a40ef8:l:sv",
+    "source": {
+      "other": "The new ``LiveServerTestCase.port`` attribute reallows the use case of binding to a specific port following the :ref:`bind to port zero <liveservertestcase-port-zero-change>` change in Django 1.11."
+    },
+    "old": {
+      "other": "Det nya attributet ``LiveServerTestCase.port`` gör det åter möjligt att binda till en viss port efter ändringen :ref:`bind to port zero <liveservertestcase-port-zero-change>` i Django 1.11."
+    },
+    "readback": {
+      "other": "Det nya attributet ``LiveServerTestCase.port`` gör det åter möjligt att binda till en viss port efter ändringen :ref:`bind to port zero <liveservertestcase-port-zero-change>` i Django 1.11."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:628881d0531a95d3eeff1682ebafabc5:l:sv",
+    "source": {
+      "other": "Changed ``contrib.gis`` to raise ``ImproperlyConfigured`` rather than ``GDALException`` if ``gdal`` isn't installed, to allow third-party apps to catch that exception (:ticket:`28178`)."
+    },
+    "old": {
+      "other": "Ändrade ``contrib.gis`` så att den utlöser ``ImproperlyConfigured`` istället för ``GDALException`` om ``gdal`` inte är installerat, för att tillåta tredjepartsappar att fånga det undantaget (:ticket:`28178`)."
+    },
+    "readback": {
+      "other": "Ändrade ``contrib.gis`` så att den utlöser ``ImproperlyConfigured`` i stället för ``GDALException`` om ``gdal`` inte är installerat, så att tredjepartsappar kan fånga undantaget (:ticket:`28178`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:09067ea6bed87b4994563444fe685761:l:sv",
+    "source": {
+      "other": "Relaxed the validation added in Django 1.11 of the fields in the ``defaults`` argument of ``QuerySet.get_or_create()`` and ``update_or_create()`` to reallow settable model properties (:ticket:`28222`)."
+    },
+    "old": {
+      "other": "Lättade på valideringen som lades till i Django 1.11 av fälten i ``defaults``-argumentet för ``QuerySet.get_or_create()`` och ``update_or_create()`` för att tillåta inställbara modellegenskaper (:ticket:`28222`)."
+    },
+    "readback": {
+      "other": "Lättade på valideringen av fälten i argumentet ``defaults`` för ``QuerySet.get_or_create()`` och ``update_or_create()``, som infördes i Django 1.11, så att tilldelningsbara modellegenskaper åter tillåts (:ticket:`28222`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1376398d3978032b825ad8db81930f1e:l:sv",
+    "source": {
+      "other": "Fixed ``MultipleObjectMixin.paginate_queryset()`` crash on Python 2 if the ``InvalidPage`` message contains non-ASCII (:ticket:`28204`)."
+    },
+    "old": {
+      "other": "Korrigerad krasch i ``MultipleObjectMixin.paginate_queryset()`` på Python 2 om meddelandet ``InvalidPage`` innehåller icke-ASCII (:ticket:`28204`)."
+    },
+    "readback": {
+      "other": "Rättade en krasch i ``MultipleObjectMixin.paginate_queryset()`` på Python 2 om meddelandet ``InvalidPage`` innehåller tecken utanför ASCII (:ticket:`28204`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:28156d7d37ae3eeacbef093d35e73c73:l:sv",
+    "source": {
+      "other": "Prevented ``Subquery`` from adding an unnecessary ``CAST`` which resulted in invalid SQL (:ticket:`28199`)."
+    },
+    "old": {
+      "other": "Förhindrade ``Subquery`` från att lägga till en onödig ``CAST`` vilket resulterade i ogiltig SQL (:ticket:`28199`)."
+    },
+    "readback": {
+      "other": "Förhindrade att ``Subquery`` lägger till en onödig ``CAST`` som resulterade i ogiltig SQL (:ticket:`28199`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e0927e1a08cae305642a546402fdd131:l:sv",
+    "source": {
+      "other": "Corrected detection of GDAL 2.1 on Windows (:ticket:`28181`)."
+    },
+    "old": {
+      "other": "Korrigerad detektering av GDAL 2.1 på Windows (:ticket:`28181`)."
+    },
+    "readback": {
+      "other": "Rättade identifieringen av GDAL 2.1 på Windows (:ticket:`28181`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:221ffd9ef0214c1598a0ffc1b6b1a718:l:sv",
+    "source": {
+      "other": "Fixed a regression where ``file_move_safe()`` crashed when moving files to a CIFS mount (:ticket:`28170`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression där ``file_move_safe()`` kraschade när filer flyttades till en CIFS-montering (:ticket:`28170`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression där ``file_move_safe()`` kraschade när filer flyttades till en CIFS-montering (:ticket:`28170`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d218a2265f9a995d1e226120feb4495d:l:sv",
+    "source": {
+      "other": "Moved the ``ImageField`` file extension validation added in Django 1.11 from the model field to the form field to reallow the use case of storing images without an extension (:ticket:`28242`)."
+    },
+    "old": {
+      "other": "Flyttade valideringen av filtillägget ``ImageField`` som lades till i Django 1.11 från modellfältet till formulärfältet för att tillåta användningsfallet att lagra bilder utan tillägg (:ticket:`28242`)."
+    },
+    "readback": {
+      "other": "Flyttade valideringen av filändelser för ``ImageField``, som lades till i Django 1.11, från modellfältet till formulärfältet så att det åter går att lagra bilder utan filändelse (:ticket:`28242`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:32374334a657d770887368dbd047411d:l:sv",
+    "source": {
+      "other": "Django 1.11.20 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.20 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.20"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:16e5e8f50edffcc7ed01ad05539cd2e6:l:sv",
+    "source": {
+      "other": "The clickable \"Current URL\" link generated by ``AdminURLFieldWidget`` displayed the provided value without validating it as a safe URL. Thus, an unvalidated value stored in the database, or a value provided as a URL query parameter payload, could result in an clickable JavaScript link."
+    },
+    "old": {
+      "other": "Den klickbara länken \"Current URL\" som genererades av ``AdminURLFieldWidget`` visade det angivna värdet utan att validera det som en säker URL. Således kan ett ogiltigt värde som lagras i databasen, eller ett värde som tillhandahålls som en URL-frågeparameters nyttolast, resultera i en klickbar JavaScript-länk."
+    },
+    "readback": {
+      "other": "Den klickbara länken ”Current URL” som genererades av ``AdminURLFieldWidget`` visade det angivna värdet utan att kontrollera att det var en säker URL. Ett värde som lagrats i databasen utan validering eller som skickats i en URL-frågeparameter kunde därför bli en klickbar JavaScript-länk."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f989dacdcf79fe69597e0327131f082:l:sv",
+    "source": {
+      "other": "Django 1.11.22 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.22 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.22"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e289a5899d4a447039bf7795711027c5:l:sv",
+    "source": {
+      "other": "CVE-2019-12781: Incorrect HTTP detection with reverse-proxy connecting via HTTPS"
+    },
+    "old": {
+      "other": "CVE-2019-12781: Felaktig HTTP-detektering med omvänd proxy som ansluter via HTTPS"
+    },
+    "readback": {
+      "other": "CVE-2019-12781: Felaktig HTTP-detektering när en omvänd proxy ansluter via HTTPS"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f4d549c2e4a2348e3b72cfa689328dd7:l:sv",
+    "source": {
+      "other": "When deployed behind a reverse-proxy connecting to Django via HTTPS, :attr:`django.http.HttpRequest.scheme` would incorrectly detect client requests made via HTTP as using HTTPS. This entails incorrect results for :meth:`~django.http.HttpRequest.is_secure`, and :meth:`~django.http.HttpRequest.build_absolute_uri`, and that HTTP requests would not be redirected to HTTPS in accordance with :setting:`SECURE_SSL_REDIRECT`."
+    },
+    "old": {
+      "other": "När Django körs bakom en omvänd proxy som ansluter via HTTPS skulle :attr:`django.http.HttpRequest.scheme` felaktigt identifiera klientbegäranden via HTTP som HTTPS. Det ger felaktiga resultat för :meth:`~django.http.HttpRequest.is_secure` och :meth:`~django.http.HttpRequest.build_absolute_uri` och gör att HTTP-begäranden inte omdirigeras till HTTPS enligt :setting:`SECURE_SSL_REDIRECT`."
+    },
+    "readback": {
+      "other": "När Django körs bakom en omvänd proxy som ansluter via HTTPS kunde :attr:`django.http.HttpRequest.scheme` felaktigt identifiera klientbegäranden via HTTP som HTTPS. Det ger felaktiga resultat för :meth:`~django.http.HttpRequest.is_secure` och :meth:`~django.http.HttpRequest.build_absolute_uri` och gör att HTTP-begäranden inte omdirigeras till HTTPS enligt :setting:`SECURE_SSL_REDIRECT`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:16e43ea51a5095955e3633b7d20d97c7:l:sv",
+    "source": {
+      "other": "If you deploy Django behind a reverse-proxy that forwards HTTP requests, and that connects to Django via HTTPS, be sure to verify that your application correctly handles code paths relying on ``scheme``, ``is_secure()``, ``build_absolute_uri()``, and ``SECURE_SSL_REDIRECT``."
+    },
+    "old": {
+      "other": "Om du distribuerar Django bakom en reverse-proxy som vidarebefordrar HTTP-förfrågningar och som ansluter till Django via HTTPS, se till att verifiera att din app korrekt hanterar kodvägar som förlitar sig på ``scheme``, ``is_secure()``, ``build_absolute_uri()`` och ``SECURE_SSL_REDIRECT``."
+    },
+    "readback": {
+      "other": "Om du distribuerar Django bakom en omvänd proxy som vidarebefordrar HTTP-begäranden och ansluter till Django via HTTPS bör du kontrollera att din app hanterar kodvägar som förlitar sig på ``scheme``, ``is_secure()``, ``build_absolute_uri()`` och ``SECURE_SSL_REDIRECT`` korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:02c63b1e3e1e4c750378245d5f164d5e:l:sv",
+    "source": {
+      "other": "Django 1.11.23 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.23 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.23"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c2d9734eb5a49d32534e8a992d339336:l:sv",
+    "source": {
+      "other": "CVE-2019-14235: Potential memory exhaustion in ``django.utils.encoding.uri_to_iri()``"
+    },
+    "old": {
+      "other": "CVE-2019-14235: Risk för minnesutmattning i ``django.utils.encoding.uri_to_iri()``"
+    },
+    "readback": {
+      "other": "CVE-2019-14235: Risk för att minnet tar slut i ``django.utils.encoding.uri_to_iri()``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b6c25f59bed32aecfe15cb8a20948c59:l:sv",
+    "source": {
+      "other": "Django 1.11.24 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.24 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.24"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1c4f6605d82b5d52b570f1a2b0988f9b:l:sv",
+    "source": {
+      "other": "Django 1.11.25 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.25 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.25"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:760bd80c909762d83a2df84240009b15:l:sv",
+    "source": {
+      "other": "Django 1.11.27 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.27 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.27"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8547d31509a28cfd6a079d216727ec4f:l:sv",
+    "source": {
+      "other": "By submitting a suitably crafted email address making use of Unicode characters, that compared equal to an existing user email when lower-cased for comparison, an attacker could be sent a password reset token for the matched account."
+    },
+    "old": {
+      "other": "Genom att skicka in en lämpligt utformad e-postadress som använder Unicode-tecken och som är lika med en befintlig användares e-postadress när den är gemenerad för jämförelse, kan en angripare få en token för återställning av lösenord för det matchade kontot."
+    },
+    "readback": {
+      "other": "Genom att skicka in en särskilt utformad e-postadress med Unicode-tecken som vid jämförelse med gemener motsvarade en befintlig användares e-postadress kunde en angripare få en token för lösenordsåterställning för det matchande kontot."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:63f8afde81eac117bfb2ef870c9a3c06:l:sv",
+    "source": {
+      "other": "In order to avoid this vulnerability, password reset requests now compare the submitted email using the stricter, recommended algorithm for case-insensitive comparison of two identifiers from `Unicode Technical Report 36, section 2.11.2(B)(2)`__. Upon a match, the email containing the reset token will be sent to the email address on record rather than the submitted address."
+    },
+    "old": {
+      "other": "För att undvika denna sårbarhet jämför nu begäran om återställning av lösenord det skickade e-postmeddelandet med hjälp av den strängare, rekommenderade algoritmen för jämförelse av två identifierare utan skiftlägeskänslighet från Unicode Technical Report 36, avsnitt 2.11.2(B)(2)`__. Vid en matchning skickas e-postmeddelandet som innehåller återställningstoken till den registrerade e-postadressen i stället för till den inskickade adressen."
+    },
+    "readback": {
+      "other": "För att undvika denna sårbarhet jämförs den inskickade e-postadressen vid begäranden om lösenordsåterställning nu med den striktare, rekommenderade algoritmen för skiftlägesokänslig jämförelse av två identifierare från `Unicode Technical Report 36, section 2.11.2(B)(2)`__. Vid en matchning skickas e-postmeddelandet med återställningstoken till den registrerade e-postadressen i stället för till den inskickade adressen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d062884f1e4dfe82e487d4f577f554d1:l:sv",
+    "source": {
+      "other": "Django 1.11.28 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.28 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.28"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b788f8a644da44e0ff41a91a1f76dcbf:l:sv",
+    "source": {
+      "other": "Django 1.11.29 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.29 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.29"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:58879b8b12e96be8d4a074329b58f5bf:l:sv",
+    "source": {
+      "other": "Django 1.11.3 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.3 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.3"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bc693c565a82e7840425fb634b0f2455:l:sv",
+    "source": {
+      "other": "Fixed ``QuerySet.union()``, ``intersection()``, and ``difference()`` when combining with an ``EmptyQuerySet`` (:ticket:`28293`)."
+    },
+    "old": {
+      "other": "Fixade ``QuerySet.union()``, ``intersection()`` och ``difference()`` när de kombinerades med en ``EmptyQuerySet`` (:ticket:`28293`)."
+    },
+    "readback": {
+      "other": "Rättade ``QuerySet.union()``, ``intersection()`` och ``difference()`` när de kombinerades med en ``EmptyQuerySet`` (:ticket:`28293`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:412bbbb32b60b65d86ba79063cdab693:l:sv",
+    "source": {
+      "other": "Django 1.11.4 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.4 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.4"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ee942bdedd6ec27dd65faa79e27ec9ce:l:sv",
+    "source": {
+      "other": "Fixed ``QuerySet.union()`` and ``difference()`` when combining with a queryset raising ``EmptyResultSet`` (:ticket:`28378`)."
+    },
+    "old": {
+      "other": "Fixade ``QuerySet.union()`` och ``difference()`` när man kombinerar med en queryset som ger ``EmptyResultSet`` (:ticket:`28378`)."
+    },
+    "readback": {
+      "other": "Rättade ``QuerySet.union()`` och ``difference()`` när de kombinerades med en frågeuppsättning som ger ``EmptyResultSet`` (:ticket:`28378`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86a51d386ac9a909d7bf82bcc30ec4d6:l:sv",
+    "source": {
+      "other": "Fixed ``ClearableFileInput`` rendering as a subwidget of ``MultiWidget`` (:ticket:`28414`). Custom ``clearable_file_input.html`` widget templates will need to adapt for the fact that context values ``checkbox_name``, ``checkbox_id``, ``is_initial``, ``input_text``, ``initial_text``, and ``clear_checkbox_label`` are now attributes of ``widget`` rather than appearing in the top-level context."
+    },
+    "old": {
+      "other": "Rättade renderingen av ``ClearableFileInput`` som en underwidget till ``MultiWidget`` (:ticket:`28414`). Egna widgetmallar för ``clearable_file_input.html`` behöver anpassas eftersom kontextvärdena ``checkbox_name``, ``checkbox_id``, ``is_initial``, ``input_text``, ``initial_text`` och ``clear_checkbox_label`` nu är attribut i ``widget`` i stället för att finnas på kontextens översta nivå."
+    },
+    "readback": {
+      "other": "Rättade renderingen av ``ClearableFileInput`` som en underwidget till ``MultiWidget`` (:ticket:`28414`). Egna widgetmallar för ``clearable_file_input.html`` behöver anpassas eftersom kontextvärdena ``checkbox_name``, ``checkbox_id``, ``is_initial``, ``input_text``, ``initial_text`` och ``clear_checkbox_label`` nu är attribut i ``widget`` i stället för att finnas på kontextens översta nivå."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4265b1b162aa56cb356e3e23873eb140:l:sv",
+    "source": {
+      "other": "Added compatibility for ``cx_Oracle`` 6 (:ticket:`28498`)."
+    },
+    "old": {
+      "other": "Kompatibilitet för ``cx_Oracle`` 6 (:ticket:`28498`) lades till."
+    },
+    "readback": {
+      "other": "Lade till kompatibilitet med ``cx_Oracle`` 6 (:ticket:`28498`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a93a92fb4ed43d4e6e83dc2adc4d599b:l:sv",
+    "source": {
+      "other": "Django 1.11 inadvertently changed the sequence and trigger naming scheme on Oracle. This causes errors on INSERTs for some tables if ``'use_returning_into': False`` is in the ``OPTIONS`` part of ``DATABASES``. The pre-1.11 naming scheme is now restored. Unfortunately, it necessarily requires an update to Oracle tables created with Django 1.11.[1-4]. Use the upgrade script in :ticket:`28451` comment 8 to update sequence and trigger names to use the pre-1.11 naming scheme."
+    },
+    "old": {
+      "other": "Django 1.11 ändrade oavsiktligt sekvens- och triggernamngivningsschemat på Oracle. Detta orsakar fel vid INSERT för vissa tabeller om ``'use_returning_into': False`` finns i ``OPTIONS``-delen av ``DATABASES``. Namngivningsschemat från före 1.11 är nu återställt. Tyvärr kräver det nödvändigtvis en uppdatering av Oracle-tabeller som skapats med Django 1.11.[1-4]. Använd uppgraderingsskriptet i :ticket:`28451` kommentar 8 för att uppdatera sekvens- och triggernamn för att använda namngivningsschemat från före 1.11."
+    },
+    "readback": {
+      "other": "Django 1.11 ändrade oavsiktligt namngivningen av sekvenser och utlösare på Oracle. Detta orsakar fel vid INSERT för vissa tabeller om ``'use_returning_into': False`` finns i ``OPTIONS``-delen av ``DATABASES``. Namngivningen från före 1.11 har nu återställts. Tyvärr kräver det en uppdatering av Oracle-tabeller som skapats med Django 1.11.[1-4]. Använd uppgraderingsskriptet i :ticket:`28451` kommentar 8 för att återställa namnen enligt den tidigare ordningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2fbc04e68cf099deacfda47eb10a385e:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 1.10 where changes to a ``ManyToManyField`` weren't logged in the admin change history (:ticket:`27998`) and prevented ``ManyToManyField`` initial data in model forms from being affected by subsequent model changes (:ticket:`28543`)."
+    },
+    "old": {
+      "other": "Rättade en regression i Django 1.10 där ändringar i ett ``ManyToManyField`` inte loggades i administrationsgränssnittets ändringshistorik (:ticket:`27998`) och hindrade att initialdata för ``ManyToManyField`` i modellformulär påverkades av senare modelländringar (:ticket:`28543`)."
+    },
+    "readback": {
+      "other": "Rättade en regression i Django 1.10 där ändringar i ett ``ManyToManyField`` inte loggades i administrationsgränssnittets ändringshistorik (:ticket:`27998`) och där initialdata för ``ManyToManyField`` i modellformulär inte kunde påverkas av senare modelländringar (:ticket:`28543`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ae6b7c33174401c3b0875a864dcb1b8d:l:sv",
+    "source": {
+      "other": "Made the ``CharField`` form field convert whitespace-only values to the ``empty_value`` when ``strip`` is enabled (:ticket:`28555`)."
+    },
+    "old": {
+      "other": "Formulärfältet ``CharField`` konverterade värden med enbart blanksteg till ``empty_value`` när ``strip`` är aktiverat (:ticket:`28555`)."
+    },
+    "readback": {
+      "other": "Lät formulärfältet ``CharField`` konvertera värden med enbart blanktecken till ``empty_value`` när ``strip`` är aktiverat (:ticket:`28555`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d5d1677d84e11fa49bd371e3ec9a3d5:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 1.9 where a custom view error handler such as ``handler404`` that accesses ``csrf_token`` could cause CSRF verification failures on other pages (:ticket:`28488`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 1.9 där en anpassad vyfelhanterare som ``handler404`` som har åtkomst till ``csrf_token`` kunde orsaka CSRF-verifieringsfel på andra sidor (:ticket:`28488``)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 1.9 där en egen felhanterare för vyer, till exempel ``handler404``, som använder ``csrf_token`` kunde orsaka fel vid CSRF-verifiering på andra sidor (:ticket:`28488`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:85b4bd4777e1f98b8b90b2a8c68fff3b:l:sv",
+    "source": {
+      "other": "Fixed unquoted table names in ``Subquery`` SQL when using ``OuterRef`` (:ticket:`28689`)."
+    },
+    "old": {
+      "other": "Korrigerade ej citerade tabellnamn i ``Subquery`` SQL när ``OuterRef`` används (:ticket:`28689`)."
+    },
+    "readback": {
+      "other": "Rättade ociterade tabellnamn i SQL för ``Subquery`` när ``OuterRef`` används (:ticket:`28689`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:abb12f37e87d33c1c22ce20e41df29f8:l:sv",
+    "source": {
+      "other": "Django 1.11.8 fixes several bugs in 1.11.7."
+    },
+    "old": {
+      "other": "Django 1.11.8 åtgärdar flera buggar i 1.11.7."
+    },
+    "readback": {
+      "other": "Django 1.11.8 rättar flera fel i 1.11.7."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e0135c3981166a1b1c5cef0b9c7d3f7a:l:sv",
+    "source": {
+      "other": "Reallowed, following a regression in Django 1.10, ``AuthenticationForm`` to raise the inactive user error when using ``ModelBackend`` (:ticket:`28645`)."
+    },
+    "old": {
+      "other": "Tillåter, efter en regression i Django 1.10, att ``AuthenticationForm`` ger felet inaktiv användare när ``ModelBackend`` används (:ticket:`28645`)."
+    },
+    "readback": {
+      "other": "Efter en regression i Django 1.10 tilläts ``AuthenticationForm`` åter ge felet för inaktiv användare när ``ModelBackend`` används (:ticket:`28645`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:854467fd9b3a4763eba5aaec96aecc14:l:sv",
+    "source": {
+      "other": "Django 1.11.9 release notes"
+    },
+    "old": {
+      "other": "Django 1.11.9 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11.9"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:84b7318a661f5f568fa168e27457943a:l:sv",
+    "source": {
+      "other": "Django 1.2 release notes"
+    },
+    "old": {
+      "other": "Django 1.2 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.2"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:72feba26eab42f84154f8d631064b301:l:sv",
+    "source": {
+      "other": "These are just the highlights; full details and a complete list of features :ref:`may be found below <whats-new-1.2>`."
+    },
+    "old": {
+      "other": "Det här är bara höjdpunkterna; fullständig information och en komplett lista över funktioner :ref:`finns under <whats-new-1.2>`."
+    },
+    "readback": {
+      "other": "Det här är bara höjdpunkterna. Fullständig information och en komplett lista över funktioner :ref:`finns nedan <whats-new-1.2>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c80d322cf7d05ca738a5493c2f68ca3:l:sv",
+    "source": {
+      "other": "`Django Advent`_ covered the release of Django 1.2 with a series of articles and tutorials that cover some of the new features in depth."
+    },
+    "old": {
+      "other": "`Django Advent`_ täckte lanseringen av Django 1.2 med en serie artiklar och handledningar som behandlar några av de nya funktionerna på djupet."
+    },
+    "readback": {
+      "other": "`Django Advent`_ uppmärksammade utgivningen av Django 1.2 med en serie artiklar och handledningar som behandlar några av de nya funktionerna på djupet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8aebd708c614f633cbcd55faec8c6ada:l:sv",
+    "source": {
+      "other": "However, a handful of features *have* changed in ways that, for some users, will be backwards-incompatible. The big changes are:"
+    },
+    "old": {
+      "other": "En handfull funktioner *har* dock ändrats på sätt som för vissa användare kommer att vara bakåtinkompatibla. De stora förändringarna är:"
+    },
+    "readback": {
+      "other": "En handfull funktioner *har* dock ändrats på sätt som för vissa användare kommer att vara bakåtinkompatibla. De största ändringarna är"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:848ee7dee9a933bef4a019468c742e99:l:sv",
+    "source": {
+      "other": "While not a new feature, it's important to note that Django 1.2 introduces the first shift in our Python compatibility policy since Django's initial public debut. Previous Django releases were tested and supported on 2.x Python versions from 2.3 up; Django 1.2, however, drops official support for Python 2.3. As such, the minimum Python version required for Django is now 2.4, and Django is tested and supported on Python 2.4, 2.5 and 2.6, and will be supported on the as-yet-unreleased Python 2.7."
+    },
+    "old": {
+      "other": "Det är ingen ny funktion, men Django 1.2 innebär den första ändringen av vår policy för Python-kompatibilitet sedan Djangos första offentliga utgåva. Tidigare Django-versioner testades och stöddes på Python 2.x från 2.3 och uppåt. Django 1.2 släpper dock det officiella stödet för Python 2.3. Den lägsta Python-version som nu krävs är därför 2.4. Django testas och stöds på Python 2.4, 2.5 och 2.6 och kommer även att stödjas på den ännu inte utgivna Python 2.7."
+    },
+    "readback": {
+      "other": "Det är ingen ny funktion, men Django 1.2 innebär den första ändringen av vår policy för Python-kompatibilitet sedan Djangos första offentliga utgåva. Tidigare Django-versioner testades och stöddes på Python 2.x från 2.3 och uppåt. Django 1.2 upphör dock att officiellt stödja Python 2.3. Den lägsta Python-version som nu krävs är därför 2.4. Django testas och stöds på Python 2.4, 2.5 och 2.6 och kommer även att få stöd på den ännu inte utgivna Python 2.7."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:60b3de7fff80536813ec567565b6dada:l:sv",
+    "source": {
+      "other": "This change should affect only a small number of Django users, as most operating-system vendors today are shipping Python 2.4 or newer as their default version. If you're still using Python 2.3, however, you'll need to stick to Django 1.1 until you can upgrade; per :doc:`our support policy </internals/release-process>`, Django 1.1 will continue to receive security support until the release of Django 1.3."
+    },
+    "old": {
+      "other": "Denna förändring bör endast påverka ett litet antal Django-användare, eftersom de flesta operativsystemleverantörer idag levererar Python 2.4 eller nyare som standardversion. Om du fortfarande använder Python 2.3 måste du dock hålla dig till Django 1.1 tills du kan uppgradera; enligt :doc:`vår supportpolicy </internals/release-process>` kommer Django 1.1 att fortsätta att få säkerhetsstöd fram till lanseringen av Django 1.3."
+    },
+    "readback": {
+      "other": "Denna ändring bör endast påverka ett litet antal Django-användare, eftersom de flesta operativsystemsleverantörer i dag levererar Python 2.4 eller senare som standardversion. Om du fortfarande använder Python 2.3 måste du dock hålla dig till Django 1.1 tills du kan uppgradera. Enligt :doc:`vår policy för stöd </internals/release-process>` kommer Django 1.1 att fortsätta få säkerhetsuppdateringar fram till utgivningen av Django 1.3."
+    }
   }
 ]
