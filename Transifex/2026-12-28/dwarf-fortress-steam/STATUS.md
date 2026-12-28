@@ -2,6 +2,8 @@
 
 Senaste verifierade utgåva 53.18, 17 december 2026 enligt [Bay 12](https://bay12games.com/dwarves/).
 
-Ögonblicksbilden omfattar 41 248 källsträngar. 37492 ändringar har skickats och återlästs via API. 342 poster är markerade som granskade på servern. API svarade HTTP 403 vid försök att ändra en granskad post. Åtkomst som språkgranskare eller administratör krävs. Förslag och original finns i reviewed-blocked-with-proposals.json och reviewed-identical-proposals.json. De har inte skickats. Den senare innehåller 526 förslag eller bevarade tekniska värden för 830 källidentiska granskade poster. Övriga behöver bedömas separat.
+Projektets 41 248 strängar återlästes via API. 37494 ändringar har verifierats. Efter återställning av tre dialogposter återstår 342 tomma granskade poster. Ytterligare 830 granskade poster har källidentiska värden. Inga nya sträng-ID:n hittades. Se live-status-per-resurs.json för serverstatistik vid avstämningen.
 
-Arbetet är ofullständigt. Se readback.json och component-status.json. Statistik efter ändring är beräknad från ögonblicksbilden. Lint och formatkontroller finns i validering-anteckningar.md och lint-verifierade.json.
+Transifex nekar ändringar av granskade poster med HTTP 403 för tillgänglig token. Alla 1 172 återlästes och var oförändrade. Förslag och tekniska bedömningar finns i locked-review-delivery.json och locked-review-proposals.po. Förslagen har inte skickats. En språkgranskare eller administratör behöver bedöma och tillämpa dem. Tekniska nycklar måste bevaras där programmet kräver dem.
+
+Arbetet är ofullständigt. Förslagsfilen klarar msgfmt och l10n-lint rapporterar 0 fel och 34 varningar, huvudsakligen tekniska värden och skiljetecken. Se locked-lint.json och validering-anteckningar.md.
