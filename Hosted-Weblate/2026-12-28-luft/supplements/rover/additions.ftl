@@ -50,7 +50,7 @@ rover-menu-copy-link = Kopiera länk
 rover-document-link-copied = Länken kopierades
 rover-document-trash = Flytta till papperskorgen i Drive
 rover-document-saving = Hämtar { $name }
-rover-document-saved = { $name } finns i Hämtningar
+rover-document-saved = { $name } finns i Hämtade filer
 rover-document-trashed-one = { $name } finns i papperskorgen i Drive
 rover-document-trashed = { $count ->
     [one] { $count } dokument finns i papperskorgen i Drive
@@ -66,7 +66,7 @@ rover-cloud-usage = { $used } av { $total } används
 rover-cloud-conflict = { $file } ändrades samtidigt på den här datorn och i { $provider }. Båda versionerna behålls. Den andra heter { $copy }.
 rover-cloud-conflict-server = { $file } ändrades samtidigt på den här datorn och på servern. Båda versionerna behålls. Den andra heter { $copy }.
 rover-cloud-conflict-show = Visa
-rover-drive-foreign = Filerna på { $drive } tillhör ett annat konto, kanske från ett tidigare system. Du kan öppna dem men inte ändra dem. Kör { $command } i Terminal för att göra dem till dina.
+rover-drive-foreign = Filerna på { $drive } tillhör ett annat konto, kanske från ett tidigare system. Du kan öppna dem men inte ändra dem. Kör { $command } i Terminal för att ge ditt konto åtkomst till filerna.
 rover-drive-foreign-copy = Kopiera kommando
 rover-details = Detaljer
 rover-details-items = { $count ->
@@ -144,9 +144,9 @@ rover-chooser-file-name = Filnamn
 rover-chooser-no-new-folder = Du kan inte skapa mappar här
 rover-chooser-no-save = Du kan inte spara här
 rover-chooser-replace-title = { $count ->
-    [one] Ersätta ”{ $name }”?
-   *[other] Ersätta { $count } filer?
-}
+        [one] Vill du ersätta ”{ $name }”?
+       *[other] Vill du ersätta { $count } filer?
+    }
 rover-chooser-replace-description = { $count ->
     [one] En fil med det här namnet finns redan här.
    *[other] { $names } finns redan här.
@@ -301,7 +301,7 @@ rover-drive-manage = Hantera disk…
 rover-network-disconnect = Koppla från
 rover-network-disconnect-named = Koppla från { $name }
 rover-windows-asleep-title = Windows sover fortfarande
-rover-windows-asleep-description = Windows försattes i dvala eller stängdes av med Snabb start, så disken öppnas skrivskyddad. Om du vill ändra filer på den startar du Windows och håller ned Skift när du väljer Stäng av.
+rover-windows-asleep-description = Windows försattes i dvala eller stängdes av med Snabbstart, så disken öppnas skrivskyddad. Om du vill ändra filer på den startar du Windows och håller ned Skift när du väljer Stäng av.
 rover-windows-open-read-only = Öppna skrivskyddat
 rover-windows-failed = Det gick inte att öppna { $name }
 rover-toolbar-back = Tillbaka
@@ -360,12 +360,12 @@ rover-vcs-ahead-behind = Före { $ahead } · Efter { $behind }
 rover-vcs-summary-changed = { $count } ändrade
 rover-vcs-summary-ahead = före { $count }
 rover-vcs-summary-behind = efter { $count }
-rover-vcs-commit = Registrera
+rover-vcs-commit = Checka in
 rover-vcs-sync = Synkronisera
 rover-vcs-refresh = Uppdatera status för versionshanteringen
 rover-vcs-changed-files-label = Ändrade filer
 rover-vcs-no-changes = Inga lokala ändringar
-rover-vcs-diff = Förhandsvisa skillnader
+rover-vcs-diff = Förhandsvisning av skillnader
 rover-vcs-diff-loading = Läser in ändringarna
 rover-vcs-diff-empty = Välj en fil för att förhandsvisa ändringarna
 rover-vcs-message = Meddelande
@@ -373,7 +373,7 @@ rover-vcs-message-placeholder = Beskriv dina ändringar
 
 rover-vcs-files = Filer
 rover-vcs-syncing = Synkroniserar
-rover-vcs-committing = Registrerar ändringar
+rover-vcs-committing = Checkar in ändringar
 rover-vcs-committed = Ändringar incheckade
 rover-vcs-synced = Synkroniserat
 rover-vcs-attention = Versionshanteringen behöver åtgärdas
@@ -457,13 +457,13 @@ rover-kind = { $kind ->
    *[file] Fil
 }
 rover-protocol-sftp = SFTP
-rover-protocol-smb = Fildelning i Windows (SMB)
+rover-protocol-smb = Fildelning för Windows (SMB)
 rover-protocol-ftp = FTP
 rover-protocol-ftps = FTP med kryptering
 rover-protocol-dav = WebDAV
 rover-protocol-davs = WebDAV med kryptering
 rover-protocol-nfs = NFS
-rover-protocol-afp = Fildelning i Apple
+rover-protocol-afp = Fildelning för Apple
 rover-protocol-mtp = Telefon eller kamera
 rover-protocol-gphoto2 = Kamera
 rover-protocol-afc = iPhone eller iPad
