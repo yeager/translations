@@ -39,3 +39,5 @@ Fortsatt lokal granskning: PostGIS 10 rättningar och GRASS wxGUI 19 rättningar
 Lokal granskning: GRASS modules, 156 ändrade strängar om vektorobjekt och tillhörande språkfel. Hela filen och deltat klarade msgfmt och l10n-lint (0 fel, 76 befintliga och nya varningar i helfilen). Deltats printf-platshållare jämförda. Stavningskontrollen på PO-format ger även kod och engelska källtexter; dessa behöver filtreras vid slutkontrollen. PostGIS manual: kumulativt delta 18 ändringar, msgfmt och l10n-lint 0 fel. Båda väntar på Weblate.
 
 GRASS modules: delta korrigerat till 154 aktiva poster. Två utgångna poster utelämnade. Samtliga tre fuzzy-poster i helfilen är utgångna. Deltat jämfört med aktiva serverposter.
+
+OSGeoLive: fem komponenter har fått ytterligare 11 lokala rättningar av geografiska objekt, OGC-standardnamn och kontext. msgfmt och l10n-lint godkände deltan. URL-, kod- och printf-jämförelse godkänd efter kontroll av skiljetecken vid URL. Väntar på Weblate.
