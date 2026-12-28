@@ -46474,5 +46474,173 @@
     "readback": {
       "other": "Det officiella stödet för MySQL 5.7 upphör i oktober 2023. Django 4.2 stöder MySQL 8 och senare."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a1b5342907073d498d3112ddece03d21:l:sv",
+    "source": {
+      "other": "Upstream support for PostgreSQL 11 ends in November 2023. Django 4.2 supports PostgreSQL 12 and higher."
+    },
+    "old": {
+      "other": "PostgreSQLs uppströmsstöd för version 11 upphör i november 2023. Django 4.2 stöder PostgreSQL 12 och senare."
+    },
+    "readback": {
+      "other": "Det officiella stödet för PostgreSQL 11 upphör i november 2023. Django 4.2 stöder PostgreSQL 12 och senare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:18ed2cdc25876a44c033237f6832e99c:l:sv",
+    "source": {
+      "other": "Manually instantiated ``WSGIRequest`` objects must be provided a file-like object for ``wsgi.input``. Previously, Django was more lax than the expected behavior as specified by the WSGI specification."
+    },
+    "old": {
+      "other": "Manuellt instantierade ``WSGIRequest``-objekt måste förses med ett filliknande objekt för ``wsgi.input``. Tidigare var Django mer slapphänt än det förväntade beteendet som anges i WSGI-specifikationen."
+    },
+    "readback": {
+      "other": "Manuellt instansierade ``WSGIRequest``-objekt måste förses med ett filliknande objekt för ``wsgi.input``. Tidigare tillämpade Django kraven i WSGI-specifikationen mindre strikt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fdb3f2367596099bd6cce266b7f385be:l:sv",
+    "source": {
+      "other": ":ref:`SMTP EmailBackend <topic-email-smtp-backend>` now verifies a :attr:`hostname <ssl.SSLContext.check_hostname>` and :attr:`certificates <ssl.SSLContext.verify_mode>`. If you need the previous behavior that is less restrictive and not recommended, subclass ``EmailBackend`` and override the ``ssl_context`` property."
+    },
+    "old": {
+      "other": ":ref:`SMTP-e-postbackend <topic-email-smtp-backend>` kontrollerar nu :attr:`värdnamn <ssl.SSLContext.check_hostname>` och :attr:`certifikat <ssl.SSLContext.verify_mode>`. Om du behöver det tidigare, mindre restriktiva och olämpliga beteendet skapar du en underklass till ``EmailBackend`` och åsidosätter egenskapen ``ssl_context``."
+    },
+    "readback": {
+      "other": ":ref:`SMTP EmailBackend <topic-email-smtp-backend>` kontrollerar nu :attr:`värdnamn <ssl.SSLContext.check_hostname>` och :attr:`certifikat <ssl.SSLContext.verify_mode>`. Om du behöver det tidigare, mindre restriktiva beteendet, som avråds från, skapar du en underklass till ``EmailBackend`` och åsidosätter egenskapen ``ssl_context``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bb2343e516d38c621054e04556490a55:l:sv",
+    "source": {
+      "other": "During the deprecation period string literals will be attempted to be JSON decoded and a warning will be emitted on success that points at passing non-encoded forms instead."
+    },
+    "old": {
+      "other": "Under utfasningsperioden görs ett försök att avkoda strängliteraler som JSON. Om det lyckas visas en varning med information om att skicka formulär som inte har kodats i stället."
+    },
+    "readback": {
+      "other": "Under utfasningsperioden försöker Django avkoda strängliteraler som JSON. Om det lyckas visas en varning som anger att du i stället bör skicka okodade värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1e8990a4483412d9b8bd878df4265de2:l:sv",
+    "source": {
+      "other": "The ``BaseUserManager.make_random_password()`` method is deprecated. See `recipes and best practices <https://docs.python.org/3/library/secrets.html#recipes-and-best-practices>`_ for using Python's :mod:`secrets` module to generate passwords."
+    },
+    "old": {
+      "other": "Metoden ``BaseUserManager.make_random_password()`` är föråldrad. Se `recept och god praxis <https://docs.python.org/3/library/secrets.html#recipes-and-best-practices>`_ för hur Pythons modul :mod:`secrets` används för att generera lösenord."
+    },
+    "readback": {
+      "other": "Metoden ``BaseUserManager.make_random_password()`` fasas ut. Se `recept och rekommenderad praxis <https://docs.python.org/3/library/secrets.html#recipes-and-best-practices>`_ för hur du använder Pythons modul :mod:`secrets` för att generera lösenord."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:736519cfe4d40cddf397f77f9c94c4e4:l:sv",
+    "source": {
+      "other": "``django.contrib.auth.hashers.SHA1PasswordHasher``, ``django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher``, and ``django.contrib.auth.hashers.UnsaltedMD5PasswordHasher`` are deprecated."
+    },
+    "old": {
+      "other": "``django.contrib.auth.hashers.SHA1PasswordHasher``, ``django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher`` och ``django.contrib.auth.hashers.UnsaltedMD5PasswordHasher`` är föråldrade."
+    },
+    "readback": {
+      "other": "``django.contrib.auth.hashers.SHA1PasswordHasher``, ``django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher`` och ``django.contrib.auth.hashers.UnsaltedMD5PasswordHasher`` fasas ut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7ae0b8719b19b97a7f31039206b0742d:l:sv",
+    "source": {
+      "other": "``django.contrib.postgres.fields.CIEmailField`` is deprecated in favor of ``EmailField(db_collation=\"…\")`` with a case-insensitive non-deterministic collation."
+    },
+    "old": {
+      "other": "``django.contrib.postgres.fields.CIEmailField`` är föråldrad till förmån för ``EmailField(db_collation=\"...\")`` med en skiftlägesokänslig icke-deterministisk kollation."
+    },
+    "readback": {
+      "other": "``django.contrib.postgres.fields.CIEmailField`` fasas ut till förmån för ``EmailField(db_collation=\"…\")`` med en skiftlägesokänslig, icke-deterministisk kollation."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6383696f8d203ba7878ee15394ab04f6:l:sv",
+    "source": {
+      "other": "``django.contrib.postgres.fields.CITextField`` is deprecated in favor of ``TextField(db_collation=\"…\")`` with a case-insensitive non-deterministic collation."
+    },
+    "old": {
+      "other": "``django.contrib.postgres.fields.CITextField`` är föråldrad till förmån för ``TextField(db_collation=\"...\")`` med en skiftlägesokänslig icke-deterministisk kollation."
+    },
+    "readback": {
+      "other": "``django.contrib.postgres.fields.CITextField`` fasas ut till förmån för ``TextField(db_collation=\"…\")`` med en skiftlägesokänslig, icke-deterministisk kollation."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0c3448927fc1661adafc7bb7df2ea908:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 where breadcrumbs didn't appear on admin site app index views (:ticket:`34512`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 4.2 som gjorde att brödsmulor inte visades på administrationssidorna med appöversikter (:ticket:`34512`)."
+    },
+    "readback": {
+      "other": "Ett fel har åtgärdats i Django 4.2 som gjorde att brödsmulor inte visades i administrationsgränssnittets vyer med appöversikter (:ticket:`34512`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1f5a5d588a116056ae06332eac259549:l:sv",
+    "source": {
+      "other": "Made squashing migrations reduce ``AddIndex``, ``RemoveIndex``, ``RenameIndex``, and ``CreateModel`` operations which allows removing a deprecated ``Meta.index_together`` option from historical migrations and use ``Meta.indexes`` instead (:ticket:`34525`)."
+    },
+    "old": {
+      "other": "När migreringar slås ihop reduceras nu åtgärderna ``AddIndex``, ``RemoveIndex``, ``RenameIndex`` och ``CreateModel``. Därmed går det att ta bort det utfasade alternativet ``Meta.index_together`` från äldre migreringar och använda ``Meta.indexes`` i stället (:ticket:`34525`)."
+    },
+    "readback": {
+      "other": "När migreringar slås ihop reduceras nu åtgärderna ``AddIndex``, ``RemoveIndex``, ``RenameIndex`` och ``CreateModel``. Därmed går det att ta bort det utfasade alternativet ``Meta.index_together`` från äldre migreringar och använda ``Meta.indexes`` i stället (:ticket:`34525`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:00768ec872ef92257f7ef24e1c4daeee:l:sv",
+    "source": {
+      "other": "Fixed a crash in Django 4.2 when validating email max line lengths with content decoded using the ``surrogateescape`` error handling scheme (:ticket:`35361`)."
+    },
+    "old": {
+      "other": "Fixade en krasch i Django 4.2 vid validering av maximal radlängd för e-postmeddelanden med innehåll som avkodats med felhanteringsschemat ``urrogateescape`` (:ticket:`35361``)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch i Django 4.2 vid validering av maximal radlängd för e-postmeddelanden med innehåll som avkodats med felhanteringsschemat ``surrogateescape`` (:ticket:`35361`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a13e5bf61bdbd8e539811da2685bc39a:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2.14 that caused a crash in ``LocaleMiddleware`` when processing a language code over 500 characters (:ticket:`35627`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 4.2.14 som gjorde att ``LocaleMiddleware`` kraschade när den behandlade en språkkod längre än 500 tecken (:ticket:`35627`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 4.2.14 som ledde till en krasch i ``LocaleMiddleware`` vid behandling av en språkkod längre än 500 tecken (:ticket:`35627`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:957c867bd1b62cdf48362afb55af8b1d:l:sv",
+    "source": {
+      "other": "Due to unhandled email sending failures, the :class:`~django.contrib.auth.forms.PasswordResetForm` class allowed remote attackers to enumerate user emails by issuing password reset requests and observing the outcomes."
+    },
+    "old": {
+      "other": "På grund av obehandlade misslyckanden med att skicka e-post gjorde klassen :class:`~django.contrib.auth.forms.PasswordResetForm` det möjligt för fjärrangripare att räkna upp användares e-postmeddelanden genom att utfärda begäran om återställning av lösenord och observera resultaten."
+    },
+    "readback": {
+      "other": "På grund av ohanterade fel vid e-postutskick gjorde klassen :class:`~django.contrib.auth.forms.PasswordResetForm` det möjligt för fjärrangripare att kartlägga användarnas e-postadresser genom att begära lösenordsåterställning och observera resultaten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:22e5acd1fd5b6cec67d6cc4fefd8d139:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 that caused a serialization crash on a ``ManyToManyField`` without a natural key when its ``Manager``’s base ``QuerySet`` used ``select_related()`` (:ticket:`34620`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 4.2 som gjorde att serialisering kraschade för ett ``ManyToManyField`` utan naturlig nyckel när dess ``Manager`` hade en basklass för ``QuerySet`` som använde ``select_related()`` (:ticket:`34620`)."
+    },
+    "readback": {
+      "other": "Ett fel har åtgärdats som i Django 4.2 gjorde att serialisering kraschade för ett ``ManyToManyField`` utan naturlig nyckel när dess ``Manager`` hade en grundläggande ``QuerySet`` som använde ``select_related()`` (:ticket:`34620`)."
+    }
   }
 ]
