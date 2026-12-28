@@ -281,3 +281,11 @@ Soundboards skrivbordstexter har jämförts rad för rad. Se qa/manual-review.ts
 Terrariums skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Teckensnitt används konsekvent i gränssnittstexterna. Synonymen typsnitt finns kvar bland sökorden i Inställningar.
+
+Tjänsternas återstående aviseringar har jämförts rad för rad, inklusive fjärrinloggning och diskutrymme. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Inställningsvyns återstående etiketter har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Installationsprogrammets återstående felmeddelanden har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Inställningssidornas återstående sökord har jämförts med engelskan. Se qa/manual-review.tsv. Ändringarna är lokala.
