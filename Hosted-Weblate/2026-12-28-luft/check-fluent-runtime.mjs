@@ -1,4 +1,5 @@
 import { FluentBundle, FluentResource } from '@fluent/bundle';
+import { parse } from '@fluent/syntax';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +17,22 @@ for (const component of components) {
 const registered = new Set(components.map(c => c.mask.replace('*', 'en')));
 for (const path of Object.values(manifest)) {
   if (!registered.has(path)) groups.set(path, [path.replace('/en/', '/*/')]);
+}
+function selectors(node, result = []) {
+  if (!node || typeof node !== 'object') return result;
+  if (node.type === 'SelectExpression' && node.selector.type === 'VariableReference') {
+    for (const variant of node.variants) {
+      const k=variant.key;
+      const value=k.type === 'NumberLiteral' ? Number(k.value) :
+        k.name === 'one' ? 1 : k.name === 'other' ? 2 : k.name;
+      result.push([node.selector.id.name,value]);
+    }
+  }
+  for (const [key,value] of Object.entries(node)) if (key !== 'span') {
+    if (Array.isArray(value)) for (const item of value) selectors(item,result);
+    else selectors(value,result);
+  }
+  return result;
 }
 const findings = [];
 const counts = { groups: groups.size, patterns: 0, renders: 0, sourceErrors: 0, swedishErrors: 0 };
@@ -35,7 +52,8 @@ for (const [group, masks] of groups) {
       for (const error of errors) findings.push({group, locale, file, stage:'add', error:String(error)});
       const variables = [...new Set([...text.matchAll(/\$([a-zA-Z][\w-]*)/g)].map(m=>m[1]))];
       const ids = [...text.matchAll(/^([a-zA-Z][\w-]*)\s*=/gm)].map(m=>m[1]);
-      files[locale].push({file, variables, ids});
+      const syntax = new Map(parse(text, {withSpans:false}).body.filter(x=>x.type==='Message').map(x=>[x.id.name,x]));
+      files[locale].push({file, variables, ids, syntax});
     }
     bundles[locale] = bundle;
   }
@@ -51,8 +69,10 @@ for (const [group, masks] of groups) {
         if (!a) continue;
         if (!b) {findings.push({group,id,attribute,stage:'missing-pattern'});continue;}
         counts.patterns++;
-        for (const sample of [1,2,'example']) {
-          const args=Object.fromEntries([...new Set([...en.variables,...sv.variables])].map(v=>[v,sample]));
+        const samples = [1,2, ...selectors(en.syntax.get(id)).map(([name,value])=>({name,value}))];
+        for (const sample of samples) {
+          const args=Object.fromEntries([...new Set([...en.variables,...sv.variables])].map(v=>[v,typeof sample==='number' ? sample : 2]));
+          if (typeof sample === 'object') args[sample.name]=sample.value;
           const errors={en:[],sv:[]};
           bundles.en.formatPattern(a,args,errors.en);
           bundles.sv.formatPattern(b,args,errors.sv);
@@ -69,3 +89,5 @@ mkdirSync(out,{recursive:true});
 writeFileSync(join(out,'findings.json'),JSON.stringify(findings,null,2)+'\n');
 writeFileSync(join(out,'summary.json'),JSON.stringify(counts,null,2)+'\n');
 console.log(JSON.stringify(counts));
+
+if (findings.length) process.exitCode = 1;
