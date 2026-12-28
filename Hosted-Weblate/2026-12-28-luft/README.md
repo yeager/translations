@@ -57,3 +57,5 @@ Enhetsinställningarna har kompletterats med 155 poster för ljud, pennor och sk
 Systeminställningarna har kompletterats med 155 poster för konton, uppdateringar och kalendrar. De 297 befintliga posterna har kontrollerats strukturellt. Se work/system/.
 
 Draft (129), Diskars systemhantering (116) och Flatbed (116) har kompletterats. Se work/draft/, work/disk-systems/ och work/flatbed/.
+
+Installationen har kompletterats med 105 poster och Terrarium med 98. Se work/setup/ och work/terrarium/.
