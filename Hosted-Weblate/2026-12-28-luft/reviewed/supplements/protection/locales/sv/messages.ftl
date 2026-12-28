@@ -96,7 +96,7 @@ settings-security-needed-recovery-key-description = Koppla säkerhetschippet ige
 settings-security-firmware-ready-description = Firmwareuppdateringar för din maskinvara finns i Uppdateringar.
 settings-security-encrypted-secure-boot = Disken är krypterad och Secure Boot kontrollerar hur datorn startar.
 settings-security-encrypted = Disken är krypterad.
-settings-security-secure-boot-unfinished = Säker start är ännu inte konfigurerad för Luft
+settings-security-secure-boot-unfinished = Secure Boot är ännu inte konfigurerat för Luft
 
 ## Security: protections
 
@@ -119,10 +119,10 @@ settings-security-signed-startup = Signerad start
 settings-security-signed-startup-on = Startmenyn och systemet är signerade för den här datorn
 settings-security-signed-startup-purpose = Låter bara programvara som är signerad för den här datorn starta den
 settings-security-signed-startup-restart = Börjar användas efter att du startar om
-settings-security-signed-startup-next = Luft har en ny nyckel för säker start som behöver läggas till på datorn
-settings-security-signed-startup-finish = Slutför konfigurationen av säker start på den blå skärmen när du startar om
+settings-security-signed-startup-next = Luft har en ny nyckel för Secure Boot som behöver läggas till på datorn
+settings-security-signed-startup-finish = Slutför konfigurationen av Secure Boot på den blå skärmen när du startar om
 settings-security-signed-startup-retry = Den blå skärmen passerades utan att konfigurationen slutfördes. Den visas igen vid omstart
-settings-security-signed-startup-gave-up = Säker start blev inte konfigurerad efter några omstarter
+settings-security-signed-startup-gave-up = Secure Boot blev inte konfigurerat efter några omstarter
 settings-security-try-again = Försök igen
 
 ## Security: games with anti-cheat
@@ -138,14 +138,14 @@ settings-security-anti-cheat-ready-description = Spel kan kontrollera hur datorn
 # after a restart, with an eight-digit code. Don't call it a "key" here, so it isn't confused with the recovery key.
 
 settings-secure-boot-not-set-up = Ännu inte konfigurerad för Luft
-settings-secure-boot-off = Säker start är avstängd
+settings-secure-boot-off = Secure Boot är avstängt
 settings-secure-boot-off-description = Du kan aktivera den i datorns inställningar för fast programvara
 settings-secure-boot-ready = Konfigurerad för Luft
-settings-secure-boot-pending-title = Slutför konfigurationen av säker start
+settings-secure-boot-pending-title = Slutför konfigurationen av Secure Boot
 settings-secure-boot-pending-description = Starta om och följ sedan stegen nedan på den blå skärmen som visas
 settings-secure-boot-missed-description = Den blå skärmen passerades förra gången. Starta om och försök igen med samma kod
-settings-secure-boot-none-title = Konfigurera säker start för Luft
-settings-secure-boot-next-title = Lägg till Lufts nya nyckel för säker start
+settings-secure-boot-none-title = Konfigurera Secure Boot för Luft
+settings-secure-boot-next-title = Lägg till Lufts nya nyckel för Secure Boot
 settings-secure-boot-none-description = Det krävs en omstart och en kod som du skriver på en blå skärm
 settings-secure-boot-gave-up-description = Konfigurationen slutfördes inte efter några omstarter. Försök igen när du är redo
 settings-secure-boot-without-key = Tills det är konfigurerat startar Luft utan sin startmeny, och disken kan begära sin återställningsnyckel efter uppdateringar.
@@ -276,7 +276,7 @@ settings-encryption-encrypt = Kryptera
 settings-encryption-making-room = Gör plats
 settings-encryption-unlocks-chip-pin = Låses upp med säkerhetschippet och din PIN-kod
 settings-encryption-unlocks-chip = Låses upp av sig själv med säkerhetschippet
-settings-encryption-unlocks-without-secure-boot = Kan begära återställningsnyckeln tills säker start har konfigurerats
+settings-encryption-unlocks-without-secure-boot = Kan begära återställningsnyckeln tills Secure Boot har konfigurerats
 settings-encryption-unlocks-passphrase = Frågar efter din lösenfras vid start
 settings-encryption-unlocks-security-key = Låses upp med din säkerhetsnyckel vid start
 settings-encryption-unlocks-recovery-key = Frågar efter din återställningsnyckel vid start
@@ -550,11 +550,11 @@ settings-recovery-check-fails = Den här nyckeln låser inte upp din disk. Kontr
 settings-usb-turn-off-title = Sluta vänta med att aktivera USB-enheter?
 settings-usb-turn-off-warning = Allt som ansluts medan datorn är låst fungerar då direkt, även en enhet som utger sig för att vara ett tangentbord.
 settings-usb-turn-off = Sluta vänta
-settings-security-secure-boot-off-description = Din disk är krypterad men säker start är avstängd, så inget kontrollerar vad som startar före Luft. Aktivera den i datorns inställningar för fast programvara.
+settings-security-secure-boot-off-description = Din disk är krypterad men Secure Boot är avstängt, så inget kontrollerar vad som startar före Luft. Aktivera funktionen i datorns inställningar för fast programvara.
 
 ## Unlocking by itself while Secure Boot is off
 
-settings-encryption-chip-needs-secure-boot = Aktivera säker start i datorns inställningar för fast programvara så att datorn kan låsa upp sig själv
+settings-encryption-chip-needs-secure-boot = Aktivera Secure Boot i datorns inställningar för fast programvara så att datorn kan låsa upp sig själv
 
 ## Privacy and security page
 

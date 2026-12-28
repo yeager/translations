@@ -123,3 +123,5 @@ check-foss-terms.py jämför alla 9 368 poster med /usr/share/swedish-foss-termi
 check-swedish-tm.py jämför bokstavliga källtexter med de 15 installerade TMX-filerna i /usr/share/swedish-tm. 907 poster hade minst en exakt engelsk träff. Förslag från andra projekt kräver kontextgranskning. Se qa/swedish-tm/.
 
 Vid jämförelsen förtydligades Barometers minnesvisning och kontextväxlingar. Publik nyckel används konsekvent i nätverks- och säkerhetsinställningarna. Senaste ändringar finns i den lokala patchen och är inte verifierade i Babblebird.
+
+Översättningsminnet och källkoden användes också för att kontrollera Mailmans utfällning och konsekvent benämning av Secure Boot. Grammatik och benämningar har anpassats i installations- och säkerhetstexterna.

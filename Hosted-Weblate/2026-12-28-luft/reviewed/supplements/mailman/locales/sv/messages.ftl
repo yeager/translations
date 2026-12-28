@@ -135,7 +135,7 @@ mailman-menu-screen-out = Avvisa { $sender }
 mailman-menu-delete = Radera
 mailman-menu-delete-forever = Radera permanent
 mailman-menu-more = Mer
-mailman-menu-expand-all = Visa alla
+mailman-menu-expand-all = Fäll ut alla
 
 ## Later
 

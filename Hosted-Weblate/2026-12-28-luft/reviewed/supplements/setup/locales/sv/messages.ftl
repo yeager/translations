@@ -129,7 +129,7 @@ setup-account-recovery-warning = Utan en nyckel kan du bli utelåst från dina f
 setup-protect-title = Skydda dina filer
 setup-protect-tpm = Kryptera datorn så att ingen kan läsa dina filer utan att logga in, även om den kommer bort. Den låses upp av sig själv när den startar.
 setup-protect-passphrase = Kryptera datorn så att ingen kan läsa dina filer utan din lösenfras, även om den kommer bort.
-setup-protect-passphrase-secure-boot-off = Kryptera datorn så att ingen kan läsa dina filer utan lösenfrasen, även om den försvinner. Aktivera säker start i datorns startinställningar så kan Luft låsa upp sig självt.
+setup-protect-passphrase-secure-boot-off = Kryptera datorn så att ingen kan läsa dina filer utan lösenfrasen, även om den försvinner. Aktivera Secure Boot i datorns startinställningar så kan Luft låsa upp sig självt.
 setup-protect-keep-safe = Förvara återställningsnyckeln på ett säkert ställe, inte tillsammans med datorn. Du behöver den om datorn någon gång inte kan låsa upp sig själv.
 setup-protect-passphrase-label = Lösenfras
 setup-protect-repeat = Skriv den igen
@@ -291,8 +291,8 @@ setup-finishing-details-title = Vad gick fel
 setup-finishing-use-stick = Använd Luft från USB-minnet
 setup-finishing-keep-trying = Fortsätt prova Luft
 setup-finishing-installed-title = Luft är installerat
-setup-finishing-secure-boot-stick = Efter omstarten visas en blå skärm som ber om den här koden för att slutföra konfigurationen av säker start. Ta ut USB-minnet när Luft har startat.
-setup-finishing-secure-boot = Efter omstarten visas en blå skärm som ber om den här koden för att slutföra konfigurationen av säker start.
+setup-finishing-secure-boot-stick = Efter omstarten visas en blå skärm som ber om den här koden för att slutföra konfigurationen av Secure Boot. Ta ut USB-minnet när Luft har startat.
+setup-finishing-secure-boot = Efter omstarten visas en blå skärm som ber om den här koden för att slutföra konfigurationen av Secure Boot.
 setup-finishing-restart-started-stick = Starta om för att börja använda det. Ta ut USB-minnet när Luft har startat.
 setup-finishing-restart = Starta om för att börja använda det.
 setup-handover-secure-boot-stick = Efter omstarten visas en blå skärm som ber om den här koden. Ta ut USB-minnet när Luft har startat.
@@ -329,9 +329,9 @@ setup-enroll-type = Vid ”{ $prompt }”, skriv koden och tryck på Enter, väl
 setup-enroll-code-label = Kod { $code }
 setup-enroll-code-hint = Skriv alla åtta siffror utan mellanslag. Ingenting visas medan du skriver.
 setup-enroll-missed = Om du missar den blå skärmen startar Luft ändå och du kan försöka igen.
-setup-secure-boot-finish-title = Slutför konfigurationen av säker start
-setup-secure-boot-pending = Efter nästa omstart visas en blå skärm som ber om den här koden för att slutföra konfigurationen av säker start.
-setup-secure-boot-not-set-up = Säker start är ännu inte konfigurerad för Luft, så Luft startar utan sin startmeny. Hämta en kod, starta om och använd tangentbordet på den blå skärmen.
+setup-secure-boot-finish-title = Slutför konfigurationen av Secure Boot
+setup-secure-boot-pending = Efter nästa omstart visas en blå skärm som ber om den här koden för att slutföra konfigurationen av Secure Boot.
+setup-secure-boot-not-set-up = Secure Boot är ännu inte konfigurerat för Luft, så Luft startar utan sin startmeny. Hämta en kod, starta om och använd tangentbordet på den blå skärmen.
 setup-secure-boot-getting = Hämtar din kod
 setup-secure-boot-get-code = Hämta en kod
 
@@ -352,7 +352,7 @@ setup-fingerprint-choose-another = Välj ett annat finger
 ## Done
 
 setup-ready-title = Allt är klart
-setup-ready-secure-boot = Starta om en gång till för att slutföra konfigurationen av säker start. En blå skärm ber då om den här koden.
+setup-ready-secure-boot = Starta om en gång till för att slutföra konfigurationen av Secure Boot. En blå skärm ber då om den här koden.
 setup-ready-done = Skrivbordet är klart. Ha det så kul med Luft.
 setup-ready-start-title = Start
 setup-ready-start-detail = Dina appar, filer och sökning nås från aktivitetsfältet eller med Super-tangenten.
@@ -360,14 +360,14 @@ setup-ready-schelf-title = Schelf
 setup-ready-schelf-detail = Hämta fler appar och håll dem uppdaterade.
 setup-ready-settings-title = Inställningar
 setup-ready-settings-detail = Wi-Fi, konton, bakgrundsbild och allt annat.
-setup-ready-settings-secure-boot = Slutför konfigurationen av säker start när du vill, under Säkerhet.
+setup-ready-settings-secure-boot = Slutför konfigurationen av Secure Boot när du vill, under Säkerhet.
 setup-ready-start = Börja använda Luft
 
 ## Installed for someone else: the last screen of whoever installed it
 
 setup-handed-over-title = Redo för ägaren
 setup-handed-over-description = När datorn startas väljer ägaren språk, konto och lösenord.
-setup-handed-over-secure-boot = Säker start är aktiverad
+setup-handed-over-secure-boot = Secure Boot är aktiverat
 setup-handed-over-sealed = Disken är förseglad
 setup-shut-down = Stäng av
 
