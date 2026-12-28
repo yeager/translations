@@ -48,7 +48,7 @@ again-service = Du behöver logga in på { $service } igen.
 again-missing = Den sparade inloggningen saknas. Logga in igen.
 again-google-services = Logga in på Google igen för att godkänna det som kontot nu används till.
 again-apple = Apple ber dig bekräfta din identitet ungefär en gång i månaden. Logga in igen för att behålla iCloud Drive på datorn.
-again-apple-protected = Ditt Apple-konto använder avancerat dataskydd. Öppna Inställningar på din iPhone, tryck på ditt namn och sedan på iCloud och slå på Åtkomst till iCloud-data på webben. Logga sedan in igen och godkänn det på din iPhone.
+again-apple-protected = Ditt Apple-konto använder Avancerat dataskydd. Öppna Inställningar på din iPhone, tryck på ditt namn och sedan på iCloud. Aktivera åtkomst till dina iCloud-data på webben. Logga sedan in igen och godkänn inloggningen på din iPhone.
 again-apple-calendars = Kalendrar i iCloud kräver ett appspecifikt lösenord.
 
 ## Changing an account

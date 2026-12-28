@@ -52,7 +52,7 @@ diff --git a/services/accounts/locales/sv/accounts.ftl b/services/accounts/local
 +again-missing = Den sparade inloggningen saknas. Logga in igen.
 +again-google-services = Logga in på Google igen för att godkänna det som kontot nu används till.
 +again-apple = Apple ber dig bekräfta din identitet ungefär en gång i månaden. Logga in igen för att behålla iCloud Drive på datorn.
-+again-apple-protected = Ditt Apple-konto använder avancerat dataskydd. Öppna Inställningar på din iPhone, tryck på ditt namn och sedan på iCloud och slå på Åtkomst till iCloud-data på webben. Logga sedan in igen och godkänn det på din iPhone.
++again-apple-protected = Ditt Apple-konto använder Avancerat dataskydd. Öppna Inställningar på din iPhone, tryck på ditt namn och sedan på iCloud. Aktivera åtkomst till dina iCloud-data på webben. Logga sedan in igen och godkänn inloggningen på din iPhone.
 +again-apple-calendars = Kalendrar i iCloud kräver ett appspecifikt lösenord.
 +
 +## Changing an account
@@ -5138,7 +5138,7 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  problem-room = Det gick inte att göra plats för Luft.
  problem-room-linux = Det gick inte att göra Luft redo.
  problem-update = Det gick inte att uppdatera Luft.
-@@ -45,32 +46,38 @@
+@@ -45,36 +46,42 @@
  problem-resize = Det gick inte att ändra Lufts storlek.
  problem-cancel = Det gick inte att avbryta ändringen.
  problem-give = Windows kunde inte ta tillbaka utrymmet.
@@ -5196,7 +5196,22 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
 +    }
  check-blocked-title = Nästan klart
  check-moment = Det tar en liten stund.
- check-slow = Windows räknar ut hur mycket utrymme det kan avvara. På en stor disk kan det ta några minuter.
+-check-slow = Windows räknar ut hur mycket utrymme det kan avvara. På en stor disk kan det ta några minuter.
+-check-blocked-description = Något behöver ändras innan Luft kan flytta in. Så här gör du.
++check-slow = Windows räknar ut hur mycket utrymme det kan avvara. Det kan ta några minuter.
++check-blocked-description = Något behöver ändras innan Luft kan flytta in.
+ check-found-description = Det här hittade Meet Luft.
+ check-checking = Kontrollerar disken, firmware och maskinvaran
+ check-again = Kontrollera igen
+@@ -83,7 +90,7 @@
+ check-firmware-title = Vill du starta om till firmware-inställningarna?
+ check-firmware-description = Spara det du arbetar med först. Slå på Secure Boot där och spara, så startar datorn som vanligt igen.
+ check-tidy-title = Vill du ta bort de gamla startposterna?
+-check-tidy-description = De pekar bara på system som redan är borta. Windows och allt annat startar precis som förut.
++check-tidy-description = De pekar bara på system som redan är borta. Allt annat startar som förut.
+ check-get-ready-title = Vill du göra Luft redo?
+ check-get-ready-file = Meet Luft kopierar Luft från din ISO-fil till en mapp på den här datorn och lägger till en startpost för det. Inget partitioneras om.
+ check-get-ready-download = Meet Luft hämtar Luft, ungefär { $size }, till en mapp på den här datorn och lägger till en startpost för det. Inget partitioneras om.
 @@ -96,8 +103,8 @@
  room-live = Windows behåller utrymme att växa. Luft lägger också undan { $size } att starta från, som det lämnar tillbaka när det är installerat.
  room-make = Gör plats
@@ -5238,10 +5253,10 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  luft-bar-used = { $size }, { $used } används
  luft-resize-title = Ändra hur mycket utrymme Luft har
  luft-resize-description = Ge Luft mer av utrymmet från Windows, eller ge tillbaka en del till Windows.
-+luft-resize-drive-free-description = Ge Luft de { $size } ledigt utrymme som ligger intill på { $drive }, eller gör Luft mindre.
++luft-resize-drive-free-description = Ge Luft det lediga utrymmet på { $size } som ligger intill på { $drive }, eller gör Luft mindre.
 +luft-resize-drive-trim-description = Gör Luft mindre och lämna utrymmet ledigt på { $drive }.
-+luft-resize-free-description = Luft kan få { $size } ledigt utrymme intill sig och Windows kan ge det mer.
-+luft-resize-accounts = Luft behåller sin storlek eftersom allas krypterade filer ligger direkt efter det.
++luft-resize-free-description = Luft kan få { $size } ledigt utrymme intill sig och få mer utrymme från Windows.
++luft-resize-accounts = Luft behåller sin storlek eftersom allas krypterade filer ligger direkt efter Luft.
  luft-resize-passphrase = Lufts disk kan bara låsas upp med en lösenfras, och Luft kan inte skriva in den själv medan det flyttar.
  luft-resize-start-first = Starta Luft en gång så att det kan berätta för Meet Luft hur fullt det är, och kom sedan tillbaka.
  luft-resize-apart = En annan partition ligger mellan Windows och Luft, så de kan inte dela på utrymmet.
@@ -5256,21 +5271,37 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  luft-remove = Ta bort Luft från den här datorn
  luft-remove-title = Vill du ta bort Luft från den här datorn?
  luft-remove-description = Luft och allt i det raderas, totalt { $size }, och Windows får tillbaka utrymmet. Datorn startar Windows som förut. Det går inte att ångra.
-@@ -213,10 +225,14 @@
+@@ -207,16 +219,20 @@
+ 
+ resize-title = Hur mycket utrymme ska Luft få?
+ resize-description = Dra för att dela disken mellan Windows och Luft. Luft gör ändringen själv nästa gång det startar.
+-resize-measuring = Windows räknar ut hur mycket utrymme det kan avvara. På en stor disk kan det ta några minuter.
++resize-measuring = Windows räknar ut hur mycket utrymme det kan avvara. Det kan ta några minuter.
+ resize-full = Luft är för fullt för att flyttas, och Windows kan inte avvara tillräckligt med utrymme. Gör plats i Luft eller i Windows först.
+ resize-drive-description = Dra för att välja hur mycket av { $drive } Luft ska få. Luft gör ändringen själv nästa gång det startar.
  resize-drive-free = { $size } ledigt på { $drive }
  resize-used = Lufts filer tar upp { $size }.
  resize-least = Ändra storleken med minst { $size }.
-+resize-free-first = Luft får först de { $size } ledigt utrymme som ligger intill.
++resize-free-first = Luft får först det lediga utrymmet på { $size } som ligger intill.
  resize-apply = Ändra
  resize-grow-title = Vill du ge Luft { $size } till?
  resize-grow-description = Windows gör sig mindre direkt. Luft flyttar in i det nya utrymmet nästa gång det startar, vilket tar några minuter. Låt datorn vara ansluten till laddaren.
-+resize-grow-free-description = Luft flyttas till det lediga utrymmet intill nästa gång det startar. Det tar några minuter. Windows lämnas som det är. Låt datorn vara ansluten till ström.
-+resize-grow-in-place-description = Luft tar det lediga utrymmet direkt efter sig nästa gång det startar. Det går snabbt. Windows lämnas som det är.
++resize-grow-free-description = Luft flyttar in i det lediga utrymmet intill nästa gång Luft startar. Det tar några minuter. Windows lämnas som det är. Låt datorn vara ansluten till ström.
++resize-grow-in-place-description = Luft tar det lediga utrymmet direkt efter sig nästa gång Luft startar. Det går snabbt. Windows lämnas som det är.
  resize-grow-drive-description = Luft tar det lediga utrymmet på { $drive } nästa gång det startar, vilket tar en kort stund.
-+resize-grow-drive-move-description = Luft flyttas till det lediga utrymmet intill på { $drive } nästa gång det startar. Det tar några minuter. Låt datorn vara ansluten till ström.
++resize-grow-drive-move-description = Luft flyttas till det lediga utrymmet intill på { $drive } nästa gång Luft startar. Det tar några minuter. Låt datorn vara ansluten till ström.
  resize-trim-title = Vill du göra Luft { $size } mindre?
  resize-trim-description = Luft gör sig mindre nästa gång det startar, och utrymmet på { $drive } förblir ledigt.
  resize-shrink-title = Vill du ge tillbaka { $size } till Windows?
+@@ -225,7 +241,7 @@
+ ## Packing things to take along to Luft (the moving box)
+ 
+ box-title = Ta med dina saker
+-box-description = Välj vad du vill ta med. Luft packar upp det i ditt nya konto när det är installerat, och inget tas bort från Windows.
++box-description = Luft packar upp det i ditt nya konto när det är installerat. Inget tas bort från Windows.
+ box-looking = Går igenom dina mappar
+ box-folder-desktop = Skrivbord
+ box-folder-documents = Dokument
 @@ -233,25 +249,35 @@
  box-folder-music = Musik
  box-folder-pictures = Bilder
@@ -5319,6 +5350,20 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  
  ## Progress while Meet Luft works
  ## Each message is the title, and .description the line below it.
+@@ -259,11 +285,11 @@
+ working-shrinking = Gör plats
+     .description = Windows flyttar sina filer för att få plats. Det kan ta några minuter.
+ working-erasing = Raderar disken
+-    .description = Windows tömmer den så att Luft kan få hela.
++    .description = Windows tömmer den så att Luft kan få hela disken.
+ working-partitioning = Förbereder Lufts utrymme
+     .description = Förbereder partitionerna som Luft startar från.
+ working-downloading = För över Luft
+-    .description = Luft kopieras direkt till sitt eget utrymme och kontrolleras på vägen.
++    .description = Luft kontrolleras under överföringen.
+ working-packing = Packar dina saker
+     .description = Kopierar allt du valde till flyttlådan. Stora mappar tar en stund.
+ working-removing = Tar bort Luft
 @@ -271,7 +297,7 @@
  working-removing-linux = Tar bort Luft
      .description = Tar bort dess filer och dess startpost.
@@ -5369,7 +5414,12 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  stick-replace = Ersätt
  stick-full-title = Det finns inte plats för Luft
  stick-full-description = Luft behöver { $needed }, och { $free } är ledigt på det här minnet. Gör plats på det, eller radera det och gör det till ett Luft-minne.
-@@ -328,3 +357,12 @@
+@@ -324,7 +353,16 @@
+ stick-done-ventoy-title = Luft finns på ditt Ventoy-minne
+ stick-done-take-out = Du kan ta ut det nu.
+ stick-done-eject = Mata ut det innan du tar ut det.
+-stick-done-start = Starta från det genom att ansluta det och välja det i datorns bootmeny, som öppnas med en tangent som F12, F8 eller Esc direkt när datorn slås på.
++stick-done-start = Starta från det genom att välja det i datorns startmeny. Menyn öppnas med en tangent som F12, F8 eller Esc direkt när datorn slås på.
  stick-done-ventoy-key = Med Secure Boot på ber Ventoy en gång om att få registrera sin egen nyckel, första gången det startar.
  stick-done = Klar
  stick-done-another = Skapa ett till

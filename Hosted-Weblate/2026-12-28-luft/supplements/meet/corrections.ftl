@@ -12,3 +12,14 @@ removed-description =
     }
 room-confirm-file = Windows krymper sin disk. Därefter kopierar Meet Luft systemet från din ISO-fil. Låt datorn vara ansluten till ström.
 room-confirm-download = Windows krymper sin disk. Sedan hämtar Meet Luft systemet, ungefär { $size }. Låt datorn vara ansluten till ström och internet.
+check-slow = Windows räknar ut hur mycket utrymme det kan avvara. Det kan ta några minuter.
+check-blocked-description = Något behöver ändras innan Luft kan flytta in.
+check-tidy-description = De pekar bara på system som redan är borta. Allt annat startar som förut.
+resize-measuring = Windows räknar ut hur mycket utrymme det kan avvara. Det kan ta några minuter.
+working-downloading = För över Luft
+    .description = Luft kontrolleras under överföringen.
+working-erasing = Raderar disken
+    .description = Windows tömmer den så att Luft kan få hela disken.
+stick-done-start = Starta från det genom att välja det i datorns startmeny. Menyn öppnas med en tangent som F12, F8 eller Esc direkt när datorn slås på.
+resize-grow-title = Vill du ge Luft { $size } till?
+box-description = Luft packar upp det i ditt nya konto när det är installerat. Inget tas bort från Windows.
