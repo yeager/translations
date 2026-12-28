@@ -1,0 +1,230 @@
+{
+  "listSeparator": ", ",
+  "settingsUnreadable": "{{error}}\nFixa den här filen eller regenerera den med `peach init --force`.",
+  "notInitialized": "Denna maskin har inte initierats ännu; kör `peach init` Först.",
+  "serve": {
+    "mdnsLoopback": "MDNS publiceras inte: -host {{host}} endast tillåter lokal åtkomst, så publicering peach.local skulle peka på en oåterkallelig adress. Användning -host 0.0.0.0 för LAN-åtkomst.",
+    "noAuthNotLoopback": "Att vägra att börja: - Ingen äkta är endast tillåtet när du lyssnar på en lokal adress, och -host {{host}} Det är inte.\nStäng av inloggningen på en LAN-adress händer hela samlingen och skriva API till någon enhet i nätverket.",
+    "noToken": "Vägrar att börja: -host {{host}} tillåter andra enheter, och den här maskinen har ingen åtkomsttoken ännu.\nBörjade så här, någon enhet i nätverket kunde läsa hela samlingen och ringa skriva API.\nKör `peach token` för att skapa och se token (stored in {{path}}), sedan börja igen, för lokal användning endast, byt till -host 127.0.0.1."
+  },
+  "sync": {
+    "disabled": "Databasroll: funktionshindrad · replikation.enabled = falsk, den här enheten kan ändra databasen på egen hand",
+    "role": "Databasroll: {{status}} · {{detail}}",
+    "conflict": "  Tjänsten är lättläst. Välj en databas manuellt: lokalt {{local}}, delad {{shared}}.",
+    "result": "Databassynkronisering: {{action}} · {{result}}",
+    "pull": "Dras från den delade kopian",
+    "push": "Tryckt på den delade kopian",
+    "inSync": "Båda sidorna matchar redan",
+    "takeOwnership": "Denna enhet är nu den enda primära datorn"
+  },
+  "migrate": {
+    "notWriter": "Denna enhet kan inte migrera databasen: {{reason}}migrera på den primära datorn och synkronisera först"
+  },
+  "status": {
+    "missingDb": "Databas som inte finns: {{path}}",
+    "database": "Databas {{path}}",
+    "locationRow": "  {{location}}{{count}} objekt{{size}} TB",
+    "total": "Totalt totalt",
+    "media": "\n  Medietyper:",
+    "processing": "\n  Bearbetningsframsteg (Processing progress){{total}} lokala videor):",
+    "measure": {
+      "duration": "Varaktighet (ffprobe)",
+      "snapshot": "Har kontaktblad",
+      "hash": "Has hash",
+      "creator": "Har skapare",
+      "activity": "Har tittat på historien"
+    },
+    "context": "\n  Kontext:",
+    "contextLength": "Längd",
+    "contextOrient": "Orientering",
+    "contextQuality": "Kvalitet kvalitet",
+    "contextValue": {
+      "landscape": "horisontell",
+      "long": "över 40 min",
+      "low": "lågt lågt lågt lågt",
+      "medium": "15–40 min",
+      "portrait": "vertikal",
+      "quick": "under 5 min",
+      "short": "5–15 min"
+    },
+    "migrations": "\n  Migrationer: {{total}} totalt, {{pending}} i väntan",
+    "sync": "  Synkronisering: {{action}} · {{reason}}; primär dator {{writer}}",
+    "writerLocal": "Denna enhet",
+    "writerUnknown": "obestämd"
+  },
+  "mount": {
+    "badFormat": "-mount tar STORAGE_ID=PATH, fick: {{value}}",
+    "unknownSource": "- Mount Storage ID förklaras inte i [media.locations]: {{key}} (Känt: {{known}})",
+    "noneDeclared": "Inget lagringsutrymme deklarerat ännu"
+  },
+  "init": {
+    "exists": "Inställningar fil redan finns: {{path}}",
+    "forceHint": "Lägg till -kraft för att regenerera den; som överskriver den här filen och lämnar dina data ensam.",
+    "forceHintInteractive": "Kör `peach init --force` för att regenerera det; som överskriver denna fil och lämnar dina uppgifter ensam.",
+    "brokenNote": "Obs!: {{error}}",
+    "brokenRebuilt": "Den nya inställningsfilen använder inbyggda standarder och miljövariabler. Anpassade värden från den gamla filen behölls inte.",
+    "brokenRepeat": "Passera alla koordinater du anpassade i den gamla filen igen med matchningsalternativen i det här kommandot.",
+    "settingsFile": "Inställningar fil: {{path}}",
+    "interviewIntro": "Första-körningsfrågor: tryck på Ange för att acceptera standarden i fästen.",
+    "aborted": "{{reason}} Avslutad utan att skriva några filer.",
+    "dataRoot": "Peachs datakatalog: {{path}}",
+    "scanSkipped": "{{reason}} Skippad skanning; spring `peach scan local` senare.",
+    "scanResult": "  Scan resultat: {{summary}}"
+  },
+  "scan": {
+    "offline": "{{location}}Mount point offline, inte skannad",
+    "unknownSource": "Odeklarerat lagringsutrymme {{location}}; känd i [media.locations]: {{known}}",
+    "noneDeclared": "(ingen i inställningarna)"
+  },
+  "process": {
+    "progress": "{{stage}}: {{checked}}/{{total}}",
+    "discovered": "{{stage}}: hittat {{count}} filer filer",
+    "cancelled": "Uppgift avbokad; sparade resultat hålls.",
+    "followups": "Uppföljningar: {{declared}} deklarerade, {{queued}} queued, {{duplicates}} redan queued"
+  },
+  "tree": {
+    "dbExists": "Databasen finns redan, hoppade över att skapa den: {{path}}",
+    "fromExistingHint": "För att skapa en inställningsfil för en befintlig distribution, använd `peach init --from-existing`.",
+    "database": "Databas: {{path}} ({{count}} migrationer tillämpas)",
+    "ca": "Lokal CA: {{path}}",
+    "noCa": "Lokalt CA inte skapat (inte skapat){{error}}) Installera openssl och rerun `peach init --force` för att lägga till det."
+  },
+  "token": {
+    "path": "Access token: {{path}}",
+    "reused": " (återanvända den befintliga)",
+    "lanHint": "Tjänster som är bundna till en LAN-adress måste kunna läsa den; se den med `peach token`.",
+    "file": "Token-fil: {{path}}",
+    "value": "Token: {{token}}",
+    "relogin": "Webbläsare som undertecknades måste logga in igen; löpande tjänster plocka upp detta token efter en omstart.",
+    "shared": "När två maskiner hämtar varandras granskningsresultat skickar de sin egen token, så läsaren måste använda samma fil som författaren."
+  },
+  "tunnel": {
+    "state": "Staten: {{state}}",
+    "url": "Adress: {{url}}",
+    "reason": "Förnuft: {{reason}}",
+    "public": "Offentlig adress: {{url}}",
+    "stopping": "Stoppa den tillfälliga länken..."
+  },
+  "blanks": {
+    "header": "Okonfigurerade inställningar (tillval för en engångsutplacering):",
+    "row": "  {{field}} är tomt {{effect}}; att ställa den, rerun med {{flag}}",
+    "writerOriginFlag": "Författare-origin https:<writer address>",
+    "writerOriginEffect": "läsaren speglar inte recensioner",
+    "smbHostFlag": "Smb-host <writer hostname>",
+    "smbUserFlag": "SMB-användare <keychain account>",
+    "noSharedMount": "Den delade överföringspunkten är inte monterad",
+    "mounts": "  [media.mounts] är tomt → lagring kataloger kan inte läsas; ställa in dem med <STORAGE_ID>=<MEDIA_DIR> (känd förvaring: {{known}})"
+  },
+  "next": {
+    "header": "\nNästa steg:",
+    "existing1": "  1. Granska inställningsfilen, särskilt [media.mounts] och [replikering].",
+    "existing2": "  Starta om tjänsten för att tillämpa den. Till dess ändras ingenting.",
+    "existing3": "  3. Få token med `peach token`Tjänster som är bundna till en LAN-adress kommer inte att starta utan det, och enheter som redan används måste logga in igen.",
+    "open": "  2. Öppna http://127.0.0.1:{{port}}/ i en webbläsare för att bekräfta sidan fungerar.",
+    "lanLoopback": "  3. För LAN-åtkomstanvändning -host 0.0.0.0 och installera den lokala CA på varje enhet. Ett åtkomstlösenord är valfritt och inställt på konfigurationssidan.",
+    "lan": "  3. LAN-enheter behöver den lokala CA installerad. Ett åtkomstlösenord är valfritt och inställt på konfigurationssidan."
+  },
+  "sources": {
+    "intro": "Kontrollera källsidor och bild-CDN:er; att vara tillgänglig betyder inte metadata eller inloggningssessioner verifierades."
+  },
+  "help": {
+    "localImage": "Läs en följeslagare bild",
+    "mediaRead": "Läs en mediekatalog och följeslagare filer med en tidsgräns",
+    "init": "Första körningen: utan alternativ, ställer frågor i terminalen; något alternativ eller -ingen ingång körs icke-interaktivt",
+    "noInput": "Hoppa över frågorna och generera från alternativ och inbyggda standarder",
+    "dataRoot": "Peach data katalog; standarder till den som för närvarande upptäcktes",
+    "fromExisting": "Skapa bara en inställningsfil för en löpande distribution; skapa inga kataloger eller databaser",
+    "force": "Skriv över en befintlig inställningsfil",
+    "host": "Service Lyssna Adress",
+    "port": "Serviceport",
+    "mdnsName": "Namnet på den här maskinen publiceras på LAN (LAN)<name>.local)",
+    "writerOrigin": "Författaren kommer från läsaren speglar recensioner från",
+    "writerProxy": "HTTP proxy används endast för författarens ursprung",
+    "sharedRoot": "Delad överföringspunkt för ledger replikation",
+    "smbHost": "Värd för den delade överföringspunkten",
+    "smbShare": "Dela namn",
+    "smbUser": "Konto som används för att montera andelen",
+    "mountMetavar": "STORAGE_ID=PATH",
+    "mount": "Kartlägga ett lagrings-ID till en lokal mediekatalog, t.ex. lokal=/mnt/media; repeterbar",
+    "setup": "Servera endast den första formuläret: ignorera den upptäckta Peach-datakatalogen och behöver ingen token",
+    "noAuth": "Hoppa över inloggningssidan; endast tillåtet för lokal åtkomst, och läser aldrig eller ändrar tokenfilen",
+    "scan": "Skanna katalogerna för en lagring och spara filinformation till databasen",
+    "scanLocation": "Lagring ID (asset.location), förklarad i [media.locations]",
+    "scanRoot": "Mediekatalogen för att skanna; när den utelämnas, använder lagringens konfiguration ([media.mounts] utanför Windows)",
+    "process": "Skanna filer och fyll i insamlingsmetadata",
+    "token": "Visa LAN åtkomst token, skapa en om det behövs",
+    "rotate": "Byt token; utfärdade cookies slutar fungera omedelbart",
+    "tunnel": "Kör eller kontrollera Cloudflare Tunnel (ett åtkomstlösenord måste ställas in som standard)",
+    "httpsPort": "Faktisk HTTPS-port av källutplaceringen (8443 på macOS, 443 någon annanstans som standard)",
+    "checkSources": "Efter installation, kör en gränsad kontroll av externa metadatakällor och bild CDN utan att läsa videor",
+    "source": "Kontrollera endast detta käll-ID; repeterbara, standarder för alla metadatakällor",
+    "sourcesJson": "Print JSON resultat utan referenser",
+    "doctor": "Diagnos konfiguration, databas, verktyg och monterar objekt genom objekt utan att reparera något",
+    "doctorJson": "Skriv ut en redacted JSON-rapport",
+    "doctorHost": "Diagnosera denna tjänst lyssna adress",
+    "doctorPort": "Diagnostisera denna serviceport",
+    "doctorStartupDiagnostics": "Läs startdiagnostik eller behåll nästa rapport för ett manus",
+    "aiConfigure": "Spara en AI-anslutning med en dold API nyckelprompt"
+  },
+  "chatgptTransfer": {
+    "manage": "Hantera ChatGPT-prenumerationen i detta fall",
+    "disconnected": "Kopplat abonnemanget och återkallat tillstånd.",
+    "localDisconnect": "Avlägsna anslutningen från detta fall. OpenAI återkallelse bekräftades inte.",
+    "shareFlag": "Tillåt enheter på ditt LAN att använda denna ChatGPT-plan när Peach är öppen utan lösenord",
+    "shareOn": "LAN-enheter kan nu använda denna plan utan att logga in på Peach.",
+    "shareOff": "Plan åtkomst för enheter utan inloggning är avstängd.",
+    "shareFailed": "Kunde inte ändra delning. Kontrollera abonnemangsanslutningen i detta fall.",
+    "help": "Tillåt en ny ChatGPT-session för en Peach-behållare över SSH",
+    "sshHost": "SSH destination eller konfigurerad värd alias",
+    "container": "Namnet på den löpande Peach containern",
+    "saved": "Överför komplett. Uppdatera AI-anslutningar på NAS.",
+    "destination": "Ange ett giltigt SSH-destination och containernamn.",
+    "alreadyConfigured": "NAS har redan en ChatGPT-registrering. Koppla den i AI-anslutningar innan du byter ut den.",
+    "expired": "Godkännandet löpte ut. Starta en ny överföring.",
+    "permission_required": "Grant ChatGPT plan tillgång innan du överför sessionen.",
+    "failed": "Överföring misslyckades. Kontrollera SSH-anslutningen, Docker behörigheter och behörighet resultat."
+  },
+  "aiConfigure": {
+    "provider": "Inbyggt leverantörs-ID, anpassat eller ett befintligt anpassat anslutnings-ID",
+    "model": "Modell ID",
+    "baseUrl": "API bas URL",
+    "protocol": "API-protokoll för en anpassad anslutning",
+    "label": "Visa namn för en anpassad anslutning",
+    "prompt": "AI API-nyckeln (dold): ",
+    "terminal": "Öppna en interaktiv terminal för att ange nyckeln med eko inaktiverad.",
+    "cancelled": "Ingen nyckel in. Anslutningen sparades inte.",
+    "saveFailed": "Anslutningen kunde inte sparas. Kontrollera skrivåtkomst till Peach-datakatalogen.",
+    "saved": "AI-anslutning sparad. Öppna AI-anslutningar i inställningar för att testa den."
+  },
+  "server": {
+    "description": "Kör Peach-tjänsten som hanteras från webbläsaren",
+    "accessIgnored": "Access är redan inställd, ignorerar {{env}}; ändra åtkomstlösenordet i Inställningar under nätverk och åtkomst.",
+    "accessRejected": "{{env}} användes inte: {{error}}Öppnande Peach i en webbläsare leder till åtkomstinställningen.",
+    "accessWriteFailed": "{{env}} Kunde inte bli frälst: {{error}}",
+    "accessSet": "Access-lösenord från {{env}}.",
+    "processFailed": "Biblioteksbearbetning misslyckades med exitkod {{code}}",
+    "updateTokenFailed": "En-klick-uppdateringstoken kunde inte skapas: {{error}}",
+    "listening": "Peach lyssnar på {{host}}:{{port}}Tillgång utanför behållaren följer värdportens kartläggning.",
+    "firstSetup": "Första gången inställning: öppna Peach i en webbläsare på värden eller LAN och följ sidan.",
+    "firstOpen": "Första öppna: öppna Peach i en webbläsare på värden eller LAN, sedan ställa in ett åtkomstlösenord eller stänga av inloggningen.",
+    "firstSignIn": "Första inloggningen: kör peach token där Peach körs för att se åtkomsttoken, sedan ställa in ett åtkomstlösenord efter att ha undertecknat in.",
+    "lanAccess": "NAS / LAN-åtkomst: Sätt PEACH_BIND i komponera till värdens LAN IP; 127.0.0.1 tillåter endast värden."
+  },
+  "trayCommand": {
+    "description": "Starta Peach-facket (menyfältet på macOS) och hantera tjänster på den här enheten; kör vanligtvis utan argument.",
+    "silent": "Visa bara brickan efter att ha börjat",
+    "show": "Öppna webbläsaren efter start"
+  },
+  "nasSetup": {
+    "description": "Skapa en komponeringsfil för en NAS container manager. Det talar inte med Docker eller starta eller överskriva en befintlig utplacering.",
+    "help": {
+      "bind": "LAN IP-adress för NAS",
+      "media": "Befintlig mediekatalog på värden; läs-bara /media inuti behållaren",
+      "hostname": "Håll det här namnet så att uppgifterna stannar hos samma arbetstagare efter att behållaren återskapats",
+      "uid": "Numeriskt UID som kör Peach, 1000 som standard; använd det för att hålla NAS delbehörigheter",
+      "gid": "Numerisk GID som kör Peach, 1000 som standard",
+      "prepareRender": "För en rendernod med läge 0600, händer behållaren den till tjänstegruppen; värdnoden ändras inte.",
+      "output": "Spara till en ny fil och vägra att skriva över en befintlig; utskrifter till standardutgång som standard"
+    }
+  }
+}
