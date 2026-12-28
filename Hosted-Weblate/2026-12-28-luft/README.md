@@ -215,3 +215,5 @@ Konton och skrivbordsinställningar har jämförts rad för rad. Bland annat har
 Systeminställningarnas återstående poster har jämförts med engelskan. Beskrivningar av nattliga byggen och ominstallationsliknande start har förtydligats. Se qa/manual-review.tsv.
 
 Skyddsinställningarnas återstående poster har jämförts rad för rad, inklusive återställning, USB och fjärrinloggning. Se qa/manual-review.tsv.
+
+Personaliseringens katalog har jämförts rad för rad, inklusive tillägg, teckensnitt, bakgrundsbilder och låsskärm. Se qa/manual-review.tsv. Ändringarna är lokala.
