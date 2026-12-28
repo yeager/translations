@@ -51,3 +51,5 @@ Easel har 390 nya svenska poster för bildredigering, lager och arbetsytor. Se w
 Phosphor har 175 nya svenska poster för skärm- och fönstereffekter. Se work/phosphor/.
 
 Magpie har 156 nya svenska poster för bildvisning, media, dokument och teckensnitt. Se work/magpie/.
+
+Enhetsinställningarna har kompletterats med 155 poster för ljud, pennor och skrivare. De 329 befintliga posterna har kontrollerats strukturellt. Se work/devices/.
