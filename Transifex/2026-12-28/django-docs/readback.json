@@ -44290,5 +44290,245 @@
     "readback": {
       "other": "Åtgärdade en regression i ``URLValidator`` som gjorde att URL:er med två eller flera punkter i följd i domännamnet (som ``http://example..com/``) godkändes (:ticket:`25620`)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c97125d0712eb3727869767b4ce18e4a:l:sv",
+    "source": {
+      "other": "Corrected ``__len`` query lookup on ``ArrayField`` for empty arrays (:ticket:`25772`)."
+    },
+    "old": {
+      "other": "Korrigerad ``__len`` frågeuppslagning på ``ArrayField`` för tomma matriser (:ticket:`25772`)."
+    },
+    "readback": {
+      "other": "Rättade ``__len``-uppslagningen i frågor om ``ArrayField`` för tomma arrayer (:ticket:`25772`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f4a359f965edada4b2ae7bcf567f4456:l:sv",
+    "source": {
+      "other": "Fixed missing ``varchar/text_pattern_ops`` index on ``CharField`` and ``TextField`` respectively when using ``AlterField`` on PostgreSQL (:ticket:`25412`)."
+    },
+    "old": {
+      "other": "Fixat saknat ``varchar/text_pattern_ops`` index på ``CharField`` respektive ``TextField`` när du använder ``AlterField`` på PostgreSQL (:ticket:`25412``)."
+    },
+    "readback": {
+      "other": "Åtgärdade ett saknat ``varchar/text_pattern_ops``-index för ``CharField`` respektive ``TextField`` när ``AlterField`` används i PostgreSQL (:ticket:`25412`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3fe070d82dc1306bc9db36319b9dc188:l:sv",
+    "source": {
+      "other": "``django.views.decorators.cache.never_cache()`` now sends more persuasive headers (added ``no-cache, no-store, must-revalidate`` to ``Cache-Control``) to better prevent caching (:ticket:`13008`). This fixes a problem where a page refresh in Firefox cleared the selected entries in the admin's ``filter_horizontal`` and ``filter_vertical`` widgets, which could result in inadvertent data loss if a user didn't notice that and then submitted the form (:ticket:`22955`)."
+    },
+    "old": {
+      "other": "``django.views.decorators.cache.never_cache()`` skickar nu starkare huvuden (``no-cache, no-store, must-revalidate`` i ``Cache-Control``) för att förhindra cachelagring bättre (:ticket:`13008`). Det åtgärdar ett problem där en siduppdatering i Firefox rensade markerade poster i administrationsgränssnittets komponenter ``filter_horizontal`` och ``filter_vertical``. Om användaren inte märkte det och skickade formuläret kunde data gå förlorade (:ticket:`22955`)."
+    },
+    "readback": {
+      "other": "``django.views.decorators.cache.never_cache()`` skickar nu striktare cacheinstruktioner genom att lägga till ``no-cache, no-store, must-revalidate`` i ``Cache-Control`` för att effektivare förhindra cachelagring (:ticket:`13008`). Det åtgärdar ett problem där en siduppdatering i Firefox rensade markerade poster i administrationsgränssnittets komponenter ``filter_horizontal`` och ``filter_vertical``. Om användaren inte märkte det och sedan skickade formuläret kunde data oavsiktligt gå förlorade (:ticket:`22955`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:91a711c234213ca7ddc47af5570f2154:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-1.9>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-1.9>` you'll want to be aware of when upgrading from Django 1.8 or older versions. We've :ref:`dropped some features<removed-features-1.9>` that have reached the end of their deprecation cycle, and we've :ref:`begun the deprecation process for some features <deprecated-features-1.9>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker de :ref:`nya funktionerna <whats-new-1.9>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-1.9>` som du vill vara medveten om när du uppgraderar från Django 1.8 eller äldre versioner. Vi har :ref:`ta bort några funktioner<removed-features-1.9>` som har nått slutet av sin utfasningscykel, och vi har :ref:`startat utfasningsprocessen för vissa funktioner <deprecated-features-1.9>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-1.9>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-1.9>` som du bör känna till när du uppgraderar från Django 1.8 eller äldre versioner. Vi har :ref:`tagit bort vissa funktioner <removed-features-1.9>` som nått slutet av sin utfasningsperiod och :ref:`inlett utfasningen av vissa funktioner <deprecated-features-1.9>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9084a96fd7d13c37577b35085ac358bb:l:sv",
+    "source": {
+      "other": "Four validators are included in Django, which can enforce a minimum length, compare the password to the user's attributes like their name, ensure passwords aren't entirely numeric, or check against an included list of common passwords. You can combine multiple validators, and some validators have custom configuration options. For example, you can choose to provide a custom list of common passwords. Each validator provides a help text to explain its requirements to the user."
+    },
+    "old": {
+      "other": "Fyra validerare ingår i Django, som kan genomdriva en minimilängd, jämföra lösenordet med användarens attribut som namn, säkerställa att lösenord inte är helt numeriska eller kontrollera mot en medföljande lista över vanliga lösenord. Du kan kombinera flera validerare, och vissa validerare har anpassade konfigurationsalternativ. Du kan t.ex. välja att tillhandahålla en anpassad lista över vanliga lösenord. Varje validerare innehåller en hjälptext som förklarar dess krav för användaren."
+    },
+    "readback": {
+      "other": "Django innehåller fyra validerare som kan kräva en minsta lösenordslängd, jämföra lösenordet med användarens attribut som namnet, säkerställa att lösenordet inte enbart består av siffror eller kontrollera det mot en medföljande lista över vanliga lösenord. Du kan kombinera flera validerare och vissa har egna konfigurationsalternativ. Du kan till exempel ange en egen lista över vanliga lösenord. Varje validerare tillhandahåller en hjälptext som förklarar dess krav för användaren."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:66a7beb37e753993dfec20d5147c674c:l:sv",
+    "source": {
+      "other": "The URL of the admin change view has been changed (was at ``/admin/<app>/<model>/<pk>/`` by default and is now at ``/admin/<app>/<model>/<pk>/change/``). This should not affect your application unless you have hardcoded admin URLs. In that case, replace those links by :ref:`reversing admin URLs <admin-reverse-urls>` instead. Note that the old URL still redirects to the new one for backwards compatibility, but it may be removed in a future version."
+    },
+    "old": {
+      "other": "URL:en för adminändringsvyn har ändrats (var ``/admin/<app>/<model>/<pk>/`` som standard och är nu ``/admin/<app>/<model>/<pk>/change/``). Detta bör inte påverka din app om du inte har hårdkodade administratörsadresser. I så fall ska du ersätta dessa länkar med :ref:`reversing admin URLs <admin-reverse-urls>` istället. Observera att den gamla webbadressen fortfarande omdirigeras till den nya för bakåtkompatibilitet, men den kan tas bort i en framtida version."
+    },
+    "readback": {
+      "other": "URL:en för administrationsgränssnittets ändringsvy har ändrats. Tidigare var standarden ``/admin/<app>/<model>/<pk>/`` och nu är den ``/admin/<app>/<model>/<pk>/change/``. Detta bör inte påverka din app om du inte har hårdkodade administrationsadresser. I så fall bör du ersätta länkarna genom att :ref:`göra omvänd uppslagning av administrationsadresser <admin-reverse-urls>`. Den gamla adressen omdirigerar fortfarande till den nya för bakåtkompatibilitet, men kan tas bort i en framtida version."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bdb5a1351de8ed4acfa2ea86269d67c8:l:sv",
+    "source": {
+      "other": "JavaScript slug generation now supports Romanian characters."
+    },
+    "old": {
+      "other": "JavaScript-generering av slugs stöder nu rumänska tecken."
+    },
+    "readback": {
+      "other": "JavaScript-genereringen av sluggar stöder nu rumänska tecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:050c386e4633cd027e5c482e7326c8ce:l:sv",
+    "source": {
+      "other": "The new :class:`~django.contrib.auth.middleware.PersistentRemoteUserMiddleware` makes it possible to use ``REMOTE_USER`` for setups where the header is only populated on login pages instead of every request in the session."
+    },
+    "old": {
+      "other": "Den nya :class:`~django.contrib.auth.middleware.PersistentRemoteUserMiddleware` gör det möjligt att använda ``REMOTE_USER`` när huvudet bara fylls i på inloggningssidor i stället för vid varje begäran under sessionen."
+    },
+    "readback": {
+      "other": "Den nya :class:`~django.contrib.auth.middleware.PersistentRemoteUserMiddleware` gör det möjligt att använda ``REMOTE_USER`` i miljöer där huvudet bara fylls i på inloggningssidor, i stället för vid varje begäran under sessionen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:189f4f92a902f1a7f9307b4f16d81c0f:l:sv",
+    "source": {
+      "other": "The new :meth:`GDALRaster.warp() <django.contrib.gis.gdal.GDALRaster.warp>` method allows warping a raster by specifying target raster properties such as origin, width, height, or pixel size (among others)."
+    },
+    "old": {
+      "other": "Den nya metoden :meth:`GDALRaster.warp() <django.contrib.gis.gdal.GDALRaster.warp>` gör det möjligt att omprojicera ett raster genom att ange målrasteregenskaper som ursprung, bredd, höjd eller pixelstorlek."
+    },
+    "readback": {
+      "other": "Den nya metoden :meth:`GDALRaster.warp() <django.contrib.gis.gdal.GDALRaster.warp>` gör det möjligt att deformera ett raster genom att ange målrastrets egenskaper, exempelvis ursprung, bredd, höjd eller pixelstorlek."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c7af1868210c57dd4096ce998f14a3d1:l:sv",
+    "source": {
+      "other": "The session model and ``SessionStore`` classes for the ``db`` and ``cached_db`` backends are refactored to allow a custom database session backend to build upon them. See :ref:`extending-database-backed-session-engines` for more details."
+    },
+    "old": {
+      "other": "Sessionsmodellen och klasserna ``SessionStore`` för backend-programmen ``db`` och ``cached_db`` har omarbetats så att anpassade backend-program för databassessioner kan bygga vidare på dem. Mer information finns i :ref:`extending-database-backed-session-engines`."
+    },
+    "readback": {
+      "other": "Sessionsmodellen och klasserna ``SessionStore`` för bakändarna ``db`` och ``cached_db`` har omarbetats så att en anpassad bakände för databassessioner kan bygga vidare på dem. Se :ref:`extending-database-backed-session-engines` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:404a3a1cc84e8eb918e43128a3dd1e32:l:sv",
+    "source": {
+      "other": "The request header's name used for CSRF authentication can be customized with :setting:`CSRF_HEADER_NAME`."
+    },
+    "old": {
+      "other": "Namnet på HTTP-begärans rubrik för CSRF-autentisering kan anpassas med :setting:`CSRF_HEADER_NAME`."
+    },
+    "readback": {
+      "other": "Namnet på begärans huvud för CSRF-autentisering kan anpassas med :setting:`CSRF_HEADER_NAME`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd996261818ffdab6b497d1c3e82bda6:l:sv",
+    "source": {
+      "other": "The CSRF referer header is now validated against the :setting:`CSRF_COOKIE_DOMAIN` setting if set. See :ref:`how-csrf-works` for details."
+    },
+    "old": {
+      "other": "CSRF-referer-rubriken valideras nu mot inställningen :setting:`CSRF_COOKIE_DOMAIN`, om den har angetts. Mer information finns i :ref:`how-csrf-works`."
+    },
+    "readback": {
+      "other": "Referer-huvudet för CSRF valideras nu mot inställningen :setting:`CSRF_COOKIE_DOMAIN` om den har angetts. Se :ref:`how-csrf-works` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:69c4cc3a9325bc9e2fd90fbe17f269d3:l:sv",
+    "source": {
+      "other": "The new :setting:`CSRF_TRUSTED_ORIGINS` setting provides a way to allow cross-origin unsafe requests (e.g. ``POST``) over HTTPS."
+    },
+    "old": {
+      "other": "Den nya inställningen :setting:`CSRF_TRUSTED_ORIGINS` gör det möjligt att tillåta osäkra HTTP-begäranden från andra ursprung (till exempel ``POST``) över HTTPS."
+    },
+    "readback": {
+      "other": "Den nya inställningen :setting:`CSRF_TRUSTED_ORIGINS` gör det möjligt att tillåta osäkra HTTP-begäranden från andra ursprung (till exempel ``POST``) över HTTPS."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3c53a62d53d18c1ffe3d50dd87fbc8e4:l:sv",
+    "source": {
+      "other": "The :djadmin:`dumpdata` command output is now deterministically ordered. Moreover, when the ``--output`` option is specified, it also shows a progress bar in the terminal."
+    },
+    "old": {
+      "other": "Utdata från kommandot :djadmin:`dumpdata` sorteras nu i en bestämd ordning. När alternativet ``--output`` anges visas dessutom en förloppsindikator i terminalen."
+    },
+    "readback": {
+      "other": "Utdata från kommandot :djadmin:`dumpdata` får nu en bestämd, reproducerbar ordning. När alternativet ``--output`` anges visas dessutom en förloppsindikator i terminalen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2e5301fb367e4b2f083a0f9d69f51964:l:sv",
+    "source": {
+      "other": "The :djadmin:`startapp` command creates an ``apps.py`` file. Since it doesn't use ``default_app_config`` (:ref:`a discouraged API <configuring-applications-ref>`), you must specify the app config's path, e.g. ``'polls.apps.PollsConfig'``, in :setting:`INSTALLED_APPS` for it to be used (instead of just ``'polls'``)."
+    },
+    "old": {
+      "other": "Kommandot :djadmin:`startapp` skapar en fil med namnet ``apps.py``. Eftersom kommandot inte använder ``default_app_config`` (:ref:`ett API som inte rekommenderas <configuring-applications-ref>`) måste du ange sökvägen till appkonfigurationen, till exempel ``'polls.apps.PollsConfig'``, i :setting:`INSTALLED_APPS` för att den ska användas i stället för att bara ange ``'polls'``."
+    },
+    "readback": {
+      "other": "Kommandot :djadmin:`startapp` skapar en fil med namnet ``apps.py``. Eftersom det inte använder ``default_app_config`` (:ref:`ett API som inte rekommenderas <configuring-applications-ref>`) måste du ange sökvägen till appkonfigurationen, till exempel ``'polls.apps.PollsConfig'``, i :setting:`INSTALLED_APPS` för att den ska användas, i stället för att bara ange ``'polls'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c1f82c8a3d1edb5b27127ac5f4f3aa05:l:sv",
+    "source": {
+      "other": "Exceptions raised by the ``render()`` method are now passed to the ``process_exception()`` method of each middleware."
+    },
+    "old": {
+      "other": "Undantag som uppstår i metoden ``render()`` skickas nu vidare till metoden ``process_exception()`` i varje mellanlager."
+    },
+    "readback": {
+      "other": "Undantag som metoden ``render()`` utlöser skickas nu vidare till metoden ``process_exception()`` i varje mellanprogram."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a0b5652054c692ac67c772eff3e81709:l:sv",
+    "source": {
+      "other": "The :setting:`DISALLOWED_USER_AGENTS` check in :class:`~django.middleware.common.CommonMiddleware` now raises a :class:`~django.core.exceptions.PermissionDenied` exception as opposed to returning an :class:`~django.http.HttpResponseForbidden` so that :data:`~django.conf.urls.handler403` is invoked."
+    },
+    "old": {
+      "other": "Kontrollen :setting:`DISALLOWED_USER_AGENTS` i :class:`~django.middleware.common.CommonMiddleware` kastar nu undantaget :class:`~django.core.exceptions.PermissionDenied` i stället för att returnera svaret :class:`~django.http.HttpResponseForbidden`. Då anropas :data:`~django.conf.urls.handler403`."
+    },
+    "readback": {
+      "other": "Kontrollen av :setting:`DISALLOWED_USER_AGENTS` i :class:`~django.middleware.common.CommonMiddleware` utlöser nu undantaget :class:`~django.core.exceptions.PermissionDenied` i stället för att returnera :class:`~django.http.HttpResponseForbidden`. Då anropas :data:`~django.conf.urls.handler403`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5502cbe3140cbe1ff0cdf4a8e3d7d51f:l:sv",
+    "source": {
+      "other": "Django template loaders can now extend templates recursively."
+    },
+    "old": {
+      "other": "Djangos malladdare kan nu hantera rekursiv mallarvning."
+    },
+    "readback": {
+      "other": "Djangos mallinläsare kan nu ärva mallar rekursivt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dfaff953e75ac92bdd8a1b0f597f6d06:l:sv",
+    "source": {
+      "other": "A couple of new tests rely on the ability of the backend to introspect column defaults (returning the result as ``Field.default``). You can set the ``can_introspect_default`` database feature to ``False`` if your backend doesn't implement this. You may want to review the implementation on the backends that Django includes for reference (:ticket:`24245`)."
+    },
+    "old": {
+      "other": "Några nya tester förutsätter att databasbackendens förmåga att läsa av kolumners standardvärden (och returnera dem som ``Field.default``). Om din backend saknar stödet kan du ange databasfunktionen ``can_introspect_default`` som ``False``. Du kan också granska implementationen i de backendar som medföljer Django som referens (:ticket:`24245`)."
+    },
+    "readback": {
+      "other": "Några nya tester förutsätter att bakänden kan läsa av kolumnernas standardvärden och returnera resultatet som ``Field.default``. Om din bakände saknar stöd för detta kan du ange databasfunktionen ``can_introspect_default`` som ``False``. Du kan granska implementationen i de bakändar som medföljer Django som referens (:ticket:`24245`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:38ee90482f53652e94facdbc3966ef8d:l:sv",
+    "source": {
+      "other": "Registering a global adapter or converter at the level of the DB-API module to handle time zone information of :class:`~datetime.datetime` values passed as query parameters or returned as query results on databases that don't support time zones is discouraged. It can conflict with other libraries."
+    },
+    "old": {
+      "other": "Det avråds från att registrera en global adapter eller konverterare på DB-API-modulnivå för att hantera tidszoner för :class:`~datetime.datetime`-värden som skickas som frågeparametrar eller returneras som frågeresultat från databaser utan tidszonstöd. Det kan leda till konflikter med andra bibliotek."
+    },
+    "readback": {
+      "other": "Du bör undvika att registrera en global adapter eller konverterare på DB-API-modulnivå för att hantera tidszonsinformation i :class:`~datetime.datetime`-värden som skickas som frågeparametrar eller returneras som frågeresultat för databaser utan tidszonstöd. Det kan leda till konflikter med andra bibliotek."
+    }
   }
 ]
