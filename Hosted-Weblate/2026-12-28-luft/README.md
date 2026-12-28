@@ -133,3 +133,5 @@ Ytterligare svlang-kontroller kördes med skrivregler inklusive interpunktion oc
 Patchen har applicerats i en separat arbetskopia. Lufts egen i18n-lint passerade med Bun 1.5.0, och alla 78 kataloger jämfördes byte för byte. Runtime-testet provade 20 052 formateringar, inklusive direkt variabelstyrda väljare. Inga formateringsfel uppstod. Se qa/native/ och check-fluent-runtime.mjs. Testet täcker inte alla möjliga väljare och argument.
 
 Integritetssidan har granskats mot den engelska texten. Konton, Google Drive, serverkontakter och besöksanalys förtydligades. Lufts egen lint och runtime-test kördes på nytt för den aktuella patchen.
+
+Installationsguidens 275 poster har jämförts radvis med engelskan. Flera tillagda påståenden och otydliga formuleringar togs bort eller förtydligades. Se setup/additions.ftl och setup/corrections.ftl.

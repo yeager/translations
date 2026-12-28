@@ -28,8 +28,8 @@ setup-region-yours-title = Ditt språk och din region
 setup-region-language = Språk
 setup-region-keyboard = Tangentbord
 setup-region-time-zone = Tidszon
-setup-region-intro-guessed-computer = Nu sätter vi igång. Vi har gissat de här utifrån datorn, så ändra det som inte stämmer.
-setup-region-intro-guessed = Nu sätter vi igång. Vi har gissat { $guesses }, så ändra det som inte stämmer.
+setup-region-intro-guessed-computer = Vi har gjort ett preliminärt val utifrån datorn. Ändra det som inte stämmer.
+setup-region-intro-guessed = Vi föreslog { $guesses }. Ändra det som inte stämmer.
 setup-region-guess-from-computer = { $fields } utifrån datorn
 setup-region-guess-from-network = { $fields } utifrån nätverket
 setup-region-field-language = språket
@@ -69,7 +69,7 @@ setup-organization-unusable-description = Filen på USB-minnet kan inte använda
 ## Where Luft goes
 
 setup-destination-choose-title = Var ska Luft installeras?
-setup-destination-choose-description = Välj hur Luft ska få plats på den här datorn. Inget ändras förrän du bekräftar.
+setup-destination-choose-description = Inget ändras förrän du bekräftar.
 setup-destination-alongside-title = Gör plats bredvid Windows
 setup-destination-alongside-description = Windows krymps för att ge plats åt Luft. Dina filer i Windows förblir som de är.
 setup-destination-whole-title = Välj en disk
@@ -81,13 +81,13 @@ setup-destination-replace-description = Luft tar dess plats och behåller det so
 setup-destination-meet-title = Bredvid Windows
 setup-destination-meet-description = Meet Luft har redan gjort plats, så Windows förblir precis som det är.
 setup-destination-meet-drive-title = På { $drive }
-setup-destination-meet-drive-description = Meet Luft har redan gjort plats på en annan disk, och Luft startar därifrån med egna startfiler.
+setup-destination-meet-drive-description = Meet Luft har redan gjort plats på en annan disk.
 setup-destination-looking = Letar efter diskar
 
 setup-destination-meet-choice = Bredvid Windows
-setup-destination-meet-choice-description = Använd de { $size } som Meet Luft har gjort plats för bredvid Windows.
+setup-destination-meet-choice-description = Använd utrymmet på { $size } som Meet Luft har gjort bredvid Windows.
 setup-destination-meet-drive-choice = På { $drive }
-setup-destination-meet-drive-choice-description = Använd de { $size } som Meet Luft har gjort plats för på { $drive }.
+setup-destination-meet-drive-choice-description = Använd utrymmet på { $size } som Meet Luft har gjort på { $drive }.
 setup-destination-alongside-choice = Bredvid { $windows }
 setup-destination-alongside-choice-description = Behåll Windows och dess filer och ge Luft en del av disken.
 setup-destination-replace-choice = Ersätt { $system }
@@ -116,7 +116,7 @@ setup-confirm-replace-erase-old = Luft börjar kopiera direkt. Det gamla systeme
 setup-confirm-erase-description = Allt på disken raderas för gott, även andra system och filer.
 setup-confirm-empty-title = Installera Luft på { $drive }?
 setup-confirm-empty-description = Disken är tom, så ingenting går förlorat. Luft börjar kopiera direkt.
-setup-confirm-install-description = Luft börjar kopiera direkt. Du kan konfigurera ditt konto under tiden.
+setup-confirm-install-description = Luft börjar kopiera direkt.
 setup-confirm-erase = Radera och installera
 setup-confirm-install = Installera
 
@@ -130,7 +130,7 @@ setup-protect-title = Skydda dina filer
 setup-protect-tpm = Kryptera datorn så att ingen kan läsa dina filer utan att logga in, även om den kommer bort. Den låses upp av sig själv när den startar.
 setup-protect-passphrase = Kryptera datorn så att ingen kan läsa dina filer utan din lösenfras, även om den kommer bort.
 setup-protect-passphrase-secure-boot-off = Kryptera datorn så att ingen kan läsa dina filer utan lösenfrasen, även om den försvinner. Aktivera Secure Boot i datorns startinställningar så kan Luft låsa upp sig självt.
-setup-protect-keep-safe = Förvara återställningsnyckeln på ett säkert ställe, inte tillsammans med datorn. Du behöver den om datorn någon gång inte kan låsa upp sig själv.
+setup-protect-keep-safe = Förvara återställningsnyckeln på ett säkert ställe, åtskild från datorn.
 setup-protect-passphrase-label = Lösenfras
 setup-protect-repeat = Skriv den igen
 setup-protect-mismatch = De stämmer inte överens
@@ -154,7 +154,7 @@ setup-protect-claiming = Förbereder
 
 ## Making room next to Windows
 
-setup-alongside-hint = Dra för att dela { $drive } mellan Windows och Luft. Windows behåller alla sina filer och lite utrymme att växa.
+setup-alongside-hint = Dra för att dela { $drive } mellan Windows och Luft.
 setup-windows-bitlocker = Windows håller den här disken låst med BitLocker, så Luft kan inte göra plats på den. Stäng av enhetskryptering i Windows, eller krymp disken i Diskhantering och välj det lediga utrymmet under Anpassat.
 setup-windows-hibernated = Windows är i viloläge eller stängdes av med Snabbstart, så disken kan inte ändras på ett säkert sätt. Starta Windows, håll ned Skift medan du väljer Stäng av och starta sedan Luft igen.
 setup-windows-dirty = Windows-disken behöver en snabb kontroll först. Starta Windows, starta om det en gång och starta sedan Luft igen.
@@ -176,7 +176,7 @@ setup-box-skip = Lämna det kvar
 ## Windows options
 
 setup-windows-fast-startup = Stäng av Snabbstart i Windows
-setup-windows-fast-startup-description = Då stängs Windows av helt, så ljud, Wi-Fi och Bluetooth startar på nytt i Luft och disken förblir tillgänglig.
+setup-windows-fast-startup-description = Då stängs Windows av helt, så att disken förblir tillgänglig och enheterna startar på nytt i Luft.
 setup-windows-clock = Håll klockan rätt i båda
 setup-windows-bluetooth = Ta med dina Bluetooth-enheter
 setup-windows-bluetooth-description =
@@ -205,7 +205,7 @@ setup-custom-look-again = Leta igen
 setup-custom-free-label = Ledigt utrymme
 setup-custom-free-space = { $size } ledigt utrymme
 setup-custom-on-drive = På { $drive }
-setup-custom-none = Frigör minst { $size } i Diskar och leta sedan igen. Luft installeras på det utrymme du lämnar ledigt.
+setup-custom-none = Frigör minst { $size } i Diskar och leta sedan igen.
 
 ## Replacing a Linux system
 
@@ -267,7 +267,7 @@ setup-network-join = Anslut
 
 setup-account-title = Vem använder den här datorn?
 setup-account-password-title = Välj ett lösenord för { $name }
-setup-account-description = Det här är kontot du loggar in med. Du kan lägga till fler personer senare i Inställningar.
+setup-account-description = Du kan lägga till fler personer senare i Inställningar.
 setup-account-full-name = Ditt namn
 setup-account-full-name-example = Astrid Lindgren
 setup-account-user-name = Användarnamn
@@ -300,8 +300,8 @@ setup-handover-secure-boot = Efter omstarten visas en blå skärm som ber om den
 setup-handover-restart-stick = Starta om för att förbereda datorn för ägaren. Ta ut USB-minnet när Luft har startat.
 setup-handover-restart = Starta om för att förbereda datorn för ägaren.
 setup-finishing-installing-title = Installerar Luft
-setup-finishing-description = Luft kopieras till datorn. Det tar några minuter.
-setup-finishing-plug-in = Låt datorn vara ansluten till laddaren tills det är klart.
+setup-finishing-description = Det här tar några minuter.
+setup-finishing-plug-in = Låt datorn vara ansluten till ström tills det är klart.
 setup-stage-idle = Förbereder
 setup-stage-preparing = Gör plats för Luft
 setup-stage-copying = Kopierar Luft
@@ -338,7 +338,7 @@ setup-secure-boot-get-code = Hämta en kod
 ## Fingerprint
 
 setup-fingerprint-title = Logga in med fingret
-setup-fingerprint-description = Lås upp Luft med en beröring i stället för att skriva lösenordet. Du kan lägga till fler fingrar senare i Inställningar.
+setup-fingerprint-description = Lås upp Luft med en beröring i stället för att skriva lösenordet.
 setup-security-key-title = Logga in med din säkerhetsnyckel
 setup-security-key-description = Lås upp Luft med din nyckel i stället för lösenordet.
 setup-security-key-add = Lägg till en säkerhetsnyckel…
