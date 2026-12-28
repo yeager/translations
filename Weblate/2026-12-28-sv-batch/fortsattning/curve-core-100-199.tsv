@@ -1,0 +1,100 @@
+100|Bredden på ett glidande medelvärde, i x-enheter (0 = inget), som tillämpas på data före öppningen så att klotet inte vilar på brusets minima och sedan på resultatet. Den utjämnade baslinjen hålls under de utjämnade data.
+101|1 till 2 × FWHM för den bredaste toppen
+102|0 till radien
+103|Iterativ Shirley (XPS)
+104|Bakgrunden vid varje energi är proportionell mot topparean på sidan med hög rörelseenergi (lägre bindningsenergi) och skalas så att intensiteterna vid fönstrets båda ändar sammanfogas. Beräkningen upprepas tills resultatet är självkonsekvent (Proctor–Sherwood).
+105|XPS-kärnnivåer hos metaller och ledande prover med ett tydligt steg under toppen
+106|Auger- och andra elektronspektra med ett förluststeg
+107|Breda energiintervall med utsträckta förluststrukturer (använd Tougaard)
+108|Raman, IR, XRD: bakgrunden är inte stegformad där
+109|Fönsterändar som inte ligger på en plan bakgrund (resultatet beror starkt på dem)
+110|Fönstrets nedre x-gräns (dra i grafen eller ange ett värde). Tomt = första punkten.
+111|Fönstrets övre x-gräns. Tomt = sista punkten.
+112|”binding” om x är bindningsenergi, ”kinetic” om x är rörelseenergi. Det ändrar inte bakgrunden, som sammanfogar fönstrets båda ändar oavsett skala. Det används bara för att varna om steget går åt fel håll.
+113|Antal punkter som medelvärdesbildas vid vardera fönsteränden för att minska bruset (högst halva fönstret).
+114|Högsta antal Shirley-iterationer.
+115|några eV under toppen
+116|några eV över toppen
+117|3 till 10
+118|Utanför fönstret hålls bakgrunden vid intensiteterna i ändarna.
+119|Tougaards universella tvärsnitt (XPS)
+120|En fysikalisk modell för oelastiska förluster. Bakgrunden vid varje energi är integralen av spektrumet vid lägre förluster, viktad med det universella tvärsnittet K(T) = B·T / (C + T²)² (2 parametrar) eller B·T / ((C − T²)² + D·T²) (3 parametrar).
+121|XPS av metaller och oxider över breda intervall (30–100 eV), inklusive förlustsvansen
+122|Kvantifiering där den oelastiska svansens form har betydelse
+123|Polymerer och material med nästan fria elektroner med tvärsnittet för 3 parametrar
+124|Smala fönster som skär av förlustsvansen (Shirley är stabilare där)
+125|Spektroskopier utan elektroner (Raman, IR, XRD)
+126|Fönstrets nedre x-gräns. Tomt = första punkten.
+127|”binding” eller ”kinetic”, som anger vad x betyder.
+128|”2” för det universella tvåparametriska tvärsnittet, ”3” för treparameterformen.
+129|Tvärsnittets styrka i eV² (ignoreras när ”Anpassa B” är aktiverat).
+130|Tvärsnittsparametern C i eV² (universell: 1643, polymerer med 3 parametrar: 551).
+131|Tvärsnittsparametern D i eV² för 3-parameterformen (polymerer: 436).
+132|Välj B så att bakgrunden möter data vid fönstrets bortre ände.
+133|Antal punkter som medelvärdesbildas vid vardera fönsteränden (högst halva fönstret).
+134|2866 eV² (universell)
+135|1643 eV²
+136|436 eV² (med C = 551)
+137|x måste anges i eV för att standardvärdena för C och D ska gälla.
+138|När D = 4C är treparameterformen likvärdig med tvåparameterformen.
+139|Treparameterformen kräver att C och D hör ihop. Det första värdet D = 1 är bara en platshållare. Med C = 1643 ger det en konstgjord topp 40,5 eV från linjen (en varning visas). Publicerade värden (B, C, D i eV²) är 434, 551, 436 för polymerer och 325, 542, 275 för SiO₂.
+140|Raman
+141|FTIR / NIR
+142|XRD
+143|XPS / Auger
+144|XRF / gamma / räkningsspektrum
+145|UV-Vis / annat
+146|Långsamt varierande, krökt
+147|Stark, bred puckel (fluorescens, amorf struktur, spridning)
+148|Steg under topparna (oelastiska förluster)
+149|ALS hanterar en långsamt varierande baslinje väl. Minska p för att pressa baslinjen längre ned under topparna och öka λ för att göra den styvare.
+150|arPLS behandlade en stor del av spektrumet eller en av dess ändar som toppar. Det händer när data innehåller lite brus och baslinjen är för styv för att följa bakgrunden. Kontrollera förhandsvisningen. Om baslinjen lämnar data, minska λ eller använd ALS.
+151|Bakgrundsfönstret måste innehålla minst tre datapunkter.
+152|Shirley-bakgrunden hamnar utanför dataområdet. Toppen är för svag för det här fönstret. Använd ett smalare fönster kring toppen och medelvärdesbilda fler ändpunkter.
+153|Fönstrets början
+154|Fönstrets slut
+155|x och y måste ha samma längd.
+156|Automatisk bakgrundsuppskattning kräver minst tre punkter.
+157|Ett steg under topparna är ett tecken på oelastiska förluster. Börja med Shirley över ett fönster som börjar och slutar på plan bakgrund. Byt till Tougaard för breda fönster (30 eV eller mer).
+158|Räkningsspektrum med många toppar på ett kontinuum är ett klassiskt användningsområde för SNIP med LLS-omvandlingen. Sätt halvbredden till ungefär bredden på den bredaste toppen.
+159|En jämn XRD-bakgrund mellan skarpa reflexer följs av ett rullande klot som är något större än topparna och inte går in i reflexerna.
+160|En stark, bred fluorescens- eller spridningsbakgrund följs bäst av arPLS. Metoden är robust mot brus och behöver bara jämnhetsparametern λ. Öka λ om baslinjen går in i topparna.
+161|Steget i data går åt motsatt håll mot vad som väntas för den här energiskalan. Oelastiska förluster höjer bakgrunden vid högre bindningsenergi (lägre rörelseenergi). Kontrollera fönstret och energiskalan.
+162|Tougaards treparametriska tvärsnitt med D = 0 är oändligt vid en energiförlust i det här rastret. Använd D större än 0.
+163|ALS (asymmetrisk minsta kvadratmetod)
+164|arPLS
+165|airPLS
+166|SNIP
+167|Shirley (iterativ)
+168|Tougaard (universellt tvärsnitt)
+169|Uteslutningsmasken måste ha samma längd som data.
+170|XPS-kärnnivåer ligger vanligen på ett förluststeg. Shirley över ett fönster på några eV kring toppen är det vanliga förstahandsvalet. Använd Tougaard för breda fönster som omfattar förlustsvansen.
+171|En amorf puckel under Bragg-toppar följs väl av ett rullande klot som är några gånger bredare än topparna, med viss utjämning mot brus. SNIP föreslås inte här eftersom det skulle sänka själva puckeln. arPLS är ett alternativ för mycket breda pucklar.
+172|Automatisk bakgrundsuppskattning kräver minst {minimum} användbara punkter.
+173|Med D = {D:g} och C = {C:g} är det treparametriska tvärsnittet en smal resonans vid en energiförlust på {loss:.1f} eV, vilket lägger till en konstgjord topp i bakgrunden. Använd en publicerad uppsättning, till exempel B = 434, C = 551, D = 436 för polymerer.
+174|Okända parametrar för {method}: {unknown}. Tillgängliga: {available}.
+175|{method} gav bakgrundsvärden som inte är ändliga.
+176|Okänd teknik ”{technique}”.
+177|Okänd bakgrundstyp ”{background_type}”.
+178|{label} måste vara ett tal.
+179|{label} måste vara ändligt.
+180|{label} måste vara minst {minimum:g}.
+181|{label} får vara högst {maximum:g}.
+182|Shirley-bakgrunden hade inte konvergerat efter {count} iterationer. Använd ett smalare fönster, medelvärdesbilda fler ändpunkter eller tillåt fler iterationer.
+183|Jämnhet λ
+184|Asymmetri p
+185|Högsta antal iterationer
+186|Konvergenskvot
+187|Straffordning
+188|Klippfönstrets halvbredd
+189|LLS-omvandling
+190|Minskande fönster
+191|Utjämningsbredd
+192|Radie
+193|Form
+194|Energiskala
+195|Medelvärdesbildade ändpunkter
+196|Tvärsnitt
+197|B (eV²)
+198|C (eV²)
+199|D (eV²)

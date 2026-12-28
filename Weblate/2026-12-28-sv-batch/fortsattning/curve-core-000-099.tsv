@@ -1,0 +1,100 @@
+0|Anpassningens kovarians
+1|Parametrisk Monte Carlo
+2|Residualbootstrap
+3|Blockbootstrap
+4|Profilsannolikhet
+5|Bayesiansk MCMC
+6|Projektmatriser måste ha en numerisk datatyp med fast storlek.
+7|Projektmatrisen har ogiltiga dimensioner eller trunkerade data (matrisstorleken stämmer inte).
+8|Ogiltigt eller saknat schema_version för projektet
+9|Projektet måste ha en identifierare som inte är tom
+10|Arkivgränserna måste vara positiva heltal.
+11|Projektet i manifestet måste vara ett objekt
+12|Varje kurva måste refereras till exakt en gång av serien
+13|Ogiltiga metadata för SHA-256-kontrollsumman
+14|Ogiltig struktur för anpassad funktion
+15|Ogiltiga metadata för serien
+16|Duplicerad serieidentifierare
+17|NumPy-matrisversionen i projektet stöds inte: {version}
+18|Projektets {field} måste vara ett objekt
+19|Projektets {field} måste vara en lista med objekt
+20|Ogiltiga kurvmetadata: {identity}
+21|Kurvans identifierare stämmer inte: {identity}
+22|model måste vara ett objekt
+23|Kurvmatris saknas: {identity}/{axis}
+24|Kurvan {identity} {field} måste vara en lista med objekt
+25|Kontrollsumma saknas: {name}
+26|Ogiltig modellstruktur {identity}: {error}
+27|Ogiltig maskstruktur: {identity}
+28|Ogiltig transformationsstruktur: {identity}
+29|Automationen ändrades under starten. Kör den igen.
+30|Ogiltig automation: {errors}
+31|Insticksmodulens manifest hittades inte: {manifest}
+32|Granska och aktivera {identifier} under Fil > Instickshanteraren först.
+33|Det gick inte att läsa arbetsflödet '{source}': {exc}
+34|X-axeln ändrades efter bakgrundssubtraktionen. Ångra subtraktionen innan du redigerar dess punkter.
+35|Den redigerade bakgrunden ger värden som inte är ändliga.
+36|Det går inte att identifiera alla funktioner i den här registrerade bakgrundssubtraktionen.
+37|Maskerade punkter, punkter utanför anpassningsintervallen (när alternativet är aktiverat) och saknade värden påverkar inte uppskattningen.
+38|Asymmetrisk minsta kvadratmetod (ALS)
+39|Eilers Whittaker-utjämnare med asymmetriska vikter: punkter ovanför den aktuella baslinjen får den lilla vikten p, punkter nedanför får 1 − p och den jämna kurvan anpassas på nytt tills vikterna slutar ändras.
+40|Ramanspektra med en jämn fluorescensbakgrund
+41|FTIR- och UV-Vis-absorbans med långsamt varierande baslinjer
+42|Långa spektra: den glesa lösaren hanterar 10⁵ punkter på en bråkdel av en sekund
+43|Bakgrunden har skarpa steg (XPS): använd Shirley eller Tougaard
+44|Topparna är mycket breda jämfört med baslinjens krökning. Baslinjen kommer att stiga in i dem
+45|Det finns en stark negativ brusnivå. ALS tenderar att hamna under bruset och arPLS är mer balanserad
+46|Jämnhet λ. Större värden ger en styvare, flatare baslinje. Värdet skalar ungefär med (strukturens bredd i punkter)⁴, så prova tiopotenser: 1e3, 1e5, 1e7.
+47|Asymmetri: vikt för punkter ovanför baslinjen. Mindre värden pressar baslinjen längre ned under topparna.
+48|Högsta antal omviktande iterationer.
+49|1e4 till 1e8 (börja vid 1e5)
+50|0.001 till 0.05 (börja vid 0.01)
+51|10 till 50
+52|Ojämna avstånd längs x hanteras med delade differenser så att λ behåller sin betydelse.
+53|Asymmetriskt omviktad minsta kvadratmetod med straffterm (arPLS)
+54|En Whittaker-utjämnare vars vikter följer en logistisk funktion av residualen, uppskattad från statistiken för punkterna under baslinjen. Den behöver ingen asymmetriparameter och följer mitten av bruset snarare än dess nedre kant.
+55|Raman med fluorescens när bruset är betydande
+56|FTIR-, NIR- och UV-Vis-baslinjer med jämn krökning
+57|Ett bra förstahandsval för jämna bakgrunder med tydligt mätbart brus
+58|Stegformade bakgrunder (XPS): använd Shirley eller Tougaard
+59|Mycket täta, överlappande toppar som lämnar nästan inga baslinjepunkter
+60|Data med lite brus och en kraftigt krökt bakgrund: en styv baslinje bortser då från den verkliga bakgrunden (en varning visas). Minska λ eller använd ALS
+61|Jämnhet λ. Större värden ger en styvare baslinje.
+62|Konvergenströskel för vikternas relativa förändring.
+63|1e5 till 1e8 (börja vid 1e6)
+64|1e-3 till 1e-6
+65|50 till 100
+66|Adaptivt iterativt omviktad minsta kvadratmetod med straffterm (airPLS)
+67|En Whittaker-utjämnare där punkter ovanför baslinjen får vikten noll och punkter nedanför får exponentiellt växande vikter vid varje iteration, tills den negativa residualen blir försumbar.
+68|Raman- och IR-spektra med fluorescens- eller spridningsbakgrund
+69|Kromatogram och spektra med många smala toppar
+70|Mycket brusiga data: baslinjen kan dras ned till brusets minima (använd arPLS)
+71|Stegformade XPS-bakgrunder
+72|Differensstraffets ordning: 2 (krökning, det vanliga valet) eller 1 (lutning).
+73|Högsta antal iterationer.
+74|1e3 till 1e7 (börja vid 1e5)
+75|15 till 50
+76|Stoppregeln mäter signalen från dess minimum, så en konstant detektorförskjutning ändrar inte resultatet.
+77|SNIP (statistikkänslig icke-linjär iterativ toppklippning)
+78|Ersätter upprepade gånger varje punkt med medelvärdet av dess grannar på avstånd p när medelvärdet är lägre, för p = 1 … halva bredden. Toppar som är smalare än klippfönstret tas bort. Stegen summeras och även bredare strukturer sänks, mer när halvbredden är större eller x-steget finare.
+79|XRF-, gamma- och andra räkningsspektrum med många toppar på ett kontinuum
+80|Snabba uppskattningar med en enda intuitiv breddparameter
+81|Topparna är bredare än bakgrundsstrukturen
+82|En bred puckel måste bevaras som bakgrund (amorft XRD-halo): använd ett rullande klot med utjämning
+83|Spektra uppmätta med olika x-steg ska jämföras
+84|Bakgrunden har skarpa steg (XPS)
+85|Klippfönstrets halvbredd i x-enheter. Välj ungefär hela bredden för den bredaste toppen (den konverteras till punkter med medianavståndet).
+86|Tillämpa först log-log-kvadratrotsomvandlingen. Den komprimerar räkningsdatas dynamiska omfång och rekommenderas för XRF- och gammaspektra. Den är avsedd för räknevärden och har nästan ingen effekt på normaliserade eller mycket små värden.
+87|Kör fönstret från brett till smalt i stället för tvärtom (ger ett jämnare resultat för brusiga data).
+88|Bredden på ett glidande medelvärde som tillämpas före klippning, i x-enheter (0 = inget). Utan det följer baslinjen brusets nedre kant.
+89|ungefär 1 × FWHM för den bredaste toppen
+90|på för räknevärden
+91|0 till FWHM för den smalaste toppen
+92|Rullande klot / rullande cirkel
+93|En morfologisk öppning: ett klot (eller ett plant fönster) rullas under spektrumet. Baslinjen är det övre höljet av klotets positioner, så strukturer som är smalare än klotet tas bort.
+94|XRD- och XRF-bakgrunder som varierar jämnt mellan skarpa toppar
+95|Spektra där ett geometriskt kriterium som ”får inte plats under toppen” är intuitivt
+96|Kraftigt krökta bakgrunder med mindre krökningsradie än topparna
+97|Brusiga data utan utjämning (klotet vilar på brusets minima)
+98|Klotets radie (halva fönsterbredden) i x-enheter ska vara större än halva bredden på den bredaste toppen.
+99|”ball” rullar en cirkel som ser rund ut i en graf över hela dataområdet. ”flat” använder ett plant fönster (minimifilter följt av maximifilter, Kneen och Annegarn).

@@ -1,0 +1,80 @@
+630|200-1000
+631|Trust Region Reflective (TRF)
+632|Lokal minsta kvadratmetod som hanterar parametergränser och robusta förlustfunktioner.
+633|Begränsade parametrar och robusta förlustfunktioner. Ett bra allmänt val.
+634|Startvärdena är dåliga. Kombinera med en global sökning.
+635|Dogbox
+636|Lokal minsta kvadratmetod med rektangulära trust region-områden och gränser.
+637|Små problem med gränser.
+638|Rangdefekta Jacobimatriser, där TRF vanligen är robustare.
+639|Levenberg-Marquardt (LM)
+640|Klassisk snabb lokal minsta kvadratmetod (MINPACK).
+641|Modeller utan gränser med linjär förlust och bra startvärden.
+642|Parametrarna har gränser eller en robust förlustfunktion har valts. LM kan inte hantera dessa.
+643|Nelder-Mead
+644|Derivatfri minimering av målfunktionen med simplexmetoden.
+645|Icke-släta målfunktioner där derivatorna är opålitliga.
+646|Många parametrar gör konvergensen långsam.
+647|Parametertolerans relativt varje parameters skala, dess startstorlek eller X-intervallet för positioner.
+648|Tolerans för målfunktionen, på residualerna dividerade med dataintervallet.
+649|Powell
+650|Derivatfri minimering längs konjugerade riktningar.
+651|Målfunktioner utan tillförlitliga derivator.
+652|Många parametrar eller starkt korrelerade parametrar.
+653|Relativ parametertolerans.
+654|Relativ tolerans för målfunktionen.
+655|L-BFGS-B
+656|Kvasi-Newton-minimering med begränsat minne och gränser.
+657|Stora släta problem med gränser.
+658|Minsta kvadratstrukturen är viktig. TRF använder den direkt och är vanligen snabbare.
+659|Tolerans för den projicerade gradienten.
+660|Standardfel och intervall från inversen av Jacobimatrisens normalmatris vid bästa anpassningen (lineariserad modell, normalfördelade fel).
+661|En snabb första uppskattning för välbestämda parametrar.
+662|Starkt olinjära eller begränsade parametrar, asymmetriska osäkerheter eller flera minima.
+663|Simulerar nya datamängder från den anpassade kurvan och de kända Y-felen och anpassar varje mängd på nytt.
+664|Kalibrerade Y-fel och olinjära modeller.
+665|Y-felen är okända eller endast relativa.
+666|Antal simulerade datamängder (eller adaptivt stopp).
+667|Omsamplar de anpassade residualerna med återläggning, adderar dem till den anpassade kurvan och gör en ny anpassning.
+668|Okänt men oberoende brus av ungefär konstant storlek.
+669|Residualerna är korrelerade längs X. Använd blockbootstrap.
+670|Antal omsamplade datamängder (eller adaptivt stopp).
+671|Omsamplar sammanhängande block av residualer och bevarar kortdistanskorrelationen.
+672|Korrelerade residualer, exempelvis efter utjämning eller från en strukturerad baslinje.
+673|Få datapunkter eller data som splittrats av luckor.
+674|Residualer per block. 0 uppskattar antalet från residualernas autokorrelation enligt Politis-White-regeln.
+675|Intervallen är fortfarande för smala när korrelationslängden inte är liten jämfört med antalet punkter.
+676|Fixerar en parameter på ett rutnät, anpassar de andra på nytt och hittar var chi-två ökar med konfidensgränsen.
+677|Asymmetriska eller olinjära konfidensintervall för en viktig parameter.
+678|Många parametrar måste analyseras eller parametern är länkad mellan spektra.
+679|Rutnätspunkter för skanningen.
+680|Skanningens början (tomt: automatiskt).
+681|Skanningens slut (tomt: automatiskt).
+682|Bayesiansk MCMC (emcee)
+683|Samplar de fria parametrarnas posteriorfördelning med en affin-invariant ensemblesamplare och en gaussisk likelihood för de viktade residualerna. Redovisar posteriorernas medianer med liksvansade trovärdighetsintervall och intervall med högsta posteriortäthet, även för härledda värden som area och FWHM.
+684|Korrelerade, olinjära eller asymmetriska osäkerheter för flera parametrar samtidigt.
+685|Inkludera förhandskunskap, exempelvis ett kalibrerat toppläge som gaussisk prior.
+686|Granska parameterkorrelationer med hörn- och spårdiagram.
+687|Anpassningen använder en robust förlustfunktion eller godtyckliga spektravikter (ingen gaussisk likelihood).
+688|Parametrarna är obegränsade och dåligt bestämda. Den likformiga priorn är improprie. Ange gränser eller priorer.
+689|Mycket beräkningstunga modeller kräver tiotusentals modellutvärderingar.
+690|Antal vandrare i ensemblen. 0 väljer max(32, 2 x dimensioner + 2).
+691|Högsta antal steg per vandrare.
+692|Inledande steg som förkastas. 0 använder dubbla autokorrelationstiden.
+693|Behåll vart n:te steg. 0 använder halva autokorrelationstiden.
+694|Slumpfrö. Samma frö återskapar kedjan.
+695|Valfria gaussiska priorer ”medelvärde ± sigma” för valda parametrar, utöver den likformiga priorn inom gränserna.
+696|Tolkning av X-osäkerheterna. Klassiskt fall: registrerade X är mätningar med fel, som anpassningen antar. Berkson: registrerade X är börvärden och de sanna X varierar runt dem.
+697|32-64
+698|5000-20000
+699|Vid okänt brus (inga kalibrerade fel) samplas även en gemensam brusskalfaktor med en Jeffreys-prior.
+700|Körningen stannar när kedjan är längre än 50 autokorrelationstider och uppskattningen är stabil. En varning visas om kedjan är kortare.
+701|Parameterlänkar och begränsningar respekteras genom anpassningens mappning av fria parametrar.
+702|Med X-osäkerheter är likelihood exp(-chi2/2) med den effektiva variansen, som i anpassningen. Berksons X-fel lägger till normaliseringen -sum(log sigma_eff). För uppmätta X-värden skulle termen snedvrida lutningarna mot noll.
+703|Anpassningen misslyckades för ”{name}”: {error}
+704|Levenberg-Marquardt kräver en obegränsad modell och vanlig minsta kvadratmetod.
+705|Levenberg-Marquardt kräver avsaknad av gränser och linjär förlust.
+706|Kovariansen är inte tillgänglig för korrelerade datafel efter förbehandling.
+707|Kovariansen är inte tillgänglig för godtyckliga punktvikter. Ange en brusmodell eller sampla om.
+708|Kovariansen är inte tillgänglig eftersom frihetsgraderna inte är positiva.
+709|Ingen anpassning slutfördes.
