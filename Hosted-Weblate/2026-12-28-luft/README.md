@@ -173,3 +173,5 @@ Settings (settings-2) har fått sina 19 saknade poster sparade i Babblebird. Eft
 Meet Lufts 22 återstående poster sparades i Babblebird med de lokalt granskade formuleringarna. Efter omladdning var att-göra-listan tom. Se live-verified.tsv.
 
 Anslutningsvyns återstående svenska poster sparades i Babblebird. Efter omladdning var att-göra-listan tom. Exakta liveformuleringar finns i live-verified.tsv. Uttrycket ”i förväg delad nyckel” förtydligades i den lokala patchen. Samtliga lokala kontroller och Lufts egen lint kördes om.
+
+Terrariums 56 återstående poster sparades i Babblebird. Efter omladdning var kön tom. De verifierade formuleringarna finns i live-verified.tsv.
