@@ -42106,5 +42106,233 @@
     "readback": {
       "other": "Program som använder Djangos funktioner för :doc:`modellformulär </topics/forms/modelforms>` tillsammans med Djangos inbyggda formulärfält (:doc:`fält </ref/forms/fields>`) och :doc:`widgetar </ref/forms/widgets>` påverkas inte, men bör känna till det som beskrivs i :ref:`m2m-help_text-deprecation` nedan."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7bd503da7b37b3b40305d00cdb65e126:l:sv",
+    "source": {
+      "other": "Admin views ``_changelist_filters`` GET parameter"
+    },
+    "old": {
+      "other": "GET-parameter för administratörsvyer ``_changelist_filters``"
+    },
+    "readback": {
+      "other": "GET-parametern ``_changelist_filters`` i administrationsvyer"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c4d2941cbd03264de8a2ea8c4e129a43:l:sv",
+    "source": {
+      "other": "``django.contrib.auth`` password reset uses base 64 encoding of ``User`` PK"
+    },
+    "old": {
+      "other": "``django.contrib.auth`` lösenordsåterställning använder bas 64-kodning av ``User`` PK"
+    },
+    "readback": {
+      "other": "Lösenordsåterställning i ``django.contrib.auth`` använder bas 64 för kodning av ``User``-modellens primärnyckel"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d54332e5830535a32f92381cc774da7d:l:sv",
+    "source": {
+      "other": "``django.contrib.auth.views.password_reset_confirm()`` has been modified to take a ``uidb64`` parameter instead of ``uidb36``. If you are reversing this view, for example in a custom ``password_reset_email.html`` template, be sure to update your code."
+    },
+    "old": {
+      "other": "``django.contrib.auth.views.password_reset_confirm()`` har ändrats för att ta en ``uidb64`` parameter istället för ``uidb36``. Om du vänder på den här vyn, till exempel i en anpassad mall ``password_reset_email.html``, se till att uppdatera din kod."
+    },
+    "readback": {
+      "other": "``django.contrib.auth.views.password_reset_confirm()`` tar nu emot parametern ``uidb64`` i stället för ``uidb36``. Om du gör en omvänd URL-uppslagning för den här vyn, till exempel i en egen mall för ``password_reset_email.html``, måste du uppdatera koden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e3ae9f827d611905a65756721ac6950:l:sv",
+    "source": {
+      "other": "A temporary shim for ``django.contrib.auth.views.password_reset_confirm()`` that will allow password reset links generated prior to Django 1.6 to continue to work has been added to provide backwards compatibility; this will be removed in Django 1.7. Thus, as long as your site has been running Django 1.6 for more than ``PASSWORD_RESET_TIMEOUT_DAYS``, this change will have no effect. If not (for example, if you upgrade directly from Django 1.5 to Django 1.7), then any password reset links generated before you upgrade to Django 1.7 or later won't work after the upgrade."
+    },
+    "old": {
+      "other": "En tillfällig shim för ``django.contrib.auth.views.password_reset_confirm()`` som gör det möjligt för lösenordsåterställningslänkar som genererats före Django 1.6 att fortsätta fungera har lagts till för att ge bakåtkompatibilitet; detta kommer att tas bort i Django 1.7. Så länge som din webbplats har kört Django 1.6 i mer än ``PASSWORD_RESET_TIMEOUT_DAYS`` kommer denna ändring inte att ha någon effekt. Om inte (till exempel om du uppgraderar direkt från Django 1.5 till Django 1.7), kommer alla länkar för återställning av lösenord som genereras innan du uppgraderar till Django 1.7 eller senare inte att fungera efter uppgraderingen."
+    },
+    "readback": {
+      "other": "En tillfällig kompatibilitetslösning för ``django.contrib.auth.views.password_reset_confirm()`` har lagts till så att länkar för lösenordsåterställning som skapats före Django 1.6 fortsätter fungera. Lösningen tas bort i Django 1.7. Om webbplatsen har kört Django 1.6 längre än ``PASSWORD_RESET_TIMEOUT_DAYS`` påverkar ändringen dig därför inte. Annars fungerar länkar som skapats före uppgraderingen till Django 1.7 eller senare inte efter uppgraderingen, exempelvis om du går direkt från 1.5 till 1.7."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7a5a7e4265f314493474787a47541481:l:sv",
+    "source": {
+      "other": "Bug fixes (e.g. proper join clauses for generic relations, query combining, join promotion, and join trimming fixes)"
+    },
+    "old": {
+      "other": "Buggfixar (t.ex. korrekta join-klausuler för generiska relationer, query combining, join promotion och join trimming)"
+    },
+    "readback": {
+      "other": "Felrättningar, till exempel korrekta sammanfogningsvillkor för generiska relationer och rättningar av frågekombinationer, uppgradering och beskärning av sammanfogningar"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:91cf0a107ebda2335a73c34731f23a98:l:sv",
+    "source": {
+      "other": "General cleanup."
+    },
+    "old": {
+      "other": "Allmän uppstädning"
+    },
+    "readback": {
+      "other": "Allmän upprensning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6f4892857ce699bbceb8f086d7deffde:l:sv",
+    "source": {
+      "other": "The ``XViewMiddleware`` has been moved from ``django.middleware.doc`` to ``django.contrib.admindocs.middleware`` because it is an implementation detail of admindocs, proven not to be reusable in general."
+    },
+    "old": {
+      "other": "``XViewMiddleware`` har flyttats från ``django.middleware.doc`` till ``django.contrib.admindocs.middleware`` eftersom det är en implementationsdetalj av admindocs, som visat sig inte vara återanvändbar i allmänhet."
+    },
+    "readback": {
+      "other": "``XViewMiddleware`` har flyttats från ``django.middleware.doc`` till ``django.contrib.admindocs.middleware`` eftersom det är en implementationsdetalj i admindocs som har visat sig sakna generell återanvändbarhet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:21942f8c725f9673dc0dd852c24ed483:l:sv",
+    "source": {
+      "other": ":ref:`Authentication views <built-in-auth-views>` are now reversed by name, not their locations in ``django.contrib.auth.views``. If you are using the views without a ``name``, you should update your ``urlpatterns`` to use ``django.conf.urls.url()`` with the ``name`` parameter. For example::"
+    },
+    "old": {
+      "other": ":ref:`Authentication views <built-in-auth-views>` är nu omvända efter namn, inte deras platser i ``django.contrib.auth.views``. Om du använder vyerna utan ett ``name`` bör du uppdatera dina ``urlpatterns`` för att använda ``django.conf.urls.url()`` med parametern ``name``. Till exempel::"
+    },
+    "readback": {
+      "other": ":ref:`Autentiseringsvyer <built-in-auth-views>` slås nu upp efter namn i stället för sin placering i ``django.contrib.auth.views``. Om du använder vyerna utan ``name`` bör du uppdatera dina ``urlpatterns`` så att de använder ``django.conf.urls.url()`` med parametern ``name``. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ddd7fabe8807161a15f037beb691c465:l:sv",
+    "source": {
+      "other": "The undocumented ``django.core.servers.basehttp.WSGIServerException`` has been removed. Use ``socket.error`` provided by the standard library instead. This change was also released in Django 1.5.5."
+    },
+    "old": {
+      "other": "Den odokumenterade ``django.core.servers.basehttp.WSGIServerException`` har tagits bort. Använd ``socket.error`` som tillhandahålls av standardbiblioteket istället. Denna ändring släpptes också i Django 1.5.5."
+    },
+    "readback": {
+      "other": "Den odokumenterade ``django.core.servers.basehttp.WSGIServerException`` har tagits bort. Använd ``socket.error`` från standardbiblioteket i stället. Ändringen infördes också i Django 1.5.5."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b5b0ef7e6ac275385e7adfcf6478ff15:l:sv",
+    "source": {
+      "other": "Django's comment framework has been deprecated and is no longer supported. It will be available in Django 1.6 and 1.7, and removed in Django 1.8. Most users will be better served with a custom solution, or a hosted product like Disqus__."
+    },
+    "old": {
+      "other": "Djangos ramverk för kommentarer har utgått och stöds inte längre. Det kommer att finnas tillgängligt i Django 1.6 och 1.7, och tas bort i Django 1.8. De flesta användare kommer att vara bättre betjänta av en anpassad lösning eller en värdprodukt som Disqus__."
+    },
+    "readback": {
+      "other": "Djangos ramverk för kommentarer har fasats ut och stöds inte längre. Det finns kvar i Django 1.6 och 1.7 och tas bort i Django 1.8. För de flesta användare passar en egen lösning eller en värdbaserad tjänst som Disqus__ bättre."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f7089ca9c4c56e775753b63d15f05829:l:sv",
+    "source": {
+      "other": "The tags implementing the old behavior have been deprecated, and in Django 1.8, the old behavior will be replaced with the new behavior. To ensure compatibility with future versions of Django, existing templates should be modified to use the ``future`` versions."
+    },
+    "old": {
+      "other": "De taggar som implementerar det gamla beteendet har utgått och i Django 1.8 kommer det gamla beteendet att ersättas med det nya beteendet. För att säkerställa kompatibilitet med framtida versioner av Django bör befintliga mallar ändras för att använda ``future``-versionerna."
+    },
+    "readback": {
+      "other": "Taggarna som implementerar det gamla beteendet har fasats ut. I Django 1.8 ersätts det gamla beteendet med det nya. För att säkerställa kompatibilitet med framtida Django-versioner bör befintliga mallar ändras så att de använder ``future``-versionerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce68541e0b32531b5a6178421ad4f414:l:sv",
+    "source": {
+      "other": "``CACHE_MIDDLEWARE_ANONYMOUS_ONLY`` setting"
+    },
+    "old": {
+      "other": "``CACHE_MIDDLEWARE_ANONYMOUS_ONLY`` inställning"
+    },
+    "readback": {
+      "other": "Inställningen ``CACHE_MIDDLEWARE_ANONYMOUS_ONLY``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9210007de712c4ef1934f2c870944526:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.common.CommonMiddleware` used to provide basic reporting of broken links by email when ``SEND_BROKEN_LINK_EMAILS`` is set to ``True``."
+    },
+    "old": {
+      "other": ":class:`~django.middleware.common.CommonMiddleware` används för att tillhandahålla grundläggande rapportering av brutna länkar via e-post när ``SEND_BROKEN_LINK_EMAILS`` är inställt på ``True``."
+    },
+    "readback": {
+      "other": ":class:`~django.middleware.common.CommonMiddleware` kunde tidigare rapportera brutna länkar via e-post när ``SEND_BROKEN_LINK_EMAILS`` är satt till ``True``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8e55df5628fa0afca6b787926034b1b5:l:sv",
+    "source": {
+      "other": "``module_name`` model _meta attribute"
+    },
+    "old": {
+      "other": "``module_name`` modell _meta attribut"
+    },
+    "readback": {
+      "other": "Modellens _meta-attribut ``module_name``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a846f3abd5ab68e4862e11e1772b3106:l:sv",
+    "source": {
+      "other": "The ``shortcut`` view was moved from ``django.views.defaults`` to ``django.contrib.contenttypes.views`` shortly after the 1.0 release, but the old location was never deprecated. This oversight was corrected in Django 1.6 and you should now use the new location."
+    },
+    "old": {
+      "other": "Vyn ``shortcut`` flyttades från ``django.views.defaults`` till ``django.contrib.contenttypes.views`` strax efter 1.0-utgåvan, men den gamla platsen blev aldrig föråldrad. Detta förbiseende korrigerades i Django 1.6 och du bör nu använda den nya platsen."
+    },
+    "readback": {
+      "other": "Vyn ``shortcut`` flyttades från ``django.views.defaults`` till ``django.contrib.contenttypes.views`` strax efter version 1.0, men den gamla placeringen fasades aldrig ut. Det förbiseendet rättades i Django 1.6 och du bör nu använda den nya placeringen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b4215e893716795b3998b1fb2bb14d9e:l:sv",
+    "source": {
+      "other": "This can lead to security problems where fields are added to the model and, unintentionally, automatically become editable by end users. In some cases, particular with boolean fields, it is possible for this problem to be completely invisible. This is a form of `Mass assignment vulnerability <https://en.wikipedia.org/wiki/Mass_assignment_vulnerability>`_."
+    },
+    "old": {
+      "other": "Det kan leda till säkerhetsproblem om nya fält läggs till i modellen och oavsiktligt blir redigerbara för slutanvändarna. I vissa fall, särskilt med booleska fält, kan problemet vara helt osynligt. Det är en form av `sårbarhet vid masstilldelning <https://en.wikipedia.org/wiki/Mass_assignment_vulnerability>`_."
+    },
+    "readback": {
+      "other": "Det kan leda till säkerhetsproblem om nya fält läggs till i modellen och oavsiktligt blir redigerbara för slutanvändarna. I vissa fall, särskilt med booleska fält, kan problemet vara helt osynligt. Det är en form av `sårbarhet vid masstilldelning <https://en.wikipedia.org/wiki/Mass_assignment_vulnerability>`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c217acfe2b5a28909f69e7d65aca782:l:sv",
+    "source": {
+      "other": "If this security concern really does not apply in your case, there is a shortcut to explicitly indicate that all fields should be used - use the special value ``\"__all__\"`` for the fields attribute::"
+    },
+    "old": {
+      "other": "Om detta säkerhetsproblem verkligen inte gäller i ditt fall finns det en genväg för att uttryckligen ange att alla fält ska användas - använd specialvärdet ``\"__all__\"`` för fields-attributet::"
+    },
+    "readback": {
+      "other": "Om detta säkerhetsproblem verkligen inte gäller i ditt fall kan du uttryckligen ange att alla fält ska användas genom att sätta fältattributet till specialvärdet ``\"__all__\"``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8e525c5e013375e359decf7b81db56a2:l:sv",
+    "source": {
+      "other": "Help text of these fields will need to be handled either by applications, custom form fields or widgets, just like happens with the rest of the model field types."
+    },
+    "old": {
+      "other": "Hjälptexten i dessa fält måste hanteras antingen av appar, anpassade formulärfält eller widgets, precis som med resten av modellfälttyperna."
+    },
+    "readback": {
+      "other": "Hjälptexten för dessa fält måste hanteras av appar, egna formulärfält eller widgetar, precis som för övriga modellfältstyper."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a91fde5fb40dd133ead68fb0ac1b72f:l:sv",
+    "source": {
+      "other": "Fixed display of inline instances in formsets when parent has 0 for primary key (#21472)."
+    },
+    "old": {
+      "other": "Fixad visning av inline-instanser i formulär när föräldern har 0 som primär nyckel (#21472)."
+    },
+    "readback": {
+      "other": "Rättade visningen av inbäddade instanser i formuläruppsättningar när den överordnade instansen har 0 som primärnyckel (#21472)."
+    }
   }
 ]
