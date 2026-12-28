@@ -51,7 +51,7 @@ setup-owner-title = Vem ska använda datorn?
 setup-owner-me = Jag
 setup-owner-me-description = Konfigurera den för dig själv nu.
 setup-owner-someone-else = Någon annan
-setup-owner-someone-else-description = Installera Luft nu. Ägaren konfigurerar det vid första starten.
+setup-owner-someone-else-description = Installera Luft nu. Ägaren konfigurerar systemet när det startas första gången.
 
 ## Joining an organization
 
@@ -139,7 +139,7 @@ setup-protect-save-usb = Spara på en USB-disk…
 setup-protect-print = Skriv ut…
 setup-protect-write = Skriv ned den…
 setup-protect-usb-title = Spara på en USB-disk
-setup-protect-usb-plug = Anslut en USB-disk att spara nyckeln på. Ingenting annat på den ändras.
+setup-protect-usb-plug = Anslut ett USB-minne för att spara nyckeln. Inget annat på minnet ändras.
 setup-protect-usb-save = Spara
 setup-protect-usb-done = Sparat
 setup-protect-usb-close-saved = Klar
@@ -168,7 +168,7 @@ setup-meet-room-packed = Det du packade i Windows, { $size }, packas upp i ditt 
 ## The moving box packed in Windows with Meet Luft, which opens with the code Meet Luft showed
 
 setup-box-title = Packa upp det du tog med från Windows?
-setup-box-description = Ange koden som Meet Luft visade i Windows för att packa upp det i ditt nya konto.
+setup-box-description = Ange koden som Meet Luft visade i Windows för att packa upp innehållet i ditt nya konto.
 setup-box-code = Kod från Meet Luft
 setup-box-open = Packa upp
 setup-box-skip = Lämna det kvar
@@ -293,7 +293,7 @@ setup-finishing-keep-trying = Fortsätt prova Luft
 setup-finishing-installed-title = Luft är installerat
 setup-finishing-secure-boot-stick = Efter omstarten visas en blå skärm som ber om den här koden för att slutföra konfigurationen av Secure Boot. Ta ut USB-minnet när Luft har startat.
 setup-finishing-secure-boot = Efter omstarten visas en blå skärm som ber om den här koden för att slutföra konfigurationen av Secure Boot.
-setup-finishing-restart-started-stick = Starta om för att börja använda det. Ta ut USB-minnet när Luft har startat.
+setup-finishing-restart-started-stick = Starta om för att börja använda Luft. Ta ut USB-minnet när Luft har startat.
 setup-finishing-restart = Starta om för att börja använda det.
 setup-handover-secure-boot-stick = Efter omstarten visas en blå skärm som ber om den här koden. Ta ut USB-minnet när Luft har startat.
 setup-handover-secure-boot = Efter omstarten visas en blå skärm som ber om den här koden.
