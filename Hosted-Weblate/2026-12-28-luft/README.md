@@ -83,3 +83,5 @@ Ytterligare 34 Focus-poster har sparats och verifierats i Babblebird. Komplexa f
 Keystrokes samtliga 40 poster har sparats och verifierats i Babblebird. Vyn To do var tom efter sparningen.
 
 Now Playing: samtliga 30 poster har sparats. Efter omladdning var To do tom.
+
+Visualizer: alla 26 poster inklusive tre beskrivningsattribut sparades och arbetslistan var tom efter omladdning.
