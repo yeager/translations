@@ -1,0 +1,120 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-17 07:16+0000\n"
+"PO-Revision-Date: 2026-12-28 22:11+0000\n"
+"Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
+"Language-Team: Swedish <https://weblate.osgeo.org/projects/postgis/postgis-manual/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1\n"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Currently, the <command>make check</command> relies on the <code>PATH</code>"
+" and <code>PGPORT</code> environment variables when performing the checks - "
+"it does <emphasis>not</emphasis> use the PostgreSQL version that may have "
+"been specified using the configuration parameter <command>--with-"
+"pgconfig</command>. So make sure to modify your PATH to match the detected "
+"PostgreSQL installation during configuration or be prepared to deal with the"
+" impending headaches."
+msgstr ""
+"När <command>make check</command> utför kontrollerna använder det "
+"miljövariablerna <code>PATH</code> och <code>PGPORT</code>. Det använder "
+"<emphasis>inte</emphasis> den PostgreSQL-version som kan ha angetts med "
+"konfigurationsparametern <command>--with-pgconfig</command>. Se därför till "
+"att anpassa PATH till den PostgreSQL-installation som hittades vid "
+"konfigurationen."
+
+#. Tag: refpurpose
+#, no-c-format
+msgid "Transforms a geometry into the coordinate space of a MVT tile."
+msgstr "Transformerar en geometri till koordinatrymden för en MVT-ruta."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Transforms a geometry into the coordinate space of a MVT (<link "
+"xlink:href=\"https://www.mapbox.com/vector-tiles/\">Mapbox Vector "
+"Tile</link>) tile, clipping it to the tile bounds if required. The geometry "
+"must be in the coordinate system of the target map (using <xref "
+"linkend=\"ST_Transform\"/> if needed). Commonly this is <link "
+"xlink:href=\"https://en.wikipedia.org/wiki/Web_Mercator_projection\">Web "
+"Mercator</link> (SRID:3857)."
+msgstr ""
+"Transformerar en geometri till koordinatrymden för en MVT-ruta <link "
+"xlink:href=\"https://www.mapbox.com/vector-tiles/\"> (Mapbox Vector "
+"Tile)</link> och klipper den till rutans gränser om så krävs. Geometrin "
+"måste vara i målkartans koordinatsystem (med hjälp av <xref "
+"linkend=\"ST_Transform\"/> om det behövs). Vanligtvis är detta <link "
+"xlink:href=\"https://en.wikipedia.org/wiki/Web_Mercator_projection\">Web "
+"Mercator</link> (SRID:3857)."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>extent</varname> is the tile extent size in tile coordinate space "
+"as defined by the <link xlink:href=\"https://www.mapbox.com/vector-"
+"tiles/specification/\">MVT specification</link>. Defaults to 4096."
+msgstr ""
+"<varname>extent</varname> är storleken på rutan i rutans koordinatutrymme "
+"enligt definitionen i <link xlink:href=\"https://www.mapbox.com/vector-"
+"tiles/specification/\">MVT-specifikationen</link>. Standardvärdet är 4096."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>extent</varname> is the tile extent in screen space as defined by "
+"the specification. Default is 4096."
+msgstr ""
+"<varname>extent</varname> är rutans utsträckning i skärmutrymme enligt "
+"specifikationens definition. Standardvärdet är 4096."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>blocksize_x</varname> sets X tile (width in pixels of each tile)"
+msgstr "<varname>blocksize_x</varname> anger rutans bredd i pixlar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>blocksize_y</varname> sets Y tile (height in pixels of each tile)"
+msgstr "<varname>blocksize_y</varname> anger rutans höjd i pixlar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"You should regularly vacuum your databases anyways. Many PostgreSQL DBAs run"
+" <command>VACUUM</command> as an off-peak cron job on a regular basis."
+msgstr ""
+"Du bör ändå köra VACUUM regelbundet på dina databaser. Många PostgreSQL-"
+"administratörer kör <command>VACUUM</command> som ett schemalagt cron-jobb "
+"under tider med låg belastning."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If vacuuming does not help, you can temporarily force the planner to use the"
+" index information by using the command <command>SET ENABLE_SEQSCAN TO "
+"OFF;</command>. This way you can check whether the planner is at all able to"
+" generate an index-accelerated query plan for your query. You should only "
+"use this command for debugging; generally speaking, the planner knows better"
+" than you do about when to use indexes. Once you have run your query, do not"
+" forget to run <command>SET ENABLE_SEQSCAN TO ON;</command> so that the "
+"planner will operate normally for other queries."
+msgstr ""
+"Om VACUUM inte hjälper kan du tillfälligt tvinga frågeplaneraren att använda"
+" indexinformationen med kommandot <command>SET ENABLE_SEQSCAN TO "
+"OFF;</command>. Då kan du kontrollera om planeraren över huvud taget kan "
+"skapa en frågeplan som använder index för att snabba upp frågan. Använd "
+"kommandot endast för felsökning. Planeraren vet i allmänhet bättre än du när"
+" index bör användas. Glöm inte att köra <command>SET ENABLE_SEQSCAN TO "
+"ON;</command> när du har kört frågan, så att planeraren fungerar normalt för"
+" andra frågor."
