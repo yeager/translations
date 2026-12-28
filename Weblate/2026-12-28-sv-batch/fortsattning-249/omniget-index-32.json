@@ -1,0 +1,124 @@
+{
+  "downloads": {
+    "tools": {
+      "aria2_remote": {
+        "links": "En länk per rad: http, https, ftp, sftp eller magnet",
+        "send": "Skicka till aria2",
+        "sent": "{{count}} länkar skickades, {{failed}} avvisades.",
+        "empty": "Servern har inga hämtningar.",
+        "status_removed": "Borttagen",
+        "note": "Adressen sparas på datorn, men inte hemligheten. aria2 skickar hemligheten okrypterad via http, så använd det på ditt eget nätverk eller via https.",
+        "error_no_address": "Ange serverns adress.",
+        "error_bad_address": "Adressen är ogiltig. Använd värd:port eller en http(s)-länk.",
+        "error_unreachable": "Inget svar från adressen. Kontrollera att aria2 körs med --enable-rpc och att porten är öppen.",
+        "error_unauthorized": "Servern avvisade hemligheten.",
+        "error_not_aria2": "Något svarade, men det är inte aria2:s RPC.",
+        "error_no_links": "Ingen länk hittades. Ange en http-, https-, ftp-, sftp- eller magnetlänk per rad."
+      },
+      "after_downloads": {
+        "title": "När hämtningarna är klara",
+        "description": "Avsluta OmniGet, försätt datorn i viloläge eller stäng av den när kön är tom",
+        "lead": "Välj vad som händer när den sista hämtningen i kön är klar. Torrenter som delas vidare och pausade hämtningar räknas inte.",
+        "action_none": "Ingenting",
+        "action_quit": "Avsluta OmniGet",
+        "action_sleep": "Viloläge",
+        "action_shutdown": "Stäng av",
+        "armed_quit": "OmniGet avslutas när hämtningarna är klara.",
+        "armed_sleep": "Datorn går i viloläge när hämtningarna är klara.",
+        "armed_shutdown": "Datorn stängs av när hämtningarna är klara.",
+        "status_off": "Av.",
+        "status_waiting": "Väntar på att {{count}} hämtningar ska bli klara.",
+        "status_idle": "Ingen hämtning pågår. Räkningen börjar när nästa hämtningar blir klara.",
+        "status_countdown": "Kön är tom. Åtgärden utförs om {{seconds}} s.",
+        "note": "Du har 30 sekunder på dig att avbryta. Detta gäller bara tills OmniGet stängs. Vid avstängning ombeds öppna appar att avslutas, så spara ditt arbete först."
+      },
+      "curl_import": {
+        "description": "Hämta en fil med webbläsarflikens kaka och huvuden",
+        "lead": "Öppna utvecklarverktygen i webbläsaren (fliken Nätverk), högerklicka på filens förfrågan och välj Kopiera › Kopiera som cURL. Klistra in den här. OmniGet hämtar filen med samma kaka, referensadress och huvuden, så att även länkar som kräver inloggning fungerar.",
+        "placeholder": "curl 'https://…' -H 'cookie: …'",
+        "headers": "{{count}} huvuden behölls",
+        "no_headers": "Inga huvuden: detta fungerar som att klistra in länken.",
+        "cookie_note": "Kakan stannar på datorn och skickas bara till filens server.",
+        "already_queued": "Filen finns redan bland dina hämtningar.",
+        "how": "Fungerar med kopior för bash och Windows (cmd) från Chrome, Edge, Firefox och Safari. Endast vanliga GET-förfrågningar stöds. Ett kommando som skickar ett formulär eller data kan inte göras om till en hämtning.",
+        "error_not_a_command": "Det här ser inte ut som ett curl-kommando. Det ska börja med curl.",
+        "error_not_get": "Förfrågan skickar data (POST, ett formulär eller en meddelandekropp). OmniGet kan bara hämta med vanliga GET-förfrågningar.",
+        "error_no_url": "Ingen länk hittades i kommandot.",
+        "error_not_http": "Bara http- och https-länkar kan hämtas på det här sättet.",
+        "error_unclosed_quote": "Ett citattecken saknar avslutning. Klistra in hela kommandot igen.",
+        "error_missing_value": "Ett alternativ i slutet av kommandot saknar värde. Klistra in hela kommandot igen."
+      },
+      "page_files": {
+        "description": "Öppna en webbsida och lista alla filer den länkar till med deras storlek, och hämta dem du väljer.",
+        "lead": "Klistra in adressen till en sida, till exempel en mapplista eller hämtningssida. Alla länkar till video, ljud, arkiv, dokument, bilder och installationsfiler visas med storlek. Markera dem du vill ha.",
+        "placeholder": "https://…",
+        "scan": "Lista filer",
+        "scanning": "Läser sidan …",
+        "truncated": "bara de första 300 visas",
+        "none": "Inga fillänkar finns på sidan. Om det är en videosida kan du klistra in den på skärmen Hämtningar i stället.",
+        "kind_disk": "Installationsfiler och skivavbilder",
+        "kind_torrent": "Torrenter",
+        "size_unknown": "okänd storlek",
+        "download": "Hämta {{count}} ({{size}})",
+        "queued": "{{count}} filer lades i kön.",
+        "queued_some": "{{queued}} lades i kön, {{failed}} kunde inte läggas till."
+      },
+      "join_videos": {
+        "title": "Sammanfoga videor",
+        "description": "Ordna flera delar och spara dem som en fil utan omkodning om de matchar.",
+        "lead": "Lägg till delarna och ordna dem. När alla filer har samma kodekar, storlek och ljud kopieras de efter varandra utan kvalitetsförlust. Annars kan de kodas om till den första filens storlek.",
+        "lossless": "Filerna matchar och kan sammanfogas utan omkodning (totalt {{time}}).",
+        "needs_reencode": "Sammanfogning utan omkodning är inte möjlig: {{reason}}.",
+        "join": "Sammanfoga utan omkodning",
+        "join_reencode": "Sammanfoga och koda om till MP4",
+        "joining": "Sammanfogar …",
+        "saved": "Den sammanfogade filen sparades bredvid den första delen."
+      },
+      "trim_preview": {
+        "title": "Trimma med förhandsvisning",
+        "description": "Öppna en video, dra början och slutet över en remsa med bildrutor och spara bara den delen.",
+        "lead": "Välj en video, dra de två handtagen över bildrutorna och kontrollera rutan under varje handtag. Klippet sparas bredvid originalet, som förblir oförändrat.",
+        "loading": "Läser videon …",
+        "length": "{{time}} långt",
+        "exact_hint": "klipper vid bildrutan du ser och kodar om till MP4 (H.264). Långsammare.",
+        "fast_hint": "kopierar utan omkodning eller kvalitetsförlust men börjar vid nyckelbildrutan före starten.",
+        "save": "Spara klipp",
+        "saved": "Klippet sparades bredvid originalet."
+      },
+      "link_router": {
+        "description": "Klistra in en lista med länkar eller öppna en .txt-fil, se vilken motor som hanterar varje länk, byt vid behov och lägg alla i kön.",
+        "lead": "En länk per rad eller flera åtskilda med blanksteg. Rader som börjar med # och upprepade länkar hoppas över. OmniGet väljer motor för varje länk. Välj en annan om den fungerar bättre för webbplatsen.",
+        "placeholder": "https://…\\nhttps://…",
+        "open_file": "Öppna en .txt-fil",
+        "file_empty": "Inga länkar hittades i filen.",
+        "summary": "{{count}} länkar · {{duplicates}} upprepade · {{ignored}} rader utan länkar",
+        "truncated": "bara de första 1 000 visas",
+        "engine_ytdlp": "yt-dlp",
+        "engine_gallery": "gallery-dl (bilder och gallerier)",
+        "engine_torrent": "Torrent",
+        "engine_p2p": "P2P",
+        "engine_own": "{{name}} (OmniGets egen)",
+        "engine_none": "Ingen motor hanterar länken",
+        "queued_all": "{{count}} länkar lades i kön.",
+        "queued_some": "{{queued}} lades i kön, {{failed}} kunde inte läggas till. Se de röda raderna."
+      },
+      "post_text": {
+        "description": "Spara bildtexten eller beskrivningen av ett inlägg eller en video med författare, datum och länk som textfil bredvid hämtningarna.",
+        "lead": "Klistra in en länk per rad. För varje länk sparar OmniGet en .txt-fil med titel, författare, datum, länk, bildtext och taggar, och vid behov en .json-fil med alla detaljer från webbplatsen.",
+        "placeholder": "https://…\\nhttps://…",
+        "with_json": "Spara även detaljerna som JSON",
+        "save": "Spara text från {{count}} länkar",
+        "saving": "Läser sidorna …",
+        "summary": "{{saved}} av {{total}} sparade"
+      },
+      "gallery": {
+        "description": "Spara alla bilder och videor i ett galleri, album, en profil eller wikikategori från valfri webbplats som gallery-dl känner till.",
+        "lead": "Klistra in en länk till ett galleri, album, en profil eller kategori. OmniGet sparar alla filer med gallery-dl i en mapp per webbplats och galleri.",
+        "placeholder": "https://…",
+        "keep": "Behåll:",
+        "other": "Andra filer",
+        "min_size": "Hoppa över filer under"
+      }
+    }
+  }
+}
