@@ -145,3 +145,5 @@ Diskarnas 270 poster har jämförts radvis. Partitionstyper och texter om lösen
 Kontokatalogen med 60 poster granskades mot engelskan. Instruktionen för Avancerat dataskydd förtydligades med stöd av [Apples svenska iCloud-handbok](https://support.apple.com/sv-se/guide/icloud/mmc8a8e49dbd/icloud).
 
 Meet Lufts 256 poster jämfördes radvis. Formuleringar om diskutrymme, strömförsörjning och USB-minnen förtydligades. Lufts egen lint och runtime-test passerade för den aktuella patchen.
+
+Systeminställningarnas 452 poster granskades mot engelskan. Bland annat förtydligades smartkort, språkinställningar och appbehörigheter. Lufts egen lint och runtime-test passerade för den aktuella patchen.
