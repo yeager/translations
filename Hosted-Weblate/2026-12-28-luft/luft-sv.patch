@@ -451,7 +451,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  settings-network-security-psk = WPA2-Personal
  settings-network-security-sae = WPA3-Personal
 -settings-network-security-enterprise = Enterprise
-+settings-network-security-enterprise = Företag
++settings-network-security-enterprise = Företag (Enterprise)
  
  ## Network: signal and radio details
  
@@ -519,7 +519,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
      .button = Glöm
  settings-network-remove-vpn = Ta bort den här VPN-anslutningen
  settings-network-remove-connection = Ta bort den här anslutningen
-+settings-network-forget-title = Glömma { $network }?
++settings-network-forget-title = Glöm { $network }?
 +settings-network-forget-description = Du behöver nätverkets lösenord för att ansluta igen.
 +settings-network-remove-title = Ta bort { $name }?
 +settings-network-remove-description = Dess inställningar och nycklar raderas.
@@ -667,7 +667,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  ## Network: VPN
  
  settings-network-vpn = VPN
-@@ -235,20 +336,27 @@
+@@ -235,42 +336,51 @@
  settings-network-vpn-import = Importera från en fil
      .description = WireGuard, OpenVPN och andra VPN-konfigurationsfiler
  settings-network-vpn-importing = Importerar
@@ -680,7 +680,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
 -settings-network-wireguard-public-key-pending = Den offentliga nyckeln att dela visas här
 -settings-network-wireguard-copy = Kopiera offentlig nyckel
 +settings-network-wireguard-public-key = Publik nyckel { $key }
-+settings-network-wireguard-public-key-pending = Den publika nyckeln att dela visas här
++settings-network-wireguard-public-key-pending = Den publika nyckeln visas här när den är klar att dela
 +settings-network-wireguard-copy = Kopiera publik nyckel
  settings-network-wireguard-copied = Kopierad
  settings-network-wireguard-generate = Skapa en ny nyckel
@@ -690,16 +690,18 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  settings-network-wireguard-endpoint = Serveradress
  settings-network-wireguard-allowed-ips = Tillåtna IP-adresser
      .description = Trafik till de här intervallen går genom VPN-nätverket
- settings-network-wireguard-preshared-key = I förväg delad nyckel
+-settings-network-wireguard-preshared-key = I förväg delad nyckel
++settings-network-wireguard-preshared-key = Fördelad nyckel
 +    .description = Skyddar inspelad trafik mot framtida kvantdatorer
 +settings-network-wireguard-no-preshared-key = Ingen i förväg delad nyckel
 +    .description = Trafik som spelas in i dag kan dekrypteras av framtida kvantdatorer
 +settings-network-wireguard-add-preshared-key = Lägg till nyckel
 +settings-network-wireguard-preshared-key-dialog = Be serverns ägare om samma nyckel som de angav för dig.
  settings-network-wireguard-keepalive = Keepalive
-     .description = Hjälper anslutningen att hållas uppe bakom en router
+-    .description = Hjälper anslutningen att hållas uppe bakom en router
++    .description = Hjälper till att hålla anslutningen öppen bakom en router
      .placeholder = Valfritt, i sekunder
-@@ -256,21 +364,23 @@
+ settings-network-wireguard-add = Lägg till
  settings-network-wireguard-adding = Lägger till
  settings-network-wireguard-error-private-key = Ange eller skapa en privat nyckel
  settings-network-wireguard-error-addresses = Ange minst en adress
@@ -726,7 +728,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
          [one] I { $minutes } minut
         *[other] I { $minutes } minuter
      }
-@@ -280,8 +390,8 @@
+@@ -280,11 +390,11 @@
  settings-bluetooth-nearby = Enheter i närheten
  settings-bluetooth-searching = Söker efter enheter
      .description = Försätt enheten du vill lägga till i parkopplingsläge
@@ -736,7 +738,11 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
 +    .description = Slå på det med omkopplaren eller tangenten på datorn
  settings-bluetooth-details = Enhetsinformation
  settings-bluetooth-connected = Ansluten
- settings-bluetooth-connected-battery = Ansluten · batteri { $battery }
+-settings-bluetooth-connected-battery = Ansluten · batteri { $battery }
++settings-bluetooth-connected-battery = Ansluten · batterinivå { $battery }
+ settings-bluetooth-connecting = Ansluter
+ settings-bluetooth-disconnecting = Kopplar från
+ settings-bluetooth-pairing = Parkopplar
 @@ -303,6 +413,7 @@
  settings-bluetooth-address = Adress
  settings-bluetooth-autoconnect = Anslut automatiskt
@@ -745,6 +751,15 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  settings-bluetooth-kind-headphones = Hörlurar
  settings-bluetooth-kind-speaker = Högtalare
  settings-bluetooth-kind-mouse = Mus
+@@ -325,7 +436,7 @@
+ settings-bluetooth-request-authorize = Vill du tillåta { $name } att parkoppla?
+     .description = { $name } kommer att kunna ansluta till den här datorn.
+ settings-bluetooth-request-pin = Ange PIN-koden för { $name }
+-    .description = Den är ofta 0000 eller 1234. Om ingen av dem fungerar står den i enhetens handbok.
++    .description = Den är ofta 0000 eller 1234.
+ settings-bluetooth-request-passkey = Ange koden som visas på { $name }
+     .description = Skriv de sex siffrorna exakt som de visas.
+ settings-bluetooth-request-display = Parkoppla med { $name }
 @@ -336,11 +447,17 @@
  ## Bluetooth: devices paired in Windows on the same computer
  

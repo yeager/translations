@@ -147,3 +147,5 @@ Kontokatalogen med 60 poster granskades mot engelskan. Instruktionen för Avance
 Meet Lufts 256 poster jämfördes radvis. Formuleringar om diskutrymme, strömförsörjning och USB-minnen förtydligades. Lufts egen lint och runtime-test passerade för den aktuella patchen.
 
 Systeminställningarnas 452 poster granskades mot engelskan. Bland annat förtydligades smartkort, språkinställningar och appbehörigheter. Lufts egen lint och runtime-test passerade för den aktuella patchen.
+
+Nätverks- och Bluetooth-inställningarnas 323 poster granskades mot engelskan. Bland annat rättades formuleringar om nycklar, parkoppling och anslutningar.
