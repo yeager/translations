@@ -33,3 +33,5 @@ Personalisering har kompletterats med 296 poster och fyra befintliga formulering
 Skyddsinställningar har kompletterats med 213 svenska poster, inklusive säker start, USB, fjärrinloggning och krypterade konton. Befintliga 236 poster har kontrollerats strukturellt. Se work/protection/.
 
 Mailmans katalog har 200 nya svenska poster, inklusive läsvy, skräppost, avsändargranskning och kortkommandon. Se work/mailman/.
+
+Diskar har 270 nya svenska poster för bland annat partitioner, diskavbildningar och kryptering. Se work/disks/.
