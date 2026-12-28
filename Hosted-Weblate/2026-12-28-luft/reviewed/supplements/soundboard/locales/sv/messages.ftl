@@ -11,8 +11,8 @@ board-remove = Radera tavla
 board-remove-title = Vill du radera { $name }?
 board-remove-detail =
     { $count ->
-        [one] Dess { $count } ljud följer med.
-       *[other] Dess { $count } ljud följer med.
+        [one] Dess { $count } ljud raderas också.
+       *[other] Dess { $count } ljud raderas också.
     }
 board-name = Tavlans namn
 board-file-kind = Soundboard-tavla
@@ -89,19 +89,19 @@ editor-picture-choose = Välj bild…
 editor-picture-kind = Bilder
 editor-color = Färg
 editor-level = Nivå
-editor-trim = Klipp till
+editor-trim = Trimma
 editor-trim-start = Ljudets början
 editor-trim-end = Ljudets slut
 editor-preview = Lyssna
 editor-loop = Upprepa
 editor-loop-detail = Spelas upp tills du trycker igen
 editor-stop-others = Stoppa andra ljud
-editor-trigger = Kortkommando spelar upp
+editor-trigger = Kortkommandot spelar upp
 editor-trigger-press = Vid tryck
-editor-trigger-hold = Medan tangenten hålls ned
+editor-trigger-hold = Medan det hålls nedtryckt
 editor-hotkey = Kortkommando
 editor-hotkey-none = Inte angivet
 editor-hotkey-change = Ändra…
-editor-hotkey-unavailable = Skrivbordet saknar globala kortkommandon
+editor-hotkey-unavailable = Det här skrivbordet har inga globala kortkommandon
 editor-save = Spara
 editor-cancel = Avbryt
