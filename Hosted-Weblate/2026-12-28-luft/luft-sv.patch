@@ -4729,7 +4729,7 @@ diff --git a/apps/store/mailman/locales/sv/mailman.ftl b/apps/store/mailman/loca
 +mailman-done-moved-folder = Flyttad till mapp
 +mailman-done-snoozed = Tillbaka { $when }
 +mailman-done-approved = { $address } kan nå din inkorg
-+mailman-done-screened-out = { $address } är blockerad
++mailman-done-screened-out = { $address } avvisas
 +mailman-unsubscribe-in-browser = Slutför avregistreringen i webbläsaren
 +mailman-unsubscribed = Avregistrerad från e-post från { $sender }
 +
@@ -4740,7 +4740,7 @@ diff --git a/apps/store/mailman/locales/sv/mailman.ftl b/apps/store/mailman/loca
 +mailman-reader-save = Spara…
 +mailman-reader-to = till { $recipients }
 +mailman-reader-me = mig
-+mailman-reader-undisclosed = till hemliga mottagare
++mailman-reader-undisclosed = till ej angivna mottagare
 +mailman-reader-continue = Fortsätt skriva
 +mailman-reader-reply = Svara
 +mailman-reader-reply-tooltip = Svara (R)
@@ -4808,7 +4808,7 @@ diff --git a/apps/store/mailman/locales/sv/mailman.ftl b/apps/store/mailman/loca
 +mailman-command-archive = Arkivera
 +mailman-command-delete = Radera
 +mailman-command-later = Senare…
-+mailman-command-star = Stjärnmarkera eller ta bort stjärna
++mailman-command-star = Stjärnmarkera eller ta bort stjärnmarkering
 +mailman-command-unread = Markera som oläst
 +mailman-command-read = Markera som läst
 +mailman-command-reply = Svara
@@ -4863,7 +4863,7 @@ diff --git a/apps/store/mailman/locales/sv/compose.ftl b/apps/store/mailman/loca
 +mailman-compose-to = Till
 +mailman-compose-cc = Kopia
 +mailman-compose-bcc = Hemlig kopia
-+mailman-compose-copies = Kopia Hemlig kopia
++mailman-compose-copies = Kopia / Hemlig kopia
 +mailman-compose-copies-tooltip = Ctrl+Skift+C
 +mailman-compose-subject = Ämne
 +mailman-compose-message = Meddelande
@@ -4880,7 +4880,7 @@ diff --git a/apps/store/mailman/locales/sv/compose.ftl b/apps/store/mailman/loca
 +mailman-compose-address-placeholder = Adress att skicka från
 +mailman-compose-wildcard-placeholder = namn{ $domain }
 +mailman-compose-any-address = Valfri adress på { $domain }
-+mailman-compose-another-address = Annan adress …
++mailman-compose-another-address = Annan adress…
 +mailman-compose-may-be-refused = Din e-postserver kanske inte låter dig skicka från den här adressen
 +
 +## Formatting and links
@@ -4902,8 +4902,8 @@ diff --git a/apps/store/mailman/locales/sv/compose.ftl b/apps/store/mailman/loca
 +mailman-compose-send-later = Skicka senare
 +mailman-compose-remind = Påminn mig
 +mailman-compose-remind-hint = Visa igen om ingen svarar
-+mailman-compose-attach = Bifoga filer …
-+mailman-compose-discard = Kasta
++mailman-compose-attach = Bifoga filer…
++mailman-compose-discard = Förkasta
 +mailman-compose-templates = Mallar
 +mailman-compose-templates-empty = Spara ett meddelande du ofta skriver och infoga det här.
 +mailman-compose-save-template = Spara detta som mall
@@ -5055,20 +5055,20 @@ diff --git a/apps/store/mailman/locales/sv/settings.ftl b/apps/store/mailman/loc
 +mailman-settings-title = Inställningar
 +mailman-settings-done = Klar
 +mailman-settings-accounts = Konton
-+mailman-settings-add-account = Lägg till ett konto …
++mailman-settings-add-account = Lägg till ett konto…
 +mailman-settings-add-account-description = Gmail, Fastmail, iCloud eller valfri IMAP- eller JMAP-server
 +mailman-settings-inbox = Inkorg
 +mailman-settings-screener = Avsändargranskning
 +mailman-settings-screener-description = Nya avsändare får vänta tills du släpper in dem
 +mailman-settings-bundles = Grupper
 +mailman-settings-bundles-description = Nyhetsbrev, kvitton och uppdateringar sammanfattas ovanför inkorgen
-+mailman-settings-writing = Skriva
++mailman-settings-writing = Skrivning
 +mailman-settings-undo = Tid för att ångra sändning
 +mailman-settings-seconds = { $seconds } s
-+mailman-settings-reading = Läsa
++mailman-settings-reading = Läsning
 +mailman-settings-dark-mail = Mörklägg ljusa meddelanden
 +mailman-settings-dark-mail-description = Även formgivna nyhetsbrev följer det mörka temat
-+mailman-settings-notifications = Aviseringar
++mailman-settings-notifications = Notiser
 +mailman-settings-notifications-description = För ny e-post från personer du känner
 +mailman-settings-templates = Mallar
 +mailman-settings-delete-template = Ta bort { $name }
@@ -5087,7 +5087,7 @@ diff --git a/apps/store/mailman/locales/sv/settings.ftl b/apps/store/mailman/loc
 +
 +mailman-identities = Adresser du skickar från
 +mailman-identities-default = Används som standard
-+mailman-identities-add = Lägg till en adress …
++mailman-identities-add = Lägg till en adress…
 +mailman-identity-add-title = Lägg till en adress
 +mailman-identity-name = Namn
 +mailman-identity-address = Adress
@@ -5129,7 +5129,7 @@ diff --git a/apps/store/mailman/locales/sv/settings.ftl b/apps/store/mailman/loc
 +mailman-add-continue = Fortsätt
 +mailman-add-continue-google = Fortsätt med Google
 +mailman-add-add = Lägg till konto
-+mailman-add-ready = { $email } är klart
++mailman-add-ready = Kontot { $email } är klart
 +mailman-add-unencrypted-title = Ansluta utan kryptering?
 +mailman-add-unencrypted-description = Ditt lösenord och dina meddelanden skulle nå { $server } i klartext och kunna läsas av alla längs nätverksvägen. Fortsätt bara med en server och ett nätverk som du litar på.
 +mailman-add-unencrypted-action = Anslut utan kryptering
