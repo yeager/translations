@@ -31,3 +31,5 @@ Schelf CLI har 289 manuellt granskade poster. Se work/schelf-cli/. Märkning fö
 Personalisering har kompletterats med 296 poster och fyra befintliga formuleringar har korrigerats. Schelf och nya poster följer Lufts term notis. Övriga befintliga poster är strukturellt kontrollerade.
 
 Skyddsinställningar har kompletterats med 213 svenska poster, inklusive säker start, USB, fjärrinloggning och krypterade konton. Befintliga 236 poster har kontrollerats strukturellt. Se work/protection/.
+
+Mailmans katalog har 200 nya svenska poster, inklusive läsvy, skräppost, avsändargranskning och kortkommandon. Se work/mailman/.
