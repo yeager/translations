@@ -76,3 +76,4 @@ PostGIS Manual: fem språkförbättringar uppdaterade och exakt återlästa. Ytt
 
 PostGIS Manual: ytterligare 35 linjesträngstexter uppdaterades och återlästes exakt. Fem tidigare språkposter och tre idiomposter verifierades också. En idiompost var redan likalydande. XML-taggar i dessa deltan jämfördes och msgfmt/l10n-lint gav 0 fel.
 PostGIS Manual: 35 linjesträngstexter och fyra texter om snäppning och omslutande rektanglar uppdaterade och exakt återlästa. XML-markup jämförd. Källans utgångna poster uteslöts.
+PostGIS Manual: åtta ytterligare markup- och grammatikrättningar skickades och återlästes exakt. SQL-typnamn i varname bevarades.
