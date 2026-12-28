@@ -69,3 +69,7 @@ Manifestet täcker samtliga källfiler med saknade svenska nycklar i den granska
 En direkt användbar patch för 77 källfiler finns i luft-sv.patch. Den har kontrollerats med git apply --check mot a5981628ad0d22f69dc07c21697a50172cb31b70. export-patch.py skapar om patchen från de granskade katalogerna. Den är inte inskickad till Lufts källkodsförråd.
 
 Tre ytterligare Terrarium-poster har sparats och verifierats i Babblebird. Sidans källtexter kan skilja sig från källkodsrevisionen. Kontrollera därför källtext och sökväg för varje post före publicering.
+
+Alla 78 engelska Fluent-filer i källrevisionen ingår nu i kontrollen, totalt 9 367 poster. Källrevisionens HEAD verifierades mot GitHub. Granskningen av befintlig svenska hittade två attributavvikelser i WireGuard, redan korrigerade, och fyra texter där hänvisningen till NVIDIA hade fallit bort eller ändrats. Dessa har korrigerats. Enterprise för nätverkssäkerhet har återgetts som Företag. Se work/system/corrections.ftl och work/connections/corrections.ftl.
+
+audit-source.py redovisar ursprungliga källfilers saknade nycklar, identiska texter och strukturella avvikelser i qa/source-audit/. Identiska texter kan vara korrekta namn, tangentbeteckningar eller tekniska termer. Den fullständiga semantiska radgranskningen av tidigare översättningar återstår. Kontrollen av svensk FOSS-terminologi använder den lokala termlistan och Lufts TBX; ett separat kommando med namnet swedish-foss-terminology kunde inte hittas. Hunspell kördes med sv_SE. Lint- och svlang-varningar kräver fortsatt bedömning.

@@ -441,6 +441,15 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  
  ## Network: shared words
  
+@@ -33,7 +33,7 @@
+ settings-network-security-wep = WEP
+ settings-network-security-psk = WPA2-Personal
+ settings-network-security-sae = WPA3-Personal
+-settings-network-security-enterprise = Enterprise
++settings-network-security-enterprise = Företag
+ 
+ ## Network: signal and radio details
+ 
 @@ -41,6 +41,8 @@
  settings-network-signal-good = Bra
  settings-network-signal-fair = Godtagbar
@@ -10874,7 +10883,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  
  ## Login screen
  
-@@ -102,11 +134,15 @@
+@@ -102,14 +134,18 @@
  settings-login-automatic = Automatisk inloggning
  settings-login-automatic-description = Loggar in utan lösenord vid start
  settings-login-automatic-off = Av
@@ -10889,7 +10898,20 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-updates-building = Bygger dina systempaket
  settings-updates-rolling-back = Förbereder den tidigare versionen
  settings-updates-switching-nvidia = Hämtar NVIDIA:s drivrutin
- settings-updates-switching-standard = Hämtar standardavbildningen
+-settings-updates-switching-standard = Hämtar standardavbildningen
++settings-updates-switching-standard = Hämtar Luft utan NVIDIA:s drivrutin
+ settings-updates-up-to-date = Systemet är uppdaterat
+ settings-updates-version = Version { $version }
+ settings-updates-version-new = En ny version
+@@ -117,7 +153,7 @@
+ settings-updates-returning = Redo att gå tillbaka till version { $version }
+ settings-updates-returning-unversioned = Redo att gå tillbaka till den tidigare versionen
+ settings-updates-nvidia-ready = NVIDIA:s drivrutin är klar
+-settings-updates-standard-ready = Standardavbildningen är klar
++settings-updates-standard-ready = Versionen av Luft utan NVIDIA:s drivrutin är klar
+ settings-updates-version-available = Version { $version } är tillgänglig
+ settings-updates-version-available-new = En ny version är tillgänglig
+ settings-updates-version-staged = Version { $version } är redo att installeras
 @@ -128,11 +164,12 @@
  settings-updates-check = Sök nu
  settings-updates-checking-button = Söker
@@ -10908,7 +10930,12 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-updates-look = Sök efter uppdateringar
  settings-updates-schedule-daily = Varje dag
  settings-updates-schedule-weekly = Varje vecka
-@@ -162,9 +199,42 @@
+@@ -158,13 +195,46 @@
+ settings-updates-notes-title = Nyheter i version { $version }
+ settings-updates-notes-title-new = Nyheter i den nya versionen
+ settings-updates-variant-nvidia = Använd NVIDIA:s drivrutin
+-settings-updates-variant-standard = Byt till standardavbildningen
++settings-updates-variant-standard = Ta bort NVIDIA:s drivrutin
  settings-updates-variant-nvidia-reason = Full fart från ditt NVIDIA-grafikkort
  settings-updates-variant-standard-reason = Mindre, eftersom datorn inte har något NVIDIA-grafikkort
  settings-updates-switch = Byt
@@ -10964,10 +10991,15 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-about-other-system = Ta bort det för att ge dess { $size } till Luft
  settings-about-remove = Ta bort
  settings-about-software = Programvara
-@@ -199,6 +272,25 @@
+@@ -195,9 +268,28 @@
+ settings-about-problem-emergency = { $when }. Datorn var tvungen att starta om utan att vänta på appar.
+ settings-about-problem-help = Det här kan hjälpa
+ settings-about-problem-what = Vad som hände
+-settings-about-problem-log = Hela kärnloggen från den sessionen finns kvar i systemjournalen. Om du kör nvidia-bug-report.sh som administratör samlas den in till en felrapport för drivrutinen.
++settings-about-problem-log = Luft sparar hela loggen från den sessionen om du vill rapportera problemet till NVIDIA.
  settings-about-problem-firmware = Starta om till firmwareinställningar
  settings-about-done = Klar
- 
++
 +## Managed by an organization
 +
 +settings-about-managed = Hanteras av { $organization }
@@ -10986,10 +11018,9 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-about-leave = Lämna { $organization }
 +settings-about-leave-choose = Välj filen som { $organization } gav dig för att lämna organisationen
 +settings-about-leave-files = Filer för utträde ur organisationen
-+
+ 
  ## Language & Region
  
- settings-region-language = Språk
 @@ -206,12 +298,18 @@
  settings-region-language-next-sign-in = Appar som redan är öppna byter när de startas om, inloggningsskärmen när du loggar ut
  settings-region-formats-language = Samma som språket
@@ -11437,6 +11468,15 @@ diff --git a/apps/system/terrarium/desktop/locales/sv/desktop.ftl b/apps/system/
 +terrarium-disc-images = Skivavbilder
 +terrarium-disc-not-local = Välj en skivavbild på den här datorn.
 +terrarium-starting = Terrarium startar fortfarande.
+diff --git a/packages/system/trust/locales/sv/trust.ftl b/packages/system/trust/locales/sv/trust.ftl
+--- a/packages/system/trust/locales/sv/trust.ftl
++++ b/packages/system/trust/locales/sv/trust.ftl
+@@ -1,3 +1,5 @@
++## Errors from the security service
++
+ trust-not-authorized = Administratörsbehörighet krävs för att ändra det här
+ trust-unavailable = Enhetssäkerhet är inte tillgängligt på den här datorn
+ trust-wrong-key = Nyckeln låste inte upp disken
 diff --git a/extensions/visualizer/locales/sv/visualizer.ftl b/extensions/visualizer/locales/sv/visualizer.ftl
 --- a/extensions/visualizer/locales/sv/visualizer.ftl
 +++ b/extensions/visualizer/locales/sv/visualizer.ftl

@@ -33,7 +33,7 @@ settings-network-security-owe = Förbättrat öppet
 settings-network-security-wep = WEP
 settings-network-security-psk = WPA2-Personal
 settings-network-security-sae = WPA3-Personal
-settings-network-security-enterprise = Enterprise
+settings-network-security-enterprise = Företag
 
 ## Network: signal and radio details
 
