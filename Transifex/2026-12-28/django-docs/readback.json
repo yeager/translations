@@ -22642,5 +22642,869 @@
     "readback": {
       "other": "Om du har en bunden :class:`Form`-instans och vill ändra dess data, eller vill binda en obunden :class:`Form`-instans till data, skapar du en ny :class:`Form`-instans. Det går inte att ändra data i en :class:`Form`-instans. När en :class:`Form`-instans har skapats bör du betrakta dess data som oföränderliga, oavsett om den har data eller inte."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8a4065f1cf1308e503f78d47975da673:l:sv",
+    "source": {
+      "other": "Implement a ``clean()`` method on your ``Form`` when you must add custom validation for fields that are interdependent. See :ref:`validating-fields-with-clean` for example usage."
+    },
+    "old": {
+      "other": "Implementera en ``clean()``-metod på din ``Form`` när du måste lägga till anpassad validering för fält som är beroende av varandra. Se :ref:`validating-fields-with-clean` för exempel på användning."
+    },
+    "readback": {
+      "other": "Implementera en ``clean()``-metod i ditt ``Form`` när du behöver lägga till anpassad validering för fält som är beroende av varandra. Se :ref:`validating-fields-with-clean` för ett exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:948222af33204d9282a5138e9d6fbefa:l:sv",
+    "source": {
+      "other": "In this dictionary, the keys are the field names, and the values are lists of strings representing the error messages. The error messages are stored in lists because a field can have multiple error messages."
+    },
+    "old": {
+      "other": "I den här ordlistan är nycklarna fältnamnen och värdena listor med strängar som representerar felmeddelandena. Felmeddelandena lagras i listor eftersom ett fält kan ha flera felmeddelanden."
+    },
+    "readback": {
+      "other": "I den här ordboken är nycklarna fältnamnen och värdena listor med strängar som representerar felmeddelandena. Felmeddelandena lagras i listor eftersom ett fält kan ha flera felmeddelanden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9006f04d096575dc2acb6c9d1a3406c4:l:sv",
+    "source": {
+      "other": "Use this method anytime you need to identify an error by its ``code``. This enables things like rewriting the error's message or writing custom logic in a view when a given error is present. It can also be used to serialize the errors in a custom format (e.g. XML); for instance, :meth:`~Form.errors.as_json` relies on ``as_data()``."
+    },
+    "old": {
+      "other": "Använd denna metod när du behöver identifiera ett fel med dess ``code``. Detta möjliggör exempelvis att skriva om felmeddelandet eller skriva anpassad logik i en vy när ett visst fel finns. Den kan också användas för att serialisera felen i ett anpassat format (t.ex. XML); :meth:`~Form.errors.as_json` förlitar sig till exempel på ``as_data()``."
+    },
+    "readback": {
+      "other": "Använd den här metoden när du behöver identifiera ett fel med dess ``code``. Det gör att du till exempel kan skriva om felmeddelandet eller lägga till anpassad logik i en vy när ett visst fel förekommer. Metoden kan också användas för att serialisera felen i ett anpassat format (till exempel XML). :meth:`~Form.errors.as_json` använder till exempel ``as_data()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bfa75fe9588005f7c64e919d55c774ac:l:sv",
+    "source": {
+      "other": "The need for the ``as_data()`` method is due to backwards compatibility. Previously ``ValidationError`` instances were lost as soon as their **rendered** error messages were added to the ``Form.errors`` dictionary. Ideally ``Form.errors`` would have stored ``ValidationError`` instances and methods with an ``as_`` prefix could render them, but it had to be done the other way around in order not to break code that expects rendered error messages in ``Form.errors``."
+    },
+    "old": {
+      "other": "Behovet av metoden ``as_data()`` beror på bakåtkompatibilitet. Tidigare förlorades ``ValidationError``-instanser så snart deras **renderade** felmeddelanden lades till i ``Form.errors``-ordlistan. Helst skulle ``Form.errors`` ha lagrat ``ValidationError``-instanser och metoder med ett ``as_``-prefix skulle kunna rendera dem, men det måste göras tvärtom för att inte bryta kod som förväntar sig renderade felmeddelanden i ``Form.errors``."
+    },
+    "readback": {
+      "other": "Metoden ``as_data()`` behövs för bakåtkompatibilitet. Tidigare gick informationen i ``ValidationError``-instanserna förlorad så snart deras **renderade** felmeddelanden lades till i ordboken ``Form.errors``. Helst skulle ``Form.errors`` ha lagrat ``ValidationError``-instanser och metoder med prefixet ``as_`` kunnat rendera dem. Det behövde dock göras tvärtom för att inte bryta kod som förväntar sig renderade felmeddelanden i ``Form.errors``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5f940ecfe896c3eba7354e87b7a34cb9:l:sv",
+    "source": {
+      "other": "By default, ``as_json()`` does not escape its output. If you are using it for something like AJAX requests to a form view where the client interprets the response and inserts errors into the page, you'll want to be sure to escape the results on the client-side to avoid the possibility of a cross-site scripting attack. You can do this in JavaScript with ``element.textContent = errorText`` or with jQuery's ``$(el).text(errorText)`` (rather than its ``.html()`` function)."
+    },
+    "old": {
+      "other": "Som standard escapar inte ``as_json()`` sin utdata. Om du använder den för något som AJAX-förfrågningar till en formulärvy där klienten tolkar svaret och infogar fel på sidan, vill du vara säker på att escapa resultaten på klientsidan för att undvika risken för en cross-site scripting-attack. Du kan göra detta i JavaScript med ``element.textContent = errorText`` eller med jQuerys ``$(el).text(errorText)`` (snarare än dess ``.html()``-funktion)."
+    },
+    "readback": {
+      "other": "Som standard specialkodas inte utdata från ``as_json()``. Om du till exempel använder metoden för AJAX-begäranden till en formulärvy där klienten tolkar svaret och infogar felmeddelanden på sidan bör du specialkoda resultatet på klientsidan för att undvika risken för skriptinjektion mellan webbplatser. Det kan du göra i JavaScript med ``element.textContent = errorText`` eller med jQuerys ``$(el).text(errorText)`` i stället för dess ``.html()``-funktion."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5b25ba78e18db0fd32d9244b8c8de176:l:sv",
+    "source": {
+      "other": "If for some reason you don't want to use client-side escaping, you can also set ``escape_html=True`` and error messages will be escaped so you can use them directly in HTML."
+    },
+    "old": {
+      "other": "Om du av någon anledning inte vill använda escaping på klientsidan kan du också ställa in ``escape_html=True`` och felmeddelanden kommer att escapas så att du kan använda dem direkt i HTML."
+    },
+    "readback": {
+      "other": "Om du av någon anledning inte vill specialkoda på klientsidan kan du sätta ``escape_html=True``. Då specialkodas felmeddelandena så att du kan använda dem direkt i HTML."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:355a79c7914671f75a547622ad9d6e4e:l:sv",
+    "source": {
+      "other": "The ``field`` argument is the name of the field to which the errors should be added. If its value is ``None`` the error will be treated as a non-field error as returned by :meth:`Form.non_field_errors() <django.forms.Form.non_field_errors>`."
+    },
+    "old": {
+      "other": "Argumentet ``field`` är namnet på det fält som felen ska läggas till i. Om dess värde är ``None`` kommer felet att behandlas som ett icke-fältfel som returneras av :meth:`Form.non_field_errors() <django.forms.Form.non_field_errors>`."
+    },
+    "readback": {
+      "other": "Argumentet ``field`` är namnet på det fält som felen ska läggas till för. Om värdet är ``None`` behandlas felet som ett fel utan fältanknytning, av det slag som returneras av :meth:`Form.non_field_errors() <django.forms.Form.non_field_errors>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f0477dffaf206aae1e27850f7573726f:l:sv",
+    "source": {
+      "other": "This method returns a boolean designating whether a field has an error with a specific error ``code``. If ``code`` is ``None``, it will return ``True`` if the field contains any errors at all."
+    },
+    "old": {
+      "other": "Denna metod returnerar ett booleskt värde som anger om ett fält har ett fel med en viss ``code``. Om ``code`` är ``None`` returneras ``True`` om fältet har något fel alls."
+    },
+    "readback": {
+      "other": "Den här metoden returnerar ett booleskt värde som anger om ett fält har ett fel med en viss felkod (``code``). Om ``code`` är ``None`` returneras ``True`` om fältet har något fel alls."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c9d58ca93e1dc7a16019159b47201d4a:l:sv",
+    "source": {
+      "other": "Initial form values"
+    },
+    "old": {
+      "other": "Initiala formvärden"
+    },
+    "readback": {
+      "other": "Formulärens startvärden"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de3908b4d87006a88d4af32ecbca2d61:l:sv",
+    "source": {
+      "other": "Returns the initial data for a form field. It retrieves the data from :attr:`Form.initial` if present, otherwise trying :attr:`Field.initial`. Callable values are evaluated."
+    },
+    "old": {
+      "other": "Returnerar de initiala uppgifterna för ett formulärfält. Den hämtar data från :attr:`Form.initial` om den finns, annars försöker den :attr:`Field.initial`. Kallbara värden utvärderas."
+    },
+    "readback": {
+      "other": "Returnerar startvärdena för ett formulärfält. Metoden hämtar data från :attr:`Form.initial` om de finns där, annars försöker den med :attr:`Field.initial`. Anropbara värden utvärderas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:50c5b01ae6733deae52665769f4de399:l:sv",
+    "source": {
+      "other": "Use the ``has_changed()`` method on your ``Form`` when you need to check if the form data has been changed from the initial data."
+    },
+    "old": {
+      "other": "Använd metoden ``has_changed()`` på ditt ``Form`` när du behöver kontrollera om formulärdata har ändrats från de ursprungliga data."
+    },
+    "readback": {
+      "other": "Använd metoden ``has_changed()`` på ditt ``Form`` när du behöver kontrollera om formulärdata har ändrats från de ursprungliga uppgifterna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f8819f9eaca5636b5edaca102e62010a:l:sv",
+    "source": {
+      "other": "When the form is submitted, we reconstruct it and provide the original data so that the comparison can be done:"
+    },
+    "old": {
+      "other": "När formuläret skickas in rekonstruerar vi det och tillhandahåller originaldata så att jämförelsen kan göras:"
+    },
+    "readback": {
+      "other": "När formuläret skickas in återskapar vi det och tillhandahåller originaldata så att jämförelsen kan göras:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4fadbc4da775f6439f349e4eacd53a60:l:sv",
+    "source": {
+      "other": "Accessing the fields from the form"
+    },
+    "old": {
+      "other": "Åtkomst till fälten från formuläret"
+    },
+    "readback": {
+      "other": "Åtkomst till formulärets fält"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3f314faad02bea359b80b7997688bb77:l:sv",
+    "source": {
+      "other": "You can alter the field and :class:`.BoundField` of :class:`Form` instance to change the way it is presented in the form:"
+    },
+    "old": {
+      "other": "Du kan ändra fältet och :class:`.BoundField` i :class:`Form`-instansen för att ändra hur det presenteras i formuläret:"
+    },
+    "readback": {
+      "other": "Du kan ändra fältet och :class:`.BoundField` i en :class:`Form`-instans för att ändra hur det visas i formuläret:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:89b6caf5f3c10c16e775ebdcccd99c05:l:sv",
+    "source": {
+      "other": "Accessing \"clean\" data"
+    },
+    "old": {
+      "other": "Tillgång till \"rena\" data"
+    },
+    "readback": {
+      "other": "Åtkomst till ”rensade” data"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0b268ab04046fe9986f3d00c39e42f82:l:sv",
+    "source": {
+      "other": "Each field in a :class:`Form` class is responsible not only for validating data, but also for \"cleaning\" it -- normalizing it to a consistent format. This is a nice feature, because it allows data for a particular field to be input in a variety of ways, always resulting in consistent output."
+    },
+    "old": {
+      "other": "Varje fält i en :class:`Form`-klass ansvarar inte bara för att validera data utan också för att \"rensa\" dem - normalisera dem till ett enhetligt format. Det här är en bra funktion eftersom det gör att data för ett visst fält kan matas in på många olika sätt och alltid resultera i ett enhetligt resultat."
+    },
+    "readback": {
+      "other": "Varje fält i en :class:`Form`-klass ansvarar både för att validera data och för att ”rensa” dem, det vill säga normalisera dem till ett enhetligt format. Det gör att data för ett visst fält kan matas in på olika sätt och ändå alltid ge ett enhetligt resultat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:518eba29046fdea928cd478f095ba264:l:sv",
+    "source": {
+      "other": "For example, :class:`~django.forms.DateField` normalizes input into a Python ``datetime.date`` object. Regardless of whether you pass it a string in the format ``'1994-07-15'``, a ``datetime.date`` object, or a number of other formats, ``DateField`` will always normalize it to a ``datetime.date`` object as long as it's valid."
+    },
+    "old": {
+      "other": "Till exempel: normaliserar :class:`~django.forms.DateField` indata till ett Python-objekt av typen ``datetime.date``. Oavsett om du skickar en sträng i formatet ``'1994-07-15'``, ett ``datetime.date``-objekt eller ett antal andra format, kommer ``DateField`` alltid att normalisera det till ett ``datetime.date``-objekt så länge det är giltigt."
+    },
+    "readback": {
+      "other": "Till exempel normaliserar :class:`~django.forms.DateField` indata till ett Python-objekt av typen ``datetime.date``. Oavsett om du skickar en sträng i formatet ``'1994-07-15'``, ett ``datetime.date``-objekt eller något av flera andra format normaliserar ``DateField`` det alltid till ett ``datetime.date``-objekt, förutsatt att värdet är giltigt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7210e9032f9ff208b83749859da1ebb4:l:sv",
+    "source": {
+      "other": "Once you've created a :class:`~Form` instance with a set of data and validated it, you can access the clean data via its ``cleaned_data`` attribute:"
+    },
+    "old": {
+      "other": "När du har skapat en :class:`~Form`-instans med en uppsättning data och validerat den, kan du komma åt de rena data via dess ``cleaned_data``-attribut:"
+    },
+    "readback": {
+      "other": "När du har skapat en :class:`~Form`-instans med en uppsättning data och validerat dem kan du komma åt de rensade uppgifterna via attributet ``cleaned_data``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5111f7a929b576f372ac158d23b0d0e7:l:sv",
+    "source": {
+      "other": "Note that any text-based field -- such as ``CharField`` or ``EmailField`` -- always cleans the input into a string. We'll cover the encoding implications later in this document."
+    },
+    "old": {
+      "other": "Observera att alla textbaserade fält - t.ex. ``CharField`` eller ``EmailField`` - alltid omvandlar inmatningen till en sträng. Vi kommer att täcka kodningsimplikationerna senare i detta dokument."
+    },
+    "readback": {
+      "other": "Observera att alla textbaserade fält, till exempel ``CharField`` och ``EmailField``, alltid omvandlar indata till en sträng. Vi tar upp konsekvenserna för teckenkodningen senare i dokumentet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4b234d3cf46e737e972465643676ed3b:l:sv",
+    "source": {
+      "other": "``cleaned_data`` will always *only* contain a key for fields defined in the ``Form``, even if you pass extra data when you define the ``Form``. In this example, we pass a bunch of extra fields to the ``ContactForm`` constructor, but ``cleaned_data`` contains only the form's fields:"
+    },
+    "old": {
+      "other": "``cleaned_data`` kommer alltid *bara* att innehålla en nyckel för fält som definieras i ``Form``, även om du skickar extra data när du definierar ``Form``. I det här exemplet skickar vi en massa extra fält till konstruktören ``ContactForm``, men ``cleaned_data`` innehåller bara formulärets fält:"
+    },
+    "readback": {
+      "other": "``cleaned_data`` innehåller alltid *bara* nycklar för fält som definierats i ``Form``, även om du skickar extra data när du definierar ``Form``. I det här exemplet skickar vi flera extra fält till konstruktören för ``ContactForm``, men ``cleaned_data`` innehåller bara formulärets fält:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6c869c6018e1a1d8d316be23f79a271:l:sv",
+    "source": {
+      "other": "Outputting forms as HTML"
+    },
+    "old": {
+      "other": "Utmatning av formulär som HTML"
+    },
+    "readback": {
+      "other": "Utmatning av formulär som HTML"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a22368d1995061ddcb171116265ab314:l:sv",
+    "source": {
+      "other": "The second task of a ``Form`` object is to render itself as HTML. To do so, ``print`` it:"
+    },
+    "old": {
+      "other": "Den andra uppgiften för ett ``Form``-objekt är att återge sig självt som HTML. För att göra det använder du ``print``:"
+    },
+    "readback": {
+      "other": "Den andra uppgiften för ett ``Form``-objekt är att återge sig självt som HTML. Det gör du genom att använda ``print`` på det:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a82d176f45f6efa3d2ea549714f958a0:l:sv",
+    "source": {
+      "other": "Each field type has a default HTML representation. ``CharField`` is represented by an ``<input type=\"text\">`` and ``EmailField`` by an ``<input type=\"email\">``. ``BooleanField(null=False)`` is represented by an ``<input type=\"checkbox\">``. Note these are merely sensible defaults; you can specify which HTML to use for a given field by using widgets, which we'll explain shortly."
+    },
+    "old": {
+      "other": "Varje fälttyp har en standard HTML-representation. ``CharField`` representeras av en ``<input type=\"text\">`` och ``EmailField`` av en ``<input type=\"email\">``. ``BooleanField(null=False)`` representeras av en ``<input type=\"checkbox\">``. Observera att detta bara är förnuftiga standardvärden; du kan ange vilken HTML som ska användas för ett visst fält genom att använda widgets, som vi förklarar strax."
+    },
+    "readback": {
+      "other": "Varje fälttyp har en standardrepresentation i HTML. ``CharField`` representeras av en ``<input type=\"text\">`` och ``EmailField`` av en ``<input type=\"email\">``. ``BooleanField(null=False)`` representeras av en ``<input type=\"checkbox\">``. Det här är bara lämpliga standardvärden. Du kan ange vilken HTML som ska användas för ett visst fält med hjälp av komponenter (widgets), som vi snart förklarar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:198f6f63a867b922efd838a61b7e51ef:l:sv",
+    "source": {
+      "other": "Although ``<div>`` output is the default output style when you ``print`` a form you can customize the output by using your own form template which can be set site-wide, per-form, or per-instance. See :ref:`reusable-form-templates`."
+    },
+    "old": {
+      "other": "Även om ``<div>`` är standardutmatningsstilen när du ``skriver ut`` ett formulär kan du anpassa utmatningen genom att använda din egen formulärmall som kan ställas in för hela webbplatsen, per formulär eller per instans. Se :ref:`reusable-form-templates`."
+    },
+    "readback": {
+      "other": "När du använder ``print`` på ett formulär används som standard ``<div>`` för utdata. Du kan anpassa utdata med en egen formulärmall som kan anges för hela webbplatsen, per formulär eller per instans. Se :ref:`reusable-form-templates`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c8811904749e6ec9365d857e61169b7d:l:sv",
+    "source": {
+      "other": "Default rendering"
+    },
+    "old": {
+      "other": "Standard rendering"
+    },
+    "readback": {
+      "other": "Standardrendering"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e73701cfa97d4c5711565f1898f45d22:l:sv",
+    "source": {
+      "other": "The default rendering when you ``print`` a form uses the following methods and attributes."
+    },
+    "old": {
+      "other": "Standardrenderingen när du ``printar`` ett formulär använder följande metoder och attribut."
+    },
+    "readback": {
+      "other": "Standardrenderingen när du använder ``print`` på ett formulär använder följande metoder och attribut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:860f20b8ab79a50707bbfadf6d05019d:l:sv",
+    "source": {
+      "other": "By default, a property returning the value of the renderer's :attr:`~django.forms.renderers.BaseRenderer.form_template_name`. You may set it as a string template name in order to override that for a particular form class."
+    },
+    "old": {
+      "other": "Som standard en egenskap som returnerar värdet av renderingsprogrammets :attr:`~django.forms.renderers.BaseRenderer.form_template_name`. Du kan ställa in det som ett strängmallnamn för att åsidosätta det för en viss formulärklass."
+    },
+    "readback": {
+      "other": "Som standard är det en egenskap som returnerar värdet för renderarens :attr:`~django.forms.renderers.BaseRenderer.form_template_name`. Du kan ange ett mallnamn som sträng för att åsidosätta värdet för en viss formulärklass."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e4006134b3fbc311198d5a9a2ee45a41:l:sv",
+    "source": {
+      "other": "Return the template context for rendering the form."
+    },
+    "old": {
+      "other": "Returnerar mallkontexten för rendering av formuläret."
+    },
+    "readback": {
+      "other": "Returnerar mallkontexten för rendering av formuläret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1df337e37564fedbbcc1f37ca68ee5f9:l:sv",
+    "source": {
+      "other": "The template used to render a field's ``<label>``, used when calling :meth:`BoundField.label_tag`/:meth:`~BoundField.legend_tag`. Can be changed per form by overriding this attribute or more generally by overriding the default template, see also :ref:`overriding-built-in-form-templates`."
+    },
+    "old": {
+      "other": "Den mall som används för att rendera ett fälts ``<label>``, används vid anrop av :meth:`BoundField.label_tag`/:meth:`~BoundField.legend_tag`. Kan ändras per formulär genom att åsidosätta detta attribut eller mer generellt genom att åsidosätta standardmallen, se även :ref:`overriding-built-in-form-templates`."
+    },
+    "readback": {
+      "other": "Mallen används för att återge ett fälts ``<label>`` vid anrop av :meth:`BoundField.label_tag` eller :meth:`~BoundField.legend_tag`. Du kan ändra den per formulär genom att åsidosätta attributet eller mer generellt genom att åsidosätta standardmallen. Se även :ref:`overriding-built-in-form-templates`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:02a33c43043ceb90748c6bfbbc5ee83c:l:sv",
+    "source": {
+      "other": "The recommended approach for changing form output style is to set a custom form template either site-wide, per-form, or per-instance. See :ref:`reusable-form-templates` for examples."
+    },
+    "old": {
+      "other": "Det rekommenderade tillvägagångssättet för att ändra formulärets utmatningsstil är att ange en anpassad formulärmall antingen för hela webbplatsen, per formulär eller per instans. Se :ref:`reusable-form-templates` för exempel."
+    },
+    "readback": {
+      "other": "Det rekommenderade sättet att ändra formulärets utmatningsstil är att ange en egen formulärmall för hela webbplatsen, per formulär eller per instans. Se :ref:`reusable-form-templates` för exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba51b0883794b558d841bb3352c79fb1:l:sv",
+    "source": {
+      "other": "The following helper functions are provided for backward compatibility and are a proxy to :meth:`Form.render` passing a particular ``template_name`` value."
+    },
+    "old": {
+      "other": "Följande hjälpfunktioner tillhandahålls för bakåtkompatibilitet och är en proxy till :meth:`Form.render` som skickar ett visst värde för ``template_name``."
+    },
+    "readback": {
+      "other": "Följande hjälpfunktioner finns för bakåtkompatibilitet och anropar :meth:`Form.render` med ett visst värde för ``template_name``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a8f38d6fd6662a79da57f0517b6271e0:l:sv",
+    "source": {
+      "other": "Of the framework provided templates and output styles, the default ``as_div()`` is recommended over the ``as_p()``, ``as_table()``, and ``as_ul()`` versions as the template implements ``<fieldset>`` and ``<legend>`` to group related inputs and is easier for screen reader users to navigate."
+    },
+    "old": {
+      "other": "Av de mallar och utdatastilar som tillhandahålls av ramverket rekommenderas standardmallen ``as_div()`` framför versionerna ``as_p()``, ``as_table()`` och ``as_ul()`` eftersom mallen implementerar ``<fieldset>`` och ``<legend>`` för att gruppera relaterade indata och är lättare att navigera i för skärmläsaranvändare."
+    },
+    "readback": {
+      "other": "Av ramverkets mallar och utdatastilar rekommenderas standarden ``as_div()`` framför ``as_p()``, ``as_table()`` och ``as_ul()``. Mallen använder ``<fieldset>`` och ``<legend>`` för att gruppera relaterade inmatningsfält och är lättare att navigera i med skärmläsare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c5bceaa4aa39af838d23581d0cf9e1d9:l:sv",
+    "source": {
+      "other": "``as_div()`` renders the form as a series of ``<div>`` elements, with each ``<div>`` containing one field, such as:"
+    },
+    "old": {
+      "other": "``as_div()`` renderar formuläret som en serie av ``<div>`` element, där varje ``<div>`` innehåller ett fält, t.ex:"
+    },
+    "readback": {
+      "other": "``as_div()`` återger formuläret som en serie ``<div>``-element, där varje ``<div>`` innehåller ett fält, till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:60512b6fb3e0b88e47004f8e50404d74:l:sv",
+    "source": {
+      "other": "``as_ul()`` renders the form as a series of ``<li>`` tags, with each ``<li>`` containing one field. It does *not* include the ``<ul>`` or ``</ul>``, so that you can specify any HTML attributes on the ``<ul>`` for flexibility:"
+    },
+    "old": {
+      "other": "``as_ul()`` återger formuläret som en serie ``<li>``-taggar, där varje ``<li>`` innehåller ett fält. Det innehåller *inte* ``<ul>`` eller ``</ul>``, så att du kan ange valfria HTML-attribut på ``<ul>``:"
+    },
+    "readback": {
+      "other": "``as_ul()`` återger formuläret som en serie ``<li>``-taggar, där varje ``<li>`` innehåller ett fält. Det innehåller *inte* ``<ul>`` eller ``</ul>``, så att du själv kan ange valfria HTML-attribut för ``<ul>``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8764b8827ec232840ce89ae352793f51:l:sv",
+    "source": {
+      "other": "Configuring form elements' HTML ``id`` attributes and ``<label>`` tags"
+    },
+    "old": {
+      "other": "Konfigurera HTML-attributen ``id`` och taggarna ``<label>`` för formulärelement"
+    },
+    "readback": {
+      "other": "Konfigurera HTML-attributen ``id`` och taggarna ``<label>`` för formulärelement"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2e5104a5878497dd0db472d2cb5bc2c3:l:sv",
+    "source": {
+      "other": "If ``auto_id`` is set to ``True``, then the form output *will* include ``<label>`` tags and will use the field name as its ``id`` for each form field:"
+    },
+    "old": {
+      "other": "Om ``auto_id`` är ``True`` innehåller formulärets utdata *både* ``<label>``-taggar och ett ``id`` som använder fältnamnet för varje formulärfält:"
+    },
+    "readback": {
+      "other": "Om ``auto_id`` är ``True`` innehåller formulärets utdata ``<label>``-taggar och använder fältnamnet som ``id`` för varje formulärfält:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b4487be2fff2c084b206dfb965428406:l:sv",
+    "source": {
+      "other": "By default, ``auto_id`` is set to the string ``'id_%s'``."
+    },
+    "old": {
+      "other": "Som standard är ``auto_id`` inställd på strängen ``'id_%s'``."
+    },
+    "readback": {
+      "other": "Som standard är ``auto_id`` satt till strängen ``'id_%s'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cfe6b3f03a4f095abe4b902143a92366:l:sv",
+    "source": {
+      "other": "A translatable string (defaults to a colon (``:``) in English) that will be appended after any label name when a form is rendered."
+    },
+    "old": {
+      "other": "En översättningsbar sträng (standard är ett kolon (``:``) på engelska) som läggs till efter ett etikettnamn när ett formulär renderas."
+    },
+    "readback": {
+      "other": "En översättningsbar sträng (standardvärdet är kolon, ``:``, på engelska) som läggs till efter varje etikettnamn när ett formulär återges."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c387bea48a6a4043e0b8a50014d836e9:l:sv",
+    "source": {
+      "other": ":doc:`Formsets </topics/forms/formsets>` instantiate forms with ``use_required_attribute=False`` to avoid incorrect browser validation when adding and deleting forms from a formset."
+    },
+    "old": {
+      "other": ":doc:`Formsets </topics/forms/formsets>` skapar formulär med ``use_required_attribute=False`` för att undvika felaktig webbläsarvalidering när formulär läggs till eller tas bort från en formuläruppsättning."
+    },
+    "readback": {
+      "other": ":doc:`Formuläruppsättningar </topics/forms/formsets>` skapar formulär med ``use_required_attribute=False`` för att undvika felaktig webbläsarvalidering när formulär läggs till eller tas bort från en formuläruppsättning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4bff50306fe7afccfcb03c9b08ae3d2a:l:sv",
+    "source": {
+      "other": "Specifies the :doc:`renderer </ref/forms/renderers>` to use for the form. Defaults to ``None`` which means to use the default renderer specified by the :setting:`FORM_RENDERER` setting."
+    },
+    "old": {
+      "other": "Anger den :doc:`renderare </ref/forms/renderers>` som ska användas för formuläret. Standardvärdet är ``None``, vilket innebär att standardrenderaren som anges av inställningen :setting:`FORM_RENDERER` används."
+    },
+    "readback": {
+      "other": "Anger den :doc:`renderare </ref/forms/renderers>` som ska användas för formuläret. Standardvärdet är ``None``, vilket innebär att standardrenderaren som anges av inställningen :setting:`FORM_RENDERER` används."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e25f5f1ac36e4782ea2f5643c09b3e92:l:sv",
+    "source": {
+      "other": "In the ``as_p()``, ``as_ul()`` and ``as_table()`` shortcuts, the fields are displayed in the order in which you define them in your form class. For example, in the ``ContactForm`` example, the fields are defined in the order ``subject``, ``message``, ``contact_email``, ``urgent``. To reorder the HTML output, change the order in which those fields are listed in the class."
+    },
+    "old": {
+      "other": "I genvägarna ``as_p()``, ``as_ul()`` och ``as_table()`` visas fälten i den ordning som du definierar dem i formulärklassen. I exemplet ``ContactForm`` definieras fälten till exempel i ordningen ``subject``, ``message``, ``contact_email``, ``urgent``. Om du vill ändra ordningen på HTML-utdata ändrar du ordningen i vilken dessa fält anges i klassen."
+    },
+    "readback": {
+      "other": "I genvägarna ``as_p()``, ``as_ul()`` och ``as_table()`` visas fälten i den ordning du definierar dem i formulärklassen. I exemplet ``ContactForm`` definieras fälten till exempel i ordningen ``subject``, ``message``, ``contact_email``, ``urgent``. Om du vill ändra ordningen i HTML-utdata ändrar du ordningen som fälten anges i klassen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b486e6bb7cc37022ffd954c5448aa88d:l:sv",
+    "source": {
+      "other": "If you render a bound ``Form`` object, the act of rendering will automatically run the form's validation if it hasn't already happened, and the HTML output will include the validation errors as a ``<ul class=\"errorlist\">``."
+    },
+    "old": {
+      "other": "Om du renderar ett bundet ``Form``-objekt, kommer renderingen automatiskt att köra formulärets validering om det inte redan har skett, och HTML-utmatningen kommer att innehålla valideringsfelen som en ``<ul class=\"errorlist\">``."
+    },
+    "readback": {
+      "other": "Om du renderar ett bundet ``Form``-objekt körs formulärets validering automatiskt om det inte redan har skett. HTML-utdata innehåller då valideringsfelen som en ``<ul class=\"errorlist\">``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ba39a624a626c801abf670b4438cf3c:l:sv",
+    "source": {
+      "other": "By default, forms use ``django.forms.utils.ErrorList`` to format validation errors. ``ErrorList`` is a list like object where ``initlist`` is the list of errors. In addition this class has the following attributes and methods."
+    },
+    "old": {
+      "other": "Som standard använder formulär ``django.forms.utils.ErrorList`` för att formatera valideringsfel. ``ErrorList`` är ett listliknande objekt där ``initlist`` är listan över fel. Dessutom har denna klass följande attribut och metoder."
+    },
+    "readback": {
+      "other": "Som standard använder formulär ``django.forms.utils.ErrorList`` för att formatera valideringsfel. ``ErrorList`` är ett listliknande objekt där ``initlist`` är listan över fel. Dessutom har klassen följande attribut och metoder."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fdbf918a38e5da7d119e519b116b5413:l:sv",
+    "source": {
+      "other": "An ``id`` for the field for which the errors relate. This allows an HTML ``id`` attribute to be added in the error template and is useful to associate the errors with the field. The default template uses the format ``id=\"{{ field_id }}_error\"`` and a value is provided by :meth:`.Form.add_error` using the field's :attr:`~.BoundField.auto_id`."
+    },
+    "old": {
+      "other": "Ett ``id`` för det fält som felen avser. Detta gör att ett HTML-attribut ``id`` kan läggas till i felmallen och är användbart för att associera felen med fältet. Standardmallen använder formatet ``id=\"{{ field_id }}_error\"`` och ett värde tillhandahålls av :meth:`.Form.add_error` med hjälp av fältets :attr:`~.BoundField.auto_id`."
+    },
+    "readback": {
+      "other": "Ett ``id`` för fältet som felen gäller. Det gör att ett HTML-attribut av typen ``id`` kan läggas till i felmallen och är användbart för att koppla felen till fältet. Standardmallen använder formatet ``id=\"{{ field_id }}_error\"`` och ett värde tillhandahålls av :meth:`.Form.add_error` med hjälp av fältets :attr:`~.BoundField.auto_id`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7381e8dc1603fee0c85d57ce843d2336:l:sv",
+    "source": {
+      "other": "The name of the template used when calling :meth:`.as_ul`. By default this is ``'django/forms/errors/list/ul.html'``. This template renders the errors in ``<li>`` tags with a wrapping ``<ul>`` with the CSS classes as defined by :attr:`.error_class`."
+    },
+    "old": {
+      "other": "Namnet på den mall som används vid anrop av :meth:`.as_ul`. Som standard är detta ``'django/forms/errors/list/ul.html'``. Denna mall återger felen i ``<li>`` taggar med en omslags ``<ul>`` med CSS-klasserna som definieras av :attr:`.error_class`."
+    },
+    "readback": {
+      "other": "Namnet på den mall som används vid anrop av :meth:`.as_ul`. Som standard är det ``'django/forms/errors/list/ul.html'``. Mallen återger felen i ``<li>``-taggar inuti en omslutande ``<ul>`` med de CSS-klasser som definieras av :attr:`.error_class`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a84159678f5d5ccbf7dbe750fbc8a132:l:sv",
+    "source": {
+      "other": "All arguments are optional and will default to:"
+    },
+    "old": {
+      "other": "Alla argument är valfria och kommer att användas som standard:"
+    },
+    "readback": {
+      "other": "Alla argument är valfria och har följande standardvärden:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eaf3745d267a7ad17abc23728287d10b:l:sv",
+    "source": {
+      "other": "If you'd like to customize the rendering of errors this can be achieved by overriding the :attr:`.template_name` attribute or more generally by overriding the default template, see also :ref:`overriding-built-in-form-templates`."
+    },
+    "old": {
+      "other": "Om du vill anpassa återgivningen av fel kan detta uppnås genom att åsidosätta attributet :attr:`.template_name` eller mer allmänt genom att åsidosätta standardmallen, se även :ref:`overriding-built-in-form-templates`."
+    },
+    "readback": {
+      "other": "Om du vill anpassa återgivningen av fel kan du åsidosätta attributet :attr:`.template_name` eller mer generellt åsidosätta standardmallen. Se även :ref:`overriding-built-in-form-templates`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ed01e811ab05058924b3e2ee6a1f296a:l:sv",
+    "source": {
+      "other": "The ``as_p()``, ``as_ul()``, and ``as_table()`` methods are shortcuts -- they're not the only way a form object can be displayed."
+    },
+    "old": {
+      "other": "Metoderna ``as_p()``, ``as_ul()`` och ``as_table()`` är genvägar - de är inte det enda sättet som ett formulärobjekt kan visas på."
+    },
+    "readback": {
+      "other": "Metoderna ``as_p()``, ``as_ul()`` och ``as_table()`` är genvägar. Det finns fler sätt att visa ett formulärobjekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95d5d6b1283800f131be396394648f76:l:sv",
+    "source": {
+      "other": "The field-specific output honors the form object's ``auto_id`` setting:"
+    },
+    "old": {
+      "other": "Den fältspecifika utmatningen följer formulärobjektets inställning ``auto_id``:"
+    },
+    "readback": {
+      "other": "Den fältspecifika utmatningen följer formulärobjektets inställning ``auto_id``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0080b69d37151123f3260fdfe8643a4b:l:sv",
+    "source": {
+      "other": "Returns an ``aria-describedby`` reference to associate a field with its help text and errors. Returns ``None`` if ``aria-describedby`` is set in :attr:`Widget.attrs` to preserve the user defined attribute when rendering the form."
+    },
+    "old": {
+      "other": "Returnerar en ``aria-describedby``-referens som kopplar ett fält till dess hjälptext och fel. Returnerar ``None`` om ``aria-describedby`` anges i :attr:`Widget.attrs`, så att det användardefinierade attributet bevaras när formuläret återges."
+    },
+    "readback": {
+      "other": "Returnerar en ``aria-describedby``-referens som kopplar ett fält till dess hjälptext och fel. Returnerar ``None`` om ``aria-describedby`` anges i :attr:`Widget.attrs`, så att det användardefinierade attributet bevaras när formuläret återges."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:14737f3597ba099348c5185ec17ac9d4:l:sv",
+    "source": {
+      "other": "By default, this will be the field's name prefixed by ``id_`` (\"``id_my_field``\" for the example above). You may modify the ID by setting :attr:`~django.forms.Widget.attrs` on the field's widget. For example, declaring a field like this::"
+    },
+    "old": {
+      "other": "Som standard kommer detta att vara fältets namn med prefixet ``id_`` (\"``id_my_field``\" i exemplet ovan). Du kan ändra ID genom att ställa in :attr:`~django.forms.Widget.attrs` på fältets widget. Till exempel:, om du deklarerar ett fält så här::"
+    },
+    "readback": {
+      "other": "Som standard är detta fältets namn med prefixet ``id_`` (”``id_my_field``” i exemplet ovan). Du kan ändra ID genom att ange :attr:`~django.forms.Widget.attrs` på fältets widget. Om du till exempel deklarerar ett fält så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cefad22ddf623f9af07c5cf6f4405fc8:l:sv",
+    "source": {
+      "other": "and using the template above, would render something like:"
+    },
+    "old": {
+      "other": "och med hjälp av mallen ovan, skulle rendera något liknande:"
+    },
+    "readback": {
+      "other": "och använder mallen ovan blir resultatet ungefär så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a45a318f07c4ac32ba6f01ffc86cdf95:l:sv",
+    "source": {
+      "other": "Use :attr:`BoundField.initial` to retrieve initial data for a form field. It retrieves the data from :attr:`Form.initial` if present, otherwise trying :attr:`Field.initial`. Callable values are evaluated. See :ref:`ref-forms-initial-form-values` for more examples."
+    },
+    "old": {
+      "other": "Använd :attr:`BoundField.initial` för att hämta initialdata för ett formulärfält. Den hämtar data från :attr:`Form.initial` om den finns, annars försöker den :attr:`Field.initial`. Kallbara värden utvärderas. Se :ref:`ref-forms-initial-form-values` för fler exempel."
+    },
+    "readback": {
+      "other": "Använd :attr:`BoundField.initial` för att hämta startvärden för ett formulärfält. Det hämtar data från :attr:`Form.initial` om de finns där, annars försöker det med :attr:`Field.initial`. Anropbara värden utvärderas. Se :ref:`ref-forms-initial-form-values` för fler exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a11607b3efa8c94c40616e33517b64d4:l:sv",
+    "source": {
+      "other": "The :attr:`~django.forms.Field.label` of the field. This is used in :meth:`~BoundField.label_tag`/:meth:`~BoundField.legend_tag`."
+    },
+    "old": {
+      "other": "Fältets :attr:`~django.forms.Field.label`. Detta används i :meth:`~BoundField.label_tag`/:meth:`~BoundField.legend_tag`."
+    },
+    "readback": {
+      "other": "Fältets :attr:`~django.forms.Field.label`. Det används i :meth:`~BoundField.label_tag` och :meth:`~BoundField.legend_tag`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:738f349e2d7479623320b5419408cca1:l:sv",
+    "source": {
+      "other": "Renders the field using :meth:`.BoundField.render` with default values which renders the ``BoundField``, including its label, help text and errors using the template's :attr:`~django.forms.Field.template_name` if set otherwise :attr:`~django.forms.renderers.BaseRenderer.field_template_name`"
+    },
+    "old": {
+      "other": "Renderar fältet med hjälp av :meth:`.BoundField.render` med standardvärden som renderar ``BoundField``, inklusive dess etikett, hjälptext och fel med hjälp av mallens :attr:`~django.forms.Field.template_name` om den är inställd annars :attr:`~django.forms.renderers.BaseRenderer.field_template_name`"
+    },
+    "readback": {
+      "other": "Återger fältet med :meth:`.BoundField.render` och standardvärden. Metoden återger ``BoundField``, inklusive dess etikett, hjälptext och fel, med mallens :attr:`~django.forms.Field.template_name` om det är angivet, annars :attr:`~django.forms.renderers.BaseRenderer.field_template_name`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d64a94234f500ad71808f664a9522943:l:sv",
+    "source": {
+      "other": "If you want to provide some additional classes in addition to the error and required classes that may be required, you can provide those classes as an argument:"
+    },
+    "old": {
+      "other": "Om du vill tillhandahålla ytterligare klasser utöver de fel- och required-klasser som kan krävas, kan du ange dessa klasser som ett argument:"
+    },
+    "readback": {
+      "other": "Om du vill ange ytterligare klasser utöver de fel- och obligatoriska klasser som kan behövas kan du skicka dem som argument:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e18d8b39f58b47e6ad54a4d5290ccdd9:l:sv",
+    "source": {
+      "other": "Renders a label tag for the form field using the template specified by :attr:`.Form.template_name_label`."
+    },
+    "old": {
+      "other": "Skapar en etikett för formulärfältet med hjälp av den mall som anges av :attr:`.Form.template_name_label`."
+    },
+    "readback": {
+      "other": "Återger en etikett-tagg för formulärfältet med den mall som anges av :attr:`.Form.template_name_label`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ec818c501753f00e9f503e66f772b40d:l:sv",
+    "source": {
+      "other": "``contents``: By default a concatenated string of :attr:`BoundField.label` and :attr:`Form.label_suffix` (or :attr:`Field.label_suffix`, if set). This can be overridden by the ``contents`` and ``label_suffix`` arguments."
+    },
+    "old": {
+      "other": "``contents``: Som standard en sammanfogad sträng av :attr:`BoundField.label` och :attr:`Form.label_suffix` (eller :attr:`Field.label_suffix`, om det är angivet). Detta kan åsidosättas med argumenten ``contents`` och ``label_suffix``."
+    },
+    "readback": {
+      "other": "``contents``: Som standard en sammanfogning av :attr:`BoundField.label` och :attr:`Form.label_suffix` (eller :attr:`Field.label_suffix` om det är angivet). Det går att åsidosätta med argumenten ``contents`` och ``label_suffix``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c8e143267efbefdfe6f17db356cbe29:l:sv",
+    "source": {
+      "other": "``use_tag``: A boolean which is ``True`` if the label has an ``id``. If ``False`` the default template omits the ``tag``."
+    },
+    "old": {
+      "other": "``use_tag``: Ett booleskt värde som är ``True`` om etiketten har ett ``id``. Om värdet är ``False`` utelämnar standardmallen ``tag``."
+    },
+    "readback": {
+      "other": "``use_tag``: Ett booleskt värde som är ``True`` om etiketten har ett ``id``. Om värdet är ``False`` utelämnar standardmallen ``tag``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b059a9ce44812bad322f8992dabdd2eb:l:sv",
+    "source": {
+      "other": "In your template ``field`` is the instance of the ``BoundField``. Therefore ``field.field`` accesses :attr:`BoundField.field` being the field you declare, e.g. ``forms.CharField``."
+    },
+    "old": {
+      "other": "I din mall är ``field`` en instans av ``BoundField``. Därför kommer ``field.field`` åt :attr:`BoundField.field` som är det fält du deklarerar, t.ex. ``forms.CharField``."
+    },
+    "readback": {
+      "other": "I mallen är ``field`` instansen av ``BoundField``. Därför ger ``field.field`` åtkomst till :attr:`BoundField.field`, det vill säga fältet du deklarerar, till exempel ``forms.CharField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:75b48c4abc2d13064dde5b95775144a6:l:sv",
+    "source": {
+      "other": "To separately render the label tag of a form field, you can call its ``label_tag()`` method:"
+    },
+    "old": {
+      "other": "För att separat rendera etikett-taggen för ett formulärfält kan du anropa dess metod ``label_tag()``:"
+    },
+    "readback": {
+      "other": "Om du vill återge etikettens tagg för ett formulärfält separat kan du anropa dess metod ``label_tag()``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4fb18a550540a7ee410e7ddfaa3e7856:l:sv",
+    "source": {
+      "other": "If you'd like to customize the rendering this can be achieved by overriding the :attr:`.Form.template_name_label` attribute or more generally by overriding the default template, see also :ref:`overriding-built-in-form-templates`."
+    },
+    "old": {
+      "other": "Om du vill anpassa renderingen kan du göra det genom att åsidosätta attributet :attr:`.Form.template_name_label` eller mer allmänt genom att åsidosätta standardmallen, se även :ref:`overriding-built-in-form-templates`."
+    },
+    "readback": {
+      "other": "Om du vill anpassa renderingen kan du åsidosätta attributet :attr:`.Form.template_name_label` eller mer generellt åsidosätta standardmallen. Se även :ref:`overriding-built-in-form-templates`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9387204244546f673090f69416d0d360:l:sv",
+    "source": {
+      "other": "The render method is called by ``as_field_group``. All arguments are optional and default to:"
+    },
+    "old": {
+      "other": "Renderingsmetoden anropas av ``as_field_group``. Alla argument är valfria och används som standard:"
+    },
+    "readback": {
+      "other": "Renderingsmetoden anropas av ``as_field_group``. Alla argument är valfria och har följande standardvärden:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:18a4e58740c42b222b4baf04841e6ef0:l:sv",
+    "source": {
+      "other": "``context``: Value returned by :meth:`.BoundField.get_context`"
+    },
+    "old": {
+      "other": "``kontext``: Värde som returneras av :meth:`.BoundField.get_context`"
+    },
+    "readback": {
+      "other": "``context``: Värde som returneras av :meth:`.BoundField.get_context`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c50f967c37a2859baf26b050459f978:l:sv",
+    "source": {
+      "other": "Define a custom :class:`~django.forms.BoundField` class to use when rendering the form. This takes precedence over the project-level :attr:`.BaseRenderer.bound_field_class` (along with a custom :setting:`FORM_RENDERER`), but can be overridden by the field-level :attr:`.Field.bound_field_class`."
+    },
+    "old": {
+      "other": "Definiera en anpassad :class:`~django.forms.BoundField`-klass som ska användas när formuläret renderas. Detta har företräde framför :attr:`.BaseRenderer.bound_field_class` på projektnivå (tillsammans med en anpassad :setting:`FORM_RENDERER`), men kan åsidosättas av :attr:`.Field.bound_field_class` på fältnivå."
+    },
+    "readback": {
+      "other": "Definiera en egen :class:`~django.forms.BoundField`-klass som ska användas när formuläret renderas. Den har företräde framför :attr:`.BaseRenderer.bound_field_class` på projektnivå (tillsammans med en egen :setting:`FORM_RENDERER`), men kan åsidosättas av :attr:`.Field.bound_field_class` på fältnivå."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ea78b87892bd676a9fbf6f07fdccf79e:l:sv",
+    "source": {
+      "other": "If not defined as a class variable, ``bound_field_class`` can be set via the ``bound_field_class`` argument in the :class:`Form` or :class:`Field` constructor."
+    },
+    "old": {
+      "other": "Om den inte definieras som en klassvariabel kan ``bound_field_class`` ställas in via argumentet ``bound_field_class`` i konstruktören :class:`Form` eller :class:`Field`."
+    },
+    "readback": {
+      "other": "Om ``bound_field_class`` inte definieras som en klassvariabel kan den anges via argumentet ``bound_field_class`` i konstruktorn för :class:`Form` eller :class:`Field`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f97a78d6fb9929f5500c743deaccdfa:l:sv",
+    "source": {
+      "other": "You may also want to customize the default form field template rendering. For example, you can override :meth:`.BoundField.label_tag` to add a custom class::"
+    },
+    "old": {
+      "other": "Du kanske också vill anpassa standardrenderingen av formulärfältsmallen. Du kan t.ex. åsidosätta :meth:`.BoundField.label_tag` för att lägga till en anpassad klass::"
+    },
+    "readback": {
+      "other": "Du kan också vilja anpassa standardrenderingen av formulärfältets mall. Du kan till exempel åsidosätta :meth:`.BoundField.label_tag` för att lägga till en egen klass::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aaf8a642fd0e7957bee6f1f2512571b4:l:sv",
+    "source": {
+      "other": "To add a CSS class to the wrapping HTML element of all fields, a ``BoundField`` can be overridden to return a different collection of CSS classes::"
+    },
+    "old": {
+      "other": "För att lägga till en CSS-klass till det omslutande HTML-elementet för alla fält kan en ``BoundField`` åsidosättas för att returnera en annan samling CSS-klasser::"
+    },
+    "readback": {
+      "other": "För att lägga till en CSS-klass i alla fälts omslutande HTML-element kan du åsidosätta en metod i ``BoundField`` så att den returnerar en annan samling CSS-klasser::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:94a1f7e94a6ffd6a2b47b6d284a9311b:l:sv",
+    "source": {
+      "other": "Alternatively, to override the ``BoundField`` class at the project level, :attr:`.BaseRenderer.bound_field_class` can be defined on a custom :setting:`FORM_RENDERER`:"
+    },
+    "old": {
+      "other": "Alternativt, för att åsidosätta klassen ``BoundField`` på projektnivå, kan :attr:`.BaseRenderer.bound_field_class` definieras på en anpassad :setting:`FORM_RENDERER`:"
+    },
+    "readback": {
+      "other": "Du kan också åsidosätta klassen ``BoundField`` på projektnivå genom att definiera :attr:`.BaseRenderer.bound_field_class` på en egen :setting:`FORM_RENDERER`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5508f21827685f57ebbdc68a9bd037bc:l:sv",
+    "source": {
+      "other": "Dealing with forms that have ``FileField`` and ``ImageField`` fields is a little more complicated than a normal form."
+    },
+    "old": {
+      "other": "Att hantera formulär som har fälten ``FileField`` och ``ImageField`` är lite mer komplicerat än ett vanligt formulär."
+    },
+    "readback": {
+      "other": "Att hantera formulär med fälten ``FileField`` och ``ImageField`` är lite mer komplicerat än att hantera ett vanligt formulär."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:86ba79ff4013896a6a8446247d8e8738:l:sv",
+    "source": {
+      "other": "Constructing an unbound form is the same as always -- omit both form data *and* file data:"
+    },
+    "old": {
+      "other": "Att konstruera ett obundet formulär är samma sak som alltid - utelämna både formulärdata *och* fildata:"
+    },
+    "readback": {
+      "other": "Du skapar ett obundet formulär som vanligt genom att utelämna både formulärdata *och* fildata:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9370cd45309d5b5e474983c2e4edbeaf:l:sv",
+    "source": {
+      "other": "When you subclass a custom ``Form`` class, the resulting subclass will include all fields of the parent class(es), followed by the fields you define in the subclass."
+    },
+    "old": {
+      "other": "När du subklassar en anpassad ``Form``-klass kommer den resulterande subklassen att innehålla alla fält i den eller de överordnade klasserna, följt av de fält som du definierar i subklassen."
+    },
+    "readback": {
+      "other": "När du skapar en underklass till en egen ``Form``-klass innehåller underklassen alla fält från den eller de överordnade klasserna, följda av fälten som du definierar i underklassen."
+    }
   }
 ]
