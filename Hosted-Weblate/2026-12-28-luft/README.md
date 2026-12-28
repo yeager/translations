@@ -85,3 +85,5 @@ Keystrokes samtliga 40 poster har sparats och verifierats i Babblebird. Vyn To d
 Now Playing: samtliga 30 poster har sparats. Efter omladdning var To do tom.
 
 Visualizer: alla 26 poster inklusive tre beskrivningsattribut sparades och arbetslistan var tom efter omladdning.
+
+Paketorganisation: 15 poster sparade och verifierade med tom arbetslista i Babblebird.
