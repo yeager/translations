@@ -65,3 +65,7 @@ Anslutningar har kompletterats med 87 poster. Två WireGuard-poster fick dessuto
 Mailmans inställningar, skrivfönster och skrivbordsmeddelanden har kompletterats. Detsamma gäller organisationens policytexter, diskredigeraren, programvarufel, konton, skrivbordets inställningar, webbgränssnittet och återstående mindre källfiler. Tidigare granskade terminal- och tilläggsfiler ingår nu också i manifestet.
 
 Manifestet täcker samtliga källfiler med saknade svenska nycklar i den granskade källkodsrevisionen. Befintliga översättningar är till största delen strukturkontrollerade och har ännu inte fått fullständig manuell radgranskning. Förslagen är lokala och har inte masspublicerats på Babblebird. Se live-verified.tsv för de få poster som verifierats på webbplatsen.
+
+En direkt användbar patch för 77 källfiler finns i luft-sv.patch. Den har kontrollerats med git apply --check mot a5981628ad0d22f69dc07c21697a50172cb31b70. export-patch.py skapar om patchen från de granskade katalogerna. Den är inte inskickad till Lufts källkodsförråd.
+
+Tre ytterligare Terrarium-poster har sparats och verifierats i Babblebird. Sidans källtexter kan skilja sig från källkodsrevisionen. Kontrollera därför källtext och sökväg för varje post före publicering.
