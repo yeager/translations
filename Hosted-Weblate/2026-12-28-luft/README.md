@@ -213,3 +213,5 @@ Convertibles 186 poster har jämförts rad för rad. Kodarstöd, filstorlek och 
 Konton och skrivbordsinställningar har jämförts rad för rad. Bland annat har appnamnet Disks och beskrivningarna av fönsterlayouter justerats. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Systeminställningarnas återstående poster har jämförts med engelskan. Beskrivningar av nattliga byggen och ominstallationsliknande start har förtydligats. Se qa/manual-review.tsv.
+
+Skyddsinställningarnas återstående poster har jämförts rad för rad, inklusive återställning, USB och fjärrinloggning. Se qa/manual-review.tsv.
