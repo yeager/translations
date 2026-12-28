@@ -41,3 +41,5 @@ Lokal granskning: GRASS modules, 156 ändrade strängar om vektorobjekt och till
 GRASS modules: delta korrigerat till 154 aktiva poster. Två utgångna poster utelämnade. Samtliga tre fuzzy-poster i helfilen är utgångna. Deltat jämfört med aktiva serverposter.
 
 OSGeoLive: fem komponenter har fått ytterligare 11 lokala rättningar av geografiska objekt, OGC-standardnamn och kontext. msgfmt och l10n-lint godkände deltan. URL-, kod- och printf-jämförelse godkänd efter kontroll av skiljetecken vid URL. Väntar på Weblate.
+
+OSGeoLive: ytterligare fyra kontextgranskade strängar i GeoMoose, SAGA, QGIS Server och iD. Återställde svensk text i en tidigare engelskspråkig länkbeskrivning. msgfmt och l10n-lint godkände deltan (0 fel, en versalvarning för produktnamnet iD). Väntar på Weblate.
