@@ -159,3 +159,5 @@ Enhetsinställningarnas 330 poster jämfördes med engelskan. Bland annat rätta
 Personaliserings- och tillgänglighetsinställningarnas 140 poster jämfördes med engelskan. Överflödig text togs bort och benämningen på utvecklarverktyg böjdes konsekvent.
 
 Meet Lufts skrivbordsgränssnitt med 217 poster jämfördes med engelskan. Bland annat rättades beskrivningen av EFI-systempartitionen och felmeddelanden om USB-minnen.
+
+Inställningars skrivbordsgränssnitt med 218 poster jämfördes med engelskan. Kortkommandon, ljudfiler och pekarteman förtydligades.

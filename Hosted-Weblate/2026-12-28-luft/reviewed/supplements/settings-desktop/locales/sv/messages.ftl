@@ -145,8 +145,8 @@ desktop-shortcut-tiling-focus-last = Fokusera den sista kolumnen
 desktop-shortcut-tiling-move-first = Flytta kolumnen först
 desktop-shortcut-tiling-move-last = Flytta kolumnen sist
 desktop-shortcut-tiling-overview = Visa hela remsan
-desktop-shortcut-tiling-stack-left = Stapla i kolumnen till vänster
-desktop-shortcut-tiling-stack-right = Stapla i kolumnen till höger
+desktop-shortcut-tiling-stack-left = Lägg fönstret i stapeln i kolumnen till vänster
+desktop-shortcut-tiling-stack-right = Lägg fönstret i stapeln i kolumnen till höger
 
 ## Sound
 desktop-sound-meter-stream = Ingångsnivå
@@ -162,11 +162,11 @@ desktop-cursors-store-unreachable = Det går inte att nå GNOME-Look just nu. Ko
 desktop-cursors-store-failed = GNOME-Look kunde inte svara: { $reason }
 desktop-cursors-theme-gone = Temat är inte längre tillgängligt
 desktop-cursors-download-gone = Hämtningen är inte längre tillgänglig
-desktop-cursors-download-refused = GNOME-Look kunde inte skicka hämtningen. Försök igen senare.
+desktop-cursors-download-refused = GNOME-Look kunde inte leverera filen. Försök igen senare.
 desktop-cursors-download-too-large = Hämtningen är större än ett pekartema borde vara
 desktop-cursors-download-interrupted = Hämtningen avbröts innan den blev klar. Försök igen.
 desktop-cursors-unpacks-too-large = Hämtningen packas upp till mer än ett pekartema borde behöva
-desktop-cursors-archive-damaged = Hämtningen är skadad eller är inget arkiv som Inställningar kan öppna
+desktop-cursors-archive-damaged = Den hämtade filen är skadad eller så kan Inställningar inte öppna arkivformatet
 desktop-cursors-not-an-archive = Hämtningen är inget arkiv som Inställningar kan öppna
 desktop-cursors-no-linux-theme = Hämtningen innehåller inget pekartema för Linux
 desktop-cursors-theme-unnamed = Temat har inget namn
@@ -201,7 +201,7 @@ desktop-remote-login-unreadable = Filen kan inte läsas som en publik SSH-nyckel
 desktop-admin-required = Administratörsbehörighet krävs för att ändra det här
 
 ## About
-desktop-about-disks-missing = Diskar är inte installerad
+desktop-about-disks-missing = Appen Diskar är inte installerad
 
 ## Apps
 desktop-apps-uninstalled = Appen är inte längre installerad
@@ -217,7 +217,7 @@ desktop-sound-choose-title = Välj ett ljud
 desktop-sound-filter = Ljudfiler
 desktop-sound-unopenable = Filen kan inte öppnas
 desktop-sound-unplayable = { $name } kan inte spelas upp. Försök med en annan ljudfil.
-desktop-sound-too-long = { $name } är för lång. Ett systemljud får vara högst { $seconds } sekunder.
+desktop-sound-too-long = Ljudet { $name } är för långt. Ett systemljud får vara högst { $seconds } sekunder.
 desktop-sound-set-empty = Mappen saknar filer med namn som motsvarar systemljud.
 desktop-sound-set-unusable = Inget av ljuden i mappen kan användas.
 
@@ -257,5 +257,5 @@ desktop-wallpaper-pick-folder = Välj en mapp
 desktop-wallpaper-pick = Välj en bild
 desktop-wallpaper-empty-folder = Mappen innehåller inga bilder.
 desktop-themes-managed = Inställningen { $key } hanteras av din organisation.
-desktop-cursors-not-removable = Markörtemat kan inte tas bort.
+desktop-cursors-not-removable = Det här pekartemat kan inte tas bort.
 desktop-cursors-nothing-to-preview = Det finns inga markörer att förhandsvisa.
