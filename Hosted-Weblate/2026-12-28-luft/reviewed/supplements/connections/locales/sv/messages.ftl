@@ -296,7 +296,7 @@ settings-network-firewall-port-number = Port
 settings-network-firewall-protocol = Protokoll
 settings-network-firewall-open = Öppna
 settings-network-firewall-opening = Öppnar
-settings-network-firewall-error-port = Ange en port från 1 till 65535
+settings-network-firewall-error-port = Ange ett portnummer mellan 1 och 65535
 
 ## Post
 # Post sends files to phones and computers nearby and takes what they send. Other devices need the free LocalSend app.
@@ -322,7 +322,7 @@ settings-post-pair = Lägg till en enhet
     .description = Skicka något till { $name } med LocalSend på den andra enheten och ange den här PIN-koden när du blir ombedd.
 settings-post-pair-waiting = Väntar på enheten
 settings-post-copy-text = Lägg text från dina enheter i urklipp
-settings-post-copy-picture = Lägg även en enskild bild som någon skickar i urklipp
+settings-post-copy-picture = Lägg även en enstaka bild som någon skickar i urklipp
 settings-post-localsend = Telefoner och andra datorer behöver ha LocalSend på samma nätverk.
 settings-post-localsend-link = Hämta LocalSend
 settings-post-cancel = Avbryt
@@ -356,7 +356,7 @@ settings-network-wireguard-preshared-key = I förväg delad nyckel
 settings-network-wireguard-no-preshared-key = Ingen i förväg delad nyckel
     .description = Trafik som spelas in i dag kan dekrypteras av framtida kvantdatorer
 settings-network-wireguard-add-preshared-key = Lägg till nyckel
-settings-network-wireguard-preshared-key-dialog = Be serverns ägare om den nyckel som ställts in för dig.
+settings-network-wireguard-preshared-key-dialog = Be serverns ägare om den nyckel som ägaren har ställt in för dig.
 settings-network-wireguard-keepalive = Keepalive
     .description = Hjälper till att hålla anslutningen öppen bakom en router
     .placeholder = Valfritt, i sekunder
@@ -368,7 +368,7 @@ settings-network-wireguard-error-server-key = Ange serverns publika nyckel
 settings-network-wireguard-error-endpoint = Ange serverns adress och port
 settings-network-wireguard-error-allowed-ips = Ange minst ett intervall
 settings-network-wireguard-error-keepalive = Ange ett antal sekunder
-settings-network-wireguard-error-preshared-key = Ange hela nyckeln, 44 tecken
+settings-network-wireguard-error-preshared-key = Ange hela nyckeln på 44 tecken
 
 ## Bluetooth panel
 

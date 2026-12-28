@@ -219,3 +219,5 @@ Skyddsinställningarnas återstående poster har jämförts rad för rad, inklus
 Personaliseringens katalog har jämförts rad för rad, inklusive tillägg, teckensnitt, bakgrundsbilder och låsskärm. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Enhetsinställningarna har jämförts rad för rad, inklusive pennor, skrivare och ljud. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Anslutningsinställningarnas återstående poster har jämförts rad för rad, inklusive brandvägg och WireGuard. Se qa/manual-review.tsv. Ändringarna är lokala.
