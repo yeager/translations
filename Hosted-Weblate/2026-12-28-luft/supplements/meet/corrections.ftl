@@ -10,3 +10,5 @@ removed-description =
         [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut.
        *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen.
     }
+room-confirm-file = Windows krymper sin disk. Därefter kopierar Meet Luft systemet från din ISO-fil. Låt datorn vara ansluten till ström.
+room-confirm-download = Windows krymper sin disk. Sedan hämtar Meet Luft systemet, ungefär { $size }. Låt datorn vara ansluten till ström och internet.

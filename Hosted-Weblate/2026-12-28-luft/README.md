@@ -103,3 +103,5 @@ Phosphor: 56 poster skickades via gränssnittet före ett serverfel (HTTP 500). 
 Samtliga 9 367 poster ingår i den lokala strukturkontrollen. l10n-lint och svlang rapporterar varningar. Hunspell, msgfmt och konsistenskontrollen avslutades utan fel. Ett separat swedish-foss-terminology saknas, så terminologin kontrollerades mot den lokala ordlistan och Lufts TBX.
 
 Ny kontroll av https://luft.computer/sv den 2026-12-28 visar svenska på stora delar av sidan. Start-rubriken och dess beskrivning visas fortfarande på engelska. Fullständig driftsättning är därför inte verifierad.
+
+Manuell extrakontroll av Meet Luft rättade två upprepningar av produktnamnet i installationsbekräftelsen. Rättningarna finns i den lokala patchen och är ännu inte verifierade i Babblebird.

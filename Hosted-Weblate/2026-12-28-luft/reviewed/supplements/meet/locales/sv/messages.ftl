@@ -103,8 +103,8 @@ room-description = Windows gör sig mindre för att ge Luft plats. Dina filer i 
 room-live = Windows behåller utrymme att växa. Luft lägger också undan { $size } att starta från, som det lämnar tillbaka när det är installerat.
 room-make = Gör plats
 room-confirm-title = Vill du ge Luft { $size }?
-room-confirm-file = Windows krymper sin disk, och sedan kopierar Meet Luft Luft från din ISO-fil. Låt datorn vara ansluten till laddaren.
-room-confirm-download = Windows krymper sin disk, och sedan hämtar Meet Luft Luft, ungefär { $size }. Låt datorn vara ansluten till laddaren och till internet.
+room-confirm-file = Windows krymper sin disk. Därefter kopierar Meet Luft systemet från din ISO-fil. Låt datorn vara ansluten till ström.
+room-confirm-download = Windows krymper sin disk. Sedan hämtar Meet Luft systemet, ungefär { $size }. Låt datorn vara ansluten till ström och internet.
 
 ## Choosing where Luft goes, when there's more than one place
 ## $drive is the name of a drive, like "Samsung SSD 990 PRO", and $size a size, like "120 GB"
