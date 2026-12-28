@@ -23,7 +23,8 @@ def signature(node):
 all_en={};all_sv={};plain=[]
 group=sys.argv[1] if len(sys.argv)>1 else 'terminal'
 for f in (root/'original').rglob('*.ftl'):
- if ('/terminal/' in str(f) if group=='focus' else '/focus/' in str(f)):continue
+ if group=='terminal' and '/terminal/' not in str(f):continue
+ if group!='terminal' and '/'+group+'/' not in str(f):continue
  rel=f.relative_to(root/'original')
  target=root/'reviewed'/str(rel).replace('/locales/en/','/locales/sv/')
  en,sv=entries(f),entries(target)
