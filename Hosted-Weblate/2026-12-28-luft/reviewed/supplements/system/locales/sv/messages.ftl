@@ -294,7 +294,7 @@ settings-about-leave-files = Filer för utträde ur organisationen
 ## Language & Region
 
 settings-region-language = Språk
-settings-region-language-description = Kestrel och Lufts appar använder det direkt
+settings-region-language-description = Skrivbordet och Lufts appar byter språk direkt
 settings-region-language-next-sign-in = Appar som redan är öppna byter när de startas om, inloggningsskärmen när du loggar ut
 settings-region-formats-language = Samma som språket
 settings-region-formats = Format
@@ -315,7 +315,7 @@ settings-accounts-online = Onlinekonton
 ## Accounts: an account's row
 
 settings-accounts-sign-in-again-needed = Logga in igen för att fortsätta använda det
-settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med datapriser
+settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med databegränsning
 settings-accounts-paused-battery = Synkroniseringen är pausad medan batterinivån är låg
 settings-accounts-connecting = Ansluter
 settings-accounts-offline = Offline
@@ -334,8 +334,8 @@ settings-accounts-storage-used = { $used } av { $total } används
 settings-accounts-on-device = På den här enheten
 settings-accounts-kept =
     { $count ->
-        [one] { $count } objekt sparat, resten hämtas när det öppnas
-       *[other] { $count } objekt sparade, resten hämtas när det öppnas
+        [one] { $count } objekt sparat, resten hämtas när objekten öppnas
+       *[other] { $count } objekt sparade, resten hämtas när objekten öppnas
     }
 settings-accounts-on-demand = Filerna hämtas när du öppnar dem
 settings-accounts-sign-in-again = Logga in igen
@@ -374,7 +374,7 @@ settings-accounts-apple-account = Apple-konto
 settings-accounts-password = Lösenord
 settings-accounts-app-password = Applösenord
 settings-accounts-user = Användarnamn
-settings-accounts-apple-note = Använd lösenordet för ditt Apple-konto, appspecifika lösenord fungerar inte här. Apple visar sedan en kod på din iPhone, iPad eller Mac.
+settings-accounts-apple-note = Använd lösenordet för ditt Apple-konto. Appspecifika lösenord fungerar inte här. Apple visar sedan en kod på din iPhone, iPad eller Mac.
 settings-accounts-nextcloud-browser = Webbläsaren öppnas så att du kan logga in på din server och ge Luft åtkomst.
 settings-accounts-use-app-password = Använd ett applösenord i stället
 settings-accounts-error-server = Ange serveradressen

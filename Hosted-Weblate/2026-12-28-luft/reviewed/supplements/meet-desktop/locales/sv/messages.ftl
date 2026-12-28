@@ -26,7 +26,7 @@ check-folder-fine-detail = Luft sparas som en fil på din { $filesystem }-disk o
 check-folder-encrypted = Dina filer ligger på en krypterad disk
 check-folder-encrypted-detail = Luft kan inte starta från en krypterad disk än. Använd ett USB-minne för att prova det i stället.
 check-folder-combined = Dina filer ligger på mer än en partition
-check-folder-combined-detail = Luft kan inte starta från LVM eller RAID än. Använd ett USB-minne för att prova det i stället.
+check-folder-combined-detail = Luft kan ännu inte starta från LVM eller RAID. Använd ett USB-minne för att prova Luft i stället.
 check-folder-filesystem = Luft kan inte starta från { $filesystem }
 check-folder-filesystem-detail = Det startar från ext4-, btrfs- och XFS-diskar. Använd ett USB-minne för att prova det i stället.
 check-space-free = { $size } GB ledigt
@@ -44,7 +44,7 @@ check-system-single = Dina filer delar partition med systemet, så det går änn
 check-system-encrypted = Det är krypterat, så det går ännu inte att ersätta det och behålla dina filer.
 check-system-unknown = Disken är indelad på ett sätt som gör att Luft ännu inte kan ersätta systemet och behålla dina filer.
 check-encryption-off = Windows är inte krypterat
-check-encryption-off-detail = Installera Luft kan läsa dess inställningar och dina Bluetooth-enheter.
+check-encryption-off-detail = Lufts installationsprogram kan läsa Windows inställningar och dina Bluetooth-enheter.
 check-encryption-on = Windows är krypterat med BitLocker
 check-encryption-on-detail = Det gör inget. Windows gör plats själv, och Meet Luft för över det som Luft inte kan läsa från en låst disk. Ha återställningsnyckeln nära till hands, för säkerhets skull.
 check-encryption-changing = BitLocker krypterar eller dekrypterar fortfarande
@@ -79,7 +79,7 @@ check-firmware-key-f2 = F2
 check-firmware-key-f10 = F10
 check-firmware-key-f2-or-delete = F2 eller Delete
 check-firmware-key-delete = Delete
-check-firmware-key-volume-up = volymknappen upp
+check-firmware-key-volume-up = volym upp
 
 ## More of the computer's hardware
 
@@ -88,7 +88,7 @@ check-tpm-missing = Inget TPM 2.0
 check-tpm-missing-detail = Om du krypterar Luft frågar det efter en lösenfras varje gång det startar.
 check-graphics = Grafik
 check-graphics-detail = Fungerar direkt.
-check-graphics-nvidia = Luft installeras med NVIDIAs egen drivrutin.
+check-graphics-nvidia = Luft installeras med NVIDIA:s egen drivrutin.
 check-wifi-missing = Inget Wi-Fi
 check-wifi-missing-detail = Använd en nätverkskabel i Luft, eller inget nätverk alls.
 check-wifi-detail = Fungerar i Luft.
@@ -104,7 +104,7 @@ check-start-entries-detail =
        *[other] { $names } pekar på system som inte finns på den här datorn längre. De kan städas bort.
     }
 check-download-unavailable = Luft kan inte hämtas just nu
-check-download-unavailable-detail = Meet Luft hämtar ungefär 3 GB. Se till att du är ansluten till internet och kontrollera igen, eller använd en ISO-fil för Luft som du redan har.
+check-download-unavailable-detail = Kontrollera att du är ansluten till internet eller använd en ISO-fil för Luft som du redan har.
 
 ## Choosing a Luft ISO file
 
@@ -176,7 +176,7 @@ drive-new-partition-missing = Den nya partitionen hittades inte
 drive-new-partition-no-volume = Den nya partitionen har ingen volym
 drive-start-no-guid = Startpartitionen saknar GUID
 drive-live-no-guid = Live-partitionen saknar GUID
-drive-box-no-guid = Flyttlådan saknar GUID
+drive-box-no-guid = Flyttpartitionen saknar GUID
 drive-guid-unreadable = Partitionens GUID går inte att läsa
 drive-not-gpt = Diskens partitionstabell är inte GPT
 drive-start-no-volume = Startpartitionen har ingen volym

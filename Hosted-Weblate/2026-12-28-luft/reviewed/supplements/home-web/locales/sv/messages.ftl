@@ -5,7 +5,7 @@ home-description = Ett lugnt, snabbt skrivbord för din dator. Prova det från W
 home-get = Hämta Luft
 home-look = Ta en titt
 
-home-desktop-alt = Luft-skrivbordet med Rover, Inställningar och Tern öppna över en dimmig skog
+home-desktop-alt = Luft-skrivbordet med Rover, Inställningar och Terminal öppna över en dimmig skog
 home-intro = Luft är ett komplett system för din dator, byggt på Fedora. Det har ett eget skrivbord, egna appar och en kärna som håller sig själv hel, så att du kan ägna dig åt din dag.
 
 home-gust-heading = Start vet var allt finns.
@@ -49,7 +49,7 @@ home-app-settings-detail = Varje reglage på ett ställe, från Wi-Fi och skärm
 home-app-magpie = Foton, video och musik
 home-app-magpie-detail = Öppnar foton, videor, låtar, PDF-filer och typsnitt, med resten av mappen en piltangent bort.
 home-app-mailman = E-post
-home-app-mailman-detail = En inkorg för alla konton, en sållning av nya avsändare och sökning som fungerar offline.
+home-app-mailman-detail = En inkorg för alla konton, avsändargranskning för nya avsändare och sökning som fungerar offline.
 home-app-draft = Text och kod
 home-app-draft-detail = Över hundra språk, flera markörer och en Markdown-förhandsvisning, och den kommer ihåg var du slutade.
 home-app-terminal = Terminal
@@ -74,8 +74,8 @@ home-security-updates = Uppdateringar som inte förstör något
 home-security-updates-text = Uppdateringar kommer i bakgrunden och byts in vid nästa omstart, allt på en gång. Den förra versionen är alltid ett val bort.
 home-security-secure-boot = Secure Boot förblir på
 home-security-secure-boot-text = Varje steg i uppstarten är signerat, från USB-minnet till skrivbordet, så det finns inget att stänga av i firmware.
-home-security-encryption = Krypterat, utan att skriva
-home-security-encryption-text = Slå på kryptering med ett klick. Med ett TPM låser disken upp sig själv, och bara för systemet den hör till.
+home-security-encryption = Krypterat från start
+home-security-encryption-text = Varje kontos filer är krypterade och öppnas med personens lösenord. Med ett TPM kan Luft också kontrollera hur datorn startade.
 home-security-keyring = En nyckelring
 home-security-keyring-text = Lösenord, inloggningar, SSH-nycklar och GnuPG samlas på ett ställe och låses upp när du loggar in.
 
@@ -94,7 +94,7 @@ home-questions-heading = Frågor
 home-question-cost = Kostar det något?
 home-question-cost-answer = Nej. Luft är gratis och har öppen källkod, precis som apparna.
 home-question-hardware = Fungerar det på min dator?
-home-question-hardware-answer = Om det är en 64-bitars dator med UEFI från ungefär de senaste tio åren, mycket troligt. Luft behöver minst 32 GB utrymme. Ett TPM är valfritt och låter en krypterad disk låsa upp sig själv. Datorer med NVIDIA-grafik får NVIDIAs egen drivrutin, som konfigureras under installationen.
+home-question-hardware-answer = Om det är en 64-bitars dator med UEFI från ungefär de senaste tio åren fungerar det mycket troligt. Luft behöver minst 32 GB utrymme. Ett TPM är valfritt och låter Luft kontrollera hur datorn startade. Datorer med NVIDIA-grafik får NVIDIA:s egen drivrutin, som konfigureras under installationen.
 home-question-windows = Kan jag behålla Windows?
 home-question-windows-answer = Ja. Luft kan ligga bredvid Windows och du väljer vilket som startar. Meet Luft gör plats med Windows egna verktyg, så det fungerar med BitLocker påslaget, och det kan ta bort allt igen om du ångrar dig.
 home-question-try = Kan jag prova innan jag installerar?

@@ -103,8 +103,8 @@ room-description = Windows gör sig mindre för att ge Luft plats. Dina filer i 
 room-live = Windows behåller utrymme att växa. Luft lägger också undan { $size } att starta från, som det lämnar tillbaka när det är installerat.
 room-make = Gör plats
 room-confirm-title = Vill du ge Luft { $size }?
-room-confirm-file = Windows krymper sin disk, och sedan kopierar Meet Luft operativsystemet från din ISO-fil. Låt datorn vara ansluten till laddaren.
-room-confirm-download = Windows krymper sin disk, och sedan hämtar Meet Luft operativsystemet, ungefär { $size }. Låt datorn vara ansluten till laddaren och till internet.
+room-confirm-file = Windows krymper sin disk, och sedan kopierar Meet Luft Luft från din ISO-fil. Låt datorn vara ansluten till laddaren.
+room-confirm-download = Windows krymper sin disk, och sedan hämtar Meet Luft Luft, ungefär { $size }. Låt datorn vara ansluten till laddaren och till internet.
 
 ## Choosing where Luft goes, when there's more than one place
 ## $drive is the name of a drive, like "Samsung SSD 990 PRO", and $size a size, like "120 GB"
@@ -138,13 +138,13 @@ room-erase-confirm = Radera och gör plats
 ## Luft is ready on Windows
 
 ready-title = Luft är redo
-ready-description = Välj hur du vill möta det. Windows startar som vanligt efteråt, om du inte installerar Luft och väljer det.
+ready-description = Windows startar som vanligt efteråt, om du inte installerar Luft och väljer det.
 ready-update-title = Hämta senaste Luft
 ready-update-description = Det finns ett nyare bygge. Det ersätter det här och behåller platsen och allt du har packat.
 ready-try-title = Prova Luft
 ready-try-description = Starta om till Luft utan att installera något. Windows startar som vanligt nästa gång.
 ready-box-description = Packa dokument, foton, Wi-Fi-nätverk och mer, så packar Luft upp dem när det är installerat.
-ready-box-packed = Packat, { $size }
+ready-box-packed = Packat, { $size }. Packa igen om du inte längre har koden
 ready-box-packed-code = Packat, { $size }. Koden är { $code }
 ready-install-title = Installera Luft
 ready-install-description = Starta om till installationsprogrammet. De { $size } bredvid Windows väntar redan på det.
@@ -163,7 +163,7 @@ ready-remove-description = Meet Luft raderar allt den har lagt till, även flytt
 ## Luft is ready on Linux
 ## $system is the name of the Linux system already installed, like "Fedora Linux 42"
 
-linux-ready-description = Välj hur du vill möta det. { $system } fortsätter att starta som vanligt tills du bestämmer något annat.
+linux-ready-description = { $system } fortsätter att starta som vanligt tills du bestämmer något annat.
 linux-ready-this-system = det här systemet
 linux-ready-update-description = Det finns ett nyare bygge. Det ersätter det som Meet Luft har sparat och behåller loggarna från när du provade.
 linux-ready-try-description = Starta om till Luft utan att ändra något. { $system } startar som vanligt nästa gång.
@@ -206,8 +206,8 @@ luft-leftovers-title = Städa upp efter Prova Luft
 luft-leftovers-description = Partitionerna som Meet Luft skapade för att starta Luft finns kvar. Luft behöver dem inte längre.
 luft-start = Starta om till Luft
 luft-cancel = Avbryt ändringen
-luft-restart = Spara det du arbetar med först. Luft startar om ungefär en minut, och nästa omstart tar dig tillbaka till Windows.
-luft-restart-pending = Spara det du arbetar med först. Luft startar om ungefär en minut och flyttar sina filer på egen hand, vilket tar några minuter. Du kan använda det under tiden.
+luft-restart = Spara det du arbetar med först. Om ungefär en minut startar Luft, och nästa omstart tar dig tillbaka till Windows.
+luft-restart-pending = Spara det du arbetar med först. Om ungefär en minut startar Luft och flyttar sina filer på egen hand, vilket tar några minuter. Du kan använda det under tiden.
 luft-remove = Ta bort Luft från den här datorn
 luft-remove-title = Vill du ta bort Luft från den här datorn?
 luft-remove-description = Luft och allt i det raderas, totalt { $size }, och Windows får tillbaka utrymmet. Datorn startar Windows som förut. Det går inte att ångra.
@@ -297,7 +297,7 @@ working-removing = Tar bort Luft
 working-removing-linux = Tar bort Luft
     .description = Tar bort dess filer och dess startpost.
 working-writing = Skapar USB-minnet
-    .description = Luft skrivs till hela minnet. Låt det sitta i.
+    .description = Låt USB-minnet sitta i
 working-copying = Lägger till Luft i Ventoy
     .description = Luft kopieras bredvid de andra ISO-filerna på minnet. Låt det sitta i.
 working-verifying = Kontrollerar USB-minnet
@@ -312,8 +312,8 @@ working-keep-open = Låt det här fönstret vara öppet.
 removed-title = Allt är som förut
 removed-description =
     { $platform ->
-        [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut. Välkommen tillbaka när du vill.
-       *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen. Välkommen tillbaka när du vill.
+        [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut.
+       *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen.
     }
 
 ## Making a USB stick

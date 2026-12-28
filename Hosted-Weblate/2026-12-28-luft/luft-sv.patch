@@ -478,10 +478,12 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
 +settings-network-down = Ned
 +settings-network-up = Upp
  settings-network-wifi = Wi-Fi
- settings-network-wifi-hardware-off = Avstängt med en maskinvaruknapp
+-settings-network-wifi-hardware-off = Avstängt med en maskinvaruknapp
++settings-network-wifi-hardware-off = Avstängt med en fysisk omkopplare
  settings-network-wifi-connected = Ansluten till { $network }
  settings-network-airplane = Flygplansläge
- settings-network-airplane-hardware = Påslaget med en maskinvaruknapp
+-settings-network-airplane-hardware = Påslaget med en maskinvaruknapp
++settings-network-airplane-hardware = Påslaget med en fysisk omkopplare
  settings-network-known = Kända nätverk
 -settings-network-known-count = { $count ->
 +settings-network-known-count =
@@ -525,7 +527,19 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  
  settings-network-general = Allmänt
  settings-network-autoconnect = Anslut automatiskt
-@@ -119,6 +135,8 @@
+@@ -110,15 +126,17 @@
+ settings-network-autoconnect-other = Anslut när den är tillgänglig
+ settings-network-all-users = Tillgänglig för alla
+     .description = Alla som loggar in här kan använda den
+-settings-network-metered = Anslutning med datapriser
++settings-network-metered = Databegränsad anslutning
+ settings-network-metered-automatic = Identifiera automatiskt
+-settings-network-metered-yes = Med datapriser
+-settings-network-metered-no = Utan datapriser
++settings-network-metered-yes = Databegränsad
++settings-network-metered-no = Inte databegränsad
+ 
+ settings-network-security = Säkerhet
  settings-network-security-type = Säkerhetstyp
  
  settings-network-advanced = Avancerat
@@ -534,6 +548,26 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  settings-network-private-address = Privat adress
  settings-network-hardware-address = Maskinvaruadress
  settings-network-mac-random = Ny adress varje gång
+@@ -155,14 +173,14 @@
+ settings-network-ip-search-domains = Sökdomäner
+     .description = Används när ett namn saknar domän, till exempel ”skrivare”
+     .label = Sökdomäner för { $family }
+-settings-network-ip-automatic-routes = Automatiska vägar
+-    .description = Använd de vägar som nätverket föreslår
+-settings-network-ip-routes = Vägar
++settings-network-ip-automatic-routes = Automatiska rutter
++    .description = Använd de rutter som nätverket föreslår
++settings-network-ip-routes = Rutter
+     .description = Skicka trafik till vissa nätverk via en annan router
+-settings-network-ip-add-route = Lägg till väg
++settings-network-ip-add-route = Lägg till rutt
+ settings-network-route-network = Nätverk
+ settings-network-route-priority = Prioritet
+-settings-network-route-remove = Ta bort väg
++settings-network-route-remove = Ta bort rutt
+ 
+ ## Network: work or school (802.1X) sign-in
+ 
 @@ -204,7 +222,8 @@
  settings-network-error-mtu = Ange ett tal från { $lowest } till { $highest } eller lämna tomt
  settings-network-error-mac = Ange en adress som 12:34:56:78:9A:BC
@@ -655,7 +689,7 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  settings-network-wireguard-keepalive = Keepalive
      .description = Hjälper anslutningen att hållas uppe bakom en router
      .placeholder = Valfritt, i sekunder
-@@ -260,6 +368,7 @@
+@@ -260,17 +368,19 @@
  settings-network-wireguard-error-endpoint = Ange serverns adress och port
  settings-network-wireguard-error-allowed-ips = Ange minst ett intervall
  settings-network-wireguard-error-keepalive = Ange ett antal sekunder
@@ -663,7 +697,11 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
  
  ## Bluetooth panel
  
-@@ -270,7 +379,8 @@
+-settings-bluetooth-hardware-off = Avstängt med en maskinvaruknapp
++settings-bluetooth-hardware-off = Avstängt med en fysisk omkopplare
+ settings-bluetooth-power-on-failed = Det gick inte att slå på Bluetooth
+ settings-bluetooth-power-off-failed = Det gick inte att stänga av Bluetooth
+ settings-bluetooth-visible = Synlig för enheter i närheten
      .description = Låter telefoner och datorer hitta den här datorn
  settings-bluetooth-visible-as = Visas som ”{ $name }”
  settings-bluetooth-visible-duration = Förbli synlig
@@ -673,6 +711,17 @@ diff --git a/apps/system/settings/locales/sv/connections.ftl b/apps/system/setti
          [one] I { $minutes } minut
         *[other] I { $minutes } minuter
      }
+@@ -280,8 +390,8 @@
+ settings-bluetooth-nearby = Enheter i närheten
+ settings-bluetooth-searching = Söker efter enheter
+     .description = Försätt enheten du vill lägga till i parkopplingsläge
+-settings-bluetooth-blocked = Bluetooth är avstängt med en maskinvaruknapp
+-    .description = Slå på det med knappen eller tangenten på datorn
++settings-bluetooth-blocked = Bluetooth är avstängt med en fysisk omkopplare
++    .description = Slå på det med omkopplaren eller tangenten på datorn
+ settings-bluetooth-details = Enhetsinformation
+ settings-bluetooth-connected = Ansluten
+ settings-bluetooth-connected-battery = Ansluten · batteri { $battery }
 @@ -303,6 +413,7 @@
  settings-bluetooth-address = Adress
  settings-bluetooth-autoconnect = Anslut automatiskt
@@ -957,7 +1006,7 @@ diff --git a/apps/store/convertible/desktop/locales/sv/desktop.ftl b/apps/store/
 diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/locales/sv/devices.ftl
 --- a/apps/system/settings/locales/sv/devices.ftl
 +++ b/apps/system/settings/locales/sv/devices.ftl
-@@ -27,6 +27,7 @@
+@@ -27,12 +27,13 @@
  settings-display-orientation-portrait-right = Stående åt höger
  settings-display-orientation-portrait-left = Stående åt vänster
  settings-display-orientation-landscape-flipped = Liggande, vänd
@@ -965,6 +1014,13 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
  
  ## Display brightness
  
+ settings-display-brightness = Ljusstyrka
+ settings-display-brightness-label = Ljusstyrka för { $name }
+-settings-display-brightness-unsupported = Slå på DDC/CI i skärmens meny för att ändra den här
++settings-display-brightness-unsupported = Slå på DDC/CI i skärmens egen meny för att ändra ljusstyrkan här
+ settings-display-brightness-unresponsive = Svarar inte just nu, försöker igen om en stund
+ settings-display-brightness-external = Externa skärmar
+ settings-display-brightness-missing-tool = Installera ddcutil för att ändra deras ljusstyrka här
 @@ -56,6 +57,7 @@
  settings-sound-input-device = Ingångsenhet
  settings-sound-output-connection = Utgångsanslutning
@@ -973,7 +1029,12 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
  settings-sound-volume = Volym
  settings-sound-mute = Stäng av ljudet för { $name }
  settings-sound-unmute = Slå på ljudet för { $name }
-@@ -67,10 +69,11 @@
+@@ -63,14 +65,15 @@
+ settings-sound-balance-center = Mitten
+ settings-sound-balance-left = { $share } vänster
+ settings-sound-balance-right = { $share } höger
+-settings-sound-louder = Tillåt högre än 100 %
++settings-sound-louder = Tillåt volym över 100 %
  settings-sound-louder-description = Ljudet kan bli förvrängt vid höga volymer
  settings-sound-input-level = Ingångsnivå
  settings-sound-apps = Appvolymer
@@ -1128,7 +1189,24 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
  settings-keyboard-copilot-open-app = Öppna en app
  settings-keyboard-copilot-nothing = Ingenting
  settings-keyboard-copilot-app = App
-@@ -329,6 +390,7 @@
+@@ -286,7 +347,7 @@
+ settings-keys-insert = Insert
+ settings-keys-delete = Delete
+ settings-keys-tab = Tabb
+-settings-keys-space = Blanksteg
++settings-keys-space = Mellanslag
+ settings-keys-enter = Enter
+ settings-keys-backspace = Backsteg
+ settings-keys-escape = Esc
+@@ -322,20 +383,21 @@
+ settings-shortcuts-search = Sök kortkommandon
+ settings-shortcuts-category-system = System
+ settings-shortcuts-category-windows = Fönster
+-settings-shortcuts-category-tiling = Plattor
++settings-shortcuts-category-tiling = Fönsterkakling
+ settings-shortcuts-category-workspaces = Arbetsytor
+ settings-shortcuts-category-screenshots = Skärmbilder
+ settings-shortcuts-category-media = Media
  settings-shortcuts-reset = Återställ till standard
  settings-shortcuts-apps = Appars kortkommandon
  settings-shortcuts-apps-description = Sådana som appar har bett om och som fungerar även när appen inte är i förgrunden
@@ -1136,6 +1214,14 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
  settings-shortcuts-no-match = Inga kortkommandon matchar ”{ $query }”
  settings-shortcuts-change = Ändra kortkommando för { $name }
  settings-shortcuts-or = eller
+ settings-shortcuts-not-set = Inte angivet
+ settings-shortcuts-press-keys = Tryck på tangenterna du vill använda
+ settings-shortcuts-needs-modifier = Lägg till Ctrl, Alt eller Super så att kortkommandot inte stör när du skriver.
+-settings-shortcuts-record-description = Tryck på det nya kortkommandot. Backsteg stänger av det, Esc avbryter.
++settings-shortcuts-record-description = Tryck på tangenterna för det nya kortkommandot. Backsteg stänger av det och Esc avbryter.
+ settings-shortcuts-record-taken = Kortkommandot används redan för ”{ $name }”. Om du ersätter det stängs det av där.
+ settings-shortcuts-try-another = Prova ett annat
+ settings-shortcuts-replace = Ersätt
 @@ -344,6 +406,7 @@
  settings-shortcuts-custom-description = Kör ett kommando eller öppna en app med en tangentkombination
  settings-shortcuts-untitled = Namnlöst
@@ -1144,6 +1230,15 @@ diff --git a/apps/system/settings/locales/sv/devices.ftl b/apps/system/settings/
  settings-shortcuts-edit = Redigera kortkommando
  settings-shortcuts-custom-name = Namn
  settings-shortcuts-custom-command = Kommando
+@@ -369,7 +432,7 @@
+ settings-dictation-language-automatic-current = Automatiskt ({ $language })
+ settings-dictation-language-description = Automatiskt följer tangentbordslayouten du skriver med
+ settings-dictation-language-unavailable = Språket { $language } är inte tillgängligt på den här datorn
+-settings-dictation-engine = Taligenkänning
++settings-dictation-engine = Taligenkännare
+ settings-dictation-engine-automatic = Automatiskt
+ settings-dictation-engine-description = { $engine } känner igen { $language }
+ settings-dictation-engine-graphics-card = { $engine } känner igen { $language } på grafikkortet
 @@ -418,3 +481,129 @@
  settings-mouse-touchpad-click-corner = Hörnet
  settings-mouse-touchpad-disable-typing = Stäng av medan du skriver
@@ -2193,7 +2288,8 @@ diff --git a/web/site/locales/sv/download.ftl b/web/site/locales/sv/download.ftl
 +download-meet-checksums = Kontrollsummor
  download-meet-note = Windows 10 eller 11, eller Linux på en dator med UEFI. Windows kan fråga en gång innan den öppnas första gången: välj Mer information och sedan Kör ändå.
  
- download-iso-text = För ett USB-minne, en virtuell maskin eller en dator som startar från ingenting. Den installerar offline, på vilken dator som helst.
+-download-iso-text = För ett USB-minne, en virtuell maskin eller en dator som startar från ingenting. Den installerar offline, på vilken dator som helst.
++download-iso-text = För ett USB-minne, en virtuell maskin eller en dator utan operativsystem. Det går att installera offline på valfri dator.
  download-checksum = kontrollsumma
  download-signature = signatur
 +download-sha256 = SHA-256
@@ -2202,6 +2298,18 @@ diff --git a/web/site/locales/sv/download.ftl b/web/site/locales/sv/download.ftl
  download-nightly = Vill du testa något nytt? <a href="{ $nightly }">Den nattliga ISO-filen</a> byggs varje gång Luft ändras, och datorer som installerats från den fortsätter att få nattliga uppdateringar.
  
  download-needs-heading = Systemkrav
+@@ -31,9 +35,9 @@
+ download-needs-space = Utrymme
+ download-needs-space-value = 32 GB eller mer
+ download-needs-graphics = Grafik
+-download-needs-graphics-value = Intel, AMD eller NVIDIA, med NVIDIAs egen drivrutin när den finns
++download-needs-graphics-value = Intel, AMD eller NVIDIA, med NVIDIA:s egen drivrutin när den finns
+ download-needs-security-chip = Säkerhetschip
+-download-needs-security-chip-value = TPM 2.0, valfritt. Låser upp en krypterad disk av sig själv
++download-needs-security-chip-value = TPM 2.0, valfritt. Det låter Luft kontrollera hur datorn startade
+ download-needs-usb = USB-minne
+ download-needs-usb-value = 4 GB eller mer, om du använder ett
+ 
 diff --git a/apps/store/draft/locales/sv/draft.ftl b/apps/store/draft/locales/sv/draft.ftl
 --- a/apps/store/draft/locales/sv/draft.ftl
 +++ b/apps/store/draft/locales/sv/draft.ftl
@@ -3580,8 +3688,12 @@ diff --git a/apps/store/heft/locales/sv/heft.ftl b/apps/store/heft/locales/sv/he
 diff --git a/web/site/locales/sv/home.ftl b/web/site/locales/sv/home.ftl
 --- a/web/site/locales/sv/home.ftl
 +++ b/web/site/locales/sv/home.ftl
-@@ -8,6 +8,9 @@
- home-desktop-alt = Luft-skrivbordet med Rover, Inställningar och Tern öppna över en dimmig skog
+@@ -5,9 +5,12 @@
+ home-get = Hämta Luft
+ home-look = Ta en titt
+ 
+-home-desktop-alt = Luft-skrivbordet med Rover, Inställningar och Tern öppna över en dimmig skog
++home-desktop-alt = Luft-skrivbordet med Rover, Inställningar och Terminal öppna över en dimmig skog
  home-intro = Luft är ett komplett system för din dator, byggt på Fedora. Det har ett eget skrivbord, egna appar och en kärna som håller sig själv hel, så att du kan ägna dig åt din dag.
  
 +home-gust-heading = Start vet var allt finns.
@@ -3617,7 +3729,34 @@ diff --git a/web/site/locales/sv/home.ftl b/web/site/locales/sv/home.ftl
  home-app-rover = Filer
  home-app-rover-detail = Flikar, Snabbtitt, nätverksenheter och dina molnlagringar, med ett sidofält som vet var Windows finns.
  home-app-settings = Inställningar
-@@ -94,6 +100,7 @@
+@@ -43,7 +49,7 @@
+ home-app-magpie = Foton, video och musik
+ home-app-magpie-detail = Öppnar foton, videor, låtar, PDF-filer och typsnitt, med resten av mappen en piltangent bort.
+ home-app-mailman = E-post
+-home-app-mailman-detail = En inkorg för alla konton, en sållning av nya avsändare och sökning som fungerar offline.
++home-app-mailman-detail = En inkorg för alla konton, avsändargranskning för nya avsändare och sökning som fungerar offline.
+ home-app-draft = Text och kod
+ home-app-draft-detail = Över hundra språk, flera markörer och en Markdown-förhandsvisning, och den kommer ihåg var du slutade.
+ home-app-terminal = Terminal
+@@ -68,8 +74,8 @@
+ home-security-updates-text = Uppdateringar kommer i bakgrunden och byts in vid nästa omstart, allt på en gång. Den förra versionen är alltid ett val bort.
+ home-security-secure-boot = Secure Boot förblir på
+ home-security-secure-boot-text = Varje steg i uppstarten är signerat, från USB-minnet till skrivbordet, så det finns inget att stänga av i firmware.
+-home-security-encryption = Krypterat, utan att skriva
+-home-security-encryption-text = Slå på kryptering med ett klick. Med ett TPM låser disken upp sig själv, och bara för systemet den hör till.
++home-security-encryption = Krypterat från start
++home-security-encryption-text = Varje kontos filer är krypterade och öppnas med personens lösenord. Med ett TPM kan Luft också kontrollera hur datorn startade.
+ home-security-keyring = En nyckelring
+ home-security-keyring-text = Lösenord, inloggningar, SSH-nycklar och GnuPG samlas på ett ställe och låses upp när du loggar in.
+ 
+@@ -88,12 +94,13 @@
+ home-question-cost = Kostar det något?
+ home-question-cost-answer = Nej. Luft är gratis och har öppen källkod, precis som apparna.
+ home-question-hardware = Fungerar det på min dator?
+-home-question-hardware-answer = Om det är en 64-bitars dator med UEFI från ungefär de senaste tio åren, mycket troligt. Luft behöver minst 32 GB utrymme. Ett TPM är valfritt och låter en krypterad disk låsa upp sig själv. Datorer med NVIDIA-grafik får NVIDIAs egen drivrutin, som konfigureras under installationen.
++home-question-hardware-answer = Om det är en 64-bitars dator med UEFI från ungefär de senaste tio åren fungerar det mycket troligt. Luft behöver minst 32 GB utrymme. Ett TPM är valfritt och låter Luft kontrollera hur datorn startade. Datorer med NVIDIA-grafik får NVIDIA:s egen drivrutin, som konfigureras under installationen.
+ home-question-windows = Kan jag behålla Windows?
+ home-question-windows-answer = Ja. Luft kan ligga bredvid Windows och du väljer vilket som startar. Meet Luft gör plats med Windows egna verktyg, så det fungerar med BitLocker påslaget, och det kan ta bort allt igen om du ångrar dig.
  home-question-try = Kan jag prova innan jag installerar?
  home-question-try-answer = Ja. Meet Luft startar om till Luft en gång utan att installera något, och vid nästa omstart är du tillbaka i Windows eller ditt Linux. Ett USB-minne fungerar likadant.
  home-question-apps = Hur blir det med mina appar?
@@ -5007,25 +5146,32 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  check-blocked-title = Nästan klart
  check-moment = Det tar en liten stund.
  check-slow = Windows räknar ut hur mycket utrymme det kan avvara. På en stor disk kan det ta några minuter.
-@@ -96,8 +103,8 @@
- room-live = Windows behåller utrymme att växa. Luft lägger också undan { $size } att starta från, som det lämnar tillbaka när det är installerat.
- room-make = Gör plats
- room-confirm-title = Vill du ge Luft { $size }?
--room-confirm-file = Windows krymper sin disk, och sedan kopierar Meet Luft Luft från din ISO-fil. Låt datorn vara ansluten till laddaren.
--room-confirm-download = Windows krymper sin disk, och sedan hämtar Meet Luft Luft, ungefär { $size }. Låt datorn vara ansluten till laddaren och till internet.
-+room-confirm-file = Windows krymper sin disk, och sedan kopierar Meet Luft operativsystemet från din ISO-fil. Låt datorn vara ansluten till laddaren.
-+room-confirm-download = Windows krymper sin disk, och sedan hämtar Meet Luft operativsystemet, ungefär { $size }. Låt datorn vara ansluten till laddaren och till internet.
+@@ -131,13 +138,14 @@
+ ## Luft is ready on Windows
  
- ## Choosing where Luft goes, when there's more than one place
- ## $drive is the name of a drive, like "Samsung SSD 990 PRO", and $size a size, like "120 GB"
-@@ -138,6 +145,7 @@
+ ready-title = Luft är redo
+-ready-description = Välj hur du vill möta det. Windows startar som vanligt efteråt, om du inte installerar Luft och väljer det.
++ready-description = Windows startar som vanligt efteråt, om du inte installerar Luft och väljer det.
+ ready-update-title = Hämta senaste Luft
+ ready-update-description = Det finns ett nyare bygge. Det ersätter det här och behåller platsen och allt du har packat.
+ ready-try-title = Prova Luft
  ready-try-description = Starta om till Luft utan att installera något. Windows startar som vanligt nästa gång.
  ready-box-description = Packa dokument, foton, Wi-Fi-nätverk och mer, så packar Luft upp dem när det är installerat.
- ready-box-packed = Packat, { $size }
+-ready-box-packed = Packat, { $size }
++ready-box-packed = Packat, { $size }. Packa igen om du inte längre har koden
 +ready-box-packed-code = Packat, { $size }. Koden är { $code }
  ready-install-title = Installera Luft
  ready-install-description = Starta om till installationsprogrammet. De { $size } bredvid Windows väntar redan på det.
  ready-install-drive-description = Starta om till installationsprogrammet. De { $size } på { $drive } väntar redan på det.
+@@ -155,7 +163,7 @@
+ ## Luft is ready on Linux
+ ## $system is the name of the Linux system already installed, like "Fedora Linux 42"
+ 
+-linux-ready-description = Välj hur du vill möta det. { $system } fortsätter att starta som vanligt tills du bestämmer något annat.
++linux-ready-description = { $system } fortsätter att starta som vanligt tills du bestämmer något annat.
+ linux-ready-this-system = det här systemet
+ linux-ready-update-description = Det finns ett nyare bygge. Det ersätter det som Meet Luft har sparat och behåller loggarna från när du provade.
+ linux-ready-try-description = Starta om till Luft utan att ändra något. { $system } startar som vanligt nästa gång.
 @@ -179,6 +187,10 @@
  luft-bar-used = { $size }, { $used } används
  luft-resize-title = Ändra hur mycket utrymme Luft har
@@ -5037,6 +5183,17 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  luft-resize-passphrase = Lufts disk kan bara låsas upp med en lösenfras, och Luft kan inte skriva in den själv medan det flyttar.
  luft-resize-start-first = Starta Luft en gång så att det kan berätta för Meet Luft hur fullt det är, och kom sedan tillbaka.
  luft-resize-apart = En annan partition ligger mellan Windows och Luft, så de kan inte dela på utrymmet.
+@@ -194,8 +206,8 @@
+ luft-leftovers-description = Partitionerna som Meet Luft skapade för att starta Luft finns kvar. Luft behöver dem inte längre.
+ luft-start = Starta om till Luft
+ luft-cancel = Avbryt ändringen
+-luft-restart = Spara det du arbetar med först. Luft startar om ungefär en minut, och nästa omstart tar dig tillbaka till Windows.
+-luft-restart-pending = Spara det du arbetar med först. Luft startar om ungefär en minut och flyttar sina filer på egen hand, vilket tar några minuter. Du kan använda det under tiden.
++luft-restart = Spara det du arbetar med först. Om ungefär en minut startar Luft, och nästa omstart tar dig tillbaka till Windows.
++luft-restart-pending = Spara det du arbetar med först. Om ungefär en minut startar Luft och flyttar sina filer på egen hand, vilket tar några minuter. Du kan använda det under tiden.
+ luft-remove = Ta bort Luft från den här datorn
+ luft-remove-title = Vill du ta bort Luft från den här datorn?
+ luft-remove-description = Luft och allt i det raderas, totalt { $size }, och Windows får tillbaka utrymmet. Datorn startar Windows som förut. Det går inte att ångra.
 @@ -213,10 +225,14 @@
  resize-drive-free = { $size } ledigt på { $drive }
  resize-used = Lufts filer tar upp { $size }.
@@ -5100,6 +5257,15 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
  
  ## Progress while Meet Luft works
  ## Each message is the title, and .description the line below it.
+@@ -271,7 +297,7 @@
+ working-removing-linux = Tar bort Luft
+     .description = Tar bort dess filer och dess startpost.
+ working-writing = Skapar USB-minnet
+-    .description = Luft skrivs till hela minnet. Låt det sitta i.
++    .description = Låt USB-minnet sitta i
+ working-copying = Lägger till Luft i Ventoy
+     .description = Luft kopieras bredvid de andra ISO-filerna på minnet. Låt det sitta i.
+ working-verifying = Kontrollerar USB-minnet
 @@ -284,10 +310,11 @@
  ## After Luft was removed
  
@@ -5110,8 +5276,8 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
 -}
 +removed-description =
 +    { $platform ->
-+        [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut. Välkommen tillbaka när du vill.
-+       *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen. Välkommen tillbaka när du vill.
++        [linux] Lufts filer och dess startpost är borta, och datorn startar precis som förut.
++       *[windows] Lufts partitioner och dess startpost är borta, och Windows har allt sitt utrymme igen.
 +    }
  
  ## Making a USB stick
@@ -5157,7 +5323,40 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
 diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/desktop/locales/sv/desktop.ftl
 --- a/apps/store/meet/desktop/locales/sv/desktop.ftl
 +++ b/apps/store/meet/desktop/locales/sv/desktop.ftl
-@@ -93,14 +93,16 @@
+@@ -26,7 +26,7 @@
+ check-folder-encrypted = Dina filer ligger på en krypterad disk
+ check-folder-encrypted-detail = Luft kan inte starta från en krypterad disk än. Använd ett USB-minne för att prova det i stället.
+ check-folder-combined = Dina filer ligger på mer än en partition
+-check-folder-combined-detail = Luft kan inte starta från LVM eller RAID än. Använd ett USB-minne för att prova det i stället.
++check-folder-combined-detail = Luft kan ännu inte starta från LVM eller RAID. Använd ett USB-minne för att prova Luft i stället.
+ check-folder-filesystem = Luft kan inte starta från { $filesystem }
+ check-folder-filesystem-detail = Det startar från ext4-, btrfs- och XFS-diskar. Använd ett USB-minne för att prova det i stället.
+ check-space-free = { $size } GB ledigt
+@@ -44,7 +44,7 @@
+ check-system-encrypted = Det är krypterat, så det går ännu inte att ersätta det och behålla dina filer.
+ check-system-unknown = Disken är indelad på ett sätt som gör att Luft ännu inte kan ersätta systemet och behålla dina filer.
+ check-encryption-off = Windows är inte krypterat
+-check-encryption-off-detail = Installera Luft kan läsa dess inställningar och dina Bluetooth-enheter.
++check-encryption-off-detail = Lufts installationsprogram kan läsa Windows inställningar och dina Bluetooth-enheter.
+ check-encryption-on = Windows är krypterat med BitLocker
+ check-encryption-on-detail = Det gör inget. Windows gör plats själv, och Meet Luft för över det som Luft inte kan läsa från en låst disk. Ha återställningsnyckeln nära till hands, för säkerhets skull.
+ check-encryption-changing = BitLocker krypterar eller dekrypterar fortfarande
+@@ -79,7 +79,7 @@
+ check-firmware-key-f10 = F10
+ check-firmware-key-f2-or-delete = F2 eller Delete
+ check-firmware-key-delete = Delete
+-check-firmware-key-volume-up = volymknappen upp
++check-firmware-key-volume-up = volym upp
+ 
+ ## More of the computer's hardware
+ 
+@@ -88,21 +88,23 @@
+ check-tpm-missing-detail = Om du krypterar Luft frågar det efter en lösenfras varje gång det startar.
+ check-graphics = Grafik
+ check-graphics-detail = Fungerar direkt.
+-check-graphics-nvidia = Luft installeras med NVIDIAs egen drivrutin.
++check-graphics-nvidia = Luft installeras med NVIDIA:s egen drivrutin.
+ check-wifi-missing = Inget Wi-Fi
  check-wifi-missing-detail = Använd en nätverkskabel i Luft, eller inget nätverk alls.
  check-wifi-detail = Fungerar i Luft.
  check-wifi-broadcom = Vissa Wi-Fi-kretsar från Broadcom behöver en drivrutin som inte ingår i Luft. Ha en nätverkskabel eller en telefon som kan dela sin anslutning via USB nära till hands.
@@ -5180,8 +5379,20 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
 +       *[other] { $names } pekar på system som inte finns på den här datorn längre. De kan städas bort.
 +    }
  check-download-unavailable = Luft kan inte hämtas just nu
- check-download-unavailable-detail = Meet Luft hämtar ungefär 3 GB. Se till att du är ansluten till internet och kontrollera igen, eller använd en ISO-fil för Luft som du redan har.
+-check-download-unavailable-detail = Meet Luft hämtar ungefär 3 GB. Se till att du är ansluten till internet och kontrollera igen, eller använd en ISO-fil för Luft som du redan har.
++check-download-unavailable-detail = Kontrollera att du är ansluten till internet eller använd en ISO-fil för Luft som du redan har.
  
+ ## Choosing a Luft ISO file
+ 
+@@ -174,7 +176,7 @@
+ drive-new-partition-no-volume = Den nya partitionen har ingen volym
+ drive-start-no-guid = Startpartitionen saknar GUID
+ drive-live-no-guid = Live-partitionen saknar GUID
+-drive-box-no-guid = Flyttlådan saknar GUID
++drive-box-no-guid = Flyttpartitionen saknar GUID
+ drive-guid-unreadable = Partitionens GUID går inte att läsa
+ drive-not-gpt = Diskens partitionstabell är inte GPT
+ drive-start-no-volume = Startpartitionen har ingen volym
 @@ -213,6 +215,8 @@
  live-no-app-data-folder = Det finns ingen lokal mapp för appdata att spara Luft i
  live-pointer-unreadable = Det går inte att läsa vilken version av Luft som är den senaste
@@ -5384,28 +5595,32 @@ diff --git a/apps/system/settings/locales/sv/personalization.ftl b/apps/system/s
  settings-tiling-mode = Ordna fönster
  settings-tiling-mode-off = Av
 -settings-tiling-mode-tiling = Plattor
-+settings-tiling-mode-tiling = Plattsättning
++settings-tiling-mode-tiling = Fönsterkakling
  settings-tiling-mode-scrolling = Rullning
  settings-tiling-layout = Layout
  settings-tiling-layout-dwindle = Spiral
-@@ -65,12 +73,14 @@
+@@ -65,16 +73,18 @@
  settings-tiling-new-windows = Nya fönster öppnas
  settings-tiling-new-beside = Bredvid det aktiva fönstret
  settings-tiling-new-at-end = Sist
 -settings-tiling-shortcuts = Kortkommandon för plattor
-+settings-tiling-shortcuts = Kortkommandon för plattsättning
++settings-tiling-shortcuts = Kortkommandon för fönsterkakling
  settings-board = Tavla
  settings-board-description = Tryck två gånger på Super eller svep uppåt med fyra fingrar för att lägga arbetsytans fönster sida vid sida
 +settings-hot-corners = Aktiva hörn
 +settings-hot-corners-description = Låt pekaren vila i något av de övre hörnen för att öppna Aktivitetsvyn
  settings-see-through = Genomskinliga fönster
--settings-see-through-description = Låt skrivbordet synas genom fönstren i de här apparna. Du kan också slå på det från menyn i ett fönsters namnlist.
+ settings-see-through-description = Låt skrivbordet synas genom fönstren i de här apparna. Du kan också slå på det från menyn i ett fönsters namnlist.
 -settings-see-through-app = Genomskinlig { $app }
-+settings-see-through-description = Låt skrivbordet synas genom fönstren i de här apparna.
-+settings-see-through-app = Gör { $app } genomskinlig
++settings-see-through-app = Genomskinliga fönster för { $app }
  settings-see-through-add = Lägg till en app
  settings-see-through-add-title = Gör en app genomskinlig
  settings-see-through-amount = Hur genomskinlig
+-settings-see-through-text = Behåll texten heltäckande
++settings-see-through-text = Behåll texten ogenomskinlig
+ settings-see-through-text-description = Bara fönstrets bakgrund blir genomskinlig
+ 
+ ## Accessibility
 @@ -94,11 +104,12 @@
  settings-accessibility-typing = Skrivning
  settings-accessibility-osk = Skärmtangentbord
@@ -5453,10 +5668,10 @@ diff --git a/apps/system/settings/locales/sv/personalization.ftl b/apps/system/s
 +settings-extensions-from-copy = En kopia som du installerat från din egen mapp. Ingen har granskat den
 +settings-extensions-from-folder = Från din egen mapp, godkänt för körning inuti Luft. Ingen har granskat det
 +settings-extensions-store-only-unreviewed = Körs bara inuti Luft, vilket kräver att Utvecklarverktyg är aktiverat
-+settings-extensions-unreviewed-copy = Ogranskat, körs inuti Luft som en kopia
++settings-extensions-unreviewed-copy = Ej granskat, körs inuti Luft som en kopia
 +settings-extensions-unreviewed-copy-sandboxed = Ogranskad kopia som körs i en sandlåda när Utvecklarverktyg är avstängt
-+settings-extensions-unreviewed-folder = Ogranskat, körs inuti Luft från sin mapp
-+settings-extensions-unreviewed-folder-sandboxed = Ogranskat, körs i en sandlåda när Utvecklarverktyg är avstängt
++settings-extensions-unreviewed-folder = Ej granskat, körs inuti Luft från sin mapp
++settings-extensions-unreviewed-folder-sandboxed = Ej granskat, körs i en sandlåda när Utvecklarverktyg är avstängt
 +settings-extensions-unreviewed-managed = Din organisation tillåter inte ogranskade tillägg, så det här körs inte
 +settings-extensions-unreviewed-summary = { $note } · { $rest }
 +settings-extensions-inside = Inuti Luft
@@ -5535,7 +5750,7 @@ diff --git a/apps/system/settings/locales/sv/personalization.ftl b/apps/system/s
  
  ## Names luft and the review of changes give settings Customise shows
  
-@@ -138,10 +245,41 @@
+@@ -138,11 +245,42 @@
  settings-appearance-accent-wallpaper = Bakgrundsbild
  settings-appearance-accent-white = Vit
  settings-appearance-accent-custom = Egen
@@ -5566,17 +5781,20 @@ diff --git a/apps/system/settings/locales/sv/personalization.ftl b/apps/system/s
 +settings-gust-button = Visa Start-knappen
  settings-gust-web = Sök på webben med
  settings-taskbar-shown = Visa aktivitetsfältet
+-settings-taskbar-look = Bakgrund
 +settings-taskbar-bar = Fält
 +settings-taskbar-bar-top = Överst
 +settings-taskbar-bar-bottom = Nederst
 +settings-taskbar-bar-left = Vänster
 +settings-taskbar-bar-right = Höger
- settings-taskbar-look = Bakgrund
++settings-taskbar-look = Utseende
  settings-taskbar-look-glass = Glas
+-settings-taskbar-look-solid = Enfärgat
 +settings-taskbar-look-gradient = Tonat
- settings-taskbar-look-solid = Enfärgat
++settings-taskbar-look-solid = Ogenomskinligt
  settings-taskbar-look-transparent = Genomskinligt
  settings-taskbar-look-accent = Accentfärg
+ settings-taskbar-shape = Form
 @@ -156,5 +294,193 @@
  settings-taskbar-hide-windows = När ett fönster når fram till det
  settings-taskbar-show-pinned = Visa fästa appar
@@ -6042,10 +6260,12 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  
  ## Privacy: file history
  
-@@ -43,6 +80,8 @@
+@@ -42,7 +79,9 @@
+ settings-privacy-cleanup = Papperskorg och tillfälliga filer
  settings-privacy-empty-trash = Töm papperskorgen automatiskt
  settings-privacy-delete-temp = Radera tillfälliga filer automatiskt
- settings-privacy-delete-temp-hint = Dina filer i tillfälliga mappar som inget har använt på sistone
+-settings-privacy-delete-temp-hint = Dina filer i tillfälliga mappar som inget har använt på sistone
++settings-privacy-delete-temp-hint = Dina filer i tillfälliga mappar som inte har använts på sistone
 +settings-privacy-delete-screenshots = Radera skärmbilder automatiskt
 +settings-privacy-delete-screenshots-hint = De hamnar först i papperskorgen
  settings-privacy-delete-after = Radera efter
@@ -6216,6 +6436,15 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  settings-encryption = Enhetskryptering
  settings-encryption-not-encrypted = Av
  settings-encryption-not-encrypted-reinstall = Av, och den här datorn kan bara krypteras genom att installera Luft igen
+@@ -137,7 +251,7 @@
+ settings-encryption-turn-on = Slå på
+ settings-encryption-after-restart = Börjar kryptera när du startar om
+ settings-encryption-encrypting = Krypterar, { $percent } klart
+-settings-encryption-encrypting-paused = Krypterar, pausad vid { $percent } tills datorn är ansluten
++settings-encryption-encrypting-paused = Krypteringen är pausad vid { $percent } tills datorn ansluts till ström
+ # Button that takes back the request to encrypt before the computer restarts
+ settings-encryption-dont-encrypt = Kryptera inte
+ settings-encryption-turn-on-title = Kryptera den här datorn
 @@ -162,11 +276,13 @@
  settings-encryption-making-room = Gör plats
  settings-encryption-unlocks-chip-pin = Låses upp med säkerhetschippet och din PIN-kod
@@ -6275,17 +6504,24 @@ diff --git a/apps/system/settings/locales/sv/protection.ftl b/apps/system/settin
  settings-encryption-pins-differ = PIN-koderna matchar inte
  settings-encryption-confirm-field = Bekräfta
  settings-encryption-type-again = Skriv den igen
-@@ -241,6 +360,7 @@
- settings-recovery-description = Tar dig in om disken inte kan låsas upp av sig själv
+@@ -238,9 +357,10 @@
+ ## Recovery key
+ 
+ settings-recovery-title = Återställningsnyckel
+-settings-recovery-description = Tar dig in om disken inte kan låsas upp av sig själv
++settings-recovery-description = Ger dig åtkomst om disken inte kan låsas upp automatiskt
  settings-recovery-show = Visa
  settings-recovery-replace = Ersätt
 +settings-recovery-older-description = Ersätt den med 12 ord som är lättare att skriva.
  settings-recovery-replace-title = Vill du ersätta återställningsnyckeln?
  settings-recovery-replace-description = Den nuvarande nyckeln slutar fungera och du får en ny att spara.
  settings-recovery-replace-key = Ersätt nyckeln
-@@ -254,11 +374,12 @@
+@@ -252,13 +372,14 @@
+ ## Passwords and keys (the keyring)
+ 
  settings-passwords-title = Lösenord och nycklar
- settings-passwords-not-running = Nyckelringen körs inte
+-settings-passwords-not-running = Nyckelringen körs inte
++settings-passwords-not-running = Dina sparade lösenord och nycklar är inte tillgängliga just nu
  settings-passwords-locked = Låst
 -settings-passwords-contents = { $count ->
 -    [0] Inget sparat än
@@ -6941,7 +7177,7 @@ diff --git a/apps/system/rover/locales/sv/rover.ftl b/apps/system/rover/locales/
 +rover-vcs-summary-behind = efter { $count }
 +rover-vcs-commit = Registrera
 +rover-vcs-sync = Synkronisera
-+rover-vcs-refresh = Uppdatera versionsstatus
++rover-vcs-refresh = Uppdatera status för versionshanteringen
 +rover-vcs-changed-files-label = Ändrade filer
 +rover-vcs-no-changes = Inga lokala ändringar
 +rover-vcs-diff = Förhandsvisa skillnader
@@ -8710,7 +8946,7 @@ diff --git a/apps/system/schelf/core/locales/sv/core.ftl b/apps/system/schelf/co
 +core-file-no-source = Den här filen anger ingen källa.
 +core-file-damaged-flatpak = Den här Flatpak-filen är skadad eller innehåller ingen Flatpak-app.
 +core-file-runtime = Den här Flatpak-filen innehåller en körmiljö, inte en app. Appar som behöver den installerar den själva.
-+core-file-damaged-package = Den här paketfilen är skadad eller avsedd för en annan dator.
++core-file-damaged-package = Den här paketfilen är skadad eller inte avsedd för den här datorn.
 +core-file-unknown = { -schelf } kan inte installera den här typen av fil.
 +core-file-not-app = Den här mappen innehåller ingen app.
 +core-bundle-no-flathub = { $error }. Det gick inte att lägga till Flathub, som skulle tillhandahålla körmiljön: { $reason }
@@ -9651,15 +9887,18 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 diff --git a/extensions/seasons/locales/sv/seasons.ftl b/extensions/seasons/locales/sv/seasons.ftl
 --- a/extensions/seasons/locales/sv/seasons.ftl
 +++ b/extensions/seasons/locales/sv/seasons.ftl
-@@ -22,6 +22,8 @@
+@@ -22,8 +22,10 @@
  accent = Accentfärg
  visible = Visa på skrivbordet
      .description = Regn och snö landar på fönster och aktivitetsfältet
 +part = Flytta undan för pekaren
 +    .description = Runt pekaren och dina fingrar på det tomma skrivbordet
  sound = Ljud
-     .description = Inspelat regn medan det regnar, med åska i storm. Fortsätter spela bakom fönster
+-    .description = Inspelat regn medan det regnar, med åska i storm. Fortsätter spela bakom fönster
++    .description = Regn, med åska vid storm. Ljudet tystnar under samtal
  volume = Regnets volym
+ look = Vad som faller
+ custom-empty = Inga bilder än
 diff --git a/services/settings/locales/sv/settings.ftl b/services/settings/locales/sv/settings.ftl
 --- a/services/settings/locales/sv/settings.ftl
 +++ b/services/settings/locales/sv/settings.ftl
@@ -9829,8 +10068,23 @@ diff --git a/apps/system/settings/desktop/locales/sv/desktop.ftl b/apps/system/s
  desktop-shortcut-switch-group = Växla mellan en apps fönster
  desktop-shortcut-switch-panels = Växla mellan systemkontroller
  desktop-shortcut-cycle-windows = Växla direkt mellan fönster
-@@ -131,6 +138,12 @@
- desktop-shortcut-tiling-toggle-floating = Låt fönstret flyta eller lägg det som platta
+@@ -114,8 +121,8 @@
+ desktop-shortcut-minimize = Dölj fönstret
+ desktop-shortcut-begin-move = Flytta fönstret
+ desktop-shortcut-begin-resize = Ändra storlek på fönstret
+-desktop-shortcut-toggle-tiled-left = Docka fönstret till vänstra halvan
+-desktop-shortcut-toggle-tiled-right = Docka fönstret till högra halvan
++desktop-shortcut-toggle-tiled-left = Fäst fönstret på vänstra halvan
++desktop-shortcut-toggle-tiled-right = Fäst fönstret på högra halvan
+ desktop-shortcut-tiling-focus-left = Aktivera fönstret till vänster
+ desktop-shortcut-tiling-focus-right = Aktivera fönstret till höger
+ desktop-shortcut-tiling-focus-up = Aktivera fönstret ovanför
+@@ -128,9 +135,15 @@
+ desktop-shortcut-tiling-resize-right = Flytta fönsterkanten åt höger
+ desktop-shortcut-tiling-resize-up = Flytta fönsterkanten uppåt
+ desktop-shortcut-tiling-resize-down = Flytta fönsterkanten nedåt
+-desktop-shortcut-tiling-toggle-floating = Låt fönstret flyta eller lägg det som platta
++desktop-shortcut-tiling-toggle-floating = Låt fönstret flyta eller placera det i fönsterkaklingen
  desktop-shortcut-tiling-cycle-width = Ändra kolumnbredd
  desktop-shortcut-tiling-center-column = Centrera kolumnen
 +desktop-shortcut-tiling-maximize-column = Gör kolumnen lika bred som skärmen
@@ -9842,7 +10096,16 @@ diff --git a/apps/system/settings/desktop/locales/sv/desktop.ftl b/apps/system/s
  desktop-shortcut-tiling-overview = Visa hela remsan
  desktop-shortcut-tiling-stack-left = Stapla i kolumnen till vänster
  desktop-shortcut-tiling-stack-right = Stapla i kolumnen till höger
-@@ -173,7 +186,16 @@
+@@ -166,14 +179,23 @@
+ desktop-wallpaper-video-no-picture = Videon har ingen bild
+ 
+ ## Keyring
+-desktop-keyring-not-running = Nyckelringen körs inte
++desktop-keyring-not-running = Dina sparade lösenord och nycklar är inte tillgängliga just nu
+ desktop-keyring-denied = Bara den installerade appen Inställningar kan ändra det här
+ desktop-keyring-unsupported = Nyckelringen kan inte göra det här än
+-desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda nyckelringen just nu
++desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda dina lösenord och nycklar just nu
  
  ## Device security
  desktop-security-recovery-file-name = Återställningsnyckel.txt
@@ -10018,15 +10281,19 @@ diff --git a/packages/web/settings-pages/locales/sv/pages.ftl b/packages/web/set
  settings-page-keyboard = Tangentbord
      .keywords = inmatningskällor, tangentbordslayout, layout, kortkommandon, snabbtangenter, upprepning, tangentupprepning, språk, diktering
      .copilot-key = copilot-tangent
-@@ -60,6 +94,8 @@
+@@ -60,8 +94,10 @@
      .keywords = alla teckensnitt, typsnitt, typsnittsfamiljer, teckensnittsfamiljer, installera teckensnitt, ta bort teckensnitt
  settings-page-cursors = Pekarteman
      .keywords = pekare, muspekare, markör, markörer, fler pekare, hämta pekare
+-settings-page-tiling = Fönsterplattor
+-    .keywords = plattor, fönsterplattor, tiling, rullning, kolumner, mellanrum, spiral, dwindle, huvud och stapel, master, flytande fönster, fönsterlayout, multitasking
 +settings-page-corners = Hörn
 +    .keywords = rundade hörn, runda hörn, fyrkantiga hörn, skarpa hörn, fönsterhörn, hörnradie
- settings-page-tiling = Fönsterplattor
-     .keywords = plattor, fönsterplattor, tiling, rullning, kolumner, mellanrum, spiral, dwindle, huvud och stapel, master, flytande fönster, fönsterlayout, multitasking
++settings-page-tiling = Fönsterkakling
++    .keywords = kakling, fönsterkakling, tiling, rullning, kolumner, mellanrum, spiral, dwindle, huvud och stapel, master, flytande fönster, fönsterlayout, multitasking
  settings-page-region = Språk och region
+     .keywords = språk, översättning, nationella inställningar, format, datumformat, talformat, sifferformat, mått, enheter, måttenheter, valuta
+ settings-page-datetime = Datum och tid
 diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/sv/setup.ftl
 --- a/apps/system/setup/locales/sv/setup.ftl
 +++ b/apps/system/setup/locales/sv/setup.ftl
@@ -10083,8 +10350,12 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  
  ## Where Luft goes
  
-@@ -82,9 +114,43 @@
- setup-confirm-replace-keep-old = Luft börjar kopiera direkt. Det gamla systemet startar inte längre, och dess filer finns kvar tills du tar bort dem.
+@@ -79,12 +111,46 @@
+ setup-confirm-meet-title = Vill du installera Luft bredvid Windows?
+ setup-confirm-meet-drive-title = Vill du installera Luft på { $drive }?
+ setup-confirm-free-title = Vill du installera Luft på det lediga utrymmet?
+-setup-confirm-replace-keep-old = Luft börjar kopiera direkt. Det gamla systemet startar inte längre, och dess filer finns kvar tills du tar bort dem.
++setup-confirm-replace-keep-old = Luft börjar kopiera direkt. Det gamla systemet startar inte längre, och dess filer finns kvar tills du tar bort dem. Luft kan inte krypteras på det här sättet, så den som har disken kan läsa dina filer.
  setup-confirm-replace-erase-old = Luft börjar kopiera direkt. Det gamla systemet raderas för gott, och dina filer stannar där de är.
  setup-confirm-erase-description = Allt på disken raderas för gott, även andra system och filer.
 +setup-confirm-empty-title = Installera Luft på { $drive }?
@@ -10173,7 +10444,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  
  ## Custom space
  
-@@ -137,19 +213,26 @@
+@@ -137,33 +213,44 @@
  setup-replace-changes = Det här ändras
  setup-replace-keeps-account = Dina filer och ditt konto { $account }
  setup-replace-keeps-account-password = Dina filer och ditt konto { $account } med lösenordet
@@ -10208,8 +10479,9 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-replace-apps = Appar som är installerade där följer inte med. Hämta dem igen från Schelf.
  
  setup-replace-blocked-encrypted = Systemet är krypterat, så det går ännu inte att ersätta det och behålla dina filer.
-@@ -157,12 +240,16 @@
- setup-replace-blocked-layout = Disken är indelad på ett sätt som Luft inte kan ersätta ännu.
+ setup-replace-blocked-single = Dina filer delar partition med systemet, så det går ännu inte att ersätta det och behålla dem.
+-setup-replace-blocked-layout = Disken är indelad på ett sätt som Luft inte kan ersätta ännu.
++setup-replace-blocked-layout = Diskens partitionsindelning kan ännu inte ersättas av Luft.
  setup-replace-blocked-startup = EFI-systempartitionen är för liten för Luft, och det finns ingen /boot-partition att använda i stället.
  setup-replace-blocked-no-account = Det finns inget konto att ta med.
 +setup-replace-blocked-full = Dess disk har för lite ledigt utrymme för Luft. Frigör ungefär { $size } på den och starta sedan Luft igen.
@@ -10220,11 +10492,13 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  ## Connecting to the internet
  
  setup-network-title = Anslut till internet
+-setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare från panelen.
 +setup-network-intro = Valfritt. Det låter Luft ställa in klockan och tidszonen och håller dig ansluten när Luft har installerats.
 +setup-network-intro-owner = Valfritt. Det låter Luft ställa in klockan och hämta uppdateringar.
- setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare från panelen.
++setup-network-unavailable = Inga nätverk är tillgängliga just nu. Du kan ansluta senare från Snabbinställningar.
  setup-network-looking = Letar efter nätverk
  setup-network-cable = Ansluten med kabel
+ setup-network-show-all = Visa alla nätverk
 @@ -179,6 +266,7 @@
  ## Account
  
@@ -10233,7 +10507,7 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-account-description = Det här är kontot du loggar in med. Du kan lägga till fler personer senare i Inställningar.
  setup-account-full-name = Ditt namn
  setup-account-full-name-example = Astrid Lindgren
-@@ -186,6 +274,8 @@
+@@ -186,18 +274,32 @@
  setup-account-password = Lösenord
  setup-account-repeat = Skriv det igen
  setup-account-user-name-invalid = Använd gemener, siffror, - och _
@@ -10242,12 +10516,14 @@ diff --git a/apps/system/setup/locales/sv/setup.ftl b/apps/system/setup/locales/
  setup-account-full-name-invalid = Utelämna kommatecken och kolon
  setup-account-mismatch = Lösenorden stämmer inte överens
  
-@@ -193,11 +283,23 @@
+ ## Installing
  
  setup-finishing-failed-title = Det gick inte att installera Luft
- setup-finishing-failed-stick = Datorn startar fortfarande som förut. Du kan fortsätta använda Luft från USB-minnet eller starta om och försöka igen.
+-setup-finishing-failed-stick = Datorn startar fortfarande som förut. Du kan fortsätta använda Luft från USB-minnet eller starta om och försöka igen.
+-setup-finishing-failed-trying = Datorn startar fortfarande som förut. Du kan fortsätta använda Luft som det är nu eller starta om och försöka igen.
++setup-finishing-failed-stick = Datorn startar fortfarande som förut. Försök igen eller fortsätt använda Luft från USB-minnet.
 +setup-finishing-failed-erased = Det som Luft ersätter har redan raderats, så datorn kanske inte startar. Försök igen innan du startar om den.
- setup-finishing-failed-trying = Datorn startar fortfarande som förut. Du kan fortsätta använda Luft som det är nu eller starta om och försöka igen.
++setup-finishing-failed-trying = Datorn startar fortfarande som förut. Försök igen eller fortsätt använda Luft som det är nu.
 +setup-finishing-try-again = Försök igen
 +setup-finishing-details = Detaljer
 +setup-finishing-details-title = Vad gick fel
@@ -10378,15 +10654,17 @@ diff --git a/apps/system/signin/locales/sv/signin.ftl b/apps/system/signin/local
 diff --git a/web/site/locales/sv/site.ftl b/web/site/locales/sv/site.ftl
 --- a/web/site/locales/sv/site.ftl
 +++ b/web/site/locales/sv/site.ftl
-@@ -6,6 +6,8 @@
+@@ -6,7 +6,9 @@
  site-nav-download = Hämta
  site-nav-docs = Dokumentation
  site-nav-source = Källkod
+-site-footer-made = Skapat av { $lantharos }. Gratis och med öppen källkod, byggt på { $fedora }.
 +site-nav-brand = Grafisk profil
 +site-nav-privacy = Integritet
- site-footer-made = Skapat av { $lantharos }. Gratis och med öppen källkod, byggt på { $fedora }.
++site-footer-made = Skapat av { $lantharos }. Fri programvara med öppen källkod, byggd på { $fedora }.
  site-footer-photos = Foton av { $photographers } på Unsplash. Vart och ett av dem är en bakgrundsbild i Luft.
  site-language-button = Språk: { $language }
+ site-languages = Språk
 diff --git a/web/site/locales/sv/brand.ftl b/web/site/locales/sv/brand.ftl
 --- a/web/site/locales/sv/brand.ftl
 +++ b/web/site/locales/sv/brand.ftl
@@ -10696,7 +10974,7 @@ diff --git a/extensions/soundscapes/locales/sv/soundscapes.ftl b/extensions/soun
  forest = Skog
  cafe = Kafé
  fire = Eld
-@@ -10,12 +11,14 @@
+@@ -10,30 +11,37 @@
  rain = Regn
  white-noise = Vitt brus
  brown-noise = Brunt brus
@@ -10710,11 +10988,16 @@ diff --git a/extensions/soundscapes/locales/sv/soundscapes.ftl b/extensions/soun
 +
  volume = Volym
  sleep-timer = Sovtimer
-     .description = Tonar ut under den sista minuten och slutar sedan
-@@ -26,14 +29,19 @@
+-    .description = Tonar ut under den sista minuten och slutar sedan
++    .description = Tonar ut under den sista minuten, även när skärmen är låst
+ sleep-off = Av
+ sleep-15 = 15 minuter
+ sleep-30 = 30 minuter
+ sleep-60 = 1 timme
  sleep-90 = 1 timme 30 minuter
  pause-for-media = Pausa medan något annat spelas
-     .description = Musik och videor i andra appar. Fortsätter när de slutar
+-    .description = Musik och videor i andra appar. Fortsätter när de slutar
++    .description = Musik och videor i andra appar. Uppspelningen återupptas när de slutar
 +pause-for-calls = Pausa under samtal
 +    .description = När en app använder mikrofonen eller kameran
 +
@@ -10996,7 +11279,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-about-other-system = Ta bort det för att ge dess { $size } till Luft
  settings-about-remove = Ta bort
  settings-about-software = Programvara
-@@ -195,9 +268,28 @@
+@@ -195,35 +268,61 @@
  settings-about-problem-emergency = { $when }. Datorn var tvungen att starta om utan att vänta på appar.
  settings-about-problem-help = Det här kan hjälpa
  settings-about-problem-what = Vad som hände
@@ -11004,7 +11287,7 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-about-problem-log = Luft sparar hela loggen från den sessionen om du vill rapportera problemet till NVIDIA.
  settings-about-problem-firmware = Starta om till firmwareinställningar
  settings-about-done = Klar
-+
+ 
 +## Managed by an organization
 +
 +settings-about-managed = Hanteras av { $organization }
@@ -11023,10 +11306,12 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
 +settings-about-leave = Lämna { $organization }
 +settings-about-leave-choose = Välj filen som { $organization } gav dig för att lämna organisationen
 +settings-about-leave-files = Filer för utträde ur organisationen
- 
++
  ## Language & Region
  
-@@ -206,12 +298,18 @@
+ settings-region-language = Språk
+-settings-region-language-description = Kestrel och Lufts appar använder det direkt
++settings-region-language-description = Skrivbordet och Lufts appar byter språk direkt
  settings-region-language-next-sign-in = Appar som redan är öppna byter när de startas om, inloggningsskärmen när du loggar ut
  settings-region-formats-language = Samma som språket
  settings-region-formats = Format
@@ -11045,7 +11330,12 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-accounts-online = Onlinekonton
  
  ## Accounts: an account's row
-@@ -223,7 +321,8 @@
+ 
+ settings-accounts-sign-in-again-needed = Logga in igen för att fortsätta använda det
+-settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med datapriser
++settings-accounts-paused-metered = Synkroniseringen är pausad på en anslutning med databegränsning
+ settings-accounts-paused-battery = Synkroniseringen är pausad medan batterinivån är låg
+ settings-accounts-connecting = Ansluter
  settings-accounts-offline = Offline
  settings-accounts-offline-kept = Offline, sparade filer finns kvar
  settings-accounts-not-connected = Inte anslutet
@@ -11060,10 +11350,12 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  settings-accounts-storage-used = { $used } av { $total } används
  settings-accounts-on-device = På den här enheten
 -settings-accounts-kept = { $count ->
+-        [one] { $count } objekt sparat, resten hämtas när det öppnas
+-       *[other] { $count } objekt sparade, resten hämtas när det öppnas
 +settings-accounts-kept =
 +    { $count ->
-         [one] { $count } objekt sparat, resten hämtas när det öppnas
-        *[other] { $count } objekt sparade, resten hämtas när det öppnas
++        [one] { $count } objekt sparat, resten hämtas när objekten öppnas
++       *[other] { $count } objekt sparade, resten hämtas när objekten öppnas
      }
  settings-accounts-on-demand = Filerna hämtas när du öppnar dem
  settings-accounts-sign-in-again = Logga in igen
@@ -11095,6 +11387,15 @@ diff --git a/apps/system/settings/locales/sv/system.ftl b/apps/system/settings/l
  
  ## Accounts: signing in
  
+@@ -261,7 +374,7 @@
+ settings-accounts-password = Lösenord
+ settings-accounts-app-password = Applösenord
+ settings-accounts-user = Användarnamn
+-settings-accounts-apple-note = Använd lösenordet för ditt Apple-konto, appspecifika lösenord fungerar inte här. Apple visar sedan en kod på din iPhone, iPad eller Mac.
++settings-accounts-apple-note = Använd lösenordet för ditt Apple-konto. Appspecifika lösenord fungerar inte här. Apple visar sedan en kod på din iPhone, iPad eller Mac.
+ settings-accounts-nextcloud-browser = Webbläsaren öppnas så att du kan logga in på din server och ge Luft åtkomst.
+ settings-accounts-use-app-password = Använd ett applösenord i stället
+ settings-accounts-error-server = Ange serveradressen
 @@ -287,6 +400,47 @@
      .description = Skicka ett sms
  settings-accounts-approve = Ditt Apple-konto använder Avancerat dataskydd. Godkänn begäran på din iPhone, iPad eller Mac så att den här datorn kan öppna iCloud Drive.

@@ -63,10 +63,10 @@ settings-network-details = Detaljer
 settings-network-down = Ned
 settings-network-up = Upp
 settings-network-wifi = Wi-Fi
-settings-network-wifi-hardware-off = Avstängt med en maskinvaruknapp
+settings-network-wifi-hardware-off = Avstängt med en fysisk omkopplare
 settings-network-wifi-connected = Ansluten till { $network }
 settings-network-airplane = Flygplansläge
-settings-network-airplane-hardware = Påslaget med en maskinvaruknapp
+settings-network-airplane-hardware = Påslaget med en fysisk omkopplare
 settings-network-known = Kända nätverk
 settings-network-known-count =
     { $count ->
@@ -126,10 +126,10 @@ settings-network-autoconnect-vpn = Anslut när datorn är online
 settings-network-autoconnect-other = Anslut när den är tillgänglig
 settings-network-all-users = Tillgänglig för alla
     .description = Alla som loggar in här kan använda den
-settings-network-metered = Anslutning med datapriser
+settings-network-metered = Databegränsad anslutning
 settings-network-metered-automatic = Identifiera automatiskt
-settings-network-metered-yes = Med datapriser
-settings-network-metered-no = Utan datapriser
+settings-network-metered-yes = Databegränsad
+settings-network-metered-no = Inte databegränsad
 
 settings-network-security = Säkerhet
 settings-network-security-type = Säkerhetstyp
@@ -173,14 +173,14 @@ settings-network-ip-dns-servers = DNS-servrar för { $family }
 settings-network-ip-search-domains = Sökdomäner
     .description = Används när ett namn saknar domän, till exempel ”skrivare”
     .label = Sökdomäner för { $family }
-settings-network-ip-automatic-routes = Automatiska vägar
-    .description = Använd de vägar som nätverket föreslår
-settings-network-ip-routes = Vägar
+settings-network-ip-automatic-routes = Automatiska rutter
+    .description = Använd de rutter som nätverket föreslår
+settings-network-ip-routes = Rutter
     .description = Skicka trafik till vissa nätverk via en annan router
-settings-network-ip-add-route = Lägg till väg
+settings-network-ip-add-route = Lägg till rutt
 settings-network-route-network = Nätverk
 settings-network-route-priority = Prioritet
-settings-network-route-remove = Ta bort väg
+settings-network-route-remove = Ta bort rutt
 
 ## Network: work or school (802.1X) sign-in
 
@@ -372,7 +372,7 @@ settings-network-wireguard-error-preshared-key = Ange hela nyckeln, 44 tecken
 
 ## Bluetooth panel
 
-settings-bluetooth-hardware-off = Avstängt med en maskinvaruknapp
+settings-bluetooth-hardware-off = Avstängt med en fysisk omkopplare
 settings-bluetooth-power-on-failed = Det gick inte att slå på Bluetooth
 settings-bluetooth-power-off-failed = Det gick inte att stänga av Bluetooth
 settings-bluetooth-visible = Synlig för enheter i närheten
@@ -390,8 +390,8 @@ settings-bluetooth-paired = Mina enheter
 settings-bluetooth-nearby = Enheter i närheten
 settings-bluetooth-searching = Söker efter enheter
     .description = Försätt enheten du vill lägga till i parkopplingsläge
-settings-bluetooth-blocked = Bluetooth är avstängt med en maskinvaruknapp
-    .description = Slå på det med knappen eller tangenten på datorn
+settings-bluetooth-blocked = Bluetooth är avstängt med en fysisk omkopplare
+    .description = Slå på det med omkopplaren eller tangenten på datorn
 settings-bluetooth-details = Enhetsinformation
 settings-bluetooth-connected = Ansluten
 settings-bluetooth-connected-battery = Ansluten · batteri { $battery }

@@ -79,7 +79,7 @@ settings-privacy-clear-description = Appar visar inte längre filerna du öppnad
 settings-privacy-cleanup = Papperskorg och tillfälliga filer
 settings-privacy-empty-trash = Töm papperskorgen automatiskt
 settings-privacy-delete-temp = Radera tillfälliga filer automatiskt
-settings-privacy-delete-temp-hint = Dina filer i tillfälliga mappar som inget har använt på sistone
+settings-privacy-delete-temp-hint = Dina filer i tillfälliga mappar som inte har använts på sistone
 settings-privacy-delete-screenshots = Radera skärmbilder automatiskt
 settings-privacy-delete-screenshots-hint = De hamnar först i papperskorgen
 settings-privacy-delete-after = Radera efter
@@ -251,7 +251,7 @@ settings-encryption-not-encrypted-reinstall = Av, och den här datorn kan bara k
 settings-encryption-turn-on = Slå på
 settings-encryption-after-restart = Börjar kryptera när du startar om
 settings-encryption-encrypting = Krypterar, { $percent } klart
-settings-encryption-encrypting-paused = Krypterar, pausad vid { $percent } tills datorn är ansluten
+settings-encryption-encrypting-paused = Krypteringen är pausad vid { $percent } tills datorn ansluts till ström
 # Button that takes back the request to encrypt before the computer restarts
 settings-encryption-dont-encrypt = Kryptera inte
 settings-encryption-turn-on-title = Kryptera den här datorn
@@ -357,7 +357,7 @@ settings-encryption-type-again = Skriv den igen
 ## Recovery key
 
 settings-recovery-title = Återställningsnyckel
-settings-recovery-description = Tar dig in om disken inte kan låsas upp av sig själv
+settings-recovery-description = Ger dig åtkomst om disken inte kan låsas upp automatiskt
 settings-recovery-show = Visa
 settings-recovery-replace = Ersätt
 settings-recovery-older-description = Ersätt den med 12 ord som är lättare att skriva.
@@ -372,7 +372,7 @@ settings-recovery-fresh-description = Den tidigare nyckeln fungerar inte längre
 ## Passwords and keys (the keyring)
 
 settings-passwords-title = Lösenord och nycklar
-settings-passwords-not-running = Nyckelringen körs inte
+settings-passwords-not-running = Dina sparade lösenord och nycklar är inte tillgängliga just nu
 settings-passwords-locked = Låst
 settings-passwords-contents =
     { $count ->

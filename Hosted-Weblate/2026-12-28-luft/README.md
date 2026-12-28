@@ -2,7 +2,7 @@
 
 Källkod [Lantharos/Luft](https://github.com/Lantharos/Luft), revision a5981628ad0d22f69dc07c21697a50172cb31b70.
 
-Network Sign-In har fyra översättningar sparade och verifierade i Babblebird. Terminal har 69 manuellt översatta Fluent-poster i reviewed/. Åtta av dessa har även sparats i Babblebird. Focus har 34 lokalt granskade poster. Keystrokes, Now Playing och Visualizer har ytterligare 96 lokalt granskade poster. Övriga poster är ännu inte sparade där. Övriga områden återstår.
+Network Sign-In har fyra översättningar sparade och verifierade i Babblebird. Terminal har 69 manuellt översatta Fluent-poster i reviewed/. Åtta av dessa har även sparats i Babblebird. Focus har 34 lokalt granskade poster. Keystrokes, Now Playing och Visualizer har ytterligare 96 lokalt granskade poster. Ytterligare verifierade poster redovisas i live-verified.tsv.
 
 terminal.tsv och terminal-desktop.tsv innehåller radgranskningen. build-terminal.py bygger filerna från original/. check-fluent.py kontrollerar syntax, nycklar, variabler, termer, attribut och pluralgrenar och kör l10n-lint, msgfmt, svlang och hunspell. Swedish FOSS Terminology-matchningar finns i terminology-matches.tsv. Lufts egen svenska ordlista och stilguide används som främsta referens. Svlang kan ge utslag för korta etiketter och namn. Rapporternas gzip-filer finns i qa/terminal/ och qa/focus/. Kör check-fluent.py med terminal, focus, keystrokes, now-playing eller visualizer som argument för respektive katalog. Övriga rapporter finns i qa/ med motsvarande namn.
 
@@ -64,14 +64,16 @@ Anslutningar har kompletterats med 87 poster. Två WireGuard-poster fick dessuto
 
 Mailmans inställningar, skrivfönster och skrivbordsmeddelanden har kompletterats. Detsamma gäller organisationens policytexter, diskredigeraren, programvarufel, konton, skrivbordets inställningar, webbgränssnittet och återstående mindre källfiler. Tidigare granskade terminal- och tilläggsfiler ingår nu också i manifestet.
 
-Manifestet täcker samtliga källfiler med saknade svenska nycklar i den granskade källkodsrevisionen. Befintliga översättningar är till största delen strukturkontrollerade och har ännu inte fått fullständig manuell radgranskning. Förslagen är lokala och har inte masspublicerats på Babblebird. Se live-verified.tsv för de få poster som verifierats på webbplatsen.
+Manifestet täcker samtliga källfiler med saknade svenska nycklar i den granskade källkodsrevisionen. Befintliga översättningar har jämförts radvis med engelskan. Förslagen har ännu inte masspublicerats på Babblebird. Se live-verified.tsv för de få poster som verifierats på webbplatsen.
 
 En direkt användbar patch för 77 källfiler finns i luft-sv.patch. Den har kontrollerats med git apply --check mot a5981628ad0d22f69dc07c21697a50172cb31b70. export-patch.py skapar om patchen från de granskade katalogerna. Den är inte inskickad till Lufts källkodsförråd.
 
-Tre ytterligare Terrarium-poster har sparats och verifierats i Babblebird. Sidans källtexter kan skilja sig från källkodsrevisionen. Kontrollera därför källtext och sökväg för varje post före publicering.
+Terrarium-poster har sparats och verifierats i Babblebird. Sidans källtexter kan skilja sig från källkodsrevisionen. Kontrollera därför källtext och sökväg för varje post före publicering.
 
 Alla 78 engelska Fluent-filer i källrevisionen ingår nu i kontrollen, totalt 9 367 poster. Källrevisionens HEAD verifierades mot GitHub. Granskningen av befintlig svenska hittade två attributavvikelser i WireGuard, redan korrigerade, och fyra texter där hänvisningen till NVIDIA hade fallit bort eller ändrats. Dessa har korrigerats. Enterprise för nätverkssäkerhet har återgetts som Företag. Se work/system/corrections.ftl och work/connections/corrections.ftl.
 
-audit-source.py redovisar ursprungliga källfilers saknade nycklar, identiska texter och strukturella avvikelser i qa/source-audit/. Identiska texter kan vara korrekta namn, tangentbeteckningar eller tekniska termer. Den fullständiga semantiska radgranskningen av tidigare översättningar återstår. Kontrollen av svensk FOSS-terminologi använder den lokala termlistan och Lufts TBX; ett separat kommando med namnet swedish-foss-terminology kunde inte hittas. Hunspell kördes med sv_SE. Lint- och svlang-varningar kräver fortsatt bedömning.
+audit-source.py redovisar ursprungliga källfilers saknade nycklar, identiska texter och strukturella avvikelser i qa/source-audit/. Identiska texter kan vara korrekta namn, tangentbeteckningar eller tekniska termer. qa/manual-review.tsv redovisar jämförelsen av samtliga 2 461 befintliga poster. Kontrollen av svensk FOSS-terminologi använder den lokala termlistan och Lufts TBX; ett separat kommando med namnet swedish-foss-terminology kunde inte hittas. Hunspell kördes med sv_SE. Lint- och svlang-varningar kräver fortsatt bedömning.
 
 Vid jämförelse av befintliga anslutningstexter förtydligades OWE till Förbättrat öppet nätverk. Mailmans inställningar använder nu Avsändargranskning och Grupper, i enlighet med övriga Mailman-texter.
+
+Den manuella jämförelsen rättade bland annat saknad krypteringsvarning i installationsprogrammet, felaktiga TPM-uppgifter på webbplatsen, ljud under samtal och en saknad kodvarning i Meet Luft. semantic-risk.py listar möjliga negationsavvikelser för kontroll. Verktyget hittar även korrekta omskrivningar. Ytterligare 44 Terrarium-poster har sparats och verifierats i Babblebird.

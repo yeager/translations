@@ -121,8 +121,8 @@ desktop-shortcut-close = Stäng fönstret
 desktop-shortcut-minimize = Dölj fönstret
 desktop-shortcut-begin-move = Flytta fönstret
 desktop-shortcut-begin-resize = Ändra storlek på fönstret
-desktop-shortcut-toggle-tiled-left = Docka fönstret till vänstra halvan
-desktop-shortcut-toggle-tiled-right = Docka fönstret till högra halvan
+desktop-shortcut-toggle-tiled-left = Fäst fönstret på vänstra halvan
+desktop-shortcut-toggle-tiled-right = Fäst fönstret på högra halvan
 desktop-shortcut-tiling-focus-left = Aktivera fönstret till vänster
 desktop-shortcut-tiling-focus-right = Aktivera fönstret till höger
 desktop-shortcut-tiling-focus-up = Aktivera fönstret ovanför
@@ -135,7 +135,7 @@ desktop-shortcut-tiling-resize-left = Flytta fönsterkanten åt vänster
 desktop-shortcut-tiling-resize-right = Flytta fönsterkanten åt höger
 desktop-shortcut-tiling-resize-up = Flytta fönsterkanten uppåt
 desktop-shortcut-tiling-resize-down = Flytta fönsterkanten nedåt
-desktop-shortcut-tiling-toggle-floating = Låt fönstret flyta eller lägg det som platta
+desktop-shortcut-tiling-toggle-floating = Låt fönstret flyta eller placera det i fönsterkaklingen
 desktop-shortcut-tiling-cycle-width = Ändra kolumnbredd
 desktop-shortcut-tiling-center-column = Centrera kolumnen
 desktop-shortcut-tiling-maximize-column = Gör kolumnen lika bred som skärmen
@@ -179,10 +179,10 @@ desktop-fonts-magpie-missing = Magpie är inte installerad
 desktop-wallpaper-video-no-picture = Videon har ingen bild
 
 ## Keyring
-desktop-keyring-not-running = Nyckelringen körs inte
+desktop-keyring-not-running = Dina sparade lösenord och nycklar är inte tillgängliga just nu
 desktop-keyring-denied = Bara den installerade appen Inställningar kan ändra det här
 desktop-keyring-unsupported = Nyckelringen kan inte göra det här än
-desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda nyckelringen just nu
+desktop-keyring-reseal-failed = Säkerhetschippet kunde inte skydda dina lösenord och nycklar just nu
 
 ## Device security
 desktop-security-recovery-file-name = Återställningsnyckel.txt
