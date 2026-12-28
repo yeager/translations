@@ -16,7 +16,7 @@ Tjugoen filer har kompletterats med 246 saknade poster, inklusive filer som sakn
 
 reference/ innehåller Lufts svenska TBX och stilguider. terminology.tsv bygger på TBX samt lokala tillägg. Lintervarningar om identiska namn och böjningsformer behöver bedömas i sitt sammanhang. Matchningar mot Swedish FOSS Terminology finns i terminology-matches.tsv.
 
-find-reuse.py tar sökvägen till källkodens checkout och hittar entydiga exakta träffar i befintliga svenska kataloger. build-reuse-drafts.py skapar partiella utkast i drafts/reuse/. 614 poster i 36 filer återstår att kontextgranska. De är inte publicerade. QA finns i qa/reuse-draft/. De svenska källfilerna på GitHub och Babblebird kan skilja sig åt.
+find-reuse.py hittar exakta källträffar i svenska kataloger. Samtliga 804 kandidater i reuse-candidates.jsonl hör nu till filer som omfattas av supplements/manifest.json. De äldre utkasten har ersatts av de fullständiga katalogerna i reviewed/. Tomma reuse-draft-rapporter utgör ingen språkgranskning. Källfiler och Babblebird kan skilja sig åt.
 
 Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ innehåller radgranskningen och en separat kontroll av variabler och pluralgrenar. Rovers dialogkatalog med 260 poster och skrivbordskatalog med 131 poster har också granskats. work/rover-dialogs/ innehåller radgranskningen.
 
@@ -257,3 +257,7 @@ Appnamnet Diskar har samordnats mellan katalogerna. Övriga språk i källkoden 
 Årstiders katalog har jämförts rad för rad, inklusive egna bilder och rörelseinställningar. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Ljudlandskapskatalogen har jämförts rad för rad, inklusive sovtimer och uppspelning. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Den nya liveinventeringen omfattar 43 områden och 10 383 poster. 6 451 saknar översättning i Babblebird. För alla dessa finns ett lokalt förslag med matchande källtext. 246 befintliga liveöversättningar skiljer sig från de lokala formuleringarna. Se qa/babblebird/live-local-differences.tsv innan något skrivs över.
+
+audit-live-format.py jämför variabler, termer och attribut i liveöversättningarna. Två saknade WireGuard-beskrivningar rättades och verifierades via läs-API:t. Vid den efterföljande kontrollen hade inga av de 3 932 översatta posterna strukturskillnader enligt denna kontroll. Den kontrollerar inte betydelsen i varje formulering.

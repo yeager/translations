@@ -24,6 +24,12 @@ for line in (root/'reuse-candidates.jsonl').read_text().splitlines():
  text=serializer.serialize_entry(msg)
  assert not any(isinstance(x,ast.Junk) for x in parser.parse(text).body),key
  groups[r['file']].append((r,msg,text))
+if not groups:
+ qa=root/'qa/reuse-draft';qa.mkdir(parents=True,exist_ok=True)
+ for f in qa.glob('*.gz'):f.unlink()
+ (qa/'summary.json').write_text(json.dumps({'files':0,'draft_entries':0,'status':'superseded','note':'All candidate files are covered by supplements/manifest.json. Review the complete catalogs in reviewed/.'},indent=2)+'\n')
+ print('All reuse candidates superseded by full catalogs')
+ raise SystemExit(0)
 out=root/'drafts/reuse'
 if out.exists():shutil.rmtree(out)
 out.mkdir(parents=True,exist_ok=True)
