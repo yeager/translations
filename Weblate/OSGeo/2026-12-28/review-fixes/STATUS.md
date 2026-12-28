@@ -43,3 +43,5 @@ GRASS modules: delta korrigerat till 154 aktiva poster. Två utgångna poster ut
 OSGeoLive: fem komponenter har fått ytterligare 11 lokala rättningar av geografiska objekt, OGC-standardnamn och kontext. msgfmt och l10n-lint godkände deltan. URL-, kod- och printf-jämförelse godkänd efter kontroll av skiljetecken vid URL. Väntar på Weblate.
 
 OSGeoLive: ytterligare fyra kontextgranskade strängar i GeoMoose, SAGA, QGIS Server och iD. Återställde svensk text i en tidigare engelskspråkig länkbeskrivning. msgfmt och l10n-lint godkände deltan (0 fel, en versalvarning för produktnamnet iD). Väntar på Weblate.
+
+OSGeoLive: sammanställd uppladdningskö i pending-osgeolive/upload-queue, 88 komponentfiler med 302 ändrade poster mot sparat serverunderlag. Samtliga klarar msgfmt, l10n-lint 0 fel och 7 varningar. Kontrollerat källans URL:er, RST-roller, printf och XML-taggar. Två URL-avvikelser i kontrollen var skiljetecken. Efter kontroll rättades även PostGIS- och MapCache-snabbstart. Kön är ännu inte uppladdad. API svarar 403 med Cloudflare challenge.
