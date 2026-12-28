@@ -79,3 +79,5 @@ Vid jämförelse av befintliga anslutningstexter förtydligades OWE till Förbä
 Den manuella jämförelsen rättade bland annat saknad krypteringsvarning i installationsprogrammet, felaktiga TPM-uppgifter på webbplatsen, ljud under samtal och en saknad kodvarning i Meet Luft. semantic-risk.py listar möjliga negationsavvikelser för kontroll. Verktyget hittar även korrekta omskrivningar. Ytterligare 44 Terrarium-poster har sparats och verifierats i Babblebird.
 
 Ytterligare 34 Focus-poster har sparats och verifierats i Babblebird. Komplexa former finns i live-focus-forms.json. Webbplatsens texter har kontrollerats efter sparning.
+
+Keystrokes samtliga 40 poster har sparats och verifierats i Babblebird. Vyn To do var tom efter sparningen.
