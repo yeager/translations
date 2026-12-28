@@ -37630,5 +37630,185 @@
     "readback": {
       "other": "``utils.version.get_version()`` returnerar versionsnummer för utgåvekandidater som följer :pep:`440` (t.ex. '1.10rc1' i stället för '1.10c1')."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:48f05bc1b7fbd5a96ba20bb9805f1952:l:sv",
+    "source": {
+      "other": "Support for ``skip_validation`` in ``BaseCommand.execute(**options)`` is removed. Use ``skip_checks`` (added in Django 1.7) instead."
+    },
+    "old": {
+      "other": "Stöd för ``skip_validation`` i ``BaseCommand.execute(**options)`` har tagits bort. Använd ``skip_checks`` (tillagd i Django 1.7) istället."
+    },
+    "readback": {
+      "other": "Stöd för ``skip_validation`` i ``BaseCommand.execute(**options)`` har tagits bort. Använd i stället ``skip_checks`` (tillagt i Django 1.7)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9a9252e3197f94ba33f3286652d04ed7:l:sv",
+    "source": {
+      "other": ":djadmin:`loaddata` now raises a ``CommandError`` instead of showing a warning when the specified fixture file is not found."
+    },
+    "old": {
+      "other": ":djadmin:`loaddata` ger nu upphov till ett ``CommandError`` istället för att visa en varning när den angivna fixture-filen inte hittas."
+    },
+    "readback": {
+      "other": ":djadmin:`loaddata` ger nu upphov till ett ``CommandError`` i stället för att visa en varning när den angivna fixturfilen inte hittas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:310315df5781acbffcf932edaeb285ca:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.backends.ModelBackend` and :class:`~django.contrib.auth.backends.RemoteUserBackend` now reject inactive users. This means that inactive users can't login and will be logged out if they are switched from ``is_active=True`` to ``False``. If you need the previous behavior, use the new :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` or :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` in :setting:`AUTHENTICATION_BACKENDS` instead."
+    },
+    "old": {
+      "other": ":class:`~django.contrib.auth.backends.ModelBackend` och :class:`~django.contrib.auth.backends.RemoteUserBackend` avvisar nu inaktiva användare. Detta innebär att inaktiva användare inte kan logga in och kommer att loggas ut om de byts från ``is_active=True`` till ``False``. Om du behöver det tidigare beteendet, använd den nya :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` eller :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` i :setting:`AUTHENTICATION_BACKENDS` istället."
+    },
+    "readback": {
+      "other": ":class:`~django.contrib.auth.backends.ModelBackend` och :class:`~django.contrib.auth.backends.RemoteUserBackend` avvisar nu inaktiva användare. Inaktiva användare kan därför inte logga in och loggas ut om de ändras från ``is_active=True`` till ``False``. Om du behöver det tidigare beteendet använder du i stället den nya :class:`~django.contrib.auth.backends.AllowAllUsersModelBackend` eller :class:`~django.contrib.auth.backends.AllowAllUsersRemoteUserBackend` i :setting:`AUTHENTICATION_BACKENDS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cce17d9ba4aaa74de77359a08506656a:l:sv",
+    "source": {
+      "other": ":meth:`Storage.save() <django.core.files.storage.Storage.save>` no longer replaces ``'\\'`` with ``'/'``. This behavior is moved to :class:`~django.core.files.storage.FileSystemStorage` since this is a storage specific implementation detail. Any Windows user with a custom storage implementation that relies on this behavior will need to implement it in the custom storage's ``save()`` method."
+    },
+    "old": {
+      "other": ":meth:`Storage.save() <django.core.files.storage.Storage.save>`` ersätter inte längre ``'\\'`` med ``'/'``. Detta beteende flyttas till :class:`~django.core.files.storage.FileSystemStorage` eftersom detta är en lagringsspecifik implementationsdetalj. Alla Windows-användare med en anpassad lagringsimplementering som förlitar sig på detta beteende måste implementera det i den anpassade lagringens ``save()``-metod."
+    },
+    "readback": {
+      "other": ":meth:`Storage.save() <django.core.files.storage.Storage.save>` ersätter inte längre ``'\\'`` med ``'/'``. Beteendet har flyttats till :class:`~django.core.files.storage.FileSystemStorage`, eftersom det är en lagringsspecifik implementationsdetalj. Windows-användare med en egen lagringsimplementation som förlitar sig på detta beteende behöver implementera det i lagringens ``save()``-metod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f631cf9ad409139c1362eef8d532750e:l:sv",
+    "source": {
+      "other": "If you subclass ``AbstractBaseUser`` and override ``clean()``, be sure it calls ``super()``. :meth:`.AbstractBaseUser.normalize_username` is called in a new :meth:`.AbstractBaseUser.clean` method."
+    },
+    "old": {
+      "other": "Om du underklassar ``AbstractBaseUser`` och åsidosätter ``clean()``, se till att den anropar ``super()``. :meth:`.AbstractBaseUser.normalize_username` anropas i en ny :meth:`.AbstractBaseUser.clean` metod."
+    },
+    "readback": {
+      "other": "Om du skapar en underklass till ``AbstractBaseUser`` och åsidosätter ``clean()``, se till att den anropar ``super()``. :meth:`.AbstractBaseUser.normalize_username` anropas i en ny :meth:`.AbstractBaseUser.clean`-metod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:604a16bec540d74d8c2beb9e876b99f6:l:sv",
+    "source": {
+      "other": "When ``USE_L10N`` is ``True``, localization is now applied for the :tfilter:`date` and :tfilter:`time` filters when no format string is specified. The ``DATE_FORMAT`` and ``TIME_FORMAT`` specifiers from the active locale are used instead of the settings of the same name."
+    },
+    "old": {
+      "other": "När ``USE_L10N`` är ``True`` tillämpas nu lokalisering för filtren :tfilter:`date` och :tfilter:`time` om ingen formatsträng anges. Då används ``DATE_FORMAT`` och ``TIME_FORMAT`` från den aktiva lokalen i stället för inställningarna med samma namn."
+    },
+    "readback": {
+      "other": "När ``USE_L10N`` är ``True`` tillämpas nu lokalisering för filtren :tfilter:`date` och :tfilter:`time` om ingen formatsträng anges. Då används ``DATE_FORMAT`` och ``TIME_FORMAT`` från det aktiva språkområdet i stället för inställningarna med samma namn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5acc7f305eb088220726a8977d1ae87a:l:sv",
+    "source": {
+      "other": "Third-party storage backends should implement the new methods and mark the old ones as deprecated. Until then, the new ``get_*_time()`` methods on the base :class:`~django.core.files.storage.Storage` class convert ``datetime``\\s from the old methods as required and emit a deprecation warning as they do so."
+    },
+    "old": {
+      "other": "Lagringsmoduler från tredje part bör implementera de nya metoderna och markera de gamla som utfasade. Fram till dess konverterar de nya metoderna ``get_*_time()`` i basklassen :class:`~django.core.files.storage.Storage` vid behov ``datetime``-värden från de gamla metoderna och utfärdar samtidigt en varning om utfasning."
+    },
+    "readback": {
+      "other": "Lagringsserverdelar från tredje part bör implementera de nya metoderna och markera de gamla som utfasade. Fram till dess konverterar de nya metoderna ``get_*_time()`` i basklassen :class:`~django.core.files.storage.Storage` vid behov ``datetime``-värden från de gamla metoderna och utfärdar samtidigt en varning om utfasning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce35f83731c83434664d12318d9304ce:l:sv",
+    "source": {
+      "other": "If you're using Oracle, ``CharField`` uses a different database field  type (``NVARCHAR2``) than ``CommaSeparatedIntegerField`` (``VARCHAR2``). Depending on your database settings, this might imply a different encoding, and thus a different length (in bytes) for the same contents. If your stored values are longer than the 4000 byte limit of ``NVARCHAR2``, you should use ``TextField`` (``NCLOB``) instead. In this case, if you have any queries that group by the field (e.g. annotating the model with an aggregation or using ``distinct()``) you'll need to change them (to defer the field)."
+    },
+    "old": {
+      "other": "Om du använder Oracle använder ``CharField`` en annan typ av databasfält (``NVARCHAR2``) än ``CommaSeparatedIntegerField`` (``VARCHAR2``). Beroende på dina databasinställningar kan detta innebära en annan kodning och därmed en annan längd (i byte) för samma innehåll. Om dina lagrade värden är längre än gränsen på 4000 byte för ``NVARCHAR2`` bör du använda ``TextField`` (``NCLOB``) istället. Om du i det här fallet har frågor som grupperar efter fältet (t.ex. genom att kommentera modellen med en aggregering eller använda ``distinct()``) måste du ändra dem (så att fältet skjuts upp)."
+    },
+    "readback": {
+      "other": "Om du använder Oracle använder ``CharField`` en annan typ av databasfält (``NVARCHAR2``) än ``CommaSeparatedIntegerField`` (``VARCHAR2``). Beroende på databasinställningarna kan det innebära en annan kodning och därmed en annan längd i byte för samma innehåll. Om dina lagrade värden överskrider gränsen på 4 000 byte för ``NVARCHAR2`` bör du använda ``TextField`` (``NCLOB``) i stället. Om du då har frågor som grupperar efter fältet, till exempel genom att annotera modellen med ett aggregat eller använda ``distinct()``, måste du ändra dem så att fältet hämtas senare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6826dced674d04899880c729f0104a83:l:sv",
+    "source": {
+      "other": "The private keyword arguments ``virtual_only`` in ``Field.contribute_to_class()`` and ``virtual`` in ``Model._meta.add_field()`` are deprecated in favor of ``private_only`` and ``private``, respectively."
+    },
+    "old": {
+      "other": "De privata nyckelordsargumenten ``virtual_only`` i ``Field.contribute_to_class()`` och ``virtual`` i ``Model._meta.add_field()`` är föråldrade till förmån för ``private_only`` respektive ``private``."
+    },
+    "readback": {
+      "other": "De privata nyckelordsargumenten ``virtual_only`` i ``Field.contribute_to_class()`` och ``virtual`` i ``Model._meta.add_field()`` fasas ut till förmån för ``private_only`` respektive ``private``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b3fb0174465b967098a4a8ac0d1cc0c:l:sv",
+    "source": {
+      "other": "Private ``FileField`` methods ``get_directory_name()`` and ``get_filename()`` are deprecated in favor of performing this work in :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>`."
+    },
+    "old": {
+      "other": "De privata ``FileField``-metoderna ``get_directory_name()`` och ``get_filename()`` fasas ut till förmån för att utföra arbetet i :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>`."
+    },
+    "readback": {
+      "other": "De privata ``FileField``-metoderna ``get_directory_name()`` och ``get_filename()`` fasas ut. Utför i stället arbetet i :meth:`Storage.generate_filename() <django.core.files.storage.Storage.generate_filename>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:42b74022933611e2fe1865f0120b3d47:l:sv",
+    "source": {
+      "other": "The ability to :func:`~django.urls.reverse` URLs using a dotted Python path is removed."
+    },
+    "old": {
+      "other": "Möjligheten att :func:`~django.urls.reverse` URL:er som använder en Python-sökväg med punkter har tagits bort."
+    },
+    "readback": {
+      "other": "Möjligheten att slå upp URL:er med :func:`~django.urls.reverse` via en punktseparerad Python-sökväg har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a085e49a0c3a4fa6376c0a601601dab0:l:sv",
+    "source": {
+      "other": "Properties: ``aggregates`` and ``aggregate_select``"
+    },
+    "old": {
+      "other": "Egenskaper: ``aggregat`` och ``aggregate_select``"
+    },
+    "readback": {
+      "other": "Egenskaper: ``aggregates`` och ``aggregate_select``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f05fbc8d08d825cb2949e1abf552fee1:l:sv",
+    "source": {
+      "other": ":doc:`Template response APIs </ref/template-response>` enforce the use of :class:`dict` and backend-dependent template objects instead of :class:`~django.template.Context` and :class:`~django.template.Template` respectively."
+    },
+    "old": {
+      "other": ":doc:`API:erna för mallsvar </ref/template-response>` kräver att :class:`dict` och backendberoende mallobjekt används i stället för :class:`~django.template.Context` respektive :class:`~django.template.Template`."
+    },
+    "readback": {
+      "other": ":doc:`API:erna för mallsvar </ref/template-response>` kräver att :class:`dict` och serverdelsberoende mallobjekt används i stället för :class:`~django.template.Context` respektive :class:`~django.template.Template`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:848fc285b1efaa5b8080955e596f3fcb:l:sv",
+    "source": {
+      "other": "The ``current_app`` parameter for the following function and classes is removed:"
+    },
+    "old": {
+      "other": "Parametern ``current_app`` för följande funktioner och klasser har tagits bort:"
+    },
+    "readback": {
+      "other": "Parametern ``current_app`` har tagits bort från följande funktion och klasser:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ba2c9b28e2501de03b54802069cad77f:l:sv",
+    "source": {
+      "other": "The warning that :class:`~django.core.signing.Signer` issued when given an invalid separator is now a ``ValueError``."
+    },
+    "old": {
+      "other": "Den varning som :class:`~django.core.signing.Signer` tidigare utfärdade vid en ogiltig avgränsare är nu ett ``ValueError``."
+    },
+    "readback": {
+      "other": "Varningen som :class:`~django.core.signing.Signer` tidigare utfärdade vid en ogiltig avgränsare är nu ett ``ValueError``."
+    }
   }
 ]
