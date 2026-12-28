@@ -15538,5 +15538,569 @@
     "readback": {
       "other": "Vilka geospatiala bibliotek som krävs för en GeoDjango-installation beror på vilken rumslig databas som används. Nedan listas bibliotekskraven, versionerna som stöds och eventuella anmärkningar för varje databasbakände som stöds."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9b068d9baaa9984896a376d3f200c1bd:l:sv",
+    "source": {
+      "other": "Like other Django contrib applications, you will *only* need to add :mod:`django.contrib.gis` to :setting:`INSTALLED_APPS` in your settings. This is so that the ``gis`` templates can be located -- if not done, then features such as the geographic admin or KML sitemaps will not function properly."
+    },
+    "old": {
+      "other": "Precis som andra Django Contrib-appar behöver du *bara* lägga till :mod:`django.contrib.gis` till :setting:`INSTALLED_APPS` i dina inställningar. Detta är så att ``gis``-mallarna kan lokaliseras - om det inte görs kommer funktioner som den geografiska administratören eller KML-webbplatskartor inte att fungera korrekt."
+    },
+    "readback": {
+      "other": "Precis som för andra Django-tillägg behöver du *bara* lägga till :mod:`django.contrib.gis` i :setting:`INSTALLED_APPS` i dina inställningar. Det gör att Django kan hitta ``gis``-mallarna. Annars fungerar inte funktioner som det geografiska administrationsgränssnittet eller KML-webbplatskartor korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:89376f4753afe8f02a0202e0056655c6:l:sv",
+    "source": {
+      "other": "By far, the most common problem when installing GeoDjango is that the external shared libraries (e.g., for GEOS and GDAL) cannot be located. [#]_ Typically, the cause of this problem is that the operating system isn't aware of the directory where the libraries built from source were installed."
+    },
+    "old": {
+      "other": "Det vanligaste problemet vid installation av GeoDjango är med stor marginal att de externa delade biblioteken, till exempel för GEOS och GDAL, inte kan hittas. [#]_ Vanligtvis beror det på att operativsystemet inte känner till katalogen där biblioteken som byggts från källkod installerades."
+    },
+    "readback": {
+      "other": "Det vanligaste problemet vid installation av GeoDjango är med stor marginal att de externa delade biblioteken, till exempel för GEOS och GDAL, inte kan hittas. [#]_ Vanligen beror det på att operativsystemet inte känner till katalogen där biblioteken som byggts från källkod installerades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ffbba889f84436eca0fd42d74342ab59:l:sv",
+    "source": {
+      "other": "A user may set this environment variable to customize the library paths they want to use. The typical library directory for software built from source is ``/usr/local/lib``. Thus, ``/usr/local/lib`` needs to be included in the ``LD_LIBRARY_PATH`` variable. For example, the user could place the following in their bash profile:"
+    },
+    "old": {
+      "other": "En användare kan ange denna miljövariabel för att anpassa de bibliotekssökvägar som ska användas. Den typiska bibliotekskatalogen för programvara som byggts från källkod är ``/usr/local/lib``. Därför behöver ``/usr/local/lib`` inkluderas i variabeln ``LD_LIBRARY_PATH``. Användaren kan till exempel lägga följande i sin bash-profil:"
+    },
+    "readback": {
+      "other": "En användare kan ange denna miljövariabel för att anpassa de bibliotekssökvägar som ska användas. Den vanliga bibliotekskatalogen för programvara som byggts från källkod är ``/usr/local/lib``. Därför behöver ``/usr/local/lib`` inkluderas i variabeln ``LD_LIBRARY_PATH``. Användaren kan till exempel lägga följande i sin Bash-profil:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f3e25a152705fd064fae4548cbff0634:l:sv",
+    "source": {
+      "other": "GeoDjango uses the ``find_library`` function (from the ``ctypes.util`` Python module) to discover libraries. The ``find_library`` routine uses a program called ``objdump`` (part of the ``binutils`` package) to verify a shared library on GNU/Linux systems. Thus, if ``binutils`` is not installed on your Linux system then Python's ctypes may not be able to find your library even if your library path is set correctly and geospatial libraries were built perfectly."
+    },
+    "old": {
+      "other": "GeoDjango använder funktionen ``find_library`` (från Python-modulen ``ctypes.util``) för att hitta bibliotek. Rutinen ``find_library`` använder ett program med namnet ``objdump`` (del av paketet ``binutils``) för att verifiera ett delat bibliotek på GNU/Linux-system. Om ``binutils`` inte är installerat på Linux-systemet kanske därför Pythons ctypes inte kan hitta biblioteket, även om bibliotekssökvägen är korrekt angiven och de geospatiala biblioteken är perfekt byggda."
+    },
+    "readback": {
+      "other": "GeoDjango använder funktionen ``find_library`` (från Python-modulen ``ctypes.util``) för att hitta bibliotek. Funktionen ``find_library`` använder programmet ``objdump`` (en del av paketet ``binutils``) för att verifiera ett delat bibliotek på GNU/Linux-system. Om ``binutils`` saknas på Linux-systemet kanske Pythons ctypes därför inte kan hitta biblioteket, även om bibliotekssökvägen är korrekt angiven och de geospatiala biblioteken har byggts utan problem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b89c3e7b9ed01ed5a9ba65f05bfedef5:l:sv",
+    "source": {
+      "other": "You can check if the path is set up correctly by typing ``which psql`` at a terminal prompt."
+    },
+    "old": {
+      "other": "Du kan kontrollera om sökvägen är korrekt inställd genom att skriva ``which psql`` i en terminalprompt."
+    },
+    "readback": {
+      "other": "Du kan kontrollera om sökvägen är korrekt inställd genom att skriva ``which psql`` i terminalen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cabace47a8d5965d7ff56e77fe2ff6d9:l:sv",
+    "source": {
+      "other": "`MacPorts`__ may be used to install GeoDjango prerequisites on computers running macOS. Because MacPorts still builds the software from source, `Xcode`_ is required."
+    },
+    "old": {
+      "other": "`MacPorts`__ kan användas för att installera GeoDjangos förutsättningar på datorer som kör macOS. Eftersom MacPorts fortfarande bygger programvaran från källkod krävs `Xcode`_."
+    },
+    "readback": {
+      "other": "`MacPorts`__ kan användas för att installera de paket som GeoDjango kräver på datorer som kör macOS. Eftersom MacPorts fortfarande bygger programvaran från källkod krävs `Xcode`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4ad6fa7bf23cfb7a80da7cfba7a6bf69:l:sv",
+    "source": {
+      "other": "The `OSGeo4W installer`_ helps to install the PROJ, GDAL, and GEOS libraries required by GeoDjango. First, download the `OSGeo4W installer`_, and run it. Select :menuselection:`Express Web-GIS Install` and click next. In the 'Select Packages' list, ensure that GDAL is selected. If any other packages are enabled by default, they are not required by GeoDjango and may be unchecked safely. After clicking next and accepting the license agreements, the packages will be automatically downloaded and installed, after which you may exit the installer."
+    },
+    "old": {
+      "other": "`Installationsprogrammet OSGeo4W`_ hjälper till att installera de PROJ-, GDAL- och GEOS-bibliotek som GeoDjango kräver. Hämta först `installationsprogrammet OSGeo4W`_ och kör det. Välj :menuselection:`Express Web-GIS Install` och klicka på Nästa. Kontrollera i listan ”Select Packages” att GDAL är valt. Om andra paket är aktiverade som standard krävs de inte av GeoDjango och kan avmarkeras säkert. När du har klickat på Nästa och godkänt licensavtalen hämtas och installeras paketen automatiskt, och därefter kan du avsluta installationsprogrammet."
+    },
+    "readback": {
+      "other": "`Installationsprogrammet OSGeo4W`_ hjälper till att installera de PROJ-, GDAL- och GEOS-bibliotek som GeoDjango kräver. Hämta först `installationsprogrammet OSGeo4W`_ och kör det. Välj :menuselection:`Express Web-GIS Install` och klicka på Nästa. Kontrollera i listan ”Select Packages” att GDAL är valt. Om andra paket är aktiverade som standard krävs de inte av GeoDjango och kan avmarkeras. När du har klickat på Nästa och godkänt licensavtalen hämtas och installeras paketen automatiskt, och därefter kan du avsluta installationsprogrammet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fdddbad303846edb9ce79365cafa76e8:l:sv",
+    "source": {
+      "other": "The ``psycopg`` Python module provides the interface between Python and the PostgreSQL database. ``psycopg`` can be installed via pip within your Python virtual environment:"
+    },
+    "old": {
+      "other": "Python-modulen `` psycopg`` tillhandahåller gränssnittet mellan Python och PostgreSQL-databasen. ``psycopg`` kan installeras via pip inom din virtuella Python-miljö:"
+    },
+    "readback": {
+      "other": "Python-modulen ``psycopg`` tillhandahåller gränssnittet mellan Python och PostgreSQL-databasen. ``psycopg`` kan installeras via pip i Pythons virtuella miljö:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6d4555c509aba2a966b5a32ff0e0ad4:l:sv",
+    "source": {
+      "other": "On Debian/Ubuntu, you are advised to install the following packages: ``postgresql-x``, ``postgresql-x-postgis-3``, ``postgresql-server-dev-x``, and ``python3-psycopg3`` (x matching the PostgreSQL version you want to install). Alternately, you can `build from source`_. Consult the platform-specific instructions if you are on :ref:`macos` or :ref:`windows`."
+    },
+    "old": {
+      "other": "På Debian/Ubuntu rekommenderas du att installera följande paket: ``postgresql-x``, ``postgresql-x-postgis-3``, ``postgresql-server-dev-x`` och ``python3-psycopg3`` (x matchar PostgreSQL-versionen du vill installera). Alternativt kan du `bygga från källan`_. Se de plattformsspecifika instruktionerna om du är på :ref:`macos` eller :ref:`windows`."
+    },
+    "readback": {
+      "other": "På Debian/Ubuntu rekommenderas att du installera följande paket: ``postgresql-x``, ``postgresql-x-postgis-3``, ``postgresql-server-dev-x`` och ``python3-psycopg3`` (x matchar PostgreSQL-versionen du vill installera). Alternativt kan du `bygga från källan`_. Se de plattformsspecifika instruktionerna om du är på :ref:`macos` eller :ref:`windows`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aff6e68df3cb22777bfde45d91967ecf:l:sv",
+    "source": {
+      "other": "The PostgreSQL installer creates a new ``postgres`` database superuser You will be prompted once to set the password -- make sure to remember it!"
+    },
+    "old": {
+      "other": "PostgreSQL-installationsprogrammet skapar en ny ``postgres`` databas superanvändare Du kommer att uppmanas en gång att ställa in lösenordet - se till att komma ihåg det!"
+    },
+    "readback": {
+      "other": "PostgreSQL-installationsprogrammet skapar en ny databassuperanvändare, ``postgres``. Du uppmanas en gång att ange lösenordet. Se till att komma ihåg det!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:85f3918d6598b7c3bd58b9948cdabb6e:l:sv",
+    "source": {
+      "other": "GeoDjango does not currently leverage any `PostGIS topology functionality`__. If you plan to use those features at some point, you can also install the ``postgis_topology`` extension by issuing ``CREATE EXTENSION postgis_topology;``."
+    },
+    "old": {
+      "other": "GeoDjango utnyttjar för närvarande inte någon `PostGIS topologifunktionalitet`__. Om du planerar att använda dessa funktioner vid någon tidpunkt kan du också installera tillägget ``postgis_topology`` genom att utfärda ``CREATE EXTENSION postgis_topology;``."
+    },
+    "readback": {
+      "other": "GeoDjango använder för närvarande inga av funktionerna i `PostGIS för topologi`__. Om du planerar att använda dem senare kan du också installera tillägget ``postgis_topology`` genom att köra ``CREATE EXTENSION postgis_topology;``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8402ac8f846a975dc36442ff3f55ca3d:l:sv",
+    "source": {
+      "other": "`SpatiaLite`__ adds spatial support to SQLite, turning it into a full-featured spatial database."
+    },
+    "old": {
+      "other": "`SpatiaLite`__ lägger till spatialt stöd till SQLite, vilket gör det till en fullfjädrad spatial databas."
+    },
+    "readback": {
+      "other": "`SpatiaLite`__ lägger till rumsligt stöd i SQLite och gör det till en fullfjädrad rumslig databas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0d413e2e7364f0b48e3b7dec0e8ae613:l:sv",
+    "source": {
+      "other": "For macOS, follow the :ref:`instructions below<spatialite_macos>`."
+    },
+    "old": {
+      "other": "För macOS, följ :ref:`instruktionerna nedan<spatialite_macos>`."
+    },
+    "readback": {
+      "other": "För macOS följer du :ref:`instruktionerna nedan<spatialite_macos>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19f8afa773a684063cbfb2485edb9145:l:sv",
+    "source": {
+      "other": "For Windows, you may find binaries on the `Gaia-SINS`__ home page."
+    },
+    "old": {
+      "other": "För Windows kan du hitta binärfiler på hemsidan `Gaia-SINS`__."
+    },
+    "readback": {
+      "other": "För Windows kan du hitta binärfiler på webbplatsen för `Gaia-SINS`__."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8198ed01338221ca42863c2b07f6648f:l:sv",
+    "source": {
+      "other": "In any case, you should always be able to :ref:`install from source <spatialite_source>`."
+    },
+    "old": {
+      "other": "I vilket fall som helst bör du alltid kunna :ref:`installera från källan <spatialite_source>`."
+    },
+    "readback": {
+      "other": "Du bör under alla omständigheter kunna :ref:`installera från källkod <spatialite_source>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bba2bfcca0c16928c34e7fd996ceae75:l:sv",
+    "source": {
+      "other": "To install from sources, download the latest amalgamation source archive from the `SQLite download page`__, and extract:"
+    },
+    "old": {
+      "other": "För att installera från källkod laddar du ner det senaste samlade källkodsarkivet från `SQLite nedladdningssida`__ och packar upp det:"
+    },
+    "readback": {
+      "other": "För att installera från källkod laddar du ner det senaste sammanslagna källkodsarkivet från `SQLite download page`__ och packar upp det:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ad71d0d8a2ee6a536db13b9d5dce2e0f:l:sv",
+    "source": {
+      "other": "Next, run the ``configure`` script -- however the ``CFLAGS`` environment variable needs to be customized so that SQLite knows to build the R*Tree module:"
+    },
+    "old": {
+      "other": "Därefter kör du skriptet ``configure`` - dock måste miljövariabeln ``CFLAGS`` anpassas så att SQLite vet att R*Tree-modulen ska byggas:"
+    },
+    "readback": {
+      "other": "Kör därefter skriptet ``configure``. Miljövariabeln ``CFLAGS`` måste dock anpassas så att SQLite bygger R*Tree-modulen:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cc4ed4dee6db582fbbe46d07c6ab7d34:l:sv",
+    "source": {
+      "other": "Using this brew install path, the full path can be constructed like this::"
+    },
+    "old": {
+      "other": "Med hjälp av denna brew-installationssökväg kan den fullständiga sökvägen konstrueras så här::"
+    },
+    "readback": {
+      "other": "Med hjälp av denna installationssökväg för Homebrew kan du skapa den fullständiga sökvägen så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a014bb8379723842277d66228dd33168:l:sv",
+    "source": {
+      "other": "GIS data sources, like shapefiles, may be very large. If you find that :class:`LayerMapping` is using too much memory, set :setting:`DEBUG` to ``False`` in your settings. When :setting:`DEBUG` is set to ``True``, Django :ref:`automatically logs <faq-see-raw-sql-queries>` *every* SQL query -- and when SQL statements contain geometries, this may consume more memory than is typical."
+    },
+    "old": {
+      "other": "GIS-datakällor, såsom shapefiler, kan vara mycket stora. Om du märker att :class:`LayerMapping` använder för mycket minne ska :setting:`DEBUG` sättas till ``False`` i inställningarna. När :setting:`DEBUG` är ``True`` :ref:`loggar Django automatiskt <faq-see-raw-sql-queries>` *varje* SQL-fråga -- och när SQL-satser innehåller geometrier kan detta förbruka mer minne än vanligt."
+    },
+    "readback": {
+      "other": "GIS-datakällor, såsom shapefiler, kan vara mycket stora. Om :class:`LayerMapping` använder för mycket minne ska du sätta :setting:`DEBUG` till ``False`` i inställningarna. När :setting:`DEBUG` är ``True`` :ref:`loggar Django automatiskt <faq-see-raw-sql-queries>` *varje* SQL-fråga. Om SQL-satserna innehåller geometrier kan detta förbruka mer minne än vanligt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:11610f09c5a73c8c91669c1aaf0092a6:l:sv",
+    "source": {
+      "other": "Here, :class:`LayerMapping` transformed the three geometries from the shapefile in their original spatial reference system (WGS84) to the spatial reference system of the GeoDjango model (NAD83). If no spatial reference system is defined for the layer, use the ``source_srs`` keyword with a :class:`~django.contrib.gis.gdal.SpatialReference` object to specify one."
+    },
+    "old": {
+      "other": "Här transformerade :class:`LayerMapping` de tre geometrierna från shapefilen i deras ursprungliga spatiala referenssystem (WGS84) till det spatiala referenssystemet för GeoDjango-modellen (NAD83). Om inget spatialt referenssystem är definierat för lagret använder du nyckelordet ``source_srs`` med ett :class:`~django.contrib.gis.gdal.SpatialReference`-objekt för att ange ett."
+    },
+    "readback": {
+      "other": "Här transformerade :class:`LayerMapping` de tre geometrierna från shapefilens ursprungliga spatiala referenssystem (WGS84) till GeoDjango-modellens spatiala referenssystem (NAD83). Om inget spatialt referenssystem är definierat för lagret använder du nyckelordet ``source_srs`` med ett :class:`~django.contrib.gis.gdal.SpatialReference`-objekt för att ange ett."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:40b9a42ad7620b5b1099b95f807b2484:l:sv",
+    "source": {
+      "other": "The path to the OGR-supported data source file (e.g., a shapefile). Also accepts :class:`django.contrib.gis.gdal.DataSource` instances."
+    },
+    "old": {
+      "other": "Sökvägen till den OGR-stödda datakällfilen (t.ex. en shapefil). Accepterar även instanser av :class:`django.contrib.gis.gdal.DataSource`."
+    },
+    "readback": {
+      "other": "Sökvägen till datakällfilen som OGR stöder (t.ex. en shapefil). Accepterar även instanser av :class:`django.contrib.gis.gdal.DataSource`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2e9241227f4a0b06c683de07538b96fe:l:sv",
+    "source": {
+      "other": "A dictionary: keys are strings corresponding to the model field, and values correspond to string field names for the OGR feature, or if the model field is a geographic then it should correspond to the OGR geometry type, e.g., ``'POINT'``, ``'LINESTRING'``, ``'POLYGON'``."
+    },
+    "old": {
+      "other": "En ordbok: nycklarna är strängar som motsvarar modellfältet och värdena motsvarar strängfältsnamn för OGR-objektet, eller om modellfältet är geografiskt bör det motsvara OGR:s geometrityp, t.ex. ``'POINT'``, ``'LINESTRING'``, ``'POLYGON'``."
+    },
+    "readback": {
+      "other": "En ordbok där nycklarna är strängar som motsvarar modellfält och värdena motsvarar strängfältsnamn för OGR-objektet. Om modellfältet är geografiskt ska värdet motsvara OGR:s geometrityp, t.ex. ``'POINT'``, ``'LINESTRING'``, ``'POLYGON'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3c0ac9f1bdea35a2fd4777d782b652af:l:sv",
+    "source": {
+      "other": "The ``save()`` method also accepts keywords. These keywords are used for controlling output logging, error handling, and for importing specific feature ranges."
+    },
+    "old": {
+      "other": "Metoden ``save()`` accepterar även nyckelord. Dessa nyckelord används för att styra utdata-loggning, felhantering och import av specifika intervall av objekt."
+    },
+    "readback": {
+      "other": "Metoden ``save()`` accepterar även nyckelord. Dessa används för att styra utdataloggning, felhantering och import av specifika intervall av objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:23664b2644e09a4af9d6ce8cc24a03a4:l:sv",
+    "source": {
+      "other": "May be set with a slice or tuple of (begin, end) feature ID's to map from the data source. In other words, this keyword enables the user to selectively import a subset range of features in the geographic data source."
+    },
+    "old": {
+      "other": "Kan anges med ett snitt eller en tupel av objekt-ID:n ``(begin, end)`` som ska mappas från datakällan. Med andra ord låter detta nyckelord användaren selektivt importera ett delintervall av objekt i den geografiska datakällan."
+    },
+    "readback": {
+      "other": "Kan anges med ett utsnitt eller en tupel med objekt-ID:n ``(begin, end)`` som ska mappas från datakällan. Med detta nyckelord kan användaren välja ett intervall av objekt att importera från den geografiska datakällan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:79dc46c45cfb811865df034e646d893b:l:sv",
+    "source": {
+      "other": "If set with an integer, transactions will occur at every step interval. For example, if ``step=1000``, a commit would occur after the 1,000th feature, the 2,000th feature etc."
+    },
+    "old": {
+      "other": "Om ett heltal anges utförs transaktioner vid varje stegintervall. Med ``step=1000`` görs till exempel en commit efter det 1 000:e objektet, det 2 000:e objektet och så vidare."
+    },
+    "readback": {
+      "other": "Om ett heltal anges utförs transaktioner med det angivna intervallet. Med ``step=1000`` görs till exempel en commit efter det 1 000:e objektet, det 2 000:e objektet och så vidare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e91b87a76970fe6976912247ad02ecaa:l:sv",
+    "source": {
+      "other": "British yard (Sears 1922)"
+    },
+    "old": {
+      "other": "Brittiskt varv (Sears 1922)"
+    },
+    "readback": {
+      "other": "Brittisk yard (Sears 1922)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a13c66c735b58d5042f7745ada1a8ff6:l:sv",
+    "source": {
+      "other": "Chain"
+    },
+    "old": {
+      "other": "Chain"
+    },
+    "readback": {
+      "other": "Chain (längdenhet)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:53f6e272fbf5bcc8b5dc7470de66ee95:l:sv",
+    "source": {
+      "other": "Fathom"
+    },
+    "old": {
+      "other": "Fathom"
+    },
+    "readback": {
+      "other": "Famn"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:949fe86ca039eb77ca824670b1c1c99f:l:sv",
+    "source": {
+      "other": ":class:`Area` attributes are the same as :class:`Distance` attributes, except they are prefixed with ``sq_`` (area units are square in nature). For example, ``Area(sq_m=2)`` creates an :class:`Area` object representing two square meters."
+    },
+    "old": {
+      "other": ":class:`Area`-attributen är desamma som :class:`Distance`-attributen, men har prefixet ``sq_`` eftersom areaenheter är kvadrerade. Till exempel skapar ``Area(sq_m=2)`` ett :class:`Area`-objekt som representerar två kvadratmeter."
+    },
+    "readback": {
+      "other": ":class:`Area`-attributen är desamma som :class:`Distance`-attributen, men har prefixet ``sq_`` eftersom areaenheter är kvadrerade. Till exempel skapar ``Area(sq_m=2)`` ett :class:`Area`-objekt som representerar två kvadratmeter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:83595837da590100bf4952407790bcbd:l:sv",
+    "source": {
+      "other": "Returns the area value in units corresponding to the given unit attribute. For example:"
+    },
+    "old": {
+      "other": "Returnerar områdets värde i enheter som motsvarar det angivna enhetsattributet. Till exempel:"
+    },
+    "readback": {
+      "other": "Returnerar areavärdet i enheter som motsvarar det angivna enhetsattributet. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fa40ed4300b922031397d6c4b6617626:l:sv",
+    "source": {
+      "other": "Returns the area unit attribute name for the given full unit name. For example:"
+    },
+    "old": {
+      "other": "Returnerar attributnamnet för områdesenheten för det angivna fullständiga enhetsnamnet. Till exempel:"
+    },
+    "readback": {
+      "other": "Returnerar attributnamnet för areaenheten för det angivna fullständiga enhetsnamnet. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5643fff83a298bf7fe0c81cfcbdaf777:l:sv",
+    "source": {
+      "other": "This document explores the details of the GeoDjango Model API. Throughout this section, we'll be using the following geographic model of a `ZIP code`__ and of a `Digital Elevation Model`__ as our examples::"
+    },
+    "old": {
+      "other": "Det här dokumentet går igenom GeoDjangos modell-API. I avsnittet använder vi följande geografiska modeller av ett `postnummer`__ och en `digital höjdmodell`__ som exempel::"
+    },
+    "readback": {
+      "other": "Det här dokumentet går igenom GeoDjangos modell-API. I avsnittet använder vi följande geografiska modeller av ett `postnummer`__ och en `digital höjdmodell`__ som exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:484362635318fc6978b8d2b32a4c7206:l:sv",
+    "source": {
+      "other": "Choosing an appropriate SRID for your model is an important decision that the developer should consider carefully. The SRID is an integer specifier that corresponds to the projection system that will be used to interpret the data in the spatial database. [#fnsrid]_  Projection systems give the context to the coordinates that specify a location. Although the details of `geodesy`__ are beyond the scope of this documentation, the general problem is that the earth is spherical and representations of the earth (e.g., paper maps, web maps) are not."
+    },
+    "old": {
+      "other": "Att välja ett lämpligt SRID för modellen är ett viktigt beslut som utvecklaren bör överväga noggrant. SRID är en heltalsspecifikation som motsvarar det projektionssystem som används för att tolka data i den spatiala databasen. [#fnsrid]_ Projektionssystem ger ett sammanhang åt koordinaterna som anger en plats. Detaljerna i `geodesi`__ ligger utanför denna dokumentations räckvidd, men det grundläggande problemet är att jorden är sfärisk medan representationer av jorden (t.ex. papperskartor och webbkartor) inte är det."
+    },
+    "readback": {
+      "other": "Att välja ett lämpligt SRID för modellen är ett viktigt beslut som utvecklaren bör överväga noggrant. SRID är ett heltal som motsvarar det projektionssystem som används för att tolka data i den rumsliga databasen. [#fnsrid]_ Projektionssystem ger ett sammanhang åt koordinaterna som anger en plats. Detaljerna i `geodesi`__ ligger utanför denna dokumentations ram, men det grundläggande problemet är att jorden är sfärisk medan representationer av jorden (t.ex. papperskartor och webbkartor) inte är det."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:62a81e5740d9d36918b1648830fd9831:l:sv",
+    "source": {
+      "other": "``geography``"
+    },
+    "old": {
+      "other": "``geografi``"
+    },
+    "readback": {
+      "other": "``geography``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:780788ffcd6429af6624da14464126c9:l:sv",
+    "source": {
+      "other": "There are additional options available for Geometry fields. All the following options are optional."
+    },
+    "old": {
+      "other": "Det finns ytterligare alternativ tillgängliga för Geometry-fält. Alla följande alternativ är valfria."
+    },
+    "readback": {
+      "other": "Det finns ytterligare alternativ för geometrifält. Alla följande alternativ är valfria."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:18c242f549a29c7dd0c9460875fe222c:l:sv",
+    "source": {
+      "other": "Because geography calculations involve more mathematics, only a subset of the PostGIS spatial lookups are available for the geography type. Practically, this means that in addition to the :ref:`distance lookups <distance-lookups>` only the following additional :ref:`spatial lookups <spatial-lookups>` are available for geography columns:"
+    },
+    "old": {
+      "other": "Eftersom geografiska beräkningar kräver mer matematik är endast en delmängd av PostGIS rumsliga uppslagsord tillgängliga för den geografiska typen. I praktiken innebär detta att utöver :ref:`distance lookups <distance-lookups>` är endast följande ytterligare :ref:`spatial lookups <spatial-lookups>` tillgängliga för geografiska kolumner:"
+    },
+    "readback": {
+      "other": "Eftersom beräkningar med geography kräver mer matematik är endast en delmängd av PostGIS rumsliga uppslag tillgängliga för typen. I praktiken innebär detta att utöver :ref:`distance lookups <distance-lookups>` är endast följande ytterligare :ref:`spatial lookups <spatial-lookups>` tillgängliga för geography-kolumner:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:401ff259a40ec3c1f1d78d9218ebc0de:l:sv",
+    "source": {
+      "other": "If you need to use a spatial lookup or aggregate that doesn't support the geography type as input, you can use the :class:`~django.db.models.functions.Cast` database function to convert the geography column to a geometry type in the query::"
+    },
+    "old": {
+      "other": "Om du behöver använda en spatial lookup eller aggregat som inte stöder geografin som indata kan du använda databasfunktionen :class:`~django.db.models.functions.Cast` för att konvertera geografikolumnen till en geometrityp i frågan::"
+    },
+    "readback": {
+      "other": "Om du behöver använda ett rumsligt uppslag eller aggregat som inte stöder typen geography som indata kan du använda databasfunktionen :class:`~django.db.models.functions.Cast` för att konvertera geography-kolumnen till en geometry-typ i frågan::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ca79d07bdc9e2a46b3736a7f88ffe319:l:sv",
+    "source": {
+      "other": "The :ref:`fields <subset-of-fields>` option can be used to limit fields that will be present in the ``properties`` key, as it works with all other serializers."
+    },
+    "old": {
+      "other": "Alternativet :ref:`fields <subset-of-fields>` kan användas för att begränsa vilka fält som ska finnas i nyckeln ``properties``, precis som för andra serialiserare."
+    },
+    "readback": {
+      "other": "Alternativet :ref:`fields <subset-of-fields>` kan användas för att begränsa vilka fält som ska finnas under nyckeln ``properties``, precis som för andra serialiserare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e3bc12b43191cdba0fb40f291d501dac:l:sv",
+    "source": {
+      "other": "Depending on your configuration, this section describes several methods to configure a database user with sufficient privileges to run tests for GeoDjango applications on PostgreSQL. If your :ref:`spatial database template <spatialdb_template>` was created like in the instructions, then your testing database user only needs to have the ability to create databases. In other configurations, you may be required to use a database superuser."
+    },
+    "old": {
+      "other": "Beroende på din konfiguration beskriver detta avsnitt flera metoder för att konfigurera en databasanvändare med tillräckliga behörigheter för att köra tester för GeoDjango-appar på PostgreSQL. Om din :ref:`spatial databasmall <spatialdb_template>` skapades som i instruktionerna, behöver din testdatabasanvändare bara ha möjlighet att skapa databaser. I andra konfigurationer kan det krävas att du använder en databas-superanvändare."
+    },
+    "readback": {
+      "other": "Beroende på din konfiguration kan du använda flera metoder för att ge en databasanvändare tillräckliga behörigheter att köra tester för GeoDjango-appar på PostgreSQL. Om din :ref:`spatiala databasmall <spatialdb_template>` skapades enligt instruktionerna behöver testdatabasanvändaren bara kunna skapa databaser. I andra konfigurationer kan du behöva använda en databassuperanvändare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c780c347c401494afe6e1f79c028d4f8:l:sv",
+    "source": {
+      "other": "To have the GeoDjango tests executed when :ref:`running the Django test suite <running-unit-tests>` with ``runtests.py`` all of the databases in the settings file must be using one of the :ref:`spatial database backends <spatial-backends>`."
+    },
+    "old": {
+      "other": "För att GeoDjango-testerna ska köras när du :ref:`kör Djangos testsvit <running-unit-tests>` med ``runtests.py`` måste alla databaser i inställningsfilen använda en av :ref:`de rumsliga databasbakändarna <spatial-backends>`."
+    },
+    "readback": {
+      "other": "För att GeoDjango-testerna ska köras när du :ref:`kör Djangos testsvit <running-unit-tests>` med ``runtests.py`` måste alla databaser i inställningsfilen använda en av :ref:`de rumsliga databasbakändarna <spatial-backends>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:35cf1710f1fc3160c8cb19ff91529655:l:sv",
+    "source": {
+      "other": "Assuming the settings above were in a ``postgis.py`` file in the same directory as ``runtests.py``, then all Django and GeoDjango tests would be performed when executing the command:"
+    },
+    "old": {
+      "other": "Om du antar att inställningarna ovan finns i filen \"postgis.py\" i samma katalog som \"runtests.py\", kommer alla Django- och GeoDjango-tester att utföras när kommandot körs:"
+    },
+    "readback": {
+      "other": "Om inställningarna ovan finns i filen ``postgis.py`` i samma katalog som ``runtests.py`` körs alla Django- och GeoDjango-tester när du kör kommandot:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:99214dcbf52ee9ceb83f832a518c04e3:l:sv",
+    "source": {
+      "other": "GeoDjango is an included contrib module for Django that turns it into a world-class geographic web framework. GeoDjango strives to make it as simple as possible to create geographic web applications, like location-based services. Its features include:"
+    },
+    "old": {
+      "other": "GeoDjango är en medföljande Contrib-modul för Django som förvandlar den till ett geografiskt webbramverk i världsklass. GeoDjango strävar efter att göra det så enkelt som möjligt att skapa geografiska webbappar, t.ex. platsbaserade tjänster. Dess funktioner inkluderar:"
+    },
+    "readback": {
+      "other": "GeoDjango är en medföljande contrib-modul för Django som gör det till ett geografiskt webbramverk i världsklass. GeoDjango strävar efter att göra det så enkelt som möjligt att skapa geografiska webbappar, till exempel platsbaserade tjänster. Bland funktionerna finns:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:28d3953f795d037440e00988fd5e4988:l:sv",
+    "source": {
+      "other": "Loosely-coupled, high-level Python interfaces for GIS geometry and raster operations and data manipulation in different formats."
+    },
+    "old": {
+      "other": "Löst kopplade Python-gränssnitt på hög nivå för GIS- och rasteroperationer samt datahantering i olika format."
+    },
+    "readback": {
+      "other": "Löst kopplade Python-gränssnitt på hög nivå för geometriska operationer och rasteroperationer inom GIS samt hantering av data i olika format."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3493861f41375f4006f90bc70adc3086:l:sv",
+    "source": {
+      "other": "The world borders data is available in this `zip file`__. Create a ``data`` directory in the ``world`` application, download the world borders data, and unzip. On GNU/Linux platforms, use the following commands:"
+    },
+    "old": {
+      "other": "Data för landsgränser finns i denna `zip-fil`__. Skapa en ``data``-katalog i programmet ``world``, hämta data för landsgränserna och packa upp dem. Använd följande kommandon på GNU/Linux-plattformar:"
+    },
+    "readback": {
+      "other": "Data för världsgränser finns i denna `zip-fil`__. Skapa en ``data``-katalog i appen ``world``, hämta data för världsgränserna och packa upp arkivet. Använd följande kommandon på GNU/Linux-plattformar:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aae4c5ac70769e814d743472cb949a81:l:sv",
+    "source": {
+      "other": "The world borders ZIP file contains a set of data files collectively known as an `ESRI Shapefile`__, one of the most popular geospatial data formats. When unzipped, the world borders dataset includes files with the following extensions:"
+    },
+    "old": {
+      "other": "ZIP-filen med landsgränser innehåller en uppsättning datafiler som tillsammans kallas en `ESRI Shapefile`__, ett av de mest populära geospatiala dataformaten. När den packats upp innehåller datamängden med landsgränser filer med följande filändelser:"
+    },
+    "readback": {
+      "other": "ZIP-filen med världsgränser innehåller en uppsättning datafiler som tillsammans kallas en `ESRI Shapefile`__, ett av de populäraste geospatiala dataformaten. När arkivet har packats upp innehåller datamängden filer med följande filändelser:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:66564fb288ca2236fe19bbcbf54d1309:l:sv",
+    "source": {
+      "other": "This detailed summary information tells us the number of features in the layer (246), the geographic bounds of the data, the spatial reference system (\"SRS WKT\"), as well as type information for each attribute field. For example, ``FIPS: String (2.0)`` indicates that the ``FIPS`` character field has a maximum length of 2. Similarly, ``LON: Real (8.3)`` is a floating-point field that holds a maximum of 8 digits up to three decimal places."
+    },
+    "old": {
+      "other": "Den detaljerade sammanfattningen visar antalet objekt i lagret (246), datas geografiska gränser, det rumsliga referenssystemet (”SRS WKT”) och typinformation för varje attributfält. Till exempel anger ``FIPS: String (2.0)`` att teckenfältet ``FIPS`` har en maximal längd på 2. ``LON: Real (8.3)`` är på motsvarande sätt ett flyttalsfält med högst 8 siffror, varav upp till tre decimaler."
+    },
+    "readback": {
+      "other": "Den detaljerade sammanfattningen visar antalet objekt i lagret (246), datas geografiska utbredning, det rumsliga referenssystemet (”SRS WKT”) och typinformation för varje attributfält. Till exempel anger ``FIPS: String (2.0)`` att teckenfältet ``FIPS`` har en maximal längd på 2. ``LON: Real (8.3)`` är på motsvarande sätt ett flyttalsfält med högst 8 siffror, varav upp till tre decimaler."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07b50fe9cb63ec01a9cdb9d70abe5b43:l:sv",
+    "source": {
+      "other": "The default spatial reference system for geometry fields is WGS84 (meaning the `SRID`__ is 4326) -- in other words, the field coordinates are in longitude, latitude pairs in units of degrees. To use a different coordinate system, set the SRID of the geometry field with the ``srid`` argument. Use an integer representing the coordinate system's EPSG code."
+    },
+    "old": {
+      "other": "Det spatiala referenssystemet som används som standard för geometrifält är WGS84 (vilket innebär att `SRID`__ är 4326) -- med andra ord består fältkoordinaterna av longitud-/latitudpar i enheten grader. Om du vill använda ett annat koordinatsystem anger du geometrifältets SRID med argumentet ``srid``. Använd ett heltal som representerar koordinatsystemets EPSG-kod."
+    },
+    "readback": {
+      "other": "Det spatiala referenssystemet som används som standard för geometrifält är WGS84 (vilket innebär att `SRID`__ är 4326). Fältkoordinaterna består alltså av longitud- och latitudpar i grader. Om du vill använda ett annat koordinatsystem anger du geometrifältets SRID med argumentet ``srid``. Använd ett heltal som motsvarar koordinatsystemets EPSG-kod."
+    }
   }
 ]
