@@ -41422,5 +41422,233 @@
     "readback": {
       "other": "Före Django 1.5 visade administrationsgränssnittet en varning om du av misstag använde din e-postadress i stället för ditt användarnamn vid inloggning. När stödet för :ref:`egna användarmodeller <auth-custom-user>` infördes i Django 1.5 behövde varningen tas bort. Det ändrar inte hur inloggningen fungerar, utan bara varningsmeddelandet vid den här typen av misslyckad inloggning."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bbf251de86f75fe7cb5c0f2f51d48f3b:l:sv",
+    "source": {
+      "other": "Database flushing in ``django.test.TransactionTestCase``"
+    },
+    "old": {
+      "other": "Databasspolning i ``django.test.TransactionTestCase``"
+    },
+    "readback": {
+      "other": "Rensning av databasen i ``django.test.TransactionTestCase``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a065a6b94cea4c69bfbc10255c67ba16:l:sv",
+    "source": {
+      "other": ":class:`~django.test.TransactionTestCase` tests used to reset primary key sequences automatically together with the database flushing actions described above."
+    },
+    "old": {
+      "other": "Tester med :class:`~django.test.TransactionTestCase` återställde tidigare automatiskt primärnyckelsekvenser tillsammans med de databasrensningar som beskrivs ovan."
+    },
+    "readback": {
+      "other": "Tester med :class:`~django.test.TransactionTestCase` återställde tidigare automatiskt primärnyckelsekvenser tillsammans med databasrensningen som beskrivs ovan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b793f85930d4bf763bdf954bf3f037d:l:sv",
+    "source": {
+      "other": "``cleaned_data`` dictionary kept for invalid forms"
+    },
+    "old": {
+      "other": "``cleaned_data`` ordbok sparas för ogiltiga formulär"
+    },
+    "readback": {
+      "other": "Ordboken ``cleaned_data`` sparas för ogiltiga formulär"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1bcc596d202a224bc460a935909caef:l:sv",
+    "source": {
+      "other": "``syncdb`` now queries the database routers to determine if content types (when :mod:`~django.contrib.contenttypes` is enabled) and permissions (when :mod:`~django.contrib.auth` is enabled) should be created in the target database. Previously, it created them in the default database, even when another database was specified with the ``--database`` option."
+    },
+    "old": {
+      "other": "``syncdb`` frågar nu databasroutrarna för att avgöra om innehållstyper (när :mod:`~django.contrib.contenttypes`` är aktiverat) och behörigheter (när :mod:`~django.contrib.auth`` är aktiverat) ska skapas i måldatabasen. Tidigare skapades de i standarddatabasen, även när en annan databas angavs med alternativet ``--database``."
+    },
+    "readback": {
+      "other": "``syncdb`` frågar nu databasroutrarna för att avgöra om innehållstyper (när :mod:`~django.contrib.contenttypes` är aktiverat) och behörigheter (när :mod:`~django.contrib.auth` är aktiverat) ska skapas i måldatabasen. Tidigare skapades de i standarddatabasen, även när en annan databas angavs med alternativet ``--database``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ba51129477d06c0d472ad27e3f9a2be1:l:sv",
+    "source": {
+      "other": "In order to prevent exposure to denial-of-service attacks related to external entity references and entity expansion, the XML model deserializer now refuses to parse XML documents containing a DTD (DOCTYPE definition). Since the XML serializer does not output a DTD, this will not impact typical usage, only cases where custom-created XML documents are passed to Django's model deserializer."
+    },
+    "old": {
+      "other": "För att förhindra exponering för överbelastningsattacker relaterade till externa entitetsreferenser och entitetsexpansion, vägrar XML-modellens deserializer nu att analysera XML-dokument som innehåller en DTD (DOCTYPE-definition). Eftersom XML-serialisatorn inte matar ut en DTD kommer detta inte att påverka den typiska användningen, utan endast de fall där specialtillverkade XML-dokument skickas till Djangos modelldeserialisator."
+    },
+    "readback": {
+      "other": "För att förhindra överbelastningsattacker med externa entitetsreferenser och entitetsexpansion vägrar XML-modellens deserialiserare nu att tolka XML-dokument som innehåller en DTD (DOCTYPE-definition). Eftersom XML-serialiseraren inte skapar någon DTD påverkas bara fall där egna XML-dokument skickas till Djangos modelldeserialiserare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:72a777c6e1a4429b1921480fc771310a:l:sv",
+    "source": {
+      "other": "A (default) value of ``None`` for the ``max_num`` argument to a formset factory no longer defaults to allowing any number of forms in the formset. Instead, in order to prevent memory-exhaustion attacks, it now defaults to a limit of 1000 forms. This limit can be raised by explicitly setting a higher value for ``max_num``."
+    },
+    "old": {
+      "other": "Ett (standard)värde på ``None`` för argumentet ``max_num`` i en formulärfabrik tillåter inte längre som standard ett valfritt antal formulär i formuläret. Istället, för att förhindra minnesutmattningsattacker, är standardvärdet nu en gräns på 1000 formulär. Denna gräns kan höjas genom att uttryckligen ange ett högre värde för ``max_num``."
+    },
+    "readback": {
+      "other": "Standardvärdet ``None`` för argumentet ``max_num`` i en fabriksfunktion för formuläruppsättningar tillåter inte längre ett obegränsat antal formulär. För att förhindra attacker som tömmer minnet är standardgränsen nu 1 000 formulär. Du kan höja gränsen genom att uttryckligen ange ett högre värde för ``max_num``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:16128711c6162ab78929a42c3c9291d5:l:sv",
+    "source": {
+      "other": "The :class:`F expressions <django.db.models.F>` supported bitwise operators by ``&`` and ``|``. These operators are now available using ``.bitand()`` and ``.bitor()`` instead. The removal of ``&`` and ``|`` was done to be consistent with :ref:`Q() expressions <complex-lookups-with-q>` and ``QuerySet`` combining where the operators are used as boolean AND and OR operators."
+    },
+    "old": {
+      "other": ":class:`F expressions <django.db.models.F>` stödde bitvisa operatorer med ``&amp;`` och ``|``. Dessa operatorer är nu tillgängliga med hjälp av ``.bitand()`` och ``.bitor()`` istället. Borttagandet av ``&amp;`` och ``|`` gjordes för att vara konsekvent med :ref:`Q()-uttryck <complex-lookups-with-q>` och ``QuerySet`` som kombinerar där operatorerna används som booleska AND- och OR-operatorer."
+    },
+    "readback": {
+      "other": ":class:`F expressions <django.db.models.F>` stödde bitvisa operatorer med ``&amp;`` och ``|``. Dessa operationer görs nu med ``.bitand()`` och ``.bitor()`` i stället. ``&amp;`` och ``|`` togs bort för att stämma överens med :ref:`Q()-uttryck <complex-lookups-with-q>` och kombination av ``QuerySet``, där operatorerna används som booleska OCH- och ELLER-operatorer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ac9b7e28d4c4fbb6bf26b22dec86b1ea:l:sv",
+    "source": {
+      "other": "Features deprecated in 1.5"
+    },
+    "old": {
+      "other": "Funktioner som inte längre är aktuella i 1.5"
+    },
+    "readback": {
+      "other": "Funktioner som fasas ut i 1.5"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1ccfdbd2ce0512ff755485b57c5b7797:l:sv",
+    "source": {
+      "other": "The new packages are available on GitHub. The core team cannot efficiently maintain these packages in the long term — it spans just a dozen countries at this time; similar to translations, maintenance will be handed over to interested members of the community."
+    },
+    "old": {
+      "other": "De nya paketen finns tillgängliga på GitHub. Kärnteamet kan inte effektivt underhålla dessa paket på lång sikt - det omfattar bara ett dussin länder för närvarande; i likhet med översättningar kommer underhållet att överlämnas till intresserade medlemmar i gemenskapen."
+    },
+    "readback": {
+      "other": "De nya paketen finns på GitHub. Kärnteamet kan inte underhålla dem effektivt på lång sikt. Det omfattar för närvarande bara ett dussin länder. Precis som för översättningar lämnas underhållet över till intresserade medlemmar i gemenskapen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7584785509038d2b39aa10fe70543f13:l:sv",
+    "source": {
+      "other": "You can still define user profiles models that have a one-to-one relation with the User model - in fact, for many applications needing to associate data with a User account, this will be an appropriate design pattern to follow. However, the ``AUTH_PROFILE_MODULE`` setting, and the ``django.contrib.auth.models.User.get_profile()`` method for accessing the user profile model, should not be used any longer."
+    },
+    "old": {
+      "other": "Du kan fortfarande definiera användarprofilmodeller som har en en-till-en-relation med User-modellen - i själva verket kommer detta att vara ett lämpligt designmönster att följa för många appar som behöver associera data med ett användarkonto. Inställningen ``AUTH_PROFILE_MODULE`` och metoden ``django.contrib.auth.models.User.get_profile()`` för åtkomst till användarprofilmodellen bör dock inte användas längre."
+    },
+    "readback": {
+      "other": "Du kan fortfarande definiera användarprofilmodeller med en en-till-en-relation till User-modellen. Det är ett lämpligt designmönster för många appar som behöver koppla data till ett användarkonto. Inställningen ``AUTH_PROFILE_MODULE`` och metoden ``django.contrib.auth.models.User.get_profile()`` för åtkomst till användarprofilmodellen bör dock inte användas längre."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fcd60d162a79a01b0c23e7032d7c2574:l:sv",
+    "source": {
+      "other": "Streaming behavior of :class:`~django.http.HttpResponse`"
+    },
+    "old": {
+      "other": "Streamingbeteende för :class:`~django.http.HttpResponse`"
+    },
+    "readback": {
+      "other": "Strömningsbeteende för :class:`~django.http.HttpResponse`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:731b73d142ba4846cdce32af8cbdc636:l:sv",
+    "source": {
+      "other": "Since Django 1.5 drops support for Python 2.5, we can now rely on the :mod:`json` module being available in Python's standard library, so we've removed our own copy of ``simplejson``. You should now import :mod:`json` instead of ``django.utils.simplejson``."
+    },
+    "old": {
+      "other": "Eftersom Django 1.5 tappar stödet för Python 2.5 kan vi nu förlita oss på att modulen :mod:`json` finns tillgänglig i Pythons standardbibliotek, så vi har tagit bort vår egen kopia av ``simplejson``. Du bör nu importera :mod:`json` istället för ``django.utils.simplejson``."
+    },
+    "readback": {
+      "other": "Eftersom Django 1.5 slutar stödja Python 2.5 kan vi nu räkna med att modulen :mod:`json` finns i Pythons standardbibliotek. Vi har därför tagit bort vår egen kopia av ``simplejson``. Importera nu :mod:`json` i stället för ``django.utils.simplejson``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4bef1c7734a4837bc534d5904ce0fbf9:l:sv",
+    "source": {
+      "other": "The ``django.utils.itercompat.product`` function has been deprecated. Use the built-in :func:`itertools.product` instead."
+    },
+    "old": {
+      "other": "Funktionen ``django.utils.itercompat.product`` har blivit föråldrad. Använd den inbyggda :func:`itertools.product` istället."
+    },
+    "readback": {
+      "other": "Funktionen ``django.utils.itercompat.product`` har fasats ut. Använd :func:`itertools.product` i stället."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3b56021f425db007d3dc5126f4d23435:l:sv",
+    "source": {
+      "other": "``cleanup`` management command"
+    },
+    "old": {
+      "other": "kommando för hantering av ``cleanup``"
+    },
+    "readback": {
+      "other": "Hanteringskommandot ``cleanup``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0c8bfd288e2bbafbe7444d89485335d7:l:sv",
+    "source": {
+      "other": "Django 1.5.1 release notes"
+    },
+    "old": {
+      "other": "Django 1.5.1 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.5.1"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ad707dd2b04a2550476d8204ec74f00f:l:sv",
+    "source": {
+      "other": "The biggest fix is for a memory leak introduced in Django 1.5. Under certain circumstances, repeated iteration over querysets could leak memory - sometimes quite a bit of it. If you'd like more information, the details are in :ticket:`our ticket tracker <19895>` (and in :bpo:`a related issue <17468>` in Python itself)."
+    },
+    "old": {
+      "other": "Den största fixen är för en minnesläcka som introducerades i Django 1.5. Under vissa omständigheter kan upprepad iteration över querysets läcka minne - ibland en hel del av det. Om du vill ha mer information finns detaljerna i :ticket:`vår ticket tracker <19895>` (och i :bpo:`en relaterad fråga <17468>` i Python själv)."
+    },
+    "readback": {
+      "other": "Den viktigaste rättningen gäller en minnesläcka som infördes i Django 1.5. Under vissa omständigheter kunde upprepad iteration över frågeuppsättningar läcka minne, ibland stora mängder. Mer information finns i :ticket:`vår ärendehanterare <19895>` och i :bpo:`ett relaterat ärende <17468>` för Python självt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0513b11fc3bcf3cff9b71b9ec8729c21:l:sv",
+    "source": {
+      "other": "Prevented filtering on password hashes in the user admin (:ticket:`20078`)."
+    },
+    "old": {
+      "other": "Förhindrade filtrering på lösenordshashar i användaren admin (:ticket:`20078`)."
+    },
+    "readback": {
+      "other": "Förhindrade filtrering på lösenordshashar i användaradministrationen (:ticket:`20078`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:56e459aaf8f90508b278fae65f9780c3:l:sv",
+    "source": {
+      "other": "If a :class:`~django.db.models.URLField` is used in Django 1.5, it displays the current value of the field and a link to the target on the admin change page. The display routine of this widget was flawed and allowed for XSS."
+    },
+    "old": {
+      "other": "Om en :class:`~django.db.models.URLField` används i Django 1.5, visar den det aktuella värdet för fältet och en länk till målet på adminändringssidan. Visningsrutinen för denna widget var bristfällig och möjliggjorde XSS."
+    },
+    "readback": {
+      "other": "Om en :class:`~django.db.models.URLField` används i Django 1.5 visas fältets aktuella värde och en länk till målet på administrationsgränssnittets ändringssida. Widgetens visningsrutin var bristfällig och möjliggjorde XSS."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:70b96c686553fbe3c53c0b0c505c8766:l:sv",
+    "source": {
+      "other": "Fixed a crash with :meth:`~django.db.models.query.QuerySet.prefetch_related` (#19607) as well as some ``pickle`` regressions with ``prefetch_related`` (#20157 and #20257)."
+    },
+    "old": {
+      "other": "Fixade en krasch med :meth:`~django.db.models.query.QuerySet.prefetch_related` (#19607) samt några ``pickle`` regressioner med ``prefetch_related`` (#20157 och #20257)."
+    },
+    "readback": {
+      "other": "Rättade en krasch med :meth:`~django.db.models.query.QuerySet.prefetch_related` (#19607) samt några ``pickle``-regressioner med ``prefetch_related`` (#20157 och #20257)."
+    }
   }
 ]
