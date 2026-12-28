@@ -1,7 +1,9 @@
 # Validering
 
-API-återläsning finns per ändrad sträng i readback.json. Tekniska Lua-namn, FMOD-sökvägar, C++-signaturer och referensnamn i rådata har i förekommande fall behållits oförändrade. De måste stämma med programmets referenser.
-
-msgfmt kontrollerar PO-syntax. l10n-lint kördes utan --gtk. Dess varningar om dubbla ord i rådata avser bland annat singular- och pluralfält med samma värde. Varningar om NAME och andra taggar måste bedömas enligt Dwarf Fortress rådatasyntax. Varningar om skiljetecken och blanksteg kan förekomma i sammansatta textfragment. De är inte generellt godkända undantag. Se lint-verifierade.json för posterna. Helhetsfilen innehåller fortfarande tomma poster och validerar därför inte som komplett.
-
-Hunspell-kandidaterna omfattar bland annat tekniska identifierare, namn och speltermer. TBX-kandidater finns i tbx-kandidater.json. De kräver kontextuell bedömning.
+- msgfmt --check: godkänd med saknade administrativa PO-huvudfält.
+- l10n-lint utan --gtk: inga fel. Varningar avser bland annat upprepade böjningsfält i spelkoder.
+- Egna jämförelser av narrativa platshållare: inga avvikelser.
+- TBX-kontrollen ger kandidater för manuell bedömning. Böjning, homonymer och spelkoder ger även falska träffar.
+- Hunspell kördes på svenska måltexter. Speltermer, sammansättningar, egennamn och kvarvarande tekniska kodfält ger stavningskandidater. Listan behöver fortsatt manuell bedömning.
+- Två tidigare skrivningar nekades med HTTP 403. Se blocked.json.
+- Felaktigt importerade mötestexter återställdes. rollback.json och restored-ids.json dokumenterar återställningen.
