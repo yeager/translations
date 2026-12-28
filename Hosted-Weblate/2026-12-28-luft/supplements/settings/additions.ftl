@@ -1,0 +1,9 @@
+settings-page-devices = Enheter
+settings-copied = Kopierad
+settings-copy-label = Kopiera { $text }
+settings-more-done = Klar
+settings-copy = Kopiera
+settings-page-privacy-security = Integritet och säkerhet
+settings-page-home = Hem
+settings-more = Mer
+settings-chips-more = +{ $count }

@@ -1,0 +1,12 @@
+desktop-program-no-terminal = Terminal är inte installerad, så programmet har ingen terminal att köras i.
+desktop-not-started = Appen startade inte.
+desktop-svg-images = SVG-bilder
+desktop-names-app-gone = Appen är inte längre installerad.
+desktop-choose-icon = Välj en ikon
+desktop-program-blocked = Din organisation tillåter bara program som tillhör den här datorn.
+desktop-images = Bilder
+desktop-choose-symbolic-icon = Välj en symbolisk ikon
+desktop-app-gone = Appen är inte längre installerad.
+desktop-only-web-links = Bara webblänkar kan öppnas.
+desktop-program-unreadable = Filen är inte ett program som kan köras här.
+desktop-window-closed = Fönstret har redan stängts.

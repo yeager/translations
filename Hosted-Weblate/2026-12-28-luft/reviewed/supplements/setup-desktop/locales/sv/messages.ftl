@@ -1,0 +1,11 @@
+desktop-window-title = Konfigurera Luft
+desktop-installer-unavailable = Installationsprogrammet är inte tillgängligt på den här datorn
+desktop-disks-missing = Diskar är inte installerad
+desktop-recovery-file-name = Återställningsnyckel.txt
+desktop-recovery-title = Återställningsnyckel
+desktop-recovery-subject = För { $computer }
+desktop-recovery-explanation = Om datorn ber om en återställningsnyckel när den startar anger du den här nyckeln för att låsa upp disken. Förvara den någon annanstans än på datorn, till exempel på papper eller i en lösenordshanterare.
+desktop-recovery-not-saved = Det gick inte att spara återställningsnyckeln
+desktop-recovery-not-printed = Det gick inte att skriva ut återställningsnyckeln
+desktop-recovery-this-computer = den här datorn
+desktop-recovery-drive-gone = Disken är inte längre ansluten

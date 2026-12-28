@@ -1,0 +1,13 @@
+magpie-font-collection = Typsnittssamling
+magpie-video-no-index = Videon saknar index
+magpie-no-cache = Det finns ingen cachemapp
+magpie-app-gone = Appen är inte längre installerad
+magpie-font-unreadable = Magpie kan inte läsa det här typsnittet
+magpie-file-no-name = Filen saknar namn
+magpie-font-not-found = Det gick inte att hitta typsnittet efter installationen
+magpie-video-unknown-track = Okänt spår
+magpie-font-damaged = Typsnittsfilen är skadad
+magpie-video-track-unreadable = Spåret går inte att läsa
+magpie-dialog-filter = Foton, videor, musik, dokument och typsnitt
+magpie-font-no-free-name = Det finns inget ledigt namn för typsnittet i din typsnittsmapp
+magpie-dialog-open = Öppna
