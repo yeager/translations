@@ -86,3 +86,7 @@ GRASS: 3 biblioteks- och 10 modulposter om X11, tolkning, tidsstämplar och omkl
 OSGeoLive: nio serverfiler återlästa och samtliga 23 följdposter exakt jämförda, inklusive fem rättningar av innehållsbortfall. DigiAgriApp App: 13 språkposter uppdaterade och exakt återlästa; 444 poster behandlades vid ARB-importen. msgfmt/l10n-lint godkände PO-deltan och l10n-lint godkände ARB.
 
 Stavningskandidater för följddeltan granskade: OGC, GeoJSON, GML, WFS, OpenAPI, GeoExt, ExtJS, OpenLayers, Itasca och pygeoapi är namn eller standarder. Sammansättningar med dessa är avsiktliga. airports och County Boundaries är gränssnittsetiketter, serverVersion och appVersion är variabler. URL- och RST-kontroll godkänd efter normalisering av avslutande interpunktion.
+
+DigiAgriApp QGIS: 11 uppdaterade, 2 redan likalydande. Samtliga 13 poster exakt återlästa i serverfilen.
+
+DigiAgriApp webbplats: 18 rättningar och presentation: 1 uppdaterad, 3 redan likalydande. Samtliga följdposter återlästa exakt. l10n-lint godkände ARB och TS, lrelease6 kompilerade 135 QGIS-poster. TS-formatjämförelse gav inga avvikelser.
