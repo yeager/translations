@@ -35,3 +35,5 @@ Skyddsinställningar har kompletterats med 213 svenska poster, inklusive säker 
 Mailmans katalog har 200 nya svenska poster, inklusive läsvy, skräppost, avsändargranskning och kortkommandon. Se work/mailman/.
 
 Diskar har 270 nya svenska poster för bland annat partitioner, diskavbildningar och kryptering. Se work/disks/.
+
+Barometer har 264 nya svenska poster för processer och maskinvarustatistik. Se work/barometer/.
