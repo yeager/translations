@@ -26,7 +26,7 @@ sounds-add = Lägg till ljud…
 sounds-stop-all = Stoppa alla
 sounds-arrange = Ordna
 sounds-arrange-done = Klar
-sounds-arrange-moved = { $name } är nu { $position } av { $count }
+sounds-arrange-moved = { $name } har nu plats { $position } av { $count }
 sounds-file-kind = Ljudfiler
 sounds-choose-title = Välj ljud
 
@@ -39,7 +39,7 @@ empty-search = Inget matchar { $search }
 ## Messages
 
 library-unread = Dina tavlor gick inte att läsa
-library-unread-body = Soundboard startade med ett tomt bibliotek. Det gamla finns kvar på { $path }, med dess ljud bredvid.
+library-unread-body = Soundboard startade med ett tomt bibliotek. Det gamla finns kvar på { $path } och dess ljudfiler finns bredvid.
 add-failed =
     { $count ->
         [one] { $name } gick inte att läsa som ljud
@@ -63,10 +63,10 @@ status-listening =
 mic-title = Din mikrofon
 mic-default = Systemets standard
 mic-level = Mikrofonnivå
-mic-mute = Stäng av mikrofonen
-mic-unmute = Slå på mikrofonen
-monitor-title = Lyssna själv
-monitor-level = Lyssningsnivå
+mic-mute = Tysta mikrofonen
+mic-unmute = Slå på mikrofonljudet
+monitor-title = Lyssna på ljuden själv
+monitor-level = Medhörningsnivå
 default-input = Använd som standardingång
 keep-running = Fortsätt köra när fönstret stängs
 
@@ -98,7 +98,7 @@ editor-loop-detail = Spelas upp tills du trycker igen
 editor-stop-others = Stoppa andra ljud
 editor-trigger = Kortkommandot spelar upp
 editor-trigger-press = Vid tryck
-editor-trigger-hold = Medan det hålls nedtryckt
+editor-trigger-hold = Så länge tangenten hålls nedtryckt
 editor-hotkey = Kortkommando
 editor-hotkey-none = Inte angivet
 editor-hotkey-change = Ändra…

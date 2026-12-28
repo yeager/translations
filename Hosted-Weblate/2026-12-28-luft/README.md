@@ -225,3 +225,7 @@ Anslutningsinställningarnas återstående poster har jämförts rad för rad, i
 Installationsguidens återstående texter har jämförts rad för rad, inklusive återställning och säker start. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 De återstående gemensamma gränssnittstexterna har jämförts, inklusive säkerhetsnycklar och återställningsord. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Programkatalogens texter har jämförts rad för rad, inklusive paketkällor och signaturer. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Soundboards katalog har jämförts rad för rad, inklusive mikrofon och kortkommandon. Se qa/manual-review.tsv. Ändringarna är lokala.

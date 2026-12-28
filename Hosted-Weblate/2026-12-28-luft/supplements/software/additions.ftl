@@ -24,7 +24,7 @@ software-declaration-no-reason = En app som begär att få köras utanför sandl
 software-declaration-stray-reason = Ett skäl får bara anges tillsammans med unsandboxed = true.
 software-declaration-folder = { $folder } är inte en mapp som en app kan begära åtkomst till.
 software-declaration-device = { $device } är inte en enhet som en app kan begära åtkomst till.
-software-declaration-talk = { $name } är inte ett namn som en app kan begära åtkomst till.
+software-declaration-talk = { $name } är inte ett namn som en app kan tilldelas.
 software-declaration-own = { $name } är inte ett namn som en app kan äga.
 software-declaration-windows = { $access } är inte en åtgärd som en app kan utföra med fönster.
 software-folder-no-app = Mappen innehåller ingen app.
