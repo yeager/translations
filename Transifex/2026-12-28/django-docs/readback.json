@@ -50626,5 +50626,137 @@
     "readback": {
       "other": "För enkelhets skull har :class:`EmailMessage` metoden :meth:`~EmailMessage.send` för att skicka ett enskilt e-postmeddelande. Om du behöver skicka flera meddelanden :ref:`finns det ett alternativ i e-postmotorns API <topics-sending-multiple-emails>`."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d41449ca0a877b2e5deeac5c4a31be27:l:sv",
+    "source": {
+      "other": "``connection``: An :ref:`email backend <topic-email-backends>` instance. This parameter is ignored when using :ref:`send_messages() <topics-sending-multiple-emails>`."
+    },
+    "old": {
+      "other": "``connection``: En instans av en :ref:`e-postbakdel <topic-email-backends>`. Parametern ignoreras när :ref:`send_messages() <topics-sending-multiple-emails>` används."
+    },
+    "readback": {
+      "other": "``connection``: En instans av en :ref:`e-postmotor <topic-email-backends>`. Parametern ignoreras när :ref:`send_messages() <topics-sending-multiple-emails>` används."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6d9f9c777bf85beb90bd634b7ad85cce:l:sv",
+    "source": {
+      "other": "If the deprecated keyword argument ``fail_silently`` is ``True``, certain backend-dependent exceptions while sending the message will be ignored. Providing both ``fail_silently`` and ``using`` will raise an error."
+    },
+    "old": {
+      "other": "Om det föråldrade namngivna argumentet ``fail_silently`` är ``True`` ignoreras vissa undantag vid utskicket, beroende på e-postbakdel. Om du anger både ``fail_silently`` och ``using`` utlöses ett fel."
+    },
+    "readback": {
+      "other": "Om det föråldrade namngivna argumentet ``fail_silently`` är ``True`` ignoreras vissa undantag vid utskicket, beroende på e-postmotorn. Om du anger både ``fail_silently`` och ``using`` utlöses ett fel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1936dea44c654baf61c6f0eb77ee139d:l:sv",
+    "source": {
+      "other": "The keyword argument ``policy`` allows specifying the set of rules for updating and serializing the representation of the message. It must be an :mod:`email.policy.Policy <email.policy>` object. Defaults to :data:`email.policy.default`. In certain cases you may want to use :data:`~email.policy.SMTP`, :data:`~email.policy.SMTPUTF8` or a custom policy. For example, the :ref:`SMTP email backend <topic-email-smtp-backend>` uses the :data:`~email.policy.SMTP` policy to ensure ``\\r\\n`` line endings as required by the SMTP protocol."
+    },
+    "old": {
+      "other": "Med det namngivna argumentet ``policy`` anger du vilka regler som ska användas för att uppdatera och serialisera meddelandets representation. Värdet måste vara ett objekt av typen :mod:`email.policy.Policy <email.policy>`. Standardvärdet är :data:`email.policy.default`. I vissa fall kanske du vill använda :data:`~email.policy.SMTP`, :data:`~email.policy.SMTPUTF8` eller en egen princip. :ref:`SMTP-e-postbakdelen <topic-email-smtp-backend>` använder till exempel principen :data:`~email.policy.SMTP` för att säkerställa radslut med ``\\r\\n``, vilket SMTP-protokollet kräver."
+    },
+    "readback": {
+      "other": "Med det namngivna argumentet ``policy`` anger du vilka regler som ska användas för att uppdatera och serialisera meddelandets representation. Värdet måste vara ett objekt av typen :mod:`email.policy.Policy <email.policy>`. Standardvärdet är :data:`email.policy.default`. I vissa fall kanske du vill använda :data:`~email.policy.SMTP`, :data:`~email.policy.SMTPUTF8` eller en egen princip. :ref:`SMTP-e-postmotorn <topic-email-smtp-backend>` använder till exempel principen :data:`~email.policy.SMTP` för att säkerställa radslut med ``\\r\\n``, vilket SMTP-protokollet kräver."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7c2a770ec2f30efd1a509534f5af1e53:l:sv",
+    "source": {
+      "other": "Returns a boolean indicating whether the provided ``text`` is contained in the email ``body`` and in all attached MIME type ``text/*`` alternatives."
+    },
+    "old": {
+      "other": "Returnerar ett booleskt värde som anger om ``text`` finns i e-postmeddelandets ``body`` eller i något bifogat alternativ av MIME-typen ``text/*``."
+    },
+    "readback": {
+      "other": "Returnerar ett booleskt värde som anger om ``text`` finns i e-postmeddelandets ``body`` och i alla bifogade alternativ av MIME-typen ``text/*``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5e35a24082c922efd4f3948ba41c6072:l:sv",
+    "source": {
+      "other": "Email address headers have complex syntax rules (much like HTML or SQL), so constructing them by combining strings creates an injection vulnerability. Even if you've :class:`validated <.EmailValidator>` the format of ``email``, an attacker could exploit the ``name`` portion to inject additional addresses."
+    },
+    "old": {
+      "other": "E-postadresshuvuden har komplexa syntaxregler (ungefär som HTML eller SQL), så att skapa dem genom att kombinera strängar skapar en injektionssårbarhet. Även om du har :class:`validerat <.EmailValidator>` formatet för ``email`` kan en angripare utnyttja delen ``name`` för att injicera ytterligare adresser."
+    },
+    "readback": {
+      "other": "E-posthuvuden för adresser har komplexa syntaxregler, ungefär som HTML eller SQL. Om du skapar dem genom att kombinera strängar uppstår därför en risk för injektion. Även om du har :class:`validerat <.EmailValidator>` formatet för ``email`` kan en angripare utnyttja delen ``name`` för att injicera ytterligare adresser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:21ced3689218dc6b9b70cf6f1c373a19:l:sv",
+    "source": {
+      "other": "Django's built-in email backends support using :class:`~email.headerregistry.Address` objects directly in any address field, as shown here. So do many custom and third-party email backends. But if this causes a ``TypeError`` or other problem with a particular backend, use ``str(address)`` to convert the object to a safe, properly formatted string."
+    },
+    "old": {
+      "other": "Djangos inbyggda e-postbakdelar, liksom många anpassade bakdelar och bakdelar från tredje part, stöder objekt av typen :class:`~email.headerregistry.Address` direkt i alla adressfält, som i exemplet här. Om det orsakar ett ``TypeError`` eller annat problem med en viss bakdel kan du använda ``str(address)`` för att omvandla objektet till en säker och korrekt formaterad sträng."
+    },
+    "readback": {
+      "other": "Djangos inbyggda e-postmotorer, liksom många anpassade motorer och motorer från tredje part, stöder objekt av typen :class:`~email.headerregistry.Address` direkt i alla adressfält. Om det orsakar ett ``TypeError`` eller annat problem med en viss motor kan du använda ``str(address)`` för att omvandla objektet till en säker och korrekt formaterad sträng."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dc2158e62c7173709bb725f3ef278c61:l:sv",
+    "source": {
+      "other": "SMTP backend"
+    },
+    "old": {
+      "other": "SMTP-bakdel"
+    },
+    "readback": {
+      "other": "SMTP-motor"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ff840f5d73dd7a27f02c34c8e2959ccd:l:sv",
+    "source": {
+      "other": "The SMTP email backend connects to an SMTP server to send email. To use it, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.smtp.EmailBackend\"``."
+    },
+    "old": {
+      "other": "SMTP-e-postbakdelen ansluter till en SMTP-server för att skicka e-post. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.smtp.EmailBackend\"``."
+    },
+    "readback": {
+      "other": "SMTP-e-postmotorn ansluter till en SMTP-server för att skicka e-post. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.smtp.EmailBackend\"``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:279831591b971494f2bb3169ab731030:l:sv",
+    "source": {
+      "other": "When the :setting:`MAILERS` setting is not defined, Django uses the SMTP backend as the default mailer (the default :setting:`EMAIL_BACKEND`), connecting to localhost on port 25. This behavior will be removed in Django 7.0, which will not have a default mailer configuration."
+    },
+    "old": {
+      "other": "Om inställningen :setting:`MAILERS` inte har definierats använder Django SMTP-bakdelen som standard och ansluter till localhost på port 25 (standardinställningen :setting:`EMAIL_BACKEND`). Beteendet tas bort i Django 7.0, som inte har någon standardkonfiguration för e-postbakdel."
+    },
+    "readback": {
+      "other": "Om inställningen :setting:`MAILERS` inte har definierats använder Django SMTP-motorn som standard och ansluter till localhost på port 25 (standardinställningen :setting:`EMAIL_BACKEND`). Beteendet tas bort i Django 7.0, som inte har någon standardkonfiguration för e-postmotorn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:77e1ed51fc98607c63d236789f20c230:l:sv",
+    "source": {
+      "other": "When the SMTP backend is used without :setting:`MAILERS` defined, the options listed above are obtained from the deprecated :setting:`EMAIL_HOST`, :setting:`EMAIL_PORT`, :setting:`EMAIL_HOST_USER`, :setting:`EMAIL_HOST_PASSWORD`, :setting:`EMAIL_USE_TLS`, :setting:`EMAIL_USE_SSL`, :setting:`EMAIL_SSL_KEYFILE`, :setting:`EMAIL_SSL_CERTFILE`, and :setting:`EMAIL_TIMEOUT` settings, respectively. (There is no setting equivalent to the ``\"fail_silently\"`` option.)"
+    },
+    "old": {
+      "other": "När SMTP-backenden används utan att :setting:`MAILERS` är definierad hämtas alternativen ovan från de föråldrade inställningarna :setting:`EMAIL_HOST`, :setting:`EMAIL_PORT`, :setting:`EMAIL_HOST_USER`, :setting:`EMAIL_HOST_PASSWORD`, :setting:`EMAIL_USE_TLS`, :setting:`EMAIL_USE_SSL`, :setting:`EMAIL_SSL_KEYFILE`, :setting:`EMAIL_SSL_CERTFILE` och :setting:`EMAIL_TIMEOUT`. (Det finns ingen inställning som motsvarar alternativet ``\"fail_silently\"``.)"
+    },
+    "readback": {
+      "other": "När SMTP-motorn används utan att :setting:`MAILERS` har definierats hämtas alternativen ovan från de föråldrade inställningarna :setting:`EMAIL_HOST`, :setting:`EMAIL_PORT`, :setting:`EMAIL_HOST_USER`, :setting:`EMAIL_HOST_PASSWORD`, :setting:`EMAIL_USE_TLS`, :setting:`EMAIL_USE_SSL`, :setting:`EMAIL_SSL_KEYFILE`, :setting:`EMAIL_SSL_CERTFILE` och :setting:`EMAIL_TIMEOUT`. (Det finns ingen inställning som motsvarar alternativet ``\"fail_silently\"``.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d1c344daf861de07b30e9258d7148614:l:sv",
+    "source": {
+      "other": "Instead of sending out real emails, the console backend writes the emails that would be sent to the standard output. To use it, set :setting:`BACKEND <MAILERS-BACKEND>` to ``\"django.core.mail.backends.console.EmailBackend\"``."
+    },
+    "old": {
+      "other": "Konsolbakdelen skickar inte riktiga e-postmeddelanden. I stället skriver den ut meddelandena som skulle ha skickats till standardutmatningen. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.console.EmailBackend\"``."
+    },
+    "readback": {
+      "other": "Konsolmotorn skickar inte riktiga e-postmeddelanden. I stället skriver den ut meddelandena som skulle ha skickats till standardutmatningen. Aktivera den genom att ange :setting:`BACKEND <MAILERS-BACKEND>` som ``\"django.core.mail.backends.console.EmailBackend\"``."
+    }
   }
 ]
