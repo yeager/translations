@@ -16,6 +16,6 @@ Tjugoen filer har kompletterats med 246 saknade poster, inklusive filer som sakn
 
 reference/ innehåller Lufts svenska TBX och stilguider. terminology.tsv bygger på TBX samt lokala tillägg. Lintervarningar om identiska namn och böjningsformer behöver bedömas i sitt sammanhang. Matchningar mot Swedish FOSS Terminology finns i terminology-matches.tsv.
 
-find-reuse.py tar sökvägen till källkodens checkout och hittar entydiga exakta träffar i befintliga svenska kataloger. build-reuse-drafts.py skapar partiella utkast i drafts/reuse/. 665 poster i 37 filer återstår att kontextgranska. De är inte publicerade. QA finns i qa/reuse-draft/. De svenska källfilerna på GitHub och Babblebird kan skilja sig åt.
+find-reuse.py tar sökvägen till källkodens checkout och hittar entydiga exakta träffar i befintliga svenska kataloger. build-reuse-drafts.py skapar partiella utkast i drafts/reuse/. 614 poster i 36 filer återstår att kontextgranska. De är inte publicerade. QA finns i qa/reuse-draft/. De svenska källfilerna på GitHub och Babblebird kan skilja sig åt.
 
-Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ innehåller radgranskningen och en separat kontroll av variabler och pluralgrenar. Övriga Rover-kataloger återstår.
+Rovers huvudsakliga katalog har 332 manuellt granskade poster. work/rover/ innehåller radgranskningen och en separat kontroll av variabler och pluralgrenar. Rovers dialogkatalog med 260 poster har också granskats. work/rover-dialogs/ innehåller radgranskningen.
