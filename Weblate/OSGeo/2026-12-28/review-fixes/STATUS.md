@@ -47,3 +47,5 @@ OSGeoLive: ytterligare fyra kontextgranskade strängar i GeoMoose, SAGA, QGIS Se
 OSGeoLive: sammanställd uppladdningskö i pending-osgeolive/upload-queue, 88 komponentfiler med 302 ändrade poster mot sparat serverunderlag. Samtliga klarar msgfmt, l10n-lint 0 fel och 7 varningar. Kontrollerat källans URL:er, RST-roller, printf och XML-taggar. Två URL-avvikelser i kontrollen var skiljetecken. Efter kontroll rättades även PostGIS- och MapCache-snabbstart. Kön är ännu inte uppladdad. API svarar 403 med Cloudflare challenge.
 
 OSGeoLive: utökad kontextgranskning av GeoExt, MapServer, QGIS, OTB, OSM, GDAL, JTS, Mapnik och OpenLayers. Uppdaterad kö sparad. msgfmt godkände samtliga översiktsdeltan, l10n-lint 0 fel. Stavningsavvikelser i kön omfattar främst produktnamn, kod och engelska gränssnittsetiketter.
+
+MapCache overview: Weblate rapporterade 5 uppdaterade, 0 hoppade över, 0 saknade. Samtliga fem ändrade texter återlästa i söktabellen och jämförda med deltat. Fullständig PO-återläsning via nedladdningslänken svarade inte.
