@@ -24094,5 +24094,533 @@
     "readback": {
       "other": "``JSONField`` är i de flesta fall inte särskilt användarvänligt. Det är dock ett användbart sätt att formatera data från en widget på klientsidan för att skicka dem till servern."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bf032057ab36e11d683e61b9a2ec45f4:l:sv",
+    "source": {
+      "other": "Takes one extra required argument:"
+    },
+    "old": {
+      "other": "Kräver ett extra argument:"
+    },
+    "readback": {
+      "other": "Kräver ett extra argument:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c22009c74d8587ce57b7fdb7030f33f6:l:sv",
+    "source": {
+      "other": "The list of fields that should be used to validate the field's value (in the order in which they are provided)."
+    },
+    "old": {
+      "other": "Lista över fält som ska användas för att validera fältets värde (i den ordning de anges)."
+    },
+    "readback": {
+      "other": "Listan med fält som ska användas för att validera fältets värde (i den ordning de anges)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ad457977b72355ecc888e6c9b1f6cfb0:l:sv",
+    "source": {
+      "other": "This field is abstract and must be subclassed. In contrast with the single-value fields, subclasses of :class:`MultiValueField` must not implement :meth:`~django.forms.Field.clean` but instead - implement :meth:`~MultiValueField.compress`."
+    },
+    "old": {
+      "other": "Detta fält är abstrakt och måste underklassas. Till skillnad från fält med ett enda värde får underklasser till :class:`MultiValueField` inte implementera :meth:`~django.forms.Field.clean` utan måste i stället implementera :meth:`~MultiValueField.compress`."
+    },
+    "readback": {
+      "other": "Det här fältet är abstrakt och du måste skapa en underklass till det. Till skillnad från fält med ett enda värde ska underklasser till :class:`MultiValueField` inte implementera :meth:`~django.forms.Field.clean` utan i stället :meth:`~MultiValueField.compress`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b0593a5da79a10434215d82067ec4804:l:sv",
+    "source": {
+      "other": "A tuple of fields whose values are cleaned and subsequently combined into a single value. Each value of the field is cleaned by the corresponding field in ``fields`` -- the first value is cleaned by the first field, the second value is cleaned by the second field, etc. Once all fields are cleaned, the list of clean values is combined into a single value by :meth:`~MultiValueField.compress`."
+    },
+    "old": {
+      "other": "En tupel med fält vars värden rensas och sedan kombineras till ett enda värde."
+    },
+    "readback": {
+      "other": "En tupel med fält vars värden rensas och sedan kombineras till ett enda värde. Varje värde rensas av motsvarande fält i ``fields``. Det första värdet rensas av det första fältet, det andra av det andra och så vidare. När alla fält har rensats kombinerar :meth:`~MultiValueField.compress` listan med rensade värden till ett enda värde."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6836c3a9d6140df29732599a470356eb:l:sv",
+    "source": {
+      "other": "Defaults to ``True``, in which case a ``required`` validation error will be raised if no value is supplied for any field."
+    },
+    "old": {
+      "other": "Standardvärdet är ``True``, i vilket fall ett ``required`` valideringsfel kommer att uppstå om inget värde anges för något fält."
+    },
+    "readback": {
+      "other": "Standardvärdet är ``True``. Då utlöses valideringsfelet ``required`` om inget värde anges för något fält."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ce740212eb48cc204054c976c24717a6:l:sv",
+    "source": {
+      "other": "If no ``input_date_formats`` argument is provided, the default input formats for :class:`DateField` are used."
+    },
+    "old": {
+      "other": "Om inget ``input_date_formats``-argument anges används standardformaten för inmatning för :class:`DateField`."
+    },
+    "readback": {
+      "other": "Om inget ``input_date_formats``-argument anges används standardformaten för indata i :class:`DateField`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7612d5229a245b153af79c2113ff4d19:l:sv",
+    "source": {
+      "other": "If no ``input_time_formats`` argument is provided, the default input formats for :class:`TimeField` are used."
+    },
+    "old": {
+      "other": "Om inget ``input_time_formats``-argument anges används standardformaten för inmatning för :class:`TimeField`."
+    },
+    "readback": {
+      "other": "Om inget ``input_time_formats``-argument anges används standardformaten för indata i :class:`TimeField`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7303cdf4afcef21ea86029a2c7004200:l:sv",
+    "source": {
+      "other": "Two fields are available for representing relationships between models: :class:`ModelChoiceField` and :class:`ModelMultipleChoiceField`. Both of these fields require a single ``queryset`` parameter that is used to create the choices for the field. Upon form validation, these fields will place either one model object (in the case of ``ModelChoiceField``) or multiple model objects (in the case of ``ModelMultipleChoiceField``) into the ``cleaned_data`` dictionary of the form."
+    },
+    "old": {
+      "other": "Två fält finns för att representera relationer mellan modeller: :class:`ModelChoiceField` och :class:`ModelMultipleChoiceField`. Båda dessa fält kräver en enda parameter ``queryset`` som används för att skapa fältets val. Vid formulärvalidering placerar dessa fält antingen ett modellobjekt (för ``ModelChoiceField``) eller flera modellobjekt (för ``ModelMultipleChoiceField``) i formulärets ordbok ``cleaned_data``."
+    },
+    "readback": {
+      "other": "Två fält finns för att representera relationer mellan modeller :class:`ModelChoiceField` och :class:`ModelMultipleChoiceField`. Båda fälten kräver en enda parameter, ``queryset``, som används för att skapa fältets alternativ. Vid formulärvalidering lägger fälten antingen ett modellobjekt (för ``ModelChoiceField``) eller flera modellobjekt (för ``ModelMultipleChoiceField``) i formulärets ordbok ``cleaned_data``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:79297c09eec4d28e485167c613324079:l:sv",
+    "source": {
+      "other": "Both ``ModelChoiceField`` and ``ModelMultipleChoiceField`` have an ``iterator`` attribute which specifies the class used to iterate over the queryset when generating choices. See :ref:`iterating-relationship-choices` for details."
+    },
+    "old": {
+      "other": "Både ``ModelChoiceField`` och ``ModelMultipleChoiceField`` har ett ``iterator`` attribut som specificerar den klass som används för att iterera över frågeuppsättningen när val genereras. Se :ref:`iterating-relationship-choices` för detaljer."
+    },
+    "readback": {
+      "other": "Både ``ModelChoiceField`` och ``ModelMultipleChoiceField`` har ett ``iterator``-attribut som anger den klass som används för att iterera över frågeuppsättningen när alternativ skapas. Se :ref:`iterating-relationship-choices` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ba0696d8e02f19cda736f5f12585cf45:l:sv",
+    "source": {
+      "other": "By default the ``<select>`` widget used by ``ModelChoiceField`` will have an empty choice at the top of the list. You can change the text of this label (which is ``\"- Select an option -\"`` by default) with the ``empty_label`` attribute, or you can disable the empty label entirely by setting ``empty_label`` to ``None``::"
+    },
+    "old": {
+      "other": "Som standard har widgeten ``<select>`` som används av ``ModelChoiceField`` ett tomt val högst upp i listan. Du kan ändra texten för etiketten (som standard är ``\"- Select an option -\"``) med attributet ``empty_label``, eller helt inaktivera den tomma etiketten genom att ange ``empty_label`` till ``None``::"
+    },
+    "readback": {
+      "other": "Som standard har widgeten ``<select>`` som används av ``ModelChoiceField`` ett tomt alternativ högst upp i listan. Du kan ändra etikettens text (som standard ``\"- Select an option -\"``) med attributet ``empty_label`` eller helt inaktivera den tomma etiketten genom att sätta ``empty_label`` till ``None``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ca103bff82521e0dbe965f13a6fa49de:l:sv",
+    "source": {
+      "other": "Note that no empty choice is created (regardless of the value of ``empty_label``) if a ``ModelChoiceField`` is required and has a default initial value, or a ``widget`` is set to :class:`~django.forms.RadioSelect` and the :attr:`~ModelChoiceField.blank` argument is ``False``."
+    },
+    "old": {
+      "other": "Observera att inget tomt val skapas (oavsett värdet på ``empty_label``) om en ``ModelChoiceField`` krävs och har ett standardinitialvärde, eller om en ``widget`` är inställd på :class:`~django.forms.RadioSelect` och argumentet :attr:`~ModelChoiceField.blank` är ``False``."
+    },
+    "readback": {
+      "other": "Observera att inget tomt alternativ skapas (oavsett värdet på ``empty_label``) om en ``ModelChoiceField`` är obligatorisk och har ett standardvärde, eller om en ``widget`` är satt till :class:`~django.forms.RadioSelect` och argumentet :attr:`~ModelChoiceField.blank` är ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d11296acb9b778a25a6b930a3b7c35c1:l:sv",
+    "source": {
+      "other": "This optional argument is used to specify the field to use as the value of the choices in the field's widget. Be sure it's a unique field for the model, otherwise the selected value could match more than one object. By default it is set to ``None``, in which case the primary key of each object will be used. For example::"
+    },
+    "old": {
+      "other": "Detta valfria argument används för att ange det fält som ska användas som värde för valen i fältets widget. Se till att det är ett unikt fält för modellen, annars kan det valda värdet matcha mer än ett objekt. Som standard är det inställt på ``None``, i vilket fall primärnyckeln för varje objekt kommer att användas. Till exempel::"
+    },
+    "readback": {
+      "other": "Det här valfria argumentet anger vilket fält som ska användas som värde för alternativen i fältets widget. Se till att fältet är unikt för modellen, annars kan det valda värdet matcha flera objekt. Standardvärdet är ``None``, vilket innebär att varje objekts primärnyckel används. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:72ef72b59c17ecd972903a33545deff0:l:sv",
+    "source": {
+      "other": "When using the :class:`~django.forms.RadioSelect` widget, this optional boolean argument determines whether an empty choice is created. By default, ``blank`` is ``False``, in which case no empty choice is created."
+    },
+    "old": {
+      "other": "När du använder widgeten :class:`~django.forms.RadioSelect`, avgör detta valfria booleska argument om ett tomt val skapas. Som standard är ``blank`` ``False``, i vilket fall inget tomt val skapas."
+    },
+    "readback": {
+      "other": "När du använder widgeten :class:`~django.forms.RadioSelect` avgör det här valfria booleska argumentet om ett tomt alternativ skapas. Som standard är ``blank`` ``False`` och inget tomt alternativ skapas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a4ece92e4afcc910ee8354bf3dde843:l:sv",
+    "source": {
+      "other": "The ``__str__()`` method of the model will be called to generate string representations of the objects for use in the field's choices. To provide customized representations, subclass ``ModelChoiceField`` and override ``label_from_instance``. This method will receive a model object and should return a string suitable for representing it. For example::"
+    },
+    "old": {
+      "other": "Metoden ``__str__()`` i modellen kommer att anropas för att generera strängrepresentationer av objekten för användning i fältets val. För att tillhandahålla anpassade representationer, subklassa ``ModelChoiceField`` och åsidosätt ``label_from_instance``. Denna metod tar emot ett modellobjekt och ska returnera en sträng som är lämplig för att representera det. Till exempel::"
+    },
+    "readback": {
+      "other": "Modellens metod ``__str__()`` anropas för att skapa strängrepresentationer av objekten för fältets alternativ. För att anpassa representationerna skapar du en underklass till ``ModelChoiceField`` och åsidosätter ``label_from_instance``. Metoden får ett modellobjekt och ska returnera en lämplig sträng för att representera det. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e22978a81537a3145636dbe1faafffae:l:sv",
+    "source": {
+      "other": "Validates that every id in the given list of values exists in the queryset."
+    },
+    "old": {
+      "other": "Validerar att varje id i den angivna listan med värden finns i queryset."
+    },
+    "readback": {
+      "other": "Validerar att varje id i den angivna listan finns i frågeuppsättningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fde70935536e9a0de4180af97e8f52ea:l:sv",
+    "source": {
+      "other": "Allows the selection of one or more model objects, suitable for representing a many-to-many relation. As with :class:`ModelChoiceField`, you can use ``label_from_instance`` to customize the object representations."
+    },
+    "old": {
+      "other": "Tillåter val av ett eller flera modellobjekt, lämpligt för att representera en många-till-många-relation. Precis som med :class:`ModelChoiceField` kan du använda ``label_from_instance`` för att anpassa objektrepresentationerna."
+    },
+    "readback": {
+      "other": "Tillåter val av ett eller flera modellobjekt och passar för att representera en många-till-många-relation. Precis som med :class:`ModelChoiceField` kan du använda ``label_from_instance`` för att anpassa objektrepresentationerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:615819abb1a7391b184fa7e3f2e8a1b5:l:sv",
+    "source": {
+      "other": "Iterating relationship choices"
+    },
+    "old": {
+      "other": "Iteration av relationsval"
+    },
+    "readback": {
+      "other": "Iterera över relationsalternativ"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:31055957a7202b6b2f222d696c9db4f5:l:sv",
+    "source": {
+      "other": "When iterated, ``ModelChoiceIterator`` yields 2-tuple choices containing :class:`ModelChoiceIteratorValue` instances as the first ``value`` element in each choice. ``ModelChoiceIteratorValue`` wraps the choice value while maintaining a reference to the source model instance that can be used in custom widget implementations, for example, to add `data-* attributes`_ to ``<option>`` elements."
+    },
+    "old": {
+      "other": "När du itererar över ``ModelChoiceIterator`` får du alternativ i form av 2-tupler där det första ``value``-elementet är en :class:`ModelChoiceIteratorValue`-instans. ``ModelChoiceIteratorValue`` omsluter alternativets värde och behåller en referens till modellinstansen som kan användas i egna widgetar, till exempel för att lägga till `data-* attributes`_ på ``<option>``-element."
+    },
+    "readback": {
+      "other": "När du itererar över ``ModelChoiceIterator`` får du alternativ i form av 2-tupler där det första ``value``-elementet är en :class:`ModelChoiceIteratorValue`-instans. ``ModelChoiceIteratorValue`` omsluter alternativets värde och behåller en referens till modellinstansen som kan användas i egna widgetar, till exempel för att lägga till `data-* attributes`_ på ``<option>``-element."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5e41e16592b4cac6d5b5cd689002e321:l:sv",
+    "source": {
+      "other": "This will render the ``Pizza.topping`` select as:"
+    },
+    "old": {
+      "other": "Detta kommer att göra ``Pizza.topping``-valet som:"
+    },
+    "readback": {
+      "other": "Det här återger vallistan för ``Pizza.topping`` så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:15a2ff6b3b9eb1c3ae58f9c88cbca91e:l:sv",
+    "source": {
+      "other": "For more advanced usage you may subclass ``ModelChoiceIterator`` in order to customize the yielded 2-tuple choices."
+    },
+    "old": {
+      "other": "För mer avancerad användning kan du subklassa ``ModelChoiceIterator`` för att anpassa de 2-tupelval som erhålls."
+    },
+    "readback": {
+      "other": "För mer avancerad användning kan du skapa en underklass till ``ModelChoiceIterator`` för att anpassa alternativen som returneras som 2-tupler."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c082b035da1bd6b22db649e7f7dce8b0:l:sv",
+    "source": {
+      "other": "The default class assigned to the ``iterator`` attribute of :class:`ModelChoiceField` and :class:`ModelMultipleChoiceField`. An iterable that yields 2-tuple choices from the queryset."
+    },
+    "old": {
+      "other": "Standardklassen som tilldelas attributet ``iterator`` i :class:`ModelChoiceField` och :class:`ModelMultipleChoiceField`. En iterator som ger 2-tupelval från frågeuppsättningen."
+    },
+    "readback": {
+      "other": "Standardklassen som tilldelas attributet ``iterator`` i :class:`ModelChoiceField` och :class:`ModelMultipleChoiceField`. En iterabel som ger alternativ i form av 2-tupler från frågeuppsättningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:01cfb306c4d65d09c7ac2a695b875d4f:l:sv",
+    "source": {
+      "other": "The instance of ``ModelChoiceField`` or ``ModelMultipleChoiceField`` to iterate and yield choices."
+    },
+    "old": {
+      "other": "Instansen av ``ModelChoiceField`` eller ``ModelMultipleChoiceField`` för att iterera och ge val."
+    },
+    "readback": {
+      "other": "Instansen av ``ModelChoiceField`` eller ``ModelMultipleChoiceField`` vars alternativ ska itereras över."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:36d5f1b07006d19c4a39281e38c2134c:l:sv",
+    "source": {
+      "other": "Yields 2-tuple choices, in the ``(value, label)`` format used by :attr:`ChoiceField.choices`. The first ``value`` element is a :class:`ModelChoiceIteratorValue` instance."
+    },
+    "old": {
+      "other": "Ger 2-tupelval, i formatet ``(value, label)`` som används av :attr:`ChoiceField.choices`. Det första ``value``-elementet är en :class:`ModelChoiceIteratorValue`-instans."
+    },
+    "readback": {
+      "other": "Ger alternativ i form av 2-tupler i formatet ``(value, label)`` som används av :attr:`ChoiceField.choices`. Det första ``value``-elementet är en :class:`ModelChoiceIteratorValue`-instans."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:01b8e5a3f75499f578ac79fcbe13aebb:l:sv",
+    "source": {
+      "other": "The model instance from the queryset. The instance can be accessed in custom ``ChoiceWidget.create_option()`` implementations to adjust the rendered HTML."
+    },
+    "old": {
+      "other": "Modellinstansen från queryset. Instansen kan nås i anpassade implementeringar av ``ChoiceWidget.create_option()`` för att justera den HTML som återges."
+    },
+    "readback": {
+      "other": "Modellinstansen från frågeuppsättningen. Instansen kan nås i egna implementationer av ``ChoiceWidget.create_option()`` för att anpassa den HTML som återges."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5b88f579df12fef7c23d4ea0a4ca505a:l:sv",
+    "source": {
+      "other": "If the built-in ``Field`` classes don't meet your needs, you can create custom ``Field`` classes. To do this, create a subclass of ``django.forms.Field``. Its only requirements are that it implement a ``clean()`` method and that its ``__init__()`` method accept the core arguments mentioned above (``required``, ``label``, ``initial``, ``widget``, ``help_text``)."
+    },
+    "old": {
+      "other": "Om de inbyggda ``Field``-klasserna inte uppfyller dina behov kan du skapa egna ``Field``-klasser. För att göra detta skapar du en underklass av ``django.forms.Field``. Dess enda krav är att den implementerar en ``clean()``-metod och att dess ``__init__()``-metod accepterar de kärnargument som nämns ovan (``required``, ``label``, ``initial``, ``widget``, ``help_text``)."
+    },
+    "readback": {
+      "other": "Om de inbyggda ``Field``-klasserna inte uppfyller dina behov kan du skapa egna. Skapa då en underklass till ``django.forms.Field``. De enda kraven är att den implementerar en ``clean()``-metod och att dess ``__init__()``-metod accepterar de grundläggande argumenten som nämnts ovan (``required``, ``label``, ``initial``, ``widget``, ``help_text``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:53a560a8e22b3b18f409843228bb3ed9:l:sv",
+    "source": {
+      "other": "See :doc:`formsets </topics/forms/formsets>` for example usage."
+    },
+    "old": {
+      "other": "Se :doc:`formsets </topics/forms/formsets>` för exempel på användning."
+    },
+    "readback": {
+      "other": "Se :doc:`formuläruppsättningar </topics/forms/formsets>` för exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ec8418dea95235a7fef7ca176d04483a:l:sv",
+    "source": {
+      "other": "Detailed form API reference. For introductory material, see the :doc:`/topics/forms/index` topic guide."
+    },
+    "old": {
+      "other": "Detaljerad API-referens för formulär. För introduktionsmaterial, se :doc:`/topics/forms/index` ämnesguide."
+    },
+    "readback": {
+      "other": "Detaljerad API-referens för formulär. För en introduktion, se ämnesguiden :doc:`/topics/forms/index`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8d0265b8d3a0311014eae8d6100054c:l:sv",
+    "source": {
+      "other": "``ModelForm`` API reference. For introductory material about using a ``ModelForm``, see the :doc:`/topics/forms/modelforms` topic guide."
+    },
+    "old": {
+      "other": "``ModelForm`` API-referens. För introduktionsmaterial om hur man använder en ``ModelForm``, se ämnesguiden :doc:`/topics/forms/modelforms`."
+    },
+    "readback": {
+      "other": "API-referens för ``ModelForm``. För en introduktion till hur du använder en ``ModelForm``, se ämnesguiden :doc:`/topics/forms/modelforms`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b2cd3dc109764642f16960dde5ea600f:l:sv",
+    "source": {
+      "other": "The ``_meta`` API is used to build forms that reflect a Django model. It is accessible through the ``_meta`` attribute of each model form, and is a ``django.forms.models.ModelFormOptions`` instance."
+    },
+    "old": {
+      "other": "API:t ``_meta`` används för att bygga formulär som speglar en Django-modell. Det är åtkomligt genom attributet ``_meta`` i varje modellformulär och är en instans av ``django.forms.models.ModelFormOptions``."
+    },
+    "readback": {
+      "other": "API:t ``_meta`` används för att bygga formulär som speglar en Django-modell. Det är en instans av ``django.forms.models.ModelFormOptions`` och är åtkomligt via attributet ``_meta`` i varje modellformulär."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:244c8ae3e8d525a650177ac19a3b3c86:l:sv",
+    "source": {
+      "other": "Optional attributes, other than :attr:`~ModelFormOptions.localized_fields` and :attr:`~ModelFormOptions.formfield_callback`, expect a dictionary that maps a model field name to a value. Any field that is not defined in the dictionary falls back to the field's default value."
+    },
+    "old": {
+      "other": "Valfria attribut, förutom :attr:`~ModelFormOptions.localized_fields` och :attr:`~ModelFormOptions.formfield_callback`, förväntar sig en ordbok som mappar ett modellfältnamn till ett värde. Alla fält som inte definieras i ordboken faller tillbaka till fältets standardvärde."
+    },
+    "readback": {
+      "other": "Valfria attribut, utom :attr:`~ModelFormOptions.localized_fields` och :attr:`~ModelFormOptions.formfield_callback`, förväntar sig en ordbok som mappar modellfältnamn till värden. För fält som inte anges i ordboken använder Django fältets standardvärde."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6634e32f011308df6f99bec634c075d4:l:sv",
+    "source": {
+      "other": "A dictionary that maps a model field name to a dictionary of error message keys (``null``, ``blank``, ``invalid``, ``unique``, etc.) mapped to custom error messages."
+    },
+    "old": {
+      "other": "En ordbok som mappar ett modellfältnamn till en ordbok med nycklar för felmeddelanden (``null``, ``blank``, ``invalid``, ``unique`` osv.) och deras anpassade felmeddelanden."
+    },
+    "readback": {
+      "other": "En ordbok som mappar ett modellfältnamn till en ordbok där nycklar för felmeddelanden (``null``, ``blank``, ``invalid``, ``unique`` osv.) kopplas till egna felmeddelanden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:96ba3352edd712b76df3b847af6a2827:l:sv",
+    "source": {
+      "other": "When a field is not specified, Django will fall back on the error messages defined in that model field's :attr:`django.db.models.Field.error_messages` and then finally on the default error messages for that field type."
+    },
+    "old": {
+      "other": "När ett fält inte anges kommer Django att använda felmeddelandena som definierats i det modellfältets :attr:`django.db.models.Field.error_messages` och slutligen standardfelmeddelandena för den fälttypen."
+    },
+    "readback": {
+      "other": "När ett fält inte anges använder Django först de felmeddelanden som definierats i modellfältets :attr:`django.db.models.Field.error_messages` och därefter standardmeddelandena för fälttypen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2b9b5a1690af22992370e93cb42e8f1a:l:sv",
+    "source": {
+      "other": "A dictionary that maps a model field name to a :class:`~django.forms.Field` class, which overrides the ``form_class`` used in the model field's :meth:`.Field.formfield` method."
+    },
+    "old": {
+      "other": "En ordlista som mappar ett modellfältnamn till en :class:`~django.forms.Field`-klass, som åsidosätter ``form_class`` som används i modellfältets :meth:`.Field.formfield`-metod."
+    },
+    "readback": {
+      "other": "En ordbok som mappar ett modellfältnamn till en :class:`~django.forms.Field`-klass som åsidosätter ``form_class`` i modellfältets :meth:`.Field.formfield`-metod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a4facef35b489d74ffbb64e4d3393a35:l:sv",
+    "source": {
+      "other": "A function or callable that takes a model field and returns a :class:`django.forms.Field` object."
+    },
+    "old": {
+      "other": "En funktion eller anropbar som tar ett modellfält och returnerar ett :class:`django.forms.Field`-objekt."
+    },
+    "readback": {
+      "other": "En funktion eller ett anropbart objekt som tar ett modellfält och returnerar ett :class:`django.forms.Field`-objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19d23bb94f4c9851f21e81dd53a2acd9:l:sv",
+    "source": {
+      "other": "``fields`` is an optional list of field names. If provided, only the named fields will be included in the returned fields."
+    },
+    "old": {
+      "other": "``fields`` är en valfri lista med fältnamn. Om den anges kommer endast de namngivna fälten att ingå i de returnerade fälten."
+    },
+    "readback": {
+      "other": "``fields`` är en valfri lista med fältnamn. Om den anges ingår bara de namngivna fälten i resultatet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e14a73e8b0797a537b9479a13762be44:l:sv",
+    "source": {
+      "other": "``exclude`` is an optional list of field names. If provided, the named fields will be excluded from the returned fields, even if they are listed in the ``fields`` argument."
+    },
+    "old": {
+      "other": "``exclude`` är en valfri lista med fältnamn. Om den anges kommer de angivna fälten att uteslutas från de returnerade fälten, även om de finns listade i argumentet ``fields``."
+    },
+    "readback": {
+      "other": "``exclude`` är en valfri lista med fältnamn. Om den anges utesluts de angivna fälten från resultatet, även om de finns med i argumentet ``fields``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8e01247cc90ce9901363b9db02b42761:l:sv",
+    "source": {
+      "other": "``help_texts`` is a dictionary of model field names mapped to a help text."
+    },
+    "old": {
+      "other": "``help_texts`` är en ordbok med namn på modellfält som mappats till en hjälptext."
+    },
+    "readback": {
+      "other": "``help_texts`` är en ordbok som mappar modellfältnamn till hjälptexter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:86ee4c05d53c08776264b623bca26d17:l:sv",
+    "source": {
+      "other": "``error_messages`` is a dictionary of model field names mapped to a dictionary of error messages."
+    },
+    "old": {
+      "other": "``error_messages`` är en ordbok med namn på modellfält som mappas till en ordbok med felmeddelanden."
+    },
+    "readback": {
+      "other": "``error_messages`` är en ordbok som mappar modellfältnamn till ordböcker med felmeddelanden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2dbe03ffeb307fc2d4ba9af2261928c6:l:sv",
+    "source": {
+      "other": "``field_classes`` is a dictionary of model field names mapped to a form field class."
+    },
+    "old": {
+      "other": "``field_classes`` är en ordbok med namn på modellfält som mappas till en formulärfältklass."
+    },
+    "readback": {
+      "other": "``field_classes`` är en ordbok som mappar modellfältnamn till formulärfältsklasser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee75fdff062f717ed325220145d1204c:l:sv",
+    "source": {
+      "other": "You must provide the list of fields explicitly, either via keyword arguments ``fields`` or ``exclude``, or the corresponding attributes on the form's inner ``Meta`` class. See :ref:`modelforms-selecting-fields` for more information. Omitting any definition of the fields to use will result in an :exc:`~django.core.exceptions.ImproperlyConfigured` exception."
+    },
+    "old": {
+      "other": "Du måste ange listan med fält explicit, antingen via nyckelordsargumenten ``fields`` eller ``exclude``, eller motsvarande attribut på formulärets inre ``Meta``-klass. Se :ref:`modelforms-selecting-fields` för mer information. Om du utelämnar någon definition av de fält som ska användas kommer det att resultera i ett :exc:`~django.core.exceptions.ImproperlyConfigured` undantag."
+    },
+    "readback": {
+      "other": "Du måste uttryckligen ange listan med fält, antingen via nyckelordsargumenten ``fields`` eller ``exclude`` eller motsvarande attribut i formulärets inre ``Meta``-klass. Se :ref:`modelforms-selecting-fields` för mer information. Om du inte anger vilka fält som ska användas utlöses ett :exc:`~django.core.exceptions.ImproperlyConfigured`-undantag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8470561e98855fea6e591815617d9484:l:sv",
+    "source": {
+      "other": "Returns an ``InlineFormSet`` using :func:`modelformset_factory` with defaults of ``formset=``:class:`~django.forms.models.BaseInlineFormSet`, ``can_delete=True``, and ``extra=3``."
+    },
+    "old": {
+      "other": "Returnerar ett ``InlineFormSet`` med hjälp av :func:`modelformset_factory` med standardvärdena för ``formset`` satt till :class:`~django.forms.models.BaseInlineFormSet`, ``can_delete=True`` och ``extra=3``."
+    },
+    "readback": {
+      "other": "Returnerar en ``InlineFormSet`` med hjälp av :func:`modelformset_factory` med standardvärdena :class:`~django.forms.models.BaseInlineFormSet` för ``formset``, ``True`` för ``can_delete`` och 3 för ``extra``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da3083299b35fa6554e5661fada5a4a2:l:sv",
+    "source": {
+      "other": "A widget's template can be overridden by a project. (Reusable applications typically shouldn't override built-in templates because they might conflict with a project's custom templates.)"
+    },
+    "old": {
+      "other": "En widgets mall kan åsidosättas av ett projekt. (Återanvändbara program bör vanligtvis inte åsidosätta inbyggda mallar eftersom de kan komma i konflikt med ett projekts egna mallar)"
+    },
+    "readback": {
+      "other": "En widgetmall kan åsidosättas av ett projekt. (Återanvändbara program bör vanligtvis inte åsidosätta inbyggda mallar eftersom de kan komma i konflikt med ett projekts egna mallar.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:309513785c547687cc3f4b88ce0ad5bc:l:sv",
+    "source": {
+      "other": "By specifying a custom form renderer and overriding :attr:`~.BaseRenderer.form_template_name` you can adjust the default form markup across your project from a single place. Note that this will include forms in :doc:`the admin site </ref/contrib/admin/index>` and third-party packages that use the default renderer."
+    },
+    "old": {
+      "other": "Genom att ange en anpassad formulärrenderare och åsidosätta :attr:`~.BaseRenderer.form_template_name` kan du justera standarduppmärkningen för formulär i hela projektet från ett enda ställe. Observera att detta omfattar formulär i :doc:`adminwebbplatsen </ref/contrib/admin/index>` och tredjepartspaket som använder standardrenderaren."
+    },
+    "readback": {
+      "other": "Genom att ange en egen formulärrenderare och åsidosätta :attr:`~.BaseRenderer.form_template_name` kan du justera standarduppmärkningen för formulär i hela projektet från ett enda ställe. Observera att detta omfattar formulär i :doc:`administrationsgränssnittet </ref/contrib/admin/index>` och tredjepartspaket som använder standardrenderaren."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:73a96f5edc6a777a72164ca9ac60d425:l:sv",
+    "source": {
+      "other": "You can also provide a custom renderer per-form or per-widget by setting the :attr:`.Form.default_renderer` attribute or by using the ``renderer`` argument of :meth:`.Form.render`, or :meth:`.Widget.render`."
+    },
+    "old": {
+      "other": "Du kan också ange en anpassad renderare per formulär eller per widget genom att ange attributet :attr:`.Form.default_renderer` eller genom att använda argumentet ``renderer`` i :meth:`.Form.render` eller :meth:`.Widget.render`."
+    },
+    "readback": {
+      "other": "Du kan också ange en egen renderare per formulär eller widget genom att ange attributet :attr:`.Form.default_renderer` eller använda argumentet ``renderer`` i :meth:`.Form.render` eller :meth:`.Widget.render`."
+    }
   }
 ]
