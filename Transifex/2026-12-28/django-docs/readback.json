@@ -37366,5 +37366,269 @@
     "readback": {
       "other": "För webbplatser som körs under en undersökväg pekar standardvärdet för :attr:`URL:en för länken ”Visa webbplats” <django.contrib.admin.AdminSite.site_url>` högst upp på varje administrationssida nu på ``request.META['SCRIPT_NAME']`` om det är angivet, annars på ``/``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:381e7720d21c37e48133609887ad2c34:l:sv",
+    "source": {
+      "other": "Added \"No date\" and \"Has date\" choices for ``DateFieldListFilter`` if the field is nullable."
+    },
+    "old": {
+      "other": "Lade till alternativen ”No date” och ”Has date” för ``DateFieldListFilter`` om fältet kan vara null."
+    },
+    "readback": {
+      "other": "Alternativen ”No date” och ”Has date” har lagts till för ``DateFieldListFilter`` om fältet kan innehålla nullvärden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d5b9452d5c65db22a9d9163850beddf0:l:sv",
+    "source": {
+      "other": "Added support for the :ref:`Argon2 password hash <argon2_usage>`. It's recommended over PBKDF2, however, it's not the default as it requires a third-party library."
+    },
+    "old": {
+      "other": "Lagt till stöd för :ref:`Argon2 lösenordshash <argon2_usage>`. Det rekommenderas framför PBKDF2, men det är inte standard eftersom det kräver ett tredjepartsbibliotek."
+    },
+    "readback": {
+      "other": "Stöd för :ref:`lösenordshashning med Argon2 <argon2_usage>` har lagts till. Det rekommenderas framför PBKDF2, men är inte standard eftersom det kräver ett tredjepartsbibliotek."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:13d1c88c650a5a57d03bd7a87ae891cf:l:sv",
+    "source": {
+      "other": ":ref:`Distance lookups <distance-lookups>` now accept expressions as the distance value parameter."
+    },
+    "old": {
+      "other": ":ref:`Distance lookups <distance-lookups>` accepterar nu uttryck som parametern för avståndsvärdet."
+    },
+    "readback": {
+      "other": ":ref:`Avståndsuppslagningar <distance-lookups>` accepterar nu uttryck som parametervärde för avståndet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e27438adcbadca78ce437ee815b9755c:l:sv",
+    "source": {
+      "other": "Added support for instantiating empty GEOS geometries."
+    },
+    "old": {
+      "other": "Lade till stöd för att skapa tomma GEOS-geometrier."
+    },
+    "readback": {
+      "other": "Stöd för att skapa tomma GEOS-geometrier har lagts till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:256e5df361e6b81b1855fbae76a1fe72:l:sv",
+    "source": {
+      "other": "To protect against `BREACH`_ attacks, the CSRF protection mechanism now changes the form token value on every request (while keeping an invariant secret which can be used to validate the different tokens)."
+    },
+    "old": {
+      "other": "För att skydda mot `BREACH`_-attacker ändrar CSRF-skyddsmekanismen nu värdet på formulärets token vid varje förfrågan (samtidigt som den behåller en oföränderlig hemlighet som kan användas för att validera de olika tokens)."
+    },
+    "readback": {
+      "other": "För att skydda mot `BREACH`_-attacker ändrar CSRF-skyddet nu värdet på formulärets token vid varje begäran. En oföränderlig hemlighet behålls för att validera de olika tokenvärdena."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:156577eba9d3584f0c386b49b4b0acec:l:sv",
+    "source": {
+      "other": "If the database supports it, backends can set ``DatabaseFeatures.can_return_ids_from_bulk_insert=True`` and implement ``DatabaseOperations.fetch_returned_insert_ids()`` to set primary keys on objects created using ``QuerySet.bulk_create()``."
+    },
+    "old": {
+      "other": "Om databasen stöder det kan backends ställa in ``DatabaseFeatures.can_return_ids_from_bulk_insert=True`` och implementera ``DatabaseOperations.fetch_returned_insert_ids()`` för att ställa in primärnycklar på objekt som skapats med ``QuerySet.bulk_create()``."
+    },
+    "readback": {
+      "other": "Om databasen stöder det kan serverdelar ange ``DatabaseFeatures.can_return_ids_from_bulk_insert=True`` och implementera ``DatabaseOperations.fetch_returned_insert_ids()`` för att sätta primärnycklar på objekt som skapats med ``QuerySet.bulk_create()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:60b5fcbd4f1429c44fd0aeebce1773ab:l:sv",
+    "source": {
+      "other": "Storage backends now present a timezone-aware API with new methods :meth:`~django.core.files.storage.Storage.get_accessed_time`, :meth:`~django.core.files.storage.Storage.get_created_time`, and :meth:`~django.core.files.storage.Storage.get_modified_time`. They return a timezone-aware ``datetime`` if :setting:`USE_TZ` is ``True`` and a naive ``datetime`` in the local timezone otherwise."
+    },
+    "old": {
+      "other": "Lagringsmoduler har nu ett tidszonsmedvetet API med de nya metoderna :meth:`~django.core.files.storage.Storage.get_accessed_time`, :meth:`~django.core.files.storage.Storage.get_created_time` och :meth:`~django.core.files.storage.Storage.get_modified_time`. De returnerar ett tidszonsmedvetet ``datetime`` om :setting:`USE_TZ` är ``True``, annars ett naivt ``datetime`` i den lokala tidszonen."
+    },
+    "readback": {
+      "other": "Lagringsserverdelar har nu ett API med tidszonsinformation genom de nya metoderna :meth:`~django.core.files.storage.Storage.get_accessed_time`, :meth:`~django.core.files.storage.Storage.get_created_time` och :meth:`~django.core.files.storage.Storage.get_modified_time`. De returnerar ett ``datetime``-värde med tidszonsinformation om :setting:`USE_TZ` är ``True``, annars ett värde utan sådan information i den lokala tidszonen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ad7b252a63b13ebe1c263dcf42c0ee87:l:sv",
+    "source": {
+      "other": "Form and widget ``Media`` is now served using :mod:`django.contrib.staticfiles` if installed."
+    },
+    "old": {
+      "other": "Mediefiler för formulär och widgetar i ``Media`` levereras nu via :mod:`django.contrib.staticfiles` om modulen är installerad."
+    },
+    "readback": {
+      "other": "Medier för formulär och widgetar i ``Media`` tillhandahålls nu med :mod:`django.contrib.staticfiles` om modulen är installerad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e3920a4204fb885a724816af35dcee8a:l:sv",
+    "source": {
+      "other": "Added a warning to :djadmin:`dumpdata` if a proxy model is specified (which results in no output) without its concrete parent."
+    },
+    "old": {
+      "other": "Lade till en varning i :djadmin:`dumpdata` om en proxymodell anges utan sin konkreta överordnade modell, vilket annars inte ger några utdata."
+    },
+    "readback": {
+      "other": "En varning har lagts till i :djadmin:`dumpdata` om en proxymodell anges utan sin konkreta överordnade modell, vilket annars inte ger några utdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8aecfd8fdbff1fff41cc5acefe48a307:l:sv",
+    "source": {
+      "other": "Added support for :ref:`non-atomic migrations <non-atomic-migrations>` by setting the ``atomic`` attribute on a ``Migration``."
+    },
+    "old": {
+      "other": "Lagt till stöd för :ref:`non-atomic migrations <non-atomic-migrations>` genom att ställa in attributet ``atomic`` på en ``Migration``."
+    },
+    "readback": {
+      "other": "Stöd för :ref:`icke-atomära migreringar <non-atomic-migrations>` har lagts till genom att attributet ``atomic`` kan anges på en ``Migration``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:37329cb56717bf186e017cb772fa19c0:l:sv",
+    "source": {
+      "other": ":meth:`QuerySet.in_bulk() <django.db.models.query.QuerySet.in_bulk>` may be called without any arguments to return all objects in the queryset."
+    },
+    "old": {
+      "other": ":meth:`QuerySet.in_bulk() <django.db.models.query.QuerySet.in_bulk>` kan anropas utan några argument för att returnera alla objekt i queryset."
+    },
+    "readback": {
+      "other": ":meth:`QuerySet.in_bulk() <django.db.models.query.QuerySet.in_bulk>` kan anropas utan några argument för att returnera alla objekt i queryset-objektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:53648db025ccc6ce1938cb842379d04b:l:sv",
+    "source": {
+      "other": "Allowed overriding model fields inherited from abstract base classes."
+    },
+    "old": {
+      "other": "Tillät att modellfält som ärvts från abstrakta basklasser åsidosätts."
+    },
+    "readback": {
+      "other": "Det går nu att åsidosätta modellfält som ärvts från abstrakta basklasser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:79f40a3c14b7c33b871d349784df48c9:l:sv",
+    "source": {
+      "other": "Added :class:`~django.db.models.functions.Extract` functions to extract datetime components as integers, such as year and hour."
+    },
+    "old": {
+      "other": "Lade till :class:`~django.db.models.functions.Extract`-funktioner som extraherar delar av ett datum och klockslag som heltal, till exempel år och timme."
+    },
+    "readback": {
+      "other": "Lade till :class:`~django.db.models.functions.Extract`-funktioner som extraherar delar av ett datum- och tidsvärde som heltal, till exempel år och timme."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:344fe998be66e913ab181318825d7cb7:l:sv",
+    "source": {
+      "other": "Added :class:`~django.db.models.functions.Trunc` functions to truncate a date or datetime to a significant component. They enable queries like sales-per-day or sales-per-hour."
+    },
+    "old": {
+      "other": "Lade till :class:`~django.db.models.functions.Trunc`-funktioner som trunkerar ett datum eller ett datum med klockslag till en viss komponent. De möjliggör frågor om exempelvis försäljning per dag eller timme."
+    },
+    "readback": {
+      "other": "Lade till :class:`~django.db.models.functions.Trunc`-funktioner som trunkerar ett datum- eller tidsvärde till en viss komponent. De möjliggör frågor om exempelvis försäljning per dag eller timme."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e5ec25133eba0cb06f9df13bae3bbf0:l:sv",
+    "source": {
+      "other": "The ``django.core.serializers.json.DjangoJSONEncoder`` now knows how to serialize lazy strings, typically used for translatable content."
+    },
+    "old": {
+      "other": "``django.core.serializers.json.DjangoJSONEncoder`` kan nu serialisera lata strängar, som ofta används för översättningsbart innehåll."
+    },
+    "readback": {
+      "other": "``django.core.serializers.json.DjangoJSONEncoder`` kan nu serialisera strängar med uppskjuten utvärdering, som ofta används för översättningsbart innehåll."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:31827f0512ad2f2dac5b07b630ad32ce:l:sv",
+    "source": {
+      "other": "In order to enable temporal subtraction you must set the ``supports_temporal_subtraction`` database feature flag to ``True`` and implement the ``DatabaseOperations.subtract_temporals()`` method. This method should return the SQL and parameters required to compute the difference in microseconds between the ``lhs`` and ``rhs`` arguments in the datatype used to store :class:`~django.db.models.DurationField`."
+    },
+    "old": {
+      "other": "För att aktivera temporal subtraktion måste du ställa in databasfunktionsflaggan ``supports_temporal_subtraction`` till ``True`` och implementera metoden ``DatabaseOperations.subtract_temporals()``. Denna metod ska returnera den SQL och de parametrar som krävs för att beräkna skillnaden i mikrosekunder mellan argumenten ``lhs`` och ``rhs`` i den datatyp som används för att lagra :class:`~django.db.models.DurationField`."
+    },
+    "readback": {
+      "other": "För att aktivera subtraktion av tidsvärden måste du ställa in databasfunktionsflaggan ``supports_temporal_subtraction`` till ``True`` och implementera metoden ``DatabaseOperations.subtract_temporals()``. Metoden ska returnera den SQL och de parametrar som krävs för att beräkna skillnaden i mikrosekunder mellan argumenten ``lhs`` och ``rhs`` i den datatyp som används för att lagra :class:`~django.db.models.DurationField`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:40dd242849173ea4a3d9d0461a2f272b:l:sv",
+    "source": {
+      "other": "Dropped support for PostgreSQL 9.1"
+    },
+    "old": {
+      "other": "Slopat stöd för PostgreSQL 9.1"
+    },
+    "readback": {
+      "other": "Stödet för PostgreSQL 9.1 har tagits bort"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fde728dbf888840ae8df561ea00e8256:l:sv",
+    "source": {
+      "other": "``runserver`` output goes through logging"
+    },
+    "old": {
+      "other": "Utdata från ``runserver`` går via loggningen"
+    },
+    "readback": {
+      "other": "Utdata från ``runserver`` går via loggning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8ef845b71542d263a1d52ab66359cb25:l:sv",
+    "source": {
+      "other": "Removed weak password hashers from the default ``PASSWORD_HASHERS`` setting"
+    },
+    "old": {
+      "other": "Svaga lösenordshashers har tagits bort från standardinställningen ``PASSWORD_HASHERS``"
+    },
+    "readback": {
+      "other": "Svaga lösenordshashfunktioner har tagits bort från standardinställningen ``PASSWORD_HASHERS``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f92c2553241f03ff025242989099928:l:sv",
+    "source": {
+      "other": "Consider using a :ref:`wrapped password hasher <wrapping-password-hashers>` to strengthen the hashes in your database. If that's not feasible, add the :setting:`PASSWORD_HASHERS` setting to your project and add back any hashers that you need."
+    },
+    "old": {
+      "other": "Överväg att använda en :ref:`wrapped password hasher <wrapping-password-hashers>` för att stärka hasharna i din databas. Om det inte är möjligt, lägg till inställningen :setting:`PASSWORD_HASHERS` i ditt projekt och lägg till de hashare som du behöver."
+    },
+    "readback": {
+      "other": "Överväg att använda en :ref:`inpackad lösenordshashfunktion <wrapping-password-hashers>` för att stärka hashvärdena i din databas. Om det inte är möjligt lägger du till inställningen :setting:`PASSWORD_HASHERS` i projektet och återinför de hashfunktioner du behöver."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7013cc3b84e52cbdce91b5070288d5da:l:sv",
+    "source": {
+      "other": "The default :class:`~django.contrib.gis.geos.GEOSGeometry` representation (WKT output) is trimmed by default. That is, instead of ``POINT (23.0000000000000000 5.5000000000000000)``, you'll get ``POINT (23 5.5)``."
+    },
+    "old": {
+      "other": "Standardrepresentationen av :class:`~django.contrib.gis.geos.GEOSGeometry` (WKT-utdata) har nu överflödiga nollor borttagna. I stället för ``POINT (23.0000000000000000 5.5000000000000000)`` får du alltså ``POINT (23 5.5)``."
+    },
+    "readback": {
+      "other": "Standardrepresentationen av :class:`~django.contrib.gis.geos.GEOSGeometry` (WKT-utdata) har nu som standard sina överflödiga nollor borttagna. I stället för ``POINT (23.0000000000000000 5.5000000000000000)`` får du alltså ``POINT (23 5.5)``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:639a24d5ec3b9f9d12a24ecb205c8e82:l:sv",
+    "source": {
+      "other": "``utils.version.get_version()`` returns :pep:`440` compliant release candidate versions (e.g. '1.10rc1' instead of '1.10c1')."
+    },
+    "old": {
+      "other": "``utils.version.get_version()`` returnerar versionsnummer för versionskandidater som följer :pep:`440` (t.ex. '1.10rc1' i stället för '1.10c1')."
+    },
+    "readback": {
+      "other": "``utils.version.get_version()`` returnerar versionsnummer för utgåvekandidater som följer :pep:`440` (t.ex. '1.10rc1' i stället för '1.10c1')."
+    }
   }
 ]
