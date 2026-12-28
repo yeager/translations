@@ -45538,5 +45538,233 @@
     "readback": {
       "other": "Poster för ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` läggs till i ``DatabaseOperations.integer_field_ranges`` för att stödja validerare för heltalsintervall för dessa fälttyper. Databasbakändar från tredje part kan behöva anpassa standardposterna."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:85d5cff399ba49a8b63662fc0cd421e3:l:sv",
+    "source": {
+      "other": ":func:`django.utils.html.escape` now uses :func:`html.escape` to escape HTML. This converts ``'`` to ``&#x27;`` instead of the previous equivalent decimal code ``&#39;``."
+    },
+    "old": {
+      "other": ":func:`django.utils.html.escape` använder nu :func:`html.escape` för att HTML-escapa text. Det konverterar ``'`` till ``&#x27;`` i stället för den tidigare likvärdiga decimalentiteten ``&#39;``."
+    },
+    "readback": {
+      "other": ":func:`django.utils.html.escape` använder nu :func:`html.escape` för att specialkoda HTML. Det omvandlar ``'`` till ``&#x27;`` i stället för den tidigare likvärdiga decimalentiteten ``&#39;``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:786fe99ceb2859fe1c3ef9506c7676f1:l:sv",
+    "source": {
+      "other": "Assigning a value to a model's :class:`~django.db.models.ForeignKey` or :class:`~django.db.models.OneToOneField` ``'_id'`` attribute now unsets the corresponding field. Accessing the field afterward will result in a query."
+    },
+    "old": {
+      "other": "Om ett värde tilldelas en modells attribut ``'_id'`` för :class:`~django.db.models.ForeignKey` eller :class:`~django.db.models.OneToOneField` avmarkeras nu motsvarande fält. Om fältet sedan läses görs en databasfråga."
+    },
+    "readback": {
+      "other": "När ett värde tilldelas en modells attribut ``'_id'`` för :class:`~django.db.models.ForeignKey` eller :class:`~django.db.models.OneToOneField` rensas nu motsvarande fält. Om fältet sedan läses görs en databasfråga."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:789e3f93112df0a78be6dd48b52195b3:l:sv",
+    "source": {
+      "other": "``RegexPattern``, used by :func:`~django.urls.re_path`, no longer returns keyword arguments with ``None`` values to be passed to the view for the optional named groups that are missing."
+    },
+    "old": {
+      "other": "``RegexPattern``, som används av :func:`~django.urls.re_path`, skickar inte längre nyckelordsargument med värdet ``None`` till vyn för valfria namngivna grupper som saknas."
+    },
+    "readback": {
+      "other": "``RegexPattern``, som används av :func:`~django.urls.re_path`, returnerar inte längre nyckelordsargument med värdet ``None`` för valfria namngivna grupper som saknas och ska skickas till vyn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bb225eafd4dba7d79eb53fbf121a5143:l:sv",
+    "source": {
+      "other": "Reallowed, following a regression in Django 3.0, :class:`~django.db.models.expressions.Window` expressions to be used in conditions outside of queryset filters, e.g. in :class:`~django.db.models.expressions.When` conditions (:ticket:`31060`)."
+    },
+    "old": {
+      "other": "Återställde möjligheten att använda :class:`~django.db.models.expressions.Window`-uttryck i villkor utanför QuerySet-filter, till exempel i villkor av typen :class:`~django.db.models.expressions.When`, efter en regression i Django 3.0 (:ticket:`31060`)."
+    },
+    "readback": {
+      "other": "Återställde möjligheten att använda :class:`~django.db.models.expressions.Window`-uttryck i villkor utanför frågeuppsättningsfilter, till exempel i villkor av typen :class:`~django.db.models.expressions.When`, efter en regression i Django 3.0 (:ticket:`31060`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f491b93d712ed30df96ce0d7f3e03c56:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-3.1>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-3.1>` you'll want to be aware of when upgrading from Django 3.0 or earlier. We've :ref:`dropped some features<removed-features-3.1>` that have reached the end of their deprecation cycle, and we've :ref:`begun the deprecation process for some features <deprecated-features-3.1>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker de :ref:`nya funktionerna <whats-new-3.1>`, samt några :ref:`bakåtkompatibla förändringar <backwards-incompatible-3.1>` som du vill vara medveten om när du uppgraderar från Django 3.0 eller tidigare. Vi har :ref:`ta bort några funktioner<removed-features-3.1>` som har nått slutet av sin utfasningscykel, och vi har :ref:`startat utfasningsprocessen för några funktioner <deprecated-features-3.1>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-3.1>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-3.1>` som är bra att känna till när du uppgraderar från Django 3.0 eller tidigare. Vi har :ref:`tagit bort vissa funktioner<removed-features-3.1>` som har nått slutet av sin utfasningsperiod och :ref:`börjat fasa ut några funktioner <deprecated-features-3.1>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4cbdd3f1202648a7572270d142d1e315:l:sv",
+    "source": {
+      "other": "The new ``DEFAULT_HASHING_ALGORITHM`` transitional setting allows specifying the default hashing algorithm to use for encoding cookies, password reset tokens in the admin site, user sessions, and signatures created by :class:`django.core.signing.Signer` and :meth:`django.core.signing.dumps`."
+    },
+    "old": {
+      "other": "Den nya övergångsinställningen ``DEFAULT_HASHING_ALGORITHM`` gör det möjligt att ange standardhashingalgoritmen som ska användas för kodning av cookies, lösenordsåterställningstoken på administratörssidan, användarsessioner och signaturer som skapats av :class:`django.core.signing.Signer` och :meth:`django.core.signing.dumps`."
+    },
+    "readback": {
+      "other": "Den nya övergångsinställningen ``DEFAULT_HASHING_ALGORITHM`` gör det möjligt att ange standardalgoritmen för hashning vid kodning av kakor, token för lösenordsåterställning i administrationsgränssnittet, användarsessioner och signaturer som skapas av :class:`django.core.signing.Signer` och :meth:`django.core.signing.dumps`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bbf6ee4f3d7ce80b3352e0b73e0a3106:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher is increased from 180,000 to 216,000."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshashen ökas från 180.000 till 216.000."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för PBKDF2-algoritmen för lösenordshashning höjs från 180 000 till 216 000."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e97836f6a3bc5c1f16084c08a59aea98:l:sv",
+    "source": {
+      "other": "The new :setting:`PASSWORD_RESET_TIMEOUT` setting allows defining the number of seconds a password reset link is valid for. This is encouraged instead of the deprecated ``PASSWORD_RESET_TIMEOUT_DAYS`` setting, which will be removed in Django 4.0."
+    },
+    "old": {
+      "other": "Den nya inställningen :setting:`PASSWORD_RESET_TIMEOUT` gör det möjligt att definiera antalet sekunder som en länk för återställning av lösenord är giltig. Detta uppmuntras istället för den föråldrade inställningen ``PASSWORD_RESET_TIMEOUT_DAYS``, som kommer att tas bort i Django 4.0."
+    },
+    "readback": {
+      "other": "Den nya inställningen :setting:`PASSWORD_RESET_TIMEOUT` anger hur många sekunder en länk för lösenordsåterställning är giltig. Använd helst den i stället för den utfasade inställningen ``PASSWORD_RESET_TIMEOUT_DAYS``, som tas bort i Django 4.0."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fb2068ff3037ac8497ffad9d4ba867a4:l:sv",
+    "source": {
+      "other": "The password reset mechanism now uses the SHA-256 hashing algorithm. Support for tokens that use the old hashing algorithm remains until Django 4.0."
+    },
+    "old": {
+      "other": "Mekanismen för återställning av lösenord använder nu hash-algoritmen SHA-256. Stöd för tokens som använder den gamla hash-algoritmen finns kvar till Django 4.0."
+    },
+    "readback": {
+      "other": "Mekanismen för lösenordsåterställning använder nu hash-algoritmen SHA-256. Stöd för token som använder den gamla algoritmen finns kvar till Django 4.0."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eeb8ba7f18ac82043aed16666ca50a1e:l:sv",
+    "source": {
+      "other": "The :setting:`EMAIL_FILE_PATH` setting, used by the :ref:`file email backend <topic-email-file-backend>`, now supports :class:`pathlib.Path`."
+    },
+    "old": {
+      "other": "Inställningen :setting:`EMAIL_FILE_PATH`, som används av :ref:`e-postbakänden file <topic-email-file-backend>`, stöder nu :class:`pathlib.Path`."
+    },
+    "readback": {
+      "other": "Inställningen :setting:`EMAIL_FILE_PATH`, som används av :ref:`e-postbakänden file <topic-email-file-backend>`, stöder nu :class:`pathlib.Path`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c54cb59cb44b1380e478f4d0a6382699:l:sv",
+    "source": {
+      "other": ":attr:`.MultiWidget.widgets` now accepts a dictionary which allows customizing subwidget ``name`` attributes."
+    },
+    "old": {
+      "other": ":attr:`.MultiWidget.widgets` accepterar nu en ordbok som gör det möjligt att anpassa attribut för subwidgets ``name``."
+    },
+    "readback": {
+      "other": ":attr:`.MultiWidget.widgets` accepterar nu en ordbok som gör det möjligt att anpassa underwidgetarnas ``name``-attribut."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1d551bb559e654e8757acd54cf648f1:l:sv",
+    "source": {
+      "other": "The new ``is_dst``  parameter of the :meth:`.QuerySet.datetimes` determines the treatment of nonexistent and ambiguous datetimes."
+    },
+    "old": {
+      "other": "Den nya parametern ``is_dst`` för :meth:`.QuerySet.datetimes` anger hur icke-existerande och tvetydiga klockslag ska hanteras."
+    },
+    "readback": {
+      "other": "Den nya parametern ``is_dst`` för :meth:`.QuerySet.datetimes` anger hur obefintliga och tvetydiga datum och tider ska hanteras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:281ddd80493f93e3ac364342ece41dd0:l:sv",
+    "source": {
+      "other": "The renamed :ttag:`translate` and :ttag:`blocktranslate` template tags are introduced for internationalization in template code. The older :ttag:`trans` and :ttag:`blocktrans` template tags aliases continue to work, and will be retained for the foreseeable future."
+    },
+    "old": {
+      "other": "Malltaggarna :ttag:`translate` och :ttag:`blocktranslate` introduceras för internationalisering i mallkod och ersätter de äldre malltaggarna. Aliasen :ttag:`trans` och :ttag:`blocktrans` fortsätter att fungera och behålls under överskådlig framtid."
+    },
+    "readback": {
+      "other": "Malltaggarna :ttag:`translate` och :ttag:`blocktranslate` införs för internationalisering i mallkod. De äldre aliasen :ttag:`trans` och :ttag:`blocktrans` fortsätter att fungera och behålls under överskådlig framtid."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a3660fafef3d4aa70cd96a965558e88:l:sv",
+    "source": {
+      "other": ":ref:`Path converters <registering-custom-path-converters>` can now raise ``ValueError`` in ``to_url()`` to indicate no match when reversing URLs."
+    },
+    "old": {
+      "other": ":ref:`Sökvägskonverterare <registering-custom-path-converters>` kan nu kasta ``ValueError`` i ``to_url()`` för att ange att ingen träff finns när URL:er återskapas."
+    },
+    "readback": {
+      "other": ":ref:`Sökvägskonverterare <registering-custom-path-converters>` kan nu kasta ``ValueError`` i ``to_url()`` för att ange att ingen träff finns när URL:er byggs från namn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f711c01a8ca5c8b0081d86b5c824bef9:l:sv",
+    "source": {
+      "other": "The cache keys used by :ttag:`cache` and generated by :func:`~django.core.cache.utils.make_template_fragment_key` are different from the keys generated by older versions of Django. After upgrading to Django 3.1, the first request to any previously cached template fragment will be a cache miss."
+    },
+    "old": {
+      "other": "Cache-nycklarna som används av :ttag:`cache` och skapas av :func:`~django.core.cache.utils.make_template_fragment_key` skiljer sig från nycklarna i äldre Django-versioner. Efter uppgraderingen till Django 3.1 missar cachen första gången någon tidigare cachad mallfragment efterfrågas."
+    },
+    "readback": {
+      "other": "Cachenycklarna som används av :ttag:`cache` och skapas av :func:`~django.core.cache.utils.make_template_fragment_key` skiljer sig från nycklarna i äldre Django-versioner. Efter uppgraderingen till Django 3.1 ger den första förfrågan om ett tidigare cachat mallfragment en cachemiss."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b583678ec04941ed04c37272903330e1:l:sv",
+    "source": {
+      "other": "Date-only formats are removed from the default list for :setting:`DATETIME_INPUT_FORMATS`."
+    },
+    "old": {
+      "other": "Datumformat har tagits bort från standardlistan för :setting:`DATETIME_INPUT_FORMATS`."
+    },
+    "readback": {
+      "other": "Format som endast innehåller datum har tagits bort från standardlistan för :setting:`DATETIME_INPUT_FORMATS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:59901d2ccfd424190b21d460580e6b4a:l:sv",
+    "source": {
+      "other": "The :class:`~django.forms.FileInput` widget no longer renders with the ``required`` HTML attribute when initial data exists."
+    },
+    "old": {
+      "other": "Widgeten :class:`~django.forms.FileInput` renderar inte längre HTML-attributet ``required`` när det finns initialdata."
+    },
+    "readback": {
+      "other": "Widgeten :class:`~django.forms.FileInput` renderas inte längre med HTML-attributet ``required`` när det finns ursprungliga data."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5f750857d55efb4b9d95726ec5b83c3d:l:sv",
+    "source": {
+      "other": "The :func:`~django.contrib.auth.hashers.make_password` function now requires its argument to be a string or bytes. Other types should be explicitly cast to one of these."
+    },
+    "old": {
+      "other": "Funktionen :func:`~django.contrib.auth.hashers.make_password` kräver nu att dess argument är en sträng eller bytes. Andra typer bör uttryckligen kastas till en av dessa."
+    },
+    "readback": {
+      "other": "Funktionen :func:`~django.contrib.auth.hashers.make_password` kräver nu att dess argument är en sträng eller ett bytes-objekt. Andra typer bör uttryckligen typkonverteras till någon av dessa."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a83ccf4a5c66ec40c508498b532488b6:l:sv",
+    "source": {
+      "other": "``PASSWORD_RESET_TIMEOUT_DAYS`` setting is deprecated in favor of :setting:`PASSWORD_RESET_TIMEOUT`."
+    },
+    "old": {
+      "other": "inställningen ``PASSWORD_RESET_TIMEOUT_DAYS`` är utfasad till förmån för :setting:`PASSWORD_RESET_TIMEOUT`."
+    },
+    "readback": {
+      "other": "Inställningen ``PASSWORD_RESET_TIMEOUT_DAYS`` fasas ut till förmån för :setting:`PASSWORD_RESET_TIMEOUT`."
+    }
   }
 ]
