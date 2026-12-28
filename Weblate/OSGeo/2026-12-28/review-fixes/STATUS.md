@@ -55,3 +55,11 @@ Weblate: samtliga deltaanslutningar för GDAL, GeoExt, GeoTools, Natural Earth, 
 Lokal följdgranskning: GRASS wxGUI tre ytterligare rättningar av vektorobjekt (25 poster i kumulativt delta). PostGIS Manual fyra rättningar av spatial features och ett stavfel (22 poster i kumulativt delta). msgfmt godkände båda deltan, l10n-lint gav 0 fel och en varning i PostGIS. Uppdateringarna är ännu inte uppladdade. Fullfilskontroll och manuell radgranskning återstår. API med sparad OSGeo-token svarar fortsatt 403.
 
 OSGeoLive: följdgranskning av snabbstart för GeoExt, GeoMoose, gvSIG, OpenLayers, pygeoapi, QField och Natural Earth rättade GIS-objekt. Ytterligare språkfel i internationalisering och SAGA rättades. Kön har 95 filer och 329 poster. msgfmt godkände samtliga, l10n-lint gav 0 fel och 10 varningar före sista två språkändringarna. Stavningsrapporten innehåller även kod, namn och engelska gränssnittsetiketter som behöver kontextbedömning. Webbläsaren återgår till ERR_FILE_NOT_FOUND vid uppladdning. ETF är obekräftad och kvar i kön. Ingen ny serveruppdatering bekräftad för dessa följdrättningar.
+
+OSGeoLive index (4), contact (6), download (3), metrics (1): uppladdade och samtliga 14 käll- och måltexter jämförda i Weblates söktabell efter normalisering av blanksteg. Fullständig PO-filjämförelse återstår. Webbläsaren fungerade från en ny flik.
+
+OSGeoLive ETF, GeoNetwork, GeoNode, GMT, GPSPrune, iD, JOSM och MapProxy overview: 37 poster behandlade, samtliga käll- och måltexter matchar Weblates söktabell efter blankstegsnormalisering. GeoNetwork och GMT hade vardera två redan likalydande poster.
+
+OSGeoLive: översikter, snabbstarter och övriga 95 köfiler hanterade via Weblate. Samtliga 329 köposter textjämförda i sökvyn med normaliserade blanksteg, inklusive redan likalydande poster. PostGIS Manual: 22 uppdaterade, hela serverfilen hämtad och samtliga 22 aktiva käll-/kontextposter exakt matchade utan fuzzy. GRASS wxGUI: webbläsaren visar inloggningssidan i stället för importformuläret. GRASS-deltan återstår.
+
+GRASS modules: 154 behandlade, 55 uppdaterade, 99 överhoppade; samtliga 154 matchar nedladdad PO exakt. GRASS wxGUI: 25 behandlade, 17 uppdaterade, 8 överhoppade. Samtliga 25 matchar aktiv sökvy efter blankstegsnormalisering, men nedladdad PO avviker fortfarande för 17. Fullfilsynkronisering är obekräftad.
