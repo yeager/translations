@@ -10,4 +10,4 @@ Originalfilerna kommer från källkoden. Kommentarerna i Fluent-filerna är kvar
 
 ## Kompletteringar från källkoden
 
-Femton delvis översatta filer har kompletterats med 163 saknade poster. Två formuleringar i Meet Luft har också justerats. supplements/manifest.json kopplar arbetsfilerna till deras ursprungliga sökvägar. Övriga befintliga svenska poster har behållits och kontrollerats strukturellt. De har inte genomgått en ny fullständig språkgranskning. build-supplements.py återskapar filerna från baseline och additions. Kontrollerna finns i qa/supplements/. Kompletteringarna har ännu inte sparats i Babblebird.
+Tjugoen filer har kompletterats med 246 saknade poster, inklusive filer som saknade svenska helt. Två formuleringar i Meet Luft har också justerats. supplements/manifest.json kopplar arbetsfilerna till deras ursprungliga sökvägar. Övriga befintliga svenska poster har behållits och kontrollerats strukturellt. De har inte genomgått en ny fullständig språkgranskning. build-supplements.py återskapar filerna från baseline och additions. Kontrollerna finns i qa/supplements/. Kompletteringarna har ännu inte sparats i Babblebird.
