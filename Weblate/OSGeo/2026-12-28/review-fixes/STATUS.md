@@ -33,3 +33,5 @@ OSGeoLive: omgång 6 omfattar 32 rättningar i sex översikter, omgång 7 omfatt
 OSGeoLive: omgång 8, Leaflet och MapBender skickade. MapCache-importens svar blockerades av Cloudflare och måste verifieras. Omgång 9–12 samt återstående delar av 8 finns i pending-osgeolive och är ännu inte skickade. API svarar 403.
 
 Lokalt: översikter i omgång 9–12 och snabbstartsdeltan i pending-osgeolive. Kontroll av källtext mot ändrade rader fann utelämnat innehåll, som nu återställts lokalt. Två redan importerade översiktsrättningar behöver följdimport (doc-correction). Egen kontroll av URL:er, kodliteraler, substitutionsvariabler, RST-roller och siffror ger inga oförklarade avvikelser i deltan. Fullständig radgranskning och serververifiering återstår. Cloudflare visar fortfarande säkerhetsverifiering; MapCache-importens utfall är okänt.
+
+Fortsatt lokal granskning: PostGIS 10 rättningar och GRASS wxGUI 19 rättningar av GIS-begreppet feature. msgfmt godkändes med befintlig rubrikvarning, l10n-lint 0 fel och 0 varningar. Deltan väntar på Weblate. Säkerhetsverifieringen visar fortfarande Cloudflare.
