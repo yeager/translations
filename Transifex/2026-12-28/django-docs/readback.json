@@ -11770,5 +11770,953 @@
     "readback": {
       "other": "Returnerar namnet på kontextvariabeln som ska innehålla de data vyn arbetar med. Om :attr:`context_object_name` inte anges skapas namnet från ``model_name`` för modellen som frågeuppsättningen bygger på. För modellen ``Article`` skulle kontextobjektet till exempel heta ``'article'``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3c23ea4e40739885fc1f036dadcbfd7c:l:sv",
+    "source": {
+      "other": "The clickjacking middleware and decorators provide easy-to-use protection against `clickjacking`_. This type of attack occurs when a malicious site tricks a user into clicking on a concealed element of another site which they have loaded in a hidden frame or iframe."
+    },
+    "old": {
+      "other": "Middleware och dekoratorer för clickjacking ger ett lättanvänt skydd mot `clickjacking`_. Denna typ av angrepp uppstår när en skadlig webbplats lurar en användare att klicka på ett dolt element från en annan webbplats som laddats i en dold frame eller iframe."
+    },
+    "readback": {
+      "other": "Mellanprogramvaran och dekoratorerna för skydd mot klickjacking ger ett lättanvänt skydd mot `clickjacking`_. Angreppet går ut på att en skadlig webbplats lurar en användare att klicka på ett dolt element från en annan webbplats som har laddats i en dold ram eller iframe."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5a82313363ecdd67513f3f9b8fd52698:l:sv",
+    "source": {
+      "other": "Suppose an online store has a page where a logged-in user can click \"Buy Now\" to purchase an item. A user has chosen to stay logged into the store all the time for convenience. An attacker site might create an \"I Like Ponies\" button on one of their own pages, and load the store's page in a transparent iframe such that the \"Buy Now\" button is invisibly overlaid on the \"I Like Ponies\" button. If the user visits the attacker's site, clicking \"I Like Ponies\" will cause an inadvertent click on the \"Buy Now\" button and an unknowing purchase of the item."
+    },
+    "old": {
+      "other": "Anta att en nätbutik har en sida där en inloggad användare kan klicka på ”Köp nu” för att köpa en artikel. En användare har valt att vara inloggad i butiken hela tiden för enkelhetens skull. En angripare kan skapa en knapp ”Jag gillar ponnyer” på en av sina egna sidor och ladda butikens sida i en transparent iframe så att knappen ”Köp nu” syns osynligt över knappen ”Jag gillar ponnyer”. Om användaren besöker angriparens webbplats kommer ett klick på ”Jag gillar ponnyer” att orsaka ett oavsiktligt klick på knappen ”Köp nu” och ett okänt köp av varan."
+    },
+    "readback": {
+      "other": "Anta att en nätbutik har en sida där en inloggad användare kan klicka på ”Köp nu” för att köpa en vara. En användare har valt att alltid vara inloggad i butiken för enkelhetens skull. En angripare kan skapa en knapp med texten ”Jag gillar ponnyer” på en av sina egna sidor och ladda butikens sida i en transparent iframe så att knappen ”Köp nu” ligger osynligt över knappen ”Jag gillar ponnyer”. Om användaren besöker angriparens webbplats leder ett klick på ”Jag gillar ponnyer” till ett oavsiktligt klick på ”Köp nu” och ett köp som användaren inte känner till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3d18d17e73653c4684e73426f3208737:l:sv",
+    "source": {
+      "other": "The ``X-Frame-Options`` HTTP header will only be set by the middleware or view decorators if it is not already present in the response."
+    },
+    "old": {
+      "other": "HTTP-rubriken ``X-Frame-Options`` kommer endast att ställas in av middleware- eller vydekoratörerna om den inte redan finns i svaret."
+    },
+    "readback": {
+      "other": "HTTP-huvudet ``X-Frame-Options`` ställs bara in av mellanprogramvaran eller vydekoratorerna om det inte redan finns i svaret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d7ab0cf6e8eff36a38652328c54880a9:l:sv",
+    "source": {
+      "other": "A common use case for admin actions is the bulk updating of a model. Imagine a news application with an ``Article`` model::"
+    },
+    "old": {
+      "other": "Ett vanligt användningsfall för adminåtgärder är massuppdatering av en modell. Föreställ dig en nyhetsapp med en ``Artikel``-modell::"
+    },
+    "readback": {
+      "other": "Ett vanligt användningsfall för administrationsåtgärder är att uppdatera många objekt i en modell samtidigt. Föreställ dig en nyhetsapp med en ``Article``-modell::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f98c95b69a4acaf8d46666aa4ab65ac:l:sv",
+    "source": {
+      "other": "A common task we might perform with a model like this is to update an article's status from \"draft\" to \"published\". We could easily do this in the admin one article at a time, but if we wanted to bulk-publish a group of articles, it'd be tedious. So, let's write an action that lets us change an article's status to \"published.\""
+    },
+    "old": {
+      "other": "En vanlig uppgift är att ändra en artikels status från ”utkast” till ”publicerad”. I administrationsgränssnittet kan vi enkelt göra det för en artikel i taget, men det blir tidsödande om vi vill publicera en hel grupp. Vi skriver därför en åtgärd som ändrar artikelns status till ”publicerad”."
+    },
+    "readback": {
+      "other": "En vanlig uppgift är att ändra en artikels status från ”utkast” till ”publicerad”. I administrationsgränssnittet kan vi enkelt göra det för en artikel i taget, men det blir tidsödande om vi vill publicera en hel grupp. Vi skriver därför en åtgärd som ändrar artikelns status till ”publicerad”."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:195141170b76f003b925eaabd39473c3:l:sv",
+    "source": {
+      "other": "Our publish-these-articles function won't need the :class:`ModelAdmin` or the request object, but we will use the queryset::"
+    },
+    "old": {
+      "other": "Vår funktion publish-these-articles kommer inte att behöva :class:`ModelAdmin` eller request-objektet, men vi kommer att använda queryset::"
+    },
+    "readback": {
+      "other": "Vår funktion för att publicera artiklar behöver varken :class:`ModelAdmin` eller begäransobjektet, men vi använder frågeuppsättningen::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0ec725aca4e839ad03ad4c0172151d89:l:sv",
+    "source": {
+      "other": "For the best performance, we're using the queryset's :ref:`update method <topics-db-queries-update>`. Other types of actions might need to deal with each object individually; in these cases we'd iterate over the queryset::"
+    },
+    "old": {
+      "other": "För bästa prestanda använder vi queryset-objektets :ref:`uppdateringsmetod <topics-db-queries-update>`. Andra typer av åtgärder kan behöva hantera varje objekt för sig. Då kan vi iterera över queryset-objektet::"
+    },
+    "readback": {
+      "other": "För bästa prestanda använder vi frågeuppsättningens :ref:`uppdateringsmetod <topics-db-queries-update>`. Andra typer av åtgärder kan behöva hantera varje objekt för sig. Då kan vi iterera över frågeuppsättningen::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:321f4e9ad592ac495f0a040c43c21cea:l:sv",
+    "source": {
+      "other": "That's actually all there is to writing an action! However, we'll take one more optional-but-useful step and give the action a \"nice\" title in the admin. By default, this action would appear in the action list as \"Make published\" -- the function name, with underscores replaced by spaces. That's fine, but we can provide a better, more human-friendly name by using the :func:`~django.contrib.admin.action` decorator on the ``make_published`` function::"
+    },
+    "old": {
+      "other": "Det är faktiskt allt som krävs för att skriva en åtgärd! Vi tar ändå ett valfritt men användbart steg till och ger åtgärden en tydlig titel i administrationsgränssnittet. Som standard visas åtgärden i listan som ”Make published” – funktionsnamnet med understrecken ersatta av mellanslag. Vi kan ge den ett mer lättläst namn genom att använda dekoratorn :func:`~django.contrib.admin.action` på funktionen ``make_published``::"
+    },
+    "readback": {
+      "other": "Det är faktiskt allt som krävs för att skriva en åtgärd! Vi tar ändå ett valfritt men användbart steg till och ger åtgärden en tydlig titel i administrationsgränssnittet. Som standard visas åtgärden i listan som ”Make published” – funktionsnamnet med understrecken ersatta av mellanslag. Vi kan ge den ett mer lättläst namn genom att använda dekoratorn :func:`~django.contrib.admin.action` på funktionen ``make_published``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a1d0116f353530c88fda0bcdae77dc72:l:sv",
+    "source": {
+      "other": "That code will give us an admin change list that looks something like this:"
+    },
+    "old": {
+      "other": "Den koden kommer att ge oss en ändringslista för administratörer som ser ut ungefär så här:"
+    },
+    "readback": {
+      "other": "Koden ger oss en ändringslista i administrationsgränssnittet som ser ut ungefär så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95d09000d776a3b7f98c688e901e1e45:l:sv",
+    "source": {
+      "other": "There's a couple of extra options and possibilities you can exploit for more advanced options."
+    },
+    "old": {
+      "other": "Det finns några ytterligare alternativ för mer avancerad användning."
+    },
+    "readback": {
+      "other": "Det finns några ytterligare alternativ för mer avancerad användning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45262fb6e8576969cd6cf7c1301fa494:l:sv",
+    "source": {
+      "other": "Disabling a site-wide action"
+    },
+    "old": {
+      "other": "Inaktivera en webbplatsomfattande åtgärd"
+    },
+    "readback": {
+      "other": "Inaktivera en åtgärd för hela webbplatsen"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:478e4898cf27e6f49a3e117a94f5453e:l:sv",
+    "source": {
+      "other": "Some actions are best if they're made available to *any* object in the admin site -- the export action defined above would be a good candidate. You can make an action globally available using :meth:`AdminSite.add_action`. For example::"
+    },
+    "old": {
+      "other": "Vissa åtgärder passar bäst om de är tillgängliga för *alla* objekt på administrationswebbplatsen. Exportåtgärden ovan är ett bra exempel. Du kan göra en åtgärd globalt tillgänglig med :meth:`AdminSite.add_action`. Till exempel::"
+    },
+    "readback": {
+      "other": "Vissa åtgärder passar bäst om de är tillgängliga för *alla* objekt på administrationswebbplatsen. Exportåtgärden ovan är ett bra exempel. Du kan göra en åtgärd tillgänglig globalt med :meth:`AdminSite.add_action`. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4a84b0038cd1e333eac189f1ea7b42fe:l:sv",
+    "source": {
+      "other": "Specifies where the action is available. Accepts either a single :class:`ActionLocation` value or an iterable of values. If omitted, the action is only available on the admin change list. See :ref:`admin-action-availability` for details."
+    },
+    "old": {
+      "other": "Anger var åtgärden är tillgänglig. Accepterar antingen ett enskilt :class:`ActionLocation`-värde eller en itererbar samling värden. Om värdet utelämnas är åtgärden endast tillgänglig i adminens ändringslista. Se :ref:`admin-action-availability` för mer information."
+    },
+    "readback": {
+      "other": "Anger var åtgärden är tillgänglig. Accepterar antingen ett enskilt :class:`ActionLocation`-värde eller en itererbar samling värden. Om värdet utelämnas är åtgärden endast tillgänglig i administrationsgränssnittets ändringslista. Se :ref:`admin-action-availability` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ae7c389fe5104c4281a7cfc598814723:l:sv",
+    "source": {
+      "other": "The Django admin documentation generator"
+    },
+    "old": {
+      "other": "Generatorn för Django-administratörsdokumentation"
+    },
+    "readback": {
+      "other": "Djangos dokumentationsgenerator för administrationsgränssnittet"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1a1f22ebab7ca76be3bd1810dfe19bf7:l:sv",
+    "source": {
+      "other": "**Optional:** Using the admindocs bookmarklets requires ``django.contrib.admindocs.middleware.XViewMiddleware`` to be installed."
+    },
+    "old": {
+      "other": "**Valfritt:** För att använda admindocs bokmärkesfunktioner måste ``django.contrib.admindocs.middleware.XViewMiddleware`` vara installerad."
+    },
+    "readback": {
+      "other": "**Valfritt:** För att använda admindocs bokmärken måste ``django.contrib.admindocs.middleware.XViewMiddleware`` vara installerad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c77e223a6d5104460caba3e1a682c9e6:l:sv",
+    "source": {
+      "other": "A list of :class:`ActionLocation` values the admin action can be rendered."
+    },
+    "old": {
+      "other": "En lista med :class:`ActionLocation`-värden som anger var åtgärden kan visas."
+    },
+    "readback": {
+      "other": "En lista med :class:`ActionLocation`-värden som anger var administrationsåtgärden kan visas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45f7ca3917170141568fa6340b6c3f68:l:sv",
+    "source": {
+      "other": "The **context**, or a list of variables available in the view's template."
+    },
+    "old": {
+      "other": "**kontext**, eller en lista över variabler som är tillgängliga i vyns mall."
+    },
+    "readback": {
+      "other": "**Kontexten**, eller en lista över variabler som är tillgängliga i vyns mall."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:914ef1e74fccf416ef8a43982de10b54:l:sv",
+    "source": {
+      "other": "The name of the template or templates that are used for that view."
+    },
+    "old": {
+      "other": "Namnet på den mall eller de mallar som används för den aktuella vyn."
+    },
+    "readback": {
+      "other": "Namnet på den mall eller de mallar som används för den aktuella vyn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7012c5fddbf604d762bd22f5a3943742:l:sv",
+    "source": {
+      "other": "While ``admindocs`` does not include a place to document templates by themselves, if you use the ``:template:`path/to/template.html``` syntax in a docstring the resulting page will verify the path of that template with Django's :ref:`template loaders <template-loaders>`. This can be a handy way to check if the specified template exists and to show where on the filesystem that template is stored."
+    },
+    "old": {
+      "other": "Medan ``admindocs`` inte innehåller en plats för att dokumentera mallar i sig, om du använder syntaxen ``:template:`path/to/template.html`` i en dokumentsträng kommer den resulterande sidan att verifiera sökvägen till den mallen med Djangos :ref:`template loaders <template-loaders>`. Detta kan vara ett praktiskt sätt att kontrollera om den angivna mallen finns och att visa var i filsystemet den mallen är lagrad."
+    },
+    "readback": {
+      "other": "Även om ``admindocs`` inte har någon särskild plats för att dokumentera mallar kan du använda syntaxen ``:template:`path/to/template.html``` i en dokumentationssträng. Sidan som då skapas kontrollerar mallens sökväg med Djangos :ref:`mallinläsare <template-loaders>`. Det är ett praktiskt sätt att kontrollera att mallen finns och se var i filsystemet den är lagrad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cf2d080791c1c9e16456e12c1ef784bb:l:sv",
+    "source": {
+      "other": "The simplest option is to specify the required field names from your model."
+    },
+    "old": {
+      "other": "Det enklaste alternativet är att ange de obligatoriska fältnamnen från din modell."
+    },
+    "readback": {
+      "other": "Det enklaste alternativet är att ange de önskade fältnamnen från modellen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8f9092f5d5d2d6e43f8acb362aba03c6:l:sv",
+    "source": {
+      "other": "The following examples show available filter classes that you need to opt-in to use."
+    },
+    "old": {
+      "other": "Följande exempel visar tillgängliga filterklasser som du måste välja uttryckligen för att använda."
+    },
+    "readback": {
+      "other": "Följande exempel visar tillgängliga filterklasser som du måste välja uttryckligen för att använda."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c82f17ebc312eb5038c69a2490d6371:l:sv",
+    "source": {
+      "other": "In this document we discuss how to activate, use, and customize Django's admin interface."
+    },
+    "old": {
+      "other": "I det här dokumentet beskriver vi hur du aktiverar, använder och anpassar Djangos administratörsgränssnitt."
+    },
+    "readback": {
+      "other": "I det här dokumentet beskriver vi hur du aktiverar, använder och anpassar Djangos administrationsgränssnitt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:64e9ba67c64b8ca728c6fb05655177e0:l:sv",
+    "source": {
+      "other": "After you've taken these steps, you'll be able to use the admin site by visiting the URL you hooked it into (``/admin/``, by default)."
+    },
+    "old": {
+      "other": "När du har gjort det här kan du använda administratörswebbplatsen genom att besöka den URL som du har kopplat den till (``/admin/``, som standard)."
+    },
+    "readback": {
+      "other": "När du har gjort detta kan du använda administrationswebbplatsen genom att besöka den URL där du har registrerat den (som standard ``/admin/``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d795dd091d5a56e0e1e27da0c06b7714:l:sv",
+    "source": {
+      "other": "Finally, determine which of your application's models should be editable in the admin interface. For each of those models, register them with the admin as described in :class:`ModelAdmin`."
+    },
+    "old": {
+      "other": "Slutligen ska du bestämma vilka av appens modeller som ska kunna redigeras i administratörsgränssnittet. För var och en av dessa modeller registrerar du dem med administratören enligt beskrivningen i :class:`ModelAdmin`."
+    },
+    "readback": {
+      "other": "Slutligen ska du bestämma vilka av appens modeller som ska kunna redigeras i administrationsgränssnittet. Registrera sedan var och en av dem i administrationsgränssnittet enligt beskrivningen i :class:`ModelAdmin`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bfd9f43ad46cf83a3a757b0427a9a594:l:sv",
+    "source": {
+      "other": "The ``ModelAdmin`` class is the representation of a model in the admin interface. Usually, these are stored in a file named ``admin.py`` in your application. Let's take a look at an example of the ``ModelAdmin``::"
+    },
+    "old": {
+      "other": "Klassen ``ModelAdmin`` är representationen av en modell i admin-gränssnittet. Vanligtvis lagras dessa i en fil med namnet ``admin.py`` i din app. Låt oss ta en titt på ett exempel på ``ModelAdmin``::"
+    },
+    "readback": {
+      "other": "Klassen ``ModelAdmin`` representerar en modell i administrationsgränssnittet. Klasserna lagras vanligtvis i en fil som heter ``admin.py`` i din app. Här är ett exempel på ``ModelAdmin``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0f72b08a2dbe5e5bc5a4afeedf00d5e5:l:sv",
+    "source": {
+      "other": "When you put ``'django.contrib.admin'`` in your :setting:`INSTALLED_APPS` setting, Django automatically looks for an ``admin`` module in each application and imports it."
+    },
+    "old": {
+      "other": "När du lägger till ``'django.contrib.admin`` i din :setting:`INSTALLED_APPS`-inställning, letar Django automatiskt efter en ``admin``-modul i varje app och importerar den."
+    },
+    "readback": {
+      "other": "När du lägger till ``'django.contrib.admin'`` i din :setting:`INSTALLED_APPS`-inställning letar Django automatiskt efter en ``admin``-modul i varje app och importerar den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:edead396c0184ee7dacf04e7718de208:l:sv",
+    "source": {
+      "other": "This function attempts to import an ``admin`` module in each installed application. Such modules are expected to register models with the admin."
+    },
+    "old": {
+      "other": "Denna funktion försöker importera en \"admin\"-modul i varje installerad app. Sådana moduler förväntas registrera modeller med administratören."
+    },
+    "readback": {
+      "other": "Den här funktionen försöker importera en ``admin``-modul i varje installerad app. Sådana moduler förväntas registrera modeller i administrationsgränssnittet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22985c2c1f774cf348ed0a2ad75f7a77:l:sv",
+    "source": {
+      "other": "Controls where on the admin changelist page the actions bar appears. By default, the admin changelist displays actions at the top of the page (``actions_on_top = True; actions_on_bottom = False``)."
+    },
+    "old": {
+      "other": "Styr var åtgärdsfältet visas på adminens ändringslistsida. Som standard visar adminens ändringslista åtgärder överst på sidan (``actions_on_top = True; actions_on_bottom = False``)."
+    },
+    "readback": {
+      "other": "Styr var åtgärdsfältet visas på administrationens ändringslistsida. Som standard visar ändringslistan åtgärder överst på sidan (``actions_on_top = True; actions_on_bottom = False``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ce55419351dbfb608760f195dc0ed83:l:sv",
+    "source": {
+      "other": "For more complex layout needs, see the :attr:`~ModelAdmin.fieldsets` option."
+    },
+    "old": {
+      "other": "För mer komplexa layoutbehov, se alternativet :attr:`~ModelAdmin.fieldsets`."
+    },
+    "readback": {
+      "other": "För mer komplexa layoutbehov, se alternativet :attr:`~ModelAdmin.fieldsets`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e1a5ca88d6195eab6b0ec1e6810922b7:l:sv",
+    "source": {
+      "other": "To display multiple fields on the same line, wrap those fields in their own tuple. In this example, the ``url`` and ``title`` fields will display on the same line and the ``content`` field will be displayed below them on its own line::"
+    },
+    "old": {
+      "other": "Om du vill visa flera fält på samma rad, paketerar du fälten i en egen tupel. I det här exemplet kommer fälten ``url`` och ``title`` att visas på samma rad och fältet ``content`` kommer att visas under dem på en egen rad::"
+    },
+    "readback": {
+      "other": "Om du vill visa flera fält på samma rad lägger du dem i en egen tupel. I det här exemplet visas fälten ``url`` och ``title`` på samma rad och fältet ``content`` på en egen rad under dem::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:228f5b437df85f5c406c2786b955607f:l:sv",
+    "source": {
+      "other": "The ``field_options`` dictionary can have the following keys:"
+    },
+    "old": {
+      "other": "Ordlistan ``field_options`` kan ha följande nycklar:"
+    },
+    "readback": {
+      "other": "Ordboken ``field_options`` kan ha följande nycklar:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:88b69a0401f4f51e0f9aa6efae9587a8:l:sv",
+    "source": {
+      "other": "A list or tuple containing extra CSS classes to apply to the fieldset. This can include any custom CSS class defined in the project, as well as the CSS class provided by Django: ``collapse``."
+    },
+    "old": {
+      "other": "En lista eller tupel med extra CSS-klasser som ska tillämpas på fältuppsättningen. Den kan innehålla valfri anpassad CSS-klass som definieras i projektet, liksom CSS-klassen som tillhandahålls av Django: ``collapse``."
+    },
+    "readback": {
+      "other": "En lista eller tupel med extra CSS-klasser som ska tillämpas på fältgruppen. Den kan innehålla valfria egna CSS-klasser som definieras i projektet, liksom CSS-klassen som tillhandahålls av Django, ``collapse``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eaf28cbbcf0cc3c30c231346fed8e14c:l:sv",
+    "source": {
+      "other": "Note that this value is *not* HTML-escaped when it's displayed in the admin interface. This lets you include HTML if you so desire. Alternatively you can use plain text and :func:`django.utils.html.escape` to escape any HTML special characters."
+    },
+    "old": {
+      "other": "Observera att detta värde *inte* är HTML-escaped när det visas i admin-gränssnittet. Detta gör att du kan inkludera HTML om du så önskar. Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att escapa eventuella HTML-specialtecken."
+    },
+    "readback": {
+      "other": "Observera att HTML-specialtecken *inte* maskeras i värdet när det visas i administrationsgränssnittet. Du kan därför inkludera HTML om du vill. Du kan också använda vanlig text och :func:`django.utils.html.escape` för att maskera eventuella HTML-specialtecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7eb2bd455915a16cad6c09c55478dfde:l:sv",
+    "source": {
+      "other": "Set ``list_display`` to control which fields are displayed on the change list page of the admin."
+    },
+    "old": {
+      "other": "Ställ in ``list_display`` för att styra vilka fält som ska visas på sidan med ändringslistan i admin."
+    },
+    "readback": {
+      "other": "Ställ in ``list_display`` för att styra vilka fält som ska visas på administrationens ändringslistsida."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f5f5363c5002169805480d7b2c852efe:l:sv",
+    "source": {
+      "other": "If you don't set ``list_display``, the admin site will display a single column that displays the ``__str__()`` representation of each object."
+    },
+    "old": {
+      "other": "Om du inte ställer in ``list_display`` kommer administratörssidan att visa en enda kolumn som visar ``__str__()``-representationen av varje objekt."
+    },
+    "readback": {
+      "other": "Om du inte ställer in ``list_display`` visar administrationswebbplatsen en enda kolumn med ``__str__()``-representationen av varje objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de4966cadad0c9ef6d65c26f9539c0f0:l:sv",
+    "source": {
+      "other": "If the string given is a method of the model, ``ModelAdmin`` or a callable, Django will HTML-escape the output by default. To escape user input and allow your own unescaped tags, use :func:`~django.utils.html.format_html`."
+    },
+    "old": {
+      "other": "Om den angivna strängen är en metod för modellen, ``ModelAdmin`` eller en anropsbar, kommer Django att HTML-escape utdata som standard. Använd :func:`~django.utils.html.format_html` för att escapa användarens inmatning och tillåta dina egna taggar som inte är escapade."
+    },
+    "readback": {
+      "other": "Om den angivna strängen är en metod för modellen, en ``ModelAdmin``-metod eller ett anropbart objekt maskerar Django HTML-specialtecken i utdata som standard. Använd :func:`~django.utils.html.format_html` för att maskera användarens inmatning och tillåta dina egna omaskerade taggar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:43658f6efc5ef2ac5d6d411e8ba45b8e:l:sv",
+    "source": {
+      "other": "The above will tell Django to order by the ``first_name`` field when trying to sort by ``colored_first_name`` in the admin."
+    },
+    "old": {
+      "other": "Ovanstående kommer att tala om för Django att ordna efter fältet ``first_name`` när man försöker sortera efter ``colored_first_name`` i admin."
+    },
+    "readback": {
+      "other": "Exemplet ovan får Django att sortera efter fältet ``first_name`` när du försöker sortera efter ``colored_first_name`` i administrationsgränssnittet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5f0716ffee47ae3bab9ed516245ab89d:l:sv",
+    "source": {
+      "other": "To indicate descending order with the ``ordering`` argument you can use a hyphen prefix on the field name. Using the above example, this would look like::"
+    },
+    "old": {
+      "other": "För att ange fallande ordning med argumentet ``ordering`` kan du använda ett bindestrecksprefix på fältnamnet. Med hjälp av ovanstående exempel skulle detta se ut som::"
+    },
+    "readback": {
+      "other": "För att ange fallande ordning med argumentet ``ordering`` kan du sätta ett bindestreck framför fältnamnet. Med exemplet ovan skulle det se ut så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:36d51070a528370ee5e597f2d047df3f:l:sv",
+    "source": {
+      "other": "The same field can't be listed in both ``list_editable`` and ``list_display_links`` -- a field can't be both a form and a link."
+    },
+    "old": {
+      "other": "Samma fält kan inte listas i både ``list_editable`` och ``list_display_links`` - ett fält kan inte vara både ett formulär och en länk."
+    },
+    "readback": {
+      "other": "Samma fält kan inte listas i både ``list_editable`` och ``list_display_links`` – ett fält kan inte vara både ett formulär och en länk."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e0ebd064c14f842c1617738d9e82680:l:sv",
+    "source": {
+      "other": "In this example, the change list page grid will have no links::"
+    },
+    "old": {
+      "other": "I det här exemplet har rutnätet för sidan med ändringslistan inga länkar::"
+    },
+    "readback": {
+      "other": "I det här exemplet har rutnätet på ändringslistsidan inga länkar::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7cd1035762d70564b94bedd3e2003e01:l:sv",
+    "source": {
+      "other": "At it's simplest ``list_filter`` takes a list or tuple of field names to activate filtering upon, but several more advanced options as available. See :ref:`modeladmin-list-filters` for the details."
+    },
+    "old": {
+      "other": "I sin enklaste form tar ``list_filter`` en lista eller tupel med fältnamn som ska kunna användas för filtrering. Det finns också mer avancerade alternativ. Se :ref:`modeladmin-list-filters` för detaljer."
+    },
+    "readback": {
+      "other": "I sin enklaste form tar ``list_filter`` en lista eller tupel med fältnamn som ska användas för filtrering. Det finns också flera mer avancerade alternativ. Se :ref:`modeladmin-list-filters` för detaljer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9b880ac4b06551ed6fd9d433d58f950f:l:sv",
+    "source": {
+      "other": "If this isn't provided, the Django admin will use the model's default ordering."
+    },
+    "old": {
+      "other": "Om detta inte anges använder Djangos administratörsgränssnitt modellens standardsortering."
+    },
+    "readback": {
+      "other": "Om detta inte anges använder Djangos administrationsgränssnitt modellens standardsortering."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bfb756505bc53428275b78f3cefe7253:l:sv",
+    "source": {
+      "other": "To ensure a deterministic ordering of results, the changelist adds ``pk`` to the ordering if it can't find a single or unique together set of fields that provide total ordering."
+    },
+    "old": {
+      "other": "För att säkerställa en deterministisk ordning av resultaten lägger ändringslistan till ``pk`` till ordningen om den inte kan hitta en enda eller unik uppsättning fält som ger total ordning."
+    },
+    "readback": {
+      "other": "För att säkerställa en entydig sorteringsordning lägger ändringslistan till ``pk`` i sorteringen om den inte hittar ett enskilt fält eller en kombination av fält med unika värden som ger en fullständig ordning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c68f4bc7b789757cc6ddac34705caf4e:l:sv",
+    "source": {
+      "other": "Always show facet counts."
+    },
+    "old": {
+      "other": "Visa alltid antalet träffar per facett."
+    },
+    "readback": {
+      "other": "Visa alltid antalet träffar per facett."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:49fc51035ba9a34faabac519f7ce98f9:l:sv",
+    "source": {
+      "other": "By default, Django's admin uses a select-box interface (<select>) for fields that are ``ForeignKey`` or have ``choices`` set. If a field is present in ``radio_fields``, Django will use a radio-button interface instead. Assuming ``group`` is a ``ForeignKey`` on the ``Person`` model::"
+    },
+    "old": {
+      "other": "Som standard använder Djangos administrationsgränssnitt en rullgardinslista (<select>) för fält som är av typen ``ForeignKey`` eller har ``choices`` angivet. Om fältet finns i ``radio_fields`` använder Django i stället radioknappar. Anta att ``group`` är en ``ForeignKey`` i modellen ``Person``::"
+    },
+    "readback": {
+      "other": "Som standard använder Djangos administrationsgränssnitt en rullgardinslista (<select>) för fält som är av typen ``ForeignKey`` eller har ``choices`` angivet. Om fältet finns i ``radio_fields`` använder Django i stället radioknappar. Anta att ``group`` är en ``ForeignKey`` i modellen ``Person``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5099578b1bbdecabcf68ef80f5ae9073:l:sv",
+    "source": {
+      "other": "By default, Django's admin uses a select-box interface (<select>) for fields that are ``ForeignKey``. Sometimes you don't want to incur the overhead of having to select all the related instances to display in the drop-down."
+    },
+    "old": {
+      "other": "Som standard använder Djangos admin ett gränssnitt med en valbox (<select>) för fält som är ``ForeignKey``. Ibland vill du inte ta på dig omkostnaderna för att behöva välja alla relaterade instanser som ska visas i rullgardinsmenyn."
+    },
+    "readback": {
+      "other": "Som standard använder Djangos administrationsgränssnitt en rullgardinslista (<select>) för fält av typen ``ForeignKey``. Ibland vill du undvika kostnaden för att hämta alla relaterade instanser som ska visas i listan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:afa5ae5f6c6746e6a05f775855efcb37:l:sv",
+    "source": {
+      "other": "Normally, objects have three save options: \"Save\", \"Save and continue editing\", and \"Save and add another\". If ``save_as`` is ``True``, \"Save and add another\" will be replaced by a \"Save as new\" button that creates a new object (with a new ID) rather than updating the existing object."
+    },
+    "old": {
+      "other": "Normalt har objekt tre sparalternativ: \"Spara\", \"Spara och fortsätt redigera\" och \"Spara och lägg till en annan\". Om ``save_as`` är ``True`` kommer \"Save and add another\" att ersättas av en \"Save as new\"-knapp som skapar ett nytt objekt (med ett nytt ID) i stället för att uppdatera det befintliga objektet."
+    },
+    "readback": {
+      "other": "Normalt finns tre sparalternativ för objekt, ”Spara”, ”Spara och fortsätt redigera” och ”Spara och lägg till en annan”. Om ``save_as`` är ``True`` ersätts ”Spara och lägg till en annan” av knappen ”Spara som ny”, som skapar ett nytt objekt med ett nytt ID i stället för att uppdatera det befintliga objektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:189f9327f21c47e24f0b2eee46d28427:l:sv",
+    "source": {
+      "other": "Normally, the save buttons appear only at the bottom of the forms. If you set ``save_on_top``, the buttons will appear both on the top and the bottom."
+    },
+    "old": {
+      "other": "Normalt visas sparaknapparna bara längst ned i formulären. Om du anger ``save_on_top`` kommer knapparna att visas både överst och nederst."
+    },
+    "readback": {
+      "other": "Normalt visas sparknapparna bara längst ned i formulären. Om du anger ``save_on_top`` visas knapparna både överst och nederst."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c11f2fd5c78cd773a6f3e22216648bc4:l:sv",
+    "source": {
+      "other": "These fields are typically text fields such as ``CharField`` or ``TextField``, but non-text fields like ``IntegerField`` can also be searched. Adding an explicit lookup, such as ``age__exact``, lets the search use that lookup directly instead of casting the value to text. You can also perform a related lookup on a ``ForeignKey`` or ``ManyToManyField`` with the lookup API \"follow\" notation::"
+    },
+    "old": {
+      "other": "Dessa fält är vanligen textfält som ``CharField`` eller ``TextField``, men även icke-textfält som ``IntegerField`` kan sökas. Genom att lägga till ett uttryckligt uppslag, såsom ``age__exact``, kan sökningen använda uppslaget direkt i stället för att omvandla värdet till text. Du kan också utföra ett relaterat uppslag på ett ``ForeignKey`` eller ``ManyToManyField`` med uppslags-API:ets \"follow\"-notation::"
+    },
+    "readback": {
+      "other": "Dessa fält är vanligen textfält som ``CharField`` eller ``TextField``, men även andra fält, som ``IntegerField``, kan genomsökas. Genom att lägga till ett uttryckligt uppslag, såsom ``age__exact``, kan sökningen använda uppslaget direkt i stället för att omvandla värdet till text. Du kan också göra ett uppslag i ett relaterat fält av typen ``ForeignKey`` eller ``ManyToManyField`` med uppslags-API:ets notation för att följa relationer::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a11c916f406c7055955ab86d152011ed:l:sv",
+    "source": {
+      "other": "Some (older) shortcuts for specifying a field lookup are also available. You can prefix a field in ``search_fields`` with the following characters and it's equivalent to adding ``__<lookup>`` to the field:"
+    },
+    "old": {
+      "other": "Vissa (äldre) genvägar för att ange en fältuppslagning finns också tillgängliga. Du kan prefixa ett fält i ``search_fields`` med följande tecken och det motsvarar att lägga till ``__<lookup>`` till fältet:"
+    },
+    "readback": {
+      "other": "Vissa äldre genvägar för att ange en fältuppslagning finns också. Du kan sätta följande tecken framför ett fältnamn i ``search_fields``. Det motsvarar att lägga till ``__<lookup>`` efter fältnamnet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d280ac1e61e8f306089db7baecbcdebf:l:sv",
+    "source": {
+      "other": "The :ref:`admin-overriding-templates` section describes how to override or extend the default admin templates. Use the following options to override the default templates used by the :class:`ModelAdmin` views:"
+    },
+    "old": {
+      "other": "Avsnittet :ref:`admin-overriding-templates` beskriver hur du åsidosätter eller utökar standardadminmallarna. Använd följande alternativ för att åsidosätta standardmallarna som används av vyerna i :class:`ModelAdmin`:"
+    },
+    "readback": {
+      "other": "Avsnittet :ref:`admin-overriding-templates` beskriver hur du åsidosätter eller utökar standardmallarna för administrationen. Använd följande alternativ för att åsidosätta standardmallarna som används av vyerna i :class:`ModelAdmin`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3faed921f4ebbd4051b7a4b0257f7ec3:l:sv",
+    "source": {
+      "other": "Set ``delete_confirmation_max_display`` to control how many objects are displayed on the delete confirmation pages before truncating the remainder with an ellipsis."
+    },
+    "old": {
+      "other": "Sätt ``delete_confirmation_max_display`` för att styra hur många objekt som visas på bekräftelsesidorna för borttagning innan resten ersätts med en uteslutningsteckenmarkering."
+    },
+    "readback": {
+      "other": "Sätt ``delete_confirmation_max_display`` för att styra hur många objekt som visas på bekräftelsesidorna för borttagning innan resten ersätts med en ellips."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8fa6e07a4cdadc7e2efd0d489a1ae538:l:sv",
+    "source": {
+      "other": "For example to attach ``request.user`` to the object prior to saving::"
+    },
+    "old": {
+      "other": "Till exempel: för att koppla ``request.user`` till objektet innan det sparas::"
+    },
+    "readback": {
+      "other": "Till exempel för att koppla ``request.user`` till objektet innan det sparas::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:20811175e8b5006145e66d26205bcddd:l:sv",
+    "source": {
+      "other": "All hooks that return a ``ModelAdmin`` property return the property itself rather than a copy of its value. Dynamically modifying the value can lead to surprising results."
+    },
+    "old": {
+      "other": "Alla anpassningskrokar som returnerar en ``ModelAdmin``-egenskap returnerar själva egenskapen i stället för en kopia av dess värde. Att ändra värdet dynamiskt kan ge oväntade resultat."
+    },
+    "readback": {
+      "other": "Alla anpassningskrokar som returnerar en ``ModelAdmin``-egenskap returnerar själva egenskapen i stället för en kopia av dess värde. Att ändra värdet dynamiskt kan ge oväntade resultat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3d5dcd715ed9d2dc87f551f484da6813:l:sv",
+    "source": {
+      "other": "The ``get_search_results`` method modifies the list of objects displayed into those that match the provided search term. It accepts the request, a queryset that applies the current filters, and the user-provided search term. It returns a tuple containing a queryset modified to implement the search, and a boolean indicating if the results may contain duplicates."
+    },
+    "old": {
+      "other": "Metoden ``get_search_results`` begränsar listan med objekt till dem som matchar söktermen. Den tar emot begäran, ett queryset med de aktuella filtren och användarens sökterm. Den returnerar en tupel med ett queryset som anpassats för sökningen och ett booleskt värde som anger om resultaten kan innehålla dubbletter."
+    },
+    "readback": {
+      "other": "Metoden ``get_search_results`` begränsar listan med objekt till dem som matchar söktermen. Den tar emot begäran, en frågeuppsättning med de aktuella filtren och användarens sökterm. Den returnerar en tupel med en frågeuppsättning som anpassats för sökningen och ett booleskt värde som anger om resultaten kan innehålla dubbletter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3463487dcd4a573bc140e1781bf1b514:l:sv",
+    "source": {
+      "other": "This method may be overridden with your own custom search method. For example, you might wish to search by an integer field, or use an external tool such as `Solr`_ or `Haystack`_. You must establish if the queryset changes implemented by your search method may introduce duplicates into the results, and return ``True`` in the second element of the return value."
+    },
+    "old": {
+      "other": "Du kan åsidosätta metoden med en egen sökmetod. Du kanske till exempel vill söka i ett heltalsfält eller använda ett externt verktyg som `Solr`_ eller `Haystack`_. Kontrollera om ändringarna i queryset-objektet kan ge dubbletter i resultaten och returnera i så fall ``True`` som det andra elementet."
+    },
+    "readback": {
+      "other": "Du kan åsidosätta metoden med en egen sökmetod. Du kanske till exempel vill söka i ett heltalsfält eller använda ett externt verktyg som `Solr`_ eller `Haystack`_. Kontrollera om ändringarna i frågeuppsättningen kan ge dubbletter i resultaten och returnera i så fall ``True`` som det andra elementet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b89a1431ddc6202227c482b6d747e75c:l:sv",
+    "source": {
+      "other": "The base implementation uses :func:`~django.forms.models.modelform_factory` to subclass :attr:`~form`, modified by attributes such as :attr:`~fields` and :attr:`~exclude`. So, for example, if you wanted to offer additional fields to superusers, you could swap in a different base form like so::"
+    },
+    "old": {
+      "other": "Basimplementeringen använder :func:`~django.forms.models.modelform_factory` för att underklassa :attr:`~form`, modifierad av attribut som :attr:`~fields` och :attr:`~exclude`. Så om du till exempel vill erbjuda ytterligare fält till superanvändare kan du byta ut ett annat basformulär så här::"
+    },
+    "readback": {
+      "other": "Basimplementeringen använder :func:`~django.forms.models.modelform_factory` för att skapa en underklass till :attr:`~form`, anpassad med attribut som :attr:`~fields` och :attr:`~exclude`. Om du till exempel vill erbjuda ytterligare fält till superanvändare kan du byta till ett annat basformulär så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f015b3defecde56ea395e8c5af0d9dd0:l:sv",
+    "source": {
+      "other": "Yields (``FormSet``, :class:`InlineModelAdmin`) pairs for use in admin add and change views."
+    },
+    "old": {
+      "other": "Ger (``FormSet``, :class:`InlineModelAdmin`) par för användning i admin-vyer för tillägg och ändring."
+    },
+    "readback": {
+      "other": "Ger par av typen (``FormSet``, :class:`InlineModelAdmin`) för användning i administrationens vyer för tillägg och ändring."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ed757675e3d8ea21edacd1567458eb94:l:sv",
+    "source": {
+      "other": "For example if you wanted to display a particular inline only in the change view, you could override ``get_formsets_with_inlines`` as follows::"
+    },
+    "old": {
+      "other": "Om du t.ex. vill visa en viss inline endast i ändringsvyn kan du åsidosätta ``get_formsets_with_inlines`` på följande sätt::"
+    },
+    "readback": {
+      "other": "Om du till exempel vill visa en viss inbäddad administratörsklass endast i ändringsvyn kan du åsidosätta ``get_formsets_with_inlines`` på följande sätt::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7dcfea67aadd90cf7f5b7a60c766b630:l:sv",
+    "source": {
+      "other": "Returns the ``Changelist`` class to be used for listing. By default, ``django.contrib.admin.views.main.ChangeList`` is used. By inheriting this class you can change the behavior of the listing."
+    },
+    "old": {
+      "other": "Returnerar klassen ``Changelist`` som ska användas för listning. Som standard används ``django.contrib.admin.views.main.ChangeList``. Genom att ärva denna klass kan du ändra beteendet för listningen."
+    },
+    "readback": {
+      "other": "Returnerar klassen ``ChangeList`` som ska användas för listningen. Som standard används ``django.contrib.admin.views.main.ChangeList``. Genom att skapa en underklass kan du ändra hur listningen fungerar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:18eff201a3861ce83ee7a161ce5ff1a2:l:sv",
+    "source": {
+      "other": "Should return ``True`` if displaying the module on the admin index page and accessing the module's index page is permitted, ``False`` otherwise. Uses :meth:`User.has_module_perms() <django.contrib.auth.models.User.has_module_perms>` by default. Overriding it does not restrict access to the view, add, change, or delete views, :meth:`~ModelAdmin.has_view_permission`, :meth:`~ModelAdmin.has_add_permission`, :meth:`~ModelAdmin.has_change_permission`, and :meth:`~ModelAdmin.has_delete_permission` should be used for that."
+    },
+    "old": {
+      "other": "Returnera ``True`` om modulen får visas på administrationens indexsida och dess egen indexsida får öppnas, annars ``False``. Som standard används :meth:`User.has_module_perms() <django.contrib.auth.models.User.has_module_perms>`. För att begränsa åtkomst till vyerna för visning, tillägg, ändring och borttagning använder du :meth:`~ModelAdmin.has_view_permission`, :meth:`~ModelAdmin.has_add_permission`, :meth:`~ModelAdmin.has_change_permission` och :meth:`~ModelAdmin.has_delete_permission`."
+    },
+    "readback": {
+      "other": "Returnera ``True`` om modulen får visas på administrationens indexsida och dess egen indexsida får öppnas, annars ``False``. Som standard används :meth:`User.has_module_perms() <django.contrib.auth.models.User.has_module_perms>`. Om du åsidosätter metoden begränsas inte åtkomsten till vyerna för visning, tillägg, ändring eller borttagning. Använd :meth:`~ModelAdmin.has_view_permission`, :meth:`~ModelAdmin.has_add_permission`, :meth:`~ModelAdmin.has_change_permission` och :meth:`~ModelAdmin.has_delete_permission` för det."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ceec081ed967ff98843f2472ce44516e:l:sv",
+    "source": {
+      "other": "Returns an instance of the paginator to use for this view. By default, instantiates an instance of :attr:`paginator`."
+    },
+    "old": {
+      "other": "Returnerar en instans av den paginator som ska användas för den här vyn. Som standard instansieras en instans av :attr:`paginator`."
+    },
+    "readback": {
+      "other": "Returnerar en instans av den sidindelare som ska användas för vyn. Som standard skapas en instans av :attr:`paginator`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2a0620d515e4861ef0d0da81d0715396:l:sv",
+    "source": {
+      "other": "``obj_id`` is the serialized identifier used to retrieve the object to be deleted."
+    },
+    "old": {
+      "other": "``obj_id`` är den serialiserade identifierare som används för att hämta objektet som ska tas bort."
+    },
+    "readback": {
+      "other": "``obj_id`` är den serialiserade identifierare som används för att hämta objektet som ska tas bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:112c16089b949490534e7c0c5b6b5fb5:l:sv",
+    "source": {
+      "other": "The ``objs`` argument is a homogeneous iterable of objects (a ``QuerySet`` or a list of model instances) to be deleted, and ``request`` is the :class:`~django.http.HttpRequest`."
+    },
+    "old": {
+      "other": "Argumentet ``objs`` är en homogen iterabel av objekt (en ``QuerySet`` eller en lista av modellinstanser) som ska raderas, och ``request`` är :class:`~django.http.HttpRequest`."
+    },
+    "readback": {
+      "other": "Argumentet ``objs`` är en itererbar samling av objekt av samma typ, en ``QuerySet`` eller en lista med modellinstanser, som ska raderas. ``request`` är :class:`~django.http.HttpRequest`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:730b84b3cd329ff8a012187377fd6bd2:l:sv",
+    "source": {
+      "other": "Unlike the hook-type ``ModelAdmin`` methods detailed in the previous section, these five methods are in reality designed to be invoked as Django views from the admin application URL dispatching handler to render the pages that deal with model instances CRUD operations. As a result, completely overriding these methods will significantly change the behavior of the admin application."
+    },
+    "old": {
+      "other": "Till skillnad från hook-typen ``ModelAdmin``-metoder som beskrivs i föregående avsnitt, är dessa fem metoder i verkligheten utformade för att anropas som Django-vyer från admin-appens URL-distributionshanterare för att rendera de sidor som hanterar CRUD-operationer för modellinstanser. Som ett resultat kommer fullständig åsidosättande av dessa metoder att avsevärt ändra beteendet hos adminappen."
+    },
+    "readback": {
+      "other": "De fem metoderna skiljer sig från de anpassningskrokar i ``ModelAdmin`` som beskrivs i föregående avsnitt. De är avsedda att anropas som Django-vyer av administrationens URL-hanterare för att rendera sidorna som hanterar skapande, läsning, uppdatering och borttagning av modellinstanser. Om du helt åsidosätter metoderna ändras därför administrationens beteende avsevärt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a143dea18eb362d1785e22ee220a0fb7:l:sv",
+    "source": {
+      "other": "Django admin JavaScript makes use of the `jQuery`_ library."
+    },
+    "old": {
+      "other": "Django admin JavaScript använder sig av biblioteket `jQuery`_."
+    },
+    "readback": {
+      "other": "JavaScript-koden i Djangos administrationsgränssnitt använder biblioteket `jQuery`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4a03d019df5d294d175e6943f5a3247c:l:sv",
+    "source": {
+      "other": "``InlineModelAdmin`` objects"
+    },
+    "old": {
+      "other": "objekt av typen ``InlineModelAdmin"
+    },
+    "readback": {
+      "other": "Objekt av typen ``InlineModelAdmin``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:24fc1b04c73f0b10d72ba8859514241f:l:sv",
+    "source": {
+      "other": "You can edit the books authored by an author on the author page. You add inlines to a model by specifying them in a ``ModelAdmin.inlines``::"
+    },
+    "old": {
+      "other": "Du kan redigera en författares böcker på författarsidan. Du bäddar in dem i modellen genom att ange dem i ``ModelAdmin.inlines``::"
+    },
+    "readback": {
+      "other": "Du kan redigera en författares böcker på författarsidan. Du lägger till inbäddade administratörsklasser för en modell genom att ange dem i ``ModelAdmin.inlines``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:062b1509d5acf3353b9c14799c46fa55:l:sv",
+    "source": {
+      "other": "The difference between these two is merely the template used to render them."
+    },
+    "old": {
+      "other": "Skillnaden mellan dessa två är bara den mall som används för att rendera dem."
+    },
+    "readback": {
+      "other": "Den enda skillnaden mellan dem är mallen som används för att rendera dem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ed67ecf085885733e4bb162093283a68:l:sv",
+    "source": {
+      "other": "This controls the maximum number of forms to show in the inline. This doesn't directly correlate to the number of objects, but can if the value is small enough. See :ref:`model-formsets-max-num` for more information."
+    },
+    "old": {
+      "other": "Detta styr det maximala antalet formulär som ska visas i inline. Detta korrelerar inte direkt med antalet objekt, men kan göra det om värdet är tillräckligt litet. Se :ref:`model-formsets-max-num` för mer information."
+    },
+    "readback": {
+      "other": "Detta styr det maximala antalet inbäddade formulär som ska visas. Det motsvarar inte direkt antalet objekt, men kan göra det om värdet är tillräckligt litet. Se :ref:`model-formsets-max-num` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:56a8c1a1efebac11ef06becaab0a8db6:l:sv",
+    "source": {
+      "other": "Returns the number of extra inline forms to use. By default, returns the :attr:`InlineModelAdmin.extra` attribute."
+    },
+    "old": {
+      "other": "Returnerar antalet extra inline-formulär som ska användas. Som standard returneras attributet :attr:`InlineModelAdmin.extra`."
+    },
+    "readback": {
+      "other": "Returnerar antalet extra inbäddade formulär som ska användas. Som standard returneras attributet :attr:`InlineModelAdmin.extra`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1e7a15f4b6e223b4e28457c06a14fb16:l:sv",
+    "source": {
+      "other": "Returns the minimum number of inline forms to use. By default, returns the :attr:`InlineModelAdmin.min_num` attribute."
+    },
+    "old": {
+      "other": "Returnerar det minsta antalet inline-formulär som ska användas. Som standard returneras attributet :attr:`InlineModelAdmin.min_num`."
+    },
+    "readback": {
+      "other": "Returnerar det minsta antalet inbäddade formulär som ska användas. Som standard returneras attributet :attr:`InlineModelAdmin.min_num`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6595a82fcfe5f293291162d82647bab:l:sv",
+    "source": {
+      "other": "There are two features worth noting in this example."
+    },
+    "old": {
+      "other": "Det finns två funktioner som är värda att notera i detta exempel."
+    },
+    "readback": {
+      "other": "Två saker är värda att notera i exemplet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6796e3913796922d22a050e51d678f48:l:sv",
+    "source": {
+      "other": "In all other respects, the ``InlineModelAdmin`` is exactly the same as any other. You can customize the appearance using any of the normal ``ModelAdmin`` properties."
+    },
+    "old": {
+      "other": "I alla andra avseenden är ``InlineModelAdmin`` exakt samma som alla andra. Du kan anpassa utseendet med hjälp av någon av de normala egenskaperna för ``ModelAdmin``."
+    },
+    "readback": {
+      "other": "I alla andra avseenden fungerar ``InlineModelAdmin`` precis som övriga inbäddade administratörsklasser. Du kan anpassa utseendet med de vanliga egenskaperna för ``ModelAdmin``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:83ff2e99468cce2bc6ade44329182760:l:sv",
+    "source": {
+      "other": "When you specify an intermediary model using the ``through`` argument to a :class:`~django.db.models.ManyToManyField`, the admin will not display a widget by default. This is because each instance of that intermediary model requires more information than could be displayed in a single widget, and the layout required for multiple widgets will vary depending on the intermediate model."
+    },
+    "old": {
+      "other": "När du anger en mellanliggande modell med argumentet ``through`` till en :class:`~django.db.models.ManyToManyField`, kommer administratören inte att visa en widget som standard. Detta beror på att varje instans av den mellanliggande modellen kräver mer information än vad som kan visas i en enda widget, och den layout som krävs för flera widgetar varierar beroende på den mellanliggande modellen."
+    },
+    "readback": {
+      "other": "När du anger en mellanliggande modell med argumentet ``through`` till en :class:`~django.db.models.ManyToManyField` visar administrationen som standard ingen widget. Varje instans av mellanmodellen kräver mer information än vad en enda widget kan visa, och layouten för flera widgetar beror på mellanmodellen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ec1b2bcd6fa8a4b29f7c24877a3ea91a:l:sv",
+    "source": {
+      "other": "Finally, register your ``Person`` and ``Group`` models with the admin site::"
+    },
+    "old": {
+      "other": "Slutligen registrerar du dina modeller ``Person`` och ``Group`` på administratörssidan::"
+    },
+    "readback": {
+      "other": "Slutligen registrerar du modellerna ``Person`` och ``Group`` på administrationswebbplatsen::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:85eedcbcc93154fbe94d421bd8e467da:l:sv",
+    "source": {
+      "other": "You can override many of the templates which the admin module uses to generate the various pages of an admin site. You can even override a few of these templates for a specific app, or a specific model."
+    },
+    "old": {
+      "other": "Du kan åsidosätta många av de mallar som adminmodulen använder för att generera de olika sidorna på en adminwebbplats. Du kan till och med åsidosätta några av dessa mallar för en viss app eller en viss modell."
+    },
+    "readback": {
+      "other": "Du kan åsidosätta många av de mallar som administrationsmodulen använder för att skapa de olika sidorna på en administrationswebbplats. Några av mallarna kan du också åsidosätta för en viss app eller modell."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0c3dc3445162006e86633e6daa07c4fb:l:sv",
+    "source": {
+      "other": "In order to override one or more of them, first create an ``admin`` directory in your project's ``templates`` directory. This can be any of the directories you specified in the :setting:`DIRS <TEMPLATES-DIRS>` option of the ``DjangoTemplates`` backend in the :setting:`TEMPLATES` setting. If you have customized the ``'loaders'`` option, be sure ``'django.template.loaders.filesystem.Loader'`` appears before ``'django.template.loaders.app_directories.Loader'`` so that your custom templates will be found by the template loading system before those that are included with :mod:`django.contrib.admin`."
+    },
+    "old": {
+      "other": "För att åsidosätta en eller flera av dem skapar du först en ``admin``-katalog i ditt projekts ``templates``-katalog. Detta kan vara någon av de kataloger som du angav i :setting:`DIRS <TEMPLATES-DIRS>` alternativet för ``DjangoTemplates`` backend i :setting:`TEMPLATES` inställningen. Om du har anpassat alternativet ``'loaders'``, se till att ``'django.template.loaders.filesystem.Loader'`` visas före ``'django.template.loaders.app_directories.Loader'`` så att dina anpassade mallar kommer att hittas av mallinläsningssystemet före de som ingår i :mod:`django.contrib.admin`."
+    },
+    "readback": {
+      "other": "För att åsidosätta en eller flera av dem skapar du först en ``admin``-katalog i projektets ``templates``-katalog. Det kan vara någon av katalogerna som du angav i alternativet :setting:`DIRS <TEMPLATES-DIRS>` för bakänden ``DjangoTemplates`` i inställningen :setting:`TEMPLATES`. Om du har anpassat alternativet ``'loaders'`` ska du se till att ``'django.template.loaders.filesystem.Loader'`` står före ``'django.template.loaders.app_directories.Loader'``. Då hittar mallinläsaren dina anpassade mallar före dem som ingår i :mod:`django.contrib.admin`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2dca7dc38e3b75985bd6eeb81c5c3f95:l:sv",
+    "source": {
+      "other": "If we wanted to add a tool to the change list view for only a specific model named 'Page', we would copy that same file to the ``templates/admin/my_app/page`` directory of our project."
+    },
+    "old": {
+      "other": "Om vi ville lägga till ett verktyg i ändringslistan enbart för modellen ``Page`` skulle vi kopiera samma fil till projektets katalog ``templates/admin/my_app/page``."
+    },
+    "readback": {
+      "other": "Om vi ville lägga till ett verktyg i ändringslistan enbart för modellen ``Page`` skulle vi kopiera samma fil till projektets katalog ``templates/admin/my_app/page``."
+    }
   }
 ]
