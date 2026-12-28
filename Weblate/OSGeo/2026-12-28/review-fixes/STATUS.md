@@ -13,3 +13,5 @@ Källkontroll av procentvarningarna: src/report/pdf.py använder ”% of plants�
 Ytterligare fyra DigiAgriApp-rättningar av GIS-begreppet features skickades och verifierades mot servern.
 
 Ytterligare elva DigiAgriApp-rättningar av plant (planta) skickades och återlästes. Källkoden använder begreppet för enskilda plantor.
+
+Två rättningar av Thesis till försöksled skickades och verifierades mot serverfilen.
