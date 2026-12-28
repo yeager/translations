@@ -31,7 +31,7 @@ desktop-shortcut-focus-active-notification = Fokusera den aktiva notisen
 desktop-shortcut-clipboard-history = Visa urklippshistoriken
 desktop-shortcut-emoji-picker = Infoga emoji
 desktop-shortcut-dictate = Diktera
-desktop-shortcut-snap-layouts = Visa dockningslayouter för det aktiva fönstret
+desktop-shortcut-snap-layouts = Visa layouter för att placera det aktiva fönstret
 desktop-shortcut-board-zoom-in = Zooma in på tavlan
 desktop-shortcut-board-zoom-out = Zooma ut från tavlan
 desktop-shortcut-board-fit = Anpassa hela tavlan till skärmen
@@ -100,8 +100,8 @@ desktop-shortcut-previous = Föregående spår
 desktop-shortcut-next = Nästa spår
 desktop-shortcut-playback-rewind = Hoppa bakåt i spåret
 desktop-shortcut-playback-forward = Hoppa framåt i spåret
-desktop-shortcut-playback-repeat = Upprepa spellistan eller inte
-desktop-shortcut-playback-random = Blanda eller inte
+desktop-shortcut-playback-repeat = Slå på eller stäng av upprepning av spellistan
+desktop-shortcut-playback-random = Slå på eller stäng av slumpmässig ordning
 desktop-shortcut-eject = Mata ut skivan
 desktop-shortcut-switch-applications = Växla mellan appar
 desktop-shortcut-switch-windows = Växla mellan fönster
@@ -135,7 +135,7 @@ desktop-shortcut-tiling-resize-left = Flytta fönsterkanten åt vänster
 desktop-shortcut-tiling-resize-right = Flytta fönsterkanten åt höger
 desktop-shortcut-tiling-resize-up = Flytta fönsterkanten uppåt
 desktop-shortcut-tiling-resize-down = Flytta fönsterkanten nedåt
-desktop-shortcut-tiling-toggle-floating = Låt fönstret flyta eller placera det i fönsterkaklingen
+desktop-shortcut-tiling-toggle-floating = Växla mellan fritt placerat fönster och fönster i layouten
 desktop-shortcut-tiling-cycle-width = Ändra kolumnbredd
 desktop-shortcut-tiling-center-column = Centrera kolumnen
 desktop-shortcut-tiling-maximize-column = Gör kolumnen lika bred som skärmen
@@ -144,7 +144,7 @@ desktop-shortcut-tiling-focus-first = Fokusera den första kolumnen
 desktop-shortcut-tiling-focus-last = Fokusera den sista kolumnen
 desktop-shortcut-tiling-move-first = Flytta kolumnen först
 desktop-shortcut-tiling-move-last = Flytta kolumnen sist
-desktop-shortcut-tiling-overview = Visa hela remsan
+desktop-shortcut-tiling-overview = Visa hela fönsterfältet
 desktop-shortcut-tiling-stack-left = Lägg fönstret i stapeln i kolumnen till vänster
 desktop-shortcut-tiling-stack-right = Lägg fönstret i stapeln i kolumnen till höger
 
@@ -201,7 +201,7 @@ desktop-remote-login-unreadable = Filen kan inte läsas som en publik SSH-nyckel
 desktop-admin-required = Administratörsbehörighet krävs för att ändra det här
 
 ## About
-desktop-about-disks-missing = Appen Diskar är inte installerad
+desktop-about-disks-missing = Disks är inte installerat
 
 ## Apps
 desktop-apps-uninstalled = Appen är inte längre installerad
@@ -249,7 +249,7 @@ desktop-themes-unreadable = Filen är inte ett Luft-tema
 desktop-themes-not-yours = Endast teman du har skapat kan ändras
 desktop-themes-missing = Temat finns inte längre
 desktop-themes-invalid = Temats inställning { $key } kan inte användas
-desktop-themes-copy = { $name } kopia
+desktop-themes-copy = Kopia av { $name }
 desktop-themes-export-title = Exportera tema
 desktop-themes-import-title = Importera tema
 desktop-themes-filter = Luft-teman
