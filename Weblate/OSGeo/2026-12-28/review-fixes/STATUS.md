@@ -49,3 +49,5 @@ OSGeoLive: sammanställd uppladdningskö i pending-osgeolive/upload-queue, 88 ko
 OSGeoLive: utökad kontextgranskning av GeoExt, MapServer, QGIS, OTB, OSM, GDAL, JTS, Mapnik och OpenLayers. Uppdaterad kö sparad. msgfmt godkände samtliga översiktsdeltan, l10n-lint 0 fel. Stavningsavvikelser i kön omfattar främst produktnamn, kod och engelska gränssnittsetiketter.
 
 MapCache overview: Weblate rapporterade 5 uppdaterade, 0 hoppade över, 0 saknade. Samtliga fem ändrade texter återlästa i söktabellen och jämförda med deltat. Fullständig PO-återläsning via nedladdningslänken svarade inte.
+
+Weblate: samtliga deltaanslutningar för GDAL, GeoExt, GeoTools, Natural Earth, QGIS, QGIS Server, MapServer, JTS, Mapnik, OpenLayers, OSM dataset och OTB matchade återlästa käll- och måltexter i söktabellen. MapCache verifierades separat. Detta är textjämförelse av deltan, inte bytejämförelse av hela PO-filer. ETF-uppladdning fick anslutningsfel och är obekräftad. Övriga översikter och snabbstartsdeltan väntar fortfarande på uppladdning. API svarar HTTP 403. Fullständig manuell radgranskning återstår.
