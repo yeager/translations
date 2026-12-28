@@ -47,3 +47,5 @@ Fyra Schelf CLI-texter har sparats i Babblebird och verifierats efter att sidan 
 Heft har 345 nya svenska poster för anteckningar, pennverktyg och inspelningar. Se work/heft/.
 
 Easel har 390 nya svenska poster för bildredigering, lager och arbetsytor. Se work/easel/.
+
+Phosphor har 175 nya svenska poster för skärm- och fönstereffekter. Se work/phosphor/.
