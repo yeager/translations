@@ -509,7 +509,7 @@
       "other": "When this filter is used in a template where auto-escaping is enabled, Django will escape the output whenever the input is not already marked as \"safe\"."
     },
     "old": {
-      "other": "När filtret används i en mall med automatisk escapning aktiverad escaper Django utdata om indata inte redan har markerats som ”säkra”."
+      "other": "När filtret används i en mall med automatisk escapning aktiverad escaper Django utdata om indata inte redan har markerats som ”säker”."
     },
     "readback": {
       "other": "När filtret används i en mall med automatisk escapning aktiverad escaper Django utdata om indata inte redan har markerats som ”säker”."
@@ -521,7 +521,7 @@
       "other": "To mark the output as a safe string, use :func:`django.utils.safestring.mark_safe`."
     },
     "old": {
-      "other": "För att markera utdata som en säker sträng, använd :func:`django.utils.safestring.mark_safe`."
+      "other": "För att markera utdata som en säker sträng använder du :func:`django.utils.safestring.mark_safe`."
     },
     "readback": {
       "other": "För att markera utdata som en säker sträng använder du :func:`django.utils.safestring.mark_safe`."
@@ -533,7 +533,7 @@
       "other": "In order for your filter to know the current auto-escaping state, set the ``needs_autoescape`` flag to ``True`` when you register your filter function. (If you don't specify this flag, it defaults to ``False``). This flag tells Django that your filter function wants to be passed an extra keyword argument, called ``autoescape``, that is ``True`` if auto-escaping is in effect and ``False`` otherwise. It is recommended to set the default of the ``autoescape`` parameter to ``True``, so that if you call the function from Python code it will have escaping enabled by default."
     },
     "old": {
-      "other": "För att ditt filter ska känna till det aktuella auto-escaping-läget ska du ställa in flaggan ``needs_autoescape`` till ``True`` när du registrerar din filterfunktion. (Om du inte anger den här flaggan är standardvärdet ``False``). Denna flagga talar om för Django att din filterfunktion vill få ett extra nyckelordsargument, kallat ``autoescape``, som är ``True`` om auto-escaping är i kraft och ``False`` annars. Det rekommenderas att ställa in standardvärdet för parametern ``autoescape`` till ``True``, så att om du anropar funktionen från Python-kod kommer den att ha escaping aktiverad som standard."
+      "other": "För att ditt filter ska känna till det aktuella läget för automatisk escapning ska du ställa in flaggan ``needs_autoescape`` till ``True`` när du registrerar din filterfunktion. (Om du inte anger den här flaggan är standardvärdet ``False``). Denna flagga talar om för Django att din filterfunktion vill få ett extra nyckelordsargument, kallat ``autoescape``, som är ``True`` om automatisk escapning är aktiverad och ``False`` annars. Det rekommenderas att ställa in standardvärdet för parametern ``autoescape`` till ``True``, så att om du anropar funktionen från Python-kod kommer den att ha escapning aktiverad som standard."
     },
     "readback": {
       "other": "För att ditt filter ska känna till det aktuella läget för automatisk escapning ska du ställa in flaggan ``needs_autoescape`` till ``True`` när du registrerar din filterfunktion. (Om du inte anger den här flaggan är standardvärdet ``False``). Denna flagga talar om för Django att din filterfunktion vill få ett extra nyckelordsargument, kallat ``autoescape``, som är ``True`` om automatisk escapning är aktiverad och ``False`` annars. Det rekommenderas att ställa in standardvärdet för parametern ``autoescape`` till ``True``, så att om du anropar funktionen från Python-kod kommer den att ha escapning aktiverad som standard."
@@ -545,7 +545,7 @@
       "other": "For example, let's write a filter that emphasizes the first character of a string::"
     },
     "old": {
-      "other": "Låt oss t.ex. skriva ett filter som betonar det första tecknet i en sträng::"
+      "other": "Låt oss till exempel skriva ett filter som betonar det första tecknet i en sträng::"
     },
     "readback": {
       "other": "Låt oss till exempel skriva ett filter som betonar det första tecknet i en sträng::"
@@ -557,7 +557,7 @@
       "other": "Django's built-in filters have ``autoescape=True`` by default in order to get the proper autoescaping behavior and avoid a cross-site script vulnerability."
     },
     "old": {
-      "other": "Djangos inbyggda filter har ``autoescape=True`` som standard för att få rätt autoescaping-beteende och undvika en cross-site script-sårbarhet."
+      "other": "Djangos inbyggda filter har ``autoescape=True`` som standard för att få rätt automatisk escapning och undvika en XSS-sårbarhet."
     },
     "readback": {
       "other": "Djangos inbyggda filter har ``autoescape=True`` som standard för att få rätt automatisk escapning och undvika en XSS-sårbarhet."
@@ -569,7 +569,7 @@
       "other": "In older versions of Django, be careful when reusing Django's built-in filters as ``autoescape`` defaults to ``None``. You'll need to pass ``autoescape=True`` to get autoescaping."
     },
     "old": {
-      "other": "I äldre versioner av Django bör du vara försiktig när du återanvänder Djangos inbyggda filter eftersom ``autoescape`` som standard är ``None``. Du måste skicka ``autoescape=True`` för att få autoescaping."
+      "other": "I äldre versioner av Django bör du vara försiktig när du återanvänder Djangos inbyggda filter eftersom ``autoescape`` som standard är ``None``. Du måste skicka ``autoescape=True`` för att aktivera automatisk escapning."
     },
     "readback": {
       "other": "I äldre versioner av Django bör du vara försiktig när du återanvänder Djangos inbyggda filter eftersom ``autoescape`` som standard är ``None``. Du måste skicka ``autoescape=True`` för att aktivera automatisk escapning."
@@ -581,7 +581,7 @@
       "other": "Then:"
     },
     "old": {
-      "other": "Då så:"
+      "other": "Då:"
     },
     "readback": {
       "other": "Då:"
@@ -593,10 +593,34 @@
       "other": "To ease the creation of these types of tags, Django provides a helper function, ``simple_tag``. This function, which is a method of ``django.template.Library``, takes a function that accepts any number of arguments, wraps it in a ``render`` function and the other necessary bits mentioned above and registers it with the template system."
     },
     "old": {
-      "other": "För att förenkla arbetet med dessa slags taggar tillhandahåller Django hjälpfunktionen ``simple_tag``. Funktionen är en metod i ``django.template.Library`` och tar emot en funktion som kan ha valfritt antal argument. Den anropar funktionen från en ``render``-funktion, lägger till övriga nödvändiga delar som nämnts ovan och registrerar den i mallsystemet."
+      "other": "För att förenkla skapandet av sådana taggar tillhandahåller Django hjälpfunktionen ``simple_tag``. Funktionen är en metod i ``django.template.Library`` och tar emot en funktion som kan ha valfritt antal argument. Den omsluter funktionen med en ``render``-funktion och övriga nödvändiga delar som nämnts ovan och registrerar den i mallsystemet."
     },
     "readback": {
       "other": "För att förenkla skapandet av sådana taggar tillhandahåller Django hjälpfunktionen ``simple_tag``. Funktionen är en metod i ``django.template.Library`` och tar emot en funktion som kan ha valfritt antal argument. Den omsluter funktionen med en ``render``-funktion och övriga nödvändiga delar som nämnts ovan och registrerar den i mallsystemet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f81cdcdd36a95471c8b7a8acb2e64674:l:sv",
+    "source": {
+      "other": "Then in the template any number of arguments, separated by spaces, may be passed to the template tag. Like in Python, the values for keyword arguments are set using the equal sign (\"``=``\") and must be provided after the positional arguments. For example:"
+    },
+    "old": {
+      "other": "I mallen kan sedan valfritt antal blankstegsavgränsade argument skickas till malltaggen. Precis som i Python anges värden för nyckelordsargument med likhetstecknet (``=``) och måste följa efter de positionella argumenten. Till exempel:"
+    },
+    "readback": {
+      "other": "I mallen kan sedan valfritt antal blankstegsavgränsade argument skickas till malltaggen. Precis som i Python anges värden för nyckelordsargument med likhetstecknet (``=``) och måste följa efter de positionsbaserade argumenten. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:78e78477118c429ace7c9007fb98d95b:l:sv",
+    "source": {
+      "other": "Block tags are closed with ``end{name}`` (for example, ``endchart``). This can be customized with the ``end_name`` parameter::"
+    },
+    "old": {
+      "other": "Blocktaggar avslutas med ``end{name}`` (t.ex. ``endchart``). Detta kan anpassas med parametern ``end_name``::"
+    },
+    "readback": {
+      "other": "Blocktaggar avslutas med ``end{name}`` (till exempel ``endchart``). Detta kan anpassas med parametern ``end_name``::"
     }
   }
 ]
