@@ -1,0 +1,155 @@
+{
+  "washmybelly": {
+    "perf": {
+      "formulas_note": "Beräknat av OmniGet med CapFrameX formler. Håll pekaren över för detaljer.",
+      "sensors_title": "Vad datorn gjorde",
+      "gpu_avg": "GPU-belastning (medel)",
+      "gpu_temp_max": "GPU-temperatur (topp)",
+      "finding_none": "Inget stack ut.",
+      "no_frames_title": "Inga bildrutor registrerades",
+      "compare_need_two": "Två slutförda mätningar krävs för jämförelse.",
+      "within_noise": "inom mätbruset",
+      "noise_hint": "Förändringar under {{pct}} % är normal variation inom en mätning.",
+      "metric_fps_median": "Median för FPS",
+      "metric_frametime_p99": "Bildrutetid vid 99:e percentilen",
+      "metric_stutter_time": "Tid med hack",
+      "metric_low_fps_time": "Tid under 25 FPS",
+      "stat": {
+        "median": "Median för FPS",
+        "frametime_p99": "Bildrutetid vid 99:e percentilen",
+        "stutter_time": "Tid med hack",
+        "low_fps_time": "Tid under 25 FPS"
+      },
+      "method": {
+        "presentmon": "PresentMon",
+        "mangohud": "MangoHud",
+        "metal_hud": "Metal HUD",
+        "telemetry": "Bara sensorer"
+      },
+      "status": {
+        "recording": "mäter",
+        "waiting_launch": "väntar på spelet",
+        "failed": "inga bildrutor"
+      },
+      "reason": {
+        "unavailable": "Mätning är inte tillgänglig på datorn.",
+        "needs_performance_log_users": "Windows låter bara administratörer och medlemmar i ”Performance Log Users” läsa bildrutetider. Gör inställningen en gång för att sedan mäta utan frågor.",
+        "install_mangohud": "Mätning på Linux kräver MangoHud.",
+        "flatpak_sandbox": "Flatpak-versionen kan inte mäta spel. Använd det vanliga OmniGet-paketet.",
+        "start_game_with_command": "Spelet måste startas med kommandot som OmniGet ger dig. Ett spel som redan körs kan inte mätas.",
+        "mac_hud_log_private": "macOS håller bildrutetider för spel som körs privata. Öppna spelet härifrån med Metal HUD för att få FPS. Annars registrerar OmniGet temperaturer och GPU-belastning.",
+        "mac_running_game_no_frames": "Spelet kördes redan, så bara sensorer registrerades.",
+        "no_frames_seen": "Inga bildrutor kom in. Var spelet i förgrunden och ritade upp bildrutor?",
+        "access_denied": "Windows nekade åtkomst till bildrutshändelser. Kontrollera engångsinställningen och logga ut och in igen.",
+        "game_not_started_with_command": "Spelet startades inte med MangoHud-kommandot, så inga bildrutor loggades."
+      },
+      "finding": {
+        "gpu_bound": "GPU:n hade full belastning under {{pct}} % av tiden. Grafikkortet sätter gränsen.",
+        "cpu_busy": "CPU:n var hårt belastad under hela mätningen.",
+        "hot": "Datorn blev mycket varm.",
+        "stutters_when_hot": "{{count}} hack inträffade när datorn var mycket varm.",
+        "stutters_when_gpu_full": "De flesta hacken inträffade vid full GPU-belastning.",
+        "no_sensors": "Inga sensorvärden var tillgängliga.",
+        "no_frames": "Bara sensorer registrerades."
+      },
+      "warning": {
+        "frame_generation": "Bildgenerering är på. Siffrorna bygger på när bildrutorna nådde skärmen.",
+        "frame_generation_without_display_times": "Bildgenerering är på men skärmtider saknas. Antalet hack kan ha överskattats.",
+        "several_swap_chains": "Programmet ritade i mer än ett fönster. Det mest aktiva mättes.",
+        "display_times_unavailable": "Skärmtider var inte tillgängliga.",
+        "target_exited": "Spelet avslutades innan tiden var slut.",
+        "sampled_log": "Loggen samplades och innehåller inte varje bildruta. Lägstavärdena kan vara missvisande.",
+        "unknown_csv_header": "Loggformatet kändes inte igen."
+      },
+      "verdict": {
+        "same": "Ingen egentlig skillnad.",
+        "mixed": "Vissa värden förbättrades, andra försämrades."
+      },
+      "compare_warning": {
+        "different_frame_source": "Mätningarna tog tid på bildrutorna på olika sätt.",
+        "different_method": "Mätningarna använde olika verktyg.",
+        "different_hardware": "Maskinvaran ändrades mellan mätningarna.",
+        "different_os_version": "Systemversionen ändrades mellan mätningarna.",
+        "short_capture": "En av mätningarna är kort. Mät minst en minut för en rättvis jämförelse."
+      },
+      "launch_kind": {
+        "vulkan": "Vulkan",
+        "opengl": "OpenGL",
+        "steam": "Steam",
+        "metal_open": "open"
+      }
+    },
+    "power": {
+      "subtitle": "Batterihälsa, energiprofil och vad som håller datorn vaken.",
+      "managed_by": "Hanteras av {{name}}",
+      "loading": "Läser energiinställningar …",
+      "error_title": "Det gick inte att läsa energiinställningarna",
+      "manager": {
+        "ppd": "power-profiles-daemon",
+        "tlp": "TLP",
+        "tuned": "TuneD",
+        "none": "ingen"
+      },
+      "conflict": {
+        "title": "Två energihanterare motverkar varandra",
+        "body": "{{names}} ändrar samma CPU-inställningar och återställer därför ständigt varandras ändringar. Behåll bara en.",
+        "will_stop": "Stoppar och inaktiverar: {{units}}. Du kan ångra detta från kvittot.",
+        "keep": "Behåll {{name}}"
+      },
+      "none": {
+        "title": "Ingen energihanterare körs",
+        "body": "Installera power-profiles-daemon från din distribution för lägena Energisparläge, Balanserad och Prestanda på skrivbordet. OmniGet installerar det inte åt dig."
+      },
+      "battery": {
+        "charge_aria": "Batteriet är på {{percent}} procent",
+        "health": "Hälsa",
+        "temperature": "Temperatur",
+        "design": "Som nytt",
+        "capacity_aria": "Batteriet har förlorat {{lost}} procent av sin ursprungliga kapacitet",
+        "lost": "Rymmer {{lost}} % mindre än när det var nytt.",
+        "hours_minutes": "{{hours}} h {{minutes}} min kvar",
+        "minutes": "{{minutes}} min kvar",
+        "report": "Öppna batterirapport",
+        "report_body": "Windows fullständiga batterihistorik i webbläsaren.",
+        "state": {
+          "discharging": "På batteri",
+          "not_charging": "Ansluten, laddar inte",
+          "unknown": "Okänt tillstånd"
+        }
+      },
+      "limit": {
+        "body": "Att stoppa under 100 % minskar slitaget på en bärbar dator som alltid är ansluten."
+      },
+      "profile": {
+        "title": "Energiprofil",
+        "power_saver": "Energisparläge",
+        "held_by": "Hålls just nu av {{names}}",
+        "no_switch": "Det går inte att byta profil här."
+      },
+      "cpu": {
+        "governor": "Frekvensregulator",
+        "turbo": "Turbo",
+        "platform": "Plattformsprofil",
+        "apply_now": "Tillämpa nu (gäller till omstart)"
+      },
+      "lpm": {
+        "title": "Strömsparläge",
+        "on": "På: Macen sparar energi och blir svalare."
+      },
+      "overlay": {
+        "current": "Energiläge: {{mode}}. Ändra det under Inställningar > System > Energi."
+      },
+      "plans": {
+        "ultimate_body": "Ett dolt Windows-schema för stationära datorer som aldrig försätter processorn i vila."
+      },
+      "hold": {
+        "title": "Behåll prestanda",
+        "body_linux": "Behåller prestandaprofilen och håller datorn vaken. Återställs automatiskt när tiden löper ut eller OmniGet stängs.",
+        "body_windows": "Håller datorn vaken. Återställs automatiskt när tiden löper ut eller OmniGet stängs.",
+        "body_macos": "Hindrar din Mac från att gå i vila. Återställs automatiskt när tiden löper ut eller OmniGet avslutas.",
+        "for_minutes": "{{minutes}} min",
+        "auto_now": "Aktivt för {{count}} pågående uppgifter"
+      }
+    }
+  }
+}
