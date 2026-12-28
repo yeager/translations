@@ -175,3 +175,5 @@ Meet Lufts 22 återstående poster sparades i Babblebird med de lokalt granskade
 Anslutningsvyns återstående svenska poster sparades i Babblebird. Efter omladdning var att-göra-listan tom. Exakta liveformuleringar finns i live-verified.tsv. Uttrycket ”i förväg delad nyckel” förtydligades i den lokala patchen. Samtliga lokala kontroller och Lufts egen lint kördes om.
 
 Terrariums 56 återstående poster sparades i Babblebird. Efter omladdning var kön tom. De verifierade formuleringarna finns i live-verified.tsv.
+
+Convertibles 208 tidigare saknade poster sparades i Babblebird. Efter omladdning var To do tom. Pluralformer ingick. Se live-verified.tsv. Detta verifierar Babblebird, inte driftsättningen på luft.computer.
