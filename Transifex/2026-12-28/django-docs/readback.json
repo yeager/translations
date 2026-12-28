@@ -51514,5 +51514,137 @@
     "readback": {
       "other": "Returnerar värdet för inställningen :setting:`SESSION_COOKIE_AGE`. Värdet kan åsidosättas i en anpassad sessionsmotor."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7f6302409588a5abcd96d835d13ee72c:l:sv",
+    "source": {
+      "other": "In particular, while it is **possible** to determine the remaining lifetime of a session **just when** you have the correct ``modification`` value **and** the ``expiry`` is set as a ``datetime`` object, where you do have the ``modification`` value, it is more straight-forward to calculate the expiry by-hand::"
+    },
+    "old": {
+      "other": "Det går visserligen att beräkna sessionens återstående livslängd **om** du har rätt värde för ``modification`` **och** ``expiry`` är ett ``datetime``-objekt. När du har värdet för ``modification`` är det dock enklare att själv beräkna tiden till utgång::"
+    },
+    "readback": {
+      "other": "Du kan beräkna sessionens återstående livslängd **om** du har rätt värde för ``modification`` **och** ``expiry`` är ett ``datetime``-objekt. När du har värdet för ``modification`` är det dock enklare att själv beräkna tiden tills sessionen löper ut::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7fd8f9beb37c9dee48ea56c0218fad3:l:sv",
+    "source": {
+      "other": "By default, Django serializes session data using JSON. You can use the :setting:`SESSION_SERIALIZER` setting to customize the session serialization format. Even with the caveats described in :ref:`custom-serializers`, we highly recommend sticking with JSON serialization *especially if you are using the cookie backend*."
+    },
+    "old": {
+      "other": "Som standard serialiserar Django sessionsdata i JSON-format. Du kan ändra serialiseringsformatet för sessioner med inställningen :setting:`SESSION_SERIALIZER`. Trots reservationerna i :ref:`anpassade serialiserare <custom-serializers>` rekommenderar vi starkt att du använder JSON-serialisering, *särskilt om du använder kakbackendlösningen*."
+    },
+    "readback": {
+      "other": "Som standard serialiserar Django sessionsdata i JSON-format. Du kan ändra serialiseringsformatet för sessioner med inställningen :setting:`SESSION_SERIALIZER`. Trots reservationerna i :ref:`anpassade serialiserare <custom-serializers>` rekommenderar vi starkt att du använder JSON-serialisering, *särskilt om du använder kakmotorn*."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e9efaf31de5361ed30ffa1a8ab01e297:l:sv",
+    "source": {
+      "other": "As users create new sessions on your website, session data can accumulate in your session store. If you're using the database backend, the ``django_session`` database table will grow. If you're using the file backend, your temporary directory will contain an increasing number of files."
+    },
+    "old": {
+      "other": "När användare skapar nya sessioner på webbplatsen kan sessionsdata samlas i sessionslagret. Med databasbackendlösningen växer databastabellen ``django_session``. Med filbackendlösningen samlas allt fler filer i den tillfälliga katalogen."
+    },
+    "readback": {
+      "other": "När användare skapar nya sessioner på webbplatsen kan sessionsdata samlas i sessionslagret. Med databasmotorn växer databastabellen ``django_session``. Med fil­motorn samlas allt fler filer i den tillfälliga katalogen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e62dbbff3f4af8b8dd6f2d4456704026:l:sv",
+    "source": {
+      "other": "To understand this problem, consider what happens with the database backend. When a user logs in, Django adds a row to the ``django_session`` database table. Django updates this row each time the session data changes. If the user logs out manually, Django deletes the row. But if the user does *not* log out, the row never gets deleted. A similar process happens with the file backend."
+    },
+    "old": {
+      "other": "Titta på vad som händer med databasbackendlösningen. När en användare loggar in lägger Django till en rad i databastabellen ``django_session``. Django uppdaterar raden varje gång sessionsdata ändras. När användaren loggar ut manuellt tar Django bort raden. Om användaren *inte* loggar ut tas raden aldrig bort. Motsvarande gäller för filbackendlösningen."
+    },
+    "readback": {
+      "other": "Titta på vad som händer med databasmotorn. När en användare loggar in lägger Django till en rad i databastabellen ``django_session``. Django uppdaterar raden varje gång sessionsdata ändras. När användaren loggar ut manuellt tar Django bort raden. Om användaren *inte* loggar ut tas raden aldrig bort. Motsvarande gäller för fil­motorn."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5fec4b138d6c34a054e0cb151836dda0:l:sv",
+    "source": {
+      "other": "Note that the cache backend isn't vulnerable to this problem, because caches automatically delete stale data. Neither is the cookie backend, because the session data is stored by the users' browsers."
+    },
+    "old": {
+      "other": "Cachebackendlösningen drabbas inte av det här problemet eftersom cacheminnen automatiskt tar bort inaktuella data. Problemet gäller inte heller kakbackendlösningen, eftersom användarnas webbläsare lagrar sessionsdata."
+    },
+    "readback": {
+      "other": "Cachemotorn drabbas inte av det här problemet eftersom cacheminnen automatiskt tar bort inaktuella data. Problemet gäller inte heller kakmotorn, eftersom användarnas webbläsare lagrar sessionsdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:edc4ee3b088d95bebd891c38687dd1a4:l:sv",
+    "source": {
+      "other": "Implements cached database-backed session store."
+    },
+    "old": {
+      "other": "Implementerar sessionslagring med cachad databasbackend."
+    },
+    "readback": {
+      "other": "Implementerar sessionslagring med databas och cache."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a8d50f5f5d4a90b58c07eab2ee92e75e:l:sv",
+    "source": {
+      "other": "Combines a given template with a given context dictionary and returns an :class:`~django.http.HttpResponse` object with that rendered text."
+    },
+    "old": {
+      "other": "Kombinerar en angiven mall med en angiven kontextordlista och returnerar ett :class:`~django.http.HttpResponse`-objekt med den renderade texten."
+    },
+    "readback": {
+      "other": "Kombinerar en angiven mall med en angiven kontextordlista och returnerar ett :class:`~django.http.HttpResponse`-objekt med den renderade texten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1685686810556a81811005c621dd33b3:l:sv",
+    "source": {
+      "other": "``request``"
+    },
+    "old": {
+      "other": "``begäran``"
+    },
+    "readback": {
+      "other": "``request``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b5f0d980220a3e90ca399d97d6c55c2d:l:sv",
+    "source": {
+      "other": "``context``"
+    },
+    "old": {
+      "other": "``kontext``"
+    },
+    "readback": {
+      "other": "``context``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8860cfc287cdcfc7ec8301a2da2d7eef:l:sv",
+    "source": {
+      "other": "``using``"
+    },
+    "old": {
+      "other": "``använder``"
+    },
+    "readback": {
+      "other": "``using``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9404501f15bd96246ef0e67f35a580c1:l:sv",
+    "source": {
+      "other": "The following example renders the template ``myapp/index.html`` with the MIME type :mimetype:`application/xhtml+xml`::"
+    },
+    "old": {
+      "other": "Följande exempel renderar mallen ``myapp/index.html`` med MIME-typen :mimetype:`application/xhtml+xml`::"
+    },
+    "readback": {
+      "other": "Följande exempel återger mallen ``myapp/index.html`` med MIME-typen :mimetype:`application/xhtml+xml`::"
+    }
   }
 ]
