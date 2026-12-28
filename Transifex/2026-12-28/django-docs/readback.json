@@ -3370,5 +3370,353 @@
     "readback": {
       "other": "Skriv detaljerade incheckningsmeddelanden i dåtid, inte nutid, och avsluta ämnesraden med en punkt."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0dde2c7d5082329dd610b243ff69225e:l:sv",
+    "source": {
+      "other": "A backport commit must include two things beyond the original commit message:"
+    },
+    "old": {
+      "other": "En commit för en bakåtport måste innehålla två saker utöver det ursprungliga commitmeddelandet:"
+    },
+    "readback": {
+      "other": "En incheckning för en bakåtport måste innehålla två saker utöver det ursprungliga commitmeddelandet:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9565366c78c0060792bc72d57754537a:l:sv",
+    "source": {
+      "other": "If the backport also fixes a regression, add a line identifying the commit that introduced it:"
+    },
+    "old": {
+      "other": "Om bakåtporten även rättar en regression lägger du till en rad som identifierar committen som introducerade den:"
+    },
+    "readback": {
+      "other": "Om bakåtporten även rättar en regression lägger du till en rad som identifierar incheckningen som introducerade den:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:a64a1e60821aba3784884dd0ba30e063:l:sv",
+    "source": {
+      "other": "If the cherry-pick produces conflicts, resolve them, stage the changes, then run ``git cherry-pick --continue`` before amending. This option requires no setup but relies entirely on remembering to format the message correctly."
+    },
+    "old": {
+      "other": "Om cherry-pick skapar konflikter löser du dem, mellanlagrar ändringarna och kör sedan ``git cherry-pick --continue`` innan du ändrar committen. Det här alternativet kräver ingen konfigurering men bygger helt på att du kommer ihåg att formatera meddelandet korrekt."
+    },
+    "readback": {
+      "other": "Om cherry-pick skapar konflikter löser du dem, mellanlagrar ändringarna och kör sedan ``git cherry-pick --continue`` innan du ändrar incheckningen. Det här alternativet kräver ingen konfigurering men bygger helt på att du kommer ihåg att formatera meddelandet korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:d9a1aa946c90dad21a44beacc1748f48:l:sv",
+    "source": {
+      "other": "**Option 3: using the** ``prepare-commit-msg`` **git hook**"
+    },
+    "old": {
+      "other": "**Alternativ 3: med Git-haken** ``prepare-commit-msg``"
+    },
+    "readback": {
+      "other": "**Alternativ 3: med Git-kroken** ``prepare-commit-msg``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0d9bd7e140f848a5f2a4edffd2687715:l:sv",
+    "source": {
+      "other": "The ``scripts/prepare_commit_msg.py`` Python script can be installed as a ``prepare-commit-msg`` git hook. It automatically adds the ``[A.B.x]`` prefix to the subject line, appends ``Backport of <sha> from main.`` to the commit body, and ensures the subject line ends with a period, even when the cherry-pick produces conflicts. To install it, create an executable file ``.git/hooks/prepare-commit-msg`` containing:"
+    },
+    "old": {
+      "other": "Python-skriptet ``scripts/prepare_commit_msg.py`` kan installeras som en Git-hake för ``prepare-commit-msg``. Det lägger automatiskt till prefixet ``[A.B.x]`` på ämnesraden, lägger till ``Backport of <sha> from main.`` i brödtexten och ser till att ämnesraden slutar med en punkt, även när konflikter uppstår. Installera det genom att skapa en körbar fil, ``.git/hooks/prepare-commit-msg``, med följande innehåll:"
+    },
+    "readback": {
+      "other": "Python-skriptet ``scripts/prepare_commit_msg.py`` kan installeras som en Git-krok för ``prepare-commit-msg``. Den lägger automatiskt till prefixet ``[A.B.x]`` på ämnesraden, lägger till ``Backport of <sha> from main.`` i brödtexten och ser till att ämnesraden slutar med en punkt, även när konflikter uppstår. Installera det genom att skapa en körbar fil, ``.git/hooks/prepare-commit-msg``, med följande innehåll:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:19bd9e9f0d491a28675804946b4fa9bf:l:sv",
+    "source": {
+      "other": "But try very hard to ensure that mistakes don't happen. Just because we have a reversion policy doesn't relax your responsibility to aim for the highest quality possible. Really: double-check your work, or have it checked by another merger **before** you commit it in the first place!"
+    },
+    "old": {
+      "other": "Men vi gör vårt yttersta för att se till att misstag inte sker. Bara för att vi har en återföringspolicy minskar inte ditt ansvar för att sträva efter högsta möjliga kvalitet. Verkligen: dubbelkolla ditt arbete, eller få det kontrollerat av en annan merger **innan** du överhuvudtaget skickar in det!"
+    },
+    "readback": {
+      "other": "Gör dock ditt yttersta för att se till att misstag inte sker. Bara för att vi har en policy för återställning minskar inte ditt ansvar för att sträva efter högsta möjliga kvalitet. Verkligen: dubbelkolla ditt arbete, eller få det kontrollerat av en någon annan som slår samman ändringar **innan** du överhuvudtaget skickar in det!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:6864d26f90d42cb2d075bc0a0ea39682:l:sv",
+    "source": {
+      "other": "If the commit introduced a confirmed, disclosed security vulnerability then the commit may be reverted immediately without permission from anyone."
+    },
+    "old": {
+      "other": "Om commit introducerade en bekräftad, offentliggjord säkerhetsbrist kan commit omedelbart återkallas utan tillstånd från någon."
+    },
+    "readback": {
+      "other": "Om en incheckning introducerade en bekräftad, offentliggjord säkerhetsbrist kan den omedelbart återkallas utan tillstånd från någon."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9394ecf75b44b28acc61a51120d61254:l:sv",
+    "source": {
+      "other": "Django is a community that lives on its volunteers. As it keeps growing, we always need more people to help others. You can contribute in many ways, either on the framework itself or in the wider ecosystem."
+    },
+    "old": {
+      "other": "Django är en gemenskap som lever på sina frivilliga. När den växer behöver vi fler som kan hjälpa andra. Du kan bidra på många sätt, i själva ramverket eller i det bredare ekosystemet."
+    },
+    "readback": {
+      "other": "Django är en gemenskap som lever på sina frivilliga medarbetare. När den växer behöver vi fler som kan hjälpa andra. Du kan bidra på många sätt, i själva ramverket eller i det bredare ekosystemet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:2fe94b574463a779b3e54d7b36759f5a:l:sv",
+    "source": {
+      "other": "If you find an incorrect translation or want to discuss specific translations, go to the `Django project page`_. If you would like to help out with translating or adding a language that isn't yet translated, here's what to do:"
+    },
+    "old": {
+      "other": "Om du hittar en felaktig översättning eller vill diskutera specifika översättningar, gå till `Django-projektsidan`_. Om du vill hjälpa till med att översätta eller lägga till ett språk som ännu inte är översatt, gör du så här:"
+    },
+    "readback": {
+      "other": "Om du hittar en felaktig översättning eller vill diskutera en viss översättning kan du gå till `Django project page`_. Om du vill hjälpa till att översätta eller lägga till ett språk som ännu inte har översatts gör du så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:2cdbfad2090f08b3d2ba5f5d32d18fba:l:sv",
+    "source": {
+      "other": "Make sure you read the notes about :ref:`specialties-of-django-i18n`."
+    },
+    "old": {
+      "other": "Se till att du läser anteckningarna om :ref:`specialties-of-django-i18n`."
+    },
+    "readback": {
+      "other": "Läs anvisningarna i :ref:`specialties-of-django-i18n`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:b27c59d8e3b919296a1df55e72167ebe:l:sv",
+    "source": {
+      "other": "Sign up at `Transifex`_ and visit the `Django project page`_."
+    },
+    "old": {
+      "other": "Anmäl dig på `Transifex`_ och besök `Django-projektets sida`_."
+    },
+    "readback": {
+      "other": "Registrera dig på `Transifex`_ och besök `Django project page`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:73d154b96084cd7e47852061dd974814:l:sv",
+    "source": {
+      "other": "On the `Django project page`_, choose the language you want to work on, **or** -- in case the language doesn't exist yet -- request a new language team by clicking on the \"Request language\" link and selecting the appropriate language."
+    },
+    "old": {
+      "other": "På `Django project page`_ väljer du språket du vill arbeta med. Om språket ännu inte finns klickar du på ”Request language” och väljer rätt språk för att begära ett nytt språkteam."
+    },
+    "readback": {
+      "other": "På `Django project page`_ väljer du språket du vill arbeta med. Om språket ännu inte finns begär du ett nytt språkteam genom att klicka på länken ”Request language” och välja rätt språk."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:e05394e7f7aea9f78c8e42e594adf8a5:l:sv",
+    "source": {
+      "other": "Translations from Transifex are only integrated into the Django repository at the time of a new :term:`feature release <Feature release>`. We try to update them a second time during one of the following :term:`patch release <Patch release>`\\s, but that depends on the translation manager's availability. So don't miss the string freeze period (between the release candidate and the feature release) to take the opportunity to complete and fix the translations for your language!"
+    },
+    "old": {
+      "other": "Översättningar från Transifex förs in i Djangos kodförråd vid varje ny :term:`feature release <Feature release>`. Vi försöker uppdatera dem en andra gång i någon av de följande :term:`patch release <Patch release>`-utgåvorna, men det beror på om översättningsansvarig har tid. Missa därför inte perioden då källsträngarna är frysta, mellan utgåvekandidaten och funktionsutgåvan. Då kan du slutföra och rätta översättningarna för ditt språk!"
+    },
+    "readback": {
+      "other": "Översättningar från Transifex förs in i Djangos kodförråd först vid en ny :term:`feature release <Feature release>`. Vi försöker uppdatera dem en andra gång i någon av de följande :term:`patch release <Patch release>`\\s, men det beror på om översättningsansvarig har tid. Missa därför inte perioden då källsträngarna är frysta, mellan utgåvekandidaten och funktionsutgåvan. Då kan du slutföra och rätta översättningarna för ditt språk!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:62cfe095f4fea78e6adee2052b4c1f4c:l:sv",
+    "source": {
+      "other": "Once translations are published, updated versions from Transifex will be irregularly ported to the `django/django-docs-translations <https://github.com/django/django-docs-translations>`_ repository and to the documentation website. Only translations for the latest stable Django release are updated."
+    },
+    "old": {
+      "other": "När översättningarna har publicerats förs uppdaterade versioner från Transifex vid oregelbundna tillfällen över till kodförrådet `django/django-docs-translations <https://github.com/django/django-doc-translations>`_ och till dokumentationens webbplats. Endast översättningar för den senaste stabila Django-utgåvan uppdateras."
+    },
+    "readback": {
+      "other": "När översättningarna har publicerats förs uppdaterade versioner från Transifex vid oregelbundna tillfällen över till kodförrådet `django/django-docs-translations <https://github.com/django/django-docs-translations>`_ och till dokumentationens webbplats. Endast översättningar för den senaste stabila Django-utgåvan uppdateras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:d5a8118402b69050dba145a71005b9cf:l:sv",
+    "source": {
+      "other": "Start with these steps to discover Django's development process."
+    },
+    "old": {
+      "other": "Börja med dessa steg för att upptäcka Djangos utvecklingsprocess."
+    },
+    "readback": {
+      "other": "Börja med dessa steg för att lära känna Djangos utvecklingsprocess."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9ed963049f38e8e7522806819cca9e98:l:sv",
+    "source": {
+      "other": "Triage tickets"
+    },
+    "old": {
+      "other": "Bedöm ärenden"
+    },
+    "readback": {
+      "other": "Triage av ärenden"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:d7e6a39a4c85b75e5b32bf70fd4bfd08:l:sv",
+    "source": {
+      "other": "This will help you build familiarity with the codebase and processes. Mark the appropriate flags if a patch needs docs or tests. Look through the changes a patch makes, and keep an eye out for syntax that is incompatible with older but still supported versions of Python. :doc:`Run the tests </internals/contributing/writing-code/unit-tests>` and make sure they pass. Where possible and relevant, try them out on a database other than SQLite. Leave comments and feedback!"
+    },
+    "old": {
+      "other": "Detta kommer att hjälpa dig att bygga upp en förtrogenhet med kodbasen och processerna. Markera lämpliga flaggor om en patch behöver dokument eller tester. Titta igenom de ändringar som en patch gör och håll utkik efter syntax som är inkompatibel med äldre men fortfarande stödda versioner av Python. :doc:`Kör testerna </internals/contributing/writing-code/unit-tests>` och se till att de godkänns. Där det är möjligt och relevant, prova dem på en annan databas än SQLite. Lämna kommentarer och feedback!"
+    },
+    "readback": {
+      "other": "Det hjälper dig att bli bekant med kodbasen och processerna. Markera lämpliga flaggor om en patch behöver dokumentation eller tester. Gå igenom ändringarna i patchen och håll utkik efter syntax som är oförenlig med äldre Python-versioner som fortfarande stöds. :doc:`Kör testerna </internals/contributing/writing-code/unit-tests>` och kontrollera att de går igenom. Kör dem om möjligt och när det är relevant mot en annan databas än SQLite. Lämna kommentarer och återkoppling!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0717be27a80b5b51656c4810828ae698:l:sv",
+    "source": {
+      "other": "The `reports page`_ contains links to many useful Trac queries, including several that are useful for triaging tickets and reviewing patches as suggested above."
+    },
+    "old": {
+      "other": "Sidan `reports`_ innehåller länkar till många användbara Trac-frågor, bland annat sådana som hjälper dig att bedöma ärenden och granska korrigeringsförslag."
+    },
+    "readback": {
+      "other": "Sidan med `reports`_ innehåller länkar till många användbara Trac-frågor, bland annat flera som hjälper dig att bedöma ärenden och granska korrigeringsförslag enligt råden ovan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:6df73d33156146aad715a1db4a83c03c:l:sv",
+    "source": {
+      "other": "The code that you write belongs to you or your employer. If your contribution is more than one or two lines of code, you have the option to sign the `CLA`_. See the `Contributor License Agreement FAQ`_ for a more thorough explanation."
+    },
+    "old": {
+      "other": "Koden du skriver tillhör dig eller din arbetsgivare. Om ditt bidrag omfattar mer än en eller två rader kod kan du välja att underteckna `CLA`_. Se `Vanliga frågor om Contributor License Agreement`_ för en mer utförlig förklaring."
+    },
+    "readback": {
+      "other": "Koden du skriver tillhör dig eller din arbetsgivare. Om ditt bidrag omfattar mer än en eller två rader kod kan du välja att underteckna `CLA`_. Se `Contributor License Agreement FAQ`_ för en mer utförlig förklaring."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:8919ee90532aaff718f73cec592b968e:l:sv",
+    "source": {
+      "other": "Trac isn't an absolute; the context is just as important as the words. When reading Trac, you need to take into account who says things, and when they were said. Support for an idea two years ago doesn't necessarily mean that the idea will still have support. You also need to pay attention to who *hasn't* spoken -- for example, if an experienced contributor hasn't been recently involved in a discussion, then a ticket may not have the support required to get into Django."
+    },
+    "old": {
+      "other": "När du läser Trac är sammanhanget lika viktigt som orden. Ta hänsyn till vem som säger vad och när det sades. Stöd för en idé för två år sedan innebär inte nödvändigtvis att den har stöd nu. Lägg också märke till vem som *inte* har yttrat sig. Om en erfaren medverkande inte nyligen deltagit i diskussionen kanske ärendet saknar det stöd som krävs för att komma in i Django."
+    },
+    "readback": {
+      "other": "När du läser Trac är sammanhanget lika viktigt som orden. Ta hänsyn till vem som säger vad och när det sades. Stöd för en idé för två år sedan innebär inte nödvändigtvis att den har stöd nu. Lägg också märke till vem som *inte* har yttrat sig. Om en erfaren medverkande inte nyligen deltagit i diskussionen kanske ärendet saknar det stöd som krävs för att tas med i Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:e774965e85055974505511362f6955c9:l:sv",
+    "source": {
+      "other": "Be bold! Leave feedback!"
+    },
+    "old": {
+      "other": "Var djärv! Lämna feedback!"
+    },
+    "readback": {
+      "other": "Våga säga vad du tycker! Lämna återkoppling!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:ee578ffadb704ca924bd3784c576193f:l:sv",
+    "source": {
+      "other": "Sometimes it can be scary to put your opinion out to the world and say \"this ticket is correct\" or \"this patch needs work\", but it's the only way the project moves forward. The contributions of the broad Django community ultimately have a much greater impact than that of any one person. We can't do it without **you**!"
+    },
+    "old": {
+      "other": "Det kan vara skrämmande att uttrycka sin åsikt offentligt och säga ”det här ärendet stämmer” eller ”förslaget behöver mer arbete”, men det är så projektet går framåt. Tillsammans gör Djangos många medverkande större skillnad än någon enskild person. Vi kan inte göra det utan **dig**!"
+    },
+    "readback": {
+      "other": "Det kan vara skrämmande att uttrycka sin åsikt offentligt och säga ”det här ärendet är korrekt” eller ”förslaget behöver mer arbete”, men det är så projektet går framåt. Tillsammans gör Djangos många medverkande större skillnad än någon enskild person. Vi kan inte göra det utan **dig**!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:c2249cc4c6330e5b342f79548931a89f:l:sv",
+    "source": {
+      "other": "Be rigorous"
+    },
+    "old": {
+      "other": "Var rigorös"
+    },
+    "readback": {
+      "other": "Var noggrann"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:05ea9e9c6e4be7a0c770486cd83c3e56:l:sv",
+    "source": {
+      "other": "It's not always easy for your ticket or your patch to be reviewed quickly. This isn't personal. There are a lot of tickets and pull requests to get through."
+    },
+    "old": {
+      "other": "Det går inte alltid snabbt att få sitt ärende eller förslag granskat. Ta det inte personligt. Det finns många ärenden och pull requests att gå igenom."
+    },
+    "readback": {
+      "other": "Det går inte alltid snabbt att få sitt ärende eller förslag granskat. Ta det inte personligt. Det finns många ärenden och pull-förfrågningar att gå igenom."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:38bd19727f5b92df917da82908326aec:l:sv",
+    "source": {
+      "other": "Keeping your patch up to date is important. Review the ticket on Trac to ensure that the *Needs tests*, *Needs documentation*, and *Patch needs improvement* flags are unchecked once you've addressed all review comments."
+    },
+    "old": {
+      "other": "Håll ditt förslag uppdaterat. När du har åtgärdat alla granskningskommentarer bör du kontrollera att flaggorna *Needs tests*, *Needs documentation* och *Patch needs improvement* är avmarkerade i Trac."
+    },
+    "readback": {
+      "other": "Håll ditt förslag uppdaterat. När du har åtgärdat alla granskningskommentarer bör du kontrollera att flaggorna *Needs tests*, *Needs documentation* och *Patch needs improvement* är avmarkerade i Trac."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:4334206b1c5dbb4508ae3d4536ba0fc1:l:sv",
+    "source": {
+      "other": "Fork the repository on GitHub, clone your fork to your machine, and configure a remote reference to Django's upstream repository:"
+    },
+    "old": {
+      "other": "Forka kodförrådet på GitHub, klona din fork till din dator och konfigurera en fjärrreferens till Djangos uppströmskodförråd:"
+    },
+    "readback": {
+      "other": "Skapa en fork av kodförrådet på GitHub, klona den till din dator och lägg till en fjärrreferens till Djangos ursprungliga kodförråd:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:acbab0eb19cfaf24ccf67e1878874f24:l:sv",
+    "source": {
+      "other": "If you are not using a Unix-like system, see the :ref:`platform-specific instructions <intro-contributing-install-local-copy>`."
+    },
+    "old": {
+      "other": "Om du inte använder ett Unix-liknande system, se de :ref:`plattformspecifika instruktionerna <intro-contributing-install-local-copy>`."
+    },
+    "readback": {
+      "other": "Om du inte använder ett Unix-liknande system kan du läsa de :ref:`plattformspecifika instruktionerna <intro-contributing-install-local-copy>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:e70e43e6b9502716781da93f01b7d1bd:l:sv",
+    "source": {
+      "other": "When looking over tickets, it's a good idea to keep your search to `accepted tickets created in the last five years`_. Older tickets are old for a reason: they are usually still open because they are hard, contentious, or both. You're welcome to try one, but expect it to require a high degree of perseverance."
+    },
+    "old": {
+      "other": "När du går igenom ärenden är det en god idé att begränsa sökningen till `accepterade ärenden som skapats de senaste fem åren`_. Äldre ärenden är gamla av en anledning: de är oftast fortfarande öppna eftersom de är svåra, omstridda eller både och. Du får gärna försöka med ett, men räkna med att det kräver stor uthållighet."
+    },
+    "readback": {
+      "other": "När du går igenom ärenden är det en god idé att begränsa sökningen till `accepterade ärenden som skapats de senaste fem åren`_. Äldre ärenden är oftast fortfarande öppna eftersom de är svåra, omstridda eller båda delarna. Du får gärna försöka med ett, men räkna med att det kräver stor uthållighet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:02805d6e4f8ebad1a14df2f55b394349:l:sv",
+    "source": {
+      "other": "The vulture method is the process of looking for accepted tickets that haven't been touched in six months or longer. The ideal ticket has a PR linked to it that has a code review with explicit requests for changes and the author has not responded in at least six months on the PR and on the ticket. Before taking one over, leave a comment on both the ticket and the PR letting the author know that you are continuing their work."
+    },
+    "old": {
+      "other": "Metoden går ut på att leta efter godkända ärenden som ingen arbetat med på minst sex månader. Helst finns en länkad PR med en kodgranskning som uttryckligen begär ändringar, och författaren har inte svarat på minst sex månader, vare sig i PR:en eller ärendet. Innan du tar över bör du kommentera på båda ställena och meddela författaren att du fortsätter arbetet."
+    },
+    "readback": {
+      "other": "Metoden går ut på att leta efter godkända ärenden som ingen arbetat med på minst sex månader. Helst finns en länkad PR med en kodgranskning som uttryckligen begär ändringar, och författaren har inte svarat på minst sex månader, vare sig i PR:n eller i ärendet. Innan du tar över bör du kommentera på båda ställena och meddela författaren att du fortsätter arbetet."
+    }
   }
 ]
