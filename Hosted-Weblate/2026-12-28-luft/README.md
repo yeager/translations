@@ -203,3 +203,5 @@ Easels katalog har jämförts rad för rad. Blandningslägena Raster och Efterbe
 Mailmans huvudvy, skrivvy, inställningar och skrivbordstexter har jämförts med engelskan. Bland annat förtydligades avsändargranskning och meddelandehantering. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Barometers katalog har jämförts rad för rad. Processrelationer, prioritet och löstagbara diskar har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Keyboards texter har jämförts rad för rad, inklusive döda tangenter och inmatningsregler. Tangentnamn och instruktioner har förtydligats. Se qa/manual-review.tsv.
