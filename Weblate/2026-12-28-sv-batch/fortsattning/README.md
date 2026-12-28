@@ -6,7 +6,7 @@ Gameplane är undantaget. Den överordnade mappen innehåller ursprunglig invent
 
 Abstract Play backend, Meadowboards fyra aktiverade komponenter, fem CurveMole-insticksmoduler och CurveMoles gettext-katalog är översatta enligt Weblate. CurveMoles Qt-katalog är delvis översatt. Övriga komponenter har varierande återstående arbete.
 
-Gettext-katalogen har 2 153 av 2 153 översatta poster och noll lokala l10n-lint-fel. Weblate rapporterade 39 poster med kontroller, främst oförändrade facknamn och matematiska uttryck. Se core-weblate-checks.json. Qt-katalogens 175 manuellt sammanställda poster kompilerades med lrelease6. Nio pluralposter rättades efter återläsning och kontrollerades på Weblate.
+Gettext-katalogen har 2 153 av 2 153 översatta poster och noll lokala l10n-lint-fel. Samtliga 2 153 poster återlästes från Weblate utan skillnader mot den lokala katalogen. Weblate rapporterade 39 poster med kontroller, främst oförändrade facknamn och matematiska uttryck. Se core-weblate-checks.json. Qt-katalogen hade 242 av 2 150 översatta poster vid inventeringen. De 175 posterna i den manuella delkatalogen kompilerades med lrelease6. Nio pluralposter rättades efter återläsning och kontrollerades på Weblate.
 
 ## Weblate vid senaste inventering
 
