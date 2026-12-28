@@ -211,3 +211,5 @@ Disks, partitionsredigeraren och systemdialogerna har jämförts rad för rad. S
 Convertibles 186 poster har jämförts rad för rad. Kodarstöd, filstorlek och hantering av text från höger till vänster har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Konton och skrivbordsinställningar har jämförts rad för rad. Bland annat har appnamnet Disks och beskrivningarna av fönsterlayouter justerats. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Systeminställningarnas återstående poster har jämförts med engelskan. Beskrivningar av nattliga byggen och ominstallationsliknande start har förtydligats. Se qa/manual-review.tsv.
