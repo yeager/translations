@@ -39108,18 +39108,6 @@
     }
   },
   {
-    "id": "o:django:p:django-docs:r:releases:s:8aebd708c614f633cbcd55faec8c6ada:l:sv",
-    "source": {
-      "other": "However, a handful of features *have* changed in ways that, for some users, will be backwards-incompatible. The big changes are:"
-    },
-    "old": {
-      "other": "En handfull funktioner *har* dock ändrats på sätt som för vissa användare kommer att vara bakåtinkompatibla. De stora förändringarna är:"
-    },
-    "readback": {
-      "other": "En handfull funktioner *har* dock ändrats på sätt som för vissa användare kommer att vara bakåtinkompatibla. De största ändringarna är"
-    }
-  },
-  {
     "id": "o:django:p:django-docs:r:releases:s:848ee7dee9a933bef4a019468c742e99:l:sv",
     "source": {
       "other": "While not a new feature, it's important to note that Django 1.2 introduces the first shift in our Python compatibility policy since Django's initial public debut. Previous Django releases were tested and supported on 2.x Python versions from 2.3 up; Django 1.2, however, drops official support for Python 2.3. As such, the minimum Python version required for Django is now 2.4, and Django is tested and supported on Python 2.4, 2.5 and 2.6, and will be supported on the as-yet-unreleased Python 2.7."
@@ -39141,6 +39129,594 @@
     },
     "readback": {
       "other": "Denna ändring bör endast påverka ett litet antal Django-användare, eftersom de flesta operativsystemsleverantörer i dag levererar Python 2.4 eller senare som standardversion. Om du fortfarande använder Python 2.3 måste du dock hålla dig till Django 1.1 tills du kan uppgradera. Enligt :doc:`vår policy för stöd </internals/release-process>` kommer Django 1.1 att fortsätta få säkerhetsuppdateringar fram till utgivningen av Django 1.3."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8aebd708c614f633cbcd55faec8c6ada:l:sv",
+    "source": {
+      "other": "However, a handful of features *have* changed in ways that, for some users, will be backwards-incompatible. The big changes are:"
+    },
+    "old": {
+      "other": "En handfull funktioner *har* dock ändrats på sätt som för vissa användare kommer att vara bakåtinkompatibla. De största ändringarna är"
+    },
+    "readback": {
+      "other": "En handfull funktioner *har* dock ändrats på sätt som för vissa användare kommer att vara bakåtinkompatibla. De största ändringarna är följande:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6fe98be7384d004d6c7f36ffa3d345b4:l:sv",
+    "source": {
+      "other": "Model validation"
+    },
+    "old": {
+      "other": "Validering av modell"
+    },
+    "readback": {
+      "other": "Modellvalidering"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8ccc47bfdb3e3316cb5d787cd032f507:l:sv",
+    "source": {
+      "other": "A foundation for specifying permissions at the per-object level has been added. Although there is no implementation of this in core, a custom authentication backend can provide this implementation and it will be used by :class:`django.contrib.auth.models.User`. See the :doc:`authentication docs </topics/auth/index>` for more information."
+    },
+    "old": {
+      "other": "En grund för att specificera behörigheter på objektnivå har lagts till. Även om det inte finns någon implementering av detta i kärnan, kan en anpassad autentiseringsbackend tillhandahålla denna implementering och den kommer att användas av :class:`django.contrib.auth.models.User`. Se :doc:`authentication docs </topics/auth/index>` för mer information."
+    },
+    "readback": {
+      "other": "En grund för att ange behörigheter på objektnivå har lagts till. Även om detta inte är implementerat i kärnan kan en egen autentiseringsmodul tillhandahålla en implementering som används av :class:`django.contrib.auth.models.User`. Se :doc:`dokumentationen om autentisering </topics/auth/index>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2228d0f1794a0b05aa7401d696c0e692:l:sv",
+    "source": {
+      "other": "If you provide a custom auth backend with ``supports_anonymous_user`` set to ``True``, AnonymousUser will check the backend for permissions, just like User already did. This is useful for centralizing permission handling - apps can always delegate the question of whether something is allowed or not to the authorization/authentication backend. See the :doc:`authentication docs </topics/auth/index>` for more details."
+    },
+    "old": {
+      "other": "Om du tillhandahåller en egen autentiseringsbackend med ``supports_anonymous_user`` angiven till ``True`` kontrollerar AnonymousUser backenden för behörigheter, precis som User redan gjorde. Detta är användbart för att centralisera behörighetshantering – appar kan alltid delegera frågan om något är tillåtet eller inte till auktoriserings-/autentiseringsbackenden. Mer information finns i :doc:`autentiseringsdokumentationen </topics/auth/index>`."
+    },
+    "readback": {
+      "other": "Om du tillhandahåller en egen autentiseringsmodul med ``supports_anonymous_user`` satt till ``True`` kontrollerar AnonymousUser modulens behörigheter på samma sätt som User redan gjorde. Det underlättar centraliserad behörighetshantering. Appar kan alltid överlåta frågan om något är tillåtet till auktoriserings- eller autentiseringsmodulen. Se :doc:`dokumentationen om autentisering </topics/auth/index>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1a251385c9662c4eec331667cd90281:l:sv",
+    "source": {
+      "other": "Email backends"
+    },
+    "old": {
+      "other": "Backend för e-post"
+    },
+    "readback": {
+      "other": "E-postmoduler"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f1c66be61f470123c0952f54f94646cd:l:sv",
+    "source": {
+      "other": "In previous versions of Django, every time you rendered a template, it would be reloaded from disk. In Django 1.2, you can use a :ref:`cached template loader <template-loaders>` to load templates once, then cache the result for every subsequent render. This can lead to a significant performance improvement if your templates are broken into lots of smaller subtemplates (using the ``{% extends %}`` or ``{% include %}`` tags)."
+    },
+    "old": {
+      "other": "I tidigare versioner av Django laddades en mall på nytt från disken varje gång du renderade den. I Django 1.2 kan du använda en :ref:`cachad malladdare <template-loaders>` för att ladda mallar en gång och sedan cacha resultatet för varje efterföljande rendering. Det kan förbättra prestandan avsevärt om mallarna är uppdelade i många mindre undermallar med taggarna ``{% extends %}`` eller ``{% include %}``."
+    },
+    "readback": {
+      "other": "I tidigare versioner av Django laddades en mall på nytt från disken varje gång du renderade den. I Django 1.2 kan du använda en :ref:`malladdare med cache <template-loaders>` för att ladda mallar en gång och sedan cachelagra resultatet för varje efterföljande rendering. Det kan förbättra prestandan avsevärt om mallarna är uppdelade i många mindre undermallar med taggarna ``{% extends %}`` eller ``{% include %}``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:55f7f80fb3e35090633e47d3f761603f:l:sv",
+    "source": {
+      "other": "Fixtures can now refer to remote objects using :ref:`topics-serialization-natural-keys`. This lookup scheme is an alternative to the normal primary-key based object references in a fixture, improving readability and resolving problems referring to objects whose primary key value may not be predictable or known."
+    },
+    "old": {
+      "other": "Fixturer kan nu referera till fjärrobjekt med hjälp av :ref:`topics-serialization-natural-keys`. Denna uppslagsmetod är ett alternativ till vanliga objektreferenser baserade på primärnycklar i en fixtur. Den förbättrar läsbarheten och löser problem med att referera till objekt vars primärnyckelvärde kanske inte är förutsägbart eller känt."
+    },
+    "readback": {
+      "other": "Fixturer kan nu referera till fjärrobjekt med hjälp av :ref:`topics-serialization-natural-keys`. Denna uppslagsmetod är ett alternativ till vanliga objektreferenser baserade på primärnycklar i en fixtur. Den förbättrar läsbarheten och löser problem med att referera till objekt vars primärnyckelvärde kanske inte är förutsägbart eller känt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d16d6681d367eb0ba6647b760af45c7f:l:sv",
+    "source": {
+      "other": "Django's :doc:`internationalization framework </topics/i18n/index>` has been expanded with locale-aware formatting and form processing. That means, if enabled, dates and numbers on templates will be displayed using the format specified for the current locale. Django will also use localized formats when parsing data in forms. See :doc:`/topics/i18n/formatting` for more details."
+    },
+    "old": {
+      "other": "Djangos :doc:`internationaliseringsramverk </topics/i18n/index>` har utökats med formatering och formulärhantering som tar hänsyn till språk- och regioninställningar. Om funktionen är aktiverad visas datum och tal i mallar enligt formatet för den aktuella lokalen. Django använder också lokaliserade format när formulärdata tolkas. Se :doc:`/topics/i18n/formatting` för mer information."
+    },
+    "readback": {
+      "other": "Djangos :doc:`internationaliseringsramverk </topics/i18n/index>` har utökats med formatering och formulärhantering som tar hänsyn till språk- och regioninställningar. Om funktionen är aktiverad visas datum och tal i mallar enligt formatet för den aktuella språk- och regioninställningen. Django använder också lokaliserade format när formulärdata tolkas. Se :doc:`/topics/i18n/formatting` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c471be935df8a0e8f8be997256505f4:l:sv",
+    "source": {
+      "other": "You can now use a :envvar:`DJANGO_COLORS` environment variable to modify or disable the colors used by ``django-admin.py`` to provide :ref:`syntax highlighting <syntax-coloring>`."
+    },
+    "old": {
+      "other": "Du kan nu använda en :envvar:`DJANGO_COLORS` miljövariabel för att ändra eller inaktivera de färger som används av ``django-admin.py`` för att tillhandahålla :ref:`syntaxmarkering <syntax-coloring>`."
+    },
+    "readback": {
+      "other": "Du kan nu använda miljövariabeln :envvar:`DJANGO_COLORS` för att ändra eller inaktivera de färger som ``django-admin.py`` använder för :ref:`syntaxmarkering <syntax-coloring>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0f568a5e1f0029377f56e14cf45662ea:l:sv",
+    "source": {
+      "other": ":doc:`Syndication feeds </ref/contrib/syndication>` can now be used directly as views in your :doc:`URLconf </topics/http/urls>`. This means that you can maintain complete control over the URL structure of your feeds. Like any other view, feeds views are passed a ``request`` object, so you can do anything you would normally do with a view, like user based access control, or making a feed a named URL."
+    },
+    "old": {
+      "other": ":doc:`Syndikeringsflöden </ref/contrib/syndication>` kan nu användas direkt som vyer i din :doc:`URLconf </topics/http/urls>`. Det innebär att du kan behålla full kontroll över flödenas URL-struktur. Precis som andra vyer får flödesvyer ett ``request``-objekt, så du kan till exempel styra åtkomsten per användare eller ge ett flöde en namngiven URL."
+    },
+    "readback": {
+      "other": ":doc:`Syndikeringsflöden </ref/contrib/syndication>` kan nu användas direkt som vyer i din :doc:`URLconf </topics/http/urls>`. Det innebär att du kan ha full kontroll över flödenas URL-struktur. Precis som andra vyer får flödesvyer ett ``request``-objekt, så du kan till exempel styra åtkomsten per användare eller ge ett flöde en namngiven URL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4fb5e1a17858ca5ccb796abfe7a75326:l:sv",
+    "source": {
+      "other": "Support for 3D geometry fields was added, and may be enabled by setting the :attr:`~django.contrib.gis.db.models.GeometryField.dim` keyword to 3 in your :class:`~django.contrib.gis.db.models.GeometryField`. The :class:`~django.contrib.gis.db.models.Extent3D` aggregate and ``extent3d()`` ``GeoQuerySet`` method were added as a part of this feature."
+    },
+    "old": {
+      "other": "Stöd för 3D-geometrifält har lagts till och kan aktiveras genom att ange nyckelordet :attr:`~django.contrib.gis.db.models.GeometryField.dim` till 3 i din :class:`~django.contrib.gis.db.models.GeometryField`. Aggregatet :class:`~django.contrib.gis.db.models.Extent3D` och metoden ``extent3d()`` i ``GeoQuerySet`` ingår också i funktionen."
+    },
+    "readback": {
+      "other": "Stöd för 3D-geometrifält har lagts till och kan aktiveras genom att ange nyckelordsargumentet :attr:`~django.contrib.gis.db.models.GeometryField.dim` till 3 i din :class:`~django.contrib.gis.db.models.GeometryField`. Aggregatet :class:`~django.contrib.gis.db.models.Extent3D` och metoden ``extent3d()`` i ``GeoQuerySet`` ingår också i funktionen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3d958bb7ca27476070c4371188f0bf5e:l:sv",
+    "source": {
+      "other": "If a user has JavaScript enabled in their browser, the interface for inline objects in the admin now allows inline objects to be dynamically added and removed. Users without JavaScript-enabled browsers will see no change in the behavior of inline objects."
+    },
+    "old": {
+      "other": "Om användaren har aktiverat JavaScript i webbläsaren kan gränssnittet för inbäddade objekt i administrationsgränssnittet nu lägga till och ta bort objekt dynamiskt. För användare utan JavaScript ändras inte beteendet."
+    },
+    "readback": {
+      "other": "Om användaren har aktiverat JavaScript i webbläsaren går det nu att lägga till och ta bort inbäddade objekt dynamiskt i administrationsgränssnittet. För användare utan JavaScript ändras inte beteendet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:90732d6b5dff73008d425eda3d59a996:l:sv",
+    "source": {
+      "other": "The argument to the :ttag:`now` has gained two new format characters: ``c`` to specify that a datetime value should be formatted in ISO 8601 format, and ``u`` that allows output of the microseconds part of a datetime or time value."
+    },
+    "old": {
+      "other": "Argumentet till :ttag:`now` har fått två nya formattecken: ``c`` för att ange att ett datetime-värde ska formateras i ISO 8601-format, och ``u`` som tillåter utmatning av mikrosekunderna i ett datetime- eller tidsvärde."
+    },
+    "readback": {
+      "other": "Argumentet till :ttag:`now` har fått två nya formattecken. ``c`` anger att ett datum- och tidsvärde ska formateras enligt ISO 8601 och ``u`` gör det möjligt att visa mikrosekunddelen av ett datum- och tidsvärde eller ett tidsvärde."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:06afeecd626587b77a4895f917801fdc:l:sv",
+    "source": {
+      "other": "``CsrfViewMiddleware`` is included in ``MIDDLEWARE_CLASSES`` by default. This turns on CSRF protection by default, so views that accept POST requests need to be written to work with the middleware. Instructions on how to do this are found in the CSRF docs."
+    },
+    "old": {
+      "other": "``CsrfViewMiddleware`` ingår som standard i ``MIDDLEWARE_CLASSES``. Det aktiverar CSRF-skyddet som standard, så vyer som tar emot POST-begäranden måste fungera med mellanprogramvaran. Anvisningar finns i CSRF-dokumentationen."
+    },
+    "readback": {
+      "other": "``CsrfViewMiddleware`` ingår som standard i ``MIDDLEWARE_CLASSES``. Det aktiverar CSRF-skyddet som standard, så vyer som tar emot POST-begäranden måste fungera med mellanprogramvaran. Anvisningar finns i CSRF-dokumentationen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d267ca99aab41ca866edd584c068e6c6:l:sv",
+    "source": {
+      "other": "Prior to Django 1.2, a custom ``Field`` had the option of defining several functions to support conversion of Python values into database-compatible values. A custom field might look something like::"
+    },
+    "old": {
+      "other": "Före Django 1.2 hade ett anpassat ``Field`` möjlighet att definiera flera funktioner för att stödja konvertering av Python-värden till databaskompatibla värden. Ett anpassat fält kan se ut ungefär som::"
+    },
+    "readback": {
+      "other": "Före Django 1.2 kunde ett eget ``Field`` definiera flera funktioner för att stödja konvertering av Python-värden till databaskompatibla värden. Ett eget fält kunde se ut ungefär så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a747d35118916bf9c72987cab34d1844:l:sv",
+    "source": {
+      "other": "These changes are required to support multiple databases -- ``db_type`` and ``get_db_prep_*`` can no longer make any assumptions regarding the database for which it is preparing. The ``connection`` argument now provides the preparation methods with the specific connection for which the value is being prepared."
+    },
+    "old": {
+      "other": "Dessa ändringar krävs för att stödja flera databaser -- ``db_type`` och ``get_db_prep_*`` kan inte längre göra några antaganden om databasen som den förbereder för. Argumentet ``connection`` förser nu förberedelsemetoderna med den specifika anslutning som värdet förbereds för."
+    },
+    "readback": {
+      "other": "Dessa ändringar krävs för att stödja flera databaser. ``db_type`` och ``get_db_prep_*`` kan inte längre göra antaganden om vilken databas värdet förbereds för. Argumentet ``connection`` ger nu förberedelsemetoderna den specifika anslutning som värdet förbereds för."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b1907eaa85a42d4a1898c3e5dc74d3e2:l:sv",
+    "source": {
+      "other": "This is because each rendering of the :ttag:`include` tag is an independent rendering. When the :ttag:`cycle` tag was not thread safe, the state of the :ttag:`cycle` tag would leak between multiple renderings of the same :ttag:`include`. Now that the :ttag:`cycle` tag is thread safe, this leakage no longer occurs."
+    },
+    "old": {
+      "other": "Detta beror på att varje rendering av :ttag:`include`-taggen är en oberoende rendering. När taggen :ttag:`cycle` inte var trådsäker kunde tillståndet för taggen :ttag:`cycle` läcka mellan flera renderingar av samma tagg :ttag:`include`. Nu när :ttag:`cycle`-taggen är trådsäker sker inte längre detta läckage."
+    },
+    "readback": {
+      "other": "Det beror på att varje rendering av taggen :ttag:`include` är oberoende. När taggen :ttag:`cycle` inte var trådsäker kunde dess tillstånd läcka mellan flera renderingar av samma :ttag:`include`-tagg. Nu när :ttag:`cycle`-taggen är trådsäker sker inte längre detta läckage."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f475c8a8aa9e5d67aeae3aeecdaf637d:l:sv",
+    "source": {
+      "other": "In Django 1.1 and earlier, it handled introspection in a non-standard way, depending on wrapped objects implementing a public method named ``get_all_members()``. Since this could easily lead to name clashes, it has been changed to use the standard Python introspection method, involving ``__members__`` and ``__dir__()``."
+    },
+    "old": {
+      "other": "I Django 1.1 och tidigare hanterade den introspektion på ett icke-standardiserat sätt genom att förutsätta att omslutna objekt implementerade en offentlig metod med namnet ``get_all_members()``. Eftersom det lätt kunde leda till namnkrockar använder den nu Pythons vanliga introspektion med ``__members__`` och ``__dir__()``."
+    },
+    "readback": {
+      "other": "I Django 1.1 och tidigare hanterade den introspektion på ett icke-standardiserat sätt genom att förutsätta att omslutna objekt implementerade en offentlig metod med namnet ``get_all_members()``. Eftersom det lätt kunde leda till namnkrockar använder den nu Pythons vanliga introspektion med ``__members__`` och ``__dir__()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:559f4a224b50acd727ca527ef829c011:l:sv",
+    "source": {
+      "other": "First, if your class does not have special requirements for introspection (i.e., you have not implemented ``__getattr__()`` or other methods that allow for attributes not discoverable by normal mechanisms), you can simply remove the ``get_all_members()`` method. The default implementation on ``LazyObject`` will do the right thing."
+    },
+    "old": {
+      "other": "För det första, om din klass inte har några speciella krav på introspektion (dvs. du har inte implementerat ``__getattr__()`` eller andra metoder som möjliggör attribut som inte kan upptäckas genom normala mekanismer), kan du helt enkelt ta bort ``get_all_members()``-metoden. Standardimplementeringen på ``LazyObject`` kommer att göra det rätta."
+    },
+    "readback": {
+      "other": "Om din klass inte har några särskilda krav på introspektion (dvs. du har inte implementerat ``__getattr__()`` eller andra metoder som gör attribut tillgängliga som inte kan upptäckas på vanligt sätt), kan du helt enkelt ta bort metoden ``get_all_members()``. Standardimplementeringen i ``LazyObject`` hanterar då detta."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f005852feedaa419f344e4bc9f5773f:l:sv",
+    "source": {
+      "other": "If you have more complex requirements for introspection, first rename the ``get_all_members()`` method to ``__dir__()``. This is the standard introspection method for Python 2.6 and above. If you require support for Python versions earlier than 2.6, add the following code to the class::"
+    },
+    "old": {
+      "other": "Om du har mer komplexa krav på introspektion, byt först namn på metoden ``get_all_members()`` till ``__dir__()``. Detta är standardmetoden för introspektion i Python 2.6 och senare. Om du behöver stöd för tidigare Python-versioner lägger du till följande kod i klassen::"
+    },
+    "readback": {
+      "other": "Om du har mer komplexa krav på introspektion, byt först namn på metoden ``get_all_members()`` till ``__dir__()``. Detta är standardmetoden för introspektion i Python 2.6 och senare. Om du behöver stöd för tidigare Python-versioner lägger du till följande kod i klassen::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fb87a9ce18eb275550a42fd76a88080d:l:sv",
+    "source": {
+      "other": "The exit status code of the test runners (``tests/runtests.py`` and ``python manage.py test``) no longer represents the number of failed tests, because a failure of 256 or more tests resulted in a wrong exit status code. The exit status code for the test runner is now 0 for success (no failing tests) and 1 for any number of test failures. If needed, the number of test failures can be found at the end of the test runner's output."
+    },
+    "old": {
+      "other": "Slutstatuskoden för testkörarna (``tests/runtests.py`` och ``python manage.py test``) representerar inte längre antalet misslyckade tester, eftersom 256 eller fler misslyckade tester gav en felaktig slutstatuskod. Slutstatuskoden är nu 0 vid framgång (inga misslyckade tester) och 1 vid valfritt antal testfel. Vid behov finns antalet testfel i slutet av testkörarens utdata."
+    },
+    "readback": {
+      "other": "Avslutningskoden för testkörarna (``tests/runtests.py`` och ``python manage.py test``) motsvarar inte längre antalet misslyckade tester, eftersom 256 eller fler misslyckade tester gav en felaktig kod. Koden är nu 0 vid framgång och 1 vid ett eller flera misslyckade tester. Vid behov finns antalet misslyckade tester i slutet av testkörarens utdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d4144b3c5654b70113e8a24b215410c3:l:sv",
+    "source": {
+      "other": "Changes to the interpretation of ``max_num`` in FormSets"
+    },
+    "old": {
+      "other": "Ändringar i tolkningen av ``max_num`` i FormSets"
+    },
+    "readback": {
+      "other": "Ändringar i tolkningen av ``max_num`` i formuläruppsättningar"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc3d6a30257fb39de563c6c95aeb0523:l:sv",
+    "source": {
+      "other": "As part of enhancements made to the handling of FormSets, the default value and interpretation of the ``max_num`` parameter to the :ref:`django.forms.formsets.formset_factory() <formsets-max-num>` and :ref:`django.forms.models.modelformset_factory() <model-formsets-max-num>` functions has changed slightly. This change also affects the way the :attr:`~django.contrib.admin.InlineModelAdmin.max_num` argument is used for inline admin objects."
+    },
+    "old": {
+      "other": "Som en del av förbättringarna i hanteringen av FormSets har standardvärdet och tolkningen av parametern ``max_num`` i funktionerna :ref:`django.forms.formsets.formset_factory() <formsets-max-num>` och :ref:`django.forms.models.modelformset_factory() <model-formsets-max-num>` ändrats något. Denna ändring påverkar också hur argumentet :attr:`~django.contrib.admin.InlineModelAdmin.max_num` används för inline admin-objekt."
+    },
+    "readback": {
+      "other": "Som en del av förbättringarna i hanteringen av formuläruppsättningar har standardvärdet och tolkningen av parametern ``max_num`` i funktionerna :ref:`django.forms.formsets.formset_factory() <formsets-max-num>` och :ref:`django.forms.models.modelformset_factory() <model-formsets-max-num>` ändrats något. Ändringen påverkar också hur argumentet :attr:`~django.contrib.admin.InlineModelAdmin.max_num` används för inbäddade objekt i administrationsgränssnittet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:277fcd6f078d1d91288652dd9f8af960:l:sv",
+    "source": {
+      "other": ":ref:`1.2-js-assisted-inlines`"
+    },
+    "old": {
+      "other": ":ref:`JavaScript-stödda inbäddade formulär <1.2-js-assisted-inlines>`"
+    },
+    "readback": {
+      "other": ":ref:`JavaScript-stödda inbäddade formulär <1.2-js-assisted-inlines>`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0d9cfc51a18a32bedf9e799b0cbe0400:l:sv",
+    "source": {
+      "other": "In Django 1.3, these warnings will become a ``DeprecationWarning``, which is *not* silent. In Django 1.4 support for these features will be removed entirely."
+    },
+    "old": {
+      "other": "I Django 1.3 kommer dessa varningar att bli en ``DeprecationWarning``, som *inte* är tyst. I Django 1.4 kommer stödet för dessa funktioner att tas bort helt och hållet."
+    },
+    "readback": {
+      "other": "I Django 1.3 blir dessa varningar en ``DeprecationWarning``, som *inte* är tyst. I Django 1.4 tas stödet för dessa funktioner bort helt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2b7aa239ec75694453c0bea786afed51:l:sv",
+    "source": {
+      "other": "For more details, see the documentation :doc:`Django's release process </internals/release-process>` and our :doc:`deprecation timeline </internals/deprecation>`.`"
+    },
+    "old": {
+      "other": "För mer information, se dokumentationen :doc:`Djangos releaseprocess </internals/release-process>` och vår :doc:`deprecation tidslinje </internals/deprecation>`.`"
+    },
+    "readback": {
+      "other": "Se dokumentationen om :doc:`Djangos utgivningsprocess </internals/release-process>` och vår :doc:`tidsplan för utfasning </internals/deprecation>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:160c2e80bbf6bd7472a5400c301dfb5a:l:sv",
+    "source": {
+      "other": "Any existing Django settings file will continue to work as expected until Django 1.4. Until then, old-style database settings will be automatically translated to the new-style format."
+    },
+    "old": {
+      "other": "Alla befintliga Django-inställningsfiler fortsätter fungera som förväntat fram till Django 1.4. Fram till dess översätts databasinställningar i det gamla formatet automatiskt till det nya."
+    },
+    "readback": {
+      "other": "Alla befintliga Django-inställningsfiler fortsätter att fungera som förväntat fram till Django 1.4. Fram till dess översätts databasinställningar i det gamla formatet automatiskt till det nya."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7cb4667d8e8aacec618a97c68d40b7e8:l:sv",
+    "source": {
+      "other": "Old setting"
+    },
+    "old": {
+      "other": "Gammal inställning"
+    },
+    "readback": {
+      "other": "Gammal inställning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c3a5a37eda7182599ca322b9b3ca0c08:l:sv",
+    "source": {
+      "other": "New Setting"
+    },
+    "old": {
+      "other": "Ny inställning"
+    },
+    "readback": {
+      "other": "Ny inställning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:827937a2c9cbc68a094d9b422ae35383:l:sv",
+    "source": {
+      "other": "These changes are also required if you have manually created a database connection using ``DatabaseWrapper()`` from your database backend of choice."
+    },
+    "old": {
+      "other": "Dessa ändringar krävs också om du manuellt har skapat en databasanslutning med hjälp av ``DatabaseWrapper()`` från din valda databasbackend."
+    },
+    "readback": {
+      "other": "Dessa ändringar krävs också om du manuellt har skapat en databasanslutning med hjälp av ``DatabaseWrapper()`` från den databasmodul du har valt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ba22dc064dbe35c5421e4246414eab04:l:sv",
+    "source": {
+      "other": "``postgresql`` database backend"
+    },
+    "old": {
+      "other": "Databasbackend för ``postgresql``"
+    },
+    "readback": {
+      "other": "Databasmodul för ``postgresql``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b89bf6580f2f25489e341ed91385f5bb:l:sv",
+    "source": {
+      "other": "If you are currently using the ``postgresql`` backend, you should migrate to using the ``postgresql_psycopg2`` backend. To update your code, install the ``psycopg2`` library and change the :setting:`ENGINE <DATABASE-ENGINE>` setting to use ``django.db.backends.postgresql_psycopg2``."
+    },
+    "old": {
+      "other": "Om du använder modulen ``postgresql`` bör du gå över till ``postgresql_psycopg2``. Installera biblioteket ``psycopg2`` och ändra inställningen :setting:`ENGINE <DATABASE-ENGINE>` till ``django.db.backends.postgresql_psycopg2`` för att uppdatera koden."
+    },
+    "readback": {
+      "other": "Om du använder modulen ``postgresql`` bör du gå över till ``postgresql_psycopg2``. Installera biblioteket ``psycopg2`` och ändra inställningen :setting:`ENGINE <DATABASE-ENGINE>` till ``django.db.backends.postgresql_psycopg2`` för att uppdatera koden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e6ba36349c5815c7737280ab8efde289:l:sv",
+    "source": {
+      "other": "The ``SMTPConnection`` class has been deprecated in favor of a generic email backend API. Old code that explicitly instantiated an instance of an SMTPConnection::"
+    },
+    "old": {
+      "other": "Klassen ``SMTPConnection`` har fasats ut till förmån för ett generellt API för e-postmoduler. Äldre kod som uttryckligen skapade en instans av SMTPConnection::"
+    },
+    "readback": {
+      "other": "Klassen ``SMTPConnection`` har fasats ut till förmån för ett generellt API för e-postmoduler. Äldre kod som uttryckligen skapade en instans av ``SMTPConnection``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:18b4d6854b6569371280f50ca3e1fe2f:l:sv",
+    "source": {
+      "other": "If your call to construct an instance of ``SMTPConnection`` required additional arguments, those arguments can be passed to the :func:`~django.core.mail.get_connection` call::"
+    },
+    "old": {
+      "other": "Om anropet som skapade en instans av ``SMTPConnection`` krävde ytterligare argument kan de skickas till anropet av :func:`~django.core.mail.get_connection`::"
+    },
+    "readback": {
+      "other": "Om anropet som skapade en instans av ``SMTPConnection`` krävde ytterligare argument kan de skickas till anropet av :func:`~django.core.mail.get_connection`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a5a7eaf130cca6b1846e8253c8b2a308:l:sv",
+    "source": {
+      "other": "``django.utils.translation.get_date_formats()`` and ``django.utils.translation.get_partial_date_formats()`` have been deprecated in favor of the appropriate calls to ``django.utils.formats.get_format()``, which is locale-aware when ``USE_L10N`` is set to ``True``, and falls back to default settings if set to ``False``."
+    },
+    "old": {
+      "other": "``django.utils.translation.get_date_formats()`` och ``django.utils.translation.get_partial_date_formats()`` har fasats ut till förmån för anrop till ``django.utils.formats.get_format()``. Funktionen tar hänsyn till lokalen när ``USE_L10N`` är ``True`` och använder standardinställningarna när värdet är ``False``."
+    },
+    "readback": {
+      "other": "``django.utils.translation.get_date_formats()`` och ``django.utils.translation.get_partial_date_formats()`` har fasats ut till förmån för lämpliga anrop till ``django.utils.formats.get_format()``. Funktionen tar hänsyn till språk- och regioninställningen när ``USE_L10N`` är ``True`` och använder standardinställningarna när värdet är ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8485ad0f99e386454b5f2903453353de:l:sv",
+    "source": {
+      "other": "Up to version 1.1 Django used technical message IDs to provide localizers the possibility to translate date and time formats. They were translatable :term:`translation strings <translation string>` that could be recognized because they were all upper case (for example :setting:`DATETIME_FORMAT`, :setting:`DATE_FORMAT`, :setting:`TIME_FORMAT`). They have been deprecated in favor of the new :doc:`/topics/i18n/formatting` infrastructure that allows localizers to specify that information in a ``formats.py`` file in the corresponding ``django/conf/locale/<locale name>/`` directory."
+    },
+    "old": {
+      "other": "Fram till version 1.1 använde Django tekniska meddelande-ID:n för att ge översättare möjlighet att översätta datum- och tidsformat. De var översättningsbara :term:`strängar <translation string>` som kändes igen på att de skrevs med enbart versaler, till exempel :setting:`DATETIME_FORMAT`, :setting:`DATE_FORMAT`, :setting:`TIME_FORMAT`. De har fasats ut till förmån för den nya infrastrukturen för :doc:`/topics/i18n/formatting`, där översättare kan ange informationen i en ``formats.py``-fil i motsvarande ``django/conf/locale/<locale name>/``-katalog."
+    },
+    "readback": {
+      "other": "Fram till version 1.1 använde Django tekniska meddelande-ID:n för att ge översättare möjlighet att översätta datum- och tidsformat. De var översättningsbara :term:`strängar <translation string>` som kändes igen på att de skrevs med enbart versaler, till exempel :setting:`DATETIME_FORMAT`, :setting:`DATE_FORMAT`, :setting:`TIME_FORMAT`. De har fasats ut till förmån för den nya infrastrukturen för :doc:`/topics/i18n/formatting`, där översättare kan ange informationen i en ``formats.py``-fil i motsvarande ``django/conf/locale/<locale name>/``-katalog."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:55f831bcee80e961e2f648250f244421:l:sv",
+    "source": {
+      "other": "To allow support for multiple databases, the GeoDjango database internals were changed substantially. The largest backwards-incompatible change is that the module ``django.contrib.gis.db.backend`` was renamed to :mod:`django.contrib.gis.db.backends`, where the full-fledged :ref:`spatial database backends <spatial-backends>` now exist. The following sections provide information on the most-popular APIs that were affected by these changes."
+    },
+    "old": {
+      "other": "För att stödja flera databaser ändrades GeoDjangos interna databashantering väsentligt. Den största bakåtinkompatibla ändringen är att modulen ``django.contrib.gis.db.backend`` döptes om till :mod:`django.contrib.gis.db.backends`, där de fullständiga :ref:`modulerna för rumsliga databaser <spatial-backends>` nu finns. Följande avsnitt beskriver de vanligaste API:erna som påverkades."
+    },
+    "readback": {
+      "other": "För att stödja flera databaser ändrades GeoDjangos interna databashantering väsentligt. Den största bakåtinkompatibla ändringen är att modulen ``django.contrib.gis.db.backend`` fick namnet :mod:`django.contrib.gis.db.backends`, där de fullständiga :ref:`modulerna för rumsliga databaser <spatial-backends>` nu finns. Följande avsnitt beskriver de vanligaste API:erna som påverkades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bbce9bbb3a7c3cf423931d460eb11b68:l:sv",
+    "source": {
+      "other": "``SpatialRefSys`` and ``GeometryColumns`` models"
+    },
+    "old": {
+      "other": "modellerna ``SpatialRefSys`` och ``GeometryColumns``"
+    },
+    "readback": {
+      "other": "Modellerna ``SpatialRefSys`` och ``GeometryColumns``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:258f509daaa55bfe32a2eaccba20991a:l:sv",
+    "source": {
+      "other": "While these aliases are still provided, they are only for the *default* database connection and exist only if the default connection is using a supported spatial database backend."
+    },
+    "old": {
+      "other": "Dessa alias tillhandahålls fortfarande, men de gäller endast för *standard*-databasanslutningen och existerar endast om standardanslutningen använder en spatial databasbackend som stöds."
+    },
+    "readback": {
+      "other": "Dessa alias finns fortfarande, men gäller endast för *standardanslutningen* till databasen och finns bara om den anslutningen använder en rumslig databasmodul som stöds."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:40fa77f217fa5a0b1b48b8af30677a4b:l:sv",
+    "source": {
+      "other": "When using the models returned from the ``spatial_ref_sys()`` and ``geometry_columns()`` method, you'll still need to use the correct database alias when querying on the non-default connection. In other words, to ensure that the models in the example above use the correct database::"
+    },
+    "old": {
+      "other": "När du använder de modeller som returneras från metoderna ``spatial_ref_sys()`` och ``geometry_columns()`` måste du fortfarande använda rätt databasalias när du ställer frågor på anslutningen som inte är standard. Med andra ord, för att se till att modellerna i exemplet ovan använder rätt databas::"
+    },
+    "readback": {
+      "other": "När du använder modellerna som returneras av metoderna ``spatial_ref_sys()`` och ``geometry_columns()`` måste du fortfarande använda rätt databasalias vid frågor till en annan anslutning än standardanslutningen. För att modellerna i exemplet ovan ska använda rätt databas gör du alltså så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bed8353997872a20ad6b51e81b043c6:l:sv",
+    "source": {
+      "other": "In addition, the GeoDjango test suite is now included when :ref:`running the Django test suite <running-unit-tests>` with ``runtests.py`` and using :ref:`spatial database backends <spatial-backends>`."
+    },
+    "old": {
+      "other": "Dessutom ingår nu testsviten GeoDjango när man :ref:`kör Djangos testsvit <running-unit-tests>` med ``runtests.py`` och använder :ref:`spatial databasers backends <spatial-backends>`."
+    },
+    "readback": {
+      "other": "Dessutom ingår nu GeoDjangos testsvit när du :ref:`kör Djangos testsvit <running-unit-tests>` med ``runtests.py`` och använder :ref:`moduler för rumsliga databaser <spatial-backends>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:35849bb242ae5c8be0bd8eaa1a28ee08:l:sv",
+    "source": {
+      "other": "Django 1.2.5 release notes"
+    },
+    "old": {
+      "other": "Django 1.2.5 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.2.5"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2f68bc525e93c0a27339e04eca13115e:l:sv",
+    "source": {
+      "other": "With four exceptions, Django 1.2.5 maintains backwards compatibility with Django 1.2.4. It also contains a number of fixes and other improvements. Django 1.2.5 is a recommended upgrade for any development or deployment currently using or targeting Django 1.2."
+    },
+    "old": {
+      "other": "Med fyra undantag är Django 1.2.5 bakåtkompatibel med Django 1.2.4. Den innehåller också ett antal korrigeringar och andra förbättringar. Django 1.2.5 är en rekommenderad uppgradering för all utveckling eller distribution som för närvarande använder eller riktar in sig på Django 1.2."
+    },
+    "readback": {
+      "other": "Med fyra undantag är Django 1.2.5 bakåtkompatibel med Django 1.2.4. Den innehåller också ett antal rättningar och andra förbättringar. Django 1.2.5 rekommenderas som uppgradering för alla utvecklingsprojekt och driftsättningar som använder eller är avsedda för Django 1.2."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:69aa173707e7e6542539cb7f546aa7cc:l:sv",
+    "source": {
+      "other": "Django 1.2.4 introduced a method ``lookup_allowed`` on ``ModelAdmin``, to cope with a security issue (changeset :commit:`[15033] <85207a245bf09fdebe486b4c7bbcb65300f2a693>`). Although this method was never documented, it seems some people have overridden ``lookup_allowed``, especially to cope with regressions introduced by that changeset. While the method is still undocumented and not marked as stable, it may be helpful to know that the signature of this function has changed."
+    },
+    "old": {
+      "other": "Django 1.2.4 introducerade en metod ``lookup_allowed`` på ``ModelAdmin``, för att hantera ett säkerhetsproblem (changeset :commit:`[15033] <85207a245bf09fdebe486b4c7bbcb65300f2a693>`). Även om denna metod aldrig var dokumenterad, verkar det som om vissa människor har åsidosatt ``lookup_allowed``, speciellt för att klara av regressioner som introducerades av denna ändringssats. Även om metoden fortfarande är odokumenterad och inte markerad som stabil, kan det vara bra att veta att signaturen för denna funktion har ändrats."
+    },
+    "readback": {
+      "other": "Django 1.2.4 introducerade metoden ``lookup_allowed`` i ``ModelAdmin`` för att hantera ett säkerhetsproblem (ändringsuppsättning :commit:`[15033] <85207a245bf09fdebe486b4c7bbcb65300f2a693>`). Metoden dokumenterades aldrig, men vissa har tydligen åsidosatt ``lookup_allowed``, särskilt för att hantera regressioner som infördes med ändringen. Metoden är fortfarande odokumenterad och markerad som instabil, men det kan vara bra att känna till att dess signatur har ändrats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:20f52cea5af275548bc909c2b1d0f0a0:l:sv",
+    "source": {
+      "other": "This is the sixth bugfix/security release in the Django 1.2 series, fixing several security issues present in Django 1.2.5. Django 1.2.6 is a recommended upgrade for all users of any Django release in the 1.2.X series."
+    },
+    "old": {
+      "other": "Detta är den sjätte fel- och säkerhetsrättningsversionen i Django 1.2-serien. Den rättar flera säkerhetsproblem i Django 1.2.5. Django 1.2.6 är en rekommenderad uppgradering för alla som använder en version i serien 1.2.X."
+    },
+    "readback": {
+      "other": "Detta är den sjätte fel- och säkerhetsrättningsutgåvan i Django 1.2-serien. Den rättar flera säkerhetsproblem i Django 1.2.5. Django 1.2.6 rekommenderas som uppgradering för alla som använder en version i serien 1.2.X."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0d2e12c287cd1bb04b0636dd63eea5cf:l:sv",
+    "source": {
+      "other": "This is the seventh bugfix/security release in the Django 1.2 series. It replaces Django 1.2.6 due to problems with the 1.2.6 release tarball. Django 1.2.7 is a recommended upgrade for all users of any Django release in the 1.2.X series."
+    },
+    "old": {
+      "other": "Detta är den sjunde fel- och säkerhetsrättningsversionen i Django 1.2-serien. Den ersätter Django 1.2.6 på grund av problem med källkodsarkivet för 1.2.6. Django 1.2.7 är en rekommenderad uppgradering för alla som använder en version i serien 1.2.X."
+    },
+    "readback": {
+      "other": "Detta är den sjunde fel- och säkerhetsrättningsutgåvan i Django 1.2-serien. Den ersätter Django 1.2.6 på grund av problem med källkodsarkivet för 1.2.6. Django 1.2.7 rekommenderas som uppgradering för alla som använder en version i serien 1.2.X."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:53c5c2c25bb94f36a031e12806f0f174:l:sv",
+    "source": {
+      "other": "Django 1.3 continues to support Python 2.4, but will be the final Django release series to do so; beginning with Django 1.4, the minimum supported Python version will be 2.5. A document outlining our full timeline for deprecating Python 2.x and moving to Python 3.x will be published shortly after the release of Django 1.3."
+    },
+    "old": {
+      "other": "Django 1.3 fortsätter att stödja Python 2.4, men kommer att vara den sista Django-utgåveserien som gör det; från och med Django 1.4 kommer den minsta stödda Python-versionen att vara 2.5. Ett dokument som beskriver vår fullständiga tidslinje för utfasning av Python 2.x och övergång till Python 3.x kommer att publiceras strax efter lanseringen av Django 1.3."
+    },
+    "readback": {
+      "other": "Django 1.3 stöder fortfarande Python 2.4, men blir den sista Django-serien som gör det. Från och med Django 1.4 blir den lägsta Python-version som stöds 2.5. Ett dokument som beskriver hela tidsplanen för utfasning av Python 2.x och övergång till Python 3.x publiceras strax efter utgivningen av Django 1.3."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:51697b50c5aa366b8ef852cf266c42bb:l:sv",
+    "source": {
+      "other": "Analogs of all the old function-based generic views have been provided, along with a completely generic view base class that can be used as the basis for reusable applications that can be easily extended."
+    },
+    "old": {
+      "other": "Analoger till alla de gamla funktionsbaserade generiska vyerna har tagits fram, tillsammans med en helt generisk basklass för vyer som kan användas som grund för återanvändbara appar som enkelt kan utökas."
+    },
+    "readback": {
+      "other": "Motsvarigheter till alla de gamla funktionsbaserade generiska vyerna har tagits fram, tillsammans med en helt generell basklass för vyer som kan ligga till grund för återanvändbara appar som enkelt kan utökas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41cd521e6a93f889235e3bec2911e612:l:sv",
+    "source": {
+      "other": "Django 1.3 ships with a new contrib app -- ``django.contrib.staticfiles`` -- to help developers handle the static media files (images, CSS, JavaScript, etc.) that are needed to render a complete web page."
+    },
+    "old": {
+      "other": "Django 1.3 levereras med en ny contrib-app - ``django.contrib.staticfiles`` - för att hjälpa utvecklare att hantera de statiska mediefiler (bilder, CSS, JavaScript, etc.) som behövs för att rendera en komplett webbsida."
+    },
+    "readback": {
+      "other": "Django 1.3 levereras med en ny contrib-app, ``django.contrib.staticfiles``, som hjälper utvecklare att hantera de statiska mediefiler (bilder, CSS, JavaScript med mera) som behövs för att rendera en komplett webbsida."
     }
   }
 ]
