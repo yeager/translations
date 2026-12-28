@@ -42334,5 +42334,293 @@
     "readback": {
       "other": "Rättade visningen av inbäddade instanser i formuläruppsättningar när den överordnade instansen har 0 som primärnyckel (#21472)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:919d80e1937e3f0dae80fce97c173698:l:sv",
+    "source": {
+      "other": "Given a form that uses ``ModelMultipleChoiceField`` and ``show_hidden_initial=True`` (not a documented API), it was possible for a user to cause an unreasonable number of SQL queries by submitting duplicate values for the field's data. The validation logic in ``ModelMultipleChoiceField`` now deduplicates submitted values to address this issue."
+    },
+    "old": {
+      "other": "I ett formulär som använder ``ModelMultipleChoiceField`` och ``show_hidden_initial=True`` (inte ett dokumenterat API) var det möjligt för en användare att orsaka ett orimligt antal SQL-frågor genom att skicka in duplicerade värden för fältets data. Valideringslogiken i ``ModelMultipleChoiceField`` avdubblerar nu inskickade värden för att åtgärda detta problem."
+    },
+    "readback": {
+      "other": "I ett formulär med ``ModelMultipleChoiceField`` och ``show_hidden_initial=True`` (ett odokumenterat API) kunde en användare orsaka ett orimligt antal SQL-frågor genom att skicka in dubbletter av fältvärdena. För att åtgärda problemet tar valideringslogiken i ``ModelMultipleChoiceField`` nu bort dubbletter bland de inskickade värdena."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd644844739a7fe386098a28186084e7:l:sv",
+    "source": {
+      "other": "Prevented the base geometry object of a prepared geometry to be garbage collected, which could lead to crash Django (:ticket:`21662`)."
+    },
+    "old": {
+      "other": "Förhindrade att basgeometriobjektet för en förberedd geometri samlades in, vilket kunde leda till att Django kraschade (:ticket:`21662`)."
+    },
+    "readback": {
+      "other": "Förhindrade att basgeometriobjektet för en förberedd geometri skräpsamlades, vilket kunde leda till att Django kraschade (:ticket:`21662`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2de0e64b7b4d063403c1ef52cdf7551d:l:sv",
+    "source": {
+      "other": "Fixed a crash when executing the :djadmin:`changepassword` command when the user object representation contained non-ASCII characters (:ticket:`21627`)."
+    },
+    "old": {
+      "other": "En krasch inträffade när kommandot :djadmin:`changepassword` kördes när representationen av användarobjektet innehöll icke-ASCII-tecken (:ticket:`21627`)."
+    },
+    "readback": {
+      "other": "Rättade en krasch när kommandot :djadmin:`changepassword` kördes och användarobjektets representation innehöll tecken utanför ASCII (:ticket:`21627`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ef198500af2d53ab29a612df4ef2ed4:l:sv",
+    "source": {
+      "other": "Fixed join promotion for negated ``AND`` conditions (:ticket:`21748`)."
+    },
+    "old": {
+      "other": "Åtgärdade uppgradering av join-kopplingar för negerade ``AND``-villkor (:ticket:`21748`)."
+    },
+    "readback": {
+      "other": "Rättade uppgradering av sammanfogningar för negerade ``AND``-villkor (:ticket:`21748`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:23100dca3a6d78ffad9bf48036369950:l:sv",
+    "source": {
+      "other": "Fixed an issue where lazy objects weren't actually marked as safe when passed through :func:`~django.utils.safestring.mark_safe` and could end up being double-escaped (:ticket:`21882`)."
+    },
+    "old": {
+      "other": "Åtgärdade ett problem där lata objekt inte markerades som säkra när de skickades genom :func:`~django.utils.safestring.mark_safe` och kunde komma att specialteckenkodas två gånger (:ticket:`21882`)."
+    },
+    "readback": {
+      "other": "Rättade ett problem där lata objekt inte markerades som säkra när de skickades genom :func:`~django.utils.safestring.mark_safe` och därför kunde få specialtecken kodade två gånger (:ticket:`21882`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8ea749328aaf00a35cbe944bb42072c9:l:sv",
+    "source": {
+      "other": "Historically, queries that use :meth:`~django.db.models.query.QuerySet.select_for_update` could be executed in autocommit mode, outside of a transaction. Before Django 1.6, Django's automatic transactions mode allowed this to be used to lock records until the next write operation. Django 1.6 introduced database-level autocommit; since then, execution in such a context voids the effect of ``select_for_update()``. It is, therefore, assumed now to be an error and raises an exception."
+    },
+    "old": {
+      "other": "Historiskt har frågor som använder :meth:`~django.db.models.query.QuerySet.select_for_update` kunnat köras i autocommit-läge, utanför en transaktion. Före Django 1.6 gjorde Djangos läge för automatiska transaktioner det möjligt att använda detta för att låsa poster fram till nästa skrivåtgärd. Django 1.6 införde autocommit på databasnivå; sedan dess saknar körning i ett sådant sammanhang effekt för ``select_for_update()``. Det betraktas därför nu som ett fel och utlöser ett undantag."
+    },
+    "readback": {
+      "other": "Tidigare kunde frågor som använder :meth:`~django.db.models.query.QuerySet.select_for_update` köras i autocommit-läge utanför en transaktion. Före Django 1.6 gjorde Djangos automatiska transaktionsläge det möjligt att låsa poster fram till nästa skrivåtgärd. Django 1.6 införde autocommit på databasnivå. Sedan dess får ``select_for_update()`` ingen effekt i ett sådant sammanhang. Det betraktas därför nu som ett fel och utlöser ett undantag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d03dcf94c891f72ad617d942bc956a9f:l:sv",
+    "source": {
+      "other": "Content retrieved from the GeoIP library is now properly decoded from its default ``iso-8859-1`` encoding (:ticket:`21996`)."
+    },
+    "old": {
+      "other": "Innehåll som hämtas från GeoIP-biblioteket är nu korrekt avkodat från standardkodningen ``iso-8859-1`` (:ticket:`21996``)."
+    },
+    "readback": {
+      "other": "Innehåll som hämtas från GeoIP-biblioteket avkodas nu korrekt från standardkodningen ``iso-8859-1`` (:ticket:`21996`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bf536cef307b729981be0daef9f43444:l:sv",
+    "source": {
+      "other": "Improved :func:`~django.utils.html.strip_tags` accuracy (but it still cannot guarantee an HTML-safe result, as stated in the documentation)."
+    },
+    "old": {
+      "other": "Förbättrad :func:`~django.utils.html.strip_tags` noggrannhet (men den kan fortfarande inte garantera ett HTML-säkert resultat, som anges i dokumentationen)."
+    },
+    "readback": {
+      "other": "Förbättrade noggrannheten i :func:`~django.utils.html.strip_tags`. Funktionen kan fortfarande inte garantera ett HTML-säkert resultat, vilket framgår av dokumentationen)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86de654f41e8f7fa4c7ac60949f61f5a:l:sv",
+    "source": {
+      "other": "Fixed a regression in the :mod:`django.contrib.gis` SQL compiler for non-concrete fields (:ticket:`22250`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i :mod:`django.contrib.gis` SQL-kompilator för icke-konkreta fält (:ticket:`22250`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i SQL-kompilatorn för :mod:`django.contrib.gis` för fält som inte är konkreta (:ticket:`22250`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41cd492e34264cb34e4f11c023c7508f:l:sv",
+    "source": {
+      "other": "Wrapped database exceptions in ``_set_autocommit`` (:ticket:`22321`)."
+    },
+    "old": {
+      "other": "Kapslade in databasundantag i ``_set_autocommit`` (:ticket:`22321`)."
+    },
+    "readback": {
+      "other": "Kapslade in databasundantag i ``_set_autocommit`` (:ticket:`22321`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ed28db5e421ddd0ea8022ae84b6ad82f:l:sv",
+    "source": {
+      "other": "Issue: Caches may incorrectly be allowed to store and serve private data"
+    },
+    "old": {
+      "other": "Problem: Cacher kan felaktigt tillåtas lagra och tillhandahålla privata data"
+    },
+    "readback": {
+      "other": "Problem: Cacher kan felaktigt få lagra och tillhandahålla privata data"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4c7f658efa41ee9ef9c397d966fd2c39:l:sv",
+    "source": {
+      "other": "Issue: Malformed redirect URLs from user input not correctly validated"
+    },
+    "old": {
+      "other": "Problem: Missbildade URL:er för omdirigering från användarinmatning valideras inte korrekt"
+    },
+    "readback": {
+      "other": "Problem: Felaktigt utformade omdirigerings-URL:er från användaren valideras inte korrekt"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c549b2a7b79001848c7fdd4da832f8cd:l:sv",
+    "source": {
+      "other": "In older versions of Django it was possible to reveal any field's data by modifying the \"popup\" and \"to_field\" parameters of the query string on an admin change form page. For example, requesting a URL like ``/admin/auth/user/?_popup=1&t=password`` and viewing the page's HTML allowed viewing the password hash of each user. While the admin requires users to have permissions to view the change form pages in the first place, this could leak data if you rely on users having access to view only certain fields on a model."
+    },
+    "old": {
+      "other": "I äldre versioner av Django var det möjligt att avslöja data för valfritt fält genom att ändra parametrarna \"popup\" och \"to_field\" i frågesträngen på en sida för adminändringsformulär. Till exempel, genom att begära en URL som ``/admin/auth/user/?_popup=1&t=password`` och visa sidans HTML kunde man visa lösenordshashen för varje användare. Även om administratören kräver att användarna har behörighet att visa ändringsformulärsidorna i första hand, kan detta läcka data om du förlitar dig på att användarna bara har tillgång till att visa vissa fält i en modell."
+    },
+    "readback": {
+      "other": "I äldre versioner av Django gick det att avslöja data för valfritt fält genom att ändra parametrarna ”popup” och ”to_field” i frågesträngen på en sida med ett ändringsformulär i administrationsgränssnittet. Genom att begära en URL som ``/admin/auth/user/?_popup=1&t=password`` och visa sidans HTML kunde man till exempel se lösenordshashen för varje användare. Även om administrationsgränssnittet kräver behörighet för att visa ändringsformulären kan detta läcka data om du förlitar dig på att användarna bara får se vissa fält i en modell."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:01ad1be8ac25bf28a2c10a28d30fe590:l:sv",
+    "source": {
+      "other": "Corrected email and URL validation to reject a trailing dash (:ticket:`22579`)."
+    },
+    "old": {
+      "other": "Validering av e-post och URL har korrigerats så att ett efterföljande bindestreck (:ticket:`22579`) inte accepteras."
+    },
+    "readback": {
+      "other": "Rättade valideringen av e-postadresser och URL:er så att den avvisar ett avslutande bindestreck (:ticket:`22579`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ddcdd6c75e71aa1ec055285aea33b467:l:sv",
+    "source": {
+      "other": "Prevented ``UnicodeDecodeError`` in ``runserver`` with non-UTF-8 and non-English locale (:ticket:`23265`)."
+    },
+    "old": {
+      "other": "Förhindrade ``UnicodeDecodeError`` i ``runserver`` med en annan teckenkodning än UTF-8 och en icke-engelsk lokal (:ticket:`23265`)."
+    },
+    "readback": {
+      "other": "Förhindrade ``UnicodeDecodeError`` i ``runserver`` med en annan teckenkodning än UTF-8 och en annan språk- och regioninställning än engelska (:ticket:`23265`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b64e9e859a3c37dfba638c522b4e24a3:l:sv",
+    "source": {
+      "other": "Django 1.6.8 fixes a couple regressions in the 1.6.6 security release."
+    },
+    "old": {
+      "other": "Django 1.6.8 åtgärdar ett par regressioner i säkerhetsreleasen 1.6.6."
+    },
+    "readback": {
+      "other": "Django 1.6.8 rättar ett par regressioner i säkerhetsversionen 1.6.6."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4dd877befe1b2fff9415ecd589633f2e:l:sv",
+    "source": {
+      "other": "Django 1.7 release notes"
+    },
+    "old": {
+      "other": "Django 1.7 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.7"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5d71aec5fce1b8a366613f84e682bcee:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-1.7>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-1.7>` you'll want to be aware of when upgrading from Django 1.6 or older versions. We've :ref:`begun the deprecation process for some features <deprecated-features-1.7>`, and some features have reached the end of their deprecation process and :ref:`have been removed <removed-features-1.7>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-1.7>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-1.7>` som du bör vara medveten om när du uppgraderar från Django 1.6 eller äldre versioner. Vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-1.7>`, och vissa funktioner har nått slutet av sin utfasningsprocess och :ref:`har tagits bort <removed-features-1.7>`."
+    },
+    "readback": {
+      "other": "Denna versionsinformation beskriver :ref:`nya funktioner <whats-new-1.7>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-1.7>` som du bör känna till när du uppgraderar från Django 1.6 eller äldre versioner. Vi har :ref:`börjat fasa ut vissa funktioner <deprecated-features-1.7>`, och några funktioner har nu :ref:`tagits bort <removed-features-1.7>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7008623e53b70ec624a82e9460ac3c18:l:sv",
+    "source": {
+      "other": "``django.db.models.signals.pre_syncdb`` and ``django.db.models.signals.post_syncdb`` have been deprecated, to be replaced by :data:`~django.db.models.signals.pre_migrate` and :data:`~django.db.models.signals.post_migrate` respectively. These new signals have slightly different arguments. Check the documentation for details."
+    },
+    "old": {
+      "other": "``django.db.models.signals.pre_syncdb`` och ``django.db.models.signals.post_syncdb`` har utgått och ersatts av :data:`~django.db.models.signals.pre_migrate` respektive :data:`~django.db.models.signals.post_migrate`. Dessa nya signaler har något annorlunda argument. Kontrollera dokumentationen för detaljer."
+    },
+    "readback": {
+      "other": "``django.db.models.signals.pre_syncdb`` och ``django.db.models.signals.post_syncdb`` har fasats ut och ersatts av :data:`~django.db.models.signals.pre_migrate` respektive :data:`~django.db.models.signals.post_migrate`. De nya signalerna har något annorlunda argument. Se dokumentationen för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:42465e26f29416fefdce60bc8e754b64:l:sv",
+    "source": {
+      "other": "``initial_data`` fixtures are no longer loaded for apps with migrations; if you want to load initial data for an app, we suggest you create a migration for your application and define a :class:`~django.db.migrations.operations.RunPython` or :class:`~django.db.migrations.operations.RunSQL` operation in the ``operations`` section of the migration."
+    },
+    "old": {
+      "other": "``initial_data`` fixturer laddas inte längre för appar med migreringar; om du vill ladda initiala data för en app föreslår vi att du skapar en migrering för din app och definierar en :class:`~django.db.migrations.operations.RunPython` eller :class:`~django.db.migrations.operations.RunSQL` operation i avsnittet ``operations`` i migreringen."
+    },
+    "readback": {
+      "other": "Fixturer med ``initial_data`` läses inte längre in för appar med migreringar. Om du vill läsa in initialdata för en app rekommenderar vi att du skapar en migrering och anger en :class:`~django.db.migrations.operations.RunPython`- eller :class:`~django.db.migrations.operations.RunSQL`-operation i migreringens avsnitt ``operations``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cb6d2f5c896e4552a4c6b2104b5b261c:l:sv",
+    "source": {
+      "other": "Historically, Django applications were tightly linked to models. A singleton known as the \"app cache\" dealt with both installed applications and models. The models module was used as an identifier for applications in many APIs."
+    },
+    "old": {
+      "other": "Historiskt sett var Django-appar tätt kopplade till modeller. En singleton som kallas \"app cache\" hanterade både installerade appar och modeller. Modulen models användes som en identifierare för appar i många API:er."
+    },
+    "readback": {
+      "other": "Historiskt sett var Django-appar tätt kopplade till modeller. En singleton som kallades ”app cache” hanterade både installerade appar och modeller. Modellmodulen användes som identifierare för appar i många API:er."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c9040bbc87b753420d077e3b24b50642:l:sv",
+    "source": {
+      "other": "As the concept of :doc:`Django applications </ref/applications>` matured, this code showed some shortcomings. It has been refactored into an \"app registry\" where models modules no longer have a central role and where it's possible to attach configuration data to applications."
+    },
+    "old": {
+      "other": "När konceptet med :doc:`Django-applikationer </ref/applications>` mognade visade den här koden vissa brister. Den har omarbetats till ett \"app-register\" där modellmoduler inte längre har en central roll och där det är möjligt att bifoga konfigurationsdata till appar."
+    },
+    "readback": {
+      "other": "När begreppet :doc:`Django-appar </ref/applications>` utvecklades visade koden vissa brister. Den har omarbetats till ett appregister där modellmoduler inte längre har en central roll och där konfigurationsdata kan knytas till appar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a769825d2272bfce220467b1e18c720d:l:sv",
+    "source": {
+      "other": "The name of applications can be customized in the admin with the :attr:`~django.apps.AppConfig.verbose_name` of application configurations."
+    },
+    "old": {
+      "other": "Namnet på appar kan anpassas i administratören med :attr:`~django.apps.AppConfig.verbose_name` i appkonfigurationer."
+    },
+    "readback": {
+      "other": "Apparnas namn kan anpassas i administrationsgränssnittet med :attr:`~django.apps.AppConfig.verbose_name` i appkonfigurationerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5461036b8d1ce976214e97fb8aca8bf8:l:sv",
+    "source": {
+      "other": "``path``: A dotted, Python path to the class of this field, including the class name."
+    },
+    "old": {
+      "other": "``path`` – en punktseparerad Python-sökväg till fältets klass, inklusive klassnamnet."
+    },
+    "readback": {
+      "other": "``path`` – en punktseparerad Python-sökväg till fältets klass, inklusive klassnamnet."
+    }
   }
 ]
