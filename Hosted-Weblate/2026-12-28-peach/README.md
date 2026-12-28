@@ -2,7 +2,7 @@
 
 [Weblate](https://hosted.weblate.org/projects/peach/) · [Källkod](https://github.com/peach-mitao/peach)
 
-11 svenska UI-kataloger saknades i Weblate. Den separata TBX-ordlistan var redan översatt och lämnades orörd. Engelska Weblate-värden användes som översättningsunderlag. Kinesiska originalet har inte genomgående jämförts. Navigeringen, CLI-katalogen och rensningskatalogen har språkgranskats manuellt. Försök att lägga till svenska i navigation via API gav HTTP 400.
+11 svenska UI-kataloger saknades i Weblate. Den separata TBX-ordlistan var redan översatt och lämnades orörd. Engelska Weblate-värden användes som översättningsunderlag. Kinesiska originalet har inte genomgående jämförts. Navigeringen, CLI, rensning och följningar har språkgranskats manuellt. Försök att lägga till svenska i navigation via API gav HTTP 400.
 
 ## Innehåll
 
@@ -14,7 +14,7 @@
 
 ## Kontroller
 
-Svlang, l10n-lint med projektordlista, hunspell med sv_SE, msgfmt för PO, svlang consistency för PO, platshållar- och märkningskontroller samt termmatchning mot Swedish FOSS Terminology användes. Termmatchning visar förslag, inte automatiskt godkända översättningar. Stavnings- och naturlighetskontroller ger även utslag för kod, namn och facktermer. Lintervarningar på fuzzy-utkast är förväntade. De separata rapporterna för CLI och rensning heter `cli-manual.*.gz` respektive `cleanup-manual.*.gz`. Rensningskatalogens linter markerar avsiktligt blankt mellanrum i `sentenceGap` som saknad översättning. Se `qa/summary.json` och respektive lint-rapport för kvarvarande problem. Detaljrapporter är gzip-komprimerade.
+Svlang, l10n-lint med projektordlista, hunspell med sv_SE, msgfmt för PO, svlang consistency för PO, platshållar- och märkningskontroller samt termmatchning mot Swedish FOSS Terminology användes. Termmatchning visar förslag, inte automatiskt godkända översättningar. Stavnings- och naturlighetskontroller ger även utslag för kod, namn och facktermer. Lintervarningar på fuzzy-utkast är förväntade. Rapporterna för följningar heter `follow-manual.*`. De separata rapporterna för CLI och rensning heter `cli-manual.*.gz` respektive `cleanup-manual.*.gz`. Rensningskatalogens linter markerar avsiktligt blankt mellanrum i `sentenceGap` som saknad översättning. Se `qa/summary.json` och respektive lint-rapport för kvarvarande problem. Detaljrapporter är gzip-komprimerade.
 
 ## Publicering
 
