@@ -31,3 +31,5 @@ OSGeoLive: JTS, GeoExt, R, OTB, OpenLayers och GeoMoose, 39 rättningar. Weblate
 OSGeoLive: omgång 6 omfattar 32 rättningar i sex översikter, omgång 7 omfattar 34 i sex. Samtliga importerade, en söktext per komponent återfunnen. msgfmt godkände deltan. l10n-lint gav 0 fel. En felaktigt ändrad URL i actinia korrigerades och skickades om. Fullständig serverjämförelse återstår.
 
 OSGeoLive: omgång 8, Leaflet och MapBender skickade. MapCache-importens svar blockerades av Cloudflare och måste verifieras. Omgång 9–12 samt återstående delar av 8 finns i pending-osgeolive och är ännu inte skickade. API svarar 403.
+
+Lokalt: översikter i omgång 9–12 och snabbstartsdeltan i pending-osgeolive. Kontroll av källtext mot ändrade rader fann utelämnat innehåll, som nu återställts lokalt. Två redan importerade översiktsrättningar behöver följdimport (doc-correction). Egen kontroll av URL:er, kodliteraler, substitutionsvariabler, RST-roller och siffror ger inga oförklarade avvikelser i deltan. Fullständig radgranskning och serververifiering återstår. Cloudflare visar fortfarande säkerhetsverifiering; MapCache-importens utfall är okänt.
