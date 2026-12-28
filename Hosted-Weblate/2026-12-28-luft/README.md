@@ -107,3 +107,5 @@ Ny kontroll av https://luft.computer/sv den 2026-12-28 visar svenska på stora d
 Manuell extrakontroll av Meet Luft rättade två upprepningar av produktnamnet i installationsbekräftelsen. Rättningarna finns i den lokala patchen och är ännu inte verifierade i Babblebird.
 
 Källrevision 8f8003c74176ba182f045b71d187eccc0b66a580 innehåller ytterligare en engelsk nyckel för frost i appar. Den har översatts och lagts till i patchen.
+
+Phosphor har fått en extra kontextgranskning mot tilläggets inställningar och bildfilter. Bland annat förtydligades helskärmsval, skuggor och CRT-masker. Ändringarna är lokala tills Babblebird kan verifieras.
