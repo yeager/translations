@@ -37,3 +37,5 @@ Lokalt: översikter i omgång 9–12 och snabbstartsdeltan i pending-osgeolive. 
 Fortsatt lokal granskning: PostGIS 10 rättningar och GRASS wxGUI 19 rättningar av GIS-begreppet feature. msgfmt godkändes med befintlig rubrikvarning, l10n-lint 0 fel och 0 varningar. Deltan väntar på Weblate. Säkerhetsverifieringen visar fortfarande Cloudflare.
 
 Lokal granskning: GRASS modules, 156 ändrade strängar om vektorobjekt och tillhörande språkfel. Hela filen och deltat klarade msgfmt och l10n-lint (0 fel, 76 befintliga och nya varningar i helfilen). Deltats printf-platshållare jämförda. Stavningskontrollen på PO-format ger även kod och engelska källtexter; dessa behöver filtreras vid slutkontrollen. PostGIS manual: kumulativt delta 18 ändringar, msgfmt och l10n-lint 0 fel. Båda väntar på Weblate.
+
+GRASS modules: delta korrigerat till 154 aktiva poster. Två utgångna poster utelämnade. Samtliga tre fuzzy-poster i helfilen är utgångna. Deltat jämfört med aktiva serverposter.
