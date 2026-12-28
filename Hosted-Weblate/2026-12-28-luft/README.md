@@ -165,3 +165,5 @@ Inställningars skrivbordsgränssnitt med 218 poster jämfördes med engelskan. 
 Webbgränssnittets 69 poster och organisationsvyns 76 poster jämfördes med engelskan. Bakgrundsbild och återställning av kiosken förtydligades.
 
 Säsongsposten part med beskrivning sparades i Babblebird. Efter omladdning var listan över återstående säsongsposter tom.
+
+Soundscapes två återstående poster sparades i Babblebird. Efter omladdning var listan över återstående poster tom. De exakta liveformuleringarna finns i live-verified.tsv.
