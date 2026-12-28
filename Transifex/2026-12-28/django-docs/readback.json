@@ -9166,5 +9166,485 @@
     "readback": {
       "other": "På så sätt använder vi testerna för att beskriva administratörens inmatning och användarens upplevelse av webbplatsen. Vi kontrollerar att de förväntade resultaten visas i varje tillstånd och efter varje ny ändring av systemets tillstånd."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:fa7f627f02caae7b22df186d69b369ec:l:sv",
+    "source": {
+      "other": "We could also improve our application in other ways, adding tests along the way. For example, it's pointless that a ``Question`` with no related ``Choice`` can be published on the site. So, our views could check for this, and exclude such ``Question`` objects. Our tests would create a ``Question`` without a ``Choice``, and then test that it's not published, as well as create a similar ``Question`` *with* at least one ``Choice``, and test that it *is* published."
+    },
+    "old": {
+      "other": "Vi kan också förbättra vår app på andra sätt och lägga till tester längs vägen. Det är till exempel meningslöst att en ``Fråga`` utan relaterad ``Val`` kan publiceras på webbplatsen. Så våra vyer kan kontrollera detta och utesluta sådana ``Question``-objekt. Våra tester skulle skapa en ``Fråga`` utan en ``Val``, och sedan testa att den inte publiceras, samt skapa en liknande ``Fråga`` * med * minst en ``Val``, och testa att den * är * publicerad."
+    },
+    "readback": {
+      "other": "Vi kan också förbättra appen på andra sätt och lägga till tester längs vägen. Det är till exempel meningslöst att publicera en ``Question`` utan tillhörande ``Choice``. Vyerna kan kontrollera detta och utesluta sådana ``Question``-objekt. Testerna skulle skapa en ``Question`` utan ``Choice`` och kontrollera att den inte publiceras, samt skapa en liknande ``Question`` *med* minst en ``Choice`` och kontrollera att den *publiceras*."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:b3b6950349976d23eb85af4ec1c595f6:l:sv",
+    "source": {
+      "other": "When testing, more is better"
+    },
+    "old": {
+      "other": "Vid testning är mer bättre"
+    },
+    "readback": {
+      "other": "Vid testning är mer bättre"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:ee976c44099c80a6ab4ca4241229c714:l:sv",
+    "source": {
+      "other": "It might seem that our tests are growing out of control. At this rate there will soon be more code in our tests than in our application, and the repetition is unaesthetic, compared to the elegant conciseness of the rest of our code."
+    },
+    "old": {
+      "other": "Det kan tyckas att våra tester håller på att växa utom kontroll. I den här takten kommer det snart att finnas mer kod i våra tester än i vår app, och upprepningen är oestetisk jämfört med den eleganta koncisa resten av vår kod."
+    },
+    "readback": {
+      "other": "Det kan tyckas att våra tester växer okontrollerat. I den här takten finns det snart mer kod i testerna än i appen, och upprepningarna är otympliga jämfört med den övriga kodens eleganta korthet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:ec7f74c4f8d94fb7ce3eb30f2d108611:l:sv",
+    "source": {
+      "other": "As long as your tests are sensibly arranged, they won't become unmanageable. Good rules-of-thumb include having:"
+    },
+    "old": {
+      "other": "Om du ordnar testerna på ett genomtänkt sätt förblir de hanterbara. Några bra tumregler är att ha"
+    },
+    "readback": {
+      "other": "Så länge du ordnar testerna på ett genomtänkt sätt förblir de hanterbara. Några bra tumregler är att ha:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:997161a7e4d70fc44ccbcc80e8829731:l:sv",
+    "source": {
+      "other": "This tutorial only introduces some of the basics of testing. There's a great deal more you can do, and a number of very useful tools at your disposal to achieve some very clever things."
+    },
+    "old": {
+      "other": "Handledningen tar bara upp några av grunderna i testning. Det finns mycket mer att göra och många användbara verktyg som hjälper dig med det."
+    },
+    "readback": {
+      "other": "Handledningen tar bara upp några av grunderna i testning. Du kan göra mycket mer och har en rad användbara verktyg till din hjälp."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:89d5b3c31cbc4ab23764e8779444a57f:l:sv",
+    "source": {
+      "other": "If you have a complex application, you may want to run tests automatically with every commit for the purposes of `continuous integration`_, so that quality control is itself - at least partially - automated."
+    },
+    "old": {
+      "other": "Om du har en komplex app kanske du vill köra tester automatiskt med varje commit för \"kontinuerlig integration\", så att kvalitetskontrollen i sig själv - åtminstone delvis - är automatiserad."
+    },
+    "readback": {
+      "other": "Om du har en komplex app kan du vilja köra tester automatiskt vid varje incheckning som en del av `kontinuerlig integration <continuous integration>`_. Då automatiseras själva kvalitetskontrollen åtminstone delvis."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a5a4f608e709c4694f938d0145f99fea:l:sv",
+    "source": {
+      "other": "A good way to spot untested parts of your application is to check code coverage. This also helps identify fragile or even dead code. If you can't test a piece of code, it usually means that code should be refactored or removed. Coverage will help to identify dead code. See :ref:`topics-testing-code-coverage` for details."
+    },
+    "old": {
+      "other": "Ett bra sätt att upptäcka otestade delar av din app är att kontrollera kodtäckningen. Detta hjälper också till att identifiera bräcklig eller till och med död kod. Om du inte kan testa en del av koden betyder det vanligtvis att koden bör omarbetas eller tas bort. Täckning hjälper till att identifiera död kod. Se :ref:`topics-testing-code-coverage` för mer information."
+    },
+    "readback": {
+      "other": "Ett bra sätt att upptäcka otestade delar av appen är att kontrollera kodtäckningen. Det hjälper också till att identifiera känslig eller död kod. Om en del av koden inte går att testa bör den vanligtvis omarbetas eller tas bort. Kodtäckningen hjälper till att hitta död kod. Se :ref:`topics-testing-code-coverage` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1f907a5decd8e07dd52953d50a0dcc38:l:sv",
+    "source": {
+      "other": ":doc:`Testing in Django </topics/testing/index>` has comprehensive information about testing."
+    },
+    "old": {
+      "other": ":doc:`Testing in Django </topics/testing/index>` har omfattande information om testning."
+    },
+    "readback": {
+      "other": ":doc:`Testning i Django </topics/testing/index>` innehåller utförlig information om testning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a524e029a7689cc75a033e300324ae50:l:sv",
+    "source": {
+      "other": "Aside from the HTML generated by the server, web applications generally need to serve additional files — such as images, JavaScript, or CSS — necessary to render the complete web page. In Django, we refer to these files as \"static files\"."
+    },
+    "old": {
+      "other": "Förutom den HTML som genereras av servern behöver webbappar i allmänhet servera ytterligare filer - till exempel bilder, JavaScript eller CSS - som krävs för att rendera hela webbsidan. I Django hänvisar vi till dessa filer som \"statiska filer\"."
+    },
+    "readback": {
+      "other": "Utöver den HTML som servern genererar behöver webbappar vanligtvis tillhandahålla ytterligare filer, till exempel bilder, JavaScript eller CSS, för att hela webbsidan ska kunna visas. I Django kallas dessa filer ”statiska filer”."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:bbdbed3d58ff09ce365953499d347259:l:sv",
+    "source": {
+      "other": "For small projects, this isn't a big deal, because you can keep the static files somewhere your web server can find it. However, in bigger projects -- especially those comprised of multiple apps -- dealing with the multiple sets of static files provided by each application starts to get tricky."
+    },
+    "old": {
+      "other": "För små projekt är det inte så farligt, eftersom du kan förvara de statiska filerna någonstans där din webbserver kan hitta dem. Men i större projekt - särskilt de som består av flera appar - börjar det bli knepigt att hantera de flera uppsättningar statiska filer som tillhandahålls av varje app."
+    },
+    "readback": {
+      "other": "För små projekt är det enkelt att förvara de statiska filerna där webbservern kan hitta dem. I större projekt, särskilt sådana med flera appar, blir det däremot svårare att hantera alla uppsättningar statiska filer som apparna tillhandahåller."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4784bb7205e558b06c5878347a6f7c82:l:sv",
+    "source": {
+      "other": "Customize your *app's* look and feel"
+    },
+    "old": {
+      "other": "Anpassa appens *utseende*"
+    },
+    "readback": {
+      "other": "Anpassa *appens utseende och känsla*"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:705f14c0d9f2ab6024062563c603c526:l:sv",
+    "source": {
+      "other": "Static file namespacing"
+    },
+    "old": {
+      "other": "Namnavstånd för statiska filer"
+    },
+    "readback": {
+      "other": "Namnrymder för statiska filer"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:303d3c57709524d14c26c877da0dc1b1:l:sv",
+    "source": {
+      "other": "Just like templates, we *might* be able to get away with putting our static files directly in ``polls/static`` (rather than creating another ``polls`` subdirectory), but it would actually be a bad idea. Django will choose the first static file it finds whose name matches, and if you had a static file with the same name in a *different* application, Django would be unable to distinguish between them. We need to be able to point Django at the right one, and the best way to ensure this is by *namespacing* them. That is, by putting those static files inside *another* directory named for the application itself."
+    },
+    "old": {
+      "other": "Precis som med mallar skulle vi *måhända* kunna komma undan med att lägga våra statiska filer direkt i ``polls/static`` (istället för att skapa en annan ``polls`` underkatalog), men det skulle faktiskt vara en dålig idé. Django kommer att välja den första statiska filen den hittar vars namn matchar, och om du hade en statisk fil med samma namn i en *annan* app skulle Django inte kunna skilja mellan dem. Vi måste kunna peka Django på den rätta, och det bästa sättet att säkerställa detta är genom att *namespacing* dem. Det vill säga genom att lägga dessa statiska filer i *en annan* katalog som heter för själva appen."
+    },
+    "readback": {
+      "other": "Precis som med mallar *skulle vi kanske* kunna lägga de statiska filerna direkt i ``polls/static`` och slippa skapa ännu en underkatalog med namnet ``polls``, men det vore en dålig idé. Django väljer den första statiska filen vars namn matchar. Om en *annan* app hade en statisk fil med samma namn skulle Django inte kunna skilja dem åt. Vi behöver kunna hänvisa till rätt fil. Det säkras bäst genom att ge filerna en egen *namnrymd*, det vill säga lägga dem i en *annan* katalog med samma namn som appen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:8cbfd7d3b614b94c178e3716b2b8f72c:l:sv",
+    "source": {
+      "other": "Next, we'll create a subdirectory for images. Create an ``images`` subdirectory in the ``polls/static/polls/`` directory. Inside this directory, add any image file that you'd like to use as a background. For the purposes of this tutorial, we're using a file named ``background.png``, which will have the full path ``polls/static/polls/images/background.png``."
+    },
+    "old": {
+      "other": "Nu ska vi skapa en underkatalog för bilder. Skapa en underkatalog med namnet ``images`` i katalogen ``polls/static/polls/``. I den här katalogen lägger du till alla bildfiler som du vill använda som bakgrund. I den här handledningen använder vi en fil med namnet ``background.png``, som kommer att ha den fullständiga sökvägen ``polls/static/polls/images/background.png``."
+    },
+    "readback": {
+      "other": "Nu skapar vi en underkatalog för bilder. Skapa underkatalogen ``images`` i ``polls/static/polls/``. Lägg en valfri bildfil som du vill använda som bakgrund i katalogen. I handledningen använder vi en fil som heter ``background.png`` med den fullständiga sökvägen ``polls/static/polls/images/background.png``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:6c91bc798c0481bc1da269e9bd7c1da3:l:sv",
+    "source": {
+      "other": "This tutorial begins where :doc:`Tutorial 6 </intro/tutorial06>` left off. We're continuing the web-poll application and will focus on customizing Django's automatically-generated admin site that we first explored in :doc:`Tutorial 2 </intro/tutorial02>`."
+    },
+    "old": {
+      "other": "Denna handledning börjar där :doc:`Tutorial 6 </intro/tutorial06>` slutade. Vi fortsätter med web-poll appen och kommer att fokusera på att anpassa Djangos automatiskt genererade admin-webbplats som vi först utforskade i :doc:`Tutorial 2 </intro/tutorial02>`."
+    },
+    "readback": {
+      "other": "Den här handledningen börjar där :doc:`handledning 6 </intro/tutorial06>` slutade. Vi fortsätter med en webbapp för enkäter och fokuserar på att anpassa Djangos automatiskt genererade administrationswebbplats, som vi först tittade på i :doc:`handledning 2 </intro/tutorial02>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4eba4518bc9867ff2eda1cc451e46a25:l:sv",
+    "source": {
+      "other": "Customize the admin form"
+    },
+    "old": {
+      "other": "Anpassa administratörsformuläret"
+    },
+    "readback": {
+      "other": "Anpassa administrationsformuläret"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:75f584224cb8f35ce4eea2068a5d4fab:l:sv",
+    "source": {
+      "other": "There are two ways to solve this problem. The first is to register ``Choice`` with the admin just as we did with ``Question``:"
+    },
+    "old": {
+      "other": "Det finns två sätt att lösa detta problem. Det första är att registrera ``Choice`` hos administratören precis som vi gjorde med ``Question``:"
+    },
+    "readback": {
+      "other": "Det finns två sätt att lösa detta problem. Det första är att registrera ``Choice`` i administrationen, precis som vi gjorde med ``Question``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:e985c43e4d130fab3ac5a8b67f4dc7a4:l:sv",
+    "source": {
+      "other": "Now \"Choices\" is an available option in the Django admin. The \"Add choice\" form looks like this:"
+    },
+    "old": {
+      "other": "Nu är \"Choices\" ett tillgängligt alternativ i Django-admin. Formuläret \"Lägg till val\" ser ut så här:"
+    },
+    "readback": {
+      "other": "Nu finns ”Choices” som alternativ i Djangos administration. Formuläret ”Add choice” ser ut så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:27049af6001586dcd505b4fc5753c43b:l:sv",
+    "source": {
+      "other": "In that form, the \"Question\" field is a select box containing every question in the database. Django knows that a :class:`~django.db.models.ForeignKey` should be represented in the admin as a ``<select>`` box. In our case, only one question exists at this point."
+    },
+    "old": {
+      "other": "I det formuläret är fältet \"Question\" en valbox som innehåller alla frågor i databasen. Django vet att en :class:`~django.db.models.ForeignKey` ska representeras i admin som en ``<select>`` box. I vårt fall finns det bara en fråga vid denna tidpunkt."
+    },
+    "readback": {
+      "other": "I formuläret är fältet ”Question” en listruta med alla frågor i databasen. Django vet att en :class:`~django.db.models.ForeignKey` ska visas som en ``<select>``-ruta i administrationen. Här finns det bara en fråga ännu."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:5b5d8f5bd1790c88a945dc76fb43b912:l:sv",
+    "source": {
+      "other": "This tells Django: \"``Choice`` objects are edited on the ``Question`` admin page. By default, provide enough fields for 3 choices.\""
+    },
+    "old": {
+      "other": "Det anger för Django att ``Choice``-objekt redigeras på administrationssidan för ``Question``. Som standard ska tre alternativfält visas."
+    },
+    "readback": {
+      "other": "Det anger för Django att ``Choice``-objekt redigeras på administrationssidan för ``Question``. Som standard ska fält för tre alternativ visas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1498bbc5d28d3752d301856f146483a6:l:sv",
+    "source": {
+      "other": "One small problem, though. It takes a lot of screen space to display all the fields for entering related ``Choice`` objects. For that reason, Django offers a tabular way of displaying inline related objects. To use it, change the ``ChoiceInline`` declaration to read:"
+    },
+    "old": {
+      "other": "Ett litet problem är att fälten för relaterade ``Choice``-objekt tar mycket plats på skärmen. Django kan därför visa relaterade objekt i en tabell. Ändra deklarationen av ``ChoiceInline`` så här för att använda det formatet:"
+    },
+    "readback": {
+      "other": "Ett litet problem är att alla fält för relaterade ``Choice``-objekt tar stor plats på skärmen. Django kan därför visa relaterade objekt i en tabell. Ändra deklarationen av ``ChoiceInline`` så här för att använda tabellformatet:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:a86bebc0ff8db877957a6c949f06efcd:l:sv",
+    "source": {
+      "other": "With that ``TabularInline`` (instead of ``StackedInline``), the related objects are displayed in a more compact, table-based format:"
+    },
+    "old": {
+      "other": "Med denna ``TabularInline`` (istället för ``StackedInline``) visas de relaterade objekten i ett mer kompakt, tabellbaserat format:"
+    },
+    "readback": {
+      "other": "Med ``TabularInline`` i stället för ``StackedInline`` visas de relaterade objekten i ett mer kompakt tabellformat:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:731ff1d6e334e4899be1bb918f9240c5:l:sv",
+    "source": {
+      "other": "By default, Django displays the ``str()`` of each object. But sometimes it'd be more helpful if we could display individual fields. To do that, use the :attr:`~django.contrib.admin.ModelAdmin.list_display` admin option, which is a list of field names to display, as columns, on the change list page for the object:"
+    },
+    "old": {
+      "other": "Som standard visar Django ``str()`` för varje objekt. Men ibland skulle det vara till större hjälp om vi kunde visa enskilda fält. För att göra det använder du adminalternativet :attr:`~django.contrib.admin.ModelAdmin.list_display`, som är en lista med fältnamn som ska visas, som kolumner, på sidan med ändringslistan för objektet:"
+    },
+    "readback": {
+      "other": "Som standard visar Django resultatet av ``str()`` för varje objekt. Ibland är det mer användbart att visa enskilda fält. Använd då adminalternativet :attr:`~django.contrib.admin.ModelAdmin.list_display`, en lista över fältnamn som ska visas som kolumner på objektets ändringslistsida:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:96cd3d3f9de952621b3358a41cd70d6a:l:sv",
+    "source": {
+      "other": "For good measure, let's also include the ``was_published_recently()`` method from :doc:`Tutorial 2 </intro/tutorial02>`:"
+    },
+    "old": {
+      "other": "För säkerhets skull inkluderar vi även metoden ``was_published_recently()`` från :doc:`Tutorial 2 </intro/tutorial02>`:"
+    },
+    "readback": {
+      "other": "Vi tar också med metoden ``was_published_recently()`` från :doc:`handledning 2 </intro/tutorial02>`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:5f083174d7209551e2e7bb684f19fdd3:l:sv",
+    "source": {
+      "other": "You can improve that by using the :func:`~django.contrib.admin.display` decorator on that method (extending the :file:`polls/models.py` file that was created in :doc:`Tutorial 2 </intro/tutorial02>`), as follows:"
+    },
+    "old": {
+      "other": "Du kan förbättra det genom att använda :func:`~django.contrib.admin.display`-dekoratorn på den metoden (utöka :file:`polls/models.py`-filen som skapades i :doc:`Tutorial 2 </intro/tutorial02>`), enligt följande:"
+    },
+    "readback": {
+      "other": "Du kan förbättra det genom att använda dekoratorn :func:`~django.contrib.admin.display` på metoden. Utöka filen :file:`polls/models.py` som skapades i :doc:`handledning 2 </intro/tutorial02>` enligt följande:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:6ab9f02ed00757f2c98c4bc9e6b3a1b3:l:sv",
+    "source": {
+      "other": "That adds a search box at the top of the change list. When somebody enters search terms, Django will search the ``question_text`` field. You can use as many fields as you'd like -- although because it uses a ``LIKE`` query behind the scenes, limiting the number of search fields to a reasonable number will make it easier for your database to do the search."
+    },
+    "old": {
+      "other": "Det lägger till en sökruta överst i ändringslistan. När någon anger sökord söker Django i fältet ``question_text``. Du kan använda så många fält du vill. Eftersom sökningen använder en ``LIKE``-fråga går det dock lättare för databasen om du begränsar antalet sökfält till ett rimligt antal."
+    },
+    "readback": {
+      "other": "Det lägger till en sökruta överst i ändringslistan. När någon anger sökord söker Django i fältet ``question_text``. Du kan använda så många fält du vill. Eftersom sökningen använder en ``LIKE``-fråga går den dock lättare för databasen om du begränsar antalet sökfält till ett rimligt antal."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:080ef353ccf5f83662ddddf384b0319c:l:sv",
+    "source": {
+      "other": "Clearly, having \"Django administration\" at the top of each admin page is ridiculous. It's just placeholder text."
+    },
+    "old": {
+      "other": "Det är uppenbart att det är löjligt att ha \"Django administration\" högst upp på varje adminsida. Det är bara platshållartext."
+    },
+    "readback": {
+      "other": "”Django administration” högst upp på varje administrationssida är bara platshållartext."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:d752b0135c0c4cc31bf4651d35b20c67:l:sv",
+    "source": {
+      "other": "Open your settings file (:file:`mysite/settings.py`, remember) and add a :setting:`DIRS <TEMPLATES-DIRS>` option in the :setting:`TEMPLATES` setting:"
+    },
+    "old": {
+      "other": "Öppna inställningsfilen (:file:`mysite/settings.py`) och lägg till alternativet :setting:`DIRS <TEMPLATES-DIRS>` i inställningen :setting:`TEMPLATES`:"
+    },
+    "readback": {
+      "other": "Öppna inställningsfilen (:file:`mysite/settings.py`) och lägg till alternativet :setting:`DIRS <TEMPLATES-DIRS>` i inställningen :setting:`TEMPLATES`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:252d622bf67884f3419ce30b0088a840:l:sv",
+    "source": {
+      "other": ":setting:`DIRS <TEMPLATES-DIRS>` is a list of filesystem directories to check when loading Django templates; it's a search path."
+    },
+    "old": {
+      "other": ":setting:`DIRS <TEMPLATES-DIRS>` är en lista över kataloger i filsystemet där Django söker efter mallar."
+    },
+    "readback": {
+      "other": ":setting:`DIRS <TEMPLATES-DIRS>` är en sökväg i form av en lista över kataloger i filsystemet där Django letar efter mallar när de läses in."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:01ed6a09a4cd07ab8008ce81dba92c1e:l:sv",
+    "source": {
+      "other": "Now create a directory called ``admin`` inside ``templates``, and copy the template ``admin/base_site.html`` from within the default Django admin template directory in the source code of Django itself (:source:`django/contrib/admin/templates`) into that directory."
+    },
+    "old": {
+      "other": "Skapa nu en katalog som heter ``admin`` inuti ``templates``, och kopiera mallen ``admin/base_site.html`` från standardkatalogen för Djangos adminmallar i källkoden för Django själv (:source:`django/contrib/admin/templates`) till den katalogen."
+    },
+    "readback": {
+      "other": "Skapa nu katalogen ``admin`` i ``templates``. Kopiera mallen ``admin/base_site.html`` till den katalogen från standardkatalogen för Djangos administrationsmallar i Djangos källkod (:source:`django/contrib/admin/templates`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:27f6f27883683f97593eb8a13f510761:l:sv",
+    "source": {
+      "other": "Astute readers will ask: But if :setting:`DIRS <TEMPLATES-DIRS>` was empty by default, how was Django finding the default admin templates? The answer is that, since :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` is set to ``True``, Django automatically looks for a ``templates/`` subdirectory within each application package, for use as a fallback (don't forget that ``django.contrib.admin`` is an application)."
+    },
+    "old": {
+      "other": "Smarta läsare kommer att fråga: Men om :setting:`DIRS <TEMPLATES-DIRS>` var tom som standard, hur hittade Django standardmallarna för admin? Svaret är att, eftersom :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` är inställd på ``True``, letar Django automatiskt efter en ``templates/`` underkatalog inom varje apppaket, för användning som en fallback (glöm inte att ``django.contrib.admin`` är en app)."
+    },
+    "readback": {
+      "other": "Uppmärksamma läsare kanske undrar hur Django hittade standardmallarna för administrationen när :setting:`DIRS <TEMPLATES-DIRS>` som standard var tom. Eftersom :setting:`APP_DIRS <TEMPLATES-APP_DIRS>` är satt till ``True`` letar Django automatiskt efter en underkatalog med namnet ``templates/`` i varje apppaket om ingen annan mall hittas. Kom ihåg att ``django.contrib.admin`` är en app."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4f4b22ba91ac811ac021955668447064:l:sv",
+    "source": {
+      "other": "Our poll application is not very complex and doesn't need custom admin templates. But if it grew more sophisticated and required modification of Django's standard admin templates for some of its functionality, it would be more sensible to modify the *application's* templates, rather than those in the *project*. That way, you could include the polls application in any new project and be assured that it would find the custom templates it needed."
+    },
+    "old": {
+      "other": "Vår poll-app är inte särskilt komplex och behöver inte anpassade admin-mallar. Men om det blir mer sofistikerat och kräver modifiering av Djangos standardadministratörsmallar för vissa av dess funktioner, skulle det vara mer förnuftigt att modifiera *appens* mallar, snarare än de i *projektet*. På så sätt kan du inkludera pollsappen i alla nya projekt och vara säker på att den hittar de anpassade mallar den behöver."
+    },
+    "readback": {
+      "other": "Vår enkätapp är inte särskilt komplex och behöver inga anpassade administrationsmallar. Om den blev mer avancerad och behövde ändra Djangos standardmallar för administrationen för vissa funktioner vore det rimligare att ändra *appens* mallar än *projektets*. Då skulle du kunna lägga till enkätappen i vilket nytt projekt som helst och vara säker på att den hittar de anpassade mallar den behöver."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:caf8316e8591e2e9b954334f5595be6e:l:sv",
+    "source": {
+      "other": "When you're comfortable with the admin, read :doc:`part 8 of this tutorial </intro/tutorial08>` to learn how to use third-party packages."
+    },
+    "old": {
+      "other": "När du känner dig bekväm med administratören kan du läsa :doc:`del 8 av denna handledning </intro/tutorial08>` för att lära dig hur du använder tredjepartspaket."
+    },
+    "readback": {
+      "other": "När du har blivit bekväm med administrationsgränssnittet kan du läsa :doc:`del 8 av denna handledning </intro/tutorial08>` för att lära dig hur du använder tredjepartspaket."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:e6956959884151e5cd3ac2a658e01412:l:sv",
+    "source": {
+      "other": "This tutorial begins where :doc:`Tutorial 7 </intro/tutorial07>` left off. We've built our web-poll application and will now look at third-party packages. One of Django's strengths is the rich ecosystem of third-party packages. They're community developed packages that can be used to quickly improve the feature set of an application."
+    },
+    "old": {
+      "other": "Denna handledning börjar där :doc:`Tutorial 7 </intro/tutorial07>` slutade. Vi har byggt vår web-poll app och kommer nu att titta på tredjepartspaket. En av Djangos styrkor är det rika ekosystemet av tredjepartspaket. De är gemenskapsutvecklade paket som kan användas för att snabbt förbättra funktionsuppsättningen för en app."
+    },
+    "readback": {
+      "other": "Den här handledningen börjar där :doc:`handledning 7 </intro/tutorial07>` slutade. Vi har byggt vår webbapplikation för omröstningar och ska nu titta på tredjepartspaket. En av Djangos styrkor är det rika ekosystemet av tredjepartspaket. De utvecklas av gemenskapen och kan snabbt utöka en applikations funktioner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:6bec77ab09fc2dd6c19beed1bf1821d1:l:sv",
+    "source": {
+      "other": "Django Debug Toolbar is a useful tool for debugging Django web applications. It's a third-party package that is maintained by the community organization `Django Commons <https://github.com/django-commons>`_. The toolbar helps you understand how your application functions and to identify problems. It does so by providing panels that provide debug information about the current request and response."
+    },
+    "old": {
+      "other": "Django Debug Toolbar är ett användbart verktyg för felsökning av Django webbappar. Det är ett tredjepartspaket som underhålls av gemenskapsorganisationen `Django Commons <https://github.com/django-commons>`_. Verktygsfältet hjälper dig att förstå hur din app fungerar och att identifiera problem. Det gör det genom att tillhandahålla paneler som ger felsökningsinformation om den aktuella begäran och svaret."
+    },
+    "readback": {
+      "other": "Django Debug Toolbar är ett användbart verktyg för felsökning av Djangos webbapplikationer. Det är ett tredjepartspaket som underhålls av gemenskapsorganisationen `Django Commons <https://github.com/django-commons>`_. Verktygsfältet hjälper dig att förstå hur din applikation fungerar och att identifiera problem. Det gör det genom att tillhandahålla paneler med felsökningsinformation om den aktuella begäran och svaret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:80ffb7af8b55e6c3723ffd50107ef896:l:sv",
+    "source": {
+      "other": "Django Debug Toolbar requires several setup steps. Follow them in `its installation guide <https://django-debug-toolbar.readthedocs.io/en/latest/installation.html>`_. The steps are not duplicated in this tutorial, because as a third-party package, it may change separately to Django's schedule."
+    },
+    "old": {
+      "other": "Django Debug Toolbar kräver flera installationssteg. Följ anvisningarna i `its installation guide <https://django-debug-toolbar.readthedocs.io/en/latest/installation.html>`_. Stegen återges inte i den här handledningen eftersom tredjepartspaketet kan ändras enligt en annan tidsplan än Django."
+    },
+    "readback": {
+      "other": "Django Debug Toolbar kräver flera installationssteg. Följ anvisningarna i `installationsguiden <https://django-debug-toolbar.readthedocs.io/en/latest/installation.html>`_. Stegen återges inte i den här handledningen eftersom tredjepartspaketet kan ändras enligt en annan tidsplan än Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:89f5cb69622c612ae61c287010e03868:l:sv",
+    "source": {
+      "other": "Once installed, you should be able to see the DjDT \"handle\" on the right side of the browser window when you browse to ``http://localhost:8000/admin/``. Click it to open the debug toolbar and use the tools in each panel. See the `panels documentation page`__ for more information on what the panels show."
+    },
+    "old": {
+      "other": "När installationen är klar bör du se DjDT:s ”handtag” på höger sida av webbläsarfönstret när du besöker ``http://localhost:8000/admin/``. Klicka på det för att öppna felsökningsverktygsfältet och använda verktygen i varje panel. Se `panels documentation page`__ för mer information om vad panelerna visar."
+    },
+    "readback": {
+      "other": "När installationen är klar bör du se DjDT:s ”handtag” på höger sida av webbläsarfönstret när du besöker ``http://localhost:8000/admin/``. Klicka på det för att öppna felsökningsverktygsfältet och använda verktygen i varje panel. Se `dokumentationen om panelerna`__ för mer information om vad panelerna visar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:f6f580d017c11e0de7792424874b4064:l:sv",
+    "source": {
+      "other": "If the problem is with a specific package, check if there's a troubleshooting guide or FAQ in the package's documentation. For example the Django Debug Toolbar has a `Tips section <https://django-debug-toolbar.readthedocs.io/en/latest/tips.html>`_ that outlines troubleshooting options."
+    },
+    "old": {
+      "other": "Om problemet är med ett specifikt paket, kontrollera om det finns en felsökningsguide eller vanliga frågor i paketets dokumentation. Till exempel har Django Debug Toolbar ett avsnitt med tips <https://django-debug-toolbar.readthedocs.io/en/latest/tips.html>`_ som beskriver felsökningsalternativ."
+    },
+    "readback": {
+      "other": "Om problemet gäller ett visst paket, kontrollera om det finns en felsökningsguide eller vanliga frågor i paketets dokumentation. Django Debug Toolbar har till exempel ett `avsnitt med tips <https://django-debug-toolbar.readthedocs.io/en/latest/tips.html>`_ som beskriver olika sätt att felsöka."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:c6d84ebad1c1cc908262f77c08b6a24b:l:sv",
+    "source": {
+      "other": "Search for similar issues on the package's issue tracker. Django Debug Toolbar’s is `on GitHub <https://github.com/django-commons/django-debug-toolbar/issues>`_."
+    },
+    "old": {
+      "other": "Sök efter liknande ärenden i paketets ärendehanterare. För Django Debug Toolbar finns den `on GitHub <https://github.com/django-commons/django-debug-toolbar/issues>`_."
+    },
+    "readback": {
+      "other": "Sök efter liknande ärenden i paketets ärendehanterare. För Django Debug Toolbar finns den `på GitHub <https://github.com/django-commons/django-debug-toolbar/issues>`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:b92157fea8b1cb263796f4d003ea445f:l:sv",
+    "source": {
+      "other": "It can be difficult to know what third-party packages you should use. This depends on your needs and goals. Sometimes it's fine to use a package that's in its alpha state. Other times, you need to know it's production ready. `Adam Johnson has a blog post <https://adamj.eu/tech/2021/11/04/the-well-maintained-test/>`_ that outlines a set of characteristics that qualifies a package as \"well maintained\". Django Packages shows data for some of these characteristics, such as when the package was last updated."
+    },
+    "old": {
+      "other": "Det kan vara svårt att veta vilka tredjepartspaket du bör använda. Det beror på dina behov och mål. Ibland går det bra att använda ett paket som är i alfastadiet. Andra gånger behöver du veta att det är redo för produktion. `Adam Johnson has a blog post <https://adamj.eu/tech/2021/11/04/the-well-maintained-test/>`_ som beskriver ett antal egenskaper som kännetecknar ett ”väl underhållet” paket. Django Packages visar data för några av dessa egenskaper, till exempel när paketet senast uppdaterades."
+    },
+    "readback": {
+      "other": "Det kan vara svårt att veta vilka tredjepartspaket du bör använda. Det beror på dina behov och mål. Ibland går det bra att använda ett paket som är i alfastadiet. Andra gånger behöver du veta att det är redo för produktion. `Adam Johnson har ett blogginlägg <https://adamj.eu/tech/2021/11/04/the-well-maintained-test/>`_ som beskriver ett antal egenskaper som kännetecknar ett ”väl underhållet” paket. Django Packages visar data för några av dessa egenskaper, till exempel när paketet senast uppdaterades."
+    }
   }
 ]
