@@ -191,3 +191,5 @@ Roof-granskningen omfattar 751 saknade poster i Lufts länkade filer och ytterli
 Phosphor har fått 125 lokalt granskade tillägg utifrån Babblebirds aktuella läs-API. De 50 befintliga posterna har bevarats. Tilläggen är ännu inte sparade i Babblebird.
 
 Läs-API:t inventerades för samtliga 43 områden. Kör audit-babblebird.py följt av compare-babblebird.py för en ny jämförelse. Rapporter finns i qa/babblebird/. Lokala förslag och livevärden kan skilja sig även när båda är giltiga.
+
+Flatbeds 116 poster har jämförts rad för rad med engelskan. Bland annat förtydligades textigenkänningens språk och skanningsläget. Se qa/manual-review.tsv. Översättningarna är fortfarande lokala.

@@ -24,7 +24,7 @@ document-pages =
     }
 document-clear = Ta bort alla sidor
 more = Mer
-mode-label = Så ser sidorna ut
+mode-label = Sidornas färgläge
 mode-colour = Färg
 mode-grey = Gråskala
 mode-black-and-white = Svartvitt
@@ -33,7 +33,7 @@ save-open = Spara…
 welcome-glass = Lägg en sida med framsidan nedåt på skannerglaset
 welcome-feeder = Lägg sidorna i skannerns dokumentmatare
 welcome-camera = Lägg sidan plant i bra ljus och håll kameran ovanför den
-welcome-drop = Eller släpp in foton av sidor som du tagit tidigare.
+welcome-drop = Eller dra hit foton av sidor som du tagit tidigare.
 
 ## Scanning
 
@@ -115,7 +115,7 @@ save-searchable = Sökbar text
 save-searchable-detail = Gör att du kan hitta och kopiera texten
 save-searchable-missing = Textigenkänning är inte installerad
 save-paper = Sidstorlek
-paper-automatic = Som skannad
+paper-automatic = Som vid skanning
 paper-a4 = A4
 paper-letter = Letter
 save-pictures-one = Sidan sparas som en bild
@@ -141,7 +141,7 @@ saved-several =
         [one] Sidan har sparats.
        *[other] Alla { $count } sidor har sparats.
     }
-saved-show = Visa i mapp
+saved-show = Visa i mappen
 saved-send = Skicka…
 send-failed = Det gick inte att skicka: { $reason }
 
@@ -164,9 +164,9 @@ identity-trust = Lita på skannern
 ## Settings
 
 settings-title = Inställningar
-settings-fine = Fina detaljer
+settings-fine = Detaljerad skanning
 settings-fine-detail = För liten text och foton. Skanningen tar längre tid.
-settings-languages = Språk att läsa
+settings-languages = Språk för textigenkänning
 settings-languages-detail = Det går att söka i sparade PDF-filer på de här språken.
 settings-languages-missing = Textigenkänning är inte installerad, så det går inte att söka i sparade PDF-filer.
 
