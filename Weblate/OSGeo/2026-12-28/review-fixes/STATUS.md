@@ -11,3 +11,5 @@ DigiAgriApp Server: 132 felaktiga platshållare rättades och återlästes exakt
 Källkontroll av procentvarningarna: src/report/pdf.py använder ”% of plants” och ”% of fruits” som fristående tabellrubriker utan %-interpolering. De två svenska rubrikerna är därför oförändrade med vanligt procenttecken. De sju msgfmt-felen gäller felaktiga python-format-flaggor i källkatalogen. Källprojektet behöver korrigera flaggorna. l10n-lint tolkar dessutom två procenttecken som formatdirektiv. Detta kvarstår som blockerare för helt ren fullfilskontroll.
 
 Ytterligare fyra DigiAgriApp-rättningar av GIS-begreppet features skickades och verifierades mot servern.
+
+Ytterligare elva DigiAgriApp-rättningar av plant (planta) skickades och återlästes. Källkoden använder begreppet för enskilda plantor.
