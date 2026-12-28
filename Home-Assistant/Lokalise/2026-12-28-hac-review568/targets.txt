@@ -1,0 +1,22 @@
+Innan du slutför konfigurationen av engångslösenord (OTP) ska du bekräfta med en verifieringskod. Skanna QR-koden med din autentiseringsapp. Om du inte har någon rekommenderar vi antingen {auth_app1} eller {auth_app2}.
+
+När du har skannat koden anger du den sexsiffriga koden från din app för att verifiera inställningen. Om du har problem med att skanna QR-koden kan du göra en manuell konfiguration med koden **`{code}`**.
+{integration_title}-åtgärden `notify.{service_name}` har migrerats, men det verkar fortfarande som om den gamla `notify`-åtgärden används.
+
+En ny `notify`-entitet finns nu tillgänglig som ersätter varje äldre `notify`-åtgärd.
+
+Uppdatera automatiseringar och skript så att de använder den nya åtgärden `notify.send_message` som den nya entiteten tillhandahåller. När du är klar väljer du Bekräfta och startar om Home Assistant.
+Sky Hub skapar nu egna entiteter för enhetsspårning, men följande poster från den gamla YAML-konfigurationen finns fortfarande kvar i `{path}` för enheter som routern på `{host}` spårar:
+
+{devices}
+
+De äldre enhetsspårarna kan stå i konflikt med de nya entiteterna och hindra dem från att uppdateras.
+
+Ta bort posterna från `{path}` och starta om Home Assistant.
+Kodförrådet för appen {addon} saknas. Det innebär att appen inte får uppdateringar och att säkerhetskopior kanske inte kan återställas korrekt, eftersom Home Assistant Supervisor kanske inte kan skapa eller hämta de resurser som krävs.
+
+Kontrollera [dokumentationen för appen]({addon_url}) för installationsanvisningar och lägg till kodförrådet i butiken.
+Din OTBR stöder inte Border Agent-ID.
+
+Åtgärda problemet genom att uppdatera OTBR till den senaste versionen och starta om Home Assistant.
+Om du använder en OTBR som är integrerad i Home Assistant, uppdatera antingen tillägget OpenThread Border Router eller Silicon Labs Multiprotocol. Uppdatera annars den OTBR du hanterar själv.
