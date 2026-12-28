@@ -1,3 +1,5 @@
-# DigiAgriApp
+# DigiAgriApp – svenska
 
-2026-12-28. Weblate före: 1 070/1 695 översatta, 328 tomma och 297 som behöver redigeras. Django: 568 uppdaterade i fem deltan, återlästa exakt, nu 0 tomma och 0 fuzzy. App: 22 nya strängar och QGIS-plugin: 32 färdiga översättningar, återlästa. Serverns formatkontroll med msgfmt och l10n-lint, QGIS med lrelease6. API blockerades av Cloudflare, därför användes inloggad Weblate. App Fastlane har tre saknade changelog-filer som behöver hanteras separat. Webbplats och presentation hade inga saknade nycklar. Befintliga översättningar är inte fullständigt radgranskade.
+2026-12-28. F-Droid publicerade version 0.5.4 den 24 maj 2026. Dokumentationen anger server 0.6.1. Weblate före 1 692/1 695, efter 1 695/1 695. Tidigare arbete omfattade Django, app och QGIS-plugin. Tre Fastlane-texter (29–31) skrevs i webbläsaren och återlästes i serverns ZIP. Version 30 kortades för gränsen på 500 tecken. ZIP och texter finns här.
+
+Weblates API blockerades av Cloudflare. Äldre svenska texter har inte genomgått fullständig manuell radgranskning. Kontroller finns kvar i Weblate.

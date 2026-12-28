@@ -1,3 +1,9 @@
-# GRASS
+# GRASS – svenska
 
-2026-12-28. Weblate före: 46 010/51 156 översatta, 5 146 ofärdiga. Senaste officiella GitHub-release 8.6.0, 2026-12-16. Fullständigt originalarkiv hämtat. Källtexter och tekniska platshållare kontrollerade. Grundversionen fick 125 rättade/nya bibliotekssträngar, 58 modulsträngar och 148 gränssnittssträngar. Ändringar återlästa från servern. Länkade 8.5/8.6-versioner hade samma översättningar vid återläsning. msgfmt och l10n-lint genomförda på skickade deltan. Återstående strängar är ofärdiga, och flera befintliga översättningar har ännu inte radgranskats. Ingen automatisk godkänning av osäkra TM-träffar.
+2026-12-28. Senaste officiella release 8.6.0, 2026-12-16.
+
+Weblate visar 100 % för grasslibs, grassmods och grasswxpy i huvudversionen samt 8.5 och 8.6. Ingen tom eller fuzzy i återlästa PO-filer. Huvudversionens semantiska skillnader mot originalen är 443, 532 respektive 1 130 strängar. Versionsgrenarna överlappar huvudversionen och ska inte summeras som unika bidrag.
+
+Alla PO-filer har kontrollerats med msgfmt, l10n-lint utan --gtk och hunspell med sv_SE. Lint rapporterar 0 fel men varningar, främst skiljetecken. Stavningslistorna innehåller även GRASS-kommandon, GIS-termer, kod och egennamn. Dessa kräver kontextuell bedömning. En fullständig manuell radgranskning av alla äldre översättningar är ännu inte utförd. Weblate har kvar kontrollmarkeringar.
+
+GRASS-ordlistan visar 82/82 översatta. Sök och redigeringsvyer visar korrigerade termer. TBX-exporten återger vissa dubbletter som tomma eller med äldre text trots att respektive redigeringsvy visar rätt värde. Exporten kan därför inte betraktas som exakt verifierad.

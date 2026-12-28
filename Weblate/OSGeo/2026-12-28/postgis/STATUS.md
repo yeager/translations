@@ -1,7 +1,5 @@
-# PostGIS Manual – svenska
+# PostGIS – svenska
 
-2026-12-28. Källans senaste Git-commit 6f480d1. Weblate visade 6 060/6 123 översatta före arbetet.
+2026-12-28. Officiell release 3.7.0 den 30 oktober 2026. Manualen hade 6 060/6 123 översatta före arbetet, nu 6 123/6 123. 63 nya översättningar och ytterligare en rättning från ”plugin” till ”insticksmodul” skickades via Weblate och återlästes.
 
-63 nya översättningar, 0 rättade befintliga. Weblate importerade 63, hoppade över 0 och hittade inte 0. Alla 63 jämfördes med den nedladdade serverfilen och stämde.
-
-msgfmt godkändes med varning om befintlig platshållare i Project-Id-Version. l10n-lint: 0 fel i hela filen, 290 varningar; delta godkändes. Hunspell markeringar förklaras huvudsakligen av DocBook-taggar och funktionsnamn. Befintliga översättningar har inte radgranskats fullständigt.
+msgfmt godkändes med befintlig standardrubrikvarning. l10n-lint utan --gtk gav 0 fel och 290 varningar i tidigare serverfil, många om skyddad markup. Hunspell sv_SE kördes. Stavningslistan omfattar även XML-taggar och tekniska namn. Fullständig manuell radgranskning av äldre texter återstår. Weblate visar kvarvarande kontrollmarkeringar.
