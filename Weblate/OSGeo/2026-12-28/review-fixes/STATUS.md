@@ -81,3 +81,4 @@ GRASS wxGUI: sex felaktiga formuleringar om avlastning och databasfel rättades 
 wxGUI 8.5 och 8.6: de sex avlastnings- och databasrättningarna var redan likalydande i Weblate och har nu verifierats exakt i nedladdade filer.
 GRASS kategorinummer: 3 + 22 + 1 rättningar i huvudkomponenterna, exakt återlästa. Motsvarande versionsdeltan kontrollerade lokalt inför import.
 Samtliga 52 kategoriposter i GRASS 8.5/8.6 var redan likalydande vid import och matchade nedladdade filer exakt.
+GRASS: 3 biblioteks- och 10 modulposter om X11, tolkning, tidsstämplar och omklassificering kontrollerades mot källkoden. Huvudversionen uppdaterade 11 och hade två redan likalydande. Versionerna 8.5/8.6 hade redan motsvarande texter. Samtliga följdposter återlästa exakt i serverfilerna.
