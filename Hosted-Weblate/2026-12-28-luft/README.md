@@ -157,3 +157,5 @@ Programvarutjänstens 63 poster jämfördes med engelskan. Felmeddelanden om ins
 Enhetsinställningarnas 330 poster jämfördes med engelskan. Bland annat rättades en stavning i inloggningsljud och texten om egna ljudfiler förtydligades.
 
 Personaliserings- och tillgänglighetsinställningarnas 140 poster jämfördes med engelskan. Överflödig text togs bort och benämningen på utvecklarverktyg böjdes konsekvent.
+
+Meet Lufts skrivbordsgränssnitt med 217 poster jämfördes med engelskan. Bland annat rättades beskrivningen av EFI-systempartitionen och felmeddelanden om USB-minnen.

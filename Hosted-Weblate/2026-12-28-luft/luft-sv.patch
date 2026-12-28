@@ -5481,6 +5481,15 @@ diff --git a/apps/store/meet/locales/sv/meet.ftl b/apps/store/meet/locales/sv/me
 diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/desktop/locales/sv/desktop.ftl
 --- a/apps/store/meet/desktop/locales/sv/desktop.ftl
 +++ b/apps/store/meet/desktop/locales/sv/desktop.ftl
+@@ -18,7 +18,7 @@
+ check-startup-mbr-windows = Luft behöver en GPT-disk. Windows kan konvertera den med MBR2GPT utan att förlora några filer.
+ check-startup-mbr-linux = Luft behöver en GPT-disk att starta från.
+ check-startup-no-esp = Ingen EFI-systempartition
+-check-startup-no-esp-detail = Luft lägger sina startfiler bredvid dem som redan finns på EFI-systempartitionen, och den här datorn har ingen.
++check-startup-no-esp-detail = Luft behöver en EFI-systempartition för sina startfiler.
+ check-startup-esp-full = EFI-systempartitionen är full
+ check-startup-esp-full-detail = Luft behöver { $size } MB där för sina startfiler. Det är oftast gamla kärnor eller startposter som tar upp utrymmet.
+ check-folder-fine = Inget partitioneras om
 @@ -26,7 +26,7 @@
  check-folder-encrypted = Dina filer ligger på en krypterad disk
  check-folder-encrypted-detail = Luft kan inte starta från en krypterad disk än. Använd ett USB-minne för att prova det i stället.
@@ -5490,7 +5499,7 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
  check-folder-filesystem = Luft kan inte starta från { $filesystem }
  check-folder-filesystem-detail = Det startar från ext4-, btrfs- och XFS-diskar. Använd ett USB-minne för att prova det i stället.
  check-space-free = { $size } GB ledigt
-@@ -44,9 +44,9 @@
+@@ -44,13 +44,13 @@
  check-system-encrypted = Det är krypterat, så det går ännu inte att ersätta det och behålla dina filer.
  check-system-unknown = Disken är indelad på ett sätt som gör att Luft ännu inte kan ersätta systemet och behålla dina filer.
  check-encryption-off = Windows är inte krypterat
@@ -5502,6 +5511,11 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
  check-encryption-changing = BitLocker krypterar eller dekrypterar fortfarande
  check-encryption-changing-detail = Vänta tills Windows är klart och kom sedan tillbaka. Du ser hur långt det har kommit i Inställningar, under Enhetskryptering.
  check-fast-startup-on = Snabbstart är på
+-check-fast-startup-on-detail = Windows går i viloläge i stället för att stängas av, och då förblir disken låst. Meet Luft erbjuder sig att stänga av Snabbstart före installationen.
++check-fast-startup-on-detail = Det kan göra att ljud och Wi-Fi inte fungerar i Luft. Meet Luft erbjuder sig att stänga av Snabbstart före omstarten.
+ check-fast-startup-off = Snabbstart är av
+ check-fast-startup-off-detail = Windows stängs av helt.
+ check-secure-boot-on = Secure Boot är på
 @@ -79,7 +79,7 @@
  check-firmware-key-f10 = F10
  check-firmware-key-f2-or-delete = F2 eller Delete
@@ -5536,8 +5550,8 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
 +    }
 +check-start-entries-detail =
 +    { $count ->
-+        [one] { $names } pekar på ett system som inte finns på den här datorn längre. Den kan städas bort.
-+       *[other] { $names } pekar på system som inte finns på den här datorn längre. De kan städas bort.
++        [one] { $names } pekar på ett system som inte längre finns på den här datorn. Startposten kan tas bort.
++       *[other] { $names } pekar på system som inte längre finns på den här datorn. Startposterna kan tas bort.
 +    }
  check-download-unavailable = Luft kan inte hämtas just nu
 -check-download-unavailable-detail = Meet Luft hämtar ungefär 3 GB. Se till att du är ansluten till internet och kontrollera igen, eller använd en ISO-fil för Luft som du redan har.
@@ -5554,15 +5568,46 @@ diff --git a/apps/store/meet/desktop/locales/sv/desktop.ftl b/apps/store/meet/de
  drive-guid-unreadable = Partitionens GUID går inte att läsa
  drive-not-gpt = Diskens partitionstabell är inte GPT
  drive-start-no-volume = Startpartitionen har ingen volym
-@@ -213,6 +215,8 @@
+@@ -212,15 +214,17 @@
+ live-no-home-folder = Det finns ingen hemmapp att spara Luft i
  live-no-app-data-folder = Det finns ingen lokal mapp för appdata att spara Luft i
  live-pointer-unreadable = Det går inte att läsa vilken version av Luft som är den senaste
- live-not-published = Luft är inte publicerat där
+-live-not-published = Luft är inte publicerat där
++live-not-published = Luft har inte publicerats där
 +live-pointer-not-signed = Listan över Luft-versioner är inte signerad av Lantharos, så inget hämtades
 +live-pointer-older = Servern erbjöd Luft { $offered }, som är äldre än { $seen } som den erbjöd tidigare, så inget hämtades
  live-checksum-unreadable = Kontrollsummefilen går inte att läsa
  live-checksum-not-read = Det gick inte att läsa kontrollsumman för Luft: { $error }
  live-download-damaged = Hämtningen skadades på vägen. Försök igen.
+-live-download-incomplete = { $file } saknas i det hämtade Luft
++live-download-incomplete = Den hämtade versionen av Luft saknar { $file }
+ live-download-not-resumable = Servern kan inte fortsätta hämtningen
+-live-not-signed = { $iso } är inte signerad
++live-not-signed = Signaturen saknas för { $iso }
+ live-signature-unreadable = Signaturen för { $iso } går inte att läsa
+-live-signature-wrong-key = { $iso } är inte signerad av Lantharos
++live-signature-wrong-key = { $iso } har inte signerats av Lantharos
+ live-signature-other-iso = Signaturen gäller { $signed }, inte { $iso }
+ live-iso-out-of-order = Filerna i ISO-filen ligger inte i en ordning som Meet Luft kan läsa
+ live-iso-not-iso = Det här är ingen ISO-avbildning
+@@ -234,7 +238,7 @@
+ stick-gone = USB-minnet finns inte längre. Anslut det igen och välj det på nytt.
+ stick-too-small = Luft får inte plats på det här USB-minnet. Använd ett på 4 GB eller mer.
+ stick-damaged = ISO-filen stämmer inte med sin kontrollsumma. Den kan ha skadats på vägen.
+-stick-read-back-differs = USB-minnet gav inte tillbaka det som skrevs till det. Det kan vara utslitet, så prova ett annat.
++stick-read-back-differs = Det som lästes tillbaka från USB-minnet stämde inte med det som skrevs till det. Minnet kan vara utslitet. Prova ett annat.
+ stick-download-unavailable = Luft kan inte hämtas just nu: { $error }
+ stick-download-failed = Det gick inte att hämta Luft: { $error }
+ stick-checksum-unreadable = Det går inte att läsa ISO-filens kontrollsumma: { $error }
+@@ -248,7 +252,7 @@
+ stick-copy-stopped = Kopieringen av Luft till USB-minnet avbröts: { $error }
+ stick-not-opened = Det gick inte att öppna USB-minnet: { $error }
+ stick-write-stopped = Skrivningen till USB-minnet avbröts: { $error }
+-stick-not-synced = USB-minnet tog inte emot allt: { $error }
++stick-not-synced = Det gick inte att skriva alla data till USB-minnet: { $error }
+ stick-read-back-failed = Det gick inte att läsa tillbaka USB-minnet: { $error }
+ stick-in-use = USB-minnet används fortfarande: { $error }
+ stick-device-in-use = { $device } används fortfarande: { $error }
 diff --git a/services/windows/locales/sv/neighbor.ftl b/services/windows/locales/sv/neighbor.ftl
 --- a/services/windows/locales/sv/neighbor.ftl
 +++ b/services/windows/locales/sv/neighbor.ftl
