@@ -41962,5 +41962,149 @@
     "readback": {
       "other": "``GenericForeignKey`` tar nu emot ett valfritt argument, ``for_concrete_model``. När det är ``False`` får fältet referera till proxymodeller. Standardvärdet är ``True`` för att behålla det gamla beteendet."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:950a505ff0df130fff2109a8c98909fe:l:sv",
+    "source": {
+      "other": "Raw queries (``Manager.raw()`` or ``cursor.execute()``) can now use the \"pyformat\" parameter style, where placeholders in the query are given as ``'%(name)s'`` and the parameters are passed as a dictionary rather than a list (except on SQLite). This has long been possible (but not officially supported) on MySQL and PostgreSQL, and is now also available on Oracle."
+    },
+    "old": {
+      "other": "Råa frågor (``Manager.raw()`` eller ``cursor.execute()``) kan nu använda parameterstilen \"pyformat\", där platshållare i frågan anges som ``\\'%(name)s\\'`` och parametrarna skickas som en ordbok i stället för en lista (utom på SQLite). Detta har länge varit möjligt, men inte officiellt stött, på MySQL och PostgreSQL och är nu även tillgängligt på Oracle."
+    },
+    "readback": {
+      "other": "Råa frågor (``Manager.raw()`` eller ``cursor.execute()``) kan nu använda parameterstilen ”pyformat”, där platshållare anges som ``'%(name)s'`` och parametrarna skickas som en ordbok i stället för en lista (utom på SQLite). Detta har länge varit möjligt, men inte officiellt stött, på MySQL och PostgreSQL och är nu även tillgängligt på Oracle."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:14195c03814c09013039e3f46f1bed5a:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher has been increased by 20%. This backwards compatible change will not affect existing passwords or users who have subclassed ``django.contrib.auth.hashers.PBKDF2PasswordHasher`` to change the default value. Passwords :ref:`will be upgraded <password-upgrades>` to use the new iteration count as necessary."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshasher har ökats med 20%. Denna bakåtkompatibla ändring kommer inte att påverka befintliga lösenord eller användare som har underklassat ``django.contrib.auth.hashers.PBKDF2PasswordHasher`` för att ändra standardvärdet. Lösenord :ref:` kommer att uppgraderas <password-upgrades>` för att använda det nya iterationsantalet vid behov."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshasharen har ökats med 20 %. Denna bakåtkompatibla ändring påverkar inte befintliga lösenord eller användare som har underklassat ``django.contrib.auth.hashers.PBKDF2PasswordHasher`` för att ändra standardvärdet. Lösenord :ref:`kommer att uppgraderas <password-upgrades>` till det nya antalet iterationer vid behov."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e0945e00a13ef5d57232ce41fb387be6:l:sv",
+    "source": {
+      "other": "Time zone-aware ``day``, ``month``, and ``week_day`` lookups"
+    },
+    "old": {
+      "other": "Tidszonmedvetna uppslagningar av ``dag``, ``månad`` och ``week_day``"
+    },
+    "readback": {
+      "other": "Uppslagningarna ``day``, ``month`` och ``week_day`` tar hänsyn till tidszoner"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3e4cac9c3212902a0ecccc253822f937:l:sv",
+    "source": {
+      "other": ":meth:`QuerySet.dates() <django.db.models.query.QuerySet.dates>` now returns a list of :class:`~datetime.date`. It used to return a list of :class:`~datetime.datetime`."
+    },
+    "old": {
+      "other": ":meth:`QuerySet.dates() <django.db.models.query.QuerySet.dates>` returnerar nu en lista med :class:`~datetime.date`. Den brukade returnera en lista med :class:`~datetime.datetime`."
+    },
+    "readback": {
+      "other": ":meth:`QuerySet.dates() <django.db.models.query.QuerySet.dates>` returnerar nu en lista med :class:`~datetime.date`-objekt. Tidigare returnerade den en lista med :class:`~datetime.datetime`-objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:09f6209c689287e51a0fba991fc0026d:l:sv",
+    "source": {
+      "other": "``date_hierarchy`` requires time zone definitions"
+    },
+    "old": {
+      "other": "``date_hierarchy`` kräver definitioner av tidszoner"
+    },
+    "readback": {
+      "other": "``date_hierarchy`` kräver definitioner av tidszoner"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cced33f1d816575e92f7f8c51dd5430d:l:sv",
+    "source": {
+      "other": "Extraction of translations after comments"
+    },
+    "old": {
+      "other": "Extrahering av översättningar efter kommentarer"
+    },
+    "readback": {
+      "other": "Extrahering av översättningar efter kommentarer"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3a0b0c108516776a4f3fc589219b256f:l:sv",
+    "source": {
+      "other": ":ref:`translator-comments-in-templates` specified using ``{#`` / ``#}`` need to be at the end of a line. If they are not, the comments are ignored and :djadmin:`makemessages` will generate a warning. For example:"
+    },
+    "old": {
+      "other": ":ref:`translator-comments-in-templates` som anges med ``{#`` / ``#}`` måste vara i slutet av en rad. Om de inte gör det ignoreras kommentarerna och :djadmin:`makemessages` genererar en varning. Ett exempel:"
+    },
+    "readback": {
+      "other": "Kommentarer som anges med :ref:`translator-comments-in-templates` och avgränsas med ``{#`` / ``#}`` måste stå sist på raden. Annars ignoreras de och :djadmin:`makemessages` skapar en varning. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f7a22fba457ce38c85900d58438c4b5c:l:sv",
+    "source": {
+      "other": "For Oracle, execute this query:"
+    },
+    "old": {
+      "other": "För Oracle, kör den här frågan:"
+    },
+    "readback": {
+      "other": "För Oracle kör du den här frågan:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da130942a5371c95f7964e2bcb886bb1:l:sv",
+    "source": {
+      "other": "Percent literals in ``cursor.execute`` queries"
+    },
+    "old": {
+      "other": "Bokstavliga procenttecken i ``cursor.execute``-frågor"
+    },
+    "readback": {
+      "other": "Bokstavliga procenttecken i ``cursor.execute``-frågor"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:973bc8fd345d0d84a8860c036d285012:l:sv",
+    "source": {
+      "other": "When you are running raw SQL queries through the :ref:`cursor.execute <executing-custom-sql>` method, the rule about doubling percent literals (``%``) inside the query has been unified. Past behavior depended on the database backend. Now, across all backends, you only need to double literal percent characters if you are also providing replacement parameters. For example::"
+    },
+    "old": {
+      "other": "När du kör råa SQL-frågor genom metoden :ref:`cursor.execute <executing-custom-sql>` gäller samma regel för dubblering av bokstavliga procenttecken (``%``) i frågan. Tidigare berodde beteendet på databasens bakände. Nu behöver du i alla bakändar bara dubblera bokstavliga procenttecken om du också anger ersättningsparametrar. Till exempel::"
+    },
+    "readback": {
+      "other": "När du kör råa SQL-frågor med metoden :ref:`cursor.execute <executing-custom-sql>` gäller nu samma regel för att dubblera bokstavliga procenttecken (``%``) i frågan. Tidigare berodde beteendet på databasmodulen. I alla moduler behöver du nu bara dubblera bokstavliga procenttecken om du också anger ersättningsparametrar. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ecfc43e310552c46ff5930b1b76888f:l:sv",
+    "source": {
+      "other": "(or its translation to the active locale) imposed as the help legend shown along them if neither :attr:`model <django.db.models.Field.help_text>` nor :attr:`form <django.forms.Field.help_text>` ``help_text`` attributes were specified by the user (or this string was appended to any ``help_text`` that was provided)."
+    },
+    "old": {
+      "other": "(eller dess översättning till den aktiva lokalen) som hjälptext bredvid dem om användaren varken hade angett attributet ``help_text`` för :attr:`modellen <django.db.models.Field.help_text>` eller för :attr:`formuläret <django.forms.Field.help_text>` (eller så lades strängen till i den angivna ``help_text``)."
+    },
+    "readback": {
+      "other": "(eller dess översättning för den aktiva språk- och regioninställningen) som hjälptext intill fälten om användaren varken hade angett ``help_text`` för :attr:`modellen <django.db.models.Field.help_text>` eller för :attr:`formuläret <django.forms.Field.help_text>`. Annars lades strängen till i den angivna ``help_text``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:714549998f3a38365902fe08a909a05b:l:sv",
+    "source": {
+      "other": "Applications that use Django :doc:`model form </topics/forms/modelforms>` facilities together with Django built-in form :doc:`fields </ref/forms/fields>` and :doc:`widgets </ref/forms/widgets>` aren't affected but need to be aware of what's described in :ref:`m2m-help_text-deprecation` below."
+    },
+    "old": {
+      "other": "Program som använder Djangos funktioner för :doc:`modellformulär </topics/forms/modelforms>` tillsammans med Djangos inbyggda formulär:doc:`fält </ref/forms/fields>` och :doc:`komponenter </ref/forms/widgets>` påverkas inte, men bör känna till det som beskrivs i :ref:`m2m-help_text-deprecation` nedan."
+    },
+    "readback": {
+      "other": "Program som använder Djangos funktioner för :doc:`modellformulär </topics/forms/modelforms>` tillsammans med Djangos inbyggda formulärfält (:doc:`fält </ref/forms/fields>`) och :doc:`widgetar </ref/forms/widgets>` påverkas inte, men bör känna till det som beskrivs i :ref:`m2m-help_text-deprecation` nedan."
+    }
   }
 ]
