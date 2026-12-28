@@ -155,3 +155,5 @@ Rovers 332 poster jämfördes radvis med engelskan. Bland annat förtydligades f
 Programvarutjänstens 63 poster jämfördes med engelskan. Felmeddelanden om installation och sandlådans mappar förtydligades.
 
 Enhetsinställningarnas 330 poster jämfördes med engelskan. Bland annat rättades en stavning i inloggningsljud och texten om egna ljudfiler förtydligades.
+
+Personaliserings- och tillgänglighetsinställningarnas 140 poster jämfördes med engelskan. Överflödig text togs bort och benämningen på utvecklarverktyg böjdes konsekvent.
