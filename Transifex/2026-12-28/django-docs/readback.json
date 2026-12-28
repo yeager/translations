@@ -605,7 +605,7 @@
       "other": "Then in the template any number of arguments, separated by spaces, may be passed to the template tag. Like in Python, the values for keyword arguments are set using the equal sign (\"``=``\") and must be provided after the positional arguments. For example:"
     },
     "old": {
-      "other": "I mallen kan sedan valfritt antal blankstegsavgränsade argument skickas till malltaggen. Precis som i Python anges värden för nyckelordsargument med likhetstecknet (``=``) och måste följa efter de positionella argumenten. Till exempel:"
+      "other": "I mallen kan sedan valfritt antal blankstegsavgränsade argument skickas till malltaggen. Precis som i Python anges värden för nyckelordsargument med likhetstecknet (``=``) och måste följa efter de positionsbaserade argumenten. Till exempel:"
     },
     "readback": {
       "other": "I mallen kan sedan valfritt antal blankstegsavgränsade argument skickas till malltaggen. Precis som i Python anges värden för nyckelordsargument med likhetstecknet (``=``) och måste följa efter de positionsbaserade argumenten. Till exempel:"
@@ -617,10 +617,142 @@
       "other": "Block tags are closed with ``end{name}`` (for example, ``endchart``). This can be customized with the ``end_name`` parameter::"
     },
     "old": {
-      "other": "Blocktaggar avslutas med ``end{name}`` (t.ex. ``endchart``). Detta kan anpassas med parametern ``end_name``::"
+      "other": "Blocktaggar avslutas med ``end{name}`` (till exempel ``endchart``). Detta kan anpassas med parametern ``end_name``::"
     },
     "readback": {
       "other": "Blocktaggar avslutas med ``end{name}`` (till exempel ``endchart``). Detta kan anpassas med parametern ``end_name``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:19c87442bcb47d874566efc4184726c3:l:sv",
+    "source": {
+      "other": "Supports accepting any number of positional or keyword arguments."
+    },
+    "old": {
+      "other": "Accepterar valfritt antal positionsbaserade argument och nyckelordsargument."
+    },
+    "readback": {
+      "other": "Accepterar valfritt antal positionsbaserade argument och nyckelordsargument."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e0d393139ef048ab078b4bb179003d63:l:sv",
+    "source": {
+      "other": "A complete example"
+    },
+    "old": {
+      "other": "Ett fullständigt exempel"
+    },
+    "readback": {
+      "other": "Ett fullständigt exempel"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1a88f719fe9922edde0f5a36800ea86c:l:sv",
+    "source": {
+      "other": "``inclusion_tag`` functions may accept any number of positional or keyword arguments. For example::"
+    },
+    "old": {
+      "other": "Funktioner för ``inclusion_tag`` kan ta emot valfritt antal positionsbaserade argument och nyckelordsargument. Till exempel::"
+    },
+    "readback": {
+      "other": "Funktioner för ``inclusion_tag`` kan ta emot valfritt antal positionsbaserade argument och nyckelordsargument. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:14b74279bc0e27aec5eb61b6cbf1b9e8:l:sv",
+    "source": {
+      "other": "Now, create and register the inclusion tag by calling the ``inclusion_tag()`` method on a ``Library`` object. Following our example, if the above template is in a file called ``results.html`` in a directory that's searched by the template loader, we'd register the tag like this::"
+    },
+    "old": {
+      "other": "Skapa och registrera nu inkluderingstaggen genom att anropa metoden ``inclusion_tag()`` på ett ``Library``-objekt. Om mallen ovan i vårt exempel finns i filen ``results.html`` i en katalog där mallinläsaren söker, registrerar vi taggen så här::"
+    },
+    "readback": {
+      "other": "Skapa och registrera nu inkluderingstaggen genom att anropa metoden ``inclusion_tag()`` på ett ``Library``-objekt. Om mallen ovan i vårt exempel finns i filen ``results.html`` i en katalog där mallinläsaren söker, registrerar vi taggen så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5c63d975bf9ccf1a6953f2d83fdf84fa:l:sv",
+    "source": {
+      "other": "Sometimes, your inclusion tags might require a large number of arguments, making it a pain for template authors to pass in all the arguments and remember their order. To solve this, Django provides a ``takes_context`` option for inclusion tags. If you specify ``takes_context`` in creating a template tag, the tag will have no required arguments, and the underlying Python function will have one argument -- the template context as of when the tag was called."
+    },
+    "old": {
+      "other": "Ibland kan inkluderingstaggar kräva många argument, vilket gör det besvärligt för mallförfattare att skicka alla och minnas ordningen. Därför har Django alternativet ``takes_context`` för inkluderingstaggar. Om du anger det när du skapar en malltagg behöver taggen inga obligatoriska argument. Den underliggande Pythonfunktionen får ett argument, nämligen mallkontexten när taggen anropades."
+    },
+    "readback": {
+      "other": "Ibland kan inkluderingstaggar kräva många argument, vilket gör det besvärligt för mallförfattare att skicka alla och minnas ordningen. Därför har Django alternativet ``takes_context`` för inkluderingstaggar. Om du anger det när du skapar en malltagg behöver taggen inga obligatoriska argument. Den underliggande Pythonfunktionen får ett argument, nämligen mallkontexten när taggen anropades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d937c580317b0be0f92e290e2f0cf043:l:sv",
+    "source": {
+      "other": "For example, say you're writing an inclusion tag that will always be used in a context that contains ``home_link`` and ``home_title`` variables that point back to the main page. Here's what the Python function would look like::"
+    },
+    "old": {
+      "other": "Anta till exempel att du skriver en inkluderingstagg som alltid används i en kontext med variablerna ``home_link`` och ``home_title``, vilka pekar tillbaka på huvudsidan. Pythonfunktionen kan då se ut så här::"
+    },
+    "readback": {
+      "other": "Anta till exempel att du skriver en inkluderingstagg som alltid används i en kontext med variablerna ``home_link`` och ``home_title``, vilka pekar tillbaka på huvudsidan. Pythonfunktionen kan då se ut så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:70032117325bbd726a7e12f014a81228:l:sv",
+    "source": {
+      "other": "When Django compiles a template, it splits the raw template text into *nodes*. Each node is an instance of ``django.template.Node`` and has a ``render()`` method. A compiled template is a list of ``Node`` objects. When you call ``render()`` on a compiled template object, the template calls ``render()`` on each ``Node`` in its node list, with the given context. The results are all concatenated together to form the output of the template."
+    },
+    "old": {
+      "other": "När Django kompilerar en mall delar det upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i listan med den angivna kontexten. Resultaten sammanfogas till mallens utdata."
+    },
+    "readback": {
+      "other": "När Django kompilerar en mall delar Django upp den råa malltexten i *noder*. Varje nod är en instans av ``django.template.Node`` och har metoden ``render()``. En kompilerad mall är en lista med ``Node``-objekt. När du anropar ``render()`` på ett kompilerat mallobjekt anropar mallen ``render()`` på varje ``Node`` i listan med den angivna kontexten. Resultaten sammanfogas till mallens utdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fd181244ca6e0f0c91ab2ed9e13e75e7:l:sv",
+    "source": {
+      "other": "For example, let's write a full implementation of our template tag, ``{% current_time %}``, that displays the current date/time, formatted according to a parameter given in the tag, in :func:`~time.strftime` syntax. It's a good idea to decide the tag syntax before anything else. In our case, let's say the tag should be used like this:"
+    },
+    "old": {
+      "other": "Låt oss till exempel skriva en fullständig implementering av vår malltagg, ``{% current_time %}``, som visar aktuellt datum/tid, formaterat enligt en parameter som anges i taggen, i :func:`~time.strftime`-syntax. Det är en bra idé att bestämma taggens syntax före allt annat. I vårt fall kan vi säga att taggen ska användas så här:"
+    },
+    "readback": {
+      "other": "Låt oss till exempel skriva en fullständig implementering av vår malltagg, ``{% current_time %}``, som visar aktuellt datum och klockslag, formaterat enligt en parameter som anges i taggen, i :func:`~time.strftime`-syntax. Det är en bra idé att bestämma taggens syntax före allt annat. I vårt fall kan vi säga att taggen ska användas så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:aab739c7f0b2987b503570ae4b0b2307:l:sv",
+    "source": {
+      "other": "This function is responsible for raising ``django.template.TemplateSyntaxError``, with helpful messages, for any syntax error."
+    },
+    "old": {
+      "other": "Denna funktion är ansvarig för att skapa ``django.template.TemplateSyntaxError``, med användbara meddelanden, för alla syntaxfel."
+    },
+    "readback": {
+      "other": "Denna funktion ska utlösa ``django.template.TemplateSyntaxError``, med informativa meddelanden, för alla syntaxfel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:09392cffe1353f6be8bdf8db1c68d175:l:sv",
+    "source": {
+      "other": "The parsing is very low-level. The Django developers have experimented with writing small frameworks on top of this parsing system, using techniques such as EBNF grammars, but those experiments made the template engine too slow. It's low-level because that's fastest."
+    },
+    "old": {
+      "other": "Parsningen sker på mycket låg nivå. Djangos utvecklare har experimenterat med små ramverk ovanpå det här parsningssystemet och använt tekniker som EBNF-grammatiker, men försöken gjorde mallmotorn för långsam. Den arbetar på låg nivå för att det går snabbast så."
+    },
+    "readback": {
+      "other": "Parsningen sker på mycket låg nivå. Djangos utvecklare har experimenterat med små ramverk ovanpå det här parsningssystemet och använt tekniker som EBNF-grammatiker, men försöken gjorde mallmotorn för långsam. Den arbetar på låg nivå eftersom det är snabbast."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b0b0303aabe0abe5f8f73d2a37e3fb64:l:sv",
+    "source": {
+      "other": "The function returns a ``CurrentTimeNode`` with everything the node needs to know about this tag. In this case, it passes the argument -- ``\"%Y-%m-%d %I:%M %p\"``. The leading and trailing quotes from the template tag are removed in ``format_string[1:-1]``."
+    },
+    "old": {
+      "other": "Funktionen returnerar en ``CurrentTimeNode`` med allt noden behöver veta om den här taggen. I det här fallet skickar den argumentet -- ``\"%Y-%m-%d %I:%M %p\"``. De inledande och avslutande citaten från malltaggen tas bort i ``format_string[1:-1]``."
+    },
+    "readback": {
+      "other": "Funktionen returnerar en ``CurrentTimeNode`` med allt noden behöver veta om den här taggen. I det här fallet skickar den argumentet – ``\"%Y-%m-%d %I:%M %p\"``. De inledande och avslutande citattecknen från malltaggen tas bort i ``format_string[1:-1]``."
     }
   }
 ]
