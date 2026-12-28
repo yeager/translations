@@ -49342,5 +49342,365 @@
     "readback": {
       "other": "Valideringsrubriker för osäkra HTTP-metoder"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:074a67874a96d580bfc97e19b9eee888:l:sv",
+    "source": {
+      "other": "The second way to generate summary values is to generate an independent summary for each object in a :class:`.QuerySet`. For example, if you are retrieving a list of books, you may want to know how many authors contributed to each book. Each Book has a many-to-many relationship with the Author; we want to summarize this relationship for each book in the ``QuerySet``."
+    },
+    "old": {
+      "other": "Det andra sättet att generera sammanfattningsvärden är att generera en oberoende sammanfattning för varje objekt i en :class:`.QuerySet`. Om du t.ex. hämtar en lista med böcker kanske du vill veta hur många författare som har bidragit till varje bok. Varje bok har en många-till-många-relation med författaren; vi vill sammanfatta denna relation för varje bok i ``QuerySet``."
+    },
+    "readback": {
+      "other": "Det andra sättet att skapa sammanfattningsvärden är att beräkna en separat sammanfattning för varje objekt i en :class:`.QuerySet`. Om du till exempel hämtar en lista med böcker kanske du vill veta hur många författare som har bidragit till varje bok. Varje bok har en många-till-många-relation med författare som vi vill sammanfatta för varje bok i ``QuerySet``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1899b7ec67c219e5b1498c73a920c75a:l:sv",
+    "source": {
+      "other": "For example, we can ask for all publishers, annotated with their respective total book stock counters (note how we use ``'book'`` to specify the ``Publisher`` -> ``Book`` reverse foreign key hop):"
+    },
+    "old": {
+      "other": "Vi kan till exempel hämta alla förlag och annotera dem med det totala antalet böcker i lagret. Observera att ``'book'`` anger den omvända främmande nyckelrelationen ``Publisher`` -> ``Book``:"
+    },
+    "readback": {
+      "other": "Vi kan till exempel hämta alla förlag och annotera dem med det totala antalet böcker i respektive förlags lager. Observera att ``'book'`` anger det omvända steget via den främmande nyckeln från ``Publisher`` till ``Book``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4d11db8a227ad22f22c84a498e8eac48:l:sv",
+    "source": {
+      "other": "When used with an ``annotate()`` clause, a filter has the effect of constraining the objects for which an annotation is calculated. For example, you can generate an annotated list of all books that have a title starting with \"Django\" using the query:"
+    },
+    "old": {
+      "other": "Tillsammans med ``annotate()`` begränsar ett filter vilka objekt som annoteringen beräknas för. Följande fråga skapar till exempel en annoterad lista över alla böcker vars titel börjar med ”Django”:"
+    },
+    "readback": {
+      "other": "Tillsammans med ``annotate()`` begränsar ett filter vilka objekt annoteringen beräknas för. Följande fråga skapar till exempel en annoterad lista över alla böcker vars titel börjar med ”Django”:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1ac73a2f5252d8ed32e3d1e6cb04e61:l:sv",
+    "source": {
+      "other": "For example, to order a ``QuerySet`` of books by the number of authors that have contributed to the book, you could use the following query:"
+    },
+    "old": {
+      "other": "Om du t.ex. vill sortera ett ``QuerySet`` med böcker efter antalet författare som har bidragit till boken kan du använda följande fråga:"
+    },
+    "readback": {
+      "other": "Om du till exempel vill sortera en ``QuerySet`` med böcker efter antalet författare som har bidragit till respektive bok kan du använda följande fråga:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:56c1405a535732ca876100c13a5b5b06:l:sv",
+    "source": {
+      "other": "...which will group the ``Item`` objects by their common ``data`` values and then count the number of ``id`` values in each group. Except that it won't quite work. The ordering by ``name`` will also play a part in the grouping, so this query will group by distinct ``(data, name)`` pairs, which isn't what you want. Instead, you should construct this queryset::"
+    },
+    "old": {
+      "other": "...som kommer att gruppera ``Item``-objekten efter deras gemensamma ``data``-värden och sedan räkna antalet ``id``-värden i varje grupp. Förutom att det inte riktigt kommer att fungera. Ordningen efter ``name`` kommer också att spela en roll i grupperingen, så den här frågan kommer att gruppera efter distinkta ``(data, namn)`` par, vilket inte är vad du vill. Istället bör du konstruera denna queryset::"
+    },
+    "readback": {
+      "other": "...vilket grupperar ``Item``-objekten efter deras gemensamma ``data``-värden och sedan räknar antalet ``id``-värden i varje grupp. Det fungerar dock inte riktigt. Sorteringen efter ``name`` påverkar också grupperingen, så frågan grupperar efter unika par av ``(data, name)``, vilket du vill undvika. Skapa i stället denna frågeuppsättning::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5cfbc33e9ca285dcf1bf24bed7c4d371:l:sv",
+    "source": {
+      "other": "If we delete an ``Article``, its related ``Publication`` instances won't be able to access it:"
+    },
+    "old": {
+      "other": "Om vi tar bort ett ``Article``-objekt kan dess relaterade ``Publication``-objekt inte längre komma åt det:"
+    },
+    "readback": {
+      "other": "Om vi tar bort ett ``Article``-objekt kan dess relaterade ``Publication``-objekt inte längre komma åt det:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:71c30925bc30ff008dcf6a8914ce350d:l:sv",
+    "source": {
+      "other": "Removing ``Publication`` from an ``Article``:"
+    },
+    "old": {
+      "other": "Ta bort ``Publication`` från ett ``Article``:"
+    },
+    "readback": {
+      "other": "Ta bort ett ``Publication``-objekt från ett ``Article``-objekt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0622229c9509a39964b4aab3395cfa77:l:sv",
+    "source": {
+      "other": "Add the same article to a different article set - check that it moves:"
+    },
+    "old": {
+      "other": "Lägg till samma artikel i en annan artikeluppsättning och kontrollera att den flyttas:"
+    },
+    "readback": {
+      "other": "Lägg till samma artikel i en annan artikeluppsättning och kontrollera att den flyttas:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:96e2ee3964466eace43e6dd8ce37b7dc:l:sv",
+    "source": {
+      "other": "To define a one-to-one relationship, use :class:`~django.db.models.OneToOneField`."
+    },
+    "old": {
+      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-till-en-relation."
+    },
+    "readback": {
+      "other": "Använd :class:`~django.db.models.OneToOneField` för att definiera en en-till-en-relation."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a2af61f86f2a706084c9b1939dc9d6d1:l:sv",
+    "source": {
+      "other": "A Place can access its restaurant, if available:"
+    },
+    "old": {
+      "other": "Ett ``Place`` kan komma åt sitt ``Restaurant``, om det finns:"
+    },
+    "readback": {
+      "other": "Ett ``Place`` kan komma åt sitt ``Restaurant``, om det finns:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:977dc50753456b1535c354955785ee4c:l:sv",
+    "source": {
+      "other": "Set the place using assignment notation. Because place is the primary key on Restaurant, the save will create a new restaurant:"
+    },
+    "old": {
+      "other": "Ange platsen med tilldelningssyntax. Eftersom ``place`` är primärnyckeln i ``Restaurant`` skapar sparandet en ny restaurang:"
+    },
+    "readback": {
+      "other": "Ange platsen med tilldelningssyntax. Eftersom platsen är primärnyckeln i ``Restaurant`` skapar sparandet en ny restaurang:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b1efe0e3a06cb880b822ae1798c252bf:l:sv",
+    "source": {
+      "other": "Fetches the missing field for the current instance and its \"peers\"—instances that came from the same initial ``QuerySet``. The behavior of this mode is based on the assumption that if you need a field for one instance, you probably need it for all instances in the same batch, since you'll likely process them all identically."
+    },
+    "old": {
+      "other": "Hämtar det saknade fältet för den aktuella instansen och dess ”kamrater”, det vill säga instanser från samma ursprungliga ``QuerySet``. Läget utgår från att om du behöver ett fält för en instans behöver du troligen fältet för alla instanser i samma grupp, eftersom du sannolikt behandlar dem på samma sätt."
+    },
+    "readback": {
+      "other": "Hämtar det saknade fältet för den aktuella instansen och dess ”medinstanser”, det vill säga instanser från samma ursprungliga ``QuerySet``. Läget utgår från att om du behöver ett fält för en instans behöver du troligen fältet för alla instanser i samma grupp, eftersom du sannolikt behandlar dem på samma sätt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1eb6014843e7b078c0979dc491f3edb1:l:sv",
+    "source": {
+      "other": "How to produce a fixture"
+    },
+    "old": {
+      "other": "Skapa en datauppsättning"
+    },
+    "readback": {
+      "other": "Skapa en fixtur"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:bed60c08b9e21b1693f9dbb7ca719b22:l:sv",
+    "source": {
+      "other": "Fixtures can be generated by :djadmin:`manage.py dumpdata <dumpdata>`. It's also possible to generate custom fixtures by directly using :doc:`serialization tools </topics/serialization>` or even by handwriting them."
+    },
+    "old": {
+      "other": "Du kan skapa datauppsättningar med :djadmin:`manage.py dumpdata <dumpdata>`. Du kan också skapa egna datauppsättningar med :doc:`serialiseringsverktygen </topics/serialization>` eller skriva dem för hand."
+    },
+    "readback": {
+      "other": "Du kan skapa fixturer med :djadmin:`manage.py dumpdata <dumpdata>`. Du kan också skapa egna fixturer direkt med :doc:`serialiseringsverktygen </topics/serialization>` eller skriva dem för hand."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e00e6840c635b8836c7bb021470c27bb:l:sv",
+    "source": {
+      "other": "How to use a fixture"
+    },
+    "old": {
+      "other": "Använda en datauppsättning"
+    },
+    "readback": {
+      "other": "Använda en fixtur"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f8cfc7c23a8ea7a1234b00b8f453d5d1:l:sv",
+    "source": {
+      "other": "Fixtures can be used to pre-populate the database with data for :ref:`tests <topics-testing-fixtures>`:"
+    },
+    "old": {
+      "other": "Du kan använda datauppsättningar för att fylla databasen med data inför :ref:`tester <topics-testing-fixtures>`:"
+    },
+    "readback": {
+      "other": "Du kan använda fixturer för att fylla databasen med data inför :ref:`tester <topics-testing-fixtures>`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d4d209cdc9917a94c47a5aaf72943275:l:sv",
+    "source": {
+      "other": "How fixtures are discovered"
+    },
+    "old": {
+      "other": "Så hittar Django datauppsättningar"
+    },
+    "readback": {
+      "other": "Så hittar Django fixturer"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d2f8ddf079a2ed8f475ca16f8f475a47:l:sv",
+    "source": {
+      "other": "Django will search in these locations for fixtures:"
+    },
+    "old": {
+      "other": "Django söker efter datauppsättningar på följande platser:"
+    },
+    "readback": {
+      "other": "Django söker efter fixturer på följande platser:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6839a01175201c90b9dad5e87e79dfaf:l:sv",
+    "source": {
+      "other": "In the literal path named by the fixture"
+    },
+    "old": {
+      "other": "I den sökväg som anges i datauppsättningen"
+    },
+    "readback": {
+      "other": "I den exakta sökväg som anges för fixturen"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:02aea20073b5c2c96549942d7e0a6b79:l:sv",
+    "source": {
+      "other": "Django will load any and all fixtures it finds in these locations that match the provided fixture names. If the named fixture has a file extension, only fixtures of that type will be loaded. For example:"
+    },
+    "old": {
+      "other": "Django läser in alla datauppsättningar på de här platserna som matchar de angivna namnen. Om namnet har ett filtillägg läses bara datauppsättningar av den typen in. Till exempel:"
+    },
+    "readback": {
+      "other": "Django läser in alla fixturer på de här platserna som matchar de angivna namnen. Om ett fixturamn har ett filtillägg läses bara fixturer av den typen in. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a7037fb751f0252166b7bc413d011003:l:sv",
+    "source": {
+      "other": "would only load JSON fixtures called ``mydata``. The fixture extension must correspond to the registered name of a :ref:`serializer <serialization-formats>` (e.g., ``json`` or ``xml``)."
+    },
+    "old": {
+      "other": "skulle bara läsa in JSON-datauppsättningar med namnet ``mydata``. Tillägget måste motsvara det registrerade namnet på en :ref:`serialiserare <serialization-formats>`, till exempel ``json`` eller ``xml``."
+    },
+    "readback": {
+      "other": "skulle bara läsa in JSON-fixturer med namnet ``mydata``. Filtillägget måste motsvara det registrerade namnet på en :ref:`serialiserare <serialization-formats>`, till exempel ``json`` eller ``xml``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b4cc9c8333943aa0613dd16098cfd46:l:sv",
+    "source": {
+      "other": "If you omit the extensions, Django will search all available fixture types for a matching fixture. For example:"
+    },
+    "old": {
+      "other": "Om du utelämnar tillägget söker Django efter en matchande datauppsättning av alla tillgängliga typer. Till exempel:"
+    },
+    "readback": {
+      "other": "Om du utelämnar tillägget söker Django efter en matchande fixtur av alla tillgängliga typer. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40631521cfe9ba5091f59b1332e3dbbe:l:sv",
+    "source": {
+      "other": "would look for any fixture of any fixture type called ``mydata``. If a fixture directory contained ``mydata.json``, that fixture would be loaded as a JSON fixture."
+    },
+    "old": {
+      "other": "söker efter en datauppsättning av valfri typ med namnet ``mydata``. Om en katalog innehåller ``mydata.json`` läses den in som en JSON-datauppsättning."
+    },
+    "readback": {
+      "other": "söker efter en fixtur av valfri typ med namnet ``mydata``. Om en fixturkatalog innehåller ``mydata.json`` läses den in som en JSON-fixtur."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a56a39b769b1d9c6c153e3624d1c54b:l:sv",
+    "source": {
+      "other": "The fixtures that are named can include directory components. These directories will be included in the search path. For example:"
+    },
+    "old": {
+      "other": "Namnen på datauppsättningarna kan innehålla katalogdelar. Dessa kataloger tas då med i sökvägen. Till exempel:"
+    },
+    "readback": {
+      "other": "Fixturernas namn kan innehålla katalogdelar. Dessa kataloger tas då med i sökvägen. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d990e6e140133715eda93fe8e1ca429c:l:sv",
+    "source": {
+      "other": "Fixtures loading order"
+    },
+    "old": {
+      "other": "I vilken ordning datauppsättningar läses in"
+    },
+    "readback": {
+      "other": "I vilken ordning fixturer läses in"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab6487b74bfec110916ac82c043ae751:l:sv",
+    "source": {
+      "other": "Multiple fixtures can be specified in the same invocation. For example:"
+    },
+    "old": {
+      "other": "Du kan ange flera datauppsättningar i samma anrop. Till exempel:"
+    },
+    "readback": {
+      "other": "Du kan ange flera fixturer i samma anrop. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:afe548287bbfd7bd60dff298969b941c:l:sv",
+    "source": {
+      "other": "The order in which fixtures are loaded follows the order in which they are listed, whether it's when using the management command or when listing them in the test case class as shown above."
+    },
+    "old": {
+      "other": "Datauppsättningarna läses in i den ordning de listas, både när du använder administrationskommandot och när du listar dem i testfallsklassen som ovan."
+    },
+    "readback": {
+      "other": "Fixturerna läses in i den ordning de listas, både när du använder administrationskommandot och när du listar dem i testfallsklassen som ovan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d84dd712395d2fc08083b00145d2aaa5:l:sv",
+    "source": {
+      "other": "In these examples, all the fixtures named ``mammals`` from all applications (in the order in which applications are defined in :setting:`INSTALLED_APPS`) will be loaded first. Subsequently, all the ``birds`` fixtures will be loaded, followed by all the ``insects`` fixtures."
+    },
+    "old": {
+      "other": "I de här exemplen läses först alla datauppsättningar med namnet ``mammals`` in från samtliga program, i den ordning programmen anges i :setting:`INSTALLED_APPS`. Därefter läses alla datauppsättningar ``birds`` in, följt av ``insects``."
+    },
+    "readback": {
+      "other": "I de här exemplen läses först alla fixturer med namnet ``mammals`` in från samtliga appar, i den ordning apparna anges i :setting:`INSTALLED_APPS`. Därefter läses alla fixturer med namnet ``birds`` in, följt av dem med namnet ``insects``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:baa3720b140c0659d12c66961789a042:l:sv",
+    "source": {
+      "other": "How fixtures are saved to the database"
+    },
+    "old": {
+      "other": "Så sparas datauppsättningar i databasen"
+    },
+    "readback": {
+      "other": "Så sparas fixturer i databasen"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ca58cc77da3d96b180573ab82bef4971:l:sv",
+    "source": {
+      "other": "When fixture files are processed, the data is saved to the database as is. Model defined :meth:`~django.db.models.Model.save` methods are not called, and any :data:`~django.db.models.signals.pre_save`, :data:`~django.db.models.signals.post_save`, or :data:`~django.db.models.signals.m2m_changed` signals will be called with ``raw=True`` since the instance only contains attributes that are local to the model. You may, for example, want to disable handlers that access related fields that aren't present during fixture loading and would otherwise raise an exception::"
+    },
+    "old": {
+      "other": "När data läses in från datauppsättningsfiler sparas den som den är i databasen. Modellernas definierade metoder :meth:`~django.db.models.Model.save` anropas inte. Signalerna :data:`~django.db.models.signals.pre_save`, :data:`~django.db.models.signals.post_save` och :data:`~django.db.models.signals.m2m_changed` anropas med ``raw=True``, eftersom instansen bara innehåller attribut som hör till själva modellen. Du kan till exempel behöva inaktivera hanterare som använder relaterade fält som inte har lästs in och annars skulle utlösa ett undantag::"
+    },
+    "readback": {
+      "other": "När fixturfiler bearbetas sparas data som de är i databasen. Modellernas definierade metoder :meth:`~django.db.models.Model.save` anropas inte, och signalerna :data:`~django.db.models.signals.pre_save`, :data:`~django.db.models.signals.post_save` och :data:`~django.db.models.signals.m2m_changed` anropas med ``raw=True``, eftersom instansen bara innehåller attribut som hör till själva modellen. Du kan till exempel behöva inaktivera hanterare som använder relaterade fält som inte finns när fixturen läses in och som annars skulle utlösa ett undantag::"
+    }
   }
 ]
