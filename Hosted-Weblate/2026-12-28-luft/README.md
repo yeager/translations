@@ -111,3 +111,5 @@ Källrevision 8f8003c74176ba182f045b71d187eccc0b66a580 innehåller ytterligare e
 Phosphor har fått en extra kontextgranskning mot tilläggets inställningar och bildfilter. Bland annat förtydligades helskärmsval, skuggor och CRT-masker. Ändringarna är lokala tills Babblebird kan verifieras.
 
 Stavningskontrollens 874 träffar (407 unika) omfattar även namn och tekniska termer. Kontextgranskning rättade bland annat pekskärmsfältet, musstyrning och avregistrering. Se corrections.ftl i devices och personalization samt additions.ftl i mailman.
+
+Webbplatsens texter har jämförts med engelskan igen. Formuleringar om uppdateringar, öppningsdialoger och TPM har förtydligats i home-web/corrections.ftl. De senaste rättningarna är inte verifierade i Babblebird.
