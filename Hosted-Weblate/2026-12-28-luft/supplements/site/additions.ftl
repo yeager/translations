@@ -1,2 +1,2 @@
 site-nav-brand = Grafisk profil
-site-nav-privacy = Integritet
+site-nav-privacy = Integritetspolicy

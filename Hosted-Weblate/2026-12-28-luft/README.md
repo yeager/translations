@@ -307,3 +307,5 @@ Granskade Meet Lufts storleksändring och uppdateringstexter. Se qa/manual-revie
 Granskade versionskontroller för Meet Luft. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Granskade återställningsnyckelns skriv- och spartexter för installationsskrivbordet. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Granskade webbplatsens navigering. Länken Privacy leder till integritetspolicyn. Se qa/manual-review.tsv. Ändringarna är lokala.
