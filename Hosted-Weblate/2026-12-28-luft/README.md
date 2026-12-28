@@ -187,3 +187,7 @@ Skrivbordsportalernas konto- och systemtexter har jämförts med engelskan. För
 Roof har hämtats vid revision 8b44253201d4cbc6ddfe7d47952d912957595a11. Aktivitetsfält, Start, skal och växlarvyer har fått 262 lokala översättningar i linked-roof/roof-sv.patch. De är ännu inte inskickade.
 
 Roof-granskningen omfattar 751 saknade poster i Lufts länkade filer och ytterligare 15 i Roofs tandem.ftl. Patch och granskningsrapporter finns i linked-roof/. Ändringarna är ännu inte inskickade.
+
+Phosphor har fått 125 lokalt granskade tillägg utifrån Babblebirds aktuella läs-API. De 50 befintliga posterna har bevarats. Tilläggen är ännu inte sparade i Babblebird.
+
+Läs-API:t inventerades för samtliga 43 områden. Kör audit-babblebird.py följt av compare-babblebird.py för en ny jämförelse. Rapporter finns i qa/babblebird/. Lokala förslag och livevärden kan skilja sig även när båda är giltiga.
