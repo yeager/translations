@@ -43246,5 +43246,413 @@
     "readback": {
       "other": "Lagt till ``SchemaEditor`` för GIS-bakänden för MySQL så att rumsliga index skapas för appar med migreringar (:ticket:`23538`)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4367f40b0caac61618e54177ee196838:l:sv",
+    "source": {
+      "other": "Made the :mod:`~django.contrib.admindocs` view to browse view details check if the view specified in the URL exists in the URLconf. Previously it was possible to import arbitrary packages from the Python path. This was not considered a security issue because ``admindocs`` is only accessible to staff users (:ticket:`23601`)."
+    },
+    "old": {
+      "other": "Gjorde att :mod:`~django.contrib.admindocs`-vyn för att bläddra i vydetaljer kontrollerar om vyn som anges i URL:en finns i URLconf. Tidigare var det möjligt att importera godtyckliga paket från Python-sökvägen. Detta ansågs inte vara ett säkerhetsproblem eftersom ``admindocs`` endast är tillgängligt för personalanvändare (:ticket:`23601`)."
+    },
+    "readback": {
+      "other": "Ändrade vyn i :mod:`~django.contrib.admindocs` för visning av vydetaljer så att den kontrollerar om vyn som anges i URL:en finns i URL-konfigurationen. Tidigare gick det att importera godtyckliga paket från Pythons sökväg. Detta betraktades inte som ett säkerhetsproblem eftersom endast personalanvändare har åtkomst till ``admindocs`` (:ticket:`23601`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:604318632245cb68d39a38d339cb481f:l:sv",
+    "source": {
+      "other": "Fixed ``UnicodeDecodeError`` crash in ``AdminEmailHandler`` with non-ASCII characters in the request (:ticket:`23593`)."
+    },
+    "old": {
+      "other": "Korrigerad krasch av ``UnicodeDecodeError`` i ``AdminEmailHandler`` med icke-ASCII-tecken i begäran (:ticket:`23593`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch med ``UnicodeDecodeError`` i ``AdminEmailHandler`` när begäran innehöll andra tecken än ASCII (:ticket:`23593`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4eb042b4ca5073ed5c5f2e1882b641a4:l:sv",
+    "source": {
+      "other": "Fixed missing ``get_or_create`` and ``update_or_create`` on related managers causing ``IntegrityError`` (:ticket:`23611`)."
+    },
+    "old": {
+      "other": "Korrigerade saknade ``get_or_create`` och ``update_or_create`` på relaterade hanterare som orsakade ``IntegrityError`` (:ticket:`23611`)."
+    },
+    "readback": {
+      "other": "Åtgärdade ett fel där saknade ``get_or_create`` och ``update_or_create`` på relaterade hanterare orsakade ``IntegrityError`` (:ticket:`23611`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4ea5477d4bc572ea1ae03f217f27ed54:l:sv",
+    "source": {
+      "other": "Added a prompt to the migrations questioner when removing the null constraint from a field to prevent an IntegrityError on existing NULL rows (:ticket:`23609`)."
+    },
+    "old": {
+      "other": "Lade till en uppmaning till migreringsfrågeställaren när du tar bort null-begränsningen från ett fält för att förhindra ett IntegrityError på befintliga NULL-rader (:ticket:`23609`)."
+    },
+    "readback": {
+      "other": "Lade till en fråga i migreringsverktyget när en nullbegränsning tas bort från ett fält för att undvika ``IntegrityError`` på befintliga rader med NULL (:ticket:`23609`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:05fc1a6482771255a057287dda3022b7:l:sv",
+    "source": {
+      "other": "Fixed a data loss possibility with :class:`~django.db.models.Prefetch` if ``to_attr`` is set to a ``ManyToManyField`` (:ticket:`25693`)."
+    },
+    "old": {
+      "other": "Åtgärdat en möjlighet till dataförlust med :class:`~django.db.models.Prefetch` om ``to_attr`` är inställd på en ``ManyToManyField`` (:ticket:`25693`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en risk för dataförlust med :class:`~django.db.models.Prefetch` om ``to_attr`` anges till ett ``ManyToManyField`` (:ticket:`25693`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b64f6783d3ce023ceeeac275feba5ae0:l:sv",
+    "source": {
+      "other": "Fixed migration's renaming of auto-created many-to-many tables when changing :attr:`Meta.db_table <django.db.models.Options.db_table>` (:ticket:`23630`)."
+    },
+    "old": {
+      "other": "Fixade migreringens omdöpning av automatiskt skapade många-till-många tabeller när man ändrade :attr:`Meta.db_table <django.db.models.Options.db_table>` (:ticket:`23630`)."
+    },
+    "readback": {
+      "other": "Åtgärdade migreringens namnbyte av automatiskt skapade många-till-många-tabeller när :attr:`Meta.db_table <django.db.models.Options.db_table>` ändrades (:ticket:`23630`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dac5adcec753f6fbea064c889e40d62a:l:sv",
+    "source": {
+      "other": "Fixed a migration crash when removing a field that is referenced in ``AlterIndexTogether`` or ``AlterUniqueTogether`` (:ticket:`23614`)."
+    },
+    "old": {
+      "other": "Fixat en krasch vid migrering när ett fält som refereras till i ``AlterIndexTogether`` eller ``AlterUniqueTogether`` tas bort (:ticket:`23614`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch vid migrering när ett fält som refereras till i ``AlterIndexTogether`` eller ``AlterUniqueTogether`` tas bort (:ticket:`23614`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4147cf5855a8f60c1c4902a5d2b4f816:l:sv",
+    "source": {
+      "other": "Fixed a custom field type validation error with MySQL backend when ``db_type`` returned ``None`` (:ticket:`23761`)."
+    },
+    "old": {
+      "other": "Åtgärdat ett valideringsfel för anpassad fälttyp med MySQL-backend när ``db_type`` returnerade ``None`` (:ticket:`23761`)."
+    },
+    "readback": {
+      "other": "Åtgärdade ett valideringsfel för en anpassad fälttyp med MySQL-bakänden när ``db_type`` returnerade ``None`` (:ticket:`23761`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3672e3117757f3b7db250860bb60e9a7:l:sv",
+    "source": {
+      "other": "Added missing context to the admin's ``delete_selected`` view that prevented custom site header, etc. from appearing (:ticket:`23898`)."
+    },
+    "old": {
+      "other": "Lade till saknad kontext i administrationsvyn ``delete_selected`` som hindrade anpassade webbplatsrubriker med mera från att visas (:ticket:`23898`)."
+    },
+    "readback": {
+      "other": "Lade till saknad kontext i administrationsvyn ``delete_selected`` som hindrade bland annat anpassade webbplatsrubriker från att visas (:ticket:`23898`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b87b92cdd3e260d651d75d0989f57c79:l:sv",
+    "source": {
+      "other": "Fixed a crash in the admin when using \"Save as new\" and also deleting a related inline (:ticket:`23857`)."
+    },
+    "old": {
+      "other": "Åtgärdade en krasch i administratören när du använder \"Spara som ny\" och även raderar en relaterad inline (:ticket:`23857`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch i administrationsgränssnittet när man valde ”Spara som ny” och samtidigt raderade ett relaterat inlineformulär (:ticket:`23857`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:73aa11d39c1bf1e1107d54e98d45a6db:l:sv",
+    "source": {
+      "other": "Fixed the SQLite ``SchemaEditor`` to properly add defaults in the absence of a user specified ``default``. For example, a ``CharField`` with ``blank=True`` didn't set existing rows to an empty string which resulted in a crash when adding the ``NOT NULL`` constraint (:ticket:`23987`)."
+    },
+    "old": {
+      "other": "SQLite ``SchemaEditor`` åtgärdades för att korrekt lägga till standardvärden i avsaknad av en användardefinierad ``default``. Till exempel, en ``CharField`` med ``blank=True`` satte inte befintliga rader till en tom sträng vilket resulterade i en krasch när man lade till ``NOT NULL``-restriktionen (:ticket:`23987`)."
+    },
+    "readback": {
+      "other": "SQLite-implementationen av ``SchemaEditor`` har rättats så att den lägger till standardvärden även när användaren inte har angett någon ``default``. Tidigare satte till exempel ett ``CharField`` med ``blank=True`` inte befintliga rader till en tom sträng, vilket ledde till en krasch när ``NOT NULL``-begränsningen lades till (:ticket:`23987`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2cf8e130dfc6f264b9c45fa0a65ba029:l:sv",
+    "source": {
+      "other": "Fixed admindocs crash on apps installed as eggs (:ticket:`23525`)."
+    },
+    "old": {
+      "other": "Fixad admindocs-krasch på appar installerade som ägg (:ticket:`23525`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch i admindocs för appar som installerats som Python-ägg (:ticket:`23525`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d8c5c779a6a9470e57846a6ab737e0d6:l:sv",
+    "source": {
+      "other": "Supported strings escaped by third-party libraries with the ``__html__`` convention in the template engine (:ticket:`23831`)."
+    },
+    "old": {
+      "other": "Stöd för strängar som escapats av tredjepartsbibliotek med ``__html__``-konventionen i mallmotorn (:ticket:`23831`)."
+    },
+    "readback": {
+      "other": "Mallmotorn stöder nu strängar som tredjepartsbibliotek har escapat enligt konventionen ``__html__`` (:ticket:`23831`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:295217bcc0f3122d01a253df974167bd:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher has been increased by 25%. This part of the normal major release process was inadvertently omitted in 1.7. This backwards compatible change will not affect users who have subclassed ``django.contrib.auth.hashers.PBKDF2PasswordHasher`` to change the default value."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshashen har ökats med 25%. Denna del av den normala större releaseprocessen utelämnades oavsiktligt i 1.7. Denna bakåtkompatibla ändring kommer inte att påverka användare som har underklassat ``django.contrib.auth.hashers.PBKDF2PasswordHasher`` för att ändra standardvärdet."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för lösenordshasharen PBKDF2 har ökats med 25 %. Detta steg i den vanliga processen för större utgåvor utelämnades av misstag i 1.7. Den bakåtkompatibla ändringen påverkar inte användare som har skapat en underklass till ``django.contrib.auth.hashers.PBKDF2PasswordHasher`` för att ändra standardvärdet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:66caad79ee0d06126f86ea292568f2a1:l:sv",
+    "source": {
+      "other": "Prevented the ``static.serve`` view from producing ``ResourceWarning``\\s in certain circumstances (security fix regression, :ticket:`24193`)."
+    },
+    "old": {
+      "other": "Förhindrade vyn ``static.serve`` från att producera ``ResourceWarning`` under vissa omständigheter (säkerhetsfix regression, :ticket:`24193`)."
+    },
+    "readback": {
+      "other": "Förhindrade att vyn ``static.serve`` utfärdade ``ResourceWarning`` under vissa omständigheter (en regression efter säkerhetsrättningen, :ticket:`24193`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:629d9728a5b4a5e9a12624047c0d9797:l:sv",
+    "source": {
+      "other": "Fixed schema check for ManyToManyField to look for internal type instead of checking class instance, so you can write custom m2m-like fields with the same behavior. (:ticket:`24104`)."
+    },
+    "old": {
+      "other": "Fixad schemakontroll för ManyToManyField för att leta efter intern typ istället för att kontrollera klassinstans, så att du kan skriva anpassade m2m-liknande fält med samma beteende. (:ticket:`24104`)."
+    },
+    "readback": {
+      "other": "Rättade schemakontrollen för ManyToManyField så att den undersöker den interna typen i stället för att kontrollera klassinstansen. Därmed går det att skriva egna m2m-liknande fält med samma beteende (:ticket:`24104`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d443c8f4eaf9a57458beeb3465f2102:l:sv",
+    "source": {
+      "other": "Formats for the Azerbaijani locale (``az``) have been added."
+    },
+    "old": {
+      "other": "Format för den azerbajdzjanska lokalen (``az``) har lagts till."
+    },
+    "readback": {
+      "other": "Format för den azerbajdzjanska lokalinställningen (``az``) har lagts till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd20d4cd35fe5072ecde795d937596b2:l:sv",
+    "source": {
+      "other": "The :attr:`ModelAdmin.readonly_fields <django.contrib.admin.ModelAdmin.readonly_fields>` attribute in the Django admin allows displaying model fields and model attributes. While the former were correctly escaped, the latter were not. Thus untrusted content could be injected into the admin, presenting an exploitation vector for XSS attacks."
+    },
+    "old": {
+      "other": "Attributet :attr:`ModelAdmin.readonly_fields <django.contrib.admin.ModelAdmin.readonly_fields>` i Djangos administrationsgränssnitt låter dig visa modellfält och modellattribut. Specialtecken i fälten skyddades korrekt, men det gällde inte attributen. Därmed kunde innehåll från en källa som inte var betrodd injiceras i administrationsgränssnittet och användas för XSS-attacker."
+    },
+    "readback": {
+      "other": "Attributet :attr:`ModelAdmin.readonly_fields <django.contrib.admin.ModelAdmin.readonly_fields>` i Djangos administrationsgränssnitt låter dig visa modellfält och modellattribut. För modellfälten escapades specialtecken korrekt, men för attributen gjordes det inte. Därmed kunde innehåll från en obetrodd källa injiceras i administrationsgränssnittet och utnyttjas för XSS-attacker."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e7305a9e39e086157e20d3db9f77abef:l:sv",
+    "source": {
+      "other": ":func:`~django.core.validators.validate_ipv4_address`, :func:`~django.core.validators.validate_slug`, and :class:`~django.core.validators.URLValidator` are also affected, however, as of Django 1.6 the ``GenericIPAddresseField``, ``IPAddressField``, ``SlugField``, and ``URLField`` form fields which use these validators all strip the input, so the possibility of newlines entering your data only exists if you are using these validators outside of the form fields."
+    },
+    "old": {
+      "other": ":func:`~django.core.validators.validate_ipv4_address`, :func:`~django.core.validators.validate_slug`, och :class:`~django.core.validators.URLValidator` påverkas också, men från och med Django 1.6 formfälten ``GenericIPAddresseField``, ``IPAddressField``, ``SlugField`` och ``URLField`` som använder dessa validerare alla inmatningen, så möjligheten att nya rader kommer in i dina data finns bara om du använder dessa validerare utanför formfälten."
+    },
+    "readback": {
+      "other": ":func:`~django.core.validators.validate_ipv4_address`, :func:`~django.core.validators.validate_slug` och :class:`~django.core.validators.URLValidator` påverkas också. Från och med Django 1.6 tar dock alla formulärfält av typerna ``GenericIPAddresseField``, ``IPAddressField``, ``SlugField`` och ``URLField`` som använder dessa validerare bort omgivande blanktecken från inmatningen. Risken att radbrytningar hamnar i dina data finns därför bara om du använder validerarna utanför formulärfälten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f7ab39986a916104c36c373397191f50:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-1.8>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-1.8>` you'll want to be aware of when upgrading from Django 1.7 or older versions. We've also :ref:`begun the deprecation process for some features <deprecated-features-1.8>`, and some features have reached the end of their deprecation process and :ref:`have been removed <removed-features-1.8>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-1.8>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-1.8>` som du bör vara medveten om när du uppgraderar från Django 1.7 eller äldre versioner. Vi har också :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-1.8>`, och vissa funktioner har nått slutet av sin utfasningsprocess och :ref:`har tagits bort <removed-features-1.8>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-1.8>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-1.8>` som du bör känna till när du uppgraderar från Django 1.7 eller äldre versioner. Vi har också :ref:`inlett utfasningen av vissa funktioner <deprecated-features-1.8>`, och några funktioner har nått slutet av utfasningsperioden och :ref:`har tagits bort <removed-features-1.8>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c1286478a415222a57eef22cd396468:l:sv",
+    "source": {
+      "other": ":doc:`Query Expressions </ref/models/expressions>` allow you to create, customize, and compose complex SQL expressions. This has enabled annotate to accept expressions other than aggregates. Aggregates are now able to reference multiple fields, as well as perform arithmetic, similar to ``F()`` objects. :meth:`~django.db.models.query.QuerySet.order_by` has also gained the ability to accept expressions."
+    },
+    "old": {
+      "other": ":doc:`Frågeuttryck </ref/models/expressions>` gör att du kan skapa, anpassa och kombinera komplexa SQL-uttryck. Det gör att annotate kan ta emot andra uttryck än aggregat. Aggregat kan nu referera till flera fält och utföra aritmetiska operationer, precis som ``F()``-objekt. :meth:`~django.db.models.query.QuerySet.order_by` kan nu också ta emot uttryck."
+    },
+    "readback": {
+      "other": ":doc:`Frågeuttryck </ref/models/expressions>` gör att du kan skapa, anpassa och kombinera komplexa SQL-uttryck. Det gör att ``annotate`` kan ta emot andra uttryck än aggregat. Aggregat kan nu referera till flera fält och utföra aritmetiska operationer, precis som ``F()``-objekt. :meth:`~django.db.models.query.QuerySet.order_by` kan nu också ta emot uttryck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e73e300df981d5ca7514b714109d33e0:l:sv",
+    "source": {
+      "other": ":doc:`Conditional Expressions </ref/models/conditional-expressions>` allow you to use :keyword:`if` ... :keyword:`elif` ... :keyword:`else` logic within queries."
+    },
+    "old": {
+      "other": ":doc:`Conditional Expressions </ref/models/conditional-expressions>` gör att du kan använda :keyword:`if` ... :keyword:`elif` ... :keyword:`else` logik inom frågor."
+    },
+    "readback": {
+      "other": ":doc:`Villkorsuttryck </ref/models/conditional-expressions>` gör att du kan använda logik med :keyword:`if` ... :keyword:`elif` ... :keyword:`else` i frågor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7fbb656fa776814d64b5a6f79c16b770:l:sv",
+    "source": {
+      "other": "``TestCase`` data setup"
+    },
+    "old": {
+      "other": "uppsättning av ``TestCase``-data"
+    },
+    "readback": {
+      "other": "Initiering av ``TestCase``-data"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:49952295cc50ad21b62d100c1853adc5:l:sv",
+    "source": {
+      "other": ":class:`~django.test.TestCase` has been refactored to allow for data initialization at the class level using transactions and savepoints. Database backends which do not support transactions, like MySQL with the MyISAM storage engine, will still be able to run these tests but won't benefit from the improvements. Tests are now run within two nested :func:`~django.db.transaction.atomic` blocks: one for the whole class and one for each test."
+    },
+    "old": {
+      "other": ":class:`~django.test.TestCase` har omarbetats för att tillåta datainitiering på klassnivå med transaktioner och återställningspunkter. Databasbackendar som inte stöder transaktioner, exempelvis MySQL med lagringsmotorn MyISAM, kan fortfarande köra dessa tester men får inte nytta av förbättringarna. Tester körs nu i två nästlade block av :func:`~django.db.transaction.atomic`: ett för hela klassen och ett för varje test."
+    },
+    "readback": {
+      "other": ":class:`~django.test.TestCase` har omarbetats för att tillåta initiering av data på klassnivå med transaktioner och återställningspunkter. Databasbakändar som inte stöder transaktioner, exempelvis MySQL med lagringsmotorn MyISAM, kan fortfarande köra dessa tester men får inte nytta av förbättringarna. Tester körs nu i två nästlade block av :func:`~django.db.transaction.atomic`, ett för hela klassen och ett för varje test."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:43eddf0f3c8c73a3b3dec10486b68066:l:sv",
+    "source": {
+      "other": "Use the new ``django.contrib.admin.RelatedOnlyFieldListFilter`` in :attr:`ModelAdmin.list_filter <django.contrib.admin.ModelAdmin.list_filter>` to limit the ``list_filter`` choices to foreign objects which are attached to those from the ``ModelAdmin``."
+    },
+    "old": {
+      "other": "Använd det nya ``django.contrib.admin.RelatedOnlyFieldListFilter`` i :attr:`ModelAdmin.list_filter <django.contrib.admin.ModelAdmin.list_filter>` för att begränsa ``list_filter``-valen till främmande objekt som är kopplade till dem från ``ModelAdmin``."
+    },
+    "readback": {
+      "other": "Använd den nya ``django.contrib.admin.RelatedOnlyFieldListFilter`` i :attr:`ModelAdmin.list_filter <django.contrib.admin.ModelAdmin.list_filter>` för att begränsa alternativen i ``list_filter`` till de relaterade objekt som är kopplade till objekten från ``ModelAdmin``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8e331522187026f35cd41229529fca92:l:sv",
+    "source": {
+      "other": "The GDAL interface now supports retrieving properties of :ref:`raster (image) data file <raster-data-source-objects>`."
+    },
+    "old": {
+      "other": "GDAL-gränssnittet stöder nu hämtning av egenskaper för :ref:`rasterdatafiler (bilder) <raster-data-source-objects>`."
+    },
+    "readback": {
+      "other": "GDAL-gränssnittet stöder nu hämtning av egenskaper för en :ref:`rasterdatafil (bild) <raster-data-source-objects>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6798a31e1f37d9cc01635dff934f65fc:l:sv",
+    "source": {
+      "other": "Compatibility shims for ``SpatialRefSys`` and ``GeometryColumns`` changed in Django 1.2 have been removed."
+    },
+    "old": {
+      "other": "Kompatibilitetsshims för ``SpatialRefSys`` och ``GeometryColumns`` som ändrades i Django 1.2 har tagits bort."
+    },
+    "readback": {
+      "other": "Kompatibilitetslager för ``SpatialRefSys`` och ``GeometryColumns`` som ändrades i Django 1.2 har tagits bort."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8a7bc9a94a5b0340024099f6df20d7dc:l:sv",
+    "source": {
+      "other": "The MySQL backend no longer strips microseconds from ``datetime`` values as MySQL 5.6.4 and up supports fractional seconds depending on the declaration of the datetime field (when ``DATETIME`` includes fractional precision greater than 0). New datetime database columns created with Django 1.8 and MySQL 5.6.4 and up will support microseconds. See the :ref:`MySQL database notes <mysql-fractional-seconds>` for more details."
+    },
+    "old": {
+      "other": "MySQL-backend tar inte längre bort mikrosekunder från ``datetime``-värden eftersom MySQL 5.6.4 och senare stöder bråkdelar av sekunder beroende på deklarationen av datetime-fältet (när ``DATETIME`` innehåller bråkdelar med precision större än 0). Nya datetime-databaskolumner som skapats med Django 1.8 och MySQL 5.6.4 och senare kommer att stödja mikrosekunder. Se :ref:`MySQL database notes <mysql-fractional-seconds>` för mer information."
+    },
+    "readback": {
+      "other": "MySQL-bakänden tar inte längre bort mikrosekunder från ``datetime``-värden, eftersom MySQL 5.6.4 och senare stöder delar av sekunder beroende på hur datum- och tidsfältet deklareras (när ``DATETIME`` har en precision för delar av sekunder som är större än 0). Nya datum- och tidskolumner som skapas med Django 1.8 och MySQL 5.6.4 eller senare stöder mikrosekunder. Se :ref:`databasanteckningarna för MySQL <mysql-fractional-seconds>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b59f06335831d9255cc0d3c9a4a82946:l:sv",
+    "source": {
+      "other": "The Oracle backend no longer defines the ``connection_persists_old_columns`` feature as ``True``. Instead, Oracle will now include a cache busting clause when getting the description of a table."
+    },
+    "old": {
+      "other": "Oracles bakände anger inte längre funktionen ``connection_persists_old_columns`` som ``True``. I stället inkluderar Oracle nu en klausul som kringgår cachen när en tabellbeskrivning hämtas."
+    },
+    "readback": {
+      "other": "Oracle-bakänden anger inte längre funktionen ``connection_persists_old_columns`` som ``True``. I stället använder Oracle nu ett villkor som kringgår cachen när en tabellbeskrivning hämtas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3d2f1d43108c692ea01021174e0d01bc:l:sv",
+    "source": {
+      "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` and :meth:`Storage.save() <django.core.files.storage.Storage.save>` now take a ``max_length`` argument to implement storage-level maximum filename length constraints. Filenames exceeding this argument will get truncated. This prevents a database error when appending a unique suffix to a long filename that already exists on the storage. See the :ref:`deprecation note <storage-max-length-update>` about adding this argument to your custom storage classes."
+    },
+    "old": {
+      "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` och :meth:`Storage.save() <django.core.files.storage.Storage.save>` tar nu ett ``max_length``-argument för att implementera begränsningar för maximal filnamnslängd på lagringsnivå. Filnamn som överskrider detta argument kommer att avkortas. Detta förhindrar ett databasfel när man lägger till ett unikt suffix till ett långt filnamn som redan finns på lagringsenheten. Se :ref:`deprecation note <storage-max-length-update>` om hur du lägger till detta argument i dina anpassade lagringsklasser."
+    },
+    "readback": {
+      "other": ":meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` och :meth:`Storage.save() <django.core.files.storage.Storage.save>` tar nu ett ``max_length``-argument för att begränsa filnamnens längd på lagringsnivå. Filnamn som överskrider gränsen kortas av. Det förhindrar ett databasfel när ett unikt suffix läggs till ett långt filnamn som redan finns i lagringen. Se :ref:`anmärkningen om utfasning <storage-max-length-update>` om hur du lägger till argumentet i dina egna lagringsklasser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:be2ac47f4a1b779f3ff4bbfd866fda4a:l:sv",
+    "source": {
+      "other": "After an :class:`~django.forms.ImageField` has been cleaned and validated, the ``UploadedFile`` object will have an additional ``image`` attribute containing the Pillow ``Image`` instance used to check if the file was a valid image. It will also update ``UploadedFile.content_type`` with the image's content type as determined by Pillow."
+    },
+    "old": {
+      "other": "När en :class:`~django.forms.ImageField` har rensats och validerats kommer objektet ``UploadedFile`` att ha ett ytterligare ``image``-attribut som innehåller Pillow ``Image``-instansen som används för att kontrollera om filen var en giltig bild. Det kommer också att uppdatera ``UploadedFile.content_type`` med bildens innehållstyp som bestäms av Pillow."
+    },
+    "readback": {
+      "other": "När ett :class:`~django.forms.ImageField` har rensats och validerats får objektet ``UploadedFile`` ett extra ``image``-attribut med den Pillow-``Image``-instans som användes för att kontrollera att filen var en giltig bild. Även ``UploadedFile.content_type`` uppdateras med den innehållstyp som Pillow fastställer för bilden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0aa891ae58ba2db4d93e929bca0d044a:l:sv",
+    "source": {
+      "other": "Commands from alternate package formats like eggs are now also discovered."
+    },
+    "old": {
+      "other": "Kommandon i alternativa paketformat som eggs upptäcks nu också."
+    },
+    "readback": {
+      "other": "Kommandon i alternativa paketformat, till exempel Python-ägg, hittas nu också."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0dc4c4968e1ad544f7c3dd470d5e99da:l:sv",
+    "source": {
+      "other": "When calling management commands with options using :func:`~django.core.management.call_command`, the option name can match the command line option name (without the initial dashes) or the final option destination variable name, but in either case, the resulting option received by the command is now always the ``dest`` name specified in the command option definition (as long as the command uses the :mod:`argparse` module)."
+    },
+    "old": {
+      "other": "När man anropar hanteringskommandon med alternativ med :func:`~django.core.management.call_command` kan alternativnamnet matcha kommandoradens alternativnamn (utan de inledande bindestrecken) eller det slutliga variabelnamnet för alternativets destination, men i båda fallen är det resulterande alternativet som tas emot av kommandot nu alltid namnet ``dest`` som anges i kommandots alternativdefinition (så länge kommandot använder modulen :mod:`argparse`)."
+    },
+    "readback": {
+      "other": "När du anropar hanteringskommandon med alternativ via :func:`~django.core.management.call_command` kan alternativnamnet motsvara kommandoradsalternativets namn (utan inledande bindestreck) eller namnet på variabeln där alternativets värde slutligen lagras. I båda fallen får alternativet som kommandot tar emot nu alltid det ``dest``-namn som anges i kommandots alternativdefinition, förutsatt att kommandot använder modulen :mod:`argparse`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b35d2d728ce379493240837f904dab3e:l:sv",
+    "source": {
+      "other": "A :ref:`generic mechanism to handle the deprecation of model fields <migrations-removing-model-fields>` was added."
+    },
+    "old": {
+      "other": "En generell mekanism för att hantera utfasning av modellfält lades till: :ref:`migrations-removing-model-fields`."
+    },
+    "readback": {
+      "other": "En :ref:`generell mekanism för att hantera utfasning av modellfält <migrations-removing-model-fields>` lades till."
+    }
   }
 ]
