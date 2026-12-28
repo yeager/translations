@@ -16,7 +16,7 @@ def walk(x,typ):
   for v in x:yield from walk(v,typ)
 def sig(x):
  return Counter(v.id.name for v in walk(x,ast.VariableReference)),Counter((type(v.key).__name__,getattr(v.key,'name',getattr(v.key,'value',''))) for v in walk(x,ast.Variant))
-ser=FluentSerializer();en={};sv={};plain=[];terms=[]
+ser=FluentSerializer();en={};sv={};plain=[];terms=[];new_count=0;fixed_count=0
 bank=Path('/usr/share/swedish-foss-terminology/termbank-flat.csv')
 with bank.open(encoding='utf-8-sig',newline='') as f:
  glossary=[row for row in csv.DictReader(f) if row.get('confidence') and float(row['confidence'])>=.9]
@@ -29,9 +29,12 @@ for row in glossary:
 for name in ['taskbar','start','shell','switchers','quick-settings','notifications','osd','sign-in','lock','session','system','guard','capture','tandem','prompt']:
  a=entries((r/f'source/en/{name}.ftl').read_text());b=entries((r/f'reviewed/sv/{name}.ftl').read_text());old=entries((r/f'source/sv/{name}.ftl').read_text())
  assert a.keys()==b.keys()
+ fixes=entries((r/f'corrections/{name}.ftl').read_text()) if (r/f'corrections/{name}.ftl').exists() else {}
  for k in a:
   assert sig(a[k])==sig(b[k]),(name,k,sig(a[k]),sig(b[k]))
-  if k in old:continue
+  if k in old and k not in fixes:continue
+  if k in old:fixed_count+=1
+  else:new_count+=1
   key=name+'::'+k
   def lint_text(e):
    raw=ser.serialize_entry(e)
@@ -62,5 +65,5 @@ with tempfile.TemporaryDirectory() as td:
   data=data.replace(str(t).encode(),b'<temporary>')
   data=b'\n'.join(line.rstrip() for line in data.splitlines())+b'\n'
   (q/(name+'.txt')).write_bytes(data)
- (q/'summary.json').write_text(json.dumps({'new_entries':len(en),'format_errors':0,'exit_codes':status,'terminology_candidates':len(terms),'note':'Terminology matches, spelling and style findings require contextual review.'},indent=2)+'\n')
+ (q/'summary.json').write_text(json.dumps({'new_entries':new_count,'corrected_entries':fixed_count,'format_errors':0,'exit_codes':status,'terminology_candidates':len(terms),'note':'Terminology matches, spelling and style findings require contextual review.'},indent=2)+'\n')
  print(len(en),status)

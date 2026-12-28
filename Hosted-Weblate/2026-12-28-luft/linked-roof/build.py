@@ -21,6 +21,15 @@ out=r/'reviewed/sv';out.mkdir(parents=True,exist_ok=True)
 report={};patch=[]
 for f in sorted((r/'source/en').glob('*.ftl')):
  name=f.name;en=entries(f.read_text());svtext=(r/'source/sv'/name).read_text();sv=entries(svtext)
+ oldtext=svtext
+ correction=r/'corrections'/name
+ if correction.exists():
+  fixes=entries(correction.read_text())
+  assert fixes.keys()<=sv.keys(),name
+  spans={x.id.name:x for x in p.parse(svtext).body if isinstance(x,ast.Message)}
+  for k in sorted(fixes,key=lambda k:spans[k].span.start,reverse=True):
+   x=spans[k];svtext=svtext[:x.span.start]+clean(fixes[k])+svtext[x.span.end:]
+  sv=entries(svtext)
  if name not in ['taskbar.ftl','start.ftl','shell.ftl','switchers.ftl','quick-settings.ftl','notifications.ftl','osd.ftl','sign-in.ftl','lock.ftl','session.ftl','system.ftl','guard.ftl','capture.ftl','tandem.ftl','prompt.ftl']:
   (out/name).write_text(svtext);continue
  suggestions=entries((r/'suggested'/name).read_text())
@@ -39,7 +48,7 @@ for f in sorted((r/'source/en').glob('*.ftl')):
  assert set(entries(new))==set(en)
  (out/name).write_text(new)
  report[name]={'existing':len(sv),'new':len(changes),'manual':len(set(changes)&manual.keys()),'reused':len(suggestions)}
- old=(r/'source/sv'/name).read_text()
+ old=oldtext
  patch.extend([f'diff --git a/locales/sv/{name} b/locales/sv/{name}\n',*difflib.unified_diff(old.splitlines(keepends=True),new.splitlines(keepends=True),fromfile=f'a/locales/sv/{name}',tofile=f'b/locales/sv/{name}')])
 (r/'roof-sv.patch').write_text(''.join(patch))
 (r/'review-summary.json').write_text(json.dumps(report,indent=2)+'\n')

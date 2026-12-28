@@ -1,6 +1,6 @@
 ## Access
 
-access-dialog-deny = Neka
+access-dialog-deny = Tillåt inte
 access-dialog-allow = Tillåt
 
 ## Portal dialogs
@@ -12,7 +12,7 @@ portal-unknown-app-subject = Appen
 portal-unknown-app-object = appen
 portal-account-title = Vill du dela ditt namn och din bild med { $appName }?
 portal-wallpaper-title = Vill du använda den som bakgrundsbild?
-portal-wallpaper-description = { $appName } vill byta din bakgrundsbild. Den används i ljust och mörkt läge och på låsskärmen.
+portal-wallpaper-description = { $appName } vill använda bilden som bakgrund i ljust och mörkt läge och på låsskärmen.
 portal-wallpaper-set = Använd som bakgrundsbild
 portal-app-chooser-open-title = Öppna ”{ $name }”
 portal-app-chooser-open-description = Välj en app att öppna den med.
@@ -33,11 +33,11 @@ screenshot-take = Ta en skärmbild
 
 ## Keyboard shortcuts
 
-inhibit-shortcuts-title = Tillåt att kortkommandon blockeras
-inhibit-shortcuts-app = Appen { $appName } vill blockera kortkommandon
-inhibit-shortcuts-unknown-app = En app vill blockera kortkommandon
-inhibit-shortcuts-titled-app = En app med fönstret ”{ $title }” vill blockera kortkommandon
-inhibit-shortcuts-deny = Neka
+inhibit-shortcuts-title = Skicka alla kortkommandon till den här appen?
+inhibit-shortcuts-app = Lufts egna kortkommandon fungerar inte medan { $appName } använder dem.
+inhibit-shortcuts-unknown-app = Lufts egna kortkommandon fungerar inte medan appen använder dem.
+inhibit-shortcuts-titled-app = Lufts egna kortkommandon fungerar inte medan appen med fönstret ”{ $title }” använder dem.
+inhibit-shortcuts-deny = Tillåt inte
 inhibit-shortcuts-allow = Tillåt
 
 ## Plugged-in audio
@@ -84,7 +84,7 @@ usb-unknown-device = Okänd enhet
 print-title = Skriv ut
 print-title-from-app = Skriv ut från { $appName }
 print-accept = Skriv ut
-print-no-printers = Inga skrivare har konfigurerats.
+print-no-printers = Inga skrivare hittades. Du kan lägga till en i Inställningar.
 print-printer = Skrivare
 print-printer-not-accepting = Tar inte emot dokument just nu
 print-printer-paused = Pausad

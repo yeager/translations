@@ -1,6 +1,21 @@
 diff --git a/locales/sv/capture.ftl b/locales/sv/capture.ftl
 --- a/locales/sv/capture.ftl
 +++ b/locales/sv/capture.ftl
+@@ -1,4 +1,4 @@
+-screenshot-source = Skärmfångst
++screenshot-source = Skärmbilder och skärminspelningar
+ screenshot-area = Markera område
+ screenshot-screen = Markera skärm
+ screenshot-window = Markera fönster
+@@ -16,7 +16,7 @@
+ screenshot-screencast-file = Skärminspelning från { $date } { $time }
+ screenshot-screencast-recorded = Skärminspelningen har sparats
+ screenshot-screencast-start-failed = Det gick inte att starta skärminspelningen
+-screenshot-screencast-out-of-space = Skärminspelningen misslyckades: diskutrymmet tog slut
++screenshot-screencast-out-of-space = Skärminspelningen stoppades eftersom disken är full
+ screenshot-screencast-try-again = Skärminspelningen misslyckades. Försök igen.
+ screenshot-screencast-failed = Skärminspelningen misslyckades
+ screenshot-screencast-stopped = Skärminspelningen stoppades
 @@ -24,3 +24,19 @@
  screenshot-screencast-write-failed = Videon kunde inte sparas.
  screenshot-screencast-view = Klicka här för att visa videon
@@ -291,6 +306,49 @@ diff --git a/locales/sv/osd.ftl b/locales/sv/osd.ftl
 diff --git a/locales/sv/prompt.ftl b/locales/sv/prompt.ftl
 --- a/locales/sv/prompt.ftl
 +++ b/locales/sv/prompt.ftl
+@@ -1,6 +1,6 @@
+ ## Access
+ 
+-access-dialog-deny = Neka
++access-dialog-deny = Tillåt inte
+ access-dialog-allow = Tillåt
+ 
+ ## Portal dialogs
+@@ -12,7 +12,7 @@
+ portal-unknown-app-object = appen
+ portal-account-title = Vill du dela ditt namn och din bild med { $appName }?
+ portal-wallpaper-title = Vill du använda den som bakgrundsbild?
+-portal-wallpaper-description = { $appName } vill byta din bakgrundsbild. Den används i ljust och mörkt läge och på låsskärmen.
++portal-wallpaper-description = { $appName } vill använda bilden som bakgrund i ljust och mörkt läge och på låsskärmen.
+ portal-wallpaper-set = Använd som bakgrundsbild
+ portal-app-chooser-open-title = Öppna ”{ $name }”
+ portal-app-chooser-open-description = Välj en app att öppna den med.
+@@ -33,11 +33,11 @@
+ 
+ ## Keyboard shortcuts
+ 
+-inhibit-shortcuts-title = Tillåt att kortkommandon blockeras
+-inhibit-shortcuts-app = Appen { $appName } vill blockera kortkommandon
+-inhibit-shortcuts-unknown-app = En app vill blockera kortkommandon
+-inhibit-shortcuts-titled-app = En app med fönstret ”{ $title }” vill blockera kortkommandon
+-inhibit-shortcuts-deny = Neka
++inhibit-shortcuts-title = Skicka alla kortkommandon till den här appen?
++inhibit-shortcuts-app = Lufts egna kortkommandon fungerar inte medan { $appName } använder dem.
++inhibit-shortcuts-unknown-app = Lufts egna kortkommandon fungerar inte medan appen använder dem.
++inhibit-shortcuts-titled-app = Lufts egna kortkommandon fungerar inte medan appen med fönstret ”{ $title }” använder dem.
++inhibit-shortcuts-deny = Tillåt inte
+ inhibit-shortcuts-allow = Tillåt
+ 
+ ## Plugged-in audio
+@@ -84,7 +84,7 @@
+ print-title = Skriv ut
+ print-title-from-app = Skriv ut från { $appName }
+ print-accept = Skriv ut
+-print-no-printers = Inga skrivare har konfigurerats.
++print-no-printers = Inga skrivare hittades. Du kan lägga till en i Inställningar.
+ print-printer = Skrivare
+ print-printer-not-accepting = Tar inte emot dokument just nu
+ print-printer-paused = Pausad
 @@ -119,3 +119,170 @@
  keyring-cancel = Avbryt
  keyring-unlock = Lås upp
@@ -529,8 +587,72 @@ diff --git a/locales/sv/quick-settings.ftl b/locales/sv/quick-settings.ftl
 diff --git a/locales/sv/session.ftl b/locales/sv/session.ftl
 --- a/locales/sv/session.ftl
 +++ b/locales/sv/session.ftl
-@@ -46,3 +46,10 @@
- end-session-boot-options = Startalternativ
+@@ -1,48 +1,55 @@
+ ## Sign out, power off and restart dialog
+ 
+-end-session-log-out-user = Logga ut { $userName }
+-end-session-log-out-title = Logga ut
++end-session-log-out-user = { $userName } loggas ut?
++end-session-log-out-title = Logga ut?
+ end-session-log-out-user-countdown =
+     { $seconds ->
+-        [one] { $userName } loggas ut automatiskt om { $seconds } sekund
+-       *[other] { $userName } loggas ut automatiskt om { $seconds } sekunder
++        [one] Om { $seconds } sekund stängs öppna appar och { $userName } återgår till inloggningsskärmen.
++       *[other] Om { $seconds } sekunder stängs öppna appar och { $userName } återgår till inloggningsskärmen.
+     }
+ end-session-log-out-countdown =
+     { $seconds ->
+-        [one] Du loggas ut automatiskt om { $seconds } sekund
+-       *[other] Du loggas ut automatiskt om { $seconds } sekunder
++        [one] Om { $seconds } sekund stängs öppna appar och du återgår till inloggningsskärmen.
++       *[other] Om { $seconds } sekunder stängs öppna appar och du återgår till inloggningsskärmen.
+     }
+ end-session-log-out-button = Logga ut
+-end-session-power-off-title = Stäng av
+-end-session-power-off-updates-title = Installera uppdateringar och stäng av
++end-session-power-off-title = Vill du stänga av datorn?
++end-session-power-off-updates-title = Installera uppdateringen och stänga av datorn?
+ end-session-power-off-countdown =
+     { $seconds ->
+-        [one] Datorn stängs av automatiskt om { $seconds } sekund
+-       *[other] Datorn stängs av automatiskt om { $seconds } sekunder
++        [one] Om { $seconds } sekund stängs öppna appar och datorn stängs av.
++       *[other] Om { $seconds } sekunder stängs öppna appar och datorn stängs av.
+     }
+ end-session-power-off-button = Stäng av
+-end-session-restart-title = Starta om
+-end-session-restart-updates-title = Installera uppdateringar och starta om
++end-session-restart-title = Vill du starta om datorn?
++end-session-restart-updates-title = Installera uppdateringen och starta om?
+ end-session-restart-countdown =
+     { $seconds ->
+-        [one] Datorn startas om automatiskt om { $seconds } sekund
+-       *[other] Datorn startas om automatiskt om { $seconds } sekunder
++        [one] Om { $seconds } sekund stängs öppna appar och datorn startas om.
++       *[other] Om { $seconds } sekunder stängs öppna appar och datorn startas om.
+     }
+ end-session-restart-button = Starta om
+-end-session-update-restart-title = Starta om och installera uppdateringar
++end-session-update-restart-title = Starta om och installera uppdateringen?
+ end-session-update-restart-countdown =
+     { $seconds ->
+-        [one] Datorn startas om och installerar uppdateringar automatiskt om { $seconds } sekund
+-       *[other] Datorn startas om och installerar uppdateringar automatiskt om { $seconds } sekunder
++        [one] Om { $seconds } sekund stängs öppna appar och datorn startas om för att installera uppdateringen.
++       *[other] Om { $seconds } sekunder stängs öppna appar och datorn startas om för att installera uppdateringen.
+     }
+ end-session-update-restart-button = Starta om och installera
+-end-session-install-updates = Installera väntande programuppdateringar
++end-session-install-updates = Installera uppdateringen som är klar
+ end-session-install-version = Installera version { $version }
+ end-session-version-nightly = { $release } nattligt bygge { $number }
+ end-session-low-battery = Låg batterinivå. Anslut laddaren innan du installerar uppdateringar.
+ end-session-busy-apps = Vissa appar är upptagna eller har osparat arbete
+ end-session-other-users = Andra användare är inloggade
+ end-session-cancel = Avbryt
+-end-session-boot-options = Startalternativ
++end-session-boot-options = Starta om till startalternativen
  end-session-remote-user = { $userName } (fjärr)
  end-session-console-user = { $userName } (konsol)
 +
@@ -739,6 +861,21 @@ diff --git a/locales/sv/switchers.ftl b/locales/sv/switchers.ftl
 diff --git a/locales/sv/system.ftl b/locales/sv/system.ftl
 --- a/locales/sv/system.ftl
 +++ b/locales/sv/system.ftl
+@@ -17,11 +17,11 @@
+ memory-low-title = Luft har ont om minne
+ memory-low-app-body = { $app } använder { $size }. Tvinga den att avslutas så att resten fortsätter svara.
+ memory-low-container-body = En container använder { $size }. Tvinga den att avslutas så att resten fortsätter svara.
+-memory-low-force-quit = Tvinga avslut
++memory-low-force-quit = Tvångsavsluta
+ oom-app-closed-title = { $app } stängdes för att frigöra minne
+ oom-container-closed-title = En container stängdes för att frigöra minne
+-oom-closed-body = Datorn höll på att få slut på minne, så den stängdes för att resten skulle fortsätta svara.
+-oom-closed-body-with-size = Datorn höll på att få slut på minne, så den stängdes för att resten skulle fortsätta svara. Den använde { $size }.
++oom-closed-body = Detta gjorde att resten av systemet fortsatte att svara.
++oom-closed-body-with-size = Den använde { $size }. När den stängdes fortsatte resten av systemet att svara.
+ 
+ ## Updates
+ 
 @@ -29,3 +29,70 @@
  updates-available-body = Öppna Inställningar för att hämta och installera dem.
  updates-ready-title = Uppdateringarna är redo att installeras
@@ -813,7 +950,28 @@ diff --git a/locales/sv/system.ftl b/locales/sv/system.ftl
 diff --git a/locales/sv/tandem.ftl b/locales/sv/tandem.ftl
 --- a/locales/sv/tandem.ftl
 +++ b/locales/sv/tandem.ftl
-@@ -28,3 +28,19 @@
+@@ -7,10 +7,10 @@
+ tandem-error-not-allowed = Den som använder datorn tillät det inte
+ tandem-error-sandboxed = Appar i en sandlåda kan inte se eller använda andra fönster
+ tandem-error-unknown-caller = Programmet som frågar har avslutats eller kunde inte identifieras
+-tandem-error-no-caller = Sessionsbussen angav inte vilket program som frågar
++tandem-error-no-caller = Det gick inte att avgöra vilket program som frågar
+ tandem-error-screen-busy = Skärmen är låst eller så visas en systemdialog. Försök igen när den är borta.
+ tandem-error-input-held = Någon håller ned tangenter eller musknappar. Försök igen om en stund.
+-tandem-error-input-dropped = Inmatningen stoppades eftersom något annat låg under punkten eller hade tangentbordet när den kom fram
++tandem-error-input-dropped = Inmatningen stoppades eftersom något annat fanns vid pekpunkten eller hade tangentbordsfokus när den kom fram
+ tandem-error-not-in-front = Det gick inte att ta fram fönstret
+ tandem-error-outside = { $x }, { $y } ligger utanför fönsterbilden, som är { $width } × { $height }
+ tandem-error-window-picture-late = Fönsterbilden blev inte klar i tid
+@@ -21,10 +21,26 @@
+ tandem-error-no-window-in-time = Inget fönster öppnades inom { $duration }
+ tandem-error-launch-not-started-by-tandem = Bara ett program som tandem run själv har startat kan startas
+ tandem-error-ended-while-starting = Programmet avslutades medan det startade
+-tandem-error-launch-failed = systemd kunde inte starta { $program }
++tandem-error-launch-failed = Det gick inte att starta { $program }
+ tandem-error-unknown-handle = Inget som du har startat med tandem run har referensen { $handle }, eller så har det avslutats
+ tandem-error-unknown-key = { $key } är ingen tangent som tandem känner till
+ tandem-error-unknown-modifier = { $modifier } är ingen modifieringstangent. Använd ctrl, shift, alt eller super.
  tandem-error-display-owner = Den här skärmen tillhör ett annat program
  tandem-error-display-run = Program på en dold skärm startas av tandem run
  tandem-error-display-handle = Den här skärmen startades som { $handle }, inte { $requested }

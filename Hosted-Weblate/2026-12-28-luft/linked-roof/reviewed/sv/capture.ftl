@@ -1,4 +1,4 @@
-screenshot-source = Skärmfångst
+screenshot-source = Skärmbilder och skärminspelningar
 screenshot-area = Markera område
 screenshot-screen = Markera skärm
 screenshot-window = Markera fönster
@@ -16,7 +16,7 @@ screenshot-screencasts-folder = Skärminspelningar
 screenshot-screencast-file = Skärminspelning från { $date } { $time }
 screenshot-screencast-recorded = Skärminspelningen har sparats
 screenshot-screencast-start-failed = Det gick inte att starta skärminspelningen
-screenshot-screencast-out-of-space = Skärminspelningen misslyckades: diskutrymmet tog slut
+screenshot-screencast-out-of-space = Skärminspelningen stoppades eftersom disken är full
 screenshot-screencast-try-again = Skärminspelningen misslyckades. Försök igen.
 screenshot-screencast-failed = Skärminspelningen misslyckades
 screenshot-screencast-stopped = Skärminspelningen stoppades
