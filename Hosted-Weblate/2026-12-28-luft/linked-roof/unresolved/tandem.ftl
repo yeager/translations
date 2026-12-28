@@ -1,0 +1,15 @@
+tandem-request = Allow { $app } to use Tandem?
+tandem-always = Always allow
+tandem-until-quit = Allow this session
+tandem-error-mouse-button = The mouse button is 1 (left), 2 (middle) or 3 (right)
+tandem-error-click-count = A click can be single, double or triple
+tandem-private-request = Allow a program to use Tandem?
+tandem-private-description = It can see and control apps it opens in its workspace. Apps may share your files and accounts.
+tandem-disabled = Tandem is off.
+tandem-settings-only = Only Settings can change Tandem access.
+tandem-disconnected = The Tandem permission service disconnected.
+tandem-error-paused = The person took back control of this window. Wait for them to resume Tandem.
+tandem-error-handoff = This window can’t move between workspaces.
+tandem-error-drawing = Check the drawing coordinates or shorten the message.
+tandem-window-request = Share this window with Tandem?
+tandem-window-description = Move { $window } to the agent workspace and allow control of this window.

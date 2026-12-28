@@ -1,0 +1,84 @@
+## Start
+
+gust-search-placeholder = Sök efter appar, filer med mera
+gust-search-best-match = Bästa träff
+gust-search-group-apps = Appar
+quick-settings-suspend = Viloläge
+quick-settings-log-out = Logga ut
+quick-settings-restart = Starta om
+quick-settings-power-off = Stäng av
+
+gust-pinned = Fästa
+gust-all-apps = Alla appar
+gust-power = Ström och session
+gust-power-close = Stäng strömalternativen
+gust-no-pins = Inga fästa appar
+start-switch-to-dark-style = Växla till mörkt utseende
+start-switch-to-light-style = Växla till ljust utseende
+start-turn-on-do-not-disturb = Aktivera Stör ej
+start-turn-off-do-not-disturb = Inaktivera Stör ej
+start-turn-on-wi-fi = Slå på Wi-Fi
+start-turn-off-wi-fi = Stäng av Wi-Fi
+start-turn-on-bluetooth = Slå på Bluetooth
+start-turn-off-bluetooth = Stäng av Bluetooth
+start-keep-awake = Håll vaken
+start-stop-keeping-awake = Sluta hålla datorn vaken
+start-settings = Inställningar
+start-search-web = Sök på webben efter ”{ $query }”
+gust-search-cut = Klipp ut
+gust-search-copy = Kopiera
+gust-search-paste = Klistra in
+gust-search-select-all = Markera allt
+gust-account-settings = Kontoinställningar
+gust-pin = Fäst på Start
+gust-unpin = Lossa från Start
+gust-folder-default-name = Mapp
+gust-folder-open = Öppna mapp
+gust-folder-rename = Byt namn
+gust-folder-ungroup = Dela upp apparna i mappen
+gust-open = Öppna
+gust-move-out-of-folder = Flytta ut ur mappen
+gust-category-all = Alla
+gust-category-open = Öppna
+gust-category-office = Produktivitet
+gust-category-graphics = Grafik och foton
+gust-category-audiovideo = Ljud och video
+gust-category-game = Spel
+gust-category-development = Utvecklingsverktyg
+gust-category-education = Utbildning
+gust-category-science = Vetenskap
+gust-category-network = Internet
+gust-category-utility = Verktyg
+gust-search-group-commands = Appåtgärder
+gust-search-group-windows = Öppna fönster
+gust-search-group-actions = Åtgärder
+gust-search-group-settings = Inställningar
+gust-search-group-clipboard = Urklipp
+gust-search-group-emoji = Emoji
+gust-search-group-files = Filer
+gust-search-group-contents = I filer
+gust-search-group-web = Webb
+gust-category-system = System
+gust-search-clipboard-text = Från urklippshistoriken
+gust-search-clipboard-keywords = urklipp, kopierat, urklippshistorik, klistra in
+gust-search-emoji-insert = Infoga
+gust-search-file-reveal = Visa i Rover
+gust-search-file-copy-path = Kopiera sökväg
+window-menu-new-window = Nytt fönster
+window-menu-restore = Återställ
+window-menu-minimize = Minimera
+window-menu-maximize = Maximera
+window-menu-unmaximize = Återställ fönsterstorlek
+window-menu-pin = Fäst i aktivitetsfältet
+window-menu-unpin = Lossa från aktivitetsfältet
+window-menu-close =
+    { $count ->
+        [one] Stäng fönster
+       *[other] Stäng alla fönster
+    }
+desktop-icons-copy-failed = Det gick inte att kopiera eller flytta filerna
+desktop-icons-duplicate = Duplicera
+start-night-light-on = Aktivera nattljus
+start-night-light-off = Inaktivera nattljus
+start-airplane-on = Aktivera flygplansläge
+start-airplane-off = Inaktivera flygplansläge

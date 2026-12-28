@@ -1,0 +1,17 @@
+notifications-open = Öppna
+notifications-dismiss = Stäng
+notifications-media-previous = Föregående spår
+notifications-media-next = Nästa spår
+calendar-previous-month = Föregående månad
+calendar-next-month = Nästa månad
+calendar-join = Anslut
+calendar-event-repeat = Upprepa
+calendar-event-save = Spara
+calendar-event-cancel = Avbryt
+calendar-repeat-never = Aldrig
+calendar-repeat-daily = Varje dag
+calendar-repeat-weekly = Varje vecka
+calendar-source = Kalender
+post-cancel = Avbryt
+post-open = Öppna
+post-show-folder = Visa i mapp

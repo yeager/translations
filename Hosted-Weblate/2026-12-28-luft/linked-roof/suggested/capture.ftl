@@ -1,0 +1,11 @@
+screenshot-markup-pen = Penna
+screenshot-markup-highlighter = Överstrykningspenna
+screenshot-markup-eraser = Suddgummi
+screenshot-markup-crop = Beskär
+screenshot-markup-undo = Ångra
+screenshot-markup-red = Röd
+screenshot-markup-yellow = Gul
+screenshot-markup-green = Grön
+screenshot-markup-blue = Blå
+screenshot-markup-black = Svart
+screenshot-markup-white = Vit

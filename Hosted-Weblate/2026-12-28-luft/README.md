@@ -183,3 +183,5 @@ Inställningarnas 71 saknade poster sparades i Babblebird, inklusive sökord fö
 Drafts 138 saknade poster sparades i Babblebird. Den sista posten visade användare och tid för ändringen efter sparning. Se live-verified.tsv. Arbetskön har inte verifierats genom separat omladdning.
 
 Skrivbordsportalernas konto- och systemtexter har jämförts med engelskan. Förtydliganden är lokala och ingår i patchen. Endast notification-open sparades här i Babblebird.
+
+Roof har hämtats vid revision 8b44253201d4cbc6ddfe7d47952d912957595a11. Aktivitetsfält, Start, skal och växlarvyer har fått 262 lokala översättningar i linked-roof/roof-sv.patch. De är ännu inte inskickade.

@@ -1,0 +1,11 @@
+sound-invalid-name = Choose a sound by name
+kbd-a11y-slow-keys-on = Slow keys turned on
+kbd-a11y-slow-keys-off = Slow keys turned off
+kbd-a11y-slow-keys-description = Holding Shift for 8 seconds is the shortcut for slow keys.
+kbd-a11y-sticky-keys-on = Sticky keys turned on
+kbd-a11y-sticky-keys-off = Sticky keys turned off
+kbd-a11y-sticky-keys-on-description = Pressing Shift 5 times in a row is the shortcut for sticky keys.
+kbd-a11y-sticky-keys-off-description = Pressing two keys at once, or Shift 5 times in a row, turns off sticky keys.
+kbd-a11y-leave-on = Leave on
+kbd-a11y-turn-off = Turn off
+kbd-a11y-leave-off = Leave off

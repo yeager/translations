@@ -1,0 +1,314 @@
+diff --git a/locales/sv/shell.ftl b/locales/sv/shell.ftl
+--- a/locales/sv/shell.ftl
++++ b/locales/sv/shell.ftl
+@@ -1,3 +1,58 @@
+ ## Menus
+ 
+ context-menu-back = Tillbaka
++
++display-change-title = Behålla de här skärminställningarna?
++display-change-countdown =
++    { $seconds ->
++        [one] Ändringarna återställs om { $seconds } sekund
++       *[other] Ändringarna återställs om { $seconds } sekunder
++    }
++display-change-revert = Återställ inställningar
++display-change-keep = Behåll ändringar
++alert-details = Detaljer
++close-dialog-title = ”{ $appName }” svarar inte
++close-dialog-description = Om du tvångsavslutar appen kan osparat arbete gå förlorat.
++close-dialog-force-quit = Tvångsavsluta
++close-dialog-wait = Vänta
++clipboard-clear-all = Rensa alla
++clipboard-image = Bild, { $width } × { $height }
++clipboard-paste = Klistra in
++clipboard-copy = Kopiera
++clipboard-remove = Ta bort
++emoji-search = Sök
++emoji-no-results = Inga träffar
++emoji-recently-used = Senast använda
++emoji-smileys = Smilisar och känslor
++emoji-people = Människor och kropp
++emoji-nature = Djur och natur
++emoji-food = Mat och dryck
++emoji-activities = Aktiviteter
++emoji-travel = Resor och platser
++emoji-objects = Föremål
++emoji-symbols = Symboler
++emoji-flags = Flaggor
++emoji-kaomoji = Kaomoji
++emoji-skin-tone = Hudton
++clipboard-empty = Inget har kopierats ännu
++send-file-count = Välj mellan 1 och 32 filer.
++send-file-type = Välj vanliga filer att skicka.
++send-file-name = Filnamnet är ogiltigt.
++send-file-size = Skicka högst 2 GB åt gången.
++send-foreground = Bara appen i förgrunden kan skicka filer.
++send-rate-limit = För många begäranden om att skicka filer. Försök igen om en minut.
++send-already-open = Dialogrutan för att skicka filer är redan öppen.
++send-sheet-title-one = Skicka ”{ $name }”
++send-sheet-title =
++    Skicka { $count ->
++        [one] { $count } fil
++       *[other] { $count } filer
++    }
++send-sheet-apps = Appar
++send-nearby = Enheter i närheten
++send-looking = Söker efter enheter
++send-hint = Öppna LocalSend på en enhet i samma nätverk.
++send-cancel = Avbryt
++send-closed = Dialogrutan för att skicka filer stängdes.
++send-unavailable = Appen är inte tillgänglig.
++board-text = Skriv här…
+diff --git a/locales/sv/start.ftl b/locales/sv/start.ftl
+--- a/locales/sv/start.ftl
++++ b/locales/sv/start.ftl
+@@ -7,3 +7,78 @@
+ quick-settings-log-out = Logga ut
+ quick-settings-restart = Starta om
+ quick-settings-power-off = Stäng av
++
++gust-pinned = Fästa
++gust-all-apps = Alla appar
++gust-power = Ström och session
++gust-power-close = Stäng strömalternativen
++gust-no-pins = Inga fästa appar
++start-switch-to-dark-style = Växla till mörkt utseende
++start-switch-to-light-style = Växla till ljust utseende
++start-turn-on-do-not-disturb = Aktivera Stör ej
++start-turn-off-do-not-disturb = Inaktivera Stör ej
++start-turn-on-wi-fi = Slå på Wi-Fi
++start-turn-off-wi-fi = Stäng av Wi-Fi
++start-turn-on-bluetooth = Slå på Bluetooth
++start-turn-off-bluetooth = Stäng av Bluetooth
++start-keep-awake = Håll vaken
++start-stop-keeping-awake = Sluta hålla datorn vaken
++start-settings = Inställningar
++start-search-web = Sök på webben efter ”{ $query }”
++gust-search-cut = Klipp ut
++gust-search-copy = Kopiera
++gust-search-paste = Klistra in
++gust-search-select-all = Markera allt
++gust-account-settings = Kontoinställningar
++gust-pin = Fäst på Start
++gust-unpin = Lossa från Start
++gust-folder-default-name = Mapp
++gust-folder-open = Öppna mapp
++gust-folder-rename = Byt namn
++gust-folder-ungroup = Dela upp apparna i mappen
++gust-open = Öppna
++gust-move-out-of-folder = Flytta ut ur mappen
++gust-category-all = Alla
++gust-category-open = Öppna
++gust-category-office = Produktivitet
++gust-category-graphics = Grafik och foton
++gust-category-audiovideo = Ljud och video
++gust-category-game = Spel
++gust-category-development = Utvecklingsverktyg
++gust-category-education = Utbildning
++gust-category-science = Vetenskap
++gust-category-network = Internet
++gust-category-utility = Verktyg
++gust-search-group-commands = Appåtgärder
++gust-search-group-windows = Öppna fönster
++gust-search-group-actions = Åtgärder
++gust-search-group-settings = Inställningar
++gust-search-group-clipboard = Urklipp
++gust-search-group-emoji = Emoji
++gust-search-group-files = Filer
++gust-search-group-contents = I filer
++gust-search-group-web = Webb
++gust-category-system = System
++gust-search-clipboard-text = Från urklippshistoriken
++gust-search-clipboard-keywords = urklipp, kopierat, urklippshistorik, klistra in
++gust-search-emoji-insert = Infoga
++gust-search-file-reveal = Visa i Rover
++gust-search-file-copy-path = Kopiera sökväg
++window-menu-new-window = Nytt fönster
++window-menu-restore = Återställ
++window-menu-minimize = Minimera
++window-menu-maximize = Maximera
++window-menu-unmaximize = Återställ fönsterstorlek
++window-menu-pin = Fäst i aktivitetsfältet
++window-menu-unpin = Lossa från aktivitetsfältet
++window-menu-close =
++    { $count ->
++        [one] Stäng fönster
++       *[other] Stäng alla fönster
++    }
++desktop-icons-copy-failed = Det gick inte att kopiera eller flytta filerna
++desktop-icons-duplicate = Duplicera
++start-night-light-on = Aktivera nattljus
++start-night-light-off = Inaktivera nattljus
++start-airplane-on = Aktivera flygplansläge
++start-airplane-off = Inaktivera flygplansläge
+diff --git a/locales/sv/switchers.ftl b/locales/sv/switchers.ftl
+--- a/locales/sv/switchers.ftl
++++ b/locales/sv/switchers.ftl
+@@ -1,3 +1,8 @@
+ ctrl-alt-tab-windows = Fönster
+ ctrl-alt-tab-panel = Aktivitetsfält
+ task-view-desktop = Arbetsyta { $number }
++
++switch-monitor-mirror = Spegla
++switch-monitor-join = Utöka skrivbordet
++switch-monitor-external-only = Endast extern skärm
++switch-monitor-built-in-only = Endast inbyggd skärm
+diff --git a/locales/sv/taskbar.ftl b/locales/sv/taskbar.ftl
+--- a/locales/sv/taskbar.ftl
++++ b/locales/sv/taskbar.ftl
+@@ -23,3 +23,154 @@
+ title-bar-menu-monitor-down = Flytta till skärmen nedanför
+ title-bar-menu-monitor-left = Flytta till skärmen till vänster
+ title-bar-menu-monitor-right = Flytta till skärmen till höger
++
++title-bar-menu-move = Flytta
++title-bar-menu-resize = Ändra storlek
++tray-apps = Appar i systemfältet
++tray-recording = Spelar in skärmen
++title-bar-menu-enlarge = Förstora
++privacy-tandem = Tandem
++privacy-camera = Kamera
++privacy-microphone = Mikrofon
++privacy-screen = Skärm
++privacy-control = Skärm och styrning
++privacy-windows = Fönster
++privacy-dictation = Diktering
++privacy-unknown-app = En app
++privacy-reported-app = ”{ $name }” (namnet är inte verifierat)
++privacy-stop = Stoppa
++printing-settings = Skrivarinställningar
++printing-cancel = Avbryt
++printing-untitled = Namnlöst dokument
++printing-printing = Skriver ut
++printing-waiting = Väntar på utskrift
++printing-connecting = Ansluter till skrivaren
++printing-stopped = Utskriften stoppades
++printing-pages-printed =
++    { $printed ->
++        [one] 1 sida utskriven
++       *[other] { $printed } sidor utskrivna
++    }
++printing-printed = Utskrivet på { $printer }
++printing-failed = Det gick inte att skriva ut på { $printer }
++printing-failed-name = ”{ $name }” kunde inte skriva ut
++printing-unreachable = Det går inte att nå skrivaren
++printing-ink-some = En del kvar
++printing-ink-unknown = Okänt
++printing-paper-empty = Slut på papper
++printing-paper-low = Snart slut på papper
++printing-paper-jam = Pappersstopp
++printing-toner-empty = Slut på toner
++printing-toner-low = Snart slut på toner
++printing-ink-empty = Slut på bläck
++printing-ink-low = Snart slut på bläck
++printing-waste-full = Behållaren för spillbläck är full
++printing-door-open = En lucka är öppen
++printing-cover-open = Kåpan är öppen
++printing-tray-missing = Ett pappersfack saknas
++printing-offline = Skrivaren är frånkopplad
++printing-paused = Skrivaren är pausad
++printing-missing-driver = Skrivaren behöver en drivrutin som Luft saknar
++printing-problem = Skrivaren behöver tillsyn
++printing-pages =
++    { $printed } av { $pages } { $pages ->
++        [one] sida
++       *[other] sidor
++    }
++privacy-typing = Skrivning
++privacy-typing-settings = Inställningar
++widgets-title = Widgetar
++widgets-add = Lägg till komponent
++widgets-add-menu = Lägg till widget…
++widgets-remove = Ta bort widget
++widgets-glass = Glasbakgrund
++widgets-size = Storlek
++widgets-size-small = Liten
++widgets-size-wide = Bred
++widgets-size-tall = Hög
++widgets-size-large = Stor
++widgets-size-extra-wide = Extra bred
++widgets-size-extra-large = Extra stor
++widgets-no-space = Inget utrymme
++home-appearance = Utseende
++home-icons = Ikoner
++home-cancel = Avbryt
++home-done = Klar
++home-folder = Hem
++home-trash = Papperskorg
++home-open = Öppna
++home-open-folder = Öppna skrivbordsmappen
++home-move-trash = Flytta till papperskorgen
++home-name = Namn
++widget-clock = Klocka
++widget-analog = Analog klocka
++widget-world = Världsklockor
++widget-sun = Sol
++widget-month = Månad
++widget-agenda = Härnäst
++widget-countdown = Nedräkning
++widget-weather = Väder
++widget-moon = Måne
++widget-photo = Foto
++widget-stack = Fotostapel
++widget-batteries = Batterier
++widget-storage = Lagring
++widget-network = Nätverk
++widget-storage-apps = Appar
++widget-storage-documents = Dokument
++widget-storage-pictures = Bilder
++widget-storage-music = Musik
++widget-storage-videos = Videor
++widget-storage-downloads = Hämtade filer
++widget-storage-other = Övrigt
++widget-computer = Dator
++widget-today = { $value } i dag
++widget-speed = { $speed } Mbit/s
++widget-sticky = Klisterlapp
++widget-quick = Snabbanteckning
++widget-options = Widgetalternativ
++widget-search = Sök efter widgetar
++widget-write = Skriv en anteckning…
++widget-drop = Släpp ett foto här
++widget-source = Sökväg till fil eller mapp
++widget-five = 5 minuter
++widget-hourly = Varje timme
++widget-daily = Dagligen
++widget-label = Händelse
++widget-date = ÅÅÅÅ-MM-DD
++widget-seconds = Sekundvisare
++widget-cities = Tidszoner, åtskilda med kommatecken
++widget-invalid-city = Ange en tidszon, till exempel Europe/Berlin.
++widget-invalid-date = Ange ett datum, till exempel 2027-01-01.
++widget-lit = { $percent } % belyst
++widget-full = Fullmåne om { $days } dygn
++widget-new = Nymåne om { $days } dygn
++widget-join = Anslut
++widget-empty = Inga kommande händelser
++widget-set-date = Välj ett datum i widgetalternativen
++widget-days = { $count } dygn
++widget-hours = { $count } tim
++widget-location = Inga väderdata
++widget-daylight = { $hours } tim dagsljus
++widget-available = Ledigt av { $total }
++widget-ac = Inget batteri
++widget-charging = Laddar
++widget-rate = { $value }/s
++widget-strength = Signal { $value } %
++home-disconnect = Koppla från
++home-new-folder = Ny mapp…
++home-rename = Byt namn…
++widget-note-title = Titel
++widget-time = TT:MM
++widget-choose-date = Välj ett datum
++widget-choose-event = Kalenderhändelse
++widget-all-calendars = Alla kalendrar
++widget-personal = Personlig
++widget-no-events = Inga kommande händelser
++taskbar-date-time-settings = Datum- och tidsinställningar
++window-menu-show-in-barometer = Visa i Barometer
++desktop-icons-open-with = Öppna med
++desktop-icons-eject = Mata ut
++desktop-icons-empty-trash = Töm papperskorgen
++desktop-icons-empty-trash-title = Tömma papperskorgen?
++desktop-icons-empty-trash-detail = Alla objekt i papperskorgen raderas permanent.

@@ -1,0 +1,10 @@
+crash-reports-name-post = Post
+crash-reports-name-search = Sök
+crash-reports-name-accounts = Onlinekonton
+crash-reports-name-printers = Skriver ut
+crash-reports-name-dictation = Diktering
+crash-reports-name-thumbnails = Miniatyrbilder
+crash-reports-name-updates = Uppdateringar
+crash-reports-name-tandem = Tandem
+crash-reports-name-encryption = Enhetskryptering
+screen-effects-off-action = Slå på igen
