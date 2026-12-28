@@ -1,4 +1,4 @@
-portal-access-denied = Endast skrivbordsportalen får göra den här begäran.
+portal-access-denied = Bara skrivbordsportalen får göra den här begäran.
 
 print-job-name = Dokument
 print-job-name-from-app = Dokument från { $appName }

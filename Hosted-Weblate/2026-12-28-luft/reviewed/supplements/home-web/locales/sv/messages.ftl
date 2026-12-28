@@ -10,7 +10,7 @@ home-intro = Luft är ett komplett system för din dator, byggt på Fedora. Det 
 
 home-gust-heading = Start vet var allt finns.
 home-gust-text = Skriv några bokstäver så hittar Start appar, inställningar, filer och till och med orden i dem. Start räknar också ut summor, omvandlar enheter och slår på mörkt läge eller Wi-Fi när du ber om det.
-home-gust-alt = Start söker efter mörkt och visar åtgärden för mörkt läge och matchande inställningar
+home-gust-alt = Start söker efter mörkt läge och visar åtgärden för att aktivera det samt matchande inställningar
 
 home-essentials-heading = Det viktigaste, ett klick bort.
 home-essentials-text = Snabbinställningar är rutor som du ordnar själv. Notiser grupperas per app, med svar, mediekontroller och en kalender precis bredvid.

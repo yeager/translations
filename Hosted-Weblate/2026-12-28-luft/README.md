@@ -261,3 +261,7 @@ Ljudlandskapskatalogen har jämförts rad för rad, inklusive sovtimer och uppsp
 Den nya liveinventeringen omfattar 43 områden och 10 383 poster. 6 451 saknar översättning i Babblebird. För alla dessa finns ett lokalt förslag med matchande källtext. 246 befintliga liveöversättningar skiljer sig från de lokala formuleringarna. Se qa/babblebird/live-local-differences.tsv innan något skrivs över.
 
 audit-live-format.py jämför variabler, termer och attribut i liveöversättningarna. Två saknade WireGuard-beskrivningar rättades och verifierades via läs-API:t. Vid den efterföljande kontrollen hade inga av de 3 932 översatta posterna strukturskillnader enligt denna kontroll. Den kontrollerar inte betydelsen i varje formulering.
+
+Portalernas gemensamma texter för utskrift och kortkommandon har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+De återstående startsidetexterna har jämförts med engelskan. Se qa/manual-review.tsv. Ändringarna är lokala.
