@@ -8362,5 +8362,425 @@
     "readback": {
       "other": "Migreringar ger dig stora möjligheter att ändra modellerna när projektet utvecklas utan att behöva ta bort databasen eller tabellerna och skapa nya. De kan uppgradera databasen medan den används, utan dataförlust. Vi går igenom dem mer ingående senare i handledningen. Tills vidare kan du följa dessa tre steg när du ändrar modellerna:"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:078e1f46fa9e900f7bbb1dfb2b10e0b5:l:sv",
+    "source": {
+      "other": "It's important to add :meth:`~django.db.models.Model.__str__` methods to your models, not only for your own convenience when dealing with the interactive prompt, but also because objects' representations are used throughout Django's automatically-generated admin."
+    },
+    "old": {
+      "other": "Det är viktigt att lägga till :meth:`~django.db.models.Model.__str__`-metoder till dina modeller, inte bara för din egen bekvämlighet när du hanterar den interaktiva prompten, utan också för att objektens representationer används i Djangos automatiskt genererade admin."
+    },
+    "readback": {
+      "other": "Det är viktigt att lägga till :meth:`~django.db.models.Model.__str__`-metoder i modellerna, både för att underlätta ditt eget arbete vid den interaktiva prompten och för att objektens representationer används i hela Djangos automatiskt genererade administrationsgränssnitt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:8c128a7dcf96bcb24bc214fb689f3fce:l:sv",
+    "source": {
+      "other": "For more information on model relations, see :doc:`Accessing related objects </ref/models/relations>`. For more on how to use double underscores to perform field lookups via the API, see :ref:`Field lookups <field-lookups-intro>`. For full details on the database API, see our :doc:`Database API reference </topics/db/queries>`."
+    },
+    "old": {
+      "other": "För mer information om modellrelationer, se :doc:`Accessing related objects </ref/models/relations>`. Mer information om hur du använder dubbla understrykningstecken för att göra fältuppslagningar via API:et finns i :ref:`Field lookups <field-lookups-intro>`. För fullständig information om databas-API:et, se vår :doc:`Database API reference </topics/db/queries>`."
+    },
+    "readback": {
+      "other": "Mer information om modellrelationer finns i :doc:`Åtkomst till relaterade objekt </ref/models/relations>`. Mer om hur du använder dubbla understrykningstecken för fältuppslagningar via API:et finns i :ref:`Fältuppslagningar <field-lookups-intro>`. Fullständig information om databas-API:et finns i vår :doc:`referens för databas-API:et </topics/db/queries>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4f65030b1c76c3df4b56fe3a5761f7b2:l:sv",
+    "source": {
+      "other": "First we'll need to create a user who can login to the admin site. Run the following command:"
+    },
+    "old": {
+      "other": "Först måste vi skapa en användare som kan logga in på administratörssidan. Kör följande kommando:"
+    },
+    "readback": {
+      "other": "Först behöver vi skapa en användare som kan logga in på administrationswebbplatsen. Kör följande kommando:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:f88666ded055d2183406e5d5f28ab6e6:l:sv",
+    "source": {
+      "other": "The Django admin site is activated by default. Let's start the development server and explore it."
+    },
+    "old": {
+      "other": "Django-administratörssidan är aktiverad som standard. Låt oss starta utvecklingsservern och utforska den."
+    },
+    "readback": {
+      "other": "Djangos administrationswebbplats är aktiverad som standard. Vi startar utvecklingsservern och utforskar den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1e054442297453eecad6cd6e00bc9f77:l:sv",
+    "source": {
+      "other": "Now, open a web browser and go to \"/admin/\" on your local domain -- e.g., http://127.0.0.1:8000/admin/. You should see the admin's login screen:"
+    },
+    "old": {
+      "other": "Öppna nu en webbläsare och gå till \"/admin/\" på din lokala domän, t.ex. http://127.0.0.1:8000/admin/. Du bör se administratörens inloggningsskärm:"
+    },
+    "readback": {
+      "other": "Öppna nu en webbläsare och gå till ”/admin/” på din lokala domän, till exempel http://127.0.0.1:8000/admin/. Du bör se administrationens inloggningssida:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:3933f99ab59f7750e157fbe7b86bcc24:l:sv",
+    "source": {
+      "other": "Save these changes and start a new Python interactive shell. (If a three-chevron prompt (>>>) indicates you are still in the shell, you need to exit first using ``exit()``). Run ``python manage.py shell`` again to reload the models."
+    },
+    "old": {
+      "other": "Spara dessa ändringar och starta ett nytt interaktivt Python-skal. (Om en prompt med tre vinklar (>>>) indikerar att du fortfarande befinner dig i skalet måste du först avsluta med ``exit()``). Kör ``python manage.py shell`` igen för att uppdatera modellerna."
+    },
+    "readback": {
+      "other": "Spara ändringarna och starta ett nytt interaktivt Python-skal. Om du ser prompten med tre vinkeltecken (>>>) är du fortfarande i skalet och behöver först avsluta med ``exit()``. Kör ``python manage.py shell`` igen för att läsa in modellerna på nytt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:60a04d29af88f801416978abaf8a15d7:l:sv",
+    "source": {
+      "other": "Only one more thing to do: we need to tell the admin that ``Question`` objects have an admin interface. To do this, open the :file:`polls/admin.py` file, and edit it to look like this:"
+    },
+    "old": {
+      "other": "Det är bara en sak kvar att göra: vi måste tala om för administratören att ``Question``-objekt har ett administratörsgränssnitt. För att göra detta, öppna filen :file:`polls/admin.py` och redigera den så att den ser ut så här:"
+    },
+    "readback": {
+      "other": "Det är bara en sak kvar att göra. Vi behöver tala om för administrationen att objekten ``Question`` har ett administrationsgränssnitt. Öppna filen :file:`polls/admin.py` och redigera den så att den ser ut så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4c6d544e31573ed16d9db64793fe8a4a:l:sv",
+    "source": {
+      "other": "Each :class:`~django.db.models.DateTimeField` gets free JavaScript shortcuts. Dates get a \"Today\" shortcut and calendar popup, and times get a \"Now\" shortcut and a convenient popup that lists commonly entered times."
+    },
+    "old": {
+      "other": "Varje :class:`~django.db.models.DateTimeField` får JavaScript-genvägar. Datumfält får genvägen ”Today” och en popup-kalender. Tidsfält får genvägen ”Now” och en lista med vanliga klockslag."
+    },
+    "readback": {
+      "other": "Varje :class:`~django.db.models.DateTimeField` får JavaScript-genvägar. Datumfält får genvägen ”Today” och en popup-kalender. Tidsfält får genvägen ”Now” och en popup-lista med vanliga klockslag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:64f9054afc37c156a276a8ff568b2e9f:l:sv",
+    "source": {
+      "other": "This tutorial begins where :doc:`Tutorial 2 </intro/tutorial02>` left off. We're continuing the web-poll application and will focus on creating the public interface -- \"views.\""
+    },
+    "old": {
+      "other": "Denna tutorial börjar där :doc:`Tutorial 2 </intro/tutorial02>` slutade. Vi fortsätter med web-poll appen och fokuserar på att skapa det publika gränssnittet -- \"views\""
+    },
+    "readback": {
+      "other": "Den här handledningen börjar där :doc:`handledning 2 </intro/tutorial02>` slutade. Vi fortsätter med webbens enkätapp och fokuserar på att skapa det publika gränssnittet, det vill säga vyerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:ac78d4cb5b7bd33c9d0ed4e55816119b:l:sv",
+    "source": {
+      "other": "A view is a \"type\" of web page in your Django application that generally serves a specific function and has a specific template. For example, in a blog application, you might have the following views:"
+    },
+    "old": {
+      "other": "En vy är en \"typ\" av webbsida i din Django-app som i allmänhet tjänar en specifik funktion och har en specifik mall. I en bloggapp kan du till exempel ha följande vyer:"
+    },
+    "readback": {
+      "other": "En vy är en ”typ” av webbsida i din Django-app som vanligtvis fyller en viss funktion och har en viss mall. I en bloggapp kan du till exempel ha följande vyer:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:9f9cf72f06f77ba7b792ff684cfd9763:l:sv",
+    "source": {
+      "other": "Comment action -- handles posting comments to a given entry."
+    },
+    "old": {
+      "other": "Comment action -- hanterar kommentarer till en viss post."
+    },
+    "readback": {
+      "other": "Kommentarshantering – hanterar publicering av kommentarer till ett visst inlägg."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:aca8b2bbc6224f22b98b38ed97c93b43:l:sv",
+    "source": {
+      "other": "In our poll application, we'll have the following four views:"
+    },
+    "old": {
+      "other": "I vår poll-app kommer vi att ha följande fyra vyer:"
+    },
+    "readback": {
+      "other": "I vår enkätapp har vi följande fyra vyer:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:1e7ab45a1ab97de0b043bded49f6351c:l:sv",
+    "source": {
+      "other": "Vote action -- handles voting for a particular choice in a particular question."
+    },
+    "old": {
+      "other": "Vote action -- hanterar röstning för ett visst val i en viss fråga."
+    },
+    "readback": {
+      "other": "Röstningsåtgärd – hanterar röstning på ett visst alternativ i en viss fråga."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:8dc9a684c09911ee3dd9cd85c4fad930:l:sv",
+    "source": {
+      "other": "To get from a URL to a view, Django uses what are known as 'URLconfs'. A URLconf maps URL patterns to views."
+    },
+    "old": {
+      "other": "För att koppla en URL till en vy använder Django så kallade URLconf-konfigurationer. En sådan konfiguration kopplar URL-mönster till vyer."
+    },
+    "readback": {
+      "other": "För att koppla en URL till en vy använder Django en URLconf. En URLconf kopplar URL-mönster till vyer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:46c8473382d9a1c11fdf962b9cc6893c:l:sv",
+    "source": {
+      "other": "This tutorial provides basic instruction in the use of URLconfs, and you can refer to :doc:`/topics/http/urls` for more information."
+    },
+    "old": {
+      "other": "Den här handledningen ger grundläggande instruktioner om användningen av URLconfs, och du kan läsa :doc:`/topics/http/urls` för mer information."
+    },
+    "readback": {
+      "other": "Den här handledningen ger grundläggande instruktioner om URLconf. Läs :doc:`/topics/http/urls` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:f697fd47f5a6bc2514f0b23cd1d4c6f8:l:sv",
+    "source": {
+      "other": "Each view is responsible for doing one of two things: returning an :class:`~django.http.HttpResponse` object containing the content for the requested page, or raising an exception such as :exc:`~django.http.Http404`. The rest is up to you."
+    },
+    "old": {
+      "other": "Varje vy är ansvarig för att göra en av två saker: returnera ett :class:`~django.http.HttpResponse`-objekt som innehåller innehållet för den begärda sidan, eller skapa ett undantag som :exc:`~django.http.Http404`. Resten är upp till dig."
+    },
+    "readback": {
+      "other": "Varje vy ansvarar för att antingen returnera ett :class:`~django.http.HttpResponse`-objekt med innehållet på den begärda sidan eller kasta ett undantag, till exempel :exc:`~django.http.Http404`. Resten är upp till dig."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:5662797923519890823e62ae3de642f5:l:sv",
+    "source": {
+      "other": "Because it's convenient, let's use Django's own database API, which we covered in :doc:`Tutorial 2 </intro/tutorial02>`. Here's one stab at a new ``index()`` view, which displays the latest 5 poll questions in the system, separated by commas, according to publication date:"
+    },
+    "old": {
+      "other": "Vi använder lämpligen Djangos eget databas-API, som vi gick igenom i :doc:`Handledningen 2 </intro/tutorial02>`. Här är ett första försök till en ny ``index()``-vy som visar de fem senaste enkätfrågorna i systemet, åtskilda med kommatecken och sorterade efter publiceringsdatum:"
+    },
+    "readback": {
+      "other": "Vi använder Djangos eget databas-API, som vi gick igenom i :doc:`handledning 2 </intro/tutorial02>`. Här är ett första försök till en ny ``index()``-vy som visar de fem senaste enkätfrågorna i systemet, sorterade efter publiceringsdatum och åtskilda med kommatecken:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:0ccabae4b575063a81dad4f6cfb49328:l:sv",
+    "source": {
+      "other": "Within the ``templates`` directory you have just created, create another directory called ``polls``, and within that create a file called ``index.html``. In other words, your template should be at ``polls/templates/polls/index.html``. Because of how the ``app_directories`` template loader works as described above, you can refer to this template within Django as ``polls/index.html``."
+    },
+    "old": {
+      "other": "I katalogen ``templates`` som du just har skapat, skapar du en annan katalog som heter ``polls``, och i den skapar du en fil som heter ``index.html``. Med andra ord bör din mall ligga på ``polls/templates/polls/index.html``. På grund av hur mallladdaren ``app_directories`` fungerar enligt beskrivningen ovan, kan du hänvisa till denna mall inom Django som ``polls/index.html``."
+    },
+    "readback": {
+      "other": "I katalogen ``templates`` som du just har skapat skapar du en katalog som heter ``polls`` och i den en fil som heter ``index.html``. Din mall ska alltså ligga på ``polls/templates/polls/index.html``. Mallladdaren ``app_directories`` fungerar som beskrivits ovan, så du kan hänvisa till mallen i Django som ``polls/index.html``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:3c9501563384c21decc488656b51b5b3:l:sv",
+    "source": {
+      "other": "Now we *might* be able to get away with putting our templates directly in ``polls/templates`` (rather than creating another ``polls`` subdirectory), but it would actually be a bad idea. Django will choose the first template it finds whose name matches, and if you had a template with the same name in a *different* application, Django would be unable to distinguish between them. We need to be able to point Django at the right one, and the best way to ensure this is by *namespacing* them. That is, by putting those templates inside *another* directory named for the application itself."
+    },
+    "old": {
+      "other": "Nu skulle vi *måhända* kunna komma undan med att lägga våra mallar direkt i ``polls/templates`` (snarare än att skapa en annan ``polls`` underkatalog), men det skulle faktiskt vara en dålig idé. Django kommer att välja den första mallen den hittar vars namn matchar, och om du hade en mall med samma namn i en *annan* app skulle Django inte kunna skilja mellan dem. Vi måste kunna peka Django på rätt mall, och det bästa sättet att säkerställa detta är genom att *namespacing* dem. Det vill säga genom att placera dessa mallar i *en annan* katalog som är namngiven för själva appen."
+    },
+    "readback": {
+      "other": "Vi *skulle kanske* kunna lägga mallarna direkt i ``polls/templates`` och slippa skapa ännu en underkatalog med namnet ``polls``, men det vore en dålig idé. Django väljer den första mallen vars namn matchar. Om en *annan* app hade en mall med samma namn skulle Django inte kunna skilja dem åt. Vi behöver kunna hänvisa till rätt mall. Det säkras bäst genom att ge mallarna en egen *namnrymd*, det vill säga lägga dem i en *annan* katalog med samma namn som appen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:4856e59fb38befddf094019531724d85:l:sv",
+    "source": {
+      "other": "To make the tutorial shorter, all template examples use incomplete HTML. In your own projects you should use `complete HTML documents`__."
+    },
+    "old": {
+      "other": "För att hålla handledningen kort använder exemplen ofullständig HTML. I egna projekt bör du använda `fullständiga HTML-dokument`__."
+    },
+    "readback": {
+      "other": "För att hålla handledningen kort använder exemplen ofullständig HTML. I egna projekt bör du använda `fullständiga HTML-dokument`__."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:855768f03538916da2ec043870cf0d45:l:sv",
+    "source": {
+      "other": "Note that once we've done this in all these views, we no longer need to import :mod:`~django.template.loader` and :class:`~django.http.HttpResponse` (you'll want to keep ``HttpResponse`` if you still have the stub methods for ``detail``, ``results``, and ``vote``)."
+    },
+    "old": {
+      "other": "Observera att när vi har gjort detta i alla dessa vyer behöver vi inte längre importera :mod:`~django.template.loader` och :class:`~django.http.HttpResponse` (du vill behålla ``HttpResponse`` om du fortfarande har stubmetoderna för ``detail``, ``results`` och ``vote``)."
+    },
+    "readback": {
+      "other": "Observera att vi, när vi har gjort detta i alla vyerna, inte längre behöver importera :mod:`~django.template.loader` och :class:`~django.http.HttpResponse`. Behåll dock ``HttpResponse`` om du fortfarande har platshållarmetoderna för ``detail``, ``results`` och ``vote``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:0e54852db61b1335e0bb2896e0078fe0:l:sv",
+    "source": {
+      "other": "Now, let's tackle the question detail view -- the page that displays the question text for a given poll. Here's the view:"
+    },
+    "old": {
+      "other": "Låt oss nu ta itu med vyn för frågedetaljer - den sida som visar frågetexten för en viss undersökning. Här är vyn:"
+    },
+    "readback": {
+      "other": "Nu går vi vidare till vyn för frågedetaljer, sidan som visar frågetexten för en viss enkät. Här är vyn:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:0eac4da53c976428ea5d34d45d6c7f35:l:sv",
+    "source": {
+      "other": "Back to the ``detail()`` view for our poll application. Given the context variable ``question``, here's what the ``polls/detail.html`` template might look like:"
+    },
+    "old": {
+      "other": "Tillbaka till ``detail()``-vyn för vår poll-app. Med tanke på kontextvariabeln ``question``, så här kan mallen ``polls/detail.html`` se ut:"
+    },
+    "readback": {
+      "other": "Tillbaka till vyn ``detail()`` för vår enkätapp. Med kontextvariabeln ``question`` kan mallen ``polls/detail.html`` se ut så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:de32a54faae767cd05e523f5e0be8c68:l:sv",
+    "source": {
+      "other": "The template system uses dot-lookup syntax to access variable attributes. In the example of ``{{ question.question_text }}``, first Django does a dictionary lookup on the object ``question``. Failing that, it tries an attribute lookup -- which works, in this case. If attribute lookup had failed, it would've tried a list-index lookup."
+    },
+    "old": {
+      "other": "Mallsystemet använder dot-lookup-syntax för att komma åt variabelattribut. I exemplet med ``{{ question.question_text }}`` gör Django först en ordboksuppslagning på objektet ``question``. Om det misslyckas försöker den med en attributuppslagning - vilket fungerar i det här fallet. Om attributuppslagningen hade misslyckats skulle den ha försökt med en listindexuppslagning."
+    },
+    "readback": {
+      "other": "Mallsystemet använder punktsyntax för att komma åt variabelattribut. I exemplet med ``{{ question.question_text }}`` gör Django först en ordboksuppslagning på objektet ``question``. Om det misslyckas försöker Django slå upp ett attribut, vilket fungerar här. Om attributuppslagningen hade misslyckats skulle Django ha försökt slå upp ett listindex."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:eb40752b133fd6080d3465ee83130673:l:sv",
+    "source": {
+      "other": "The problem with this hardcoded, tightly-coupled approach is that it becomes challenging to change URLs on projects with a lot of templates. However, since you defined the ``name`` argument in the :func:`~django.urls.path` functions in the ``polls.urls`` module, you can remove a reliance on specific URL paths defined in your url configurations by using the ``{% url %}`` template tag:"
+    },
+    "old": {
+      "other": "Det hårdkodade och tätt kopplade upplägget gör det svårt att ändra webbadresser i projekt med många mallar. Eftersom du har definierat argumentet ``name`` i :func:`~django.urls.path`-funktionerna i modulen ``polls.urls`` kan du använda malltaggen ``{% url %}`` för att undvika beroendet av specifika URL-sökvägar i konfigurationen:"
+    },
+    "readback": {
+      "other": "Det hårdkodade och tätt kopplade upplägget gör det svårt att ändra webbadresser i projekt med många mallar. Eftersom du har definierat argumentet ``name`` i :func:`~django.urls.path`-funktionerna i modulen ``polls.urls`` kan du använda malltaggen ``{% url %}`` för att undvika beroendet av specifika URL-sökvägar i konfigurationen:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:463a74ca652718c9ab3de244353847e5:l:sv",
+    "source": {
+      "other": "If you want to change the URL of the polls detail view to something else, perhaps to something like ``polls/specifics/12/`` instead of doing it in the template (or templates) you would change it in ``polls/urls.py``::"
+    },
+    "old": {
+      "other": "Om du vill ändra webbadressen till detaljvyn för omröstningar till något annat, kanske till något som ``polls/specifics/12/`` istället för att göra det i mallen (eller mallarna) skulle du ändra den i ``polls/urls.py``::"
+    },
+    "readback": {
+      "other": "Om du vill ändra webbadressen till detaljvyn för enkäter, kanske till något som ``polls/specifics/12/``, ändrar du den i ``polls/urls.py`` i stället för i mallen eller mallarna::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:16b5ff196efbcafbe61df6d103b947e9:l:sv",
+    "source": {
+      "other": "The answer is to add namespaces to your  URLconf. In the ``polls/urls.py`` file, go ahead and add an ``app_name`` to set the application namespace:"
+    },
+    "old": {
+      "other": "Svaret är att lägga till namnrymder i din URLconf. I filen ``polls/urls.py``, gå vidare och lägg till en ``app_name`` för att ställa in appens namnrymd:"
+    },
+    "readback": {
+      "other": "Svaret är att lägga till namnrymder i din URLconf. Lägg till ett ``app_name`` i filen ``polls/urls.py`` för att ange appens namnrymd:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:65168e9dadf0e6e93bf2d36e5cc23084:l:sv",
+    "source": {
+      "other": "Now change your ``polls/index.html`` template from:"
+    },
+    "old": {
+      "other": "Ändra nu din ``polls/index.html`` mall från:"
+    },
+    "readback": {
+      "other": "Ändra nu mallen ``polls/index.html`` från:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:24cbbd7803b993f11fce5145a656a189:l:sv",
+    "source": {
+      "other": "This tutorial begins where :doc:`Tutorial 3 </intro/tutorial03>` left off. We're continuing the web-poll application and will focus on form processing and cutting down our code."
+    },
+    "old": {
+      "other": "Denna handledning börjar där :doc:`Tutorial 3 </intro/tutorial03>` slutade. Vi fortsätter med web-poll appen och kommer att fokusera på formulärbehandling och att minska vår kod."
+    },
+    "readback": {
+      "other": "Den här handledningen börjar där :doc:`handledning 3 </intro/tutorial03>` slutade. Vi fortsätter med en webbapp för enkäter och fokuserar på formulärbehandling och på att minska kodmängden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:ebf0d1c0fcccae6321f9f8cb8be1497e:l:sv",
+    "source": {
+      "other": "Let's update our poll detail template (\"polls/detail.html\") from the last tutorial, so that the template contains an HTML ``<form>`` element:"
+    },
+    "old": {
+      "other": "Låt oss uppdatera vår mall för detaljer om omröstningen (\"polls/detail.html\") från den senaste handledningen, så att mallen innehåller ett HTML-element ``<form>``:"
+    },
+    "readback": {
+      "other": "Vi uppdaterar vår mall för enkätens detaljsida (”polls/detail.html”) från den senaste handledningen så att den innehåller ett HTML-element av typen ``<form>``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:fc5f240abba14e3515d2b88ae3d586b0:l:sv",
+    "source": {
+      "other": "We set the form's ``action`` to ``{% url 'polls:vote' question.id %}``, and we set ``method=\"post\"``. Using ``method=\"post\"`` (as opposed to ``method=\"get\"``) is very important, because the act of submitting this form will alter data server-side. Whenever you create a form that alters data server-side, use ``method=\"post\"``. This tip isn't specific to Django; it's good web development practice in general."
+    },
+    "old": {
+      "other": "Vi ställer in formulärets ``action`` till ``{% url 'polls:vote' question.id %}``, och vi ställer in ``method=\"post\"``. Att använda ``method=\"post\"`` (i motsats till ``method=\"get\"``) är mycket viktigt, eftersom handlingen att skicka in detta formulär kommer att ändra data på serversidan. När du skapar ett formulär som ändrar data på serversidan, använd ``method=\"post\"``. Detta tips är inte specifikt för Django; det är bra webbutvecklingspraxis i allmänhet."
+    },
+    "readback": {
+      "other": "Vi anger formulärets ``action`` som ``{% url 'polls:vote' question.id %}`` och sätter ``method=\"post\"``. Det är mycket viktigt att använda ``method=\"post\"`` i stället för ``method=\"get\"``, eftersom formuläret ändrar data på serversidan när det skickas. Använd ``method=\"post\"`` för alla formulär som ändrar data på serversidan. Det rådet gäller webbutveckling i allmänhet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:68ac45d13f06255e2e7c23ead6aef790:l:sv",
+    "source": {
+      "other": "``request.POST['choice']`` will raise :exc:`KeyError` if ``choice`` wasn't provided in POST data. The above code checks for :exc:`KeyError` and redisplays the question form with an error message if ``choice`` isn't given."
+    },
+    "old": {
+      "other": "``request.POST['choice']`` kommer att ge upphov till :exc:`KeyError` om ``choice`` inte angavs i POST-data. Ovanstående kod kontrollerar för :exc:`KeyError` och visar frågeformuläret på nytt med ett felmeddelande om ``choice`` inte har angetts."
+    },
+    "readback": {
+      "other": "Om ``choice`` saknas i POST-data ger ``request.POST['choice']`` upphov till :exc:`KeyError`. Koden ovan fångar :exc:`KeyError` och visar frågeformuläret på nytt med ett felmeddelande om ``choice`` saknas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:0bf1c6f76f3274dce4dbd5fd57d7dc37:l:sv",
+    "source": {
+      "other": "After incrementing the choice count, the code returns an :class:`~django.http.HttpResponseRedirect` rather than a normal :class:`~django.http.HttpResponse`. :class:`~django.http.HttpResponseRedirect` takes a single argument: the URL to which the user will be redirected (see the following point for how we construct the URL in this case)."
+    },
+    "old": {
+      "other": "När antalet röster för alternativet har ökats returnerar koden en :class:`~django.http.HttpResponseRedirect` i stället för en vanlig :class:`~django.http.HttpResponse`. :class:`~django.http.HttpResponseRedirect` tar ett enda argument, webbadressen som användaren ska omdirigeras till. Nästa punkt beskriver hur vi skapar den här."
+    },
+    "readback": {
+      "other": "När antalet röster för alternativet har ökats returnerar koden en :class:`~django.http.HttpResponseRedirect` i stället för en vanlig :class:`~django.http.HttpResponse`. :class:`~django.http.HttpResponseRedirect` tar ett enda argument, webbadressen som användaren ska omdirigeras till. Nästa punkt beskriver hur vi skapar adressen här."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:c3b185ca3298e5d354748e51694dac2e:l:sv",
+    "source": {
+      "other": "We are using the :func:`~django.urls.reverse` function in the :class:`~django.http.HttpResponseRedirect` constructor in this example. This function helps avoid having to hardcode a URL in the view function. It is given the name of the view that we want to pass control to and the variable portion of the URL pattern that points to that view. In this case, using the URLconf we set up in :doc:`Tutorial 3 </intro/tutorial03>`, this :func:`~django.urls.reverse` call will return a string like ::"
+    },
+    "old": {
+      "other": "Vi använder funktionen :func:`~django.urls.reverse` i konstruktören :class:`~django.http.HttpResponseRedirect` i det här exemplet. Denna funktion hjälper till att undvika att behöva hårdkoda en URL i vyfunktionen. Den får namnet på den vy som vi vill skicka kontroll till och den variabla delen av URL-mönstret som pekar på den vyn. I det här fallet, med hjälp av URLconf som vi ställde in i :doc:`Tutorial 3 </intro/tutorial03>`, kommer detta :func:`~django.urls.reverse`-anrop att returnera en sträng som ::"
+    },
+    "readback": {
+      "other": "Vi använder funktionen :func:`~django.urls.reverse` i konstruktorn :class:`~django.http.HttpResponseRedirect` i det här exemplet. Funktionen gör att vi slipper hårdkoda en URL i vyfunktionen. Den får namnet på vyn som vi vill lämna över kontrollen till och den variabla delen av URL-mönstret som pekar på vyn. Med den URLconf vi skapade i :doc:`handledning 3 </intro/tutorial03>` returnerar det här anropet till :func:`~django.urls.reverse` en sträng som ::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:intro:s:dbf1de6b33f8a925792e2eae2f218d2c:l:sv",
+    "source": {
+      "other": "As mentioned in :doc:`Tutorial 3 </intro/tutorial03>`, ``request`` is an :class:`~django.http.HttpRequest` object. For more on :class:`~django.http.HttpRequest` objects, see the :doc:`request and response documentation </ref/request-response>`."
+    },
+    "old": {
+      "other": "Som nämnts i :doc:`Tutorial 3 </intro/tutorial03>` är ``request`` ett :class:`~django.http.HttpRequest`-objekt. För mer information om :class:`~django.http.HttpRequest`-objekt, se :doc:`dokumentation om begäran och svar </ref/request-response>`."
+    },
+    "readback": {
+      "other": "Som nämnts i :doc:`handledning 3 </intro/tutorial03>` är ``request`` ett :class:`~django.http.HttpRequest`-objekt. Mer information om sådana objekt finns i :doc:`dokumentationen om begäran och svar </ref/request-response>`."
+    }
   }
 ]
