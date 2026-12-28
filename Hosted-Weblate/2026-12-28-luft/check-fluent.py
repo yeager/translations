@@ -1,4 +1,4 @@
-import collections,gzip,json,pathlib,re,subprocess,tempfile
+import collections,gzip,json,pathlib,re,subprocess,tempfile,sys
 from fluent.syntax import FluentParser,ast,FluentSerializer
 root=pathlib.Path(__file__).resolve().parent
 parser=FluentParser()
@@ -21,7 +21,9 @@ def signature(node):
  walk(node)
  return found
 all_en={};all_sv={};plain=[]
+group=sys.argv[1] if len(sys.argv)>1 else 'terminal'
 for f in (root/'original').rglob('*.ftl'):
+ if ('/terminal/' in str(f) if group=='focus' else '/focus/' in str(f)):continue
  rel=f.relative_to(root/'original')
  target=root/'reviewed'/str(rel).replace('/locales/en/','/locales/sv/')
  en,sv=entries(f),entries(target)
@@ -38,7 +40,7 @@ for f in (root/'original').rglob('*.ftl'):
   name=str(rel)+'::'+k
   all_en[name]=FluentSerializer().serialize_entry(en[k])
   all_sv[name]=FluentSerializer().serialize_entry(sv[k])
-qa=root/'qa/terminal';qa.mkdir(parents=True,exist_ok=True)
+qa=root/'qa'/group;qa.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory() as td:
  t=pathlib.Path(td)
  (t/'en.json').write_text(json.dumps(all_en,ensure_ascii=False))
