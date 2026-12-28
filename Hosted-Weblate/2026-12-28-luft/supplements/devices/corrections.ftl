@@ -4,3 +4,4 @@ settings-shortcuts-category-tiling = Fönsterkakling
 settings-shortcuts-record-description = Tryck på tangenterna för det nya kortkommandot. Backsteg stänger av det och Esc avbryter.
 settings-dictation-engine = Taligenkännare
 settings-keys-space = Mellanslag
+settings-display-touch-taskbar = Aktivitetsfält för pekskärm

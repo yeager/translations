@@ -109,3 +109,5 @@ Manuell extrakontroll av Meet Luft rättade två upprepningar av produktnamnet i
 Källrevision 8f8003c74176ba182f045b71d187eccc0b66a580 innehåller ytterligare en engelsk nyckel för frost i appar. Den har översatts och lagts till i patchen.
 
 Phosphor har fått en extra kontextgranskning mot tilläggets inställningar och bildfilter. Bland annat förtydligades helskärmsval, skuggor och CRT-masker. Ändringarna är lokala tills Babblebird kan verifieras.
+
+Stavningskontrollens 874 träffar (407 unika) omfattar även namn och tekniska termer. Kontextgranskning rättade bland annat pekskärmsfältet, musstyrning och avregistrering. Se corrections.ftl i devices och personalization samt additions.ftl i mailman.

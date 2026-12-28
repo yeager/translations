@@ -9,7 +9,7 @@ easel-dialog-files = { $kind }-filer
 ## Problems
 
 easel-error-no-name = Filen saknar namn
-easel-error-job-gone = Sparaåtgärden är redan klar
+easel-error-job-gone = Sparåtgärden är redan klar
 easel-error-job-busy = Filen håller fortfarande på att sparas
 easel-error-no-bytes = Kommandot behöver bildens data
 easel-error-tiles-short = Bildens data tar slut för tidigt
