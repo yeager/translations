@@ -30814,5 +30814,449 @@
     "readback": {
       "other": "Att utvärdera en frågeuppsättning med ``select_for_update()`` i autocommit-läge på bakändar som stöder ``SELECT ... FOR UPDATE`` utlöser ett :exc:`~django.db.transaction.TransactionManagementError`, eftersom raderna då inte låses. Om det tilläts skulle det öka risken för datakorruption. Felet kan lätt uppstå om anropande kod förväntar sig att köras i en transaktion men körs utanför en sådan."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2a227130068d2c204e9eb0efa04ed45c:l:sv",
+    "source": {
+      "other": "Takes a raw SQL query, executes it, and returns a ``django.db.models.query.RawQuerySet`` instance. This ``RawQuerySet`` instance can be iterated over just like a normal ``QuerySet`` to provide object instances."
+    },
+    "old": {
+      "other": "Tar en rå SQL-fråga, kör den och returnerar en ``django.db.models.query.RawQuerySet``-instans. Du kan iterera över denna ``RawQuerySet``-instans precis som över en vanlig ``QuerySet`` för att få objektinstanser."
+    },
+    "readback": {
+      "other": "Tar en rå SQL-fråga, kör den och returnerar en ``django.db.models.query.RawQuerySet``-instans. Du kan iterera över denna ``RawQuerySet``-instans precis som över en vanlig ``QuerySet`` för att få objektinstanser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:472f020ebfb49c4742d33aff2f21220d:l:sv",
+    "source": {
+      "other": "Combined querysets must use the same model."
+    },
+    "old": {
+      "other": "Frågemängder som kombineras måste använda samma modell."
+    },
+    "readback": {
+      "other": "Frågeuppsättningar som kombineras måste använda samma modell."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3ee90a1bef7272f64ca7f8be0be9aeb0:l:sv",
+    "source": {
+      "other": "The following ``QuerySet`` methods evaluate the ``QuerySet`` and return something *other than* a ``QuerySet``."
+    },
+    "old": {
+      "other": "Följande ``QuerySet``-metoder utvärderar ``QuerySet`` och returnerar något *annat* än ett ``QuerySet``."
+    },
+    "readback": {
+      "other": "Följande ``QuerySet``-metoder utvärderar ``QuerySet`` och returnerar något *annat* än en ``QuerySet``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e7648684f78b26fff61e17fcdad6084:l:sv",
+    "source": {
+      "other": "If you expect a queryset to already return one row, you can use ``get()`` without any arguments to return the object for that row::"
+    },
+    "old": {
+      "other": "Om du förväntar dig att en queryset redan ska returnera en rad kan du använda ``get()`` utan några argument för att returnera objektet för den raden::"
+    },
+    "readback": {
+      "other": "Om du förväntar dig att en frågeuppsättning redan ska returnera en rad kan du använda ``get()`` utan några argument för att returnera objektet för den raden::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:11aae96842a28ac5180bad30e3d6ca1c:l:sv",
+    "source": {
+      "other": "A convenience method for creating an object and saving it all in one step. Thus::"
+    },
+    "old": {
+      "other": "En bekvämlighetsmetod för att skapa ett objekt och spara allt i ett enda steg. Alltså::"
+    },
+    "readback": {
+      "other": "En bekvämlighetsmetod för att skapa ett objekt och spara det i ett enda steg. Alltså::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4e1f4f656681c80df198d5ac3cb110db:l:sv",
+    "source": {
+      "other": "This is meant to prevent duplicate objects from being created when requests are made in parallel, and as a shortcut to boilerplatish code. For example::"
+    },
+    "old": {
+      "other": "Detta ska förhindra att dubbletter skapas när begäranden görs parallellt och minska behovet av repetitiv kod. Till exempel::"
+    },
+    "readback": {
+      "other": "Detta ska förhindra att dubbletter skapas när begäranden görs parallellt och minska behovet av repetitiv kod. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:83ce8bd1ef4c8639390f3be39ef8df20:l:sv",
+    "source": {
+      "other": "Here, with concurrent requests, multiple attempts to save a ``Person`` with the same parameters may be made. To avoid this race condition, the above example can be rewritten using ``get_or_create()`` like so::"
+    },
+    "old": {
+      "other": "Här kan samtidiga begäranden leda till flera försök att spara en ``Person`` med samma parametrar. För att undvika detta kapplöpningstillstånd kan exemplet ovan skrivas om med ``get_or_create()`` så här::"
+    },
+    "readback": {
+      "other": "Här kan samtidiga begäranden leda till flera försök att spara en ``Person`` med samma parametrar. För att undvika detta konkurrensvillkor kan exemplet ovan skrivas om med ``get_or_create()`` så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:609a17b703c7b621125cb9a1c4a904d6:l:sv",
+    "source": {
+      "other": "In English, that means start with any non-``'defaults'`` keyword argument that doesn't contain a double underscore (which would indicate a non-exact lookup). Then add the contents of ``defaults``, overriding any keys if necessary, and use the result as the keyword arguments to the model class. If there are any callables in ``defaults``, evaluate them. As hinted at above, this is a simplification of the algorithm that is used, but it contains all the pertinent details. The internal implementation has some more error-checking than this and handles some extra edge-conditions; if you're interested, read the code."
+    },
+    "old": {
+      "other": "Det innebär att du börjar med alla nyckelordsargument utom ``'defaults'`` som inte innehåller ett dubbelt understreck, vilket skulle ange ett icke-exakt uppslag. Lägg sedan till innehållet i ``defaults``, åsidosätt vid behov befintliga nycklar och använd resultatet som nyckelordsargument till modellklassen. Om ``defaults`` innehåller anropbara objekt utvärderar du dem. Detta är som nämnts en förenkling av algoritmen, men alla väsentliga detaljer finns med. Den interna implementationen har mer felkontroll och hanterar ytterligare några gränsfall. Läs koden om du är intresserad."
+    },
+    "readback": {
+      "other": "Det innebär att du börjar med alla nyckelordsargument utom ``'defaults'`` som inte innehåller ett dubbelt understreck, vilket skulle ange ett icke-exakt uppslag. Lägg sedan till innehållet i ``defaults``, åsidosätt vid behov befintliga nycklar och använd resultatet som nyckelordsargument till modellklassen. Om ``defaults`` innehåller anropbara objekt utvärderar du dem. Detta är som nämnts en förenkling av algoritmen, men alla väsentliga detaljer finns med. Den interna implementeringen har mer felkontroll och hanterar ytterligare några gränsfall. Läs koden om du är intresserad."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:af7ea4e443d012a9b60bcc5d077318bd:l:sv",
+    "source": {
+      "other": "Returns a tuple of ``(object, created)``, where ``object`` is the created or updated object and ``created`` is a boolean specifying whether a new object was created."
+    },
+    "old": {
+      "other": "Returnerar en tupel av ``(object, created)``, där ``object`` är det skapade eller uppdaterade objektet och ``created`` är en boolean som anger om ett nytt objekt skapades."
+    },
+    "readback": {
+      "other": "Returnerar en tupel av ``(object, created)``, där ``object`` är det skapade eller uppdaterade objektet och ``created`` är ett booleskt värde som anger om ett nytt objekt skapades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2f956ea684a099cc4cfbe36768d44fdd:l:sv",
+    "source": {
+      "other": "This is meant as a shortcut to boilerplatish code. For example::"
+    },
+    "old": {
+      "other": "Detta är tänkt som en genväg till standardkod. Till exempel::"
+    },
+    "readback": {
+      "other": "Detta är tänkt som en genväg för att slippa upprepad standardkod. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1a3c739807467f891a6362bc376e8bb:l:sv",
+    "source": {
+      "other": "As described above in :meth:`get_or_create`, this method is prone to a race-condition which can result in multiple rows being inserted simultaneously if uniqueness is not enforced at the database level."
+    },
+    "old": {
+      "other": "Som beskrivs ovan i :meth:`get_or_create` är metoden känslig för kapplöpningstillstånd. Det kan leda till att flera rader infogas samtidigt om databasen inte upprätthåller unikhet."
+    },
+    "readback": {
+      "other": "Som beskrivs ovan i :meth:`get_or_create` är metoden känslig för konkurrensvillkor. Det kan leda till att flera rader infogas samtidigt om databasen inte upprätthåller unikhet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:305df0441996118f6cea8cf31bb9d252:l:sv",
+    "source": {
+      "other": "Being the following models::"
+    },
+    "old": {
+      "other": "Gäller följande modeller::"
+    },
+    "readback": {
+      "other": "Givet följande modeller::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:438e4e85ac4e0376b120968e7af98ffc:l:sv",
+    "source": {
+      "other": "You can use ``get_or_create()`` through Book's chapters field, but it only fetches inside the context of that book:"
+    },
+    "old": {
+      "other": "Du kan använda ``get_or_create()`` via fältet chapters i Book, men metoden hämtar bara objekt som hör till den boken:"
+    },
+    "readback": {
+      "other": "Du kan använda ``get_or_create()`` via fältet chapters i Book, men metoden hämtar bara objekt som hör till den boken:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da32a6d7a93cf369ea6fa9be968477cf:l:sv",
+    "source": {
+      "other": "The number of objects updated returned by the function may be fewer than the number of objects passed in. This can be due to duplicate objects passed in which are updated in the same batch or race conditions such that objects are no longer present in the database."
+    },
+    "old": {
+      "other": "Antalet uppdaterade objekt som funktionen returnerar kan vara mindre än antalet objekt som skickades in. Det kan bero på att dubbletter uppdateras i samma omgång eller på kapplöpningstillstånd som gör att objekten inte längre finns i databasen."
+    },
+    "readback": {
+      "other": "Antalet uppdaterade objekt som funktionen returnerar kan vara mindre än antalet objekt som skickades in. Det kan bero på att samma objekt skickades in flera gånger och uppdaterades i samma omgång eller på konkurrensvillkor som gör att objekten inte längre finns i databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d0ee9e6a4084e59b36620e71ec74879a:l:sv",
+    "source": {
+      "other": "If the queryset has already been fully retrieved, ``count()`` will use that length rather than perform an extra database query."
+    },
+    "old": {
+      "other": "Om frågemängden redan har hämtats i sin helhet använder ``count()`` dess längd i stället för att göra en extra databasfråga."
+    },
+    "readback": {
+      "other": "Om frågeuppsättningen redan har hämtats i sin helhet använder ``count()`` dess längd i stället för att göra en extra databasfråga."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:217cdc53bdbe67bd4a0375aff1e35a92:l:sv",
+    "source": {
+      "other": "``iterator()`` is compatible with previous calls to ``prefetch_related()`` as long as ``chunk_size`` is given. Larger values will necessitate fewer queries to accomplish the prefetching at the cost of greater memory usage."
+    },
+    "old": {
+      "other": "``iterator()`` är kompatibel med tidigare anrop till ``prefetch_related()`` så länge som ``chunk_size`` anges. Större värden kräver färre frågor för att åstadkomma prefetching till priset av större minnesanvändning."
+    },
+    "readback": {
+      "other": "``iterator()`` är kompatibel med tidigare anrop till ``prefetch_related()`` så länge som ``chunk_size`` anges. Större värden kräver färre frågor för att läsa in data i förväg men använder mer minne."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:922f3470883ce94e96fa2daa7a77bcd2:l:sv",
+    "source": {
+      "other": "So long as the QuerySet does not prefetch any related objects, providing no value for ``chunk_size`` will result in Django using an implicit default of 2000."
+    },
+    "old": {
+      "other": "Så länge QuerySet inte hämtar några relaterade objekt i förväg, kommer Django att använda en implicit standard på 2000 om man inte anger något värde för ``chunk_size``."
+    },
+    "readback": {
+      "other": "Så länge frågeuppsättningen inte läser in några relaterade objekt i förväg använder Django standardvärdet 2000 om du inte anger något värde för ``chunk_size``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e69d87b4740c9fa7ab6c4ae8a7bf7d7a:l:sv",
+    "source": {
+      "other": "With server-side cursors, the ``chunk_size`` parameter specifies the number of results to cache at the database driver level. Fetching bigger chunks diminishes the number of round trips between the database driver and the database, at the expense of memory."
+    },
+    "old": {
+      "other": "Med serverbaserade markörer anger parametern ``chunk_size`` hur många resultat som ska cachas i databasdrivrutinen. Större omgångar minskar antalet turer mellan drivrutinen och databasen men kräver mer minne."
+    },
+    "readback": {
+      "other": "Med markörer på serversidan anger parametern ``chunk_size`` hur många resultat som ska cachelagras i databasdrivrutinen. Större omgångar minskar antalet turer mellan drivrutinen och databasen men kräver mer minne."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:58a0a4689966c795a78a4dfd0cfad1e6:l:sv",
+    "source": {
+      "other": "So long as the QuerySet does not prefetch any related objects, providing no value for ``chunk_size`` will result in Django using an implicit default of 2000, a value derived from `a calculation on the psycopg mailing list <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
+    },
+    "old": {
+      "other": "Om frågemängden inte läser in några relaterade objekt i förväg och du inte anger något värde för ``chunk_size``, använder Django standardvärdet 2000. Värdet kommer från `en beräkning på psycopg-sändlistan <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
+    },
+    "readback": {
+      "other": "Så länge frågeuppsättningen inte läser in några relaterade objekt i förväg använder Django standardvärdet 2000 om du inte anger något värde för ``chunk_size``. Värdet kommer från `en beräkning på psycopgs sändlista <https://www.postgresql.org/message-id/4D2F2C71.8080805%40dndg.it>`_:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3229a6ff829d9f1f04bbb2c2f34091f3:l:sv",
+    "source": {
+      "other": "Assuming rows of 10-20 columns with a mix of textual and numeric data, 2000 is going to fetch less than 100KB of data, which seems a good compromise between the number of rows transferred and the data discarded if the loop is exited early."
+    },
+    "old": {
+      "other": "Om raderna har 10–20 kolumner med en blandning av text och siffror hämtar 2000 mindre än 100 kB data. Det verkar vara en bra avvägning mellan antalet rader som överförs och mängden data som kasseras om loopen avslutas tidigt."
+    },
+    "readback": {
+      "other": "Om raderna har 10–20 kolumner med en blandning av text och siffror hämtar 2000 rader mindre än 100 kB data. Det verkar vara en bra avvägning mellan antalet rader som överförs och mängden data som kasseras om loopen avslutas tidigt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0ff1d2d2537b9cc6330fb33281144058:l:sv",
+    "source": {
+      "other": "This method inserts the provided list of objects into the database in an efficient manner (generally only 1 query, no matter how many objects there are), and returns created objects as a list, in the same order as provided:"
+    },
+    "old": {
+      "other": "Metoden infogar den angivna listan med objekt i databasen på ett effektivt sätt, vanligtvis med bara 1 fråga oavsett antalet objekt. Den returnerar de skapade objekten i en lista i samma ordning som de angavs:"
+    },
+    "readback": {
+      "other": "Metoden infogar den angivna listan med objekt i databasen på ett effektivt sätt, vanligtvis med bara en fråga oavsett antalet objekt. Den returnerar de skapade objekten i en lista i samma ordning som de angavs:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ac813e4a51305f71256379eaf0b499fd:l:sv",
+    "source": {
+      "other": "On MySQL and MariaDB, setting the ``ignore_conflicts`` parameter to ``True`` turns certain types of errors, other than duplicate key, into warnings. Even with Strict Mode. For example: invalid values or non-nullable violations. See the `MySQL documentation`_ and `MariaDB documentation`_ for more details."
+    },
+    "old": {
+      "other": "I MySQL och MariaDB omvandlar ``ignore_conflicts=True`` vissa fel, utöver dubblerade nycklar, till varningar även i strikt läge. Det gäller till exempel ogiltiga värden eller brott mot krav på att värden inte får vara null. Mer information finns i `MySQL-dokumentationen`_ och `MariaDB-dokumentationen`_."
+    },
+    "readback": {
+      "other": "I MySQL och MariaDB omvandlar ``ignore_conflicts=True`` vissa fel, utöver dubblerade nycklar, till varningar även i strikt läge. Det gäller till exempel ogiltiga värden eller brott mot krav på att värden inte får vara null. Mer information finns i `MySQL-dokumentationen`_ och `MariaDB-dokumentationen`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2b713f510957a425e30421b0e96558f8:l:sv",
+    "source": {
+      "other": "A ``count()`` call performs a ``SELECT COUNT(*)`` behind the scenes, so you should always use ``count()`` rather than loading all of the record into Python objects and calling ``len()`` on the result (unless you need to load the objects into memory anyway, in which case ``len()`` will be faster)."
+    },
+    "old": {
+      "other": "Ett anrop till ``count()`` utför en ``SELECT COUNT(*)`` i bakgrunden. Använd därför alltid ``count()`` i stället för att läsa in alla poster som Python-objekt och anropa ``len()`` på resultatet. Om du ändå behöver läsa in objekten i minnet går dock ``len()`` snabbare."
+    },
+    "readback": {
+      "other": "Ett anrop till ``count()`` utför en ``SELECT COUNT(*)`` i bakgrunden. Använd därför alltid ``count()`` i stället för att läsa in alla poster som Python-objekt och anropa ``len()`` på resultatet. Om du ändå behöver läsa in objekten i minnet går dock ``len()`` snabbare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3abf35d7189c9c6714259883a8646155:l:sv",
+    "source": {
+      "other": "You cannot call ``update()`` on a :class:`.QuerySet` that has had a slice taken or can otherwise no longer be filtered."
+    },
+    "old": {
+      "other": "Du kan inte anropa ``update()`` på en :class:`.QuerySet` som har fått en slice tagen eller på annat sätt inte längre kan filtreras."
+    },
+    "readback": {
+      "other": "Du kan inte anropa ``update()`` på en :class:`.QuerySet` som har begränsats genom skivning eller av andra skäl inte längre kan filtreras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dd8292170d5050a0ca19b01779e1d7c7:l:sv",
+    "source": {
+      "other": "Using ``update()`` also prevents a race condition wherein something might change in your database in the short period of time between loading the object and calling ``save()``."
+    },
+    "old": {
+      "other": "Med ``update()`` undviker du också ett kapplöpningstillstånd där något kan ändras i databasen under den korta tiden mellan att objektet läses in och att ``save()`` anropas."
+    },
+    "readback": {
+      "other": "Med ``update()`` undviker du också ett konkurrensproblem där något kan ändras i databasen under den korta tiden mellan att objektet läses in och att ``save()`` anropas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cf5e88bbdcbf38844f46b44d851f9ce8:l:sv",
+    "source": {
+      "other": "On MySQL, ``QuerySet.update()`` may execute a ``SELECT`` followed by an ``UPDATE`` instead of a single ``UPDATE`` when filtering on related tables, which can introduce a race condition if concurrent changes occur between the queries. To ensure atomicity, consider using transactions or avoiding such filter conditions on MySQL."
+    },
+    "old": {
+      "other": "I MySQL kan ``QuerySet.update()`` köra en ``SELECT`` följd av en ``UPDATE`` i stället för en enda ``UPDATE`` när du filtrerar på relaterade tabeller. Det kan leda till ett kapplöpningstillstånd om samtidiga ändringar sker mellan frågorna. För att säkerställa atomicitet bör du överväga att använda transaktioner eller undvika sådana filtervillkor i MySQL."
+    },
+    "readback": {
+      "other": "I MySQL kan ``QuerySet.update()`` köra en ``SELECT`` följd av en ``UPDATE`` i stället för en enda ``UPDATE`` när du filtrerar på relaterade tabeller. Det kan leda till ett konkurrensproblem om samtidiga ändringar sker mellan frågorna. För att säkerställa att operationen är atomär bör du överväga att använda transaktioner eller undvika sådana filtervillkor i MySQL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7426f6f24977a2c50b57b531a8f552a3:l:sv",
+    "source": {
+      "other": "``order_by()`` clause will be ignored if it contains annotations, inherited fields, or lookups spanning relations."
+    },
+    "old": {
+      "other": "``order_by()``-satsen ignoreras om den innehåller annoteringar, ärvda fält eller uppslagningar som sträcker sig över relationer."
+    },
+    "readback": {
+      "other": "``order_by()``-satsen ignoreras om den innehåller annoteringar, ärvda fält eller uppslagningar som sträcker sig över relationer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1f24648997fde9bd3f656097bbc0297:l:sv",
+    "source": {
+      "other": "The ``delete()`` is applied instantly. You cannot call ``delete()`` on a :class:`.QuerySet` that has had a slice taken or can otherwise no longer be filtered."
+    },
+    "old": {
+      "other": "``delete()`` tillämpas omedelbart. Du kan inte anropa ``delete()`` på en :class:`.QuerySet` som har indexerats med en skiva eller av annat skäl inte längre kan filtreras."
+    },
+    "readback": {
+      "other": "``delete()`` tillämpas omedelbart. Du kan inte anropa ``delete()`` på en :class:`.QuerySet` som har begränsats genom skivning eller av andra skäl inte längre kan filtreras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:27deee07e8e4773cf44bec07d5e31d42:l:sv",
+    "source": {
+      "other": "The ``delete()`` method does a bulk delete and :ref:`does not call <methods-not-called-on-bulk-operations>` any ``delete()`` methods on your models. It does, however, emit the :data:`~django.db.models.signals.pre_delete` and :data:`~django.db.models.signals.post_delete` signals for all deleted objects (including cascaded deletions). Signals won't be sent when ``DB_CASCADE`` is used. Also, ``delete()`` doesn't return information about objects deleted from database variants (``DB_*``) of the :attr:`~django.db.models.ForeignKey.on_delete` argument, e.g. ``DB_CASCADE``."
+    },
+    "old": {
+      "other": "Metoden ``delete()`` tar bort objekt i bulk och :ref:`anropar inte <methods-not-called-on-bulk-operations>` några ``delete()``-metoder på dina modeller. Den skickar däremot signalerna :data:`~django.db.models.signals.pre_delete` och :data:`~django.db.models.signals.post_delete` för alla borttagna objekt, även de som tas bort genom kaskadradering. När ``DB_CASCADE`` används skickas inga signaler. Dessutom returnerar ``delete()`` ingen information om objekt som tagits bort genom databasvarianter (``DB_*``) av argumentet :attr:`~django.db.models.ForeignKey.on_delete`, till exempel ``DB_CASCADE``."
+    },
+    "readback": {
+      "other": "Metoden ``delete()`` tar bort flera objekt samtidigt och :ref:`anropar inte <methods-not-called-on-bulk-operations>` några ``delete()``-metoder på dina modeller. Den skickar däremot signalerna :data:`~django.db.models.signals.pre_delete` och :data:`~django.db.models.signals.post_delete` för alla borttagna objekt, även de som tas bort genom kaskadradering. När ``DB_CASCADE`` används skickas inga signaler. Dessutom returnerar ``delete()`` ingen information om objekt som tagits bort genom databasvarianter (``DB_*``) av argumentet :attr:`~django.db.models.ForeignKey.on_delete`, till exempel ``DB_CASCADE``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6569a0d83df5a6f788d08dba4b7c40b7:l:sv",
+    "source": {
+      "other": "ForeignKeys which are set to :attr:`~django.db.models.ForeignKey.on_delete` ``DO_NOTHING`` do not prevent taking the fast-path in deletion."
+    },
+    "old": {
+      "other": "Om en ForeignKey har :attr:`~django.db.models.ForeignKey.on_delete` satt till ``DO_NOTHING`` hindrar det inte Django från att använda den snabbare metoden vid radering."
+    },
+    "readback": {
+      "other": "Främmande nycklar vars :attr:`~django.db.models.ForeignKey.on_delete` är satt till ``DO_NOTHING`` hindrar inte Django från att använda den snabbare metoden vid radering."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b22fc831e9570e21b54abe2764820e1d:l:sv",
+    "source": {
+      "other": "For example, when using PostgreSQL:"
+    },
+    "old": {
+      "other": "Till exempel: när du använder PostgreSQL:"
+    },
+    "readback": {
+      "other": "Till exempel med PostgreSQL:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a674f1a526aa5b99812b64d8fdadea32:l:sv",
+    "source": {
+      "other": "As a convenience when no lookup type is provided (like in ``Entry.objects.get(id=14)``) the lookup type is assumed to be :lookup:`exact`."
+    },
+    "old": {
+      "other": "Om ingen uppslagstyp anges, som i ``Entry.objects.get(id=14)``, används :lookup:`exact` som standard."
+    },
+    "readback": {
+      "other": "Om ingen uppslagstyp anges, som i ``Entry.objects.get(id=14)``, används :lookup:`exact` som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4dd398fe94f310a14df44a71c3c3f3e7:l:sv",
+    "source": {
+      "other": "Case-insensitive exact match. If the value provided for comparison is ``None``, it will be interpreted as an SQL ``NULL`` (see :lookup:`isnull` for more details)."
+    },
+    "old": {
+      "other": "Exakt matchning utan skiftlägeskänslighet. Om det värde som anges för jämförelse är ``None`` tolkas det som en SQL ``NULL`` (se :lookup:`isnull`` för mer information)."
+    },
+    "readback": {
+      "other": "Exakt matchning utan hänsyn till skiftläge. Om det värde som anges för jämförelse är ``None`` tolkas det som en SQL ``NULL`` (se :lookup:`isnull` för mer information)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:934a269942e980d0fbd8ad13b3dc88c1:l:sv",
+    "source": {
+      "other": "Case-sensitive containment test."
+    },
+    "old": {
+      "other": "Skiftlägeskänsligt inneslutningstest."
+    },
+    "readback": {
+      "other": "Test av om värdet innehåller den angivna strängen med hänsyn till skiftläge."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:566d66d345aad3accf78ea716f6cad6e:l:sv",
+    "source": {
+      "other": "(The exact SQL syntax varies for each database engine.)"
+    },
+    "old": {
+      "other": "(Den exakta SQL-syntaxen varierar mellan olika databasmotorer)"
+    },
+    "readback": {
+      "other": "(Den exakta SQL-syntaxen varierar mellan databasmotorer.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d910581c5cc6efc698421636e643a598:l:sv",
+    "source": {
+      "other": "Case-insensitive containment test."
+    },
+    "old": {
+      "other": "Skiftlägesokänsligt inneslutningstest."
+    },
+    "readback": {
+      "other": "Test av om värdet innehåller den angivna strängen, utan hänsyn till skiftläge."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0dc9980f7e87019c21dc7621db4eefd0:l:sv",
+    "source": {
+      "other": "If you pass in a ``QuerySet`` resulting from ``values()`` or ``values_list()`` as the value to an ``__in`` lookup, you need to ensure you are only extracting one field in the result. For example, this will work (filtering on the blog names)::"
+    },
+    "old": {
+      "other": "Om du skickar en ``QuerySet`` från ``values()`` eller ``values_list()`` som värde till ett ``__in``-uppslag måste du se till att du bara hämtar ett fält i resultatet. Följande fungerar till exempel för att filtrera på bloggnamn)::"
+    },
+    "readback": {
+      "other": "Om du skickar en ``QuerySet`` från ``values()`` eller ``values_list()`` som värde till ett ``__in``-uppslag måste du se till att du bara hämtar ett fält i resultatet. Följande fungerar till exempel (för att filtrera på bloggnamn)::"
+    }
   }
 ]
