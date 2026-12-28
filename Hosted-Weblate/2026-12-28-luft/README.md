@@ -167,3 +167,5 @@ Webbgränssnittets 69 poster och organisationsvyns 76 poster jämfördes med eng
 Säsongsposten part med beskrivning sparades i Babblebird. Efter omladdning var listan över återstående säsongsposter tom.
 
 Soundscapes två återstående poster sparades i Babblebird. Efter omladdning var listan över återstående poster tom. De exakta liveformuleringarna finns i live-verified.tsv.
+
+Settings (settings-2) har fått sina 19 saknade poster sparade i Babblebird. Efter omladdning var kön tom. Exakta formuleringar finns i live-verified.tsv.
