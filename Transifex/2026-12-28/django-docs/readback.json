@@ -41650,5 +41650,317 @@
     "readback": {
       "other": "Rättade en krasch med :meth:`~django.db.models.query.QuerySet.prefetch_related` (#19607) samt några ``pickle``-regressioner med ``prefetch_related`` (#20157 och #20257)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:44f171c58fdab459c24702e65c635ecf:l:sv",
+    "source": {
+      "other": "Fixed the ``django.core.cache.backends.memcached.MemcachedCache`` backend's ``get_many()`` method on Python 3 (#20722)."
+    },
+    "old": {
+      "other": "Fixade ``django.core.cache.backends.memcached.MemcachedCache`` backend ``get_many()`` metod på Python 3 (#20722)."
+    },
+    "readback": {
+      "other": "Rättade metoden ``get_many()`` i modulen ``django.core.cache.backends.memcached.MemcachedCache`` för Python 3 (#20722)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5dee9e58c4a0265d8ce1bf1b6a921b85:l:sv",
+    "source": {
+      "other": "Fixed :mod:`django.contrib.humanize` translation syntax errors. Affected languages: Mexican Spanish, Mongolian, Romanian, Turkish (#20695)."
+    },
+    "old": {
+      "other": "Åtgärdat :mod:`django.contrib.humanize` syntaxfel i översättningen. Berörda språk: Mexikansk spanska, mongoliska, rumänska, turkiska (#20695)."
+    },
+    "readback": {
+      "other": "Rättade syntaxfel i översättningarna för :mod:`django.contrib.humanize`. Berörda språk var mexikansk spanska, mongoliska, rumänska och turkiska (#20695)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a7e14734ab7d408c6e3503edc197cf6b:l:sv",
+    "source": {
+      "other": "Some Python 3 compatibility fixes including #20212 and #20025."
+    },
+    "old": {
+      "other": "Några Python 3-kompatibilitetsfixar inklusive #20212 och #20025."
+    },
+    "readback": {
+      "other": "Några rättningar av kompatibilitetsproblem med Python 3, däribland #20212 och #20025."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:445009fc7cd076c6e8b6ca3e9eaef8c6:l:sv",
+    "source": {
+      "other": "Fixed some rare cases where :meth:`~django.db.models.query.QuerySet.get` exceptions recursed infinitely (#20278)."
+    },
+    "old": {
+      "other": "Åtgärdade några sällsynta fall där undantag från :meth:`~django.db.models.query.QuerySet.get` anropade sig själva i det oändliga (#20278)."
+    },
+    "readback": {
+      "other": "Rättade några sällsynta fall där undantag från :meth:`~django.db.models.query.QuerySet.get` ledde till oändlig rekursion (#20278)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ff910b47a223c4c41592c5d2a82a20b:l:sv",
+    "source": {
+      "other": "Mitigating a remote-code execution vulnerability in :mod:`django.contrib.sessions`"
+    },
+    "old": {
+      "other": "Minskar en sårbarhet för exekvering av fjärrkod i :mod:`django.contrib.sessions`"
+    },
+    "readback": {
+      "other": "Minskad risk för sårbarhet som möjliggör kodkörning på distans i :mod:`django.contrib.sessions`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75c3629b81b9ff176737fb6b30c856fe:l:sv",
+    "source": {
+      "other": ":mod:`django.contrib.sessions` currently uses :mod:`pickle` to serialize session data before storing it in the backend. If you're using the :ref:`signed cookie session backend<cookie-session-backend>` and :setting:`SECRET_KEY` is known by an attacker (there isn't an inherent vulnerability in Django that would cause it to leak), the attacker could insert a string into their session which, when unpickled, executes arbitrary code on the server. The technique for doing so is simple and easily available on the internet. Although the cookie session storage signs the cookie-stored data to prevent tampering, a :setting:`SECRET_KEY` leak immediately escalates to a remote code execution vulnerability."
+    },
+    "old": {
+      "other": ":mod:`django.contrib.sessions` använder för närvarande :mod:`pickle` för att serialisera sessionsdata innan den lagras i backend. Om du använder :ref:`signed cookie session backend<cookie-session-backend>` och :setting:`SECRET_KEY` är känd av en angripare (det finns inte en inneboende sårbarhet i Django som skulle göra att den läcker), kan angriparen infoga en sträng i sessionen som, när den avplockas, exekverar godtycklig kod på servern. Tekniken för att göra detta är enkel och lätt tillgänglig på internet. Även om cookie-sessionslagringen signerar de cookie-lagrade uppgifterna för att förhindra manipulering, eskalerar en :setting:`SECRET_KEY`-läcka omedelbart till en sårbarhet för fjärrkörning av kod."
+    },
+    "readback": {
+      "other": ":mod:`django.contrib.sessions` använder för närvarande :mod:`pickle` för att serialisera sessionsdata innan de lagras i sessionsmodulen. Om du använder :ref:`sessionsmodulen med signerade kakor <cookie-session-backend>` och en angripare känner till :setting:`SECRET_KEY` (det finns ingen inbyggd sårbarhet i Django som skulle få nyckeln att läcka), kan angriparen lägga in en sträng i sessionen som kör godtycklig kod på servern när den deserialiseras med pickle. Tekniken är enkel och finns lättillgänglig på internet. Även om sessionsmodulen signerar data som lagras i kakor för att förhindra manipulering leder en läcka av :setting:`SECRET_KEY` omedelbart till en sårbarhet som möjliggör kodkörning på distans."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab85be01bc9d6825fe33f861693b0895:l:sv",
+    "source": {
+      "other": "As of 1.5.4, Django's authentication framework imposes a 4096-byte limit on passwords, and will fail authentication with any submitted password of greater length."
+    },
+    "old": {
+      "other": "Från och med 1.5.4 har Djangos autentiseringsramverk en gräns på 4096 byte för lösenord och kommer att misslyckas med autentisering med ett lösenord som är längre än så."
+    },
+    "readback": {
+      "other": "Från och med 1.5.4 begränsar Djangos autentiseringsramverk lösenord till 4 096 byte och nekar autentisering om ett angivet lösenord är längre."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86f086be1b68836efc5f63fe329438f8:l:sv",
+    "source": {
+      "other": "Django 1.5.4 imposes a 4096-byte limit on passwords in order to mitigate a denial-of-service attack through submission of bogus but extremely large passwords. In Django 1.5.5, we've reverted this change and instead improved the speed of our PBKDF2 algorithm by not rehashing the key on every iteration."
+    },
+    "old": {
+      "other": "Django 1.5.4 inför en gräns på 4096 byte för lösenord för att mildra en överbelastningsattack genom inlämning av falska men extremt stora lösenord. I Django 1.5.5 har vi återtagit den här ändringen och istället förbättrat hastigheten på vår PBKDF2-algoritm genom att inte radera nyckeln vid varje iteration."
+    },
+    "readback": {
+      "other": "Django 1.5.4 inför en gräns på 4 096 byte för lösenord för att mildra en överbelastningsattack där falska men extremt långa lösenord skickas in. I Django 1.5.5 har vi återställt ändringen och i stället gjort PBKDF2-algoritmen snabbare genom att inte beräkna ett nytt hashvärde för nyckeln vid varje iteration."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:25c03a96d09d65307ac5b7fd23a483fa:l:sv",
+    "source": {
+      "other": "The undocumented ``django.core.servers.basehttp.WSGIServerException`` has been removed. Use ``socket.error`` provided by the standard library instead."
+    },
+    "old": {
+      "other": "Den odokumenterade ``django.core.servers.basehttp.WSGIServerException`` har tagits bort. Använd ``socket.error`` som tillhandahålls av standardbiblioteket istället."
+    },
+    "readback": {
+      "other": "Den odokumenterade ``django.core.servers.basehttp.WSGIServerException`` har tagits bort. Använd ``socket.error`` från standardbiblioteket i stället."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:34884e18211ec27bd375598299a9ff5a:l:sv",
+    "source": {
+      "other": "Fixed :class:`~django.contrib.auth.backends.ModelBackend` raising ``UnboundLocalError`` if :func:`~django.contrib.auth.get_user_model` raised an error (#21439)."
+    },
+    "old": {
+      "other": "Fixat :class:`~django.contrib.auth.backends.ModelBackend` som gav upphov till ``UnboundLocalError`` om :func:`~django.contrib.auth.get_user_model` gav upphov till ett fel (#21439)."
+    },
+    "readback": {
+      "other": "Rättade ett fel där :class:`~django.contrib.auth.backends.ModelBackend` gav upphov till ``UnboundLocalError`` om :func:`~django.contrib.auth.get_user_model` gav upphov till ett fel (#21439)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c1751a6977b8dc5bff5ab51121aa03e3:l:sv",
+    "source": {
+      "other": "-- The Django Developers"
+    },
+    "old": {
+      "other": "-- Django-utvecklarna"
+    },
+    "readback": {
+      "other": "– Django-utvecklarna"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:197d45c0132f4af9832f06732fdf841f:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-1.6>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-1.6>` you'll want to be aware of when upgrading from Django 1.5 or older versions. We've also dropped some features, which are detailed in :ref:`our deprecation plan <deprecation-removed-in-1.6>`, and we've :ref:`begun the deprecation process for some features <deprecated-features-1.6>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-1.6>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-1.6>` som du bör vara medveten om när du uppgraderar från Django 1.5 eller äldre versioner. Vi har också tagit bort några funktioner, som beskrivs i :ref:`vår utfasningsplan <deprecation-removed-in-1.6>`, och vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-1.6>`."
+    },
+    "readback": {
+      "other": "Denna versionsinformation beskriver :ref:`nya funktioner <whats-new-1.6>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-1.6>` som du bör känna till när du uppgraderar från Django 1.5 eller äldre versioner. Vi har också tagit bort några funktioner, vilket beskrivs i :ref:`vår utfasningsplan <deprecation-removed-in-1.6>`, och :ref:`börjat fasa ut vissa funktioner <deprecated-features-1.6>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d10249661222c00b34fdb1d639cd29ae:l:sv",
+    "source": {
+      "other": "Django 1.6 will be the final release series to support Python 2.6; beginning with Django 1.7, the minimum supported Python version will be 2.7."
+    },
+    "old": {
+      "other": "Django 1.6 kommer att vara den sista utgåvan som stöder Python 2.6; från och med Django 1.7 kommer den minsta Python-versionen som stöds att vara 2.7."
+    },
+    "readback": {
+      "other": "Django 1.6 blir den sista versionsserien med stöd för Python 2.6. Från och med Django 1.7 blir den lägsta Python-version som stöds 2.7."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f09d814711ca74c3fc6610dab0a419f8:l:sv",
+    "source": {
+      "other": "The default templates used by :djadmin:`startproject` and :djadmin:`startapp` have been simplified and modernized. The :doc:`admin </ref/contrib/admin/index>` is now enabled by default in new projects; the :doc:`sites </ref/contrib/sites>` framework no longer is. :ref:`clickjacking prevention <clickjacking-prevention>` is now on and the database defaults to SQLite."
+    },
+    "old": {
+      "other": "De standardmallar som används av :djadmin:`startproject` och :djadmin:`startapp` har förenklats och moderniserats. Ramverket :doc:`admin </ref/contrib/admin/index>` är nu aktiverat som standard i nya projekt; ramverket :doc:`sites </ref/contrib/sites>` är det inte längre. Ramverket :ref:`clickjacking prevention <clickjacking-prevention>` är nu aktiverat och databasen använder SQLite som standard."
+    },
+    "readback": {
+      "other": "De standardmallar som används av :djadmin:`startproject` och :djadmin:`startapp` har förenklats och moderniserats. Ramverket :doc:`admin </ref/contrib/admin/index>` är nu aktiverat som standard i nya projekt, vilket ramverket :doc:`sites </ref/contrib/sites>` inte längre är. :ref:`Skydd mot klickkapning <clickjacking-prevention>` är nu aktiverat och SQLite är standarddatabas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:15da41de5a567aebf4f68f3d0dc7d099:l:sv",
+    "source": {
+      "other": "Django's transaction management was overhauled. Database-level autocommit is now turned on by default. This makes transaction handling more explicit and should improve performance. The existing APIs were deprecated, and new APIs were introduced, as described in the :doc:`transaction management docs </topics/db/transactions>`."
+    },
+    "old": {
+      "other": "Djangos transaktionshantering har setts över. Autocommit på databasnivå är nu aktiverat som standard. Detta gör transaktionshanteringen mer explicit och bör förbättra prestandan. De befintliga API:erna utrangerades och nya API:er infördes, enligt beskrivningen i :doc:`transaktionshanteringsdokument </topics/db/transactions>`."
+    },
+    "readback": {
+      "other": "Djangos transaktionshantering har setts över. Automatisk bekräftelse på databasnivå är nu aktiverad som standard. Det gör transaktionshanteringen tydligare och bör förbättra prestandan. De tidigare API:erna har fasats ut och nya har införts enligt :doc:`dokumentationen om transaktionshantering </topics/db/transactions>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fd31d905363d7ed50e630c1e66a67fc8:l:sv",
+    "source": {
+      "other": "Django now supports reusing the same database connection for several requests. This avoids the overhead of reestablishing a connection at the beginning of each request. For backwards compatibility, this feature is disabled by default. See :ref:`persistent-database-connections` for details."
+    },
+    "old": {
+      "other": "Django har nu stöd för att återanvända samma databasanslutning för flera förfrågningar. Detta undviker omkostnaderna för att återupprätta en anslutning i början av varje begäran. För bakåtkompatibilitet är den här funktionen inaktiverad som standard. Se :ref:`persistent-database-connections` för detaljer."
+    },
+    "readback": {
+      "other": "Django stöder nu återanvändning av samma databasanslutning för flera begäranden. Det undviker kostnaden för att upprätta en ny anslutning i början av varje begäran. Av bakåtkompatibilitetsskäl är funktionen avstängd som standard. Se :ref:`persistent-database-connections` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:10cfdc81631405b111cf7ec4fc5b4e92:l:sv",
+    "source": {
+      "other": ":meth:`Model.save() <django.db.models.Model.save()>` algorithm changed"
+    },
+    "old": {
+      "other": ":meth:`Model.save() <django.db.models.Model.save()>` algoritm ändrad"
+    },
+    "readback": {
+      "other": "Algoritmen för :meth:`Model.save() <django.db.models.Model.save()>` har ändrats"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c629e4ff54b97db2b3052728a288193d:l:sv",
+    "source": {
+      "other": "The :meth:`Model.save() <django.db.models.Model.save()>` method now tries to directly ``UPDATE`` the database if the instance has a primary key value. Previously ``SELECT`` was performed to determine if ``UPDATE`` or ``INSERT`` were needed. The new algorithm needs only one query for updating an existing row while the old algorithm needed two. See :meth:`Model.save() <django.db.models.Model.save()>` for more details."
+    },
+    "old": {
+      "other": "Metoden :meth:`Model.save() <django.db.models.Model.save()>` försöker nu att direkt ``UPDATE`` databasen om instansen har ett primärnyckelvärde. Tidigare utfördes ``SELECT`` för att avgöra om ``UPDATE`` eller ``INSERT`` behövdes. Den nya algoritmen behöver bara en fråga för att uppdatera en befintlig rad medan den gamla algoritmen behövde två. Se :meth:`Model.save() <django.db.models.Model.save()>` för mer information."
+    },
+    "readback": {
+      "other": "Metoden :meth:`Model.save() <django.db.models.Model.save()>` försöker nu göra en direkt ``UPDATE`` i databasen om instansen har ett primärnyckelvärde. Tidigare kördes ``SELECT`` för att avgöra om ``UPDATE`` eller ``INSERT`` behövdes. Den nya algoritmen behöver bara en fråga för att uppdatera en befintlig rad, medan den gamla behövde två. Se :meth:`Model.save() <django.db.models.Model.save()>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:430941450331625baa05f113c5f1dcc5:l:sv",
+    "source": {
+      "other": "Django now wraps all :pep:`249` exceptions."
+    },
+    "old": {
+      "other": "Django kapslar nu in alla undantag enligt :pep:`249`."
+    },
+    "readback": {
+      "other": "Django kapslar nu in alla undantag enligt :pep:`249`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fffae797970577da607199b20e8d34bb:l:sv",
+    "source": {
+      "other": "For custom management commands: Verification of the presence of valid settings in commands that ask for it by using the ``BaseCommand.can_import_settings`` internal option is now performed independently from handling of the locale that should be active during the execution of the command. The latter can now be influenced by the new ``BaseCommand.leave_locale_alone`` internal option. See :ref:`management-commands-and-locales` for more details."
+    },
+    "old": {
+      "other": "För anpassade hanteringskommandon: Verifiering av giltiga inställningar i kommandon som begär det med hjälp av det interna alternativet ``BaseCommand.can_import_settings`` utförs nu oberoende av hanteringen av den lokala inställningen som ska vara aktiv när kommandot körs. Det senare kan nu påverkas av det nya interna alternativet ``BaseCommand.leave_locale_alone``. Se :ref:`management-commands-and-locales` för mer information."
+    },
+    "readback": {
+      "other": "För egna hanteringskommandon kontrolleras nu förekomsten av giltiga inställningar via det interna alternativet ``BaseCommand.can_import_settings`` oberoende av vilken språk- och regioninställning som ska vara aktiv när kommandot körs. Den senare kan nu påverkas av det nya interna alternativet ``BaseCommand.leave_locale_alone``. Se :ref:`management-commands-and-locales` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2b7e04369c64a076c018231b038b216:l:sv",
+    "source": {
+      "other": "The admin list columns have a ``column-<field_name>`` class in the HTML so the columns header can be styled with CSS, e.g. to set a column width."
+    },
+    "old": {
+      "other": "Kolumnerna i adminlistan har en klass ``column-<field_name>`` i HTML så att kolumnrubriken kan stylas med CSS, t.ex. för att ange en kolumnbredd."
+    },
+    "readback": {
+      "other": "Kolumnerna i administrationsgränssnittets lista har klassen ``column-<field_name>`` i HTML-koden så att kolumnrubriken kan formateras med CSS, till exempel för att ange en kolumnbredd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:29f52c0be9d764b351b1608c3c1386ee:l:sv",
+    "source": {
+      "other": "``SimpleLazyObject``\\s will now present more helpful representations in shell debugging situations."
+    },
+    "old": {
+      "other": "``SimpleLazyObject`` visar nu mer användbara representationer vid felsökning i skalet."
+    },
+    "readback": {
+      "other": "``SimpleLazyObject`` visar nu mer användbara representationer vid felsökning i skalet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f96320e34b72d6271648a8c34204697e:l:sv",
+    "source": {
+      "other": ":class:`~django.forms.ModelForm` accepts several new ``Meta`` options."
+    },
+    "old": {
+      "other": ":class:`~django.forms.ModelForm` accepterar flera nya ``Meta`` alternativ."
+    },
+    "readback": {
+      "other": ":class:`~django.forms.ModelForm` accepterar flera nya ``Meta``-alternativ."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7dff6b92caff4e07bf81f1fdbad5f2ff:l:sv",
+    "source": {
+      "other": "The  ``labels``, ``help_texts`` and ``error_messages`` options may be used to customize the default fields, see :ref:`modelforms-overriding-default-fields` for details."
+    },
+    "old": {
+      "other": "Alternativen ``labels``, ``help_texts`` och ``error_messages`` kan användas för att anpassa standardfälten, se :ref:`modelforms-overriding-default-fields` för mer information."
+    },
+    "readback": {
+      "other": "Alternativen ``labels``, ``help_texts`` och ``error_messages`` kan användas för att anpassa standardfälten. Se :ref:`modelforms-overriding-default-fields` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3a1236b0318a65e791840f2d93a40a75:l:sv",
+    "source": {
+      "other": "When giving the URL of the next page for ``django.contrib.auth.views.logout()``, ``django.contrib.auth.views.password_reset()``, ``django.contrib.auth.views.password_reset_confirm()``, and ``django.contrib.auth.views.password_change()``, you can now pass URL names and they will be resolved."
+    },
+    "old": {
+      "other": "När du anger webbadressen till nästa sida för ``django.contrib.auth.views.logout()``, ``django.contrib.auth.views.password_reset()``, ``django.contrib.auth.views.password_reset_confirm()`` och ``django.contrib.auth.views.password_change()`` kan du nu ange URL-namn och de kommer att lösas upp."
+    },
+    "readback": {
+      "other": "När du anger URL:en till nästa sida för ``django.contrib.auth.views.logout()``, ``django.contrib.auth.views.password_reset()``, ``django.contrib.auth.views.password_reset_confirm()`` och ``django.contrib.auth.views.password_change()`` kan du nu ange URL-namn som då slås upp."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6932966b2fd625281ffbf46124b74819:l:sv",
+    "source": {
+      "other": "``GenericForeignKey`` now takes an optional ``for_concrete_model`` argument, which when set to ``False`` allows the field to reference proxy models. The default is ``True`` to retain the old behavior."
+    },
+    "old": {
+      "other": "``GenericForeignKey`` tar nu ett valfritt ``for_concrete_model`` argument, som när det är inställt på ``False`` tillåter fältet att referera till proxy-modeller. Standardvärdet är ``True`` för att behålla det gamla beteendet."
+    },
+    "readback": {
+      "other": "``GenericForeignKey`` tar nu emot ett valfritt argument, ``for_concrete_model``. När det är ``False`` får fältet referera till proxymodeller. Standardvärdet är ``True`` för att behålla det gamla beteendet."
+    }
   }
 ]
