@@ -36754,5 +36754,413 @@
     "readback": {
       "other": "Guiden hjälper dig att porta projekt och appar från 0.96 till 1.0. Första delen beskriver de vanliga ändringar som behövs för att köra med 1.0. Om koden fortfarande inte fungerar efter det kan du läsa avsnittet `Less-common Changes`_ om mindre vanliga kompatibilitetsproblem."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9179d8864292926f04ac49f5c08c5017:l:sv",
+    "source": {
+      "other": "Remove the ``prepopulated_from`` argument on model fields. It's no longer valid and has been moved to the ``ModelAdmin`` class in ``admin.py``. See `the admin`_, below, for more details about changes to the admin."
+    },
+    "old": {
+      "other": "Ta bort argumentet ``prepopulated_from`` från modellfälten. Det är inte längre giltigt där och har flyttats till klassen ``ModelAdmin`` i ``admin.py``. Se `the admin`_ nedan för mer information om ändringarna i administrationen."
+    },
+    "readback": {
+      "other": "Ta bort argumentet ``prepopulated_from`` från modellfälten. Det är inte längre giltigt där och har flyttats till klassen ``ModelAdmin`` i ``admin.py``. Se `the admin`_ nedan för mer information om ändringarna i administrationen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fdfaed321648103a2da202c6508bf99f:l:sv",
+    "source": {
+      "other": "Remove the ``core`` argument from your model fields. It is no longer necessary, since the equivalent functionality (part of :ref:`inline editing <admin-inlines>`) is handled differently by the admin interface now. You don't have to worry about inline editing until you get to `the admin`_ section, below. For now, remove all references to ``core``."
+    },
+    "old": {
+      "other": "Ta bort ``core``-argumentet från dina modellfält. Det är inte längre nödvändigt, eftersom motsvarande funktionalitet (en del av :ref:`inline editing <admin-inlines>`) hanteras annorlunda av admin-gränssnittet nu. Du behöver inte oroa dig för inline-redigering förrän du kommer till avsnittet `Admin`_ nedan. För tillfället, ta bort alla referenser till ``core``."
+    },
+    "readback": {
+      "other": "Ta bort argumentet ``core`` från modellfälten. Det behövs inte längre, eftersom motsvarande funktionalitet, en del av :ref:`redigering av inbäddade objekt <admin-inlines>`, nu hanteras på ett annat sätt av administrationsgränssnittet. Du behöver inte tänka på detta förrän du kommer till avsnittet `the admin`_ nedan. Ta tills vidare bort alla referenser till ``core``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b56ed8819ccf7b1a90a0c0160cc86159:l:sv",
+    "source": {
+      "other": "Practically, this means you'll need to rewrite all of your ``class Admin`` declarations. You've already seen in `models`_ above how to replace your ``class Admin`` with an ``admin.site.register()`` call in an ``admin.py`` file. Below are some more details on how to rewrite that ``Admin`` declaration into the new syntax."
+    },
+    "old": {
+      "other": "I praktiken innebär det att du måste skriva om alla dina ``class Admin``-deklarationer. Du har redan sett i `models`_ ovan hur du kan ersätta din ``class Admin`` med ett ``admin.site.register()``-anrop i en ``admin.py``-fil. Nedan följer lite mer information om hur man skriver om ``Admin`` deklarationen till den nya syntaxen."
+    },
+    "readback": {
+      "other": "I praktiken innebär det att du måste skriva om alla dina ``class Admin``-deklarationer. I `models`_ ovan har du redan sett hur du kan ersätta din ``class Admin`` med ett anrop till ``admin.site.register()`` i en ``admin.py``-fil. Nedan följer mer information om hur du skriver om deklarationen till den nya syntaxen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:78bfc357338e1017edd285c812af33d1:l:sv",
+    "source": {
+      "other": "If you're using the old forms system (formerly known as ``django.forms`` and ``django.oldforms``), you'll have to rewrite your forms. A good place to start is the :doc:`forms documentation </topics/forms/index>`"
+    },
+    "old": {
+      "other": "Om du använder det gamla formulärsystemet (tidigare känt som ``django.forms`` och ``django.oldforms``) måste du skriva om dina formulär. Ett bra ställe att börja på är :doc:`formulärdokumentation </topics/forms/index>`"
+    },
+    "readback": {
+      "other": "Om du använder det gamla formulärsystemet (tidigare kallat ``django.forms`` och ``django.oldforms``) måste du skriva om dina formulär. En bra utgångspunkt är :doc:`formulärdokumentationen </topics/forms/index>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ca634600d6826a0df7be3eaffd43d792:l:sv",
+    "source": {
+      "other": "Replace use of uploaded files -- that is, entries in ``request.FILES`` -- as simple dictionaries with the new :class:`~django.core.files.uploadedfile.UploadedFile`. The old dictionary syntax no longer works."
+    },
+    "old": {
+      "other": "Ersätt användningen av uppladdade filer - det vill säga poster i ``request.FILES`` - som enkla ordböcker med den nya :class:`~django.core.files.uploadedfile.UploadedFile`. Den gamla syntaxen för ordböcker fungerar inte längre."
+    },
+    "readback": {
+      "other": "Ersätt användningen av uppladdade filer som enkla ordböcker, alltså posterna i ``request.FILES``, med den nya :class:`~django.core.files.uploadedfile.UploadedFile`. Den gamla ordbokssyntaxen fungerar inte längre."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c76e6b96c9988d6165a40409f01ad863:l:sv",
+    "source": {
+      "other": "Learn to love autoescaping"
+    },
+    "old": {
+      "other": "Automatisk escapning"
+    },
+    "readback": {
+      "other": "Vänj dig vid automatisk escapning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bce24b28faa18352be500c88b14da11b:l:sv",
+    "source": {
+      "other": "By default, the template system now automatically HTML-escapes the output of every variable. To learn more, see :ref:`automatic-html-escaping`."
+    },
+    "old": {
+      "other": "Som standard escaper mallsystemet nu automatiskt utdata från varje variabel för HTML. Se :ref:`automatic-html-escaping` för mer information."
+    },
+    "readback": {
+      "other": "Som standard escapar mallsystemet nu automatiskt utdata från varje variabel för HTML. Se :ref:`automatic-html-escaping` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:00ac9bbf9871fbd40e7b30a771a9463b:l:sv",
+    "source": {
+      "other": "To disable auto-escaping for an individual variable, use the :tfilter:`safe` filter:"
+    },
+    "old": {
+      "other": "Om du vill inaktivera automatisk eskapning för en enskild variabel använder du filtret :tfilter:`safe`:"
+    },
+    "readback": {
+      "other": "Om du vill inaktivera automatisk escapning för en enskild variabel använder du filtret :tfilter:`safe`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:14d0cc74bedbd588ea33bd6439cc7e93:l:sv",
+    "source": {
+      "other": "Make any custom signals you've declared into instances of :class:`django.dispatch.Signal` instead of anonymous objects."
+    },
+    "old": {
+      "other": "Gör alla anpassade signaler som du har deklarerat till instanser av :class:`django.dispatch.Signal` istället för anonyma objekt."
+    },
+    "readback": {
+      "other": "Gör alla anpassade signaler som du har deklarerat till instanser av :class:`django.dispatch.Signal` i stället för anonyma objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ad1ab03ba882bf4726d247b2d69ab0f5:l:sv",
+    "source": {
+      "other": "Here's quick summary of the code changes you'll need to make:"
+    },
+    "old": {
+      "other": "Här är en snabb sammanfattning av de kodändringar du behöver göra:"
+    },
+    "readback": {
+      "other": "Här är en snabb sammanfattning av de kodändringar du behöver göra:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:67fa87dffa776f40bb922f2b348ad34a:l:sv",
+    "source": {
+      "other": "Previously, loading a row automatically ran the model's ``save()`` method. This is no longer the case, so any fields (for example: timestamps) that were auto-populated by a ``save()`` now need explicit values in any fixture."
+    },
+    "old": {
+      "other": "Tidigare körde laddning av en rad automatiskt modellens ``save()``-metod. Detta är inte längre fallet, så alla fält (till exempel: tidsstämplar) som automatiskt fylldes i av en ``save()`` behöver nu uttryckliga värden i alla fixturer."
+    },
+    "readback": {
+      "other": "Tidigare körde inläsning av en rad automatiskt modellens ``save()``-metod. Så sker inte längre, så fält som tidigare fylldes i automatiskt av ``save()``, till exempel tidsstämplar, behöver nu uttryckliga värden i alla fixturer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:827df847ded83108eb72bc726a51480c:l:sv",
+    "source": {
+      "other": "The old :exc:`EnvironmentError` has split into an :exc:`ImportError` when Django fails to find the settings module and a :exc:`RuntimeError` when you try to reconfigure settings after having already used them."
+    },
+    "old": {
+      "other": "Det gamla :exc:`EnvironmentError` har delats upp i ett :exc:`ImportError` när Django misslyckas med att hitta inställningsmodulen och ett :exc:`RuntimeError` när du försöker konfigurera om inställningar efter att du redan har använt dem."
+    },
+    "readback": {
+      "other": "Det gamla :exc:`EnvironmentError` har delats upp i ett :exc:`ImportError` när Django inte hittar inställningsmodulen och ett :exc:`RuntimeError` när du försöker konfigurera om inställningar som du redan har använt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:320d7c30b5f851ea294007d62e31258a:l:sv",
+    "source": {
+      "other": "For most people, this won't require any changes. Some people, though, have URL patterns that look like this::"
+    },
+    "old": {
+      "other": "För de flesta människor kommer detta inte att kräva några ändringar. Vissa människor har dock URL-mönster som ser ut så här::"
+    },
+    "readback": {
+      "other": "För de flesta användare kräver detta inga ändringar. Vissa har dock URL-mönster som ser ut så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b3bdddcf1a7b89f92a31dddcf258ec2:l:sv",
+    "source": {
+      "other": "Previously, those patterns would have been redirected to have a trailing slash. If you always want a slash on such URLs, rewrite the pattern as::"
+    },
+    "old": {
+      "other": "Tidigare skulle dessa mönster ha omdirigerats till att ha ett efterföljande snedstreck. Om du alltid vill ha ett snedstreck på sådana webbadresser skriver du om mönstret till::"
+    },
+    "readback": {
+      "other": "Tidigare skulle dessa mönster ha omdirigerats till en URL med ett avslutande snedstreck. Om du alltid vill ha ett snedstreck på sådana webbadresser skriver du om mönstret till::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b95fe3bf244ea2a2ad83838628d7cdcc:l:sv",
+    "source": {
+      "other": "Managers now return a :exc:`~django.core.exceptions.MultipleObjectsReturned` exception instead of :exc:`AssertionError`:"
+    },
+    "old": {
+      "other": "Hanterare utlöser nu :exc:`~django.core.exceptions.MultipleObjectsReturned` i stället för :exc:`AssertionError`:"
+    },
+    "readback": {
+      "other": "Hanterare utlöser nu :exc:`~django.core.exceptions.MultipleObjectsReturned` i stället för :exc:`AssertionError`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fe41a07a0c734c327830a1f1326cd1f4:l:sv",
+    "source": {
+      "other": "If you forget to make this change, you will see errors about ``FloatField`` not taking a ``max_digits`` attribute in ``__init__``, because the new ``FloatField`` takes no precision-related arguments."
+    },
+    "old": {
+      "other": "Om du glömmer att göra denna ändring kommer du att se fel om att ``FloatField`` inte tar ett ``max_digits``-attribut i ``__init__``, eftersom den nya ``FloatField`` inte tar några precisionsrelaterade argument."
+    },
+    "readback": {
+      "other": "Om du glömmer ändringen får du fel om att ``FloatField`` inte tar något ``max_digits``-argument i ``__init__``, eftersom den nya ``FloatField`` inte tar några precisionsrelaterade argument."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:32555711d813d6ff99b16b1298bbaab1:l:sv",
+    "source": {
+      "other": "In the second step you will be asked to confirm that you are prepared to lose the data for the application(s) in question. Say yes; we'll restore this data in the third step."
+    },
+    "old": {
+      "other": "I det andra steget kommer du att bli ombedd att bekräfta att du är beredd att förlora data för appen/apparna i fråga. Säg ja, så återställer vi dessa data i det tredje steget."
+    },
+    "readback": {
+      "other": "I det andra steget blir du ombedd att bekräfta att du är beredd att förlora data för de aktuella apparna. Svara ja, så återställer vi dessa data i det tredje steget."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c05e11717a92b43f7f9b554fe62543d:l:sv",
+    "source": {
+      "other": "Previously, a GET request was used. The old behavior meant that state (the locale used to display the site) could be changed by a GET request, which is against the HTTP specification's recommendations. Code calling this view must ensure that a POST request is now made, instead of a GET. This means you can no longer use a link to access the view, but must use a form submission of some kind (e.g. a button)."
+    },
+    "old": {
+      "other": "Tidigare användes en GET-begäran. Då kunde en GET-begäran ändra tillståndet, alltså det språkområde som används för webbplatsen, vilket strider mot HTTP-specifikationens rekommendationer. Kod som anropar vyn måste nu skicka en POST-begäran. Du kan därför inte längre använda en länk för att komma åt vyn, utan behöver skicka ett formulär, till exempel med en knapp."
+    },
+    "readback": {
+      "other": "Tidigare användes en GET-begäran. Då kunde en GET-begäran ändra tillståndet, alltså det språkområde som används för webbplatsen, vilket strider mot HTTP-specifikationens rekommendationer. Kod som anropar vyn måste nu skicka en POST-begäran. Du kan därför inte längre använda en länk för att komma åt vyn, utan behöver skicka ett formulär, till exempel med en knapp."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f3fde3f4c5b0a85986255d24a33d3e84:l:sv",
+    "source": {
+      "other": "It is strongly suggested, however, that you always explicitly look in the appropriate dictionary for the type of request you expect to receive (``request.GET`` or ``request.POST``); relying on the combined ``request.REQUEST`` dictionary can mask the origin of incoming data."
+    },
+    "old": {
+      "other": "Läs helst alltid från den ordbok som motsvarar den typ av begäran du väntar dig, ``request.GET`` eller ``request.POST``. Den kombinerade ordboken ``request.REQUEST`` kan dölja varifrån inkommande data kommer."
+    },
+    "readback": {
+      "other": "Du bör dock alltid uttryckligen läsa från den ordbok som motsvarar den typ av begäran du väntar dig, ``request.GET`` eller ``request.POST``. Den kombinerade ordboken ``request.REQUEST`` kan dölja varifrån inkommande data kommer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d43da8fa737caeda36f6964f89013fed:l:sv",
+    "source": {
+      "other": "Testing"
+    },
+    "old": {
+      "other": "Testar"
+    },
+    "readback": {
+      "other": "Testning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:55b1e9fc32e25195be4d17e8ba82b1b4:l:sv",
+    "source": {
+      "other": "Running management commands from your code"
+    },
+    "old": {
+      "other": "Kör kommandon för hantering från din kod"
+    },
+    "readback": {
+      "other": "Köra hanteringskommandon från koden"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db41e5ae928b028afb2aa40ec4c2ed89:l:sv",
+    "source": {
+      "other": "The ``__init__()`` method of the syndication framework's ``Feed`` class now takes an ``HttpRequest`` object as its second parameter, instead of the feed's URL. This allows the syndication framework to work without requiring the sites framework. This only affects code that subclasses ``Feed`` and overrides the ``__init__()`` method, and code that calls ``Feed.__init__()`` directly."
+    },
+    "old": {
+      "other": "Metoden ``__init__()`` i syndikeringsramverkets klass ``Feed`` tar nu ett ``HttpRequest``-objekt som sin andra parameter, istället för feedens URL. Detta gör att syndikeringsramverket kan fungera utan att kräva webbplatsramverket. Detta påverkar endast kod som subklassar ``Feed`` och åsidosätter metoden ``__init__()``, och kod som anropar ``Feed.__init__()`` direkt."
+    },
+    "readback": {
+      "other": "Metoden ``__init__()`` i syndikeringsramverkets klass ``Feed`` tar nu ett ``HttpRequest``-objekt som sin andra parameter i stället för flödets URL. Det gör att syndikeringsramverket kan fungera utan webbplatsramverket. Detta påverkar endast kod som skapar underklasser till ``Feed`` och åsidosätter ``__init__()`` samt kod som anropar ``Feed.__init__()`` direkt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:82366df73d14a7cde6d231df67d31741:l:sv",
+    "source": {
+      "other": "``SortedDictFromList`` is gone"
+    },
+    "old": {
+      "other": "``SortedDictFromList`` är borta"
+    },
+    "readback": {
+      "other": "``SortedDictFromList`` har tagits bort"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc9c45606abe04053e43c3fc76be16a8:l:sv",
+    "source": {
+      "other": "Because ``django.utils.datastructures.SortedDict.copy`` doesn't return a deepcopy as ``SortedDictFromList.copy()`` did, you will need to update your code if you were relying on a deepcopy. Do this by using ``copy.deepcopy`` directly."
+    },
+    "old": {
+      "other": "Eftersom ``django.utils.datastructures.SortedDict.copy`` inte returnerar en deepcopy som ``SortedDictFromList.copy()`` gjorde, måste du uppdatera din kod om du förlitade dig på en deepcopy. Gör detta genom att använda ``copy.deepcopy`` direkt."
+    },
+    "readback": {
+      "other": "Eftersom ``django.utils.datastructures.SortedDict.copy`` inte returnerar en djup kopia som ``SortedDictFromList.copy()`` gjorde måste du uppdatera koden om du förlitade dig på en djup kopia. Använd ``copy.deepcopy`` direkt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c99217d1bad761f4fd4e0484eb7ba756:l:sv",
+    "source": {
+      "other": "Database backend functions"
+    },
+    "old": {
+      "other": "Funktioner för databasens backend"
+    },
+    "readback": {
+      "other": "Funktioner i databasens serverdel"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:04af2bcc77d61ea2102bdc81c3edf4bb:l:sv",
+    "source": {
+      "other": "Database backend functions have been renamed"
+    },
+    "old": {
+      "other": "Funktionerna i databasens bakände har bytt namn"
+    },
+    "readback": {
+      "other": "Funktionerna i databasens serverdel har bytt namn"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e6f2194954f460cb00e28a6b3c538f81:l:sv",
+    "source": {
+      "other": "Django 1.0.1 contains over two hundred fixes to the original Django 1.0 codebase; full details of every fix are available in `the history of the 1.0.X branch`_, but here are some of the highlights:"
+    },
+    "old": {
+      "other": "Django 1.0.1 innehåller över tvåhundra korrigeringar av den ursprungliga Django 1.0-kodbasen; fullständig information om varje korrigering finns i \"historiken för 1.0.X-grenen\", men här är några av höjdpunkterna:"
+    },
+    "readback": {
+      "other": "Django 1.0.1 innehåller över tvåhundra korrigeringar av den ursprungliga Django 1.0-kodbasen. Fullständig information om varje korrigering finns i `historiken för 1.0.X-grenen`_, men här är några av höjdpunkterna:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4847dbbdca18dd93e39da572525ffd8c:l:sv",
+    "source": {
+      "other": "Fixed support for sorting an admin change list based on a callable attributes in ``list_display``."
+    },
+    "old": {
+      "other": "Fixat stöd för sortering av en adminändringslista baserat på ett anropsbart attribut i ``list_display``."
+    },
+    "readback": {
+      "other": "Korrigerat stöd för att sortera en ändringslista i administrationen utifrån ett anropbart attribut i ``list_display``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a17b67e140444740d52c216b256911a2:l:sv",
+    "source": {
+      "other": "The default ``__repr__`` method of Django models has been made more robust in the face of bad Unicode data coming from the ``__unicode__`` method; rather than raise an exception in such cases, ``repr()`` will now contain the string \"[Bad Unicode data]\" in place of the invalid Unicode."
+    },
+    "old": {
+      "other": "Standardmetoden ``__repr__`` för Django-modeller har gjorts mer robust inför dåliga Unicode-data som kommer från metoden ``__unicode__``; i stället för att utlösa ett undantag i sådana fall kommer ``repr()`` nu att innehålla strängen \"[Invalid Unicode data]\" i stället för den ogiltiga Unicoden."
+    },
+    "readback": {
+      "other": "Standardmetoden ``__repr__`` för Django-modeller hanterar nu ogiltiga Unicode-data från ``__unicode__`` bättre. I stället för att utlösa ett undantag innehåller ``repr()`` då strängen ”[Bad Unicode data]” i stället för de ogiltiga Unicode-data som returnerades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b23fec914b16dea2e96d5f25d531e115:l:sv",
+    "source": {
+      "other": "A bug involving the interaction of Django's ``SafeUnicode`` class and the MySQL adapter has been resolved; ``SafeUnicode`` instances (generated, for example, by template rendering) can now be assigned to model attributes and saved to MySQL without requiring an explicit intermediate cast to ``unicode``."
+    },
+    "old": {
+      "other": "En bugg som involverar interaktionen mellan Djangos ``SafeUnicode``-klass och MySQL-adaptern har lösts; ``SafeUnicode``-instanser (genererade, till exempel genom mallrendering) kan nu tilldelas modellattribut och sparas i MySQL utan att kräva en uttrycklig mellanliggande cast till ``unicode``."
+    },
+    "readback": {
+      "other": "En bugg i samspelet mellan Djangos ``SafeUnicode``-klass och MySQL-adaptern har åtgärdats. ``SafeUnicode``-instanser, som till exempel skapas vid mallrendering, kan nu tilldelas modellattribut och sparas i MySQL utan en uttrycklig mellanliggande konvertering till ``unicode``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7829a22e5d20740df15af57311fe6687:l:sv",
+    "source": {
+      "other": "A bug affecting filtering on a nullable ``DateField`` in SQLite has been resolved."
+    },
+    "old": {
+      "other": "En bugg som påverkade filtrering på en nullable ``DateField`` i SQLite har åtgärdats."
+    },
+    "readback": {
+      "other": "En bugg som påverkade filtrering på ett ``DateField`` som tillåter nullvärden i SQLite har åtgärdats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ac1787229edb12e229a9e755eb3406ba:l:sv",
+    "source": {
+      "other": "Backwards-incompatible changes in 1.1"
+    },
+    "old": {
+      "other": "Bakåtinkompatibla ändringar i 1.1"
+    },
+    "readback": {
+      "other": "Ändringar i 1.1 som bryter bakåtkompatibiliteten"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:028163281fa0bb83226109a74ab8f2f0:l:sv",
+    "source": {
+      "other": "Django 1.1 runs tests inside a transaction, allowing better test performance (see `test performance improvements`_ for details)."
+    },
+    "old": {
+      "other": "Django 1.1 kör tester inuti en transaktion, vilket ger bättre testprestanda (se `förbättringar av testprestanda`_ för detaljer)."
+    },
+    "readback": {
+      "other": "Django 1.1 kör tester i en transaktion, vilket förbättrar testprestandan (se `test performance improvements`_ för mer information)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9ad464a12a2f46f55048fe0747909d00:l:sv",
+    "source": {
+      "other": "For convenience, Django 1.0 included an optional middleware class -- ``django.middleware.http.SetRemoteAddrFromForwardedFor`` -- which updated the value of ``REMOTE_ADDR`` based on the HTTP ``X-Forwarded-For`` header commonly set by some proxy configurations."
+    },
+    "old": {
+      "other": "För enkelhetens skull inkluderade Django 1.0 en valfri middleware-klass - ``django.middleware.http.SetRemoteAddrFromForwardedFor`` - som uppdaterade värdet på ``REMOTE_ADDR`` baserat på HTTP ``X-Forwarded-For`` header som vanligtvis ställs in av vissa proxy-konfigurationer."
+    },
+    "readback": {
+      "other": "För enkelhetens skull innehöll Django 1.0 en valfri mellanprogramsklass, ``django.middleware.http.SetRemoteAddrFromForwardedFor``, som uppdaterade värdet på ``REMOTE_ADDR`` utifrån HTTP-huvudet ``X-Forwarded-For``, som ofta anges av vissa proxykonfigurationer."
+    }
   }
 ]
