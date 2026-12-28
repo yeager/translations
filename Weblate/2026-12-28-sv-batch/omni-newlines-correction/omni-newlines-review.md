@@ -1,0 +1,1 @@
+OmniGet downloads: two placeholder examples in batch 32 initially used literal \n instead of line breaks. Corrected both through Weblate and verified exact values by fresh download. The initial lint errors were not a successful check. All other batch entries passed the placeholder comparison. Correction script asserts the previous values before updating.
