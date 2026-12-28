@@ -255,7 +255,7 @@ disks-delete-action = Radera partition
 disks-discard-title = Förkasta de planerade ändringarna?
 disks-discard-description = Ingenting på disken har ändrats ännu.
 disks-discard-action = Förkasta
-disks-still-working = Disks arbetar fortfarande
+disks-still-working = Diskar arbetar fortfarande
 disks-still-working-description = { $work ->
     [writing] En diskavbildning håller fortfarande på att skrivas. Om du stoppar nu blir disken bara delvis skriven och avbildningen måste skrivas om.
     [saving] En diskavbildning håller fortfarande på att sparas. Om du stoppar nu blir den ofullständig.

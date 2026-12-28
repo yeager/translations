@@ -1,4 +1,4 @@
-disks-app-name = Disks
+disks-app-name = Diskar
 
 ## Keeping the computer awake while Disks works
 
@@ -38,7 +38,7 @@ disks-passphrase-keyring-label = Lösenfras för kryptering av { $volume }
 ## Encrypting drives
 
 disks-trust-needs-device-encryption = Bara en dator vars egen disk är krypterad kan låsa upp enheten automatiskt, eftersom upplåsningsnyckeln förvaras på den disken.
-disks-trust-unknown-method = Disks kan inte avgöra hur enheten ska krypteras
+disks-trust-unknown-method = Diskar kan inte avgöra hur enheten ska krypteras
 
 ## Recovery keys
 

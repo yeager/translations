@@ -1,4 +1,4 @@
-disks-app-name = Disks
+disks-app-name = Diskar
 disks-hold-changing = Ändrar partitioner
 disks-hold-formatting = Formaterar en enhet
 disks-hold-removing = Tar bort ett annat system
@@ -23,7 +23,7 @@ disks-guard-encrypted-resize = ”{ $volume }” är krypterad och kan därför 
 disks-passphrase-not-saved = Lösenfrasen kunde inte sparas i nyckelringen
 disks-passphrase-keyring-label = Lösenfras för kryptering av { $volume }
 disks-trust-needs-device-encryption = Bara en dator vars egen disk är krypterad kan låsa upp enheten automatiskt, eftersom upplåsningsnyckeln förvaras på den disken.
-disks-trust-unknown-method = Disks kan inte avgöra hur enheten ska krypteras
+disks-trust-unknown-method = Diskar kan inte avgöra hur enheten ska krypteras
 disks-recovery-title = Återställningsnyckel
 disks-recovery-subject = För { $drive } på { $computer }
 disks-recovery-file-name = Återställningsnyckel för { $drive }.txt

@@ -251,3 +251,5 @@ Disks skrivbordsdialoger har jämförts rad för rad, med rättat appnamn och pa
 Disks utrymmesvy har jämförts rad för rad, inklusive rensningsalternativen. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Disks paketdialoger har jämförts rad för rad, inklusive varningar inför flytt och radering. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Appnamnet Diskar har samordnats mellan katalogerna. Övriga språk i källkoden använder också lokaliserade namn för Disks.

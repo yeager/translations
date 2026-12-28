@@ -201,7 +201,7 @@ desktop-remote-login-unreadable = Filen kan inte läsas som en publik SSH-nyckel
 desktop-admin-required = Administratörsbehörighet krävs för att ändra det här
 
 ## About
-desktop-about-disks-missing = Disks är inte installerat
+desktop-about-disks-missing = Appen Diskar är inte installerad
 
 ## Apps
 desktop-apps-uninstalled = Appen är inte längre installerad

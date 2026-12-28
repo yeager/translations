@@ -57,7 +57,7 @@ disks-editor-note-system-fixed = Det körande systemet använder partitionen, s�
 disks-editor-note-logical = Den ligger inuti en utökad partition och stannar därför där den är.
 disks-editor-note-encrypted = Krypterade partitioner behåller sin storlek. En partition som flyttas förblir krypterad.
 disks-editor-note-mount = Montera den för att se hur mycket den kan krympas.
-disks-editor-note-unknown-contents = Disks kan inte ändra storleken på innehållet, bara flytta det.
+disks-editor-note-unknown-contents = Diskar kan inte ändra storleken på innehållet, bara flytta det.
 disks-editor-note-unmounts = Den avmonteras vid behov medan den ändras.
 
 ## Partition editor: the plan, one sentence per change
