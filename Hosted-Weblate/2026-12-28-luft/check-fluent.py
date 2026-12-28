@@ -20,7 +20,7 @@ def signature(node):
    for v in x:walk(v)
  walk(node)
  return found
-all_en={};all_sv={};plain=[]
+all_en={};all_sv={};plain=[];lint_en={};lint_sv={}
 group=sys.argv[1] if len(sys.argv)>1 else 'terminal'
 for f in (root/'original').rglob('*.ftl'):
  if group=='terminal' and '/terminal/' not in str(f):continue
@@ -41,11 +41,15 @@ for f in (root/'original').rglob('*.ftl'):
   name=str(rel)+'::'+k
   all_en[name]=FluentSerializer().serialize_entry(en[k])
   all_sv[name]=FluentSerializer().serialize_entry(sv[k])
+  def lint_text(entry):
+   raw=FluentSerializer().serialize_entry(entry)
+   return re.sub(r'(?m)^\s*\.[a-zA-Z0-9-]+ = ?', '', re.sub(r'^-?[a-zA-Z0-9-]+ = ?', '', raw)).strip()
+  lint_en[name]=lint_text(en[k]);lint_sv[name]=lint_text(sv[k])
 qa=root/'qa'/group;qa.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory() as td:
  t=pathlib.Path(td)
- (t/'en.json').write_text(json.dumps(all_en,ensure_ascii=False))
- (t/'sv.json').write_text(json.dumps(all_sv,ensure_ascii=False))
+ (t/'en.json').write_text(json.dumps(lint_en,ensure_ascii=False))
+ (t/'sv.json').write_text(json.dumps(lint_sv,ensure_ascii=False))
  (t/'sv.txt').write_text('\n'.join(plain))
  import polib
  po=polib.POFile()
