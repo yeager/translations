@@ -31870,5 +31870,209 @@
     "readback": {
       "other": "Fungerar som :meth:`dict.items` för HTTP-huvuden i svaret."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:28dc1a1ee37dab6d0036fae5bed5ab23:l:sv",
+    "source": {
+      "other": "Use ``domain`` if you want to set a cross-domain cookie. For example, ``domain=\"example.com\"`` will set a cookie that is readable by the domains www.example.com, blog.example.com, etc. Otherwise, a cookie will only be readable by the domain that set it."
+    },
+    "old": {
+      "other": "Använd ``domain`` om du vill ange en cookie för flera domäner. Till exempel gör ``domain=\"example.com\"`` att domänerna www.example.com, blog.example.com med flera kan läsa cookien. Annars kan bara den domän som satte den läsa den."
+    },
+    "readback": {
+      "other": "Använd ``domain`` om du vill ange en cookie för flera domäner. Till exempel gör ``domain=\"example.com\"`` att domänerna www.example.com och blog.example.com kan läsa cookien. Annars kan bara den domän som angav den läsa den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cd9b1c883697ffe7c72e0a903e146670:l:sv",
+    "source": {
+      "other": "Use ``samesite='Strict'`` or ``samesite='Lax'`` to tell the browser not to send this cookie when performing a cross-origin request. `SameSite`_ isn't supported by all browsers, so it's not a replacement for Django's CSRF protection, but rather a defense in depth measure."
+    },
+    "old": {
+      "other": "Använd ``samesite='Strict'`` eller ``samesite='Lax'`` för att tala om för webbläsaren att inte skicka denna cookie när du utför en cross-origin begäran. `SameSite`_ stöds inte av alla webbläsare, så det är inte en ersättning för Djangos CSRF-skydd, utan snarare en åtgärd för djupförsvar."
+    },
+    "readback": {
+      "other": "Använd ``samesite='Strict'`` eller ``samesite='Lax'`` för att be webbläsaren att inte skicka denna cookie vid en begäran från ett annat ursprung. `SameSite`_ stöds inte av alla webbläsare och ersätter därför inte Djangos CSRF-skydd. Det är en del av ett flerskiktat skydd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d68b78fb7dd5f98eb4f5cfcc4fb8e0f9:l:sv",
+    "source": {
+      "other": ":rfc:`RFC 6265 <6265#section-6.1>` states that user agents should support cookies of at least 4096 bytes. For many browsers this is also the maximum size. Django will not raise an exception if there's an attempt to store a cookie of more than 4096 bytes, but many browsers will not set the cookie correctly."
+    },
+    "old": {
+      "other": ":rfc:`RFC 6265 <6265#section-6.1>` anger att användaragenter bör stödja cookies på minst 4096 byte. För många webbläsare är det också den största tillåtna storleken. Django utlöser inget undantag om en cookie på mer än 4096 byte ska lagras, men många webbläsare kommer då inte att sätta cookien korrekt."
+    },
+    "readback": {
+      "other": ":rfc:`RFC 6265 <6265#section-6.1>` anger att användaragenter bör stödja cookies på minst 4096 byte. För många webbläsare är det också den största storleken. Django utlöser inget undantag om en cookie på mer än 4096 byte ska lagras, men många webbläsare kommer då inte att spara cookien korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1267f95289983c5a1a94abed83a0299f:l:sv",
+    "source": {
+      "other": "Like :class:`HttpResponse`, but uses a 405 status code. The first argument to the constructor is required: a list of permitted methods (e.g. ``['GET', 'POST']``)."
+    },
+    "old": {
+      "other": "Som :class:`HttpResponse`, men använder en 405-statuskod. Det första argumentet till konstruktören är obligatoriskt: en lista över tillåtna metoder (t.ex. ``['GET', 'POST']``)."
+    },
+    "readback": {
+      "other": "Som :class:`HttpResponse`, men använder statuskod 405. Det första argumentet till konstruktören är obligatoriskt och ska vara en lista över tillåtna metoder (t.ex. ``['GET', 'POST']``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cddf48f1cfd14a47981a3c6f13c7b64c:l:sv",
+    "source": {
+      "other": "The ``json_dumps_params`` parameter is a dictionary of keyword arguments to pass to the ``json.dumps()`` call used to generate the response."
+    },
+    "old": {
+      "other": "Parametern ``json_dumps_params`` är en ordlista med nyckelordsargument som ska skickas till anropet ``json.dumps()`` som används för att generera svaret."
+    },
+    "readback": {
+      "other": "Parametern `json_dumps_params` är en ordbok med nyckelordsargument som ska skickas till anropet `json.dumps()` som används för att generera svaret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:91776bdabf61b6a25a0c9686cdfeba20:l:sv",
+    "source": {
+      "other": "Note that an API based on ``dict`` objects is more extensible, flexible, and makes it easier to maintain forwards compatibility. Therefore, you should avoid using non-dict objects in JSON-encoded response."
+    },
+    "old": {
+      "other": "Observera att ett API som bygger på ``dict``-objekt är mer utbyggbart och flexibelt och gör det lättare att bevara framåtkompatibiliteten. Undvik därför objekt som inte är dict-objekt i JSON-kodade svar."
+    },
+    "readback": {
+      "other": "Observera att ett API som bygger på ``dict``-objekt är mer utbyggbart och flexibelt och gör det lättare att bevara framåtkompatibiliteten. Undvik därför objekt som inte är ordböcker i JSON-kodade svar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9dfda9f642e91b3a080f81089149e167:l:sv",
+    "source": {
+      "other": ":class:`StreamingHttpResponse` is somewhat advanced, in that it is important to know whether you'll be serving your application synchronously under WSGI or asynchronously under ASGI, and adjust your usage appropriately."
+    },
+    "old": {
+      "other": ":class:`StreamingHttpResponse` är något avancerad, eftersom det är viktigt att veta om du kommer att servera din app synkront under WSGI eller asynkront under ASGI, och anpassa din användning på lämpligt sätt."
+    },
+    "readback": {
+      "other": ":class:`StreamingHttpResponse` är något avancerad att använda eftersom du behöver veta om du kommer att tillhandahålla ditt program synkront under WSGI eller asynkront under ASGI och anpassa användningen därefter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:900acefc6bd39457f5a43c98c7d23ed3:l:sv",
+    "source": {
+      "other": "Under WSGI the response will be iterated synchronously. Under ASGI the response will be iterated asynchronously. (This is why the iterator type must match the protocol you're using.)"
+    },
+    "old": {
+      "other": "Under WSGI kommer svaret att itereras synkront. Under ASGI kommer svaret att itereras asynkront. (Det är därför iterator-typen måste matcha det protokoll du använder)"
+    },
+    "readback": {
+      "other": "Under WSGI kommer svaret att itereras synkront. Under ASGI kommer svaret att itereras asynkront. (Det är därför iteratortypen måste matcha det protokoll du använder.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:17fa35f5977d28c2ebf94f6ce9d030f8:l:sv",
+    "source": {
+      "other": "To avoid a crash, an incorrect iterator type will be mapped to the correct type during iteration, and a warning will be raised, but in order to do this the iterator must be fully-consumed, which defeats the purpose of using a :class:`StreamingHttpResponse` at all."
+    },
+    "old": {
+      "other": "För att undvika en krasch omvandlas en felaktig iteratortyp till rätt typ under iterationen och en varning utfärdas. Då måste dock hela iteratorn läsas, vilket motverkar syftet med :class:`StreamingHttpResponse`."
+    },
+    "readback": {
+      "other": "För att undvika en krasch omvandlas en felaktig iteratortyp till rätt typ under iterationen och en varning utfärdas. Då måste dock hela iteratorn läsas, vilket motverkar syftet med :class:`StreamingHttpResponse`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:84b627ffc015f3258321cb963f46255d:l:sv",
+    "source": {
+      "other": "The ``Content-Length`` header is automatically set when it can be guessed from the content of ``open_file``."
+    },
+    "old": {
+      "other": "Het ``Content-Length``-huvudet sätts automatiskt när längden kan beräknas utifrån innehållet i ``open_file``."
+    },
+    "readback": {
+      "other": "Huvudet `Content-Length` sätts automatiskt när längden kan beräknas utifrån innehållet i `open_file`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9df9a54170ec3ae59d4ae065d98143c3:l:sv",
+    "source": {
+      "other": "The ``Content-Type`` header is automatically set when it can be guessed from the ``filename``, or the name of ``open_file``."
+    },
+    "old": {
+      "other": "Rubriken ``Content-Type`` ställs in automatiskt när den kan gissas från ``filename`` eller namnet på ``open_file``."
+    },
+    "readback": {
+      "other": "Huvudet `Content-Type` ställs in automatiskt när typen kan härledas från `filename` eller namnet på `open_file`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ebe8019dde40e79564536278a7cd37ce:l:sv",
+    "source": {
+      "other": "Django's migration system is split into two parts; the logic for calculating and storing what operations should be run (``django.db.migrations``), and the database abstraction layer that turns things like \"create a model\" or \"delete a field\" into SQL - which is the job of the ``SchemaEditor``."
+    },
+    "old": {
+      "other": "Djangos migreringssystem består av två delar. Logiken i ``django.db.migrations`` beräknar och lagrar vilka operationer som ska köras. Databasabstraktionslagret omvandlar åtgärder som ”skapa en modell” eller ”ta bort ett fält” till SQL, vilket är uppgiften för ``SchemaEditor``."
+    },
+    "readback": {
+      "other": "Djangos migreringssystem består av två delar. Logiken i `django.db.migrations` beräknar och lagrar vilka operationer som ska köras. Databasabstraktionslagret, `SchemaEditor`, omvandlar åtgärder som ”skapa en modell” eller ”ta bort ett fält” till SQL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:06cd703b6ddd3eaa7a45cff843aa0b63:l:sv",
+    "source": {
+      "other": "If you are writing or maintaining a third-party database backend for Django, you will need to provide a ``SchemaEditor`` implementation in order to work with Django's migration functionality - however, as long as your database is relatively standard in its use of SQL and relational design, you should be able to subclass one of the built-in Django ``SchemaEditor`` classes and tweak the syntax a little."
+    },
+    "old": {
+      "other": "Om du skriver eller underhåller en tredjeparts databasbackend för Django måste du tillhandahålla en ``SchemaEditor``-implementering för att kunna arbeta med Djangos migreringsfunktionalitet - men så länge din databas är relativt standard i sin användning av SQL och relationsdesign bör du kunna underordna en av de inbyggda Django ``SchemaEditor``-klasserna och justera syntaxen lite."
+    },
+    "readback": {
+      "other": "Om du skriver eller underhåller en databasbakände från tredje part för Django måste du tillhandahålla en `SchemaEditor`-implementation för Djangos migreringsfunktioner. Så länge databasen använder SQL och relationsmodeller på ett någorlunda standardmässigt sätt bör du kunna skapa en underklass till en av Djangos inbyggda `SchemaEditor`-klasser och justera syntaxen något."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:87c967deadacbda591c9f36899a64a68:l:sv",
+    "source": {
+      "other": "This transforms the field on the model from the old field to the new one. This includes changing the name of the column (the :attr:`~django.db.models.Field.db_column` attribute), changing the type of the field (if the field class changes), changing the ``NULL`` status of the field, adding or removing field-only unique constraints and indexes, changing primary key, and changing the destination of ``ForeignKey`` constraints."
+    },
+    "old": {
+      "other": "Detta ändrar modellens fält från det gamla till det nya. Det omfattar att ändra kolumnens namn (attributet :attr:`~django.db.models.Field.db_column`), fältets typ om fältklassen ändras, fältets ``NULL``-status, unika begränsningar och index som bara gäller fältet, primärnyckeln och målet för ``ForeignKey``-begränsningar."
+    },
+    "readback": {
+      "other": "Detta ändrar modellens gamla fält till det nya. Det omfattar att ändra kolumnens namn (attributet :attr:`~django.db.models.Field.db_column`), fältets typ om fältklassen ändras, fältets `NULL`-status, primärnyckeln och målet för `ForeignKey`-begränsningar samt att lägga till eller ta bort unika begränsningar och index som enbart gäller fältet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3cd7e8f72757c93a7300946b314c1b4d:l:sv",
+    "source": {
+      "other": "If the database has the ``supports_combined_alters``, Django will try and do as many of these in a single database call as possible; otherwise, it will issue a separate ALTER statement for each change, but will not issue ALTERs where no change is required."
+    },
+    "old": {
+      "other": "Om databasen har ``supports_combined_alters``, kommer Django att försöka göra så många av dessa i ett enda databasanrop som möjligt; annars kommer det att utfärda en separat ALTER-sats för varje ändring, men kommer inte att utfärda ALTER där ingen ändring krävs."
+    },
+    "readback": {
+      "other": "Om databasen stöder `supports_combined_alters` försöker Django utföra så många av dessa ändringar som möjligt i ett enda databasanrop. Annars utfärdar Django en separat ALTER-sats för varje ändring och ingen alls där ingen ändring krävs."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b07314aedd3822b8f3a25237e9394ccb:l:sv",
+    "source": {
+      "other": "A list of all the people who get code error notifications. When :setting:`DEBUG=False <DEBUG>` and :class:`~django.utils.log.AdminEmailHandler` is configured in :setting:`LOGGING` (done by default), Django emails these people the details of exceptions raised in the request/response cycle."
+    },
+    "old": {
+      "other": "En lista över alla som får felmeddelanden om koden. När :setting:`DEBUG=False <DEBUG>` och :class:`~django.utils.log.AdminEmailHandler` har konfigurerats i :setting:`LOGGING` (standardinställningen) skickar Django e-post till dessa personer med information om undantag som uppstår i begäran/svarscykeln."
+    },
+    "readback": {
+      "other": "En lista över alla som får meddelanden om kodfel. När :setting:`DEBUG=False <DEBUG>` och :class:`~django.utils.log.AdminEmailHandler` har konfigurerats i :setting:`LOGGING` (standardinställningen) skickar Django e-post till dessa personer med information om undantag som uppstår i begäran/svarscykeln."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:57cce6a17d1a304da38f2ab111ca474e:l:sv",
+    "source": {
+      "other": "The :setting:`CACHES` setting must configure a ``default`` cache; any number of additional caches may also be specified. If you are using a cache backend other than the local memory cache, or you need to define multiple caches, other options will be required. The following cache options are available."
+    },
+    "old": {
+      "other": "Inställningen :setting:`CACHES` måste konfigurera en ``default``-cache; ett valfritt antal ytterligare cacher kan också anges. Om du använder en annan cache-backend än den lokala minnescachen, eller om du behöver definiera flera cacheminnen, krävs andra alternativ. Följande cache-alternativ finns tillgängliga."
+    },
+    "readback": {
+      "other": "Inställningen :setting:`CACHES` måste konfigurera en `default`-cache. Ett valfritt antal ytterligare cacher kan också anges. Om du använder en annan cachebakände än den lokala minnescachen eller behöver definiera flera cacher krävs andra alternativ. Följande cachealternativ finns tillgängliga."
+    }
   }
 ]
