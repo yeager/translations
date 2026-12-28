@@ -922,5 +922,209 @@
     "readback": {
       "other": "En variabel som anges i kontexten är bara tillgänglig i det ``block`` i mallen där den tilldelades. Det är avsiktligt och ger variablerna en räckvidd som förhindrar konflikter med kontexten i andra block."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a8a9bbb55d5230845811dd4a87255bed:l:sv",
+    "source": {
+      "other": "Finally, if you only need to have a simple syntax for your custom context-updating template tag, consider using the :meth:`~django.template.Library.simple_tag` shortcut, which supports assigning the tag results to a template variable."
+    },
+    "old": {
+      "other": "Slutligen, om du bara behöver ha en enkel syntax för din anpassade kontextuppdaterande malltagg, kan du överväga att använda :meth:`~django.template.Library.simple_tag`-genvägen, som stöder tilldelning av taggresultaten till en mallvariabel."
+    },
+    "readback": {
+      "other": "Slutligen, om du bara behöver ha en enkel syntax för din anpassade malltagg som uppdaterar kontexten, kan du överväga att använda :meth:`~django.template.Library.simple_tag`-genvägen, som stöder tilldelning av taggresultaten till en mallvariabel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:18682ab9d85beb6185f6b4322edb9723:l:sv",
+    "source": {
+      "other": "The actual implementation of :ttag:`{% comment %}<comment>` is slightly different in that it allows broken template tags to appear between ``{% comment %}`` and ``{% endcomment %}``. It does so by calling ``parser.skip_past('endcomment')`` instead of ``parser.parse(('endcomment',))`` followed by ``parser.delete_first_token()``, thus avoiding the generation of a node list."
+    },
+    "old": {
+      "other": "Den faktiska implementationen av :ttag:`{% comment %}<comment>` skiljer sig något genom att den tillåter felaktiga malltaggar mellan ``{% comment %}`` och ``{% endcomment %}``. Den anropar ``parser.skip_past('endcomment')`` i stället för ``parser.parse(('endcomment',))`` följt av ``parser.delete_first_token()``. På så sätt skapas ingen nodlista."
+    },
+    "readback": {
+      "other": "Den faktiska implementationen av :ttag:`{% comment %}<comment>` skiljer sig något genom att den tillåter ofullständiga malltaggar mellan ``{% comment %}`` och ``{% endcomment %}``. Den anropar ``parser.skip_past('endcomment')`` i stället för ``parser.parse(('endcomment',))`` följt av ``parser.delete_first_token()``. På så sätt skapas ingen nodlista."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:374ecc1177d150d9032182902636a8d3:l:sv",
+    "source": {
+      "other": "``parser.parse()`` takes a tuple of names of block tags *to parse until*. It returns an instance of ``django.template.NodeList``, which is a list of all ``Node`` objects that the parser encountered *before* it encountered any of the tags named in the tuple."
+    },
+    "old": {
+      "other": "Metoden ``parser.parse()`` tar en tupel med namn på blocktaggar som den ska parsa fram till. Den returnerar en instans av ``django.template.NodeList``, en lista över alla ``Node``-objekt som parsern påträffade *innan* den nådde någon av taggarna i tupeln."
+    },
+    "readback": {
+      "other": "Metoden ``parser.parse()`` tar en tupel med namn på blocktaggar som den ska parsa fram till. Den returnerar en instans av ``django.template.NodeList``, en lista över alla ``Node``-objekt som parsern påträffade *innan* den stötte på någon av taggarna i tupeln."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ebaec2cb6bc4e930403f003e86ed0baf:l:sv",
+    "source": {
+      "other": "In the previous example, ``do_comment()`` discarded everything between ``{% comment %}`` and ``{% endcomment %}``. Instead of doing that, it's possible to do something with the code between block tags."
+    },
+    "old": {
+      "other": "I det föregående exemplet kastade ``do_comment()`` bort allt mellan ``{% comment %}`` och ``{% endcomment %}``. Du kan också bearbeta koden mellan blocktaggarna."
+    },
+    "readback": {
+      "other": "I det föregående exemplet ignorerade ``do_comment()`` allt mellan ``{% comment %}`` och ``{% endcomment %}``. Du kan också bearbeta koden mellan blocktaggarna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:59879e5c83f4dd97828ed54c127a8d99:l:sv",
+    "source": {
+      "other": "For example, here's a custom template tag, ``{% upper %}``, that capitalizes everything between itself and ``{% endupper %}``."
+    },
+    "old": {
+      "other": "Här är till exempel en anpassad malltagg, ``{% upper %}``, som gör all text mellan sig och ``{% endupper %}`` till versaler."
+    },
+    "readback": {
+      "other": "Här är till exempel en anpassad malltagg, ``{% upper %}``, som gör all text mellan starttaggen och ``{% endupper %}`` till versaler."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:24ef8092495c9ca40f4cedb7a4eb6559:l:sv",
+    "source": {
+      "other": "Remove all references to the app (imports, foreign keys etc.)."
+    },
+    "old": {
+      "other": "Ta bort alla referenser till appen (import, främmande nycklar etc.)."
+    },
+    "readback": {
+      "other": "Ta bort alla referenser till appen (import, främmande nycklar osv.)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:02c5360787ca86f663977ba3f685317c:l:sv",
+    "source": {
+      "other": "When Daphne is installed, a ``daphne`` command is available which starts the Daphne server process. At its simplest, Daphne needs to be called with the location of a module containing an ASGI application object, followed by what the application is called (separated by a colon)."
+    },
+    "old": {
+      "other": "När Daphne installeras finns kommandot ``daphne`` tillgängligt som startar Daphnes serverprocess. I sin enklaste form behöver Daphne anropas med platsen för en modul som innehåller ett ASGI-appobjekt, följt av vad appen heter (åtskilda av ett kolon)."
+    },
+    "readback": {
+      "other": "När Daphne installeras finns kommandot ``daphne`` tillgängligt som startar Daphnes serverprocess. I sin enklaste form behöver Daphne anropas med platsen för en modul som innehåller ett ASGI-programobjekt, följt av namnet på programmet (åtskilda av ett kolon)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f7e26be47fa3ceeb3b7685bbd309e73f:l:sv",
+    "source": {
+      "other": "This can be enabled by adding ``daphne`` to the start of your :setting:`INSTALLED_APPS` and adding an ``ASGI_APPLICATION`` setting pointing to your ASGI application object::"
+    },
+    "old": {
+      "other": "Detta kan aktiveras genom att lägga till ``daphne`` i början av din :setting:`INSTALLED_APPS` och lägga till en ``ASGI_APPLICATION``-inställning som pekar på ditt ASGI-appobjekt::"
+    },
+    "readback": {
+      "other": "Detta kan aktiveras genom att lägga till ``daphne`` i början av din lista :setting:`INSTALLED_APPS` och lägga till en ``ASGI_APPLICATION``-inställning som pekar på ditt ASGI-appobjekt::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8f7e5564819431206293be2e547ddca4:l:sv",
+    "source": {
+      "other": "When Granian is installed, a ``granian`` command is available which runs ASGI applications. Granian needs to be called with the location of a module containing an ASGI application object, followed by what the application is called (separated by a colon), using the ``--interface asgi`` option."
+    },
+    "old": {
+      "other": "När Granian är installerat finns kommandot ``granian`` tillgängligt för att köra ASGI-appar. Granian måste anropas med platsen för en modul som innehåller ett ASGI-appobjekt följt av appens namn (separerat med kolon), med alternativet ``--interface asgi``."
+    },
+    "readback": {
+      "other": "När Granian är installerat finns kommandot ``granian`` tillgängligt för att köra ASGI-program. Granian måste anropas med platsen för en modul som innehåller ett ASGI-programobjekt följt av programmets namn (separerat med kolon), med alternativet ``--interface asgi``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:44795a98d1fd56d812381b79c8a2db09:l:sv",
+    "source": {
+      "other": "Hypercorn_ is an ASGI server that supports HTTP/1, HTTP/2, and HTTP/3 with an emphasis on protocol support."
+    },
+    "old": {
+      "other": "Hypercorn_ är en ASGI-server som stöder HTTP/1, HTTP/2 och HTTP/3 med tonvikt på protokollstöd."
+    },
+    "readback": {
+      "other": "Hypercorn_ är en ASGI-server som stöder HTTP/1, HTTP/2 och HTTP/3 med särskild tonvikt på protokollstöd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:239bec622a0b00cbda49ba5050b63c35:l:sv",
+    "source": {
+      "other": "When :pypi:`Hypercorn` is installed, a ``hypercorn`` command is available which runs ASGI applications. Hypercorn needs to be called with the location of a module containing an ASGI application object, followed by what the application is called (separated by a colon)."
+    },
+    "old": {
+      "other": "När :pypi:`Hypercorn` är installerat finns ett ``hypercorn``-kommando tillgängligt som kör ASGI-appar. Hypercorn måste anropas med platsen för en modul som innehåller ett ASGI-appobjekt, följt av vad appen heter (separerat med ett kolon)."
+    },
+    "readback": {
+      "other": "När :pypi:`Hypercorn` är installerat finns ett ``hypercorn``-kommando tillgängligt som kör ASGI-program. Hypercorn måste anropas med platsen för en modul som innehåller ett ASGI-programobjekt, följt av programmets namn (separerat med ett kolon)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c21738dce2b885b9edf89be1ad8fca77:l:sv",
+    "source": {
+      "other": "As well as WSGI, Django also supports deploying on ASGI_, the emerging Python standard for asynchronous web servers and applications."
+    },
+    "old": {
+      "other": "Förutom WSGI stöder Django också distribution på ASGI_, den nya Python-standarden för asynkrona webbservrar och appar."
+    },
+    "readback": {
+      "other": "Förutom WSGI stöder Django också driftsättning på ASGI_, den nya Python-standarden för asynkrona webbservrar och appar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1e85c148beb09d778c2b4beccfb12189:l:sv",
+    "source": {
+      "other": "Django's :djadmin:`startproject` management command sets up a default ASGI configuration for you, which you can tweak as needed for your project, and direct any ASGI-compliant application server to use."
+    },
+    "old": {
+      "other": "Djangos hanteringskommando :djadmin:`startproject` ställer in en standard ASGI-konfiguration åt dig, som du kan justera efter behov för ditt projekt och styra vilken ASGI-kompatibel appserver som helst att använda."
+    },
+    "readback": {
+      "other": "Djangos hanteringskommando :djadmin:`startproject` ställer in en ASGI-standardkonfiguration åt dig, som du kan justera efter behov för ditt projekt och ange för en ASGI-kompatibel programserver att använda den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5cd0ca7075ccc1c020d9e33d150298e4:l:sv",
+    "source": {
+      "other": "Do not call blocking synchronous functions or libraries in any async code. Django prevents you from doing this with the parts of Django that are not async-safe, but the same may not be true of third-party apps or Python libraries."
+    },
+    "old": {
+      "other": "Anropa inte blockerande synkrona funktioner eller bibliotek från asynkron kod. Django förhindrar detta i de delar som inte är säkra att använda asynkront. För appar från tredje part och Python-bibliotek kan andra villkor gälla."
+    },
+    "readback": {
+      "other": "Anropa inte blockerande synkrona funktioner eller bibliotek från asynkron kod. Django förhindrar detta i de delar som inte är säkra att använda asynkront. För appar från tredje part och Python-bibliotek är detta inte nödvändigtvis fallet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4bfb31181a22e5522dd91e5c57359d92:l:sv",
+    "source": {
+      "other": "The ``application`` object"
+    },
+    "old": {
+      "other": "Objektet ``app"
+    },
+    "readback": {
+      "other": "Objektet ``application``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a7a378ecd4bc60a346e4940ab1edd62e:l:sv",
+    "source": {
+      "other": "Like WSGI, ASGI has you supply an ``application`` callable which the application server uses to communicate with your code. It's commonly provided as an object named ``application`` in a Python module accessible to the server."
+    },
+    "old": {
+      "other": "I likhet med WSGI måste du i ASGI tillhandahålla en \"app\" som appservern använder för att kommunicera med din kod. Den tillhandahålls vanligen som ett objekt med namnet ``application`` i en Python-modul som är tillgänglig för servern."
+    },
+    "readback": {
+      "other": "I likhet med WSGI kräver ASGI ett anropbart objekt, ``application``, som programservern använder för att kommunicera med din kod. Det tillhandahålls vanligen som ett objekt med namnet ``application`` i en Python-modul som servern kan nå."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b9a5063ff1437e6292474ac692c77fe8:l:sv",
+    "source": {
+      "other": "ASGI servers usually take the path to the application callable as a string; for most Django projects, this will look like ``myproject.asgi:application``."
+    },
+    "old": {
+      "other": "ASGI-servrar tar vanligtvis sökvägen till appens anropsbarhet som en sträng; för de flesta Django-projekt kommer detta att se ut som ``myproject.asgi:application``."
+    },
+    "readback": {
+      "other": "ASGI-servrar tar vanligtvis emot sökvägen till det anropbara programobjektet som en sträng. För de flesta Django-projekt ser den ut så här: ``myproject.asgi:application``."
+    }
   }
 ]
