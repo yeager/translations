@@ -96,3 +96,5 @@ GRASS: 7 huvudposter följdrättade, 6 uppdaterade och 1 likalydande. 14 version
 DigiAgriApp: ett formaterat procenttecken återställt och verifierat. OSGeoLive: MapCache RST-länk uppdaterad och verifierad. Sponsor-URL fanns redan korrekt i den länkade komponenten.
 
 PostGIS: fyra tekniska språkförbättringar uppdaterade och exakt återlästa. GRASS och DigiAgriApp grammatik- och formatföljder verifierade enligt ovan.
+
+OSGeoLive: fyra tekniska literalrättningar verifierade i serverfiler. PostGIS-snabbstart 15 språkposter verifierade efter trimning av slutblanksteg. Kommandosnabbstart 11 poster importerade; filnedladdningen misslyckades, men de ändrade måltexterna kontrollerades i Weblates sökvy.
