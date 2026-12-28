@@ -53458,5 +53458,221 @@
     "readback": {
       "other": "Signering kan även vara användbart för följande:"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fecaf5050c3a7200cfbb90f552e29c45:l:sv",
+    "source": {
+      "other": "Returns URL-safe, signed base64 compressed JSON string. Serialized object is signed using :class:`~TimestampSigner`."
+    },
+    "old": {
+      "other": "Returnerar en URL-säker, signerad och Base64-kodad JSON-sträng som har komprimerats. Det serialiserade objektet signeras med :class:`~TimestampSigner`."
+    },
+    "readback": {
+      "other": "Returnerar en URL-säker, signerad och Base64-kodad JSON-sträng som vid behov komprimerats. Det serialiserade objektet signeras med :class:`~TimestampSigner`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3466720096ed1de93460345909e0e937:l:sv",
+    "source": {
+      "other": "When work needs to be done in the background, Django creates a ``Task``, which is stored in the Queue Store. This ``Task`` contains all the metadata needed to execute it, as well as a unique identifier for Django to retrieve the result later."
+    },
+    "old": {
+      "other": "När arbete ska utföras i bakgrunden skapar Django en ``Task`` och lagrar den i ``Queue Store``. Den innehåller all metadata som krävs för körningen samt en unik identifierare som Django använder för att hämta resultatet senare."
+    },
+    "readback": {
+      "other": "När arbete ska utföras i bakgrunden skapar Django ett ``Task``-objekt som lagras i kölagret (Queue Store). Objektet innehåller alla metadata som behövs för körningen samt en unik identifierare som Django använder för att hämta resultatet senare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4885eea47bd5b74be6b0d8007f817bed:l:sv",
+    "source": {
+      "other": "A Worker will look at the Queue Store for new Tasks to run. When a new Task is added, a Worker claims the Task, executes it, and saves the status and result back to the Queue Store. These workers run outside the request-response lifecycle."
+    },
+    "old": {
+      "other": "En worker letar efter nya jobb att köra i ``Queue Store``. När ett jobb läggs till hämtar en worker det, kör det och sparar status och resultat i kön. Dessa workers körs utanför flödet för begäran och svar."
+    },
+    "readback": {
+      "other": "En arbetare (Worker) letar efter nya jobb att köra i kölagret. När ett jobb läggs till tar arbetaren hand om det, kör det och sparar status och resultat i kölagret. Arbetarna körs utanför flödet för begäran och svar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:67ea131c1b53efa5504610a483a7479a:l:sv",
+    "source": {
+      "other": "The Task backend determines how and where Tasks are stored for execution and how they are executed. Different Task backends have different characteristics and configuration options, which may impact the performance and reliability of your application. Django comes with :ref:`built-in backends <task-available-backends>`, but these are for development and testing only."
+    },
+    "old": {
+      "other": "Uppgiftsbackenden avgör hur och var uppgifter lagras för körning samt hur de körs. Olika uppgiftsbackendar har olika egenskaper och konfigurationsalternativ, vilket kan påverka appens prestanda och tillförlitlighet. Django innehåller :ref:`inbyggda backendar <task-available-backends>`, men dessa är endast avsedda för utveckling och testning."
+    },
+    "readback": {
+      "other": "Jobbens backend avgör hur och var jobben lagras för körning och hur de körs. Olika backendlösningar har olika egenskaper och konfigurationsalternativ, vilket kan påverka appens prestanda och tillförlitlighet. Django innehåller :ref:`inbyggda backendlösningar <task-available-backends>`, men dessa är endast avsedda för utveckling och testning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ef5a4534bf3d1f7e6027724820eb1c3:l:sv",
+    "source": {
+      "other": "Task backends are configured using the :setting:`TASKS` setting in your settings file. Whilst most applications will only need a single backend, multiple are supported."
+    },
+    "old": {
+      "other": "Uppgiftsbackendar konfigureras med inställningen :setting:`TASKS` i inställningsfilen. Även om de flesta appar bara behöver en backend stöds flera."
+    },
+    "readback": {
+      "other": "Du konfigurerar backendlösningar för jobb med inställningen :setting:`TASKS` i inställningsfilen. De flesta appar behöver bara en backendlösning, men du kan använda flera."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:10be89e9edb9d68f5fe048f9c5245765:l:sv",
+    "source": {
+      "other": "This is the default backend if another is not specified in your settings file. The :class:`.ImmediateBackend` runs enqueued Tasks immediately, rather than in the background. This allows background Task functionality to be slowly added to an application, before the required infrastructure is available."
+    },
+    "old": {
+      "other": "Detta är standardbackenden om ingen annan anges i inställningsfilen. :class:`.ImmediateBackend` kör köade Tasks omedelbart i stället för i bakgrunden. Det gör det möjligt att successivt lägga till funktionalitet för bakgrundsuppgifter i en app innan den nödvändiga infrastrukturen finns."
+    },
+    "readback": {
+      "other": "Detta är standardlösningen om ingen annan anges i inställningsfilen. :class:`.ImmediateBackend` kör kölagda jobb omedelbart i stället för i bakgrunden. Det gör att du kan lägga till stöd för bakgrundsjobb stegvis i en app innan den nödvändiga infrastrukturen finns på plats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:563ba0e64daa352777bd5f6d9aafd967:l:sv",
+    "source": {
+      "other": "The :class:`.ImmediateBackend` may also be useful in tests, to bypass the need to run a real background worker in your tests."
+    },
+    "old": {
+      "other": ":class:`.ImmediateBackend` kan även användas i tester för att slippa köra en riktig worker för bakgrundsjobb."
+    },
+    "readback": {
+      "other": ":class:`.ImmediateBackend` kan även användas i tester så att du slipper köra en riktig bakgrundsarbetare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:63cc1466d1d4284c8f14c6b495ce0c2d:l:sv",
+    "source": {
+      "other": "The :class:`.DummyBackend` doesn't execute enqueued Tasks at all, instead storing results for later use. Task results will forever remain in the :attr:`~django.tasks.TaskResultStatus.READY` state."
+    },
+    "old": {
+      "other": ":class:`.DummyBackend` kör inte kölagda jobb, utan lagrar resultaten för senare bruk. Jobbresultaten ligger kvar i tillståndet :attr:`~django.tasks.TaskResultStatus.READY`."
+    },
+    "readback": {
+      "other": ":class:`.DummyBackend` kör inte kölagda jobb utan lagrar resultaten för senare bruk. Jobbresultaten ligger kvar i tillståndet :attr:`~django.tasks.TaskResultStatus.READY`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:54c55fe6b7b70fa8d07daf7eb5017e82:l:sv",
+    "source": {
+      "other": "To use it, set :setting:`BACKEND <TASKS-BACKEND>` to ``\"django.tasks.backends.dummy.DummyBackend\"``::"
+    },
+    "old": {
+      "other": "Använd den genom att ange :setting:`BACKEND <TASKS-BACKEND>` som ``\"django.tasks.backends.dummy.DummyBackend\"``::"
+    },
+    "readback": {
+      "other": "Använd den genom att ange :setting:`BACKEND <TASKS-BACKEND>` som ``\"django.tasks.backends.dummy.DummyBackend\"``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:57b8f3e54f99f8527afd75377531366d:l:sv",
+    "source": {
+      "other": "Django has developing support for asynchronous Task backends."
+    },
+    "old": {
+      "other": "Django utvecklar för närvarande stöd för asynkrona backendlösningar för bakgrundsjobb."
+    },
+    "readback": {
+      "other": "Django håller på att utveckla stödet för asynkrona backendlösningar för bakgrundsjobb."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:679b1891ef1442b69dc5a51961538c3a:l:sv",
+    "source": {
+      "other": "Sometimes, the running ``Task`` may need to know context about how it was enqueued, and how it is being executed. This can be accessed by taking a ``context`` argument, which is an instance of :class:`~django.tasks.TaskContext`."
+    },
+    "old": {
+      "other": "Ibland behöver ett ``Task`` veta hur det köades och körs. Du kommer åt den informationen genom att ta emot argumentet ``context``, en instans av :class:`~django.tasks.TaskContext`."
+    },
+    "readback": {
+      "other": "Ibland behöver ett jobb (``Task``) information om hur det lades i kön och hur det körs. För att få tillgång till informationen kan jobbfunktionen ta emot argumentet ``context``, en instans av :class:`~django.tasks.TaskContext`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:441564d7f6b2ee5cd6ce4b000bcbc935:l:sv",
+    "source": {
+      "other": "The ``double_dictionary`` Task fails because after the JSON round-trip the tuple ``(1, 2, 3)`` becomes the list ``[1, 2, 3]``, which cannot be used as a dictionary key."
+    },
+    "old": {
+      "other": "Uppgiften ``double_dictionary`` misslyckas eftersom tupeln ``(1, 2, 3)`` efter JSON-omgången blir listan ``[1, 2, 3]``, som inte kan användas som en nyckel i en ordbok."
+    },
+    "readback": {
+      "other": "Jobbet ``double_dictionary`` misslyckas eftersom tupeln ``(1, 2, 3)`` omvandlas till listan ``[1, 2, 3]`` när den kodas till JSON och läses tillbaka. Listan kan inte användas som nyckel i en ordlista."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ed655eb2bf0227704856f097dcdf57fc:l:sv",
+    "source": {
+      "other": "For most backends, Tasks are run in a separate process, using a different database connection. When using a transaction, without waiting for it to commit, workers could start to process a Task which uses objects it can't access yet."
+    },
+    "old": {
+      "other": "De flesta backendlösningar kör jobben i en separat process med en annan databasanslutning. Om du använder en transaktion utan att vänta på att den slutförs kan en worker börja köra ett jobb som använder objekt som ännu inte är tillgängliga för den."
+    },
+    "readback": {
+      "other": "De flesta backendlösningar kör jobben i en separat process med en annan databasanslutning. Om du använder en transaktion utan att vänta på att den bekräftas kan en bakgrundsarbetare börja köra ett jobb som använder objekt som ännu inte är tillgängliga för den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:43ffd970c5d11cf2ca1eee84ec828e0c:l:sv",
+    "source": {
+      "other": "Task results"
+    },
+    "old": {
+      "other": "Uppgiftsresultat"
+    },
+    "readback": {
+      "other": "Jobbresultat"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6b56b02ec911c6a851c718c8c505103e:l:sv",
+    "source": {
+      "other": "When enqueueing a ``Task``, you receive a :class:`~django.tasks.TaskResult`, however it's likely useful to retrieve the result from somewhere else (for example another request or another Task)."
+    },
+    "old": {
+      "other": "När du lägger ett ``Task`` i kön får du en :class:`~django.tasks.TaskResult`. Ofta behöver du dock hämta resultatet någon annanstans, till exempel från en annan begäran eller ett annat jobb."
+    },
+    "readback": {
+      "other": "När du lägger ett ``Task`` i kön får du en :class:`~django.tasks.TaskResult`. Ofta behöver du dock hämta resultatet någon annanstans, till exempel från en annan begäran eller ett annat jobb."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:94034a51464945f155173948e3befc33:l:sv",
+    "source": {
+      "other": "A Django project can be configured with one or several template engines (or even zero if you don't use templates). Django ships built-in backends for its own template system, creatively called the Django template language (DTL), and for the popular alternative Jinja2_. Backends for other template languages may be available from third-parties. You can also write your own custom backend, see :doc:`Custom template backend </howto/custom-template-backend>`"
+    },
+    "old": {
+      "other": "Du kan konfigurera ett Django-projekt med en eller flera mallmotorer, eller ingen alls om projektet inte använder mallar. Django har inbyggda backendlösningar för det egna mallsystemet, Django Template Language (DTL), och det populära alternativet Jinja2_. Tredje part kan erbjuda backendlösningar för andra mallspråk. Du kan även skriva en egen backendlösning. Se :doc:`Anpassad mallbackend </howto/custom-template-backend>`."
+    },
+    "readback": {
+      "other": "Du kan konfigurera ett Django-projekt med en eller flera mallmotorer, eller ingen alls om projektet inte använder mallar. Django har inbyggda backendlösningar för det egna mallsystemet, Django Template Language (DTL), och det populära alternativet Jinja2_. Tredje part kan erbjuda backendlösningar för andra mallspråk. Du kan även skriva en egen backendlösning. Se :doc:`Egen mallbackend </howto/custom-template-backend>`"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7c3e2c14f085a0592fcc0363af043801:l:sv",
+    "source": {
+      "other": "The :doc:`Django template language </ref/templates/language>` is Django's own template system. Until Django 1.8 it was the only built-in option available. It's a good template library even though it's fairly opinionated and sports a few idiosyncrasies. If you don't have a pressing reason to choose another backend, you should use the DTL, especially if you're writing a pluggable application and you intend to distribute templates. Django's contrib apps that include templates, like :doc:`django.contrib.admin </ref/contrib/admin/index>`, use the DTL."
+    },
+    "old": {
+      "other": ":doc:`Django mallspråk </ref/templates/language>` är Djangos eget mallsystem. Fram till Django 1.8 var det det enda inbyggda alternativet som fanns tillgängligt. Det är ett bra mallbibliotek även om det är ganska egensinnigt och har några idiosynkrasier. Om du inte har en tvingande anledning att välja en annan backend bör du använda DTL, särskilt om du skriver en pluggbar app och du tänker distribuera mallar. Djangos contrib-appar som innehåller mallar, som :doc:`django.contrib.admin </ref/contrib/admin/index>`, använder DTL."
+    },
+    "readback": {
+      "other": ":doc:`Djangos mallspråk </ref/templates/language>` är Djangos eget mallsystem. Fram till Django 1.8 var det det enda inbyggda alternativet. Det är ett bra mallbibliotek med tydliga ställningstaganden i vissa frågor och några särdrag. Om du inte har starka skäl att välja en annan backend bör du använda DTL, särskilt om du skriver en insticksbar app och tänker distribuera mallar. Djangos contrib-appar som innehåller mallar, till exempel :doc:`django.contrib.admin </ref/contrib/admin/index>`, använder DTL."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:71f2f71b3d5cee193bf85554375a1d57:l:sv",
+    "source": {
+      "other": "This is an overview of the Django template language's syntax. For details see the :doc:`language syntax reference </ref/templates/language>`."
+    },
+    "old": {
+      "other": "Detta är en översikt över Djangos mallspråks syntax. För detaljer se :doc:`språksyntaxreferens </ref/templates/language>`."
+    },
+    "readback": {
+      "other": "Det här är en översikt över syntaxen i Djangos mallspråk. Mer information finns i :doc:`referensen för språksyntaxen </ref/templates/language>`."
+    }
   }
 ]
