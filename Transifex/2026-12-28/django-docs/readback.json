@@ -33694,5 +33694,413 @@
     "readback": {
       "other": "Observera att ”bar” i ett malluttryck som ``{{ foo.bar }}`` tolkas som en bokstavlig sträng. Värdet på variabeln ”bar” används alltså inte, även om den finns i mallkontexten."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:04e2a4fce18d9479259d66509bcc5e4b:l:sv",
+    "source": {
+      "other": "A variable can only be called if it has no required arguments. Otherwise, the system will return the value of the engine's ``string_if_invalid`` option."
+    },
+    "old": {
+      "other": "En variabel kan bara anropas om den inte har några nödvändiga argument. I annat fall returnerar systemet värdet på motorns alternativ ``string_if_invalid``."
+    },
+    "readback": {
+      "other": "En variabel kan bara anropas om den saknar obligatoriska argument. I annat fall returnerar systemet värdet på motorns alternativ ``string_if_invalid``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f67aef23bea81ec2d767277b53294965:l:sv",
+    "source": {
+      "other": "Generally, if a variable doesn't exist, the template system inserts the value of the engine's ``string_if_invalid`` configuration option, which is set to ``''`` (the empty string) by default."
+    },
+    "old": {
+      "other": "Om en variabel inte finns infogar mallsystemet i allmänhet värdet för motorns konfigurationsalternativ ``string_if_invalid``, som är inställt på ``''`` (den tomma strängen) som standard."
+    },
+    "readback": {
+      "other": "Om en variabel inte finns infogar mallsystemet i regel värdet för motorns konfigurationsalternativ ``string_if_invalid``, som har värdet ``''`` (den tomma strängen) som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b6367ff0260659f0393a6e8949fbe819:l:sv",
+    "source": {
+      "other": "Django's template language has no way to escape the characters used for its own syntax. For example, the :ttag:`templatetag` tag is required if you need to output character sequences like ``{%`` and ``%}``."
+    },
+    "old": {
+      "other": "Djangos mallspråk har inget sätt att escapa de tecken som används för dess egen syntax. Till exempel: krävs taggen :ttag:`templatetag` om du behöver skriva ut teckensekvenser som ``{%`` och ``%}``."
+    },
+    "readback": {
+      "other": "Djangos mallspråk saknar ett sätt att undanta de tecken som används i dess egen syntax. Taggen :ttag:`templatetag` behövs till exempel om du vill skriva ut teckensekvenser som ``{%`` och ``%}``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de7d25ccd37f5e42d4d792caaa41c47f:l:sv",
+    "source": {
+      "other": "A similar issue exists if you want to include these sequences in template filter or tag arguments. For example, when parsing a block tag, Django's template parser looks for the first occurrence of ``%}`` after a ``{%``. This prevents the use of ``\"%}\"`` as a string literal. For example, a ``TemplateSyntaxError`` will be raised for the following expressions:"
+    },
+    "old": {
+      "other": "Ett liknande problem uppstår om du vill inkludera dessa sekvenser i argument till mallfilter eller taggar. När Django tolkar en blocktagg letar malltolken till exempel efter den första förekomsten av ``%}`` efter ``{%``. Det hindrar användning av ``\"%}\"`` som stränglitteral. Följande uttryck ger till exempel ett ``TemplateSyntaxError``,"
+    },
+    "readback": {
+      "other": "Ett liknande problem uppstår om du vill inkludera dessa sekvenser i argument till mallfilter eller taggar. När Django tolkar en blocktagg letar malltolken till exempel efter den första förekomsten av ``%}`` efter ``{%``. Det hindrar användning av ``\"%}\"`` som stränglitteral. Följande uttryck ger till exempel ett ``TemplateSyntaxError``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c0b8cbaf553b5f402ecbf729e5624677:l:sv",
+    "source": {
+      "other": "If you need to use strings with these sequences, store them in template variables or use a custom template tag or filter to workaround the limitation."
+    },
+    "old": {
+      "other": "Om du behöver använda strängar med dessa sekvenser kan du lagra dem i mallvariabler eller använda en anpassad malltagg eller ett filter för att kringgå begränsningen."
+    },
+    "readback": {
+      "other": "Om du behöver använda strängar med dessa sekvenser kan du lagra dem i mallvariabler eller använda en anpassad malltagg eller ett filter för att kringgå begränsningen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bbf5ef43170bb5e3dfc010ed284f09e1:l:sv",
+    "source": {
+      "other": "Most of the time, you'll instantiate :class:`Context` objects by passing in a fully-populated dictionary to ``Context()``. But you can add and delete items from a ``Context`` object once it's been instantiated, too, using standard dictionary syntax:"
+    },
+    "old": {
+      "other": "För det mesta instansierar du :class:`Context`-objekt genom att skicka in en fullständigt fylld ordbok till ``Context()``. Men du kan också lägga till och ta bort objekt från ett ``Context``-objekt när det har instantierats, med hjälp av standardordbokssyntax:"
+    },
+    "readback": {
+      "other": "För det mesta instansierar du :class:`Context`-objekt genom att skicka in en fullständigt fylld ordbok till ``Context()``. Du kan också lägga till och ta bort objekt från ett ``Context``-objekt när det har instansierats, med vanlig ordbokssyntax:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:15c58be38a2294a6996223e5eb947a6a:l:sv",
+    "source": {
+      "other": "In addition to ``push()`` and ``pop()``, the ``Context`` object also defines an ``update()`` method. This works like ``push()`` but takes a dictionary as an argument and pushes that dictionary onto the stack instead of an empty one."
+    },
+    "old": {
+      "other": "Förutom ``push()`` och ``pop()`` definierar objektet ``Context`` också en metod för ``update()``. Denna fungerar som ``push()`` men tar en ordbok som argument och skjuter den ordboken på stacken istället för en tom."
+    },
+    "readback": {
+      "other": "Förutom ``push()`` och ``pop()`` definierar objektet ``Context`` också en metod för ``update()``. Den fungerar som ``push()`` men tar en ordbok som argument och lägger den på stacken i stället för en tom ordbok."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1906f058ccc1cd265dad6a99e9b8644b:l:sv",
+    "source": {
+      "other": "The ``context_processors`` option is a list of callables -- called **context processors** -- that take a request object as their argument and return a dictionary of items to be merged into the context. In the default generated settings file, the default template engine contains the following context processors::"
+    },
+    "old": {
+      "other": "Alternativet ``context_processors`` är en lista med anropbara objekt, så kallade **kontextprocessorer**, som tar ett begäranobjekt som argument och returnerar en ordbok med värden som ska läggas till i kontexten. I den standardgenererade inställningsfilen innehåller standardmallmotorn följande kontextprocessorer::"
+    },
+    "readback": {
+      "other": "Alternativet ``context_processors`` är en lista med anropbara objekt, så kallade **kontextprocessorer**, som tar ett begäransobjekt som argument och returnerar en ordbok med värden som ska slås samman med kontexten. I den automatiskt genererade standardfilen för inställningar innehåller standardmallmotorn följande kontextprocessorer::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c7ac54b47cbde5f0abe1c36ac54dad55:l:sv",
+    "source": {
+      "other": "In addition to these, :class:`RequestContext` always enables ``'django.template.context_processors.csrf'``. This is a security related context processor required by the admin and other contrib apps, and, in case of accidental misconfiguration, it is deliberately hardcoded in and cannot be turned off in the ``context_processors`` option."
+    },
+    "old": {
+      "other": "Utöver dessa aktiverar :class:`RequestContext` alltid ``'django.template.context_processors.csrf'``. Detta är en säkerhetsrelaterad kontextprocessor som krävs av administrationsgränssnittet och andra contrib-appar och som, vid oavsiktlig felkonfiguration, avsiktligt är hårdkodad och inte kan stängas av med alternativet ``context_processors``."
+    },
+    "readback": {
+      "other": "Utöver dessa aktiverar :class:`RequestContext` alltid ``'django.template.context_processors.csrf'``. Det är en säkerhetsrelaterad kontextprocessor som krävs av administrationsgränssnittet och andra contrib-appar. För att undvika oavsiktlig felkonfiguration är den avsiktligt hårdkodad och kan inte stängas av med alternativet ``context_processors``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f8292307d6d2c606dff5542625905773:l:sv",
+    "source": {
+      "other": "See :ref:`i18n template tags <i18n-template-tags>` for template tags that generate the same values."
+    },
+    "old": {
+      "other": "Se :ref:`i18n-malltaggar <i18n-template-tags>` för malltaggar som genererar samma värden."
+    },
+    "readback": {
+      "other": "Se :ref:`i18n-malltaggar <i18n-template-tags>` för malltaggar som genererar samma värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22da295d353184cdb70b8bb84f43c1d6:l:sv",
+    "source": {
+      "other": "If this processor is enabled, every ``RequestContext`` will contain a variable ``csp_nonce``, providing a securely generated, request-specific nonce suitable for use under a Content Security Policy. See :ref:`CSP nonce usage <csp-nonce>` for details."
+    },
+    "old": {
+      "other": "Om denna processor är aktiverad innehåller varje ``RequestContext`` variabeln ``csp_nonce``, som ger ett säkert genererat, begärandespecifikt nonce-värde lämpligt att använda med en Content Security Policy. Se :ref:`användning av CSP-nonce <csp-nonce>` för mer information."
+    },
+    "readback": {
+      "other": "Om denna processor är aktiverad innehåller varje ``RequestContext`` variabeln ``csp_nonce``, ett säkert genererat nonce-värde som är specifikt för begäran och lämpligt för en innehållssäkerhetspolicy. Se :ref:`användning av CSP-nonce <csp-nonce>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dba9753b3fb492b0552e899de644b455:l:sv",
+    "source": {
+      "other": "``messages`` -- A list of messages (as strings) that have been set via the :doc:`messages framework </ref/contrib/messages>`."
+    },
+    "old": {
+      "other": "``messages`` – En lista med meddelanden (som strängar) som har angetts via :doc:`meddelanderamverket </ref/contrib/messages>`."
+    },
+    "readback": {
+      "other": "``messages`` – En lista med meddelanden (som strängar) som har angetts via :doc:`meddelanderamverket </ref/contrib/messages>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9d6bc743f2f1ae6096cba3cdc992f6d3:l:sv",
+    "source": {
+      "other": "Some of these other loaders are disabled by default, but you can activate them by adding a ``'loaders'`` option to your ``DjangoTemplates`` backend in the :setting:`TEMPLATES` setting or passing a ``loaders`` argument to :class:`~django.template.Engine`. ``loaders`` should be a list of strings or tuples, where each represents a template loader class. Here are the template loaders that come with Django:"
+    },
+    "old": {
+      "other": "Vissa andra inläsare är avaktiverade som standard. Du kan aktivera dem genom att lägga till alternativet ``'loaders'`` i bakänden ``DjangoTemplates`` i inställningen :setting:`TEMPLATES` eller skicka argumentet ``loaders`` till :class:`~django.template.Engine`. Värdet ska vara en lista med strängar eller tupler som anger mallinläsarklasser. Django har följande mallinläsare:"
+    },
+    "readback": {
+      "other": "Vissa andra inläsare är avaktiverade som standard. Du kan aktivera dem genom att lägga till alternativet ``'loaders'`` i serverdelen ``DjangoTemplates`` i inställningen :setting:`TEMPLATES` eller skicka argumentet ``loaders`` till :class:`~django.template.Engine`. Värdet ska vara en lista med strängar eller tupler som var och en anger en mallinläsarklass. Django har följande mallinläsare:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:56c13cd676bafbfb16ff1ba4598cbfdb:l:sv",
+    "source": {
+      "other": "You can also override ``'DIRS'`` and specify specific directories for a particular filesystem loader::"
+    },
+    "old": {
+      "other": "Du kan också åsidosätta ``'DIRS'`` och ange specifika kataloger för en viss filsystemladdare::"
+    },
+    "readback": {
+      "other": "Du kan också åsidosätta ``'DIRS'`` och ange särskilda kataloger för en viss filsysteminläsare::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:21d97551d14e09aace3578139cb5bcdb:l:sv",
+    "source": {
+      "other": "This means you can store templates with your individual apps. This also helps to distribute Django apps with default templates."
+    },
+    "old": {
+      "other": "Detta innebär att du kan lagra mallar med dina enskilda appar. Detta hjälper också till att distribuera Django-appar med standardmallar."
+    },
+    "readback": {
+      "other": "Det innebär att du kan lagra mallar tillsammans med respektive app. Det gör det också lättare att distribuera Django-appar med standardmallar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3d638c730cbeb8c1075e9885d1b79d1d:l:sv",
+    "source": {
+      "other": "Note that the loader performs an optimization when it first runs: it caches a list of which :setting:`INSTALLED_APPS` packages have a ``templates`` subdirectory."
+    },
+    "old": {
+      "other": "Observera att inläsaren optimerar arbetet vid första körningen genom att cacha en lista över vilka :setting:`INSTALLED_APPS`-paket som har en underkatalog med namnet ``templates``."
+    },
+    "readback": {
+      "other": "Observera att inläsaren optimerar arbetet vid första körningen genom att cacha en lista över vilka :setting:`INSTALLED_APPS`-paket som har en underkatalog med namnet ``templates``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:424db4dd1c25a5244d7ca579555cf0cb:l:sv",
+    "source": {
+      "other": "This loader is automatically enabled if :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` isn't specified."
+    },
+    "old": {
+      "other": "Den här laddaren aktiveras automatiskt om :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` inte har angetts."
+    },
+    "readback": {
+      "other": "Den här inläsaren aktiveras automatiskt om :setting:`OPTIONS['loaders'] <TEMPLATES-OPTIONS>` inte har angetts."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:63f191a160b29e52eb27aeb011506231:l:sv",
+    "source": {
+      "other": "You can manually specify template caching with some custom template loaders using settings like this::"
+    },
+    "old": {
+      "other": "Du kan manuellt ange cachning av mallar med vissa anpassade mallladdare med inställningar som denna::"
+    },
+    "readback": {
+      "other": "Du kan manuellt ange cachning av mallar med anpassade mallinläsare med inställningar som dessa::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:471d88a41055a0bc7e745f90bf533edb:l:sv",
+    "source": {
+      "other": "All of the built-in Django template tags are safe to use with the cached loader, but if you're using custom template tags that come from third party packages, or that you wrote yourself, you should ensure that the ``Node`` implementation for each tag is thread-safe. For more information, see :ref:`template tag thread safety considerations <template_tag_thread_safety>`."
+    },
+    "old": {
+      "other": "Alla de inbyggda Django-malltaggarna är säkra att använda med den cachade laddaren, men om du använder anpassade malltaggar som kommer från tredjepartspaket, eller som du skrev själv, bör du se till att ``Node``-implementeringen för varje tagg är trådsäker. För mer information, se :ref:`överväganden om trådsäkerhet för malltaggar <template_tag_thread_safety>`."
+    },
+    "readback": {
+      "other": "Alla inbyggda malltaggar i Django kan användas säkert med den cachade inläsaren. Om du använder anpassade malltaggar från tredjepartspaket eller som du själv har skrivit bör du se till att varje taggs ``Node``-implementering är trådsäker. Se :ref:`överväganden om trådsäkerhet för malltaggar <template_tag_thread_safety>` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3283abf11471d9418c3e357ce9752c97:l:sv",
+    "source": {
+      "other": "This loader is disabled by default."
+    },
+    "old": {
+      "other": "Denna laddare är avaktiverad som standard."
+    },
+    "readback": {
+      "other": "Den här inläsaren är avaktiverad som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee0a3f05b1163fd4979618f267f63975:l:sv",
+    "source": {
+      "other": "For example, the filesystem loader may receive ``'index.html'`` as a ``template_name`` argument. This method would yield origins for the full path of ``index.html`` as it appears in each template directory the loader looks at."
+    },
+    "old": {
+      "other": "Filsystemets inläsare kan till exempel få ``'index.html'`` som argumentet ``template_name``. Metoden skulle då ge en ursprungsinstans för den fullständiga sökvägen till ``index.html`` i varje mallkatalog som inläsaren söker i."
+    },
+    "readback": {
+      "other": "Filsystemets inläsare kan till exempel få ``'index.html'`` som argumentet ``template_name``. Metoden skulle då ge ett ursprungsobjekt för den fullständiga sökvägen till ``index.html`` i varje mallkatalog som inläsaren söker i."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:99a47fda289924c5f0eb87493a849447:l:sv",
+    "source": {
+      "other": "The optional ``skip`` argument is a list of origins to ignore when extending templates. This allow templates to extend other templates of the same name. It also used to avoid recursion errors."
+    },
+    "old": {
+      "other": "Det valfria argumentet ``skip`` är en lista över ursprung som ska ignoreras när mallar utökas. Detta gör det möjligt för mallar att utöka andra mallar med samma namn. Det används också för att undvika rekursionsfel."
+    },
+    "readback": {
+      "other": "Det valfria argumentet ``skip`` är en lista över ursprung som ska ignoreras när mallar utökas. Detta gör det möjligt för mallar att utöka andra mallar med samma namn. Det används också för att undvika rekursionsfel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7cbd6b39af8dd831488104960422f581:l:sv",
+    "source": {
+      "other": "This document describes Django's built-in template tags and filters. It is recommended that you use the :doc:`automatic documentation </ref/contrib/admin/admindocs>`, if available, as this will also include documentation for any custom tags or filters installed."
+    },
+    "old": {
+      "other": "Detta dokument beskriver Djangos inbyggda malltaggar och filter. Det rekommenderas att du använder :doc:`automatisk dokumentation </ref/contrib/admin/admindocs>`, om tillgängligt, eftersom detta också kommer att innehålla dokumentation för eventuella anpassade taggar eller filter som installerats."
+    },
+    "readback": {
+      "other": "Detta dokument beskriver Djangos inbyggda malltaggar och filter. Vi rekommenderar att du använder :doc:`automatisk dokumentation </ref/contrib/admin/admindocs>` om den finns tillgänglig, eftersom den även innehåller dokumentation för eventuella installerade anpassade taggar eller filter."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ded13d8819a2b0116b166373b4badfb1:l:sv",
+    "source": {
+      "other": "The above code will output the joined elements of ``my_list`` unescaped. This is because the filter chaining sequence executes first :tfilter:`join` on ``my_list`` (without applying escaping to each item since ``autoescape`` is ``off``), marking the result as safe. Subsequently, this safe result will be fed to :tfilter:`escape` filter, which does not apply a second round of escaping."
+    },
+    "old": {
+      "other": "Koden ovan skriver ut de sammanfogade elementen i ``my_list`` utan escapning. Filterkedjan kör först :tfilter:`join` på ``my_list`` utan att escapa varje element, eftersom ``autoescape`` är ``off``. Resultatet markeras som säkert och skickas sedan till filtret :tfilter:`escape`, som därför inte escaper en gång till."
+    },
+    "readback": {
+      "other": "Koden ovan skriver ut de sammanfogade elementen i ``my_list`` utan escapning. Filterkedjan kör först :tfilter:`join` på ``my_list`` utan att escapa varje element, eftersom ``autoescape`` är ``off``. Resultatet markeras som säkert och skickas sedan till filtret :tfilter:`escape`, som därför inte utför någon andra escapning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e45dd0ee4c50fd94dfd1c1565a5914ec:l:sv",
+    "source": {
+      "other": "This tag is used for CSRF protection, as described in the documentation for :doc:`Cross Site Request Forgeries </ref/csrf>`."
+    },
+    "old": {
+      "other": "Den här taggen används för CSRF-skydd, enligt beskrivningen i dokumentationen för :doc:`Cross Site Request Forgeries </ref/csrf>`."
+    },
+    "readback": {
+      "other": "Den här taggen används för CSRF-skydd enligt beskrivningen i dokumentationen för :doc:`förfalskade förfrågningar mellan webbplatser </ref/csrf>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6c2d1bb4748f0e535f30bc825cccf7a7:l:sv",
+    "source": {
+      "other": "When called without arguments, renders a ``nonce=\"<value>\"`` HTML attribute when the :func:`~django.template.context_processors.csp` context processor is configured, and an empty string otherwise. Use it in ``<script>`` or ``<link>`` elements to allow them under a nonce-based Content Security Policy:"
+    },
+    "old": {
+      "other": "När den anropas utan argument återges ett HTML-attribut ``nonce=\"<value>\"`` när kontextprocessorn :func:`~django.template.context_processors.csp` är konfigurerad, och annars en tom sträng. Använd den i element av typen ``<script>`` eller ``<link>`` för att tillåta dem under en nonce-baserad Content Security Policy:"
+    },
+    "readback": {
+      "other": "När den anropas utan argument återger den ett HTML-attribut ``nonce=\"<value>\"`` om kontextprocessorn :func:`~django.template.context_processors.csp` är konfigurerad, och annars en tom sträng. Använd den i element av typen ``<script>`` eller ``<link>`` för att tillåta dem enligt en nonce-baserad innehållssäkerhetspolicy:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f8ebf159f58c0fa51404b36fe6cca125:l:sv",
+    "source": {
+      "other": "When called with a :class:`~django.forms.Media` object as the argument, renders its assets with the CSP nonce applied to each ``<script>`` and ``<link>`` element:"
+    },
+    "old": {
+      "other": "När den anropas med ett :class:`~django.forms.Media`-objekt som argument återges dess resurser med CSP-nonce tillämpat på varje element av typen ``<script>`` och ``<link>``:"
+    },
+    "readback": {
+      "other": "När den anropas med ett :class:`~django.forms.Media`-objekt som argument återger den objektets resurser med CSP-nonce tillämpat på varje element av typen ``<script>`` och ``<link>``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e1153bd0be1ae958f8b0b8a30467c39d:l:sv",
+    "source": {
+      "other": "Variables included in the cycle will be escaped. You can disable auto-escaping with:"
+    },
+    "old": {
+      "other": "Variabler som ingår i cykeln kommer att escape-kodas. Du kan inaktivera automatisk escape-kodning med:"
+    },
+    "readback": {
+      "other": "Variabler som ingår i cykeln escapas. Du kan inaktivera automatisk escapning med:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95383aeb551748081a89b5af7fb2c113:l:sv",
+    "source": {
+      "other": "This will output a list of ``<tr>`` elements with ``class`` alternating between ``row1`` and ``row2``. The subtemplate will have access to ``rowcolors`` in its context and the value will match the class of the ``<tr>`` that encloses it. If the ``silent`` keyword were to be omitted, ``row1`` and ``row2`` would be emitted as normal text, outside the ``<tr>`` element."
+    },
+    "old": {
+      "other": "Detta ger en lista med ``<tr>`` element med ``class`` alternerande mellan ``row1`` och ``row2``. Undermallen kommer att ha tillgång till ``rowcolors`` i sitt sammanhang och värdet kommer att matcha klassen på ``<tr>`` som omsluter den. Om nyckelordet ``silent`` skulle utelämnas, skulle ``row1`` och ``row2`` skickas ut som vanlig text, utanför elementet ``<tr>``."
+    },
+    "readback": {
+      "other": "Detta ger en lista med ``<tr>``-element vars ``class`` växlar mellan ``row1`` och ``row2``. Undermallen får tillgång till ``rowcolors`` i sin kontext och värdet motsvarar klassen på det omslutande ``<tr>``-elementet. Om nyckelordet ``silent`` utelämnas skrivs ``row1`` och ``row2`` ut som vanlig text utanför ``<tr>``-elementet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4be4ac915aca9314e55f4f243e77de70:l:sv",
+    "source": {
+      "other": "When the silent keyword is used on a cycle definition, the silence automatically applies to all subsequent uses of that specific cycle tag. The following template would output *nothing*, even though the second call to ``{% cycle %}`` doesn't specify ``silent``:"
+    },
+    "old": {
+      "other": "När nyckelordet silent används för en cykeldefinition, gäller tystnaden automatiskt för alla efterföljande användningar av den specifika cykeltaggen. Följande mall skulle ge ut *ingenting*, även om det andra anropet till ``{% cycle %}`` inte specificerar ``silent``:"
+    },
+    "readback": {
+      "other": "När nyckelordet ``silent`` används i en cykeldefinition gäller det automatiskt även vid all efterföljande användning av den specifika cykeltaggen. Följande mall skulle inte skriva ut *något*, trots att det andra anropet till ``{% cycle %}`` inte anger ``silent``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e675f2ff187da761bd3a6c1e157df0db:l:sv",
+    "source": {
+      "other": "Normally the template name is relative to the template loader's root directory. A string argument may also be a relative path starting with ``./`` or ``../``. For example, assume the following directory structure:"
+    },
+    "old": {
+      "other": "Normalt är mallnamnet relativt till mallinläsningsprogrammets rotkatalog. Ett strängargument kan också vara en relativ sökväg som börjar med ``./`` eller ``../``. Anta t.ex. följande katalogstruktur:"
+    },
+    "readback": {
+      "other": "Normalt är mallnamnet relativt till mallinläsarens rotkatalog. Ett strängargument kan också vara en relativ sökväg som börjar med ``./`` eller ``../``. Anta till exempel följande katalogstruktur:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:338ecd7f368296d494f5129b546c4dd8:l:sv",
+    "source": {
+      "other": "Filters the contents of the block through one or more filters. Multiple filters can be specified with pipes and filters can have arguments, just as in variable syntax."
+    },
+    "old": {
+      "other": "Filtrerar innehållet i blocket genom ett eller flera filter. Flera filter kan anges med pipes och filter kan ha argument, precis som i variabelsyntaxen."
+    },
+    "readback": {
+      "other": "Filtrerar innehållet i blocket genom ett eller flera filter. Flera filter kan anges med rör, och filter kan ha argument precis som i variabelsyntaxen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6faa5a275726877f02abbc2f7dd679ef:l:sv",
+    "source": {
+      "other": "The :tfilter:`escape` and :tfilter:`safe` filters are not acceptable arguments. Instead, use the :ttag:`autoescape` tag to manage autoescaping for blocks of template code."
+    },
+    "old": {
+      "other": "Filtren :tfilter:`escape` och :tfilter:`safe` är inte acceptabla argument. Använd istället taggen :ttag:`autoescape` för att hantera autoescaping för block av mallkod."
+    },
+    "readback": {
+      "other": "Filtren :tfilter:`escape` och :tfilter:`safe` kan inte användas som argument. Använd i stället taggen :ttag:`autoescape` för att styra automatisk escapning av block med mallkod."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ac787289a26c9c5396eb9cb1de2e6fa3:l:sv",
+    "source": {
+      "other": "This tag auto-escapes variable values. You can disable auto-escaping with:"
+    },
+    "old": {
+      "other": "Taggen escaper automatiskt variabelvärden. Du kan avaktivera automatisk escapning med:"
+    },
+    "readback": {
+      "other": "Taggen escapar automatiskt variabelvärden. Du kan avaktivera automatisk escapning med:"
+    }
   }
 ]
