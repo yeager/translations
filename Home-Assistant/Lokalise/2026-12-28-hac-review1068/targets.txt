@@ -1,0 +1,24 @@
+Bluetooth-adaptern **{adapter}** ({model}) fungerar i begränsat läge eftersom din container saknar behörigheterna `NET_ADMIN` och `NET_RAW`.
+
+Utan dessa behörigheter:
+- Kan adaptrarna inte återställas automatiskt när de slutar svara
+- Det går inte att ställa in anslutningsparametrar eller köra hanteringskommandon, vilket gör anslutningarna långsammare
+- Råa annonseringsdata saknas, vilket gör att enhetsuppdateringar blir mindre tillförlitliga
+- Vissa sensorer kan sluta uppdateras i allt från några minuter till flera timmar
+
+Följ anvisningarna i vår dokumentation för att lägga till de nödvändiga behörigheterna:
+[Bluetooth-behörigheter för Docker]({docs_url})
+
+När du har lagt till dessa behörigheter måste du starta om din Home Assistant-container för att ändringarna ska träda i kraft.
+Anslutningen används redan med andra anslutningsinställningar. Alla enheter på samma linje måste använda samma ramformat och anslutningsinställningar. På en seriell port använder den här gatewayen alltid 8 databitar, ingen paritet och 2 stoppbitar.
+En Intesis-gateway kommunicerar via Modbus RTU över RS-485.
+
+Du kan ansluta till den via en seriell port som dess RS-485-anslutningar är kopplade till. Det kan även vara en port som delas över nätverket via en seriell proxy. Du kan också ansluta via en brygga som använder Modbus TCP.
+Platsens konfiguration har ändrats (har platsen tagits bort eller har delningen upphört?). Ladda om integrationen
+Zigbee-adaptern är för närvarande i ett felaktigt läge: {firmware_type}.
+
+Enheten kan ha fast programvara för Thread eller multiprotokoll installerad, eller ha fastnat i starthanteraren. Prova att koppla bort adaptern en stund för att lösa problemet.
+
+Om problemet kvarstår och du behöver installera fast programvara för Zigbee:
+ - Gå till Inställningar > System > Hårdvara, välj enheten och välj Konfigurera.
+ - Välj ”Använd som Zigbee-adapter” eller ”Migrera Zigbee till en ny adapter”, beroende på vilket alternativ som visas, och följ anvisningarna.
