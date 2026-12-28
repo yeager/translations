@@ -29,7 +29,7 @@ settings-network-link-unplugged = Ingen kabel ansluten
 ## Network: Wi‑Fi security types
 
 settings-network-security-open = Ingen
-settings-network-security-owe = Förbättrat öppet
+settings-network-security-owe = Förbättrat öppet nätverk
 settings-network-security-wep = WEP
 settings-network-security-psk = WPA2-Personal
 settings-network-security-sae = WPA3-Personal
