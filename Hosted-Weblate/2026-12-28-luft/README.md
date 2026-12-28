@@ -1,5 +1,9 @@
 # Luft – svenska
 
-Fyra strängar i Network Sign-In översattes och sparades i [Babblebird](https://babblebird.dev/p/lantharos/luft/sv/network-sign-in). De svenska värdena verifierades i listan efter varje sparning. Källfilen anges i gränssnittet som apps/system/signin/locales/en/signin.ftl.
+Källkod [Lantharos/Luft](https://github.com/Lantharos/Luft), revision a5981628ad0d22f69dc07c21697a50172cb31b70.
 
-Kontrollerna körs lokalt med check.py från arbetskatalogen. Resultaten finns i qa/. Terminologikontrollen använder arbetskatalogens Lufts lokala ordlista. Matchningar i Swedish FOSS Terminology finns i terminology-matches.tsv och behöver bedömas i sammanhanget. Övriga områden är ännu inte granskade eller översatta.
+Network Sign-In har fyra översättningar sparade och verifierade i Babblebird. Terminal har 69 manuellt översatta Fluent-poster i reviewed/. De är lokala och har ännu inte sparats i Babblebird. Övriga områden återstår.
+
+terminal.tsv och terminal-desktop.tsv innehåller radgranskningen. build-terminal.py bygger filerna från original/. check-fluent.py kontrollerar syntax, nycklar, variabler, termer, attribut och pluralgrenar och kör l10n-lint, msgfmt, svlang och hunspell. Swedish FOSS Terminology-matchningar finns i terminology-matches.tsv. Lufts egen svenska ordlista och stilguide används som främsta referens. Svlang kan ge utslag för korta etiketter och namn. Rapporternas gzip-filer finns i qa/terminal/.
+
+Originalfilerna kommer från källkoden. Kommentarerna i Fluent-filerna är kvar på engelska.
