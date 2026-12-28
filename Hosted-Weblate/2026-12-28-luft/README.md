@@ -163,3 +163,5 @@ Meet Lufts skrivbordsgränssnitt med 217 poster jämfördes med engelskan. Bland
 Inställningars skrivbordsgränssnitt med 218 poster jämfördes med engelskan. Kortkommandon, ljudfiler och pekarteman förtydligades.
 
 Webbgränssnittets 69 poster och organisationsvyns 76 poster jämfördes med engelskan. Bakgrundsbild och återställning av kiosken förtydligades.
+
+Säsongsposten part med beskrivning sparades i Babblebird. Efter omladdning var listan över återstående säsongsposter tom.
