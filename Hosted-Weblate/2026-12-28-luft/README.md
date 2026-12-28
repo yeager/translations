@@ -301,3 +301,9 @@ Organisationens fil- och policyfel har jämförts rad för rad. Se qa/manual-rev
 Windows-relaterade systemaviseringar har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Nedladdningens återstående kontrollsummetexter har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Granskade Meet Lufts storleksändring och uppdateringstexter. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Granskade versionskontroller för Meet Luft. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Granskade återställningsnyckelns skriv- och spartexter för installationsskrivbordet. Se qa/manual-review.tsv. Ändringarna är lokala.
