@@ -274,7 +274,7 @@ disks-clean-trash-description = Allt i den, { $size }, raderas permanent.
 disks-clean-trash-action = Töm papperskorgen
 disks-clean-downloads = Flytta gamla hämtningar till papperskorgen?
 disks-clean-downloads-description = { $count ->
-    [one] Ett objekt i Hämtningar har inte ändrats på över 30 dagar. Det tar upp { $size }, som frigörs när papperskorgen töms.
+    [one] { $count } objekt i Hämtningar har inte ändrats på över 30 dagar. Det tar upp { $size }, som frigörs när papperskorgen töms.
    *[other] { $count } objekt i Hämtningar har inte ändrats på över 30 dagar. De tar upp { $size }, som frigörs när papperskorgen töms.
 }
 disks-clean-downloads-action = Flytta till papperskorgen
