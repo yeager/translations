@@ -1,0 +1,87 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-17 07:16+0000\n"
+"PO-Revision-Date: 2026-12-28 22:11+0000\n"
+"Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
+"Language-Team: Swedish <https://weblate.osgeo.org/projects/postgis/postgis-manual/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1\n"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Changed: 2.0.0 Inputs to this function can not be unknown -- must be "
+"geometry. Constructs such as <code>ST_AsBinary('POINT(1 2)')</code> are no "
+"longer valid and you will get an <code>n ST_AsBinary(unknown) is not unique "
+"error</code>. Code like that needs to be changed to "
+"<code>ST_AsBinary('POINT(1 2)'::geometry);</code>. If that is not possible, "
+"then install <filename>legacy.sql</filename>."
+msgstr ""
+"Ändrat: 2.0.0 Indata till den här funktionen får inte vara unknown, utan "
+"måste vara geometry. Konstruktioner som <code>ST_AsBinary('POINT(1 "
+"2)')</code> är inte längre giltiga och ger felet <code>n "
+"ST_AsBinary(unknown) is not unique error</code>. Sådan kod måste ändras till"
+" <code>ST_AsBinary('POINT(1 2)'::geometry);</code>. Om det inte är möjligt, "
+"installera <filename>legacy.sql</filename>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"2: Output coordinates in GeoSpatial GeoCoordinates. This option will throw "
+"an error if geometries are not in WGS 84 long lat (srid: 4326). This is "
+"currently the only GeoCoordinate type supported. <link "
+"xlink:href=\"http://www.web3d.org/documents/specifications/19775-1/V3.2/Part01/components/geodata.html#Specifyingaspatialreference\">Refer"
+" to X3D specs specifying a spatial reference system.</link>. Default output "
+"will be <code>GeoCoordinate geoSystem='\"GD\" \"WE\" "
+"\"longitude_first\"'</code>. If you prefer the X3D default of "
+"<code>GeoCoordinate geoSystem='\"GD\" \"WE\" \"latitude_first\"'</code> use "
+"<code>(2 + 1)</code> = <code>3</code>"
+msgstr ""
+"2: Utdata av koordinater i GeoSpatial GeoCoordinates. Detta alternativ "
+"kommer att ge ett fel om geometrierna inte är i WGS 84 long lat (srid: "
+"4326). Detta är för närvarande den enda GeoCoordinate-typen som stöds. <link"
+" "
+"xlink:href=\"http://www.web3d.org/documents/specifications/19775-1/V3.2/Part01/components/geodata.html#Specifyingaspatialreference\">Se"
+" X3D-specifikationerna som anger ett spatialt referenssystem</link>. "
+"Standardutdata kommer att vara <code>GeoCoordinate geoSystem='\"GD\" \"WE\" "
+"\"longitude_first'</code>\"'. Om du föredrar X3D-standarden "
+"<code>GeoCoordinate geoSystem='\"GD\" \"WE\" \"latitude_first\"'</code> ' "
+"använder du <code>(2 + 1)</code> = <code>3</code>"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"ST_Covers is the converse of <xref linkend=\"ST_CoveredBy\"/>. So, "
+"<code>ST_Covers(A,B) = ST_CoveredBy(B,A)</code>."
+msgstr ""
+"ST_Covers är det omvända av <xref linkend=\"ST_CoveredBy\"/>. Alltså, "
+"ST_Covers <code>ST_Covers(A,B) = ST_CoveredBy(B,A)</code>.."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<code>ST_RotateX(geomA, rotRadians)</code> is short-hand for "
+"<code>ST_Affine(geomA, 1, 0, 0, 0, cos(rotRadians), -sin(rotRadians), 0, "
+"sin(rotRadians), cos(rotRadians), 0, 0, 0)</code>."
+msgstr ""
+"<code>ST_RotateX(geomA, rotRadians)</code> ) är en kortform av "
+"<code>ST_Affine(geomA, 1, 0, 0, 0, cos(rotRadians), -sin(rotRadians), 0, "
+"sin(rotRadians), cos(rotRadians), 0, 0, 0)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<code>ST_RotateZ(geomA, rotRadians)</code> is short-hand for <code>SELECT "
+"ST_Affine(geomA, cos(rotRadians), -sin(rotRadians), 0, sin(rotRadians), "
+"cos(rotRadians), 0, 0, 0, 1, 0, 0, 0)</code>."
+msgstr ""
+"<code>ST_RotateZ(geomA, rotRadians)</code> ) är en förkortning av "
+"<code>SELECT ST_Affine(geomA, cos(rotRadians), -sin(rotRadians), 0, "
+"sin(rotRadians), cos(rotRadians), 0, 0, 0, 1, 0, 0, 0)</code>."
