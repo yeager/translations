@@ -51994,5 +51994,317 @@
     "readback": {
       "other": "En meddelandefil är en ren textfil för ett enskilt språk. Den innehåller alla tillgängliga :term:`översättningssträngar <translation string>` och anger hur de ska uttryckas på språket. Meddelandefiler har filnamnstillägget ``.po``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6c7166eeb2336c291ecf0a08a60a8fb3:l:sv",
+    "source": {
+      "other": "When support for time zones is enabled, Django stores datetime information in UTC in the database, uses time-zone-aware datetime objects internally, and converts them to the end user's time zone in forms. Templates will use the :ref:`default time zone <default-current-time-zone>`, but this can be updated to the end user's time zone through the use of :ref:`filters and tags <time-zones-in-templates>`."
+    },
+    "old": {
+      "other": "När tidszonstöd är aktiverat lagrar Django datum- och tidsuppgifter i databasen i UTC, använder tidszonsmedvetna datum- och tidsobjekt internt och konverterar dem till slutanvändarens tidszon i formulär. Mallar använder :ref:`standardtidszonen <default-current-time-zone>`, men du kan ändra den till slutanvändarens tidszon med :ref:`filter och taggar <time-zones-in-templates>`."
+    },
+    "readback": {
+      "other": "När tidszonstöd är aktiverat lagrar Django datum och klockslag i UTC i databasen, använder tidszonsmedvetna datum- och tidsobjekt internt och konverterar dem till slutanvändarens tidszon i formulär. Mallar använder :ref:`standardtidszonen <default-current-time-zone>`, men du kan ändra den till slutanvändarens tidszon med :ref:`filter och taggar <time-zones-in-templates>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a688f93cb6a8fc137a6d5a20df17b377:l:sv",
+    "source": {
+      "other": "Python's :class:`datetime.datetime` objects have a ``tzinfo`` attribute that can be used to store time zone information, represented as an instance of a subclass of :class:`datetime.tzinfo`. When this attribute is set and describes an offset, a datetime object is **aware**. Otherwise, it's **naive**."
+    },
+    "old": {
+      "other": "Pythons :class:`datetime.datetime`-objekt har ett ``tzinfo``-attribut som kan användas för att lagra tidszoninformation, representerad som en instans av en underklass av :class:`datetime.tzinfo`. När detta attribut är inställt och beskriver en förskjutning, är ett datetime-objekt **medvetet**. Annars är det **naive**."
+    },
+    "readback": {
+      "other": "Pythons :class:`datetime.datetime`-objekt har ett ``tzinfo``-attribut som kan lagra tidszonsinformation i form av en instans av en underklass till :class:`datetime.tzinfo`. När attributet är inställt och anger en tidsförskjutning är datum- och tidsobjektet **tidszonsmedvetet**. Annars är det **tidszonsnaivt**."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:555773541e5b0237de57cf8c176f7427:l:sv",
+    "source": {
+      "other": "Unfortunately, during DST transitions, some datetimes don't exist or are ambiguous. That's why you should always create aware datetime objects when time zone support is enabled. (See the :mod:`Using ZoneInfo section of the zoneinfo docs <zoneinfo>` for examples using the ``fold`` attribute to specify the offset that should apply to a datetime during a DST transition.)"
+    },
+    "old": {
+      "other": "Under DST-övergångar finns det tyvärr vissa datatider som inte existerar eller som är tvetydiga. Det är därför du alltid bör skapa medvetna datetime-objekt när stöd för tidszoner är aktiverat. (Se :mod:`Using ZoneInfo section of the zoneinfo docs <zoneinfo>` för exempel på användning av attributet ``fold`` för att ange den förskjutning som ska gälla för en datatid under en övergång till sommartid)"
+    },
+    "readback": {
+      "other": "Vid övergångar till eller från sommartid finns det tyvärr datum och klockslag som inte förekommer eller som är tvetydiga. Därför bör du alltid skapa tidszonsmedvetna datum- och tidsobjekt när tidszonstöd är aktiverat. (Se :mod:`Using ZoneInfo section of the zoneinfo docs <zoneinfo>` för exempel på hur attributet ``fold`` används för att ange vilken tidsförskjutning som ska gälla vid en sådan övergång.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9795babfdb8b98502c207312acc5eadf:l:sv",
+    "source": {
+      "other": "In practice, this is rarely an issue. Django gives you aware datetime objects in the models and forms, and most often, new datetime objects are created from existing ones through :class:`~datetime.timedelta` arithmetic. The only datetime that's often created in application code is the current time, and :func:`timezone.now() <django.utils.timezone.now>` automatically does the right thing."
+    },
+    "old": {
+      "other": "I praktiken är detta sällan ett problem. Django ger dig medvetna datetime-objekt i modellerna och formulären, och oftast skapas nya datetime-objekt från befintliga genom :class:`~datetime.timedelta`-aritmetik. Den enda datatid som ofta skapas i appkoden är den aktuella tiden, och :func:`timezone.now() <django.utils.timezone.now>` gör automatiskt rätt sak."
+    },
+    "readback": {
+      "other": "I praktiken är detta sällan ett problem. Django ger dig tidszonsmedvetna datum- och tidsobjekt i modellerna och formulären, och oftast skapas nya objekt från befintliga genom beräkningar med :class:`~datetime.timedelta`. Det enda datum- och tidsvärde som ofta skapas i appkoden är den aktuella tiden, och :func:`timezone.now() <django.utils.timezone.now>` gör automatiskt rätt sak."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fbaea27da1cd9013d4c2c5099bf3bb23:l:sv",
+    "source": {
+      "other": "When :setting:`USE_TZ` is ``True``, this is useful to preserve backwards-compatibility with applications that still rely on local time. However, :ref:`as explained above <naive-datetime-objects>`, this isn't entirely reliable, and you should always work with aware datetimes in UTC in your own code. For instance, use :meth:`~datetime.datetime.fromtimestamp` and set the ``tz`` parameter to :obj:`datetime.UTC`."
+    },
+    "old": {
+      "other": "När :setting:`USE_TZ` är ``True`` är detta användbart för att bevara bakåtkompatibilitet med appar som fortfarande förlitar sig på lokal tid. Som :ref:`förklaras ovan <naive-datetime-objects>` är detta dock inte helt tillförlitligt, och du bör alltid arbeta med medvetna datetime-värden i UTC i din egen kod. Använd till exempel :meth:`~datetime.datetime.fromtimestamp` och ange parametern ``tz`` till :obj:`datetime.UTC`."
+    },
+    "readback": {
+      "other": "När :setting:`USE_TZ` är ``True`` är detta användbart för att bevara bakåtkompatibiliteten med appar som fortfarande förlitar sig på lokal tid. Som :ref:`förklaras ovan <naive-datetime-objects>` är detta dock inte helt tillförlitligt, och du bör alltid arbeta med tidszonsmedvetna datum- och tidsvärden i UTC i din egen kod. Använd till exempel :meth:`~datetime.datetime.fromtimestamp` och ange parametern ``tz`` till :obj:`datetime.UTC`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1670c2b9266dd24fa4617952c70daf22:l:sv",
+    "source": {
+      "other": "Most websites that care about time zones ask users in which time zone they live and store this information in the user's profile. For anonymous users, they use the time zone of their primary audience or UTC. :func:`zoneinfo.available_timezones` provides a set of available timezones that you can use to build a map from likely locations to time zones."
+    },
+    "old": {
+      "other": "De flesta webbplatser som tar hänsyn till tidszoner frågar användarna var de bor och sparar uppgiften i användarprofilen. För anonyma användare används tidszonen för den huvudsakliga målgruppen eller UTC. :func:`zoneinfo.available_timezones` returnerar en mängd tillgängliga tidszoner som du kan använda för att koppla sannolika platser till tidszoner."
+    },
+    "readback": {
+      "other": "De flesta webbplatser som tar hänsyn till tidszoner frågar användarna vilken tidszon de bor i och sparar uppgiften i användarprofilen. För anonyma användare används tidszonen för den huvudsakliga målgruppen eller UTC. :func:`zoneinfo.available_timezones` returnerar en mängd tillgängliga tidszoner som du kan använda för att koppla sannolika platser till tidszoner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cc6ab24e2f1cad56416ab70435498f31:l:sv",
+    "source": {
+      "other": "Maybe. You're better protected from DST-related bugs, but you can still shoot yourself in the foot by carelessly turning naive datetimes into aware datetimes, and vice-versa."
+    },
+    "old": {
+      "other": "Ja, kanske det. Du är bättre skyddad från DST-relaterade buggar, men du kan fortfarande skjuta dig själv i foten genom att slarvigt förvandla naiva datatider till medvetna datatider och vice versa."
+    },
+    "readback": {
+      "other": "Kanske. Du är bättre skyddad mot fel som rör sommartid, men du kan fortfarande skjuta dig själv i foten om du slarvigt omvandlar tidszonsnaiva datum- och tidsobjekt till tidszonsmedvetna eller tvärtom."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c355701265a481f5b4fb9917c776880e:l:sv",
+    "source": {
+      "other": "If your application connects to other systems -- for instance, if it queries a web service -- make sure datetimes are properly specified. To transmit datetimes safely, their representation should include the UTC offset, or their values should be in UTC (or both!)."
+    },
+    "old": {
+      "other": "Om din app ansluter till andra system - t.ex. om den frågar en webbtjänst - måste du se till att datatiderna är korrekt angivna. För att överföra datatider på ett säkert sätt bör deras representation inkludera UTC-offset, eller så bör deras värden vara i UTC (eller båda!)."
+    },
+    "readback": {
+      "other": "Om din app ansluter till andra system, till exempel genom att fråga en webbtjänst, måste du se till att datum och klockslag är korrekt angivna. För att överföra dem säkert bör representationen innehålla UTC-förskjutningen eller värdena anges i UTC, eller båda delarna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5541c5d3bcdc34eb462d1e1108a5b16d:l:sv",
+    "source": {
+      "other": "**How do I interact with a database that stores datetimes in local time?**"
+    },
+    "old": {
+      "other": "**Hur ansluter jag till en databas som lagrar datum och klockslag i lokal tid?**"
+    },
+    "readback": {
+      "other": "**Hur arbetar jag med en databas som lagrar datum och klockslag i lokal tid?**"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:54f64e0a24df3d84d00e2d8877f086fc:l:sv",
+    "source": {
+      "other": "**My application crashes with** ``TypeError: can't compare offset-naive`` ``and offset-aware datetimes`` **-- what's wrong?**"
+    },
+    "old": {
+      "other": "**Programmet kraschar med** ``TypeError: can't compare offset-naive`` ``and offset-aware datetimes`` **. Vad är fel?**"
+    },
+    "readback": {
+      "other": "**Programmet kraschar med** ``TypeError: can't compare offset-naive`` ``and offset-aware datetimes`` **– vad är fel?**"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:09f1ce01a73463e4ee50e4a012121279:l:sv",
+    "source": {
+      "other": "If you're writing a pluggable application that's expected to work independently of the value of :setting:`USE_TZ`, you may find :func:`django.utils.timezone.now` useful. This function returns the current date and time as a naive datetime when ``USE_TZ = False`` and as an aware datetime when ``USE_TZ = True``. You can add or subtract :class:`datetime.timedelta` as needed."
+    },
+    "old": {
+      "other": "Om du skriver en pluggbar app som förväntas fungera oberoende av värdet på :setting:`USE_TZ`, kan du tycka att :func:`django.utils.timezone.now` är användbar. Denna funktion returnerar aktuellt datum och tid som en naiv datatid när ``USE_TZ = False`` och som en medveten datatid när ``USE_TZ = True``. Du kan lägga till eller dra ifrån :class:`datetime.timedelta` efter behov."
+    },
+    "readback": {
+      "other": "Om du skriver en insticksbar app som ska fungera oberoende av värdet på :setting:`USE_TZ` kan du ha nytta av :func:`django.utils.timezone.now`. Funktionen returnerar aktuellt datum och klockslag som ett tidszonsnaivt objekt när ``USE_TZ = False`` och som ett tidszonsmedvetet objekt när ``USE_TZ = True``. Du kan vid behov addera eller subtrahera :class:`datetime.timedelta`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b5b104c966b7f3218f964a772b5e899b:l:sv",
+    "source": {
+      "other": "``now.date()`` **is yesterday! (or tomorrow)**"
+    },
+    "old": {
+      "other": "``now.date()`` **är gårdagen! (eller morgondagen)**"
+    },
+    "readback": {
+      "other": "``now.date()`` **är gårdagens datum! (eller morgondagens)**"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2f65c5400f670d2352016d0c39b38f3f:l:sv",
+    "source": {
+      "other": "**I get an error** \"``Are time zone definitions for your database installed?``\""
+    },
+    "old": {
+      "other": "**Jag får felet** ”``Are time zone definitions for your database installed?``”"
+    },
+    "readback": {
+      "other": "**Jag får felet** ”``Are time zone definitions for your database installed?``”"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1fb5532a2595129f4ddbb2a9943163b1:l:sv",
+    "source": {
+      "other": "Furthermore, Python knows how to compare aware datetimes, taking into account UTC offsets when necessary. It's much easier (and possibly faster) to write all your model and view code in UTC. So, in most circumstances, the datetime in UTC returned by :func:`django.utils.timezone.now` will be sufficient."
+    },
+    "old": {
+      "other": "Python kan dessutom jämföra tidszonsmedvetna datum- och tidsobjekt och vid behov ta hänsyn till UTC-förskjutningar. Det är mycket enklare, och kan även gå snabbare, att skriva modell- och vykod helt i UTC. Därför räcker det i de flesta fall med UTC-värdet som :func:`django.utils.timezone.now` returnerar."
+    },
+    "readback": {
+      "other": "Python kan dessutom jämföra tidszonsmedvetna datum- och tidsobjekt och vid behov ta hänsyn till UTC-förskjutningar. Det är mycket enklare, och kan även gå snabbare, att skriva modell- och vykod helt i UTC. Därför räcker det i de flesta fall med UTC-värdet som :func:`django.utils.timezone.now` returnerar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3fcd302799b06e9b9a4751f2dc342e79:l:sv",
+    "source": {
+      "other": "In order to make a Django project translatable, you have to add a minimal number of hooks to your Python code and templates. These hooks are called :term:`translation strings <translation string>`. They tell Django: \"This text should be translated into the end user's language, if a translation for this text is available in that language.\" It's your responsibility to mark translatable strings; the system can only translate strings it knows about."
+    },
+    "old": {
+      "other": "Om du vill göra ett Django-projekt översättningsbart måste du lägga till ett fåtal krokar i Python-koden och mallarna. Dessa kallas :term:`översättningssträngar <translation string>`. De talar om för Django: ”Översätt den här texten till slutanvändarens språk om det finns en översättning.” Du ansvarar för att markera strängar som ska översättas. Systemet kan bara översätta strängar som det känner till."
+    },
+    "readback": {
+      "other": "Om du vill göra ett Django-projekt översättningsbart måste du lägga till ett fåtal markeringar i Python-koden och mallarna. Dessa kallas :term:`översättningssträngar <translation string>`. De talar om för Django: ”Översätt den här texten till slutanvändarens språk om det finns en översättning.” Du ansvarar för att markera strängar som ska översättas. Systemet kan bara översätta strängar som det känner till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2b714050a35089bb34784621e8edac7f:l:sv",
+    "source": {
+      "other": "Django's internationalization hooks are on by default, and that means there's a bit of i18n-related overhead in certain places of the framework. If you don't use internationalization, you should take the two seconds to set :setting:`USE_I18N = False <USE_I18N>` in your settings file. Then Django will make some optimizations so as not to load the internationalization machinery."
+    },
+    "old": {
+      "other": "Djangos krokar för internationalisering är aktiverade som standard. Det medför en viss belastning på några ställen i ramverket. Om du inte använder internationalisering kan du snabbt ange :setting:`USE_I18N = False <USE_I18N>` i inställningsfilen. Då optimerar Django bort inläsningen av internationaliseringsfunktionerna."
+    },
+    "readback": {
+      "other": "Djangos funktioner för internationalisering är aktiverade som standard. Det medför en viss belastning på några ställen i ramverket. Om du inte använder internationalisering kan du ange :setting:`USE_I18N = False <USE_I18N>` i inställningsfilen. Då kan Django undvika att läsa in internationaliseringsfunktionerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:5b49324c8390c6dd140dad43cde6a15b:l:sv",
+    "source": {
+      "other": "This also works in templates. See :ref:`translator-comments-in-templates` for more details."
+    },
+    "old": {
+      "other": "Detta fungerar även i mallar. Mer information finns i :ref:`översättarkommentarer i mallar <translator-comments-in-templates>`."
+    },
+    "readback": {
+      "other": "Detta fungerar även i mallar. Mer information finns i :ref:`translator-comments-in-templates`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e0d91cd1b491c2a253aea1bdf5e66187:l:sv",
+    "source": {
+      "other": "This function is useful when you need your Django application to be localizable to languages where the number and complexity of `plural forms <https://www.gnu.org/software/gettext/manual/gettext.html#Plural-forms>`_ is greater than the two forms used in English ('object' for the singular and 'objects' for all the cases where ``count`` is different from one, irrespective of its value.)"
+    },
+    "old": {
+      "other": "Den här funktionen är användbar när du vill att din Django-app ska kunna lokaliseras till språk där antalet och komplexiteten i pluralformerna <https://www.gnu.org/software/gettext/manual/gettext.html#Plural-forms>`_ är större än de två former som används på engelska (\"object\" för singular och \"objects\" för alla fall där \"count\" skiljer sig från ett, oavsett dess värde)"
+    },
+    "readback": {
+      "other": "Den här funktionen är användbar när din Django-app ska kunna lokaliseras till språk där antalet och komplexiteten hos `pluralformer <https://www.gnu.org/software/gettext/manual/gettext.html#Plural-forms>`_ överstiger de två former som används på engelska (”object” i singular och ”objects” i alla fall där ``count`` skiljer sig från ett, oavsett värdet)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a23b1d88ab7f1c50d942a5de9161fbf8:l:sv",
+    "source": {
+      "other": "In this example the number of objects is passed to the translation languages as the ``count`` variable."
+    },
+    "old": {
+      "other": "I det här exemplet skickas antalet objekt till översättningsfunktionerna i variabeln ``count``."
+    },
+    "readback": {
+      "other": "I det här exemplet skickas antalet objekt till översättningsfunktionerna i variabeln ``count``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8cdc7346bb82f44c2172c272e7bdca3d:l:sv",
+    "source": {
+      "other": "Just like you would do in :attr:`~django.db.models.Options.verbose_name` you should provide a lowercase verbose name text for the relation as Django will automatically titlecase it when required."
+    },
+    "old": {
+      "other": "Precis som för :attr:`~django.db.models.Options.verbose_name` bör du ange relationens utförliga namn med gemener. Django gör automatiskt om det till titelstil när det behövs."
+    },
+    "readback": {
+      "other": "Precis som för :attr:`~django.db.models.Options.verbose_name` bör du ange relationens beskrivande namn med gemener. Django ändrar automatiskt till titelstil när det behövs."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e455bdaaa54ef515bec7fdcffc48ee93:l:sv",
+    "source": {
+      "other": "When using lazy translation for a plural string (``n[p]gettext_lazy``), you generally don't know the ``number`` argument at the time of the string definition. Therefore, you are authorized to pass a key name instead of an integer as the ``number`` argument. Then ``number`` will be looked up in the dictionary under that key during string interpolation. Here's example::"
+    },
+    "old": {
+      "other": "När du använder lat översättning för en sträng med pluralformer (``n[p]gettext_lazy``) känner du vanligtvis inte till argumentet ``number`` när strängen definieras. Därför kan du ange ett nyckelnamn i stället för ett heltal som argument till ``number``. Vid stränginterpoleringen hämtas sedan värdet för ``number`` från ordlistan med det nyckelnamnet. Exempel::"
+    },
+    "readback": {
+      "other": "När du använder lat översättning för en sträng med pluralformer (``n[p]gettext_lazy``) känner du vanligtvis inte till argumentet ``number`` när strängen definieras. Därför kan du ange ett nyckelnamn i stället för ett heltal som argument till ``number``. Vid stränginterpoleringen hämtas sedan värdet för ``number`` från en Python-ordbok med hjälp av den nyckeln. Exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:97aa12d07b0452ca4a1ba14ef338999e:l:sv",
+    "source": {
+      "other": "The ``name``, ``name_local``, and ``name_translated`` attributes of the dictionary contain the name of the language in English, in the language itself, and in your current active language respectively. The ``bidi`` attribute is True only for bi-directional languages."
+    },
+    "old": {
+      "other": "Ordlistans attribut ``name``, ``name_local`` och ``name_translated`` innehåller språkets namn på engelska, på språket självt respektive på det aktiva språket. Attributet ``bidi`` är ``True`` endast för språk som skrivs i båda riktningarna."
+    },
+    "readback": {
+      "other": "Ordlistans attribut ``name``, ``name_local`` och ``name_translated`` innehåller språkets namn på engelska, på språket självt respektive på det aktiva språket. Attributet ``bidi`` är ``True`` endast för språk som skrivs i båda riktningarna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9b9a592668582860addf46b7fac37996:l:sv",
+    "source": {
+      "other": "Translations in :doc:`Django templates </ref/templates/language>` uses two template tags and a slightly different syntax than in Python code. To give your template access to these tags, put ``{% load i18n %}`` toward the top of your template. As with all template tags, this tag needs to be loaded in all templates which use translations, even those templates that extend from other templates which have already loaded the ``i18n`` tag."
+    },
+    "old": {
+      "other": "Översättningar i :doc:`Django templates </ref/templates/language>` använder två malltaggar och en något annorlunda syntax än i Python-kod. För att ge din mall tillgång till dessa taggar, lägg ``{% load i18n %}`` längst upp i din mall. Som med alla malltaggar måste denna tagg laddas i alla mallar som använder översättningar, även de mallar som bygger på andra mallar som redan har laddat ``i18n``-taggen."
+    },
+    "readback": {
+      "other": "Översättningar i :doc:`Django-mallar </ref/templates/language>` använder två malltaggar och en något annorlunda syntax än i Python-kod. För att ge mallen tillgång till dessa taggar placerar du ``{% load i18n %}`` nära början av den. Precis som med andra malltaggar måste du ladda taggen i alla mallar som använder översättningar, även om de ärver från andra mallar som redan har laddat ``i18n``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fb21ed21cf35ccc166b277a87797a738:l:sv",
+    "source": {
+      "other": "Translated strings will not be escaped when rendered in a template. This allows you to include HTML in translations, for example for emphasis, but potentially dangerous characters (e.g. ``\"``) will also be rendered unchanged."
+    },
+    "old": {
+      "other": "Översatta strängar HTML-kodas inte när de renderas i en mall. Du kan därför lägga in HTML i översättningar, till exempel för att betona text. Tecken som kan vara farliga, som ``\"``, återges också oförändrade."
+    },
+    "readback": {
+      "other": "Översatta strängar maskeras inte när de renderas i en mall. Du kan därför lägga in HTML i översättningar, till exempel för att betona text, men även potentiellt farliga tecken, som ``\"``, återges oförändrade."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fe89fa741d640fefe860cb50e39fc377:l:sv",
+    "source": {
+      "other": "Internally, inline translations use a :func:`~django.utils.translation.gettext` call."
+    },
+    "old": {
+      "other": "Internt använder inbäddade översättningar ett anrop till :func:`~django.utils.translation.gettext`."
+    },
+    "readback": {
+      "other": "Internt använder översättningar i löpande text ett anrop till :func:`~django.utils.translation.gettext`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6cebc0cc17fe9cd24d882959d108b62e:l:sv",
+    "source": {
+      "other": "For instance, the following ``{% blocktranslate %}`` tag:"
+    },
+    "old": {
+      "other": "Exempelvis ger följande ``{% blocktranslate %}``-tagg:"
+    },
+    "readback": {
+      "other": "Till exempel ger följande ``{% blocktranslate %}``-tagg:"
+    }
   }
 ]
