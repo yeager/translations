@@ -54238,5 +54238,77 @@
     "readback": {
       "other": "Svarskroppen som en bytesträng. Den innehåller det slutliga sidinnehåll som vyn återgav eller ett eventuellt felmeddelande."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:461cb543778cc41a82f0295808b7f4b7:l:sv",
+    "source": {
+      "other": "As with a normal response, you can also access the headers through :attr:`.HttpResponse.headers`. For example, you could determine the content type of a response using ``response.headers['Content-Type']``."
+    },
+    "old": {
+      "other": "Precis som för vanliga svar kan du komma åt huvudena via :attr:`.HttpResponse.headers`. Du kan till exempel ta reda på svarstypen med ``response.headers['Content-Type']``."
+    },
+    "readback": {
+      "other": "Precis som för vanliga svar kan du komma åt huvudena via :attr:`.HttpResponse.headers`. Du kan till exempel ta reda på innehållstypen med ``response.headers['Content-Type']``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:64ef4b3ad4e455c7c953e5aa81522963:l:sv",
+    "source": {
+      "other": "When testing applications that support internationalization and localization, you might want to set the language for a test client request. The method for doing so depends on whether or not the :class:`~django.middleware.locale.LocaleMiddleware` is enabled."
+    },
+    "old": {
+      "other": "När du testar appar som stöder internationalisering och lokalisering kanske du vill ställa in språket för en testklientbegäran. Metoden för att göra detta beror på om :class:`~django.middleware.locale.LocaleMiddleware` är aktiverad eller inte."
+    },
+    "readback": {
+      "other": "När du testar appar som stöder internationalisering och lokalisering kanske du vill ange språket för en begäran från testklienten. Hur du gör det beror på om :class:`~django.middleware.locale.LocaleMiddleware` är aktiverat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:eff7ef9d2f01d5f8a3570a865f72b0ab:l:sv",
+    "source": {
+      "other": "If the middleware is enabled, the language can be set by creating a cookie with a name of :setting:`LANGUAGE_COOKIE_NAME` and a value of the language code::"
+    },
+    "old": {
+      "other": "Om mellanprogramvaran är aktiverad kan du ange språket genom att skapa en kaka med namnet :setting:`LANGUAGE_COOKIE_NAME` och språkkoden som värde::"
+    },
+    "readback": {
+      "other": "Om mellanprogrammet är aktiverat kan du ange språket genom att skapa en kaka med namnet :setting:`LANGUAGE_COOKIE_NAME` och språkkoden som värde::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9121ce282bc8dffbfb158358f2d41a1c:l:sv",
+    "source": {
+      "other": "If the middleware isn't enabled, the active language may be set using :func:`.translation.override`::"
+    },
+    "old": {
+      "other": "Om mellanprogramvaran inte är aktiverad kan du ange det aktiva språket med :func:`.translation.override`::"
+    },
+    "readback": {
+      "other": "Om mellanprogrammet inte är aktiverat kan du ange det aktiva språket med :func:`.translation.override`::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da4f69a747b804eedae0da3c808c9909:l:sv",
+    "source": {
+      "other": "Be sure to account for Python's behavior if an exception is raised during ``setUpClass()``. If that happens, neither the tests in the class nor ``tearDownClass()`` are run. In the case of :class:`django.test.TestCase`, this will leak the transaction created in ``super()``  which results in various symptoms including a segmentation fault on some platforms (reported on macOS). If you want to intentionally raise an exception such as :exc:`unittest.SkipTest` in ``setUpClass()``, be sure to do it before calling ``super()`` to avoid this."
+    },
+    "old": {
+      "other": "Var noga med att ta hänsyn till Pythons beteende om ett undantag uppstår under ``setUpClass()``. Om det händer kommer varken testerna i klassen eller ``tearDownClass()`` att köras. I fallet med :class:`django.test.TestCase` kommer detta att läcka transaktionen som skapats i ``super()`` vilket resulterar i olika symptom inklusive ett segmenteringsfel på vissa plattformar (rapporterat på macOS). Om du avsiktligt vill utlösa ett undantag som :exc:`unittest.SkipTest` i ``setUpClass()``, se till att göra det innan du anropar ``super()`` för att undvika detta."
+    },
+    "readback": {
+      "other": "Ta hänsyn till Pythons beteende om ett undantag uppstår under ``setUpClass()``. Då körs varken klassens tester eller ``tearDownClass()``. För :class:`django.test.TestCase` innebär det att transaktionen som skapats i ``super()`` läcker, vilket kan orsaka flera problem, bland annat segmenteringsfel på vissa plattformar (rapporterat på macOS). Om du avsiktligt vill utlösa ett undantag som :exc:`unittest.SkipTest` i ``setUpClass()`` ska du göra det innan du anropar ``super()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d7f43cce7609a8d7310ddce959e16e71:l:sv",
+    "source": {
+      "other": "Django's :class:`TestCase` class is a more commonly used subclass of ``TransactionTestCase`` that makes use of database transaction facilities to speed up the process of resetting the database to a known state at the end of each test. A consequence of this, however, is that some database behaviors cannot be tested within a Django ``TestCase`` class. For instance, you cannot test that a block of code is executing within a transaction, as is required when using :meth:`~django.db.models.query.QuerySet.select_for_update`. In those cases, you should use ``TransactionTestCase``."
+    },
+    "old": {
+      "other": "Djangos klass :class:`TestCase` är en vanligare underklass till ``TransactionTestCase``. Den använder databastransaktioner för att snabbare återställa databasen till ett känt tillstånd efter varje test. Det innebär dock att vissa databaserbeteenden inte kan testas i en Django-klass ``TestCase``. Du kan till exempel inte kontrollera att ett kodblock körs i en transaktion, vilket krävs när du använder :meth:`~django.db.models.query.QuerySet.select_for_update`. Använd i sådana fall ``TransactionTestCase``."
+    },
+    "readback": {
+      "other": "Djangos klass :class:`TestCase` är en vanligare använd underklass till ``TransactionTestCase`` som använder databasens transaktioner för att snabbare återställa databasen till ett känt tillstånd efter varje test. Det innebär dock att vissa databaserbeteenden inte kan testas i en Django-klass av typen ``TestCase``. Du kan till exempel inte kontrollera att ett kodblock körs i en transaktion, vilket krävs när du använder :meth:`~django.db.models.query.QuerySet.select_for_update`. Använd då ``TransactionTestCase``."
+    }
   }
 ]
