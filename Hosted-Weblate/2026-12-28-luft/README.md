@@ -207,3 +207,5 @@ Barometers katalog har jämförts rad för rad. Processrelationer, prioritet och
 Keyboards texter har jämförts rad för rad, inklusive döda tangenter och inmatningsregler. Tangentnamn och instruktioner har förtydligats. Se qa/manual-review.tsv.
 
 Disks, partitionsredigeraren och systemdialogerna har jämförts rad för rad. Storlekar, raderingsvarningar och namnet Disks har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Convertibles 186 poster har jämförts rad för rad. Kodarstöd, filstorlek och hantering av text från höger till vänster har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
