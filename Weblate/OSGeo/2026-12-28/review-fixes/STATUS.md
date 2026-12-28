@@ -79,3 +79,5 @@ PostGIS Manual: 35 linjesträngstexter och fyra texter om snäppning och omsluta
 PostGIS Manual: åtta ytterligare markup- och grammatikrättningar skickades och återlästes exakt. SQL-typnamn i varname bevarades.
 GRASS wxGUI: sex felaktiga formuleringar om avlastning och databasfel rättades i huvudversionen. 8.5 och 8.6 rapporterade redan likalydande. Huvudversionens sex poster matchar nedladdad fil. Versionsgrenarnas tidigare nedladdningar innehöll ännu äldre värden och behöver återläsas på nytt.
 wxGUI 8.5 och 8.6: de sex avlastnings- och databasrättningarna var redan likalydande i Weblate och har nu verifierats exakt i nedladdade filer.
+GRASS kategorinummer: 3 + 22 + 1 rättningar i huvudkomponenterna, exakt återlästa. Motsvarande versionsdeltan kontrollerade lokalt inför import.
+Samtliga 52 kategoriposter i GRASS 8.5/8.6 var redan likalydande vid import och matchade nedladdade filer exakt.
