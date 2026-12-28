@@ -24622,5 +24622,401 @@
     "readback": {
       "other": "Du kan också ange en egen renderare per formulär eller widget genom att ange attributet :attr:`.Form.default_renderer` eller använda argumentet ``renderer`` i :meth:`.Form.render` eller :meth:`.Widget.render`."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:657968833d69f69c423fdece7bacba30:l:sv",
+    "source": {
+      "other": "Use one of the :ref:`built-in template form renderers <built-in-template-form-renderers>` or implement your own. Custom renderers must implement a ``render(template_name, context, request=None)`` method. It should return a rendered template (as a string) or raise :exc:`~django.template.TemplateDoesNotExist`."
+    },
+    "old": {
+      "other": "Använd en av :ref:`inbyggda renderare för mallformulär <built-in-template-form-renderers>` eller implementera din egen. Anpassade renderare måste implementera en ``render(template_name, context, request=None)`` metod. Den bör returnera en renderad mall (som en sträng) eller ge upphov till :exc:`~django.template.TemplateDoesNotExist`."
+    },
+    "readback": {
+      "other": "Använd en av :ref:`de inbyggda formulärrenderarna <built-in-template-form-renderers>` eller implementera en egen. Egna renderare måste implementera metoden ``render(template_name, context, request=None)``. Den ska returnera en renderad mall (som en sträng) eller utlösa :exc:`~django.template.TemplateDoesNotExist`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8e03ddb10d3fd3bbed2ec4a41b33be3:l:sv",
+    "source": {
+      "other": "The base class for the built-in form renderers."
+    },
+    "old": {
+      "other": "Basklassen för de inbyggda formuläråtergivarna."
+    },
+    "readback": {
+      "other": "Basklassen för de inbyggda formulärrenderarna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b5b30037c46213414d8e5da027ad9a19:l:sv",
+    "source": {
+      "other": "Built-in-template form renderers"
+    },
+    "old": {
+      "other": "Inbyggda mallåtergivare för formulär"
+    },
+    "readback": {
+      "other": "Inbyggda mallrenderare för formulär"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:193d848b226f1e440fbdd811baf54bba:l:sv",
+    "source": {
+      "other": "This renderer uses a standalone :class:`~django.template.backends.django.DjangoTemplates` engine (unconnected to what you might have configured in the :setting:`TEMPLATES` setting). It loads templates first from the built-in form templates directory in :source:`django/forms/templates` and then from the installed apps' templates directories using the :class:`app_directories <django.template.loaders.app_directories.Loader>` loader."
+    },
+    "old": {
+      "other": "Denna renderare använder en fristående :class:`~django.template.backends.django.DjangoTemplates`-motor (utan koppling till vad du kan ha konfigurerat i :setting:`TEMPLATES`-inställningen). Den laddar mallar först från den inbyggda katalogen för formulärmallar i :source:`django/forms/templates` och sedan från de installerade programmens mallkataloger med hjälp av :class:`app_directories <django.template.loaders.app_directories.Loader>`."
+    },
+    "readback": {
+      "other": "Denna renderare använder en fristående :class:`~django.template.backends.django.DjangoTemplates`-motor som inte är kopplad till det du kan ha konfigurerat i inställningen :setting:`TEMPLATES`. Den laddar först mallar från den inbyggda katalogen för formulärmallar i :source:`django/forms/templates` och sedan från de installerade apparna med laddaren :class:`app_directories <django.template.loaders.app_directories.Loader>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:61b09aed10635ce3e2e4053a14b92f5e:l:sv",
+    "source": {
+      "other": "To use this backend, all the forms and widgets in your project and its third-party apps must have Jinja2 templates. Unless you provide your own Jinja2 templates for widgets that don't have any, you can't use this renderer. For example, :mod:`django.contrib.admin` doesn't include Jinja2 templates for its widgets due to their usage of Django template tags."
+    },
+    "old": {
+      "other": "För att kunna använda den här backend måste alla formulär och widgetar i ditt projekt och dess tredjepartsappar ha Jinja2-mallar. Om du inte tillhandahåller dina egna Jinja2-mallar för widgetar som inte har några, kan du inte använda den här renderingen. Till exempel: inkluderar :mod:`django.contrib.admin` inte Jinja2-mallar för sina widgets på grund av deras användning av Django-malltaggar."
+    },
+    "readback": {
+      "other": "För att använda den här bakänden måste alla formulär och widgetar i projektet och dess tredjepartsappar ha Jinja2-mallar. Om du inte tillhandahåller egna Jinja2-mallar för widgetar som saknar sådana kan du inte använda renderaren. Till exempel innehåller :mod:`django.contrib.admin` inga Jinja2-mallar för sina widgetar eftersom de använder Djangos malltaggar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c60fb5c0e5af779291f6b7ee9ddc337f:l:sv",
+    "source": {
+      "other": "This renderer gives you complete control of how form and widget templates are sourced. It uses :func:`~django.template.loader.get_template` to find templates based on what's configured in the :setting:`TEMPLATES` setting."
+    },
+    "old": {
+      "other": "Denna renderare ger dig fullständig kontroll över hur formulär- och widgetmallar hämtas. Den använder :func:`~django.template.loader.get_template` för att hitta mallar baserat på vad som konfigureras i inställningen :setting:`TEMPLATES`."
+    },
+    "readback": {
+      "other": "Den här renderaren ger dig full kontroll över hur formulär- och widgetmallar hämtas. Den använder :func:`~django.template.loader.get_template` för att hitta mallar utifrån vad som konfigurerats i inställningen :setting:`TEMPLATES`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:25ebbbc308dc074822fe7bffcab33ee8:l:sv",
+    "source": {
+      "other": "Widget templates receive a context from :meth:`.Widget.get_context`. By default, widgets receive a single value in the context, ``widget``. This is a dictionary that contains values like:"
+    },
+    "old": {
+      "other": "Widgetmallar får en kontext från :meth:`.Widget.get_context`. Som standard får widgetar ett enda värde i kontexten, ``widget``. Detta är en ordbok som innehåller värden som t.ex:"
+    },
+    "readback": {
+      "other": "Widgetmallar får en kontext från :meth:`.Widget.get_context`. Som standard får widgetar ett enda värde i kontexten, ``widget``. Det är en ordbok som innehåller värden som till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f0094d4d7c5520deab81893b0434b77a:l:sv",
+    "source": {
+      "other": "To override formset templates, you must use the :class:`TemplatesSetting` renderer. Then overriding formset templates works :doc:`the same as </howto/overriding-templates>` overriding any other template in your project."
+    },
+    "old": {
+      "other": "För att åsidosätta mallar för formuläruppsättningar måste du använda renderaren :class:`TemplatesSetting`. Då fungerar det på :doc:`samma sätt som </howto/overriding-templates>` att åsidosätta andra mallar i projektet."
+    },
+    "readback": {
+      "other": "För att åsidosätta mallar för formuläruppsättningar måste du använda renderaren :class:`TemplatesSetting`. Sedan fungerar det att åsidosätta dem :doc:`på samma sätt som </howto/overriding-templates>` andra mallar i projektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4f9d3aab3595dd06fe848dc12e3df53e:l:sv",
+    "source": {
+      "other": "Each widget has a ``template_name`` attribute with a value such as ``input.html``. Built-in widget templates are stored in the ``django/forms/widgets`` path. You can provide a custom template for ``input.html`` by defining ``django/forms/widgets/input.html``, for example. See :ref:`built-in widgets` for the name of each widget's template."
+    },
+    "old": {
+      "other": "Varje widget har ett attribut ``template_name`` med ett värde som till exempel ``input.html``. Inbyggda widgetmallar lagras i sökvägen ``django/forms/widgets``. Du kan tillhandahålla en anpassad mall för ``input.html`` genom att definiera ``django/forms/widgets/input.html``, till exempel. Se :ref:`inbyggda widgetar` för namnet på varje widgets mall."
+    },
+    "readback": {
+      "other": "Varje widget har ett attribut, ``template_name``, med ett värde som till exempel ``input.html``. Inbyggda widgetmallar lagras i sökvägen ``django/forms/widgets``. Du kan till exempel tillhandahålla en egen mall för ``input.html`` genom att definiera ``django/forms/widgets/input.html``. Se :ref:`built-in widgets` för namnet på varje widgets mall."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:271b5f181e110fa618e1c0667c91ce1f:l:sv",
+    "source": {
+      "other": "Most validation can be done using `validators`_ - helpers that can be reused. Validators are functions (or callables) that take a single argument and raise ``ValidationError`` on invalid input. Validators are run after the field's ``to_python`` and ``validate`` methods have been called."
+    },
+    "old": {
+      "other": "Den mesta valideringen kan göras med hjälp av `validatorer`_ - hjälpare som kan återanvändas. Validerare är funktioner (eller anropsbara) som tar ett enda argument och ger upphov till ``ValidationError`` vid ogiltig indata. Validerare körs efter att fältets metoder ``to_python`` och ``validate`` har anropats."
+    },
+    "readback": {
+      "other": "Det mesta av valideringen kan göras med hjälp av `validators`_ som kan återanvändas. Validerare är funktioner eller andra anropbara objekt som tar ett enda argument och utlöser ``ValidationError`` vid ogiltiga indata. Validerare körs efter att fältets metoder ``to_python`` och ``validate`` har anropats."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:578517b81c9a85fa9822f3410a0fc258:l:sv",
+    "source": {
+      "other": "The ``run_validators()`` method on a ``Field`` runs all of the field's validators and aggregates all the errors into a single ``ValidationError``. You shouldn't need to override this method."
+    },
+    "old": {
+      "other": "Metoden ``run_validators()`` på ett ``Field`` kör alla fältets validatorer och aggregerar alla fel till ett enda ``ValidationError``. Du ska inte behöva åsidosätta den här metoden."
+    },
+    "readback": {
+      "other": "Metoden ``run_validators()`` i en ``Field`` kör alla fältets validerare och samlar alla fel i ett enda ``ValidationError``. Du bör inte behöva åsidosätta den här metoden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:61751a0a5f2c74b03a984fce8b411e2d:l:sv",
+    "source": {
+      "other": "The ``clean()`` method on a ``Field`` subclass is responsible for running ``to_python()``, ``validate()``, and ``run_validators()`` in the correct order and propagating their errors. If, at any time, any of the methods raise ``ValidationError``, the validation stops and that error is raised. This method returns the clean data, which is then inserted into the ``cleaned_data`` dictionary of the form."
+    },
+    "old": {
+      "other": "Metoden ``clean()`` i en subklass av ``Field`` är ansvarig för att köra ``to_python()``, ``validate()`` och ``run_validators()`` i rätt ordning och sprida deras fel. Om någon av metoderna vid något tillfälle ger upphov till ``ValidationError``, stoppas valideringen och det felet anges. Denna metod returnerar de rena uppgifterna, som sedan infogas i formulärets ordbok ``cleaned_data``."
+    },
+    "readback": {
+      "other": "Metoden ``clean()`` i en underklass till ``Field`` ansvarar för att köra ``to_python()``, ``validate()`` och ``run_validators()`` i rätt ordning och vidarebefordra deras fel. Om någon av metoderna utlöser ``ValidationError`` avbryts valideringen och felet vidarebefordras. Metoden returnerar de rensade uppgifterna, som sedan infogas i formulärets ordbok ``cleaned_data``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da376d6215a51d620b13a51fd16ef132:l:sv",
+    "source": {
+      "other": "The ``clean_<fieldname>()`` method is called on a form subclass -- where ``<fieldname>`` is replaced with the name of the form field attribute. This method does any cleaning that is specific to that particular attribute, unrelated to the type of field that it is. This method is not passed any parameters. You will need to look up the value of the field in ``self.cleaned_data`` and remember that it will be a Python object at this point, not the original string submitted in the form (it will be in ``cleaned_data`` because the general field ``clean()`` method, above, has already cleaned the data once)."
+    },
+    "old": {
+      "other": "Metoden ``clean_<fieldname>()`` anropas på en underklass till formuläret, där ``<fieldname>`` ersätts med namnet på formulärfältets attribut. Metoden utför den rensning som är specifik för attributet, oavsett fälttyp. Den tar inga parametrar. Hämta fältets värde från ``self.cleaned_data``. Det är nu ett Python-objekt, eftersom den allmänna fältmetoden ``clean()`` redan har rensat data en gång."
+    },
+    "readback": {
+      "other": "Metoden ``clean_<fieldname>()`` anropas på en underklass till formuläret, där ``<fieldname>`` ersätts med namnet på formulärfältets attribut. Metoden utför den rensning som är specifik för attributet, oberoende av fälttypen. Den får inga parametrar. Hämta fältets värde från ``self.cleaned_data``. Det är nu ett Python-objekt, inte den ursprungliga strängen från formuläret, eftersom fältets allmänna ``clean()``-metod ovan redan har rensat data en gång."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d5e6e1cb6d6eb5013de3ae6bc5815a73:l:sv",
+    "source": {
+      "other": "For example, if you wanted to validate that the contents of a ``CharField`` called ``serialnumber`` was unique, ``clean_serialnumber()`` would be the right place to do this. You don't need a specific field (it's a ``CharField``), but you want a formfield-specific piece of validation and, possibly, cleaning/normalizing the data."
+    },
+    "old": {
+      "other": "Om du till exempel vill validera att innehållet i en ``CharField`` som heter ``serialnumber`` är unikt, skulle ``clean_serialnumber()`` vara rätt plats att göra detta. Du behöver inte ett specifikt fält (det är en ``CharField``), men du vill ha en formulärfältsspecifik del av valideringen och eventuellt rensa/normera data."
+    },
+    "readback": {
+      "other": "Om du till exempel vill validera att innehållet i en ``CharField`` som heter ``serialnumber`` är unikt är ``clean_serialnumber()`` rätt plats för det. Du behöver ingen särskild fälttyp (det är en ``CharField``), men du behöver validering och eventuell rensning eller normalisering som är specifik för formulärfältet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a966fa317bc36aba61de22cff1928001:l:sv",
+    "source": {
+      "other": "The form subclass's ``clean()`` method can perform validation that requires access to multiple form fields. This is where you might put in checks such as \"if field ``A`` is supplied, field ``B`` must contain a valid email address\". This method can return a completely different dictionary if it wishes, which will be used as the ``cleaned_data``."
+    },
+    "old": {
+      "other": "Metoden ``clean()`` i formulärunderklassen kan utföra validering som kräver åtkomst till flera formulärfält. Det är här du kan lägga in kontroller som \"om fält ``A`` anges, måste fält ``B`` innehålla en giltig e-postadress\". Den här metoden kan returnera en helt annan ordbok om den vill, som kommer att användas som ``cleaned_data``."
+    },
+    "readback": {
+      "other": "Metoden ``clean()`` i formulärets underklass kan utföra validering som kräver åtkomst till flera formulärfält. Här kan du till exempel kontrollera att om fältet ``A`` anges måste fältet ``B`` innehålla en giltig e-postadress. Metoden kan returnera en helt annan ordbok som då används som ``cleaned_data``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6bc43669bcc201c810d2f7472b6811c6:l:sv",
+    "source": {
+      "other": "Note that any errors raised by your :meth:`Form.clean` override will not be associated with any field in particular. They go into a special \"field\" (called ``__all__``), which you can access via the :meth:`~django.forms.Form.non_field_errors` method if you need to. If you want to attach errors to a specific field in the form, you need to call :meth:`~django.forms.Form.add_error`."
+    },
+    "old": {
+      "other": "Observera att fel som utlöses av åsidosättningen av :meth:`Form.clean` inte kopplas till något specifikt fält. De hamnar i ett särskilt ”fält” (kallat ``__all__``), som du kan komma åt via metoden :meth:`~django.forms.Form.non_field_errors` vid behov. Om du vill koppla fel till ett specifikt fält i formuläret måste du anropa :meth:`~django.forms.Form.add_error`."
+    },
+    "readback": {
+      "other": "Observera att fel som utlöses av din åsidosatta :meth:`Form.clean` inte kopplas till något särskilt fält. De hamnar i ett särskilt ”fält” (kallat ``__all__``), som du vid behov kan nå via metoden :meth:`~django.forms.Form.non_field_errors`. Om du vill koppla fel till ett visst fält i formuläret anropar du :meth:`~django.forms.Form.add_error`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e488309f5a1c95c4c31b78d0b3c02e30:l:sv",
+    "source": {
+      "other": "As mentioned, any of these methods can raise a ``ValidationError``. For any field, if the ``Field.clean()`` method raises a ``ValidationError``, any field-specific cleaning method is not called. However, the cleaning methods for all remaining fields are still executed."
+    },
+    "old": {
+      "other": "Som nämnts kan någon av dessa metoder ge upphov till ett ``ValidationError``. För ett fält, om metoden ``Field.clean()`` ger upphov till ett ``ValidationError``, anropas inte någon fältspecifik rengöringsmetod. Rengöringsmetoderna för alla återstående fält körs dock fortfarande."
+    },
+    "readback": {
+      "other": "Som nämnts kan var och en av dessa metoder utlösa ett ``ValidationError``. Om metoden ``Field.clean()`` utlöser ett sådant fel för ett fält anropas ingen fältspecifik rensningsmetod för det fältet. Rensningsmetoderna för alla återstående fält körs ändå."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7957ec3319529d43b50509adcd60190:l:sv",
+    "source": {
+      "other": "Provide a descriptive error ``code`` to the constructor, to allow programmatic use (e.g. in tests) that will not vary with translations::"
+    },
+    "old": {
+      "other": "Ange en beskrivande fel-``code`` till konstruktorn för att möjliggöra programmatisk användning (t.ex. i tester) som inte varierar med översättningar::"
+    },
+    "readback": {
+      "other": "Ange en beskrivande felkod (``code``) till konstruktorn så att den kan användas programmatiskt (till exempel i tester) utan att påverkas av översättningar::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:48b797a5ff1f4db792debb16ac5e0776:l:sv",
+    "source": {
+      "other": "Putting it all together::"
+    },
+    "old": {
+      "other": "Att sätta ihop allt::"
+    },
+    "readback": {
+      "other": "Så här ser allt ut tillsammans::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d976ed3986805e826e190d484f6f72bb:l:sv",
+    "source": {
+      "other": "The :meth:`Form.errors.as_data() <django.forms.Form.errors.as_data()>` and :meth:`Form.errors.as_json() <django.forms.Form.errors.as_json()>` methods greatly benefit from fully featured ``ValidationError``\\s (with a ``code`` name and a ``params`` dictionary)."
+    },
+    "old": {
+      "other": "Metoderna :meth:`Form.errors.as_data() <django.forms.Form.errors.as_data()>` och :meth:`Form.errors.as_json() <django.forms.Form.errors.as_json()>` har stor nytta av fullt utrustade ``ValidationError`` (med ett ``code``-namn och en ``params``-ordbok)."
+    },
+    "readback": {
+      "other": "Metoderna :meth:`Form.errors.as_data() <django.forms.Form.errors.as_data()>` och :meth:`Form.errors.as_json() <django.forms.Form.errors.as_json()>` har stor nytta av fullständiga ``ValidationError``-instanser (med ett namn för ``code`` och en ordbok för ``params``)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:94af1b2818eb98c38e105159a86da21c:l:sv",
+    "source": {
+      "other": "If you detect multiple errors during a cleaning method and wish to signal all of them to the form submitter, it is possible to pass a list of errors to the ``ValidationError`` constructor."
+    },
+    "old": {
+      "other": "Om du upptäcker flera fel under en rensningsmetod och vill signalera dem alla till den som skickar in formuläret, är det möjligt att skicka en lista med fel till konstruktören ``ValidationError``."
+    },
+    "readback": {
+      "other": "Om du upptäcker flera fel i en rensningsmetod och vill meddela alla till den som skickar in formuläret kan du skicka en lista med fel till konstruktorn för ``ValidationError``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dbd93b17168df9799d3aa789bc8695c8:l:sv",
+    "source": {
+      "other": "The previous sections explained how validation works in general for forms. Since it can sometimes be easier to put things into place by seeing each feature in use, here are a series of small examples that use each of the previous features."
+    },
+    "old": {
+      "other": "I de föregående avsnitten förklarades hur validering fungerar i allmänhet för formulär. Eftersom det ibland kan vara lättare att få saker på plats genom att se varje funktion användas, följer här en serie små exempel som använder var och en av de tidigare funktionerna."
+    },
+    "readback": {
+      "other": "De föregående avsnitten förklarade hur validering fungerar generellt för formulär. För att göra det lättare att förstå hur funktionerna används följer här några små exempel på var och en av dem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:08a7dc015b11263eb35d6d26b1f47e29:l:sv",
+    "source": {
+      "other": "Validators can be used to validate values inside the field, let's have a look at Django's ``SlugField``::"
+    },
+    "old": {
+      "other": "Validatorer kan användas för att validera värden i fältet, låt oss ta en titt på Djangos ``SlugField``::"
+    },
+    "readback": {
+      "other": "Validerare kan användas för att validera värden i fältet. Vi tittar på Djangos ``SlugField``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d514269d67b8c45c45dbccbf4aac3fa2:l:sv",
+    "source": {
+      "other": "Common cases such as validating against an email or a regular expression can be handled using existing validator classes available in Django. For example, ``validators.validate_slug`` is an instance of a :class:`~django.core.validators.RegexValidator` constructed with the first argument being the pattern: ``^[-a-zA-Z0-9_]+\\Z``. See the section on :doc:`writing validators </ref/validators>` to see a list of what is already available and for an example of how to write a validator."
+    },
+    "old": {
+      "other": "Vanliga fall som validering mot ett e-postmeddelande eller ett reguljärt uttryck kan hanteras med hjälp av befintliga valideringsklasser som finns i Django. Till exempel: är ``validators.validate_slug`` en instans av en :class:`~django.core.validators.RegexValidator` konstruerad med det första argumentet som är mönstret: ``^[-a-zA-Z0-9_]+\\Z``. Se avsnittet om :doc:`Skriva validatorer </ref/validators>` för att se en lista över vad som redan finns tillgängligt och för ett exempel på hur man skriver en validator."
+    },
+    "readback": {
+      "other": "Vanliga fall, som validering av en e-postadress eller mot ett reguljärt uttryck, kan hanteras med Djangos befintliga valideringsklasser. Till exempel är ``validators.validate_slug`` en instans av :class:`~django.core.validators.RegexValidator`, konstruerad med mönstret ``^[-a-zA-Z0-9_]+\\Z`` som första argument. Se avsnittet om :doc:`att skriva validerare </ref/validators>` för en lista över vad som redan finns och ett exempel på hur du skriver en validerare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4d25aa3a9d9ae8cab2937f41f6eccf5b:l:sv",
+    "source": {
+      "other": "Form field default cleaning"
+    },
+    "old": {
+      "other": "Standardrengöring av formulärfält"
+    },
+    "readback": {
+      "other": "Standardrensning av formulärfält"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:09eeb67cbc175cfa36921f1a5bec1314:l:sv",
+    "source": {
+      "other": "Every form that uses this field will have these methods run before anything else can be done with the field's data. This is cleaning that is specific to this type of field, regardless of how it is subsequently used."
+    },
+    "old": {
+      "other": "Varje formulär som använder det här fältet kommer att köra dessa metoder innan något annat kan göras med fältets data. Det här är en rengöring som är specifik för den här typen av fält, oavsett hur det sedan används."
+    },
+    "readback": {
+      "other": "Varje formulär som använder det här fältet kör dessa metoder innan något annat kan göras med fältets data. Rensningen är specifik för den här fälttypen, oavsett hur den sedan används."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a65686643ee792bb0731339b5b45852d:l:sv",
+    "source": {
+      "other": "By the time the form's ``clean()`` method is called, all the individual field clean methods will have been run (the previous two sections), so ``self.cleaned_data`` will be populated with any data that has survived so far. So you also need to remember to allow for the fact that the fields you are wanting to validate might not have survived the initial individual field checks."
+    },
+    "old": {
+      "other": "När formulärets ``clean()``-metod anropas har alla enskilda fältrengöringsmetoder körts (de två föregående avsnitten), så ``self.cleaned_data`` kommer att fyllas i med alla data som har överlevt hittills. Så du måste också komma ihåg att ta hänsyn till det faktum att de fält du vill validera kanske inte har överlevt de första individuella fältkontrollerna."
+    },
+    "readback": {
+      "other": "När formulärets ``clean()``-metod anropas har alla enskilda fälts rensningsmetoder körts (de två föregående avsnitten). ``self.cleaned_data`` innehåller därför de data som hittills klarat kontrollerna. Tänk på att de fält du vill validera kanske inte har klarat de första fältkontrollerna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5fd1387500bfc3afcbf78bcf44dd9c03:l:sv",
+    "source": {
+      "other": "There are two ways to report any errors from this step. Probably the most common method is to display the error at the top of the form. To create such an error, you can raise a ``ValidationError`` from the ``clean()`` method. For example::"
+    },
+    "old": {
+      "other": "Det finns två sätt att rapportera eventuella fel från detta steg. Den vanligaste metoden är förmodligen att visa felet högst upp i formuläret. För att skapa ett sådant fel kan du skapa ett ``ValidationError`` från ``clean()``-metoden. Till exempel::"
+    },
+    "readback": {
+      "other": "Det finns två sätt att rapportera fel från det här steget. Det vanligaste är förmodligen att visa felet högst upp i formuläret. Du kan skapa ett sådant fel genom att utlösa ett ``ValidationError`` från metoden ``clean()``. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f745894bcf188536e35bc4722770201d:l:sv",
+    "source": {
+      "other": "In this code, if the validation error is raised, the form will display an error message at the top of the form (normally) describing the problem. Such errors are non-field errors, which are displayed in the template with ``{{ form.non_field_errors }}``."
+    },
+    "old": {
+      "other": "I den här koden visas ett felmeddelande högst upp i formuläret (normalt) som beskriver problemet om valideringsfelet uppstår. Sådana fel är icke-fältfel, som visas i mallen med ``{{ form.non_field_errors }}``."
+    },
+    "readback": {
+      "other": "I den här koden visas normalt ett felmeddelande högst upp i formuläret om valideringsfelet utlöses. Meddelandet beskriver problemet. Sådana fel saknar fältanknytning och visas i mallen med ``{{ form.non_field_errors }}``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2399015999fe0fc9361bcdbb1653c92:l:sv",
+    "source": {
+      "other": "The second approach for reporting validation errors might involve assigning the error message to one of the fields. In this case, let's assign an error message to both the \"subject\" and \"urgent\" rows in the form display. Be careful when doing this in practice, since it can lead to confusing form output. We're showing what is possible here and leaving it up to you and your designers to work out what works effectively in your particular situation. Our new code (replacing the previous sample) looks like this::"
+    },
+    "old": {
+      "other": "Det andra sättet att rapportera valideringsfel kan innebära att felmeddelandet tilldelas ett av fälten. I detta fall tilldelar vi ett felmeddelande både raden ”subject” och raden ”urgent” i formulärvisningen. Var försiktig när du gör detta i praktiken, eftersom det kan leda till förvirrande formulärutdata. Här visar vi vad som är möjligt och lämnar åt dig och dina designers att avgöra vad som fungerar effektivt i din specifika situation. Vår nya kod (som ersätter det föregående exemplet) ser ut så här::"
+    },
+    "readback": {
+      "other": "Det andra sättet att rapportera valideringsfel innebär att felmeddelandet kopplas till ett av fälten. Här kopplar vi ett felmeddelande till både raden ”subject” och raden ”urgent” i formuläret. Var försiktig med detta i praktiken, eftersom formuläret kan bli svårbegripligt. Exemplet visar vad som är möjligt. Du och dina formgivare får avgöra vad som fungerar i er situation. Vår nya kod (som ersätter föregående exempel) ser ut så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4543cfc33a9d191e9ae120758495f7bb:l:sv",
+    "source": {
+      "other": "Widgets should not be confused with the :doc:`form fields </ref/forms/fields>`. Form fields deal with the logic of input validation and are used directly in templates. Widgets deal with rendering of HTML form input elements on the web page and extraction of raw submitted data. However, widgets do need to be :ref:`assigned <widget-to-field>` to form fields."
+    },
+    "old": {
+      "other": "Widgetar ska inte förväxlas med :doc:`formulärfält </ref/forms/fields>`. Formulärfält hanterar logiken för validering av indata och används direkt i mallar. Widgetar återger HTML-element för formulärfält på webbsidan och hämtar inskickade rådata. Widgetar behöver dock :ref:`tilldelas <widget-to-field>` formulärfält."
+    },
+    "readback": {
+      "other": "Widgetar ska inte förväxlas med :doc:`formulärfält </ref/forms/fields>`. Formulärfält hanterar logiken för validering av indata och används direkt i mallar. Widgetar återger HTML-element för formulärfält på webbsidan och hämtar inskickade rådata. Widgetar behöver dock :ref:`tilldelas <widget-to-field>` formulärfält."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9426383de5bd97442bbdaddb40086695:l:sv",
+    "source": {
+      "other": "When Django renders a widget as HTML, it only renders very minimal markup - Django doesn't add class names, or any other widget-specific attributes. This means, for example, that all :class:`TextInput` widgets will appear the same on your web pages."
+    },
+    "old": {
+      "other": "När Django renderar en widget som HTML, renderar den bara mycket minimal markup - Django lägger inte till klassnamn eller andra widgetspecifika attribut. Detta innebär till exempel att alla :class:`TextInput`-widgets kommer att se likadana ut på dina webbsidor."
+    },
+    "readback": {
+      "other": "När Django återger en widget som HTML skapas bara minimal uppmärkning. Django lägger inte till klassnamn eller andra widgetspecifika attribut. Därför ser till exempel alla :class:`TextInput`-widgetar likadana ut på dina webbsidor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:267d263c8d9a9a1f7fecace52b63db1f:l:sv",
+    "source": {
+      "other": "There are two ways to customize widgets: :ref:`per widget instance <styling-widget-instances>` and :ref:`per widget class <styling-widget-classes>`."
+    },
+    "old": {
+      "other": "Det finns två sätt att anpassa widgetar: :ref:`per widget instance <styling-widget-instances>` och :ref:`per widget class <styling-widget-classes>`."
+    },
+    "readback": {
+      "other": "Det finns två sätt att anpassa widgetar :ref:`per widgetinstans <styling-widget-instances>` och :ref:`per widgetklass <styling-widget-classes>`."
+    }
   }
 ]
