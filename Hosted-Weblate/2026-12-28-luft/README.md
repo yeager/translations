@@ -193,3 +193,5 @@ Phosphor har fått 125 lokalt granskade tillägg utifrån Babblebirds aktuella l
 Läs-API:t inventerades för samtliga 43 områden. Kör audit-babblebird.py följt av compare-babblebird.py för en ny jämförelse. Rapporter finns i qa/babblebird/. Lokala förslag och livevärden kan skilja sig även när båda är giltiga.
 
 Flatbeds 116 poster har jämförts rad för rad med engelskan. Bland annat förtydligades textigenkänningens språk och skanningsläget. Se qa/manual-review.tsv. Översättningarna är fortfarande lokala.
+
+Hefts 345 poster har jämförts med engelskan. Transkription skiljs nu från utskrift, och penna och verktygsfält har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
