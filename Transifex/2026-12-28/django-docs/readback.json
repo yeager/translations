@@ -46642,5 +46642,137 @@
     "readback": {
       "other": "Ett fel har åtgärdats som i Django 4.2 gjorde att serialisering kraschade för ett ``ManyToManyField`` utan naturlig nyckel när dess ``Manager`` hade en grundläggande ``QuerySet`` som använde ``select_related()`` (:ticket:`34620`)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a603b08a292c8b4e466235da4d4f0e4:l:sv",
+    "source": {
+      "other": "Although this does not directly impact Django's security model, it poses risks when logs are consumed or interpreted by other tools. To fix this, the internal ``django.utils.log.log_response()`` function now escapes all positional formatting arguments using a safe encoding."
+    },
+    "old": {
+      "other": "Detta påverkar inte Djangos säkerhetsmodell direkt, men innebär risker när loggar används eller tolkas av andra verktyg. För att åtgärda problemet escapear den interna funktionen ``django.utils.log.log_response()`` nu alla positionsargument för formatering med en säker kodning."
+    },
+    "readback": {
+      "other": "Detta påverkar inte Djangos säkerhetsmodell direkt, men innebär risker när loggar används eller tolkas av andra verktyg. För att åtgärda problemet specialkodar den interna funktionen ``django.utils.log.log_response()`` nu alla positionsargument för formatering med en säker kodning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bda3e959cf0c23786085a3d908e4ef9:l:sv",
+    "source": {
+      "other": "CVE-2025-57833: Potential SQL injection in ``FilteredRelation`` column aliases"
+    },
+    "old": {
+      "other": "CVE-2025-57833: Potentiell SQL-injektion i kolumnalias för ``FilteredRelation``"
+    },
+    "readback": {
+      "other": "CVE-2025-57833: Risk för SQL-injektion i kolumnalias för ``FilteredRelation``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:262a436d27d97a6333dd775d98c9e99a:l:sv",
+    "source": {
+      "other": ":meth:`.QuerySet.annotate`, :meth:`~.QuerySet.alias`, :meth:`~.QuerySet.aggregate`, and :meth:`~.QuerySet.extra` methods were subject to SQL injection in column aliases, using a suitably crafted dictionary, with dictionary expansion, as the ``**kwargs`` passed to these methods (follow up to :cve:`2022-28346`)."
+    },
+    "old": {
+      "other": ":meth:`.QuerySet.annotate`, :meth:`~.QuerySet.alias`, :meth:`~.QuerySet.aggregate` och :meth:`~.QuerySet.extra` metoder var utsatta för SQL-injektion i kolumnalias, med hjälp av en lämpligt utformad ordlista, med ordlistans utvidgning, som ``**kwargs`` som skickades till dessa metoder (uppföljning till :cve:`2022-28346`)."
+    },
+    "readback": {
+      "other": "Metoderna :meth:`.QuerySet.annotate`, :meth:`~.QuerySet.alias`, :meth:`~.QuerySet.aggregate` och :meth:`~.QuerySet.extra` var utsatta för SQL-injektion i kolumnalias när en specialutformad ordlista packades upp som ``**kwargs`` och skickades till metoderna (uppföljning av :cve:`2022-28346`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1dd97992b21bcf2bd000f0b6afe1d129:l:sv",
+    "source": {
+      "other": "CVE-2025-14550: Potential denial-of-service vulnerability via repeated headers when using ASGI"
+    },
+    "old": {
+      "other": "CVE-2025-14550: Potentiell överbelastningssårbarhet via upprepade HTTP-huvuden med ASGI"
+    },
+    "readback": {
+      "other": "CVE-2025-14550: Risk för överbelastningsattack via upprepade HTTP-rubriker med ASGI"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:37f3b0360543b858b7f29865ac9cfab2:l:sv",
+    "source": {
+      "other": "``ASGIRequest`` normalizes header names following WSGI conventions, mapping hyphens to underscores. As a result, even in configurations where reverse proxies carefully strip security-sensitive headers named with hyphens, such a header could be spoofed by supplying a header named with underscores."
+    },
+    "old": {
+      "other": "``ASGIRequest`` normaliserar huvudnamn enligt WSGI-konventioner genom att ersätta bindestreck med understreck. Därför kunde ett säkerhetskänsligt huvud som omvända proxyservrar noggrant filtrerade bort i bindestrecksform ändå förfalskas genom att skicka samma huvud med understreck."
+    },
+    "readback": {
+      "other": "``ASGIRequest`` normaliserar rubriknamn enligt WSGI-konventioner genom att ersätta bindestreck med understreck. Därför kunde en säkerhetskänslig rubrik som omvända proxyservrar noggrant filtrerade bort i bindestrecksform ändå förfalskas genom att skicka samma rubrik med understreck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9a1e5bc8573f0a82b3d80af73f9704d6:l:sv",
+    "source": {
+      "other": "Add permissions on inline model instances were not validated on submission of forged ``POST`` data in :class:`~django.contrib.contenttypes.admin.GenericInlineModelAdmin`."
+    },
+    "old": {
+      "other": "Tillstånd att lägga till instanser av infogade modeller validerades inte när förfalskade ``POST``-data skickades till :class:`~django.contrib.contenttypes.admin.GenericInlineModelAdmin`."
+    },
+    "readback": {
+      "other": "Behörigheten att lägga till instanser av infogade modeller validerades inte när förfalskade ``POST``-data skickades till :class:`~django.contrib.contenttypes.admin.GenericInlineModelAdmin`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d1d7317a8876f790996fd9bb5c526182:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 4.2 where the admin's read-only password widget and some help texts were incorrectly aligned at tablet widths (:ticket:`34982`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 4.2 där admins skrivskyddade lösenordswidget och vissa hjälptexter var felaktigt inriktade på surfplattans bredd (:ticket:`34982`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 4.2 där administrationsgränssnittets skrivskyddade lösenordswidget och vissa hjälptexter var feljusterade vid surfplattebredder (:ticket:`34982`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fa2cd723d98f89c4bdd2315f97db5352:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-5.0>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-5.0>` you'll want to be aware of when upgrading from Django 4.2 or earlier. We've :ref:`begun the deprecation process for some features <deprecated-features-5.0>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-5.0>`, samt några :ref:`bakåtkompatibla förändringar <backwards-incompatible-5.0>` som du vill vara medveten om när du uppgraderar från Django 4.2 eller tidigare. Vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-5.0>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-5.0>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-5.0>` som är bra att känna till när du uppgraderar från Django 4.2 eller tidigare. Vi har :ref:`börjat fasa ut vissa funktioner <deprecated-features-5.0>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:294d405ad78ac927432a8ddd711576b3:l:sv",
+    "source": {
+      "other": "Under the hood the provided ``choices`` are normalized into a list of 2-tuples as the canonical form whenever the ``choices`` value is updated. For more information, please check the :ref:`model field reference on choices <field-choices>`."
+    },
+    "old": {
+      "other": "Under huven normaliseras de tillhandahållna ``choices`` till en lista med 2-tuples som den kanoniska formen när ``choices``-värdet uppdateras. För mer information, se :ref:`modellfältets referens på choices <field-choices>`."
+    },
+    "readback": {
+      "other": "Internt normaliseras angivna ``choices`` till en lista med 2-tupler, det kanoniska formatet, varje gång värdet för ``choices`` uppdateras. Mer information finns i :ref:`referensen för modellfältets choices <field-choices>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d98837ccf0852ebe878cb5342546a74f:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher is increased from 600,000 to 720,000."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för PBKDF2-lösenordshashen ökas från 600.000 till 720.000."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för PBKDF2-algoritmen för lösenordshashning höjs från 600 000 till 720 000."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d01d5d86ad6a25e9dc8e5e95caebad93:l:sv",
+    "source": {
+      "other": "The new :class:`ClosestPoint() <django.contrib.gis.db.models.functions.ClosestPoint>` function returns a 2-dimensional point on the geometry that is closest to another geometry."
+    },
+    "old": {
+      "other": "Den nya funktionen :class:`ClosestPoint() <django.contrib.gis.db.models.functions.ClosestPoint>` returnerar den punkt i geometrin som ligger närmast en annan geometri i två dimensioner."
+    },
+    "readback": {
+      "other": "Den nya funktionen :class:`ClosestPoint() <django.contrib.gis.db.models.functions.ClosestPoint>` returnerar den tvådimensionella punkt på geometrin som ligger närmast en annan geometri."
+    }
   }
 ]
