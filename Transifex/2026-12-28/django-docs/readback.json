@@ -50326,5 +50326,149 @@
     "readback": {
       "other": "Som standard är :class:`~django.db.models.fields.related.RelatedManager`, som används för omvända relationer, en underklass av :ref:`standardhanteraren <manager-names>` för den modellen. Om du vill ange en annan hanterare för en viss fråga kan du använda följande syntax::"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4fad7a5001f28153f05d1f98b3be22ef:l:sv",
+    "source": {
+      "other": "When calling ``filter()`` on a many-to-many relationship, be aware that the join between ``Entry`` and the intermediary model to ``Author`` is performed only once, resulting in a restrictive, or \"sticky\", filter. Consider the following example:"
+    },
+    "old": {
+      "other": "När du anropar ``filter()`` på en många-till-många-relation görs bara en sammanfogning mellan ``Entry`` och mellanmodellen till ``Author``. Därför blir filtret begränsande eller ”klistrigt”. Titta på följande exempel:"
+    },
+    "readback": {
+      "other": "När du anropar ``filter()`` på en många-till-många-relation görs sammanfogningen mellan ``Entry`` och mellanmodellen för ``Author`` bara en gång. Det ger ett begränsande filter, som ibland kallas ”sticky”. Titta på följande exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:db84691b8c78f50c48624476e369613c:l:sv",
+    "source": {
+      "other": "exclude() is also sticky"
+    },
+    "old": {
+      "other": "``exclude()`` har också klistrigt beteende"
+    },
+    "readback": {
+      "other": "Även ``exclude()`` har ett ”sticky” beteende"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e262efc8da500585ac6a9f27df006a3d:l:sv",
+    "source": {
+      "other": "For this reason, it's particularly important that all the models you're using be defined in applications listed in :setting:`INSTALLED_APPS`. Otherwise, backwards relations may not work properly."
+    },
+    "old": {
+      "other": "Av den anledningen är det särskilt viktigt att alla modeller du använder definieras i appar som finns listade i :setting:`INSTALLED_APPS`. Annars kanske inte baklängesrelationerna fungerar som de ska."
+    },
+    "readback": {
+      "other": "Av den anledningen är det särskilt viktigt att alla modeller du använder definieras i appar som finns angivna i :setting:`INSTALLED_APPS`. Annars kanske de omvända relationerna inte fungerar som de ska."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b061986bd97dea04294143bfc796198f:l:sv",
+    "source": {
+      "other": "Stemming words, so that \"pony\" and \"ponies\" are considered similar."
+    },
+    "old": {
+      "other": "Stamma ord, så att ”ponny” och ”ponnyer” betraktas som närliggande ordformer."
+    },
+    "readback": {
+      "other": "Stamma av ord, så att ”pony” och ”ponies” betraktas som liknande."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:75070ce3ab6cf7ab6a393e395314d8fa:l:sv",
+    "source": {
+      "other": "You should be very careful whenever you write raw SQL. Every time you use it, you should properly escape any parameters that the user can control by using ``params`` in order to protect against SQL injection attacks. Please read more about :ref:`SQL injection protection <sql-injection-protection>`."
+    },
+    "old": {
+      "other": "Du bör vara mycket försiktig när du skriver rå SQL. Varje gång du använder det bör du på rätt sätt escapa alla parametrar som användaren kan kontrollera genom att använda ``params`` för att skydda mot SQL-injektionsattacker. Läs gärna mer om :ref:`SQL injection protection <sql-injection-protection>`."
+    },
+    "readback": {
+      "other": "Var mycket försiktig när du skriver rå SQL. Använd alltid ``params`` för att på rätt sätt hantera specialtecken i parametrar som användaren kan styra. Det skyddar mot SQL-injektion. Läs mer om :ref:`SQL injection protection <sql-injection-protection>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2d3ef612cbfddda76fa756b7325ee0a2:l:sv",
+    "source": {
+      "other": "If you are performing queries on MySQL, note that MySQL's silent type coercion may cause unexpected results when mixing types. If you query on a string type column, but with an integer value, MySQL will coerce the types of all values in the table to an integer before performing the comparison. For example, if your table contains the values ``'abc'``, ``'def'`` and you query for ``WHERE mycolumn=0``, both rows will match. To prevent this, perform the correct typecasting before using the value in a query."
+    },
+    "old": {
+      "other": "Om du utför frågor på MySQL, observera att MySQL: s tysta typcoercion kan orsaka oväntade resultat när du blandar typer. Om du ställer en fråga på en kolumn av strängtyp, men med ett heltalsvärde, kommer MySQL att tvinga typerna för alla värden i tabellen till ett heltal innan jämförelsen utförs. Om din tabell till exempel innehåller värdena ``'abc'``, ``'def'`` och du frågar efter ``WHERE mycolumn=0``, kommer båda raderna att matcha. För att förhindra detta måste du utföra korrekt typecasting innan du använder värdet i en fråga."
+    },
+    "readback": {
+      "other": "Om du kör frågor i MySQL bör du tänka på att MySQL:s automatiska typkonvertering kan ge oväntade resultat när du blandar typer. Om du söker i en strängkolumn med ett heltalsvärde konverterar MySQL alla värden i tabellen till heltal före jämförelsen. Om tabellen till exempel innehåller ``'abc'`` och ``'def'`` matchar båda raderna frågan ``WHERE mycolumn=0``. Undvik detta genom att konvertera värdet till rätt typ innan du använder det i en fråga."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:f2835a308f6e69008d3781367d9b01d0:l:sv",
+    "source": {
+      "other": "However, the indexing and slicing are not performed at the database level. If you have a large number of ``Person`` objects in your database, it is more efficient to limit the query at the SQL level:"
+    },
+    "old": {
+      "other": "Indexering och segmentering görs dock inte på databasnivå. Om databasen innehåller många ``Person``-objekt är det effektivare att begränsa frågan på SQL-nivå:"
+    },
+    "readback": {
+      "other": "Indexering och intervalluttag görs dock inte på databasnivå. Om databasen innehåller många ``Person``-objekt är det effektivare att begränsa frågan på SQL-nivå:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:b4700e1d474d24009fb07f0d4c6b790f:l:sv",
+    "source": {
+      "other": "The ``Person`` objects returned by this query will be deferred model instances (see :meth:`~django.db.models.query.QuerySet.defer`). This means that the fields that are omitted from the query will be loaded on demand. For example:"
+    },
+    "old": {
+      "other": "De ``Person``-objekt som denna fråga returnerar blir uppskjutna modellinstanser (se :meth:`~django.db.models.query.QuerySet.defer`). Det betyder att fälten som utelämnas från frågan läses in vid behov. Till exempel:"
+    },
+    "readback": {
+      "other": "De ``Person``-objekt som frågan returnerar blir modellinstanser med uppskjutna fält (se :meth:`~django.db.models.query.QuerySet.defer`). Fälten som utelämnas från frågan läses då in vid behov. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d8b6c5ee08f25d6752f21d18965e31d2:l:sv",
+    "source": {
+      "other": "You can use the :setting:`DEFAULT_TABLESPACE` setting to specify a default value for :attr:`~django.db.models.Options.db_tablespace`. This is useful for setting a tablespace for the built-in Django apps and other applications whose code you cannot control."
+    },
+    "old": {
+      "other": "Du kan använda inställningen :setting:`DEFAULT_TABLESPACE` för att ange ett standardvärde för :attr:`~django.db.models.Options.db_tablespace`. Detta är användbart för att ställa in ett tablespace för de inbyggda Django-apparna och andra appar vars kod du inte kan kontrollera."
+    },
+    "readback": {
+      "other": "Du kan använda inställningen :setting:`DEFAULT_TABLESPACE` för att ange ett standardvärde för :attr:`~django.db.models.Options.db_tablespace`. Det är användbart när du vill ange ett tabellutrymme för Djangos inbyggda appar och andra program vars kod du inte kan styra."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:664fb0da35eae1546668250413cc109f:l:sv",
+    "source": {
+      "other": "Django's default behavior is to run in autocommit mode. Each query is immediately committed to the database, unless a transaction is active. :ref:`See below for details <autocommit-details>`."
+    },
+    "old": {
+      "other": "Som standard kör Django med autocommit. Varje fråga sparas omedelbart i databasen, såvida inte en transaktion pågår. :ref:`Läs mer nedan <autocommit-details>`."
+    },
+    "readback": {
+      "other": "Som standard kör Django i autocommit-läge. Varje fråga bekräftas omedelbart i databasen, såvida inte en transaktion pågår. :ref:`Läs mer nedan <autocommit-details>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b14d22464bcee5da0349587a527478d:l:sv",
+    "source": {
+      "other": "It works like this. Before calling a view function, Django starts a transaction. If the response is produced without problems, Django commits the transaction. If the view produces an exception, Django rolls back the transaction."
+    },
+    "old": {
+      "other": "Django startar en transaktion innan vyn anropas. Om vyn skapar ett svar utan fel genomför Django transaktionen. Om vyn utlöser ett undantag återställer Django transaktionen."
+    },
+    "readback": {
+      "other": "Django startar en transaktion innan en vyfunktion anropas. Om vyn skapar ett svar utan fel bekräftar Django transaktionen. Om vyn utlöser ett undantag återställer Django transaktionen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6d64727b4c517265793155e859d8dcc1:l:sv",
+    "source": {
+      "other": "Atomicity is the defining property of database transactions. ``atomic`` allows us to create a block of code within which the atomicity on the database is guaranteed. If the block of code is successfully completed, the changes are committed to the database. If there is an exception, the changes are rolled back."
+    },
+    "old": {
+      "other": "Atomicitet är den definierande egenskapen hos databastransaktioner. Med ``atomic`` kan du skapa ett kodblock där databasen garanterar atomicitet. Om blocket körs klart genomförs ändringarna i databasen. Om ett undantag inträffar återställs ändringarna."
+    },
+    "readback": {
+      "other": "Atomicitet är den definierande egenskapen hos databastransaktioner. Med ``atomic`` kan du skapa ett kodblock där databasens atomicitet garanteras. Om blocket slutförs utan fel bekräftas ändringarna i databasen. Om ett undantag inträffar återställs ändringarna."
+    }
   }
 ]
