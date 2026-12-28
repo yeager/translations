@@ -45934,5 +45934,209 @@
     "readback": {
       "other": "Den nya serialiseraren :ref:`JSONL <serialization-formats-jsonl>` gör det möjligt att använda JSON Lines-formatet med :djadmin:`dumpdata` och :djadmin:`loaddata`. Det kan vara användbart när stora databaser fylls, eftersom data läses in i minnet rad för rad i stället för allt på en gång."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86e52a3305103f56eea5de7512f90670:l:sv",
+    "source": {
+      "other": "The new ``depth`` parameter of ``django.utils.timesince.timesince()`` and ``django.utils.timesince.timeuntil()`` functions allows specifying the number of adjacent time units to return."
+    },
+    "old": {
+      "other": "Den nya parametern ``depth`` för funktionerna ``django.utils.timesince.timesince()`` och ``django.utils.timesince.timeuntil()`` gör det möjligt att ange hur många intilliggande tidsenheter som ska returneras."
+    },
+    "readback": {
+      "other": "Den nya parametern ``depth`` för funktionerna ``django.utils.timesince.timesince()`` och ``django.utils.timesince.timeuntil()`` gör det möjligt att ange hur många på varandra följande tidsenheter som ska returneras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:27a8f5eb87962b66f6696602489581b6:l:sv",
+    "source": {
+      "other": "``DatabaseClient.runshell()`` now gets arguments and an optional dictionary with environment variables to the underlying command-line client from ``DatabaseClient.settings_to_cmd_args_env()`` method. Third-party database backends must implement ``DatabaseClient.settings_to_cmd_args_env()`` or override ``DatabaseClient.runshell()``."
+    },
+    "old": {
+      "other": "``DatabaseClient.runshell()`` hämtar nu argument och en valfri dictionary med miljövariabler för kommandoradsklienten från metoden ``DatabaseClient.settings_to_cmd_args_env()``. Databasmotorer från tredje part måste implementera ``DatabaseClient.settings_to_cmd_args_env()`` eller åsidosätta ``DatabaseClient.runshell()``."
+    },
+    "readback": {
+      "other": "``DatabaseClient.runshell()`` hämtar nu argument och en valfri ordbok med miljövariabler för kommandoradsklienten från metoden ``DatabaseClient.settings_to_cmd_args_env()``. Databasmotorer från tredje part måste implementera ``DatabaseClient.settings_to_cmd_args_env()`` eller åsidosätta ``DatabaseClient.runshell()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3b309710c7f82f69d415acf5c0e5f635:l:sv",
+    "source": {
+      "other": "Minified JavaScript files are no longer included with the admin. If you require these files to be minified, consider using a third party app or external build tool. The minified vendored JavaScript files packaged with the admin (e.g. :ref:`jquery.min.js <contrib-admin-jquery>`) are still included."
+    },
+    "old": {
+      "other": "Administrationsgränssnittet innehåller inte längre minifierade JavaScript-filer. Om du behöver minifiera filerna kan du använda en app från tredje part eller ett externt byggverktyg. De minifierade kopior av JavaScript-filer från tredjepartsbibliotek som följer med administrationsgränssnittet (t.ex. :ref:`jquery.min.js <contrib-admin-jquery>`) ingår fortfarande."
+    },
+    "readback": {
+      "other": "Administrationsgränssnittet innehåller inte längre minifierade JavaScript-filer. Om du behöver minifiera filerna kan du använda en app från tredje part eller ett externt byggverktyg. De minifierade kopior av JavaScript-filer från tredjepartsbibliotek som följer med administrationsgränssnittet (t.ex. :ref:`jquery.min.js <contrib-admin-jquery>`) ingår fortfarande."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7b08b392759fc16b11c661892e61b1bd:l:sv",
+    "source": {
+      "other": "Instantiating an abstract model now raises ``TypeError``."
+    },
+    "old": {
+      "other": "Det går nu att skapa en instans av en abstrakt modell, vilket utlöser ``TypeError``."
+    },
+    "readback": {
+      "other": "Att instansiera en abstrakt modell utlöser nu ``TypeError``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab321c6e906e1c240eff4fc15cf872da:l:sv",
+    "source": {
+      "other": "The ``django.contrib.auth.forms.ReadOnlyPasswordHashField`` form field is now :attr:`~django.forms.Field.disabled` by default. Therefore ``UserChangeForm.clean_password()`` is no longer required to return the initial value."
+    },
+    "old": {
+      "other": "Formulärfältet ``django.contrib.auth.forms.ReadOnlyPasswordHashField`` är nu :attr:`~django.forms.Field.disabled`` som standard. Därför krävs inte längre att ``UserChangeForm.clean_password()`` returnerar det ursprungliga värdet."
+    },
+    "readback": {
+      "other": "Formulärfältet ``django.contrib.auth.forms.ReadOnlyPasswordHashField`` är nu :attr:`~django.forms.Field.disabled` som standard. Därför behöver ``UserChangeForm.clean_password()`` inte längre returnera det ursprungliga värdet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:231a0b18d74ae42a58a93e7c907cf7ee:l:sv",
+    "source": {
+      "other": "The ``default_app_config`` application configuration variable is deprecated, due to the now automatic ``AppConfig`` discovery. See :ref:`whats-new-3.2` for more details."
+    },
+    "old": {
+      "other": "Appskonfigurationsvariabeln ``default_app_config`` är utdaterad, på grund av den nu automatiska ``AppConfig``-upptäckten. Se :ref:`whats-new-3.2` för mer information."
+    },
+    "readback": {
+      "other": "Appkonfigurationsvariabeln ``default_app_config`` fasas ut eftersom ``AppConfig`` nu identifieras automatiskt. Se :ref:`whats-new-3.2` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2c7bf08d798269003f233af0cd103ab5:l:sv",
+    "source": {
+      "other": ":class:`Trunc() <django.db.models.functions.Trunc>` and :class:`Extract() <django.db.models.functions.Extract>` database functions were subject to SQL injection if untrusted data was used as a ``kind``/``lookup_name`` value."
+    },
+    "old": {
+      "other": "Databasfunktionerna :class:`Trunc() <django.db.models.functions.Trunc>` och :class:`Extract() <django.db.models.functions.Extract>` var sårbara för SQL-injektion om data som inte var betrodda användes som värde för ``kind`` eller ``lookup_name``."
+    },
+    "readback": {
+      "other": "Databasfunktionerna :class:`Trunc() <django.db.models.functions.Trunc>` och :class:`Extract() <django.db.models.functions.Extract>` var sårbara för SQL-injektion om obetrodda data användes som värde för ``kind`` eller ``lookup_name``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41c7230d7e9b6bf7e18e9c856be3d5d7:l:sv",
+    "source": {
+      "other": "An application may have been vulnerable to a reflected file download (RFD) attack that sets the Content-Disposition header of a :class:`~django.http.FileResponse` when the ``filename`` was derived from user-supplied input. The ``filename`` is now escaped to avoid this possibility."
+    },
+    "old": {
+      "other": "En app kan ha varit sårbar för en RFD-attack (Reflected File Download) som ställer in Content-Disposition-rubriken i en :class:`~django.http.FileResponse` när ``filnamnet`` härleddes från användarens indata. Filnamnet är nu escapat för att undvika denna möjlighet."
+    },
+    "readback": {
+      "other": "En app kan ha varit sårbar för en RFD-attack (Reflected File Download) som anger HTTP-rubriken Content-Disposition i en :class:`~django.http.FileResponse` när ``filename`` härleddes från användarens indata. Nu specialkodas ``filename`` för att förhindra detta."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2024bed2aa143730cf14630d745c0f67:l:sv",
+    "source": {
+      "other": "Uploading multiple files using one form field has never been supported by :class:`.forms.FileField` or :class:`.forms.ImageField` as only the last uploaded file was validated. Unfortunately, :ref:`uploading_multiple_files` topic suggested otherwise."
+    },
+    "old": {
+      "other": "Det har aldrig gått att ladda upp flera filer via ett enda formulärfält med :class:`.forms.FileField` eller :class:`.forms.ImageField`, eftersom bara den senast uppladdade filen validerades. Tyvärr antydde dokumentationen :ref:`uploading_multiple_files` något annat."
+    },
+    "readback": {
+      "other": "Det har aldrig funnits stöd för att ladda upp flera filer via ett enda formulärfält med :class:`.forms.FileField` eller :class:`.forms.ImageField`, eftersom bara den senast uppladdade filen validerades. Tyvärr antydde dokumentationen :ref:`uploading_multiple_files` något annat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a403aa6a52baabc6b85f6fda522027dd:l:sv",
+    "source": {
+      "other": "Prevented, following a regression in Django 3.2.1, :djadmin:`makemigrations` from generating infinite migrations for a model with ``Meta.ordering`` contained ``OrderBy`` expressions (:ticket:`32714`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 3.2.1 som ledde till att :djadmin:`makemigrations` skapade oändliga migreringar för modeller där ``Meta.ordering`` innehöll ``OrderBy``-uttryck (:ticket:`32714`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 3.2.1 som fick :djadmin:`makemigrations` att skapa en oändlig följd av migreringar för en modell vars ``Meta.ordering`` innehöll ``OrderBy``-uttryck (:ticket:`32714`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1314e053b18c790f974b4f40b8b43074:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 3.2 that caused the incorrect filtering of querysets combined with the ``|`` operator (:ticket:`32717`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 3.2 som ledde till felaktig filtrering av QuerySet-resultat som kombinerats med operatorn ``|`` (:ticket:`32717`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 3.2 som ledde till felaktig filtrering av frågeuppsättningar som kombinerats med operatorn ``|`` (:ticket:`32717`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:60ce34b8fcdca2fa02ffa1bd6a01b90a:l:sv",
+    "source": {
+      "other": "Fixed a regression in Django 3.2 that caused a migration crash on MySQL 8.0.13+ when adding nullable ``BinaryField``, ``JSONField``, or ``TextField`` with a default value (:ticket:`32832`)."
+    },
+    "old": {
+      "other": "Åtgärdade en regression i Django 3.2 som ledde till en krasch vid migrering i MySQL 8.0.13 och senare, när ett null-tillåtande ``BinaryField``, ``JSONField`` eller ``TextField`` med ett standardvärde lades till (:ticket:`32832`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en regression i Django 3.2 som ledde till en krasch vid migrering i MySQL 8.0.13 och senare, när ett ``BinaryField``, ``JSONField`` eller ``TextField`` som tillåter NULL och har ett standardvärde lades till (:ticket:`32832`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:765b34dfe2bdb7711d9576bb4f1f8008:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-4.0>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-4.0>` you'll want to be aware of when upgrading from Django 3.2 or earlier. We've :ref:`begun the deprecation process for some features <deprecated-features-4.0>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-4.0>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-4.0>` som du vill vara medveten om när du uppgraderar från Django 3.2 eller tidigare. Vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-4.0>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-4.0>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-4.0>` som är bra att känna till när du uppgraderar från Django 3.2 eller tidigare. Vi har :ref:`börjat fasa ut vissa funktioner <deprecated-features-4.0>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f2fd4434141d4d76cdcc4bd8e8a39e09:l:sv",
+    "source": {
+      "other": "``scrypt`` password hasher"
+    },
+    "old": {
+      "other": "``scrypt`` lösenord hasher"
+    },
+    "readback": {
+      "other": "Lösenordshashning med ``scrypt``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ffa17444b9ee8d2f24fb653e0c6b07a6:l:sv",
+    "source": {
+      "other": "The new ``django.core.cache.backends.redis.RedisCache`` cache backend provides built-in support for caching with Redis. :pypi:`redis-py <redis>` 3.0.0 or higher is required. For more details, see the :ref:`documentation on caching with Redis in Django <redis>`."
+    },
+    "old": {
+      "other": "Den nya cachebakänden ``django.core.cache.backends.redis.RedisCache`` ger inbyggt stöd för cachelagring med Redis. ``redis-py`` 3.0.0 eller senare krävs. Mer information finns i :ref:`Djangos dokumentation om cachelagring med Redis <redis>`."
+    },
+    "readback": {
+      "other": "Den nya cachebakänden ``django.core.cache.backends.redis.RedisCache`` ger inbyggt stöd för cachelagring med Redis. :pypi:`redis-py <redis>` 3.0.0 eller senare krävs. Mer information finns i :ref:`Djangos dokumentation om cachelagring med Redis <redis>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e4f5bddcbd40d82743c1f9fed06989fd:l:sv",
+    "source": {
+      "other": "The :attr:`.InlineModelAdmin.verbose_name_plural` attribute now fallbacks to the :attr:`.InlineModelAdmin.verbose_name` + ``'s'``."
+    },
+    "old": {
+      "other": "Om attributet :attr:`.InlineModelAdmin.verbose_name_plural` saknas hämtas pluralformen nu från :attr:`.InlineModelAdmin.verbose_name` med tillägget ``'s'``."
+    },
+    "readback": {
+      "other": "Attributet :attr:`.InlineModelAdmin.verbose_name_plural` får nu som reservvärde :attr:`.InlineModelAdmin.verbose_name` följt av ``'s'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e92a97911e3750959fbf864ead80a058:l:sv",
+    "source": {
+      "other": "New :meth:`QuerySet.contains(obj) <.QuerySet.contains>` method returns whether the queryset contains the given object. This tries to perform the query in the simplest and fastest way possible."
+    },
+    "old": {
+      "other": "Den nya metoden :meth:`QuerySet.contains(obj) <.QuerySet.contains>` anger om en QuerySet innehåller det angivna objektet. Frågan utförs på enklast och snabbast möjliga sätt."
+    },
+    "readback": {
+      "other": "Den nya metoden :meth:`QuerySet.contains(obj) <.QuerySet.contains>` anger om en frågeuppsättning innehåller det angivna objektet. Den försöker utföra frågan på enklast och snabbast möjliga sätt."
+    }
   }
 ]
