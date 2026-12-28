@@ -2520,30 +2520,6 @@
     }
   },
   {
-    "id": "o:django:p:django-docs:r:howto:s:bf54358ca4e8ca2216dae36b09cf118c:l:sv",
-    "source": {
-      "other": "There's any number of ways you might do this, but if the provider has an API, you can use a :doc:`custom file storage backend </howto/custom-file-storage>` to integrate the CDN with your Django project. If you've written or are using a 3rd party custom storage backend, you can tell :djadmin:`collectstatic` to use it by setting ``staticfiles`` in :setting:`STORAGES`."
-    },
-    "old": {
-      "other": "Det finns flera sätt att göra detta. Om leverantören har ett API kan du använda en :doc:`egen bakände för fillagring </howto/custom-file-storage>` för att integrera CDN-tjänsten med Django-projektet. Om du har skrivit eller använder en egen lagringsbakände från tredje part kan du låta :djadmin:`collectstatic` använda den genom att ange den för ``staticfiles`` i :setting:`STORAGES`."
-    },
-    "readback": {
-      "other": "Det finns flera sätt att göra detta. Om leverantören har ett API kan du använda en :doc:`ett eget system för fillagring </howto/custom-file-storage>` för att integrera CDN-tjänsten med Django-projektet. Om du har skrivit eller använder en eget lagringssystem från tredje part kan du låta :djadmin:`collectstatic` använda den genom att ange den för ``staticfiles`` i :setting:`STORAGES`."
-    }
-  },
-  {
-    "id": "o:django:p:django-docs:r:howto:s:f5b5c38a9e0d3a8bc0bbed42e24702d5:l:sv",
-    "source": {
-      "other": "For example, if you've written an S3 storage backend in ``myproject.storage.S3Storage`` you could use it with::"
-    },
-    "old": {
-      "other": "Om du till exempel har skrivit en S3-lagringsbakände i ``myproject.storage.S3Storage`` kan du använda den så här::"
-    },
-    "readback": {
-      "other": "Om du till exempel har skrivit en S3-lagringssystem i ``myproject.storage.S3Storage`` kan du använda den så här::"
-    }
-  },
-  {
     "id": "o:django:p:django-docs:r:howto:s:e8e38a9cadcc91043999c655a7aee203:l:sv",
     "source": {
       "other": "Once that's done, all you have to do is run :djadmin:`collectstatic` and your static files would be pushed through your storage package up to S3. If you later needed to switch to a different storage provider, you may only have to change ``staticfiles`` in the :setting:`STORAGES` setting."
@@ -2553,18 +2529,6 @@
     },
     "readback": {
       "other": "När det är gjort är allt du behöver göra att köra :djadmin:`collectstatic` och dina statiska filer kommer att överföras till S3 via ditt lagringspaket. Om du senare behöver byta till en annan lagringsleverantör kan du bara behöva ändra ``staticfiles`` i inställningen :setting:`STORAGES`."
-    }
-  },
-  {
-    "id": "o:django:p:django-docs:r:howto:s:125443c89dca3f605f2f4fc933f93fd3:l:sv",
-    "source": {
-      "other": "For details on how you'd write one of these backends, see :doc:`/howto/custom-file-storage`. There are 3rd party apps available that provide storage backends for many common file storage APIs. A good starting point is the `overview at djangopackages.org <https://djangopackages.org/grids/g/storage-backends/>`_."
-    },
-    "old": {
-      "other": "Se :doc:`/howto/custom-file-storage` för information om hur du skriver en sådan bakände. Det finns tredjepartsappar som tillhandahåller lagringsbakänder för många vanliga fillagringsgränssnitt. En bra utgångspunkt är `översikten på djangopackages.org <https://djangopackages.org/grids/g/storage-backends/>`_."
-    },
-    "readback": {
-      "other": "Se :doc:`/howto/custom-file-storage` för information om hur du skriver en sådant system. Det finns tredjepartsappar som tillhandahåller lagringssystem för många vanliga fillagringsgränssnitt. En bra utgångspunkt är `översikten på djangopackages.org <https://djangopackages.org/grids/g/storage-backends/>`_."
     }
   },
   {
@@ -2601,6 +2565,126 @@
     },
     "readback": {
       "other": "Ditt projekt kommer förmodligen också att ha statiska resurser som inte är knutna till en viss app. Förutom att använda en ``static/``-katalog i dina appar kan du definiera en lista över kataloger (:setting:`STATICFILES_DIRS`) i din inställningsfil där Django också kommer att leta efter statiska filer. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bf54358ca4e8ca2216dae36b09cf118c:l:sv",
+    "source": {
+      "other": "There's any number of ways you might do this, but if the provider has an API, you can use a :doc:`custom file storage backend </howto/custom-file-storage>` to integrate the CDN with your Django project. If you've written or are using a 3rd party custom storage backend, you can tell :djadmin:`collectstatic` to use it by setting ``staticfiles`` in :setting:`STORAGES`."
+    },
+    "old": {
+      "other": "Det finns flera sätt att göra detta. Om leverantören har ett API kan du använda en :doc:`ett eget system för fillagring </howto/custom-file-storage>` för att integrera CDN-tjänsten med Django-projektet. Om du har skrivit eller använder en eget lagringssystem från tredje part kan du låta :djadmin:`collectstatic` använda den genom att ange den för ``staticfiles`` i :setting:`STORAGES`."
+    },
+    "readback": {
+      "other": "Det finns flera sätt att göra detta. Om leverantören har ett API kan du använda ett :doc:`eget system för fillagring </howto/custom-file-storage>` för att integrera CDN-tjänsten med Django-projektet. Om du har skrivit eller använder ett eget lagringssystem från tredje part kan du låta :djadmin:`collectstatic` använda det genom att ange det för ``staticfiles`` i :setting:`STORAGES`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f5b5c38a9e0d3a8bc0bbed42e24702d5:l:sv",
+    "source": {
+      "other": "For example, if you've written an S3 storage backend in ``myproject.storage.S3Storage`` you could use it with::"
+    },
+    "old": {
+      "other": "Om du till exempel har skrivit en S3-lagringssystem i ``myproject.storage.S3Storage`` kan du använda den så här::"
+    },
+    "readback": {
+      "other": "Om du till exempel har skrivit ett S3-lagringssystem i ``myproject.storage.S3Storage`` kan du använda det så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:125443c89dca3f605f2f4fc933f93fd3:l:sv",
+    "source": {
+      "other": "For details on how you'd write one of these backends, see :doc:`/howto/custom-file-storage`. There are 3rd party apps available that provide storage backends for many common file storage APIs. A good starting point is the `overview at djangopackages.org <https://djangopackages.org/grids/g/storage-backends/>`_."
+    },
+    "old": {
+      "other": "Se :doc:`/howto/custom-file-storage` för information om hur du skriver en sådant system. Det finns tredjepartsappar som tillhandahåller lagringssystem för många vanliga fillagringsgränssnitt. En bra utgångspunkt är `översikten på djangopackages.org <https://djangopackages.org/grids/g/storage-backends/>`_."
+    },
+    "readback": {
+      "other": "Se :doc:`/howto/custom-file-storage` för information om hur du skriver ett sådant system. Det finns tredjepartsappar som tillhandahåller lagringssystem för många vanliga fillagringsgränssnitt. En bra utgångspunkt är `översikten på djangopackages.org <https://djangopackages.org/grids/g/storage-backends/>`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fb044236fd73061c145a422db90cd5c8:l:sv",
+    "source": {
+      "other": "Finally, static files are served via a wrapper at the WSGI application layer. As a consequence, static files requests do not pass through the normal :doc:`middleware chain </topics/http/middleware>`."
+    },
+    "old": {
+      "other": "Slutligen serveras statiska filer via ett omslag i WSGI:s applager. Som en konsekvens av detta passerar inte förfrågningar om statiska filer genom den normala :doc:`middleware-kedjan </topics/http/middleware>`."
+    },
+    "readback": {
+      "other": "Slutligen tillhandahålls statiska filer via ett omslag i WSGI-programlagret. Som en konsekvens av detta passerar inte begäranden om statiska filer genom den normala :doc:`middleware-kedjan </topics/http/middleware>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3134eebe339f1cffa5f515205253b066:l:sv",
+    "source": {
+      "other": "When running tests that use actual HTTP requests instead of the built-in testing client (i.e. when using the built-in :class:`LiveServerTestCase <django.test.LiveServerTestCase>`) the static assets need to be served along the rest of the content so the test environment reproduces the real one as faithfully as possible, but ``LiveServerTestCase`` has only very basic static file-serving functionality: It doesn't know about the finders feature of the ``staticfiles`` application and assumes the static content has already been collected under :setting:`STATIC_ROOT`."
+    },
+    "old": {
+      "other": "När du kör tester som använder faktiska HTTP-förfrågningar istället för den inbyggda testklienten (dvs. när du använder den inbyggda :class:`LiveServerTestCase <django.test.LiveServerTestCase>`) måste de statiska tillgångarna serveras tillsammans med resten av innehållet så att testmiljön återger den verkliga så troget som möjligt, men ``LiveServerTestCase`` har endast mycket grundläggande funktionalitet för servering av statiska filer: Det känner inte till sökfunktionen i appen ``staticfiles`` och förutsätter att det statiska innehållet redan har samlats under :setting:`STATIC_ROOT`."
+    },
+    "readback": {
+      "other": "När du kör tester som använder faktiska HTTP-begäranden i stället för den inbyggda testklienten (dvs. när du använder den inbyggda :class:`LiveServerTestCase <django.test.LiveServerTestCase>`) måste de statiska resurserna tillhandahållas tillsammans med resten av innehållet så att testmiljön återger den verkliga så troget som möjligt, men ``LiveServerTestCase`` har endast mycket grundläggande funktionalitet för tillhandahållande av statiska filer: Det känner inte till sökfunktionen i appen ``staticfiles`` och förutsätter att det statiska innehållet redan har samlats under :setting:`STATIC_ROOT`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:45cb108bb39b7cbe589e323f4c1dd97e:l:sv",
+    "source": {
+      "other": "Set the :setting:`STATIC_ROOT` setting to the directory from which you'd like to serve these files, for example::"
+    },
+    "old": {
+      "other": "Ställ in :setting:`STATIC_ROOT` till den katalog från vilken du vill servera dessa filer, till exempel::"
+    },
+    "readback": {
+      "other": "Ställ in :setting:`STATIC_ROOT` till den katalog från vilken du vill tillhandahålla dessa filer, till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:527677ea72d0628fffd79ca38a37ab1f:l:sv",
+    "source": {
+      "other": "Now we *might* be able to get away with putting our static files directly in ``my_app/static/`` (rather than creating another ``my_app`` subdirectory), but it would actually be a bad idea. Django will use the first static file it finds whose name matches, and if you had a static file with the same name in a *different* application, Django would be unable to distinguish between them. We need to be able to point Django at the right one, and the best way to ensure this is by *namespacing* them. That is, by putting those static files inside *another* directory named for the application itself."
+    },
+    "old": {
+      "other": "Nu skulle vi *kanske* kunna komma undan med att lägga våra statiska filer direkt i ``my_app/static/`` (snarare än att skapa en annan ``my_app`` underkatalog), men det skulle faktiskt vara en dålig idé. Django kommer att använda den första statiska filen som den hittar vars namn matchar, och om du hade en statisk fil med samma namn i en *annan* app skulle Django inte kunna skilja mellan dem. Vi måste kunna peka Django på den rätta, och det bästa sättet att säkerställa detta är genom att *namnrymder* dem. Det vill säga genom att lägga dessa statiska filer i *en annan* katalog med samma namn som appen."
+    },
+    "readback": {
+      "other": "Nu skulle vi *kanske* kunna komma undan med att lägga våra statiska filer direkt i ``my_app/static/`` (snarare än att skapa en annan ``my_app`` underkatalog), men det skulle faktiskt vara en dålig idé. Django kommer att använda den första statiska filen som den hittar vars namn matchar, och om du hade en statisk fil med samma namn i en *annan* app skulle Django inte kunna skilja mellan dem. Vi måste kunna peka Django på den rätta, och det bästa sättet att säkerställa detta är genom att lägga dem i en *namnrymd*. Det vill säga genom att lägga dessa statiska filer i *en annan* katalog med samma namn som appen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c81db5a0ff04178dc900f1f861868ba0:l:sv",
+    "source": {
+      "other": "Use a web server of your choice to serve the files. :doc:`/howto/static-files/deployment` covers some common deployment strategies for static files."
+    },
+    "old": {
+      "other": "Använd en webbserver som du väljer för att tillhandahålla filerna. :doc:`/howto/static-files/deployment` beskriver några vanliga strategier för driftsättning av statiska filer."
+    },
+    "readback": {
+      "other": "Använd en webbserver efter eget val för att tillhandahålla filerna. :doc:`/howto/static-files/deployment` beskriver några vanliga strategier för driftsättning av statiska filer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6d0c202b6af8f13ce71233cb187ee16d:l:sv",
+    "source": {
+      "other": "Read the :doc:`release notes </releases/index>` for each 'final' release from the one after your current Django version, up to and including the version to which you plan to upgrade."
+    },
+    "old": {
+      "other": "Läs :doc:`versionsinformationen </releases/index>` för varje slutlig utgåva, från den efter din nuvarande Django-version till och med den version du vill uppgradera till."
+    },
+    "readback": {
+      "other": "Läs :doc:`versionsanteckningarna </releases/index>` för varje slutlig utgåva, från den efter din nuvarande Django-version till och med den version du vill uppgradera till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f5dd1c582f579dd6e93d44b2b5a98d37:l:sv",
+    "source": {
+      "other": "If you're upgrading through more than one feature version (e.g. 2.0 to 2.2), it's usually easier to upgrade through each feature release incrementally (2.0 to 2.1 to 2.2) rather than to make all the changes for each feature release at once. For each feature release, use the latest patch release (e.g. for 2.1, use 2.1.15)."
+    },
+    "old": {
+      "other": "Om du uppgraderar över flera funktionsversioner, till exempel från 2.0 till 2.2, är det oftast enklare att ta en version i taget, från 2.0 till 2.1 och sedan till 2.2. Använd den senaste korrigeringsutgåvan för varje version, till exempel 2.1.15 för 2.1."
+    },
+    "readback": {
+      "other": "Om du uppgraderar över flera funktionsutgåvor, till exempel från 2.0 till 2.2, är det oftast enklare att ta en version i taget, från 2.0 till 2.1 och sedan till 2.2. Använd den senaste korrigeringsutgåvan för varje version, till exempel 2.1.15 för 2.1."
     }
   }
 ]
