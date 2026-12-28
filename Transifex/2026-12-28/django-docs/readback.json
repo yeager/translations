@@ -31258,5 +31258,305 @@
     "readback": {
       "other": "Om du skickar en ``QuerySet`` från ``values()`` eller ``values_list()`` som värde till ett ``__in``-uppslag måste du se till att du bara hämtar ett fält i resultatet. Följande fungerar till exempel (för att filtrera på bloggnamn)::"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c37db6daa208cfb305d1847dcad4747a:l:sv",
+    "source": {
+      "other": "Filtering a ``DateTimeField`` with dates won't include items on the last day, because the bounds are interpreted as \"0am on the given date\". If ``pub_date`` was a ``DateTimeField``, the above expression would be turned into this SQL:"
+    },
+    "old": {
+      "other": "Om du filtrerar ett ``DateTimeField`` med datum ingår inga poster från den sista dagen, eftersom gränserna tolkas som ”kl. 00.00 på det angivna datumet”. Om ``pub_date`` var ett ``DateTimeField`` skulle uttrycket ovan omvandlas till följande SQL:"
+    },
+    "readback": {
+      "other": "Om du filtrerar ett `DateTimeField` med datum ingår inga poster från den sista dagen, eftersom gränserna tolkas som ”kl. 00.00 på det angivna datumet”. Om `pub_date` vore ett `DateTimeField` skulle uttrycket ovan omvandlas till följande SQL:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c04e23ca5e033ab4698099978280eb71:l:sv",
+    "source": {
+      "other": "When :setting:`USE_TZ` is ``True``, datetime fields are converted to the current time zone before filtering. This requires :ref:`time zone definitions in the database <database-time-zone-definitions>`."
+    },
+    "old": {
+      "other": "När :setting:`USE_TZ` är ``True`` konverteras datetime-fält till den aktuella tidszonen före filtrering. Detta kräver :ref:`tidszonsdefinitioner i databasen <database-time-zone-definitions>`."
+    },
+    "readback": {
+      "other": "När :setting:`USE_TZ` är ``True`` konverteras fält med datum och tid till den aktuella tidszonen före filtrering. Detta kräver :ref:`tidszonsdefinitioner i databasen <database-time-zone-definitions>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dfc70b46f625fc6bf5e53a9c77bd46a7:l:sv",
+    "source": {
+      "other": "For date and datetime fields, an exact ISO 8601 week-numbering year match. Allows chaining additional field lookups. Takes an integer year."
+    },
+    "old": {
+      "other": "För datumfält och fält med datum och tid matchas ISO 8601:s veckonumreringsår exakt. Du kan kedja ytterligare fältuppslag. Tar emot ett år som heltal."
+    },
+    "readback": {
+      "other": "För datumfält och fält med datum och tid matchas ISO 8601:s veckoår exakt. Du kan kedja ytterligare fältuppslag. Tar emot ett år som heltal."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0a53042a5a88eade26ae4256cd5cf063:l:sv",
+    "source": {
+      "other": "Note this will match any record with a ``pub_date`` that falls on a Monday (day 2 of the week), regardless of the month or year in which it occurs. Week days are indexed with day 1 being Sunday and day 7 being Saturday."
+    },
+    "old": {
+      "other": "Observera att detta kommer att matcha alla poster med ett ``pub_date`` som infaller på en måndag (dag 2 i veckan), oavsett vilken månad eller vilket år det inträffar. Veckodagar är indexerade så att dag 1 är söndag och dag 7 är lördag."
+    },
+    "readback": {
+      "other": "Observera att detta matchar alla poster med ett ``pub_date`` som infaller på en måndag (dag 2 i veckan), oavsett månad eller år. Veckodagarna numreras från 1 för söndag till 7 för lördag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d54613f5c01c91e11104954ba89abc92:l:sv",
+    "source": {
+      "other": "Note this will match any record with a ``pub_date`` that falls on a Monday (day 1 of the week), regardless of the month or year in which it occurs. Week days are indexed with day 1 being Monday and day 7 being Sunday."
+    },
+    "old": {
+      "other": "Observera att detta kommer att matcha alla poster med ett ``pub_date`` som infaller på en måndag (dag 1 i veckan), oavsett vilken månad eller vilket år det inträffar. Veckodagar är indexerade så att dag 1 är måndag och dag 7 är söndag."
+    },
+    "readback": {
+      "other": "Observera att detta matchar alla poster med ett ``pub_date`` som infaller på en måndag (dag 1 i veckan), oavsett månad eller år. Veckodagarna numreras från 1 för måndag till 7 för söndag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:422f09cb10460157774b4d4fd1019ec8:l:sv",
+    "source": {
+      "other": "For date and datetime fields, a 'quarter of the year' match. Allows chaining additional field lookups. Takes an integer value between 1 and 4 representing the quarter of the year."
+    },
+    "old": {
+      "other": "För datum- och datetime-fält, en matchning av \"kvartal i året\". Tillåter kedjning av ytterligare fältuppslagningar. Tar ett heltalsvärde mellan 1 och 4 som representerar kvartalet i året."
+    },
+    "readback": {
+      "other": "För datumfält och fält med datum och tid matchas kvartalet på året. Du kan kedja ytterligare fältuppslag. Tar emot ett heltal mellan 1 och 4 som anger kvartalet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a41058ea14b92e2a60221a2dc26f83f6:l:sv",
+    "source": {
+      "other": "``minute``"
+    },
+    "old": {
+      "other": "``minut``"
+    },
+    "readback": {
+      "other": "``minute``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f56e29d10b7a20ff7a3c07fe7ba860e6:l:sv",
+    "source": {
+      "other": "The regular expression syntax is that of the database backend in use. In the case of SQLite, which has no built in regular expression support, this feature is provided by a (Python) user-defined REGEXP function, and the regular expression syntax is therefore that of Python's ``re`` module."
+    },
+    "old": {
+      "other": "Syntaxen för reguljära uttryck är den som används i databasens backend. När det gäller SQLite, som inte har något inbyggt stöd för reguljära uttryck, tillhandahålls denna funktion av en (Python) användardefinierad REGEXP-funktion, och syntaxen för reguljära uttryck är därför den som används i Pythons modul ``re``."
+    },
+    "readback": {
+      "other": "Syntaxen för reguljära uttryck är den som används av den aktuella databasbakänden. I SQLite, som saknar inbyggt stöd för reguljära uttryck, tillhandahålls funktionen av en användardefinierad REGEXP-funktion i Python. Syntaxen är därför den som används i Pythons modul ``re``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c15e2bf87577d5001694ce456dfea3a:l:sv",
+    "source": {
+      "other": "Django provides the following aggregation functions in the ``django.db.models`` module. For details on how to use these aggregate functions, see :doc:`the topic guide on aggregation </topics/db/aggregation>`. See the :class:`~django.db.models.Aggregate` documentation to learn how to create your aggregates."
+    },
+    "old": {
+      "other": "Django tillhandahåller följande aggregeringsfunktioner i modulen ``django.db.models``. För detaljer om hur du använder dessa aggregeringsfunktioner, se :doc:`ämnesguiden om aggregering </topics/db/aggregation>`. Se :class:`~django.db.models.Aggregate`-dokumentationen för att lära dig hur du skapar dina aggregat."
+    },
+    "readback": {
+      "other": "Django tillhandahåller följande aggregeringsfunktioner i modulen ``django.db.models``. Mer information om hur du använder dem finns i :doc:`ämnesguiden om aggregering </topics/db/aggregation>`. Se dokumentationen för :class:`~django.db.models.Aggregate` för att lära dig skapa egna aggregat."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:25ead50a11d729947a38fa77ec3bae98:l:sv",
+    "source": {
+      "other": "An optional argument that allows specifying a value to use as a default value when the queryset (or grouping) contains no entries."
+    },
+    "old": {
+      "other": "Ett valfritt argument som gör det möjligt att ange ett värde som ska användas som standardvärde när frågeuppsättningen (eller grupperingen) inte innehåller några poster."
+    },
+    "readback": {
+      "other": "Ett valfritt argument som gör det möjligt att ange ett standardvärde när frågemängden (eller grupperingen) inte innehåller några poster."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:34ccd94ecd2f65cd7e003f759a421f7d:l:sv",
+    "source": {
+      "other": "When the ``ONLY_FULL_GROUP_BY`` SQL mode is enabled on MySQL it may be necessary to use ``AnyValue`` if an aggregation includes a mix of aggregate and non-aggregate functions. Using ``AnyValue`` allows the non-aggregate function to be referenced in the select list when database cannot determine that it is functionally dependent on the columns in the `group by`_ clause. See the :ref:`aggregation documentation <aggregation-mysql-only-full-group-by>` for more details."
+    },
+    "old": {
+      "other": "När SQL-läget ``ONLY_FULL_GROUP_BY`` är aktiverat i MySQL kan det vara nödvändigt att använda ``AnyValue`` om en aggregering innehåller både aggregerande och icke-aggregerande funktioner. Med ``AnyValue`` kan den icke-aggregerande funktionen anges i urvalslistan när databasen inte kan avgöra att den är funktionellt beroende av kolumnerna i `group by`_-satsen. Mer information finns i :ref:`dokumentationen om aggregering <aggregation-mysql-only-full-group-by>`."
+    },
+    "readback": {
+      "other": "När SQL-läget ``ONLY_FULL_GROUP_BY`` är aktiverat i MySQL kan det vara nödvändigt att använda ``AnyValue`` om en aggregering innehåller både aggregerande och icke-aggregerande funktioner. Med ``AnyValue`` kan den icke-aggregerande funktionen anges i urvalslistan när databasen inte kan avgöra att den är funktionellt beroende av kolumnerna i ``GROUP BY``-satsen. Mer information finns i :ref:`dokumentationen om aggregering <aggregation-mysql-only-full-group-by>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a1c200c2dc42a5693325994cb3021f2d:l:sv",
+    "source": {
+      "other": "Optional. By default, ``StdDev`` returns the population standard deviation. However, if ``sample=True``, the return value will be the sample standard deviation."
+    },
+    "old": {
+      "other": "Valfritt. Som standard returnerar ``StdDev`` populationens standardavvikelse. Om ``sample=True`` returneras i stället stickprovets standardavvikelse."
+    },
+    "readback": {
+      "other": "Valfritt. Som standard returnerar ``StdDev`` populationens standardavvikelse. Om ``sample=True`` returneras i stället stickprovets standardavvikelse."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:24ee48155edc6d2dac20cc0ed802aceb:l:sv",
+    "source": {
+      "other": "Returns the maximum value of the given expression."
+    },
+    "old": {
+      "other": "Returnerar det maximala värdet för det angivna uttrycket."
+    },
+    "readback": {
+      "other": "Returnerar det största värdet för det angivna uttrycket."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:630e6f71c3fa47e8a9fe8df3eb4731f1:l:sv",
+    "source": {
+      "other": "A ``Q()`` object represents an SQL condition that can be used in database-related operations. It's similar to how an :class:`F() <django.db.models.F>` object represents the value of a model field or annotation. They make it possible to define and reuse conditions. These can be negated using the ``~`` (``NOT``) operator, and combined using operators such as ``|`` (``OR``), ``&`` (``AND``), and ``^`` (``XOR``). See :ref:`complex-lookups-with-q`."
+    },
+    "old": {
+      "other": "Ett ``Q()``-objekt representerar ett SQL-villkor som kan användas i databasrelaterade operationer. Det liknar hur ett :class:`F() <django.db.models.F>`-objekt representerar värdet på ett modellfält eller en annotering. De gör det möjligt att definiera och återanvända villkor. Dessa kan negeras med hjälp av operatorn ``~`` (``NOT``) och kombineras med hjälp av operatorer som ``|`` (``OR``), ``&`` (``AND``) och ``^`` (``XOR``). Se :ref:`complex-lookups-with-q`."
+    },
+    "readback": {
+      "other": "Ett `Q()`-objekt representerar ett SQL-villkor som kan användas i databasrelaterade operationer. Ett sådant objekt liknar ett :class:`F() <django.db.models.F>`-objekt som representerar värdet på ett modellfält eller en annotering. Q-objekt gör det möjligt att definiera och återanvända villkor. Villkoren kan negeras med operatorn ``~`` (``NOT``) och kombineras med operatorer som ``|`` (``OR``), ``&`` (``AND``) och ``^`` (``XOR``). Se :ref:`complex-lookups-with-q`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2512515b591a8a47beed33fda0d4bd44:l:sv",
+    "source": {
+      "other": "Pass an iterable of model instances (must all be of the same class and able to be iterated multiple times) and the lookups or :class:`Prefetch` objects you want to prefetch for. For example:"
+    },
+    "old": {
+      "other": "Skicka in en itererbar samling modellinstanser, som alla måste ha samma klass och kunna itereras flera gånger, samt de uppslag eller :class:`Prefetch`-objekt som du vill läsa in i förväg. Till exempel:"
+    },
+    "readback": {
+      "other": "Skicka in en itererbar samling modellinstanser, som alla måste ha samma klass och kunna itereras flera gånger, samt de uppslag eller :class:`Prefetch`-objekt som du vill läsa in i förväg. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0c598b829e18330d1d105ac75f3ab627:l:sv",
+    "source": {
+      "other": "``FilteredRelation`` is used with :meth:`~.QuerySet.annotate` to create an ``ON`` clause when a ``JOIN`` is performed. It doesn't act on the default relationship but on the annotation name (``pizzas_vegetarian`` in example below)."
+    },
+    "old": {
+      "other": "``FilteredRelation`` används med :meth:`~.QuerySet.annotate` för att skapa en ``ON``-sats när en ``JOIN`` utförs. Den verkar inte på standardrelationen utan på annoteringsnamnet (``pizzas_vegetarian`` i exemplet nedan)."
+    },
+    "readback": {
+      "other": "``FilteredRelation`` används med :meth:`~.QuerySet.annotate` för att skapa en ``ON``-sats när en ``JOIN`` utförs. Den verkar på annoteringens namn (``pizzas_vegetarian`` i exemplet nedan), inte på standardrelationen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a34459c5dc7d2b2a3261f9a9f47f2ed1:l:sv",
+    "source": {
+      "other": "If there are a large number of pizzas, this queryset performs better than:"
+    },
+    "old": {
+      "other": "Om det finns ett stort antal pizzor fungerar denna frågeuppsättning bättre än:"
+    },
+    "readback": {
+      "other": "Om det finns ett stort antal pizzor fungerar denna frågemängd bättre än:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5c93e623f3e3bfc49c89e656e08b7796:l:sv",
+    "source": {
+      "other": "because the filtering in the ``WHERE`` clause of the first queryset will only operate on vegetarian pizzas."
+    },
+    "old": {
+      "other": "eftersom filtreringen i ``WHERE``-klausulen i den första frågeuppsättningen bara fungerar på vegetariska pizzor."
+    },
+    "readback": {
+      "other": "eftersom filtreringen i ``WHERE``-satsen i den första frågemängden bara gäller vegetariska pizzor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ff1c60e96b8404764190bf3ab31ce1d:l:sv",
+    "source": {
+      "other": "A \"related manager\" is a manager used in a one-to-many or many-to-many related context. This happens in two cases:"
+    },
+    "old": {
+      "other": "En ”relaterad hanterare” används i en en-till-många- eller många-till-många-relation. Det sker i två fall:"
+    },
+    "readback": {
+      "other": "En ”relaterad hanterare” är en hanterare som används i en en-till-många- eller många-till-många-relation. Det förekommer i två fall:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38386eec412a0441454b3bdfc2467d1a:l:sv",
+    "source": {
+      "other": "Removes the specified model objects from the related object set:"
+    },
+    "old": {
+      "other": "Tar bort de angivna modellobjekten från den relaterade objektuppsättningen:"
+    },
+    "readback": {
+      "other": "Tar bort de angivna modellobjekten från mängden relaterade objekt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4b54867ea7a4d706442aa0d9146cd800:l:sv",
+    "source": {
+      "other": "Just like ``remove()``, ``clear()`` is only available on :class:`~django.db.models.ForeignKey`\\s where ``null=True`` and it also accepts the ``bulk`` keyword argument."
+    },
+    "old": {
+      "other": "Precis som ``remove()`` är ``clear()`` bara tillgänglig för :class:`~django.db.models.ForeignKey` där ``null=True``. Den tar också emot nyckelordsargumentet ``bulk``."
+    },
+    "readback": {
+      "other": "Precis som ``remove()`` är ``clear()`` bara tillgänglig för :class:`~django.db.models.ForeignKey` där ``null=True``. Den tar också emot nyckelordsargumentet ``bulk``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7ff32a335d05c75d01f7c590c72a18d5:l:sv",
+    "source": {
+      "other": "Note that since ``set()`` is a compound operation, it is subject to race conditions. For instance, new objects may be added to the database in between the call to ``clear()`` and the call to ``add()``."
+    },
+    "old": {
+      "other": "Eftersom ``set()`` är en sammansatt åtgärd kan den påverkas av kapplöpningstillstånd. Nya objekt kan till exempel läggas till i databasen mellan anropen till ``clear()`` och ``add()``."
+    },
+    "readback": {
+      "other": "Eftersom ``set()`` är en sammansatt åtgärd kan konkurrensproblem uppstå. Nya objekt kan till exempel läggas till i databasen mellan anropen till ``clear()`` och ``add()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:acf23c9ded393f6b31ab7652b8772ed7:l:sv",
+    "source": {
+      "other": "Required. A list, tuple, ``QuerySet``, or other sliceable object with a ``count()`` or ``__len__()`` method. For consistent pagination, ``QuerySet``\\s should be ordered, e.g. with an :meth:`~django.db.models.query.QuerySet.order_by` clause or with a default :attr:`~django.db.models.Options.ordering` on the model."
+    },
+    "old": {
+      "other": "Obligatoriskt. En lista, tupel, ``QuerySet`` eller annat objekt som kan skivas och har en metod ``count()`` eller ``__len__``. För konsekvent paginering bör ``QuerySet``-objekt vara sorterade, till exempel med en :meth:`~django.db.models.query.QuerySet.order_by`-sats eller med modellens standardinställning :attr:`~django.db.models.Options.ordering`."
+    },
+    "readback": {
+      "other": "Obligatoriskt. En lista, tupel, ``QuerySet`` eller annat objekt som kan delas upp i skivor och har en metod ``count()`` eller ``__len__()``. För konsekvent paginering bör ``QuerySet``-objekt vara sorterade, till exempel med en :meth:`~django.db.models.query.QuerySet.order_by`-sats eller med modellens standardinställning :attr:`~django.db.models.Options.ordering`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8e9c4aabc775cffb0a9b7fa3054a9347:l:sv",
+    "source": {
+      "other": "Performance issues paginating large ``QuerySet``\\s"
+    },
+    "old": {
+      "other": "Prestandaproblem vid paginering av stora ``QuerySet``"
+    },
+    "readback": {
+      "other": "Prestandaproblem vid paginering av stora ``QuerySet``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c52861044edf9d24b479cebfa90c2afa:l:sv",
+    "source": {
+      "other": "Returns a :class:`Page` object with the given 1-based index, while also handling out of range and invalid page numbers."
+    },
+    "old": {
+      "other": "Returnerar ett :class:`Page`-objekt med det angivna indexet, som börjar på 1, och hanterar även sidnummer utanför intervallet och ogiltiga sidnummer."
+    },
+    "readback": {
+      "other": "Returnerar ett :class:`Page`-objekt med det angivna indexet, som börjar på 1, och hanterar även sidnummer utanför intervallet och ogiltiga sidnummer."
+    }
   }
 ]
