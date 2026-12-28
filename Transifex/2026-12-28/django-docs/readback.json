@@ -53242,5 +53242,221 @@
     "readback": {
       "other": "Tänk på att alla utdata från Django inte kan skickas oförändrade till :mod:`json`. Om ett objekt som ska serialiseras till exempel innehåller en egen typ måste du skriva en egen :mod:`json`-kodare för den. Du kan göra så här::"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fa00230e9d9dcca86a2537de1db75112:l:sv",
+    "source": {
+      "other": "For example, let’s consider a csv serializer and deserializer. First, define a ``Serializer`` and a ``Deserializer`` class. These can override existing serialization format classes:"
+    },
+    "old": {
+      "other": "Vi kan till exempel skapa en serialiserare och deserialiserare för CSV. Definiera först klasserna ``Serializer`` och ``Deserializer``. De kan ärva från klasser för befintliga serialiseringsformat:"
+    },
+    "readback": {
+      "other": "Tänk dig till exempel en serialiserare och deserialiserare för CSV. Definiera först klasserna ``Serializer`` och ``Deserializer``. De kan ersätta befintliga klasser för serialiseringsformat:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1d6a8711ba45e862af24f660553e636a:l:sv",
+    "source": {
+      "other": "However, if we add natural key handling to Person, the fixture becomes much more humane. To add natural key handling, you define a default Manager for Person with a ``get_by_natural_key()`` method. In the case of a Person, a good natural key might be the pair of first and last name::"
+    },
+    "old": {
+      "other": "Om vi lägger till stöd för naturliga nycklar i ``Person`` blir fixturen enklare att förstå. Definiera en standardhanterare för ``Person`` med metoden ``get_by_natural_key()``. För ``Person`` kan den naturliga nyckeln exempelvis bestå av för- och efternamn::"
+    },
+    "readback": {
+      "other": "Om vi däremot lägger till stöd för naturliga nycklar i ``Person`` blir fixturen enklare att förstå. Definiera en standardhanterare för ``Person`` med metoden ``get_by_natural_key()``. För ``Person`` kan den naturliga nyckeln exempelvis bestå av för- och efternamn:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0ec95f4f96148a258b47126c0aef09a5:l:sv",
+    "source": {
+      "other": "That method should always return a natural key tuple -- in this example, ``(first name, last name)``. Then, when you call ``serializers.serialize()``, you provide ``use_natural_foreign_keys=True`` or ``use_natural_primary_keys=True`` arguments:"
+    },
+    "old": {
+      "other": "Metoden ska alltid returnera en tupel med naturliga nycklar – i det här exemplet ``(förnamn, efternamn)``. Ange sedan argumentet ``use_natural_foreign_keys=True`` eller ``use_natural_primary_keys=True`` när du anropar ``serializers.serialize()``:"
+    },
+    "readback": {
+      "other": "Metoden ska alltid returnera en tupel som utgör en naturlig nyckel, i det här exemplet ``(förnamn, efternamn)``. Ange sedan argumentet ``use_natural_foreign_keys=True`` eller ``use_natural_primary_keys=True`` när du anropar ``serializers.serialize()``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2246e2de8205e10f01cbf40f421ee34d:l:sv",
+    "source": {
+      "other": "When ``use_natural_foreign_keys=True`` is specified, Django will use the ``natural_key()`` method to serialize any foreign key reference to objects of the type that defines the method."
+    },
+    "old": {
+      "other": "När du anger ``use_natural_foreign_keys=True`` använder Django metoden ``natural_key()`` för att serialisera alla främmande nyckelreferenser till objekt av en typ som definierar metoden."
+    },
+    "readback": {
+      "other": "När du anger ``use_natural_foreign_keys=True`` använder Django metoden ``natural_key()`` för att serialisera alla referenser med främmande nycklar till objekt av en typ som definierar metoden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4a3f4c665727db2f68fb269551150a18:l:sv",
+    "source": {
+      "other": "It can assign settings dynamically using normal Python syntax. For example::"
+    },
+    "old": {
+      "other": "Den kan tilldela inställningar dynamiskt med hjälp av normal Python-syntax. Till exempel::"
+    },
+    "readback": {
+      "other": "Den kan tilldela inställningar dynamiskt med vanlig Python-syntax. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ea94589c93d2a0db43ec7d873ca8a120:l:sv",
+    "source": {
+      "other": "In your live server environment, you'll need to tell your WSGI application what settings file to use. Do that with ``os.environ``::"
+    },
+    "old": {
+      "other": "I din live-servermiljö måste du tala om för din WSGI-app vilken inställningsfil som ska användas. Gör det med ``os.environ``::"
+    },
+    "readback": {
+      "other": "I produktionsmiljön måste du ange vilken inställningsfil WSGI-appen ska använda. Gör det med ``os.environ``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a1e97b48ca7cea0ef6b6b76c20b47706:l:sv",
+    "source": {
+      "other": "Read the :doc:`Django mod_wsgi documentation </howto/deployment/wsgi/modwsgi>` for more information and other common elements to a Django WSGI application."
+    },
+    "old": {
+      "other": "Läs :doc:`Django mod_wsgi documentation </howto/deployment/wsgi/modwsgi>` för mer information och andra vanliga element i en Django WSGI-app."
+    },
+    "readback": {
+      "other": "Läs :doc:`Djangos dokumentation om mod_wsgi </howto/deployment/wsgi/modwsgi>` för mer information och exempel på andra vanliga delar i en Django-app som körs via WSGI."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0487cf59cea66b473df07aa285bbd4bd:l:sv",
+    "source": {
+      "other": "The only place you should assign to settings is in a settings file."
+    },
+    "old": {
+      "other": "Du bör bara tilldela inställningar i en inställningsfil."
+    },
+    "readback": {
+      "other": "Du bör bara tilldela värden till inställningar i en inställningsfil."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:874406a7c7a3af16c45a06aadb66714f:l:sv",
+    "source": {
+      "other": "Pass ``configure()`` as many keyword arguments as you'd like, with each keyword argument representing a setting and its value. Each argument name should be all uppercase, with the same name as the settings described above. If a particular setting is not passed to ``configure()`` and is needed at some later point, Django will use the default setting value."
+    },
+    "old": {
+      "other": "Skicka ``configure()`` så många nyckelordsargument som du vill, där varje nyckelordsargument representerar en inställning och dess värde. Varje argumentnamn ska vara versalt och ha samma namn som de inställningar som beskrivs ovan. Om en viss inställning inte skickas till ``configure()`` och behövs vid ett senare tillfälle, kommer Django att använda standardinställningsvärdet."
+    },
+    "readback": {
+      "other": "Skicka så många nyckelordsargument du vill till ``configure()``. Varje argument anger en inställning och dess värde. Argumentnamnen ska skrivas med enbart versaler och motsvara namnen på inställningarna som beskrivs ovan. Om du inte skickar en viss inställning till ``configure()`` men den behövs senare använder Django inställningens standardvärde."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:7d88a1e730c3effe344ac83651a6d6d0:l:sv",
+    "source": {
+      "other": "Configuring Django in this fashion is mostly necessary -- and, indeed, recommended -- when you're using a piece of the framework inside a larger application."
+    },
+    "old": {
+      "other": "Att konfigurera Django på det här sättet är oftast nödvändigt - och rekommenderas faktiskt - när du använder en del av ramverket i en större app."
+    },
+    "readback": {
+      "other": "Du behöver vanligtvis bara konfigurera Django på det här sättet när du använder en del av ramverket i en större app. Då är det också det rekommenderade tillvägagångssättet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c4803f6a8218627c5a2b134e187264fc:l:sv",
+    "source": {
+      "other": "It boils down to this: Use exactly one of either ``configure()`` or :envvar:`DJANGO_SETTINGS_MODULE`. Not both, and not neither."
+    },
+    "old": {
+      "other": "Kort sagt: använd antingen ``configure()`` eller :envvar:`DJANGO_SETTINGS_MODULE`. Använd inte båda och utelämna inte båda."
+    },
+    "readback": {
+      "other": "Kort sagt måste du använda exakt ett av alternativen, antingen ``configure()`` eller :envvar:`DJANGO_SETTINGS_MODULE`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:be1a139b1e4292f372d7a479bf4c3b61:l:sv",
+    "source": {
+      "other": "Django includes a \"signal dispatcher\" which helps decoupled applications get notified when actions occur elsewhere in the framework. In a nutshell, signals allow certain *senders* to notify a set of *receivers* that some action has taken place. They're especially useful when many pieces of code may be interested in the same events."
+    },
+    "old": {
+      "other": "Django innehåller en \"signal dispatcher\" som hjälper frikopplade appar att få meddelanden när åtgärder inträffar någon annanstans i ramverket. I ett nötskal tillåter signaler vissa *avsändare* att meddela en uppsättning *mottagare* att någon åtgärd har ägt rum. De är särskilt användbara när många kodstycken kan vara intresserade av samma händelser."
+    },
+    "readback": {
+      "other": "Django innehåller en signalförmedlare som hjälper frikopplade appar att få meddelanden när åtgärder inträffar någon annanstans i ramverket. Signaler gör det möjligt för vissa *avsändare* att meddela en uppsättning *mottagare* att en åtgärd har ägt rum. De är särskilt användbara när många delar av koden kan vara intresserade av samma händelser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a41fd9d7a2b050b45f41620a096f4006:l:sv",
+    "source": {
+      "other": "Let's see how this works by registering a signal that gets called after each HTTP request is finished. We'll be connecting to the :data:`~django.core.signals.request_finished` signal."
+    },
+    "old": {
+      "other": "Vi visar hur det fungerar genom att registrera en signal som anropas när varje HTTP-begäran har slutförts. Vi ansluter till signalen :data:`~django.core.signals.request_finished`."
+    },
+    "readback": {
+      "other": "Vi visar hur det fungerar genom att registrera en mottagarfunktion som anropas när varje HTTP-begäran har slutförts. Vi ansluter till signalen :data:`~django.core.signals.request_finished`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0dc29e64eed4d613b7bdd5a99044f3f1:l:sv",
+    "source": {
+      "other": "Strictly speaking, signal handling and registration code can live anywhere you like, although it's recommended to avoid the application's root module and its ``models`` module to minimize side-effects of importing code."
+    },
+    "old": {
+      "other": "I strikt mening kan signalhanterings- och registreringskoden placeras var som helst, även om det rekommenderas att undvika appens rotmodul och dess ``models``-modul för att minimera bieffekterna av importerad kod."
+    },
+    "readback": {
+      "other": "Signalhanterings- och registreringskoden kan placeras var som helst. Undvik dock appens rotmodul och dess ``models``-modul för att minimera bieffekter när koden importeras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:32d5124a7d10883c7c86c4b1923d0dc5:l:sv",
+    "source": {
+      "other": "In practice, signal receivers are usually defined in a ``signals`` submodule of the application they relate to. Signal receivers are connected in the :meth:`~django.apps.AppConfig.ready` method of your application :ref:`configuration class <configuring-applications-ref>`. If you're using the :func:`receiver` decorator, import the ``signals`` submodule inside :meth:`~django.apps.AppConfig.ready`, this will implicitly connect signal receivers::"
+    },
+    "old": {
+      "other": "I praktiken definieras signalmottagare normalt i en undermodul ``signals`` till den app de hör till. Signalmottagare ansluts i metoden :meth:`~django.apps.AppConfig.ready` i appens :ref:`konfigurationsklass <configuring-applications-ref>`. Om du använder dekoratorn :func:`receiver` importerar du undermodulen ``signals`` i :meth:`~django.apps.AppConfig.ready`; detta ansluter signalmottagarna implicit::"
+    },
+    "readback": {
+      "other": "I praktiken definieras signalmottagare normalt i en undermodul ``signals`` till den app de hör till. Signalmottagare ansluts i metoden :meth:`~django.apps.AppConfig.ready` i appens :ref:`konfigurationsklass <configuring-applications-ref>`. Om du använder dekoratorn :func:`receiver` importerar du undermodulen ``signals`` i :meth:`~django.apps.AppConfig.ready`. Då ansluts signalmottagarna automatiskt::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:097423e8b9bdb77365aa177aef751073:l:sv",
+    "source": {
+      "other": "All four methods return a list of tuple pairs ``[(receiver, response), ...]``, representing the list of called receiver functions and their response values."
+    },
+    "old": {
+      "other": "Alla fyra metoderna returnerar en lista med tupelpar ``[(receiver, response), ...]``, som representerar listan över anropade mottagarfunktioner och deras svarsvärden."
+    },
+    "readback": {
+      "other": "Alla fyra metoderna returnerar en lista med tupler i formen ``[(receiver, response), ...]`` som innehåller de anropade mottagarfunktionerna och deras svarsvärden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d034d22c3102a9090664e9d5196b803:l:sv",
+    "source": {
+      "other": "Django provides both a low-level API for signing values and a high-level API for setting and reading signed cookies, one of the most common uses of signing in web applications."
+    },
+    "old": {
+      "other": "Django tillhandahåller både ett API på låg nivå för att signera värden och ett API på hög nivå för att ställa in och läsa signerade cookies, en av de vanligaste användningarna av signering i webbappar."
+    },
+    "readback": {
+      "other": "Django tillhandahåller både ett API på låg nivå för att signera värden och ett API på hög nivå för att ställa in och läsa signerade kakor. Det senare hör till de vanligaste användningsområdena för signering i webbappar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:44a9bf5da7776f1dfdf44d690ed6521b:l:sv",
+    "source": {
+      "other": "You may also find signing useful for the following:"
+    },
+    "old": {
+      "other": "Signering kan även vara användbart för följande:"
+    },
+    "readback": {
+      "other": "Signering kan även vara användbart för följande:"
+    }
   }
 ]
