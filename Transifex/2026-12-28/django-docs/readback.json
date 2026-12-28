@@ -27418,5 +27418,317 @@
     "readback": {
       "other": "När :setting:`USE_TZ` är ``True`` lagras datum och tider i databasen i UTC. Om en annan tidszon är aktiv i Django konverteras datumet och tiden till den tidszonen innan värdet extraheras. Exemplet nedan konverterar till tidszonen för Melbourne (UTC +10:00), vilket ändrar de värden för dag, veckodag och timme som returneras:"
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:62b1465bf1c1fe1d44f2fbbd5067d320:l:sv",
+    "source": {
+      "other": "On PostgreSQL, the SQL ``CURRENT_TIMESTAMP`` returns the time that the current transaction started. Therefore for cross-database compatibility, ``Now()`` uses ``STATEMENT_TIMESTAMP`` instead. If you need the transaction timestamp, use :class:`django.contrib.postgres.functions.TransactionNow`."
+    },
+    "old": {
+      "other": "På PostgreSQL returnerar SQL ``CURRENT_TIMESTAMP`` den tid då den aktuella transaktionen startade. För kompatibilitet mellan databaser använder därför ``Now()`` ``STATEMENT_TIMESTAMP`` istället. Om du behöver transaktionens tidsstämpel, använd :class:`django.contrib.postgres.functions.TransactionNow`."
+    },
+    "readback": {
+      "other": "I PostgreSQL returnerar SQL-uttrycket ``CURRENT_TIMESTAMP`` den tid då den aktuella transaktionen startade. För kompatibilitet mellan databaser använder därför ``Now()`` ``STATEMENT_TIMESTAMP`` i stället. Om du behöver transaktionens tidsstämpel, använd :class:`django.contrib.postgres.functions.TransactionNow`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a180488e4e638e4abf8edbeebe75ba4f:l:sv",
+    "source": {
+      "other": "On Oracle, the SQL ``LOCALTIMESTAMP`` is used to avoid issues with casting ``CURRENT_TIMESTAMP`` to ``DateTimeField``."
+    },
+    "old": {
+      "other": "I Oracle används SQL ``LOCALTIMESTAMP`` för att undvika problem med casting av ``CURRENT_TIMESTAMP`` till ``DateTimeField``."
+    },
+    "readback": {
+      "other": "I Oracle används SQL ``LOCALTIMESTAMP`` för att undvika problem med typkonvertering av ``CURRENT_TIMESTAMP`` till ``DateTimeField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1da9f02cf2114a16c0cf72842eaba1d8:l:sv",
+    "source": {
+      "other": "If a different timezone like ``Australia/Melbourne`` is active in Django, then the datetime is converted to the new timezone before the value is truncated. The timezone offset for Melbourne in the example date above is +10:00. The values returned when this timezone is active will be:"
+    },
+    "old": {
+      "other": "Om en annan tidszon som ``Australia/Melbourne`` är aktiv i Django, konverteras datumen till den nya tidszonen innan värdet trunkeras. Tidszonförskjutningen för Melbourne i exempeldatumet ovan är +10:00. De värden som returneras när denna tidszon är aktiv kommer att vara:"
+    },
+    "readback": {
+      "other": "Om en annan tidszon, som ``Australia/Melbourne``, är aktiv i Django konverteras datumet och tiden till den nya tidszonen innan värdet trunkeras. Tidszonsförskjutningen för Melbourne i exempeldatumet ovan är +10:00. De värden som returneras när denna tidszon är aktiv blir:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de6e7db250476f2bd8df7f823b027c81:l:sv",
+    "source": {
+      "other": "The subclasses are all defined as transforms, but they aren't registered with any fields, because the lookup names are already reserved by the ``Extract`` subclasses."
+    },
+    "old": {
+      "other": "Underklasserna är alla definierade som transformationer, men de är inte registrerade med några fält, eftersom uppslagsnamnen redan är reserverade av underklasserna ``Extract``."
+    },
+    "readback": {
+      "other": "Underklasserna är alla definierade som transformationer, men de är inte registrerade för några fält eftersom uppslagsnamnen redan är reserverade av underklasserna till ``Extract``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e260f996e32e78e0d4f41b95fe55415b:l:sv",
+    "source": {
+      "other": "``Trunc()`` produces naive datetimes"
+    },
+    "old": {
+      "other": "``Trunc()`` producerar naiva datum-/tidsvärden"
+    },
+    "readback": {
+      "other": "``Trunc()`` ger naiva datum- och tidsvärden"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0a2bfabc8ecbf380cbd9b36a69e6feee:l:sv",
+    "source": {
+      "other": "Truncates to midnight on the Monday of the week."
+    },
+    "old": {
+      "other": "Trunkeras till midnatt på måndagen i veckan."
+    },
+    "readback": {
+      "other": "Trunkerar till midnatt på veckans måndag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a8e818ba774abc90ddb137870903d2e:l:sv",
+    "source": {
+      "other": "``TruncDate`` casts ``expression`` to a date rather than using the built-in SQL truncate function. It's also registered as a transform on  ``DateTimeField`` as ``__date``."
+    },
+    "old": {
+      "other": "``TruncDate`` typkonverterar ``expression`` till ett datum i stället för att använda SQL:s inbyggda trunkeringsfunktion. Den är också registrerad som en transform på ``DateTimeField`` som ``__date``."
+    },
+    "readback": {
+      "other": "``TruncDate`` typkonverterar ``expression`` till ett datum i stället för att använda SQL:s inbyggda trunkeringsfunktion. Den är också registrerad som en transformation för ``DateTimeField`` som ``__date``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:92dc2ba1e70f7c5e4bf27de3d0abfe12:l:sv",
+    "source": {
+      "other": "``TruncTime`` casts ``expression`` to a time rather than using the built-in SQL truncate function. It's also registered as a transform on ``DateTimeField`` as ``__time``."
+    },
+    "old": {
+      "other": "``TruncTime`` typkonverterar ``expression`` till en tid i stället för att använda SQL:s inbyggda trunkeringsfunktion. Den är också registrerad som en transform på ``DateTimeField`` som ``__time``."
+    },
+    "readback": {
+      "other": "``TruncTime`` typkonverterar ``expression`` till en tid i stället för att använda SQL:s inbyggda trunkeringsfunktion. Den är också registrerad som en transformation för ``DateTimeField`` som ``__time``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:84e5637de7006b30d3fbad6adbd01ccd:l:sv",
+    "source": {
+      "other": "These are logically equivalent to ``Trunc('datetime_field', kind)``. They truncate all parts of the date up to ``kind`` and allow grouping or filtering datetimes with less precision. ``expression`` must have an ``output_field`` of ``DateTimeField``."
+    },
+    "old": {
+      "other": "Dessa är logiskt likvärdiga med ``Trunc('datetime_field', kind)``. De trunkerar alla delar av datumet upp till ``kind`` och tillåter gruppering eller filtrering av datumtider med mindre precision. ``expression`` måste ha ett ``output_field`` av ``DateTimeField``."
+    },
+    "readback": {
+      "other": "Dessa är logiskt likvärdiga med ``Trunc('datetime_field', kind)``. De trunkerar alla delar av datumet upp till ``kind`` och gör det möjligt att gruppera eller filtrera datum- och tidsvärden med lägre precision. ``expression`` måste ha ett ``output_field`` av typen ``DateTimeField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:68ceb5715d7cbb25e7939dc1a5f4fbb8:l:sv",
+    "source": {
+      "other": "Returns the database server's current date and time when the query is executed, typically using the SQL ``CURRENT_TIMESTAMP``."
+    },
+    "old": {
+      "other": "Returnerar databasserverns aktuella datum och tid när frågan körs, vanligtvis med hjälp av SQL ``CURRENT_TIMESTAMP``."
+    },
+    "readback": {
+      "other": "Returnerar databasserverns aktuella datum och tid när frågan körs, vanligtvis med hjälp av SQL-uttrycket ``CURRENT_TIMESTAMP``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:433f7b858c7fd396e1fde2a04cba9a2b:l:sv",
+    "source": {
+      "other": "``Trunc`` takes a single ``expression``, representing a ``DateField``, ``TimeField``, or ``DateTimeField``, a ``kind`` representing a date or time part, and an ``output_field`` that's either ``DateTimeField()``, ``TimeField()``, or ``DateField()``. It returns a datetime, date, or time depending on ``output_field``, with fields up to ``kind`` set to their minimum value. If ``output_field`` is omitted, it will default to the ``output_field`` of ``expression``. A ``tzinfo`` subclass, usually provided by :mod:`zoneinfo`, can be passed to truncate a value in a specific timezone."
+    },
+    "old": {
+      "other": "``Trunc`` tar ett enda ``expression`` som representerar ett ``DateField``, ``TimeField`` eller ``DateTimeField``, ett ``kind`` som representerar en datum- eller tidsdel och ett ``output_field`` som är antingen ``DateTimeField()``, ``TimeField()`` eller ``DateField()``. Det returnerar ett datum med tid, ett datum eller en tid beroende på ``output_field``, med fälten upp till ``kind`` satta till sina lägsta värden. Om ``output_field`` utelämnas används som standard ``output_field`` från ``expression``. En underklass till ``tzinfo``, som vanligtvis tillhandahålls av :mod:`zoneinfo`, kan anges för att trunkera ett värde i en viss tidszon."
+    },
+    "readback": {
+      "other": "``Trunc`` tar ett enda ``expression`` som representerar ett ``DateField``, ``TimeField`` eller ``DateTimeField``, ett ``kind`` som representerar en datum- eller tidsdel och ett ``output_field`` som är antingen ``DateTimeField()``, ``TimeField()`` eller ``DateField()``. Det returnerar ett datum- och tidsvärde, ett datum eller en tid beroende på ``output_field``, med fälten upp till ``kind`` satta till sina lägsta värden. Om ``output_field`` utelämnas används som standard ``output_field`` från ``expression``. En underklass till ``tzinfo``, som vanligtvis tillhandahålls av :mod:`zoneinfo`, kan anges för att trunkera ett värde i en viss tidszon."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de95a7fdb56dd9bebd63525ab6d8396c:l:sv",
+    "source": {
+      "other": "These are logically equivalent to ``Trunc('time_field', kind)``. They truncate all parts of the time up to ``kind`` which allows grouping or filtering times with less precision. ``expression`` can have an ``output_field`` of either ``TimeField`` or ``DateTimeField``."
+    },
+    "old": {
+      "other": "Dessa är logiskt likvärdiga med ``Trunc('time_field', kind)``. De trunkerar alla delar av tiden upp till ``kind`` vilket gör det möjligt att gruppera eller filtrera tider med mindre precision. ``uttryck`` kan ha ett ``output_field`` av antingen ``TimeField`` eller ``DateTimeField``."
+    },
+    "readback": {
+      "other": "Dessa är logiskt likvärdiga med ``Trunc('time_field', kind)``. De trunkerar alla delar av tiden upp till ``kind``, vilket gör det möjligt att gruppera eller filtrera tider med mindre precision. ``expression`` kan ha ett ``output_field`` av antingen ``TimeField`` eller ``DateTimeField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:147be6556c9a9fafd5afcf6459a48618:l:sv",
+    "source": {
+      "other": "Accepts a list of field names or expressions and returns a JSON array containing those values."
+    },
+    "old": {
+      "other": "Accepterar en lista med fältnamn eller uttryck och returnerar en JSON-array som innehåller dessa värden."
+    },
+    "readback": {
+      "other": "Tar emot en lista med fältnamn eller uttryck och returnerar en JSON-array som innehåller dessa värden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc6dfb97541b621f98ff1690a8230a69:l:sv",
+    "source": {
+      "other": "Takes a list of key-value pairs and returns a JSON object containing those pairs."
+    },
+    "old": {
+      "other": "Tar emot en lista med nyckel-värde-par och returnerar ett JSON-objekt som innehåller dessa par."
+    },
+    "readback": {
+      "other": "Tar emot en lista med nyckel–värde-par och returnerar ett JSON-objekt som innehåller dessa par."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:48a91371cda14f49a657fa668b939e58:l:sv",
+    "source": {
+      "other": "Returns the natural logarithm a numeric field or expression."
+    },
+    "old": {
+      "other": "Returnerar den naturliga logaritmen för ett numeriskt fält eller uttryck."
+    },
+    "readback": {
+      "other": "Returnerar den naturliga logaritmen för ett numeriskt fält eller uttryck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:724c9c30dfe21d713ba015d738979313:l:sv",
+    "source": {
+      "other": "Accepts two numeric fields or expressions and returns the value of the first raised to the power of the second."
+    },
+    "old": {
+      "other": "Tar emot två numeriska fält eller uttryck och returnerar värdet av det första upphöjt till det andra."
+    },
+    "readback": {
+      "other": "Tar emot två numeriska fält eller uttryck och returnerar värdet av det första upphöjt till det andra."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4b983e3404b4f4d546baa2838ca2d365:l:sv",
+    "source": {
+      "other": "Accepts a numeric field or expression and returns the text representation of the expression as a single character. It works the same as Python's :func:`chr` function."
+    },
+    "old": {
+      "other": "Accepterar ett numeriskt fält eller uttryck och returnerar textrepresentationen av uttrycket som ett enda tecken. Den fungerar på samma sätt som Pythons funktion :func:`chr`."
+    },
+    "readback": {
+      "other": "Tar emot ett numeriskt fält eller uttryck och returnerar uttryckets textrepresentation som ett enda tecken. Den fungerar på samma sätt som Pythons funktion :func:`chr`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3afa1a2cedc729cd8d97e9f6e5b96a1e:l:sv",
+    "source": {
+      "other": "Like :class:`Length`, it can be registered as a transform on ``IntegerField``. The default lookup name is ``chr``."
+    },
+    "old": {
+      "other": "Precis som :class:`Length` kan den registreras som en transform på ``IntegerField``. Standarduppslagsnamnet är ``chr``."
+    },
+    "readback": {
+      "other": "Precis som :class:`Length` kan den registreras som en transformation för ``IntegerField``. Standardnamnet för uppslagningen är ``chr``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7893e4786ab203af8aeaea7d98347701:l:sv",
+    "source": {
+      "other": "Accepts a list of at least two text fields or expressions and returns the concatenated text. Each argument must be of a text or char type. If you want to concatenate a ``TextField()`` with a ``CharField()``, then be sure to tell Django that the ``output_field`` should be a ``TextField()``. Specifying an ``output_field`` is also required when concatenating a ``Value`` as in the example below."
+    },
+    "old": {
+      "other": "Accepterar en lista med minst två textfält eller uttryck och returnerar den sammanlänkade texten. Varje argument måste vara av typen text eller char. Om du vill konkatenera ett ``TextField()`` med ett ``CharField()``, se då till att tala om för Django att ``output_field`` ska vara ett ``TextField()``. Att ange ett ``output_field`` krävs också när man sammanfogar ett ``Value`` som i exemplet nedan."
+    },
+    "readback": {
+      "other": "Tar emot en lista med minst två textfält eller uttryck och returnerar den sammanfogade texten. Varje argument måste vara av typen text eller char. Om du vill sammanfoga ett ``TextField()`` med ett ``CharField()`` måste du ange för Django att ``output_field`` ska vara ett ``TextField()``. Det krävs också att du anger ett ``output_field`` när du sammanfogar ett ``Value`` som i exemplet nedan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ff1ea3f07e3bbbd9018fe688475eaa60:l:sv",
+    "source": {
+      "other": "This function will never have a null result. On backends where a null argument results in the entire expression being null, Django will ensure that each null part is converted to an empty string first."
+    },
+    "old": {
+      "other": "Denna funktion kommer aldrig att ha ett null-resultat. På backends där ett null-argument resulterar i att hela uttrycket blir null, kommer Django att se till att varje null-del konverteras till en tom sträng först."
+    },
+    "readback": {
+      "other": "Den här funktionen ger aldrig null som resultat. På bakändar där ett nullargument gör att hela uttrycket blir null ser Django till att varje del med värdet null först omvandlas till en tom sträng."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9096443068ba391b21d1a28a30c3bb27:l:sv",
+    "source": {
+      "other": "Returns the first ``length`` characters of the given text field or expression."
+    },
+    "old": {
+      "other": "Returnerar de första tecknen i ``length`` i det angivna textfältet eller uttrycket."
+    },
+    "readback": {
+      "other": "Returnerar de första ``length`` tecknen i det angivna textfältet eller uttrycket."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:273d6676797705d96584f01fd491be4b:l:sv",
+    "source": {
+      "other": "Accepts a single text field or expression and returns the number of characters the value has. If the expression is null, then the length will also be null."
+    },
+    "old": {
+      "other": "Accepterar ett enda textfält eller uttryck och returnerar antalet tecken som värdet har. Om uttrycket är null blir längden också null."
+    },
+    "readback": {
+      "other": "Tar emot ett enda textfält eller uttryck och returnerar antalet tecken i värdet. Om uttrycket är null blir längden också null."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f7cd17a5ebf1e45c3157d2bcbafd5c64:l:sv",
+    "source": {
+      "other": "Returns the value of the given text field or expression padded on the left side with ``fill_text`` so that the resulting value is ``length`` characters long. The default ``fill_text`` is a space."
+    },
+    "old": {
+      "other": "Returnerar värdet i det angivna textfältet eller uttrycket, utfyllt på vänster sida med ``fill_text`` så att det resulterande värdet är ``length`` tecken långt. Standardvärdet för ``fill_text`` är ett mellanslag."
+    },
+    "readback": {
+      "other": "Returnerar värdet i det angivna textfältet eller uttrycket, utfyllt till vänster med ``fill_text`` så att värdet blir ``length`` tecken långt. Standardvärdet för ``fill_text`` är ett mellanslag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d5f937af415493600c90c603a2c51da1:l:sv",
+    "source": {
+      "other": "Accepts a single text field or expression and returns the MD5 hash of the string."
+    },
+    "old": {
+      "other": "Accepterar ett enda textfält eller uttryck och returnerar MD5-hashvärdet för strängen."
+    },
+    "readback": {
+      "other": "Tar emot ett enda textfält eller uttryck och returnerar MD5-hashvärdet för strängen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7ed76666d3a5cafbbb35e95699e685ea:l:sv",
+    "source": {
+      "other": "Accepts a single text field or expression and returns the Unicode code point value for the first character of that expression. It works similar to Python's :func:`ord` function, but an exception isn't raised if the expression is more than one character long."
+    },
+    "old": {
+      "other": "Accepterar ett enda textfält eller uttryck och returnerar Unicode-kodpunktsvärdet för det första tecknet i uttrycket. Den fungerar på samma sätt som Pythons funktion :func:`ord`, men ett undantag görs inte om uttrycket är mer än ett tecken långt."
+    },
+    "readback": {
+      "other": "Tar emot ett enda textfält eller uttryck och returnerar Unicode-kodpunktsvärdet för uttryckets första tecken. Den fungerar ungefär som Pythons funktion :func:`ord`, men utlöser inget undantag om uttrycket är längre än ett tecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dbea43c6f116483bc7b3a11729820f83:l:sv",
+    "source": {
+      "other": "Returns the last ``length`` characters of the given text field or expression."
+    },
+    "old": {
+      "other": "Returnerar de sista ``length`` tecknen i det angivna textfältet eller uttrycket."
+    },
+    "readback": {
+      "other": "Returnerar de sista ``length`` tecknen i det angivna textfältet eller uttrycket."
+    }
   }
 ]
