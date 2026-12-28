@@ -2254,5 +2254,221 @@
     "readback": {
       "other": "Ett system kan upptäcka att det initieras utan :setting:`MAILERS` genom att kontrollera om ``self.alias is None``. Djangos inbyggda system kontrollerar detta för att avgöra om utfasade inställningar ska användas. Bibliotek som stöder äldre Django-versioner behöver använda ``getattr(self, \"alias\", None)``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a25b6c268caa3e9aacf28656f72abde4:l:sv",
+    "source": {
+      "other": "Django includes two features that report errors via email: :class:`.AdminEmailHandler` and :class:`.BrokenLinkEmailsMiddleware`. In earlier releases, those features used the deprecated :ref:`fail_silently <migrating-to-mailers-fail-silently>` argument. Starting in Django 2028 -- or immediately once the :setting:`MAILERS` setting is defined -- those features no longer use ``fail_silently`` so no longer ignore certain backend-specific errors."
+    },
+    "old": {
+      "other": "Django har två funktioner som rapporterar fel via e-post, :class:`.AdminEmailHandler` och :class:`.BrokenLinkEmailsMiddleware`. I tidigare versioner använde de det utfasade argumentet :ref:`fail_silently <migrating-to-mailers-fail-silently>`. Från och med Django 2028, eller direkt när inställningen :setting:`MAILERS` har definierats, använder funktionerna inte längre ``fail_silently`` och ignorerar därför inte längre vissa fel som är specifika för bakänden."
+    },
+    "readback": {
+      "other": "Django har två funktioner som rapporterar fel via e-post, :class:`.AdminEmailHandler` och :class:`.BrokenLinkEmailsMiddleware`. I tidigare versioner använde de det utfasade argumentet :ref:`fail_silently <migrating-to-mailers-fail-silently>`. Från och med Django 2028, eller direkt när inställningen :setting:`MAILERS` har definierats, använder funktionerna inte längre ``fail_silently`` och ignorerar därför inte längre vissa fel som är specifika för det bakomliggande systemet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:049e1a7d30dc5e82d0bd6f24674ba396:l:sv",
+    "source": {
+      "other": "Python comes with a CSV library, :mod:`csv`. The key to using it with Django is that the :mod:`csv` module's CSV-creation capability acts on file-like objects, and Django's :class:`~django.http.HttpResponse` objects are file-like objects."
+    },
+    "old": {
+      "other": "Python har ett CSV-bibliotek, :mod:`csv`. Det kan användas med Django eftersom :mod:`csv` kan skapa CSV genom att skriva till fil­liknande objekt och Djangos :class:`~django.http.HttpResponse` är ett sådant objekt."
+    },
+    "readback": {
+      "other": "Python har ett CSV-bibliotek, :mod:`csv`. Det kan användas med Django eftersom :mod:`csv` kan skapa CSV genom att skriva till filliknande objekt och Djangos :class:`~django.http.HttpResponse` är ett sådant objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9169e4b49e831a285381ba7eb9397195:l:sv",
+    "source": {
+      "other": "When dealing with views that generate very large responses, you might want to consider using Django's :class:`~django.http.StreamingHttpResponse` instead. For example, by streaming a file that takes a long time to generate you can avoid a load balancer dropping a connection that might have otherwise timed out while the server was generating the response."
+    },
+    "old": {
+      "other": "När du hanterar vyer som genererar mycket stora svar kanske du vill överväga att använda Djangos :class:`~django.http.StreamingHttpResponse` istället. Genom att strömma en fil som tar lång tid att generera kan du till exempel undvika att en lastbalanserare tappar en anslutning som annars skulle ha avbrutits medan servern genererade svaret."
+    },
+    "readback": {
+      "other": "När du hanterar vyer som genererar mycket stora svar kanske du vill överväga att använda Djangos :class:`~django.http.StreamingHttpResponse` i stället. Genom att strömma en fil som tar lång tid att generera kan du till exempel undvika att en lastbalanserare stänger en anslutning som annars skulle ha avbrutits medan servern genererade svaret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:94b4fafc0d7828b9935f4db2b4ab14f7:l:sv",
+    "source": {
+      "other": "The idea here is to pass a list of items to your template, and have the template output the commas in a :ttag:`for` loop."
+    },
+    "old": {
+      "other": "Tanken här är att skicka en lista med objekt till din mall och låta mallen mata ut kommatecken i en :ttag:`for`-loop."
+    },
+    "readback": {
+      "other": "Tanken här är att skicka en lista med objekt till din mall och låta mallen skriva ut kommatecken i en :ttag:`for`-loop."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6c5917c272b7e4d725f2a9237af01278:l:sv",
+    "source": {
+      "other": "The only difference between this example and the previous example is that this one uses template loading instead of the CSV module. The rest of the code -- such as the ``content_type='text/csv'`` -- is the same."
+    },
+    "old": {
+      "other": "Den enda skillnaden mot det föregående exemplet är att det här använder inläsning av mallar i stället för CSV-modulen. Resten av koden, till exempel ``content_type='text/csv'``, är densamma."
+    },
+    "readback": {
+      "other": "Den enda skillnaden mot det föregående exemplet är att detta använder inläsning av mallar i stället för CSV-modulen. Resten av koden, till exempel ``content_type='text/csv'``, är densamma."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b19acd9baca9fb95894f95df45fae998:l:sv",
+    "source": {
+      "other": "This short template iterates over the given data and displays a line of CSV for each row. It uses the :tfilter:`addslashes` template filter to ensure there aren't any problems with quotes."
+    },
+    "old": {
+      "other": "Denna korta mall itererar över de angivna data och visar en rad CSV för varje rad. Den använder mallfiltret :tfilter:`addslashes` för att säkerställa att det inte finns några problem med citattecken."
+    },
+    "readback": {
+      "other": "Denna korta mall itererar över angivna data och visar en rad CSV för varje rad. Den använder mallfiltret :tfilter:`addslashes` för att säkerställa att det inte finns några problem med citattecken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ce5a8d2ded548544f8a65dc64c5ada4c:l:sv",
+    "source": {
+      "other": "The advantage of generating PDF files dynamically is that you can create customized PDFs for different purposes -- say, for different users or different pieces of content."
+    },
+    "old": {
+      "other": "Fördelen med att generera PDF-filer dynamiskt är att du kan skapa anpassade PDF-filer för olika ändamål, t.ex. för olika användare eller olika delar av innehållet."
+    },
+    "readback": {
+      "other": "Fördelen med att generera PDF-filer dynamiskt är att du kan skapa anpassade PDF-filer för olika ändamål, till exempel för olika användare eller olika delar av innehållet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8fd2bfa161a42890de03ec172407860d:l:sv",
+    "source": {
+      "other": "When ``as_attachment=True`` is passed to ``FileResponse``, it sets the appropriate ``Content-Disposition`` header and that tells web browsers to pop-up a dialog box prompting/confirming how to handle the document even if a default is set on the machine. If the ``as_attachment`` parameter is omitted, browsers will handle the PDF using whatever program/plugin they've been configured to use for PDFs."
+    },
+    "old": {
+      "other": "När du skickar ``as_attachment=True`` till ``FileResponse`` anger den ett lämpligt ``Content-Disposition``-huvud. Då visar webbläsaren en dialogruta där användaren får välja eller bekräfta hur dokumentet ska hanteras, även om en standardåtgärd är inställd. Om du utelämnar ``as_attachment`` använder webbläsaren det program eller insticksmodul som den har konfigurerats att använda för PDF-filer."
+    },
+    "readback": {
+      "other": "När du skickar ``as_attachment=True`` till ``FileResponse`` anger den ett lämpligt ``Content-Disposition``-huvud. Då visar webbläsaren en dialogruta där användaren får välja eller bekräfta hur dokumentet ska hanteras, även om en standardåtgärd är inställd. Om du utelämnar ``as_attachment`` använder webbläsaren det program eller den insticksmodul som den har konfigurerats att använda för PDF-filer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:98d9d90dc74d4945b33e0a3a5a516cf1:l:sv",
+    "source": {
+      "other": "Note that all subsequent PDF-generation methods are called on the PDF object (in this case, ``p``) -- not on ``buffer``."
+    },
+    "old": {
+      "other": "Observera att alla efterföljande PDF-genereringsmetoder anropas på PDF-objektet (i detta fall ``p``) - inte på ``buffer``."
+    },
+    "readback": {
+      "other": "Observera att alla efterföljande PDF-genereringsmetoder anropas på PDF-objektet (i detta fall ``p``) och inte på ``buffer``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fda0690ee363861b7b3c4d0e509c2db1:l:sv",
+    "source": {
+      "other": "Notice that there isn't a lot in these examples that's PDF-specific -- just the bits using ``reportlab``. You can use a similar technique to generate any arbitrary format that you can find a Python library for. Also see :doc:`/howto/outputting-csv` for another example and some techniques you can use when generated text-based formats."
+    },
+    "old": {
+      "other": "Lägg märke till att det inte finns mycket i dessa exempel som är PDF-specifikt - bara de delar som använder ``reportlab``. Du kan använda en liknande teknik för att generera vilket godtyckligt format som helst som du kan hitta ett Python-bibliotek för. Se även :doc:`/howto/outputting-csv` för ett annat exempel och några tekniker som du kan använda när du genererar textbaserade format."
+    },
+    "readback": {
+      "other": "Lägg märke till att det inte finns mycket i dessa exempel som är PDF-specifikt - bara de delar som använder ``reportlab``. Du kan använda en liknande teknik för att generera vilket format som helst som du kan hitta ett Python-bibliotek för. Se även :doc:`/howto/outputting-csv` för ett annat exempel och några tekniker som du kan använda när du genererar textbaserade format."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:13198608c4c423fe02ae799c06ffff24:l:sv",
+    "source": {
+      "other": "The ReportLab library is :pypi:`available on PyPI <reportlab>`. A `user guide`_ (not coincidentally, a PDF file) is also available for download. You can install ReportLab with ``pip``:"
+    },
+    "old": {
+      "other": "ReportLab-biblioteket är :pypi:`tillgängligt på PyPI <reportlab>`. En `användarhandledning`_ (av en händelse också en PDF-fil) finns också tillgänglig för nedladdning. Du kan installera ReportLab med ``pip``:"
+    },
+    "readback": {
+      "other": "ReportLab-biblioteket är :pypi:`tillgängligt på PyPI <reportlab>`. En `användarhandledning`_ (för övrigt en en PDF-fil) finns också tillgänglig för nedladdning. Du kan installera ReportLab med ``pip``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:91f9f7f87e50ccf3b91d6693af4870a5:l:sv",
+    "source": {
+      "other": "In your project, you might want to override a template in another Django application, whether it be a third-party application or a contrib application such as ``django.contrib.admin``. You can either put template overrides in your project's templates directory or in an application's templates directory."
+    },
+    "old": {
+      "other": "I ditt projekt kanske du vill åsidosätta en mall i en annan Django-app, oavsett om det är en tredjepartsapp eller en medföljande app som ``django.contrib.admin``. Du kan antingen lägga ersättningsmallar i ditt projekts mallkatalog eller i en apps mallkatalog."
+    },
+    "readback": {
+      "other": "I ditt projekt kanske du vill åsidosätta en mall i en annan Django-app, oavsett om det är en tredjepartsapp eller en medföljande app som ``django.contrib.admin``. Du kan antingen lägga ersättningsmallar i ditt projekts mallkatalog eller i mallkatalogen för en app."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fde0ffa95c720af5208f0dc65943810a:l:sv",
+    "source": {
+      "other": "The template loader first looks for templates in the ``DIRS`` directory. When the views in the ``blog`` app ask for the ``blog/post.html`` and ``blog/list.html`` templates, the loader will return the files you just created."
+    },
+    "old": {
+      "other": "Mallinläsaren letar först efter mallar i katalogerna i ``DIRS``. När vyerna i appen ``blog`` begär mallarna ``blog/post.html`` och ``blog/list.html`` returnerar inläsaren filerna som du just skapade."
+    },
+    "readback": {
+      "other": "Mallinläsaren letar först efter mallar i katalogerna i ``DIRS``. När vyerna i appen ``blog`` begär mallarna ``blog/post.html`` och ``blog/list.html`` hämtar inläsaren filerna som du just skapade."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d154c0b4706e72c84af73f1a6f5dc397:l:sv",
+    "source": {
+      "other": "With :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` set to ``True``, the template loader will look in the app's templates directory and find the templates."
+    },
+    "old": {
+      "other": "Om :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` är inställd på ``True`` kommer mallladdaren att leta i appens mallkatalog och hitta mallarna."
+    },
+    "readback": {
+      "other": "Om :setting:`APP_DIRS<TEMPLATES-APP_DIRS>` är inställd på ``True`` kommer mallinläsaren att leta i appens mallkatalog och hitta mallarna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:738f3187c129b91a40deb104d28776ee:l:sv",
+    "source": {
+      "other": "With your template loaders configured, you can extend a template using the :ttag:`{% extends %}<extends>` template tag whilst at the same time overriding it. This can allow you to make small customizations without needing to reimplement the entire template."
+    },
+    "old": {
+      "other": "När malladdarna har konfigurerats kan du utöka och samtidigt åsidosätta en mall med malltaggen :ttag:`{% extends %}<extends>`. Då kan du göra små anpassningar utan att implementera hela mallen på nytt."
+    },
+    "readback": {
+      "other": "När mallinläsarna har konfigurerats kan du utöka och samtidigt åsidosätta en mall med malltaggen :ttag:`{% extends %}<extends>`. Då kan du göra små anpassningar utan att implementera hela mallen på nytt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e851fc46c87d6b77eb93044487ce9383:l:sv",
+    "source": {
+      "other": "This technique works because the template loader does not consider the already loaded override template (at ``templates/admin/base_site.html``) when resolving the ``extends`` tag. Combined with ``block.super`` it is a powerful technique to make small customizations."
+    },
+    "old": {
+      "other": "Tekniken fungerar eftersom malladdaren bortser från den redan inlästa ersättningsmallen (i ``templates/admin/base_site.html``) när den tolkar taggen ``extends``. Tillsammans med ``block.super`` är det ett smidigt sätt att göra små anpassningar."
+    },
+    "readback": {
+      "other": "Tekniken fungerar eftersom mallinläsaren bortser från den redan inlästa ersättningsmallen (i ``templates/admin/base_site.html``) när den tolkar taggen ``extends``. Tillsammans med ``block.super`` är det ett smidigt sätt att göra små anpassningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3d9052e8feae24cdb7ad6837b57219ce:l:sv",
+    "source": {
+      "other": "How to deploy static files"
+    },
+    "old": {
+      "other": "Så här distribuerar du statiska filer"
+    },
+    "readback": {
+      "other": "Så här driftsätter du statiska filer"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:74a019a2208f1c70166f40d679e5e10b:l:sv",
+    "source": {
+      "other": "Serving static files in production"
+    },
+    "old": {
+      "other": "Servering av statiska filer i produktion"
+    },
+    "readback": {
+      "other": "Tillhandahållande av statiska filer i produktion"
+    }
   }
 ]
