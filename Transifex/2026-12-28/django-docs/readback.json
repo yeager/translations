@@ -5,7 +5,7 @@
       "other": "The better way of doing this would be to make the parameter specifiable at run time -- i.e., when the class is instantiated. To do that, implement ``Field.__init__()``, like so::"
     },
     "old": {
-      "other": "Ett bättre sätt är att låta parametern anges vid körning, alltså när klassen instansieras. Implementera då ``Field.__init__()`` så här::"
+      "other": "Ett bättre sätt är att låta parametern anges vid körning, alltså när klassen instansieras. Implementera då ``Field.__init__()`` så att parametern kan anges."
     },
     "readback": {
       "other": "Ett bättre sätt är att låta parametern anges vid körning, alltså när klassen instansieras. Implementera då ``Field.__init__()`` så att parametern kan anges."
@@ -17,7 +17,7 @@
       "other": "This will download and install the latest Django release."
     },
     "old": {
-      "other": "Detta kommer att ladda ner och installera den senaste Django-versionen."
+      "other": "Detta hämtar och installerar den senaste Django-versionen."
     },
     "readback": {
       "other": "Detta hämtar och installerar den senaste Django-versionen."
@@ -29,7 +29,7 @@
       "other": "Download the Django source code repository using the following command:"
     },
     "old": {
-      "other": "Ladda ner Djangos källkodsarkiv med hjälp av följande kommando:"
+      "other": "Hämta Djangos källkodsarkiv med hjälp av följande kommando:"
     },
     "readback": {
       "other": "Hämta Djangos källkodsarkiv med hjälp av följande kommando:"
@@ -41,10 +41,322 @@
       "other": "... and datum shifting files (download ``proj-datumgrid-X.Y.tar.gz`` for PROJ < 7.x) [#]_:"
     },
     "old": {
-      "other": "... och datumskiftningsfiler (ladda ner ``proj-datumgrid-X.Y.tar.gz`` för PROJ < 7.x) [#]_:"
+      "other": "... och filer för datumskiftning (hämta ``proj-datumgrid-X.Y.tar.gz`` för PROJ < 7.x) [#]_:"
     },
     "readback": {
       "other": "... och filer för datumskiftning (hämta ``proj-datumgrid-X.Y.tar.gz`` för PROJ < 7.x) [#]_:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:faq:s:8a4f474484ccae97b4b8df7b2a8b901a:l:sv",
+    "source": {
+      "other": "The :class:`~django.contrib.admin.ModelAdmin` class also provides customization hooks that allow you to control the visibility and editability of objects in the admin. Using the same trick of extracting the user from the request, the :meth:`~django.contrib.admin.ModelAdmin.get_queryset` and :meth:`~django.contrib.admin.ModelAdmin.has_change_permission` can be used to control the visibility and editability of objects in the admin."
+    },
+    "old": {
+      "other": "Klassen :class:`~django.contrib.admin.ModelAdmin` tillhandahåller också anpassningspunkter som låter dig styra vilka objekt i administratörsgränssnittet som visas och kan redigeras. Genom att hämta användaren från begäran, på samma sätt som ovan, kan du använda :meth:`~django.contrib.admin.ModelAdmin.get_queryset` och :meth:`~django.contrib.admin.ModelAdmin.has_change_permission` för att styra detta."
+    },
+    "readback": {
+      "other": "Klassen :class:`~django.contrib.admin.ModelAdmin` tillhandahåller också anpassningspunkter som låter dig styra vilka objekt i administratörsgränssnittet som visas och kan redigeras. Genom att hämta användaren från begäran, på samma sätt som ovan, kan du använda :meth:`~django.contrib.admin.ModelAdmin.get_queryset` och :meth:`~django.contrib.admin.ModelAdmin.has_change_permission` för att styra detta."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:29d8d8e5fbed4ff201af1611fa1507e0:l:sv",
+    "source": {
+      "other": "While the above method can be used for AJAX POST requests, it has some inconveniences: you have to remember to pass the CSRF token in as POST data with every POST request. For this reason, there is an alternative method: on each XMLHttpRequest, set a custom ``X-CSRFToken`` header (as specified by the :setting:`CSRF_HEADER_NAME` setting) to the value of the CSRF token. This is often easier because many JavaScript frameworks provide hooks that allow headers to be set on every request."
+    },
+    "old": {
+      "other": "Även om ovanstående metod kan användas för AJAX POST-begäranden har den vissa nackdelar: du måste komma ihåg att skicka CSRF-token som POST-data vid varje POST-begäran. Av denna anledning finns det en alternativ metod: på varje XMLHttpRequest, ställ in en anpassad ``X-CSRFToken``-huvud (som anges av inställningen :setting:`CSRF_HEADER_NAME`) till värdet av CSRF-tokenen. Detta är ofta enklare eftersom många JavaScript-ramverk tillhandahåller anpassningspunkter som gör det möjligt att ställa in huvuden vid varje begäran."
+    },
+    "readback": {
+      "other": "Även om ovanstående metod kan användas för AJAX POST-begäranden har den vissa nackdelar: du måste komma ihåg att skicka CSRF-token som POST-data vid varje POST-begäran. Av denna anledning finns det en alternativ metod: på varje XMLHttpRequest, ställ in en anpassad ``X-CSRFToken``-huvud (som anges av inställningen :setting:`CSRF_HEADER_NAME`) till värdet av CSRF-tokenen. Detta är ofta enklare eftersom många JavaScript-ramverk tillhandahåller anpassningspunkter som gör det möjligt att ställa in huvuden vid varje begäran."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fa6a3fe335eb218706b82da3710ee1b8:l:sv",
+    "source": {
+      "other": "Finally, you'll need to set the header on your AJAX request. Using the `fetch()`_ API:"
+    },
+    "old": {
+      "other": "Slutligen måste du ställa in rubriken på din AJAX-begäran. Med API:et `fetch()`_:"
+    },
+    "readback": {
+      "other": "Slutligen måste du ställa in rubriken på din AJAX-begäran. Med API:et `fetch()`_:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:61f1ef2c58bee6f39f6abd0c08627f32:l:sv",
+    "source": {
+      "other": "Note however that not all these methods are required and may be deliberately omitted. As it happens, it is possible to leave each method unimplemented and still have a working Storage."
+    },
+    "old": {
+      "other": "Observera dock att inte alla dessa metoder är obligatoriska och att de kan utelämnas avsiktligt. I själva verket är det möjligt att lämna varje metod oimplementerad och ändå ha en fungerande lagring."
+    },
+    "readback": {
+      "other": "Observera dock att inte alla dessa metoder är obligatoriska och att de kan utelämnas avsiktligt. I själva verket är det möjligt att lämna varje metod oimplementerad och ändå ha en fungerande lagring."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8562207a1ba2d034efc3fe5c72e31722:l:sv",
+    "source": {
+      "other": "Called by ``Storage.open()``, this is the actual mechanism the storage class uses to open the file. This must return a ``File`` object, though in most cases, you'll want to return some subclass here that implements logic specific to the backend storage system. The :exc:`FileNotFoundError` exception should be raised when a file doesn't exist."
+    },
+    "old": {
+      "other": "Anropas av ``Storage.open()``, detta är den faktiska mekanism som lagringsklassen använder för att öppna filen. Detta måste returnera ett ``File``-objekt, men i de flesta fall vill du returnera någon underklass här som implementerar logik som är specifik för underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` bör utlösas när en fil inte finns."
+    },
+    "readback": {
+      "other": "Anropas av ``Storage.open()``, detta är den faktiska mekanism som lagringsklassen använder för att öppna filen. Detta måste returnera ett ``File``-objekt, men i de flesta fall vill du returnera någon underklass här som implementerar logik som är specifik för underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` bör utlösas när en fil inte finns."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a48d616a648031a795ec3f03aeb7459d:l:sv",
+    "source": {
+      "other": "A ``Lookup`` works against two values, ``lhs`` and ``rhs``, standing for left-hand side and right-hand side. The left-hand side is usually a field reference, but it can be anything implementing the :ref:`query expression API <query-expression>`. The right-hand is the value given by the user. In the example ``Author.objects.filter(name__ne='Jack')``, the left-hand side is a reference to the ``name`` field of the ``Author`` model, and ``'Jack'`` is the right-hand side."
+    },
+    "old": {
+      "other": "En ``Lookup`` arbetar med två värden, ``lhs`` och ``rhs``, som står för vänster sida och höger sida. Den vänstra sidan är vanligtvis en fältreferens, men det kan vara vad som helst som implementerar :ref:`query expression API <query-expression>`. Den högra sidan är det värde som användaren anger. I exemplet ``Author.objects.filter(name__ne='Jack')`` är vänstersidan en referens till fältet ``name`` i modellen ``Author`` och ``'Jack'`` är högersidan."
+    },
+    "readback": {
+      "other": "En ``Lookup`` arbetar med två värden, ``lhs`` och ``rhs``, som står för vänster sida och höger sida. Den vänstra sidan är vanligtvis en fältreferens, men det kan vara vad som helst som implementerar :ref:`query expression API <query-expression>`. Den högra sidan är det värde som användaren anger. I exemplet ``Author.objects.filter(name__ne='Jack')`` är vänstersidan en referens till fältet ``name`` i modellen ``Author`` och ``'Jack'`` är högersidan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:29affd2691ac01550682a96881e89ee1:l:sv",
+    "source": {
+      "other": "And on databases that support distinct on fields (such as PostgreSQL), ``Experiment.objects.distinct('change__abs')`` generates:"
+    },
+    "old": {
+      "other": "Och på databaser som stöder distinktion på fält (som PostgreSQL) genererar ``Experiment.objects.distinct('change__abs')``:"
+    },
+    "readback": {
+      "other": "Och på databaser som stöder distinktion på fält (som PostgreSQL) genererar ``Experiment.objects.distinct('change__abs')``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9268f9469efce484cb7430c6be1e83d7:l:sv",
+    "source": {
+      "other": "There are a couple of notable things going on. First, ``AbsoluteValueLessThan`` isn't calling ``process_lhs()``. Instead it skips the transformation of the ``lhs`` done by ``AbsoluteValue`` and uses the original ``lhs``. That is, we want to get ``\"experiments\".\"change\"`` not ``ABS(\"experiments\".\"change\")``. Referring directly to ``self.lhs.lhs`` is safe as ``AbsoluteValueLessThan`` can be accessed only from the ``AbsoluteValue`` lookup, that is the ``lhs`` is always an instance of ``AbsoluteValue``."
+    },
+    "old": {
+      "other": "Det finns ett par anmärkningsvärda saker som händer. För det första anropar inte ``AbsoluteValueLessThan`` ``process_lhs()``. Istället hoppar den över omvandlingen av ``lhs`` som görs av ``AbsoluteValue`` och använder den ursprungliga ``lhs``. Det vill säga att vi vill få fram ``\"experiments\".\"change\"`` inte ``ABS(\"experiments\".\"change\")``. Att referera direkt till ``self.lhs.lhs`` är säkert eftersom ``AbsoluteValueLessThan`` endast kan nås från uppslagningen ``AbsoluteValue``, det vill säga ``lhs`` är alltid en instans av ``AbsoluteValue``."
+    },
+    "readback": {
+      "other": "Det finns ett par anmärkningsvärda saker som händer. För det första anropar inte ``AbsoluteValueLessThan`` ``process_lhs()``. Istället hoppar den över omvandlingen av ``lhs`` som görs av ``AbsoluteValue`` och använder den ursprungliga ``lhs``. Det vill säga att vi vill få fram ``\"experiments\".\"change\"`` inte ``ABS(\"experiments\".\"change\")``. Att referera direkt till ``self.lhs.lhs`` är säkert eftersom ``AbsoluteValueLessThan`` endast kan nås från uppslagningen ``AbsoluteValue``, det vill säga ``lhs`` är alltid en instans av ``AbsoluteValue``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:51ed98e6d9f199f5a327bca8db479dbc:l:sv",
+    "source": {
+      "other": "Sometimes different database vendors require different SQL for the same operation. For this example we will rewrite a custom implementation for MySQL for the NotEqual operator. Instead of ``<>`` we will be using ``!=`` operator. (Note that in reality almost all databases support both, including all the official databases supported by Django)."
+    },
+    "old": {
+      "other": "Ibland kräver olika databasleverantörer olika SQL för samma operation. I det här exemplet kommer vi att skriva en anpassad implementation för MySQL för operatorn NotEqual. I stället för ``<>`` kommer vi att använda operatorn ``!=``. (Observera att i verkligheten stöder nästan alla databaser båda, inklusive alla officiella databaser som stöds av Django)."
+    },
+    "readback": {
+      "other": "Ibland kräver olika databasleverantörer olika SQL för samma operation. I det här exemplet kommer vi att skriva en anpassad implementation för MySQL för operatorn NotEqual. I stället för ``<>`` kommer vi att använda operatorn ``!=``. (Observera att i verkligheten stöder nästan alla databaser båda, inklusive alla officiella databaser som stöds av Django)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4e425b5844922dab68f5afb97eafc093:l:sv",
+    "source": {
+      "other": "Entry point to add parser arguments to handle command line arguments passed to the command. Custom commands should override this method to add both positional and optional arguments accepted by the command. Calling ``super()`` is not needed when directly subclassing ``BaseCommand``."
+    },
+    "old": {
+      "other": "Ingångspunkt för att lägga till parserargument för att hantera kommandoradsargument som skickas till kommandot. Anpassade kommandon bör åsidosätta denna metod för att lägga till både positionsbaserade och valfria argument som kommandot accepterar. Anrop av ``super()`` behövs inte vid direkt subklassning av ``BaseCommand``."
+    },
+    "readback": {
+      "other": "Ingångspunkt för att lägga till parserargument för att hantera kommandoradsargument som skickas till kommandot. Anpassade kommandon bör åsidosätta denna metod för att lägga till både positionsbaserade och valfria argument som kommandot accepterar. Anrop av ``super()`` behövs inte vid direkt subklassning av ``BaseCommand``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0d3bbf45b1f7ff2bacc354b803e819b7:l:sv",
+    "source": {
+      "other": "Supplies kwargs for the call to :meth:`check`, including transforming the value of :attr:`requires_system_checks` to the ``tag`` kwarg."
+    },
+    "old": {
+      "other": "Tillhandahåller nyckelordsargument för anropet till :meth:`check`, inklusive omvandling av värdet på :attr:`requires_system_checks` till nyckelordsargumentet ``tag``."
+    },
+    "readback": {
+      "other": "Tillhandahåller nyckelordsargument för anropet till :meth:`check`, inklusive omvandling av värdet på :attr:`requires_system_checks` till nyckelordsargumentet ``tag``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a9b8f05a123e38e73f62b74ac9161fe7:l:sv",
+    "source": {
+      "other": "For example, in our ``HandField`` class we're always forcibly setting max_length in ``__init__()``. The ``deconstruct()`` method on the base ``Field`` class will see this and try to return it in the keyword arguments; thus, we can drop it from the keyword arguments for readability::"
+    },
+    "old": {
+      "other": "Till exempel i vår ``HandField``-klass ställer vi alltid in max_length i ``__init__()``. Metoden ``deconstruct()`` på basklassen ``Field`` kommer att se detta och försöka returnera det i nyckelordsargumenten; därför kan vi ta bort det från nyckelordsargumenten för läsbarhetens skull::"
+    },
+    "readback": {
+      "other": "Till exempel i vår ``HandField``-klass ställer vi alltid in max_length i ``__init__()``. Metoden ``deconstruct()`` på basklassen ``Field`` kommer att se detta och försöka returnera det i nyckelordsargumenten; därför kan vi ta bort det från nyckelordsargumenten för läsbarhetens skull::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0e556df32e4768dc9e7fcfed5178d0bc:l:sv",
+    "source": {
+      "other": "In addition, try to avoid returning values as positional arguments; where possible, return values as keyword arguments for maximum future compatibility. If you change the names of things more often than their position in the constructor's argument list, you might prefer positional, but bear in mind that people will be reconstructing your field from the serialized version for quite a while (possibly years), depending how long your migrations live for."
+    },
+    "old": {
+      "other": "Försök också undvika att returnera värden som positionsbaserade argument. Använd nyckelordsargument där det går för att ge bästa möjliga framtida kompatibilitet. Om du ändrar namn oftare än du ändrar position i konstruktörens argumentlista kan du föredra positionsbaserade argument. Tänk då på att andra kan behöva återskapa fältet från den serialiserade versionen under lång tid, kanske i flera år, beroende på hur länge migreringarna används."
+    },
+    "readback": {
+      "other": "Försök också undvika att returnera värden som positionsbaserade argument. Använd nyckelordsargument där det går för att ge bästa möjliga framtida kompatibilitet. Om du ändrar namn oftare än du ändrar position i konstruktörens argumentlista kan du föredra positionsbaserade argument. Tänk då på att andra kan behöva återskapa fältet från den serialiserade versionen under lång tid, kanske i flera år, beroende på hur länge migreringarna används."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:595a18ad73ab96a7d744e0001c8a7b4d:l:sv",
+    "source": {
+      "other": "and then decide that you want to use ``TextField`` instead, you can't change the subclass like this::"
+    },
+    "old": {
+      "other": "och sedan bestämmer dig för att du vill använda ``TextField`` i stället, kan du inte ändra underklassen så här::"
+    },
+    "readback": {
+      "other": "och sedan bestämmer dig för att du vill använda ``TextField`` i stället, kan du inte ändra underklassen så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1046b1f0c6dd30739034470748ce5d5f:l:sv",
+    "source": {
+      "other": "As always, you should document your field type, so users will know what it is. In addition to providing a docstring for it, which is useful for developers, you can also allow users of the admin app to see a short description of the field type via the :doc:`django.contrib.admindocs </ref/contrib/admin/admindocs>` application. To do this provide descriptive text in a :attr:`~Field.description` class attribute of your custom field. In the above example, the description displayed by the ``admindocs`` application for a ``HandField`` will be 'A hand of cards (bridge style)'."
+    },
+    "old": {
+      "other": "Som alltid bör du dokumentera din fälttyp så att användarna vet vad det är. Förutom att tillhandahålla en docstring för den, vilket är användbart för utvecklare, kan du också låta användare av administrationsappen se en kort beskrivning av fälttypen via :doc:`django.contrib.admindocs </ref/contrib/admin/admindocs>`-appen. För att göra detta tillhandahåller du beskrivande text i ett :attr:`~Field.description` klassattribut för ditt anpassade fält. I exemplet ovan kommer den beskrivning som visas av appen ``admindocs`` för ett ``HandField`` att vara \"En hand med kort (bridgestil)\"."
+    },
+    "readback": {
+      "other": "Som alltid bör du dokumentera din fälttyp så att användarna vet vad det är. Förutom att tillhandahålla en docstring för den, vilket är användbart för utvecklare, kan du också låta användare av administrationsappen se en kort beskrivning av fälttypen via :doc:`django.contrib.admindocs </ref/contrib/admin/admindocs>`-appen. För att göra detta tillhandahåller du beskrivande text i ett :attr:`~Field.description` klassattribut för ditt anpassade fält. I exemplet ovan kommer den beskrivning som visas av appen ``admindocs`` för ett ``HandField`` att vara \"En hand med kort (bridgestil)\"."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c513c82c50fb38e9882141da64aa122b:l:sv",
+    "source": {
+      "other": "If :meth:`.get_internal_type` returns a string that is not known to Django for the database backend you are using -- that is, it doesn't appear in ``django.db.backends.<db_name>.base.DatabaseWrapper.data_types`` -- the string will still be used by the serializer, but the default :meth:`~Field.db_type` method will return ``None``. See the documentation of :meth:`~Field.db_type` for reasons why this might be useful. Putting a descriptive string in as the type of the field for the serializer is a useful idea if you're ever going to be using the serializer output in some other place, outside of Django."
+    },
+    "old": {
+      "other": "Om :meth:`.get_internal_type` returnerar en sträng som inte är känd för Django för den databasbackend du använder - det vill säga, den visas inte i ``django.db.backends.<db_name>.base.DatabaseWrapper.data_types`` - kommer strängen fortfarande att användas av serialiseraren, men standardmetoden :meth:`~Field.db_type` kommer att returnera ``None``. Se dokumentationen av :meth:`~Field.db_type` för en förklaring till varför detta kan vara användbart. Att lägga in en beskrivande sträng som typ av fält för serialiseraren är en bra idé om du någonsin kommer att använda serialiserarens utdata på någon annan plats utanför Django."
+    },
+    "readback": {
+      "other": "Om :meth:`.get_internal_type` returnerar en sträng som inte är känd för Django för den databasbackend du använder - det vill säga, den visas inte i ``django.db.backends.<db_name>.base.DatabaseWrapper.data_types`` - kommer strängen fortfarande att användas av serialiseraren, men standardmetoden :meth:`~Field.db_type` kommer att returnera ``None``. Se dokumentationen av :meth:`~Field.db_type` för en förklaring till varför detta kan vara användbart. Att lägga in en beskrivande sträng som typ av fält för serialiseraren är en bra idé om du någonsin kommer att använda serialiserarens utdata på någon annan plats utanför Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c322f9f455caf18836039d6b4c44c42b:l:sv",
+    "source": {
+      "other": "Look at the existing Django fields (in :source:`django/db/models/fields/__init__.py`) for inspiration. Try to find a field that's similar to what you want and extend it a little bit, instead of creating an entirely new field from scratch."
+    },
+    "old": {
+      "other": "Titta på de befintliga Django-fälten (i :source:`django/db/models/fields/__init__.py`) för inspiration. Försök att hitta ett fält som liknar det du vill ha och utöka det lite, i stället för att skapa ett helt nytt fält från grunden."
+    },
+    "readback": {
+      "other": "Titta på de befintliga Django-fälten (i :source:`django/db/models/fields/__init__.py`) för inspiration. Försök att hitta ett fält som liknar det du vill ha och utöka det lite, i stället för att skapa ett helt nytt fält från grunden."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fbfe6539f8962206c9e6a87364522590:l:sv",
+    "source": {
+      "other": "In addition to the above methods, fields that deal with files have a few other special requirements which must be taken into account. The majority of the mechanics provided by ``FileField``, such as controlling database storage and retrieval, can remain unchanged, leaving subclasses to deal with the challenge of supporting a particular type of file."
+    },
+    "old": {
+      "other": "Förutom ovanstående metoder har fält som hanterar filer några andra speciella krav som måste beaktas. Det mesta av den funktionalitet som tillhandahålls av ``FileField``, till exempel styrning av databaslagring och hämtning, kan lämnas oförändrad, vilket gör att underklasser kan hantera utmaningen att stödja en viss typ av fil."
+    },
+    "readback": {
+      "other": "Förutom ovanstående metoder har fält som hanterar filer några andra speciella krav som måste beaktas. Det mesta av den funktionalitet som tillhandahålls av ``FileField``, till exempel styrning av databaslagring och hämtning, kan lämnas oförändrad, vilket gör att underklasser kan hantera utmaningen att stödja en viss typ av fil."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2a774275f480e46e9ed03d356910fc44:l:sv",
+    "source": {
+      "other": "Django provides a ``File`` class, which is used as a proxy to the file's contents and operations. This can be subclassed to customize how the file is accessed, and what methods are available. It lives at ``django.db.models.fields.files``, and its default behavior is explained in the :doc:`file documentation </ref/files/file>`."
+    },
+    "old": {
+      "other": "Django tillhandahåller en klass, ``File``, som ger åtkomst till filens innehåll och operationer. Du kan skapa en underklass för att anpassa hur filen nås och vilka metoder som finns. Klassen finns i ``django.db.models.fields.files`` och dess standardbeteende beskrivs i :doc:`fildokumentationen </ref/files/file>`."
+    },
+    "readback": {
+      "other": "Django tillhandahåller en klass, ``File``, som ger åtkomst till filens innehåll och operationer. Du kan skapa en underklass för att anpassa hur filen nås och vilka metoder som finns. Klassen finns i ``django.db.models.fields.files`` och dess standardbeteende beskrivs i :doc:`fildokumentationen </ref/files/file>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9a9e83ca49d4e79969a5fec4832a05b1:l:sv",
+    "source": {
+      "other": "Cache file attributes wherever possible. Since files may be stored in remote storage systems, retrieving them may cost extra time, or even money, that isn't always necessary. Once a file is retrieved to obtain some data about its content, cache as much of that data as possible to reduce the number of times the file must be retrieved on subsequent calls for that information."
+    },
+    "old": {
+      "other": "Cacha filattribut när det går. Filer kan lagras i fjärrlagringssystem där hämtningen kan kosta både tid och pengar i onödan. När du har hämtat en fil för att få information om innehållet bör du cacha så mycket av informationen som möjligt för att minska antalet senare hämtningar."
+    },
+    "readback": {
+      "other": "Cachelagra filattribut när det går. Filer kan lagras i fjärrlagringssystem där hämtningen kan kosta både tid och pengar i onödan. När du har hämtat en fil för att få information om innehållet bör du cachelagra så mycket av informationen som möjligt för att minska antalet senare hämtningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b37c956682ec732a5601077ccbeb5b37:l:sv",
+    "source": {
+      "other": "The Django :djadmin:`shell` is an interactive Python environment that provides access to models and settings, making it useful for testing code, experimenting with queries, and interacting with application data."
+    },
+    "old": {
+      "other": "Django :djadmin:`shell` är en interaktiv Python-miljö som ger tillgång till modeller och inställningar, vilket gör den användbar för att testa kod, experimentera med frågor och interagera med appdata."
+    },
+    "readback": {
+      "other": "Djangos :djadmin:`shell` är en interaktiv Python-miljö som ger tillgång till modeller och inställningar, vilket gör den användbar för att testa kod, prova frågor och arbeta med programdata."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:88d0ba5c08b4d885cccd6d7ac4e27510:l:sv",
+    "source": {
+      "other": "Customizing the :djadmin:`shell` command allows adding extra functionality or pre-loading specific modules. To do this, create a new management command that subclasses ``django.core.management.commands.shell.Command`` and overrides the existing ``shell`` management command. For more details, refer to the guide on :ref:`overriding commands <overriding-commands>`."
+    },
+    "old": {
+      "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till funktioner eller läsa in specifika moduler i förväg. Skapa ett nytt hanteringskommando som är en underklass till ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga hanteringskommandot ``shell``. Mer information finns i guiden :ref:`överlagring av kommandon <overriding-commands>`."
+    },
+    "readback": {
+      "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till funktioner eller läsa in specifika moduler i förväg. Skapa ett nytt administrationskommando som är en underklass till ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga administrationskommandot ``shell``. Mer information finns i guiden :ref:`åsidosätta kommandon <overriding-commands>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f5f393be24a32e7d19b2916f4046d573:l:sv",
+    "source": {
+      "other": "Here's how to implement a custom template backend in order to use another template system. A template backend is a class that inherits ``django.template.backends.base.BaseEngine``. It must implement ``get_template()`` and optionally ``from_string()``. Here's an example for a fictional ``foobar`` template library::"
+    },
+    "old": {
+      "other": "Så här implementerar du en anpassad mallbakände för att använda ett annat mallsystem. En mallbakände är en klass som ärver från ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och kan även implementera ``from_string()``. Här är ett exempel för det fiktiva mallbiblioteket ``foobar``::"
+    },
+    "readback": {
+      "other": "Så här implementerar du en anpassad mallmotor för att använda ett annat mallsystem. En mallmotor är en klass som ärver från ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och kan även implementera ``from_string()``. Här är ett exempel för det fiktiva mallbiblioteket ``foobar``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4f374058d4e19484375ad76347cf41a7:l:sv",
+    "source": {
+      "other": "The Django debug page has hooks to provide detailed information when a template error arises. Custom template engines can use these hooks to enhance the traceback information that appears to users. The following hooks are available:"
+    },
+    "old": {
+      "other": "Djangos felsökningssida har krokar som ger detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dem för att förbättra den stackspårning som visas för användarna. Följande krokar är tillgängliga:"
+    },
+    "readback": {
+      "other": "Djangos felsökningssida har anpassningspunkter som ger detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dem för att förbättra den stackspårning som visas för användarna. Följande anpassningspunkter är tillgängliga:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dcfcea2e79721e37bff5cf1141156d15:l:sv",
+    "source": {
+      "other": "The postmortem appears when :exc:`~django.template.TemplateDoesNotExist` is raised. It lists the template engines and loaders that were used when trying to find a given template. For example, if two Django engines are configured, the postmortem will appear like:"
+    },
+    "old": {
+      "other": "Efteranalysen visas när :exc:`~django.template.TemplateDoesNotExist` kastas. Den listar de mallmotorer och laddare som användes när en viss mall eftersöktes. Om två Django-motorer är konfigurerade kan efteranalysen till exempel se ut så här:"
+    },
+    "readback": {
+      "other": "Efteranalysen visas när :exc:`~django.template.TemplateDoesNotExist` kastas. Den listar de mallmotorer och laddare som användes när en viss mall söktes. Om två Django-motorer är konfigurerade kan efteranalysen till exempel se ut så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c919bc794302490504781317dd12bc01:l:sv",
+    "source": {
+      "other": "Custom engines can populate the postmortem by passing the ``backend`` and ``tried`` arguments when raising :exc:`~django.template.TemplateDoesNotExist`. Backends that use the postmortem :ref:`should specify an origin <template-origin-api>` on the template object."
+    },
+    "old": {
+      "other": "Anpassade motorer kan fylla i informationen för efteranalysen genom att skicka argumenten ``backend`` och ``tried`` när de kastar :exc:`~django.template.TemplateDoesNotExist`. Bakänder som använder efteranalysen :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
+    },
+    "readback": {
+      "other": "Anpassade motorer kan fylla i informationen för efteranalysen genom att skicka argumenten ``backend`` och ``tried`` när de kastar :exc:`~django.template.TemplateDoesNotExist`. Mallmotorer som använder efteranalysen :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
     }
   }
 ]
