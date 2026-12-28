@@ -30418,5 +30418,197 @@
     "readback": {
       "other": "Observera att detta inte är riktigt samma sak som att välja ett intervall från slutet av en sekvens i Python. Exemplet ovan returnerar det sista objektet först, sedan det näst sista och så vidare. Om vi hade en Python-sekvens och tittade på ``seq[-5:]`` skulle vi se det femte sista objektet först. Django stöder inte detta sätt att komma åt data, eftersom det inte går att göra effektivt i SQL."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0cab41267ef2486a7bcfff1e81103e7:l:sv",
+    "source": {
+      "other": "You can order by a field converted to lowercase with :class:`~django.db.models.functions.Lower` which will achieve case-consistent ordering::"
+    },
+    "old": {
+      "other": "Du kan sortera efter ett fält som konverterats till små bokstäver med :class:`~django.db.models.functions.Lower` för att få en sortering som är oberoende av skiftläge::"
+    },
+    "readback": {
+      "other": "Du kan sortera efter ett fält som omvandlats till små bokstäver med :class:`~django.db.models.functions.Lower` för att få en sortering som är oberoende av skiftläge::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:21c502d83c56f3e382bacaa37549d428:l:sv",
+    "source": {
+      "other": "On PostgreSQL only, you can pass positional arguments (``*fields``) in order to specify the names of fields to which the ``DISTINCT`` should apply. This translates to a ``SELECT DISTINCT ON`` SQL query. Here's the difference. For a normal ``distinct()`` call, the database compares *each* field in each row when determining which rows are distinct. For a ``distinct()`` call with specified field names, the database will only compare the specified field names."
+    },
+    "old": {
+      "other": "Enbart i PostgreSQL kan du ange positionsargument (``*fields``) för att specificera namnen på de fält som ``DISTINCT`` ska gälla. Det översätts till en SQL-fråga med ``SELECT DISTINCT ON``. Skillnaden är att databasen vid ett vanligt ``distinct()``-anrop jämför *varje* fält i varje rad för att avgöra vilka rader som är unika. Vid ett ``distinct()``-anrop med angivna fältnamn jämför databasen bara dessa fält."
+    },
+    "readback": {
+      "other": "Bara i PostgreSQL kan du ange positionsargument (``*fields``) för att specificera namnen på de fält som ``DISTINCT`` ska gälla. Det översätts till en SQL-fråga med ``SELECT DISTINCT ON``. Vid ett vanligt ``distinct()``-anrop jämför databasen *varje* fält i varje rad för att avgöra vilka rader som är unika. Vid ett ``distinct()``-anrop med angivna fältnamn jämför databasen bara dessa fält."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e6d6cf5a763e31b1e37c6e3b9184337e:l:sv",
+    "source": {
+      "other": "Keep in mind that :meth:`order_by` uses any default related model ordering that has been defined. You might have to explicitly order by the relation ``_id`` or referenced field to make sure the ``DISTINCT ON`` expressions match those at the beginning of the ``ORDER BY`` clause. For example, if the ``Blog`` model defined an :attr:`~django.db.models.Options.ordering` by ``name``::"
+    },
+    "old": {
+      "other": "Tänk på att :meth:`order_by` använder all standardordning för relaterade modeller som har definierats. Du kan behöva uttryckligen sortera efter relationens ``_id`` eller det refererade fältet för att se till att ``DISTINCT ON`` -uttrycken matchar dem i början av ``ORDER BY`` -klausulen. Till exempel:, om modellen ``Blog`` definierade en :attr:`~django.db.models.Options.ordering` by ``name``::"
+    },
+    "readback": {
+      "other": "Tänk på att :meth:`order_by` använder eventuell definierad standardsortering för relaterade modeller. Du kan behöva sortera uttryckligen efter relationens ``_id`` eller det refererade fältet för att se till att ``DISTINCT ON``-uttrycken matchar dem i början av ``ORDER BY``-klausulen. Eftersom modellen ``Blog`` exempelvis definierar :attr:`~django.db.models.Options.ordering` efter ``name``::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:63a669d956e218b796a9cac739349092:l:sv",
+    "source": {
+      "other": "The people who made Django prefer to put all the SQL-affecting methods first, followed (optionally) by any output-affecting methods (such as ``values()``), but it doesn't really matter. This is your chance to really flaunt your individualism."
+    },
+    "old": {
+      "other": "De som skapade Django föredrar att placera alla metoder som påverkar SQL först, följda (valfritt) av metoder som påverkar utdata (som ``values()``), men det spelar egentligen ingen roll. Här har du verkligen chansen att visa din individualism."
+    },
+    "readback": {
+      "other": "Djangos skapare föredrar att placera alla metoder som påverkar SQL först, följda av eventuella metoder som påverkar utdata, såsom ``values()``. Det spelar dock ingen större roll. Här har du verkligen möjlighet att visa din individualitet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6743e6b20b81e6ac78995e45c79be83d:l:sv",
+    "source": {
+      "other": "This is similar to ``values()`` except that instead of returning dictionaries, it returns tuples when iterated over. Each tuple contains the value from the respective field or expression passed into the ``values_list()`` call — so the first item is the first field, etc. For example:"
+    },
+    "old": {
+      "other": "Detta liknar ``values()``, men i stället för att returnera ordböcker returnerar det tupler när du itererar över resultatet. Varje tupel innehåller värdet från respektive fält eller uttryck som skickas till ``values_list()``. Det första elementet kommer alltså från det första fältet osv. Till exempel:"
+    },
+    "readback": {
+      "other": "Detta liknar ``values()``, men i stället för att returnera ordböcker returnerar det tupler när du itererar över resultatet. Varje tupel innehåller värdet från respektive fält eller uttryck som skickas till ``values_list()``. Det första elementet kommer alltså från det första fältet osv. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:440ef617126d977b920c7b7b866dde70:l:sv",
+    "source": {
+      "other": "For example, notice the behavior when querying across a :class:`~django.db.models.ManyToManyField`:"
+    },
+    "old": {
+      "other": "Lägg till exempel märke till beteendet när du gör en fråga över ett :class:`~django.db.models.ManyToManyField`:"
+    },
+    "readback": {
+      "other": "Lägg till exempel märke till beteendet när du ställer en fråga över ett :class:`~django.db.models.ManyToManyField`:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:406c4da01c9bd4454900b592cd19ff07:l:sv",
+    "source": {
+      "other": "``field`` should be the name of a ``DateField`` of your model. ``kind`` should be either ``\"year\"``, ``\"month\"``, ``\"week\"``, or ``\"day\"``. Each :class:`datetime.date` object in the result list is \"truncated\" to the given ``type``."
+    },
+    "old": {
+      "other": "``field`` ska vara namnet på ett ``DateField`` i din modell. ``kind`` ska vara antingen ``\"year\"``, ``\"month\"``, ``\"week\"`` eller ``\"day\"``. Varje :class:`datetime.date`-objekt i resultatlistan ”trunkeras” till den angivna ``type``."
+    },
+    "readback": {
+      "other": "``field`` ska vara namnet på ett ``DateField`` i din modell. ``kind`` ska vara antingen ``\"year\"``, ``\"month\"``, ``\"week\"`` eller ``\"day\"``. Varje :class:`datetime.date`-objekt i resultatlistan ”trunkeras” till den angivna ``type``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f9d6d7db617e3c95728a428ab32d031d:l:sv",
+    "source": {
+      "other": "``kind`` should be either ``\"year\"``, ``\"month\"``, ``\"week\"``, ``\"day\"``, ``\"hour\"``, ``\"minute\"``, or ``\"second\"``. Each :class:`datetime.datetime` object in the result list is \"truncated\" to the given ``type``."
+    },
+    "old": {
+      "other": "``kind`` bör vara antingen ``\"year\"``, ``\"month\"``, ``\"week\"``, ``\"day\"``, ``\"hour\"``, ``\"minute\"`` eller ``\"second\"``. Varje :class:`datetime.datetime`-objekt i resultatlistan \"trunkeras\" till den angivna ``typen``."
+    },
+    "readback": {
+      "other": "``kind`` bör vara antingen ``\"year\"``, ``\"month\"``, ``\"week\"``, ``\"day\"``, ``\"hour\"``, ``\"minute\"`` eller ``\"second\"``. Varje :class:`datetime.datetime`-objekt i resultatlistan ”trunkeras” till den angivna typen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6a00fd0844cb38a827c782927378d64e:l:sv",
+    "source": {
+      "other": "Oracle: no requirements (see `Choosing a Time Zone File`_)."
+    },
+    "old": {
+      "other": "Oracle: inga krav (se `Välja en tidszonfil`_)."
+    },
+    "readback": {
+      "other": "Oracle: inga krav (se `Choosing a Time Zone File`_)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19bcf6f1d002dc6e13c8cdebfde554a1:l:sv",
+    "source": {
+      "other": "Calling ``none()`` will create a queryset that never returns any objects and no query will be executed when accessing the results. A ``qs.none()`` queryset is an instance of ``EmptyQuerySet``."
+    },
+    "old": {
+      "other": "Ett anrop till ``none()`` skapar en frågemängd som aldrig returnerar några objekt. Ingen fråga körs när resultaten hämtas. En frågemängd som skapats med ``qs.none()`` är en instans av ``EmptyQuerySet``."
+    },
+    "readback": {
+      "other": "Ett anrop till ``none()`` skapar en frågeuppsättning som aldrig returnerar några objekt. Ingen fråga körs när resultaten hämtas. En frågeuppsättning som skapats med ``qs.none()`` är en instans av ``EmptyQuerySet``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:341aafeef54772a04bc06523a1ac8bd6:l:sv",
+    "source": {
+      "other": "In addition, only ``LIMIT``, ``OFFSET``, ``COUNT(*)``, ``ORDER BY``, and specifying columns (i.e. slicing, :meth:`count`, :meth:`exists`, :meth:`order_by`, and :meth:`values`/:meth:`values_list`) are allowed on the resulting ``QuerySet``. Further, databases place restrictions on what operations are allowed in the combined queries. For example, most databases don't allow ``LIMIT`` or ``OFFSET`` in the combined queries."
+    },
+    "old": {
+      "other": "Dessutom är endast ``LIMIT``, ``OFFSET``, ``COUNT(*)``, ``ORDER BY`` och angivning av kolumner (dvs. skivning, :meth:`count`, :meth:`exists`, :meth:`order_by` och :meth:`values`/:meth:`values_list`) tillåtna på den resulterande ``QuerySet``. Databaser begränsar dessutom vilka operationer som tillåts i de kombinerade frågorna. De flesta databaser tillåter till exempel inte ``LIMIT`` eller ``OFFSET`` i kombinerade frågor."
+    },
+    "readback": {
+      "other": "Dessutom tillåts endast ``LIMIT``, ``OFFSET``, ``COUNT(*)``, ``ORDER BY`` och angivning av kolumner (dvs. intervall, :meth:`count`, :meth:`exists`, :meth:`order_by` och :meth:`values`/:meth:`values_list`) på den resulterande ``QuerySet``. Databaser begränsar dessutom vilka operationer som tillåts i de kombinerade frågorna. De flesta databaser tillåter till exempel inte ``LIMIT`` eller ``OFFSET`` i kombinerade frågor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:90279402f3194376cef462200f9c75d1:l:sv",
+    "source": {
+      "other": "You can use ``select_related()`` with any queryset. The order of chaining with other methods isn't important. For example, these querysets are equivalent::"
+    },
+    "old": {
+      "other": "Du kan använda ``select_related()`` med vilken frågemängd som helst. Ordningen på de kedjade metoderna spelar ingen roll. Följande frågemängder är till exempel likvärdiga::"
+    },
+    "readback": {
+      "other": "Du kan använda ``select_related()`` med vilken frågeuppsättning som helst. Ordningen på de kedjade metoderna spelar ingen roll. Följande frågeuppsättningar är till exempel likvärdiga::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3de210649d7ce87ac9ef241421522801:l:sv",
+    "source": {
+      "other": "``select_related`` works by creating an SQL join and including the fields of the related object in the ``SELECT`` statement. For this reason, ``select_related`` gets the related objects in the same database query. However, to avoid the much larger result set that would result from joining across a 'many' relationship, ``select_related`` is limited to single-valued relationships - foreign key and one-to-one."
+    },
+    "old": {
+      "other": "``select_related`` skapar en SQL-sammanfogning och tar med det relaterade objektets fält i ``SELECT``-satsen. Därför hämtar ``select_related`` de relaterade objekten i samma databasfråga. För att undvika den mycket större resultatmängd som en sammanfogning över en relation med flera värden skulle ge är ``select_related`` begränsad till envärda relationer, främmande nycklar och en-till-en-relationer."
+    },
+    "readback": {
+      "other": "``select_related`` skapar en SQL-sammanfogning och tar med det relaterade objektets fält i ``SELECT``-satsen. Därför hämtar ``select_related`` de relaterade objekten i samma databasfråga. För att undvika den mycket större resultatmängd som en sammanfogning över en relation med flera värden skulle ge är ``select_related`` begränsad till envärda relationer, främmande nycklar och en-till-en-relationer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:391fdcce339c220b0174e821074c4e62:l:sv",
+    "source": {
+      "other": "We can reduce to just two queries using ``prefetch_related``:"
+    },
+    "old": {
+      "other": "Vi kan reducera till bara två frågor med hjälp av ``prefetch_related``:"
+    },
+    "readback": {
+      "other": "Vi kan minska antalet till bara två frågor med hjälp av ``prefetch_related``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:42752c47762223ef9527e321f687f53f:l:sv",
+    "source": {
+      "other": "If you have an iterable of model instances, you can prefetch related attributes on those instances using the :func:`~django.db.models.prefetch_related_objects` function."
+    },
+    "old": {
+      "other": "Om du har en iterabel av modellinstanser kan du hämta relaterade attribut på dessa instanser med hjälp av funktionen :func:`~django.db.models.prefetch_related_objects`."
+    },
+    "readback": {
+      "other": "Om du har ett itererbart objekt med modellinstanser kan du läsa in relaterade attribut för dessa instanser i förväg med funktionen :func:`~django.db.models.prefetch_related_objects`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:01fac3e7c978e9d350575d1ae85fc6c9:l:sv",
+    "source": {
+      "other": "Remember that, as always with ``QuerySet`` objects, any subsequent chained methods which imply a different database query will ignore previously cached results, and retrieve data using a fresh database query. So, if you write the following:"
+    },
+    "old": {
+      "other": "Som alltid med ``QuerySet``-objekt ignorerar efterföljande kedjade metoder som innebär en annan databasfråga tidigare cachade resultat och hämtar data med en ny fråga. Om du skriver följande:"
+    },
+    "readback": {
+      "other": "Som alltid med ``QuerySet``-objekt ignorerar efterföljande kedjade metoder som innebär en annan databasfråga tidigare cachelagrade resultat och hämtar data med en ny fråga. Om du skriver följande:"
+    }
   }
 ]
