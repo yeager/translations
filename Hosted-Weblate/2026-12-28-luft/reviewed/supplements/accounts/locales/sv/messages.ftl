@@ -7,11 +7,11 @@ notification-sign-in = Logga in på { $account } igen
 ## Files changed in two places at once
 
 conflict-title = Båda versionerna av { $name } behölls
-conflict-body = Den ändrades på datorn och i { $service } samtidigt. Den nyare versionen behöll sitt namn och den andra heter nu ”{ $copy }”.
+conflict-body = Filen ändrades på den här datorn och i { $service } samtidigt. Den nyare versionen behöll sitt namn och den andra heter nu ”{ $copy }”.
 conflict-copy-device = { $name } (kopia från den här enheten)
-conflict-copy-device-numbered = { $name } (kopia från den här enheten { $number })
+conflict-copy-device-numbered = { $name } (kopia från den här enheten, { $number })
 conflict-copy-cloud = { $name } (kopia från { $service })
-conflict-copy-cloud-numbered = { $name } (kopia från { $service } { $number })
+conflict-copy-cloud-numbered = { $name } (kopia från { $service }, { $number })
 
 ## Signing in to an online account
 
@@ -35,7 +35,7 @@ signin-code-texted = Ange koden som skickades till { $phone }.
 signin-code-wrong = Koden fungerade inte. Kontrollera den eller vänta på en ny.
 signin-code-expired = Koden fungerade inte. Försök igen för att få en ny.
 signin-unconfirmed-apple = Apple bekräftade inte den här datorn. Försök igen.
-signin-unknown-apple = Apple begärde något som Luft inte känner till.
+signin-unknown-apple = Apple bad om något som Luft inte känner igen.
 
 signin-page-done-title = Inloggad
 signin-page-done = Du kan stänga fliken och gå tillbaka till Inställningar.
@@ -46,7 +46,7 @@ signin-page-failed = Gå tillbaka till Inställningar och försök igen.
 
 again-service = Du behöver logga in på { $service } igen.
 again-missing = Den sparade inloggningen saknas. Logga in igen.
-again-google-services = Logga in på Google igen för att godkänna det som kontot nu används till.
+again-google-services = Logga in på Google igen för att ge åtkomst till de tjänster som kontot nu används för.
 again-apple = Apple ber dig bekräfta din identitet ungefär en gång i månaden. Logga in igen för att behålla iCloud Drive på datorn.
 again-apple-protected = Ditt Apple-konto använder Avancerat dataskydd. Öppna Inställningar på din iPhone, tryck på ditt namn och sedan på iCloud. Aktivera åtkomst till dina iCloud-data på webben. Logga sedan in igen och godkänn inloggningen på din iPhone.
 again-apple-calendars = Kalendrar i iCloud kräver ett appspecifikt lösenord.
@@ -68,9 +68,9 @@ drive-problem-server = Ett problem uppstod med servern. Luft fortsätter att fö
 drive-unsynced = Vissa ändringar har ännu inte synkroniserats. Luft fortsätter att försöka.
 drive-offline-changes = Anslut först till internet så att ändringarna på datorn kan nå molnet.
 drive-not-uploaded = Filer som sparats på datorn kanske inte har nått { $account } ännu.
-drive-gone = Det finns inte längre på en molnenhet.
+drive-gone = Det finns inte längre på molndisken.
 drive-name-unusable = Namn med radbrytningar eller andra dolda tecken kan inte sparas på den här enheten.
-drive-folder-taken = { $folder } innehåller redan filer, så enheten kan inte öppnas där.
+drive-folder-taken = { $folder } innehåller redan filer, så molndisken kan inte öppnas där.
 drive-without-links = { $service } skapar inga delningslänkar.
 drive-without-pages = { $service } har ingen sida för detta.
 
