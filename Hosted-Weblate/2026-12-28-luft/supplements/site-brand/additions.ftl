@@ -1,12 +1,12 @@
 brand-title = Varumärke · Luft
 brand-description = Lufts logotyp, färger och appikoner, klara att ladda ner.
 brand-heading = Varumärke
-brand-lede = Lufts logotyp, färger och ikonerna för apparna som följer med. Använd dem fritt för att skriva om Luft eller visa att ditt arbete körs på det.
+brand-lede = Här finns Lufts logotyp, färger och ikonerna för apparna som följer med. Använd dem fritt när du skriver om Luft eller vill visa att ditt arbete körs på Luft.
 brand-logo-heading = Logotyp
-brand-logo-wordmark = Logotyp med namn
-brand-logo-wordmark-light = Logotyp med namn, ljus
-brand-logo-mark = Logotyp
-brand-logo-mark-light = Logotyp, ljus
+brand-logo-wordmark = Logotyp med ordmärke
+brand-logo-wordmark-light = Logotyp med ordmärke, ljus
+brand-logo-mark = Symbol
+brand-logo-mark-light = Symbol, ljus
 brand-download = Ladda ner { $name } som { $format }
 brand-rule-space = Lämna utrymme runt den, minst halva dess höjd på varje sida.
 brand-rule-background = Använd den mörka logotypen på ljusa bakgrunder och den ljusa på mörka. Över foton väljer du den som syns bäst.

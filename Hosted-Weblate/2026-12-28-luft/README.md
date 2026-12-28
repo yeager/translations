@@ -239,3 +239,9 @@ Drafts skrivbordsdialoger har jämförts med källan. Se qa/manual-review.tsv. �
 Strays texter har jämförts rad för rad, inklusive instruktionerna för pack.json. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Terrariums katalog har jämförts rad för rad, inklusive maskininställningar och ögonblicksbilder. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Varumärkessidans texter har jämförts, med tydligare skillnad mellan ordmärke och symbol. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Integritetssidans texter har jämförts med källan, inklusive beskrivningen av Google-åtkomst. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Organisationens policytexter på webbplatsen har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
