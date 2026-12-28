@@ -50470,5 +50470,161 @@
     "readback": {
       "other": "Atomicitet är den definierande egenskapen hos databastransaktioner. Med ``atomic`` kan du skapa ett kodblock där databasens atomicitet garanteras. Om blocket slutförs utan fel bekräftas ändringarna i databasen. Om ett undantag inträffar återställs ändringarna."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:8c96eb50cf7f0daa7418acc17df1f757:l:sv",
+    "source": {
+      "other": "In order to guarantee atomicity, ``atomic`` disables some APIs. Attempting to commit, roll back, or change the autocommit state of the database connection within an ``atomic`` block will raise an exception."
+    },
+    "old": {
+      "other": "För att garantera atomicitet inaktiverar ``atomic`` vissa API:er. Om du försöker genomföra eller återställa transaktionen, eller ändra databasanslutningens autocommit-läge inuti ett ``atomic``-block, utlöses ett undantag."
+    },
+    "readback": {
+      "other": "För att garantera atomicitet inaktiverar ``atomic`` vissa API:er. Om du försöker genomföra eller återställa transaktionen, eller ändra databasanslutningens autocommit-läge inuti ett ``atomic``-block, utlöses ett undantag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:40a3c7783ccf450b2503dd84bc86a488:l:sv",
+    "source": {
+      "other": "``atomic`` takes a ``using`` argument which should be the name of a database. If this argument isn't provided, Django uses the ``\"default\"`` database."
+    },
+    "old": {
+      "other": "``atomic`` tar argumentet ``using``, som ska vara namnet på en databas. Om du utelämnar argumentet använder Django databasen ``\"default\"``."
+    },
+    "readback": {
+      "other": "``atomic`` tar argumentet ``using``, som ska vara namnet på en databas. Om du utelämnar argumentet använder Django databasen ``\"default\"``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:743c8ca390ea260fe151c999df2be234:l:sv",
+    "source": {
+      "other": "Savepoints"
+    },
+    "old": {
+      "other": "Spara poäng"
+    },
+    "readback": {
+      "other": "Återställningspunkter"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b7a2b394c793f4cad930c728f672a2e:l:sv",
+    "source": {
+      "other": "Callbacks are not run until autocommit is restored on the connection following the commit (because otherwise any queries done in a callback would open an implicit transaction, preventing the connection from going back into autocommit mode)."
+    },
+    "old": {
+      "other": "Funktionerna körs först när autocommit har återställts för anslutningen efter att transaktionen genomförts. Annars skulle frågor i en funktion öppna en implicit transaktion och hindra anslutningen från att återgå till autocommit-läge."
+    },
+    "readback": {
+      "other": "Funktionerna körs först när autocommit har återställts för anslutningen efter att transaktionen genomförts. Annars skulle frågor i en funktion öppna en implicit transaktion och hindra anslutningen från att återgå till autocommit-läge."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf6ed1388004cbcd16ebec595e3c443d:l:sv",
+    "source": {
+      "other": "Always prefer :func:`atomic` if possible at all. It accounts for the idiosyncrasies of each database and prevents invalid operations."
+    },
+    "old": {
+      "other": "Använd :func:`atomic` när det är möjligt. Funktionen hanterar varje databas särdrag och förhindrar ogiltiga åtgärder."
+    },
+    "readback": {
+      "other": "Använd alltid :func:`atomic` om det är möjligt. Funktionen hanterar varje databas särdrag och förhindrar ogiltiga åtgärder."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:68eaea0f03e57f4eb246095ba55c8d92:l:sv",
+    "source": {
+      "other": "When the :func:`atomic` decorator is nested, it creates a savepoint to allow partial commit or rollback. You're strongly encouraged to use :func:`atomic` rather than the functions described below, but they're still part of the public API, and there's no plan to deprecate them."
+    },
+    "old": {
+      "other": "När dekoratorn :func:`atomic` kapslas skapas en återställningspunkt för att tillåta partiell återställning. Vi rekommenderar starkt :func:`atomic` i stället för funktionerna nedan. De ingår dock fortfarande i det offentliga API:et och planeras inte bli föråldrade."
+    },
+    "readback": {
+      "other": "När dekoratorn :func:`atomic` nästlas skapas en återställningspunkt för att tillåta partiell bekräftelse eller återställning. Vi rekommenderar starkt :func:`atomic` i stället för funktionerna nedan. De ingår dock fortfarande i det offentliga API:et och det finns inga planer på att fasa ut dem."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2400387bb76fa2aa6082f2d5a3853bd0:l:sv",
+    "source": {
+      "other": "Django abstracts the email sending process into an \"email backend\" class. :ref:`topic-email-backends` lists the email backends that come with Django."
+    },
+    "old": {
+      "other": "Django hanterar e-postutskick med klasser som kallas e-postbakdelar. I :ref:`topic-email-backends` listas e-postbakdelarna som följer med Django."
+    },
+    "readback": {
+      "other": "Django kapslar in e-posthanteringen i en klass som fungerar som e-postmotor. :ref:`topic-email-backends` listar de e-postmotorer som följer med Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:447c4b46fe32f32d4d2c6fbe2ab8e4a3:l:sv",
+    "source": {
+      "other": "The example above uses Django's :ref:`SMTP email backend <topic-email-smtp-backend>`, which sends using the standard `SMTP`_ protocol. This backend is useful for many production configurations, including SMTP servers in your own infrastructure and most commercial email service providers (ESPs). There are also :ref:`third-party email backends <topic-third-party-email-backends>` available that integrate directly with ESP APIs or add other sending features."
+    },
+    "old": {
+      "other": "Exemplet ovan använder Djangos :ref:`SMTP-e-postbakdel <topic-email-smtp-backend>`, som skickar via standardprotokollet `SMTP`_. Den passar för många produktionsmiljöer, bland annat SMTP-servrar i den egna infrastrukturen och de flesta kommersiella e-posttjänster (ESP). Det finns även :ref:`e-postbakdelar från tredje part <topic-third-party-email-backends>` som integreras direkt med ESP-API:er eller erbjuder andra utskicksfunktioner."
+    },
+    "readback": {
+      "other": "Exemplet ovan använder Djangos :ref:`SMTP-baserade e-postmotor <topic-email-smtp-backend>`, som skickar via standardprotokollet `SMTP`_. Den passar för många produktionsmiljöer, bland annat SMTP-servrar i den egna infrastrukturen och de flesta kommersiella e-posttjänster (ESP). Det finns även :ref:`e-postmotorer från tredje part <topic-third-party-email-backends>` som integreras direkt med ESP-API:er eller erbjuder andra utskicksfunktioner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ab31cc9b0cc8d94cc8a894ab5b62eba6:l:sv",
+    "source": {
+      "other": "During development or testing you often don't want to send email at all. Django's test runner :ref:`automatically overrides <topics-testing-email>` the :setting:`MAILERS` configuration to substitute Django's :ref:`memory email backend <topic-email-memory-backend>`. This prevents test cases from sending real email and gives them access to the messages that would have been sent. :ref:`topics/email:Configuring email for development` discusses some other approaches."
+    },
+    "old": {
+      "other": "Under utveckling och testning vill du ofta inte skicka någon e-post alls. Djangos testkörning :ref:`åsidosätter automatiskt <topics-testing-email>` konfigurationen :setting:`MAILERS` och använder Djangos :ref:`e-postbakdel i minnet <topic-email-memory-backend>`. Då skickar testfallen ingen riktig e-post och kan komma åt meddelandena som skulle ha skickats. Andra metoder beskrivs i :ref:`topics/email:Konfigurera e-post för utveckling`."
+    },
+    "readback": {
+      "other": "Under utveckling och testning vill du ofta inte skicka någon e-post alls. Djangos testkörare :ref:`åsidosätter automatiskt <topics-testing-email>` konfigurationen :setting:`MAILERS` och använder Djangos :ref:`e-postmotor i minnet <topic-email-memory-backend>`. Då skickar testfallen ingen riktig e-post och kan komma åt meddelandena som skulle ha skickats. Andra metoder beskrivs i :ref:`topics/email:Configuring email for development`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:93e4812fe1f7fd236dab80621ea111bb:l:sv",
+    "source": {
+      "other": "``\"notifications\"`` sends through a hypothetical commercial email service, using a third-party EmailBackend that connects directly to their API. (See :ref:`topic-third-party-email-backends` for pointers on locating real, community maintained email backend packages.)"
+    },
+    "old": {
+      "other": "Konfigurationen ``\"notifications\"`` skickar via en tänkt kommersiell e-posttjänst med en e-postbakdel från tredje part som ansluter direkt till tjänstens API. Se :ref:`topic-third-party-email-backends` för tips om var du hittar verkliga, communityunderhållna paket med e-postbakdelar."
+    },
+    "readback": {
+      "other": "Konfigurationen ``\"notifications\"`` skickar via en tänkt kommersiell e-posttjänst med en e-postmotor från tredje part som ansluter direkt till tjänstens API. Se :ref:`topic-third-party-email-backends` för tips om var du hittar verkliga paket med e-postmotorer som underhålls av gemenskapen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:be5195556d21d21b07ed126d846fcfef:l:sv",
+    "source": {
+      "other": "``connection``: The optional email backend to use to send the mail. If unspecified, an instance of the default backend will be used. See the documentation on :ref:`Email backends <topic-email-backends>` for more details."
+    },
+    "old": {
+      "other": "``connection``: Den valfria e-postbakdel som ska användas för att skicka meddelandet. Om du utelämnar den används en instans av standardbakdelen. Mer information finns i dokumentationen om :ref:`e-postbakdelar <topic-email-backends>`."
+    },
+    "readback": {
+      "other": "``connection``: Den valfria e-postmotor som ska användas för att skicka meddelandet. Om du utelämnar den används en instans av standardmotorn. Mer information finns i dokumentationen om :ref:`e-postmotorer <topic-email-backends>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4b99e0489cbdfa2a70326fb3f4a7a76f:l:sv",
+    "source": {
+      "other": ":class:`EmailMessage` is responsible for creating the email message itself. The :ref:`email backend <topic-email-backends>` is then responsible for sending the email."
+    },
+    "old": {
+      "other": ":class:`EmailMessage` skapar själva e-postmeddelandet. Därefter ansvarar :ref:`e-postbakdelen <topic-email-backends>` för att skicka det."
+    },
+    "readback": {
+      "other": ":class:`EmailMessage` skapar själva e-postmeddelandet. Därefter ansvarar :ref:`e-postmotorn <topic-email-backends>` för att skicka det."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1210eda15dab7141da38c96758c075e4:l:sv",
+    "source": {
+      "other": "For convenience, :class:`EmailMessage` provides a :meth:`~EmailMessage.send` method for sending a single email. If you need to send multiple messages, the email backend API :ref:`provides an alternative <topics-sending-multiple-emails>`."
+    },
+    "old": {
+      "other": "För enkelhets skull har :class:`EmailMessage` metoden :meth:`~EmailMessage.send` för att skicka ett enskilt e-postmeddelande. Om du behöver skicka flera meddelanden :ref:`finns det ett alternativ i e-postbakdelens API <topics-sending-multiple-emails>`."
+    },
+    "readback": {
+      "other": "För enkelhets skull har :class:`EmailMessage` metoden :meth:`~EmailMessage.send` för att skicka ett enskilt e-postmeddelande. Om du behöver skicka flera meddelanden :ref:`finns det ett alternativ i e-postmotorns API <topics-sending-multiple-emails>`."
+    }
   }
 ]
