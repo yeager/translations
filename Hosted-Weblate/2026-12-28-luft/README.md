@@ -181,3 +181,5 @@ Convertibles 208 tidigare saknade poster sparades i Babblebird. Efter omladdning
 Inställningarnas 71 saknade poster sparades i Babblebird, inklusive sökord för sidnamn. Arbetskön var tom efter omladdning. Se live-verified.tsv. Skärmväxling och Starts sökord har också förtydligats lokalt.
 
 Drafts 138 saknade poster sparades i Babblebird. Den sista posten visade användare och tid för ändringen efter sparning. Se live-verified.tsv. Arbetskön har inte verifierats genom separat omladdning.
+
+Skrivbordsportalernas konto- och systemtexter har jämförts med engelskan. Förtydliganden är lokala och ingår i patchen. Endast notification-open sparades här i Babblebird.

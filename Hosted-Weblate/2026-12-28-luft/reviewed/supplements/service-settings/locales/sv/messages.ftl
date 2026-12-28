@@ -13,13 +13,13 @@ battery-ups-critical-title = UPS:ens batteri är nästan slut
 battery-critical-suspend = { $left } Anslut laddaren nu, annars går datorn snart i viloläge.
 battery-critical-power-off = { $left } Anslut laddaren nu, annars stängs datorn snart av.
 battery-saver-title = Energisparläget är på
-battery-saver-body = Så räcker batteriet tills du ansluter laddaren.
+battery-saver-body = Det gör att batteriet räcker tills du ansluter laddaren.
 battery-saver-turn-off = Stäng av
 
 ## Asking what kind of network a new network is
 
 network-type-title = Är { $network } ett hemnätverk?
-network-type-body = På ett hemnätverk kan dina andra enheter hitta datorn. På ett offentligt nätverk, som på ett kafé, kan ingenting nå den.
+network-type-body = På ett hemnätverk kan dina andra enheter hitta datorn. På ett offentligt nätverk, till exempel på ett kafé, kan ingen annan enhet nå den.
 network-type-home = Hemma
 network-type-public = Offentligt
 
@@ -36,8 +36,8 @@ remote-login-settings = Inställningar
 secure-boot-source = Enhetssäkerhet
 secure-boot-unfinished-title = Slutför konfigurationen av Secure Boot
 secure-boot-missed = Den blå skärmen visas igen när du startar om, med samma kod som visas i Inställningar.
-secure-boot-waiting = En blå skärm ber om en kod nästa gång du startar om. Öppna Inställningar för att se den.
-secure-boot-gave-up = Det slutfördes inte efter några omstarter. Du kan konfigurera det i Inställningar när du är redo.
+secure-boot-waiting = Nästa gång du startar om visas en blå skärm som ber om en kod. Öppna Inställningar för att se koden.
+secure-boot-gave-up = Konfigurationen slutfördes inte efter några omstarter. Du kan slutföra den i Inställningar när du är redo.
 secure-boot-show-steps = Visa steg
 
 ## Before the computer sleeps on its own
@@ -51,7 +51,7 @@ idle-sleep = Datorn går över i viloläge eftersom den inte används.
 
 inhibit-lid-displays = En extern skärm är ansluten eller så ändrades skärmarna nyss
 inhibit-power-saver = Sparar på batteriet
-inhibit-power-keys = Skrivbordet avgör vad strömtangenterna gör
+inhibit-power-keys = Skrivbordet avgör vad strömknapparna gör
 
 ## Printing notifications
 
