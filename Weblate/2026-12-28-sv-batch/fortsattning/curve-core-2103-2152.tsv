@@ -1,0 +1,46 @@
+2103|Återskapa resultat från innan X-osäkerheter stöddes.
+2104|Modellen är brant (smala toppar, skarpa kanter) där sigma_x inte är försumbar. Anpassningen blir då överdrivet säker och kan bli snedvriden.
+2105|Kombinera X- och Y-fel till ett effektivt Y-fel per punkt, sigma_eff^2 = sigma_y^2 + (f'(x) sigma_x)^2, med den aktuella modellens lutning f'. Lutningen uppdateras vid varje iteration.
+2106|Standardval när data har sigma_x.
+2107|sigma_x är liten jämfört med toppbredder och modellens övriga krökningsskalor.
+2108|Alla lösare, gränser, länkar, robusta förlustfunktioner och globala anpassningar. Kostar cirka tre modellutvärderingar per residual.
+2109|sigma_x är jämförbar med eller större än en toppbredd, eller modellen är kraftigt böjd inom ±sigma_x. Då fungerar inte linjäriseringen. Använd fullständig ODR.
+2110|Exakt maximum likelihood (identisk med ODR) för en rät linje.
+2111|Kräver Y-standardavvikelser eller inversvariansvikter så att X- och Y-felen får samma enheter. Annars ignoreras sigma_x med en varning.
+2112|Monte Carlo och bootstrap stör x med gaussiskt brus med sigma_x vid omsampling.
+2113|Fullständig ortogonal avståndsregression (ODR)
+2114|Anpassa en dold X-förskjutning per punkt tillsammans med modellparametrarna genom att minimera ((y - f(x + delta)) / sigma_y)^2 + (delta / sigma_x)^2. Parameterosäkerheterna marginaliseras över förskjutningarna.
+2115|Stor sigma_x relativt toppbredderna eller smala toppar och kraftigt krökta modeller.
+2116|Gränser, parameterlänkar och globala anpassningar av flera spektra (till skillnad från scipy.odr).
+2117|Robusta förlustfunktioner, derivatfria lösare eller instickslösare krävs (fullständig ODR behöver en lösare för minsta kvadratmetoden och linjär förlust).
+2118|Modeller med faltkomponenter (förskjutningar definieras punktvis).
+2119|sigma_x är mycket liten. Effektiv varians ger samma resultat till lägre kostnad.
+2120|Jacobimatrisen är gles. Varje förskjutning påverkar bara sina egna residualrader, så tusentals punkter är praktiskt hanterbara. Stora problem använder en iterativ trust region-lösare (LSMR).
+2121|Chi-två, AIC och BIC använder den marginaliserade likelihooden med sigma_eff vid x + delta och räknar bara modellparametrarna.
+2122|Fullständig ODR stöder bara linjär förlust. Använd effektiv varians med robusta förlustfunktioner.
+2123|Förskjutna abskissor är inte tillgängliga för faltmodeller.
+2124|Modellens lutning för ”{name}” är inte ändlig. X-osäkerheter kan inte användas.
+2125|X-osäkerheter för ”{name}” kräver strikt monotont x för en faltmodell.
+2126|X-osäkerheterna för ”{name}” är stora jämfört med modellens krökning (andragradstermen är upp till {nonlinearity:.2g} sigma_eff). Fullständig ODR är noggrannare.
+2127|X-osäkerheterna för ”{name}” ignorerades. De behöver Y-osäkerheter eller inversvariansvikter för att kombineras med Y-residualerna.
+2128|Fullständig ODR är inte tillgänglig för ”{name}” eftersom modellen innehåller en faltning. Använd effektiv varians.
+2129|Uppskatta en bakgrund med ALS, arPLS, airPLS, SNIP, rullande boll, Shirley eller Tougaard och lägg till den i modellen som en fryst bakgrundsfunktion utan att ändra data.
+2130|Fluorescens och långsamt böjda baslinjer (Raman, FTIR, UV-Vis)
+2131|Stegbakgrunder i XPS (Shirley, Tougaard)
+2132|Spektra med toppar i XRF och gamma (SNIP)
+2133|En enkel konstant eller linjär bakgrund beskriver data tillräckligt väl
+2134|Automatisk bakgrund (ALS, SNIP, Shirley…)
+2135|Den aktuella funktionen kan inte ge ändliga kontrollpunkter.
+2136|Spektrumet ändrades medan punkterna redigerades.
+2137|Funktionen ändrades medan punkterna redigerades. Avbryt och öppna Redigera punkter igen.
+2138|Funktionen behöver minst {count} manuell punkt.
+2143|Ett spektrum krävs för att lösa länkar till manuella kontrollpunkter.
+2144|Länkade manuella kontrollpunkter kräver spektrumets parameterkontext.
+2145|Minst en manuell punkt krävs.
+2146|Manuella punkter måste vara ändliga.
+2147|Kunde inte anpassa toppen till dess kontrollpunkter. Flytta eller lägg till punkter och försök igen.
+2148|Punktinitieringen måste ange alla deklarerade parametrar.
+2149|Punktinitieringen gav en icke-ändlig parameter.
+2150|Anpassningsintervallen för {curves} kunde inte följa den nya X-axeln. Ange dem på nytt.
+2151|Modellparametrarna för {curves} avser fortfarande den tidigare X-axeln. Kontrollera positioner, bredder och gränser före anpassning.
+2152|Ogiltig version av insticks-API:t {value!r}. Förväntade MAJOR eller MAJOR.MINOR.

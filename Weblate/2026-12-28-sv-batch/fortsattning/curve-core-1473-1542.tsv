@@ -1,0 +1,70 @@
+1473|Kunde inte placera MCMC-vandrarna runt den bästa anpassningen. Posteriorfördelningen är inte ändlig där. Kontrollera gränser, begränsningar och priorer.
+1474|MCMC behöver minst {walkers} vandrare för {dimensions} samplade dimensioner.
+1475|obestämd
+1476|Den genomsnittliga acceptansandelen {fraction:.2f} är under 0,15. Vandrarna rör sig sällan, så samplaren kan ha fastnat eller vara mycket ineffektiv.
+1477|Den gaussiska priorn för {path} kräver ett ändligt medelvärde och en positiv bredd.
+1478|Bayesiansk MCMC för ”{name}” kräver en modell för de korrelerade fel som förbehandlingen införde.
+1479|Bayesiansk MCMC för ”{name}” kräver gaussiska fel eller kalibrerade inversvariansvikter.
+1480|En gaussisk prior hänvisar till en okänd eller inaktiv parameter: {path}
+1481|En gaussisk prior på den fixerade parametern {path} har ingen effekt. Ta bort den.
+1482|Den genomsnittliga acceptansandelen {fraction:.2f} är över 0,9. Posteriorfördelningen kan vara flat (improprie) i någon riktning. Lägg till gränser eller priorer.
+1483|MCMC {name} måste vara ett heltal på minst {minimum}.
+1484|MCMC {name} måste vara ett icke-negativt heltal (0 betyder automatiskt).
+1485|MCMC: steg {step}/{total}, autokorrelationstid {tau}
+1486|MCMC: steg {step}/{total}
+1487|Steg
+1488|Analysen saknar posteriorprover att rita. Spara projekten med osäkerhetsprover.
+1489|Analysen saknar sparat MCMC-spår.
+1490|brusskalfaktor
+1491|Lämpligt för
+1492|Undvik när
+1493|Parametrar
+1494|Kommentarer
+1495|Referenser
+1496|Typiskt: {value}
+1497|Med X-osäkerheter beräknas likelihood vid chi-två-lösningen, något från sitt maximum. Skillnader i AIC eller BIC under cirka 2 är inte signifikanta.
+1498|i princip inget stöd
+1499|mycket stark evidens emot
+1500|Akaikes informationskriterium (AIC)
+1501|AIC = −2 ln L + 2k uppskattar den relativa informationsförlusten när en modell beskriver data. Lägre är bättre. Endast skillnader i ΔAIC mellan modeller anpassade till samma data är meningsfulla.
+1502|Välja modellen med bäst förväntad prediktionsförmåga
+1503|Rangordna flera icke-nästlade modeller anpassade till samma data
+1504|Stora datamängder (N/k ≥ 40)
+1505|Modellerna anpassades till olika data, masker, anpassningsintervall eller osäkerheter
+1506|En robust förlustfunktion eller godtyckliga vikter användes (ingen gaussisk likelihood)
+1507|N/k < 40: använd AICc i stället
+1508|Antal skattade parametrar, inklusive brusskalan när den skattas från residualerna.
+1509|AIC minus det lägsta AIC-värdet bland de jämförda kandidaterna.
+1510|0–2 betydande stöd, 4–7 avsevärt mindre, >10 i princip inget
+1511|CurveMole använder anpassningens maximerade gaussiska log-likelihood. Med absoluta osäkerheter (σ) är brusskalan känd. Annars skattas den och räknas in i k.
+1512|AIC korrigerat för små stickprov (AICc)
+1513|AICc = AIC + 2k(k+1)/(N−k−1) lägger till en korrigering som straffar extra parametrar mer när N inte är mycket större än k. För stora N närmar sig AICc AIC.
+1514|Spektra med få punkter per parameter (N/k < 40)
+1515|Det vanliga Akaike-kriteriet vid tvekan
+1516|N ≤ k + 1 (odefinierat)
+1517|Samma begränsningar som för AIC gäller
+1518|Antal anpassade datapunkter (omaskerade och inom intervallet).
+1519|Med automatisk inställning använder CurveMole AICc när någon jämförd kandidat har N/k < 40.
+1520|Bayesianskt informationskriterium (BIC)
+1521|BIC = −2 ln L + k ln N approximerar en modells evidens. Straffet växer med N, så BIC föredrar enklare modeller än AIC för stora datamängder.
+1522|Hitta den mest sannolika, sparsamma modellen bland kandidaterna
+1523|Stora datamängder där AIC tenderar att lägga till komponenter
+1524|Litet N (approximationen är grov)
+1525|Modeller anpassade till olika data
+1526|BIC minus det lägsta BIC-värdet bland de jämförda kandidaterna.
+1527|0–2 knappt något, 2–6 positiv, 6–10 stark, >10 mycket stark evidens mot modellen
+1528|Akaike- och BIC-vikter
+1529|w_i = exp(−Δ_i/2) / Σ_j exp(−Δ_j/2). Akaike-vikter skattar sannolikheten att en kandidat är bäst (i Kullback–Leibler-mening) bland de jämförda. BIC-vikter approximerar modellernas posteriora sannolikheter med lika priorer.
+1530|Förmedla hur avgörande en jämförelse är
+1531|Modellmedelvärdesbildning
+1532|Viktiga kandidatmodeller saknas. Vikterna är relativa till de jämförda modellerna
+1533|F-test med extra kvadratsumma (endast nästlade modeller)
+1534|F = ((χ²₁ − χ²₂)/(p₂ − p₁)) / (χ²₂/(N − p₂)) testar om den större modellens extra parametrar minskar χ² mer än väntat av en slump. P-värdet kommer från F-fördelningen med (p₂ − p₁, N − p₂) frihetsgrader.
+1535|Avgöra om en extra topp eller bakgrundsterm är motiverad
+1536|Nästlade modeller. Den enklare modellen är den större med vissa funktioner borttagna
+1537|Modellerna är inte nästlade (olika funktionstyper). Testet är ogiltigt och inaktiverat
+1538|En robust förlustfunktion användes
+1539|Extra parametrar ligger vid en gräns (t.ex. en topparea tvingad till noll)
+1540|Fria anpassade parametrar i den enklare och den större modellen.
+1541|Sannolikhet för en minst lika stor förbättring om den enklare modellen vore sann.
+1542|< 0.05 betraktas vanligen som signifikant

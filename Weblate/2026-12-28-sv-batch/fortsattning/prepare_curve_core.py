@@ -1,8 +1,9 @@
 import pathlib,polib,re,collections,json
 D=pathlib.Path(__file__).parent
 src=polib.pofile(str(D/'live-sources/curvemole/messages-gettext/source.po'))
-vals={int(x.split('|',1)[0]):x.split('|',1)[1].replace('halvbred anges','halvbredd anges') for f in sorted(D.glob('curve-core-*.tsv')) for x in f.read_text().splitlines()}
+vals={int(x.split('|',1)[0]):x.split('|',1)[1].replace('halvbred anges','halvbredd anges').replace(chr(92)+'n',chr(10)) for f in sorted(D.glob('curve-core-*.tsv')) for x in f.read_text().splitlines()}
 extra={int(k):v for f in sorted(D.glob('core-fixes-*.json')) for k,v in json.loads(f.read_text()).items()}
+vals.update({int(k):v for k,v in json.loads((D/'core-formulas.json').read_text()).items()})
 out=polib.POFile();out.metadata={'Language':'sv','Content-Type':'text/plain; charset=UTF-8','Plural-Forms':'nplurals=2; plural=(n != 1);'}
 for i,t in vals.items():
  e=src[i]
