@@ -35410,5 +35410,317 @@
     "readback": {
       "other": "Om du vill inaktivera automatisk escapning för en enskild variabel använder du filtret :tfilter:`safe`."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:afedf8ea92e5d8db91f884911c7058a1:l:sv",
+    "source": {
+      "other": "The :ttag:`autoescape` tag takes either ``on`` or ``off`` as its argument. At times, you might want to force auto-escaping when it would otherwise be disabled. Here is an example template:"
+    },
+    "old": {
+      "other": "Taggen :ttag:`autoescape` tar antingen ``on`` eller ``off`` som sitt argument. Ibland kanske du vill tvinga fram automatisk eskapning när den annars skulle vara inaktiverad. Här är ett exempel på en mall:"
+    },
+    "readback": {
+      "other": "Taggen :ttag:`autoescape` tar antingen ``on`` eller ``off`` som argument. Ibland kanske du vill tvinga fram automatisk escapning när den annars skulle vara avstängd. Här är ett exempel på en mall:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9ccaf40195a400ffd05155344dc212e0:l:sv",
+    "source": {
+      "other": "Generally, template authors don't need to worry about auto-escaping very much. Developers on the Python side (people writing views and custom filters) need to think about the cases in which data shouldn't be escaped, and mark data appropriately, so things Just Work in the template."
+    },
+    "old": {
+      "other": "Generellt sett behöver mallförfattare inte oroa sig för automatisk escaping särskilt mycket. Utvecklare på Python-sidan (personer som skriver vyer och anpassade filter) måste tänka på de fall där data inte ska escapas och markera data på lämpligt sätt, så att saker och ting bara fungerar i mallen."
+    },
+    "readback": {
+      "other": "I allmänhet behöver mallförfattare inte bekymra sig särskilt mycket om automatisk escapning. Utvecklare som skriver Python-kod, till exempel vyer och anpassade filter, behöver överväga när data inte ska escapas och markera dem på lämpligt sätt så att allt fungerar i mallen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0e4125477ac6ba2ac0b224afd95b57e5:l:sv",
+    "source": {
+      "other": "If you're creating a template that might be used in situations where you're not sure whether auto-escaping is enabled, then add an :tfilter:`escape` filter to any variable that needs escaping. When auto-escaping is on, there's no danger of the :tfilter:`escape` filter *double-escaping* data -- the :tfilter:`escape` filter does not affect auto-escaped variables."
+    },
+    "old": {
+      "other": "Om du skapar en mall som kan användas i situationer där du inte är säker på om automatisk eskapning är aktiverad, lägg då till ett :tfilter:`escape`-filter till alla variabler som behöver eskapas. När automatisk eskapning är aktiverad finns det ingen risk för att filtret :tfilter:`escape` *dubbel-eskapar* data - filtret :tfilter:`escape` påverkar inte variabler med automatisk eskapning."
+    },
+    "readback": {
+      "other": "Om du skapar en mall som kan användas där du inte vet om automatisk escapning är aktiverad, lägg till ett :tfilter:`escape`-filter för varje variabel som behöver escapas. När automatisk escapning är aktiverad riskerar filtret inte att escapa data två gånger, eftersom det inte påverkar automatiskt escapade variabler."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:01e0cc17b9752bd51a35dd813fc05896:l:sv",
+    "source": {
+      "other": "Most method calls attached to objects are also available from within templates. This means that templates have access to much more than just class attributes (like field names) and variables passed in from views. For example, the Django ORM provides the :ref:`\"entry_set\"<topics-db-queries-related>` syntax for finding a collection of objects related on a foreign key. Therefore, given a model called \"comment\" with a foreign key relationship to a model called \"task\" you can loop through all comments attached to a given task like this:"
+    },
+    "old": {
+      "other": "De flesta metodanrop som är kopplade till objekt är också tillgängliga från mallar. Detta innebär att mallar har tillgång till mycket mer än bara klassattribut (som fältnamn) och variabler som skickas in från vyer. Till exempel: tillhandahåller Django ORM :ref:`\"entry_set\"<topics-db-queries-related>` syntax för att hitta en samling objekt som är relaterade till en främmande nyckel. Därför kan du, med en modell som heter \"comment\" med en främmande nyckelrelation till en modell som heter \"task\", slingra dig genom alla kommentarer som är kopplade till en viss uppgift så här:"
+    },
+    "readback": {
+      "other": "De flesta metodanrop som hör till objekt är också tillgängliga från mallar. Mallar har alltså tillgång till mer än bara klassattribut, som fältnamn, och variabler som skickas från vyer. Django ORM tillhandahåller till exempel syntaxen :ref:`\"entry_set\"<topics-db-queries-related>` för att hitta en samling objekt som är relaterade via en främmande nyckel. Om en modell som heter ”comment” har en främmande nyckel till en modell som heter ”task” kan du därför iterera över alla kommentarer som hör till en viss uppgift så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9d00f6dd40ac87f8fe6b1f3cc6d853e3:l:sv",
+    "source": {
+      "other": "This document tells you what you need to know if you're writing applications that use data or templates that are encoded in something other than ASCII."
+    },
+    "old": {
+      "other": "I det här dokumentet beskrivs vad du behöver veta om du skriver program som använder data eller mallar som är kodade i något annat än ASCII."
+    },
+    "readback": {
+      "other": "I det här dokumentet beskrivs vad du behöver veta om du skriver program som använder data eller mallar som är kodade i något annat än ASCII."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:253eb3aba2799b87465b5c535a6059f6:l:sv",
+    "source": {
+      "other": "SQLite users, there is nothing you need to do. SQLite always uses UTF-8 for internal encoding."
+    },
+    "old": {
+      "other": "SQLite-användare, det finns inget du behöver göra. SQLite använder alltid UTF-8 för intern kodning."
+    },
+    "readback": {
+      "other": "För SQLite-användare finns inget att göra. SQLite använder alltid UTF-8 för intern kodning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:da0386974c1fac16954ace9252574ded:l:sv",
+    "source": {
+      "other": "Whenever you use strings with Django -- e.g., in database lookups, template rendering or anywhere else -- you have two choices for encoding those strings. You can use normal strings or bytestrings (starting with a 'b')."
+    },
+    "old": {
+      "other": "När du använder strängar med Django, till exempel vid databasuppslagning eller mallrendering, kan du använda vanliga strängar eller bytesträngar (som börjar med 'b')."
+    },
+    "readback": {
+      "other": "När du använder strängar med Django, till exempel vid databasuppslagning eller mallrendering, kan du använda vanliga strängar eller bytesträngar (som börjar med 'b')."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0592e660236f651b895f71051294fce7:l:sv",
+    "source": {
+      "other": "If your code only uses ASCII data, it's safe to use your normal strings, passing them around at will, because ASCII is a subset of UTF-8."
+    },
+    "old": {
+      "other": "Om din kod bara använder ASCII-data är det säkert att använda dina vanliga strängar och skicka runt dem som du vill, eftersom ASCII är en delmängd av UTF-8."
+    },
+    "readback": {
+      "other": "Om din kod bara använder ASCII-data kan du använda vanliga strängar och skicka dem vidare som du vill, eftersom ASCII är en delmängd av UTF-8."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d66bbf1be90a757816dd3e4ed9da0c18:l:sv",
+    "source": {
+      "other": "``smart_str(s, encoding='utf-8', strings_only=False, errors='strict')`` converts its input to a string. The ``encoding`` parameter specifies the input encoding. (For example, Django uses this internally when processing form input data, which might not be UTF-8 encoded.) The ``strings_only`` parameter, if set to True, will result in Python numbers, booleans and ``None`` not being converted to a string (they keep their original types). The ``errors`` parameter takes any of the values that are accepted by Python's ``str()`` function for its error handling."
+    },
+    "old": {
+      "other": "``smart_str(s, encoding='utf-8', strings_only=False, errors='strict')`` konverterar indata till en sträng. Parametern ``encoding`` anger kodningen för indata. (Django använder till exempel detta internt vid bearbetning av formulärinmatningsdata, som kanske inte är UTF-8-kodade) Parametern ``strings_only``, om den sätts till True, kommer att resultera i att Python-tal, booleaner och ``None`` inte konverteras till en sträng (de behåller sina ursprungliga typer). Parametern ``errors`` tar något av de värden som accepteras av Pythons funktion ``str()`` för dess felhantering."
+    },
+    "readback": {
+      "other": "``smart_str(s, encoding='utf-8', strings_only=False, errors='strict')`` konverterar indata till en sträng. Parametern ``encoding`` anger indatas kodning. Django använder till exempel detta internt när formulärdata bearbetas, och dessa kan ha en annan kodning än UTF-8. Om parametern ``strings_only`` sätts till True konverteras inte Python-tal, booleska värden och ``None`` till en sträng. De behåller sina ursprungliga typer. Parametern ``errors`` tar något av de värden som Pythons funktion ``str()`` accepterar för felhantering."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:397dbfce526c7850cb54ea1a5f340533:l:sv",
+    "source": {
+      "other": "``force_str(s, encoding='utf-8', strings_only=False, errors='strict')`` is identical to ``smart_str()`` in almost all cases. The difference is when the first argument is a :ref:`lazy translation <lazy-translations>` instance. While ``smart_str()`` preserves lazy translations, ``force_str()`` forces those objects to a string (causing the translation to occur). Normally, you'll want to use ``smart_str()``. However, ``force_str()`` is useful in template tags and filters that absolutely *must* have a string to work with, not just something that can be converted to a string."
+    },
+    "old": {
+      "other": "``force_str(s, encoding='utf-8', strings_only=False, errors='strict')`` är identisk med ``smart_str()`` i nästan alla fall. Skillnaden är när det första argumentet är en :ref:`lazy translation <lazy-translations>`-instans. Medan ``smart_str()`` bevarar lata översättningar, tvingar ``force_str()`` dessa objekt till en sträng (vilket gör att översättningen sker). Normalt sett vill du använda ``smart_str()``. Men ``force_str()`` är användbart i malltaggar och filter som absolut *måste* ha en sträng att arbeta med, inte bara något som kan konverteras till en sträng."
+    },
+    "readback": {
+      "other": "``force_str(s, encoding='utf-8', strings_only=False, errors='strict')`` är identisk med ``smart_str()`` i nästan alla fall. Skillnaden uppstår när det första argumentet är en :ref:`instans för uppskjuten översättning <lazy-translations>`. Medan ``smart_str()`` bevarar uppskjutna översättningar tvingar ``force_str()`` dessa objekt till en sträng, vilket gör att översättningen sker. Vanligtvis bör du använda ``smart_str()``. ``force_str()`` är dock användbar i malltaggar och filter som absolut *måste* ha en sträng att arbeta med, och inte bara något som kan konverteras till en sträng."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ecb66538464e1190e1d93bfdc541b6c8:l:sv",
+    "source": {
+      "other": "``smart_bytes(s, encoding='utf-8', strings_only=False, errors='strict')`` is essentially the opposite of ``smart_str()``. It forces the first argument to a bytestring. The ``strings_only`` parameter has the same behavior as for ``smart_str()`` and ``force_str()``. This is slightly different semantics from Python's builtin ``str()`` function, but the difference is needed in a few places within Django's internals."
+    },
+    "old": {
+      "other": "``smart_bytes(s, encoding='utf-8', strings_only=False, errors='strict')`` är i princip motsatsen till ``smart_str()``. Den tvingar det första argumentet till en bytesträng. Parametern ``strings_only`` fungerar som för ``smart_str()`` och ``force_str()``. Semantiken skiljer sig något från Pythons inbyggda ``str()``-funktion, men skillnaden behövs på några ställen internt i Django."
+    },
+    "readback": {
+      "other": "``smart_bytes(s, encoding='utf-8', strings_only=False, errors='strict')`` är i princip motsatsen till ``smart_str()``. Den tvingar det första argumentet till en bytesträng. Parametern ``strings_only`` fungerar som för ``smart_str()`` och ``force_str()``. Semantiken skiljer sig något från Pythons inbyggda ``str()``-funktion, men skillnaden behövs på några ställen internt i Django."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:30c3db792effb4545c33b2e88f1dbf78:l:sv",
+    "source": {
+      "other": "The ``iri_to_uri()`` function will not change ASCII characters that are otherwise permitted in a URL. So, for example, the character '%' is not further encoded when passed to ``iri_to_uri()``. This means you can pass a full URL to this function and it will not mess up the query string or anything like that."
+    },
+    "old": {
+      "other": "Funktionen ``iri_to_uri()`` ändrar inte ASCII-tecken som annars är tillåtna i en URL. Så till exempel kodas inte tecknet '%' ytterligare när det skickas till ``iri_to_uri()``. Detta innebär att du kan skicka en fullständig URL till den här funktionen och den kommer inte att röra till frågesträngen eller något liknande."
+    },
+    "readback": {
+      "other": "Funktionen ``iri_to_uri()`` ändrar inte ASCII-tecken som är tillåtna i en URL. Tecknet '%' kodas till exempel inte ytterligare när det skickas till ``iri_to_uri()``. Du kan alltså skicka en fullständig URL till funktionen utan att frågesträngen påverkas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f411471d3868c60635c634abb0b14482:l:sv",
+    "source": {
+      "other": "If you look carefully, you can see that the portion that was generated by ``quote()`` in the second example was not double-quoted when passed to ``iri_to_uri()``. This is a very important and useful feature. It means that you can construct your IRI without worrying about whether it contains non-ASCII characters and then, right at the end, call ``iri_to_uri()`` on the result."
+    },
+    "old": {
+      "other": "I det andra exemplet dubbelkodas inte den del som ``quote()`` skapade när den skickas till ``iri_to_uri()``. Det innebär att du kan bygga din IRI utan att behöva ta hänsyn till om den innehåller icke-ASCII-tecken och sedan anropa ``iri_to_uri()`` på resultatet."
+    },
+    "readback": {
+      "other": "I det andra exemplet dubbelkodas inte den del som ``quote()`` skapade när den skickas till ``iri_to_uri()``. Det är en viktig och användbar egenskap. Du kan bygga din IRI utan att behöva ta hänsyn till om den innehåller icke-ASCII-tecken och sedan anropa ``iri_to_uri()`` på resultatet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:597b68872deb318fec47bcb03dd5165c:l:sv",
+    "source": {
+      "other": "But the common case is to read templates from the filesystem. If your template files are not stored with a UTF-8 encoding, adjust the :setting:`TEMPLATES` setting. The built-in :mod:`~django.template.backends.django` backend provides the ``'file_charset'`` option to change the encoding used to read files from disk."
+    },
+    "old": {
+      "other": "Det vanliga fallet är dock att läsa mallar från filsystemet. Om mallfilerna inte lagras med UTF-8-kodning justerar du inställningen :setting:`TEMPLATES`. Den inbyggda backendmodulen :mod:`~django.template.backends.django` tillhandahåller alternativet ``'file_charset'`` för att ändra den kodning som används för att läsa filer från disken."
+    },
+    "readback": {
+      "other": "Det vanligaste är dock att läsa mallar från filsystemet. Om mallfilerna inte är UTF-8-kodade justerar du inställningen :setting:`TEMPLATES`. Den inbyggda serverdelen :mod:`~django.template.backends.django` tillhandahåller alternativet ``'file_charset'`` för att ändra kodningen som används när filer läses från disken."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1e8803e827f11ac46cfa7a94253f45d8:l:sv",
+    "source": {
+      "other": "Use ``force_str()`` in preference to ``smart_str()`` in these places. Tag rendering and filter calls occur as the template is being rendered, so there is no advantage to postponing the conversion of lazy translation objects into strings. It's easier to work solely with strings at that point."
+    },
+    "old": {
+      "other": "Använd ``force_str()`` i stället för ``smart_str()`` på dessa ställen. Rendering av taggar och filteranrop sker när mallen renderas, så det finns ingen fördel med att skjuta upp konverteringen av lazy translation-objekt till strängar. Det är lättare att arbeta enbart med strängar vid den tidpunkten."
+    },
+    "readback": {
+      "other": "Använd ``force_str()`` i stället för ``smart_str()`` på dessa ställen. Taggar renderas och filter anropas när mallen renderas, så det finns ingen fördel med att skjuta upp konverteringen av objekt för uppskjuten översättning till strängar. Då är det enklare att arbeta enbart med strängar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bfbd052e8f1f686d988e2a1e84c83222:l:sv",
+    "source": {
+      "other": "The ``LANG`` environment variable is responsible for setting the expected encoding on Unix platforms. Consult the documentation for your operating system and application server for the appropriate syntax and location to set this variable. See the :doc:`/howto/deployment/wsgi/modwsgi` for examples."
+    },
+    "old": {
+      "other": "Miljövariabeln ``LANG`` är ansvarig för att ställa in den förväntade kodningen på Unix-plattformar. I dokumentationen för ditt operativsystem och din appserver finns information om lämplig syntax och plats för att ange den här variabeln. Se :doc:`/howto/deployment/wsgi/modwsgi` för exempel."
+    },
+    "readback": {
+      "other": "Miljövariabeln ``LANG`` anger den förväntade kodningen på Unix-plattformar. I dokumentationen för operativsystemet och applikationsservern finns information om lämplig syntax och var variabeln ska anges. Se :doc:`/howto/deployment/wsgi/modwsgi` för exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fab7f8e13652ec3a7049bf94f8f4ccc8:l:sv",
+    "source": {
+      "other": "Most developers won't need to worry about changing form encoding, but this is a useful feature for applications that talk to legacy systems whose encoding you cannot control."
+    },
+    "old": {
+      "other": "De flesta utvecklare behöver inte bekymra sig om att ändra formulärkodning, men det här är en användbar funktion för appar som pratar med äldre system vars kodning du inte kan kontrollera."
+    },
+    "readback": {
+      "other": "De flesta utvecklare behöver inte ändra formulärens kodning, men funktionen är användbar för appar som kommunicerar med äldre system vars kodning du inte kan styra."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f2193e489d5071cc39c2f5ab845e42af:l:sv",
+    "source": {
+      "other": "The ``current_app`` argument allows you to provide a hint to the resolver indicating the application to which the currently executing view belongs. This ``current_app`` argument is used as a hint to resolve application namespaces into URLs on specific application instances, according to the :ref:`namespaced URL resolution strategy <topics-http-reversing-url-namespaces>`."
+    },
+    "old": {
+      "other": "Med argumentet ``current_app`` kan du ge en ledtråd till resolvern som anger vilken app den vy som körs för tillfället tillhör. Detta ``current_app``-argument används som en ledtråd för att lösa upp appnamnrymder till URL:er på specifika appinstanser, enligt :ref:`namespaced URL resolution strategy <topics-http-reversing-url-namespaces>`."
+    },
+    "readback": {
+      "other": "Med argumentet ``current_app`` kan du ge uppslagningsfunktionen en ledtråd om vilken app den aktuella vyn tillhör. Argumentet används för att slå upp appnamnområden till URL:er för specifika appinstanser enligt :ref:`strategin för URL-uppslagning med namnområden <topics-http-reversing-url-namespaces>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3926193993d30f724e33bdef18eedf56:l:sv",
+    "source": {
+      "other": "The string returned by ``reverse()`` is already :ref:`urlquoted <uri-and-iri-handling>`. For example:"
+    },
+    "old": {
+      "other": "Den sträng som returneras av ``reverse()`` är redan :ref:`urlquoted <uri-and-iri-handling>`. Till exempel:"
+    },
+    "readback": {
+      "other": "Strängen som ``reverse()`` returnerar är redan :ref:`URL-kodad <uri-and-iri-handling>`. Till exempel:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d3b197e58d170350e3d7f162cee52688:l:sv",
+    "source": {
+      "other": "``news/views.py``"
+    },
+    "old": {
+      "other": "``nyheter/views.py``"
+    },
+    "readback": {
+      "other": "``news/views.py``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fd7fad98559693f6e16d896b0303c4d0:l:sv",
+    "source": {
+      "other": "If the URL does not resolve, the function raises a :exc:`~django.urls.Resolver404` exception (a subclass of :class:`~django.http.Http404`) ."
+    },
+    "old": {
+      "other": "Om URL:en inte kan lösas, ger funktionen upphov till ett :exc:`~django.urls.Resolver404`-undantag (en underklass till :class:`~django.http.Http404`) ."
+    },
+    "readback": {
+      "other": "Om URL:en inte kan lösas ger funktionen upphov till ett :exc:`~django.urls.Resolver404`-undantag, en underklass till :class:`~django.http.Http404`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32eaf63e707c676fcbdab1223bdf2f0b:l:sv",
+    "source": {
+      "other": "The view function that would be used to serve the URL"
+    },
+    "old": {
+      "other": "Den vyfunktion som ska användas för att betjäna URL:en"
+    },
+    "readback": {
+      "other": "Den vyfunktion som skulle användas för att hantera URL:en"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:732ceecb94171739bbc4f7aded5df935:l:sv",
+    "source": {
+      "other": "The arguments that would be passed to the view function, as parsed from the URL."
+    },
+    "old": {
+      "other": "De argument som ska skickas till view-funktionen, som de tolkats från URL:en."
+    },
+    "readback": {
+      "other": "De argument som skulle skickas till vyfunktionen, så som de tolkats från URL:en."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:09a46cbae1a168d20d195ae469766cb5:l:sv",
+    "source": {
+      "other": "The list of individual namespace components in the full instance namespace for the URL pattern that matches the URL. i.e., if the namespace is ``foo:bar``, then namespaces will be ``['foo', 'bar']``."
+    },
+    "old": {
+      "other": "Listan över enskilda namnrymdskomponenter i den fullständiga instansens namnrymd för det URL-mönster som matchar URL:en. dvs. om namnrymden är ``foo:bar`` kommer namnrymderna att vara ``['foo', 'bar']``."
+    },
+    "readback": {
+      "other": "Listan över enskilda komponenter i det matchande URL-mönstrets fullständiga instansnamnrymd. Om namnrymden är ``foo:bar`` kommer listan över namnrymder till exempel att vara ``['foo', 'bar']``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2546f0e9bfd90eda5435002800d2b938:l:sv",
+    "source": {
+      "other": "Normally, you should always use :func:`~django.urls.reverse` to define URLs within your application. However, if your application constructs part of the URL hierarchy itself, you may occasionally need to generate URLs. In that case, you need to be able to find the base URL of the Django project within its web server (normally, :func:`~django.urls.reverse` takes care of this for you). In that case, you can call ``get_script_prefix()``, which will return the script prefix portion of the URL for your Django project. If your Django project is at the root of its web server, this is always ``\"/\"``."
+    },
+    "old": {
+      "other": "Normalt bör du alltid använda :func:`~django.urls.reverse` för att definiera webbadresser i din app. Men om din app konstruerar en del av URL-hierarkin själv, kan du ibland behöva generera webbadresser. I så fall måste du kunna hitta bas-URL:en för Django-projektet i dess webbserver (normalt tar :func:`~django.urls.reverse` hand om detta åt dig). I så fall kan du anropa ``get_script_prefix()``, som returnerar skriptprefixdelen av URL:en för ditt Django-projekt. Om ditt Django-projekt ligger i roten på webbservern är detta alltid ``\"/\"``."
+    },
+    "readback": {
+      "other": "Normalt bör du alltid använda :func:`~django.urls.reverse` för att definiera webbadresser i din app. Om appen själv konstruerar en del av URL-hierarkin kan du ibland behöva generera webbadresser. Då behöver du kunna hitta Django-projektets bas-URL på webbservern, vilket :func:`~django.urls.reverse` normalt hanterar. Du kan då anropa ``get_script_prefix()``, som returnerar skriptprefixdelen av projektets URL. Om Django-projektet ligger i webbserverns rot är den alltid ``\"/\"``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a4b642d270504faef2d60ef7257e23ad:l:sv",
+    "source": {
+      "other": "When processing a request, Django starts at the first pattern in ``urlpatterns`` and makes its way down the list, comparing the requested URL against each pattern until it finds one that matches. See :ref:`how-django-processes-a-request` for more details."
+    },
+    "old": {
+      "other": "När Django bearbetar en begäran börjar den vid det första mönstret i ``urlpatterns`` och tar sig nedåt i listan och jämför den begärda URL:en med varje mönster tills den hittar ett som matchar. Se :ref:`how-django-processes-a-request` för mer information."
+    },
+    "readback": {
+      "other": "När Django bearbetar en begäran börjar det med det första mönstret i ``urlpatterns`` och jämför den begärda URL:en med varje mönster i tur och ordning tills det hittar en matchning. Se :ref:`how-django-processes-a-request` för mer information."
+    }
   }
 ]
