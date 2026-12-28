@@ -5,7 +5,7 @@ settings-display-mirror-description = Visar samma bild på alla skärmar
 settings-display-mirrored = Speglade skärmar
 settings-display-apply-failed = De här inställningarna fungerade inte. Prova en annan konfiguration.
 settings-display-reset = Återställ
-settings-display-apply = Verkställ
+settings-display-apply = Tillämpa
 settings-display-arrangement-main = { $name }, huvudskärm
 settings-display-use = Använd den här skärmen
 settings-display-main = Huvudskärm
@@ -43,7 +43,7 @@ settings-display-brightness-no-access = Logga ut och in igen för att ändra der
 ## Night light
 
 settings-display-night-light = Nattljus
-settings-display-night-light-description = Varmare färger på kvällen, skonsammare för ögonen
+settings-display-night-light-description = Varmare färger på kvällen
 settings-display-night-light-schedule = Schema
 settings-display-night-light-automatic = Solnedgång till soluppgång
 settings-display-night-light-custom = Anpassat
@@ -88,7 +88,7 @@ settings-sound-system-on = På
 settings-sound-system-off = Av
 settings-sound-system-volume = Volym för systemljud
 settings-sound-notification-apps = Notisljud per app
-settings-sound-notification-apps-description = Automatiskt är tyst när appen spelar sitt eget ljud
+settings-sound-notification-apps-description = I automatiskt läge spelas inget ljud upp när appen spelar ett eget ljud
 settings-sound-app-automatic = Automatiskt
 settings-sound-app-luft = Lufts ljud
 settings-sound-app-own = Appens eget
@@ -125,7 +125,7 @@ settings-sound-kind-feedback = Vardagsljud
 settings-sound-kind-alerts = Varningsljud
 settings-sound-set = Ljuduppsättning
 settings-sound-set-folder = Använd en mapp med ljud
-settings-sound-set-folder-description = Filer som namnges efter ett ljud ersätter det, till exempel message-new-instant.ogg. Övriga ljud återgår till Lufts.
+settings-sound-set-folder-description = Filer som får samma namn som ett ljud ersätter det, till exempel message-new-instant.ogg. Övriga ljud använder Lufts standardljud.
 settings-sound-set-choose = Välj mapp
 settings-sound-set-used =
     { $count ->
@@ -240,7 +240,7 @@ settings-power-mode = Energiläge
 settings-power-more = Fler ströminställningar
 settings-power-profile-saver = Energisparläge
     .description = Långsammare och förbrukar mindre energi
-settings-power-profile-balanced = Balanserat
+settings-power-profile-balanced = Balanserad
     .description = Normal prestanda och energiförbrukning
 settings-power-profile-performance = Prestanda
     .description = Snabbare och förbrukar mer energi
@@ -329,7 +329,7 @@ settings-keyboard-copilot-hold = Håll ned för att diktera
 settings-keyboard-copilot-hold-description = Håll ned tangenten och prata för att skriva det du säger
 settings-keyboard-copilot-hold-off = Fungerar när diktering är på
 settings-keyboard-copilot-choose-app = Välj en app
-settings-keyboard-copilot-choose-app-description = Copilot-tangenten öppnar den.
+settings-keyboard-copilot-choose-app-description = Appen öppnas när du trycker på Copilot-tangenten.
 
 ## Key names on shortcut labels, as printed on keyboards. Keep them short.
 

@@ -3,7 +3,7 @@ settings-sound-connection-undetected = { $name } (inget upptäckt)
 settings-sound-system-on = På
 settings-sound-system-off = Av
 settings-sound-notification-apps = Notisljud per app
-settings-sound-notification-apps-description = Automatiskt är tyst när appen spelar sitt eget ljud
+settings-sound-notification-apps-description = I automatiskt läge spelas inget ljud upp när appen spelar ett eget ljud
 settings-sound-app-automatic = Automatiskt
 settings-sound-app-luft = Lufts ljud
 settings-sound-app-own = Appens eget
@@ -18,7 +18,7 @@ settings-sound-kind-feedback = Vardagsljud
 settings-sound-kind-alerts = Varningsljud
 settings-sound-set = Ljuduppsättning
 settings-sound-set-folder = Använd en mapp med ljud
-settings-sound-set-folder-description = Filer som namnges efter ett ljud ersätter det, till exempel message-new-instant.ogg. Övriga ljud återgår till Lufts.
+settings-sound-set-folder-description = Filer som får samma namn som ett ljud ersätter det, till exempel message-new-instant.ogg. Övriga ljud använder Lufts standardljud.
 settings-sound-set-choose = Välj mapp
 settings-sound-set-used = { $count ->
     [one] Använder { $count } ljud från mappen.
