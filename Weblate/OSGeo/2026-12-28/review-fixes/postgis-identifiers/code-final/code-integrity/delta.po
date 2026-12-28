@@ -1,0 +1,557 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-17 07:16+0000\n"
+"PO-Revision-Date: 2026-12-28 22:11+0000\n"
+"Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
+"Language-Team: Swedish <https://weblate.osgeo.org/projects/postgis/postgis-manual/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1\n"
+
+#. Tag: para
+#, no-c-format
+msgid "These settings are configured in <code>postgresql.conf</code>:"
+msgstr "Dessa inställningar konfigureras i <code>postgresql.conf</code>:"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"By default <filename>pgtopo_export</filename> writes the dump file to the "
+"standard output so that it can be piped to "
+"<filename>pgtopo_import</filename> or redirected to a file (refusing to "
+"write to terminal). You can optionally specify an output filename with the "
+"<code>-f</code> commandline switch."
+msgstr ""
+"Som standard skriver <filename>pgtopo_export</filename> dumpfilen till "
+"standardutdata så att den kan pipas till <filename>pgtopo_import</filename> "
+"eller omdirigeras till en fil (vägrar att skriva till terminalen). Du kan "
+"ange ett filnamn för utdata med kommandoradsalternativet <code>-f</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"LibXML is the library required for doing GeomFromKML/GML processes. It "
+"normally is found if you have libxml installed, but if not or you want a "
+"specific version used, you'll need to point PostGIS at a specific "
+"<filename>xml2-config</filename> confi file to enable software installations"
+" to locate the LibXML installation directory. Use this parameter "
+"(<command>&gt;--with-xml2config=/path/to/xml2-config</command>) to manually "
+"specify a particular LibXML installation that PostGIS will build against."
+msgstr ""
+"LibXML är det bibliotek som krävs för att göra GeomFromKML/GML-processer. "
+"Det hittas normalt om du har libxml installerat, men om inte eller om du "
+"vill att en specifik version ska användas, måste du peka PostGIS mot en "
+"specifik <filename>xml2-config</filename> confi-fil för att göra det möjligt"
+" för programvaruinstallationer att hitta LibXML-installationskatalogen. "
+"Använd denna parameter<command>&gt;--with-"
+"xml2config=/path/to/xml2-config</command>) för att manuellt ange en viss "
+"LibXML-installation som PostGIS ska bygga mot."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Proj is a reprojection library required by PostGIS. Use this parameter "
+"(<command>--with-projdir=/path/to/projdir</command>) to manually specify a "
+"particular Proj installation directory that PostGIS will build against."
+msgstr ""
+"Proj är ett reprojektionsbibliotek som krävs av PostGIS. Använd denna "
+"parameter<command>--with-projdir=/path/to/projdir</command>) för att "
+"manuellt ange en viss Proj-installationskatalog som PostGIS ska bygga mot."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<link xlink:href=\"http://oss.metaparadigm.com/json-c/\">JSON-C</link> is an"
+" MIT-licensed JSON library required by PostGIS ST_GeomFromJSON support. Use "
+"this parameter (<command>--with-jsondir=/path/to/jsondir</command>) to "
+"manually specify a particular JSON-C installation directory that PostGIS "
+"will build against."
+msgstr ""
+"<link xlink:href=\"http://oss.metaparadigm.com/json-c/\">JSON-C</link> är "
+"ett MIT-licensierat JSON-bibliotek som krävs för PostGIS ST_GeomFromJSON-"
+"stöd. Använd denna parameter<command>--with-"
+"jsondir=/path/to/jsondir</command>) för att manuellt ange en viss JSON-C-"
+"installationskatalog som PostGIS kommer att bygga mot."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Currently, the <command>make check</command> relies on the <code>PATH</code>"
+" and <code>PGPORT</code> environment variables when performing the checks - "
+"it does <emphasis>not</emphasis> use the PostgreSQL version that may have "
+"been specified using the configuration parameter <command>--with-"
+"pgconfig</command>. So make sure to modify your PATH to match the detected "
+"PostgreSQL installation during configuration or be prepared to deal with the"
+" impending headaches."
+msgstr ""
+"För närvarande förlitar sig <command>make check</command> på "
+"<code>PATH</code> och <code>PGPORT</code>-miljövariablerna när de utför "
+"kontrollerna - den använder <emphasis>inte</emphasis> PostgreSQL-versionen "
+"som kan ha angetts med hjälp av konfigurationsparametern <command>--with-"
+"pgconfig</command>. Så se till att ändra din PATH så att den matchar den "
+"upptäckta PostgreSQL-installationen under konfigurationen eller var beredd "
+"att hantera de överhängande huvudvärkarna."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"This only works for POLYGON geometries, not MULTIPOLYGONs. Use <xref "
+"linkend=\"ST_Dump\"/> to extract polygon elements from polygonal geometries:"
+" <code>ST_DumpRings((ST_Dump(geom)).geom )</code>"
+msgstr ""
+"Detta fungerar endast för POLYGON-geometrier, inte MULTIPOLYGON. Använd "
+"<xref linkend=\"ST_Dump\"/> för att extrahera polygonelement från polygonala"
+" geometrier: <code>ST_DumpRings((ST_Dump(geom)).geom )</code>"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Pre version 1.3, ST_Expand was used in conjunction with <xref "
+"linkend=\"ST_Distance\"/> to do indexable distance queries. For example, "
+"<code>geom &amp;&amp; ST_Expand('POINT(10 20)', 10) AND ST_Distance(geom, "
+"'POINT(10 20)') &lt; 10</code>. This has been replaced by the simpler and "
+"more efficient <xref linkend=\"ST_DWithin\"/> function."
+msgstr ""
+"Före version 1.3 användes ST_Expand tillsammans med <xref "
+"linkend=\"ST_Distance\"/> för att göra indexerbara avståndsfrågor. Till "
+"exempel <code>geom &amp;&amp; ST_Expand('POINT(10 20)', 10) AND "
+"ST_Distance(geom, 'POINT(10 20)') &lt; 10</code> Detta har ersatts av den "
+"enklare och mer effektiva funktionen <xref linkend=\"ST_DWithin\"/>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"ST_ClusterWithin is equivalent to running <xref "
+"linkend=\"ST_ClusterDBSCAN\"/> with <code>minpoints =&gt; 0</code>."
+msgstr ""
+"ST_ClusterWithin är likvärdigt med att köra <xref "
+"linkend=\"ST_ClusterDBSCAN\"/> med <code>minpoints =&gt; 0</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"ST_ClusterWithinWin is equivalent to running <xref "
+"linkend=\"ST_ClusterDBSCAN\"/> with <code>minpoints =&gt; 0</code>."
+msgstr ""
+"ST_ClusterWithinWin är likvärdigt med att köra <xref "
+"linkend=\"ST_ClusterDBSCAN\"/> med <code>minpoints =&gt; 0</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Changed: 2.1.0 As a result of the introduction of geography support, the "
+"usage <code>ST_Segmentize('LINESTRING(1 2, 3 4)', 0.5)</code> causes an "
+"ambiguous function error. The input needs to be properly typed as a geometry"
+" or geography. Use ST_GeomFromText, ST_GeogFromText or a cast to the "
+"required type (e.g. <code>ST_Segmentize('LINESTRING(1 2, 3 4)'::geometry, "
+"0.5) )</code>"
+msgstr ""
+"Ändrad i 2.1.0: Införandet av geografistöd gör att "
+"<code>ST_Segmentize('LINESTRING(1 2, 3 4)', 0.5)</code> orsakar ett "
+"tvetydigt funktionsfel. Indata måste typas korrekt som geometri eller "
+"geografi. Använd ST_GeomFromText, ST_GeogFromText eller en typomvandling "
+"till nödvändig typ, till exempel <code>ST_Segmentize('LINESTRING(1 2, 3 "
+"4)'::geometry, 0.5) )</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Changed: 2.0.0 This function no longer updates geometry_columns since "
+"geometry_columns is a view that reads from system catalogs. It by default "
+"also does not create constraints, but instead uses the built in type "
+"modifier behavior of PostgreSQL. So for example building a wgs84 POINT "
+"column with this function is now equivalent to: <code>ALTER TABLE some_table"
+" ADD COLUMN geom geometry(Point,4326);</code>"
+msgstr ""
+"Ändrad: 2.0.0 Den här funktionen uppdaterar inte längre geometry_columns "
+"eftersom geometry_columns är en vy som läser från systemkataloger. Som "
+"standard skapar det inte heller begränsningar, utan använder istället det "
+"inbyggda typmodifieringsbeteendet för PostgreSQL. Så till exempel att bygga "
+"en wgs84 POINT-kolumn med den här funktionen motsvarar nu: <code>ALTER TABLE"
+" some_table ADD COLUMN geom geometry(Point,4326);</code>"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The GeoJSON specification states that polygons are oriented using the Right-"
+"Hand Rule, and some clients require this orientation. This can be ensured by"
+" using <xref linkend=\"ST_ForcePolygonCCW\"/>. The specification also "
+"requires that geometry be in the WGS84 coordinate system (SRID = 4326). If "
+"necessary geometry can be projected into WGS84 using <xref "
+"linkend=\"ST_Transform\"/>: <code>ST_Transform(geom, 4326 )</code>."
+msgstr ""
+"GeoJSON-specifikationen anger att polygoner orienteras med högerhandsregeln "
+"och vissa klienter kräver denna orientering. Den kan säkerställas med <xref "
+"linkend=\"ST_ForcePolygonCCW\"/>. Specifikationen kräver även att geometri "
+"är i WGS84-koordinatsystemet (SRID = 4326). Vid behov kan geometri "
+"projiceras till WGS84 med <xref linkend=\"ST_Transform\"/>: "
+"<code>ST_Transform(geom, 4326 )</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Returns a geometry representing the part of geometry A that does not "
+"intersect geometry B. This is equivalent to <code>A - "
+"ST_Intersection(A,B)</code>. If A is completely contained in B then an empty"
+" atomic geometry of appropriate type is returned."
+msgstr ""
+"Returnerar en geometri som representerar den del av geometri A som inte skär"
+" geometri B. Detta är ekvivalent med <code>A - ST_Intersection(A,B)</code> "
+"Om A är helt innesluten i B returneras en tom atomgeometri av lämplig typ."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Returns a geometry representing the portions of geometries A and B that do "
+"not intersect. This is equivalent to <code>ST_Union(A,B) - "
+"ST_Intersection(A,B)</code>. It is called a symmetric difference because "
+"<code>ST_SymDifference(A,B) = ST_SymDifference(B,A)</code>."
+msgstr ""
+"Returnerar en geometri som representerar de delar av geonetrierna A och B "
+"som inte skär varandra. Detta är likvärdigt med <code>ST_Union(A,B) - "
+"ST_Intersection(A,B)</code>. Det kallas en symmetrisk differens eftersom "
+"<code>ST_SymDifference(A,B) = ST_SymDifference(B,A)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"This is not an aggregate function. To compute the concave hull of a set of "
+"geometries use <xref linkend=\"ST_Collect\"/> (e.g. "
+"<code>ST_ConcaveHull(ST_Collect(geom ), 0.80)</code>."
+msgstr ""
+"Detta är inte en aggregatfunktion. Använd <xref linkend=\"ST_Collect\"/> för"
+" att beräkna det konkava höljet för en uppsättning geometrier, till exempel "
+"<code>ST_ConcaveHull(ST_Collect(geom ), 0.80)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"This is not an aggregate function. To compute the convex hull of a set of "
+"geometries, use <xref linkend=\"ST_Collect\"/> to aggregate them into a "
+"geometry collection (e.g. <code>ST_ConvexHull(ST_Collect(geom))</code>."
+msgstr ""
+"Detta är inte en aggregeringsfunktion. För att beräkna det konvexa skrovet "
+"av en uppsättning geometrier, använd <xref linkend=\"ST_Collect\"/> för att "
+"aggregera dem till en geometrisamling (t.ex. "
+"<code>ST_ConvexHull(ST_Collect(geom))</code>))."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"For the <code>nbands</code> as text variant of function, the default "
+"delimiter is <code>,</code> which means you can ask for <code>'1,2,3'</code>"
+" and if you wanted to use a different delimiter you would do "
+"<code>ST_Band(rast, '1@2@3', '@')</code>. For asking for multiple bands, we "
+"strongly suggest you use the array form of this function e.g. "
+"<code>ST_Band(rast, '{1,2,3}'::int[]);</code> since the <code>text</code> "
+"list of bands form may be removed in future versions of PostGIS."
+msgstr ""
+"För funktionen <code>nbands</code> as textvariant är standardavgränsaren "
+"<code>,</code> vilket innebär att du kan be om <code>\"1,2,3\"</code> och om"
+" du vill använda en annan avgränsare gör du <code>ST_Band(rast, '1@2@3', "
+"'@')</code> För att be om flera band rekommenderar vi starkt att du använder"
+" array-formen av denna funktion, t.ex. <code>ST_Band(rast, "
+"'{1,2,3}'::int[]);</code> eftersom <code>textlistan</code> med band kan tas "
+"bort i framtida versioner av PostGIS."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The contains relationship is reflexive: every geometry contains itself. (In "
+"contrast, in the <xref linkend=\"ST_ContainsProperly\"/> predicate a "
+"geometry does <emphasis>not</emphasis> properly contain itself.) The "
+"relationship is antisymmetric: if <code>ST_Contains(A,B) = true</code> and "
+"<code>ST_Contains(B,A) = true</code>, then the two geometries must be "
+"topologically equal (<code>ST_Equals(A,B) = true</code>)."
+msgstr ""
+"Förhållandet contains är reflexivt: varje geometri innehåller sig själv. (I "
+"predikatet <xref linkend=\"ST_ContainsProperly\"/> innehåller däremot en "
+"geometri <emphasis>inte</emphasis> sig själv på rätt sätt.) Relationen är "
+"antisymmetrisk: om <code>ST_Contains(A,B) = true</code> och "
+"<code>ST_Contains(B,A) = true</code>, måste de två geometrierna vara "
+"topologiskt lika<code>ST_Equals(A,B) = true</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"ST_Contains is the converse of <xref linkend=\"ST_Within\"/>. So, "
+"<code>ST_Contains(A,B) = ST_Within(B,A)</code>."
+msgstr ""
+"ST_Contains är motsatsen till <xref linkend=\"ST_Within\"/>. Så "
+"<code>ST_Contains(A,B) = ST_Within(B,A)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"ST_CoveredBy is the converse of <xref linkend=\"ST_Covers\"/>. So, "
+"<code>ST_CoveredBy(A,B) = ST_Covers(B,A)</code>."
+msgstr ""
+"ST_CoveredBy är det omvända av <xref linkend=\"ST_Covers\"/>. Så "
+"<code>ST_CoveredBy(A,B) = ST_Covers(B,A)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Using different Boundary Node Rules to compute the spatial relationship "
+"between a LineString and a MultiLineString with a duplicate endpoint "
+"<code>(3 3)</code>:"
+msgstr ""
+"Använda olika Boundary Node Rules för att beräkna det spatiala förhållandet "
+"mellan en LineString och en MultiLineString med en duplicerad ändpunkt "
+"<code>(3 3)</code>:"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Using the <emphasis role=\"bold\">OGC-Mod2</emphasis> rule (1) the duplicate"
+" endpoint is in the <emphasis role=\"bold\">interior</emphasis> of the "
+"MultiLineString, so the DE-9IM matrix entry [aB:bI] is <code>0</code> and "
+"[aB:bB] is <code>F</code>."
+msgstr ""
+"Med hjälp av <emphasis role=\"bold\">OGC-Mod2-regeln</emphasis> (1) är den "
+"duplicerade ändpunkten i det <emphasis role=\"bold\">inre</emphasis> av "
+"MultiLineString, så DE-9IM-matrisposten [aB:bI] är <code>0</code> och "
+"[aB:bB] är <code>F</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Using the <emphasis role=\"bold\">Endpoint</emphasis> rule (2) the duplicate"
+" endpoint is in the <emphasis role=\"bold\">boundary</emphasis> of the "
+"MultiLineString, so the DE-9IM matrix entry [aB:bI] is <code>F</code> and "
+"[aB:bB] is <code>0</code>."
+msgstr ""
+"Med hjälp av <emphasis role=\"bold\">ändpunktsregeln</emphasis> (2) ligger "
+"den duplicerade ändpunkten i <emphasis role=\"bold\">gränsen</emphasis> för "
+"MultiLineString, så DE-9IM-matrisens post [aB:bI] är <code>F</code> och "
+"[aB:bB] är <code>0</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The within relation is reflexive: every geometry is within itself. The "
+"relation is antisymmetric: if <code>ST_Within(A,B) = true</code> and "
+"<code>ST_Within(B,A) = true</code>, then the two geometries must be "
+"topologically equal (<code>ST_Equals(A,B) = true</code>)."
+msgstr ""
+"Within-relationen är reflexiv: varje geometri är inom sig själv. Relationen "
+"är antisymmetrisk: om <code>ST_Within(A,B) = true</code> och "
+"<code>ST_Within(B,A) = true</code>, så måste de två geometrierna vara "
+"topologiskt lika<code>ST_Equals(A,B) = true</code>)."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"ST_Within is the converse of <xref linkend=\"ST_Contains\"/>. So, "
+"<code>ST_Within(A,B) = ST_Contains(B,A)</code>."
+msgstr ""
+"ST_Within är det omvända av <xref linkend=\"ST_Contains\"/>. Så "
+"<code>ST_Within(A,B) = ST_Contains(B,A)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<code>ST_RotateX(geomA, rotRadians)</code> is short-hand for "
+"<code>ST_Affine(geomA, 1, 0, 0, 0, cos(rotRadians), -sin(rotRadians), 0, "
+"sin(rotRadians), cos(rotRadians), 0, 0, 0)</code>."
+msgstr ""
+"<code>ST_RotateX(geomA, rotRadians)</code> ) är en kortform av "
+"<code>ST_Affine(geomA, 1, 0, 0, 0, 0, cos(rotRadians), -sin(rotRadians), 0, "
+"sin(rotRadians), cos(rotRadians), 0, 0, 0)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<code>ST_RotateY(geomA, rotRadians)</code> is short-hand for "
+"<code>ST_Affine(geomA, cos(rotRadians), 0, sin(rotRadians), 0, 1, 0, "
+"-sin(rotRadians), 0, cos(rotRadians), 0, 0, 0)</code>."
+msgstr ""
+"<code>ST_RotateY(geomA, rotRadians)</code> ) är en förkortning av "
+"<code>ST_Affine(geomA, cos(rotRadians), 0, sin(rotRadians), 0, 1, 0, "
+"-sin(rotRadians), 0, cos(rotRadians), 0, 0, 0)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<code>ST_RotateZ(geomA, rotRadians)</code> is short-hand for <code>SELECT "
+"ST_Affine(geomA, cos(rotRadians), -sin(rotRadians), 0, sin(rotRadians), "
+"cos(rotRadians), 0, 0, 0, 1, 0, 0, 0)</code>."
+msgstr ""
+"<code>ST_RotateZ(geomA, rotRadians)</code> ) är en förkortning av "
+"<code>SELECT ST_Affine(geomA, cos(rotRadians), -sin(rotRadians), 0, "
+"sin(rotRadians), cos(rotRadians), 0, 0, 0, 1, 0, 0, 0, 0).</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<code>ST_TransScale(geomA, deltaX, deltaY, XFactor, YFactor)</code> is "
+"short-hand for <code>ST_Affine(geomA, XFactor, 0, 0, 0, YFactor, 0, 0, 0, 1,"
+" deltaX*XFactor, deltaY*YFactor, 0)</code>."
+msgstr ""
+"<code>ST_TransScale(geomA, deltaX, deltaY, XFactor, YFactor)</code> är en "
+"förkortning av <code>ST_Affine(geomA, XFactor, 0, 0, 0, YFactor, 0, 0, 0, 1,"
+" deltaX*XFactor, deltaY*YFactor, 0)</code>)."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>box2d</varname> objects have a text representation which looks like"
+" <code>BOX(1 2,5 6)</code>."
+msgstr ""
+"<varname>box2d</varname>-objekt har en textrepresentation som ser ut som "
+"<code>BOX(1 2,5 6)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"<varname>box3d</varname> objects have a text representation which looks like"
+" <code>BOX3D(1 2 3,5 6 5)</code>."
+msgstr ""
+"<varname>box3d</varname>-objekt har en textrepresentation som ser ut som "
+"<code>BOX3D(1 2 3,5 6 5)</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"In some situations it is desirable to correct invalid geometry "
+"automatically. Use the <xref linkend=\"ST_MakeValid\"/> function to do this."
+" (<code>ST_MakeValid</code> is a case of a spatial function that "
+"<emphasis>does</emphasis> allow invalid input!)"
+msgstr ""
+"I vissa situationer är det önskvärt att korrigera ogiltig geometri "
+"automatiskt. Använd funktionen <xref linkend=\"ST_MakeValid\"/> för att göra"
+" detta.<code>ST_MakeValid</code> är ett exempel på en spatial funktion som "
+"<emphasis>tillåter</emphasis> ogiltiga indata!)"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"A geometry is associated with a Spatial Reference System by its SRID value, "
+"which is accessed by <xref linkend=\"ST_SRID\"/>. The SRID for a geometry "
+"can be assigned using <xref linkend=\"ST_SetSRID\"/>. Some geometry "
+"constructor functions allow supplying a SRID (such as <xref "
+"linkend=\"ST_Point\"/> and <xref linkend=\"ST_MakeEnvelope\"/>). The <link "
+"linkend=\"EWKB_EWKT\">EWKT</link> format supports SRIDs with the "
+"<code>SRID=n;</code> prefix."
+msgstr ""
+"En geometri är associerad med ett spatialt referenssystem genom sitt SRID-"
+"värde, som nås via <xref linkend=\"ST_SRID\"/>. SRID för en geometri kan "
+"tilldelas med hjälp av <xref linkend=\"ST_SetSRID\"/>. Vissa geometry "
+"constructor-funktioner gör det möjligt att ange en SRID (t.ex. <xref "
+"linkend=\"ST_Point\"/> och <xref linkend=\"ST_MakeEnvelope\"/>). <link "
+"linkend=\"EWKB_EWKT\">EWKT-formatet</link> stöder SRID med prefixet "
+"<code>SRID=n;</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If spatial data can be converted to a text representation (as either WKT or "
+"WKB), then using SQL might be the easiest way to get data into PostGIS. Data"
+" can be bulk-loaded into PostGIS/PostgreSQL by loading a text file of SQL "
+"<code>INSERT</code> statements using the <code>psql</code> SQL utility."
+msgstr ""
+"Om spatiala data kan konverteras till en textrepresentation (som antingen "
+"WKT eller WKB) kan SQL vara det enklaste sättet att få in data i PostGIS. "
+"Data kan bulk-laddas in i PostGIS/PostgreSQL genom att ladda en textfil med "
+"SQL <code>INSERT</code>-satser med hjälp av SQL-verktyget <code>psql</code>."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Specify encoding of the input data (dbf file). When used, all attributes of "
+"the dbf are converted from the specified encoding to UTF8. The resulting SQL"
+" output will contain a <code>SET CLIENT_ENCODING to UTF8</code> command, so "
+"that the backend will be able to reconvert from UTF8 to whatever encoding "
+"the database is configured to use internally."
+msgstr ""
+"Ange kodning av indata (dbf-fil). När detta används konverteras alla "
+"attribut i dbf-filen från den angivna kodningen till UTF8. Den resulterande "
+"SQL-utdata kommer att innehålla ett <code>SET CLIENT_ENCODING to "
+"UTF8</code>-kommandot, så att backend kan konvertera om från UTF8 till den "
+"kodning som databasen är konfigurerad att använda internt."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"When used, this flag will prevent the generation of <code>ANALYZE</code> "
+"statements. Without the -Z flag (default behavior), the <code>ANALYZE</code>"
+" statements will be generated."
+msgstr ""
+"När denna flagga används förhindrar den att <code>ANALYZE</code>-satser "
+"genereras. Utan flaggan -Z (standardbeteende) kommer "
+"<code>ANALYZE</code>-satserna att genereras."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"The most straightforward way of extracting spatial data out of the database "
+"is to use a SQL <code>SELECT</code> query to define the data set to be "
+"extracted and dump the resulting columns into a parsable text file:"
+msgstr ""
+"Det enklaste sättet att extrahera spatiala data ur databasen är att använda "
+"en SQL <code>SELECT</code>-fråga för att definiera den datauppsättning som "
+"ska extraheras och dumpa de resulterande kolumnerna i en textfil som kan "
+"analyseras:"
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If vacuuming does not help, you can temporarily force the planner to use the"
+" index information by using the command <command>SET ENABLE_SEQSCAN TO "
+"OFF;</command>. This way you can check whether the planner is at all able to"
+" generate an index-accelerated query plan for your query. You should only "
+"use this command for debugging; generally speaking, the planner knows better"
+" than you do about when to use indexes. Once you have run your query, do not"
+" forget to run <command>SET ENABLE_SEQSCAN TO ON;</command> so that the "
+"planner will operate normally for other queries."
+msgstr ""
+"Om det inte hjälper att dammsuga kan du tillfälligt tvinga planeraren att "
+"använda indexinformationen genom att använda kommandot <command>SET "
+"ENABLE_SEQSCAN TO OFF;</command> På så sätt kan du kontrollera om planeraren"
+" överhuvudtaget kan generera en indexaccelererad frågeplan för din fråga. Du"
+" bör bara använda det här kommandot för felsökning; i allmänhet vet "
+"planeraren bättre än du när index ska användas. När du har kört din fråga, "
+"glöm inte att köra <command>SET ENABLE_SEQSCAN TO ON;</command> så att "
+"planeraren fungerar normalt för andra frågor."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"If <command>SET ENABLE_SEQSCAN TO OFF;</command> helps your query to run "
+"faster, your Postgres is likely not tuned for your hardware. If you find the"
+" planner wrong about the cost of sequential versus index scans try reducing "
+"the value of <varname>RANDOM_PAGE_COST</varname> in "
+"<code>postgresql.conf</code>, or use <command>SET RANDOM_PAGE_COST TO "
+"1.1;</command>. The default value for <varname>RANDOM_PAGE_COST</varname> is"
+" 4.0. Try setting it to 1.1 (for SSD) or 2.0 (for fast magnetic disks). "
+"Decreasing the value makes the planner more likely to use index scans."
+msgstr ""
+"Om <command>SET ENABLE_SEQSCAN TO OFF;</command> hjälper din fråga att köras"
+" snabbare är din Postgres sannolikt inte inställd för din maskinvara. Om du "
+"tycker att planeraren har fel om kostnaden för sekventiella skanningar "
+"jämfört med indexskanningar kan du försöka minska värdet på "
+"<varname>RANDOM_PAGE_COST</varname> i <code>postgresql.conf</code> eller "
+"använda <command>SET RANDOM_PAGE_COST TO 1.1;</command> Standardvärdet för "
+"<varname>RANDOM_PAGE_COST</varname> är 4,0. Prova att ställa in det på 1,1 "
+"(för SSD) eller 2,0 (för snabba magnetiska diskar). Om du sänker värdet blir"
+" det mer sannolikt att planeraren använder indexskanningar."
+
+#. Tag: para
+#, no-c-format
+msgid ""
+"Spatial predicates are usually used as conditions in SQL <code>WHERE</code> "
+"or <code>JOIN</code> clauses. The named spatial predicates automatically use"
+" a spatial index if one is available, so there is no need to use the "
+"bounding box operator <code>&amp;&amp;</code> as well. For example:"
+msgstr ""
+"Spatiala predikat används vanligtvis som villkor i SQL <code>WHERE</code> "
+"eller <code>JOIN</code>-satser. De namngivna spatiala predikaten använder "
+"automatiskt ett spatialt index om ett sådant finns tillgängligt, så det "
+"finns inget behov av att använda bounding box-operatorn "
+"<code>&amp;&amp;</code> också. Till exempel:"
