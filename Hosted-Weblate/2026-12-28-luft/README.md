@@ -235,3 +235,7 @@ Tre Phosphor-poster har sparats i Babblebird och verifierats via läs-API:t. Se 
 Drafts katalog har jämförts rad för rad, inklusive kodredigering och teckenkodningar. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Drafts skrivbordsdialoger har jämförts med källan. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Strays texter har jämförts rad för rad, inklusive instruktionerna för pack.json. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Terrariums katalog har jämförts rad för rad, inklusive maskininställningar och ögonblicksbilder. Se qa/manual-review.tsv. Ändringarna är lokala.
