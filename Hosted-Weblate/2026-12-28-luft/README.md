@@ -72,7 +72,7 @@ Terrarium-poster har sparats och verifierats i Babblebird. Sidans källtexter ka
 
 Alla 78 engelska Fluent-filer i källrevisionen ingår nu i kontrollen, totalt 9 368 poster. Källrevisionens HEAD verifierades mot GitHub. Granskningen av befintlig svenska hittade två attributavvikelser i WireGuard, redan korrigerade, och fyra texter där hänvisningen till NVIDIA hade fallit bort eller ändrats. Dessa har korrigerats. Enterprise för nätverkssäkerhet har återgetts som Företag. Se work/system/corrections.ftl och work/connections/corrections.ftl.
 
-audit-source.py redovisar ursprungliga källfilers saknade nycklar, identiska texter och strukturella avvikelser i qa/source-audit/. Identiska texter kan vara korrekta namn, tangentbeteckningar eller tekniska termer. qa/manual-review.tsv redovisar jämförelsen av samtliga 2 461 befintliga poster. Kontrollen av svensk FOSS-terminologi använder den lokala termlistan och Lufts TBX; ett separat kommando med namnet swedish-foss-terminology kunde inte hittas. Hunspell kördes med sv_SE. Lint- och svlang-varningar kräver fortsatt bedömning.
+audit-source.py redovisar ursprungliga källfilers saknade nycklar, identiska texter och strukturella avvikelser i qa/source-audit/. Identiska texter kan vara korrekta namn, tangentbeteckningar eller tekniska termer. qa/manual-review.tsv redovisar jämförelsen av samtliga 2 461 befintliga poster. Kontrollen av svensk FOSS-terminologi använder även den installerade termbanken swedish-foss-terminology. Se check-foss-terms.py och qa/foss-terms/. Hunspell kördes med sv_SE. Lint- och svlang-varningar kräver fortsatt bedömning.
 
 Vid jämförelse av befintliga anslutningstexter förtydligades OWE till Förbättrat öppet nätverk. Mailmans inställningar använder nu Avsändargranskning och Grupper, i enlighet med övriga Mailman-texter.
 
@@ -100,7 +100,7 @@ Soundboard: 84 poster sparades och arbetslistan var tom efter omladdning. Plural
 
 Phosphor: 56 poster skickades via gränssnittet före ett serverfel (HTTP 500). Beständig sparning kunde inte verifieras efter omladdning. Kontrollera dessa innan fortsatt publicering. Alla 175 poster finns i den lokala katalogen.
 
-Samtliga 9 368 poster ingår i den lokala strukturkontrollen. l10n-lint och svlang rapporterar varningar. Hunspell, msgfmt och konsistenskontrollen avslutades utan fel. Ett separat swedish-foss-terminology saknas, så terminologin kontrollerades mot den lokala ordlistan och Lufts TBX.
+Samtliga 9 368 poster ingår i den lokala strukturkontrollen. l10n-lint och svlang rapporterar varningar. Hunspell, msgfmt och konsistenskontrollen avslutades utan fel. Den installerade termbanken och Lufts TBX används för terminologikontrollen.
 
 Ny kontroll av https://luft.computer/sv den 2026-12-28 visar svenska på stora delar av sidan. Start-rubriken och dess beskrivning visas fortfarande på engelska. Fullständig driftsättning är därför inte verifierad.
 
@@ -115,3 +115,11 @@ Stavningskontrollens 874 träffar (407 unika) omfattar även namn och tekniska t
 Webbplatsens texter har jämförts med engelskan igen. Formuleringar om uppdateringar, öppningsdialoger och TPM har förtydligats i home-web/corrections.ftl. De senaste rättningarna är inte verifierade i Babblebird.
 
 En jämförelse av tal och textlängder ledde till att obelagda tillägg om säkerhetsnycklarnas tidsgräns och kontoinloggning togs bort. Meet Lufts krypteringsråd anpassades också till källtexten.
+
+## Terminologi och översättningsminne
+
+check-foss-terms.py jämför alla 9 368 poster med /usr/share/swedish-foss-terminology/termbank-flat.csv. Rapporten innehåller möjliga avvikelser vid konfidens minst 0,9. Exakta ordsekvenser kan missa böjningar och fel betydelse kan förekomma. Bankens SHA-256 finns i qa/foss-terms/summary.json.
+
+check-swedish-tm.py jämför bokstavliga källtexter med de 15 installerade TMX-filerna i /usr/share/swedish-tm. 907 poster hade minst en exakt engelsk träff. Förslag från andra projekt kräver kontextgranskning. Se qa/swedish-tm/.
+
+Vid jämförelsen förtydligades Barometers minnesvisning och kontextväxlingar. Publik nyckel används konsekvent i nätverks- och säkerhetsinställningarna. Senaste ändringar finns i den lokala patchen och är inte verifierade i Babblebird.
