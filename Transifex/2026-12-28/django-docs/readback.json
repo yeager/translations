@@ -47146,5 +47146,113 @@
     "readback": {
       "other": "Ett fel har åtgärdats i Django 5.2 där knapparna ``filter_horizontal`` i administrationsgränssnittet saknade ``type=\"button\"``. Därför kunde de fånga upp formulärinskickning när Retur-tangenten trycktes ned (:ticket:`36423`)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:94438dd17b750aee39c6dcff27447250:l:sv",
+    "source": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` were affected by a bug in :meth:`~django.http.HttpRequest.build_absolute_uri`, which incorrectly normalized request paths containing ``.`` or ``..`` segments. Under certain deployment and URL configurations, this could allow an unauthenticated attacker to cause cached responses to be served for unintended URLs."
+    },
+    "old": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` påverkades av ett fel i :meth:`~django.http.HttpRequest.build_absolute_uri`, som normaliserade begärandesökvägar med segmenten ``.`` eller ``..`` felaktigt. Vissa drifts- och URL-konfigurationer kunde då låta en obehörig angripare få cachelagrade svar skickade för oavsedda URL:er."
+    },
+    "readback": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` påverkades av ett fel i :meth:`~django.http.HttpRequest.build_absolute_uri`, som felaktigt normaliserade sökvägar i begäranden med segmenten ``.`` eller ``..``. I vissa drifts- och URL-konfigurationer kunde detta göra att en oautentiserad angripare fick cachelagrade svar att skickas för oavsedda URL:er."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6d965bf6ef5dd7bd89ef0888cd355db:l:sv",
+    "source": {
+      "other": "The :attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>` property allocated an undersized buffer for geometries larger than 4GB on 64-bit platforms. This could result in segmentation faults or undefined behavior. The :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` and :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` properties of :class:`~django.contrib.gis.gdal.OGRGeometry` and its pickling were also affected."
+    },
+    "old": {
+      "other": "Egenskapen :attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>` allokerade en för liten buffert för geometrier större än 4 GB på 64-bitarsplattformar. Det kunde orsaka segmenteringsfel eller odefinierat beteende. Även egenskaperna :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` och :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` i :class:`~django.contrib.gis.gdal.OGRGeometry` samt serialisering med pickle påverkades."
+    },
+    "readback": {
+      "other": "Egenskapen :attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>` allokerade en för liten buffert för geometrier större än 4 GB på 64-bitarsplattformar. Det kunde orsaka segmenteringsfel eller odefinierat beteende. Även egenskaperna :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` och :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` i :class:`~django.contrib.gis.gdal.OGRGeometry` samt serialisering med pickle påverkades."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ecf0cb0f8548bf64ebd241d66d3ad0fe:l:sv",
+    "source": {
+      "other": "Fixed a bug in Django 5.2 where ``django.utils.feedgenerator.Stylesheet.__str__()`` did not escape the ``url``, ``mimetype``, and ``media`` attributes, potentially leading to invalid XML markup (:ticket:`36733`)."
+    },
+    "old": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där ``django.utils.feedgenerator.Stylesheet.__str__()`` inte escapade attributen ``url``, ``mimetype`` och ``media``, vilket kunde leda till ogiltig XML-kod (:ticket:`36733`)."
+    },
+    "readback": {
+      "other": "Ett fel har åtgärdats i Django 5.2 där ``django.utils.feedgenerator.Stylesheet.__str__()`` inte specialkodade attributen ``url``, ``mimetype`` och ``media``, vilket kunde leda till ogiltig XML-kod (:ticket:`36733`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8fef18a82ef45717dbb25556a2e87c2e:l:sv",
+    "source": {
+      "other": "Fixed a crash on Python 3.14+ that prevented template tag functions from being registered when their type annotations required deferred evaluation (:ticket:`36712`)."
+    },
+    "old": {
+      "other": "Fixade ett krasch i Python 3.14+ som hindrade malltaggfunktioner från att registreras när deras typannoteringar krävde uppskjuten utvärdering (:ticket:`36712`)."
+    },
+    "readback": {
+      "other": "Åtgärdade en krasch i Python 3.14 och senare som hindrade malltaggsfunktioner från att registreras när deras typannoteringar krävde uppskjuten utvärdering (:ticket:`36712`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4dd819bde89f40525ddef84c8e42f0c2:l:sv",
+    "source": {
+      "other": "Built-in support for the :ref:`Content Security Policy (CSP) <security-csp>` standard is now available, making it easier to protect web applications against content injection attacks such as cross-site scripting (XSS). CSP allows declaring trusted sources of content by giving browsers strict rules about which scripts, styles, images, or other resources can be loaded."
+    },
+    "old": {
+      "other": "Inbyggt stöd för standarden :ref:`Content Security Policy (CSP) <security-csp>` är nu tillgängligt, vilket gör det enklare att skydda webbappar mot innehållsinsprutningsattacker som cross-site scripting (XSS). Med CSP går det att deklarera betrodda innehållskällor genom att ge webbläsare strikta regler för vilka skript, stilmallar, bilder eller andra resurser som får läsas in."
+    },
+    "readback": {
+      "other": "Inbyggt stöd för standarden :ref:`Content Security Policy (CSP) <security-csp>` är nu tillgängligt, vilket gör det enklare att skydda webbappar mot innehållsinjektion, till exempel skriptkörning över webbplatsgränser (XSS). Med CSP går det att ange betrodda innehållskällor genom att ge webbläsare strikta regler för vilka skript, stilmallar, bilder eller andra resurser som får läsas in."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:abaf5330cd99baaa90233c72a048ae11:l:sv",
+    "source": {
+      "other": "Partials can also be referenced using the ``template_name#partial_name`` syntax with :func:`~django.template.Engine.get_template`, :func:`~django.shortcuts.render`, :ttag:`{% include %}<include>`, and other template-loading tools, enabling more modular and maintainable templates without needing to split components into separate files."
+    },
+    "old": {
+      "other": "Partialer kan också refereras med syntaxen ``template_name#partial_name`` tillsammans med :func:`~django.template.Engine.get_template`, :func:`~django.shortcuts.render`, :ttag:`{% include %}<include>` och andra verktyg för mallinläsning. Det ger mer modulära och underhållbara mallar utan att komponenter behöver delas upp i separata filer."
+    },
+    "readback": {
+      "other": "Mallfragment kan också refereras med syntaxen ``template_name#partial_name`` tillsammans med :func:`~django.template.Engine.get_template`, :func:`~django.shortcuts.render`, :ttag:`{% include %}<include>` och andra verktyg för mallinläsning. Det ger mer modulära och underhållbara mallar utan att komponenter behöver delas upp i separata filer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b02764b0de0f1ab05a749c5a390b6645:l:sv",
+    "source": {
+      "other": "The new :attr:`.AdminSite.password_change_form` attribute allows customizing the form used in the admin site password change view."
+    },
+    "old": {
+      "other": "Det nya attributet :attr:`.AdminSite.password_change_form` gör det möjligt att anpassa formuläret som används i admingränssnittets vy för lösenordsbyte."
+    },
+    "readback": {
+      "other": "Det nya attributet :attr:`.AdminSite.password_change_form` gör det möjligt att anpassa formuläret som används i administrationsgränssnittets vy för lösenordsbyte."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a5bbc53d973e3fe623ad05a3173a8353:l:sv",
+    "source": {
+      "other": "The default iteration count for the PBKDF2 password hasher is increased from 1,000,000 to 1,200,000."
+    },
+    "old": {
+      "other": "Standardantalet iterationer för lösenordshashern PBKDF2 höjs från 1 000 000 till 1 200 000."
+    },
+    "readback": {
+      "other": "Standardantalet iterationer för PBKDF2-algoritmen för lösenordshashning höjs från 1 000 000 till 1 200 000."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c2039d3b2794c2295db0b7d3aed9d7fb:l:sv",
+    "source": {
+      "other": "The new :class:`Lexeme <django.contrib.postgres.search.Lexeme>` expression for full text search provides fine-grained control over search terms. ``Lexeme`` objects automatically escape their input and support logical combination operators (``&``, ``|``, ``~``), prefix matching, and term weighting."
+    },
+    "old": {
+      "other": "Det nya uttrycket :class:`Lexeme <django.contrib.postgres.search.Lexeme>` för fulltextsökning ger detaljerad kontroll över söktermer. ``Lexeme``-objekt escapear automatiskt indata och stöder logiska kombinationsoperatorer (``&``, ``|``, ``~``), prefixmatchning och termviktning."
+    },
+    "readback": {
+      "other": "Det nya uttrycket :class:`Lexeme <django.contrib.postgres.search.Lexeme>` för fulltextsökning ger detaljerad kontroll över söktermer. ``Lexeme``-objekt specialkodar automatiskt sina indata och stöder logiska kombinationsoperatorer (``&``, ``|``, ``~``), prefixmatchning och termviktning."
+    }
   }
 ]
