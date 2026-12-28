@@ -43,3 +43,5 @@ Convertible har 186 nya svenska poster för konvertering och redigering. Se work
 Tangentbord har 163 nya svenska poster, inklusive namn på döda tangenter och inmatningsmetoder. Se work/keyboards/.
 
 Fyra Schelf CLI-texter har sparats i Babblebird och verifierats efter att sidan öppnats på nytt med filtret All. Se live-verified.tsv. Detta bekräftar sparandet i Babblebird, inte att uppströmskoden har uppdaterats.
+
+Heft har 345 nya svenska poster för anteckningar, pennverktyg och inspelningar. Se work/heft/.
