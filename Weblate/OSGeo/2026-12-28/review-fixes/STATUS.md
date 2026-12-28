@@ -9,3 +9,5 @@ Fullständig manuell radgranskning av äldre översättningar återstår. Weblat
 DigiAgriApp Server: 132 felaktiga platshållare rättades och återlästes exakt från Weblate. Importen rapporterade 55 uppdaterade och 77 överhoppade, samtliga 132 matchar efteråt. msgfmt för hela serverfilen rapporterar sju fel för bokstavliga procenttecken i strängar flaggade python-format. Källans formatflaggor behöver utredas innan dessa kan valideras. Fullständig manuell granskning återstår.
 
 Källkontroll av procentvarningarna: src/report/pdf.py använder ”% of plants” och ”% of fruits” som fristående tabellrubriker utan %-interpolering. De två svenska rubrikerna är därför oförändrade med vanligt procenttecken. De sju msgfmt-felen gäller felaktiga python-format-flaggor i källkatalogen. Källprojektet behöver korrigera flaggorna. l10n-lint tolkar dessutom två procenttecken som formatdirektiv. Detta kvarstår som blockerare för helt ren fullfilskontroll.
+
+Ytterligare fyra DigiAgriApp-rättningar av GIS-begreppet features skickades och verifierades mot servern.
