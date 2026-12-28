@@ -45346,5 +45346,197 @@
     "readback": {
       "other": "För att minska risken kontrolleras och rensas nu filnamn och sökvägar striktare."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e94e9e87bdb5a3764fc76927cf5c40ba:l:sv",
+    "source": {
+      "other": "Moreover, the ``URLField`` form field which uses ``URLValidator`` silently removes newlines and tabs on Python 3.9.5+, so the possibility of newlines entering your data only existed if you are using this validator outside of the form fields."
+    },
+    "old": {
+      "other": "Formulärfältet ``URLField``, som använder ``URLValidator``, tar dessutom tyst bort radbrytningar och tabbar i Python 3.9.5 och senare. Risken för att radbrytningar hamnade i data fanns därför bara om validatorn användes utanför formulärfält."
+    },
+    "readback": {
+      "other": "Formulärfältet ``URLField``, som använder ``URLValidator``, tar dessutom tyst bort radbrytningar och tabbar i Python 3.9.5 och senare. Risken för att radbrytningar hamnade i data fanns därför bara om du använde valideraren utanför formulärfält."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fc0ffdbd975ecafbb155a8a17a939381:l:sv",
+    "source": {
+      "other": ":class:`.UserAttributeSimilarityValidator` incurred significant overhead evaluating submitted password that were artificially large in relative to the comparison values. On the assumption that access to user registration was unrestricted this provided a potential vector for a denial-of-service attack."
+    },
+    "old": {
+      "other": ":class:`.UserAttributeSimilarityValidator` orsakade betydande omkostnader när den utvärderade inskickade lösenord som var artificiellt stora i förhållande till jämförelsevärdena. Under förutsättning att åtkomsten till användarregistreringen var obegränsad utgjorde detta en potentiell vektor för en överbelastningsattack."
+    },
+    "readback": {
+      "other": ":class:`.UserAttributeSimilarityValidator` krävde mycket extra resurser för att utvärdera inskickade lösenord som gjorts oproportionerligt långa jämfört med värdena de jämfördes med. Om åtkomsten till användarregistreringen var obegränsad kunde detta användas för en överbelastningsattack."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cd5114993b9559f6fa77e3bfa39b6e6b:l:sv",
+    "source": {
+      "other": "In order to avoid this possibility, ``dictsort`` now works with a restricted resolution logic, that will not call methods, nor allow indexing on dictionaries."
+    },
+    "old": {
+      "other": "För att förhindra detta använder ``dictsort`` nu en begränsad uppslagslogik som varken anropar metoder eller tillåter indexering i dictionary-objekt."
+    },
+    "readback": {
+      "other": "För att förhindra detta använder ``dictsort`` nu en begränsad uppslagslogik som varken anropar metoder eller tillåter indexering i ordböcker."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7ff61eff46629c35eda2fe55a49eaf87:l:sv",
+    "source": {
+      "other": "As a reminder, all untrusted user input should be validated before use."
+    },
+    "old": {
+      "other": "Kom ihåg att validera alla data från användare som inte är betrodda innan de används."
+    },
+    "readback": {
+      "other": "Kom ihåg att validera alla användarindata från obetrodda källor innan de används."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ee01c6eacf9be4a1db8405b94f7a17c7:l:sv",
+    "source": {
+      "other": "In order to avoid this vulnerability, ``{% debug %}`` no longer outputs information when the ``DEBUG`` setting is ``False``, and it ensures all context variables are correctly escaped when the ``DEBUG`` setting is ``True``."
+    },
+    "old": {
+      "other": "För att åtgärda sårbarheten matar ``{% debug %}`` inte längre ut information när inställningen ``DEBUG`` är ``False``. När ``DEBUG`` är ``True`` ser taggen nu till att alla kontextvariabler escapes korrekt."
+    },
+    "readback": {
+      "other": "För att förhindra sårbarheten matar ``{% debug %}`` inte längre ut information när inställningen ``DEBUG`` är ``False``. När ``DEBUG`` är ``True`` ser taggen nu till att specialtecknen i alla kontextvariabler kodas korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a8581ca263378a4403f7b7dcac1cdaf3:l:sv",
+    "source": {
+      "other": ":meth:`.QuerySet.annotate`, :meth:`~.QuerySet.aggregate`, and :meth:`~.QuerySet.extra` methods were subject to SQL injection in column aliases, using a suitably crafted dictionary, with dictionary expansion, as the ``**kwargs`` passed to these methods."
+    },
+    "old": {
+      "other": "Metoderna :meth:`.QuerySet.annotate`, :meth:`~.QuerySet.aggregate` och :meth:`~.QuerySet.extra` var sårbara för SQL-injektion i kolumnalias när ett särskilt utformat dictionary-objekt packades upp som ``**kwargs`` och skickades till metoderna."
+    },
+    "readback": {
+      "other": "Metoderna :meth:`.QuerySet.annotate`, :meth:`~.QuerySet.aggregate` och :meth:`~.QuerySet.extra` var sårbara för SQL-injektion i kolumnalias när en särskilt utformad ordbok packades upp som ``**kwargs`` och skickades till metoderna."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e620e79d21d204e89979a03f49191230:l:sv",
+    "source": {
+      "other": ":meth:`.QuerySet.explain` method was subject to SQL injection in option names, using a suitably crafted dictionary, with dictionary expansion, as the ``**options`` argument."
+    },
+    "old": {
+      "other": ":meth:`.QuerySet.explain` var sårbar för SQL-injektion i alternativnamn när ett särskilt utformat dictionary-objekt packades upp som argumentet ``**options``."
+    },
+    "readback": {
+      "other": ":meth:`.QuerySet.explain` var sårbar för SQL-injektion i alternativnamn när en särskilt utformad ordbok packades upp som argumentet ``**options``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:99bab780383fd083ba06c2de6b10269d:l:sv",
+    "source": {
+      "other": "Relaxed the system check added in Django 2.2 for models to reallow use of the same ``db_table`` by multiple models when database routers are installed (:ticket:`30673`)."
+    },
+    "old": {
+      "other": "Lättade på systemkontrollen för modeller som infördes i Django 2.2, så att flera modeller åter får använda samma ``db_table`` när databasswitchar är installerade (:ticket:`30673`)."
+    },
+    "readback": {
+      "other": "Lättade på systemkontrollen för modeller som infördes i Django 2.2, så att flera modeller åter får använda samma ``db_table`` när databasroutrar är installerade (:ticket:`30673`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c6ede982726557bf7fcad498ea9882a8:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-3.0>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-3.0>` you'll want to be aware of when upgrading from Django 2.2 or earlier. We've :ref:`dropped some features<removed-features-3.0>` that have reached the end of their deprecation cycle, and we've :ref:`begun the deprecation process for some features <deprecated-features-3.0>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-3.0>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-3.0>` som du vill vara medveten om när du uppgraderar från Django 2.2 eller tidigare. Vi har :ref:`ta bort några funktioner<removed-features-3.0>` som har nått slutet av sin utfasningscykel, och vi har :ref:`startat utfasningsprocessen för några funktioner <deprecated-features-3.0>`."
+    },
+    "readback": {
+      "other": "Dessa versionsanteckningar beskriver :ref:`nya funktioner <whats-new-3.0>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-3.0>` som du bör känna till när du uppgraderar från Django 2.2 eller tidigare. Vi har :ref:`tagit bort vissa funktioner <removed-features-3.0>` som nått slutet av sin utfasningsperiod och :ref:`inlett utfasningen av vissa funktioner <deprecated-features-3.0>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb9bd420a227db3b2a432d76c9487f9f:l:sv",
+    "source": {
+      "other": "Django 3.0 begins our journey to making Django fully async-capable by providing support for running as an `ASGI <https://asgi.readthedocs.io/>`_ application."
+    },
+    "old": {
+      "other": "Django 3.0 börjar vår resa mot att göra Django helt asynk-kompatibelt genom att ge stöd för att köra som en `ASGI <https://asgi.readthedocs.io/>`_-app."
+    },
+    "readback": {
+      "other": "I Django 3.0 inleds arbetet med att ge Django fullständigt stöd för asynkron kod genom att lägga till stöd för att köra som en `ASGI <https://asgi.readthedocs.io/>`_-app."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4eb45b689e84e27dc89c6090af844da1:l:sv",
+    "source": {
+      "other": "At this stage async support only applies to the outer ASGI application. Internally everything remains synchronous. Asynchronous middleware, views, etc. are not yet supported. You can, however, use ASGI middleware around Django's application, allowing you to combine Django with other ASGI frameworks."
+    },
+    "old": {
+      "other": "I det här skedet gäller async-stödet endast för den yttre ASGI-appen. Internt förblir allting synkront. Asynkrona mellanprogram, vyer etc. stöds ännu inte. Du kan dock använda ASGI middleware runt Djangos app, vilket gör att du kan kombinera Django med andra ASGI-ramverk."
+    },
+    "readback": {
+      "other": "I det här skedet gäller stödet för asynkron kod endast den yttre ASGI-appen. Internt förblir allting synkront. Asynkrona mellanprogram, vyer och så vidare stöds ännu inte. Du kan dock använda ASGI-mellanprogram runt Djangos app för att kombinera Django med andra ASGI-ramverk."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:87b17dbd2eb46e912ebf920ed22d8f88:l:sv",
+    "source": {
+      "other": "There is no need to switch your applications over unless you want to start experimenting with asynchronous code, but we have :doc:`documentation on deploying with ASGI </howto/deployment/asgi/index>` if you want to learn more."
+    },
+    "old": {
+      "other": "Det finns ingen anledning att byta ut dina appar om du inte vill börja experimentera med asynkron kod, men vi har :doc:`dokumentation om att distribuera med ASGI </howto/deployment/asgi/index>` om du vill lära dig mer."
+    },
+    "readback": {
+      "other": "Du behöver inte byta till ASGI om du inte vill börja experimentera med asynkron kod. Det finns :doc:`dokumentation om driftsättning med ASGI </howto/deployment/asgi/index>` om du vill veta mer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7eb3fe4a349a2b471bb7682af4cf4f84:l:sv",
+    "source": {
+      "other": "The new ``reporter_class`` parameter of :class:`~django.utils.log.AdminEmailHandler` allows providing an ``django.views.debug.ExceptionReporter`` subclass to customize the traceback text sent to site :setting:`ADMINS` when :setting:`DEBUG` is ``False``."
+    },
+    "old": {
+      "other": "Den nya parametern ``reporter_class`` i :class:`~django.utils.log.AdminEmailHandler` gör det möjligt att ange en underklass till ``django.views.debug.ExceptionReporter`` för att anpassa spårningstexten som skickas till webbplatsens administratörer ( :setting:`ADMINS`) när :setting:`DEBUG` är ``False``."
+    },
+    "readback": {
+      "other": "Den nya parametern ``reporter_class`` i :class:`~django.utils.log.AdminEmailHandler` gör det möjligt att ange en underklass till ``django.views.debug.ExceptionReporter`` för att anpassa anropsspårningen som skickas till webbplatsens administratörer i :setting:`ADMINS` när :setting:`DEBUG` är ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:477be6ac0d4606abc56c054f73e3f26b:l:sv",
+    "source": {
+      "other": "The new ``is_dst``  parameter of the :class:`~django.db.models.functions.Trunc` database functions determines the treatment of nonexistent and ambiguous datetimes."
+    },
+    "old": {
+      "other": "Den nya parametern ``is_dst`` för databasfunktionerna :class:`~django.db.models.functions.Trunc` anger hur icke-existerande och tvetydiga klockslag ska hanteras."
+    },
+    "readback": {
+      "other": "Den nya parametern ``is_dst`` för databasfunktionerna :class:`~django.db.models.functions.Trunc` anger hur klockslag som inte finns eller är tvetydiga ska hanteras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8066587f14aa943d3446a5dbe9efe805:l:sv",
+    "source": {
+      "other": "For use in, for example, Django templates, :attr:`.HttpRequest.headers` now allows lookups using underscores (e.g. ``user_agent``) in place of hyphens."
+    },
+    "old": {
+      "other": "I Django-mallar och liknande kan :attr:`.HttpRequest.headers` nu söka med understreck (t.ex. ``user_agent``) i stället för bindestreck."
+    },
+    "readback": {
+      "other": "I Django-mallar och liknande kan du nu göra uppslagningar i :attr:`.HttpRequest.headers` med understreck (t.ex. ``user_agent``) i stället för bindestreck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a3484562508a8b3015afe31324608363:l:sv",
+    "source": {
+      "other": "Entries for ``AutoField``, ``BigAutoField``, and ``SmallAutoField`` are added to  ``DatabaseOperations.integer_field_ranges`` to support the integer range validators on these field types. Third-party backends may need to customize the default entries."
+    },
+    "old": {
+      "other": "Poster för ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` läggs till i ``DatabaseOperations.integer_field_ranges`` för att stödja validatorer för heltalsintervall för dessa fälttyper. Databasmotorer från tredje part kan behöva anpassa standardposterna."
+    },
+    "readback": {
+      "other": "Poster för ``AutoField``, ``BigAutoField`` och ``SmallAutoField`` läggs till i ``DatabaseOperations.integer_field_ranges`` för att stödja validerare för heltalsintervall för dessa fälttyper. Databasbakändar från tredje part kan behöva anpassa standardposterna."
+    }
   }
 ]
