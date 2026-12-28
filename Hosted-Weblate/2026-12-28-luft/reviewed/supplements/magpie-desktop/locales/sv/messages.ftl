@@ -6,8 +6,8 @@ magpie-dialog-filter = Foton, videor, musik, dokument och teckensnitt
 ## Fonts
 
 magpie-font-collection = Teckensnittssamling
-magpie-font-damaged = Typsnittsfilen är skadad
-magpie-font-unreadable = Magpie kan inte läsa det här typsnittet
+magpie-font-damaged = Teckensnittsfilen är skadad
+magpie-font-unreadable = Magpie kan inte läsa det här teckensnittet
 magpie-font-no-free-name = Det finns inget ledigt namn för teckensnittet i din teckensnittsmapp
 magpie-font-not-found = Det gick inte att hitta teckensnittet efter installationen
 

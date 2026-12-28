@@ -279,3 +279,5 @@ Magpies skrivbordsdialoger har jämförts rad för rad. Se qa/manual-review.tsv.
 Soundboards skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Terrariums skrivbordstexter har jämförts rad för rad. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Teckensnitt används konsekvent i gränssnittstexterna. Synonymen typsnitt finns kvar bland sökorden i Inställningar.
