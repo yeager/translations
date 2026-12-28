@@ -102,3 +102,5 @@ OSGeoLive: fyra tekniska literalrättningar verifierade i serverfiler. PostGIS-s
 OSGeoLive QGIS Quickstart: filimport gav HTTP 524. 19 avvikande måltexter sparades därför enskilt i redigeraren och återlästes. Två statusrader hade citerad YAML-form men måltexterna matchade vid kontroll. Källmatchade delta finns i osgeolive-qgis-quickstart-followup.po. Tidigare PostGIS-snabbstart och kommandosnabbstart är verifierade enligt ovan.
 
 OSGeoLive startsidor: index, contact, download, metrics och prior_applications fick sammanlagt 37 källmatchade rättningar. osgeo_contact var redan likalydande. Filimport svarade opålitligt eller gav 524, så måltexterna sparades i redigeraren och återlästes efter sidladdning. 38 måltexter inklusive osgeo_contact verifierades. Deltan och hela lokala granskningsfiler finns i root-followup. msgfmt och l10n-lint gav 0 fel.
+
+OSGeoLive presentation: 26 rättningar av språk, produktnamn och logotypidentifierare återlästa i redigeraren. Hela presentationskatalogens 284 poster genomgångna. Deltat klarade msgfmt och l10n-lint utan fel. Stavnings- och terminologikontroll behöver fortsatt kontextbedömning för andra komponenter.
