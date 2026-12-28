@@ -26842,5 +26842,581 @@
     "readback": {
       "other": "Byter namn på ett index i databastabellen för modellen med ``model_name``. Exakt ett av ``old_name`` och ``old_fields`` kan anges. ``old_fields`` är ett itererbart objekt med strängar som ofta motsvarar fält i ``index_together`` (alternativ före Django 5.1)."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c23f212253b702c3b82f74c282e4075e:l:sv",
+    "source": {
+      "other": "Creates a :doc:`constraint </ref/models/constraints>` in the database table for the model with ``model_name``."
+    },
+    "old": {
+      "other": "Skapar en :doc:`constraint </ref/models/constraints>` i databastabellen för modellen med ``model_name``."
+    },
+    "readback": {
+      "other": "Skapar en :doc:`begränsning </ref/models/constraints>` i databastabellen för modellen med ``model_name``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:32d7a71f3c47624a8d09d025ba7b6b9c:l:sv",
+    "source": {
+      "other": "Alters the constraint named ``name`` of the model with ``model_name`` with the new ``constraint`` without affecting the database."
+    },
+    "old": {
+      "other": "Ändrar begränsningen med namnet ``name`` i modellen med ``model_name`` med den nya ``constraint`` utan att påverka databasen."
+    },
+    "readback": {
+      "other": "Ändrar begränsningen med namnet ``name`` i modellen med ``model_name`` till den nya ``constraint`` utan att påverka databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:88e3e60cb7213bc876a81bfb2b893b4f:l:sv",
+    "source": {
+      "other": "Allows running of arbitrary SQL on the database - useful for more advanced features of database backends that Django doesn't support directly."
+    },
+    "old": {
+      "other": "Gör det möjligt att köra godtycklig SQL på databasen - användbart för mer avancerade funktioner i databasbackends som Django inte stöder direkt."
+    },
+    "readback": {
+      "other": "Gör det möjligt att köra godtycklig SQL mot databasen. Det är användbart för mer avancerade funktioner i databasbakändar som Django inte stöder direkt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:77c0ed55f1b7024f72d6cd30c0e079fd:l:sv",
+    "source": {
+      "other": "``sql``, and ``reverse_sql`` if provided, should be strings of SQL to run on the database. On most database backends (all but PostgreSQL), Django will split the SQL into individual statements prior to executing them."
+    },
+    "old": {
+      "other": "``sql`` och, om det anges, ``reverse_sql`` ska vara SQL-strängar som körs mot databasen. I de flesta databasbakändar (alla utom PostgreSQL) delar Django upp SQL-koden i enskilda satser innan de körs."
+    },
+    "readback": {
+      "other": "``sql`` och, om det anges, ``reverse_sql`` ska vara SQL-strängar som körs mot databasen. För de flesta databasbakändar (alla utom PostgreSQL) delar Django upp SQL-koden i enskilda satser innan de körs."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fb035a321501af34ee52b46315d81203:l:sv",
+    "source": {
+      "other": "On PostgreSQL and SQLite, only use ``BEGIN`` or ``COMMIT`` in your SQL in :ref:`non-atomic migrations <non-atomic-migrations>`, to avoid breaking Django's transaction state."
+    },
+    "old": {
+      "other": "På PostgreSQL och SQLite, använd endast ``BEGIN`` eller ``COMMIT`` i din SQL i :ref:`non-atomic migrations <non-atomic-migrations>`, för att undvika att bryta Djangos transaktionsstatus."
+    },
+    "readback": {
+      "other": "På PostgreSQL och SQLite bör du bara använda ``BEGIN`` eller ``COMMIT`` i din SQL i :ref:`icke-atomära migreringar <non-atomic-migrations>` för att undvika att störa Djangos transaktionstillstånd."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:91e4a1592bb8c6884d20b0ec66c263d3:l:sv",
+    "source": {
+      "other": "You can also pass a list of strings or 2-tuples. The latter is used for passing queries and parameters in the same way as :ref:`cursor.execute() <executing-custom-sql>`. These three operations are equivalent::"
+    },
+    "old": {
+      "other": "Du kan också skicka en lista med strängar eller 2-tupler. Den senare används för att skicka frågor och parametrar på samma sätt som :ref:`cursor.execute() <executing-custom-sql>`. Dessa tre operationer är likvärdiga::"
+    },
+    "readback": {
+      "other": "Du kan också skicka en lista med strängar eller 2-tupler. Det senare används för att skicka frågor och parametrar på samma sätt som :ref:`cursor.execute() <executing-custom-sql>`. Dessa tre operationer är likvärdiga::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1f8f003a262b61d41a67444a6ef4b6a8:l:sv",
+    "source": {
+      "other": "The ``state_operations`` argument allows you to supply operations that are equivalent to the SQL in terms of project state. For example, if you are manually creating a column, you should pass in a list containing an ``AddField`` operation here so that the autodetector still has an up-to-date state of the model. If you don't, when you next run ``makemigrations``, it won't see any operation that adds that field and so will try to run it again. For example::"
+    },
+    "old": {
+      "other": "Med argumentet ``state_operations`` kan du ange operationer som motsvarar SQL-koden för projektets tillstånd. Om du exempelvis skapar en kolumn manuellt bör du ange en lista med en ``AddField``-operation här, så att automatiken fortfarande har ett aktuellt tillstånd för modellen. Annars ser den ingen operation som lägger till fältet nästa gång du kör ``makemigrations`` och försöker därför köra den igen. Till exempel::"
+    },
+    "readback": {
+      "other": "Med argumentet ``state_operations`` kan du ange operationer som motsvarar SQL-koden vad gäller projektets tillstånd. Om du exempelvis skapar en kolumn manuellt bör du ange en lista med en ``AddField``-operation här, så att den automatiska identifieringen fortfarande har ett aktuellt tillstånd för modellen. Annars ser den ingen operation som lägger till fältet nästa gång du kör ``makemigrations`` och försöker därför köra den igen. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1bcf3bff91a378ee1a3a5a1c93c2e7c8:l:sv",
+    "source": {
+      "other": "The optional ``hints`` argument will be passed as ``**hints`` to the :meth:`allow_migrate` method of database routers to assist them in making routing decisions. See :ref:`topics-db-multi-db-hints` for more details on database hints."
+    },
+    "old": {
+      "other": "Det valfria argumentet ``hints`` skickas som ``**hints`` till metoden :meth:`allow_migrate` i databasroutrar för att hjälpa dem att fatta routningsbeslut. Se :ref:`topics-db-multi-db-hints` för mer information om databastips."
+    },
+    "readback": {
+      "other": "Det valfria argumentet ``hints`` skickas som ``**hints`` till metoden :meth:`allow_migrate` i databasroutrar för att hjälpa dem att fatta routningsbeslut. Se :ref:`topics-db-multi-db-hints` för mer information om databastips."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a317b4e4eecc3843362e63e43db95962:l:sv",
+    "source": {
+      "other": "Runs custom Python code in a historical context. ``code`` (and ``reverse_code`` if supplied) should be callable objects that accept two arguments; the first is an instance of ``django.apps.registry.Apps`` containing historical models that match the operation's place in the project history, and the second is an instance of :class:`SchemaEditor <django.db.backends.base.schema.BaseDatabaseSchemaEditor>`."
+    },
+    "old": {
+      "other": "Kör anpassad Python-kod i ett historiskt sammanhang. ``code`` (och ``reverse_code`` om det anges) ska vara anropsbara objekt som tar två argument. Det första är en instans av ``django.apps.registry.Apps`` med historiska modeller som motsvarar operationens plats i projekthistoriken och det andra är en instans av :class:`SchemaEditor <django.db.backends.base.schema.BaseDatabaseSchemaEditor>`."
+    },
+    "readback": {
+      "other": "Kör anpassad Python-kod i ett historiskt sammanhang. ``code`` (och ``reverse_code`` om det anges) ska vara anropsbara objekt som tar två argument. Det första är en instans av ``django.apps.registry.Apps`` med historiska modeller som motsvarar operationens plats i projekthistoriken och det andra är en instans av :class:`SchemaEditor <django.db.backends.base.schema.BaseDatabaseSchemaEditor>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:716831061ec70fa2a72b3f0cf2244c0f:l:sv",
+    "source": {
+      "other": "Much like :class:`RunSQL`, ensure that if you change schema inside here you're either doing it outside the scope of the Django model system (e.g. triggers) or that you use :class:`SeparateDatabaseAndState` to add in operations that will reflect your changes to the model state - otherwise, the versioned ORM and the autodetector will stop working correctly."
+    },
+    "old": {
+      "other": "Precis som med :class:`RunSQL` måste schemaändringar här antingen göras utanför Djangos modellsystem (t.ex. utlösare) eller motsvaras av operationer i :class:`SeparateDatabaseAndState` som återspeglar ändringarna i modellens tillstånd. Annars slutar den versionerade ORM:en och automatiken att fungera korrekt."
+    },
+    "readback": {
+      "other": "Precis som med :class:`RunSQL` måste schemaändringar här antingen göras utanför Djangos modellsystem (t.ex. utlösare) eller motsvaras av operationer i :class:`SeparateDatabaseAndState` som återspeglar ändringarna i modellens tillstånd. Annars slutar den versionerade ORM:en och den automatiska identifieringen att fungera korrekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb3d8ee2ef294b2b0006eef0df162ced:l:sv",
+    "source": {
+      "other": "By default, ``RunPython`` will run its contents inside a transaction on databases that do not support DDL transactions (for example, MySQL and Oracle). This should be safe, but may cause a crash if you attempt to use the ``schema_editor`` provided on these backends; in this case, pass ``atomic=False`` to the ``RunPython`` operation."
+    },
+    "old": {
+      "other": "Som standard kör ``RunPython`` sitt innehåll i en transaktion i databaser som inte stöder DDL-transaktioner (till exempel MySQL och Oracle). Det bör vara säkert, men kan orsaka en krasch om du försöker använda den ``schema_editor`` som tillhandahålls i dessa bakändar. Ange då ``atomic=False`` för ``RunPython``-operationen."
+    },
+    "readback": {
+      "other": "Som standard kör ``RunPython`` sitt innehåll i en transaktion i databaser som inte stöder DDL-transaktioner (till exempel MySQL och Oracle). Det bör vara säkert, men kan orsaka en krasch om du försöker använda den ``schema_editor`` som tillhandahålls i dessa bakändar. Ange då ``atomic=False`` för ``RunPython``-operationen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e18759c9756b252edd269258335bae7d:l:sv",
+    "source": {
+      "other": "If the ``RunPython`` operation is part of a :ref:`non-atomic migration <non-atomic-migrations>`, the operation will only be executed in a transaction if ``atomic=True`` is passed to the ``RunPython`` operation."
+    },
+    "old": {
+      "other": "Om åtgärden ``RunPython`` är en del av en :ref:`non-atomic migration <non-atomic-migrations>`, kommer åtgärden endast att utföras i en transaktion om ``atomic=True`` skickas till åtgärden ``RunPython``."
+    },
+    "readback": {
+      "other": "Om operationen ``RunPython`` är en del av en :ref:`icke-atomär migrering <non-atomic-migrations>` körs den endast i en transaktion om ``atomic=True`` skickas till operationen ``RunPython``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c23ebb445e5dbcd71e213bd82f8278a6:l:sv",
+    "source": {
+      "other": "A highly specialized operation that lets you mix and match the database (schema-changing) and state (autodetector-powering) aspects of operations."
+    },
+    "old": {
+      "other": "En mycket specialiserad operation som låter dig kombinera operationernas databasdelar (schemaändringar) och tillståndsdelar (som används av automatiken)."
+    },
+    "readback": {
+      "other": "En mycket specialiserad operation som låter dig kombinera operationernas databasdelar (schemaändringar) och tillståndsdelar (som används vid automatisk identifiering)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6c333b9ef374dd445b8c5882f5ecd3d7:l:sv",
+    "source": {
+      "other": "If the actual state of the database and Django's view of the state get out of sync, this can break the migration framework, even leading to data loss. It's worth exercising caution and checking your database and state operations carefully. You can use :djadmin:`sqlmigrate` and :djadmin:`dbshell` to check your database operations. You can use :djadmin:`makemigrations`, especially with :option:`--dry-run<makemigrations --dry-run>`, to check your state operations."
+    },
+    "old": {
+      "other": "Om databasens faktiska tillstånd och Djangos syn på tillståndet inte är synkroniserade kan detta bryta migreringsramverket och till och med leda till dataförlust. Det är värt att vara försiktig och kontrollera dina databas- och tillståndsoperationer noggrant. Du kan använda :djadmin:`sqlmigrate` och :djadmin:`dbshell` för att kontrollera dina databasoperationer. Du kan använda :djadmin:`makemigrations`, särskilt med :option:`--dry-run<makemigrations --dry-run>`, för att kontrollera dina tillståndsoperationer."
+    },
+    "readback": {
+      "other": "Om databasens faktiska tillstånd och Djangos bild av tillståndet inte är synkroniserade kan det skada migreringsramverket och till och med leda till dataförlust. Var försiktig och kontrollera dina databas- och tillståndsoperationer noggrant. Du kan använda :djadmin:`sqlmigrate` och :djadmin:`dbshell` för att kontrollera dina databasoperationer. Du kan använda :djadmin:`makemigrations`, särskilt med :option:`--dry-run<makemigrations --dry-run>`, för att kontrollera dina tillståndsoperationer."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3e98c42cbf348a653d09d3d2f30eb51b:l:sv",
+    "source": {
+      "other": "Writing your own"
+    },
+    "old": {
+      "other": "Skriva din egen"
+    },
+    "readback": {
+      "other": "Skriva egna operationer"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:466dbf69d40dbdfa5fa199140399d1ad:l:sv",
+    "source": {
+      "other": "You can take this template and work from it, though we suggest looking at the built-in Django operations in ``django.db.migrations.operations`` - they cover a lot of the example usage of semi-internal aspects of the migration framework like ``ProjectState`` and the patterns used to get historical models, as well as ``ModelState`` and the patterns used to mutate historical models in ``state_forwards()``."
+    },
+    "old": {
+      "other": "Du kan ta den här mallen och arbeta utifrån den, men vi föreslår att du tittar på de inbyggda Django-operationerna i ``django.db.migrations.operations`` - de täcker mycket av exempelanvändningen av semi-interna aspekter av migreringsramen som ``ProjectState`` och de mönster som används för att få historiska modeller, liksom ``ModelState`` och de mönster som används för att mutera historiska modeller i ``state_forwards()``."
+    },
+    "readback": {
+      "other": "Du kan utgå från den här mallen, men vi föreslår att du tittar på Djangos inbyggda operationer i ``django.db.migrations.operations``. De ger många exempel på hur halvinterna delar av migreringsramverket används, till exempel ``ProjectState`` och de mönster som används för att hämta historiska modeller, samt ``ModelState`` och de mönster som används för att ändra historiska modeller i ``state_forwards()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:17d810ff70e6e1977eca1851f577c46e:l:sv",
+    "source": {
+      "other": "``database_forwards`` and ``database_backwards`` both get two states passed to them; these represent the difference the ``state_forwards`` method would have applied, but are given to you for convenience and speed reasons."
+    },
+    "old": {
+      "other": "``database_forwards`` och ``database_backwards`` får båda två tillstånd skickade till sig; dessa representerar skillnaden som ``state_forwards``-metoden skulle ha tillämpat, men ges till dig av bekvämlighets- och hastighetsskäl."
+    },
+    "readback": {
+      "other": "Både ``database_forwards`` och ``database_backwards`` får två tillstånd. De representerar skillnaden som metoden ``state_forwards`` skulle ha tillämpat, men skickas med för enkelhetens och hastighetens skull."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:40bd25fe06ca465382cf84288946aff4:l:sv",
+    "source": {
+      "other": "``to_state`` in the database_backwards method is the *older* state; that is, the one that will be the current state once the migration has finished reversing."
+    },
+    "old": {
+      "other": "``to_state`` i metoden database_backwards är det *äldre* tillståndet, alltså det som blir aktuellt när migreringen har återställts."
+    },
+    "readback": {
+      "other": "``to_state`` i metoden database_backwards är det *äldre* tillståndet, alltså det som blir aktuellt när migreringen har återställts."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e7fb1c0d3351106fc56a756910d8f644:l:sv",
+    "source": {
+      "other": "For performance reasons, the :class:`~django.db.models.Field` instances in ``ModelState.fields`` are reused across migrations. You must never change the attributes on these instances. If you need to mutate a field in ``state_forwards()``, you must remove the old instance from ``ModelState.fields`` and add a new instance in its place. The same is true for the :class:`~django.db.models.Manager` instances in ``ModelState.managers``."
+    },
+    "old": {
+      "other": "Av prestandaskäl återanvänds :class:`~django.db.models.Field`-instanser i ``ModelState.fields`` över migreringar. Du får aldrig ändra attributen på dessa instanser. Om du behöver mutera ett fält i ``state_forwards()`` måste du ta bort den gamla instansen från ``ModelState.fields`` och lägga till en ny instans i dess ställe. Detsamma gäller för :class:`~django.db.models.Manager`-instanser i ``ModelState.managers``."
+    },
+    "readback": {
+      "other": "Av prestandaskäl återanvänds :class:`~django.db.models.Field`-instanser i ``ModelState.fields`` mellan migreringar. Du får aldrig ändra attributen på dessa instanser. Om du behöver ändra ett fält i ``state_forwards()`` måste du ta bort den gamla instansen från ``ModelState.fields`` och lägga till en ny i dess ställe. Detsamma gäller :class:`~django.db.models.Manager`-instanserna i ``ModelState.managers``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38e7112068c310b708c2ac527c84d32e:l:sv",
+    "source": {
+      "other": "Django provides a ``DoesNotExist`` exception as an attribute of each model class to identify the class of object that could not be found, allowing you to catch exceptions for a particular model class. The exception is a subclass of :exc:`django.core.exceptions.ObjectDoesNotExist`."
+    },
+    "old": {
+      "other": "Django tillhandahåller ett ``DoesNotExist``-undantag som ett attribut för varje modellklass för att identifiera klassen av objekt som inte kunde hittas, så att du kan fånga undantag för en viss modellklass. Undantaget är en subklass av :exc:`django.core.exceptions.ObjectDoesNotExist`."
+    },
+    "readback": {
+      "other": "Django tillhandahåller ett ``DoesNotExist``-undantag som attribut för varje modellklass för att identifiera vilken objektklass som inte kunde hittas. Därmed kan du fånga undantag för en viss modellklass. Undantaget är en underklass till :exc:`django.core.exceptions.ObjectDoesNotExist`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:55d05e22f85f1533939928014cb8e7e9:l:sv",
+    "source": {
+      "other": "Django provides a ``MultipleObjectsReturned`` exception as an attribute of each model class to identify the class of object for which multiple objects were found, allowing you to catch exceptions for a particular model class. The exception is a subclass of :exc:`django.core.exceptions.MultipleObjectsReturned`."
+    },
+    "old": {
+      "other": "Django tillhandahåller ett ``MultipleObjectsReturned`` undantag som ett attribut för varje modellklass för att identifiera objektklassen för vilken flera objekt hittades, så att du kan fånga undantag för en viss modellklass. Undantaget är en underklass av :exc:`django.core.exceptions.MultipleObjectsReturned`."
+    },
+    "readback": {
+      "other": "Django tillhandahåller ett ``MultipleObjectsReturned``-undantag som attribut för varje modellklass för att identifiera vilken objektklass som hade flera träffar. Därmed kan du fånga undantag för en viss modellklass. Undantaget är en underklass till :exc:`django.core.exceptions.MultipleObjectsReturned`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d68537bc132e49ad5a7f349fb362c730:l:sv",
+    "source": {
+      "other": "Django provides a ``NotUpdated`` exception as an attribute of each model class to identify the class of object that could not be updated, allowing you to catch exceptions for a particular model class. The exception is a subclass of :exc:`django.core.exceptions.ObjectNotUpdated` and inherits from :exc:`django.db.DatabaseError` for backward compatibility reasons."
+    },
+    "old": {
+      "other": "Django tillhandahåller ett undantag ``NotUpdated`` som attribut för varje modellklass för att identifiera klassen för ett objekt som inte kunde uppdateras, så att du kan fånga undantag för en viss modellklass. Undantaget är en underklass till :exc:`django.core.exceptions.ObjectNotUpdated` och ärver från :exc:`django.db.DatabaseError` av kompatibilitetsskäl."
+    },
+    "readback": {
+      "other": "Django tillhandahåller ett undantag ``NotUpdated`` som attribut för varje modellklass för att identifiera klassen för ett objekt som inte kunde uppdateras, så att du kan fånga undantag för en viss modellklass. Undantaget är en underklass till :exc:`django.core.exceptions.ObjectNotUpdated` och ärver från :exc:`django.db.DatabaseError` av bakåtkompatibilitetsskäl."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45081324ffe45fca06e2406f47be2113:l:sv",
+    "source": {
+      "other": "Each non-abstract :class:`~django.db.models.Model` class must have a :class:`~django.db.models.Manager` instance added to it. Django ensures that in your model class you have  at least a default ``Manager`` specified. If you don't add your own ``Manager``, Django will add an attribute ``objects`` containing default :class:`~django.db.models.Manager` instance. If you add your own :class:`~django.db.models.Manager` instance attribute, the default one does not appear. Consider the following example::"
+    },
+    "old": {
+      "other": "Varje icke-abstrakt :class:`~django.db.models.Model`-klass måste ha en :class:`~django.db.models.Manager`-instans tillagd till sig. Django säkerställer att du i din modellklass har minst en standard ``Manager`` specificerad. Om du inte lägger till din egen ``Manager`` kommer Django att lägga till ett attribut ``objects`` som innehåller standard :class:`~django.db.models.Manager`-instansen. Om du lägger till ditt eget :class:`~django.db.models.Manager`-instansattribut visas inte standardinstansen. Tänk på följande exempel::"
+    },
+    "readback": {
+      "other": "Varje icke-abstrakt :class:`~django.db.models.Model`-klass måste ha en :class:`~django.db.models.Manager`-instans. Django ser till att minst en standardinstans av ``Manager`` anges i modellklassen. Om du inte lägger till en egen ``Manager`` lägger Django till attributet ``objects`` med en standardinstans av :class:`~django.db.models.Manager`. Om du lägger till ett eget instansattribut av typen :class:`~django.db.models.Manager` läggs standardinstansen inte till. Betrakta följande exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d6762303675937a67771e7a5cad14522:l:sv",
+    "source": {
+      "other": "If we wanted to change our previous query to get the discount based on how long the ``Client`` has been with us, we could do so using lookups:"
+    },
+    "old": {
+      "other": "Om vi ville ändra vår tidigare fråga för att få rabatten baserat på hur länge ``Client`` har varit hos oss, kan vi göra det med hjälp av uppslagningar:"
+    },
+    "readback": {
+      "other": "Om vi ville ändra vår tidigare fråga så att rabatten beror på hur länge ``Client`` har varit kund skulle vi kunna använda uppslagningar:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2ddf6270773b8790d78ab124f2f80a98:l:sv",
+    "source": {
+      "other": "Conditional expressions can be used in annotations, aggregations, filters, lookups, and updates. They can also be combined and nested with other expressions. This allows you to make powerful conditional queries."
+    },
+    "old": {
+      "other": "Villkorliga uttryck kan användas i annoteringar, aggregeringar, filter, uppslagningar och uppdateringar. De kan också kombineras och nästlas med andra uttryck. Detta gör att du kan skapa kraftfulla villkorliga frågor."
+    },
+    "readback": {
+      "other": "Villkorliga uttryck kan användas i annoteringar, aggregeringar, filter, uppslagningar och uppdateringar. De kan också kombineras och nästlas med andra uttryck. Det gör att du kan skapa kraftfulla villkorliga frågor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:92f6408ab5d0f8a9d0e6813a13d6f65b:l:sv",
+    "source": {
+      "other": "Constraints are defined in ``django.db.models.constraints``, but for convenience they're imported into :mod:`django.db.models`. The standard convention is to use ``from django.db import models`` and refer to the constraints as ``models.<Foo>Constraint``."
+    },
+    "old": {
+      "other": "Begränsningar definieras i ``django.db.models.constraints``, men för enkelhetens skull importeras de till :mod:`django.db.models`. Standardkonventionen är att använda ``from django.db import models`` och hänvisa till begränsningarna som ``models.<Foo>Constraint``."
+    },
+    "readback": {
+      "other": "Begränsningar definieras i ``django.db.models.constraints``, men för enkelhetens skull importeras de till :mod:`django.db.models`. Enligt vedertagen praxis använder du ``from django.db import models`` och hänvisar till begränsningarna som ``models.<Foo>Constraint``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:854c73754d3b12fccfd01ad440d52469:l:sv",
+    "source": {
+      "other": "You must always specify a unique name for the constraint. As such, you cannot normally specify a constraint on an abstract base class, since the :attr:`Meta.constraints <django.db.models.Options.constraints>` option is inherited by subclasses, with exactly the same values for the attributes (including ``name``) each time. To work around name collisions, part of the name may contain ``'%(app_label)s'`` and ``'%(class)s'``, which are replaced, respectively, by the lowercased app label and class name of the concrete model. For example::"
+    },
+    "old": {
+      "other": "Du måste alltid ange ett unikt namn för begränsningen. Därför kan du normalt inte ange en begränsning i en abstrakt basklass, eftersom alternativet :attr:`Meta.constraints <django.db.models.Options.constraints>` ärvs av underklasser med exakt samma värden för attributen (inklusive ``name``) varje gång. För att undvika namnkollisioner kan en del av namnet innehålla ``'%(app_label)s'`` och ``'%(class)s'``, som ersätts med den konkreta modellens appetikett respektive klassnamn i gemener. Till exempel::"
+    },
+    "readback": {
+      "other": "Du måste alltid ange ett unikt namn för begränsningen. Därför kan du normalt inte ange en begränsning i en abstrakt basklass, eftersom alternativet :attr:`Meta.constraints <django.db.models.Options.constraints>` ärvs av underklasser med exakt samma värden för attributen (inklusive ``name``) varje gång. För att undvika namnkollisioner kan en del av namnet innehålla ``'%(app_label)s'`` och ``'%(class)s'``, som ersätts med den konkreta modellens appetikett respektive klassnamn i gemener. Till exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bfab66dc7b2b38477d3883c4ecee199c:l:sv",
+    "source": {
+      "other": "Validates that the constraint, defined on ``model``, is respected on the ``instance``. This will do a query on the database to ensure that the constraint is respected. If fields in the ``exclude`` list are needed to validate the constraint, the constraint is ignored."
+    },
+    "old": {
+      "other": "Validerar att begränsningen, som definierats i ``model``, respekteras i ``instance``. Detta innebär att en databasfråga görs för att säkerställa att begränsningen respekteras. Om fält i listan ``exclude`` behövs för att validera begränsningen ignoreras begränsningen."
+    },
+    "readback": {
+      "other": "Validerar att den begränsning som definierats i ``model`` uppfylls för ``instance``. En databasfråga görs för att säkerställa att begränsningen uppfylls. Om fält i listan ``exclude`` behövs för att validera begränsningen ignoreras den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9712579f4e88a4f8a1d05cc6b8125c44:l:sv",
+    "source": {
+      "other": "Raise a ``ValidationError`` if the constraint is violated."
+    },
+    "old": {
+      "other": "Ger upphov till ett ``ValidationError`` om begränsningen inte uppfylls."
+    },
+    "readback": {
+      "other": "Utlöser ett ``ValidationError`` om begränsningen inte uppfylls."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f25d979d124f370e3c1d7290828cf087:l:sv",
+    "source": {
+      "other": "A :class:`Q` object or boolean :class:`~django.db.models.Expression` that specifies the conditional check you want the constraint to enforce."
+    },
+    "old": {
+      "other": "Ett :class:`Q`-objekt eller boolean :class:`~django.db.models.Expression` som anger den villkorliga kontroll som du vill att begränsningen ska genomdriva."
+    },
+    "readback": {
+      "other": "Ett :class:`Q`-objekt eller ett booleskt :class:`~django.db.models.Expression` som anger den villkorliga kontroll som begränsningen ska upprätthålla."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c7ae4e82fa883919dd9339bba2e0d03f:l:sv",
+    "source": {
+      "other": "In this documentation, the term \"unique constraint\" is used for both cases to mean a uniqueness guarantee enforced by the database."
+    },
+    "old": {
+      "other": "I denna dokumentation används termen ”unik begränsning” för båda fallen och betyder en garanti för unikhet som verkställs av databasen."
+    },
+    "readback": {
+      "other": "I denna dokumentation används termen ”unik begränsning” i båda fallen för att beteckna en garanti för unikhet som databasen upprätthåller."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c93744c30b9b5ef257e5760dfe2a92ad:l:sv",
+    "source": {
+      "other": "Positional argument ``*expressions`` allows creating functional unique constraints on expressions and database functions."
+    },
+    "old": {
+      "other": "Det positionella argumentet ``*expressions`` gör det möjligt att skapa funktionella unika begränsningar för uttryck och databasfunktioner."
+    },
+    "readback": {
+      "other": "Det positionella argumentet ``*expressions`` gör det möjligt att skapa funktionella unika begränsningar för uttryck och databasfunktioner."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b8d021124dc2afac91ad544c385340ee:l:sv",
+    "source": {
+      "other": "A list of field names that specifies the unique set of columns you want the constraint to enforce."
+    },
+    "old": {
+      "other": "En lista med fältnamn som anger den unika uppsättning kolumner som du vill att begränsningen ska genomdriva."
+    },
+    "readback": {
+      "other": "En lista med fältnamn som anger den uppsättning kolumner som begränsningen ska se till är unik."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cb31df526a22cdfb9aef349f80af2df:l:sv",
+    "source": {
+      "other": "Deferred unique constraints may lead to a `performance penalty <https://www.postgresql.org/docs/current/sql-createtable.html#id-1.9.3.85.9.4>`_."
+    },
+    "old": {
+      "other": "Uppskjutna unika begränsningar kan leda till en \"prestandaförlust\" <https://www.postgresql.org/docs/current/sql-createtable.html#id-1.9.3.85.9.4>`_."
+    },
+    "readback": {
+      "other": "Uppskjutna unika begränsningar kan leda till en `prestandaförlust <https://www.postgresql.org/docs/current/sql-createtable.html#id-1.9.3.85.9.4>`_."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:66b06abfc0007f69bd48d5ffbb00d042:l:sv",
+    "source": {
+      "other": "``opclasses``"
+    },
+    "old": {
+      "other": "``opklasser``"
+    },
+    "readback": {
+      "other": "``opclasses``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9aa896d53c12c314b2d036aa9632929e:l:sv",
+    "source": {
+      "other": "The names of the `PostgreSQL operator classes <https://www.postgresql.org/docs/current/indexes-opclass.html>`_ to use for this unique index. If you require a custom operator class, you must provide one for each field in the index."
+    },
+    "old": {
+      "other": "Namnen på `PostgreSQL-operatörsklasserna <https://www.postgresql.org/docs/current/indexes-opclass.html>`_ som ska användas för detta unika index. Om du behöver en anpassad operatörsklass måste du tillhandahålla en för varje fält i indexet."
+    },
+    "readback": {
+      "other": "Namnen på `PostgreSQLs operatörsklasser <https://www.postgresql.org/docs/current/indexes-opclass.html>`_ som ska användas för detta unika index. Om du behöver en anpassad operatörsklass måste du ange en för varje fält i indexet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1ad8cdfee037db370fe4408542df1a0c:l:sv",
+    "source": {
+      "other": "Defaults to :attr:`.BaseConstraint.violation_error_code`, when either :attr:`.UniqueConstraint.condition` is set or :attr:`.UniqueConstraint.fields` is not set."
+    },
+    "old": {
+      "other": "Standardvärdet är :attr:`.BaseConstraint.violation_error_code`, när antingen :attr:`.UniqueConstraint.condition` har angetts eller :attr:`.UniqueConstraint.fields` inte har angetts."
+    },
+    "readback": {
+      "other": "Standardvärdet är :attr:`.BaseConstraint.violation_error_code` när antingen :attr:`.UniqueConstraint.condition` har angetts eller :attr:`.UniqueConstraint.fields` inte har angetts."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f75f2ca3211b9f44871ca3512e4e974c:l:sv",
+    "source": {
+      "other": "Accepts a list of at least two field names or expressions and returns the first non-null value (note that an empty string is not considered a null value). Each argument must be of a similar type, so mixing text and numbers will result in a database error."
+    },
+    "old": {
+      "other": "Accepterar en lista med minst två fältnamn eller uttryck och returnerar det första värdet som inte är null (observera att en tom sträng inte betraktas som ett null-värde). Varje argument måste vara av samma typ, så om du blandar text och siffror kommer det att resultera i ett databasfel."
+    },
+    "readback": {
+      "other": "Tar emot en lista med minst två fältnamn eller uttryck och returnerar det första värdet som inte är null (observera att en tom sträng inte betraktas som ett nullvärde). Argumenten måste vara av liknande typ, så om du blandar text och tal uppstår ett databasfel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6f48b6f9e0437c5b7ee108bee027d723:l:sv",
+    "source": {
+      "other": "For example, to filter case-insensitively in SQLite:"
+    },
+    "old": {
+      "other": "Till exempel: för att filtrera utan hänsyn till skiftfall i SQLite:"
+    },
+    "readback": {
+      "other": "Till exempel för att filtrera utan hänsyn till skiftläge i SQLite"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:376354fb16b3f1a9d3f4faf38e130af5:l:sv",
+    "source": {
+      "other": "The PostgreSQL behavior can be emulated using ``Coalesce`` if you know a sensible minimum value to provide as a default."
+    },
+    "old": {
+      "other": "PostgreSQL-beteendet kan emuleras med hjälp av ``Coalesce`` om du känner till ett förnuftigt minimivärde att tillhandahålla som standard."
+    },
+    "readback": {
+      "other": "PostgreSQLs beteende kan emuleras med hjälp av ``Coalesce`` om du känner till ett lämpligt minimivärde att ange som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:51b71e552cc024b13d560e63dc9dd0de:l:sv",
+    "source": {
+      "other": "The PostgreSQL behavior can be emulated using ``Coalesce`` if you know a sensible maximum value to provide as a default."
+    },
+    "old": {
+      "other": "PostgreSQL-beteendet kan emuleras med hjälp av ``Coalesce`` om du känner till ett förnuftigt maximalt värde att tillhandahålla som standard."
+    },
+    "readback": {
+      "other": "PostgreSQLs beteende kan emuleras med hjälp av ``Coalesce`` om du känner till ett lämpligt maximivärde att ange som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1d90ce6d600bfd446919993bfad18c96:l:sv",
+    "source": {
+      "other": "Takes an ``expression`` representing a ``DateField``, ``DateTimeField``, ``TimeField``, or ``DurationField`` and a ``lookup_name``, and returns the part of the date referenced by ``lookup_name`` as an ``IntegerField``. Django usually uses the databases' extract function, so you may use any ``lookup_name`` that your database supports. A ``tzinfo`` subclass, usually provided by :mod:`zoneinfo`, can be passed to extract a value in a specific timezone."
+    },
+    "old": {
+      "other": "Tar emot ett ``expression`` som representerar ett ``DateField``, ``DateTimeField``, ``TimeField`` eller ``DurationField`` och ett ``lookup_name`` och returnerar den del av datumet som ``lookup_name`` anger som ett ``IntegerField``. Django använder vanligtvis databasens extraheringsfunktion, så du kan använda valfritt ``lookup_name`` som databasen stöder. En underklass till ``tzinfo``, som vanligtvis tillhandahålls av :mod:`zoneinfo`, kan anges för att extrahera ett värde i en viss tidszon."
+    },
+    "readback": {
+      "other": "Tar emot ett ``expression`` som representerar ett ``DateField``, ``DateTimeField``, ``TimeField`` eller ``DurationField`` och ett ``lookup_name`` och returnerar den del av datumet som ``lookup_name`` anger som ett ``IntegerField``. Django använder vanligtvis databasens extraheringsfunktion, så du kan använda valfritt ``lookup_name`` som databasen stöder. En underklass till ``tzinfo``, som vanligtvis tillhandahålls av :mod:`zoneinfo`, kan anges för att extrahera ett värde i en viss tidszon."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:39c0b133ebe8b4c50a7f0da8abf735e4:l:sv",
+    "source": {
+      "other": "If a different timezone like ``Australia/Melbourne`` is active in Django, then the datetime is converted to the timezone before the value is extracted. The timezone offset for Melbourne in the example date above is +10:00. The values returned when this timezone is active will be the same as above except for:"
+    },
+    "old": {
+      "other": "Om en annan tidszon som ``Australia/Melbourne`` är aktiv i Django, konverteras datatiden till tidszonen innan värdet extraheras. Tidszonsförskjutningen för Melbourne i exempeldatumet ovan är +10:00. De värden som returneras när denna tidszon är aktiv kommer att vara desamma som ovan med undantag för:"
+    },
+    "readback": {
+      "other": "Om en annan tidszon, som ``Australia/Melbourne``, är aktiv i Django konverteras datumet och tiden till den tidszonen innan värdet extraheras. Tidszonsförskjutningen för Melbourne i exempeldatumet ovan är +10:00. De värden som returneras när denna tidszon är aktiv är desamma som ovan med undantag för:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e12e5c0177d98395b64a2e449239a401:l:sv",
+    "source": {
+      "other": "The ``week_day`` ``lookup_type`` is calculated differently from most databases and from Python's standard functions. This function will return ``1`` for Sunday, ``2`` for Monday, through ``7`` for Saturday."
+    },
+    "old": {
+      "other": "``week_day`` ``lookup_type`` beräknas på ett annat sätt än i de flesta databaser och i Pythons standardfunktioner. Denna funktion returnerar ``1`` för söndag, ``2`` för måndag, till ``7`` för lördag."
+    },
+    "readback": {
+      "other": "``week_day`` ``lookup_type`` beräknas på ett annat sätt än i de flesta databaser och i Pythons standardfunktioner. Funktionen returnerar ``1`` för söndag, ``2`` för måndag och så vidare till ``7`` för lördag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d7801f041491773291aa7c6200df4c3a:l:sv",
+    "source": {
+      "other": "The ``week`` ``lookup_type`` is calculated based on `ISO-8601 <https://en.wikipedia.org/wiki/ISO-8601>`_, i.e., a week starts on a Monday. The first week of a year is the one that contains the year's first Thursday, i.e. the first week has the majority (four or more) of its days in the year. The value returned is in the range 1 to 52 or 53."
+    },
+    "old": {
+      "other": "``lookup_type`` ``week`` beräknas enligt `ISO-8601 <https://en.wikipedia.org/wiki/ISO-8601>`_, dvs. en vecka börjar på en måndag. Den första veckan i ett år är den som innehåller årets första torsdag, dvs. den första veckan har majoriteten (fyra eller fler) av sina dagar under året. Det returnerade värdet ligger i intervallet 1 till 52 eller 53."
+    },
+    "readback": {
+      "other": "``lookup_type`` ``week`` beräknas enligt `ISO-8601 <https://en.wikipedia.org/wiki/ISO-8601>`_, dvs. en vecka börjar på en måndag. Årets första vecka är den som innehåller årets första torsdag. Majoriteten av den första veckans dagar (fyra eller fler) infaller alltså under året. Det returnerade värdet ligger i intervallet 1 till 52 eller 53."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c007979c6223c2783adc4abb0118ff2:l:sv",
+    "source": {
+      "other": "Returns the ISO-8601 week day with day 1 being Monday and day 7 being Sunday."
+    },
+    "old": {
+      "other": "Returnerar ISO-8601-veckodagen där dag 1 är måndag och dag 7 är söndag."
+    },
+    "readback": {
+      "other": "Returnerar veckodagen enligt ISO-8601, där dag 1 är måndag och dag 7 är söndag."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3bbde6585c8e31dc525b1dd727b78610:l:sv",
+    "source": {
+      "other": "Since ``DateField``\\s don't have a time component, only ``Extract`` subclasses that deal with date-parts can be used with ``DateField``:"
+    },
+    "old": {
+      "other": "Eftersom ``DateField`` inte har någon tidskomponent, kan endast ``Extract`` subklasser som hanterar datumdelar användas med ``DateField``:"
+    },
+    "readback": {
+      "other": "Eftersom ``DateField`` inte har någon tidskomponent kan endast underklasser till ``Extract`` som hanterar datumdelar användas med ``DateField``:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:65d34199d2965a149c2c3a475c478d1c:l:sv",
+    "source": {
+      "other": "When :setting:`USE_TZ` is ``True`` then datetimes are stored in the database in UTC. If a different timezone is active in Django, the datetime is converted to that timezone before the value is extracted. The example below converts to the Melbourne timezone (UTC +10:00), which changes the day, weekday, and hour values that are returned:"
+    },
+    "old": {
+      "other": "När :setting:`USE_TZ` är ``True`` lagras datum och tider i databasen i UTC. Om en annan tidszon är aktiv i Django konverteras värdet till den tidszonen innan det extraheras. Exemplet nedan konverterar till tidszonen för Melbourne (UTC +10:00), vilket ändrar de värden för dag, veckodag och timme som returneras:"
+    },
+    "readback": {
+      "other": "När :setting:`USE_TZ` är ``True`` lagras datum och tider i databasen i UTC. Om en annan tidszon är aktiv i Django konverteras datumet och tiden till den tidszonen innan värdet extraheras. Exemplet nedan konverterar till tidszonen för Melbourne (UTC +10:00), vilket ändrar de värden för dag, veckodag och timme som returneras:"
+    }
   }
 ]
