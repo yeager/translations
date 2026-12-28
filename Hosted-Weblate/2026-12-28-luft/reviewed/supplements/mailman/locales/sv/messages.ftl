@@ -189,7 +189,7 @@ mailman-done-snoozed = Tillbaka { $when }
 mailman-done-approved = { $address } kan nå din inkorg
 mailman-done-screened-out = { $address } är blockerad
 mailman-unsubscribe-in-browser = Slutför avregistreringen i webbläsaren
-mailman-unsubscribed = Avprenumererade på e-post från { $sender }
+mailman-unsubscribed = Avregistrerad från e-post från { $sender }
 
 ## Reading
 

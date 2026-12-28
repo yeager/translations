@@ -75,7 +75,7 @@ home-security-updates-text = Uppdateringar hämtas i bakgrunden och börjar anv�
 home-security-secure-boot = Secure Boot förblir på
 home-security-secure-boot-text = Varje steg i uppstarten är signerat, från USB-minnet till skrivbordet, så det finns inget att stänga av i firmware.
 home-security-encryption = Krypterat från start
-home-security-encryption-text = Varje kontos filer är krypterade och öppnas med personens lösenord. Med ett TPM kan Luft också kontrollera hur datorn startade.
+home-security-encryption-text = Varje kontos filer är krypterade och öppnas med personens lösenord. Med ett TPM-chip kan Luft också kontrollera hur datorn startade.
 home-security-keyring = En nyckelring
 home-security-keyring-text = Lösenord, inloggningar, SSH-nycklar och GnuPG samlas på ett ställe och låses upp när du loggar in.
 
