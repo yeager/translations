@@ -195,3 +195,5 @@ Läs-API:t inventerades för samtliga 43 områden. Kör audit-babblebird.py föl
 Flatbeds 116 poster har jämförts rad för rad med engelskan. Bland annat förtydligades textigenkänningens språk och skanningsläget. Se qa/manual-review.tsv. Översättningarna är fortfarande lokala.
 
 Hefts 345 poster har jämförts med engelskan. Transkription skiljs nu från utskrift, och penna och verktygsfält har förtydligats. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Magpies 169 poster har jämförts rad för rad. Bland annat förtydligades spårupprepning och teckensnittsinställningar. Se qa/manual-review.tsv. Ändringarna är lokala.
