@@ -36046,5 +36046,329 @@
     "readback": {
       "other": "Returnerar den angivna texten med et-tecken, citattecken och vinkelparenteser kodade för användning i HTML. Indata konverteras först till en sträng och sedan tillämpas :func:`~django.utils.safestring.mark_safe` på resultatet."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:375600477b083a1c368c4cd1efd70b49:l:sv",
+    "source": {
+      "other": "For the case of building up small HTML fragments, this function is to be preferred over string interpolation using ``%`` or ``str.format()`` directly, because it applies escaping to all arguments - just like the template system applies escaping by default."
+    },
+    "old": {
+      "other": "För små HTML-fragment är den här funktionen att föredra framför direkt stränginterpolering med ``%`` eller ``str.format()``. Den escaper alla argument, precis som mallsystemet gör som standard."
+    },
+    "readback": {
+      "other": "För små HTML-fragment är den här funktionen att föredra framför direkt stränginterpolering med ``%`` eller ``str.format()``. Den escapar alla argument, precis som mallsystemet gör som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c9f16fb2edf81ae360b4851a52da5e10:l:sv",
+    "source": {
+      "other": "Note that although this function uses ``str.format()`` to do the interpolation, some of the formatting options provided by ``str.format()`` (e.g. number formatting) will not work, since all arguments are passed through :func:`conditional_escape` which (ultimately) calls :func:`~django.utils.encoding.force_str` on the values."
+    },
+    "old": {
+      "other": "Observera att även om denna funktion använder ``str.format()`` för att göra interpoleringen, kommer några av formateringsalternativen som tillhandahålls av ``str.format()`` (t.ex. nummerformatering) inte att fungera, eftersom alla argument skickas genom :func:`conditional_escape` som (i slutändan) anropar :func:`~django.utils.encoding.force_str` på värdena."
+    },
+    "readback": {
+      "other": "Observera att vissa formateringsalternativ i ``str.format()`` (t.ex. talformatering) inte fungerar här, trots att funktionen använder ``str.format()`` för interpoleringen. Alla argument passerar nämligen genom :func:`conditional_escape`, som till slut anropar :func:`~django.utils.encoding.force_str` på värdena."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8977522774f3810f186d5afaedc5d634:l:sv",
+    "source": {
+      "other": "For example, tuples can be used for positional arguments::"
+    },
+    "old": {
+      "other": "Tupler kan till exempel användas för positionella argument::"
+    },
+    "readback": {
+      "other": "Tupler kan till exempel användas för positionsargument::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ddbdfe47dda57f8e656040110fa256d:l:sv",
+    "source": {
+      "other": "This decorator defines the ``__html__()`` method on the decorated class by wrapping ``__str__()`` in :meth:`~django.utils.safestring.mark_safe`. Ensure the ``__str__()`` method does indeed return text that doesn't require HTML escaping."
+    },
+    "old": {
+      "other": "Denna dekorator definierar metoden ``__html__()`` på den dekorerade klassen genom att omsluta ``__str__()`` i :meth:`~django.utils.safestring.mark_safe`. Säkerställ att metoden ``__str__()`` verkligen returnerar text som inte kräver HTML-escape."
+    },
+    "readback": {
+      "other": "Den här dekoratorn definierar metoden ``__html__()`` på den dekorerade klassen genom att omsluta ``__str__()`` i :meth:`~django.utils.safestring.mark_safe`. Kontrollera att metoden ``__str__()`` verkligen returnerar text som inte kräver HTML-escapning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ea1463c3c0c3755bb2b3c162a6fd95a2:l:sv",
+    "source": {
+      "other": "Functions and classes for working with \"safe strings\": strings that can be displayed safely without further escaping in HTML. Marking something as a \"safe string\" means that the producer of the string has already turned characters that should not be interpreted by the HTML engine (e.g. '<') into the appropriate entities."
+    },
+    "old": {
+      "other": "Funktioner och klasser för att arbeta med ”säkra strängar”, som kan visas i HTML utan ytterligare escapning. En sträng markeras som säker när den som skapar den redan har ersatt tecken som HTML-motorn inte ska tolka, till exempel '<', med lämpliga teckenreferenser."
+    },
+    "readback": {
+      "other": "Funktioner och klasser för att arbeta med ”säkra strängar”, som kan visas i HTML utan ytterligare escapning. En sträng markeras som säker när den som skapar den redan har ersatt tecken som HTML-motorn inte ska tolka, till exempel '<', med lämpliga teckenreferenser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8392af80cdf7bff7cf37b9f3bfd289a6:l:sv",
+    "source": {
+      "other": "For building up fragments of HTML, you should normally be using :func:`django.utils.html.format_html` instead."
+    },
+    "old": {
+      "other": "För att bygga upp fragment av HTML bör du normalt använda :func:`django.utils.html.format_html` istället."
+    },
+    "readback": {
+      "other": "För att bygga upp HTML-fragment bör du normalt använda :func:`django.utils.html.format_html` i stället."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d4ebc225541e3944207e9b0f22535580:l:sv",
+    "source": {
+      "other": "Converts a string to a URL slug by:"
+    },
+    "old": {
+      "other": "Konverterar en sträng till en URL-slog genom:"
+    },
+    "readback": {
+      "other": "Konverterar en sträng till en URL-anpassad slug genom att"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d22bc4474731ca26fe229dd6c5bbba16:l:sv",
+    "source": {
+      "other": "Converting to ASCII if ``allow_unicode`` is ``False`` (the default)."
+    },
+    "old": {
+      "other": "Konverterar till ASCII om ``allow_unicode`` är ``False`` (standard)."
+    },
+    "readback": {
+      "other": "konvertera till ASCII om ``allow_unicode`` är ``False`` (standard),"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ea57c4d19dc60dbcbf758a8eda773ca8:l:sv",
+    "source": {
+      "other": "Converting to lowercase."
+    },
+    "old": {
+      "other": "Konvertering till gemener."
+    },
+    "readback": {
+      "other": "konvertera till gemener,"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a5094d91b4b621865733cbb4471bfe20:l:sv",
+    "source": {
+      "other": "Removing characters that aren't alphanumerics, underscores, hyphens, or whitespace."
+    },
+    "old": {
+      "other": "Ta bort tecken som inte är alfanumeriska, understreck, bindestreck eller blanksteg."
+    },
+    "readback": {
+      "other": "ta bort tecken som inte är alfanumeriska, understreck, bindestreck eller blanktecken,"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3076a75a8ea9280525eadedce4edc919:l:sv",
+    "source": {
+      "other": "Replacing any whitespace or repeated dashes with single dashes."
+    },
+    "old": {
+      "other": "Ersätter alla blanksteg eller upprepade streck med enkla streck."
+    },
+    "readback": {
+      "other": "ersätta blanktecken eller upprepade streck med enkla streck,"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9905009cbe235f46014bce44710b16d7:l:sv",
+    "source": {
+      "other": "Removing leading and trailing whitespace, dashes, and underscores."
+    },
+    "old": {
+      "other": "Ta bort inledande och avslutande blanksteg, bindestreck och understrykningstecken."
+    },
+    "readback": {
+      "other": "ta bort inledande och avslutande blanktecken, bindestreck och understreck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fd9994dc5b5e996654d7e744c4664772:l:sv",
+    "source": {
+      "other": "``offset`` is a :class:`datetime.timedelta` or an integer number of minutes. Use positive values for time zones east of UTC and negative values for west of UTC."
+    },
+    "old": {
+      "other": "``offset`` är en :class:`datetime.timedelta` eller ett heltal i minuter. Använd positiva värden för tidszoner öster om UTC och negativa värden för väster om UTC."
+    },
+    "readback": {
+      "other": "``offset`` är en :class:`datetime.timedelta` eller ett heltal som anger antalet minuter. Använd positiva värden för tidszoner öster om UTC och negativa för tidszoner väster om UTC."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d9c5512768e3ce561f5a555383df75d9:l:sv",
+    "source": {
+      "other": "For a complete discussion on the usage of the following see the :doc:`translation documentation </topics/i18n/translation>`."
+    },
+    "old": {
+      "other": "För en fullständig diskussion om användningen av följande, se :doc:`Översättningsdokumentation </topics/i18n/translation>`."
+    },
+    "readback": {
+      "other": "En utförlig beskrivning av hur följande funktioner används finns i :doc:`dokumentationen om översättning </topics/i18n/translation>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:05db4284e68ba5d38aa330e6b5c5789b:l:sv",
+    "source": {
+      "other": "Marks strings for translation but doesn't translate them now. This can be used to store strings in global variables that should stay in the base language (because they might be used externally) and will be translated later."
+    },
+    "old": {
+      "other": "Markerar strängar för översättning men översätter dem inte nu. Detta kan användas för att lagra strängar i globala variabler som bör förbli på basspråket (eftersom de kan användas externt) och som kommer att översättas senare."
+    },
+    "readback": {
+      "other": "Markerar strängar för översättning utan att översätta dem direkt. Det kan användas för att lagra strängar i globala variabler som ska förbli på basspråket, eftersom de kan användas externt, och översättas senare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5be377301ee36beb84cbe662512a562f:l:sv",
+    "source": {
+      "other": "A Python context manager that uses :func:`django.utils.translation.activate` to fetch the translation object for a given language, activates it as the translation object for the current thread and reactivates the previous active language on exit. Optionally, it can deactivate the temporary translation on exit with :func:`django.utils.translation.deactivate` if the ``deactivate`` argument is ``True``. If you pass ``None`` as the language argument, a ``NullTranslations()`` instance is activated within the context."
+    },
+    "old": {
+      "other": "En Python-kontexthanterare som använder :func:`django.utils.translation.activate` för att hämta översättningsobjektet för ett visst språk, aktiverar det som översättningsobjekt för den aktuella tråden och återaktiverar det tidigare aktiva språket vid avslut. Eventuellt kan den avaktivera den tillfälliga översättningen vid avslut med :func:`django.utils.translation.deactivate` om argumentet ``deactivate`` är ``True``. Om du skickar ``None`` som språkargument aktiveras en ``NullTranslations()``-instans inom kontexten."
+    },
+    "readback": {
+      "other": "En Python-kontexthanterare som använder :func:`django.utils.translation.activate` för att hämta översättningsobjektet för ett visst språk, aktiverar det för den aktuella tråden och återaktiverar det tidigare aktiva språket när kontexten lämnas. Om argumentet ``deactivate`` är ``True`` kan den tillfälliga översättningen i stället avaktiveras vid avslut med :func:`django.utils.translation.deactivate`. Om du anger ``None`` som språkargument aktiveras en ``NullTranslations()``-instans i kontexten."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4782879e2cceff491ad90d91c999e33d:l:sv",
+    "source": {
+      "other": "Analyzes the request to find what language the user wants the system to show. Only languages listed in settings.LANGUAGES are taken into account. If the user requests a sublanguage where we have a main language, we send out the main language."
+    },
+    "old": {
+      "other": "Analyserar begäran för att avgöra vilket språk användaren vill att systemet ska visa. Bara språk i settings.LANGUAGES beaktas. Om användaren begär en språkvariant vars huvudspråk finns tillgängligt används huvudspråket."
+    },
+    "readback": {
+      "other": "Analyserar begäran för att avgöra vilket språk användaren vill att systemet ska visa. Bara språk som anges i settings.LANGUAGES beaktas. Om användaren begär en språkvariant vars huvudspråk finns tillgängligt returneras huvudspråket."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cabe4dadb6e8d1d09e8924e5a6830042:l:sv",
+    "source": {
+      "other": "You can also use a class with a ``__call__()`` method for more complex or configurable validators. :class:`RegexValidator`, for example, uses this technique. If a class-based validator is used in the :attr:`~django.db.models.Field.validators` model field option, you should make sure it is :ref:`serializable by the migration framework <migration-serializing>` by adding :ref:`deconstruct() <custom-deconstruct-method>` and ``__eq__()`` methods."
+    },
+    "old": {
+      "other": "Du kan också använda en klass med en ``__call__()``-metod för mer komplexa eller konfigurerbara validerare. :class:`RegexValidator`, till exempel, använder denna teknik. Om en klassbaserad validerare används i modellfältalternativet :attr:`~django.db.models.Field.validators` bör du se till att den är :ref:`serialiserbar av migreringsramverket <migration-serializing>` genom att lägga till :ref:`deconstruct() <custom-deconstruct-method>` och ``__eq__()``-metoder."
+    },
+    "readback": {
+      "other": "Du kan också använda en klass med en ``__call__()``-metod för mer komplexa eller konfigurerbara validerare. :class:`RegexValidator` använder till exempel den här tekniken. Om en klassbaserad validerare används i modellfältalternativet :attr:`~django.db.models.Field.validators` bör du se till att den är :ref:`serialiserbar av migreringsramverket <migration-serializing>` genom att lägga till metoderna :ref:`deconstruct() <custom-deconstruct-method>` och ``__eq__()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5ed94d7b03b7f5f21911b5b655d6a5ff:l:sv",
+    "source": {
+      "other": "If not ``None``, overrides :attr:`regex`. Can be a regular expression string or a pre-compiled regular expression."
+    },
+    "old": {
+      "other": "Om inte ``None``, åsidosätter :attr:`regex`. Kan vara en sträng med ett reguljärt uttryck eller ett förkompilerat reguljärt uttryck."
+    },
+    "readback": {
+      "other": "Om värdet inte är ``None`` åsidosätter det :attr:`regex`. Det kan vara en sträng med ett reguljärt uttryck eller ett förkompilerat reguljärt uttryck."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b303826681a544ae0880fe2421c4dd36:l:sv",
+    "source": {
+      "other": "If not ``None``, overrides :attr:`.message`."
+    },
+    "old": {
+      "other": "Om inte ``None``, åsidosätter :attr:`.message`."
+    },
+    "readback": {
+      "other": "Om värdet inte är ``None`` åsidosätter det :attr:`.message`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c9e5a6b706394c65ab840cfb355d2b19:l:sv",
+    "source": {
+      "other": "If not ``None``, overrides :attr:`code`."
+    },
+    "old": {
+      "other": "Om inte ``None``, åsidosätter :attr:`code`."
+    },
+    "readback": {
+      "other": "Om värdet inte är ``None`` åsidosätter det :attr:`code`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a6992729647aa605b772e093dd1010a9:l:sv",
+    "source": {
+      "other": "If not ``None``, overrides :attr:`inverse_match`."
+    },
+    "old": {
+      "other": "Om inte ``None``, åsidosätter :attr:`inverse_match`."
+    },
+    "readback": {
+      "other": "Om värdet inte är ``None`` åsidosätter det :attr:`inverse_match`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c571a182de78a1a7876a3b8ea3fec398:l:sv",
+    "source": {
+      "other": "If not ``None``, overrides :attr:`flags`. In that case, :attr:`regex` must be a regular expression string, or :exc:`TypeError` is raised."
+    },
+    "old": {
+      "other": "Om inte ``None``, åsidosätter :attr:`flags`. I så fall måste :attr:`regex` vara en sträng med ett reguljärt uttryck, annars uppstår :exc:`TypeError`."
+    },
+    "readback": {
+      "other": "Om värdet inte är ``None`` åsidosätter det :attr:`flags`. I så fall måste :attr:`regex` vara en sträng med ett reguljärt uttryck, annars utlöses :exc:`TypeError`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d9ad73a77b81ef8f70cd6e28a26c9632:l:sv",
+    "source": {
+      "other": "If not ``None``, overrides :attr:`allowlist`."
+    },
+    "old": {
+      "other": "Om inte ``None``, åsidosätter :attr:`allowlist`."
+    },
+    "readback": {
+      "other": "Om värdet inte är ``None`` åsidosätter det :attr:`allowlist`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fabdcfbeb4eed5e057974b9cf7e873b7:l:sv",
+    "source": {
+      "other": "Allowlist of email domains. By default, a regular expression (the ``domain_regex`` attribute) is used to validate whatever appears after the ``@`` sign. However, if that string appears in the ``allowlist``, this validation is bypassed. If not provided, the default ``allowlist`` is ``['localhost']``. Other domains that don't contain a dot won't pass validation, so you'd need to add them to the ``allowlist`` as necessary."
+    },
+    "old": {
+      "other": "Tillåtna e-postdomäner. Som standard valideras allt efter ``@`` med ett reguljärt uttryck i attributet ``domain_regex``. Om strängen finns i ``allowlist`` hoppas valideringen över. Standardvärdet är ``['localhost']``. Andra domäner utan punkt måste därför läggas till i ``allowlist`` vid behov."
+    },
+    "readback": {
+      "other": "Tillåtna e-postdomäner. Som standard valideras allt efter ``@`` med ett reguljärt uttryck i attributet ``domain_regex``. Om strängen finns i ``allowlist`` hoppas valideringen över. Standardvärdet för ``allowlist`` är ``['localhost']``. Andra domäner utan punkt måste därför läggas till vid behov."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1318c2bebe6837676c02b82f129fa48:l:sv",
+    "source": {
+      "other": "Loopback addresses and reserved IP spaces are considered valid. Literal IPv6 addresses (:rfc:`3986#section-3.2.2`) and Unicode domains are both supported."
+    },
+    "old": {
+      "other": "Loopback-adresser och reserverade IP-adressutrymmen betraktas som giltiga. Både IPv6-adresser i bokstavlig form (:rfc:`3986#section-3.2.2`) och Unicode-domäner stöds."
+    },
+    "readback": {
+      "other": "Loopback-adresser och reserverade IP-adressutrymmen betraktas som giltiga. Både IPv6-adresser i bokstavlig form (:rfc:`3986#section-3.2.2`) och Unicode-domäner stöds."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bd71e4b1cc193d42b18168bd52692718:l:sv",
+    "source": {
+      "other": "Values starting with ``file:///`` will not pass validation even when the ``file`` scheme is provided. Valid values must contain a host."
+    },
+    "old": {
+      "other": "Värden som börjar med ``file:///`` godkänns inte ens om schemat ``file`` anges. Giltiga värden måste innehålla en värd."
+    },
+    "readback": {
+      "other": "Värden som börjar med ``file:///`` godkänns inte ens om schemat ``file`` anges. Giltiga värden måste innehålla en värd."
+    }
   }
 ]
