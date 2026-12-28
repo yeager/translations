@@ -25,3 +25,5 @@ Schelf core (87 poster) och huvudkatalogen (210 poster) har också granskats. Ra
 Schelf Install (65 poster) och Pages (260 poster) har också granskats. Se work/schelf-install/ och work/schelf-pages/.
 
 Schelf Developer (272 poster) har också granskats. Se work/schelf-developer/.
+
+Schelf CLI har 289 manuellt granskade poster. Se work/schelf-cli/. Märkning för färg och fetstil har jämförts med källan.

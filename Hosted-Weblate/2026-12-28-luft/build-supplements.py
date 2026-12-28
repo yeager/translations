@@ -1,6 +1,6 @@
 from pathlib import Path
 from fluent.syntax import FluentParser,FluentSerializer,ast
-import json
+import json,re
 root=Path(__file__).resolve().parent
 parser=FluentParser(with_spans=True)
 serializer=FluentSerializer()
@@ -29,5 +29,5 @@ for slug,path in manifest.items():
   edits.append((e.span.start,e.span.end,serializer.serialize_entry(target).rstrip('\n')))
  for start,end,value in reversed(edits):original=original[:start]+value+original[end:]
  assert entries(original).keys()==en.keys()
- dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(original)
+ dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(re.sub(r"(?m)^[ \t]+$", "", original))
  print(slug,len(en),len(additions))
