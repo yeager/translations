@@ -101,10 +101,10 @@
       "other": "Called by ``Storage.open()``, this is the actual mechanism the storage class uses to open the file. This must return a ``File`` object, though in most cases, you'll want to return some subclass here that implements logic specific to the backend storage system. The :exc:`FileNotFoundError` exception should be raised when a file doesn't exist."
     },
     "old": {
-      "other": "Anropas av ``Storage.open()``, detta är den faktiska mekanism som lagringsklassen använder för att öppna filen. Detta måste returnera ett ``File``-objekt, men i de flesta fall vill du returnera någon underklass här som implementerar logik som är specifik för underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` bör utlösas när en fil inte finns."
+      "other": "Den här metoden anropas av ``Storage.open()`` och öppnar filen. Den måste returnera ett ``File``-objekt, men oftast vill du returnera en underklass som implementerar logik för det underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` ska utlösas när en fil saknas."
     },
     "readback": {
-      "other": "Anropas av ``Storage.open()``, detta är den faktiska mekanism som lagringsklassen använder för att öppna filen. Detta måste returnera ett ``File``-objekt, men i de flesta fall vill du returnera någon underklass här som implementerar logik som är specifik för underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` bör utlösas när en fil inte finns."
+      "other": "Den här mekanismen anropas av ``Storage.open()`` för att öppna filen. Den måste returnera ett ``File``-objekt, men oftast vill du returnera en underklass som implementerar logik för det underliggande lagringssystemet. Undantaget :exc:`FileNotFoundError` ska utlösas när en fil saknas."
     }
   },
   {
@@ -257,10 +257,10 @@
       "other": "In addition to the above methods, fields that deal with files have a few other special requirements which must be taken into account. The majority of the mechanics provided by ``FileField``, such as controlling database storage and retrieval, can remain unchanged, leaving subclasses to deal with the challenge of supporting a particular type of file."
     },
     "old": {
-      "other": "Förutom ovanstående metoder har fält som hanterar filer några andra speciella krav som måste beaktas. Det mesta av den funktionalitet som tillhandahålls av ``FileField``, till exempel styrning av databaslagring och hämtning, kan lämnas oförändrad, vilket gör att underklasser kan hantera utmaningen att stödja en viss typ av fil."
+      "other": "Utöver metoderna ovan har fält som hanterar filer några särskilda krav att ta hänsyn till. Det mesta av funktionaliteten i ``FileField``, till exempel lagring och hämtning i databasen, kan lämnas oförändrat. Underklasserna kan då koncentrera sig på stödet för en viss filtyp."
     },
     "readback": {
-      "other": "Förutom ovanstående metoder har fält som hanterar filer några andra speciella krav som måste beaktas. Det mesta av den funktionalitet som tillhandahålls av ``FileField``, till exempel styrning av databaslagring och hämtning, kan lämnas oförändrad, vilket gör att underklasser kan hantera utmaningen att stödja en viss typ av fil."
+      "other": "Utöver metoderna ovan har fält som hanterar filer några särskilda krav att ta hänsyn till. Det mesta av funktionaliteten i ``FileField``, till exempel lagring och hämtning i databasen, kan lämnas oförändrat. Underklasserna kan då koncentrera sig på stödet för en viss filtyp."
     }
   },
   {
@@ -281,7 +281,7 @@
       "other": "Cache file attributes wherever possible. Since files may be stored in remote storage systems, retrieving them may cost extra time, or even money, that isn't always necessary. Once a file is retrieved to obtain some data about its content, cache as much of that data as possible to reduce the number of times the file must be retrieved on subsequent calls for that information."
     },
     "old": {
-      "other": "Cacha filattribut när det går. Filer kan lagras i fjärrlagringssystem där hämtningen kan kosta både tid och pengar i onödan. När du har hämtat en fil för att få information om innehållet bör du cacha så mycket av informationen som möjligt för att minska antalet senare hämtningar."
+      "other": "Cachelagra filattribut när det går. Filer kan lagras i fjärrlagringssystem där hämtningen kan kosta både tid och pengar i onödan. När du har hämtat en fil för att få information om innehållet bör du cachelagra så mycket av informationen som möjligt för att minska antalet senare hämtningar."
     },
     "readback": {
       "other": "Cachelagra filattribut när det går. Filer kan lagras i fjärrlagringssystem där hämtningen kan kosta både tid och pengar i onödan. När du har hämtat en fil för att få information om innehållet bör du cachelagra så mycket av informationen som möjligt för att minska antalet senare hämtningar."
@@ -293,7 +293,7 @@
       "other": "The Django :djadmin:`shell` is an interactive Python environment that provides access to models and settings, making it useful for testing code, experimenting with queries, and interacting with application data."
     },
     "old": {
-      "other": "Django :djadmin:`shell` är en interaktiv Python-miljö som ger tillgång till modeller och inställningar, vilket gör den användbar för att testa kod, experimentera med frågor och interagera med appdata."
+      "other": "Djangos :djadmin:`shell` är en interaktiv Python-miljö som ger tillgång till modeller och inställningar, vilket gör den användbar för att testa kod, prova frågor och arbeta med programdata."
     },
     "readback": {
       "other": "Djangos :djadmin:`shell` är en interaktiv Python-miljö som ger tillgång till modeller och inställningar, vilket gör den användbar för att testa kod, prova frågor och arbeta med programdata."
@@ -305,7 +305,7 @@
       "other": "Customizing the :djadmin:`shell` command allows adding extra functionality or pre-loading specific modules. To do this, create a new management command that subclasses ``django.core.management.commands.shell.Command`` and overrides the existing ``shell`` management command. For more details, refer to the guide on :ref:`overriding commands <overriding-commands>`."
     },
     "old": {
-      "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till funktioner eller läsa in specifika moduler i förväg. Skapa ett nytt hanteringskommando som är en underklass till ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga hanteringskommandot ``shell``. Mer information finns i guiden :ref:`överlagring av kommandon <overriding-commands>`."
+      "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till funktioner eller läsa in specifika moduler i förväg. Skapa ett nytt administrationskommando som är en underklass till ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga administrationskommandot ``shell``. Mer information finns i guiden :ref:`åsidosätta kommandon <overriding-commands>`."
     },
     "readback": {
       "other": "Genom att anpassa kommandot :djadmin:`shell` kan du lägga till funktioner eller läsa in specifika moduler i förväg. Skapa ett nytt administrationskommando som är en underklass till ``django.core.management.commands.shell.Command`` och åsidosätter det befintliga administrationskommandot ``shell``. Mer information finns i guiden :ref:`åsidosätta kommandon <overriding-commands>`."
@@ -317,7 +317,7 @@
       "other": "Here's how to implement a custom template backend in order to use another template system. A template backend is a class that inherits ``django.template.backends.base.BaseEngine``. It must implement ``get_template()`` and optionally ``from_string()``. Here's an example for a fictional ``foobar`` template library::"
     },
     "old": {
-      "other": "Så här implementerar du en anpassad mallbakände för att använda ett annat mallsystem. En mallbakände är en klass som ärver från ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och kan även implementera ``from_string()``. Här är ett exempel för det fiktiva mallbiblioteket ``foobar``::"
+      "other": "Så här implementerar du en anpassad mallmotor för att använda ett annat mallsystem. En mallmotor är en klass som ärver från ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och kan även implementera ``from_string()``. Här är ett exempel för det fiktiva mallbiblioteket ``foobar``::"
     },
     "readback": {
       "other": "Så här implementerar du en anpassad mallmotor för att använda ett annat mallsystem. En mallmotor är en klass som ärver från ``django.template.backends.base.BaseEngine``. Den måste implementera ``get_template()`` och kan även implementera ``from_string()``. Här är ett exempel för det fiktiva mallbiblioteket ``foobar``::"
@@ -329,7 +329,7 @@
       "other": "The Django debug page has hooks to provide detailed information when a template error arises. Custom template engines can use these hooks to enhance the traceback information that appears to users. The following hooks are available:"
     },
     "old": {
-      "other": "Djangos felsökningssida har krokar som ger detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dem för att förbättra den stackspårning som visas för användarna. Följande krokar är tillgängliga:"
+      "other": "Djangos felsökningssida har anpassningspunkter som ger detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dem för att förbättra den stackspårning som visas för användarna. Följande anpassningspunkter är tillgängliga:"
     },
     "readback": {
       "other": "Djangos felsökningssida har anpassningspunkter som ger detaljerad information när ett mallfel uppstår. Anpassade mallmotorer kan använda dem för att förbättra den stackspårning som visas för användarna. Följande anpassningspunkter är tillgängliga:"
@@ -341,7 +341,7 @@
       "other": "The postmortem appears when :exc:`~django.template.TemplateDoesNotExist` is raised. It lists the template engines and loaders that were used when trying to find a given template. For example, if two Django engines are configured, the postmortem will appear like:"
     },
     "old": {
-      "other": "Efteranalysen visas när :exc:`~django.template.TemplateDoesNotExist` kastas. Den listar de mallmotorer och laddare som användes när en viss mall eftersöktes. Om två Django-motorer är konfigurerade kan efteranalysen till exempel se ut så här:"
+      "other": "Efteranalysen visas när :exc:`~django.template.TemplateDoesNotExist` kastas. Den listar de mallmotorer och laddare som användes när en viss mall söktes. Om två Django-motorer är konfigurerade kan efteranalysen till exempel se ut så här:"
     },
     "readback": {
       "other": "Efteranalysen visas när :exc:`~django.template.TemplateDoesNotExist` kastas. Den listar de mallmotorer och laddare som användes när en viss mall söktes. Om två Django-motorer är konfigurerade kan efteranalysen till exempel se ut så här:"
@@ -353,10 +353,154 @@
       "other": "Custom engines can populate the postmortem by passing the ``backend`` and ``tried`` arguments when raising :exc:`~django.template.TemplateDoesNotExist`. Backends that use the postmortem :ref:`should specify an origin <template-origin-api>` on the template object."
     },
     "old": {
-      "other": "Anpassade motorer kan fylla i informationen för efteranalysen genom att skicka argumenten ``backend`` och ``tried`` när de kastar :exc:`~django.template.TemplateDoesNotExist`. Bakänder som använder efteranalysen :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
+      "other": "Anpassade motorer kan fylla i informationen för efteranalysen genom att skicka argumenten ``backend`` och ``tried`` när de kastar :exc:`~django.template.TemplateDoesNotExist`. Mallmotorer som använder efteranalysen :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
     },
     "readback": {
       "other": "Anpassade motorer kan fylla i informationen för efteranalysen genom att skicka argumenten ``backend`` och ``tried`` när de kastar :exc:`~django.template.TemplateDoesNotExist`. Mallmotorer som använder efteranalysen :ref:`bör ange ett ursprung <template-origin-api>` på mallobjektet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:132a503e3ba66ff96abd03279061d62b:l:sv",
+    "source": {
+      "other": "``'template_name'``: The relative path to the template as passed into the template loading methods."
+    },
+    "old": {
+      "other": "``'template_name'``: Den relativa sökvägen till mallen som skickas till metoderna för laddning av mallar."
+    },
+    "readback": {
+      "other": "``'template_name'``: Den relativa sökvägen till mallen som skickas till metoderna för laddning av mallar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:58dc58d74a78fa74873405f56bf000f6:l:sv",
+    "source": {
+      "other": "``'loader_name'``: An optional string identifying the function or class used to load the template, e.g. ``django.template.loaders.filesystem.Loader``."
+    },
+    "old": {
+      "other": "``'loader_name'``: En valfri sträng som identifierar den funktion eller klass som används för att ladda mallen, till exempel ``django.template.loaders.filesystem.Loader``."
+    },
+    "readback": {
+      "other": "``'loader_name'``: En valfri sträng som identifierar den funktion eller klass som används för att ladda mallen, till exempel ``django.template.loaders.filesystem.Loader``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4e95caa8af1a696b55fc34a1ef9e7d6b:l:sv",
+    "source": {
+      "other": "Django's template language comes with a wide variety of :doc:`built-in tags and filters </ref/templates/builtins>` designed to address the presentation logic needs of your application. Nevertheless, you may find yourself needing functionality that is not covered by the core set of template primitives. You can extend the template engine by defining custom tags and filters using Python, and then make them available to your templates using the :ttag:`{% load %}<load>` tag."
+    },
+    "old": {
+      "other": "Djangos mallspråk har ett brett utbud av :doc:`inbyggda taggar och filter </ref/templates/builtins>` som är utformade för att tillgodose behoven av presentationslogik i ditt program. Ändå kan det hända att du behöver funktionalitet som inte täcks av kärnuppsättningen av mallprimitiver. Du kan utöka mallmotorn genom att definiera anpassade taggar och filter med Python och sedan göra dem tillgängliga för dina mallar med hjälp av taggen :ttag:`{% load %}<load>`."
+    },
+    "readback": {
+      "other": "Djangos mallspråk har ett brett utbud av :doc:`inbyggda taggar och filter </ref/templates/builtins>` som är utformade för att tillgodose behoven av presentationslogik i ditt program. Ändå kan det hända att du behöver funktionalitet som inte täcks av kärnuppsättningen av mallprimitiver. Du kan utöka mallmotorn genom att definiera anpassade taggar och filter med Python och sedan göra dem tillgängliga för dina mallar med hjälp av taggen :ttag:`{% load %}<load>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:12f64c2d311271f33b7f7fd81e94c942:l:sv",
+    "source": {
+      "other": "Alternatively, template tag modules can be registered through the ``'libraries'`` argument to :class:`~django.template.backends.django.DjangoTemplates`. This is useful if you want to use a different label from the template tag module name when loading template tags. It also enables you to register tags without installing an application."
+    },
+    "old": {
+      "other": "Alternativt kan malltaggmoduler registreras via argumentet ``'libraries'`` till :class:`~django.template.backends.django.DjangoTemplates`. Detta är användbart om du vill använda en annan etikett än namnet på malltaggmodulen när du laddar malltaggar. Det gör det också möjligt för dig att registrera taggar utan att installera en app."
+    },
+    "readback": {
+      "other": "Alternativt kan malltaggmoduler registreras via argumentet ``'libraries'`` till :class:`~django.template.backends.django.DjangoTemplates`. Detta är användbart om du vill använda en annan etikett än namnet på malltaggmodulen när du laddar malltaggar. Det gör det också möjligt för dig att registrera taggar utan att installera en app."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3296e88d8d781c8b9a870b357c5c46c2:l:sv",
+    "source": {
+      "other": "For a ton of examples, read the source code for Django's default filters and tags. They're in :source:`django/template/defaultfilters.py` and :source:`django/template/defaulttags.py`, respectively."
+    },
+    "old": {
+      "other": "För en mängd exempel kan du läsa källkoden för Djangos standardfilter och standardtaggar. De finns i :source:`django/template/defaultfilters.py` respektive :source:`django/template/defaulttags.py`."
+    },
+    "readback": {
+      "other": "För en mängd exempel kan du läsa källkoden för Djangos standardfilter och standardtaggar. De finns i :source:`django/template/defaultfilters.py` respektive :source:`django/template/defaulttags.py`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4459eca331ccb8383a120b4f6cc4d625:l:sv",
+    "source": {
+      "other": "To be a valid tag library, the module must contain a module-level variable named ``register`` that is a ``template.Library`` instance, in which all the tags and filters are registered. So, near the top of your module, put the following::"
+    },
+    "old": {
+      "other": "För att modulen ska vara ett giltigt taggbibliotek måste den innehålla en variabel på modulnivå med namnet ``register`` som är en instans av ``template.Library`` och där alla taggar och filter registreras. Lägg därför till följande nära början av modulen::"
+    },
+    "readback": {
+      "other": "För att modulen ska vara ett giltigt taggbibliotek måste den innehålla en variabel på modulnivå med namnet ``register`` som är en instans av ``template.Library`` och där alla taggar och filter registreras. Lägg därför till följande nära början av modulen::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4be026fa2f5c3b0a499b08d3548e1632:l:sv",
+    "source": {
+      "other": "And here's an example of how that filter would be used:"
+    },
+    "old": {
+      "other": "Och här är ett exempel på hur det här filtret skulle kunna användas:"
+    },
+    "readback": {
+      "other": "Och här är ett exempel på hur det här filtret skulle kunna användas:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:25c2e67e851a839c5ac00f650f6fa858:l:sv",
+    "source": {
+      "other": "You can use ``register.filter()`` as a decorator instead::"
+    },
+    "old": {
+      "other": "Du kan använda ``register.filter()`` som en dekorator i stället::"
+    },
+    "readback": {
+      "other": "Du kan använda ``register.filter()`` som en dekorator i stället::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:62b22baca531ccf50bad7453736bff8e:l:sv",
+    "source": {
+      "other": "This way, you'll be able to pass, say, an integer to this filter, and it won't cause an ``AttributeError`` (because integers don't have ``lower()`` methods)."
+    },
+    "old": {
+      "other": "På så sätt kan du skicka till exempel ett heltal till detta filter utan att det orsakar undantaget ``AttributeError`` (eftersom heltal inte har ``lower()``-metoder)."
+    },
+    "readback": {
+      "other": "På så sätt kan du skicka till exempel ett heltal till detta filter utan att det orsakar undantaget ``AttributeError`` (eftersom heltal inte har ``lower()``-metoder)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c00c732776cedb7569fc2dae71925052:l:sv",
+    "source": {
+      "other": "**Safe strings** are strings that have been marked safe from further escaping at output time. Any necessary escaping has already been done. They're commonly used for output that contains raw HTML that is intended to be interpreted as-is on the client side."
+    },
+    "old": {
+      "other": "**Säkra strängar** har markerats som skyddade från ytterligare escapning vid utmatning. All nödvändig escapning har redan gjorts. De används ofta för utdata som innehåller rå HTML som ska tolkas som den är på klientsidan."
+    },
+    "readback": {
+      "other": "**Säkra strängar** har markerats som skyddade från ytterligare escapning vid utmatning. All nödvändig escapning har redan gjorts. De används ofta för utdata som innehåller rå HTML som ska tolkas som den är på klientsidan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d3e99038a48f06e893dafa1e87d0e285:l:sv",
+    "source": {
+      "other": "Your filter does not introduce any HTML-unsafe characters (``<``, ``>``, ``'``, ``\"`` or ``&``) into the result that were not already present. In this case, you can let Django take care of all the auto-escaping handling for you. All you need to do is set the ``is_safe`` flag to ``True`` when you register your filter function, like so::"
+    },
+    "old": {
+      "other": "Ditt filter lägger inte till några tecken som är osäkra i HTML (``<``, ``>``, ``'``, ``\"`` eller ``&``) i resultatet som inte redan fanns. I det här fallet kan du låta Django ta hand om all hantering av automatisk escapning åt dig. Allt du behöver göra är att ställa in flaggan ``is_safe`` till ``True`` när du registrerar din filterfunktion, så här::"
+    },
+    "readback": {
+      "other": "Ditt filter lägger inte till några tecken som är osäkra i HTML (``<``, ``>``, ``'``, ``\"`` eller ``&``) i resultatet som inte redan fanns. I det här fallet kan du låta Django ta hand om all hantering av automatisk escapning åt dig. Allt du behöver göra är att ställa in flaggan ``is_safe`` till ``True`` när du registrerar din filterfunktion, så här::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:a0e9da56daeb6a06cab2b8cfdc8d0f35:l:sv",
+    "source": {
+      "other": "This flag tells Django that if a \"safe\" string is passed into your filter, the result will still be \"safe\" and if a non-safe string is passed in, Django will automatically escape it, if necessary."
+    },
+    "old": {
+      "other": "Flaggan anger för Django att resultatet förblir säkert om en säker sträng skickas till filtret. Om en osäker sträng skickas till filtret escaperar Django den automatiskt vid behov."
+    },
+    "readback": {
+      "other": "Flaggan anger för Django att resultatet förblir säkert om en säker sträng skickas till filtret. Om en osäker sträng skickas till filtret eskapar Django den automatiskt vid behov."
     }
   }
 ]
