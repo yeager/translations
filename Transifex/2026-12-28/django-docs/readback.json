@@ -37810,5 +37810,365 @@
     "readback": {
       "other": "Varningen som :class:`~django.core.signing.Signer` tidigare utfärdade vid en ogiltig avgränsare är nu ett ``ValueError``."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ffbb57c7429e194a5b3ff01b07e93b2:l:sv",
+    "source": {
+      "other": "Fixed crash of ``django.views.static.serve()`` with ``show_indexes`` enabled (:ticket:`26973`)."
+    },
+    "old": {
+      "other": "Fixad krasch av ``django.views.static.serve()`` med ``show_indexes`` aktiverat (:ticket:`26973`)."
+    },
+    "readback": {
+      "other": "Rättade en krasch i ``django.views.static.serve()`` med ``show_indexes`` aktiverat (:ticket:`26973`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:540a2923d5c02790ee0db78dda6d2c6f:l:sv",
+    "source": {
+      "other": "Fixed ``ClearableFileInput`` to avoid the ``required`` HTML attribute when initial data exists (:ticket:`27037`)."
+    },
+    "old": {
+      "other": "Fixade ``ClearableFileInput`` för att undvika HTML-attributet ``required`` när initial data finns (:ticket:`27037`)."
+    },
+    "readback": {
+      "other": "Rättade ``ClearableFileInput`` så att HTML-attributet ``required`` undviks när det finns initiala data (:ticket:`27037`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:61516e4038e43e142df1c30e60889ada:l:sv",
+    "source": {
+      "other": "Added the database alias to the ``InconsistentMigrationHistory`` message raised by ``makemigrations`` and ``migrate`` (:ticket:`27089`)."
+    },
+    "old": {
+      "other": "Lagt till databasaliaset i meddelandet ``InconsistentMigrationHistory`` som skapas av ``makemigrations`` och ``migrate`` (:ticket:`27089`)."
+    },
+    "readback": {
+      "other": "Lade till databasaliaset i meddelandet ``InconsistentMigrationHistory`` som utlöses av ``makemigrations`` och ``migrate`` (:ticket:`27089`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8086a562602fb6565a933508dad495a9:l:sv",
+    "source": {
+      "other": "When running tests with an Oracle database, Django creates a temporary database user. In older versions, if a password isn't manually specified in the database settings ``TEST`` dictionary, a hardcoded password is used. This could allow an attacker with network access to the database server to connect."
+    },
+    "old": {
+      "other": "När tester körs med en Oracle-databas skapar Django en tillfällig databasanvändare. I äldre versioner, om ett lösenord inte anges manuellt i databasinställningarna ``TEST`` dictionary, används ett hårdkodat lösenord. Detta kan göra det möjligt för en angripare med nätverksåtkomst till databasservern att ansluta."
+    },
+    "readback": {
+      "other": "När tester körs med en Oracle-databas skapar Django en tillfällig databasanvändare. I äldre versioner används ett hårdkodat lösenord om inget lösenord anges manuellt i ordboken ``TEST`` i databasinställningarna. Det kan göra det möjligt för en angripare med nätverksåtkomst till databasservern att ansluta."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:355ca7091f8a7aa1a1c91298fd34313d:l:sv",
+    "source": {
+      "other": "Quoted the Oracle test user's password in queries to fix the \"ORA-00922: missing or invalid option\" error when the password starts with a number or special character (:ticket:`27420`)."
+    },
+    "old": {
+      "other": "Uppgav lösenordet för Oracle-testanvändaren i frågor för att åtgärda felet \"ORA-00922: missing or invalid option\" när lösenordet börjar med ett nummer eller specialtecken (:ticket:`27420`)."
+    },
+    "readback": {
+      "other": "Satte citattecken runt Oracle-testanvändarens lösenord i frågorna för att åtgärda felet ”ORA-00922: missing or invalid option” när lösenordet börjar med en siffra eller ett specialtecken (:ticket:`27420`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:668d7c2a1e68c0f65734949fcb64a311:l:sv",
+    "source": {
+      "other": "Fixed incorrect ``app_label`` / ``model_name`` arguments for ``allow_migrate()`` in ``makemigrations`` migration consistency checks (:ticket:`27461`)."
+    },
+    "old": {
+      "other": "Rättade felaktiga argument för ``app_label`` och ``model_name`` vid anrop till ``allow_migrate()`` i ``makemigrations`` kontroller av migreringskonsistens (:ticket:`27461`)."
+    },
+    "readback": {
+      "other": "Rättade felaktiga argument för ``app_label`` och ``model_name`` vid anrop till ``allow_migrate()`` i ``makemigrations`` kontroller av migreringskonsistens (:ticket:`27461`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:79ffcd75a7cb32327b512d9f13bcb04e:l:sv",
+    "source": {
+      "other": "Django relies on user input in some cases  (e.g. ``django.contrib.auth.views.login()`` and :doc:`i18n </topics/i18n/index>`) to redirect the user to an \"on success\" URL. The security check for these redirects (namely ``django.utils.http.is_safe_url()``) considered some numeric URLs (e.g. ``http:999999999``) \"safe\" when they shouldn't be."
+    },
+    "old": {
+      "other": "Django förlitar sig på användarinmatning i vissa fall (t.ex. ``django.contrib.auth.views.login()`` och :doc:`i18n </topics/i18n/index>`) för att omdirigera användaren till en \"on success\" URL. Säkerhetskontrollen för dessa omdirigeringar (nämligen ``django.utils.http.is_safe_url()``) ansåg att vissa numeriska webbadresser (t.ex. ``http:999999999``) var \"säkra\" när de inte borde vara det."
+    },
+    "readback": {
+      "other": "Django förlitar sig i vissa fall på användarindata för att omdirigera användaren till en URL vid lyckat resultat, till exempel i ``django.contrib.auth.views.login()`` och :doc:`i18n </topics/i18n/index>`. Säkerhetskontrollen för dessa omdirigeringar, ``django.utils.http.is_safe_url()``, ansåg att vissa numeriska URL:er, till exempel ``http:999999999``, var säkra trots att de inte borde vara det."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0279a1c712d61067d9b65f3fad729883:l:sv",
+    "source": {
+      "other": "Django 1.10.8 release notes"
+    },
+    "old": {
+      "other": "Django 1.10.8 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.10.8"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3fbb6adcc31c9c61c29330946024368d:l:sv",
+    "source": {
+      "other": "Django 1.11 release notes"
+    },
+    "old": {
+      "other": "Django 1.11 versionsinformation"
+    },
+    "readback": {
+      "other": "Versionsinformation för Django 1.11"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:677fc2719c4faf639141699665770b27:l:sv",
+    "source": {
+      "other": "These release notes cover the :ref:`new features <whats-new-1.11>`, as well as some :ref:`backwards incompatible changes <backwards-incompatible-1.11>` you'll want to be aware of when upgrading from Django 1.10 or older versions. We've :ref:`begun the deprecation process for some features <deprecated-features-1.11>`."
+    },
+    "old": {
+      "other": "Dessa versionsinformation täcker :ref:`nya funktioner <whats-new-1.11>`, samt några :ref:`bakåtkompatibla ändringar <backwards-incompatible-1.11>` som du bör vara medveten om när du uppgraderar från Django 1.10 eller äldre versioner. Vi har :ref:`börjat utfasningsprocessen för vissa funktioner <deprecated-features-1.11>`."
+    },
+    "readback": {
+      "other": "Denna versionsinformation beskriver :ref:`nya funktioner <whats-new-1.11>` och några :ref:`bakåtinkompatibla ändringar <backwards-incompatible-1.11>` som du bör känna till när du uppgraderar från Django 1.10 eller äldre versioner. Vi har :ref:`börjat fasa ut vissa funktioner <deprecated-features-1.11>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6bfe29a2bb5bf758238f40d709caeb0:l:sv",
+    "source": {
+      "other": "The :class:`~django.contrib.auth.views.PasswordChangeView`, :class:`~django.contrib.auth.views.PasswordChangeDoneView`, :class:`~django.contrib.auth.views.PasswordResetView`, :class:`~django.contrib.auth.views.PasswordResetDoneView`, :class:`~django.contrib.auth.views.PasswordResetConfirmView`, and :class:`~django.contrib.auth.views.PasswordResetCompleteView` class-based views supersede the deprecated ``password_change()``, ``password_change_done()``, ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()``, and ``password_reset_complete()`` function-based views."
+    },
+    "old": {
+      "other": "Klasserna :class:`~django.contrib.auth.views.PasswordChangeView`, :class:`~django.contrib.auth.views.PasswordChangeDoneView`, :class:`~django.contrib.auth.views.PasswordResetView`, :class:`~django.contrib.auth.views.PasswordResetDoneView`, :class:`~django.contrib.auth.views.PasswordResetConfirmView` och :class:`~django.contrib.auth.views.PasswordResetCompleteView` klassbaserade vyer ersätter de föråldrade funktionsbaserade vyerna ``password_change()``, ``password_change_done()``, ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()`` och ``password_reset_complete()``."
+    },
+    "readback": {
+      "other": "De klassbaserade vyerna :class:`~django.contrib.auth.views.PasswordChangeView`, :class:`~django.contrib.auth.views.PasswordChangeDoneView`, :class:`~django.contrib.auth.views.PasswordResetView`, :class:`~django.contrib.auth.views.PasswordResetDoneView`, :class:`~django.contrib.auth.views.PasswordResetConfirmView` och :class:`~django.contrib.auth.views.PasswordResetCompleteView` ersätter de utfasade funktionsbaserade vyerna ``password_change()``, ``password_change_done()``, ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()`` och ``password_reset_complete()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ccdfc2e0723fb5c7d4ee2c576893376e:l:sv",
+    "source": {
+      "other": ":func:`~django.contrib.auth.update_session_auth_hash` now rotates the session key to allow a password change to invalidate stolen session cookies."
+    },
+    "old": {
+      "other": ":func:`~django.contrib.auth.update_session_auth_hash` roterar nu sessionsnyckeln för att tillåta en lösenordsändring för att ogiltigförklara stulna sessionskakor."
+    },
+    "readback": {
+      "other": ":func:`~django.contrib.auth.update_session_auth_hash` byter nu sessionsnyckel så att ett lösenordsbyte kan ogiltigförklara stulna sessionskakor."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8784e1cd843950c296841c318169f37d:l:sv",
+    "source": {
+      "other": "Added password validators ``help_text`` to :class:`~django.contrib.auth.forms.UserCreationForm`."
+    },
+    "old": {
+      "other": "Lagt till lösenordsvaliderare ``help_text`` i :class:`~django.contrib.auth.forms.UserCreationForm`."
+    },
+    "readback": {
+      "other": "Lagt till lösenordsvaliderarnas ``help_text`` i :class:`~django.contrib.auth.forms.UserCreationForm`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b369ddb01bc9f6455ec732c438109875:l:sv",
+    "source": {
+      "other": "When stale content types are detected in the :djadmin:`remove_stale_contenttypes` command, there's now a list of related objects such as ``auth.Permission``\\s that will also be deleted. Previously, only the content types were listed (and this prompt was after ``migrate`` rather than in a separate command)."
+    },
+    "old": {
+      "other": "När inaktuella innehållstyper upptäcks i kommandot :djadmin:`remove_stale_contenttypes`, finns det nu en lista över relaterade objekt som ``auth.Permission`` som också kommer att raderas. Tidigare listades endast innehållstyperna (och den här prompten fanns efter ``migrate`` i stället för i ett separat kommando)."
+    },
+    "readback": {
+      "other": "När inaktuella innehållstyper upptäcks med kommandot :djadmin:`remove_stale_contenttypes` visas nu även en lista över relaterade objekt, till exempel ``auth.Permission``-objekt, som också kommer att raderas. Tidigare listades endast innehållstyperna (och den här frågan visades efter ``migrate`` i stället för i ett separat kommando)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:187a1f86dbbacb47d8c4bb77823eb195:l:sv",
+    "source": {
+      "other": "``django.contrib.postgres.fields.JSONField`` accepts a new ``encoder`` parameter to specify a custom class to encode data types not supported by the standard encoder."
+    },
+    "old": {
+      "other": "``django.contrib.postgres.fields.JSONField`` accepterar en ny ``encoder`` parameter för att ange en anpassad klass för att koda datatyper som inte stöds av standardkodaren."
+    },
+    "readback": {
+      "other": "``django.contrib.postgres.fields.JSONField`` accepterar en ny parameter, ``encoder``, för att ange en egen klass som kodar datatyper som inte stöds av standardkodaren."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cf127bce3cff2ad1eef125c3dc208196:l:sv",
+    "source": {
+      "other": "The new ``CIText`` mixin and :class:`~django.contrib.postgres.operations.CITextExtension` migration operation allow using PostgreSQL's ``citext`` extension for case-insensitive lookups. Three fields are provided: ``CICharField``, ``CIEmailField``, and ``CITextField``."
+    },
+    "old": {
+      "other": "Den nya mixinklassen ``CIText`` och migreringsoperationen :class:`~django.contrib.postgres.operations.CITextExtension` gör det möjligt att använda PostgreSQL-tillägget ``citext`` för skiftlägesokänsliga uppslagningar. Tre fält finns tillgängliga: ``CICharField``, ``CIEmailField`` och ``CITextField``."
+    },
+    "readback": {
+      "other": "Den nya mixinklassen ``CIText`` och migreringsoperationen :class:`~django.contrib.postgres.operations.CITextExtension` gör det möjligt att använda PostgreSQL-tillägget ``citext`` för skiftlägesokänsliga uppslagningar. Tre fält finns tillgängliga: ``CICharField``, ``CIEmailField`` och ``CITextField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:351ba9a68428ff599ffad88d980bb8ef:l:sv",
+    "source": {
+      "other": "Memcached backends now pass the contents of :setting:`OPTIONS <CACHES-OPTIONS>` as keyword arguments to the client constructors, allowing for more advanced control of client behavior. See the :ref:`cache arguments <cache_arguments>` documentation for examples."
+    },
+    "old": {
+      "other": "Memcached-backends skickar nu innehållet i :setting:`OPTIONS <CACHES-OPTIONS>` som nyckelordsargument till klientkonstruktörerna, vilket möjliggör mer avancerad kontroll av klientbeteendet. Se :ref:`cache arguments <cache_arguments>` dokumentation för exempel."
+    },
+    "readback": {
+      "other": "Memcached-bakändar skickar nu innehållet i :setting:`OPTIONS <CACHES-OPTIONS>` som nyckelordsargument till klientkonstruktorerna, vilket ger mer avancerad kontroll över klientbeteendet. Se dokumentationen om :ref:`cache arguments <cache_arguments>` för exempel."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4815425c7720264d92065f0befd8c807:l:sv",
+    "source": {
+      "other": "Added the ``skip_locked`` argument to :meth:`.QuerySet.select_for_update` on PostgreSQL 9.5+ and Oracle to execute queries with ``FOR UPDATE SKIP LOCKED``."
+    },
+    "old": {
+      "other": "Argumentet ``skip_locked`` lades till i :meth:`.QuerySet.select_for_update` på PostgreSQL 9.5+ och Oracle för att köra frågor med ``FOR UPDATE SKIP LOCKED``."
+    },
+    "readback": {
+      "other": "Argumentet ``skip_locked`` lades till i :meth:`.QuerySet.select_for_update` för att köra frågor med ``FOR UPDATE SKIP LOCKED`` på PostgreSQL 9.5+ och Oracle."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d5b09613d5b10a356b9ee8ee2410dec9:l:sv",
+    "source": {
+      "other": ":meth:`.QuerySet.iterator` now uses `server-side cursors`_ on PostgreSQL. This feature transfers some of the worker memory load (used to hold query results) to the database and might increase database memory usage."
+    },
+    "old": {
+      "other": ":meth:`.QuerySet.iterator` använder nu `markörer på serversidan`_ på PostgreSQL. Funktionen flyttar en del av den minnesbelastning som lagringen av frågeresultat medför från arbetarna till databasen och kan öka databasens minnesanvändning."
+    },
+    "readback": {
+      "other": ":meth:`.QuerySet.iterator` använder nu `server-side cursors`_ på PostgreSQL. Funktionen flyttar en del av minnesbelastningen för att lagra frågeresultat från arbetsprocesserna till databasen och kan öka databasens minnesanvändning."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a1e265f92087bb6dd18194833fe946b:l:sv",
+    "source": {
+      "other": "Email"
+    },
+    "old": {
+      "other": "E-postadress"
+    },
+    "readback": {
+      "other": "E-post"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:554352aa5a9e16b7274bb868b09136a1:l:sv",
+    "source": {
+      "other": "To make it wrappable by :class:`io.TextIOWrapper`, :class:`~django.core.files.File` now has the ``readable()``, ``writable()``, and ``seekable()`` methods."
+    },
+    "old": {
+      "other": "För att kunna omslutas av :class:`io.TextIOWrapper` har :class:`~django.core.files.File` nu metoderna ``readable()``, ``writable()`` och ``seekable()``."
+    },
+    "readback": {
+      "other": "För att :class:`io.TextIOWrapper` ska kunna omsluta :class:`~django.core.files.File` har den senare nu metoderna ``readable()``, ``writable()`` och ``seekable()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:08aac890fd71602a7a4b620464b0ef2a:l:sv",
+    "source": {
+      "other": "Added support for callable values in the ``defaults`` argument of :meth:`QuerySet.update_or_create() <django.db.models.query.QuerySet.update_or_create>` and :meth:`~django.db.models.query.QuerySet.get_or_create`."
+    },
+    "old": {
+      "other": "Lade till stöd för anropbara värden i argumentet ``defaults`` i :meth:`QuerySet.update_or_create() <django.db.models.query.QuerySet.update_or_create>` och :meth:`~django.db.models.query.QuerySet.get_or_create`."
+    },
+    "readback": {
+      "other": "Lagt till stöd för anropbara värden i argumentet ``defaults`` i :meth:`QuerySet.update_or_create() <django.db.models.query.QuerySet.update_or_create>` och :meth:`~django.db.models.query.QuerySet.get_or_create`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b37eda7795b81808a1515c1d48fcbb55:l:sv",
+    "source": {
+      "other": "The new ``F`` expression ``bitleftshift()`` and ``bitrightshift()`` methods allow :ref:`bitwise shift operations <using-f-expressions-in-filters>`."
+    },
+    "old": {
+      "other": "De nya ``F``-uttrycken ``bitleftshift()`` och ``bitrightshift()`` tillåter :ref:`bitvisa skiftoperationer <using-f-expressions-in-filters>`."
+    },
+    "readback": {
+      "other": "De nya metoderna ``bitleftshift()`` och ``bitrightshift()`` för ``F``-uttryck gör det möjligt att utföra :ref:`bitvisa skiftoperationer <using-f-expressions-in-filters>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:feb1b7fe52dc5fe7fc30f9b99e788df9:l:sv",
+    "source": {
+      "other": "The :class:`~django.template.backends.jinja2.Jinja2` template backend now supports context processors by setting the ``'context_processors'`` option in :setting:`OPTIONS <TEMPLATES-OPTIONS>`."
+    },
+    "old": {
+      "other": "Mallbackendmodulen :class:`~django.template.backends.jinja2.Jinja2` stöder nu kontextprocessorer genom alternativet ``'context_processors'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>`."
+    },
+    "readback": {
+      "other": "Mallbackendklassen :class:`~django.template.backends.jinja2.Jinja2` stöder nu kontextprocessorer genom alternativet ``'context_processors'`` i :setting:`OPTIONS <TEMPLATES-OPTIONS>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:11f83582107a6e6f29e1c403a9c31ba4:l:sv",
+    "source": {
+      "other": "The new :func:`django.test.utils.setup_databases` (moved from ``django.test.runner``) and :func:`~django.test.utils.teardown_databases` functions make it easier to build custom test runners."
+    },
+    "old": {
+      "other": "De nya funktionerna :func:`django.test.utils.setup_databases` (flyttad från ``django.test.runner``) och :func:`~django.test.utils.teardown_databases` gör det enklare att bygga egna testrunners."
+    },
+    "readback": {
+      "other": "De nya funktionerna :func:`django.test.utils.setup_databases` (flyttad från ``django.test.runner``) och :func:`~django.test.utils.teardown_databases` gör det enklare att bygga egna testkörare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d0268f101d367b9589706e5777d71312:l:sv",
+    "source": {
+      "other": "To simplify the codebase and because it's easier to install than when ``contrib.gis`` was first released, :ref:`gdalbuild` is now a required dependency for GeoDjango. In older versions, it's only required for SQLite."
+    },
+    "old": {
+      "other": "För att förenkla kodbasen och för att det är lättare att installera än när ``contrib.gis`` först släpptes, är :ref:`gdalbuild` nu ett obligatoriskt beroende för GeoDjango. I äldre versioner krävs det endast för SQLite."
+    },
+    "readback": {
+      "other": "För att förenkla kodbasen, och eftersom det nu är lättare att installera än när ``contrib.gis`` först släpptes, är :ref:`gdalbuild` nu ett obligatoriskt beroende för GeoDjango. I äldre versioner krävs det endast för SQLite."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0da91d4df5037da57aa6ada7df4258ad:l:sv",
+    "source": {
+      "other": "The OpenLayers-based form widgets now use OpenLayers 3, and the ``gis/openlayers.html`` and ``gis/openlayers-osm.html`` templates have been updated. Check your project if you subclass these widgets or extend the templates. Also, the new widgets work a bit differently than the old ones. Instead of using a toolbar in the widget, you click to draw, click and drag to move the map, and click and drag a point/vertex/corner to move it."
+    },
+    "old": {
+      "other": "De OpenLayers-baserade formulärwidgetarna använder nu OpenLayers 3, och mallarna ``gis/openlayers.html`` och ``gis/openlayers-osm.html`` har uppdaterats. Kontrollera ditt projekt om du underklassar dessa widgetar eller utökar mallarna. De nya widgetarna fungerar också lite annorlunda än de gamla. Istället för att använda ett verktygsfält i widgeten klickar du för att rita, klickar och drar för att flytta kartan och klickar och drar en punkt/vertex/hörn för att flytta den."
+    },
+    "readback": {
+      "other": "De OpenLayers-baserade formulärwidgetarna använder nu OpenLayers 3, och mallarna ``gis/openlayers.html`` och ``gis/openlayers-osm.html`` har uppdaterats. Kontrollera ditt projekt om du underklassar dessa widgetar eller utökar mallarna. De nya widgetarna fungerar också lite annorlunda än de gamla. I stället för att använda ett verktygsfält i widgeten klickar du för att rita, klickar och drar för att flytta kartan och klickar och drar i en punkt, ett hörn eller en vertex för att flytta den."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41d6ed91a1a43fe8c7d04bcc661b2bf4:l:sv",
+    "source": {
+      "other": "``collectstatic`` may now fail during post-processing when using a hashed static files storage if a reference loop exists (e.g. ``'foo.css'`` references ``'bar.css'`` which itself references ``'foo.css'``) or if the chain of files referencing other files is too deep to resolve in several passes. In the latter case, increase the number of passes using :attr:`.ManifestStaticFilesStorage.max_post_process_passes`."
+    },
+    "old": {
+      "other": "``collectstatic`` kan nu misslyckas under efterbehandlingen när du använder en hashad lagring av statiska filer om det finns en referensloop (t.ex. ``'foo.css'`` refererar till ``'bar.css'`` som i sin tur refererar till ``'foo.css'``) eller om kedjan av filer som refererar till andra filer är för djup för att lösas i flera omgångar. I det senare fallet ökar du antalet passeringar med :attr:`.ManifestStaticFilesStorage.max_post_process_passes`."
+    },
+    "readback": {
+      "other": "``collectstatic`` kan nu misslyckas under efterbehandlingen när du använder lagring av statiska filer med hashade filnamn om det finns en cirkulär referens (t.ex. om ``'foo.css'`` refererar till ``'bar.css'`` som i sin tur refererar till ``'foo.css'``) eller om kedjan av filer som refererar till andra filer är för djup för att lösas i flera omgångar. I det senare fallet ökar du antalet omgångar med :attr:`.ManifestStaticFilesStorage.max_post_process_passes`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a923b91ed8715f52a5c980ae1b6bb622:l:sv",
+    "source": {
+      "other": "When using ``ManifestStaticFilesStorage``, static files not found in the manifest at runtime now raise a ``ValueError`` instead of returning an unchanged path. You can revert to the old behavior by setting :attr:`.ManifestStaticFilesStorage.manifest_strict` to ``False``."
+    },
+    "old": {
+      "other": "När ``ManifestStaticFilesStorage`` används, ger statiska filer som inte finns i manifestet vid körning nu upphov till ett ``ValueError`` istället för att returnera en oförändrad sökväg. Du kan återgå till det gamla beteendet genom att ställa in :attr:`.ManifestStaticFilesStorage.manifest_strict` till ``False``."
+    },
+    "readback": {
+      "other": "När ``ManifestStaticFilesStorage`` används ger statiska filer som inte finns i manifestet vid körning nu upphov till ett ``ValueError`` i stället för att returnera en oförändrad sökväg. Du kan återgå till det gamla beteendet genom att ställa in :attr:`.ManifestStaticFilesStorage.manifest_strict` till ``False``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9f5e730398fbafbd29ccd56f06e6c627:l:sv",
+    "source": {
+      "other": "The ``DatabaseOperations.datetime_cast_time_sql()`` method is added to support the :lookup:`time` lookup. It accepts a ``field_name`` and ``tzname`` arguments and returns the SQL necessary to cast a datetime value to time value."
+    },
+    "old": {
+      "other": "Metoden ``DatabaseOperations.datetime_cast_time_sql()`` har lagts till för att stödja :lookup:`time` lookup. Den accepterar argumenten ``field_name`` och ``tzname`` och returnerar den SQL som krävs för att casta ett datetime-värde till ett tidsvärde."
+    },
+    "readback": {
+      "other": "Metoden ``DatabaseOperations.datetime_cast_time_sql()`` har lagts till för att stödja uppslagningen :lookup:`time`. Den tar emot argumenten ``field_name`` och ``tzname`` och returnerar den SQL som krävs för att konvertera ett datum- och tidsvärde till ett tidsvärde."
+    }
   }
 ]
