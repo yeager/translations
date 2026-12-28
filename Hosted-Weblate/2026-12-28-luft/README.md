@@ -127,3 +127,5 @@ Vid jämförelsen förtydligades Barometers minnesvisning och kontextväxlingar.
 Översättningsminnet och källkoden användes också för att kontrollera Mailmans utfällning och konsekvent benämning av Secure Boot. Grammatik och benämningar har anpassats i installations- och säkerhetstexterna.
 
 check-markup.py verifierar HTML-taggar, namngivna element och länkmål för samtliga 9 368 poster. 13 poster innehåller taggar och inga skillnader hittades. Se qa/markup/.
+
+Ytterligare svlang-kontroller kördes med skrivregler inklusive interpunktion och med svengelska. De två träffarna gäller en filsökväg och en GitHub-adress. Se check-svlang-rules.py och qa/svlang-rules/ för radkopplingar.
