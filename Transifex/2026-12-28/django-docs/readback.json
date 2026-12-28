@@ -50182,5 +50182,101 @@
     "readback": {
       "other": "Du får inte filtrera eller sortera en frågeuppsättning ytterligare efter ett intervalluttag, eftersom det är oklart hur det skulle fungera."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:2cf88db53917794761fcc78bc818660c:l:sv",
+    "source": {
+      "other": "The field lookups that equate to ``LIKE`` SQL statements (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` and ``iendswith``) will automatically escape the two special characters used in ``LIKE`` statements -- the percent sign and the underscore. (In a ``LIKE`` statement, the percent sign signifies a multiple-character wildcard and the underscore signifies a single-character wildcard.)"
+    },
+    "old": {
+      "other": "De fältuppslagningar som motsvarar ``LIKE`` SQL-satser (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` och ``iendswith``) kommer automatiskt att escapa de två specialtecken som används i ``LIKE``-satser - procenttecknet och understrecket. (I en ``LIKE``-sats betyder procenttecknet ett jokertecken med flera tecken och understreckaren ett jokertecken med ett tecken)"
+    },
+    "readback": {
+      "other": "De fältuppslagningar som motsvarar SQL-satser med ``LIKE`` (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` och ``iendswith``) maskerar automatiskt de två specialtecken som används i ``LIKE``-satser: procenttecknet och understrecket. (I en ``LIKE``-sats matchar procenttecknet en följd av tecken och understrecket ett enda tecken.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9f236e69372473fdda8cf6ff19c50100:l:sv",
+    "source": {
+      "other": "Querysets do not always cache their results. When evaluating only *part* of the queryset, the cache is checked, but if it is not populated then the items returned by the subsequent query are not cached. Specifically, this means that :ref:`limiting the queryset <limiting-querysets>` using an array slice or an index will not populate the cache."
+    },
+    "old": {
+      "other": "Frågeuppsättningar cachelagrar inte alltid resultaten. När bara *en del* av frågeuppsättningen utvärderas kontrolleras cachen. Om den är tom cachelagras inte objekten som den efterföljande frågan returnerar. Det betyder bland annat att :ref:`begränsning av frågeuppsättningen <limiting-querysets>` med en skiva eller ett index inte fyller cachen."
+    },
+    "readback": {
+      "other": "Frågeuppsättningar cachelagrar inte alltid resultaten. När bara *en del* av frågeuppsättningen utvärderas kontrolleras cachen. Om den är tom cachelagras inte objekten som den efterföljande frågan returnerar. Det betyder bland annat att :ref:`begränsning av frågeuppsättningen <limiting-querysets>` med ett intervalluttag eller ett index inte fyller cachen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:11227a7fe6f691dbf0ada1c56d6d9a67:l:sv",
+    "source": {
+      "other": "Transactions are **not** currently supported with asynchronous queries and updates. You will find that trying to use one raises ``SynchronousOnlyOperation``."
+    },
+    "old": {
+      "other": "Transaktioner stöds **inte** med asynkrona frågor och uppdateringar för närvarande. Om du försöker använda en utlöses ``SynchronousOnlyOperation``."
+    },
+    "readback": {
+      "other": "Transaktioner stöds för närvarande **inte** med asynkrona frågor och uppdateringar. Om du försöker använda en transaktion utlöses ``SynchronousOnlyOperation``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:ec438072f735ba250a93b90fa23eab58:l:sv",
+    "source": {
+      "other": "Lookups implementation is different in :class:`~django.db.models.JSONField`, mainly due to the existence of key transformations. To demonstrate, we will use the following example model::"
+    },
+    "old": {
+      "other": "Uppslagningar i :class:`~django.db.models.JSONField` fungerar annorlunda, främst eftersom fältet har nyckeltransformeringar. Vi använder följande modell som exempel::"
+    },
+    "readback": {
+      "other": "Uppslagningar i :class:`~django.db.models.JSONField` fungerar annorlunda, främst eftersom fältet har nyckeltransformeringar. Vi använder följande modell som exempel::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:838fadf81fff802ba34a06b6e5e2dbfd:l:sv",
+    "source": {
+      "other": "SQLite support for negative JSON array indices was added."
+    },
+    "old": {
+      "other": "SQLite lades till med stöd för negativa index i JSON-arrayer."
+    },
+    "readback": {
+      "other": "Stöd för negativa index i JSON-arrayer i SQLite lades till."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:4bfe3525ff124424fde0153117e0eb3b:l:sv",
+    "source": {
+      "other": "``contains``"
+    },
+    "old": {
+      "other": "``innehåller``"
+    },
+    "readback": {
+      "other": "``contains``"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cbb4e46f4f9a6b8fb2cc07c9b8be7d44:l:sv",
+    "source": {
+      "other": "Keyword argument queries -- in :meth:`~django.db.models.query.QuerySet.filter`, etc. -- are \"AND\"ed together. If you need to execute more complex queries (for example, queries with ``OR`` statements), you can use :ref:`q-objects`."
+    },
+    "old": {
+      "other": "Frågor med nyckelordsargument i till exempel :meth:`~django.db.models.query.QuerySet.filter` kombineras med ”AND”. Om du behöver mer komplexa frågor, till exempel med ``OR``, använder du :ref:`Q-objekt <q-objects>`."
+    },
+    "readback": {
+      "other": "Frågor med nyckelordsargument, till exempel i :meth:`~django.db.models.query.QuerySet.filter`, kombineras med logiskt OCH (AND). Om du behöver mer komplexa frågor, till exempel med OR, använder du :ref:`Q-objekt <q-objects>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d752637087a9b7ace7f939386aad58ce:l:sv",
+    "source": {
+      "other": "You can compose statements of arbitrary complexity by combining ``Q`` objects with the ``&``, ``|``, and ``^`` operators and use parenthetical grouping. Also, ``Q`` objects can be negated using the ``~`` operator, allowing for combined lookups that combine both a normal query and a negated (``NOT``) query::"
+    },
+    "old": {
+      "other": "Du kan skapa godtyckligt komplexa satser genom att kombinera ``Q``-objekt med ``&``, ``|`` och ``^`` och gruppera dem med parenteser. Du kan också negera ``Q``-objekt med operatorn ``~`` och därmed kombinera vanliga och negerade (``NOT``) uppslagningar::"
+    },
+    "readback": {
+      "other": "Du kan skapa godtyckligt komplexa satser genom att kombinera ``Q``-objekt med ``&``, ``|`` och ``^`` och gruppera dem med parenteser. Du kan också negera ``Q``-objekt med operatorn ``~`` och därmed kombinera vanliga och negerade (``NOT``) uppslagningar::"
+    }
   }
 ]
