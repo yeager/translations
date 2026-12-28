@@ -48070,5 +48070,269 @@
     "readback": {
       "other": "Djangos behörighetsramverk kan inte lagra behörigheter för anonyma användare. Användarobjektet som skickas till en backend för autentisering kan dock vara ett objekt av typen :class:`django.contrib.auth.models.AnonymousUser`. Bakänden kan då ange hur behörighetskontrollen ska fungera för anonyma användare. Det är särskilt användbart för utvecklare av återanvändbara appar: de kan låta bakänden hantera alla behörighetsfrågor i stället för att till exempel behöva lägga till inställningar för anonym åtkomst."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9fda02a5a27959b314587645ac74d491:l:sv",
+    "source": {
+      "other": "This example ``Task`` model creates two custom permissions, i.e., actions users can or cannot do with ``Task`` instances, specific to your application::"
+    },
+    "old": {
+      "other": "Detta exempel på en ``Task``-modell skapar två anpassade behörigheter, dvs. åtgärder som användare kan eller inte kan göra med ``Task``-instanser, som är specifika för din app::"
+    },
+    "readback": {
+      "other": "Den här exempelmodellen ``Task`` skapar två anpassade behörigheter för åtgärder som användare får eller inte får utföra på ``Task``-instanser i din app::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dabaa4967c9e75171ec07b414a9986da:l:sv",
+    "source": {
+      "other": "The only thing this does is create those extra permissions when you run :djadmin:`manage.py migrate <migrate>` (the function that creates permissions is connected to the :data:`~django.db.models.signals.post_migrate` signal). Your code is in charge of checking the value of these permissions when a user is trying to access the functionality provided by the application (changing the status of tasks or closing tasks.) Continuing the above example, the following checks if a user may close tasks::"
+    },
+    "old": {
+      "other": "Det enda detta gör är att skapa dessa extra behörigheter när du kör :djadmin:`manage.py migrate <migrate>` (funktionen som skapar behörigheter är kopplad till :data:`~django.db.models.signals.post_migrate`-signalen). Din kod ansvarar för att kontrollera värdet på dessa behörigheter när en användare försöker komma åt den funktionalitet som tillhandahålls av appen (ändra status för uppgifter eller stänga uppgifter.) Om vi fortsätter med exemplet ovan kontrollerar följande om en användare kan stänga uppgifter::"
+    },
+    "readback": {
+      "other": "Det enda detta gör är att skapa dessa extra behörigheter när du kör :djadmin:`manage.py migrate <migrate>` (funktionen som skapar behörigheter är kopplad till signalen :data:`~django.db.models.signals.post_migrate`). Din kod ansvarar för att kontrollera behörigheterna när en användare försöker använda appens funktioner för att ändra status för uppgifter eller stänga dem. I fortsättningen på exemplet ovan kontrollerar följande om en användare får stänga uppgifter::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:95521eab97be16c2fe8527a804dedf8c:l:sv",
+    "source": {
+      "other": "This dotted pair describes the :attr:`~django.apps.AppConfig.label` of the Django app (which must be in your :setting:`INSTALLED_APPS`), and the name of the Django model that you wish to use as your user model."
+    },
+    "old": {
+      "other": "Den här punktskrivna beteckningen anger Djangos appetikett, :attr:`~django.apps.AppConfig.label` (appen måste finnas i :setting:`INSTALLED_APPS`), och namnet på Django-modellen som du vill använda för användare."
+    },
+    "readback": {
+      "other": "Det här punktseparerade paret anger :attr:`~django.apps.AppConfig.label` för Django-appen (som måste finnas i :setting:`INSTALLED_APPS`) och namnet på Django-modellen som du vill använda som användarmodell."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c8970f3a98305083a01d2628add1d942:l:sv",
+    "source": {
+      "other": "A boolean attribute that indicates whether the user is considered \"active\". This attribute is provided as an attribute on ``AbstractBaseUser`` defaulting to ``True``. How you choose to implement it will depend on the details of your chosen auth backends. See the documentation of the :attr:`is_active attribute on the built-in user model <django.contrib.auth.models.User.is_active>` for details."
+    },
+    "old": {
+      "other": "Ett booleskt attribut som anger om användaren räknas som aktiv. Attributet finns i ``AbstractBaseUser`` och har värdet ``True`` som standard. Hur du implementerar det beror på vilka backendar för autentisering du använder. Mer information finns i dokumentationen om :attr:`attributet is_active i den inbyggda användarmodellen <django.contrib.auth.models.User.is_active>`."
+    },
+    "readback": {
+      "other": "Ett booleskt attribut som anger om användaren räknas som aktiv. Attributet finns i ``AbstractBaseUser`` och har värdet ``True`` som standard. Hur du implementerar det beror på vilka backendar för autentisering du använder. Mer information finns i dokumentationen om :attr:`attributet is_active i den inbyggda användarmodellen <django.contrib.auth.models.User.is_active>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0bcafe0cf5df37f14da44fafb9de230a:l:sv",
+    "source": {
+      "other": "Returns ``True`` if the given raw string is the correct password for the user. (This takes care of the password hashing in making the comparison.)"
+    },
+    "old": {
+      "other": "Returnerar ``True`` om den angivna råsträngen är rätt lösenord för användaren. (Detta tar hand om lösenordets hashing vid jämförelsen.)"
+    },
+    "readback": {
+      "other": "Returnerar ``True`` om den angivna råsträngen är rätt lösenord för användaren. (Vid jämförelsen hanteras även hashningen av lösenordet.)"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9d2f0bc11c83afd581ed963446c06cc8:l:sv",
+    "source": {
+      "other": "For a :class:`~.ForeignKey` in :attr:`.USERNAME_FIELD` or :attr:`.REQUIRED_FIELDS`, these methods receive the value of the :attr:`~.ForeignKey.to_field` (the :attr:`~django.db.models.Field.primary_key` by default) of an existing instance."
+    },
+    "old": {
+      "other": "Om :attr:`.USERNAME_FIELD` eller :attr:`.REQUIRED_FIELDS` är en :class:`~.ForeignKey` får metoderna värdet i :attr:`~.ForeignKey.to_field` för en befintlig instans. Som standard är det :attr:`~django.db.models.Field.primary_key`."
+    },
+    "readback": {
+      "other": "För ett fält av typen :class:`~.ForeignKey` i :attr:`.USERNAME_FIELD` eller :attr:`.REQUIRED_FIELDS` får metoderna värdet i :attr:`~.ForeignKey.to_field` för en befintlig instans. Som standard är det :attr:`~django.db.models.Field.primary_key`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3c87b4488f04e4fbcb49396e19ab1e27:l:sv",
+    "source": {
+      "other": ":class:`~django.contrib.auth.forms.PasswordResetForm`: Assumes that the user model has a field that stores the user's email address with the name returned by :meth:`~models.AbstractBaseUser.get_email_field_name` (``email`` by default) that can be used to identify the user and a boolean field named ``is_active`` to prevent password resets for inactive users."
+    },
+    "old": {
+      "other": ":class:`~django.contrib.auth.forms.PasswordResetForm`: Antar att användarmodellen har ett fält som lagrar användarens e-postadress med det namn som returneras av :meth:`~models.AbstractBaseUser.get_email_field_name` (``email`` som standard) som kan användas för att identifiera användaren och ett booleskt fält med namnet ``is_active`` för att förhindra återställning av lösenord för inaktiva användare."
+    },
+    "readback": {
+      "other": " :class:`~django.contrib.auth.forms.PasswordResetForm`: Förutsätter att användarmodellen har ett fält för användarens e-postadress. Fältets namn returneras av :meth:`~models.AbstractBaseUser.get_email_field_name` (som standard ``email``) och används för att identifiera användaren. Formuläret förutsätter också ett booleskt fält med namnet ``is_active`` för att förhindra lösenordsåterställning för inaktiva användare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0b42c540fa564d49b9588f85451656dd:l:sv",
+    "source": {
+      "other": "You will also need to register your custom user model with the admin. If your custom user model extends ``django.contrib.auth.models.AbstractUser``, you can use Django's existing ``django.contrib.auth.admin.UserAdmin`` class. However, if your user model extends :class:`~django.contrib.auth.models.AbstractBaseUser`, you'll need to define a custom ``ModelAdmin`` class. It may be possible to subclass the default ``django.contrib.auth.admin.UserAdmin``; however, you'll need to override any of the definitions that refer to fields on ``django.contrib.auth.models.AbstractUser`` that aren't on your custom user class."
+    },
+    "old": {
+      "other": "Du måste också registrera den anpassade användarmodellen i administrationsgränssnittet. Om modellen ärver från ``django.contrib.auth.models.AbstractUser`` kan du använda Djangos befintliga klass ``django.contrib.auth.admin.UserAdmin``. Om den i stället ärver från :class:`~django.contrib.auth.models.AbstractBaseUser` måste du definiera en egen klass ``ModelAdmin``. Det kan gå att ärva från standardklassen ``django.contrib.auth.admin.UserAdmin``, men du måste åsidosätta alla definitioner som hänvisar till fält i ``django.contrib.auth.models.AbstractUser`` som saknas i den anpassade användarklassen."
+    },
+    "readback": {
+      "other": "Du måste också registrera den anpassade användarmodellen i administrationsgränssnittet. Om modellen ärver från ``django.contrib.auth.models.AbstractUser`` kan du använda Djangos befintliga klass ``django.contrib.auth.admin.UserAdmin``. Om den i stället ärver från :class:`~django.contrib.auth.models.AbstractBaseUser` måste du definiera en egen klass ``ModelAdmin``. Det kan gå att ärva från standardklassen ``django.contrib.auth.admin.UserAdmin``, men du måste åsidosätta alla definitioner som hänvisar till fält i ``django.contrib.auth.models.AbstractUser`` som saknas i den anpassade användarklassen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:dd107aa08fabaa5a25cb2be227adab77:l:sv",
+    "source": {
+      "other": "If ``obj`` is passed in, only returns the user permissions for this specific object."
+    },
+    "old": {
+      "other": "Om ``obj`` anges returneras endast användarrättigheterna för detta specifika objekt."
+    },
+    "readback": {
+      "other": "Om ``obj`` anges returneras endast användarbehörigheterna för detta specifika objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3470bedf732c67c299703c5918fe024f:l:sv",
+    "source": {
+      "other": "This document explains the usage of Django's authentication system in its default configuration. This configuration has evolved to serve the most common project needs, handling a reasonably wide range of tasks, and has a careful implementation of passwords and permissions. For projects where authentication needs differ from the default, Django supports extensive :doc:`extension and customization </topics/auth/customizing>` of authentication."
+    },
+    "old": {
+      "other": "Detta dokument förklarar användningen av Djangos autentiseringssystem i dess standardkonfiguration. Denna konfiguration har utvecklats för att tjäna de vanligaste projektbehoven, hantera ett rimligt brett spektrum av uppgifter och har en noggrann implementering av lösenord och behörigheter. För projekt där autentiseringsbehoven skiljer sig från standardkonfigurationen stöder Django omfattande :doc:`förlängning och anpassning </topics/auth/customizing>` av autentisering."
+    },
+    "readback": {
+      "other": "Det här dokumentet beskriver hur du använder Djangos autentiseringssystem med standardinställningarna. Systemet har utvecklats för att möta de vanligaste projektbehoven, hantera ett brett spektrum av uppgifter och ge en genomtänkt hantering av lösenord och behörigheter. För projekt där autentiseringsbehoven skiljer sig från standardlösningen stöder Django omfattande :doc:`utökning och anpassning </topics/auth/customizing>` av autentiseringen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:0791d4414698aa7281ecfb08ceb8ae29:l:sv",
+    "source": {
+      "other": "Changing a user's password will log out all their sessions. See :ref:`session-invalidation-on-password-change` for details."
+    },
+    "old": {
+      "other": "Om du ändrar en användares lösenord loggas alla deras sessioner ut. Se :ref:`session-invalidation-on-password-change` för mer information."
+    },
+    "readback": {
+      "other": "Om du ändrar en användares lösenord avslutas alla användarens sessioner. Se :ref:`session-invalidation-on-password-change` för mer information."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c6fb8a553cb72fd2ae98db028cd73b90:l:sv",
+    "source": {
+      "other": "``request`` is an optional :class:`~django.http.HttpRequest` which is passed on the ``authenticate()`` method of the authentication backends."
+    },
+    "old": {
+      "other": "``request`` är ett valfritt objekt av typen :class:`~django.http.HttpRequest` som skickas till metoden ``authenticate()`` i backendarna för autentisering."
+    },
+    "readback": {
+      "other": "``request`` är ett valfritt objekt av typen :class:`~django.http.HttpRequest` som skickas vidare till autentiseringsbakändernas metod ``authenticate()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:55a5447e4e09eeeb02c421f76db9ffed:l:sv",
+    "source": {
+      "other": "Assuming you have an application with an :attr:`~django.db.models.Options.app_label` ``foo`` and a model named ``Bar``, to test for basic permissions you should use:"
+    },
+    "old": {
+      "other": "Anta att du har en app med en :attr:`~django.db.models.Options.app_label` ``foo`` och en modell som heter ``Bar``, för att testa för grundläggande behörigheter bör du använda:"
+    },
+    "readback": {
+      "other": "Anta att du har en app med :attr:`~django.db.models.Options.app_label` satt till ``foo`` och en modell som heter ``Bar``. Kontrollera då grundläggande behörigheter på följande sätt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:e41c96cf15e28d81c98a88f820ba4852:l:sv",
+    "source": {
+      "other": "Proxy models work exactly the same way as concrete models. Permissions are created using the own content type of the proxy model. Proxy models don't inherit the permissions of the concrete model they subclass::"
+    },
+    "old": {
+      "other": "Proxymodeller fungerar på samma sätt som konkreta modeller. Behörigheter skapas med proxymodellens egen innehållstyp. Proxymodeller ärver inte behörigheterna från den konkreta modell de ärver från::"
+    },
+    "readback": {
+      "other": "Proxymodeller fungerar på samma sätt som konkreta modeller. Behörigheter skapas med proxymodellens egen innehållstyp. Proxymodeller ärver inte behörigheterna från den konkreta modell som de ärver från::"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:3a5c278ce78adc3c79b8517652222648:l:sv",
+    "source": {
+      "other": "When a user logs in, the user's ID and the backend that was used for authentication are saved in the user's session. This allows the same :ref:`authentication backend <authentication-backends>` to fetch the user's details on a future request. The authentication backend to save in the session is selected as follows:"
+    },
+    "old": {
+      "other": "När en användare loggar in sparas användarens ID och den backend som användes för autentisering i användarens session. Då kan samma :ref:`backend för autentisering <authentication-backends>` hämta användaruppgifterna vid senare begäranden. Backend som sparas i sessionen väljs på följande sätt:"
+    },
+    "readback": {
+      "other": "När en användare loggar in sparas användarens ID och den backend som användes för autentisering i användarens session. Då kan samma :ref:`backend för autentisering <authentication-backends>` hämta användaruppgifterna vid senare begäranden. Den backend som ska sparas i sessionen väljs på följande sätt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:6ae248853eed370075ec867aa630033b:l:sv",
+    "source": {
+      "other": "Use the ``backend`` in :setting:`AUTHENTICATION_BACKENDS`, if there is only one."
+    },
+    "old": {
+      "other": "Använd värdet för ``backend`` i :setting:`AUTHENTICATION_BACKENDS` om listan bara innehåller en backend."
+    },
+    "readback": {
+      "other": "Använd den enda bakänden i :setting:`AUTHENTICATION_BACKENDS` om det bara finns en."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:1691c6c590c04d112e3244e18ca2ac8a:l:sv",
+    "source": {
+      "other": "The ``login_required`` decorator does NOT check the ``is_active`` flag on a user, but the default :setting:`AUTHENTICATION_BACKENDS` reject inactive users."
+    },
+    "old": {
+      "other": "Dekoratorn ``login_required`` kontrollerar INTE användarens flagga ``is_active``, men standardbackendarna i :setting:`AUTHENTICATION_BACKENDS` avvisar inaktiva användare."
+    },
+    "readback": {
+      "other": "Dekoratorn ``login_required`` kontrollerar INTE användarens flagga ``is_active``, men standardbackendarna i :setting:`AUTHENTICATION_BACKENDS` avvisar inaktiva användare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9541987f594296c687dcc6c5175d515e:l:sv",
+    "source": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` takes a required argument: a callable that takes a :class:`~django.contrib.auth.models.User` object and returns ``True`` if the user is allowed to view the page. Note that :func:`~django.contrib.auth.decorators.user_passes_test` does not automatically check that the :class:`~django.contrib.auth.models.User` is not anonymous."
+    },
+    "old": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` kräver ett argument: en anropbar funktion som tar ett objekt av typen :class:`~django.contrib.auth.models.User` och returnerar ``True`` om användaren får visa sidan. Observera att :func:`~django.contrib.auth.decorators.user_passes_test` inte automatiskt kontrollerar om användaren är anonym."
+    },
+    "readback": {
+      "other": ":func:`~django.contrib.auth.decorators.user_passes_test` kräver ett argument: en anropbar funktion som tar ett objekt av typen :class:`~django.contrib.auth.models.User` och returnerar ``True`` om användaren får visa sidan. Observera att :func:`~django.contrib.auth.decorators.user_passes_test` inte automatiskt kontrollerar om användaren är anonym."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:a4bc6fc7eece564e3ccdfeee906ee223:l:sv",
+    "source": {
+      "other": "Default return value for :meth:`get_permission_denied_message`. Defaults to an empty string."
+    },
+    "old": {
+      "other": "Standardavkastningsvärde för :meth:`get_permission_denied_message`. Standardvärdet är en tom sträng."
+    },
+    "readback": {
+      "other": "Standardvärde som returneras av :meth:`get_permission_denied_message`. Värdet är en tom sträng som standard."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:165461253321d87c00b153b9a3994805:l:sv",
+    "source": {
+      "other": "Django provides several views that you can use for handling login, logout, and password management. These make use of the :ref:`stock auth forms <built-in-auth-forms>` but you can pass in your own forms as well."
+    },
+    "old": {
+      "other": "Django tillhandahåller flera vyer som du kan använda för att hantera inloggning, utloggning och lösenordshantering. Dessa använder :ref:`stock auth forms <built-in-auth-forms>` men du kan också skicka in dina egna formulär."
+    },
+    "readback": {
+      "other": "Django tillhandahåller flera vyer som du kan använda för att hantera inloggning, utloggning och lösenord. De använder :ref:`de inbyggda autentiseringsformulären <built-in-auth-forms>`, men du kan också skicka in egna formulär."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cf51a8f39bc0ae4649b157aae1d28368:l:sv",
+    "source": {
+      "other": "The URL to redirect to after login. Defaults to :setting:`LOGIN_REDIRECT_URL`."
+    },
+    "old": {
+      "other": "Webbadressen som användaren omdirigeras till efter inloggningen. Standardvärdet är :setting:`LOGIN_REDIRECT_URL`."
+    },
+    "readback": {
+      "other": "Webbadressen som användaren omdirigeras till efter inloggningen. Standardvärdet är :setting:`LOGIN_REDIRECT_URL`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:9a24da4706b9cef296638c96a2411e4f:l:sv",
+    "source": {
+      "other": "The name of a ``GET`` field containing the URL to redirect to after login. Defaults to ``next``. Overrides the :meth:`get_default_redirect_url` URL if the given ``GET`` parameter is passed."
+    },
+    "old": {
+      "other": "Namnet på ett ``GET``-fält som innehåller webbadressen användaren ska omdirigeras till efter inloggningen. Standardvärdet är ``next``. Om den angivna ``GET``-parametern skickas åsidosätter den webbadressen från :meth:`get_default_redirect_url`."
+    },
+    "readback": {
+      "other": "Namnet på ett ``GET``-fält som innehåller webbadressen som användaren ska omdirigeras till efter inloggningen. Standardvärdet är ``next``. Om den angivna ``GET``-parametern skickas med åsidosätter den webbadressen från :meth:`get_default_redirect_url`."
+    }
   }
 ]
