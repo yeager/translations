@@ -10510,5 +10510,365 @@
     "readback": {
       "other": "Om du registrerar :mod:`modellsignaler <django.db.models.signals>` kan du hänvisa till avsändaren med dess strängetikett i stället för att använda själva modellklassen."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0a18f922f6ef35ecda3fd392be391093:l:sv",
+    "source": {
+      "other": "Although you can access model classes as described above, avoid interacting with the database in your :meth:`ready` implementation. This includes model methods that execute queries (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, manager methods etc.), and also raw SQL queries via ``django.db.connection``. Your :meth:`ready` method will run during startup of every management command. For example, even though the test database configuration is separate from the production settings, ``manage.py test`` would still execute some queries against your **production** database!"
+    },
+    "old": {
+      "other": "Även om du kan komma åt modellklasser enligt beskrivningen ovan bör du undvika att interagera med databasen i din :meth:`ready`-implementation. Det gäller modellmetoder som kör frågor (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, hanterarmetoder med mera) och råa SQL-frågor via ``django.db.connection``. Metoden :meth:`ready` körs när varje hanteringskommando startas. Även om testdatabasens konfiguration är skild från produktionsinställningarna skulle till exempel ``manage.py test`` ändå köra vissa frågor mot din **produktionsdatabas**!"
+    },
+    "readback": {
+      "other": "Även om du kan komma åt modellklasser enligt beskrivningen ovan bör du undvika att interagera med databasen i din :meth:`ready`-implementation. Det gäller modellmetoder som kör frågor (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, hanterarmetoder med mera) och råa SQL-frågor via ``django.db.connection``. Metoden :meth:`ready` körs när varje hanteringskommando startas. Även om testdatabasens konfiguration är skild från produktionsinställningarna skulle till exempel ``manage.py test`` ändå köra vissa frågor mot din **produktionsdatabas**!"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6b86caede2be2f2f7aa6fcd666427403:l:sv",
+    "source": {
+      "other": "In the usual initialization process, the ``ready`` method is only called once by Django. But in some corner cases, particularly in tests which are fiddling with installed applications, ``ready`` might be called more than once. In that case, either write idempotent methods, or put a flag on your ``AppConfig`` classes to prevent rerunning code which should be executed exactly one time."
+    },
+    "old": {
+      "other": "I den vanliga initialiseringsprocessen anropas metoden ``ready`` bara en gång av Django. Men i vissa hörnfall, särskilt i tester som manipulerar installerade appar, kan ``ready`` anropas mer än en gång. I så fall ska du antingen skriva idempotenta metoder eller sätta en flagga på dina ``AppConfig``-klasser för att förhindra att kod som ska köras exakt en gång körs om."
+    },
+    "readback": {
+      "other": "Under den vanliga initieringen anropar Django bara metoden ``ready`` en gång. I vissa specialfall, särskilt i tester som ändrar installerade appar, kan ``ready`` anropas mer än en gång. Skriv då antingen idempotenta metoder eller sätt en flagga på dina ``AppConfig``-klasser för att förhindra att kod som bara ska köras en gång körs på nytt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:47e8c5fa49ac67fc853bc56ef47234e8:l:sv",
+    "source": {
+      "other": "Python packages without an ``__init__.py`` file are known as \"namespace packages\" and may be spread across multiple directories at different locations on ``sys.path`` (see :pep:`420`)."
+    },
+    "old": {
+      "other": "Python-paket utan filen ``__init__.py`` kallas \"namespace-paket\" och kan vara spridda över flera kataloger på olika platser i ``sys.path`` (se :pep:`420`)."
+    },
+    "readback": {
+      "other": "Python-paket utan filen ``__init__.py`` kallas ”namnrymdspaket” och kan vara spridda över flera kataloger på olika platser i ``sys.path`` (se :pep:`420`)."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:76b1a2091339b50517603ff38eb200e6:l:sv",
+    "source": {
+      "other": "Django applications require a single base filesystem path where Django (depending on configuration) will search for templates, static assets, etc. Thus, namespace packages may only be Django applications if one of the following is true:"
+    },
+    "old": {
+      "other": "Django-appar kräver en enda basfilsystemssökväg där Django (beroende på konfiguration) kommer att söka efter mallar, statiska tillgångar etc. Namnrymdspaket kan således endast vara Django-appar om något av följande är sant:"
+    },
+    "readback": {
+      "other": "Django-appar kräver en enda bassökväg i filsystemet där Django, beroende på konfigurationen, söker efter mallar, statiska resurser osv. Namnrymdspaket kan därför bara vara Django-appar om något av följande villkor är uppfyllt:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0950b849bbe8045c67c5fb5521263ff5:l:sv",
+    "source": {
+      "other": "Application registry"
+    },
+    "old": {
+      "other": "Appsregister"
+    },
+    "readback": {
+      "other": "Appregister"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:48da5e353be8f945eec3008ff1a7b547:l:sv",
+    "source": {
+      "other": "The application registry provides the following public API. Methods that aren't listed below are considered private and may change without notice."
+    },
+    "old": {
+      "other": "Appsregistret tillhandahåller följande offentliga API. Metoder som inte listas nedan betraktas som privata och kan ändras utan föregående meddelande."
+    },
+    "readback": {
+      "other": "Appregistret tillhandahåller följande offentliga API. Metoder som inte listas nedan betraktas som privata och kan ändras utan föregående meddelande."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:150fea600b65e902ea02dad480460441:l:sv",
+    "source": {
+      "other": "Returns an :class:`~django.apps.AppConfig` for the application with the given ``app_label``. Raises :exc:`LookupError` if no such application exists."
+    },
+    "old": {
+      "other": "Returnerar en :class:`~django.apps.AppConfig` för appen med den angivna ``app_label``. Utlöser :exc:`LookupError` om ingen sådan app finns."
+    },
+    "readback": {
+      "other": "Returnerar en :class:`~django.apps.AppConfig` för appen med den angivna etiketten ``app_label``. Utlöser :exc:`LookupError` om ingen sådan app finns."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d32b1f169adfa8aa9ee9ce4a915dbc33:l:sv",
+    "source": {
+      "other": "Returns the :class:`~django.db.models.Model` with the given ``app_label`` and ``model_name``. As a shortcut, this method also accepts a single argument in the form ``app_label.model_name``. ``model_name`` is case-insensitive."
+    },
+    "old": {
+      "other": "Returnerar :class:`~django.db.models.Model` med angivna ``app_label`` och ``model_name``. Som genväg accepterar metoden också ett enda argument i formen ``app_label.model_name``. ``model_name`` är skiftlägesokänsligt."
+    },
+    "readback": {
+      "other": "Returnerar :class:`~django.db.models.Model` med de angivna värdena på ``app_label`` och ``model_name``. Som genväg accepterar metoden också ett enda argument i formen ``app_label.model_name``. För ``model_name`` görs ingen skillnad mellan stora och små bokstäver."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0f4ebc9d32b38f8d2d3c20477ae4e45c:l:sv",
+    "source": {
+      "other": "Raises :exc:`LookupError` if no such application or model exists. Raises :exc:`ValueError` when called with a single argument that doesn't contain exactly one dot."
+    },
+    "old": {
+      "other": "Ger upphov till :exc:`LookupError` om ingen sådan app eller modell finns. Ger upphov till :exc:`ValueError` när den anropas med ett enda argument som inte innehåller exakt en punkt."
+    },
+    "readback": {
+      "other": "Utlöser :exc:`LookupError` om ingen sådan app eller modell finns. Utlöser :exc:`ValueError` när metoden anropas med ett enda argument som inte innehåller exakt en punkt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fe6cc791f81d2ddc20a2ebd89b5e92f1:l:sv",
+    "source": {
+      "other": "When Django starts, :func:`django.setup` is responsible for populating the application registry."
+    },
+    "old": {
+      "other": "När Django startar ansvarar :func:`django.setup` för att fylla i appregistret."
+    },
+    "readback": {
+      "other": "När Django startar ansvarar :func:`django.setup` för att fylla appregistret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:08b0d97f0f24da213c9526577914f2c4:l:sv",
+    "source": {
+      "other": "Initializing the application registry."
+    },
+    "old": {
+      "other": "Initiera applikationsregistret."
+    },
+    "readback": {
+      "other": "Initiera appregistret."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9ab0fa56721abdcf6b52c3c103c26d5f:l:sv",
+    "source": {
+      "other": "The application registry is initialized in three stages. At each stage, Django processes all applications in the order of :setting:`INSTALLED_APPS`."
+    },
+    "old": {
+      "other": "Appsregistret initieras i tre steg. Vid varje steg bearbetar Django alla appar i ordningen :setting:`INSTALLED_APPS`."
+    },
+    "readback": {
+      "other": "Appregistret initieras i tre steg. I varje steg bearbetar Django alla appar i den ordning som anges i :setting:`INSTALLED_APPS`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:136188bd6ac70eca2e283a59fee25503:l:sv",
+    "source": {
+      "other": "If it's an application configuration class, Django imports the root package of the application, defined by its :attr:`~AppConfig.name` attribute. If it's a Python package, Django looks for an application configuration in an ``apps.py`` submodule, or else creates a default application configuration."
+    },
+    "old": {
+      "other": "Om det är en appkonfigurationsklass importerar Django appens rotpaket, definierat av dess :attr:`~AppConfig.name`-attribut. Om det är ett Python-paket letar Django efter en appkonfiguration i en ``apps.py``-undermodul, eller skapar en standardappskonfiguration."
+    },
+    "readback": {
+      "other": "Om det är en appkonfigurationsklass importerar Django appens rotpaket, som anges av dess :attr:`~AppConfig.name`-attribut. Om det är ett Python-paket letar Django efter en appkonfiguration i en ``apps.py``-undermodul och skapar annars en standardkonfiguration för appen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7659c8986c044696cdd10d5acc1536a9:l:sv",
+    "source": {
+      "other": "In other words, your applications' root packages and the modules that define your application configuration classes shouldn't import any models, even indirectly."
+    },
+    "old": {
+      "other": "Med andra ord bör applikationernas rotpaket och modulerna som definierar deras konfigurationsklasser inte importera några modeller, inte ens indirekt."
+    },
+    "readback": {
+      "other": "Med andra ord bör apparnas rotpaket och modulerna som definierar deras konfigurationsklasser inte importera några modeller, inte ens indirekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:665f95c029fb1e53e3b82dab1267f555:l:sv",
+    "source": {
+      "other": "Strictly speaking, Django allows importing models once their application configuration is loaded. However, in order to avoid needless constraints on the order of :setting:`INSTALLED_APPS`, it's strongly recommended not import any models at this stage."
+    },
+    "old": {
+      "other": "Strängt taget tillåter Django import av modeller när deras appkonfiguration har laddats. Men för att undvika onödiga begränsningar av ordningen på :setting:`INSTALLED_APPS` rekommenderas det starkt att inte importera några modeller i det här skedet."
+    },
+    "readback": {
+      "other": "Strängt taget tillåter Django import av modeller när deras appkonfiguration har laddats. För att undvika onödiga begränsningar av ordningen på :setting:`INSTALLED_APPS` rekommenderas dock starkt att inte importera några modeller i det här skedet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:10fe9552ff46d4b9ef7d74fbb249e31c:l:sv",
+    "source": {
+      "other": "You must define or import all models in your application's ``models.py`` or ``models/__init__.py``. Otherwise, the application registry may not be fully populated at this point, which could cause the ORM to malfunction."
+    },
+    "old": {
+      "other": "Du måste definiera eller importera alla modeller i din apps ``models.py`` eller ``models/__init__.py``. Annars kan det hända att programregistret inte är helt fyllt vid denna tidpunkt, vilket kan leda till att ORM inte fungerar som det ska."
+    },
+    "readback": {
+      "other": "Du måste definiera eller importera alla modeller i appens ``models.py`` eller ``models/__init__.py``. Annars kan appregistret vara ofullständigt vid denna tidpunkt, vilket kan göra att ORM:en inte fungerar som den ska."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cb76bbf3006aa4c22b45045beb5e4ffd:l:sv",
+    "source": {
+      "other": "To eliminate such problems, you should minimize dependencies between your models modules and do as little work as possible at import time. To avoid executing code at import time, you can move it into a function and cache its results. The code will be executed when you first need its results. This concept is known as \"lazy evaluation\"."
+    },
+    "old": {
+      "other": "För att undvika sådana problem bör du minimera beroendena mellan modellmodulerna och göra så lite arbete som möjligt vid importen. För att undvika att köra kod vid importen kan du flytta den till en funktion och lagra dess resultat i en cache. Koden körs första gången du behöver resultatet. Detta kallas ”lazy evaluation”."
+    },
+    "readback": {
+      "other": "För att undvika sådana problem bör du minimera beroendena mellan modellmodulerna och göra så lite arbete som möjligt vid importen. För att undvika att köra kod vid importen kan du flytta den till en funktion och lagra dess resultat i en cache. Koden körs första gången du behöver resultatet. Detta kallas ”sen evaluering”."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:18dd09c59ae2b9148c503f1fd07967a1:l:sv",
+    "source": {
+      "other": "``django.contrib.admin`` automatically performs autodiscovery of ``admin`` modules in installed applications. To prevent it, change your :setting:`INSTALLED_APPS` to contain ``'django.contrib.admin.apps.SimpleAdminConfig'`` instead of ``'django.contrib.admin'``."
+    },
+    "old": {
+      "other": "``django.contrib.admin`` utför automatiskt autodiscovery av ``admin``-moduler i installerade appar. För att förhindra det, ändra din :setting:`INSTALLED_APPS` så att den innehåller ``'django.contrib.admin.apps.SimpleAdminConfig'`` istället för ``'django.contrib.admin'``."
+    },
+    "readback": {
+      "other": "``django.contrib.admin`` söker automatiskt efter ``admin``-moduler i installerade appar. För att förhindra det kan du ändra :setting:`INSTALLED_APPS` så att den innehåller ``'django.contrib.admin.apps.SimpleAdminConfig'`` i stället för ``'django.contrib.admin'``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8371c83a90d6af8efca476d78e2efe93:l:sv",
+    "source": {
+      "other": "``RuntimeWarning: Accessing the database during app initialization is discouraged.`` This warning is triggered for database queries executed before apps are ready, such as during module imports or in the :meth:`AppConfig.ready` method. Such premature database queries are discouraged because they will run during the startup of every management command, which will slow down your project startup, potentially cache stale data, and can even fail if migrations are pending."
+    },
+    "old": {
+      "other": "``RuntimeWarning: Accessing the database during app initialization is discouraged.`` Den här varningen utlöses av databasfrågor som körs innan apparna är klara, till exempel vid modulimport eller i metoden :meth:`AppConfig.ready`. Sådana frågor bör undvikas eftersom de körs när varje hanteringskommando startas. Det gör att projektet startar långsammare, kan leda till att inaktuella data lagras i cachen och kan till och med misslyckas om migreringar väntar."
+    },
+    "readback": {
+      "other": "``RuntimeWarning: Accessing the database during app initialization is discouraged.`` Den här varningen utlöses av databasfrågor som körs innan apparna är klara, till exempel vid modulimport eller i metoden :meth:`AppConfig.ready`. Sådana frågor bör undvikas eftersom de körs när varje hanteringskommando startas. Det gör att projektet startar långsammare, kan leda till att inaktuella data lagras i cachen och kan till och med misslyckas om migreringar väntar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:43950b5f32743a1e270ec21441ab8396:l:sv",
+    "source": {
+      "other": "System check framework"
+    },
+    "old": {
+      "other": "Ramverk för systemkontroll"
+    },
+    "readback": {
+      "other": "Ramverk för systemkontroller"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ffef372267aa754803bde8ed381a03c4:l:sv",
+    "source": {
+      "other": "The warnings and errors raised by system checks must be instances of ``CheckMessage``. An instance encapsulates a single reportable error or warning. It also provides context and hints applicable to the message, and a unique identifier that is used for filtering purposes."
+    },
+    "old": {
+      "other": "De varningar och fel som systemkontroller ger upphov till måste vara instanser av ``CheckMessage``. En instans inkapslar ett enda rapporterbart fel eller en varning. Den innehåller också sammanhang och tips som gäller för meddelandet samt en unik identifierare som används för filtrering."
+    },
+    "readback": {
+      "other": "De varningar och fel som systemkontroller ger upphov till måste vara instanser av ``CheckMessage``. En instans kapslar in ett enda fel eller en varning som ska rapporteras. Den innehåller också sammanhang och tips för meddelandet samt en unik identifierare som används för filtrering."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d7b5f318f3a83da6f61467181392127d:l:sv",
+    "source": {
+      "other": "The severity of the message. Use one of the predefined values: ``DEBUG`` , ``INFO``, ``WARNING``, ``ERROR``, ``CRITICAL``. If the level is greater or equal to ``ERROR``, then Django will prevent management commands from executing. Messages with level lower than ``ERROR`` (i.e. warnings) are reported to the console, but can be silenced."
+    },
+    "old": {
+      "other": "Meddelandets allvarlighetsgrad. Använd ett av de fördefinierade värdena: ``DEBUG`` , ``INFO``, ``WARNING``, ``ERROR``, ``CRITICAL``. Om nivån är större än eller lika med ``ERROR`` förhindrar Django att hanteringskommandon körs. Meddelanden med en nivå under ``ERROR`` (det vill säga varningar) rapporteras till konsolen, men kan tystas."
+    },
+    "readback": {
+      "other": "Meddelandets allvarlighetsgrad. Använd ett av de fördefinierade värdena ``DEBUG``, ``INFO``, ``WARNING``, ``ERROR``, ``CRITICAL``. Om nivån är högre än eller lika med ``ERROR`` förhindrar Django att hanteringskommandon körs. Meddelanden med en nivå under ``ERROR`` (det vill säga varningar) rapporteras till konsolen men kan tystas."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7ced1f15967c13b2b3b46ba56574e386:l:sv",
+    "source": {
+      "other": "Optional. An object providing context for the message (for example, the model where the problem was discovered). The object should be a model, field, or manager or any other object that defines a ``__str__()`` method. The method is used while reporting all messages and its result precedes the message."
+    },
+    "old": {
+      "other": "Valfritt. Ett objekt som ger sammanhang åt meddelandet, till exempel modellen där problemet upptäcktes. Objektet bör vara en modell, ett fält, en hanterare eller något annat objekt som definierar metoden ``__str__()``. Metoden används när meddelanden rapporteras och dess resultat placeras före meddelandet."
+    },
+    "readback": {
+      "other": "Valfritt. Ett objekt som ger sammanhang åt meddelandet, till exempel modellen där problemet upptäcktes. Objektet bör vara en modell, ett fält, en hanterare eller något annat objekt som definierar metoden ``__str__()``. Metoden används när meddelanden rapporteras och dess resultat placeras före meddelandet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cd3d0363709490e94ef16ba66576a478:l:sv",
+    "source": {
+      "other": "``admin``: Checks of any admin site declarations."
+    },
+    "old": {
+      "other": "``admin``: Kontrollerar deklarationer av administrationswebbplatser."
+    },
+    "readback": {
+      "other": "``admin``: Kontrollerar deklarationer av administrationswebbplatser."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7c6a726e75f79ead806efa992b03f873:l:sv",
+    "source": {
+      "other": "``database``: Checks database-related configuration issues. Database checks are not run by default because they do more than only static code analysis as most regular checks do. They are only run by the :djadmin:`migrate` command or if you specify configured database aliases using the ``--database`` option when calling the :djadmin:`check` command."
+    },
+    "old": {
+      "other": "``database``: Kontrollerar problem med databaskonfigurationen. Databaskontroller körs inte som standard eftersom de gör mer än den statiska kodanalys som de flesta vanliga kontroller utför. De körs bara av kommandot :djadmin:`migrate` eller om du anger konfigurerade databasalias med alternativet ``--database`` när du anropar kommandot :djadmin:`check`."
+    },
+    "readback": {
+      "other": "``database``: Kontrollerar databasrelaterade konfigurationsproblem. Databaskontroller körs inte som standard eftersom de går längre än den statiska kodanalys som de flesta vanliga kontroller utför. De körs bara av kommandot :djadmin:`migrate` eller om du anger konfigurerade databasalias med alternativet ``--database`` när du anropar kommandot :djadmin:`check`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:223aa63da0c2ef80cd258655c0c313eb:l:sv",
+    "source": {
+      "other": "``models``: Checks of model, field, and manager definitions."
+    },
+    "old": {
+      "other": "``models``: Kontroll av modell-, fält- och managerdefinitioner."
+    },
+    "readback": {
+      "other": "``models``: Kontrollerar definitioner av modeller, fält och hanterare."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9482475b21d92337369d6f4fcd0ee98:l:sv",
+    "source": {
+      "other": "Core system checks"
+    },
+    "old": {
+      "other": "Kontroller av kärnsystem"
+    },
+    "readback": {
+      "other": "Kontroller av kärnsystemet"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:253fedfc6f2e533dccefd4ed9d5b2551:l:sv",
+    "source": {
+      "other": "Asynchronous support"
+    },
+    "old": {
+      "other": "Asynkront stöd"
+    },
+    "readback": {
+      "other": "Stöd för asynkron körning"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:def998bdf0cb8119377224bf08554f99:l:sv",
+    "source": {
+      "other": "**async.E001**: You should not set the :envvar:`DJANGO_ALLOW_ASYNC_UNSAFE` environment variable in deployment. This disables :ref:`async safety protection <async-safety>`."
+    },
+    "old": {
+      "other": "**async.E001**: Du bör inte ange miljövariabeln :envvar:`DJANGO_ALLOW_ASYNC_UNSAFE` vid distribution. Det inaktiverar :ref:`säkerhetsskyddet för asynkron körning <async-safety>`."
+    },
+    "readback": {
+      "other": "**async.E001**: Du bör inte ange miljövariabeln :envvar:`DJANGO_ALLOW_ASYNC_UNSAFE` vid driftsättning. Det inaktiverar :ref:`skyddet för säker asynkron körning <async-safety>`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c6d551f43e3dd989152c6999cbf53358:l:sv",
+    "source": {
+      "other": "Caches"
+    },
+    "old": {
+      "other": "Cacher"
+    },
+    "readback": {
+      "other": "Cacheminnen"
+    }
   }
 ]
