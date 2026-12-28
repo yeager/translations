@@ -72,7 +72,7 @@ settings-privacy-keep-forever = För alltid
 settings-privacy-clear-history = Rensa historik
 settings-privacy-clear = Rensa
 settings-privacy-clear-title = Vill du rensa filhistoriken?
-settings-privacy-clear-description = Appar visar inte längre filerna du öppnade nyligen. Själva filerna ligger kvar där de är.
+settings-privacy-clear-description = Filerna ligger kvar där de är.
 
 ## Privacy: trash and temporary files
 
@@ -121,7 +121,7 @@ settings-security-signed-startup-purpose = Låter bara programvara som är signe
 settings-security-signed-startup-restart = Börjar användas efter att du startar om
 settings-security-signed-startup-next = Luft har en ny nyckel för Secure Boot som behöver läggas till på datorn
 settings-security-signed-startup-finish = Slutför konfigurationen av Secure Boot på den blå skärmen när du startar om
-settings-security-signed-startup-retry = Den blå skärmen passerades utan att konfigurationen slutfördes. Den visas igen vid omstart
+settings-security-signed-startup-retry = Du missade den blå skärmen. Den visas igen när du startar om.
 settings-security-signed-startup-gave-up = Secure Boot blev inte konfigurerat efter några omstarter
 settings-security-try-again = Försök igen
 
@@ -137,13 +137,13 @@ settings-security-anti-cheat-ready-description = Spel kan kontrollera hur datorn
 # Setting up Secure Boot means adding Luft's signing key to the computer on a blue firmware screen (shim's MokManager)
 # after a restart, with an eight-digit code. Don't call it a "key" here, so it isn't confused with the recovery key.
 
-settings-secure-boot-not-set-up = Ännu inte konfigurerad för Luft
+settings-secure-boot-not-set-up = Ännu inte konfigurerat för Luft
 settings-secure-boot-off = Secure Boot är avstängt
-settings-secure-boot-off-description = Du kan aktivera den i datorns inställningar för fast programvara
-settings-secure-boot-ready = Konfigurerad för Luft
+settings-secure-boot-off-description = Du kan aktivera funktionen i datorns inställningar för fast programvara
+settings-secure-boot-ready = Konfigurerat för Luft
 settings-secure-boot-pending-title = Slutför konfigurationen av Secure Boot
 settings-secure-boot-pending-description = Starta om och följ sedan stegen nedan på den blå skärmen som visas
-settings-secure-boot-missed-description = Den blå skärmen passerades förra gången. Starta om och försök igen med samma kod
+settings-secure-boot-missed-description = Du missade den blå skärmen förra gången. Starta om och försök igen med samma kod.
 settings-secure-boot-none-title = Konfigurera Secure Boot för Luft
 settings-secure-boot-next-title = Lägg till Lufts nya nyckel för Secure Boot
 settings-secure-boot-none-description = Det krävs en omstart och en kod som du skriver på en blå skärm
@@ -178,7 +178,7 @@ settings-security-restart-now = Starta om nu
 # The level comes from the firmware's Host Security ID (HSI), from 0 up to the highest level this computer supports.
 
 settings-security-hardware = Maskinvarusäkerhet
-settings-security-hardware-level-0 = Din maskinvara har få av de skydd den skulle kunna ha
+settings-security-hardware-level-0 = Din maskinvara har få av de skydd som den skulle kunna ha
 settings-security-hardware-level-1 = Din maskinvara har grundläggande skydd
 settings-security-hardware-level-2 = Din maskinvara har de viktiga skydden
 settings-security-hardware-level-3 = Din maskinvara är väl skyddad
@@ -213,7 +213,7 @@ settings-security-hardware-fix-unknown =
 
 settings-usb-mode = USB-enheter
 settings-usb-mode-off = Tillåt alla
-settings-usb-mode-while-locked = Vänta medan datorn är låst
+settings-usb-mode-while-locked = Vänta tills datorn låsts upp
 settings-usb-mode-no-drives = Inga USB-diskar
 settings-usb-mode-known-only = Endast kända enheter
 settings-usb-mode-off-description = Nya enheter fungerar direkt, även när datorn är låst
@@ -259,8 +259,8 @@ settings-encryption-turn-on-blocked = Den här datorn kan inte krypteras just nu
 settings-encryption-turn-on-description = Dina filer ligger kvar där de är.
 settings-encryption-check-in-place = Luft kan kryptera sin partition där den är.
 settings-encryption-check-not-in-place = Lufts partition kan inte krypteras där den är. Installera Luft igen för att kryptera den.
-settings-encryption-check-plugged-in = Datorn är ansluten.
-settings-encryption-check-on-battery = Anslut datorn. Krypteringen tar en stund och strömmen ska inte ta slut halvvägs.
+settings-encryption-check-plugged-in = Datorn är ansluten till ström.
+settings-encryption-check-on-battery = Anslut datorn till ström. Krypteringen tar en stund och bör inte avbrytas för att strömmen tar slut.
 settings-encryption-save-key-title = Spara återställningsnyckeln
 settings-encryption-save-key-description = Förvara den någon annanstans än på den här datorn.
 settings-encryption-unlock-title = Så låses disken upp
@@ -268,8 +268,8 @@ settings-encryption-unlock-chip = Säkerhetschippet låser upp disken av sig sj�
 settings-encryption-unlock-passphrase = Välj en lösenfras som du skriver varje gång datorn startar.
 settings-encryption-ready-title = Redo att kryptera
 settings-encryption-summary-room = Luft gör plats på sin partition nu och börjar kryptera när du startar om.
-settings-encryption-summary-background = Sedan krypterar den i bakgrunden medan du använder datorn. Låt den vara ansluten. Ett avbrott pausar den bara.
-settings-encryption-summary-chip = Tills det är klart förvarar säkerhetschippet återställningsnyckeln, så omstart frågar inte efter något.
+settings-encryption-summary-background = Sedan krypteras disken i bakgrunden medan du använder datorn. Låt datorn vara ansluten till ström. Ett avbrott pausar bara krypteringen.
+settings-encryption-summary-chip = Tills krypteringen är klar förvarar säkerhetschippet återställningsnyckeln, så du behöver inte ange något när du startar om.
 settings-encryption-summary-recovery-key = Tills det är klart frågar den efter återställningsnyckeln vid start i stället för din lösenfras.
 # Button, verb: starts encrypting this computer
 settings-encryption-encrypt = Kryptera
@@ -360,7 +360,7 @@ settings-recovery-title = Återställningsnyckel
 settings-recovery-description = Ger dig åtkomst om disken inte kan låsas upp automatiskt
 settings-recovery-show = Visa
 settings-recovery-replace = Ersätt
-settings-recovery-older-description = Ersätt den med 12 ord som är lättare att skriva.
+settings-recovery-older-description = Ersätt den med en ny nyckel på 12 ord som är lättare att skriva
 settings-recovery-replace-title = Vill du ersätta återställningsnyckeln?
 settings-recovery-replace-description = Den nuvarande nyckeln slutar fungera och du får en ny att spara.
 settings-recovery-replace-key = Ersätt nyckeln
@@ -431,7 +431,7 @@ settings-passwords-history-signed-unnamed = { $app } signerade med ett sparat l�
 settings-passwords-history-clear = Rensa historik
 settings-passwords-history-clear-button = Rensa
 settings-passwords-history-clear-title = Vill du rensa senaste åtkomst?
-settings-passwords-history-clear-confirm = Listan över vilka appar som har använt nyckelringen och när raderas. Dina sparade lösenord och nycklar finns kvar som de är.
+settings-passwords-history-clear-confirm = Dina sparade lösenord och nycklar förblir oförändrade.
 
 ## Passwords and keys: SSH keys
 # SSH is a protocol name and stays untranslated.
@@ -453,7 +453,7 @@ settings-passwords-ssh-remove-description = Servrar som bara godtar den här nyc
 settings-passwords-ssh-add-title = Lägg till en SSH-nyckel
 settings-passwords-ssh-add-description = En ny nyckel skapas på den här datorn. Kopiera den publika nyckeln till servrarna du vill logga in på.
 settings-passwords-ssh-name = Namn
-settings-passwords-ssh-name-placeholder = Till exempel jobbdatorn
+settings-passwords-ssh-name-placeholder = Till exempel jobbets bärbara dator
 settings-passwords-ssh-chip = Förvara den i säkerhetschippet
 settings-passwords-ssh-chip-description = Den kan aldrig kopieras från den här datorn, inte ens av dig
 settings-passwords-ssh-chip-unsupported = Den här datorns säkerhetschip kan inte förvara SSH-nycklar
@@ -470,7 +470,7 @@ settings-remote-login-on-home = På för enheter i hemnätverk
 settings-remote-login-on-everywhere = På för enheter i alla nätverk
 settings-remote-login-after-start = När datorn har startat måste du logga in på den en gång innan du ansluter.
 settings-remote-login-turn-on-title = Slå på fjärrinloggning?
-settings-remote-login-turn-on-description = Alla med en nyckel du lägger till kan då styra datorn från en annan enhet som du. Till en början kan bara ditt konto logga in och bara med en nyckel.
+settings-remote-login-turn-on-description = Alla med en nyckel du lägger till kan då styra datorn från en annan enhet med dina rättigheter. Till en början kan bara ditt konto logga in och bara med en nyckel.
 settings-remote-login-addresses = Adresser
 settings-remote-login-reachable = Nåbar på
 settings-remote-login-host-keys = Datorns nycklar
@@ -542,14 +542,14 @@ settings-recovery-check-description = Skriv återställningsnyckeln från kopian
 settings-recovery-check-description-stored = Skriv återställningsnyckeln från kopian du sparade eller lämna fältet tomt för att kontrollera kopian som datorn förvarar. Ingenting ändras på datorn.
 settings-recovery-check-field = Återställningsnyckel
 settings-recovery-check-works = Den här nyckeln låser upp din disk. Förvara den där du hittade den.
-settings-recovery-check-works-older = Den här nyckeln låser upp din disk men är av en äldre typ. Ersätt den med 12 ord och spara dem.
+settings-recovery-check-works-older = Den här nyckeln låser upp disken men är av en äldre typ. Ersätt den med en nyckel på 12 ord och spara den nya.
 settings-recovery-check-fails = Den här nyckeln låser inte upp din disk. Kontrollera om du skrivit fel eller ersätt den med en ny nyckel och spara den.
 
 ## Turning protections off
 
-settings-usb-turn-off-title = Sluta vänta med att aktivera USB-enheter?
+settings-usb-turn-off-title = Tillåta USB-enheter direkt?
 settings-usb-turn-off-warning = Allt som ansluts medan datorn är låst fungerar då direkt, även en enhet som utger sig för att vara ett tangentbord.
-settings-usb-turn-off = Sluta vänta
+settings-usb-turn-off = Tillåt direkt
 settings-security-secure-boot-off-description = Din disk är krypterad men Secure Boot är avstängt, så inget kontrollerar vad som startar före Luft. Aktivera funktionen i datorns inställningar för fast programvara.
 
 ## Unlocking by itself while Secure Boot is off
@@ -572,14 +572,14 @@ settings-homes-retire = Ta bort konto
 settings-homes-retire-open = Ta bort konto…
 settings-homes-archive = { $user } förlorar åtkomsten. Filerna finns kvar på datorn om du inte också raderar dem.
 settings-homes-retire-delete = Ta bort konto och radera filer
-settings-homes-kept = Borttaget, { $size } filer behölls
+settings-homes-kept = Borttaget, filer på { $size } behölls
 settings-homes-restore = Återställ konto
 settings-homes-restore-open = Återställ konto…
 settings-homes-restore-help = { $user } får tillbaka sitt konto och sina filer och loggar in med sitt tidigare lösenord.
 settings-homes-their-password = Lösenord för { $user }
 settings-homes-erase = Radera filer
 settings-homes-erase-open = Radera filer…
-settings-homes-erase-warning = Detta raderar permanent filerna som { $user } lämnade på datorn.
+settings-homes-erase-warning = Filerna som { $user } lämnade på datorn raderas permanent.
 settings-homes-reset = Återställ lösenord
 settings-homes-reset-open = Återställ lösenord…
 settings-homes-reset-warning = Använd återställningsnyckeln för { $user }. Det gamla lösenordet kan fortfarande behövas för sparade lösenord.
@@ -601,8 +601,8 @@ settings-homes-fingerprint-open = Fingeravtryck vid start…
 settings-homes-fingerprint-help = Tillåt dina nuvarande fingeravtryck att låsa upp hemkatalogen efter en betrodd start.
 settings-homes-allow-fingerprint = Tillåt
 settings-homes-forget-fingerprint = Stäng av
-settings-homes-reseal = Lita på den här starten
-settings-homes-reseal-open = Lita på den här starten…
+settings-homes-reseal = Godkänn den här starten
+settings-homes-reseal-open = Godkänn den här starten…
 settings-homes-key = Din återställningsnyckel
 settings-homes-user-key = Återställningsnyckel för { $user }
 settings-homes-check = Kontrollera de 12 orden och deras ordning.

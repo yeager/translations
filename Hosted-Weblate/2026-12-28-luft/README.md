@@ -137,3 +137,5 @@ Integritetssidan har granskats mot den engelska texten. Konton, Google Drive, se
 Installationsguidens 275 poster har jämförts radvis med engelskan. Flera tillagda påståenden och otydliga formuleringar togs bort eller förtydligades. Se setup/additions.ftl och setup/corrections.ftl.
 
 Installationsprogrammets 56 poster jämfördes med källkoden. Fel om systemversioner och säkerhetsetiketter förtydligades. Nya patchen klarade Lufts egen lint och runtime-test.
+
+Skyddsinställningarnas 449 poster har jämförts radvis med engelskan. Bland annat förtydligades återställningsnycklar, USB-regler, kryptering och fjärrinloggning. Lufts egen lint och runtime-test passerade för den nya patchen.
