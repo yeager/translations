@@ -1,0 +1,85 @@
+[issue_types]
+AirGappedKeyExpiring|Nyckeln på servern har ett eget slutdatum. Hämta den förnyade nyckeln från Inställningar och ange den som SCANOPY_LICENSE_KEY.
+AirGappedRenewalInvoice|Nyckeln på servern har ett eget slutdatum. Då skickas förnyelsefakturan och en förnyad nyckel finns i Inställningar, giltig till 30 dagar efter fakturans förfallodatum. Ange den som SCANOPY_LICENSE_KEY och betala fakturan senast på förfallodagen.
+BillingPastDue|En kortbetalning misslyckades eller en faktura har förfallit, så abonnemanget är förfallet.
+ClientIpSourceNotSet|Begäranden når servern via en proxy, så alla användare delar en gemensam gräns för inloggningsförsök och autentiseringsloggarna visar proxyns adress.
+CredentialUnansweredOnDaemonHost|Inget på datorn där bakgrundstjänsten körs svarade på autentiseringsuppgiften, så den nådde aldrig en enhet där.
+DaemonHealth|Bakgrundstjänsten kan inte skanna förrän dess status har åtgärdats.
+DefaultDatabasePassword|PostgreSQL använder lösenordet från Scanopys installationsfiler, som vem som helst kan slå upp.
+EmailDeliveryFailing|Servern kan inte skicka e-post, så lösenordsåterställningar, kontoverifiering och problemvarningar misslyckas.
+FailedScans|Fysiska länkar ritades inte ut, eftersom en skanning ritar dem först när den slutförts.
+InsecureSessionCookies|Servern tillhandahålls via HTTPS och dess sessionskakor skickas också över vanlig HTTP.
+LicenseExpiring|När licensen löper ut fortsätter servern i ytterligare 7 dagar och blir sedan skrivskyddad.
+LicenseInstanceLimit|Servrar utöver abonnemangets gräns är skrivskyddade.
+MissingPaymentMethod|Utan betalningssätt slutar abonnemanget vid nästa förnyelse.
+PublicUrlNotSet|SCANOPY_PUBLIC_URL är inte angiven, så inbjudningar och tjänstens anslutningsförfrågningar blockeras och e-postlänkar och OIDC-inloggning pekar på standardvärdet localhost.
+RunWarnings|Bakgrundstjänstens senaste skanning kunde inte läsa en del av nätverket.
+ServerHealth|En licensierad servers installation, avstämningar eller version kräver åtgärd.
+SiteWithoutDaemon|Inget på platsen skannas förrän den har en bakgrundstjänst.
+TargetlessCredential|Ingen plats, värd eller identifiering använder autentiseringsuppgiften, så ingen bakgrundstjänst får den.
+TrialEndingWithQuote|När du godkänner offerten skickas den första fakturan och licensen fortsätter gälla. Om den inte godkänns före provperiodens slut löper licensen ut.
+TrialEndingWithoutPayment|Utan ett registrerat kort eller en godkänd offert slutar abonnemanget med provperioden.
+UnconfirmedHosts|Andra enheter rapporterade dessa värdar och ingen skanning har nått dem ännu.
+UnconfirmedSubnets|Andra enheter rapporterade dessa undernät och ingen skanning har nått dem ännu.
+UncoveredIntegration|Skanningar hittade den här integrationen på dina värdar, men ingen autentiseringsuppgift låter en bakgrundstjänst läsa vad den rapporterar.
+UpgradeAvailable|En nyare version av Scanopy har släppts.
+[setup_items]
+ApiKeys|Läs och uppdatera inventeringen från skript och andra verktyg.
+ApplicationTags|Tagga en värd eller tjänst med en applikation för att se vad som ingår i den som en grupp på kartan.
+ClientTags|Skapa en tagg för varje kund du hanterar. Tagga varje plats med dess kund för att lista platserna under kunden.
+Dependencies|Registrera vilka tjänster som är beroende av varandra och se vilken väg begäranden tar.
+DependencyTutorial|Registrera vilka tjänster som är beroende av varandra och se vilken väg begäranden tar.
+ExploreViews|Växla kartan till vyn för lager 2, arbetslaster eller applikationer.
+InstallDaemon|Bakgrundstjänsten skannar nätverket och rapporterar vad den hittar. Installera den på en värd i nätverket du vill kartlägga.
+InstallServer|Installera Scanopy på din egen server med licensnyckeln. Steget är klart när servern har stämt av.
+InviteTeam|Ditt abonnemang omfattar fler användarplatser. Bjud in personerna som driver nätverket tillsammans med dig.
+MultiSite|Ditt abonnemang omfattar fler platser. Lägg till en för varje anläggning du skannar.
+OpenTopology|Se värdarna, undernäten och länkarna som skanningen hittade.
+RunFirstScan|Bakgrundstjänsten är ansluten. Den första skanningen kartlägger nätverket.
+Share|Dela en skrivskyddad länk till en nätverkskarta eller bädda in den i en wiki.
+Tags|Tagga en värd, tjänst eller annan post. Taggar grupperar poster efter roll, ägare eller miljö och filtrerar alla listor.
+[discovery_terminal_reasons]
+Completed|Skanningen slutfördes normalt.
+DaemonBusy|Bakgrundstjänsten körde redan en annan skanning och nekade den här.
+DaemonDroppedSession|Bakgrundstjänsten körs och är inaktiv men hade inte längre den här skanningen, och slutrapporten nådde aldrig servern. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+DaemonOffline|Bakgrundstjänsten slutade stämma av med servern under skanningen, så varken förlopp eller avbrytning kunde nå fram. Kontrollera att tjänsten körs och når servern.
+DaemonReportedFailure|Bakgrundstjänsten rapporterade ett fel och stoppade skanningen.
+DaemonRestarted|Bakgrundstjänsten startades om under skanningen, så skanningens förlopp gick förlorat.
+DaemonUnreachable|Servern kunde inte nå bakgrundstjänsten för att starta, kontrollera eller stoppa skanningen. Kontrollera att tjänsten körs och kan nås från servern.
+SessionSilent|Bakgrundstjänsten fortsatte stämma av med servern men skickade inget om skanningen på 5 minuter, så servern slutade vänta. Tjänsten borde själv ha rapporterat en fastnad skanning. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+SessionStoppedAdvancing|Skanningen fortsatte i 20 minuter utan att hitta en värd eller slutföra ett steg, så tjänsten stoppade den. Inget steg bör ta så lång tid utan framsteg, inte ens SNMP-insamling som tar upp till 15 minuter per värd. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+SessionStoppedResponding|Skanningen slutade svara, så bakgrundstjänsten startade om för att återhämta sig. Rapportera det som ett fel och bifoga tjänstens logg för skanningen.
+StalledNoUpdates|Servern hörde inget från bakgrundstjänsten på 5 minuter och slutade vänta. Kontrollera att tjänsten körs och når servern.
+UserCancelled|Någon stoppade skanningen innan den var klar.
+WatchdogTimeout|Skanningen överskred maximal identifieringstid och tjänsten stoppade den. Höj tiden på fliken Prestanda eller fördela skanningens undernät mellan flera tjänster.
+[license_problems]
+certificate_dates|Servern underkände licensserverns certifikat eftersom det ligger utanför giltighetstiden och förblir skrivskyddad. Kontrollera serverns klocka. Den fortsätter försöka.
+connect|Servern kunde inte ansluta till app.scanopy.net och förblir skrivskyddad. Tillåt utgående HTTPS dit eller ange {proxy} om nätverket kräver en proxy. Den fortsätter försöka.
+dns|Servern kunde inte slå upp app.scanopy.net och förblir skrivskyddad. Kontrollera DNS-inställningarna. Den fortsätter försöka.
+instance_limit|Licensnyckeln körs redan på så många servrar som abonnemanget tillåter, så den här servern är skrivskyddad. Ta bort en server du inte längre kör under {license} i Scanopy Cloud och starta sedan om den här.
+key_malformed|Licensnyckeln är ofullständig eller ändrad, så servern är skrivskyddad. Kopiera den igen från {license} i Scanopy Cloud, ange SCANOPY_LICENSE_KEY och starta om servern.
+key_refused|Scanopy Cloud nekade licensnyckeln, så servern är skrivskyddad. Kopiera den igen från {license} i Scanopy Cloud, ange SCANOPY_LICENSE_KEY och starta om servern.
+key_regenerated|Licensnyckeln har ersatts, så servern är skrivskyddad. Kopiera den aktuella nyckeln från {license} i Scanopy Cloud, ange SCANOPY_LICENSE_KEY och starta om servern.
+organization_missing|Organisationen som licensnyckeln tillhör finns inte längre, så servern är skrivskyddad. Kontakta {email}.
+plan_has_no_key|Organisationens abonnemang saknar licensnyckel, så servern är skrivskyddad. Välj ett {plans} i Scanopy Cloud och starta sedan om servern.
+proxy|En proxy eller brandvägg svarade i stället för app.scanopy.net, så servern förblir skrivskyddad. Tillåt anslutningen till app.scanopy.net. Den fortsätter försöka.
+rate_limited|app.scanopy.net begränsar anrop från adressen, så servern förblir tills vidare skrivskyddad. Den fortsätter försöka.
+server_error|app.scanopy.net returnerade ett fel, så servern förblir tills vidare skrivskyddad. Den fortsätter försöka.
+timeout|app.scanopy.net svarade inte i tid, så servern förblir skrivskyddad. Tillåt utgående HTTPS dit eller ange {proxy} om nätverket kräver en proxy. Den fortsätter försöka.
+untrusted_certificate|Servern litar inte på certifikatet den fick för app.scanopy.net och förblir skrivskyddad. Om nätverket avlyssnar TLS, ange {ca_bundle} till din samling certifikatutfärdare. Den fortsätter försöka.
+[container_types]
+ApplicationUngrouped|Tjänster som inte tilldelats en applikation
+Application|Tjänster grupperade efter applikationstagg
+ContainerRuntime|Containrar grupperade efter körmiljö
+DeviceType|Värdar grupperade efter enhetstyp
+Host|Fysisk nätverksenhet
+Hypervisor|Virtuella maskiner grupperade efter hypervisor
+NestedServiceCategory|Element grupperade efter tjänstekategori
+NestedTag|Element grupperade efter tagg
+PortOpStatus|Portar grupperade efter driftstatus
+Root|Rotbehållare
+ServiceCategory|Tjänster grupperade efter kategori
+Stack|Arbetslaster som distribuerats tillsammans som en enhet
+Subnet|Behållare för nätverksundernät
+TrunkPort|Trunkportar som bär flera VLAN
+VLAN|Åtkomstportar grupperade efter sitt inbyggda VLAN
