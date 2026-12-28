@@ -253,3 +253,7 @@ Disks utrymmesvy har jämförts rad för rad, inklusive rensningsalternativen. S
 Disks paketdialoger har jämförts rad för rad, inklusive varningar inför flytt och radering. Se qa/manual-review.tsv. Ändringarna är lokala.
 
 Appnamnet Diskar har samordnats mellan katalogerna. Övriga språk i källkoden använder också lokaliserade namn för Disks.
+
+Årstiders katalog har jämförts rad för rad, inklusive egna bilder och rörelseinställningar. Se qa/manual-review.tsv. Ändringarna är lokala.
+
+Ljudlandskapskatalogen har jämförts rad för rad, inklusive sovtimer och uppspelning. Se qa/manual-review.tsv. Ändringarna är lokala.

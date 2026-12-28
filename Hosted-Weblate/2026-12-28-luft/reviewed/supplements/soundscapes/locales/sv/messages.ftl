@@ -1,5 +1,5 @@
 extension-name = Ljudlandskap
-extension-description = Skog, kafé, eld, vågor, regn och mjukt brus, blandat som du vill ha det, för att fokusera eller somna
+extension-description = Blanda skog, kafé, eld, vågor, regn och mjukt brus som du vill för att fokusera eller somna.
 soundscapes = Ljudlandskap
 
 forest = Skog
@@ -28,7 +28,7 @@ sleep-30 = 30 minuter
 sleep-60 = 1 timme
 sleep-90 = 1 timme 30 minuter
 pause-for-media = Pausa medan något annat spelas
-    .description = Musik och videor i andra appar. Uppspelningen återupptas när de slutar
+    .description = Uppspelningen återupptas när det andra ljudet slutar
 pause-for-calls = Pausa under samtal
     .description = När en app använder mikrofonen eller kameran
 
