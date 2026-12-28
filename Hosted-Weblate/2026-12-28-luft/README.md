@@ -49,3 +49,5 @@ Heft har 345 nya svenska poster för anteckningar, pennverktyg och inspelningar.
 Easel har 390 nya svenska poster för bildredigering, lager och arbetsytor. Se work/easel/.
 
 Phosphor har 175 nya svenska poster för skärm- och fönstereffekter. Se work/phosphor/.
+
+Magpie har 156 nya svenska poster för bildvisning, media, dokument och teckensnitt. Se work/magpie/.
