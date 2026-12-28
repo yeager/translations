@@ -30,15 +30,15 @@ software-appimage-update-unchecked = Uppdateringens signatur kunde inte kontroll
 software-declaration-unreadable = Det går inte att läsa vad appen begär av sin sandlåda: { $error }
 software-declaration-no-reason = En app som begär att få köras utanför sandlådan måste ange varför.
 software-declaration-stray-reason = Ett skäl får bara anges tillsammans med unsandboxed = true.
-software-declaration-folder = { $folder } är inte en katalog som en app kan begära åtkomst till.
+software-declaration-folder = { $folder } är inte en mapp som en app kan begära åtkomst till.
 software-declaration-device = { $device } är inte en enhet som en app kan begära åtkomst till.
-software-declaration-talk = { $name } är inte ett namn som en app kan få tillgång till.
+software-declaration-talk = { $name } är inte ett namn som en app kan begära åtkomst till.
 software-declaration-own = { $name } är inte ett namn som en app kan äga.
 software-declaration-windows = { $access } är inte en åtgärd som en app kan utföra med fönster.
 
 ## Apps in a folder
 
-software-folder-no-app = Katalogen innehåller ingen app.
+software-folder-no-app = Mappen innehåller ingen app.
 software-folder-not-copied = Det gick inte att kopiera { $path }.
 
 ## Flatpak
@@ -57,7 +57,7 @@ software-deb-unknown-packing = Paketet är packat på ett sätt som Schelf inte 
 software-package-other-computer = Paketet är avsett för datorer med { $architecture }, inte för den här datorn.
 software-ubuntu-not-started = Ubuntu kunde inte starta.
 software-ubuntu-no-account = Ditt konto kunde inte hittas.
-software-ubuntu-lacks = Det kräver programvara som Ubuntu saknar och kan därför inte installeras här.
+software-ubuntu-lacks = Appen kräver programvara som Ubuntu saknar och kan därför inte installeras här.
 software-ubuntu-unreachable = Det gick inte att nå Ubuntus programvarukällor. Kontrollera anslutningen och försök igen.
 software-ubuntu-unverified = Det som hämtades från Ubuntu stämde inte med det som Ubuntu signerade och användes därför inte.
 software-ubuntu-unchecked = Det som hämtades från Ubuntu kunde inte kontrolleras.

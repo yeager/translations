@@ -151,3 +151,5 @@ Systeminställningarnas 452 poster granskades mot engelskan. Bland annat förtyd
 Nätverks- och Bluetooth-inställningarnas 323 poster granskades mot engelskan. Bland annat rättades formuleringar om nycklar, parkoppling och anslutningar.
 
 Rovers 332 poster jämfördes radvis med engelskan. Bland annat förtydligades filbehörigheter, Git-åtgärder och ersättning av filer.
+
+Programvarutjänstens 63 poster jämfördes med engelskan. Felmeddelanden om installation och sandlådans mappar förtydligades.
