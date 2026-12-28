@@ -1,0 +1,3 @@
+# GRASS
+
+2026-12-28. Weblate före: 46 010/51 156 översatta, 5 146 ofärdiga. Senaste officiella GitHub-release 8.6.0, 2026-12-16. Fullständigt originalarkiv hämtat. Källtexter och tekniska platshållare kontrollerade. Grundversionen fick 125 rättade/nya bibliotekssträngar, 58 modulsträngar och 148 gränssnittssträngar. Ändringar återlästa från servern. Länkade 8.5/8.6-versioner hade samma översättningar vid återläsning. msgfmt och l10n-lint genomförda på skickade deltan. Återstående strängar är ofärdiga, och flera befintliga översättningar har ännu inte radgranskats. Ingen automatisk godkänning av osäkra TM-träffar.

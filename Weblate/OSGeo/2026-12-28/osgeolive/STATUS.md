@@ -5,3 +5,5 @@
 Första importerna gav contact 0/1, copyright 2/6, download 0/2, index 0/3 och 52nSOS_overview 0/1 (uppdaterade/totalt). Källtexterna skiljer sig från de äldre lokala filerna.
 
 Serverns kompletta ZIP hämtades och jämfördes med lokala förslag. Endast matchande källtexter med ändrad svensk text skickades. 64 strängar i 11 komponenter finns i live-deltas. Samtliga 64 har verifierats exakt mot ett nytt serverarkiv. Quickstart för deegree innehöll en redan identisk sträng. Deltan kontrollerades med msgfmt och l10n-lint utan --gtk. De äldre förslagen är inte verifierade för uppladdning. Återstående komponenter kräver granskning mot serverns aktuella källtexter.
+
+Ytterligare 26 strängar skickades och återlästes i presentation, geoserver_quickstart, geotools_overview och deegree_overview. De tekniska beteckningarna i presentation bevarades oförändrade. Deltan kontrollerade med msgfmt och l10n-lint.
