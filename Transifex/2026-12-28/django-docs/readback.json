@@ -29710,5 +29710,245 @@
     "readback": {
       "other": "Det finns också vissa detaljer att tänka på när modeller sparas. Se avsnitten nedan."
     }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9c691f2491106bd0f0b969aaa95c1c68:l:sv",
+    "source": {
+      "other": "**Preprocess the data.** Each field's :meth:`~django.db.models.Field.pre_save` method is called to perform any automated data modification that's needed. For example, the date/time fields override ``pre_save()`` to implement :attr:`~django.db.models.DateField.auto_now_add` and :attr:`~django.db.models.DateField.auto_now`."
+    },
+    "old": {
+      "other": "**Förbehandla data.** Varje fälts metod :meth:`~django.db.models.Field.pre_save` anropas för att göra de automatiska ändringar av data som behövs. Datum- och tidsfälten åsidosätter exempelvis ``pre_save()`` för att implementera :attr:`~django.db.models.DateField.auto_now_add` och :attr:`~django.db.models.DateField.auto_now`."
+    },
+    "readback": {
+      "other": "**Förbehandla data.** Varje fälts metod :meth:`~django.db.models.Field.pre_save` anropas för att göra de automatiska ändringar av data som behövs. Datum- och tidsfälten åsidosätter exempelvis ``pre_save()`` för att implementera :attr:`~django.db.models.DateField.auto_now_add` och :attr:`~django.db.models.DateField.auto_now`."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8ab13ac7e41a9f440cc2d6f512564f89:l:sv",
+    "source": {
+      "other": "**Insert the data into the database.** The preprocessed, prepared data is composed into an SQL statement for insertion into the database."
+    },
+    "old": {
+      "other": "**Infoga data i databasen.** De förbehandlade och förberedda uppgifterna sammanställs till en SQL-sats som infogas i databasen."
+    },
+    "readback": {
+      "other": "**Infoga data i databasen.** De förbehandlade och förberedda uppgifterna sammanställs till en SQL-sats för infogning i databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b9f55d53adb46fd4665e1df5a63bf5a9:l:sv",
+    "source": {
+      "other": "You may have noticed Django database objects use the same ``save()`` method for creating and changing objects. Django abstracts the need to use ``INSERT`` or ``UPDATE`` SQL statements. Specifically, when you call ``save()`` and the object's primary key attribute does **not** define a :attr:`~django.db.models.Field.default` or :attr:`~django.db.models.Field.db_default`, Django follows this algorithm:"
+    },
+    "old": {
+      "other": "Du kanske har märkt att Djangos databasobjekt använder samma ``save()``-metod för att skapa och ändra objekt. Django abstraherar behovet av att använda ``INSERT`` eller ``UPDATE`` SQL-satser. När du anropar ``save()`` och objektets primära nyckelattribut **inte** definierar en :attr:`~django.db.models.Field.default` eller :attr:`~django.db.models.Field.db_default`, följer Django denna algoritm:"
+    },
+    "readback": {
+      "other": "Du kanske har märkt att Djangos databasobjekt använder samma ``save()``-metod för att skapa och ändra objekt. Django döljer behovet av att använda SQL-satserna ``INSERT`` eller ``UPDATE``. När du anropar ``save()`` och objektets primärnyckelattribut **inte** definierar en :attr:`~django.db.models.Field.default` eller :attr:`~django.db.models.Field.db_default` följer Django denna algoritm:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:93469195c4a6eaad5e552a2c7ff682e8:l:sv",
+    "source": {
+      "other": "The one gotcha here is that you should be careful not to specify a primary-key value explicitly when saving new objects, if you cannot guarantee the primary-key value is unused. For more on this nuance, see `Explicitly specifying auto-primary-key values`_ above and `Forcing an INSERT or UPDATE`_ below."
+    },
+    "old": {
+      "other": "Det enda problemet här är att du bör vara försiktig så att du inte uttryckligen anger ett primärnyckelvärde när du sparar nya objekt, om du inte kan garantera att primärnyckelvärdet är oanvänt. För mer information om denna nyans, se `Explicit specificering av auto-primary-key-värden`_ ovan och `Tvinga fram en INSERT eller UPDATE`_ nedan."
+    },
+    "readback": {
+      "other": "Var försiktig med att uttryckligen ange ett primärnyckelvärde när du sparar nya objekt om du inte kan garantera att värdet är oanvänt. Mer information finns i avsnitten `Ange värden för automatiskt skapade primärnycklar uttryckligen`_ ovan och `Tvinga fram en INSERT eller UPDATE`_ nedan."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:069f45a80baca5688920790766e364e0:l:sv",
+    "source": {
+      "other": "You can pass ``force_insert=(models.Model,)`` to force an ``INSERT`` statement for all parents. By default, ``force_insert=True`` only forces the insertion of a new row for the current model."
+    },
+    "old": {
+      "other": "Du kan skicka ``force_insert=(models.Model,)`` för att tvinga fram en ``INSERT``-sats för alla föräldrar. Som standard tvingar ``force_insert=True`` bara fram en ny rad för den aktuella modellen."
+    },
+    "readback": {
+      "other": "Du kan skicka ``force_insert=(models.Model,)`` för att tvinga fram en ``INSERT``-sats för alla föräldramodeller. Som standard tvingar ``force_insert=True`` bara fram en ny rad för den aktuella modellen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7e601e5a306062a7e8a19c31f8038284:l:sv",
+    "source": {
+      "other": "The process can be made robust, :ref:`avoiding a race condition <avoiding-race-conditions-using-f>`, as well as slightly faster by expressing the update relative to the original field value, rather than as an explicit assignment of a new value. Django provides :ref:`f-expressions` for performing this kind of relative update. Using :ref:`f-expressions`, the previous example is expressed as:"
+    },
+    "old": {
+      "other": "Processen kan göras robust, :ref:`genom att undvika ett konkurrensvillkor <avoiding-race-conditions-using-f>`, och något snabbare genom att uttrycka uppdateringen relativt fältets ursprungliga värde i stället för som en explicit tilldelning av ett nytt värde. Django tillhandahåller :ref:`f-expressions` för att utföra den här typen av relativ uppdatering. Med :ref:`f-expressions` uttrycks föregående exempel så här:"
+    },
+    "readback": {
+      "other": "Processen kan göras robustare och något snabbare genom att uttrycka uppdateringen relativt fältets ursprungliga värde, i stället för att uttryckligen tilldela ett nytt värde. Då undviker du också ett :ref:`konkurrensvillkor <avoiding-race-conditions-using-f>`. Django tillhandahåller :ref:`f-expressions` för den här typen av relativa uppdateringar. Med :ref:`f-expressions` uttrycks föregående exempel så här:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f50d551bbf62dc0d1e7f65332beacea3:l:sv",
+    "source": {
+      "other": "The ``update_fields`` argument can be any iterable containing strings. An empty ``update_fields`` iterable will skip the save. A value of ``None`` will perform an update on all fields."
+    },
+    "old": {
+      "other": "Argumentet ``update_fields`` kan vara ett itererbart objekt som innehåller strängar. Ett tomt ``update_fields`` gör att sparandet hoppas över. Värdet ``None`` gör att alla fält uppdateras."
+    },
+    "readback": {
+      "other": "Argumentet ``update_fields`` kan vara vilket itererbart objekt som helst som innehåller strängar. Ett tomt ``update_fields`` gör att sparandet hoppas över. Värdet ``None`` gör att alla fält uppdateras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3241ceb28dd2e7d4717828cef7016b8b:l:sv",
+    "source": {
+      "other": "When you :mod:`pickle` a model, its current state is pickled. When you unpickle it, it'll contain the model instance at the moment it was pickled, rather than the data that's currently in the database."
+    },
+    "old": {
+      "other": "När du serialiserar en modell med :mod:`pickle` sparas dess aktuella tillstånd. När du läser tillbaka den innehåller den modellinstansen som den såg ut vid serialiseringen, inte de data som för närvarande finns i databasen."
+    },
+    "readback": {
+      "other": "När du serialiserar en modell med :mod:`pickle` sparas dess aktuella tillstånd. När du läser tillbaka den innehåller den modellinstansen som den såg ut vid serialiseringen, inte de data som för närvarande finns i databasen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c1630dcde56807fdb667e2774756afee:l:sv",
+    "source": {
+      "other": "Other model instance methods"
+    },
+    "old": {
+      "other": "Andra metoder för modellinstans"
+    },
+    "readback": {
+      "other": "Andra metoder för modellinstanser"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:71d8de76de6b1230bb9a551de10192ac:l:sv",
+    "source": {
+      "other": "The ``__str__()`` method is called whenever you call ``str()`` on an object. Django uses ``str(obj)`` in a number of places. Most notably, to display an object in the Django admin site and as the value inserted into a template when it displays an object. Thus, you should always return a nice, human-readable representation of the model from the ``__str__()`` method."
+    },
+    "old": {
+      "other": "Metoden ``__str__()`` anropas när du anropar ``str()`` på ett objekt. Django använder ``str(obj)`` på ett antal ställen. Framför allt för att visa ett objekt på Django-adminsidan och som det värde som infogas i en mall när den visar ett objekt. Därför bör du alltid returnera en trevlig, mänskligt läsbar representation av modellen från metoden ``__str__()``."
+    },
+    "readback": {
+      "other": "Metoden ``__str__()`` anropas när du anropar ``str()`` på ett objekt. Django använder ``str(obj)`` på flera ställen, framför allt för att visa ett objekt i Djangos administrationsgränssnitt och som värde när ett objekt visas i en mall. Därför bör metoden ``__str__()`` alltid returnera en tydlig, läsbar representation av modellen."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7726512cb3d426034a090d577ef0704f:l:sv",
+    "source": {
+      "other": "The ``__hash__()`` method is based on the instance's primary key value. It is effectively ``hash(obj.pk)``. If the instance doesn't have a primary key value then a ``TypeError`` will be raised (otherwise the ``__hash__()`` method would return different values before and after the instance is saved), but changing the :meth:`~object.__hash__` value of an instance is forbidden in Python."
+    },
+    "old": {
+      "other": "Metoden ``__hash__()`` baseras på instansens primärnyckelvärde. I praktiken är den ``hash(obj.pk)``. Om instansen saknar ett primärnyckelvärde utlöses ett ``TypeError`` (annars skulle metoden ``__hash__()`` returnera olika värden före och efter att instansen sparats), men det är förbjudet i Python att ändra en instans :meth:`~object.__hash__`-värde."
+    },
+    "readback": {
+      "other": "Metoden ``__hash__()`` baseras på instansens primärnyckelvärde. I praktiken är den ``hash(obj.pk)``. Om instansen saknar ett primärnyckelvärde utlöses ett ``TypeError``. Annars skulle metoden ``__hash__()`` returnera olika värden före och efter att instansen sparats, och Python tillåter inte att en instans :meth:`~object.__hash__`-värde ändras."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1a957f8fad691de3577cc9ef4ed7b57:l:sv",
+    "source": {
+      "other": "Define a ``get_absolute_url()`` method to tell Django how to calculate the canonical URL for an object. To callers, this method should appear to return a string that can be used to refer to the object over HTTP."
+    },
+    "old": {
+      "other": "Definiera en metod ``get_absolute_url()`` för att tala om för Django hur objektets kanoniska URL beräknas. För den som anropar metoden ska den verka returnera en sträng som kan användas för att hänvisa till objektet via HTTP."
+    },
+    "readback": {
+      "other": "Definiera en metod ``get_absolute_url()`` för att tala om för Django hur objektets kanoniska URL beräknas. För den som anropar metoden ska den verka returnera en sträng som kan användas för att hänvisa till objektet via HTTP."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e6c74b8c8bb9e6cf8d23b894f5099d92:l:sv",
+    "source": {
+      "other": "One place Django uses ``get_absolute_url()`` is in the admin app. If an object defines this method, the object-editing page will have a \"View on site\" link that will jump you directly to the object's public view, as given by ``get_absolute_url()``."
+    },
+    "old": {
+      "other": "En plats där Django använder ``get_absolute_url()`` är i admin-appen. Om ett objekt definierar den här metoden kommer objektredigeringssidan att ha en \"Visa på webbplatsen\"-länk som hoppar direkt till objektets offentliga vy, som ges av ``get_absolute_url()``."
+    },
+    "readback": {
+      "other": "Django använder bland annat ``get_absolute_url()`` i administrationsappen. Om ett objekt definierar den här metoden får objektets redigeringssida en länk, ”Visa på webbplatsen”, som leder direkt till objektets offentliga vy enligt ``get_absolute_url()``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ad28e6232ee0e2893517c3e7680ee55c:l:sv",
+    "source": {
+      "other": "Note that in the case of identical date values, these methods will use the primary key as a tie-breaker. This guarantees that no records are skipped or duplicated. That also means you cannot use those methods on unsaved objects."
+    },
+    "old": {
+      "other": "Observera att om datumvärdena är identiska kommer dessa metoder att använda primärnyckeln som utslagsgivande. Detta garanterar att inga poster hoppas över eller dupliceras. Det innebär också att du inte kan använda dessa metoder på osparade objekt."
+    },
+    "readback": {
+      "other": "Observera att dessa metoder använder primärnyckeln för att skilja mellan poster med identiska datumvärden. Det garanterar att inga poster hoppas över eller dupliceras. Det innebär också att du inte kan använda metoderna på osparade objekt."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4aa415439a18eb9d387fb1afbdf0b3b9:l:sv",
+    "source": {
+      "other": "The ``ModelState`` object has three attributes: ``adding``, a flag which is ``True`` if the model has not been saved to the database yet, ``db``, a string referring to the database alias the instance was loaded from or saved to, and ``fetch_mode``, the :doc:`fetch mode </topics/db/fetch-modes>` to be used in subsequent field fetches."
+    },
+    "old": {
+      "other": "Objektet ``ModelState`` har tre attribut: ``adding``, en flagga som är ``True`` om modellen ännu inte har sparats i databasen, ``db``, en sträng som hänvisar till databasaliaset som instansen lästes in från eller sparades till, och ``fetch_mode``, det :doc:`hämtningsläge </topics/db/fetch-modes>` som ska användas vid efterföljande fälthämtningar."
+    },
+    "readback": {
+      "other": "Objektet ``ModelState`` har tre attribut: ``adding``, en flagga som är ``True`` om modellen ännu inte har sparats i databasen, ``db``, en sträng som anger aliaset för den databas instansen lästes från eller sparades till, och ``fetch_mode``, det :doc:`hämtningsläge </topics/db/fetch-modes>` som ska användas vid efterföljande fälthämtningar."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6c8e50d38b874a1539bda42e9983294e:l:sv",
+    "source": {
+      "other": "The ``_is_pk_set()`` method returns whether the model instance's ``pk`` is set. It abstracts the model's primary key definition, ensuring consistent behavior regardless of the specific ``pk`` configuration. A ``DatabaseDefault`` on an unsaved instance is considered unset."
+    },
+    "old": {
+      "other": "Metoden ``_is_pk_set()`` returnerar om modellinstansens ``pk`` är angiven. Den abstraherar modellens definition av primärnyckel och säkerställer konsekvent beteende oberoende av den specifika ``pk``-konfigurationen. Ett ``DatabaseDefault`` i en osparad instans betraktas som ej angivet."
+    },
+    "readback": {
+      "other": "Metoden ``_is_pk_set()`` returnerar om modellinstansens ``pk`` är angiven. Den abstraherar modellens definition av primärnyckeln och säkerställer konsekvent beteende oberoende av den specifika ``pk``-konfigurationen. Ett ``DatabaseDefault`` i en osparad instans betraktas som ej angivet."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0946c014a605d39e827ce86e5c36e1e4:l:sv",
+    "source": {
+      "other": "The query expression API is a common set of methods that classes define to be usable in query expressions to translate themselves into SQL expressions. Direct field references, aggregates, and ``Transform`` are examples that follow this API. A class is said to follow the query expression API when it implements the following methods:"
+    },
+    "old": {
+      "other": "API:et för frågeuttryck är en gemensam uppsättning metoder som klasser definierar för att kunna användas i frågeuttryck för att översätta dem till SQL-uttryck. Direkta fältreferenser, aggregat och ``Transform`` är exempel som följer detta API. En klass sägs följa API:et för frågeuttryck när den implementerar följande metoder:"
+    },
+    "readback": {
+      "other": "API:et för frågeuttryck är en gemensam uppsättning metoder som klasser definierar för att kunna användas i frågeuttryck och översätta sig själva till SQL-uttryck. Direkta fältreferenser, aggregat och ``Transform`` är exempel på sådant som följer detta API. En klass sägs följa API:et för frågeuttryck när den implementerar följande metoder:"
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e31addceb44ab331c18cf270bfdf80f6:l:sv",
+    "source": {
+      "other": "Must return the lookup named ``transform_name``. For instance, by returning ``self.output_field.get_transform(transform_name)``."
+    },
+    "old": {
+      "other": "Måste returnera uppslagningen med namnet ``transform_name``. Till exempel: genom att returnera ``self.output_field.get_transform(transform_name)``."
+    },
+    "readback": {
+      "other": "Måste returnera transformationen med namnet ``transform_name``. Till exempel genom att returnera ``self.output_field.get_transform(transform_name)``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ea67ed367e26685263d9a6fc179496c7:l:sv",
+    "source": {
+      "other": "A ``Transform`` is a generic class to implement field transformations. A prominent example is ``__year`` that transforms a ``DateField`` into a ``IntegerField``."
+    },
+    "old": {
+      "other": "En ``Transform`` är en generisk klass för att implementera fälttransformationer. Ett framträdande exempel är ``__year`` som omvandlar en ``DateField`` till en ``IntegerField``."
+    },
+    "readback": {
+      "other": "En ``Transform`` är en generisk klass för att implementera fälttransformationer. Ett tydligt exempel är ``__year`` som omvandlar en ``DateField`` till en ``IntegerField``."
+    }
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:480a8d0fcc15a279dca45e838a50a380:l:sv",
+    "source": {
+      "other": "The primary notation to use a lookup in an expression is ``<lhs>__<lookup_name>=<rhs>``. Lookups can also be used directly in ``QuerySet`` filters::"
+    },
+    "old": {
+      "other": "Den primära notationen för att använda en lookup i ett uttryck är ``<lhs>__<lookup_name>=<rhs>``. Lookups kan också användas direkt i ``QuerySet``-filter::"
+    },
+    "readback": {
+      "other": "Den primära notationen för en uppslagning i ett uttryck är ``<lhs>__<lookup_name>=<rhs>``. Uppslagningar kan också användas direkt i ``QuerySet``-filter::"
+    }
   }
 ]
