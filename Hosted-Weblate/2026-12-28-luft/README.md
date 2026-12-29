@@ -594,3 +594,7 @@ Checked the CLI permission list against store.rs and the developer token list ag
 ### Additional Schelf source review
 
 Reviewed CLI permission and trust messages against their usage, clarified when permission changes take effect, and corrected the release promotion label after checking release.promoted_from in Releases.svelte. Additional corrections are local pending successful official saves. Babblebird status reports operational, but the signed-in Luft project page returned 500.
+
+### Schelf permission and interface review
+
+Reviewed the remaining Schelf labels against their English patterns and selected implementation contexts. Corrected permission timing, release promotion, replacement prompts and technical instructions. qa/local-review-deltas.tsv compares the local catalog with the closed proposal, including earlier changes. These corrections await Babblebird submission.

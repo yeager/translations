@@ -162,7 +162,7 @@ developer-releases-facts =
         [yes] { $channel } · { $date } · uppflyttad från en annan kanal
        *[no] { $channel } · { $date }
     }
-developer-releases-empty = Utgåvor visas här när publiceringsflödet skickar en.
+developer-releases-empty = Utgåvor visas här när publiceringsflödet har skickat in en utgåva.
 
 ## A project's stats
 
@@ -372,7 +372,7 @@ developer-checks-all-passed =
        *[other] Alla { $count } kontroller godkändes
     }
 developer-checks-of = Kontroller av { $version }
-developer-fix-namespace = Styrk namnrymden som appens ID tillhör och publicera sedan igen.
+developer-fix-namespace = Styrk att du äger namnrymden som appens ID tillhör och publicera sedan igen.
 developer-fix-version = Publicera en utgåva med högre versionsnummer än den senaste.
 developer-fix-platforms = Ge varje fil ett namn som anger systemet, till exempel …-linux-x86_64.AppImage.
 developer-fix-files = Publicera igen från samma arbetsflöde.

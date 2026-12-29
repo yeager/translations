@@ -27,7 +27,7 @@ software-appimage-update-unchecked = Uppdateringens signatur kunde inte kontroll
 
 ## What an app asks of its sandbox in its manifest
 
-software-declaration-unreadable = Det går inte att läsa vad appen begär av sin sandlåda: { $error }
+software-declaration-unreadable = Det går inte att läsa vilka behörigheter appen begär: { $error }
 software-declaration-no-reason = En app som begär att få köras utanför sandlådan måste ange varför.
 software-declaration-stray-reason = Ett skäl får bara anges tillsammans med unsandboxed = true.
 software-declaration-folder = { $folder } är inte en mapp som en app kan begära åtkomst till.

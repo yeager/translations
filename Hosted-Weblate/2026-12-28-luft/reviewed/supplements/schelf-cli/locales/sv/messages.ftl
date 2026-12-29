@@ -78,7 +78,7 @@ cli-usage-give =
     visar den, till exempel Games, eller med dess monteringsplats. Åtkomsten
     följer själva disken, så en annan disk med samma namn får den inte.
     Utan disk eller mapp visas appens åtkomst och vilka diskar du kan ge den.
-cli-usage-take = Återkallar en apps åtkomst till en disk eller mapp från nästa gång appen öppnas.
+cli-usage-take = Återkallar en apps åtkomst till en disk eller mapp från och med nästa gång appen öppnas.
 cli-usage-repo =
     Lägger till en programkälla för systempaket, till exempel en leverantörs
     RPM-arkiv. Ange adressen till dess .repo-fil, ett COPR-projekt som

@@ -8795,7 +8795,7 @@ diff --git a/apps/system/schelf/cli/locales/sv/cli.ftl b/apps/system/schelf/cli/
 +    visar den, till exempel Games, eller med dess monteringsplats. Åtkomsten
 +    följer själva disken, så en annan disk med samma namn får den inte.
 +    Utan disk eller mapp visas appens åtkomst och vilka diskar du kan ge den.
-+cli-usage-take = Återkallar en apps åtkomst till en disk eller mapp från nästa gång appen öppnas.
++cli-usage-take = Återkallar en apps åtkomst till en disk eller mapp från och med nästa gång appen öppnas.
 +cli-usage-repo =
 +    Lägger till en programkälla för systempaket, till exempel en leverantörs
 +    RPM-arkiv. Ange adressen till dess .repo-fil, ett COPR-projekt som
@@ -9601,7 +9601,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +        [yes] { $channel } · { $date } · uppflyttad från en annan kanal
 +       *[no] { $channel } · { $date }
 +    }
-+developer-releases-empty = Utgåvor visas här när publiceringsflödet skickar en.
++developer-releases-empty = Utgåvor visas här när publiceringsflödet har skickat in en utgåva.
 +
 +## A project's stats
 +
@@ -9811,7 +9811,7 @@ diff --git a/apps/system/schelf/locales/sv/developer.ftl b/apps/system/schelf/lo
 +       *[other] Alla { $count } kontroller godkändes
 +    }
 +developer-checks-of = Kontroller av { $version }
-+developer-fix-namespace = Styrk namnrymden som appens ID tillhör och publicera sedan igen.
++developer-fix-namespace = Styrk att du äger namnrymden som appens ID tillhör och publicera sedan igen.
 +developer-fix-version = Publicera en utgåva med högre versionsnummer än den senaste.
 +developer-fix-platforms = Ge varje fil ett namn som anger systemet, till exempel …-linux-x86_64.AppImage.
 +developer-fix-files = Publicera igen från samma arbetsflöde.
@@ -10001,10 +10001,10 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +app-channel-invited = Bara personer som { $developer } bjudit in får dessa.
 +app-channel-invited-anyone = Bara personer som utvecklaren bjudit in får dessa.
 +app-channel-ended = { $ended } har avslutats, så den här följer nu { $channel }.
-+app-channel-luft = { -luft } följer { $channel }, så den här gör det också.
++app-channel-luft = { -luft } finns på { $channel }, så den här följer samma kanal.
 +app-channel-newest = Den senaste versionen finns just nu i kanalen { $channel }.
 +app-channel-keep-ended = Du behåller din nuvarande version tills en nyare finns i { $channel }.
-+app-channel-keep-stable = Om du återgår till Stable behåller du din version tills en stabil version är nyare.
++app-channel-keep-stable = Om du återgår till Stable behåller du din version tills en nyare stabil version finns.
 +
 +## An app's page: name and icon
 +
@@ -10060,7 +10060,7 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +app-restart-description = Ändringarna börjar gälla när appen öppnas igen.
 +app-restart = Starta om
 +app-full-access-consent-title = Ge { $name } fullständig åtkomst?
-+app-full-access-consent-description = Nästa gång { $name } öppnas kan appen göra allt detta utan att fråga.
++app-full-access-consent-description = Från och med nästa gång { $name } öppnas kan appen göra allt detta utan att fråga.
 +app-full-access-consent-confirm = Ge fullständig åtkomst
 +
 +## An app's page: what a sandboxed app can use
@@ -10074,7 +10074,7 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +app-sandbox-camera = Kamera
 +app-sandbox-camera-description = Vissa appar hittar den först nästa gång de öppnas.
 +app-sandbox-downloads = Mappen Hämtade filer
-+app-sandbox-downloads-description = Appen kan läsa och ändra filerna där från nästa gång den öppnas. Filer du väljer blir alltid tillgängliga för appen.
++app-sandbox-downloads-description = Appen kan läsa och ändra filerna där från och med nästa gång den öppnas. Filer du väljer blir alltid tillgängliga för appen.
 +app-sandbox-x11 = Äldre fönstersystem
 +app-sandbox-x11-description = För äldre appar som behöver X11, där appar kan se varandras fönster och vad du skriver. Börjar gälla nästa gång appen öppnas.
 +app-restart-named = Starta om { $name }
@@ -10087,14 +10087,14 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +app-places-drive-unnamed = Disk på { $size }
 +app-places-title = Diskar och mappar som { $name } får använda
 +app-places-drives = Diskar
-+app-places-drives-description = Appen kan använda allt på dessa diskar från nästa gång den öppnas.
++app-places-drives-description = Appen kan använda allt på dessa diskar från och med nästa gång den öppnas.
 +app-places-give-drive = Ge åtkomst till en disk…
 +app-places-unplugged = Inte ansluten
 +app-places-read-only = Skrivskyddad
 +app-places-stop-sharing = Sluta dela { $place }
 +app-places-remove = Ta bort
 +app-places-folders = Mappar
-+app-places-folders-description = Appen kan läsa och ändra allt i dessa mappar från nästa gång den öppnas.
++app-places-folders-description = Appen kan läsa och ändra allt i dessa mappar från och med nästa gång den öppnas.
 +app-places-add-folder = Lägg till mapp…
 +app-places-give-title = Ge { $name } åtkomst till en disk
 +app-places-read-only-switch = Tillåt bara läsning
@@ -10128,14 +10128,14 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +app-consent-inside-confirm = Kör inuti { -luft }
 +app-consent-install-title = Installera { $name }?
 +app-consent-update-title = Uppdatera { $name }?
-+app-consent-replace-title = Ersätta { $name } med { $replacement }?
++app-consent-replace-title = Vill du ersätta { $name } med { $replacement }?
 +app-consent-update-description = Den här versionen av { $name } begär mer åtkomst än tidigare. Den kan använda:
 +app-consent-approved = schelf.store har godkänt att { $name } körs inuti { -luft }. Den kan:
 +app-consent-extension-sandboxed = { $name } körs i en sandlåda. Den kan bara:
 +app-consent-sandboxed = { $name } körs i en sandlåda. Den kan använda:
 +app-consent-install-full-title = Installera { $name } med fullständig åtkomst?
 +app-consent-update-full-title = Uppdatera { $name } med fullständig åtkomst?
-+app-consent-replace-full-title = Ersätta { $name } med { $replacement } och ge fullständig åtkomst?
++app-consent-replace-full-title = Vill du ersätta { $name } med { $replacement } och ge fullständig åtkomst?
 +app-consent-full-declared = { $name } begär att få köras utanför en sandlåda: ”{ $reason }” Där kan appen göra allt detta utan att fråga.
 +app-consent-full-unsandboxed = { $name } körs inte i en sandlåda och kan därför göra allt detta utan att fråga.
 +app-consent-full-declared-file = { $name } begär att få köras utanför en sandlåda: ”{ $reason }” Där kan appen göra allt detta utan att fråga. Du kan senare ta bort den fullständiga åtkomsten på appens sida.
@@ -10246,7 +10246,7 @@ diff --git a/apps/system/schelf/locales/sv/pages.ftl b/apps/system/schelf/locale
 +    }
 +sources-cancel = Avbryt
 +sources-repo-file = En .repo-fil
-+sources-repo-file-description = Dess fullständiga https-adress från utvecklarens installationsanvisningar.
++sources-repo-file-description = Hela adressen som börjar med https://, från utvecklarens installationsanvisningar.
 +sources-copr = Ett COPR-projekt
 +sources-copr-description = Gemenskapsbyggen för Fedora, angivna som copr:owner/project.
 +sources-done = Klar
@@ -11331,7 +11331,7 @@ diff --git a/packages/system/software/locales/sv/software.ftl b/packages/system/
 +
 +## What an app asks of its sandbox in its manifest
 +
-+software-declaration-unreadable = Det går inte att läsa vad appen begär av sin sandlåda: { $error }
++software-declaration-unreadable = Det går inte att läsa vilka behörigheter appen begär: { $error }
 +software-declaration-no-reason = En app som begär att få köras utanför sandlådan måste ange varför.
 +software-declaration-stray-reason = Ett skäl får bara anges tillsammans med unsandboxed = true.
 +software-declaration-folder = { $folder } är inte en mapp som en app kan begära åtkomst till.

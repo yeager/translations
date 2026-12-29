@@ -19,7 +19,7 @@ software-appimage-update-not-included = Den senaste utgåvan innehåller inte de
 software-appimage-update-damaged = Den hämtade filen var skadad. Försök igen.
 software-appimage-update-unsigned = Uppdateringen är inte signerad av appens utgivare.
 software-appimage-update-unchecked = Uppdateringens signatur kunde inte kontrolleras.
-software-declaration-unreadable = Det går inte att läsa vad appen begär av sin sandlåda: { $error }
+software-declaration-unreadable = Det går inte att läsa vilka behörigheter appen begär: { $error }
 software-declaration-no-reason = En app som begär att få köras utanför sandlådan måste ange varför.
 software-declaration-stray-reason = Ett skäl får bara anges tillsammans med unsandboxed = true.
 software-declaration-folder = { $folder } är inte en mapp som en app kan begära åtkomst till.
