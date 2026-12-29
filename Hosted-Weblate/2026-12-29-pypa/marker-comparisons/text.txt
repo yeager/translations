@@ -1,0 +1,35 @@
+``==`` (till exempel ``sys_platform == "win32"``)
+``!=`` (till exempel ``sys_platform != "win32"``)
+``>`` (till exempel ``python_version > "3.10"``)
+``>=`` (till exempel ``python_version >= "3.10"``)
+``<`` (till exempel ``python_version < "3.10"``)
+``<=`` (till exempel ``python_version <= "3.10"``)
+``~=`` (till exempel ``python_version ~= "3"``)
+``===`` (till exempel ``implementation_version === "not.a.valid.version"``)
+``in`` (till exempel ``"gui" in extras``, ``"SMP" in platform_version``)
+``not in`` (till exempel ``"dev" not in dependency_groups``)
+För fält av typen ``String`` definieras ``==``, ``!=``, ``in`` och ``not in`` som för Python-strängar, skiftlägeskänsligt och utan någon normalisering av värden. Användning av ``~=`` eller ``===`` med strängfält avråds uttryckligen och publiceringsverktyg BÖR rapportera ett fel. Indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg i stället FÅR tolka dem som likvärdiga med ``==``. Användning av ordningsjämförelser (``<``, ``<=``, ``>``, ``>=``) med strängfält avråds uttryckligen eftersom den saknar semantisk mening i paketeringssammanhang. Publiceringsverktyg BÖR rapportera ett fel och indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg BÖR tillämpa följande beteende:
+behandla ``>=`` och ``<=`` som likvärdiga med ``==``
+behandla ``>`` och ``<`` som alltid False
+För fält av typen ``Set of String`` är de enda giltiga operationerna jämförelser med ``in`` och ``not in`` där en användarangiven strängliteral är vänster operand, eftersom markörsyntaxen saknar mängdliteraler. Publiceringsverktyg BÖR rapportera ett fel om miljömarkörer försöker använda andra jämförelseoperationer på dessa fält. Indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg BÖR behandla sådana operationer som alltid False.
+För fält av typen ``Version`` definieras jämförelseoperationerna av :ref:`specifikationen för versionsangivelser <version-specifiers>` när både markörfältets värde och den användarangivna konstanten kan tolkas som giltiga versionsangivelser, eller när jämförelseoperatorn ``===`` för godtycklig likhet används. När en annan operator än ``===`` används BÖR publiceringsverktyg rapportera ett fel om den användarangivna konstanten inte kan tolkas som en giltig versionsangivelse. Indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg antingen FÅR rapportera ett fel eller använda jämförelsereglerna för ``String`` om markörfältets värde eller den användarangivna konstanten inte kan tolkas som en giltig versionsangivelse. Observera att medlemskontroller med ``in`` och ``not in`` INTE är giltiga för ``Version``-fält. Publiceringsverktyg BÖR rapportera ett fel, indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer och låsnings- och installationsverktyg FÅR behandla kontrollerna som alltid False.
+För fält av typen ``Version | String`` definieras jämförelseoperationer som för ``Version``-fält, medan medlemskontroller med ``in`` och ``not in`` definieras som för ``String``-fält. Det går dock inte att förvänta sig på alla plattformar att markörfältets värde eller den användarangivna konstanten kan tolkas som en giltig version. Verktyg BÖR därför behandla fältet som ett ``String``-fält om något av värdena inte kan tolkas som en version. Verktyg FÅR varna om fältet förväntas innehålla en giltig version på en viss plattform men inte gör det. Verktyg BÖR INTE alltid behandla sådana fält som ``String``-fält, eftersom det kan ge felaktiga svar för miljömarkörer som avgränsats till relevanta plattformar före en versionsbaserad jämförelse.
+Sammansättning av marköruttryck
+Mer komplexa marköruttryck kan bildas med de logiska operatorerna ``and`` och ``or``. Parenteser kan vid behov användas för att styra operandernas prioritetsordning. Alla jämförelseoperationer har högre prioritet.
+Till exempel::
+Kedjade jämförelser i Python, som ``3.4 < python_version < 3.9``, stöds INTE i miljömarkörer. Sådana uttryck måste i stället skrivas som två separata jämförelser förenade med ``and``.
+Användarangivna konstanter
+Användarangivna konstanter anges alltid som strängar inom antingen ``'`` eller ``"``. Flerradiga strängar med tre citattecken är INTE tillåtna.
+Escapning med omvänt snedstreck specificeras inte, även om verktyg FÅR stödja det. Den ingår inte i specifikationen eftersom den ökar komplexiteten och det för närvarande inte finns något känt behov av att behandla användarangivna konstanter som något annat än ogenomskinliga strängar eller giltiga versionsangivelser.
+Stöd för tecken utanför ASCII specificeras inte heller, men verktyg FÅR acceptera dem, vanligen utifrån textkodningen för filen eller strömmen som innehåller beroendeangivelsen. Detta kan omprövas i framtiden om de körningsvariabler som vanligen används i miljömarkörer oftare innehåller text utanför ASCII som användare vill jämföra med.
+Okända markörfält
+Referenser till okända markörfält BÖR göra en paketversion otillåten för installation eller inkludering i ett låst beroendeträd. Då får jämförelsen inget True- eller False-resultat. På så sätt ignoreras publicerade paketversioner med okända markörfält när beroenden löses, eller så rapporteras ett beskrivande installationsfel. Om den okända markören behandlas som False kan installationen annars verka lyckas och sedan misslyckas vid körning på grund av saknade beroenden. Om den behandlas som True kan ett beroende som inte gäller för den aktuella plattformen i stället orsaka ett svårbegripligt installationsfel.
+Variabler vars värde inte kan beräknas för en viss Python-implementation bör utvärderas till ``0`` för ``Version``-fält och till en tom sträng för alla andra variabler, inklusive ``Version | String``-fält.
+Definierade miljömarkörfält
+Om inget annat anges nedan MÅSTE miljöer som utvärderar markörer stödja alla följande markörfält:
+Markör
+Motsvarighet i Python
+Exempelvärden och kommentarer
+``os_name``
+:py:data:`os.name`
+String
