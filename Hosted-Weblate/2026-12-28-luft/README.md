@@ -323,3 +323,5 @@ Den 29 december verifierades ytterligare 70 nya översättningar i Babblebird. T
 Nio inställningsposter har därefter korrigerats och verifierats i Babblebird. De omfattar musstyrning med tangentbord, skärmens DDC/CI, Bluetooth och genomskinliga fönster. Källkoden användes för att kontrollera sammanhanget. Se qa/babblebird/semantic-corrections.tsv.
 
 Ytterligare 29 texter för Easel, ljud och tilläggsbehörigheter har sparats och verifierats. Babblebird har nu 4 212 översatta poster och 6 171 saknade.
+
+De senaste omgångarna omfattar nu 4 309 översatta poster i Babblebird. Av 10 383 återstår 6 074. De nya bildverktygen och inställningarna har verifierats strukturellt.
