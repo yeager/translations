@@ -578,3 +578,7 @@ The public editor now matches 181 of 723 Rover messages. Across Luft and Roof, 8
 ### Public catalog checkpoint
 
 The public snapshot matches 8,760 reviewed values with no differing saved values. Rover matches 313/723, Disks 532/532 and Schelf 57/1,270. The remaining 1,623 values are in the proposed catalogs. This verifies editor content, not deployment.
+
+### Official delivery correction
+
+The duplicate proposal PR #23 was closed. Luft #22 and Roof #1 are both opened by the Babblebird app and remain the official delivery PRs. The local proposal is retained as review material. The public editor now matches 8,791 values with no differing saved values, including 344/723 Rover, 532/532 Disks and 57/1,270 Schelf. 1,592 remain missing from the public editor. No deployment is implied.
