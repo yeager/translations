@@ -1,3 +1,3 @@
 # Rotorflight – flashning
 
-32 granskade arbetsförslag. Weblate är oförändrat.
+41 granskade arbetsförslag. Weblate är oförändrat.
