@@ -1,0 +1,35 @@
+typ
+*objekt*
+egenskaper
+**schema\_version**
+Schemaversion.
+Detta är en sträng i formatet ``<MAJOR>.<MINOR>``, där ``<MAJOR>`` och ``<MINOR>`` är tal utan inledande nollor som anger versionens **huvudnummer** och **undernummer**. Versioner kan jämföras aritmetiskt genom att versionens sträng tolkas som ett decimaltal.
+För den här specifikationsversionen är värdet konstant och MÅSTE vara ``1.0``.
+Framtida versioner av detta schema MÅSTE använda ett högre versionsnummer. Framtida versioner av detta schema FÅR INTE använda samma **huvudnummer** som andra schemaversioner om inte specifikationen anses vara bakåtkompatibel med dem. Den får inte ändra eller utöka någon del av den nuvarande specifikationen så att de tolkade uppgifternas betydelse ändras eller så att data som är giltiga enligt den nya specifikationen är ogiltiga enligt den äldre, med undantag för ytterligare egenskaper (fel orsakade av ``additionalProperties``).
+*sträng*
+konstant
+1.0
+**base\_prefix**
+Basinstallationens prefix för Python.
+Antingen en absolut sökväg eller en sökväg relativt katalogen där filen finns.
+exempel
+/usr
+../..
+base\_interpreter
+Sökvägen till Python-tolken i basinstallationen.
+Antingen en absolut sökväg eller en sökväg relativt ``base_prefix``.
+Det här fältet MÅSTE finnas om installationen tillhandahåller en körbar tolk.
+/usr/bin/python
+bin/python
+**platform**
+Sträng som anger systemplattformen.
+Det här fältet BÖR motsvara ``sysconfig.get_platform()``.
+linux-x86\_64
+**language**
+Objekt med uppgifter om Pythons språkspecifikation.
+**version**
+Strängrepresentation av Python-språkets version, bestående enbart av *huvudnummer* och *undernummer*.
+Det här fältet BÖR motsvara ``sysconfig.get_python_version()``.
+3.14
+version\_info
+Objekt i formatet för :py:data:`sys.version_info`.
