@@ -33,6 +33,15 @@
    "cmdk.keywords.painting": "målarkonst genererar dragning",
 --- a/locales/sv-SE/discover.json
 +++ b/locales/sv-SE/discover.json
+@@ -241,7 +241,7 @@
+   "fork.forksCount": "{{count}} gaffel",
+   "fork.forksCount_other": "{{count}} gafflar",
+   "fork.orgSetupRequired.memberContent": "Den här arbetsytan har ännu inte skapat en gemenskapsprofil, så gafflar från marknadsplatsen kan inte sparas här. Be arbetsytans ägare att ställa in den under Marketplace → Workspace.",
+-  "fork.orgSetupRequired.ownerContent": "Den här arbetsytan har ännu inte skapat en gruppprofil. Ställ in en för att fördela agenter från marknadsplatsen till din arbetsyta.",
++  "fork.orgSetupRequired.ownerContent": "Den här arbetsytan saknar en communityprofil. Skapa en för att kunna kopiera agenter från marknadsplatsen till arbetsytan.",
+   "fork.orgSetupRequired.ownerOk": "Gå till inställningarna",
+   "fork.orgSetupRequired.title": "Gemenskapsprofilen krävs",
+   "fork.success": "Forked framgångsrikt!",
 @@ -616,28 +616,28 @@
    "providers.supportedModels": "Modeller som stöds",
    "publishedTime": "Publicerad",
@@ -106,8 +115,68 @@
    "skills.categories.personal-development.name": "Personlig utveckling",
    "skills.categories.productivity-tasks.description": "Uppgiftshantering, automatisering av arbetsflöden och produktivitetsförmåga",
    "skills.categories.productivity-tasks.name": "Produktivitet & arbetsuppgifter",
+@@ -791,7 +791,7 @@
+   "user.publishedAgents": "Skapade agenter",
+   "user.publishedGroups": "Skapat grupper",
+   "user.searchPlaceholder": "Sök på namn eller beskrivning...",
+-  "user.setupWorkspaceProfile": "Konfigurera en gruppprofil",
++  "user.setupWorkspaceProfile": "Konfigurera en communityprofil",
+   "user.skills": "Färdigheter",
+   "user.statusFilter.all": "Alla",
+   "user.statusFilter.archived": "Arkiverad",
+@@ -879,14 +879,14 @@
+   "user.workspaceProfile.settings.updateSuccess": "Community-profilen har uppdaterats",
+   "user.workspaceProfile.settings.website.description": "Lägg till en webbplats som visas i Community-profilen.",
+   "user.workspaceProfile.settings.website.hint": "Använd en offentlig http(s) URL.",
+-  "user.workspaceProfile.setup.description": "Skapa en offentlig gruppprofil för den här arbetsytan. Den här arbetsytans profil och publicerade resurser kommer att vara synliga.",
++  "user.workspaceProfile.setup.description": "Skapa en offentlig communityprofil för arbetsytan. Profilen och de resurser som publiceras blir synliga.",
+   "user.workspaceProfile.setup.empty.description": "Skapa en offentlig community-profil innan du publicerar eller visar arbetsyteresurser.",
+   "user.workspaceProfile.setup.empty.title": "Konfigurera den här arbetsytan för Community",
+-  "user.workspaceProfile.setup.failed": "Det gick inte att konfigurera gruppprofilen",
++  "user.workspaceProfile.setup.failed": "Det gick inte att konfigurera communityprofilen",
+   "user.workspaceProfile.setup.privacyAlert": "Medlemmar, chattar, fakturering, inloggningsuppgifter och privata resurser förblir privata.",
+   "user.workspaceProfile.setup.save": "Konfigurera profil",
+   "user.workspaceProfile.setup.success": "Communityprofil skapad",
+-  "user.workspaceProfile.setup.title": "Konfigurera en gruppprofil",
++  "user.workspaceProfile.setup.title": "Konfigurera en communityprofil",
+   "user.workspaceProfile.success": "Workspace-profilen har uppdaterats",
+   "user.workspaceProfile.title": "Redigera arbetsyta"
+ }
+--- a/locales/sv-SE/marketAuth.json
++++ b/locales/sv-SE/marketAuth.json
+@@ -58,7 +58,7 @@
+   "profileSetup.confirmChangeUserId.confirm": "Ändra användar-ID",
+   "profileSetup.confirmChangeUserId.description": "När du byter till @{{newId}} kan vem som helst göra anspråk på ditt gamla ID @{{oldId}} och alla befintliga länkar till din profil kommer att gå sönder. Detta kan inte ångras. Är du säker på att du vill fortsätta?",
+   "profileSetup.confirmChangeUserId.title": "Ändra användar-ID?",
+-  "profileSetup.descriptionEdit": "Uppdatera din gruppprofilinformation.",
++  "profileSetup.descriptionEdit": "Uppdatera informationen i din communityprofil.",
+   "profileSetup.descriptionFirstTime": "Konfigurera din profil för att slutföra din community-profil.",
+   "profileSetup.errors.fileTooLarge": "Filstorleken får inte överstiga 2 MB",
+   "profileSetup.errors.notAuthenticated": "Logga in först",
+--- a/locales/sv-SE/modelProvider.json
++++ b/locales/sv-SE/modelProvider.json
+@@ -145,7 +145,7 @@
+   "menu.searchProviders": "Sök leverantörer...",
+   "menu.sort": "Anpassad sortering",
+   "newapi.apiKey.desc": "API-nyckel tillhandahållen av den nya API-plattformen",
+-  "newapi.apiKey.placeholder": "Ny API API-nyckel",
++  "newapi.apiKey.placeholder": "API-nyckel för New API",
+   "newapi.apiKey.required": "API-nyckel krävs",
+   "newapi.apiKey.title": "API-nyckel",
+   "newapi.apiUrl.desc": "API-slutpunkt för New API-tjänsten, inkluderar vanligtvis /v1",
 --- a/locales/sv-SE/models.json
 +++ b/locales/sv-SE/models.json
+@@ -20,8 +20,8 @@
+   "Baichuan2-Turbo.description": "Använder sökförstärkning för att koppla ihop modellen med domän- och webbkunskap. Stöder PDF/Word-uppladdningar och URL-inmatningar för snabb, omfattande hämtning och professionella, exakta utdata.",
+   "Baichuan3-Turbo-128k.description": "Med ett 128K ultralångt sammanhangsfönster är det optimerat för högfrekventa företagsscenarier med stora vinster och stort värde. Jämfört med Baichuan2 förbättras innehållsskapandet med 20 %, kunskapskvaliteten med 17 % och rollspelet med 40 %. Den totala prestandan är bättre än GPT-3.5.",
+   "Baichuan3-Turbo.description": "Optimerad för högfrekventa företagsscenarier med stora vinster och stort värde. Jämfört med Baichuan2 förbättras innehållsskapandet med 20 %, kunskapskvaliteten med 17 % och rollspelet med 40 %. Den totala prestandan är bättre än GPT-3.5.",
+-  "Baichuan4-Air.description": "En topppresterande modell i Kina som överträffar stora utländska modeller för kinesiska uppgifter som kunskap, långformad text och kreativ generering. Den har också branschledande multimodala funktioner med starka resultat på auktoritativa riktmärken.",
+-  "Baichuan4-Turbo.description": "En topppresterande modell i Kina som överträffar stora utländska modeller för kinesiska uppgifter som kunskap, långformad text och kreativ generering. Den har också branschledande multimodala funktioner med starka resultat på auktoritativa riktmärken.",
++  "Baichuan4-Air.description": "En högpresterande modell i Kina som överträffar stora utländska modeller på kinesiska uppgifter inom kunskap, längre texter och kreativt innehållsskapande. Den har också ledande multimodala funktioner och starka resultat i etablerade riktmärken.",
++  "Baichuan4-Turbo.description": "En högpresterande modell i Kina som överträffar stora utländska modeller på kinesiska uppgifter inom kunskap, längre texter och kreativt innehållsskapande. Den har också ledande multimodala funktioner och starka resultat i etablerade riktmärken.",
+   "Baichuan4.description": "Bästa inhemska prestanda som överträffar ledande utländska modeller för kinesiska uppgifter som encyklopedisk kunskap, lång text och kreativ generering. Erbjuder även branschledande multimodala möjligheter och starka benchmarkresultat.",
+   "ByteDance-Seed/Seed-OSS-36B-Instruct.description": "Seed-OSS är en familj av öppen källkod LLM från ByteDance Seed, designad för stark långkontexthantering, resonemang, agent och allmänna förmågor. Seed-OSS-36B-Instruct är en 36B instruktionsjusterad modell med inbyggt ultralångt sammanhang för bearbetning av stora dokument eller kodbaser. Den är optimerad för resonemang, kodgenerering och agentuppgifter (verktygsanvändning) samtidigt som den behåller en stark allmän förmåga. En nyckelfunktion är \"Thinking Budget\", som tillåter flexibel resonemangslängd för att förbättra effektiviteten.",
+   "DeepSeek-OCR.description": "DeepSeek-OCR är en vision-språkmodell från DeepSeek AI fokuserad på OCR och \"kontextoptisk komprimering.\" Den utforskar komprimering av sammanhang från bilder, bearbetar dokument effektivt och konverterar dem till strukturerad text (t.ex. Markdown). Den känner exakt igen text i bilder, lämpad för dokumentdigitalisering, textextraktion och strukturerad bearbetning.",
 @@ -43,17 +43,17 @@
    "Doubao-pro-32k.description": "Bäst presterande flaggskeppsmodell för komplexa uppgifter, stark i referens QA, sammanfattning, skapande, klassificering och rollspel. Stöder 32K-kontext för slutledning och finjustering.",
    "Doubao-pro-4k.description": "Bäst presterande flaggskeppsmodell för komplexa uppgifter, stark i referens QA, sammanfattning, skapande, klassificering och rollspel. Stöder 4K-kontext för slutledning och finjustering.",
@@ -186,6 +255,24 @@
    "glm-4-0520.description": "GLM-4-0520 är den senaste modellversionen, designad för mycket komplexa och mångsidiga uppgifter med utmärkt prestanda.",
    "glm-4-7.description": "GLM-4.7 är den senaste flaggskeppsmodellen från Zhipu AI. GLM-4.7 förbättrar kodningsmöjligheter, långsiktig uppgiftsplanering och verktygssamarbete för Agentic Coding-scenarier, vilket uppnår ledande prestanda bland modeller med öppen källkod i flera offentliga riktmärken. Allmänna funktioner förbättras, med mer kortfattade och naturliga svar och mer uppslukande skrivande. I komplexa agentuppgifter är instruktionsföljningen starkare under verktygsanrop, och estetiken hos Artifacts och Agentic Coding frontend, såväl som den långsiktiga effektiviteten i slutförandet av uppgifter, förbättras ytterligare. • Starkare programmeringsmöjligheter: Betydligt förbättrad flerspråkig kodning och terminalagentprestanda; GLM-4.7 kan nu implementera \"tänk först, sedan agera\"-mekanismer i programmeringsramverk som Claude Code, Kilo Code, TRAE, Cline och Roo Code, med mer stabil prestanda för komplexa uppgifter. • Förbättring av frontend-estetik: GLM-4.7 visar betydande framsteg i frontend-genereringskvalitet, som kan generera webbplatser, PPT:er och affischer med bättre visuell attraktion. • Starkare verktygsanropsförmåga: GLM-4.7 förbättrar verktygsanropsförmågan och får 67 i BrowseComp webbuppgiftsutvärdering; uppnår 84.7 i τ²-Bench interaktivt verktyg som ringer utvärdering, överträffar Claude Sonnet 4.5 som SOTA med öppen källkod. • Förbättring av resonemangsförmåga: Avsevärt förbättrade matematiska och resonemangsförmågor, med 42,8 % i HLE (\"Humanity's Last Exam\") benchmark, en förbättring på 41 % jämfört med GLM-4.6 och överträffade GPT-5.1. • Generell kapacitetsförbättring: GLM-4.7-konversationer är mer kortfattade, intelligenta och humana; skrivande och rollspel är mer litterärt och uppslukande.",
    "glm-4-9b-chat.description": "GLM-4-9B-Chat presterar starkt inom semantik, matematik, resonemang, kod och kunskap. Den stöder också webbsurfning, kodexekvering, anpassade verktygsanrop och långtextresonemang, med stöd för 26 språk inklusive japanska, koreanska och tyska.",
+@@ -767,7 +767,7 @@
+   "hunyuan-code.description": "Hunyuans senaste kodmodell tränade på 200B högkvalitativ koddata plus sex månaders SFT-data, med 8K-kontext. Den rankas nära toppen i automatiserade riktmärken för kod och i expertutvärderingar av människor på fem språk.",
+   "hunyuan-functioncall.description": "Hunyuans senaste MoE FunctionCall-modell tränade på högkvalitativa verktygsanropsdata, med ett 32K kontextfönster och ledande riktmärken över dimensioner.",
+   "hunyuan-lite.description": "Uppgraderad till en MoE-arkitektur med ett 256K kontextfönster, vilket leder till många modeller med öppen källkod över NLP-, kod-, matematik- och domänriktmärken.",
+-  "hunyuan-pro.description": "Trillionparameter MOE-32K modellledande riktmärken med lång sammanhang, stark på komplexa instruktioner och resonemang, avancerad matematik, funktionsanrop och optimerad för flerspråkig översättning, ekonomi, juridik och medicinska domäner.",
++  "hunyuan-pro.description": "En MoE-modell med en biljon parametrar och ett kontextfönster på 32K. Den presterar väl i riktmärken, följer komplexa instruktioner och hanterar resonemang, avancerad matematik och funktionsanrop. Den är optimerad för flerspråkig översättning, finans, juridik och medicin.",
+   "hunyuan-role-latest.description": "För rollspelsscenarier ger den en mycket konsekvent karaktärsanpassning och exceptionellt naturlig, människoliknande konversationsstil. Det erbjuder engagerande narrativ utveckling och progression, tillsammans med känslomässigt sällskap och tillfredsställelse.",
+   "hunyuan-role.description": "Hunyuans senaste rollspelsmodell, officiellt finjusterad med rollspelsdata, ger starkare basprestanda i rollspelsscenarier.",
+   "hunyuan-standard-256K.description": "Använder förbättrad routing för att mildra lastbalansering och expertkollaps. Lång text \"nål i en höstack\" når 99,9%. MOE-256K skjuter längre i längd och kvalitet, vilket avsevärt utökar ingångslängden.",
+@@ -850,7 +850,7 @@
+   "lobehub-glm-5.2-fast.description": "Snabb variant av GLM-5.2 med betydligt lägre latens. Samma funktioner som GLM-5.2 — kostar mer, men svarar mycket snabbare.",
+   "lobehub-kimi-k3-fast.description": "Snabb variant av Kimi K3 med betydligt lägre latens. Samma funktioner som Kimi K3 — kostar mer, men svarar mycket snabbare.",
+   "lobehub.MiniMax-M2.5-highspeed.description": "Samma prestanda som M2.5 med betydligt snabbare slutledning.",
+-  "lobehub.MiniMax-M2.5.description": "Optimerad för kodgenerering och refactoring, levererar toppprestanda med ultimat värde för att bemästra komplexa uppgifter.",
++  "lobehub.MiniMax-M2.5.description": "Optimerad för kodgenerering och refaktorering, med hög prestanda vid komplexa uppgifter.",
+   "lobehub.MiniMax-M2.7-highspeed.description": "Samma kapacitet som M2.7 med betydligt snabbare svar.",
+   "lobehub.MiniMax-M2.7.description": "En självutvecklande modell med kodning på toppnivå och agentprestanda.",
+   "lobehub.MiniMax-M3.1-Flash.description": "Gränsnivåkodning och agent fungerar till en tredjedel av MiniMax M3:s kostnad och tre gånger hastigheten, med inställbart tankedjup.",
 @@ -1104,7 +1104,7 @@
    "minimax/h3-max.description": "fals eftertränade MiniMax H3 med starkare snabbvidhäftning och estetik, stöder text-till-video, första/sista bildruta bild-till-video och referens-till-video med inbyggt ljud.",
    "minimax/minimax-m2.1.description": "MiniMax-M2.1 är en lätt, banbrytande storspråksmodell optimerad för kodning, proxy-arbetsflöden och modern applikationsutveckling, vilket ger renare, mer koncis utdata och snabbare perceptuella svarstider.",
@@ -264,3 +351,47 @@
    "tools.lobehubSkill.authorize": "Auktorisera",
    "tools.lobehubSkill.connect": "Anslut",
    "tools.lobehubSkill.connected": "Ansluten",
+--- a/locales/sv-SE/subscription.json
++++ b/locales/sv-SE/subscription.json
+@@ -835,7 +835,7 @@
+   "plans.llm.customAPI": "Global mainstream modell anpassad API-tjänst",
+   "plans.llm.messageRequest": "Obegränsade meddelandeförfrågningar",
+   "plans.llm.title": "Modellservice",
+-  "plans.llm.tooltip": "Lägg till API för privat modellleverantör medan du njuter av molnsynkronisering",
++  "plans.llm.tooltip": "Lägg till ett eget API för modellleverantören och använd molnsynkronisering.",
+   "plans.locked.belowCurrent": "Nedanför din {{plan}}",
+   "plans.locked.upgradeTarget": "Uppgradera till {{plan}} istället",
+   "plans.message.advancedLLM": "Plus modeller",
+@@ -973,8 +973,8 @@
+   "qa.list.free.q": "Kan {{name}} användas gratis?",
+   "qa.list.highUsage.a": "Användningsförbrukningen beror mycket på samtalets längd. När en konversation växer, skickar varje nytt meddelande hela historiken som inmatningstoken, vilket ökar kostnaden avsevärt. Vi rekommenderar att du startar en ny konversation när ämnena ändras.\n\nAOckså, om det finns ett långt mellanrum mellan meddelanden, kan promptcachen upphöra, vilket orsakar en ökning i kostnaden. Vissa modeller som Gemini Pro-serien använder prissättning i olika nivåer - inmatning utöver 200 000 tokens debiteras dubbelt så mycket.",
+   "qa.list.highUsage.q": "Varför förbrukas min användning snabbare än förväntat?",
+-  "qa.list.limit.newA.balance": "Fortsätt med ditt saldo: fyll på på sidan <fundsLink>{{funds}}</fundsLink> och slå sedan på \"{{overflow}}\".",
+-  "qa.list.limit.newA.customApi": "Lägg till din egen modell API-nyckel och betala modellleverantören direkt.",
++  "qa.list.limit.newA.balance": "Fortsätt använda tjänsten med ditt saldo. Fyll på via sidan <fundsLink>{{funds}}</fundsLink> och slå sedan på ”{{overflow}}”.",
++  "qa.list.limit.newA.customApi": "Lägg till din egen API-nyckel för modellen och betala modellleverantören direkt.",
+   "qa.list.limit.newA.intro": "{{cloud}} erbjuder {{plus}}, {{pro}} och {{max}}. Var och en har en gräns på 5 timmar och en veckogräns, som återställs 5 timmar och 7 dagar efter att de startar.",
+   "qa.list.limit.newA.lead": "När du når en gräns kan du:",
+   "qa.list.limit.newA.wait": "Vänta tills gränsen återställs, eller uppgradera din plan.",
+--- a/locales/sv-SE/tool.json
++++ b/locales/sv-SE/tool.json
+@@ -142,7 +142,7 @@
+   "connector.account.renameDesc": "AI:n ser detta namn när den väljer ett konto. Upp till 64 tecken, unikt i denna anslutning.",
+   "connector.account.renameFailed": "Det gick inte att byta namn på kontot. {{reason}}",
+   "connector.account.renameTitle": "Byt namn på konto",
+-  "connector.account.switchHint": "Connecting använder kontot som du är inloggad på på leverantörens webbplats i den här webbläsaren. För att ansluta ett annat, byt konto där först.",
++  "connector.account.switchHint": "Anslutningen använder kontot som du är inloggad på hos leverantören i den här webbläsaren. Byt först konto på leverantörens webbplats om du vill ansluta ett annat.",
+   "connector.account.title": "konton",
+   "connector.account.usingAccount": "Konto: {{name}}",
+   "connector.actionFailed": "Åtgärden misslyckades, försök igen",
+--- a/locales/sv-SE/topic.json
++++ b/locales/sv-SE/topic.json
+@@ -63,7 +63,7 @@
+   "doctor.issue.concurrent-fork": "En ny fråga skickades medan den föregående körningen fortfarande skrevs, så konversationen delas i två och en sida är dold - {{count}} meddelanden.",
+   "doctor.issue.lostContent": "{{count}}-meddelanden sparades tomma: deras text nådde aldrig databasen.",
+   "doctor.issue.orphan-signal-turn": "Ett verktygsåteruppringning bifogades till fel meddelande, så det dyker aldrig upp — {{count}}-meddelanden.",
+-  "doctor.issue.segment-split": "Ett nytt meddelande skickades innan det här ämnet laddades färdigt, så en del av {{count}}-meddelanden bröts av av sig självt - visade sig ur funktion och avbröts från assistentens minne av resten.",
++  "doctor.issue.segment-split": "Ett nytt meddelande skickades innan ämnet hade laddats färdigt. Därför bröts en del av {{count}} meddelanden ut och visas i fel ordning, utan att assistenten har tillgång till resten av sammanhanget.",
+   "doctor.issue.stale-branch-index": "En avbruten regenerering lämnade detta meddelande som pekade på en gren som inte existerar, och gömde varje svar under det - {{count}} meddelanden.",
+   "doctor.notRepairable": "Detta kan inte ångras – innehållet sparades aldrig.",
+   "doctor.repair": "Reparera",

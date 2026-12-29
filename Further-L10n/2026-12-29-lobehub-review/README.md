@@ -8,7 +8,7 @@ Desktop catalogs and application code are outside this review.
 
 The review identified untranslated discovery and model descriptions,
 as well as awkward model descriptions and account credential wording.
-`proposed.patch` contains 44 proposed corrections to the PR's Swedish files.
+`proposed.patch` contains 60 proposed corrections to the PR's Swedish files.
 It passed `git apply --check` against the pinned catalog snapshots.
 The patch has not been pushed to the PR branch.
 
@@ -22,5 +22,5 @@ Run `bash run-qa.sh` to regenerate the format, l10n-lint, svlang,
 consistency, Hunspell and gettext reports. Run `python3 term-check.py`
 for Swedish FOSS terminology candidates. The l10n-lint report has 3
 missing-translation findings for source values that are empty or whitespace,
-and 65 warnings. These require contextual interpretation. The svlang
+and 51 warnings. These require contextual interpretation. The svlang
 naturalness check also returns findings. UI behavior was not tested.
