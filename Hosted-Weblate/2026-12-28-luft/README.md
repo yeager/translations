@@ -428,3 +428,7 @@ Alla 136 strängar i system-notices rapporterades som översatta via Babblebird 
 ### Inloggning och återställning
 
 Alla 133 strängar i sign-in-lock-and-session rapporterades som översatta. Av 85 tidigare saknade strängar kontrollerades källkoppling lokalt och resultatet sparades i qa/sign-in-live-verified.tsv. Den ursprungliga disknyckeln förtydligades i filskyddsvarningen efter jämförelse med källan.
+
+### Appverktyg
+
+De 42 tidigare saknade strängarna och tre äldre granskningsmarkeringar i app-toolkit behandlades. Två partitionssträngar har tre alternativa former vardera. Se qa/app-toolkit-live-verified.tsv för de inskickade värdena.

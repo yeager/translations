@@ -22,13 +22,13 @@ luft-disks-move-no-space-after = Inget utrymme frigjordes efter den
 luft-disks-luft-part-start =
     { $part ->
         [esp] EFI-systempartitionen
-        [windows-reserved] Windows reserverade partition
+        [windows-reserved] Windows reservpartition
        *[windows-recovery] Windows återställningspartition
     }
 luft-disks-luft-part =
     { $part ->
         [esp] EFI-systempartitionen
-        [windows-reserved] Windows reserverade partition
+        [windows-reserved] Windows reservpartition
        *[windows-recovery] Windows återställningspartition
     }
 luft-disks-list-two = { $first } och { $second }

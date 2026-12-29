@@ -9,7 +9,7 @@ ui-window-close = Stäng
 ui-edit-cut = Klipp ut
 ui-edit-copy = Kopiera
 ui-edit-paste = Klistra in
-ui-edit-select-all = Markera allt
+ui-edit-select-all = Markera all text
 
 ## Form controls
 
@@ -40,8 +40,8 @@ ui-split-windows-size = { $size }, varav { $used } används
 ## Recovery key
 
 ui-recovery-key-label = Återställningsnyckel { $key }
-ui-recovery-key-save = Spara i en fil
-ui-recovery-key-print = Skriv ut
+ui-recovery-key-save = Spara i en fil…
+ui-recovery-key-print = Skriv ut…
 ui-recovery-key-copy = Kopiera
 ui-recovery-key-saved = Sparad
 ui-recovery-key-printing = Skickad till skrivaren

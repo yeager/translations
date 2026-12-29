@@ -12,7 +12,7 @@ ui-edit-redo = Gör om
 ui-edit-cut = Klipp ut
 ui-edit-copy = Kopiera
 ui-edit-paste = Klistra in
-ui-edit-select-all = Markera allt
+ui-edit-select-all = Markera all text
 ui-edit-add-to-dictionary = Lägg till i ordlistan
 
 ## Settings rows
@@ -49,8 +49,8 @@ ui-split-windows-size = { $size }, varav { $used } används
 ## Recovery key
 
 ui-recovery-key-label = Återställningsnyckel { $key }
-ui-recovery-key-save = Spara i en fil
-ui-recovery-key-print = Skriv ut
+ui-recovery-key-save = Spara i en fil…
+ui-recovery-key-print = Skriv ut…
 ui-recovery-key-copy = Kopiera
 ui-recovery-key-saved = Sparad
 ui-recovery-key-printing = Skickad till skrivaren
@@ -62,7 +62,7 @@ ui-recovery-key-copy-failed = Nyckeln kunde inte kopieras
 ui-recovery-key-write = Skriv ner den …
 ui-recovery-key-write-title = Skriv ner återställningsnyckeln
 ui-recovery-key-write-description = Skriv ner de 12 orden i ordning och förvara papperet på en säker plats skild från datorn.
-ui-recovery-key-written = Jag har skrivit ner dem
+ui-recovery-key-written = Jag har skrivit ned dem
 ui-recovery-key-check-title = Kontrollera det du skrev
 ui-recovery-key-check = Skriv orden { $first }, { $second } och { $third } från papperet. Det räcker med fyra bokstäver av varje ord.
 ui-recovery-key-word = Ord { $number }
@@ -155,7 +155,7 @@ ui-sign-in-add = Lägg till
 ui-sign-in-pin = PIN-kod
 ui-sign-in-not-authorized = Du måste först bekräfta din identitet
 ui-sign-in-no-key = Anslut en säkerhetsnyckel som stöder FIDO2
-ui-sign-in-no-card = Sätt i ett smartkort med ett certifikat
+ui-sign-in-no-card = Sätt in ett smartkort med ett certifikat
 ui-sign-in-wrong-pin = PIN-koden fungerade inte
 ui-sign-in-blocked = PIN-koden har spärrats efter för många felaktiga försök
 ui-sign-in-pin-too-simple = PIN-koden är för enkel för nyckeln
