@@ -532,3 +532,9 @@ The deployed Swedish routes /sv, /sv/brand, /sv/download and /sv/privacy returne
 Rovers tidsgräns för valvet fick en uttrycklig svensk singularform, ”Efter { $minutes } minut”. Den tidigare formen använde alltid ”minuter” utanför den exakta timmen. Ändringen finns i det lokala underlaget och i PR 23, commit `cd13d24c04295ee998cb9cb253d675b5449a6a4c`.
 
 Den offentliga läsvyn bekräftade nu 242 av 532 Disks-värden, 27 av 723 Rover-värden och 23 av 1 270 Schelf-värden. Totalt återstod 2 233 strängar i Babblebird. Se respektive qa/*-live-verified.tsv. PR 23 var öppen och sammanslagningsbar vid kontrollen. Den kombinerade PR-katalogen klarade Lufts lint och 20 052 renderingar utan käll- eller svenska renderingsfel. De övriga kontrollernas begränsningar redovisas ovan.
+
+### Live checkpoint after sequential editor review
+
+Public Babblebird values now match the reviewed catalog for 269/532 Disks, 54/723 Rover and 50/1,270 Schelf strings. The project snapshot reports 2,152 missing strings in total. The per-area live verification TSV files were regenerated from the public read view. These counts do not establish deployment. PR 23 remains open and mergeable at cd13d24c04295ee998cb9cb253d675b5449a6a4c.
+
+A targeted check of encryption and file-operation terminology compared the Swedish text with Rover's implementation. In particular, the restriction on hard links is supported by the file metadata check in apps/system/rover/desktop/src/encryption/files.rs.
