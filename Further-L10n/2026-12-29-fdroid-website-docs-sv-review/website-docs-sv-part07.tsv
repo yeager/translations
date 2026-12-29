@@ -1,0 +1,29 @@
+290|Övervakningskameror
+291|Säkerhetsvakter på plats
+292|Loggning av besökare
+293|Ett säkerhetsskåp som står emot verktyg för nätanslutna kodsigneringsservrar
+294|Signeringsservern bör vara fysiskt skild från resten av infrastrukturen. Loggarna, datorn och nätverket bör också granskas regelbundet.
+295|Svåra beslut
+296|Helst skulle alla dessa åtgärder införas, men var och en av säkerhetsåtgärderna medför svårigheter, kostnader och ökad komplexitet. De kan också försena arbetet med att få ut regelbundna uppdateringar. Det finns alltså risker med alltför strikta säkerhetsregler, precis som det finns risker med otillräckliga regler.
+297|Referens för byggmetadata
+298|Informationen som `fdroid update` använder för att sammanställa det offentliga indexet kommer från flera källor:
+299|APK-filer, mediefiler med mera i underkatalogen _repo_
+300|”Metadatafiler” för varje paket i underkatalogen _metadata_
+301|[Lokaliserbara texter och bilder](../All_About_Descriptions_Graphics_and_Screenshots#in-the-apps-build-metadata-in-an-fdroiddata-collection) i underkatalogen _metadata_
+302|Lokaliserbara texter och bilder som [ingår i appens källkod](../All_About_Descriptions_Graphics_and_Screenshots#in-the-apps-source-repository)
+303|Dessa metadatafiler är enkla textfiler som är lätta att redigera. De namnges alltid efter ”paketnamnet” med filändelsen tillagd. Det finns många tillgängliga fält för att beskriva paket och appar. Fält som _AuthorName_ och andra som gäller alla utgåvor av ett paket eller en app skrivs i CamelCase med stor begynnelsebokstav. Alla andra fält använder camelCase med liten begynnelsebokstav, däribland fält för enskilda byggen och lokaliserade fält.
+304|Observera att metadatafilerna är utformade för att människor enkelt ska kunna läsa och skriva dem, men att olika skript också bearbetar och skriver dem. De kan vid behov städas automatiskt, exempelvis genom att kommentarer tas bort. Strukturen bevaras korrekt, men fältens ordning standardiseras. Du kan faktiskt standardisera alla paket i ett förråd med ett enda kommando utan att ändra det funktionella innehållet genom att köra:
+306|Eller kör det bara för en viss app:
+308|Märkning och dataformat
+309|F-Droids metadatafiler skrivs i YAML och har filändelsen `.yml`. Den översta datastrukturen är en ”map” eller ”dictionary” som består av nyckel/värde-par. Alla nycklar är strängar. För värden används några interna datatyper:
+310|`TYPE_BOOL` – Antingen `true` eller `false`.
+311|`TYPE_BUILD` – En lista med byggposter som består av nyckel/värde-par.
+312|`TYPE_INT` – Ett heltal i decimalformat.
+313|`TYPE_LIST` – En lista med strängar.
+314|`TYPE_MULTILINE` – Ett textblock med flera rader.
+315|`TYPE_SCRIPT` – En sträng eller lista med strängar som ska köras som ett _bash_-skript.
+316|`TYPE_STRING` – En sträng.
+317|`TYPE_STRINGMAP` – En mappning av mappningar där de inre nycklarna är språk- och regionkoder enligt BCP 47 och värdena är läsbar text.
+318|Det vedertagna formatet är [YAML 1.2](https://yaml.org/spec/1.2.2/). När metadatafiler läses är processen mer tillåtande och gör vissa automatiska typkonverteringar när en tillförlitlig omvandling är möjlig. `fdroid rewritemeta` skriver YAML 1.2, så om värden har konverterats bevaras de inte i sin ursprungliga form.
+319|Fält
+320|Följande avsnitt beskriver fälten som känns igen i filen.

@@ -1,0 +1,40 @@
+1880|Nätverksbehov:
+1881|60 MB för att klona _fdroiddata_ och _fdroidserver_ ytligt
+1882|75 MB för att installera _docker.io_
+1883|1 000 MB för att läsa in containern
+1884|800 MB för att bygga
+1885|Lagringsbehov:
+1886|1 000 MB för att klona förråden och installera _docker.io_
+1887|4 000 MB för att läsa in containern och bygga
+1888|Hämta och starta den senaste versionen av containern med serververktygen:
+1890|I containern:
+1892|Om något kommando, exempelvis `fdroid readmeta`, ger ett fel rättar du _~/fdroiddata/metadata/com.example.yml_ och försöker köra kommandot igen. När bygget lyckats lämnar du containern, checkar in metadatafilen med etiketten `New App` och skickar den till din förgrening:
+1894|Skapa en [sammanslagningsbegäran](https://gitlab.com/fdroid/fdroiddata/-/merge_requests) i förrådet _fdroiddata_ och välj din källgren _com.example_. Vänta på att paketerarna tar upp begäran. Håll reda på eventuella frågor från dem och svara så snart som möjligt.
+1895|Felsökning
+1896|Du kan [få hjälp med F-Droid](../../about/#contact) via IRC, Matrix, XMPP, e-post och några andra kanaler.
+1897|Granskningsprocessen för appar
+1898|När förslaget om inkludering har skickats in går appen igenom en granskning där F-Droids personal undersöker källkoden och avgör om appen passar för inkludering. Om den inte gör det avgör de vilka steg som behövs för att den ska passa.
+1899|Eftersom F-Droid är ett programvaruförråd som lovar användarna fri programvara ska granskningen säkerställa att alla appar som distribueras från F-Droids huvudförråd är fri programvara.
+1900|Här är några exempel på vad en granskare gör:
+1901|De går till ditt källkodsförråd och letar efter upphovsrättsmeddelanden i licensfiler, inklusive _README_, för att kontrollera att appen ges ut under en [erkänd licens för fri programvara eller OSI-licens](https://spdx.org/licenses/).
+1902|De granskar byggskriptet för att se vilket byggsystem du använder och om F-Droids byggserver kan hantera det. Ant och Gradle är vanligast och enklast.
+1903|De försöker hämta en kopia av källkoden.
+1904|De granskar alla källkodsfiler för att kontrollera att licenserna stämmer överens med motsvarande licens- och README-filer.
+1905|De kontrollerar om appen använder förkompilerade bibliotek eller binärblock.
+1906|De granskar filer som inte är källkod för att identifiera [ofria resurser](https://monitor.f-droid.org/anti-feature/NonFreeAssets) i appen.
+1907|De ögnar igenom källkoden för att se om appen använder ofria beroenden, visar annonser, spårar användare, främjar eller är beroende av ofria eller oföränderliga tjänster eller appar, eller gör något som skadar användarna eller annars är oönskat.
+1908|De sammanställer en lista över eventuella [anti-funktioner](https://monitor.f-droid.org/anti-features) i appen.
+1909|De försöker ändra appen så att eventuell användning av proprietär tredjepartsprogramvara tas bort.
+1910|De försöker hitta en lämplig uppdateringsprocess för appen, exempelvis genom att se hur utgåvorna förhåller sig till taggar i versionshanteringen eller versionsinformation i _AndroidManifest.xml_, build.gradle.kts, pubspec.yaml eller någon annanstans.
+1911|De försöker skriva en lämplig metadatafil för appen och lägga till den i en lokal instans av F-Droids byggserver. (`fdroid rewritemeta` och `fdroid lint` används för att säkerställa att metadata har rätt format.)
+1912|De försöker bygga appen i en isolerad miljö för att se om processen lyckas och ger en fungerande APK-fil.
+1913|Vanligtvis används GitLab CI, men för appar som kräver mer resurser _(lagring, minne, tid)_ än körarna kan erbjuda kan lokala datorer användas för att förbereda och testa metadata.
+1914|Om allt gick bra lägger de till en ny metadatafil i sitt lokala Git-förråd _fdroiddata_ och synkroniserar ändringen till GitLab.
+1915|Om appen inte klarade något steg i granskningen ges återkoppling i den ursprungliga tråden i inskickningskön där förslaget publicerades.
+1916|När förrådet _fdroiddata_ har uppdaterats på GitLab är det mest en tidsfråga innan F-Droids officiella byggserver hämtar, bygger och publicerar appen i F-Droids huvudförråd.
+1917|Du kan bekräfta att appen inkluderats genom att titta i [revisionshistoriken för fdroiddata på GitLab](https://gitlab.com/fdroid/fdroiddata/commits/master).
+1918|Byggprocess
+1919|När appens metadata har lagts till i GitLab-förrådet _fdroiddata_ är nästa steg att F-Droids huvudbyggserver hämtar appens källkod och tillhörande komponenter, bygger appen och publicerar den i F-Droids huvudförråd.
+1889|git clone --depth=1 https://gitlab.com/fdroid/fdroidserver ~/fdroidserver\nsudo sh -c 'apt-get update &&apt-get install -y docker.io'\nsudo docker run --pull=always --rm -itu vagrant --entrypoint /bin/bash \\n  -v ~/fdroiddata:/build:z \\n  -v ~/fdroidserver:/home/vagrant/fdroidserver:Z \\n  registry.gitlab.com/fdroid/fdroidserver:buildserver\n
+1891|. /etc/profile\nexport PATH="$fdroidserver:$PATH" PYTHONPATH="$fdroidserver"\nexport serverwebroot=/build\nexport JAVA_HOME=$(java -XshowSettings:properties -version 2>&1 > /dev/null | grep 'java.home' | awk -F'=' '{print $2}' | tr -d ' ')\ncd /build\nfdroid readmeta\nfdroid rewritemeta com.example\nfdroid checkupdates --allow-dirty com.example\nfdroid lint com.example\nfdroid build com.example\n
+1893|exit\ncd ~/fdroiddata\ngit add metadata/com.example.yml\ngit commit -m "New App: com.example"\ngit push origin com.example\n

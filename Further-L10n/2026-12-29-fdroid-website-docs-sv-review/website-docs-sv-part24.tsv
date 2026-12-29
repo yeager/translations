@@ -1,0 +1,40 @@
+1040|F-Droid visar automatiskt sin appkatalog. Tryck på sökknappen för att söka efter appar.
+1041|När Android frågar ska du tillåta att F-Droid installerar appar från okända källor.
+1042|För bättre säkerhet kan du neka Androids webbläsare eller filhanterare att installera appar från okända källor. F-Droid kan fortfarande installera och uppdatera de F-Droid-appar du väljer.
+1043|Klart. Du har installerat F-Droid-apk-filen.
+1044|Alternativ 3. Installera en Android-ROM med inbyggt F-Droid.
+1045|Om du tänker installera en anpassad ROM kan följande ROM:ar vara intressanta eftersom de har F-Droid inbyggt och klart att använda.
+1046|__CalyxOS__ - https://calyxos.org
+1047|__LineageOS for MicroG__ - https://lineage.microg.org
+1048|Alternativ 4. Installera F-Droid OTA.
+1049|På Android 12 eller senare behövs **inte** F-Droid OTA och det **stöds inte** heller. [Läs mer](https://f-droid.org/2024/02/08/twif.html#f-droid-core).
+1050|På Android 11 eller äldre rekommenderar vi att du installerar F-Droids privilegierade tillägg via OTA om du tänker installera en ROM som saknar F-Droid. Det här alternativet fungerar till exempel bra med [LineageOS](https://lineageos.org/).
+1051|1. Hämta senaste [F-Droid privileged extension\n  OTA](https://f-droid.org/packages/org.fdroid.fdroid.privileged.ota/#suggested).\n2. Starta telefonen i återställningsläge.\n3. Sidoladda eller installera OTA-zip-filen på telefonen på samma sätt som en anpassad ROM,\n  till exempel med `adb` eller `heimdall`.\n
+1052|Alternativ 5. Installera F-Droid med `adb`.
+1053|Aktivera [_Utvecklaralternativ_](https://developer.android.com/studio/debug/dev-options#enable) på telefonen
+1054|Aktivera _USB-felsökning_ under _Utvecklaralternativ_
+1055|Hämta ”Android Debugging Bridge” (adb) till datorn
+1056|Kontrollera att telefonen är ansluten via USB och syns i utdata från `adb devices -l`
+1057|Överför F-Droid till telefonen med `adb push "/path/to/F-Droid.apk" /data/local/tmp/F-Droid.apk`
+1058|Installera F-Droid med `adb shell pm install -i "org.fdroid.fdroid" -r /data/local/tmp/F-Droid.apk`
+1059|Ta bort den gamla filen med `adb shell rm /data/local/tmp/F-Droid.apk`
+1060|**Obs!** Metoden fungerar också för att installera appar när _Google Advanced Protection Program_ är aktiverat, vilket annars skulle ge följande fel:\n
+1061|> `INSTALL_FAILED_VERIFICATION_FAILURE: Install not allowed for file:///data/app/[…].tmp`\n
+1062|Ansvarsfriskrivning
+1063|Den här dokumentationssidan ska hjälpa användare att komma igång. Den innebär inget officiellt stöd för några produkter eller leverantörer.
+1064|F-Droid och dess bidragsgivare kan ha eller sakna anknytning till de ROM:ar, enhetsleverantörer och övriga som anges ovan. Listan är inte fullständig och F-Droid stöder inte officiellt något av de länkade projekten. Vi förbehåller oss rätten att ändra listan efter teamets bedömning. En officiell policy för kriterierna håller fortfarande på att tas fram. Se [admin#352](https://gitlab.com/fdroid/admin/-/issues/352) för mer information. Om något i listan är felaktigt eller saknas får du gärna meddela oss på [team@f-droid.org](mailto:team@f-droid.org)
+1065|Hämta _logcat_-meddelanden efter en krasch
+1066|Vad är _logcat_?
+1067|När en app körs, särskilt när den kraschar, skickar den information till Android-systemet som hjälper till att diagnostisera problemet. Om F-Droids utvecklare får tillgång till informationen kan de lättare förstå vad som gick fel. Den ger betydligt mer information än ett allmänt felmeddelande som ”F-Droid kraschade”.
+1068|Många appar skickar automatiskt en kraschrapport till utvecklaren, men F-Droid gör det inte. Det beror på vår princip att bara ansluta till internet när det behövs för att göra det du bett om, alltså hämta och installera appar. Därför behöver vi lite hjälp från användarna när de rapporterar krascher. Här beskrivs hur du hämtar _logcat_-filer, som är den viktigaste informationen du kan ge oss för att vi ska kunna undersöka och rätta fel.
+1069|Så hittar du _logcat_-meddelanden
+1070|Det finns två sätt att hämta ett _logcat_-meddelande. Vanligtvis installerar du en app på enheten som kan läsa _logcat_-informationen. Du kan också installera Android SDK på datorn och hämta _logcat_-meddelandena via USB eller Wi-Fi.
+1071|Använd en app på enheten
+1072|Om du inte vill installera programvara på datorn för att hämta _logcat_-meddelandena kan du hämta en app som
+1073|[aLogCat](https://f-droid.org/packages/org.jtb.alogcat/)
+1074|[Logcat Reader](https://f-droid.org/packages/com.dp.logcatapp/)
+1075|[Logs](https://f-droid.org/packages/com.tananaev.logcat/)
+1076|Öppna appen, be den börja spela in _logcat_-meddelanden och försök sedan få F-Droid att krascha. När det händer sparar _logcat_-appen felmeddelandena. Du kan sedan kopiera och klistra in dem i [F-Droids ärendehanterare](https://gitlab.com/fdroid/fdroidclient/issues).
+1077|På Debian och liknande system kan du prova `apt-get install pidcat`. Verktyget har till och med färger och tabbad komplettering!
+1078|Använd Android SDK
+1079|Om du har [Android SDK](https://developer.android.com/sdk/index.html) installerat på datorn kan du använda [adb](https://developer.android.com/tools/help/adb.html) (kommandorad) eller [DDMS](https://developer.android.com/tools/debugging/ddms.html) (grafiskt program) när telefonen är ansluten via USB och ”Felsökning” är aktiverat i Android-inställningarna.

@@ -1,0 +1,40 @@
+1600|Sorteringsordning i JAR-filer för APK-filer
+1601|Olika versioner av `aapt` ger olika resultat, inklusive XML och namn på underkataloger i _res/_
+1602|Källor
+1616|Driva en spegel
+1617|F-Droids samling av appar och filer finns på servrar som drivs av projektets centrala bidragsgivare. Ursprungligen fanns huvudförrådet bara på [f-droid.org](https://f-droid.org/), men när F-Droid växte kunde [f-droid.org](https://f-droid.org/) inte längre hantera hela belastningen. F-Droid stöder nu ”speglar” som replikerar förråden i sin helhet. För att driva en spegel behöver du en HTTPS-webbserver med en fullständig kopia av förrådet som synkroniseras med `rsync`.
+1618|Primära och sekundära speglar
+1619|När F-Droid har byggt ett nytt index skickas det direkt till en utvald uppsättning speglar som kallas ”primära speglar”. De uppdateras alltså nästan omedelbart. De primära speglarna konfigureras här, se [den senaste listan](https://gitlab.com/fdroid/web-services/-/blob/master/origin-04-mirror-push.yml)
+1623|De övriga speglarna är ”sekundära speglar”. De bör synkronisera regelbundet, exempelvis var fjärde timme, från någon av de primära speglarna. Sekundära speglar har därför vanligtvis en liten fördröjning. I praktiken domineras dock tiden mellan två indexuppdateringar av tiden det tar att uppdatera och bygga apparna, vilket rör sig om dagar. Genom att begränsa antalet primära speglar hålls belastningen på _ursprungsservern för f-droid.org_ låg. Det går också att ha en ”tertiär spegel” som synkroniserar från en sekundär spegel, vilket kan vara rimligt vid begränsad lokal bandbredd.
+1624|Många spegelservrar erbjuder en _rsync_-anslutning. Se till att välja den spegel som ligger närmast din spegelserver
+1626|Krav
+1627|Det finns två officiella delar av F-Droids förråd, ”repo” och ”archive”. Det är viktigast att spegla ”repo” eftersom det används mycket mer än ”archive”.
+1628|För att driva en spegel behövs framför allt mycket diskutrymme och bandbredd. Bandbreddskraven minskar med varje ny spegel, men diskutrymmet växer i [rimlig takt](https://ftp.fau.de/cgi-bin/show-ftp-stats.cgi?statstype=2&what=mirrorsize&mirrorname=fdroid&timespan=-1&graphsize=large&submit=Go%21).
+1629|I mars 2019 krävde huvudförrådet drygt 60 GB diskutrymme för 24 000 filer och arkivet 300 GB för 52 000 filer.
+1630|I februari 2024 krävde huvudförrådet 450 GB för 180 000 filer och arkivet 1,9 TB för 430 000 filer.
+1631|I september 2025 krävde huvudförrådet 675 GB för 189 000 filer och arkivet 3,78 TB för 538 000 filer.
+1632|Kravet på diskutrymme växer med varje ny apputgåva.
+1633|Du kan hitta aktuell information om kraven på diskutrymme genom att köra följande i terminalen
+1635|När en spegel uppfyller F-Droids krav kan den bli en officiell spegel, alltså en spegel som F-Droid-klienten använder som standard. För att bli officiell måste spegeln bland annat ha visat att den är tillförlitlig, respektera användarnas integritet och ha en bra TLS-konfiguration. Alla kända speglar följs i [mirror-monitor](https://fdroid.gitlab.io/mirror-monitor/). Loggarna på f-droid.org sparas exempelvis i några veckor. De [bearbetas](https://f-droid.org/2021/03/01/fdroid-metrics-and-clean-insights.html) för att ta bort alla personidentifierande uppgifter (PII). Därefter sparas de minimerade, säkra uppgifterna för all framtid. En vanligare loggkonfiguration för officiella speglar är att spara loggarna i fyra veckor och sedan radera dem.
+1636|Konfigurera
+1637|Den här guiden förutsätter Nginx med en Debian-baserad distribution och att du speglar både huvudförrådet och arkivet. Anpassa anvisningarna om du använder något annat eller inte tänker spegla arkivet. Ersätt också exempelsökvägarna och domänerna med dina egna.
+1638|Om du behöver hjälp med detta kan du [kontakta oss]({{ site.baseurl }}/about/).
+1639|1. Skapa lämpliga kataloger
+1603|<https://gitlab.com/fdroid/fdroidserver/commit/8568805866dadbdcc6c07449ca6b84b80d0ab03c>
+1604|[Verification Server](../Verification_Server)
+1605|<https://verification.f-droid.org>
+1606|<https://reproducible-builds.org>
+1607|<https://wiki.debian.org/ReproducibleBuilds>
+1608|<https://gitian.org/>
+1620|ftp.agdsn.de
+1621|ftp.lysator.liu.se
+1622|plug-mirror.rcac.purdue.edu
+1625|{% include running-a-mirror-rsync.html %}
+1634|$ rsync --dry-run --recursive --stats --human-readable ftp.fau.de::fdroid .\n
+1609|[Google-ärende #70292819 – platform-27\_r01.zip skrevs över av en ny uppdatering](https://issuetracker.google.com/issues/70292819)
+1610|[Google-ärende #37132313 – platformBuildVersionName försvårar reproducerbara byggen och skapar onödiga skillnader](https://issuetracker.google.com/issues/37132313)
+1611|[Google-ärende #110237303 – icke-deterministisk byggning av resources.arsc förhindrar reproducerbara APK-byggen](https://issuetracker.google.com/issues/110237303)
+1612|[Icke-reproducerbar eller icke-deterministisk kodgenerering med navigation.safeargs.kotlin](https://issuetracker.google.com/issues/189498001)
+1613|[Onödiga skillnader i DEX-koden beroende på antalet processorer som används vid bygget](https://issuetracker.google.com/issues/269181868)
+1614|[När AssembleBundleTask sammanställer paketet hamnar DEX-filerna i fel ordning, vilket ger en avvikande kontrollsumma](https://issuetracker.google.com/issues/384870255)
+1615|[Olika DEX-bytekod beroende på antalet processorkärnor förstör reproducerbara byggen](https://issuetracker.google.com/issues/366412380)

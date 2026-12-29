@@ -1,0 +1,35 @@
+200|Free Software Foundation (FSF) har en liknande idé, som också kallas ”Anti-Features”. [”Antifunktioner säljs till kunder som funktioner men är grundläggande eller oundvikliga aspekter av system som bara kan tas bort eller undanhållas genom tekniska insatser”](https://www.fsf.org/blogs/community/antifeatures). Ett annat sätt att se på antifunktioner är att de är [”funktionalitet som en teknikutvecklare tar betalt av användare för att utelämna”](https://www.fsf.org/bulletin/2007/fall/antifeatures/). F-Droids definition inspirerades ursprungligen av FSF:s, men vår definition har med åren utvecklats till något annat.
+201|Märkena för Hämta på F-Droid
+202|Märket Hämta på F-Droid finns i PNG- och SVG-format på flera språk.
+204|Det engelska märket finns i PNG-format på `https://f-droid.org/badge/get-it-on.png` och i SVG-format på `https://f-droid.org/badge/get-it-on.svg`.
+205|Lokaliserade märken
+206|Lokaliserade märken finns i PNG-format på https://f-droid.org/badge/get-it-on-xx.png och i SVG-format på https://f-droid.org/badge/get-it-on-xx.svg, där `xx` är en språkkod i <https://gitlab.com/fdroid/artwork/-/tree/master/badge/src>.
+207|Till exempel:
+209|Lokaliseringen av märkena hanteras via Weblate på <https://hosted.weblate.org/projects/f-droid/badge/>.
+210|Länka till en app
+215|Källkod och licens
+216|Märkenas källkod och skripten som används för att generera dem finns på <https://gitlab.com/fdroid/artwork>.
+217|Märkena har licensen CC-BY-SA-3.0 och skripten GPL-3.0-or-later.
+218|F-Droid-förråd från tredje part
+219|Dessa märken är avsedda att användas för att länka till appar i F-Droids huvudförråd.
+220|För F-Droid-förråd från tredje part rekommenderas en landningssida med instruktioner för att lägga till förrådet via en QR-kod.
+225|Bygga appar
+226|I stället för att inkludera binära APK-filer från externa källor i ett förråd, eller som komplement, kan du bygga dem direkt från källkoden.
+227|Med den här metoden går det att verifiera att appen byggs korrekt, motsvarar källkoden och bara innehåller fri programvara. I Android-världen verkar det tyvärr vara mycket vanligt att en app som tillhandahålls som en binär APK utger sig för att vara fri programvara trots att något eller allt av följande stämmer.
+228|Källkoden är otillgänglig eller ofullständig, antingen för en viss version eller rentav för alla versioner.
+229|Källkoden kan inte generera den binärfil som tillhandahålls.
+230|”Källkoden” innehåller binärfiler av okänt ursprung eller med proprietära licenser.
+231|Därför föredras källkodsbyggda appar för F-Droids huvudförråd, även om undantag ibland görs av tekniska eller historiska skäl.
+232|När du bygger appar från källkoden bör du tänka på att du signerar dem med din egen nyckel. Alla APK-filer måste vara signerade för att kunna installeras på Android. Om en app redan är installerad på en enhet går det inte att uppgradera den direkt till en ny version som signerats med en annan nyckel utan att först avinstallera originalet. Det kan vara besvärligt för användarna eftersom alla data som hör till den tidigare installationen försvinner vid avinstallationen.
+233|Processen för att hantera ett förråd med källkodsbyggda appar liknar den som beskrivs i kapitlet om enkla binärförråd, men nu behöver du också göra följande.
+234|Ta med Build-poster i metadatafilerna.
+235|Kör `fdroid build` för att bygga appar som ännu inte har byggts.
+236|Kör `fdroid publish` för att slutföra paketeringen och signera APK-filer som har byggts.
+237|Appdatakatalogen, även kallad _fdroiddata_
+238|För att kunna göra något behöver du minst en katalog med förrådsdata. Från den här katalogen kör du kommandot `fdroid` för att utföra alla uppgifter som rör förrådshantering. Du kan antingen skapa en helt ny katalog eller hämta en kopia av de data som F-Droids huvudförråd använder:
+240|Oavsett hur du tänker använda verktygen behöver du alltid ställa in några grundläggande konfigurationsuppgifter. Det gör du genom att skapa en fil med namnet _config.yml_ i datakatalogen. Kopiera exempelfilen (`./examples/config.yml`) från projektet fdroidserver till datakatalogen och redigera den sedan enligt instruktionerna i filen.
+241|När verktygen har konfigurerats på det här sättet når du alla deras funktioner genom att köra kommandot `fdroid`. Kör det utan argument för att få en lista över tillgängliga underkommandon.
+242|Du kan lägga till `--help` efter valfritt kommando för att se vilka ytterligare alternativ som finns för det kommandot.
+244|Mer om `fdroid build`
+211|HTML:
+213|Markdown:

@@ -1,0 +1,40 @@
+1360|Officiellt PPA för Ubuntu: <https://launchpad.net/~fdroid/+archive/ubuntu/fdroidserver>
+1361|Fingeravtryck: `9AAC 2531 93B6 5D4D F1D0 A13E EC46 32C7 9C5E 0151`
+1363|Repomaker
+1364|Git-förråd: <https://gitlab.com/fdroid/repomaker>
+1365|Git-taggar signerade av ”Nico Alt \\<nicoalt@posteo.de>” med fingeravtrycket <br /> `558B E907 1CA6 CA44 DBF5 576B 95A0 DAF7 DBC7 B548`
+1366|Källkodspaket: <https://pypi.python.org/pypi/repomaker>
+1367|Pakettaggar signerade av ”Nico Alt \\<nicoalt@posteo.de>” med fingeravtrycket: <br /> `558B E907 1CA6 CA44 DBF5 576B 95A0 DAF7 DBC7 B548`
+1368|Privilegierat tillägg
+1369|Git-förråd: <https://gitlab.com/fdroid/privileged-extension>
+1370|Git-taggar signerade av ”Hans-Christoph Steiner \\<hans@guardianproject.info>” även känd som ”Hans-Christoph Steiner \\<hans@eds.org>” eller ”Hans-Christoph Steiner \\<hans@at.or.at>” med fingeravtrycket: <br/>`EE66 20C7 136B 0D2C 456C 0A4D E9E2 8DEA 00AA 5556`
+1371|F-Droids Jekyll-insticksmodul
+1372|Git-förråd: <https://gitlab.com/fdroid/jekyll-fdroid>
+1373|Git-taggar signerade av ”Hans-Christoph Steiner \\<hans@guardianproject.info>” även känd som ”Hans-Christoph Steiner \\<hans@eds.org>” eller ”Hans-Christoph Steiner \\<hans@at.or.at>” med fingeravtrycket: <br /> `EE66 20C7 136B 0D2C 456C 0A4D E9E2 8DEA 00AA 5556` eller ”Nico Alt \\<nicoalt@posteo.de>” med fingeravtrycket: <br /> `558B E907 1CA6 CA44 DBF5 576B 95A0 DAF7 DBC7 B548`
+1374|Stilguide för förråd
+1375|Den här sidan är __under arbete__ och behöver ses över av ämnesexperter, särskilt när det gäller faktakontroll.
+1376|Guiden ger mer detaljerad information om vad som ska anges i metadatafälten. De flesta punkterna är föråldrade och kommer efter hand att slås samman med handboken.
+1377|*Till exempel* <https://gitlab.com/fdroid/fdroidclient/tree/master>
+1378|F-Droid-servern publicerar inte en APK-fil direkt på nätet. I stället behöver servern källkod som går att bygga en APK-fil från. På så sätt säkerställer servern att den resulterande APK-filen korrekt återger källkoden utan dolda anti-funktioner.
+1379|Eftersom F-Droid bygger varje app från källkoden med Android SDK och ant, gradle eller maven, ibland med hjälp av Android NDK, vanliga GNU/Linux-program och lite förbehandling i Bash, är chansen stor att F-Droid kan bygga appen om du ser en fil som heter _AndroidManifest.xml_ eller _build.gradle_ i källkoden.
+1380|Observera att de flesta projekt använder färdigbyggda bibliotek. Deras källkod finns på annat håll. För ant finns biblioteken i `libs/` och externa bibliotek anges i _project.properties_-filerna. För gradle anges de i _build.gradle_ och hämtas vanligtvis från <http://mvnrepository.com>. För maven finns `pom.xml`-filer som beskriver beroendena. Om färdigbyggda bibliotek med inbyggd kod används finns de ofta i `res/raw/` eller `assets/`. De bör nämnas i _README_. Exemplet ovan har ett JAR-beroende med en texthänvisning och använder inga externa bibliotek, så inga ytterligare hänvisningar behövs.
+1381|- *Till exempel* Övergripande licens: <https://gitlab.com/fdroid/fdroidclient/blob/master/LICENSE> (hela källkoden omfattas av *GPLv3+*); - *Till exempel* Källkodshuvud: <https://gitlab.com/fdroid/fdroidclient/blob/master/app/src/main/java/org/fdroid/fdroid/AppDetails.java> (filhuvudet anger *GPLv3+*); - *Till exempel* Bibliotek: <https://gitlab.com/fdroid/fdroidclient/tree/master/libs> (se filen _LICENSE_ med *Apache License, Version 2.0* för biblioteket); - *Till exempel* Grafik: <https://f-droid.org/about> (se licensen *CC BY-SA 3.0* för grafiken)
+1382|Alla appar i F-Droids förråd *måste* vara FOSS, fri programvara med öppen källkod. Om programvaran inte tydligt anger en licens som finns med som fri programvarulicens i [GNU:s licenslista](http://www.gnu.org/licenses/license-list.html#SoftwareLicenses) är den förmodligen inte fri.
+1383|Om appens källkod saknar _README_ och _LICENSE_ är det mycket svårt för F-Droid-gemenskapen att verifiera att hela källkoden, biblioteken och grafiken var för sig har en lämplig fri licens med öppen källkod. Kontrollera därför gärna att källkodsfilerna har filhuvuden, att bibliotekskatalogen har en textfil och att det finns ett tydligt besked i källkoden eller på appens officiella webbplats om licenserna för allt som hör till appen.
+1384|*Obs!* Det behövs ett förtydligande om användningen av *GNU General Public License **v2***. Androids stödbibliotek och de flesta andra Android-bibliotek har *Apache-licens*. Av tekniska och juridiska skäl kan dessa inte kombineras med *GNU General Public License **v2***. För en app som ges ut under *GPL**v2*** är det juridiskt godtagbart om källkodens filhuvuden anger ”GPLv2 **eller senare**”. Då kan vi välja *GPL**v3*** som övergripande licens, eftersom GPLv3 är juridiskt förenlig med Androids stödbibliotek och de andra biblioteken.\n
+1385|Sammanfattningar
+1386|Sammanfattningen bör så kort som möjligt beskriva vad appen gör eller låter användaren göra. Använd till exempel ”Ta emot och skicka e-post” i stället för ”E-postklient”.
+1387|Beskrivningar
+1388|Beskrivningar bör skrivas objektivt och neutralt. Minst det första stycket bör beskriva vad appen är och vilka funktioner den har. Därefter kan kortfattad hjälp för särskilda funktioner eller problem och länkar till externa resurser följa. Ta vid behov också med länkar till relaterade, kompatibla eller nödvändiga appar, men inte till alternativ.
+1389|Några andra kommentarer:
+1390|Formuleringar som ”en app för anteckningar på Android” bör aldrig förekomma. Det framgår redan att den är för Android och att det är en app.
+1391|Säg på samma sätt inte ”det är fri programvara” eller ”den har öppen källkod”, eftersom det redan framgår.
+1392|Ta inte med kompatibilitetsuppgifter, exempelvis ”för Android 2.3+”, eftersom de hanteras automatiskt. Ta bara med dem när klientappen inte identifierar dem automatiskt.
+1393|Sammanfattningen visas alltid tillsammans med beskrivningen, så undvik att upprepa den.
+1394|Om F-Droid-bygget skiljer sig från ett vanligt bygge bör du beskriva skillnaderna.
+1395|Texten bör aldrig skrivas ur utvecklarens perspektiv, till exempel ”Jag skrev den här kattgalleriappen för att jag gillar katter”.
+1396|Annan information som är värd att nämna:
+1397|Kräver appen root-behörighet?
+1398|Kan den samverka med andra appar?
+1399|Hur lätt är den att använda?
+1362|    - så konfigurerar du det:\n    ```bash\n    sudo add-apt-repository ppa:fdroid/fdroidserver\n    sudo apt-get update\n    sudo apt-get install fdroidserver\n    ```\n

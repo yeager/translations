@@ -1,0 +1,39 @@
+800|Publicera webbplatsen
+801|F-Droids webbplats byggs med [Jekyll](https://jekyllrb.com/) och [gitlab-ci](https://about.gitlab.com/features/gitlab-ci-cd/). Hela webbplatsen använder nu ett vanligt Git-arbetsflöde med [”fork”](https://docs.gitlab.com/ce/workflow/forking_workflow.html), som stöds väl av GitLab och är välkänt från tjänster som GitHub. Alla sidor och all information om appar och paket som distribueras av _f-droid.org_ genereras med vårt insticksprogram [jekyll-fdroid](https://gitlab.com/fdroid/jekyll-fdroid), som hämtar innehållet från [indexfilen för _f-droid.org_](https://f-droid.org/repo/index-v1.jar).
+802|Testmiljö på utvecklingsforkar
+803|Alla utvecklingsforkar av [fdroid-website](https://gitlab.com/fdroid/fdroid-website) får automatiskt en testserver som konfigureras och underhålls av _gitlab-ci_. Innehållet i forkens _master_-gren publiceras automatiskt på [GitLab Pages](https://pages.gitlab.io/). Till exempel finns _nicoalt_:s Git-fork på <https://gitlab.com/nicoalt/fdroid-website>, och dess _master_-gren publiceras automatiskt på <https://nicoalt.gitlab.io/fdroid-website>.
+804|Testmiljö för den officiella webbplatsen
+805|Precis som för forkar publiceras _master_-grenen i webbplatsens huvudsakliga Git-förråd, <https://gitlab.com/fdroid/fdroid-website>, automatiskt på <https://fdroid.gitlab.io/fdroid-website>. Där kan du granska webbplatsens aktuella tillstånd innan en utgåva taggas.
+806|Publicera på https://f-droid.org
+807|När en uppdatering av webbplatsen har testats och är klar skapar en utgåveansvarig en PGP-signerad utgåvetagg i det huvudsakliga Git-förrådet. Publiceringsservern bevakar förrådet efter nya taggar. När den ser en ny tagg kontrollerar den först taggens PGP-signatur med en manuellt konfigurerad GnuPG-nyckelring som bara innehåller de publika nycklar som får tagga webbplatsens utgåvor.
+808|När Git-taggen har verifierats körs målet `f-droid.org` i [.gitlab-ci.yml](https://gitlab.com/fdroid/fdroid-website/blob/master/.gitlab-ci.yml) för att generera webbplatsens filer. Filerna kopieras sedan till rätt plats på servrarna för _f-droid.org_.
+809|Publiceringstaggarna använder ett namnschema för ”semantisk versionshantering”:
+811|_\<minor>_ ökas vid varje publicering
+812|_\<major>_ ökas bara vid större ändringar
+813|Vanliga frågor från apputvecklare
+814|Hur får jag med min app?
+815|Läs [reglerna för inkludering](../Inclusion_Policy) för att kontrollera att din app passar i F-Droids officiella förråd. Det snabbaste sättet att få med en app är att skapa en sammanslagningsförfrågan till _fdroiddata_ enligt [dessa instruktioner](https://gitlab.com/fdroid/fdroiddata/blob/master/CONTRIBUTING.md#merge-requests). Det finns också en [snabbstartsguide för att skicka in till F-Droid](../Submitting_to_F-Droid_Quick_Start_Guide). Du kan lämna paketeringsförfrågningar i ärendehanteraren för [Requests for Packaging](https://gitlab.com/fdroid/rfp/issues).
+816|Du kan också [skapa ett eget förråd](#Can_I_run_my_own_app_repo) och distribuera appar själv, utanför F-Droid.org-förrådet.
+817|Hur ändrar jag beskrivningen och lägger till metainformation som skärmbilder?
+818|Vi hämtar metadata från tre platser:
+819|appens ursprungsförråd enligt strukturen för [fastlane](https://github.com/fastlane/fastlane) eller [Triple-T play-pluginet](https://github.com/Triple-T/gradle-play-publisher)
+820|F-Droids eget [metadataförråd](https://gitlab.com/fdroid/fdroiddata/blob/master/metadata)
+821|F-Droids eget mellanlagringsområde `repo` som publiceras på den offentliga F-Droid-servern
+822|Den sista platsen kan du inte redigera, men vi välkomnar sammanslagningsförfrågningar som uppdaterar beskrivningen i metadataförrådet. Skärmbilder hämtas däremot för närvarande bara från ursprungsförrådet.
+823|Vi hoppas kunna hämta mer innehåll, till exempel ändringsloggar, direkt från ursprungsförrådet i framtiden. Då får apputvecklarna större kontroll över hur appen visas i F-Droid. Vi kommer dock alltid att behålla ett eget minimalt och auktoritativt metadataförråd.
+824|Hur licensierar jag min app?
+825|Grovt sett finns två kategorier, copyleft och tillåtande licenser, där GPLv3 respektive Apache 2.0 är vanligast. Välj den första om du kräver att bearbetningar har samma licens och den andra om du tillåter alla slags återanvändning.
+826|Den övergripande licensen måste vara förenlig med komponenternas licenser. Vi ger dock visst utrymme för flexibilitet när det gäller tillgångar och resurser. Om du till exempel har musik under en icke-kommersiell Creative Commons-licens, alltså en ofri licens, accepterar vi den. Det viktiga är att ange upphovsrätt för både resurser och källkod i filhuvudena eller _README_, eller båda. Det är också till hjälp att ha en kopia av licenserna i förrådets rot, i filerna _LICENSE_ eller _COPYING_. Notera även upphovsrätt och licenser för externa resurser eller program. Om appen ansluter till en fri tjänst kan du överväga att använda Affero GPL. Se [reglerna för inkludering](../Inclusion_Policy) för mer information.
+827|Hur hanteras donationer?
+828|Apposter på F-Droid kan visa donationslänkar för användarna. De publiceras i vår officiella Android-app och på webbplatsen. Vi accepterar länkar till donationsavsnittet på din officiella webbplats. Tänk på att de flesta användare troligen öppnar länken direkt från F-Droid-klienten på en Android-enhet. Vi stöder också direktlänkar till konton på dina donations- och betalningsplattformar. Informationen bör även vara tillgänglig inifrån din app.
+829|Kontakta oss om något av detta ändras eller om du slutar ta emot donationerna. Du kan också kontakta oss om du börjar ta emot donationer på nya sätt.
+830|Om din app finns i vårt förråd men någon av uppgifterna ovan saknas bör du se till att vi får veta det. Du kan också öppna en sammanslagningsförfrågan på [F-Droid Data](https://gitlab.com/fdroid/fdroiddata) för att uppdatera dina [_Donate_](../Build_Metadata_Reference#Donate)-länkar.
+831|Vilka plattformar eller betaltjänster stöds för donationslänkar på F-Droid?
+832|För närvarande är följande URL-scheman tillåtna för [_Donate_](../Build_Metadata_Reference#Donate)-länkar: `https://`, `taler://`, `bitcoin:` och `litecoin:`.
+833|Länkar till donationskonton på dessa fria plattformar eller protokoll med öppen källkod får en användarvänlig formatering på F-Droids officiella webbplats och i appen: Bitcoin, [Liberapay](https://liberapay.com), Litecoin, [Open Collective](https://opencollective.com), [Taler](https://taler.net).
+834|Hur kan jag ta emot Taler-donationer?
+835|För att ta emot donationer med Taler behöver du registrera dig hos en GNU Taler-handlare. I handlarens webbgränssnitt eller webb-API behöver du skapa en _Template_. Det är Talers term för en beständig länk som kan användas för att ta emot donationer. F-Droid stöder att lägga till den i appens metadatafält [_Donate_](../Build_Metadata_Reference#Donate).
+836|Vi känner för närvarande till följande Taler-handlare:
+837|https://taler-ops.ch (för närvarande endast tillgängligt för schweiziska medborgare)
+838|https://backend.demo.taler.net (endast för testning)
+839|Kommer min app att byggas från källkod?

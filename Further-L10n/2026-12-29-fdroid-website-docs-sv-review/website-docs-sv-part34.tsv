@@ -1,0 +1,40 @@
+1440|Verktyg
+1441|Jämföra APK-filer
+1442|Vi rekommenderar [`diffoscope`](https://diffoscope.org/) för att enkelt hitta skillnader mellan referens-APK-filen från apputvecklaren och APK-filen som `fdroidserver` skapade.
+1443|APK-filen som `fdroidserver` skapade finns till exempel under `fdroiddata/build/com.example.app/app/build/outputs/apk/prod/release/example-1.0.0-prod-release-unsigned.apk` när du kör lokalt, eller bland pipeline-artefakterna när du använder GitLab CI. Anpassa sökvägen efter behov, exempelvis för andra byggvarianter än `prod`.
+1444|Prioritera och rätta skillnader
+1445|[HOWTO: diff & fix APKs for Reproducible Builds](https://gitlab.com/fdroid/wiki/-/wikis/HOWTO:-diff-&-fix-APKs-for-Reproducible-Builds) på F-Droids wiki beskriver olika vanliga skillnader, vilka som normalt bör prioriteras vid felsökning och hur vanliga problem kan rättas.
+1446|Där visas också hur du använder olika specialverktyg som kan ge bättre resultat när `diffoscope` inte räcker till.
+1447|Verktyg för reproducerbara APK-filer
+1448|Skripten från [reproducible-apk-tools](https://github.com/obfusk/reproducible-apk-tools), som finns i _fdroiddata_ som en `srclib`, kan hjälpa till att göra byggen reproducerbara. De kan exempelvis rätta radslut (CRLF respektive LF) eller göra ordningen i ZIP-filer deterministisk om det inte är realistiskt att undanröja orsaken till skillnaderna. Beroende på omständigheterna behöver originalutvecklarna använda skripten innan de signerar APK-filerna, byggreceptet i _fdroiddata_ använda dem eller båda delarna.
+1449|[disorderfs](https://salsa.debian.org/reproducible-builds/disorderfs) skapades ursprungligen för att införa icke-determinism i byggprocesser. Det kan också göra motsatsen och göra läsning från filsystemet deterministisk. I vissa fall kan detta exempelvis göra `resources.arsc` reproducerbar. Här är ett exempel från ett befintligt byggrecept
+1451|Möjliga orsaker till att byggen inte är reproducerbara
+1452|Det finns flera sätt som byggen kan bli omöjliga att reproducera på. Vissa är relativt enkla att undvika och andra svåra att rätta. Nedan listar vi några vanliga orsaker.
+1453|Se även [det här GitLab-ärendet](https://gitlab.com/fdroid/fdroiddata/-/issues/2816).
+1454|Fel: Android Studio ger icke-deterministisk ZIP-ordning
+1455|[Icke-deterministisk ordning på ZIP-poster i APK-filer gör byggen omöjliga att reproducera](https://issuetracker.google.com/issues/265653160) (kan kräva ett Google-konto).
+1456|Obs! Detta bör vara rättat i Gradle-insticksmodulen för Android (`com.android.tools.build:gradle` / `com.android.application`) från `7.1.X` och senare.
+1457|När du bygger APK-filer med Android Studio kan ordningen på ZIP-posterna skilja sig från den i APK-filer som byggts genom att köra `gradle` direkt. Det påverkar reproducerbarheten. Ordningen kan vara helt icke-deterministisk och till och med skilja sig mellan byggen av samma källkod.
+1458|En tillfällig lösning för äldre versioner är att köra `gradle` direkt, som vid F-Droid- eller CI-byggen, utan Android Studio
+1460|Obs! Beroende på signeringskonfigurationen kan du behöva signera APK-filen med `apksigner` efteråt eftersom Android Studio inte signerar den i det här fallet.
+1461|`apksigner` från build-tools >= 35.0.0-rc1 ger APK-filer som inte kan verifieras
+1462|Med `apksigner` från build-tools version 34 skapas APK-filer som kan verifieras med `apksigcopier`, men med nyare versioner misslyckas verifieringen. Vi följer problemet i [#3299](https://gitlab.com/fdroid/fdroiddata/-/issues/3299) och mer information finns i [ärende 105 för apksigcopier](https://github.com/obfusk/apksigcopier/issues/105). Ubuntu-avbildningarna för GitHub Actions CI har sedan juli 2024 version 35, så du behöver manuellt välja `apksigner` från version 34 i stället för standardvärdet ”latest version” i mallen.
+1463|Fel: baseline.prof är inte deterministisk
+1464|Ibland går filen `baselin.prof` inte att reproducera. Det finns några möjliga tillfälliga lösningar
+1465|Kör bygget igen tills filerna stämmer överens.
+1466|Använd samma antal processorkärnor som originalutvecklaren.
+1467|1. Inaktivera basprofilen.\n  Lägg till detta i `build.gradle`:\n
+1469|  eller detta i `build.gradle.kts`:\n
+1471|Fel: baseline.profm är inte deterministisk
+1472|[Instabil `assets/dexopt/baseline.profm`](https://issuetracker.google.com/issues/231837768) (kan kräva ett Google-konto).
+1473|Se även [den här beskrivningen av tillfälliga lösningar](https://gist.github.com/obfusk/61046e09cee352ae6dd109911534b12e).
+1474|Fel: coreLibraryDesugaring är inte deterministisk
+1475|Obs! Detta bör vara rättat i R8 (`com.android.tools:r8`) från `3.0.69` och senare.
+1476|I vissa fall är byggen inte reproducerbara på grund av ett [fel i `coreLibraryDesugaring`](https://issuetracker.google.com/issues/195968520) (kan kräva ett Google-konto). Det här [påverkade NewPipe](https://github.com/TeamNewPipe/NewPipe/issues/6486).
+1477|Fel: olika radslut i byggen på Windows och Linux
+1478|[Skillnader i radslut mellan byggen på Windows och Linux gör att byggen inte kan reproduceras](https://issuetracker.google.com/issues/266109851) (kan kräva ett Google-konto).
+1479|En tillfällig lösning är att köra [`fix-newlines.py`](https://github.com/obfusk/reproducible-apk-tools#fix-newlinespy) på den *osignerade* APK-filen med ”fel” radslut för att ändra dem från LF till CRLF, eller tvärtom med `--from-crlf`, och sedan köra `zipalign` igen.
+1450|$ mv my.app my.app_underlying\n$ disorderfs --sort-dirents=yes --reverse-dirents=no my.app_underlying my.app\n
+1459|$ ./gradlew assembleRelease\n
+1468|  tasks.whenTaskAdded { task ->\n      if (task.name.contains("ArtProfile")) {\n          task.enabled = false\n      }\n  }\n
+1470|  tasks.whenTaskAdded {\n    if (name.contains("ArtProfile")) {\n        enabled = false\n    }\n  }\n
