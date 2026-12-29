@@ -10,7 +10,7 @@ quick-settings-power-off = Stäng av
 
 gust-pinned = Fästa
 gust-all-apps = Alla appar
-gust-power = Ström och session
+gust-power = Strömalternativ och session
 gust-power-close = Stäng strömalternativen
 gust-no-pins = Inga fästa appar
 start-switch-to-dark-style = Växla till mörkt utseende

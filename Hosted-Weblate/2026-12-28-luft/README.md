@@ -384,3 +384,6 @@ Local source comparison and targeted Swedish wording corrections are recorded in
 
 ### Mailman
 362 källsträngar jämförda med lokalt original. Riktade språkändringar finns i `qa/mailman-local-language-review.tsv`.
+
+### Aktivitetsfältet och Start
+262 källsträngar jämförda med Roof. Riktade språkändringar finns i `qa/taskbar-and-start-local-language-review.tsv`. Roof-patchen byggs separat i linked-roof.
