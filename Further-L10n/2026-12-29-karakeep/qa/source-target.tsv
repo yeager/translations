@@ -167,7 +167,7 @@ web	settings.info.user_info	Profile	Profil
 web	settings.info.page_description	Your name, avatar, password and account	Ditt namn, din avatar, ditt lösenord och ditt konto
 web	settings.info.delete_account.title	Delete account	Radera konto
 web	settings.info.delete_account.dialog_title	Delete account?	Radera konto?
-web	settings.info.delete_account.description	Permanently delete your account and all associated data.	Radera ditt konto och all tillhörande data permanent.
+web	settings.info.delete_account.description	Permanently delete your account and all associated data.	Radera ditt konto och alla tillhörande uppgifter permanent.
 web	settings.info.delete_account.irreversible	This can't be undone	Detta kan inte ångras
 web	settings.info.delete_account.irreversible_description	All your bookmarks, lists, tags, highlights and other data will be deleted.	Alla dina bokmärken, listor, taggar, markeringar och annan data raderas.
 web	settings.info.delete_account.confirm_password	Enter your password to confirm deletion	Ange ditt lösenord för att bekräfta raderingen
@@ -746,7 +746,7 @@ web	settings.backups.configuration.frequency.weekly	Weekly	Varje vecka
 web	settings.backups.configuration.select_frequency	Select frequency	Välj frekvens
 web	settings.backups.configuration.save_settings	Save changes	Spara ändringar
 web	settings.backups.list.title	Your backups	Dina säkerhetskopior
-web	settings.backups.list.description	A zipped JSON copy of your bookmarks, tags, notes and lists. To restore one, unzip it and import it in <1>Import / export</1>.	En zippad JSON-kopia av dina bokmärken, taggar, anteckningar och listor. För att återställa en, packa upp den och importera den under <1>Importera / exportera</1>.
+web	settings.backups.list.description	A zipped JSON copy of your bookmarks, tags, notes and lists. To restore one, unzip it and import it in <1>Import / export</1>.	En säkerhetskopia av dina bokmärken, taggar, anteckningar och listor i JSON-format, komprimerad som ZIP. Återställ den genom att packa upp den och importera den under <1>Importera / exportera</1>.
 web	settings.backups.list.create_backup_now	Create backup	Skapa säkerhetskopia
 web	settings.backups.list.table.created_at	Created at	Skapad den
 web	settings.backups.list.table.bookmarks	Bookmarks	Bokmärken
@@ -943,6 +943,14 @@ web	options.help	Help	Hjälp
 web	options.follow_us_on_x	Follow us on X	Följ oss på X
 web	options.report_a_problem	Report a problem	Rapportera ett problem
 web	lists.all_lists	All lists	Alla listor
+web	lists.sort	Sort lists	Sortera listor
+web	lists.order.asc	Name A–Z	Namn A–Ö
+web	lists.order.desc	Name Z–A	Namn Ö–A
+web	lists.order.count	Most bookmarks	Flest bokmärken
+web	lists.order.custom	Custom order…	Anpassad ordning …
+web	lists.move_up	Move {{list}} up	Flytta upp {{list}}
+web	lists.move_down	Move {{list}} down	Flytta ned {{list}}
+web	lists.done	Done	Klart
 web	lists.favourites	Favourites	Favoriter
 web	lists.shared	Shared	Delad
 web	lists.shared_lists	Shared lists	Delade listor
@@ -1056,6 +1064,8 @@ web	lists.builder.age_options.over_30_days	Over 30 days ago	Mer än 30 dagar sed
 web	lists.builder.age_options.over_a_year	Over a year ago	Mer än ett år sedan
 web	lists.choose_icon	Choose an icon	Välj en ikon
 web	lists.clear_parent	Clear parent list	Rensa överordnad lista
+web	lists.change_parent	Change parent list	Ändra överordnad lista
+web	lists.change_parent_description	This only changes where the list shows up for you.	Detta ändrar bara var listan visas för dig.
 web	lists.create_list	Create list	Skapa lista
 web	lists.icon_label	Icon	Ikon
 web	lists.name_placeholder	List name	Listnamn
@@ -1218,7 +1228,7 @@ web	preview.reading_settings	Reading settings	Läsinställningar
 web	preview.short_views.reader	Reader	Läsare
 web	preview.short_views.overview	Overview	Översikt
 web	preview.archived_status	Archived	Arkiverad
-web	preview.restore_archived	Restore	Återställ
+web	preview.restore_archived	Restore	Avarkivera
 web	preview.immersive_reader	Immersive reader	Uppslukande läsare
 web	preview.archive_info_label	About saved pages	Om sparade sidor
 web	preview.reading_time	{{minutes}} min read	{{minutes}} min läsning
@@ -1366,8 +1376,8 @@ web	toasts.tags.created	Tag created	Taggen har skapats
 web	toasts.tags.failed_to_create	Failed to create tag	Kunde inte skapa tagg
 web	toasts.tags.updated	Tag updated	Taggen har uppdaterats
 web	toasts.tags.failed_to_update	Failed to update tag	Misslyckades med att uppdatera taggen
-web	bookmark_limit.free_used_one	You've used your {{count, number}} free bookmark	Du har använt ditt {{count, number}} kostnadsfria bokmärke
-web	bookmark_limit.free_used_other	You've used your {{count, number}} free bookmarks	Du har använt dina {{count, number}} kostnadsfria bokmärken
+web	bookmark_limit.free_used_one	You've used your {{count, number}} free bookmark	Du har använt {{count, number}} av dina kostnadsfria bokmärken
+web	bookmark_limit.free_used_other	You've used your {{count, number}} free bookmarks	Du har använt {{count, number}} av dina kostnadsfria bokmärken
 web	bookmark_limit.reached	You've reached your bookmark limit of {{quota, number}}	Du har nått din bokmärkesgräns på {{quota, number}}
 web	bookmark_limit.upgrade	Upgrade	Uppgradera
 web	banners.no_bookmarks.title	No bookmarks yet	Inga bokmärken än
@@ -1485,7 +1495,7 @@ web	keyboard_shortcuts.move_right	Move right	Flytta till höger
 web	keyboard_shortcuts.open_bookmark	Open bookmark	Öppna bokmärke
 web	keyboard_shortcuts.clear_focus	Clear focus / exit bulk edit	Rensa fokus / avsluta massredigering
 web	keyboard_shortcuts.toggle_favorite	Toggle favourite	Växla favorit
-web	keyboard_shortcuts.toggle_archive	Archive / unarchive	Arkivera / återställ
+web	keyboard_shortcuts.toggle_archive	Archive / unarchive	Arkivera / avarkivera
 web	keyboard_shortcuts.delete_bookmark	Delete bookmark	Radera bokmärke
 web	keyboard_shortcuts.toggle_selection	Toggle selection	Växla markering
 web	keyboard_shortcuts.select_all	Select all	Markera alla
@@ -1549,6 +1559,8 @@ web	onboarding.lists_title	Lists are up to you	Du bestämmer över listorna
 web	onboarding.lists_body	Make lists for trips, projects, or hobbies. A bookmark can be in several lists at once.	Skapa listor för resor, projekt eller hobbyer. Ett bokmärke kan finnas i flera listor samtidigt.
 web	onboarding.smart_lists_title	Manual or smart	Manuell eller smart
 web	onboarding.smart_lists_body	You choose what goes in a manual list. A smart list fills itself with everything that matches a filter, such as #ramen.	Du väljer själv vad som hamnar i en manuell lista. En smart lista fylls automatiskt med allt som matchar ett filter, till exempel #ramen.
+web	onboarding.apps_title	Save from anywhere	Spara var du än är
+web	onboarding.apps_body	Get the mobile app and extensions.	Hämta mobilappen och webbläsartilläggen.
 web	onboarding.first_bookmark_title	See it in action	Se hur det fungerar
 web	onboarding.first_bookmark_body	Add a sample bookmark and watch Karakeep save the page for you.	Lägg till ett exempelbokmärke och se hur Karakeep sparar sidan åt dig.
 web	onboarding.first_bookmark_auto_tags_body	Add a sample bookmark and watch Karakeep save the page and tag it for you.	Lägg till ett exempelbokmärke och se hur Karakeep sparar sidan och lägger till taggar.
@@ -1937,6 +1949,7 @@ mobile	lists.leave	Leave	Lämna
 mobile	lists.edit_list	Edit List	Redigera lista
 mobile	lists.delete_list	Delete List	Radera lista
 mobile	lists.merge_list	Merge List	Slå ihop lista
+mobile	lists.change_parent	Change Parent List	Ändra överordnad lista
 mobile	lists.merge_into_title	Merge into “{{name}}”?	Slå ihop med ”{{name}}”?
 mobile	lists.merge_and_delete	Merge and Delete	Slå ihop och radera
 mobile	lists.merge_delete_message	Bookmarks in “{{source}}” will be added to “{{target}}”. “{{source}}” will be deleted, and any lists nested inside it move to the top level.	Bokmärken i ”{{source}}” läggs till i ”{{target}}”. ”{{source}}” raderas och eventuella underlistor flyttas till den översta nivån.

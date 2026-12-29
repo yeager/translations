@@ -2,7 +2,7 @@
 
 Web and mobile Swedish catalogs are under `proposed/`. Source snapshots
 are under `upstream/`. The source was refreshed against main at commit
-`5e8ffe58671ef56111d6c6ed9308ea9538f81c89`.
+`d4aec8deb0449111537bbe4cd77b961ac7274cfa`.
 
 Contextual passes covered the web and mobile source and target pairs.
 Corrections include list permissions, destructive-action warnings, search
@@ -11,7 +11,7 @@ The pass scripts and TSV files record the edits. Some entries were assessed
 from their text without exercising the UI. No independent reviewer has approved
 the catalog.
 
-`qa/source-target.tsv` covers all 2,443 source strings. Format validation,
+`qa/source-target.tsv` covers all 2,456 source strings. Format validation,
 l10n-lint, svlang, svlang consistency, Hunspell and msgfmt reports are in
 `qa/`. FOSS termbank candidates are recorded alongside project choices.
 Run `bash qa/run.sh` to regenerate the reports. Spell-check and naturalness
@@ -25,3 +25,8 @@ The refresh adds 45 onboarding and bookmark-limit strings, recorded in `refresh-
 The shared onboarding text was checked against both onboarding dialogs.
 The smart-list example now retains the source's literal #ramen filter.
 Run `python3 context-pass-6.py` to reapply this correction.
+
+The latest refresh added 12 web strings and one mobile string. See
+refresh-context-20261229.tsv and context-pass-7.tsv. All four source and
+Swedish snapshot files were compared to the pinned upstream revision.
+The translation-memory results are in qa/tm.json. No PR was opened.
